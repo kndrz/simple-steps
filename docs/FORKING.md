@@ -100,14 +100,16 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    (`features.emailCodeLogin`); otherwise your site shows its short version, with nothing to do.
 4. **Groups:** `content/es/groups.yaml` (rename, reorder or add; a lesson joins one with `group: <id>`).
 5. **Pictures:** make Spanish ones with `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md));
-   other companies' screenshots go in `public/third-party/es/` with a `.license` file each.
+   other companies' screenshots go in `public/third-party/es/` with a `.license` file each. Only
+   lessons 0, 1 and 2 have screenshots. The others show wordless drawings that every language
+   shares: nothing to make, only their `alt:` text to translate.
 6. **Progress:** `npm run i18n:status` shows what is still missing, draft or outdated.
 7. **Tell us:** open a "New country" issue upstream so we can link to you.
 
 Your own look, if you want one: the logo is `public/favicon.svg`, the colours are the role names in
 `src/styles/tokens.css` (rules and contrast numbers in [DESIGN.md](../DESIGN.md)). The drawings in
-`public/media/shared/` (lesson 0, the safety lessons, the AI-for-work lessons) have no words in
-them, so you can keep them.
+`public/media/shared/` (this website's screen, passwords and scams, a generic AI app, a generic
+sign-up page) have no words in them, so you can keep them.
 
 ## Staying up to date
 
