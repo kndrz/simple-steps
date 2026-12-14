@@ -73,7 +73,7 @@ steps:
   that breaks in forks and other languages.
 - **Placeholders** from the config: `{{site.name}}`, `{{operator.email}}` … ([TRANSLATING.md](TRANSLATING.md#placeholders)).
 - **Plain language:** one action per step, sentences under ~20 words, the button word in **bold**
-  exactly as on screen ([TRANSLATING.md](TRANSLATING.md#writing-for-older-beginners)).
+  exactly as on screen ([TRANSLATING.md](TRANSLATING.md#writing-for-beginners-of-any-age)).
 
 See it while you write: `npm run dev` → `http://localhost:4321/lessons/<id>/` (default language) or
 `http://localhost:4321/<lang>/lessons/<id>/` (any other).

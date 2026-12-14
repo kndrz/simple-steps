@@ -19,6 +19,7 @@
     "test": "vitest run",
     "check:dist": "node scripts/check-dist.mjs",
     "check:media": "node scripts/check-media.mjs",
+    "check:docs": "node scripts/check-doc-links.mjs",
     "lessons:check": "node scripts/lessons-check.ts",
     "i18n:status": "node scripts/i18n-status.ts",
     "new-lesson": "node scripts/new-lesson.ts",
@@ -31,7 +32,7 @@
     "capture": "node capture/run.ts",
     "gate:container": "scripts/in-container.sh npm run gate",
     "build:container": "scripts/in-container.sh npm run build",
-    "gate": "npm run check && npm run lint && npm run test && npm run check:media && npm run lessons:check -- --quiet && npm run build:test && npm run check:dist && npm run a11y && npm run fork-test && npm run sync-e2e",
+    "gate": "npm run check && npm run lint && npm run test && npm run check:docs && npm run check:media && npm run lessons:check -- --quiet && npm run build:test && npm run check:dist && npm run a11y && npm run fork-test && npm run sync-e2e",
     "setup": "node scripts/setup.ts",
     "migrate:lesson-folders": "node scripts/migrate-lesson-folders.ts"
   },
