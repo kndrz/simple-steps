@@ -6,9 +6,11 @@ reviewed**: never run them in CI and never commit them without looking.
 
 ## What you need
 
-- `npm ci` and `npx playwright install chromium` (the gate needs them anyway).
-- For clips only: **ffmpeg** with H.264 and VP9 (`apt install ffmpeg`, `brew install ffmpeg`,
-  `winget install ffmpeg`), or `FFMPEG=/path/to/ffmpeg`. Pictures alone: add `--no-video`.
+- Pictures: the project's container is enough (`scripts/in-container.sh npm run capture -- --lang es
+  --no-video`). Without it: `npm ci` and `npx playwright install chromium` once.
+- Clips also need **ffmpeg** with H.264 and VP9 (`apt install ffmpeg`, `brew install ffmpeg`,
+  `winget install ffmpeg`), or `FFMPEG=/path/to/ffmpeg`. The container has none, so make clips on
+  your own machine, or add `--no-video` for pictures alone.
 
 ## Run
 
@@ -37,18 +39,17 @@ Where the words come from (nothing is typed into the scripts):
 
 ## A Spanish fork, start to end
 
-1. Add Spanish as in [FORKING.md](FORKING.md) (`content/es`, `locales/es.json`, `es` in `site.config.yaml`).
-2. Point the copied lessons at Spanish media (a unit test fails until you do):
-   ```bash
-   sed -i 's#media/en/#media/es/#g; s#third-party/en/#third-party/es/#g' content/es/lessons/*.md
-   ```
-3. Translate `capture` in `locales/es.json` and add `es:` to `capture/test-data.yaml`.
-4. `npm run capture -- --lang es`
-5. **Review** every file: `git status`, open each picture and play each clip with its captions.
+1. Add Spanish as in [FORKING.md](FORKING.md): `npm run new-locale -- es --from en` (it already
+   points the copied lessons at `media/es/` and `third-party/es/` and copies the English pictures
+   there to start from), then `es` in `site.config.yaml` (`npm run setup`).
+2. Translate `capture` in `locales/es.json`, the lesson text (the captions come from it) and add
+   `es:` to `capture/test-data.yaml`.
+3. `npm run capture -- --lang es`
+4. **Review** every file: `git status`, open each picture and play each clip with its captions.
    Is the ring on the right thing? Nothing personal visible? Captions in time and in Spanish?
-6. Fix the `alt:` text of each picture in `content/es/` to say what it shows.
-7. Other companies' screens a script could not reach: follow `capture/manual/<lesson>.md`.
-8. `npm run gate` (checks sizes, that every referenced file exists, licences, credit lines), then commit.
+5. Fix the `alt:` text of each picture in `content/es/` to say what it shows.
+6. Other companies' screens a script could not reach: follow `capture/manual/<lesson>.md`.
+7. `scripts/in-container.sh npm run gate` (checks sizes, that every referenced file exists, licences, credit lines), then commit.
 
 ## Other companies' screenshots (Gmail, ChatGPT, Smart-ID …)
 
