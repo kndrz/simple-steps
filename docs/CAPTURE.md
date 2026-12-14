@@ -73,10 +73,11 @@ Allowed as a quotation to explain a step (see [LEGAL-CHECKLIST.md](LEGAL-CHECKLI
 - Many sign-up pages block scripts, AI apps turn scripts away and want an account for photos, and
   a script must not hold a conversation with an AI app. Scripts never finish a sign-up and never
   log in anywhere. Those steps show a wordless drawing instead (lesson 1, steps 7 and 8; lessons 5
-  to 12), so the lesson is complete without anybody's test account.
+  to 12 and 16 to 19), so the lesson is complete without anybody's test account.
 - A person can replace such a drawing with a real screenshot later. That is optional: the lesson's
   own list says what it must show (`capture/manual/<lesson>.md`), with the shared rules in
-  `capture/manual/README.md` (lessons 1, 5 to 7) and `capture/manual/ai-app.md` (lessons 8 to 12).
+  `capture/manual/README.md` (lessons 1, 5 to 7), `capture/manual/ai-app.md` (lessons 8 to 12) and
+  `capture/manual/ai-providers.md` (lessons 16 to 19: the button names to check on a real screen).
 - When a page a script usually reaches does not open (Google stops the sign-up early), the script
   leaves a "picture coming" card for that step. A card is only a stand-in with a mark file next to
   it (`<name>.webp.placeholder`): a later run refreshes cards but never overwrites a real picture
@@ -110,6 +111,7 @@ Rules for a new drawing (a unit test fails on letters; the rest is for the revie
 - 1200 × 750, SVG, a few KB. Describe it in `alt:` in every language.
 
 Lessons 3 to 12, 20 and 21 use only such drawings: their capture scripts say "nothing to capture".
+Lessons 3 to 12 and 16 to 19 use only such drawings: their capture scripts say "nothing to capture".
 
 ## Writing a capture script
 

@@ -9,7 +9,9 @@ complete and can be published without anybody's test account.
 A real picture can replace a drawing later. That is optional work for a person. Each lesson with
 such steps has a list of what the real pictures must show: `capture/manual/<lesson-id>.md`.
 Lessons 8 to 12 (the AI app on a phone, with a test account) have their own rules:
-[ai-app.md](ai-app.md).
+[ai-app.md](ai-app.md). Lessons 16 to 19 (start with ChatGPT, Gemini, Claude, Copilot) share one list,
+which also says which button names still need checking on a real screen:
+[ai-providers.md](ai-providers.md).
 
 Every language shows the same picture in the same step (`npm run lessons:check`, rule
 `structure`). So replace a drawing in **all languages of the site in one pull request**, each
