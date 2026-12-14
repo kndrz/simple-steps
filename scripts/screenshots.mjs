@@ -21,8 +21,9 @@ mkdirSync(out, { recursive: true });
 
 // The default language lives at the site root (src/lib/locale-path.ts), so paths have no /<code>/.
 const lesson = 'lessons/00-how-to-use/';
-// A lesson for working people, to show a short version that is useful on its own (if this site has it).
-const workLesson = existsSync(`content/${lang}/lessons/08-part-photo/index.md`) ? 'lessons/08-part-photo/' : null;
+// A lesson for working people, to show a short version that is useful on its own (if this build has it:
+// a lesson in draft or review is not in a production build).
+const workLesson = existsSync('dist/lessons/08-part-photo/index.html') ? 'lessons/08-part-photo/' : null;
 
 /**
  * name, path, what to do before the shot, full page or just the screen, and which variants the
