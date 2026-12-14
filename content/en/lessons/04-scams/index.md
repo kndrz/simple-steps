@@ -7,11 +7,107 @@ title: Spotting scams
 summary: Fake parcel messages, calls "from your bank" and "a relative in trouble". How to spot them and what to do.
 minutes: 15
 level: beginner
-draft: true
+# Translating: steps 2, 7 and 8 have a tip that starts with "Adapt for your country". Replace each
+# one with the facts of your country (who scammers pretend to be, the app people confirm payments
+# with, where to report a scam). Check them with official sources and list the sources here.
 short:
   - The message hurries you, scares you or promises money? Stop. That is the main sign of a scam.
   - Do not press links in messages you did not expect, about parcels, fines or blocked accounts.
-  - A bank, the police or a tax office never ask you to tell them a password or a code, by phone or by message.
+  - A bank, the police or a tax office never ask for a password or a code. Not by phone, not by message.
   - Not sure? Hang up, find the official number yourself and call that one.
   - Already paid or said a code? Call your bank at once, then the police.
+steps:
+  - title: Three signs of a scam
+    text: |
+      Scammers write and call everybody, not only you. Three things nearly always show that it is a scam:
+
+      1. They hurry you: "now", "within 24 hours".
+      2. They scare you or tempt you: a fine, a blocked account, a prize, money back.
+      3. They ask for money, card details, a code, or for you to press a link.
+
+      You see one of these signs? Stop.
+    image:
+      src: media/shared/safety/scam-signs.svg
+      alt: 'Three signs: 1, a clock (they hurry you); 2, a warning triangle (they scare or tempt you); 3, a card and a password (they ask for your details).'
+    confirm: false
+  - title: A fake message about a parcel
+    text: |
+      The most common scam is a message you did not expect. For example: "Your parcel is on hold. Pay 1.99 within 24 hours", and a link.
+
+      In the picture: 1 is a sender you do not know, 2 is the hurry, 3 is the link. It opens a fake website that asks for your card details.
+
+      Do not press the link. You are waiting for a parcel? Open the delivery company's app or website yourself and check there.
+    image:
+      src: media/shared/safety/scam-message.svg
+      alt: A message on a phone. The number 1 marks an unknown sender, 2 marks a line with a clock, 3 marks a blue link with a red cross next to it.
+    tip: 'Adapt for your country: name the parcel companies and public offices whose names scammers use most often. None of them asks for card details or codes in a message.'
+    warning: The same kind of message can come in the name of a bank, the tax office or an electricity company. The rule is the same. Do not press the link.
+  - title: A call "from the bank" or "from the police"
+    text: |
+      The caller says they work for your bank or for the police. They say money is leaving your account, or that somebody is taking a loan in your name.
+
+      Then they ask for codes, or tell you to move your money to a "safe account". Some tell you to install an app.
+
+      A real bank and the real police do not do this. End the call. That is not rude.
+    image:
+      src: media/shared/safety/call-asks-code.svg
+      alt: A phone with a call from an unknown number. The caller asks for a password and card details. The red key that ends the call is circled.
+    warning: The screen may show the real number of your bank. Scammers know how to fake it.
+  - title: Call the real number yourself
+    text: |
+      You are not sure if the call really came from your bank? End the call, then call the bank yourself.
+
+      Take the number from the back of your bank card, from your contract or from the official website.
+
+      Do not call a number that the caller gave you, or a number written in the message.
+    image:
+      src: media/shared/safety/call-back.svg
+      alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone where this number is dialled.
+  - title: '"Mum, my phone is broken"'
+    text: |
+      A message comes from a number you do not know. It says your child or a friend has lost their phone and needs money fast.
+
+      Or somebody calls: a relative has had an accident, they say, and a doctor or an officer must be paid.
+
+      Before you do anything, call your relative on the number you have always used. Most often they answer and know nothing about it.
+    image:
+      src: media/shared/safety/scam-relative.svg
+      alt: On the left an unknown sender asks for money in a message, which you should not answer. On the right a call to the relative on their real number.
+    tip: Your family can agree on a secret word. Anyone who does not know it is not your relative.
+  - title: An offer that is too good
+    text: |
+      An advert promises a large profit with no risk. A message says you have won a prize. A new friend on the internet asks for a loan after a few weeks.
+
+      One more way: you are selling something, and the "buyer" sends you a link. It says you must type your card details there to receive the money.
+
+      To receive money, your account number is enough. Card codes and passwords are never needed for that.
+    image:
+      src: media/shared/safety/scam-offer.svg
+      alt: A fishing hook with coins on it as bait. Next to it a gift box and a red cross.
+  - title: A request to confirm that you did not expect
+    text: |
+      A request to type your PIN code appears on your phone. But you were not signing in anywhere and you were not paying for anything.
+
+      This means somebody else is trying to sign in or to pay in your name. Do not type the code. Cancel the request.
+
+      Do the same when somebody on the phone tells you to "confirm" or "cancel" a payment with a code.
+    image:
+      src: media/shared/safety/confirm-request.svg
+      alt: A phone with a screen for typing a PIN code and a large question mark next to it. The cancel key with a cross is circled.
+    tip: 'Adapt for your country: name the app people use to confirm sign-ins and payments. Say what each of its codes is for. Neither a bank nor the police ever ask for these codes.'
+    warning: When you type the PIN code, you confirm what another person asked for. It may be too late to cancel afterwards.
+  - title: If you have already paid or said a code
+    text: |
+      This happens to careful people too. Now speed matters most.
+
+      1. Call your bank immediately. It can stop the payment and block the card.
+      2. Report it to the police.
+      3. Change your passwords, the bank and email ones first.
+
+      Do not delete the messages. They are evidence.
+    image:
+      src: media/shared/safety/act-fast.svg
+      alt: 'Three steps: 1, a call to the bank; 2, a call to the police; 3, an old key is replaced with a new one.'
+    tip: 'Adapt for your country: give the police number and the police website for reports. Add the national centre that takes reports about fake messages and websites.'
 ---
+Scammers are not stupid, and anybody can be tricked. This lesson shows how they work and what to do then.
