@@ -48,6 +48,7 @@ Open `index.md`. The front matter holds everything (see `src/lib/schema.ts` for 
 id: 13-send-a-photo        # = folder name, same in every language
 status: draft              # draft | review | published
 order: 13                  # place in the list
+group: start               # an id from content/<lang>/groups.yaml
 title: Send a photo
 summary: You send a photo from your phone to a family member.
 minutes: 10
