@@ -571,6 +571,15 @@ html.has-bottom-keys {
   .explain-sheet .explain-lines {
     margin-top: 0;
   }
+  /* The Close key under the lines, where the reading ends; not a bar across the whole sheet. */
+  .explain-sheet .explain-close {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .explain-sheet .explain-close .button {
+    width: auto;
+    min-width: 20rem;
+  }
   .player.has-media {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
