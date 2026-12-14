@@ -107,7 +107,7 @@ steps:
 
       A list of your extensions opens. Press the pin next to the name (2).
 
-      Now the sign of the extension stays next to the address bar. Press it when you need the extension.
+      Now the extension has its own button next to the address bar. Press it when you need the extension.
     image:
       src: media/shared/browser/extension-pin.svg
       alt: The puzzle button at the top right, marked 1. In the list under it, the pin next to the first extension is circled and marked 2.

@@ -62,7 +62,7 @@ steps:
     image:
       src: media/shared/browser/ai-ask.svg
       alt: The browser with an article on the left and the AI panel on the right. A question is typed in the field at the bottom of the panel. The round button with an arrow is circled.
-    tip: It asks you to sign in, and you have no account? Stop here and read on. The other steps need no account.
+    tip: There is no button, or it asks you to sign in and you have no account? Read on without it. The other steps need no account.
     warning: AI is sometimes wrong, also about a page that it has just read. When it matters, read the page yourself.
   - title: What it can see
     text: |
@@ -86,7 +86,7 @@ steps:
     image:
       src: media/shared/browser/ai-private.svg
       alt: Two browser windows, each with the AI panel open. On the left a bank page with a card and a password, marked with a red cross. On the right an article, marked with a green tick.
-    warning: Never type passwords, card numbers, ID numbers or bank codes into the panel. No AI needs them.
+    warning: Never type passwords, card numbers, ID numbers or PIN codes into the panel. No AI needs them.
     confirm: false
   - title: 'AI that clicks for you: an agent'
     text: |
