@@ -1,6 +1,6 @@
 ---
 id: 08-part-photo
-status: review
+status: published
 order: 8
 group: work
 title: Sugedusios detalės ar klaidos kodo nuotrauka – paklauskite DI, kas tai
@@ -13,8 +13,8 @@ level: intermediate
 #   https://help.openai.com/lt-lt/articles/8400551-chatgpt-image-inputs-faq
 # - ChatGPT works in Lithuania and has Lithuanian menus: https://help.openai.com/en/articles/8357869-chatgpt-supported-languages
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
-# Pictures of the AI app (steps 2-5) are "picture coming" cards until a person captures them:
-# capture/manual/08-part-photo.md. Write the button names of steps 2-3 in bold once they are seen on a real screen.
+# Pictures of the AI app (steps 2-5) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# Real screenshots are an option: capture/manual/08-part-photo.md. Write the button names of steps 2-3 in bold once they are seen on a real screen.
 short:
   - Telefone atsidarykite DI programėlę, pavyzdžiui, ChatGPT, ir paspauskite fotoaparato arba pliuso ženklą.
   - Ryškiai nufotografuokite detalę, jos etiketę arba klaidos kodą ekranėlyje.
@@ -36,8 +36,8 @@ steps:
 
       Šalia teksto laukelio paspauskite pliuso ženklą **+**.
     image:
-      src: media/lt/08-part-photo/coming.webp
-      alt: Paveikslėlis dar ruošiamas.
+      src: media/shared/ai/chat-plus.svg
+      alt: DI programėlės teksto laukelis. Jo kairėje apibrėžtas pliuso ženklas.
     tip: Nuotraukoms pridėti dažniausiai reikia nemokamos paskyros. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
   - title: Nufotografuokite
     text: |
@@ -47,8 +47,8 @@ steps:
 
       Nuotrauką jau turite? Tada meniu vietoj fotoaparato pasirinkite nuotraukų galeriją.
     image:
-      src: media/lt/08-part-photo/coming.webp
-      alt: Paveikslėlis dar ruošiamas.
+      src: media/shared/ai/chat-camera.svg
+      alt: Virš pliuso ženklo atsidaręs meniu. Apibrėžta pirmoji jo eilutė su fotoaparatu. Antroji eilutė su paveikslėliu – nuotraukų galerija.
   - title: Parašykite klausimą
     text: |
       Prie nuotraukos parašykite: **Kas tai? Kas dažniausiai genda ir ką tikrinti pirmiausia?**
@@ -57,8 +57,8 @@ steps:
 
       Paspauskite siuntimo mygtuką – rodyklę šalia teksto laukelio.
     image:
-      src: media/lt/08-part-photo/coming.webp
-      alt: Paveikslėlis dar ruošiamas.
+      src: media/shared/ai/chat-photo-question.svg
+      alt: Nuotrauka pridėta teksto laukelyje. Skaičiumi 1 pažymėtas po ja parašytas klausimas, skaičiumi 2 – apvalus siuntimo mygtukas. Mikrofono ženklas – jo kairėje.
     tip: Rašyti nepatogu? Paspauskite mikrofono ženklą ir klausimą pasakykite balsu.
   - title: Klauskite toliau
     text: |
@@ -70,8 +70,8 @@ steps:
 
       Atsakymas per sudėtingas? Parašykite: **Paaiškink paprasčiau.**
     image:
-      src: media/lt/08-part-photo/coming.webp
-      alt: Paveikslėlis dar ruošiamas.
+      src: media/shared/ai/chat-ask-more.svg
+      alt: DI atsakymas ir apačioje – teksto laukelis dar vienam klausimui. Laukelis apibrėžtas.
   - title: Pasitikrinkite prieš užsakydami
     text: |
       DI gali suklysti: supainioti panašias detales arba parašyti numerį, kurio nėra.

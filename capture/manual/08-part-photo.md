@@ -1,7 +1,8 @@
-# Lesson 8 (photo of a broken part or an error code): screens a person must capture
+# Lesson 8 (photo of a broken part or an error code): real screenshots (optional)
 
-Rules and what to do with each file: [ai-app.md](ai-app.md). Until then steps 2 to 5 show the
-"picture coming" card.
+Steps 2 to 5 show wordless drawings of a generic AI app (`public/media/shared/ai/`), the same in
+every language; the lesson is complete with them. A person can replace a drawing with a real
+screenshot of the app. Rules and what to do with each file: [ai-app.md](ai-app.md).
 
 Have ready: a part with a label, or a display with an error code, that you may photograph
 (your own; no serial number that leads to a person).

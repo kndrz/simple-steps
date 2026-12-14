@@ -1,6 +1,6 @@
 ---
 id: 08-part-photo
-status: review
+status: published
 order: 8
 group: work
 title: "Photo of a broken part or an error code: ask AI what it is"
@@ -11,8 +11,8 @@ level: intermediate
 # - Photos are added with the "+" next to the message field; free accounts have a daily limit on uploads:
 #   OpenAI Help, https://help.openai.com/en/articles/8555545-file-uploads-faq
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
-# Pictures of the AI app (steps 2-5) are "picture coming" cards until a person captures them:
-# capture/manual/08-part-photo.md. Translating: write the button names of steps 2-3 in bold, as your screen shows them.
+# Pictures of the AI app (steps 2-5) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# Real screenshots are an option: capture/manual/08-part-photo.md. Translating: write the button names of steps 2-3 in bold, as your screen shows them.
 short:
   - Open an AI app such as ChatGPT on your phone and press the camera or the plus sign.
   - Take a sharp photo of the part, its label or the error code on the display.
@@ -34,8 +34,8 @@ steps:
 
       Next to the text field, press the plus sign **+**.
     image:
-      src: media/en/08-part-photo/coming.webp
-      alt: Picture coming soon.
+      src: media/shared/ai/chat-plus.svg
+      alt: The text field of the AI app. The plus sign at its left end is circled.
     tip: To add a photo you usually need a free account. With a free account you can add only a few photos a day.
   - title: Take the photo
     text: |
@@ -45,8 +45,8 @@ steps:
 
       You already have a photo? Then choose the photo gallery in the menu instead of the camera.
     image:
-      src: media/en/08-part-photo/coming.webp
-      alt: Picture coming soon.
+      src: media/shared/ai/chat-camera.svg
+      alt: The menu that opened above the plus sign. Its first line, with a camera, is circled. The second line, with a small picture, is the photo gallery.
   - title: Write your question
     text: |
       Next to the photo, write: **What is this? What usually goes wrong with it, and what should I check first?**
@@ -55,8 +55,8 @@ steps:
 
       Press the send key, the arrow next to the text field.
     image:
-      src: media/en/08-part-photo/coming.webp
-      alt: Picture coming soon.
+      src: media/shared/ai/chat-photo-question.svg
+      alt: The photo is added to the text field. The number 1 marks the question written under it, the number 2 the round send key. The microphone sign is on its left.
     tip: Typing is awkward? Press the microphone sign and say your question aloud.
   - title: Ask more
     text: |
@@ -68,8 +68,8 @@ steps:
 
       The answer is too complicated? Write: **Explain it more simply.**
     image:
-      src: media/en/08-part-photo/coming.webp
-      alt: Picture coming soon.
+      src: media/shared/ai/chat-ask-more.svg
+      alt: An answer from AI and, at the bottom, the text field for one more question. The field is circled.
   - title: Check before you order
     text: |
       AI can be wrong. It can confuse two similar parts, or write a part number that does not exist.
