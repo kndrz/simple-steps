@@ -98,6 +98,7 @@ A screen no script can reach gets a drawing too:
 | `shared/email/` | A generic sign-up page: the code from a text message, the long page of terms |
 | `shared/browser/` | A generic browser: its add-ons (the puzzle key, a store page, the window that says what an add-on may see, pin, remove) and its AI panel (what it reads, an agent at work, the stop key, the switch in the settings) |
 | `shared/safety/`, `shared/how-to-use/` | Passwords, scams, calls; this website's own screen |
+| `shared/ai-basics/` | Lessons 13 to 15. Ideas about AI, not screens: how it picks the next word, what it is good and bad at, where your words go, what never to type; an agent at work (a pointer with a small four-point star means "AI does this by itself"), its stop key, its question before it acts; four AI apps as four plain shapes (never a company's sign), an offer to pay, a setting switched off |
 
 Rules for a new drawing (a unit test fails on letters; the rest is for the reviewer):
 - No letters and no digits except our marks 1, 2 and 3. Text is grey or dark lines.

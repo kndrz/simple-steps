@@ -20,6 +20,13 @@ forks should read **Changed** and **Removed** before pulling).
   instead of "picture coming" cards, so no lesson waits for a test account and a translation needs
   no new pictures for them. Real screenshots can still replace a drawing: `capture/manual/` lists
   them as optional work.
+- Three lessons in the new group "Get to know AI", in Lithuanian and English: what AI is and how far
+  to trust it (13), AI agents (14) and which AI to choose (15: a short, fair "if you ... then ..."
+  guide that leads to the lesson for each app). Sources and the day they were checked are in the
+  front matter (`reviewed: 2026-12-14`). Country facts sit in tips: real ones in Lithuanian, "Adapt
+  for your country" in the English template (lesson 13 step 9, lesson 15 step 4).
+- Wordless drawings for lessons 13 to 15 in a new folder, `public/media/shared/ai-basics/` (21 files):
+  ideas instead of screens, an agent at work, four AI apps as four plain shapes.
 - Lessons can say when their facts were last checked: `reviewed: 2026-12-14` in the front matter
   (optional; for lessons about other companies' apps). `npm run lessons:check` gives a hint once
   that day is over 6 months old. A hint only: the gate never fails because time passed
