@@ -84,6 +84,9 @@ steps:
     confirm: false                           # optional: no "I did it" tick on steps with nothing to do
 ```
 
+`explain:` (optional, on the lesson and on any step) adds the "Explain it simply" key:
+[Explain it simply](#explain-it-simply).
+
 - **Pictures and clips:** `npm run capture` makes them from real pages ([CAPTURE.md](CAPTURE.md)).
   Other companies' screenshots go in `public/third-party/<lang>/<id>/` with a `.license` file and
   a `credit:` line. Size budget: pictures ≤ 120 KB, clips ≤ 2 MB per 30 s.
@@ -98,6 +101,52 @@ steps:
 - **Placeholders** from the config: `{{site.name}}`, `{{operator.email}}` … ([TRANSLATING.md](TRANSLATING.md#placeholders)).
 - **Plain language:** one action per step, sentences under ~20 words, the button word in **bold**
   exactly as on screen ([TRANSLATING.md](TRANSLATING.md#writing-for-beginners-of-any-age)).
+
+### Explain it simply
+
+Some ideas stay abstract even in the short version: what AI is, why every account needs its own
+password. For those a lesson can carry one everyday comparison. The learner sees a plain key,
+**Explain it simply**, under the short version; it opens a drawing and a few lines. It is closed
+until they ask, and nothing remembers that they did.
+
+<img src="screenshots/explain-panel-phone-light.png" alt="A phone with the explanation open: the heading Put simply, a drawing of a person asking a helper who stands in front of bookshelves and hands over three answers, one of them wrong, then four short lines and the Close the explanation key." width="260">
+
+```yaml
+short:
+  - …
+explain:                                     # optional
+  image: media/shared/explain/ai-helper.svg  # a wordless drawing, the same file in every language
+  alt: A person asks a question at a counter. A helper in front of full bookshelves hands over three answers. Two have a green tick, one has a red cross.
+  lines:                                     # 2 to 4 short sentences
+    - AI is like a helper who has read a whole library.
+    - You ask in your own words. It answers at once, in plain words too.
+    - It answers from what it remembers. Now and then an answer is wrong, and it sounds just as sure.
+    - So check anything that matters in a second place.
+steps:
+  - title: Switch on a second lock
+    text: |
+      …
+    explain:                                 # the same three lines on a step: the key sits under its text
+      image: media/shared/explain/second-lock.svg
+      alt: …
+      lines:
+        - …
+```
+
+- **Compare, do not repeat.** The lines name one thing from everyday life (a counter, a key, a
+  door) and say what follows from it. They are not the short version in smaller words.
+- **One comparison, all the way.** If a password is a key, the account is a door and the thief
+  copies the key. Do not switch pictures halfway.
+- **True where it matters.** A comparison leaves things out; it must not teach something false.
+  Say where the comparison stops if that is the part people get hurt by ("it can be wrong").
+- **Same voice as the rest:** adult, plain, sentences under ~20 words, no "easy", no "don't worry".
+- **The drawing** is an SVG in `public/media/shared/explain/`, drawn in the style, colours and
+  size written down in [DESIGN.md](../DESIGN.md#explain-simply-illustrations): an everyday scene
+  with no letters in it, light and dark in one file. Use one that is there, or add one (copy a
+  file from the folder and redraw it); a unit test checks the rules a machine can check.
+- **`alt`** says what the drawing shows, for someone who cannot see it, in every language.
+- Use it where it helps, not on every lesson: a lesson that is only "press here, then there"
+  needs no comparison.
 
 See it while you write: `npm run dev` → `http://localhost:4321/lessons/<id>/` (default language) or
 `http://localhost:4321/<lang>/lessons/<id>/` (any other).
@@ -114,6 +163,9 @@ check what a machine can):
   in the same order, the same picture or clip in the same step and the same `confirm: false` and
   `needs:` lines. Change the steps in one language, change them in all (or set the others back to
   `draft: true`). `lessons:check` (rule `structure`) and a unit test check this.
+- [ ] **Same explanations.** Where the default language has `explain:` (on the lesson or on a
+  step), every language has it, with the same `image`; `alt` and `lines` are translated.
+  `lessons:check` (rule `structure`) checks this.
 - [ ] **Same media file names.** A step's picture is `<step>.webp` (clip: `<step>.mp4`, `.webm`,
   `.vtt`, `-poster.webp`) in every language; only the folder differs (`media/<lang>/`,
   `third-party/<lang>/`). A unit test checks the names.
@@ -170,6 +222,8 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |
 | `translatedFrom` names a language that lacks the lesson | |
 | other steps than the default language: another count or order, other media file names, a lost `confirm: false` or `needs:` | a tip or warning the default language has (or lacks) |
+| `explain:` without `alt`, with fewer than 2 or more than 4 `lines`, or with a picture that is not an SVG in `media/shared/` | a line of an explanation over 20 words, its alt text over 200 characters |
+| `explain:` that the default language has and a translation lacks (or the other way round), or with another drawing | |
 
 For drafts the errors are listed as reminders. For `published` lessons they fail the gate,
 and the build itself refuses to publish them (so no host can serve a broken lesson).

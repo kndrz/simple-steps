@@ -90,6 +90,11 @@ yourself") has no screen to show. It gets a drawing from `public/media/shared/`:
 rings, ticks, crosses and numbers, so **one file serves every language** and a translation needs
 no new picture.
 
+The drawings behind the **Explain it simply** key (`public/media/shared/explain/`) are something
+else: an everyday scene instead of a screen, with their own style, colours and a dark version in
+the same file. Their rules: [DESIGN.md](../DESIGN.md#explain-simply-illustrations); how a lesson
+uses one: [LESSONS.md](LESSONS.md#explain-it-simply).
+
 A screen no script can reach gets a drawing too:
 
 | Folder | What is drawn |

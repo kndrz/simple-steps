@@ -25,6 +25,9 @@ facts from one country (rewrite them for yours, don't translate them), `# Transl
 that must change together. The rules a lesson keeps in every language:
 [translation-ready checklist](LESSONS.md#translation-ready-checklist).
 
+A lesson or a step with an `explain:` block (the "Explain it simply" key) has two more things to
+translate: see ["Explain it simply"](#explain-it-simply) below.
+
 ## Writing for beginners of any age
 
 The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are an adult who knows their own trade and has simply not needed a computer yet. Nobody should feel ashamed for being here.
@@ -41,6 +44,30 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
   Replace it with the facts of your country (where to report a scam, the tax office's phone number,
   free legal advice), checked with official sources. Keep it a tip, in the same step.
 
+## "Explain it simply"
+
+Some lessons (and some steps) have an `explain:` block: an everyday comparison that opens when the
+learner presses **Explain it simply** (the key's own words are `explain.open` in your
+`locales/<lang>.json`). You translate two things and leave one:
+
+```yaml
+explain:
+  image: media/shared/explain/own-keys.svg   # leave: one wordless drawing for every language
+  alt: Three doors, each with its own key …   # translate: what the drawing shows
+  lines:                                      # translate: 2 to 4 short sentences
+    - A password is a key. Your email, your bank and every other account are doors.
+    - If one key fits every door, a single copy opens them all.
+```
+
+- The comparison must work in your language and country. A key and a door do everywhere. If one
+  does not (a shop nobody has, a saying that means something else), write the lines so they fit
+  the same drawing, or ask upstream for another drawing. Do not point to another picture in one
+  language only: `lessons:check` stops that.
+- You may use fewer or more lines than the original, between 2 and 4.
+- Keep the words of the lesson: if the lesson says "account", the explanation says "account".
+- No drawing needs remaking: there are no letters in them, and they turn dark with the dark theme
+  by themselves.
+
 ## Translation-ready checklist
 
 The lessons are written so that you only translate text. Keep it that way (the full list is in
@@ -53,6 +80,8 @@ translation has drifted from the original):
 - [ ] Button names in **bold** are the words **your** screen shows. Look at the re-made picture, or
       at the app in your language; for this website's own buttons, copy them from `locales/<lang>.json`.
 - [ ] Never put words into a picture: rings, arrows and numbers only. The words are in your text.
+- [ ] Every `explain:` block of the original is in your file, with the same `image:`; its `alt`
+      and `lines` are in your language.
 - [ ] A tip, or a sentence in brackets inside a tip, that starts with "Adapt for your country:" is
       a place for a fact of your country (where to report a scam, a phone number). Replace it with
       the real fact, and put your source in a comment at the top of the file. The `# Country:`

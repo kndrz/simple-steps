@@ -55,7 +55,7 @@ through `scripts/in-container.sh`), the same image contributors and `.devcontain
 | `src/lib/` | Config, schema, content loading, lesson rules, i18n, URLs, templates, progress store | developers |
 | `src/pages/` | Routes: `[...lang]/` (home), `[...lang]/lessons/[lesson]/[step]`, `…/done`, `…/print`, `[...lang]/start`, `[...lang]/who`, `[...lang]/[page]`; `[legacy]/[...rest]` forwards old addresses | developers |
 | `src/components/`, `src/layouts/`, `src/styles/` | The look ([DESIGN.md](../DESIGN.md)) | developers |
-| `src/scripts/` | Small browser scripts (progress, tick, zoom, video, help). Everything works without them | developers |
+| `src/scripts/` | Small browser scripts (progress, tick, zoom, video, help, "Explain it simply"). Everything works without them | developers |
 | `scripts/` | Command-line tools: `setup`, `new-locale`, `new-lesson`, `lessons-check`, `i18n-status`, `check-dist`, `check-media`, `check-doc-links`, `fork-test`, `prepare-pages`, `deploy-pages.sh`, `screenshots` | developers |
 | `capture/` | Makes lesson pictures and clips from the real pages ([CAPTURE.md](CAPTURE.md)) | authors |
 | `server/`, `deploy/` | The optional progress backend: PocketBase hooks and migrations, its image, and the Docker Compose file + `.env.example` to run it ([FORKING.md](FORKING.md#optional-turn-on-saving-progress)) | operators who turn saving on |
