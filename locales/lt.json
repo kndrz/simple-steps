@@ -104,6 +104,11 @@
     "printHint": "Visi žingsniai popieriuje – pasidėkite šalia savęs.",
     "close": "Grįžti prie žingsnio"
   },
+  "explain": {
+    "open": "Paaiškinti paprastai",
+    "title": "Paprastai tariant",
+    "close": "Užverti paaiškinimą"
+  },
   "print": {
     "title": "{title}: visi žingsniai",
     "intro": "Atsispausdinkite šį puslapį ir pasidėkite šalia savęs.",

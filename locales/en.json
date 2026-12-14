@@ -104,6 +104,11 @@
     "printHint": "All the steps on paper, to keep next to you.",
     "close": "Back to the step"
   },
+  "explain": {
+    "open": "Explain it simply",
+    "title": "Put simply",
+    "close": "Close the explanation"
+  },
   "print": {
     "title": "{title}: all the steps",
     "intro": "Print this page and keep it next to you.",
