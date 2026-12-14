@@ -15,6 +15,14 @@ forks should read **Changed** and **Removed** before pulling).
   lesson 21 says which built-in AI is offered in the country ("Adapt for your country" in English).
 - Wordless drawings of a generic browser, its add-ons and its AI panel
   (`public/media/shared/browser/`). No company's screen is copied.
+- Four lessons in the new group "Get to know AI", in Lithuanian and English: start with ChatGPT
+  (16), Gemini (17), Claude (18) and Copilot (19). Each has the same eight steps: open it, sign up
+  for free, first question, voice, a photo, switch off training on your chats, a temporary chat,
+  delete chats. Button names come from each company's help pages (sources and the date in the
+  front matter, `reviewed: 2026-12-14`); `capture/manual/ai-providers.md` lists what a person
+  still has to check on a real screen.
+- Wordless drawings for these lessons (`public/media/shared/ai/chat-sign-up.svg`, `chat-voice.svg`,
+  `chat-training-off.svg`, `chat-temporary.svg`, `chat-delete.svg`).
 - **All 13 lessons are published with every step, in Lithuanian and English.** Steps whose screens
   no script can reach (an AI app, the code sent to a phone, the terms page) show wordless drawings
   instead of "picture coming" cards, so no lesson waits for a test account and a translation needs

@@ -94,7 +94,8 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    scammers use, where to report a scam, who answers questions about invoices, free legal advice,
    which sign-in codes never go into a chat, from what age each AI app may be used) and every
    sentence in brackets that starts the same way (the last tip of lesson 6), the
-   examples in lessons 8 to 12 a tradesperson in your country would recognise, and
+   examples in lessons 8 to 12 a tradesperson in your country would recognise, the button names
+   in lessons 16 to 19 (as the AI apps show them in your language), and
    `footer.notAffiliated` in `locales/es.json` (the companies your lessons mention). Each lesson's
    [translation-ready checklist](LESSONS.md#translation-ready-checklist) says where country facts sit.
    Lesson 2 (logging in on this website) shows its steps only where logging in is switched on
