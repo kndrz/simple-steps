@@ -70,6 +70,36 @@ async function addLearners(page) {
   await page.goto(`${base}who/`);
 }
 
+/**
+ * readme.png: three phone screens side by side (home, a lesson's short version, a step in the
+ * dark theme), only what fits on the screen, for the top of the README.
+ */
+async function readmeBanner(browser) {
+  const screens = [
+    ['', 'light'],
+    [workLesson ?? lesson, 'light'],
+    [`${lesson}2/`, 'dark'],
+  ];
+  const pictures = [];
+  for (const [path, colorScheme] of screens) {
+    const ctx = await browser.newContext({ ...devices['Pixel 7'], deviceScaleFactor: 2, colorScheme, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto(base + path);
+    await page.waitForLoadState('networkidle');
+    pictures.push((await page.screenshot()).toString('base64'));
+    await ctx.close();
+  }
+  const ctx = await browser.newContext({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const imgs = pictures.map((p) => `<img src="data:image/png;base64,${p}">`).join('');
+  await page.setContent(
+    `<body style="margin:0;padding:24px;background:#f1f0ef;display:flex;gap:24px;justify-content:center">${imgs}</body>
+     <style>img{width:360px;border-radius:24px;border:2px solid #21201c}</style>`,
+  );
+  await page.locator('body').screenshot({ path: `${out}/readme.png` });
+  await ctx.close();
+}
+
 const server = spawn('npx', ['astro', 'preview', '--host', '127.0.0.1', '--port', String(port), '--ignore-lock'], {
   stdio: 'ignore',
   detached: true,
@@ -104,6 +134,7 @@ try {
       await ctx.close();
     }
   }
+  await readmeBanner(browser);
   await browser.close();
   console.log(`screenshots in ${out}/ (${strings.meta.langName})`);
 } finally {
