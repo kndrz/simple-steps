@@ -30,7 +30,9 @@ Big text and big keys stay: they help everyone, and they are never mentioned as 
 Tone: a sturdy everyday tool, the kind you would keep in a workshop. Amber on near-black ink
 (the colours of a tape measure or a warning label), warm grey paper, plain words, nothing cute.
 No gradients, no shadows other than the key edge, no decoration that could be mistaken for a
-control, no stock pictures of people.
+control, no stock pictures of people. The one place with a little play in it is the drawing behind
+"Explain it simply" ([Explain-simply illustrations](#explain-simply-illustrations)), and it is
+shown only when asked for.
 
 ## What comes from the design library
 
@@ -133,7 +135,8 @@ company's screen), always in the light palette, so they read the same in the dar
 ## Motion
 
 - A key sinks 5px when pressed (100 ms). A tick fills (160 ms). A dialog fades in (220 ms), the help
-  sheet slides up on a phone (300 ms). The end-of-lesson tick draws once (600 ms). Nothing else moves.
+  sheet and the "Explain it simply" sheet slide up on a phone (300 ms). The end-of-lesson tick draws
+  once (600 ms). Nothing else moves; the drawings never do.
 - Nothing moves by itself: no carousels, no auto-advance, no video that starts alone, no timers.
 - `prefers-reduced-motion`: slides become 100 ms fades, the key does not sink (colour still changes).
 
@@ -150,6 +153,9 @@ company's screen), always in the light palette, so they read the same in the dar
   not repeated on every screen; repeating it would sound like there is something to be ashamed of.
 - The short version of a lesson is 3 to 5 lines that are useful on their own: what to do, the
   exact words to say to AI, and the one thing to be careful about.
+- The key to the everyday comparison is called "Explain it simply": what the learner asks for, in
+  their own words. Never "for beginners", "for dummies" or "like I'm five". Its lines compare, they
+  do not repeat the short version in smaller words.
 - Numbers stay with their word: "Step 3", "5 min." use a non-breaking space (`\u00a0` in the JSON).
 - Facts sit side by side, each with its own icon; never glued with dots or dashes.
 
@@ -161,7 +167,8 @@ Lucide, stroke 2, sized `1.25em` beside a label. Icons that are already in the l
 Added for this site (library candidates): `zoom-in`, `zoom-out`, `printer`, `rotate-ccw`
 ("show me again"), `lightbulb` (tip), `footprints` (number of steps), `languages`, `clipboard-list`
 (the short version; not a lightning bolt, which says "electricity" to anyone in a trade),
-`hourglass` (steps still being written), and the pictures a lesson group can ask for in
+`hourglass` (steps still being written), `shapes` ("Explain it simply": a few plain shapes, like
+its drawings), and the pictures a lesson group can ask for in
 `groups.yaml`: `door-open` (start), `wrench` (work), `shield-check` (safety).
 Arrows flip in right-to-left languages (`.icon-dir`). Icons are decorative (`aria-hidden`); the
 word next to them is the name.
@@ -184,6 +191,8 @@ word next to them is the name.
 - "Stuck?" opens a sheet over the step: send this step to a helper (the device's own share sheet,
   or the link is copied), print the whole lesson, go back to the step. Without JavaScript it is a
   plain section at the end of the page.
+- A step whose idea needs a comparison (`explain:` on the step) has a plain key under its text,
+  "Explain it simply". It opens the same sheet as on the lesson's first page (below).
 - Wide screens: picture left, words and keys right, so a step fits without scrolling.
 
 **End of lesson:** one green tick that draws once, all stones green, one plain sentence, and one
@@ -196,6 +205,16 @@ minute". Under it one giant amber key, "Show me step by step" (or "Continue from
 the minutes and the list of steps. A lesson whose steps are not written yet (`draft: true`) shows
 its short version, an honest note, a plain key to the next lesson and a link back to the list; it
 has no player, end or print page, so nobody lands on an empty step.
+
+**"Explain it simply"** (a lesson or a step with `explain:`): one plain key with the `shapes` icon,
+at the foot of the short version's sheet (on a step: under its text). It opens a sheet named "Put
+simply": one drawing, the same idea in 2 to 4 everyday sentences, and an amber "Close the
+explanation" key that stays in sight while the sheet scrolls. On a phone the sheet comes from the
+bottom; on a wide screen the drawing sits left of the lines, so nothing scrolls on a laptop. It is
+a native `<dialog>`: focus goes to its heading and stays inside, Escape or a press beside it
+closes, focus returns to the key. Without JavaScript the key is a `<details>` that unfolds the same
+content under it and stays down while it is open. Closed on every visit: nothing is remembered,
+so nobody is marked as someone who asked. The print sheet shows the explanation open.
 
 **Home:** a headline, who it is for in one line, one giant amber key, and next to it three promises
 on a plain sheet (no account, progress is not sent anywhere, no ads). Under them every lesson by name,
@@ -221,6 +240,75 @@ only its short version says "Half a minute. Only the short version, for now."
 first: "No, keep" comes first, "Yes, remove" is the only red-outlined key on the site. Stays on the device.
 
 **Print:** each step with a box to tick by pen, the picture and the tips, black on white.
+
+## Explain-simply illustrations
+
+The drawings behind "Explain it simply": one idea as a scene from everyday life, for someone to
+whom the short version is still too abstract. One wordless SVG per idea, shared by every language:
+`public/media/shared/explain/`. They are not step pictures (those show a screen and where to
+press, [docs/CAPTURE.md](docs/CAPTURE.md)).
+
+Three directions were drawn for the same idea ("what is AI": a helper who has read a whole library
+answers at once, and is sometimes wrong) and compared at phone size, light and dark:
+
+<img src="docs/screenshots/explain-styles.png" alt="The same idea in three styles, each in the light and the dark theme and as a small phone-size picture: A, a flat scene at a counter with two people, bookshelves and three answer cards; B, a hand-drawn line sketch with one amber accent; C, isometric bookcases and a desk without people." width="800">
+
+| Direction | Verdict |
+|---|---|
+| **A. Flat everyday scene**, ink outlines, people like game pieces | **Chosen.** At 170px you still see who asks, who answers and that one answer in three is wrong. Colour does jobs the site already teaches (green tick, red cross, amber = look here). 11 KB. |
+| B. Hand-drawn line with one accent colour | Warm, but thin marks fade at phone size, one accent cannot say right and wrong, and the wobble comes from a filter that browsers draw differently. |
+| C. Isometric objects | No people, so nobody stands in for the learner; many small lines turn to noise on a phone; the biggest file and the hardest style for a contributor to draw. |
+
+**The rules of the chosen style**
+
+- **A scene, not a diagram.** A place every adult knows without a computer: a counter, a shelf, a
+  door, a key, a lock. One idea per drawing, four to seven things in it, read in two seconds.
+  No boxes and arrows, and no screens.
+- **Canvas:** 800 × 600 (4:3), the drawing's own background edge to edge, at most 20 KB.
+- **Line:** ink outline 6 units wide with round joins on people and on what the drawing is about.
+  Scenery (shelves, doors, walls) gets a soft grey line of 3 to 4 units, so it stays behind.
+  Flat fills. No gradients, no shadows, and no thick bottom edge: that is the sign of a key.
+- **People are game pieces:** a round head on a bell-shaped body, two dots for eyes, a short line
+  for a mouth. No hair, skin colour, age, gender or clothes, so nobody is "not me".
+  **You are blue.** **A program (AI) is amber with a rounded-square head:** a helper, not a
+  person, and never a robot with antennas. Anyone else is grey; someone up to no good is dark
+  grey with a cap and a straight mouth.
+- **Amber is the one thing the explanation is about** (the AI helper, the keys, the second lock).
+  The same job the marker has in the interface: look here.
+- **A green tick or a red cross in a round badge** says right or safe, wrong or lost. Never by
+  colour alone: the sign is inside the badge.
+- **No letters and no digits.** A question mark in a speech bubble is a sign, not a word. Whatever
+  needs words goes in `alt` and `lines`, per language.
+- **A little dry humour is welcome** (the wrong answer is handed over as surely as the right
+  ones). Not welcome: babies, animals, mascots, robots, faces that laugh or cry, sparkles, brains,
+  light bulbs, magic wands; and nothing that is not the same everywhere: flags, money signs, hand
+  gestures, national or religious symbols, a house or a uniform of one country.
+
+**Colour roles.** The same Radix steps as the site, written out in the file (a picture cannot read
+the page's tokens). Light colours are attributes on the shapes; one `<style>` block,
+`@media screen and (prefers-color-scheme: dark)`, swaps them by class (`f-ink` = fill, `s-ink` =
+stroke, and so on). A printer, or a browser that ignores the block, shows the light drawing.
+
+| Role (class) | Light | Dark | Job |
+|---|---|---|---|
+| `plate` | sand-3 `#f1f0ef` | sand-3 `#222221` | the drawing's own background |
+| `ink` | sand-12 `#21201c` | sand-12 `#eeeeec` | outline of people and of the subject; eyes |
+| `line` | sand-9 `#8d8d86` | sand-10 `#7c7b74` | soft outline of scenery |
+| `paper` | sand-1 `#fdfdfc` | sand-6 `#3b3a37` | faces, hands, cards, speech bubbles |
+| `tone1`, `tone2` | sand-5 `#e2e1de`, sand-7 `#cfceca` | sand-5 `#31312e`, sand-7 `#494844` | scenery: walls, shelves, doors, floors |
+| `shade` | sand-11 `#63635e` | sand-1 `#111110` | a stranger's clothes, a dark opening |
+| `amber` | amber-9 `#ffc53d` | the same | the one thing the explanation is about |
+| `blue` | blue-8 `#5eb1ef` | blue-8 `#2870bd` | you |
+| `green` | green-11 `#218358` | green-11 `#3dd68c` | right, safe (with a tick) |
+| `red` | red-11 `#ce2c31` | red-10 `#ec5d5e` | wrong, lost (with a cross) |
+| `mark` | sand-1 `#fdfdfc` | sand-1 `#111110` | the tick or the cross on a badge |
+
+Soft blue or green book spines in the scenery are `blue` / `green` at 40% opacity.
+
+To add a drawing, copy one from the folder, keep its `<style>` block, and draw with these colours
+and classes only. `tests/unit/explain-drawings.test.ts` fails on a letter, a colour outside the
+table, a missing dark palette, a link to anywhere, or a file over 20 KB. The lesson side
+(`explain:` in the front matter): [docs/LESSONS.md](docs/LESSONS.md#explain-it-simply).
 
 ## Rules to keep when adding a screen
 
@@ -290,3 +378,9 @@ speaker pass over the Lithuanian texts fixed about 30 points.
   `languages`, `clipboard-list`, `hourglass`, `door-open`, `wrench`, `shield-check`.
 - **"Keys, marker, stones"** as a pattern set for first-time users of any age (own work, this file).
 - **"Short version first"** as a content pattern: 3 to 5 useful lines, then one key to the full steps.
+- **"Counter scenes"**: the explain-simply illustration style above (own work, CC BY 4.0 with the
+  lesson content): game-piece people, ink outline on the subject, soft line on scenery, colour by
+  role, light and dark in one SVG; with the four first drawings in `public/media/shared/explain/`.
+- **"Explain it simply"** as a content pattern: one plain key, one wordless drawing, 2 to 4 lines
+  of everyday comparison, closed until asked for.
+- **Lucide name** for the vocabulary: `shapes` (explain simply).
