@@ -47,15 +47,20 @@ mkdir -p node_modules
 
 args=(run --rm --init --pull=never
   -v "$root:/work" --security-opt label=disable
-  # Hides a host node_modules; the entrypoint fills it with links to the image's dependencies.
-  --tmpfs /work/node_modules:rw,exec,mode=1777
   -w /work
   # Chromium needs more shared memory than the 64 MB default.
   --shm-size=1g
   # Settings the scripts read, passed only when set on the host.
   -e CI -e GITHUB_ACTIONS -e NOINDEX -e SITE_CONFIG -e PW_PORT)
+# An empty tmpfs hides a host node_modules (maybe built for another OS); the entrypoint fills it
+# with links to the image's dependencies. Podman would copy the host's in first (tmpcopyup): off.
+tmpfs=/work/node_modules:rw,exec,mode=1777
 if [ "$engine" = podman ]; then
-  # Rootless: your user is pwuser (uid 1001) inside, so files on the mount stay yours.
+  tmpfs+=,notmpcopyup
+fi
+args+=(--tmpfs "$tmpfs")
+if [ "$engine" = podman ] && [ "$(podman info --format '{{.Host.Security.Rootless}}')" = true ]; then
+  # Rootless podman: your user is pwuser (uid 1001) inside, so files on the mount stay yours.
   args+=(--userns=keep-id:uid=1001,gid=1001 --user 1001:1001)
 else
   args+=(--user "$(id -u):$(id -g)" -e HOME=/tmp/home)
