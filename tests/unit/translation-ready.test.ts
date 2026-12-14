@@ -63,7 +63,7 @@ describe('translation-ready lessons', () => {
 });
 
 describe('no words in shared pictures', () => {
-  const svgs = walk('public/media/shared').filter((f) => f.endsWith('.svg'));
+  const svgs: string[] = walk('public/media/shared').filter((f: string) => f.endsWith('.svg'));
 
   it('finds the shared drawings', () => expect(svgs.length).toBeGreaterThan(0));
 
@@ -88,7 +88,7 @@ describe('capture scripts work for any language', () => {
     expect(code).not.toMatch(/(getByText|getByLabel|getByPlaceholder)\(\s*['"`]/);
     expect(code).not.toMatch(/(hasText|name)\s*:\s*['"`][^'"`]*\p{L}/u);
     expect(code).not.toMatch(/\.fill\(\s*['"`][^'"`]*\p{L}/u);
-    // No letters beyond a-z: words of one language.
-    expect(code).not.toMatch(/[^\x00-\x7F→←…–—·×✓]/u);
+    // No letters beyond a-z (ą, é, я …): words of one language.
+    expect(code).not.toMatch(/[^\P{L}a-zA-Z]/u);
   });
 });
