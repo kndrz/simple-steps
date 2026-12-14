@@ -24,6 +24,19 @@ const video = z
   })
   .refine((v) => v.mp4 || v.webm, 'a video needs an mp4 or a webm file');
 
+/**
+ * "Explain it simply": the same idea as an everyday comparison, opened on request (DESIGN.md,
+ * "Explain-simply illustrations"). Optional on a lesson and on any step.
+ */
+export const explainSchema = z.object({
+  /** A wordless drawing under public/media/shared/: one SVG file for every language. */
+  image: publicPath.regex(/^media\/shared\/[\w./-]+\.svg$/, 'a wordless SVG drawing under media/shared/ (the same file in every language)'),
+  /** What the drawing shows, in the lesson's language. */
+  alt: z.string().min(1),
+  /** The comparison in 2 to 4 short everyday sentences; **bold** is allowed. */
+  lines: z.array(z.string().min(1)).min(2).max(4),
+});
+
 export const stepSchema = z.object({
   title: z.string().min(1),
   /** Plain language. Blank line = new paragraph; **bold** for button names. */
@@ -34,6 +47,8 @@ export const stepSchema = z.object({
   warning: z.string().optional(),
   /** The "I did it" tick under the step. Set false on steps that only explain something. */
   confirm: z.boolean().default(true),
+  /** A key under the step's text, "Explain it simply": this step's idea as a drawing and a few plain lines. */
+  explain: explainSchema.optional(),
 });
 
 /** A short lowercase name, e.g. "start" or "work". */
@@ -95,6 +110,11 @@ export const lessonSchema = z
      */
     short: z.array(z.string().min(1)).min(3).max(5),
     /**
+     * A key under the short version, "Explain it simply": the lesson's idea as an everyday
+     * comparison, a wordless drawing and 2 to 4 plain lines. Closed until the learner asks.
+     */
+    explain: explainSchema.optional(),
+    /**
      * True while the steps are not written yet: only the short version is published (no player).
      * Not the same as `status: draft`, which keeps the whole lesson out of production builds.
      */
@@ -140,3 +160,4 @@ export const pageSchema = z.object({
 export type Lesson = z.infer<typeof lessonSchema>;
 export type Group = z.infer<typeof groupsSchema>['groups'][number];
 export type Step = z.infer<typeof stepSchema>;
+export type Explain = z.infer<typeof explainSchema>;
