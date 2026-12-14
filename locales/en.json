@@ -137,7 +137,7 @@
     "noScript": "This browser can't show names here. All the lessons still work."
   },
   "footer": {
-    "notAffiliated": "This website is not affiliated with or endorsed by Google, OpenAI or any other company it mentions. Gmail is a trademark of Google LLC. ChatGPT is a trademark of OpenAI.",
+    "notAffiliated": "This website is not affiliated with or endorsed by Google, OpenAI, Anthropic, Microsoft or any other company it mentions. Gmail and Gemini are trademarks of Google LLC. ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic. Copilot is a trademark of the Microsoft group of companies.",
     "licenses": "Website code: MIT licence. Lesson texts: CC BY 4.0. Screenshots of other companies' apps are shown for teaching (quotation) and are not covered by these licences.",
     "thirdParty": "Licences of the font, icons and colours",
     "contact": "Contact:",
