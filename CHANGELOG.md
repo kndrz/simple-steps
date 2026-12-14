@@ -78,6 +78,9 @@ forks should read **Changed** and **Removed** before pulling).
   lessons 8 to 12 (`coming.webp`, `capture/lib/manual.ts`) and `cap.placeholders()` are gone.
 - **Forks:** `npm run capture` has nothing to do for lessons 3 to 12 (drawings only). To use a real
   screenshot in place of a drawing, change that step in every language of your site together.
+- The printed progress card fits one A4 sheet again now that there are 20 lessons: the list runs
+  down two columns and the QR code sits under it. A finished lesson shows a dark tick on paper
+  (printers leave out background colours, so the old filled box printed empty).
 
 ### Fixed
 - Lessons list with very big text on a phone: the "Steps: 10" line under a lesson no longer sticks

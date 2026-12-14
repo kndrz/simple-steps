@@ -330,12 +330,13 @@
   .word-code {
     font-size: 20pt;
   }
+  /* Printers leave out background colours: a dark tick in an empty box shows on any paper. */
   .card-lessons li[data-done='true']::before {
     border-color: #000;
-    background: #000;
+    background: none;
   }
   .card-lessons li[data-done='true']::after {
-    border-color: #fff;
+    border-color: #000;
   }
 }
 
