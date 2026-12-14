@@ -24,6 +24,8 @@ export interface CheckContext {
   lessonExists(lang: string, id: string): boolean;
   /** Is there a page (privacy, terms …) with this slug for `lang`? */
   pageExists(lang: string, slug: string): boolean;
+  /** The day of the check, for `reviewed:` (left out: now). */
+  today?: Date;
 }
 
 export interface LessonInput {
@@ -40,6 +42,9 @@ export interface LessonInput {
  * an empty mark file next to it: <picture>.placeholder. A published lesson may not have any.
  */
 export const PLACEHOLDER_MARK = '.placeholder';
+
+/** `reviewed:` older than this many months gets a hint: other companies' apps change that fast. */
+export const REVIEW_MONTHS = 6;
 
 /** Plain-language limits (hints, not errors). */
 export const READABILITY = { sentenceWords: 20, stepWords: 80, altChars: 200 };
@@ -96,12 +101,32 @@ export function sentences(markdown: string): string[] {
 
 export const wordCount = (text: string) => text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
+/** A date as it is written in a lesson: 2026-12-14. */
+const isoDay = (d: Date) => d.toISOString().slice(0, 10);
+
+/**
+ * Why a lesson's `reviewed:` day needs a look, or undefined: it is over REVIEW_MONTHS old (apps,
+ * menus, prices and age rules change), or it is a day that has not come yet (a typo).
+ */
+export function reviewProblem(reviewed: Date | undefined, today = new Date()): string | undefined {
+  if (!reviewed) return undefined;
+  if (isoDay(reviewed) > isoDay(today)) return `reviewed: ${isoDay(reviewed)} is a day that has not come yet`;
+  const due = new Date(reviewed);
+  due.setUTCMonth(due.getUTCMonth() + REVIEW_MONTHS);
+  if (isoDay(today) <= isoDay(due)) return undefined;
+  return `facts last checked on ${isoDay(reviewed)}, over ${REVIEW_MONTHS} months ago: check them against the real apps and pages, then set reviewed: to that day`;
+}
+
 export function checkLesson({ lang, folder, lesson, body }: LessonInput, ctx: CheckContext): Issue[] {
   const issues: Issue[] = [];
   const add = (level: Level, rule: string, where: string, message: string) => issues.push({ rule, level, where, message });
   const id = lesson.id;
 
   if (id !== folder) add('error', 'id', 'lesson', `id is "${id}" but the folder is "${folder}": they must be the same`);
+
+  // A hint, never an error: a day passing must not break a build that was green the day before.
+  const stale = reviewProblem(lesson.reviewed, ctx.today);
+  if (stale) add('warning', 'reviewed', 'lesson', stale);
 
   // Media: present, in this language's folders, within the conventions.
   const own = new RegExp(`^(media/(${escapeRegExp(lang)}|shared)/|media/[^/]+$|third-party/${escapeRegExp(lang)}/)`);

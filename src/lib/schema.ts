@@ -49,6 +49,12 @@ export const LESSON_NEEDS = ['progressSync', 'emailCodeLogin'] as const;
 /** A lesson id: two digits and a short name, the same in every language, e.g. "01-email". */
 export const LESSON_ID = /^\d{2}-[a-z0-9-]+$/;
 
+/**
+ * A day, written 2026-12-14. Astro's YAML reader hands such a value over as a date, the
+ * command-line tools as text: both are accepted, anything else (a year alone, "last spring") is not.
+ */
+const day = z.union([z.date(), z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'a day written as 2026-12-14')]).pipe(z.coerce.date());
+
 export const lessonSchema = z
   .object({
     /** Same id (and folder name) in every language, e.g. "01-email". */
@@ -69,6 +75,12 @@ export const lessonSchema = z
         rev: z.string().regex(/^[0-9a-f]{7,40}$/, 'a git commit hash'),
       })
       .optional(),
+    /**
+     * The day somebody last checked this lesson's facts against the real thing (another company's
+     * app, its menus, prices, age rules). For lessons whose facts go stale; leave it out for the
+     * others. `npm run lessons:check` gives a hint once it is over 6 months old (REVIEW_MONTHS).
+     */
+    reviewed: day.optional(),
     /** Place inside its group (smaller comes first). Unique per language. */
     order: z.number().int().min(0),
     /** Which group of the lessons list it belongs to: an id from content/<lang>/groups.yaml. */

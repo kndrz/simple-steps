@@ -32,6 +32,12 @@ Two more lines in the front matter decide whether the steps are shown:
 | `draft: true` | The steps are not written yet: only the short version is shown, everywhere. |
 | `needs: emailCodeLogin` | The steps need a part of the site that a deployment can switch off (`site.config.yaml` › `features`). While it is off, only the short version is shown. Lesson 2 (logging in on this website) has it. |
 
+And one line is for facts that go stale:
+
+| Line | Meaning |
+|---|---|
+| `reviewed: 2026-12-14` | The day somebody last checked the lesson against the real thing. For lessons about other companies' apps (their menus, free plans, age rules, privacy switches change every few months); leave it out elsewhere. Over 6 months old: `lessons:check` gives a hint ([Keeping facts fresh](#keeping-facts-fresh)). |
+
 ## 1. Start: `npm run new-lesson`
 
 ```bash
@@ -57,6 +63,7 @@ id: 13-send-a-photo        # = folder name, same in every language
 status: draft              # draft | review | published
 order: 13                  # place in the list
 group: start               # an id from content/<lang>/groups.yaml
+reviewed: 2026-12-14       # optional: the day the facts were last checked (lessons about other companies' apps)
 title: Send a photo
 summary: You send a photo from your phone to someone else.
 minutes: 10
@@ -155,6 +162,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a picture, clip, poster or captions file is missing | alt text over 200 characters |
 | media outside `media/<lang>/`, `media/shared/`, `third-party/<lang>/` | a picture outside the lesson's own folder |
 | captions that are not WebVTT, a video without a poster | `order` differs between languages |
+| | `reviewed:` is over 6 months old, or a day that has not come yet |
 | a file over the size budget | |
 | a third-party screenshot without `credit:` | |
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
@@ -206,3 +214,25 @@ A pull request that keeps `status: published`: the version on `main` stays live 
 request is merged, however long the rewrite takes. (Setting a live lesson back to `draft` on `main`
 takes it off the site; back to `review` leaves only its short version.) Translations of a changed lesson show up as outdated in
 `i18n:status`.
+
+## Keeping facts fresh
+
+A lesson about another company's app is out of date sooner than any other: a menu is renamed, a
+free plan shrinks, an age rule or a privacy switch changes. Such a lesson says when it was last
+checked:
+
+```yaml
+reviewed: 2026-12-14       # the day you compared the lesson with the real app and its help pages
+```
+
+Once that day is over 6 months old, `npm run lessons:check` lists the lesson:
+
+```
+warning  en/16-example  lesson: facts last checked on 2026-12-14, over 6 months ago: check them against the real apps and pages, then set reviewed: to that day [reviewed]
+```
+
+It is a hint, never an error: the gate does not turn red because a day passed. To clear it, open
+the sources named in the lesson's front-matter comments (`# Facts checked …`), walk through the
+steps in the real app, fix what changed in **every language**, and set `reviewed:` to that day in
+each language you checked. A translation keeps its own `reviewed:` day (a fork checks its own
+country's facts). Lessons without the line are never listed.

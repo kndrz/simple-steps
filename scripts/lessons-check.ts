@@ -11,7 +11,8 @@
  * budget), captions for every video, links between lessons, no TODO left, the source of a
  * translation exists, the same steps and media file names in every language, no raw HTML (lessons
  * and pages), outside links https only (every outside host is listed per lesson, so a reviewer
- * sees new ones), plus plain-language hints. Errors in a published lesson fail (exit 1);
+ * sees new ones), plus hints: plain language, and a `reviewed:` day that is over 6 months old
+ * (facts about other companies' apps go stale). Errors in a published lesson fail (exit 1);
  * in a draft or review lesson they are listed as reminders. Part of `npm run gate`.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';

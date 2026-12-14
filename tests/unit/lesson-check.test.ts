@@ -7,6 +7,7 @@ import {
   forStatus,
   linkTargets,
   rawHtml,
+  reviewProblem,
   sentences,
   stepShape,
   wordCount,
@@ -125,6 +126,34 @@ describe('lesson checks', () => {
   it('a video with captions, poster and files is fine', () => {
     const video = { mp4: 'media/en/01-x/clip.mp4', captions: 'media/en/01-x/clip.vtt', poster: 'media/en/01-x/poster.webp' };
     expect(run(lesson({}, { image: undefined, video }))).toEqual([]);
+  });
+
+  it('reviewed: an optional day; over 6 months old is a hint, never an error', () => {
+    const on = (today: string, reviewed?: unknown, status = 'published') =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({ reviewed, status }), body: '' }, { ...ctx, today: new Date(today) });
+    // Most lessons have no such line: nothing to say.
+    expect(on('2030-01-01')).toEqual([]);
+    // Text (the command-line tools' YAML reader) and a date (Astro's) mean the same day.
+    expect(lesson({ reviewed: '2026-12-14' }).reviewed).toEqual(new Date('2026-12-14'));
+    expect(lesson({ reviewed: new Date('2026-12-14') }).reviewed).toEqual(new Date('2026-12-14'));
+    for (const bad of ['14.12.2026', '2026-12', 'last spring', '2026-13-40', 2026, true, null]) {
+      expect(() => lesson({ reviewed: bad }), String(bad)).toThrow();
+    }
+    // Six months to the day is still fine; the day after is a hint that names the day.
+    expect(on('2026-12-14', '2026-12-14')).toEqual([]);
+    expect(on('2027-06-14', '2026-12-14')).toEqual([]);
+    const late = on('2027-06-15', '2026-12-14');
+    expect(late.map((i) => [i.rule, i.level, i.where])).toEqual([['reviewed', 'warning', 'lesson']]);
+    expect(late[0]?.message).toContain('2026-12-14');
+    // A published lesson stays buildable: the gate that was green yesterday is green today.
+    expect(forStatus(late, 'published').some((i) => i.level === 'error')).toBe(false);
+    expect(on('2028-01-01', '2026-12-14', 'draft').map((i) => i.rule)).toEqual(['reviewed']);
+    // A day that has not come yet is a typo.
+    expect(on('2026-12-14', '2027-12-14').map((i) => i.rule)).toEqual(['reviewed']);
+    expect(reviewProblem(new Date('2027-12-14'), new Date('2026-12-14'))).toContain('not come yet');
+    // The end of a month: 31 August + 6 months never lands before the end of February.
+    expect(reviewProblem(new Date('2026-08-31'), new Date('2027-02-28'))).toBeUndefined();
+    expect(reviewProblem(new Date('2026-08-31'), new Date('2027-03-04'))).toContain('2026-08-31');
   });
 
   it('draft and review: errors become reminders', () => {

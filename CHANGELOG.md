@@ -20,6 +20,10 @@ forks should read **Changed** and **Removed** before pulling).
   instead of "picture coming" cards, so no lesson waits for a test account and a translation needs
   no new pictures for them. Real screenshots can still replace a drawing: `capture/manual/` lists
   them as optional work.
+- Lessons can say when their facts were last checked: `reviewed: 2026-12-14` in the front matter
+  (optional; for lessons about other companies' apps). `npm run lessons:check` gives a hint once
+  that day is over 6 months old. A hint only: the gate never fails because time passed
+  (docs/LESSONS.md, "Keeping facts fresh").
 - Wordless drawings of a generic AI chat app (`public/media/shared/ai/chat-*.svg`: open, send,
   answer, shorter, ask more, plus sign, camera menu, photo with a question, copy, typed notes), of
   pasting on a phone and photographing a sheet (`…/ai/paste.svg`, `photo-document.svg`) and of a

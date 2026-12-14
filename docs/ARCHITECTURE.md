@@ -68,7 +68,7 @@ through `scripts/in-container.sh`), the same image contributors and `.devcontain
 
 - **`src/lib/config.ts`** reads `site.config.yaml` (or `$SITE_CONFIG`) and validates it with Zod.
   Nothing else in `src/` knows a site name, domain, operator or language.
-- **`src/lib/schema.ts`** is the content model: lesson (id, status, translatedFrom, needs, steps with
+- **`src/lib/schema.ts`** is the content model: lesson (id, status, translatedFrom, reviewed, needs, steps with
   image/video/tip/warning/confirm) and page. `src/content.config.ts` loads both collections.
 - **`src/lib/content.ts`** gives pages their lessons and pages per language: leaves out what is not
   `published` (unless `npm run dev` / `SHOW_DRAFTS=true`), falls back to the default language and
