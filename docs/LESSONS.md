@@ -17,7 +17,7 @@ flowchart LR
 | Status | Where it shows | Who moves it on |
 |---|---|---|
 | `draft` | `npm run dev` only, with a striped **Not published yet** band | the author, when `lessons:check` shows no errors |
-| `review` | the same; and preview builds (`SHOW_DRAFTS=true npm run build`) for reviewers. On the public site: only its **short version**, with the note "the step-by-step version is still being written" | a maintainer, after a native speaker read it and every picture is real |
+| `review` | the same; and preview builds (`SHOW_DRAFTS=true npm run build`) for reviewers. On the public site: only its **short version**, with the note "the step-by-step version is still being written" | a maintainer, after a native speaker read it and no "picture coming" card is left |
 | `published` | the public site, after merge + gate + deploy | nobody: it is live |
 
 A draft or review **translation** never hides a lesson: learners of that language see the
@@ -80,6 +80,10 @@ steps:
 - **Pictures and clips:** `npm run capture` makes them from real pages ([CAPTURE.md](CAPTURE.md)).
   Other companies' screenshots go in `public/third-party/<lang>/<id>/` with a `.license` file and
   a `credit:` line. Size budget: pictures ≤ 120 KB, clips ≤ 2 MB per 30 s.
+- **A step with no screen a script can reach** (an idea, an AI app, a code sent to a phone) shows a
+  wordless drawing shared by every language: `src: media/shared/ai/chat-send.svg`
+  ([the list and the rules](CAPTURE.md#drawings-without-words)). No test account is needed, so
+  such a lesson can be published at once.
 - **Videos** need `captions:` (WebVTT) and a `poster:`.
 - **Links to other lessons or pages:** `[the passwords lesson](lesson:03-passwords)`,
   `[step 3](lesson:03-passwords/3)`, `[privacy](page:privacy)`. Never `/lessons/…` or `/en/lessons/…`:
@@ -153,7 +157,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | captions that are not WebVTT, a video without a poster | `order` differs between languages |
 | a file over the size budget | |
 | a third-party screenshot without `credit:` | |
-| a "picture coming" card where a real picture must be (`capture/manual/<id>.md` lists them) | |
+| a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
 | a `TODO` left anywhere | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |
 | `translatedFrom` names a language that lacks the lesson | |
@@ -164,8 +168,8 @@ and the build itself refuses to publish them (so no host can serve a broken less
 
 ## 4. Review: pull request
 
-Set `status: review`, commit, open a pull request (the template has the checklist). A lesson whose
-pictures are not all real yet stays in `review` too, also on `main`: the public site then shows
+Set `status: review`, commit, open a pull request (the template has the checklist). A lesson that
+still has a "picture coming" card stays in `review` too, also on `main`: the public site then shows
 its short version only. Reviewers:
 
 - a **native speaker** reads it aloud: is every step one clear action? would a beginner know where to press?

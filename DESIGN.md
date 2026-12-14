@@ -112,13 +112,15 @@ One family, weights 400 / 600 / 750 / 800. Sizes are in `rem`, and `1rem` is 20p
 
 Line height 1.55 for text, 1.15 for titles; lesson text is at most about 60 characters wide
 (`--measure`). No capitals-only labels, no italics for meaning, no text drawn into pictures that
-all languages share (lesson pictures are screenshots per language, made by `npm run capture`).
+all languages share (lesson pictures are screenshots per language, made by `npm run capture`, or
+wordless drawings that every language shares, `public/media/shared/`).
 
 **Pointing in screenshots** (`capture/`, [docs/CAPTURE.md](docs/CAPTURE.md)): the marker again. A
 thick amber ring with an ink line on both sides around the thing to press, an amber arrow with an
-ink edge, numbered amber badges like the current stone, and at most one short label ("Press here")
-from `locales/<lang>.json`. Captures are 800 × 600 at 1.5× (a tablet-sized single column, readable
-when shrunk), light theme.
+ink edge, numbered amber badges like the current stone, and never a word. Captures are 800 × 600
+at 1.5× (a tablet-sized single column, readable when shrunk), light theme. The shared drawings
+use the same ring and numbers on simple grey shapes (a generic phone, browser or AI app, no
+company's screen), always in the light palette, so they read the same in the dark theme.
 
 ## Shape, space, targets
 

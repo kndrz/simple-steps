@@ -1,9 +1,12 @@
-# Screens of an AI app (lessons 8 to 12): how a person captures them
+# Screens of an AI app (lessons 8 to 12): how a person captures them (optional)
 
-The AI app's website turns scripts away, and adding a photo needs an account. So
-`npm run capture` only writes a "picture coming" card for these steps
-(`public/media/<lang>/<lesson-id>/coming.webp`), and a person captures the real screens, once per
-language. Each lesson has its own list of screens: `capture/manual/<lesson-id>.md`.
+The AI app's website turns scripts away, and adding a photo needs an account. So these steps show
+wordless drawings of a generic AI app (`public/media/shared/ai/`), the same in every language, and
+`npm run capture` has nothing to do for these lessons. The lessons are complete with the drawings.
+
+A person can replace a drawing with a real screen of the app, in every language of the site
+together ([README.md](README.md) says why). Each lesson has its own list of screens:
+`capture/manual/<lesson-id>.md`.
 
 ## Rules
 
@@ -38,11 +41,8 @@ language. Each lesson has its own list of screens: `capture/manual/<lesson-id>.m
      credit: ChatGPT is a trademark of OpenAI.
    ```
 4. In the step text, write the names of the keys **in bold, exactly as your screen shows them**.
-   Until the screens are captured, the text names keys by their sign ("the plus sign", "the arrow").
+   With the drawings, the text names keys by their sign ("the plus sign", "the arrow").
 5. `npm run gate`.
 
-When no step points at `coming.webp` any more, delete `public/media/<lang>/<lesson-id>/coming.webp`
-and its mark file `coming.webp.placeholder`
-(`npm run capture` then writes nothing for that lesson) and set `status: published` once a native
-speaker has read the lesson ([docs/LESSONS.md](../../docs/LESSONS.md)). Delete the test account when
-all lessons are done.
+The shared drawing stays in `public/media/shared/ai/`: other lessons use it. Delete the test
+account when you are done.

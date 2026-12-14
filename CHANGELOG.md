@@ -8,11 +8,19 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
-- Lessons with all their steps, in Lithuanian and English: 3 (safe passwords) and 4 (spotting scams)
-  are published; 8 to 12 (AI for work: part photo, price quote, client reply, explain a document;
-  and "is this a scam?") are in `review` until a person captures the AI app's screens
-  (`capture/manual/`). Country facts sit in tips: real ones in Lithuanian, "Adapt for your country"
-  in the English template.
+- **All 13 lessons are published with every step, in Lithuanian and English.** Steps whose screens
+  no script can reach (an AI app, the code sent to a phone, the terms page) show wordless drawings
+  instead of "picture coming" cards, so no lesson waits for a test account and a translation needs
+  no new pictures for them. Real screenshots can still replace a drawing: `capture/manual/` lists
+  them as optional work.
+- Wordless drawings of a generic AI chat app (`public/media/shared/ai/chat-*.svg`: open, send,
+  answer, shorter, ask more, plus sign, camera menu, photo with a question, copy, typed notes), of
+  pasting on a phone and photographing a sheet (`…/ai/paste.svg`, `photo-document.svg`) and of a
+  generic sign-up page (`…/email/phone-code.svg`, `terms-agree.svg`). No company's screen is copied.
+- Lessons with all their steps, in Lithuanian and English: 3 (safe passwords), 4 (spotting scams)
+  and 8 to 12 (AI for work: part photo, price quote, client reply, explain a document; and "is this
+  a scam?"). Country facts sit in tips: real ones in Lithuanian, "Adapt for your country" in the
+  English template.
 - Wordless drawings shared by every language (`public/media/shared/safety/`, `…/ai/`).
 - One pinned container image for every build and check (`Containerfile`: Playwright's image for our
   `@playwright/test`, Node from `.nvmrc`, dependencies from the lockfile). `scripts/in-container.sh
@@ -26,8 +34,7 @@ forks should read **Changed** and **Removed** before pulling).
 - docs/GOOD-FIRST-ISSUES.md: small, well-described tasks for a first contribution.
 - Lessons with steps, in Lithuanian and English: 1 (create an email address), 2 (save your progress:
   log in here), 5 (your first question to AI), 6 (photo of a letter: ask AI), 7 (a message to family
-  or friends). Lesson 2 is published; the others are in `review` until a person has captured the
-  screens no script can reach (`capture/manual/`).
+  or friends).
 - `lessons:check` rule `structure`: a language with other steps, media file names or ticks than the
   default language is an error; rule `placeholder`: a "picture coming" card blocks publishing. More
   translation-ready unit tests: pictures named by step, capture scripts free of any fixed language,
@@ -35,7 +42,7 @@ forks should read **Changed** and **Removed** before pulling).
 - `needs: emailCodeLogin` in a lesson's front matter: its steps are shown only where that part of
   the site is switched on (lesson 2); otherwise the short version.
 - Capture: a second copy of the site with switches on for lessons that need it, made-up people for
-  login screens, `cap.placeholders()` for steps only a person can capture.
+  login screens, `cap.placeholder()` for a page that did not open this time.
 
 ### Changed
 - README rewritten: short, with the CI status, a quick start in the container and fresh screenshots.
@@ -49,6 +56,10 @@ forks should read **Changed** and **Removed** before pulling).
   re-made without it. Lesson pictures are named after their step (`3.webp`).
 - A "picture coming" card now has a mark file next to it (`<step>.webp.placeholder`); a published
   lesson may not contain one, and a later capture run never overwrites a real picture with a card.
+  A card is now only what a capture run leaves when a page did not open: the shared card of
+  lessons 8 to 12 (`coming.webp`, `capture/lib/manual.ts`) and `cap.placeholders()` are gone.
+- **Forks:** `npm run capture` has nothing to do for lessons 3 to 12 (drawings only). To use a real
+  screenshot in place of a drawing, change that step in every language of your site together.
 
 ## [0.1.0] - 2026-12-14
 

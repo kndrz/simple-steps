@@ -1,14 +1,24 @@
-# Pictures a person must make
+# Real pictures a person can make (optional)
 
 Scripts make every picture they can reach (`npm run capture`, [docs/CAPTURE.md](../../docs/CAPTURE.md)).
-Some screens need a person: a phone that receives a code, a conversation with an AI app, a sheet of
-paper on a table. Each lesson with such steps has a list here: `capture/manual/<lesson-id>.md`.
-Until the real picture exists, the step shows a "picture coming" card and the lesson stays in
-`status: review`: `npm run lessons:check` lists every card that is left, and a published lesson
-may not have any.
+Some screens are out of their reach: a phone that receives a code, a conversation with an AI app, a
+sheet of paper on a table. Those steps show a **wordless drawing** from `public/media/shared/`
+(a generic AI app, a generic sign-up page), the same in every language. So every lesson is
+complete and can be published without anybody's test account.
 
-Lessons 8 to 12 (the AI app on a phone, with a test account) share one card per lesson and have
-their own rules: [ai-app.md](ai-app.md).
+A real picture can replace a drawing later. That is optional work for a person. Each lesson with
+such steps has a list of what the real pictures must show: `capture/manual/<lesson-id>.md`.
+Lessons 8 to 12 (the AI app on a phone, with a test account) have their own rules:
+[ai-app.md](ai-app.md).
+
+Every language shows the same picture in the same step (`npm run lessons:check`, rule
+`structure`). So replace a drawing in **all languages of the site in one pull request**, each
+with its own screenshot.
+
+A "picture coming" card is another thing: `npm run capture` writes one when a page it usually
+reaches did not open this time (lesson 1, steps 1 to 6). Run it again later, or make that picture
+by hand by the rules below. `npm run lessons:check` lists every card that is left, and a published
+lesson may not have any.
 
 ## Rules for every picture
 
@@ -36,11 +46,12 @@ their own rules: [ai-app.md](ai-app.md).
      SPDX-FileCopyrightText: OpenAI (ChatGPT web page), captured 2026-12-20
      SPDX-License-Identifier: LicenseRef-Quotation
      ```
-   - our own photo or drawing → `public/media/<lang>/<lesson-id>/<step>.webp` (it replaces the card).
-2. Delete the card and its mark: `public/media/<lang>/<lesson-id>/<step>.webp` (when the real picture
-   went to `third-party/`) and `<step>.webp.placeholder`.
-3. In `content/<lang>/lessons/<lesson-id>/index.md`, point the step at the picture, describe it in
-   `alt:`, and for another company's screen add the trademark line:
+   - our own photo → `public/media/<lang>/<lesson-id>/<step>.webp`.
+2. A "picture coming" card of that step, if there is one, goes away with its mark:
+   `public/media/<lang>/<lesson-id>/<step>.webp` (when the real picture went to `third-party/`) and
+   `<step>.webp.placeholder`. A shared drawing stays where it is: other lessons use it.
+3. In `content/<lang>/lessons/<lesson-id>/index.md`, point the step at the picture (it pointed at
+   `media/shared/…svg`), describe it in `alt:`, and for another company's screen add the trademark line:
    ```yaml
    image:
      src: third-party/<lang>/05-first-ai-question/1.webp
@@ -49,8 +60,8 @@ their own rules: [ai-app.md](ai-app.md).
    ```
 4. Read the step text against the real screen: every **bold** word must be the word on the screen,
    in this language. Fix the text where it differs.
-5. `npm run lessons:check -- --lesson <lesson-id>`: no card left → set `status: published` in the
-   pull request. Then `npm run gate`.
+5. `npm run lessons:check -- --lesson <lesson-id>`: no error (same picture names in every language,
+   no card left). Then `npm run gate`.
 
 A later `npm run capture` never overwrites a real picture: it only refreshes cards (files that still
 have a `.placeholder` mark next to them).
