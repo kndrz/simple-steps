@@ -1,16 +1,88 @@
 ---
 id: 12-scam-check
-status: published
+status: review
 order: 12
 group: safe
 title: "Is this a scam? Check a message or a call with AI"
 summary: A strange text message, email or call. Before you press or pay anything, get a second opinion in a minute.
 minutes: 10
 level: beginner
-draft: true
+# Facts checked 2026-12-14:
+# - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
+# Pictures of the AI app (steps 3-5) are "picture coming" cards until a person captures them:
+# capture/manual/12-scam-check.md.
+# Translating: step 7 has an "Adapt for your country" tip (where to report a scam). Write Copy and
+# Paste in bold as your phone shows them.
 short:
   - Do not press the link, do not call back and do not hurry. Scams always hurry you.
   - 'Copy the message into AI, or describe the call, and ask: "Is this a scam? What are the warning signs?"'
   - AI can be wrong, both ways. If it is about money, call the bank or the company yourself, on the number from their official website.
   - Never give codes or passwords to anyone. Not to a caller, and not to AI either.
+steps:
+  - title: First, press nothing
+    text: |
+      You got a strange message, email or call? Do not press the link, do not answer and do not call back.
+
+      The message will not go away. Checking takes a minute, and scammers count on you being in a hurry.
+    image:
+      src: media/shared/safety/scam-message.svg
+      alt: A message on a phone. The number 1 marks an unknown sender, 2 marks a line with a clock, 3 marks a blue link with a red cross next to it.
+    confirm: false
+  - title: Copy the text of the message
+    text: |
+      Hold your finger on the message until a menu appears. Choose **Copy** or the sign with two small sheets.
+
+      Keep your finger on the text, not on the link.
+
+      It was a call? Then there is nothing to copy. You will describe it in your own words in step 4.
+    image:
+      src: media/shared/ai/copy-message.svg
+      alt: A message on a phone with a finger held on it. In the menu that appeared above it, the copy sign with two small sheets is circled.
+  - title: Paste the text into the AI app
+    text: |
+      Open an AI app such as ChatGPT. You have not used it yet? First go through [the lesson about your first question](lesson:05-first-ai-question).
+
+      Hold your finger in the text field and choose **Paste**.
+    image:
+      src: media/en/12-scam-check/coming.webp
+      alt: Picture coming soon.
+    warning: Before you send, delete your ID number, card number and account number from the text. Never write passwords or PIN codes to AI.
+  - title: Ask if it is a scam
+    text: |
+      Under the pasted text, write: **Is this a scam? What are the warning signs? What should I do?**
+
+      Describe a call in your own words: who called, what they asked for, what they scared you with.
+
+      Then press the send key, the arrow next to the text field.
+    image:
+      src: media/en/12-scam-check/coming.webp
+      alt: Picture coming soon.
+  - title: Read the answer
+    text: |
+      AI will list what is suspicious in the message. For example: the hurry, a strange link, a request to pay or to say a code.
+
+      You did not understand something? Ask more, for example: **Explain it more simply.**
+    image:
+      src: media/en/12-scam-check/coming.webp
+      alt: Picture coming soon.
+    confirm: false
+  - title: When it is about money, check for yourself
+    text: |
+      AI cannot see who really sent the message. It can be wrong both ways. It can call a real message a scam, and a scam a real message.
+
+      If the message is about money, call the bank or the company yourself. Take the number from your card or from the official website, not from the message.
+    image:
+      src: media/shared/safety/call-back.svg
+      alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone where this number is dialled.
+  - title: If it is a scam
+    text: |
+      Do not answer the message. Block the sender.
+
+      You already pressed the link, typed your details or paid? Then act fast, as in [the last step of the lesson about scams](lesson:04-scams/8).
+    image:
+      src: media/shared/safety/act-fast.svg
+      alt: 'Three steps: 1, a call to the bank; 2, a call to the police; 3, an old key is replaced with a new one.'
+    tip: 'Adapt for your country: say where to report a fake message or website. Add the police number and the police website for reports.'
+    confirm: false
 ---
+AI is a second opinion in a minute. The decision is still yours.
