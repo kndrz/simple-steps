@@ -1,13 +1,18 @@
 ---
+# Facts checked 2026-12-14 (not learner text):
+# - ChatGPT works without an account "in supported countries, including Europe and the UK"; chats are
+#   not saved while logged out: https://help.openai.com/en/articles/9125172-how-can-i-use-chatgpt-without-an-account
+# - chatgpt.com refuses scripts (HTTP 403), so every picture is on the manual list: capture/manual/05-first-ai-question.md.
+# - ChatGPT's buttons are described by place and shape, not by name: its Lithuanian words could not be
+#   read by a script. The person who captures the pictures adds the words they see, in bold.
 id: 05-first-ai-question
-status: published
+status: review
 order: 5
 group: start
 title: Pirmasis klausimas dirbtiniam intelektui
 summary: Kas yra dirbtinis intelektas (DI) ir kaip jo ko nors paklausti paprastais žodžiais. Jokių specialių komandų, jokio „teisingo“ būdo.
 minutes: 15
 level: beginner
-draft: true
 short:
   - Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais, raštu arba balsu.
   - Atsidarykite DI programėlę, pavyzdžiui, ChatGPT, ir parašykite klausimą taip, kaip klaustumėte žmogaus.
@@ -15,13 +20,56 @@ short:
   - DI kartais klysta, nors kalba užtikrintai. Svarbius dalykus pasitikrinkite.
   - Niekada nerašykite jam slaptažodžių, kortelės numerių ar asmens kodo.
 steps:
-  - title: Kas yra dirbtinis intelektas
+  - title: Atidarykite „ChatGPT“
     text: |
-      Dirbtinis intelektas (DI) – tai programa, su kuria galima kalbėtis raštu ar balsu. Ji atsako į klausimus.
+      „ChatGPT“ – viena iš dirbtinio intelekto programėlių. Pradžiai paskyros nereikia.
 
-      (Ši pamoka dar rašoma.)
-  - title: Užduokite paruoštą klausimą
+      Naršyklės adreso eilutėje įrašykite **chatgpt.com** ir paspauskite klavišą „Enter“.
+    image:
+      src: media/lt/05-first-ai-question/1.webp
+      alt: Paveikslėlis dar ruošiamas. Jame bus „ChatGPT“ pradžios ekranas su laukeliu klausimui.
+    tip: Atsirado langas, siūlantis prisijungti? Jo apačioje paspauskite nuorodą, kuri leidžia tęsti neprisijungus.
+  - title: Parašykite klausimą
     text: |
-      (Ši pamoka dar rašoma.)
-    warning: DI kartais klysta. Svarbius dalykus pasitikrinkite.
+      Paspauskite teksto laukelį ekrano viduryje arba apačioje. Parašykite klausimą taip, kaip klaustumėte žmogaus. Pavyzdžiui:
+
+      **Kaip pašalinti kalkes iš virdulio?**
+
+      Tada paspauskite apvalų mygtuką su rodykle laukelio dešinėje.
+    image:
+      src: media/lt/05-first-ai-question/2.webp
+      alt: Paveikslėlis dar ruošiamas. Jame bus laukelis su parašytu klausimu ir mygtukas su rodykle jo dešinėje.
+    warning: Niekada nerašykite slaptažodžių, banko kortelės numerio ar asmens kodo.
+  - title: Perskaitykite atsakymą
+    text: |
+      Atsakymas atsiranda po kelių sekundžių, žodis po žodžio. Palaukite, kol tekstas sustos.
+
+      Ilgą atsakymą slinkite pirštu arba pelės ratuku.
+    image:
+      src: media/lt/05-first-ai-question/3.webp
+      alt: Paveikslėlis dar ruošiamas. Jame bus klausimas ir po juo – DI atsakymas.
+    warning: DI kartais klysta, nors rašo užtikrintai. Kai tai svarbu – sveikata, pinigai, dokumentai – pasitikrinkite kitur.
+  - title: Paprašykite trumpiau arba paprasčiau
+    text: |
+      DI prisimena, apie ką kalbate. Klausimo kartoti nereikia.
+
+      Tame pačiame laukelyje parašykite **Trumpiau.** arba **Paaiškink paprastais žodžiais.** Vėl paspauskite mygtuką su rodykle.
+    image:
+      src: media/lt/05-first-ai-question/4.webp
+      alt: Paveikslėlis dar ruošiamas. Jame bus prašymas „Trumpiau.“ ir trumpesnis DI atsakymas.
+    tip: Rašybos klaidos netrukdo. DI supras ir be lietuviškų raidžių.
+  - title: Užduokite savo klausimą
+    text: |
+      Dabar paklauskite to, kas rūpi jums. Keli pavyzdžiai:
+
+      - Ką pagaminti vakarienei iš bulvių ir kiaušinių?
+      - Kaip mandagiai atsisakyti kvietimo?
+      - Paaiškink, kas yra palūkanos.
+    image:
+      src: media/lt/05-first-ai-question/5.webp
+      alt: Paveikslėlis dar ruošiamas. Jame bus tuščias laukelis naujam klausimui po ankstesniu atsakymu.
+    tip: Neprisijungus pokalbiai neišsaugomi. Kitą kartą tiesiog pradėsite iš naujo.
 ---
+Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais. Ji atsako raštu per kelias sekundes. Specialių komandų nėra.
+
+Šią pamoką patogu skaityti viename įrenginyje, o klausimą rašyti kitame. Turite tik vieną? Atsispausdinkite pamoką – bet kuriame žingsnyje viršuje paspauskite **Įstrigote?**

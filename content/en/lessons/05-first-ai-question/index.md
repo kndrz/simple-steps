@@ -1,17 +1,76 @@
 ---
+# Facts checked 2026-12-14 (not learner text):
+# - ChatGPT works without an account "in supported countries, including Europe and the UK"; chats are
+#   not saved while logged out: https://help.openai.com/en/articles/9125172-how-can-i-use-chatgpt-without-an-account
+# - chatgpt.com refuses scripts (HTTP 403), so every picture is on the manual list: capture/manual/05-first-ai-question.md.
+# - ChatGPT's buttons are described by place and shape, not by name, so the text holds in every language.
+# Translators: if another AI app is the usual one in your country, name it in step 1 with its address,
+# say whether it needs an account, and keep the five steps.
 id: 05-first-ai-question
-status: published
+status: review
 order: 5
 group: start
 title: Your first question to AI
 summary: What AI is and how to ask it something in plain words. No special commands, no right or wrong way.
 minutes: 15
 level: beginner
-draft: true
 short:
   - AI (artificial intelligence) is a program you talk to in plain words, typed or spoken.
   - Open an AI app such as ChatGPT and write your question the way you would ask a person.
   - 'Answer too long or too complicated? Tell it so: "shorter" or "explain it simply".'
   - AI is sometimes wrong and still sounds sure. Check anything that matters.
   - Never type passwords, card numbers or ID numbers into it.
+steps:
+  - title: Open ChatGPT
+    text: |
+      ChatGPT is one of the AI apps. To start, you need no account.
+
+      In the address bar of your browser, type **chatgpt.com** and press the Enter key.
+    image:
+      src: media/en/05-first-ai-question/1.webp
+      alt: Picture coming soon. It will show the first screen of ChatGPT with the field for a question.
+    tip: A window that offers to log you in? At its bottom, press the link that lets you carry on without logging in.
+  - title: Write a question
+    text: |
+      Press the text field in the middle or at the bottom of the screen. Write your question the way you would ask a person. For example:
+
+      **How do I remove limescale from a kettle?**
+
+      Then press the round button with an arrow, on the right of the field.
+    image:
+      src: media/en/05-first-ai-question/2.webp
+      alt: Picture coming soon. It will show the field with a question typed in and the button with an arrow on its right.
+    warning: Never type passwords, your bank card number or your ID number.
+  - title: Read the answer
+    text: |
+      The answer appears after a few seconds, word by word. Wait until the text stops.
+
+      Scroll a long answer with your finger or with the mouse wheel.
+    image:
+      src: media/en/05-first-ai-question/3.webp
+      alt: Picture coming soon. It will show the question and, under it, the answer from AI.
+    warning: AI is sometimes wrong and still writes as if it were sure. When it matters (health, money, documents), check somewhere else.
+  - title: Ask for a shorter or simpler answer
+    text: |
+      AI remembers what you are talking about. You do not repeat the question.
+
+      In the same field, write **Shorter.** or **Explain it in simple words.** Press the button with the arrow again.
+    image:
+      src: media/en/05-first-ai-question/4.webp
+      alt: Picture coming soon. It will show the request "Shorter." and a shorter answer from AI.
+    tip: Spelling mistakes do not matter. AI still understands.
+  - title: Ask your own question
+    text: |
+      Now ask about something that matters to you. A few examples:
+
+      - What can I cook for dinner with potatoes and eggs?
+      - How do I politely say no to an invitation?
+      - Explain what interest on a loan is.
+    image:
+      src: media/en/05-first-ai-question/5.webp
+      alt: Picture coming soon. It will show the empty field for a new question under the last answer.
+    tip: Without logging in, your chats are not saved. Next time you simply start again.
 ---
+AI (artificial intelligence) is a program you talk to in plain words. It answers in writing within a few seconds. There are no special commands.
+
+It is easiest to read this lesson on one device and write the question on another. Only have one? Print the lesson: on any step, press **Stuck?** at the top.
