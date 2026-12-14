@@ -68,12 +68,14 @@ through `scripts/in-container.sh`), the same image contributors and `.devcontain
 
 - **`src/lib/config.ts`** reads `site.config.yaml` (or `$SITE_CONFIG`) and validates it with Zod.
   Nothing else in `src/` knows a site name, domain, operator or language.
-- **`src/lib/schema.ts`** is the content model: lesson (id, status, translatedFrom, steps with
+- **`src/lib/schema.ts`** is the content model: lesson (id, status, translatedFrom, needs, steps with
   image/video/tip/warning/confirm) and page. `src/content.config.ts` loads both collections.
 - **`src/lib/content.ts`** gives pages their lessons and pages per language: leaves out what is not
   `published` (unless `npm run dev` / `SHOW_DRAFTS=true`), falls back to the default language and
   then to other published languages (marked, with the right `lang`), runs the lesson rules on every
   published lesson once per build, fills placeholders and resolves `lesson:`/`page:` links.
+  **`src/lib/lesson-versions.ts`** (pure) decides which language version is shown and when only the
+  short version: a lesson in `review` that no language has published, or one whose `needs:` switch is off.
 - **`src/lib/lesson-check.ts`** holds the publishing rules (pure functions), shared by the build and
   `npm run lessons:check`. **`scripts/lib/lessons.ts`** holds the file layout and git helpers for the tools.
 - **`src/lib/i18n.ts`** looks up UI strings with fallback; **`src/lib/template.ts`** is the tiny

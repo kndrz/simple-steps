@@ -24,11 +24,31 @@ forks should read **Changed** and **Removed** before pulling).
   and pictures in every language, no letters in shared drawings, no words typed by capture scripts.
   Country facts are marked with a `# Country:` comment in the lesson.
 - docs/GOOD-FIRST-ISSUES.md: small, well-described tasks for a first contribution.
+- Lessons with steps, in Lithuanian and English: 1 (create an email address), 2 (save your progress:
+  log in here), 5 (your first question to AI), 6 (photo of a letter: ask AI), 7 (a message to family
+  or friends). Lesson 2 is published; the others are in `review` until a person has captured the
+  screens no script can reach (`capture/manual/`).
+- `lessons:check` rule `structure`: a language with other steps, media file names or ticks than the
+  default language is an error; rule `placeholder`: a "picture coming" card blocks publishing. More
+  translation-ready unit tests: pictures named by step, capture scripts free of any fixed language,
+  marks without words.
+- `needs: emailCodeLogin` in a lesson's front matter: its steps are shown only where that part of
+  the site is switched on (lesson 2); otherwise the short version.
+- Capture: a second copy of the site with switches on for lessons that need it, made-up people for
+  login screens, `cap.placeholders()` for steps only a person can capture.
 
 ### Changed
 - README rewritten: short, with the CI status, a quick start in the container and fresh screenshots.
 - Docs say what is true today: the Lithuanian site is served by this repository's own GitHub Pages
   (deploy mode a); capture no longer needs a `sed` after `new-locale`; links and anchors fixed.
+- **Forks:** a lesson in `status: review` that no language has published yet now keeps its **short
+  version** on the public site (before: the whole lesson was hidden). Its steps still show only in
+  `npm run dev` and preview builds. A translation in review still falls back to a published language.
+- **Forks:** pictures never carry words: the "Press here" label is gone from the capture tool
+  (`capture.pressHere` removed from `locales/*.json`; delete it from yours). Lesson 0's pictures were
+  re-made without it. Lesson pictures are named after their step (`3.webp`).
+- A "picture coming" card now has a mark file next to it (`<step>.webp.placeholder`); a published
+  lesson may not contain one, and a later capture run never overwrites a real picture with a card.
 
 ## [0.1.0] - 2026-12-14
 

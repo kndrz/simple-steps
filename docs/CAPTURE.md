@@ -28,11 +28,16 @@ It builds the site, serves it, opens a browser **in that language** (light theme
 | Our own pages | `public/media/<lang>/<lesson>/<step>.webp` (WebP, ≤ 120 KB) |
 | Clips | `<step>.mp4` (H.264) + `<step>.webm` (VP9), ≤ 2 MB per 30 s, `<step>.vtt` captions, `<step>-poster.webp` |
 | Other companies' pages | `public/third-party/<lang>/<lesson>/<name>.webp` + `<name>.webp.license` |
-| A screen that could not be captured | `public/media/<lang>/<lesson>/<name>.webp`, a "picture coming" card in that language |
+| A screen that could not be captured | `public/media/<lang>/<lesson>/<step>.webp`, a "picture coming" card in that language, with a mark file `<step>.webp.placeholder` next to it |
+
+**No words are ever drawn on a picture or a clip.** Marks are rings, arrows and numbers, so the same
+script makes the pictures of every language; what to press is said in the step text and the
+captions. Pictures are named after their step (`3.webp` for step 3) in every language.
 
 Where the words come from (nothing is typed into the scripts):
-- Labels on the pictures ("Press here", "Picture coming soon"): `locales/<lang>.json › capture`.
-- Button names the scripts look for: `locales/<lang>.json` (`player.next`, `help.open` …).
+- The two lines of the "picture coming" card: `locales/<lang>.json › capture`.
+- Button names for captions: `locales/<lang>.json` (`player.next`, `help.open` …). Things to press
+  are found by selectors and by their place on the page, never by their words.
 - **Captions: the lesson text** in `content/<lang>/lessons/<id>/index.md`. Each scene shows the sentence
   that names its button in **bold** (`Press **Next** …`), so keep button names bold when you translate.
 - Made-up people for sign-up forms: `capture/test-data.yaml` (add your language).
@@ -48,7 +53,8 @@ Where the words come from (nothing is typed into the scripts):
 4. **Review** every file: `git status`, open each picture and play each clip with its captions.
    Is the ring on the right thing? Nothing personal visible? Captions in time and in Spanish?
 5. Fix the `alt:` text of each picture in `content/es/` to say what it shows.
-6. Other companies' screens a script could not reach: follow `capture/manual/<lesson>.md`.
+6. Screens a script could not reach (they show a "picture coming" card): follow
+   `capture/manual/<lesson>.md`. A lesson with a card left cannot be published; `lessons:check` lists them.
 7. `scripts/in-container.sh npm run gate` (checks sizes, that every referenced file exists, licences, credit lines), then commit.
 
 ## Other companies' screenshots (Gmail, ChatGPT, Smart-ID …)
@@ -58,12 +64,16 @@ Allowed as a quotation to explain a step (see [LEGAL-CHECKLIST.md](LEGAL-CHECKLI
   cover anything personal with a flat box.
 - Each file gets a `.license` (the script writes it) and, in the lesson, a trademark line under the
   picture: `credit: Gmail is a trademark of Google LLC.` (a unit test requires it).
-- Many sign-up pages block scripts. The script then leaves a placeholder and the checklist in
-  `capture/manual/` says exactly what a person must capture. Scripts never finish a sign-up.
-- AI apps (lessons 8 to 12) turn scripts away and want an account for photos. Their scripts write
-  one "picture coming" card per lesson (`coming.webp`, the same name in every language) while a
-  step still points at it; a person captures the screens by `capture/manual/ai-app.md` and the
-  lesson's own list.
+- Many sign-up pages block scripts, and a script must not hold a conversation with an AI app. The
+  script then leaves a "picture coming" card and the list in `capture/manual/` says exactly what a
+  person must capture. Scripts never finish a sign-up and never log in anywhere.
+- AI apps turn scripts away and want an account for photos. Lessons 5 to 7 get one card per step
+  (`<step>.webp`), lessons 8 to 12 one card per lesson (`coming.webp`, the same name in every
+  language, while a step still points at it). A person captures the screens by the lesson's own
+  list and the shared rules: `capture/manual/README.md` (lessons 1, 5 to 7) and
+  `capture/manual/ai-app.md` (lessons 8 to 12).
+- A card is only a stand-in with a mark file next to it (`<name>.webp.placeholder`): a later run
+  refreshes cards but never overwrites a real picture (a file without the mark).
 
 ## Drawings without words
 
@@ -82,7 +92,7 @@ export default async function capture(cap: Capture) {
   const page = await cap.page();                       // fresh browser, empty progress
   await page.goto(cap.lessonUrl(2));                   // our lesson, step 2
   await cap.shot(page, '2', [                          // → public/media/<lang>/<id>/2.webp
-    { target: page.locator('.player-nav a[rel="next"]'), arrow: true, label: cap.t('capture.pressHere') },
+    { target: page.locator('.player-nav a[rel="next"]'), arrow: true },
   ]);
   await cap.clip('3', async (rec) => {                 // → 3.mp4 / 3.webm / 3.vtt / 3-poster.webp
     await rec.page.goto(cap.lessonUrl(2));
@@ -97,5 +107,18 @@ It follows the site's address rule (the default language at `/`, others under `/
 write `${cap.lang}/…` by hand.
 
 A mark: `target` (a Playwright locator), `arrow` (`true` or the side it comes from), `badge` (1, 2, 3),
-`label`, `pad`, `fit` (ring the text only). Colours are the design tokens: the amber marker with an
+`pad`, `fit` (ring the text only), `ring: false` (number or arrow only). There is no way to write words. Colours are the design tokens: the amber marker with an
 ink line, as on the site ([DESIGN.md](../DESIGN.md)). One ringed thing per picture where possible.
+
+Rules a unit test checks (`tests/unit/translation-ready.test.ts`): a script never looks for the
+words of one language (`getByText('Next')`, `hasText: 'Kitas'`), never names a language (`hl=lt`,
+`media/lt/`), and opens other companies' pages in the language of the run (`cap.lang`).
+
+**A part of the site that is switched off by default** (lesson 2, logging in): the script says
+which switches it needs, `export const features = { progressSync: true, emailCodeLogin: true }`.
+The runner then builds a second copy of the site with them on (`dist-capture/`) and the script
+answers the backend's requests itself (`page.route(`${cap.backend}/**`, …)`): no server, no real
+email. Made-up people for such screens: `testPerson(cap.lang)` (`capture/lib/people.ts`).
+
+**Steps only a person can capture:** `await cap.placeholders(['7', '8'], 'why')` writes the cards,
+and `capture/manual/<lesson>.md` says what each real picture must show ([capture/manual/README.md](../capture/manual/README.md)).

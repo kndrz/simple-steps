@@ -17,12 +17,20 @@ flowchart LR
 | Status | Where it shows | Who moves it on |
 |---|---|---|
 | `draft` | `npm run dev` only, with a striped **Not published yet** band | the author, when `lessons:check` shows no errors |
-| `review` | the same; and preview builds (`SHOW_DRAFTS=true npm run build`) for reviewers | a maintainer, after a native speaker read it |
+| `review` | the same; and preview builds (`SHOW_DRAFTS=true npm run build`) for reviewers. On the public site: only its **short version**, with the note "the step-by-step version is still being written" | a maintainer, after a native speaker read it and every picture is real |
 | `published` | the public site, after merge + gate + deploy | nobody: it is live |
 
 A draft or review **translation** never hides a lesson: learners of that language see the
 published default-language version (with a "not translated yet" note) until the translation is
-published.
+published. The short version of a lesson in review is shown only while **no** language has that
+lesson published, so the lessons list stays whole while steps and pictures are being finished.
+
+Two more lines in the front matter decide whether the steps are shown:
+
+| Line | Meaning |
+|---|---|
+| `draft: true` | The steps are not written yet: only the short version is shown, everywhere. |
+| `needs: emailCodeLogin` | The steps need a part of the site that a deployment can switch off (`site.config.yaml` › `features`). While it is off, only the short version is shown. Lesson 2 (logging in on this website) has it. |
 
 ## 1. Start: `npm run new-lesson`
 
@@ -87,27 +95,48 @@ See it while you write: `npm run dev` → `http://localhost:4321/lessons/<id>/` 
 
 ### Translation-ready checklist
 
-A lesson is written once and then lives in many languages and countries. Before `review`, check:
+A lesson is written once and then lives in many languages and countries: a translator copies
+`content/en/` and only translates text. Before `review`, check (`lessons:check` and the unit tests
+check what a machine can):
 
-- [ ] **Same steps and pictures in every language.** Once a lesson has its steps written in two
-  languages, both have the same number of steps, the same picture or clip in the same step (only
-  the `media/<lang>/` folder differs) and the same `confirm: false` steps. Change the steps in one
-  language, change them in all (or set the others back to `draft: true`). A unit test checks this.
-- [ ] **No words in pictures.** Drawings shared by all languages (`public/media/shared/`) carry no
-  letters, only shapes, arrows and step numbers (a unit test checks the SVGs). Words a picture needs
-  go in the step text or `alt`. Screenshots of the site are made per language by `npm run capture`.
-- [ ] **Capture works for any `--lang`.** A capture script (`capture/<id>.ts`) never types words:
-  labels from `locales/<lang>.json › capture`, buttons via `cap.t('player.next')`, captions from the
-  lesson text, made-up people from `capture/test-data.yaml` (a unit test checks for literal words).
-  Try it: `npm run capture -- --lang en --lesson <id> --no-video`.
+- [ ] **Same steps and pictures in every language.** The same lesson id, the same number of steps
+  in the same order, the same picture or clip in the same step and the same `confirm: false` and
+  `needs:` lines. Change the steps in one language, change them in all (or set the others back to
+  `draft: true`). `lessons:check` (rule `structure`) and a unit test check this.
+- [ ] **Same media file names.** A step's picture is `<step>.webp` (clip: `<step>.mp4`, `.webm`,
+  `.vtt`, `-poster.webp`) in every language; only the folder differs (`media/<lang>/`,
+  `third-party/<lang>/`). A unit test checks the names.
+- [ ] **No words in pictures or clips, ever.** Marks are rings, arrows and numbers, and drawings
+  shared by all languages (`public/media/shared/`) carry no letters (a unit test checks the SVGs
+  and the marking tool). Words a picture needs go in the step text, `alt` or the captions (made
+  from the step text). A machine cannot see words baked into a screenshot, so reviewers look for
+  them: this is the one rule here without a full test.
+- [ ] **Capture works for any `--lang`.** `npm run capture -- --lang <xx> --lesson <id> --no-video`
+  remakes the pictures. A capture script (`capture/<id>.ts`) never types or looks for words of its
+  own: it finds things by selectors and by their place on the page; labels come from
+  `locales/<lang>.json › capture`, buttons via `cap.t('player.next')`, captions from the lesson
+  text, made-up people from `capture/test-data.yaml`; the browser language and `hl=` come from
+  `--lang` (a unit test checks for literal words and fixed languages).
+- [ ] **Button names in the text are what that language's screen shows**, in **bold**. The
+  translator reads them off their own screen or off the re-made pictures. This website's own
+  buttons are named as `locales/<lang>.json` names them (lessons 0 and 2; a unit test compares
+  lesson 2).
+- [ ] **Plain, literal sentences** in `content/en/`: no idioms, puns, rhymes, local sayings or
+  examples only one culture knows.
 - [ ] **Country facts only in marked tips.** Anything true in one country only (a phone number to
   report fraud, an office, a national app such as an e-ID, a law, a price, a shop) goes in a step's
-  `tip:` (or a `short:` line, the title or the summary), never in a step's main text, and a comment
-  at the top of the front matter says where: `# Country: step 4 tip (where to report a scam)`. The English lesson is the template forks
-  copy, so it names no country at all (a unit test checks `content/en`); its country tips say what
-  to look up instead ("your bank's number is on the back of your card").
+  `tip:` or `warning:` (or a `short:` line, the title or the summary), never in a step's main
+  text, and a comment at the top of the front matter says where:
+  `# Country: step 4 tip (where to report a scam)`. The English lesson is the template forks copy,
+  so it names no country at all (a unit test checks `content/en`); its country tips say what to
+  look up instead ("your bank's number is on the back of your card"), or they start with "Adapt for
+  your country:" (a whole tip, or a sentence in brackets inside one) for a fork to replace with its
+  own fact. Sources go in a front-matter comment too, never in the learner's text.
 - [ ] **Translators know the tricky parts.** Anything that must change together (an example
-  password drawn in a picture, a word the learner types) gets a `# Translating:` comment.
+  password drawn in a picture, a word the learner types, letters of one alphabet) gets a
+  `# Translating:` comment.
+- [ ] **No code knows a lesson's wording:** nothing in `src/` or `capture/` depends on the words
+  of one language.
 
 ## 3. Check: `npm run lessons:check`
 
@@ -124,16 +153,20 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | captions that are not WebVTT, a video without a poster | `order` differs between languages |
 | a file over the size budget | |
 | a third-party screenshot without `credit:` | |
+| a "picture coming" card where a real picture must be (`capture/manual/<id>.md` lists them) | |
 | a `TODO` left anywhere | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |
 | `translatedFrom` names a language that lacks the lesson | |
+| other steps than the default language: another count or order, other media file names, a lost `confirm: false` or `needs:` | a tip or warning the default language has (or lacks) |
 
 For drafts the errors are listed as reminders. For `published` lessons they fail the gate,
 and the build itself refuses to publish them (so no host can serve a broken lesson).
 
 ## 4. Review: pull request
 
-Set `status: review`, commit, open a pull request (the template has the checklist). Reviewers:
+Set `status: review`, commit, open a pull request (the template has the checklist). A lesson whose
+pictures are not all real yet stays in `review` too, also on `main`: the public site then shows
+its short version only. Reviewers:
 
 - a **native speaker** reads it aloud: is every step one clear action? would a beginner know where to press?
 - a **maintainer** checks facts, screenshots (test data only, nothing personal), the principles
@@ -166,6 +199,6 @@ A translation goes through the same draft → review → published steps.
 ## Changing a published lesson
 
 A pull request that keeps `status: published`: the version on `main` stays live until the pull
-request is merged, however long the rewrite takes. (Setting a live lesson back to `draft` or
-`review` on `main` takes it off the site.) Translations of a changed lesson show up as outdated in
+request is merged, however long the rewrite takes. (Setting a live lesson back to `draft` on `main`
+takes it off the site; back to `review` leaves only its short version.) Translations of a changed lesson show up as outdated in
 `i18n:status`.

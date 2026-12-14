@@ -14,7 +14,7 @@ npm run i18n:status                    # per language: what is missing, draft or
 | File | What | Notes |
 |---|---|---|
 | `locales/<lang>.json` | Buttons, menus, short texts | Copy `en.json`. Keep the keys, translate the values. Keep `{n}`, `{total}`, `{title}`, `{name}` as they are, and keep `\u00a0` (a space that does not break the line, so "Step 3" stays together). |
-| `content/<lang>/lessons/<id>/index.md` | One lesson | Keep the folder name, `id:`, `order:` and `group:`. Translate `title`, `summary`, every line under `short:` (the short version, 3 to 5 lines), each step's `title`, `text`, `tip`, `warning`, `alt`. Leave `confirm: false` as it is (it hides the "I did it" tick on steps with nothing to do). Leave `translatedFrom` as it is. `draft: true` means the steps are not written yet: only the short version is shown (not the same as `status: draft`). When the lesson is translated and checked, change `status: draft` to `status: published` (see [LESSONS.md](LESSONS.md)). |
+| `content/<lang>/lessons/<id>/index.md` | One lesson | Keep the folder name, `id:`, `order:`, `group:` and `needs:`, the number and order of the steps and the file names of the pictures. Translate `title`, `summary`, every line under `short:` (the short version, 3 to 5 lines), each step's `title`, `text`, `tip`, `warning`, `alt`. Leave `confirm: false` as it is (it hides the "I did it" tick on steps with nothing to do). Leave `translatedFrom` as it is. `draft: true` means the steps are not written yet: only the short version is shown (not the same as `status: draft`). When the lesson is translated and checked, change `status: draft` to `status: published` (see [LESSONS.md](LESSONS.md)). |
 | `content/<lang>/groups.yaml` | The groups of the lessons list | Translate `title` and `summary`. Keep the `id` and `icon`. |
 | `content/<lang>/pages/*.md` | Privacy, terms, accessibility, imprint | Keep every `{{...}}` placeholder exactly. |
 | `public/media/<lang>/` | Your pictures, clips, captions (`.vtt`) | Made by `npm run capture -- --lang <lang>` ([CAPTURE.md](CAPTURE.md)). Captions come from the step text: keep button names in **bold**. |
@@ -40,6 +40,25 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
 - A tip that starts with **"Adapt for your country:"** is a note to you, not to the learner.
   Replace it with the facts of your country (where to report a scam, the tax office's phone number,
   free legal advice), checked with official sources. Keep it a tip, in the same step.
+
+## Translation-ready checklist
+
+The lessons are written so that you only translate text. Keep it that way (the full list is in
+[LESSONS.md](LESSONS.md#translation-ready-checklist); `npm run lessons:check` tells you when a
+translation has drifted from the original):
+
+- [ ] Same steps, in the same order. Do not merge, split, add or drop a step, a tip or a warning.
+- [ ] Same picture file names (`1.webp`, `2.webp` …); only the folder is yours (`media/<lang>/`,
+      `third-party/<lang>/`). Remake the pictures with `npm run capture -- --lang <lang>`.
+- [ ] Button names in **bold** are the words **your** screen shows. Look at the re-made picture, or
+      at the app in your language; for this website's own buttons, copy them from `locales/<lang>.json`.
+- [ ] Never put words into a picture: rings, arrows and numbers only. The words are in your text.
+- [ ] A tip, or a sentence in brackets inside a tip, that starts with "Adapt for your country:" is
+      a place for a fact of your country (where to report a scam, a phone number). Replace it with
+      the real fact, and put your source in a comment at the top of the file. The `# Country:`
+      comment there says which tips these are.
+- [ ] Examples (a first name, a dish, a word from a letter) may become ones people in your country
+      know. Keep them as plain as the original.
 
 ## Placeholders
 
