@@ -37,10 +37,12 @@ describe('dev/CI image', () => {
   });
 
   it('the build context holds only what the image copies', () => {
-    const lines = read('.dockerignore').split('\n').filter((l) => l && !l.startsWith('#'));
+    const lines = read('.dockerignore')
+      .split('\n')
+      .filter((l) => l && !l.startsWith('#'));
     expect(lines[0]).toBe('*');
     for (const src of containerfile.matchAll(/^COPY (?:--\S+ )*(.+) \S+$/gm)) {
-      for (const file of src[1].split(' ')) expect(lines).toContain(`!${file}`);
+      for (const file of (src[1] ?? '').split(' ')) expect(lines).toContain(`!${file}`);
     }
   });
 
