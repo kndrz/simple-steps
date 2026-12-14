@@ -193,7 +193,7 @@ export function checkLesson({ lang, folder, lesson, body }: LessonInput, ctx: Ch
           'error',
           'placeholder',
           `${at} › image`,
-          `public/${step.image.src} is a "picture coming" card: capture/manual/${id}.md says what the real picture must show`,
+          `public/${step.image.src} is a "picture coming" card: run the capture again or make the picture by hand (capture/manual/README.md)`,
         );
       }
     }

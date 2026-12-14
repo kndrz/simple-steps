@@ -200,7 +200,7 @@ export class Capture {
     if (thirdParty) this.license(path, thirdParty);
     else rmSync(`${path}.license`, { force: true });
     if (placeholder)
-      writeFileSync(`${path}${PLACEHOLDER_MARK}`, `Not a real picture yet: capture/manual/${this.lessonId}.md says what it must show.\n`);
+      writeFileSync(`${path}${PLACEHOLDER_MARK}`, `Not a real picture yet: run the capture again or make it by hand (capture/manual/).\n`);
     return path;
   }
 
@@ -259,11 +259,6 @@ export class Capture {
       `${name}: placeholder (${why})${src && src !== wanted ? `; the lesson points at ${src}: change it to ${wanted} and drop its credit: line` : ''}`,
     );
     return path;
-  }
-
-  /** One "picture coming" card per step a script cannot reach (capture/manual/<lesson>.md lists them). */
-  async placeholders(names: string[], why: string): Promise<void> {
-    for (const name of names) await this.placeholder(name, why);
   }
 
   /**

@@ -152,7 +152,7 @@ export default async function capture(cap: Capture) {
         await steps[name]();
         continue;
       } catch (err) {
-        blocked = `Google stopped the script at step ${name} (${String(err).split('\n')[0]}); see capture/manual/01-email.md`;
+        blocked = `Google stopped the script at step ${name} (${String(err).split('\n')[0]}); run it again later (capture/manual/README.md)`;
       }
     }
     await cap.placeholder(name, blocked);
