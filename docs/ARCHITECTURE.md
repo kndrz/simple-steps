@@ -36,8 +36,8 @@ flowchart LR
   D -. "optional (features.progressSync)" .-> B[(PocketBase backend<br/>email + finished steps)]
 ```
 
-Around it: `npm run gate` (typecheck, unit tests, media budget, `lessons:check`, build,
-`check-dist`, browser checks with axe, fork test) on every pull request, and the Deploy workflow
+Around it: `npm run gate` (typecheck, lint, unit tests, doc links, media budget, `lessons:check`,
+build, `check-dist`, browser checks with axe, fork test, backend tests) on every pull request, and the Deploy workflow
 on `main` ([DEPLOY.md](DEPLOY.md)). Both run inside one pinned container image (`Containerfile`,
 through `scripts/in-container.sh`), the same image contributors and `.devcontainer/` use.
 
@@ -56,8 +56,9 @@ through `scripts/in-container.sh`), the same image contributors and `.devcontain
 | `src/pages/` | Routes: `[...lang]/` (home), `[...lang]/lessons/[lesson]/[step]`, `…/done`, `…/print`, `[...lang]/start`, `[...lang]/who`, `[...lang]/[page]`; `[legacy]/[...rest]` forwards old addresses | developers |
 | `src/components/`, `src/layouts/`, `src/styles/` | The look ([DESIGN.md](../DESIGN.md)) | developers |
 | `src/scripts/` | Small browser scripts (progress, tick, zoom, video, help). Everything works without them | developers |
-| `scripts/` | Command-line tools: `setup`, `new-locale`, `new-lesson`, `lessons-check`, `i18n-status`, `check-dist`, `check-media`, `fork-test`, `prepare-pages`, `deploy-pages.sh` | developers |
+| `scripts/` | Command-line tools: `setup`, `new-locale`, `new-lesson`, `lessons-check`, `i18n-status`, `check-dist`, `check-media`, `check-doc-links`, `fork-test`, `prepare-pages`, `deploy-pages.sh`, `screenshots` | developers |
 | `capture/` | Makes lesson pictures and clips from the real pages ([CAPTURE.md](CAPTURE.md)) | authors |
+| `server/`, `deploy/` | The optional progress backend: PocketBase hooks and migrations, its image, and the Docker Compose file + `.env.example` to run it ([FORKING.md](FORKING.md#optional-turn-on-saving-progress)) | operators who turn saving on |
 | `tests/unit/`, `tests/e2e/` | Vitest; Playwright + axe on the built site | developers |
 | `.github/` | CI (gate → deploy), Dependabot, issue and PR templates | maintainers |
 | `Containerfile`, `.devcontainer/`, `scripts/in-container.sh` | The pinned image every build and check runs in (local, CI, Codespaces) | maintainers |
@@ -158,3 +159,5 @@ routes (`lessons`, `start`, `who`) or language codes; a unit test checks.
 | Media within budget (pictures 120 KB, clips 2 MB / 30 s) | `check:media`, `lessons:check` |
 | Exact dependency versions, no install scripts in CI, `npm audit` | `package.json`, CI |
 | Licences machine-readable | `reuse lint` in CI |
+| Every relative link and `#anchor` in the docs exists | `check:docs` in the gate |
+| Lessons ready for every language (same steps and pictures, wordless drawings) | unit test ([LESSONS.md](LESSONS.md#translation-ready-checklist)) |
