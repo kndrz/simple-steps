@@ -207,7 +207,12 @@ describe('lesson checks', () => {
     expect(found(es([step(1)], { draft: true }))).toEqual([]);
     // The reference is the default language when it has the lesson.
     expect(found(es([step(1)]), 'es')[0]?.where).toBe('en');
-    expect(stepShape(lessonSchema.parse(en).steps[0]!)).toEqual({ media: 'picture 1.webp', confirm: true, notes: 'no tip or warning' });
+    expect(stepShape(lessonSchema.parse(en).steps[0]!)).toEqual({
+      media: 'picture 1.webp',
+      confirm: true,
+      notes: 'no tip or warning',
+      explain: 'no explanation',
+    });
   });
 
   it('raw HTML in a lesson is an error (the site would show it as text)', () => {
@@ -225,6 +230,68 @@ describe('lesson checks', () => {
     expect(rules(lesson({}, { text: '[x](javascript:alert(1))' }))).toContain('link');
     expect(rules(lesson({}, { text: '[a](https://a.example/x) [m](mailto:a@b.example) [t](tel:+3706)' }))).toEqual([]);
     expect(externalHosts('[a](https://A.example/x) https://b.example/y [m](mailto:x@c.example)')).toEqual(['a.example', 'b.example']);
+  });
+
+  it('"Explain it simply": a shared wordless drawing, its description and 2 to 4 lines', () => {
+    const explain = {
+      image: 'media/shared/a.svg',
+      alt: 'A helper at a counter.',
+      lines: ['It is like a helper.', 'The helper can be wrong.'],
+    };
+    // Fine on the lesson and on a step.
+    expect(run(lesson({ explain }, { explain }))).toEqual([]);
+    // The schema refuses what cannot be shown: no description, too few or too many lines, a picture of one language.
+    for (const bad of [
+      { ...explain, alt: '' },
+      { ...explain, alt: undefined },
+      { ...explain, lines: ['One line.'] },
+      { ...explain, lines: ['1.', '2.', '3.', '4.', '5.'] },
+      { ...explain, lines: undefined },
+      { ...explain, image: 'media/en/01-x/1.webp' },
+      { ...explain, image: 'media/shared/a.png' },
+      { ...explain, image: '/media/shared/a.svg' },
+    ]) {
+      expect(() => lesson({ explain: bad }), JSON.stringify(bad)).toThrow();
+      expect(() => lesson({}, { explain: bad }), JSON.stringify(bad)).toThrow();
+    }
+    // The checks: the file exists, no TODO, links resolve, long sentences and long alt texts get a hint.
+    const missing = { ...explain, image: 'media/shared/nope.svg' };
+    expect(rules(lesson({ explain: missing }))).toEqual(['media-missing']);
+    expect(rules(lesson({}, { explain: missing }))).toEqual(['media-missing']);
+    expect(run(lesson({}, { explain: missing }))[0]?.where).toBe('step 1 › explanation › drawing');
+    expect(rules(lesson({ explain: { ...explain, lines: ['TODO write this.', 'Two.'] } }))).toEqual(['todo']);
+    expect(rules(lesson({ explain: { ...explain, alt: 'TODO' } }))).toEqual(['todo']);
+    expect(rules(lesson({ explain: { ...explain, lines: ['See [this](lesson:09-nope).', 'Two.'] } }))).toEqual(['link']);
+    expect(rules(lesson({ explain: { ...explain, lines: [`${'word '.repeat(25)}end.`, 'Two.'] } }), 'warning')).toEqual(['readability']);
+    expect(rules(lesson({ explain: { ...explain, alt: 'x'.repeat(201) } }), 'warning')).toEqual(['alt']);
+  });
+
+  it('across languages: "Explain it simply" is kept, with the same drawing', () => {
+    const explain = { image: 'media/shared/a.svg', alt: 'A helper.', lines: ['One.', 'Two.'] };
+    const other = { image: 'media/shared/b.svg', alt: 'Un ayudante.', lines: ['Uno.', 'Dos.', 'Tres.'] };
+    const found = (en: Lesson, es: Lesson) =>
+      checkAcrossLanguages(
+        [
+          { lang: 'en', lesson: en },
+          { lang: 'es', lesson: es },
+        ],
+        'en',
+      )
+        .filter((i) => i.rule === 'structure')
+        .map((i) => `${i.level} ${i.where}: ${i.message}`);
+    // Translated words and another number of lines are fine; the drawing is the same file.
+    expect(found(lesson({ explain }), lesson({ explain: { ...other, image: explain.image } }))).toEqual([]);
+    expect(found(lesson({}, { explain }), lesson({}, { explain: { ...other, image: explain.image } }))).toEqual([]);
+    // Dropped, added or another drawing: an error on the translation, for the lesson and for a step.
+    expect(found(lesson({ explain }), lesson())[0]).toContain('error es: the lesson has no explanation');
+    expect(found(lesson(), lesson({ explain }))[0]).toContain('but en has no explanation');
+    expect(found(lesson({ explain }), lesson({ explain: other }))[0]).toContain('media/shared/b.svg');
+    expect(found(lesson({}, { explain }), lesson())[0]).toContain('error es: step 1 has no explanation');
+    expect(found(lesson({}, { explain }), lesson({}, { explain: other }))[0]).toContain(
+      'step 1 has the explanation drawing media/shared/b.svg',
+    );
+    // A lesson with only its short version still has its first page: compared too.
+    expect(found(lesson({ explain }), lesson({ draft: true, steps: [] }))[0]).toContain('the lesson has no explanation');
   });
 
   it('text helpers', () => {

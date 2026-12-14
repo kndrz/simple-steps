@@ -17,6 +17,7 @@ interface Step {
   image?: { src?: string };
   video?: { src?: string; poster?: string; captions?: string };
   confirm?: boolean;
+  explain?: { image?: string };
 }
 
 const langs = contentLangs();
@@ -36,6 +37,7 @@ function shape(step: Step, lang: string) {
     poster: own(step.video?.poster),
     captions: own(step.video?.captions),
     confirm: step.confirm ?? true,
+    explain: step.explain?.image,
   };
 }
 

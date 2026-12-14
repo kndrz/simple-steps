@@ -93,13 +93,20 @@ export function translatableText(data: Record<string, unknown>, body = ''): stri
     if (typeof v === 'string') out.push(v.trim());
     else if (Array.isArray(v)) v.forEach(add);
   };
+  const explain = (v: unknown) => {
+    const e = v as Record<string, unknown> | undefined;
+    add(e?.alt);
+    add(e?.lines);
+  };
   add(data.title);
   add(data.summary);
   add(data.short);
+  explain(data.explain);
   for (const step of (data.steps as Record<string, unknown>[] | undefined) ?? []) {
     for (const key of ['title', 'text', 'tip', 'warning']) add(step[key]);
     add((step.image as Record<string, unknown> | undefined)?.alt);
     add((step.image as Record<string, unknown> | undefined)?.credit);
+    explain(step.explain);
   }
   add(body);
   return out;

@@ -3,7 +3,7 @@
  * `npm run lessons:check` (every lesson, with hints) and the build (published lessons: errors stop it).
  * Pure functions: the caller says how to look at files, so tests need no disk.
  */
-import type { Lesson, Step } from './schema';
+import type { Explain, Lesson, Step } from './schema';
 
 export type Level = 'error' | 'warning';
 
@@ -185,9 +185,21 @@ export function checkLesson({ lang, folder, lesson, body }: LessonInput, ctx: Ch
     );
   };
 
+  // "Explain it simply": the drawing exists, its description and its lines are as plain as the rest.
+  const explain = (where: string, e: Explain | undefined) => {
+    if (!e) return;
+    media(`${where} › drawing`, e.image);
+    text(`${where} › alt`, e.alt);
+    if (e.alt.length > READABILITY.altChars) {
+      add('warning', 'alt', `${where} › drawing`, `alt text has ${e.alt.length} characters (aim for ≤ ${READABILITY.altChars})`);
+    }
+    for (const [i, line] of e.lines.entries()) text(`${where}, line ${i + 1}`, line, 'block');
+  };
+
   text('title', lesson.title);
   text('summary', lesson.summary);
   for (const [i, line] of ((lesson as { short?: string[] }).short ?? []).entries()) text(`short version, line ${i + 1}`, line, 'block');
+  explain('explanation', lesson.explain);
   text('introduction', body, 'block');
 
   for (const [i, step] of lesson.steps.entries()) {
@@ -196,6 +208,7 @@ export function checkLesson({ lang, folder, lesson, body }: LessonInput, ctx: Ch
     text(`${at} › text`, step.text, 'block');
     text(`${at} › tip`, step.tip, 'block');
     text(`${at} › warning`, step.warning, 'block');
+    explain(`${at} › explanation`, step.explain);
     const words = wordCount(step.text);
     if (words > READABILITY.stepWords) {
       add('warning', 'readability', at, `${words} words: split it into two steps (aim for ≤ ${READABILITY.stepWords})`);
@@ -243,7 +256,7 @@ const fileName = (path: string | undefined) => path?.split('/').pop() ?? '';
  * language folder) and whether it has the "I did it" tick. The same in every language, so a
  * translator only translates text (docs/LESSONS.md, "Translation-ready checklist").
  */
-export function stepShape(step: Step): { media: string; confirm: boolean; notes: string } {
+export function stepShape(step: Step): { media: string; confirm: boolean; notes: string; explain: string } {
   const v = step.video;
   const media = step.image
     ? `picture ${fileName(step.image.src)}`
@@ -251,8 +264,11 @@ export function stepShape(step: Step): { media: string; confirm: boolean; notes:
       ? `video ${[v.mp4, v.webm, v.captions, v.poster].map(fileName).filter(Boolean).join(' + ')}`
       : 'no picture';
   const notes = [step.tip ? 'tip' : '', step.warning ? 'warning' : ''].filter(Boolean).join(' + ') || 'no tip or warning';
-  return { media, confirm: step.confirm, notes };
+  return { media, confirm: step.confirm, notes, explain: explainShape(step.explain) };
 }
+
+/** The drawing of an "Explain it simply" panel (a shared file, so the whole path counts), or that there is none. */
+const explainShape = (e: Explain | undefined) => (e ? `the explanation drawing ${e.image}` : 'no explanation');
 
 /**
  * Rules across languages for one lesson id: the source of a translation exists, every language
@@ -287,6 +303,23 @@ export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson }[
     });
   }
 
+  // "Explain it simply" on the lesson's first page: every language has it, with the same drawing
+  // (a draft lesson shows its first page too, so drafts are compared as well).
+  const first = versions.find((v) => v.lang === referenceLang) ?? versions[0];
+  for (const { lang, lesson } of versions) {
+    if (!first || lang === first.lang) continue;
+    const mine = explainShape(lesson.explain);
+    const theirs = explainShape(first.lesson.explain);
+    if (mine !== theirs) {
+      issues.push({
+        rule: 'structure',
+        level: 'error',
+        where: lang,
+        message: `the lesson has ${mine}, but ${first.lang} has ${theirs}: every language keeps explain: with the same drawing and translates alt and lines`,
+      });
+    }
+  }
+
   // Same structure in every language.
   const written = versions.filter((v) => !v.lesson.draft);
   const ref = written.find((v) => v.lang === referenceLang) ?? written[0];
@@ -309,6 +342,12 @@ export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson }[
       }
       if (mine.confirm !== theirs.confirm) {
         add('error', `step ${i + 1} has confirm: ${mine.confirm}, but ${ref.lang} has confirm: ${theirs.confirm}: keep this line as it is`);
+      }
+      if (mine.explain !== theirs.explain) {
+        add(
+          'error',
+          `step ${i + 1} has ${mine.explain}, but ${ref.lang} has ${theirs.explain}: every language keeps explain: with the same drawing and translates alt and lines`,
+        );
       }
       if (mine.notes !== theirs.notes) {
         add(

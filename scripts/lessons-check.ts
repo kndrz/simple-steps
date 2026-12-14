@@ -125,10 +125,10 @@ export function checkAll(root = '.', only: { lang?: string; lesson?: string } = 
 /** Every text of a lesson learners read, joined (for the list of outside hosts). */
 function lessonText(l: Loaded): string {
   if (!l.lesson) return '';
-  const { title, summary, steps } = l.lesson;
+  const { title, summary, steps, explain } = l.lesson;
   const short = (l.lesson as { short?: string[] }).short ?? [];
-  const parts = [title, summary, ...short, l.body];
-  for (const s of steps) parts.push(s.title, s.text, s.tip ?? '', s.warning ?? '', s.image?.alt ?? '');
+  const parts = [title, summary, ...short, ...(explain?.lines ?? []), l.body];
+  for (const s of steps) parts.push(s.title, s.text, s.tip ?? '', s.warning ?? '', s.image?.alt ?? '', ...(s.explain?.lines ?? []));
   return parts.join('\n');
 }
 

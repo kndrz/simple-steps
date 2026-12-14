@@ -139,6 +139,13 @@ describe('front matter helpers', () => {
     const b = { ...a, status: 'published', order: 3, steps: [{ title: 's', text: 'x', image: { src: 'z', alt: 'b' } }] };
     expect(translatableText(a)).toEqual(translatableText(b));
     expect(translatableText(a)).not.toEqual(translatableText({ ...a, title: 'U' }));
+    // "Explain it simply": the description and the lines are translated, the drawing is not.
+    const explain = { image: 'media/shared/a.svg', alt: 'A helper.', lines: ['One.', 'Two.'] };
+    const c = { ...a, explain, steps: [{ ...a.steps[0], explain }] };
+    expect(translatableText(c)).toEqual(translatableText({ ...c, explain: { ...explain, image: 'media/shared/b.svg' } }));
+    expect(translatableText(c)).not.toEqual(translatableText(a));
+    expect(translatableText(c)).not.toEqual(translatableText({ ...c, explain: { ...explain, lines: ['One.', 'Three.'] } }));
+    expect(translatableText(c)).not.toEqual(translatableText({ ...c, steps: [{ ...a.steps[0], explain: { ...explain, alt: 'B' } }] }));
   });
 });
 
