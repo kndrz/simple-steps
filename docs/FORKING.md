@@ -15,10 +15,11 @@ Spanish build. So these steps are known to work.
 
 - [ ] **1. Fork and run** (2 min)
   ```bash
-  gh repo fork <upstream>/simple-steps --clone && cd simple-steps
+  gh repo fork kndrz/simple-steps --clone && cd simple-steps   # or "Fork" on GitHub, then git clone
   npm ci && npm run dev                 # http://localhost:4321
   ```
-  Node version: `.nvmrc`. Browser checks need Chromium once: `npx playwright install chromium`.
+  Node version: `.nvmrc`. The checks in step 4 run in a container (Podman or Docker), so you
+  don't need to install browsers.
 
 - [ ] **2. Add Spanish** (1 min)
   ```bash
@@ -29,14 +30,8 @@ Spanish build. So these steps are known to work.
   until Lucía publishes a lesson, learners see the English one with a "not translated yet" note.
   Pictures are copied to `public/media/es/` to start from.
 
-  Then translate (see [TRANSLATING.md](TRANSLATING.md)) and **rewrite, don't just translate**, the
-  country-specific parts:
-  - lesson 4 (scams): your country's common scams and where to report them;
-  - lessons 8 to 12 (AI for work, scam check): examples a tradesperson in your country would recognise;
-  - `groups.yaml`: rename, reorder or add groups (a lesson joins one with `group: <id>`);
-  - `footer.notAffiliated` in `locales/es.json`: the companies your lessons mention;
-  - pictures and clips: `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md)); other companies'
-    screenshots go in `public/third-party/es/` with a `.license` file each.
+  Translating comes after the 10 minutes ([below](#after-the-10-minutes-make-it-spanish)); the
+  site already works with English text.
 
 - [ ] **3. Set it up** (3 min)
   ```bash
@@ -97,10 +92,14 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    ([LESSONS.md](LESSONS.md)). Rewrite, don't just translate, the country-specific parts:
    lesson 4 (scams: your country's common scams and where to report them), `footer.notAffiliated`
    in `locales/es.json` (the companies your lessons mention).
-4. **Pictures:** make Spanish ones with `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md));
+   Also lessons 8 to 12 (AI for work, scam check): examples a tradesperson in your country would
+   recognise. Each lesson's [translation-ready checklist](LESSONS.md#translation-ready-checklist)
+   says where country facts sit.
+4. **Groups:** `content/es/groups.yaml` (rename, reorder or add; a lesson joins one with `group: <id>`).
+5. **Pictures:** make Spanish ones with `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md));
    other companies' screenshots go in `public/third-party/es/` with a `.license` file each.
-5. **Progress:** `npm run i18n:status` shows what is still missing, draft or outdated.
-6. **Tell us:** open a "New country" issue upstream so we can link to you.
+6. **Progress:** `npm run i18n:status` shows what is still missing, draft or outdated.
+7. **Tell us:** open a "New country" issue upstream so we can link to you.
 
 Your own look, if you want one: the logo is `public/favicon.svg`, the colours are the role names in
 `src/styles/tokens.css` (rules and contrast numbers in [DESIGN.md](../DESIGN.md)). The drawings of
@@ -108,7 +107,9 @@ lesson 0 have no words in them, so you can keep them.
 
 ## Staying up to date
 
-Pull upstream now and then (`git pull upstream main`), run `npm run gate`, and read
+Pull upstream now and then (`git pull upstream main`; `gh repo fork` added the `upstream` remote,
+otherwise `git remote add upstream https://github.com/kndrz/simple-steps.git`), run
+`scripts/in-container.sh npm run gate`, and read
 [CHANGELOG.md](../CHANGELOG.md): **Changed** and **Removed** entries say what a fork must do.
 `npm run i18n:status` then shows which of your translations are outdated because the English
 lesson changed. Your files (`site.config.yaml`, `content/es/`, `locales/es.json`) rarely conflict
