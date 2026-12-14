@@ -25,9 +25,14 @@ test('legal pages never show the template operator', async ({ page }) => {
   for (const slug of ['privacy', 'imprint', 'terms', 'accessibility']) {
     await page.goto(`${slug}/`);
     const text = await page.locator('main').innerText();
+    if (!testSite) {
+      // A real operator: the imprint names them.
+      if (slug === 'imprint') expect(text, slug).toContain(config.operator.name);
+      continue;
+    }
     expect(text, slug).not.toContain(config.operator.name);
     expect(text, slug).not.toContain(config.operator.email);
-    if (testSite && (slug === 'privacy' || slug === 'imprint')) {
+    if (slug === 'privacy' || slug === 'imprint') {
       await expect(page.locator('main strong').first(), slug).toBeVisible();
     }
   }

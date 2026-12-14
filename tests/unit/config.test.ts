@@ -19,9 +19,8 @@ describe('site config', () => {
     expect(c.features.analytics).toBeUndefined();
   });
 
-  it('ships placeholders, not a real operator', () => {
-    expect(base.operator.name).toBe('Your Name');
-    expect(base.operator.email).toMatch(/@example\.org$/);
+  it('the deployment config has a real operator (no template values left)', () => {
+    expect(templateValues(base)).toEqual([]);
   });
 
   it.each([
@@ -84,7 +83,11 @@ describe('site config', () => {
   });
 
   it('a public build stops while operator or host still hold template values (audit PR-1)', () => {
-    const shipped = parseConfig(readFileSync('site.config.yaml', 'utf8'));
+    const shipped = parseConfig(
+      variant((c) => {
+        c.operator = { name: 'Your Name', address: 'Your street 1, 00000 Your city, Your country', email: 'hello@example.org' };
+      }),
+    );
     expect(templateValues(shipped)).toEqual(['operator.name', 'operator.address', 'operator.email']);
     expect(publicBuildProblem(shipped, {})).toMatch(/operator\.name.*NOINDEX=true/s);
     expect(publicBuildProblem(shipped, { NOINDEX: 'true' })).toBeNull();
