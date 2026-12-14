@@ -48,7 +48,7 @@ export default async function capture(cap: Capture) {
         [
           { target: page.locator('input[name="firstName"]'), badge: 1, ring: false, pad: 16 },
           { target: page.locator('input[name="lastName"]'), badge: 2, ring: false, pad: 16 },
-          { target: next(page), arrow: 'left', label: cap.t('capture.pressHere') },
+          { target: next(page), arrow: 'left' },
         ],
         { thirdParty: google, scroll: false },
       );
@@ -66,7 +66,7 @@ export default async function capture(cap: Capture) {
       };
       await pick(0, 4); // month: May
       await pick(1, 2); // gender: "rather not say" (third in every language)
-      await cap.shot(page, 'signup-birthday', [{ target: next(page), arrow: 'left', label: cap.t('capture.pressHere') }], {
+      await cap.shot(page, 'signup-birthday', [{ target: next(page), arrow: 'left' }], {
         thirdParty: google,
         scroll: false,
       });
@@ -77,7 +77,7 @@ export default async function capture(cap: Capture) {
       await page.locator('input[name="day"]').waitFor({ state: 'detached', timeout: TIMEOUT });
       await page.locator('input[name="emailPhone"]').waitFor({ timeout: TIMEOUT });
       await page.waitForLoadState('networkidle');
-      await cap.shot(page, 'signup-no-email', [{ target: noEmailLink(page), arrow: 'bottom', label: cap.t('capture.pressHere') }], {
+      await cap.shot(page, 'signup-no-email', [{ target: noEmailLink(page), arrow: 'bottom' }], {
         thirdParty: google,
         scroll: false,
       });

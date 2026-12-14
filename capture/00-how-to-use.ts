@@ -45,7 +45,7 @@ export default async function capture(cap: Capture) {
     page,
     '2',
     [
-      { target: nav('next'), arrow: 'top', label: cap.t('capture.pressHere') },
+      { target: nav('next'), arrow: 'top' },
       { target: nav('prev'), pad: 6 },
     ],
     { scroll: false },
@@ -54,15 +54,15 @@ export default async function capture(cap: Capture) {
   // 3. "I did it", ticked.
   await open(3);
   await page.locator('[data-did-it] input').check({ force: true });
-  await cap.shot(page, '3', [{ target: page.locator('[data-did-it]'), arrow: 'top', label: cap.t('capture.pressHere') }]);
+  await cap.shot(page, '3', [{ target: page.locator('[data-did-it]'), arrow: 'top' }]);
 
   // 4. Press the picture to make it bigger.
   await open(4);
-  await cap.shot(page, '4', [{ target: page.locator('.zoom-hint'), arrow: 'top', label: cap.t('capture.pressHere') }]);
+  await cap.shot(page, '4', [{ target: page.locator('.zoom-hint'), arrow: 'top' }]);
 
   // 6. "Stuck?" at the top.
   await open(6);
-  await cap.shot(page, '6', [{ target: page.locator('[data-help-open]'), arrow: 'left', label: cap.t('capture.pressHere') }], {
+  await cap.shot(page, '6', [{ target: page.locator('[data-help-open]'), arrow: 'left' }], {
     scroll: false,
   });
 

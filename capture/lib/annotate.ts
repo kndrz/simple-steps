@@ -1,8 +1,9 @@
 /**
  * Annotations drawn into the page before a capture: a thick ring around the thing to press,
- * an arrow pointing at it, an optional numbered badge and an optional short label.
- * Colours are the design tokens ("the marker": amber with an ink line, DESIGN.md), so a
- * screenshot points at things the way the site itself does. Words come from locales/<lang>.json.
+ * an arrow pointing at it and an optional numbered badge. Never words: a picture must work in
+ * every language, so what to press is said in the step text and the captions (docs/LESSONS.md,
+ * "Translation-ready checklist"). Colours are the design tokens ("the marker": amber with an ink
+ * line, DESIGN.md), so a screenshot points at things the way the site itself does.
  */
 import type { Locator, Page } from '@playwright/test';
 import type { Colors } from './tokens.ts';
@@ -16,8 +17,6 @@ export interface Mark {
   arrow?: boolean | Side;
   /** A numbered badge on the ring (1, 2, 3 … for "first this, then that"). */
   badge?: number;
-  /** A short label at the end of the arrow, e.g. t('capture.pressHere'). */
-  label?: string;
   /** Room between the thing and the ring, in CSS pixels. Default 8. */
   pad?: number;
   /** Ring the content only (text, icons), not the whole width of a block element. */
@@ -135,39 +134,6 @@ export async function drawMarks(page: Page, marks: Mark[], colors: Colors, font:
           g.append(path);
           svg.append(g);
           layer.append(svg);
-
-          if (mark.label) {
-            const tail: [number, number] = (
-              {
-                left: [tip[0] - len, tip[1]],
-                right: [tip[0] + len, tip[1]],
-                top: [tip[0], tip[1] - len],
-                bottom: [tip[0], tip[1] + len],
-              } satisfies Record<string, [number, number]>
-            )[side];
-            const label = document.createElement('div');
-            label.textContent = mark.label;
-            Object.assign(label.style, {
-              position: 'absolute',
-              font: `700 22px/1.2 ${font}`,
-              color: colors.ink,
-              background: colors.card,
-              border: `${line}px solid ${colors.ink}`,
-              borderRadius: '12px',
-              padding: '8px 14px',
-              whiteSpace: 'nowrap',
-              visibility: 'hidden',
-            });
-            layer.append(label);
-            document.documentElement.append(layer);
-            const lw = label.offsetWidth;
-            const lh = label.offsetHeight;
-            let lx = { left: tail[0] - lw - 4, right: tail[0] + 4, top: tail[0] - lw / 2, bottom: tail[0] - lw / 2 }[side];
-            let ly = { left: tail[1] - lh / 2, right: tail[1] - lh / 2, top: tail[1] - lh - 4, bottom: tail[1] + 4 }[side];
-            lx = Math.max(6, Math.min(vw - lw - 6, lx));
-            ly = Math.max(6, Math.min(vh - lh - 6, ly));
-            Object.assign(label.style, { left: `${lx}px`, top: `${ly}px`, visibility: 'visible' });
-          }
         }
 
         if (mark.badge !== undefined) {
