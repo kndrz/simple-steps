@@ -1,24 +1,84 @@
 ---
+# Facts checked 2026-12-14 (not learner text):
+# - Do not publish or send your personal code, also not in photos of documents: VDAI guidelines for data
+#   subjects (vdai.lrv.lt, "SolPriPa Asmens duomenų apsaugos gairės duomenų subjektams", 2019-10-16).
+# - Never disclose payment login data, PIN or card codes: https://www.lb.lt/lt/kaip-atpazinti-sukcius (2025-12-11).
+# - Where to report a scam in Lithuania: police, epolicija.lt or 112
+#   (https://policija.lrv.lt/lt/naujienos/pranesk-apie-sukciavima/, 2026-04-23); attempts: NKSC form
+#   https://www.nksc.lt/pranesti.html or short number 1843 (https://www.nksc.lt/kontaktai.html).
+# - Sending a photo while logged out of ChatGPT is not confirmed by OpenAI, so step 3 says the app may ask to log in.
+# - Every picture is on the manual list: capture/manual/06-letter-photo.md.
 id: 06-letter-photo
-status: published
+status: review
 order: 6
 group: start
 title: Laiško nuotrauka – paklauskite DI
 summary: Nufotografuokite laišką ar sąskaitą ir paprašykite DI paprastais žodžiais paaiškinti, ko iš jūsų norima.
 minutes: 15
 level: intermediate
-draft: true
 short:
   - Uždenkite asmens kodą ir banko sąskaitos numerį, tada ryškiai nufotografuokite laišką.
   - 'Nusiųskite nuotrauką DI ir paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?“'
   - Klauskite tol, kol bus aišku. DI nuo klausimų nepavargsta.
   - Datas ir sumas pasitikrinkite pačiame lape. DI gali neteisingai perskaityti skaičių.
 steps:
+  - title: Uždenkite asmens duomenis
+    text: |
+      Prieš fotografuodami uždenkite tai, ko DI žinoti nereikia: asmens kodą, banko sąskaitos ir kortelės numerius.
+
+      Užtenka ant tų eilučių uždėti popieriaus lapelį.
+    image:
+      src: media/lt/06-letter-photo/1.webp
+      alt: Paveikslėlis dar ruošiamas. Jame bus laiškas ant stalo, kurio kelios eilutės uždengtos popieriaus lapeliu.
+    warning: Asmens kodo ir kortelės numerio nesiųskite niekam, ko nepažįstate, – nei žmogui, nei programai.
   - title: Nufotografuokite laišką
     text: |
-      (Ši pamoka dar rašoma.)
-    warning: Prieš siųsdami uždenkite asmens kodą ir banko sąskaitos numerį.
-  - title: Paklauskite, ką jis reiškia
+      Padėkite lapą ant stalo, šviesioje vietoje. Telefoną laikykite tiesiai virš lapo.
+
+      Į nuotrauką turi tilpti visas lapas, o raidės turi būti ryškios. Neryšku? Fotografuokite dar kartą.
+    image:
+      src: media/lt/06-letter-photo/2.webp
+      alt: Paveikslėlis dar ruošiamas. Jame bus telefonas, laikomas tiesiai virš lapo, ir visas lapas jo ekrane.
+  - title: Pridėkite nuotrauką prie klausimo
     text: |
-      (Ši pamoka dar rašoma.)
+      Atidarykite DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Šalia teksto laukelio paspauskite pliuso ženklą (**+**).
+
+      Pasirinkite ką tik padarytą nuotrauką.
+    image:
+      src: media/lt/06-letter-photo/3.webp
+      alt: Paveikslėlis dar ruošiamas. Jame bus DI programėlės teksto laukelis ir pliuso ženklas šalia jo.
+    tip: Nuotraukai nusiųsti programėlė gali paprašyti prisijungti. Tam reikia [el. pašto adreso](lesson:01-email).
+  - title: Paklauskite, ko iš jūsų norima
+    text: |
+      Teksto laukelyje parašykite:
+
+      **Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?**
+
+      Paspauskite mygtuką su rodykle ir palaukite atsakymo.
+    image:
+      src: media/lt/06-letter-photo/4.webp
+      alt: Paveikslėlis dar ruošiamas. Jame bus pridėta laiško nuotrauka ir po ja parašytas klausimas.
+  - title: Klauskite, kol bus aišku
+    text: |
+      Ko nors nesupratote? Klauskite toliau. Pavyzdžiui:
+
+      - Ką reiškia žodis „delspinigiai“?
+      - Kas bus, jei nieko nedarysiu?
+      - Kam turiu skambinti?
+    image:
+      src: media/lt/06-letter-photo/5.webp
+      alt: Paveikslėlis dar ruošiamas. Jame bus DI atsakymas ir po juo – dar vienas klausimas.
+    tip: DI nuo klausimų nepavargsta. Klauskite tiek kartų, kiek reikia.
+  - title: Pasitikrinkite datas ir sumas
+    text: |
+      DI gali neteisingai perskaityti skaičių. Datą, sumą ir sąskaitos numerį visada palyginkite su pačiu lapu.
+
+      Abejojate? Paskambinkite laišką atsiuntusiai įstaigai ir paklauskite.
+    image:
+      src: media/lt/06-letter-photo/6.webp
+      alt: Paveikslėlis dar ruošiamas. Jame bus laiškas ir šalia – telefonas su DI atsakymu, kad galėtumėte palyginti skaičius.
+    tip: Laiškas ragina skubiai mokėti arba prašo kodų? Tai gali būti sukčiai. Praneškite policijai ([epolicija.lt](https://www.epolicija.lt) arba 112) arba Nacionaliniam kibernetinio saugumo centrui trumpuoju numeriu 1843.
 ---
+Tinka bet koks spausdintas laiškas: sąskaita, įstaigos pranešimas, draudimo ar banko laiškas.
+
+DI paaiškina, kas parašyta. Ką daryti – sprendžiate jūs.
