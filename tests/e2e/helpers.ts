@@ -49,6 +49,20 @@ export function guideStepWith(marker: string): number {
   }
 }
 
+/**
+ * Pages with an "Explain it simply" key (a lesson with `explain:` in its front matter), found in
+ * the built pages: a lesson's first page and a step. Null when this site has none.
+ */
+export function explainPages(): { cover: string | null; step: string | null } {
+  const pages = builtPages().filter(
+    (p) => /^lessons\/.+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('data-explain'),
+  );
+  return {
+    cover: pages.find((p) => /^lessons\/[^/]+\/$/.test(p)) ?? null,
+    step: pages.find((p) => /^lessons\/[^/]+\/\d+\/$/.test(p)) ?? null,
+  };
+}
+
 /** A lesson that only has its short version yet (draft), or null when every lesson has its steps. */
 export function draftLesson(): string | null {
   const html = readFileSync(`dist/lessons/index.html`, 'utf8');

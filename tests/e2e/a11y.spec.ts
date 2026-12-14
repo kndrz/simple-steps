@@ -5,10 +5,11 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { builtPages, config, draftLesson, guide, guideStepWith, guideUrl, scrollsSideways, t } from './helpers';
+import { builtPages, config, draftLesson, explainPages, guide, guideStepWith, guideUrl, scrollsSideways, t } from './helpers';
 
 const pages = builtPages();
 const draft = draftLesson();
+const explain = explainPages();
 
 /** The screens a learner really uses; the long tail of pages shares their templates. */
 const mainScreens = [
@@ -21,6 +22,9 @@ const mainScreens = [
   `${guideUrl}${guideStepWith('<video')}/`,
   `${guideUrl}done/`,
   `${guideUrl}print/`,
+  // A lesson with an "Explain it simply" key under its short version, and a step with one.
+  ...(explain.cover ? [explain.cover] : []),
+  ...(explain.step ? [explain.step] : []),
   `who/`,
   `progress/`,
   `card/`,
@@ -75,6 +79,16 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await expect(page.getByRole('dialog')).toBeVisible();
       expect(await axe(page)).toEqual([]);
     });
+
+    for (const [where, path] of Object.entries(explain)) {
+      test(`"Explain it simply" open (${where})`, async ({ page }) => {
+        test.skip(!path, 'no lesson of this site has an explanation');
+        await page.goto(path!);
+        await page.getByRole('button', { name: t('explain.open') }).click();
+        await expect(page.getByRole('dialog', { name: t('explain.title') })).toBeVisible();
+        expect(await axe(page)).toEqual([]);
+      });
+    }
 
     test('ticked "I did it"', async ({ page }) => {
       await page.goto(`${guideUrl}${guideStepWith('data-did-it')}/`);
@@ -169,6 +183,12 @@ test('everything pressable is at least 48px tall and wide', async ({ page }) => 
   await page.getByRole('button', { name: t('help.open') }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await measure('help sheet');
+  if (explain.cover) {
+    await page.goto(explain.cover);
+    await page.getByRole('button', { name: t('explain.open') }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await measure('explanation');
+  }
   expect(seen).toBeGreaterThan(40);
 });
 
@@ -188,6 +208,17 @@ test.describe('small screen (320px wide, the WCAG reflow size)', () => {
     }
     await page.goto(`${guideUrl}2/`);
     await expect(page.getByRole('link', { name: t('player.next'), exact: true })).toBeInViewport({ ratio: 1 });
+  });
+
+  test('"Explain it simply": the open explanation fits, its Close key stays in sight', async ({ page }) => {
+    test.skip(!explain.cover, 'no lesson of this site has an explanation');
+    await page.goto(explain.cover!);
+    await page.getByRole('button', { name: t('explain.open') }).click();
+    const dialog = page.getByRole('dialog', { name: t('explain.title') });
+    await expect(dialog).toBeVisible();
+    expect(await dialog.evaluate((el) => el.scrollWidth > el.clientWidth + 1)).toBe(false);
+    expect(await scrollsSideways(page)).toBe(false);
+    await expect(dialog.getByRole('button', { name: t('explain.close') })).toBeInViewport({ ratio: 1 });
   });
 });
 
@@ -214,6 +245,36 @@ test('text twice as big: nothing is cut off or scrolls sideways', async ({ page 
   }
 });
 
+test('text twice as big: the open explanation is not cut off', async ({ page }, info) => {
+  test.skip(!explain.cover, 'no lesson of this site has an explanation');
+  const phone = info.project.name === 'phone';
+  if (!phone) await page.setViewportSize({ width: 640, height: 450 });
+  for (const path of [explain.cover, explain.step]) {
+    if (!path) continue;
+    await page.goto(path);
+    if (phone) await page.evaluate(() => (document.documentElement.style.fontSize = '250%'));
+    await page.getByRole('button', { name: t('explain.open') }).click();
+    const dialog = page.getByRole('dialog', { name: t('explain.title') });
+    await expect(dialog).toBeVisible();
+    const cut = await dialog.evaluate((el) => {
+      const edge = document.documentElement.clientWidth + 1;
+      const wide = el.scrollWidth > el.clientWidth + 1 ? ['the dialog scrolls sideways'] : [];
+      return [
+        ...wide,
+        ...[...el.querySelectorAll<HTMLElement>('h2, p, .button, img')]
+          .filter((x) => x.getClientRects().length > 0)
+          .filter((x) => x.scrollWidth > x.clientWidth + 1 || x.getBoundingClientRect().right > edge)
+          .map((x) => x.innerText?.trim().slice(0, 30) || x.tagName),
+      ];
+    });
+    expect(cut, path).toEqual([]);
+    // The Close key is reached by scrolling the explanation, never lost.
+    const close = dialog.getByRole('button', { name: t('explain.close') });
+    await close.scrollIntoViewIfNeeded();
+    await expect(close).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test('reduced motion: nothing moves for longer than a blink', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
@@ -222,5 +283,14 @@ test('reduced motion: nothing moves for longer than a blink', async ({ browser }
     Math.max(0, ...document.getAnimations().map((a) => Number(a.effect?.getComputedTiming().endTime ?? 0))),
   );
   expect(longest).toBeLessThanOrEqual(200);
+  if (explain.cover) {
+    await page.goto(explain.cover);
+    await page.getByRole('button', { name: t('explain.open') }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    const sheet = await page.evaluate(() =>
+      Math.max(0, ...document.getAnimations().map((a) => Number(a.effect?.getComputedTiming().endTime ?? 0))),
+    );
+    expect(sheet).toBeLessThanOrEqual(200);
+  }
   await context.close();
 });
