@@ -6,7 +6,7 @@ body:
     id: goal
     attributes:
       label: After the lesson, the learner can…
-      placeholder: send a photo to a grandchild on WhatsApp
+      placeholder: send a photo of a broken part to a supplier on WhatsApp
     validations:
       required: true
   - type: textarea

@@ -4,7 +4,7 @@
 
 ## Checklist
 
-- [ ] `npm run gate` is green (typecheck, lint, tests, lessons check, build, dist checks, browser checks, fork test).
+- [ ] `scripts/in-container.sh npm run gate` is green (typecheck, lint, tests, doc links, lessons check, build, dist checks, browser checks, fork test, backend tests). CI runs the same.
 - [ ] Nothing language-, brand-, operator- or country-specific in `src/` (it goes in `site.config.yaml`, `locales/` or `content/`).
 - [ ] No tracking, ads, cookies, third-party requests, scripts or embeds ([principles](../docs/PRINCIPLES.md)).
 - [ ] New or changed lessons pass `npm run lessons:check`; pictures have alt text, videos have captions.

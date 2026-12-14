@@ -14,7 +14,7 @@ body:
     attributes:
       label: Where?
       description: The page address, or the file and command.
-      placeholder: https://…/lt/lessons/01-email/3/  or  npm run gate
+      placeholder: https://…/lessons/01-email/3/  or  npm run gate
   - type: input
     id: device
     attributes:
