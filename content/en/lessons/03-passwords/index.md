@@ -7,10 +7,96 @@ title: Safe passwords
 summary: How to make a password that is hard to guess and easy to remember, and where to keep it.
 minutes: 10
 level: beginner
-draft: true
+# Facts checked 2026-12-14:
+# - Three random words, long beats complex: UK NCSC, https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/three-random-words
+# - Writing passwords down is fine if kept safe, out of sight, away from the computer: UK NCSC,
+#   https://www.ncsc.gov.uk/files/Using-passwords-protect-devices-data-infographic.pdf
+# Translating: the example password in step 2 is four everyday words (the picture shows a bucket,
+# a cloud, a wheel and a table). Write them in your language with plain letters.
 short:
   - Long beats clever. Three or four unrelated words in a row make a strong password.
   - Your email and your bank each get their own password. Never the same one twice.
   - Writing passwords in a notebook at home is fine. A note stuck to the screen is not.
   - Nobody honest asks for your password. Not the bank, not the police, not us.
+steps:
+  - title: A strong password is a long one
+    text: |
+      Scammers do not guess passwords by hand. Programs do it, with millions of tries every second.
+
+      Such a program finds a short password fast. It does not find a long one. So length matters most.
+
+      A name, a date of birth or "123456" are bad passwords. Programs try those first.
+    image:
+      src: media/shared/safety/password-length.svg
+      alt: Two passwords. On the left a short one of four characters and an open padlock. On the right a long one and a closed padlock.
+    confirm: false
+  - title: Build a password from words
+    text: |
+      Choose three or four words that are not related to each other. Join them with hyphens.
+
+      For example: **bucket-cloud-wheel-table**. Do not use this example, because everybody can see it. Make your own.
+
+      Use plain letters from a to z. Letters with accents cannot be typed on every keyboard.
+    image:
+      src: media/shared/safety/password-words.svg
+      alt: Four small drawings, a bucket, a cloud, a wheel and a table, joined with hyphens. An arrow points to a long password in four parts and a closed padlock.
+    tip: The website asks for a capital letter and a number? Make the first letter a capital and add a number at the end.
+  - title: A different password for each account
+    text: |
+      An account is your own place on a website or in an app, the one you sign in to.
+
+      If you use the same password everywhere, one leak from one website is enough. Then that password opens all your accounts.
+
+      The email password matters most. Through your email, someone can change the passwords of all your other accounts.
+
+      Start with two: make one password for your email and another one for your bank.
+    image:
+      src: media/shared/safety/password-each.svg
+      alt: On the left one key opens three padlocks, which is the wrong way. On the right every padlock has its own key.
+  - title: Write them in a notebook
+    text: |
+      You do not have to remember every password. Write them by hand in a notebook. Next to each one, note which account it is for.
+
+      Keep the notebook at home, away from the computer. Do not carry it with your phone or your wallet.
+    image:
+      src: media/shared/safety/password-notebook.svg
+      alt: On the left a note with a password is stuck to the screen, which is the wrong way. On the right a notebook with passwords is kept at home.
+    tip: Your phone may offer to remember a password. On your own phone, locked with a code or a fingerprint, you can say yes. On a device that is not yours, never.
+    warning: Do not take photos of your passwords, and do not send them to yourself in a message or an email.
+  - title: Switch on a second lock
+    text: |
+      Switch on two-step verification for your most important accounts. Then a password alone is not enough to sign in from a new device. A code that comes to your phone is needed too.
+
+      Even with your password, a stranger cannot sign in without your phone.
+
+      Start with your email. In the account settings, look for the part about security.
+    image:
+      src: media/shared/safety/two-step.svg
+      alt: A password marked with the number 1 and a phone with a code marked with the number 2. Only the two together open the padlock.
+    tip: In the settings this may be called "2-step verification" or "two-factor authentication". It is the same thing.
+    warning: Never tell anyone the code from the message. Only you type it, and only where you are signing in yourself.
+  - title: Nobody should ask for your password
+    text: |
+      A bank, the police, a public office and this website never ask for your password. Not by phone, not by message, not by email.
+
+      Only you type your password, and only where you opened the website or the app yourself.
+
+      Somebody asks for a password or a code? That is a scammer. End the call or delete the message.
+    image:
+      src: media/shared/safety/call-asks-code.svg
+      alt: A phone with a call from an unknown number. The caller asks for a password and card details. The red key that ends the call is circled.
+    tip: The [lesson about scams](lesson:04-scams) shows how to spot such calls and messages.
+    confirm: false
+  - title: If somebody has learned your password
+    text: |
+      You told your password to another person, or typed it on a website you do not trust? Change it immediately.
+
+      Change the email password first. If you used the same password in other places, change it there too.
+
+      If it was a bank password or a bank code, call your bank immediately.
+    image:
+      src: media/shared/safety/password-change.svg
+      alt: An old key with a red cross. Next to it a new key with a green tick and a closed padlock.
+    confirm: false
 ---
+After this lesson you will have two strong passwords and know where to keep them.
