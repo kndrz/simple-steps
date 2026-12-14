@@ -43,6 +43,19 @@ forks should read **Changed** and **Removed** before pulling).
   answer, shorter, ask more, plus sign, camera menu, photo with a question, copy, typed notes), of
   pasting on a phone and photographing a sheet (`…/ai/paste.svg`, `photo-document.svg`) and of a
   generic sign-up page (`…/email/phone-code.svg`, `terms-agree.svg`). No company's screen is copied.
+- **"Explain it simply".** A lesson, and any step, can carry one everyday comparison: `explain:`
+  in the front matter with `image` (a wordless SVG every language shares), `alt` and 2 to 4
+  `lines`. The learner sees a plain key under the short version (or under the step's text); it
+  opens a drawing and the lines in a dialog (without JavaScript: under the key), closed until
+  asked for and never remembered. First ones, in Lithuanian and English: lesson 3 (passwords as
+  keys to doors, and two-step verification as a second lock on its step), lesson 5 (AI as a helper
+  who has read a library) and lesson 8 (a part photo as the parts counter).
+  `lessons:check` wants `alt` and `lines` in every language and the same drawing everywhere.
+  **Forks:** new UI strings `explain.open`, `explain.title`, `explain.close` in `locales/*.json`
+  (`npm run i18n:status` lists them); translate `alt` and `lines` in lessons 3, 5 and 8.
+- Explain-simply illustrations (`public/media/shared/explain/`): a style of their own, chosen from
+  three drawn directions and written down in DESIGN.md: everyday scenes, people like game pieces,
+  colour by role, light and dark in one file, no letters. A unit test keeps new drawings to it.
 - Lessons with all their steps, in Lithuanian and English: 3 (safe passwords), 4 (spotting scams)
   and 8 to 12 (AI for work: part photo, price quote, client reply, explain a document; and "is this
   a scam?"). Country facts sit in tips: real ones in Lithuanian, "Adapt for your country" in the

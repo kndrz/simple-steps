@@ -8,6 +8,9 @@ pensioner with a first smartphone.
 
 - **The answer first.** Every lesson opens with a short version (3 to 5 lines). The full lesson, one
   step per screen with pictures, is one press away.
+- **Explained simply, on request.** Where an idea stays abstract (what AI is, why every account
+  needs its own password), one plain key opens an everyday comparison: a wordless drawing and a
+  few lines. The same drawing serves every language.
 - **Nobody is made to feel small.** Plain adult words, nothing about age, big text and big keys.
 - **Made to be adapted.** One config file and a text folder per language. Your country's site can be
   live in about 10 minutes.
