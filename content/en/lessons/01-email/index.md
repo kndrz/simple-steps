@@ -5,14 +5,15 @@
 # - "Create account", "For my personal use", optional recovery details:
 #   https://support.google.com/mail/answer/56256 and https://support.google.com/accounts/answer/27441
 # - Password advice (12 characters or more): https://support.google.com/accounts/answer/32040
-# - Steps 7 and 8 (phone check, terms) cannot be reached by a script: their bold words must be
-#   read off the screen by the person who captures them (capture/manual/01-email.md).
+# - Steps 7 and 8 (phone check, terms) cannot be reached by a script: they show wordless drawings
+#   (public/media/shared/email/). Nobody has read their bold words off a real screen yet: check them
+#   when you can (capture/manual/01-email.md).
 # Translators: write every bold button word as your language's Google pages show it
 # (npm run capture -- --lang <xx> --lesson 01-email makes the pictures to read them from).
 # Translating: the step 5 tip and step 6 say "plain letters, without accents": name your own
 #   language's letters there (for example ñ or ö).
 id: 01-email
-status: review
+status: published
 order: 1
 group: start
 title: Create an email address
@@ -91,8 +92,8 @@ steps:
 
       A text message with a 6-digit code arrives on your phone. Type the code on the page and press **Next** again.
     image:
-      src: media/en/01-email/7.webp
-      alt: Picture coming soon. It will show Google's page where you type the code from the text message.
+      src: media/shared/email/phone-code.svg
+      alt: A phone with a text message that holds a 6-digit code, marked with the number 1. An arrow points to a page where the number 2 marks the field for the code, with a button under it.
     warning: Type this code only on this Google page. Never tell it to anyone on the phone, and never send it on.
   - title: Agree to the terms
     text: |
@@ -100,8 +101,8 @@ steps:
 
       The last page shows the privacy and terms. Scroll to the bottom and press **I agree**. Your new mailbox opens.
     image:
-      src: media/en/01-email/8.webp
-      alt: Picture coming soon. It will show Google's terms page with the button "I agree" at the bottom.
+      src: media/shared/email/terms-agree.svg
+      alt: A long page of text, scrolled to its end, with an arrow that points down. Of the two buttons at the bottom, the dark one on the right is circled.
     tip: Next time you get to your email the same way. Type **gmail.com** in the browser. Then you only need the address and the password.
 ---
 Keep your phone, a sheet of paper and a pen next to you.

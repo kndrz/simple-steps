@@ -2,8 +2,9 @@
  * Lesson 1, "Create an email address": Google's sign-up pages, in the lesson's language, with
  * made-up test data (capture/test-data.yaml). Goes only as far as Google lets a script go and
  * NEVER creates an account: it stops on the "create a password" page without pressing Next.
- * Steps 7 and 8 (the phone check, the terms and the new mailbox) need a person:
- * capture/manual/01-email.md. Until then they are "picture coming" cards.
+ * Steps 7 and 8 (the phone check, the terms) are out of a script's reach: the lesson shows
+ * wordless drawings there (public/media/shared/email/), the same in every language. A person may
+ * replace them with real screenshots: capture/manual/01-email.md.
  *
  * Any language: the browser and `hl=` follow --lang; things are found by Google's own field
  * names and by their place on the page, never by their words.
@@ -20,8 +21,6 @@ const TIMEOUT = 20_000;
 
 /** Steps a script can reach, in order. When Google stops it, that step and the later ones keep what they have. */
 const reachable = ['1', '2', '3', '4', '5', '6'] as const;
-/** Steps only a person can capture (a real phone gets the code). */
-const manual = ['7', '8'];
 
 /**
  * The whole box around a field or a tick box (its outline, the words inside and next to it): the
@@ -158,5 +157,4 @@ export default async function capture(cap: Capture) {
     }
     await cap.placeholder(name, blocked);
   }
-  await cap.placeholders(manual, 'needs a person with a phone: capture/manual/01-email.md');
 }

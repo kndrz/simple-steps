@@ -1,10 +1,13 @@
-# Lesson 1 (create an email address): screens a person must capture
+# Lesson 1 (create an email address): real screenshots for steps 7 and 8 (optional)
 
 `capture/01-email.ts` makes steps 1 to 6 from Google's sign-up pages (up to "create a strong
 password", where it stops without pressing Next: no account is made). After that Google wants a
-phone number and a code from a text message, and blocks scripts. A person captures steps 7 and 8
-by hand, once per language. Until then they show a "picture coming" card
-(`public/media/<lang>/01-email/<step>.webp`).
+phone number and a code from a text message, and blocks scripts. So steps 7 and 8 show wordless
+drawings, the same in every language: `public/media/shared/email/phone-code.svg` and
+`terms-agree.svg`. The lesson is complete with them.
+
+**Optional:** a person can replace a drawing with a real screenshot, once per language. The list
+below says what each one must show. Even without screenshots, do the check under "Words".
 
 ## Rules
 
@@ -21,11 +24,14 @@ The rules for every picture: [README.md](README.md). For this lesson also:
 | `7.webp` | "Enter the code" from the text message (after the page that asks for the phone number) | the code field (ring) and Next (arrow) | the code, the phone number |
 | `8.webp` | "Privacy and Terms", scrolled to the end | the "I agree" button (arrow) | nothing |
 
-Words to read off the screen and check in the lesson text (a script could not reach these pages):
-the button that skips the recovery email address (step 8, lt: **Praleisti**, en: **Skip**) and the
-button at the end of the terms (step 8, lt: **Sutinku**, en: **I agree**). If Google shows other
-words or another order of pages (it sometimes asks to scan a square code with the phone instead of
-typing a number), change the text of steps 7 and 8 to what you saw.
+## Words
+
+A script could not reach these pages, so nobody has read the words of steps 7 and 8 off a real
+screen yet: the button that skips the recovery email address (step 8, lt: **Praleisti**, en:
+**Skip**) and the button at the end of the terms (step 8, lt: **Sutinku**, en: **I agree**). When
+you next make an account, compare. If Google shows other words or another order of pages (it
+sometimes asks to scan a square code with the phone instead of typing a number), change the text
+of steps 7 and 8 to what you saw.
 
 ## For each file
 

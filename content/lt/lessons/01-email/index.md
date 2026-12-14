@@ -6,12 +6,13 @@
 #   https://support.google.com/mail/answer/56256?hl=lt and https://support.google.com/accounts/answer/27441?hl=lt
 # - Password advice (12 characters or more, Latin letters only): https://support.google.com/accounts/answer/32040?hl=lt
 # - 15 GB free: https://support.google.com/mail/answer/9312312?hl=lt
-# - Steps 7 and 8 (phone check, terms) cannot be reached by a script: their bold words must be
-#   read off the screen by the person who captures them (capture/manual/01-email.md).
+# - Steps 7 and 8 (phone check, terms) cannot be reached by a script: they show wordless drawings
+#   (public/media/shared/email/). Nobody has read their bold words off a real screen yet: check them
+#   when you can (capture/manual/01-email.md).
 # Translating: the step 5 tip and step 6 name the letters an address or a password cannot have
 #   (here: Lithuanian letters). Name your own language's letters there.
 id: 01-email
-status: review
+status: published
 order: 1
 group: start
 title: Susikurkite el. pašto dėžutę
@@ -90,8 +91,8 @@ steps:
 
       Į telefoną ateis SMS žinutė su 6 skaitmenų kodu. Įrašykite kodą puslapyje ir vėl paspauskite **Kitas**.
     image:
-      src: media/lt/01-email/7.webp
-      alt: Paveikslėlis dar ruošiamas. Jame bus „Google“ puslapis, kuriame įrašomas kodas iš SMS žinutės.
+      src: media/shared/email/phone-code.svg
+      alt: Telefone – SMS žinutė su 6 skaitmenų kodu, pažymėta skaičiumi 1. Rodyklė rodo į puslapį, kuriame skaičiumi 2 pažymėtas laukelis kodui, o po juo – mygtukas.
     warning: Šį kodą rašykite tik šiame „Google“ puslapyje. Niekam jo nesakykite telefonu ir nepersiųskite.
   - title: Sutikite su sąlygomis
     text: |
@@ -99,8 +100,8 @@ steps:
 
       Paskutiniame puslapyje – privatumo ir naudojimo sąlygos. Slinkite į apačią ir paspauskite **Sutinku**. Atsivers jūsų nauja pašto dėžutė.
     image:
-      src: media/lt/01-email/8.webp
-      alt: Paveikslėlis dar ruošiamas. Jame bus „Google“ sąlygų puslapis su mygtuku „Sutinku“ apačioje.
+      src: media/shared/email/terms-agree.svg
+      alt: Ilgas teksto puslapis, paslinktas iki galo, šalia – rodyklė žemyn. Iš dviejų mygtukų apačioje apibrėžtas tamsusis, dešinėje.
     tip: Kitą kartą į paštą pateksite taip pat – naršyklėje įrašę **gmail.com**. Tada reikės tik adreso ir slaptažodžio.
 ---
 Pasidėkite šalia telefoną, lapą ir rašiklį.
