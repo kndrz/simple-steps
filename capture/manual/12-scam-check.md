@@ -1,7 +1,8 @@
-# Lesson 12 (is this a scam?): screens a person must capture
+# Lesson 12 (is this a scam?): real screenshots (optional)
 
-Rules and what to do with each file: [ai-app.md](ai-app.md). Until then steps 3 to 5 show the
-"picture coming" card.
+Steps 3 to 5 show wordless drawings of a generic AI app (`public/media/shared/ai/`), the same in
+every language; the lesson is complete with them. A person can replace a drawing with a real
+screenshot of the app. Rules and what to do with each file: [ai-app.md](ai-app.md).
 
 Type the fake parcel message yourself, in the lesson's language, as in lesson 4 step 2
 ("Your parcel has been stopped. Pay 1.99 within 24 hours" and a made-up link on `example.org`): never

@@ -1,6 +1,6 @@
 ---
 id: 12-scam-check
-status: review
+status: published
 order: 12
 group: safe
 title: "Is this a scam? Check a message or a call with AI"
@@ -9,8 +9,8 @@ minutes: 10
 level: beginner
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
-# Pictures of the AI app (steps 3-5) are "picture coming" cards until a person captures them:
-# capture/manual/12-scam-check.md.
+# Pictures of the AI app (steps 3-5) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# Real screenshots are an option: capture/manual/12-scam-check.md.
 # Translating: step 7 has an "Adapt for your country" tip (where to report a scam). Write Copy and
 # Paste in bold as your phone shows them.
 short:
@@ -44,8 +44,8 @@ steps:
 
       Hold your finger in the text field and choose **Paste**.
     image:
-      src: media/en/12-scam-check/coming.webp
-      alt: Picture coming soon.
+      src: media/shared/ai/paste.svg
+      alt: A phone with a finger held in the text field at the bottom of the screen. In the small menu that appeared above the finger, the choice to paste is circled.
     warning: Before you send, delete your ID number, card number and account number from the text. Never write passwords or PIN codes to AI.
   - title: Ask if it is a scam
     text: |
@@ -55,16 +55,16 @@ steps:
 
       Then press the send key, the arrow next to the text field.
     image:
-      src: media/en/12-scam-check/coming.webp
-      alt: Picture coming soon.
+      src: media/shared/ai/chat-send.svg
+      alt: The AI app with the pasted text and the question in the text field. On the right of the field, the round send key with an arrow is circled.
   - title: Read the answer
     text: |
       AI will list what is suspicious in the message. For example: the hurry, a strange link, a request to pay or to say a code.
 
       You did not understand something? Ask more, for example: **Explain it more simply.**
     image:
-      src: media/en/12-scam-check/coming.webp
-      alt: Picture coming soon.
+      src: media/shared/ai/chat-answer.svg
+      alt: Your question at the top right and, under it, the answer from AI. The answer is circled.
     confirm: false
   - title: When it is about money, check for yourself
     text: |

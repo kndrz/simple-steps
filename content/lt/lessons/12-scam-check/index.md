@@ -1,7 +1,7 @@
 ---
 # Country: short line 4 (Smart-ID, the Lithuanian e-ID app). A fork names its own.
 id: 12-scam-check
-status: review
+status: published
 order: 12
 group: safe
 title: Ar tai sukčiai? Pasitikrinkite žinutę ar skambutį su DI
@@ -16,8 +16,8 @@ level: beginner
 # - Smart-ID: nobody ever needs your PINs; do not confirm a request you did not start:
 #   https://www.smart-id.com/help/faq/pin-codes/smart-id-asks-for-a-pin-code-without-you-initiating-the-authorisation/
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
-# Pictures of the AI app (steps 3-5) are "picture coming" cards until a person captures them:
-# capture/manual/12-scam-check.md.
+# Pictures of the AI app (steps 3-5) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# Real screenshots are an option: capture/manual/12-scam-check.md.
 short:
   - Nespauskite nuorodos, neperskambinkite ir neskubėkite. Sukčiai visada skubina.
   - 'Nukopijuokite žinutę į DI arba aprašykite skambutį ir paklauskite: „Ar tai sukčiai? Kokie įspėjamieji ženklai?“'
@@ -49,8 +49,8 @@ steps:
 
       Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**.
     image:
-      src: media/lt/12-scam-check/coming.webp
-      alt: Paveikslėlis dar ruošiamas.
+      src: media/shared/ai/paste.svg
+      alt: Telefonas, pirštas laikomas teksto laukelyje ekrano apačioje. Virš piršto atsiradusiame mažame meniu apibrėžtas įklijavimo pasirinkimas.
     warning: Prieš siųsdami ištrinkite iš teksto savo asmens kodą, kortelės ir sąskaitos numerius. Slaptažodžių ir PIN kodų DI nerašykite niekada.
   - title: Paklauskite, ar tai sukčiai
     text: |
@@ -60,16 +60,16 @@ steps:
 
       Tada paspauskite siuntimo mygtuką – rodyklę šalia teksto laukelio.
     image:
-      src: media/lt/12-scam-check/coming.webp
-      alt: Paveikslėlis dar ruošiamas.
+      src: media/shared/ai/chat-send.svg
+      alt: DI programėlė, teksto laukelyje – įklijuotas tekstas ir klausimas. Laukelio dešinėje apibrėžtas apvalus siuntimo mygtukas su rodykle.
   - title: Perskaitykite atsakymą
     text: |
       DI išvardys, kas žinutėje įtartina: skubinimas, keista nuoroda, prašymas mokėti ar pasakyti kodą.
 
       Ko nors nesupratote? Klauskite toliau, pavyzdžiui: **Paaiškink paprasčiau.**
     image:
-      src: media/lt/12-scam-check/coming.webp
-      alt: Paveikslėlis dar ruošiamas.
+      src: media/shared/ai/chat-answer.svg
+      alt: Viršuje dešinėje – jūsų klausimas, po juo – DI atsakymas. Atsakymas apibrėžtas.
     confirm: false
   - title: Dėl pinigų pasitikrinkite patys
     text: |

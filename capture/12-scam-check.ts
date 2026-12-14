@@ -1,13 +1,13 @@
 /**
- * Lesson 12, "Is this a scam?".
- * Steps 3 to 5 show the AI app. They need a phone, the app and a signed-in test account, and
- * the app's website turns scripts away. So this script only writes the "picture coming" card in
- * the lesson's language; capture/manual/12-scam-check.md lists the screens a person captures.
- * The other steps use wordless drawings (public/media/shared/).
+ * Lesson 12, "Is this a scam? Check a message or a call with AI": every picture is a wordless drawing shared by all languages
+ * (public/media/shared/), the AI app included: a generic one, with no company's screen. So there
+ * is nothing to capture per language. A person may replace a drawing with a real screenshot of
+ * the app (a phone, the app and a signed-in test account): capture/manual/12-scam-check.md.
+ * The script exists so that `npm run capture -- --lang <code> --lesson 12-scam-check` works
+ * like for any other lesson.
  */
-import { pictureComing } from './lib/manual.ts';
 import type { Capture } from './lib/session.ts';
 
 export default async function capture(cap: Capture) {
-  await pictureComing(cap, 'the AI app cannot be captured by a script');
+  cap.notes.push('nothing to capture: every picture is a wordless drawing in public/media/shared/');
 }
