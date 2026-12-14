@@ -1,4 +1,5 @@
 ---
+# Country: title, summary and short lines 3 and 5 (Lithuanian scams, "Sodra", Smart-ID, who to call). A fork rewrites them.
 id: 04-scams
 status: published
 order: 4

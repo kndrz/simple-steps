@@ -1,4 +1,5 @@
 ---
+# Country: short line 4 (Smart-ID, the Lithuanian e-ID app). A fork names its own.
 id: 12-scam-check
 status: published
 order: 12
