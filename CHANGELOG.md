@@ -68,6 +68,10 @@ forks should read **Changed** and **Removed** before pulling).
 - **Forks:** `npm run capture` has nothing to do for lessons 3 to 12 (drawings only). To use a real
   screenshot in place of a drawing, change that step in every language of your site together.
 
+### Fixed
+- Lessons list with very big text on a phone: the "Steps: 10" line under a lesson no longer sticks
+  out of its card (it breaks, like every other long word). Seen with the first ten-step lesson.
+
 ## [0.1.0] - 2026-12-14
 
 The first public release.

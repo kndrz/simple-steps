@@ -355,6 +355,8 @@ main {
   display: inline-flex;
   align-items: flex-start; /* a label of two lines keeps its icon on the first one */
   gap: 0.4em;
+  /* Very big text in a narrow card: a label that cannot wrap ("Steps: 10") breaks instead of sticking out. */
+  overflow-wrap: anywhere;
 }
 .meta .icon {
   margin-top: 0.15em;
