@@ -42,6 +42,7 @@ language. Each lesson has its own list of screens: `capture/manual/<lesson-id>.m
 5. `npm run gate`.
 
 When no step points at `coming.webp` any more, delete `public/media/<lang>/<lesson-id>/coming.webp`
+and its mark file `coming.webp.placeholder`
 (`npm run capture` then writes nothing for that lesson) and set `status: published` once a native
 speaker has read the lesson ([docs/LESSONS.md](../../docs/LESSONS.md)). Delete the test account when
 all lessons are done.

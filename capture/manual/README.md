@@ -7,6 +7,9 @@ Until the real picture exists, the step shows a "picture coming" card and the le
 `status: review`: `npm run lessons:check` lists every card that is left, and a published lesson
 may not have any.
 
+Lessons 8 to 12 (the AI app on a phone, with a test account) share one card per lesson and have
+their own rules: [ai-app.md](ai-app.md).
+
 ## Rules for every picture
 
 - **One picture per step, named after the step:** `<step>.webp` (`3.webp` for step 3), the same
