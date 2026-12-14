@@ -17,7 +17,7 @@ From the research of 2026-12-13 (EU + Lithuania). Not legal advice.
 | 10 | Unaltered, annotated screenshots, test data, trademark lines | `public/third-party/NOTICE.txt`, `footer.notAffiliated`, `capture/` writes a `.license` per file, `credit:` under each picture (unit test) | Done for lesson 1 (Google sign-up, lt) | `npm run capture -- --lang <yours>`, own trademark line |
 | 11 | "Not affiliated" footer; no third-party logos in branding | `locales/<lang>.json` → `footer.notAffiliated` | Done | List the companies your lessons mention |
 | 12 | MIT code + CC BY 4.0 content + third-party NOTICE (REUSE) | `LICENSE`, `LICENSE-CONTENT.md`, `REUSE.toml`, `LICENSES/` | Done, `reuse lint` in CI | Keep |
-| 13 | Imprint: name, geographic address, email, company code | `content/<lang>/pages/imprint.md` + `operator` in config | Template done; **placeholders until launch** | Your own; check if your law needs more (e.g. register court, VAT id) |
+| 13 | Imprint: name, geographic address, email, company code | `content/<lang>/pages/imprint.md` + `operator` in config | Template done; filled for the Lithuanian site | Your own; check if your law needs more (e.g. register court, VAT id) |
 | 14 | Terms: free, educational, as-is, no advice | `content/<lang>/pages/terms.md` | Done | Check consumer-law wording in your country |
 | 15 | Contact email for rights requests and feedback | `operator.email` (footer, legal pages) | Template done | Your own |
 
@@ -27,7 +27,7 @@ From the research of 2026-12-13 (EU + Lithuania). Not legal advice.
 - Choose the EU host (and later the EU email sender), accept their DPAs, put them in `legal.*`.
 - Check the server-log retention of the host matches the privacy notice ("≤ 90 days").
 - Fill `docs/ROPA.md` and keep `docs/BREACH-LOG.md` (templates in the repo).
-- With saving on: EU email sender with a DPA, backend behind HTTPS, encrypted EU backups (docs/FORKING.md step 6).
+- With saving on: EU email sender with a DPA, backend behind HTTPS, encrypted EU backups ([FORKING.md › Optional: turn on saving progress](FORKING.md#optional-turn-on-saving-progress)).
 - No donations until a legal entity with support-recipient status exists.
 
 ## Avoid in v1
