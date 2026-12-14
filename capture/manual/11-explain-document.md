@@ -1,7 +1,8 @@
-# Lesson 11 (explain a document): screens a person must capture
+# Lesson 11 (explain a document): real screenshots (optional)
 
-Rules and what to do with each file: [ai-app.md](ai-app.md). Until then steps 2 to 5 show the
-"picture coming" card.
+Steps 2 to 5 show wordless drawings of a generic AI app (`public/media/shared/ai/`), the same in
+every language; the lesson is complete with them. A person can replace a drawing with a real
+screenshot of the app. Rules and what to do with each file: [ai-app.md](ai-app.md).
 
 Have ready: a **made-up** one-page contract printed on paper (invented company, invented person,
 no real numbers), with two lines covered by strips of paper as step 1 says.

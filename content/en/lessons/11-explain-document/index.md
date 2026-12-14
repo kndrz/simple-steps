@@ -1,6 +1,6 @@
 ---
 id: 11-explain-document
-status: review
+status: published
 order: 11
 group: work
 title: Ask AI to explain a document, a contract or a bill in simple words
@@ -10,8 +10,8 @@ level: intermediate
 # Facts checked 2026-12-14:
 # - Photos are added with the "+" next to the message field: https://help.openai.com/en/articles/8555545-file-uploads-faq
 # - "Output may not always be accurate"; do not rely on it as the only source: https://openai.com/policies/eu-terms-of-use/
-# Pictures of the AI app (steps 2-5) are "picture coming" cards until a person captures them:
-# capture/manual/11-explain-document.md.
+# Pictures of the AI app (steps 2-5) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# Real screenshots are an option: capture/manual/11-explain-document.md.
 # Translating: steps 1 and 7 have an "Adapt for your country" tip (the personal number to cover; free legal advice).
 short:
   - Take a photo of the document or copy its text. Cover or delete ID numbers and bank account numbers first.
@@ -37,8 +37,8 @@ steps:
 
       Photograph one page at a time, directly from above, in a bright place. All the text must fit in the picture.
     image:
-      src: media/en/11-explain-document/coming.webp
-      alt: Picture coming soon.
+      src: media/shared/ai/chat-camera.svg
+      alt: The plus sign next to the text field is pressed, and a menu has opened above it. The first line of the menu, with a camera, is circled.
     tip: The document came by email? Then you can copy its text and paste it. No photo is needed.
   - title: Ask for an explanation
     text: |
@@ -46,16 +46,16 @@ steps:
 
       Press the send key, the arrow next to the text field.
     image:
-      src: media/en/11-explain-document/coming.webp
-      alt: Picture coming soon.
+      src: media/shared/ai/chat-photo-question.svg
+      alt: The photo is added to the text field. The number 1 marks the question written under it, the number 2 the round send key with the arrow.
   - title: Ask what to watch out for
     text: |
       Then write: **What should I watch out for before I sign?**
 
       You can also ask more exactly: **Are there fines, extra fees or automatic renewal?**
     image:
-      src: media/en/11-explain-document/coming.webp
-      alt: Picture coming soon.
+      src: media/shared/ai/chat-ask-more.svg
+      alt: An answer from AI and, at the bottom, the text field for the next question. The field is circled.
   - title: Ask about the parts you do not understand
     text: |
       You did not understand a word or a clause? Ask until it is clear. For example:
@@ -64,8 +64,8 @@ steps:
 
       **What does "late payment interest" mean?**
     image:
-      src: media/en/11-explain-document/coming.webp
-      alt: Picture coming soon.
+      src: media/shared/ai/chat-answer.svg
+      alt: A short question at the top right and, under it, the answer from AI. The answer is circled.
   - title: Check amounts and dates in the document
     text: |
       AI can be wrong, or miss something. Ask: **In which clause does it say that?**

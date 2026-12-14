@@ -1,6 +1,6 @@
 ---
 id: 11-explain-document
-status: review
+status: published
 order: 11
 group: work
 title: Dokumentas, sutartis ar sąskaita – DI paaiškins paprastais žodžiais
@@ -12,8 +12,8 @@ level: intermediate
 # - "Output may not always be accurate"; do not rely on it as the only source: https://openai.com/policies/eu-terms-of-use/
 # - Lithuania: municipalities give free primary legal aid, a one-hour consultation per question:
 #   https://vgtpt.lrv.lt/lt/duk/
-# Pictures of the AI app (steps 2-5) are "picture coming" cards until a person captures them:
-# capture/manual/11-explain-document.md.
+# Pictures of the AI app (steps 2-5) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# Real screenshots are an option: capture/manual/11-explain-document.md.
 short:
   - Nufotografuokite dokumentą arba nukopijuokite jo tekstą. Prieš tai uždenkite ar ištrinkite asmens kodus ir banko sąskaitų numerius.
   - 'Paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti, iki kada ir kiek man tai kainuos?“'
@@ -38,8 +38,8 @@ steps:
 
       Fotografuokite po vieną puslapį, tiesiai iš viršaus, šviesioje vietoje. Visas tekstas turi tilpti į kadrą.
     image:
-      src: media/lt/11-explain-document/coming.webp
-      alt: Paveikslėlis dar ruošiamas.
+      src: media/shared/ai/chat-camera.svg
+      alt: Paspaustas pliuso ženklas šalia teksto laukelio, virš jo atsidarė meniu. Apibrėžta pirmoji meniu eilutė su fotoaparatu.
     tip: Dokumentą gavote el. paštu? Tada jo tekstą galite nukopijuoti ir įklijuoti. Fotografuoti nereikia.
   - title: Paprašykite paaiškinti
     text: |
@@ -47,16 +47,16 @@ steps:
 
       Paspauskite siuntimo mygtuką – rodyklę šalia teksto laukelio.
     image:
-      src: media/lt/11-explain-document/coming.webp
-      alt: Paveikslėlis dar ruošiamas.
+      src: media/shared/ai/chat-photo-question.svg
+      alt: Nuotrauka pridėta teksto laukelyje. Skaičiumi 1 pažymėtas po ja parašytas klausimas, skaičiumi 2 – apvalus siuntimo mygtukas su rodykle.
   - title: Paklauskite, ko saugotis
     text: |
       Tada parašykite: **Į ką atkreipti dėmesį prieš pasirašant?**
 
       Galite klausti ir tiksliau: **Ar yra baudų, papildomų mokesčių arba automatinio pratęsimo?**
     image:
-      src: media/lt/11-explain-document/coming.webp
-      alt: Paveikslėlis dar ruošiamas.
+      src: media/shared/ai/chat-ask-more.svg
+      alt: DI atsakymas ir apačioje – teksto laukelis kitam klausimui. Laukelis apibrėžtas.
   - title: Klauskite apie nesuprantamas vietas
     text: |
       Nesupratote žodžio ar punkto? Klauskite tol, kol bus aišku. Pavyzdžiui:
@@ -65,8 +65,8 @@ steps:
 
       **Ką reiškia žodis „delspinigiai“?**
     image:
-      src: media/lt/11-explain-document/coming.webp
-      alt: Paveikslėlis dar ruošiamas.
+      src: media/shared/ai/chat-answer.svg
+      alt: Viršuje dešinėje – trumpas klausimas, po juo – DI atsakymas. Atsakymas apibrėžtas.
   - title: Sumas ir datas pasitikrinkite dokumente
     text: |
       DI gali suklysti arba ką nors praleisti. Paklauskite: **Kuriame punkte tai parašyta?**
