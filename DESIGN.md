@@ -370,6 +370,15 @@ lost its numbers and its "next for you" on a first visit and got jump keys; a dr
 on to the next one; the short version is marked with a clipboard, not a lightning bolt. A native
 speaker pass over the Lithuanian texts fixed about 30 points.
 
+**"Explain it simply" (2026-12-14):** the key, its dialog and the fallback without JavaScript went
+through the same four lists. UX-03: the dialog checks WB-D1 to D7 pass (native `<dialog>` named by
+its title, focus lands on the title, Escape and a Close key, focus returns to the key); without
+JavaScript it is a native `<details>` (WB-X1 to X4). UX-02: axe is clean in light and dark with
+the panel open on a lesson and on a step; it fits 320px, text twice as big and reduced motion.
+UX-01: one point accepted on purpose: the open panel is not kept in the address (IR-14), because
+it stays closed until asked for. UX-04: "simply" in the key's words is the plain meaning, not
+filler (TL-22).
+
 ## Library candidates (reusable patterns from this project)
 
 - **Atkinson Hyperlegible Next** (Braille Institute, OFL-1.1, `@fontsource-variable/atkinson-hyperlegible-next` 5.3.1,
