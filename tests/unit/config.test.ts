@@ -1,0 +1,122 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { parse, stringify } from 'yaml';
+import { parseConfig } from '../../src/lib/config';
+import { isTestSite, publicBuildProblem, siteContext, templateValues } from '../../src/lib/context';
+
+const base = parse(readFileSync('site.config.yaml', 'utf8'));
+const variant = (patch: (c: any) => void) => {
+  const c = structuredClone(base);
+  patch(c);
+  return stringify(c);
+};
+
+describe('site config', () => {
+  it('the shipped config is valid and static by default', () => {
+    const c = parseConfig(readFileSync('site.config.yaml', 'utf8'));
+    expect(c.locales).toContain(c.defaultLocale);
+    expect(c.features.progressSync).toBe(false);
+    expect(c.features.analytics).toBeUndefined();
+  });
+
+  it('ships placeholders, not a real operator', () => {
+    expect(base.operator.name).toBe('Your Name');
+    expect(base.operator.email).toMatch(/@example\.org$/);
+  });
+
+  it.each([
+    ['default locale not enabled', (c: any) => (c.defaultLocale = 'es')],
+    ['site name missing for a locale', (c: any) => delete c.siteName.en],
+    ['bad email', (c: any) => (c.operator.email = 'nope')],
+    ['url with trailing slash', (c: any) => (c.url = 'https://example.org/')],
+    ['base path without slashes', (c: any) => (c.basePath = 'site')],
+    ['sync without backend', (c: any) => (c.features.progressSync = true)],
+    ['email login without sync', (c: any) => (c.features.emailCodeLogin = true)],
+    [
+      'http backend on the internet',
+      (c: any) => {
+        c.features.progressSync = true;
+        c.backend.url = 'http://api.example.org';
+      },
+    ],
+    [
+      'backend url with trailing slash',
+      (c: any) => {
+        c.features.progressSync = true;
+        c.backend.url = 'https://api.example.org/';
+      },
+    ],
+    ['duplicate locale', (c: any) => (c.locales = ['lt', 'lt'])],
+    ['host outside the EEA without a safeguard', (c: any) => (c.legal.hostingProvider = { name: 'H', country: 'US', outsideEEA: true })],
+    ['analytics switched on (principles: never)', (c: any) => (c.features.analytics = true)],
+    ['start question with one answer only', (c: any) => (c.start = { noEmail: '01-email' })],
+    ['start question pointing at something that is not a lesson id', (c: any) => (c.start.hasEmail = '../privacy')],
+  ])('rejects: %s', (_, patch) => {
+    expect(() => parseConfig(variant(patch))).toThrow(/not valid/);
+  });
+
+  it('the start question is optional and names two lessons that exist in every language', () => {
+    const c = parseConfig(readFileSync('site.config.yaml', 'utf8'));
+    for (const id of Object.values(c.start!)) {
+      for (const lang of c.locales) expect(existsSync(`content/${lang}/lessons/${id}/index.md`), `${lang}: ${id}`).toBe(true);
+    }
+    expect(parseConfig(variant((c) => delete c.start)).start).toBeUndefined();
+  });
+
+  it('accepts sync with an https backend', () => {
+    const c = parseConfig(
+      variant((c) => {
+        c.features.progressSync = true;
+        c.backend.url = 'https://api.example.org';
+      }),
+    );
+    expect(c.backend.url).toBe('https://api.example.org');
+  });
+
+  it('accepts a plain-http backend on localhost (browser tests)', () => {
+    const c = parseConfig(
+      variant((c) => {
+        c.features.progressSync = true;
+        c.backend.url = 'http://127.0.0.1:8091';
+      }),
+    );
+    expect(c.backend.url).toBe('http://127.0.0.1:8091');
+  });
+
+  it('a public build stops while operator or host still hold template values (audit PR-1)', () => {
+    const shipped = parseConfig(readFileSync('site.config.yaml', 'utf8'));
+    expect(templateValues(shipped)).toEqual(['operator.name', 'operator.address', 'operator.email']);
+    expect(publicBuildProblem(shipped, {})).toMatch(/operator\.name.*NOINDEX=true/s);
+    expect(publicBuildProblem(shipped, { NOINDEX: 'true' })).toBeNull();
+    expect(isTestSite(shipped, { NOINDEX: 'true' })).toBe(true);
+    expect(isTestSite(shipped, {})).toBe(false);
+
+    const filled = parseConfig(
+      variant((c) => {
+        c.operator = { name: 'Ana Real', address: 'Gatvė 1, Vilnius', email: 'ana@operator.test' };
+      }),
+    );
+    expect(templateValues(filled)).toEqual([]);
+    expect(publicBuildProblem(filled, {})).toBeNull();
+    expect(isTestSite(filled, { NOINDEX: 'true' })).toBe(false);
+
+    // The email sender counts only when saving progress is on.
+    const sync = parseConfig(
+      variant((c) => {
+        c.operator = { name: 'Ana Real', address: 'Gatvė 1, Vilnius', email: 'ana@operator.test' };
+        c.features.progressSync = true;
+        c.backend.url = 'https://api.operator.test';
+      }),
+    );
+    expect(templateValues(sync)).toEqual(['legal.emailProvider.name', 'legal.emailProvider.country']);
+  });
+
+  it('the privacy notice knows when data leaves the EEA (audit PR-2)', () => {
+    const shipped = parseConfig(readFileSync('site.config.yaml', 'utf8'));
+    expect(shipped.legal.hostingProvider.outsideEEA).toBe(true);
+    expect(shipped.legal.hostingProvider.safeguard).toMatch(/Data Privacy Framework/);
+    expect(siteContext('en', shipped).legal.outsideEEA).toBe(true);
+    const eu = parseConfig(variant((c) => (c.legal.hostingProvider = { name: 'EU Host', country: 'Lithuania' })));
+    expect(siteContext('en', eu).legal.outsideEEA).toBe(false);
+  });
+});

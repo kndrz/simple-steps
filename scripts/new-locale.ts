@@ -1,0 +1,134 @@
+#!/usr/bin/env node
+/**
+ * Add a language by copying an existing one (English is the template forks start from):
+ *
+ *   npm run new-locale -- es --from en
+ *
+ * - locales/es.json from locales/en.json, with meta.langName ("Español") and meta.dir filled in;
+ * - content/es/ from content/en/: every lesson becomes `status: draft` with
+ *   `translatedFrom: { lang: en, rev: <commit> }`, its picture paths point at media/es/ and
+ *   third-party/es/; every page (privacy, terms …) becomes `status: draft` too; other files are
+ *   copied as they are;
+ * - public/media/en/ and public/third-party/en/ (with their .license files) copied to …/es/, so
+ *   every picture works until it is re-captured in Spanish (npm run capture -- --lang es).
+ *
+ * Changes nothing in src/ or site.config.yaml (that is `npm run setup`). Drafts are not
+ * published: until a lesson or page is translated and set to `status: published`, learners see
+ * the default language's version (or another published language's), marked "not translated yet".
+ */
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+import { lastCommit, lessonFile, lessonIds, LOCALE_CODE, readLesson, setFrontMatter } from './lib/lessons.ts';
+
+/** "Español", "Português (Brasil)", "Lietuvių": the language's name in itself, first letter big. */
+export function nativeName(lang: string): string {
+  try {
+    const name = new Intl.DisplayNames([lang], { type: 'language' }).of(lang) ?? lang;
+    return name.charAt(0).toLocaleUpperCase(lang) + name.slice(1);
+  } catch {
+    return lang;
+  }
+}
+
+/** Writing direction of a language ("rtl" for Arabic, Hebrew, …). */
+export function direction(lang: string): 'ltr' | 'rtl' {
+  try {
+    const locale = new Intl.Locale(lang) as Intl.Locale & { getTextInfo?: () => { direction: string }; textInfo?: { direction: string } };
+    const info = locale.getTextInfo?.() ?? locale.textInfo;
+    return info?.direction === 'rtl' ? 'rtl' : 'ltr';
+  } catch {
+    return 'ltr';
+  }
+}
+
+/** Set a "meta" string in a locale file's text, keeping its formatting (and   escapes) as written. */
+export function setMetaString(json: string, key: string, value: string): string {
+  const re = new RegExp(`("meta"\\s*:\\s*\\{[^}]*?"${key}"\\s*:\\s*)"(?:[^"\\\\]|\\\\.)*"`);
+  if (!re.test(json)) throw new Error(`locale file has no meta.${key}`);
+  return json.replace(re, (_, head: string) => `${head}${JSON.stringify(value)}`);
+}
+
+/** Lesson text with its own media paths moved to the new language's folders. */
+export function retargetMedia(text: string, from: string, to: string): string {
+  return text.replace(new RegExp(`\\b(media|third-party)/${from}/`, 'g'), `$1/${to}/`);
+}
+
+export interface NewLocaleResult {
+  lessons: string[];
+  pages: string[];
+  untracked: string[];
+  copiedMedia: string[];
+}
+
+export function newLocale(lang: string, from = 'en', root = '.'): NewLocaleResult {
+  if (!LOCALE_CODE.test(lang)) throw new Error(`"${lang}" is not a language code like "es" or "pt-BR"`);
+  if (lang === from) throw new Error('the new language and --from are the same');
+  const at = (...p: string[]) => join(root, ...p);
+  if (!existsSync(at('locales', `${from}.json`)) || !existsSync(at('content', from))) {
+    throw new Error(`no locales/${from}.json or content/${from}/ to copy from`);
+  }
+  for (const target of [at('locales', `${lang}.json`), at('content', lang)]) {
+    if (existsSync(target)) throw new Error(`${target} exists already: nothing changed`);
+  }
+
+  // UI strings
+  let ui = readFileSync(at('locales', `${from}.json`), 'utf8');
+  ui = setMetaString(ui, 'langName', nativeName(lang));
+  ui = setMetaString(ui, 'dir', direction(lang));
+  writeFileSync(at('locales', `${lang}.json`), ui);
+
+  // Content: everything, then lessons become drafts that remember their source.
+  cpSync(at('content', from), at('content', lang), { recursive: true });
+  const result: NewLocaleResult = { lessons: [], pages: [], untracked: [], copiedMedia: [] };
+  for (const id of lessonIds(lang, root)) {
+    const file = readLesson(lang, id, root);
+    const rev = lastCommit(lessonFile(from, id), root);
+    const fields: Record<string, unknown> = { status: 'draft' };
+    if (rev) fields.translatedFrom = { lang: from, rev };
+    else result.untracked.push(id);
+    writeFileSync(file.path, retargetMedia(setFrontMatter(file.text, fields, 'status'), from, lang));
+    result.lessons.push(id);
+  }
+
+  const pagesDir = at('content', lang, 'pages');
+  for (const name of existsSync(pagesDir) ? readdirSync(pagesDir).filter((f) => f.endsWith('.md')) : []) {
+    const path = join(pagesDir, name);
+    writeFileSync(path, setFrontMatter(readFileSync(path, 'utf8'), { status: 'draft' }, 'title'));
+    result.pages.push(name.replace(/\.md$/, ''));
+  }
+
+  // Media: copies to start from (captions and screenshots still need the new language).
+  for (const folder of ['media', 'third-party']) {
+    const src = at('public', folder, from);
+    const dest = at('public', folder, lang);
+    if (!existsSync(src)) continue;
+    if (existsSync(dest)) continue; // someone already made pictures for this language: keep them
+    mkdirSync(dest, { recursive: true });
+    cpSync(src, dest, { recursive: true });
+    result.copiedMedia.push(`public/${folder}/${lang}/ (${readdirSync(dest, { recursive: true }).length} files)`);
+  }
+  return result;
+}
+
+function main() {
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { from: { type: 'string', default: 'en' } } });
+  const lang = positionals[0];
+  if (!lang) throw new Error('usage: npm run new-locale -- <lang> [--from en]');
+  const r = newLocale(lang, values.from);
+  console.log(`new-locale: ${lang} from ${values.from}
+  locales/${lang}.json           translate the values, keep the keys and {placeholders} (docs/TRANSLATING.md)
+  content/${lang}/lessons/       ${r.lessons.length} lessons as status: draft (learners see ${values.from} or the default language until you publish each)
+  content/${lang}/pages/         ${r.pages.length} pages as status: draft: translate AND adapt to your country (docs/LEGAL-CHECKLIST.md)
+${r.copiedMedia.map((m) => `  ${m}  copies: re-capture them in ${lang} (npm run capture -- --lang ${lang})`).join('\n')}
+${r.untracked.length ? `  note: ${r.untracked.length} source lessons are not committed, so they got no translatedFrom\n` : ''}Next: npm run setup (add "${lang}" to the languages), npm run dev, npm run i18n:status`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  try {
+    main();
+  } catch (e) {
+    console.error(`new-locale: ${(e as Error).message}`);
+    process.exit(1);
+  }
+}

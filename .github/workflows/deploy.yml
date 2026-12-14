@@ -1,0 +1,121 @@
+# Publishes the site. Called by ci.yml after the gate is green on a push to main (or run by hand
+# from the Actions tab). Two modes, picked by one repository variable
+# (Settings → Secrets and variables → Actions → Variables). Full setup: docs/DEPLOY.md.
+#
+#   (a) PAGES_REPO not set (any public fork, zero config): GitHub Pages of this repository.
+#       One click once: Settings → Pages → Source: "GitHub Actions". A private repository without
+#       PAGES_REPO publishes nothing (the job is skipped, not failed).
+#   (b) PAGES_REPO=owner/site-repo (private source repo): the built files are pushed to that repo's
+#       main branch with a deploy key (secret PAGES_DEPLOY_KEY); that repo serves them with Pages.
+#
+#   NOINDEX=true    hidden test site: robots meta on every page, no sitemap, both modes. Without it
+#                   the build stops while site.config.yaml still has template operator values.
+#   DEPLOY=false    switch deploying off (e.g. a fork used only for pull requests).
+#
+# Security: the job that runs npm code has read-only access and no secrets. Only the publish jobs
+# get a write permission or the deploy key, and they run no project code. The deploy key lives in
+# the GitHub Environment "pages" (Settings → Environments), limited to the main branch, so a
+# workflow pushed on any other branch cannot read it (docs/DEPLOY.md). Actions are pinned to
+# full commit SHAs (tag in the comment); Dependabot keeps them fresh.
+name: Deploy
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the site
+    # Only main is ever published (ci.yml calls this on pushes to main; a manual run on another
+    # branch does nothing). A private repo without PAGES_REPO has nowhere to publish: skip.
+    if: >-
+      vars.DEPLOY != 'false' && github.ref == 'refs/heads/main' &&
+      (vars.PAGES_REPO != '' || !github.event.repository.private)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install (no package install scripts)
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build
+        run: npm run build
+        env:
+          NOINDEX: ${{ vars.NOINDEX }}
+      - name: Prepare for the host (CNAME, .nojekyll, noindex)
+        run: node scripts/prepare-pages.mjs
+        env:
+          NOINDEX: ${{ vars.NOINDEX }}
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+          include-hidden-files: true # .nojekyll for mode (b)
+
+  pages:
+    name: Publish (a) GitHub Pages of this repo
+    needs: build
+    if: vars.PAGES_REPO == '' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  pages-repo:
+    name: Publish (b) push to ${{ vars.PAGES_REPO }}
+    needs: build
+    if: vars.PAGES_REPO != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    # PAGES_DEPLOY_KEY is an environment secret of "pages" (deployment branches: main only).
+    environment: pages
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-pages
+          path: artifact
+      - name: Push the built files
+        env:
+          PAGES_REPO: ${{ vars.PAGES_REPO }}
+          DEPLOY_KEY: ${{ secrets.PAGES_DEPLOY_KEY }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "::error::PAGES_REPO is set but the secret PAGES_DEPLOY_KEY is missing (docs/DEPLOY.md)"; exit 1
+          fi
+          mkdir -p site ~/.ssh
+          tar -xf artifact/artifact.tar -C site
+          # GitHub's published SSH host key (https://api.github.com/meta), pinned: no trust on first use.
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > ~/.ssh/known_hosts
+          install -m 600 /dev/null ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          cd site
+          git init -q -b main
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Deploy ${SOURCE_SHA::7}"
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            git push -qf "git@github.com:${PAGES_REPO}.git" main
+          rm -f ~/.ssh/deploy_key
+          echo "Published ${SOURCE_SHA::7} to https://github.com/${PAGES_REPO}"

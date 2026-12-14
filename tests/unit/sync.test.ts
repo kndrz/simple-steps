@@ -1,0 +1,108 @@
+/** The PocketBase adapter against a fake fetch: tokens per profile, error reasons, union push. */
+import { describe, expect, it } from 'vitest';
+import { PocketBaseSync } from '../../src/lib/progress/pocketbase';
+import { SessionStore } from '../../src/lib/progress/session';
+import { SyncError, type KeyValueStorage } from '../../src/lib/progress/types';
+
+class MemoryStorage implements KeyValueStorage {
+  map = new Map<string, string>();
+  getItem = (k: string) => this.map.get(k) ?? null;
+  setItem = (k: string, v: string) => void this.map.set(k, v);
+  removeItem = (k: string) => void this.map.delete(k);
+}
+
+type Call = { url: string; init: RequestInit };
+
+function fakeFetch(routes: Record<string, (body: any, init: RequestInit) => [number, unknown]>) {
+  const calls: Call[] = [];
+  const fn = async (url: string | URL | Request, init: RequestInit = {}) => {
+    calls.push({ url: String(url), init });
+    const key = `${init.method} ${new URL(String(url)).pathname}`;
+    const route = routes[key];
+    if (!route) throw new TypeError('network down');
+    const [status, body] = route(init.body ? JSON.parse(String(init.body)) : undefined, init);
+    return new Response(status === 204 ? null : JSON.stringify(body), { status });
+  };
+  return { fn: fn as typeof fetch, calls };
+}
+
+function setup(routes: Parameters<typeof fakeFetch>[0]) {
+  const storage = new MemoryStorage();
+  const sessions = new SessionStore('site', storage);
+  let profile = 'p1';
+  const f = fakeFetch(routes);
+  const sync = new PocketBaseSync('https://api.example.org/', sessions, () => profile, 'lt', f.fn);
+  return { sync, sessions, storage, calls: f.calls, setProfile: (p: string) => (profile = p) };
+}
+
+describe('PocketBaseSync', () => {
+  it('requests a code in the page language, then logs in this profile only', async () => {
+    const t = setup({
+      'POST /api/ss/code': (b) => [200, { ok: true, echo: b }],
+      'POST /api/ss/verify': () => [200, { token: 'tok-1', record: {} }],
+    });
+    await t.sync.requestCode('mama@example.org');
+    expect(JSON.parse(String(t.calls[0]?.init.body))).toEqual({ email: 'mama@example.org', lang: 'lt' });
+    expect(t.calls[0]?.url).toBe('https://api.example.org/api/ss/code');
+    expect(t.calls[0]?.init.credentials).toBe('omit');
+    expect(await t.sync.isSignedIn()).toBe(false);
+    await t.sync.verifyCode('mama@example.org', '123456');
+    expect(await t.sync.isSignedIn()).toBe(true);
+    t.setProfile('p2');
+    expect(await t.sync.isSignedIn()).toBe(false);
+  });
+
+  it('turns server answers into SyncError reasons', async () => {
+    const t = setup({
+      'POST /api/ss/verify': () => [400, { reason: 'wrong', left: 3 }],
+      'POST /api/ss/code': () => [429, { status: 429, message: 'Too Many Requests.' }],
+    });
+    await expect(t.sync.verifyCode('a@example.org', '1')).rejects.toMatchObject({ reason: 'wrong', detail: { left: 3 } });
+    await expect(t.sync.requestCode('a@example.org')).rejects.toMatchObject({ reason: 'rate', status: 429 });
+    await expect(t.sync.pull()).rejects.toMatchObject({ reason: 'auth' });
+    const offline = setup({});
+    await expect(offline.sync.requestCode('a@example.org')).rejects.toBeInstanceOf(SyncError);
+    await expect(offline.sync.requestCode('a@example.org')).rejects.toMatchObject({ reason: 'network' });
+  });
+
+  it('sends the token, and forgets it when the server says it is no longer valid', async () => {
+    const t = setup({ 'GET /api/ss/progress': (_, init) => [(init.headers as any).Authorization === 'tok' ? 401 : 200, {}] });
+    t.sessions.set('p1', 'tok');
+    await expect(t.sync.pull()).rejects.toMatchObject({ reason: 'auth' });
+    expect(t.sessions.get('p1')).toBeNull();
+  });
+
+  it('push returns the server union; delete and sign out remove the login key', async () => {
+    const union = { version: 1, lessons: { x: { seenSteps: [1, 2], updatedAt: 'now' } }, updatedAt: 'now' };
+    const t = setup({ 'PUT /api/ss/progress': () => [200, union], 'DELETE /api/ss/account': () => [204, null] });
+    t.sessions.set('p1', 'tok');
+    expect(await t.sync.push({ version: 1, lessons: {}, updatedAt: 'now' })).toEqual(union);
+    await t.sync.deleteAccount();
+    expect(await t.sync.isSignedIn()).toBe(false);
+    expect(t.storage.map.size).toBe(0);
+  });
+
+  it('cards: save and load by word code (no login needed)', async () => {
+    const data = { version: 1, lessons: {}, updatedAt: 'now' };
+    const t = setup({
+      'POST /api/ss/snapshot': () => [201, { code: 'a-b-c-10' }],
+      'POST /api/ss/snapshot/find': (b) => (b.code === 'a-b-c-10' ? [200, data] : [404, { reason: 'unknown' }]),
+    });
+    await t.sync.saveCard('a-b-c-10', data as any);
+    expect(await t.sync.loadCard('a-b-c-10')).toEqual(data);
+    // The code goes in the body, never in the URL (proxy and server logs keep URLs).
+    expect(t.calls.every((c) => !c.url.includes('a-b-c-10'))).toBe(true);
+  });
+
+  it('log out ends the login key on the server too, and works offline', async () => {
+    const t = setup({ 'POST /api/ss/logout': (_, init) => [(init.headers as any).Authorization === 'tok' ? 204 : 401, null] });
+    t.sessions.set('p1', 'tok');
+    await t.sync.signOut();
+    expect(t.calls.map((c) => `${c.init.method} ${new URL(c.url).pathname}`)).toEqual(['POST /api/ss/logout']);
+    expect(await t.sync.isSignedIn()).toBe(false);
+    const offline = setup({});
+    offline.sessions.set('p1', 'tok');
+    await offline.sync.signOut();
+    expect(await offline.sync.isSignedIn()).toBe(false);
+  });
+});

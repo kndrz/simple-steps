@@ -1,0 +1,320 @@
+/*
+ * Saving progress: My progress, Save my progress (email → code), the printable card, restore.
+ * Same keys, notes, fields and sheets as the rest of the site (DESIGN.md); only role tokens.
+ */
+
+/* ---- Fields: label above, big box, the error right under it ---- */
+.field input[type='email'] {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  min-height: var(--target);
+  padding: var(--s-2) var(--s-4);
+  border: var(--bw) solid var(--key-line);
+  border-radius: var(--r-2);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-read);
+}
+.field .hint + input {
+  margin-top: var(--s-2);
+}
+.field input[aria-invalid='true'] {
+  border-color: var(--warn-icon);
+  border-width: 0.2rem;
+}
+/* Six numbers, spaced like on paper (Atkinson keeps 0/O and 1/l apart). */
+.field .code-input {
+  max-width: 13rem;
+  font-size: 1.8rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+.field .error {
+  max-width: 22rem;
+  margin: var(--s-2) 0 0;
+  padding: var(--s-2) var(--s-3);
+  border-left: 0.3rem solid var(--warn-icon);
+  border-radius: var(--r-1);
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-weight: 700;
+}
+.form-actions {
+  margin-block: var(--s-4) var(--s-5);
+}
+
+/* ---- Status line after an action: a note, coloured by what happened (the words say it too) ---- */
+.status {
+  max-width: var(--measure);
+  margin: var(--s-4) 0;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-2);
+  background: var(--info-soft);
+  color: var(--info-ink);
+}
+.status[data-kind='ok'] {
+  background: var(--done-soft);
+  color: var(--done-ink);
+  font-weight: 700;
+}
+.status[data-kind='error'] {
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-weight: 700;
+}
+.status:focus {
+  outline: none;
+}
+
+/* ---- Keys stacked under each other: same width, so the eye goes straight down ---- */
+.button-stack {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: stretch;
+  width: 100%;
+  max-width: 26rem;
+  margin-block: var(--s-4) var(--s-5);
+}
+.button-stack .button {
+  justify-content: flex-start;
+  text-align: start;
+}
+.button .icon {
+  flex: 0 0 auto;
+}
+
+/* ---- "Are you sure?": the same shape as removing a learner (No first, Yes careful) ---- */
+.confirm {
+  margin-block: var(--s-4);
+}
+.confirm-box {
+  padding: var(--s-4);
+  border-radius: var(--r-2);
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+}
+.confirm-box p {
+  margin-top: 0;
+  font-weight: 700;
+}
+.confirm-box .button-row {
+  margin-bottom: 0;
+}
+
+/* ---- Page sections: a plain panel each, like the short version ---- */
+.panel {
+  max-width: 42rem;
+  margin-block: var(--s-5);
+  padding: var(--s-4) clamp(var(--s-3), 4vw, var(--s-5)) var(--s-2);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-3);
+  overflow-wrap: break-word; /* one long word with text twice as big must not push the page sideways */
+  background: var(--card);
+}
+/* Icon inline (not flex): a flex heading cannot wrap a long word with text twice as big. */
+.panel > h2 {
+  margin-top: 0;
+}
+.panel > h2 .icon,
+[data-step] > h2 .icon {
+  margin-inline-end: var(--s-2);
+  vertical-align: -0.15em;
+}
+
+/* ---- My progress ---- */
+.progress-summary {
+  font-size: var(--t-lead);
+  font-weight: 750;
+}
+.progress-list {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 42rem;
+  margin: var(--s-4) 0;
+  padding: 0;
+  list-style: none;
+}
+.progress-row {
+  overflow-wrap: break-word;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--card);
+}
+.progress-row a {
+  font-weight: 700;
+}
+.progress-state {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.4em;
+  color: var(--ink-soft);
+}
+.progress-state .icon {
+  margin-top: 0.15em;
+}
+.progress-state [data-icon] {
+  display: none;
+}
+.progress-row[data-state='done'] .progress-state {
+  color: var(--done);
+  font-weight: 750;
+}
+.progress-row[data-state='done'] [data-icon='done'],
+.progress-row[data-state='started'] [data-icon='started'],
+.progress-row[data-state='new'] [data-icon='new'] {
+  display: inline;
+}
+
+/* ---- Printable progress card ---- */
+.progress-card {
+  max-width: 46rem;
+  margin-block: var(--s-5);
+  padding: clamp(var(--s-3), 4vw, var(--s-5));
+  overflow-wrap: break-word;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-3);
+  background: var(--card);
+}
+.card-head {
+  padding-bottom: var(--s-3);
+  border-bottom: var(--bw) solid var(--line);
+}
+.card-head h2,
+.card-head p,
+.progress-card h3 {
+  margin: 0 0 var(--s-1);
+}
+.card-site {
+  font-weight: 750;
+}
+.card-grid {
+  display: grid;
+  gap: var(--s-5);
+  margin-top: var(--s-4);
+}
+.card-lessons ul {
+  display: grid;
+  gap: var(--s-2);
+  margin: var(--s-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.card-lessons li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+/* A box to tick by pen, like the printed lesson; done lessons come ticked. */
+.card-lessons li[data-done='true']::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.42rem;
+  top: 0.3em;
+  width: 0.35rem;
+  height: 0.7rem;
+  border: solid var(--on-done);
+  border-width: 0 0.18rem 0.18rem 0;
+  transform: rotate(45deg);
+}
+.card-lessons li::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.2em;
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-1);
+}
+.card-lessons li[data-done='true'] {
+  font-weight: 750;
+}
+.card-lessons li[data-done='true']::before {
+  border-color: var(--done);
+  background: var(--done);
+}
+.qr {
+  width: 100%;
+  max-width: 14rem;
+  padding: var(--s-2);
+  border-radius: var(--r-1);
+  background: #fff; /* a QR code needs dark on light, in both themes */
+}
+.qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.card-words {
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: var(--bw) solid var(--line);
+}
+.word-code {
+  margin: var(--s-1) 0 var(--s-2);
+  font-size: clamp(1.4rem, 1.1rem + 1.5vw, 1.9rem);
+  font-weight: 750;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 40em) {
+  .card-grid {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  :root {
+    font-size: 12pt;
+  }
+  .progress-card {
+    max-width: none;
+    margin: 0;
+    padding: 8mm;
+    border: 2pt solid #000;
+    border-radius: 4mm;
+    break-inside: avoid;
+  }
+  .card-grid {
+    grid-template-columns: 3fr 2fr;
+  }
+  .qr {
+    width: 60mm;
+    max-width: none;
+    padding: 0;
+  }
+  .word-code {
+    font-size: 20pt;
+  }
+  .card-lessons li[data-done='true']::before {
+    border-color: #000;
+    background: #000;
+  }
+  .card-lessons li[data-done='true']::after {
+    border-color: #fff;
+  }
+}
+
+
+/* The delete key lines up with the keys above it */
+.confirm {
+  max-width: 26rem;
+}
+.confirm [data-ask] {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: start;
+}

@@ -1,0 +1,184 @@
+/**
+ * Lessons, their groups and pages per language, with fallback: a lesson that is not translated yet
+ * is shown from the default language, else from another published language (marked so, with the
+ * right lang attribute). Lessons and pages that are not `published` exist only in `npm run dev` and
+ * preview builds (SHOW_DRAFTS=true); a draft translation falls back like a missing one.
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { getCollection } from 'astro:content';
+import { loadConfig } from './config';
+import { templateContext } from './i18n';
+import { checkLesson, formatIssue, type CheckContext } from './lesson-check';
+import { resolveContentLinks } from './links';
+import { markdown } from './markdown';
+import { renderTemplate } from './template';
+import { localeHref } from './urls';
+import type { Group, Lesson } from './schema';
+
+interface Localized<T> {
+  slug: string;
+  data: T;
+  body: string;
+  /** Language the text is actually in (differs from the page language on fallback). */
+  lang: string;
+  fallback: boolean;
+  source: string;
+}
+
+/** True in `npm run dev` and in preview builds (SHOW_DRAFTS=true): draft and review lessons are shown, with a ribbon. */
+export function showUnpublished(): boolean {
+  return import.meta.env.DEV || process.env.SHOW_DRAFTS === 'true';
+}
+
+/** Pages have no status; a lesson is live only when published. */
+const isPublished = (data: object) => !('status' in data) || data.status === 'published';
+
+function split(id: string) {
+  const [lang = '', , ...rest] = id.split('/');
+  return { lang, slug: rest.join('/') };
+}
+
+let validated: Promise<void> | undefined;
+
+/**
+ * A published lesson must pass the lesson checks (src/lib/lesson-check.ts): the build stops with
+ * the list of problems, so no host can serve a lesson with a missing picture or a broken link.
+ * Runs once per build. Drafts are checked by `npm run lessons:check` only.
+ */
+function validatePublishedLessons(): Promise<void> {
+  validated ??= (async () => {
+    const config = loadConfig();
+    const shown = (l: string) => config.locales.includes(l);
+    const lessons = (await getCollection('lessons'))
+      .map((e) => ({ ...split(e.id), data: e.data as Lesson, body: e.body ?? '' }))
+      .filter((l) => shown(l.lang) && (isPublished(l.data) || showUnpublished()));
+    const pages = (await getCollection('pages')).map((e) => split(e.id));
+    const reachable = (list: { lang: string; slug: string }[], lang: string, slug: string) =>
+      list.some((x) => x.slug === slug && (x.lang === lang || x.lang === config.defaultLocale));
+    const ctx: CheckContext = {
+      exists: (p) => existsSync(resolve('public', p)),
+      read: (p) => (existsSync(resolve('public', p)) ? readFileSync(resolve('public', p), 'utf8') : undefined),
+      lessonExists: (lang, id) => reachable(lessons, lang, id),
+      pageExists: (lang, slug) => reachable(pages, lang, slug),
+    };
+    const problems = lessons
+      .filter((l) => l.data.status === 'published')
+      .flatMap((l) =>
+        checkLesson({ lang: l.lang, folder: l.slug, lesson: l.data, body: l.body }, ctx)
+          .filter((i) => i.level === 'error')
+          .map((i) => formatIssue(i, `content/${l.lang}/lessons/${l.slug}`)),
+      );
+    if (problems.length) {
+      throw new Error(`Published lessons must pass the lesson checks (npm run lessons:check):\n${problems.join('\n')}`);
+    }
+  })();
+  return validated;
+}
+
+async function localized<T>(collection: 'lessons' | 'pages', lang: string): Promise<Localized<T>[]> {
+  const config = loadConfig();
+  if (collection === 'lessons') await validatePublishedLessons();
+  const byLang = new Map<string, Map<string, Localized<T>>>();
+  for (const entry of await getCollection(collection)) {
+    const { lang: l, slug } = split(entry.id);
+    if (!config.locales.includes(l)) continue;
+    if (!isPublished(entry.data) && !showUnpublished()) continue;
+    const own = byLang.get(l) ?? new Map<string, Localized<T>>();
+    byLang.set(l, own);
+    own.set(slug, {
+      slug,
+      data: entry.data as T,
+      body: entry.body ?? '',
+      lang: l,
+      fallback: false,
+      source: entry.filePath ?? `content/${entry.id}`,
+    });
+  }
+  // The page's own language first, then the default language, then any other published one
+  // (a fork whose default language is still being translated shows its template language).
+  const order = [...new Set([lang, config.defaultLocale, ...config.locales])];
+  const slugs = new Set(order.flatMap((l) => [...(byLang.get(l)?.keys() ?? [])]));
+  return [...slugs].flatMap((slug) => {
+    // Every slug came from one of these languages, so a match always exists.
+    for (const from of order) {
+      const found = byLang.get(from)?.get(slug);
+      if (found) return [from === lang ? found : { ...found, fallback: true }];
+    }
+    return [];
+  });
+}
+
+export type LocalizedLesson = Localized<Lesson>;
+export type LocalizedPage = Localized<{ title: string; description?: string }>;
+
+export interface LocalizedGroups {
+  groups: Group[];
+  /** Language the group names are actually in. */
+  lang: string;
+  source: string;
+}
+
+/**
+ * The groups of the lessons list, in order: content/<lang>/groups.yaml, else the default
+ * language's, else any other language's (the same fallback order as lessons).
+ */
+export async function groupsFor(lang: string): Promise<LocalizedGroups> {
+  const config = loadConfig();
+  const files = new Map((await getCollection('groups')).map((e) => [e.id.split('/')[0], e.data.groups]));
+  const order = [...new Set([lang, config.defaultLocale, ...config.locales])];
+  const from = order.find((l) => files.has(l)) ?? lang;
+  const groups = files.get(from);
+  if (!groups) throw new Error(`content/${lang}/groups.yaml is missing: it names the groups of the lessons list`);
+  return { groups, lang: from, source: `content/${from}/groups.yaml` };
+}
+
+/** Every lesson in the order of the lessons list: group by group, then by `order`. */
+export async function lessonsFor(lang: string): Promise<LocalizedLesson[]> {
+  const list = await localized<Lesson>('lessons', lang);
+  const { groups, source } = await groupsFor(lang);
+  const place = new Map(groups.map((g, i) => [g.id, i]));
+  for (const l of list) {
+    if (!place.has(l.data.group)) throw new Error(`${l.source}: group "${l.data.group}" is not in ${source}`);
+  }
+  return list.sort(
+    (a, b) =>
+      (place.get(a.data.group) ?? 0) - (place.get(b.data.group) ?? 0) || a.data.order - b.data.order || a.slug.localeCompare(b.slug),
+  );
+}
+
+export interface LessonGroup extends Group {
+  /** Language of the group's name (for the lang attribute on fallback). */
+  lang: string;
+  lessons: LocalizedLesson[];
+}
+
+/** The lessons list as it is shown: each group with its lessons. Groups without lessons are left out. */
+export async function lessonGroupsFor(lang: string): Promise<LessonGroup[]> {
+  const { groups, lang: groupLang } = await groupsFor(lang);
+  const lessons = await lessonsFor(lang);
+  return groups
+    .map((g) => ({ ...g, lang: groupLang, lessons: lessons.filter((l) => l.data.group === g.id) }))
+    .filter((g) => g.lessons.length > 0);
+}
+
+export async function pagesFor(lang: string): Promise<LocalizedPage[]> {
+  return localized('pages', lang);
+}
+
+const prepare = (text: string, lang: string, source: string) =>
+  resolveContentLinks(renderTemplate(text, templateContext(lang), source, { escapeHtml: true }), lang, localeHref);
+
+/** Fill {{placeholders}} (HTML-escaped), resolve lesson:/page: links, then Markdown to HTML (raw HTML is escaped; build time only). */
+export function renderMarkdown(text: string, lang: string, source: string): string {
+  return markdown.parse(prepare(text, lang, source), { async: false });
+}
+
+export function renderInline(text: string, lang: string, source: string): string {
+  return markdown.parseInline(prepare(text, lang, source), { async: false });
+}
+
+/** Fill placeholders in a plain string (titles, alt text). */
+export function fill(text: string, lang: string, source: string): string {
+  return renderTemplate(text, templateContext(lang), source);
+}

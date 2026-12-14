@@ -1,0 +1,20 @@
+/** Everything a lesson step needs: progress (synced in the background when logged in), the "I did it" tick, video keys, bigger picture, help. */
+import { must } from '../lib/client/ui';
+import { progressStore, syncInBackground } from '../lib/progress';
+import { initDidIt } from './did-it';
+import { initHelp } from './help';
+import { initVideos } from './video';
+import { initZoom } from './zoom';
+
+const main = document.querySelector<HTMLElement>('main[data-lesson]');
+if (main) {
+  const store = progressStore();
+  const lesson = must(main.dataset.lesson, 'data-lesson');
+  const step = Number(main.dataset.step);
+  store.markStepSeen(lesson, step);
+  initDidIt(store, lesson, step);
+  syncInBackground(); // only when logged in with the optional backend; never blocks the lesson
+}
+initVideos();
+initZoom();
+initHelp();

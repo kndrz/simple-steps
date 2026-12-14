@@ -1,0 +1,15 @@
+Third-party material used under the quotation exception
+
+Files under this identifier are screenshots, short screen recordings or names of
+other companies' products (for example Gmail, ChatGPT, Smart-ID). They belong to
+their respective owners. They are NOT covered by the MIT licence or by CC BY 4.0.
+
+They are included only to explain a step of a lesson, to the extent that purpose
+requires, with the source named, under the quotation exception:
+- EU Directive 2001/29/EC, Article 5(3)(d);
+- Lithuania: Autorių teisių ir gretutinių teisių įstatymas, Article 21;
+- other countries: the equivalent national quotation exception.
+
+If you reuse or fork this project, make your own captures for your country and
+language, and check your own national law. Each file has a .license file next to
+it that names its owner and source.

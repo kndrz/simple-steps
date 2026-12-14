@@ -1,0 +1,67 @@
+import { readFileSync } from 'node:fs';
+import type { Page } from '@playwright/test';
+import { parseConfig } from '../../src/lib/config';
+import { walk } from '../../scripts/lib/scan.mjs';
+
+export const config = parseConfig(readFileSync(process.env.SITE_CONFIG || 'site.config.yaml', 'utf8'));
+export const lang: string = config.defaultLocale;
+const strings = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8'));
+
+/** UI string of the default locale (tests follow the config, so they also run on a fork). */
+export function t(key: string, vars: Record<string, string | number> = {}): string {
+  const raw = key.split('.').reduce((o: any, k) => o?.[k], strings) as string;
+  if (typeof raw !== 'string') throw new Error(`no string ${key}`);
+  return raw.replace(/\{(\w+)\}/g, (w, n) => (n in vars ? String(vars[n]) : w));
+}
+
+/**
+ * The default language lives at the site root ("" = home, "lessons/" = its lessons list), other
+ * languages under their code ("en/lessons/"). Test paths are relative to the base path.
+ * `root` starts a RegExp for a full address at the base path: new RegExp(`${root}lessons/$`).
+ */
+export const root = `^https?://[^/]+${config.basePath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`;
+
+/** Old addresses with the default language in them (/lt/...): only redirect pages live there. */
+export const legacyPrefix = `${lang}/`;
+
+/** Paths (relative to the base path) of every built page except the redirects from old addresses. */
+export function builtPages(): string[] {
+  return walk('dist')
+    .filter((f: string) => f.endsWith('.html') && !f.replace(/\\/g, '/').startsWith(legacyPrefix))
+    .map((f: string) => f.replace(/index\.html$/, '').replace(/\\/g, '/'))
+    .sort();
+}
+
+/** The lesson every site has: "How to use this website" (it has a picture, a video and a tick). */
+export const guide = '00-how-to-use';
+export const guideUrl = `lessons/${guide}/`;
+
+/** Number of the first step of the guide lesson that has the wanted part (found in the built pages). */
+export function guideStepWith(marker: string): number {
+  for (let n = 1; ; n++) {
+    let html: string;
+    try {
+      html = readFileSync(`dist/${guideUrl}${n}/index.html`, 'utf8');
+    } catch {
+      throw new Error(`no step of ${guide} has ${marker}`);
+    }
+    if (html.includes(marker)) return n;
+  }
+}
+
+/** A lesson that only has its short version yet (draft), or null when every lesson has its steps. */
+export function draftLesson(): string | null {
+  const html = readFileSync(`dist/lessons/index.html`, 'utf8');
+  return html.match(/data-lesson-id="([^"]+)"[^>]*\sdata-draft/)?.[1] ?? null;
+}
+
+/** What the browser has stored for the learner who is active now. */
+export async function storedProgress(page: Page) {
+  const raw = await page.evaluate((key) => localStorage.getItem(key), `${config.siteId}:progress:v1`);
+  const state = JSON.parse(raw ?? 'null');
+  return { state, lessons: state?.progress?.[state.activeProfileId]?.lessons ?? {} };
+}
+
+/** True when the page is wider than the screen (the learner would have to scroll sideways). */
+export const scrollsSideways = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);

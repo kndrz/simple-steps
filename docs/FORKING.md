@@ -1,0 +1,223 @@
+# Forking: your own site in your language, live in 10 minutes
+
+Simple Steps is the open-source project. A country site is a fork with its own name, domain and
+legal pages (our Lithuanian one is called *Ir aš moku*). You never edit `src/`: everything that is
+yours lives in `site.config.yaml`, `locales/<lang>.json` and `content/<lang>/`.
+
+**Example:** Lucía, a developer in Spain, wants the site for beginners in Spanish on her own
+domain `pasosfaciles.es`. She keeps English as a second language.
+
+`npm run fork-test` runs steps 2-4 below on every gate run, in a scratch copy, and fails if
+anything of the original deployment (Lithuanian text, our name, operator, domain) shows up in the
+Spanish build. So these steps are known to work.
+
+## The 10 minutes
+
+- [ ] **1. Fork and run** (2 min)
+  ```bash
+  gh repo fork <upstream>/simple-steps --clone && cd simple-steps
+  npm ci && npm run dev                 # http://localhost:4321
+  ```
+  Node version: `.nvmrc`. Browser checks need Chromium once: `npx playwright install chromium`.
+
+- [ ] **2. Add Spanish** (1 min)
+  ```bash
+  npm run new-locale -- es --from en
+  ```
+  Copies `locales/en.json` → `locales/es.json` and `content/en/` → `content/es/`. Every Spanish
+  lesson and page starts as `status: draft`, so nothing untranslated is ever presented as Spanish:
+  until Lucía publishes a lesson, learners see the English one with a "not translated yet" note.
+  Pictures are copied to `public/media/es/` to start from.
+
+  Then translate (see [TRANSLATING.md](TRANSLATING.md)) and **rewrite, don't just translate**, the
+  country-specific parts:
+  - lesson 4 (scams): your country's common scams and where to report them;
+  - lessons 8 to 12 (AI for work, scam check): examples a tradesperson in your country would recognise;
+  - `groups.yaml`: rename, reorder or add groups (a lesson joins one with `group: <id>`);
+  - `footer.notAffiliated` in `locales/es.json`: the companies your lessons mention;
+  - pictures and clips: `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md)); other companies'
+    screenshots go in `public/third-party/es/` with a `.license` file each.
+
+- [ ] **3. Set it up** (3 min)
+  ```bash
+  npm run setup
+  ```
+  It asks, with sensible defaults, and writes `site.config.yaml`:
+
+  | Question | Lucía answers |
+  |---|---|
+  | Site name | Pasos Fáciles |
+  | Languages, main one first | `es,en` |
+  | Domain | `pasosfaciles.es` (or GitHub Pages without a domain: `--github-pages lucia/simple-steps`) |
+  | Who runs the site, address, email | Asociación Ejemplo, Calle Mayor 1, 28013 Madrid, hola@pasosfaciles.es |
+  | Data protection authority | `ES` → AEPD, from the built-in EU/EEA list (`npm run setup -- --list-authorities`) |
+  | Hosting provider | where the files will be served (it sees visitors' IP addresses): its country, whether it is outside the EEA (then the legal safeguard, e.g. "EU-US Data Privacy Framework"), how long it keeps logs, its privacy notice. `--github-pages` fills in GitHub, Inc. (USA) |
+
+  The same without questions (CI, scripts):
+  ```bash
+  npm run setup -- --yes --name "Pasos Fáciles" --domain pasosfaciles.es --langs es,en \
+    --operator-name "Asociación Ejemplo" --operator-address "Calle Mayor 1, 28013 Madrid, España" \
+    --operator-email hola@pasosfaciles.es --authority ES --host-name "Hosting Ejemplo S.L." --host-country España
+  ```
+  The privacy notice builds its "outside the EEA" and "how long" sentences from these answers, so
+  they are true for your host. Until the operator is filled in, `npm run build` (a public build)
+  stops; `npm run build:test` (`NOINDEX=true`) makes a hidden test site whose legal pages say
+  "test site" instead ([DEPLOY.md](DEPLOY.md#settings-repository--settings--secrets-and-variables--actions)).
+  Lithuanian stays in the tree but is not built (`lt` is not in `locales`). Delete `content/lt/`,
+  `locales/lt.json` and `public/media/lt/` if you like.
+
+- [ ] **4. Check** (2 min)
+  ```bash
+  npm run gate          # typecheck, tests, lesson checks, build, privacy + accessibility checks, fork test
+  ```
+
+- [ ] **5. Go live** (2 min) — push to `main` of your fork:
+  1. GitHub → your fork → **Settings → Pages → Source: GitHub Actions** (and **Actions → enable workflows**).
+  2. `git commit -am "Pasos Fáciles: Spanish site" && git push`.
+  3. The **Deploy** workflow publishes the site when the gate is green. With your own domain:
+     **Settings → Pages → Custom domain** `pasosfaciles.es`, then the DNS record at your registrar
+     ([DEPLOY.md](DEPLOY.md#mode-a-public-repository-its-own-github-pages-zero-config)). Other hosts
+     (Netlify, Cloudflare Pages, your own server): [DEPLOY.md](DEPLOY.md#other-hosts).
+
+**Live.** The site has Lucía's name, domain, operator and authority, Spanish as the main
+language, and English lesson text (marked as such) until the Spanish is published.
+Spanish, the default language, is at the root (`pasosfaciles.es/`, `/lessons/`, `/privacy/`);
+English is under its ISO code (`pasosfaciles.es/en/`). Change `defaultLocale` later and the old
+addresses forward by themselves ([ARCHITECTURE.md](ARCHITECTURE.md#addresses)).
+
+## After the 10 minutes: make it Spanish
+
+This is the real work, and it can go lesson by lesson; every merge goes live.
+
+1. **UI strings:** translate the values in `locales/es.json` ([TRANSLATING.md](TRANSLATING.md)).
+2. **Legal pages** (`content/es/pages/`): translate *and* adapt to Spanish law with
+   [LEGAL-CHECKLIST.md](LEGAL-CHECKLIST.md), then set `status: published` on each.
+3. **Lessons:** translate one, `npm run lessons:check -- --lang es`, set `status: published`
+   ([LESSONS.md](LESSONS.md)). Rewrite, don't just translate, the country-specific parts:
+   lesson 4 (scams: your country's common scams and where to report them), `footer.notAffiliated`
+   in `locales/es.json` (the companies your lessons mention).
+4. **Pictures:** make Spanish ones with `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md));
+   other companies' screenshots go in `public/third-party/es/` with a `.license` file each.
+5. **Progress:** `npm run i18n:status` shows what is still missing, draft or outdated.
+6. **Tell us:** open a "New country" issue upstream so we can link to you.
+
+Your own look, if you want one: the logo is `public/favicon.svg`, the colours are the role names in
+`src/styles/tokens.css` (rules and contrast numbers in [DESIGN.md](../DESIGN.md)). The drawings of
+lesson 0 have no words in them, so you can keep them.
+
+## Staying up to date
+
+Pull upstream now and then (`git pull upstream main`), run `npm run gate`, and read
+[CHANGELOG.md](../CHANGELOG.md): **Changed** and **Removed** entries say what a fork must do.
+`npm run i18n:status` then shows which of your translations are outdated because the English
+lesson changed. Your files (`site.config.yaml`, `content/es/`, `locales/es.json`) rarely conflict
+with ours.
+
+## The rules every fork keeps
+
+The licences let you do almost anything, but please keep the [principles](PRINCIPLES.md): free,
+no ads, no tracking, no monetization, no third-party scripts. The gate enforces most of it. Choose
+your own name: "Simple Steps" is the project, not a country site.
+
+## Optional: turn on saving progress
+
+Off by default: the site then stores nothing outside the learner's own browser, and the printable progress card still works (its QR code carries the progress itself). Turn it on and learners can also:
+
+- "Save my progress" with a **6-digit code sent by email** (no passwords, no magic links); progress then follows them to other devices (device + account are merged, nothing is lost);
+- download their data and delete their account themselves (deleted at once);
+- type a short **word code** from the printed card on a device without a camera.
+
+What the server keeps: email, finished steps, created/last-used dates. Nothing else (see [ROPA.md](ROPA.md)). The browser keeps a login key in localStorage; no cookies, so no banner.
+
+You need: a small Linux server in the EU with Docker, a second address for the backend with HTTPS (e.g. `api.pasosfaciles.es`), and an EU email sender (SMTP) whose data processing agreement you accept.
+
+### Config
+
+```yaml
+features:
+  progressSync: true
+  emailCodeLogin: true
+backend:
+  url: https://api.pasosfaciles.es    # no trailing slash
+legal:
+  emailProvider: { name: Your EU mail sender, country: España }
+  inactiveAccountMonths: 24           # idle accounts and word codes are deleted after this
+```
+
+The privacy page switches on its account, card and cookie sections, and the CSP allows the backend.
+
+### Emails in your language
+
+`cp -r content/en/emails content/es/emails` (done already if you copied `content/en`) and translate `login-code.txt|html` and `inactive-warning.txt|html`. First line of each `.txt` is `Subject: …`. Keep `{CODE}`, `{CODE_SPACED}`, `{MINUTES}`, `{MONTHS}`, `{DAYS}`; `{{site.name}}` etc. are filled from your config. Also write `content/es/words.txt` (≥ 256 short everyday words, all different even without accents) for the word codes.
+
+### Build the server files
+
+```bash
+npm run build:server               # writes server/generated/site.json (emails + retention)
+cp deploy/.env.example deploy/.env # then fill it in (never commit it)
+```
+
+In `deploy/.env`: `SITE_ORIGIN=https://pasosfaciles.es` (only this site may call the backend), `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_TLS`, `SMTP_FROM`, and two secrets: `CODE_HASH_SECRET` (`openssl rand -hex 32`, login codes are stored as an HMAC) and `PB_ENCRYPTION_KEY` (`openssl rand -hex 16`, encrypts the stored SMTP password; keep a copy off the server, backups need it).
+
+### Try it with a fake mailbox
+
+Set `SMTP_HOST=mailpit` and `SMTP_PORT=1025` in `deploy/.env`, then:
+
+```bash
+docker compose -f deploy/docker-compose.yml --profile dev up --build
+```
+
+Emails land in mailpit at http://127.0.0.1:8025, nothing goes out. `npm run gate` also runs the full backend browser tests (login, merge, export, delete, limits) without Docker.
+
+### Run it
+
+```bash
+docker compose -f deploy/docker-compose.yml up -d --build
+```
+
+The container listens on `127.0.0.1:8090` only (512 MB memory, 128 processes at most). Put a reverse proxy with HTTPS in front and pass only what the site uses, e.g. Caddy:
+
+```
+api.pasosfaciles.es {
+	@site path /api/ss/* /api/health
+	handle @site {
+		reverse_proxy 127.0.0.1:8090
+	}
+	respond 404
+}
+```
+
+or nginx:
+
+```nginx
+location ~ ^/api/(ss/|health$) {
+    proxy_pass http://127.0.0.1:8090;
+    proxy_set_header X-Forwarded-For $remote_addr;   # replace, never append what the visitor sent
+    proxy_set_header User-Agent "";                   # optional: the backend then never sees it
+}
+location / { return 404; }
+```
+
+Keep `TRUSTED_PROXY_HEADERS=X-Forwarded-For` so the per-IP limits see real visitors. The proxy must **set** that header to the visitor's address (Caddy does by default; nginx's `$proxy_add_x_forwarded_for` appends what the visitor sent, so visitors could pick their own IP). Per-IP limits count single addresses: someone with a whole IPv6 network can spread over many, which is why the per-email and site-wide limits exist too (PocketBase's limiter cannot group by network).
+
+The backend itself also answers 404 to everything outside `/api/ss/*` and `/api/health` when the request came through a proxy (it carries `X-Forwarded-For`), so a proxy mistake does not open the dashboard.
+
+### Admin dashboard
+
+Usually not needed. When it is: `ssh -L 8090:127.0.0.1:8090 your-server`, then open `http://127.0.0.1:8090/_/`. Requests without proxy headers from the machine itself count as the operator. The first time, PocketBase prints a one-time setup link in `docker compose -f deploy/docker-compose.yml logs pocketbase`: open it through the tunnel and create the admin account there (no password in `.env` or on a command line).
+
+Then build and upload the static site as in step 5.
+
+### Look after it
+
+- **Backups:** the Docker volume `simple-steps_pb_data` (SQLite). Keep them encrypted and in the EU; they contain email addresses. Keep at most 30 days of backups, so a deleted account is gone from them within 30 days (the privacy page and [ROPA.md](ROPA.md) say so).
+- **Retention runs by itself** every night at 03:30. By hand: `docker compose -f deploy/docker-compose.yml exec pocketbase /pb/pocketbase simple-steps-purge --dir=/pb/pb_data --hooksDir=/pb/pb_hooks --migrationsDir=/pb/pb_migrations --encryptionEnv=PB_ENCRYPTION_KEY`.
+- **Logs** hold only warnings and errors (a mail that failed, a request PocketBase refused: time, method, path, status, browser name), no IP addresses, no account ids, 7 days (`LOG_MAX_DAYS`).
+- **Upgrades:** change the PocketBase version and checksums in `server/binaries.json` and `server/Dockerfile` together (a test checks they match), run the gate, rebuild.
+- **Paperwork:** fill [ROPA.md](ROPA.md), keep [BREACH-LOG.md](BREACH-LOG.md), list your email sender and host in `legal.*`.
+
+### Another backend?
+
+Implement `ProgressSyncAdapter` (`src/lib/progress/types.ts`) and return it from `syncAdapter()` in `src/lib/progress/index.ts`. The reference server's API is listed at the top of `server/pb_hooks/lib/app.js`.
+
+Threat model and data held: [SECURITY-MODEL.md](SECURITY-MODEL.md).

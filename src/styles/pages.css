@@ -1,0 +1,642 @@
+/* Home, the start question, the lessons list, a lesson's cover and end, "Who is learning?", the print sheet. */
+
+/* ---- Home: one giant key, what stays private, every lesson one press away ---- */
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  padding-top: var(--s-4);
+}
+.home h1 {
+  max-width: 17em;
+  margin-bottom: var(--s-4);
+  font-size: var(--t-hero);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+.home .lead {
+  max-width: 30rem;
+}
+.home-greeting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s-3);
+  margin-bottom: var(--s-3);
+  font-size: var(--t-lead);
+  font-weight: 750;
+}
+.home-greeting span[data-emoji] {
+  font-size: 2rem;
+  line-height: 1;
+}
+.home-start {
+  margin: var(--s-5) 0 var(--s-2);
+}
+.home-start + .hint {
+  margin: 0;
+  color: var(--ink);
+}
+/* The three promises: a plain sheet (thin line, no edge), so it is read, not pressed. */
+.promises {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 26rem;
+  margin: 0;
+  padding: var(--s-4);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-3);
+  list-style: none;
+}
+.promises li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+.promises .icon {
+  width: 1.4em;
+  height: 1.4em;
+  margin-top: 0.1em;
+  color: var(--done);
+}
+/* What you can learn here: every lesson by its name, group by group. */
+.home-more {
+  min-width: 0;
+  margin-top: var(--s-4);
+}
+.home-more h2 {
+  margin-bottom: var(--s-4);
+}
+.topics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5) var(--s-6);
+  margin-bottom: var(--s-5);
+}
+.topic h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: var(--s-1);
+  overflow-wrap: anywhere;
+}
+.home-all {
+  margin: 0 0 var(--s-5);
+}
+.link-list {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.link-list a {
+  display: inline-block;
+  padding-block: 0.6rem; /* a 60px target for one line, room between two-line links */
+  font-weight: 600;
+}
+@media (min-width: 48em) {
+  .topics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 62em) {
+  .home {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: center;
+    column-gap: var(--s-6);
+  }
+  .promises {
+    justify-self: end;
+    width: 100%;
+    padding: var(--s-5);
+  }
+  .home-more {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- Start question: two equal keys, either answer is fine ---- */
+.choices {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 44rem;
+  margin: var(--s-5) 0;
+  padding: 0;
+  list-style: none;
+}
+.choice {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s-1);
+  min-height: 7rem;
+  height: calc(100% - var(--edge));
+  margin-bottom: var(--edge);
+  padding: var(--s-4) var(--s-5);
+  border: var(--bw) solid var(--key-line);
+  border-radius: var(--r-3);
+  box-shadow: 0 var(--edge) 0 var(--key-line);
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    transform var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out);
+}
+.choice:hover {
+  background: var(--sunken);
+}
+.choice:active {
+  transform: translateY(var(--edge));
+  box-shadow: 0 0 0 var(--key-line);
+}
+.choice:focus-visible {
+  outline-offset: 0.4rem;
+  border-radius: var(--r-3);
+}
+.choice-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.choice-quiet {
+  min-height: 5rem;
+}
+.choice-quiet .choice-title {
+  font-size: var(--t-button);
+}
+@media (min-width: 40em) {
+  .choices {
+    grid-template-columns: 1fr 1fr;
+  }
+  .choices li:last-child {
+    grid-column: 1 / -1;
+  }
+}
+/* "I know this, skip": always there, never the loudest thing. */
+.start-skip {
+  margin: var(--s-6) 0 var(--s-2);
+}
+
+/* ---- Lessons list: groups ("First steps", ...), one big card per lesson ---- */
+.lesson-group {
+  margin-top: var(--s-6);
+  scroll-margin-top: var(--s-4);
+}
+.lesson-group h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: var(--s-1);
+  overflow-wrap: anywhere; /* very big text: a long word breaks instead of pushing the page wider */
+}
+.lesson-group h2 .icon {
+  width: 1.2em;
+  height: 1.2em;
+}
+.lesson-group .hint {
+  max-width: var(--measure);
+  margin: 0;
+}
+.lesson-group .lesson-list {
+  margin-top: var(--s-4);
+}
+/* Jump to a group: small keys under the intro. */
+.group-jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lesson-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  max-width: 46rem;
+  margin: var(--s-5) 0;
+  padding: 0;
+  list-style: none;
+}
+.lesson-card {
+  position: relative;
+  margin-bottom: var(--edge);
+  padding: var(--s-4) var(--s-5);
+  border: var(--bw) solid var(--key-line);
+  border-radius: var(--r-3);
+  box-shadow: 0 var(--edge) 0 var(--key-line);
+  background: var(--card);
+}
+.lesson-card:hover {
+  background: var(--sunken);
+}
+.lesson-card h3 {
+  margin: 0 0 var(--s-2);
+  font-size: 1.4rem;
+}
+.lesson-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+/* The whole card is the link. */
+.lesson-card h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-3);
+}
+.lesson-card h3 a:focus-visible {
+  outline: none;
+}
+.lesson-card h3 a:focus-visible::after {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.4rem;
+}
+.lesson-card p {
+  margin: 0 0 var(--s-2);
+}
+.lesson-card .meta {
+  margin: 0;
+}
+.lesson-state {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: var(--s-2);
+  font-weight: 750;
+}
+.lesson-card .lesson-state {
+  margin-bottom: 0;
+}
+.lesson-state-done {
+  color: var(--done-ink);
+}
+.lesson-card .lesson-go {
+  position: relative; /* above the card link */
+  z-index: 1;
+  max-width: 100%;
+  margin: var(--s-3) 0 var(--edge);
+}
+/* ---- A lesson's first page: the short version, then the key to the steps ---- */
+/* Where am I: the lesson's group, as the way back to its place in the list. */
+.cover-group {
+  margin: 0;
+}
+.cover-group a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 3rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+/* A plain sheet: a thin line and no edge, so it is read, not pressed. */
+.short {
+  margin: var(--s-4) 0 var(--s-5);
+  padding: var(--s-4) var(--s-5) var(--s-2);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-3);
+}
+.short-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s-4);
+  margin-bottom: var(--s-3);
+}
+.short h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0;
+  font-size: var(--t-h2);
+  overflow-wrap: anywhere;
+}
+.short h2 .icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+.short-head .hint {
+  margin: 0;
+}
+.short-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-read);
+}
+.short-list li {
+  position: relative;
+  margin-bottom: var(--s-3);
+  padding-inline-start: 1.5em;
+}
+.short-list li::before {
+  content: '';
+  position: absolute;
+  top: 0.55em;
+  inset-inline-start: 0.3em;
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.cover .button-giant {
+  margin: 0 0 calc(var(--s-3) + var(--edge));
+}
+.cover .meta {
+  margin-bottom: var(--s-4);
+}
+.cover > h2 {
+  margin-top: var(--s-5);
+}
+.cover-next {
+  justify-content: space-between;
+  width: 100%;
+  max-width: var(--measure);
+  margin-bottom: calc(var(--s-3) + var(--edge));
+  text-align: start;
+}
+.step-list {
+  padding-inline-start: 1.6em;
+}
+.step-list li {
+  margin-bottom: var(--s-2);
+  padding-inline-start: 0.3em;
+}
+.step-list li::marker {
+  font-weight: 800;
+}
+
+/* ---- End of a lesson: warm, quiet ---- */
+.done {
+  padding-top: var(--s-5);
+}
+.done-badge {
+  display: block;
+  width: 6rem;
+  height: 6rem;
+  margin-bottom: var(--s-5);
+  animation: done-pop var(--dur-4) var(--ease-out) both;
+}
+.done-badge circle {
+  fill: var(--done-soft);
+  stroke: var(--done);
+}
+.done-badge path {
+  stroke: var(--done);
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: done-draw var(--dur-6) var(--ease-out) var(--dur-3) forwards;
+}
+.done .stones {
+  margin: 0 0 var(--s-5);
+}
+.done .button-giant {
+  max-width: var(--measure);
+  margin: var(--s-4) 0 calc(var(--s-5) + var(--edge));
+}
+@keyframes done-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+@keyframes done-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .done-badge {
+    animation-name: fade-in;
+  }
+  .done-badge path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}
+
+/* ---- "Who is learning?" ---- */
+.who-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: var(--s-4);
+  max-width: 44rem;
+  margin: var(--s-5) 0;
+  padding: 0;
+  list-style: none;
+}
+.who-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  width: 100%;
+  min-height: 9.5rem;
+  height: calc(100% - var(--edge));
+  margin-bottom: var(--edge);
+  padding: var(--s-3);
+  border: var(--bw) solid var(--key-line);
+  border-radius: var(--r-3);
+  box-shadow: 0 var(--edge) 0 var(--key-line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--dur-1) var(--ease-out),
+    transform var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out);
+}
+.who-tile:hover {
+  background: var(--sunken);
+}
+.who-tile:active {
+  transform: translateY(var(--edge));
+  box-shadow: 0 0 0 var(--key-line);
+}
+.who-tile:focus-visible {
+  outline-offset: 0.4rem;
+  border-radius: var(--r-3);
+}
+.who-emoji {
+  font-size: 3rem;
+  line-height: 1.15;
+}
+.who-name {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.who-now {
+  padding: 0 var(--s-2);
+  border-radius: var(--r-1);
+  background: var(--marker);
+  color: var(--on-marker);
+  font-weight: 700;
+}
+.emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr));
+  gap: var(--s-3);
+  max-width: 28rem;
+}
+.emoji-option {
+  position: relative;
+  display: block;
+}
+.emoji-option input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.emoji-option span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 3.6rem;
+  margin-bottom: var(--edge);
+  border: var(--bw) solid var(--key-line);
+  border-radius: var(--r-2);
+  box-shadow: 0 var(--edge) 0 var(--key-line);
+  background: var(--card);
+  font-size: 2rem;
+  line-height: 1;
+}
+/* The chosen picture stays pressed in, on the marker colour. */
+.emoji-option input:checked + span {
+  transform: translateY(var(--edge));
+  border-color: var(--marker-line);
+  box-shadow: 0 0 0 var(--marker-line);
+  background: var(--marker);
+}
+/* ...and carries a tick, so the choice does not depend on colour. */
+.emoji-option input:checked + span::before {
+  content: '';
+  position: absolute;
+  top: -0.5rem;
+  inset-inline-end: -0.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.emoji-option input:checked + span::after {
+  content: '';
+  position: absolute;
+  top: -0.2rem;
+  inset-inline-end: 0;
+  width: 0.4rem;
+  height: 0.75rem;
+  border: solid var(--paper);
+  border-width: 0 0.18rem 0.18rem 0;
+  transform: rotate(45deg);
+}
+.emoji-option input:focus-visible + span {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.3rem;
+}
+.who-form,
+.who-manage {
+  max-width: var(--measure);
+  margin-top: var(--s-6);
+}
+.who-manage summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.who-manage ul {
+  display: grid;
+  gap: var(--s-5);
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.who-manage-name {
+  margin: 0 0 var(--s-2);
+  font-size: var(--t-lead);
+  font-weight: 750;
+}
+.who-confirm {
+  padding: var(--s-4);
+  border-radius: var(--r-2);
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+}
+.who-confirm p {
+  font-weight: 700;
+}
+
+/* ---- Print sheet: all the steps on paper, with a box to tick by pen ---- */
+.print-steps {
+  max-width: 42rem;
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.print-step {
+  padding: var(--s-5) 0;
+  border-top: var(--bw) solid var(--line);
+  break-inside: avoid;
+}
+.print-step h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+}
+.print-step h2 > span:last-child {
+  min-width: 0;
+}
+.print-box {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.1em;
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-1);
+}
+.print-step img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 20rem;
+  margin-bottom: var(--s-4);
+  border: 0.05rem solid var(--line-strong);
+  border-radius: var(--r-1);
+}
+.print-source {
+  overflow-wrap: anywhere;
+}
+@media print {
+  .print-step {
+    padding: var(--s-4) 0;
+  }
+  .short {
+    border: 0.05rem solid var(--ink);
+  }
+  .note {
+    border: 0.05rem solid var(--ink);
+    background: none;
+    color: var(--ink);
+  }
+}

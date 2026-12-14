@@ -1,0 +1,32 @@
+name: New country
+description: You want to run Simple Steps for your country (your own site, domain and legal pages).
+labels: [fork]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome! A country site is a fork: you run it, pick its name and own its legal pages.
+        docs/FORKING.md is the 10-minute checklist. Tell us here so we can link to you and help.
+  - type: input
+    id: country
+    attributes:
+      label: Country and language(s)
+      placeholder: Spain, Spanish
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Your site or fork (if it exists)
+      placeholder: https://github.com/you/simple-steps
+  - type: textarea
+    id: help
+    attributes:
+      label: Where are you stuck, or what would make forking easier?
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Principles
+      options:
+        - label: My site stays free, without ads, tracking or monetization (docs/PRINCIPLES.md).
+          required: true

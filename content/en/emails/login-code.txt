@@ -1,0 +1,16 @@
+Subject: {CODE} is your code for {{site.name}}
+
+Hello,
+
+Here is your code to save your progress on {{site.name}}:
+
+    {CODE_SPACED}
+
+Type these 6 numbers on the website. The code works for {MINUTES} minutes, and only once.
+
+Did you not ask for this code? Then just ignore this email. Nobody can log in without the code.
+
+Never tell this code to anyone, not even on the phone. We will never call you and ask for it.
+
+{{site.name}}
+{{site.url}}

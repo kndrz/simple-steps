@@ -1,0 +1,232 @@
+/** Home, the start question, the lessons list, a lesson's short version and "Who is learning?". */
+import { expect, test } from '@playwright/test';
+import { config, draftLesson, guide, guideUrl, lang, root, storedProgress, t } from './helpers';
+
+test('home: one big "Start here" key, seen without scrolling', async ({ page }) => {
+  await page.goto(``);
+  await expect(page.locator('html')).toHaveAttribute('lang', lang);
+  const start = page.getByRole('link', { name: t('home.start'), exact: true });
+  await expect(start).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.button-giant')).toHaveCount(1);
+  expect((await start.boundingBox())!.height).toBeGreaterThanOrEqual(80);
+});
+
+test('home: says what stays private, and every lesson is one press away', async ({ page }) => {
+  await page.goto(``);
+  const promises = page.locator('.promises li');
+  await expect(promises).toHaveText([
+    t('home.noAccount'),
+    t(config.features.progressSync ? 'home.privateSync' : 'home.private'),
+    t('home.noAds'),
+  ]);
+
+  // Every lesson is named on home, group by group, and opens with one press.
+  const links = page.locator('[data-home-lesson]');
+  const cards = await page.request.get(`lessons/`).then((r) => r.text());
+  expect(await links.count()).toBe(cards.match(/data-lesson-id=/g)!.length);
+  const last = links.last();
+  const target = await last.getAttribute('href');
+  await last.click();
+  await expect(page).toHaveURL(new RegExp(`${target}$`));
+  await expect(page.locator('.short-list li').first()).toBeVisible();
+
+  await page.goto(``);
+  await page.getByRole('link', { name: t('home.allLessons'), exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`${root}lessons/$`));
+});
+
+test('start: "Do you have an email?" sends each answer to its lesson', async ({ page }) => {
+  await page.goto(``);
+  await page.getByRole('link', { name: t('home.start'), exact: true }).click();
+  if (!config.start) {
+    // A site without the start question goes straight to its first lesson.
+    await expect(page).toHaveURL(/\/lessons\/[^/]+\/$/);
+    return;
+  }
+  await expect(page).toHaveURL(new RegExp(`${root}start/$`));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('start.title'));
+  await expect(page.locator('.choice')).toHaveCount(3);
+  await expect(page.locator('input, textarea, select')).toHaveCount(0); // answers are pressed, never typed
+
+  await page.locator('[data-answer="no"]').click();
+  await expect(page).toHaveURL(new RegExp(`/lessons/${config.start.noEmail}/$`));
+  await page.goBack();
+  await page.locator('[data-answer="yes"]').click();
+  await expect(page).toHaveURL(new RegExp(`/lessons/${config.start.hasEmail}/$`));
+  await page.goBack();
+  await page.locator('[data-answer="unsure"]').click();
+  await expect(page).toHaveURL(new RegExp(`/lessons/${config.start.noEmail}/$`));
+});
+
+test('start: the question can be skipped ("I know this, skip")', async ({ page }) => {
+  test.skip(!config.start, 'this site has no start question');
+  await page.goto(`start/`);
+  await page.getByRole('link', { name: t('start.skip'), exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`${root}lessons/$`));
+});
+
+test('lesson: the short version comes first, then "Show me step by step"', async ({ page }) => {
+  await page.goto(guideUrl);
+  await expect(page.getByRole('heading', { level: 2, name: t('lessons.short') })).toBeVisible();
+  const lines = await page.locator('.short-list li').count();
+  expect(lines).toBeGreaterThanOrEqual(3);
+  expect(lines).toBeLessThanOrEqual(5);
+  // The short version and the key to the steps fit on the first screen of a desktop.
+  const key = page.locator('.button-giant');
+  await expect(key).toHaveText(t('lessons.stepByStep'));
+  await key.click();
+  await expect(page).toHaveURL(new RegExp(`${guideUrl}1/$`));
+});
+
+test('lesson without steps yet: the short version, an honest note, no dead end', async ({ page }) => {
+  const draft = draftLesson();
+  test.skip(!draft, 'every lesson has its steps');
+  await page.goto(`lessons/`);
+  const card = page.locator(`[data-lesson-id="${draft}"]`);
+  await expect(card).toContainText(t('lessons.draft'));
+  await card.locator('[data-lesson-link]').click();
+  await expect(page).toHaveURL(new RegExp(`/lessons/${draft}/$`));
+  expect(await page.locator('.short-list li').count()).toBeGreaterThanOrEqual(3);
+  await expect(page.locator('[data-draft-note]')).toHaveText(t('lessons.draftNote'));
+  await expect(page.locator('.button-giant')).toHaveCount(0);
+  expect((await page.request.get(`lessons/${draft}/1/`)).status()).toBe(404);
+
+  // Where am I, and where next: the group it belongs to, the next lesson, the whole list.
+  await page.locator('.cover-group a').click();
+  await expect(page).toHaveURL(new RegExp(`${root}lessons/#group-`));
+  await page.goBack();
+  const next = page.locator('[data-next-lesson]');
+  if (await next.count()) {
+    const target = await next.getAttribute('href');
+    await next.click();
+    await expect(page).toHaveURL(new RegExp(`${target}$`));
+    await page.goBack();
+  }
+  await page.getByRole('link', { name: t('player.backToLessons') }).click();
+  await expect(page).toHaveURL(new RegExp(`${root}lessons/$`));
+});
+
+test('home: after a started lesson the big key says "Continue" and opens the next step', async ({ page }) => {
+  await page.goto(`${guideUrl}1/`);
+  await page.goto(`${guideUrl}2/`);
+  await page.goto(``);
+  const key = page.locator('.button-giant');
+  await expect(key).toHaveText(t('home.continue'));
+  await key.click();
+  await expect(page).toHaveURL(new RegExp(`${guideUrl}3/$`));
+});
+
+test('lessons list: groups from the content, every lesson open, time on every card', async ({ page }) => {
+  await page.goto(`lessons/`);
+  const groups = page.locator('.lesson-group');
+  const count = await groups.count();
+  expect(count).toBeGreaterThan(0);
+  for (const group of await groups.all()) {
+    await expect(group.getByRole('heading', { level: 2 })).toBeVisible();
+    expect(await group.locator('.lesson-card').count()).toBeGreaterThan(0);
+  }
+  const total = await page.locator('.lesson-card').count();
+  await expect(page.locator('.lesson-card [data-lesson-link]')).toHaveCount(total); // nothing is locked
+  await expect(page.locator('.lesson-card .meta li:first-child')).toHaveCount(total); // how long it takes
+
+  // With several groups, small keys under the intro jump to each of them.
+  const jump = page.locator('.group-jump a');
+  await expect(jump).toHaveCount(count > 1 ? count : 0);
+  if (count > 1) {
+    await jump.last().click();
+    await expect(groups.last().getByRole('heading', { level: 2 })).toBeInViewport();
+  }
+});
+
+test('lessons list: nothing is pushed on a first visit; then "continue" and one lesson marked as next', async ({ page }) => {
+  await page.goto(`lessons/`);
+  await expect(page.locator('.lesson-card').first()).toBeVisible();
+  await expect(page.locator('.lesson-card.is-next')).toHaveCount(0); // pick what you came for
+  await expect(page.locator('.lesson-card .button:visible')).toHaveCount(0);
+
+  await page.goto(`${guideUrl}1/`);
+  await page.goto(`lessons/`);
+  await expect(page.locator('.lesson-card.is-next')).toHaveCount(1);
+  await expect(page.locator('.lesson-card.is-next')).toHaveAttribute('data-lesson-id', guide);
+  const go = page.getByRole('link', { name: t('lessons.continue', { n: 2 }) });
+  await expect(go).toBeVisible();
+  await go.click();
+  await expect(page).toHaveURL(new RegExp(`${guideUrl}2/$`));
+});
+
+test('lesson cover: the big key continues where the learner stopped', async ({ page }) => {
+  await page.goto(`${guideUrl}1/`);
+  await page.goto(`${guideUrl}2/`);
+  await page.goto(guideUrl);
+  await page.getByRole('link', { name: t('lessons.continue', { n: 3 }) }).click();
+  await expect(page).toHaveURL(new RegExp(`${guideUrl}3/$`));
+});
+
+test('who is learning: add a learner by picture and name, switch, each has own progress, remove', async ({ page }) => {
+  // The first learner starts a lesson.
+  await page.goto(`${guideUrl}1/`);
+  await page.goto(`who/`);
+  await expect(page.locator('.who-tile')).toHaveCount(1);
+
+  // A second learner: a picture by tap, a name typed (the name is optional).
+  await page.getByRole('button', { name: t('who.add') }).click();
+  await page.locator('.emoji-option').nth(3).click();
+  await page.getByLabel(t('who.nameLabel')).fill('Ona');
+  await page.getByRole('button', { name: t('who.save'), exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`${root}$`));
+  await expect(page.locator('[data-greeting]')).toContainText('Ona');
+  await expect(page.locator('.button-giant')).toHaveText(t('home.start')); // Ona has not started anything
+
+  const { state, lessons } = await storedProgress(page);
+  expect(state.profiles).toHaveLength(2);
+  expect(lessons).toEqual({});
+
+  // Back to the first learner: their lesson is still there.
+  await page.goto(`who/`);
+  await expect(page.locator('.who-tile')).toHaveCount(2);
+  await page.locator('.who-tile').first().click();
+  await expect(page).toHaveURL(new RegExp(`${root}$`));
+  await expect(page.locator('.button-giant')).toHaveText(t('home.continue'));
+
+  // Removing asks first; "no" keeps the learner.
+  await page.goto(`who/`);
+  await page.locator('[data-who-manage] summary').click();
+  const ona = page.locator('[data-who-manage-list] li').filter({ hasText: 'Ona' });
+  await ona.locator('[data-remove]').click();
+  await expect(ona.locator('[data-confirm] button').first()).toHaveText(t('who.removeNo')); // the safe answer comes first
+  await ona.locator('[data-no]').click();
+  await expect(page.locator('.who-tile')).toHaveCount(2);
+  await ona.locator('[data-remove]').click();
+  await ona.locator('[data-yes]').click();
+  await expect(page.locator('.who-tile')).toHaveCount(1);
+  expect((await storedProgress(page)).state.profiles).toHaveLength(1);
+});
+
+test('shared device: home asks "Who is learning?" once per visit', async ({ page }) => {
+  await page.goto(`who/`);
+  await page.getByRole('button', { name: t('who.add') }).click();
+  await page.getByRole('button', { name: t('who.save'), exact: true }).click(); // no name: the picture is enough
+  await expect(page).toHaveURL(new RegExp(`${root}$`));
+
+  // A new visit (new tab session): the question comes first, the big key after the answer.
+  await page.evaluate(() => sessionStorage.clear());
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('who.title'));
+  await expect(page.locator('.button-giant')).toBeHidden();
+  await page.locator('.who-tile').first().click();
+  await expect(page.locator('.button-giant')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('.button-giant')).toBeVisible(); // not asked again in this visit
+});
+
+test('who is learning: no more than four learners on one device', async ({ page }) => {
+  await page.goto(`who/`);
+  for (let i = 0; i < 3; i++) {
+    await page.getByRole('button', { name: t('who.add') }).click();
+    await page.getByRole('button', { name: t('who.save'), exact: true }).click();
+    await page.goto(`who/`);
+  }
+  await expect(page.locator('.who-tile')).toHaveCount(4);
+  await expect(page.getByRole('button', { name: t('who.add') })).toBeHidden();
+  await expect(page.locator('[data-who-full]')).toBeVisible();
+});

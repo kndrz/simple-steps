@@ -1,0 +1,96 @@
+/**
+ * Home, in the browser: greet a named learner, ask "Who is learning?" on a shared device,
+ * and turn the giant key into "Continue where you stopped" once there is progress.
+ */
+import { $ } from '../lib/client/ui';
+import { progressStore, resumeStep } from '../lib/progress';
+import { nameOf, pictureOf, renderTiles, wasAsked } from './learner';
+
+interface LessonInfo {
+  id: string;
+  title: string;
+  steps: number;
+  /** Only the short version is written yet: there are no steps to start or to finish. */
+  draft: boolean;
+  url: string;
+}
+
+const root = document.querySelector<HTMLElement>('[data-home]');
+if (root) {
+  const store = progressStore();
+  const hero = $<HTMLElement>('[data-home-hero]', root);
+  const picker = $<HTMLElement>('[data-who-picker]', root);
+  const more = $<HTMLElement>('[data-home-more]', root);
+  const promises = $<HTMLElement>('[data-home-promises]', root);
+  const lessons = JSON.parse(document.querySelector('script[data-lessons]')?.textContent || '[]') as LessonInfo[];
+  const fillText = (text: string | undefined, vars: Record<string, string | number>) =>
+    (text ?? '').replace(/\{(\w+)\}/g, (whole, key: string) => (key in vars ? String(vars[key]) : whole));
+
+  const greet = () => {
+    const profile = store.activeProfile();
+    const name = nameOf(profile);
+    const greeting = $<HTMLElement>('[data-greeting]', hero);
+    greeting.hidden = !name;
+    if (!name) return;
+    $('[data-emoji]', greeting).textContent = pictureOf(profile);
+    $('[data-name]', greeting).textContent = fillText(greeting.dataset.text, { name });
+    const link = more.querySelector<HTMLAnchorElement>('[data-who-link]');
+    if (link && store.listProfiles().length > 1) link.textContent = fillText(link.dataset.change, { name });
+  };
+
+  const offerNext = () => {
+    const start = $<HTMLAnchorElement>('[data-start]', hero);
+    const hint = $<HTMLElement>('[data-start-hint]', hero);
+    const progress = store.get().lessons;
+    const started = (id: string) => {
+      const p = progress[id];
+      return p && !p.finishedAt && p.seenSteps.length > 0 ? p : undefined;
+    };
+    const lastChange = (id: string) => progress[id]?.updatedAt ?? '';
+    const open = lessons.filter((l) => started(l.id)).sort((a, b) => lastChange(b.id).localeCompare(lastChange(a.id)))[0];
+    const openProgress = open && started(open.id);
+    if (open && openProgress) {
+      const n = resumeStep(openProgress, open.steps) ?? open.steps;
+      start.textContent = start.dataset.continue ?? '';
+      start.href = `${open.url}${n}/`;
+      hint.textContent = fillText(start.dataset.continueHint, { title: open.title, n, total: open.steps });
+      return;
+    }
+    if (!lessons.some((l) => progress[l.id]?.finishedAt)) return; // nothing started: "Start here" stays
+    const next = lessons.find((l) => !l.draft && !progress[l.id]?.finishedAt);
+    if (next) {
+      start.textContent = start.dataset.next ?? '';
+      start.href = next.url;
+      hint.textContent = next.title;
+    } else {
+      // Every lesson that has steps is finished: the big key opens the list (and its twin below goes).
+      start.textContent = start.dataset.all ?? '';
+      start.href = root.dataset.lessonsUrl ?? start.href;
+      hint.textContent = (lessons.some((l) => l.draft) ? start.dataset.moreHint : start.dataset.allHint) ?? '';
+      $<HTMLElement>('[data-all-row]', more).hidden = true;
+    }
+  };
+
+  const show = () => {
+    picker.hidden = true;
+    hero.hidden = false;
+    more.hidden = false;
+    promises.hidden = false;
+    greet();
+    offerNext();
+  };
+
+  if (store.listProfiles().length > 1 && !wasAsked()) {
+    hero.hidden = true;
+    more.hidden = true;
+    promises.hidden = true;
+    picker.hidden = false;
+    const picked = () => {
+      show();
+      hero.querySelector<HTMLElement>('h1')?.focus();
+    };
+    renderTiles($<HTMLElement>('[data-who-list]', picker), store, picked, false);
+  } else {
+    show();
+  }
+}

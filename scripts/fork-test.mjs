@@ -1,0 +1,251 @@
+#!/usr/bin/env node
+/**
+ * The fork test (the project's hard rule): "a developer in Spain forks the project, adapts it to Spanish,
+ * buys a domain, has a fully working Spanish website".
+ *
+ * Does what docs/FORKING.md says, with the same commands, in a scratch copy (.fork-test/):
+ *   1. npm run new-locale -- es --from en      (Spanish from the English template, lessons as drafts)
+ *   2. "translate": a few UI strings, publish every lesson and page except one of each (those must
+ *      not be built from the draft; learners see the English version, marked "not translated yet")
+ *   3. npm run setup -- --yes …                 (Spanish default, fake operator, other domain, under /pasos/)
+ *   4. npm run lessons:check and npm run i18n:status, then build (the Lithuanian files stay in the tree, only switched off)
+ *   5. checks of the public build (sitemap, no noindex, no "test site"), 6. a preview build with drafts
+ * Then fails if anything from the original deployment leaks into the fork's build:
+ * Lithuanian letters, /lt/ pages, the original site names, operator, domain or authority.
+ */
+import { execFileSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { parse } from 'yaml';
+import { externalRequestsInHtml, findLeaks, scanDist } from './lib/scan.mjs';
+
+const root = resolve('.');
+const work = join(root, '.fork-test');
+const skip = new Set(['node_modules', 'dist', 'dist-sync', '.cache', '.git', '.astro', '.fork-test', 'test-results', 'playwright-report']);
+
+rmSync(work, { recursive: true, force: true });
+mkdirSync(work);
+for (const name of readdirSync(root)) {
+  if (skip.has(name)) continue;
+  cpSync(join(root, name), join(work, name), {
+    recursive: true,
+    filter: (src) => !src.startsWith(join(root, 'docs/screenshots')),
+  });
+}
+symlinkSync(join(root, 'node_modules'), join(work, 'node_modules'), 'dir');
+
+const env = { ...process.env };
+delete env.SITE_CONFIG;
+delete env.SHOW_DRAFTS;
+delete env.NOINDEX; // the fork is a public build: real operator, sitemap, no "test site" note
+/** Run one of the project's own commands inside the fork, as a person would. */
+const run = (script, args = [], stdio = 'ignore') =>
+  execFileSync(process.execPath, [join(work, script), ...args], { cwd: work, env, stdio: ['ignore', stdio, 'inherit'] });
+
+// --- 1. new language from the English template
+run('scripts/new-locale.ts', ['es', '--from', 'en']);
+
+// --- 2. the translator's work: some UI strings, every lesson and page published but one of each
+const esUi = join(work, 'locales/es.json');
+writeFileSync(esUi, readFileSync(esUi, 'utf8').replace('"home": "Home"', '"home": "Inicio"'));
+const stillDraft = '07-family-message';
+const draftPage = 'terms';
+const draftMark = 'BORRADOR SIN PUBLICAR';
+const publish = (file) => writeFileSync(file, readFileSync(file, 'utf8').replace(/^status: draft$/m, 'status: published'));
+for (const id of readdirSync(join(work, 'content/es/lessons'))) {
+  const file = join(work, 'content/es/lessons', id, 'index.md');
+  if (id !== stillDraft) publish(file);
+  else writeFileSync(file, readFileSync(file, 'utf8').replace(/^title: .*$/m, `title: ${draftMark}`));
+}
+for (const name of readdirSync(join(work, 'content/es/pages'))) {
+  const file = join(work, 'content/es/pages', name);
+  if (name !== `${draftPage}.md`) publish(file);
+  else writeFileSync(file, readFileSync(file, 'utf8').replace(/^title: .*$/m, `title: ${draftMark}`));
+}
+
+// --- 3. the fork's own deployment config, through npm run setup
+const original = parse(readFileSync(join(root, 'site.config.yaml'), 'utf8'));
+const fork = {
+  url: 'https://pasos-fork.example',
+  basePath: '/pasos/',
+  locales: ['es', 'en'],
+  siteName: { es: 'Pasos Fáciles Prueba', en: 'Easy Steps Test' },
+  operator: { name: 'Fork Test Operator S.L.', address: 'Calle Falsa 123, 28000 Madrid, España', email: 'hola@pasos-fork.example' },
+  authority: 'ES',
+  authorityUrl: 'https://www.aepd.es',
+  start: original.start,
+};
+run('scripts/setup.ts', [
+  '--yes',
+  '--name',
+  fork.siteName.es,
+  '--name-en',
+  fork.siteName.en,
+  '--url',
+  `${fork.url}${fork.basePath}`,
+  '--langs',
+  fork.locales.join(','),
+  '--operator-name',
+  fork.operator.name,
+  '--operator-address',
+  fork.operator.address,
+  '--operator-email',
+  fork.operator.email,
+  '--company-code',
+  'B00000000',
+  '--operator-website',
+  '',
+  '--authority',
+  fork.authority,
+  '--host-name',
+  'Hosting Ejemplo S.A.',
+  '--host-country',
+  'España',
+  '--email-name',
+  'Correo Ejemplo S.A.',
+  '--email-country',
+  'España',
+]);
+const written = parse(readFileSync(join(work, 'site.config.yaml'), 'utf8'));
+if (written.siteId !== 'pasos-faciles-prueba' || written.defaultLocale !== 'es') {
+  console.error(`fork-test: npm run setup wrote an unexpected config (siteId ${written.siteId}, defaultLocale ${written.defaultLocale})`);
+  process.exit(1);
+}
+
+// --- 4. lesson checks, as the fork's own gate runs them; the translation to-do list must know the draft
+run('scripts/lessons-check.ts', ['--quiet'], 'pipe');
+const status = JSON.parse(run('scripts/i18n-status.ts', ['--json', '--lang', 'es'], 'pipe').toString())[0];
+if (
+  status.lessons.unpublished.map((l) => l.id).join() !== stillDraft ||
+  status.pagesUnpublished.join() !== draftPage ||
+  status.ui.missing.length
+) {
+  console.error(`fork-test: i18n:status does not match the fork (${JSON.stringify(status.lessons.unpublished)})`);
+  process.exit(1);
+}
+
+// --- 5. build
+execFileSync(process.execPath, [join(root, 'node_modules/astro/bin/astro.mjs'), 'build'], {
+  cwd: work,
+  env,
+  stdio: ['ignore', 'ignore', 'inherit'],
+});
+
+// --- checks
+const dist = join(work, 'dist');
+const problems = [];
+const must = (ok, msg) => ok || problems.push(msg);
+
+const read = (p) => readFileSync(join(dist, p), 'utf8');
+// The default language (es) lives at the root of the base path, English under /en/.
+must(existsSync(join(dist, 'index.html')), 'no home page at the root');
+must(existsSync(join(dist, 'en/index.html')), 'no en/ home page');
+must(!existsSync(join(dist, 'lt')), 'lt/ pages were built although lt is switched off');
+must(!existsSync(join(dist, 'media/lt')), 'media/lt/ was copied although lt is switched off');
+must(/<html lang="es"/.test(read('index.html')), 'the root is not the Spanish home (lang="es")');
+must(/<html lang="en"/.test(read('en/index.html')), 'en/ is not the English home');
+must(/href="\/pasos\/lessons\/"/.test(read('index.html')), 'links do not use the /pasos/ base path');
+must(!/href="\/pasos\/es\//.test(read('index.html') + read('lessons/index.html')), 'a link still has /es/ in it');
+must(read('index.html').includes('<link rel="canonical" href="https://pasos-fork.example/pasos/">'), 'canonical of home is not the root');
+must(read('index.html').includes('hreflang="en" href="https://pasos-fork.example/pasos/en/"'), 'no hreflang link to /pasos/en/');
+must(
+  read('en/lessons/index.html').includes('hreflang="es" href="https://pasos-fork.example/pasos/lessons/"'),
+  'English page does not point to the Spanish one at the root',
+);
+// Old addresses with the default language in them forward to the root.
+must(
+  existsSync(join(dist, 'es/lessons/index.html')) && read('es/lessons/index.html').includes('url=/pasos/lessons/'),
+  'old /pasos/es/lessons/ does not forward to /pasos/lessons/',
+);
+must(read('imprint/index.html').includes(fork.operator.name), 'imprint does not show the fork operator');
+// A public build: sitemap with the fork's own addresses, robots.txt names it, no noindex, no test note.
+must(existsSync(join(dist, 'sitemap.xml')), 'a public build has no sitemap.xml');
+if (existsSync(join(dist, 'sitemap.xml'))) {
+  const sitemap = read('sitemap.xml');
+  must(
+    sitemap.includes('<loc>https://pasos-fork.example/pasos/lessons/00-how-to-use/</loc>'),
+    'sitemap lacks a lesson at the fork address',
+  );
+  must(sitemap.includes('<loc>https://pasos-fork.example/pasos/en/</loc>'), 'sitemap lacks the English home');
+  must(!sitemap.includes('/progress/'), 'sitemap lists a device-only page');
+}
+must(read('robots.txt').includes('Sitemap: https://pasos-fork.example/pasos/sitemap.xml'), 'robots.txt does not name the sitemap');
+must(!read('index.html').includes('name="robots"'), 'a public build tells search engines to skip it');
+must(!/test site|bandomoji/i.test(read('imprint/index.html') + read('privacy/index.html')), 'a public build says "test site"');
+must(
+  read('privacy/index.html').includes('We do not transfer data outside the European Economic Area'),
+  'privacy: an EU host must say "no transfer outside the EEA"',
+);
+must(read('privacy/index.html').includes(fork.authorityUrl), 'privacy notice lacks the fork authority');
+must(read('index.html').includes(fork.siteName.es), 'home does not show the fork site name');
+must(/href="\/pasos\/start\/"/.test(read('index.html')), 'the big home button does not lead to the start question');
+must(
+  existsSync(join(dist, 'start/index.html')) &&
+    read('start/index.html').includes(`href="/pasos/lessons/${fork.start.noEmail}/"`) &&
+    read('start/index.html').includes(`href="/pasos/lessons/${fork.start.hasEmail}/"`),
+  'start question does not lead to the two lessons named in the config',
+);
+must(/href="\/pasos\/lessons\/" data-skip/.test(read('start/index.html')), 'the start question cannot be skipped');
+must(existsSync(join(dist, 'who/index.html')), 'no "who is learning" page');
+// Groups and short versions come from content/es/ (copied from the English template).
+const groups = parse(readFileSync(join(work, 'content/es/groups.yaml'), 'utf8')).groups;
+for (const g of groups) {
+  must(read('lessons/index.html').includes(`id="group-${g.id}"`), `lessons list lacks the group "${g.id}"`);
+  must(read('index.html').includes(g.title), `home does not name the group "${g.title}"`);
+}
+must(
+  (read('index.html').match(/data-home-lesson/g) ?? []).length === readdirSync(join(work, 'content/es/lessons')).length,
+  'home does not link to every lesson',
+);
+must(/class="short-list"/.test(read('lessons/00-how-to-use/index.html')), 'a lesson does not start with its short version');
+must(existsSync(join(dist, 'lessons/00-how-to-use/print/index.html')), 'no printable lesson page');
+// The draft lesson and page: shown from English (lang="en", "not translated yet"), never from the draft.
+for (const page of [`lessons/${stillDraft}/index.html`, `${draftPage}/index.html`]) {
+  must(existsSync(join(dist, page)), `${page}: an untranslated page must fall back to English, not disappear`);
+  if (existsSync(join(dist, page))) must(/<main id="main" lang="en"/.test(read(page)), `${page} is not marked as English text`);
+}
+must(!scanDist(dist, ['.html'], (html) => (html.includes(draftMark) ? ['draft text'] : [])).length, 'text of a draft was published');
+must(existsSync(join(dist, `en/lessons/${stillDraft}/index.html`)), `en lost ${stillDraft} (only the es copy is a draft)`);
+must(read('index.html').includes('Inicio'), 'the translated UI string is not used');
+must(
+  !/class="unpublished"/.test(read('lessons/index.html') + read('lessons/00-how-to-use/index.html')),
+  'a production page shows the draft band',
+);
+
+// Every string of the original deployment config is "owner data" for the fork
+// (except `start`: those are lesson ids, shared by every translation; and dates: setup writes today's).
+const leaves = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(leaves) : []);
+const { start: _lessonIds, ...ownerData } = original;
+const terms = [...new Set(leaves(ownerData))].filter(
+  (s) => s.length >= 4 && !fork.locales.includes(s) && s !== '/' && !/^\d{4}-\d{2}-\d{2}$/.test(s),
+);
+const patterns = [/[ąčęėįšųūžĄČĘĖĮŠŲŪŽ]/, /lietuv/i, /lithuan/i, /\bVDAI\b/, /\blang="lt"/, /hreflang="lt"/, /\/lt\//];
+problems.push(
+  ...scanDist(dist, ['.html', '.js', '.css', '.xml', '.txt', '.vtt', '.json', '.svg'], (text) =>
+    findLeaks(text, { terms, patterns }).map((h) => `leak: ${h}`),
+  ),
+  ...scanDist(dist, ['.html'], (html) => externalRequestsInHtml(html, fork.url).map((x) => `external request ${x}`)),
+);
+
+// --- 6. the preview build reviewers use (SHOW_DRAFTS=true, docs/LESSONS.md): the draft lesson is
+// shown from its own draft text, with the band, and search engines are told to skip it.
+execFileSync(process.execPath, [join(root, 'node_modules/astro/bin/astro.mjs'), 'build'], {
+  cwd: work,
+  env: { ...env, SHOW_DRAFTS: 'true', NOINDEX: 'true', ASTRO_OUT_DIR: 'dist-preview' },
+  stdio: ['ignore', 'ignore', 'inherit'],
+});
+const previewPage = join(work, 'dist-preview', `lessons/${stillDraft}/index.html`);
+const preview = existsSync(previewPage) ? readFileSync(previewPage, 'utf8') : '';
+must(preview.includes(draftMark), 'preview build: the draft lesson is not shown from its draft');
+must(/class="unpublished"/.test(preview), 'preview build: the draft lesson has no draft band');
+must(preview.includes('<meta name="robots" content="noindex"'), 'preview build: the draft lesson is not noindex');
+must(!existsSync(join(work, 'dist-preview/sitemap.xml')), 'preview build has a sitemap');
+
+if (problems.length) {
+  console.error(`fork-test: FAILED (${problems.length})\n${problems.slice(0, 50).join('\n')}`);
+  process.exit(1);
+}
+rmSync(work, { recursive: true, force: true });
+console.log(
+  `fork-test: OK (new-locale + setup + lessons:check; es at /pasos/ + en at /pasos/en/, drafts fall back to en, preview build shows them, ${terms.length} original config strings and Lithuanian patterns absent)`,
+);

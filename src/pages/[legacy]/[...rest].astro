@@ -1,0 +1,73 @@
+---
+/**
+ * Old addresses with the default language in them (/lt/lessons/… from before the default
+ * language moved to the site root) still work: every page of the default language gets a copy
+ * here that forwards to its new address. Static hosts have no server redirects, so this is a
+ * meta refresh plus a tiny script that keeps ?query and #hash (the restore link on printed
+ * progress cards carries the progress in its #hash). Hosts with a _redirects file can do it
+ * with a real 301 instead (docs/DEPLOY.md).
+ */
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '../../styles/radix.css';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+import { loadConfig } from '../../lib/config';
+import { makeT } from '../../lib/i18n';
+import { absolute, asset, localeHref } from '../../lib/urls';
+
+type Paths = { params: Record<string, string | undefined> }[];
+type PageModule = { getStaticPaths?: () => Paths | Promise<Paths> };
+
+export async function getStaticPaths() {
+  const lang = loadConfig().defaultLocale;
+  const prefix = '../[...lang]/';
+  const modules = import.meta.glob<PageModule>('../**/*.astro');
+  const out = [];
+  for (const [file, load] of Object.entries(modules)) {
+    if (!file.startsWith(prefix)) continue;
+    const mod = await load();
+    if (!mod.getStaticPaths) continue;
+    // "../[...lang]/lessons/[lesson]/[step].astro" → "lessons/[lesson]/[step]"
+    const route = file.slice(prefix.length).replace(/\.astro$/, '').replace(/(^|\/)index$/, '');
+    for (const { params } of await mod.getStaticPaths()) {
+      if (params.lang !== undefined) continue;
+      const rest = route.replace(/\[(\w+)\]/g, (_, name: string) => String(params[name]));
+      out.push({ params: { legacy: lang, rest: rest || undefined }, props: { target: localeHref(lang, rest) } });
+    }
+  }
+  return out;
+}
+
+interface Props {
+  target: string;
+}
+const { target } = Astro.props;
+const config = loadConfig();
+const lang = config.defaultLocale;
+const t = makeT(lang);
+---
+<!doctype html>
+<html lang={lang} dir={t('meta.dir')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="text-scale" content="scale" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <title>{t('moved.title')} – {config.siteName[lang]}</title>
+    <link rel="canonical" href={absolute(target)} />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <main id="main" class="column">
+      <h1>{t('moved.title')}</h1>
+      <p><a class="button" href={target} data-moved>{t('moved.go')}</a></p>
+    </main>
+    <script>
+      const link = document.querySelector<HTMLAnchorElement>('[data-moved]');
+      if (link) location.replace(link.href + location.search + location.hash);
+    </script>
+  </body>
+</html>

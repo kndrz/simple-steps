@@ -1,0 +1,64 @@
+# Runs the gate on pull requests and on main; on main it then publishes the site (deploy.yml). Private repo: keep minutes low
+# (one job, npm + browser cache, newer runs cancel older ones on the same branch).
+# Actions are pinned to full commit SHAs (tag in the comment).
+name: Gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    name: Gate (typecheck, tests, build, a11y, fork test, backend)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # Package install scripts never run in CI (supply chain); nothing here needs them.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Known vulnerabilities (high and critical fail)
+        run: npm audit --audit-level=high
+      - name: Install Chromium for the browser checks
+        run: npx playwright install --with-deps chromium
+      - name: Cache PocketBase + mailpit for the backend tests
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/bin
+          key: sync-tools-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('server/binaries.json') }}
+      - name: npm run gate
+        run: npm run gate
+        env:
+          CI: 'true'
+      - name: Licences (REUSE)
+        run: pipx run reuse==6.3.0 lint
+      # Workflow security lint (template injection, excessive permissions, unpinned actions …).
+      - name: Workflows (zizmor)
+        run: pipx run zizmor==1.33.1 --offline --min-severity medium .github/workflows/
+
+  deploy:
+    name: Deploy
+    needs: gate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # The ceiling for deploy.yml; each of its jobs asks only for what it needs.
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    # No secrets passed: the deploy key is a secret of the "pages" environment (main only),
+    # read by deploy.yml's publish job itself.
+    uses: ./.github/workflows/deploy.yml

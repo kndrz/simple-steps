@@ -1,0 +1,43 @@
+# Weekly dependency updates, grouped so there are few pull requests to review.
+# Every update must pass the gate like any other change. Versions stay exact (save-exact).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    versioning-strategy: increase
+    # A release must be a week old before we take it (time for the community to spot a bad one).
+    cooldown:
+      default-days: 7
+    groups:
+      astro:
+        patterns: ['astro', '@astrojs/*']
+      test-tools:
+        patterns: ['vitest', '@playwright/test', '@axe-core/*', '@biomejs/biome', 'typescript', '@types/*']
+      everything-else:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
+  # Base images of the optional backend (server/Dockerfile, mailpit in deploy/), pinned by digest.
+  # PocketBase itself (server/binaries.json) is not seen by Dependabot: check its releases monthly.
+  - package-ecosystem: docker
+    directories: [/server, /deploy]
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      docker:
+        patterns: ['*']

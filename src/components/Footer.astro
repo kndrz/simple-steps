@@ -1,0 +1,53 @@
+---
+import Languages from '@lucide/astro/icons/languages';
+import { loadConfig } from '../lib/config';
+import { makeT } from '../lib/i18n';
+import { pagesFor } from '../lib/content';
+import { asset, localeHref } from '../lib/urls';
+
+interface Props {
+  lang: string;
+  /** The same page in every published language. */
+  alternates: { lang: string; name: string; path: string }[];
+}
+const { lang, alternates } = Astro.props;
+const config = loadConfig();
+const t = makeT(lang);
+const order = ['privacy', 'terms', 'accessibility', 'imprint'];
+const pages = (await pagesFor(lang))
+  .filter((p) => order.includes(p.slug))
+  .sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+const email = config.operator.email;
+---
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    {
+      alternates.length > 1 && (
+        <nav aria-label={t('nav.language')} class="lang-switch footer-row">
+          <p class="lang-label" aria-hidden="true">
+            <Languages class="icon" />
+            {t('nav.language')}
+          </p>
+          <ul class="nav-list">
+            {alternates.map((a) => (
+              <li>
+                <a href={a.path} hreflang={a.lang} lang={a.lang} aria-current={a.lang === lang ? 'true' : undefined}>
+                  {a.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+    <nav aria-label={t('footer.imprint')} class="footer-row">
+      <ul class="footer-links">
+        {pages.map((p) => <li><a href={localeHref(lang, p.slug)}>{t(`footer.${p.slug}`)}</a></li>)}
+      </ul>
+    </nav>
+    <p>{t('footer.contact')} <a href={`mailto:${email}`}>{email}</a></p>
+    <p class="small">{t('footer.notAffiliated')}</p>
+    <p class="small">{t('footer.licenses')}</p>
+    <p class="small"><a href={asset('third-party-notices.txt')} hreflang="en">{t('footer.thirdParty')}</a></p>
+  </div>
+</footer>

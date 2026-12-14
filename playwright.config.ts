@@ -1,0 +1,28 @@
+import { defineConfig, devices } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { parseConfig } from './src/lib/config';
+import { ownPort } from './scripts/lib/port.mjs';
+
+// Serves the built dist/ (run the build first; `npm run gate` does), on this checkout's own port.
+const config = parseConfig(readFileSync(process.env.SITE_CONFIG || 'site.config.yaml', 'utf8'));
+// PW_PORT: force a port by hand; the default follows the checkout folder.
+const port = Number(process.env.PW_PORT) || ownPort(0);
+
+export default defineConfig({
+  testDir: 'tests/e2e',
+  fullyParallel: true,
+  workers: process.env.CI ? 2 : 2,
+  reporter: process.env.CI ? 'github' : 'list',
+  use: { baseURL: `http://127.0.0.1:${port}${config.basePath}` },
+  projects: [
+    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
+    { name: 'phone', use: { ...devices['Pixel 7'] } },
+  ],
+  webServer: {
+    command: `npx astro preview --host 127.0.0.1 --port ${port} --ignore-lock`,
+    url: `http://127.0.0.1:${port}${config.basePath}`,
+    // Never test a server we didn't start (it may be another checkout's build).
+    reuseExistingServer: false,
+    timeout: 60_000,
+  },
+});

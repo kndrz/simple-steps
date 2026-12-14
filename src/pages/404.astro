@@ -1,0 +1,17 @@
+---
+import House from '@lucide/astro/icons/house';
+import Base from '../layouts/Base.astro';
+import { loadConfig } from '../lib/config';
+import { makeT } from '../lib/i18n';
+import { localeHref } from '../lib/urls';
+
+const lang = loadConfig().defaultLocale;
+const t = makeT(lang);
+---
+<Base lang={lang} title={t('notFound.title')} outsideLocales noindex>
+  <div class="column">
+    <h1>{t('notFound.title')}</h1>
+    <p class="lead">{t('notFound.text')}</p>
+    <p><a class="button" href={localeHref(lang)}><House class="icon" />{t('notFound.home')}</a></p>
+  </div>
+</Base>

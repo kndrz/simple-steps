@@ -1,0 +1,29 @@
+---
+/**
+ * The picture of a step. The whole picture is one big link: without JavaScript it opens the
+ * picture file, with it a full-screen view with Bigger / Smaller / Close keys.
+ */
+import ZoomIn from '@lucide/astro/icons/zoom-in';
+import { makeT } from '../lib/i18n';
+import { imageSize } from '../lib/image-size';
+import { asset } from '../lib/urls';
+
+interface Props {
+  src: string;
+  alt: string;
+  lang: string;
+  /** Trademark / source line under the picture, in the lesson's language. */
+  credit?: string;
+  contentLang?: string;
+}
+const { src, alt, lang, credit, contentLang } = Astro.props;
+const t = makeT(lang);
+const size = imageSize(`public/${src}`); // so the page does not jump when the picture loads
+---
+<figure class="step-figure">
+  <a class="zoom-link" href={asset(src)} data-zoom>
+    <img src={asset(src)} alt={alt} width={size?.width} height={size?.height} loading="eager" decoding="async" />
+    <span class="zoom-hint" lang={lang}><ZoomIn class="icon" />{t('player.zoom')}</span>
+  </a>
+  {credit && <figcaption class="figure-credit" lang={contentLang}>{credit}</figcaption>}
+</figure>

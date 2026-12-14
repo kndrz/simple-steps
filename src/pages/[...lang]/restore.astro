@@ -1,0 +1,137 @@
+---
+/**
+ * Restore progress from a printed card: the QR link (#p=… in the address, works on any site,
+ * no server) or, with the backend on, the word code. Progress is added (union), never replaced.
+ */
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Search from '@lucide/astro/icons/search';
+import Base from '../../layouts/Base.astro';
+import PageData from '../../components/PageData.astro';
+import { loadConfig } from '../../lib/config';
+import { lessonsFor } from '../../lib/content';
+import { makeT, stringsFor } from '../../lib/i18n';
+import { localePaths } from '../../lib/paths';
+import { langOf, localeHref } from '../../lib/urls';
+
+export const getStaticPaths = localePaths;
+
+const lang = langOf(Astro.params.lang);
+const config = loadConfig();
+const t = makeT(lang);
+const words = config.features.progressSync;
+// Lesson id → number of steps: a card may only add progress this site really has (audit IN-3).
+const known = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, l.data.steps.length]));
+---
+<Base lang={lang} title={t('restore.title')} description={t('restore.intro')}>
+  <h1>{t('restore.title')}</h1>
+  <p class="lead measure">{t('restore.intro')}</p>
+  <noscript><p class="note">{t('progress.needsJs')}</p></noscript>
+
+  <div class="status" role="status" aria-live="polite" data-status hidden></div>
+  <section class="confirm-box measure" data-ask-qr hidden aria-labelledby="ask-qr-title">
+    <h2 id="ask-qr-title">{t('restore.askQr')}</h2>
+    <p data-ask-qr-text></p>
+    <p class="form-actions">
+      <button type="button" class="button" data-yes>{t('restore.askYes')}</button>
+      <button type="button" class="button button-secondary" data-no>{t('restore.askNo')}</button>
+    </p>
+  </section>
+  <p data-done-link hidden><a class="button button-giant" href={localeHref(lang, 'lessons')}>{t('restore.toLessons')}<ArrowRight class="icon icon-dir" /></a></p>
+
+  {
+    words ? (
+      <form data-word-form novalidate hidden>
+        <h2>{t('restore.wordTitle')}</h2>
+        <div class="field">
+          <label for="words">{t('restore.wordLabel')}</label>
+          <p class="hint" id="words-hint">{t('restore.wordHint')}</p>
+          <input id="words" name="words" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="words-hint words-error" />
+          <p class="error" id="words-error" hidden />
+        </div>
+        <p class="form-actions"><button type="submit" class="button"><Search class="icon" />{t('restore.find')}</button></p>
+      </form>
+    ) : (
+      <p class="note measure" data-no-words>{t('restore.noWords')}</p>
+    )
+  }
+  <PageData id="page-strings" data={stringsFor(lang, ['restore', 'save'])} />
+  <PageData id="known-lessons" data={known} />
+</Base>
+<script>
+  import { mergeProgress, progressStore, syncAdapter, syncInBackground, type ProgressData } from '../../lib/progress';
+  import { decodeProgress, normalizeWordCode, onlyKnownLessons } from '../../lib/progress/card';
+  import { $, busy, fieldError, fmt, pageData, say } from '../../lib/client/ui';
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const s = pageData<Record<string, any>>('page-strings');
+  const status = $('[data-status]');
+  const doneLink = $('[data-done-link]');
+  const known = pageData<Record<string, number>>('known-lessons');
+
+  function add(card: ProgressData, text: string) {
+    const store = progressStore();
+    store.put(mergeProgress(store.get(), onlyKnownLessons(card, known)));
+    syncInBackground();
+    say(status, text, 'ok');
+    doneLink.hidden = false;
+    // One amber key per screen: now it is "Go to the lessons".
+    document.querySelector('[data-word-form] button')?.classList.add('button-secondary');
+  }
+
+  // QR link: /restore/#p=v1~… (the fragment never reaches a server). Nothing is added
+  // before the learner says yes: a link someone sent cannot change the progress silently.
+  const hash = new URLSearchParams(location.hash.slice(1)).get('p');
+  if (hash !== null) {
+    history.replaceState(null, '', location.pathname);
+    const card = decodeProgress(hash);
+    const lessons = card ? Object.keys(onlyKnownLessons(card, known).lessons).length : 0;
+    if (!card || lessons === 0) say(status, s.restore.badQr, 'error');
+    else {
+      const ask = $('[data-ask-qr]');
+      const store = progressStore();
+      const who = store.activeProfile();
+      // Name the learner only when there is a choice (one unnamed learner = just "this device").
+      const named = store.listProfiles().length > 1 ? ` ${fmt(s.restore.askQrWho, { name: who.emoji ? `${who.emoji} ${who.label}` : who.label })}` : '';
+      $('[data-ask-qr-text]', ask).textContent = fmt(s.restore.askQrText, { n: lessons }) + named;
+      ask.hidden = false;
+      $('h2', ask).tabIndex = -1;
+      $('h2', ask).focus();
+      $<HTMLButtonElement>('[data-yes]', ask).addEventListener('click', () => {
+        ask.hidden = true;
+        add(card, s.restore.fromQr);
+      });
+      $<HTMLButtonElement>('[data-no]', ask).addEventListener('click', () => {
+        ask.hidden = true;
+        say(status, s.restore.askDeclined, 'info');
+      });
+    }
+  }
+
+  const form = document.querySelector<HTMLFormElement>('[data-word-form]');
+  const sync = syncAdapter();
+  if (form && sync) {
+    form.hidden = false;
+    const input = $<HTMLInputElement>('#words');
+    const error = $('#words-error');
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const code = normalizeWordCode(input.value);
+      if (!code) {
+        fieldError(input, error, s.restore.notFound);
+        input.focus();
+        return;
+      }
+      fieldError(input, error, '');
+      try {
+        const p = await busy($<HTMLButtonElement>('button', form), s.save.busy, () => sync.loadCard(code));
+        add(p, s.restore.found);
+        input.value = '';
+      } catch (err) {
+        const reason = (err as { reason?: string }).reason;
+        if (reason === 'unknown') fieldError(input, error, s.restore.notFound);
+        else say(status, s.save.err[reason === 'rate' || reason === 'network' ? reason : 'server'], 'error');
+        input.focus();
+      }
+    });
+  }
+</script>

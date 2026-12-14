@@ -1,0 +1,26 @@
+name: Translation
+description: Translate the site or a lesson into a language, or fix a translation.
+labels: [translation]
+body:
+  - type: input
+    id: lang
+    attributes:
+      label: Language
+      placeholder: es (Spanish)
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What?
+      options:
+        - A new language (UI and lessons)
+        - One or more lessons
+        - Fix a wrong or unclear text
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Which lessons or texts. `npm run i18n:status` shows what is missing or outdated; docs/TRANSLATING.md explains the files.

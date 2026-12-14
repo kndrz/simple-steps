@@ -1,0 +1,28 @@
+name: Lesson idea
+description: Something a beginner wants to learn that has no lesson yet.
+labels: [lesson]
+body:
+  - type: input
+    id: goal
+    attributes:
+      label: After the lesson, the learner can…
+      placeholder: send a photo to a grandchild on WhatsApp
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who asked for it, and why?
+      description: A real situation helps us write it ("my neighbour got a parcel scam SMS").
+  - type: textarea
+    id: steps
+    attributes:
+      label: Rough steps (optional)
+      description: One action per step. See docs/LESSONS.md for how a lesson goes from idea to live.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: The lesson teaches a free tool or a free way to do it, and nobody pays to be mentioned.
+          required: true

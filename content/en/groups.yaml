@@ -1,0 +1,17 @@
+# The groups of the lessons list, in the order they are shown.
+# A lesson joins a group with "group: <id>" in its front matter; inside a group, "order" decides.
+# Keep the ids the same in every language. icon is one of:
+# door-open, wrench, shield-check, book-open, lightbulb, house.
+groups:
+  - id: start
+    title: First steps
+    summary: The basics, then your first questions to AI.
+    icon: door-open
+  - id: work
+    title: Use AI for work
+    summary: A broken part, a price quote, a client's message, a contract.
+    icon: wrench
+  - id: safe
+    title: Stay safe
+    summary: Passwords, scams and how to check a strange message.
+    icon: shield-check

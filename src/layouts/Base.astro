@@ -1,0 +1,96 @@
+---
+/**
+ * Every page: <html lang>, head, skip link, header, footer with the language switch.
+ * No external requests: fonts are bundled, there are no CDNs, embeds or analytics.
+ * The lesson player passes its own slim top bar through the "header" slot.
+ */
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '../styles/radix.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/pages.css';
+import '../styles/player.css';
+import '../styles/progress.css';
+import { loadConfig } from '../lib/config';
+import { makeT, localeFiles } from '../lib/i18n';
+import { splitLocalePath } from '../lib/locale-path';
+import { jsonForScript } from '../lib/safe-json';
+import { isNoindexBuild } from '../lib/context';
+import { absolute, asset, localeHref } from '../lib/urls';
+import Footer from '../components/Footer.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+
+interface Props {
+  lang: string;
+  title: string;
+  description?: string;
+  /** Language of the main text, when it fell back to another language. */
+  contentLang?: string;
+  /** Mark the page for progress tracking etc. */
+  mainAttrs?: Record<string, string | number>;
+  /** "player" keeps header + step in one screen-high frame, so Back/Next sit at the bottom. */
+  kind?: 'page' | 'player';
+  /** Pages that repeat other pages (the print sheet) stay out of search engines. */
+  noindex?: boolean;
+  /** A lesson's status: anything but "published" shows a ribbon (only `npm run dev` and preview builds have such pages). */
+  status?: string;
+  /** A page that is not part of one language's pages (the 404 page): the language switch offers each home. */
+  outsideLocales?: boolean;
+}
+
+const { lang, title, description, contentLang, mainAttrs = {}, kind = 'page', noindex = false, status, outsideLocales = false } = Astro.props;
+const config = loadConfig();
+const t = makeT(lang);
+const siteName = config.siteName[lang] ?? config.siteName[config.defaultLocale];
+const pageTitle = title === siteName ? title : `${title} – ${siteName}`;
+
+// The same page in the other languages: swap the language part of the path (the default
+// language has none, src/lib/locale-path.ts).
+const here = splitLocalePath(config, Astro.url.pathname);
+const rest = !outsideLocales && here?.lang === lang ? here.rest : '';
+const alternates = config.locales.map((l) => ({
+  lang: l,
+  name: localeFiles[l]?.meta && typeof localeFiles[l].meta === 'object' ? String((localeFiles[l].meta as Record<string, unknown>).langName) : l,
+  path: localeHref(l) + rest,
+}));
+const settings = jsonForScript({
+  siteId: config.siteId,
+  progressSync: config.features.progressSync,
+  backendUrl: config.features.progressSync ? config.backend.url : '',
+});
+---
+<!doctype html>
+<html lang={lang} dir={t('meta.dir')} class={kind === 'player' ? 'has-bottom-keys' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Follow the phone's own text size setting (Chrome on Android); the layout is sized in rem. -->
+    <meta name="text-scale" content="scale" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="referrer" content="no-referrer" />
+    <!-- Hides the page when another site frames it (GitHub Pages cannot send frame-ancestors). -->
+    <script is:inline src={asset('frame-guard.js')}></script>
+    <meta name="color-scheme" content="light dark" />
+    <!-- The browser bar takes the colour of the page: --paper (sand-2, dark: sand-1). -->
+    <meta name="theme-color" content="#f9f9f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+    {(noindex || isNoindexBuild() || (status && status !== 'published')) && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="canonical" href={absolute(Astro.url.pathname)} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={absolute(a.path)} />)}
+    {alternates.length > 1 && <link rel="alternate" hreflang="x-default" href={absolute(alternates.find((a) => a.lang === config.defaultLocale)!.path)} />}
+  </head>
+  <body class={`kind-${kind}`}>
+    <a class="skip-link" href="#main">{t('nav.skip')}</a>
+    {status && status !== 'published' && <p class="unpublished" role="note">{t('lessons.unpublished', { status })}</p>}
+    <div class="frame">
+      <slot name="header"><SiteHeader lang={lang} /></slot>
+      <main id="main" lang={contentLang && contentLang !== lang ? contentLang : undefined} {...mainAttrs}>
+        <slot />
+      </main>
+    </div>
+    <Footer lang={lang} alternates={alternates} />
+    <script type="application/json" id="site-settings" is:inline set:html={settings} />
+  </body>
+</html>

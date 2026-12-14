@@ -1,0 +1,156 @@
+/** new-lesson, new-locale, i18n:status and lessons:check on a scratch repository. */
+import { execFileSync } from 'node:child_process';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { lessonSchema } from '../../src/lib/schema';
+import { i18nStatus, markTranslated } from '../../scripts/i18n-status';
+import { checkAll } from '../../scripts/lessons-check';
+import { lessonIds, readLesson, setFrontMatter, translatableText } from '../../scripts/lib/lessons';
+import { newLesson, nextNumber } from '../../scripts/new-lesson';
+import { direction, nativeName, newLocale, retargetMedia, setMetaString } from '../../scripts/new-locale';
+
+let root: string;
+const git = (...args: string[]) =>
+  execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd: root, stdio: 'ignore' });
+
+beforeEach(() => {
+  root = mkdtempSync(join(tmpdir(), 'lessons-'));
+  for (const p of ['content/en', 'locales/en.json', 'public/media/en', 'public/media/placeholder.svg']) {
+    cpSync(p, join(root, p), { recursive: true });
+  }
+  git('init', '-q');
+  git('add', '-A');
+  git('commit', '-qm', 'start');
+});
+
+// Each scratch copy holds the lesson media (several MB): without this, every run leaves them in /tmp.
+afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+describe('new-lesson', () => {
+  it('scaffolds a draft with the next free number that passes the schema', () => {
+    const before = nextNumber(root);
+    const { id, file } = newLesson({ lang: 'en', slug: 'send-a-photo', title: 'Send a photo', steps: 4, root });
+    expect(id).toBe(`${before}-send-a-photo`);
+    const lesson = lessonSchema.parse(readLesson('en', id, root).data);
+    expect(lesson).toMatchObject({ status: 'draft', title: 'Send a photo' });
+    expect(lesson.steps).toHaveLength(4);
+    expect(existsSync(join(root, 'public/media/en', id))).toBe(true);
+    expect(readFileSync(file, 'utf8')).toContain(`media/en/${id}/`);
+    // A draft full of TODOs is fine; the same lesson published is not.
+    const draft = checkAll(root, { lesson: id })[0]!;
+    expect(draft.issues.filter((i) => i.level === 'error')).toEqual([]);
+    expect(draft.issues.some((i) => i.rule === 'todo')).toBe(true);
+    writeFileSync(file, readFileSync(file, 'utf8').replace('status: draft', 'status: published'));
+    expect(checkAll(root, { lesson: id })[0]?.issues.some((i) => i.level === 'error' && i.rule === 'todo')).toBe(true);
+  });
+
+  it('refuses bad slugs and existing lessons', () => {
+    expect(() => newLesson({ lang: 'en', slug: 'Bad Slug', root })).toThrow(/slug/);
+    expect(() => newLesson({ lang: 'en', slug: 'x', id: '00-how-to-use', root })).toThrow(/exists/);
+  });
+});
+
+describe('new-locale', () => {
+  it('copies UI strings, content and media; lessons become drafts that remember their source', () => {
+    const r = newLocale('es', 'en', root);
+    expect(r.lessons).toEqual(lessonIds('en', root));
+    const ui = readFileSync(join(root, 'locales/es.json'), 'utf8');
+    expect(JSON.parse(ui).meta).toMatchObject({ langName: 'Español', dir: 'ltr' });
+    expect(ui).toContain('\\u00a0'); // escapes kept as written
+    for (const id of r.lessons) {
+      const { data, text } = readLesson('es', id, root);
+      expect(data.status).toBe('draft');
+      expect(data.translatedFrom).toMatchObject({ lang: 'en' });
+      expect(r.pages.length).toBeGreaterThan(0);
+      expect(text).not.toMatch(/media\/en\//);
+    }
+    expect(existsSync(join(root, 'public/media/es'))).toBe(true);
+    for (const page of r.pages) expect(readFileSync(join(root, `content/es/pages/${page}.md`), 'utf8')).toMatch(/^status: draft$/m);
+    expect(
+      i18nStatus(root)
+        .find((s) => s.lang === 'es')!
+        .pagesUnpublished.sort(),
+    ).toEqual([...r.pages].sort());
+    expect(() => newLocale('es', 'en', root)).toThrow(/exists already/);
+  });
+
+  it('helpers', () => {
+    expect(nativeName('lt')).toBe('Lietuvių');
+    expect(direction('ar')).toBe('rtl');
+    expect(direction('es')).toBe('ltr');
+    expect(retargetMedia('src: media/en/01-a/1.webp third-party/en/x.webp media/shared/a.svg', 'en', 'es')).toBe(
+      'src: media/es/01-a/1.webp third-party/es/x.webp media/shared/a.svg',
+    );
+    expect(setMetaString('{"meta": {"langName": "English", "dir": "ltr"}}', 'langName', 'Español')).toBe(
+      '{"meta": {"langName": "Español", "dir": "ltr"}}',
+    );
+  });
+});
+
+describe('i18n:status', () => {
+  it('shows drafts, then outdated after the source text changes, then current after --mark', () => {
+    newLocale('es', 'en', root);
+    git('add', '-A');
+    git('commit', '-qm', 'es');
+    let es = i18nStatus(root).find((s) => s.lang === 'es')!;
+    expect(es.lessons.unpublished).toHaveLength(lessonIds('en', root).length);
+    expect(es.lessons.outdated).toEqual([]);
+
+    // Changing only the status or a picture path is not a text change.
+    const src = join(root, 'content/en/lessons/00-how-to-use/index.md');
+    writeFileSync(src, readFileSync(src, 'utf8').replace('status: published', 'status: review'));
+    expect(i18nStatus(root).find((s) => s.lang === 'es')!.lessons.outdated).toEqual([]);
+
+    writeFileSync(src, readFileSync(src, 'utf8').replace('title: How this website works', 'title: How to use this website'));
+    es = i18nStatus(root).find((s) => s.lang === 'es')!;
+    expect(es.lessons.outdated.map((l) => l.id)).toEqual(['00-how-to-use']);
+
+    git('commit', '-qam', 'new title');
+    markTranslated('es', '00-how-to-use', root);
+    expect(i18nStatus(root).find((s) => s.lang === 'es')!.lessons.outdated).toEqual([]);
+  });
+
+  it('reports UI keys missing and extra against en.json, and missing lessons', () => {
+    newLocale('es', 'en', root);
+    const ui = JSON.parse(readFileSync(join(root, 'locales/es.json'), 'utf8'));
+    delete ui.nav.home;
+    ui.nav.extra = 'x';
+    writeFileSync(join(root, 'locales/es.json'), JSON.stringify(ui));
+    execFileSync('rm', ['-r', join(root, 'content/es/lessons/01-email')]);
+    const es = i18nStatus(root).find((s) => s.lang === 'es')!;
+    expect(es.ui).toEqual({ missing: ['nav.home'], extra: ['nav.extra'] });
+    expect(es.lessons.missing).toEqual(['01-email']);
+  });
+});
+
+describe('front matter helpers', () => {
+  it('setFrontMatter keeps everything else and places new fields', () => {
+    const text = '---\nid: 01-a # keep me\nstatus: published\ntitle: A\n---\nBody\n';
+    const out = setFrontMatter(text, { status: 'draft', translatedFrom: { lang: 'en', rev: 'abc1234' } }, 'status');
+    expect(out).toContain('id: 01-a # keep me');
+    expect(out).toMatch(/status: draft\ntranslatedFrom:\n {2}lang: en\n {2}rev: abc1234\ntitle: A/);
+    expect(out.endsWith('---\nBody\n')).toBe(true);
+  });
+
+  it('translatableText ignores what translators do not translate', () => {
+    const a = { title: 'T', status: 'draft', order: 1, steps: [{ title: 's', text: 'x', image: { src: 'a', alt: 'b' } }] };
+    const b = { ...a, status: 'published', order: 3, steps: [{ title: 's', text: 'x', image: { src: 'z', alt: 'b' } }] };
+    expect(translatableText(a)).toEqual(translatableText(b));
+    expect(translatableText(a)).not.toEqual(translatableText({ ...a, title: 'U' }));
+  });
+});
+
+describe('migrate:lesson-folders', () => {
+  it('moves loose lesson files into folders, adds status once, and is safe to run twice', async () => {
+    const { migrateLessonFolders } = await import('../../scripts/migrate-lesson-folders');
+    const old = readFileSync(join(root, 'content/en/lessons/00-how-to-use/index.md'), 'utf8').replace(/^status: .*\n/m, '');
+    writeFileSync(join(root, 'content/en/lessons/50-old.md'), old.replace('id: 00-how-to-use', 'id: 50-old'));
+    const first = migrateLessonFolders(root);
+    expect(first.moved).toEqual(['en/50-old']);
+    expect(first.statusAdded).toEqual(['en/50-old']);
+    expect(readLesson('en', '50-old', root).data.status).toBe('published');
+    expect(migrateLessonFolders(root)).toEqual({ moved: [], statusAdded: [] });
+  });
+});

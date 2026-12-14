@@ -1,0 +1,45 @@
+# AGENTS.md: Simple Steps
+
+Brief for AI coding agents (and a quick start for human contributors). Read it first.
+Look and behaviour of every screen: `DESIGN.md` (read before touching UI). Map of the code:
+`docs/ARCHITECTURE.md`. Rules nobody may break: `docs/PRINCIPLES.md`. Past decisions: `docs/decisions/`.
+
+## What it is
+Static Astro site teaching any adult beginner computers, phones and AI: the short version first, then one step per screen. Lithuanian first, fork-friendly for any country. No backend needed; optional "save my progress" (6-digit email code) uses the PocketBase in `server/` through `ProgressSyncAdapter` (`features.progressSync`).
+
+## Audience: the rule
+The site is for any adult who is just starting, not only for old people: a 35-year-old mechanic who never needed a computer, a plumber who has never used AI, a pensioner with a first smartphone. Nobody should feel ashamed that they came to learn, and they should get the information quickly.
+- Any age, any job. Never write "seniors", "older people", "easy for grandma"; never childish praise ("Well done!"). A unit test fails on these.
+- Adult, direct, respectful, a bit of humour allowed, zero condescension. Say once (on home) that nobody keeps score; don't repeat it everywhere.
+- Fast: every lesson opens with its short version (`short:`, 3 to 5 lines), nothing is locked, the start question can be skipped.
+- Lessons are grouped in `content/<lang>/groups.yaml` (content, not code). A lesson without written steps is `draft: true` and publishes only its short version.
+
+## Gate (run before calling work done)
+```bash
+npm run gate        # astro check + vitest + media budget + build + check-dist + playwright (axe) + fork test + sync-e2e (backend)
+scripts/gate.sh     # same from a clean npm ci (what CI runs)
+```
+
+## Fork test: the hard rule
+A developer in Spain forks the project, adapts it to Spanish, buys a domain and has a fully working Spanish website.
+- Never hardcode language, brand/site name, operator, contact, domain, country legal text or country-specific links in `src/`.
+- Deployment values → `site.config.yaml`. UI text → `locales/<lang>.json` (`en.json` = template, same keys everywhere). Lessons/legal → `content/<lang>/` with `{{placeholders}}`.
+- `content/en` + `locales/en.json` stay country-neutral (they are what forks copy). A unit test enforces it.
+- `npm run fork-test` builds a fake Spanish fork and fails on any leak.
+
+## Privacy / legal red lines
+- No third-party requests: no CDNs, remote fonts, YouTube, analytics, pixels. `check-dist` + CSP + e2e enforce it.
+- No data beyond profile label + finished steps on the device; with sync: email + finished steps (+ created/last-used dates for the purge) only. Change the server data model → update `docs/ROPA.md` + privacy pages in the same commit.
+- No comments/UGC, AI chat box, donations or newsletters in v1 (see `docs/LEGAL-CHECKLIST.md`).
+- Third-party screenshots only in `public/third-party/<lang>/`, each with a `.license` sidecar.
+
+## Accessibility
+WCAG 2.2 AA target: all text ≥ 20px, keys ≥ 64px and anything pressable ≥ 48px, no hover-only UI, no timeouts/auto-advance, captions on by default, works without JS (Back/Next are links). Big and clear helps everyone (dirty hands on a phone included); the copy never points at it. The gate fails on: axe serious/critical (light, dark, dialogs open), sideways scroll at 320px, anything cut off with text twice as big.
+
+## Deploy
+CI (`ci.yml`) runs the gate, then `deploy.yml` on `main`: GitHub Pages of the repo, or `PAGES_REPO` + secret `PAGES_DEPLOY_KEY` (+ `NOINDEX`). Never create or print secrets; see `docs/DEPLOY.md`.
+
+## Conventions
+- Small commits and pull requests, one change each, DCO sign-off (`git commit -s`, see `CONTRIBUTING.md`). Don't push to `main` directly.
+- Pinned exact npm versions. No new runtime dependency without a reason in the commit message.
+- User- or fork-visible changes get a line in `CHANGELOG.md` under **Unreleased**.

@@ -1,0 +1,20 @@
+---
+/** A tip or a warning inside a step: soft fill, an icon and the word, then the text. */
+import Lightbulb from '@lucide/astro/icons/lightbulb';
+import TriangleExclamationPoint from '@lucide/astro/icons/triangle-exclamation-point';
+
+interface Props {
+  kind: 'tip' | 'warning';
+  label: string;
+  /** Language of the label (the page language), when the text is in a fallback language. */
+  labelLang?: string;
+}
+const { kind, label, labelLang } = Astro.props;
+---
+<aside class={`note note-${kind}`}>
+  {kind === 'tip' ? <Lightbulb class="icon" /> : <TriangleExclamationPoint class="icon" />}
+  <div>
+    <p class="note-label" lang={labelLang}>{label}</p>
+    <slot />
+  </div>
+</aside>

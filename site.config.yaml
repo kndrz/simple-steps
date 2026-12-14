@@ -1,0 +1,74 @@
+# The one deployment file. A fork changes this file and the content/<lang>/ + locales/<lang>.json
+# folders, nothing in src/. See docs/FORKING.md. Checked at build time (src/lib/config.ts).
+
+# Short id, lowercase. Used as the browser storage namespace for progress.
+siteId: simple-steps
+
+# Your public address (no trailing slash) and the path the site lives under ("/" for a whole domain).
+url: https://irasmoku.denaskinderis.lt
+basePath: /
+
+# Languages: the first page people land on, and every language you publish.
+# Each one needs locales/<lang>.json and content/<lang>/. Missing texts fall back to defaultLocale.
+defaultLocale: lt
+locales: [lt, en]
+
+# The site's name in each language.
+siteName:
+  lt: Ir aš moku
+  en: Simple Steps
+
+# Who runs this site. Shown on the imprint, privacy and terms pages.
+# Replace the placeholders before going live: a public build (without NOINDEX=true) stops while
+# any "Your …" / "@example.org" value is left; a hidden test build shows "test site" instead.
+operator:
+  name: Your Name
+  address: Your street 1, 00000 Your city, Your country
+  email: hello@example.org
+  companyCode: ""          # optional: company / organisation code
+  website: ""              # optional
+
+legal:
+  lastUpdated: 2026-12-13
+  # The data protection authority of the operator's country (privacy notice, right to complain).
+  dataProtectionAuthority:
+    name: Valstybinė duomenų apsaugos inspekcija (VDAI)
+    url: https://vdai.lrv.lt
+  # Who hosts the static files (they see IP addresses in their server logs). The privacy notice
+  # builds its "outside the EEA" and "how long" sentences from these fields, so keep them true.
+  #   outsideEEA: true needs a safeguard (e.g. "EU-US Data Privacy Framework",
+  #   "EU standard contractual clauses"). logRetentionDays: 0 = the host does not say; then
+  #   privacyUrl (its own notice) is linked instead.
+  hostingProvider:
+    name: GitHub, Inc. (GitHub Pages)
+    country: USA
+    outsideEEA: true
+    safeguard: EU-US Data Privacy Framework
+    logRetentionDays: 0
+    privacyUrl: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+  # Only used when features.progressSync is on: who sends the 6-digit login emails.
+  emailProvider:
+    name: Your email provider
+    country: Your country
+    outsideEEA: false
+  # Only with progressSync: delete accounts and word-code cards nobody used for this many months
+  # (a warning email goes out 30 days before). The privacy notice and the server both use it.
+  inactiveAccountMonths: 24
+
+features:
+  # Optional "save my progress" across devices (needs a backend, see docs/FORKING.md).
+  # Off = fully static site, progress stays on the device only.
+  progressSync: false
+  # 6-digit email code login (only with progressSync).
+  emailCodeLogin: false
+
+# The question after "Start here": "Do you have an email address?" Each answer opens a lesson
+# (its id = the file name in content/<lang>/lessons/) and shows that lesson's title. The question
+# can always be skipped. Leave the block out and "Start here" opens the first lesson.
+start:
+  noEmail: 01-email
+  hasEmail: 05-first-ai-question
+
+# Only used when features.progressSync is on.
+backend:
+  url: ""

@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env
+.env.*
+*.sqlite
+*.db
+.DS_Store
+.astro/
+test-results/
+playwright-report/
+.fork-test/
+!.env.example
+.cache/
+dist-sync/
+server/generated/
+server/pb_data/
+
+# Maintainers' local notes and roadmap (kept out of the public repo)
+state/
+roadmap.yaml

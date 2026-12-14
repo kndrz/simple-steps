@@ -1,0 +1,89 @@
+---
+/**
+ * The whole lesson on one page, for paper: a helper can print it, and the learner ticks the
+ * boxes with a pen. Reached from "Stuck?" in the player. Kept out of search engines.
+ */
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import Printer from '@lucide/astro/icons/printer';
+import Base from '../../../../layouts/Base.astro';
+import Note from '../../../../components/Note.astro';
+import ShortVersion from '../../../../components/ShortVersion.astro';
+import { fill, renderInline, renderMarkdown, type LocalizedLesson } from '../../../../lib/content';
+import { imageSize } from '../../../../lib/image-size';
+import { makeT } from '../../../../lib/i18n';
+import { playableLessonPaths } from '../../../../lib/paths';
+import { absolute, asset, langOf, localeHref } from '../../../../lib/urls';
+
+export const getStaticPaths = playableLessonPaths;
+
+interface Props {
+  lesson: LocalizedLesson;
+}
+const lang = langOf(Astro.params.lang);
+const { lesson } = Astro.props;
+const t = makeT(lang);
+const src = lesson.source;
+const f = (s: string) => fill(s, lesson.lang, src);
+const labelLang = lesson.fallback ? lang : undefined;
+const lessonHref = localeHref(lang, 'lessons', lesson.slug);
+---
+<Base lang={lang} title={t('print.title', { title: f(lesson.data.title) })} contentLang={lesson.lang} noindex status={lesson.data.status}>
+  <div class="no-print" lang={labelLang}>
+    <p class="lead measure">{t('print.intro')}</p>
+    <div class="button-row">
+      <button type="button" class="button" data-print hidden><Printer class="icon" />{t('print.button')}</button>
+      <a class="button button-secondary" href={lessonHref}><ArrowLeft class="icon icon-dir" />{t('print.back')}</a>
+    </div>
+  </div>
+  <h1>{f(lesson.data.title)}</h1>
+  <p class="print-source" lang={labelLang}>{t('print.source')} {absolute(lessonHref)}</p>
+  <div class="column"><ShortVersion lesson={lesson} lang={lang} /></div>
+  <ol class="print-steps">
+    {
+      lesson.data.steps.map((step, i) => (
+        <li class="print-step">
+          <h2>
+            <span class="print-box" aria-hidden="true" />
+            <span>
+              {i + 1}. {f(step.title)}
+            </span>
+          </h2>
+          {step.image && (
+            <img
+              src={asset(step.image.src)}
+              alt={f(step.image.alt)}
+              width={imageSize(`public/${step.image.src}`)?.width}
+              height={imageSize(`public/${step.image.src}`)?.height}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+          {step.image?.credit && <p class="figure-credit">{f(step.image.credit)}</p>}
+          <div class="measure" set:html={renderMarkdown(step.text, lesson.lang, src)} />
+          {step.video && <p class="measure" lang={labelLang}>{t('print.video')}</p>}
+          {
+            step.tip && (
+              <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>
+                <p set:html={renderInline(step.tip, lesson.lang, src)} />
+              </Note>
+            )
+          }
+          {
+            step.warning && (
+              <Note kind="warning" label={t('player.warning')} labelLang={labelLang}>
+                <p set:html={renderInline(step.warning, lesson.lang, src)} />
+              </Note>
+            )
+          }
+        </li>
+      ))
+    }
+  </ol>
+</Base>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-print]');
+  if (button) {
+    button.hidden = false;
+    button.addEventListener('click', () => window.print());
+  }
+</script>

@@ -1,0 +1,127 @@
+/*
+ * Design tokens: roles, type, shape, space, motion. Decisions and reasons: DESIGN.md.
+ * Only custom properties and media queries, so ten-year-old browsers still get the right colours.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* ---- Colour roles (light). Contrast numbers: DESIGN.md ---- */
+  --paper: var(--sand-2); /* the page */
+  --card: var(--sand-1); /* a pressable key, a dialog */
+  --sunken: var(--sand-3); /* quiet fills: media frame, future stones */
+  --line: var(--sand-6); /* dividers, never the only sign of a control */
+  --line-strong: var(--sand-9); /* 3:1 on paper: a ring that is seen on its own */
+  --ink: var(--sand-12); /* all text */
+  --ink-soft: var(--sand-11); /* small secondary lines only */
+
+  --key-line: var(--sand-12); /* outline + bottom edge of everything pressable */
+  --marker: var(--amber-9); /* the one thing to press next, and "you are here" */
+  --marker-press: var(--amber-10);
+  --marker-line: var(--sand-12);
+  --on-marker: var(--sand-12);
+
+  --done: var(--green-11);
+  --on-done: var(--sand-1);
+  --done-soft: var(--green-3);
+  --done-ink: var(--green-12);
+
+  --info-soft: var(--blue-3);
+  --info-ink: var(--blue-12);
+  --link: var(--blue-12);
+  --focus: var(--blue-11);
+
+  --warn-soft: var(--red-3);
+  --warn-ink: var(--red-12);
+  --warn-icon: var(--red-11);
+
+  --scrim: rgb(33 32 28 / 0.6); /* sand-12 at 60% behind a dialog */
+  --video-bg: var(--sand-12);
+  --on-video: var(--sand-1);
+
+  /* ---- Type: one family, sizes in rem so browser and system text sizes scale everything ---- */
+  --font: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --t-body: 1rem; /* 20px: the smallest text anywhere, small print included */
+  --t-read: 1.15rem; /* 23px: lesson text */
+  --t-lead: 1.25rem;
+  --t-button: 1.2rem;
+  --t-h3: 1.25rem;
+  --t-h2: 1.5rem;
+  --t-h1: clamp(1.7rem, 1.35rem + 1.6vw, 2.4rem);
+  --t-hero: clamp(2rem, 1.3rem + 3.4vw, 3.3rem);
+  --lh-body: 1.55;
+  --lh-tight: 1.15;
+  --measure: 34rem; /* about 60 characters of lesson text */
+
+  /* ---- Shape: radius grows with the size of the thing ---- */
+  --r-1: 0.4rem; /* tick box, small chips */
+  --r-2: 0.75rem; /* keys, notes, media */
+  --r-3: 1.25rem; /* cards, dialogs */
+  --r-full: 999rem;
+  --bw: 0.125rem; /* outline of a key (2.5px at the default size) */
+  --edge: 0.25rem; /* the thick bottom edge that says "you can press this" */
+  --target: 3.2rem; /* 64px: smallest key */
+
+  /* ---- Space ---- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --page: 62rem;
+
+  /* ---- Motion (design library MO-01; easings after Material 3 "standard") ---- */
+  --dur-1: 100ms; /* press and hover colour */
+  --dur-2: 160ms; /* a tick appears */
+  --dur-3: 220ms; /* a dialog appears */
+  --dur-4: 300ms; /* a bottom sheet slides in */
+  --dur-6: 600ms; /* the one quiet celebration at the end of a lesson */
+  --dur-exit-3: 147ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.3, 0, 1, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: var(--sand-1);
+    --card: var(--sand-3);
+    --sunken: var(--sand-2);
+    --line: var(--sand-6);
+    --line-strong: var(--sand-9);
+    --key-line: var(--sand-11);
+    --marker-line: var(--amber-8);
+    --on-marker: var(--sand-1);
+    --on-done: var(--sand-1);
+    --link: var(--blue-11);
+    --scrim: rgb(0 0 0 / 0.7);
+    --video-bg: #000;
+    --on-video: var(--sand-12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    /* Movement becomes a short fade; colour changes stay (MO-R8). */
+    --dur-3: 100ms;
+    --dur-4: 100ms;
+    --dur-6: 100ms;
+    --dur-exit-3: 100ms;
+  }
+}
+
+@media print {
+  :root {
+    --paper: #fff;
+    --card: #fff;
+    --sunken: #fff;
+    --ink: #000;
+    --ink-soft: #000;
+    --key-line: #000;
+    --line: #000;
+    --line-strong: #000;
+    --link: #000;
+  }
+}

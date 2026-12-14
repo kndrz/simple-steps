@@ -1,0 +1,28 @@
+name: Something is broken
+description: A page, a button, a lesson or a check does not work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, what you saw instead. A screenshot helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where?
+      description: The page address, or the file and command.
+      placeholder: https://…/lt/lessons/01-email/3/  or  npm run gate
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: Android 15, Chrome, largest text size
+  - type: checkboxes
+    id: access
+    attributes:
+      label: Accessibility
+      options:
+        - label: This makes the site harder to use with big text, a screen reader, a keyboard or low vision.

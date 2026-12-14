@@ -1,0 +1,62 @@
+/** npm run setup: writes a valid site.config.yaml for a fork and keeps everything else. */
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { parseDocument } from 'yaml';
+import { parseConfig } from '../../src/lib/config';
+import { address, AUTHORITIES, applySetup, findAuthority, slugify, takeLocalizedNames } from '../../scripts/setup';
+
+const shipped = readFileSync('site.config.yaml', 'utf8');
+const spain = {
+  siteId: 'pasos-faciles',
+  siteName: { es: 'Pasos Fáciles', en: 'Easy Steps' },
+  url: 'https://pasosfaciles.es',
+  basePath: '/',
+  locales: ['es', 'en'],
+  defaultLocale: 'es',
+  operator: { name: 'Asociación Ejemplo', address: 'Calle Mayor 1, Madrid', email: 'hola@pasosfaciles.es', companyCode: '', website: '' },
+  authority: { name: findAuthority('es')!.name, url: findAuthority('es')!.url },
+  hosting: { name: 'Hosting Ejemplo', country: 'España' },
+  emailProvider: { name: 'Correo Ejemplo', country: 'España' },
+  lastUpdated: '2027-01-15',
+};
+
+describe('setup', () => {
+  it('writes a config the build accepts, keeping comments and untouched settings', () => {
+    const text = applySetup(parseDocument(shipped), spain).toString();
+    const c = parseConfig(text);
+    expect(c).toMatchObject({ siteId: 'pasos-faciles', defaultLocale: 'es', locales: ['es', 'en'], url: 'https://pasosfaciles.es' });
+    expect(c.legal.dataProtectionAuthority.url).toBe('https://www.aepd.es');
+    expect(c.siteName).toEqual(spain.siteName); // old names are gone, not merged
+    expect(text).toContain('# The one deployment file');
+    expect(c.features).toEqual(parseConfig(shipped).features);
+    expect(c.start).toEqual(parseConfig(shipped).start);
+  });
+
+  it.each([
+    [{ domain: 'pasosfaciles.es' }, { url: 'https://pasosfaciles.es', basePath: '/' }],
+    [{ url: 'https://example.org/pasos/' }, { url: 'https://example.org', basePath: '/pasos/' }],
+    [{ githubPages: 'Lucia/pasos' }, { url: 'https://lucia.github.io', basePath: '/pasos/' }],
+    [{ githubPages: 'lucia/lucia.github.io' }, { url: 'https://lucia.github.io', basePath: '/' }],
+  ])('address %o', (input, expected) => {
+    expect(address(input)).toEqual(expected);
+  });
+
+  it('slugify makes a valid siteId', () => {
+    expect(slugify('Pasos Fáciles!')).toBe('pasos-faciles');
+    expect(slugify('Ir aš moku')).toBe('ir-as-moku');
+  });
+
+  it('--name-<lang> flags are taken out before the other flags are read', () => {
+    expect(takeLocalizedNames(['--name-en', 'Easy Steps', '--yes', '--name-pt-BR=Passos'])).toEqual({
+      names: { en: 'Easy Steps', 'pt-BR': 'Passos' },
+      rest: ['--yes'],
+    });
+  });
+
+  it('the built-in authorities cover every EU country, with https addresses', () => {
+    const eu = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' ');
+    for (const code of eu) expect(findAuthority(code), code).toBeDefined();
+    for (const a of AUTHORITIES) expect(a.url, a.country).toMatch(/^https:\/\/[^/]+$/);
+    expect(new Set(AUTHORITIES.map((a) => a.country)).size).toBe(AUTHORITIES.length);
+  });
+});

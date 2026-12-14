@@ -1,0 +1,26 @@
+---
+/**
+ * A delete key that asks once ("Are you sure?") before acting. Wired by confirmButton().
+ * Same shape as removing a learner: "No, keep it" comes first, "Yes" is the careful red key.
+ */
+import Trash from '@lucide/astro/icons/trash';
+
+interface Props {
+  name: string;
+  label: string;
+  question: string;
+  yes: string;
+  no: string;
+}
+const { name, label, question, yes, no } = Astro.props;
+---
+<div class="confirm" data-confirm-root={name}>
+  <button type="button" class="button button-secondary" data-ask><Trash class="icon" />{label}</button>
+  <div class="confirm-box" data-confirm hidden role="group" aria-label={label}>
+    <p>{question}</p>
+    <div class="button-row">
+      <button type="button" class="button button-secondary" data-no>{no}</button>
+      <button type="button" class="button button-careful" data-yes>{yes}</button>
+    </div>
+  </div>
+</div>

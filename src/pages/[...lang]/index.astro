@@ -1,0 +1,117 @@
+---
+/**
+ * Home: one giant key, what stays private, and every lesson one press away.
+ * New visitors get "Start here"; someone who already began gets "Continue where you stopped"
+ * (filled in the browser from the progress on the device).
+ */
+import BookOpen from '@lucide/astro/icons/book-open';
+import Check from '@lucide/astro/icons/check';
+import Base from '../../layouts/Base.astro';
+import GroupIcon from '../../components/GroupIcon.astro';
+import WhoTiles from '../../components/WhoTiles.astro';
+import { loadConfig } from '../../lib/config';
+import { fill, lessonGroupsFor } from '../../lib/content';
+import { makeT } from '../../lib/i18n';
+import { localePaths } from '../../lib/paths';
+import { jsonForScript } from '../../lib/safe-json';
+import { langOf, localeHref } from '../../lib/urls';
+
+export const getStaticPaths = localePaths;
+
+const lang = langOf(Astro.params.lang);
+const config = loadConfig();
+const t = makeT(lang);
+const groups = await lessonGroupsFor(lang);
+const lessons = groups.flatMap((g) => g.lessons);
+const first = lessons[0];
+const lessonsHref = localeHref(lang, 'lessons');
+// With a start question configured, "Start here" asks it; otherwise it opens the first lesson.
+const startHref = config.start ? localeHref(lang, 'start') : first ? localeHref(lang, 'lessons', first.slug) : lessonsHref;
+const data = jsonForScript(
+  lessons.map((l) => ({
+    id: l.slug,
+    title: fill(l.data.title, l.lang, l.source),
+    steps: l.data.steps.length,
+    draft: l.data.draft,
+    url: localeHref(lang, 'lessons', l.slug),
+  })),
+);
+---
+<Base lang={lang} title={config.siteName[lang] ?? config.siteName[config.defaultLocale] ?? ''} description={t('home.lead')}>
+  <div class="home" data-home data-lessons-url={lessonsHref}>
+    <section data-who-picker hidden>
+      <h1>{t('who.title')}</h1>
+      <WhoTiles lang={lang} />
+    </section>
+
+    <div data-home-hero>
+      <p class="home-greeting" data-greeting data-text={t('home.greeting', { name: '{name}' })} hidden>
+        <span data-emoji aria-hidden="true"></span>
+        <span data-name></span>
+      </p>
+      <h1 tabindex="-1">{t('home.title')}</h1>
+      <p class="lead">{t('home.lead')}</p>
+      <p class="home-start">
+        <a
+          class="button button-giant"
+          href={startHref}
+          data-start
+          data-continue={t('home.continue')}
+          data-continue-hint={t('home.continueHint', { title: '{title}', n: '{n}', total: '{total}' })}
+          data-next={t('home.nextLesson')}
+          data-all={t('home.allLessons')}
+          data-all-hint={t('player.allDone')}
+          data-more-hint={t('home.moreSoon')}>{t('home.start')}</a
+        >
+      </p>
+      <p class="hint" data-start-hint>{config.start ? t('home.startHint') : first ? fill(first.data.title, first.lang, first.source) : ''}</p>
+    </div>
+
+    <!-- What stays private: said once, here, next to the first thing to press. -->
+    <ul class="promises" data-home-promises>
+      <li><Check class="icon" stroke-width="3" />{t('home.noAccount')}</li>
+      <li><Check class="icon" stroke-width="3" />{config.features.progressSync ? t('home.privateSync') : t('home.private')}</li>
+      <li><Check class="icon" stroke-width="3" />{t('home.noAds')}</li>
+    </ul>
+
+    <div class="home-more" data-home-more>
+      <section aria-labelledby="topics-title">
+        <h2 id="topics-title">{t('home.topics')}</h2>
+        <div class="topics">
+          {
+            groups.map((g) => (
+              <div class="topic">
+                <h3 lang={g.lang !== lang ? g.lang : undefined}>
+                  <GroupIcon name={g.icon} />
+                  {g.title}
+                </h3>
+                <ul class="link-list">
+                  {g.lessons.map((l) => (
+                    <li>
+                      <a href={localeHref(lang, 'lessons', l.slug)} lang={l.fallback ? l.lang : undefined} data-home-lesson>
+                        {fill(l.data.title, l.lang, l.source)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+        <p class="home-all" data-all-row>
+          <a class="button button-secondary" href={lessonsHref}><BookOpen class="icon" />{t('home.allLessons')}</a>
+        </p>
+      </section>
+      <ul class="link-list">
+        {first && config.start && <li><a href={localeHref(lang, 'lessons', first.slug)}>{t('home.howItWorks')}</a></li>}
+        <li>
+          <a href={localeHref(lang, 'who')} data-who-link data-change={t('who.change', { name: '{name}' })}>{t('who.homeLink')}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <script type="application/json" data-lessons is:inline set:html={data} />
+</Base>
+<script>
+  import '../../scripts/home';
+</script>

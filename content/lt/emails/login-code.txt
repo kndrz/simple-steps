@@ -1,0 +1,16 @@
+Subject: {CODE} – jūsų kodas svetainėje {{site.name}}
+
+Sveiki,
+
+štai jūsų kodas, kad išsaugotumėte savo pažangą svetainėje {{site.name}}:
+
+    {CODE_SPACED}
+
+Įveskite šiuos 6 skaičius svetainėje. Kodas galioja {MINUTES} minučių ir tik vieną kartą.
+
+Kodo neprašėte? Tada tiesiog nekreipkite dėmesio į šį laišką. Be kodo niekas negali prisijungti.
+
+Niekam nesakykite šio kodo, net telefonu. Mes niekada neskambinsime ir jo neklausime.
+
+{{site.name}}
+{{site.url}}

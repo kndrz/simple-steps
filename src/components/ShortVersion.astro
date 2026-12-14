@@ -1,0 +1,26 @@
+---
+/**
+ * The short version of a lesson: the answer in half a minute, before any step.
+ * Shown first on the lesson's page and at the top of its print sheet.
+ */
+import ClipboardList from '@lucide/astro/icons/clipboard-list';
+import { renderInline, type LocalizedLesson } from '../lib/content';
+import { makeT } from '../lib/i18n';
+
+interface Props {
+  lesson: LocalizedLesson;
+  lang: string;
+}
+const { lesson, lang } = Astro.props;
+const t = makeT(lang);
+const labelLang = lesson.fallback ? lang : undefined;
+---
+<section class="short" aria-labelledby="short-title">
+  <div class="short-head" lang={labelLang}>
+    <h2 id="short-title"><ClipboardList class="icon" />{t('lessons.short')}</h2>
+    <p class="hint">{t('lessons.shortHint')}</p>
+  </div>
+  <ul class="short-list">
+    {lesson.data.short.map((line) => <li set:html={renderInline(line, lesson.lang, lesson.source)} />)}
+  </ul>
+</section>

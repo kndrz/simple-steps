@@ -1,0 +1,13 @@
+Screenshots and recordings of other companies' apps
+
+Files in the language folders here (third-party/<lang>/) show other companies'
+products (for example Gmail, ChatGPT, Smart-ID). They belong to their owners and
+are used only to explain lesson steps, under the quotation exception (EU Directive
+2001/29/EC Art. 5(3)(d) and the national equivalent). They are NOT covered by the
+MIT licence or CC BY 4.0. Each file has a <file>.license next to it, for example:
+
+  SPDX-FileCopyrightText: Google LLC (Gmail user interface), captured 2026-12-20
+  SPDX-License-Identifier: LicenseRef-Quotation
+
+Rules: unaltered UI (only arrows, circles, step numbers added), test accounts only,
+personal data blurred, owner named. Not affiliated with or endorsed by the owners.

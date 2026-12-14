@@ -1,0 +1,23 @@
+---
+/** Legal and info pages from content/<lang>/pages/*.md, with {{operator.*}} etc. filled in. */
+import Base from '../../layouts/Base.astro';
+import { fill, renderMarkdown, type LocalizedPage } from '../../lib/content';
+import { makeT } from '../../lib/i18n';
+import { pagePaths } from '../../lib/paths';
+import { langOf } from '../../lib/urls';
+
+export const getStaticPaths = pagePaths;
+
+interface Props {
+  page: LocalizedPage;
+}
+const lang = langOf(Astro.params.lang);
+const { page } = Astro.props;
+const t = makeT(lang);
+const title = fill(page.data.title, page.lang, page.source);
+---
+<Base lang={lang} title={title} description={page.data.description} contentLang={page.lang}>
+  {page.fallback && <p class="note measure" lang={lang}>{t('lessons.notTranslated')}</p>}
+  <h1>{title}</h1>
+  <div class="prose" set:html={renderMarkdown(page.body, page.lang, page.source)} />
+</Base>

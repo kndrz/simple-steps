@@ -1,0 +1,19 @@
+---
+/** The big name + picture tiles of "Who is learning?". Filled in the browser: names never leave the device. */
+import { makeT } from '../lib/i18n';
+
+interface Props {
+  lang: string;
+}
+const t = makeT(Astro.props.lang);
+---
+<ul class="who-tiles" data-who-list data-unnamed={t('who.unnamed')}></ul>
+<template data-who-tile>
+  <li>
+    <button type="button" class="who-tile">
+      <span class="who-emoji" aria-hidden="true" data-emoji></span>
+      <span class="who-name" data-name></span>
+      <span class="who-now" data-now hidden>{t('who.current')}</span>
+    </button>
+  </li>
+</template>

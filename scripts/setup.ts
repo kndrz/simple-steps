@@ -1,0 +1,327 @@
+#!/usr/bin/env node
+/**
+ * Write site.config.yaml for your own site: name, address, languages, who runs it, and the data
+ * protection authority (built-in EU/EEA list). Keeps the comments and every other setting.
+ *
+ *   npm run setup                                    asks, with the current values as defaults
+ *   npm run setup -- --yes --name "Pasos Fáciles" --domain pasosfaciles.es --langs es,en \
+ *     --operator-name "Asociación Ejemplo" --operator-address "Calle Mayor 1, 28013 Madrid, España" \
+ *     --operator-email hola@pasosfaciles.es --authority ES --host-name "Ejemplo Hosting" --host-country España
+ *
+ * Address: --domain example.org | --url https://example.org/sub | --github-pages owner/repo
+ * Other flags: --default <lang> (first of --langs), --id <siteId>, --name-<lang> "<name>",
+ * --company-code, --operator-website, --authority <country code> | --authority-name + --authority-url,
+ * --email-name/--email-country (sender of login emails, only with progress sync),
+ * --config <file> (default: $SITE_CONFIG or site.config.yaml), --dry-run (print, don't write).
+ * --list-authorities prints the built-in list.
+ */
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { createInterface } from 'node:readline/promises';
+import { parseArgs } from 'node:util';
+import { parseDocument, type Document } from 'yaml';
+import { parseConfig } from '../src/lib/config.ts';
+
+export interface Authority {
+  country: string;
+  countryName: string;
+  name: string;
+  url: string;
+  note?: string;
+}
+
+export const AUTHORITIES: Authority[] = JSON.parse(
+  readFileSync(new URL('./data/data-protection-authorities.json', import.meta.url), 'utf8'),
+).authorities;
+
+export function findAuthority(code: string): Authority | undefined {
+  return AUTHORITIES.find((a) => a.country.toLowerCase() === code.trim().toLowerCase());
+}
+
+export interface SetupAnswers {
+  siteId: string;
+  /** Site name per language. */
+  siteName: Record<string, string>;
+  url: string;
+  basePath: string;
+  locales: string[];
+  defaultLocale: string;
+  operator: { name: string; address: string; email: string; companyCode: string; website: string };
+  authority: { name: string; url: string };
+  hosting: Provider;
+  emailProvider: Provider;
+  lastUpdated: string;
+}
+
+/** A company that handles visitor data (src/lib/config.ts `provider`). */
+export interface Provider {
+  name: string;
+  country: string;
+  outsideEEA?: boolean;
+  safeguard?: string;
+  logRetentionDays?: number;
+  privacyUrl?: string;
+}
+
+/** GitHub Pages as the host: a US company, transfer under the EU-US Data Privacy Framework. */
+export const GITHUB_PAGES_HOST: Provider = {
+  name: 'GitHub, Inc. (GitHub Pages)',
+  country: 'USA',
+  outsideEEA: true,
+  safeguard: 'EU-US Data Privacy Framework',
+  logRetentionDays: 0,
+  privacyUrl: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
+};
+
+/** "Pasos Fáciles" -> "pasos-faciles" */
+export function slugify(text: string): string {
+  return text
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/** Where the site lives: a domain, a full address, or GitHub Pages without a domain. */
+export function address(opts: { domain?: string; url?: string; githubPages?: string }): { url: string; basePath: string } {
+  if (opts.githubPages) {
+    const [owner, repo] = opts.githubPages.split('/');
+    if (!owner || !repo) throw new Error('--github-pages needs owner/repo');
+    // <owner>.github.io itself is served at the root; any other repo under /<repo>/.
+    const root = repo.toLowerCase() === `${owner.toLowerCase()}.github.io`;
+    return { url: `https://${owner.toLowerCase()}.github.io`, basePath: root ? '/' : `/${repo}/` };
+  }
+  const raw = opts.url ?? (opts.domain ? `https://${opts.domain.replace(/^https?:\/\//, '')}` : '');
+  if (!raw) throw new Error('give --domain, --url or --github-pages');
+  const u = new URL(raw);
+  const path = u.pathname.replace(/\/+$/, '');
+  return { url: u.origin, basePath: path ? `${path}/` : '/' };
+}
+
+/** Put the answers into the config document, keeping its comments and every other key. */
+export function applySetup(doc: Document, a: SetupAnswers): Document {
+  doc.set('siteId', a.siteId);
+  doc.set('url', a.url);
+  doc.set('basePath', a.basePath);
+  doc.set('defaultLocale', a.defaultLocale);
+  const locales = doc.createNode(a.locales, { flow: true });
+  doc.set('locales', locales);
+  doc.set('siteName', doc.createNode(a.siteName));
+  for (const [key, value] of Object.entries(a.operator)) doc.setIn(['operator', key], value);
+  doc.setIn(['legal', 'lastUpdated'], a.lastUpdated);
+  doc.setIn(['legal', 'dataProtectionAuthority'], doc.createNode(a.authority));
+  doc.setIn(['legal', 'hostingProvider'], doc.createNode(a.hosting));
+  doc.setIn(['legal', 'emailProvider'], doc.createNode(a.emailProvider));
+  return doc;
+}
+
+/** Things a fork still has to do for the languages it picked (files that don't exist yet). */
+export function missingLanguageFiles(locales: string[], root = '.'): string[] {
+  const out: string[] = [];
+  for (const lang of locales) {
+    if (!existsSync(`${root}/locales/${lang}.json`) || !existsSync(`${root}/content/${lang}`)) {
+      out.push(`${lang}: no locales/${lang}.json or content/${lang}/ yet → npm run new-locale -- ${lang} --from en`);
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- command line
+
+/** Pull "--name-<lang> value" / "--name-<lang>=value" out of the arguments (parseArgs can't know the languages). */
+export function takeLocalizedNames(argv: string[]): { names: Record<string, string>; rest: string[] } {
+  const names: Record<string, string> = {};
+  const rest: string[] = [];
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i] ?? '';
+    const m = arg.match(/^--name-([a-z]{2,3}(?:-[A-Z]{2})?)(?:=(.*))?$/);
+    if (!m?.[1]) rest.push(arg);
+    else names[m[1]] = m[2] ?? argv[++i] ?? '';
+  }
+  return { names, rest };
+}
+
+async function main() {
+  const { names: localizedNames, rest: args } = takeLocalizedNames(process.argv.slice(2));
+  const { values: v } = parseArgs({
+    args,
+    options: {
+      yes: { type: 'boolean', short: 'y' },
+      'dry-run': { type: 'boolean' },
+      'list-authorities': { type: 'boolean' },
+      config: { type: 'string' },
+      name: { type: 'string' },
+      id: { type: 'string' },
+      domain: { type: 'string' },
+      url: { type: 'string' },
+      'github-pages': { type: 'string' },
+      langs: { type: 'string' },
+      default: { type: 'string' },
+      'operator-name': { type: 'string' },
+      'operator-address': { type: 'string' },
+      'operator-email': { type: 'string' },
+      'company-code': { type: 'string' },
+      'operator-website': { type: 'string' },
+      authority: { type: 'string' },
+      'authority-name': { type: 'string' },
+      'authority-url': { type: 'string' },
+      'host-name': { type: 'string' },
+      'host-country': { type: 'string' },
+      'host-outside-eea': { type: 'string' },
+      'host-safeguard': { type: 'string' },
+      'host-log-days': { type: 'string' },
+      'host-privacy-url': { type: 'string' },
+      'email-name': { type: 'string' },
+      'email-country': { type: 'string' },
+    },
+  });
+  const flags = v as Record<string, string | boolean | undefined>;
+  const str = (k: string) => (typeof flags[k] === 'string' ? (flags[k] as string) : undefined);
+
+  if (v['list-authorities']) {
+    for (const a of AUTHORITIES) console.log(`${a.country}  ${a.countryName.padEnd(15)} ${a.name}  ${a.url}`);
+    return;
+  }
+
+  const file = str('config') ?? process.env.SITE_CONFIG ?? 'site.config.yaml';
+  const doc = parseDocument(readFileSync(file, 'utf8'));
+  // The file as written (not validated yet): every value is only a default for a question.
+  // biome-ignore lint/suspicious/noExplicitAny: untyped YAML, read defensively with ?. below
+  const current = doc.toJS() as Record<string, any>;
+  const interactive = !v.yes;
+  const rl = interactive ? createInterface({ input: process.stdin, output: process.stdout, terminal: process.stdin.isTTY }) : null;
+  // Read answers as a stream of lines: works the same typed or piped in (rl.question drops piped lines).
+  const lines = rl?.[Symbol.asyncIterator]();
+
+  /** A flag, else (interactive) a question with the current value as default, else the current value. */
+  async function ask(question: string, flag: string | undefined, fallback = ''): Promise<string> {
+    if (flag !== undefined) return flag;
+    if (!lines) return fallback;
+    process.stdout.write(`${question}${fallback ? ` [${fallback}]` : ''}: `);
+    const next = await lines.next();
+    if (next.done) throw new Error('no more answers (input ended)');
+    const answer = String(next.value).trim();
+    return answer || fallback;
+  }
+
+  try {
+    if (rl) console.log(`Setting up ${file}. Press Enter to keep the value in [brackets].\n`);
+    const name = await ask('Site name (in your main language)', str('name'), current.siteName?.[current.defaultLocale]);
+    const langs = (await ask('Languages, main one first (e.g. es,en)', str('langs'), (current.locales ?? []).join(',')))
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const defaultLocale = str('default') ?? langs[0];
+    if (!defaultLocale) throw new Error('give at least one language (e.g. es,en)');
+    const siteName: Record<string, string> = {};
+    for (const lang of langs) {
+      siteName[lang] =
+        localizedNames[lang] ??
+        (lang === defaultLocale ? name : await ask(`Site name in "${lang}"`, undefined, current.siteName?.[lang] ?? name));
+    }
+    const where = str('github-pages')
+      ? address({ githubPages: str('github-pages') })
+      : address({
+          url: str('url'),
+          domain: str('url')
+            ? undefined
+            : await ask('Domain (e.g. pasosfaciles.es)', str('domain'), current.url ? new URL(current.url).host : ''),
+        });
+
+    const op = current.operator ?? {};
+    const operator = {
+      name: await ask('Who runs the site (person or organisation)', str('operator-name'), op.name),
+      address: await ask('Their postal address', str('operator-address'), op.address),
+      email: await ask('Contact email', str('operator-email'), op.email),
+      companyCode: await ask('Company / organisation code (optional)', str('company-code'), op.companyCode ?? ''),
+      website: await ask('Their website (optional)', str('operator-website'), op.website ?? ''),
+    };
+
+    let authority = current.legal?.dataProtectionAuthority ?? { name: '', url: '' };
+    const authorityName = str('authority-name');
+    const authorityUrl = str('authority-url');
+    if (authorityName && authorityUrl) {
+      authority = { name: authorityName, url: authorityUrl };
+    } else {
+      const code = await ask('Country of the data protection authority (2 letters, "?" lists them)', str('authority'), '');
+      if (code === '?') {
+        for (const a of AUTHORITIES) console.log(`  ${a.country}  ${a.countryName}`);
+        const again = await ask('Country (2 letters)', undefined, '');
+        if (again) authority = pick(again);
+      } else if (code) {
+        authority = pick(code);
+      }
+    }
+
+    const legal = current.legal ?? {};
+    // GitHub Pages without a host given: GitHub is the host (USA). Otherwise ask.
+    const oldHost: Partial<Provider> = legal.hostingProvider ?? {};
+    // A different host by flag: its other fields start empty (never keep the old host's transfer details).
+    const otherHost = str('host-name') !== undefined && str('host-name') !== oldHost.name;
+    const known: Partial<Provider> = str('github-pages') && !str('host-name') ? GITHUB_PAGES_HOST : otherHost ? {} : oldHost;
+    const yes = (a: string) => /^(y|yes|true|1|t|taip|s[ií]|ja|oui)$/i.test(a.trim());
+    const hostName = await ask('Hosting provider (who serves the files)', str('host-name'), known.name);
+    const hosting: Provider = {
+      name: hostName,
+      country: await ask('Hosting provider country', str('host-country'), known.country),
+      outsideEEA: yes(await ask('Is it outside the European Economic Area? (y/n)', str('host-outside-eea'), known.outsideEEA ? 'y' : 'n')),
+    };
+    if (hosting.outsideEEA) {
+      hosting.safeguard = await ask(
+        'Legal safeguard for the transfer (e.g. EU-US Data Privacy Framework)',
+        str('host-safeguard'),
+        known.safeguard ?? '',
+      );
+    }
+    hosting.logRetentionDays =
+      Number(
+        await ask('How many days it keeps server logs (0 = it does not say)', str('host-log-days'), String(known.logRetentionDays ?? 0)),
+      ) || 0;
+    hosting.privacyUrl = await ask('Its privacy notice (web address, optional)', str('host-privacy-url'), known.privacyUrl ?? '');
+    const emailProvider: Provider = {
+      ...(legal.emailProvider ?? {}),
+      name: str('email-name') ?? legal.emailProvider?.name ?? hosting.name,
+      country: str('email-country') ?? legal.emailProvider?.country ?? hosting.country,
+    };
+
+    const answers: SetupAnswers = {
+      siteId: str('id') ?? (slugify(name) || current.siteId),
+      siteName,
+      ...where,
+      locales: langs,
+      defaultLocale,
+      operator,
+      authority,
+      hosting,
+      emailProvider,
+      lastUpdated: new Date().toISOString().slice(0, 10),
+    };
+    const text = applySetup(doc, answers).toString({ flowCollectionPadding: false });
+    parseConfig(text, file); // same checks as the build; throws with a list of problems
+
+    if (v['dry-run']) {
+      process.stdout.write(text);
+    } else {
+      writeFileSync(file, text);
+      console.log(`\nsetup: wrote ${file} (${answers.siteName[defaultLocale]}, ${answers.url}${answers.basePath}, ${langs.join(' + ')})`);
+    }
+    for (const line of missingLanguageFiles(langs)) console.log(`  next: ${line}`);
+    console.log('  next: check the legal pages for your country (docs/LEGAL-CHECKLIST.md), then npm run gate');
+  } finally {
+    rl?.close();
+  }
+
+  function pick(code: string) {
+    const a = findAuthority(code);
+    if (!a) throw new Error(`no built-in authority for "${code}": use --authority-name and --authority-url`);
+    if (a.note) console.log(`  note: ${a.note}`);
+    return { name: a.name, url: a.url };
+  }
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((e) => {
+    console.error(`setup: ${e instanceof Error ? e.message : e}`);
+    process.exit(1);
+  });
+}

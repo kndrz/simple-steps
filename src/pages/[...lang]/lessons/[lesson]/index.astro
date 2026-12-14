@@ -1,0 +1,96 @@
+---
+/**
+ * A lesson's first page: the short version (the answer in half a minute), then one giant key
+ * to the steps ("Show me step by step", or "Continue from step n"). A lesson whose steps are
+ * not written yet (draft) shows the short version only, and the way to the next lesson.
+ */
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Clock from '@lucide/astro/icons/clock';
+import Footprints from '@lucide/astro/icons/footprints';
+import Hourglass from '@lucide/astro/icons/hourglass';
+import Base from '../../../../layouts/Base.astro';
+import GroupIcon from '../../../../components/GroupIcon.astro';
+import ShortVersion from '../../../../components/ShortVersion.astro';
+import { fill, groupsFor, renderMarkdown, type LocalizedLesson } from '../../../../lib/content';
+import { makeT } from '../../../../lib/i18n';
+import { lessonPaths } from '../../../../lib/paths';
+import { langOf, localeHref } from '../../../../lib/urls';
+
+export const getStaticPaths = lessonPaths;
+
+interface Props {
+  lesson: LocalizedLesson;
+  next: LocalizedLesson | null;
+}
+const lang = langOf(Astro.params.lang);
+const { lesson, next } = Astro.props;
+const t = makeT(lang);
+const f = (s: string) => fill(s, lesson.lang, lesson.source);
+const intro = lesson.body.trim() ? renderMarkdown(lesson.body, lesson.lang, lesson.source) : '';
+const labelLang = lesson.fallback ? lang : undefined;
+const { draft, steps } = lesson.data;
+const lessonsHref = localeHref(lang, 'lessons');
+// Where am I: the group this lesson sits in, as the way back to its place in the list.
+const groups = await groupsFor(lang);
+const group = groups.groups.find((g) => g.id === lesson.data.group)!;
+// "Next lesson: <title>", with the title marked when it is in another language (fallback).
+const [before, after] = t('player.nextLesson', { title: '\u0000' }).split('\u0000');
+---
+<Base lang={lang} title={f(lesson.data.title)} description={f(lesson.data.summary)} contentLang={lesson.lang} status={lesson.data.status}>
+  <div class="cover column" data-cover={lesson.slug} data-steps={steps.length}>
+    <p class="cover-group" lang={groups.lang !== lesson.lang ? groups.lang : undefined}>
+      <a href={`${lessonsHref}#group-${group.id}`}><GroupIcon name={group.icon} />{group.title}</a>
+    </p>
+    <h1>{f(lesson.data.title)}</h1>
+    {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
+    <ShortVersion lesson={lesson} lang={lang} />
+    {
+      draft ? (
+        <>
+          <div class="note" lang={labelLang} data-draft-note>
+            <Hourglass class="icon" />
+            <p>{t('lessons.draftNote')}</p>
+          </div>
+          {next && (
+            <a class="button button-secondary cover-next" href={localeHref(lang, 'lessons', next.slug)} lang={labelLang} data-next-lesson>
+              <span>
+                {before}
+                <span lang={next.lang !== lang ? next.lang : undefined}>{fill(next.data.title, next.lang, next.source)}</span>
+                {after}
+              </span>
+              <ArrowRight class="icon icon-dir" />
+            </a>
+          )}
+          <ul class="link-list" lang={labelLang}>
+            <li>
+              <a href={lessonsHref}>{t('player.backToLessons')}</a>
+            </li>
+          </ul>
+        </>
+      ) : (
+        <>
+          <a
+            class="button button-giant"
+            href={localeHref(lang, 'lessons', lesson.slug, 1)}
+            lang={labelLang}
+            data-go
+            data-base={localeHref(lang, 'lessons', lesson.slug)}
+            data-continue={t('lessons.continue', { n: '{n}' })}>{t('lessons.stepByStep')}</a
+          >
+          <ul class="meta" lang={labelLang}>
+            <li><Clock class="icon" />{t('lessons.minutes', { n: lesson.data.minutes })}</li>
+            <li><Footprints class="icon" />{t('lessons.steps', { n: steps.length })}</li>
+          </ul>
+          {intro && <div class="prose" set:html={intro} />}
+          <h2 lang={labelLang}>{t('lessons.whatYouDo')}</h2>
+          <ol class="step-list">
+            {steps.map((s) => <li>{f(s.title)}</li>)}
+          </ol>
+        </>
+      )
+    }
+  </div>
+</Base>
+<script>
+  import '../../../../scripts/cover';
+</script>

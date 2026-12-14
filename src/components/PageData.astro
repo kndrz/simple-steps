@@ -1,0 +1,15 @@
+---
+/**
+ * Data for a page's client script, as non-executable JSON (allowed by the CSP, no inline JS).
+ * Read it with pageData(id) from src/lib/client/ui.ts.
+ */
+import { jsonForScript } from '../lib/safe-json';
+
+interface Props {
+  id: string;
+  data: unknown;
+}
+const { id, data } = Astro.props;
+const json = jsonForScript(data);
+---
+<script type="application/json" id={id} is:inline set:html={json} />

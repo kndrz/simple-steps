@@ -1,0 +1,22 @@
+---
+/** Full-screen bigger picture. Three keys, always at the bottom: Smaller, Bigger, Close. */
+import X from '@lucide/astro/icons/x';
+import ZoomIn from '@lucide/astro/icons/zoom-in';
+import ZoomOut from '@lucide/astro/icons/zoom-out';
+import { makeT } from '../lib/i18n';
+
+interface Props {
+  lang: string;
+}
+const t = makeT(Astro.props.lang);
+---
+<dialog class="zoom" aria-label={t('player.zoomTitle')} data-zoom-dialog lang={Astro.props.lang}>
+  <div class="zoom-scroll" data-zoom-scroll tabindex="0" role="group" aria-label={t('player.zoomTitle')}>
+    <img alt="" data-zoom-img />
+  </div>
+  <div class="zoom-bar">
+    <button type="button" class="button button-secondary" data-zoom-out><ZoomOut class="icon" />{t('player.zoomSmaller')}</button>
+    <button type="button" class="button button-secondary" data-zoom-in><ZoomIn class="icon" />{t('player.zoomBigger')}</button>
+    <button type="button" class="button" data-zoom-close><X class="icon" />{t('player.zoomClose')}</button>
+  </div>
+</dialog>

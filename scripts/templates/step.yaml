@@ -1,0 +1,7 @@
+  - title: TODO Step __N__ as an action, e.g. "Open the camera"
+    text: |
+      TODO One action per step. Name the button in **bold**, with the exact word on the screen.
+    image:
+      # Put the picture in public/__MEDIA__ (npm run capture can make it), e.g. __MEDIA____N__.webp
+      src: media/placeholder.svg
+      alt: TODO What the picture shows, in a short sentence.

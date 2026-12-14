@@ -1,0 +1,122 @@
+---
+/**
+ * All lessons as big cards, in the groups content/<lang>/groups.yaml names. Every card opens
+ * its lesson; nothing is locked and nothing is numbered, so nobody has to "go in order".
+ * The browser adds each learner's state: done (green tick), started ("Continue from step n")
+ * and, once they have begun, the one lesson that is next (the marker).
+ */
+import CircleCheck from '@lucide/astro/icons/circle-check';
+import Clock from '@lucide/astro/icons/clock';
+import Footprints from '@lucide/astro/icons/footprints';
+import Base from '../../../layouts/Base.astro';
+import GroupIcon from '../../../components/GroupIcon.astro';
+import { fill, lessonGroupsFor } from '../../../lib/content';
+import { makeT } from '../../../lib/i18n';
+import { localePaths } from '../../../lib/paths';
+import { langOf, localeHref } from '../../../lib/urls';
+
+export const getStaticPaths = localePaths;
+
+const lang = langOf(Astro.params.lang);
+const t = makeT(lang);
+const groups = await lessonGroupsFor(lang);
+---
+<Base lang={lang} title={t('lessons.title')} description={t('lessons.intro')}>
+  <h1>{t('lessons.title')}</h1>
+  <p class="lead measure">{t('lessons.intro')}</p>
+  {
+    groups.length > 1 && (
+      <nav class="group-jump" aria-label={t('lessons.groups')}>
+        <ul>
+          {groups.map((g) => (
+            <li>
+              <a class="button button-secondary button-small" href={`#group-${g.id}`} lang={g.lang !== lang ? g.lang : undefined}>
+                <GroupIcon name={g.icon} />
+                {g.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+  <div data-lesson-list data-continue={t('lessons.continue', { n: '{n}' })}>
+    {
+      groups.map((g) => (
+        <section class="lesson-group" id={`group-${g.id}`} aria-labelledby={`group-${g.id}-title`}>
+          <div lang={g.lang !== lang ? g.lang : undefined}>
+            <h2 id={`group-${g.id}-title`}>
+              <GroupIcon name={g.icon} />
+              {g.title}
+            </h2>
+            <p class="hint">{g.summary}</p>
+          </div>
+          <ol class="lesson-list">
+            {g.lessons.map((l) => (
+              <li
+                class="lesson-card"
+                lang={l.fallback ? l.lang : undefined}
+                data-lesson-id={l.slug}
+                data-steps={l.data.steps.length}
+                data-draft={l.data.draft ? '' : undefined}
+              >
+                <h3>
+                  <a href={localeHref(lang, 'lessons', l.slug)} data-lesson-link>
+                    {fill(l.data.title, l.lang, l.source)}
+                  </a>
+                </h3>
+                <p>{fill(l.data.summary, l.lang, l.source)}</p>
+                <ul class="meta" lang={l.fallback ? lang : undefined}>
+                  {l.data.draft ? (
+                    <li>
+                      <Clock class="icon" />
+                      {t('lessons.draft')}
+                    </li>
+                  ) : (
+                    <>
+                      <li>
+                        <Clock class="icon" />
+                        {t('lessons.minutes', { n: l.data.minutes })}
+                      </li>
+                      <li>
+                        <Footprints class="icon" />
+                        {t('lessons.steps', { n: l.data.steps.length })}
+                      </li>
+                    </>
+                  )}
+                </ul>
+                {l.fallback && (
+                  <p class="note" lang={lang}>
+                    {t('lessons.notTranslated')}
+                  </p>
+                )}
+                {l.data.status !== 'published' && (
+                  <p class="unpublished" lang={lang}>
+                    {t('lessons.unpublished', { status: l.data.status })}
+                  </p>
+                )}
+                {!l.data.draft && (
+                  <>
+                    <p class="lesson-state lesson-state-done" data-done hidden lang={lang}>
+                      <CircleCheck class="icon" />
+                      {t('lessons.done')}
+                    </p>
+                    <p class="lesson-state" data-next hidden lang={lang}>
+                      {t('lessons.next')}
+                    </p>
+                    <a class="button lesson-go" data-go hidden lang={lang} href={localeHref(lang, 'lessons', l.slug)}>
+                      {t('lessons.start')}
+                    </a>
+                  </>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+<script>
+  import '../../../scripts/lessons';
+</script>

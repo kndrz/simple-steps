@@ -1,0 +1,32 @@
+---
+/**
+ * The path of steps: one stone per step. Done = green with a tick, "now" = bigger, in the marker
+ * colour, with its number. Decoration only (the words "Step 3 of 8" sit next to it).
+ */
+import Check from '@lucide/astro/icons/check';
+
+interface Props {
+  total: number;
+  /** 1-based step the learner is on; leave out when every step is done. */
+  current?: number;
+}
+const { total, current } = Astro.props;
+const size = total <= 8 ? 's' : total <= 14 ? 'm' : 'l';
+const stones = Array.from({ length: total }, (_, i) => {
+  const n = i + 1;
+  return { n, done: current === undefined || n < current, now: n === current };
+});
+---
+<div class={`stones stones-${size}`} aria-hidden="true">
+  {
+    stones.map((s) => (
+      <>
+        {s.n > 1 && <span class:list={['path', { 'is-done': s.done || s.now }]} />}
+        <span class:list={['stone', { 'is-done': s.done, 'is-now': s.now }]}>
+          {size === 's' && s.done && <Check class="icon" stroke-width="3.5" />}
+          {size === 's' && s.now && s.n}
+        </span>
+      </>
+    ))
+  }
+</div>

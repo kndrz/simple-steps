@@ -1,0 +1,204 @@
+/** The lesson player: one step per screen, Back / Next, the tick, the bigger picture, video, help. */
+import { expect, test } from '@playwright/test';
+import { config, guide, guideStepWith, guideUrl, lang, storedProgress, t } from './helpers';
+
+const next = { name: t('player.next'), exact: true };
+const back = { name: t('player.back'), exact: true };
+
+test('player: step x of n, Next, Back, finish, progress saved', async ({ page }) => {
+  await page.goto(guideUrl);
+  await page.getByRole('link', { name: t('lessons.stepByStep') }).click();
+  const total = await page
+    .locator('.step-count')
+    .innerText()
+    .then((s) => Number(s.match(/(\d+)\D*$/)![1]));
+  await expect(page.locator('.step-count')).toHaveText(t('player.stepOf', { n: 1, total }));
+
+  await page.getByRole('link', next).click();
+  await expect(page.locator('.step-count')).toHaveText(t('player.stepOf', { n: 2, total }));
+  await page.getByRole('link', back).click();
+  await expect(page.locator('.step-count')).toHaveText(t('player.stepOf', { n: 1, total }));
+
+  for (let n = 1; n < total; n++) await page.getByRole('link', next).click();
+  await page.getByRole('link', { name: t('player.finish'), exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('player.lessonDone'));
+
+  const { lessons } = await storedProgress(page);
+  expect(lessons[guide].seenSteps).toHaveLength(total);
+  expect(lessons[guide].finishedAt).toBeTruthy();
+
+  await page.getByRole('link', { name: t('player.backToLessons') }).click();
+  await expect(page.locator(`[data-lesson-id="${guide}"] [data-done]`)).toBeVisible();
+});
+
+test('Back and Next stay at the same place on every step', async ({ page }) => {
+  const place = async (n: number) => {
+    await page.goto(`${guideUrl}${n}/`);
+    const box = await page.getByRole('link', next).boundingBox();
+    return { x: Math.round(box!.x), fromBottom: Math.round(page.viewportSize()!.height - box!.y) };
+  };
+  const first = await place(1);
+  expect(await place(2)).toEqual(first);
+  expect(await place(3)).toEqual(first);
+  await expect(page.getByRole('link', next)).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('link', back)).toBeInViewport({ ratio: 1 });
+});
+
+test('"I did it": the tick is remembered and answered with praise', async ({ page }) => {
+  const n = guideStepWith('data-did-it');
+  await page.goto(`${guideUrl}${n}/`);
+  const box = page.getByRole('checkbox', { name: t('player.didIt') });
+  await expect(box).not.toBeChecked();
+  await box.check();
+  await expect(page.locator('[data-praise]')).toHaveText(t('player.praise'));
+  expect((await storedProgress(page)).lessons[guide].doneSteps).toEqual([n]);
+
+  await page.reload();
+  await expect(box).toBeChecked();
+  await box.uncheck();
+  await expect(page.locator('[data-praise]')).toHaveText('');
+  expect((await storedProgress(page)).lessons[guide].doneSteps).toEqual([]);
+});
+
+test('keyboard: nothing in focus hides under the Back / Next keys', async ({ page }) => {
+  for (const n of [guideStepWith('data-zoom'), guideStepWith('<video')]) {
+    await page.goto(`${guideUrl}${n}/`);
+    const stops = await page.locator('main a, main button, main input, .player-bar a').count();
+    for (let i = 0; i < stops + 2; i++) {
+      await page.keyboard.press('Tab');
+      const hidden = await page.evaluate(() => {
+        const el = document.activeElement as HTMLElement | null;
+        const nav = document.querySelector('.player-nav');
+        if (!el || el === document.body || !nav || nav.contains(el) || !el.closest('main')) return null;
+        const a = el.getBoundingClientRect();
+        const b = nav.getBoundingClientRect();
+        const overlap = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        return overlap > 2
+          ? `${el.tagName} ${(el.textContent || el.id).trim().slice(0, 30)}: ${Math.round(overlap)}px under the keys`
+          : null;
+      });
+      expect(hidden, `step ${n}`).toBeNull();
+    }
+  }
+});
+
+test('picture: a press opens it bigger, Bigger / Smaller / Close work', async ({ page }) => {
+  await page.goto(`${guideUrl}${guideStepWith('data-zoom')}/`);
+  const picture = page.locator('a[data-zoom]');
+  const small = (await picture.locator('img').boundingBox())!.width;
+  await picture.click();
+
+  const dialog = page.getByRole('dialog', { name: t('player.zoomTitle') });
+  await expect(dialog).toBeVisible();
+  const img = dialog.locator('img');
+  await expect(img).toHaveAttribute('alt', /\S/);
+  const width = async () => (await img.evaluate((el) => el.getBoundingClientRect().width)) as number;
+  const opened = await width();
+  expect(opened).toBeGreaterThanOrEqual(small);
+
+  const bigger = dialog.getByRole('button', { name: t('player.zoomBigger') });
+  const smaller = dialog.getByRole('button', { name: t('player.zoomSmaller') });
+  await bigger.click();
+  const grown = await width();
+  expect(grown).toBeGreaterThan(opened);
+  await smaller.click();
+  expect(await width()).toBeLessThan(grown);
+  while (await bigger.isEnabled()) await bigger.click();
+  await expect(bigger).toBeDisabled();
+  await expect(smaller).toBeFocused(); // a key that switches off hands the focus to its neighbour
+  while (await smaller.isEnabled()) await smaller.click();
+  await expect(bigger).toBeFocused();
+
+  await dialog.getByRole('button', { name: t('player.zoomClose') }).click();
+  await expect(dialog).toBeHidden();
+  await expect(picture).toBeFocused();
+
+  await picture.click();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+});
+
+test('"Stuck?" opens help over the step: print the lesson, or go back to the step', async ({ page }) => {
+  await page.goto(`${guideUrl}2/`);
+  const opener = page.getByRole('button', { name: t('help.open') }); // a link without JavaScript, a button with it
+  await opener.click();
+  const sheet = page.getByRole('dialog', { name: t('help.title') });
+  await expect(sheet).toBeVisible();
+  await expect(sheet.getByRole('heading', { name: t('help.title') })).toBeFocused();
+  await sheet.getByRole('button', { name: t('help.close') }).click();
+  await expect(sheet).toBeHidden();
+  await expect(opener).toBeFocused();
+  await expect(page).toHaveURL(new RegExp(`${guideUrl}2/$`));
+
+  await opener.click();
+  await sheet.getByRole('link', { name: t('help.print') }).click();
+  await expect(page).toHaveURL(new RegExp(`${guideUrl}print/$`));
+  const steps = await page.locator('.print-step').count();
+  expect(steps).toBeGreaterThan(2);
+  await expect(page.getByRole('button', { name: t('print.button') })).toBeVisible();
+  await page.getByRole('link', { name: t('print.back') }).click();
+  await expect(page).toHaveURL(new RegExp(`${guideUrl}$`));
+});
+
+test('help: "send this step to a helper" copies the link where there is no share sheet', async ({ page, browserName }, info) => {
+  test.skip(browserName !== 'chromium' || info.project.name !== 'desktop', 'clipboard permission is a Chromium desktop feature');
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto(`${guideUrl}2/`);
+  await page.getByRole('button', { name: t('help.open') }).click();
+  await page.getByRole('button', { name: t('help.share') }).click();
+  await expect(page.locator('[data-share-status]')).toHaveText(t('help.copied'));
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(new RegExp(`${guideUrl}2/$`));
+});
+
+test('video: captions on by default, nothing plays by itself, big Play and "Show me again" keys', async ({ page }) => {
+  await page.goto(`${guideUrl}${guideStepWith('<video')}/`);
+  const video = page.locator('video');
+  await expect(video.locator('track[kind="captions"]')).toHaveAttribute('default', '');
+  expect(await video.evaluate((v: HTMLVideoElement) => v.textTracks[0]?.mode)).toBe('showing');
+  expect(await video.evaluate((v: HTMLVideoElement) => v.autoplay || !v.paused)).toBe(false);
+  await expect(page.getByRole('button', { name: t('player.replay') })).toBeVisible();
+
+  const play = page.getByRole('button', { name: t('player.play'), exact: true });
+  await play.click();
+  await expect(page.getByRole('button', { name: t('player.pause'), exact: true })).toBeVisible();
+  await page.getByRole('button', { name: t('player.pause'), exact: true }).click();
+  await expect(play).toBeVisible();
+  expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('Next and Back still work (plain links)', async ({ page }) => {
+    await page.goto(`${guideUrl}1/`);
+    await page.getByRole('link', next).click();
+    await expect(page).toHaveURL(new RegExp(`${guideUrl}2/$`));
+    await page.getByRole('link', back).click();
+    await expect(page).toHaveURL(new RegExp(`${guideUrl}1/$`));
+  });
+
+  test('help is a plain section, the picture opens as a file, the video has its own controls', async ({ page }) => {
+    await page.goto(`${guideUrl}${guideStepWith('data-zoom')}/`);
+    await page.getByRole('link', { name: t('help.open') }).click();
+    await expect(page).toHaveURL(/#help$/);
+    await expect(page.getByRole('link', { name: t('help.print') })).toBeVisible();
+    expect(await page.locator('a[data-zoom]').getAttribute('href')).toMatch(/\.(svg|png|webp|avif|jpe?g)$/);
+
+    await page.goto(`${guideUrl}${guideStepWith('<video')}/`);
+    await expect(page.locator('video')).toHaveAttribute('controls', '');
+
+    // The tick still ticks (it is a plain checkbox); only remembering it needs JavaScript.
+    await page.goto(`${guideUrl}${guideStepWith('data-did-it')}/`);
+    await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+    await expect(page.getByRole('checkbox', { name: t('player.didIt') })).toBeChecked();
+  });
+});
+
+test('language switch keeps you on the same page', async ({ page }) => {
+  test.skip(config.locales.length < 2, 'one language only');
+  const other = config.locales.find((l: string) => l !== lang) ?? lang;
+  await page.goto(`${guideUrl}2/`);
+  await page.locator(`.lang-switch a[hreflang="${other}"]`).click();
+  await expect(page).toHaveURL(new RegExp(`/${other}/lessons/${guide}/2/$`));
+  await expect(page.locator('html')).toHaveAttribute('lang', other);
+});

@@ -1,0 +1,105 @@
+---
+title: Privatumo pranešimas
+description: Kokius duomenis renkame, kodėl ir kokias teises turite.
+---
+Atnaujinta: {{legal.lastUpdated}}
+
+## Trumpai
+
+- Visas pamokas galite naudoti **be paskyros**. Mums nereikia jūsų vardo, amžiaus ar telefono numerio.
+- Nėra reklamų, nėra sekimo, nėra analitikos įrankių, nėra kitų bendrovių įskiepių (pvz., „YouTube“ ar „Google“ šriftų).
+{{#if features.progressSync}}- Jei patys norite išsaugoti pažangą keliuose įrenginiuose, saugome tik jūsų **el. pašto adresą ir baigtus pamokų žingsnius**.
+{{else}}- Šiuo metu svetainė neprašo jūsų el. pašto ir jokių kitų asmens duomenų.
+{{/if}}- Savo duomenis galite bet kada peržiūrėti arba ištrinti.
+
+## Kas tvarko jūsų duomenis
+
+{{#if site.testSite}}**Tai bandomoji svetainė.** Ji dar neatverta visiems, todėl duomenys apie tai, kas ją valdo, dar neįrašyti. Jie atsiras čia prieš atveriant svetainę.
+{{else}}Duomenų valdytojas:
+
+- {{operator.name}}
+- Adresas: {{operator.address}}
+- El. paštas: [{{operator.email}}](mailto:{{operator.email}})
+{{#if operator.companyCode}}- Kodas: {{operator.companyCode}}
+{{/if}}
+Visais privatumo klausimais rašykite šiuo el. pašto adresu.
+{{/if}}
+
+## Kokius duomenis tvarkome ir kodėl
+
+### 1. Kai atidarote svetainę
+
+Kaip ir bet kurios svetainės, puslapius jums siunčiantis serveris (jį valdo {{legal.hostingProvider.name}}) gauna techninę informaciją: IP adresą, laiką, atidarytą puslapį ir naršyklės tipą (serverio žurnalai). Pati svetainė šios informacijos neskaito ir nesaugo.
+
+- **Kodėl:** kad svetainė veiktų ir būtų apsaugota nuo atakų.
+- **Teisinis pagrindas:** teisėtas interesas užtikrinti svetainės saugumą (BDAR 6 straipsnio 1 dalies f punktas).
+- **Kiek laiko:** {{#if legal.hostingProvider.logRetentionDays}}ne ilgiau kaip {{legal.hostingProvider.logRetentionDays}} d.{{else}}tiek, kiek {{legal.hostingProvider.name}} saugo savo serverio žurnalus{{#if legal.hostingProvider.privacyUrl}} (žr. [jos privatumo pranešimą]({{legal.hostingProvider.privacyUrl}})){{/if}}.{{/if}}
+
+### 2. Pažanga jūsų įrenginyje
+
+Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, angl. *localStorage*) įsimena, kas šiame įrenginyje mokosi (jūsų pasirinktą vardą ar paveikslėlį, pvz., „Mama“), ir kiekvienam iš jų – kuriuos pamokų žingsnius jau matė, kuriuos pažymėjo „Padariau“ ir kada baigė pamoką. Kol puslapis atidarytas, ji dar pasižymi, kad į klausimą „Kas mokosi?“ jau atsakyta (angl. *sessionStorage*, dingsta uždarius skirtuką). Šie duomenys **lieka jūsų įrenginyje ir mums nesiunčiami**. Juos gali matyti visi, kurie naudojasi tuo pačiu įrenginiu ir naršykle.
+
+- **Kodėl:** kad galėtumėte tęsti nuo ten, kur sustojote. To prašote patys, naudodamiesi pamokomis.
+- **Kaip ištrinti:** puslapyje „Mano pažanga“ arba naršyklės nustatymuose ištrynę šios svetainės duomenis.
+{{#if features.progressSync}}
+### 3. Jei išsaugote pažangą (neprivaloma)
+
+Jei pasirenkate „Išsaugoti pažangą“, tvarkome:
+
+- jūsų **el. pašto adresą** – kad galėtume atsiųsti 6 skaitmenų prisijungimo kodą;
+- **baigtus pamokų žingsnius** (pamoka, žingsnis ir data) – kad pažanga jus lydėtų kitame įrenginyje;
+- kada paskyra sukurta ir kada paskutinį kartą naudota – kad galėtume ištrinti nenaudojamas paskyras;
+- jums siųstus prisijungimo kodus, saugomus užšifruotus (maišos reikšme), ne ilgiau kaip dvi paras – kad apsisaugotume nuo piktnaudžiavimo (pvz., per daug kodų ar klaidingų bandymų vienam adresui).
+
+- **Teisinis pagrindas:** paslaugos, kurią patys užsisakote, teikimas (BDAR 6 straipsnio 1 dalies b punktas); saugumo įrašams – teisėtas interesas (BDAR 6 straipsnio 1 dalies f punktas).
+- **Ar privaloma:** ne. Be el. pašto galite naudotis visomis pamokomis, tik pažanga liks viename įrenginyje.
+- **Kiek laiko:** kol turite paskyrą. Ją bet kada galite ištrinti patys puslapyje „Išsaugoti mano pažangą“ – iš paslaugos ji ištrinama iš karto, o iš mūsų šifruotų atsarginių kopijų – kai jos pakeičiamos naujomis, per 30 dienų. Jei paskyra nenaudojama {{legal.inactiveAccountMonths}} mėn., likus 30 dienų įspėsime el. laišku ir tada ją ištrinsime. Jei paprašėte kodo, bet jo neįvedėte, adresą ištriname po vienos dienos. Prisijungimo kodas galioja 10 minučių ir tik vieną kartą. Į techninį žurnalą paslauga įrašo tik klaidas ir atmestas užklausas (laiką, užklausos adresą, naršyklės tipą; be IP ir el. pašto adresų), jis saugomas 7 dienas.
+- Prisijungimo laiškus siunčianti bendrovė saugo savo pristatymo įrašus (kokiu adresu, kada, ar pristatyta) tiek, kiek nurodyta jos sąlygose.
+- Jums siunčiame tik prisijungimo laiškus ir vieną įspėjimą prieš ištrynimą. Jokių naujienlaiškių ar reklamos.
+{{/if}}
+### {{#if features.progressSync}}4{{else}}3{{/if}}. Spausdinama pažangos kortelė (neprivaloma)
+
+Kai atsispausdinate pažangos kortelę, jos kvadratiniame kode (QR kode) yra jūsų baigti pamokų žingsniai. Jis yra tik jūsų popieriuje ir jo atidaromoje nuorodoje; mums nieko nesiunčiama. Atidarius tokią nuorodą, prieš ką nors pridedant, jūsų paklausiama.
+{{#if features.progressSync}}
+Jei paspaudžiate „Sukurti žodžius“, kortelėje atsiranda ir trumpas žodžių kodas. Tik tada po šiuo kodu saugome baigtų žingsnių sąrašą ir jo sukūrimo dieną, **be jūsų el. pašto adreso, vardo ar kitų duomenų apie jus**. Jis nesusietas su paskyra, todėl ištrynus paskyrą neištrinamas; jis ištrinamas, jei niekas juo nesinaudoja {{legal.inactiveAccountMonths}} mėn.
+{{/if}}
+## Slapukai
+
+{{#if features.progressSync}}Ši svetainė **slapukų nenaudoja**. Kai esate prisijungę, jūsų naršyklė vietinėje saugykloje laiko prisijungimo raktą. Jis **būtinas** jūsų pageidaujamam prisijungimui, todėl sutikimo neprašome. Atsijungus arba ištrynus paskyrą, jis pašalinamas. Analitikai ar reklamai nieko nenaudojame.
+{{else}}Ši svetainė **slapukų nenaudoja**. Pažanga įsimenama tik jūsų naršyklės vietinėje saugykloje, kaip aprašyta aukščiau.
+{{/if}}
+## Kas dar mato duomenis
+
+Duomenų neparduodame ir niekam neperduodame reklamos tikslais. Dalį jų mato tik šios bendrovės, nes jos mums vykdo dalį svetainės darbo:
+
+| Bendrovė | Kam | Šalis |
+|---|---|---|
+| {{legal.hostingProvider.name}} | svetainės{{#if features.progressSync}} ir pažangos paslaugos{{/if}} talpinimas | {{legal.hostingProvider.country}} |
+{{#if features.progressSync}}| {{legal.emailProvider.name}} | prisijungimo laiškų siuntimas | {{legal.emailProvider.country}} |
+{{/if}}
+{{#if legal.outsideEEA}}Dalis šių duomenų patenka už Europos ekonominės erdvės (EEE) ribų:
+
+{{#if legal.hostingProvider.outsideEEA}}- {{legal.hostingProvider.name}} ({{legal.hostingProvider.country}}) gauna 1 skyriuje aprašytus serverio žurnalus. Perdavimo apsaugos priemonė: {{legal.hostingProvider.safeguard}}.
+{{/if}}{{#if features.progressSync}}{{#if legal.emailProvider.outsideEEA}}- {{legal.emailProvider.name}} ({{legal.emailProvider.country}}) gauna jūsų el. pašto adresą ir prisijungimo kodą, kad išsiųstų laišką. Perdavimo apsaugos priemonė: {{legal.emailProvider.safeguard}}.
+{{/if}}{{/if}}{{else}}Duomenų už Europos ekonominės erdvės ribų neperduodame.
+{{/if}}
+
+## Jūsų teisės
+
+Turite teisę:
+
+- sužinoti, kokius jūsų duomenis turime, ir gauti jų kopiją;
+- prašyti ištaisyti netikslius duomenis;
+- prašyti ištrinti duomenis;
+- prašyti apriboti duomenų tvarkymą arba nesutikti su juo;
+- gauti savo duomenis įprastu kompiuteriu skaitomu formatu (perkeliamumas).
+
+Puslapyje „Mano pažanga“ savo duomenis galite atsisiųsti ir ištrinti patys{{#if features.progressSync}} (o paskyrą – puslapyje „Išsaugoti mano pažangą“){{/if}}.{{#unless site.testSite}} Arba parašykite mums [{{operator.email}}](mailto:{{operator.email}}). Atsakysime per vieną mėnesį.{{/unless}}
+
+Jei manote, kad jūsų duomenys tvarkomi neteisėtai, galite pateikti skundą priežiūros institucijai: [{{legal.dataProtectionAuthority.name}}]({{legal.dataProtectionAuthority.url}}).
+
+Automatizuotų sprendimų ar profiliavimo nevykdome.
+
+## Pakeitimai
+
+Jei šis pranešimas pasikeis, viršuje atnaujinsime datą.

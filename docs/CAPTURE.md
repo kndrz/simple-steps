@@ -1,0 +1,88 @@
+# Capture: pictures and short clips for the lessons
+
+Every lesson picture and clip is made by a script from the real pages, so any language can
+re-make all of them in one command. Scripts: `capture/<lesson-id>.ts`. Captures are **manual and
+reviewed**: never run them in CI and never commit them without looking.
+
+## What you need
+
+- `npm ci` and `npx playwright install chromium` (the gate needs them anyway).
+- For clips only: **ffmpeg** with H.264 and VP9 (`apt install ffmpeg`, `brew install ffmpeg`,
+  `winget install ffmpeg`), or `FFMPEG=/path/to/ffmpeg`. Pictures alone: add `--no-video`.
+
+## Run
+
+```bash
+npm run capture -- --lang lt --lesson 00-how-to-use    # one lesson
+npm run capture -- --lang es                           # every lesson with a script
+npm run capture -- --lang es --no-video --no-build     # pictures only, use the dist/ you have
+```
+
+It builds the site, serves it, opens a browser **in that language** (light theme, 800 × 600 at
+1.5×), and writes:
+
+| What | Where |
+|---|---|
+| Our own pages | `public/media/<lang>/<lesson>/<step>.webp` (WebP, ≤ 120 KB) |
+| Clips | `<step>.mp4` (H.264) + `<step>.webm` (VP9), ≤ 2 MB per 30 s, `<step>.vtt` captions, `<step>-poster.webp` |
+| Other companies' pages | `public/third-party/<lang>/<lesson>/<name>.webp` + `<name>.webp.license` |
+| A screen that could not be captured | `public/media/<lang>/<lesson>/<name>.webp`, a "picture coming" card in that language |
+
+Where the words come from (nothing is typed into the scripts):
+- Labels on the pictures ("Press here", "Picture coming soon"): `locales/<lang>.json › capture`.
+- Button names the scripts look for: `locales/<lang>.json` (`player.next`, `help.open` …).
+- **Captions: the lesson text** in `content/<lang>/lessons/<id>/index.md`. Each scene shows the sentence
+  that names its button in **bold** (`Press **Next** …`), so keep button names bold when you translate.
+- Made-up people for sign-up forms: `capture/test-data.yaml` (add your language).
+
+## A Spanish fork, start to end
+
+1. Add Spanish as in [FORKING.md](FORKING.md) (`content/es`, `locales/es.json`, `es` in `site.config.yaml`).
+2. Point the copied lessons at Spanish media (a unit test fails until you do):
+   ```bash
+   sed -i 's#media/en/#media/es/#g; s#third-party/en/#third-party/es/#g' content/es/lessons/*.md
+   ```
+3. Translate `capture` in `locales/es.json` and add `es:` to `capture/test-data.yaml`.
+4. `npm run capture -- --lang es`
+5. **Review** every file: `git status`, open each picture and play each clip with its captions.
+   Is the ring on the right thing? Nothing personal visible? Captions in time and in Spanish?
+6. Fix the `alt:` text of each picture in `content/es/` to say what it shows.
+7. Other companies' screens a script could not reach: follow `capture/manual/<lesson>.md`.
+8. `npm run gate` (checks sizes, that every referenced file exists, licences, credit lines), then commit.
+
+## Other companies' screenshots (Gmail, ChatGPT, Smart-ID …)
+
+Allowed as a quotation to explain a step (see [LEGAL-CHECKLIST.md](LEGAL-CHECKLIST.md) #10):
+- Unaltered interface; only rings, arrows and numbers added. Test accounts and made-up data only;
+  cover anything personal with a flat box.
+- Each file gets a `.license` (the script writes it) and, in the lesson, a trademark line under the
+  picture: `credit: Gmail is a trademark of Google LLC.` (a unit test requires it).
+- Many sign-up pages block scripts. The script then leaves a placeholder and the checklist in
+  `capture/manual/` says exactly what a person must capture. Scripts never finish a sign-up.
+
+## Writing a capture script
+
+```ts
+import type { Capture } from './lib/session.ts';
+
+export default async function capture(cap: Capture) {
+  const page = await cap.page();                       // fresh browser, empty progress
+  await page.goto(cap.lessonUrl(2));                   // our lesson, step 2
+  await cap.shot(page, '2', [                          // → public/media/<lang>/<id>/2.webp
+    { target: page.locator('.player-nav a[rel="next"]'), arrow: true, label: cap.t('capture.pressHere') },
+  ]);
+  await cap.clip('3', async (rec) => {                 // → 3.mp4 / 3.webm / 3.vtt / 3-poster.webp
+    await rec.page.goto(cap.lessonUrl(2));
+    rec.start();
+    await rec.scene(cap.sentence(2, cap.t('player.next')), () => rec.press(rec.page.locator('a[rel="next"]')));
+  });
+}
+```
+
+Other pages of the site: `cap.pageUrl()` (home), `cap.pageUrl('lessons')`, `cap.pageUrl('progress')`.
+It follows the site's address rule (the default language at `/`, others under `/<lang>/`), so never
+write `${cap.lang}/…` by hand.
+
+A mark: `target` (a Playwright locator), `arrow` (`true` or the side it comes from), `badge` (1, 2, 3),
+`label`, `pad`, `fit` (ring the text only). Colours are the design tokens: the amber marker with an
+ink line, as on the site ([DESIGN.md](../DESIGN.md)). One ringed thing per picture where possible.

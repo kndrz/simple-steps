@@ -1,0 +1,234 @@
+/** Every content file: valid schema, ids match folder names, groups exist, placeholders resolve, media exists. */
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
+import { parseConfig } from '../../src/lib/config';
+import { templateContext } from '../../src/lib/i18n';
+import { groupsSchema, lessonSchema, pageSchema } from '../../src/lib/schema';
+import { renderTemplate } from '../../src/lib/template';
+import { lessonFile, lessonIds } from '../../scripts/lib/lessons';
+import { parseWords } from '../../src/lib/words';
+
+const config = parseConfig(readFileSync('site.config.yaml', 'utf8'));
+const withSync = { ...config, features: { ...config.features, progressSync: true, emailCodeLogin: true } };
+const langs = readdirSync('content');
+
+function read(path: string) {
+  const text = readFileSync(path, 'utf8');
+  const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) throw new Error(`${path}: no front matter`);
+  return { data: parse(m[1] ?? ''), body: m[2] ?? '', text };
+}
+
+/** Pages: content/<lang>/pages/<slug>.md. Lessons: content/<lang>/lessons/<id>/index.md (listed as "<id>/index.md"). */
+const files = (lang: string, kind: string) =>
+  kind === 'lessons'
+    ? lessonIds(lang).map((id) => `${id}/index.md`)
+    : existsSync(`content/${lang}/${kind}`)
+      ? readdirSync(`content/${lang}/${kind}`).filter((f) => f.endsWith('.md'))
+      : [];
+
+const groupsOf = (lang: string) => groupsSchema.parse(parse(readFileSync(`content/${lang}/groups.yaml`, 'utf8'))).groups;
+
+describe.each(langs)('content/%s', (lang) => {
+  it('has a UI strings file', () => {
+    expect(existsSync(`locales/${lang}.json`)).toBe(true);
+  });
+
+  it('lessons are valid, ids match folder names, order is unique, the group exists', () => {
+    const orders = new Set<number>();
+    const groups = groupsOf(lang).map((g) => g.id);
+    for (const f of files(lang, 'lessons')) {
+      const { data } = read(`content/${lang}/lessons/${f}`);
+      const lesson = lessonSchema.parse(data);
+      expect(lesson.id, f).toBe(f.replace(/\/index\.md$/, ''));
+      expect(orders.has(lesson.order), `${f}: order ${lesson.order} used twice`).toBe(false);
+      orders.add(lesson.order);
+      expect(groups, `${f}: group "${lesson.group}" is not in content/${lang}/groups.yaml`).toContain(lesson.group);
+      for (const step of lesson.steps) {
+        for (const p of [step.image?.src, step.video?.mp4, step.video?.webm, step.video?.captions, step.video?.poster]) {
+          if (p) expect(existsSync(`public/${p}`), `${f}: public/${p} missing`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("lesson media come from this language's folders (or shared ones)", () => {
+    // A fork that copies content/en to content/es must point the copies at media/es/ (docs/CAPTURE.md).
+    const own = new RegExp(`^(media/(${lang}|shared)/|media/[^/]+$|third-party/${lang}/)`);
+    for (const f of files(lang, 'lessons')) {
+      const lesson = lessonSchema.parse(read(`content/${lang}/lessons/${f}`).data);
+      for (const step of lesson.steps) {
+        for (const p of [step.image?.src, step.video?.mp4, step.video?.webm, step.video?.captions, step.video?.poster]) {
+          if (p) expect(p, `${f}: ${p} is not in media/${lang}/, media/shared/ or third-party/${lang}/`).toMatch(own);
+        }
+      }
+    }
+  });
+
+  it('every video has a poster (WCAG review: nothing blank before Play)', () => {
+    for (const f of files(lang, 'lessons')) {
+      const lesson = lessonSchema.parse(read(`content/${lang}/lessons/${f}`).data);
+      for (const step of lesson.steps) if (step.video) expect(step.video.poster, `${f}: video without poster`).toBeTruthy();
+    }
+  });
+
+  it("other companies' screenshots carry a credit line", () => {
+    for (const f of files(lang, 'lessons')) {
+      const lesson = lessonSchema.parse(read(`content/${lang}/lessons/${f}`).data);
+      for (const step of lesson.steps) {
+        if (step.image?.src.startsWith('third-party/')) expect(step.image.credit, `${f}: ${step.image.src} needs credit:`).toBeTruthy();
+      }
+    }
+  });
+
+  it('every lesson has a short version of 3 to 5 lines; a lesson without one is refused', () => {
+    for (const f of files(lang, 'lessons')) {
+      const { data } = read(`content/${lang}/lessons/${f}`);
+      expect(data.short.length, f).toBeGreaterThanOrEqual(3);
+      expect(data.short.length, f).toBeLessThanOrEqual(5);
+      expect(lessonSchema.safeParse({ ...data, short: undefined }).success, f).toBe(false);
+      // Steps may be missing only while the lesson is a draft (short version only).
+      expect(lessonSchema.safeParse({ ...data, draft: false, steps: [] }).success, f).toBe(false);
+    }
+  });
+
+  it('pages are valid; no page slug collides with a route or a language code', () => {
+    // The default language's pages sit at the root next to /en/, /lt/ ... (src/lib/locale-path.ts).
+    const taken = ['lessons', 'start', 'who', 'index', '404', 'progress', 'save', 'card', 'restore', ...langs];
+    for (const f of files(lang, 'pages')) {
+      pageSchema.parse(read(`content/${lang}/pages/${f}`).data);
+      expect(taken).not.toContain(f.replace(/\.md$/, ''));
+    }
+  });
+
+  it('every placeholder resolves, with sync off and on', () => {
+    for (const kind of ['lessons', 'pages']) {
+      for (const f of files(lang, kind)) {
+        const { text } = read(`content/${lang}/${kind}/${f}`);
+        for (const c of [config, withSync]) expect(() => renderTemplate(text, templateContext(lang, c), f)).not.toThrow();
+      }
+    }
+  });
+
+  it('is written for any adult beginner: nothing about age, no praise for children', () => {
+    // Audience rule (AGENTS.md): a mechanic of 35 and a pensioner of 80 read the same page without feeling talked down to.
+    const aged =
+      /\bseniors?\b|older (people|adults|users)|elderly|\bgrandm|\bgrandpa|\bgrandchild|pensioner|vyresnio amžiaus|senjor|močiut|senel|anūk|pensinink/i;
+    const childish = /well done|good job|great job|clever you|bravo|šaunuol|valio/i;
+    const texts = [
+      ...['lessons', 'pages'].flatMap((kind) => files(lang, kind).map((f) => `content/${lang}/${kind}/${f}`)),
+      `content/${lang}/groups.yaml`,
+      `locales/${lang}.json`,
+    ];
+    for (const path of texts) {
+      const text = readFileSync(path, 'utf8');
+      expect(text, path).not.toMatch(aged);
+      expect(text, path).not.toMatch(childish);
+    }
+  });
+});
+
+describe.each(langs)('content/%s/emails', (lang) => {
+  const dir = `content/${lang}/emails`;
+  const list = existsSync(dir) ? readdirSync(dir) : [];
+
+  it('every email has a text and an HTML version; text starts with "Subject:"', () => {
+    for (const f of list.filter((x) => x.endsWith('.txt'))) {
+      expect(list, f).toContain(f.replace(/\.txt$/, '.html'));
+      expect(readFileSync(`${dir}/${f}`, 'utf8'), f).toMatch(/^Subject: .+\n\n/);
+    }
+  });
+
+  it('the login code email shows the code and how long it works', () => {
+    if (!list.includes('login-code.txt')) return;
+    for (const ext of ['txt', 'html']) {
+      const text = readFileSync(`${dir}/login-code.${ext}`, 'utf8');
+      expect(text).toContain('{CODE_SPACED}');
+      expect(text).toContain('{MINUTES}');
+    }
+  });
+
+  it('site placeholders resolve', () => {
+    for (const f of list) {
+      expect(() => renderTemplate(readFileSync(`${dir}/${f}`, 'utf8'), templateContext(lang, withSync), f)).not.toThrow();
+    }
+  });
+});
+
+describe('lesson layout', () => {
+  it('every lesson is a folder with an index.md; no loose .md files in lessons/', () => {
+    for (const lang of langs) {
+      if (!existsSync(`content/${lang}/lessons`)) continue;
+      const loose = readdirSync(`content/${lang}/lessons`).filter((f) => f.endsWith('.md'));
+      expect(loose, `content/${lang}/lessons: move each into <id>/index.md`).toEqual([]);
+      for (const id of lessonIds(lang)) expect(existsSync(lessonFile(lang, id))).toBe(true);
+    }
+  });
+});
+
+describe('fork rules', () => {
+  it('lt and en ship the same lessons, pages and emails, in the same groups', () => {
+    for (const kind of ['lessons', 'pages']) expect(files('en', kind)).toEqual(files('lt', kind));
+    expect(readdirSync('content/en/emails').sort()).toEqual(readdirSync('content/lt/emails').sort());
+    expect(groupsOf('en').map((g) => g.id)).toEqual(groupsOf('lt').map((g) => g.id));
+    for (const f of files('en', 'lessons')) {
+      const [en, lt] = ['en', 'lt'].map((l) => read(`content/${l}/lessons/${f}`).data);
+      expect({ f, group: lt.group, order: lt.order }).toEqual({ f, group: en.group, order: en.order });
+    }
+  });
+
+  it('en content (the fork template) is country-neutral', () => {
+    const lt = /[ąčęėįšųūžĄČĘĖĮŠŲŪŽ]|lithuan|lietuv|\bvdai\b|sodra/i;
+    for (const kind of ['lessons', 'pages']) {
+      for (const f of files('en', kind)) expect(read(`content/en/${kind}/${f}`).text, f).not.toMatch(lt);
+    }
+    expect(readFileSync('content/en/groups.yaml', 'utf8')).not.toMatch(lt);
+    for (const f of readdirSync('content/en/emails')) expect(readFileSync(`content/en/emails/${f}`, 'utf8'), f).not.toMatch(lt);
+    expect(readFileSync('locales/en.json', 'utf8')).not.toMatch(lt);
+  });
+
+  it('the privacy notice names data, legal basis, rights and the authority', () => {
+    for (const lang of langs) {
+      const text = renderTemplate(read(`content/${lang}/pages/privacy.md`).text, templateContext(lang, withSync));
+      expect(text).toContain(config.operator.email);
+      expect(text).toContain(config.legal.dataProtectionAuthority.url);
+      expect(text).toMatch(/6\(1\)\(b\)|6 straipsnio 1 dalies b/);
+    }
+  });
+});
+
+describe('third-party screenshots', () => {
+  it('every file in public/third-party/<lang>/ has a .license file naming its owner', () => {
+    const base = 'public/third-party';
+    const langDirs = existsSync(base) ? readdirSync(base).filter((d) => !d.includes('.')) : [];
+    for (const lang of langDirs) {
+      for (const f of readdirSync(`${base}/${lang}`, { recursive: true }) as string[]) {
+        if (f.endsWith('.license') || !f.includes('.')) continue;
+        const sidecar = `${base}/${lang}/${f}.license`;
+        expect(existsSync(sidecar), `${sidecar} missing`).toBe(true);
+        // REUSE-IgnoreStart
+        expect(readFileSync(sidecar, 'utf8')).toMatch(/SPDX-FileCopyrightText: .+/);
+        expect(readFileSync(sidecar, 'utf8')).toMatch(/SPDX-License-Identifier: LicenseRef-Quotation/);
+        // REUSE-IgnoreEnd
+      }
+    }
+  });
+});
+
+describe('progress card word lists', () => {
+  const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  it.each(langs.filter((l) => existsSync(`content/${l}/words.txt`)))(
+    'content/%s/words.txt: ≥ 256 short words, unique without accents',
+    (lang) => {
+      const words = parseWords(readFileSync(`content/${lang}/words.txt`, 'utf8'));
+      expect(words.length).toBeGreaterThanOrEqual(256);
+      expect(new Set(words.map(fold)).size).toBe(words.length);
+      for (const w of words) expect(w, w).toMatch(/^\p{Ll}{3,10}$/u);
+    },
+  );
+
+  it('the English list (fork template) has no accented letters', () => {
+    for (const w of parseWords(readFileSync('content/en/words.txt', 'utf8'))) expect(w).toMatch(/^[a-z]+$/);
+  });
+});

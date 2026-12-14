@@ -1,0 +1,137 @@
+/**
+ * Checks on the built site (dist/), shared by check-dist.mjs, fork-test.mjs and unit tests.
+ */
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+const EXTERNAL = /^(https?:)?\/\//i;
+/** Strings in bundled JS/CSS that are names, not requests. */
+const SAFE_URL_PREFIXES = ['http://www.w3.org/', 'https://www.w3.org/'];
+
+/** Every file under a folder (relative paths). */
+export function walk(dir) {
+  const out = [];
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) out.push(...walk(full).map((f) => join(name, f)));
+    else out.push(name);
+  }
+  return out;
+}
+
+/**
+ * Things in an HTML page that make the browser contact another server by itself
+ * (scripts, styles, images, fonts, frames, form posts, redirects). Plain <a href> links
+ * are fine: the learner chooses to click them. Canonical/alternate <link>s are fine
+ * when they point at our own site (browsers don't fetch them).
+ */
+export function externalRequestsInHtml(html, ownOrigin = '') {
+  const found = [];
+  const tagRe = /<([a-zA-Z][\w-]*)\b([^>]*)>/g;
+  for (const m of html.matchAll(tagRe)) {
+    const tag = m[1].toLowerCase();
+    const attrs = m[2];
+    const attr = (name) => {
+      const a = attrs.match(new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'));
+      return a ? (a[2] ?? a[3] ?? a[4]) : undefined;
+    };
+    if (tag === 'a') continue;
+    for (const name of ['src', 'poster', 'data', 'action', 'formaction', 'background', 'manifest']) {
+      const v = attr(name);
+      if (v && EXTERNAL.test(v.trim())) found.push(`<${tag} ${name}="${v}">`);
+    }
+    const srcset = attr('srcset') ?? attr('imagesrcset');
+    if (srcset) {
+      for (const part of srcset.split(',')) {
+        const u = part.trim().split(/\s+/)[0];
+        if (EXTERNAL.test(u)) found.push(`<${tag} srcset="${u}">`);
+      }
+    }
+    if (tag === 'link') {
+      const v = attr('href');
+      const rel = (attr('rel') ?? '').toLowerCase();
+      const ownLink = ['canonical', 'alternate'].includes(rel) && ownOrigin && v?.startsWith(ownOrigin);
+      if (v && EXTERNAL.test(v.trim()) && !ownLink) found.push(`<link rel="${rel}" href="${v}">`);
+    }
+    if (tag === 'meta' && (attr('http-equiv') ?? '').toLowerCase() === 'refresh') {
+      const target = (attr('content') ?? '').replace(/^[^;]*;\s*url=/i, '');
+      if (EXTERNAL.test(target)) found.push(`<meta refresh to ${target}>`);
+    }
+  }
+  for (const m of html.matchAll(/url\(\s*['"]?((?:https?:)?\/\/[^'")\s]+)/gi)) found.push(`url(${m[1]})`);
+  for (const m of html.matchAll(/@import\s+['"]((?:https?:)?\/\/[^'"]+)/gi)) found.push(`@import ${m[1]}`);
+  return found;
+}
+
+/** Absolute web addresses inside bundled JS/CSS (they could be fetched). */
+export function externalUrlsInAsset(text) {
+  return [...text.matchAll(/(?:https?:)?\/\/[a-z0-9.-]+\.[a-z]{2,}[^\s'"`)]*/gi)]
+    .map((m) => m[0])
+    .filter((u) => /^https?:/i.test(u) || u.startsWith('//'))
+    .filter((u) => !SAFE_URL_PREFIXES.some((p) => u.startsWith(p)));
+}
+
+/**
+ * Terms (exact, case-sensitive) and patterns that must not appear in a text.
+ * @param {string} text
+ * @param {{ terms?: string[], patterns?: RegExp[] }} rules
+ * @returns {string[]}
+ */
+export function findLeaks(text, { terms = [], patterns = [] }) {
+  const hits = [];
+  for (const t of terms) if (t && text.includes(t)) hits.push(t);
+  for (const p of patterns) {
+    const m = text.match(p);
+    if (m) hits.push(`${p} → "${m[0]}"`);
+  }
+  return hits;
+}
+
+/** Run a check over every built file of some extensions; returns "file: problem" lines. */
+export function scanDist(dist, exts, check) {
+  const problems = [];
+  for (const file of walk(dist)) {
+    if (!exts.some((e) => file.endsWith(e))) continue;
+    const text = readFileSync(join(dist, file), 'utf8');
+    for (const p of check(text, file)) problems.push(`${relative('.', join(dist, file))}: ${p}`);
+  }
+  return problems;
+}
+
+/** Script types the browser does not run (data blocks); CSP does not apply to them. */
+const DATA_SCRIPT = /^(application\/(ld\+)?json|text\/plain)$/i;
+
+/**
+ * Content-Security-Policy problems in a built page: the policy must be there, must not allow
+ * inline or eval'd code, and the page must not rely on things the policy blocks silently
+ * (inline scripts without their hash in the policy, onclick="", style="", javascript: links).
+ */
+export function cspProblems(html) {
+  const problems = [];
+  const meta = html.match(/<meta\s+http-equiv="content-security-policy"\s+content="([^"]*)"/i);
+  if (!meta) return ['no Content-Security-Policy <meta> tag'];
+  const policy = meta[1];
+  for (const bad of ["'unsafe-inline'", "'unsafe-eval'", "'unsafe-hashes'", '*', 'http:', 'https:', 'data: ']) {
+    const directives = policy.split(';').map((d) => d.trim().split(/\s+/));
+    for (const [name, ...values] of directives) {
+      if (name === 'img-src' && bad === 'data: ') continue;
+      if (values.includes(bad.trim())) problems.push(`CSP ${name} allows ${bad.trim()}`);
+    }
+  }
+  if (!/(^|;)\s*default-src 'self'/.test(policy)) problems.push("CSP lacks default-src 'self'");
+  // Trusted Types: no HTML string can reach innerHTML & co., so DOM injection is impossible.
+  if (!/(^|;)\s*require-trusted-types-for 'script'/.test(policy)) problems.push("CSP lacks require-trusted-types-for 'script'");
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const attrs = m[1];
+    const type = attrs.match(/\stype="([^"]*)"/i)?.[1] ?? '';
+    if (/\ssrc=/.test(attrs) || DATA_SCRIPT.test(type)) continue;
+    const hash = `'sha256-${createHash('sha256').update(m[2]).digest('base64')}'`;
+    if (m[2].trim() && !policy.includes(hash)) problems.push(`inline <script${attrs}> without its hash in the CSP`);
+  }
+  const handler = html.match(/<[a-z][^>]*\s(on[a-z]+)\s*=/i);
+  if (handler) problems.push(`inline event handler ${handler[1]}=""`);
+  if (/<[a-z][^>]*\sstyle\s*=/i.test(html)) problems.push('style="" attribute (blocked by the CSP; use a class)');
+  if (/\shref\s*=\s*["']?\s*javascript:/i.test(html)) problems.push('javascript: link');
+  return problems;
+}

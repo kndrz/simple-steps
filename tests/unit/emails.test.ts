@@ -1,0 +1,43 @@
+/** Server emails built from content/<lang>/emails/ + site.config.yaml (scripts/build-server.mjs). */
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { parseConfig } from '../../src/lib/config';
+import { buildEmails, EMAILS } from '../../scripts/lib/emails.mjs';
+
+const config = parseConfig(readFileSync('site.config.yaml', 'utf8'));
+
+describe('build-server emails', () => {
+  it('has every email in every language, site values filled, runtime ones left', () => {
+    const out: any = buildEmails(config);
+    expect(out.defaultLocale).toBe(config.defaultLocale);
+    expect(out.inactiveAccountMonths).toBe(config.legal.inactiveAccountMonths);
+    expect(Object.keys(out.locales).sort()).toEqual([...config.locales].sort());
+    for (const lang of config.locales) {
+      const l = out.locales[lang];
+      expect(l.siteName).toBe(config.siteName[lang]);
+      for (const name of EMAILS) {
+        const e = l[name];
+        expect(e.subject).toContain(config.siteName[lang]);
+        expect(e.text).not.toMatch(/\{\{|Subject:/);
+        expect(e.html).toMatch(/^<!doctype html>/);
+        expect(e.html).toContain(`lang="${lang}"`);
+      }
+      expect(l['login-code'].subject).toContain('{CODE}');
+      expect(l['login-code'].text).toContain('{CODE_SPACED}');
+    }
+  });
+
+  it('escapes site values in HTML and falls back to the default language', () => {
+    const fork = {
+      ...config,
+      locales: [...config.locales, 'xx'],
+      siteName: { ...config.siteName, xx: 'Tom & Jerry <Steps>' },
+    };
+    const out: any = buildEmails(fork);
+    expect(out.locales.xx['login-code'].html).toContain('Tom &amp; Jerry &lt;Steps&gt;');
+    expect(out.locales.xx['login-code'].text).toContain('Tom & Jerry <Steps>');
+    // no content/xx/emails → default language text
+    const def = out.locales[config.defaultLocale]['login-code'].text.split('\n')[0];
+    expect(out.locales.xx['login-code'].text.split('\n')[0]).toBe(def);
+  });
+});

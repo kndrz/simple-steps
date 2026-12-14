@@ -1,0 +1,226 @@
+/**
+ * Accessibility on every built page: axe (WCAG 2.0-2.2 A/AA) must find nothing serious or critical,
+ * in the light and the dark theme and with dialogs open, plus this site's own rules that axe does
+ * not know: text ≥ 20px, targets ≥ 48px, no sideways scrolling, layouts that survive bigger text.
+ */
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { builtPages, config, draftLesson, guide, guideStepWith, guideUrl, scrollsSideways, t } from './helpers';
+
+const pages = builtPages();
+const draft = draftLesson();
+
+/** The screens a learner really uses; the long tail of pages shares their templates. */
+const mainScreens = [
+  ``,
+  ...(config.start ? [`start/`] : []),
+  `lessons/`,
+  guideUrl,
+  ...(draft ? [`lessons/${draft}/`] : []),
+  `${guideUrl}${guideStepWith('data-zoom')}/`,
+  `${guideUrl}${guideStepWith('<video')}/`,
+  `${guideUrl}done/`,
+  `${guideUrl}print/`,
+  `who/`,
+  `progress/`,
+  `card/`,
+  `restore/`,
+  `privacy/`,
+];
+
+async function axe(page: Page) {
+  const result = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+    .analyze();
+  const bad = result.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+  return bad.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`);
+}
+
+test.describe('axe', () => {
+  for (const path of pages) {
+    test(`no serious issues: /${path}`, async ({ page }, info) => {
+      // Phone run: the main screens are enough (the layout is the same template).
+      test.skip(info.project.name === 'phone' && !mainScreens.includes(path));
+      await page.goto(path);
+      expect(await axe(page)).toEqual([]);
+    });
+  }
+});
+
+test.describe('axe, dark theme', () => {
+  test.use({ colorScheme: 'dark' });
+  for (const path of mainScreens) {
+    test(`no serious issues: /${path}`, async ({ page }) => {
+      await page.goto(path);
+      expect(await page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches)).toBe(true);
+      expect(await axe(page)).toEqual([]);
+    });
+  }
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test.describe(`axe, open states (${colorScheme})`, () => {
+    test.use({ colorScheme });
+
+    test('help sheet', async ({ page }) => {
+      await page.goto(`${guideUrl}2/`);
+      await page.getByRole('button', { name: t('help.open') }).click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      expect(await axe(page)).toEqual([]);
+    });
+
+    test('bigger picture', async ({ page }) => {
+      await page.goto(`${guideUrl}${guideStepWith('data-zoom')}/`);
+      await page.locator('a[data-zoom]').click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      expect(await axe(page)).toEqual([]);
+    });
+
+    test('ticked "I did it"', async ({ page }) => {
+      await page.goto(`${guideUrl}${guideStepWith('data-did-it')}/`);
+      await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+      expect(await axe(page)).toEqual([]);
+    });
+
+    test('new learner form and two learners', async ({ page }) => {
+      await page.goto(`who/`);
+      await page.getByRole('button', { name: t('who.add') }).click();
+      expect(await axe(page)).toEqual([]);
+      await page.getByRole('button', { name: t('who.save'), exact: true }).click();
+      await page.goto(`who/`);
+      await page.locator('[data-who-manage] summary').click();
+      await page.locator('[data-remove]').first().click();
+      expect(await axe(page)).toEqual([]);
+    });
+
+    test('restore asks before adding a card', async ({ page }) => {
+      await page.goto(`restore/#p=v1~${guide}=1-2`);
+      await expect(page.getByRole('button', { name: t('restore.askYes') })).toBeVisible();
+      expect(await axe(page)).toEqual([]);
+    });
+
+    test('lessons list with a finished and a started lesson', async ({ page }) => {
+      await page.goto(`${guideUrl}done/`);
+      await page.goto(`lessons/`);
+      await expect(page.locator('.lesson-card.is-done')).toHaveCount(1);
+      expect(await axe(page)).toEqual([]);
+    });
+
+    test('my progress with a finished lesson, "delete?" open; the card with it', async ({ page }) => {
+      await page.goto(`${guideUrl}done/`);
+      await page.goto(`progress/`);
+      await page.getByRole('button', { name: t('progress.deleteDevice') }).click();
+      await expect(page.getByText(t('progress.deleteDeviceAsk'))).toBeVisible();
+      expect(await axe(page)).toEqual([]);
+      await page.goto(`card/`);
+      await expect(page.locator('[data-qr] svg')).toBeVisible();
+      expect(await axe(page)).toEqual([]);
+    });
+  });
+}
+
+test('text is at least 20px on every main screen', async ({ page }) => {
+  for (const path of mainScreens.filter((p) => !p.endsWith('print/'))) {
+    await page.goto(path);
+    const small = await page.evaluate(() => {
+      const out: string[] = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const el = node.parentElement!;
+        if (!node.textContent?.trim() || !el.getClientRects().length || el.closest('script, style, template')) continue;
+        const px = parseFloat(getComputedStyle(el).fontSize);
+        if (px < 20) out.push(`${px}px: ${node.textContent.trim().slice(0, 40)}`);
+      }
+      return out;
+    });
+    expect(small, path).toEqual([]);
+  }
+});
+
+test('everything pressable is at least 48px tall and wide', async ({ page }) => {
+  const pressable =
+    '.button, .nav-list a, .footer-links a, .lang-switch a, .brand, .choice, .cover-group a, .zoom-link, .tick, .link-list a, .lesson-card, .who-tile, .emoji-option, summary';
+  let seen = 0;
+  const measure = async (where: string) => {
+    const boxes = await page.evaluate(
+      (selector) =>
+        [...document.querySelectorAll<HTMLElement>(selector)]
+          .filter((el) => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden')
+          .map((el) => {
+            const r = el.getBoundingClientRect();
+            return { name: el.innerText.trim().slice(0, 30), width: r.width, height: r.height };
+          }),
+      pressable,
+    );
+    for (const box of boxes) {
+      expect(box.height, `${where}: ${box.name}`).toBeGreaterThanOrEqual(48);
+      expect(box.width, `${where}: ${box.name}`).toBeGreaterThanOrEqual(48);
+    }
+    seen += boxes.length;
+  };
+  for (const path of mainScreens) {
+    await page.goto(path);
+    await measure(path);
+  }
+  await page.goto(`who/`);
+  await page.getByRole('button', { name: t('who.add') }).click();
+  await measure('who form');
+  await page.goto(`${guideUrl}2/`);
+  await page.getByRole('button', { name: t('help.open') }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await measure('help sheet');
+  expect(seen).toBeGreaterThan(40);
+});
+
+test('no screen scrolls sideways', async ({ page }) => {
+  for (const path of mainScreens) {
+    await page.goto(path);
+    expect(await scrollsSideways(page), path).toBe(false);
+  }
+});
+
+test.describe('small screen (320px wide, the WCAG reflow size)', () => {
+  test.use({ viewport: { width: 320, height: 568 } });
+  test('nothing scrolls sideways, Next stays reachable', async ({ page }) => {
+    for (const path of mainScreens) {
+      await page.goto(path);
+      expect(await scrollsSideways(page), path).toBe(false);
+    }
+    await page.goto(`${guideUrl}2/`);
+    await expect(page.getByRole('link', { name: t('player.next'), exact: true })).toBeInViewport({ ratio: 1 });
+  });
+});
+
+test('text twice as big: nothing is cut off or scrolls sideways', async ({ page }, info) => {
+  // Desktop: browser zoom 200% (half the window in CSS pixels). Phone: a doubled text size on a page sized in rem.
+  const phone = info.project.name === 'phone';
+  if (!phone) await page.setViewportSize({ width: 640, height: 450 });
+  for (const path of mainScreens) {
+    await page.goto(path);
+    if (phone) await page.evaluate(() => (document.documentElement.style.fontSize = '250%'));
+    expect(await scrollsSideways(page), path).toBe(false);
+    const cut = await page.evaluate(() => {
+      const edge = document.documentElement.clientWidth + 1;
+      return [
+        ...document.querySelectorAll<HTMLElement>(
+          'main .button, main .choice, main .who-tile, main h1, main h2, main h3, main p, main li, .stone',
+        ),
+      ]
+        .filter((el) => el.getClientRects().length > 0)
+        .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > edge)
+        .map((el) => el.innerText.trim().slice(0, 30));
+    });
+    expect(cut, path).toEqual([]);
+  }
+});
+
+test('reduced motion: nothing moves for longer than a blink', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto(`${guideUrl}done/`);
+  const longest = await page.evaluate(() =>
+    Math.max(0, ...document.getAnimations().map((a) => Number(a.effect?.getComputedTiming().endTime ?? 0))),
+  );
+  expect(longest).toBeLessThanOrEqual(200);
+  await context.close();
+});

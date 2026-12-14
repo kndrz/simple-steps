@@ -1,0 +1,50 @@
+---
+/** The same links on every page outside a lesson: home, the lessons list and my progress. */
+// The start question belongs to home: "Home" stays marked while it is asked.
+import House from '@lucide/astro/icons/house';
+import BookOpen from '@lucide/astro/icons/book-open';
+import ListChecks from '@lucide/astro/icons/list-checks';
+import { loadConfig } from '../lib/config';
+import { makeT } from '../lib/i18n';
+import { asset, localeHref } from '../lib/urls';
+
+interface Props {
+  lang: string;
+}
+const { lang } = Astro.props;
+const config = loadConfig();
+const t = makeT(lang);
+const siteName = config.siteName[lang] ?? config.siteName[config.defaultLocale];
+const home = localeHref(lang);
+const lessons = localeHref(lang, 'lessons');
+const progress = localeHref(lang, 'progress');
+const here = Astro.url.pathname;
+const atHome = here === home || here === localeHref(lang, 'start');
+// Card, restore and save belong to My progress: it stays marked there.
+const atProgress = ['card', 'restore', 'save'].some((p) => here === localeHref(lang, p));
+---
+<header class="site-header">
+  <a class="brand" href={home}>
+    <img src={asset('favicon.svg')} alt="" width="44" height="44" />
+    <span>{siteName}</span>
+  </a>
+  <nav aria-label={t('nav.main')}>
+    <ul class="nav-list">
+      <li>
+        <a href={home} aria-current={here === home ? 'page' : atHome ? 'true' : undefined}>
+          <House class="icon" />{t('nav.home')}
+        </a>
+      </li>
+      <li>
+        <a href={lessons} aria-current={here.startsWith(lessons) ? 'page' : undefined}>
+          <BookOpen class="icon" />{t('nav.lessons')}
+        </a>
+      </li>
+      <li>
+        <a href={progress} aria-current={here === progress ? 'page' : atProgress ? 'true' : undefined}>
+          <ListChecks class="icon" />{t('nav.progress')}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>

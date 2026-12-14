@@ -1,0 +1,261 @@
+---
+/**
+ * "Save my progress": email → 6-digit code → logged in (only built when the backend is on).
+ * No passwords, no magic links. The login key stays in this browser's storage (no cookies).
+ */
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Check from '@lucide/astro/icons/check';
+import Download from '@lucide/astro/icons/download';
+import LogOut from '@lucide/astro/icons/log-out';
+import Mail from '@lucide/astro/icons/mail';
+import RefreshCw from '@lucide/astro/icons/refresh-cw';
+import Send from '@lucide/astro/icons/send';
+import Base from '../../layouts/Base.astro';
+import ConfirmDelete from '../../components/ConfirmDelete.astro';
+import PageData from '../../components/PageData.astro';
+import { loadConfig } from '../../lib/config';
+import { makeT, stringsFor } from '../../lib/i18n';
+import { localePaths } from '../../lib/paths';
+import { langOf, localeHref } from '../../lib/urls';
+
+export function getStaticPaths() {
+  const c = loadConfig();
+  return c.features.progressSync && c.features.emailCodeLogin ? localePaths() : [];
+}
+
+const lang = langOf(Astro.params.lang);
+const config = loadConfig();
+const t = makeT(lang);
+const siteName = config.siteName[lang] ?? config.siteName[config.defaultLocale] ?? '';
+---
+<Base lang={lang} title={t('save.title')} description={t('save.intro')}>
+  <h1>{t('save.title')}</h1>
+  <noscript><p class="note">{t('progress.needsJs')}</p></noscript>
+
+  <section data-step="email" hidden>
+    <p class="lead measure">{t('save.intro')}</p>
+    <p class="measure">{t('save.why')}</p>
+    <form data-email-form novalidate>
+      <div class="field">
+        <label for="email">{t('save.emailLabel')}</label>
+        <p class="hint" id="email-hint">{t('save.emailHint')}</p>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          inputmode="email"
+          autocomplete="email"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+          aria-describedby="email-hint email-error"
+        />
+        <p class="error" id="email-error" hidden></p>
+      </div>
+      <p class="form-actions"><button type="submit" class="button"><Send class="icon" />{t('save.send')}</button></p>
+    </form>
+    <p class="hint measure">{t('save.privacy')} <a href={localeHref(lang, 'privacy')}>{t('save.privacyLink')}</a></p>
+  </section>
+
+  <section data-step="code" hidden>
+    <h2><Mail class="icon" />{t('save.codeTitle')}</h2>
+    <p class="measure" data-sent data-template={t('save.sent', { site: siteName })}></p>
+    <form data-code-form novalidate>
+      <div class="field">
+        <label for="code">{t('save.codeLabel')}</label>
+        <input
+          id="code"
+          name="code"
+          class="code-input"
+          type="text"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="9"
+          required
+          aria-describedby="code-error"
+        />
+        <p class="error" id="code-error" hidden></p>
+      </div>
+      <p class="form-actions"><button type="submit" class="button"><Check class="icon" />{t('save.check')}</button></p>
+    </form>
+    <p class="hint measure">{t('save.notArrived')}</p>
+    <div class="button-stack">
+      <button type="button" class="button button-secondary" data-resend><RefreshCw class="icon" />{t('save.resend')}</button>
+      <button type="button" class="button button-secondary" data-other-email>{t('save.otherEmail')}</button>
+    </div>
+  </section>
+
+  <section data-step="done" hidden>
+    <h2>{t('save.doneTitle')}</h2>
+    <p class="measure">{t('save.doneText')}</p>
+    <p><a class="button button-giant" href={localeHref(lang, 'lessons')}>{t('save.toLessons')}<ArrowRight class="icon icon-dir" /></a></p>
+  </section>
+
+  <section data-step="account" hidden>
+    <h2>{t('progress.account')}</h2>
+    <p class="measure">{t('save.signedIn')}</p>
+    <div class="button-stack">
+      <button type="button" class="button" data-sync><RefreshCw class="icon" />{t('save.syncNow')}</button>
+      <button type="button" class="button button-secondary" data-download><Download class="icon" />{t('progress.download')}</button>
+      <button type="button" class="button button-secondary" data-sign-out><LogOut class="icon" />{t('save.signOut')}</button>
+    </div>
+    <ConfirmDelete
+      name="account"
+      label={t('save.deleteAccount')}
+      question={t('save.deleteAsk', { months: config.legal.inactiveAccountMonths })}
+      yes={t('save.deleteYes')}
+      no={t('progress.cancel')}
+    />
+  </section>
+
+  <p class="status" role="status" aria-live="polite" data-status hidden></p>
+  <PageData id="page-strings" data={stringsFor(lang, ['save', 'progress'])} />
+</Base>
+<script>
+  import { clientSettings, SyncError, syncAdapter, syncNow, type ProgressSyncAdapter } from '../../lib/progress';
+  import { $, busy, confirmButton, downloadJson, fieldError, fmt, must, pageData, say, showOnly } from '../../lib/client/ui';
+  import { exportMyData } from '../../lib/client/data';
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const s = pageData<Record<string, any>>('page-strings');
+  const sync = syncAdapter();
+  const status = $('[data-status]');
+  const steps = {
+    email: $('[data-step="email"]'),
+    code: $('[data-step="code"]'),
+    done: $('[data-step="done"]'),
+    account: $('[data-step="account"]'),
+  };
+  const sections = Object.values(steps);
+  const emailInput = $<HTMLInputElement>('#email');
+  const codeInput = $<HTMLInputElement>('#code');
+  const emailError = $('#email-error');
+  const codeError = $('#code-error');
+  let email = '';
+
+  /** Plain-language text for what went wrong. */
+  function message(err: unknown): string {
+    const e = err instanceof SyncError ? err : new SyncError('server');
+    const key = { 'too-many': 'tooMany', 'mail-off': 'mailOff' }[e.reason] ?? e.reason;
+    return fmt(s.save.err[key] ?? s.save.err.server, {
+      left: Number(e.detail.left ?? 0),
+      seconds: Number(e.detail.seconds ?? 60),
+    });
+  }
+
+  const looksLikeEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+
+  async function main(sync: ProgressSyncAdapter) {
+    const sendCode = (button: HTMLButtonElement) => busy(button, s.save.busy, () => sync.requestCode(email));
+    const signedIn = await sync.isSignedIn();
+    showOnly(sections, signedIn ? steps.account : steps.email);
+    if (signedIn) void sync.refresh().catch(() => {});
+
+    $<HTMLFormElement>('[data-email-form]').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      say(status, '');
+      email = emailInput.value.trim().replace(/\s+/g, '');
+      if (!looksLikeEmail(email)) {
+        fieldError(emailInput, emailError, s.save.err.email);
+        emailInput.focus();
+        return;
+      }
+      fieldError(emailInput, emailError, '');
+      try {
+        await sendCode((ev.submitter as HTMLButtonElement) ?? $('[data-email-form] button'));
+        const sent = $('[data-sent]');
+        sent.textContent = fmt(must(sent.dataset.template, 'data-template'), { email });
+        codeInput.value = '';
+        fieldError(codeInput, codeError, '');
+        showOnly(sections, steps.code);
+        codeInput.focus();
+      } catch (err) {
+        const reason = err instanceof SyncError ? err.reason : '';
+        if (reason === 'email') {
+          fieldError(emailInput, emailError, message(err));
+          emailInput.focus();
+        } else say(status, message(err), 'error');
+      }
+    });
+
+    $<HTMLFormElement>('[data-code-form]').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      say(status, '');
+      const code = codeInput.value.replace(/\D/g, '');
+      if (code.length !== 6) {
+        fieldError(codeInput, codeError, s.save.err.format);
+        codeInput.focus();
+        return;
+      }
+      const button = (ev.submitter as HTMLButtonElement) ?? $('[data-code-form] button');
+      try {
+        await busy(button, s.save.busy, async () => {
+          await sync.verifyCode(email, code);
+          await syncNow(); // device progress joins the account (union), then both sides match
+        });
+        showOnly(sections, steps.done);
+      } catch (err) {
+        if (err instanceof SyncError && ['wrong', 'tries', 'expired', 'format'].includes(err.reason)) {
+          fieldError(codeInput, codeError, message(err));
+          codeInput.focus();
+        } else if (await sync.isSignedIn()) {
+          showOnly(sections, steps.done); // logged in; the first sync retries on the next page
+        } else say(status, message(err), 'error');
+      }
+    });
+
+    $<HTMLButtonElement>('[data-resend]').addEventListener('click', async (ev) => {
+      try {
+        await sendCode(ev.currentTarget as HTMLButtonElement);
+        fieldError(codeInput, codeError, '');
+        say(status, s.save.resent, 'ok');
+        codeInput.focus();
+      } catch (err) {
+        say(status, message(err), 'error');
+      }
+    });
+
+    $<HTMLButtonElement>('[data-other-email]').addEventListener('click', () => {
+      say(status, '');
+      showOnly(sections, steps.email);
+      emailInput.focus();
+    });
+
+    $<HTMLButtonElement>('[data-sync]').addEventListener('click', async (ev) => {
+      try {
+        await busy(ev.currentTarget as HTMLButtonElement, s.save.busy, syncNow);
+        say(status, s.save.synced, 'ok');
+      } catch (err) {
+        if (!(await sync.isSignedIn())) showOnly(sections, steps.email);
+        say(status, message(err), 'error');
+      }
+    });
+
+    $<HTMLButtonElement>('[data-download]').addEventListener('click', async () => {
+      try {
+        downloadJson(`${clientSettings().siteId}-my-data-${new Date().toISOString().slice(0, 10)}.json`, await exportMyData());
+      } catch (err) {
+        say(status, message(err), 'error');
+      }
+    });
+
+    $<HTMLButtonElement>('[data-sign-out]').addEventListener('click', async () => {
+      await sync.signOut();
+      showOnly(sections, steps.email);
+      say(status, s.save.signedOut, 'ok');
+    });
+
+    confirmButton($('[data-confirm-root="account"]'), async () => {
+      try {
+        await sync.deleteAccount();
+        showOnly(sections, steps.email);
+        say(status, s.save.accountDeleted, 'ok');
+      } catch (err) {
+        say(status, message(err), 'error');
+      }
+    });
+  }
+
+  if (sync) void main(sync);
+  else say(status, s.save.err.server, 'error');
+</script>

@@ -1,0 +1,499 @@
+/*
+ * The lesson player: one step per screen.
+ * Phone: lesson name, "Step 3 of 8" + stones, title, picture or video, text, the "I did it" tick,
+ * then Back / Next stuck to the bottom of the screen. Wide screens: picture left, the rest right,
+ * so a step fits without scrolling.
+ */
+/* Tab or a jump never leaves the thing in focus hidden under the Back / Next keys. */
+html.has-bottom-keys {
+  scroll-padding-bottom: 7rem;
+}
+.kind-player .frame {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.kind-player main {
+  display: flex;
+  flex-direction: column;
+  padding-block: 0;
+}
+
+.player-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-3);
+  width: 100%;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding: var(--s-3) var(--gutter) var(--s-2);
+}
+
+.player {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: 'head' 'body' 'nav';
+  column-gap: var(--s-6);
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+.player.has-media {
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: 'head' 'media' 'body' 'nav';
+}
+.player-head {
+  grid-area: head;
+}
+.player-media {
+  grid-area: media;
+}
+.player-body {
+  grid-area: body;
+  padding-bottom: var(--s-4);
+}
+
+.lesson-name {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.step-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  margin: var(--s-1) 0 var(--s-4);
+}
+.step-count {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 750;
+}
+.step-progress .stones {
+  flex: 1 1 10rem;
+}
+.player-head h1 {
+  margin-bottom: var(--s-4);
+}
+.step-text {
+  font-size: var(--t-read);
+}
+.step-text > :last-child {
+  margin-bottom: var(--s-4);
+}
+
+/* ---- Back / Next: always the same place ---- */
+.player-nav {
+  grid-area: nav;
+  position: sticky;
+  bottom: 0;
+  /* Stuck to the bottom of the screen only while the screen is at least 24 lines of text tall.
+     On a phone held sideways, or with very big text, the keys would cover the lesson, so there
+     they wait at the end of the step instead (a far-away "bottom" switches the sticking off). */
+  bottom: min(0px, calc((100vh - 24rem) * 100));
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap; /* very big text: Back above Next, both still whole */
+  gap: var(--s-3);
+  padding: var(--s-3) 0 calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
+  border-top: var(--bw) solid var(--line);
+  background: var(--paper);
+}
+.player-nav .button {
+  min-height: 3.6rem; /* 72px */
+  padding-inline: var(--s-3);
+}
+.player-nav .button[rel='next'] {
+  flex-grow: 1.5;
+}
+
+/* Keys that share a row equally go to the next row when their words no longer fit (very big text). */
+.player-nav .button,
+.zoom-bar .button {
+  flex: 1 1 0;
+  min-width: min-content;
+  overflow-wrap: break-word;
+}
+
+/* ---- Picture: one big key that opens it bigger ---- */
+.step-figure,
+.step-video {
+  margin: 0 0 var(--s-4);
+}
+.zoom-link {
+  display: block;
+  margin-bottom: var(--edge);
+  border: var(--bw) solid var(--key-line);
+  border-radius: var(--r-2);
+  box-shadow: 0 var(--edge) 0 var(--key-line);
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    transform var(--dur-1) var(--ease-out),
+    box-shadow var(--dur-1) var(--ease-out);
+}
+.zoom-link:focus-visible {
+  outline-offset: 0.4rem;
+  border-radius: var(--r-2);
+}
+.zoom-link:active {
+  transform: translateY(var(--edge));
+  box-shadow: 0 0 0 var(--key-line);
+}
+.zoom-link img {
+  display: block;
+  width: 100%;
+  max-height: 46vh;
+  object-fit: contain;
+  background: var(--sunken);
+}
+.zoom-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 2.8rem;
+  padding: var(--s-1) var(--s-4);
+  border-top: var(--bw) solid var(--key-line);
+  font-weight: 700;
+}
+.zoom-link:hover .zoom-hint {
+  background: var(--sunken);
+}
+/* Trademark / source line under another company's screenshot. Quiet, never smaller. */
+.figure-credit {
+  margin: var(--s-2) 0 0;
+  color: var(--ink-soft);
+  font-size: var(--t-body);
+}
+
+.zoom {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+}
+.zoom[open] {
+  display: flex;
+  flex-direction: column;
+  animation: fade-in var(--dur-3) var(--ease-out) both;
+}
+.zoom-scroll {
+  flex: 1 1 auto;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--sunken);
+}
+.zoom-scroll:focus-visible {
+  outline-offset: -0.3rem;
+}
+.zoom-scroll img {
+  display: block;
+  flex: 0 0 auto;
+  max-width: none;
+  margin: auto; /* centred while it is smaller than the screen, never cut off when bigger */
+}
+.zoom-scroll.is-fit img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.zoom-bar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
+  border-top: var(--bw) solid var(--line);
+}
+.zoom-bar .button {
+  flex-direction: column;
+  gap: 0.2rem;
+  max-width: 16rem;
+  padding-inline: var(--s-2);
+  font-size: var(--t-body);
+}
+
+/* ---- Video ---- */
+.video-frame {
+  position: relative;
+  margin-bottom: var(--s-3);
+  border-radius: var(--r-2);
+  background: var(--video-bg);
+  line-height: 0;
+  overflow: hidden;
+}
+.video-frame video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--video-bg);
+}
+.video-frame video:not([controls]) {
+  cursor: pointer;
+}
+.video-frame video::cue {
+  font-family: var(--font);
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+.video-badge {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  margin: auto;
+  border: var(--bw) solid var(--key-line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  pointer-events: none;
+}
+.video-badge .icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-inline-start: 0.25rem;
+}
+.is-playing .video-badge {
+  display: none;
+}
+.video-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: 0.4rem;
+  border: 0;
+  background: transparent;
+  color: var(--marker);
+  appearance: none;
+  pointer-events: none;
+}
+.video-progress::-webkit-progress-bar {
+  background: transparent;
+}
+.video-progress::-webkit-progress-value {
+  background: var(--marker);
+}
+.video-progress::-moz-progress-bar {
+  background: var(--marker);
+}
+.step-video .button-row {
+  margin-bottom: 0;
+}
+/* Side by side where both labels fit on one line, otherwise one above the other. */
+.step-video .button {
+  flex: 1 1 auto;
+  padding-inline: var(--s-3);
+}
+.when-playing,
+.is-playing .when-paused {
+  display: none;
+}
+.is-playing .when-playing {
+  display: block;
+}
+
+/* ---- "I did it": a tick like on a paper list ---- */
+.tick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--target);
+  margin: var(--s-5) 0 calc(var(--s-2) + var(--edge));
+  padding: var(--s-2) var(--s-4);
+}
+.tick input {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.tick-frame {
+  position: absolute;
+  inset: 0;
+  border: var(--bw) solid var(--key-line);
+  border-radius: var(--r-2);
+  box-shadow: 0 var(--edge) 0 var(--key-line);
+  background: var(--card);
+  transition: background-color var(--dur-2) var(--ease-out);
+}
+.tick-box,
+.tick label,
+.tick-praise {
+  position: relative;
+  z-index: 1;
+}
+.tick-box {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: var(--bw) solid var(--key-line);
+  border-radius: var(--r-1);
+  background: var(--paper);
+  color: transparent;
+}
+.tick-box .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+.tick label {
+  font-size: var(--t-button);
+  font-weight: 750;
+}
+.tick-praise {
+  margin-inline-start: auto;
+  color: var(--done-ink);
+  font-size: var(--t-button);
+  font-weight: 750;
+}
+.tick input:checked ~ .tick-frame {
+  background: var(--done-soft);
+}
+.tick input:checked ~ .tick-box {
+  border-color: var(--done);
+  background: var(--done);
+  color: var(--on-done);
+}
+.tick input:checked ~ label {
+  color: var(--done-ink);
+}
+.tick input:hover ~ .tick-box {
+  border-width: 0.2rem;
+}
+.tick input:focus-visible ~ .tick-frame {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.4rem;
+}
+
+/* ---- "Stuck?" help: a plain section, or (with JavaScript) a sheet over the step ---- */
+.help {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+  padding-block: var(--s-6);
+}
+.help h2:focus {
+  outline: none;
+}
+.help-actions {
+  display: grid;
+  gap: var(--s-5);
+  margin: var(--s-5) 0;
+  padding: 0;
+  list-style: none;
+}
+.help-actions .button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: start;
+}
+.help-actions .hint {
+  margin: var(--s-2) 0 0;
+}
+.help-status {
+  margin: var(--s-2) 0 0;
+  color: var(--done-ink);
+  font-weight: 700;
+}
+.help-status:empty {
+  display: none;
+}
+.help-close {
+  margin: 0;
+}
+.help-close .button {
+  width: 100%;
+}
+.sheet {
+  width: 100%;
+  max-width: 34rem;
+  max-height: 100vh;
+  max-height: 100dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-3) var(--r-3) 0 0;
+  background: var(--paper);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.sheet[open] {
+  animation: sheet-up var(--dur-4) var(--ease-out) both;
+}
+.sheet-inner {
+  padding: var(--s-5) var(--gutter) calc(var(--s-5) + env(safe-area-inset-bottom, 0px));
+}
+.sheet .help {
+  padding: 0;
+}
+
+@media (min-width: 40em) {
+  .zoom-bar .button {
+    flex-direction: row;
+    gap: 0.55em;
+    font-size: var(--t-button);
+  }
+  .sheet {
+    margin: auto;
+    border-radius: var(--r-3);
+  }
+  .sheet[open] {
+    animation-name: rise-in;
+    animation-duration: var(--dur-3);
+  }
+}
+
+/* Wide screens: picture left, words and keys right. */
+@media (min-width: 62em) {
+  .player.has-media {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'media head'
+      'media body'
+      'media nav';
+    max-width: none;
+    padding-top: var(--s-4);
+  }
+  .player-media {
+    align-self: start;
+    position: sticky;
+    top: var(--s-4);
+  }
+  .zoom-link img {
+    max-height: calc(100vh - 14rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet[open],
+  .zoom[open] {
+    animation-name: fade-in;
+  }
+  .zoom-link:active {
+    transform: none;
+  }
+}

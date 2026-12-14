@@ -1,0 +1,149 @@
+---
+/**
+ * "My progress": what is done, print the card, save with email, download or delete my data.
+ * Lists the lessons that have steps to follow (drafts have none, so nothing to track).
+ */
+import CircleCheck from '@lucide/astro/icons/circle-check';
+import CircleDashed from '@lucide/astro/icons/circle-dashed';
+import Download from '@lucide/astro/icons/download';
+import Footprints from '@lucide/astro/icons/footprints';
+import Mail from '@lucide/astro/icons/mail';
+import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
+import Printer from '@lucide/astro/icons/printer';
+import QrCode from '@lucide/astro/icons/qr-code';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+import Base from '../../layouts/Base.astro';
+import ConfirmDelete from '../../components/ConfirmDelete.astro';
+import PageData from '../../components/PageData.astro';
+import { loadConfig } from '../../lib/config';
+import { fill, lessonsFor } from '../../lib/content';
+import { makeT, stringsFor } from '../../lib/i18n';
+import { localePaths } from '../../lib/paths';
+import { langOf, localeHref } from '../../lib/urls';
+
+export const getStaticPaths = localePaths;
+
+const lang = langOf(Astro.params.lang);
+const config = loadConfig();
+const t = makeT(lang);
+const lessons = (await lessonsFor(lang)).filter((l) => !l.data.draft);
+const emailLogin = config.features.progressSync && config.features.emailCodeLogin;
+---
+<Base lang={lang} title={t('progress.title')} description={t('progress.intro')}>
+  <h1>{t('progress.title')}</h1>
+  <p class="lead measure">{t('progress.intro')}</p>
+  <noscript><p class="note">{t('progress.needsJs')}</p></noscript>
+
+  <div data-progress-page hidden>
+    <p class="progress-summary" data-summary></p>
+    <ul class="progress-list">
+      {
+        lessons.map((l) => (
+          <li class="progress-row" data-lesson-id={l.slug} data-steps={l.data.steps.length} data-state="new" lang={l.fallback ? l.lang : undefined}>
+            <a href={localeHref(lang, 'lessons', l.slug)}>{fill(l.data.title, l.lang, l.source)}</a>
+            <span class="progress-state" lang={lang}>
+              <CircleCheck class="icon" data-icon="done" />
+              <Footprints class="icon" data-icon="started" />
+              <CircleDashed class="icon" data-icon="new" />
+              <span data-state-text>{t('progress.notStarted')}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="measure">{t('progress.onDevice')}</p>
+
+    <section class="panel" aria-labelledby="other-device">
+      <h2 id="other-device"><MonitorSmartphone class="icon" />{t('progress.otherDevice')}</h2>
+      <p>{t('progress.otherDeviceText')}</p>
+      <p data-saved-as hidden class="status" data-kind="ok">{t('progress.savedAs')}</p>
+      <div class="button-stack">
+        <a class="button" href={localeHref(lang, 'card')}><Printer class="icon" />{t('progress.print')}</a>
+        {
+          emailLogin && (
+            <a class="button button-secondary" href={localeHref(lang, 'save')} data-save-link data-account={t('progress.account')}>
+              <Mail class="icon" />
+              <span data-save-text>{t('progress.save')}</span>
+            </a>
+          )
+        }
+        <a class="button button-secondary" href={localeHref(lang, 'restore')}><QrCode class="icon" />{t('progress.restore')}</a>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="your-data">
+      <h2 id="your-data"><ShieldCheck class="icon" />{t('progress.yourData')}</h2>
+      <p class="hint">{t('progress.downloadHint')}</p>
+      <div class="button-stack">
+        <button type="button" class="button button-secondary" data-download><Download class="icon" />{t('progress.download')}</button>
+      </div>
+      <ConfirmDelete
+        name="device"
+        label={t('progress.deleteDevice')}
+        question={t('progress.deleteDeviceAsk')}
+        yes={t('progress.deleteDeviceYes')}
+        no={t('progress.cancel')}
+      />
+      <p class="status" role="status" data-status hidden></p>
+    </section>
+  </div>
+  <PageData id="page-strings" data={stringsFor(lang, ['progress', 'save'])} />
+</Base>
+<script>
+  import { clientSettings, progressStore, syncAdapter } from '../../lib/progress';
+  import { $, confirmButton, downloadJson, fmt, must, pageData, say } from '../../lib/client/ui';
+  import { exportMyData } from '../../lib/client/data';
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const s = pageData<Record<string, any>>('page-strings');
+  const page = $('[data-progress-page]');
+  const status = $('[data-status]');
+  page.hidden = false;
+
+  function render() {
+    const progress = progressStore().get();
+    const items = [...page.querySelectorAll<HTMLElement>('[data-lesson-id]')];
+    let done = 0;
+    for (const li of items) {
+      const p = progress.lessons[li.dataset.lessonId!];
+      const text = $('[data-state-text]', li);
+      const total = Number(li.dataset.steps);
+      if (p?.finishedAt) {
+        done++;
+        li.dataset.state = 'done';
+        text.textContent = s.progress.done;
+      } else if (p?.seenSteps.length) {
+        li.dataset.state = 'started';
+        text.textContent = fmt(s.progress.stepsSeen, { n: Math.min(p.seenSteps.length, total), total });
+      } else {
+        li.dataset.state = 'new';
+        text.textContent = s.progress.notStarted;
+      }
+    }
+    $('[data-summary]').textContent = fmt(s.progress.summary, { done, total: items.length });
+  }
+  render();
+
+  const sync = syncAdapter();
+  const saveLink = page.querySelector<HTMLAnchorElement>('[data-save-link]');
+  void sync?.isSignedIn().then((yes) => {
+    if (!yes) return;
+    $('[data-saved-as]').hidden = false;
+    if (saveLink) $('[data-save-text]', saveLink).textContent = must(saveLink.dataset.account, 'data-account');
+  });
+
+  $<HTMLButtonElement>('[data-download]').addEventListener('click', async () => {
+    try {
+      const data = await exportMyData();
+      downloadJson(`${clientSettings().siteId}-my-data-${new Date().toISOString().slice(0, 10)}.json`, data);
+    } catch {
+      say(status, s.save.err.network, 'error');
+    }
+  });
+
+  confirmButton($('[data-confirm-root="device"]'), () => {
+    progressStore().reset();
+    render();
+    say(status, s.progress.deletedDevice, 'ok');
+  });
+</script>

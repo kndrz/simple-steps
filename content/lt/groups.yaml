@@ -1,0 +1,17 @@
+# Pamokų sąrašo grupės – tokia tvarka, kokia jos rodomos.
+# Pamoka priskiriama grupei eilute „group: <id>“; grupės viduje tvarką lemia „order“.
+# id visose kalbose turi būti tie patys. icon – vienas iš:
+# door-open, wrench, shield-check, book-open, lightbulb, house.
+groups:
+  - id: start
+    title: Pirmieji žingsniai
+    summary: Pagrindai ir pirmieji klausimai dirbtiniam intelektui.
+    icon: door-open
+  - id: work
+    title: Dirbtinis intelektas darbui
+    summary: Sugedusi detalė, kainos pasiūlymas, kliento žinutė, sutartis.
+    icon: wrench
+  - id: safe
+    title: Saugumas
+    summary: Slaptažodžiai, sukčiai ir kaip pasitikrinti įtartiną žinutę.
+    icon: shield-check

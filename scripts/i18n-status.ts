@@ -1,0 +1,163 @@
+#!/usr/bin/env node
+/**
+ * What is translated, per language:
+ *
+ *   npm run i18n:status                       table + details
+ *   npm run i18n:status -- --lang es          one language
+ *   npm run i18n:status -- --json             for scripts
+ *   npm run i18n:status -- --mark es/01-email after updating a translation: point its
+ *                                             translatedFrom.rev at the source's latest commit
+ *
+ * UI keys are compared with locales/en.json (the template). A lesson is "missing" in a language
+ * when another language has it; "outdated" when its source text (translatedFrom: { lang, rev })
+ * changed since that commit; "untracked" when it has no translatedFrom (written there first, or
+ * translated before the field existed). Never fails: it is a to-do list, not a gate.
+ */
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parseArgs } from 'node:util';
+import { flatKeys, type Strings } from '../src/lib/strings.ts';
+import {
+  contentLangs,
+  lastCommit,
+  lessonFile,
+  lessonIds,
+  LOCALE_CODE,
+  readLesson,
+  setFrontMatter,
+  splitFrontMatter,
+  translationFreshness,
+} from './lib/lessons.ts';
+
+export interface LangStatus {
+  lang: string;
+  ui: { missing: string[]; extra: string[] };
+  lessons: {
+    published: string[];
+    unpublished: { id: string; status: string }[];
+    missing: string[];
+    outdated: { id: string; from: string; rev: string }[];
+    unknown: { id: string; from: string; rev: string }[];
+    untracked: string[];
+  };
+  /** Pages (privacy, terms …) that are not published yet. */
+  pagesUnpublished: string[];
+}
+
+export function i18nStatus(root = '.', template = 'en'): LangStatus[] {
+  const localeDir = join(root, 'locales');
+  const uiLangs = existsSync(localeDir)
+    ? readdirSync(localeDir)
+        .filter((f) => f.endsWith('.json'))
+        .map((f) => f.replace(/\.json$/, ''))
+    : [];
+  const read = (lang: string): Strings => JSON.parse(readFileSync(join(localeDir, `${lang}.json`), 'utf8'));
+  const reference = uiLangs.includes(template) ? flatKeys(read(template)) : [];
+  const langs = [...new Set([...uiLangs, ...contentLangs(root)])].filter((l) => LOCALE_CODE.test(l)).sort();
+  const allIds = new Set(contentLangs(root).flatMap((l) => lessonIds(l, root)));
+
+  return langs.map((lang) => {
+    const keys = uiLangs.includes(lang) ? flatKeys(read(lang)) : [];
+    const status: LangStatus = {
+      lang,
+      ui: { missing: reference.filter((k) => !keys.includes(k)), extra: keys.filter((k) => !reference.includes(k)) },
+      lessons: { published: [], unpublished: [], missing: [], outdated: [], unknown: [], untracked: [] },
+      pagesUnpublished: [],
+    };
+    const pagesDir = join(root, 'content', lang, 'pages');
+    for (const name of existsSync(pagesDir) ? readdirSync(pagesDir).filter((f) => f.endsWith('.md')) : []) {
+      const front = splitFrontMatter(readFileSync(join(pagesDir, name), 'utf8'))?.front ?? '';
+      const state = /^status:\s*(\w+)/m.exec(front)?.[1];
+      if (state && state !== 'published') status.pagesUnpublished.push(name.replace(/\.md$/, ''));
+    }
+    const ids = lessonIds(lang, root);
+    status.lessons.missing = [...allIds].filter((id) => !ids.includes(id)).sort();
+    for (const id of ids) {
+      const { data } = readLesson(lang, id, root);
+      const state = typeof data.status === 'string' ? data.status : 'published';
+      if (state === 'published') status.lessons.published.push(id);
+      else status.lessons.unpublished.push({ id, status: state });
+      const from = data.translatedFrom as { lang?: string; rev?: string } | undefined;
+      if (!from?.lang || !from.rev) {
+        status.lessons.untracked.push(id);
+        continue;
+      }
+      const fresh = translationFreshness(from.lang, id, String(from.rev), root);
+      if (fresh === 'outdated') status.lessons.outdated.push({ id, from: from.lang, rev: String(from.rev) });
+      if (fresh === 'unknown') status.lessons.unknown.push({ id, from: from.lang, rev: String(from.rev) });
+    }
+    return status;
+  });
+}
+
+/** After updating a translation: translatedFrom.rev = the source lesson's latest commit. */
+export function markTranslated(lang: string, id: string, root = '.'): string {
+  const file = readLesson(lang, id, root);
+  const from = file.data.translatedFrom as { lang?: string } | undefined;
+  if (!from?.lang) throw new Error(`${file.path} has no translatedFrom.lang: add "translatedFrom: { lang: en, rev: … }" first`);
+  const rev = lastCommit(lessonFile(from.lang, id), root);
+  if (!rev) throw new Error(`content/${from.lang}/lessons/${id}/index.md is not committed yet: commit the source first`);
+  writeFileSync(file.path, setFrontMatter(file.text, { translatedFrom: { lang: from.lang, rev } }));
+  return rev;
+}
+
+function table(rows: LangStatus[]): string {
+  const head = ['language', 'UI missing', 'UI extra', 'published', 'draft/review', 'missing', 'outdated', 'untracked'];
+  const body = rows.map((r) =>
+    [
+      r.lang,
+      r.ui.missing.length,
+      r.ui.extra.length,
+      r.lessons.published.length,
+      r.lessons.unpublished.length,
+      r.lessons.missing.length,
+      r.lessons.outdated.length + (r.lessons.unknown.length ? ` (+${r.lessons.unknown.length}?)` : ''),
+      r.lessons.untracked.length,
+    ].map(String),
+  );
+  const widths = head.map((h, i) => Math.max(h.length, ...body.map((b) => b[i]?.length ?? 0)));
+  const line = (cells: string[]) => `| ${cells.map((c, i) => c.padEnd(widths[i] ?? 0)).join(' | ')} |`;
+  return [line(head), `|${widths.map((w) => '-'.repeat(w + 2)).join('|')}|`, ...body.map(line)].join('\n');
+}
+
+function main() {
+  const { values } = parseArgs({
+    options: { lang: { type: 'string' }, json: { type: 'boolean', default: false }, mark: { type: 'string' } },
+  });
+  if (values.mark) {
+    const [lang, id] = values.mark.split('/');
+    if (!lang || !id) throw new Error('--mark <lang>/<lesson-id>, e.g. --mark es/01-email');
+    console.log(`i18n:status: ${lang}/${id} now matches its source at ${markTranslated(lang, id)}`);
+    return;
+  }
+  const rows = i18nStatus().filter((r) => !values.lang || r.lang === values.lang);
+  if (values.json) {
+    console.log(JSON.stringify(rows, null, 2));
+    return;
+  }
+  console.log(table(rows));
+  for (const r of rows) {
+    const notes = [
+      ...r.ui.missing.map((k) => `UI key missing: ${k}`),
+      ...r.ui.extra.map((k) => `UI key not in en.json: ${k}`),
+      ...r.lessons.missing.map((id) => `lesson missing: ${id}`),
+      ...r.lessons.unpublished.map((l) => `lesson ${l.status}: ${l.id}`),
+      ...r.pagesUnpublished.map((p) => `page not published: ${p}`),
+      ...r.lessons.outdated.map(
+        (l) =>
+          `lesson outdated: ${l.id} (content/${l.from}/lessons/${l.id} changed since ${l.rev}; after updating: --mark ${r.lang}/${l.id})`,
+      ),
+      ...r.lessons.unknown.map((l) => `lesson source unknown: ${l.id} (commit ${l.rev} of ${l.from} not found in this git history)`),
+    ];
+    if (notes.length) console.log(`\n${r.lang}:\n${notes.map((n) => `  - ${n}`).join('\n')}`);
+  }
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  try {
+    main();
+  } catch (e) {
+    console.error(`i18n:status: ${(e as Error).message}`);
+    process.exit(1);
+  }
+}

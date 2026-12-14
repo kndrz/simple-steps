@@ -1,0 +1,38 @@
+---
+/**
+ * "Stuck? Ask a helper": send this step to a family member, or print the whole lesson.
+ * Plain section at the end of the step (works without JavaScript: the top "Stuck?" link jumps here).
+ * With JavaScript it becomes a sheet that opens over the step and closes back to the same place.
+ */
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import Printer from '@lucide/astro/icons/printer';
+import Send from '@lucide/astro/icons/send';
+import { makeT } from '../lib/i18n';
+
+interface Props {
+  lang: string;
+  printHref: string;
+}
+const { lang, printHref } = Astro.props;
+const t = makeT(lang);
+---
+<section id="help" class="help" aria-labelledby="help-title" data-help lang={lang}>
+  <h2 id="help-title" tabindex="-1">{t('help.title')}</h2>
+  <p class="lead">{t('help.text')}</p>
+  <ul class="help-actions">
+    <li data-share-item hidden>
+      <button type="button" class="button button-secondary" data-share data-share-text={t('help.shareText')} data-copied={t('help.copied')}>
+        <Send class="icon" />{t('help.share')}
+      </button>
+      <p class="hint">{t('help.shareHint')}</p>
+      <p class="help-status" role="status" data-share-status></p>
+    </li>
+    <li>
+      <a class="button button-secondary" href={printHref}><Printer class="icon" />{t('help.print')}</a>
+      <p class="hint">{t('help.printHint')}</p>
+    </li>
+  </ul>
+  <p class="help-close" data-help-close-row hidden>
+    <button type="button" class="button" data-help-close><ArrowLeft class="icon icon-dir" />{t('help.close')}</button>
+  </p>
+</section>

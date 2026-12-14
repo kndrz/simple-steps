@@ -1,0 +1,7 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "dist-sync", ".fork-test", ".cache", "server", "test-results", "playwright-report"],
+  // Arch S12: `arr[i]` and `record[key]` may be undefined; the code must say what happens then.
+  "compilerOptions": { "noUncheckedIndexedAccess": true }
+}
