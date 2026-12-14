@@ -24,13 +24,13 @@ steps:
     text: |
       On the part or the machine, find the label with words and numbers. It tells more than the part itself.
 
-      Wipe it clean and put light on it. Photograph an error code from straight in front, so that the display does not shine.
+      Clean it and light it well. Photograph an error code directly from the front, so that the display does not reflect the light.
     image:
       src: media/shared/ai/sharp-photo.svg
       alt: On the left a phone shows a blurred photo of a label, which is the wrong way. On the right the photo is sharp, the label is lit and fits in the picture.
   - title: Press the plus sign in the AI app
     text: |
-      Open an AI app such as ChatGPT. You have not used it yet? First go through [the lesson about your first question](lesson:05-first-ai-question).
+      Open an AI app such as ChatGPT. You have not used it yet? First read [the lesson about your first question](lesson:05-first-ai-question).
 
       Next to the text field, press the plus sign **+**.
     image:
@@ -72,7 +72,7 @@ steps:
       alt: Picture coming soon.
   - title: Check before you order
     text: |
-      AI can be wrong. It can mix up two similar parts, or write a part number that does not exist.
+      AI can be wrong. It can confuse two similar parts, or write a part number that does not exist.
 
       Before you order a part, check its number in the maker's catalogue or ask the seller.
     image:

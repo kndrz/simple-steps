@@ -15,8 +15,8 @@ level: intermediate
 short:
   - 'Tell AI the job in your own words: what you will do, the materials, the hours, the price.'
   - 'Ask: "Write a short, clear price quote for a client."'
-  - Check every number yourself. AI does not know your prices, and it can add up wrong.
-  - Copy the text into an email or a message and send it under your own name.
+  - Check every number yourself. AI does not know your prices, and it can make mistakes in sums.
+  - Copy the text into an email or a message and send it in your own name.
   - Invoices have rules in every country. AI writes the words; ask your accountant or the tax office what an invoice must contain.
 steps:
   - title: Note down what you know
@@ -49,7 +49,7 @@ steps:
     text: |
       Compare the text with your notes. Are the amounts, the quantities and the dates the same?
 
-      AI can add up wrong. It can also add things you did not say: a guarantee, a discount or a deadline.
+      AI can make mistakes in sums. It can also add things you did not say: a guarantee, a discount or a deadline.
 
       You found a mistake? Write what to fix, for example: **I did not promise a guarantee, remove it.**
     image:
@@ -67,7 +67,7 @@ steps:
     image:
       src: media/en/09-quote-invoice/coming.webp
       alt: Picture coming soon.
-  - title: Copy it and send it under your own name
+  - title: Copy it and send it in your own name
     text: |
       Under the answer, press the copy sign, two small sheets. Then open your email or your messages and paste the text.
 
@@ -79,11 +79,11 @@ steps:
     text: |
       You can also ask AI to write the text of an invoice. But an invoice has things it must contain, and they depend on how your work is registered.
 
-      Ask your accountant or the tax office what your invoice must contain. AI can get this wrong.
+      Ask your accountant or the tax office what your invoice must contain. AI can be wrong about this.
     image:
       src: media/shared/ai/ask-expert.svg
       alt: A document with a question mark. An arrow points to a person at a desk who answers the question.
     tip: 'Adapt for your country: say who answers questions about invoices, for example the tax office and its phone number.'
     confirm: false
 ---
-You work out the price. AI only puts your notes into a tidy text.
+You calculate the price. AI only turns your notes into a clear text.

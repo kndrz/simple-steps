@@ -15,9 +15,9 @@ level: intermediate
 # capture/manual/10-client-reply.md. Translating: write Copy and Paste in bold as your phone shows them.
 short:
   - Copy the client's message into AI. Leave out names, phone numbers and addresses.
-  - 'Say what you want to answer, as roughly as you like: "Tell him I can come on Thursday, not sooner."'
+  - 'Say what you want to answer, in simple words: "Tell him I can come on Thursday, not sooner."'
   - 'Ask: "Write a polite, short reply." Too soft? Say "firmer".'
-  - Read it before you send it. It goes out under your name.
+  - Read it before you send it. It is sent in your name.
 steps:
   - title: Copy the client's message
     text: |
@@ -66,7 +66,7 @@ steps:
       alt: Picture coming soon.
   - title: Read it and send it yourself
     text: |
-      The reply goes out under your name. Check the dates, the prices and the promises. AI may have added something you did not say.
+      The reply is sent in your name. Check the dates, the prices and the promises. AI may have added something you did not say.
 
       Under the reply, press the copy sign, two small sheets. Paste the text into your message to the client and send it.
     image:

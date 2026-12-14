@@ -18,7 +18,7 @@ short:
   - 'Ask: "Explain this in simple words. What do I have to do, by when, and what does it cost me?"'
   - 'Then ask: "What should I watch out for before I sign?"'
   - Check amounts and dates in the document itself.
-  - For a contract with real money in it, AI is a start, not a lawyer. Ask one before you sign.
+  - For a contract about a lot of money, AI does not replace a lawyer. Ask a lawyer before you sign.
 steps:
   - title: Cover your personal details
     text: |
@@ -35,7 +35,7 @@ steps:
     text: |
       Open an AI app such as ChatGPT ([how to do that](lesson:05-first-ai-question)). Next to the text field, press the plus sign **+** and choose the camera.
 
-      Photograph one page at a time, from straight above, in a bright place. All the text must fit in the picture.
+      Photograph one page at a time, directly from above, in a bright place. All the text must fit in the picture.
     image:
       src: media/en/11-explain-document/coming.webp
       alt: Picture coming soon.
@@ -68,7 +68,7 @@ steps:
       alt: Picture coming soon.
   - title: Check amounts and dates in the document
     text: |
-      AI can be wrong, or leave something out. Ask: **In which clause does it say that?**
+      AI can be wrong, or miss something. Ask: **In which clause does it say that?**
 
       Then find that clause in the document itself. Every amount and every date there must be the same.
     image:

@@ -14,15 +14,15 @@ short:
   - The message hurries you, scares you or promises money? Stop. That is the main sign of a scam.
   - Do not press links in messages you did not expect, about parcels, fines or blocked accounts.
   - A bank, the police or a tax office never ask for a password or a code. Not by phone, not by message.
-  - Not sure? Hang up, find the official number yourself and call that one.
-  - Already paid or said a code? Call your bank at once, then the police.
+  - Not sure? End the call, find the official number yourself and call that number.
+  - Already paid or said a code? Call your bank immediately, then the police.
 steps:
   - title: Three signs of a scam
     text: |
       Scammers write and call everybody, not only you. Three things nearly always show that it is a scam:
 
       1. They hurry you: "now", "within 24 hours".
-      2. They scare you or tempt you: a fine, a blocked account, a prize, money back.
+      2. They scare you or tempt you: a fine, a blocked account, a prize, a refund.
       3. They ask for money, card details, a code, or for you to press a link.
 
       You see one of these signs? Stop.
@@ -32,7 +32,7 @@ steps:
     confirm: false
   - title: A fake message about a parcel
     text: |
-      The most common scam is a message you did not expect. For example: "Your parcel is on hold. Pay 1.99 within 24 hours", and a link.
+      The most common scam is a message you did not expect. For example: "Your parcel has been stopped. Pay 1.99 within 24 hours", and a link.
 
       In the picture: 1 is a sender you do not know, 2 is the hurry, 3 is the link. It opens a fake website that asks for your card details.
 

@@ -16,14 +16,14 @@ level: beginner
 short:
   - Do not press the link, do not call back and do not hurry. Scams always hurry you.
   - 'Copy the message into AI, or describe the call, and ask: "Is this a scam? What are the warning signs?"'
-  - AI can be wrong, both ways. If it is about money, call the bank or the company yourself, on the number from their official website.
+  - AI can be wrong in both directions. If it is about money, call the bank or the company yourself, on the number from their official website.
   - Never give codes or passwords to anyone. Not to a caller, and not to AI either.
 steps:
   - title: First, press nothing
     text: |
       You got a strange message, email or call? Do not press the link, do not answer and do not call back.
 
-      The message will not go away. Checking takes a minute, and scammers count on you being in a hurry.
+      The message stays where it is. Checking takes a minute, and scammers want you to hurry.
     image:
       src: media/shared/safety/scam-message.svg
       alt: A message on a phone. The number 1 marks an unknown sender, 2 marks a line with a clock, 3 marks a blue link with a red cross next to it.
@@ -40,7 +40,7 @@ steps:
       alt: A message on a phone with a finger held on it. In the menu that appeared above it, the copy sign with two small sheets is circled.
   - title: Paste the text into the AI app
     text: |
-      Open an AI app such as ChatGPT. You have not used it yet? First go through [the lesson about your first question](lesson:05-first-ai-question).
+      Open an AI app such as ChatGPT. You have not used it yet? First read [the lesson about your first question](lesson:05-first-ai-question).
 
       Hold your finger in the text field and choose **Paste**.
     image:
@@ -68,7 +68,7 @@ steps:
     confirm: false
   - title: When it is about money, check for yourself
     text: |
-      AI cannot see who really sent the message. It can be wrong both ways. It can call a real message a scam, and a scam a real message.
+      AI cannot see who really sent the message. It can be wrong in both directions. It can call a real message a scam, and a scam a real message.
 
       If the message is about money, call the bank or the company yourself. Take the number from your card or from the official website, not from the message.
     image:
