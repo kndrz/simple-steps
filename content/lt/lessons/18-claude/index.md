@@ -1,0 +1,150 @@
+---
+# Facts checked 2026-12-14 on Anthropic's help pages (not learner text):
+# - A phone number is required for every new account: a six-digit code by text message, "Verify code",
+#   the number cannot be changed later: https://support.claude.com/en/articles/8287232
+# - 18 or older: https://support.claude.com/en/articles/15171100-age-assurance-on-claude
+# - Voice mode on every plan, the free one included: on the web a sound wave symbol in the lower right
+#   corner of the chat window and "Stop"; in the phone app the sound wave symbol next to the microphone;
+#   spoken language under Settings > Capabilities > Voice; no list of languages is published, so
+#   Lithuanian is not confirmed: https://support.claude.com/en/articles/11101966-use-voice-mode
+# - Photos: "+" in the lower left corner of the chat box, "Add files or photos"; phone app: "+", then
+#   "Camera", "Photos" or "Files": https://support.claude.com/en/articles/8241126-upload-files-to-claude
+# - Training: your name > Settings > Privacy > the switch under "Help Improve our AI models" (older
+#   pages call it "Help improve Claude"):
+#   https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings
+# - Kept up to 5 years for training when allowed; feedback (thumbs) kept 5 years; a deleted chat is
+#   erased from the back end within 30 days:
+#   https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data
+# - Incognito chat: the ghost icon in the upper right corner of a new chat, a black border and the
+#   label "Incognito chat", "x" to close; not in the history, not used for training, kept 30 days, on
+#   every plan: https://support.claude.com/en/articles/12260368-use-incognito-chats
+# - Delete: "⋮" > Delete > Delete (web); touch and hold > Delete (iPhone); open the chat, "⋮" > Delete
+#   (Android); several: claude.ai/recents, "⋮" > Select > Select all > Delete:
+#   https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation
+# - Claude's menus do not exist in Lithuanian (11 languages, none of them Lithuanian), so the bold
+#   button names are the English ones a Lithuanian reader sees, each with what it does:
+#   https://support.claude.com/en/articles/10769299-what-languages-does-claude-support
+# - Not read off a real screen (nobody signed up to write this lesson): the words on the sign-up
+#   buttons. Check them: capture/manual/ai-providers.md.
+# - Every picture is a wordless drawing of a generic AI app (public/media/shared/ai/chat-*.svg).
+# Country: step 3 warning (the national e-ID codes, "Smart-ID").
+id: 18-claude
+status: published
+order: 18
+group: ai
+title: Pradėkite su „Claude“
+summary: Atsidarykite „Claude“, susikurkite nemokamą paskyrą, klauskite raštu, balsu ar su nuotrauka. Tada išjunkite DI mokymą iš savo pokalbių ir išmokite juos ištrinti.
+minutes: 20
+level: beginner
+reviewed: 2026-12-14
+short:
+  - „Claude“ – bendrovės „Anthropic“ DI programėlė. Su paskyra ji nemokama. Atsidarykite **claude.ai**.
+  - Registracijai reikia el. pašto adreso ir mobiliojo telefono kodui gauti. Turite būti bent 18 metų.
+  - Klauskite paprastais žodžiais. Rašykite, kalbėkite (mygtukas su garso bangomis) arba pridėkite nuotrauką (pliuso ženklas).
+  - 'Išjunkite DI mokymą iš savo pokalbių: **Settings**, **Privacy**, **Help improve Claude**.'
+  - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės inkognito pokalbį (vaiduoklio ženklas).
+steps:
+  - title: Atsidarykite „Claude“
+    text: |
+      „Claude“ – bendrovės „Anthropic“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
+
+      Naršyklės adreso eilutėje įrašykite **claude.ai** ir paspauskite klavišą „Enter“.
+    image:
+      src: media/shared/ai/chat-open.svg
+      alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė. Puslapyje po ja – teksto laukelis klausimui.
+    tip: Telefone galite įsidiegti programėlę. Programėlių parduotuvėje ji vadinasi „Claude by Anthropic“. Yra programėlių panašiais pavadinimais.
+  - title: Susikurkite nemokamą paskyrą
+    text: |
+      Be paskyros „Claude“ neatsako. Paskyra nemokama.
+
+      Įrašykite savo el. pašto adresą arba pasirinkite jau turimą „Google“ paskyrą. Toliau sekite ekranus.
+
+      „Claude“ paprašys mobiliojo telefono numerio ir SMS žinute atsiųs šešių skaitmenų kodą. Įrašykite kodą ir paspauskite patvirtinimo mygtuką (**Verify code**).
+    image:
+      src: media/shared/ai/chat-sign-up.svg
+      alt: Registracijos langas su dviem plačiais mygtukais. Viename – žmogaus ženklas, jau turimai paskyrai. Kitame – vokas, el. pašto adresui. Abu apibrėžti.
+    tip: Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
+    warning: Turite būti bent 18 metų. Telefono numerio vėliau pakeisti negalima, todėl nurodykite savo.
+  - title: Užduokite pirmąjį klausimą
+    text: |
+      Paspauskite teksto laukelį. Parašykite klausimą taip, kaip klaustumėte žmogaus. Pavyzdžiui:
+
+      **Ką pagaminti iš bulvių, kiaušinių ir svogūno?**
+
+      Tada paspauskite mygtuką su rodykle laukelio dešinėje. Atsakymas atsiras po kelių sekundžių.
+    image:
+      src: media/shared/ai/chat-send.svg
+      alt: DI programėlė, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
+    tip: Atsakymas per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
+    warning: Niekada nerašykite slaptažodžių, banko kortelės numerio, asmens kodo ar „Smart-ID“ PIN kodų.
+  - title: Kalbėkite užuot rašę
+    text: |
+      Teksto laukelyje yra mygtukas su garso bangomis. Kompiuteryje jis apatiniame dešiniajame kampe. Telefono programėlėje – šalia mikrofono.
+
+      Paspauskite jį ir kalbėkite. „Claude“ atsako balsu. Norėdami baigti kompiuteryje, paspauskite **Stop**.
+
+      Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite.
+    image:
+      src: media/shared/ai/chat-voice.svg
+      alt: DI programėlės teksto laukelis. Jo dešinėje kartu apibrėžti mikrofonas ir apvalus mygtukas su garso bangomis.
+    tip: Balsu dar ne visos kalbos veikia vienodai gerai. „Claude“ jus girdi klaidingai? Tada rašykite. Kalba, kuria kalbama, nustatoma čia – **Settings**, **Capabilities**, **Voice**.
+  - title: Paklauskite apie nuotrauką
+    text: |
+      „Claude“ gali pažiūrėti į nuotrauką: augalą, sugedusią detalę, laišką, klaidą ekrane.
+
+      Teksto laukelio apatiniame kairiajame kampe paspauskite pliuso ženklą (**+**). Kompiuteryje pasirinkite **Add files or photos** (pridėti failų ar nuotraukų). Telefono programėlėje – **Camera** (kamera) arba **Photos** (nuotraukos).
+
+      Tada parašykite, ką norite sužinoti, ir paspauskite mygtuką su rodykle. Pavyzdžiui:
+
+      **Koks čia augalas ir kaip jį prižiūrėti?**
+    image:
+      src: media/shared/ai/chat-plus.svg
+      alt: DI programėlės teksto laukelis. Jo kairėje apibrėžtas pliuso ženklas.
+    tip: 'Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
+    warning: Prieš siųsdami pažiūrėkite į nuotrauką. Uždenkite vardus, adresus ir dokumentų numerius, kurių „Claude“ nereikia.
+  - title: Išjunkite DI mokymą iš savo pokalbių
+    text: |
+      Kol tam skirtas jungiklis įjungtas, „Anthropic“ gali naudoti jūsų pokalbius savo DI mokyti. Patikrinkite jį. Pokalbiai lieka kaip buvę.
+
+      Paspauskite savo vardą. Kompiuteryje jis apatiniame kairiajame kampe. Paspauskite **Settings** (nustatymai), tada **Privacy** (privatumas).
+
+      Raskite jungiklį **Help improve Claude** (kai kuriuose ekranuose **Help improve our AI models**) ir išjunkite jį.
+    image:
+      src: media/shared/ai/chat-training-off.svg
+      alt: DI programėlės nustatymai. Jungiklių sąraše pirmasis išjungtas ir apibrėžtas.
+    tip: Kai jungiklis įjungtas, „Anthropic“ gali laikyti jūsų pokalbius mokymui iki penkerių metų.
+    warning: Nykštys aukštyn ar žemyn po atsakymu nusiunčia tą pokalbį „Anthropic“ kaip atsiliepimą. Tada jis saugomas penkerius metus.
+  - title: Asmeniškiems dalykams – laikinas pokalbis
+    text: |
+      Laikiną pokalbį „Claude“ vadina inkognito pokalbiu. Jis neišsaugomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti.
+
+      Pradėkite naują pokalbį. Viršutiniame dešiniajame kampe paspauskite vaiduoklio ženklą. Juodas rėmelis ir užrašas **Incognito chat** rodo, kad jis įjungtas.
+
+      Klauskite kaip įprastai. Baigę paspauskite **x** viršutiniame dešiniajame kampe.
+    image:
+      src: media/shared/ai/chat-temporary.svg
+      alt: DI programėlė su tuščiu nauju pokalbiu. Viršuje apibrėžtas punktyru nupieštas pokalbio burbulas. Aplink pokalbį – punktyrinė linija.
+    tip: „Anthropic“ inkognito pokalbį vis tiek laiko 30 dienų.
+    warning: Inkognito nereiškia slaptas. Slaptažodžiams, banko kodams ir asmens kodui čia taip pat ne vieta.
+  - title: Ištrinkite nebereikalingus pokalbius
+    text: |
+      Jūsų pokalbių sąrašas yra šoniniame meniu. Raskite pokalbį, kurį norite pašalinti.
+
+      Kompiuteryje: užveskite ant jo pelę, paspauskite tris taškus (**⋮**), tada **Delete** (ištrinti) ir dar kartą **Delete**.
+
+      „iPhone“ telefone: paspauskite ir palaikykite pokalbį, tada paspauskite **Delete**. „Android“ telefone: atidarykite pokalbį, viršuje dešinėje paspauskite **⋮**, tada **Delete**.
+    image:
+      src: media/shared/ai/chat-delete.svg
+      alt: Pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – eilutė su šiukšliadėže mažame meniu.
+    tip: 'Keli iš karto, kompiuteryje: atsidarykite **claude.ai/recents**. Šalia pokalbio paspauskite **⋮**, tada **Select**, **Select all** ir **Delete**.'
+    warning: Ištrinto pokalbio susigrąžinti negalima. „Anthropic“ per 30 dienų ištrina jį iš savo sistemų.
+---
+„Claude“ – viena iš kelių DI programėlių. Ši pamoka veda nuo jos atidarymo iki pokalbių ištrynimo.
+
+Viskas, kas čia aprašyta, nemokama. „Anthropic“ turi ir mokamų planų. Mokytis jų nereikia.
+
+Paveikslėliai – paprasti piešiniai. Tikroje programėlėje žodžių ekrane daugiau, bet mygtukai yra panašiose vietose.
+
+Programėlės dažnai keičiasi. Mygtukas jūsų ekrane vadinasi kitaip? Ieškokite to, kuris daro tą patį.
+
+„Claude“ meniu lietuvių kalba nėra, todėl mygtukų pavadinimai čia angliški – tokius ir matysite. Rašyti jam galite lietuviškai.
