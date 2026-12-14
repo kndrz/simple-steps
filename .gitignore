@@ -12,6 +12,7 @@ playwright-report/
 !.env.example
 .cache/
 dist-sync/
+dist-capture*/
 server/generated/
 server/pb_data/
 

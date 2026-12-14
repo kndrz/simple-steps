@@ -8,11 +8,16 @@
  * Options: --lang <code> (default: defaultLocale), --lesson <id>[,<id>…] (default: all),
  * --no-build (use the dist/ you have), --no-video (pictures only, no ffmpeg needed).
  * Manual and reviewed: never run in CI. How to review and commit: docs/CAPTURE.md.
+ *
+ * A lesson about a part of the site that is switched off by default says so in its script:
+ * `export const features = { progressSync: true, emailCodeLogin: true }`. Its pictures are then
+ * taken from a second copy of the site built with those switches on (dist-capture/); the script
+ * answers the backend's requests itself (cap.backend), so no server is needed.
  */
-import { spawn, spawnSync } from 'node:child_process';
-import { readdirSync, readFileSync } from 'node:fs';
+import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
-import { parse } from 'yaml';
+import { parse, stringify } from 'yaml';
 import { Capture } from './lib/session.ts';
 
 const args = process.argv.slice(2);
@@ -45,37 +50,81 @@ for (const id of lessons) {
   }
 }
 
-if (!flag('no-build')) {
-  const build = spawnSync('npm', ['run', 'build'], { stdio: 'inherit' });
-  if (build.status !== 0) process.exit(build.status ?? 1);
+type LessonScript = { default: (cap: Capture) => Promise<void>; features?: Record<string, boolean> };
+const modules = new Map<string, LessonScript>();
+for (const id of lessons) modules.set(id, (await import(`./${id}.ts`)) as LessonScript);
+
+/** One copy of the site being served: the normal one, or one with extra switches on. */
+interface Site {
+  base: string;
+  backend: string;
+  env: NodeJS.ProcessEnv;
+  port: number;
+}
+const port = Number(value('port') ?? 4335);
+const sites = new Map<string, Site>([['', { base: `http://127.0.0.1:${port}${config.basePath}`, backend: '', env: process.env, port }]]);
+for (const mod of modules.values()) {
+  const key = mod.features ? JSON.stringify(mod.features) : '';
+  if (sites.has(key)) continue;
+  // The copy with switches on: its own config file, its own folder, a backend address nobody listens on.
+  const n = sites.size;
+  const backend = `http://127.0.0.1:${port + 100 + n}`;
+  const file = `.cache/capture/site.config.${n}.yaml`;
+  mkdirSync('.cache/capture', { recursive: true });
+  const original = parse(readFileSync(process.env.SITE_CONFIG || 'site.config.yaml', 'utf8')) as Record<string, unknown>;
+  const features = { ...(original.features as Record<string, boolean>), ...mod.features };
+  writeFileSync(file, stringify({ ...original, features, backend: { url: backend } }));
+  sites.set(key, {
+    base: `http://127.0.0.1:${port + n}${config.basePath}`,
+    backend,
+    port: port + n,
+    // A hidden test build: the made-up email sender of the copy must not stop it.
+    env: { ...process.env, SITE_CONFIG: file, ASTRO_OUT_DIR: n === 1 ? 'dist-capture' : `dist-capture-${n}`, NOINDEX: 'true' },
+  });
 }
 
-const port = Number(value('port') ?? 4335);
-const base = `http://127.0.0.1:${port}${config.basePath}`;
-const server = spawn('npx', ['astro', 'preview', '--host', '127.0.0.1', '--port', String(port), '--ignore-lock'], {
-  stdio: 'ignore',
-  detached: true,
-});
+if (!flag('no-build')) {
+  for (const site of sites.values()) {
+    const build = spawnSync('npm', ['run', 'build'], { stdio: 'inherit', env: site.env });
+    if (build.status !== 0) process.exit(build.status ?? 1);
+  }
+}
+
+const servers: ChildProcess[] = [];
 let failed = false;
 try {
-  for (
-    let i = 0;
-    i < 60 &&
-    !(await fetch(base).then(
-      (r) => r.ok,
-      () => false,
-    ));
-    i++
-  ) {
-    await new Promise((r) => setTimeout(r, 500));
+  for (const site of sites.values()) {
+    servers.push(
+      spawn('npx', ['astro', 'preview', '--host', '127.0.0.1', '--port', String(site.port), '--ignore-lock'], {
+        stdio: 'ignore',
+        detached: true,
+        env: site.env,
+      }),
+    );
+    for (
+      let i = 0;
+      i < 60 &&
+      !(await fetch(site.base).then(
+        (r) => r.ok,
+        () => false,
+      ));
+      i++
+    ) {
+      await new Promise((r) => setTimeout(r, 500));
+    }
   }
   const browser = await chromium.launch();
   const today = new Date().toISOString().slice(0, 10);
-  for (const id of lessons) {
+  for (const [id, mod] of modules) {
     console.log(`\n${id} (${lang})`);
-    const cap = new Capture(browser, lang, id, base, { video: !flag('no-video'), today, defaultLocale: config.defaultLocale });
+    const site = sites.get(mod.features ? JSON.stringify(mod.features) : '')!;
+    const cap = new Capture(browser, lang, id, site.base, {
+      video: !flag('no-video'),
+      today,
+      defaultLocale: config.defaultLocale,
+      backend: site.backend,
+    });
     try {
-      const mod = (await import(`./${id}.ts`)) as { default: (cap: Capture) => Promise<void> };
       await mod.default(cap);
     } catch (err) {
       failed = true;
@@ -89,6 +138,6 @@ try {
   await browser.close();
   console.log('\nNext: look at every file (git diff --stat; open the pictures), then npm run gate. docs/CAPTURE.md');
 } finally {
-  process.kill(-server.pid!);
+  for (const server of servers) if (server.pid) process.kill(-server.pid);
 }
 process.exit(failed ? 1 : 0);
