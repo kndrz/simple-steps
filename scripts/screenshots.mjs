@@ -24,6 +24,10 @@ const lesson = 'lessons/00-how-to-use/';
 // A lesson for working people, to show a short version that is useful on its own (if this build has it:
 // a lesson in draft or review is not in a production build).
 const workLesson = existsSync('dist/lessons/08-part-photo/index.html') ? 'lessons/08-part-photo/' : null;
+// A lesson with an "Explain it simply" key under its short version (if this build has one).
+const explainLesson = ['13-what-is-ai', '05-first-ai-question', '03-passwords']
+  .map((id) => `lessons/${id}/`)
+  .find((path) => existsSync(`dist/${path}index.html`) && readFileSync(`dist/${path}index.html`, 'utf8').includes('data-explain'));
 
 /**
  * name, path, what to do before the shot, full page or just the screen, and which variants the
@@ -35,6 +39,7 @@ const shots = [
   ...(start ? [['start', 'start/', null, true, 'both']] : []),
   ['lesson-short', lesson, null, true, 'both'],
   ...(workLesson ? [['lesson-short-work', workLesson, null, true, 'light']] : []),
+  ...(explainLesson ? [['explain-panel', explainLesson, async (page) => page.locator('[data-explain-open]').click(), false, 'both']] : []),
   ['player-image', `${lesson}2/`, null, false, 'both'],
   ['player-tick', `${lesson}3/`, async (page) => page.locator('[data-did-it] input').check(), false, 'light'],
   ['player-zoom', `${lesson}4/`, async (page) => page.locator('[data-zoom]').click(), false, 'light'],
