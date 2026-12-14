@@ -60,7 +60,7 @@ steps:
 
       A free Microsoft account saves your chats and adds voice and longer conversations. Press the button for signing in (**Sign in**).
 
-      Do you sign in to Windows or Outlook? That is a Microsoft account, and it works here. If you have none, the same screen lets you create one with your email address.
+      Do you sign in to Windows or Outlook with an email address? That is a Microsoft account, and it works here. If you have none, the same screen lets you create one with your email address.
     image:
       src: media/shared/ai/chat-sign-up.svg
       alt: A sign-up window with two wide buttons. One shows a person, for an account you already have. The other shows an envelope, for an email address. Both are circled.

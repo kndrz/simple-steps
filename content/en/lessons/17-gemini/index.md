@@ -13,7 +13,8 @@
 #   kept up to three years: Gemini Apps Privacy Hub, https://support.google.com/gemini?p=gaph_temp
 # - Delete one chat: More > Delete (computer); Menu, touch and hold, Delete (phone app):
 #   https://support.google.com/gemini/answer/13666746
-# - Not on a help page: the microphone in the text field of the website (step 4 names it by its sign).
+# - Not on a help page: the microphone in the text field of the website and the look of the
+#   "Add files" button (steps 4 and 5 name them by their signs).
 #   Nobody signed in to write this lesson. Check the words on a real screen: capture/manual/ai-providers.md.
 # - Every picture is a wordless drawing of a generic AI app (public/media/shared/ai/chat-*.svg).
 # Translators: Google's help pages exist in most languages (add ?hl=<code> to the addresses above).
@@ -54,7 +55,7 @@ steps:
     image:
       src: media/shared/ai/chat-sign-up.svg
       alt: A sign-up window with two wide buttons. One shows a person, for an account you already have. The other shows an envelope, for an email address. Both are circled.
-    tip: No Google account yet? [Create an email address](lesson:01-email). That lesson makes one. An offer to pay for a bigger plan? You do not need it. Close that window.
+    tip: No Google account yet? [Create an email address](lesson:01-email). In that lesson you make one. An offer to pay for a bigger plan? You do not need it. Close that window.
   - title: Ask your first question
     text: |
       Press the text field at the bottom. Write your question the way you would ask a person. For example:
@@ -103,7 +104,7 @@ steps:
       src: media/shared/ai/chat-training-off.svg
       alt: The settings of the AI app. In a list of switches, the first one is turned off and circled.
     tip: Do you want no list of chats at all? In **Gemini History**, press **On** near the top, then **Turn off**. Google still keeps chats for about two months.
-    warning: People at Google read some chats. A chat they have read is kept for up to three years. Never write what a stranger should not see.
+    warning: People who work for Google read some chats. A chat they have read is kept for up to three years. Never write what a stranger should not see.
   - title: Use a temporary chat for private matters
     text: |
       A temporary chat does not appear in your list of chats, and it is not used for training.
@@ -127,7 +128,7 @@ steps:
       src: media/shared/ai/chat-delete.svg
       alt: The list of chats in the side menu. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu.
     tip: 'All chats at once: open **Gemini History**, press **Delete** above the list, then **All time**.'
-    warning: Deleting removes a chat from your account. Chats that people at Google have already read are kept anyway.
+    warning: Deleting removes a chat from your account. Chats that people working for Google have already read are kept anyway.
 ---
 Gemini is one of several AI apps. This lesson takes you from opening it to deleting your chats.
 

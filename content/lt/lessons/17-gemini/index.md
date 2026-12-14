@@ -18,7 +18,8 @@
 #   „Gemini“ istorija, Istorija, Pokalbio turinys, įskaitant tekstą ir įkėlimus, Išjungti, Daugiau,
 #   Ištrinti, Visas laikotarpis, Live, Baigti. Those pages say they may be translated by AI, and nobody
 #   signed in to write this lesson: check the words on a real screen (capture/manual/ai-providers.md).
-# - Not on a help page: the microphone in the text field of the website (step 4 names it by its sign).
+# - Not on a help page: the microphone in the text field of the website and the look of the
+#   "Add files" button (steps 4 and 5 name them by their signs).
 # - Every picture is a wordless drawing of a generic AI app (public/media/shared/ai/chat-*.svg).
 # Country: step 3 warning (the national e-ID codes, "Smart-ID").
 id: 17-gemini
@@ -56,7 +57,7 @@ steps:
     image:
       src: media/shared/ai/chat-sign-up.svg
       alt: Registracijos langas su dviem plačiais mygtukais. Viename – žmogaus ženklas, jau turimai paskyrai. Kitame – vokas, el. pašto adresui. Abu apibrėžti.
-    tip: Dar neturite „Google“ paskyros? [Susikurkite el. pašto dėžutę](lesson:01-email). Ta pamoka ją ir sukuria. Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
+    tip: Dar neturite „Google“ paskyros? [Susikurkite el. pašto dėžutę](lesson:01-email). Toje pamokoje ją ir susikursite. Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
   - title: Užduokite pirmąjį klausimą
     text: |
       Paspauskite teksto laukelį apačioje. Parašykite klausimą taip, kaip klaustumėte žmogaus. Pavyzdžiui:
@@ -105,7 +106,7 @@ steps:
       src: media/shared/ai/chat-training-off.svg
       alt: DI programėlės nustatymai. Jungiklių sąraše pirmasis išjungtas ir apibrėžtas.
     tip: Nenorite jokio pokalbių sąrašo? Lange **„Gemini“ istorija** viršuje paspauskite užrašą, kad istorija įjungta, tada **Išjungti**. „Google“ pokalbius vis tiek laiko apie du mėnesius.
-    warning: Dalį pokalbių skaito „Google“ darbuotojai. Jų perskaitytas pokalbis saugomas iki trejų metų. Niekada nerašykite to, ko neturėtų matyti svetimas žmogus.
+    warning: Dalį pokalbių skaito „Google“ dirbantys žmonės. Jų perskaitytas pokalbis saugomas iki trejų metų. Niekada nerašykite to, ko neturėtų matyti svetimas žmogus.
   - title: Asmeniškiems dalykams – laikinas pokalbis
     text: |
       Laikinas pokalbis nerodomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti.
@@ -129,7 +130,7 @@ steps:
       src: media/shared/ai/chat-delete.svg
       alt: Pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – eilutė su šiukšliadėže mažame meniu.
     tip: 'Visi pokalbiai iš karto: atidarykite **„Gemini“ istorija**, virš sąrašo paspauskite **Ištrinti**, tada **Visas laikotarpis**.'
-    warning: Ištrynus pokalbis pašalinamas iš jūsų paskyros. Pokalbiai, kuriuos „Google“ darbuotojai jau perskaitė, vis tiek lieka saugomi.
+    warning: Ištrynus pokalbis pašalinamas iš jūsų paskyros. Pokalbiai, kuriuos „Google“ dirbantys žmonės jau perskaitė, vis tiek lieka saugomi.
 ---
 „Gemini“ – viena iš kelių DI programėlių. Ši pamoka veda nuo jos atidarymo iki pokalbių ištrynimo.
 

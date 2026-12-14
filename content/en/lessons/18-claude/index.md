@@ -59,7 +59,7 @@ steps:
     text: |
       Claude does not answer without an account. The account is free.
 
-      Type your email address, or choose a Google account you already have. Then follow the screens.
+      Type your email address, or choose a Google account you already have. Then do what the screens ask.
 
       Claude asks for your mobile phone number and sends a six-digit code by text message. Type the code and press **Verify code**.
     image:

@@ -17,7 +17,7 @@
 #   Erased from OpenAI's systems within 30 days. Archive only hides:
 #   https://help.openai.com/en/articles/8809935-how-to-delete-and-archive-chats-in-chatgpt
 # - Not read off a real screen (nobody signed up to write this lesson): the words on the sign-up
-#   buttons and the place of "Temporary". Check them: capture/manual/ai-providers.md.
+#   buttons, what the sign-up asks for and the place of "Temporary". Check them: capture/manual/ai-providers.md.
 # - Every picture is a wordless drawing of a generic AI app (public/media/shared/ai/chat-*.svg).
 # Translators: write each bold button name as the app shows it in your language (the menus exist in
 # many languages: Settings > General > App language). Where you cannot see the screen, say what the
@@ -54,7 +54,7 @@ steps:
 
       A free account saves your chats. Press the button for signing up (**Sign up** or **Sign up for free**).
 
-      Choose your email address, or a Google, Apple or Microsoft account you already have. Then follow the screens. ChatGPT asks for your name and your date of birth.
+      Choose your email address, or a Google, Apple or Microsoft account you already have. Then do what the screens ask. ChatGPT asks for your name and your date of birth.
     image:
       src: media/shared/ai/chat-sign-up.svg
       alt: A sign-up window with two wide buttons. One shows a person, for an account you already have. The other shows an envelope, for an email address. Both are circled.

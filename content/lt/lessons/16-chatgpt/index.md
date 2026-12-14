@@ -21,7 +21,8 @@
 #   OpenAI publishes no Lithuanian button names, and nobody signed up to write this lesson. So the
 #   text says what each button does and gives OpenAI's English name in bold. Whoever sees the
 #   Lithuanian screen replaces the English names with the Lithuanian ones (capture/manual/ai-providers.md).
-# - Not read off a real screen: the words on the sign-up buttons and the place of "Temporary".
+# - Not read off a real screen: the words on the sign-up buttons, what the sign-up asks for and the
+#   place of "Temporary".
 # - Every picture is a wordless drawing of a generic AI app (public/media/shared/ai/chat-*.svg).
 # Country: step 3 warning (the national e-ID codes, "Smart-ID").
 id: 16-chatgpt
@@ -55,7 +56,7 @@ steps:
 
       Nemokama paskyra išsaugo jūsų pokalbius. Paspauskite registracijos mygtuką (**Sign up** arba **Sign up for free**).
 
-      Pasirinkite savo el. pašto adresą arba jau turimą „Google“, „Apple“ ar „Microsoft“ paskyrą. Toliau sekite ekranus. „ChatGPT“ paklaus vardo ir gimimo datos.
+      Pasirinkite savo el. pašto adresą arba jau turimą „Google“, „Apple“ ar „Microsoft“ paskyrą. Toliau vadovaukitės nurodymais ekrane. „ChatGPT“ paklaus vardo ir gimimo datos.
     image:
       src: media/shared/ai/chat-sign-up.svg
       alt: Registracijos langas su dviem plačiais mygtukais. Viename – žmogaus ženklas, jau turimai paskyrai. Kitame – vokas, el. pašto adresui. Abu apibrėžti.
@@ -84,7 +85,7 @@ steps:
     image:
       src: media/shared/ai/chat-voice.svg
       alt: DI programėlės teksto laukelis. Jo dešinėje kartu apibrėžti mikrofonas ir apvalus mygtukas su garso bangomis.
-    tip: Nemokamai pokalbis balsu turi dienos limitą. Kai jį pasieksite, „ChatGPT“ apie tai praneš. Rašyti galima toliau.
+    tip: Nemokamame plane pokalbis balsu turi dienos limitą. Kai jį pasieksite, „ChatGPT“ apie tai praneš. Rašyti galima toliau.
   - title: Paklauskite apie nuotrauką
     text: |
       „ChatGPT“ gali pažiūrėti į nuotrauką: augalą, sugedusią detalę, laišką, klaidą ekrane.
@@ -110,7 +111,7 @@ steps:
       src: media/shared/ai/chat-training-off.svg
       alt: DI programėlės nustatymai. Jungiklių sąraše pirmasis išjungtas ir apibrėžtas.
     tip: Su paskyra jungiklis galioja visuose įrenginiuose. Be paskyros – tik toje naršyklėje. Kitoje patikrinkite dar kartą.
-    warning: Nykštys aukštyn ar žemyn po atsakymu vis tiek gali nusiųsti „OpenAI“ visą tą pokalbį.
+    warning: Nykštys aukštyn ar žemyn po atsakymu vis tiek gali nusiųsti visą tą pokalbį bendrovei „OpenAI“.
   - title: Asmeniškiems dalykams – laikinas pokalbis
     text: |
       Laikinas pokalbis neišsaugomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti.

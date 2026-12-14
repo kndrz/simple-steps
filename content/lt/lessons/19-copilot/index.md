@@ -45,7 +45,7 @@ short:
   - „Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausti raštu nemokama. Atsidarykite **copilot.microsoft.com**.
   - Jis atsako ir neprisijungus. Nemokama „Microsoft“ paskyra išsaugo jūsų pokalbius ir prideda balsą.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (balso mygtukas) arba pridėkite nuotrauką (pliuso ženklas).
-  - „Microsoft“ teigia, kad naujosios „Copilot“ programėlės pokalbiai jos DI modelių nemoko. Vis tiek išjunkite **Saved memories** ir **Allow ads personalization**.
+  - „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Vis tiek išjunkite **Saved memories** ir **Allow ads personalization**.
   - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Laikino pokalbio „Copilot“ neturi. Asmeniško dalyko klauskite neprisijungę.
 steps:
   - title: Atsidarykite „Copilot“
@@ -63,7 +63,7 @@ steps:
 
       Nemokama „Microsoft“ paskyra išsaugo jūsų pokalbius, prideda balsą ir ilgesnius pokalbius. Paspauskite prisijungimo mygtuką (**Sign in**).
 
-      Prisijungiate prie „Windows“ ar „Outlook“? Tai ir yra „Microsoft“ paskyra, ji tinka ir čia. Jei jos neturite, tame pačiame ekrane galite susikurti su savo el. pašto adresu.
+      Prie „Windows“ ar „Outlook“ jungiatės el. pašto adresu? Tai ir yra „Microsoft“ paskyra, ji tinka ir čia. Jei jos neturite, tame pačiame ekrane galite susikurti su savo el. pašto adresu.
     image:
       src: media/shared/ai/chat-sign-up.svg
       alt: Registracijos langas su dviem plačiais mygtukais. Viename – žmogaus ženklas, jau turimai paskyrai. Kitame – vokas, el. pašto adresui. Abu apibrėžti.
@@ -107,7 +107,7 @@ steps:
     warning: Prieš siųsdami pažiūrėkite į nuotrauką. Uždenkite vardus, adresus ir dokumentų numerius, kurių „Copilot“ nereikia.
   - title: Išjunkite atmintį ir asmeninę reklamą
     text: |
-      „Microsoft“ teigia, kad naujosios „Copilot“ programėlės pokalbiai nenaudojami jos DI modeliams mokyti. Todėl mokymo jungiklio nėra.
+      „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Todėl mokymo jungiklio nėra.
 
       Verta peržiūrėti du kitus jungiklius. Paspauskite nustatymus (**Settings**), tada **Personalization** (suasmeninimas).
 
