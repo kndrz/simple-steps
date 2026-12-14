@@ -1,0 +1,62 @@
+/** Which version of a lesson a build shows, and when only its short version (src/lib/lesson-versions.ts). */
+import { describe, expect, it } from 'vitest';
+import { asShown, pickVersions } from '../../src/lib/lesson-versions';
+import { lessonSchema } from '../../src/lib/schema';
+
+const lesson = (patch: Record<string, unknown> = {}) =>
+  lessonSchema.parse({
+    id: '02-x',
+    order: 2,
+    group: 'start',
+    title: 'Log in',
+    summary: 'You log in.',
+    minutes: 5,
+    level: 'beginner',
+    short: ['One.', 'Two.', 'Three.'],
+    steps: [{ title: 'Open', text: 'Press **Open**.' }],
+    ...patch,
+  });
+const on = { progressSync: true, emailCodeLogin: true };
+const off = { progressSync: false, emailCodeLogin: false };
+
+describe('a lesson as a build shows it', () => {
+  it('keeps its steps by default', () => {
+    expect(asShown(lesson(), off).draft).toBe(false);
+  });
+
+  it('shows only the short version while a switch it needs is off', () => {
+    const login = lesson({ needs: 'emailCodeLogin' });
+    expect(asShown(login, off).draft).toBe(true);
+    expect(asShown(login, on).draft).toBe(false);
+    expect(() => lesson({ needs: 'somethingElse' })).toThrow();
+  });
+
+  it('in review, a production build keeps the short version live and leaves the steps out', () => {
+    const shown = asShown(lesson({ status: 'review' }), on, true);
+    expect(shown).toMatchObject({ draft: true, status: 'published' });
+    expect(shown.steps).toHaveLength(1); // still there for the tools; the pages do not show them
+  });
+});
+
+describe('which language version is shown', () => {
+  const map = (entries: Record<string, string[]>) =>
+    new Map(Object.entries(entries).map(([lang, slugs]) => [lang, new Map(slugs.map((s) => [s, `${lang}/${s}`]))]));
+  const pick = (order: string[], published: Record<string, string[]>, review: Record<string, string[]> = {}) =>
+    Object.fromEntries(pickVersions(order, map(published), map(review)).map((p) => [p.slug, p.version]));
+
+  it("the page's language first, then the default language, then any other", () => {
+    expect(pick(['es', 'lt', 'en'], { es: ['a'], lt: ['a', 'b'], en: ['a', 'b', 'c'] })).toEqual({ a: 'es/a', b: 'lt/b', c: 'en/c' });
+  });
+
+  it('a translation in review never hides a published lesson', () => {
+    expect(pick(['es', 'en'], { en: ['a'] }, { es: ['a'] })).toEqual({ a: 'en/a' });
+  });
+
+  it('a lesson no language has published yet is shown from its version in review (short version only)', () => {
+    expect(pick(['lt', 'en'], { lt: ['a'] }, { lt: ['b'], en: ['b', 'c'] })).toEqual({ a: 'lt/a', b: 'lt/b', c: 'en/c' });
+  });
+
+  it('a draft is in neither list, so it is not shown', () => {
+    expect(pick(['lt', 'en'], {}, {})).toEqual({});
+  });
+});

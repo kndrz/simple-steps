@@ -43,6 +43,9 @@ const slug = z.string().regex(/^[a-z0-9-]+$/, 'lowercase letters, numbers and "-
 export const LESSON_STATUSES = ['draft', 'review', 'published'] as const;
 export type LessonStatus = (typeof LESSON_STATUSES)[number];
 
+/** Switches of site.config.yaml > features a lesson's steps may depend on (`needs:`). */
+export const LESSON_NEEDS = ['progressSync', 'emailCodeLogin'] as const;
+
 /** A lesson id: two digits and a short name, the same in every language, e.g. "01-email". */
 export const LESSON_ID = /^\d{2}-[a-z0-9-]+$/;
 
@@ -84,6 +87,12 @@ export const lessonSchema = z
      * Not the same as `status: draft`, which keeps the whole lesson out of production builds.
      */
     draft: z.boolean().default(false),
+    /**
+     * A switch from site.config.yaml > features the steps cannot be followed without, e.g.
+     * `needs: emailCodeLogin` for the lesson about logging in on this website. While the switch is
+     * off the site shows only the short version, as for `draft: true`. The same in every language.
+     */
+    needs: z.enum(LESSON_NEEDS).optional(),
     steps: z.array(stepSchema).default([]),
   })
   .refine((l) => l.draft || l.steps.length > 0, {

@@ -2,7 +2,9 @@
  * Lessons, their groups and pages per language, with fallback: a lesson that is not translated yet
  * is shown from the default language, else from another published language (marked so, with the
  * right lang attribute). Lessons and pages that are not `published` exist only in `npm run dev` and
- * preview builds (SHOW_DRAFTS=true); a draft translation falls back like a missing one.
+ * preview builds (SHOW_DRAFTS=true); a draft translation falls back like a missing one. One
+ * exception keeps the list whole: a lesson in `review` that no language has published yet shows
+ * its short version (not its steps) in production.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -10,6 +12,7 @@ import { getCollection } from 'astro:content';
 import { loadConfig } from './config';
 import { templateContext } from './i18n';
 import { checkLesson, formatIssue, type CheckContext } from './lesson-check';
+import { asShown, pickVersions } from './lesson-versions';
 import { resolveContentLinks } from './links';
 import { markdown } from './markdown';
 import { renderTemplate } from './template';
@@ -52,7 +55,8 @@ function validatePublishedLessons(): Promise<void> {
     const shown = (l: string) => config.locales.includes(l);
     const lessons = (await getCollection('lessons'))
       .map((e) => ({ ...split(e.id), data: e.data as Lesson, body: e.body ?? '' }))
-      .filter((l) => shown(l.lang) && (isPublished(l.data) || showUnpublished()));
+      // A lesson in review can be linked to: its short version is live (see localized()).
+      .filter((l) => shown(l.lang) && (isPublished(l.data) || showUnpublished() || l.data.status === 'review'));
     const pages = (await getCollection('pages')).map((e) => split(e.id));
     const reachable = (list: { lang: string; slug: string }[], lang: string, slug: string) =>
       list.some((x) => x.slug === slug && (x.lang === lang || x.lang === config.defaultLocale));
@@ -80,33 +84,29 @@ async function localized<T>(collection: 'lessons' | 'pages', lang: string): Prom
   const config = loadConfig();
   if (collection === 'lessons') await validatePublishedLessons();
   const byLang = new Map<string, Map<string, Localized<T>>>();
+  const inReview = new Map<string, Map<string, Localized<T>>>();
   for (const entry of await getCollection(collection)) {
     const { lang: l, slug } = split(entry.id);
     if (!config.locales.includes(l)) continue;
-    if (!isPublished(entry.data) && !showUnpublished()) continue;
-    const own = byLang.get(l) ?? new Map<string, Localized<T>>();
-    byLang.set(l, own);
+    const shown = isPublished(entry.data) || showUnpublished();
+    // A lesson in review is not live, but its short version is (when no language has it published).
+    const shortOnly = !shown && collection === 'lessons' && (entry.data as Lesson).status === 'review';
+    if (!shown && !shortOnly) continue;
+    const target = shown ? byLang : inReview;
+    const own = target.get(l) ?? new Map<string, Localized<T>>();
+    target.set(l, own);
+    const data = collection === 'lessons' ? asShown(entry.data as Lesson, config.features, shortOnly) : entry.data;
     own.set(slug, {
       slug,
-      data: entry.data as T,
+      data: data as T,
       body: entry.body ?? '',
       lang: l,
       fallback: false,
       source: entry.filePath ?? `content/${entry.id}`,
     });
   }
-  // The page's own language first, then the default language, then any other published one
-  // (a fork whose default language is still being translated shows its template language).
   const order = [...new Set([lang, config.defaultLocale, ...config.locales])];
-  const slugs = new Set(order.flatMap((l) => [...(byLang.get(l)?.keys() ?? [])]));
-  return [...slugs].flatMap((slug) => {
-    // Every slug came from one of these languages, so a match always exists.
-    for (const from of order) {
-      const found = byLang.get(from)?.get(slug);
-      if (found) return [from === lang ? found : { ...found, fallback: true }];
-    }
-    return [];
-  });
+  return pickVersions(order, byLang, inReview).map(({ version, from }) => (from === lang ? version : { ...version, fallback: true }));
 }
 
 export type LocalizedLesson = Localized<Lesson>;
