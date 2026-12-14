@@ -258,7 +258,7 @@ page and the picture link opens the file. `min()` and `dvh` have plain fallbacks
 
 | Checklist | Result |
 |---|---|
-| UX-02 WCAG 2.2 AA | axe: no serious or critical issue on all 101 pages, in light and dark, and with the help sheet, the bigger picture, the tick and the learner form open. Extra tests: text ≥ 20px, targets ≥ 48px, reflow at 320px, text twice as big, reduced motion, focus never under Back / Next, focus goes into a dialog and back to the key that opened it. |
+| UX-02 WCAG 2.2 AA | axe: no serious or critical issue on every page of the build, in light and dark, and with the help sheet, the bigger picture, the tick and the learner form open. Extra tests: text ≥ 20px, targets ≥ 48px, reflow at 320px, text twice as big, reduced motion, focus never under Back / Next, focus goes into a dialog and back to the key that opened it. |
 | UX-01 interface review | 55 checks run by an independent reviewer, 14 not applicable. |
 | UX-03 widget behaviour | 24 checks. Dialogs are native `<dialog>` (focus trap, Escape, focus returns), the tick a native checkbox, pictures native radios, "manage learners" native `<details>`. |
 | UX-04 machine-made tells | 22 checks: no capital-letter labels, dot-joined facts, arrows as words, cards in cards, glass, glow, gradients or motion on load. |
