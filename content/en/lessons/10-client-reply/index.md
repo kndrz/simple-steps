@@ -1,6 +1,6 @@
 ---
 id: 10-client-reply
-status: review
+status: published
 order: 10
 group: work
 title: Reply to a client politely and fast
@@ -11,8 +11,8 @@ level: intermediate
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - Chats may be used to improve the model unless the setting is switched off, so personal details stay out:
 #   https://help.openai.com/en/articles/7730893-data-controls-faq
-# Pictures of the AI app (steps 2-5) are "picture coming" cards until a person captures them:
-# capture/manual/10-client-reply.md. Translating: write Copy and Paste in bold as your phone shows them.
+# Pictures of the AI app (steps 2-5) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# Real screenshots are an option: capture/manual/10-client-reply.md. Translating: write Copy and Paste in bold as your phone shows them.
 short:
   - Copy the client's message into AI. Leave out names, phone numbers and addresses.
   - 'Say what you want to answer, in simple words: "Tell him I can come on Thursday, not sooner."'
@@ -33,8 +33,8 @@ steps:
 
       Hold your finger in the text field and choose **Paste**.
     image:
-      src: media/en/10-client-reply/coming.webp
-      alt: Picture coming soon.
+      src: media/shared/ai/paste.svg
+      alt: A phone with a finger held in the text field at the bottom of the screen. In the small menu that appeared above the finger, the choice to paste is circled.
     warning: Before you send, delete names, phone numbers and addresses from the message. AI does not need them to write a reply.
   - title: Say what you want to answer
     text: |
@@ -42,16 +42,16 @@ steps:
 
       For example: **Tell him I can come on Thursday, not sooner. The price stays the same.**
     image:
-      src: media/en/10-client-reply/coming.webp
-      alt: Picture coming soon.
+      src: media/shared/ai/chat-type.svg
+      alt: The AI app with two blocks of text in the text field. The first is the client's message, the second your own words. The whole field is circled.
   - title: Ask for a polite reply
     text: |
       Add: **Write a polite, short reply to the client.**
 
       Press the send key, the arrow next to the text field.
     image:
-      src: media/en/10-client-reply/coming.webp
-      alt: Picture coming soon.
+      src: media/shared/ai/chat-send.svg
+      alt: The AI app with text typed in the text field. On the right of the field, the round send key with an arrow is circled.
   - title: Change the tone
     text: |
       The reply is not what you wanted? Say so in one word or one sentence:
@@ -62,8 +62,8 @@ steps:
 
       **Simpler, the way I talk.**
     image:
-      src: media/en/10-client-reply/coming.webp
-      alt: Picture coming soon.
+      src: media/shared/ai/chat-shorter.svg
+      alt: The reply written by AI. Under it the number 1 marks a short request, and the number 2 marks the new, shorter reply.
   - title: Read it and send it yourself
     text: |
       The reply is sent in your name. Check the dates, the prices and the promises. AI may have added something you did not say.

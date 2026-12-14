@@ -1,7 +1,8 @@
-# Lesson 10 (reply to a client): screens a person must capture
+# Lesson 10 (reply to a client): real screenshots (optional)
 
-Rules and what to do with each file: [ai-app.md](ai-app.md). Until then steps 2 to 5 show the
-"picture coming" card.
+Steps 2 to 5 show wordless drawings of a generic AI app (`public/media/shared/ai/`), the same in
+every language; the lesson is complete with them. A person can replace a drawing with a real
+screenshot of the app. Rules and what to do with each file: [ai-app.md](ai-app.md).
 
 Make up the client's message yourself (an unhappy client who asks when you will come): no real
 message, name or phone number.
