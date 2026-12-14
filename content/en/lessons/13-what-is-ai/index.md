@@ -32,7 +32,7 @@ steps:
 
       ChatGPT, Gemini, Claude and Copilot are apps of this kind. They work in much the same way.
 
-      It writes like a person, but it is not one. No human reads your question and types the reply.
+      It writes like a person, but it is not one. The reply comes from the program, not from a human.
     image:
       src: media/shared/ai/chat-answer.svg
       alt: The question at the top right and, under it, the answer from AI. The answer is circled.
@@ -121,7 +121,7 @@ steps:
     image:
       src: media/shared/ai-basics/stored.svg
       alt: A phone with a message. An arrow points to the company's computers, where the same message is kept. An eye looks at it.
-    tip: The switch is in the settings of each app. The lessons about each app show where it is.
+    tip: The switch is in the settings of each app. The lesson [Which AI to choose](lesson:15-choose-ai) leads to the steps for each app.
     confirm: false
   - title: What never to type
     text: |

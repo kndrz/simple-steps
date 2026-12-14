@@ -33,7 +33,7 @@ steps:
 
       „ChatGPT“, „Gemini“, „Claude“ ir „Copilot“ – tokios programėlės. Visos jos veikia labai panašiai.
 
-      DI rašo kaip žmogus, bet tai ne žmogus. Jūsų klausimo niekas neskaito ir atsakymo ranka nerašo.
+      DI rašo kaip žmogus, bet tai ne žmogus. Atsakymą parašo programa, ne žmogus.
     image:
       src: media/shared/ai/chat-answer.svg
       alt: Viršuje dešinėje – klausimas, po juo – DI atsakymas. Atsakymas apibrėžtas.
@@ -122,7 +122,7 @@ steps:
     image:
       src: media/shared/ai-basics/stored.svg
       alt: Telefonas su žinute. Rodyklė rodo į įmonės kompiuterius, kuriuose saugoma ta pati žinutė. Į ją žiūri akis.
-    tip: Jungiklis yra kiekvienos programėlės nustatymuose. Pamokos apie kiekvieną programėlę parodo, kur jis.
+    tip: Jungiklis yra kiekvienos programėlės nustatymuose. Pamoka [Kurį DI pasirinkti](lesson:15-choose-ai) nuves prie kiekvienos programėlės žingsnių.
     confirm: false
   - title: Ko niekada nerašyti
     text: |
