@@ -1,0 +1,145 @@
+---
+# Facts checked 2026-12-14 on OpenAI's help pages (not learner text):
+# - Works before you create an account "in supported countries, including in Europe"; logged out there
+#   is one chat and nothing is saved: https://help.openai.com/en/articles/9125172
+# - Voice: "Dictate" and "Start Voice" in the message box on the web, the Voice icon (sound waves) in
+#   the phone app, the exit control ends it; limited on the free plan, counted over 24 hours:
+#   https://help.openai.com/en/articles/9617425-chatgpt-voice-mode-faq
+# - Photos: the + icon, then "Add photos & files"; free plans included:
+#   https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq
+# - Training: profile menu > Settings > Data controls > "Improve the model for everyone" (on by default
+#   on personal plans; signed out, the choice is saved in that browser only; a thumbs up or down may
+#   still send the whole chat): https://help.openai.com/en/articles/7730893-data-controls-faq
+# - Temporary chat ("Temporary" or "Temporary chat"): not in the history, not used for training, a
+#   copy may be kept up to 30 days: https://help.openai.com/en/articles/8914046-temporary-chat-faq
+# - Delete: ••• > Delete > "Delete chat" (web); press and hold > Delete (phone). All chats: Settings >
+#   Data controls > "Delete all" (web), "Delete all chats" (iOS), "Clear chat history" (Android).
+#   Erased from OpenAI's systems within 30 days. Archive only hides:
+#   https://help.openai.com/en/articles/8809935-how-to-delete-and-archive-chats-in-chatgpt
+# - Lithuanian is in OpenAI's list of languages for menus (Settings > General > App language):
+#   https://help.openai.com/en/articles/8357869-how-to-change-your-language-setting-in-chatgpt
+#   OpenAI publishes no Lithuanian button names, and nobody signed up to write this lesson. So the
+#   text says what each button does and gives OpenAI's English name in bold. Whoever sees the
+#   Lithuanian screen replaces the English names with the Lithuanian ones (capture/manual/ai-providers.md).
+# - Not read off a real screen: the words on the sign-up buttons and the place of "Temporary".
+# - Every picture is a wordless drawing of a generic AI app (public/media/shared/ai/chat-*.svg).
+# Country: step 3 warning (the national e-ID codes, "Smart-ID").
+id: 16-chatgpt
+status: published
+order: 16
+group: ai
+title: Pradėkite su „ChatGPT“
+summary: Atsidarykite „ChatGPT“, klauskite raštu, balsu ar su nuotrauka. Tada išjunkite DI mokymą iš savo pokalbių ir išmokite juos ištrinti.
+minutes: 20
+level: beginner
+reviewed: 2026-12-14
+short:
+  - „ChatGPT“ – bendrovės „OpenAI“ DI programėlė. Klausti raštu nemokama. Atsidarykite **chatgpt.com**.
+  - Nemokama paskyra išsaugo jūsų pokalbius. Be jos klausti irgi galima, bet niekas neišsaugoma.
+  - Klauskite paprastais žodžiais. Rašykite, kalbėkite (mikrofonas) arba pridėkite nuotrauką (pliuso ženklas).
+  - 'Išjunkite DI mokymą iš savo pokalbių: **Settings**, **Data controls**, **Improve the model for everyone**.'
+  - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės **Temporary**.
+steps:
+  - title: Atsidarykite „ChatGPT“
+    text: |
+      „ChatGPT“ – bendrovės „OpenAI“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
+
+      Naršyklės adreso eilutėje įrašykite **chatgpt.com** ir paspauskite klavišą „Enter“.
+    image:
+      src: media/shared/ai/chat-open.svg
+      alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė. Puslapyje po ja – teksto laukelis klausimui.
+    tip: Telefone galite įsidiegti programėlę. Programėlių parduotuvėje patikrinkite, ar kūrėjas – „OpenAI“. Yra programėlių panašiais pavadinimais.
+  - title: Susikurkite nemokamą paskyrą
+    text: |
+      Klausti galima ir be paskyros. Tada niekas neišsaugoma.
+
+      Nemokama paskyra išsaugo jūsų pokalbius. Paspauskite registracijos mygtuką (**Sign up** arba **Sign up for free**).
+
+      Pasirinkite savo el. pašto adresą arba jau turimą „Google“, „Apple“ ar „Microsoft“ paskyrą. Toliau sekite ekranus. „ChatGPT“ paklaus vardo ir gimimo datos.
+    image:
+      src: media/shared/ai/chat-sign-up.svg
+      alt: Registracijos langas su dviem plačiais mygtukais. Viename – žmogaus ženklas, jau turimai paskyrai. Kitame – vokas, el. pašto adresui. Abu apibrėžti.
+    tip: Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
+  - title: Užduokite pirmąjį klausimą
+    text: |
+      Paspauskite teksto laukelį. Parašykite klausimą taip, kaip klaustumėte žmogaus. Pavyzdžiui:
+
+      **Ką pagaminti iš bulvių, kiaušinių ir svogūno?**
+
+      Tada paspauskite apvalų mygtuką su rodykle. Atsakymas atsiras po kelių sekundžių.
+    image:
+      src: media/shared/ai/chat-send.svg
+      alt: DI programėlė, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
+    tip: Atsakymas per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
+    warning: Niekada nerašykite slaptažodžių, banko kortelės numerio, asmens kodo ar „Smart-ID“ PIN kodų.
+  - title: Kalbėkite užuot rašę
+    text: |
+      Teksto laukelyje yra du balso mygtukai.
+
+      Diktavimas (**Dictate**, mikrofonas): jūs kalbate, žodžiai virsta tekstu, o jūs jį išsiunčiate kaip įprastai.
+
+      Pokalbis balsu (**Start Voice**, garso bangos): „ChatGPT“ atsako balsu. Norėdami baigti, paspauskite mygtuką, kuris uždaro pokalbį.
+
+      Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite.
+    image:
+      src: media/shared/ai/chat-voice.svg
+      alt: DI programėlės teksto laukelis. Jo dešinėje kartu apibrėžti mikrofonas ir apvalus mygtukas su garso bangomis.
+    tip: Nemokamai pokalbis balsu turi dienos limitą. Kai jį pasieksite, „ChatGPT“ apie tai praneš. Rašyti galima toliau.
+  - title: Paklauskite apie nuotrauką
+    text: |
+      „ChatGPT“ gali pažiūrėti į nuotrauką: augalą, sugedusią detalę, laišką, klaidą ekrane.
+
+      Teksto laukelyje paspauskite pliuso ženklą (**+**) ir pasirinkite nuotraukų ir failų pridėjimą (**Add photos & files**). Pasirinkite nuotrauką.
+
+      Tada parašykite, ką norite sužinoti, ir paspauskite mygtuką su rodykle. Pavyzdžiui:
+
+      **Koks čia augalas ir kaip jį prižiūrėti?**
+    image:
+      src: media/shared/ai/chat-plus.svg
+      alt: DI programėlės teksto laukelis. Jo kairėje apibrėžtas pliuso ženklas.
+    tip: 'Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
+    warning: Prieš siųsdami pažiūrėkite į nuotrauką. Uždenkite vardus, adresus ir dokumentų numerius, kurių „ChatGPT“ nereikia.
+  - title: Išjunkite DI mokymą iš savo pokalbių
+    text: |
+      Jei nieko nekeičiate, „OpenAI“ gali naudoti jūsų pokalbius savo DI mokyti. Tai galima išjungti. Pokalbiai ir visa kita lieka kaip buvę.
+
+      Atidarykite profilio meniu: paspauskite savo vardą arba paveikslėlį. Paspauskite nustatymus (**Settings**), tada duomenų valdymą (**Data controls**).
+
+      Išjunkite jungiklį **Improve the model for everyone** („Tobulinti modelį visiems“).
+    image:
+      src: media/shared/ai/chat-training-off.svg
+      alt: DI programėlės nustatymai. Jungiklių sąraše pirmasis išjungtas ir apibrėžtas.
+    tip: Su paskyra jungiklis galioja visuose įrenginiuose. Be paskyros – tik toje naršyklėje. Kitoje patikrinkite dar kartą.
+    warning: Nykštys aukštyn ar žemyn po atsakymu vis tiek gali nusiųsti „OpenAI“ visą tą pokalbį.
+  - title: Asmeniškiems dalykams – laikinas pokalbis
+    text: |
+      Laikinas pokalbis neišsaugomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti.
+
+      Pradėkite naują pokalbį ir paspauskite laikino pokalbio mygtuką (**Temporary** arba **Temporary chat**). Ieškokite jo ekrano viršuje. Tada klauskite kaip įprastai.
+
+      Kai iš pokalbio išeinate, jis dingsta iš jūsų ekrano.
+    image:
+      src: media/shared/ai/chat-temporary.svg
+      alt: DI programėlė su tuščiu nauju pokalbiu. Viršuje apibrėžtas punktyru nupieštas pokalbio burbulas. Aplink pokalbį – punktyrinė linija.
+    tip: „OpenAI“ saugumo sumetimais vis tiek gali laikyti kopiją iki 30 dienų.
+    warning: Laikinas nereiškia slaptas. Slaptažodžiams, banko kodams ir asmens kodui čia taip pat ne vieta.
+  - title: Ištrinkite nebereikalingus pokalbius
+    text: |
+      Jūsų pokalbių sąrašas yra šoniniame meniu. Raskite pokalbį, kurį norite pašalinti.
+
+      Kompiuteryje: paspauskite tris taškus šalia jo, tada trynimo eilutę (**Delete**), tada patvirtinkite (**Delete chat**).
+
+      Telefone: paspauskite ir palaikykite pokalbio pavadinimą. Tada paspauskite **Delete** ir patvirtinkite.
+    image:
+      src: media/shared/ai/chat-delete.svg
+      alt: Pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – eilutė su šiukšliadėže mažame meniu.
+    tip: 'Visi pokalbiai iš karto: **Settings**, **Data controls**, tada **Delete all**. Telefone mygtukas vadinasi **Delete all chats** arba **Clear chat history**.'
+    warning: 'Archyvavimas (**Archive**) pokalbį tik paslepia. Norėdami pašalinti, rinkitės **Delete**. Tada „OpenAI“ per 30 dienų ištrina jį iš savo sistemų.'
+---
+„ChatGPT“ – viena iš kelių DI programėlių. Ši pamoka veda nuo jos atidarymo iki pokalbių ištrynimo.
+
+Viskas, kas čia aprašyta, nemokama. „ChatGPT“ turi ir mokamų planų. Mokytis jų nereikia.
+
+Paveikslėliai – paprasti piešiniai. Tikroje programėlėje žodžių ekrane daugiau, bet mygtukai yra panašiose vietose.
+
+Mygtukų pavadinimus rašome angliškai, kaip juos vadina „OpenAI“. Jūsų „ChatGPT“ lietuviškas? Ieškokite mygtuko, kuris daro tą patį. Programėlės dažnai keičiasi.
