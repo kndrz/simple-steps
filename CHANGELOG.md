@@ -13,6 +13,26 @@ forks should read **Changed** and **Removed** before pulling).
   npm run gate` (Podman or Docker) is the reference gate; CI's gate and deploy build run in the same
   image, and `.devcontainer/` opens it in VS Code / Codespaces. A unit test keeps the image and
   `package.json` / `.nvmrc` in step.
+- `npm run check:docs` in the gate: every relative link and `#anchor` in the docs must exist.
+- Translation-ready checklist for lessons (docs/LESSONS.md) and a unit test for it: the same steps
+  and pictures in every language, no letters in shared drawings, no words typed by capture scripts.
+  Country facts are marked with a `# Country:` comment in the lesson.
+- docs/GOOD-FIRST-ISSUES.md: small, well-described tasks for a first contribution.
+
+### Changed
+- README rewritten: short, with the CI status, a quick start in the container and fresh screenshots.
+- Docs say what is true today: the Lithuanian site is served by this repository's own GitHub Pages
+  (deploy mode a); capture no longer needs a `sed` after `new-locale`; links and anchors fixed.
+
+## [0.1.0] - 2026-12-14
+
+The first public release.
+
+### Added
+- Static Astro site: Lithuanian and English, lesson player (one step per screen, pictures, captioned
+  videos, "I did it" tick, "Stuck?" help, printable lesson), home with the start question, lessons list,
+  learners on a shared device, legal page templates.
+- Design system (DESIGN.md), WCAG 2.2 AA checks, fork test, capture pipeline for screenshots and clips.
 - Lesson lifecycle: one folder per lesson, `status: draft | review | published`, `npm run new-lesson`,
   `npm run lessons:check`, `npm run i18n:status`, `translatedFrom` for outdated translations.
 - Fork in minutes: `npm run new-locale`, `npm run setup` (writes `site.config.yaml`, built-in EU data
@@ -23,6 +43,7 @@ forks should read **Changed** and **Removed** before pulling).
   namespaced storage, `npm audit` in CI, Dependabot, SECURITY.md, docs/SECURITY-MODEL.md.
 - Project standards: principles, code of conduct, governance, issue and pull request templates,
   DCO sign-off, Biome lint and format in the gate, docs/ARCHITECTURE.md.
+- `sitemap.xml` and `robots.txt` from the build (sitemap only on a public build).
 
 ### Security
 - Lesson Markdown shows raw HTML as text and `lessons:check` fails on it; outside links must be
@@ -46,9 +67,6 @@ forks should read **Changed** and **Removed** before pulling).
 - CI: deploy key in the GitHub Environment `pages` (main only), `zizmor`, pinned `reuse`, `.npmrc`
   (`save-exact`, `ignore-scripts`), `css-what` override (npm audit: 0).
 
-### Added
-- `sitemap.xml` and `robots.txt` from the build (sitemap only on a public build).
-
 ### Changed
 - Public release: new README, generic `AGENTS.md`, decision records in neutral words,
   SECURITY.md without a placeholder contact.
@@ -63,13 +81,5 @@ forks should read **Changed** and **Removed** before pulling).
 - `features.analytics`: Simple Steps has no analytics (principles). `false` still loads; `true` is rejected.
 - `hasString()` in `src/lib/i18n.ts` (unused).
 
-## [0.1.0] - 2026-12-13
-
-### Added
-- Static Astro site: Lithuanian and English, lesson player (one step per screen, pictures, captioned
-  videos, "I did it" tick, "Stuck?" help, printable lesson), home with the start question, lessons list,
-  learners on a shared device, legal page templates.
-- Design system (DESIGN.md), WCAG 2.2 AA checks, fork test, capture pipeline for screenshots and clips.
-
-[Unreleased]: https://github.com/kndrz/simple-steps/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/kndrz/simple-steps/releases/tag/v0.1.0
+[Unreleased]: https://github.com/kndrz/simple-steps/compare/f782649...HEAD
+[0.1.0]: https://github.com/kndrz/simple-steps/commit/f782649
