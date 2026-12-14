@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Runs a command inside the project's pinned image (Containerfile) with this checkout mounted.
+# This is the reference way to build and check: same Node, browsers and dependencies everywhere.
+#
+#   scripts/in-container.sh npm run gate     # everything CI runs
+#   scripts/in-container.sh npm run build
+#   scripts/in-container.sh                  # a shell inside
+#
+# Works with podman (rootless) or docker; picks podman when both are there. Choose with
+# CONTAINER_ENGINE=docker. The image is built on first use and again whenever Containerfile,
+# package.json, package-lock.json or .npmrc change (its tag is a hash of them).
+# SS_IMAGE=<tag>: use an image that is already built (CI builds it with a layer cache).
+# Files the command writes (dist/, .cache/ …) belong to you on the host, not to root.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+
+engine="${CONTAINER_ENGINE:-}"
+if [ -z "$engine" ]; then
+  if command -v podman >/dev/null 2>&1; then
+    engine=podman
+  elif command -v docker >/dev/null 2>&1; then
+    engine=docker
+  else
+    echo "in-container: needs podman or docker (https://podman.io)" >&2
+    exit 127
+  fi
+fi
+
+image="${SS_IMAGE:-}"
+if [ -z "$image" ]; then
+  inputs=(Containerfile .dockerignore package.json package-lock.json .npmrc scripts/container-link-deps.sh)
+  if command -v sha256sum >/dev/null 2>&1; then
+    hash="$(cat "${inputs[@]}" | sha256sum)"
+  else
+    hash="$(cat "${inputs[@]}" | shasum -a 256)"
+  fi
+  image="localhost/simple-steps-dev:${hash:0:12}"
+  if ! "$engine" image inspect "$image" >/dev/null 2>&1; then
+    echo "in-container: building $image with $engine (first time takes a few minutes)" >&2
+    "$engine" build -f Containerfile -t "$image" . >&2
+  fi
+fi
+
+# The tmpfs below needs a mount point; made here, so it belongs to you (not to the engine's root).
+mkdir -p node_modules
+
+args=(run --rm --init --pull=never
+  -v "$root:/work" --security-opt label=disable
+  # Hides a host node_modules; the entrypoint fills it with links to the image's dependencies.
+  --tmpfs /work/node_modules:rw,exec,mode=1777
+  -w /work
+  # Chromium needs more shared memory than the 64 MB default.
+  --shm-size=1g
+  # Settings the scripts read, passed only when set on the host.
+  -e CI -e GITHUB_ACTIONS -e NOINDEX -e SITE_CONFIG -e PW_PORT)
+if [ "$engine" = podman ]; then
+  # Rootless: your user is pwuser (uid 1001) inside, so files on the mount stay yours.
+  args+=(--userns=keep-id:uid=1001,gid=1001 --user 1001:1001)
+else
+  args+=(--user "$(id -u):$(id -g)" -e HOME=/tmp/home)
+fi
+if [ -t 0 ] && [ -t 1 ]; then
+  args+=(-it)
+fi
+
+exec "$engine" "${args[@]}" "$image" "$@"
