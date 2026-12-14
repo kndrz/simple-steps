@@ -1,0 +1,18 @@
+{
+  "name": "Simple Steps",
+  "build": { "dockerfile": "../Containerfile", "context": ".." },
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "initializeCommand": "mkdir -p node_modules",
+  "runArgs": [
+    "--init",
+    "--shm-size=1g",
+    "--tmpfs",
+    "/workspaces/${localWorkspaceFolderBasename}/node_modules:rw,exec,mode=1777"
+  ],
+  "remoteUser": "pwuser",
+  "postStartCommand": "ss-link-deps",
+  "forwardPorts": [4321],
+  "customizations": {
+    "vscode": { "extensions": ["astro-build.astro-vscode", "biomejs.biome"] }
+  }
+}
