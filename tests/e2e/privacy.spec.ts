@@ -37,15 +37,16 @@ function listen(page: Page, violations: string[]) {
 
 test('default build: every page talks only to this site, no cookies, only allow-listed storage', async ({ browser, baseURL }, info) => {
   test.skip(info.project.name !== 'desktop', 'once is enough: same pages on every screen size');
-  test.setTimeout(240_000);
+  // Every built page (lessons, steps, legal pages, progress, card, restore, 404 …). Each one is given
+  // time to go quiet, so the limit grows with the site: a new lesson must not turn this test red.
+  const pages = builtPages();
+  test.setTimeout(240_000 + pages.length * 1_500);
   const origin = new URL(baseURL!).origin;
   const context = await browser.newContext({ baseURL });
   const seen = watch(context, origin);
   const page = await context.newPage();
   listen(page, seen.violations);
 
-  // Every built page (lessons, steps, legal pages, progress, card, restore, 404 …).
-  const pages = builtPages();
   expect(pages.length).toBeGreaterThan(20);
   for (const path of pages) {
     await page.goto(path);
