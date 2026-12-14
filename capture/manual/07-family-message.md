@@ -1,8 +1,11 @@
-# Lesson 7 (a message to family or friends with AI's help): screens a person must capture
+# Lesson 7 (a message to family or friends with AI's help): real screenshots (optional)
 
-Three pictures are screens of the AI app the lesson names and two are screens of a messaging app
-on a phone. None can be made by a script. A person captures all five, once per language. Until
-then each step shows a "picture coming" card (`public/media/<lang>/07-family-message/<step>.webp`).
+Every step shows a wordless drawing, the same in every language (`public/media/shared/ai/`): a
+generic AI app, and a phone where the text is pasted and sent. The lesson is complete with them.
+
+**Optional:** a person can replace a drawing with a real screenshot, once per language. Three are
+screens of the AI app the lesson names and two are screens of a messaging app on a phone; none
+can be made by a script. The list below says what each one must show.
 
 ## Rules
 

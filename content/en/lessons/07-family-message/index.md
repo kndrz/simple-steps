@@ -2,11 +2,11 @@
 # Facts checked 2026-12-14 (not learner text):
 # - The AI app and how to open it: see lesson 05-first-ai-question (ChatGPT without an account,
 #   https://help.openai.com/en/articles/9125172-how-can-i-use-chatgpt-without-an-account).
-# - Every picture is on the manual list: capture/manual/07-family-message.md.
+# - Every picture is a wordless drawing (public/media/shared/ai/); real screenshots are an option: capture/manual/07-family-message.md.
 # Translators: "Copy" and "Paste" are the words your phone shows when you hold a finger on text;
 # write them as your phone shows them. Use a first name that is common in your country.
 id: 07-family-message
-status: review
+status: published
 order: 7
 group: start
 title: A message to family or friends with AI's help
@@ -25,8 +25,8 @@ steps:
 
       **Write a short, warm greeting for my sister Anna for her 50th birthday. She likes her garden.**
     image:
-      src: media/en/07-family-message/1.webp
-      alt: Picture coming soon. It will show the field of the AI app with the request typed in.
+      src: media/shared/ai/chat-send.svg
+      alt: The AI app with the request typed in the text field. On the right of the field, the round button with an arrow, which sends it, is circled.
     tip: 'The more you say, the more personal the message: who it is for, the occasion, what the person likes.'
   - title: Ask for changes
     text: |
@@ -38,24 +38,24 @@ steps:
 
       You can ask as many times as you like.
     image:
-      src: media/en/07-family-message/2.webp
-      alt: Picture coming soon. It will show the message AI wrote, under it the request "Shorter." and a shorter message.
+      src: media/shared/ai/chat-shorter.svg
+      alt: A message written by AI. Under it the number 1 marks a short request, and the number 2 marks the new, shorter message.
   - title: Copy the message
     text: |
       Under the answer from AI there are a few small buttons. Press the one with two sheets drawn on it. It copies the whole text.
 
       On a phone you can also hold a finger on the text and then choose **Copy**.
     image:
-      src: media/en/07-family-message/3.webp
-      alt: Picture coming soon. It will show the small buttons under the answer from AI, with the button with two sheets marked.
+      src: media/shared/ai/chat-copy.svg
+      alt: An answer from AI with a row of small buttons under it. The first one, with two sheets drawn on it, is circled.
   - title: Paste it and change it in your own words
     text: |
       Open the app you write messages in. Hold a finger in the text field and choose **Paste**.
 
       Change one sentence or more into your own words. Write your name at the end.
     image:
-      src: media/en/07-family-message/4.webp
-      alt: Picture coming soon. It will show the text field of a messaging app with the word "Paste" above it.
+      src: media/shared/ai/paste.svg
+      alt: A phone with a finger held in the text field at the bottom of the screen. In the small menu that appeared above the finger, the choice to paste is circled.
     tip: On a computer you paste text by pressing the keys Ctrl and V together.
   - title: Read it and send it
     text: |
@@ -63,8 +63,8 @@ steps:
 
       If yes, send it.
     image:
-      src: media/en/07-family-message/5.webp
-      alt: Picture coming soon. It will show the finished message in a messaging app and the send button.
+      src: media/shared/ai/read-send.svg
+      alt: 'Two steps: 1, the written text is read; 2, the send key with an arrow.'
     warning: Do not tell AI other people's private matters, such as illness, debts or family trouble. General words are enough.
 ---
 A greeting, a thank-you, condolences or an apology. AI writes the first version and you change it.

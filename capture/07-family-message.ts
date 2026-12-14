@@ -1,11 +1,12 @@
 /**
- * Lesson 7, "A message to family or friends with AI's help": screens of an AI app and of a
- * messaging app on a phone. None of it can be made by a script, so every step gets a "picture
- * coming" card until a person captures the real screens: capture/manual/07-family-message.md.
- * A real picture, once added, is never overwritten.
+ * Lesson 7, "A message to family or friends with AI's help": every picture is a wordless drawing
+ * shared by all languages (public/media/shared/ai/): a generic AI app, and a phone where text is
+ * pasted and sent. So there is nothing to capture per language. A person may replace a drawing
+ * with a real screenshot: capture/manual/07-family-message.md. The script exists so that
+ * `npm run capture -- --lang <code> --lesson 07-family-message` works like for any other lesson.
  */
 import type { Capture } from './lib/session.ts';
 
 export default async function capture(cap: Capture) {
-  await cap.placeholders(['1', '2', '3', '4', '5'], 'needs a person: capture/manual/07-family-message.md');
+  cap.notes.push('nothing to capture: every picture is a wordless drawing in public/media/shared/ai/');
 }
