@@ -15,6 +15,13 @@ dist-sync/
 server/generated/
 server/pb_data/
 
+# Editors, OS and tool leftovers
+*.log
+*.swp
+.idea/
+Thumbs.db
+coverage/
+
 # Maintainers' local notes and roadmap (kept out of the public repo)
 state/
 roadmap.yaml
