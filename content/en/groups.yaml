@@ -7,6 +7,10 @@ groups:
     title: First steps
     summary: The basics, then your first questions to AI.
     icon: door-open
+  - id: ai
+    title: Get to know AI
+    summary: What AI and agents are, which one to choose, how to start.
+    icon: lightbulb
   - id: work
     title: Use AI for work
     summary: A broken part, a price quote, a client's message, a contract.

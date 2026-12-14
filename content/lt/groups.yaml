@@ -7,6 +7,10 @@ groups:
     title: Pirmieji žingsniai
     summary: Pagrindai ir pirmieji klausimai dirbtiniam intelektui.
     icon: door-open
+  - id: ai
+    title: Pažinkite DI
+    summary: Kas yra DI ir agentai, kurį pasirinkti ir kaip pradėti.
+    icon: lightbulb
   - id: work
     title: Dirbtinis intelektas darbui
     summary: Sugedusi detalė, kainos pasiūlymas, kliento žinutė, sutartis.
