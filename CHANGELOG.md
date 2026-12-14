@@ -8,6 +8,13 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- Lessons 20 (browser extensions: check the maker, the reviews and what it asks for; pin, remove,
+  warning signs) and 21 (AI in the browser: what the built-in AI of Edge and Chrome reads, where it
+  has no place, agents and their stop button, how to switch it off), in Lithuanian and English, in
+  the group "Get to know AI". Their facts carry `reviewed: 2026-12-14`. Forks: the step 1 tip of
+  lesson 21 says which built-in AI is offered in the country ("Adapt for your country" in English).
+- Wordless drawings of a generic browser, its add-ons and its AI panel
+  (`public/media/shared/browser/`). No company's screen is copied.
 - **All 13 lessons are published with every step, in Lithuanian and English.** Steps whose screens
   no script can reach (an AI app, the code sent to a phone, the terms page) show wordless drawings
   instead of "picture coming" cards, so no lesson waits for a test account and a translation needs

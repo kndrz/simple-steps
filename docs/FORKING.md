@@ -109,7 +109,7 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
 Your own look, if you want one: the logo is `public/favicon.svg`, the colours are the role names in
 `src/styles/tokens.css` (rules and contrast numbers in [DESIGN.md](../DESIGN.md)). The drawings in
 `public/media/shared/` (this website's screen, passwords and scams, a generic AI app, a generic
-sign-up page) have no words in them, so you can keep them.
+sign-up page, a generic browser) have no words in them, so you can keep them.
 
 ## Staying up to date
 

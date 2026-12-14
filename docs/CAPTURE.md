@@ -96,6 +96,7 @@ A screen no script can reach gets a drawing too:
 | `shared/ai/chat-*.svg` | A generic AI chat app: a message field with a plus sign, a microphone and a round send key; a question, an answer, the small signs under it |
 | `shared/ai/` (the others) | A phone with the copy or paste menu, a phone above a sheet of paper, notes, a covered document, checking an answer against its source |
 | `shared/email/` | A generic sign-up page: the code from a text message, the long page of terms |
+| `shared/browser/` | A generic browser: its add-ons (the puzzle key, a store page, the window that says what an add-on may see, pin, remove) and its AI panel (what it reads, an agent at work, the stop key, the switch in the settings) |
 | `shared/safety/`, `shared/how-to-use/` | Passwords, scams, calls; this website's own screen |
 
 Rules for a new drawing (a unit test fails on letters; the rest is for the reviewer):
@@ -107,7 +108,7 @@ Rules for a new drawing (a unit test fails on letters; the rest is for the revie
   order ([DESIGN.md](../DESIGN.md)).
 - 1200 × 750, SVG, a few KB. Describe it in `alt:` in every language.
 
-Lessons 3 to 12 use only such drawings: their capture scripts say "nothing to capture".
+Lessons 3 to 12, 20 and 21 use only such drawings: their capture scripts say "nothing to capture".
 
 ## Writing a capture script
 
