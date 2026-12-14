@@ -12,6 +12,8 @@ export interface Person {
   birthYear: number;
   /** An address at example.org: a domain kept for examples, where no mailbox exists. */
   email: string;
+  /** Typed into a sign-up form for the picture only (it shows as dots) and never sent. */
+  password: string;
 }
 
 export function testPerson(lang: string): Person {

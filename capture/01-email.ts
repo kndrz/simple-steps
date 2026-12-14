@@ -17,8 +17,6 @@ import type { Capture, ThirdParty } from './lib/session.ts';
 
 const google: ThirdParty = { owner: 'Google LLC', product: 'Google Account sign-up page' };
 const TIMEOUT = 20_000;
-/** Made up for the picture only (it shows as dots). The script never sends it. */
-const PASSWORD = 'Zalias-Arbatinukas-47';
 
 /** Steps a script can reach, in order. When Google stops it, that step and the later ones keep what they have. */
 const reachable = ['1', '2', '3', '4', '5', '6'] as const;
@@ -118,14 +116,14 @@ export default async function capture(cap: Capture) {
       const own = field('usernameRadio');
       if (await own.count()) await own.last().check({ force: true });
       await field('Username').waitFor({ timeout: TIMEOUT });
-      await field('Username').fill(`${addressName(person)}${String(person.birthYear).slice(2)}`);
+      await field('Username').fill(addressName(person) + String(person.birthYear).slice(2));
       await shot('5', [{ target: await boxOf(field('Username'), 30), arrow: 'left', pad: 6 }]);
     },
     // 6. Create a password. The script stops here: Next is never pressed, so no account is made.
     '6': async () => {
       // A free address is needed to see the next page: try a few made-up ones.
-      for (const extra of ['', '.pvz', '.pvz.x', '.pvz.xy']) {
-        if (extra) await field('Username').fill(`${addressName(person)}${extra}${person.birthYear}`);
+      for (const extra of ['', '.x1', '.x2', '.x3']) {
+        if (extra) await field('Username').fill(addressName(person) + extra + person.birthYear);
         await next(page).click();
         if (
           await field('Passwd')
@@ -138,8 +136,8 @@ export default async function capture(cap: Capture) {
           break;
       }
       await settle(field('Passwd'));
-      await field('Passwd').fill(PASSWORD);
-      await field('PasswdAgain').fill(PASSWORD);
+      await field('Passwd').fill(person.password); // shows as dots; Next is never pressed, so it is never sent
+      await field('PasswdAgain').fill(person.password);
       await shot('6', [
         { target: field('Passwd'), badge: 1, ring: false, pad: 16 },
         { target: field('PasswdAgain'), badge: 2, ring: false, pad: 16 },
