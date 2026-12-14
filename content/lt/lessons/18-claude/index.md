@@ -113,7 +113,7 @@ steps:
       src: media/shared/ai/chat-training-off.svg
       alt: DI programėlės nustatymai. Jungiklių sąraše pirmasis išjungtas ir apibrėžtas.
     tip: Kai jungiklis įjungtas, „Anthropic“ gali laikyti jūsų pokalbius mokymui iki penkerių metų.
-    warning: Nykštys aukštyn ar žemyn po atsakymu nusiunčia tą pokalbį „Anthropic“ kaip atsiliepimą. Tada jis saugomas penkerius metus.
+    warning: Nykštys aukštyn ar žemyn po atsakymu nusiunčia tą pokalbį bendrovei „Anthropic“ kaip atsiliepimą. Tada jis saugomas penkerius metus.
   - title: Asmeniškiems dalykams – laikinas pokalbis
     text: |
       Laikiną pokalbį „Claude“ vadina inkognito pokalbiu. Jis neišsaugomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti.
