@@ -5,7 +5,7 @@
  * violation anywhere, and the page hides itself inside another site's frame.
  */
 import { readFileSync } from 'node:fs';
-import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { expect, test, type BrowserContext, type Page, type Request } from '@playwright/test';
 import { builtPages, config, guide, guideStepWith, guideUrl, t } from './helpers';
 
 /** Rows of the allow-list table in docs/SECURITY-MODEL.md: | `localStorage` | `<siteId>:progress:v1` | … | always | */
@@ -35,6 +35,34 @@ function listen(page: Page, violations: string[]) {
   page.on('pageerror', (e) => violations.push(`${page.url()}: ${e.message}`));
 }
 
+/**
+ * Waits until a tab is quiet: nothing open and nothing new for half a second, so late scripts had
+ * their chance to call somewhere. Counted here from the tab's own requests: on a busy machine
+ * Playwright's 'networkidle' now and then never fires for a page that has long finished loading.
+ */
+function traffic(tab: Page) {
+  const open = new Set<Request>();
+  let last = Date.now();
+  const ended = (r: Request) => {
+    open.delete(r);
+    last = Date.now();
+  };
+  tab.on('request', (r) => {
+    open.add(r);
+    last = Date.now();
+  });
+  tab.on('requestfinished', ended);
+  tab.on('requestfailed', ended);
+  return async (path: string) => {
+    const giveUp = Date.now() + 60_000;
+    while (open.size > 0 || Date.now() - last < 500) {
+      const waiting = [...open].map((r) => r.url()).join(', ');
+      expect(Date.now(), `${path || 'home'}: still loading after a minute: ${waiting}`).toBeLessThan(giveUp);
+      await new Promise((done) => setTimeout(done, 50));
+    }
+  };
+}
+
 test('default build: every page talks only to this site, no cookies, only allow-listed storage', async ({ browser, baseURL }, info) => {
   test.skip(info.project.name !== 'desktop', 'once is enough: same pages on every screen size');
   // Every built page (lessons, steps, legal pages, progress, card, restore, 404 …). Each one is given
@@ -48,10 +76,21 @@ test('default build: every page talks only to this site, no cookies, only allow-
   listen(page, seen.violations);
 
   expect(pages.length).toBeGreaterThan(20);
-  for (const path of pages) {
-    await page.goto(path);
-    await page.waitForLoadState('networkidle');
-  }
+  // Four tabs of the same context share the pages: half a second of quiet on each adds up.
+  const quiet = traffic(page);
+  const queue = [...pages];
+  let opened = 0;
+  const crawl = async (tab: Page, tabQuiet: (path: string) => Promise<void>) => {
+    for (let path = queue.shift(); path !== undefined; path = queue.shift()) {
+      await tab.goto(path, { timeout: 60_000 });
+      await tabQuiet(path);
+      opened++;
+    }
+  };
+  const more = [await context.newPage(), await context.newPage(), await context.newPage()];
+  await Promise.all([crawl(page, quiet), ...more.map((tab) => crawl(tab, traffic(tab)))]);
+  expect(opened, 'every built page was opened').toBe(pages.length);
+  for (const tab of more) await tab.close();
 
   // The learner flows that write storage: pick the learner, tick a step, finish, the card, restore.
   await page.goto('who/');
@@ -64,7 +103,7 @@ test('default build: every page talks only to this site, no cookies, only allow-
   await page.goto(`restore/#p=v1~${guide}=1-2`);
   await page.getByRole('button', { name: t('restore.askYes') }).click();
   await page.goto('progress/');
-  await page.waitForLoadState('networkidle');
+  await quiet('progress/');
 
   expect(seen.outside, 'requests to another origin').toEqual([]);
   expect(seen.violations, 'CSP / Trusted Types violations or script errors').toEqual([]);

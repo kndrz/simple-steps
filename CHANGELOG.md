@@ -84,6 +84,9 @@ forks should read **Changed** and **Removed** before pulling).
   lesson may not contain one, and a later capture run never overwrites a real picture with a card.
   A card is now only what a capture run leaves when a page did not open: the shared card of
   lessons 8 to 12 (`coming.webp`, `capture/lib/manual.ts`) and `cap.placeholders()` are gone.
+- **Forks:** the gate's privacy check that opens every built page no longer has a fixed time limit.
+  The limit follows the number of pages and four tabs share the work, so adding lessons cannot push
+  the gate over it.
 - **Forks:** `npm run capture` has nothing to do for lessons 3 to 12 (drawings only). To use a real
   screenshot in place of a drawing, change that step in every language of your site together.
 - The printed progress card fits one A4 sheet again now that there are 20 lessons: the list runs
