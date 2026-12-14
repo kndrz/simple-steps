@@ -60,6 +60,18 @@ Allowed as a quotation to explain a step (see [LEGAL-CHECKLIST.md](LEGAL-CHECKLI
   picture: `credit: Gmail is a trademark of Google LLC.` (a unit test requires it).
 - Many sign-up pages block scripts. The script then leaves a placeholder and the checklist in
   `capture/manual/` says exactly what a person must capture. Scripts never finish a sign-up.
+- AI apps (lessons 8 to 12) turn scripts away and want an account for photos. Their scripts write
+  one "picture coming" card per lesson (`coming.webp`, the same name in every language) while a
+  step still points at it; a person captures the screens by `capture/manual/ai-app.md` and the
+  lesson's own list.
+
+## Drawings without words
+
+A step that explains an idea (a strong password, the signs of a scam, "check the number
+yourself") has no screen to show. It gets a drawing from `public/media/shared/`: no words, only
+rings, ticks, crosses and numbers, so **one file serves every language** and a translation needs
+no new picture. Lessons 3 and 4 use only such drawings: their capture scripts say "nothing to
+capture".
 
 ## Writing a capture script
 

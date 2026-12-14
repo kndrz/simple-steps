@@ -37,6 +37,9 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
 - Short button texts: two to four words. A phone screen is narrow.
 - No jargon. If a word is needed (for example "browser"), explain it once.
 - Picture descriptions (`alt`) say what the picture shows, not "image of".
+- A tip that starts with **"Adapt for your country:"** is a note to you, not to the learner.
+  Replace it with the facts of your country (where to report a scam, the tax office's phone number,
+  free legal advice), checked with official sources. Keep it a tip, in the same step.
 
 ## Placeholders
 

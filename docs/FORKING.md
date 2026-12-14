@@ -89,12 +89,12 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
 2. **Legal pages** (`content/es/pages/`): translate *and* adapt to Spanish law with
    [LEGAL-CHECKLIST.md](LEGAL-CHECKLIST.md), then set `status: published` on each.
 3. **Lessons:** translate one, `npm run lessons:check -- --lang es`, set `status: published`
-   ([LESSONS.md](LESSONS.md)). Rewrite, don't just translate, the country-specific parts:
-   lesson 4 (scams: your country's common scams and where to report them), `footer.notAffiliated`
-   in `locales/es.json` (the companies your lessons mention).
-   Also lessons 8 to 12 (AI for work, scam check): examples a tradesperson in your country would
-   recognise. Each lesson's [translation-ready checklist](LESSONS.md#translation-ready-checklist)
-   says where country facts sit.
+   ([LESSONS.md](LESSONS.md)). Rewrite, don't just translate, the country-specific parts: every
+   tip that starts with **"Adapt for your country"** (lessons 4, 9, 11 and 12: whose name scammers
+   use, where to report a scam, who answers questions about invoices, free legal advice), the
+   examples in lessons 8 to 12 a tradesperson in your country would recognise, and
+   `footer.notAffiliated` in `locales/es.json` (the companies your lessons mention). Each lesson's
+   [translation-ready checklist](LESSONS.md#translation-ready-checklist) says where country facts sit.
 4. **Groups:** `content/es/groups.yaml` (rename, reorder or add; a lesson joins one with `group: <id>`).
 5. **Pictures:** make Spanish ones with `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md));
    other companies' screenshots go in `public/third-party/es/` with a `.license` file each.
@@ -102,8 +102,9 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
 7. **Tell us:** open a "New country" issue upstream so we can link to you.
 
 Your own look, if you want one: the logo is `public/favicon.svg`, the colours are the role names in
-`src/styles/tokens.css` (rules and contrast numbers in [DESIGN.md](../DESIGN.md)). The drawings of
-lesson 0 have no words in them, so you can keep them.
+`src/styles/tokens.css` (rules and contrast numbers in [DESIGN.md](../DESIGN.md)). The drawings in
+`public/media/shared/` (lesson 0, the safety lessons, the AI-for-work lessons) have no words in
+them, so you can keep them.
 
 ## Staying up to date
 

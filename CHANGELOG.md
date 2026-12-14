@@ -8,6 +8,12 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- Lessons with all their steps, in Lithuanian and English: 3 (safe passwords) and 4 (spotting scams)
+  are published; 8 to 12 (AI for work: part photo, price quote, client reply, explain a document;
+  and "is this a scam?") are in `review` until a person captures the AI app's screens
+  (`capture/manual/`). Country facts sit in tips: real ones in Lithuanian, "Adapt for your country"
+  in the English template.
+- Wordless drawings shared by every language (`public/media/shared/safety/`, `…/ai/`).
 - One pinned container image for every build and check (`Containerfile`: Playwright's image for our
   `@playwright/test`, Node from `.nvmrc`, dependencies from the lockfile). `scripts/in-container.sh
   npm run gate` (Podman or Docker) is the reference gate; CI's gate and deploy build run in the same
