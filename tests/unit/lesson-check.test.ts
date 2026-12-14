@@ -8,6 +8,7 @@ import {
   linkTargets,
   rawHtml,
   sentences,
+  stepShape,
   wordCount,
   type CheckContext,
 } from '../../src/lib/lesson-check';
@@ -22,6 +23,8 @@ const files: Record<string, string> = {
   'media/en/other/1.webp': '',
   'media/shared/a.svg': '',
   'third-party/en/01-x/g.webp': '',
+  'media/en/01-x/soon.webp': '',
+  'media/en/01-x/soon.webp.placeholder': '',
 };
 const ctx: CheckContext = {
   exists: (p) => p in files,
@@ -98,6 +101,7 @@ describe('lesson checks', () => {
       'media-missing',
     ],
     ['third-party screenshot without credit', lesson({}, { image: { src: 'third-party/en/01-x/g.webp', alt: 'Gmail' } }), 'credit'],
+    ['a "picture coming" card instead of a picture', lesson({}, { image: { src: 'media/en/01-x/soon.webp', alt: 'Soon' } }), 'placeholder'],
   ])('error: %s', (_, l, rule, folder) => {
     expect(rules(l, 'error', folder)).toContain(rule);
   });
@@ -141,6 +145,42 @@ describe('lesson checks', () => {
     expect(() => lesson({ translatedFrom: { lang: 'en', rev: 'not-a-hash' } })).toThrow();
   });
 
+  it('across languages: the same steps, media file names and ticks as the reference language', () => {
+    const step = (n: number, more: Record<string, unknown> = {}) => ({
+      title: `Step ${n}`,
+      text: 'Press **Next**.',
+      image: { src: `media/en/01-x/${n}.webp`, alt: 'x' },
+      ...more,
+    });
+    const es = (steps: Record<string, unknown>[], patch: Record<string, unknown> = {}) =>
+      lesson({ steps: JSON.parse(JSON.stringify(steps).replaceAll('/en/', '/es/')), ...patch });
+    const en = lesson({ steps: [step(1), step(2, { tip: 'A tip.' }), step(3, { confirm: false })] });
+    const found = (other: Lesson, reference = 'en') =>
+      checkAcrossLanguages(
+        [
+          { lang: 'en', lesson: en },
+          { lang: 'es', lesson: other },
+        ],
+        reference,
+      ).filter((i) => i.rule === 'structure');
+
+    // Only the language folder differs: fine.
+    expect(found(es([step(1), step(2, { tip: 'Un consejo.' }), step(3, { confirm: false })]))).toEqual([]);
+    // A step less, another file name, a lost "confirm: false": errors, reported on the translation.
+    expect(found(es([step(1), step(2, { tip: 'x' })]))).toMatchObject([{ level: 'error', where: 'es' }]);
+    expect(found(es([step(1), step(2, { tip: 'x' }), step(4, { confirm: false })]))[0]?.message).toContain('step 3 has picture 4.webp');
+    expect(found(es([step(1), step(2, { tip: 'x' }), step(3)]))[0]?.message).toContain('confirm');
+    // A real screenshot in one language and a placeholder in the other keep the same file name.
+    const shot = { src: 'third-party/es/01-x/1.webp', alt: 'x', credit: 'X is a trademark of Y.' };
+    expect(found(es([step(1, { image: shot }), step(2, { tip: 'x' }), step(3, { confirm: false })]))).toEqual([]);
+    // A dropped tip is a hint; a version whose steps are not written yet is not compared.
+    expect(found(es([step(1), step(2), step(3, { confirm: false })]))).toMatchObject([{ level: 'warning' }]);
+    expect(found(es([step(1)], { draft: true }))).toEqual([]);
+    // The reference is the default language when it has the lesson.
+    expect(found(es([step(1)]), 'es')[0]?.where).toBe('en');
+    expect(stepShape(lessonSchema.parse(en).steps[0]!)).toEqual({ media: 'picture 1.webp', confirm: true, notes: 'no tip or warning' });
+  });
+
   it('raw HTML in a lesson is an error (the site would show it as text)', () => {
     expect(rules(lesson({}, { text: 'Press <a href="https://scam.example">Bank</a>.' }))).toContain('html');
     expect(rules(lesson({}, { tip: '<meta http-equiv="refresh" content="0;url=/x">' }))).toContain('html');
@@ -161,6 +201,7 @@ describe('lesson checks', () => {
   it('text helpers', () => {
     expect(linkTargets('a [x](lesson:01-a) b [y](<https://x.org> "t")')).toEqual(['lesson:01-a', 'https://x.org']);
     expect(sentences('One two. Three four!\n\nFive')).toEqual(['One two.', 'Three four!', 'Five']);
+    expect(sentences('{{#if features.x}}It is on.{{else}}It is off on {{site.name}}.{{/if}}')).toEqual(['It is on.', 'It is off on X.']);
     expect(wordCount('Press **Next** – then wait.')).toBe(4);
   });
 });

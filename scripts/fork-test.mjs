@@ -6,7 +6,8 @@
  * Does what docs/FORKING.md says, with the same commands, in a scratch copy (.fork-test/):
  *   1. npm run new-locale -- es --from en      (Spanish from the English template, lessons as drafts)
  *   2. "translate": a few UI strings, publish every lesson and page except one of each (those must
- *      not be built from the draft; learners see the English version, marked "not translated yet")
+ *      not be built from the draft; learners see the English version, marked "not translated yet");
+ *      the pictures only a person can make count as made (no "picture coming" card left)
  *   3. npm run setup -- --yes …                 (Spanish default, fake operator, other domain, under /pasos/)
  *   4. npm run lessons:check and npm run i18n:status, then build (the Lithuanian files stay in the tree, only switched off)
  *   5. checks of the public build (sitemap, no noindex, no "test site"), 6. a preview build with drafts
@@ -21,7 +22,18 @@ import { externalRequestsInHtml, findLeaks, scanDist } from './lib/scan.mjs';
 
 const root = resolve('.');
 const work = join(root, '.fork-test');
-const skip = new Set(['node_modules', 'dist', 'dist-sync', '.cache', '.git', '.astro', '.fork-test', 'test-results', 'playwright-report']);
+const skip = new Set([
+  'node_modules',
+  'dist',
+  'dist-sync',
+  'dist-capture',
+  '.cache',
+  '.git',
+  '.astro',
+  '.fork-test',
+  'test-results',
+  'playwright-report',
+]);
 
 rmSync(work, { recursive: true, force: true });
 mkdirSync(work);
@@ -56,6 +68,11 @@ for (const id of readdirSync(join(work, 'content/es/lessons'))) {
   const file = join(work, 'content/es/lessons', id, 'index.md');
   if (id !== stillDraft) publish(file);
   else writeFileSync(file, readFileSync(file, 'utf8').replace(/^title: .*$/m, `title: ${draftMark}`));
+}
+// The translator also made the pictures no script can reach (capture/manual/): no "picture coming"
+// card is left in Spanish, so the lessons may be published.
+for (const file of readdirSync(join(work, 'public/media/es'), { recursive: true })) {
+  if (file.endsWith('.placeholder')) rmSync(join(work, 'public/media/es', file));
 }
 for (const name of readdirSync(join(work, 'content/es/pages'))) {
   const file = join(work, 'content/es/pages', name);

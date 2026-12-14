@@ -9,13 +9,15 @@
  *
  * Schema, folder = id, pictures and videos exist (in this language's folders, within the size
  * budget), captions for every video, links between lessons, no TODO left, the source of a
- * translation exists, no raw HTML (lessons and pages), outside links https only (every outside
- * host is listed per lesson, so a reviewer sees new ones), plus plain-language hints. Errors in a published lesson fail (exit 1);
+ * translation exists, the same steps and media file names in every language, no raw HTML (lessons
+ * and pages), outside links https only (every outside host is listed per lesson, so a reviewer
+ * sees new ones), plus plain-language hints. Errors in a published lesson fail (exit 1);
  * in a draft or review lesson they are listed as reminders. Part of `npm run gate`.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+import { parse } from 'yaml';
 import {
   checkAcrossLanguages,
   checkLesson,
@@ -68,6 +70,16 @@ export function loadAll(root = '.'): Loaded[] {
   return out;
 }
 
+/** The language the others are compared with: defaultLocale of site.config.yaml (when readable). */
+function defaultLang(root: string): string | undefined {
+  try {
+    const config = parse(readFileSync(process.env.SITE_CONFIG || join(root, 'site.config.yaml'), 'utf8')) as { defaultLocale?: string };
+    return config.defaultLocale;
+  } catch {
+    return undefined;
+  }
+}
+
 export function checkAll(root = '.', only: { lang?: string; lesson?: string } = {}): Loaded[] {
   const all = loadAll(root);
   const pub = (p: string) => join(root, 'public', p);
@@ -100,7 +112,7 @@ export function checkAll(root = '.', only: { lang?: string; lesson?: string } = 
   const ids = new Set(all.map((l) => l.id));
   for (const id of ids) {
     const versions = all.filter((l) => l.id === id && l.lesson).map((l) => ({ lang: l.lang, lesson: l.lesson! }));
-    for (const issue of checkAcrossLanguages(versions)) {
+    for (const issue of checkAcrossLanguages(versions, defaultLang(root))) {
       const target = all.find((l) => l.id === id && (l.lang === issue.where || issue.where === 'all languages'));
       target?.issues.push(issue);
     }

@@ -3,7 +3,7 @@
  * `npm run lessons:check` (every lesson, with hints) and the build (published lessons: errors stop it).
  * Pure functions: the caller says how to look at files, so tests need no disk.
  */
-import type { Lesson } from './schema';
+import type { Lesson, Step } from './schema';
 
 export type Level = 'error' | 'warning';
 
@@ -34,6 +34,12 @@ export interface LessonInput {
   /** Markdown under the front matter (the lesson's introduction). */
   body: string;
 }
+
+/**
+ * A "picture coming" card stands in for a picture nobody could capture yet. The capture tool writes
+ * an empty mark file next to it: <picture>.placeholder. A published lesson may not have any.
+ */
+export const PLACEHOLDER_MARK = '.placeholder';
 
 /** Plain-language limits (hints, not errors). */
 export const READABILITY = { sentenceWords: 20, stepWords: 80, altChars: 200 };
@@ -79,6 +85,7 @@ export function externalHosts(markdown: string): string[] {
 export function sentences(markdown: string): string[] {
   const plain = markdown
     .replace(LINK, (whole) => whole.replace(/^\[([^\]]*)\].*$/, '$1'))
+    .replace(/\{\{\s*(?:#if\b[^}]*|else|\/if)\s*\}\}/g, '\n\n') // each branch of an {{#if}} is a text of its own
     .replace(/[*_`#>]/g, ' ')
     .replace(/\{\{[^}]*\}\}/g, 'X');
   return plain
@@ -181,6 +188,14 @@ export function checkLesson({ lang, folder, lesson, body }: LessonInput, ctx: Ch
       if (step.image.src.startsWith('third-party/') && !(step.image as { credit?: string }).credit) {
         add('error', 'credit', `${at} › image`, "another company's screenshot needs a credit: line (trademark owner)");
       }
+      if (ctx.exists(`${step.image.src}${PLACEHOLDER_MARK}`)) {
+        add(
+          'error',
+          'placeholder',
+          `${at} › image`,
+          `public/${step.image.src} is a "picture coming" card: capture/manual/${id}.md says what the real picture must show`,
+        );
+      }
     }
     if (step.video) {
       const v = step.video;
@@ -195,11 +210,32 @@ export function checkLesson({ lang, folder, lesson, body }: LessonInput, ctx: Ch
   return issues;
 }
 
+/** File name of a media path: "media/lt/01-email/3.webp" → "3.webp". */
+const fileName = (path: string | undefined) => path?.split('/').pop() ?? '';
+
 /**
- * Rules across languages for one lesson id: the source of a translation exists, and every
- * language puts the lesson in the same place.
+ * What a step is made of, apart from its words: the kind of media and its file names (without the
+ * language folder) and whether it has the "I did it" tick. The same in every language, so a
+ * translator only translates text (docs/LESSONS.md, "Translation-ready checklist").
  */
-export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson }[]): Issue[] {
+export function stepShape(step: Step): { media: string; confirm: boolean; notes: string } {
+  const v = step.video;
+  const media = step.image
+    ? `picture ${fileName(step.image.src)}`
+    : v
+      ? `video ${[v.mp4, v.webm, v.captions, v.poster].map(fileName).filter(Boolean).join(' + ')}`
+      : 'no picture';
+  const notes = [step.tip ? 'tip' : '', step.warning ? 'warning' : ''].filter(Boolean).join(' + ') || 'no tip or warning';
+  return { media, confirm: step.confirm, notes };
+}
+
+/**
+ * Rules across languages for one lesson id: the source of a translation exists, every language
+ * puts the lesson in the same place, and every language has the same steps (count, order, media
+ * file names, ticks) as the reference language (the default one when it has the lesson). A
+ * version with `draft: true` has no final steps yet and is not compared.
+ */
+export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson }[], referenceLang?: string): Issue[] {
   const issues: Issue[] = [];
   const byLang = new Map(versions.map((v) => [v.lang, v.lesson]));
   for (const { lang, lesson } of versions) {
@@ -224,6 +260,38 @@ export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson }[
       where: 'all languages',
       message: `order differs between languages (${versions.map((v) => `${v.lang}: ${v.lesson.order}`).join(', ')})`,
     });
+  }
+
+  // Same structure in every language.
+  const written = versions.filter((v) => !v.lesson.draft);
+  const ref = written.find((v) => v.lang === referenceLang) ?? written[0];
+  for (const { lang, lesson } of written) {
+    if (!ref || lang === ref.lang) continue;
+    const add = (level: Level, message: string) => issues.push({ rule: 'structure', level, where: lang, message });
+    const same = 'every language keeps the same steps, in the same order, with the same media file names';
+    if (lesson.steps.length !== ref.lesson.steps.length) {
+      add('error', `${lesson.steps.length} steps, but ${ref.lang} has ${ref.lesson.steps.length}: ${same}`);
+      continue;
+    }
+    if ((lesson.needs ?? '') !== (ref.lesson.needs ?? '')) {
+      add('error', `needs: "${lesson.needs ?? ''}", but ${ref.lang} has "${ref.lesson.needs ?? ''}": keep this line as it is`);
+    }
+    for (const [i, step] of lesson.steps.entries()) {
+      const mine = stepShape(step);
+      const theirs = stepShape(ref.lesson.steps[i] as Step);
+      if (mine.media !== theirs.media) {
+        add('error', `step ${i + 1} has ${mine.media}, but ${ref.lang} has ${theirs.media}: ${same} (only the language folder differs)`);
+      }
+      if (mine.confirm !== theirs.confirm) {
+        add('error', `step ${i + 1} has confirm: ${mine.confirm}, but ${ref.lang} has confirm: ${theirs.confirm}: keep this line as it is`);
+      }
+      if (mine.notes !== theirs.notes) {
+        add(
+          'warning',
+          `step ${i + 1} has ${mine.notes}, but ${ref.lang} has ${theirs.notes}: translate tips and warnings, do not add or drop them`,
+        );
+      }
+    }
   }
   return issues;
 }
