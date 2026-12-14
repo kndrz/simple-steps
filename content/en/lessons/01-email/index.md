@@ -9,6 +9,8 @@
 #   read off the screen by the person who captures them (capture/manual/01-email.md).
 # Translators: write every bold button word as your language's Google pages show it
 # (npm run capture -- --lang <xx> --lesson 01-email makes the pictures to read them from).
+# Translating: the step 5 tip and step 6 say "plain letters, without accents": name your own
+#   language's letters there (for example ñ or ö).
 id: 01-email
 status: review
 order: 1

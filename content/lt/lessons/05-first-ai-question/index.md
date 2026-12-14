@@ -5,6 +5,8 @@
 # - chatgpt.com refuses scripts (HTTP 403), so every picture is on the manual list: capture/manual/05-first-ai-question.md.
 # - ChatGPT's buttons are described by place and shape, not by name: its Lithuanian words could not be
 #   read by a script. The person who captures the pictures adds the words they see, in bold.
+# Translating: the step 4 tip says AI also understands text typed without Lithuanian letters.
+#   Name your own language's letters, or drop that sentence.
 id: 05-first-ai-question
 status: review
 order: 5

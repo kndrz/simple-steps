@@ -8,6 +8,7 @@
 #   https://www.nksc.lt/pranesti.html or short number 1843 (https://www.nksc.lt/kontaktai.html).
 # - Sending a photo while logged out of ChatGPT is not confirmed by OpenAI, so step 3 says the app may ask to log in.
 # - Every picture is on the manual list: capture/manual/06-letter-photo.md.
+# Country: step 6 tip (where to report a scam in Lithuania: the police, 112, the cyber security centre's 1843). A fork rewrites it.
 id: 06-letter-photo
 status: review
 order: 6

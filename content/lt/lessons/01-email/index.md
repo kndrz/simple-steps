@@ -8,6 +8,8 @@
 # - 15 GB free: https://support.google.com/mail/answer/9312312?hl=lt
 # - Steps 7 and 8 (phone check, terms) cannot be reached by a script: their bold words must be
 #   read off the screen by the person who captures them (capture/manual/01-email.md).
+# Translating: the step 5 tip and step 6 name the letters an address or a password cannot have
+#   (here: Lithuanian letters). Name your own language's letters there.
 id: 01-email
 status: review
 order: 1

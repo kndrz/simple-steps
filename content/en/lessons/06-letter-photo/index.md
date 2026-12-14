@@ -6,6 +6,7 @@
 # - Every picture is on the manual list: capture/manual/06-letter-photo.md.
 # Translators: the tip of step 6 is a country fact. Replace the sentence in brackets with where people
 # in your country report a scam (police, national cyber security centre) and the phone number.
+# Country: step 6 tip (the sentence in brackets is a placeholder: say where to report a scam in your country).
 id: 06-letter-photo
 status: review
 order: 6
