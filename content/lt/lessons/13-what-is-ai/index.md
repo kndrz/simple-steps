@@ -1,0 +1,145 @@
+---
+# Facts checked 2026-12-14 on the makers' help pages (not learner text):
+# - AI "can produce incorrect or misleading outputs", often called a hallucination:
+#   https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth
+# - On personal plans chats are used to improve the AI by default, and a switch turns that off:
+#   https://help.openai.com/en/articles/7730893-data-controls-faq
+# - "Human reviewers ... review some of the data"; do not enter what a reviewer must not see:
+#   https://support.google.com/gemini/answer/13594961
+# - Smart-ID: nobody ever needs your PIN1 or PIN2:
+#   https://www.smart-id.com/help/faq/pin-codes/smart-id-asks-for-a-pin-code-without-you-initiating-the-authorisation/
+# - Every picture is a wordless drawing shared by all languages (public/media/shared/ai-basics/ and
+#   …/ai/), so there is nothing to capture.
+# Country: step 9 tip (Smart-ID, the app people in Lithuania sign in and confirm payments with).
+id: 13-what-is-ai
+status: published
+order: 13
+group: ai
+title: Kas yra dirbtinis intelektas ir kiek juo pasitikėti
+summary: Kas yra pokalbių DI, ką jis moka gerai, kur klysta ir ko jam niekada nerašyti.
+minutes: 15
+level: beginner
+reviewed: 2026-12-14
+short:
+  - Pokalbių DI – tai programa, kuri atsako paprastais žodžiais. Tai ne žmogus, ir jūsų ji nepažįsta.
+  - 'DI gerai dirba su žodžiais: paaiškina, parašo, išverčia, sutrumpina ilgą tekstą, pasiūlo idėjų.'
+  - DI gali klysti ir vis tiek kalbėti užtikrintai. Viską apie sveikatą, pinigus, teisę ir datas pasitikrinkite kitur.
+  - Tai, ką parašote, nusiunčiama programėlę sukūrusiai įmonei ir ten saugoma.
+  - Niekada nerašykite jam slaptažodžių, kortelės numerių ar asmens kodo.
+steps:
+  - title: Programa, su kuria kalbatės
+    text: |
+      Pokalbių DI yra programa. Jūs paprastais žodžiais parašote klausimą, o ji parašo atsakymą.
+
+      „ChatGPT“, „Gemini“, „Claude“ ir „Copilot“ – tokios programėlės. Visos jos veikia labai panašiai.
+
+      DI rašo kaip žmogus, bet tai ne žmogus. Jūsų klausimo niekas neskaito ir atsakymo ranka nerašo.
+    image:
+      src: media/shared/ai/chat-answer.svg
+      alt: Viršuje dešinėje – klausimas, po juo – DI atsakymas. Atsakymas apibrėžtas.
+    confirm: false
+  - title: DI rašo labiausiai tikėtiną kitą žodį
+    text: |
+      Programa yra perskaičiusi labai daug tekstų: knygų, svetainių, pokalbių. Iš jų ji išmoko, kokie žodžiai paprastai eina vienas po kito.
+
+      Kai paklausiate, ji dėlioja atsakymą žodis po žodžio. Kaskart parenka žodį, kuris toje vietoje gerai tinka.
+
+      Ji neatsiverčia knygos ir fakto neieško. Ji rašo tai, kas skamba teisingai. Dažniausiai tai ir būna tiesa.
+    image:
+      src: media/shared/ai-basics/next-word.svg
+      alt: Kairėje – krūva lapų su tekstu. Dešinėje – rašomas atsakymas su tuščia vieta kitam žodžiui. Iš trijų žodžių po juo vienas apibrėžtas.
+    tip: Daugelis DI programėlių atsakydamos gali ir paieškoti internete. Tada jos parodo nuorodas, ir galite patikrinti, iš kur atsakymas.
+    confirm: false
+  - title: Ką DI moka gerai
+    text: |
+      DI gerai dirba su žodžiais. Jis gali:
+
+      - Paprastai paaiškinti laišką, sutartį ar sudėtingą žodį.
+      - Parašyti arba sutvarkyti žinutę, laišką ar pasiūlymą.
+      - Išversti tekstą.
+      - Sutrumpinti ilgą tekstą iki svarbiausių minčių.
+      - Pasiūlyti idėjų vakarienei, dovanai ar planui.
+
+      Nesupratote atsakymo? Klauskite dar kartą. Klausti galima kiek norite kartų.
+    image:
+      src: media/shared/ai-basics/good-at.svg
+      alt: 'Trys dalykai su žalia varnele: ilgas tekstas paverstas trumpu, lapas su pieštuku, lemputė.'
+    confirm: false
+  - title: Ko DI nemoka
+    text: |
+      DI silpnas ten, kur faktas turi būti tikslus.
+
+      - Datos, skaičiai, vardai, kainos, telefono numeriai. Juos jis gali išgalvoti.
+      - Naujienos. Tai, ko jis išmoko, gali būti kelių mėnesių senumo.
+      - Jūsų atvejis. Jis nežino jūsų miesto, jūsų sutarties ar jūsų sveikatos.
+
+      Be to, jis per greitai sutinka. Paklauskite „Ar aš teisingai manau?“ – dažnai atsakys „taip“.
+    image:
+      src: media/shared/ai-basics/bad-at.svg
+      alt: 'Trys dalykai su raudonu kryželiu: kalendorius su klaustuku, laikrodis su atgal rodančia rodykle, smeigtukas žemėlapyje.'
+    confirm: false
+  - title: DI gali klysti ir vis tiek kalbėti užtikrintai
+    text: |
+      Tai svarbiausia, ką reikia žinoti apie DI.
+
+      Klaidingas atsakymas atrodo lygiai taip pat kaip teisingas. Tonas toks pat ramus, sakiniai tokie pat tvarkingi. „Nežinau“ DI sako retai.
+
+      Jis nemeluoja tyčia. Jis negali žinoti, kad klysta.
+    image:
+      src: media/shared/ai-basics/same-look.svg
+      alt: Du vienodai atrodantys atsakymai, tarp jų – lygybės ženklas. Po vienu – žalia varnelė, po kitu – raudonas kryželis.
+    warning: Išgalvotas įstatymas, vaisto dozė ar telefono numeris atrodo taip pat tikroviškai kaip ir tikras.
+    confirm: false
+  - title: Tai, kas svarbu, pasitikrinkite
+    text: |
+      Kuo svarbesnis dalykas, tuo atidžiau tikrinkite.
+
+      Sveikata, pinigai, teisė, dokumentai, terminai: klauskite žmogaus, kuris tai išmano, arba skaitykite oficialią svetainę. Tai gali būti gydytojas, vaistininkas, jūsų bankas ar laišką atsiuntusi įstaiga.
+
+      Kasdienių dalykų tikrinti nereikia: recepto, sveikinimo, idėjos savaitgaliui.
+    image:
+      src: media/shared/ai/ask-expert.svg
+      alt: Dokumentas su klaustuku. Rodyklė rodo į žmogų prie stalo, kuris į klausimą atsako.
+    tip: 'Greitas būdas pasitikrinti: tą patį klausimą užduokite dar kartą naujame pokalbyje. Du skirtingi atsakymai reiškia, kad bent vienas iš jų klaidingas.'
+  - title: Išbandykite DI tuo, ką gerai išmanote
+    text: |
+      Atsidarykite DI programėlę. Paklauskite apie tai, ką gerai išmanote: savo amatą, savo miestą ar pomėgį.
+
+      Atsakymą perskaitykite lėtai. Kas teisinga? Ko trūksta? Kas klaidinga?
+
+      Dabar matėte, kiek juo galima pasitikėti ten, kur patys nežinote.
+    image:
+      src: media/shared/ai/chat-type.svg
+      alt: DI programėlė, teksto laukelyje parašytos kelios eilutės. Visas laukelis apibrėžtas.
+    tip: Dar neturite DI programėlės? Pamoka [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question) parodo, kaip ją atsidaryti.
+  - title: Kur keliauja jūsų žodžiai
+    text: |
+      Tai, ką parašote, nelieka jūsų įrenginyje. Tekstas nusiunčiamas programėlę sukūrusiai įmonei ir ten saugomas.
+
+      Daugelis programėlių iš jūsų pokalbių dar ir moko savo DI, kol to neišjungiate. Kai kuriuos pokalbius gali skaityti įmonės darbuotojai.
+
+      Gera taisyklė: rašykite tik tai, ką galėtų perskaityti nepažįstamas žmogus.
+    image:
+      src: media/shared/ai-basics/stored.svg
+      alt: Telefonas su žinute. Rodyklė rodo į įmonės kompiuterius, kuriuose saugoma ta pati žinutė. Į ją žiūri akis.
+    tip: Jungiklis yra kiekvienos programėlės nustatymuose. Pamokos apie kiekvieną programėlę parodo, kur jis.
+    confirm: false
+  - title: Ko niekada nerašyti
+    text: |
+      Niekada nerašykite DI:
+
+      - Slaptažodžių ir PIN kodų.
+      - Kodų, kuriuos atsiunčia bankas ar programėlė.
+      - Banko kortelės numerio.
+      - Asmens kodo ar asmens dokumento nuotraukos.
+
+      Klausiate apie laišką ar sutartį? Pirmiausia uždenkite arba praleiskite vardą, adresą ir numerius.
+    image:
+      src: media/shared/ai-basics/never-type.svg
+      alt: 'Trys dalykai su raudonu kryželiu: raktas su slaptažodžiu, banko kortelė su jos kodu, asmens dokumentas su jo numeriu.'
+    tip: Lietuvoje tai dažniausiai „Smart-ID“ kodai PIN1 ir PIN2. Pokalbyje su DI jiems ne vieta.
+    warning: Svetimos paslaptys irgi svarbios. Nerašykite kliento, kaimyno ar giminaičio asmeninių duomenų.
+---
+Pokalbių DI per kelias sekundes atsako beveik į bet kokį klausimą. Ši pamoka paprastais žodžiais paaiškina, kas tai yra, kada juo pasitikėti ir kada ne.
+
+Išbandyti reikės tik vieną dalyką – 7 žingsnyje. Visa kita – skaitymui.
