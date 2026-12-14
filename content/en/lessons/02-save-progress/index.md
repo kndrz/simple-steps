@@ -1,4 +1,10 @@
 ---
+# Facts checked 2026-12-14 (not learner text): this website's own screens (src/pages/[...lang]/save.astro,
+# progress.astro), its button words (locales/en.json) and the login email (content/en/emails/login-code.txt).
+# needs: the steps exist only where logging in is switched on (site.config.yaml > features.emailCodeLogin).
+# While it is off, the site shows the short version only.
+# Translators: the bold button words are this website's own; copy them from your locales/<lang>.json
+# (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
 order: 2
@@ -7,10 +13,74 @@ title: "Save your progress: log in here"
 summary: Carry on from another phone or computer. You log in with a 6-digit code from an email, with no password.
 minutes: 10
 level: beginner
-draft: true
+needs: emailCodeLogin
 short:
   - Your progress is already saved on this device, by itself. For that you need no account.
-  - "{{#if features.progressSync}}Logging in is only for carrying on from another phone or computer.{{else}}Logging in is not switched on yet on this website. It will only be for carrying on from another phone or computer.{{/if}}"
+  - "{{#if features.emailCodeLogin}}Logging in is only for carrying on from another phone or computer.{{else}}Logging in is not switched on yet on this website. It will only be for carrying on from another phone or computer.{{/if}}"
   - There is no password. You type your email address and get a 6-digit code by email.
   - Type the code only on this website. Never tell it to anyone, whoever asks.
+steps:
+  - title: Your progress is already saved on this device
+    text: |
+      The website remembers by itself which lessons you finished. A finished lesson is marked **Done** in the list.
+
+      You only log in when you want to carry on from another phone or computer.
+    image:
+      src: media/en/02-save-progress/1.webp
+      alt: The list of lessons. The first lesson has a green tick and the word "Done". An arrow points at that word.
+    confirm: false
+  - title: Open "My progress"
+    text: |
+      At the top of a lesson screen, press **Lessons**. The list of lessons opens.
+
+      At the top of the list there are three links. Press **My progress**.
+    image:
+      src: media/en/02-save-progress/2.webp
+      alt: The top of the list of lessons. An arrow points at the link "My progress", the third of three at the top.
+  - title: Choose saving with your email
+    text: |
+      The page shows your lessons. Below them is the part **Continue on another device**.
+
+      There, press **Save my progress with my email**.
+    image:
+      src: media/en/02-save-progress/3.webp
+      alt: The part "Continue on another device" of the page "My progress". An arrow points at the button "Save my progress with my email".
+  - title: Type your email address
+    text: |
+      In the field **Your email address**, type your address. Check every letter.
+
+      Press **Send me the code**. You need no password here.
+    image:
+      src: media/en/02-save-progress/4.webp
+      alt: The page "Save my progress". An email address is typed in the field. An arrow points at the button "Send me the code".
+    tip: No email address yet? [Make one first](lesson:01-email).
+  - title: Find the email with the code
+    text: |
+      Open your email. Find the newest message from "{{site.name}}".
+
+      The message has 6 numbers: that is your code. It works for a few minutes only, and only once.
+    image:
+      src: media/en/02-save-progress/5.webp
+      alt: An email from this website. The 6 big numbers in the middle of the message, the login code, are circled.
+    warning: Never tell the code to anyone, not even on the phone. This website never calls you and never asks for the code.
+  - title: Type the code
+    text: |
+      Go back to this website. In the field **The code from the email (6 numbers)**, type the 6 numbers from the message.
+
+      Press **Check the code**. You will see the words "Done. Your progress is saved."
+    image:
+      src: media/en/02-save-progress/6.webp
+      alt: The page "Type the code from the email". 6 numbers are typed in the field. An arrow points at the button "Check the code".
+    tip: Still no email? Look in the "Spam" folder of your email, or press **Send a new code**.
+  - title: Carry on from another device
+    text: |
+      On another phone or computer, open this website and do the same steps again. Type the same email address.
+
+      Your finished lessons appear there too.
+    image:
+      src: media/en/02-save-progress/7.webp
+      alt: The part "My account" of the page "Save my progress". The button "Log out on this device" is circled.
+    warning: Not your own computer? When you finish, open **My progress**, press **My account**, then **Log out on this device**.
+    confirm: false
 ---
+Many websites log you in this way: you type your email address and get a short code. Here you can try it without any risk.

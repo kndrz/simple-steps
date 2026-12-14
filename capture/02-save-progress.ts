@@ -1,41 +1,118 @@
 /**
- * Lesson 2, "Save your progress": this site only. What exists today is progress kept on the
- * device (lessons marked Done, "Continue" on the home page). The sign-in screens with the
- * 6-digit code come with the backend (features.progressSync); until then step 2 gets a
- * "picture coming" placeholder. When they land, add their shots below (same pattern).
+ * Lesson 2, "Save your progress: log in here": this website only. The login screens exist only
+ * where saving progress is switched on, so the runner builds a copy of the site with the two
+ * switches below on (capture/run.ts). No backend runs: this script answers the site's requests
+ * itself, with a made-up person (capture/test-data.yaml) and a made-up code. No email is sent;
+ * the picture of the email is the site's own template (content/<lang>/emails/login-code.html).
  */
 import { readFileSync } from 'node:fs';
-import { parse } from 'yaml';
+import { createRequire } from 'node:module';
+import type { Page } from '@playwright/test';
+import { buildEmails } from '../scripts/lib/emails.mjs';
+import { parseConfig } from '../src/lib/config.ts';
+import { testPerson } from './lib/people.ts';
 import type { Capture } from './lib/session.ts';
 
+export const features = { progressSync: true, emailCodeLogin: true };
+
+/** Made up; shown in the email and typed on the site. */
+const CODE = '482913';
+const core = createRequire(import.meta.url)('../server/pb_hooks/lib/core.js') as {
+  CODE_TTL_MINUTES: number;
+  spacedCode(code: string): string;
+};
+
+/** Answer what the site asks its backend (server/pb_hooks/lib/app.js lists the real routes). */
+async function fakeBackend(page: Page, cap: Capture) {
+  const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+  await page.route(`${cap.backend}/**`, async (route) => {
+    const request = route.request();
+    const path = new URL(request.url()).pathname;
+    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+    const empty = { version: 1, lessons: {}, updatedAt: new Date(0).toISOString() };
+    const body = path.endsWith('/code')
+      ? { ok: true, minutes: core.CODE_TTL_MINUTES }
+      : path.endsWith('/verify') || path.endsWith('/refresh')
+        ? { token: 'capture' }
+        : path.endsWith('/progress')
+          ? (request.postDataJSON() ?? empty)
+          : { ok: true };
+    return route.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify(body) });
+  });
+}
+
 export default async function capture(cap: Capture) {
+  if (!cap.backend) throw new Error('lesson 2 needs the copy of the site with saving progress on (capture/run.ts builds it)');
+  const person = testPerson(cap.lang);
   const page = await cap.page();
-  // Some progress first: lesson 0 opened and finished.
-  const guide = (step: string) => cap.pageUrl('lessons', '00-how-to-use', step);
-  for (const step of ['1', '2', '3', 'done']) {
-    await page.goto(guide(step));
+  await fakeBackend(page, cap);
+  const open = async (url: string) => {
+    await page.goto(url);
     await page.waitForLoadState('networkidle');
-  }
+  };
 
-  // 1. Your progress: the lesson you finished says Done, the next one is marked for you.
-  await page.goto(cap.pageUrl('lessons'));
-  await page.waitForLoadState('networkidle');
-  const done = page
-    .locator('.lesson-card')
-    .filter({ has: page.locator('[data-done]:visible') })
-    .first();
-  await cap.shot(page, '1', [{ target: done, arrow: 'top' }]);
+  // Some progress first: lesson 0 opened and finished.
+  for (const step of ['1', '2', '3', 'done']) await open(cap.pageUrl('lessons', '00-how-to-use', step));
 
-  // For the lessons: home remembers where you stopped.
-  await page.goto(cap.pageUrl());
-  await page.waitForLoadState('networkidle');
-  await cap.shot(page, 'progress-home', [{ target: page.locator('[data-start]'), arrow: 'right' }]);
+  // 1. Progress is kept on this device: the lesson you finished says Done.
+  await open(cap.pageUrl('lessons'));
+  const done = page.locator('.lesson-card [data-done]:visible').first();
+  await cap.shot(page, '1', [{ target: done, arrow: 'right', fit: true, pad: 4 }]);
 
-  // 2. Typing the code from the email: needs the sign-in screens.
-  const config = parse(readFileSync(process.env.SITE_CONFIG || 'site.config.yaml', 'utf8'));
-  if (!config.features?.progressSync) {
-    await cap.placeholder('2', 'the sign-in screen is not built yet: features.progressSync is off');
-  } else {
-    throw new Error('progressSync is on: add the sign-in shots to capture/02-save-progress.ts');
-  }
+  // 2. "My progress": the third of the three links at the top.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await cap.shot(page, '2', [{ target: page.locator('header nav a').nth(2), arrow: 'bottom' }], { scroll: false });
+
+  // 3. On "My progress": save with your email.
+  await open(cap.pageUrl('progress'));
+  await cap.shot(page, '3', [{ target: page.locator('[data-save-link]'), arrow: 'right' }]);
+
+  // 4. Type your email address, then "Send me the code".
+  await open(cap.pageUrl('save'));
+  await page.locator('#email').fill(person.email);
+  const send = page.locator('[data-email-form] button[type="submit"]');
+  await cap.shot(page, '4', [
+    { target: page.locator('#email'), badge: 1, ring: false, pad: 14 },
+    { target: send, arrow: 'right' },
+  ]);
+
+  // 6. Type the 6 numbers, then "Check the code".
+  await send.click();
+  await page.locator('#code').waitFor();
+  await page.locator('#code').fill(core.spacedCode(CODE));
+  const check = page.locator('[data-code-form] button[type="submit"]');
+  await cap.shot(page, '6', [
+    { target: page.locator('#code'), badge: 1, ring: false, pad: 14 },
+    { target: check, arrow: 'right' },
+  ]);
+
+  // 7. Logged in. Later, on a computer that is not yours: "Log out on this device".
+  await check.click();
+  await page.locator('[data-step="done"]').waitFor();
+  await open(cap.pageUrl('save'));
+  await page.locator('[data-step="account"]').waitFor();
+  await cap.shot(page, '7', [{ target: page.locator('[data-sign-out]'), arrow: 'right' }]);
+
+  // 5. The email with the code: the site's own template, filled the way the server fills it.
+  const config = parseConfig(readFileSync(process.env.SITE_CONFIG || 'site.config.yaml', 'utf8'));
+  const emails = buildEmails(config).locales as Record<string, Record<string, { subject: string; html: string } | string>>;
+  const email = emails[cap.lang]?.['login-code'];
+  if (!email || typeof email === 'string') throw new Error(`no login-code email for "${cap.lang}"`);
+  const fill = (text: string) =>
+    text
+      .replaceAll('{CODE_SPACED}', core.spacedCode(CODE))
+      .replaceAll('{CODE}', CODE)
+      .replaceAll('{MINUTES}', String(core.CODE_TTL_MINUTES));
+  const mail = await cap.page();
+  await mail.setContent(fill(email.html));
+  // Above the message, what an email program shows first: the subject line.
+  await mail.evaluate((subject) => {
+    const head = document.createElement('p');
+    head.textContent = subject;
+    head.style.cssText = 'margin:0 0 24px;padding:0 0 16px;border-bottom:2px solid #cccccc;font-weight:bold;font-size:22px';
+    document.body.prepend(head);
+  }, fill(email.subject));
+  await cap.shot(mail, '5', [{ target: mail.getByText(core.spacedCode(CODE), { exact: true }), fit: true, pad: 14, arrow: 'right' }], {
+    scroll: false,
+  });
 }
