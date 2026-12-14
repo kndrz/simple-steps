@@ -18,6 +18,14 @@ short:
   - Your email and your bank each get their own password. Never the same one twice.
   - Writing passwords in a notebook at home is fine. A note stuck to the screen is not.
   - Nobody honest asks for your password. Not the bank, not the police, not us.
+explain:
+  image: media/shared/explain/own-keys.svg
+  alt: Three doors, each with its own key that looks different. Someone copied one key and opened the third door. The other two doors stay locked and have green ticks.
+  lines:
+    - A password is a key. Your email, your bank and every other account are doors.
+    - If one key fits every door, a single copy opens them all.
+    - With a different key for each door, a thief with one copy gets through one door only.
+    - The longer the key, the harder it is to copy.
 steps:
   - title: A strong password is a long one
     text: |
@@ -73,6 +81,13 @@ steps:
     image:
       src: media/shared/safety/two-step.svg
       alt: A password marked with the number 1 and a phone with a code marked with the number 2. Only the two together open the padlock.
+    explain:
+      image: media/shared/explain/second-lock.svg
+      alt: A door with two padlocks. Someone holds a copied key, and the first padlock is open. The second padlock stays closed, because its key is in the owner's phone.
+      lines:
+        - It is a second lock on the same door.
+        - The key to it is new every time, and it comes only to your phone.
+        - A thief who copied your password opens the first lock and still stands outside.
     tip: In the settings this may be called "2-step verification" or "two-factor authentication". It is the same thing.
     warning: Never tell anyone the code from the message. Only you type it, and only where you are signing in yourself.
   - title: Nobody should ask for your password

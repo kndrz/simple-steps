@@ -19,6 +19,14 @@ short:
   - 'Ask: "What is this? What usually goes wrong with it, and what should I check first?"'
   - Add what you know, such as the make, the model and the year. The answer gets more exact.
   - AI can be wrong. Check the part number in the catalogue before you order. For gas or electricity, follow the maker's manual.
+explain:
+  image: media/shared/explain/parts-counter.svg
+  alt: A person has put a worn gear wheel on a shop counter and asks what it is. A helper in front of shelves full of parts shows two parts that look alike. One has a green tick, the other a red cross.
+  lines:
+    - It is like putting the part on the counter of a parts shop.
+    - The person behind the counter has seen thousands of parts and usually knows at once what yours is.
+    - Say the make, the model and the year, and the answer gets more exact.
+    - Two parts that look alike can still get mixed up. Compare the number before you pay.
 steps:
   - title: Prepare the part for the photo
     text: |

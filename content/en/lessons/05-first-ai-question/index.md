@@ -21,6 +21,14 @@ short:
   - 'Answer too long or too complicated? Tell it so: "shorter" or "explain it simply".'
   - AI is sometimes wrong and still sounds sure. Check anything that matters.
   - Never type passwords, card numbers or ID numbers into it.
+explain:
+  image: media/shared/explain/ai-helper.svg
+  alt: A person asks a question at a counter. A helper in front of full bookshelves hands over three answers. Two have a green tick, one has a red cross.
+  lines:
+    - AI is like a helper who has read a whole library.
+    - You ask in your own words. It answers at once, in plain words too.
+    - It answers from what it remembers. Now and then an answer is wrong, and it sounds just as sure.
+    - So check anything that matters in a second place.
 steps:
   - title: Open ChatGPT
     text: |

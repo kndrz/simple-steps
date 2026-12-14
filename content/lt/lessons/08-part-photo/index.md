@@ -21,6 +21,14 @@ short:
   - 'Paklauskite: „Kas tai? Kas dažniausiai genda ir ką tikrinti pirmiausia?“'
   - 'Parašykite, ką žinote: markę, modelį, metus. Atsakymas bus tikslesnis.'
   - DI gali klysti. Prieš užsakydami detalę, jos numerį pasitikrinkite kataloge, o dirbdami su dujomis ar elektra vadovaukitės gamintojo instrukcija.
+explain:
+  image: media/shared/explain/parts-counter.svg
+  alt: Žmogus padėjo ant prekystalio nudilusį krumpliaratį ir klausia, kas tai. Pagalbininkas prie detalių lentynų rodo dvi panašias detales. Viena pažymėta žalia varnele, kita – raudonu kryžiuku.
+  lines:
+    - Tai tarsi padėti detalę ant prekystalio detalių parduotuvėje.
+    - Pardavėjas matė tūkstančius detalių, todėl dažniausiai iškart pasako, kas tai.
+    - Pasakykite markę, modelį ir metus – atsakymas bus tikslesnis.
+    - Dvi panašias detales jis vis tiek gali supainioti. Prieš mokėdami palyginkite numerį.
 steps:
   - title: Paruoškite detalę nuotraukai
     text: |

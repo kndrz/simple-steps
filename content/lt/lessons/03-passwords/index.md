@@ -19,6 +19,14 @@ short:
   - El. paštui ir bankui – atskiri slaptažodžiai. To paties niekada nenaudokite dviejose vietose.
   - Užsirašyti slaptažodžius į sąsiuvinį namuose – gerai. Ant lapelio, priklijuoto prie ekrano, – ne.
   - Sąžiningi žmonės slaptažodžio neprašo. Nei bankas, nei policija, nei mes.
+explain:
+  image: media/shared/explain/own-keys.svg
+  alt: Trys durys, kiekvienos turi savo, kitokį raktą. Kažkas nukopijavo vieną raktą ir atidarė trečias duris. Kitos dvejos durys lieka užrakintos ir pažymėtos žaliomis varnelėmis.
+  lines:
+    - Slaptažodis – tai raktas. El. paštas, bankas ir kiekviena kita paskyra – durys.
+    - Jei visoms durims tinka vienas raktas, užtenka vienos kopijos, ir atsidaro visos.
+    - Kai kiekvienos durys turi savo raktą, vagis su viena kopija įeina tik pro vienas.
+    - Kuo ilgesnis raktas, tuo sunkiau jį nukopijuoti.
 steps:
   - title: Stiprus slaptažodis yra ilgas
     text: |
@@ -74,6 +82,13 @@ steps:
     image:
       src: media/shared/safety/two-step.svg
       alt: Slaptažodis pažymėtas skaičiumi 1, telefonas su kodu – skaičiumi 2. Tik abu kartu atrakina spyną.
+    explain:
+      image: media/shared/explain/second-lock.svg
+      alt: Durys su dviem spynomis. Kažkas laiko nukopijuotą raktą, ir pirma spyna atrakinta. Antra spyna lieka užrakinta, nes jos raktas – savininko telefone.
+      lines:
+        - Tai antras užraktas ant tų pačių durų.
+        - Jo raktas kaskart naujas ir ateina tik į jūsų telefoną.
+        - Vagis, nukopijavęs slaptažodį, atrakina pirmą užraktą ir vis tiek lieka už durų.
     tip: Nustatymuose tai gali vadintis „patvirtinimas dviem veiksmais“ arba „dviejų veiksnių autentifikavimas“. Tai tas pats.
     warning: Kodo iš žinutės niekam nesakykite. Jį įrašote tik patys ir tik ten, kur patys jungiatės.
   - title: Slaptažodžio niekas neturi prašyti

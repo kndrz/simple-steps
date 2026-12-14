@@ -22,6 +22,14 @@ short:
   - 'Atsakymas per ilgas ar per sudėtingas? Taip ir parašykite: „trumpiau“ arba „paaiškink paprastai“.'
   - DI kartais klysta, nors kalba užtikrintai. Svarbius dalykus pasitikrinkite.
   - Niekada nerašykite jam slaptažodžių, kortelės numerių ar asmens kodo.
+explain:
+  image: media/shared/explain/ai-helper.svg
+  alt: Žmogus prie stalo užduoda klausimą. Pagalbininkas, už kurio – pilnos knygų lentynos, paduoda tris atsakymus. Du pažymėti žalia varnele, vienas – raudonu kryžiuku.
+  lines:
+    - DI – tarsi pagalbininkas, perskaitęs visą biblioteką.
+    - Klausiate savais žodžiais. Jis iškart atsako, irgi paprastais žodžiais.
+    - Atsako iš to, ką prisimena. Kartais suklysta, o kalba taip pat užtikrintai.
+    - Todėl tai, kas svarbu, pasitikrinkite dar kitur.
 steps:
   - title: Atidarykite „ChatGPT“
     text: |
