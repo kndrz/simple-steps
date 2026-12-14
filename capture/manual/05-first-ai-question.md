@@ -1,9 +1,12 @@
-# Lesson 5 (your first question to AI): screens a person must capture
+# Lesson 5 (your first question to AI): real screenshots (optional)
 
-Every picture of this lesson is a screen of the AI app the lesson names (ChatGPT at chatgpt.com in
-the shipped lessons). The site refuses scripts, and a script must not hold a conversation there, so
-a person captures all five, once per language. Until then each step shows a "picture coming" card
-(`public/media/<lang>/05-first-ai-question/<step>.webp`).
+Every step shows a wordless drawing of a generic AI app, the same in every language
+(`public/media/shared/ai/chat-*.svg`). The lesson is complete with them.
+
+**Optional:** a person can replace a drawing with a real screen of the AI app the lesson names
+(ChatGPT at chatgpt.com in the shipped lessons), once per language. The site refuses scripts, and
+a script must not hold a conversation there, so this is work for a person. The list below says
+what each screenshot must show.
 
 ## Rules
 
@@ -31,4 +34,5 @@ words in **bold** in the tip of step 1.
 ## For each file
 
 As in [README.md](README.md), "For each picture". The trademark line of this lesson:
-`credit: ChatGPT is a trademark of OpenAI.` (in the lesson's language).
+`credit: ChatGPT is a trademark of OpenAI.` (in the lesson's language). When every step has a real
+screenshot, take the sentence about drawings out of the lesson's introduction.

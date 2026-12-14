@@ -2,13 +2,14 @@
 # Facts checked 2026-12-14 (not learner text):
 # - ChatGPT works without an account "in supported countries, including Europe and the UK"; chats are
 #   not saved while logged out: https://help.openai.com/en/articles/9125172-how-can-i-use-chatgpt-without-an-account
-# - chatgpt.com refuses scripts (HTTP 403), so every picture is on the manual list: capture/manual/05-first-ai-question.md.
+# - chatgpt.com refuses scripts (HTTP 403), so every picture is a wordless drawing of a generic AI
+#   app (public/media/shared/ai/chat-*.svg); real screenshots are an option: capture/manual/05-first-ai-question.md.
 # - ChatGPT's buttons are described by place and shape, not by name: its Lithuanian words could not be
-#   read by a script. The person who captures the pictures adds the words they see, in bold.
+#   read by a script. Whoever captures real screenshots adds the words they see, in bold.
 # Translating: the step 4 tip says AI also understands text typed without Lithuanian letters.
 #   Name your own language's letters, or drop that sentence.
 id: 05-first-ai-question
-status: review
+status: published
 order: 5
 group: start
 title: Pirmasis klausimas dirbtiniam intelektui
@@ -28,8 +29,8 @@ steps:
 
       Naršyklės adreso eilutėje įrašykite **chatgpt.com** ir paspauskite klavišą „Enter“.
     image:
-      src: media/lt/05-first-ai-question/1.webp
-      alt: Paveikslėlis dar ruošiamas. Jame bus „ChatGPT“ pradžios ekranas su laukeliu klausimui.
+      src: media/shared/ai/chat-open.svg
+      alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė. Puslapyje po ja – teksto laukelis klausimui.
     tip: Atsirado langas, siūlantis prisijungti? Jo apačioje paspauskite nuorodą, kuri leidžia tęsti neprisijungus.
   - title: Parašykite klausimą
     text: |
@@ -39,8 +40,8 @@ steps:
 
       Tada paspauskite apvalų mygtuką su rodykle laukelio dešinėje.
     image:
-      src: media/lt/05-first-ai-question/2.webp
-      alt: Paveikslėlis dar ruošiamas. Jame bus laukelis su parašytu klausimu ir mygtukas su rodykle jo dešinėje.
+      src: media/shared/ai/chat-send.svg
+      alt: DI programėlė, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
     warning: Niekada nerašykite slaptažodžių, banko kortelės numerio ar asmens kodo.
   - title: Perskaitykite atsakymą
     text: |
@@ -48,8 +49,8 @@ steps:
 
       Ilgą atsakymą slinkite pirštu arba pelės ratuku.
     image:
-      src: media/lt/05-first-ai-question/3.webp
-      alt: Paveikslėlis dar ruošiamas. Jame bus klausimas ir po juo – DI atsakymas.
+      src: media/shared/ai/chat-answer.svg
+      alt: Viršuje dešinėje – klausimas, po juo – DI atsakymas. Atsakymas apibrėžtas.
     warning: DI kartais klysta, nors rašo užtikrintai. Kai tai svarbu – sveikata, pinigai, dokumentai – pasitikrinkite kitur.
   - title: Paprašykite trumpiau arba paprasčiau
     text: |
@@ -57,8 +58,8 @@ steps:
 
       Tame pačiame laukelyje parašykite **Trumpiau.** arba **Paaiškink paprastais žodžiais.** Vėl paspauskite mygtuką su rodykle.
     image:
-      src: media/lt/05-first-ai-question/4.webp
-      alt: Paveikslėlis dar ruošiamas. Jame bus prašymas „Trumpiau.“ ir trumpesnis DI atsakymas.
+      src: media/shared/ai/chat-shorter.svg
+      alt: Ilgas DI atsakymas. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis atsakymas.
     tip: Rašybos klaidos netrukdo. DI supras ir be lietuviškų raidžių.
   - title: Užduokite savo klausimą
     text: |
@@ -68,10 +69,12 @@ steps:
       - Kaip mandagiai atsisakyti kvietimo?
       - Paaiškink, kas yra palūkanos.
     image:
-      src: media/lt/05-first-ai-question/5.webp
-      alt: Paveikslėlis dar ruošiamas. Jame bus tuščias laukelis naujam klausimui po ankstesniu atsakymu.
+      src: media/shared/ai/chat-ask-more.svg
+      alt: Klausimas, DI atsakymas ir apačioje – tuščias teksto laukelis naujam klausimui. Laukelis apibrėžtas.
     tip: Neprisijungus pokalbiai neišsaugomi. Kitą kartą tiesiog pradėsite iš naujo.
 ---
 Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais. Ji atsako raštu per kelias sekundes. Specialių komandų nėra.
+
+Paveikslėliai – paprasti piešiniai. Tikroje programėlėje žodžių ekrane daugiau, bet teksto laukelis ir mygtukai atrodo panašiai.
 
 Šią pamoką patogu skaityti viename įrenginyje, o klausimą rašyti kitame. Turite tik vieną? Atsispausdinkite pamoką – bet kuriame žingsnyje viršuje paspauskite **Įstrigote?**
