@@ -1,7 +1,7 @@
 ---
 # Country: short line 5 (VMI, the Lithuanian tax office). A fork names its own.
 id: 09-quote-invoice
-status: review
+status: published
 order: 9
 group: work
 title: Kainos pasiūlymas ar sąskaitos tekstas klientui su DI
@@ -12,8 +12,8 @@ level: intermediate
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - Lithuania: the tax office (VMI) answers tax questions by phone 1882:
 #   https://www.vmi.lt/cms/mokesciu-informacijos-centro-kontaktai
-# Pictures of the AI app (steps 2, 3, 5, 6) are "picture coming" cards until a person captures them:
-# capture/manual/09-quote-invoice.md.
+# Pictures of the AI app (steps 2, 3, 5, 6) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# Real screenshots are an option: capture/manual/09-quote-invoice.md.
 short:
   - 'Savais žodžiais parašykite DI, koks darbas: ką darysite, kokios medžiagos, kiek valandų, kokia kaina.'
   - 'Paprašykite: „Parašyk trumpą ir aiškų kainos pasiūlymą klientui.“'
@@ -35,8 +35,8 @@ steps:
 
       Pavyzdžiui: **Vonios remontas. Nuimti senas plyteles, išklijuoti 12 kvadratinių metrų naujų. Darbas kainuoja 960 eurų ir trunka 4 dienas. Plyteles perka klientas. Pradėti galiu kovo 3 dieną.**
     image:
-      src: media/lt/09-quote-invoice/coming.webp
-      alt: Paveikslėlis dar ruošiamas.
+      src: media/shared/ai/chat-type.svg
+      alt: DI programėlė, teksto laukelyje parašytos kelios užrašų eilutės. Visas laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.
     tip: Rašyti nepatogu? Paspauskite mikrofono ženklą ir viską pasakykite balsu.
     warning: Kliento vardo, adreso ir telefono numerio nerašykite. Juos įrašysite patys, kai tekstas bus paruoštas.
   - title: Paprašykite kainos pasiūlymo
@@ -45,8 +45,8 @@ steps:
 
       Paspauskite siuntimo mygtuką – rodyklę šalia teksto laukelio. Po kelių sekundžių DI parašys tekstą.
     image:
-      src: media/lt/09-quote-invoice/coming.webp
-      alt: Paveikslėlis dar ruošiamas.
+      src: media/shared/ai/chat-send.svg
+      alt: DI programėlė, teksto laukelyje parašytas tekstas. Laukelio dešinėje apibrėžtas apvalus siuntimo mygtukas su rodykle.
   - title: Patikrinkite kiekvieną skaičių
     text: |
       Sulyginkite tekstą su savo užrašais. Ar sumos, kiekiai ir datos tokie patys?
@@ -67,16 +67,16 @@ steps:
 
       **Parašyk paprasčiau, be oficialių žodžių.**
     image:
-      src: media/lt/09-quote-invoice/coming.webp
-      alt: Paveikslėlis dar ruošiamas.
+      src: media/shared/ai/chat-shorter.svg
+      alt: DI parašytas tekstas. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis tekstas.
   - title: Nukopijuokite ir išsiųskite savo vardu
     text: |
       Po atsakymu paspauskite kopijavimo ženklą – du lapelius. Tada atsidarykite el. paštą arba žinutes ir tekstą įklijuokite.
 
       Įrašykite kliento vardą, perskaitykite dar kartą ir siųskite.
     image:
-      src: media/lt/09-quote-invoice/coming.webp
-      alt: Paveikslėlis dar ruošiamas.
+      src: media/shared/ai/chat-copy.svg
+      alt: DI parašytas tekstas, po juo – eilė mažų ženklų. Apibrėžtas pirmasis – du lapeliai.
   - title: Sąskaitai neužtenka gražaus teksto
     text: |
       DI galite paprašyti parašyti ir sąskaitos tekstą. Bet sąskaitoje yra privalomų dalykų, ir jie priklauso nuo to, kaip įforminta jūsų veikla.

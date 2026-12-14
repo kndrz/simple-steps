@@ -1,7 +1,8 @@
-# Lesson 9 (price quote or invoice text): screens a person must capture
+# Lesson 9 (price quote or invoice text): real screenshots (optional)
 
-Rules and what to do with each file: [ai-app.md](ai-app.md). Until then steps 2, 3, 5 and 6 show
-the "picture coming" card.
+Steps 2, 3, 5 and 6 show wordless drawings of a generic AI app (`public/media/shared/ai/`), the same in
+every language; the lesson is complete with them. A person can replace a drawing with a real
+screenshot of the app. Rules and what to do with each file: [ai-app.md](ai-app.md).
 
 Type the example of step 2 exactly as the lesson has it (a made-up bathroom repair): no real
 client and no real price list.
