@@ -288,11 +288,42 @@
     border-radius: 4mm;
     break-inside: avoid;
   }
+  /* One sheet, however many lessons there are: the list runs down two columns and the code
+     sits in a strip under it, with its words beside it. */
   .card-grid {
-    grid-template-columns: 3fr 2fr;
+    grid-template-columns: 1fr;
+    gap: 5mm;
+    margin-top: 5mm;
+  }
+  .card-lessons ul {
+    display: block;
+    columns: 2;
+    column-gap: 8mm;
+  }
+  .card-lessons li {
+    margin-bottom: 1.5mm;
+    font-size: 11pt;
+    line-height: 1.35;
+    break-inside: avoid;
+  }
+  .card-qr {
+    display: grid;
+    grid-template-columns: 50mm 1fr;
+    column-gap: 8mm;
+    padding-top: 5mm;
+    border-top: 1pt solid #000;
+  }
+  .card-qr h3 {
+    grid-column: 2;
+    align-self: end;
+  }
+  .card-qr p {
+    grid-column: 2;
+    margin: 0;
   }
   .qr {
-    width: 60mm;
+    grid-row: 1 / span 2;
+    width: 50mm;
     max-width: none;
     padding: 0;
   }
