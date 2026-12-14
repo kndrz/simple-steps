@@ -23,9 +23,10 @@ test('player: step x of n, Next, Back, finish, progress saved', async ({ page })
   await page.getByRole('link', { name: t('player.finish'), exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('player.lessonDone'));
 
+  // The heading is static HTML; the page script saves "finished" right after, so wait for it.
+  await expect.poll(async () => (await storedProgress(page)).lessons[guide]?.finishedAt).toBeTruthy();
   const { lessons } = await storedProgress(page);
   expect(lessons[guide].seenSteps).toHaveLength(total);
-  expect(lessons[guide].finishedAt).toBeTruthy();
 
   await page.getByRole('link', { name: t('player.backToLessons') }).click();
   await expect(page.locator(`[data-lesson-id="${guide}"] [data-done]`)).toBeVisible();
