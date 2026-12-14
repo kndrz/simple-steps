@@ -6,6 +6,7 @@
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import Printer from '@lucide/astro/icons/printer';
 import Base from '../../../../layouts/Base.astro';
+import ExplainBlock from '../../../../components/ExplainBlock.astro';
 import Note from '../../../../components/Note.astro';
 import ShortVersion from '../../../../components/ShortVersion.astro';
 import { fill, renderInline, renderMarkdown, type LocalizedLesson } from '../../../../lib/content';
@@ -38,6 +39,13 @@ const lessonHref = localeHref(lang, 'lessons', lesson.slug);
   <h1>{f(lesson.data.title)}</h1>
   <p class="print-source" lang={labelLang}>{t('print.source')} {absolute(lessonHref)}</p>
   <div class="column"><ShortVersion lesson={lesson} lang={lang} /></div>
+  {
+    lesson.data.explain && (
+      <div class="explain-print">
+        <ExplainBlock explain={lesson.data.explain} lesson={lesson} lang={lang} />
+      </div>
+    )
+  }
   <ol class="print-steps">
     {
       lesson.data.steps.map((step, i) => (
@@ -60,6 +68,11 @@ const lessonHref = localeHref(lang, 'lessons', lesson.slug);
           )}
           {step.image?.credit && <p class="figure-credit">{f(step.image.credit)}</p>}
           <div class="measure" set:html={renderMarkdown(step.text, lesson.lang, src)} />
+          {step.explain && (
+            <div class="explain-print">
+              <ExplainBlock explain={step.explain} lesson={lesson} lang={lang} level={3} />
+            </div>
+          )}
           {step.video && <p class="measure" lang={labelLang}>{t('print.video')}</p>}
           {
             step.tip && (

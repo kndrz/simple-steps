@@ -9,6 +9,7 @@ import BookOpen from '@lucide/astro/icons/book-open';
 import Check from '@lucide/astro/icons/check';
 import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
 import Base from '../../../../layouts/Base.astro';
+import ExplainSimply from '../../../../components/ExplainSimply.astro';
 import Figure from '../../../../components/Figure.astro';
 import HelpPanel from '../../../../components/HelpPanel.astro';
 import Note from '../../../../components/Note.astro';
@@ -90,6 +91,7 @@ const labelLang = lesson.fallback ? lang : undefined;
     <div class="player-body">
       {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
       <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
+      {step.explain && <ExplainSimply explain={step.explain} lesson={lesson} lang={lang} />}
       {
         step.tip && (
           <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>

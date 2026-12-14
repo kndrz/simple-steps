@@ -3,12 +3,14 @@
  * A lesson's first page: the short version (the answer in half a minute), then one giant key
  * to the steps ("Show me step by step", or "Continue from step n"). A lesson whose steps are
  * not written yet (draft) shows the short version only, and the way to the next lesson.
+ * A lesson with `explain:` has a plain key under its short version: "Explain it simply".
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import Clock from '@lucide/astro/icons/clock';
 import Footprints from '@lucide/astro/icons/footprints';
 import Hourglass from '@lucide/astro/icons/hourglass';
 import Base from '../../../../layouts/Base.astro';
+import ExplainSimply from '../../../../components/ExplainSimply.astro';
 import GroupIcon from '../../../../components/GroupIcon.astro';
 import ShortVersion from '../../../../components/ShortVersion.astro';
 import { fill, groupsFor, renderMarkdown, type LocalizedLesson } from '../../../../lib/content';
@@ -28,7 +30,7 @@ const t = makeT(lang);
 const f = (s: string) => fill(s, lesson.lang, lesson.source);
 const intro = lesson.body.trim() ? renderMarkdown(lesson.body, lesson.lang, lesson.source) : '';
 const labelLang = lesson.fallback ? lang : undefined;
-const { draft, steps } = lesson.data;
+const { draft, steps, explain } = lesson.data;
 const lessonsHref = localeHref(lang, 'lessons');
 // Where am I: the group this lesson sits in, as the way back to its place in the list.
 const groups = await groupsFor(lang);
@@ -43,7 +45,7 @@ const [before, after] = t('player.nextLesson', { title: '\u0000' }).split('\u000
     </p>
     <h1>{f(lesson.data.title)}</h1>
     {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
-    <ShortVersion lesson={lesson} lang={lang} />
+    <ShortVersion lesson={lesson} lang={lang}>{explain && <ExplainSimply explain={explain} lesson={lesson} lang={lang} />}</ShortVersion>
     {
       draft ? (
         <>

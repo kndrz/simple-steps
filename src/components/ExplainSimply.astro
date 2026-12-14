@@ -1,0 +1,33 @@
+---
+/**
+ * "Explain it simply": a plain key under the short version (or under a step's text). It opens the
+ * same idea as an everyday comparison: a wordless drawing and a few lines.
+ * Closed until the learner asks, on every visit: nothing is remembered.
+ * Without JavaScript it is a <details> that opens under its key. With JavaScript the key opens
+ * the same content as a dialog over the page (src/scripts/explain.ts).
+ */
+import Shapes from '@lucide/astro/icons/shapes';
+import X from '@lucide/astro/icons/x';
+import ExplainBlock from './ExplainBlock.astro';
+import type { LocalizedLesson } from '../lib/content';
+import { makeT } from '../lib/i18n';
+import type { Explain } from '../lib/schema';
+
+interface Props {
+  explain: Explain;
+  lesson: LocalizedLesson;
+  lang: string;
+}
+const { explain, lesson, lang } = Astro.props;
+const t = makeT(lang);
+const labelLang = lesson.fallback ? lang : undefined;
+---
+<details class="explain" data-explain>
+  <summary class="button button-secondary" lang={labelLang}><Shapes class="icon" />{t('explain.open')}</summary>
+  <div class="explain-panel" data-explain-panel lang={lesson.lang}>
+    <ExplainBlock explain={explain} lesson={lesson} lang={lang} titleId="explain-title" />
+    <p class="explain-close" lang={lang} data-explain-close-row hidden>
+      <button type="button" class="button" data-explain-close><X class="icon" />{t('explain.close')}</button>
+    </p>
+  </div>
+</details>

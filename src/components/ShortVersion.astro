@@ -1,7 +1,8 @@
 ---
 /**
  * The short version of a lesson: the answer in half a minute, before any step.
- * Shown first on the lesson's page and at the top of its print sheet.
+ * Shown first on the lesson's page and at the top of its print sheet. The slot is for what
+ * belongs to it on the lesson's page: the "Explain it simply" key.
  */
 import ClipboardList from '@lucide/astro/icons/clipboard-list';
 import { renderInline, type LocalizedLesson } from '../lib/content';
@@ -23,4 +24,5 @@ const labelLang = lesson.fallback ? lang : undefined;
   <ul class="short-list">
     {lesson.data.short.map((line) => <li set:html={renderInline(line, lesson.lang, lesson.source)} />)}
   </ul>
+  <slot />
 </section>

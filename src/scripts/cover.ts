@@ -1,5 +1,6 @@
-/** A lesson's cover: when the learner already began, the giant key says "Continue from step n". */
+/** A lesson's cover: when the learner already began, the giant key says "Continue from step n"; the "Explain it simply" key opens its dialog. */
 import { progressStore, resumeStep } from '../lib/progress';
+import { initExplain } from './explain';
 
 const cover = document.querySelector<HTMLElement>('[data-cover]');
 const go = cover?.querySelector<HTMLAnchorElement>('[data-go]');
@@ -11,3 +12,4 @@ if (cover && go) {
     go.textContent = (go.dataset.continue ?? '').replace('{n}', String(n));
   }
 }
+initExplain();

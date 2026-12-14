@@ -1,7 +1,8 @@
-/** Everything a lesson step needs: progress (synced in the background when logged in), the "I did it" tick, video keys, bigger picture, help. */
+/** Everything a lesson step needs: progress (synced in the background when logged in), the "I did it" tick, video keys, bigger picture, help, "Explain it simply". */
 import { must } from '../lib/client/ui';
 import { progressStore, syncInBackground } from '../lib/progress';
 import { initDidIt } from './did-it';
+import { initExplain } from './explain';
 import { initHelp } from './help';
 import { initVideos } from './video';
 import { initZoom } from './zoom';
@@ -18,3 +19,4 @@ if (main) {
 initVideos();
 initZoom();
 initHelp();
+initExplain();

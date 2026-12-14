@@ -450,6 +450,92 @@ html.has-bottom-keys {
   padding: 0;
 }
 
+/* ---- "Explain it simply": a plain key; behind it the same idea as a drawing and a few everyday lines ---- */
+/* Under the short version of a lesson and under the text of a step. Closed until asked for. */
+.explain {
+  margin: 0 0 var(--s-4);
+}
+.short .explain {
+  margin: var(--s-4) 0 var(--s-3);
+}
+/* Inside the short version's sheet the key takes the row, so its words stay on one line on a phone. */
+.short .explain .button {
+  width: 100%;
+  max-width: 24rem;
+  padding-inline: var(--s-3);
+}
+/* It is a key, not an arrow that unfolds something. */
+.explain > summary {
+  list-style: none;
+}
+.explain > summary::-webkit-details-marker {
+  display: none;
+}
+/* Without JavaScript the explanation opens under its key, which stays down while it is open. */
+.explain[open] > summary {
+  transform: translateY(var(--edge));
+  box-shadow: 0 0 0 var(--_line);
+  background: var(--_bg-press);
+}
+.explain[open] > .explain-panel {
+  margin-top: var(--s-4);
+  padding-top: var(--s-4);
+  border-top: var(--bw) solid var(--line);
+}
+.explain-title {
+  margin: 0 0 var(--s-3);
+  font-size: var(--t-h2);
+}
+.explain-title:focus {
+  outline: none;
+}
+/* The drawing carries its own background, light or dark (DESIGN.md). A thin line, no edge: it is looked at, not pressed. */
+.explain-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--sunken);
+}
+.explain-lines {
+  margin-top: var(--s-4);
+  font-size: var(--t-read);
+}
+.explain-lines p {
+  margin: 0 0 var(--s-3);
+}
+/* The Close key stays in sight while the explanation scrolls (not on a very short screen: see .player-nav). */
+.explain-close {
+  position: sticky;
+  bottom: 0;
+  bottom: min(0px, calc((100vh - 24rem) * 100));
+  margin: 0;
+  padding: var(--s-3) 0 calc(var(--s-4) + env(safe-area-inset-bottom, 0px));
+  border-top: var(--bw) solid var(--line);
+  background: var(--paper);
+}
+.explain-close .button {
+  width: 100%;
+}
+.explain-sheet .sheet-inner {
+  padding-bottom: 0;
+}
+.explain-sheet .explain-lines {
+  margin-bottom: var(--s-4);
+}
+/* On paper: always open, the drawing no wider than a column of text. */
+.explain-print {
+  max-width: var(--measure);
+  margin: var(--s-4) 0;
+}
+.explain-print .explain-title {
+  font-size: var(--t-h3);
+}
+.explain-print .explain-drawing {
+  max-width: 22rem;
+}
+
 @media (min-width: 40em) {
   .zoom-bar .button {
     flex-direction: row;
@@ -468,6 +554,23 @@ html.has-bottom-keys {
 
 /* Wide screens: picture left, words and keys right. */
 @media (min-width: 62em) {
+  /* The explanation too: the drawing next to its lines, so it fits a laptop screen without scrolling. */
+  .explain-sheet {
+    max-width: 58rem;
+  }
+  .explain-sheet .explain-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: var(--s-6);
+    align-items: start;
+  }
+  .explain-sheet .explain-title,
+  .explain-sheet .explain-close {
+    grid-column: 1 / -1;
+  }
+  .explain-sheet .explain-lines {
+    margin-top: 0;
+  }
   .player.has-media {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
