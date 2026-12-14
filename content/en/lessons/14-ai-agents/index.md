@@ -24,7 +24,7 @@ short:
   - An AI agent does not only answer. It does the job itself. It opens websites, presses buttons and fills in forms.
   - 'It helps with long, dull jobs: comparing prices, collecting information into one list.'
   - It can press the wrong thing, and a web page can trick it. Watch it, and stop it when something looks odd.
-  - Never let it pay, log in or send a message while you are not watching. Type passwords and card numbers yourself.
+  - Never let it pay or log in for you. Type passwords and card numbers yourself, and read every message before it is sent.
   - You need no agent to start with AI. Learn the plain chat first.
 steps:
   - title: A chat answers. An agent acts.
@@ -61,7 +61,7 @@ steps:
       - Look through many pages for one answer.
       - Make a table or a draft from what it found.
 
-      In all of these the agent only looks and collects. It buys nothing and sends nothing.
+      None of these jobs needs the agent to buy or send anything.
     image:
       src: media/shared/ai-basics/agent-compare.svg
       alt: Three shop pages with the same box at different prices. Arrows lead to one list, where the lowest price has a green tick.
@@ -76,7 +76,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-trick.svg
       alt: A web page with one hidden line marked in red. A dotted red arrow leads from it to the agent's pointer. Next to it is a warning triangle.
-    warning: Do not let an agent work on the pages of your bank or of a public office.
+    warning: Do not let an agent work on the pages of your bank or of a government office.
     confirm: false
   - title: 'Rule 1: watch it, and know where the stop key is'
     text: |
@@ -88,6 +88,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-stop.svg
       alt: An AI app where the agent works through a list of steps. An eye watches it. At the bottom right, the round key with a square is circled.
+    confirm: false
   - title: 'Rule 2: you pay, you log in, you send'
     text: |
       Three things stay in your hands:
@@ -98,7 +99,8 @@ steps:
     image:
       src: media/shared/ai-basics/agent-you-type.svg
       alt: 'Two pictures of a page that asks for a password and a bank card. Left, with a red cross: the agent''s pointer types. Right, with a green tick: a person types.'
-    warning: Never save a bank card for an agent to use. If the agent is tricked, your money is gone.
+    warning: Never save a bank card for an agent to use. In your browser an agent acts as you. Before it starts, log out of your bank and of shops that keep your card.
+    confirm: false
   - title: 'Rule 3: read before you allow'
     text: |
       A careful agent asks before it does something that matters: "May I open this website?", "Shall I send this form?"
@@ -109,6 +111,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-allow.svg
       alt: 'A window with a question from the agent and two keys, one with a cross and one with a tick. 1 marks the text of the question, 2 marks the keys.'
+    confirm: false
   - title: Start small, or not at all
     text: |
       You want to try an agent? Give it a job where a mistake costs nothing. Ask it to look, not to buy. For example:
@@ -120,6 +123,7 @@ steps:
       src: media/shared/ai-basics/agent-look.svg
       alt: 'Two pictures. With a green tick: a magnifying glass over a list. With a red cross: the agent''s pointer on a pay key, next to coins.'
     tip: You can use AI for years without an agent. The plain chat does most of what people need.
+    confirm: false
 ---
 An AI agent is AI that does a job for you, and does not only answer. This lesson explains what that means and gives three rules.
 

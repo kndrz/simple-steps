@@ -29,7 +29,7 @@ short:
 steps:
   - title: Programa, su kuria kalbatės
     text: |
-      Pokalbių DI yra programa. Jūs paprastais žodžiais parašote klausimą, o ji parašo atsakymą.
+      Pokalbių DI, dar vadinamas pokalbių robotu, yra programa. Jūs paprastais žodžiais parašote klausimą, o ji parašo atsakymą.
 
       „ChatGPT“, „Gemini“, „Claude“ ir „Copilot“ – tokios programėlės. Visos jos veikia labai panašiai.
 
@@ -55,7 +55,7 @@ steps:
       DI gerai dirba su žodžiais. Jis gali:
 
       - Paprastai paaiškinti laišką, sutartį ar sudėtingą žodį.
-      - Parašyti arba sutvarkyti žinutę, laišką ar pasiūlymą.
+      - Parašyti arba sutvarkyti žinutę, laišką ar kainos pasiūlymą.
       - Išversti tekstą.
       - Sutrumpinti ilgą tekstą iki svarbiausių minčių.
       - Pasiūlyti idėjų vakarienei, dovanai ar planui.
@@ -96,18 +96,19 @@ steps:
 
       Sveikata, pinigai, teisė, dokumentai, terminai: klauskite žmogaus, kuris tai išmano, arba skaitykite oficialią svetainę. Tai gali būti gydytojas, vaistininkas, jūsų bankas ar laišką atsiuntusi įstaiga.
 
-      Kasdienių dalykų tikrinti nereikia: recepto, sveikinimo, idėjos savaitgaliui.
+      Kasdienius dalykus galima tikrinti mažiau: sveikinimą, pirkinių sąrašą, idėją savaitgaliui.
     image:
       src: media/shared/ai/ask-expert.svg
       alt: Dokumentas su klaustuku. Rodyklė rodo į žmogų prie stalo, kuris į klausimą atsako.
-    tip: 'Greitas būdas pasitikrinti: tą patį klausimą užduokite dar kartą naujame pokalbyje. Du skirtingi atsakymai reiškia, kad bent vienas iš jų klaidingas.'
+    tip: 'Greitas būdas pasitikrinti: tą patį klausimą užduokite dar kartą naujame pokalbyje. Jei faktai skiriasi, bent vienas atsakymas klaidingas. Du vienodi atsakymai dar neįrodo, kad tai tiesa.'
+    confirm: false
   - title: Išbandykite DI tuo, ką gerai išmanote
     text: |
-      Atsidarykite DI programėlę. Paklauskite apie tai, ką gerai išmanote: savo amatą, savo miestą ar pomėgį.
+      Atsidarykite DI programėlę. Paklauskite apie tai, ką gerai išmanote: savo darbą, savo miestą ar pomėgį.
 
       Atsakymą perskaitykite lėtai. Kas teisinga? Ko trūksta? Kas klaidinga?
 
-      Dabar matėte, kiek juo galima pasitikėti ten, kur patys nežinote.
+      Dabar žinote, kiek juo pasitikėti, kai klausiate apie tai, ko patys neišmanote.
     image:
       src: media/shared/ai/chat-type.svg
       alt: DI programėlė, teksto laukelyje parašytos kelios eilutės. Visas laukelis apibrėžtas.
@@ -118,11 +119,11 @@ steps:
 
       Daugelis programėlių iš jūsų pokalbių dar ir moko savo DI, kol to neišjungiate. Kai kuriuos pokalbius gali skaityti įmonės darbuotojai.
 
-      Gera taisyklė: rašykite tik tai, ką galėtų perskaityti nepažįstamas žmogus.
+      Gera taisyklė: rašykite tik tai, ką ramiai parodytumėte nepažįstamam žmogui.
     image:
       src: media/shared/ai-basics/stored.svg
       alt: Telefonas su žinute. Rodyklė rodo į įmonės kompiuterius, kuriuose saugoma ta pati žinutė. Į ją žiūri akis.
-    tip: Jungiklis yra kiekvienos programėlės nustatymuose. Pamoka [Kurį DI pasirinkti](lesson:15-choose-ai) nuves prie kiekvienos programėlės žingsnių.
+    tip: Tai išjungti galima kiekvienos programėlės nustatymuose. Pamoka [Kurį DI pasirinkti](lesson:15-choose-ai) nuves prie kiekvienos programėlės žingsnių.
     confirm: false
   - title: Ko niekada nerašyti
     text: |
@@ -137,8 +138,9 @@ steps:
     image:
       src: media/shared/ai-basics/never-type.svg
       alt: 'Trys dalykai su raudonu kryželiu: raktas su slaptažodžiu, banko kortelė su jos kodu, asmens dokumentas su jo numeriu.'
-    tip: Lietuvoje tai dažniausiai „Smart-ID“ kodai PIN1 ir PIN2. Pokalbyje su DI jiems ne vieta.
+    tip: Lietuvoje tai visų pirma „Smart-ID“ PIN1 ir PIN2 kodai. Pokalbyje su DI jiems ne vieta.
     warning: Svetimos paslaptys irgi svarbios. Nerašykite kliento, kaimyno ar giminaičio asmeninių duomenų.
+    confirm: false
 ---
 Pokalbių DI per kelias sekundes atsako beveik į bet kokį klausimą. Ši pamoka paprastais žodžiais paaiškina, kas tai yra, kada juo pasitikėti ir kada ne.
 

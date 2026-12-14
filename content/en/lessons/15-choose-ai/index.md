@@ -16,8 +16,9 @@
 # - Prices are left out on purpose: they differ by country and change often.
 # - Every picture is a wordless drawing shared by all languages (public/media/shared/ai-basics/).
 #   The four apps are four plain shapes, never a company's sign.
-# Translating: the first sentence of the introduction ("Nobody pays to be named ...") must be true
-# for your site. If it is not, remove it. The link texts are the titles of lessons 16 to 19.
+# Translating: the first sentence of the introduction ("Nobody pays to be named ..., and this website
+# earns nothing ...") must be true for your site. If it is not, remove it. The link texts
+# "Start with ..." are the titles of lessons 16 to 19.
 # Country: step 4 tip (from what age each app may be used in your country).
 id: 15-choose-ai
 status: published
@@ -30,7 +31,7 @@ level: beginner
 reviewed: 2026-12-14
 short:
   - For a beginner the four big AI apps do much the same. Pick one and start. You can change at any time.
-  - 'No wish to compare? [Start with ChatGPT](lesson:16-chatgpt). In many countries you can try it without an account.'
+  - 'No wish to compare? [Start with ChatGPT](lesson:16-chatgpt). It is the best known, and in many countries it works without an account.'
   - You have a Google account (an Android phone, Gmail)? Take [Gemini](lesson:17-gemini). You sign in to Windows or Outlook? Take [Copilot](lesson:19-copilot).
   - The free version is enough. Close every offer to pay.
   - In any of them, open the settings and switch off what the app learns and keeps from your chats. Never type passwords or bank details.
@@ -51,19 +52,20 @@ steps:
     text: |
       You do not want to compare? Start with ChatGPT.
 
-      There are two plain reasons. In many countries you can try it without an account: open the website, type a question, read the answer. And it is the best known, so people around you can often help.
+      There are two plain reasons. It is the best known, so people around you can often help. And in many countries you can try it without an account: open the website, type a question, read the answer.
 
       The lesson [Start with ChatGPT](lesson:16-chatgpt) shows every step.
     image:
       src: media/shared/ai-basics/choose-one.svg
       alt: Four phones with AI apps side by side. The first one is circled.
+    confirm: false
   - title: Or choose by what you already have
     text: |
       An account that you already have saves you a sign-up. Find your case in the picture:
 
       1. You have a Google account, because you use an Android phone or Gmail. Take Gemini: [Start with Gemini](lesson:17-gemini).
-      2. You sign in to Windows or Outlook. That is a Microsoft account. Take Copilot: [Start with Copilot](lesson:19-copilot).
-      3. Neither, or you are not sure. Take ChatGPT: [Start with ChatGPT](lesson:16-chatgpt).
+      2. You sign in to Windows or Outlook. That is usually a Microsoft account. Take Copilot: [Start with Copilot](lesson:19-copilot).
+      3. You have neither, or you are not sure. Take ChatGPT: [Start with ChatGPT](lesson:16-chatgpt).
     image:
       src: media/shared/ai-basics/choose-have.svg
       alt: 'Three cases, each with an arrow down to an app. 1: a phone with an envelope. 2: a desktop computer. 3: a browser window.'
@@ -72,8 +74,8 @@ steps:
     text: |
       None of them comes without conditions. In short:
 
-      - ChatGPT: without an account nothing is saved. A free account keeps your chats.
-      - Gemini: it works with your Google account and keeps your chats there until you switch that off.
+      - ChatGPT: in many countries it answers without an account, and then nothing is saved. A free account keeps your chats.
+      - Gemini: it works with your Google account, which keeps your chats.
       - Copilot: it answers without signing in. A free Microsoft account keeps your chats.
       - Claude: it needs a free account, and a mobile phone for a code when you sign up.
     image:
@@ -85,13 +87,14 @@ steps:
     text: |
       Each of these apps will offer you a paid plan. You do not need one to learn, or for everyday questions.
 
-      The free version has a limit. After many questions the app tells you to wait. Come back in a few hours, or ask in another app in the meantime.
+      The free version has a limit. After many questions the app asks you to wait, or its answers get simpler. Come back in a few hours, or ask in another app in the meantime.
 
       An offer to pay appears? Close it with the small cross, or choose the words that mean "not now".
     image:
       src: media/shared/ai-basics/free-enough.svg
       alt: An AI app covered by an offer with a star and coins. The wide pay key has a red cross next to it. The small cross that closes the offer is circled.
     warning: A free version never needs your bank card. A page that asks for the card number is selling something, or it is a copy.
+    confirm: false
   - title: Two settings in any of them
     text: |
       Whichever app you choose, do two things on the first day.
@@ -103,26 +106,26 @@ steps:
     image:
       src: media/shared/ai-basics/training-off.svg
       alt: A list of settings in an AI app. The middle one, about learning from your chats, has its switch turned off and circled.
-    tip: For a private question, most apps also have a chat that is not saved. It is often called temporary or incognito.
+    tip: 'Most apps also have a chat that does not stay in your list, often called temporary or incognito. The company still keeps it for a while, so the same rule holds: no passwords, no codes.'
+    confirm: false
   - title: Still not sure? Ask two of them
     text: |
       Take a real question of your own. Ask it in one app, then ask exactly the same question in a second one.
 
       Compare the answers. Which one did you understand at once? Which one sounded more careful? Keep that app.
 
-      Any two of the four will do. The fourth one, Claude, has its own lesson too: [Start with Claude](lesson:18-claude).
+      Any two of the four will do. Each has its own lesson: [ChatGPT](lesson:16-chatgpt), [Gemini](lesson:17-gemini), [Claude](lesson:18-claude), [Copilot](lesson:19-copilot).
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: One question at the top, with arrows to two phones. Each shows a different answer. The phone with the shorter answer is circled and ticked.
     tip: There is no best one for everybody. The best one is the one whose answers you understand.
 ---
-Nobody pays to be named in this lesson, and nothing is earned from your choice.
+Nobody pays to be named in this lesson, and this website earns nothing from your choice.
 
 Find your case:
 
-- If you want to try right now, without an account, start with [ChatGPT](lesson:16-chatgpt).
+- If you do not want to compare, start with [ChatGPT](lesson:16-chatgpt).
 - If you have a Google account (an Android phone, Gmail), start with [Gemini](lesson:17-gemini).
 - If you sign in to Windows or Outlook, start with [Copilot](lesson:19-copilot).
-- If you want a second one, to compare the answers, try [Claude](lesson:18-claude).
 
-All four are free to start with. The steps explain what each one asks of you, and what to set on the first day.
+Each of the four has its own lesson: [ChatGPT](lesson:16-chatgpt), [Gemini](lesson:17-gemini), [Claude](lesson:18-claude), [Copilot](lesson:19-copilot). All four are free to start with.

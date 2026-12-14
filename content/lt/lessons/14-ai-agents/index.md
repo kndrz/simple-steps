@@ -21,9 +21,9 @@ reviewed: 2026-12-14
 short:
   - DI agentas ne tik atsako. Jis pats atlieka darbą. Atidaro svetaines, spaudžia mygtukus ir pildo formas.
   - 'Jis padeda atlikti ilgus, nuobodžius darbus: palyginti kainas, surinkti informaciją į vieną sąrašą.'
-  - Jis gali paspausti ne tą mygtuką, o tinklalapis gali jį apgauti. Stebėkite jį ir sustabdykite, kai kas nors atrodo keistai.
-  - Niekada neleiskite jam mokėti, prisijungti ar siųsti žinutės, kai nestebite. Slaptažodžius ir kortelės numerius veskite patys.
-  - Pradedant naudotis DI, agento nereikia. Pirmiausia išmokite paprasto pokalbio.
+  - Jis gali paspausti ne tą mygtuką. Be to, tinklalapis gali jį apgauti. Stebėkite jį ir sustabdykite, kai kas nors atrodo keistai.
+  - Niekada neleiskite jam mokėti ar prisijungti už jus. Slaptažodžius ir kortelės numerius įveskite patys, o kiekvieną žinutę perskaitykite prieš išsiunčiant.
+  - Pradedant naudotis DI, agento nereikia. Pirmiausia išmokite naudotis paprastu pokalbiu.
 steps:
   - title: Pokalbis atsako. Agentas veikia.
     text: |
@@ -59,7 +59,7 @@ steps:
       - Peržiūrėti daug puslapių ieškant vieno atsakymo.
       - Iš to, ką rado, paruošti lentelę ar juodraštį.
 
-      Visuose šiuose darbuose agentas tik žiūri ir renka. Jis nieko neperka ir nieko nesiunčia.
+      Šiems darbams agentui nereikia nieko nei pirkti, nei siųsti.
     image:
       src: media/shared/ai-basics/agent-compare.svg
       alt: Trys parduotuvių puslapiai su ta pačia dėže ir skirtingomis kainomis. Rodyklės veda į vieną sąrašą, kuriame mažiausia kaina pažymėta žalia varnele.
@@ -80,23 +80,25 @@ steps:
     text: |
       Kol agentas dirba, laikykite langą atvertą ir stebėkite. Nenueikite šalin.
 
-      Prieš pradėdami susiraskite sustabdymo mygtuką. Dažnai tai apvalus mygtukas su kvadratu, esantis siuntimo mygtuko vietoje.
+      Prieš pradėdami susiraskite sustabdymo mygtuką. Dažnai tai apvalus mygtukas su kvadratu. Jis būna ten, kur buvo siuntimo mygtukas.
 
       Kas nors atrodo keistai? Spauskite kvadratą. Agentas sustos, ir niekas nesuges.
     image:
       src: media/shared/ai-basics/agent-stop.svg
       alt: DI programėlė, kurioje agentas atlieka žingsnius iš sąrašo. Jį stebi akis. Apačioje dešinėje apibrėžtas apvalus mygtukas su kvadratu.
+    confirm: false
   - title: '2 taisyklė: mokate, jungiatės ir siunčiate jūs'
     text: |
       Trys dalykai lieka jūsų rankose:
 
-      1. Mokėjimas. Niekada neduokite agentui kortelės numerio ir neleiskite jam paspausti paskutinio, mokėjimo mygtuko.
-      2. Prisijungimas. Slaptažodžius ir kodus veskite patys. Geras agentas tam sustoja ir perduoda puslapį jums.
+      1. Mokėjimas. Niekada neduokite agentui kortelės numerio ir neleiskite jam paspausti paskutinio mygtuko – to, kuris sumoka.
+      2. Prisijungimas. Slaptažodžius ir kodus įveskite patys. Geras agentas tam sustoja ir perduoda puslapį jums.
       3. Siuntimas. Kiekvieną žinutę, užsakymą ar formą perskaitykite, kol ji dar neišsiųsta jūsų vardu.
     image:
       src: media/shared/ai-basics/agent-you-type.svg
       alt: 'Du paveikslėliai su puslapiu, kuris prašo slaptažodžio ir banko kortelės. Kairėje, su raudonu kryželiu, rašo agento žymeklis. Dešinėje, su žalia varnele, rašo žmogus.'
-    warning: Niekada neišsaugokite banko kortelės tam, kad ja naudotųsi agentas. Jei agentą apgaus, pinigų nebeliks.
+    warning: Niekada neišsaugokite banko kortelės tam, kad ja naudotųsi agentas. Naršyklėje agentas veikia jūsų vardu. Prieš jam pradedant, atsijunkite nuo banko ir nuo parduotuvių, kuriose išsaugota jūsų kortelė.
+    confirm: false
   - title: '3 taisyklė: pirma perskaitykite, tada leiskite'
     text: |
       Atsargus agentas prieš svarbų veiksmą paklausia: „Ar galiu atidaryti šią svetainę?“, „Ar siųsti šią formą?“
@@ -107,17 +109,19 @@ steps:
     image:
       src: media/shared/ai-basics/agent-allow.svg
       alt: 'Langas su agento klausimu ir dviem mygtukais: vienas su kryželiu, kitas su varnele. 1 žymi klausimo tekstą, 2 – mygtukus.'
-  - title: Pradėkite nuo mažo arba nepradėkite visai
+    confirm: false
+  - title: Pradėkite nuo mažos užduoties arba nepradėkite visai
     text: |
       Norite išbandyti agentą? Duokite jam užduotį, kurioje klaida nieko nekainuoja. Prašykite žiūrėti, o ne pirkti. Pavyzdžiui:
 
       **Palygink šio gręžtuvo kainą trijose parduotuvėse. Nieko nepirk.**
 
-      Dėl užduoties abejojate? Paklauskite paprasto pokalbio, kaip ją atlikti, ir žingsnius atlikite patys. Taip lėčiau, bet viską valdote jūs.
+      Dėl užduoties abejojate? Paprastame pokalbyje paklauskite DI, kaip ją atlikti, ir žingsnius atlikite patys. Taip lėčiau, bet viską valdote jūs.
     image:
       src: media/shared/ai-basics/agent-look.svg
       alt: 'Du paveikslėliai. Su žalia varnele – didinamasis stiklas virš sąrašo. Su raudonu kryželiu – agento žymeklis ant mokėjimo mygtuko, šalia monetų.'
     tip: DI galima naudotis metų metus ir be agento. Daugumai reikalų užtenka paprasto pokalbio.
+    confirm: false
 ---
 DI agentas – tai DI, kuris ne tik atsako, bet ir pats atlieka darbą. Ši pamoka paaiškina, ką tai reiškia, ir duoda tris taisykles.
 

@@ -28,7 +28,7 @@ short:
 steps:
   - title: A program you talk to
     text: |
-      A chat AI is a program. You write a question in plain words, and it writes an answer.
+      A chat AI, also called a chatbot, is a program. You write a question in plain words, and it writes an answer.
 
       ChatGPT, Gemini, Claude and Copilot are apps of this kind. They work in much the same way.
 
@@ -54,7 +54,7 @@ steps:
       AI is good with words. It can:
 
       - Explain a letter, a contract or a difficult word in simple language.
-      - Write or tidy a message, a letter or an offer.
+      - Write or tidy a message, a letter or a price quote.
       - Translate a text.
       - Shorten a long text to its main points.
       - Give ideas for a dinner, a present or a plan.
@@ -95,14 +95,15 @@ steps:
 
       Health, money, law, documents, deadlines: ask a person who knows, or read the official website. That can be a doctor, a pharmacist, your bank or the office that sent the letter.
 
-      Everyday things need no checking: a recipe, a greeting, an idea for the weekend.
+      Everyday things need less checking: a greeting, a shopping list, an idea for the weekend.
     image:
       src: media/shared/ai/ask-expert.svg
       alt: A document with a question mark. An arrow points to a person at a desk who answers the question.
-    tip: 'A quick test: ask the same question again in a new chat. Two different answers mean that at least one is wrong.'
+    tip: 'A quick test: ask the same question again in a new chat. If the facts differ, at least one answer is wrong. The same answer twice still does not prove it is right.'
+    confirm: false
   - title: Test it on something you know well
     text: |
-      Open an AI app. Ask about something you know well: your trade, your town or your hobby.
+      Open an AI app. Ask about something you know well: your work, your town or your hobby.
 
       Read the answer slowly. What is right? What is missing? What is wrong?
 
@@ -117,11 +118,11 @@ steps:
 
       Many apps also use your chats to teach their AI, unless you switch that off. People at the company may read some chats.
 
-      A good rule: type only what a stranger may read.
+      A good rule: type only what you would show to a stranger.
     image:
       src: media/shared/ai-basics/stored.svg
       alt: A phone with a message. An arrow points to the company's computers, where the same message is kept. An eye looks at it.
-    tip: The switch is in the settings of each app. The lesson [Which AI to choose](lesson:15-choose-ai) leads to the steps for each app.
+    tip: You can switch this off in the settings of each app. The lesson [Which AI to choose](lesson:15-choose-ai) leads to the steps for each app.
     confirm: false
   - title: What never to type
     text: |
@@ -138,6 +139,7 @@ steps:
       alt: 'Three things with a red cross: a key with a password, a bank card with its code, an identity document with its number.'
     tip: 'Adapt for your country: name the codes people sign in and confirm payments with (the bank app, the national e-ID).'
     warning: Other people's secrets count too. Do not type the private details of a client, a neighbour or a relative.
+    confirm: false
 ---
 A chat AI answers almost any question in a few seconds. This lesson explains in plain words what it is, when to trust it and when not.
 
