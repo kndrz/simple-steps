@@ -93,7 +93,7 @@ A screen no script can reach gets a drawing too:
 
 | Folder | What is drawn |
 |---|---|
-| `shared/ai/chat-*.svg` | A generic AI chat app: a message field with a plus sign, a microphone and a round send key; a question, an answer, the small signs under it |
+| `shared/ai/chat-*.svg` | A generic AI chat app: a message field with a plus sign, a microphone and a round send key; a question, an answer, the small signs under it; the ways to sign up, the two voice keys, a switch in the settings turned off, a temporary chat, deleting a chat from the list |
 | `shared/ai/` (the others) | A phone with the copy or paste menu, a phone above a sheet of paper, notes, a covered document, checking an answer against its source |
 | `shared/email/` | A generic sign-up page: the code from a text message, the long page of terms |
 | `shared/browser/` | A generic browser: its add-ons (the puzzle key, a store page, the window that says what an add-on may see, pin, remove) and its AI panel (what it reads, an agent at work, the stop key, the switch in the settings) |
