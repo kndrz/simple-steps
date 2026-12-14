@@ -1,17 +1,89 @@
 ---
 id: 09-quote-invoice
-status: published
+status: review
 order: 9
 group: work
 title: Write a price quote or invoice text for a client with AI
 summary: You know the job and the price. AI turns your notes into a clear text a client can read.
 minutes: 15
 level: intermediate
-draft: true
+# Facts checked 2026-12-14:
+# - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
+# Pictures of the AI app (steps 2, 3, 5, 6) are "picture coming" cards until a person captures them:
+# capture/manual/09-quote-invoice.md.
+# Translating: the example in step 2 has no currency; add yours. Step 7 has an "Adapt for your country" tip.
 short:
   - 'Tell AI the job in your own words: what you will do, the materials, the hours, the price.'
   - 'Ask: "Write a short, clear price quote for a client."'
   - Check every number yourself. AI does not know your prices, and it can add up wrong.
   - Copy the text into an email or a message and send it under your own name.
   - Invoices have rules in every country. AI writes the words; ask your accountant or the tax office what an invoice must contain.
+steps:
+  - title: Note down what you know
+    text: |
+      AI does not know your work or your prices. You have to tell it everything.
+
+      Before you write, note down: the work, the materials, how long it takes, the price, and when you can start.
+    image:
+      src: media/shared/ai/notes.svg
+      alt: 'A notepad with five lines: the work, the materials, the time, the price and the date.'
+  - title: Tell it to AI in your own words
+    text: |
+      Open an AI app such as ChatGPT ([how to do that](lesson:05-first-ai-question)). Write everything in the text field, one thing after another. It does not have to be neat.
+
+      For example: **Bathroom repair. Remove the old tiles, lay 12 square metres of new ones. My work costs 960 and takes 4 days. The client buys the tiles. I can start on 3 March.**
+    image:
+      src: media/en/09-quote-invoice/coming.webp
+      alt: Picture coming soon.
+    tip: Typing is awkward? Press the microphone sign and say it all aloud.
+    warning: Do not write the client's name, address or phone number. You add them yourself when the text is ready.
+  - title: Ask for a price quote
+    text: |
+      Under your notes, add: **Write a short, clear price quote for a client.**
+
+      Press the send key, the arrow next to the text field. After a few seconds AI writes the text.
+    image:
+      src: media/en/09-quote-invoice/coming.webp
+      alt: Picture coming soon.
+  - title: Check every number
+    text: |
+      Compare the text with your notes. Are the amounts, the quantities and the dates the same?
+
+      AI can add up wrong. It can also add things you did not say: a guarantee, a discount or a deadline.
+
+      You found a mistake? Write what to fix, for example: **I did not promise a guarantee, remove it.**
+    image:
+      src: media/shared/ai/check-source.svg
+      alt: On the left the text written by AI with one line highlighted. On the right your notes, where the same line is checked with a magnifying glass.
+  - title: Ask for changes
+    text: |
+      You can change the text as many times as you need. Write short requests:
+
+      **Shorter.**
+
+      **Add that the price is valid for 14 days.**
+
+      **Write it more simply, without official words.**
+    image:
+      src: media/en/09-quote-invoice/coming.webp
+      alt: Picture coming soon.
+  - title: Copy it and send it under your own name
+    text: |
+      Under the answer, press the copy sign, two small sheets. Then open your email or your messages and paste the text.
+
+      Add the client's name, read it once more and send it.
+    image:
+      src: media/en/09-quote-invoice/coming.webp
+      alt: Picture coming soon.
+  - title: An invoice needs more than good text
+    text: |
+      You can also ask AI to write the text of an invoice. But an invoice has things it must contain, and they depend on how your work is registered.
+
+      Ask your accountant or the tax office what your invoice must contain. AI can get this wrong.
+    image:
+      src: media/shared/ai/ask-expert.svg
+      alt: A document with a question mark. An arrow points to a person at a desk who answers the question.
+    tip: 'Adapt for your country: say who answers questions about invoices, for example the tax office and its phone number.'
+    confirm: false
 ---
+You work out the price. AI only puts your notes into a tidy text.

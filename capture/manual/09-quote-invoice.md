@@ -1,0 +1,14 @@
+# Lesson 9 (price quote or invoice text): screens a person must capture
+
+Rules and what to do with each file: [ai-app.md](ai-app.md). Until then steps 2, 3, 5 and 6 show
+the "picture coming" card.
+
+Type the example of step 2 exactly as the lesson has it (a made-up bathroom repair): no real
+client and no real price list.
+
+| File (in `public/third-party/<lang>/09-quote-invoice/`) | Step | Screen | Mark | Cover |
+|---|---|---|---|---|
+| `2.webp` | 2 | A new chat, the notes of step 2 typed in the message field | the message field; the microphone sign with the number 2 | account name and picture |
+| `3.webp` | 3 | The same field with the request of step 3 added | the send key (the arrow) | nothing |
+| `5.webp` | 5 | The quote written by AI, a short request of step 5 typed under it | the message field | nothing |
+| `6.webp` | 6 | The end of the answer with the row of small signs under it | the copy sign (two small sheets) | nothing |

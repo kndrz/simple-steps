@@ -1,18 +1,91 @@
 ---
 # Country: short line 5 (VMI, the Lithuanian tax office). A fork names its own.
 id: 09-quote-invoice
-status: published
+status: review
 order: 9
 group: work
 title: Kainos pasiūlymas ar sąskaitos tekstas klientui su DI
 summary: Darbą ir kainą žinote. DI iš jūsų užrašų padarys aiškų tekstą, kurį klientas supras.
 minutes: 15
 level: intermediate
-draft: true
+# Facts checked 2026-12-14:
+# - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
+# - Lithuania: the tax office (VMI) answers tax questions by phone 1882:
+#   https://www.vmi.lt/cms/mokesciu-informacijos-centro-kontaktai
+# Pictures of the AI app (steps 2, 3, 5, 6) are "picture coming" cards until a person captures them:
+# capture/manual/09-quote-invoice.md.
 short:
   - 'Savais žodžiais parašykite DI, koks darbas: ką darysite, kokios medžiagos, kiek valandų, kokia kaina.'
   - 'Paprašykite: „Parašyk trumpą ir aiškų kainos pasiūlymą klientui.“'
   - Kiekvieną skaičių patikrinkite patys. DI nežino jūsų kainų ir gali suklysti sudėdamas.
   - Tekstą nukopijuokite į el. laišką ar žinutę ir siųskite savo vardu.
   - Sąskaitoje faktūroje yra privalomų dalykų. DI parašo žodžius, o ko joje būtinai reikia – klauskite buhalterio arba VMI.
+steps:
+  - title: Susirašykite, ką žinote
+    text: |
+      DI nežino nei jūsų darbo, nei kainų. Viską turite pasakyti patys.
+
+      Prieš rašydami pasižymėkite: kokie darbai, kokios medžiagos, kiek laiko užtruks, kokia kaina ir kada galite pradėti.
+    image:
+      src: media/shared/ai/notes.svg
+      alt: 'Užrašų lapas su penkiomis eilutėmis: darbai, medžiagos, laikas, kaina ir data.'
+  - title: Parašykite tai DI savais žodžiais
+    text: |
+      Atsidarykite DI programėlę, pavyzdžiui, ChatGPT ([kaip tai padaryti](lesson:05-first-ai-question)). Teksto laukelyje parašykite viską iš eilės. Gražiai rašyti nebūtina.
+
+      Pavyzdžiui: **Vonios remontas. Nuimti senas plyteles, išklijuoti 12 kvadratinių metrų naujų. Darbas kainuoja 960 eurų ir trunka 4 dienas. Plyteles perka klientas. Pradėti galiu kovo 3 dieną.**
+    image:
+      src: media/lt/09-quote-invoice/coming.webp
+      alt: Paveikslėlis dar ruošiamas.
+    tip: Rašyti nepatogu? Paspauskite mikrofono ženklą ir viską pasakykite balsu.
+    warning: Kliento vardo, adreso ir telefono numerio nerašykite. Juos įrašysite patys, kai tekstas bus paruoštas.
+  - title: Paprašykite kainos pasiūlymo
+    text: |
+      Po savo užrašais pridėkite: **Parašyk trumpą ir aiškų kainos pasiūlymą klientui.**
+
+      Paspauskite siuntimo mygtuką – rodyklę šalia teksto laukelio. Po kelių sekundžių DI parašys tekstą.
+    image:
+      src: media/lt/09-quote-invoice/coming.webp
+      alt: Paveikslėlis dar ruošiamas.
+  - title: Patikrinkite kiekvieną skaičių
+    text: |
+      Sulyginkite tekstą su savo užrašais. Ar sumos, kiekiai ir datos tokie patys?
+
+      DI gali blogai sudėti. Gali ir pridėti to, ko nesakėte: garantiją, nuolaidą ar terminą.
+
+      Radote klaidą? Parašykite, ką pataisyti, pavyzdžiui: **Garantijos nežadėjau, išbrauk.**
+    image:
+      src: media/shared/ai/check-source.svg
+      alt: Kairėje – DI parašytas tekstas su paryškinta eilute. Dešinėje – jūsų užrašai, kuriuose ta pati eilutė tikrinama per didinamąjį stiklą.
+  - title: Paprašykite pataisyti
+    text: |
+      Tekstą galite taisyti tiek kartų, kiek reikia. Rašykite trumpai:
+
+      **Trumpiau.**
+
+      **Pridėk, kad kaina galioja 14 dienų.**
+
+      **Parašyk paprasčiau, be oficialių žodžių.**
+    image:
+      src: media/lt/09-quote-invoice/coming.webp
+      alt: Paveikslėlis dar ruošiamas.
+  - title: Nukopijuokite ir išsiųskite savo vardu
+    text: |
+      Po atsakymu paspauskite kopijavimo ženklą – du lapelius. Tada atsidarykite el. paštą arba žinutes ir tekstą įklijuokite.
+
+      Įrašykite kliento vardą, perskaitykite dar kartą ir siųskite.
+    image:
+      src: media/lt/09-quote-invoice/coming.webp
+      alt: Paveikslėlis dar ruošiamas.
+  - title: Sąskaitai neužtenka gražaus teksto
+    text: |
+      DI galite paprašyti parašyti ir sąskaitos tekstą. Bet sąskaitoje yra privalomų dalykų, ir jie priklauso nuo to, kaip įforminta jūsų veikla.
+
+      Ko būtinai reikia jūsų sąskaitoje, klauskite buhalterio arba mokesčių inspekcijos. DI čia gali suklysti.
+    image:
+      src: media/shared/ai/ask-expert.svg
+      alt: Dokumentas su klaustuku. Rodyklė rodo į žmogų prie stalo, kuris į klausimą atsako.
+    tip: Lietuvoje mokesčių klausimais VMI konsultuoja telefonu 1882.
+    confirm: false
 ---
+Kainą skaičiuojate jūs. DI tik sudeda jūsų užrašus į tvarkingą tekstą.
