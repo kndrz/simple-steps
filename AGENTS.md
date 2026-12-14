@@ -16,9 +16,11 @@ The site is for any adult who is just starting, not only for old people: a 35-ye
 
 ## Gate (run before calling work done)
 ```bash
-npm run gate        # astro check + vitest + media budget + build + check-dist + playwright (axe) + fork test + sync-e2e (backend)
-scripts/gate.sh     # same from a clean npm ci (what CI runs)
+scripts/in-container.sh npm run gate   # THE reference: the pinned image CI uses (Containerfile; podman or docker)
+npm run gate        # same checks on the bare machine: astro check + vitest + media budget + build + check-dist + playwright (axe) + fork test + sync-e2e (backend)
+scripts/gate.sh     # bare, from a clean npm ci
 ```
+Build and every check run in ONE pinned image (`Containerfile`, `.devcontainer/`, CI). Bare runs are fine for speed, not as proof. Playwright bump = `package.json` + `Containerfile` FROM (tag + digest) together; `tests/unit/container.test.ts` fails while they differ.
 
 ## Fork test: the hard rule
 A developer in Spain forks the project, adapts it to Spanish, buys a domain and has a fully working Spanish website.

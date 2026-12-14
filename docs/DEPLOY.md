@@ -14,7 +14,9 @@ flowchart LR
 ```
 
 Files: `.github/workflows/ci.yml` (gate, then calls deploy), `.github/workflows/deploy.yml`,
-`scripts/prepare-pages.mjs` (adds `CNAME`, `.nojekyll`, and noindex when asked).
+`scripts/prepare-pages.mjs` (adds `CNAME`, `.nojekyll`, and noindex when asked). The gate and the
+build both run inside the project's pinned image (`Containerfile`, via `scripts/in-container.sh`),
+built fresh in each job; the publish jobs run no project code. The live site itself is plain files.
 
 ## Settings (repository → Settings → Secrets and variables → Actions)
 

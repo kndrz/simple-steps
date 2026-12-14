@@ -38,7 +38,8 @@ flowchart LR
 
 Around it: `npm run gate` (typecheck, unit tests, media budget, `lessons:check`, build,
 `check-dist`, browser checks with axe, fork test) on every pull request, and the Deploy workflow
-on `main` ([DEPLOY.md](DEPLOY.md)).
+on `main` ([DEPLOY.md](DEPLOY.md)). Both run inside one pinned container image (`Containerfile`,
+through `scripts/in-container.sh`), the same image contributors and `.devcontainer/` use.
 
 ## Folder map
 
@@ -59,6 +60,7 @@ on `main` ([DEPLOY.md](DEPLOY.md)).
 | `capture/` | Makes lesson pictures and clips from the real pages ([CAPTURE.md](CAPTURE.md)) | authors |
 | `tests/unit/`, `tests/e2e/` | Vitest; Playwright + axe on the built site | developers |
 | `.github/` | CI (gate → deploy), Dependabot, issue and PR templates | maintainers |
+| `Containerfile`, `.devcontainer/`, `scripts/in-container.sh` | The pinned image every build and check runs in (local, CI, Codespaces) | maintainers |
 | `docs/` | This and the other guides; `decisions/` for recorded choices; `review/` for audits | everyone |
 
 ## Key modules

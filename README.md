@@ -31,11 +31,14 @@ most of this, and contributions that break it are closed. Details: [docs/PRINCIP
 
 ```bash
 npm ci
-npm run dev        # http://localhost:4321
-npm run gate       # all checks: types, lint, tests, build, accessibility, privacy, fork test
+npm run dev                          # http://localhost:4321
+scripts/in-container.sh npm run gate # all checks: types, lint, tests, build, accessibility, privacy, fork test
 ```
 
-Node 22.23+ (see `.nvmrc`). Browser checks need Chromium once: `npx playwright install chromium`.
+The checks run in one pinned container image (`Containerfile`: Node, Chromium, dependencies), the
+same one CI uses; you need [Podman](https://podman.io) or Docker. `npm run gate` without the
+container also works (Node 22.23+, see `.nvmrc`; `npx playwright install chromium` once), but the
+container is the reference. VS Code / Codespaces: "Reopen in Container" uses the same image.
 
 ## Start your own in your language
 

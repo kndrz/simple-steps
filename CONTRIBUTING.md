@@ -22,10 +22,20 @@ Lessons and translations are written for an adult beginner of any age: nothing a
 
 ```bash
 npm ci
-npm run dev          # http://localhost:4321 (draft lessons too)
-npm run lint         # Biome: lint + format check (npm run format fixes formatting)
-npm run gate         # everything CI runs; must be green before a pull request
+npm run dev                            # http://localhost:4321 (draft lessons too)
+npm run lint                           # Biome: lint + format check (npm run format fixes formatting)
+scripts/in-container.sh npm run gate   # everything CI runs, in CI's image; must be green before a pull request
 ```
+
+- **Build and check in the container.** `scripts/in-container.sh <command>` runs any command in the
+  project's pinned image (`Containerfile`: the Playwright image for our `@playwright/test`, the Node
+  of `.nvmrc`, dependencies from `package-lock.json`). It needs Podman (rootless is fine) or Docker
+  and builds the image the first time. CI runs the gate and the deploy build the same way, so a
+  green gate here is a green gate there. Shortcuts: `npm run gate:container`, `npm run build:container`.
+  Plain `npm run gate` works too, but it is not the reference (your Node and browser may differ).
+  VS Code / Codespaces: `.devcontainer/` opens the repo inside the same image.
+- Bumping Playwright: change `@playwright/test` and the `FROM` tag + digest in `Containerfile` in
+  the same pull request (a unit test fails while they differ).
 
 - Keep `src/` free of any language, brand, operator, domain or country text: it goes in
   `site.config.yaml`, `locales/` or `content/` (the fork test checks this).

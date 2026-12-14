@@ -68,7 +68,8 @@ Spanish build. So these steps are known to work.
 
 - [ ] **4. Check** (2 min)
   ```bash
-  npm run gate          # typecheck, tests, lesson checks, build, privacy + accessibility checks, fork test
+  scripts/in-container.sh npm run gate   # typecheck, tests, lesson checks, build, privacy + accessibility checks, fork test
+  # (needs Podman or Docker; CI uses the same image. Without either: npm run gate)
   ```
 
 - [ ] **5. Go live** (2 min) — push to `main` of your fork:

@@ -8,6 +8,11 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- One pinned container image for every build and check (`Containerfile`: Playwright's image for our
+  `@playwright/test`, Node from `.nvmrc`, dependencies from the lockfile). `scripts/in-container.sh
+  npm run gate` (Podman or Docker) is the reference gate; CI's gate and deploy build run in the same
+  image, and `.devcontainer/` opens it in VS Code / Codespaces. A unit test keeps the image and
+  `package.json` / `.nvmrc` in step.
 - Lesson lifecycle: one folder per lesson, `status: draft | review | published`, `npm run new-lesson`,
   `npm run lessons:check`, `npm run i18n:status`, `translatedFrom` for outdated translations.
 - Fork in minutes: `npm run new-locale`, `npm run setup` (writes `site.config.yaml`, built-in EU data
