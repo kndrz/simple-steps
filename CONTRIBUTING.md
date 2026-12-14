@@ -11,9 +11,10 @@ patterns, no third-party scripts. A pull request that adds any of these is close
 | Suggest a lesson | "Lesson idea" issue | a browser |
 | Write or improve a lesson | [docs/LESSONS.md](docs/LESSONS.md) | a text editor (GitHub's web editor is fine) |
 | Translate | [docs/TRANSLATING.md](docs/TRANSLATING.md) | a text editor |
-| Run the site for your country | [docs/FORKING.md](docs/FORKING.md) | Node, 10 minutes |
+| Run the site for your country | [docs/FORKING.md](docs/FORKING.md) | Node, Podman or Docker, 10 minutes |
 | Change how something looks | [DESIGN.md](DESIGN.md) | Node |
 | Change code | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Node |
+| Find a small first task | [docs/GOOD-FIRST-ISSUES.md](docs/GOOD-FIRST-ISSUES.md) | depends on the task |
 | Report a security problem | [SECURITY.md](SECURITY.md) (privately, please) | |
 
 Lessons and translations are written for an adult beginner of any age: nothing about age, no talking down.
