@@ -20,6 +20,11 @@ npm run i18n:status                    # per language: what is missing, draft or
 | `public/media/<lang>/` | Your pictures, clips, captions (`.vtt`) | Made by `npm run capture -- --lang <lang>` ([CAPTURE.md](CAPTURE.md)). Captions come from the step text: keep button names in **bold**. |
 | `public/third-party/<lang>/` | Other companies' screenshots | Each needs `<file>.license` (owner + source). |
 
+Before you translate a lesson, read its front-matter comments: `# Country:` marks the tips with
+facts from one country (rewrite them for yours, don't translate them), `# Translating:` the parts
+that must change together. The rules a lesson keeps in every language:
+[translation-ready checklist](LESSONS.md#translation-ready-checklist).
+
 ## Writing for beginners of any age
 
 The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are an adult who knows their own trade and has simply not needed a computer yet. Nobody should feel ashamed for being here.

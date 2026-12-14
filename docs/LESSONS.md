@@ -50,9 +50,13 @@ status: draft              # draft | review | published
 order: 13                  # place in the list
 group: start               # an id from content/<lang>/groups.yaml
 title: Send a photo
-summary: You send a photo from your phone to a family member.
+summary: You send a photo from your phone to someone else.
 minutes: 10
 level: beginner
+short:                     # the short version, 3 to 5 lines, useful on its own
+  - Open **Photos**, choose the picture, press **Share**.
+  - Pick the app and the person, then press **Send**.
+  - Check the name before you send. A sent photo cannot be taken back.
 steps:
   - title: Open the photos
     text: |
@@ -80,6 +84,30 @@ See it while you write: `npm run dev` → `http://localhost:4321/lessons/<id>/` 
 `http://localhost:4321/<lang>/lessons/<id>/` (any other).
 
 <img src="screenshots/draft-lesson-phone.png" alt="A draft lesson step on a phone, with a striped band at the top: Not published yet: draft." width="260">
+
+### Translation-ready checklist
+
+A lesson is written once and then lives in many languages and countries. Before `review`, check:
+
+- [ ] **Same steps and pictures in every language.** Once a lesson has its steps written in two
+  languages, both have the same number of steps, the same picture or clip in the same step (only
+  the `media/<lang>/` folder differs) and the same `confirm: false` steps. Change the steps in one
+  language, change them in all (or set the others back to `draft: true`). A unit test checks this.
+- [ ] **No words in pictures.** Drawings shared by all languages (`public/media/shared/`) carry no
+  letters, only shapes, arrows and step numbers (a unit test checks the SVGs). Words a picture needs
+  go in the step text or `alt`. Screenshots of the site are made per language by `npm run capture`.
+- [ ] **Capture works for any `--lang`.** A capture script (`capture/<id>.ts`) never types words:
+  labels from `locales/<lang>.json › capture`, buttons via `cap.t('player.next')`, captions from the
+  lesson text, made-up people from `capture/test-data.yaml` (a unit test checks for literal words).
+  Try it: `npm run capture -- --lang en --lesson <id> --no-video`.
+- [ ] **Country facts only in marked tips.** Anything true in one country only (a phone number to
+  report fraud, an office, a national app such as an e-ID, a law, a price, a shop) goes in a step's
+  `tip:` (or a `short:` line, the title or the summary), never in a step's main text, and a comment
+  at the top of the front matter says where: `# Country: step 4 tip (where to report a scam)`. The English lesson is the template forks
+  copy, so it names no country at all (a unit test checks `content/en`); its country tips say what
+  to look up instead ("your bank's number is on the back of your card").
+- [ ] **Translators know the tricky parts.** Anything that must change together (an example
+  password drawn in a picture, a word the learner types) gets a `# Translating:` comment.
 
 ## 3. Check: `npm run lessons:check`
 
