@@ -9,7 +9,7 @@
 # Works with podman (rootless) or docker; picks podman when both are there. Choose with
 # CONTAINER_ENGINE=docker. The image is built on first use and again whenever Containerfile,
 # package.json, package-lock.json or .npmrc change (its tag is a hash of them).
-# SS_IMAGE=<tag>: use an image that is already built (CI builds it with a layer cache).
+# SS_IMAGE=<tag>: use an image that is already built instead (skips the hash and the build).
 # Files the command writes (dist/, .cache/ …) belong to you on the host, not to root.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
