@@ -8,7 +8,6 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { COMING } from '../../capture/lib/manual';
 import { contentLangs, lessonFile, lessonIds, readLesson, splitFrontMatter } from '../../scripts/lib/lessons';
 import { walk } from '../../scripts/lib/scan.mjs';
 import { checkAcrossLanguages } from '../../src/lib/lesson-check';
@@ -87,9 +86,8 @@ describe('the same lesson in every language', () => {
           const files = [step.image?.src, step.video?.mp4, step.video?.webm, step.video?.captions, step.video?.poster].filter(Boolean);
           for (const file of files as string[]) {
             if (!file.includes(`/${id}/`)) continue; // shared drawings keep their own names
-            // The step's number, or the one "picture coming" card the steps of a lesson share (capture/lib/manual.ts).
             expect(file.split('/').pop(), `${lang}/${id} step ${i + 1}: ${file}`).toMatch(
-              new RegExp(`^(${i + 1}(-poster)?|${COMING})\\.(webp|mp4|webm|vtt)$`),
+              new RegExp(`^${i + 1}(-poster)?\\.(webp|mp4|webm|vtt)$`),
             );
           }
         }
