@@ -29,10 +29,12 @@ updates:
     groups:
       actions:
         patterns: ['*']
-  # Base images of the optional backend (server/Dockerfile, mailpit in deploy/), pinned by digest.
+  # Base images pinned by digest: the dev/CI image (Containerfile) and the optional backend
+  # (server/Dockerfile, mailpit in deploy/). A Playwright base bump fails the gate until package.json
+  # gets the same @playwright/test (and the reverse): merge the two pull requests as one.
   # PocketBase itself (server/binaries.json) is not seen by Dependabot: check its releases monthly.
   - package-ecosystem: docker
-    directories: [/server, /deploy]
+    directories: [/, /server, /deploy]
     schedule:
       interval: weekly
       day: monday
