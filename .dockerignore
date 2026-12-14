@@ -1,0 +1,7 @@
+# Build context of the Containerfile (podman and docker both read this file): only what the image
+# copies. Everything else (the checkout itself) is mounted at run time by scripts/in-container.sh.
+*
+!package.json
+!package-lock.json
+!.npmrc
+!scripts/container-link-deps.sh
