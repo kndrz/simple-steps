@@ -87,7 +87,7 @@ steps:
     image:
       src: media/shared/ai/chat-voice.svg
       alt: DI programėlės teksto laukelis. Jo dešinėje kartu apibrėžti mikrofonas ir apvalus mygtukas su garso bangomis.
-    tip: Balsu dar ne visos kalbos veikia vienodai gerai. „Claude“ jus girdi klaidingai? Tada rašykite. Kalbėjimo kalba nustatoma čia: **Settings**, **Capabilities**, **Voice**.
+    tip: 'Balsu dar ne visos kalbos veikia vienodai gerai. „Claude“ jus girdi klaidingai? Tada rašykite. Kalbėjimo kalba nustatoma čia: **Settings**, **Capabilities**, **Voice**.'
   - title: Paklauskite apie nuotrauką
     text: |
       „Claude“ gali pažiūrėti į nuotrauką: augalą, sugedusią detalę, laišką, klaidą ekrane.
