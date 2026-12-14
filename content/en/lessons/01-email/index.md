@@ -1,16 +1,107 @@
 ---
+# Facts checked 2026-12-14 (not learner text):
+# - Screens, their order and the button words: Google's own sign-up pages, read by
+#   capture/01-email.ts (accounts.google.com/signup?hl=en) up to "create a strong password".
+# - "Create account", "For my personal use", optional recovery details:
+#   https://support.google.com/mail/answer/56256 and https://support.google.com/accounts/answer/27441
+# - Password advice (12 characters or more): https://support.google.com/accounts/answer/32040
+# - Steps 7 and 8 (phone check, terms) cannot be reached by a script: their bold words must be
+#   read off the screen by the person who captures them (capture/manual/01-email.md).
+# Translators: write every bold button word as your language's Google pages show it
+# (npm run capture -- --lang <xx> --lesson 01-email makes the pictures to read them from).
 id: 01-email
-status: published
+status: review
 order: 1
 group: start
 title: Create an email address
 summary: A free email address in about 20 minutes. You need it for bills, login codes and most apps, AI apps included.
 minutes: 20
 level: beginner
-draft: true
 short:
   - An email address is your address on the internet. Bills, login codes and messages arrive there.
   - It is free. You pick a name and a password, and it is yours.
   - Keep your phone next to you. Most email services send a code by text message to check it is you.
   - Write the address and the password on paper, and keep the paper at home.
+steps:
+  - title: Open the Gmail page
+    text: |
+      Gmail is free email from the company Google. Open your browser: the program you use for the internet, for example Chrome.
+
+      In the address bar at the top, type **gmail.com** and press the Enter key. On the page that opens, press **Create account**.
+    image:
+      src: third-party/en/01-email/1.webp
+      alt: Google's sign-in page. An arrow points at the link "Create account" under the field.
+      credit: Gmail is a trademark of Google LLC.
+    tip: If Google asks who the account is for, choose **For my personal use**.
+  - title: Type your first and last name
+    text: |
+      In the field **First name**, type your first name. In the field **Last name**, type your last name.
+
+      Then press the blue button **Next**.
+    image:
+      src: third-party/en/01-email/2.webp
+      alt: Google's page "Enter your name". The number 1 marks the field "First name", the number 2 the field "Last name". An arrow points at the button "Next".
+      credit: Gmail is a trademark of Google LLC.
+    tip: People you write to will see this name.
+  - title: Give your birthday and gender
+    text: |
+      Type the day and the year you were born. Press **Month** and pick your month from the list.
+
+      Press **Gender** and pick one. You can also pick **Rather not say**. Then press **Next**.
+    image:
+      src: third-party/en/01-email/3.webp
+      alt: Google's page "Enter your birthday and gender" with the fields filled in. An arrow points at the button "Next".
+      credit: Gmail is a trademark of Google LLC.
+    tip: Other people do not see your birthday. It helps you get the account back if you forget the password.
+  - title: Say that you have no email address yet
+    text: |
+      Google may ask for an email address or a phone number you already have. You are only now making your email address.
+
+      Under the field, press the link **Don't have an email address or phone number?**
+    image:
+      src: third-party/en/01-email/4.webp
+      alt: Google's page that asks for an email address or phone number. An arrow points at the link "Don't have an email address or phone number?" under the field.
+      credit: Gmail is a trademark of Google LLC.
+    tip: You do not see this page and Google offers addresses straight away? That is fine. Go to the next step.
+  - title: Choose your address
+    text: |
+      Google may offer a few addresses. If you like one, select it. If you want another one, select **Create your own Gmail address** and type your own.
+
+      An address can have letters, numbers and dots, for example **firstname.lastname**. Then press **Next**.
+    image:
+      src: third-party/en/01-email/5.webp
+      alt: Google's page "Create an email address". The field with a made-up address is circled; the address ends in @gmail.com.
+      credit: Gmail is a trademark of Google LLC.
+    tip: Use the 26 plain letters only, without accents. If the address is taken, add a number.
+  - title: Choose a password
+    text: |
+      Think of a password with 12 characters or more. Use plain letters without accents. Three words that do not belong together, plus a number, work well.
+
+      Type the same password in the fields **Password** and **Confirm**. Tick **Show password** to see what you type. Then press **Next**.
+    image:
+      src: third-party/en/01-email/6.webp
+      alt: Google's page for creating a password. The number 1 marks the field "Password", the number 2 the field "Confirm". The box "Show password" is circled.
+      credit: Gmail is a trademark of Google LLC.
+    warning: Write the address and the password on paper now. Keep the paper at home, not in your wallet.
+  - title: Confirm with your phone
+    text: |
+      Google checks that a person is making the account. Type your mobile phone number and press **Next**.
+
+      A text message with a 6-digit code arrives on your phone. Type the code on the page and press **Next** again.
+    image:
+      src: media/en/01-email/7.webp
+      alt: Picture coming soon. It will show Google's page where you type the code from the text message.
+    warning: Type this code only on this Google page. Never tell it to anyone on the phone, and never send it on.
+  - title: Agree to the terms
+    text: |
+      Google may offer to add a second email address for recovery. You do not have one, so press **Skip**.
+
+      The last page shows the privacy and terms. Scroll to the bottom and press **I agree**. Your new mailbox opens.
+    image:
+      src: media/en/01-email/8.webp
+      alt: Picture coming soon. It will show Google's terms page with the button "I agree" at the bottom.
+    tip: Next time you get to your email the same way. Type **gmail.com** in the browser. Then you only need the address and the password.
 ---
+Keep your phone, a sheet of paper and a pen next to you.
+
+It is easiest to read the lesson on one device and make the email address on another. Only have one? Print the lesson: on any step, press **Stuck?** at the top.

@@ -1,47 +1,33 @@
-# Lesson 1 (create an email): screens a person must capture
+# Lesson 1 (create an email address): screens a person must capture
 
-`capture/01-email.ts` gets Google's sign-up pages up to "choose your Gmail address". After that
-Google wants a password, a phone number and a text-message code, and blocks scripts. A person
-captures these by hand, once per language. Until then the lesson shows a "picture coming"
-placeholder (`public/media/<lang>/01-email/<name>.webp`).
+`capture/01-email.ts` makes steps 1 to 6 from Google's sign-up pages (up to "create a strong
+password", where it stops without pressing Next: no account is made). After that Google wants a
+phone number and a code from a text message, and blocks scripts. A person captures steps 7 and 8
+by hand, once per language. Until then they show a "picture coming" card
+(`public/media/<lang>/01-email/<step>.webp`).
 
-## Rules (same as the script)
+## Rules
 
-- A **test account** made for this (not your own), with made-up data from `capture/test-data.yaml`.
-- Browser in the lesson's language (Chrome: Settings › Languages; or add `?hl=<lang>` to Google addresses).
-- Window about **800 × 600** (CSS pixels), light theme, zoom 100 %. Screenshot the window's page area only, no browser bars.
-- **Blur or cover** anything personal: phone number (all but the last 2 digits), recovery email,
-  profile photo, any real name. Cover with a flat grey box, not a smudge (it must be clear it was hidden).
-- **Do not alter** Google's interface. Only add a ring / arrow / number in our colours: amber
-  `#ffc53d` with a dark `#21201c` line on both sides, about 7 px + 3 px (any image editor).
-- Save as WebP (or PNG) **≤ 120 KB**, about 1200 px wide. `npm run check:media` tells you if it is too big.
+The rules for every picture: [README.md](README.md). For this lesson also:
+
+- A **test Google account** made for this, with the made-up person of `capture/test-data.yaml`.
+  Delete it when the pictures are done (Google Account › Data & privacy › Delete your account).
+- Cover the phone number (all but the last 2 digits), the code and any recovery address.
 
 ## Screens
 
-| File (in `public/third-party/<lang>/01-email/`) | Screen | Mark | Blur |
+| File (in `public/third-party/<lang>/01-email/`) | Screen | Mark | Cover |
 |---|---|---|---|
-| `signup-password.webp` | "Create a strong password" | the password field + Next | the password (show dots only) |
-| `signup-phone.webp` | "Confirm you're not a robot" / add a phone number | the phone field | the phone number |
-| `signup-code.webp` | "Enter the code" from the text message | the code field | the code |
-| `signup-review.webp` | "Review your account info" | the new Gmail address | phone number |
-| `signup-terms.webp` | "Privacy and Terms", the button at the end | the "I agree" button | nothing |
-| `inbox-first.webp` | The new, empty Gmail inbox | the Compose button | profile picture, address in the corner |
+| `7.webp` | "Enter the code" from the text message (after the page that asks for the phone number) | the code field (ring) and Next (arrow) | the code, the phone number |
+| `8.webp` | "Privacy and Terms", scrolled to the end | the "I agree" button (arrow) | nothing |
+
+Words to read off the screen and check in the lesson text (a script could not reach these pages):
+the button that skips the recovery email address (step 8, lt: **Praleisti**, en: **Skip**) and the
+button at the end of the terms (step 8, lt: **Sutinku**, en: **I agree**). If Google shows other
+words or another order of pages (it sometimes asks to scan a square code with the phone instead of
+typing a number), change the text of steps 7 and 8 to what you saw.
 
 ## For each file
 
-1. Save it in `public/third-party/<lang>/01-email/`.
-2. Next to it, `<file>.license` (copy one written by the script and change the product and date):
-   ```
-   SPDX-FileCopyrightText: Google LLC (Gmail sign-up page), captured 2026-12-20
-   SPDX-License-Identifier: LicenseRef-Quotation
-   ```
-3. In `content/<lang>/lessons/01-email/index.md`, point the step at it and add the trademark line:
-   ```yaml
-   image:
-     src: third-party/<lang>/01-email/signup-password.webp
-     alt: Google's page "Create a strong password" with the password field marked.
-     credit: Gmail is a trademark of Google LLC.
-   ```
-4. `npm run gate`.
-
-Delete the test account when the lesson is done (Google Account › Data & privacy › Delete your account).
+As in [README.md](README.md), "For each picture". The trademark line of this lesson:
+`credit: Gmail is a trademark of Google LLC.` (in the lesson's language, as steps 1 to 6 have it).

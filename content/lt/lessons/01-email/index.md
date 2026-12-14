@@ -1,32 +1,106 @@
 ---
+# Facts checked 2026-12-14 (not learner text):
+# - Screens, their order and the Lithuanian button words: Google's own sign-up pages, read by
+#   capture/01-email.ts (accounts.google.com/signup?hl=lt) up to "create a strong password".
+# - "Sukurti paskyrą", "Asmeniniams tikslams", optional recovery details:
+#   https://support.google.com/mail/answer/56256?hl=lt and https://support.google.com/accounts/answer/27441?hl=lt
+# - Password advice (12 characters or more, Latin letters only): https://support.google.com/accounts/answer/32040?hl=lt
+# - 15 GB free: https://support.google.com/mail/answer/9312312?hl=lt
+# - Steps 7 and 8 (phone check, terms) cannot be reached by a script: their bold words must be
+#   read off the screen by the person who captures them (capture/manual/01-email.md).
 id: 01-email
-status: published
+status: review
 order: 1
 group: start
 title: Susikurkite el. pašto dėžutę
 summary: Nemokamas el. pašto adresas per maždaug 20 minučių. Jo reikia sąskaitoms, prisijungimo kodams ir daugumai programėlių, taip pat dirbtinio intelekto programėlėms.
 minutes: 20
 level: beginner
-draft: true
 short:
   - El. pašto adresas – tai jūsų adresas internete. Į jį ateina sąskaitos, prisijungimo kodai ir laiškai.
   - Jis nemokamas. Sugalvojate vardą ir slaptažodį – ir adresas jūsų.
   - Telefoną laikykite šalia. Dauguma el. pašto tarnybų atsiunčia kodą SMS žinute – taip patikrina, kad tai jūs.
   - Adresą ir slaptažodį užsirašykite ant popieriaus ir laikykite namuose.
 steps:
-  - title: Kam reikia el. pašto
+  - title: Atidarykite „Gmail“ puslapį
     text: |
-      El. paštas – tai jūsų adresas internete. Į jį ateina laiškai, sąskaitos ir prisijungimo kodai.
+      „Gmail“ – nemokamas bendrovės „Google“ el. paštas. Atidarykite naršyklę – programą, kuria naršote internete, pavyzdžiui, „Chrome“.
 
-      (Ši pamoka dar rašoma.)
+      Viršuje esančioje adreso eilutėje įrašykite **gmail.com** ir paspauskite klavišą „Enter“. Atsivėrusiame puslapyje paspauskite **Sukurti paskyrą**.
     image:
-      src: media/placeholder.svg
-      alt: Laiško voko piešinys.
-  - title: Atidarykite el. pašto svetainę
+      src: third-party/lt/01-email/1.webp
+      alt: „Google“ prisijungimo puslapis. Rodyklė rodo į nuorodą „Sukurti paskyrą“ po laukeliu.
+      credit: Gmail yra Google LLC prekių ženklas.
+    tip: Jei „Google“ paklaus, kam skirta paskyra, pasirinkite **Asmeniniams tikslams**.
+  - title: Įrašykite vardą ir pavardę
     text: |
-      (Ši pamoka dar rašoma. Čia bus nuotrauka ir trumpas vaizdo įrašas.)
+      Laukelyje **Vardas** įrašykite savo vardą. Laukelyje **Pavardė** – pavardę.
+
+      Tada paspauskite mėlyną mygtuką **Kitas**.
     image:
       src: third-party/lt/01-email/2.webp
-      alt: „Google“ paskyros kūrimo puslapis. Laukeliuose „Vardas“ ir „Pavardė“ įrašyta Ona Pavyzdienė. Rodyklė rodo į mygtuką „Kitas“.
+      alt: „Google“ puslapis „Įveskite vardą“. Skaičius 1 žymi laukelį „Vardas“, skaičius 2 – laukelį „Pavardė“. Rodyklė rodo į mygtuką „Kitas“.
       credit: Gmail yra Google LLC prekių ženklas.
+    tip: Šį vardą matys žmonės, kuriems rašysite laiškus.
+  - title: Nurodykite gimimo datą ir lytį
+    text: |
+      Įrašykite gimimo metus ir dieną. Paspauskite **Mėnuo** ir sąraše pasirinkite savo mėnesį.
+
+      Paspauskite **Lytis** ir pasirinkite. Galite rinktis ir **Norėčiau nesakyti**. Tada paspauskite **Kitas**.
+    image:
+      src: third-party/lt/01-email/3.webp
+      alt: „Google“ puslapis „Įveskite gimimo datą ir lytį“ su užpildytais laukeliais. Rodyklė rodo į mygtuką „Kitas“.
+      credit: Gmail yra Google LLC prekių ženklas.
+    tip: Gimimo datos kiti žmonės nemato. Ji padeda atgauti paskyrą, jei pamiršite slaptažodį.
+  - title: Pasakykite, kad el. pašto dar neturite
+    text: |
+      „Google“ gali paprašyti jau turimo el. pašto adreso arba telefono numerio. Jūs el. paštą dar tik kuriate.
+
+      Po laukeliu paspauskite nuorodą **Neturite el. pašto adreso ar telefono numerio?**
+    image:
+      src: third-party/lt/01-email/4.webp
+      alt: „Google“ puslapis, prašantis el. pašto adreso arba telefono numerio. Rodyklė rodo į nuorodą „Neturite el. pašto adreso ar telefono numerio?“ po laukeliu.
+      credit: Gmail yra Google LLC prekių ženklas.
+    tip: Tokio puslapio nematote, o iš karto siūlomi adresai? Viskas gerai – eikite prie kito žingsnio.
+  - title: Sugalvokite savo adresą
+    text: |
+      „Google“ pasiūlys kelis adresus. Tinka – pažymėkite vieną iš jų. Norite kitokio – pažymėkite **Sukurti savo „Gmail“ adresą** ir įrašykite savo sugalvotą.
+
+      Adrese gali būti raidės, skaičiai ir taškai, pavyzdžiui, **vardas.pavarde**. Tada paspauskite **Kitas**.
+    image:
+      src: third-party/lt/01-email/5.webp
+      alt: „Google“ puslapis „El. pašto adreso kūrimas“. Apibrėžtas laukelis, kuriame įrašytas sugalvotas adresas, o jo gale – @gmail.com.
+      credit: Gmail yra Google LLC prekių ženklas.
+    tip: Rašykite be lietuviškų raidžių – a vietoj ą, s vietoj š. Jei adresas užimtas, pridėkite skaičių.
+  - title: Sugalvokite slaptažodį
+    text: |
+      Sugalvokite slaptažodį iš bent 12 ženklų. Rašykite be lietuviškų raidžių. Gerai tinka trys nesusiję žodžiai ir skaičius.
+
+      Tą patį slaptažodį įrašykite laukeliuose **Slaptažodis** ir **Patvirtinti**. Pažymėkite **Rodyti slaptažodį** – matysite, ką rašote. Tada paspauskite **Kitas**.
+    image:
+      src: third-party/lt/01-email/6.webp
+      alt: „Google“ puslapis slaptažodžiui sukurti. Skaičius 1 žymi laukelį „Slaptažodis“, skaičius 2 – laukelį „Patvirtinti“. Apibrėžtas langelis „Rodyti slaptažodį“.
+      credit: Gmail yra Google LLC prekių ženklas.
+    warning: Adresą ir slaptažodį dabar užsirašykite ant popieriaus. Lapą laikykite namuose, ne piniginėje.
+  - title: Patvirtinkite telefonu
+    text: |
+      „Google“ patikrina, ar paskyrą kuria žmogus. Įrašykite savo mobiliojo telefono numerį ir paspauskite **Kitas**.
+
+      Į telefoną ateis SMS žinutė su 6 skaitmenų kodu. Įrašykite kodą puslapyje ir vėl paspauskite **Kitas**.
+    image:
+      src: media/lt/01-email/7.webp
+      alt: Paveikslėlis dar ruošiamas. Jame bus „Google“ puslapis, kuriame įrašomas kodas iš SMS žinutės.
+    warning: Šį kodą rašykite tik šiame „Google“ puslapyje. Niekam jo nesakykite telefonu ir nepersiųskite.
+  - title: Sutikite su sąlygomis
+    text: |
+      „Google“ dar gali pasiūlyti pridėti atsarginį el. pašto adresą. Jo neturite, todėl paspauskite **Praleisti**.
+
+      Paskutiniame puslapyje – privatumo ir naudojimo sąlygos. Slinkite į apačią ir paspauskite **Sutinku**. Atsivers jūsų nauja pašto dėžutė.
+    image:
+      src: media/lt/01-email/8.webp
+      alt: Paveikslėlis dar ruošiamas. Jame bus „Google“ sąlygų puslapis su mygtuku „Sutinku“ apačioje.
+    tip: Kitą kartą į paštą pateksite taip pat – naršyklėje įrašę **gmail.com**. Tada reikės tik adreso ir slaptažodžio.
 ---
+Pasidėkite šalia telefoną, lapą ir rašiklį.
+
+Patogiausia pamoką skaityti viename įrenginyje, o el. paštą kurti kitame. Turite tik vieną? Atsispausdinkite pamoką – bet kuriame žingsnyje viršuje paspauskite **Įstrigote?**

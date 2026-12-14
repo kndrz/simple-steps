@@ -1,108 +1,164 @@
 /**
  * Lesson 1, "Create an email address": Google's sign-up pages, in the lesson's language, with
  * made-up test data (capture/test-data.yaml). Goes only as far as Google lets a script go and
- * NEVER creates an account: it stops at the "choose your Gmail address" page.
- * Screens a script cannot reach (password, phone check, the new inbox) are in
- * capture/manual/01-email.md for a person; until then they are "picture coming" placeholders.
+ * NEVER creates an account: it stops on the "create a password" page without pressing Next.
+ * Steps 7 and 8 (the phone check, the terms and the new mailbox) need a person:
+ * capture/manual/01-email.md. Until then they are "picture coming" cards.
  *
- * Output: public/third-party/<lang>/01-email/ (+ .license per file). Content must add
- * `credit:` (the trademark line) to every such picture; a unit test checks it.
+ * Any language: the browser and `hl=` follow --lang; things are found by Google's own field
+ * names and by their place on the page, never by their words.
+ *
+ * Output: public/third-party/<lang>/01-email/<step>.webp (+ .license per file). The lesson must
+ * add `credit:` (the trademark line) to every such picture; a unit test checks it.
  */
-import { readFileSync } from 'node:fs';
-import type { Page } from '@playwright/test';
-import { parse } from 'yaml';
+import type { Locator, Page } from '@playwright/test';
+import { addressName, testPerson } from './lib/people.ts';
 import type { Capture, ThirdParty } from './lib/session.ts';
 
 const google: ThirdParty = { owner: 'Google LLC', product: 'Google Account sign-up page' };
 const TIMEOUT = 20_000;
+/** Made up for the picture only (it shows as dots). The script never sends it. */
+const PASSWORD = 'Zalias-Arbatinukas-47';
 
-interface Person {
-  firstName: string;
-  lastName: string;
-  birthDay: number;
-  birthYear: number;
+/** Steps a script can reach, in order. When Google stops it, that step and the later ones keep what they have. */
+const reachable = ['1', '2', '3', '4', '5', '6'] as const;
+/** Steps only a person can capture (a real phone gets the code). */
+const manual = ['7', '8'];
+
+/**
+ * The whole box around a field or a tick box (its outline, the words inside and next to it): the
+ * nearest thing around it that is clearly wider. Found by size, so it works in every language.
+ */
+async function boxOf(input: Locator, wider: number): Promise<Locator> {
+  const mark = `box-${Math.random().toString(36).slice(2)}`;
+  await input.evaluate(
+    (el, { wider, mark }) => {
+      const own = el.getBoundingClientRect().width;
+      let box: Element = el;
+      for (let up = el.parentElement; up; up = up.parentElement) {
+        if (up.getBoundingClientRect().width >= own + wider) {
+          box = up;
+          break;
+        }
+      }
+      box.setAttribute('data-capture-box', mark);
+    },
+    { wider, mark },
+  );
+  return input.page().locator(`[data-capture-box="${mark}"]`);
 }
 
-/** Shots in order. When one fails (Google blocked the script), it and all later ones become placeholders. */
-const shots = ['2', 'signup-birthday', 'signup-no-email', 'signup-address'] as const;
-
 export default async function capture(cap: Capture) {
-  const data = parse(readFileSync('capture/test-data.yaml', 'utf8')) as Record<string, Person>;
-  const person = data[cap.lang] ?? data.en;
-  if (!person) throw new Error(`capture/test-data.yaml has no made-up person for "${cap.lang}" or "en"`);
+  const person = testPerson(cap.lang);
   const page = await cap.page();
-  // Google's own keys: "Next" is the last button with words; the "no email or phone" link the first.
+  const hl = encodeURIComponent(cap.lang);
+  const shot = (name: string, marks: Parameters<Capture['shot']>[2]) => cap.shot(page, name, marks, { thirdParty: google, scroll: false });
+  // Google's pages: "Next" is the last button with words on it.
   const next = (p: Page) => p.locator('button').filter({ visible: true }).filter({ hasNotText: /^$/ }).last();
-  const noEmailLink = (p: Page) => p.locator('button, a').filter({ visible: true }).filter({ hasNotText: /^$/ }).first();
+  const field = (name: string) => page.locator(`input[name="${name}"]`);
+  const settle = async (ready: Locator) => {
+    await ready.waitFor({ timeout: TIMEOUT });
+    await page.waitForLoadState('networkidle');
+  };
 
-  const steps: Record<(typeof shots)[number], () => Promise<void>> = {
-    // 2. The first sign-up page: first and last name, then Next.
-    '2': async () => {
-      await page.goto(`https://accounts.google.com/signup?hl=${encodeURIComponent(cap.lang)}`);
-      await page.locator('input[name="firstName"]').waitFor({ timeout: TIMEOUT });
-      await page.locator('input[name="firstName"]').fill(person.firstName);
-      await page.locator('input[name="lastName"]').fill(person.lastName);
-      await cap.shot(
-        page,
-        '2',
-        [
-          { target: page.locator('input[name="firstName"]'), badge: 1, ring: false, pad: 16 },
-          { target: page.locator('input[name="lastName"]'), badge: 2, ring: false, pad: 16 },
-          { target: next(page), arrow: 'left' },
-        ],
-        { thirdParty: google, scroll: false },
-      );
+  const steps: Record<(typeof reachable)[number], () => Promise<void>> = {
+    // 1. What gmail.com opens for someone who is not logged in: the sign-in page with "Create account".
+    '1': async () => {
+      await page.goto(`https://accounts.google.com/ServiceLogin?service=mail&hl=${hl}`);
+      await settle(field('identifier'));
+      // The only link or button on the page that leads to the sign-up pages.
+      const create = page.locator('a[href*="signup" i], a[href*="lifecycle" i], button[jsname][type="button"]:not([aria-haspopup])');
+      const visible = create.filter({ visible: true }).filter({ hasNotText: /^$/ });
+      await shot('1', [{ target: (await visible.count()) ? visible.last() : next(page), arrow: 'left' }]);
     },
-    // Birthday and gender (Google's own words on the screen).
-    'signup-birthday': async () => {
+    // 2. First and last name, then Next.
+    '2': async () => {
+      await page.goto(`https://accounts.google.com/signup?hl=${hl}`);
+      await settle(field('firstName'));
+      await field('firstName').fill(person.firstName);
+      await field('lastName').fill(person.lastName);
+      await shot('2', [
+        { target: field('firstName'), badge: 1, ring: false, pad: 16 },
+        { target: field('lastName'), badge: 2, ring: false, pad: 16 },
+        { target: next(page), arrow: 'left' },
+      ]);
+    },
+    // 3. Birthday and gender (Google's own lists; the third gender choice is "rather not say" in every language).
+    '3': async () => {
       await next(page).click();
-      const day = page.locator('input[name="day"]');
-      await day.waitFor({ timeout: TIMEOUT });
-      await day.fill(String(person.birthDay));
-      await page.locator('input[name="year"]').fill(String(person.birthYear));
+      await settle(field('day'));
+      await field('day').fill(String(person.birthDay));
+      await field('year').fill(String(person.birthYear));
       const pick = async (box: number, option: number) => {
         await page.locator('[role="combobox"]').filter({ visible: true }).nth(box).click();
         await page.locator('[role="option"]').filter({ visible: true }).nth(option).click();
       };
-      await pick(0, 4); // month: May
-      await pick(1, 2); // gender: "rather not say" (third in every language)
-      await cap.shot(page, 'signup-birthday', [{ target: next(page), arrow: 'left' }], {
-        thirdParty: google,
-        scroll: false,
-      });
+      await pick(0, 4); // month: the fifth
+      await pick(1, 2); // gender: the third
+      await shot('3', [{ target: next(page), arrow: 'left' }]);
     },
-    // "Use your email or phone": a learner without one presses the link under the field.
-    'signup-no-email': async () => {
+    // 4. "Use an email address or phone number": a learner without one presses the link under the field.
+    '4': async () => {
       await next(page).click();
-      await page.locator('input[name="day"]').waitFor({ state: 'detached', timeout: TIMEOUT });
-      await page.locator('input[name="emailPhone"]').waitFor({ timeout: TIMEOUT });
-      await page.waitForLoadState('networkidle');
-      await cap.shot(page, 'signup-no-email', [{ target: noEmailLink(page), arrow: 'bottom' }], {
-        thirdParty: google,
-        scroll: false,
-      });
+      await field('day').waitFor({ state: 'detached', timeout: TIMEOUT });
+      await settle(page.locator('input[name="emailPhone"], input[name="Username"], input[name="usernameRadio"]').first());
+      if (!(await field('emailPhone').count())) {
+        await cap.placeholder('4', 'Google went straight to "choose your address" this time; run it again later');
+        return;
+      }
+      // The first button with words on the page is that link.
+      const noEmail = page.locator('button, a').filter({ visible: true }).filter({ hasNotText: /^$/ }).first();
+      await shot('4', [{ target: noEmail, arrow: 'bottom' }]);
+      await noEmail.click();
+      await field('emailPhone').waitFor({ state: 'detached', timeout: TIMEOUT });
     },
-    // Choose a Gmail address. The script stops here: no account is created.
-    'signup-address': async () => {
-      await noEmailLink(page).click();
-      await page.locator('input[name="emailPhone"]').waitFor({ state: 'detached', timeout: TIMEOUT });
-      const choice = page.locator('[role="radiogroup"], input[name="Username"]').filter({ visible: true }).first();
-      await choice.waitFor({ timeout: TIMEOUT });
-      await page.waitForLoadState('networkidle');
-      await cap.shot(page, 'signup-address', [{ target: choice, arrow: 'bottom', pad: 6 }], { thirdParty: google, scroll: false });
+    // 5. Choose a Gmail address: Google's suggestions (not always there), or your own.
+    '5': async () => {
+      await settle(page.locator('input[name="Username"], input[name="usernameRadio"]').first());
+      const own = field('usernameRadio');
+      if (await own.count()) await own.last().check({ force: true });
+      await field('Username').waitFor({ timeout: TIMEOUT });
+      await field('Username').fill(`${addressName(person)}${String(person.birthYear).slice(2)}`);
+      await shot('5', [{ target: await boxOf(field('Username'), 30), arrow: 'left', pad: 6 }]);
+    },
+    // 6. Create a password. The script stops here: Next is never pressed, so no account is made.
+    '6': async () => {
+      // A free address is needed to see the next page: try a few made-up ones.
+      for (const extra of ['', '.pvz', '.pvz.x', '.pvz.xy']) {
+        if (extra) await field('Username').fill(`${addressName(person)}${extra}${person.birthYear}`);
+        await next(page).click();
+        if (
+          await field('Passwd')
+            .waitFor({ timeout: 8000 })
+            .then(
+              () => true,
+              () => false,
+            )
+        )
+          break;
+      }
+      await settle(field('Passwd'));
+      await field('Passwd').fill(PASSWORD);
+      await field('PasswdAgain').fill(PASSWORD);
+      await shot('6', [
+        { target: field('Passwd'), badge: 1, ring: false, pad: 16 },
+        { target: field('PasswdAgain'), badge: 2, ring: false, pad: 16 },
+        { target: await boxOf(page.locator('input[type="checkbox"]').first(), 100), pad: 2 },
+      ]);
     },
   };
 
   let blocked = '';
-  for (const name of shots) {
+  for (const name of reachable) {
     if (!blocked) {
       try {
         await steps[name]();
         continue;
       } catch (err) {
-        blocked = `Google stopped the script at "${name}" (${String(err).split('\n')[0]}); see capture/manual/01-email.md`;
+        blocked = `Google stopped the script at step ${name} (${String(err).split('\n')[0]}); see capture/manual/01-email.md`;
       }
     }
     await cap.placeholder(name, blocked);
   }
+  await cap.placeholders(manual, 'needs a person with a phone: capture/manual/01-email.md');
 }

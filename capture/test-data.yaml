@@ -1,12 +1,15 @@
-# Made-up people for other companies' sign-up screens. Never real data, never a real account.
+# Made-up people for sign-up and login screens. Never real data, never a real account.
 # A fork adds its language here (names that look normal in that country). Missing → "en".
+# email: only at example.org (a domain kept for examples; no mailbox exists there).
 en:
   firstName: Alex
   lastName: Example
   birthDay: 12
-  birthYear: 1952
+  birthYear: 1975
+  email: alex.example@example.org
 lt:
   firstName: Ona
   lastName: Pavyzdienė
   birthDay: 12
-  birthYear: 1952
+  birthYear: 1975
+  email: ona.pavyzdiene@example.org
