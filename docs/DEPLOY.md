@@ -41,6 +41,10 @@ pages and info pages) and a `robots.txt` that names it. A test build has no site
 
 For a public fork. Nothing to configure in the workflow.
 
+**Example: the Lithuanian site (Ir aš moku)** runs this way: this repository's own GitHub Pages,
+custom domain `irasmoku.denaskinderis.lt` with HTTPS enforced, the variable `NOINDEX=true` while
+it is in its test phase, and no `PAGES_REPO`.
+
 1. In `site.config.yaml` set `url` and `basePath` (or run `npm run setup`):
    with your own domain `url: https://pasosfaciles.es`, `basePath: /`;
    without one `url: https://<you>.github.io`, `basePath: /<repo>/` (`npm run setup -- --github-pages you/repo`).
@@ -55,7 +59,7 @@ A private repository without `PAGES_REPO` publishes nothing (the jobs are skippe
 
 ## Mode (b): private source repository, separate public Pages repository
 
-For when the lessons are prepared in private (our case until the project goes public). The
+For a fork that keeps its source private (for example while the lessons are prepared). The
 Pages repo holds only built files.
 
 One-time setup (about 5 minutes, needs admin on both repos):
@@ -80,13 +84,6 @@ One-time setup (about 5 minutes, needs admin on both repos):
 6. Run it: **Actions → Deploy → Run workflow** on `main` (or push to `main`).
 
 The key can only push to that one repo. To revoke: delete the deploy key in the Pages repo.
-
-### Example: the Lithuanian deployment (Ir aš moku)
-
-Source `kndrz/simple-steps` → Pages repo `kndrz/irasmoku-site` (Pages from `main`,
-custom domain `irasmoku.denaskinderis.lt`, HTTPS enforced). Variables:
-`PAGES_REPO=kndrz/irasmoku-site`, `NOINDEX=true` until launch. Secret: `PAGES_DEPLOY_KEY`
-in the environment `pages` (main only).
 
 ## By hand
 
