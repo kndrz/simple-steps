@@ -90,8 +90,9 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    [LEGAL-CHECKLIST.md](LEGAL-CHECKLIST.md), then set `status: published` on each.
 3. **Lessons:** translate one, `npm run lessons:check -- --lang es`, set `status: published`
    ([LESSONS.md](LESSONS.md)). Rewrite, don't just translate, the country-specific parts: every
-   tip that starts with **"Adapt for your country"** (lessons 4, 9, 11 and 12: whose name scammers
-   use, where to report a scam, who answers questions about invoices, free legal advice) and every
+   tip that starts with **"Adapt for your country"** (lessons 4, 9, 11, 12, 13 and 15: whose name
+   scammers use, where to report a scam, who answers questions about invoices, free legal advice,
+   which sign-in codes never go into a chat, from what age each AI app may be used) and every
    sentence in brackets that starts the same way (the last tip of lesson 6), the
    examples in lessons 8 to 12 a tradesperson in your country would recognise, and
    `footer.notAffiliated` in `locales/es.json` (the companies your lessons mention). Each lesson's
