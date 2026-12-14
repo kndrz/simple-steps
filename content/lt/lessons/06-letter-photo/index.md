@@ -7,10 +7,10 @@
 #   (https://policija.lrv.lt/lt/naujienos/pranesk-apie-sukciavima/, 2026-04-23); attempts: NKSC form
 #   https://www.nksc.lt/pranesti.html or short number 1843 (https://www.nksc.lt/kontaktai.html).
 # - Sending a photo while logged out of ChatGPT is not confirmed by OpenAI, so step 3 says the app may ask to log in.
-# - Every picture is on the manual list: capture/manual/06-letter-photo.md.
+# - Every picture is a wordless drawing (public/media/shared/ai/); real pictures are an option: capture/manual/06-letter-photo.md.
 # Country: step 6 tip (where to report a scam in Lithuania: the police, 112, the cyber security centre's 1843). A fork rewrites it.
 id: 06-letter-photo
-status: review
+status: published
 order: 6
 group: start
 title: Laiško nuotrauka – paklauskite DI
@@ -29,8 +29,8 @@ steps:
 
       Užtenka ant tų eilučių uždėti popieriaus lapelį.
     image:
-      src: media/lt/06-letter-photo/1.webp
-      alt: Paveikslėlis dar ruošiamas. Jame bus laiškas ant stalo, kurio kelios eilutės uždengtos popieriaus lapeliu.
+      src: media/shared/ai/cover-data.svg
+      alt: Laiškas, kuriame dvi eilutės uždengtos tamsiomis juostelėmis.
     warning: Asmens kodo ir kortelės numerio nesiųskite niekam, ko nepažįstate, – nei žmogui, nei programai.
   - title: Nufotografuokite laišką
     text: |
@@ -38,16 +38,16 @@ steps:
 
       Į nuotrauką turi tilpti visas lapas, o raidės turi būti ryškios. Neryšku? Fotografuokite dar kartą.
     image:
-      src: media/lt/06-letter-photo/2.webp
-      alt: Paveikslėlis dar ruošiamas. Jame bus telefonas, laikomas tiesiai virš lapo, ir visas lapas jo ekrane.
+      src: media/shared/ai/photo-document.svg
+      alt: Telefonas laikomas tiesiai virš lapo, gulinčio ant stalo. Jo ekrane telpa visas lapas. Saulė rodo, kad vieta šviesi.
   - title: Pridėkite nuotrauką prie klausimo
     text: |
       Atidarykite DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Šalia teksto laukelio paspauskite pliuso ženklą (**+**).
 
       Pasirinkite ką tik padarytą nuotrauką.
     image:
-      src: media/lt/06-letter-photo/3.webp
-      alt: Paveikslėlis dar ruošiamas. Jame bus DI programėlės teksto laukelis ir pliuso ženklas šalia jo.
+      src: media/shared/ai/chat-plus.svg
+      alt: DI programėlės teksto laukelis. Jo kairėje apibrėžtas pliuso ženklas.
     tip: Nuotraukai nusiųsti programėlė gali paprašyti prisijungti. Tam reikia [el. pašto adreso](lesson:01-email).
   - title: Paklauskite, ko iš jūsų norima
     text: |
@@ -57,8 +57,8 @@ steps:
 
       Paspauskite mygtuką su rodykle ir palaukite atsakymo.
     image:
-      src: media/lt/06-letter-photo/4.webp
-      alt: Paveikslėlis dar ruošiamas. Jame bus pridėta laiško nuotrauka ir po ja parašytas klausimas.
+      src: media/shared/ai/chat-photo-question.svg
+      alt: Nuotrauka pridėta teksto laukelyje. Skaičiumi 1 pažymėtas po ja parašytas klausimas, skaičiumi 2 – apvalus mygtukas su rodykle.
   - title: Klauskite, kol bus aišku
     text: |
       Ko nors nesupratote? Klauskite toliau. Pavyzdžiui:
@@ -67,8 +67,8 @@ steps:
       - Kas bus, jei nieko nedarysiu?
       - Kam turiu skambinti?
     image:
-      src: media/lt/06-letter-photo/5.webp
-      alt: Paveikslėlis dar ruošiamas. Jame bus DI atsakymas ir po juo – dar vienas klausimas.
+      src: media/shared/ai/chat-ask-more.svg
+      alt: DI atsakymas ir apačioje – teksto laukelis dar vienam klausimui. Laukelis apibrėžtas.
     tip: DI nuo klausimų nepavargsta. Klauskite tiek kartų, kiek reikia.
   - title: Pasitikrinkite datas ir sumas
     text: |
@@ -76,8 +76,8 @@ steps:
 
       Abejojate? Paskambinkite laišką atsiuntusiai įstaigai ir paklauskite.
     image:
-      src: media/lt/06-letter-photo/6.webp
-      alt: Paveikslėlis dar ruošiamas. Jame bus laiškas ir šalia – telefonas su DI atsakymu, kad galėtumėte palyginti skaičius.
+      src: media/shared/ai/check-source.svg
+      alt: Kairėje – DI atsakymas su paryškinta eilute. Dešinėje – laiškas, kuriame ta pati eilutė surasta per didinamąjį stiklą.
     tip: Laiškas ragina skubiai mokėti arba prašo kodų? Tai gali būti sukčiai. Praneškite policijai ([epolicija.lt](https://www.epolicija.lt) arba 112) arba Nacionaliniam kibernetinio saugumo centrui trumpuoju numeriu 1843.
 ---
 Tinka bet koks spausdintas laiškas: sąskaita, įstaigos pranešimas, draudimo ar banko laiškas.

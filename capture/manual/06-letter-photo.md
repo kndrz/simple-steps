@@ -1,9 +1,13 @@
-# Lesson 6 (photo of a letter: ask AI): pictures a person must make
+# Lesson 6 (photo of a letter: ask AI): real pictures (optional)
 
-Two pictures are of real things (a sheet of paper, a phone above it) and four are screens of the
-AI app the lesson names. None can be made by a script. A person makes all six, once per language
-(pictures 1, 2 and 6 have no words in them and can be shared by every language). Until then each
-step shows a "picture coming" card (`public/media/<lang>/06-letter-photo/<step>.webp`).
+Every step shows a wordless drawing, the same in every language (`public/media/shared/ai/`): a
+letter with covered lines, a phone above a sheet, a generic AI app. The lesson is complete with
+them.
+
+**Optional:** a person can replace a drawing with a real picture, once per language (pictures 1, 2
+and 6 have no words in them and can be shared by every language). Two are of real things (a sheet
+of paper, a phone above it) and four are screens of the AI app the lesson names; none can be made
+by a script. The list below says what each one must show.
 
 ## Rules
 
@@ -11,7 +15,7 @@ The rules for every picture: [README.md](README.md). For this lesson also:
 
 - **A made-up letter**, written for this: no real sender, name, address, amount or number. In the
   pictures of the sheet itself (1, 2, 6) the words must not be readable: use grey lines instead of
-  text, or photograph from far enough. A simple drawing is as good as a photo.
+  text, or photograph from far enough.
 - For the screens (3, 4, 5): ask exactly the question of step 4, in the lesson's language.
 - If the app asked you to log in before taking the photo, use a test account and cover its name.
 
