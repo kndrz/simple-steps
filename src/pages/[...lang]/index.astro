@@ -1,16 +1,17 @@
 ---
 /**
- * Home: one giant key, what stays private, and every lesson one press away.
- * New visitors get "Start here"; someone who already began gets "Continue where you stopped"
- * (filled in the browser from the progress on the device).
+ * Home: one giant key, what stays private, and every lesson one press away, level by level in the
+ * walking order of the site. New visitors get "Start here"; someone who already began gets
+ * "Continue where you stopped" (filled in the browser from the progress on the device).
  */
 import BookOpen from '@lucide/astro/icons/book-open';
+import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
 import Check from '@lucide/astro/icons/check';
+import Signpost from '@lucide/astro/icons/signpost';
 import Base from '../../layouts/Base.astro';
-import GroupIcon from '../../components/GroupIcon.astro';
 import WhoTiles from '../../components/WhoTiles.astro';
 import { loadConfig } from '../../lib/config';
-import { fill, lessonGroupsFor } from '../../lib/content';
+import { fill, lessonLevelsFor, lessonsFor, whereFor } from '../../lib/content';
 import { makeT } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
 import { jsonForScript } from '../../lib/safe-json';
@@ -21,9 +22,11 @@ export const getStaticPaths = localePaths;
 const lang = langOf(Astro.params.lang);
 const config = loadConfig();
 const t = makeT(lang);
-const groups = await lessonGroupsFor(lang);
-const lessons = groups.flatMap((g) => g.lessons);
+const levels = await lessonLevelsFor(lang);
+// The walking order: the first lesson of the first level comes first ("How this website works").
+const lessons = await lessonsFor(lang);
 const first = lessons[0];
+const where = (await whereFor(lang)).questions.length > 0;
 const lessonsHref = localeHref(lang, 'lessons');
 // With a start question configured, "Start here" asks it; otherwise it opens the first lesson.
 const startHref = config.start ? localeHref(lang, 'start') : first ? localeHref(lang, 'lessons', first.slug) : lessonsHref;
@@ -79,14 +82,13 @@ const data = jsonForScript(
         <h2 id="topics-title">{t('home.topics')}</h2>
         <div class="topics">
           {
-            groups.map((g) => (
+            levels.map((level) => (
               <div class="topic">
-                <h3 lang={g.lang !== lang ? g.lang : undefined}>
-                  <GroupIcon name={g.icon} />
-                  {g.title}
+                <h3 class="level-title" lang={level.lang !== lang ? level.lang : undefined}>
+                  <a href={localeHref(lang, 'levels', level.id)}>{level.title}</a>
                 </h3>
                 <ul class="link-list">
-                  {g.lessons.map((l) => (
+                  {level.lessons.map((l) => (
                     <li>
                       <a href={localeHref(lang, 'lessons', l.slug)} lang={l.fallback ? l.lang : undefined} data-home-lesson>
                         {fill(l.data.title, l.lang, l.source)}
@@ -103,6 +105,22 @@ const data = jsonForScript(
         </p>
       </section>
       <ul class="link-list">
+        {
+          where && (
+            <li>
+              <a class="icon-link" href={localeHref(lang, 'where')} data-where-link>
+                <Signpost class="icon" />
+                {t('where.title')}
+              </a>
+            </li>
+          )
+        }
+        <li>
+          <a class="icon-link" href={localeHref(lang, 'levels')} data-levels-link>
+            <ChartNoAxesColumnIncreasing class="icon" />
+            {t('levels.title')}
+          </a>
+        </li>
         {first && config.start && <li><a href={localeHref(lang, 'lessons', first.slug)}>{t('home.howItWorks')}</a></li>}
         <li>
           <a href={localeHref(lang, 'who')} data-who-link data-change={t('who.change', { name: '{name}' })}>{t('who.homeLink')}</a>
