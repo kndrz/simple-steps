@@ -10,6 +10,8 @@ import type { Colors } from './tokens.ts';
 /** Same size as the captures (800 × 600 CSS pixels at 1.5×), so a placeholder keeps the layout. */
 export const VIEWPORT = { width: 800, height: 600 };
 export const SCALE = 1.5;
+/** Height of the plain browser bar a capture can show above a page (session.ts, `browser:`), in CSS pixels. */
+export const BROWSER_BAR = 72;
 /** Leave a little room under the 120 KB gate budget (scripts/lib/media.mjs). */
 export const PICTURE_BUDGET = 110 * 1024;
 
@@ -65,6 +67,31 @@ export function fontFace(family: string): string {
       return `@font-face{font-family:'${family}';src:url(data:font/woff2;base64,${b64}) format('woff2');font-weight:200 800;}`;
     })
     .join('\n');
+}
+
+/**
+ * A page that shows a screenshot under a plain browser bar: back, forward and reload signs and a
+ * field with the address. Drawn in the site's own colours, like the shared drawings, so nobody
+ * takes it for a part of the other company's page. The only text is the address.
+ */
+export function browserBarHtml(
+  png: Buffer,
+  { address, lang, colors, family }: { address: string; lang: string; colors: Colors; family: string },
+): string {
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const sign = (d: string) =>
+    `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="${colors.inkSoft}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  return `<!doctype html><html lang="${esc(lang)}"><meta charset="utf-8"><style>
+    ${fontFace(family)}
+    html,body{margin:0;background:${colors.sunken}}
+    .bar{height:${BROWSER_BAR}px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 20px 0 16px;border-bottom:2px solid ${colors.inkSoft}}
+    .address{flex:1;margin-left:6px;height:40px;box-sizing:border-box;display:flex;align-items:center;padding:0 20px;border:2.5px solid ${colors.ink};border-radius:20px;background:${colors.card};color:${colors.ink};font:600 22px/1 '${family}',sans-serif;white-space:nowrap;overflow:hidden}
+    img{display:block;width:${VIEWPORT.width}px;height:${VIEWPORT.height - BROWSER_BAR}px}
+  </style><body>
+    <div class="bar">${sign('M19 12H5m6-6-6 6 6 6')}${sign('M5 12h14m-6-6 6 6-6 6')}${sign('M20 11a8 8 0 1 0-2.3 6M20 5v6h-6')}
+      <div class="address" data-address>${esc(address)}</div></div>
+    <img alt="" src="data:image/png;base64,${png.toString('base64')}">
+  </body></html>`;
 }
 
 /** "Picture coming soon": a calm card with a wordless picture sign and two lines from locales. */

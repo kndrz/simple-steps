@@ -10,8 +10,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Browser, BrowserContext, Locator, Page } from '@playwright/test';
 import { bringIntoView, clearMarks, drawMarks, type Mark } from './annotate.ts';
-import { placeholderPng, SCALE, toWebp, VIEWPORT, fontFace } from './encode.ts';
-import { plain, readingTime, sentences, sentenceWith, webvtt, type Cue } from './text.ts';
+import { BROWSER_BAR, browserBarHtml, placeholderPng, SCALE, toWebp, VIEWPORT, fontFace } from './encode.ts';
+import { exampleLine, plain, readingTime, sentences, sentenceWith, webvtt, type Cue } from './text.ts';
 import { readLesson } from '../../scripts/lib/lessons.ts';
 import { PLACEHOLDER_MARK } from '../../src/lib/lesson-check.ts';
 import { localePath } from '../../src/lib/locale-path.ts';
@@ -33,7 +33,22 @@ export interface ThirdParty {
   product: string;
 }
 
+/**
+ * A plain browser bar above the screenshot, with the address the learner types (a step that says
+ * "type gmail.com" must show gmail.com). The bar is our own drawing, outside the page: the
+ * screenshot under it stays unaltered. An address is the same in every language, so it is no
+ * "word of ours" (docs/CAPTURE.md, "What a step picture shows").
+ */
+export interface BrowserBar {
+  /** The address as the lesson writes it, e.g. "gmail.com". */
+  address: string;
+  /** Mark the address: true = a ring, or the arrow / badge / pad of a mark. */
+  mark?: boolean | Omit<Mark, 'target'>;
+}
+
 const FAMILY = 'Capture Atkinson';
+/** The room a page has under the browser bar: with the bar, a picture is as big as one without. */
+const UNDER_BAR = { width: VIEWPORT.width, height: VIEWPORT.height - BROWSER_BAR };
 const FONT = `'Atkinson Hyperlegible Next Variable', '${FAMILY}', system-ui, sans-serif`;
 
 export class Capture {
@@ -44,6 +59,8 @@ export class Capture {
   private fallback: Strings;
   private steps: Step[];
   private contexts: BrowserContext[] = [];
+  /** How much each tab is zoomed (page({ zoom })), so marks are drawn at their usual size. */
+  private zooms = new WeakMap<Page, number>();
 
   readonly browser: Browser;
   readonly lang: string;
@@ -88,6 +105,16 @@ export class Capture {
     return plain(sentences(this.step(n).text)[0] ?? this.step(n).title);
   }
 
+  /**
+   * The example the learner types on step n: the paragraph of the step text that is bold from start
+   * to end. So a picture shows the same words as the lesson, in the lesson's language.
+   */
+  example(n: number): string {
+    const line = exampleLine(this.step(n).text);
+    if (!line) throw new Error(`capture: step ${n} of ${this.lessonId} has no example line (a paragraph in **bold**)`);
+    return line;
+  }
+
   /** Caption text: the sentence of step n that names the button in bold, else the step title. */
   sentence(n: number, buttonWord: string): string {
     const hit = sentenceWith(this.step(n).text, buttonWord);
@@ -119,10 +146,12 @@ export class Capture {
     return this.pageUrl('lessons', this.lessonId, ...(step === undefined ? [] : [step]));
   }
 
-  private contextOptions(motion: boolean) {
+  private contextOptions(motion: boolean, browserBar = false, zoom = 1) {
+    const base = browserBar ? UNDER_BAR : VIEWPORT;
     return {
-      viewport: VIEWPORT,
-      deviceScaleFactor: SCALE,
+      // Zoomed like the browser's own zoom: a smaller page drawn with more dots, same picture size.
+      viewport: { width: Math.round(base.width / zoom), height: Math.round(base.height / zoom) },
+      deviceScaleFactor: SCALE * zoom,
       colorScheme: 'light' as const,
       locale: this.lang,
       reducedMotion: motion ? ('no-preference' as const) : ('reduce' as const),
@@ -131,11 +160,19 @@ export class Capture {
     };
   }
 
-  /** A fresh browser tab: light theme, the lesson's language, empty progress. */
-  async page({ motion = false } = {}): Promise<Page> {
-    const ctx = await this.browser.newContext(this.contextOptions(motion));
+  /**
+   * A fresh browser tab: light theme, the lesson's language, empty progress. `browserBar: true`
+   * when every picture of this tab is shown under a browser bar (shot(…, { browser })): the page
+   * then has the lower height from the start and is never resized under a running app. `zoom`
+   * (for example 1.25) shows the page enlarged, as the browser's own zoom does, for a page whose
+   * words would be too small to read in a picture; marks keep their size.
+   */
+  async page({ motion = false, browserBar = false, zoom = 1 } = {}): Promise<Page> {
+    const ctx = await this.browser.newContext(this.contextOptions(motion, browserBar, zoom));
     this.contexts.push(ctx);
-    return ctx.newPage();
+    const page = await ctx.newPage();
+    this.zooms.set(page, zoom);
+    return page;
   }
 
   /**
@@ -165,7 +202,7 @@ export class Capture {
     this.written.push(`${path} (${Math.round(size / 1024)} KB${note})`);
   }
 
-  private license(path: string, tp: ThirdParty): void {
+  private license(path: string, tp: ThirdParty, framed = false, zoom = 1): void {
     // REUSE-IgnoreStart
     const text = [
       `SPDX-FileCopyrightText: ${tp.owner} (${tp.product}), captured ${this.options.today}`,
@@ -173,6 +210,8 @@ export class Capture {
       '',
       'Used under the quotation exception (EU Directive 2001/29/EC Art. 5(3)(d) and national law) to explain',
       'a lesson step. Not covered by the MIT licence or CC BY 4.0. Only arrows, rings and numbers were added;',
+      ...(framed ? ['the plain browser bar with the address above the page is a drawing of ours, not part of the page;'] : []),
+      ...(zoom !== 1 ? [`the page is shown enlarged (browser zoom ${Math.round(zoom * 100)} %);`] : []),
       'test data only. See public/third-party/NOTICE.txt.',
       '',
     ].join('\n');
@@ -189,7 +228,14 @@ export class Capture {
    * A step has one picture: when a real one is saved, an older "picture coming" card of the same
    * name (and its mark), or a copy in the other folder, goes away.
    */
-  private async savePicture(png: Buffer, name: string, thirdParty?: ThirdParty, placeholder = false): Promise<string> {
+  private async savePicture(
+    png: Buffer,
+    name: string,
+    thirdParty?: ThirdParty,
+    placeholder = false,
+    framed = false,
+    zoom = 1,
+  ): Promise<string> {
     const path = join(this.outDir(thirdParty), `${name}.webp`);
     for (const old of this.places(name)) {
       rmSync(`${old}${PLACEHOLDER_MARK}`, { force: true });
@@ -197,7 +243,7 @@ export class Capture {
     }
     const { data, quality } = await toWebp(this.browser, png);
     this.write(path, data, `, quality ${quality}`);
-    if (thirdParty) this.license(path, thirdParty);
+    if (thirdParty) this.license(path, thirdParty, framed, zoom);
     else rmSync(`${path}.license`, { force: true });
     if (placeholder)
       writeFileSync(`${path}${PLACEHOLDER_MARK}`, `Not a real picture yet: run the capture again or make it by hand (capture/manual/).\n`);
@@ -210,7 +256,10 @@ export class Capture {
     await page.evaluate(() => document.fonts.ready);
   }
 
-  /** Draw marks, screenshot the screen, save as WebP. */
+  /**
+   * Draw marks, screenshot the screen, save as WebP. A step picture shows where to look, so a
+   * picture without any mark is refused (`unmarked: true` for the rare one that only shows a result).
+   */
   async shot(
     page: Page,
     name: string,
@@ -218,20 +267,56 @@ export class Capture {
     {
       thirdParty,
       scroll = 'center',
+      browser,
+      unmarked = false,
     }: {
       thirdParty?: ThirdParty;
       /** Default: the first mark in the middle. false: leave the page as it is. */
       scroll?: false | 'center' | { to: Locator; block: 'start' | 'center' | 'end' };
+      /** Show the page under a plain browser bar with this address. */
+      browser?: BrowserBar;
+      unmarked?: boolean;
     } = {},
   ): Promise<string> {
+    if (!marks.length && !browser?.mark && !unmarked)
+      throw new Error(`capture: picture ${name} has no mark; a step picture shows where to look or press (docs/CAPTURE.md)`);
     if (thirdParty) await this.useSiteFont(page);
+    // The bar takes its height from the page, so a picture is the same size with or without it.
+    const zoom = this.zooms.get(page) ?? 1;
+    const under = { width: Math.round(UNDER_BAR.width / zoom), height: Math.round(UNDER_BAR.height / zoom) };
+    const before = page.viewportSize();
+    const resize = browser && before?.height !== under.height;
+    if (resize) {
+      await page.setViewportSize(under);
+      await page.waitForTimeout(400); // the page lays itself out again
+    }
     if (scroll === 'center' && marks[0]) await bringIntoView(marks[0].target);
     else if (scroll && scroll !== 'center') await bringIntoView(scroll.to, scroll.block);
     await page.evaluate(() => document.fonts.ready);
-    await drawMarks(page, marks, this.colors, FONT);
-    const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
+    await drawMarks(page, marks, this.colors, FONT, zoom);
+    let png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
     await clearMarks(page);
-    return this.savePicture(png, name, thirdParty);
+    if (resize && before) await page.setViewportSize(before);
+    if (browser) png = await this.underBrowserBar(png, browser);
+    return this.savePicture(png, name, thirdParty, false, Boolean(browser), zoom);
+  }
+
+  /** The screenshot under a plain browser bar that shows the address (and, if asked, a mark on it). */
+  private async underBrowserBar(png: Buffer, bar: BrowserBar): Promise<Buffer> {
+    const ctx = await this.browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: SCALE });
+    try {
+      const frame = await ctx.newPage();
+      await frame.setContent(browserBarHtml(png, { address: bar.address, lang: this.lang, colors: this.colors, family: FAMILY }));
+      await frame.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((img) => img.decode())]));
+      if (bar.mark) {
+        // The ring hugs the address field: the bar is only a little taller than the field.
+        const mark = bar.mark === true ? {} : bar.mark;
+        await drawMarks(frame, [{ pad: 2, ...mark, target: frame.locator('[data-address]') }], this.colors, FONT);
+      }
+      return await frame.screenshot();
+    } finally {
+      await ctx.close();
+    }
   }
 
   /**

@@ -37,6 +37,18 @@ export function sentenceWith(markdown: string, buttonWord: string): string | und
   return hit && plain(hit);
 }
 
+/**
+ * The example a step asks the learner to type: the first paragraph that is bold from start to end
+ * (`**What can I cook from potatoes?**`), as plain text. Undefined when the step has none.
+ */
+export function exampleLine(markdown: string): string | undefined {
+  for (const para of markdown.split(/\n\s*\n/)) {
+    const m = para.trim().match(/^\*\*([^*]+)\*\*$/);
+    if (m?.[1]) return m[1].replace(/\s+/g, ' ').trim();
+  }
+  return undefined;
+}
+
 export interface Cue {
   start: number; // seconds
   end: number;

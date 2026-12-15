@@ -39,8 +39,12 @@ export async function bringIntoView(target: Locator, block: 'start' | 'center' |
   await target.evaluate((el, block) => el.scrollIntoView({ block, inline: 'nearest', behavior: 'instant' }), block);
 }
 
-/** Draw marks on the page. Call clearMarks() before the next interaction. */
-export async function drawMarks(page: Page, marks: Mark[], colors: Colors, font: string): Promise<void> {
+/**
+ * Draw marks on the page. Call clearMarks() before the next interaction. `zoom`: the page is shown
+ * enlarged by this much (Capture.page({ zoom })); the marks are then drawn smaller by the same
+ * amount, so they have their usual size in the picture.
+ */
+export async function drawMarks(page: Page, marks: Mark[], colors: Colors, font: string, zoom = 1): Promise<void> {
   const boxes: { box: Box; mark: Omit<Mark, 'target'> }[] = [];
   for (const { target, ...mark } of marks) {
     const box = mark.fit
@@ -52,15 +56,17 @@ export async function drawMarks(page: Page, marks: Mark[], colors: Colors, font:
         })
       : await target.boundingBox();
     if (!box?.width) throw new Error(`capture: cannot point at ${target}, it is not visible`);
-    boxes.push({ box, mark });
+    boxes.push({ box: { x: box.x * zoom, y: box.y * zoom, width: box.width * zoom, height: box.height * zoom }, mark });
   }
   await page.evaluate(
-    ({ boxes, colors, font, layerAttr }) => {
-      const vw = document.documentElement.clientWidth;
-      const vh = window.innerHeight;
+    ({ boxes, colors, font, layerAttr, zoom }) => {
+      // Everything below is in pixels of the picture: the layer is shrunk by the page's zoom.
+      const vw = document.documentElement.clientWidth * zoom;
+      const vh = window.innerHeight * zoom;
       const layer = document.createElement('div');
       layer.setAttribute(layerAttr, '');
       Object.assign(layer.style, { position: 'fixed', inset: '0', zIndex: '2147483647', pointerEvents: 'none' });
+      if (zoom !== 1) layer.style.zoom = String(1 / zoom);
       const ns = 'http://www.w3.org/2000/svg';
       const ring = 7; // amber band, CSS px
       const line = 3; // ink line on both sides of the band
@@ -162,7 +168,7 @@ export async function drawMarks(page: Page, marks: Mark[], colors: Colors, font:
       }
       document.documentElement.append(layer);
     },
-    { boxes, colors, font, layerAttr: LAYER },
+    { boxes, colors, font, layerAttr: LAYER, zoom },
   );
 }
 
