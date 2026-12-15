@@ -6,6 +6,8 @@
  *
  * The browser script (src/scripts/lessons.ts, inside a [data-lesson-list]) reads:
  *   data-lesson-id, data-steps, data-draft   the lesson, its number of steps, "short version only"
+ *   data-variants                            a lesson with steps per device: each device's steps
+ *                                            (src/lib/progress/devices.ts)
  *   data-walk                                its place in the walking order of the site ("next for you")
  *   [data-lesson-link]                       the lesson's address
  *   [data-done], [data-next], [data-go]      the states it shows: done, next for you, continue
@@ -18,6 +20,7 @@ import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
 import GroupIcon from './GroupIcon.astro';
 import { fill, type LocalizedLesson } from '../lib/content';
 import { deviceList, makeT } from '../lib/i18n';
+import { variantsOf } from '../lib/progress/devices';
 import type { Group } from '../lib/schema';
 import { localeHref } from '../lib/urls';
 
@@ -37,6 +40,10 @@ const href = localeHref(lang, 'lessons', l.slug);
 const otherLang = (x: string) => (x !== lang ? x : undefined);
 // "Level: <title>", with the title marked when it is in another language (fallback).
 const [levelBefore, levelAfter] = t('lessons.level', { level: '\u0000' }).split('\u0000');
+const variants = variantsOf(l.data);
+// Steps on the card: the device's own when every device has the same number, else left out.
+const counts = new Set(Object.values(variants ?? {}).map((list) => list.length));
+const steps = variants ? (counts.size === 1 ? [...counts][0] : undefined) : l.data.steps.length;
 ---
 <li
   class="lesson-card"
@@ -45,6 +52,7 @@ const [levelBefore, levelAfter] = t('lessons.level', { level: '\u0000' }).split(
   data-steps={l.data.steps.length}
   data-walk={walk}
   data-draft={l.data.draft ? '' : undefined}
+  data-variants={variants ? JSON.stringify(variants) : undefined}
 >
   <h3>
     <a href={href} data-lesson-link>{fill(l.data.title, l.lang, l.source)}</a>
@@ -63,10 +71,12 @@ const [levelBefore, levelAfter] = t('lessons.level', { level: '\u0000' }).split(
             <Clock class="icon" />
             {t('lessons.minutes', { n: l.data.minutes })}
           </li>
-          <li>
-            <Footprints class="icon" />
-            {t('lessons.steps', { n: l.data.steps.length })}
-          </li>
+          {steps !== undefined && (
+            <li>
+              <Footprints class="icon" />
+              {t('lessons.steps', { n: steps })}
+            </li>
+          )}
         </>
       )
     }

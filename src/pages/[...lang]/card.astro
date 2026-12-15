@@ -11,6 +11,7 @@ import { loadConfig } from '../../lib/config';
 import { fill, lessonsFor } from '../../lib/content';
 import { makeT, stringsFor } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
+import { variantsOf } from '../../lib/progress/devices';
 import { absolute, langOf, localeHref } from '../../lib/urls';
 import { wordsFor } from '../../lib/words';
 
@@ -76,7 +77,12 @@ const words = config.features.progressSync;
     id="card-data"
     data={{
       restoreUrl,
-      lessons: lessons.map((l) => ({ id: l.slug, title: fill(l.data.title, l.lang, l.source), steps: l.data.steps.length })),
+      lessons: lessons.map((l) => ({
+        id: l.slug,
+        title: fill(l.data.title, l.lang, l.source),
+        steps: l.data.steps.length,
+        variants: variantsOf(l.data),
+      })),
       words: words ? wordsFor(lang) : [],
     }}
   />
@@ -84,12 +90,17 @@ const words = config.features.progressSync;
 <script>
   import { progressStore, syncAdapter } from '../../lib/progress';
   import { displayWordCode, encodeProgress, makeWordCode, normalizeWordCode, qrSvgElement } from '../../lib/progress/card';
+  import { type Variants, viewFor } from '../../lib/progress/devices';
   import { $, fmt, pageData } from '../../lib/client/ui';
   import { cachedCardCode, rememberCardCode } from '../../lib/client/card-cache';
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const s = pageData<Record<string, any>>('page-strings');
-  const data = pageData<{ restoreUrl: string; lessons: { id: string; title: string; steps: number }[]; words: string[] }>('card-data');
+  const data = pageData<{
+    restoreUrl: string;
+    lessons: { id: string; title: string; steps: number; variants?: Variants }[];
+    words: string[];
+  }>('card-data');
   const store = progressStore();
   const profile = store.activeProfile();
   const progress = store.get();
@@ -116,10 +127,12 @@ const words = config.features.progressSync;
   for (const l of data.lessons) {
     const p = progress.lessons[l.id];
     const li = document.createElement('li');
+    // A lesson with steps per device: the steps of the learner's device (src/lib/progress/devices.ts).
+    const view = viewFor(p, l.variants ?? l.steps);
     const state = p?.finishedAt
       ? s.progress.done
       : p?.seenSteps.length
-        ? fmt(s.progress.stepsSeen, { n: Math.min(p.seenSteps.length, l.steps), total: l.steps })
+        ? fmt(s.progress.stepsSeen, { n: view.seen, total: view.total })
         : s.progress.notStarted;
     li.dataset.done = String(Boolean(p?.finishedAt));
     li.textContent = `${l.title}: ${state}`;

@@ -14,6 +14,7 @@ import { loadConfig } from '../../lib/config';
 import { fill, lessonLevelsFor, lessonsFor, whereFor } from '../../lib/content';
 import { makeT } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
+import { variantsOf } from '../../lib/progress/devices';
 import { jsonForScript } from '../../lib/safe-json';
 import { langOf, localeHref } from '../../lib/urls';
 
@@ -35,6 +36,7 @@ const data = jsonForScript(
     id: l.slug,
     title: fill(l.data.title, l.lang, l.source),
     steps: l.data.steps.length,
+    variants: variantsOf(l.data),
     draft: l.data.draft,
     url: localeHref(lang, 'lessons', l.slug),
   })),

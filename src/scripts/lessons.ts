@@ -5,10 +5,13 @@
  * so every list marks the same lesson, whatever order it shows them in.
  * A first-time visitor gets no marker at all: they came for something, and pick it themselves.
  * Lessons that only have their short version yet (drafts) have no steps to follow, so no state.
+ * A lesson with steps per device (data-variants) is counted over the learner's device; when the
+ * steps seen do not tell the device, "Continue" opens the lesson's first page, which asks for it.
  * Logged in with the optional backend: drawn again once progress from other devices arrives.
  */
 import { $ } from '../lib/client/ui';
-import { progressStore, resumeStep, syncInBackground, type ProgressData } from '../lib/progress';
+import { progressStore, syncInBackground, type ProgressData } from '../lib/progress';
+import { parseVariants, viewFor, viewHref } from '../lib/progress/devices';
 
 const list = document.querySelector<HTMLElement>('[data-lesson-list]');
 
@@ -46,9 +49,9 @@ function render(data: ProgressData) {
     const started = !!p && p.seenSteps.length > 0;
     const isNext = card === next;
     if (started) {
-      const n = resumeStep(p, Number(card.dataset.steps)) ?? Number(card.dataset.steps);
-      go.href = `${base}${n}/`;
-      go.textContent = (list.dataset.continue ?? '').replace('{n}', String(n));
+      const view = viewFor(p, parseVariants(card.dataset.variants) ?? Number(card.dataset.steps));
+      go.href = viewHref(base, view);
+      go.textContent = (list.dataset.continue ?? '').replace('{n}', String(view.position));
     }
     if (isNext) {
       card.classList.add('is-next');

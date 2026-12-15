@@ -3,13 +3,16 @@
  * and turn the giant key into "Continue where you stopped" once there is progress.
  */
 import { $ } from '../lib/client/ui';
-import { progressStore, resumeStep } from '../lib/progress';
+import { progressStore } from '../lib/progress';
+import { type Variants, viewFor, viewHref } from '../lib/progress/devices';
 import { nameOf, pictureOf, renderTiles, wasAsked } from './learner';
 
 interface LessonInfo {
   id: string;
   title: string;
   steps: number;
+  /** A lesson with steps per device: each device's steps (src/lib/progress/devices.ts). */
+  variants?: Variants;
   /** Only the short version is written yet: there are no steps to start or to finish. */
   draft: boolean;
   url: string;
@@ -50,10 +53,11 @@ if (root) {
     const open = lessons.filter((l) => started(l.id)).sort((a, b) => lastChange(b.id).localeCompare(lastChange(a.id)))[0];
     const openProgress = open && started(open.id);
     if (open && openProgress) {
-      const n = resumeStep(openProgress, open.steps) ?? open.steps;
+      // Counted over the learner's device; not known from the steps seen: the lesson asks for it.
+      const view = viewFor(openProgress, open.variants ?? open.steps);
       start.textContent = start.dataset.continue ?? '';
-      start.href = `${open.url}${n}/`;
-      hint.textContent = fillText(start.dataset.continueHint, { title: open.title, n, total: open.steps });
+      start.href = viewHref(open.url, view);
+      hint.textContent = fillText(start.dataset.continueHint, { title: open.title, n: view.position, total: view.total });
       return;
     }
     if (!lessons.some((l) => progress[l.id]?.finishedAt)) return; // nothing started: "Start here" stays
