@@ -1,0 +1,103 @@
+# "Try it" and "Check yourself" for lesson 22 (docs/LESSONS.md, "Try it").
+# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The made-up
+# addresses (….example) stay as they are. "Sponsored" is the word search pages in your language
+# put on an ad. accept: lists what counts as typed right: add the usual ways to write it.
+try:
+  step: 6
+  screen: search
+  words:
+    address: search.example
+    placeholder: Search
+    button: Search
+    results:
+      - id: pots
+        ad: Sponsored
+        title: Soup pots at half price
+        address: shop.example
+        line: Free delivery, today only.
+      - id: vegetable
+        title: Easy vegetable soup
+        address: recipes.example/vegetable-soup
+        line: Ready in 30 minutes, 6 steps.
+        page:
+          title: Easy vegetable soup
+          lines:
+            - 1. Cut 2 carrots, 2 potatoes and an onion into pieces.
+            - 2. Cover them with water and boil for 20 minutes.
+            - 3. Add salt and pepper, then serve.
+      - id: chicken
+        title: Chicken soup for a cold day
+        address: kitchen.example/chicken-soup
+        line: Ready in 1 hour, 8 steps.
+        page:
+          title: Chicken soup for a cold day
+          lines:
+            - 1. Put the chicken in a pot of cold water.
+            - 2. Boil it slowly for 40 minutes.
+            - 3. Add carrots and noodles for the last 15 minutes.
+  tasks:
+    - do: tap
+      target: address
+      show: home
+      ask: Press the address bar at the top.
+      wrong:
+        search-box: That box works too. Here, use the address bar at the very top. Every browser has one.
+      feedback:
+        right: The address bar is ready. Now you can type.
+        again: The address bar is the long bar at the very top, next to the arrow.
+        hint: It is the bar at the top that shows search.example.
+    - do: type
+      target: address
+      ask: Type **soup recipe**, then press Enter.
+      accept: [soup recipe, soup recipes, recipe soup, recipe for soup, recipes for soup]
+      feedback:
+        right: The results appear.
+        again: Type the two words **soup recipe** in the field under the screen, then press Enter.
+        hint: Type soup recipe. Small typing mistakes are fine.
+    - do: tap
+      target: [vegetable, chicken]
+      show: results
+      ask: Open a recipe. Skip the ad.
+      wrong:
+        pots: That one says **Sponsored**. Someone paid to put it at the top. Pick a result below it.
+      feedback:
+        right: The recipe opens.
+        again: Press the title of a recipe in the list of results.
+        hint: The first result says Sponsored. Press one of the two below it.
+  done:
+    text: You found a recipe and skipped the ad. On your own device it works the same way.
+    show: page
+
+check:
+  - question: Why skip the first result in this picture?
+    image:
+      src: media/shared/search/results.svg
+      alt: A list of search results. The first result has a dark label and a red cross. The second result is circled and has a green tick.
+    answers:
+      - text: It is an ad. Someone paid to put it first.
+        right: true
+        why: Ads say **Sponsored** or **Ad**. They want to sell you something.
+      - text: It is the best recipe.
+        why: The first place of an ad is bought, not earned.
+      - text: It is broken.
+        why: It works. It is just an ad.
+  - question: You typed your words. What do you do next?
+    image:
+      src: media/shared/search/typed.svg
+      alt: A browser window with words typed in the address bar. Under it, a keyboard with the Enter key at the right.
+    answers:
+      - text: Press Enter.
+        right: true
+        why: On a phone it is the key with an arrow or a magnifying glass.
+      - text: Wait. The results come by themselves.
+        why: Nothing happens until you press Enter.
+  - question: The recipe is not what you wanted. How do you get back to the list?
+    image:
+      src: media/shared/search/recipe-page.svg
+      alt: A recipe page with a title, a picture of a pot and three numbered lines. Arrows at the top left, then the address bar.
+    answers:
+      - text: Press Back, the arrow at the top left.
+        right: true
+        why: The list of results is still there.
+      - text: Close the browser.
+        why: No need. Back takes you to the list in one press.

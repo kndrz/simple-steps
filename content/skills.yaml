@@ -3,6 +3,7 @@
 # from that the site works out "good to know first" and a suggested order. Nothing is ever locked.
 skills:
   - this-website
+  - web-search
   - email-address
   - login-code
   - strong-password

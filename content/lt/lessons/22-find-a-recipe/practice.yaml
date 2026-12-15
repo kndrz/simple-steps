@@ -1,0 +1,102 @@
+# „Išbandykite čia“ ir „Pasitikrinkite“ 22-ajai pamokai (docs/LESSONS.md, "Try it").
+# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Išgalvoti adresai
+# (….example) lieka tokie patys. accept: – kas laikoma parašyta teisingai.
+try:
+  step: 6
+  screen: search
+  words:
+    address: search.example
+    placeholder: Ieškoti
+    button: Ieškoti
+    results:
+      - id: pots
+        ad: Remiama
+        title: Sriubos puodai perpus pigiau
+        address: shop.example
+        line: Pristatymas nemokamas, tik šiandien.
+      - id: vegetable
+        title: Paprasta daržovių sriuba
+        address: recipes.example/darzoviu-sriuba
+        line: Paruošiama per 30 minučių, 6 žingsniai.
+        page:
+          title: Paprasta daržovių sriuba
+          lines:
+            - 1. Supjaustykite 2 morkas, 2 bulves ir svogūną.
+            - 2. Užpilkite vandeniu ir virkite 20 minučių.
+            - 3. Įberkite druskos ir pipirų, patiekite.
+      - id: chicken
+        title: Vištienos sultinys šaltai dienai
+        address: kitchen.example/vistienos-sultinys
+        line: Paruošiamas per valandą, 8 žingsniai.
+        page:
+          title: Vištienos sultinys šaltai dienai
+          lines:
+            - 1. Įdėkite vištieną į puodą su šaltu vandeniu.
+            - 2. Lėtai virkite 40 minučių.
+            - 3. Paskutinėms 15 minučių įdėkite morkų ir makaronų.
+  tasks:
+    - do: tap
+      target: address
+      show: home
+      ask: Paspauskite adreso eilutę viršuje.
+      wrong:
+        search-box: Tas laukelis irgi tinka. Čia naudokite adreso eilutę pačiame viršuje. Ji yra kiekvienoje naršyklėje.
+      feedback:
+        right: Adreso eilutė paruošta. Dabar galite rašyti.
+        again: Adreso eilutė – ilga juosta pačiame viršuje, šalia rodyklės.
+        hint: Tai juosta viršuje, kurioje parašyta search.example.
+    - do: type
+      target: address
+      ask: Parašykite **sriubos receptas**, tada paspauskite „Enter“.
+      accept: [sriubos receptas, sriubos receptai, sriubos recepto, receptas sriuba, sriuba receptas]
+      feedback:
+        right: Atsiranda rezultatai.
+        again: Laukelyje po ekranu parašykite du žodžius **sriubos receptas**, tada paspauskite „Enter“.
+        hint: Parašykite sriubos receptas. Smulkios rašybos klaidos nesvarbu.
+    - do: tap
+      target: [vegetable, chicken]
+      show: results
+      ask: Atidarykite receptą. Reklamą praleiskite.
+      wrong:
+        pots: Šis rezultatas pažymėtas **Remiama**. Kažkas sumokėjo, kad jis būtų viršuje. Pasirinkite rezultatą žemiau.
+      feedback:
+        right: Receptas atsidaro.
+        again: Paspauskite recepto pavadinimą rezultatų sąraše.
+        hint: Pirmasis rezultatas pažymėtas Remiama. Paspauskite vieną iš dviejų žemiau.
+  done:
+    text: Radote receptą ir praleidote reklamą. Savo įrenginyje viskas vyksta taip pat.
+    show: page
+
+check:
+  - question: Kodėl šiame paveikslėlyje pirmąjį rezultatą reikia praleisti?
+    image:
+      src: media/shared/search/results.svg
+      alt: Paieškos rezultatų sąrašas. Pirmasis rezultatas turi tamsią žymą ir raudoną kryžiuką. Antrasis rezultatas apibrėžtas ir turi žalią varnelę.
+    answers:
+      - text: Tai reklama. Kažkas sumokėjo, kad ji būtų pirma.
+        right: true
+        why: Reklamos pažymėtos **Remiama** arba **Reklama**. Jos nori jums ką nors parduoti.
+      - text: Tai geriausias receptas.
+        why: Reklamos vieta nupirkta, o ne užsitarnauta.
+      - text: Jis neveikia.
+        why: Jis veikia. Tiesiog tai reklama.
+  - question: Parašėte žodžius. Ką darote toliau?
+    image:
+      src: media/shared/search/typed.svg
+      alt: Naršyklės langas, adreso eilutėje įrašyti žodžiai. Po juo klaviatūra, dešinėje klavišas „Enter“.
+    answers:
+      - text: Paspaudžiu „Enter“.
+        right: true
+        why: Telefone tai klavišas su rodykle arba didinamuoju stiklu.
+      - text: Laukiu. Rezultatai atsiras patys.
+        why: Kol nepaspausite „Enter“, niekas neįvyks.
+  - question: Receptas ne toks, kokio norėjote. Kaip grįžti į sąrašą?
+    image:
+      src: media/shared/search/recipe-page.svg
+      alt: Recepto puslapis su pavadinimu, puodo paveikslėliu ir trimis sunumeruotomis eilutėmis. Viršuje kairėje rodyklės, po to adreso eilutė.
+    answers:
+      - text: Paspaudžiu „Atgal“ – rodyklę viršuje kairėje.
+        right: true
+        why: Rezultatų sąrašas vis dar ten.
+      - text: Uždarau naršyklę.
+        why: Nereikia. „Atgal“ grąžina į sąrašą vienu paspaudimu.

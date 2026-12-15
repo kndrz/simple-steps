@@ -72,6 +72,7 @@ export const UPSTREAM: Record<string, Tags> = {
     uses: ['ask-ai', 'ai-agent', 'browser-extension'],
     platforms: computer,
   },
+  '22-find-a-recipe': { level: 'everyday', group: 'internet', teaches: ['web-search'] },
 };
 
 /** The old three levels → the new four (a fork's own lessons). */

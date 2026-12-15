@@ -1,6 +1,7 @@
 # The name of each skill of content/skills.yaml: what a learner can do, starting with a verb.
 names:
   this-website: Find your way around this website
+  web-search: Search the internet and skip the ads
   email-address: Have an email address of your own
   login-code: Log in with a code sent to your email
   strong-password: Make a password that is hard to guess

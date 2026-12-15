@@ -1,6 +1,7 @@
 # Kiekvieno įgūdžio iš content/skills.yaml pavadinimas: ką žmogus moka; pradedama veiksmažodžiu.
 names:
   this-website: Susigaudyti šioje svetainėje
+  web-search: Ieškoti internete ir praleisti reklamas
   email-address: Turėti savo el. pašto adresą
   login-code: Prisijungti su el. paštu atsiųstu kodu
   strong-password: Susikurti sunkiai atspėjamą slaptažodį
