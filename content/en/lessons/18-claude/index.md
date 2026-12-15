@@ -25,7 +25,9 @@
 #   https://support.claude.com/en/articles/10769299-what-languages-does-claude-support
 # - Not read off a real screen (nobody signed up to write this lesson): the words on the sign-up
 #   buttons. Check them: capture/manual/ai-providers.md.
-# - Every picture is a wordless drawing of a generic AI app (public/media/shared/ai/chat-*.svg).
+# - claude.ai answers a script with a check for robots, and nobody signed up: every picture is a
+#   drawing of Claude's own layout without its words (public/media/shared/claude/). A person may
+#   replace them with real screenshots: capture/manual/ai-providers.md.
 # Translators: if Claude's menus exist in your language, write each bold button name as your screen
 # shows it. If not, keep the English names: that is what your readers see. Then change the last
 # paragraph of the introduction to say so.
@@ -60,8 +62,8 @@ steps:
 
       In the address bar of your browser, type **claude.ai** and press the Enter key.
     image:
-      src: media/shared/ai/chat-open.svg
-      alt: A browser window. The address bar at the top is circled. On the page under it there is a text field for a question.
+      src: media/shared/claude/open.svg
+      alt: 'A browser window. The address bar at the top shows claude.ai and is circled. Under it is the Claude sign-in page: a button for an account you have, a field for an email address and a dark button.'
     tip: On a phone you can install the app instead. In the app store its name is Claude by Anthropic. Apps with similar names exist.
   - title: Create a free account
     text: |
@@ -71,8 +73,8 @@ steps:
 
       Claude asks for your mobile phone number and sends a six-digit code by text message. Type the code and press **Verify code**.
     image:
-      src: media/shared/ai/chat-sign-up.svg
-      alt: A sign-up window with two wide buttons. One shows a person, for an account you already have. The other shows an envelope, for an email address. Both are circled.
+      src: media/shared/claude/sign-up.svg
+      alt: The Claude sign-in page. The button for an account you already have and, under it, the field for an email address are circled together.
     tip: No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that window.
     warning: You must be 18 or older. The phone number cannot be changed later, so use your own.
   - title: Ask your first question
@@ -83,8 +85,8 @@ steps:
 
       Then press the button with an arrow, on the right of the field. The answer appears after a few seconds.
     image:
-      src: media/shared/ai/chat-send.svg
-      alt: The AI app with a question typed in the text field. On the right of the field, the round button with an arrow is circled.
+      src: media/shared/claude/send.svg
+      alt: The Claude page with a question typed in the text field. In the lower right corner of the field, the button with an arrow is circled.
     tip: Answer too long? Write **Shorter.** More about asking is in [your first question to AI](lesson:05-first-ai-question).
     warning: Never type passwords, your bank card number, your ID number or codes from your bank.
   - title: Talk instead of typing
@@ -95,8 +97,8 @@ steps:
 
       The first time, your browser or phone asks to use the microphone. Allow it.
     image:
-      src: media/shared/ai/chat-voice.svg
-      alt: The text field of the AI app. On its right, the microphone and the round button with sound waves are circled together.
+      src: media/shared/claude/voice.svg
+      alt: The Claude page. In the lower right corner of the text field, the button with sound waves is circled.
     tip: Voice does not work equally well in every language yet. Does Claude mishear you? Type instead. The spoken language is set in **Settings**, **Capabilities**, **Voice**.
   - title: Ask about a photo
     text: |
@@ -108,20 +110,20 @@ steps:
 
       **What is this plant, and how do I look after it?**
     image:
-      src: media/shared/ai/chat-plus.svg
-      alt: The text field of the AI app. The plus sign at its left end is circled.
+      src: media/shared/claude/plus.svg
+      alt: The Claude page. In the lower left corner of the text field, the plus sign is circled.
     tip: 'A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
     warning: Look at the photo before you send it. Cover names, addresses and document numbers that Claude does not need.
   - title: Switch off training on your chats
     text: |
       Anthropic may use your chats to train its AI while the switch for that is on. Check it. Your chats stay as they are.
 
-      Press your name. On a computer it is in the lower left corner. Press **Settings**, then **Privacy**.
+      Press your name (1). On a computer it is in the lower left corner. Press **Settings** (2), then **Privacy** (3).
 
-      Find **Help improve Claude** (on some screens **Help improve our AI models**) and switch it off.
+      Find **Help improve Claude** (on some screens **Help improve our AI models**) and switch it off (4).
     image:
-      src: media/shared/ai/chat-training-off.svg
-      alt: The settings of the AI app. In a list of switches, the first one is turned off and circled.
+      src: media/shared/claude/settings.svg
+      alt: The settings of Claude. 1 is your name at the bottom of the side menu. 2 is the line with a gear in the small menu. 3 is the section with a shield. 4 is the first switch, off and circled.
     tip: With the switch on, Anthropic may keep your chats for training for up to five years.
     warning: A thumbs up or a thumbs down under an answer sends that chat to Anthropic as feedback. It is then kept for five years.
   - title: Use a temporary chat for private matters
@@ -132,8 +134,8 @@ steps:
 
       Ask as usual. To finish, press the **x** in the upper right corner.
     image:
-      src: media/shared/ai/chat-temporary.svg
-      alt: The AI app with an empty new chat. At the top, a speech bubble drawn with a dashed line is circled. A dashed line runs around the chat.
+      src: media/shared/claude/temporary.svg
+      alt: The Claude page with an empty new chat. In the upper right corner, the ghost sign is circled. A dark border runs around the chat.
     explain:
       image: media/shared/explain/not-filed.svg
       alt: A person talks to a helper at a counter. The speech bubble is drawn with a broken line. On the shelves behind the helper stand many folders. One is blue, and it stays closed.
@@ -148,12 +150,12 @@ steps:
     text: |
       Your chats are listed in the side menu. Find the chat you want to remove.
 
-      On a computer: point at it, press the three dots (**⋮**), then **Delete**, and **Delete** once more.
+      On a computer: point at it, press the three dots (**⋮**) (1), then **Delete** (2), and **Delete** once more.
 
       On an iPhone: press and hold the chat, then press **Delete**. On an Android phone: open the chat, press **⋮** at the top right, then **Delete**.
     image:
-      src: media/shared/ai/chat-delete.svg
-      alt: The list of chats in the side menu. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu.
+      src: media/shared/claude/delete.svg
+      alt: The list of chats in the side menu of Claude. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu; it is circled.
     tip: 'Several at once, on a computer: open **claude.ai/recents**. Press **⋮** next to a chat, then **Select**, **Select all** and **Delete**.'
     warning: A deleted chat cannot be brought back. Anthropic erases it from its systems within 30 days.
 ---
@@ -161,7 +163,7 @@ Claude is one of several AI apps. This lesson takes you from opening it to delet
 
 Everything here is free. Anthropic also sells paid plans. You do not need one to learn.
 
-The pictures are simple drawings. The real app has more words on the screen, but the buttons sit in much the same places.
+The pictures are drawings of Claude's screen without its words. The marked spot is where you press.
 
 Apps change often. A button has another name on your screen? Look for the one that does the same thing.
 

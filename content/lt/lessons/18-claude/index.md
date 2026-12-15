@@ -26,7 +26,9 @@
 #   https://support.claude.com/en/articles/10769299-what-languages-does-claude-support
 # - Not read off a real screen (nobody signed up to write this lesson): the words on the sign-up
 #   buttons. Check them: capture/manual/ai-providers.md.
-# - Every picture is a wordless drawing of a generic AI app (public/media/shared/ai/chat-*.svg).
+# - claude.ai answers a script with a check for robots, and nobody signed up: every picture is a
+#   drawing of Claude's own layout without its words (public/media/shared/claude/). A person may
+#   replace them with real screenshots: capture/manual/ai-providers.md.
 # Country: step 3 warning (the national e-ID codes, "Smart-ID").
 id: 18-claude
 status: published
@@ -58,8 +60,8 @@ steps:
 
       Naršyklės adreso eilutėje įrašykite **claude.ai** ir paspauskite klavišą „Enter“.
     image:
-      src: media/shared/ai/chat-open.svg
-      alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė. Puslapyje po ja – teksto laukelis klausimui.
+      src: media/shared/claude/open.svg
+      alt: 'Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta claude.ai. Po ja – „Claude“ prisijungimo puslapis: mygtukas jau turimai paskyrai, laukelis el. pašto adresui ir tamsus mygtukas.'
     tip: Telefone galite įsidiegti programėlę. Programėlių parduotuvėje ji vadinasi „Claude by Anthropic“. Yra programėlių panašiais pavadinimais.
   - title: Susikurkite nemokamą paskyrą
     text: |
@@ -69,8 +71,8 @@ steps:
 
       „Claude“ paprašys mobiliojo telefono numerio ir SMS žinute atsiųs šešių skaitmenų kodą. Įrašykite kodą ir paspauskite patvirtinimo mygtuką (**Verify code**).
     image:
-      src: media/shared/ai/chat-sign-up.svg
-      alt: Registracijos langas su dviem plačiais mygtukais. Viename – žmogaus ženklas, jau turimai paskyrai. Kitame – vokas, el. pašto adresui. Abu apibrėžti.
+      src: media/shared/claude/sign-up.svg
+      alt: „Claude“ prisijungimo puslapis. Kartu apibrėžti mygtukas jau turimai paskyrai ir po juo esantis laukelis el. pašto adresui.
     tip: Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
     warning: Turite būti bent 18 metų. Telefono numerio vėliau pakeisti negalima, todėl nurodykite savo.
   - title: Užduokite pirmąjį klausimą
@@ -81,8 +83,8 @@ steps:
 
       Tada paspauskite mygtuką su rodykle laukelio dešinėje. Atsakymas atsiras po kelių sekundžių.
     image:
-      src: media/shared/ai/chat-send.svg
-      alt: DI programėlė, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
+      src: media/shared/claude/send.svg
+      alt: „Claude“ puslapis, teksto laukelyje parašytas klausimas. Laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su rodykle.
     tip: Atsakymas per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
     warning: Niekada nerašykite slaptažodžių, banko kortelės numerio, asmens kodo ar „Smart-ID“ PIN kodų.
   - title: Kalbėkite užuot rašę
@@ -93,8 +95,8 @@ steps:
 
       Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite.
     image:
-      src: media/shared/ai/chat-voice.svg
-      alt: DI programėlės teksto laukelis. Jo dešinėje kartu apibrėžti mikrofonas ir apvalus mygtukas su garso bangomis.
+      src: media/shared/claude/voice.svg
+      alt: „Claude“ puslapis. Teksto laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su garso bangomis.
     tip: 'Balsu dar ne visos kalbos veikia vienodai gerai. „Claude“ jus girdi klaidingai? Tada rašykite. Kalbėjimo kalba nustatoma čia: **Settings**, **Capabilities**, **Voice**.'
   - title: Paklauskite apie nuotrauką
     text: |
@@ -106,20 +108,20 @@ steps:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
-      src: media/shared/ai/chat-plus.svg
-      alt: DI programėlės teksto laukelis. Jo kairėje apibrėžtas pliuso ženklas.
+      src: media/shared/claude/plus.svg
+      alt: „Claude“ puslapis. Teksto laukelio apatiniame kairiajame kampe apibrėžtas pliuso ženklas.
     tip: 'Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
     warning: Prieš siųsdami pažiūrėkite į nuotrauką. Uždenkite vardus, adresus ir dokumentų numerius, kurių „Claude“ nereikia.
   - title: Išjunkite DI mokymą iš savo pokalbių
     text: |
       Kol tam skirtas jungiklis įjungtas, „Anthropic“ gali naudoti jūsų pokalbius savo DI mokyti. Patikrinkite jį. Pokalbiai lieka kaip buvę.
 
-      Paspauskite savo vardą. Kompiuteryje jis apatiniame kairiajame kampe. Paspauskite **Settings** (nustatymai), tada **Privacy** (privatumas).
+      Paspauskite savo vardą (1). Kompiuteryje jis apatiniame kairiajame kampe. Paspauskite **Settings** (nustatymai) (2), tada **Privacy** (privatumas) (3).
 
-      Raskite jungiklį **Help improve Claude** (kai kuriuose ekranuose **Help improve our AI models**) ir išjunkite jį.
+      Raskite jungiklį **Help improve Claude** (kai kuriuose ekranuose **Help improve our AI models**) ir išjunkite jį (4).
     image:
-      src: media/shared/ai/chat-training-off.svg
-      alt: DI programėlės nustatymai. Jungiklių sąraše pirmasis išjungtas ir apibrėžtas.
+      src: media/shared/claude/settings.svg
+      alt: „Claude“ nustatymai. 1 – jūsų vardas šoninio meniu apačioje. 2 – eilutė su krumpliaračiu mažame meniu. 3 – skyrius su skydo ženklu. 4 – pirmasis jungiklis, išjungtas ir apibrėžtas.
     tip: Kai jungiklis įjungtas, „Anthropic“ gali laikyti jūsų pokalbius mokymui iki penkerių metų.
     warning: Nykštys aukštyn ar žemyn po atsakymu nusiunčia tą pokalbį bendrovei „Anthropic“ kaip atsiliepimą. Tada jis saugomas penkerius metus.
   - title: Asmeniškiems dalykams – laikinas pokalbis
@@ -130,8 +132,8 @@ steps:
 
       Klauskite kaip įprastai. Baigę paspauskite **x** viršutiniame dešiniajame kampe.
     image:
-      src: media/shared/ai/chat-temporary.svg
-      alt: DI programėlė su tuščiu nauju pokalbiu. Viršuje apibrėžtas punktyru nupieštas pokalbio burbulas. Aplink pokalbį – punktyrinė linija.
+      src: media/shared/claude/temporary.svg
+      alt: „Claude“ puslapis su tuščiu nauju pokalbiu. Viršutiniame dešiniajame kampe apibrėžtas vaiduoklio ženklas. Aplink pokalbį – tamsus rėmelis.
     explain:
       image: media/shared/explain/not-filed.svg
       alt: Žmogus prie langelio kalbasi su pagalbininku. Kalbos burbulas nupieštas punktyru. Lentynose už pagalbininko – daug aplankų. Vienas mėlynas, ir jis lieka uždarytas.
@@ -146,12 +148,12 @@ steps:
     text: |
       Jūsų pokalbių sąrašas yra šoniniame meniu. Raskite pokalbį, kurį norite pašalinti.
 
-      Kompiuteryje: užveskite ant jo pelę, paspauskite tris taškus (**⋮**), tada **Delete** (ištrinti) ir dar kartą **Delete**.
+      Kompiuteryje: užveskite ant jo pelę, paspauskite tris taškus (**⋮**) (1), tada **Delete** (ištrinti) (2) ir dar kartą **Delete**.
 
       „iPhone“ telefone: paspauskite ir palaikykite pokalbį, tada paspauskite **Delete**. „Android“ telefone: atidarykite pokalbį, viršuje dešinėje paspauskite **⋮**, tada **Delete**.
     image:
-      src: media/shared/ai/chat-delete.svg
-      alt: Pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – eilutė su šiukšliadėže mažame meniu.
+      src: media/shared/claude/delete.svg
+      alt: „Claude“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
     tip: 'Keli iš karto, kompiuteryje: atsidarykite **claude.ai/recents**. Šalia pokalbio paspauskite **⋮**, tada **Select**, **Select all** ir **Delete**.'
     warning: Ištrinto pokalbio susigrąžinti negalima. „Anthropic“ per 30 dienų ištrina jį iš savo sistemų.
 ---
@@ -159,7 +161,7 @@ steps:
 
 Viskas, kas čia aprašyta, nemokama. „Anthropic“ turi ir mokamų planų. Mokytis jų nereikia.
 
-Paveikslėliai – paprasti piešiniai. Tikroje programėlėje žodžių ekrane daugiau, bet mygtukai yra panašiose vietose.
+Paveikslėliai – „Claude“ ekrano piešiniai be užrašų. Pažymėta vieta – ta, kurią reikia spausti.
 
 Programėlės dažnai keičiasi. Mygtukas jūsų ekrane vadinasi kitaip? Ieškokite to, kuris daro tą patį.
 
