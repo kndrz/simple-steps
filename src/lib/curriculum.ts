@@ -155,31 +155,34 @@ export interface WhereQuestion {
 }
 
 /**
- * "Where do I start?": every question of levels.yaml, level by level, one per page. "Yes" leads to
- * the next question, after the last one to the last level. "No, or not sure" on a question of a
- * level leads to the level before it. Only levels with lessons are offered (`hasLessons`): instead
- * of one without, the nearest level before it that has lessons, else the nearest after it. No
- * level with lessons, or no question at all: no walk (an empty list).
+ * "Where do I start?": one yes/no question per page, over the levels that have lessons
+ * (`hasLessons`) only. For those levels l0 < l1 < … < lk, the questions that decide between
+ * l(j-1) and lj are the questions of every level after l(j-1) up to and including lj (so the
+ * questions of a level without lessons count for the next level that has some). "No, or not sure"
+ * leads to l(j-1); "Yes" to the next question, after the last one to lk. Questions of levels up
+ * to l0 or after lk are not asked. Fewer than two levels with lessons, or no question to ask: no
+ * walk (an empty list), so no pages and no links to them.
  */
 export function whereWalk(
   levels: readonly { id: string; questions?: readonly string[] }[],
   hasLessons: (level: string) => boolean = () => true,
 ): WhereQuestion[] {
-  const offered = (i: number): string | undefined => {
-    for (let j = Math.min(i, levels.length - 1); j >= 0; j--) if (hasLessons(levels[j]!.id)) return levels[j]!.id;
-    for (let j = i + 1; j < levels.length; j++) if (hasLessons(levels[j]!.id)) return levels[j]!.id;
-    return undefined;
-  };
-  const last = offered(levels.length - 1);
-  if (last === undefined) return [];
-  const asked = levels.flatMap((level, i) =>
-    (level.questions ?? []).map((text) => ({ text, level: level.id, before: Math.max(i - 1, 0) })),
-  );
+  const full = levels.flatMap((level, i) => (hasLessons(level.id) ? [i] : []));
+  const last = levels[full.at(-1) ?? -1]?.id;
+  if (full.length < 2 || last === undefined) return [];
+  const asked: { text: string; level: string; no: string }[] = [];
+  for (let j = 1; j < full.length; j++) {
+    const from = full[j - 1] ?? 0;
+    const no = levels[from]?.id ?? last;
+    for (const level of levels.slice(from + 1, (full[j] ?? 0) + 1)) {
+      for (const text of level.questions ?? []) asked.push({ text, level: level.id, no });
+    }
+  }
   return asked.map((q, i) => ({
     n: i + 1,
     text: q.text,
     level: q.level,
-    no: offered(q.before) ?? last,
+    no: q.no,
     yes: i + 1 < asked.length ? { question: i + 2 } : { level: last },
   }));
 }
@@ -379,14 +382,24 @@ export function curriculumIssues(input: CurriculumInput): CurriculumIssue[] {
     }
   }
 
-  const questions = ladder.levels.reduce((n, l) => n + (l.questions?.length ?? 0), 0);
-  if (questions < WHERE_QUESTIONS.min || questions > WHERE_QUESTIONS.max) {
-    add(
-      'warning',
-      'where',
-      files.levels,
-      `"Where do I start?" has ${questions} questions in all: aim for ${WHERE_QUESTIONS.min} to ${WHERE_QUESTIONS.max} (one per page)`,
-    );
+  // Counted as the walk asks them: only levels with lessons take part, and with fewer than two
+  // of those there is no "Where do I start?" at all (nothing to count).
+  const withLessons = new Set(lessons.map((l) => l.level));
+  if (ladder.levels.filter((l) => withLessons.has(l.id)).length >= 2) {
+    const questions = whereWalk(ladder.levels, (id) => withLessons.has(id)).length;
+    const written = ladder.levels.reduce((n, l) => n + (l.questions?.length ?? 0), 0);
+    if (questions < WHERE_QUESTIONS.min || questions > WHERE_QUESTIONS.max) {
+      const skipped =
+        written > questions
+          ? ` (${written - questions} of the ${written} questions in the file are not asked: they belong to levels up to the first level with lessons, or after the last)`
+          : '';
+      add(
+        'warning',
+        'where',
+        files.levels,
+        `"Where do I start?" asks ${questions} questions in all${skipped}: aim for ${WHERE_QUESTIONS.min} to ${WHERE_QUESTIONS.max} (one per page)`,
+      );
+    }
   }
   return issues;
 }

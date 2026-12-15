@@ -151,26 +151,77 @@ describe('whereWalk ("Where do I start?")', () => {
     ]);
   });
 
-  it('a level without lessons is never offered: the nearest level before it stands in, else the nearest after', () => {
+  describe('only levels with lessons take part', () => {
     const has = (ids: string[]) => (id: string) => ids.includes(id);
-    // No lessons on "confident": its "no" still leads to everyday; "advanced"'s "no" to everyday too.
-    expect(whereWalk(ladderLevels, has(['start', 'everyday', 'advanced'])).map((q) => q.no)).toEqual([
-      'start',
-      'start',
-      'everyday',
-      'everyday',
-      'everyday',
-      'everyday',
-    ]);
-    // No lessons on the last level: the last "yes" leads to the highest level that has some.
-    expect(whereWalk(ladderLevels, has(['start', 'everyday'])).at(-1)?.yes).toEqual({ level: 'everyday' });
-    // No lessons on the first level: "no" on an everyday question leads up to everyday itself.
-    expect(whereWalk(ladderLevels, has(['everyday', 'advanced']))[0]?.no).toBe('everyday');
+    const walkOf = (ids: string[]) =>
+      whereWalk(ladderLevels, has(ids)).map((q) => [q.n, q.text, q.no, 'question' in q.yes ? q.yes.question : q.yes.level]);
+
+    it('every level has lessons: six questions, as before', () => {
+      expect(walkOf(['start', 'everyday', 'confident', 'advanced'])).toEqual(walkOf(levels.map((l) => l.id)));
+      expect(walkOf(['start', 'everyday', 'confident', 'advanced'])).toEqual([
+        [1, 'a', 'start', 2],
+        [2, 'b', 'start', 3],
+        [3, 'c', 'everyday', 4],
+        [4, 'd', 'everyday', 5],
+        [5, 'e', 'confident', 6],
+        [6, 'f', 'confident', 'advanced'],
+      ]);
+    });
+
+    it('the first level has none: its next level is where "no" ends, never the level of the question itself', () => {
+      // everyday is now the first rung: its own questions have nothing below them to send "no" to.
+      expect(walkOf(['everyday', 'confident', 'advanced'])).toEqual([
+        [1, 'c', 'everyday', 2],
+        [2, 'd', 'everyday', 3],
+        [3, 'e', 'confident', 4],
+        [4, 'f', 'confident', 'advanced'],
+      ]);
+    });
+
+    it('a middle level has none: its questions decide for the next level that has lessons', () => {
+      expect(walkOf(['start', 'everyday', 'advanced'])).toEqual([
+        [1, 'a', 'start', 2],
+        [2, 'b', 'start', 3],
+        [3, 'c', 'everyday', 4],
+        [4, 'd', 'everyday', 5],
+        [5, 'e', 'everyday', 6],
+        [6, 'f', 'everyday', 'advanced'],
+      ]);
+    });
+
+    it('the last level has none: "yes" to all leads to the highest level with lessons, its questions are not asked', () => {
+      expect(walkOf(['start', 'everyday', 'confident'])).toEqual([
+        [1, 'a', 'start', 2],
+        [2, 'b', 'start', 3],
+        [3, 'c', 'everyday', 4],
+        [4, 'd', 'everyday', 'confident'],
+      ]);
+    });
+
+    it('one level only, or none: no walk (no pages, no links)', () => {
+      for (const one of ['start', 'everyday', 'advanced']) expect(walkOf([one]), one).toEqual([]);
+      expect(whereWalk(ladderLevels, () => false)).toEqual([]);
+    });
+
+    it('every answer leads to a level with lessons', () => {
+      for (const ids of [
+        ['start', 'advanced'],
+        ['everyday', 'advanced'],
+        ['confident', 'advanced'],
+        ['start', 'confident'],
+      ]) {
+        for (const q of whereWalk(ladderLevels, has(ids))) {
+          expect(ids, `${ids} › ${q.text} no`).toContain(q.no);
+          if ('level' in q.yes) expect(ids, `${ids} › ${q.text} yes`).toContain(q.yes.level);
+        }
+      }
+    });
   });
 
-  it('no question, or no level with lessons: no walk', () => {
+  it('no question to ask: no walk', () => {
     expect(whereWalk([{ id: 'start' }, { id: 'everyday', questions: [] }])).toEqual([]);
-    expect(whereWalk(ladderLevels, () => false)).toEqual([]);
+    // Questions only on levels that are not asked about (up to the first level with lessons).
+    expect(whereWalk([{ id: 'start', questions: ['x'] }, { id: 'everyday' }])).toEqual([]);
   });
 });
 
@@ -292,8 +343,8 @@ describe('curriculumIssues', () => {
       tracks: ['internet', 'talk', 'ai'],
     };
     expect(found({ ...noSafe, reference: undefined }, 'warning')).toEqual([]);
-    // A level without lessons needs no safety lesson either.
-    expect(found({ lessons: clean.lessons.filter((l) => l.level !== 'advanced') }, 'warning')).toEqual([]);
+    // A level without lessons needs no safety lesson either (its questions are not asked: the other hint).
+    expect(found({ lessons: clean.lessons.filter((l) => l.level !== 'advanced') }, 'warning')).toEqual(['content/xx/levels.yaml where']);
   });
 
   it('warning: "Where do I start?" with fewer than 5 or more than 7 questions in all', () => {
@@ -305,6 +356,16 @@ describe('curriculumIssues', () => {
     expect(found({ ladder: asked(5), reference: undefined }, 'warning')).toEqual([]);
     expect(found({ ladder: asked(7), reference: undefined }, 'warning')).toEqual([]);
     expect(found({ ladder: asked(8), reference: undefined }, 'warning')).toEqual(['content/xx/levels.yaml where']);
+  });
+
+  it('the questions are counted as the walk asks them: over the levels that have lessons', () => {
+    // No lesson on advanced: its two questions are not asked, four are left.
+    const fewer = { lessons: clean.lessons.filter((l) => l.level !== 'advanced') };
+    expect(found(fewer, 'warning')).toEqual(['content/xx/levels.yaml where']);
+    expect(run(fewer).find((i) => i.rule === 'where')?.message).toContain('asks 4 questions in all (2 of the 6 questions');
+    // One level with lessons: there is no "Where do I start?", so nothing to count.
+    const one = { lessons: clean.lessons.filter((l) => l.level === 'everyday') };
+    expect(found(one, 'warning')).toEqual([]);
   });
 });
 

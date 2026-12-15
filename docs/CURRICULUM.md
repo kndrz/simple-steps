@@ -134,8 +134,11 @@ for everyone. Details: [One lesson, several devices](LESSONS.md#one-lesson-sever
 
 `/where/` asks the questions of `levels.yaml`, level by level, one yes/no question per page (5 to 7
 in all). "No, or not sure" leads to the level before the question's level; "Yes" leads to the next
-question, and after the last one to the last level. Each answer says where it leads. The pages are
-plain links: nothing is typed, saved or sent, and anyone can skip straight to the levels.
+question, and after the last one to the last level. Only levels with lessons take part: the
+questions of a level without lessons decide for the next level that has some, and a site with
+lessons on fewer than two levels has no "Where do I start?" (no pages, no links). Each answer says
+where it leads. The pages are plain links: nothing is typed, saved or sent, and anyone can skip
+straight to the levels.
 
 <img src="screenshots/where-phone-light.png" alt="Where do I start? on a phone: Question 1 of 6, a yes/no question about opening a website, and two equal answers, each saying where it leads, then a link to skip the questions." width="260">
 

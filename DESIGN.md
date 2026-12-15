@@ -319,10 +319,11 @@ level questions in `levels.yaml`, in level order. Above the question the name of
 big answer keys side by side on a wide screen, stacked on a phone, each saying where it leads:
 "Yes / On to the next question" (the last one: "Then this fits: Advanced") and "No, or not sure /
 Then start at: Start". "No" opens the level before the question's level, the last "Yes" the last
-level; a level without lessons is skipped to the nearest one that has some. Under them a plain
-key "Skip the questions: see all levels". Plain links only: no form, no script, nothing stored,
-and the browser's Back button is the way back. No amber key: the learner picks, nothing is
-pushed.
+level. Only levels with lessons take part: the questions of a level without lessons decide for the
+next level that has some, and with fewer than two such levels there is no walk and no link to it.
+Under them a plain key "Skip the questions: see all levels". Plain links only: no form, no
+script, nothing stored, and the browser's Back button is the way back. No amber key: the learner
+picks, nothing is pushed.
 
 **Who is learning:** up to four tiles with a picture and a name. Adding: tap one of twelve pictures
 (the chosen one is amber and ticked); the name is optional (input order: tap > type). Removing asks
