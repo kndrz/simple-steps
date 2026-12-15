@@ -73,9 +73,13 @@ export interface ProgressSyncAdapter {
   deleteAccount(): Promise<void>;
   /** GDPR: everything the server holds about this learner. */
   exportAccount(): Promise<unknown>;
-  /** Printable card: store a copy of the progress under a word code (no account needed). */
-  saveCard(code: string, data: ProgressData): Promise<void>;
-  loadCard(code: string): Promise<ProgressData>;
+  /**
+   * Printable card: keep the card's QR text (src/lib/progress/card.ts encodeProgress) under a
+   * word code (no account needed).
+   */
+  saveCard(code: string, card: string): Promise<void>;
+  /** What is kept for a word code; card.ts cardFromStore turns it into progress. */
+  loadCard(code: string): Promise<unknown>;
 }
 
 /**

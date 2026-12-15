@@ -1,6 +1,8 @@
 /** Pure parts of the PocketBase hooks (server/pb_hooks/lib/core.js). */
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
+import { CARD_MAX, encodeProgress } from '../../src/lib/progress/card';
+import type { ProgressData } from '../../src/lib/progress/types';
 
 const require = createRequire(import.meta.url);
 const core = require('../../server/pb_hooks/lib/core.js');
@@ -138,7 +140,7 @@ describe('abuse limits (security audit BE-1 … BE-9)', () => {
     expect(() => core.cleanProgress({ version: 1, lessons: site(1001) }, NOW)).toThrow('too many lessons');
     expect(core.MAX_ROWS).toBeLessThanOrEqual(12000);
     expect(core.BODY_LIMITS.small).toBeLessThanOrEqual(4096);
-    expect(core.BODY_LIMITS.snapshot).toBeLessThanOrEqual(16384);
+    expect(core.BODY_LIMITS.snapshot).toBeLessThanOrEqual(4096);
     expect(core.BODY_LIMITS.progress).toBeLessThanOrEqual(262144);
   });
 
@@ -177,24 +179,100 @@ describe('abuse limits (security audit BE-1 … BE-9)', () => {
     expect(core.isOperatorRequest('172.32.0.1:1', [])).toBe(false);
   });
 
-  it('BE-9: cards keep no times and only take codes the site makes', () => {
-    const p = core.cleanProgress(
-      {
-        version: 1,
-        updatedAt: '2026-12-10T08:15:00.000Z',
-        lessons: { x: { seenSteps: [1, 2], finishedAt: '2026-12-10T08:15:00.000Z', updatedAt: '2026-12-10T08:15:00.000Z' } },
-      },
-      NOW,
-    );
-    const card = core.stripCardTimes(p, NOW);
-    expect(card).toEqual({
-      version: 1,
-      updatedAt: '2026-12-13T00:00:00.000Z',
-      lessons: { x: { seenSteps: [1, 2], finishedAt: '2026-12-13T00:00:00.000Z', updatedAt: '2026-12-13T00:00:00.000Z' } },
-    });
+  it('BE-9: cards only take codes the site makes', () => {
     expect(core.isNewWordCode('obuolys-kate-saule-42')).toBe(true);
     for (const bad of ['a-b-c', 'obuolys-kate-42', 'obuolys-kate-saule-05', 'obuolys-kate-saule-100', 'x-kate-saule-42']) {
       expect(core.isNewWordCode(bad), bad).toBe(false);
     }
+  });
+});
+
+describe('word codes keep the card text, the same as the QR code', () => {
+  /** `n` lessons of `steps` steps each, started (or finished) by a learner. */
+  const site = (n: number, steps: number, finished = false): ProgressData => ({
+    version: 1,
+    updatedAt: '2026-12-13T10:00:00.000Z',
+    lessons: Object.fromEntries(
+      Array.from({ length: n }, (_, i) => [
+        `${100 + i}-lesson`,
+        {
+          seenSteps: Array.from({ length: steps }, (_, s) => s + 1),
+          updatedAt: '2026-12-13T10:00:00.000Z',
+          ...(finished ? { finishedAt: '2026-12-13T10:00:00.000Z' } : {}),
+        },
+      ]),
+    ),
+  });
+
+  it('the server and the card agree on the longest text', () => {
+    expect(core.CARD_MAX).toBe(CARD_MAX);
+    // The body of a card (a code of at most 80 characters and the text) fits the route's limit.
+    expect(JSON.stringify({ code: 'x'.repeat(80), card: 'v'.repeat(CARD_MAX) }).length).toBeLessThan(core.BODY_LIMITS.snapshot);
+  });
+
+  it('takes every card the site makes, however many lessons: 70 of 8 steps, 1000 finished, 1000 started', () => {
+    for (const p of [site(70, 8), site(70, 8, true), site(1000, 10, true), site(1000, 10), site(3, 500)]) {
+      const text = encodeProgress(p);
+      expect(text.length).toBeLessThanOrEqual(CARD_MAX);
+      expect(core.cleanCardText(text), text.slice(0, 40)).toBe(text);
+    }
+    expect(core.cleanCardText('v2~f=0-21,30~5=1-3,7!~12=1-4~13=!')).toBe('v2~f=0-21,30~5=1-3,7!~12=1-4~13=!');
+  });
+
+  it('refuses anything else: other types, versions, characters, numbers out of range, too long', () => {
+    const hostile: unknown[] = [
+      undefined,
+      null,
+      42,
+      ['v2~1=1'],
+      { card: 'v2~1=1' },
+      { version: 1, lessons: { x: { seenSteps: [1] } } },
+      '',
+      'v2',
+      'v2~',
+      'v2~~1=1',
+      'v2~1=1~',
+      'V2~1=1',
+      'v1~00-how-to-use=1-4!',
+      'v3~1=1',
+      ' v2~1=1',
+      'v2~1=1 ',
+      'v2~1=1\n',
+      'v2~1=1\u0000',
+      'v2~1=',
+      'v2~1=0',
+      'v2~1=501',
+      'v2~1=3-2',
+      'v2~1=1-2-3',
+      'v2~1=1,,2',
+      'v2~1=-1',
+      'v2~1=1!!',
+      'v2~1=1!2',
+      'v2~10000=1',
+      'v2~12345=1',
+      'v2~x=1',
+      'v2~f=',
+      'v2~f=a',
+      'v2~f=0-10000',
+      'v2~f=1!',
+      'v2~1=f',
+      'v2~<script>',
+      'v2~1=1"}',
+      'v2~1=١',
+      `v2~1=${'1,'.repeat(CARD_MAX)}1`,
+      `v2~${'1=1~'.repeat(CARD_MAX / 4)}1=1`,
+    ];
+    for (const bad of hostile) expect(core.cleanCardText(bad), JSON.stringify(bad)?.slice(0, 60)).toBeNull();
+    // A sound card of exactly the longest length is taken; one character more is not.
+    const longest = `v2~1=1${',1'.repeat((CARD_MAX - 6) / 2)}`;
+    expect(longest.length).toBe(CARD_MAX);
+    expect(core.cleanCardText(longest)).toBe(longest);
+    expect(core.cleanCardText(longest.replace('v2~1=1', 'v2~1=11'))).toBeNull();
+  });
+
+  it('checks a long hostile text quickly', () => {
+    const t0 = performance.now();
+    for (let i = 0; i < 200; i++) core.cleanCardText(`v2~${'1=1-2,'.repeat(299)}1=!x`.slice(0, CARD_MAX));
+    expect(performance.now() - t0).toBeLessThan(500);
   });
 });

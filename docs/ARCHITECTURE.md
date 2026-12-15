@@ -228,8 +228,9 @@ How far the code goes as the site grows. Each number is checked by a test or was
   second) and one line with how many are not started; the code is always on the first sheet.
 - **Saving with email (optional backend):** up to 1000 lessons and 12,000 finished steps per
   learner, 500 steps per lesson ([SECURITY-MODEL.md](SECURITY-MODEL.md)).
-- **Word code of the card (optional backend, off by default):** the copy kept on the server for a
-  word code holds at most 8 KB (`MAX_SNAPSHOT_BYTES` in `server/pb_hooks/lib/core.js`), the
-  progress of about 55 to 60 lessons of ten steps. With more, making the words fails with a plain message ("The words could not
-  be made right now. The square code works anyway."), and the QR code on the same card still holds
-  everything.
+- **Word code of the card (optional backend, off by default):** the server keeps the same short
+  text as the card's QR code (at most 1,800 characters, `CARD_MAX` in `src/lib/progress/card.ts`
+  and `server/pb_hooks/lib/core.js`), so the words hold what the square code holds, however many
+  lessons there are. The backend has to run the same version as the site: an older one refuses the
+  text and the card says "The words could not be made right now. The square code works anyway."
+  Words made before still restore.

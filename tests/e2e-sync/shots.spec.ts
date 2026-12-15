@@ -57,6 +57,7 @@ async function run(browser: Browser, device: keyof typeof variants) {
   await shoot(b, 'restore-words', device);
   await b.getByLabel(t('restore.wordLabel')).fill(words);
   await b.getByRole('button', { name: t('restore.find') }).click();
+  await b.getByRole('button', { name: t('restore.askYes') }).click();
   await expect(b.getByRole('status')).toHaveText(t('restore.found'));
   await shoot(b, 'restore-found', device);
   await other.close();

@@ -98,12 +98,14 @@ export class PocketBaseSync implements ProgressSyncAdapter {
     return this.call<unknown>('GET', '/api/ss/export', undefined, true);
   }
 
-  async saveCard(code: string, data: ProgressData) {
-    await this.call('POST', '/api/ss/snapshot', { code, data });
+  async saveCard(code: string, card: string) {
+    // A backend from before word codes kept the card's text answers 400 ("progress"): the card
+    // page then says the words could not be made, and the square code works anyway.
+    await this.call('POST', '/api/ss/snapshot', { code, card });
   }
 
   async loadCard(code: string) {
     // POST, so the code never sits in a URL (proxy and server logs keep URLs).
-    return this.call<ProgressData>('POST', '/api/ss/snapshot/find', { code });
+    return this.call<unknown>('POST', '/api/ss/snapshot/find', { code });
   }
 }

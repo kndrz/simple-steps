@@ -22,7 +22,7 @@ const SITE_MAX_CODES_PER_HOUR = 300;
 /** Request body limits in bytes ($apis.bodyLimit), per route. */
 const BODY_LIMITS = {
   small: 2048, // code, verify, logout, card lookup
-  snapshot: 16384,
+  snapshot: 4096, // a word code and a card text of at most CARD_MAX characters
   progress: 262144,
 };
 
@@ -48,7 +48,13 @@ const RATE_LIMITS = [
 const MAX_LESSONS = 1000;
 const MAX_STEP = 500;
 const MAX_ROWS = 12000;
-const MAX_SNAPSHOT_BYTES = 8000;
+/**
+ * A word code keeps the same short text as the card's QR code (src/lib/progress/card.ts
+ * encodeProgress, CARD_MAX): never longer than this, however many lessons the site has.
+ */
+const CARD_MAX = 1800;
+/** Lesson numbers on a card: ids start with at most four digits (src/lib/schema.ts). */
+const MAX_LESSON_NUMBER = 9999;
 
 const LESSON_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 /** What the site makes (src/lib/progress/card.ts makeWordCode): three folded words and 10-99. */
@@ -146,20 +152,43 @@ function cleanProgress(data, nowMs) {
   return { version: 1, lessons: lessons, updatedAt: clamp(data.updatedAt) };
 }
 
-/**
- * A progress card keeps no times (they could tell when someone studied): every date becomes the
- * day the card was made, so "finished" stays "finished" and nothing else is stored.
- */
-function stripCardTimes(progress, nowMs) {
-  const day = new Date(nowMs).toISOString().slice(0, 10) + 'T00:00:00.000Z';
-  const lessons = {};
-  for (const id of Object.keys(progress.lessons)) {
-    const l = progress.lessons[id];
-    const out = { seenSteps: l.seenSteps.slice(), updatedAt: day };
-    if (l.finishedAt) out.finishedAt = day;
-    lessons[id] = out;
+/** "1-3,5": whole numbers from `min` to `max`, single or as a rising range, split by commas. */
+function validRanges(text, min, max) {
+  const spans = text.split(',');
+  for (let i = 0; i < spans.length; i++) {
+    const ends = spans[i].split('-');
+    if (ends.length > 2) return false;
+    for (let j = 0; j < ends.length; j++) if (!/^\d{1,4}$/.test(ends[j])) return false;
+    const a = Number(ends[0]);
+    const b = ends.length === 2 ? Number(ends[1]) : a;
+    if (a < min || b < a || b > max) return false;
   }
-  return { version: 1, lessons: lessons, updatedAt: day };
+  return true;
+}
+
+/**
+ * What a word code keeps: the card's QR text as the site makes it (src/lib/progress/card.ts
+ * encodeProgress), "v2~f=0-21,30~5=1-3,7!~12=1-4": lesson numbers, step ranges, "!" = finished,
+ * "f=" = finished lessons without their steps. No times, no names, no ids. Returns the text, or
+ * null for anything else (another type or version, other characters, too long, a number out of
+ * range): the server stores only what a real card holds.
+ */
+function cleanCardText(input) {
+  if (typeof input !== 'string' || input.length > CARD_MAX) return null;
+  if (!/^v2(~[0-9f=,!-]+)+$/.test(input)) return null;
+  const parts = input.split('~');
+  for (let i = 1; i < parts.length; i++) {
+    const finished = /^f=([0-9,-]+)$/.exec(parts[i]);
+    if (finished) {
+      if (!validRanges(finished[1], 0, MAX_LESSON_NUMBER)) return null;
+      continue;
+    }
+    const lesson = /^(\d{1,4})=([0-9,-]*)(!?)$/.exec(parts[i]);
+    if (!lesson) return null;
+    // A lesson is on a card when it has steps seen or is finished ("7=!").
+    if (lesson[2] === '' ? lesson[3] !== '!' : !validRanges(lesson[2], 1, MAX_STEP)) return null;
+  }
+  return input;
 }
 
 /** A new card code must look like the ones the site makes (lookups stay lenient). */
@@ -309,7 +338,7 @@ module.exports = {
   RATE_LIMITS,
   MAX_LESSONS,
   MAX_ROWS,
-  MAX_SNAPSHOT_BYTES,
+  CARD_MAX,
   normalizeEmail,
   normalizeCode,
   normalizeWordCode,
@@ -323,7 +352,7 @@ module.exports = {
   spacedCode,
   purgeCutoffs,
   pickLang,
-  stripCardTimes,
+  cleanCardText,
   isNewWordCode,
   failedTriesBlock,
   siteCodeCap,

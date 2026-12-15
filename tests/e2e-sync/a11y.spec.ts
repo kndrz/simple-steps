@@ -86,7 +86,15 @@ test('card with word code and restore with word form', async ({ page }) => {
   await page.getByRole('button', { name: t('card.wordMake') }).click();
   await expect(page.locator('[data-word-code]')).toHaveAttribute('data-code', /-/);
   await axe(page);
+  const words = await page.locator('[data-word-code]').innerText();
   await page.goto(`restore/`);
+  await axe(page);
+  await bigTargets(page);
+  // The question before the words' progress is added: one amber key, "Yes, add it".
+  await page.getByLabel(t('restore.wordLabel')).fill(words);
+  await page.getByRole('button', { name: t('restore.find') }).click();
+  await expect(page.getByRole('heading', { name: t('restore.askQr') })).toBeVisible();
+  await expect(page.locator('main .button:visible:not(.button-secondary)')).toHaveCount(1);
   await axe(page);
   await bigTargets(page);
 });

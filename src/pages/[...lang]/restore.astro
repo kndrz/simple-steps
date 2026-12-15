@@ -1,7 +1,8 @@
 ---
 /**
  * Restore progress from a printed card: the QR link (#p=… in the address, works on any site,
- * no server) or, with the backend on, the word code. Progress is added (union), never replaced.
+ * no server) or, with the backend on, the word code (the server keeps the same text). Both ask
+ * before anything is added; progress is added (union), never replaced.
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import Search from '@lucide/astro/icons/search';
@@ -59,7 +60,7 @@ const known = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, l.
 </Base>
 <script>
   import { mergeProgress, progressStore, syncAdapter, syncInBackground, type ProgressData } from '../../lib/progress';
-  import { decodeProgress, normalizeWordCode, onlyKnownLessons } from '../../lib/progress/card';
+  import { cardFromStore, decodeProgress, normalizeWordCode, onlyKnownLessons } from '../../lib/progress/card';
   import { $, busy, fieldError, fmt, pageData, say } from '../../lib/client/ui';
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -67,6 +68,7 @@ const known = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, l.
   const status = $('[data-status]');
   const doneLink = $('[data-done-link]');
   const known = pageData<Record<string, number>>('known-lessons');
+  const findKey = () => document.querySelector('[data-word-form] button');
 
   function add(card: ProgressData, text: string) {
     const store = progressStore();
@@ -75,36 +77,48 @@ const known = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, l.
     say(status, text, 'ok');
     doneLink.hidden = false;
     // One amber key per screen: now it is "Go to the lessons".
-    document.querySelector('[data-word-form] button')?.classList.add('button-secondary');
+    findKey()?.classList.add('button-secondary');
   }
 
-  // QR link: /restore/#p=v2~… (the fragment never reaches a server; lessons are named by number). Nothing is added
-  // before the learner says yes: a link someone sent cannot change the progress silently.
+  /** Lessons of this site a card holds (0: nothing it could add here). */
+  const lessonsOn = (card: ProgressData | null) => (card ? Object.keys(onlyKnownLessons(card, known).lessons).length : 0);
+
+  // Nothing is added before the learner says yes: a link someone sent, or words someone read out,
+  // cannot change the progress silently.
+  const ask = $('[data-ask-qr]');
+  let asked: { card: ProgressData; done: string } | null = null;
+  function askFirst(card: ProgressData, done: string) {
+    asked = { card, done };
+    const store = progressStore();
+    const who = store.activeProfile();
+    // Name the learner only when there is a choice (one unnamed learner = just "this device").
+    const named = store.listProfiles().length > 1 ? ` ${fmt(s.restore.askQrWho, { name: who.emoji ? `${who.emoji} ${who.label}` : who.label })}` : '';
+    $('[data-ask-qr-text]', ask).textContent = fmt(s.restore.askQrText, { n: lessonsOn(card) }) + named;
+    status.hidden = true;
+    ask.hidden = false;
+    findKey()?.classList.add('button-secondary'); // one amber key per screen: now it is "Yes"
+    $('h2', ask).tabIndex = -1;
+    $('h2', ask).focus();
+  }
+  $<HTMLButtonElement>('[data-yes]', ask).addEventListener('click', () => {
+    ask.hidden = true;
+    if (asked) add(asked.card, asked.done);
+    asked = null;
+  });
+  $<HTMLButtonElement>('[data-no]', ask).addEventListener('click', () => {
+    ask.hidden = true;
+    asked = null;
+    if (doneLink.hidden) findKey()?.classList.remove('button-secondary');
+    say(status, s.restore.askDeclined, 'info');
+  });
+
+  // QR link: /restore/#p=v2~… (the fragment never reaches a server; lessons are named by number).
   const hash = new URLSearchParams(location.hash.slice(1)).get('p');
   if (hash !== null) {
     history.replaceState(null, '', location.pathname);
     const card = decodeProgress(hash, Object.keys(known));
-    const lessons = card ? Object.keys(onlyKnownLessons(card, known).lessons).length : 0;
-    if (!card || lessons === 0) say(status, s.restore.badQr, 'error');
-    else {
-      const ask = $('[data-ask-qr]');
-      const store = progressStore();
-      const who = store.activeProfile();
-      // Name the learner only when there is a choice (one unnamed learner = just "this device").
-      const named = store.listProfiles().length > 1 ? ` ${fmt(s.restore.askQrWho, { name: who.emoji ? `${who.emoji} ${who.label}` : who.label })}` : '';
-      $('[data-ask-qr-text]', ask).textContent = fmt(s.restore.askQrText, { n: lessons }) + named;
-      ask.hidden = false;
-      $('h2', ask).tabIndex = -1;
-      $('h2', ask).focus();
-      $<HTMLButtonElement>('[data-yes]', ask).addEventListener('click', () => {
-        ask.hidden = true;
-        add(card, s.restore.fromQr);
-      });
-      $<HTMLButtonElement>('[data-no]', ask).addEventListener('click', () => {
-        ask.hidden = true;
-        say(status, s.restore.askDeclined, 'info');
-      });
-    }
+    if (!card || lessonsOn(card) === 0) say(status, s.restore.badQr, 'error');
+    else askFirst(card, s.restore.fromQr);
   }
 
   const form = document.querySelector<HTMLFormElement>('[data-word-form]');
@@ -123,9 +137,16 @@ const known = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, l.
       }
       fieldError(input, error, '');
       try {
-        const p = await busy($<HTMLButtonElement>('button', form), s.save.busy, () => sync.loadCard(code));
-        add(p, s.restore.found);
+        const stored = await busy($<HTMLButtonElement>('button', form), s.save.busy, () => sync.loadCard(code));
+        // The same text as the square code (cards kept before that: their progress), read the same way.
+        const card = cardFromStore(stored, Object.keys(known));
+        if (!card || lessonsOn(card) === 0) {
+          fieldError(input, error, s.restore.notFound);
+          input.focus();
+          return;
+        }
         input.value = '';
+        askFirst(card, s.restore.found);
       } catch (err) {
         const reason = (err as { reason?: string }).reason;
         if (reason === 'unknown') fieldError(input, error, s.restore.notFound);

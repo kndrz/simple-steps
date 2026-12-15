@@ -25,7 +25,10 @@ forks should read **Changed** and **Removed** before pulling).
   `100-…`, and no older address changes. The progress card's QR code names lessons by number (600
   finished lessons fit; cards printed before still restore); the printed card lists only the lessons
   started or finished, one line for the rest, and puts the code first. Saving with email takes up
-  to 1000 lessons per learner. A build with 522 lessons took 25 seconds
+  to 1000 lessons per learner. The word code of the card keeps the same short text as the QR code,
+  so it no longer stops at about 60 lessons; typed words now ask before they add anything, like a
+  card link. Redeploy the backend with the site (an older one cannot make words; words made before
+  still restore). A build with 522 lessons took 25 seconds
   ([Known limits](docs/ARCHITECTURE.md#known-limits)).
 - **For authors: levels, topics and skills are content.** `content/<lang>/levels.yaml` (levels, the
   AI ladder from understand to delegate, the questions of "Where do I start?"), `content/skills.yaml`

@@ -150,7 +150,8 @@ const words = config.features.progressSync;
   $('[data-qr]').replaceChildren(qrSvgElement(restoreLink, s.card.qrLabel));
 
   // Word code (backend on): only on a press, because it keeps a copy of the progress on the
-  // server. The last code is reused while the progress is unchanged.
+  // server: the same short text as the square code, so it fits however many lessons there are.
+  // The last code is reused while the progress is unchanged.
   const wordsEl = document.querySelector<HTMLElement>('[data-word-code]');
   const sync = syncAdapter();
   if (wordsEl && (!any || !sync || !data.words.length)) $('[data-words]').hidden = true;
@@ -175,7 +176,7 @@ const words = config.features.progressSync;
       for (let attempt = 0; attempt < 3; attempt++) {
         const code = normalizeWordCode(makeWordCode(data.words))!; // stored and cached folded
         try {
-          await sync.saveCard(code, progress);
+          await sync.saveCard(code, payload);
           rememberCardCode(profile.id, payload, code);
           show(code);
           return;

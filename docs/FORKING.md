@@ -162,10 +162,12 @@ A fork from before levels, topics and skills (December 2026) does this once, aft
    a level without a lesson in Stay safe. Then fill in `teaches:` and `uses:` of your own lessons.
 5. **The words:** `npm run i18n:status` lists the new keys of `locales/es.json` (`lessons.*`,
    `levels.*`, `where.*`, `platforms.*`, `devices.*`, `card.notStarted`).
-6. **The backend, if you run one:** rebuild and restart it
+6. **The backend, if you run one:** rebuild and restart it together with the site
    (`docker compose -f deploy/docker-compose.yml up -d --build`). It now takes up to 1000 lessons
-   per learner, and the progress card's QR code names lessons by number (cards printed before
-   still restore).
+   per learner, the progress card's QR code names lessons by number (cards printed before still
+   restore), and a word code keeps the card's QR text, so the words work for any number of
+   lessons. Until the backend is redeployed, the new site cannot make words (the card says so
+   plainly, the square code works); words made before still restore.
 
 New pages appear by themselves: `/levels/`, `/lessons/topics/`, `/where/`. The slugs `levels`,
 `topics` and `where` are taken: rename a page of yours that uses one.

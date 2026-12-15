@@ -1,6 +1,38 @@
-/** Printable card with the backend on: a word code typed on another device restores progress. */
-import { expect, test } from '@playwright/test';
-import { backend, deviceLessons, t } from './helpers';
+/**
+ * Printable card with the backend on: a word code typed on another device restores progress. The
+ * server keeps the card's QR text, so the words work however many lessons the learner has.
+ */
+import { expect, type Page, test } from '@playwright/test';
+import { backend, config, deviceLessons, t } from './helpers';
+
+/** Add made-up lessons (numbers 100 and on, not on this site) to the learner's progress on this device. */
+async function addLessons(page: Page, count: number, steps: number) {
+  await page.evaluate(
+    ({ key, count, steps }) => {
+      const state = JSON.parse(localStorage.getItem(key) ?? 'null');
+      const lessons = state.progress[state.activeProfileId].lessons;
+      for (let i = 0; i < count; i++) {
+        lessons[`${100 + i}-made-up-lesson`] = {
+          seenSteps: Array.from({ length: steps }, (_, n) => n + 1),
+          updatedAt: new Date().toISOString(),
+        };
+      }
+      localStorage.setItem(key, JSON.stringify(state));
+    },
+    { key: `${config.siteId}:progress:v1`, count, steps },
+  );
+}
+
+/** Type the words on the restore page and answer the question before anything is added. */
+async function typeWords(page: Page, words: string, lessons: number) {
+  await page.getByLabel(t('restore.wordLabel')).fill(words);
+  await page.getByRole('button', { name: t('restore.find') }).click();
+  await expect(page.getByRole('heading', { name: t('restore.askQr') })).toBeFocused();
+  await expect(page.getByText(t('restore.askQrText', { n: lessons }))).toBeVisible();
+  expect(await deviceLessons(page)).toEqual({}); // nothing yet: the learner says yes first
+  await page.getByRole('button', { name: t('restore.askYes') }).click();
+  await expect(page.getByRole('status')).toHaveText(t('restore.found'));
+}
 
 test('word code: print on one device, type the words (without accents) on another', async ({ page, browser }) => {
   await page.goto(`lessons/00-how-to-use/1/`);
@@ -34,13 +66,71 @@ test('word code: print on one device, type the words (without accents) on anothe
   await b.goto(`restore/`);
   // Typed loosely: capitals, no accents, extra spaces.
   const typed = shown.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/ /g, '  ');
-  await b.getByLabel(t('restore.wordLabel')).fill(typed);
-  await b.getByRole('button', { name: t('restore.find') }).click();
-  await expect(b.getByRole('status')).toHaveText(t('restore.found'));
+  await typeWords(b, typed, 1);
   expect((await deviceLessons(b))['00-how-to-use']?.finishedAt).toBeTruthy();
 
   await b.getByLabel(t('restore.wordLabel')).fill('nothing here at all 11');
   await b.getByRole('button', { name: t('restore.find') }).click();
   await expect(b.locator('#words-error')).toHaveText(t('restore.notFound'));
   await other.close();
+});
+
+test('word code for a learner with many lessons: 70 lessons of 8 steps fit (the QR text, not a copy of everything)', async ({
+  page,
+  browser,
+}) => {
+  await page.goto(`lessons/00-how-to-use/done/`);
+  await page.goto(`lessons/01-email/1/`);
+  await addLessons(page, 70, 8); // as JSON about 9 KB: more than a word code once held
+  await page.goto(`card/`);
+  await page.getByRole('button', { name: t('card.wordMake') }).click();
+  const words = page.locator('[data-word-code]');
+  await expect(words).toHaveAttribute('data-code', /^[a-z]+(-[a-z]+){2}-\d{2}$/);
+  const shown = await words.innerText();
+
+  const other = await browser.newContext();
+  const b = await other.newPage();
+  await b.goto(`restore/`);
+  await typeWords(b, shown, 2); // the lessons of this site on the card
+  const lessons = await deviceLessons(b);
+  expect(lessons['00-how-to-use']?.finishedAt).toBeTruthy();
+  expect(lessons['01-email']?.seenSteps).toEqual([1]);
+  await other.close();
+});
+
+test('words kept before the server kept the card text still restore', async ({ browser }) => {
+  const other = await browser.newContext();
+  const b = await other.newPage();
+  // What an older backend stored: the progress itself, every date the day the card was made.
+  const day = '2026-12-01T00:00:00.000Z';
+  const kept = {
+    version: 1,
+    updatedAt: day,
+    lessons: { '00-how-to-use': { seenSteps: [1, 2], finishedAt: day, updatedAt: day }, '01-email': { seenSteps: [1], updatedAt: day } },
+  };
+  await b.route(`${backend}/api/ss/snapshot/find`, async (route) => {
+    const response = await route.fetch(); // the real answer (404: no such words), for its headers
+    await route.fulfill({ response, status: 200, contentType: 'application/json', body: JSON.stringify(kept) });
+  });
+  await b.goto(`restore/`);
+  await typeWords(b, 'obuolys kate saule 42', 2);
+  const lessons = await deviceLessons(b);
+  expect(lessons['00-how-to-use']?.finishedAt).toBeTruthy();
+  expect(lessons['01-email']?.seenSteps).toEqual([1]);
+  await other.close();
+});
+
+test('a backend from before the card text: the words fail with the plain message, the square code stays', async ({ page }) => {
+  await page.goto(`lessons/00-how-to-use/done/`);
+  // An older backend answers a card text with 400 "progress" (it wants the progress itself).
+  await page.route(`${backend}/api/ss/snapshot`, async (route) => {
+    if (route.request().method() !== 'POST') return route.continue();
+    const response = await route.fetch({ postData: JSON.stringify({ code: 'not a code' }) }); // stores nothing
+    await route.fulfill({ response, status: 400, contentType: 'application/json', body: JSON.stringify({ reason: 'progress' }) });
+  });
+  await page.goto(`card/`);
+  await page.getByRole('button', { name: t('card.wordMake') }).click();
+  await expect(page.locator('[data-word-code]')).toHaveText(t('card.wordFailed'));
+  await expect(page.locator('[data-qr] svg')).toBeVisible();
+  await expect(page.getByRole('button', { name: t('card.wordMake') })).toBeEnabled();
 });

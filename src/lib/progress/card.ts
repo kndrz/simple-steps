@@ -6,8 +6,8 @@
  *    steps as ranges. A long card writes finished lessons as one list, "f=0-21,30", so the
  *    progress of many hundred lessons still fits a QR code;
  *  - cards printed before lesson numbers were used ("v1~00-how-to-use=1-4!") still restore;
- *  - with the backend on, a word code ("apple-river-cloud-42") points to a stored copy,
- *    for typing on a device without a camera.
+ *  - with the backend on, a word code ("apple-river-cloud-42") points to a stored copy of the
+ *    same text (cardFromStore), for typing on a device without a camera.
  */
 import { encode } from 'uqr';
 import { type Variants, viewFor } from './devices';
@@ -161,6 +161,28 @@ export function decodeProgress(text: string, ids: readonly string[] = [], now = 
     add(id, steps, Boolean(m[3]));
   }
   return { version: 1, lessons, updatedAt: now };
+}
+
+/**
+ * What the server keeps for a word code → progress, read like a card link (decodeProgress):
+ * `{ card: "v2~…" }`, the card's QR text, or a copy stored before word codes kept that text,
+ * `{ version: 1, lessons: { id: { seenSteps, finishedAt? } } }`. Null for anything else.
+ */
+export function cardFromStore(stored: unknown, ids: readonly string[] = [], now = new Date().toISOString()): ProgressData | null {
+  if (!stored || typeof stored !== 'object') return null;
+  const { card, version, lessons } = stored as { card?: unknown; version?: unknown; lessons?: unknown };
+  if (typeof card === 'string') return decodeProgress(card, ids, now);
+  if (version !== 1 || !lessons || typeof lessons !== 'object' || Array.isArray(lessons)) return null;
+  const out: ProgressData['lessons'] = {};
+  for (const [id, l] of Object.entries(lessons as Record<string, unknown>)) {
+    const { seenSteps, finishedAt } = (l ?? {}) as { seenSteps?: unknown; finishedAt?: unknown };
+    if (!LESSON_ID.test(id) || !Array.isArray(seenSteps)) continue;
+    const steps = seenSteps.filter((n): n is number => Number.isInteger(n) && n >= 1 && n <= MAX_STEP);
+    const lesson: LessonProgress = { seenSteps: [...new Set(steps)].sort((a, b) => a - b), updatedAt: now };
+    if (finishedAt) lesson.finishedAt = now;
+    out[id] = lesson;
+  }
+  return { version: 1, lessons: out, updatedAt: now };
 }
 
 /**

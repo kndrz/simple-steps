@@ -16,10 +16,17 @@ test('BE-1: oversized bodies are refused before they are read', async () => {
   const junk = 'x'.repeat(20_000);
   expect((await post('/api/ss/code', { email: 'a@example.org', junk })).status).toBe(413);
   expect((await post('/api/ss/snapshot', { code: 'a-b-c-10', junk })).status).toBe(413);
-  // A card with too many steps for one lesson: a quick 400, not minutes of work.
+  // A word code keeps only a card's QR text: progress as JSON, a step out of range or a text
+  // longer than any card are a quick 400, and nothing is stored.
   const steps = Array.from({ length: 501 }, (_, i) => (i % 500) + 1);
-  const r = await post('/api/ss/snapshot', { code: 'obuolys-kate-saule-42', data: { version: 1, lessons: { x: { seenSteps: steps } } } });
-  expect(r.status).toBe(400);
+  for (const body of [
+    { code: 'obuolys-kate-saule-42', data: { version: 1, lessons: { x: { seenSteps: steps } } } },
+    { code: 'obuolys-kate-saule-42', card: 'v2~1=1-501' },
+    { code: 'obuolys-kate-saule-42', card: `v2~1=1${',1'.repeat(900)}` },
+  ]) {
+    expect((await post('/api/ss/snapshot', body)).status, JSON.stringify(body).slice(0, 60)).toBe(400);
+  }
+  expect((await post('/api/ss/snapshot/find', { code: 'obuolys-kate-saule-42' })).status).toBe(404);
 });
 
 test('BE-2: parallel wrong guesses never get more than 5 tries at one code', async () => {

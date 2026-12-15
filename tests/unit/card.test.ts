@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CARD_EASY,
   CARD_MAX,
+  cardFromStore,
   cardRows,
   decodeProgress,
   displayWordCode,
@@ -75,6 +76,44 @@ describe('progress card QR payload', () => {
     expect(decodeProgress('v1%25')).toBeNull();
     expect(decodeProgress(`v1~x=${'1,'.repeat(MAX_CARD_TEXT)}1`)).toBeNull();
     expect(decodeProgress(`v2~0=${'1,'.repeat(MAX_CARD_TEXT)}1`, ids)).toBeNull();
+  });
+
+  it('word codes: what the server keeps reads like a card link; copies kept before still restore', () => {
+    const now = '2027-01-01T00:00:00.000Z';
+    const text = encodeProgress(progress);
+    expect(cardFromStore({ card: text }, ids, now)).toEqual(decodeProgress(text, ids, now));
+    // A copy kept before word codes kept the card's text: progress by lesson id, every date the day it was made.
+    const old = {
+      version: 1,
+      updatedAt: '2026-12-13T00:00:00.000Z',
+      lessons: {
+        '00-how-to-use': { seenSteps: [1, 2, 3, 4], finishedAt: '2026-12-13T00:00:00.000Z', updatedAt: '2026-12-13T00:00:00.000Z' },
+        '01-email': { seenSteps: [3, 1, 2, 2, 0, 501, 1.5, '4'], updatedAt: '2026-12-13T00:00:00.000Z' },
+        'Not an id': { seenSteps: [1], updatedAt: '2026-12-13T00:00:00.000Z' },
+        '02-broken': { seenSteps: 'all' },
+      },
+    };
+    expect(cardFromStore(old, ids, now)).toEqual({
+      version: 1,
+      updatedAt: now,
+      lessons: {
+        '00-how-to-use': { seenSteps: [1, 2, 3, 4], finishedAt: now, updatedAt: now },
+        '01-email': { seenSteps: [1, 2, 3], updatedAt: now },
+      },
+    });
+    for (const bad of [
+      null,
+      'v2~0=1',
+      42,
+      [],
+      {},
+      { card: 7 },
+      { card: 'v9~x' },
+      { version: 2, lessons: {} },
+      { version: 1, lessons: [] },
+    ]) {
+      expect(cardFromStore(bad, ids), JSON.stringify(bad)).toBeNull();
+    }
   });
 
   it('keeps only lessons and steps this site has', () => {

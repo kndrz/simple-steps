@@ -82,14 +82,19 @@ describe('PocketBaseSync', () => {
     expect(t.storage.map.size).toBe(0);
   });
 
-  it('cards: save and load by word code (no login needed)', async () => {
-    const data = { version: 1, lessons: {}, updatedAt: 'now' };
+  it('cards: save and load by word code (no login needed): the card text, the same as the QR code', async () => {
+    const kept: Record<string, unknown> = {};
     const t = setup({
-      'POST /api/ss/snapshot': () => [201, { code: 'a-b-c-10' }],
-      'POST /api/ss/snapshot/find': (b) => (b.code === 'a-b-c-10' ? [200, data] : [404, { reason: 'unknown' }]),
+      'POST /api/ss/snapshot': (b) => {
+        kept[b.code] = { card: b.card };
+        return [201, { code: b.code }];
+      },
+      'POST /api/ss/snapshot/find': (b) => (kept[b.code] ? [200, kept[b.code]] : [404, { reason: 'unknown' }]),
     });
-    await t.sync.saveCard('a-b-c-10', data as any);
-    expect(await t.sync.loadCard('a-b-c-10')).toEqual(data);
+    await t.sync.saveCard('a-b-c-10', 'v2~0=1-4!');
+    expect(JSON.parse(String(t.calls[0]?.init.body))).toEqual({ code: 'a-b-c-10', card: 'v2~0=1-4!' });
+    expect(await t.sync.loadCard('a-b-c-10')).toEqual({ card: 'v2~0=1-4!' });
+    await expect(t.sync.loadCard('x-y-z-11')).rejects.toMatchObject({ reason: 'unknown' });
     // The code goes in the body, never in the URL (proxy and server logs keep URLs).
     expect(t.calls.every((c) => !c.url.includes('a-b-c-10'))).toBe(true);
   });

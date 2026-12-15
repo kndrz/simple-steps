@@ -12,9 +12,10 @@
  *   PUT    /api/ss/progress   ProgressData     → union of server + sent progress
  *   GET    /api/ss/export                      → everything we hold about this learner
  *   DELETE /api/ss/account                     → erase account + progress at once
- *   POST   /api/ss/snapshot   { code, data }   → store a progress card (no account needed)
- *   POST   /api/ss/snapshot/find { code }      → the stored progress for a word code
- *                                                (POST: the code never shows up in a URL or log)
+ *   POST   /api/ss/snapshot   { code, card }   → store a progress card's QR text (no account needed)
+ *   POST   /api/ss/snapshot/find { code }      → { card } for a word code ({ version: 1, lessons }
+ *                                                for cards stored before; POST: the code never
+ *                                                shows up in a URL or log)
  * Everything else PocketBase offers answers 404 to the public (operatorOnly in main.pb.js).
  */
 const core = require(`${__hooks}/lib/core.js`);
@@ -351,13 +352,9 @@ function createSnapshot(e) {
   const b = body(e);
   const code = core.normalizeWordCode(b.code);
   if (!code || !core.isNewWordCode(code)) return e.json(400, { reason: 'code' });
-  let data;
-  try {
-    data = core.stripCardTimes(core.cleanProgress(b.data, nowMs()), nowMs());
-  } catch (err) {
-    return e.json(400, { reason: 'progress' });
-  }
-  if (JSON.stringify(data).length > core.MAX_SNAPSHOT_BYTES) return e.json(413, { reason: 'too-much' });
+  // The same text as the card's QR code (at most core.CARD_MAX characters), never anything else.
+  const card = core.cleanCardText(b.card);
+  if (card === null) return e.json(400, { reason: 'progress' });
   try {
     app.findFirstRecordByFilter('snapshots', 'code = {:code}', { code: code });
     return e.json(409, { reason: 'taken' });
@@ -366,7 +363,7 @@ function createSnapshot(e) {
   }
   const rec = new Record(app.findCollectionByNameOrId('snapshots'));
   rec.set('code', code);
-  rec.set('data', data);
+  rec.set('data', { card: card });
   rec.set('used_at', core.pbDate(nowMs()));
   try {
     app.save(rec);
