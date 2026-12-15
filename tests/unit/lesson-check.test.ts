@@ -374,6 +374,51 @@ describe('lesson checks', () => {
     );
     // A lesson with only its short version still has its first page: compared too.
     expect(found(lesson({ explain }), lesson({ draft: true, steps: [] }))[0]).toContain('the lesson has no explanation');
+    // A diagram of the kit is the same in every language too: its layout and its parts.
+    const flow = { diagram: 'flow', parts: ['you', 'key', 'door-open'], alt: 'A key opens a door.', lines: ['One.', 'Two.'] };
+    const translated = { ...flow, alt: 'Una llave abre una puerta.', lines: ['Uno.', 'Dos.'] };
+    expect(found(lesson({ explain: flow }), lesson({ explain: translated }))).toEqual([]);
+    expect(found(lesson({ explain: flow }), lesson({ explain: { ...translated, parts: ['you', 'key', 'lock'] } }))[0]).toContain(
+      'the explanation diagram',
+    );
+    expect(found(lesson({}, { explain: flow }), lesson({}, { explain }))[0]).toContain(
+      'step 1 has the explanation drawing media/shared/a.svg',
+    );
+  });
+
+  it('"Explain it simply" with a diagram of the kit: the layout reads only its own parts', () => {
+    const base = { alt: 'A key opens a door.', lines: ['One.', 'Two.'] };
+    const good = [
+      { diagram: 'flow', parts: ['you', { show: 'key', look: 'amber' }, { show: 'door-open', mark: 'tick' }] },
+      { diagram: 'cycle', parts: ['you', 'message-square', 'helper'] },
+      { diagram: 'compare', left: { parts: ['key', 'lock'], mark: 'cross' }, right: [{ show: 'key-round', look: 'amber' }] },
+      { diagram: 'before-after', before: ['scroll-text'], after: { parts: ['sticky-note'], mark: 'tick' } },
+      {
+        diagram: 'what-goes-where',
+        rows: [
+          { thing: 'newspaper', place: 'helper', mark: 'tick' },
+          { thing: 'credit-card', place: 'helper' },
+        ],
+      },
+      { diagram: 'layers', layers: [['lock', 'smartphone'], ['door-closed']] },
+    ];
+    for (const d of good)
+      expect(run(lesson({ explain: { ...base, ...d } }, { explain: { ...base, ...d } })), JSON.stringify(d)).toEqual([]);
+    for (const bad of [
+      { diagram: 'flow', parts: ['you', 'key'], image: 'media/shared/a.svg' }, // both pictures
+      {}, // no picture
+      { diagram: 'flow' }, // its parts missing
+      { diagram: 'flow', parts: ['you', 'key'], rows: [] }, // a field of another layout
+      { image: 'media/shared/a.svg', parts: ['you', 'key'] }, // parts without a diagram
+      { diagram: 'cycle', parts: ['you', 'key'] }, // a cycle of two
+      { diagram: 'flow', parts: ['you', 'key', 'lock', 'door-open', 'house'] }, // too many
+      { diagram: 'flow', parts: ['you', 'dragon'] }, // not in the kit
+      { diagram: 'flow', parts: ['you', { show: 'key', look: 'red' }] }, // not a look
+      { diagram: 'flow', parts: ['you', { show: 'key', label: 'Key' }] }, // no words in a diagram
+      { diagram: 'map', parts: ['you', 'key'] }, // not a layout
+    ]) {
+      expect(() => lesson({ explain: { ...base, ...bad } }), JSON.stringify(bad)).toThrow();
+    }
   });
 
   it('text helpers', () => {

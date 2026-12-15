@@ -25,17 +25,169 @@ const video = z
   .refine((v) => v.mp4 || v.webm, 'a video needs an mp4 or a webm file');
 
 /**
- * "Explain it simply": the same idea as an everyday comparison, opened on request (DESIGN.md,
- * "Explain-simply illustrations"). Optional on a lesson and on any step.
+ * The diagram kit of "Explain it simply" (DESIGN.md, "Diagram kit"): six layouts drawn from a few
+ * plain parts, so nobody has to draw by hand. src/lib/diagram.ts draws them.
  */
-export const explainSchema = z.object({
-  /** A wordless drawing under public/media/shared/: one SVG file for every language. */
-  image: publicPath.regex(/^media\/shared\/[\w./-]+\.svg$/, 'a wordless SVG drawing under media/shared/ (the same file in every language)'),
-  /** What the drawing shows, in the lesson's language. */
-  alt: z.string().min(1),
-  /** The comparison in 2 to 4 short everyday sentences; **bold** is allowed. */
-  lines: z.array(z.string().min(1)).min(2).max(4),
+export const DIAGRAM_KINDS = ['flow', 'compare', 'before-after', 'what-goes-where', 'layers', 'cycle'] as const;
+export type DiagramKind = (typeof DIAGRAM_KINDS)[number];
+
+/** The game-piece people of the drawings: you (blue), a helper or a program (amber), someone else, a stranger in a cap. */
+export const DIAGRAM_PEOPLE = ['you', 'helper', 'someone', 'stranger'] as const;
+
+/**
+ * The things a diagram may show: Lucide icons (design library IC-01), by their Lucide name. A short
+ * list on purpose, so the same thing is always drawn the same way. Add one here when a lesson needs
+ * it (a plain object, never a logo, a flag, money or a hand gesture: DESIGN.md).
+ */
+export const DIAGRAM_ICONS = [
+  'archive',
+  'book-open',
+  'bookmark',
+  'building',
+  'calendar',
+  'camera',
+  'clock',
+  'credit-card',
+  'door-closed',
+  'door-open',
+  'eye',
+  'eye-off',
+  'file-text',
+  'files',
+  'folder',
+  'folder-lock',
+  'globe',
+  'hammer',
+  'hourglass',
+  'house',
+  'inbox',
+  'key',
+  'key-round',
+  'laptop',
+  'list-checks',
+  'lock',
+  'lock-open',
+  'mail',
+  'mail-open',
+  'mailbox',
+  'message-circle',
+  'message-square',
+  'newspaper',
+  'notebook-pen',
+  'package',
+  'pen-line',
+  'phone',
+  'printer',
+  'puzzle',
+  'receipt',
+  'scroll-text',
+  'search',
+  'send',
+  'shield-check',
+  'shopping-basket',
+  'smartphone',
+  'sticky-note',
+  'store',
+  'ticket',
+  'toolbox',
+  'trash',
+  'wallet',
+  'wrench',
+] as const;
+export type DiagramIcon = (typeof DIAGRAM_ICONS)[number];
+
+/** How a part looks: `amber` is what the explanation is about, `blue` is yours, `dashed` is not there (not kept, not sent). */
+export const DIAGRAM_LOOKS = ['plain', 'amber', 'blue', 'dashed'] as const;
+/** A round badge on a part or a side: a green tick (right, safe) or a red cross (wrong, lost). */
+export const DIAGRAM_MARKS = ['tick', 'cross'] as const;
+
+const partName = z.enum([...DIAGRAM_PEOPLE, ...DIAGRAM_ICONS], {
+  error: `a person (${DIAGRAM_PEOPLE.join(', ')}) or an icon of the kit (src/lib/schema.ts › DIAGRAM_ICONS)`,
 });
+/** One thing in a diagram: a name alone (`key`, `you`), or the name with a look and a mark. */
+const diagramPart = z.union([
+  partName,
+  z.strictObject({ show: partName, look: z.enum(DIAGRAM_LOOKS).optional(), mark: z.enum(DIAGRAM_MARKS).optional() }),
+]);
+export type DiagramPart = z.infer<typeof diagramPart>;
+const parts = (min: number, max: number) => z.array(diagramPart).min(min).max(max);
+/** One side of `compare` or `before-after`: one to three parts, and a badge for the whole side. */
+const diagramSide = z.union([parts(1, 3), z.strictObject({ parts: parts(1, 3), mark: z.enum(DIAGRAM_MARKS).optional() })]);
+export type DiagramSide = z.infer<typeof diagramSide>;
+
+/** Which fields each layout reads (the rest must be left out). */
+export const DIAGRAM_FIELDS: Record<DiagramKind, readonly string[]> = {
+  flow: ['parts'],
+  cycle: ['parts'],
+  compare: ['left', 'right'],
+  'before-after': ['before', 'after'],
+  'what-goes-where': ['rows'],
+  layers: ['layers'],
+};
+
+/**
+ * "Explain it simply": the same idea as an everyday comparison, opened on request (DESIGN.md,
+ * "Explain-simply illustrations"). Optional on a lesson and on any step. The picture is either a
+ * drawn scene (`image:`) or a diagram of the kit (`diagram:` and its parts); both are wordless and
+ * the same in every language.
+ */
+export const explainSchema = z
+  .strictObject({
+    /** A wordless drawing under public/media/shared/: one SVG file for every language. */
+    image: publicPath
+      .regex(/^media\/shared\/[\w./-]+\.svg$/, 'a wordless SVG drawing under media/shared/ (the same file in every language)')
+      .optional(),
+    /** Or a diagram of the kit: its layout, then the parts that layout reads. */
+    diagram: z.enum(DIAGRAM_KINDS).optional(),
+    /** flow (2 to 4, left to right) and cycle (3 or 4, clockwise from the top). */
+    parts: parts(2, 4).optional(),
+    /** compare: two sides, usually the wrong way and the right way. */
+    left: diagramSide.optional(),
+    right: diagramSide.optional(),
+    /** before-after: what it was, an arrow, what it becomes. */
+    before: diagramSide.optional(),
+    after: diagramSide.optional(),
+    /** what-goes-where: 2 or 3 rows of "this thing → that place", each with an optional badge. */
+    rows: z
+      .array(z.strictObject({ thing: diagramPart, place: diagramPart, mark: z.enum(DIAGRAM_MARKS).optional() }))
+      .min(2)
+      .max(3)
+      .optional(),
+    /** layers: 2 to 4 layers from the top down, each with one to three parts. */
+    layers: z.array(parts(1, 3)).min(2).max(4).optional(),
+    /** What the picture shows, in the lesson's language. */
+    alt: z.string().min(1),
+    /** The comparison in 2 to 4 short everyday sentences; **bold** is allowed. */
+    lines: z.array(z.string().min(1)).min(2).max(4),
+  })
+  .superRefine((e, ctx) => {
+    if (!e.image === !e.diagram) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'an explanation has a picture: either image: (a drawn scene) or diagram: (the kit), not both',
+      });
+      return;
+    }
+    const kind = e.diagram;
+    const wanted: readonly string[] = kind ? DIAGRAM_FIELDS[kind] : [];
+    for (const field of ['parts', 'left', 'right', 'before', 'after', 'rows', 'layers'] as const) {
+      const has = e[field] !== undefined;
+      if (has && !wanted.includes(field)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [field],
+          message: kind
+            ? `diagram: ${kind} does not use ${field}: (it reads ${wanted.join(', ')})`
+            : `${field}: belongs to a diagram, not to image:`,
+        });
+      } else if (!has && wanted.includes(field)) {
+        ctx.addIssue({ code: 'custom', path: [field], message: `diagram: ${kind} needs ${field}:` });
+      }
+    }
+    if (kind === 'cycle' && e.parts && e.parts.length < 3) {
+      ctx.addIssue({ code: 'custom', path: ['parts'], message: 'a cycle needs 3 or 4 parts' });
+    }
+  });
 
 /** A short lowercase name, e.g. "start" or "work". */
 const slug = z.string().regex(/^[a-z0-9-]+$/, 'lowercase letters, numbers and "-" only');

@@ -200,7 +200,8 @@ export function checkLesson({ lang, folder, lesson, body }: LessonInput, ctx: Ch
     );
   };
 
-  // "Explain it simply": the drawing exists, its description and its lines are as plain as the rest.
+  // "Explain it simply": the drawing exists (a diagram is drawn from its parts), its description and
+  // its lines are as plain as the rest.
   const explain = (where: string, e: Explain | undefined) => {
     if (!e) return;
     media(`${where} › drawing`, e.image);
@@ -346,8 +347,16 @@ export function curriculumShape(lesson: Lesson): Record<'level' | 'ai-stage' | '
   };
 }
 
-/** The drawing of an "Explain it simply" panel (a shared file, so the whole path counts), or that there is none. */
-const explainShape = (e: Explain | undefined) => (e ? `the explanation drawing ${e.image}` : 'no explanation');
+/**
+ * The picture of an "Explain it simply" panel: a drawn scene (a shared file, so the whole path
+ * counts) or a diagram of the kit (its layout and parts, which are the same in every language).
+ */
+function explainShape(e: Explain | undefined): string {
+  if (!e) return 'no explanation';
+  if (e.image) return `the explanation drawing ${e.image}`;
+  const { diagram, parts, left, right, before, after, rows, layers } = e;
+  return `the explanation diagram ${JSON.stringify({ diagram, parts, left, right, before, after, rows, layers })}`;
+}
 
 /**
  * Rules across languages for one lesson id: the source of a translation exists, every language
