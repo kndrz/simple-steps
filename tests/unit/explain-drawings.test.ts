@@ -70,12 +70,12 @@ describe('"Explain it simply" drawings', () => {
     expect(style).toContain('#eeeeec'); // the ink turns light
   });
 
-  it('every explanation of a lesson uses a drawing from this folder', () => {
+  it('every explanation of a lesson with a drawn scene uses a drawing from this folder', () => {
     for (const lang of contentLangs()) {
       for (const id of lessonIds(lang)) {
         const lesson = lessonSchema.parse(readLesson(lang, id).data) as Lesson;
         for (const e of [lesson.explain, ...lesson.steps.map((s) => s.explain)]) {
-          if (e) expect(e.image, `${lang}/${id}`).toMatch(/^media\/shared\/explain\/[a-z0-9-]+\.svg$/);
+          if (e?.image) expect(e.image, `${lang}/${id}`).toMatch(/^media\/shared\/explain\/[a-z0-9-]+\.svg$/);
         }
       }
     }
@@ -86,7 +86,7 @@ describe('"Explain it simply" drawings', () => {
     for (const lang of contentLangs()) {
       for (const id of lessonIds(lang)) {
         const lesson = lessonSchema.parse(readLesson(lang, id).data) as Lesson;
-        for (const e of [lesson.explain, ...lesson.steps.map((s) => s.explain)]) if (e) used.add(e.image.split('/').pop() ?? '');
+        for (const e of [lesson.explain, ...lesson.steps.map((s) => s.explain)]) if (e?.image) used.add(e.image.split('/').pop() ?? '');
       }
     }
     expect(files.filter((f) => !used.has(f))).toEqual([]);

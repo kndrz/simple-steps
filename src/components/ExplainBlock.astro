@@ -1,10 +1,13 @@
 ---
 /**
- * The inside of "Explain it simply": a heading, a wordless drawing every language shares and the
+ * The inside of "Explain it simply": a heading, a wordless picture every language shares and the
  * same idea in 2 to 4 everyday sentences. Used by the panel (ExplainSimply.astro) and, always
- * open, by the print sheet. The style of the drawings: DESIGN.md, "Explain-simply illustrations".
+ * open, by the print sheet. The picture is a drawn scene (an SVG file, `image:`) or a diagram of
+ * the kit (`diagram:`), drawn here inline so it can build up when its sheet opens (player.css).
+ * The style of both: DESIGN.md, "Explain-simply illustrations".
  */
 import { fill, renderInline, type LocalizedLesson } from '../lib/content';
+import { diagramSvg } from '../lib/diagram';
 import { makeT } from '../lib/i18n';
 import { imageSize } from '../lib/image-size';
 import type { Explain } from '../lib/schema';
@@ -23,10 +26,12 @@ const { explain, lesson, lang, titleId, level = 2 } = Astro.props;
 const t = makeT(lang);
 const Heading = `h${level}` as 'h2' | 'h3';
 const labelLang = lesson.fallback ? lang : undefined;
-const size = imageSize(`public/${explain.image}`); // so nothing jumps when the drawing loads
+const alt = fill(explain.alt, lesson.lang, lesson.source);
+const diagram = diagramSvg(explain, alt, { className: 'explain-drawing diagram' });
+const size = explain.image ? imageSize(`public/${explain.image}`) : undefined; // so nothing jumps when the drawing loads
 ---
 <Heading class="explain-title" id={titleId} tabindex={titleId ? -1 : undefined} lang={labelLang}>{t('explain.title')}</Heading>
-<img class="explain-drawing" src={asset(explain.image)} alt={fill(explain.alt, lesson.lang, lesson.source)} width={size?.width} height={size?.height} loading="lazy" decoding="async" />
+{diagram ? <Fragment set:html={diagram} /> : <img class="explain-drawing" src={asset(explain.image ?? '')} alt={alt} width={size?.width} height={size?.height} loading="lazy" decoding="async" />}
 <div class="explain-lines">
   {explain.lines.map((line) => <p set:html={renderInline(line, lesson.lang, lesson.source)} />)}
 </div>
