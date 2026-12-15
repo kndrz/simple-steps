@@ -42,6 +42,16 @@ if [ -z "$image" ]; then
   fi
 fi
 
+# A node_modules symlink (a worktree borrowing another checkout's packages for fast host runs)
+# points nowhere inside the container, so the tmpfs below cannot be mounted on it. Set the link
+# aside while the container runs and put it back afterwards.
+link=""
+if [ -L node_modules ]; then
+  link="$(readlink node_modules)"
+  rm node_modules
+  echo "in-container: node_modules is a link to $link; set aside while the container runs" >&2
+  trap 'rmdir node_modules 2>/dev/null; ln -sfn "$link" node_modules' EXIT
+fi
 # The tmpfs below needs a mount point; made here, so it belongs to you (not to the engine's root).
 mkdir -p node_modules
 
@@ -69,4 +79,8 @@ if [ -t 0 ] && [ -t 1 ]; then
   args+=(-it)
 fi
 
-exec "$engine" "${args[@]}" "$image" "$@"
+if [ -n "$link" ]; then
+  "$engine" "${args[@]}" "$image" "$@"
+else
+  exec "$engine" "${args[@]}" "$image" "$@"
+fi
