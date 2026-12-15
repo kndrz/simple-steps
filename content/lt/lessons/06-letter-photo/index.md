@@ -6,8 +6,11 @@
 # - Where to report a scam in Lithuania: police, epolicija.lt or 112
 #   (https://policija.lrv.lt/lt/naujienos/pranesk-apie-sukciavima/, 2026-04-23); attempts: NKSC form
 #   https://www.nksc.lt/pranesti.html or short number 1843 (https://www.nksc.lt/kontaktai.html).
-# - Sending a photo while logged out of ChatGPT is not confirmed by OpenAI, so step 3 says the app may ask to log in.
-# - Every picture is a wordless drawing (public/media/shared/ai/); real pictures are an option: capture/manual/06-letter-photo.md.
+# - "On mobile web, you can also attach photos before signing in"; the + icon, then "Add photos & files"
+#   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq, read 2026-12-15). The app and
+#   a computer may ask to log in (step 3 tip).
+# - Steps 3 to 5 are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
+#   the others wordless drawings (public/media/shared/ai/); real pictures are an option: capture/manual/06-letter-photo.md.
 # Country: step 6 tip (where to report a scam in Lithuania: the police, 112, the cyber security centre's 1843). A fork rewrites it.
 id: 06-letter-photo
 status: published
@@ -53,13 +56,13 @@ steps:
       alt: Telefonas laikomas tiesiai virš lapo, gulinčio ant stalo. Jo ekrane telpa visas lapas. Saulė rodo, kad vieta šviesi.
   - title: Pridėkite nuotrauką prie klausimo
     text: |
-      Atidarykite DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Šalia teksto laukelio paspauskite pliuso ženklą (**+**).
+      Atidarykite DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Šalia teksto laukelio paspauskite pliuso ženklą (**+**), tada nuotraukų ir failų pridėjimą (**Add photos & files**).
 
       Pasirinkite ką tik padarytą nuotrauką.
     image:
-      src: media/shared/ai/chat-plus.svg
-      alt: DI programėlės teksto laukelis. Jo kairėje apibrėžtas pliuso ženklas.
-    tip: Nuotraukai nusiųsti programėlė gali paprašyti prisijungti. Tam reikia [el. pašto adreso](lesson:01-email).
+      src: media/shared/chatgpt/phone-plus.svg
+      alt: 'Telefonas, jo naršyklėje atidarytas „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: teksto laukelio kairėje apibrėžtas pliuso ženklas.'
+    tip: Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. „ChatGPT“ programėlė ir kompiuteris gali paprašyti prisijungti. Tam reikia [el. pašto adreso](lesson:01-email).
   - title: Paklauskite, ko iš jūsų norima
     text: |
       Teksto laukelyje parašykite:
@@ -68,8 +71,8 @@ steps:
 
       Paspauskite mygtuką su rodykle ir palaukite atsakymo.
     image:
-      src: media/shared/ai/chat-photo-question.svg
-      alt: Nuotrauka pridėta teksto laukelyje. Skaičiumi 1 pažymėtas po ja parašytas klausimas, skaičiumi 2 – apvalus mygtukas su rodykle.
+      src: media/shared/chatgpt/phone-photo-question.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: nuotrauka teksto laukelyje, po ja klausimas (1) ir apvalus siuntimo mygtukas su rodykle (2).'
   - title: Klauskite, kol bus aišku
     text: |
       Ko nors nesupratote? Klauskite toliau. Pavyzdžiui:
@@ -78,8 +81,8 @@ steps:
       - Kas bus, jei nieko nedarysiu?
       - Kam turiu skambinti?
     image:
-      src: media/shared/ai/chat-ask-more.svg
-      alt: DI atsakymas ir apačioje – teksto laukelis dar vienam klausimui. Laukelis apibrėžtas.
+      src: media/shared/chatgpt/phone-ask-more.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų nuotrauka ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'
     tip: DI nuo klausimų nepavargsta. Klauskite tiek kartų, kiek reikia.
   - title: Pasitikrinkite datas ir sumas
     text: |
@@ -92,5 +95,7 @@ steps:
     tip: Laiškas ragina skubiai mokėti arba prašo kodų? Tai gali būti sukčiai. Praneškite policijai ([epolicija.lt](https://www.epolicija.lt) arba 112) arba Nacionaliniam kibernetinio saugumo centrui trumpuoju numeriu 1843.
 ---
 Tinka bet koks spausdintas laiškas: sąskaita, įstaigos pranešimas, draudimo ar banko laiškas.
+
+Paveikslėliuose – „ChatGPT“ telefono naršyklėje, nupieštas be užrašų. Kitų DI programėlių mygtukai tie patys ir beveik tose pačiose vietose.
 
 DI paaiškina, kas parašyta. Ką daryti – sprendžiate jūs.

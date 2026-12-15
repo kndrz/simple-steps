@@ -1,9 +1,10 @@
 ---
 # Facts checked 2026-12-14 (not learner text):
-# - Sending a photo while logged out of ChatGPT is not confirmed by OpenAI
-#   (https://help.openai.com/en/articles/9125172-how-can-i-use-chatgpt-without-an-account), so step 3
-#   says the app may ask to log in.
-# - Every picture is a wordless drawing (public/media/shared/ai/); real pictures are an option: capture/manual/06-letter-photo.md.
+# - "On mobile web, you can also attach photos before signing in"; the + icon, then "Add photos & files"
+#   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq, read 2026-12-15). The app and
+#   a computer may ask to log in (step 3 tip).
+# - Steps 3 to 5 are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
+#   the others wordless drawings (public/media/shared/ai/); real pictures are an option: capture/manual/06-letter-photo.md.
 # Translators: the tip of step 6 is a country fact. Replace the sentence in brackets with where people
 # in your country report a scam (police, national cyber security centre) and the phone number.
 # Country: step 6 tip (the sentence in brackets is a placeholder: say where to report a scam in your country).
@@ -51,13 +52,13 @@ steps:
       alt: A phone held flat above a sheet of paper on a table. The whole sheet fits on the phone's screen. A sun shows that the place is bright.
   - title: Add the photo to your question
     text: |
-      Open the AI app, as in [the first question lesson](lesson:05-first-ai-question). Next to the text field, press the plus sign (**+**).
+      Open the AI app, as in [the first question lesson](lesson:05-first-ai-question). Next to the text field, press the plus sign (**+**), then **Add photos & files**.
 
       Choose the photo you have just taken.
     image:
-      src: media/shared/ai/chat-plus.svg
-      alt: The text field of the AI app. The plus sign at its left end is circled.
-    tip: To send a photo, the app may ask you to log in. For that you need [an email address](lesson:01-email).
+      src: media/shared/chatgpt/phone-plus.svg
+      alt: 'A phone with ChatGPT open in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: the plus sign at the left end of the text field is circled.'
+    tip: In a phone's browser you can add a photo without an account. The ChatGPT app and a computer may ask you to log in. For that you need [an email address](lesson:01-email).
   - title: Ask what it wants from you
     text: |
       In the text field, write:
@@ -66,8 +67,8 @@ steps:
 
       Press the button with the arrow and wait for the answer.
     image:
-      src: media/shared/ai/chat-photo-question.svg
-      alt: The photo is added to the text field. The number 1 marks the question written under it, the number 2 the round button with the arrow.
+      src: media/shared/chatgpt/phone-photo-question.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send key with the arrow (2).'
   - title: Keep asking until it is clear
     text: |
       Something you did not understand? Ask again. For example:
@@ -76,8 +77,8 @@ steps:
       - What happens if I do nothing?
       - Who do I have to call?
     image:
-      src: media/shared/ai/chat-ask-more.svg
-      alt: An answer from AI and, at the bottom, the text field for one more question. The field is circled.
+      src: media/shared/chatgpt/phone-ask-more.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top: your photo and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
     tip: AI never gets tired of questions. Ask as many times as you need.
   - title: Check the dates and amounts
     text: |
@@ -90,5 +91,7 @@ steps:
     tip: 'A letter that pushes you to pay fast, or asks for codes, can be a scam. (Adapt for your country: say here where to report a scam and give the phone number.)'
 ---
 Any printed letter works: a bill, a notice from an office, a letter from an insurer or a bank.
+
+The app in the pictures is ChatGPT in a phone's browser, drawn without its words. Other AI apps have the same buttons in much the same places.
 
 AI explains what the letter says. What to do about it is your decision.

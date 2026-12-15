@@ -1,13 +1,16 @@
 # Lesson 6 (photo of a letter: ask AI): real pictures (optional)
 
-Every step shows a wordless drawing, the same in every language (`public/media/shared/ai/`): a
-letter with covered lines, a phone above a sheet, a generic AI app. The lesson is complete with
+Every step shows a drawing, the same in every language: steps 1, 2 and 6 wordless drawings
+(`public/media/shared/ai/`: a letter with covered lines, a phone above a sheet, the answer checked
+against the letter), steps 3 to 5 ChatGPT in a phone's browser (chatgpt.com at the top,
+`public/media/shared/chatgpt/phone-*.svg`), each with the spot marked. The lesson is complete with
 them.
 
-**Optional:** a person can replace a drawing with a real picture, once per language (pictures 1, 2
-and 6 have no words in them and can be shared by every language). Two are of real things (a sheet
-of paper, a phone above it) and four are screens of the AI app the lesson names; none can be made
-by a script. The list below says what each one must show.
+**Real screenshot later (by a person)** for steps 3 to 5, and **real photo later (by a person)**
+for steps 1, 2 and 6, once per language (pictures 1, 2 and 6 have no words in them and can be shared
+by every language). Two are of real things (a sheet of paper, a phone above it) and three are
+screens of ChatGPT (it answers a script with a check for robots); none can be made by a script.
+The list below says what each one must show.
 
 ## Rules
 
@@ -25,14 +28,15 @@ The rules for every picture: [README.md](README.md). For this lesson also:
 |---|---|---|---|
 | `public/media/<lang>/06-letter-photo/1.webp` | The sheet on a table, a slip of paper covering a few lines | the slip (ring) | every readable word |
 | `public/media/<lang>/06-letter-photo/2.webp` | A phone held straight above the sheet, the whole sheet on its screen | nothing, or the phone (ring) | every readable word |
-| `public/third-party/<lang>/06-letter-photo/3.webp` | The AI app's text field | the plus sign next to the field (ring + arrow) | account name |
+| `public/third-party/<lang>/06-letter-photo/3.webp` | ChatGPT's text field, chatgpt.com at the top | the plus sign next to the field (ring + arrow) | account name |
 | `public/third-party/<lang>/06-letter-photo/4.webp` | The photo added to the message, the question typed under it | the question (number 1), the send button (number 2) | account name |
 | `public/third-party/<lang>/06-letter-photo/5.webp` | The start of the answer and one more question under it | the new question (ring) | account name |
 | `public/media/<lang>/06-letter-photo/6.webp` | The sheet and, next to it, the phone with the answer | the amount or date on the sheet (ring) | every readable word but the marked number |
 
-Words to read off the screen and check in the lesson text: step 3 calls the button a plus sign
-(**+**). If the app shows another sign (a paper clip, a camera), change the text of step 3. If the
-app let you send the photo without logging in, shorten the tip of step 3 to say so.
+Words to read off the screen and check in the lesson text: step 3 names the plus sign (**+**) and
+**Add photos & files**, as OpenAI's help page does; write the line as the screen shows it in this
+language. The tip of step 3 says that a phone's browser takes a photo without an account (OpenAI's
+help page, 2026-12-15): check it, and say so if the screen asks you to log in.
 
 ## For each file
 
