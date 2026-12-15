@@ -178,6 +178,10 @@ if (existsSync(join(dist, 'sitemap.xml'))) {
     'sitemap lacks a lesson at the fork address',
   );
   must(sitemap.includes('<loc>https://pasos-fork.example/pasos/en/</loc>'), 'sitemap lacks the English home');
+  for (const path of ['lessons/topics/', 'levels/', 'where/']) {
+    must(sitemap.includes(`<loc>https://pasos-fork.example/pasos/${path}</loc>`), `sitemap lacks /pasos/${path}`);
+  }
+  must(!sitemap.includes('/pasos/where/2/'), 'sitemap lists a question after the first of "Where do I start?"');
   must(!sitemap.includes('/progress/'), 'sitemap lists a device-only page');
 }
 must(read('robots.txt').includes('Sitemap: https://pasos-fork.example/pasos/sitemap.xml'), 'robots.txt does not name the sitemap');
@@ -198,27 +202,71 @@ must(
 );
 must(/href="\/pasos\/lessons\/" data-skip/.test(read('start/index.html')), 'the start question cannot be skipped');
 must(existsSync(join(dist, 'who/index.html')), 'no "who is learning" page');
-// Tracks and short versions come from content/es/ (copied from the English template). A track
-// without lessons is not shown.
+// Levels, tracks and short versions come from content/es/ (copied from the English template). The
+// lessons list and home go level by level, the list by topic track by track; a level or a track
+// without lessons is not shown and has no page.
+const frontMatter = (key) =>
+  new Set(
+    readdirSync(join(work, 'content/es/lessons')).map(
+      (id) => readFileSync(join(work, 'content/es/lessons', id, 'index.md'), 'utf8').match(new RegExp(`^${key}: (\\S+)$`, 'm'))?.[1],
+    ),
+  );
 const groups = parse(readFileSync(join(work, 'content/es/groups.yaml'), 'utf8')).groups;
-const usedTracks = new Set(
-  readdirSync(join(work, 'content/es/lessons')).map(
-    (id) => readFileSync(join(work, 'content/es/lessons', id, 'index.md'), 'utf8').match(/^group: (\S+)$/m)?.[1],
-  ),
-);
+const usedTracks = frontMatter('group');
 must(
   groups.some((g) => usedTracks.has(g.id)),
   'no track of content/es/groups.yaml has lessons',
 );
+const topics = existsSync(join(dist, 'lessons/topics/index.html')) ? read('lessons/topics/index.html') : '';
+must(topics, 'no list of lessons by topic (lessons/topics/)');
 for (const g of groups) {
-  const listed = read('lessons/index.html').includes(`id="group-${g.id}"`);
-  if (usedTracks.has(g.id)) {
-    must(listed, `lessons list lacks the track "${g.id}"`);
-    must(read('index.html').includes(g.title), `home does not name the track "${g.title}"`);
+  const listed = topics.includes(`id="group-${g.id}"`);
+  if (usedTracks.has(g.id)) must(listed, `the list by topic lacks the track "${g.id}"`);
+  else must(!listed, `the list by topic shows the track "${g.id}", which has no lessons`);
+}
+const levels = parse(readFileSync(join(work, 'content/es/levels.yaml'), 'utf8')).levels;
+const usedLevels = frontMatter('level');
+must(
+  levels.some((l) => usedLevels.has(l.id)),
+  'no level of content/es/levels.yaml has lessons',
+);
+for (const l of levels) {
+  const listed = read('lessons/index.html').includes(`id="level-${l.id}"`);
+  const page = existsSync(join(dist, `levels/${l.id}/index.html`));
+  if (usedLevels.has(l.id)) {
+    must(listed, `lessons list lacks the level "${l.id}"`);
+    must(page, `no page for the level "${l.id}"`);
+    must(read('index.html').includes(l.title), `home does not name the level "${l.title}"`);
+    must(read('levels/index.html').includes(`href="/pasos/levels/${l.id}/"`), `the levels page does not link to "${l.id}"`);
   } else {
-    must(!listed, `lessons list shows the track "${g.id}", which has no lessons`);
+    must(!listed && !page, `the level "${l.id}" has no lessons but is shown`);
   }
 }
+// "Where do I start?": one page per question, plain links to the next one and to the levels.
+const questions = levels.reduce((n, l) => n + (l.questions?.length ?? 0), 0);
+must(questions >= 2, 'content/es/levels.yaml has too few questions for "Where do I start?"');
+for (let n = 1; n <= questions; n++) {
+  const where = n === 1 ? 'where/index.html' : `where/${n}/index.html`;
+  must(existsSync(join(dist, where)), `no "Where do I start?" page ${where}`);
+  if (!existsSync(join(dist, where))) continue;
+  must(/href="\/pasos\/levels\/[^"/]+\/" data-answer="no"/.test(read(where)), `${where}: "No" does not lead to a level of the fork`);
+  const yes =
+    n < questions ? `href="/pasos/where/${n + 1}/" data-answer="yes"` : `href="/pasos/levels/${levels.at(-1).id}/" data-answer="yes"`;
+  must(read(where).includes(yes), `${where}: "Yes" does not lead on (${yes})`);
+}
+must(!existsSync(join(dist, `where/${questions + 1}`)), 'a "Where do I start?" page beyond the last question');
+must(
+  read('lessons/index.html').includes('href="/pasos/where/"') && read('index.html').includes('href="/pasos/where/"'),
+  'the lessons list or home does not link to "Where do I start?"',
+);
+must(
+  existsSync(join(dist, 'en/levels/index.html')) && existsSync(join(dist, 'en/where/index.html')),
+  'English lacks the levels or "Where do I start?"',
+);
+must(
+  existsSync(join(dist, 'es/levels/index.html')) && read('es/levels/index.html').includes('url=/pasos/levels/'),
+  'old /pasos/es/levels/ does not forward to /pasos/levels/',
+);
 must(
   (read('index.html').match(/data-home-lesson/g) ?? []).length === readdirSync(join(work, 'content/es/lessons')).length,
   'home does not link to every lesson',
