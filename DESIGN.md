@@ -154,9 +154,12 @@ idea with nothing to press is the only exception.
 
 - A key sinks 5px when pressed (100 ms). A tick fills (160 ms). A dialog fades in (220 ms), the help
   sheet and the "Explain it simply" sheet slide up on a phone (300 ms). The end-of-lesson tick draws
-  once (600 ms). Nothing else moves; the drawings never do.
+  once (600 ms). A diagram behind "Explain it simply" builds up once when its sheet opens, part
+  after part in reading order (about 0.6 s, [Diagram kit](#diagram-kit)): it answers the press, it
+  shows the order. Nothing else moves; the drawn scenes never do.
 - Nothing moves by itself: no carousels, no auto-advance, no video that starts alone, no timers.
-- `prefers-reduced-motion`: slides become 100 ms fades, the key does not sink (colour still changes).
+- `prefers-reduced-motion`: slides become 100 ms fades, the key does not sink (colour still changes),
+  a diagram is simply there.
 
 ## Words
 
@@ -337,10 +340,16 @@ first: "No, keep" comes first, "Yes, remove" is the only red-outlined key on the
 
 ## Explain-simply illustrations
 
-The drawings behind "Explain it simply": one idea as a scene from everyday life, for someone to
-whom the short version is still too abstract. One wordless SVG per idea, shared by every language:
-`public/media/shared/explain/`. They are not step pictures (those show a screen and where to
-press, [docs/CAPTURE.md](docs/CAPTURE.md)).
+The pictures behind "Explain it simply": one idea from everyday life, for someone to whom the short
+version is still too abstract. Wordless, and the same for every language. Two kinds, in one style:
+
+- a **drawn scene** (most of them): one SVG per idea in `public/media/shared/explain/`;
+- a **diagram of the kit** when the idea is an order, a comparison, a before and after, a
+  sorting, layers or a cycle: a few lines of front matter, drawn by the site
+  ([Diagram kit](#diagram-kit)).
+
+They are not step pictures (those show a screen and where to press,
+[docs/CAPTURE.md](docs/CAPTURE.md)).
 
 Three directions were drawn for the same idea ("what is AI": a helper who has read a whole library
 answers at once, and is sometimes wrong) and compared at phone size, light and dark:
@@ -355,9 +364,10 @@ answers at once, and is sometimes wrong) and compared at phone size, light and d
 
 **The rules of the chosen style**
 
-- **A scene, not a diagram.** A place every adult knows without a computer: a counter, a shelf, a
-  door, a key, a lock. One idea per drawing, four to seven things in it, read in two seconds.
-  No boxes and arrows, and no screens.
+- **A scene first.** A place every adult knows without a computer: a counter, a shelf, a door, a
+  key, a lock. One idea per drawing, four to seven things in it, read in two seconds. No screens.
+  Boxes and arrows only through the [diagram kit](#diagram-kit), and only when the idea is a path
+  or a comparison that a scene could show only by small details.
 - **Canvas:** 800 × 600 (4:3), the drawing's own background edge to edge, at most 20 KB.
 - **Line:** ink outline 6 units wide with round joins on people and on what the drawing is about.
   Scenery (shelves, doors, walls) gets a soft grey line of 3 to 4 units, so it stays behind.
@@ -396,6 +406,7 @@ stroke, and so on). A printer, or a browser that ignores the block, shows the li
 | `green` | green-11 `#218358` | green-11 `#3dd68c` | right, safe (with a tick) |
 | `red` | red-11 `#ce2c31` | red-10 `#ec5d5e` | wrong, lost (with a cross) |
 | `mark` | sand-1 `#fdfdfc` | sand-1 `#111110` | the tick or the cross on a badge |
+| `onamber` | sand-12 `#21201c` | sand-1 `#111110` | ink on amber that must stay dark in both themes: a diagram's icon on an amber card, the lines on an amber note |
 
 Soft blue or green book spines in the scenery are `blue` / `green` at 40% opacity.
 
@@ -404,11 +415,11 @@ and classes only. `tests/unit/explain-drawings.test.ts` fails on a letter, a col
 table, a missing dark palette, a link to anywhere, or a file over 20 KB. The lesson side
 (`explain:` in the front matter): [docs/LESSONS.md](docs/LESSONS.md#explain-it-simply).
 
-**The whole set.** Every lesson has a drawing of its own (22), and ten steps with a hard idea use
-seven more. All 29, light next to dark, at the width a small phone shows them
-(`npm run shots` re-makes the sheet, so a new drawing is seen next to the others):
+**The whole set.** Every lesson has a picture of its own (22), and nine steps with a hard idea have
+seven more: 24 drawn scenes and 5 diagrams. All of them, light next to dark, at the width a small
+phone shows them (`npm run shots` re-makes the sheet, so a new one is seen next to the others):
 
-<img src="docs/screenshots/explain-all.png" alt="All 29 Explain it simply drawings in the order of the lessons, each in the light and in the dark theme: from stepping stones across a stream for lesson 0 to a helper who reads a newspaper at your desk for lesson 21." width="800">
+<img src="docs/screenshots/explain-all.png" alt="Every Explain it simply picture in the order of the lessons, each in the light and in the dark theme: drawn scenes from stepping stones across a stream for lesson 0 to a helper who reads a newspaper at your desk for lesson 21, and five low diagrams of cards and arrows, among them the login code as a ticket and the first draft of a message." width="800">
 
 What drawing the whole set added to the rules:
 
@@ -421,6 +432,81 @@ What drawing the whole set added to the rules:
   reaches for your key (4) and a permission is a key you hand over (20). The stranger at the door
   (4) is still outside while you ask someone else (12). The errand runner (14) meets a stranger's
   note on its way. A learner who has seen one reads the next one faster.
+
+### Diagram kit
+
+Some ideas are a path or a comparison: the code goes from the website to your email to the door;
+one key for the worker, not every key. A scene can show that only through small details, so the
+kit draws it plainly, in the same style: same canvas width, palette, ink line, people and badges.
+An author writes a few lines in the lesson; nobody draws by hand
+([docs/LESSONS.md](docs/LESSONS.md#a-diagram-instead-of-a-drawing)). `src/lib/diagram.ts` draws it at build time,
+inline in the page.
+
+<img src="docs/screenshots/explain-kit.png" alt="The six layouts of the diagram kit, each in the light and in the dark theme: a flow of four cards with arrows, a comparison of two panels with a tick and a cross, a before and after, a sorting of things to places, layers, and a cycle of four parts." width="800">
+
+| Layout | For | Parts |
+|---|---|---|
+| `flow` | an order: A, then B, then C | 2 to 4, left to right, in one low row (800 × 340) |
+| `compare` | two ways, usually the wrong one and the right one | `left` and `right`: 1 to 3 parts each, a tick or a cross per side |
+| `before-after` | what it was and what it becomes | `before` and `after`, an arrow between |
+| `what-goes-where` | this thing goes there (or not) | 2 or 3 `rows` of thing → place, a badge on the arrow |
+| `layers` | one thing on top of another | 2 to 4 `layers` from the top, 1 to 3 parts each |
+| `cycle` | something that comes round again | 3 or 4, clockwise from the top |
+
+- **A part** is a person (`you` blue, `helper` amber, `someone` grey, `stranger` dark with a cap,
+  drawn from the chest up on a card) or a Lucide icon (IC-01) from the kit's short list
+  (`DIAGRAM_ICONS` in `src/lib/schema.ts`): one picture per thing, so a key is always the same
+  key. An icon is drawn with the 6.5-unit ink line of the scenes, on a card at least 130 units
+  wide (about 55 px on a small phone), never thin.
+- **Look:** `amber` is what the explanation is about (it also stands a little bigger), `blue` is
+  yours, `dashed` is not there (not kept, not sent). **Mark:** `tick` or `cross`, a badge as in the
+  scenes. **`many: true`:** a small stack (every key of the house).
+- **No words**, as everywhere: no labels on parts, the schema has no field for them. The lines
+  under the picture say what the parts are.
+- **Height:** 800 wide like the scenes; a layout is only as tall as its parts need (a flow is a
+  strip), so the lines stay close on a phone.
+- **Motion:** when the sheet opens, the parts build up once in reading order, 70 ms apart, each
+  rising 16 units and fading in over 220 ms. Not on the print sheet, not with reduced motion.
+- **Colour:** the light palette is written on the shapes; on a dark screen `player.css` swaps it by
+  class, the same values the SVG files carry (`tests/unit/diagram.test.ts` keeps them equal).
+
+When to choose which: a **scene** when the idea is a comparison with life (a password is a key, AI
+is a helper who has read a library); a **diagram** when the idea is a path, a sorting or a
+choice between two (where the code travels, where a temporary chat is not filed). Never both in one
+explanation: one picture, one idea.
+
+### The rubric
+
+Every picture is judged at the width of a small phone (264 px), in light and in dark, on seven
+points, each 0 (fails), 1 (partly) or 2 (clearly):
+
+1. **One idea.** It shows the comparison of the lines and nothing beside it.
+2. **Read in 3 seconds.** Someone who has not read the lines can say what happens.
+3. **Real-world metaphor.** A thing every adult knows (counter, key, door, letter box, bookmark).
+4. **Adult tone.** No cute faces, mascots, babies or jokes at the learner's cost.
+5. **Consistent people and proportions.** Game pieces of the same size; nobody shrunk into a child.
+6. **No clutter.** Four to seven things; scenery soft and behind.
+7. **The subject in amber.** The one thing it is about is amber; nothing else is.
+
+Lines under it: 2 to 4, plain and concrete, one thought each, at most 12 words where the facts
+allow (at most 16, for a number of days or a key's exact name).
+
+**Quality pass (2026-12-15).** All 29 pictures were scored (out of 14); the bottom third changed:
+
+| Picture | Score | What changed |
+|---|---|---|
+| a temporary chat (lessons 16 to 18, step 7) | 7 | the idea sat in one small blue folder among many: now a `what-goes-where` diagram |
+| the login code (lesson 2, step 5) | 9 | read as "hand a ticket to someone": now a `flow` (website, your email, the ticket, a door) |
+| the well-read stranger (lesson 13) | 9 | the note-taker was half size and read as a child: redrawn at full size, with a pile of books |
+| the same bookmark (lesson 2) | 10 | two small books on tables: redrawn, big books on stands, one amber bookmark in both, a dotted line between |
+| the first draft (lesson 7) | 10 | a big white sheet, nothing amber: now a `flow` (the helper, its page, your edited page, sent) |
+| the toolbox (lesson 20) | 10 | looked like a till: redrawn, your toolbox in blue, someone hands in one more tool |
+| plain words (lesson 6) | 11 | small papers by a busy shelf: redrawn, the long letter and the short amber note fill the middle |
+| the postcard (lesson 13, step 8) | 11 | the path of your words was the point: now a `flow` (you, an open letter, a reader, the filing box) |
+| the key ring (lesson 20, step 6) | 12 | a scene for a choice between two: now a `compare` (one key, not every key) |
+
+The rest scored 12 to 14 and stay as drawn (stepping stones and the interpreter: 14). Every
+explanation's lines were tightened: English lines were mostly 15 to 20 words, now mostly 10 to 13.
 
 ## Rules to keep when adding a screen
 
@@ -504,4 +590,9 @@ filler (TL-22).
   role, light and dark in one SVG; with its 29 drawings in `public/media/shared/explain/`.
 - **"Explain it simply"** as a content pattern: one plain key, one wordless drawing, 2 to 4 lines
   of everyday comparison, closed until asked for.
+- **Diagram kit** (own work, `src/lib/diagram.ts`): six wordless layouts (flow, compare,
+  before-after, what-goes-where, layers, cycle) from a few lines of data, Lucide icons on cards at
+  the illustration's ink weight, game-piece people, tick and cross badges, light and dark, built up
+  once in reading order when shown. A candidate for any "explain it" panel.
+- **The picture rubric** above (seven points, 0 to 2, judged at phone size in both themes).
 - **Lucide name** for the vocabulary: `shapes` (explain simply).
