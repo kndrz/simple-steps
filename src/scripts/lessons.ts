@@ -1,6 +1,8 @@
 /**
- * Lessons list, in the browser: done lessons get the green tick, started ones a
- * "Continue from step n" key, and one lesson, the next one, gets the marker key.
+ * A list of lessons (by level, by topic, one level), in the browser: done lessons get the green
+ * tick, started ones a "Continue from step n" key, and one lesson, the next one, gets the marker
+ * key. The next one is the first unfinished lesson in the walking order of the site (data-walk),
+ * so every list marks the same lesson, whatever order it shows them in.
  * A first-time visitor gets no marker at all: they came for something, and pick it themselves.
  * Lessons that only have their short version yet (drafts) have no steps to follow, so no state.
  * Logged in with the optional backend: drawn again once progress from other devices arrives.
@@ -18,7 +20,9 @@ function render(data: ProgressData) {
     const p = progress[card.dataset.lessonId ?? ''];
     return !!p && (!!p.finishedAt || p.seenSteps.length > 0);
   });
-  let nextGiven = !begun;
+  const walk = (card: HTMLElement) => Number(card.dataset.walk ?? 0);
+  const open = cards.filter((card) => !progress[card.dataset.lessonId ?? '']?.finishedAt);
+  const next = begun ? open.sort((a, b) => walk(a) - walk(b))[0] : undefined;
   for (const card of cards) {
     const p = progress[card.dataset.lessonId ?? ''];
     const go = $<HTMLAnchorElement>('[data-go]', card);
@@ -40,8 +44,7 @@ function render(data: ProgressData) {
       continue;
     }
     const started = !!p && p.seenSteps.length > 0;
-    const isNext = !nextGiven;
-    nextGiven = true;
+    const isNext = card === next;
     if (started) {
       const n = resumeStep(p, Number(card.dataset.steps)) ?? Number(card.dataset.steps);
       go.href = `${base}${n}/`;

@@ -1,0 +1,128 @@
+---
+/**
+ * One lesson as a big card: the whole card opens the lesson. Every list of lessons uses it (by
+ * level, by topic, one level). Besides time and steps it names what the list does not already say:
+ * the lesson's track in a list by level, its level in the list by topic, and the devices it is for.
+ *
+ * The browser script (src/scripts/lessons.ts, inside a [data-lesson-list]) reads:
+ *   data-lesson-id, data-steps, data-draft   the lesson, its number of steps, "short version only"
+ *   data-walk                                its place in the walking order of the site ("next for you")
+ *   [data-lesson-link]                       the lesson's address
+ *   [data-done], [data-next], [data-go]      the states it shows: done, next for you, continue
+ */
+import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
+import CircleCheck from '@lucide/astro/icons/circle-check';
+import Clock from '@lucide/astro/icons/clock';
+import Footprints from '@lucide/astro/icons/footprints';
+import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
+import GroupIcon from './GroupIcon.astro';
+import { fill, type LocalizedLesson } from '../lib/content';
+import { deviceList, makeT } from '../lib/i18n';
+import type { Group } from '../lib/schema';
+import { localeHref } from '../lib/urls';
+
+interface Props {
+  lesson: LocalizedLesson;
+  lang: string;
+  /** Place in the walking order of the site (lessonsFor). */
+  walk: number;
+  /** The lesson's track, named on the card in a list that is not by track. */
+  track?: Pick<Group, 'title' | 'icon'> & { lang: string };
+  /** The lesson's level, named on the card in a list that is not by level. */
+  level?: { title: string; lang: string };
+}
+const { lesson: l, lang, walk, track, level } = Astro.props;
+const t = makeT(lang);
+const href = localeHref(lang, 'lessons', l.slug);
+const otherLang = (x: string) => (x !== lang ? x : undefined);
+// "Level: <title>", with the title marked when it is in another language (fallback).
+const [levelBefore, levelAfter] = t('lessons.level', { level: '\u0000' }).split('\u0000');
+---
+<li
+  class="lesson-card"
+  lang={l.fallback ? l.lang : undefined}
+  data-lesson-id={l.slug}
+  data-steps={l.data.steps.length}
+  data-walk={walk}
+  data-draft={l.data.draft ? '' : undefined}
+>
+  <h3>
+    <a href={href} data-lesson-link>{fill(l.data.title, l.lang, l.source)}</a>
+  </h3>
+  <p>{fill(l.data.summary, l.lang, l.source)}</p>
+  <ul class="meta" lang={l.fallback ? lang : undefined}>
+    {
+      l.data.draft ? (
+        <li>
+          <Clock class="icon" />
+          {t('lessons.draft')}
+        </li>
+      ) : (
+        <>
+          <li>
+            <Clock class="icon" />
+            {t('lessons.minutes', { n: l.data.minutes })}
+          </li>
+          <li>
+            <Footprints class="icon" />
+            {t('lessons.steps', { n: l.data.steps.length })}
+          </li>
+        </>
+      )
+    }
+    {
+      track && (
+        <li lang={otherLang(track.lang)}>
+          <GroupIcon name={track.icon} />
+          {track.title}
+        </li>
+      )
+    }
+    {
+      level && (
+        <li>
+          <ChartNoAxesColumnIncreasing class="icon" />
+          <span>{levelBefore}<span lang={otherLang(level.lang)}>{level.title}</span>{levelAfter}</span>
+        </li>
+      )
+    }
+    {
+      l.data.platforms && (
+        <li>
+          <MonitorSmartphone class="icon" />
+          {t('lessons.devices', { devices: deviceList(lang, l.data.platforms) })}
+        </li>
+      )
+    }
+  </ul>
+  {
+    l.fallback && (
+      <p class="note" lang={lang}>
+        {t('lessons.notTranslated')}
+      </p>
+    )
+  }
+  {
+    l.data.status !== 'published' && (
+      <p class="unpublished" lang={lang}>
+        {t('lessons.unpublished', { status: l.data.status })}
+      </p>
+    )
+  }
+  {
+    !l.data.draft && (
+      <>
+        <p class="lesson-state lesson-state-done" data-done hidden lang={lang}>
+          <CircleCheck class="icon" />
+          {t('lessons.done')}
+        </p>
+        <p class="lesson-state" data-next hidden lang={lang}>
+          {t('lessons.next')}
+        </p>
+        <a class="button lesson-go" data-go hidden lang={lang} href={href}>
+          {t('lessons.start')}
+        </a>
+      </>
+    )
+  }
+</li>
