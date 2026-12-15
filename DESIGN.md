@@ -254,7 +254,7 @@ never stored, so a shared link or a bookmark opens the same steps for anyone.
   without JavaScript.
 - **Lists, home, "My progress", the progress card:** "Continue from step n", "n of total" and Done
   count the learner's device. When the finished steps cannot tell which device (only common steps
-  so far), the link opens the question instead of guessing.
+  so far, or steps that two devices share), the link opens the question instead of guessing.
 
 **"Explain it simply"** (a lesson or a step with `explain:`): one plain key with the `shapes` icon,
 at the foot of the short version's sheet (on a step: under its text). It opens a sheet named "Put

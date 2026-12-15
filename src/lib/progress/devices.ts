@@ -60,14 +60,14 @@ export interface DeviceGuess {
   known: boolean;
 }
 
-const sameList = (a: readonly number[], b: readonly number[]) => a.length === b.length && a.every((n, i) => n === b[i]);
-
 /**
  * Which device's steps to count. The address wins (`urlDevice`). Otherwise the steps seen tell
- * it when every one of them is in the steps of exactly one device (or of several devices whose
- * steps are the same). Not known: nothing that tells them apart was seen yet, or steps of two
- * devices were seen (the learner changed device); the best guess is then the device with the most
- * seen steps in its list, on a tie the first in the lesson's `platforms:`.
+ * it when every one of them is in the steps of exactly one device. Not known: the steps seen fit
+ * several devices (nothing that tells them apart was seen yet, or two devices share those steps:
+ * a Chromebook learner must not be sent to the Mac pages because both have the same list), or
+ * steps of two devices were seen (the learner changed device). The best guess is then the device
+ * with the most seen steps in its list, on a tie the first in the lesson's `platforms:`; its list
+ * may be counted, but links ask for the device.
  */
 export function deviceFor(seenSteps: readonly number[], variants: Variants, urlDevice?: string): DeviceGuess {
   const devices = Object.keys(variants);
@@ -76,10 +76,8 @@ export function deviceFor(seenSteps: readonly number[], variants: Variants, urlD
   const any = new Set(Object.values(variants).flat());
   const seen = [...new Set(seenSteps)].filter((n) => any.has(n));
   const fits = devices.filter((d) => seen.every((n) => variants[d]?.includes(n)));
-  const first = fits[0];
-  if (first !== undefined && fits.every((d) => sameList(variants[d] ?? [], variants[first] ?? []))) {
-    return { device: first, known: true };
-  }
+  const only = fits.length === 1 ? fits[0] : undefined;
+  if (only !== undefined) return { device: only, known: true };
   let best = devices[0] ?? '';
   let most = -1;
   for (const d of devices) {

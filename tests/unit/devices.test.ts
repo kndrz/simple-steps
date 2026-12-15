@@ -79,11 +79,19 @@ describe('which device', () => {
     expect(deviceFor([], variants)).toEqual({ device: 'android', known: false });
   });
 
-  it('devices with the same steps are one answer', () => {
-    const three = { android: [1, 2, 4], iphone: [1, 2, 4], windows: [1, 3, 4] };
-    expect(deviceFor([1, 2], three)).toEqual({ device: 'android', known: true });
-    expect(deviceFor([3], three)).toEqual({ device: 'windows', known: true });
+  it('steps that fit more than one device do not tell it, even when those devices have the same steps', () => {
+    // The review's case: step 2 for Windows, step 3 for Mac and Chromebook. A Chromebook learner
+    // who saw 1 and 3 must not be sent to the Mac pages: links ask for the device instead.
+    const three = { windows: [1, 2, 4], mac: [1, 3, 4], chromebook: [1, 3, 4] };
+    expect(deviceFor([1, 3], three)).toEqual({ device: 'mac', known: false });
+    expect(deviceFor([1, 2], three)).toEqual({ device: 'windows', known: true });
     expect(deviceFor([4], three).known).toBe(false);
+    // Counts may still use the shared list: the view counts Mac's steps, but "Continue" asks.
+    const v = viewFor(seen(1, 3), three);
+    expect(v).toMatchObject({ device: 'mac', known: false, seen: 2, total: 3, resume: 4, position: 3 });
+    expect(viewHref(lessonHref, v)).toBe(lessonHref);
+    // The address still names it.
+    expect(deviceFor([1, 3], three, 'chromebook')).toEqual({ device: 'chromebook', known: true });
   });
 
   it('a learner who changed device: the device with the most seen steps is the guess, not known', () => {
