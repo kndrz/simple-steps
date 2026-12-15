@@ -96,6 +96,13 @@
     "mac": { "name": "„Mac“", "long": "„Mac“ kompiuteris" },
     "chromebook": { "name": "„Chromebook“", "long": "„Chromebook“ kompiuteris" }
   },
+  "devices": {
+    "title": "Kokį įrenginį turite?",
+    "hint": "Kiekviename įrenginyje žingsniai šiek tiek skiriasi.",
+    "stepsFor": "Žingsniai skirti: {device}",
+    "other": "Ne jūsų įrenginys? Pasirinkite kitą",
+    "here": "Čia buvote praėjusį kartą"
+  },
   "player": {
     "stepOf": "Žingsnis\u00a0{n} iš\u00a0{total}",
     "back": "Atgal",

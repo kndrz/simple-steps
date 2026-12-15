@@ -96,6 +96,13 @@
     "mac": { "name": "Mac", "long": "Mac" },
     "chromebook": { "name": "Chromebook", "long": "Chromebook" }
   },
+  "devices": {
+    "title": "Which device do you have?",
+    "hint": "The steps differ a little from one device to another.",
+    "stepsFor": "Steps for: {device}",
+    "other": "Not your device? Choose another",
+    "here": "You were here last time"
+  },
   "player": {
     "stepOf": "Step\u00a0{n} of\u00a0{total}",
     "back": "Back",
