@@ -62,7 +62,7 @@ section "Turn on saving progress". Records of processing: [ROPA.md](ROPA.md); br
 | Finished steps per lesson (lesson id, step number, date) | The point of the feature | Same as the account; deleted with it (cascade) |
 | Created / last active / warned dates | Purge idle accounts | Same |
 | Login codes (only an HMAC with `CODE_HASH_SECRET`, plain SHA-256 if unset, plus tries) | Log in; count send limits and wrong tries | 10 minutes valid; rows deleted by the nightly purge 24-48 h after creation |
-| Progress cards (word code → seen steps and finished flags; every date = the day the card was made; no email, name or device id) | Restore on a device without an account; made only when the learner presses "Make the words" | `inactiveAccountMonths` after the last use; not linked to an account, so they survive account deletion (the delete question says so) |
+| Progress cards (word code → seen steps and finished flags; every date = the day the card was made; no email, name or device id; at most 8 KB, [about 55 lessons](ARCHITECTURE.md#known-limits)) | Restore on a device without an account; made only when the learner presses "Make the words" | `inactiveAccountMonths` after the last use; not linked to an account, so they survive account deletion (the delete question says so) |
 | Technical log | Operations | Warnings and errors only (`logs.minLevel = 4`): time, method, path, status, User-Agent; **no IP, no account id, no body**; codes are never in a URL; 7 days |
 | Encrypted backups (operator) | Restore after a failure | At most 30 days of rotation, so deleted accounts are gone from backups within 30 days |
 

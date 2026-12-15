@@ -3,7 +3,8 @@
 Simple Steps is a **static site**: at build time Astro turns one config file and plain-text
 content into HTML, CSS and a little JavaScript. There is no server code unless a deployment turns
 on the optional progress backend. This page is the map; the rules behind it are in
-[PRINCIPLES.md](PRINCIPLES.md), the look in [DESIGN.md](../DESIGN.md).
+[PRINCIPLES.md](PRINCIPLES.md), the look in [DESIGN.md](../DESIGN.md), how the lessons fit together
+(levels, topics, skills, devices) in [CURRICULUM.md](CURRICULUM.md).
 
 ## The pipeline
 
@@ -12,16 +13,17 @@ flowchart LR
   subgraph Inputs["What a fork edits"]
     C[site.config.yaml<br/>name, domain, languages,<br/>operator, features]
     L[locales/&lt;lang&gt;.json<br/>buttons and menus]
-    K[content/&lt;lang&gt;/<br/>lessons/&lt;id&gt;/index.md<br/>pages/*.md]
+    K[content/&lt;lang&gt;/<br/>lessons/&lt;id&gt;/index.md, pages/*.md<br/>levels.yaml, groups.yaml, skills.yaml]
     M[public/media/&lt;lang&gt;/&lt;id&gt;/<br/>pictures, clips, captions]
   end
   subgraph Checks["Validation"]
     S[schema<br/>src/lib/config.ts<br/>src/lib/schema.ts]
-    R[lesson rules<br/>src/lib/lesson-check.ts]
+    R[lesson and curriculum rules<br/>src/lib/lesson-check.ts<br/>src/lib/curriculum.ts]
   end
   subgraph Build["astro build"]
     F[filter: published only<br/>fallback per language]
     T[placeholders + links<br/>src/lib/template.ts]
+    O[walking order, good to know first,<br/>steps per device<br/>curriculum.ts, progress/devices.ts]
     P[pages: src/pages/]
   end
   C --> S
@@ -29,17 +31,18 @@ flowchart LR
   S --> R
   L --> P
   R -->|errors stop the build| F
-  F --> T --> P
+  F --> T --> O --> P
   M --> D
   P --> D[(dist/<br/>static HTML, CSS, JS)]
   D --> H[any static host<br/>GitHub Pages, Netlify,<br/>Cloudflare, nginx]
   D -. "optional (features.progressSync)" .-> B[(PocketBase backend<br/>email + finished steps)]
 ```
 
-Around it: `npm run gate` (typecheck, lint, unit tests, doc links, media budget, `lessons:check`,
-build, `check-dist`, browser checks with axe, steps per device (`devices-e2e`), fork test, backend tests) on every pull request, and the Deploy workflow
-on `main` ([DEPLOY.md](DEPLOY.md)). Both run inside one pinned container image (`Containerfile`,
-through `scripts/in-container.sh`), the same image contributors and `.devcontainer/` use.
+Around it: `npm run gate` on every pull request (typecheck, lint, unit tests, doc links, media
+budget, `lessons:check`, build, `check-dist`, browser checks with axe, steps per device
+(`devices-e2e`), fork test, backend tests), and the Deploy workflow on `main`
+([DEPLOY.md](DEPLOY.md)). Both run inside one pinned container image (`Containerfile`, through
+`scripts/in-container.sh`), the same image contributors and `.devcontainer/` use.
 
 ## Folder map
 
@@ -47,20 +50,23 @@ through `scripts/in-container.sh`), the same image contributors and `.devcontain
 |---|---|---|
 | `site.config.yaml` | The one deployment file. Checked by `src/lib/config.ts` | a fork (`npm run setup`) |
 | `locales/<lang>.json` | UI strings; `en.json` is the template, every locale has the same keys | translators |
-| `content/<lang>/lessons/<id>/index.md` | One lesson: front matter (steps) + optional intro | authors, translators |
-| `content/<lang>/groups.yaml`, `levels.yaml`, `skills.yaml`; `content/skills.yaml` | Tracks, levels (with the AI ladder), skill names; the skill ids every language shares | authors, translators |
+| `content/<lang>/lessons/<id>/index.md` | One lesson: front matter (level, topic, skills, devices, steps) + optional intro | authors, translators |
+| `content/<lang>/levels.yaml`, `groups.yaml`, `skills.yaml` | The levels with the AI ladder and the questions of "Where do I start?", the topics, the skill names ([CURRICULUM.md](CURRICULUM.md)) | authors, translators |
+| `content/skills.yaml` | The skill ids every language shares | authors |
 | `content/<lang>/pages/<slug>.md` | Privacy, terms, accessibility, imprint, with `{{placeholders}}` | a fork (legal) |
 | `public/media/<lang>/<id>/` | A lesson's own pictures, clips, captions (`media/shared/` for drawings every language shares) | authors (`npm run capture`) |
 | `public/third-party/<lang>/<id>/` | Other companies' screenshots, each with a `.license` | authors |
 | `public/_headers` | HTTP headers for hosts that read it | rarely |
-| `src/lib/` | Config, schema, content loading, lesson rules, i18n, URLs, templates, progress store | developers |
-| `src/pages/` | Routes: `[...lang]/` (home), `[...lang]/lessons/` (by level), `…/lessons/topics`, `[...lang]/lessons/[lesson]/[step]`, `…/done`, `…/print`, `[...lang]/levels/[level]`, `[...lang]/where/[n]`, `[...lang]/start`, `[...lang]/who`, `[...lang]/[page]`; `[legacy]/[...rest]` forwards old addresses | developers |
+| `src/lib/` | Config, schema, content loading, lesson and curriculum rules, i18n, URLs, templates, progress store | developers |
+| `src/pages/` | Routes ([Pages](#pages)); `[legacy]/[...rest]` forwards old addresses | developers |
 | `src/components/`, `src/layouts/`, `src/styles/` | The look ([DESIGN.md](../DESIGN.md)) | developers |
-| `src/scripts/` | Small browser scripts (progress, tick, zoom, video, help, "Explain it simply"). Everything works without them | developers |
-| `scripts/` | Command-line tools: `setup`, `new-locale`, `new-lesson`, `lessons-check`, `i18n-status`, `check-dist`, `check-media`, `check-doc-links`, `fork-test`, `prepare-pages`, `deploy-pages.sh`, `screenshots`, `steps-overview` (every step picture on one sheet) | developers |
+| `src/scripts/` | Small browser scripts (progress, tick, zoom, video, help, "Explain it simply", the device a learner was on). Everything works without them | developers |
+| `scripts/` | Command-line tools: `setup`, `new-locale`, `new-lesson`, `lessons-check`, `i18n-status`, `migrate-curriculum` and `migrate-lesson-folders` (one-time upgrades), `check-dist`, `check-media`, `check-doc-links`, `fork-test`, `devices-e2e`, `sync-e2e`, `prepare-pages`, `deploy-pages.sh`, `screenshots`, `steps-overview` (every step picture on one sheet) | developers |
 | `capture/` | Makes lesson pictures and clips from the real pages ([CAPTURE.md](CAPTURE.md)) | authors |
 | `server/`, `deploy/` | The optional progress backend: PocketBase hooks and migrations, its image, and the Docker Compose file + `.env.example` to run it ([FORKING.md](FORKING.md#optional-turn-on-saving-progress)) | operators who turn saving on |
 | `tests/unit/`, `tests/e2e/` | Vitest; Playwright + axe on the built site | developers |
+| `tests/e2e-devices/`, `tests/fixtures/devices/` | Browser tests for steps per device, on two test lessons that only a scratch copy gets (`npm run devices-e2e`) | developers |
+| `tests/e2e-sync/` | Browser tests with the backend on (`npm run sync-e2e`) | developers |
 | `.github/` | CI (gate → deploy), Dependabot, issue and PR templates | maintainers |
 | `Containerfile`, `.devcontainer/`, `scripts/in-container.sh` | The pinned image every build and check runs in (local, CI, Codespaces) | maintainers |
 | `docs/` | This and the other guides; `decisions/` for recorded choices; `review/` for audits | everyone |
@@ -69,8 +75,10 @@ through `scripts/in-container.sh`), the same image contributors and `.devcontain
 
 - **`src/lib/config.ts`** reads `site.config.yaml` (or `$SITE_CONFIG`) and validates it with Zod.
   Nothing else in `src/` knows a site name, domain, operator or language.
-- **`src/lib/schema.ts`** is the content model: lesson (id, status, translatedFrom, reviewed, needs, steps with
-  image/video/tip/warning/confirm) and page. `src/content.config.ts` loads both collections.
+- **`src/lib/schema.ts`** is the content model: lesson (id, status, level, AI stage, topic, skills
+  taught and used, devices, translatedFrom, reviewed, needs, steps with
+  image/video/tip/warning/confirm/only), page, and the levels, topics and skills files.
+  `src/content.config.ts` loads them as collections.
 - **`src/lib/content.ts`** gives pages their lessons and pages per language: leaves out what is not
   `published` (unless `npm run dev` / `SHOW_DRAFTS=true`), falls back to the default language and
   then to other published languages (marked, with the right `lang`), runs the lesson rules on every
@@ -78,16 +86,26 @@ through `scripts/in-container.sh`), the same image contributors and `.devcontain
   **`src/lib/lesson-versions.ts`** (pure) decides which language version is shown and when only the
   short version: a lesson in `review` that no language has published, or one whose `needs:` switch is off.
 - **`src/lib/lesson-check.ts`** holds the publishing rules (pure functions), shared by the build and
-  `npm run lessons:check`. **`src/lib/curriculum.ts`** (pure) holds levels, tracks and skills: the
-  lesson that teaches a skill first, "good to know first", a level's suggested order, the walking
-  order of the whole site (`levelPath`), the questions of "Where do I start?" (`whereWalk`) and their
-  checks ([LESSONS.md](LESSONS.md#levels-tracks-and-skills)). **`scripts/lib/lessons.ts`** holds the file layout and git helpers for the tools.
+  `npm run lessons:check`. **`scripts/lib/lessons.ts`** holds the file layout and git helpers for
+  the tools.
+- **`src/lib/curriculum.ts`** (pure, no Astro) holds levels, topics and skills: the lesson that
+  teaches a skill first (`teacherOf`), "Good to know first" (`learnFirst`), a level's suggested
+  order (`suggestedOrder`), the walking order of the whole site (`levelPath`), the questions of
+  "Where do I start?" (`whereWalk`) and the checks the build and `lessons:check` share
+  (`curriculumIssues`). [CURRICULUM.md](CURRICULUM.md) explains the model.
+- **`src/lib/progress/devices.ts`** (pure) holds steps per device: each device's step list
+  (`deviceSteps`, `variantsOf`), which device a learner is on (`deviceFor`: the address, else the
+  steps already seen) and what they see counted over that list (`viewFor`: "Step 4 of 5", where to
+  continue, finished). Pages hand the lists to the browser scripts as `data-variants`; nothing about
+  the device is stored.
 - **`src/lib/i18n.ts`** looks up UI strings with fallback; **`src/lib/template.ts`** is the tiny
   `{{placeholder}}` / `{{#if}}` language (an unknown placeholder fails the build).
 - **`src/lib/locale-path.ts`** is the one rule for addresses (see *Addresses* below);
   **`src/lib/urls.ts`** (`localeHref(lang, …)`) builds every page link with it and the base path.
-- **`src/lib/progress/`** keeps progress in `localStorage` under `<siteId>:`; `ProgressSyncAdapter`
-  is the seam for the optional backend.
+- **`src/lib/paths.ts`** lists every static page to build: per language, lesson, device, level and
+  question of "Where do I start?".
+- **`src/lib/progress/`** keeps progress in `localStorage` under `<siteId>:`; `card.ts` writes and
+  reads the printed card's QR code; `ProgressSyncAdapter` is the seam for the optional backend.
 
 ## Addresses
 
@@ -99,6 +117,8 @@ language under its ISO code, all under `basePath`:
 | Home | `/` | `/en/` |
 | Lessons list | `/lessons/` | `/en/lessons/` |
 | Step 3 of a lesson | `/lessons/01-email/3/` | `/en/lessons/01-email/3/` |
+| Step 4 of a lesson on an iPhone | `/lessons/<id>/iphone/4/` | `/en/lessons/<id>/iphone/4/` |
+| A level | `/levels/everyday/` | `/en/levels/everyday/` |
 | A page | `/privacy/` | `/en/privacy/` |
 
 - Routes live in `src/pages/[...lang]/`: the default language has no segment, so its `lang`
@@ -111,6 +131,23 @@ language under its ISO code, all under `basePath`:
   default language (meta refresh + `rel=canonical` + `noindex`, and a tiny script that keeps
   `?query` and `#hash`, so old printed progress cards still restore). Hosts with a `_redirects`
   file can add a real 301 too ([DEPLOY.md](DEPLOY.md#old-addresses)).
+
+## Pages
+
+Every route is in `src/pages/[...lang]/`; addresses below are for the default language.
+
+| Address | File | What it shows, and with which component |
+|---|---|---|
+| `/` | `index.astro` | Home: one key to start or continue, every lesson by name level by level |
+| `/lessons/` | `lessons/index.astro` | Lessons by level, in the walking order (`LessonCard`, `LessonViews`) |
+| `/lessons/topics/` | `lessons/topics.astro` | Lessons by topic (`LessonCard`, `LessonViews`) |
+| `/lessons/<id>/` | `lessons/[lesson]/index.astro` | A lesson's first page (`LessonCover`: short version, `LearnFirst`, and `DevicePicker` for a lesson with steps per device) |
+| `/lessons/<id>/<n>/`, `…/done/`, `…/print/` | `lessons/[lesson]/[step].astro`, `done.astro`, `print.astro` | Player, end, print sheet (`Player`, `LessonDone`, `PrintSheet`). For a lesson with steps per device, a step and the print sheet ask for the device (`DeviceQuestion`) |
+| `/lessons/<id>/<device>/…` | `lessons/[lesson]/[device]/` | The same four screens over one device's steps; only lessons with steps per device have them |
+| `/levels/`, `/levels/<id>/` | `levels/index.astro`, `levels/[level].astro` | The ladder with the AI ladder; one level (`LessonCard`) |
+| `/where/`, `/where/<n>/` | `where/index.astro`, `where/[n].astro` | "Where do I start?": one question per page (`WhereQuestion`) |
+| `/start/`, `/who/`, `/progress/`, `/card/`, `/restore/`, `/save/` | `start.astro` … | The start question, who is learning, my progress, the progress card, restoring from it, saving with email |
+| `/<page>/` | `[page].astro` | Privacy, terms, accessibility, imprint |
 
 ## Runtime
 
@@ -128,6 +165,10 @@ locally. No cookies, no requests to other servers ([SECURITY-MODEL.md](SECURITY-
 ([TRANSLATING.md](TRANSLATING.md)). No code.
 
 **A new country site (fork):** [FORKING.md](FORKING.md). No code.
+
+**A new level, topic or skill:** an entry in `content/<lang>/levels.yaml`, `groups.yaml` or
+`content/skills.yaml` (+ its name in `content/<lang>/skills.yaml`), the same id in every language
+([CURRICULUM.md](CURRICULUM.md)). No code.
 
 **A new page** (e.g. "about"): `content/<lang>/pages/about.md` with a `title`; it appears at
 `/about/` in the default language and `/<lang>/about/` in the others. Slugs must not collide with
@@ -160,6 +201,8 @@ routes (`lessons`, `levels`, `where`, `topics`, `start`, `who`) or language code
 | `content/en` and `locales/en.json` stay country-neutral (forks copy them) | unit test |
 | Same UI keys in every locale | unit test, `i18n:status` |
 | A published lesson passes the lesson rules | the build itself, `lessons:check` in the gate |
+| Known levels, topics and skills, no skills waiting for each other, the same ids in every language | the build itself, `lessons:check` |
+| Steps per device: counts, where to continue, finished, print sheet and card follow the device's steps, with and without JavaScript | unit tests, `devices-e2e` in the gate |
 | No third-party requests, strict CSP, no cookies, storage under `siteId` | `check-dist`, browser tests |
 | WCAG 2.2 AA, text ≥ 20px, targets ≥ 48px, no sideways scroll at 320px | Playwright + axe in the gate |
 | Media within budget (pictures 120 KB, clips 2 MB / 30 s) | `check:media`, `lessons:check` |
@@ -167,3 +210,26 @@ routes (`lessons`, `levels`, `where`, `topics`, `start`, `who`) or language code
 | Licences machine-readable | `reuse lint` in CI |
 | Every relative link and `#anchor` in the docs exists | `check:docs` in the gate |
 | Lessons ready for every language (same steps and pictures, no words of ours in a picture) | unit test ([LESSONS.md](LESSONS.md#translation-ready-checklist)) |
+
+## Known limits
+
+How far the code goes as the site grows. Each number is checked by a test or was tried out.
+
+- **Lessons:** ids have 2 to 4 digits (`00-…` to `9999-…`); after `99-…`, `new-lesson` gives `100-…`.
+- **Build:** a trial with 522 lessons in one language (500 made-up ones with two steps each) built
+  5,483 pages in 25 seconds, with at most 420 MB of memory (`NODE_OPTIONS=--max-old-space-size=900`);
+  `lessons:check` took 1.5 seconds. The lists that show every lesson grow with it: the lessons list
+  was 1.2 MB of HTML (26 KB compressed). The browser checks of the gate open every page, so the
+  gate's time grows with every lesson.
+- **Progress card:** the QR code holds at least 600 finished lessons; when a learner's progress
+  does not fit, it keeps the finished lessons first, then the ones touched last, and never grows
+  past what a QR code holds. The printed card
+  lists only the lessons started or finished (about 25 fit one sheet, a longer list goes on to a
+  second) and one line with how many are not started; the code is always on the first sheet.
+- **Saving with email (optional backend):** up to 1000 lessons and 12,000 finished steps per
+  learner, 500 steps per lesson ([SECURITY-MODEL.md](SECURITY-MODEL.md)).
+- **Word code of the card (optional backend, off by default):** the copy kept on the server for a
+  word code holds at most 8 KB (`MAX_SNAPSHOT_BYTES` in `server/pb_hooks/lib/core.js`), the
+  progress of about 55 to 60 lessons of ten steps. With more, making the words fails with a plain message ("The words could not
+  be made right now. The square code works anyway."), and the QR code on the same card still holds
+  everything.
