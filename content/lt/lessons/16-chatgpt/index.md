@@ -23,7 +23,9 @@
 #   Lithuanian screen replaces the English names with the Lithuanian ones (capture/manual/ai-providers.md).
 # - Not read off a real screen: the words on the sign-up buttons, what the sign-up asks for and the
 #   place of "Temporary".
-# - Every picture is a wordless drawing of a generic AI app (public/media/shared/ai/chat-*.svg).
+# - chatgpt.com answers a script with a check for robots, and nobody signed up: every picture is a
+#   drawing of ChatGPT's own layout without its words (public/media/shared/chatgpt/). A person may
+#   replace them with real screenshots: capture/manual/ai-providers.md.
 # Country: step 3 warning (the national e-ID codes, "Smart-ID").
 id: 16-chatgpt
 status: published
@@ -55,19 +57,19 @@ steps:
 
       Naršyklės adreso eilutėje įrašykite **chatgpt.com** ir paspauskite klavišą „Enter“.
     image:
-      src: media/shared/ai/chat-open.svg
-      alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė. Puslapyje po ja – teksto laukelis klausimui.
+      src: media/shared/chatgpt/open.svg
+      alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta chatgpt.com. Po ja – „ChatGPT“ puslapis su teksto laukeliu klausimui.
     tip: Telefone galite įsidiegti programėlę. Programėlių parduotuvėje patikrinkite, ar kūrėjas – „OpenAI“. Yra programėlių panašiais pavadinimais.
   - title: Susikurkite nemokamą paskyrą
     text: |
       Klausti galima ir be paskyros. Tada niekas neišsaugoma.
 
-      Nemokama paskyra išsaugo jūsų pokalbius. Paspauskite registracijos mygtuką (**Sign up** arba **Sign up for free**).
+      Nemokama paskyra išsaugo jūsų pokalbius. Paspauskite registracijos mygtuką (**Sign up** arba **Sign up for free**) (1).
 
-      Pasirinkite savo el. pašto adresą arba jau turimą „Google“, „Apple“ ar „Microsoft“ paskyrą. Toliau vadovaukitės nurodymais ekrane. „ChatGPT“ paklaus vardo ir gimimo datos.
+      Atsidariusiame lange (2) pasirinkite savo el. pašto adresą arba jau turimą „Google“, „Apple“ ar „Microsoft“ paskyrą. Toliau vadovaukitės nurodymais ekrane. „ChatGPT“ paklaus vardo ir gimimo datos.
     image:
-      src: media/shared/ai/chat-sign-up.svg
-      alt: Registracijos langas su dviem plačiais mygtukais. Viename – žmogaus ženklas, jau turimai paskyrai. Kitame – vokas, el. pašto adresui. Abu apibrėžti.
+      src: media/shared/chatgpt/sign-up.svg
+      alt: „ChatGPT“ puslapis. Skaičiumi 1 pažymėtas registracijos mygtukas viršuje dešinėje. Skaičiumi 2 – atsidaręs langas su trimis jau turimomis paskyromis ir laukeliu el. pašto adresui.
     tip: Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
   - title: Užduokite pirmąjį klausimą
     text: |
@@ -77,8 +79,8 @@ steps:
 
       Tada paspauskite apvalų mygtuką su rodykle. Atsakymas atsiras po kelių sekundžių.
     image:
-      src: media/shared/ai/chat-send.svg
-      alt: DI programėlė, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
+      src: media/shared/chatgpt/send.svg
+      alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
     tip: Atsakymas per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
     warning: Niekada nerašykite slaptažodžių, banko kortelės numerio, asmens kodo ar „Smart-ID“ PIN kodų.
   - title: Kalbėkite užuot rašę
@@ -91,8 +93,8 @@ steps:
 
       Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite.
     image:
-      src: media/shared/ai/chat-voice.svg
-      alt: DI programėlės teksto laukelis. Jo dešinėje kartu apibrėžti mikrofonas ir apvalus mygtukas su garso bangomis.
+      src: media/shared/chatgpt/voice.svg
+      alt: „ChatGPT“ puslapis. Teksto laukelio dešinėje kartu apibrėžti mikrofonas ir apvalus mygtukas su garso bangomis.
     tip: Nemokamame plane pokalbis balsu turi dienos limitą. Kai jį pasieksite, „ChatGPT“ apie tai praneš. Rašyti galima toliau.
   - title: Paklauskite apie nuotrauką
     text: |
@@ -104,20 +106,20 @@ steps:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
-      src: media/shared/ai/chat-plus.svg
-      alt: DI programėlės teksto laukelis. Jo kairėje apibrėžtas pliuso ženklas.
+      src: media/shared/chatgpt/plus.svg
+      alt: „ChatGPT“ puslapis. Teksto laukelio kairėje apibrėžtas pliuso ženklas.
     tip: 'Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
     warning: Prieš siųsdami pažiūrėkite į nuotrauką. Uždenkite vardus, adresus ir dokumentų numerius, kurių „ChatGPT“ nereikia.
   - title: Išjunkite DI mokymą iš savo pokalbių
     text: |
       Jei nieko nekeičiate, „OpenAI“ gali naudoti jūsų pokalbius savo DI mokyti. Tai galima išjungti. Pokalbiai ir visa kita lieka kaip buvę.
 
-      Atidarykite profilio meniu: paspauskite savo vardą arba paveikslėlį. Paspauskite nustatymus (**Settings**), tada duomenų valdymą (**Data controls**).
+      Atidarykite profilio meniu: paspauskite savo vardą arba paveikslėlį (1). Paspauskite nustatymus (**Settings**) (2), tada duomenų valdymą (**Data controls**) (3).
 
-      Išjunkite jungiklį **Improve the model for everyone** („Tobulinti modelį visiems“).
+      Išjunkite jungiklį **Improve the model for everyone** („Tobulinti modelį visiems“) (4).
     image:
-      src: media/shared/ai/chat-training-off.svg
-      alt: DI programėlės nustatymai. Jungiklių sąraše pirmasis išjungtas ir apibrėžtas.
+      src: media/shared/chatgpt/settings.svg
+      alt: „ChatGPT“ nustatymai. 1 – jūsų vardas šoninio meniu apačioje. 2 – eilutė su krumpliaračiu mažame meniu. 3 – skyrius su duomenų ženklu. 4 – pirmasis jungiklis, išjungtas ir apibrėžtas.
     tip: Su paskyra jungiklis galioja visuose įrenginiuose. Be paskyros – tik toje naršyklėje. Kitoje patikrinkite dar kartą.
     warning: Nykštys aukštyn ar žemyn po atsakymu vis tiek gali nusiųsti visą tą pokalbį bendrovei „OpenAI“.
   - title: Asmeniškiems dalykams – laikinas pokalbis
@@ -128,8 +130,8 @@ steps:
 
       Kai iš pokalbio išeinate, jis dingsta iš jūsų ekrano.
     image:
-      src: media/shared/ai/chat-temporary.svg
-      alt: DI programėlė su tuščiu nauju pokalbiu. Viršuje apibrėžtas punktyru nupieštas pokalbio burbulas. Aplink pokalbį – punktyrinė linija.
+      src: media/shared/chatgpt/temporary.svg
+      alt: „ChatGPT“ puslapis su tuščiu nauju pokalbiu. Viršuje dešinėje apibrėžtas punktyru nupieštas pokalbio burbulas.
     explain:
       image: media/shared/explain/not-filed.svg
       alt: Žmogus prie langelio kalbasi su pagalbininku. Kalbos burbulas nupieštas punktyru. Lentynose už pagalbininko – daug aplankų. Vienas mėlynas, ir jis lieka uždarytas.
@@ -144,12 +146,12 @@ steps:
     text: |
       Jūsų pokalbių sąrašas yra šoniniame meniu. Raskite pokalbį, kurį norite pašalinti.
 
-      Kompiuteryje: paspauskite tris taškus šalia jo, tada trynimo eilutę (**Delete**), tada patvirtinkite (**Delete chat**).
+      Kompiuteryje: paspauskite tris taškus šalia jo (1), tada trynimo eilutę (**Delete**) (2), tada patvirtinkite (**Delete chat**).
 
       Telefone: paspauskite ir palaikykite pokalbio pavadinimą. Tada paspauskite **Delete** ir patvirtinkite.
     image:
-      src: media/shared/ai/chat-delete.svg
-      alt: Pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – eilutė su šiukšliadėže mažame meniu.
+      src: media/shared/chatgpt/delete.svg
+      alt: „ChatGPT“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
     tip: 'Visi pokalbiai iš karto: **Settings**, **Data controls**, tada **Delete all**. Telefone mygtukas vadinasi **Delete all chats** arba **Clear chat history**.'
     warning: 'Archyvavimas (**Archive**) pokalbį tik paslepia. Norėdami pašalinti, rinkitės **Delete**. Tada „OpenAI“ per 30 dienų ištrina jį iš savo sistemų.'
 ---
@@ -157,6 +159,6 @@ steps:
 
 Viskas, kas čia aprašyta, nemokama. „ChatGPT“ turi ir mokamų planų. Mokytis jų nereikia.
 
-Paveikslėliai – paprasti piešiniai. Tikroje programėlėje žodžių ekrane daugiau, bet mygtukai yra panašiose vietose.
+Paveikslėliai – „ChatGPT“ ekrano piešiniai be užrašų. Pažymėta vieta – ta, kurią reikia spausti.
 
 Mygtukų pavadinimus rašome angliškai, kaip juos vadina „OpenAI“. Jūsų „ChatGPT“ lietuviškas? Ieškokite mygtuko, kuris daro tą patį. Programėlės dažnai keičiasi.

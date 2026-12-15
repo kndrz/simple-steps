@@ -18,7 +18,9 @@
 #   https://help.openai.com/en/articles/8809935-how-to-delete-and-archive-chats-in-chatgpt
 # - Not read off a real screen (nobody signed up to write this lesson): the words on the sign-up
 #   buttons, what the sign-up asks for and the place of "Temporary". Check them: capture/manual/ai-providers.md.
-# - Every picture is a wordless drawing of a generic AI app (public/media/shared/ai/chat-*.svg).
+# - chatgpt.com answers a script with a check for robots, and nobody signed up: every picture is a
+#   drawing of ChatGPT's own layout without its words (public/media/shared/chatgpt/). A person may
+#   replace them with real screenshots: capture/manual/ai-providers.md.
 # Translators: write each bold button name as the app shows it in your language (the menus exist in
 # many languages: Settings > General > App language). Where you cannot see the screen, say what the
 # button does and keep the English name next to it.
@@ -53,19 +55,19 @@ steps:
 
       In the address bar of your browser, type **chatgpt.com** and press the Enter key.
     image:
-      src: media/shared/ai/chat-open.svg
-      alt: A browser window. The address bar at the top is circled. On the page under it there is a text field for a question.
+      src: media/shared/chatgpt/open.svg
+      alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.
     tip: On a phone you can install the app instead. In the app store, check that the maker is OpenAI. Apps with similar names exist.
   - title: Create a free account
     text: |
       In many countries you can ask without an account. Then nothing is saved.
 
-      A free account saves your chats. Press the button for signing up (**Sign up** or **Sign up for free**).
+      A free account saves your chats. Press the button for signing up (**Sign up** or **Sign up for free**) (1).
 
-      Choose your email address, or a Google, Apple or Microsoft account you already have. Then do what the screens ask. ChatGPT asks for your name and your date of birth.
+      In the window that opens (2), choose your email address, or a Google, Apple or Microsoft account you already have. Then do what the screens ask. ChatGPT asks for your name and your date of birth.
     image:
-      src: media/shared/ai/chat-sign-up.svg
-      alt: A sign-up window with two wide buttons. One shows a person, for an account you already have. The other shows an envelope, for an email address. Both are circled.
+      src: media/shared/chatgpt/sign-up.svg
+      alt: 'The ChatGPT page. The number 1 marks the button for signing up at the top right. The number 2 marks the window that opens: three accounts you may already have, and a field for an email address.'
     tip: No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that window.
   - title: Ask your first question
     text: |
@@ -75,8 +77,8 @@ steps:
 
       Then press the round button with an arrow. The answer appears after a few seconds.
     image:
-      src: media/shared/ai/chat-send.svg
-      alt: The AI app with a question typed in the text field. On the right of the field, the round button with an arrow is circled.
+      src: media/shared/chatgpt/send.svg
+      alt: The ChatGPT page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
     tip: Answer too long? Write **Shorter.** More about asking is in [your first question to AI](lesson:05-first-ai-question).
     warning: Never type passwords, your bank card number, your ID number or codes from your bank.
   - title: Talk instead of typing
@@ -89,8 +91,8 @@ steps:
 
       The first time, your browser or phone asks to use the microphone. Allow it.
     image:
-      src: media/shared/ai/chat-voice.svg
-      alt: The text field of the AI app. On its right, the microphone and the round button with sound waves are circled together.
+      src: media/shared/chatgpt/voice.svg
+      alt: The ChatGPT page. At the right end of the text field, the microphone and the round button with sound waves are circled together.
     tip: On the free plan the spoken conversation has a daily limit. ChatGPT tells you when you reach it. Typing still works.
   - title: Ask about a photo
     text: |
@@ -102,20 +104,20 @@ steps:
 
       **What is this plant, and how do I look after it?**
     image:
-      src: media/shared/ai/chat-plus.svg
-      alt: The text field of the AI app. The plus sign at its left end is circled.
+      src: media/shared/chatgpt/plus.svg
+      alt: The ChatGPT page. The plus sign at the left end of the text field is circled.
     tip: 'A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
     warning: Look at the photo before you send it. Cover names, addresses and document numbers that ChatGPT does not need.
   - title: Switch off training on your chats
     text: |
       By default, OpenAI may use your chats to train its AI. You can switch that off. Your chats and everything else stay as they are.
 
-      Open the profile menu: press your name or your picture. Press **Settings**, then **Data controls**.
+      Open the profile menu: press your name or your picture (1). Press **Settings** (2), then **Data controls** (3).
 
-      Switch off **Improve the model for everyone**.
+      Switch off **Improve the model for everyone** (4).
     image:
-      src: media/shared/ai/chat-training-off.svg
-      alt: The settings of the AI app. In a list of switches, the first one is turned off and circled.
+      src: media/shared/chatgpt/settings.svg
+      alt: The settings of ChatGPT. 1 is your name at the bottom of the side menu. 2 is the line with a gear in the small menu. 3 is the section with a database sign. 4 is the first switch, off and circled.
     tip: With an account, the switch holds on every device. Without an account, it holds only in that browser. Check it again in another one.
     warning: A thumbs up or a thumbs down under an answer can still send that whole chat to OpenAI.
   - title: Use a temporary chat for private matters
@@ -126,8 +128,8 @@ steps:
 
       When you leave the chat, it is gone from your screen.
     image:
-      src: media/shared/ai/chat-temporary.svg
-      alt: The AI app with an empty new chat. At the top, a speech bubble drawn with a dashed line is circled. A dashed line runs around the chat.
+      src: media/shared/chatgpt/temporary.svg
+      alt: The ChatGPT page with an empty new chat. At the top right, a speech bubble drawn with a dashed line is circled.
     explain:
       image: media/shared/explain/not-filed.svg
       alt: A person talks to a helper at a counter. The speech bubble is drawn with a broken line. On the shelves behind the helper stand many folders. One is blue, and it stays closed.
@@ -142,12 +144,12 @@ steps:
     text: |
       Your chats are listed in the side menu. Find the chat you want to remove.
 
-      On a computer: press the three dots next to it, then **Delete**, then **Delete chat**.
+      On a computer: press the three dots next to it (1), then **Delete** (2), then **Delete chat**.
 
       On a phone: press and hold the name of the chat. Then press **Delete** and confirm.
     image:
-      src: media/shared/ai/chat-delete.svg
-      alt: The list of chats in the side menu. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu.
+      src: media/shared/chatgpt/delete.svg
+      alt: The list of chats in the side menu of ChatGPT. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu; it is circled.
     tip: 'All chats at once: **Settings**, **Data controls**, then **Delete all**. On a phone the button is **Delete all chats** or **Clear chat history**.'
     warning: '**Archive** only hides a chat. To remove it, choose **Delete**. OpenAI then erases it from its systems within 30 days.'
 ---
@@ -155,6 +157,6 @@ ChatGPT is one of several AI apps. This lesson takes you from opening it to dele
 
 Everything here is free. ChatGPT also sells paid plans. You do not need one to learn.
 
-The pictures are simple drawings. The real app has more words on the screen, but the buttons sit in much the same places.
+The pictures are drawings of ChatGPT's screen without its words. The marked spot is where you press.
 
 Apps change often. A button has another name on your screen? Look for the one that does the same thing.
