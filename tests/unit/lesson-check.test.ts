@@ -229,7 +229,41 @@ describe('lesson checks', () => {
       confirm: true,
       notes: 'no tip or warning',
       explain: 'no explanation',
+      devices: 'no only:',
     });
+  });
+
+  it('across languages: the same level, AI stage, skills and devices; the same only: on each step', () => {
+    const tags = { level: 'advanced', 'ai-stage': 'ask', teaches: ['ai-photo'], uses: ['ask-ai'], platforms: ['android', 'iphone'] };
+    const step = (n: number, more: Record<string, unknown> = {}) => ({
+      title: `Step ${n}`,
+      text: 'Press **Next**.',
+      image: { src: `media/en/01-x/${n}.webp`, alt: 'x' },
+      ...more,
+    });
+    const steps = [step(1), step(2, { only: ['android'] }), step(3, { only: ['iphone'] })];
+    const en = lesson({ ...tags, steps });
+    const found = (patch: Record<string, unknown>) =>
+      checkAcrossLanguages(
+        [
+          { lang: 'en', lesson: en },
+          { lang: 'es', lesson: lesson({ ...tags, steps, ...patch }) },
+        ],
+        'en',
+      )
+        .filter((i) => i.rule === 'structure')
+        .map((i) => `${i.level} ${i.where}: ${i.message}`);
+    expect(found({})).toEqual([]);
+    expect(found({ level: 'confident' })[0]).toContain('error es: level: confident, but en has advanced');
+    expect(found({ 'ai-stage': undefined })[0]).toContain('ai-stage: none, but en has ask');
+    expect(found({ teaches: ['ai-photo', 'ai-explain'] })[0]).toContain('teaches: [ai-photo, ai-explain], but en has [ai-photo]');
+    expect(found({ uses: [] })[0]).toContain('uses: [], but en has [ask-ai]');
+    expect(found({ platforms: ['android', 'iphone', 'mac'] })[0]).toContain('platforms: [android, iphone, mac]');
+    // A draft has no final steps yet, but its place in the curriculum is compared all the same.
+    expect(found({ draft: true, steps: [], uses: [] })).toHaveLength(1);
+    expect(found({ steps: [step(1), step(2, { only: ['iphone'] }), step(3, { only: ['iphone'] })] })[0]).toContain(
+      'step 2 has only: [iphone], but en has only: [android]',
+    );
   });
 
   it('raw HTML in a lesson is an error (the site would show it as text)', () => {

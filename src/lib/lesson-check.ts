@@ -280,7 +280,7 @@ const fileName = (path: string | undefined) => path?.split('/').pop() ?? '';
  * language folder) and whether it has the "I did it" tick. The same in every language, so a
  * translator only translates text (docs/LESSONS.md, "Translation-ready checklist").
  */
-export function stepShape(step: Step): { media: string; confirm: boolean; notes: string; explain: string } {
+export function stepShape(step: Step): { media: string; confirm: boolean; notes: string; explain: string; devices: string } {
   const v = step.video;
   const media = step.image
     ? `picture ${fileName(step.image.src)}`
@@ -288,7 +288,23 @@ export function stepShape(step: Step): { media: string; confirm: boolean; notes:
       ? `video ${[v.mp4, v.webm, v.captions, v.poster].map(fileName).filter(Boolean).join(' + ')}`
       : 'no picture';
   const notes = [step.tip ? 'tip' : '', step.warning ? 'warning' : ''].filter(Boolean).join(' + ') || 'no tip or warning';
-  return { media, confirm: step.confirm, notes, explain: explainShape(step.explain) };
+  const devices = step.only ? `only: [${step.only.join(', ')}]` : 'no only:';
+  return { media, confirm: step.confirm, notes, explain: explainShape(step.explain), devices };
+}
+
+/**
+ * The lesson's place in the curriculum (docs/LESSONS.md, "Levels, tracks and skills"): its level,
+ * AI stage, skills and devices. Ids, not words, so they are the same in every language.
+ */
+export function curriculumShape(lesson: Lesson): Record<'level' | 'ai-stage' | 'teaches' | 'uses' | 'platforms', string> {
+  const ids = (list: readonly string[] | undefined) => (list ? `[${list.join(', ')}]` : 'none');
+  return {
+    level: lesson.level,
+    'ai-stage': lesson['ai-stage'] ?? 'none',
+    teaches: ids(lesson.teaches),
+    uses: ids(lesson.uses),
+    platforms: ids(lesson.platforms),
+  };
 }
 
 /** The drawing of an "Explain it simply" panel (a shared file, so the whole path counts), or that there is none. */
@@ -296,9 +312,10 @@ const explainShape = (e: Explain | undefined) => (e ? `the explanation drawing $
 
 /**
  * Rules across languages for one lesson id: the source of a translation exists, every language
- * puts the lesson in the same place, and every language has the same steps (count, order, media
- * file names, ticks) as the reference language (the default one when it has the lesson). A
- * version with `draft: true` has no final steps yet and is not compared.
+ * puts the lesson in the same place (level, AI stage, skills, devices), and every language has the
+ * same steps (count, order, media file names, ticks, `only:`) as the reference language (the
+ * default one when it has the lesson). A version with `draft: true` has no final steps yet and its
+ * steps are not compared.
  */
 export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson }[], referenceLang?: string): Issue[] {
   const issues: Issue[] = [];
@@ -344,6 +361,22 @@ export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson }[
     }
   }
 
+  // Level, AI stage, skills and devices: the same in every language (drafts too: they sit in the lists).
+  for (const { lang, lesson } of versions) {
+    if (!first || lang === first.lang) continue;
+    const mine = curriculumShape(lesson);
+    const theirs = curriculumShape(first.lesson);
+    for (const key of Object.keys(mine) as (keyof typeof mine)[]) {
+      if (mine[key] === theirs[key]) continue;
+      issues.push({
+        rule: 'structure',
+        level: 'error',
+        where: lang,
+        message: `${key}: ${mine[key]}, but ${first.lang} has ${theirs[key]}: level, ai-stage, teaches, uses and platforms are ids, the same in every language`,
+      });
+    }
+  }
+
   // Same structure in every language.
   const written = versions.filter((v) => !v.lesson.draft);
   const ref = written.find((v) => v.lang === referenceLang) ?? written[0];
@@ -366,6 +399,9 @@ export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson }[
       }
       if (mine.confirm !== theirs.confirm) {
         add('error', `step ${i + 1} has confirm: ${mine.confirm}, but ${ref.lang} has confirm: ${theirs.confirm}: keep this line as it is`);
+      }
+      if (mine.devices !== theirs.devices) {
+        add('error', `step ${i + 1} has ${mine.devices}, but ${ref.lang} has ${theirs.devices}: keep this line as it is`);
       }
       if (mine.explain !== theirs.explain) {
         add(
