@@ -71,13 +71,18 @@ steps:
       src: media/lt/02-save-progress/5.webp
       alt: El. laiškas nuo šios svetainės. Apibrėžti 6 dideli skaičiai laiško viduryje – prisijungimo kodas.
     explain:
-      image: media/shared/explain/one-time-ticket.svg
-      alt: Žmogus laiko geltoną bilietą. Už jo – atidaryta jo pašto dėžutė. Prie durų kitas žmogus laukia, kol bilietas bus parodytas. Virš bilieto – žalia varnelė.
+      diagram: flow
+      parts:
+        - globe
+        - {show: mail, look: blue}
+        - {show: ticket, look: amber}
+        - {show: door-open, mark: tick}
+      alt: 'Iš kairės į dešinę: gaublys – svetainė, jūsų mėlynas vokas, geltonas bilietas ir atviros durys su žalia varnele.'
       lines:
-        - Kodas – tai vienkartinis bilietas.
-        - Svetainė įmeta jį į jūsų pašto dėžutę – el. paštą. Parodyti jį gali tik tas, kas tą dėžutę atrakina.
-        - Todėl bilietas įrodo, kad tai jūs, ir slaptažodžio nereikia.
-        - 'Jis galioja vieną kartą ir tik kelias minutes. Niekam jo neduokite: kas jį turi, tas įeina jūsų vardu.'
+        - Kodas – tai bilietas vienam įėjimui.
+        - Svetainė įmeta jį į jūsų pašto dėžutę – el. paštą.
+        - Atrakinti ją galite tik jūs, todėl bilietas įrodo, kad tai jūs.
+        - Jis galioja kelias minutes. Kas jį turi, tas įeina jūsų vardu.
     warning: Kodo niekam nesakykite, net telefonu. Ši svetainė niekada neskambina ir kodo neklausia.
   - title: Įveskite kodą
     text: |

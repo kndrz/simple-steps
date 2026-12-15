@@ -143,13 +143,18 @@ steps:
       src: media/shared/ai-basics/stored.svg
       alt: Telefonas su žinute. Rodyklė rodo į įmonės kompiuterius, kuriuose saugoma ta pati žinutė. Į ją žiūri akis.
     explain:
-      image: media/shared/explain/postcard.svg
-      alt: Žmogus stovi prie langelio. Už jo tarnautojas skaito geltoną atviruką. Atidarytas kartotekos stalčius pilnas kortelių, viena iš jų – taip pat geltona.
+      diagram: flow
+      parts:
+        - you
+        - {show: mail-open, look: amber}
+        - someone
+        - archive
+      alt: 'Iš kairės į dešinę: jūs, atviras geltonas laiškas, įmonės žmogus, kuris jį skaito, ir dėžė, kurioje jis lieka.'
       lines:
-        - Tai, ką parašote, yra atvirukas, o ne užklijuotas laiškas.
+        - Tai, ką parašote, yra atviras laiškas, o ne užklijuotas.
         - Jis nukeliauja į įmonę, ir ten dirbantys žmonės gali jį perskaityti.
         - Paskui jis įdedamas į stalčių ir ten lieka.
-        - Todėl rašykite tik tai, ką rašytumėte ant atviruko.
+        - Todėl rašykite tik tai, ką galėtų skaityti ir nepažįstamasis.
     tip: Tai išjungti galima kiekvienos programėlės nustatymuose. Pamoka [Kurį DI pasirinkti](lesson:15-choose-ai) nuves prie kiekvienos programėlės žingsnių.
     confirm: false
   - title: Ko niekada nerašyti

@@ -24,13 +24,18 @@ short:
   - 'Not your style? Say "shorter", "less formal" or "funnier".'
   - Change it in your own words before you send it. Your name is under it.
 explain:
-  image: media/shared/explain/first-draft.svg
-  alt: A helper has pushed a written sheet across a table. A person with a pencil has crossed out one line, written one line of their own in blue and signed it. An envelope lies ready.
+  diagram: flow
+  parts:
+    - helper
+    - {show: file-text, look: amber}
+    - {show: file-pen-line, look: blue}
+    - send
+  alt: 'From left to right: the helper, a yellow page it wrote, the same page in blue with your pen on it, and a paper plane: sent.'
   lines:
-    - AI is like a friend who is good with words and writes the first version for you.
-    - You say who it is for and what you want to say. The friend turns that into sentences.
+    - AI is like a friend who is good with words.
+    - You say who and what. The friend writes the first version.
     - Too stiff? Say so, and you get another version at once.
-    - Then you cross out, add a line of your own and sign. It goes out under your name.
+    - You cross out, add your own line, sign. It goes out as yours.
 steps:
   - title: Say who the message is for and what it is about
     text: |

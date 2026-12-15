@@ -72,13 +72,18 @@ steps:
       src: media/en/02-save-progress/5.webp
       alt: An email from this website. The 6 big numbers in the middle of the message, the login code, are circled.
     explain:
-      image: media/shared/explain/one-time-ticket.svg
-      alt: A person holds a yellow ticket. Behind them their letter box stands open. At a door, someone waits to see the ticket. A green tick is above it.
+      diagram: flow
+      parts:
+        - globe
+        - {show: mail, look: blue}
+        - {show: ticket, look: amber}
+        - {show: door-open, mark: tick}
+      alt: 'From left to right: a globe for the website, your envelope in blue, a yellow ticket, and an open door with a green tick.'
       lines:
         - The code is a ticket for one entry.
-        - The website drops it into your letter box, your email. Only someone who can open that box can show it.
-        - So the ticket proves that it is you, and no password is needed.
-        - 'It works once, for a few minutes. Give it to nobody: whoever holds it gets in as you.'
+        - 'The website drops it into your letter box: your email.'
+        - Only you can open that box, so the ticket proves it is you.
+        - It expires in minutes. Whoever holds it gets in as you.
     warning: Never tell the code to anyone, not even on the phone. This website never calls you and never asks for the code.
   - title: Type the code
     text: |

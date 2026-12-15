@@ -135,11 +135,14 @@ steps:
       src: media/shared/gemini/temporary.svg
       alt: The side panel of Gemini. At the top, next to the line for a new chat, a speech bubble drawn with a dashed line is circled.
     explain:
-      image: media/shared/explain/not-filed.svg
-      alt: A person talks to a helper at a counter. The speech bubble is drawn with a broken line. On the shelves behind the helper stand many folders. One is blue, and it stays closed.
+      diagram: what-goes-where
+      rows:
+        - {thing: {show: message-square, look: amber}, place: {show: folder, look: blue}, mark: cross}
+        - {thing: {show: message-square, look: amber}, place: building}
+      alt: Two rows. A yellow speech bubble with an arrow to your blue folder, and a red cross on the arrow. Below, the same bubble with an arrow to the company's building.
       lines:
-        - Normally the counter files every talk in a folder with your name on it.
-        - A temporary chat is a talk that is not filed. When you leave, you cannot open it again.
+        - Normally the counter files every talk in a folder with your name.
+        - A temporary chat is not filed. Once you leave, you cannot reopen it.
         - Google still keeps its own copy for about two months.
         - So nothing goes into your folder, but it is not a secret.
     tip: Google still keeps a temporary chat for about two months, to run and protect the service.

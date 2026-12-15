@@ -140,11 +140,14 @@ steps:
       src: media/shared/claude/temporary.svg
       alt: The Claude page with an empty new chat. In the upper right corner, the ghost sign is circled. A dark border runs around the chat.
     explain:
-      image: media/shared/explain/not-filed.svg
-      alt: A person talks to a helper at a counter. The speech bubble is drawn with a broken line. On the shelves behind the helper stand many folders. One is blue, and it stays closed.
+      diagram: what-goes-where
+      rows:
+        - {thing: {show: message-square, look: amber}, place: {show: folder, look: blue}, mark: cross}
+        - {thing: {show: message-square, look: amber}, place: building}
+      alt: Two rows. A yellow speech bubble with an arrow to your blue folder, and a red cross on the arrow. Below, the same bubble with an arrow to the company's building.
       lines:
-        - Normally the counter files every talk in a folder with your name on it.
-        - An incognito chat is a talk that is not filed. When you close it, it is gone from your list.
+        - Normally the counter files every talk in a folder with your name.
+        - An incognito chat is not filed. Closed, it is gone from your list.
         - Anthropic still keeps its own copy for 30 days.
         - So nothing goes into your folder, but it is not a secret.
     tip: Anthropic still keeps an incognito chat for 30 days.

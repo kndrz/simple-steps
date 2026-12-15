@@ -118,11 +118,13 @@ steps:
       src: media/shared/browser/extension-asks.svg
       alt: Mažas langas su plėtinio pavadinimu, dviem eilutėmis, kurių kiekviena prasideda akimi, ir dviem mygtukais po jomis. Abi eilutės apibrėžtos.
     explain:
-      image: media/shared/explain/key-ring.svg
-      alt: Žmogus su klausimu laiko žiedą su visais namų raktais. Meistras su įrankių dėže tiesia ranką į visą ryšulį. Už jų – trejos durys.
+      diagram: compare
+      left: {parts: [someone, {show: key, look: amber}], mark: tick}
+      right: {parts: [someone, {show: key, look: amber, many: true}], mark: cross}
+      alt: Dvi pusės. Kairėje meistras gauna vieną geltoną raktą – žalia varnelė. Dešinėje tas pats meistras gauna visą krūvą raktų – raudonas kryžiukas.
       lines:
         - Leidimas – tai raktas, kurį atiduodate.
-        - Santechnikui reikia vonios rakto. Jei jis prašo visų kambarių raktų, nori daugiau, negu reikia darbui.
+        - Santechnikui reikia vonios rakto, o ne visų kambarių raktų.
         - '**Skaityti ir keisti visus jūsų duomenis visose svetainėse** – tai visas raktų ryšulys.'
         - Kai kuriems sąžiningiems įrankiams jo tikrai reikia. Nesuprantate, kam? Spauskite **Atšaukti**.
     tip: Sutinkate su sąrašu? Spauskite **Pridėti plėtinį**. Norėjote tik pažiūrėti? Spauskite **Atšaukti** – niekas nebus įdiegta.

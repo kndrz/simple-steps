@@ -142,13 +142,18 @@ steps:
       src: media/shared/ai-basics/stored.svg
       alt: A phone with a message. An arrow points to the company's computers, where the same message is kept. An eye looks at it.
     explain:
-      image: media/shared/explain/postcard.svg
-      alt: A person stands at a counter. Behind it, a clerk reads a yellow postcard. An open drawer of the filing cabinet is full of cards, and one of them is yellow too.
+      diagram: flow
+      parts:
+        - you
+        - {show: mail-open, look: amber}
+        - someone
+        - archive
+      alt: 'From left to right: you, an open yellow letter, a person at the company reading it, and a filing box where it stays.'
       lines:
-        - What you type is a postcard, not a sealed letter.
-        - It travels to the company, and people who work there can read it.
+        - What you type is an open letter, not a sealed one.
+        - It travels to the company, and people there can read it.
         - Then it is filed, and it stays in the drawer.
-        - So write only what you would put on a postcard.
+        - So write only what you would let a stranger read.
     tip: You can switch this off in the settings of each app. The lesson [Which AI to choose](lesson:15-choose-ai) leads to the steps for each app.
     confirm: false
   - title: What never to type

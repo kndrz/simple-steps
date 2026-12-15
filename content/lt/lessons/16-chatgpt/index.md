@@ -136,8 +136,11 @@ steps:
       src: media/shared/chatgpt/temporary.svg
       alt: „ChatGPT“ puslapis su tuščiu nauju pokalbiu. Viršuje dešinėje apibrėžtas punktyru nupieštas pokalbio burbulas.
     explain:
-      image: media/shared/explain/not-filed.svg
-      alt: Žmogus prie langelio kalbasi su pagalbininku. Kalbos burbulas nupieštas punktyru. Lentynose už pagalbininko – daug aplankų. Vienas mėlynas, ir jis lieka uždarytas.
+      diagram: what-goes-where
+      rows:
+        - {thing: {show: message-square, look: amber}, place: {show: folder, look: blue}, mark: cross}
+        - {thing: {show: message-square, look: amber}, place: building}
+      alt: Dvi eilutės. Geltonas kalbos burbulas su rodykle į jūsų mėlyną aplanką, ant rodyklės – raudonas kryžiukas. Apačioje tas pats burbulas su rodykle į įmonės pastatą.
       lines:
         - Paprastai langelis kiekvieną pokalbį įsega į aplanką su jūsų vardu.
         - Laikinas pokalbis į aplanką neįsegamas. Kai išeinate, jo nebelieka jūsų sąraše.

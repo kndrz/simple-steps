@@ -118,11 +118,13 @@ steps:
       src: media/shared/browser/extension-asks.svg
       alt: A small window with the name of the extension, two lines that each start with an eye, and two keys under them. The two lines are circled.
     explain:
-      image: media/shared/explain/key-ring.svg
-      alt: A person with a question holds a ring with every key of the house. A worker with a toolbox holds out a hand for the whole ring. Three doors are behind them.
+      diagram: compare
+      left: {parts: [someone, {show: key, look: amber}], mark: tick}
+      right: {parts: [someone, {show: key, look: amber, many: true}], mark: cross}
+      alt: 'Two sides. On the left, a worker gets one yellow key: a green tick. On the right, the same worker gets a whole stack of keys: a red cross.'
       lines:
         - A permission is a key you hand over.
-        - A plumber needs the key to the bathroom. One who asks for the key to every room wants more than the job needs.
+        - A plumber needs the bathroom key, not the key to every room.
         - '**Read and change all your data on all websites** is the whole key ring.'
         - Some honest tools do need it. You cannot see why? Press **Cancel**.
     tip: You agree with the list? Press **Add extension**. You only wanted to look? Press **Cancel**, and nothing is added.
