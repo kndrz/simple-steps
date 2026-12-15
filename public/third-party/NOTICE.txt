@@ -11,3 +11,8 @@ MIT licence or CC BY 4.0. Each file has a <file>.license next to it, for example
 
 Rules: unaltered UI (only arrows, circles, step numbers added), test accounts only,
 personal data blurred, owner named. Not affiliated with or endorsed by the owners.
+
+Only public pages are captured, as any visitor sees them without signing in. Where
+a picture shows a plain browser bar with a web address above the page, that bar is
+our own drawing and not part of the page; some pages are shown enlarged, as with a
+browser's own zoom. The .license file of such a picture says so.
