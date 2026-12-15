@@ -52,7 +52,10 @@ public/media/lt/13-send-a-photo/              its pictures, clips, captions
 ```
 
 The number is the next free one across every language: a lesson keeps the **same id in every
-language** (`13-send-a-photo`), only the text inside changes.
+language** (`13-send-a-photo`), only the text inside changes. From the hundredth lesson on the
+number has three digits (`100-…`, up to `9999-…`); the first hundred keep their two, so no address
+of an older lesson changes. No two lessons share a number: the printed progress card names a
+lesson by it.
 
 ## 2. Write
 

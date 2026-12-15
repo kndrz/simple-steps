@@ -119,7 +119,7 @@ async function explainSheet(browser) {
     const text = readFileSync(`content/${lang}/lessons/${id}/index.md`, 'utf8');
     for (const m of text.matchAll(/^( *)image: media\/shared\/explain\/([a-z0-9-]+)\.svg$/gm)) {
       const step = m[1].length > 2 ? text.slice(0, m.index).split('\n  - title:').length - 1 : 0;
-      const where = `${Number(id.slice(0, 2))}${step ? ` (step ${step})` : ''}`;
+      const where = `${Number.parseInt(id, 10)}${step ? ` (step ${step})` : ''}`;
       uses.set(m[2], [...(uses.get(m[2]) ?? []), where]);
     }
   }

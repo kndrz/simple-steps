@@ -61,8 +61,15 @@ export type LessonStatus = (typeof LESSON_STATUSES)[number];
 /** Switches of site.config.yaml > features a lesson's steps may depend on (`needs:`). */
 export const LESSON_NEEDS = ['progressSync', 'emailCodeLogin'] as const;
 
-/** A lesson id: two digits and a short name, the same in every language, e.g. "01-email". */
-export const LESSON_ID = /^\d{2}-[a-z0-9-]+$/;
+/**
+ * A lesson id: a number of two to four digits and a short name, the same in every language, e.g.
+ * "01-email" or "120-first-photo". The first hundred keep two digits ("07-…"), so no address of
+ * an older lesson ever changes; the number is the lesson's own (no two lessons share one).
+ */
+export const LESSON_ID = /^\d{2,4}-[a-z0-9-]+$/;
+
+/** The number a lesson id starts with: "07-family-message" → 7, "120-first-photo" → 120. */
+export const lessonNumber = (id: string): number => Number(id.match(/^\d+/)?.[0] ?? Number.NaN);
 
 /**
  * A day, written 2026-12-14. Astro's YAML reader hands such a value over as a date, the

@@ -5,24 +5,30 @@
  *   npm run new-lesson -- --lang lt --slug send-a-photo [--title "Send a photo"] [--steps 5]
  *
  * Makes content/<lang>/lessons/<NN>-<slug>/index.md (NN = the next free number, shared by every
- * language) with placeholder steps, and the empty media folder public/media/<lang>/<NN>-<slug>/.
+ * language; three digits from the hundredth lesson on) with placeholder steps, and the empty media folder public/media/<lang>/<NN>-<slug>/.
  * `npm run dev` shows it at once with a "Not published yet" band. Next steps: docs/LESSONS.md.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { LESSON_ID } from '../src/lib/schema.ts';
+import { LESSON_ID, lessonNumber } from '../src/lib/schema.ts';
 import { contentLangs, lessonFile, lessonIds, LOCALE_CODE, mediaFolder, readLesson } from './lib/lessons.ts';
 import { parse } from 'yaml';
 import { loadConfigFile } from './lib/config.mjs';
 
 const template = (name: string) => readFileSync(new URL(`./templates/${name}`, import.meta.url), 'utf8');
 
-/** The next free two-digit number over every language ("13" after 00-…12-…). */
+/** The highest lesson number an id can carry (four digits). */
+export const MAX_LESSON_NUMBER = 9999;
+
+/**
+ * The next free number over every language: "13" after 00-…12-…, "100" after 99-… (the first
+ * hundred keep their two digits, so no older address changes).
+ */
 export function nextNumber(root = '.'): string {
-  const used = contentLangs(root).flatMap((l) => lessonIds(l, root).map((id) => Number(id.slice(0, 2))));
+  const used = contentLangs(root).flatMap((l) => lessonIds(l, root).map(lessonNumber));
   const next = used.length ? Math.max(...used) + 1 : 0;
-  if (next > 99) throw new Error('all 100 lesson numbers are used: pass --id with a free one');
+  if (next > MAX_LESSON_NUMBER) throw new Error(`all ${MAX_LESSON_NUMBER + 1} lesson numbers are used: pass --id with a free one`);
   return String(next).padStart(2, '0');
 }
 

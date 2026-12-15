@@ -40,7 +40,7 @@ if (!config.locales.includes(lang)) {
   process.exit(1);
 }
 const scripts = readdirSync('capture')
-  .filter((f) => /^\d{2}-[a-z0-9-]+\.ts$/.test(f))
+  .filter((f) => /^\d{2,4}-[a-z0-9-]+\.ts$/.test(f))
   .map((f) => f.replace(/\.ts$/, ''));
 const lessons = value('lesson')?.split(',') ?? scripts;
 for (const id of lessons) {

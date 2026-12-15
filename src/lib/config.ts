@@ -9,7 +9,7 @@ import { z } from 'astro/zod';
 
 const localeCode = z.string().regex(/^[a-z]{2,3}(-[A-Z]{2})?$/, 'use a code like "lt", "es" or "pt-BR"');
 
-const lessonId = z.string().regex(/^\d{2}-[a-z0-9-]+$/, 'a lesson id like "01-email" (the file name in content/<lang>/lessons/)');
+const lessonId = z.string().regex(/^\d{2,4}-[a-z0-9-]+$/, 'a lesson id like "01-email" (the file name in content/<lang>/lessons/)');
 
 /** https in production; plain http only for local tests (localhost / 127.0.0.1). */
 const BACKEND_URL = /^(https:\/\/[a-z0-9.-]+(:\d+)?|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)(\/[\w.-]+)*$/i;

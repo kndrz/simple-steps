@@ -26,7 +26,7 @@ const config = parse(readFileSync('site.config.yaml', 'utf8')) as { defaultLocal
 const ids = [...new Set(langs.flatMap((l) => lessonIds(l)))].sort();
 const versions = (id: string) =>
   langs.filter((l) => lessonIds(l).includes(id)).map((lang) => ({ lang, lesson: lessonSchema.parse(readLesson(lang, id).data) as Lesson }));
-const scripts = readdirSync('capture').filter((f) => /^\d\d-.*\.ts$/.test(f));
+const scripts = readdirSync('capture').filter((f) => /^\d{2,4}-.*\.ts$/.test(f));
 const source = (file: string) => readFileSync(join('capture', file), 'utf8');
 
 /** One step's pictures and tick, with the language folder taken out: what must match across languages. */

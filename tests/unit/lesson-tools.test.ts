@@ -46,6 +46,17 @@ describe('new-lesson', () => {
     expect(checkAll(root, { lesson: id })[0]?.issues.some((i) => i.level === 'error' && i.rule === 'todo')).toBe(true);
   });
 
+  it('after lesson 99 the number gets a third digit, and the older ids stay as they are', () => {
+    newLesson({ lang: 'en', slug: 'last-of-two-digits', id: '99-last-of-two-digits', root });
+    expect(nextNumber(root)).toBe('100');
+    const { id } = newLesson({ lang: 'en', slug: 'first-photo', root });
+    expect(id).toBe('100-first-photo');
+    expect(lessonSchema.safeParse(readLesson('en', id, root).data).success).toBe(true);
+    expect(nextNumber(root)).toBe('101');
+    expect(lessonIds('en', root)).toContain('00-how-to-use');
+    expect(() => newLesson({ lang: 'en', slug: 'x', id: '12345-x', root })).toThrow(/not a lesson id/);
+  });
+
   it('refuses bad slugs and existing lessons', () => {
     expect(() => newLesson({ lang: 'en', slug: 'Bad Slug', root })).toThrow(/slug/);
     expect(() => newLesson({ lang: 'en', slug: 'x', id: '00-how-to-use', root })).toThrow(/exists/);
