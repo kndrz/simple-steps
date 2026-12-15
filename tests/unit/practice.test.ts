@@ -1,0 +1,321 @@
+/**
+ * "Try it" and "Check yourself" (practice.yaml): how typed answers are judged
+ * (src/lib/practice-match.ts), what the schema refuses (src/lib/practice.ts), the lesson checks
+ * (src/lib/lesson-check.ts), the words a translator gets (scripts/lib/lessons.ts) and the files.
+ */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
+import { checkAcrossLanguages, checkLesson, practiceShape, type CheckContext } from '../../src/lib/lesson-check';
+import { PRACTICE_ICONS, SCREEN_PARTS, SCREENS, practiceSchema, screenStates, type Practice } from '../../src/lib/practice';
+import { distance, judge, normalise, typosAllowed } from '../../src/lib/practice-match';
+import { lessonSchema, type Lesson } from '../../src/lib/schema';
+import { contentLangs, lessonIds, practiceFile, practiceText } from '../../scripts/lib/lessons';
+
+describe('typed answers', () => {
+  it('case, accents, spaces, a web address prefix and end punctuation do not matter', () => {
+    expect(normalise('  Sriubos   RECEPTAS. ', 'lt')).toBe('sriubos receptas');
+    expect(normalise('sriubos receptas', 'lt')).toBe(normalise('SRIUBOS RECEPTAS', 'lt'));
+    expect(normalise('šaltibarščiai')).toBe('saltibarsciai');
+    expect(normalise('https://www.ChatGPT.com/')).toBe('chatgpt.com');
+    expect(normalise('„soup, recipe“!')).toBe('soup recipe');
+  });
+
+  it('distance counts a swapped pair of letters as one typo', () => {
+    expect(distance('recipe', 'recipe')).toBe(0);
+    expect(distance('recipe', 'recpie')).toBe(1);
+    expect(distance('recipe', 'recip')).toBe(1);
+    expect(distance('recipe', 'xecipx')).toBe(2);
+    expect(distance('', 'abc')).toBe(3);
+  });
+
+  it('short answers forgive no typo, longer ones one or two', () => {
+    expect(typosAllowed('wifi')).toBe(0);
+    expect(typosAllowed('weather')).toBe(1);
+    expect(typosAllowed('soup recipe for two')).toBe(2);
+  });
+
+  it('judge: right, close (a letter or two off) or wrong; any accepted answer counts', () => {
+    const accept = ['soup recipe', 'recipe for soup'];
+    expect(judge('Soup Recipe', accept)).toBe('right');
+    expect(judge('recipe for soup', accept)).toBe('right');
+    expect(judge('soup recpie', accept)).toBe('right'); // one typo is forgiven
+    expect(judge('sop recpie', accept)).toBe('right'); // two in a long answer
+    expect(judge('sp rcpe', accept)).toBe('close');
+    expect(judge('weather', accept)).toBe('wrong');
+    expect(judge('', accept)).toBe('wrong');
+  });
+
+  it('typos: false (a web address) forgives nothing, but a letter off is "close", not "wrong"', () => {
+    expect(judge('chatgpt.com', ['chatgpt.com'], { typos: false })).toBe('right');
+    expect(judge('https://chatgpt.com', ['chatgpt.com'], { typos: false })).toBe('right');
+    expect(judge('chatgtp.com', ['chatgpt.com'], { typos: false })).toBe('close');
+    expect(judge('google.com', ['chatgpt.com'], { typos: false })).toBe('wrong');
+  });
+});
+
+/** A small valid practice.yaml: a search screen with a tap, a type and a tap with an ad. */
+function practice(patch: Record<string, unknown> = {}, tryPatch: Record<string, unknown> = {}) {
+  return {
+    try: {
+      step: 1,
+      screen: 'search',
+      words: {
+        address: 'search.example',
+        placeholder: 'Search',
+        button: 'Search',
+        results: [
+          { id: 'ad', title: 'Cheap pots', address: 'shop.example', ad: 'Sponsored' },
+          { id: 'veg', title: 'Soup', address: 'recipes.example', page: { title: 'Soup', lines: ['Cut.', 'Boil.'] } },
+        ],
+      },
+      tasks: [
+        {
+          do: 'tap',
+          target: 'search-box',
+          show: 'home',
+          ask: 'Press the search box.',
+          feedback: { right: 'Yes.', again: 'Top.', hint: 'Long field.' },
+        },
+        {
+          do: 'type',
+          target: 'search-box',
+          accept: ['soup'],
+          ask: 'Type soup.',
+          feedback: { right: 'Yes.', again: 'Soup.', hint: 'Type soup.' },
+        },
+        {
+          do: 'tap',
+          target: ['veg'],
+          show: 'results',
+          wrong: { ad: 'An ad.' },
+          ask: 'Open the recipe.',
+          feedback: { right: 'Yes.', again: 'Below.', hint: 'Second.' },
+        },
+      ],
+      done: { text: 'Done.', show: 'page' },
+      ...tryPatch,
+    },
+    check: [
+      { question: 'Why skip it?', answers: [{ text: 'An ad.', right: true }, { text: 'Best.' }] },
+      { question: 'What next?', answers: [{ text: 'Enter.', right: true }, { text: 'Wait.' }] },
+    ],
+    ...patch,
+  };
+}
+const ok = (data: unknown) => practiceSchema.safeParse(data).success;
+const problems = (data: unknown) => {
+  const r = practiceSchema.safeParse(data);
+  return r.success ? [] : r.error.issues.map((i) => i.message);
+};
+
+describe('practice.yaml schema', () => {
+  it('a valid file passes; "try" or "check" alone is enough, neither is not', () => {
+    expect(problems(practice())).toEqual([]);
+    expect(ok({ try: practice().try })).toBe(true);
+    expect(ok({ check: practice().check })).toBe(true);
+    expect(ok({})).toBe(false);
+    expect(ok({ ...practice(), extra: 1 })).toBe(false);
+  });
+
+  it('a task presses a part the screen has, or an item of its words', () => {
+    const task = (target: unknown) => practice({}, { tasks: [{ ...practice().try.tasks[0], target }] });
+    expect(ok(task('search-button'))).toBe(true);
+    expect(ok(task('veg'))).toBe(true);
+    expect(problems(task('reload')).join()).toMatch(/reload/);
+    expect(ok(task(['veg', 'nothing']))).toBe(false);
+  });
+
+  it('a wrong part with its own words is a part too', () => {
+    const tasks = practice().try.tasks.map((t, i) => (i === 2 ? { ...t, wrong: { nothing: 'No.' } } : t));
+    expect(ok(practice({}, { tasks }))).toBe(false);
+  });
+
+  it('typing goes into a field (the address bar, a search box), not any part', () => {
+    const tasks = practice().try.tasks.map((t, i) => (i === 1 ? { ...t, target: 'search-button' } : t));
+    expect(ok(practice({}, { tasks }))).toBe(false);
+  });
+
+  it('a state to show is one the screen has', () => {
+    expect(ok(practice({}, { done: { text: 'Done.', show: 'installed' } }))).toBe(false);
+    expect(screenStates(practiceSchema.parse(practice()).try!)).toEqual(['home', 'results', 'page']);
+  });
+
+  it('ids are unique and never the name of a part', () => {
+    const words = practice().try.words;
+    expect(ok(practice({}, { words: { ...words, results: [...words.results, { ...words.results[1], title: 'Again' }] } }))).toBe(false);
+    expect(ok(practice({}, { words: { ...words, results: [{ ...words.results[0], id: 'back' }, words.results[1]] } }))).toBe(false);
+  });
+
+  it('a choice has a right answer and a wrong one; so has a question', () => {
+    const choose = (right: boolean[]) =>
+      practice(
+        {},
+        {
+          tasks: [
+            {
+              do: 'choose',
+              options: right.map((r, i) => ({ text: `${i}`, right: r })),
+              ask: 'Which?',
+              feedback: { right: 'Y', again: 'N', hint: 'H' },
+            },
+          ],
+        },
+      );
+    expect(ok(choose([true, false]))).toBe(true);
+    expect(ok(choose([false, false]))).toBe(false);
+    expect(ok(choose([true, true]))).toBe(false);
+    expect(ok(choose([true]))).toBe(false);
+    expect(
+      ok(
+        practice({
+          check: [
+            {
+              question: 'Q?',
+              answers: [
+                { text: 'A', right: true },
+                { text: 'B', right: true },
+              ],
+            },
+          ],
+        }),
+      ),
+    ).toBe(false);
+  });
+
+  it('icons come from the list; every screen has its parts, and the words of each screen', () => {
+    const home = (icon: string) => ({
+      try: {
+        step: 1,
+        screen: 'phone-home',
+        words: {
+          apps: [
+            { id: 'a', name: 'A', icon: 'camera' },
+            { id: 'b', name: 'B', icon },
+          ],
+        },
+        tasks: [{ do: 'tap', target: 'a', ask: 'A', feedback: { right: 'Y', again: 'N', hint: 'H' } }],
+        done: { text: 'D' },
+      },
+    });
+    expect(ok(home('phone'))).toBe(true);
+    expect(ok(home('nope'))).toBe(false);
+    expect(PRACTICE_ICONS).toContain('camera');
+    for (const screen of SCREENS) expect(SCREEN_PARTS[screen].fields.every((f) => SCREEN_PARTS[screen].parts.includes(f))).toBe(true);
+  });
+});
+
+const ctx: CheckContext = {
+  exists: () => true,
+  read: () => '<svg xmlns="http://www.w3.org/2000/svg"><circle r="9" stroke="#FFC53D"/></svg>',
+  lessonExists: () => true,
+  pageExists: () => true,
+};
+function lesson(steps = 2, patch: Record<string, unknown> = {}): Lesson {
+  return lessonSchema.parse({
+    id: '01-x',
+    order: 1,
+    group: 'start',
+    title: 'Find a recipe',
+    summary: 'You find a recipe.',
+    minutes: 5,
+    level: 'beginner',
+    short: ['Open the browser.', 'Search.', 'Skip the ads.'],
+    steps: Array.from({ length: steps }, (_, i) => ({
+      title: `Step ${i + 1}`,
+      text: 'Press **Search**.',
+      image: { src: 'media/shared/a.svg', alt: 'A search page' },
+    })),
+    ...patch,
+  });
+}
+const parsed = (data: unknown) => practiceSchema.parse(data) as Practice;
+const issues = (p: Practice, l = lesson()) =>
+  checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '', practice: p }, ctx).filter((i) => i.rule === 'practice');
+
+describe('lesson checks of practice.yaml', () => {
+  it('a valid file gives no error', () => {
+    expect(issues(parsed(practice())).filter((i) => i.level === 'error')).toEqual([]);
+  });
+
+  it('the screen is on a step the lesson has', () => {
+    const found = issues(parsed(practice({}, { step: 3 })));
+    expect(found.some((i) => i.level === 'error' && /step: 3/.test(i.message))).toBe(true);
+  });
+
+  it('no links: a practice screen never leads anywhere', () => {
+    const found = issues(parsed(practice({}, { done: { text: 'See [this](https://example.com).', show: 'page' } })));
+    expect(found.some((i) => i.level === 'error' && /no links/.test(i.message))).toBe(true);
+  });
+
+  it('two or three questions; fewer or more is a hint', () => {
+    const one = parsed(practice({ check: [practice().check[0]] }));
+    expect(issues(one).some((i) => i.level === 'warning' && i.where === 'practice › check')).toBe(true);
+    expect(issues(parsed(practice())).some((i) => i.where === 'practice › check')).toBe(false);
+  });
+
+  it('every language has the same screen, ids, tasks and answers; only the words differ', () => {
+    const en = parsed(practice());
+    const lt = parsed(practice({}, { done: { text: 'Atlikta.', show: 'page' } }));
+    expect(practiceShape(lt)).toBe(practiceShape(en));
+    const more = parsed(practice({}, { tasks: [...practice().try.tasks, practice().try.tasks[0]] }));
+    expect(practiceShape(more)).not.toBe(practiceShape(en));
+    const across = (a: Practice | undefined, b: Practice | undefined) =>
+      checkAcrossLanguages([
+        { lang: 'en', lesson: lesson(), practice: a },
+        { lang: 'lt', lesson: lesson(), practice: b },
+      ]).filter((i) => /practice/.test(i.message));
+    expect(across(en, lt)).toEqual([]);
+    expect(across(en, more).length).toBe(1);
+    expect(across(en, undefined).length).toBe(1);
+  });
+});
+
+describe('words for the translator', () => {
+  it('practiceText lists the words and leaves out ids, states, steps and pictures', () => {
+    const words = practiceText(practice());
+    expect(words).toContain('Press the search box.');
+    expect(words).toContain('Sponsored');
+    expect(words).toContain('An ad.');
+    for (const id of ['search', 'search-box', 'tap', 'home', 'results', 'veg']) expect(words, id).not.toContain(id);
+  });
+});
+
+describe('practice.yaml files', () => {
+  const files = contentLangs().flatMap((lang) =>
+    lessonIds(lang)
+      .map((id) => ({ lang, id, path: practiceFile(lang, id) }))
+      .filter((f) => existsSync(f.path)),
+  );
+
+  it('there is at least one, and each is valid', () => {
+    expect(files.length).toBeGreaterThan(0);
+    for (const f of files) expect(problems(parse(readFileSync(f.path, 'utf8'))), f.path).toEqual([]);
+  });
+
+  it('every language has the same lessons with practice', () => {
+    const by = (lang: string) => files.filter((f) => f.lang === lang).map((f) => f.id);
+    for (const lang of contentLangs()) expect(by(lang), lang).toEqual(by('en'));
+  });
+
+  describe('the test lessons with practice', () => {
+    // tests/fixtures/practice/: added only to the scratch copy npm run devices-e2e builds.
+    const fixtures = 'tests/fixtures/practice';
+    const all = readdirSync(fixtures).flatMap((lang) => readdirSync(join(fixtures, lang, 'lessons')).map((id) => ({ lang, id })));
+
+    it('use the screens no real lesson uses, and are valid', () => {
+      const screens = new Set<string>();
+      for (const { lang, id } of all) {
+        const data = parse(readFileSync(join(fixtures, lang, 'lessons', id, 'practice.yaml'), 'utf8'));
+        expect(problems(data), `${lang}/${id}`).toEqual([]);
+        screens.add(data.try.screen);
+      }
+      expect([...screens].sort()).toEqual(['app-store', 'phone-home', 'settings']);
+    });
+
+    it('are not lessons of the site', () => {
+      for (const { id } of all) for (const lang of contentLangs()) expect(existsSync(join('content', lang, 'lessons', id))).toBe(false);
+    });
+  });
+});

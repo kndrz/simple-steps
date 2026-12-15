@@ -1,0 +1,114 @@
+/**
+ * For the browser tests of "Try it" (src/components/TryIt.astro, src/scripts/try-it.ts): read a
+ * screen's tasks from the page and do them the way a learner does. Shared by tests/e2e/ (the real
+ * lessons) and tests/e2e-devices/ (test lessons for the screens no real lesson uses yet).
+ */
+import { readFileSync } from 'node:fs';
+import { expect, type Locator, type Page } from '@playwright/test';
+import { builtPages } from './helpers';
+
+export interface TaskData {
+  do: 'tap' | 'type' | 'choose';
+  show?: string;
+  target: string[];
+  accept: string[];
+  typos: boolean;
+  wrong: string[];
+}
+
+/** Step pages of this site with a "Try it" screen, and lesson pages with "Check yourself" questions. */
+export function practicePages(): { tries: string[]; checks: string[] } {
+  const pages = builtPages().filter((p) => /^lessons\/.+\/$/.test(p));
+  const has = (p: string, marker: string) => readFileSync(`dist/${p}index.html`, 'utf8').includes(marker);
+  return {
+    tries: pages.filter((p) => /\/\d+\/$/.test(p) && has(p, 'data-try-data')),
+    checks: pages.filter((p) => /\/check\/$/.test(p)),
+  };
+}
+
+export const tryBlock = (page: Page) => page.locator('[data-try]');
+export const feedback = (page: Page) => page.locator('[data-try-feedback]');
+export const input = (page: Page) => page.locator('#try-input');
+
+/** The tasks of the screen on this page, as the script reads them. */
+export async function tasksOf(page: Page): Promise<TaskData[]> {
+  const raw = await page.locator('[data-try-data]').textContent();
+  return JSON.parse(raw ?? '{}').tasks as TaskData[];
+}
+
+/** The words a task says (right-0, again-1, hint-2, wrong-2-pots, done): from the page's <template>. */
+export async function says(page: Page, key: string): Promise<string> {
+  const text = await page
+    .locator('template[data-try-texts]')
+    .evaluate((tpl: HTMLTemplateElement, k) => tpl.content.querySelector(`[data-text="${k}"]`)?.textContent ?? null, key);
+  if (text === null) throw new Error(`no words for ${key}`);
+  return text.replace(/\s+/g, ' ').trim();
+}
+
+/** A part of the screen as it is on view now (a part may be drawn in several states). */
+export const part = (page: Page, id: string): Locator => page.locator(`[data-try-screen] [data-part="${id}"]:visible`).first();
+
+/** Parts on view now that are not the answer to the task. */
+export async function wrongParts(page: Page, task: TaskData): Promise<string[]> {
+  const ids = await page
+    .locator('[data-try-screen] [data-part]:visible')
+    .evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.part ?? ''));
+  return [...new Set(ids)].filter((id) => !task.target.includes(id));
+}
+
+/** Do the task right, with the mouse (or a finger). */
+export async function doRight(page: Page, task: TaskData) {
+  if (task.do === 'tap') await part(page, task.target[0]!).click();
+  else if (task.do === 'type') {
+    await input(page).fill(task.accept[0]!);
+    await input(page).press('Enter');
+  } else await page.locator('[data-try-options]:visible [data-right]').first().click();
+}
+
+/** Do the first n tasks right. */
+export async function doFirst(page: Page, tasks: TaskData[], n: number) {
+  for (const task of tasks.slice(0, n)) await doRight(page, task);
+}
+
+/** The feedback now, as one line. */
+export async function feedbackText(page: Page): Promise<string> {
+  return ((await feedback(page).textContent()) ?? '').replace(/\s+/g, ' ').trim();
+}
+
+/** Everything the page has stored or set (to show that practising stores nothing). */
+export async function storage(page: Page) {
+  return page.evaluate(() => ({
+    local: Object.fromEntries(Object.keys(localStorage).map((k) => [k, localStorage.getItem(k)])),
+    session: Object.fromEntries(Object.keys(sessionStorage).map((k) => [k, sessionStorage.getItem(k)])),
+    cookie: document.cookie,
+  }));
+}
+
+/** Text or keys of the "Try it" block that are cut off or stick out of the page. */
+export async function cutOff(page: Page): Promise<string[]> {
+  return tryBlock(page).evaluate((root) => {
+    const edge = document.documentElement.clientWidth + 1;
+    return [...root.querySelectorAll<HTMLElement>('h2, p, li, button, input, .try-field, .try-window, .try-phone')]
+      .filter((el) => el.getClientRects().length > 0)
+      .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > edge)
+      .map((el) => el.innerText?.trim().slice(0, 30) || el.className);
+  });
+}
+
+/** Pressable things of the block on view that are smaller than 48px either way. */
+export async function smallTargets(page: Page): Promise<string[]> {
+  return tryBlock(page).evaluate((root) =>
+    [...root.querySelectorAll<HTMLElement>('button, input')]
+      .filter((el) => el.getClientRects().length > 0)
+      .filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width < 48 || r.height < 48;
+      })
+      .map((el) => `${el.innerText.trim().slice(0, 30) || el.dataset.part || el.id}`),
+  );
+}
+
+/** The block is on view and ready (the script has shown it). */
+export async function ready(page: Page) {
+  await expect(tryBlock(page)).toBeVisible();
+}

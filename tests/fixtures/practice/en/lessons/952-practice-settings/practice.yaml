@@ -1,0 +1,49 @@
+# Test practice: two settings pages, Back, and a switch that the right answer turns on.
+try:
+  step: 1
+  screen: settings
+  words:
+    pages:
+      - id: main
+        title: Settings
+        rows:
+          - id: wifi
+            name: Wi-Fi
+            icon: wifi
+            value: Home
+          - id: display
+            name: Display
+            icon: sun
+          - id: sound
+            name: Sound
+            icon: volume-2
+      - id: display-page
+        title: Display
+        rows:
+          - id: dark
+            name: Dark mode
+            switch: false
+          - id: size
+            name: Text size
+            value: Medium
+  tasks:
+    - do: tap
+      target: display
+      show: main
+      wrong:
+        wifi: Wi-Fi is for the internet. Look for Display.
+      ask: Press **Display**.
+      feedback:
+        right: The display settings open.
+        again: Look for the row named Display.
+        hint: It is the second row.
+    - do: tap
+      target: dark
+      show: display-page
+      ask: Turn on **Dark mode**.
+      feedback:
+        right: Dark mode is on.
+        again: Press the row named Dark mode.
+        hint: It is the first row, with the switch.
+  done:
+    text: You turned on a setting.

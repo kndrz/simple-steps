@@ -1,0 +1,49 @@
+# Bandomoji praktika: du nustatymų puslapiai, „Atgal“ ir jungiklis, kurį įjungia teisingas atsakymas.
+try:
+  step: 1
+  screen: settings
+  words:
+    pages:
+      - id: main
+        title: Nustatymai
+        rows:
+          - id: wifi
+            name: „Wi-Fi“
+            icon: wifi
+            value: Namai
+          - id: display
+            name: Ekranas
+            icon: sun
+          - id: sound
+            name: Garsas
+            icon: volume-2
+      - id: display-page
+        title: Ekranas
+        rows:
+          - id: dark
+            name: Tamsus režimas
+            switch: false
+          - id: size
+            name: Teksto dydis
+            value: Vidutinis
+  tasks:
+    - do: tap
+      target: display
+      show: main
+      wrong:
+        wifi: „Wi-Fi“ skirtas internetui. Ieškokite „Ekranas“.
+      ask: Paspauskite **Ekranas**.
+      feedback:
+        right: Atsidaro ekrano nustatymai.
+        again: Ieškokite eilutės „Ekranas“.
+        hint: Tai antroji eilutė.
+    - do: tap
+      target: dark
+      show: display-page
+      ask: Įjunkite **Tamsus režimas**.
+      feedback:
+        right: Tamsus režimas įjungtas.
+        again: Paspauskite eilutę „Tamsus režimas“.
+        hint: Tai pirmoji eilutė, su jungikliu.
+  done:
+    text: Įjungėte nustatymą.

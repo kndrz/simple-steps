@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * Browser tests for lessons with steps per device (docs/LESSONS.md, "One lesson, several devices").
- * No lesson of the site has steps per device yet, so two test lessons are added to a scratch copy:
+ * Browser tests for lessons with steps per device (docs/LESSONS.md, "One lesson, several devices")
+ * and for the "Try it" screens no real lesson uses yet (app-store, phone-home, settings). The site
+ * has no such lessons, so test lessons are added to a scratch copy:
  *   1. copy the project to .cache/devices-e2e/ (like the fork test) and add
- *      tests/fixtures/devices/<lang>/lessons/* to its content/<lang>/lessons/
+ *      tests/fixtures/{devices,practice}/<lang>/lessons/* to its content/<lang>/lessons/
  *   2. build it (a hidden test build, NOINDEX=true) and run check-dist on it
  *   3. run tests/e2e-devices/ with Playwright against it (playwright.devices.config.ts)
  * Part of `npm run gate`. The test lessons are never in content/, so never in a real build or a fork.
@@ -19,7 +20,7 @@ import { ownPort } from './lib/port.mjs';
 
 const root = resolve('.');
 const work = join(root, '.cache', 'devices-e2e');
-const fixtures = join(root, 'tests/fixtures/devices');
+const fixtureSets = ['devices', 'practice'].map((set) => join(root, 'tests/fixtures', set));
 const args = process.argv.slice(2);
 const buildOnly = args.includes('--build-only');
 const noBuild = args.includes('--no-build');
@@ -44,9 +45,11 @@ if (!noBuild) {
     });
   }
   symlinkSync(join(root, 'node_modules'), join(work, 'node_modules'), 'dir');
-  for (const lang of readdirSync(fixtures)) {
-    if (!existsSync(join(work, 'content', lang))) continue; // a language this project does not have
-    cpSync(join(fixtures, lang, 'lessons'), join(work, 'content', lang, 'lessons'), { recursive: true });
+  for (const fixtures of fixtureSets) {
+    for (const lang of readdirSync(fixtures)) {
+      if (!existsSync(join(work, 'content', lang))) continue; // a language this project does not have
+      cpSync(join(fixtures, lang, 'lessons'), join(work, 'content', lang, 'lessons'), { recursive: true });
+    }
   }
 
   // --- 2. build it, then the same dist checks as the real build
@@ -77,6 +80,6 @@ try {
 if (code) console.error(`devices-e2e: FAILED (the built copy stays in ${work}/)`);
 else
   console.log(
-    'devices-e2e: OK (steps per device: picker, players, counts, resume, end, print, card, storage, axe, 320px, text twice as big)',
+    'devices-e2e: OK (steps per device: picker, players, counts, resume, end, print, card, storage, axe, 320px, text twice as big; Try it screens)',
   );
 process.exit(code);

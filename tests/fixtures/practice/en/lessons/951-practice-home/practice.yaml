@@ -1,0 +1,32 @@
+# Test practice: the phone-home screen, one tap that opens an app.
+try:
+  step: 1
+  screen: phone-home
+  intro: A home screen to try it on.
+  words:
+    time: '9:41'
+    apps:
+      - id: phone
+        name: Phone
+        icon: phone
+      - id: camera
+        name: Camera
+        icon: camera
+      - id: messages
+        name: Messages
+        icon: message-circle
+      - id: settings
+        name: Settings
+        icon: settings
+  tasks:
+    - do: tap
+      target: camera
+      show: home
+      ask: Open the **Camera**.
+      feedback:
+        right: The camera opens.
+        again: Look for the icon with a camera on it.
+        hint: It is the second icon.
+  done:
+    text: You opened an app.
+    show: opened

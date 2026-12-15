@@ -1,0 +1,78 @@
+# Test practice: every state of the app-store screen, a typed answer and a wrong part (an ad).
+try:
+  step: 1
+  screen: app-store
+  words:
+    store: App store
+    placeholder: Search for apps
+    install: Install
+    open: Open
+    installing: Installing
+    apps:
+      - id: torch
+        name: Super Torch
+        maker: Shop Ltd
+        icon: sun
+        ad: Ad
+      - id: weather
+        name: Weather Today
+        maker: Example Ltd
+        line: The forecast for your town.
+        icon: cloud-sun
+  tasks:
+    - do: tap
+      target: search-box
+      show: home
+      ask: Press the search box.
+      feedback:
+        right: The search box is ready.
+        again: The search box is the long field at the top.
+        hint: It says Search for apps.
+    - do: type
+      target: search-box
+      accept: [weather]
+      ask: Type **weather** and press Enter.
+      feedback:
+        right: The store shows the apps it found.
+        again: Type the word weather.
+        hint: Type weather, then press Enter.
+    - do: tap
+      target: weather
+      show: results
+      wrong:
+        torch: That one is an ad. Look for Weather Today.
+      ask: Press **Install** next to Weather Today.
+      feedback:
+        right: The app installs.
+        again: Find Weather Today in the list.
+        hint: It is the second app in the list.
+    - do: choose
+      show: installing
+      options:
+        - text: Wait until it is installed.
+          right: true
+        - text: Press Install again.
+      ask: The bar is filling up. What do you do?
+      feedback:
+        right: It takes a moment. Then the key says Open.
+        again: Once is enough. The bar shows it is working.
+        hint: The bar shows the app is installing.
+    - do: tap
+      target: open
+      show: installed
+      ask: Press **Open**.
+      feedback:
+        right: The app opens.
+        again: Open is the key under the name of the app.
+        hint: Press the filled key that says Open.
+  done:
+    text: You installed an app and opened it.
+    show: opened
+check:
+  - question: Which app do you install?
+    answers:
+      - text: The one I searched for.
+        right: true
+        why: An app marked Ad is not what you searched for.
+      - text: The one marked Ad.
+        why: Someone paid to put it there.

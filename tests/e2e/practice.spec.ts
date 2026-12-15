@@ -1,0 +1,295 @@
+/**
+ * "Try it" (a look-alike screen under a step) and "Check yourself" (questions after a lesson):
+ * every task answers the learner, the hint rings the part, keys and typing work without a mouse,
+ * nothing is stored, counted or sent, and without JavaScript the steps stay as they are.
+ * The screens of the real lessons; tests/e2e-devices/practice.spec.ts covers the other screens.
+ */
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { scrollsSideways, t } from './helpers';
+import {
+  cutOff,
+  doFirst,
+  doRight,
+  feedback,
+  feedbackText,
+  input,
+  part,
+  practicePages,
+  ready,
+  says,
+  smallTargets,
+  storage,
+  tasksOf,
+  tryBlock,
+  wrongParts,
+} from './practice-helpers';
+
+const { tries, checks } = practicePages();
+
+test.beforeEach(() => {
+  test.skip(!tries.length, 'no lesson of this site has a "Try it" screen (practice.yaml)');
+});
+
+async function axe(page: Page) {
+  const result = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+    .analyze();
+  return result.violations
+    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+    .map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`);
+}
+
+for (const path of tries) {
+  test.describe(`/${path}`, () => {
+    test('the right answers: each says so and moves on; the end offers to practise again', async ({ page }) => {
+      await page.goto(path);
+      await ready(page);
+      const tasks = await tasksOf(page);
+      const count = page.locator('[data-try-count]');
+      for (const [i, task] of tasks.entries()) {
+        await expect(count).toHaveText(t('practice.taskOf', { n: i + 1, total: tasks.length }));
+        await doRight(page, task);
+        await expect(feedback(page)).toContainText(await says(page, `right-${i}`));
+      }
+      await expect(feedback(page)).toContainText(await says(page, 'done'));
+      const restart = page.getByRole('button', { name: t('practice.restart') });
+      await expect(restart).toBeFocused();
+      await expect(page.getByRole('button', { name: t('practice.hint') })).toBeHidden();
+
+      await restart.click();
+      await expect(count).toHaveText(t('practice.taskOf', { n: 1, total: tasks.length }));
+      await expect(feedback(page)).toBeEmpty();
+      await expect(page.locator('[data-try-ask]')).toBeFocused();
+    });
+
+    test('a wrong press says where to look, never just "wrong"; the hint rings the part', async ({ page }) => {
+      await page.goto(path);
+      await ready(page);
+      const tasks = await tasksOf(page);
+      const i = tasks.findIndex((task) => task.do === 'tap');
+      test.skip(i < 0, 'no task here asks to press a part');
+      await doFirst(page, tasks, i);
+      const task = tasks[i]!;
+
+      const wrong = (await wrongParts(page, task))[0];
+      if (wrong) {
+        await part(page, wrong).click();
+        const key = task.wrong.includes(wrong) ? `wrong-${i}-${wrong}` : `again-${i}`;
+        expect(await feedbackText(page)).toBe(await says(page, key));
+        await expect(page.locator('[data-try-count]')).toHaveText(t('practice.taskOf', { n: i + 1, total: tasks.length }));
+      }
+
+      await page.getByRole('button', { name: t('practice.hint') }).click();
+      expect(await feedbackText(page)).toBe(await says(page, `hint-${i}`));
+      await expect(part(page, task.target[0]!)).toHaveClass(/is-hinted/);
+      expect(await page.locator('[data-try-screen] .is-hinted').count()).toBeGreaterThan(0);
+    });
+
+    test('a part named for its own words (an ad) gets those words', async ({ page }) => {
+      await page.goto(path);
+      await ready(page);
+      const tasks = await tasksOf(page);
+      const i = tasks.findIndex((task) => task.wrong.length > 0);
+      test.skip(i < 0, 'no task here has words for a wrong part');
+      await doFirst(page, tasks, i);
+      for (const id of tasks[i]!.wrong) {
+        await part(page, id).click();
+        expect(await feedbackText(page)).toBe(await says(page, `wrong-${i}-${id}`));
+      }
+    });
+
+    test('typing: case, accents and extra spaces do not matter; other words say so', async ({ page }) => {
+      await page.goto(path);
+      await ready(page);
+      const tasks = await tasksOf(page);
+      const i = tasks.findIndex((task) => task.do === 'type');
+      test.skip(i < 0, 'no task here asks to type');
+      await doFirst(page, tasks, i);
+      const task = tasks[i]!;
+      await expect(input(page)).toBeFocused();
+
+      await input(page).fill('qqqq xxxx');
+      await input(page).press('Enter');
+      expect(await feedbackText(page)).toBe(await says(page, `again-${i}`));
+
+      // One letter swapped: forgiven, or "Almost" where no typo may be forgiven (a web address).
+      const answer = task.accept[0]!;
+      const swapped = answer.length > 3 ? `${answer.slice(0, 1)}${answer[2]}${answer[1]}${answer.slice(3)}` : answer;
+      if (!task.typos && swapped !== answer) {
+        await input(page).fill(swapped);
+        await input(page).press('Enter');
+        const close = await says(page, `close-${i}`).catch(() => says(page, `again-${i}`));
+        expect(await feedbackText(page)).toBe(close);
+      }
+
+      // What is typed shows on the look-alike screen as it is typed.
+      await input(page).fill(`  ${answer.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()}  `);
+      await expect(page.locator(`[data-try-screen] [data-part="${task.target[0]}"]:visible`).first()).toContainText(
+        answer.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase(),
+      );
+      await input(page).press('Enter');
+      await expect(feedback(page)).toContainText(await says(page, `right-${i}`));
+    });
+
+    test('keyboard only: Tab to the part, Enter to press it, type, choose; to the end', async ({ page }) => {
+      await page.goto(path);
+      await ready(page);
+      const tasks = await tasksOf(page);
+      await page.locator('[data-try-ask]').focus();
+      for (const [i, task] of tasks.entries()) {
+        if (task.do === 'type') {
+          await expect(input(page)).toBeFocused();
+          await page.keyboard.type(task.accept[0]!);
+          await page.keyboard.press('Enter');
+        } else {
+          const wanted = task.do === 'tap' ? part(page, task.target[0]!) : page.locator('[data-try-options]:visible [data-right]').first();
+          let found = false;
+          for (let n = 0; n < 40 && !found; n++) {
+            await page.keyboard.press('Tab');
+            found = await wanted.evaluate((el) => el === document.activeElement);
+          }
+          expect(found, `task ${i + 1}: reached by Tab`).toBe(true);
+          await page.keyboard.press('Enter');
+        }
+        await expect(feedback(page)).toContainText(await says(page, `right-${i}`));
+      }
+      await expect(page.getByRole('button', { name: t('practice.restart') })).toBeFocused();
+    });
+
+    test('practising sends nothing and stores nothing', async ({ page }) => {
+      await page.goto(path);
+      await ready(page);
+      const before = await storage(page);
+      const requests: string[] = [];
+      page.on('request', (r) => requests.push(r.url()));
+      const tasks = await tasksOf(page);
+      const tap = tasks.findIndex((task) => task.do === 'tap');
+      if (tap >= 0) {
+        await doFirst(page, tasks, tap);
+        const wrong = (await wrongParts(page, tasks[tap]!))[0];
+        if (wrong) await part(page, wrong).click();
+        await page.getByRole('button', { name: t('practice.hint') }).click();
+      }
+      await doFirst(page, tasks.slice(Math.max(tap, 0)), tasks.length);
+      await page.getByRole('button', { name: t('practice.restart') }).click();
+      expect(requests).toEqual([]);
+      expect(await storage(page)).toEqual(before);
+      // Nothing moves by itself: no animation runs on the screen.
+      expect(await tryBlock(page).evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+    });
+
+    for (const colorScheme of ['light', 'dark'] as const) {
+      test(`axe (${colorScheme}): at the start, after a wrong press with the hint, at the end`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme });
+        await page.goto(path);
+        await ready(page);
+        expect(await axe(page)).toEqual([]);
+        const tasks = await tasksOf(page);
+        const tap = tasks.findIndex((task) => task.do === 'tap');
+        if (tap >= 0) {
+          await doFirst(page, tasks, tap);
+          const wrong = (await wrongParts(page, tasks[tap]!))[0];
+          if (wrong) await part(page, wrong).click();
+          await page.getByRole('button', { name: t('practice.hint') }).click();
+          expect(await axe(page)).toEqual([]);
+        }
+        await doFirst(page, tasks.slice(Math.max(tap, 0)), tasks.length);
+        await expect(page.getByRole('button', { name: t('practice.restart') })).toBeVisible();
+        expect(await axe(page)).toEqual([]);
+      });
+    }
+
+    test('every state: keys at least 48px, nothing cut off; 320px wide and text twice as big', async ({ page }, info) => {
+      const phone = info.project.name === 'phone';
+      const check = async (where: string) => {
+        expect(await scrollsSideways(page), where).toBe(false);
+        expect(await cutOff(page), where).toEqual([]);
+        expect(await smallTargets(page), where).toEqual([]);
+      };
+      for (const size of ['normal', 'big'] as const) {
+        if (size === 'big' && !phone)
+          await page.setViewportSize({ width: 640, height: 450 }); // browser zoom 200%
+        else if (!phone) await page.setViewportSize({ width: 320, height: 568 });
+        await page.goto(path);
+        if (size === 'big' && phone) await page.evaluate(() => (document.documentElement.style.fontSize = '250%'));
+        await ready(page);
+        const tasks = await tasksOf(page);
+        for (const [i, task] of tasks.entries()) {
+          await check(`${size}, task ${i + 1}`);
+          await doRight(page, task);
+        }
+        await check(`${size}, the end`);
+      }
+    });
+  });
+}
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('the screen stays hidden, a line says the steps work, Next is a link', async ({ page }) => {
+    await page.goto(tries[0]!);
+    await expect(tryBlock(page)).toBeHidden();
+    const note = page.locator('.try-noscript');
+    await expect(note).toBeVisible();
+    await expect(note).toHaveText(t('practice.noScript'));
+    await expect(page.getByRole('link', { name: t('player.next'), exact: true })).toBeVisible();
+  });
+
+  test('"Check yourself" answers open without it too', async ({ page }) => {
+    test.skip(!checks.length, 'no lesson of this site has questions');
+    await page.goto(checks[0]!);
+    const right = page.locator('details.check-answer:has(.is-right)').first();
+    await right.locator('summary').click();
+    await expect(right.locator('.try-says')).toBeVisible();
+    await expect(right.locator('.try-says')).toContainText(t('check.right'));
+  });
+});
+
+test.describe('"Check yourself"', () => {
+  test.beforeEach(() => {
+    test.skip(!checks.length, 'no lesson of this site has questions');
+  });
+
+  test('the end of the lesson offers it; each answer says right or not, and why; nothing is stored', async ({ page }) => {
+    const lesson = checks[0]!.replace(/check\/$/, '');
+    await page.goto(`${lesson}done/`);
+    const link = page.locator('[data-check-link]');
+    await expect(link).toBeVisible();
+    await expect(link).toHaveClass(/button-secondary/); // the amber key stays "Next lesson"
+    await link.click();
+    await expect(page.getByRole('heading', { level: 1, name: t('check.title') })).toBeVisible();
+    const before = await storage(page);
+
+    const questions = page.locator('.check-question');
+    const n = await questions.count();
+    expect(n).toBeGreaterThanOrEqual(1);
+    for (let i = 0; i < n; i++) {
+      const q = questions.nth(i);
+      await expect(q.locator('.check-count')).toHaveText(t('check.questionOf', { n: i + 1, total: n }));
+      const wrong = q.locator('details.check-answer:has(.is-again)').first();
+      await wrong.locator('summary').click();
+      await expect(wrong.locator('.try-says')).toContainText(t('check.wrong'));
+      const right = q.locator('details.check-answer:has(.is-right)').first();
+      await right.locator('summary').click();
+      await expect(right.locator('.try-says')).toContainText(t('check.right'));
+    }
+    expect(await storage(page)).toEqual(before);
+  });
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`axe (${colorScheme}) with every answer open; keys 48px+; nothing scrolls sideways at 320px`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.setViewportSize({ width: 320, height: 568 });
+      await page.goto(checks[0]!);
+      for (const summary of await page.locator('details.check-answer > summary').all()) await summary.click();
+      expect(await axe(page)).toEqual([]);
+      expect(await scrollsSideways(page)).toBe(false);
+      const small = await page
+        .locator('details.check-answer > summary')
+        .evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().height < 48).map((el) => el.textContent?.trim()));
+      expect(small).toEqual([]);
+    });
+  }
+});

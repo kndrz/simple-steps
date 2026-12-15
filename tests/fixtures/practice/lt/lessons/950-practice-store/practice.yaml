@@ -1,0 +1,78 @@
+# Bandomoji praktika: visos parduotuvės ekrano būsenos, rašomas atsakymas ir neteisinga vieta (reklama).
+try:
+  step: 1
+  screen: app-store
+  words:
+    store: Programėlių parduotuvė
+    placeholder: Ieškoti programėlių
+    install: Įdiegti
+    open: Atidaryti
+    installing: Diegiama
+    apps:
+      - id: torch
+        name: Super žibintuvėlis
+        maker: Parduotuvė UAB
+        icon: sun
+        ad: Reklama
+      - id: weather
+        name: Orai šiandien
+        maker: Pavyzdys UAB
+        line: Jūsų miesto orų prognozė.
+        icon: cloud-sun
+  tasks:
+    - do: tap
+      target: search-box
+      show: home
+      ask: Paspauskite paieškos laukelį.
+      feedback:
+        right: Paieškos laukelis paruoštas.
+        again: Paieškos laukelis yra ilgas laukelis viršuje.
+        hint: Jame parašyta „Ieškoti programėlių“.
+    - do: type
+      target: search-box
+      accept: [orai]
+      ask: Parašykite **orai** ir paspauskite „Enter“.
+      feedback:
+        right: Parduotuvė rodo rastas programėles.
+        again: Parašykite žodį orai.
+        hint: Parašykite orai, tada paspauskite „Enter“.
+    - do: tap
+      target: weather
+      show: results
+      wrong:
+        torch: Tai reklama. Ieškokite „Orai šiandien“.
+      ask: Paspauskite **Įdiegti** prie „Orai šiandien“.
+      feedback:
+        right: Programėlė diegiama.
+        again: Sąraše raskite „Orai šiandien“.
+        hint: Tai antroji programėlė sąraše.
+    - do: choose
+      show: installing
+      options:
+        - text: Palaukiu, kol įsidiegs.
+          right: true
+        - text: Dar kartą paspaudžiu „Įdiegti“.
+      ask: Juosta pildosi. Ką darote?
+      feedback:
+        right: Tai užtrunka akimirką. Tada mygtukas rodo „Atidaryti“.
+        again: Užtenka vieno karto. Juosta rodo, kad vyksta diegimas.
+        hint: Juosta rodo, kad programėlė diegiama.
+    - do: tap
+      target: open
+      show: installed
+      ask: Paspauskite **Atidaryti**.
+      feedback:
+        right: Programėlė atsidaro.
+        again: „Atidaryti“ yra mygtukas po programėlės pavadinimu.
+        hint: Paspauskite užpildytą mygtuką „Atidaryti“.
+  done:
+    text: Įsidiegėte programėlę ir ją atidarėte.
+    show: opened
+check:
+  - question: Kurią programėlę diegiate?
+    answers:
+      - text: Tą, kurios ieškojau.
+        right: true
+        why: Programėlė su žyma „Reklama“ nėra ta, kurios ieškojote.
+      - text: Tą, kuri pažymėta „Reklama“.
+        why: Kažkas sumokėjo, kad ji ten būtų.

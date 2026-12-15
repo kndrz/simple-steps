@@ -6,7 +6,7 @@ import { parseConfig } from '../../src/lib/config';
 import { templateContext } from '../../src/lib/i18n';
 import { groupsSchema, lessonSchema, levelsSchema, pageSchema, skillNamesSchema, skillsSchema } from '../../src/lib/schema';
 import { renderTemplate } from '../../src/lib/template';
-import { lessonFile, lessonIds } from '../../scripts/lib/lessons';
+import { lessonFile, lessonIds, practiceFile } from '../../scripts/lib/lessons';
 import { parseWords } from '../../src/lib/words';
 
 const config = parseConfig(readFileSync('site.config.yaml', 'utf8'));
@@ -136,6 +136,9 @@ describe.each(langs)('content/%s', (lang) => {
     const childish = /well done|good job|great job|clever you|bravo|šaunuol|valio/i;
     const texts = [
       ...['lessons', 'pages'].flatMap((kind) => files(lang, kind).map((f) => `content/${lang}/${kind}/${f}`)),
+      ...lessonIds(lang)
+        .map((id) => practiceFile(lang, id))
+        .filter((f) => existsSync(f)),
       `content/${lang}/groups.yaml`,
       `content/${lang}/levels.yaml`,
       `content/${lang}/skills.yaml`,
@@ -215,6 +218,10 @@ describe('fork rules', () => {
     const lt = /[ąčęėįšųūžĄČĘĖĮŠŲŪŽ]|lithuan|lietuv|\bvdai\b|sodra/i;
     for (const kind of ['lessons', 'pages']) {
       for (const f of files('en', kind)) expect(read(`content/en/${kind}/${f}`).text, f).not.toMatch(lt);
+    }
+    for (const id of lessonIds('en')) {
+      const f = practiceFile('en', id);
+      if (existsSync(f)) expect(readFileSync(f, 'utf8'), f).not.toMatch(lt);
     }
     for (const f of ['groups.yaml', 'levels.yaml', 'skills.yaml']) expect(readFileSync(`content/en/${f}`, 'utf8'), f).not.toMatch(lt);
     for (const f of readdirSync('content/en/emails')) expect(readFileSync(`content/en/emails/${f}`, 'utf8'), f).not.toMatch(lt);

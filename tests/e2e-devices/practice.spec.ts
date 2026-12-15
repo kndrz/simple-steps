@@ -1,0 +1,125 @@
+/**
+ * "Try it" on the look-alike screens no real lesson uses yet: app-store, phone-home, settings
+ * (test lessons in tests/fixtures/practice/, added to the scratch copy by scripts/devices-e2e.mjs).
+ * What each screen shows in each state, switches, wrong parts, a choice; axe in both themes; 320px
+ * and text twice as big. The engine itself (hint, keyboard, nothing stored) is in tests/e2e/practice.spec.ts.
+ */
+import { expect, test, type Page } from '@playwright/test';
+import { axe, scrollsSideways, t } from './helpers';
+import { cutOff, doFirst, doRight, feedback, feedbackText, part, ready, says, smallTargets, tasksOf } from '../e2e/practice-helpers';
+
+const store = 'lessons/950-practice-store/1/';
+const home = 'lessons/951-practice-home/1/';
+const settings = 'lessons/952-practice-settings/1/';
+const state = (page: Page, name: string) => page.locator(`[data-try-screen] [data-try-state="${name}"]`);
+
+test('app-store: search, results with an ad, installing, Open, the app opened', async ({ page }) => {
+  await page.goto(store);
+  await ready(page);
+  const tasks = await tasksOf(page);
+  await expect(state(page, 'home')).toBeVisible();
+  await doFirst(page, tasks, 2);
+
+  // The results: the typed words in the search box, an install key per app, the ad labelled.
+  await expect(state(page, 'results')).toBeVisible();
+  await expect(state(page, 'results').locator('[data-mirror="search-box"]')).toHaveText(tasks[1]!.accept[0]!);
+  await expect(state(page, 'results').locator('.try-ad')).toHaveCount(1);
+  await part(page, 'torch').click();
+  expect(await feedbackText(page)).toBe(await says(page, 'wrong-2-torch'));
+  await doRight(page, tasks[2]!);
+
+  // Installing: the app pressed, a bar that does not move, and a choice under the screen.
+  await expect(state(page, 'installing')).toBeVisible();
+  const installing = state(page, 'installing').locator('[data-try-item]:visible');
+  await expect(installing).toHaveCount(1);
+  await expect(installing).toHaveAttribute('data-try-item', 'weather');
+  await page.locator('[data-try-options]:visible button:not([data-right])').click();
+  expect(await feedbackText(page)).toBe(await says(page, 'again-3'));
+  await expect(page.locator('[data-try-options]:visible button')).toHaveCount(2);
+  await doRight(page, tasks[3]!);
+
+  await expect(state(page, 'installed')).toBeVisible();
+  await doRight(page, tasks[4]!);
+  await expect(state(page, 'opened')).toBeVisible();
+  await expect(state(page, 'opened').locator('[data-try-item]:visible')).toHaveAttribute('data-try-item', 'weather');
+  await expect(feedback(page)).toContainText(await says(page, 'done'));
+});
+
+test('phone-home: a grid of apps with their names; the one pressed opens', async ({ page }) => {
+  await page.goto(home);
+  await ready(page);
+  const apps = page.locator('[data-try-screen] [data-try-state="home"] [data-part]');
+  await expect(apps).toHaveCount(4);
+  for (const app of await apps.all()) await expect(app).not.toHaveText(/^\s*$/); // every app is named
+  await part(page, 'phone').click();
+  expect(await feedbackText(page)).toBe(await says(page, 'again-0'));
+  await page.getByRole('button', { name: t('practice.hint') }).click();
+  await expect(part(page, 'camera')).toHaveClass(/is-hinted/);
+  await doRight(page, (await tasksOf(page))[0]!);
+  await expect(state(page, 'opened')).toBeVisible();
+  await expect(state(page, 'opened').locator('[data-try-item]:visible')).toHaveAttribute('data-try-item', 'camera');
+});
+
+test('settings: a page per state, Back, a switch the right press turns on and Practise again turns off', async ({ page }) => {
+  await page.goto(settings);
+  await ready(page);
+  const tasks = await tasksOf(page);
+  await expect(state(page, 'main')).toBeVisible();
+  await part(page, 'wifi').click();
+  expect(await feedbackText(page)).toBe(await says(page, 'wrong-0-wifi'));
+  await doRight(page, tasks[0]!);
+
+  await expect(state(page, 'display-page')).toBeVisible();
+  const dark = part(page, 'dark');
+  await expect(dark).toHaveAttribute('data-switch', 'false');
+  await expect(dark).toContainText(t('practice.parts.off'));
+  await part(page, 'back').click();
+  expect(await feedbackText(page)).toBe(await says(page, 'again-1'));
+  await doRight(page, tasks[1]!);
+  await expect(dark).toHaveAttribute('data-switch', 'true');
+  await expect(dark).toContainText(t('practice.parts.on'));
+  await expect(feedback(page)).toContainText(await says(page, 'done'));
+
+  await page.getByRole('button', { name: t('practice.restart') }).click();
+  await expect(state(page, 'main')).toBeVisible();
+  await doRight(page, tasks[0]!);
+  await expect(part(page, 'dark')).toHaveAttribute('data-switch', 'false');
+});
+
+for (const path of [store, home, settings]) {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`${path} (${colorScheme}): axe in every state`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.goto(path);
+      await ready(page);
+      const tasks = await tasksOf(page);
+      for (const [i, task] of tasks.entries()) {
+        expect(await axe(page), `task ${i + 1}`).toEqual([]);
+        await doRight(page, task);
+      }
+      expect(await axe(page), 'the end').toEqual([]);
+    });
+  }
+
+  test(`${path}: 320px wide and text twice as big, in every state`, async ({ page }) => {
+    for (const viewport of [
+      { width: 320, height: 568 },
+      { width: 640, height: 450 }, // browser zoom 200%
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto(path);
+      await ready(page);
+      const tasks = await tasksOf(page);
+      const check = async (where: string) => {
+        expect(await scrollsSideways(page), where).toBe(false);
+        expect(await cutOff(page), where).toEqual([]);
+        expect(await smallTargets(page), where).toEqual([]);
+      };
+      for (const [i, task] of tasks.entries()) {
+        await check(`${viewport.width}px, task ${i + 1}`);
+        await doRight(page, task);
+      }
+      await check(`${viewport.width}px, the end`);
+    }
+  });
+}

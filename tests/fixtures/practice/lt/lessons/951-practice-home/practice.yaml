@@ -1,0 +1,32 @@
+# Bandomoji praktika: telefono pradžios ekranas, vienas paspaudimas atidaro programėlę.
+try:
+  step: 1
+  screen: phone-home
+  intro: Pradžios ekranas pabandyti.
+  words:
+    time: '9:41'
+    apps:
+      - id: phone
+        name: Telefonas
+        icon: phone
+      - id: camera
+        name: Fotoaparatas
+        icon: camera
+      - id: messages
+        name: Žinutės
+        icon: message-circle
+      - id: settings
+        name: Nustatymai
+        icon: settings
+  tasks:
+    - do: tap
+      target: camera
+      show: home
+      ask: Atidarykite **Fotoaparatą**.
+      feedback:
+        right: Fotoaparatas atsidaro.
+        again: Ieškokite piktogramos su fotoaparatu.
+        hint: Tai antroji piktograma.
+  done:
+    text: Atidarėte programėlę.
+    show: opened
