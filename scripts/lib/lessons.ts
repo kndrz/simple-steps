@@ -193,9 +193,11 @@ export function translationFreshness(sourceLang: string, id: string, rev: string
   const now = readLesson(sourceLang, id, root);
   const a = translatableText(parse(thenParts.front) ?? {}, thenParts.body);
   const b = translatableText(now.data, now.body);
-  // The practice words too ("Try it", "Check yourself"): missing then and now is the same as empty.
+  // The practice words too ("Try it", "Check yourself"). Git is asked only when the source has a
+  // practice.yaml now (a removed one is a structure error in lessons:check already).
   const practice = practiceFile(sourceLang, id);
-  const thenPractice = practiceText(parse(fileAt(rev, practice, root) ?? '') ?? {});
-  const nowPractice = existsSync(join(root, practice)) ? practiceText(parse(readFileSync(join(root, practice), 'utf8')) ?? {}) : [];
+  const has = existsSync(join(root, practice));
+  const thenPractice = has ? practiceText(parse(fileAt(rev, practice, root) ?? '') ?? {}) : [];
+  const nowPractice = has ? practiceText(parse(readFileSync(join(root, practice), 'utf8')) ?? {}) : [];
   return JSON.stringify([a, thenPractice]) === JSON.stringify([b, nowPractice]) ? 'current' : 'outdated';
 }

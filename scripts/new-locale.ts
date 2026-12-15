@@ -20,7 +20,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { lastCommit, lessonFile, lessonIds, LOCALE_CODE, NAME_FILES, readLesson, setFrontMatter } from './lib/lessons.ts';
+import { lastCommit, lessonDir, lessonIds, LOCALE_CODE, NAME_FILES, readLesson, setFrontMatter } from './lib/lessons.ts';
 
 /** "Español", "Português (Brasil)", "Lietuvių": the language's name in itself, first letter big. */
 export function nativeName(lang: string): string {
@@ -98,7 +98,8 @@ export function newLocale(lang: string, from = 'en', root = '.'): NewLocaleResul
   };
   for (const id of lessonIds(lang, root)) {
     const file = readLesson(lang, id, root);
-    const rev = lastCommit(lessonFile(from, id), root);
+    // The whole folder: the lesson and its practice.yaml are translated together.
+    const rev = lastCommit(lessonDir(from, id), root);
     const fields: Record<string, unknown> = { status: 'draft' };
     if (rev) fields.translatedFrom = { lang: from, rev };
     else result.untracked.push(id);
