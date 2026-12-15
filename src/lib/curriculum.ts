@@ -128,6 +128,62 @@ export function suggestedOrder<T extends CurriculumLesson>(levelId: string, less
   return out;
 }
 
+/**
+ * The walking order of the whole site, the level path: the levels from the first rung to the
+ * last, each in its suggested order. "Next lesson", home and the lists follow it. Lessons on a
+ * level the ladder does not know come last, in base order (curriculumIssues reports them).
+ */
+export function levelPath<T extends CurriculumLesson>(lessons: readonly T[], levels: Rungs): T[] {
+  const known = new Set(levels.map((l) => l.id));
+  return [
+    ...levels.flatMap((level) => suggestedOrder(level.id, lessons, levels)),
+    ...baseOrder(lessons.filter((l) => !known.has(l.level))),
+  ];
+}
+
+/** One page of "Where do I start?": a yes/no question, and where each answer leads. */
+export interface WhereQuestion {
+  /** 1 to the number of questions: question 1 is the first page, the others follow it. */
+  n: number;
+  text: string;
+  /** The level the question belongs to (levels.yaml › questions). */
+  level: string;
+  /** "No, or not sure": the level to start at. */
+  no: string;
+  /** "Yes": the next question, or after the last one the level that fits. */
+  yes: { question: number } | { level: string };
+}
+
+/**
+ * "Where do I start?": every question of levels.yaml, level by level, one per page. "Yes" leads to
+ * the next question, after the last one to the last level. "No, or not sure" on a question of a
+ * level leads to the level before it. Only levels with lessons are offered (`hasLessons`): instead
+ * of one without, the nearest level before it that has lessons, else the nearest after it. No
+ * level with lessons, or no question at all: no walk (an empty list).
+ */
+export function whereWalk(
+  levels: readonly { id: string; questions?: readonly string[] }[],
+  hasLessons: (level: string) => boolean = () => true,
+): WhereQuestion[] {
+  const offered = (i: number): string | undefined => {
+    for (let j = Math.min(i, levels.length - 1); j >= 0; j--) if (hasLessons(levels[j]!.id)) return levels[j]!.id;
+    for (let j = i + 1; j < levels.length; j++) if (hasLessons(levels[j]!.id)) return levels[j]!.id;
+    return undefined;
+  };
+  const last = offered(levels.length - 1);
+  if (last === undefined) return [];
+  const asked = levels.flatMap((level, i) =>
+    (level.questions ?? []).map((text) => ({ text, level: level.id, before: Math.max(i - 1, 0) })),
+  );
+  return asked.map((q, i) => ({
+    n: i + 1,
+    text: q.text,
+    level: q.level,
+    no: offered(q.before) ?? last,
+    yes: i + 1 < asked.length ? { question: i + 2 } : { level: last },
+  }));
+}
+
 /** An issue of the curriculum: about one lesson (`lesson` = its id), or about a file. */
 export interface CurriculumIssue extends Issue {
   /** The lesson the issue is about; left out for a file (levels.yaml, groups.yaml, skills.yaml). */

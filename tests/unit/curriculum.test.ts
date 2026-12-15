@@ -6,10 +6,12 @@ import {
   type CurriculumLesson,
   curriculumIssues,
   learnFirst,
+  levelPath,
   levelRank,
   numberOf,
   suggestedOrder,
   teacherOf,
+  whereWalk,
 } from '../../src/lib/curriculum';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
@@ -118,6 +120,57 @@ describe('suggestedOrder', () => {
     const b = lesson('02-b', { level: 'advanced', teaches: ['y'], uses: ['x'], order: 2 });
     const c = lesson('03-c', { level: 'advanced', uses: ['y'], order: 3 });
     expect(ids(suggestedOrder('advanced', [c, b, a], levels))).toEqual(['01-a', '02-b', '03-c']);
+  });
+});
+
+describe('levelPath (the walking order of the site)', () => {
+  it('level by level from the first rung, each in suggested order; an unknown level last, in base order', () => {
+    const a = lesson('01-a', { level: 'everyday', uses: ['x'], order: 1 });
+    const b = lesson('02-b', { level: 'everyday', teaches: ['x'], order: 2 });
+    const c = lesson('03-c', { level: 'start', order: 3 });
+    const d = lesson('04-d', { level: 'advanced', order: 4 });
+    const e = lesson('05-e', { level: 'nowhere', order: 5 });
+    const f = lesson('00-f', { level: 'nowhere', order: 0 });
+    expect(ids(levelPath([a, b, c, d, e, f], levels))).toEqual(['03-c', '02-b', '01-a', '04-d', '00-f', '05-e']);
+    expect(levelPath([], levels)).toEqual([]);
+  });
+});
+
+describe('whereWalk ("Where do I start?")', () => {
+  const ladderLevels = ladder.levels;
+
+  it('every question in level order; yes = the next question, after the last one the last level; no = the level before', () => {
+    const walk = whereWalk(ladderLevels);
+    expect(walk.map((q) => [q.n, q.text, q.level, q.no, q.yes])).toEqual([
+      [1, 'a', 'everyday', 'start', { question: 2 }],
+      [2, 'b', 'everyday', 'start', { question: 3 }],
+      [3, 'c', 'confident', 'everyday', { question: 4 }],
+      [4, 'd', 'confident', 'everyday', { question: 5 }],
+      [5, 'e', 'advanced', 'confident', { question: 6 }],
+      [6, 'f', 'advanced', 'confident', { level: 'advanced' }],
+    ]);
+  });
+
+  it('a level without lessons is never offered: the nearest level before it stands in, else the nearest after', () => {
+    const has = (ids: string[]) => (id: string) => ids.includes(id);
+    // No lessons on "confident": its "no" still leads to everyday; "advanced"'s "no" to everyday too.
+    expect(whereWalk(ladderLevels, has(['start', 'everyday', 'advanced'])).map((q) => q.no)).toEqual([
+      'start',
+      'start',
+      'everyday',
+      'everyday',
+      'everyday',
+      'everyday',
+    ]);
+    // No lessons on the last level: the last "yes" leads to the highest level that has some.
+    expect(whereWalk(ladderLevels, has(['start', 'everyday'])).at(-1)?.yes).toEqual({ level: 'everyday' });
+    // No lessons on the first level: "no" on an everyday question leads up to everyday itself.
+    expect(whereWalk(ladderLevels, has(['everyday', 'advanced']))[0]?.no).toBe('everyday');
+  });
+
+  it('no question, or no level with lessons: no walk', () => {
+    expect(whereWalk([{ id: 'start' }, { id: 'everyday', questions: [] }])).toEqual([]);
+    expect(whereWalk(ladderLevels, () => false)).toEqual([]);
   });
 });
 
@@ -263,6 +316,22 @@ describe('the lessons of this project', () => {
       confident: ['05', '12', '13', '15', '16', '17', '18', '19', '20'],
       advanced: ['06', '07', '08', '09', '10', '11', '14', '21'],
     });
+  });
+
+  it.each(contentLangs())('%s: the walking order of the site (the level path)', (lang) => {
+    const { levels } = ladderOf(lang);
+    // start: 00, 04 · everyday: 01, 02, 03 · confident: 05, 12, 13, 15 … 20 · advanced: 06 … 11, 14, 21
+    const path = ['00', '04', '01', '02', '03', '05', '12', '13', '15', '16', '17', '18', '19', '20'];
+    expect(short(levelPath(lessonsOf(lang), levels))).toEqual([...path, '06', '07', '08', '09', '10', '11', '14', '21']);
+  });
+
+  it.each(contentLangs())('%s: "Where do I start?" asks one question per page and ends on a level', (lang) => {
+    const { levels } = ladderOf(lang);
+    const walk = whereWalk(levels);
+    expect(walk.length).toBeGreaterThanOrEqual(5);
+    expect(walk.length).toBeLessThanOrEqual(7);
+    expect(walk.at(-1)?.yes).toEqual({ level: 'advanced' });
+    expect(walk.map((q) => q.no)).toEqual(['start', 'start', 'everyday', 'everyday', 'confident', 'confident']);
   });
 
   it.each(contentLangs())('%s: "How this website works" is the very first lesson, and every level has a safety lesson', (lang) => {
