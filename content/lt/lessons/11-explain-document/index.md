@@ -20,6 +20,14 @@ short:
   - 'Tada paklauskite: „Į ką atkreipti dėmesį prieš pasirašant?“'
   - Sumas ir datas pasitikrinkite pačiame dokumente.
   - Kai sutartyje – rimti pinigai, DI teisininko neatstoja. Prieš pasirašydami pasitarkite su juo.
+explain:
+  image: media/shared/explain/small-print.svg
+  alt: Tarp žmogaus ir pagalbininko – ilgas lapas smulkaus teksto. Pagalbininkas laiko padidinamąjį stiklą virš dviejų eilučių. Žmogus laiko rašiklį ir dar nepasirašė.
+  lines:
+    - Tai tarsi pasiimti kartu žmogų, kuris smulkų šriftą skaito greitai ir nepavargsta.
+    - 'Jis pereina visus puslapius ir parodo: čia mokestis, čia terminas, čia bauda už vėlavimą.'
+    - Jis gali parodyti ne tą eilutę arba kurią nors praleisti. Kiekvieną punktą susiraskite lape patys.
+    - Rašiklis – jūsų rankoje. Dėl paskolos ar būsto pasiimkite kartu ir teisininką.
 steps:
   - title: Uždenkite asmens duomenis
     text: |

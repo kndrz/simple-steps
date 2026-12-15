@@ -18,6 +18,14 @@ short:
   - 'Say what you want to answer, in simple words: "Tell him I can come on Thursday, not sooner."'
   - 'Ask: "Write a polite, short reply." Too soft? Say "firmer".'
   - Read it before you send it. It is sent in your name.
+explain:
+  image: media/shared/explain/interpreter.svg
+  alt: Three people in a row. The first speaks in a spiky speech bubble. The helper in the middle passes it on to the third in a smooth bubble with neat lines.
+  lines:
+    - AI is an interpreter between you and the client.
+    - 'You say it the way you would in the workshop: Thursday, not sooner, same price.'
+    - The interpreter says the same thing politely. What is said is still your decision.
+    - An interpreter can add a word you never said. Read the reply before it goes out.
 steps:
   - title: Copy the client's message
     text: |

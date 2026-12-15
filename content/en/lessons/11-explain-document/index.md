@@ -19,6 +19,14 @@ short:
   - 'Then ask: "What should I watch out for before I sign?"'
   - Check amounts and dates in the document itself.
   - For a contract about a lot of money, AI does not replace a lawyer. Ask a lawyer before you sign.
+explain:
+  image: media/shared/explain/small-print.svg
+  alt: A long page of small print stands between a person and a helper. The helper holds a magnifying glass over two lines. The person holds a pen and has not signed yet.
+  lines:
+    - It is like taking along someone who reads small print fast and never gets tired of it.
+    - 'They go through every page and point: a fee here, a deadline there, a fine if you are late.'
+    - They can point at the wrong line, or miss one. Find each clause on the paper yourself.
+    - You hold the pen. For a loan or a home, take a lawyer along as well.
 steps:
   - title: Cover your personal details
     text: |

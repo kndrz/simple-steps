@@ -18,6 +18,14 @@ short:
   - Check every number yourself. AI does not know your prices, and it can make mistakes in sums.
   - Copy the text into an email or a message and send it in your own name.
   - Invoices have rules in every country. AI writes the words; ask your accountant or the tax office what an invoice must contain.
+explain:
+  image: media/shared/explain/clean-copy.svg
+  alt: In a workshop, a person has put a scrap of paper with scribbled notes on the bench. A helper hands back a clean page. Three of its lines have a green tick, one has a red cross.
+  lines:
+    - 'You bring a scrap of paper with your notes: the job, the materials, the days, the price.'
+    - AI is the person in the office who types it up as a clean page for the client.
+    - That person does not know your prices. A wrong number comes out as neat as a right one.
+    - So you check every number before the page leaves the workshop.
 steps:
   - title: Note down what you know
     text: |

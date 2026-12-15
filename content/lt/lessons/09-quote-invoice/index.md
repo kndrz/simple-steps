@@ -20,6 +20,14 @@ short:
   - Kiekvieną skaičių patikrinkite patys. DI nežino jūsų kainų ir gali suklysti sudėdamas.
   - Tekstą nukopijuokite į el. laišką ar žinutę ir siųskite savo vardu.
   - Sąskaitoje faktūroje yra privalomų dalykų. DI parašo žodžius, o ko joje būtinai reikia – klauskite buhalterio arba VMI.
+explain:
+  image: media/shared/explain/clean-copy.svg
+  alt: Dirbtuvėse žmogus padėjo ant stalo lapelį su pakeverzotais užrašais. Pagalbininkas grąžina švarų lapą. Trys jo eilutės pažymėtos žalia varnele, viena – raudonu kryžiuku.
+  lines:
+    - 'Atnešate lapelį su savo užrašais: darbas, medžiagos, dienos, kaina.'
+    - DI – tarsi žmogus kontoroje, kuris iš to padaro tvarkingą lapą klientui.
+    - Jūsų kainų jis nežino. Klaidingas skaičius atrodo taip pat tvarkingai kaip teisingas.
+    - Todėl kiekvieną skaičių patikrinate patys, kol lapas dar neišėjo iš dirbtuvių.
 steps:
   - title: Susirašykite, ką žinote
     text: |
