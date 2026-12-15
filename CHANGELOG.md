@@ -8,35 +8,37 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
-- **Lessons by level and "Where do I start?".** The site walks one path: level by level, and in
-  each level a lesson after the ones it builds on (home, the lessons list, "Next lesson" and
-  "next for you" all follow it). New pages: the list by topic (`/lessons/topics/`), the levels
-  with the AI ladder (`/levels/`), a page per level (`/levels/<id>/`), and "Where do I start?"
-  (`/where/`): one yes/no question per page, plain links, nothing stored. A lesson's first page
-  says its level, the devices it is for ("For: …") and "Good to know first". The slugs `levels`,
-  `where` and `topics` are taken by routes. Forks: translate the new `lessons.*`, `levels.*`,
-  `where.*` and `platforms.*` strings in `locales/<lang>.json`.
-- **One lesson, several devices.** A lesson whose steps differ a little per device (`only:` on a
-  step) asks "Which device do you have?" on its first page, then shows only that device's steps,
-  counted from 1, at `/lessons/<id>/<device>/…`; a step address without a device asks the question.
-  The device is in the address only: nothing new is stored. Lists, home, "My progress" and the
-  progress card count the learner's device. `lessons:check` wants a picture of its own on each
-  device's step; `npm run devices-e2e` (part of the gate) tests two test lessons in a scratch copy.
-  Forks: translate the new `devices.*` strings in `locales/<lang>.json`.
+- **Lessons by level, and "Where do I start?".** Every lesson has a level (First steps, Everyday,
+  Confident, Advanced) and a topic. The lessons list goes level by level, each lesson after the
+  ones it builds on; home, "Next lesson" and "next for you" follow the same path. New pages: lessons
+  by topic (`/lessons/topics/`), the levels with a separate AI ladder (`/levels/`, `/levels/<id>/`)
+  and "Where do I start?" (`/where/`): one yes/no question per page that suggests a level, plain
+  links, nothing stored. A lesson's first page shows its level, the devices it is for and "Good to
+  know first", the lessons that teach what it builds on. Nothing is locked
+  ([docs/CURRICULUM.md](docs/CURRICULUM.md)).
+- **One lesson, several devices.** Where a step differs by device, a lesson asks once "Which device
+  do you have?" and then shows only that device's steps, counted from 1, at
+  `/lessons/<id>/<device>/…`. The device is in the address, never stored. Lists, home, "My
+  progress" and the progress card count the learner's device. No lesson uses it yet;
+  `npm run devices-e2e` (part of the gate) tests it on two test lessons in a scratch copy.
+- **Room for hundreds of lessons.** Lesson ids may have up to four digits: after `99-…` comes
+  `100-…`, and no older address changes. The progress card's QR code names lessons by number (600
+  finished lessons fit; cards printed before still restore); the printed card lists only the lessons
+  started or finished, one line for the rest, and puts the code first. Saving with email takes up
+  to 1000 lessons per learner. A build with 522 lessons took 25 seconds
+  ([Known limits](docs/ARCHITECTURE.md#known-limits)).
+- **For authors: levels, topics and skills are content.** `content/<lang>/levels.yaml` (levels, the
+  AI ladder from understand to delegate, the questions of "Where do I start?"), `content/skills.yaml`
+  with names in `content/<lang>/skills.yaml`, and the lesson lines `level:`, `ai-stage:`,
+  `teaches:`, `uses:`, `platforms:` and a step's `only:`
+  ([docs/LESSONS.md](docs/LESSONS.md#levels-tracks-and-skills)). The build and `lessons:check` refuse
+  unknown ids, skills that wait for each other, two lessons with one number and ids that differ
+  between languages, and hint at a skill nobody teaches or a level without a safety lesson.
 - Lessons 20 (browser extensions: check the maker, the reviews and what it asks for; pin, remove,
   warning signs) and 21 (AI in the browser: what the built-in AI of Edge and Chrome reads, where it
   has no place, agents and their stop button, how to switch it off), in Lithuanian and English, in
   the group "Get to know AI". Their facts carry `reviewed: 2026-12-14`. Forks: the step 1 tip of
   lesson 21 says which built-in AI is offered in the country ("Adapt for your country" in English).
-- **Levels, tracks and skills.** Every lesson now sits on a level (`content/<lang>/levels.yaml`:
-  start, everyday, confident, advanced, plus the AI ladder understand, ask, check, create,
-  delegate) and in a track (`groups.yaml`), and lists the skills it teaches and uses
-  (`content/skills.yaml`, named in `content/<lang>/skills.yaml`). Lessons may name the devices
-  they are for (`platforms:`, a step's `only:`). `lessons:check` and the build check them
-  (unknown ids, cycles, two lessons with one number, the same ids in every language) and hint at
-  gaps (a skill nobody teaches, a level without a safety lesson). Forks:
-  `npm run migrate:curriculum` gives older lessons their fields
-  ([docs/LESSONS.md](docs/LESSONS.md#levels-tracks-and-skills)).
 - Wordless drawings of a generic browser, its add-ons and its AI panel
   (`public/media/shared/browser/`). No company's screen is copied.
 - Four lessons in the new group "Get to know AI", in Lithuanian and English: start with ChatGPT
@@ -128,6 +130,16 @@ forks should read **Changed** and **Removed** before pulling).
   (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
 ### Changed
+- **Eight topics instead of the old groups:** Your device, The internet, Stay in touch, Get to know
+  AI, Everyday life, Use AI for work, Services and paperwork, Stay safe (a topic without lessons is
+  not shown yet). The old group `start` is gone (its name, "First steps", now names the first
+  level); "How this website works" opens The internet and stays the first lesson.
+  **Forks, once** ([docs/FORKING.md](docs/FORKING.md#upgrading-a-fork-from-before-levels)): take
+  `levels.yaml`, `skills.yaml` and the new `groups.yaml` for each language, run
+  `npm run migrate:curriculum`, then `npm run lessons:check` and fill in `teaches:` and `uses:` of
+  your own lessons. Translate the new UI strings (`lessons.*`, `levels.*`, `where.*`,
+  `platforms.*`, `devices.*`, `card.notStarted`; the unused `lessons.level.*` are gone). The page
+  slugs `levels`, `topics` and `where` are taken. Rebuild the backend if you run one.
 - **Every step picture shows exactly what to do.** The old rule "no words in pictures" gave
   pictures nobody could recognise (a browser with an empty address bar for "type claude.ai"). The
   new rule ([docs/CAPTURE.md](docs/CAPTURE.md#what-a-step-picture-shows)): the real web address,
@@ -150,11 +162,6 @@ forks should read **Changed** and **Removed** before pulling).
     uses any more are removed (`shared/ai/chat-open.svg`, `chat-sign-up.svg`, `chat-voice.svg`,
     `chat-training-off.svg`, `chat-temporary.svg`, `chat-delete.svg`, `shared/browser/store-open.svg`,
     `store-reviews.svg`): point your own lessons at the new drawings, or keep a copy.
-- **Eight tracks instead of the old groups**: Your device, The internet, Stay in touch, Get to
-  know AI, Everyday life, Use AI for work, Services and paperwork, Stay safe (a track without
-  lessons is not shown yet). The group "First steps" (`start`) is gone; "How this website works"
-  opens the internet track and stays the first lesson. Forks: take the new `groups.yaml`, run
-  `npm run migrate:curriculum`. The unused UI strings `lessons.level.*` are removed.
 - README rewritten: short, with the CI status, a quick start in the container and fresh screenshots.
 - Docs say what is true today: the Lithuanian site is served by this repository's own GitHub Pages
   (deploy mode a); capture no longer needs a `sed` after `new-locale`; links and anchors fixed.
