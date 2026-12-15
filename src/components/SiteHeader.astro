@@ -22,6 +22,8 @@ const here = Astro.url.pathname;
 const atHome = here === home || here === localeHref(lang, 'start');
 // Card, restore and save belong to My progress: it stays marked there.
 const atProgress = ['card', 'restore', 'save'].some((p) => here === localeHref(lang, p));
+// The levels and "Where do I start?" belong to the lessons: "Lessons" stays marked there.
+const atLessons = here.startsWith(lessons) || ['levels', 'where'].some((p) => here.startsWith(localeHref(lang, p)));
 ---
 <header class="site-header">
   <a class="brand" href={home}>
@@ -36,7 +38,7 @@ const atProgress = ['card', 'restore', 'save'].some((p) => here === localeHref(l
         </a>
       </li>
       <li>
-        <a href={lessons} aria-current={here.startsWith(lessons) ? 'page' : undefined}>
+        <a href={lessons} aria-current={here === lessons ? 'page' : atLessons ? 'true' : undefined}>
           <BookOpen class="icon" />{t('nav.lessons')}
         </a>
       </li>

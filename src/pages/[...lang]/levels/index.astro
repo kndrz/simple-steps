@@ -1,0 +1,89 @@
+---
+/**
+ * The ladder: every level that has lessons, from the first rung to the last, each a big card that
+ * opens its own page (its name, the everyday word for someone there, what it is about, who it is
+ * for, how many lessons). Then "AI has its own ladder": the stages of the AI ladder, each with its
+ * lessons as plain links (stages without lessons are left out). Nothing is locked.
+ */
+import BookOpen from '@lucide/astro/icons/book-open';
+import Signpost from '@lucide/astro/icons/signpost';
+import Base from '../../../layouts/Base.astro';
+import { fill, lessonLevelsFor, lessonsFor, levelsFor, whereFor } from '../../../lib/content';
+import { makeT } from '../../../lib/i18n';
+import { localePaths } from '../../../lib/paths';
+import { langOf, localeHref } from '../../../lib/urls';
+
+export const getStaticPaths = localePaths;
+
+const lang = langOf(Astro.params.lang);
+const t = makeT(lang);
+const levels = await lessonLevelsFor(lang);
+const ladder = await levelsFor(lang);
+const lessons = await lessonsFor(lang);
+const stages = ladder.aiStages
+  .map((stage) => ({ ...stage, lessons: lessons.filter((l) => l.data['ai-stage'] === stage.id) }))
+  .filter((stage) => stage.lessons.length > 0);
+const where = (await whereFor(lang)).questions.length > 0;
+const otherLang = (l: string) => (l !== lang ? l : undefined);
+---
+<Base lang={lang} title={t('levels.title')} description={t('levels.intro')}>
+  <h1>{t('levels.title')}</h1>
+  <p class="lead measure">{t('levels.intro')}</p>
+  {
+    where && (
+      <ul class="link-list">
+        <li>
+          <a class="icon-link" href={localeHref(lang, 'where')} data-where-link>
+            <Signpost class="icon" />
+            {t('where.title')}
+          </a>
+        </li>
+      </ul>
+    )
+  }
+  <ol class="lesson-list level-list">
+    {
+      levels.map((level) => (
+        <li class="lesson-card level-card" lang={otherLang(level.lang)} data-level={level.id}>
+          <h2>
+            <a href={localeHref(lang, 'levels', level.id)}>{level.title}</a>
+          </h2>
+          {level.ladder && <p class="level-ladder">{level.ladder}</p>}
+          <p>{level.summary}</p>
+          <p>{level.canAlready}</p>
+          <ul class="meta" lang={otherLang(level.lang) && lang}>
+            <li>
+              <BookOpen class="icon" />
+              {t('levels.lessons', { n: level.lessons.length })}
+            </li>
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+  {
+    stages.length > 0 && (
+      <section class="ai-ladder" aria-labelledby="ai-ladder-title">
+        <h2 id="ai-ladder-title">{t('levels.aiTitle')}</h2>
+        <p class="measure">{t('levels.aiIntro')}</p>
+        <ol class="stage-list" lang={otherLang(ladder.lang)}>
+          {stages.map((stage) => (
+            <li data-stage={stage.id}>
+              <h3>{stage.title}</h3>
+              <p>{stage.summary}</p>
+              <ul class="link-list">
+                {stage.lessons.map((l) => (
+                  <li>
+                    <a href={localeHref(lang, 'lessons', l.slug)} lang={l.lang !== ladder.lang ? l.lang : undefined}>
+                      {fill(l.data.title, l.lang, l.source)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+</Base>

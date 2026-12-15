@@ -1,0 +1,65 @@
+---
+/**
+ * One page of "Where do I start?": one yes/no question, two equal answers, and a way to skip.
+ * The answers are plain links, each saying where it leads: the next question, or the level to
+ * start at (src/lib/curriculum.ts › whereWalk). No script, nothing typed, nothing stored.
+ */
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import type { WhereQuestion } from '../lib/curriculum';
+import { levelsFor } from '../lib/content';
+import { makeT } from '../lib/i18n';
+import { localeHref } from '../lib/urls';
+
+interface Props {
+  lang: string;
+  question: WhereQuestion;
+  total: number;
+  /** Language of the questions (levels.yaml may fall back to another language's). */
+  textLang: string;
+}
+const { lang, question, total, textLang } = Astro.props;
+const t = makeT(lang);
+const ladder = await levelsFor(lang);
+const titleOf = (id: string) => ladder.levels.find((l) => l.id === id)?.title ?? id;
+const otherLang = (l: string) => (l !== lang ? l : undefined);
+const pageOf = (n: number) => (n === 1 ? localeHref(lang, 'where') : localeHref(lang, 'where', n));
+const yes = 'question' in question.yes ? { href: pageOf(question.yes.question) } : { href: localeHref(lang, 'levels', question.yes.level), level: question.yes.level };
+const no = localeHref(lang, 'levels', question.no);
+/** "Then start at: <level>", with the level's name marked when it is in another language. */
+const around = (key: string) => t(key, { level: '\u0000' }).split('\u0000');
+const [noBefore, noAfter] = around('where.noHint');
+const [yesBefore, yesAfter] = around('where.lastYesHint');
+---
+<div class="where">
+  <div class="where-head">
+    <p class="lesson-name">{t('where.title')}</p>
+    <p class="step-count">{t('where.count', { n: question.n, total })}</p>
+  </div>
+  <h1 lang={otherLang(textLang)}>{question.text}</h1>
+  {question.n === 1 && <p class="lead measure">{t('where.intro')}</p>}
+  <ul class="choices choices-pair">
+    <li>
+      <a class="choice" href={yes.href} data-answer="yes">
+        <span class="choice-title">{t('where.yes')}</span>
+        {
+          yes.level ? (
+            <span>{yesBefore}<span lang={otherLang(ladder.lang)}>{titleOf(yes.level)}</span>{yesAfter}</span>
+          ) : (
+            <span>{t('where.yesNext')}</span>
+          )
+        }
+      </a>
+    </li>
+    <li>
+      <a class="choice" href={no} data-answer="no">
+        <span class="choice-title">{t('where.no')}</span>
+        <span>{noBefore}<span lang={otherLang(ladder.lang)}>{titleOf(question.no)}</span>{noAfter}</span>
+      </a>
+    </li>
+  </ul>
+  <p class="start-skip">
+    <a class="button button-secondary" href={localeHref(lang, 'levels')} data-skip>
+      {t('where.skip')}<ArrowRight class="icon icon-dir" />
+    </a>
+  </p>
+</div>

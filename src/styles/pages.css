@@ -1,4 +1,5 @@
-/* Home, the start question, the lessons list, a lesson's cover and end, "Who is learning?", the print sheet. */
+/* Home, the start question, the lists of lessons, the levels, "Where do I start?", a lesson's cover and end,
+   "Who is learning?", the print sheet. */
 
 /* ---- Home: one giant key, what stays private, every lesson one press away ---- */
 .home {
@@ -96,6 +97,11 @@
   padding-block: 0.6rem; /* a 60px target for one line, room between two-line links */
   font-weight: 600;
 }
+/* A plain link with its icon in front: the icon sits in the line, so a long label still wraps. */
+.icon-link .icon {
+  margin-inline-end: 0.4em;
+  vertical-align: -0.25em;
+}
 @media (min-width: 48em) {
   .topics {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -120,6 +126,7 @@
 /* ---- Start question: two equal keys, either answer is fine ---- */
 .choices {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-4);
   max-width: 44rem;
   margin: var(--s-5) 0;
@@ -141,6 +148,7 @@
   background: var(--card);
   color: var(--ink);
   text-decoration: none;
+  overflow-wrap: anywhere; /* very big text: a long word ("Pažengusiems") breaks instead of pushing the key off the screen */
   transition:
     background-color var(--dur-1) var(--ease-out),
     transform var(--dur-1) var(--ease-out),
@@ -170,15 +178,61 @@
 }
 @media (min-width: 40em) {
   .choices {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .choices li:last-child {
     grid-column: 1 / -1;
+  }
+  /* Two answers ("Where do I start?"): side by side, the same size. */
+  .choices-pair li:last-child {
+    grid-column: auto;
   }
 }
 /* "I know this, skip": always there, never the loudest thing. */
 .start-skip {
   margin: var(--s-6) 0 var(--s-2);
+}
+
+/* ---- "Where do I start?": one question per page, two equal answers ---- */
+.where-head {
+  margin-bottom: var(--s-3);
+}
+.where h1 {
+  max-width: 30em;
+}
+
+/* ---- The levels: the ladder, one card per level, then the AI ladder ---- */
+/* The everyday word for someone on this rung ("Complete beginner"): under the name, quieter than it. */
+.level-ladder {
+  font-weight: 700;
+}
+.ai-ladder {
+  margin-top: var(--s-7);
+}
+.stage-list {
+  display: grid;
+  gap: var(--s-5);
+  max-width: 46rem;
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* A thin line on the side keeps a stage and its lessons together; it is read, not pressed. */
+.stage-list > li {
+  padding-inline-start: var(--s-4);
+  border-inline-start: var(--bw) solid var(--line);
+}
+.stage-list h3 {
+  margin-bottom: var(--s-1);
+}
+.stage-list p {
+  margin-bottom: var(--s-1);
+}
+.level-lessons {
+  margin-top: var(--s-6);
+}
+.level-lessons .lesson-list {
+  margin-top: var(--s-4);
 }
 
 /* ---- Lessons list: groups ("First steps", ...), one big card per lesson ---- */
@@ -234,24 +288,29 @@
 .lesson-card:hover {
   background: var(--sunken);
 }
+.lesson-card h2,
 .lesson-card h3 {
   margin: 0 0 var(--s-2);
   font-size: 1.4rem;
 }
+.lesson-card h2 a,
 .lesson-card h3 a {
   color: var(--ink);
   text-decoration: none;
 }
 /* The whole card is the link. */
+.lesson-card h2 a::after,
 .lesson-card h3 a::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: var(--r-3);
 }
+.lesson-card h2 a:focus-visible,
 .lesson-card h3 a:focus-visible {
   outline: none;
 }
+.lesson-card h2 a:focus-visible::after,
 .lesson-card h3 a:focus-visible::after {
   outline: 0.2rem solid var(--focus);
   outline-offset: 0.4rem;

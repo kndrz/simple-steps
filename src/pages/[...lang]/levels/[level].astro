@@ -1,0 +1,94 @@
+---
+/**
+ * One level: what it is about and who it is for, then its lessons in suggested order (the same
+ * cards and progress as the lists), then the way to the level before and after it and to
+ * "Where do I start?". Nothing is locked: every lesson opens whatever the learner did before.
+ */
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
+import Signpost from '@lucide/astro/icons/signpost';
+import Base from '../../../layouts/Base.astro';
+import LessonCard from '../../../components/LessonCard.astro';
+import { groupsFor, type LessonLevel, lessonsFor, whereFor } from '../../../lib/content';
+import { makeT } from '../../../lib/i18n';
+import { levelPaths } from '../../../lib/paths';
+import { langOf, localeHref } from '../../../lib/urls';
+
+export const getStaticPaths = levelPaths;
+
+interface Props {
+  level: LessonLevel;
+  before: LessonLevel | null;
+  after: LessonLevel | null;
+}
+const lang = langOf(Astro.params.lang);
+const { level, before, after } = Astro.props;
+const t = makeT(lang);
+const walk = new Map((await lessonsFor(lang)).map((l, i) => [l.slug, i]));
+const tracks = await groupsFor(lang);
+const trackOf = (id: string) => {
+  const g = tracks.groups.find((x) => x.id === id);
+  return g && { title: g.title, icon: g.icon, lang: tracks.lang };
+};
+const where = (await whereFor(lang)).questions.length > 0;
+const otherLang = (l: string) => (l !== lang ? l : undefined);
+/** "Level: <title>" (and the other labels), with the title marked when it is in another language. */
+const around = (key: string) => t(key, { level: '\u0000' }).split('\u0000');
+const [levelBefore, levelAfter] = around('lessons.level');
+const [prevBefore, prevAfter] = around('levels.before');
+const [nextBefore, nextAfter] = around('levels.after');
+---
+<Base lang={lang} title={t('lessons.level', { level: level.title })} description={level.summary}>
+  <p class="cover-group">
+    <a href={localeHref(lang, 'levels')}><ChartNoAxesColumnIncreasing class="icon" />{t('levels.title')}</a>
+  </p>
+  <h1>{levelBefore}<span lang={otherLang(level.lang)}>{level.title}</span>{levelAfter}</h1>
+  <div class="measure" lang={otherLang(level.lang)}>
+    <p class="lead">{level.summary}</p>
+    <p>{level.canAlready}</p>
+  </div>
+  <section class="level-lessons" aria-labelledby="level-lessons-title">
+    <h2 id="level-lessons-title">{t('levels.lessonsHere')}</h2>
+    <div data-lesson-list data-continue={t('lessons.continue', { n: '{n}' })}>
+      <ol class="lesson-list">
+        {level.lessons.map((l) => <LessonCard lesson={l} lang={lang} walk={walk.get(l.slug) ?? 0} track={trackOf(l.data.group)} />)}
+      </ol>
+    </div>
+  </section>
+  <ul class="link-list">
+    {
+      before && (
+        <li>
+          <a class="icon-link" href={localeHref(lang, 'levels', before.id)} data-level-before>
+            <ArrowLeft class="icon icon-dir" />
+            <span>{prevBefore}<span lang={otherLang(before.lang)}>{before.title}</span>{prevAfter}</span>
+          </a>
+        </li>
+      )
+    }
+    {
+      after && (
+        <li>
+          <a class="icon-link" href={localeHref(lang, 'levels', after.id)} data-level-after>
+            <ArrowRight class="icon icon-dir" />
+            <span>{nextBefore}<span lang={otherLang(after.lang)}>{after.title}</span>{nextAfter}</span>
+          </a>
+        </li>
+      )
+    }
+    {
+      where && (
+        <li>
+          <a class="icon-link" href={localeHref(lang, 'where')} data-where-link>
+            <Signpost class="icon" />
+            {t('where.title')}
+          </a>
+        </li>
+      )
+    }
+  </ul>
+</Base>
+<script>
+  import '../../../scripts/lessons';
+</script>

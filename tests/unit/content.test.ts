@@ -113,7 +113,7 @@ describe.each(langs)('content/%s', (lang) => {
 
   it('pages are valid; no page slug collides with a route or a language code', () => {
     // The default language's pages sit at the root next to /en/, /lt/ ... (src/lib/locale-path.ts).
-    const taken = ['lessons', 'start', 'who', 'index', '404', 'progress', 'save', 'card', 'restore', ...langs];
+    const taken = ['lessons', 'start', 'who', 'index', '404', 'progress', 'save', 'card', 'restore', 'levels', 'where', 'topics', ...langs];
     for (const f of files(lang, 'pages')) {
       pageSchema.parse(read(`content/${lang}/pages/${f}`).data);
       expect(taken).not.toContain(f.replace(/\.md$/, ''));

@@ -1,0 +1,23 @@
+---
+/** "Where do I start?", question 1 (src/components/WhereQuestion.astro). Not built when levels.yaml has no questions. */
+import Base from '../../../layouts/Base.astro';
+import WhereQuestion from '../../../components/WhereQuestion.astro';
+import type { WhereQuestion as Question } from '../../../lib/curriculum';
+import { makeT } from '../../../lib/i18n';
+import { wherePaths } from '../../../lib/paths';
+import { langOf } from '../../../lib/urls';
+
+export const getStaticPaths = () => wherePaths(true);
+
+interface Props {
+  question: Question;
+  total: number;
+  textLang: string;
+}
+const lang = langOf(Astro.params.lang);
+const t = makeT(lang);
+const { question, total, textLang } = Astro.props;
+---
+<Base lang={lang} title={`${t('where.title')} ${t('where.count', { n: question.n, total })}`} description={t('where.intro')}>
+  <WhereQuestion lang={lang} question={question} total={total} textLang={textLang} />
+</Base>
