@@ -1,8 +1,9 @@
 # DESIGN.md: how Simple Steps looks and behaves
 
 Read this before changing any screen. It records what was chosen, from where, and why.
-Proof: [`docs/screenshots/`](docs/screenshots/) (phone + desktop, light + dark) and a 30-second
-walkthrough, `docs/screenshots/walkthrough.mp4`. Tokens live in `src/styles/tokens.css`; this file
+Proof: [`docs/screenshots/`](docs/screenshots/) (phone + desktop, light + dark) and a 25-second
+walkthrough (home, "Where do I start?", a level, a lesson's first page, a step),
+`docs/screenshots/walkthrough.mp4`. Tokens live in `src/styles/tokens.css`; this file
 explains them.
 
 ## Who it is for
