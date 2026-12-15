@@ -2,8 +2,9 @@
 # Facts checked 2026-12-14 (not learner text):
 # - ChatGPT works without an account "in supported countries, including Europe and the UK"; chats are
 #   not saved while logged out: https://help.openai.com/en/articles/9125172-how-can-i-use-chatgpt-without-an-account
-# - chatgpt.com refuses scripts (HTTP 403), so every picture is a wordless drawing of a generic AI
-#   app (public/media/shared/ai/chat-*.svg); real screenshots are an option: capture/manual/05-first-ai-question.md.
+# - chatgpt.com answers a script with a check for robots (HTTP 403), so every picture is a drawing of
+#   ChatGPT's own layout without its words (public/media/shared/chatgpt/): the address, the name, the real
+#   places of the buttons. Real screenshots are an option: capture/manual/05-first-ai-question.md.
 # - ChatGPT's buttons are described by place and shape, not by name, so the text holds in every language.
 # Translators: if another AI app is the usual one in your country, name it in step 1 with its address,
 # say whether it needs an account, and keep the five steps.
@@ -36,8 +37,8 @@ steps:
 
       In the address bar of your browser, type **chatgpt.com** and press the Enter key.
     image:
-      src: media/shared/ai/chat-open.svg
-      alt: A browser window. The address bar at the top is circled. On the page under it there is a text field for a question.
+      src: media/shared/chatgpt/open.svg
+      alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.
     tip: A window that offers to log you in? At its bottom, press the link that lets you carry on without logging in.
   - title: Write a question
     text: |
@@ -47,8 +48,8 @@ steps:
 
       Then press the round button with an arrow, on the right of the field.
     image:
-      src: media/shared/ai/chat-send.svg
-      alt: The AI app with a question typed in the text field. On the right of the field, the round button with an arrow is circled.
+      src: media/shared/chatgpt/send.svg
+      alt: The ChatGPT page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
     warning: Never type passwords, your bank card number or your ID number.
   - title: Read the answer
     text: |
@@ -56,8 +57,8 @@ steps:
 
       Scroll a long answer with your finger or with the mouse wheel.
     image:
-      src: media/shared/ai/chat-answer.svg
-      alt: The question at the top right and, under it, the answer from AI. The answer is circled.
+      src: media/shared/chatgpt/answer.svg
+      alt: The ChatGPT page. The question is at the top right and, under it, the answer. The answer is circled.
     warning: AI is sometimes wrong and still writes as if it were sure. When it matters (health, money, documents), check somewhere else.
   - title: Ask for a shorter or simpler answer
     text: |
@@ -65,8 +66,8 @@ steps:
 
       In the same field, write **Shorter.** or **Explain it in simple words.** Press the button with the arrow again.
     image:
-      src: media/shared/ai/chat-shorter.svg
-      alt: A long answer from AI. Under it the number 1 marks a short request, and the number 2 marks the new, shorter answer.
+      src: media/shared/chatgpt/shorter.svg
+      alt: The ChatGPT page with a long answer. Under it the number 1 marks a short request, and the number 2 marks the new, shorter answer.
     tip: Spelling mistakes do not matter. AI still understands.
   - title: Ask your own question
     text: |
@@ -76,12 +77,12 @@ steps:
       - How do I politely say no to an invitation?
       - Explain what interest on a loan is.
     image:
-      src: media/shared/ai/chat-ask-more.svg
-      alt: The question, the answer from AI and, at the bottom, the empty text field for a new question. The field is circled.
+      src: media/shared/chatgpt/ask-more.svg
+      alt: 'The ChatGPT page: the question, the answer and, at the bottom, the empty text field for a new question. The field is circled.'
     tip: Without logging in, your chats are not saved. Next time you simply start again.
 ---
 AI (artificial intelligence) is a program you talk to in plain words. It answers in writing within a few seconds. There are no special commands.
 
-The pictures are simple drawings. The real app has more words on the screen, but the text field and the buttons look much the same.
+The pictures are drawings of ChatGPT's screen without its words. The marked spot is where you press.
 
 It is easiest to read this lesson on one device and write the question on another. Only have one? Print the lesson: on any step, press **Stuck?** at the top.
