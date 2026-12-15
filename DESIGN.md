@@ -183,8 +183,10 @@ Added for this site (library candidates): `zoom-in`, `zoom-out`, `printer`, `rot
 ("show me again"), `lightbulb` (tip), `footprints` (number of steps), `languages`, `clipboard-list`
 (the short version; not a lightning bolt, which says "electricity" to anyone in a trade),
 `hourglass` (steps still being written), `shapes` ("Explain it simply": a few plain shapes, like
-its drawings), and the pictures a lesson group can ask for in
-`groups.yaml`: `door-open` (start), `wrench` (work), `shield-check` (safety).
+its drawings), `chart-no-axes-column-increasing` (a level: bars that grow), `layout-grid` (the
+list by topic), `signpost` ("Where do I start?"), `monitor-smartphone` (the devices a lesson is
+for), and the pictures a lesson group can ask for in `groups.yaml`: `door-open` (start), `wrench`
+(work), `shield-check` (safety).
 Arrows flip in right-to-left languages (`.icon-dir`). Icons are decorative (`aria-hidden`); the
 word next to them is the name.
 
@@ -213,13 +215,19 @@ word next to them is the name.
 **End of lesson:** one green tick that draws once, all stones green, one plain sentence, and one
 amber key to the next lesson. No confetti, no sound, no score.
 
-**Lesson, first page** (`/lessons/<id>/`): the answer first. A small link to its group, the title,
-then the **short version**: 3 to 5 lines on a plain sheet (a thin grey line around it, so it does
-not look like a key), marked with the `clipboard-list` icon and "The main points in half a
-minute". Under it one giant amber key, "Show me step by step" (or "Continue from step n"), then
-the minutes and the list of steps. A lesson whose steps are not written yet (`draft: true`) shows
-its short version, an honest note, a plain key to the next lesson and a link back to the list; it
-has no player, end or print page, so nobody lands on an empty step.
+**Lesson, first page** (`/lessons/<id>/`): the answer first. Above the title one small row says
+where it sits: its topic (a link to it in the list by topic) and "Level: Everyday" (a link to the
+level's page). A lesson for some devices only says so under the title: "For: Windows, Mac, or
+Chromebook" (the names come from the locale, joined the way the language joins "or"). Then the
+**short version**: 3 to 5 lines on a plain sheet (a thin grey line around it, so it does not look like a
+key), marked with the `clipboard-list` icon and "The main points in half a minute". Under it one
+giant amber key, "Show me step by step" (or "Continue from step n"), the minutes, the intro, then
+**"Good to know first"**: the lessons that teach what this one builds on, each a plain link with
+the skill it is there for in grey under it. A suggestion, never a lock and never a warning; the
+giant key above still starts at once. Nothing to suggest: no block. Then the list of steps. A
+lesson whose steps are not written yet (`draft: true`) shows its short version, an honest note,
+a plain key to the next lesson, a link back to the list and "Good to know first"; it has no
+player, end or print page, so nobody lands on an empty step.
 
 **"Explain it simply"** (a lesson or a step with `explain:`): one plain key with the `shapes` icon,
 at the foot of the short version's sheet (on a step: under its text). It opens a sheet named "Put
@@ -233,22 +241,61 @@ so nobody is marked as someone who asked. The print sheet shows the explanation 
 
 **Home:** a headline, who it is for in one line, one giant amber key, and next to it three promises
 on a plain sheet (no account, progress is not sent anywhere, no ads). Under them every lesson by name,
-under its group, as plain links: someone who came for one answer is one press away from it. Then a
-plain "See all lessons" key. No pictures: the lessons are the content. With progress, the giant
-key becomes "Continue" and says which lesson and step. On a shared device home first asks "Who is
-learning?".
+level by level in the walking order (each level's name links to its page), as plain links:
+someone who came for one answer is one press away from it. Then a plain "See all lessons" key and
+two links with their icons: "Where do I start?" and "Lessons by level". No pictures: the lessons
+are the content. Without a start question "Start here" opens the first lesson of the level path.
+With progress, the giant key becomes "Continue" and says which lesson and step. On a shared device
+home first asks "Who is learning?".
 
 **Start question:** "Do you have an email address?" with three ready answers (yes / no / not sure)
 as big keys; each says which lesson it opens. Under them "I know this, skip" goes straight to the
 lessons list. Nothing is typed, nothing is stored. Where each answer leads: `site.config.yaml > start`.
 
-**Lessons list:** two or three groups named in `content/<lang>/groups.yaml` ("First steps", "Use AI
-for work", "Stay safe"), each a heading with its picture and one line; small keys at the top jump
-to a group. Big cards, the whole card is a link, nothing is locked and nothing is numbered (a
-number says "do these in order"), every card says how long it takes. Done = green tick + the word
-"Done"; started ones say "Continue from step n". A card is marked "next for you" with the amber
-key only after the learner has begun something: on a first visit nothing is pushed. A lesson with
-only its short version says "Half a minute. Only the short version, for now."
+**Walking order.** Every list goes the same way: level by level (`content/<lang>/levels.yaml`),
+and inside a level in its suggested order (a lesson after the ones that teach what it uses). Home,
+the lessons list, a level's page, "Next lesson" at the end of a lesson and "next for you" all
+follow it, so the site never points two ways at once. Only the list by topic groups differently,
+and inside each topic it keeps the same order.
+
+**Lessons list** (`/lessons/`): by level. Under the title one row of plain links, "By level" (this
+one, marked as current) · "By topic" · "Where do I start?" (`signpost`). Small keys jump to a
+level. Each level is a heading that links to its page, with one line on who it is for, then its
+cards. Big cards, the whole card is a link, nothing is locked and nothing is numbered (a number
+says "do these in order"), every card says how long it takes, its topic (icon + word) and, when
+it is for some devices only, "For: …". Done = green tick + the word "Done"; started ones say
+"Continue from step n". A card is marked "next for you" with the amber key only after the learner
+has begun something: on a first visit nothing is pushed. It is the first open lesson of the
+walking order, the same one in every list. A lesson with only its short version says "Half a
+minute. Only the short version, for now."
+
+**Lessons by topic** (`/lessons/topics/`): the same row on top ("By topic" marked), the tracks
+named in `content/<lang>/groups.yaml` ("Your device", "Get to know AI", "Stay safe"), each a
+heading with its picture, small keys to jump to one, and the same cards; here each card says its
+level ("Level: Start") instead of its topic.
+
+**Lessons by level** (`/levels/`): the ladder. One sentence (nothing is locked), a link to "Where
+do I start?", then one card per level in order: its name (the whole card opens the level), the
+step it stands for in bold ("Complete beginner"), who it is for, what one can
+already do, and how many lessons it has. Under the ladder **"AI has its own ladder"**: the stages
+of using AI (understand, ask, check, create, delegate) as a list with a thin line down its side,
+each with one line and links to its lessons. A level or a stage without lessons is not shown.
+
+**One level** (`/levels/<id>/`): a small link back to "Lessons by level", "Level: Everyday" as the
+title, who it is for, what one can already do, its lessons as the same cards, in the suggested
+order. Then plain links with arrows to the level before and the next level, and "Where do I
+start?".
+
+**"Where do I start?"** (`/where/`, then `/where/2/` …): one yes/no question per page, from the
+level questions in `levels.yaml`, in level order. Above the question the name of the walk and
+"Question 2 of 6"; the first page adds one line (a few questions, nothing is saved or sent). Two
+big answer keys side by side on a wide screen, stacked on a phone, each saying where it leads:
+"Yes / On to the next question" (the last one: "Then this fits: Advanced") and "No, or not sure /
+Then start at: Start". "No" opens the level before the question's level, the last "Yes" the last
+level; a level without lessons is skipped to the nearest one that has some. Under them a plain
+key "Skip the questions: see all levels". Plain links only: no form, no script, nothing stored,
+and the browser's Back button is the way back. No amber key: the learner picks, nothing is
+pushed.
 
 **Who is learning:** up to four tiles with a picture and a name. Adding: tap one of twelve pictures
 (the chosen one is amber and ticked); the name is optional (input order: tap > type). Removing asks

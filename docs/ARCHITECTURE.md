@@ -54,7 +54,7 @@ through `scripts/in-container.sh`), the same image contributors and `.devcontain
 | `public/third-party/<lang>/<id>/` | Other companies' screenshots, each with a `.license` | authors |
 | `public/_headers` | HTTP headers for hosts that read it | rarely |
 | `src/lib/` | Config, schema, content loading, lesson rules, i18n, URLs, templates, progress store | developers |
-| `src/pages/` | Routes: `[...lang]/` (home), `[...lang]/lessons/[lesson]/[step]`, `…/done`, `…/print`, `[...lang]/start`, `[...lang]/who`, `[...lang]/[page]`; `[legacy]/[...rest]` forwards old addresses | developers |
+| `src/pages/` | Routes: `[...lang]/` (home), `[...lang]/lessons/` (by level), `…/lessons/topics`, `[...lang]/lessons/[lesson]/[step]`, `…/done`, `…/print`, `[...lang]/levels/[level]`, `[...lang]/where/[n]`, `[...lang]/start`, `[...lang]/who`, `[...lang]/[page]`; `[legacy]/[...rest]` forwards old addresses | developers |
 | `src/components/`, `src/layouts/`, `src/styles/` | The look ([DESIGN.md](../DESIGN.md)) | developers |
 | `src/scripts/` | Small browser scripts (progress, tick, zoom, video, help, "Explain it simply"). Everything works without them | developers |
 | `scripts/` | Command-line tools: `setup`, `new-locale`, `new-lesson`, `lessons-check`, `i18n-status`, `check-dist`, `check-media`, `check-doc-links`, `fork-test`, `prepare-pages`, `deploy-pages.sh`, `screenshots`, `steps-overview` (every step picture on one sheet) | developers |
@@ -79,7 +79,8 @@ through `scripts/in-container.sh`), the same image contributors and `.devcontain
   short version: a lesson in `review` that no language has published, or one whose `needs:` switch is off.
 - **`src/lib/lesson-check.ts`** holds the publishing rules (pure functions), shared by the build and
   `npm run lessons:check`. **`src/lib/curriculum.ts`** (pure) holds levels, tracks and skills: the
-  lesson that teaches a skill first, "good to know first", a level's suggested order and their
+  lesson that teaches a skill first, "good to know first", a level's suggested order, the walking
+  order of the whole site (`levelPath`), the questions of "Where do I start?" (`whereWalk`) and their
   checks ([LESSONS.md](LESSONS.md#levels-tracks-and-skills)). **`scripts/lib/lessons.ts`** holds the file layout and git helpers for the tools.
 - **`src/lib/i18n.ts`** looks up UI strings with fallback; **`src/lib/template.ts`** is the tiny
   `{{placeholder}}` / `{{#if}}` language (an unknown placeholder fails the build).
@@ -130,7 +131,7 @@ locally. No cookies, no requests to other servers ([SECURITY-MODEL.md](SECURITY-
 
 **A new page** (e.g. "about"): `content/<lang>/pages/about.md` with a `title`; it appears at
 `/about/` in the default language and `/<lang>/about/` in the others. Slugs must not collide with
-routes (`lessons`, `start`, `who`) or language codes; a unit test checks.
+routes (`lessons`, `levels`, `where`, `topics`, `start`, `who`) or language codes; a unit test checks.
 
 **A new route** (e.g. `src/pages/[...lang]/glossary.astro`): `getStaticPaths` from
 `src/lib/paths.ts` (`localePaths()`), `const lang = langOf(Astro.params.lang)`, links with

@@ -8,6 +8,14 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **Lessons by level and "Where do I start?".** The site walks one path: level by level, and in
+  each level a lesson after the ones it builds on (home, the lessons list, "Next lesson" and
+  "next for you" all follow it). New pages: the list by topic (`/lessons/topics/`), the levels
+  with the AI ladder (`/levels/`), a page per level (`/levels/<id>/`), and "Where do I start?"
+  (`/where/`): one yes/no question per page, plain links, nothing stored. A lesson's first page
+  says its level, the devices it is for ("For: …") and "Good to know first". The slugs `levels`,
+  `where` and `topics` are taken by routes. Forks: translate the new `lessons.*`, `levels.*`,
+  `where.*` and `platforms.*` strings in `locales/<lang>.json`.
 - Lessons 20 (browser extensions: check the maker, the reviews and what it asks for; pin, remove,
   warning signs) and 21 (AI in the browser: what the built-in AI of Edge and Chrome reads, where it
   has no place, agents and their stop button, how to switch it off), in Lithuanian and English, in
