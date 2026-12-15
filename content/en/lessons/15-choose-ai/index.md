@@ -14,7 +14,8 @@
 #   https://support.google.com/gemini/answer/13278668 https://support.claude.com/en/articles/15171100
 #   https://support.microsoft.com/en-US/microsoft-copilot/microsoft-copilot-age-limits-and-parental-controls
 # - Prices are left out on purpose: they differ by country and change often.
-# - Every picture is a wordless drawing shared by all languages (public/media/shared/ai-basics/).
+# - Every picture is a drawing shared by all languages (public/media/shared/ai-basics/); the only words
+#   in them are the four app names, the same in every language.
 #   The four apps are four plain shapes, never a company's sign.
 # Translating: the first sentence of the introduction ("Nobody pays to be named ..., and this website
 # earns nothing ...") must be true for your site. If it is not, remove it. The link texts
@@ -53,7 +54,7 @@ steps:
       So this is not a big decision. Pick one. You can change whenever you like, and you lose only your old chats.
     image:
       src: media/shared/ai-basics/choose-alike.svg
-      alt: Four phones side by side. Each shows the same kind of AI app, with a different plain shape at the top.
+      alt: 'Four phones side by side. Each shows the same kind of AI app; only the name at the top differs: ChatGPT, Gemini, Claude, Copilot.'
     tip: There are more AI apps than these four, and they work in the same way. Once you know one, you can use any of them.
     confirm: false
   - title: 'The quick answer: start with ChatGPT'
@@ -65,7 +66,7 @@ steps:
       The lesson [Start with ChatGPT](lesson:16-chatgpt) shows every step.
     image:
       src: media/shared/ai-basics/choose-one.svg
-      alt: Four phones with AI apps side by side. The first one is circled.
+      alt: 'Four phones with AI apps side by side: ChatGPT, Gemini, Claude, Copilot. The first one, ChatGPT, is circled.'
     confirm: false
   - title: Or choose by what you already have
     text: |
@@ -76,7 +77,7 @@ steps:
       3. You have neither, or you are not sure. Take ChatGPT: [Start with ChatGPT](lesson:16-chatgpt).
     image:
       src: media/shared/ai-basics/choose-have.svg
-      alt: 'Three cases, each with an arrow down to an app. 1: a phone with an envelope. 2: a desktop computer. 3: a browser window.'
+      alt: 'Three cases, each with an arrow down to the name of an app. 1: a phone with an envelope, Gemini. 2: a desktop computer, Copilot. 3: a browser window, ChatGPT.'
     warning: Open the app from the address in its lesson. App shops and adverts show copies with almost the same name.
   - title: What each one asks of you
     text: |

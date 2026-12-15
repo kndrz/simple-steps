@@ -13,7 +13,8 @@
 # - Gemini is for 18 and older in the EEA; Claude is for 18 and older everywhere:
 #   https://support.google.com/gemini/answer/13278668 https://support.claude.com/en/articles/15171100
 # - Prices are left out on purpose: they differ by country and change often.
-# - Every picture is a wordless drawing shared by all languages (public/media/shared/ai-basics/).
+# - Every picture is a drawing shared by all languages (public/media/shared/ai-basics/); the only words
+#   in them are the four app names, the same in every language.
 #   The four apps are four plain shapes, never a company's sign.
 # Country: step 4 tip (the age rule in the European Union). Short line 2, step 2 and step 4 say that
 #   ChatGPT works without an account: true in Lithuania; the English template says "in many countries".
@@ -50,7 +51,7 @@ steps:
       Tad tai nėra didelis sprendimas. Pasirinkite vieną. Pakeisti galėsite kada panorėję, o prarasite tik senus pokalbius.
     image:
       src: media/shared/ai-basics/choose-alike.svg
-      alt: Keturi telefonai greta. Kiekviename – tokia pati DI programėlė, tik su kita paprasta figūra viršuje.
+      alt: 'Keturi telefonai greta. Kiekviename – tokia pati DI programėlė, skiriasi tik pavadinimas viršuje: ChatGPT, Gemini, Claude, Copilot.'
     tip: DI programėlių yra ir daugiau, ne tik šios keturios, ir visos veikia taip pat. Išmokę naudotis viena, mokėsite ir kitomis.
     confirm: false
   - title: 'Greitas atsakymas: pradėkite nuo „ChatGPT“'
@@ -62,7 +63,7 @@ steps:
       Kiekvieną žingsnį parodo pamoka [Pradėkite su „ChatGPT“](lesson:16-chatgpt).
     image:
       src: media/shared/ai-basics/choose-one.svg
-      alt: Keturi telefonai su DI programėlėmis greta. Pirmasis apibrėžtas.
+      alt: 'Keturi telefonai su DI programėlėmis greta: ChatGPT, Gemini, Claude, Copilot. Pirmasis, ChatGPT, apibrėžtas.'
     confirm: false
   - title: Arba rinkitės pagal tai, ką jau turite
     text: |
@@ -73,7 +74,7 @@ steps:
       3. Neturite nė vienos arba nesate tikri. Rinkitės „ChatGPT“: [Pradėkite su „ChatGPT“](lesson:16-chatgpt).
     image:
       src: media/shared/ai-basics/choose-have.svg
-      alt: 'Trys atvejai, nuo kiekvieno rodyklė žemyn veda į programėlę. 1 – telefonas su voku. 2 – stalinis kompiuteris. 3 – naršyklės langas.'
+      alt: 'Trys atvejai, nuo kiekvieno rodyklė veda žemyn į programėlės pavadinimą. 1: telefonas su voku – Gemini. 2: stalinis kompiuteris – Copilot. 3: naršyklės langas – ChatGPT.'
     warning: Programėlę atsidarykite adresu, nurodytu jos pamokoje. Programėlių parduotuvėse ir reklamose pasitaiko kopijų beveik tokiu pačiu pavadinimu.
   - title: Ko kiekviena iš jūsų paprašys
     text: |
