@@ -20,7 +20,10 @@
 #   signed in to write this lesson: check the words on a real screen (capture/manual/ai-providers.md).
 # - Not on a help page: the microphone in the text field of the website and the look of the
 #   "Add files" button (steps 4 and 5 name them by their signs).
-# - Every picture is a wordless drawing of a generic AI app (public/media/shared/ai/chat-*.svg).
+# - Pictures: steps 1 to 5 are the real page of gemini.google.com before signing in, made by
+#   capture/17-gemini.ts in each language. Steps 6 to 8 need an account: they are drawings of
+#   Gemini's own layout without its words (public/media/shared/gemini/). A person may replace them
+#   with real screenshots: capture/manual/ai-providers.md.
 # Country: step 3 warning (the national e-ID codes, "Smart-ID").
 id: 17-gemini
 status: published
@@ -52,8 +55,9 @@ steps:
 
       Naršyklės adreso eilutėje įrašykite **gemini.google.com** ir paspauskite klavišą „Enter“.
     image:
-      src: media/shared/ai/chat-open.svg
-      alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė. Puslapyje po ja – teksto laukelis klausimui.
+      src: third-party/lt/17-gemini/1.webp
+      alt: 'Naršyklės adreso eilutė su adresu gemini.google.com, ji apibrėžta. Po ja – „Gemini“ puslapis: viršuje dešinėje mygtukas „Prisijungti“, apačioje teksto laukelis klausimui.'
+      credit: Gemini yra Google LLC prekių ženklas.
     tip: „Android“ telefone „Gemini“ programėlė gali jau būti. Jei ne, įsidiekite ją iš programėlių parduotuvės. Patikrinkite, ar kūrėjas – „Google“.
   - title: Prisijunkite su „Google“ paskyra
     text: |
@@ -63,8 +67,9 @@ steps:
 
       „Gemini“ nemokama. Banko kortelės ji neprašo.
     image:
-      src: media/shared/ai/chat-sign-up.svg
-      alt: Registracijos langas su dviem plačiais mygtukais. Viename – žmogaus ženklas, jau turimai paskyrai. Kitame – vokas, el. pašto adresui. Abu apibrėžti.
+      src: third-party/lt/17-gemini/2.webp
+      alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mygtuką „Prisijungti“ viršuje dešinėje.
+      credit: Gemini yra Google LLC prekių ženklas.
     tip: Dar neturite „Google“ paskyros? [Susikurkite el. pašto dėžutę](lesson:01-email). Toje pamokoje ją ir susikursite. Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
   - title: Užduokite pirmąjį klausimą
     text: |
@@ -74,8 +79,9 @@ steps:
 
       Tada paspauskite mygtuką su rodykle laukelio dešinėje. Atsakymas atsiras po kelių sekundžių.
     image:
-      src: media/shared/ai/chat-send.svg
-      alt: DI programėlė, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
+      src: third-party/lt/17-gemini/3.webp
+      alt: „Gemini“ puslapis, apačioje esančiame laukelyje parašytas klausimas. Rodyklė rodo į apibrėžtą apvalų mygtuką su rodykle laukelio dešinėje.
+      credit: Gemini yra Google LLC prekių ženklas.
     tip: Atsakymas per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
     warning: Niekada nerašykite slaptažodžių, banko kortelės numerio, asmens kodo ar „Smart-ID“ PIN kodų.
   - title: Kalbėkite užuot rašę
@@ -86,8 +92,9 @@ steps:
 
       Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite.
     image:
-      src: media/shared/ai/chat-voice.svg
-      alt: DI programėlės teksto laukelis. Jo dešinėje kartu apibrėžti mikrofonas ir apvalus mygtukas su garso bangomis.
+      src: third-party/lt/17-gemini/4.webp
+      alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mikrofoną teksto laukelio dešinėje.
+      credit: Gemini yra Google LLC prekių ženklas.
     tip: '**Live** veikia tik telefono programėlėje, svetainėje jo nėra. „Google“ jį įjungia palaipsniui, todėl jūsų telefone jo dar gali nebūti.'
   - title: Paklauskite apie nuotrauką
     text: |
@@ -99,20 +106,21 @@ steps:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
-      src: media/shared/ai/chat-plus.svg
-      alt: DI programėlės teksto laukelis. Jo kairėje apibrėžtas pliuso ženklas.
+      src: third-party/lt/17-gemini/5.webp
+      alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą pliuso ženklą teksto laukelio kairėje.
+      credit: Gemini yra Google LLC prekių ženklas.
     tip: 'Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
     warning: Prieš siųsdami pažiūrėkite į nuotrauką. Uždenkite vardus, adresus ir dokumentų numerius, kurių „Gemini“ nereikia.
   - title: Išjunkite DI mokymą iš savo pokalbių
     text: |
       Jei nieko nekeičiate, „Google“ gali naudoti jūsų pokalbius savo DI mokyti. Tai galima išjungti. Pokalbiai lieka kaip buvę.
 
-      Kompiuteryje: paspauskite **Nustatymai**, tada **„Gemini“ istorija**. Telefono programėlėje: paspauskite meniu, tada **Nustatymai**, tada **Istorija**.
+      Kompiuteryje: paspauskite **Nustatymai** (1), tada **„Gemini“ istorija** (2). Telefono programėlėje: paspauskite meniu, tada **Nustatymai**, tada **Istorija**.
 
-      Nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus**. Tada paspauskite **Išjungti**.
+      Nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus** (3). Tada paspauskite **Išjungti** (4).
     image:
-      src: media/shared/ai/chat-training-off.svg
-      alt: DI programėlės nustatymai. Jungiklių sąraše pirmasis išjungtas ir apibrėžtas.
+      src: media/shared/gemini/history.svg
+      alt: „Gemini“ puslapis. 1 – nustatymai su krumpliaračiu šoninio skydelio apačioje. 2 – eilutė su laikrodžiu mažame meniu. 3 – apibrėžtas tuščias žymimasis langelis. 4 – apibrėžtas tamsus mygtukas.
     tip: Nenorite jokio pokalbių sąrašo? Lange **„Gemini“ istorija** viršuje paspauskite užrašą, kad istorija įjungta, tada **Išjungti**. „Google“ pokalbius vis tiek laiko apie du mėnesius.
     warning: Dalį pokalbių skaito „Google“ dirbantys žmonės. Jų perskaitytas pokalbis saugomas iki trejų metų. Niekada nerašykite to, ko neturėtų matyti svetimas žmogus.
   - title: Asmeniškiems dalykams – laikinas pokalbis
@@ -123,8 +131,8 @@ steps:
 
       Kai iš pokalbio išeinate, jo nebegalima atidaryti.
     image:
-      src: media/shared/ai/chat-temporary.svg
-      alt: DI programėlė su tuščiu nauju pokalbiu. Viršuje apibrėžtas punktyru nupieštas pokalbio burbulas. Aplink pokalbį – punktyrinė linija.
+      src: media/shared/gemini/temporary.svg
+      alt: „Gemini“ šoninis skydelis. Viršuje, šalia naujo pokalbio eilutės, apibrėžtas punktyru nupieštas pokalbio burbulas.
     explain:
       image: media/shared/explain/not-filed.svg
       alt: Žmogus prie langelio kalbasi su pagalbininku. Kalbos burbulas nupieštas punktyru. Lentynose už pagalbininko – daug aplankų. Vienas mėlynas, ir jis lieka uždarytas.
@@ -139,12 +147,12 @@ steps:
     text: |
       Jūsų pokalbių sąrašas yra šoniniame skydelyje. Jei jis paslėptas, viršuje paspauskite meniu.
 
-      Kompiuteryje: užveskite pelę ant pokalbio, paspauskite **Daugiau** (trys taškai), tada **Ištrinti**.
+      Kompiuteryje: užveskite pelę ant pokalbio, paspauskite **Daugiau** (trys taškai) (1), tada **Ištrinti** (2).
 
       Telefono programėlėje: paspauskite ir palaikykite pokalbį, tada paspauskite **Ištrinti**.
     image:
-      src: media/shared/ai/chat-delete.svg
-      alt: Pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – eilutė su šiukšliadėže mažame meniu.
+      src: media/shared/gemini/delete.svg
+      alt: „Gemini“ pokalbių sąrašas šoniniame skydelyje. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
     tip: 'Visi pokalbiai iš karto: atidarykite **„Gemini“ istorija**, virš sąrašo paspauskite **Ištrinti**, tada **Visas laikotarpis**.'
     warning: Ištrynus pokalbis pašalinamas iš jūsų paskyros. Pokalbiai, kuriuos „Google“ dirbantys žmonės jau perskaitė, vis tiek lieka saugomi.
 ---
@@ -152,6 +160,6 @@ steps:
 
 Viskas, kas čia aprašyta, nemokama. „Google“ turi ir mokamų planų. Mokytis jų nereikia.
 
-Paveikslėliai – paprasti piešiniai. Tikroje programėlėje žodžių ekrane daugiau, bet mygtukai yra panašiose vietose.
+Pirmieji penki paveikslėliai – tikras „Gemini“ puslapis. Paskutiniai trys – jo ekrano piešiniai be užrašų: tiems ekranams reikia paskyros.
 
 Programėlės dažnai keičiasi. Mygtukas jūsų ekrane vadinasi kitaip? Ieškokite to, kuris daro tą patį.

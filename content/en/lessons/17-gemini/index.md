@@ -16,7 +16,10 @@
 # - Not on a help page: the microphone in the text field of the website and the look of the
 #   "Add files" button (steps 4 and 5 name them by their signs).
 #   Nobody signed in to write this lesson. Check the words on a real screen: capture/manual/ai-providers.md.
-# - Every picture is a wordless drawing of a generic AI app (public/media/shared/ai/chat-*.svg).
+# - Pictures: steps 1 to 5 are the real page of gemini.google.com before signing in, made by
+#   capture/17-gemini.ts in each language. Steps 6 to 8 need an account: they are drawings of
+#   Gemini's own layout without its words (public/media/shared/gemini/). A person may replace them
+#   with real screenshots: capture/manual/ai-providers.md.
 # Translators: Google's help pages exist in most languages (add ?hl=<code> to the addresses above).
 # Write each bold button name as your language's page shows it.
 # Country: step 3 warning ("codes from your bank": a fork may name its national e-ID or bank code app).
@@ -50,8 +53,9 @@ steps:
 
       In the address bar of your browser, type **gemini.google.com** and press the Enter key.
     image:
-      src: media/shared/ai/chat-open.svg
-      alt: A browser window. The address bar at the top is circled. On the page under it there is a text field for a question.
+      src: third-party/en/17-gemini/1.webp
+      alt: 'A browser bar with the address gemini.google.com, circled. Under it is the Gemini page: a Sign in button at the top right and a text field for a question at the bottom.'
+      credit: Gemini is a trademark of Google LLC.
     tip: On an Android phone the Gemini app may already be there. If not, install it from the app store. Check that the maker is Google.
   - title: Sign in with your Google account
     text: |
@@ -61,8 +65,9 @@ steps:
 
       Gemini is free. It does not ask for a bank card.
     image:
-      src: media/shared/ai/chat-sign-up.svg
-      alt: A sign-up window with two wide buttons. One shows a person, for an account you already have. The other shows an envelope, for an email address. Both are circled.
+      src: third-party/en/17-gemini/2.webp
+      alt: The Gemini page. An arrow points at the Sign in button at the top right, which is circled.
+      credit: Gemini is a trademark of Google LLC.
     tip: No Google account yet? [Create an email address](lesson:01-email). In that lesson you make one. An offer to pay for a bigger plan? You do not need it. Close that window.
   - title: Ask your first question
     text: |
@@ -72,8 +77,9 @@ steps:
 
       Then press the button with an arrow, on the right of the field. The answer appears after a few seconds.
     image:
-      src: media/shared/ai/chat-send.svg
-      alt: The AI app with a question typed in the text field. On the right of the field, the round button with an arrow is circled.
+      src: third-party/en/17-gemini/3.webp
+      alt: The Gemini page with the question typed in the field at the bottom. An arrow points at the round button with an arrow at the right end of the field, which is circled.
+      credit: Gemini is a trademark of Google LLC.
     tip: Answer too long? Write **Shorter.** More about asking is in [your first question to AI](lesson:05-first-ai-question).
     warning: Never type passwords, your bank card number, your ID number or codes from your bank.
   - title: Talk instead of typing
@@ -84,8 +90,9 @@ steps:
 
       The first time, your browser or phone asks to use the microphone. Allow it.
     image:
-      src: media/shared/ai/chat-voice.svg
-      alt: The text field of the AI app. On its right, the microphone and the round button with sound waves are circled together.
+      src: third-party/en/17-gemini/4.webp
+      alt: The Gemini page. An arrow points at the microphone at the right end of the text field, which is circled.
+      credit: Gemini is a trademark of Google LLC.
     tip: '**Live** works in the phone app only, not on the website. Google adds it step by step, so your phone may not have it yet.'
   - title: Ask about a photo
     text: |
@@ -97,20 +104,21 @@ steps:
 
       **What is this plant, and how do I look after it?**
     image:
-      src: media/shared/ai/chat-plus.svg
-      alt: The text field of the AI app. The plus sign at its left end is circled.
+      src: third-party/en/17-gemini/5.webp
+      alt: The Gemini page. An arrow points at the plus sign at the left end of the text field, which is circled.
+      credit: Gemini is a trademark of Google LLC.
     tip: 'A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
     warning: Look at the photo before you send it. Cover names, addresses and document numbers that Gemini does not need.
   - title: Switch off training on your chats
     text: |
       By default, Google may use your chats to train its AI. You can switch that off. Your chats stay as they are.
 
-      On a computer: press **Settings**, then **Gemini History**. In the phone app: press **Menu**, then **Settings**, then **History**.
+      On a computer: press **Settings** (1), then **Gemini History** (2). In the phone app: press **Menu**, then **Settings**, then **History**.
 
-      Untick **Chat content including text & uploads**. Then press **Turn off**.
+      Untick **Chat content including text & uploads** (3). Then press **Turn off** (4).
     image:
-      src: media/shared/ai/chat-training-off.svg
-      alt: The settings of the AI app. In a list of switches, the first one is turned off and circled.
+      src: media/shared/gemini/history.svg
+      alt: The Gemini page. 1 is the settings, with a gear, at the bottom of the side panel. 2 is the line with a clock in the small menu. 3 is an empty tick box, circled. 4 is the dark button, circled.
     tip: Do you want no list of chats at all? In **Gemini History**, press **On** near the top, then **Turn off**. Google still keeps chats for about two months.
     warning: People who work for Google read some chats. A chat they have read is kept for up to three years. Never write what a stranger should not see.
   - title: Use a temporary chat for private matters
@@ -121,8 +129,8 @@ steps:
 
       When you leave the chat, you cannot open it again.
     image:
-      src: media/shared/ai/chat-temporary.svg
-      alt: The AI app with an empty new chat. At the top, a speech bubble drawn with a dashed line is circled. A dashed line runs around the chat.
+      src: media/shared/gemini/temporary.svg
+      alt: The side panel of Gemini. At the top, next to the line for a new chat, a speech bubble drawn with a dashed line is circled.
     explain:
       image: media/shared/explain/not-filed.svg
       alt: A person talks to a helper at a counter. The speech bubble is drawn with a broken line. On the shelves behind the helper stand many folders. One is blue, and it stays closed.
@@ -137,12 +145,12 @@ steps:
     text: |
       Your chats are listed in the side panel. If it is hidden, press **Menu** at the top.
 
-      On a computer: point at the chat, press **More** (three dots), then **Delete**.
+      On a computer: point at the chat, press **More** (three dots) (1), then **Delete** (2).
 
       In the phone app: press and hold the chat, then press **Delete**.
     image:
-      src: media/shared/ai/chat-delete.svg
-      alt: The list of chats in the side menu. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu.
+      src: media/shared/gemini/delete.svg
+      alt: The list of chats in the side panel of Gemini. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu; it is circled.
     tip: 'All chats at once: open **Gemini History**, press **Delete** above the list, then **All time**.'
     warning: Deleting removes a chat from your account. Chats that people working for Google have already read are kept anyway.
 ---
@@ -150,6 +158,6 @@ Gemini is one of several AI apps. This lesson takes you from opening it to delet
 
 Everything here is free. Google also sells paid plans. You do not need one to learn.
 
-The pictures are simple drawings. The real app has more words on the screen, but the buttons sit in much the same places.
+The first five pictures show the real Gemini page. The last three are drawings of its screen without the words: those screens need an account.
 
 Apps change often. A button has another name on your screen? Look for the one that does the same thing.

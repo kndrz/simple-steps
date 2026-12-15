@@ -7,4 +7,5 @@
 #
 # tests/unit/translation-ready.test.ts reads this list: a name in a drawing that is not here fails,
 # and so does a name here that no drawing uses.
-names: []
+names:
+  - Gemini
