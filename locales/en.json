@@ -47,11 +47,6 @@
     "groups": "Groups of lessons",
     "minutes": "About {n}\u00a0min.",
     "steps": "Steps:\u00a0{n}",
-    "level": {
-      "beginner": "From zero",
-      "intermediate": "A bit more",
-      "advanced": "Going further"
-    },
     "short": "Short version",
     "shortHint": "The main points in half a minute.",
     "stepByStep": "Show me step by step",

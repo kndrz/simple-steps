@@ -47,11 +47,6 @@
     "groups": "Pamokų grupės",
     "minutes": "Apie {n}\u00a0min.",
     "steps": "Žingsnių:\u00a0{n}",
-    "level": {
-      "beginner": "Nuo nulio",
-      "intermediate": "Šiek tiek daugiau",
-      "advanced": "Dar toliau"
-    },
     "short": "Trumpoji versija",
     "shortHint": "Svarbiausia – per pusę minutės.",
     "stepByStep": "Parodyti žingsnis po žingsnio",
