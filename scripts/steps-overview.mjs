@@ -44,7 +44,9 @@ for (const id of lessonIds(lang)) {
     // A clip is shown by its poster.
     const src = step.image?.src ?? step.video?.poster;
     const picture = src ? `<img src="${dataUrl(src)}" alt="">` : '<div class="none"></div>';
-    return `<figure>${picture}<figcaption><b>${i + 1}</b> ${esc(step.title)}</figcaption></figure>`;
+    // A step for some devices only (only: [iphone]) says for which; its number is still its place in the lesson.
+    const devices = step.only ? ` <i>${esc(step.only.join(', '))}</i>` : '';
+    return `<figure>${picture}<figcaption><b>${i + 1}</b>${devices} ${esc(step.title)}</figcaption></figure>`;
   });
   rows.push(`<section><h2>${esc(id)} <span>${esc(data.title)}</span></h2><div class="row">${cells.join('')}</div></section>`);
 }
@@ -68,6 +70,7 @@ const html = `<!doctype html><html lang="${esc(lang)}"><meta charset="utf-8"><st
   .none{background:repeating-linear-gradient(45deg,#e9e8e6 0 10px,#f1f0ef 10px 20px)}
   figcaption{padding:4px 7px 6px;font-size:13px;min-height:2.5em}
   figcaption b{font-weight:800}
+  figcaption i{font-style:normal;color:#63635e}
 </style><body>${rows.join('')}</body></html>`;
 
 const browser = await chromium.launch();

@@ -141,9 +141,14 @@ export class Capture {
     return this.options.backend ?? '';
   }
 
-  /** Our lesson: lessonUrl() = cover, lessonUrl(3) = step 3, lessonUrl('done'). */
-  lessonUrl(step?: number | string): string {
-    return this.pageUrl('lessons', this.lessonId, ...(step === undefined ? [] : [step]));
+  /**
+   * Our lesson: lessonUrl() = cover, lessonUrl(3) = step 3, lessonUrl('done'). A lesson with steps
+   * per device has its player on the device's address: lessonUrl(4, 'iphone') = step 4 on an iPhone
+   * (4 is still the step's number in the lesson, so its picture is 4.webp); without a device, its
+   * step addresses only ask "Which device do you have?".
+   */
+  lessonUrl(step?: number | string, device?: string): string {
+    return this.pageUrl('lessons', this.lessonId, ...(device ? [device] : []), ...(step === undefined ? [] : [step]));
   }
 
   private contextOptions(motion: boolean, browserBar = false, zoom = 1) {
