@@ -9,6 +9,8 @@
  * Any language: the browser and `hl=` follow --lang; things are found by Google's own field
  * names and by their place on the page, never by their words.
  *
+ * Step 1 shows the page under a plain browser bar with the address the learner types (gmail.com).
+ *
  * Output: public/third-party/<lang>/01-email/<step>.webp (+ .license per file). The lesson must
  * add `credit:` (the trademark line) to every such picture; a unit test checks it.
  */
@@ -17,6 +19,8 @@ import { addressName, testPerson } from './lib/people.ts';
 import type { Capture, ThirdParty } from './lib/session.ts';
 
 const google: ThirdParty = { owner: 'Google LLC', product: 'Google Account sign-up page' };
+/** What the lesson tells the learner to type; Google sends it on to its sign-in page. */
+const ADDRESS = 'gmail.com';
 const TIMEOUT = 20_000;
 
 /** Steps a script can reach, in order. When Google stops it, that step and the later ones keep what they have. */
@@ -66,7 +70,12 @@ export default async function capture(cap: Capture) {
       // The only link or button on the page that leads to the sign-up pages.
       const create = page.locator('a[href*="signup" i], a[href*="lifecycle" i], button[jsname][type="button"]:not([aria-haspopup])');
       const visible = create.filter({ visible: true }).filter({ hasNotText: /^$/ });
-      await shot('1', [{ target: (await visible.count()) ? visible.last() : next(page), arrow: 'left' }]);
+      // The learner types the address first (1), then presses the link (2): the picture shows both.
+      await cap.shot(page, '1', [{ target: (await visible.count()) ? visible.last() : next(page), arrow: 'left', badge: 2 }], {
+        thirdParty: google,
+        scroll: false,
+        browser: { address: ADDRESS, mark: { badge: 1 } },
+      });
     },
     // 2. First and last name, then Next.
     '2': async () => {

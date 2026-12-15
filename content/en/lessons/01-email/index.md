@@ -38,10 +38,10 @@ steps:
     text: |
       Gmail is free email from the company Google. Open your browser: the program you use for the internet, for example Chrome.
 
-      In the address bar at the top, type **gmail.com** and press the Enter key. On the page that opens, press **Create account**.
+      In the address bar at the top, type **gmail.com** (1) and press the Enter key. On the page that opens, press **Create account** (2).
     image:
       src: third-party/en/01-email/1.webp
-      alt: Google's sign-in page. An arrow points at the link "Create account" under the field.
+      alt: A browser bar with the address gmail.com, marked 1. Under it is Google's sign-in page. An arrow points at the link "Create account", marked 2.
       credit: Gmail is a trademark of Google LLC.
     tip: If Google asks who the account is for, choose **For my personal use**.
   - title: Type your first and last name
