@@ -283,6 +283,7 @@
     "date": "Atspausdinta: {date}",
     "lessons": "Mano pamokos",
     "empty": "Dar nepradėjote nė vienos pamokos. Pradėkite, tada atsispausdinkite kortelę.",
+    "notStarted": "Dar nepradėtų pamokų: {n}",
     "qrTitle": "Tęsti kitame įrenginyje",
     "qrHint": "Nukreipkite telefono kamerą į šį kvadratą. Tada atidarykite rodomą nuorodą.",
     "qrLabel": "Kvadratinis kodas, kuris atidaro jūsų pažangą kitame įrenginyje",

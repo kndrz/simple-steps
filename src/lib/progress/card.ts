@@ -10,6 +10,7 @@
  *    for typing on a device without a camera.
  */
 import { encode } from 'uqr';
+import { type Variants, viewFor } from './devices';
 import type { LessonProgress, ProgressData } from './types';
 
 const LESSON_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
@@ -177,6 +178,39 @@ export function onlyKnownLessons(p: ProgressData, known: Record<string, number>)
     lessons[id] = { ...l, seenSteps };
   }
   return { ...p, lessons };
+}
+
+/** A lesson as the card page hands it to its script (src/pages/[...lang]/card.astro). */
+export interface CardLesson {
+  id: string;
+  title: string;
+  steps: number;
+  variants?: Variants;
+}
+
+/** One line of the printed card: a lesson started or finished, counted over the learner's device. */
+export interface CardRow {
+  id: string;
+  title: string;
+  done: boolean;
+  seen: number;
+  total: number;
+}
+
+/**
+ * What the printed card lists: the lessons started or finished, in the order of the site, and how
+ * many lessons are not started (one line on the card). So the card stays one sheet of paper
+ * however many lessons the site has.
+ */
+export function cardRows(lessons: readonly CardLesson[], progress: ProgressData): { rows: CardRow[]; notStarted: number } {
+  const rows: CardRow[] = [];
+  for (const l of lessons) {
+    const p = Object.hasOwn(progress.lessons, l.id) ? progress.lessons[l.id] : undefined;
+    if (!p || (!p.finishedAt && !p.seenSteps.length)) continue;
+    const view = viewFor(p, l.variants ?? l.steps);
+    rows.push({ id: l.id, title: l.title, done: Boolean(p.finishedAt), seen: view.seen, total: view.total });
+  }
+  return { rows, notStarted: lessons.length - rows.length };
 }
 
 /** Same folding as the server (server/pb_hooks/lib/core.js normalizeWordCode). */

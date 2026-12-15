@@ -1,6 +1,7 @@
 ---
 /**
- * Printable progress card (A4): finished lessons + a QR code that restores the progress on
+ * Printable progress card (A4): the lessons started or finished, one line with how many are not
+ * started (so it stays one sheet with hundreds of lessons), and a QR code that restores the progress on
  * another device without any account (the progress sits in the URL fragment). With the
  * backend on, also a short word code for devices without a camera.
  */
@@ -46,6 +47,7 @@ const words = config.features.progressSync;
       <section class="card-lessons">
         <h3>{t('card.lessons')}</h3>
         <ul data-card-lessons></ul>
+        <p data-not-started hidden></p>
         <p data-empty hidden>{t('card.empty')}</p>
       </section>
       <section class="card-qr">
@@ -89,8 +91,15 @@ const words = config.features.progressSync;
 </Base>
 <script>
   import { progressStore, syncAdapter } from '../../lib/progress';
-  import { displayWordCode, encodeProgress, makeWordCode, normalizeWordCode, qrSvgElement } from '../../lib/progress/card';
-  import { type Variants, viewFor } from '../../lib/progress/devices';
+  import {
+    type CardLesson,
+    cardRows,
+    displayWordCode,
+    encodeProgress,
+    makeWordCode,
+    normalizeWordCode,
+    qrSvgElement,
+  } from '../../lib/progress/card';
   import { $, fmt, pageData } from '../../lib/client/ui';
   import { cachedCardCode, rememberCardCode } from '../../lib/client/card-cache';
 
@@ -98,7 +107,7 @@ const words = config.features.progressSync;
   const s = pageData<Record<string, any>>('page-strings');
   const data = pageData<{
     restoreUrl: string;
-    lessons: { id: string; title: string; steps: number; variants?: Variants }[];
+    lessons: CardLesson[];
     words: string[];
   }>('card-data');
   const store = progressStore();
@@ -122,24 +131,21 @@ const words = config.features.progressSync;
     date: new Date().toLocaleDateString(document.documentElement.lang, { year: 'numeric', month: 'long', day: 'numeric' }),
   });
 
+  // Only the lessons started or finished, then one line for the rest: one sheet however many
+  // lessons the site has. A lesson with steps per device counts the learner's device's steps.
   const list = $('[data-card-lessons]');
-  let any = false;
-  for (const l of data.lessons) {
-    const p = progress.lessons[l.id];
+  const { rows, notStarted } = cardRows(data.lessons, progress);
+  for (const r of rows) {
     const li = document.createElement('li');
-    // A lesson with steps per device: the steps of the learner's device (src/lib/progress/devices.ts).
-    const view = viewFor(p, l.variants ?? l.steps);
-    const state = p?.finishedAt
-      ? s.progress.done
-      : p?.seenSteps.length
-        ? fmt(s.progress.stepsSeen, { n: view.seen, total: view.total })
-        : s.progress.notStarted;
-    li.dataset.done = String(Boolean(p?.finishedAt));
-    li.textContent = `${l.title}: ${state}`;
+    li.dataset.done = String(r.done);
+    li.textContent = `${r.title}: ${r.done ? s.progress.done : fmt(s.progress.stepsSeen, { n: r.seen, total: r.total })}`;
     list.append(li);
-    any ||= Boolean(p);
   }
+  const any = rows.length > 0;
   $('[data-empty]').hidden = any;
+  const rest = $('[data-not-started]');
+  rest.textContent = fmt(s.card.notStarted, { n: notStarted });
+  rest.hidden = !any || notStarted === 0;
 
   $('[data-qr]').replaceChildren(qrSvgElement(restoreLink, s.card.qrLabel));
 

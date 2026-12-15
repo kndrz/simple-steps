@@ -288,8 +288,9 @@
     border-radius: 4mm;
     break-inside: avoid;
   }
-  /* One sheet, however many lessons there are: the list runs down two columns and the code
-     sits in a strip under it, with its words beside it. */
+  /* The code sits in a strip at the top, with its words beside it, so it is always on the first
+     sheet; under it the lessons started or finished run down two columns (about 25 fit one sheet,
+     a longer list goes on to a second). */
   .card-grid {
     grid-template-columns: 1fr;
     gap: 5mm;
@@ -310,8 +311,9 @@
     display: grid;
     grid-template-columns: 50mm 1fr;
     column-gap: 8mm;
-    padding-top: 5mm;
-    border-top: 1pt solid #000;
+    order: -1;
+    padding-bottom: 5mm;
+    border-bottom: 1pt solid #000;
   }
   .card-qr h3 {
     grid-column: 2;

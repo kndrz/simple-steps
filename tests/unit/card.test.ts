@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   CARD_EASY,
   CARD_MAX,
+  cardRows,
   decodeProgress,
   displayWordCode,
   encodeProgress,
@@ -129,6 +130,38 @@ describe('a site with hundreds of lessons', () => {
     const few = { ...progress, lessons: Object.fromEntries(Object.entries(all(() => true).lessons).slice(0, 40)) };
     expect(encodeProgress(few).length).toBeLessThanOrEqual(CARD_EASY);
     expect(decodeProgress(encodeProgress(few), site)!.lessons['07-lesson-7']?.seenSteps).toHaveLength(8);
+  });
+
+  it('the printed card lists only lessons started or finished, and counts the rest in one line', () => {
+    const lessons = site.map((id) => ({ id, title: `Lesson ${id}`, steps: 8 }));
+    const some: ProgressData = {
+      version: 1,
+      updatedAt: at(0),
+      lessons: {
+        '03-lesson-3': { seenSteps: [1, 2], updatedAt: at(1) },
+        '120-lesson-120': { seenSteps: [1, 2, 3, 4, 5, 6, 7, 8], finishedAt: at(2), updatedAt: at(2) },
+        '450-lesson-450': { seenSteps: [], updatedAt: at(3) }, // opened, nothing seen: not started
+        '99-not-here': { seenSteps: [1], updatedAt: at(4) }, // not a lesson of this site
+      },
+    };
+    const { rows, notStarted } = cardRows(lessons, some);
+    expect(rows).toEqual([
+      { id: '03-lesson-3', title: 'Lesson 03-lesson-3', done: false, seen: 2, total: 8 },
+      { id: '120-lesson-120', title: 'Lesson 120-lesson-120', done: true, seen: 8, total: 8 },
+    ]);
+    expect(notStarted).toBe(598);
+    expect(cardRows(lessons, { ...some, lessons: {} })).toEqual({ rows: [], notStarted: 600 });
+  });
+
+  it('the printed card counts a lesson with steps per device over the steps of the device in use', () => {
+    const variants = { android: [1, 2, 3, 5, 6], iphone: [1, 2, 3, 4, 6] };
+    const lesson = { id: '900-device-test', title: 'Devices', steps: 6, variants };
+    const seen: ProgressData = {
+      version: 1,
+      updatedAt: at(0),
+      lessons: { '900-device-test': { seenSteps: [1, 2, 3, 4], updatedAt: at(1) } },
+    };
+    expect(cardRows([lesson], seen).rows[0]).toMatchObject({ seen: 4, total: 5, done: false });
   });
 });
 

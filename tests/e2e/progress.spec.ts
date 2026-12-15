@@ -52,10 +52,15 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
   await page.goto(`${lesson}2/`);
   await page.goto(`${lesson}done/`);
   await page.goto(`progress/`);
+  const lessons = await page.locator('[data-lesson-id]').count();
   await page.getByRole('link', { name: t('progress.print') }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('card.title'));
   await expect(page.locator('[data-qr] svg[role="img"]')).toHaveAttribute('aria-label', t('card.qrLabel'));
+  // Only the lessons started or finished, and one line for the rest (one sheet with any number of lessons).
+  await expect(page.locator('[data-card-lessons] li')).toHaveCount(1);
   await expect(page.locator('[data-card-lessons] li[data-done="true"]')).toHaveCount(1);
+  await expect(page.locator('[data-not-started]')).toHaveText(t('card.notStarted', { n: lessons - 1 }));
+  await expect(page.locator('[data-empty]')).toBeHidden();
   const link = await page.locator('[data-card]').getAttribute('data-restore');
   expect(link).toMatch(new RegExp(`^${config.url}${config.basePath}restore/#p=v2~0=1-2!$`));
   // Static site: no word code section.
@@ -120,4 +125,7 @@ test('the card prints on A4 without header, footer or buttons', async ({ page })
   const pdf = await page.pdf({ format: 'A4', preferCSSPageSize: true });
   const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
   expect(pages).toBe(1);
+  // The code comes first on paper, so a long list of lessons never pushes it off the first sheet.
+  const top = async (selector: string) => (await page.locator(selector).boundingBox())!.y;
+  expect(await top('[data-qr]')).toBeLessThan(await top('[data-card-lessons]'));
 });
