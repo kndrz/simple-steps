@@ -34,7 +34,7 @@ describe('new-lesson', () => {
     const { id, file } = newLesson({ lang: 'en', slug: 'send-a-photo', title: 'Send a photo', steps: 4, root });
     expect(id).toBe(`${before}-send-a-photo`);
     const lesson = lessonSchema.parse(readLesson('en', id, root).data);
-    expect(lesson).toMatchObject({ status: 'draft', title: 'Send a photo' });
+    expect(lesson).toMatchObject({ status: 'draft', title: 'Send a photo', group: 'device', level: 'start', teaches: [], uses: [] });
     expect(lesson.steps).toHaveLength(4);
     expect(existsSync(join(root, 'public/media/en', id))).toBe(true);
     expect(readFileSync(file, 'utf8')).toContain(`media/en/${id}/`);
@@ -78,6 +78,10 @@ describe('new-locale', () => {
       expect(text).not.toMatch(/media\/en\//);
     }
     expect(existsSync(join(root, 'public/media/es'))).toBe(true);
+    // Tracks, levels and skill names come along, to be translated (ids stay).
+    expect(r.names).toEqual(['groups.yaml', 'levels.yaml', 'skills.yaml']);
+    for (const f of r.names)
+      expect(readFileSync(join(root, 'content/es', f), 'utf8')).toBe(readFileSync(join(root, 'content/en', f), 'utf8'));
     for (const page of r.pages) expect(readFileSync(join(root, `content/es/pages/${page}.md`), 'utf8')).toMatch(/^status: draft$/m);
     expect(
       i18nStatus(root)
@@ -85,6 +89,15 @@ describe('new-locale', () => {
         .pagesUnpublished.sort(),
     ).toEqual([...r.pages].sort());
     expect(() => newLocale('es', 'en', root)).toThrow(/exists already/);
+    // i18n:status lists them until they are translated; a language without its own file uses another's.
+    const files = () => i18nStatus(root).find((s) => s.lang === 'es')!.files;
+    expect(files()).toEqual({ missing: [], untranslated: ['groups.yaml', 'levels.yaml', 'skills.yaml'] });
+    writeFileSync(
+      join(root, 'content/es/levels.yaml'),
+      readFileSync(join(root, 'content/es/levels.yaml'), 'utf8').replace('title: Start', 'title: Inicio'),
+    );
+    rmSync(join(root, 'content/es/skills.yaml'));
+    expect(files()).toEqual({ missing: ['skills.yaml'], untranslated: ['groups.yaml'] });
   });
 
   it('helpers', () => {

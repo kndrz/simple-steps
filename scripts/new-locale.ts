@@ -8,7 +8,8 @@
  * - content/es/ from content/en/: every lesson becomes `status: draft` with
  *   `translatedFrom: { lang: en, rev: <commit> }`, its picture paths point at media/es/ and
  *   third-party/es/; every page (privacy, terms …) becomes `status: draft` too; other files are
- *   copied as they are;
+ *   copied as they are: groups.yaml (the tracks), levels.yaml (the levels and the AI ladder),
+ *   skills.yaml (the skill names), words.txt and the emails; translate their words, keep the ids;
  * - public/media/en/ and public/third-party/en/ (with their .license files) copied to …/es/, so
  *   every picture works until it is re-captured in Spanish (npm run capture -- --lang es).
  *
@@ -19,7 +20,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { lastCommit, lessonFile, lessonIds, LOCALE_CODE, readLesson, setFrontMatter } from './lib/lessons.ts';
+import { lastCommit, lessonFile, lessonIds, LOCALE_CODE, NAME_FILES, readLesson, setFrontMatter } from './lib/lessons.ts';
 
 /** "Español", "Português (Brasil)", "Lietuvių": the language's name in itself, first letter big. */
 export function nativeName(lang: string): string {
@@ -54,9 +55,17 @@ export function retargetMedia(text: string, from: string, to: string): string {
   return text.replace(new RegExp(`\\b(media|third-party)/${from}/`, 'g'), `$1/${to}/`);
 }
 
+const NAME_NOTES: Record<string, string> = {
+  'groups.yaml': 'the tracks of the lessons list',
+  'levels.yaml': 'the levels, the AI ladder and "Where do I start?"',
+  'skills.yaml': 'the names of the skills',
+};
+
 export interface NewLocaleResult {
   lessons: string[];
   pages: string[];
+  /** Which of NAME_FILES were copied. */
+  names: string[];
   untracked: string[];
   copiedMedia: string[];
 }
@@ -80,7 +89,13 @@ export function newLocale(lang: string, from = 'en', root = '.'): NewLocaleResul
 
   // Content: everything, then lessons become drafts that remember their source.
   cpSync(at('content', from), at('content', lang), { recursive: true });
-  const result: NewLocaleResult = { lessons: [], pages: [], untracked: [], copiedMedia: [] };
+  const result: NewLocaleResult = {
+    lessons: [],
+    pages: [],
+    names: NAME_FILES.filter((f) => existsSync(at('content', lang, f))),
+    untracked: [],
+    copiedMedia: [],
+  };
   for (const id of lessonIds(lang, root)) {
     const file = readLesson(lang, id, root);
     const rev = lastCommit(lessonFile(from, id), root);
@@ -116,12 +131,17 @@ function main() {
   const lang = positionals[0];
   if (!lang) throw new Error('usage: npm run new-locale -- <lang> [--from en]');
   const r = newLocale(lang, values.from);
-  console.log(`new-locale: ${lang} from ${values.from}
-  locales/${lang}.json           translate the values, keep the keys and {placeholders} (docs/TRANSLATING.md)
-  content/${lang}/lessons/       ${r.lessons.length} lessons as status: draft (learners see ${values.from} or the default language until you publish each)
-  content/${lang}/pages/         ${r.pages.length} pages as status: draft: translate AND adapt to your country (docs/LEGAL-CHECKLIST.md)
-${r.copiedMedia.map((m) => `  ${m}  copies: re-capture them in ${lang} (npm run capture -- --lang ${lang})`).join('\n')}
-${r.untracked.length ? `  note: ${r.untracked.length} source lessons are not committed, so they got no translatedFrom\n` : ''}Next: npm run setup (add "${lang}" to the languages), npm run dev, npm run i18n:status`);
+  const lines = [
+    `new-locale: ${lang} from ${values.from}`,
+    `  locales/${lang}.json           translate the values, keep the keys and {placeholders} (docs/TRANSLATING.md)`,
+    `  content/${lang}/lessons/       ${r.lessons.length} lessons as status: draft (learners see ${values.from} or the default language until you publish each)`,
+    `  content/${lang}/pages/         ${r.pages.length} pages as status: draft: translate AND adapt to your country (docs/LEGAL-CHECKLIST.md)`,
+    ...r.names.map((f) => `  content/${lang}/${f.padEnd(15)}${NAME_NOTES[f] ?? ''}: translate the words, keep every id`),
+    ...r.copiedMedia.map((m) => `  ${m}  copies: re-capture them in ${lang} (npm run capture -- --lang ${lang})`),
+    ...(r.untracked.length ? [`  note: ${r.untracked.length} source lessons are not committed, so they got no translatedFrom`] : []),
+    `Next: npm run setup (add "${lang}" to the languages), npm run dev, npm run i18n:status`,
+  ];
+  console.log(lines.join('\n'));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

@@ -5,7 +5,8 @@
  *   npm run new-lesson -- --lang lt --slug send-a-photo [--title "Send a photo"] [--steps 5]
  *
  * Makes content/<lang>/lessons/<NN>-<slug>/index.md (NN = the next free number, shared by every
- * language; three digits from the hundredth lesson on) with placeholder steps, and the empty media folder public/media/<lang>/<NN>-<slug>/.
+ * language; three digits from the hundredth lesson on) with placeholder steps, in the first track
+ * and on the first level, and the empty media folder public/media/<lang>/<NN>-<slug>/.
  * `npm run dev` shows it at once with a "Not published yet" band. Next steps: docs/LESSONS.md.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -32,12 +33,25 @@ export function nextNumber(root = '.'): string {
   return String(next).padStart(2, '0');
 }
 
-/** The first group of the lessons list in a language (content/<lang>/groups.yaml); the author moves it later. */
+/** The first track of the lessons list in a language (content/<lang>/groups.yaml); the author moves it later. */
 export function firstGroup(lang: string, root = '.'): string {
   const file = join(root, 'content', lang, 'groups.yaml');
   const id = existsSync(file) ? parse(readFileSync(file, 'utf8'))?.groups?.[0]?.id : undefined;
-  if (!id) throw new Error(`${file}: add at least one group first (docs/TRANSLATING.md)`);
+  if (!id) throw new Error(`${file}: add at least one track first (docs/TRANSLATING.md)`);
   return id;
+}
+
+/**
+ * The first level of a language (content/<lang>/levels.yaml), else of another language that has
+ * the file (a language without its own uses another's); the author moves the lesson later.
+ */
+export function firstLevel(lang: string, root = '.'): string {
+  for (const l of [lang, ...contentLangs(root)]) {
+    const file = join(root, 'content', l, 'levels.yaml');
+    const id = existsSync(file) ? parse(readFileSync(file, 'utf8'))?.levels?.[0]?.id : undefined;
+    if (id) return id;
+  }
+  throw new Error(`content/${lang}/levels.yaml: add the levels first (docs/TRANSLATING.md)`);
 }
 
 /** The next free `order` in a language. */
@@ -46,7 +60,15 @@ export function nextOrder(lang: string, root = '.'): number {
   return orders.length ? Math.max(...orders) + 1 : 0;
 }
 
-export function renderLesson(o: { id: string; lang: string; order: number; group: string; title?: string; steps: number }): string {
+export function renderLesson(o: {
+  id: string;
+  lang: string;
+  order: number;
+  group: string;
+  level: string;
+  title?: string;
+  steps: number;
+}): string {
   const step = template('step.yaml');
   const steps = Array.from({ length: o.steps }, (_, i) =>
     step
@@ -59,6 +81,7 @@ export function renderLesson(o: { id: string; lang: string; order: number; group
     .replace('__ID__', o.id)
     .replace('__ORDER__', String(o.order))
     .replace('__GROUP__', o.group)
+    .replace('__LEVEL__', o.level)
     .replace('__TITLE__', title)
     .replace('__STEPS__', steps);
 }
@@ -79,6 +102,7 @@ export function newLesson(o: { lang: string; slug: string; id?: string; title?: 
       lang: o.lang,
       order: nextOrder(o.lang, root),
       group: firstGroup(o.lang, root),
+      level: firstLevel(o.lang, root),
       title: o.title,
       steps: o.steps ?? 3,
     }),
@@ -104,7 +128,8 @@ function main() {
   const { id, file, media } = newLesson({ lang, slug: values.slug, id: values.id, title: values.title, steps: Number(values.steps) });
   console.log(`new-lesson: ${file} (status: draft)
   1. npm run dev → http://localhost:4321/${lang === defaultLocale ? '' : `${lang}/`}lessons/${id}/  (shown with a "Not published yet" band)
-  2. Write the steps; pictures and clips go in ${media} (npm run capture can make them)
+  2. Write the steps; pictures and clips go in ${media} (npm run capture can make them).
+     Set its track (group:), level and skills (teaches:, uses:) in the front matter
   3. npm run lessons:check -- --lesson ${id}   until no errors are left
   4. Set status: review and open a pull request (docs/LESSONS.md)`);
 }

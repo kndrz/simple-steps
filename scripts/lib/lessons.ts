@@ -18,6 +18,12 @@ export const lessonFile = (lang: string, id: string, root = '.') => join(lessonD
 /** The lesson's own media folder (under public/), as written in the front matter. */
 export const mediaFolder = (lang: string, id: string) => `media/${lang}/${id}/`;
 
+/**
+ * The files of content/<lang>/ that name the tracks, the levels (with the AI ladder and the start
+ * questions) and the skills. Ids are the same in every language; a translator translates the words.
+ */
+export const NAME_FILES = ['groups.yaml', 'levels.yaml', 'skills.yaml'];
+
 /** Languages that have a content folder. */
 export function contentLangs(root = '.'): string[] {
   const dir = join(root, 'content');

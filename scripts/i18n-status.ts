@@ -11,7 +11,9 @@
  * UI keys are compared with locales/en.json (the template). A lesson is "missing" in a language
  * when another language has it; "outdated" when its source text (translatedFrom: { lang, rev })
  * changed since that commit; "untracked" when it has no translatedFrom (written there first, or
- * translated before the field existed). Never fails: it is a to-do list, not a gate.
+ * translated before the field existed). The tracks, levels and skill names (groups.yaml,
+ * levels.yaml, skills.yaml) are listed while missing or still the same as the template's. Never
+ * fails: it is a to-do list, not a gate.
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -23,6 +25,7 @@ import {
   lessonFile,
   lessonIds,
   LOCALE_CODE,
+  NAME_FILES,
   readLesson,
   setFrontMatter,
   splitFrontMatter,
@@ -42,6 +45,11 @@ export interface LangStatus {
   };
   /** Pages (privacy, terms …) that are not published yet. */
   pagesUnpublished: string[];
+  /**
+   * The tracks, levels and skill names (NAME_FILES): missing (the language uses another's), or
+   * still the same as the template language's (copied, not translated yet).
+   */
+  files: { missing: string[]; untranslated: string[] };
 }
 
 export function i18nStatus(root = '.', template = 'en'): LangStatus[] {
@@ -63,7 +71,18 @@ export function i18nStatus(root = '.', template = 'en'): LangStatus[] {
       ui: { missing: reference.filter((k) => !keys.includes(k)), extra: keys.filter((k) => !reference.includes(k)) },
       lessons: { published: [], unpublished: [], missing: [], outdated: [], unknown: [], untracked: [] },
       pagesUnpublished: [],
+      files: { missing: [], untranslated: [] },
     };
+    if (contentLangs(root).includes(lang)) {
+      for (const name of NAME_FILES) {
+        const own = join(root, 'content', lang, name);
+        const twin = join(root, 'content', template, name);
+        if (!existsSync(own)) status.files.missing.push(name);
+        else if (lang !== template && existsSync(twin) && readFileSync(own, 'utf8') === readFileSync(twin, 'utf8')) {
+          status.files.untranslated.push(name);
+        }
+      }
+    }
     const pagesDir = join(root, 'content', lang, 'pages');
     for (const name of existsSync(pagesDir) ? readdirSync(pagesDir).filter((f) => f.endsWith('.md')) : []) {
       const front = splitFrontMatter(readFileSync(join(pagesDir, name), 'utf8'))?.front ?? '';
@@ -143,6 +162,8 @@ function main() {
       ...r.lessons.missing.map((id) => `lesson missing: ${id}`),
       ...r.lessons.unpublished.map((l) => `lesson ${l.status}: ${l.id}`),
       ...r.pagesUnpublished.map((p) => `page not published: ${p}`),
+      ...r.files.untranslated.map((f) => `not translated yet: content/${r.lang}/${f} (the same as the template's)`),
+      ...r.files.missing.map((f) => `file missing: content/${r.lang}/${f} (another language's is used)`),
       ...r.lessons.outdated.map(
         (l) =>
           `lesson outdated: ${l.id} (content/${l.from}/lessons/${l.id} changed since ${l.rev}; after updating: --mark ${r.lang}/${l.id})`,
