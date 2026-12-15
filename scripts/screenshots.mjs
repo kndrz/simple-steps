@@ -6,7 +6,7 @@
  * --all: every screen in every variant (about 60 files; for a review, not for the repo).
  */
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { chromium, devices } from '@playwright/test';
 import { loadConfigFile } from './lib/config.mjs';
 import { ownPort } from './lib/port.mjs';
@@ -24,8 +24,8 @@ const lesson = 'lessons/00-how-to-use/';
 // A lesson for working people, to show a short version that is useful on its own (if this build has it:
 // a lesson in draft or review is not in a production build).
 const workLesson = existsSync('dist/lessons/08-part-photo/index.html') ? 'lessons/08-part-photo/' : null;
-// A lesson with an "Explain it simply" key under its short version (if this build has one).
-const explainLesson = ['13-what-is-ai', '05-first-ai-question', '03-passwords']
+// The lesson whose "Explain it simply" panel the docs show (docs/LESSONS.md describes this drawing).
+const explainLesson = ['05-first-ai-question', '13-what-is-ai', '03-passwords']
   .map((id) => `lessons/${id}/`)
   .find((path) => existsSync(`dist/${path}index.html`) && readFileSync(`dist/${path}index.html`, 'utf8').includes('data-explain'));
 
@@ -106,6 +106,46 @@ async function readmeBanner(browser) {
   await ctx.close();
 }
 
+/**
+ * explain-all.png: every "Explain it simply" drawing (public/media/shared/explain/) at phone size,
+ * light next to dark, in the order of the lessons that use them. For checking a new drawing
+ * against the others (DESIGN.md, "Explain-simply illustrations").
+ */
+async function explainSheet(browser) {
+  const dir = 'public/media/shared/explain';
+  if (!existsSync(dir)) return;
+  const uses = new Map(); // drawing -> where it is used, in lesson order
+  for (const id of readdirSync(`content/${lang}/lessons`).sort()) {
+    const text = readFileSync(`content/${lang}/lessons/${id}/index.md`, 'utf8');
+    for (const m of text.matchAll(/^( *)image: media\/shared\/explain\/([a-z0-9-]+)\.svg$/gm)) {
+      const step = m[1].length > 2 ? text.slice(0, m.index).split('\n  - title:').length - 1 : 0;
+      const where = `${Number(id.slice(0, 2))}${step ? ` (step ${step})` : ''}`;
+      uses.set(m[2], [...(uses.get(m[2]) ?? []), where]);
+    }
+  }
+  const data = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+  // An <img> cannot be told which theme to use, so the dark copy gets its dark rules without the media query.
+  const dark = (svg) => svg.replace(/@media screen and \(prefers-color-scheme:dark\)\{(.*)\}<\/style>/s, '$1</style>');
+  const cells = [...uses].map(([name, where]) => {
+    const svg = readFileSync(`${dir}/${name}.svg`, 'utf8');
+    return `<figure><div><img src="${data(svg)}"><img src="${data(dark(svg))}"></div>
+      <figcaption>Lesson ${where.join(', ')}: ${name}</figcaption></figure>`;
+  });
+  const ctx = await browser.newContext({ viewport: { width: 1700, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  await page.setContent(
+    `<body>${cells.join('')}</body>
+     <style>
+       body{margin:0;padding:20px;width:max-content;background:#fdfdfc;color:#21201c;font:15px/1.3 sans-serif;
+         display:grid;grid-template-columns:repeat(3,max-content);gap:16px 20px}
+       figure{margin:0} figure div{display:flex;gap:4px} img{display:block;width:264px;height:198px;border-radius:8px}
+       figcaption{padding-top:4px}
+     </style>`,
+  );
+  await page.locator('body').screenshot({ path: `${out}/explain-all.png` });
+  await ctx.close();
+}
+
 const server = spawn('npx', ['astro', 'preview', '--host', '127.0.0.1', '--port', String(port), '--ignore-lock'], {
   stdio: 'ignore',
   detached: true,
@@ -141,6 +181,7 @@ try {
     }
   }
   await readmeBanner(browser);
+  await explainSheet(browser);
   await browser.close();
   console.log(`screenshots in ${out}/ (${strings.meta.langName})`);
 } finally {
