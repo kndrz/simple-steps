@@ -13,9 +13,9 @@ npm run i18n:status                    # per language: what is missing, draft or
 
 | File | What | Notes |
 |---|---|---|
-| `locales/<lang>.json` | Buttons, menus, short texts | Copy `en.json`. Keep the keys, translate the values. Keep `{n}`, `{total}`, `{title}`, `{name}` as they are, and keep `\u00a0` (a space that does not break the line, so "Step 3" stays together). |
+| `locales/<lang>.json` | Buttons, menus, short texts | Copy `en.json`. Keep the keys, translate the values. Keep `{n}`, `{total}`, `{title}`, `{name}`, `{level}`, `{device}`, `{devices}` as they are, and keep `\u00a0` (a space that does not break the line, so "Step 3" stays together). |
 | `content/<lang>/lessons/<id>/index.md` | One lesson | Keep the folder name, `id:`, `order:`, `group:`, `level:`, `ai-stage:`, `teaches:`, `uses:`, `platforms:` and `needs:` (and a step's `only:`), the number and order of the steps and the file names of the pictures. Translate `title`, `summary`, every line under `short:` (the short version, 3 to 5 lines), each step's `title`, `text`, `tip`, `warning`, `alt`. Leave `confirm: false` as it is (it hides the "I did it" tick on steps with nothing to do). Leave `translatedFrom` as it is. `reviewed:` (only some lessons have it) is the day the facts were last checked: set it to the day **you** checked them for your language and country ([Keeping facts fresh](LESSONS.md#keeping-facts-fresh)). `draft: true` means the steps are not written yet: only the short version is shown (not the same as `status: draft`). When the lesson is translated and checked, change `status: draft` to `status: published` (see [LESSONS.md](LESSONS.md)). |
-| `content/<lang>/groups.yaml` | The tracks: the list by topic and the topic on each lesson | Translate `title` and `summary`. Keep the `id` and `icon`. |
+| `content/<lang>/groups.yaml` | The topics: the list by topic and the topic on each lesson | Translate `title` and `summary`. Keep the `id` and `icon`. |
 | `content/<lang>/levels.yaml` | The levels, the AI ladder and the questions of "Where do I start?" | Translate `title`, `summary`, `canAlready`, `ladder` and the `questions`. Keep every `id` and the order. |
 | `content/<lang>/skills.yaml` | The name of each skill (`content/skills.yaml` holds the ids) | Translate the names, starting with a verb. Keep the ids. A skill without a name here shows the default language's. |
 | `content/<lang>/pages/*.md` | Privacy, terms, accessibility, imprint | Keep every `{{...}}` placeholder exactly. |
@@ -29,6 +29,27 @@ that must change together. The rules a lesson keeps in every language:
 
 A lesson or a step with an `explain:` block (the "Explain it simply" key) has two more things to
 translate: see ["Explain it simply"](#explain-it-simply) below.
+
+## Levels, topics, skills and devices
+
+What a learner reads about where a lesson sits comes from four places
+([CURRICULUM.md](CURRICULUM.md)):
+
+- **`levels.yaml`**: each level's `title` (short: it is a heading and a link), `summary` (one
+  line), `canAlready` ("You can already …"), `ladder` (the everyday word for someone at that level)
+  and `questions`, the yes/no questions of "Where do I start?". Write each question so that "yes"
+  means "I can already do this", in plain words, with no word a beginner would not know. Then the
+  AI ladder under `aiStages`: `title` and `summary`.
+- **`groups.yaml`**: each topic's `title` and `summary`.
+- **`skills.yaml`**: each skill's name, starting with a verb ("Spot a scam"). It shows under "Good
+  to know first" as the reason to read a lesson first.
+- **`locales/<lang>.json`**: the words around them (`lessons.*`, `levels.*`, `where.*`), the device
+  names (`platforms.<id>.name`, short: "iPhone"; `platforms.<id>.long`, for the device question:
+  "iPhone or iPad") and the device screens (`devices.*`).
+
+**Never translate an id:** `id:` in these files, and in a lesson `level:`, `ai-stage:`, `group:`,
+`teaches:`, `uses:`, `platforms:` and a step's `only:`. They are the same in every language;
+`lessons:check` reports a lesson whose ids differ from the original.
 
 ## Writing for beginners of any age
 
