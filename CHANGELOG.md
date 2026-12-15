@@ -29,6 +29,16 @@ forks should read **Changed** and **Removed** before pulling).
   `/lessons/<id>/<device>/…`. The device is in the address, never stored. Lists, home, "My
   progress" and the progress card count the learner's device. No lesson uses it yet;
   `npm run devices-e2e` (part of the gate) tests it on two test lessons in a scratch copy.
+- **Try it and Check yourself.** A lesson may have a `practice.yaml`: a look-alike screen of our own
+  under one step (browser, search page, app store, phone home screen or settings, every word from
+  the file) with a few tasks: press a part, type in our own field, or pick an answer. Each try gets
+  a plain answer, a hint rings the part; nothing is counted, stored or sent, and without JavaScript
+  the step stays as it was. Two or three picture questions at `/lessons/<id>/check/`, offered at
+  the end of the lesson, unfold right or not and why. `lessons:check` checks the file and that every
+  language has the same one ([docs/LESSONS.md](docs/LESSONS.md#try-it-and-check-yourself)).
+- **New lesson: Find a recipe on the internet** (level Everyday, topic Internet): type in the
+  address bar, skip the ads, open a result and come back, then practise on a look-alike search
+  page. Lesson 5 (first AI question) gets Try it on its first step and three questions.
 - **Room for hundreds of lessons.** Lesson ids may have up to four digits: after `99-…` comes
   `100-…`, and no older address changes. The progress card's QR code names lessons by number (600
   finished lessons fit; cards printed before still restore); the printed card lists only the lessons

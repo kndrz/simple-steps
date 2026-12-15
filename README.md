@@ -15,6 +15,9 @@ pensioner with a first smartphone.
 - **Steps for your device.** Where the way differs between an iPhone and an Android phone, a lesson
   can ask once which device you have and then show only its steps. Nothing is stored: the device
   is in the address.
+- **Try it before you do it.** Some steps have a look-alike screen of our own to practise on: press
+  the address bar, type a search, skip the ad. Each try gets a plain answer and a hint is one press
+  away. A few picture questions at the end check the main point. No score, nothing stored.
 - **Pictures that show what to do.** Each step picture shows the real web address, the real page
   and the exact spot to press: real screenshots in each language where a visitor needs no account,
   drawings of the app's own screen where a script cannot go. Every step on one sheet:
