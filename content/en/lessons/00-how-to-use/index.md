@@ -13,6 +13,14 @@ short:
   - 'Stuck? Press **Stuck?** at the top: send the step to someone, or print the lesson.'
   - The website remembers where you stopped. No account needed.
   - Nothing here can break. Press anything.
+explain:
+  image: media/shared/explain/stepping-stones.svg
+  alt: A person stands on a stepping stone in a stream. The two stones behind have green ticks. The stone under the person is yellow. One more stone and the far bank are ahead.
+  lines:
+    - A lesson is a row of stepping stones across a stream.
+    - You stand on one stone at a time. Step forward when you are ready, and step back whenever you like.
+    - Nobody is timing you, and nobody is waiting behind you.
+    - Leave in the middle, and your stone is still marked when you come back.
 steps:
   - title: One step per screen
     text: |

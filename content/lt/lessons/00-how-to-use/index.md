@@ -13,6 +13,14 @@ short:
   - Įstrigote? Viršuje paspauskite **Įstrigote?** – galėsite nusiųsti žingsnį kam nors arba atsispausdinti pamoką.
   - Svetainė prisimena, kur sustojote. Paskyros nereikia.
   - Čia nieko nesugadinsite. Spauskite drąsiai.
+explain:
+  image: media/shared/explain/stepping-stones.svg
+  alt: Žmogus stovi ant akmens upelyje. Du akmenys už jo pažymėti žaliomis varnelėmis. Akmuo po žmogumi – geltonas. Priekyje – dar vienas akmuo ir kitas krantas.
+  lines:
+    - Pamoka – tarsi akmenų takas per upelį.
+    - Stovite ant vieno akmens. Ženkite pirmyn, kai būsite pasiruošę, o grįžti atgal galite bet kada.
+    - Niekas nematuoja laiko ir niekas nelaukia už nugaros.
+    - Išeisite pusiaukelėje – grįžę rasite savo akmenį pažymėtą.
 steps:
   - title: Viename ekrane – vienas žingsnis
     text: |

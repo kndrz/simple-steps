@@ -24,6 +24,14 @@ short:
   - Jis nemokamas. Sugalvojate vardą ir slaptažodį – ir adresas jūsų.
   - Telefoną laikykite šalia. Dauguma el. pašto tarnybų atsiunčia kodą SMS žinute – taip patikrina, kad tai jūs.
   - Adresą ir slaptažodį užsirašykite ant popieriaus ir laikykite namuose.
+explain:
+  image: media/shared/explain/letter-box.svg
+  alt: Pašto dėžučių siena. Viena dėžutė geltona, su mėlyna vardo lentele ir laišku plyšyje. Šalia stovi žmogus su raktu. Kitas žmogus atneša dar vieną laišką.
+  lines:
+    - El. pašto adresas – tai pašto dėžutė su jūsų vardu.
+    - 'Kas žino adresą, gali į ją ką nors įmesti: sąskaitą, prisijungimo kodą, draugo laišką.'
+    - Raktą turite tik jūs. Tas raktas – jūsų slaptažodis.
+    - Persikraustysite ar pasikeisite telefoną – dėžutė liks ten pat ir liks jūsų.
 steps:
   - title: Atidarykite „Gmail“ puslapį
     text: |

@@ -25,6 +25,14 @@ short:
   - It is free. You pick a name and a password, and it is yours.
   - Keep your phone next to you. Most email services send a code by text message to check it is you.
   - Write the address and the password on paper, and keep the paper at home.
+explain:
+  image: media/shared/explain/letter-box.svg
+  alt: A wall of letter boxes. One is yellow, has a blue name plate and a letter in its slot. A person stands beside it with a key. Someone else brings another letter.
+  lines:
+    - An email address is a letter box with your name on it.
+    - 'Anyone who knows the address can drop something in: a bill, a login code, a message from a friend.'
+    - Only you have the key. That key is your password.
+    - 'Move house or change your phone: the box stays where it is, and it stays yours.'
 steps:
   - title: Open the Gmail page
     text: |

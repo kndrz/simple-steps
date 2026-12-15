@@ -18,6 +18,13 @@ short:
   - "{{#if features.emailCodeLogin}}Prisijungti reikia tik tada, kai norite tęsti kitame telefone ar kompiuteryje.{{else}}Prisijungimas šioje svetainėje dar neįjungtas. Jo reikės tik tada, kai norėsite tęsti kitame telefone ar kompiuteryje.{{/if}}"
   - Slaptažodžio nėra. Įrašote savo el. pašto adresą ir el. paštu gaunate 6 skaitmenų kodą.
   - Kodą įveskite tik šioje svetainėje. Niekam jo nesakykite, kad ir kas prašytų.
+explain:
+  image: media/shared/explain/same-bookmark.svg
+  alt: Žmogus stovi tarp dviejų stalų. Ant kiekvieno – atversta knyga, ir abiejose toje pačioje vietoje įdėtas toks pat geltonas skirtukas.
+  lines:
+    - Jūsų pažanga – tarsi skirtukas knygoje. Šiame įrenginyje jis jau įdėtas.
+    - Prisijungus tas pats skirtukas atsiranda knygoje bet kuriame kitame telefone ar kompiuteryje.
+    - Svetainė jūsų skirtuką suranda pagal el. pašto adresą. Slaptažodžio tam nereikia.
 steps:
   - title: Pažanga jau saugoma šiame įrenginyje
     text: |
@@ -61,6 +68,14 @@ steps:
     image:
       src: media/lt/02-save-progress/5.webp
       alt: El. laiškas nuo šios svetainės. Apibrėžti 6 dideli skaičiai laiško viduryje – prisijungimo kodas.
+    explain:
+      image: media/shared/explain/one-time-ticket.svg
+      alt: Žmogus laiko geltoną bilietą. Už jo – atidaryta jo pašto dėžutė. Prie durų kitas žmogus laukia, kol bilietas bus parodytas. Virš bilieto – žalia varnelė.
+      lines:
+        - Kodas – tai vienkartinis bilietas.
+        - Svetainė įmeta jį į jūsų pašto dėžutę – el. paštą. Parodyti jį gali tik tas, kas tą dėžutę atrakina.
+        - Todėl bilietas įrodo, kad tai jūs, ir slaptažodžio nereikia.
+        - 'Jis galioja vieną kartą ir tik kelias minutes. Niekam jo neduokite: kas jį turi, tas įeina jūsų vardu.'
     warning: Kodo niekam nesakykite, net telefonu. Ši svetainė niekada neskambina ir kodo neklausia.
   - title: Įveskite kodą
     text: |

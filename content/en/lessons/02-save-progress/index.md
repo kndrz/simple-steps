@@ -19,6 +19,13 @@ short:
   - "{{#if features.emailCodeLogin}}Logging in is only for carrying on from another phone or computer.{{else}}Logging in is not switched on yet on this website. It will only be for carrying on from another phone or computer.{{/if}}"
   - There is no password. You type your email address and get a 6-digit code by email.
   - Type the code only on this website. Never tell it to anyone, whoever asks.
+explain:
+  image: media/shared/explain/same-bookmark.svg
+  alt: A person stands between two tables. On each table stands an open book, and both books have the same yellow bookmark in the same place.
+  lines:
+    - Your progress is a bookmark. It already sits in the book you read here, on this device.
+    - Log in, and the same bookmark is in the book on any other phone or computer.
+    - The website finds your bookmark by your email address. It needs no password for that.
 steps:
   - title: Your progress is already saved on this device
     text: |
@@ -62,6 +69,14 @@ steps:
     image:
       src: media/en/02-save-progress/5.webp
       alt: An email from this website. The 6 big numbers in the middle of the message, the login code, are circled.
+    explain:
+      image: media/shared/explain/one-time-ticket.svg
+      alt: A person holds a yellow ticket. Behind them their letter box stands open. At a door, someone waits to see the ticket. A green tick is above it.
+      lines:
+        - The code is a ticket for one entry.
+        - The website drops it into your letter box, your email. Only someone who can open that box can show it.
+        - So the ticket proves that it is you, and no password is needed.
+        - 'It works once, for a few minutes. Give it to nobody: whoever holds it gets in as you.'
     warning: Never tell the code to anyone, not even on the phone. This website never calls you and never asks for the code.
   - title: Type the code
     text: |
