@@ -21,8 +21,9 @@ pensioner with a first smartphone.
   [docs/screenshots/steps-overview.png](docs/screenshots/steps-overview.png).
 - **Explained simply, on request.** In every lesson one plain key opens an everyday comparison
   (an email address is a letter box with your name; a scam is a stranger at your door with a
-  parcel you did not order): a wordless drawing and a few lines. The same drawing serves every
-  language.
+  parcel you never ordered): a wordless drawing, or a small diagram where the idea is a path or a
+  choice, and a few lines. The same picture serves every language
+  ([all of them](docs/screenshots/explain-all.png)).
 - **Nobody is made to feel small.** Plain adult words, nothing about age, big text and big keys.
 - **Made to be adapted.** One config file and a text folder per language. Your country's site can be
   live in about 10 minutes.

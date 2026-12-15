@@ -17,6 +17,13 @@ forks should read **Changed** and **Removed** before pulling).
   no such pages). A lesson's first page shows its level, the devices it is for and "Good to
   know first", the lessons that teach what it builds on. Nothing is locked
   ([docs/CURRICULUM.md](docs/CURRICULUM.md)).
+- **Diagrams for "Explain it simply".** Besides a drawn scene (`image:`), an explanation can be a
+  diagram of the kit: `diagram: flow` (or `compare`, `before-after`, `what-goes-where`, `layers`,
+  `cycle`) and a few parts (people of the drawings, Lucide icons from a short list, a look, a tick
+  or a cross). The site draws it wordless, in the style and palette of the scenes, light and dark,
+  only as tall as it needs; when the sheet opens it builds up once in reading order (not with
+  reduced motion, not in print). Authors: [docs/LESSONS.md](docs/LESSONS.md#a-diagram-instead-of-a-drawing);
+  the kit and the picture rubric: [DESIGN.md](DESIGN.md#diagram-kit).
 - **One lesson, several devices.** Where a step differs by device, a lesson asks once "Which device
   do you have?" and then shows only that device's steps, counted from 1, at
   `/lessons/<id>/<device>/…`. The device is in the address, never stored. Lists, home, "My
@@ -205,6 +212,15 @@ forks should read **Changed** and **Removed** before pulling).
 - The printed progress card fits one A4 sheet again now that there are 20 lessons: the list runs
   down two columns and the QR code sits under it. A finished lesson shows a dark tick on paper
   (printers leave out background colours, so the old filled box printed empty).
+
+- **"Explain it simply", quality pass.** Every picture was scored at phone size, light and dark
+  (DESIGN.md, "The rubric"). The bottom third changed: four scenes are redrawn (lessons 2, 6, 13,
+  20) and five become diagrams (lesson 2 step 5, lesson 7, lesson 13 step 8, lessons 16 to 18 step
+  7, lesson 20 step 6). Every explanation's lines are shorter, in both languages.
+  - **Forks:** five drawings are removed (`shared/explain/one-time-ticket.svg`, `first-draft.svg`,
+    `postcard.svg`, `not-filed.svg`, `key-ring.svg`): copy the new `diagram:` blocks from
+    `content/en/`, or keep a copy of the old file. A new colour role, `onamber` (ink that stays dark
+    on amber), is in the drawings' palette.
 
 ### Fixed
 - Lessons list with very big text on a phone: the "Steps: 10" line under a lesson no longer sticks
