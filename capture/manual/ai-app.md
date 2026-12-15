@@ -1,8 +1,9 @@
 # Screens of an AI app (lessons 8 to 12): how a person captures them (optional)
 
-The AI app's website turns scripts away, and adding a photo needs an account. So these steps show
-wordless drawings of a generic AI app (`public/media/shared/ai/`), the same in every language, and
-`npm run capture` has nothing to do for these lessons. The lessons are complete with the drawings.
+ChatGPT's website turns scripts away, and a script must not hold a conversation there. So these
+steps show drawings of ChatGPT's own screen (`public/media/shared/chatgpt/`: in a phone's browser,
+lesson 9 on a computer), the same in every language, and `npm run capture` has nothing to do for
+these lessons. The lessons are complete with the drawings: **real screenshot later (by a person)**.
 
 A person can replace a drawing with a real screen of the app, in every language of the site
 together ([README.md](README.md) says why). Each lesson has its own list of screens:
@@ -41,8 +42,9 @@ together ([README.md](README.md) says why). Each lesson has its own list of scre
      credit: ChatGPT is a trademark of OpenAI.
    ```
 4. In the step text, write the names of the keys **in bold, exactly as your screen shows them**.
-   With the drawings, the text names keys by their sign ("the plus sign", "the arrow").
+   With the drawings, the text names keys by their sign ("the plus sign", "the arrow") and the
+   few lines named on OpenAI's help pages (**Add photos & files**).
 5. `npm run gate`.
 
-The shared drawing stays in `public/media/shared/ai/`: other lessons use it. Delete the test
-account when you are done.
+A drawing that no lesson uses any more is deleted in the same pull request (other lessons may use
+it: `grep -r <file> content/`). Delete the test account when you are done.

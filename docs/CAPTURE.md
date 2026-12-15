@@ -42,7 +42,7 @@ stops there: **never work around a check**. That step gets a drawing (2). Seen o
 | Site | A plain script gets | So the lesson shows |
 |---|---|---|
 | gemini.google.com, chromewebstore.google.com, accounts.google.com (sign-up), login.live.com | The page, in the language asked for | Real screenshots (lessons 1, 17, 19 step 2, 20) |
-| chatgpt.com, claude.ai | A check for robots (HTTP 403) | Drawings of the app's own screen (lessons 5, 16, 18) |
+| chatgpt.com, claude.ai | A check for robots (HTTP 403) | Drawings of the app's own screen (lessons 5 to 12, 16, 18) |
 | copilot.microsoft.com | A sign-in page for companies, in English, not the app a visitor at home gets | Drawings (lesson 19) |
 
 Every step of every lesson on one sheet, to check that rule by eye:
@@ -149,13 +149,14 @@ A screen no script can reach gets a drawing too:
 
 | Folder | What is drawn |
 |---|---|
-| `shared/chatgpt/`, `shared/claude/`, `shared/copilot/`, `shared/gemini/` | **One app's own screen** (lessons 5 and 16 to 19): a browser window with the real address in the address bar, the app's name, its real layout (where the side menu, the message field, the plus sign, the microphone and the send key sit) and the real shapes of its icons. Open, sign up, send, voice, plus, the path to the privacy switch (numbered), a temporary chat, deleting a chat |
-| `shared/ai/chat-*.svg` | A generic AI chat app, for lessons about **any** AI app (6 to 13): a message field with a plus sign, a microphone and a round send key; a question, an answer, the small signs under it |
-| `shared/ai/` (the others) | A phone with the copy or paste menu, a phone above a sheet of paper, notes, a covered document, checking an answer against its source |
+| `shared/chatgpt/`, `shared/claude/`, `shared/copilot/`, `shared/gemini/` | **One app's own screen** (lessons 5 to 12 and 16 to 19): a browser window with the real address in the address bar, the app's name, its real layout (where the side menu, the message field, the plus sign, the microphone and the send key sit) and the real shapes of its icons. Open, sign up, send, voice, plus, the path to the privacy switch (numbered), a temporary chat, deleting a chat. `chatgpt/phone-*.svg` (lessons 6 to 12): ChatGPT in a phone's browser, with chatgpt.com at the top and the part that matters enlarged beside the phone: plus, the way to the camera, a photo with a question, send, a long text, shorter, copy, paste, the answer |
+| `shared/ai/chat-*.svg` | A generic AI chat app, for the lesson about **any** AI app (13): a message field with a plus sign, a microphone and a round send key; a question, an answer |
+| `shared/ai/` (the others) | Things done away from the screen: a phone above a sheet of paper, a blurred and a sharp photo, notes, a covered document, checking an answer against its source, asking an expert |
 | `shared/email/` | A generic sign-up page: the code from a text message, the long page of terms |
 | `shared/browser/` | A generic browser: its add-ons (the puzzle key, the window that says what an add-on may see, pin, remove) and its AI panel (what it reads, an agent at work, the stop key, the switch in the settings). These are the browser's own windows, not web pages, so a script cannot reach them |
 | `shared/safety/`, `shared/how-to-use/` | Passwords, scams, calls; this website's own screen |
 | `shared/ai-basics/` | Lessons 13 to 15. Ideas about AI, not screens: how it picks the next word, what it is good and bad at, where your words go, what never to type; an agent at work (a pointer with a small four-point star means "AI does this by itself"), its stop key, its question before it acts; the four AI apps side by side, each with its name; an offer to pay, a setting switched off |
+| `shared/phone/` | A messaging app on a phone (lessons 7, 10 and 12): a message held and Copy in its menu (also a message from an unknown sender, the finger on its words, not on its link), Paste over the field, the send key. Drawn like `chatgpt/phone-*.svg` |
 
 Rules for a new drawing (unit tests check the words and the mark; the rest is for the reviewer):
 - **No words of ours.** `<text>` holds only numbers, a web address, or a name listed in
@@ -173,6 +174,10 @@ Rules for a new drawing (unit tests check the words and the mark; the rest is fo
 - The site's light palette on its own background (`#e9e8e6`), so it reads the same in the light
   and the dark theme. Amber only for the marks ([DESIGN.md](../DESIGN.md)).
 - 1200 × 750, SVG, a few KB. Describe it in `alt:` in every language: name the app and the address.
+- **A phone screen is small.** Draw the whole phone, so the address at its top stays in sight, frame
+  the part that matters and show it again beside the phone, enlarged, with the mark there
+  (`shared/chatgpt/phone-*.svg`). Two steps on two screens: two phones with an arrow between them,
+  numbered (`phone-camera.svg`).
 - When the app moves a button, redraw: a drawing of one app's screen goes stale like a screenshot
   does (`reviewed:` in the lesson, [LESSONS.md](LESSONS.md)).
 

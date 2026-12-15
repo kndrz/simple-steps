@@ -125,8 +125,9 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
 Your own look, if you want one: the logo is `public/favicon.svg`, the colours are the role names in
 `src/styles/tokens.css` (rules and contrast numbers in [DESIGN.md](../DESIGN.md)). The drawings in
 `public/media/shared/` (this website's screen, passwords and scams, a generic AI app, a generic
-sign-up page, a generic browser, the screens of ChatGPT, Gemini, Claude and Copilot) have no words
-of ours in them, only web addresses and product names, so you can keep them. You teach another AI
+sign-up page, a generic browser, a messaging app on a phone, the screens of ChatGPT, Gemini, Claude
+and Copilot) have no words of ours in them, only web addresses and product names, so you can keep
+them. You teach another AI
 app? Draw its screen by [the same rules](CAPTURE.md#drawings-without-words).
 
 ## Staying up to date

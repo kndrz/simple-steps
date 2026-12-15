@@ -136,7 +136,9 @@ address; the bar is ours, in our colours, so it is never taken for part of the o
 **Shared drawings** use the same ring and numbers on simple grey shapes, always in the light
 palette, so they read the same in the dark theme. A drawing of one app's screen (`shared/chatgpt/`,
 `claude/`, `copilot/`, `gemini/`) is a browser window with the real address and the app's name as
-plain text, the app's real layout and the real shapes of its icons, and no logo or brand colour. A
+plain text, the app's real layout and the real shapes of its icons, and no logo or brand colour.
+On a phone (`shared/chatgpt/phone-*.svg`, `shared/phone/`) the whole phone is drawn, so the address
+stays in sight, and the part that matters is shown again beside it, enlarged, with the mark. A
 drawing for "any AI app" or "any browser" stays generic. Every step picture marks the spot; an
 idea with nothing to press is the only exception.
 
