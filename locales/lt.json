@@ -147,6 +147,47 @@
     "title": "Paprastai tariant",
     "close": "Užverti paaiškinimą"
   },
+  "practice": {
+    "title": "Išbandykite čia",
+    "intro": "Panašus ekranas pasipraktikuoti. Niekas, ką čia darote, neišeina iš šio puslapio, ir niekas neskaičiuojama.",
+    "screen": "Praktikos ekranas: {name}",
+    "screens": {
+      "browser": "naršyklė",
+      "search": "paieškos puslapis",
+      "app-store": "programėlių parduotuvė",
+      "phone-home": "telefono pradžios ekranas",
+      "settings": "nustatymai"
+    },
+    "parts": {
+      "back": "Atgal",
+      "reload": "Įkelti iš naujo",
+      "menu": "Meniu",
+      "address": "Adreso eilutė",
+      "on": "Įjungta",
+      "off": "Išjungta"
+    },
+    "taskOf": "Užduotis\u00a0{n} iš\u00a0{total}",
+    "typeHere": "Rašykite čia",
+    "enter": "Enter",
+    "hint": "Parodykite užuominą",
+    "right": "Teisingai.",
+    "again": "Dar ne čia.",
+    "close": "Beveik.",
+    "hintLabel": "Užuomina:",
+    "done": "Praktika baigta.",
+    "restart": "Praktikuotis dar kartą",
+    "noScript": "Praktikos ekranui reikia „JavaScript“, o ši naršyklė jį išjungusi. Žingsniai veikia ir be jo."
+  },
+  "check": {
+    "title": "Pasitikrinkite",
+    "open": "Pasitikrinkite",
+    "count": "Klausimų:\u00a0{n}",
+    "intro": "Keli klausimai apie šią pamoką. Paspauskite atsakymą ir pamatysite, ar jis teisingas. Niekas neskaičiuojama ir neišsaugoma.",
+    "questionOf": "Klausimas\u00a0{n} iš\u00a0{total}",
+    "right": "Teisingai.",
+    "wrong": "Ne šis.",
+    "back": "Grįžti į pamokos pabaigą"
+  },
   "print": {
     "title": "{title}: visi žingsniai",
     "intro": "Atsispausdinkite šį puslapį ir pasidėkite šalia savęs.",

@@ -1,0 +1,47 @@
+---
+/**
+ * Look-alike screen "phone-home": a phone's home screen, its apps in a grid (each a part, named by
+ * its id), and `opened`: the app pressed last on the whole screen. Plain line icons, never a
+ * company's logo.
+ */
+import PhoneFrame from './PhoneFrame.astro';
+import PracticeIcon from './PracticeIcon.astro';
+import type { TryIt } from '../../lib/practice';
+
+interface Props {
+  tryIt: Extract<TryIt, { screen: 'phone-home' }>;
+  w: (text: string) => string;
+}
+const { tryIt, w } = Astro.props;
+const words = tryIt.words;
+---
+<PhoneFrame time={w(words.time)}>
+  <div class="try-state" data-try-state="home">
+    <ul class="try-apps">
+      {
+        words.apps.map((app) => (
+          <li>
+            <button type="button" class="try-part try-app" data-part={app.id}>
+              <span class="try-app-icon">
+                <PracticeIcon name={app.icon} />
+              </span>
+              <span class="try-app-name">{w(app.name)}</span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="try-state" data-try-state="opened" hidden>
+    {
+      words.apps.map((app, i) => (
+        <div class="try-item try-store-opened" data-try-item={app.id} hidden={i > 0}>
+          <span class="try-app-icon is-big">
+            <PracticeIcon name={app.icon} />
+          </span>
+          <p class="try-store-title">{w(app.name)}</p>
+        </div>
+      ))
+    }
+  </div>
+</PhoneFrame>

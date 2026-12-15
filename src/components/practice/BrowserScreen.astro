@@ -1,0 +1,43 @@
+---
+/**
+ * Look-alike screen "browser": a window with Back, the address bar, Reload and a menu, and one
+ * page per state (`words.pages`). A page has an address, a title, lines and links; each link is
+ * a part a task can name. Every word comes from practice.yaml.
+ */
+import BrowserBar from './BrowserBar.astro';
+import type { makeT } from '../../lib/i18n';
+import type { TryIt } from '../../lib/practice';
+
+interface Props {
+  tryIt: Extract<TryIt, { screen: 'browser' }>;
+  t: ReturnType<typeof makeT>;
+  w: (text: string) => string;
+  labelLang?: string;
+}
+const { tryIt, t, w, labelLang } = Astro.props;
+const pages = tryIt.words.pages;
+---
+<div class="try-window">
+  <BrowserBar t={t} parts={['back', 'address', 'reload', 'menu']} address={w(pages[0]?.address ?? '')} labelLang={labelLang} />
+  {
+    pages.map((page, i) => (
+      <div class="try-state try-page" data-try-state={page.id} data-address={w(page.address)} hidden={i > 0}>
+        {page.title && <p class="try-page-title">{w(page.title)}</p>}
+        {page.lines.map((line) => (
+          <p>{w(line)}</p>
+        ))}
+        {page.links.length > 0 && (
+          <ul class="try-links">
+            {page.links.map((link) => (
+              <li>
+                <button type="button" class="try-part try-link" data-part={link.id}>
+                  {w(link.text)}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    ))
+  }
+</div>

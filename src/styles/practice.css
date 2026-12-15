@@ -1,0 +1,558 @@
+/*
+ * "Try it" (src/components/TryIt.astro) and "Check yourself" (src/components/CheckYourself.astro).
+ *
+ * The look-alike screen sits in a plain frame (a browser window or a phone) and its parts look
+ * like the app they stand for, not like our keys: no thick bottom edge inside the frame. Under it,
+ * our own panel: the task, our field and keys, and the answer. The hint rings the part to press
+ * with the marker, as the drawings do. Colours only through role tokens, so both themes work.
+ */
+.try {
+  margin: var(--s-6) 0 var(--s-5);
+}
+.try-title {
+  display: block;
+  margin: 0 0 var(--s-2);
+  font-size: var(--t-h2);
+}
+.try-title .icon {
+  margin-inline-end: 0.4em;
+  vertical-align: -0.15em;
+}
+.try-intro {
+  margin: 0 0 var(--s-4);
+}
+.try-noscript {
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-2);
+  background: var(--sunken);
+}
+
+/* ---- The frame ---- */
+.try-screen {
+  container-type: inline-size;
+  margin: 0 0 var(--s-4);
+  font-size: var(--t-body);
+  line-height: 1.35;
+}
+.try-screen p {
+  margin: 0 0 var(--s-2);
+}
+.try-window,
+.try-phone {
+  border: 0.3rem solid var(--ink);
+  border-radius: var(--r-3);
+  background: var(--card);
+  color: var(--ink);
+}
+.try-phone {
+  max-width: 24rem;
+  margin-inline: auto;
+  padding: var(--s-2) var(--s-3) var(--s-5);
+  border-width: 0.45rem;
+  border-radius: 2rem;
+}
+.try-statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 1.6rem;
+  padding: 0 var(--s-2) var(--s-2);
+  font-weight: 600;
+}
+.try-statusbar-signs {
+  display: inline-flex;
+  gap: 0.3em;
+}
+.try-statusbar .icon {
+  width: 1em;
+  height: 1em;
+}
+
+/* ---- Parts: pressable, look like the app's own, at least 48px ---- */
+.try-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-width: 2.4rem;
+  min-height: 2.4rem;
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+  border: 0;
+  border-radius: var(--r-2);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.try-part:focus-visible {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.15rem;
+}
+/* The hint: the marker's ring around the part to press (amber with an ink line on both sides). */
+.try-part.is-hinted {
+  box-shadow:
+    0 0 0 0.15rem var(--marker-line),
+    0 0 0 0.45rem var(--marker),
+    0 0 0 0.6rem var(--marker-line);
+}
+.try-icon-key {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border-radius: var(--r-full);
+  color: var(--ink-soft);
+}
+.try-part.try-icon-key {
+  color: var(--ink);
+}
+
+/* ---- A field: the address bar, a search box ---- */
+.try-field {
+  flex: 1 1 8rem;
+  min-width: 0;
+  min-height: 2.6rem;
+  padding: 0.3rem 0.9rem;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-full);
+  background: var(--paper);
+}
+.try-field.is-typing {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 0.1rem var(--focus);
+}
+.try-field.is-typing.is-hinted {
+  box-shadow:
+    0 0 0 0.15rem var(--marker-line),
+    0 0 0 0.45rem var(--marker),
+    0 0 0 0.6rem var(--marker-line);
+}
+.try-placeholder {
+  color: var(--ink-soft);
+}
+.try-mirror:empty {
+  display: none;
+}
+/* A plain bar where the text goes on: it does not blink (nothing moves by itself). */
+.try-caret {
+  display: none;
+  flex: none;
+  width: 0.12rem;
+  height: 1.2em;
+  background: var(--ink);
+}
+.is-typing .try-caret {
+  display: inline-block;
+}
+
+/* ---- browser, search: the bar at the top of the window ---- */
+.try-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: var(--s-2);
+  border-bottom: var(--bw) solid var(--line);
+}
+/* Drawn only, never pressed: left out when the frame is narrow, so the address keeps its room. */
+@container (max-width: 26rem) {
+  .try-wide-only {
+    display: none;
+  }
+}
+/* Narrower still (a small phone, or text twice as big): the keys on one row, the address under them. */
+@container (max-width: 16rem) {
+  .try-bar {
+    flex-wrap: wrap;
+  }
+  .try-bar .try-field {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+.try-page {
+  padding: var(--s-4);
+}
+.try-page-title {
+  font-size: var(--t-h3);
+  font-weight: 750;
+  line-height: var(--lh-tight);
+}
+.try-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.try-link,
+.try-result-title {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.try-searchbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3);
+}
+.try-searchbar.is-big {
+  padding: var(--s-6) var(--s-3);
+}
+.try-searchbar.is-big .try-search-box {
+  min-height: 3.2rem;
+}
+.try-search-key {
+  padding-inline: 1rem;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-full);
+  background: var(--sunken);
+  font-weight: 600;
+}
+.try-results {
+  margin: 0;
+  padding: 0 var(--s-2) var(--s-3);
+  list-style: none;
+}
+.try-result {
+  display: grid;
+  justify-items: start;
+  gap: 0.1rem;
+  width: 100%;
+  padding: var(--s-2) var(--s-3);
+}
+.try-result-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.try-ad {
+  font-weight: 750;
+}
+
+/* ---- app-store, phone-home: apps ---- */
+.try-store-name {
+  padding: 0 var(--s-2);
+  font-size: var(--t-h3);
+  font-weight: 750;
+}
+.try-screen .try-store-name {
+  margin: 0;
+}
+.try-app-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 3.2rem;
+  height: 3.2rem;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: 0.9rem;
+  background: var(--sunken);
+}
+.try-app-icon .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.try-app-icon.is-big {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 1.3rem;
+}
+.try-app-icon.is-big .icon {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+.try-apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(6rem, 100%), 1fr));
+  gap: var(--s-2);
+  margin: 0;
+  padding: var(--s-3) 0;
+  list-style: none;
+}
+.try-app {
+  flex-direction: column;
+  justify-content: start;
+  width: 100%;
+  padding: var(--s-2) var(--s-1);
+  text-align: center;
+}
+.try-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.try-store-app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-3) var(--s-2);
+  border-bottom: var(--bw) solid var(--line);
+}
+.try-store-text {
+  display: grid;
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+.try-store-title {
+  font-weight: 750;
+}
+.try-pill {
+  justify-content: center;
+  padding-inline: 1.1rem;
+  border: var(--bw) solid var(--link);
+  border-radius: var(--r-full);
+  color: var(--link);
+  font-weight: 750;
+}
+.try-pill.is-filled {
+  background: var(--link);
+  color: var(--card);
+}
+.try-store-installing,
+.try-store-installed,
+.try-store-opened {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-2);
+  text-align: center;
+}
+.try-store-installing[hidden],
+.try-store-installed[hidden],
+.try-store-opened[hidden] {
+  display: none;
+}
+.try-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  width: 100%;
+}
+.try-progress-bar {
+  display: block;
+  flex: 1 1 8rem;
+  height: 0.6rem;
+  border-radius: var(--r-full);
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 0.1rem var(--line-strong);
+}
+.try-progress-bar span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: var(--r-full);
+  background: var(--link);
+}
+
+/* ---- settings ---- */
+.try-settings-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 0 0 var(--s-2);
+}
+.try-screen .try-settings-head .try-page-title {
+  margin: 0;
+}
+.try-row {
+  width: 100%;
+  padding: var(--s-2);
+  border-bottom: var(--bw) solid var(--line);
+  border-radius: 0;
+}
+.try-row-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.try-row-name {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.try-row-value {
+  color: var(--ink-soft);
+}
+.try-row-more {
+  flex: none;
+  color: var(--ink-soft);
+}
+.try-switch {
+  position: relative;
+  flex: none;
+  width: 2.8rem;
+  height: 1.6rem;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-full);
+  background: var(--sunken);
+}
+.try-switch span {
+  position: absolute;
+  top: 0.15rem;
+  inset-inline-start: 0.15rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: var(--r-full);
+  background: var(--ink-soft);
+}
+[data-switch='true'] .try-switch {
+  border-color: var(--done);
+  background: var(--done);
+}
+[data-switch='true'] .try-switch span {
+  inset-inline-start: auto;
+  inset-inline-end: 0.15rem;
+  background: var(--on-done);
+}
+
+/* ---- The task above the screen, our panel under it ---- */
+.try-task {
+  margin: 0 0 var(--s-3);
+}
+.try-panel {
+  margin: 0;
+}
+.try-count {
+  margin: 0 0 var(--s-2);
+  color: var(--ink-soft);
+}
+.try-ask {
+  margin: 0;
+  font-size: var(--t-read);
+  font-weight: 600;
+}
+.try-ask p {
+  margin: 0;
+}
+.try-type {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  align-items: flex-start;
+  margin: 0 0 var(--s-3);
+}
+.try-type[hidden],
+.try-options[hidden] {
+  display: none;
+}
+.try-input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  min-height: var(--target);
+  padding: 0 var(--s-3);
+  border: var(--bw) solid var(--key-line);
+  border-radius: var(--r-2);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-read);
+}
+.try-input:focus-visible {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.15rem;
+}
+.try-options {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+.try-option {
+  justify-content: flex-start;
+  width: 100%;
+  text-align: start;
+}
+.try-keys {
+  margin-bottom: 0;
+}
+.try-says {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-start;
+  margin: 0 0 var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-2);
+  background: var(--sunken);
+}
+.try-says > .icon {
+  flex: none;
+  margin-top: 0.15em;
+}
+.try-says > span {
+  min-width: 0;
+}
+.try-says.is-right,
+.try-says.is-done {
+  background: var(--done-soft);
+  color: var(--done-ink);
+}
+.try-says.is-hint {
+  background: var(--info-soft);
+  color: var(--info-ink);
+}
+
+/* ---- "Check yourself" ---- */
+.check-list {
+  margin: 0 0 var(--s-6);
+  padding: 0;
+  list-style: none;
+}
+.check-question {
+  margin: 0 0 var(--s-6);
+}
+.check-count {
+  margin: 0 0 var(--s-1);
+  color: var(--ink-soft);
+}
+.check-question h2 {
+  margin: 0 0 var(--s-3);
+  font-size: var(--t-h3);
+}
+.check-question .step-figure {
+  margin: 0 0 var(--s-4);
+}
+.check-answers {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.check-answer > summary {
+  justify-content: flex-start;
+  width: 100%;
+  text-align: start;
+  list-style: none;
+}
+.check-answer > summary::-webkit-details-marker {
+  display: none;
+}
+.check-answer[open] > summary {
+  transform: translateY(var(--edge));
+  box-shadow: 0 0 0 var(--_line);
+}
+.check-answer > summary .icon {
+  display: none;
+}
+.check-answer[open] > summary .icon {
+  display: inline-block;
+}
+.check-answer .try-says {
+  margin: var(--s-2) 0 0;
+}
+.check-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2) var(--s-3);
+}

@@ -1,0 +1,65 @@
+---
+/**
+ * The top of a look-alike browser: Back, the address bar, Reload and a menu. `parts` names the
+ * ones a task may ask for; the others are drawn but cannot be pressed (the learner is not sent
+ * looking for a key that does nothing). The address bar shows the address of the state on view
+ * (`data-address` on it), or what the learner types into it.
+ */
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import EllipsisVertical from '@lucide/astro/icons/ellipsis-vertical';
+import RotateCw from '@lucide/astro/icons/rotate-cw';
+import type { makeT } from '../../lib/i18n';
+
+interface Props {
+  t: ReturnType<typeof makeT>;
+  /** Parts that can be pressed: back, address, reload, menu. */
+  parts: readonly string[];
+  /** The address when nothing else says (the first state's). */
+  address: string;
+  labelLang?: string;
+}
+const { t, parts, address, labelLang } = Astro.props;
+const can = (part: string) => parts.includes(part);
+---
+<div class="try-bar">
+  {
+    can('back') ? (
+      <button type="button" class="try-part try-icon-key" data-part="back" aria-label={t('practice.parts.back')} lang={labelLang}>
+        <ArrowLeft class="icon icon-dir" />
+      </button>
+    ) : (
+      <span class="try-icon-key"><ArrowLeft class="icon icon-dir" /></span>
+    )
+  }
+  {
+    can('address') ? (
+      <button type="button" class="try-part try-field try-address" data-part="address">
+        <span class="visually-hidden" lang={labelLang}>{t('practice.parts.address')}: </span>
+        <span class="try-mirror" data-mirror="address" data-address-bar>{address}</span><span class="try-caret" aria-hidden="true" />
+      </button>
+    ) : (
+      <span class="try-field try-address">
+        <span class="visually-hidden" lang={labelLang}>{t('practice.parts.address')}: </span>
+        <span class="try-mirror" data-address-bar>{address}</span>
+      </span>
+    )
+  }
+  {
+    can('reload') ? (
+      <button type="button" class="try-part try-icon-key" data-part="reload" aria-label={t('practice.parts.reload')} lang={labelLang}>
+        <RotateCw class="icon" />
+      </button>
+    ) : (
+      <span class="try-icon-key try-wide-only"><RotateCw class="icon" /></span>
+    )
+  }
+  {
+    can('menu') ? (
+      <button type="button" class="try-part try-icon-key" data-part="menu" aria-label={t('practice.parts.menu')} lang={labelLang}>
+        <EllipsisVertical class="icon" />
+      </button>
+    ) : (
+      <span class="try-icon-key try-wide-only"><EllipsisVertical class="icon" /></span>
+    )
+  }
+</div>

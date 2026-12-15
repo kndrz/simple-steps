@@ -1,0 +1,169 @@
+---
+/**
+ * "Try it": a look-alike screen of our own on a step, and a few tasks the learner does on it
+ * (docs/LESSONS.md, "Try it"; DESIGN.md). Press a part of the screen, type into our own field
+ * under it, or pick one of a few answers; each try gets a plain answer, a hint is one press away.
+ * Nothing is counted, stored or sent; nothing moves by itself.
+ *
+ * The task stands above the screen (read it first), the answer and our own field under it (where
+ * the learner acts). Built in full here: every state of the screen, every task's words and feedback (in a <template>).
+ * src/scripts/try-it.ts only shows and hides them, so no HTML is ever made from a string. Without
+ * JavaScript the block stays hidden and a short note says the steps work without it.
+ */
+import Check from '@lucide/astro/icons/check';
+import CircleCheck from '@lucide/astro/icons/circle-check';
+import Lightbulb from '@lucide/astro/icons/lightbulb';
+import Pointer from '@lucide/astro/icons/pointer';
+import RotateCcw from '@lucide/astro/icons/rotate-ccw';
+import AppStoreScreen from './practice/AppStoreScreen.astro';
+import BrowserScreen from './practice/BrowserScreen.astro';
+import PhoneHomeScreen from './practice/PhoneHomeScreen.astro';
+import SearchScreen from './practice/SearchScreen.astro';
+import SettingsScreen from './practice/SettingsScreen.astro';
+import { fill, renderInline, type LocalizedLesson } from '../lib/content';
+import { makeT } from '../lib/i18n';
+import { screenStates, type TryIt } from '../lib/practice';
+import { jsonForScript } from '../lib/safe-json';
+
+interface Props {
+  tryIt: TryIt;
+  lesson: LocalizedLesson;
+  lang: string;
+}
+const { tryIt, lesson, lang } = Astro.props;
+const t = makeT(lang);
+const labelLang = lesson.fallback ? lang : undefined;
+const w = (s: string) => fill(s, lesson.lang, lesson.source);
+const md = (s: string) => renderInline(s, lesson.lang, lesson.source);
+const total = tryIt.tasks.length;
+
+/** What the script needs besides the words: per task its kind, right parts or answers, and the state to show. */
+const data = {
+  lang: lesson.lang,
+  states: screenStates(tryIt),
+  tasks: tryIt.tasks.map((task) => ({
+    do: task.do,
+    show: task.show,
+    target: task.do === 'choose' ? [] : [task.target].flat(),
+    accept: task.do === 'type' ? task.accept.map(w) : [],
+    typos: task.do === 'type' ? task.typos : true,
+    wrong: task.do === 'tap' ? Object.keys(task.wrong ?? {}) : [],
+  })),
+  done: { show: tryIt.done.show },
+};
+---
+<section class="try" data-try hidden aria-labelledby="try-title">
+  <h2 class="try-title" id="try-title" lang={labelLang}><Pointer class="icon" />{t('practice.title')}</h2>
+  {tryIt.intro ? <p class="try-intro" lang={lesson.lang} set:html={md(tryIt.intro)} /> : <p class="try-intro" lang={labelLang}>{t('practice.intro')}</p>}
+
+  <div class="try-task">
+    <p class="try-count" lang={labelLang} data-try-count data-template={t('practice.taskOf', { n: '{n}', total: '{total}' })}>
+      {t('practice.taskOf', { n: 1, total })}
+    </p>
+    <div class="try-ask" id="try-ask" tabindex="-1" data-try-ask lang={lesson.lang}></div>
+  </div>
+
+  <div
+    class:list={['try-screen', `try-screen-${tryIt.screen}`]}
+    role="group"
+    aria-label={t('practice.screen', { name: t(`practice.screens.${tryIt.screen}`) })}
+    data-try-screen
+    lang={lesson.lang}
+  >
+    {tryIt.screen === 'browser' && <BrowserScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
+    {tryIt.screen === 'search' && <SearchScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
+    {tryIt.screen === 'app-store' && <AppStoreScreen tryIt={tryIt} w={w} />}
+    {tryIt.screen === 'phone-home' && <PhoneHomeScreen tryIt={tryIt} w={w} />}
+    {tryIt.screen === 'settings' && <SettingsScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
+  </div>
+
+  <div class="try-panel" data-try-panel>
+    <div class="try-feedback" role="status" data-try-feedback></div>
+    <form class="try-type" data-try-type hidden>
+      <label class="visually-hidden" for="try-input" lang={labelLang}>{t('practice.typeHere')}</label>
+      <input
+        class="try-input"
+        id="try-input"
+        type="text"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="go"
+        lang={lesson.lang}
+        aria-describedby="try-ask"
+      />
+      <button type="submit" class="button button-secondary" lang={labelLang}>{t('practice.enter')}</button>
+    </form>
+    {
+      tryIt.tasks.map((task, i) =>
+        task.do === 'choose' ? (
+          <ul class="try-options" data-try-options={i} hidden lang={lesson.lang}>
+            {task.options.map((o, j) => (
+              <li>
+                <button type="button" class="button button-secondary try-option" data-option={j} data-right={o.right ? '' : undefined}>
+                  {w(o.text)}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null,
+      )
+    }
+    <p class="button-row try-keys">
+      <button type="button" class="button button-secondary button-small" data-try-hint lang={labelLang}><Lightbulb class="icon" />{t('practice.hint')}</button>
+      <button type="button" class="button button-secondary button-small" data-try-restart hidden lang={labelLang}>
+        <RotateCcw class="icon" />{t('practice.restart')}
+      </button>
+    </p>
+  </div>
+
+  <template data-try-texts>
+    {
+      tryIt.tasks.map((task, i) => (
+        <>
+          <p data-text={`ask-${i}`} lang={lesson.lang} set:html={md(task.ask)} />
+          <p class="try-says is-right" data-text={`right-${i}`}>
+            <Check class="icon" />
+            <span>
+              <strong lang={labelLang}>{t('practice.right')}</strong> <span lang={lesson.lang} set:html={md(task.feedback.right)} />
+            </span>
+          </p>
+          <p class="try-says is-again" data-text={`again-${i}`}>
+            <span>
+              <strong lang={labelLang}>{t('practice.again')}</strong> <span lang={lesson.lang} set:html={md(task.feedback.again)} />
+            </span>
+          </p>
+          <p class="try-says is-hint" data-text={`hint-${i}`}>
+            <Lightbulb class="icon" />
+            <span>
+              <strong lang={labelLang}>{t('practice.hintLabel')}</strong> <span lang={lesson.lang} set:html={md(task.feedback.hint)} />
+            </span>
+          </p>
+          {task.feedback.close && (
+            <p class="try-says is-again" data-text={`close-${i}`}>
+              <span>
+                <strong lang={labelLang}>{t('practice.close')}</strong> <span lang={lesson.lang} set:html={md(task.feedback.close)} />
+              </span>
+            </p>
+          )}
+          {task.do === 'tap' &&
+            Object.entries(task.wrong ?? {}).map(([part, words]) => (
+              <p class="try-says is-again" data-text={`wrong-${i}-${part}`}>
+                <span>
+                  <strong lang={labelLang}>{t('practice.again')}</strong> <span lang={lesson.lang} set:html={md(words)} />
+                </span>
+              </p>
+            ))}
+        </>
+      ))
+    }
+    <p class="try-says is-done" data-text="done">
+      <CircleCheck class="icon" />
+      <span>
+        <strong lang={labelLang}>{t('practice.done')}</strong> <span lang={lesson.lang} set:html={md(tryIt.done.text)} />
+      </span>
+    </p>
+  </template>
+  <script type="application/json" data-try-data is:inline set:html={jsonForScript(data)} />
+</section>
+<noscript><p class="try-noscript" lang={labelLang}>{t('practice.noScript')}</p></noscript>

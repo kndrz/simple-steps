@@ -1,0 +1,91 @@
+---
+/**
+ * An icon on a look-alike screen (an app on a phone, a row of settings): one of PRACTICE_ICONS,
+ * plain Lucide line signs, never a company's logo. Decorative: the name next to it is the name.
+ */
+import ALargeSmall from '@lucide/astro/icons/a-large-small';
+import Battery from '@lucide/astro/icons/battery';
+import Bell from '@lucide/astro/icons/bell';
+import Bluetooth from '@lucide/astro/icons/bluetooth';
+import BookOpen from '@lucide/astro/icons/book-open';
+import Bus from '@lucide/astro/icons/bus';
+import Calculator from '@lucide/astro/icons/calculator';
+import Calendar from '@lucide/astro/icons/calendar';
+import Camera from '@lucide/astro/icons/camera';
+import Clock from '@lucide/astro/icons/clock';
+import CloudSun from '@lucide/astro/icons/cloud-sun';
+import CookingPot from '@lucide/astro/icons/cooking-pot';
+import Eye from '@lucide/astro/icons/eye';
+import FileText from '@lucide/astro/icons/file-text';
+import Globe from '@lucide/astro/icons/globe';
+import Headphones from '@lucide/astro/icons/headphones';
+import Heart from '@lucide/astro/icons/heart';
+import Image from '@lucide/astro/icons/image';
+import Landmark from '@lucide/astro/icons/landmark';
+import Languages from '@lucide/astro/icons/languages';
+import Lock from '@lucide/astro/icons/lock';
+import Mail from '@lucide/astro/icons/mail';
+import MapIcon from '@lucide/astro/icons/map';
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import Moon from '@lucide/astro/icons/moon';
+import Newspaper from '@lucide/astro/icons/newspaper';
+import Phone from '@lucide/astro/icons/phone';
+import Search from '@lucide/astro/icons/search';
+import Settings from '@lucide/astro/icons/settings';
+import Shield from '@lucide/astro/icons/shield';
+import ShoppingCart from '@lucide/astro/icons/shopping-cart';
+import Signal from '@lucide/astro/icons/signal';
+import Store from '@lucide/astro/icons/store';
+import Sun from '@lucide/astro/icons/sun';
+import User from '@lucide/astro/icons/user';
+import Video from '@lucide/astro/icons/video';
+import Volume2 from '@lucide/astro/icons/volume-2';
+import Wifi from '@lucide/astro/icons/wifi';
+import type { PRACTICE_ICONS } from '../../lib/practice';
+
+interface Props {
+  name: (typeof PRACTICE_ICONS)[number];
+}
+const icons: Record<(typeof PRACTICE_ICONS)[number], typeof ALargeSmall> = {
+  'a-large-small': ALargeSmall,
+  battery: Battery,
+  bell: Bell,
+  bluetooth: Bluetooth,
+  'book-open': BookOpen,
+  bus: Bus,
+  calculator: Calculator,
+  calendar: Calendar,
+  camera: Camera,
+  clock: Clock,
+  'cloud-sun': CloudSun,
+  'cooking-pot': CookingPot,
+  eye: Eye,
+  'file-text': FileText,
+  globe: Globe,
+  headphones: Headphones,
+  heart: Heart,
+  image: Image,
+  landmark: Landmark,
+  languages: Languages,
+  lock: Lock,
+  mail: Mail,
+  map: MapIcon,
+  'message-circle': MessageCircle,
+  moon: Moon,
+  newspaper: Newspaper,
+  phone: Phone,
+  search: Search,
+  settings: Settings,
+  shield: Shield,
+  'shopping-cart': ShoppingCart,
+  signal: Signal,
+  store: Store,
+  sun: Sun,
+  user: User,
+  video: Video,
+  'volume-2': Volume2,
+  wifi: Wifi,
+};
+const Icon = icons[Astro.props.name];
+---
+<Icon class="icon" aria-hidden="true" />

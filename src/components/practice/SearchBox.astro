@@ -1,0 +1,26 @@
+---
+/**
+ * The search box of a look-alike screen: a part (`search-box`) that shows what the learner types
+ * in our own field under the screen, or its grey words while empty. The key beside it is optional.
+ */
+import Search from '@lucide/astro/icons/search';
+
+interface Props {
+  placeholder: string;
+  /** Words of the key beside the box (the part `search-button`). */
+  button?: string;
+  big?: boolean;
+  /** The fields whose typed words it shows: its own, or (on a results page) the address bar's too. */
+  mirror?: string;
+}
+const { placeholder, button, big = false, mirror = 'search-box' } = Astro.props;
+---
+<div class:list={['try-searchbar', { 'is-big': big }]}>
+  <button type="button" class="try-part try-field try-search-box" data-part="search-box">
+    <Search class="icon" />
+    <span class="try-mirror" data-mirror={mirror}></span>
+    <span class="try-placeholder" data-placeholder-of={mirror}>{placeholder}</span>
+    <span class="try-caret" aria-hidden="true"></span>
+  </button>
+  {button && <button type="button" class="try-part try-search-key" data-part="search-button">{button}</button>}
+</div>

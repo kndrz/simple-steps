@@ -147,6 +147,47 @@
     "title": "Put simply",
     "close": "Close the explanation"
   },
+  "practice": {
+    "title": "Try it here",
+    "intro": "A look-alike screen to practise on. Nothing you do here leaves this page, and nothing is counted.",
+    "screen": "Practice screen: {name}",
+    "screens": {
+      "browser": "a browser",
+      "search": "a search page",
+      "app-store": "an app store",
+      "phone-home": "a phone's home screen",
+      "settings": "settings"
+    },
+    "parts": {
+      "back": "Back",
+      "reload": "Reload",
+      "menu": "Menu",
+      "address": "Address bar",
+      "on": "On",
+      "off": "Off"
+    },
+    "taskOf": "Task\u00a0{n} of\u00a0{total}",
+    "typeHere": "Type here",
+    "enter": "Enter",
+    "hint": "Show me a hint",
+    "right": "Right.",
+    "again": "Not there yet.",
+    "close": "Almost.",
+    "hintLabel": "Hint:",
+    "done": "Practice finished.",
+    "restart": "Practise again",
+    "noScript": "The practice screen needs JavaScript, which is off in this browser. The steps work without it."
+  },
+  "check": {
+    "title": "Check yourself",
+    "open": "Check yourself",
+    "count": "Questions:\u00a0{n}",
+    "intro": "A few questions about this lesson. Press an answer to see if it is right. Nothing is counted or saved.",
+    "questionOf": "Question\u00a0{n} of\u00a0{total}",
+    "right": "Right.",
+    "wrong": "Not this one.",
+    "back": "Back to the end of the lesson"
+  },
   "print": {
     "title": "{title}: all the steps",
     "intro": "Print this page and keep it next to you.",

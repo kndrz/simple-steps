@@ -1,0 +1,18 @@
+---
+/** A look-alike phone around a screen: the clock and the signs for signal, Wi-Fi and battery at the top (drawn only). */
+import Battery from '@lucide/astro/icons/battery';
+import Signal from '@lucide/astro/icons/signal';
+import Wifi from '@lucide/astro/icons/wifi';
+
+interface Props {
+  time?: string;
+}
+const { time = '' } = Astro.props;
+---
+<div class="try-phone">
+  <div class="try-statusbar" aria-hidden="true">
+    <span>{time}</span>
+    <span class="try-statusbar-signs"><Signal class="icon" /><Wifi class="icon" /><Battery class="icon" /></span>
+  </div>
+  <slot />
+</div>

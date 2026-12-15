@@ -1,0 +1,82 @@
+---
+/**
+ * Look-alike screen "app-store": a store on a phone. States: `home` (its search box), `results`
+ * (the apps found, each with its install key: the part named by the app's id), `installing` (the
+ * app pressed last, its bar part-way: it never moves by itself), `installed` (its Open key, the
+ * part `open`) and `opened` (the app on the whole screen). No store's name or logo: the store is
+ * a plain word from practice.yaml, like every other word here.
+ */
+import Square from '@lucide/astro/icons/square';
+import PhoneFrame from './PhoneFrame.astro';
+import PracticeIcon from './PracticeIcon.astro';
+import SearchBox from './SearchBox.astro';
+import type { TryIt } from '../../lib/practice';
+
+interface Props {
+  tryIt: Extract<TryIt, { screen: 'app-store' }>;
+  w: (text: string) => string;
+}
+const { tryIt, w } = Astro.props;
+const words = tryIt.words;
+---
+<PhoneFrame>
+  <p class="try-store-name">{w(words.store)}</p>
+  <div class="try-state" data-try-state="home">
+    <SearchBox placeholder={w(words.placeholder)} />
+  </div>
+  <div class="try-state" data-try-state="results" hidden>
+    <SearchBox placeholder={w(words.placeholder)} />
+    <ul class="try-rows try-store-list">
+      {
+        words.apps.map((app) => (
+          <li class="try-store-app">
+            <span class="try-app-icon">
+              <PracticeIcon name={app.icon} />
+            </span>
+            <span class="try-store-text">
+              {app.ad && <span class="try-ad">{w(app.ad)}</span>}
+              <span class="try-store-title">{w(app.name)}</span>
+              <span class="try-store-maker">{w(app.maker)}</span>
+              {app.line && <span class="try-store-maker">{w(app.line)}</span>}
+            </span>
+            <button type="button" class="try-part try-pill" data-part={app.id}>
+              {w(words.install)}
+              <span class="visually-hidden">: {w(app.name)}</span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  {
+    (['installing', 'installed', 'opened'] as const).map((state) => (
+      <div class="try-state" data-try-state={state} hidden>
+        {words.apps.map((app, i) => (
+          <div class={`try-item try-store-${state}`} data-try-item={app.id} hidden={i > 0}>
+            <span class="try-app-icon is-big">
+              <PracticeIcon name={app.icon} />
+            </span>
+            <p class="try-store-title">{w(app.name)}</p>
+            {state !== 'opened' && <p class="try-store-maker">{w(app.maker)}</p>}
+            {state === 'installing' && (
+              <div class="try-progress">
+                <span class="try-progress-bar" aria-hidden="true">
+                  <span />
+                </span>
+                <span class="try-progress-text">{w(words.installing)}</span>
+                <span class="try-icon-key" aria-hidden="true">
+                  <Square class="icon" />
+                </span>
+              </div>
+            )}
+            {state === 'installed' && (
+              <button type="button" class="try-part try-pill is-filled" data-part="open">
+                {w(words.open)}
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
+    ))
+  }
+</PhoneFrame>

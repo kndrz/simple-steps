@@ -18,9 +18,10 @@ import Figure from './Figure.astro';
 import HelpPanel from './HelpPanel.astro';
 import Note from './Note.astro';
 import Stones from './Stones.astro';
+import TryIt from './TryIt.astro';
 import Video from './Video.astro';
 import ZoomDialog from './ZoomDialog.astro';
-import { fill, renderInline, renderMarkdown, type LocalizedLesson } from '../lib/content';
+import { fill, practiceFor, renderInline, renderMarkdown, type LocalizedLesson } from '../lib/content';
 import { makeT } from '../lib/i18n';
 import { localeHref } from '../lib/urls';
 
@@ -49,6 +50,9 @@ const after = list[position];
 const back = before === undefined ? here() : here(before);
 const next = after === undefined ? here('done') : here(after);
 const labelLang = lesson.fallback ? lang : undefined;
+/** "Try it" on this step (practice.yaml): a look-alike screen under the step's text. */
+const tryIt = (await practiceFor(lesson))?.try;
+const practice = tryIt?.step === n ? tryIt : undefined;
 ---
 <Base
   lang={lang}
@@ -98,6 +102,7 @@ const labelLang = lesson.fallback ? lang : undefined;
       {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
       <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
       {step.explain && <ExplainSimply explain={step.explain} lesson={lesson} lang={lang} />}
+      {practice && <TryIt tryIt={practice} lesson={lesson} lang={lang} />}
       {
         step.tip && (
           <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>

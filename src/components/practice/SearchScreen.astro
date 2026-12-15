@@ -1,0 +1,58 @@
+---
+/**
+ * Look-alike screen "search": a search page in a browser. States: `home` (a big search box and
+ * its key), `results` (the box with what was searched for, typed into it or into the address
+ * bar, then the results; an ad carries its label,
+ * as on the real page) and `page` (what the result pressed last opens). No logo: the page is
+ * known by its made-up address. Every word comes from practice.yaml.
+ */
+import BrowserBar from './BrowserBar.astro';
+import SearchBox from './SearchBox.astro';
+import type { makeT } from '../../lib/i18n';
+import type { TryIt } from '../../lib/practice';
+
+interface Props {
+  tryIt: Extract<TryIt, { screen: 'search' }>;
+  t: ReturnType<typeof makeT>;
+  w: (text: string) => string;
+  labelLang?: string;
+}
+const { tryIt, t, w, labelLang } = Astro.props;
+const words = tryIt.words;
+const address = w(words.address);
+---
+<div class="try-window">
+  <BrowserBar t={t} parts={['back', 'address']} address={address} labelLang={labelLang} />
+  <div class="try-state try-search-home" data-try-state="home" data-address={address}>
+    <SearchBox placeholder={w(words.placeholder)} button={w(words.button)} big />
+  </div>
+  <div class="try-state try-search-results" data-try-state="results" data-address={address} hidden>
+    <SearchBox placeholder={w(words.placeholder)} button={w(words.button)} mirror="search-box address" />
+    <ul class="try-results">
+      {
+        words.results.map((r) => (
+          <li>
+            <button type="button" class:list={['try-part', 'try-result', { 'is-ad': r.ad }]} data-part={r.id}>
+              {r.ad && <span class="try-ad">{w(r.ad)}</span>}
+              <span class="try-result-address">{w(r.address)}</span>
+              <span class="try-result-title">{w(r.title)}</span>
+              {r.line && <span class="try-result-line">{w(r.line)}</span>}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="try-state try-page" data-try-state="page" hidden>
+    {
+      words.results.map((r, i) => (
+        <div class="try-item" data-try-item={r.id} data-address={w(r.address)} hidden={i > 0}>
+          <p class="try-page-title">{w(r.page?.title ?? r.title)}</p>
+          {(r.page?.lines ?? []).map((line) => (
+            <p>{w(line)}</p>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
