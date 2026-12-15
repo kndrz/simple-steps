@@ -33,6 +33,14 @@ short:
   - 'Diekite tik iš pačios naršyklės parduotuvės, ne iš reklamos ar iššokusio lango. Naršyklei „Chrome“ tai **„Chrome“ internetinė parduotuvė**.'
   - 'Prieš diegdami patikrinkite tris dalykus: kas jį sukūrė, ką apie jį rašo žmonės ir ką jis nori matyti.'
   - 'Nebenaudojate? Pašalinkite: mygtukas su dėlionės detale, trys taškai šalia pavadinimo, tada **Pašalinti iš „Chrome“**.'
+explain:
+  image: media/shared/explain/toolbox.svg
+  alt: Žmogus stovi prie atidarytos įrankių dėžės, kurioje – plaktukas ir atsuktuvas. Kitas žmogus tiesia dar vieną įrankį – geltoną veržliaraktį.
+  lines:
+    - Naršyklė – pilna įrankių dėžė. Plėtinys – dar vienas įrankis, pagamintas kažkieno kito.
+    - Geras įrankis sutaupo darbo. Bet darbą padarysite ir be jo.
+    - 'Kitaip nei plaktukas, šis įrankis gali jus stebėti: daugelis plėtinių skaito kiekvieną atidarytą puslapį.'
+    - Todėl imkite jį iš tikros parduotuvės, pažiūrėkite, kas jį pagamino, ir išimkite tuos, kurių nenaudojate.
 steps:
   - title: Kas yra plėtinys
     text: |
@@ -101,6 +109,14 @@ steps:
     image:
       src: media/shared/browser/extension-asks.svg
       alt: Mažas langas su plėtinio pavadinimu, dviem eilutėmis, kurių kiekviena prasideda akimi, ir dviem mygtukais po jomis. Abi eilutės apibrėžtos.
+    explain:
+      image: media/shared/explain/key-ring.svg
+      alt: Žmogus su klausimu laiko žiedą su visais namų raktais. Meistras su įrankių dėže tiesia ranką į visą ryšulį. Už jų – trejos durys.
+      lines:
+        - Leidimas – tai raktas, kurį atiduodate.
+        - Santechnikui reikia vonios rakto. Jei jis prašo visų kambarių raktų, nori daugiau, negu reikia darbui.
+        - '**Skaityti ir keisti visus jūsų duomenis visose svetainėse** – tai visas raktų ryšulys.'
+        - Kai kuriems sąžiningiems įrankiams jo tikrai reikia. Nesuprantate, kam? Spauskite **Atšaukti**.
     tip: Sutinkate su sąrašu? Spauskite **Pridėti plėtinį**. Norėjote tik pažiūrėti? Spauskite **Atšaukti** – niekas nebus įdiegta.
   - title: Laikykite jį matomoje vietoje
     text: |

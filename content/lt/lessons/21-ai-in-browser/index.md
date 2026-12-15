@@ -43,6 +43,14 @@ short:
   - Kai kurie DI gali ir spausti bei rašyti už jus. Tai vadinama agentu. Jis gali viską, ką naršyklėje galite jūs.
   - 'Trys taisyklės agentui: niekada prie jūsų pinigų ar dokumentų, stebėkite jį dirbantį, slaptažodžius rašykite patys.'
   - Viso to jums nereikia. Sustabdymo mygtukas yra skydelyje, o jungiklis – naršyklės nustatymuose.
+explain:
+  image: media/shared/explain/at-your-desk.svg
+  alt: Žmogus ir pagalbininkas sėdi prie stalo. Tarp jų – laikraštis, pažymėtas žalia varnele. Kitoje pagalbininko pusėje guli banko kortelė ir laiškas su raudonu kryžiuku.
+  lines:
+    - DI naršyklėje – tarsi pagalbininkas, kuris atsisėda šalia ir skaito, kas guli ant jūsų stalo.
+    - 'Laikraštis? Naudinga: jis pasako, kas straipsnyje parašyta.'
+    - Banko išrašas? Jis perskaito ir jį – ir perduoda savo įmonei.
+    - Kai kurie pagalbininkai gali paimti rašiklį ir pildyti formas jūsų vardu. Niekada prie pinigų, niekada be priežiūros.
 steps:
   - title: Kur naršyklėje yra DI
     text: |

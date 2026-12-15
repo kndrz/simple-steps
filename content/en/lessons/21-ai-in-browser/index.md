@@ -39,6 +39,14 @@ short:
   - Some AI can also click and type for you. That is called an agent. It can do whatever you can do in the browser.
   - 'Three rules for an agent: never near your money or documents, watch it work, type passwords yourself.'
   - You do not need any of this. The stop button is in the panel, and the switch is in the settings of the browser.
+explain:
+  image: media/shared/explain/at-your-desk.svg
+  alt: A person and a helper sit at a desk. Between them stands a newspaper with a green tick. On the other side of the helper lie a bank card and a letter with a red cross.
+  lines:
+    - AI in the browser is a helper who sits down beside you and reads what lies on your desk.
+    - 'A newspaper? Useful: it tells you what the article says.'
+    - A bank statement? It reads that too, and passes it on to its company.
+    - Some helpers can also take the pen and fill in forms as you. Never near money, never unwatched.
 steps:
   - title: Where AI sits in a browser
     text: |

@@ -32,6 +32,14 @@ short:
   - Take it from the browser's own store, never from an advert or a pop-up window. For Chrome that is the **Chrome Web Store**.
   - 'Before you add one, check three things: who made it, what people write, and what it asks to see.'
   - 'You no longer use it? Remove it: the puzzle button, the three dots next to its name, then **Remove from Chrome**.'
+explain:
+  image: media/shared/explain/toolbox.svg
+  alt: A person stands by an open toolbox with a hammer and a screwdriver in it. Someone else holds out one more tool, a yellow spanner.
+  lines:
+    - Your browser is a full toolbox. An extension is one more tool, made by someone else.
+    - A good one saves work. The job gets done without it too.
+    - 'Unlike a hammer, this tool can watch you: many extensions read every page you open.'
+    - So get it from the proper shop, check who made it, and take out the ones you never use.
 steps:
   - title: What an extension is
     text: |
@@ -100,6 +108,14 @@ steps:
     image:
       src: media/shared/browser/extension-asks.svg
       alt: A small window with the name of the extension, two lines that each start with an eye, and two keys under them. The two lines are circled.
+    explain:
+      image: media/shared/explain/key-ring.svg
+      alt: A person with a question holds a ring with every key of the house. A worker with a toolbox holds out a hand for the whole ring. Three doors are behind them.
+      lines:
+        - A permission is a key you hand over.
+        - A plumber needs the key to the bathroom. One who asks for the key to every room wants more than the job needs.
+        - '**Read and change all your data on all websites** is the whole key ring.'
+        - Some honest tools do need it. You cannot see why? Press **Cancel**.
     tip: You agree with the list? Press **Add extension**. You only wanted to look? Press **Cancel**, and nothing is added.
   - title: Keep it where you can see it
     text: |
