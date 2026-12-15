@@ -1,37 +1,45 @@
 ---
 /**
- * All lessons as big cards, in the groups content/<lang>/groups.yaml names. Every card opens
- * its lesson; nothing is locked and nothing is numbered, so nobody has to "go in order".
+ * All lessons as big cards, level by level (content/<lang>/levels.yaml), each level in its
+ * suggested order: the walking order of the site. Every card opens its lesson; nothing is locked
+ * and nothing is numbered, so nobody has to "go in order". A row on top switches to the list by
+ * topic and to "Where do I start?". Each level's name leads to its own page.
  * The browser adds each learner's state: done (green tick), started ("Continue from step n")
  * and, once they have begun, the one lesson that is next (the marker).
  */
 import Base from '../../../layouts/Base.astro';
-import GroupIcon from '../../../components/GroupIcon.astro';
 import LessonCard from '../../../components/LessonCard.astro';
-import { lessonGroupsFor, lessonsFor } from '../../../lib/content';
+import LessonViews from '../../../components/LessonViews.astro';
+import { groupsFor, lessonLevelsFor, lessonsFor } from '../../../lib/content';
 import { makeT } from '../../../lib/i18n';
 import { localePaths } from '../../../lib/paths';
-import { langOf } from '../../../lib/urls';
+import { langOf, localeHref } from '../../../lib/urls';
 
 export const getStaticPaths = localePaths;
 
 const lang = langOf(Astro.params.lang);
 const t = makeT(lang);
-const groups = await lessonGroupsFor(lang);
+const levels = await lessonLevelsFor(lang);
 const walk = new Map((await lessonsFor(lang)).map((l, i) => [l.slug, i]));
+const tracks = await groupsFor(lang);
+const trackOf = (id: string) => {
+  const g = tracks.groups.find((x) => x.id === id);
+  return g && { title: g.title, icon: g.icon, lang: tracks.lang };
+};
+const otherLang = (l: string) => (l !== lang ? l : undefined);
 ---
 <Base lang={lang} title={t('lessons.title')} description={t('lessons.intro')}>
   <h1>{t('lessons.title')}</h1>
   <p class="lead measure">{t('lessons.intro')}</p>
+  <LessonViews lang={lang} current="level" />
   {
-    groups.length > 1 && (
-      <nav class="group-jump" aria-label={t('lessons.groups')}>
+    levels.length > 1 && (
+      <nav class="group-jump" aria-label={t('lessons.levelJump')}>
         <ul>
-          {groups.map((g) => (
+          {levels.map((level) => (
             <li>
-              <a class="button button-secondary button-small" href={`#group-${g.id}`} lang={g.lang !== lang ? g.lang : undefined}>
-                <GroupIcon name={g.icon} />
-                {g.title}
+              <a class="button button-secondary button-small" href={`#level-${level.id}`} lang={otherLang(level.lang)}>
+                {level.title}
               </a>
             </li>
           ))}
@@ -41,18 +49,17 @@ const walk = new Map((await lessonsFor(lang)).map((l, i) => [l.slug, i]));
   }
   <div data-lesson-list data-continue={t('lessons.continue', { n: '{n}' })}>
     {
-      groups.map((g) => (
-        <section class="lesson-group" id={`group-${g.id}`} aria-labelledby={`group-${g.id}-title`}>
-          <div lang={g.lang !== lang ? g.lang : undefined}>
-            <h2 id={`group-${g.id}-title`}>
-              <GroupIcon name={g.icon} />
-              {g.title}
+      levels.map((level) => (
+        <section class="lesson-group" id={`level-${level.id}`} aria-labelledby={`level-${level.id}-title`}>
+          <div lang={otherLang(level.lang)}>
+            <h2 class="level-title" id={`level-${level.id}-title`}>
+              <a href={localeHref(lang, 'levels', level.id)}>{level.title}</a>
             </h2>
-            <p class="hint">{g.summary}</p>
+            <p class="hint">{level.summary}</p>
           </div>
           <ol class="lesson-list">
-            {g.lessons.map((l) => (
-              <LessonCard lesson={l} lang={lang} walk={walk.get(l.slug) ?? 0} />
+            {level.lessons.map((l) => (
+              <LessonCard lesson={l} lang={lang} walk={walk.get(l.slug) ?? 0} track={trackOf(l.data.group)} />
             ))}
           </ol>
         </section>

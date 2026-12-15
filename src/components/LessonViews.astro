@@ -1,0 +1,44 @@
+---
+/**
+ * The row on top of the lists of lessons: by level, by topic, and "Where do I start?". Plain
+ * links; the list on screen is marked like the menu marks its page ("you are here").
+ */
+import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
+import LayoutGrid from '@lucide/astro/icons/layout-grid';
+import Signpost from '@lucide/astro/icons/signpost';
+import { whereFor } from '../lib/content';
+import { makeT } from '../lib/i18n';
+import { localeHref } from '../lib/urls';
+
+interface Props {
+  lang: string;
+  current: 'level' | 'topic';
+}
+const { lang, current } = Astro.props;
+const t = makeT(lang);
+const where = (await whereFor(lang)).questions.length > 0;
+---
+<nav class="lesson-views" aria-label={t('lessons.views')}>
+  <ul class="nav-list">
+    <li>
+      <a href={localeHref(lang, 'lessons')} aria-current={current === 'level' ? 'page' : undefined}>
+        <ChartNoAxesColumnIncreasing class="icon" />{t('lessons.byLevel')}
+      </a>
+    </li>
+    <li>
+      <a href={localeHref(lang, 'lessons', 'topics')} aria-current={current === 'topic' ? 'page' : undefined}>
+        <LayoutGrid class="icon" />{t('lessons.byTopic')}
+      </a>
+    </li>
+    {
+      where && (
+        <li>
+          <a href={localeHref(lang, 'where')} data-where-link>
+            <Signpost class="icon" />
+            {t('where.title')}
+          </a>
+        </li>
+      )
+    }
+  </ul>
+</nav>

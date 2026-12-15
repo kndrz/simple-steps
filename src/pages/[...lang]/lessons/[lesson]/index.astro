@@ -32,7 +32,7 @@ const intro = lesson.body.trim() ? renderMarkdown(lesson.body, lesson.lang, less
 const labelLang = lesson.fallback ? lang : undefined;
 const { draft, steps, explain } = lesson.data;
 const lessonsHref = localeHref(lang, 'lessons');
-// Where am I: the group this lesson sits in, as the way back to its place in the list.
+// Where am I: the track this lesson sits in, as the way back to its place in the list by topic.
 const groups = await groupsFor(lang);
 const group = groups.groups.find((g) => g.id === lesson.data.group)!;
 // "Next lesson: <title>", with the title marked when it is in another language (fallback).
@@ -41,7 +41,7 @@ const [before, after] = t('player.nextLesson', { title: '\u0000' }).split('\u000
 <Base lang={lang} title={f(lesson.data.title)} description={f(lesson.data.summary)} contentLang={lesson.lang} status={lesson.data.status}>
   <div class="cover column" data-cover={lesson.slug} data-steps={steps.length}>
     <p class="cover-group" lang={groups.lang !== lesson.lang ? groups.lang : undefined}>
-      <a href={`${lessonsHref}#group-${group.id}`}><GroupIcon name={group.icon} />{group.title}</a>
+      <a href={`${localeHref(lang, 'lessons', 'topics')}#group-${group.id}`}><GroupIcon name={group.icon} />{group.title}</a>
     </p>
     <h1>{f(lesson.data.title)}</h1>
     {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}

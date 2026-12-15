@@ -1,0 +1,73 @@
+---
+/**
+ * All lessons by topic: the tracks of content/<lang>/groups.yaml, each a heading with its picture
+ * and one line, its lessons in the walking order (the easier ones first). The same cards and the
+ * same progress script as the list by level; each card names its level. Tracks without lessons
+ * are not shown.
+ */
+import Base from '../../../layouts/Base.astro';
+import GroupIcon from '../../../components/GroupIcon.astro';
+import LessonCard from '../../../components/LessonCard.astro';
+import LessonViews from '../../../components/LessonViews.astro';
+import { lessonGroupsFor, lessonsFor, levelsFor } from '../../../lib/content';
+import { makeT } from '../../../lib/i18n';
+import { localePaths } from '../../../lib/paths';
+import { langOf } from '../../../lib/urls';
+
+export const getStaticPaths = localePaths;
+
+const lang = langOf(Astro.params.lang);
+const t = makeT(lang);
+const groups = await lessonGroupsFor(lang);
+const walk = new Map((await lessonsFor(lang)).map((l, i) => [l.slug, i]));
+const ladder = await levelsFor(lang);
+const levelOf = (id: string) => {
+  const level = ladder.levels.find((x) => x.id === id);
+  return level && { title: level.title, lang: ladder.lang };
+};
+const otherLang = (l: string) => (l !== lang ? l : undefined);
+---
+<Base lang={lang} title={t('lessons.byTopicTitle')} description={t('lessons.intro')}>
+  <h1>{t('lessons.byTopicTitle')}</h1>
+  <p class="lead measure">{t('lessons.intro')}</p>
+  <LessonViews lang={lang} current="topic" />
+  {
+    groups.length > 1 && (
+      <nav class="group-jump" aria-label={t('lessons.groups')}>
+        <ul>
+          {groups.map((g) => (
+            <li>
+              <a class="button button-secondary button-small" href={`#group-${g.id}`} lang={otherLang(g.lang)}>
+                <GroupIcon name={g.icon} />
+                {g.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+  <div data-lesson-list data-continue={t('lessons.continue', { n: '{n}' })}>
+    {
+      groups.map((g) => (
+        <section class="lesson-group" id={`group-${g.id}`} aria-labelledby={`group-${g.id}-title`}>
+          <div lang={otherLang(g.lang)}>
+            <h2 id={`group-${g.id}-title`}>
+              <GroupIcon name={g.icon} />
+              {g.title}
+            </h2>
+            <p class="hint">{g.summary}</p>
+          </div>
+          <ol class="lesson-list">
+            {g.lessons.map((l) => (
+              <LessonCard lesson={l} lang={lang} walk={walk.get(l.slug) ?? 0} level={levelOf(l.data.level)} />
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+<script>
+  import '../../../scripts/lessons';
+</script>

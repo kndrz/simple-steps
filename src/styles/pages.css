@@ -258,6 +258,23 @@
 .lesson-group .lesson-list {
   margin-top: var(--s-4);
 }
+/* The row on top of the lists: by level, by topic, "Where do I start?". Plain links; the list on
+   screen is marked like the menu marks its page. */
+.lesson-views {
+  margin-top: var(--s-4);
+}
+.lesson-views .nav-list {
+  gap: 0 var(--s-4);
+  margin-inline: calc(var(--s-2) * -1);
+}
+/* A level's name leads to its page: a plain link in the heading, with room to press. */
+.lesson-group .level-title {
+  display: block;
+}
+.level-title a {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
 /* Jump to a group: small keys under the intro. */
 .group-jump ul {
   display: flex;
