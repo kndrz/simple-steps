@@ -8,6 +8,13 @@ pensioner with a first smartphone.
 
 - **The answer first.** Every lesson opens with a short version (3 to 5 lines). The full lesson, one
   step per screen with pictures, is one press away.
+- **Start where you are.** Four levels, from the very first steps to working with AI, and eight
+  topics, from your device to staying safe. "Where do I start?" asks a few yes/no questions and
+  suggests a level; a lesson names what is good to know first. Nothing is locked. How it fits
+  together: [docs/CURRICULUM.md](docs/CURRICULUM.md).
+- **Steps for your device.** Where the way differs between an iPhone and an Android phone, a lesson
+  can ask once which device you have and then show only its steps. Nothing is stored: the device
+  is in the address.
 - **Pictures that show what to do.** Each step picture shows the real web address, the real page
   and the exact spot to press: real screenshots in each language where a visitor needs no account,
   drawings of the app's own screen where a script cannot go. Every step on one sheet:
@@ -48,10 +55,24 @@ scripts/in-container.sh npm run gate # all checks, exactly as CI runs them
 
 The **gate** is every check in one command: types, lint, unit tests, doc links, lesson rules, build,
 privacy (no request leaves the site), accessibility (axe, big text, 320px), lessons with steps per
-device, the fork test and the optional backend. It runs inside one pinned container image (`Containerfile`), the same one CI
-uses, so green here means green there. The first run builds the image (a few minutes); a full run
-takes about 10 minutes. VS Code / Codespaces: "Reopen in Container" uses the same image. Without a container,
-`npm run gate` works too (`npx playwright install chromium` once), but it is not the reference.
+device, the fork test and the optional backend. It runs inside one pinned container image
+(`Containerfile`), the same one CI uses, so green here means green there. The first run builds the
+image (a few minutes); a full run takes about 10 minutes. VS Code / Codespaces: "Reopen in
+Container" uses the same image. Without a container, `npm run gate` works too
+(`npx playwright install chromium` once), but it is not the reference.
+
+Commands you will use most:
+
+| Command | What it does |
+|---|---|
+| `npm run new-lesson -- --lang en --slug send-a-photo` | a new lesson, as a draft ([docs/LESSONS.md](docs/LESSONS.md)) |
+| `npm run lessons:check` | the lesson rules: pictures, links, levels, topics, skills, devices |
+| `npm run i18n:status` | per language: what is missing, a draft or outdated |
+| `npm run capture -- --lang en --lesson <id>` | step pictures from the real pages ([docs/CAPTURE.md](docs/CAPTURE.md)) |
+| `npm run devices-e2e` | browser tests for lessons with steps per device, on test lessons in a scratch copy |
+| `npm run fork-test` | builds a made-up Spanish fork and fails on anything of ours left in it |
+| `npm run migrate:curriculum` | once, for a fork or branch from before levels: gives old lessons a level, topic and skills |
+| `npm run shots` | the screenshots in `docs/screenshots/` (after `npm run build`) |
 
 ## Start your own site in your language
 
@@ -81,10 +102,11 @@ Rules and sign-off (DCO, no CLA): [CONTRIBUTING.md](CONTRIBUTING.md) ·
 ## How it works, in one paragraph
 
 A static [Astro](https://astro.build) site: `site.config.yaml` (name, domain, languages, operator),
-`locales/<lang>.json` (buttons and menus) and `content/<lang>/` (lessons and legal pages, Markdown)
-go in; plain HTML, CSS and a little JavaScript come out (`dist/`), ready for any static host. No
+`locales/<lang>.json` (buttons and menus) and `content/<lang>/` (lessons and legal pages in
+Markdown; levels, topics and skill names in YAML) go in; plain HTML, CSS and a little JavaScript come out (`dist/`), ready for any static host. No
 server, no database. Optional "save my progress" with a 6-digit email code uses a small self-hosted
-PocketBase (`server/`), off by default. Map of the code: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+PocketBase (`server/`), off by default. Map of the code: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md);
+how the lessons fit together: [docs/CURRICULUM.md](docs/CURRICULUM.md).
 
 ## Licences
 
