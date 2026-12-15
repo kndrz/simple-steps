@@ -64,15 +64,16 @@ Open `index.md`. The front matter holds everything (see `src/lib/schema.ts` for 
 ```yaml
 id: 13-send-a-photo        # = folder name, same in every language
 status: draft              # draft | review | published
-order: 13                  # place in the list
-group: talk                # the track: an id from content/<lang>/groups.yaml
+order: 13                  # place among lessons of the same level (ties: the id)
+group: talk                # the topic: an id from content/<lang>/groups.yaml
 reviewed: 2026-12-14       # optional: the day the facts were last checked (lessons about other companies' apps)
 title: Send a photo
 summary: You send a photo from your phone to someone else.
 minutes: 10
-level: everyday            # an id from content/<lang>/levels.yaml
+level: everyday            # how far along: an id from content/<lang>/levels.yaml
+ai-stage: ask              # optional, lessons that use AI: understand, ask, check, create or delegate
 teaches: [send-photo]      # skills a learner has afterwards (ids from content/skills.yaml)
-uses: [email-address]      # optional: skills it builds on ("good to know first")
+uses: [email-address]      # optional: skills it builds on ("Good to know first")
 platforms: [android, iphone] # optional: only for these devices; left out = any device
 short:                     # the short version, 3 to 5 lines, useful on its own
   - Open **Photos**, choose the picture, press **Share**.
@@ -91,8 +92,9 @@ steps:
 ```
 
 `explain:` (optional, on the lesson and on any step) adds the "Explain it simply" key:
-[Explain it simply](#explain-it-simply). Level, track and skills:
-[Levels, tracks and skills](#levels-tracks-and-skills).
+[Explain it simply](#explain-it-simply). Level, topic, skills and devices:
+[Levels, tracks and skills](#levels-tracks-and-skills). A step for some devices only has
+`only: [iphone]`: [One lesson, several devices](#one-lesson-several-devices).
 
 - **A step picture shows exactly what the learner does on that step**: the real web address, the
   real page, the real button or icon, the spot marked. Could a beginner tell from the picture alone
@@ -176,34 +178,41 @@ See it while you write: `npm run dev` → `http://localhost:4321/lessons/<id>/` 
 
 ### Levels, tracks and skills
 
-Every lesson has a place in two lists, and says what it teaches:
+Every lesson has a place in the curriculum: one level, one topic, and the skills it teaches and
+uses. The whole model, with a diagram: [CURRICULUM.md](CURRICULUM.md).
 
-- **Level** (`level:`): how far along a learner is. `content/<lang>/levels.yaml` names four,
-  from the first rung to the last: `start` (complete beginner), `everyday`, `confident`,
-  `advanced`. Each has a summary, a "you can already …" line and the questions of "Where do I
-  start?" (5 to 7 in all, one per page). As an orientation only, not a certificate, they follow
-  the four proficiency levels of the EU's DigComp 3.0: start = basic, everyday = intermediate,
-  confident = advanced, advanced = highly advanced.
-- **AI stage** (`ai-stage:`, lessons that use AI): the AI ladder in the same file, `understand`,
-  `ask`, `check`, `create`, `delegate`.
-- **Track** (`group:`, the topic): `content/<lang>/groups.yaml`, in the order shown: `device`,
-  `internet`, `talk`, `ai`, `life`, `work`, `services`, `safe`. A track without lessons is not
-  shown. Every level has its own lesson in `safe`.
-- **Skills** (`teaches:`, `uses:`): ids from `content/skills.yaml`, named in each language in
-  `content/<lang>/skills.yaml`. A lesson *teaches* a skill only if its steps really do it; it
-  *uses* a skill it builds on. The lesson that teaches a skill first (lowest level, then `order`)
-  is offered as "good to know first" on the lessons that use it, and a level's lessons are
-  suggested in an order where that lesson comes first. Nothing is ever locked.
-- **Devices** (`platforms:`, a step's `only:`): left out, the lesson works on any device. A step
-  that differs by device is written once per device, each with its own picture and an
-  `only: [android]` line ([One lesson, several devices](#one-lesson-several-devices)).
+| Line | Needed | Meaning |
+|---|---|---|
+| `level: everyday` | yes | How far along a learner is: an id from `content/<lang>/levels.yaml`, from the first rung to the last: `start`, `everyday`, `confident`, `advanced`. |
+| `group: talk` | yes | The topic: an id from `content/<lang>/groups.yaml` (`device`, `internet`, `talk`, `ai`, `life`, `work`, `services`, `safe`). The field keeps its old name. |
+| `ai-stage: ask` | lessons that use AI | Its rung on the AI ladder (`aiStages` in `levels.yaml`): `understand`, `ask`, `check`, `create`, `delegate`. |
+| `teaches: [email-address]` | yes, `[]` is fine | What a learner can do after it: ids from `content/skills.yaml`. Only what its steps really do. |
+| `uses: [email-address]` | no | What it builds on. A skill it also teaches itself does not count. |
+| `platforms: [windows, mac]` | no | The devices it is for; left out, it works on any device (it happens in a web page). Ids: `android`, `iphone`, `windows`, `mac`, `chromebook`. |
+| `only: [iphone]` on a step | no | The step is for these devices only ([below](#one-lesson-several-devices)). |
 
-These are ids, the same in every language: a translator never changes them, and changing them
-never marks a translation outdated. `npm run lessons:check` checks them (below) and the build
-refuses a published lesson with an unknown level, stage, track or skill. A branch or fork from
+What the site makes of them, at build time:
+
+- **The teacher of a skill** is the lesson that teaches it first: the lowest level, then the lowest
+  `order`.
+- **"Good to know first"** on a lesson's first page lists, for each skill in `uses:`, its teacher as
+  a plain link, with the skill's name as the reason. A lesson is never offered for itself, and
+  each only once.
+- **The suggested order of a level** is `order`, except that a lesson moves after the lessons of
+  the same level that teach what it uses. The levels from first to last, each in this order, make
+  the walking order of the site: home, the lessons list, "Next lesson" and "next for you" follow it.
+- **Nothing is ever locked.** "Good to know first" is a suggestion; every lesson opens at once.
+
+Two more rules of thumb: every level has its own lesson in the topic `safe`, and "Where do I
+start?" asks 5 to 7 questions in all (`questions:` of the levels in `levels.yaml`). `lessons:check`
+gives a hint when either is not so.
+
+These lines are ids, the same in every language: a translator never changes them, and changing them
+never marks a translation outdated. `npm run lessons:check` checks them (below), and the build
+refuses a published lesson with an unknown level, stage, topic or skill. A branch or fork from
 before these fields: `npm run migrate:curriculum` adds them (this project's lessons get theirs; a
 fork's own lessons get `beginner` → `everyday`, `intermediate` → `confident`, `teaches: []`, and
-the retired `start` group becomes `internet`).
+the retired `start` group becomes `internet`; [FORKING.md](FORKING.md#upgrading-a-fork-from-before-levels)).
 
 ### One lesson, several devices
 
