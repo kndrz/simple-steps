@@ -1,0 +1,68 @@
+# „Išbandykite čia“ ir „Pasitikrinkite“ 5-ajai pamokai (docs/LESSONS.md, "Try it").
+# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Adresas chatgpt.com
+# lieka toks pat. Rodoma tik adreso eilutė ir programėlės pavadinimas, niekada – pokalbio laukelis.
+try:
+  step: 1
+  screen: browser
+  words:
+    pages:
+      - id: new-tab
+        title: Naujas skirtukas
+      - id: chatgpt
+        address: chatgpt.com
+        title: ChatGPT
+  tasks:
+    - do: tap
+      target: address
+      ask: Paspauskite adreso eilutę lango viršuje.
+      feedback:
+        right: Adreso eilutė paruošta rašyti.
+        again: Adreso eilutė – ilgas laukelis pačiame viršuje, tarp rodyklių ir taškų.
+        hint: Tai ilgas baltas laukelis viršuje. Kol kas jis tuščias.
+    - do: type
+      target: address
+      ask: Parašykite **chatgpt.com**, tada paspauskite „Enter“.
+      accept: [chatgpt.com]
+      typos: false
+      feedback:
+        right: Atsidaro „ChatGPT“ puslapis.
+        close: Viena raidė skiriasi. Patikrinkite kiekvieną raidę. Dėl vienos klaidingos raidės gali atsidaryti kita svetainė.
+        again: Parašykite adresą tiksliai taip, kaip parašyta, **chatgpt.com**, su tašku prieš **com**.
+        hint: c, h, a, t, g, p, t, tada taškas, tada c, o, m. Be tarpų.
+  done:
+    text: Taip atidaroma bet kuri svetainė. Jūsų įrenginyje dabar atsidaro „ChatGPT“ puslapis su laukeliu klausimui.
+    show: chatgpt
+
+check:
+  - question: Viršuje apibrėžta adreso eilutė. Ką į ją rašote?
+    image:
+      src: media/shared/chatgpt/open.svg
+      alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta chatgpt.com. Po ja – „ChatGPT“ puslapis su teksto laukeliu klausimui.
+    answers:
+      - text: Adresą chatgpt.com.
+        right: true
+        why: Adreso eilutė nuveda į svetainę.
+      - text: Savo klausimą dirbtiniam intelektui.
+        why: Klausimas rašomas į laukelį puslapyje, kai puslapis jau atidarytas.
+  - question: Atsakymas skamba labai užtikrintai ir yra apie jūsų sveikatą. Ką darote?
+    image:
+      src: media/shared/chatgpt/answer.svg
+      alt: „ChatGPT“ puslapis. Viršuje dešinėje – klausimas, po juo – atsakymas. Atsakymas apibrėžtas.
+    answers:
+      - text: Pasitikrinu pas gydytoją ar kitame patikimame šaltinyje.
+        right: true
+        why: DI kartais klysta, nors kalba užtikrintai.
+      - text: Darau, ką jis sako. Skamba užtikrintai.
+        why: Užtikrintas tonas dar nereiškia, kad atsakymas teisingas.
+  - question: Ką iš šių niekada negalima jam rašyti?
+    image:
+      src: media/shared/chatgpt/send.svg
+      alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
+    answers:
+      - text: Banko kortelės numerio.
+        right: true
+        why: Slaptažodžiai, kortelių numeriai ir asmens kodai į pokalbį niekada nerašomi.
+      - text: Klausimo apie kalkes virdulyje.
+        why: Kasdieniai klausimai – kaip tik tam jis ir skirtas.
+      - text: Klausimo su rašybos klaidomis.
+        why: Klaidos nesvarbu. DI vis tiek supranta.
