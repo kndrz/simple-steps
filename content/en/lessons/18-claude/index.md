@@ -39,7 +39,10 @@ group: ai
 title: Start with Claude
 summary: Open Claude, create a free account, ask by typing, by voice or with a photo. Then switch off training on your chats and learn to delete them.
 minutes: 20
-level: beginner
+level: confident
+ai-stage: ask
+teaches: [ai-account, ai-voice, ai-privacy-settings]
+uses: [email-address]
 reviewed: 2026-12-14
 short:
   - Claude is an AI app from the company Anthropic. It is free with an account. Open **claude.ai**.

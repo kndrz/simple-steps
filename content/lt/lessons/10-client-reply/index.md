@@ -6,7 +6,10 @@ group: work
 title: Mandagus ir greitas atsakymas klientui
 summary: Pikta, neaiški ar labai ilga kliento žinutė. DI paruošia atsakymą, jūs jį išsiunčiate.
 minutes: 10
-level: intermediate
+level: advanced
+ai-stage: create
+teaches: [ai-draft, copy-paste]
+uses: [ask-ai]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - Chats may be used to improve the model unless the setting is switched off, so personal details stay out:

@@ -6,7 +6,10 @@ group: safe
 title: "Is this a scam? Check a message or a call with AI"
 summary: A strange text message, email or call. Before you press or pay anything, get a second opinion in a minute.
 minutes: 10
-level: beginner
+level: confident
+ai-stage: check
+teaches: [ai-second-opinion, copy-paste]
+uses: [ask-ai, spot-scam]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # Pictures of the AI app (steps 3-5) are wordless drawings of a generic AI app (public/media/shared/ai/).

@@ -8,11 +8,14 @@
 id: 07-family-message
 status: published
 order: 7
-group: start
+group: talk
 title: A message to family or friends with AI's help
 summary: A greeting, a thank-you or a hard message. AI writes the first version, you decide what gets sent.
 minutes: 10
-level: intermediate
+level: advanced
+ai-stage: create
+teaches: [ai-draft, copy-paste]
+uses: [ask-ai]
 short:
   - Tell AI who the message is for and what you want to say, in your own words.
   - 'Ask: "Write a short, warm message."'

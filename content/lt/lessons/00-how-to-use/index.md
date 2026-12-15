@@ -2,11 +2,12 @@
 id: 00-how-to-use
 status: published
 order: 0
-group: start
+group: internet
 title: Kaip veikia ši svetainė
 summary: „Toliau“, „Atgal“, didesnis paveikslėlis ir ką daryti įstrigus. Po šios pamokos žinosite, kaip veikia visa svetainė.
 minutes: 5
-level: beginner
+level: start
+teaches: [this-website]
 short:
   - Viename ekrane – vienas žingsnis. **Toliau** veda pirmyn, **Atgal** – vienu žingsniu atgal.
   - Paveikslėlis per mažas? Paspauskite jį – atsivers per visą ekraną.

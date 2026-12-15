@@ -8,11 +8,13 @@
 id: 02-save-progress
 status: published
 order: 2
-group: start
+group: internet
 title: "Save your progress: log in here"
 summary: Carry on from another phone or computer. You log in with a 6-digit code from an email, with no password.
 minutes: 10
-level: beginner
+level: everyday
+teaches: [login-code]
+uses: [email-address]
 needs: emailCodeLogin
 short:
   - Your progress is already saved on this device, by itself. For that you need no account.

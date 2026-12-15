@@ -12,11 +12,13 @@
 id: 05-first-ai-question
 status: published
 order: 5
-group: start
+group: ai
 title: Pirmasis klausimas dirbtiniam intelektui
 summary: Kas yra dirbtinis intelektas (DI) ir kaip jo ko nors paklausti paprastais žodžiais. Jokių specialių komandų, jokio „teisingo“ būdo.
 minutes: 15
-level: beginner
+level: confident
+ai-stage: ask
+teaches: [ask-ai]
 short:
   - Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais, raštu arba balsu.
   - Atsidarykite DI programėlę, pavyzdžiui, ChatGPT, ir parašykite klausimą taip, kaip klaustumėte žmogaus.

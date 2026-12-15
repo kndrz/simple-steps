@@ -7,7 +7,10 @@ group: safe
 title: Ar tai sukčiai? Pasitikrinkite žinutę ar skambutį su DI
 summary: Keista SMS, el. laiškas ar skambutis. Prieš ką nors spausdami ar mokėdami per minutę gaukite antrą nuomonę.
 minutes: 10
-level: beginner
+level: confident
+ai-stage: check
+teaches: [ai-second-opinion, copy-paste]
+uses: [ask-ai, spot-scam]
 # Facts checked 2026-12-14 (Lithuania):
 # - Hang up, call the bank yourself on its official number, 112 for fraud: Lietuvos bankas and police,
 #   https://www.lb.lt/lt/naujienos/pradedama-kampanija-padek-rageli-raginama-nesuteikti-sukciams-progos

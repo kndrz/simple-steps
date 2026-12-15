@@ -6,7 +6,10 @@ group: work
 title: Sugedusios detalės ar klaidos kodo nuotrauka – paklauskite DI, kas tai
 summary: Nežinote, kaip vadinasi detalė ar ką reiškia kodas ekranėlyje? Nufotografuokite ir paklauskite.
 minutes: 10
-level: intermediate
+level: advanced
+ai-stage: ask
+teaches: [ai-photo]
+uses: [ask-ai]
 # Facts checked 2026-12-14:
 # - Photos are added with the "+" next to the message field; free accounts have a daily limit on uploads:
 #   OpenAI Help, https://help.openai.com/en/articles/8555545-file-uploads-faq and

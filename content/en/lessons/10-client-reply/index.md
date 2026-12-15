@@ -6,7 +6,10 @@ group: work
 title: Reply to a client politely and fast
 summary: An angry, vague or very long message from a client. AI drafts the answer, you send it.
 minutes: 10
-level: intermediate
+level: advanced
+ai-stage: create
+teaches: [ai-draft, copy-paste]
+uses: [ask-ai]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - Chats may be used to improve the model unless the setting is switched off, so personal details stay out:

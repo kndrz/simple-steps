@@ -12,11 +12,14 @@
 id: 06-letter-photo
 status: published
 order: 6
-group: start
+group: life
 title: Laiško nuotrauka – paklauskite DI
 summary: Nufotografuokite laišką ar sąskaitą ir paprašykite DI paprastais žodžiais paaiškinti, ko iš jūsų norima.
 minutes: 15
-level: intermediate
+level: advanced
+ai-stage: ask
+teaches: [ai-photo, ai-explain]
+uses: [ask-ai]
 short:
   - Uždenkite asmens kodą ir banko sąskaitos numerį, tada ryškiai nufotografuokite laišką.
   - 'Nusiųskite nuotrauką DI ir paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?“'

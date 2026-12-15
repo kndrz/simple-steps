@@ -24,12 +24,14 @@
 id: 20-browser-extensions
 status: published
 order: 20
-group: ai
+group: internet
 reviewed: 2026-12-14
 title: "Naršyklės plėtiniai: kaip įsidiegti saugiai"
 summary: Mažos papildomos programos naršyklei. Ką jos mato, kaip plėtinį patikrinti prieš diegiant ir kaip jį pašalinti.
 minutes: 15
-level: beginner
+level: confident
+teaches: [browser-extension]
+platforms: [windows, mac, chromebook]
 short:
   - Plėtinys – maža papildoma programa kompiuterio naršyklėje. Internetui ar DI naudoti plėtinių nereikia.
   - Daugelis plėtinių gali skaityti kiekvieną jūsų atidarytą puslapį. Plėtinį diekite tik tada, kai žinote, kam jo reikia.

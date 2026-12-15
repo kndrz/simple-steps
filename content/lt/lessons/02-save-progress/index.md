@@ -7,11 +7,13 @@
 id: 02-save-progress
 status: published
 order: 2
-group: start
+group: internet
 title: Išsaugokite pažangą – prisijunkite čia
 summary: Tęskite kitame telefone ar kompiuteryje. Prisijungsite 6 skaitmenų kodu iš el. laiško – be slaptažodžio.
 minutes: 10
-level: beginner
+level: everyday
+teaches: [login-code]
+uses: [email-address]
 needs: emailCodeLogin
 short:
   - Jūsų pažanga šiame įrenginyje išsaugoma savaime. Tam paskyros nereikia.

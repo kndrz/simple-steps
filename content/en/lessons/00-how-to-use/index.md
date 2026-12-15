@@ -2,11 +2,12 @@
 id: 00-how-to-use
 status: published
 order: 0
-group: start
+group: internet
 title: How this website works
 summary: Next, Back, a bigger picture and what to do when you are stuck. After this you know the whole website.
 minutes: 5
-level: beginner
+level: start
+teaches: [this-website]
 short:
   - One step per screen. **Next** moves on, **Back** goes one step back.
   - Picture too small? Press it and it opens on the whole screen.

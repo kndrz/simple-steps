@@ -14,11 +14,12 @@
 id: 01-email
 status: published
 order: 1
-group: start
+group: talk
 title: Susikurkite el. pašto dėžutę
 summary: Nemokamas el. pašto adresas per maždaug 20 minučių. Jo reikia sąskaitoms, prisijungimo kodams ir daugumai programėlių, taip pat dirbtinio intelekto programėlėms.
 minutes: 20
-level: beginner
+level: everyday
+teaches: [email-address]
 short:
   - El. pašto adresas – tai jūsų adresas internete. Į jį ateina sąskaitos, prisijungimo kodai ir laiškai.
   - Jis nemokamas. Sugalvojate vardą ir slaptažodį – ir adresas jūsų.

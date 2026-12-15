@@ -6,7 +6,10 @@ group: work
 title: "Photo of a broken part or an error code: ask AI what it is"
 summary: You do not know what the part is called, or what the code on the display means. Take a photo and ask.
 minutes: 10
-level: intermediate
+level: advanced
+ai-stage: ask
+teaches: [ai-photo]
+uses: [ask-ai]
 # Facts checked 2026-12-14:
 # - Photos are added with the "+" next to the message field; free accounts have a daily limit on uploads:
 #   OpenAI Help, https://help.openai.com/en/articles/8555545-file-uploads-faq

@@ -28,7 +28,9 @@ group: ai
 title: Which AI to choose
 summary: ChatGPT, Gemini, Claude or Copilot? A short, fair guide. Start with one, free, and change whenever you like.
 minutes: 10
-level: beginner
+level: confident
+ai-stage: understand
+teaches: [choose-ai-app]
 reviewed: 2026-12-14
 short:
   - For a beginner the four big AI apps do much the same. Pick one and start. You can change at any time.

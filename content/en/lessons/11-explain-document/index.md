@@ -6,7 +6,10 @@ group: work
 title: Ask AI to explain a document, a contract or a bill in simple words
 summary: Pages of small print. AI tells you in plain words what it says, what you must do and what to watch for.
 minutes: 15
-level: intermediate
+level: advanced
+ai-stage: ask
+teaches: [ai-explain]
+uses: [ask-ai, ai-photo]
 # Facts checked 2026-12-14:
 # - Photos are added with the "+" next to the message field: https://help.openai.com/en/articles/8555545-file-uploads-faq
 # - "Output may not always be accurate"; do not rely on it as the only source: https://openai.com/policies/eu-terms-of-use/

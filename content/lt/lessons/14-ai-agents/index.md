@@ -16,7 +16,10 @@ group: ai
 title: DI agentai – DI, kuris atlieka užduotis už jus
 summary: Kas yra DI agentas, kam jis praverčia ir trys taisyklės, kurios apsaugo jūsų pinigus ir duomenis.
 minutes: 15
-level: beginner
+level: advanced
+ai-stage: delegate
+teaches: [ai-agent]
+uses: [ask-ai, ai-limits]
 reviewed: 2026-12-14
 short:
   - DI agentas ne tik atsako. Jis pats atlieka darbą. Atidaro svetaines, spaudžia mygtukus ir pildo formas.

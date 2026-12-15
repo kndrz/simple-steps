@@ -7,11 +7,14 @@
 id: 07-family-message
 status: published
 order: 7
-group: start
+group: talk
 title: Žinutė artimiesiems ar draugams – padės DI
 summary: Sveikinimas, padėka ar nelengva žinutė. DI parašo pirmą variantą, o ką siųsti – sprendžiate jūs.
 minutes: 10
-level: intermediate
+level: advanced
+ai-stage: create
+teaches: [ai-draft, copy-paste]
+uses: [ask-ai]
 short:
   - Savais žodžiais pasakykite DI, kam skirta žinutė ir ką norite pasakyti.
   - 'Paprašykite: „Parašyk trumpą, šiltą žinutę.“'

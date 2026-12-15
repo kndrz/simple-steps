@@ -1,20 +1,37 @@
-# The groups of the lessons list, in the order they are shown.
-# A lesson joins a group with "group: <id>" in its front matter; inside a group, "order" decides.
-# Keep the ids the same in every language. icon is one of:
-# door-open, wrench, shield-check, book-open, lightbulb, house.
+# The tracks (topics) of the lessons, in the order they are shown.
+# A lesson joins a track with "group: <id>" in its front matter; inside a track, "order" decides.
+# A track without lessons is not shown. Keep the ids the same in every language. icon is one of:
+# monitor-smartphone, globe, message-circle, lightbulb, house, wrench, landmark, shield-check,
+# door-open, book-open.
 groups:
-  - id: start
-    title: First steps
-    summary: The basics, then your first questions to AI.
-    icon: door-open
+  - id: device
+    title: Your device
+    summary: Switch it on, find your way around, install an app.
+    icon: monitor-smartphone
+  - id: internet
+    title: The internet
+    summary: Websites, searching, and this website itself.
+    icon: globe
+  - id: talk
+    title: Stay in touch
+    summary: Email and messages to the people you know.
+    icon: message-circle
   - id: ai
     title: Get to know AI
     summary: What AI and agents are, which one to choose, how to start.
     icon: lightbulb
+  - id: life
+    title: Everyday life
+    summary: Letters, bills and whatever else a day brings.
+    icon: house
   - id: work
     title: Use AI for work
     summary: A broken part, a price quote, a client's message, a contract.
     icon: wrench
+  - id: services
+    title: Services and paperwork
+    summary: 'The bank, the doctor, public offices: getting it done online.'
+    icon: landmark
   - id: safe
     title: Stay safe
     summary: Passwords, scams and how to check a strange message.

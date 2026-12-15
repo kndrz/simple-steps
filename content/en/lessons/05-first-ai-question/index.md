@@ -11,11 +11,13 @@
 id: 05-first-ai-question
 status: published
 order: 5
-group: start
+group: ai
 title: Your first question to AI
 summary: What AI is and how to ask it something in plain words. No special commands, no right or wrong way.
 minutes: 15
-level: beginner
+level: confident
+ai-stage: ask
+teaches: [ask-ai]
 short:
   - AI (artificial intelligence) is a program you talk to in plain words, typed or spoken.
   - Open an AI app such as ChatGPT and write your question the way you would ask a person.

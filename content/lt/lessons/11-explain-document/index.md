@@ -6,7 +6,10 @@ group: work
 title: Dokumentas, sutartis ar sąskaita – DI paaiškins paprastais žodžiais
 summary: Keli puslapiai smulkaus šrifto. DI paprastai pasakys, kas ten parašyta, ką turite padaryti ir ko saugotis.
 minutes: 15
-level: intermediate
+level: advanced
+ai-stage: ask
+teaches: [ai-explain]
+uses: [ask-ai, ai-photo]
 # Facts checked 2026-12-14:
 # - Photos are added with the "+" next to the message field: https://help.openai.com/lt-lt/articles/8400551-chatgpt-image-inputs-faq
 # - "Output may not always be accurate"; do not rely on it as the only source: https://openai.com/policies/eu-terms-of-use/

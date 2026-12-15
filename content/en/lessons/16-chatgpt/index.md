@@ -32,7 +32,10 @@ group: ai
 title: Start with ChatGPT
 summary: Open ChatGPT, ask by typing, by voice or with a photo. Then switch off training on your chats and learn to delete them.
 minutes: 20
-level: beginner
+level: confident
+ai-stage: ask
+teaches: [ai-account, ai-voice, ai-privacy-settings]
+uses: [email-address]
 reviewed: 2026-12-14
 short:
   - ChatGPT is an AI app from the company OpenAI. Asking by typing is free. Open **chatgpt.com**.

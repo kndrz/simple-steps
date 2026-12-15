@@ -18,7 +18,10 @@ group: ai
 title: Kas yra dirbtinis intelektas ir kiek juo pasitikėti
 summary: Kas yra pokalbių DI, ką jis moka gerai, kur klysta ir ko jam niekada nerašyti.
 minutes: 15
-level: beginner
+level: confident
+ai-stage: understand
+teaches: [ai-limits, ai-private-data]
+uses: [ask-ai]
 reviewed: 2026-12-14
 short:
   - Pokalbių DI – tai programa, kuri atsako paprastais žodžiais. Tai ne žmogus, ir jūsų ji nepažįsta.

@@ -6,7 +6,8 @@ group: safe
 title: Saugūs slaptažodžiai
 summary: Kaip sugalvoti slaptažodį, kurį sunku atspėti ir lengva prisiminti, ir kur jį laikyti.
 minutes: 10
-level: beginner
+level: everyday
+teaches: [strong-password]
 # Facts checked 2026-12-14:
 # - Three random words, long beats complex: UK NCSC, https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/three-random-words
 # - Writing passwords down is fine if kept safe, out of sight, away from the computer: UK NCSC,

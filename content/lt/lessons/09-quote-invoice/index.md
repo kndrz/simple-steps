@@ -7,7 +7,10 @@ group: work
 title: Kainos pasiūlymas ar sąskaitos tekstas klientui su DI
 summary: Darbą ir kainą žinote. DI iš jūsų užrašų padarys aiškų tekstą, kurį klientas supras.
 minutes: 15
-level: intermediate
+level: advanced
+ai-stage: create
+teaches: [ai-draft, copy-paste]
+uses: [ask-ai]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - Lithuania: the tax office (VMI) answers tax questions by phone 1882:

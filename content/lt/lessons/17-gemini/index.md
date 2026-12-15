@@ -32,7 +32,10 @@ group: ai
 title: Pradėkite su „Gemini“
 summary: Atsidarykite „Gemini“ su savo „Google“ paskyra, klauskite raštu, balsu ar su nuotrauka. Tada išjunkite DI mokymą iš savo pokalbių ir išmokite juos ištrinti.
 minutes: 20
-level: beginner
+level: confident
+ai-stage: ask
+teaches: [ai-account, ai-voice, ai-privacy-settings]
+uses: [email-address]
 reviewed: 2026-12-14
 short:
   - „Gemini“ – bendrovės „Google“ DI programėlė. Su „Google“ paskyra ji nemokama. Atsidarykite **gemini.google.com**.

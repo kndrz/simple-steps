@@ -30,7 +30,10 @@ group: ai
 title: Start with Gemini
 summary: Open Gemini with your Google account, ask by typing, by voice or with a photo. Then switch off training on your chats and learn to delete them.
 minutes: 20
-level: beginner
+level: confident
+ai-stage: ask
+teaches: [ai-account, ai-voice, ai-privacy-settings]
+uses: [email-address]
 reviewed: 2026-12-14
 short:
   - Gemini is an AI app from the company Google. It is free with a Google account. Open **gemini.google.com**.

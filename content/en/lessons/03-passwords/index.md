@@ -6,7 +6,8 @@ group: safe
 title: Safe passwords
 summary: How to make a password that is hard to guess and easy to remember, and where to keep it.
 minutes: 10
-level: beginner
+level: everyday
+teaches: [strong-password]
 # Facts checked 2026-12-14:
 # - Three random words, long beats complex: UK NCSC, https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/three-random-words
 # - Writing passwords down is fine if kept safe, out of sight, away from the computer: UK NCSC,

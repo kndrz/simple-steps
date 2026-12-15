@@ -198,11 +198,26 @@ must(
 );
 must(/href="\/pasos\/lessons\/" data-skip/.test(read('start/index.html')), 'the start question cannot be skipped');
 must(existsSync(join(dist, 'who/index.html')), 'no "who is learning" page');
-// Groups and short versions come from content/es/ (copied from the English template).
+// Tracks and short versions come from content/es/ (copied from the English template). A track
+// without lessons is not shown.
 const groups = parse(readFileSync(join(work, 'content/es/groups.yaml'), 'utf8')).groups;
+const usedTracks = new Set(
+  readdirSync(join(work, 'content/es/lessons')).map(
+    (id) => readFileSync(join(work, 'content/es/lessons', id, 'index.md'), 'utf8').match(/^group: (\S+)$/m)?.[1],
+  ),
+);
+must(
+  groups.some((g) => usedTracks.has(g.id)),
+  'no track of content/es/groups.yaml has lessons',
+);
 for (const g of groups) {
-  must(read('lessons/index.html').includes(`id="group-${g.id}"`), `lessons list lacks the group "${g.id}"`);
-  must(read('index.html').includes(g.title), `home does not name the group "${g.title}"`);
+  const listed = read('lessons/index.html').includes(`id="group-${g.id}"`);
+  if (usedTracks.has(g.id)) {
+    must(listed, `lessons list lacks the track "${g.id}"`);
+    must(read('index.html').includes(g.title), `home does not name the track "${g.title}"`);
+  } else {
+    must(!listed, `lessons list shows the track "${g.id}", which has no lessons`);
+  }
 }
 must(
   (read('index.html').match(/data-home-lesson/g) ?? []).length === readdirSync(join(work, 'content/es/lessons')).length,

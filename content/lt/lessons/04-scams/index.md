@@ -7,7 +7,8 @@ group: safe
 title: Sukčiai Lietuvoje – kaip juos atpažinti
 summary: Netikros SMS apie siuntinius, skambučiai „iš banko“ ar „iš Sodros“ ir „artimasis pateko į bėdą“. Kaip atpažinti ir ką daryti.
 minutes: 15
-level: beginner
+level: start
+teaches: [spot-scam]
 # Facts checked 2026-12-14 (Lithuania):
 # - Hang up, share no data, call the bank yourself on its official number; 112 for fraud; typical patterns
 #   (fake officials, "safe account", app installs, investment and romance scams): Lietuvos bankas, police and

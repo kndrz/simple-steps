@@ -1,20 +1,37 @@
-# Pamokų sąrašo grupės – tokia tvarka, kokia jos rodomos.
-# Pamoka priskiriama grupei eilute „group: <id>“; grupės viduje tvarką lemia „order“.
-# id visose kalbose turi būti tie patys. icon – vienas iš:
-# door-open, wrench, shield-check, book-open, lightbulb, house.
+# Pamokų temos – tokia tvarka, kokia jos rodomos.
+# Pamoka priskiriama temai eilute „group: <id>“; temos viduje tvarką lemia „order“.
+# Tema be pamokų nerodoma. id visose kalbose turi būti tie patys. icon – vienas iš:
+# monitor-smartphone, globe, message-circle, lightbulb, house, wrench, landmark, shield-check,
+# door-open, book-open.
 groups:
-  - id: start
-    title: Pirmieji žingsniai
-    summary: Pagrindai ir pirmieji klausimai dirbtiniam intelektui.
-    icon: door-open
+  - id: device
+    title: Jūsų įrenginys
+    summary: Įjungti, susigaudyti, įsidiegti programėlę.
+    icon: monitor-smartphone
+  - id: internet
+    title: Internetas
+    summary: Svetainės, paieška ir pati ši svetainė.
+    icon: globe
+  - id: talk
+    title: Bendravimas
+    summary: El. paštas ir žinutės pažįstamiems žmonėms.
+    icon: message-circle
   - id: ai
     title: Pažinkite DI
     summary: Kas yra DI ir agentai, kurį pasirinkti ir kaip pradėti.
     icon: lightbulb
+  - id: life
+    title: Kasdieniai reikalai
+    summary: Laiškai, sąskaitos ir visa kita, ką atneša diena.
+    icon: house
   - id: work
     title: Dirbtinis intelektas darbui
     summary: Sugedusi detalė, kainos pasiūlymas, kliento žinutė, sutartis.
     icon: wrench
+  - id: services
+    title: Paslaugos ir dokumentai
+    summary: Bankas, gydytojas, valstybės įstaigos – viskas internetu.
+    icon: landmark
   - id: safe
     title: Saugumas
     summary: Slaptažodžiai, sukčiai ir kaip pasitikrinti įtartiną žinutę.

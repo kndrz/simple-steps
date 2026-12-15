@@ -40,7 +40,10 @@ group: ai
 title: Start with Copilot
 summary: Open Microsoft Copilot, ask by typing, by voice or with a photo. Then switch off what it keeps about you and learn to delete your chats.
 minutes: 20
-level: beginner
+level: confident
+ai-stage: ask
+teaches: [ai-account, ai-voice, ai-privacy-settings]
+uses: [email-address]
 reviewed: 2026-12-14
 short:
   - Copilot is an AI app from the company Microsoft. Asking by typing is free. Open **copilot.microsoft.com**.

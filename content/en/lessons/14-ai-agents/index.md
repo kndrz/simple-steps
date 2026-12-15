@@ -18,7 +18,10 @@ group: ai
 title: 'AI agents: AI that does tasks for you'
 summary: What an AI agent is, what it is useful for, and three rules that keep your money and your data safe.
 minutes: 15
-level: beginner
+level: advanced
+ai-stage: delegate
+teaches: [ai-agent]
+uses: [ask-ai, ai-limits]
 reviewed: 2026-12-14
 short:
   - An AI agent does not only answer. It does the job itself. It opens websites, presses buttons and fills in forms.

@@ -17,7 +17,10 @@ group: ai
 title: What AI is and how far to trust it
 summary: What a chat AI is, what it does well, where it goes wrong and what never to type into it.
 minutes: 15
-level: beginner
+level: confident
+ai-stage: understand
+teaches: [ai-limits, ai-private-data]
+uses: [ask-ai]
 reviewed: 2026-12-14
 short:
   - A chat AI is a program that answers in plain words. It is not a person, and it does not know you.

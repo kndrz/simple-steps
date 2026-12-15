@@ -6,7 +6,8 @@ group: safe
 title: Spotting scams
 summary: Fake parcel messages, calls "from your bank" and "a relative in trouble". How to spot them and what to do.
 minutes: 15
-level: beginner
+level: start
+teaches: [spot-scam]
 # Translating: steps 2, 7 and 8 have a tip that starts with "Adapt for your country". Replace each
 # one with the facts of your country (who scammers pretend to be, the app people confirm payments
 # with, where to report a scam). Check them with official sources and list the sources here.

@@ -24,12 +24,14 @@
 id: 20-browser-extensions
 status: published
 order: 20
-group: ai
+group: internet
 reviewed: 2026-12-14
 title: "Browser extensions: add one safely"
 summary: Small extra programs for your browser. What they can see, how to check one before you add it, and how to remove it.
 minutes: 15
-level: beginner
+level: confident
+teaches: [browser-extension]
+platforms: [windows, mac, chromebook]
 short:
   - An extension is a small extra program inside the browser on your computer. You need none to use the internet or AI.
   - Many extensions can read every page you open. Add one only when you know what you need it for.

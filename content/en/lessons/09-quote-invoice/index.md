@@ -6,7 +6,10 @@ group: work
 title: Write a price quote or invoice text for a client with AI
 summary: You know the job and the price. AI turns your notes into a clear text a client can read.
 minutes: 15
-level: intermediate
+level: advanced
+ai-stage: create
+teaches: [ai-draft, copy-paste]
+uses: [ask-ai]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # Pictures of the AI app (steps 2, 3, 5, 6) are wordless drawings of a generic AI app (public/media/shared/ai/).

@@ -41,9 +41,10 @@ describe.each(langs)('content/%s', (lang) => {
     expect(existsSync(`locales/${lang}.json`)).toBe(true);
   });
 
-  it('lessons are valid, ids match folder names, order is unique, the group exists', () => {
+  it('lessons are valid, ids match folder names, order is unique, the track and the level exist', () => {
     const orders = new Set<number>();
     const groups = groupsOf(lang).map((g) => g.id);
+    const levels = levelsOf(lang).levels.map((l) => l.id);
     for (const f of files(lang, 'lessons')) {
       const { data } = read(`content/${lang}/lessons/${f}`);
       const lesson = lessonSchema.parse(data);
@@ -51,6 +52,7 @@ describe.each(langs)('content/%s', (lang) => {
       expect(orders.has(lesson.order), `${f}: order ${lesson.order} used twice`).toBe(false);
       orders.add(lesson.order);
       expect(groups, `${f}: group "${lesson.group}" is not in content/${lang}/groups.yaml`).toContain(lesson.group);
+      expect(levels, `${f}: level "${lesson.level}" is not in content/${lang}/levels.yaml`).toContain(lesson.level);
       for (const step of lesson.steps) {
         for (const p of [step.image?.src, step.video?.mp4, step.video?.webm, step.video?.captions, step.video?.poster]) {
           if (p) expect(existsSync(`public/${p}`), `${f}: public/${p} missing`).toBe(true);
@@ -186,7 +188,7 @@ describe('lesson layout', () => {
 });
 
 describe('fork rules', () => {
-  it('lt and en ship the same lessons, pages and emails, in the same groups', () => {
+  it('lt and en ship the same lessons, pages and emails, in the same tracks', () => {
     for (const kind of ['lessons', 'pages']) expect(files('en', kind)).toEqual(files('lt', kind));
     expect(readdirSync('content/en/emails').sort()).toEqual(readdirSync('content/lt/emails').sort());
     expect(groupsOf('en').map((g) => g.id)).toEqual(groupsOf('lt').map((g) => g.id));
