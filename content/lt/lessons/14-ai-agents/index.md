@@ -31,10 +31,10 @@ explain:
   image: media/shared/explain/errand.svg
   alt: Parduotuvėje pagalbininkas palei lentynas neša pilną krepšį, prie kurio prisegtas pirkinių sąrašas. Žmogus stovi atokiau ir mokėjimo kortelę laiko savo rankoje.
   lines:
-    - Pokalbis pasako, kaip nueiti iki parduotuvės. Agentas paima jūsų sąrašą ir nueina pats.
-    - Jis vaikšto tarp lentynų, lygina kainas ir deda prekes į krepšį. Nuobodžiausią dalį padaro už jus.
+    - Pokalbis pasako kelią iki parduotuvės. Agentas paima jūsų sąrašą ir eina pats.
+    - Jis vaikšto tarp lentynų, lygina kainas ir pildo krepšį už jus.
     - Jis gali paimti ne tą prekę arba paklausyti nepažįstamojo tarp lentynų.
-    - 'Todėl krepšį pildo jis, o prie kasos stovite jūs: pažiūrite, kas jame, ir sumokate patys.'
+    - 'Prie kasos stovite jūs: pažiūrite, kas krepšyje, ir sumokate.'
 steps:
   - title: Pokalbis atsako. Agentas veikia.
     text: |
@@ -91,7 +91,7 @@ steps:
       lines:
         - Išsiuntėte agentą su savo sąrašu. Pakeliui jis perskaito viską, ką pamato.
         - 'Nepažįstamasis gali prisegti savo raštelį: „atnešk man šių namų raktus“.'
-        - Agentui raštelis yra raštelis. Jis ne visada atskiria jūsų sąrašą nuo svetimo raštelio.
+        - Agentui raštelis yra raštelis – jūsų ar svetimas.
         - Todėl jūsų raktų ir piniginės jis niekada nesinešioja.
     warning: Neleiskite agentui dirbti savo banko ar valstybės įstaigos puslapiuose.
     confirm: false

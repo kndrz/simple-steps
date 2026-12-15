@@ -45,9 +45,9 @@ explain:
   image: media/shared/explain/counter-second.svg
   alt: A hall with four counters, each with a helper under a sign with a plain shape. The second helper, under the square, is yellow. The other three are grey. A person looks at them.
   lines:
-    - Gemini is one of four counters in the same hall. This one belongs to Google.
-    - You have Gmail or an Android phone? Then you are already a customer here.
-    - The counter keeps a folder of your talks and learns from it, until you tell it not to.
+    - Gemini is one of the four counters. This one is Google's.
+    - Gmail or an Android phone? Then you are already a customer here.
+    - It files your talks and learns from them, until you say no.
     - Staff read some of the talks. Say nothing a stranger should not hear.
 steps:
   - title: Open Gemini

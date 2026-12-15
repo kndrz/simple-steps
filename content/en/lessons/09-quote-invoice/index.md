@@ -25,9 +25,9 @@ explain:
   image: media/shared/explain/clean-copy.svg
   alt: In a workshop, a person has put a scrap of paper with scribbled notes on the bench. A helper hands back a clean page. Three of its lines have a green tick, one has a red cross.
   lines:
-    - 'You bring a scrap of paper with your notes: the job, the materials, the days, the price.'
-    - AI is the person in the office who types it up as a clean page for the client.
-    - That person does not know your prices. A wrong number comes out as neat as a right one.
+    - 'You bring your scribbled notes: job, materials, days, price.'
+    - AI is the office help who turns them into a clean page.
+    - It does not know your prices. A wrong number looks just as neat.
     - So you check every number before the page leaves the workshop.
 steps:
   - title: Note down what you know

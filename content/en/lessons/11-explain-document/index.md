@@ -28,10 +28,10 @@ explain:
   image: media/shared/explain/small-print.svg
   alt: A long page of small print stands between a person and a helper. The helper holds a magnifying glass over two lines. The person holds a pen and has not signed yet.
   lines:
-    - It is like taking along someone who reads small print fast and never gets tired of it.
-    - 'They go through every page and point: a fee here, a deadline there, a fine if you are late.'
-    - They can point at the wrong line, or miss one. Find each clause on the paper yourself.
-    - You hold the pen. For a loan or a home, take a lawyer along as well.
+    - Like bringing along someone who reads small print fast and never tires.
+    - 'They point it out: a fee here, a deadline there, a late fine.'
+    - They can point wrong or miss a line. Find each clause yourself.
+    - The pen stays yours. For a loan or a home, bring a lawyer.
 steps:
   - title: Cover your personal details
     text: |

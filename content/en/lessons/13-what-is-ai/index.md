@@ -30,12 +30,12 @@ short:
   - Never type passwords, card numbers or ID numbers into it.
 explain:
   image: media/shared/explain/well-read-stranger.svg
-  alt: 'A person and a helper sit at a table. The helper talks: two of its three lines have a green tick, one a red cross. At the next table someone writes it all down.'
+  alt: A person and a helper at a table. Beside the helper, a pile of books. Of its three lines, two have a green tick, one a red cross. At the next table, someone takes notes.
   lines:
-    - AI is like a stranger at your table who has read almost everything.
+    - AI is a stranger at your table who has read almost everything.
     - 'Good company for words: explaining, writing, translating, ideas.'
-    - This stranger never says "I do not know". A wrong answer sounds exactly as sure as a right one.
-    - And someone at the next table writes down what you say. So no passwords and no card numbers.
+    - It never says "I do not know". Wrong answers sound just as sure.
+    - Someone at the next table takes notes. So no passwords or card numbers.
 steps:
   - title: A program you talk to
     text: |
@@ -63,8 +63,8 @@ steps:
       alt: A helper plays a guitar and does not look at the music stand behind it. A person listens. Of three notes in the air, two have a green tick and one a red cross.
       lines:
         - AI answers the way a practised musician plays by ear.
-        - It has heard so many tunes that it knows what usually comes next, note by note.
-        - It does not read from the sheet. Most of the time the tune is right.
+        - It has heard so many tunes it knows the likely next note.
+        - It does not read the sheet. Mostly, the tune is right.
         - A wrong note is played just as surely as the right ones.
     tip: Many AI apps can also search the internet while they answer. Then they show links, and you can check where the answer comes from.
     confirm: false

@@ -47,10 +47,10 @@ explain:
   image: media/shared/explain/counter-first.svg
   alt: A hall with four counters, each with a helper under a sign with a plain shape. The first helper, under the circle, is yellow. The other three are grey. A person looks at them.
   lines:
-    - ChatGPT is one of four counters in the same hall. It is the best known one.
-    - You can often ask here without giving your name. Then there is no folder of your talks.
-    - With a free account the counter keeps such a folder, so you can carry on later.
-    - It also learns from that folder, until you tell it not to. This lesson shows where.
+    - 'ChatGPT is one of four counters in the hall: the best known.'
+    - You can often ask here without a name. Then no folder is kept.
+    - With a free account it keeps a folder, so you can carry on.
+    - It learns from that folder until you say no. This lesson shows where.
 steps:
   - title: Open ChatGPT
     text: |

@@ -27,9 +27,9 @@ explain:
   alt: Three people in a row. The first speaks in a spiky speech bubble. The helper in the middle passes it on to the third in a smooth bubble with neat lines.
   lines:
     - AI is an interpreter between you and the client.
-    - 'You say it the way you would in the workshop: Thursday, not sooner, same price.'
-    - The interpreter says the same thing politely. What is said is still your decision.
-    - An interpreter can add a word you never said. Read the reply before it goes out.
+    - 'You say it workshop-style: Thursday, not sooner, same price.'
+    - The interpreter says it politely. What is said is still your call.
+    - It may add a word you never said. Read the reply before sending.
 steps:
   - title: Copy the client's message
     text: |

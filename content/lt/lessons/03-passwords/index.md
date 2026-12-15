@@ -24,9 +24,9 @@ explain:
   image: media/shared/explain/own-keys.svg
   alt: Trys durys, kiekvienos turi savo, kitokį raktą. Kažkas nukopijavo vieną raktą ir atidarė trečias duris. Kitos dvejos durys lieka užrakintos ir pažymėtos žaliomis varnelėmis.
   lines:
-    - Slaptažodis – tai raktas. El. paštas, bankas ir kiekviena kita paskyra – durys.
-    - Jei visoms durims tinka vienas raktas, užtenka vienos kopijos, ir atsidaro visos.
-    - Kai kiekvienos durys turi savo raktą, vagis su viena kopija įeina tik pro vienas.
+    - Slaptažodis – tai raktas. El. paštas ir bankas – durys.
+    - Jei visoms durims tinka vienas raktas, viena kopija atidaro visas.
+    - Kiekvienoms durims savas raktas – vagis su kopija įeis tik pro vienas.
     - Kuo ilgesnis raktas, tuo sunkiau jį nukopijuoti.
 steps:
   - title: Stiprus slaptažodis yra ilgas
@@ -89,7 +89,7 @@ steps:
       lines:
         - Tai antras užraktas ant tų pačių durų.
         - Jo raktas kaskart naujas ir ateina tik į jūsų telefoną.
-        - Vagis, nukopijavęs slaptažodį, atrakina pirmą užraktą ir vis tiek lieka už durų.
+        - Vagis su jūsų slaptažodžiu atrakina pirmą užraktą – ir lieka už durų.
     tip: Nustatymuose tai gali vadintis „patvirtinimas dviem veiksmais“ arba „dviejų veiksnių autentifikavimas“. Tai tas pats.
     warning: Kodo iš žinutės niekam nesakykite. Jį įrašote tik patys ir tik ten, kur patys jungiatės.
   - title: Slaptažodžio niekas neturi prašyti

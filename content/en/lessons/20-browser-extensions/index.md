@@ -40,12 +40,12 @@ short:
   - 'You no longer use it? Remove it: the puzzle button, the three dots next to its name, then **Remove from Chrome**.'
 explain:
   image: media/shared/explain/toolbox.svg
-  alt: A person stands by an open toolbox with a hammer and a screwdriver in it. Someone else holds out one more tool, a yellow spanner.
+  alt: A blue toolbox stands on the floor with a hammer and a screwdriver in it. A person stands on one side. On the other, someone else holds out one more tool, a yellow spanner.
   lines:
-    - Your browser is a full toolbox. An extension is one more tool, made by someone else.
+    - Your browser is your toolbox. An extension is a tool from someone else.
     - A good one saves work. The job gets done without it too.
-    - 'Unlike a hammer, this tool can watch you: many extensions read every page you open.'
-    - So get it from the proper shop, check who made it, and take out the ones you never use.
+    - 'Unlike a hammer, it can watch: many read every page you open.'
+    - Get it from the proper shop. Check who made it. Remove unused ones.
 steps:
   - title: What an extension is
     text: |

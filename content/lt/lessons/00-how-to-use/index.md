@@ -19,7 +19,7 @@ explain:
   alt: Žmogus stovi ant akmens upelyje. Du akmenys už jo pažymėti žaliomis varnelėmis. Akmuo po žmogumi – geltonas. Priekyje – dar vienas akmuo ir kitas krantas.
   lines:
     - Pamoka – tarsi akmenų takas per upelį.
-    - Stovite ant vieno akmens. Ženkite pirmyn, kai būsite pasiruošę, o grįžti atgal galite bet kada.
+    - Po vieną akmenį. Pirmyn – kai būsite pasiruošę, atgal – bet kada.
     - Niekas nematuoja laiko ir niekas nelaukia už nugaros.
     - Išeisite pusiaukelėje – grįžę rasite savo akmenį pažymėtą.
 steps:

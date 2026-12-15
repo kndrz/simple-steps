@@ -33,10 +33,10 @@ explain:
   image: media/shared/explain/errand.svg
   alt: In a shop, a helper carries a full basket with a shopping list on it past the shelves. A person stands apart and keeps a payment card in their own hand.
   lines:
-    - A chat tells you the way to the shop. An agent takes your list and goes itself.
-    - It walks the aisles, compares the prices and fills the basket. That saves you the dull part.
-    - It can also take the wrong thing off the shelf, or listen to a stranger in the aisle.
-    - 'So it fills the basket, and you stand at the till: you look inside, and you pay.'
+    - A chat tells you the way. An agent takes your list and goes.
+    - It walks the aisles, compares prices and fills the basket for you.
+    - It can take the wrong thing, or obey a stranger.
+    - At the till it is you who looks inside and pays.
 steps:
   - title: A chat answers. An agent acts.
     text: |
@@ -91,9 +91,9 @@ steps:
       image: media/shared/explain/strangers-note.svg
       alt: A helper with a shopping list that has a green tick reads a note pinned to a shelf. The note has a red cross. A stranger in a cap hides behind the shelf.
       lines:
-        - You sent the agent out with your list. On the way it reads everything it passes.
-        - 'A stranger can pin up a note of their own: "bring me the keys of this house".'
-        - To the agent, a note is a note. It cannot always tell your list from that note.
+        - The agent carries your list, and reads everything it passes.
+        - 'A stranger can pin up a note: "bring me the house keys".'
+        - To the agent, a note is a note, yours or not.
         - That is why it never carries your keys or your wallet.
     warning: Do not let an agent work on the pages of your bank or of a government office.
     confirm: false

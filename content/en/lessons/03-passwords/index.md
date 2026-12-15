@@ -23,9 +23,9 @@ explain:
   image: media/shared/explain/own-keys.svg
   alt: Three doors, each with its own key that looks different. Someone copied one key and opened the third door. The other two doors stay locked and have green ticks.
   lines:
-    - A password is a key. Your email, your bank and every other account are doors.
-    - If one key fits every door, a single copy opens them all.
-    - With a different key for each door, a thief with one copy gets through one door only.
+    - A password is a key. Your email and your bank are doors.
+    - If one key fits every door, one copy opens them all.
+    - 'A key per door: a thief with one copy gets one door.'
     - The longer the key, the harder it is to copy.
 steps:
   - title: A strong password is a long one
@@ -87,8 +87,8 @@ steps:
       alt: A door with two padlocks. Someone holds a copied key, and the first padlock is open. The second padlock stays closed, because its key is in the owner's phone.
       lines:
         - It is a second lock on the same door.
-        - The key to it is new every time, and it comes only to your phone.
-        - A thief who copied your password opens the first lock and still stands outside.
+        - Its key is new every time and comes only to your phone.
+        - A thief with your password opens the first lock and stays outside.
     tip: In the settings this may be called "2-step verification" or "two-factor authentication". It is the same thing.
     warning: Never tell anyone the code from the message. Only you type it, and only where you are signing in yourself.
   - title: Nobody should ask for your password

@@ -58,10 +58,10 @@ explain:
   image: media/shared/explain/counter-fourth.svg
   alt: Salė su keturiais langeliais, už kiekvieno – pagalbininkas po ženklu su paprasta figūra. Ketvirtasis, po rombu, yra geltonas. Kiti trys – pilki. Žmogus žiūri į juos.
   lines:
-    - „Copilot“ – vienas iš keturių langelių toje pačioje salėje. Šis priklauso „Microsoft“.
+    - „Copilot“ – vienas iš keturių langelių. Šis priklauso „Microsoft“.
     - Į paprastus klausimus jis atsako neklausdamas, kas esate.
-    - Jungiatės prie „Windows“ ar „Outlook“? Vadinasi, čia jau esate klientas, ir langelis saugo jūsų pokalbius.
-    - Jis dar užsirašo šį tą apie jus, o reklama naudojasi jūsų pokalbiais. Abu dalykus galima išjungti.
+    - Jungiatės prie „Windows“ ar „Outlook“? Langelis jau saugo jūsų pokalbius.
+    - Užrašai apie jus, reklama iš jūsų pokalbių – abu galima išjungti.
 steps:
   - title: Atsidarykite „Copilot“
     text: |

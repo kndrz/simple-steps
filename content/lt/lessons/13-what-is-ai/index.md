@@ -31,12 +31,12 @@ short:
   - Niekada nerašykite jam slaptažodžių, kortelės numerių ar asmens kodo.
 explain:
   image: media/shared/explain/well-read-stranger.svg
-  alt: 'Žmogus ir pagalbininkas sėdi prie stalo. Pagalbininkas kalba: dvi iš trijų jo eilučių pažymėtos žalia varnele, viena – raudonu kryžiuku. Prie gretimo stalo kažkas viską užsirašo.'
+  alt: Žmogus ir pagalbininkas prie stalo. Šalia pagalbininko – krūva knygų. Iš trijų jo eilučių dvi pažymėtos žalia varnele, viena – raudonu kryžiuku. Prie gretimo stalo kažkas užsirašinėja.
   lines:
     - DI – tarsi nepažįstamasis prie jūsų stalo, perskaitęs beveik viską.
     - 'Gera kompanija, kai reikia žodžių: paaiškinti, parašyti, išversti, sugalvoti.'
-    - Jis niekada nesako „nežinau“. Klaidingas atsakymas skamba lygiai taip pat užtikrintai kaip teisingas.
-    - O prie gretimo stalo kažkas užsirašo, ką sakote. Todėl jokių slaptažodžių ir kortelės numerių.
+    - Jis niekada nesako „nežinau“. Klaidingas atsakymas skamba taip pat užtikrintai.
+    - Prie gretimo stalo kažkas užsirašinėja. Todėl jokių slaptažodžių ir kortelių numerių.
 steps:
   - title: Programa, su kuria kalbatės
     text: |

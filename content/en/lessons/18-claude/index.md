@@ -54,10 +54,10 @@ explain:
   image: media/shared/explain/counter-third.svg
   alt: A hall with four counters, each with a helper under a sign with a plain shape. The third helper, under the triangle, is yellow. The other three are grey. A person looks at them.
   lines:
-    - Claude is one of four counters in the same hall. This one belongs to the company Anthropic.
-    - It serves only people who have signed up, with an email address and a mobile phone.
-    - The counter keeps a folder of your talks, so you can carry on later.
-    - Whether it learns from that folder is a switch. Check it on the first day.
+    - Claude is one of the four counters. This one is Anthropic's.
+    - It serves only people signed up with an email and a mobile number.
+    - It keeps a folder of your talks, so you can carry on.
+    - Learning from that folder is a switch. Check it on day one.
 steps:
   - title: Open Claude
     text: |

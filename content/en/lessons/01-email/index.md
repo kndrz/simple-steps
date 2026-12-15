@@ -31,9 +31,9 @@ explain:
   alt: A wall of letter boxes. One is yellow, has a blue name plate and a letter in its slot. A person stands beside it with a key. Someone else brings another letter.
   lines:
     - An email address is a letter box with your name on it.
-    - 'Anyone who knows the address can drop something in: a bill, a login code, a message from a friend.'
+    - Anyone with the address can drop in a bill, a code, a letter.
     - Only you have the key. That key is your password.
-    - 'Move house or change your phone: the box stays where it is, and it stays yours.'
+    - 'New home or new phone: the box stays, and it stays yours.'
 steps:
   - title: Open the Gmail page
     text: |

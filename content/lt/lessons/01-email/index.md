@@ -30,9 +30,9 @@ explain:
   alt: Pašto dėžučių siena. Viena dėžutė geltona, su mėlyna vardo lentele ir laišku plyšyje. Šalia stovi žmogus su raktu. Kitas žmogus atneša dar vieną laišką.
   lines:
     - El. pašto adresas – tai pašto dėžutė su jūsų vardu.
-    - 'Kas žino adresą, gali į ją ką nors įmesti: sąskaitą, prisijungimo kodą, draugo laišką.'
+    - Kas žino adresą, gali įmesti sąskaitą, kodą ar draugo laišką.
     - Raktą turite tik jūs. Tas raktas – jūsų slaptažodis.
-    - Persikraustysite ar pasikeisite telefoną – dėžutė liks ten pat ir liks jūsų.
+    - Nauji namai ar naujas telefonas – dėžutė lieka ta pati ir jūsų.
 steps:
   - title: Atidarykite „Gmail“ puslapį
     text: |

@@ -23,11 +23,11 @@ short:
   - Type the code only on this website. Never tell it to anyone, whoever asks.
 explain:
   image: media/shared/explain/same-bookmark.svg
-  alt: A person stands between two tables. On each table stands an open book, and both books have the same yellow bookmark in the same place.
+  alt: Two open books on two stands. Both have the same yellow bookmark in the same place, joined by a dotted line. Between them, a person holds an envelope.
   lines:
-    - Your progress is a bookmark. It already sits in the book you read here, on this device.
-    - Log in, and the same bookmark is in the book on any other phone or computer.
-    - The website finds your bookmark by your email address. It needs no password for that.
+    - Your progress is a bookmark in the book you read here.
+    - 'Log in on another phone or computer: the same bookmark is there.'
+    - The website finds it by your email address. No password needed.
 steps:
   - title: Your progress is already saved on this device
     text: |

@@ -29,8 +29,8 @@ explain:
   alt: A person asks a question at a counter. A helper in front of full bookshelves hands over three answers. Two have a green tick, one has a red cross.
   lines:
     - AI is like a helper who has read a whole library.
-    - You ask in your own words. It answers at once, in plain words too.
-    - It answers from what it remembers. Now and then an answer is wrong, and it sounds just as sure.
+    - You ask in your own words; it answers at once, plainly.
+    - It answers from memory. Sometimes it is wrong, and sounds just as sure.
     - So check anything that matters in a second place.
 steps:
   - title: Open ChatGPT

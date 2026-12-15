@@ -40,12 +40,12 @@ short:
   - 'Nebenaudojate? Pašalinkite: mygtukas su dėlionės detale, trys taškai šalia pavadinimo, tada **Pašalinti iš „Chrome“**.'
 explain:
   image: media/shared/explain/toolbox.svg
-  alt: Žmogus stovi prie atidarytos įrankių dėžės, kurioje – plaktukas ir atsuktuvas. Kitas žmogus tiesia dar vieną įrankį – geltoną veržliaraktį.
+  alt: Ant grindų stovi mėlyna įrankių dėžė su plaktuku ir atsuktuvu. Iš vienos pusės stovi žmogus. Iš kitos kitas žmogus tiesia dar vieną įrankį – geltoną veržliaraktį.
   lines:
-    - Naršyklė – pilna įrankių dėžė. Plėtinys – dar vienas įrankis, pagamintas kažkieno kito.
+    - Naršyklė – jūsų įrankių dėžė. Plėtinys – įrankis iš kažkieno kito.
     - Geras įrankis sutaupo darbo. Bet darbą padarysite ir be jo.
-    - 'Kitaip nei plaktukas, šis įrankis gali jus stebėti: daugelis plėtinių skaito kiekvieną atidarytą puslapį.'
-    - Todėl imkite jį iš tikros parduotuvės, pažiūrėkite, kas jį pagamino, ir išimkite tuos, kurių nenaudojate.
+    - 'Kitaip nei plaktukas, šis įrankis gali jus stebėti: daugelis skaito kiekvieną atidarytą puslapį.'
+    - Imkite jį iš tikros parduotuvės, žiūrėkite, kas pagamino, ir išimkite nenaudojamus.
 steps:
   - title: Kas yra plėtinys
     text: |

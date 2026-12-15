@@ -22,11 +22,11 @@ short:
   - Kodą įveskite tik šioje svetainėje. Niekam jo nesakykite, kad ir kas prašytų.
 explain:
   image: media/shared/explain/same-bookmark.svg
-  alt: Žmogus stovi tarp dviejų stalų. Ant kiekvieno – atversta knyga, ir abiejose toje pačioje vietoje įdėtas toks pat geltonas skirtukas.
+  alt: Dvi atverstos knygos ant dviejų stovų. Abiejose toje pačioje vietoje – toks pat geltonas skirtukas, juos jungia taškuota linija. Tarp jų žmogus laiko voką.
   lines:
-    - Jūsų pažanga – tarsi skirtukas knygoje. Šiame įrenginyje jis jau įdėtas.
-    - Prisijungus tas pats skirtukas atsiranda knygoje bet kuriame kitame telefone ar kompiuteryje.
-    - Svetainė jūsų skirtuką suranda pagal el. pašto adresą. Slaptažodžio tam nereikia.
+    - Jūsų pažanga – tarsi skirtukas knygoje, kurią skaitote čia.
+    - Prisijunkite kitame telefone ar kompiuteryje – ten bus tas pats skirtukas.
+    - Svetainė jį suranda pagal el. pašto adresą. Slaptažodžio nereikia.
 steps:
   - title: Pažanga jau saugoma šiame įrenginyje
     text: |

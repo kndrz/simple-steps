@@ -55,10 +55,10 @@ explain:
   image: media/shared/explain/counter-fourth.svg
   alt: A hall with four counters, each with a helper under a sign with a plain shape. The fourth helper, under the diamond, is yellow. The other three are grey. A person looks at them.
   lines:
-    - Copilot is one of four counters in the same hall. This one belongs to Microsoft.
+    - Copilot is one of the four counters. This one is Microsoft's.
     - It answers simple questions without asking who you are.
-    - You sign in to Windows or Outlook? Then you are already a customer, and the counter keeps your talks.
-    - It also keeps notes about you, and its adverts use your talks. You can switch both off.
+    - Signed in to Windows or Outlook? It already keeps your talks.
+    - 'Notes about you, ads from your talks: you can switch both off.'
 steps:
   - title: Open Copilot
     text: |

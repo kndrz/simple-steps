@@ -26,8 +26,8 @@ explain:
   image: media/shared/explain/second-opinion.svg
   alt: A stranger in a cap waits outside a door and is seen through its window. Inside, a person with a question shows a note to a helper before opening.
   lines:
-    - Someone is at the door with a story about money. Before you open, you show the note to a neighbour.
-    - 'The neighbour knows such notes and points out the signs: hurry, an odd link, a request to pay.'
+    - A money story at the door? First show the note to a neighbour.
+    - 'The neighbour knows the signs: hurry, an odd link, a request to pay.'
     - The neighbour cannot see who is really outside, and is sometimes wrong.
     - So when it is about money, you still call the bank yourself.
 steps:
