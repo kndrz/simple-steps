@@ -1,11 +1,14 @@
 # Lesson 7 (a message to family or friends with AI's help): real screenshots (optional)
 
-Every step shows a wordless drawing, the same in every language (`public/media/shared/ai/`): a
-generic AI app, and a phone where the text is pasted and sent. The lesson is complete with them.
+Every step shows a drawing, the same in every language: steps 1 to 3 ChatGPT in a phone's browser
+(chatgpt.com at the top, `public/media/shared/chatgpt/phone-*.svg`), steps 4 and 5 a messaging app
+on a phone (`public/media/shared/phone/`), each with the spot marked. The lesson is complete with
+them.
 
-**Optional:** a person can replace a drawing with a real screenshot, once per language. Three are
-screens of the AI app the lesson names and two are screens of a messaging app on a phone; none
-can be made by a script. The list below says what each one must show.
+**All five steps: real screenshot later (by a person)**, once per language. Three are screens of
+ChatGPT (it answers a script with a check for robots, and a script must not hold a conversation
+there) and two are screens of a messaging app on a phone; none can be made by a script. The list
+below says what each one must show.
 
 ## Rules
 

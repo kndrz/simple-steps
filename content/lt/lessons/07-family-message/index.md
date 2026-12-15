@@ -3,7 +3,9 @@
 # - The AI app and how to open it: see lesson 05-first-ai-question (ChatGPT without an account,
 #   https://help.openai.com/en/articles/9125172-how-can-i-use-chatgpt-without-an-account).
 # - "Kopijuoti" and "Įklijuoti" are the words Android and iOS show in Lithuanian when you hold a finger on text.
-# - Every picture is a wordless drawing (public/media/shared/ai/); real screenshots are an option: capture/manual/07-family-message.md.
+# - Steps 1 to 3 are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
+#   steps 4 and 5 of a messaging app (public/media/shared/phone/); real screenshots are an option:
+#   capture/manual/07-family-message.md.
 id: 07-family-message
 status: published
 order: 7
@@ -35,8 +37,8 @@ steps:
 
       **Parašyk trumpą, šiltą sveikinimą sesei Rasai 50-ojo gimtadienio proga. Ji mėgsta sodą.**
     image:
-      src: media/shared/ai/chat-send.svg
-      alt: DI programėlė, teksto laukelyje parašytas prašymas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle – juo prašymas išsiunčiamas.
+      src: media/shared/chatgpt/phone-send.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – parašytas prašymas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
     tip: Kuo daugiau pasakysite – kam, kokia proga, ką tas žmogus mėgsta – tuo asmeniškesnė bus žinutė.
   - title: Paprašykite pataisyti
     text: |
@@ -48,24 +50,24 @@ steps:
 
       Prašyti galite tiek kartų, kiek norite.
     image:
-      src: media/shared/ai/chat-shorter.svg
-      alt: DI parašyta žinutė. Po ja skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – nauja, trumpesnė žinutė.
+      src: media/shared/chatgpt/phone-shorter.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmąja žinute skaičius 1 žymi trumpą prašymą, 2 – naują, trumpesnę žinutę.'
   - title: Nukopijuokite žinutę
     text: |
       Po DI atsakymu yra keli maži mygtukai. Paspauskite tą, kuriame nupiešti du lapeliai. Jis nukopijuoja visą tekstą.
 
       Telefone galite ir palaikyti pirštą ant teksto, o tada pasirinkti **Kopijuoti**.
     image:
-      src: media/shared/ai/chat-copy.svg
-      alt: DI atsakymas, po juo – eilė mažų mygtukų. Apibrėžtas pirmasis, kuriame nupiešti du lapeliai.
+      src: media/shared/chatgpt/phone-copy.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
   - title: Įklijuokite ir pataisykite savais žodžiais
     text: |
       Atidarykite programėlę, kuria rašote žinutes. Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**.
 
       Bent vieną sakinį pakeiskite savais žodžiais. Pabaigoje parašykite savo vardą.
     image:
-      src: media/shared/ai/paste.svg
-      alt: Telefonas, pirštas laikomas teksto laukelyje ekrano apačioje. Virš piršto atsiradusiame mažame meniu apibrėžtas įklijavimo pasirinkimas.
+      src: media/shared/phone/paste.svg
+      alt: 'Žinučių programėlė telefone. Pirštas laikomas tuščiame teksto laukelyje apačioje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
     tip: Kompiuteryje tekstas įklijuojamas kartu nuspaudus klavišus „Ctrl“ ir „V“.
   - title: Perskaitykite ir išsiųskite
     text: |
@@ -73,10 +75,12 @@ steps:
 
       Jei taip – siųskite.
     image:
-      src: media/shared/ai/read-send.svg
-      alt: 'Du žingsniai: 1 – parašytas tekstas perskaitomas, 2 – siuntimo mygtukas su rodykle.'
+      src: media/shared/phone/send.svg
+      alt: 'Žinučių programėlė telefone, apačioje laukelyje – jūsų tekstas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas šalia laukelio.'
     warning: Nerašykite DI kitų žmonių paslapčių – ligų, skolų, šeimos bėdų. Užtenka bendrų žodžių.
 ---
 Sveikinimas, padėka, užuojauta ar atsiprašymas. DI parašo pirmą variantą, o jūs jį pataisote.
+
+Paveikslėliuose – „ChatGPT“ telefono naršyklėje, nupieštas be užrašų. Kitų DI programėlių mygtukai tie patys ir beveik tose pačiose vietose.
 
 Žinutę siunčiate jūs, ne DI. Todėl paskutinis žodis visada jūsų.

@@ -2,7 +2,9 @@
 # Facts checked 2026-12-14 (not learner text):
 # - The AI app and how to open it: see lesson 05-first-ai-question (ChatGPT without an account,
 #   https://help.openai.com/en/articles/9125172-how-can-i-use-chatgpt-without-an-account).
-# - Every picture is a wordless drawing (public/media/shared/ai/); real screenshots are an option: capture/manual/07-family-message.md.
+# - Steps 1 to 3 are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
+#   steps 4 and 5 of a messaging app (public/media/shared/phone/); real screenshots are an option:
+#   capture/manual/07-family-message.md.
 # Translators: "Copy" and "Paste" are the words your phone shows when you hold a finger on text;
 # write them as your phone shows them. Use a first name that is common in your country.
 id: 07-family-message
@@ -36,8 +38,8 @@ steps:
 
       **Write a short, warm greeting for my sister Anna for her 50th birthday. She likes her garden.**
     image:
-      src: media/shared/ai/chat-send.svg
-      alt: The AI app with the request typed in the text field. On the right of the field, the round button with an arrow, which sends it, is circled.
+      src: media/shared/chatgpt/phone-send.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top, with the request typed in the text field. Enlarged on the right: the round send key with the arrow is circled.'
     tip: 'The more you say, the more personal the message: who it is for, the occasion, what the person likes.'
   - title: Ask for changes
     text: |
@@ -49,24 +51,24 @@ steps:
 
       You can ask as many times as you like.
     image:
-      src: media/shared/ai/chat-shorter.svg
-      alt: A message written by AI. Under it the number 1 marks a short request, and the number 2 marks the new, shorter message.
+      src: media/shared/chatgpt/phone-shorter.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first message, 1 marks a short request and 2 the new, shorter message.'
   - title: Copy the message
     text: |
       Under the answer from AI there are a few small buttons. Press the one with two sheets drawn on it. It copies the whole text.
 
       On a phone you can also hold a finger on the text and then choose **Copy**.
     image:
-      src: media/shared/ai/chat-copy.svg
-      alt: An answer from AI with a row of small buttons under it. The first one, with two sheets drawn on it, is circled.
+      src: media/shared/chatgpt/phone-copy.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the answer, a row of small signs. The first one, two sheets, is circled.'
   - title: Paste it and change it in your own words
     text: |
       Open the app you write messages in. Hold a finger in the text field and choose **Paste**.
 
       Change one sentence or more into your own words. Write your name at the end.
     image:
-      src: media/shared/ai/paste.svg
-      alt: A phone with a finger held in the text field at the bottom of the screen. In the small menu that appeared above the finger, the choice to paste is circled.
+      src: media/shared/phone/paste.svg
+      alt: 'A messaging app on a phone. A finger is held in the empty text field at the bottom. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
     tip: On a computer you paste text by pressing the keys Ctrl and V together.
   - title: Read it and send it
     text: |
@@ -74,10 +76,12 @@ steps:
 
       If yes, send it.
     image:
-      src: media/shared/ai/read-send.svg
-      alt: 'Two steps: 1, the written text is read; 2, the send key with an arrow.'
+      src: media/shared/phone/send.svg
+      alt: 'A messaging app on a phone with your text in the field at the bottom. Enlarged on the right: the round send key next to the field is circled.'
     warning: Do not tell AI other people's private matters, such as illness, debts or family trouble. General words are enough.
 ---
 A greeting, a thank-you, condolences or an apology. AI writes the first version and you change it.
+
+The app in the pictures is ChatGPT in a phone's browser, drawn without its words. Other AI apps have the same buttons in much the same places.
 
 You send the message, not AI. So the last word is always yours.
