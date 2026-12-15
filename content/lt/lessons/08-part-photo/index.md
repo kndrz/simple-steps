@@ -16,7 +16,8 @@ uses: [ask-ai]
 #   https://help.openai.com/lt-lt/articles/8400551-chatgpt-image-inputs-faq
 # - ChatGPT works in Lithuania and has Lithuanian menus: https://help.openai.com/en/articles/8357869-chatgpt-supported-languages
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
-# Pictures of the AI app (steps 2-5) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# - In a phone's browser photos can be added before signing in (https://help.openai.com/en/articles/8400551, read 2026-12-15).
+# Pictures of the AI app (steps 2-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
 # Real screenshots are an option: capture/manual/08-part-photo.md. Write the button names of steps 2-3 in bold once they are seen on a real screen.
 short:
   - Telefone atsidarykite DI programėlę, pavyzdžiui, ChatGPT, ir paspauskite fotoaparato arba pliuso ženklą.
@@ -47,19 +48,19 @@ steps:
 
       Šalia teksto laukelio paspauskite pliuso ženklą **+**.
     image:
-      src: media/shared/ai/chat-plus.svg
-      alt: DI programėlės teksto laukelis. Jo kairėje apibrėžtas pliuso ženklas.
-    tip: Nuotraukoms pridėti dažniausiai reikia nemokamos paskyros. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
+      src: media/shared/chatgpt/phone-plus.svg
+      alt: 'Telefonas, jo naršyklėje atidarytas „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: teksto laukelio kairėje apibrėžtas pliuso ženklas.'
+    tip: Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
   - title: Nufotografuokite
     text: |
-      Atsidariusiame meniu pasirinkite fotoaparatą. Telefonas gali paklausti, ar leisti programėlei juo naudotis. Leiskite.
+      Atsidariusiame meniu pasirinkite nuotraukų ir failų pridėjimą (**Add photos & files**) – eilutę su sąvaržėle (1). Telefonas paklaus, kuo naudotis: pasirinkite fotoaparatą (2). Jis gali dar paklausti, ar leisti naudotis fotoaparatu. Leiskite.
 
       Nufotografuokite lentelę, detalę arba ekranėlį ir patvirtinkite nuotrauką.
 
-      Nuotrauką jau turite? Tada meniu vietoj fotoaparato pasirinkite nuotraukų galeriją.
+      Nuotrauką jau turite? Tada vietoj fotoaparato pasirinkite nuotraukų galeriją.
     image:
-      src: media/shared/ai/chat-camera.svg
-      alt: Virš pliuso ženklo atsidaręs meniu. Apibrėžta pirmoji jo eilutė su fotoaparatu. Antroji eilutė su paveikslėliu – nuotraukų galerija.
+      src: media/shared/chatgpt/phone-camera.svg
+      alt: Du telefonai su „ChatGPT“ (chatgpt.com). Kairėje virš pliuso ženklo atsidaręs meniu, 1 žymi pirmąją jo eilutę su sąvaržėle. Dešinėje – paties telefono meniu, 2 žymi eilutę su fotoaparatu.
   - title: Parašykite klausimą
     text: |
       Prie nuotraukos parašykite: **Kas tai? Kas dažniausiai genda ir ką tikrinti pirmiausia?**
@@ -68,8 +69,8 @@ steps:
 
       Paspauskite siuntimo mygtuką – rodyklę šalia teksto laukelio.
     image:
-      src: media/shared/ai/chat-photo-question.svg
-      alt: Nuotrauka pridėta teksto laukelyje. Skaičiumi 1 pažymėtas po ja parašytas klausimas, skaičiumi 2 – apvalus siuntimo mygtukas. Mikrofono ženklas – jo kairėje.
+      src: media/shared/chatgpt/phone-photo-question.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: nuotrauka teksto laukelyje, po ja klausimas (1) ir apvalus siuntimo mygtukas su rodykle (2). Mikrofono ženklas – jo kairėje.'
     tip: Rašyti nepatogu? Paspauskite mikrofono ženklą ir klausimą pasakykite balsu.
   - title: Klauskite toliau
     text: |
@@ -81,8 +82,8 @@ steps:
 
       Atsakymas per sudėtingas? Parašykite: **Paaiškink paprasčiau.**
     image:
-      src: media/shared/ai/chat-ask-more.svg
-      alt: DI atsakymas ir apačioje – teksto laukelis dar vienam klausimui. Laukelis apibrėžtas.
+      src: media/shared/chatgpt/phone-ask-more.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų nuotrauka ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'
   - title: Pasitikrinkite prieš užsakydami
     text: |
       DI gali suklysti: supainioti panašias detales arba parašyti numerį, kurio nėra.
@@ -94,3 +95,5 @@ steps:
     warning: Dirbdami su dujomis, elektra ar stabdžiais vadovaukitės gamintojo instrukcija. DI atsakymas jos neatstoja.
 ---
 Nuotrauka pasako daugiau nei aprašymas. DI ją apžiūri ir atsako paprastais žodžiais.
+
+Paveikslėliuose – „ChatGPT“ telefono naršyklėje, nupieštas be užrašų. Kitų DI programėlių mygtukai tie patys ir beveik tose pačiose vietose.

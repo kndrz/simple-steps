@@ -14,7 +14,8 @@ uses: [ask-ai]
 # - Photos are added with the "+" next to the message field; free accounts have a daily limit on uploads:
 #   OpenAI Help, https://help.openai.com/en/articles/8555545-file-uploads-faq
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
-# Pictures of the AI app (steps 2-5) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# - In a phone's browser photos can be added before signing in (https://help.openai.com/en/articles/8400551, read 2026-12-15).
+# Pictures of the AI app (steps 2-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
 # Real screenshots are an option: capture/manual/08-part-photo.md. Translating: write the button names of steps 2-3 in bold, as your screen shows them.
 short:
   - Open an AI app such as ChatGPT on your phone and press the camera or the plus sign.
@@ -45,19 +46,19 @@ steps:
 
       Next to the text field, press the plus sign **+**.
     image:
-      src: media/shared/ai/chat-plus.svg
-      alt: The text field of the AI app. The plus sign at its left end is circled.
-    tip: To add a photo you usually need a free account. With a free account you can add only a few photos a day.
+      src: media/shared/chatgpt/phone-plus.svg
+      alt: 'A phone with ChatGPT open in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: the plus sign at the left end of the text field is circled.'
+    tip: In a phone's browser you can add a photo even without an account. For free you can add only a few photos a day.
   - title: Take the photo
     text: |
-      In the menu that opens, choose the camera. Your phone may ask if the app is allowed to use the camera. Allow it.
+      In the menu that opens, choose **Add photos & files**, the line with a paper clip (1). Your phone asks what to use: choose the camera (2). It may also ask if the camera may be used. Allow it.
 
       Take a photo of the label, the part or the display, and confirm the photo.
 
-      You already have a photo? Then choose the photo gallery in the menu instead of the camera.
+      You already have a photo? Then choose the photo gallery instead of the camera.
     image:
-      src: media/shared/ai/chat-camera.svg
-      alt: The menu that opened above the plus sign. Its first line, with a camera, is circled. The second line, with a small picture, is the photo gallery.
+      src: media/shared/chatgpt/phone-camera.svg
+      alt: 'Two phones with ChatGPT at chatgpt.com. Left: the menu over the plus sign is open, and 1 marks its first line, with a paper clip. Right: the phone''s own menu, and 2 marks the line with a camera.'
   - title: Write your question
     text: |
       Next to the photo, write: **What is this? What usually goes wrong with it, and what should I check first?**
@@ -66,8 +67,8 @@ steps:
 
       Press the send key, the arrow next to the text field.
     image:
-      src: media/shared/ai/chat-photo-question.svg
-      alt: The photo is added to the text field. The number 1 marks the question written under it, the number 2 the round send key. The microphone sign is on its left.
+      src: media/shared/chatgpt/phone-photo-question.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send key with the arrow (2). The microphone sign is on its left.'
     tip: Typing is awkward? Press the microphone sign and say your question aloud.
   - title: Ask more
     text: |
@@ -79,8 +80,8 @@ steps:
 
       The answer is too complicated? Write: **Explain it more simply.**
     image:
-      src: media/shared/ai/chat-ask-more.svg
-      alt: An answer from AI and, at the bottom, the text field for one more question. The field is circled.
+      src: media/shared/chatgpt/phone-ask-more.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top: your photo and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
   - title: Check before you order
     text: |
       AI can be wrong. It can confuse two similar parts, or write a part number that does not exist.
@@ -92,3 +93,5 @@ steps:
     warning: For work with gas, electricity or brakes, follow the maker's manual. An answer from AI does not replace it.
 ---
 A photo says more than a description. AI looks at it and answers in plain words.
+
+The app in the pictures is ChatGPT in a phone's browser, drawn without its words. Other AI apps have the same buttons in much the same places.
