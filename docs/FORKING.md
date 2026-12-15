@@ -158,8 +158,9 @@ A fork from before levels, topics and skills (December 2026) does this once, aft
 4. **The check:** `npm run lessons:check`. Errors (a published lesson with one does not build): a
    `level:`, `group:` or skill that no file names; a lesson whose level, AI stage, skills or devices
    differ between two languages; a `levels.yaml` or `groups.yaml` whose ids differ from the default
-   language's. Hints: a skill without a name in a language, a skill used but taught by no lesson,
-   a level without a lesson in Stay safe. Then fill in `teaches:` and `uses:` of your own lessons.
+   language's, or a level that asks another number of "Where do I start?" questions. Hints: a
+   skill without a name in a language, a skill used but taught by no lesson, a level without a
+   lesson in Stay safe. Then fill in `teaches:` and `uses:` of your own lessons.
 5. **The words:** `npm run i18n:status` lists the new keys of `locales/es.json` (`lessons.*`,
    `levels.*`, `where.*`, `platforms.*`, `devices.*`, `card.notStarted`).
 6. **The backend, if you run one:** rebuild and restart it together with the site
