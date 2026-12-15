@@ -96,8 +96,36 @@ forks should read **Changed** and **Removed** before pulling).
   the site is switched on (lesson 2); otherwise the short version.
 - Capture: a second copy of the site with switches on for lessons that need it, made-up people for
   login screens, `cap.placeholder()` for a page that did not open this time.
+- Capture tool: a plain browser bar with the address above a screenshot
+  (`shot(…, { browser: { address, mark } })`), the lesson's own example typed into a page
+  (`cap.example(n)`), a page shown enlarged (`cap.page({ zoom })`); a picture without a mark is
+  refused. `lessons:check` has a new hint, `mark`, for a step drawing that marks nothing.
+- `node scripts/steps-overview.mjs`: the picture of every step of every lesson on one sheet
+  (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
 ### Changed
+- **Every step picture shows exactly what to do.** The old rule "no words in pictures" gave
+  pictures nobody could recognise (a browser with an empty address bar for "type claude.ai"). The
+  new rule ([docs/CAPTURE.md](docs/CAPTURE.md#what-a-step-picture-shows)): the real web address,
+  the real page, the real button or icon, the spot marked. A picture may hold what reads the same
+  in every language (web addresses, product names, numbers, example codes) and the real interface
+  of a page in the lesson's language. Words of ours (labels, captions, speech bubbles) stay in the
+  step text. "Explain it simply" drawings stay wordless.
+  - Real screenshots per language where a visitor needs no account: Gemini's front page (lesson 17,
+    steps 1 to 5), Microsoft's sign-in page (lesson 19, step 2), the Chrome Web Store (lesson 20,
+    steps 3 to 5). Lesson 1 step 1 now shows the address gmail.com.
+  - Where a site turns scripts away (chatgpt.com and claude.ai answer with a check for robots, and
+    a check is never worked around) or wants an account: drawings of the app's own screen with its
+    address and its name (`public/media/shared/chatgpt/`, `claude/`, `copilot/`, `gemini/`), in
+    lessons 5 and 16 to 19. Lesson 15 names the four apps in its drawings.
+    `capture/manual/<lesson>.md` lists each such step as "real screenshot later (by a person)".
+  - Step texts carry the numbers the pictures show ("press your name (1), then **Settings** (2)").
+    Lesson 20 step 5 names the line under the stars as the store's page does ("… ratings").
+  - **Forks:** a shared drawing may now carry text, but only numbers, web addresses and the names
+    listed in `capture/picture-words.yaml` (a unit test checks it). Eight generic drawings no lesson
+    uses any more are removed (`shared/ai/chat-open.svg`, `chat-sign-up.svg`, `chat-voice.svg`,
+    `chat-training-off.svg`, `chat-temporary.svg`, `chat-delete.svg`, `shared/browser/store-open.svg`,
+    `store-reviews.svg`): point your own lessons at the new drawings, or keep a copy.
 - README rewritten: short, with the CI status, a quick start in the container and fresh screenshots.
 - Docs say what is true today: the Lithuanian site is served by this repository's own GitHub Pages
   (deploy mode a); capture no longer needs a `sed` after `new-locale`; links and anchors fixed.

@@ -8,6 +8,10 @@ pensioner with a first smartphone.
 
 - **The answer first.** Every lesson opens with a short version (3 to 5 lines). The full lesson, one
   step per screen with pictures, is one press away.
+- **Pictures that show what to do.** Each step picture shows the real web address, the real page
+  and the exact spot to press: real screenshots in each language where a visitor needs no account,
+  drawings of the app's own screen where a script cannot go. Every step on one sheet:
+  [docs/screenshots/steps-overview.png](docs/screenshots/steps-overview.png).
 - **Explained simply, on request.** In every lesson one plain key opens an everyday comparison
   (an email address is a letter box with your name; a scam is a stranger at your door with a
   parcel you did not order): a wordless drawing and a few lines. The same drawing serves every
