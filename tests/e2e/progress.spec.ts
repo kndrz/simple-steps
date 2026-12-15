@@ -57,7 +57,7 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
   await expect(page.locator('[data-qr] svg[role="img"]')).toHaveAttribute('aria-label', t('card.qrLabel'));
   await expect(page.locator('[data-card-lessons] li[data-done="true"]')).toHaveCount(1);
   const link = await page.locator('[data-card]').getAttribute('data-restore');
-  expect(link).toMatch(new RegExp(`^${config.url}${config.basePath}restore/#p=v1~00-how-to-use=1-2!$`));
+  expect(link).toMatch(new RegExp(`^${config.url}${config.basePath}restore/#p=v2~0=1-2!$`));
   // Static site: no word code section.
   await expect(page.locator('[data-words]')).toHaveCount(config.features.progressSync ? 1 : 0);
 

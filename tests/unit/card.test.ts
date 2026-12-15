@@ -1,6 +1,8 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import {
+  CARD_EASY,
+  CARD_MAX,
   decodeProgress,
   displayWordCode,
   encodeProgress,
@@ -24,13 +26,15 @@ const progress: ProgressData = {
   },
 };
 
+const ids = ['00-how-to-use', '01-email', '02-empty'];
+
 describe('progress card QR payload', () => {
-  it('is short: ranges, finished marker, no times or names', () => {
-    expect(encodeProgress(progress)).toBe('v1~00-how-to-use=1-4!~01-email=1-3,5,7-8');
+  it('is short: lesson numbers, ranges, finished marker, no times or names', () => {
+    expect(encodeProgress(progress)).toBe('v2~0=1-4!~1=1-3,5,7-8');
   });
 
   it('round-trips (times become "now")', () => {
-    const back = decodeProgress(encodeProgress(progress), '2027-01-01T00:00:00.000Z')!;
+    const back = decodeProgress(encodeProgress(progress), ids, '2027-01-01T00:00:00.000Z')!;
     expect(back.lessons['00-how-to-use']).toEqual({
       seenSteps: [1, 2, 3, 4],
       finishedAt: '2027-01-01T00:00:00.000Z',
@@ -40,17 +44,36 @@ describe('progress card QR payload', () => {
     expect(back.lessons['02-empty']).toBeUndefined();
   });
 
+  it('a lesson is its number: a card survives a lesson whose name changed, and skips lessons the site lacks', () => {
+    const renamed = decodeProgress('v2~0=1-2~1=3!~77=1', ['00-how-this-works', '01-email', '120-later'])!;
+    expect(Object.keys(renamed.lessons)).toEqual(['00-how-this-works', '01-email']);
+    expect(renamed.lessons['00-how-this-works']?.seenSteps).toEqual([1, 2]);
+    // Progress kept under an old and a new name of one lesson is one entry on the card.
+    const both = { ...progress, lessons: { '05-old': progress.lessons['01-email']!, '05-new': progress.lessons['00-how-to-use']! } };
+    expect(encodeProgress(both)).toBe('v2~5=1-5,7-8!');
+    // Without the site's lessons there is nothing a number could mean.
+    expect(decodeProgress('v2~0=1-2')!.lessons).toEqual({});
+  });
+
+  it('a card printed before lesson numbers were used still restores', () => {
+    const old = decodeProgress('v1~00-how-to-use=1-4!~01-email=1-3,5,7-8', ids)!;
+    expect(old.lessons['00-how-to-use']?.finishedAt).toBeTruthy();
+    expect(old.lessons['01-email']?.seenSteps).toEqual([1, 2, 3, 5, 7, 8]);
+  });
+
   it('survives URL encoding and rejects junk', () => {
     expect(decodeProgress(encodeURIComponent('v1~x=1-2!'))!.lessons.x?.seenSteps).toEqual([1, 2]);
-    for (const bad of ['', 'v2~x=1', 'v1~X=1', 'v1~x=0', 'v1~x=3-1', 'v1~x=1-9999', 'v1~x', 'v1~x=a']) {
-      expect(decodeProgress(bad), bad).toBeNull();
-    }
+    expect(decodeProgress(encodeURIComponent('v2~0=1-2!'), ids)!.lessons['00-how-to-use']?.seenSteps).toEqual([1, 2]);
+    const junk = ['', 'v3~x=1', 'v1~X=1', 'v1~x=0', 'v1~x=3-1', 'v1~x=1-9999', 'v1~x', 'v1~x=a', 'v1~f=1-2-3'];
+    const junk2 = ['v2~x=1', 'v2~0=0', 'v2~0=3-1', 'v2~0=1-9999', 'v2~0', 'v2~0=a', 'v2~12345=1', 'v2~f=a', 'v2~f=0-10000', 'v2~f=2-1'];
+    for (const bad of [...junk, ...junk2]) expect(decodeProgress(bad, ids), bad).toBeNull();
   });
 
   it('refuses broken escapes and links longer than any QR code', () => {
     expect(decodeProgress('v1%')).toBeNull();
     expect(decodeProgress('v1%25')).toBeNull();
     expect(decodeProgress(`v1~x=${'1,'.repeat(MAX_CARD_TEXT)}1`)).toBeNull();
+    expect(decodeProgress(`v2~0=${'1,'.repeat(MAX_CARD_TEXT)}1`, ids)).toBeNull();
   });
 
   it('keeps only lessons and steps this site has', () => {
@@ -59,6 +82,53 @@ describe('progress card QR payload', () => {
     expect(Object.keys(kept.lessons)).toEqual(['a']);
     expect(kept.lessons.a?.seenSteps).toEqual([1, 2, 3]);
     expect(kept.lessons.a?.finishedAt).toBeTruthy();
+  });
+});
+
+describe('a site with hundreds of lessons', () => {
+  const at = (minute: number) => `2026-12-13T10:${String(minute % 60).padStart(2, '0')}:00.000Z`;
+  const site = Array.from({ length: 600 }, (_, n) => `${String(n).padStart(2, '0')}-lesson-${n}`);
+  const all = (finished: (n: number) => boolean): ProgressData => ({
+    version: 1,
+    updatedAt: at(0),
+    lessons: Object.fromEntries(
+      site.map((id, n) => [id, { seenSteps: [1, 2, 3, 4, 5, 6, 7, 8], updatedAt: at(n), ...(finished(n) ? { finishedAt: at(n) } : {}) }]),
+    ),
+  });
+
+  it('600 finished lessons fit one QR code and all come back finished', () => {
+    const text = encodeProgress(all(() => true));
+    expect(text).toBe('v2~f=0-599');
+    expect(() => qrPath(`https://example.org/en/restore/#p=${text}`)).not.toThrow();
+    const back = decodeProgress(text, site)!;
+    expect(Object.keys(back.lessons)).toHaveLength(600);
+    expect(Object.values(back.lessons).every((l) => l.finishedAt)).toBe(true);
+    // The server takes the same progress when the learner saves it with an email address.
+    expect(() =>
+      server.cleanProgress(
+        all(() => true),
+        Date.parse('2026-12-14T00:00:00Z'),
+      ),
+    ).not.toThrow();
+  });
+
+  it('a card is never longer than a QR code holds: finished lessons first, then the ones touched last', () => {
+    // Every second lesson finished, the others started: far more than fits with every step written out.
+    const text = encodeProgress(all((n) => n % 2 === 0));
+    expect(text.length).toBeLessThanOrEqual(CARD_MAX);
+    expect(() => qrPath(`https://example.org/en/restore/#p=${text}`)).not.toThrow();
+    const back = decodeProgress(text, site)!;
+    const finished = Object.values(back.lessons).filter((l) => l.finishedAt).length;
+    expect(finished).toBeGreaterThan(250);
+    const started = Object.entries(back.lessons).filter(([, l]) => !l.finishedAt);
+    expect(started.length).toBeGreaterThan(0);
+    expect(started.every(([, l]) => l.seenSteps.length === 8)).toBe(true);
+  });
+
+  it('a short card keeps every step of a finished lesson', () => {
+    const few = { ...progress, lessons: Object.fromEntries(Object.entries(all(() => true).lessons).slice(0, 40)) };
+    expect(encodeProgress(few).length).toBeLessThanOrEqual(CARD_EASY);
+    expect(decodeProgress(encodeProgress(few), site)!.lessons['07-lesson-7']?.seenSteps).toHaveLength(8);
   });
 });
 
@@ -94,7 +164,7 @@ describe('word codes', () => {
 
 describe('QR code', () => {
   it('is one path of unit squares on a square grid (the page builds the SVG without HTML strings)', () => {
-    const { size, d } = qrPath('https://example.org/en/restore/#p=v1~x=1-2');
+    const { size, d } = qrPath('https://example.org/en/restore/#p=v2~0=1-2');
     expect(size).toBeGreaterThanOrEqual(21);
     expect(d).toMatch(/^(M\d+ \d+h1v1h-1z)+$/);
   });

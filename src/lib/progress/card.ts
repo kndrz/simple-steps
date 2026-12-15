@@ -1,18 +1,29 @@
 /**
  * The printable progress card (works without any backend):
  *  - the QR code holds the progress itself in the URL fragment (#p=…), which browsers never
- *    send to a server: /restore/#p=v1~00-how-to-use=1-4!~01-email=1-3,5 (other languages:
- *    /en/restore/#p=…; "!" = lesson finished, steps as ranges);
+ *    send to a server: /restore/#p=v2~0=1-4!~1=1-3,5 (other languages: /en/restore/#p=…).
+ *    A lesson is named by the number its id starts with ("01-email" → 1), "!" = lesson finished,
+ *    steps as ranges. A long card writes finished lessons as one list, "f=0-21,30", so the
+ *    progress of many hundred lessons still fits a QR code;
+ *  - cards printed before lesson numbers were used ("v1~00-how-to-use=1-4!") still restore;
  *  - with the backend on, a word code ("apple-river-cloud-42") points to a stored copy,
  *    for typing on a device without a camera.
  */
 import { encode } from 'uqr';
-import type { ProgressData } from './types';
+import type { LessonProgress, ProgressData } from './types';
 
 const LESSON_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const MAX_STEP = 500;
+/** Lesson ids start with a number of at most four digits (src/lib/schema.ts, LESSON_ID). */
+const MAX_LESSON_NUMBER = 9999;
 
-function ranges(steps: number[]): string {
+/** The number a lesson id starts with ("07-family-message" → 7), or null for anything else. */
+function numberOf(id: string): number | null {
+  const digits = id.match(/^(\d{1,4})-/)?.[1];
+  return digits === undefined ? null : Number(digits);
+}
+
+function ranges(steps: Iterable<number>): string {
   const out: string[] = [];
   const s = [...new Set(steps)].sort((a, b) => a - b);
   for (let i = 0; i < s.length; i++) {
@@ -24,22 +35,84 @@ function ranges(steps: number[]): string {
   return out.join(',');
 }
 
-/** Progress → compact text for the QR code (no times, no names). */
-export function encodeProgress(p: ProgressData): string {
-  const parts = ['v1'];
-  for (const id of Object.keys(p.lessons).sort()) {
-    const l = p.lessons[id];
-    if (!l || (!l.seenSteps.length && !l.finishedAt)) continue;
-    parts.push(`${id}=${ranges(l.seenSteps)}${l.finishedAt ? '!' : ''}`);
+/** "1-3,5" → [[1, 3], [5, 5]]; null for anything that is not whole numbers from `min` to `max`. */
+function parseRanges(text: string, min: number, max: number): [number, number][] | null {
+  const out: [number, number][] = [];
+  for (const r of text ? text.split(',') : []) {
+    const [a = Number.NaN, b = a] = r.split('-').map((n) => (/^\d+$/.test(n) ? Number(n) : Number.NaN));
+    if (!Number.isInteger(a) || !Number.isInteger(b) || a < min || b < a || b > max || r.split('-').length > 2) return null;
+    out.push([a, b]);
   }
-  return parts.join('~');
+  return out;
+}
+
+/**
+ * Up to here every lesson is written with its steps. A longer card would make a square too dense
+ * for an old phone camera, so it writes finished lessons as one short list instead.
+ */
+export const CARD_EASY = 900;
+/** The longest text the encoder makes: with the page address it still fits one QR code (2.3 KB). */
+export const CARD_MAX = 1800;
+
+/**
+ * Progress → compact text for the QR code (no times, no names). Never longer than `max`: a long
+ * card keeps every finished lesson (without its steps) and then as many started lessons as fit,
+ * the ones touched last first.
+ */
+export function encodeProgress(p: ProgressData, easy = CARD_EASY, max = CARD_MAX): string {
+  // By lesson number: two ids with one number (a lesson whose name changed) are one lesson.
+  const byNumber = new Map<number, { steps: Set<number>; finished: boolean; updatedAt: string }>();
+  for (const [id, l] of Object.entries(p.lessons)) {
+    const n = numberOf(id);
+    if (n === null || !l || (!l.seenSteps.length && !l.finishedAt)) continue;
+    const entry = byNumber.get(n) ?? { steps: new Set<number>(), finished: false, updatedAt: '' };
+    for (const step of l.seenSteps) entry.steps.add(step);
+    entry.finished ||= Boolean(l.finishedAt);
+    if (l.updatedAt > entry.updatedAt) entry.updatedAt = l.updatedAt;
+    byNumber.set(n, entry);
+  }
+  const numbers = [...byNumber.keys()].sort((a, b) => a - b);
+  const part = (n: number) => {
+    const l = byNumber.get(n);
+    return l ? `${n}=${ranges(l.steps)}${l.finished ? '!' : ''}` : '';
+  };
+  const full = ['v2', ...numbers.map(part)].join('~');
+  if (full.length <= easy) return full;
+
+  const finished = numbers.filter((n) => byNumber.get(n)?.finished);
+  const kept: number[] = [];
+  let list = '';
+  for (const n of finished) {
+    const next = ranges([...kept, n]);
+    if (next.length > max - 5) break; // "v2~f=" comes before it
+    kept.push(n);
+    list = next;
+  }
+  let length = 2 + (list ? 3 + list.length : 0);
+  const started = numbers
+    .filter((n) => !byNumber.get(n)?.finished)
+    .sort((a, b) => (byNumber.get(b)?.updatedAt ?? '').localeCompare(byNumber.get(a)?.updatedAt ?? ''))
+    .filter((n) => {
+      const size = part(n).length + 1;
+      if (length + size > max) return false;
+      length += size;
+      return true;
+    })
+    .sort((a, b) => a - b);
+  return ['v2', ...(list ? [`f=${list}`] : []), ...started.map(part)].join('~');
 }
 
 /** A QR code holds at most ~2.3 KB; anything much longer is not a real card. */
 export const MAX_CARD_TEXT = 4096;
+/** No card names more lessons than this (a lesson takes at least four characters of its text). */
+const MAX_CARD_PARTS = 1024;
 
-/** Compact text → progress (times = now). Returns null for anything malformed or too long. */
-export function decodeProgress(text: string, now = new Date().toISOString()): ProgressData | null {
+/**
+ * Compact text → progress (times = now). Returns null for anything malformed or too long.
+ * `ids` are the lessons of this site: a card names lessons by number, so only they can be
+ * restored (a card from before lesson numbers, "v1~…", carries the ids itself).
+ */
+export function decodeProgress(text: string, ids: readonly string[] = [], now = new Date().toISOString()): ProgressData | null {
   if (text.length > MAX_CARD_TEXT * 3) return null; // before decoding: %XX triples the length
   let plain: string;
   try {
@@ -49,21 +122,42 @@ export function decodeProgress(text: string, now = new Date().toISOString()): Pr
   }
   if (plain.length > MAX_CARD_TEXT) return null;
   const parts = plain.split('~');
-  if (parts[0] !== 'v1' || parts.length > 201) return null;
+  const version = parts[0];
+  if ((version !== 'v1' && version !== 'v2') || parts.length > MAX_CARD_PARTS) return null;
+  const byNumber = new Map<number, string>();
+  for (const id of ids) {
+    const n = numberOf(id);
+    if (n !== null && !byNumber.has(n)) byNumber.set(n, id);
+  }
   const lessons: ProgressData['lessons'] = {};
-  for (const part of parts.slice(1)) {
-    const m = part.match(/^([a-z0-9][a-z0-9-]*)=([0-9,-]*)(!?)$/);
-    const id = m?.[1];
-    if (!m || !id || !LESSON_ID.test(id)) return null;
-    const steps: number[] = [];
-    for (const r of m[2] ? m[2].split(',') : []) {
-      const [a = Number.NaN, b = a] = r.split('-').map(Number);
-      if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b < a || b > MAX_STEP) return null;
-      for (let n = a; n <= b; n++) steps.push(n);
-    }
-    const lesson: ProgressData['lessons'][string] = { seenSteps: [...new Set(steps)].sort((x, y) => x - y), updatedAt: now };
-    if (m[3]) lesson.finishedAt = now;
+  const add = (id: string, steps: number[], finished: boolean) => {
+    const before = lessons[id];
+    const lesson: LessonProgress = {
+      seenSteps: [...new Set([...(before?.seenSteps ?? []), ...steps])].sort((x, y) => x - y),
+      updatedAt: now,
+    };
+    if (finished || before?.finishedAt) lesson.finishedAt = now;
     lessons[id] = lesson;
+  };
+  for (const part of parts.slice(1)) {
+    // A long card: "f=0-21,30" lists finished lessons by number, without their steps.
+    const list = version === 'v2' ? part.match(/^f=([0-9,-]*)$/)?.[1] : undefined;
+    if (list !== undefined) {
+      const finished = parseRanges(list, 0, MAX_LESSON_NUMBER);
+      if (!finished) return null;
+      for (const [n, id] of byNumber) if (finished.some(([a, b]) => n >= a && n <= b)) add(id, [], true);
+      continue;
+    }
+    const m = part.match(version === 'v2' ? /^(\d{1,4})=([0-9,-]*)(!?)$/ : /^([a-z0-9][a-z0-9-]*)=([0-9,-]*)(!?)$/);
+    const name = m?.[1];
+    if (!m || name === undefined || (version === 'v1' && !LESSON_ID.test(name))) return null;
+    const spans = parseRanges(m[2] ?? '', 1, MAX_STEP);
+    if (!spans) return null;
+    const id = version === 'v2' ? byNumber.get(Number(name)) : name;
+    if (id === undefined) continue; // a lesson this site does not have
+    const steps: number[] = [];
+    for (const [a, b] of spans) for (let n = a; n <= b; n++) steps.push(n);
+    add(id, steps, Boolean(m[3]));
   }
   return { version: 1, lessons, updatedAt: now };
 }

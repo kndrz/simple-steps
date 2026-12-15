@@ -131,6 +131,12 @@ describe('abuse limits (security audit BE-1 … BE-9)', () => {
     const t0 = performance.now();
     expect(() => core.cleanProgress({ version: 1, lessons }, NOW)).toThrow('too much progress');
     expect(performance.now() - t0).toBeLessThan(500);
+    // Room for a big site (a thousand lessons of about ten steps), and not much more.
+    const site = (n: number) =>
+      Object.fromEntries(Array.from({ length: n }, (_, i) => [`l${i}`, { seenSteps: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] }]));
+    expect(() => core.cleanProgress({ version: 1, lessons: site(1000) }, NOW)).not.toThrow();
+    expect(() => core.cleanProgress({ version: 1, lessons: site(1001) }, NOW)).toThrow('too many lessons');
+    expect(core.MAX_ROWS).toBeLessThanOrEqual(12000);
     expect(core.BODY_LIMITS.small).toBeLessThanOrEqual(4096);
     expect(core.BODY_LIMITS.snapshot).toBeLessThanOrEqual(16384);
     expect(core.BODY_LIMITS.progress).toBeLessThanOrEqual(262144);

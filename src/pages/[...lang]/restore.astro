@@ -78,12 +78,12 @@ const known = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, l.
     document.querySelector('[data-word-form] button')?.classList.add('button-secondary');
   }
 
-  // QR link: /restore/#p=v1~… (the fragment never reaches a server). Nothing is added
+  // QR link: /restore/#p=v2~… (the fragment never reaches a server; lessons are named by number). Nothing is added
   // before the learner says yes: a link someone sent cannot change the progress silently.
   const hash = new URLSearchParams(location.hash.slice(1)).get('p');
   if (hash !== null) {
     history.replaceState(null, '', location.pathname);
-    const card = decodeProgress(hash);
+    const card = decodeProgress(hash, Object.keys(known));
     const lessons = card ? Object.keys(onlyKnownLessons(card, known).lessons).length : 0;
     if (!card || lessons === 0) say(status, s.restore.badQr, 'error');
     else {

@@ -277,7 +277,7 @@ function logout(e) {
 
 function progressRows(app, userId) {
   return app
-    .findRecordsByFilter('progress', 'user = {:user}', 'lesson,step', 10000, 0, { user: userId })
+    .findRecordsByFilter('progress', 'user = {:user}', 'lesson,step', core.MAX_ROWS + 1, 0, { user: userId })
     .map((r) => ({ id: r.id, lesson: r.getString('lesson'), step: r.getInt('step'), done_at: r.getString('done_at') }));
 }
 
@@ -296,7 +296,7 @@ function putProgress(e) {
   }
   const userId = e.auth.id;
   const plan = core.planMerge(progressRows(app, userId), core.progressToRows(clean));
-  if (plan.total > 5000) return e.json(413, { reason: 'too-much' });
+  if (plan.total > core.MAX_ROWS) return e.json(413, { reason: 'too-much' });
   if (plan.insert.length || plan.update.length) {
     app.runInTransaction((tx) => {
       const col = tx.findCollectionByNameOrId('progress');

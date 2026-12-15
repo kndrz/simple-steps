@@ -41,10 +41,13 @@ const RATE_LIMITS = [
   { label: '/api/', maxRequests: 60, duration: 60, audience: '' },
 ];
 
-/** Size limits for what a learner may store. */
-const MAX_LESSONS = 200;
+/**
+ * Size limits for what a learner may store: room for a site of a thousand lessons (a lesson has
+ * about ten steps, and one row more once it is finished).
+ */
+const MAX_LESSONS = 1000;
 const MAX_STEP = 500;
-const MAX_ROWS = 5000;
+const MAX_ROWS = 12000;
 const MAX_SNAPSHOT_BYTES = 8000;
 
 const LESSON_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
@@ -304,6 +307,8 @@ module.exports = {
   SITE_MAX_CODES_PER_HOUR,
   BODY_LIMITS,
   RATE_LIMITS,
+  MAX_LESSONS,
+  MAX_ROWS,
   MAX_SNAPSHOT_BYTES,
   normalizeEmail,
   normalizeCode,
