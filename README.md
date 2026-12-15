@@ -47,8 +47,8 @@ scripts/in-container.sh npm run gate # all checks, exactly as CI runs them
 ```
 
 The **gate** is every check in one command: types, lint, unit tests, doc links, lesson rules, build,
-privacy (no request leaves the site), accessibility (axe, big text, 320px), the fork test and the
-optional backend. It runs inside one pinned container image (`Containerfile`), the same one CI
+privacy (no request leaves the site), accessibility (axe, big text, 320px), lessons with steps per
+device, the fork test and the optional backend. It runs inside one pinned container image (`Containerfile`), the same one CI
 uses, so green here means green there. The first run builds the image (a few minutes); a full run
 takes about 10 minutes. VS Code / Codespaces: "Reopen in Container" uses the same image. Without a container,
 `npm run gate` works too (`npx playwright install chromium` once), but it is not the reference.

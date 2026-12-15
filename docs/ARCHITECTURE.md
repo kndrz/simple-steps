@@ -37,7 +37,7 @@ flowchart LR
 ```
 
 Around it: `npm run gate` (typecheck, lint, unit tests, doc links, media budget, `lessons:check`,
-build, `check-dist`, browser checks with axe, fork test, backend tests) on every pull request, and the Deploy workflow
+build, `check-dist`, browser checks with axe, steps per device (`devices-e2e`), fork test, backend tests) on every pull request, and the Deploy workflow
 on `main` ([DEPLOY.md](DEPLOY.md)). Both run inside one pinned container image (`Containerfile`,
 through `scripts/in-container.sh`), the same image contributors and `.devcontainer/` use.
 
