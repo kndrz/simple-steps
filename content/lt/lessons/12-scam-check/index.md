@@ -23,6 +23,14 @@ short:
   - 'Nukopijuokite žinutę į DI arba aprašykite skambutį ir paklauskite: „Ar tai sukčiai? Kokie įspėjamieji ženklai?“'
   - DI gali suklysti į abi puses. Jei reikalas susijęs su pinigais, patys paskambinkite bankui ar įmonei numeriu iš jų oficialios svetainės.
   - Kodų, slaptažodžių ir Smart-ID PIN nesakykite niekam – nei skambinančiam žmogui, nei DI. Netikėtų Smart-ID užklausų netvirtinkite.
+explain:
+  image: media/shared/explain/second-opinion.svg
+  alt: Už durų laukia nepažįstamasis su kepure – jis matyti pro durų langelį. Viduje žmogus su klausimu prieš atidarydamas rodo raštelį pagalbininkui.
+  lines:
+    - Kažkas už durų pasakoja istoriją apie pinigus. Prieš atidarydami parodote raštelį kaimynui.
+    - 'Kaimynas tokių matė daug ir parodo ženklus: skubinimą, keistą nuorodą, prašymą mokėti.'
+    - Kas iš tikrųjų stovi už durų, nemato ir kaimynas. Kartais jis suklysta.
+    - Todėl kai kalba apie pinigus, bankui vis tiek paskambinate patys.
 steps:
   - title: Pirmiausia nieko nespauskite
     text: |

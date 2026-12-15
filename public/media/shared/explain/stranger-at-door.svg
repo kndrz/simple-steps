@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+<style>@media screen and (prefers-color-scheme:dark){.f-plate{fill:#222221}.f-ink{fill:#eeeeec}.s-ink{stroke:#eeeeec}.s-line{stroke:#7c7b74}.f-line{fill:#7c7b74}.f-paper{fill:#3b3a37}.f-tone1{fill:#31312e}.f-tone2{fill:#494844}.f-blue{fill:#2870bd}.s-blue{stroke:#2870bd}.f-red{fill:#ec5d5e}.s-mark{stroke:#111110}.f-shade{fill:#111110}.s-shade{stroke:#111110}}</style>
+<rect width="800" height="600" fill="#f1f0ef" class="f-plate"/>
+<rect x="126" y="86" width="300" height="440" rx="6" fill="#cfceca" stroke="#8d8d86" class="f-tone2 s-line" stroke-width="4"/>
+<rect x="146" y="106" width="260" height="420" fill="#63635e" stroke="#8d8d86" class="f-shade s-line" stroke-width="3"/>
+<path d="M146 106L196 134V526H146z" fill="#e2e1de" stroke="#8d8d86" class="f-tone1 s-line" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="184" cy="330" r="7" fill="#8d8d86" class="f-line"/>
+<rect x="-10" y="520" width="820" height="90" fill="#e2e1de" stroke="#21201c" class="f-tone1 s-ink" stroke-width="6"/>
+<path d="M188 520C188 404 222 350 286 350S384 404 384 520z" fill="#5eb1ef" stroke="#21201c" class="f-blue s-ink" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="286" cy="300" r="56" fill="#fdfdfc" stroke="#21201c" class="f-paper s-ink" stroke-width="6"/>
+<circle cx="287" cy="296" r="6" fill="#21201c" class="f-ink"/>
+<circle cx="315" cy="296" r="6" fill="#21201c" class="f-ink"/>
+<path d="M291 319q10 7 20 0" fill="none" stroke="#21201c" class="s-ink" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M566 520C566 404 600 350 664 350S762 404 762 520z" fill="#63635e" stroke="#21201c" class="f-shade s-ink" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="664" cy="300" r="56" fill="#fdfdfc" stroke="#21201c" class="f-paper s-ink" stroke-width="6"/>
+<circle cx="635" cy="296" r="6" fill="#21201c" class="f-ink"/>
+<circle cx="663" cy="296" r="6" fill="#21201c" class="f-ink"/>
+<path d="M640 322h18" fill="none" stroke="#21201c" class="s-ink" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M608 292a56 56 0 0 1 112 0z" fill="#63635e" stroke="#21201c" class="f-shade s-ink" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="520" y="424" width="104" height="96" rx="6" fill="#cfceca" stroke="#21201c" class="f-tone2 s-ink" stroke-width="6"/>
+<path d="M572 424V520M520 466H624" fill="none" stroke="#21201c" class="s-ink" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M610 404L500 380" fill="none" stroke="#21201c" class="s-ink" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M610 404L500 380" fill="none" stroke="#63635e" class="s-shade" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="491.2" cy="378.1" r="17" fill="#fdfdfc" stroke="#21201c" class="f-paper s-ink" stroke-width="6"/>
+<path d="M336 446L372 422" fill="none" stroke="#21201c" class="s-ink" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M336 446L372 422" fill="none" stroke="#5eb1ef" class="s-blue" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="379.5" cy="417" r="17" fill="#fdfdfc" stroke="#21201c" class="f-paper s-ink" stroke-width="6"/>
+<g transform="translate(383.5 403) rotate(172) scale(0.8)">
+<path d="M-7 20V96L0 104L7 96V92H21V82H7V76H15V66H7V20z" fill="#ffc53d" stroke="#21201c" class="s-ink" stroke-width="7.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle r="24" fill="#ffc53d" stroke="#21201c" class="s-ink" stroke-width="7.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle r="7.5" fill="#21201c" class="f-ink"/>
+</g>
+<circle cx="379.5" cy="417" r="17" fill="#fdfdfc" stroke="#21201c" class="f-paper s-ink" stroke-width="6"/>
+<circle cx="470" cy="296" r="32" fill="#ce2c31" class="f-red"/>
+<path d="M459.3 285.3l21.4 21.4M480.7 285.3l-21.4 21.4" fill="none" stroke="#fdfdfc" class="s-mark" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

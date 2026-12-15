@@ -28,6 +28,14 @@ short:
   - Bankas, policija ar „Sodra“ niekada neprašo pasakyti slaptažodžių, kodų ar Smart-ID PIN – nei telefonu, nei žinute.
   - Abejojate? Padėkite ragelį, patys susiraskite oficialų numerį ir paskambinkite juo.
   - Jau sumokėjote ar pasakėte kodą? Tuoj pat skambinkite savo bankui, tada – policijai.
+explain:
+  image: media/shared/explain/stranger-at-door.svg
+  alt: Žmogus stovi savo atvirame tarpduryje ir laiko raktą. Lauke nepažįstamasis su kepure atnešė siuntinį ir tiesia ranką į raktą. Tarp jų – raudonas kryžiukas.
+  lines:
+    - Sukčius – tai nepažįstamasis prie jūsų durų su siuntiniu, kurio neužsisakėte.
+    - 'Jis skuba ir pirmiausia nori kokios nors smulkmenos: mokėjimo, kortelės numerio, kodo.'
+    - Kepurė ir siuntinys nieko neįrodo. Jų gali gauti bet kas.
+    - Rakto neduokite. Uždarykite duris ir paskambinkite įmonei numeriu, kurį susiradote patys.
 steps:
   - title: Trys ženklai, kad tai sukčiai
     text: |

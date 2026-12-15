@@ -16,6 +16,14 @@ short:
   - A bank, the police or a tax office never ask for a password or a code. Not by phone, not by message.
   - Not sure? End the call, find the official number yourself and call that number.
   - Already paid or said a code? Call your bank immediately, then the police.
+explain:
+  image: media/shared/explain/stranger-at-door.svg
+  alt: A person stands in their open doorway and holds a key. Outside, a stranger in a cap has brought a parcel and reaches out for the key. A red cross is between them.
+  lines:
+    - A scam is a stranger at your door with a parcel you did not order.
+    - 'The stranger is in a hurry and wants something small first: a payment, a card number, a code.'
+    - The cap and the parcel prove nothing. Anyone can get them.
+    - Keep your key. Close the door and call the company on a number you look up yourself.
 steps:
   - title: Three signs of a scam
     text: |

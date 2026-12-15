@@ -18,6 +18,14 @@ short:
   - 'Copy the message into AI, or describe the call, and ask: "Is this a scam? What are the warning signs?"'
   - AI can be wrong in both directions. If it is about money, call the bank or the company yourself, on the number from their official website.
   - Never give codes or passwords to anyone. Not to a caller, and not to AI either.
+explain:
+  image: media/shared/explain/second-opinion.svg
+  alt: A stranger in a cap waits outside a door and is seen through its window. Inside, a person with a question shows a note to a helper before opening.
+  lines:
+    - Someone is at the door with a story about money. Before you open, you show the note to a neighbour.
+    - 'The neighbour knows such notes and points out the signs: hurry, an odd link, a request to pay.'
+    - The neighbour cannot see who is really outside, and is sometimes wrong.
+    - So when it is about money, you still call the bank yourself.
 steps:
   - title: First, press nothing
     text: |
