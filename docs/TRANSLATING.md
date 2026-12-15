@@ -46,7 +46,7 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
 
 ## "Explain it simply"
 
-Some lessons (and some steps) have an `explain:` block: an everyday comparison that opens when the
+Every lesson (and a few of the steps) has an `explain:` block: an everyday comparison that opens when the
 learner presses **Explain it simply** (the key's own words are `explain.open` in your
 `locales/<lang>.json`). You translate two things and leave one:
 

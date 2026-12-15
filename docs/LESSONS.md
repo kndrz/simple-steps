@@ -105,9 +105,9 @@ steps:
 ### Explain it simply
 
 Some ideas stay abstract even in the short version: what AI is, why every account needs its own
-password. For those a lesson can carry one everyday comparison. The learner sees a plain key,
-**Explain it simply**, under the short version; it opens a drawing and a few lines. It is closed
-until they ask, and nothing remembers that they did.
+password. So every lesson carries one everyday comparison for its main idea. The learner sees a
+plain key, **Explain it simply**, under the short version; it opens a drawing and a few lines. It
+is closed until they ask, and nothing remembers that they did.
 
 <img src="screenshots/explain-panel-phone-light.png" alt="A phone with the explanation open: the heading Put simply, a drawing of a person asking a helper who stands in front of bookshelves and hands over three answers, one of them wrong, then four short lines and the Close the explanation key." width="260">
 
@@ -145,8 +145,15 @@ steps:
   with no letters in it, light and dark in one file. Use one that is there, or add one (copy a
   file from the folder and redraw it); a unit test checks the rules a machine can check.
 - **`alt`** says what the drawing shows, for someone who cannot see it, in every language.
-- Use it where it helps, not on every lesson: a lesson that is only "press here, then there"
-  needs no comparison.
+- **One per lesson, a few on steps.** Every lesson of this site has one on its first page: even
+  "press here, then there" has an idea behind it (an email address is a letter box with your
+  name). Write one for a new lesson before `review`. A step gets its own only where it holds a
+  hard idea (a code that works once, a temporary chat, a permission): ten steps in the whole site.
+- **A fresh comparison each time.** Look at the ones that are there before you write a new one:
+  [all drawings on one sheet](screenshots/explain-all.png) (`npm run shots` re-makes it). Lessons
+  that belong together can share a scene (the four AI apps are four counters in one hall, with a
+  different helper lit in each) or a world (a password is a key, so a permission is a key you
+  hand over).
 
 See it while you write: `npm run dev` → `http://localhost:4321/lessons/<id>/` (default language) or
 `http://localhost:4321/<lang>/lessons/<id>/` (any other).
