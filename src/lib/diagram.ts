@@ -142,13 +142,14 @@ interface Part {
   person: boolean;
   look: 'plain' | 'amber' | 'blue' | 'dashed';
   mark?: 'tick' | 'cross';
+  many?: boolean;
 }
 const PEOPLE = new Set(['you', 'helper', 'someone', 'stranger']);
 function part(p: DiagramPart): Part {
   const o = typeof p === 'string' ? { show: p } : p;
   const person = PEOPLE.has(o.show);
   const look = o.look ?? (o.show === 'you' ? 'blue' : o.show === 'helper' ? 'amber' : 'plain');
-  return { name: o.show, person, look, mark: o.mark };
+  return { name: o.show, person, look, mark: o.mark, many: 'many' in o ? o.many : undefined };
 }
 const side = (s: DiagramSide) => (Array.isArray(s) ? { parts: s.map(part) } : { parts: s.parts.map(part), mark: s.mark });
 
@@ -199,7 +200,11 @@ function bust(p: Part, cx: number, bottom: number, s: number, face: -1 | 0 | 1):
  * One part in a tile `s` wide centred on (cx, cy): a rounded card with an icon on it, or a person
  * from the chest up. `face` turns a person's eyes towards the next part.
  */
-function tile(p: Part, cx: number, cy: number, s: number, face: -1 | 0 | 1 = 0): string {
+function tile(p: Part, centreX: number, centreY: number, s: number, face: -1 | 0 | 1 = 0): string {
+  // A stack (`many`) is centred as a whole: the front card sits a little down and to the left.
+  const shift = p.many && !p.person && p.look !== 'dashed' ? s * 0.1 : 0;
+  const cx = centreX - shift;
+  const cy = centreY + shift;
   const x = cx - s / 2;
   const y = cy - s / 2;
   const rx = s * 0.2;
@@ -214,7 +219,13 @@ function tile(p: Part, cx: number, cy: number, s: number, face: -1 | 0 | 1 = 0):
     out = `${box(`${fill(backdrop)} class="f-${backdrop}"`)}${bust(p, cx, y + s - 3, s, face)}${box(`fill="none" ${stroke('ink')} class="s-ink" stroke-width="6"`)}`;
   } else {
     const card: Role = p.look === 'amber' ? 'amber' : p.look === 'blue' ? 'blue' : 'paper';
-    out = box(inked(card)) + icon(p.name, cx, cy, s * 0.54, p.look === 'amber' ? 'onamber' : 'ink');
+    // Several of it: two more cards peek out behind, up and to the right, like a small stack.
+    const behind = p.many
+      ? [0.2, 0.1]
+          .map((d) => `<rect x="${n(x + s * d)}" y="${n(y - s * d)}" width="${n(s)}" height="${n(s)}" rx="${n(rx)}" ${inked(card)}/>`)
+          .join('')
+      : '';
+    out = behind + box(inked(card)) + icon(p.name, cx, cy, s * 0.54, p.look === 'amber' ? 'onamber' : 'ink');
   }
   if (p.mark) out += badge(x + s - s * 0.06, y + s * 0.06, Math.max(26, s * 0.2), p.mark);
   return out;
@@ -238,20 +249,24 @@ function link(x1: number, x2: number, y: number): string {
   return `<path d="M${n(mid - 18)} ${n(y - 24)}L${n(mid)} ${n(y)}L${n(mid - 18)} ${n(y + 24)}" ${line('ink', 10)}/>`;
 }
 
+/** A flow is a single row: its canvas is wide and low, so the lines under it stay close on a phone. */
+const FLOW_HEIGHT = 340;
+
 function flow(list: Part[]): string {
   const count = list.length;
-  const base = count === 2 ? 220 : count === 3 ? 180 : 140;
+  const base = count === 2 ? 220 : count === 3 ? 184 : 150;
   const sizes = list.map((p) => grow(p, base));
   const total = sizes.reduce((a, b) => a + b, 0);
-  const gap = Math.min(170, (750 - total) / (count - 1));
+  const gap = Math.min(170, (744 - total) / (count - 1));
+  const cy = FLOW_HEIGHT / 2 + 6;
   let x = (800 - total - (count - 1) * gap) / 2;
   let out = '';
   let turn = 1;
   list.forEach((p, i) => {
     const s = sizes[i] ?? base;
-    out += step(turn++, tile(p, x + s / 2, 300, s, faceOf(i, count)));
+    out += step(turn++, tile(p, x + s / 2, cy, s, faceOf(i, count)));
     x += s;
-    if (i < count - 1) out += step(turn++, link(x + 14, x + gap - 14, 300));
+    if (i < count - 1) out += step(turn++, link(x + 12, x + gap - 12, cy));
     x += gap;
   });
   return out;
@@ -273,17 +288,19 @@ function cycle(list: Part[]): string {
   return out;
 }
 
+/** The size of the cards when `count` parts share a box `width` wide. */
+const groupSize = (count: number, width: number) =>
+  count === 1 ? Math.min(200, width - 100) : count === 2 ? Math.min(140, (width - 64) / 2) : Math.min(118, (width - 64) / 2);
+/** How tall `count` parts stand in a box: one row, or two over one. */
+const groupHeight = (count: number, width: number) => (count === 3 ? groupSize(3, width) * 2 + 24 : groupSize(count, width));
+
 /** Up to three parts in a box: one big, two side by side, or two over one. */
 function group(list: Part[], cx: number, cy: number, width: number): string {
-  if (list.length === 1) {
-    const s = Math.min(210, width - 90);
-    return tile(list[0] as Part, cx, cy, s);
-  }
+  const s = groupSize(list.length, width);
+  if (list.length === 1) return tile(list[0] as Part, cx, cy, s);
   if (list.length === 2) {
-    const s = Math.min(136, (width - 64) / 2);
     return tile(list[0] as Part, cx - s / 2 - 12, cy, s, 1) + tile(list[1] as Part, cx + s / 2 + 12, cy, s, -1);
   }
-  const s = Math.min(118, (width - 64) / 2);
   return (
     tile(list[0] as Part, cx - s / 2 - 12, cy - s / 2 - 12, s, 1) +
     tile(list[1] as Part, cx + s / 2 + 12, cy - s / 2 - 12, s, -1) +
@@ -291,31 +308,42 @@ function group(list: Part[], cx: number, cy: number, width: number): string {
   );
 }
 
+type Side = ReturnType<typeof side>;
+/** Two sides in panels: as high as the fuller side needs, the badge of each side on its top edge. */
+const PANEL_TOP = 60;
+const panelHeight = (a: Side, b: Side, width: number) =>
+  Math.max(groupHeight(a.parts.length, width), groupHeight(b.parts.length, width)) + 120;
+const sidesHeight = (a: Side, b: Side, width: number) => PANEL_TOP + panelHeight(a, b, width) + 40;
+
 /** A soft panel behind one side, with the side's badge on its top edge. */
-function panel(x: number, width: number, mark?: 'tick' | 'cross'): string {
-  const out = `<rect x="${n(x)}" y="96" width="${n(width)}" height="440" rx="40" ${fill('tone1')} ${stroke('line')} class="f-tone1 s-line" stroke-width="4"/>`;
-  return mark ? out + badge(x + width / 2, 96, 40, mark) : out;
+function panel(x: number, width: number, height: number, mark?: 'tick' | 'cross'): string {
+  const out = `<rect x="${n(x)}" y="${PANEL_TOP}" width="${n(width)}" height="${n(height)}" rx="40" ${fill('tone1')} ${stroke('line')} class="f-tone1 s-line" stroke-width="4"/>`;
+  return mark ? out + badge(x + width / 2, PANEL_TOP, 40, mark) : out;
 }
 
-function compare(left: ReturnType<typeof side>, right: ReturnType<typeof side>): string {
+function compare(left: Side, right: Side): string {
+  const h = panelHeight(left, right, 344);
+  const cy = PANEL_TOP + h / 2 + 12;
   return (
-    step(1, panel(36, 344, left.mark) + group(left.parts, 208, 330, 344)) +
-    step(2, panel(420, 344, right.mark) + group(right.parts, 592, 330, 344))
+    step(1, panel(36, 344, h, left.mark) + group(left.parts, 208, cy, 344)) +
+    step(2, panel(420, 344, h, right.mark) + group(right.parts, 592, cy, 344))
   );
 }
 
-function beforeAfter(before: ReturnType<typeof side>, after: ReturnType<typeof side>): string {
+function beforeAfter(before: Side, after: Side): string {
+  const h = panelHeight(before, after, 300);
+  const cy = PANEL_TOP + h / 2 + 12;
   return (
-    step(1, panel(30, 300, before.mark) + group(before.parts, 180, 330, 300)) +
-    step(2, arrow(352, 316, 448, 316, 12)) +
-    step(3, panel(470, 300, after.mark) + group(after.parts, 620, 330, 300))
+    step(1, panel(30, 300, h, before.mark) + group(before.parts, 180, cy, 300)) +
+    step(2, arrow(354, cy, 446, cy, 12)) +
+    step(3, panel(470, 300, h, after.mark) + group(after.parts, 620, cy, 300))
   );
 }
 
 function whatGoesWhere(rows: { thing: Part; place: Part; mark?: 'tick' | 'cross' }[]): string {
   const count = rows.length;
   const s = count === 2 ? 168 : 128;
-  const ys = count === 2 ? [168, 432] : [100, 300, 500];
+  const ys = count === 2 ? [126, 354] : [100, 300, 500];
   let out = '';
   rows.forEach((row, i) => {
     const y = ys[i] ?? 300;
@@ -389,6 +417,15 @@ export function diagramBody(e: Explain): string | undefined {
   }
 }
 
+/** The height of a layout's canvas: up to 600 (4:3, like the scenes); lower where the parts need less. */
+export function diagramHeight(e: Explain): number {
+  if (e.diagram === 'flow') return FLOW_HEIGHT;
+  if (e.diagram === 'compare') return sidesHeight(side(e.left ?? []), side(e.right ?? []), 344);
+  if (e.diagram === 'before-after') return sidesHeight(side(e.before ?? []), side(e.after ?? []), 300);
+  if (e.diagram === 'what-goes-where' && (e.rows?.length ?? 0) < 3) return 480;
+  return 600;
+}
+
 /**
  * The whole diagram as an inline SVG, named by `alt` (role="img"). `standalone` adds the
  * namespace and the dark palette, for a file or a data: URL of its own.
@@ -398,5 +435,6 @@ export function diagramSvg(e: Explain, alt: string, opts: { standalone?: boolean
   if (body === undefined) return undefined;
   const head = opts.standalone ? ` xmlns="http://www.w3.org/2000/svg"` : '';
   const cls = opts.className ? ` class="${escapeAttr(opts.className)}"` : '';
-  return `<svg${head} viewBox="0 0 800 600" width="800" height="600"${cls} role="img" aria-label="${escapeAttr(alt)}">${opts.standalone ? darkStyle : ''}<rect width="800" height="600" ${fill('plate')} class="f-plate"/>${body}</svg>`;
+  const h = diagramHeight(e);
+  return `<svg${head} viewBox="0 0 800 ${h}" width="800" height="${h}"${cls} role="img" aria-label="${escapeAttr(alt)}">${opts.standalone ? darkStyle : ''}<rect width="800" height="${h}" ${fill('plate')} class="f-plate"/>${body}</svg>`;
 }

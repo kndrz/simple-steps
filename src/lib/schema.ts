@@ -53,6 +53,7 @@ export const DIAGRAM_ICONS = [
   'eye',
   'eye-off',
   'file-text',
+  'file-pen-line',
   'files',
   'folder',
   'folder-lock',
@@ -69,7 +70,6 @@ export const DIAGRAM_ICONS = [
   'lock-open',
   'mail',
   'mail-open',
-  'mailbox',
   'message-circle',
   'message-square',
   'newspaper',
@@ -104,10 +104,16 @@ export const DIAGRAM_MARKS = ['tick', 'cross'] as const;
 const partName = z.enum([...DIAGRAM_PEOPLE, ...DIAGRAM_ICONS], {
   error: `a person (${DIAGRAM_PEOPLE.join(', ')}) or an icon of the kit (src/lib/schema.ts › DIAGRAM_ICONS)`,
 });
-/** One thing in a diagram: a name alone (`key`, `you`), or the name with a look and a mark. */
+/** One thing in a diagram: a name alone (`key`, `you`), or the name with a look, a mark, or several of it. */
 const diagramPart = z.union([
   partName,
-  z.strictObject({ show: partName, look: z.enum(DIAGRAM_LOOKS).optional(), mark: z.enum(DIAGRAM_MARKS).optional() }),
+  z.strictObject({
+    show: partName,
+    look: z.enum(DIAGRAM_LOOKS).optional(),
+    mark: z.enum(DIAGRAM_MARKS).optional(),
+    /** Several of it: a small stack (every key of the house, a pile of letters). */
+    many: z.boolean().optional(),
+  }),
 ]);
 export type DiagramPart = z.infer<typeof diagramPart>;
 const parts = (min: number, max: number) => z.array(diagramPart).min(min).max(max);

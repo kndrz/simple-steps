@@ -11,11 +11,11 @@ import { DIAGRAM_ICONS, DIAGRAM_KINDS, type Explain, explainSchema, type Lesson,
 
 const words = { alt: 'A picture.', lines: ['One.', 'Two.'] };
 const sample: Record<(typeof DIAGRAM_KINDS)[number], Record<string, unknown>> = {
-  flow: { parts: ['globe', { show: 'mailbox', look: 'blue' }, { show: 'ticket', look: 'amber' }, { show: 'door-open', mark: 'tick' }] },
+  flow: { parts: ['globe', { show: 'mail', look: 'blue' }, { show: 'ticket', look: 'amber' }, { show: 'door-open', mark: 'tick' }] },
   cycle: { parts: ['you', 'message-square', 'helper', { show: 'search', mark: 'cross' }] },
   compare: {
     left: { parts: ['key', 'lock', 'lock'], mark: 'cross' },
-    right: { parts: [{ show: 'key-round', look: 'amber' }, 'lock'], mark: 'tick' },
+    right: { parts: [{ show: 'key-round', look: 'amber', many: true }, 'lock'], mark: 'tick' },
   },
   'before-after': { before: ['scroll-text'], after: [{ show: 'sticky-note', look: 'amber' }] },
   'what-goes-where': {
@@ -50,10 +50,13 @@ const hexes = (text: string) => [...text.matchAll(/#[0-9a-f]{3,8}\b/gi)].map((m)
 const classes = new Set(Object.keys(DRAWING_PALETTE).flatMap((role) => [`f-${role}`, `s-${role}`]));
 
 function expectWordless(svg: string) {
-  expect(svg).toMatch(
-    /^<svg viewBox="0 0 800 600" width="800" height="600" class="explain-drawing diagram" role="img" aria-label="[^"]+">/,
-  );
-  expect(svg).toMatch(/<rect width="800" height="600" fill="#f1f0ef" class="f-plate"\/>/); // its own background first
+  // 800 wide like the scenes; as high as its layout needs (a single row is low, at most 4:3).
+  const h = svg.match(
+    /^<svg viewBox="0 0 800 (\d+)" width="800" height="\1" class="explain-drawing diagram" role="img" aria-label="[^"]+">/,
+  )?.[1];
+  expect(Number(h)).toBeGreaterThanOrEqual(300);
+  expect(Number(h)).toBeLessThanOrEqual(600);
+  expect(svg).toContain(`<rect width="800" height="${h}" fill="#f1f0ef" class="f-plate"/>`); // its own background first
   // Shapes only: no words, no pictures from elsewhere, no links, no styles of its own (the CSP), nothing that moves by itself.
   const body = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
   expect(body).not.toMatch(/<(?!\/?(?:g|path|rect|circle|line|ellipse|polyline|polygon)\b)/);
@@ -86,8 +89,8 @@ describe('diagram kit', () => {
   });
 
   it('a diagram saved as a file of its own carries the dark palette, like a drawn scene', () => {
-    const svg = diagramSvg(explain('compare'), 'x', { standalone: true }) ?? '';
-    expect(svg).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 800 600"/);
+    const svg = diagramSvg(explain('cycle'), 'x', { standalone: true }) ?? '';
+    expect(svg).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 800 600" width="800" height="600"/);
     expect(svg).toContain('<style>@media screen and (prefers-color-scheme:dark){.f-plate{fill:#222221}');
   });
 
