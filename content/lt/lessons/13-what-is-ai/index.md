@@ -26,6 +26,14 @@ short:
   - DI gali klysti ir vis tiek kalbėti užtikrintai. Viską apie sveikatą, pinigus, teisę ir datas pasitikrinkite kitur.
   - Tai, ką parašote, nusiunčiama programėlę sukūrusiai įmonei ir ten saugoma.
   - Niekada nerašykite jam slaptažodžių, kortelės numerių ar asmens kodo.
+explain:
+  image: media/shared/explain/well-read-stranger.svg
+  alt: 'Žmogus ir pagalbininkas sėdi prie stalo. Pagalbininkas kalba: dvi iš trijų jo eilučių pažymėtos žalia varnele, viena – raudonu kryžiuku. Prie gretimo stalo kažkas viską užsirašo.'
+  lines:
+    - DI – tarsi nepažįstamasis prie jūsų stalo, perskaitęs beveik viską.
+    - 'Gera kompanija, kai reikia žodžių: paaiškinti, parašyti, išversti, sugalvoti.'
+    - Jis niekada nesako „nežinau“. Klaidingas atsakymas skamba lygiai taip pat užtikrintai kaip teisingas.
+    - O prie gretimo stalo kažkas užsirašo, ką sakote. Todėl jokių slaptažodžių ir kortelės numerių.
 steps:
   - title: Programa, su kuria kalbatės
     text: |
@@ -48,6 +56,14 @@ steps:
     image:
       src: media/shared/ai-basics/next-word.svg
       alt: Kairėje – krūva lapų su tekstu. Dešinėje – rašomas atsakymas su tuščia vieta kitam žodžiui. Iš trijų žodžių po juo vienas apibrėžtas.
+    explain:
+      image: media/shared/explain/by-ear.svg
+      alt: Pagalbininkas groja gitara ir nežiūri į natų stovą už nugaros. Žmogus klausosi. Iš trijų natų ore dvi pažymėtos žalia varnele, viena – raudonu kryžiuku.
+      lines:
+        - DI atsako taip, kaip įgudęs muzikantas groja iš klausos.
+        - Jis girdėjo tiek melodijų, kad nata po natos žino, kas paprastai eina toliau.
+        - Į natas jis nežiūri. Dažniausiai melodija būna teisinga.
+        - Klaidingą natą jis sugroja taip pat užtikrintai kaip teisingas.
     tip: Daugelis DI programėlių atsakydamos gali ir paieškoti internete. Tada jos parodo nuorodas, ir galite patikrinti, iš kur atsakymas.
     confirm: false
   - title: Ką DI moka gerai
@@ -123,6 +139,14 @@ steps:
     image:
       src: media/shared/ai-basics/stored.svg
       alt: Telefonas su žinute. Rodyklė rodo į įmonės kompiuterius, kuriuose saugoma ta pati žinutė. Į ją žiūri akis.
+    explain:
+      image: media/shared/explain/postcard.svg
+      alt: Žmogus stovi prie langelio. Už jo tarnautojas skaito geltoną atviruką. Atidarytas kartotekos stalčius pilnas kortelių, viena iš jų – taip pat geltona.
+      lines:
+        - Tai, ką parašote, yra atvirukas, o ne užklijuotas laiškas.
+        - Jis nukeliauja į įmonę, ir ten dirbantys žmonės gali jį perskaityti.
+        - Paskui jis įdedamas į stalčių ir ten lieka.
+        - Todėl rašykite tik tai, ką rašytumėte ant atviruko.
     tip: Tai išjungti galima kiekvienos programėlės nustatymuose. Pamoka [Kurį DI pasirinkti](lesson:15-choose-ai) nuves prie kiekvienos programėlės žingsnių.
     confirm: false
   - title: Ko niekada nerašyti

@@ -25,6 +25,14 @@ short:
   - It can be wrong and still sound sure. Check anything about health, money, law and dates somewhere else.
   - What you type is sent to the company that makes the app, and it is kept there.
   - Never type passwords, card numbers or ID numbers into it.
+explain:
+  image: media/shared/explain/well-read-stranger.svg
+  alt: 'A person and a helper sit at a table. The helper talks: two of its three lines have a green tick, one a red cross. At the next table someone writes it all down.'
+  lines:
+    - AI is like a stranger at your table who has read almost everything.
+    - 'Good company for words: explaining, writing, translating, ideas.'
+    - This stranger never says "I do not know". A wrong answer sounds exactly as sure as a right one.
+    - And someone at the next table writes down what you say. So no passwords and no card numbers.
 steps:
   - title: A program you talk to
     text: |
@@ -47,6 +55,14 @@ steps:
     image:
       src: media/shared/ai-basics/next-word.svg
       alt: On the left a pile of sheets with text. On the right an answer being written, with an empty place for the next word. Of three words under it, one is circled.
+    explain:
+      image: media/shared/explain/by-ear.svg
+      alt: A helper plays a guitar and does not look at the music stand behind it. A person listens. Of three notes in the air, two have a green tick and one a red cross.
+      lines:
+        - AI answers the way a practised musician plays by ear.
+        - It has heard so many tunes that it knows what usually comes next, note by note.
+        - It does not read from the sheet. Most of the time the tune is right.
+        - A wrong note is played just as surely as the right ones.
     tip: Many AI apps can also search the internet while they answer. Then they show links, and you can check where the answer comes from.
     confirm: false
   - title: What it is good at
@@ -122,6 +138,14 @@ steps:
     image:
       src: media/shared/ai-basics/stored.svg
       alt: A phone with a message. An arrow points to the company's computers, where the same message is kept. An eye looks at it.
+    explain:
+      image: media/shared/explain/postcard.svg
+      alt: A person stands at a counter. Behind it, a clerk reads a yellow postcard. An open drawer of the filing cabinet is full of cards, and one of them is yellow too.
+      lines:
+        - What you type is a postcard, not a sealed letter.
+        - It travels to the company, and people who work there can read it.
+        - Then it is filed, and it stays in the drawer.
+        - So write only what you would put on a postcard.
     tip: You can switch this off in the settings of each app. The lesson [Which AI to choose](lesson:15-choose-ai) leads to the steps for each app.
     confirm: false
   - title: What never to type

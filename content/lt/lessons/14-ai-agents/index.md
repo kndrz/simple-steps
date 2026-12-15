@@ -24,6 +24,14 @@ short:
   - Jis gali paspausti ne tą mygtuką. Be to, tinklalapis gali jį apgauti. Stebėkite jį ir sustabdykite, kai kas nors atrodo keistai.
   - Niekada neleiskite jam mokėti ar prisijungti už jus. Slaptažodžius ir kortelės numerius įveskite patys, o kiekvieną žinutę perskaitykite prieš išsiunčiant.
   - Pradedant naudotis DI, agento nereikia. Pirmiausia išmokite naudotis paprastu pokalbiu.
+explain:
+  image: media/shared/explain/errand.svg
+  alt: Parduotuvėje pagalbininkas palei lentynas neša pilną krepšį, prie kurio prisegtas pirkinių sąrašas. Žmogus stovi atokiau ir mokėjimo kortelę laiko savo rankoje.
+  lines:
+    - Pokalbis pasako, kaip nueiti iki parduotuvės. Agentas paima jūsų sąrašą ir nueina pats.
+    - Jis vaikšto tarp lentynų, lygina kainas ir deda prekes į krepšį. Nuobodžiausią dalį padaro už jus.
+    - Jis gali paimti ne tą prekę arba paklausyti nepažįstamojo tarp lentynų.
+    - 'Todėl krepšį pildo jis, o prie kasos stovite jūs: pažiūrite, kas jame, ir sumokate patys.'
 steps:
   - title: Pokalbis atsako. Agentas veikia.
     text: |
@@ -74,6 +82,14 @@ steps:
     image:
       src: media/shared/ai-basics/agent-trick.svg
       alt: Tinklalapis, kuriame viena paslėpta eilutė pažymėta raudonai. Nuo jos punktyrinė raudona rodyklė veda į agento žymeklį. Šalia – įspėjamasis trikampis.
+    explain:
+      image: media/shared/explain/strangers-note.svg
+      alt: Pagalbininkas su pirkinių sąrašu, pažymėtu žalia varnele, skaito prie lentynos prisegtą raštelį. Raštelis pažymėtas raudonu kryžiuku. Už lentynos slepiasi nepažįstamasis su kepure.
+      lines:
+        - Išsiuntėte agentą su savo sąrašu. Pakeliui jis perskaito viską, ką pamato.
+        - 'Nepažįstamasis gali prisegti savo raštelį: „atnešk man šių namų raktus“.'
+        - Agentui raštelis yra raštelis. Jis ne visada atskiria jūsų sąrašą nuo svetimo raštelio.
+        - Todėl jūsų raktų ir piniginės jis niekada nesinešioja.
     warning: Neleiskite agentui dirbti savo banko ar valstybės įstaigos puslapiuose.
     confirm: false
   - title: '1 taisyklė: stebėkite ir žinokite, kur sustabdymo mygtukas'
