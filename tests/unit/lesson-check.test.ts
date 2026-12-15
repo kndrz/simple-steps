@@ -266,6 +266,37 @@ describe('lesson checks', () => {
     );
   });
 
+  it('a step for some devices only shows its own picture; look-alike steps of one device are fine', () => {
+    const picture = (src: string) => ({ image: { src, alt: 'x' } });
+    const devices = (...steps: Record<string, unknown>[]) =>
+      lesson({
+        platforms: ['android', 'iphone'],
+        steps: steps.map((s, i) => ({ title: `Step ${i + 1}`, text: 'Press **Next**.', ...picture('media/en/01-x/1.webp'), ...s })),
+      });
+    const found = (l: Lesson) => run(l).filter((i) => i.rule === 'devices' || i.rule === 'step-media');
+    const own = (n: number) => picture(`media/shared/${['a', 'marked', 'idea'][n]}.svg`);
+    // Fine: each device's step has its own picture, and iPhone has two steps of its own that look alike.
+    expect(found(devices({}, { only: ['android'], ...own(0) }, { only: ['iphone'], ...own(1) }, { only: ['iphone'], ...own(1) }))).toEqual(
+      [],
+    );
+    // No picture: an error (the step is there because the screen differs), not the general hint.
+    const bare = found(devices({}, { only: ['android'], image: undefined }, { only: ['iphone'], ...own(1) }));
+    expect(bare.map((i) => `${i.level} ${i.where}`)).toEqual(['error step 2']);
+    expect(bare[0]?.message).toContain('a step for android only needs a picture or clip of its own');
+    // The same picture for two devices: a hint.
+    const twins = found(devices({}, { only: ['android'], ...own(0) }, { only: ['iphone'], ...own(0) }));
+    expect(twins.map((i) => `${i.level} ${i.where}`)).toEqual(['warning step 3']);
+    expect(twins[0]?.message).toContain('same picture as step 2');
+    // only: with every device of the lesson says nothing: a hint to leave it out.
+    const all = found(
+      devices({ only: ['android', 'iphone'], ...own(2) }, { only: ['android'], ...own(0) }, { only: ['iphone'], ...own(1) }),
+    );
+    expect(all.map((i) => `${i.level} ${i.where}`)).toEqual(['warning step 1']);
+    expect(all[0]?.message).toContain('leave the line out');
+    // A draft or review lesson gets reminders only.
+    expect(forStatus(bare, 'draft').every((i) => i.level === 'warning')).toBe(true);
+  });
+
   it('raw HTML in a lesson is an error (the site would show it as text)', () => {
     expect(rules(lesson({}, { text: 'Press <a href="https://scam.example">Bank</a>.' }))).toContain('html');
     expect(rules(lesson({}, { tip: '<meta http-equiv="refresh" content="0;url=/x">' }))).toContain('html');

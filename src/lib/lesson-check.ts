@@ -229,7 +229,7 @@ export function checkLesson({ lang, folder, lesson, body }: LessonInput, ctx: Ch
       add('warning', 'readability', at, `${words} words: split it into two steps (aim for ≤ ${READABILITY.stepWords})`);
     }
 
-    if (!step.image && !step.video) {
+    if (!step.image && !step.video && !step.only) {
       add('warning', 'step-media', at, 'no picture or video: beginners need to see where to press');
     }
     if (step.image) {
@@ -269,7 +269,46 @@ export function checkLesson({ lang, folder, lesson, body }: LessonInput, ctx: Ch
       if (!v.poster) add('error', 'poster', `${at} › video`, 'a video needs a poster picture (nothing blank before Play)');
     }
   }
+  checkDevices(lesson, add);
   return issues;
+}
+
+/**
+ * Steps for some devices only (`only:`, docs/LESSONS.md "One lesson, several devices"). The schema
+ * already checks that `only:` names devices of `platforms:` and that every device keeps steps.
+ * Here: such a step exists because that device's screen differs, so it shows it in a picture of
+ * its own. Two steps for the same device that look alike are fine (a device may need more steps).
+ */
+function checkDevices(lesson: Lesson, add: (level: Level, rule: string, where: string, message: string) => void) {
+  const devices = lesson.platforms ?? [];
+  const pictures = new Map<string, { n: number; only: readonly string[] }>();
+  for (const [i, step] of lesson.steps.entries()) {
+    const only = step.only;
+    if (!only) continue;
+    const at = `step ${i + 1}`;
+    const picture = step.image?.src ?? step.video?.poster ?? step.video?.mp4 ?? step.video?.webm;
+    if (!picture) {
+      add(
+        'error',
+        'devices',
+        at,
+        `a step for ${only.join(', ')} only needs a picture or clip of its own: it is there because that device's screen differs`,
+      );
+    }
+    if (devices.length > 0 && devices.every((d) => only.includes(d))) {
+      add('warning', 'devices', at, `only: names every device of the lesson (${devices.join(', ')}): leave the line out`);
+    }
+    const twin = picture ? pictures.get(picture) : undefined;
+    if (picture && twin && [...twin.only].sort().join() !== [...only].sort().join()) {
+      add(
+        'warning',
+        'devices',
+        at,
+        `shows the same picture as step ${twin.n} (public/${picture}), which is for ${twin.only.join(', ')}: each device's step shows that device's screen`,
+      );
+    }
+    if (picture && !twin) pictures.set(picture, { n: i + 1, only });
+  }
 }
 
 /** File name of a media path: "media/lt/01-email/3.webp" → "3.webp". */
