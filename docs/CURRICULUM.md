@@ -88,6 +88,8 @@ Stay in touch, Get to know AI, Everyday life, Use AI for work, Services and pape
 topic with no lessons is not shown. Safety is not a last chapter: every level has its own lesson in
 Stay safe, and `lessons:check` gives a hint when one is missing.
 
+<img src="screenshots/levels-phone-light.png" alt="The page Lessons by level on a phone: one sentence that nothing is locked, a link Where do I start?, then a card per level with its name, its everyday word, who it is for and the number of lessons." width="260">
+
 ## The AI ladder
 
 Skills with AI grow in the same order whatever the lesson is about: **understand** what it is and
@@ -126,12 +128,16 @@ the step numbers as before, so nothing new is saved on the device or on a server
 device only is still possible, and a lesson with `platforms:` but no `only:` keeps one list of steps
 for everyone. Details: [One lesson, several devices](LESSONS.md#one-lesson-several-devices).
 
+<img src="screenshots/device-picker-phone-light.png" alt="A test lesson's first page on a phone: its topic and level, the line For: Android or iPhone, the short version, then the question Which device do you have? with one big link per device." width="260">
+
 ## "Where do I start?"
 
 `/where/` asks the questions of `levels.yaml`, level by level, one yes/no question per page (5 to 7
 in all). "No, or not sure" leads to the level before the question's level; "Yes" leads to the next
 question, and after the last one to the last level. Each answer says where it leads. The pages are
 plain links: nothing is typed, saved or sent, and anyone can skip straight to the levels.
+
+<img src="screenshots/where-phone-light.png" alt="Where do I start? on a phone: Question 1 of 6, a yes/no question about opening a website, and two equal answers, each saying where it leads, then a link to skip the questions." width="260">
 
 ## Inside a lesson
 
