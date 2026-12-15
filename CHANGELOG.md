@@ -13,6 +13,15 @@ forks should read **Changed** and **Removed** before pulling).
   has no place, agents and their stop button, how to switch it off), in Lithuanian and English, in
   the group "Get to know AI". Their facts carry `reviewed: 2026-12-14`. Forks: the step 1 tip of
   lesson 21 says which built-in AI is offered in the country ("Adapt for your country" in English).
+- **Levels, tracks and skills.** Every lesson now sits on a level (`content/<lang>/levels.yaml`:
+  start, everyday, confident, advanced, plus the AI ladder understand, ask, check, create,
+  delegate) and in a track (`groups.yaml`), and lists the skills it teaches and uses
+  (`content/skills.yaml`, named in `content/<lang>/skills.yaml`). Lessons may name the devices
+  they are for (`platforms:`, a step's `only:`). `lessons:check` and the build check them
+  (unknown ids, cycles, two lessons with one number, the same ids in every language) and hint at
+  gaps (a skill nobody teaches, a level without a safety lesson). Forks:
+  `npm run migrate:curriculum` gives older lessons their fields
+  ([docs/LESSONS.md](docs/LESSONS.md#levels-tracks-and-skills)).
 - Wordless drawings of a generic browser, its add-ons and its AI panel
   (`public/media/shared/browser/`). No company's screen is copied.
 - Four lessons in the new group "Get to know AI", in Lithuanian and English: start with ChatGPT
@@ -126,6 +135,11 @@ forks should read **Changed** and **Removed** before pulling).
     uses any more are removed (`shared/ai/chat-open.svg`, `chat-sign-up.svg`, `chat-voice.svg`,
     `chat-training-off.svg`, `chat-temporary.svg`, `chat-delete.svg`, `shared/browser/store-open.svg`,
     `store-reviews.svg`): point your own lessons at the new drawings, or keep a copy.
+- **Eight tracks instead of the old groups**: Your device, The internet, Stay in touch, Get to
+  know AI, Everyday life, Use AI for work, Services and paperwork, Stay safe (a track without
+  lessons is not shown yet). The group "First steps" (`start`) is gone; "How this website works"
+  opens the internet track and stays the first lesson. Forks: take the new `groups.yaml`, run
+  `npm run migrate:curriculum`. The unused UI strings `lessons.level.*` are removed.
 - README rewritten: short, with the CI status, a quick start in the container and fresh screenshots.
 - Docs say what is true today: the Lithuanian site is served by this repository's own GitHub Pages
   (deploy mode a); capture no longer needs a `sed` after `new-locale`; links and anchors fixed.

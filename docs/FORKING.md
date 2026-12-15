@@ -100,7 +100,10 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    [translation-ready checklist](LESSONS.md#translation-ready-checklist) says where country facts sit.
    Lesson 2 (logging in on this website) shows its steps only where logging in is switched on
    (`features.emailCodeLogin`); otherwise your site shows its short version, with nothing to do.
-4. **Groups:** `content/es/groups.yaml` (rename, reorder or add; a lesson joins one with `group: <id>`).
+4. **Tracks and levels:** `content/es/groups.yaml` (the tracks: rename, reorder or add; a lesson
+   joins one with `group: <id>`), `content/es/levels.yaml` (the levels, the AI ladder and the
+   questions of "Where do I start?") and `content/es/skills.yaml` (the skill names): translate
+   the words, keep the ids ([Levels, tracks and skills](LESSONS.md#levels-tracks-and-skills)).
 5. **Pictures:** make Spanish ones with `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md));
    other companies' screenshots go in `public/third-party/es/` with a `.license` file each.
    Lessons 0, 1, 2, 17, 19 and 20 have screenshots. The others show drawings that every language

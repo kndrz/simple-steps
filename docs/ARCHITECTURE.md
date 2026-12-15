@@ -48,6 +48,7 @@ through `scripts/in-container.sh`), the same image contributors and `.devcontain
 | `site.config.yaml` | The one deployment file. Checked by `src/lib/config.ts` | a fork (`npm run setup`) |
 | `locales/<lang>.json` | UI strings; `en.json` is the template, every locale has the same keys | translators |
 | `content/<lang>/lessons/<id>/index.md` | One lesson: front matter (steps) + optional intro | authors, translators |
+| `content/<lang>/groups.yaml`, `levels.yaml`, `skills.yaml`; `content/skills.yaml` | Tracks, levels (with the AI ladder), skill names; the skill ids every language shares | authors, translators |
 | `content/<lang>/pages/<slug>.md` | Privacy, terms, accessibility, imprint, with `{{placeholders}}` | a fork (legal) |
 | `public/media/<lang>/<id>/` | A lesson's own pictures, clips, captions (`media/shared/` for drawings every language shares) | authors (`npm run capture`) |
 | `public/third-party/<lang>/<id>/` | Other companies' screenshots, each with a `.license` | authors |
@@ -77,7 +78,9 @@ through `scripts/in-container.sh`), the same image contributors and `.devcontain
   **`src/lib/lesson-versions.ts`** (pure) decides which language version is shown and when only the
   short version: a lesson in `review` that no language has published, or one whose `needs:` switch is off.
 - **`src/lib/lesson-check.ts`** holds the publishing rules (pure functions), shared by the build and
-  `npm run lessons:check`. **`scripts/lib/lessons.ts`** holds the file layout and git helpers for the tools.
+  `npm run lessons:check`. **`src/lib/curriculum.ts`** (pure) holds levels, tracks and skills: the
+  lesson that teaches a skill first, "good to know first", a level's suggested order and their
+  checks ([LESSONS.md](LESSONS.md#levels-tracks-and-skills)). **`scripts/lib/lessons.ts`** holds the file layout and git helpers for the tools.
 - **`src/lib/i18n.ts`** looks up UI strings with fallback; **`src/lib/template.ts`** is the tiny
   `{{placeholder}}` / `{{#if}}` language (an unknown placeholder fails the build).
 - **`src/lib/locale-path.ts`** is the one rule for addresses (see *Addresses* below);

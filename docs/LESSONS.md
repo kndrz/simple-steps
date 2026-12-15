@@ -65,12 +65,15 @@ Open `index.md`. The front matter holds everything (see `src/lib/schema.ts` for 
 id: 13-send-a-photo        # = folder name, same in every language
 status: draft              # draft | review | published
 order: 13                  # place in the list
-group: start               # an id from content/<lang>/groups.yaml
+group: talk                # the track: an id from content/<lang>/groups.yaml
 reviewed: 2026-12-14       # optional: the day the facts were last checked (lessons about other companies' apps)
 title: Send a photo
 summary: You send a photo from your phone to someone else.
 minutes: 10
-level: beginner
+level: everyday            # an id from content/<lang>/levels.yaml
+teaches: [send-photo]      # skills a learner has afterwards (ids from content/skills.yaml)
+uses: [email-address]      # optional: skills it builds on ("good to know first")
+platforms: [android, iphone] # optional: only for these devices; left out = any device
 short:                     # the short version, 3 to 5 lines, useful on its own
   - Open **Photos**, choose the picture, press **Share**.
   - Pick the app and the person, then press **Send**.
@@ -88,7 +91,8 @@ steps:
 ```
 
 `explain:` (optional, on the lesson and on any step) adds the "Explain it simply" key:
-[Explain it simply](#explain-it-simply).
+[Explain it simply](#explain-it-simply). Level, track and skills:
+[Levels, tracks and skills](#levels-tracks-and-skills).
 
 - **A step picture shows exactly what the learner does on that step**: the real web address, the
   real page, the real button or icon, the spot marked. Could a beginner tell from the picture alone
@@ -170,6 +174,37 @@ See it while you write: `npm run dev` → `http://localhost:4321/lessons/<id>/` 
 
 <img src="screenshots/draft-lesson-phone.png" alt="A draft lesson step on a phone, with a striped band at the top: Not published yet: draft." width="260">
 
+### Levels, tracks and skills
+
+Every lesson has a place in two lists, and says what it teaches:
+
+- **Level** (`level:`): how far along a learner is. `content/<lang>/levels.yaml` names four,
+  from the first rung to the last: `start` (complete beginner), `everyday`, `confident`,
+  `advanced`. Each has a summary, a "you can already …" line and the questions of "Where do I
+  start?" (5 to 7 in all, one per page). As an orientation only, not a certificate, they follow
+  the four proficiency levels of the EU's DigComp 3.0: start = basic, everyday = intermediate,
+  confident = advanced, advanced = highly advanced.
+- **AI stage** (`ai-stage:`, lessons that use AI): the AI ladder in the same file, `understand`,
+  `ask`, `check`, `create`, `delegate`.
+- **Track** (`group:`, the topic): `content/<lang>/groups.yaml`, in the order shown: `device`,
+  `internet`, `talk`, `ai`, `life`, `work`, `services`, `safe`. A track without lessons is not
+  shown. Every level has its own lesson in `safe`.
+- **Skills** (`teaches:`, `uses:`): ids from `content/skills.yaml`, named in each language in
+  `content/<lang>/skills.yaml`. A lesson *teaches* a skill only if its steps really do it; it
+  *uses* a skill it builds on. The lesson that teaches a skill first (lowest level, then `order`)
+  is offered as "good to know first" on the lessons that use it, and a level's lessons are
+  suggested in an order where that lesson comes first. Nothing is ever locked.
+- **Devices** (`platforms:`, a step's `only:`): left out, the lesson works on any device. A step
+  that differs by device is written once per device, each with its own picture and an
+  `only: [android]` line.
+
+These are ids, the same in every language: a translator never changes them, and changing them
+never marks a translation outdated. `npm run lessons:check` checks them (below) and the build
+refuses a published lesson with an unknown level, stage, track or skill. A branch or fork from
+before these fields: `npm run migrate:curriculum` adds them (this project's lessons get theirs; a
+fork's own lessons get `beginner` → `everyday`, `intermediate` → `confident`, `teaches: []`, and
+the retired `start` group becomes `internet`).
+
 ### Translation-ready checklist
 
 A lesson is written once and then lives in many languages and countries: a translator copies
@@ -249,6 +284,8 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | other steps than the default language: another count or order, other media file names, a lost `confirm: false` or `needs:` | a tip or warning the default language has (or lacks) |
 | `explain:` without `alt`, with fewer than 2 or more than 4 `lines`, or with a picture that is not an SVG in `media/shared/` | a line of an explanation over 20 words, its alt text over 200 characters |
 | `explain:` that the default language has and a translation lacks (or the other way round), or with another drawing | |
+| a `level`, `ai-stage`, `group` or skill id that does not exist; skills that form a cycle (two lessons each waiting for the other); two lessons with one number (`07-a`, `007-b`) | a skill used but taught by no lesson, or first taught at a higher level; a skill without a name in a language |
+| `level`, `ai-stage`, `teaches`, `uses`, `platforms` or a step's `only` that differ from the default language; level, stage or track ids that differ from it | a level with lessons but none in the track `safe`; "Where do I start?" with fewer than 5 or more than 7 questions |
 
 For drafts the errors are listed as reminders. For `published` lessons they fail the gate,
 and the build itself refuses to publish them (so no host can serve a broken lesson).
