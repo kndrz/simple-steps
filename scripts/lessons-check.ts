@@ -152,8 +152,8 @@ function checkCurriculum(root: string, all: Loaded[]): FileIssue[] {
     const ladder = ladderOf(lang);
     const tracks = tracksOf(lang);
     if (!ladder || !tracks) {
-      if (!ladder) fileError(lang, `content/${lang}/levels.yaml`, 'missing (and no other language has one to fall back to)');
-      if (!tracks) fileError(lang, `content/${lang}/groups.yaml`, 'missing (and no other language has one to fall back to)');
+      if (!ladder) fileError(lang, `content/${lang}/levels.yaml`, 'missing or not valid, and no other language has one to fall back to');
+      if (!tracks) fileError(lang, `content/${lang}/groups.yaml`, 'missing or not valid, and no other language has one to fall back to');
       continue;
     }
     // Its own lessons, then the ones it falls back to (the default language's first).

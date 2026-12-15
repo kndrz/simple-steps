@@ -215,7 +215,9 @@ describe('lessons:check: levels, tracks and skills', () => {
       'content/en/levels.yaml schema',
     ]);
     rmSync(join(root, 'content/en/levels.yaml'));
-    expect(checkContent(root).files.map((f) => f.issue.message)).toEqual(['missing (and no other language has one to fall back to)']);
+    expect(checkContent(root).files.map((f) => f.issue.message)).toEqual([
+      'missing or not valid, and no other language has one to fall back to',
+    ]);
   });
 });
 
