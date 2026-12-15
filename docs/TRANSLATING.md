@@ -90,6 +90,9 @@ explain:
 - Keep the words of the lesson: if the lesson says "account", the explanation says "account".
 - No drawing needs remaking: there are no letters in them, and they turn dark with the dark theme
   by themselves.
+- Some explanations have a diagram instead of a drawing (`diagram:` and its `parts`, `left`,
+  `right`, `rows` …). Copy that part exactly as it is, like `image:`: it is the picture, the same in
+  every language. Translate only `alt` and `lines`.
 
 ## Translation-ready checklist
 
@@ -103,8 +106,8 @@ translation has drifted from the original):
 - [ ] Button names in **bold** are the words **your** screen shows. Look at the re-made picture, or
       at the app in your language; for this website's own buttons, copy them from `locales/<lang>.json`.
 - [ ] Never put words into a picture: rings, arrows and numbers only. The words are in your text.
-- [ ] Every `explain:` block of the original is in your file, with the same `image:`; its `alt`
-      and `lines` are in your language.
+- [ ] Every `explain:` block of the original is in your file, with the same `image:` (or the same
+      `diagram:` and parts); its `alt` and `lines` are in your language.
 - [ ] A tip, or a sentence in brackets inside a tip, that starts with "Adapt for your country:" is
       a place for a fact of your country (where to report a scam, a phone number). Replace it with
       the real fact, and put your source in a comment at the top of the file. The `# Country:`

@@ -155,7 +155,8 @@ steps:
   copies the key. Do not switch pictures halfway.
 - **True where it matters.** A comparison leaves things out; it must not teach something false.
   Say where the comparison stops if that is the part people get hurt by ("it can be wrong").
-- **Same voice as the rest:** adult, plain, sentences under ~20 words, no "easy", no "don't worry".
+- **Same voice as the rest:** adult, plain, no "easy", no "don't worry". One thought per line, at
+  most 12 words where the facts allow; the picture carries the rest.
 - **The drawing** is an SVG in `public/media/shared/explain/`, drawn in the style, colours and
   size written down in [DESIGN.md](../DESIGN.md#explain-simply-illustrations): an everyday scene
   with no letters in it, light and dark in one file. Use one that is there, or add one (copy a
@@ -164,12 +165,62 @@ steps:
 - **One per lesson, a few on steps.** Every lesson of this site has one on its first page: even
   "press here, then there" has an idea behind it (an email address is a letter box with your
   name). Write one for a new lesson before `review`. A step gets its own only where it holds a
-  hard idea (a code that works once, a temporary chat, a permission): ten steps in the whole site.
+  hard idea (a code that works once, a temporary chat, a permission): nine steps in the whole site.
 - **A fresh comparison each time.** Look at the ones that are there before you write a new one:
-  [all drawings on one sheet](screenshots/explain-all.png) (`npm run shots` re-makes it). Lessons
+  [all pictures on one sheet](screenshots/explain-all.png) (`npm run shots` re-makes it). Lessons
   that belong together can share a scene (the four AI apps are four counters in one hall, with a
   different helper lit in each) or a world (a password is a key, so a permission is a key you
   hand over).
+
+#### A diagram instead of a drawing
+
+When the idea is a path or a choice (where a code travels, what goes where, one way or the other),
+write a diagram of the kit instead of `image:`. Nobody draws: the site draws it in the same style
+([DESIGN.md, Diagram kit](../DESIGN.md#diagram-kit)).
+
+```yaml
+explain:
+  diagram: flow                      # flow, compare, before-after, what-goes-where, layers, cycle
+  parts:                             # flow: 2 to 4, left to right
+    - globe                          # a thing: an icon of the kit, by its Lucide name
+    - {show: mail, look: blue}       # blue: yours
+    - {show: ticket, look: amber}    # amber: what the explanation is about
+    - {show: door-open, mark: tick}  # a green tick (or a red cross: mark: cross)
+  alt: 'From left to right: a globe for the website, your envelope in blue, a yellow ticket, and an open door with a green tick.'
+  lines:
+    - The code is a ticket for one entry.
+    - …
+```
+
+The other layouts read other fields (the schema says which, and stops a field of another layout):
+
+```yaml
+  diagram: compare                   # two sides, a badge on each
+  left: {parts: [someone, {show: key, look: amber}], mark: tick}
+  right: {parts: [someone, {show: key, look: amber, many: true}], mark: cross}
+
+  diagram: before-after              # what it was → what it becomes
+  before: [scroll-text]
+  after: [{show: sticky-note, look: amber}]
+
+  diagram: what-goes-where           # 2 or 3 rows: thing → place
+  rows:
+    - {thing: {show: message-square, look: amber}, place: {show: folder, look: blue}, mark: cross}
+    - {thing: {show: message-square, look: amber}, place: building}
+
+  diagram: layers                    # 2 to 4 layers from the top, 1 to 3 parts each
+  layers: [[{show: lock, look: amber}, smartphone], [door-closed]]
+
+  diagram: cycle                     # 3 or 4 parts, clockwise from the top
+  parts: [you, message-square, helper, search]
+```
+
+- **People:** `you` (blue), `helper` (amber; `look: plain` makes it grey), `someone`, `stranger`.
+- **Things:** the icons in `DIAGRAM_ICONS` (`src/lib/schema.ts`), plain objects only. A thing
+  that is missing? Add its Lucide name there (never a logo, a flag, money or a hand gesture).
+- **Looks:** `amber` (one thing, the subject), `blue` (yours), `dashed` (not there, not kept);
+  `many: true` draws a small stack.
+- **No words** in the picture: say what the parts are in `alt` and in the lines.
 
 See it while you write: `npm run dev` → `http://localhost:4321/lessons/<id>/` (default language) or
 `http://localhost:4321/<lang>/lessons/<id>/` (any other).
