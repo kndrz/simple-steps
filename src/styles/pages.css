@@ -359,9 +359,36 @@
   margin: var(--s-3) 0 var(--edge);
 }
 /* ---- A lesson's first page: the short version, then the key to the steps ---- */
-/* Where am I: the lesson's group, as the way back to its place in the list. */
+/* Where am I: the lesson's track and its level, each the way back to its place in a list. */
+.cover-place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .cover-group {
   margin: 0;
+}
+.cover-level a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+.cover .meta.cover-for {
+  margin: calc(var(--s-2) * -1) 0 var(--s-3);
+}
+/* "Good to know first": plain links, each with the skill it is there for. Read, not a gate. */
+.cover .learn-first {
+  margin: var(--s-5) 0;
+}
+.learn-first-why {
+  display: block;
+  margin: -0.5rem 0 var(--s-3); /* close to its lesson, away from the next one */
+  color: var(--ink-soft);
 }
 .cover-group a {
   display: inline-flex;

@@ -1,0 +1,41 @@
+---
+/**
+ * "Good to know first" on a lesson's cover: the lessons that teach what this one builds on, each
+ * a plain link with the skill it is there for (src/lib/content.ts › learnFirstFor). A suggestion,
+ * never a lock and never a warning. Nothing to suggest: nothing is shown.
+ */
+import { fill, type LearnFirstEntry } from '../lib/content';
+import { makeT } from '../lib/i18n';
+import { localeHref } from '../lib/urls';
+
+interface Props {
+  entries: LearnFirstEntry[];
+  lang: string;
+  /** Language of the cover's text (the lesson's; differs from `lang` on fallback). */
+  textLang: string;
+}
+const { entries, lang, textLang } = Astro.props;
+const t = makeT(lang);
+const mark = (l: string) => (l !== textLang ? l : undefined);
+---
+{
+  entries.length > 0 && (
+    <section class="learn-first" aria-labelledby="learn-first-title" data-learn-first>
+      <h2 id="learn-first-title" lang={mark(lang)}>
+        {t('lessons.learnFirst')}
+      </h2>
+      <ul class="link-list">
+        {entries.map((e) => (
+          <li>
+            <a href={localeHref(lang, 'lessons', e.lesson.slug)} lang={mark(e.lesson.lang)} data-skill={e.skill}>
+              {fill(e.lesson.data.title, e.lesson.lang, e.lesson.source)}
+            </a>
+            <span class="learn-first-why" lang={mark(e.name.lang)}>
+              {e.name.name}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
