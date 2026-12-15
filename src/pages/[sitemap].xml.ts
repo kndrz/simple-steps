@@ -1,12 +1,13 @@
 /**
- * /sitemap.xml for search engines: every language's home, lessons list, start question, each
- * published lesson and the info pages. Only on a public build: a hidden test build
+ * /sitemap.xml for search engines: every language's home, lists of lessons (by level, by topic),
+ * the levels and each level's page, the start question, the first page of "Where do I start?",
+ * each published lesson and the info pages. Only on a public build: a hidden test build
  * (NOINDEX=true) has no sitemap at all (getStaticPaths returns nothing).
  */
 import type { APIRoute } from 'astro';
 import { loadConfig } from '../lib/config';
 import { isNoindexBuild } from '../lib/context';
-import { lessonPaths, pagePaths } from '../lib/paths';
+import { lessonPaths, levelPaths, pagePaths, wherePaths } from '../lib/paths';
 import { absolute, langOf, localeHref } from '../lib/urls';
 
 export function getStaticPaths() {
@@ -19,9 +20,12 @@ export const GET: APIRoute = async () => {
   const config = loadConfig();
   const urls: string[] = [];
   for (const lang of config.locales) {
-    urls.push(localeHref(lang), localeHref(lang, 'lessons'));
+    urls.push(localeHref(lang), localeHref(lang, 'lessons'), localeHref(lang, 'lessons', 'topics'), localeHref(lang, 'levels'));
     if (config.start) urls.push(localeHref(lang, 'start'));
   }
+  for (const { params } of await levelPaths()) urls.push(localeHref(langOf(params.lang), 'levels', params.level));
+  // The questions after the first are steps of one walk, like a lesson's steps: not listed.
+  for (const { params } of await wherePaths(true)) urls.push(localeHref(langOf(params.lang), 'where'));
   for (const { params, props } of await lessonPaths()) {
     if (props.lesson.data.status === 'published') urls.push(localeHref(langOf(params.lang), 'lessons', params.lesson));
   }
