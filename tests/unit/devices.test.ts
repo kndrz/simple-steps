@@ -4,6 +4,8 @@
  * The cases the review asked for: a 6-entry lesson whose step 4 is for iPhone only and step 5 for
  * Android only.
  */
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodeProgress, encodeProgress } from '../../src/lib/progress/card';
 import {
@@ -248,5 +250,19 @@ describe('the lesson file', () => {
   it('a device is named once', () => {
     expect(parse({ ...lesson, platforms: ['android', 'android', 'iphone'] }).success).toBe(false);
     expect(parse({ ...lesson, steps: [...lesson.steps, step('Twice', ['iphone', 'iphone'])] }).success).toBe(false);
+  });
+});
+
+describe('the test lessons with steps per device', () => {
+  // They live in tests/fixtures/devices/ and are added only to the scratch copy npm run devices-e2e
+  // builds: never to content/, so never to a real build or a fork.
+  const fixtures = 'tests/fixtures/devices';
+  it('are not lessons of the site', () => {
+    for (const lang of readdirSync(fixtures)) {
+      for (const id of readdirSync(join(fixtures, lang, 'lessons'))) {
+        for (const site of readdirSync('content'))
+          expect(existsSync(join('content', site, 'lessons', id)), `content/${site}/lessons/${id}`).toBe(false);
+      }
+    }
   });
 });

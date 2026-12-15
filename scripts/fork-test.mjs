@@ -153,6 +153,7 @@ must(existsSync(join(dist, 'index.html')), 'no home page at the root');
 must(existsSync(join(dist, 'en/index.html')), 'no en/ home page');
 must(!existsSync(join(dist, 'lt')), 'lt/ pages were built although lt is switched off');
 must(!existsSync(join(dist, 'media/lt')), 'media/lt/ was copied although lt is switched off');
+must(!existsSync(join(dist, 'en/lessons/900-device-test')), 'a test lesson of npm run devices-e2e was built');
 must(/<html lang="es"/.test(read('index.html')), 'the root is not the Spanish home (lang="es")');
 must(/<html lang="en"/.test(read('en/index.html')), 'en/ is not the English home');
 must(/href="\/pasos\/lessons\/"/.test(read('index.html')), 'links do not use the /pasos/ base path');
