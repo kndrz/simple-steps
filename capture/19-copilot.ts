@@ -1,13 +1,48 @@
 /**
- * Lesson 19, "Start with Copilot": every picture is a wordless drawing of a generic AI app, shared by all
- * languages (public/media/shared/ai/chat-*.svg), so there is nothing to capture per language.
- * Copilot needs an account for most of these screens, and a script never signs up, logs in or holds
- * a conversation there. A person may check the button names on a real screen and replace a drawing
- * with a real screenshot: capture/manual/ai-providers.md. The script exists so that
- * `npm run capture -- --lang <code> --lesson 19-copilot` works like for any other lesson.
+ * Lesson 19, "Start with Copilot": step 2 is Microsoft's real sign-in page, as anybody sees it
+ * before signing in, in the lesson's language. The script only looks: it types nothing, never
+ * signs in and never opens an account.
+ *
+ * The other steps show drawings of Copilot's layout, shared by every language
+ * (public/media/shared/copilot/). copilot.microsoft.com sends a script to a page for companies
+ * instead of the app a visitor at home gets, and the settings and the list of chats need an
+ * account. A person may replace the drawings with real screenshots: capture/manual/ai-providers.md.
+ *
+ * Any language: the browser and `mkt=` follow --lang; things are found by Microsoft's own element
+ * names, never by their words. If the page shows a check for robots, the script stops and leaves a
+ * "picture coming" card: never work around a check.
+ *
+ * Output: public/third-party/<lang>/19-copilot/2.webp (+ .license).
  */
-import type { Capture } from './lib/session.ts';
+import type { Capture, ThirdParty } from './lib/session.ts';
+
+const microsoft: ThirdParty = { owner: 'Microsoft Corporation', product: 'Microsoft account sign-in page' };
+const TIMEOUT = 20_000;
 
 export default async function capture(cap: Capture) {
-  cap.notes.push('nothing to capture: every picture is a wordless drawing in public/media/shared/ai/');
+  // The page's words are small: shown enlarged, as with the browser's own zoom, so they can be read.
+  const page = await cap.page({ zoom: 1.25 });
+  try {
+    await page.goto(`https://login.live.com/?mkt=${encodeURIComponent(cap.lang)}`);
+    const email = page.locator('input[type="email"]').first();
+    await email.waitFor({ timeout: TIMEOUT });
+    await page.waitForLoadState('load');
+    await page.waitForTimeout(1000);
+    // The field for the email address (ring) and, under the button, the line for making a new account (arrow).
+    const create = page.locator('span[role="button"]').filter({ visible: true }).last();
+    await cap.shot(
+      page,
+      '2',
+      [
+        { target: email, pad: 10 },
+        { target: create, ring: false, arrow: 'right', pad: 0, fit: true },
+      ],
+      { thirdParty: microsoft, scroll: false },
+    );
+  } catch (err) {
+    await cap.placeholder(
+      '2',
+      `Microsoft's sign-in page did not open for the script (${String(err).split('\n')[0]}); run it again later, never work around a check (capture/manual/README.md)`,
+    );
+  }
 }
