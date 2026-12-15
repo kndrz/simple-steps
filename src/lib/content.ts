@@ -18,6 +18,7 @@ import { resolveContentLinks } from './links';
 import { markdown } from './markdown';
 import { renderTemplate } from './template';
 import { localeHref } from './urls';
+import type { Practice } from './practice';
 import type { AiStage, Group, Lesson, Level } from './schema';
 
 interface Localized<T> {
@@ -59,6 +60,7 @@ function validatePublishedLessons(): Promise<void> {
       // A lesson in review can be linked to: its short version is live (see localized()).
       .filter((l) => shown(l.lang) && (isPublished(l.data) || showUnpublished() || l.data.status === 'review'));
     const pages = (await getCollection('pages')).map((e) => split(e.id));
+    const practice = new Map((await getCollection('practice')).map((e) => [e.id.replace(/\/practice$/, ''), e.data as Practice]));
     const reachable = (list: { lang: string; slug: string }[], lang: string, slug: string) =>
       list.some((x) => x.slug === slug && (x.lang === lang || x.lang === config.defaultLocale));
     const ctx: CheckContext = {
@@ -70,7 +72,10 @@ function validatePublishedLessons(): Promise<void> {
     const problems = lessons
       .filter((l) => l.data.status === 'published')
       .flatMap((l) =>
-        checkLesson({ lang: l.lang, folder: l.slug, lesson: l.data, body: l.body }, ctx)
+        checkLesson(
+          { lang: l.lang, folder: l.slug, lesson: l.data, body: l.body, practice: practice.get(`${l.lang}/lessons/${l.slug}`) },
+          ctx,
+        )
           .filter((i) => i.level === 'error')
           .map((i) => formatIssue(i, `content/${l.lang}/lessons/${l.slug}`)),
       );
@@ -330,6 +335,17 @@ export async function learnFirstFor(lang: string, lesson: LocalizedLesson): Prom
     name: names[e.skill] ?? { name: e.skill, lang },
     lesson: e.lesson.localized,
   }));
+}
+
+/**
+ * A lesson's "Try it" screen and "Check yourself" questions (content/<lang>/lessons/<id>/practice.yaml),
+ * in the language its text is shown in (so a fallback lesson brings its own). None for a lesson
+ * that shows only its short version.
+ */
+export async function practiceFor(lesson: LocalizedLesson): Promise<Practice | undefined> {
+  if (lesson.data.draft || lesson.data.steps.length === 0) return undefined;
+  const entry = (await getCollection('practice')).find((e) => e.id === `${lesson.lang}/lessons/${lesson.slug}/practice`);
+  return entry?.data as Practice | undefined;
 }
 
 export async function pagesFor(lang: string): Promise<LocalizedPage[]> {

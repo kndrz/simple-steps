@@ -34,8 +34,9 @@ import {
 } from '../src/lib/lesson-check.ts';
 import type { z } from 'astro/zod';
 import { type CurriculumLesson, curriculumIssues, type Ladder } from '../src/lib/curriculum.ts';
+import { type Practice, practiceSchema } from '../src/lib/practice.ts';
 import { groupsSchema, type Lesson, lessonSchema, levelsSchema, skillNamesSchema, skillsSchema } from '../src/lib/schema.ts';
-import { contentLangs, lessonIds, readLesson } from './lib/lessons.ts';
+import { contentLangs, lessonIds, practiceFile, readLesson } from './lib/lessons.ts';
 import { budgetProblems } from './lib/media.mjs';
 
 interface Loaded {
@@ -43,7 +44,33 @@ interface Loaded {
   id: string;
   lesson?: Lesson;
   body: string;
+  /** Its practice.yaml ("Try it", "Check yourself"), when there is one and it is valid. */
+  practice?: Practice;
   issues: Issue[];
+}
+
+/** practice.yaml next to a lesson: its data, nothing when there is none, or its problems (schema issues). */
+function loadPractice(lang: string, id: string, root: string): { practice?: Practice; issues: Issue[] } {
+  const file = practiceFile(lang, id, root);
+  if (!existsSync(file)) return { issues: [] };
+  try {
+    const parsed = practiceSchema.safeParse(parse(readFileSync(file, 'utf8')));
+    if (parsed.success) return { practice: parsed.data, issues: [] };
+    return {
+      issues: parsed.error.issues.map((i) => ({
+        rule: 'schema',
+        level: 'error' as const,
+        where: `practice.yaml › ${i.path.join('.') || 'file'}`,
+        message: i.message,
+      })),
+    };
+  } catch (e) {
+    return {
+      issues: [
+        { rule: 'schema', level: 'error', where: 'practice.yaml', message: (e as Error).message.split('\n')[0] ?? 'not valid YAML' },
+      ],
+    };
+  }
 }
 
 export function loadAll(root = '.'): Loaded[] {
@@ -53,7 +80,8 @@ export function loadAll(root = '.'): Loaded[] {
       try {
         const file = readLesson(lang, id, root);
         const parsed = lessonSchema.safeParse(file.data);
-        if (parsed.success) out.push({ lang, id, lesson: parsed.data, body: file.body, issues: [] });
+        const { practice, issues: practiceIssues } = loadPractice(lang, id, root);
+        if (parsed.success) out.push({ lang, id, lesson: parsed.data, body: file.body, practice, issues: practiceIssues });
         else {
           const issues = parsed.error.issues.map((i) => ({
             rule: 'schema',
@@ -213,13 +241,23 @@ export function checkContent(root = '.', only: { lang?: string; lesson?: string 
   const budgetSeen = new Set<string>();
   for (const l of all) {
     if (!l.lesson) continue;
-    const issues = checkLesson({ lang: l.lang, folder: l.id, lesson: l.lesson, body: l.body }, ctx);
-    for (const [i, step] of l.lesson.steps.entries()) {
-      for (const p of [step.image?.src, step.video?.mp4, step.video?.webm, step.video?.poster]) {
+    const issues = checkLesson({ lang: l.lang, folder: l.id, lesson: l.lesson, body: l.body, practice: l.practice }, ctx);
+    const files: [string, (string | undefined)[]][] = [
+      ...l.lesson.steps.map((step, i): [string, (string | undefined)[]] => [
+        `step ${i + 1}`,
+        [step.image?.src, step.video?.mp4, step.video?.webm, step.video?.poster],
+      ]),
+      ...(l.practice?.check ?? []).map((q, i): [string, (string | undefined)[]] => [
+        `practice › check › question ${i + 1}`,
+        [q.image?.src],
+      ]),
+    ];
+    for (const [where, paths] of files) {
+      for (const p of paths) {
         if (!p || !existsSync(pub(p)) || budgetSeen.has(p)) continue;
         budgetSeen.add(p);
         for (const problem of budgetProblems(p, readFileSync(pub(p)))) {
-          issues.push({ rule: 'budget', level: 'error', where: `step ${i + 1}`, message: problem });
+          issues.push({ rule: 'budget', level: 'error', where, message: problem });
         }
       }
     }
@@ -227,7 +265,7 @@ export function checkContent(root = '.', only: { lang?: string; lesson?: string 
   }
   const ids = new Set(all.map((l) => l.id));
   for (const id of ids) {
-    const versions = all.filter((l) => l.id === id && l.lesson).map((l) => ({ lang: l.lang, lesson: l.lesson! }));
+    const versions = all.filter((l) => l.id === id && l.lesson).map((l) => ({ lang: l.lang, lesson: l.lesson!, practice: l.practice }));
     for (const issue of checkAcrossLanguages(versions, defaultLang(root))) {
       const target = all.find((l) => l.id === id && (l.lang === issue.where || issue.where === 'all languages'));
       target?.issues.push(issue);

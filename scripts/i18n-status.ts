@@ -22,7 +22,7 @@ import { flatKeys, type Strings } from '../src/lib/strings.ts';
 import {
   contentLangs,
   lastCommit,
-  lessonFile,
+  lessonDir,
   lessonIds,
   LOCALE_CODE,
   NAME_FILES,
@@ -109,12 +109,12 @@ export function i18nStatus(root = '.', template = 'en'): LangStatus[] {
   });
 }
 
-/** After updating a translation: translatedFrom.rev = the source lesson's latest commit. */
+/** After updating a translation: translatedFrom.rev = the latest commit of the source lesson's folder (index.md, practice.yaml). */
 export function markTranslated(lang: string, id: string, root = '.'): string {
   const file = readLesson(lang, id, root);
   const from = file.data.translatedFrom as { lang?: string } | undefined;
   if (!from?.lang) throw new Error(`${file.path} has no translatedFrom.lang: add "translatedFrom: { lang: en, rev: … }" first`);
-  const rev = lastCommit(lessonFile(from.lang, id), root);
+  const rev = lastCommit(lessonDir(from.lang, id), root);
   if (!rev) throw new Error(`content/${from.lang}/lessons/${id}/index.md is not committed yet: commit the source first`);
   writeFileSync(file.path, setFrontMatter(file.text, { translatedFrom: { lang: from.lang, rev } }));
   return rev;

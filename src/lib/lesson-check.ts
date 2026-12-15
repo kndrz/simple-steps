@@ -3,6 +3,7 @@
  * `npm run lessons:check` (every lesson, with hints) and the build (published lessons: errors stop it).
  * Pure functions: the caller says how to look at files, so tests need no disk.
  */
+import type { Practice } from './practice';
 import type { Explain, Lesson, Step } from './schema';
 
 export type Level = 'error' | 'warning';
@@ -35,6 +36,8 @@ export interface LessonInput {
   lesson: Lesson;
   /** Markdown under the front matter (the lesson's introduction). */
   body: string;
+  /** Its practice.yaml ("Try it" and "Check yourself"), when it has one. */
+  practice?: Practice;
 }
 
 /**
@@ -132,7 +135,7 @@ export function reviewProblem(reviewed: Date | undefined, today = new Date()): s
   return `facts last checked on ${isoDay(reviewed)}, over ${REVIEW_MONTHS} months ago: check them against the real apps and pages, then set reviewed: to that day`;
 }
 
-export function checkLesson({ lang, folder, lesson, body }: LessonInput, ctx: CheckContext): Issue[] {
+export function checkLesson({ lang, folder, lesson, body, practice }: LessonInput, ctx: CheckContext): Issue[] {
   const issues: Issue[] = [];
   const add = (level: Level, rule: string, where: string, message: string) => issues.push({ rule, level, where, message });
   const id = lesson.id;
@@ -230,7 +233,7 @@ export function checkLesson({ lang, folder, lesson, body }: LessonInput, ctx: Ch
       add('warning', 'readability', at, `${words} words: split it into two steps (aim for ≤ ${READABILITY.stepWords})`);
     }
 
-    if (!step.image && !step.video && !step.only) {
+    if (!step.image && !step.video && !step.only && practice?.try?.step !== i + 1) {
       add('warning', 'step-media', at, 'no picture or video: beginners need to see where to press');
     }
     if (step.image) {
@@ -271,7 +274,160 @@ export function checkLesson({ lang, folder, lesson, body }: LessonInput, ctx: Ch
     }
   }
   checkDevices(lesson, add);
+  if (practice) checkPractice(lesson, practice, { media, text, add });
   return issues;
+}
+
+/** The checks checkLesson hands to checkPractice. */
+interface Checks {
+  media(where: string, path: string | undefined): void;
+  text(where: string, value: string | undefined, kind?: 'block' | 'inline'): void;
+  add(level: Level, rule: string, where: string, message: string): void;
+}
+
+/** Questions of "Check yourself" a lesson should have (a hint outside). */
+export const CHECK_QUESTIONS = { min: 2, max: 3 };
+
+/**
+ * practice.yaml ("Try it" and "Check yourself", docs/LESSONS.md). The schema (src/lib/practice.ts)
+ * already knows the screens, their parts and states. Here: the step exists and has steps around
+ * it, the words are as plain as the lesson's (and hold no links: a practice screen never leads
+ * anywhere), and the pictures of the questions follow the rules of step pictures.
+ */
+function checkPractice(lesson: Lesson, practice: Practice, { media, text, add }: Checks) {
+  const t = practice.try;
+  if (t) {
+    if (lesson.draft) add('warning', 'practice', 'practice › try', 'the lesson has draft: true, so no step shows the screen yet');
+    else if (t.step > lesson.steps.length) {
+      add('error', 'practice', 'practice › try', `step: ${t.step}, but the lesson has ${lesson.steps.length} steps`);
+    }
+    const plain = (where: string, value: string | undefined, kind: 'block' | 'inline' = 'inline') => {
+      if (value && linkTargets(value).length) add('error', 'practice', where, 'no links in a practice screen: it never leads anywhere');
+      text(where, value, kind);
+    };
+    plain('practice › try › intro', t.intro, 'block');
+    for (const [where, value] of screenWords(t)) plain(`practice › try › words › ${where}`, value);
+    for (const [i, task] of t.tasks.entries()) {
+      const at = `practice › try › task ${i + 1}`;
+      plain(`${at} › ask`, task.ask, 'block');
+      for (const key of ['right', 'again', 'hint', 'close'] as const) plain(`${at} › ${key}`, task.feedback[key], 'block');
+      if (task.do === 'tap') for (const [id, words] of Object.entries(task.wrong ?? {})) plain(`${at} › wrong › ${id}`, words, 'block');
+      if (task.do === 'type') for (const a of task.accept) plain(`${at} › accept`, a);
+      if (task.do === 'choose') for (const o of task.options) plain(`${at} › options`, o.text);
+    }
+    plain('practice › try › done', t.done.text, 'block');
+  }
+  const questions = practice.check ?? [];
+  if (practice.check && (questions.length < CHECK_QUESTIONS.min || questions.length > CHECK_QUESTIONS.max)) {
+    add(
+      'warning',
+      'practice',
+      'practice › check',
+      `${questions.length} questions (aim for ${CHECK_QUESTIONS.min} to ${CHECK_QUESTIONS.max})`,
+    );
+  }
+  if (practice.check && lesson.draft)
+    add('warning', 'practice', 'practice › check', 'the lesson has draft: true, so the questions are not shown yet');
+  for (const [i, q] of questions.entries()) {
+    const at = `practice › check › question ${i + 1}`;
+    text(`${at} › question`, q.question, 'block');
+    for (const a of q.answers) {
+      text(`${at} › answer`, a.text);
+      text(`${at} › why`, a.why, 'block');
+    }
+    if (!q.image) {
+      add('warning', 'practice', at, 'no picture: a question about a picture of the screen is easier to answer');
+      continue;
+    }
+    media(`${at} › image`, q.image.src);
+    text(`${at} › image alt`, q.image.alt);
+    if (q.image.alt.length > READABILITY.altChars) {
+      add('warning', 'alt', `${at} › image`, `alt text has ${q.image.alt.length} characters (aim for ≤ ${READABILITY.altChars})`);
+    }
+    if (q.image.src.startsWith('third-party/') && !q.image.credit) {
+      add('error', 'credit', `${at} › image`, "another company's screenshot needs a credit: line (trademark owner)");
+    }
+  }
+}
+
+/** Every word written on a look-alike screen, with where it is. */
+function screenWords(t: NonNullable<Practice['try']>): [string, string | undefined][] {
+  const out: [string, string | undefined][] = [];
+  const page = (at: string, p: { title?: string; lines: string[] } | undefined) => {
+    out.push([`${at} › title`, p?.title]);
+    for (const line of p?.lines ?? []) out.push([`${at} › lines`, line]);
+  };
+  switch (t.screen) {
+    case 'browser':
+      for (const p of t.words.pages) {
+        out.push([`${p.id} › address`, p.address || undefined]);
+        page(p.id, p);
+        for (const l of p.links) out.push([`${p.id} › ${l.id}`, l.text]);
+      }
+      break;
+    case 'search':
+      out.push(['address', t.words.address], ['placeholder', t.words.placeholder], ['button', t.words.button]);
+      for (const r of t.words.results) {
+        out.push([`${r.id} › title`, r.title], [`${r.id} › address`, r.address], [`${r.id} › line`, r.line], [`${r.id} › ad`, r.ad]);
+        page(`${r.id} › page`, r.page);
+      }
+      break;
+    case 'app-store':
+      for (const key of ['store', 'placeholder', 'install', 'open', 'installing'] as const) out.push([key, t.words[key]]);
+      for (const a of t.words.apps)
+        out.push([`${a.id} › name`, a.name], [`${a.id} › maker`, a.maker], [`${a.id} › line`, a.line], [`${a.id} › ad`, a.ad]);
+      break;
+    case 'phone-home':
+      for (const a of t.words.apps) out.push([`${a.id} › name`, a.name]);
+      break;
+    case 'settings':
+      for (const p of t.words.pages) {
+        out.push([`${p.id} › title`, p.title]);
+        for (const r of p.rows) out.push([`${p.id} › ${r.id}`, r.name], [`${p.id} › ${r.id} › value`, r.value]);
+      }
+      break;
+  }
+  return out;
+}
+
+/**
+ * What a practice.yaml is made of, apart from its words: the screen, its step, the ids of its
+ * parts and states, each task's kind, target, state and right answers, and per question the
+ * picture's file name and which answers are right. The same in every language.
+ */
+export function practiceShape(practice: Practice | undefined): string {
+  if (!practice) return 'no practice.yaml';
+  const parts: string[] = [];
+  const t = practice.try;
+  if (t) {
+    const items =
+      t.screen === 'browser'
+        ? t.words.pages.map((p) => `${p.id}(${p.links.map((l) => l.id).join(' ')})`)
+        : t.screen === 'settings'
+          ? t.words.pages.map(
+              (p) => `${p.id}(${p.rows.map((r) => `${r.id}${r.switch === undefined ? '' : r.switch ? ':on' : ':off'}`).join(' ')})`,
+            )
+          : t.screen === 'search'
+            ? t.words.results.map((r) => `${r.id}${r.ad ? ':ad' : ''}${r.page ? ':page' : ''}`)
+            : t.words.apps.map((a) => `${a.id}:${a.icon}${'ad' in a && a.ad ? ':ad' : ''}`);
+    parts.push(`try: step ${t.step}, screen ${t.screen} [${items.join(', ')}]`);
+    for (const [i, task] of t.tasks.entries()) {
+      const what =
+        task.do === 'tap'
+          ? `${[task.target].flat().join('|')}${task.wrong ? ` wrong:${Object.keys(task.wrong).sort().join('|')}` : ''}`
+          : task.do === 'type'
+            ? `${task.target}${task.typos ? '' : ' no typos'}`
+            : `${task.options.map((o) => (o.right ? 'right' : 'other')).join(' ')}`;
+      parts.push(`task ${i + 1}: ${task.do} ${what}${task.show ? ` on ${task.show}` : ''}${task.feedback.close ? ' +close' : ''}`);
+    }
+    parts.push(`done${t.done.show ? ` on ${t.done.show}` : ''}`);
+  }
+  for (const [i, q] of (practice.check ?? []).entries()) {
+    parts.push(
+      `question ${i + 1}: ${q.image ? `picture ${fileName(q.image.src)}` : 'no picture'}, ${q.answers.map((a) => (a.right ? 'right' : 'other')).join(' ')}`,
+    );
+  }
+  return parts.join('; ');
 }
 
 /**
@@ -365,7 +521,7 @@ function explainShape(e: Explain | undefined): string {
  * default one when it has the lesson). A version with `draft: true` has no final steps yet and its
  * steps are not compared.
  */
-export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson }[], referenceLang?: string): Issue[] {
+export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson; practice?: Practice }[], referenceLang?: string): Issue[] {
   const issues: Issue[] = [];
   const byLang = new Map(versions.map((v) => [v.lang, v.lesson]));
   for (const { lang, lesson } of versions) {
@@ -425,6 +581,20 @@ export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson }[
     }
   }
 
+  // "Try it" and "Check yourself": the same screen, tasks and questions in every language; only words differ.
+  for (const v of versions) {
+    if (!first || v.lang === first.lang) continue;
+    const mine = practiceShape(v.practice);
+    const theirs = practiceShape(first.practice);
+    if (mine === theirs) continue;
+    issues.push({
+      rule: 'structure',
+      level: 'error',
+      where: v.lang,
+      message: `practice.yaml differs from ${first.lang}'s: ${diffShape(mine, theirs)}. Every language keeps the same screen, ids, tasks and answers, and translates the words`,
+    });
+  }
+
   // Same structure in every language.
   const written = versions.filter((v) => !v.lesson.draft);
   const ref = written.find((v) => v.lang === referenceLang) ?? written[0];
@@ -466,6 +636,16 @@ export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson }[
     }
   }
   return issues;
+}
+
+/** The first part where two shapes differ: "task 2: … here, … there". */
+function diffShape(mine: string, theirs: string): string {
+  const a = mine.split('; ');
+  const b = theirs.split('; ');
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if (a[i] !== b[i]) return `"${a[i] ?? 'nothing'}" here, "${b[i] ?? 'nothing'}" there`;
+  }
+  return 'they differ';
 }
 
 /** For a draft or review lesson errors are reminders: they block publishing, not the build. */

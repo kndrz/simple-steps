@@ -4,6 +4,7 @@
  * The site itself reads them through Astro's content collections (src/content.config.ts).
  *
  *   content/<lang>/lessons/<id>/index.md     one lesson; media in public/media/<lang>/<id>/
+ *   content/<lang>/lessons/<id>/practice.yaml   optional: "Try it" and "Check yourself"
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -15,6 +16,8 @@ export const LOCALE_CODE = /^[a-z]{2,3}(-[A-Z]{2})?$/;
 export const lessonsDir = (lang: string, root = '.') => join(root, 'content', lang, 'lessons');
 export const lessonDir = (lang: string, id: string, root = '.') => join(lessonsDir(lang, root), id);
 export const lessonFile = (lang: string, id: string, root = '.') => join(lessonDir(lang, id, root), 'index.md');
+/** A lesson's "Try it" screen and "Check yourself" questions (optional). */
+export const practiceFile = (lang: string, id: string, root = '.') => join(lessonDir(lang, id, root), 'practice.yaml');
 /** The lesson's own media folder (under public/), as written in the front matter. */
 export const mediaFolder = (lang: string, id: string) => `media/${lang}/${id}/`;
 
@@ -135,6 +138,25 @@ export function translatableText(data: Record<string, unknown>, body = ''): stri
   return out;
 }
 
+/** Keys of practice.yaml whose values are ids or numbers, never words (src/lib/practice.ts). */
+const PRACTICE_IDS = new Set(['id', 'screen', 'do', 'target', 'show', 'step', 'src', 'icon', 'right', 'typos', 'switch']);
+
+/**
+ * The words of a practice.yaml a translator translates, in order (everything but its ids), so
+ * `i18n:status` marks a translation outdated when the source's practice words change.
+ */
+export function practiceText(data: unknown): string[] {
+  const out: string[] = [];
+  const walk = (v: unknown, key?: string) => {
+    if (key && PRACTICE_IDS.has(key)) return;
+    if (typeof v === 'string') out.push(v.trim());
+    else if (Array.isArray(v)) for (const x of v) walk(x);
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, k);
+  };
+  walk(data);
+  return out;
+}
+
 // ------------------------------------------------------------------------- git
 
 function git(args: string[], root: string): string | undefined {
@@ -171,5 +193,9 @@ export function translationFreshness(sourceLang: string, id: string, rev: string
   const now = readLesson(sourceLang, id, root);
   const a = translatableText(parse(thenParts.front) ?? {}, thenParts.body);
   const b = translatableText(now.data, now.body);
-  return JSON.stringify(a) === JSON.stringify(b) ? 'current' : 'outdated';
+  // The practice words too ("Try it", "Check yourself"): missing then and now is the same as empty.
+  const practice = practiceFile(sourceLang, id);
+  const thenPractice = practiceText(parse(fileAt(rev, practice, root) ?? '') ?? {});
+  const nowPractice = existsSync(join(root, practice)) ? practiceText(parse(readFileSync(join(root, practice), 'utf8')) ?? {}) : [];
+  return JSON.stringify([a, thenPractice]) === JSON.stringify([b, nowPractice]) ? 'current' : 'outdated';
 }

@@ -1,0 +1,370 @@
+/**
+ * "Try it" and "Check yourself": content/<lang>/lessons/<id>/practice.yaml (docs/LESSONS.md).
+ *
+ *   try:    a look-alike screen of our own (a browser, a search page, an app store, a phone's home
+ *           screen, its settings) on one step of the lesson, with a few tasks the learner does on
+ *           it: press a part of the screen (tap), type into our own field under it (type), or pick
+ *           one of a few answers (choose). Every word on the screen and in the feedback is here,
+ *           so a translator translates this file and nothing else.
+ *   check:  2 or 3 questions with a picture on a page after the lesson. Answers unfold their
+ *           feedback; nothing is counted or stored.
+ *
+ * Ids (screens, parts, states, items) are the same in every language; words are translated.
+ */
+import { z } from 'astro/zod';
+
+const slug = z.string().regex(/^[a-z0-9-]+$/, 'lowercase letters, numbers and "-" only');
+const text = z.string().min(1);
+const words = z.array(text);
+/** A file under public/, as in a lesson (src/lib/schema.ts). */
+const publicPath = z.string().regex(/^(?!\/)(?!https?:)[\w./-]+$/, 'a path inside public/, no leading "/" and no web address');
+
+/** Icons a look-alike screen may draw beside an app or a setting (Lucide names; src/components/practice/PracticeIcon.astro). */
+export const PRACTICE_ICONS = [
+  'a-large-small',
+  'battery',
+  'bell',
+  'bluetooth',
+  'book-open',
+  'bus',
+  'calculator',
+  'calendar',
+  'camera',
+  'clock',
+  'cloud-sun',
+  'cooking-pot',
+  'eye',
+  'file-text',
+  'globe',
+  'headphones',
+  'heart',
+  'image',
+  'landmark',
+  'languages',
+  'lock',
+  'mail',
+  'map',
+  'message-circle',
+  'moon',
+  'newspaper',
+  'phone',
+  'search',
+  'settings',
+  'shield',
+  'shopping-cart',
+  'signal',
+  'store',
+  'sun',
+  'user',
+  'video',
+  'volume-2',
+  'wifi',
+] as const;
+const icon = z.enum(PRACTICE_ICONS);
+
+/** The look-alike screens, their parts a task can name and the states a task can show. */
+export const SCREENS = ['browser', 'search', 'app-store', 'phone-home', 'settings'] as const;
+export type Screen = (typeof SCREENS)[number];
+
+/**
+ * Fixed parts of each screen (a task's `target:`), and the ones that take typing (`do: type`).
+ * Items written in `words:` (links, results, apps, settings rows) are parts too, by their ids.
+ */
+export const SCREEN_PARTS: Record<Screen, { parts: readonly string[]; fields: readonly string[] }> = {
+  browser: { parts: ['back', 'address', 'reload', 'menu'], fields: ['address'] },
+  search: { parts: ['back', 'address', 'search-box', 'search-button'], fields: ['address', 'search-box'] },
+  'app-store': { parts: ['search-box', 'search-button', 'open'], fields: ['search-box'] },
+  'phone-home': { parts: [], fields: [] },
+  settings: { parts: ['back'], fields: [] },
+};
+
+/** States with fixed names (the others are page ids written in `words:`). */
+export const SCREEN_STATES: Record<Screen, readonly string[]> = {
+  browser: [],
+  search: ['home', 'results', 'page'],
+  'app-store': ['home', 'results', 'installing', 'installed', 'opened'],
+  'phone-home': ['home', 'opened'],
+  settings: [],
+};
+
+const page = z.object({ title: text.optional(), lines: words.default([]) });
+
+/** browser: a window with Back, the address bar, Reload and a menu; a page per state. */
+const browserWords = z.object({
+  pages: z
+    .array(
+      z.object({
+        id: slug,
+        /** What the address bar shows on this page ('' = an empty bar, a new tab). */
+        address: z.string().default(''),
+        title: text.optional(),
+        lines: words.default([]),
+        /** Links on the page, each a part a task can name. */
+        links: z.array(z.object({ id: slug, text })).default([]),
+      }),
+    )
+    .min(1),
+});
+
+/** search: a search page (home), its results (one may be an ad), and the page a result opens. */
+const searchWords = z.object({
+  /** The made-up address of the search page, e.g. search.example. */
+  address: text,
+  /** Grey words in the empty search box. */
+  placeholder: text,
+  /** The key beside the box. */
+  button: text,
+  results: z
+    .array(
+      z.object({
+        id: slug,
+        title: text,
+        /** The web address shown with a result. Use made-up ones (….example). */
+        address: text,
+        line: text.optional(),
+        /** An ad: the label it carries on the real page, e.g. "Sponsored". */
+        ad: text.optional(),
+        /** What opens when the result is pressed (state `page`). */
+        page: page.optional(),
+      }),
+    )
+    .min(2),
+});
+
+/** app-store: a store's search, a list of apps with an install key, the bar while it installs, then Open. */
+const appStoreWords = z.object({
+  /** The store's name at the top: a plain word ("App store"), never a company's name or logo. */
+  store: text,
+  placeholder: text,
+  /** The install key ("Install", "Get"). */
+  install: text,
+  /** The key once it is installed. */
+  open: text,
+  /** Words beside the bar while it installs. */
+  installing: text,
+  apps: z
+    .array(
+      z.object({
+        id: slug,
+        name: text,
+        maker: text,
+        line: text.optional(),
+        icon,
+        /** An ad among the results: the label it carries. */
+        ad: text.optional(),
+      }),
+    )
+    .min(1),
+});
+
+/** phone-home: a phone's home screen with apps; `opened` shows the app pressed last. */
+const phoneHomeWords = z.object({
+  /** The clock in the top corner, e.g. "9:41". */
+  time: z.string().default(''),
+  apps: z
+    .array(z.object({ id: slug, name: text, icon }))
+    .min(2)
+    .max(16),
+});
+
+/** settings: lists of rows, a page per state; a row may hold a value or a switch. */
+const settingsWords = z.object({
+  pages: z
+    .array(
+      z.object({
+        id: slug,
+        title: text,
+        rows: z
+          .array(
+            z.object({
+              id: slug,
+              name: text,
+              icon: icon.optional(),
+              /** What the row shows on its right ("Medium", "On"). */
+              value: text.optional(),
+              /** A switch: on (true) or off (false). Pressing the row as the right answer flips it. */
+              switch: z.boolean().optional(),
+            }),
+          )
+          .min(1),
+      }),
+    )
+    .min(1),
+});
+
+const feedback = z.object({
+  /** After the right answer: what it did, in one or two sentences. */
+  right: text,
+  /** After a wrong one: where to look instead. Never "wrong" alone. */
+  again: text,
+  /** Behind the Hint key: the answer, nearly. The part to press is ringed too. */
+  hint: text,
+  /** A typed answer a letter or two off (with `typos: false`, or more typos than forgiven). */
+  close: text.optional(),
+});
+
+const taskBase = {
+  /** What to do, in the words of the step text ("Press the search box."). */
+  ask: text,
+  /** The screen's state while this task is asked (left out: as it was). */
+  show: slug.optional(),
+  feedback,
+};
+
+export const taskSchema = z.discriminatedUnion('do', [
+  z.object({
+    do: z.literal('tap'),
+    /** The part to press, or a list of parts that are all right. */
+    target: z.union([slug, z.array(slug).min(1)]),
+    /** Feedback for a wrong part that needs its own words (an ad, a look-alike key): part id → words. */
+    wrong: z.record(slug, text).optional(),
+    ...taskBase,
+  }),
+  z.object({
+    do: z.literal('type'),
+    /** The field on the screen that shows what is typed (the address bar, the search box). */
+    target: slug,
+    /** Answers that count; case, accents, spaces and small typos do not matter (src/lib/practice-match.ts). */
+    accept: z.array(text).min(1),
+    /** false: no typo is forgiven (a web address: one wrong letter opens another site). */
+    typos: z.boolean().default(true),
+    ...taskBase,
+  }),
+  z.object({
+    do: z.literal('choose'),
+    /** Two to four answers as keys under the screen; at least one right and one not. */
+    options: z
+      .array(z.object({ text, right: z.boolean().default(false) }))
+      .min(2)
+      .max(4),
+    ...taskBase,
+  }),
+]);
+
+const tryCommon = {
+  /** The step (its number in the lesson) whose page shows the screen. */
+  step: z.number().int().min(1),
+  /** One or two lines above the screen (left out: the site's own line from locales/<lang>.json). */
+  intro: text.optional(),
+  tasks: z.array(taskSchema).min(1).max(8),
+  /** After the last task: one or two sentences, and the state the screen ends in. */
+  done: z.object({ text, show: slug.optional() }),
+};
+
+const tryItShape = z.discriminatedUnion('screen', [
+  z.object({ screen: z.literal('browser'), words: browserWords, ...tryCommon }),
+  z.object({ screen: z.literal('search'), words: searchWords, ...tryCommon }),
+  z.object({ screen: z.literal('app-store'), words: appStoreWords, ...tryCommon }),
+  z.object({ screen: z.literal('phone-home'), words: phoneHomeWords, ...tryCommon }),
+  z.object({ screen: z.literal('settings'), words: settingsWords, ...tryCommon }),
+]);
+export type TryIt = z.infer<typeof tryItShape>;
+
+export const tryItSchema = tryItShape.superRefine((t, ctx) => {
+  const items = screenItems(t);
+  const parts = new Set([...SCREEN_PARTS[t.screen].parts, ...items]);
+  const states = new Set(screenStates(t));
+  const twice = items.filter((id, i) => items.indexOf(id) !== i || SCREEN_PARTS[t.screen].parts.includes(id));
+  if (twice.length) {
+    ctx.addIssue({
+      code: 'custom',
+      path: ['words'],
+      message: `an id is used twice or is the name of a part of the screen: ${twice.join(', ')}`,
+    });
+  }
+  const state = (path: (string | number)[], s: string | undefined) => {
+    if (s && !states.has(s)) {
+      ctx.addIssue({ code: 'custom', path, message: `"${s}" is not a state of the ${t.screen} screen (${[...states].join(', ')})` });
+    }
+  };
+  for (const [i, task] of t.tasks.entries()) {
+    state(['tasks', i, 'show'], task.show);
+    if (task.do === 'tap') {
+      const targets = typeof task.target === 'string' ? [task.target] : task.target;
+      for (const target of targets) {
+        if (!parts.has(target)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['tasks', i, 'target'],
+            message: `"${target}" is not a part of the ${t.screen} screen (${[...parts].join(', ')})`,
+          });
+        }
+      }
+      for (const id of Object.keys(task.wrong ?? {})) {
+        if (!parts.has(id) || targets.includes(id)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['tasks', i, 'wrong', id],
+            message: `"${id}" is not a wrong part of the ${t.screen} screen`,
+          });
+        }
+      }
+    }
+    if (task.do === 'type' && !SCREEN_PARTS[t.screen].fields.includes(task.target)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['tasks', i, 'target'],
+        message: `"${task.target}" takes no typing; on the ${t.screen} screen: ${SCREEN_PARTS[t.screen].fields.join(', ') || 'none'}`,
+      });
+    }
+    if (task.do === 'choose') {
+      const right = task.options.filter((o) => o.right).length;
+      if (right === 0 || right === task.options.length) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['tasks', i, 'options'],
+          message: 'at least one answer has right: true, and at least one does not',
+        });
+      }
+    }
+  }
+  state(['done', 'show'], t.done.show);
+});
+
+/** Ids written in `words:` that are parts a task can name: links, results, apps, settings rows. */
+export function screenItems(t: TryIt): string[] {
+  switch (t.screen) {
+    case 'browser':
+      return t.words.pages.flatMap((p) => p.links.map((l) => l.id));
+    case 'search':
+      return t.words.results.map((r) => r.id);
+    case 'app-store':
+    case 'phone-home':
+      return t.words.apps.map((a) => a.id);
+    case 'settings':
+      return t.words.pages.flatMap((p) => p.rows.map((r) => r.id));
+  }
+}
+
+/** The states a task can show: the fixed ones, or the pages written in `words:`. The first is where the screen starts. */
+export function screenStates(t: TryIt): string[] {
+  if (t.screen === 'browser' || t.screen === 'settings') return t.words.pages.map((p) => p.id);
+  return [...SCREEN_STATES[t.screen]];
+}
+
+/** An answer of a "Check yourself" question; `why` unfolds under it when pressed. */
+const answer = z.object({ text, right: z.boolean().default(false), why: text.optional() });
+
+export const questionSchema = z
+  .object({
+    question: text,
+    /** The picture the question is about: a step picture or a drawing, as in a lesson. */
+    image: z.object({ src: publicPath, alt: text, credit: text.optional() }).optional(),
+    answers: z.array(answer).min(2).max(4),
+  })
+  .refine((q) => q.answers.some((a) => a.right) && q.answers.some((a) => !a.right), {
+    message: 'at least one answer has right: true, and at least one does not',
+    path: ['answers'],
+  });
+
+export const practiceSchema = z
+  .object({
+    try: tryItSchema.optional(),
+    check: z.array(questionSchema).min(1).max(5).optional(),
+  })
+  .strict()
+  .refine((p) => p.try || p.check, 'practice.yaml has neither try: nor check:');
+
+export type Practice = z.infer<typeof practiceSchema>;
+export type Task = z.infer<typeof taskSchema>;
+export type Question = z.infer<typeof questionSchema>;
