@@ -1,0 +1,228 @@
+/**
+ * One lesson, several devices (src/lib/progress/devices.ts): what a learner sees is counted over
+ * the steps of their device, while every stored number stays the step's place in the lesson.
+ * The cases the review asked for: a 6-entry lesson whose step 4 is for iPhone only and step 5 for
+ * Android only.
+ */
+import { describe, expect, it } from 'vitest';
+import { decodeProgress, encodeProgress } from '../../src/lib/progress/card';
+import { deviceFor, deviceSteps, isSplit, nearestStep, parseVariants, variantsOf, viewFor, viewHref } from '../../src/lib/progress/devices';
+import { LocalProgressStore } from '../../src/lib/progress/local';
+import { resumeStep } from '../../src/lib/progress/merge';
+import type { KeyValueStorage } from '../../src/lib/progress/types';
+import { lessonSchema } from '../../src/lib/schema';
+
+const step = (title: string, only?: string[]) => ({ title, text: `${title}.`, ...(only ? { only } : {}) });
+/** The review's lesson: steps 1-3 and 6 for everyone, 4 for iPhone, 5 for Android. */
+const lesson = {
+  platforms: ['android', 'iphone'],
+  steps: [step('Open'), step('Find'), step('Press'), step('iPhone way', ['iphone']), step('Android way', ['android']), step('Check')],
+};
+const variants = { android: [1, 2, 3, 5, 6], iphone: [1, 2, 3, 4, 6] };
+const seen = (...steps: number[]) => ({ seenSteps: steps });
+const lessonHref = '/lessons/900-device-test/';
+
+class MemoryStorage implements KeyValueStorage {
+  map = new Map<string, string>();
+  getItem = (k: string) => this.map.get(k) ?? null;
+  setItem = (k: string, v: string) => void this.map.set(k, v);
+  removeItem = (k: string) => void this.map.delete(k);
+}
+
+describe('the steps of each device', () => {
+  it('a device follows the steps without only: and its own, by their place in the lesson', () => {
+    expect(deviceSteps(lesson, 'android')).toEqual([1, 2, 3, 5, 6]);
+    expect(deviceSteps(lesson, 'iphone')).toEqual([1, 2, 3, 4, 6]);
+    expect(variantsOf(lesson)).toEqual(variants);
+    expect(Object.keys(variantsOf(lesson)!), 'in the order of platforms:').toEqual(['android', 'iphone']);
+  });
+
+  it('a lesson is split only when a step says only:; platforms: alone keeps one list and today’s addresses', () => {
+    expect(isSplit(lesson)).toBe(true);
+    const sameEverywhere = { platforms: ['windows', 'mac', 'chromebook'], steps: [step('One'), step('Two')] };
+    expect(isSplit(sameEverywhere)).toBe(false);
+    expect(variantsOf(sameEverywhere)).toBeUndefined();
+    expect(variantsOf({ steps: [step('One')] })).toBeUndefined();
+  });
+});
+
+describe('which device', () => {
+  it('the address wins', () => {
+    expect(deviceFor([1, 2, 3, 4], variants, 'android')).toEqual({ device: 'android', known: true });
+    // A device the lesson does not have is no answer: the steps seen decide.
+    expect(deviceFor([1, 2, 3, 4], variants, 'windows')).toEqual({ device: 'iphone', known: true });
+  });
+
+  it('the steps seen tell it when only one device has them all', () => {
+    expect(deviceFor([1, 2, 3, 4], variants)).toEqual({ device: 'iphone', known: true });
+    expect(deviceFor([5], variants)).toEqual({ device: 'android', known: true });
+  });
+
+  it('steps every device has tell nothing: not known, the first device is the guess', () => {
+    expect(deviceFor([1, 2, 3], variants)).toEqual({ device: 'android', known: false });
+    expect(deviceFor([], variants)).toEqual({ device: 'android', known: false });
+  });
+
+  it('devices with the same steps are one answer', () => {
+    const three = { android: [1, 2, 4], iphone: [1, 2, 4], windows: [1, 3, 4] };
+    expect(deviceFor([1, 2], three)).toEqual({ device: 'android', known: true });
+    expect(deviceFor([3], three)).toEqual({ device: 'windows', known: true });
+    expect(deviceFor([4], three).known).toBe(false);
+  });
+
+  it('a learner who changed device: the device with the most seen steps is the guess, not known', () => {
+    expect(deviceFor([1, 2, 3, 4, 5, 6], variants)).toEqual({ device: 'android', known: false });
+    expect(deviceFor([1, 4, 5, 6], variants)).toEqual({ device: 'android', known: false });
+    const more = { android: [1, 2, 3, 5, 6], iphone: [1, 2, 3, 4, 6, 7] };
+    expect(deviceFor([1, 4, 5, 6, 7], more)).toEqual({ device: 'iphone', known: false });
+  });
+
+  it('numbers the lesson does not have are left out', () => {
+    expect(deviceFor([1, 4, 9], variants)).toEqual({ device: 'iphone', known: true });
+  });
+});
+
+describe('what the learner sees (the review’s cases)', () => {
+  it('an iPhone learner who saw 1, 2, 3, 4, 6: every step seen, 5 of 5', () => {
+    const v = viewFor(seen(1, 2, 3, 4, 6), variants);
+    expect(v).toMatchObject({ device: 'iphone', known: true, seen: 5, total: 5, allSeen: true });
+    // On the address of the device too, and on any other way in.
+    expect(viewFor(seen(1, 2, 3, 4, 6), variants, 'iphone')).toEqual(v);
+  });
+
+  it('an iPhone learner finishes: the end page marks the lesson finished, nothing waits for step 5', () => {
+    const store = new LocalProgressStore('site', new MemoryStorage());
+    for (const n of variants.iphone) store.markStepSeen('900-device-test', n);
+    store.markLessonFinished('900-device-test');
+    const p = store.get().lessons['900-device-test'];
+    expect(p?.finishedAt).toBeTruthy();
+    expect(p?.seenSteps).toEqual([1, 2, 3, 4, 6]);
+    expect(viewFor(p, variants)).toMatchObject({ device: 'iphone', seen: 5, total: 5, allSeen: true });
+  });
+
+  it('saw 1, 2, 3: the device is not known, "Continue" leads to the question "Which device?"', () => {
+    const v = viewFor(seen(1, 2, 3), variants);
+    expect(v.known).toBe(false);
+    expect(viewHref(lessonHref, v)).toBe(lessonHref);
+    // The count is the same for both devices here: 3 of 5, step 4 next.
+    expect(v).toMatchObject({ seen: 3, total: 5, position: 4 });
+  });
+
+  it('saw 1, 2, 3, 4: iPhone, continue on step 6 of the lesson, shown as step 5 of 5', () => {
+    const v = viewFor(seen(1, 2, 3, 4), variants);
+    expect(v).toMatchObject({ device: 'iphone', known: true, resume: 6, position: 5, total: 5, seen: 4, allSeen: false });
+    expect(viewHref(lessonHref, v)).toBe(`${lessonHref}iphone/6/`);
+  });
+
+  it('an Android learner never gets step 4', () => {
+    expect(variants.android).not.toContain(4);
+    const walked: number[] = [];
+    for (let v = viewFor(seen(), variants, 'android'); !v.allSeen; v = viewFor(seen(...walked), variants, 'android')) {
+      walked.push(v.resume);
+    }
+    expect(walked).toEqual([1, 2, 3, 5, 6]);
+    expect(viewFor(seen(1, 2, 3), variants, 'android')).toMatchObject({ resume: 5, position: 4 });
+    expect(viewHref(lessonHref, viewFor(seen(1, 2, 3, 5), variants))).toBe(`${lessonHref}android/6/`);
+  });
+
+  it('a learner who changed device: counts use the guess, "Continue" asks which device', () => {
+    const v = viewFor(seen(1, 2, 3, 4, 5), variants);
+    expect(v).toMatchObject({ device: 'android', known: false, seen: 4, total: 5, resume: 6, position: 5 });
+    expect(viewHref(lessonHref, v)).toBe(lessonHref);
+  });
+
+  it('nothing seen yet: step 1 of the device on its address', () => {
+    expect(viewFor(undefined, variants, 'iphone')).toMatchObject({ resume: 1, position: 1, seen: 0, total: 5, allSeen: false });
+    expect(viewHref(lessonHref, viewFor(undefined, variants, 'iphone'))).toBe(`${lessonHref}iphone/1/`);
+  });
+
+  it('the progress card keeps the device view: step numbers travel, the device is read again', () => {
+    for (const steps of [
+      [1, 2, 3, 4],
+      [1, 2, 3],
+      [1, 2, 3, 5, 6],
+      [1, 2, 3, 4, 5],
+    ]) {
+      const progress = {
+        version: 1 as const,
+        updatedAt: '2026-12-15T10:00:00.000Z',
+        lessons: { '900-device-test': { seenSteps: steps, updatedAt: '2026-12-15T10:00:00.000Z' } },
+      };
+      const back = decodeProgress(encodeProgress(progress), ['900-device-test'])!;
+      expect(viewFor(back.lessons['900-device-test'], variants), String(steps)).toEqual(
+        viewFor(progress.lessons['900-device-test'], variants),
+      );
+    }
+  });
+});
+
+describe('a lesson that is the same on every device', () => {
+  it('means what resumeStep and "Steps seen: n of total" always meant', () => {
+    for (const steps of [[], [1], [1, 2], [2, 3], [1, 2, 3, 4, 5], [1, 3, 5]]) {
+      const v = viewFor(seen(...steps), 5);
+      expect(v.resume, String(steps)).toBe(resumeStep(seen(...steps) as never, 5) ?? 5);
+      expect(v.position).toBe(v.resume);
+      expect(v.seen).toBe(Math.min(steps.length, 5));
+      expect(v.total).toBe(5);
+      expect(v.allSeen).toBe(resumeStep(seen(...steps) as never, 5) === null);
+      expect(v).toMatchObject({ device: null, known: true });
+    }
+    expect(viewFor(undefined, 4)).toMatchObject({ resume: 1, position: 1, seen: 0 });
+    expect(viewHref(lessonHref, viewFor(seen(1, 2), 4))).toBe(`${lessonHref}3/`);
+  });
+});
+
+describe('addresses', () => {
+  it('an old link to a step lands on that step of each device, or the nearest one before it', () => {
+    expect(nearestStep(variants.iphone, 4)).toBe(4);
+    expect(nearestStep(variants.android, 4)).toBe(3);
+    expect(nearestStep(variants.android, 6)).toBe(6);
+    expect(nearestStep([3, 4], 1)).toBe(3);
+  });
+
+  it('the lists a page hands its script', () => {
+    expect(parseVariants(JSON.stringify(variants))).toEqual(variants);
+    for (const bad of [undefined, '', 'nope', '[]', '{}', '{"android":[0]}', '{"android":"1"}', '{"android":[1.5]}', 'null']) {
+      expect(parseVariants(bad), String(bad)).toBeUndefined();
+    }
+  });
+});
+
+describe('the lesson file', () => {
+  const base = {
+    id: '900-device-test',
+    order: 900,
+    group: 'device',
+    level: 'start',
+    title: 'T',
+    summary: 'S',
+    minutes: 5,
+    short: ['a', 'b', 'c'],
+  };
+  const parse = (extra: object) => lessonSchema.safeParse({ ...base, ...extra });
+
+  it('accepts the review’s lesson', () => {
+    expect(parse(lesson).success).toBe(true);
+  });
+
+  it('only: names devices of the lesson’s platforms:', () => {
+    expect(parse({ ...lesson, steps: [...lesson.steps, step('Mac way', ['mac'])] }).success).toBe(false);
+  });
+
+  it('only: without platforms: fails', () => {
+    expect(parse({ steps: lesson.steps }).success).toBe(false);
+  });
+
+  it('every device keeps steps to follow', () => {
+    const allIphone = { platforms: ['android', 'iphone'], steps: [step('iPhone way', ['iphone'])] };
+    expect(parse(allIphone).success).toBe(false);
+    // One device may have several steps of its own; two look-alike entries are not an error.
+    const twice = { ...lesson, steps: [...lesson.steps, step('iPhone way', ['iphone'])] };
+    expect(parse(twice).success).toBe(true);
+  });
+
+  it('a device is named once', () => {
+    expect(parse({ ...lesson, platforms: ['android', 'android', 'iphone'] }).success).toBe(false);
+    expect(parse({ ...lesson, steps: [...lesson.steps, step('Twice', ['iphone', 'iphone'])] }).success).toBe(false);
+  });
+});
