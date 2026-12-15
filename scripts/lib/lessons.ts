@@ -34,14 +34,18 @@ export function contentLangs(root = '.'): string[] {
     .sort();
 }
 
-/** Lesson ids of one language (folders that have an index.md), sorted. */
+/** Lesson ids in the order of their numbers: "99-…" before "100-…" (plain text order puts "100-…" after "10-…"). */
+export const byLessonNumber = (a: string, b: string): number =>
+  (Number.parseInt(a, 10) || 0) - (Number.parseInt(b, 10) || 0) || (a < b ? -1 : a > b ? 1 : 0);
+
+/** Lesson ids of one language (folders that have an index.md), by number. */
 export function lessonIds(lang: string, root = '.'): string[] {
   const dir = lessonsDir(lang, root);
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { withFileTypes: true })
     .filter((d) => d.isDirectory() && existsSync(join(dir, d.name, 'index.md')))
     .map((d) => d.name)
-    .sort();
+    .sort(byLessonNumber);
 }
 
 /** Front matter and body of a Markdown file, or null when it has none. */

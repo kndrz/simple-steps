@@ -54,6 +54,8 @@ describe('new-lesson', () => {
     expect(lessonSchema.safeParse(readLesson('en', id, root).data).success).toBe(true);
     expect(nextNumber(root)).toBe('101');
     expect(lessonIds('en', root)).toContain('00-how-to-use');
+    // The tools list lessons by number: 99 and 100 come last, not 100 between 10 and 11.
+    expect(lessonIds('en', root).slice(-2)).toEqual(['99-last-of-two-digits', '100-first-photo']);
     expect(() => newLesson({ lang: 'en', slug: 'x', id: '12345-x', root })).toThrow(/not a lesson id/);
   });
 

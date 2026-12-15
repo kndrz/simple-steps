@@ -115,7 +115,8 @@ async function explainSheet(browser) {
   const dir = 'public/media/shared/explain';
   if (!existsSync(dir)) return;
   const uses = new Map(); // drawing -> where it is used, in lesson order
-  for (const id of readdirSync(`content/${lang}/lessons`).sort()) {
+  const byNumber = (a, b) => Number.parseInt(a, 10) - Number.parseInt(b, 10) || a.localeCompare(b); // 99 before 100
+  for (const id of readdirSync(`content/${lang}/lessons`).sort(byNumber)) {
     const text = readFileSync(`content/${lang}/lessons/${id}/index.md`, 'utf8');
     for (const m of text.matchAll(/^( *)image: media\/shared\/explain\/([a-z0-9-]+)\.svg$/gm)) {
       const step = m[1].length > 2 ? text.slice(0, m.index).split('\n  - title:').length - 1 : 0;
