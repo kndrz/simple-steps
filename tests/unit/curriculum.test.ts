@@ -297,7 +297,7 @@ describe('the lessons of this project', () => {
   const tracksOf = (lang: string) => groupsSchema.parse(parse(readFileSync(`content/${lang}/groups.yaml`, 'utf8'))).groups.map((g) => g.id);
   const lessonsOf = (lang: string) => lessonIds(lang).map((id) => lessonSchema.parse(readLesson(lang, id).data));
   const skills = skillsSchema.parse(parse(readFileSync('content/skills.yaml', 'utf8'))).skills;
-  const short = (list: { id: string }[]) => list.map((l) => l.id.slice(0, 2));
+  const short = (list: { id: string }[]) => list.map((l) => l.id.split('-')[0]); // "07-…" → "07", "120-…" → "120"
 
   it.each(contentLangs())('%s: the curriculum has nothing to report', (lang) => {
     const names = skillNamesSchema.parse(parse(readFileSync(`content/${lang}/skills.yaml`, 'utf8'))).names;
