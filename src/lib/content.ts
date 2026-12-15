@@ -11,7 +11,7 @@ import { resolve } from 'node:path';
 import { getCollection } from 'astro:content';
 import { loadConfig } from './config';
 import { templateContext } from './i18n';
-import { curriculumIssues, learnFirst, suggestedOrder } from './curriculum';
+import { curriculumIssues, learnFirst, levelPath, type WhereQuestion, whereWalk } from './curriculum';
 import { checkLesson, formatIssue, type CheckContext } from './lesson-check';
 import { asShown, pickVersions } from './lesson-versions';
 import { resolveContentLinks } from './links';
@@ -244,16 +244,19 @@ function validateCurriculum(lang: string, lessons: LocalizedLesson[]): Promise<v
   return run;
 }
 
-/** Every lesson in the order of the lessons list: track by track, then by `order`. */
+/** A lesson as the curriculum functions take it, with the way back to the lesson. */
+const forCurriculum = (l: LocalizedLesson) => ({ ...l.data, id: l.slug, localized: l });
+
+/**
+ * Every lesson in the walking order of the site, the level path: level by level from the first
+ * rung, each level in its suggested order (src/lib/curriculum.ts › levelPath). "Next lesson", home,
+ * the lists, my progress and the progress card all follow it.
+ */
 export async function lessonsFor(lang: string): Promise<LocalizedLesson[]> {
   const list = await localized<Lesson>('lessons', lang);
   await validateCurriculum(lang, list);
-  const { groups } = await groupsFor(lang);
-  const place = new Map(groups.map((g, i) => [g.id, i]));
-  return list.sort(
-    (a, b) =>
-      (place.get(a.data.group) ?? 0) - (place.get(b.data.group) ?? 0) || a.data.order - b.data.order || a.slug.localeCompare(b.slug),
-  );
+  const { levels } = await levelsFor(lang);
+  return levelPath(list.map(forCurriculum), levels).map((l) => l.localized);
 }
 
 export interface LessonGroup extends Group {
@@ -262,7 +265,10 @@ export interface LessonGroup extends Group {
   lessons: LocalizedLesson[];
 }
 
-/** The lessons list as it is shown: each group with its lessons. Groups without lessons are left out. */
+/**
+ * The lessons by topic: each track of groups.yaml with its lessons, in the walking order (so the
+ * easier ones come first). Tracks without lessons are left out.
+ */
 export async function lessonGroupsFor(lang: string): Promise<LessonGroup[]> {
   const { groups, lang: groupLang } = await groupsFor(lang);
   const lessons = await lessonsFor(lang);
@@ -278,16 +284,30 @@ export interface LessonLevel extends Level {
   lessons: LocalizedLesson[];
 }
 
-/** A lesson as the curriculum functions take it, with the way back to the lesson. */
-const forCurriculum = (l: LocalizedLesson) => ({ ...l.data, id: l.slug, localized: l });
-
 /** The lessons by level, from the first rung to the last, each in suggested order. Levels without lessons are left out. */
 export async function lessonLevelsFor(lang: string): Promise<LessonLevel[]> {
   const { levels, lang: levelLang } = await levelsFor(lang);
-  const lessons = (await lessonsFor(lang)).map(forCurriculum);
+  const lessons = await lessonsFor(lang);
   return levels
-    .map((level) => ({ ...level, lang: levelLang, lessons: suggestedOrder(level.id, lessons, levels).map((l) => l.localized) }))
+    .map((level) => ({ ...level, lang: levelLang, lessons: lessons.filter((l) => l.data.level === level.id) }))
     .filter((level) => level.lessons.length > 0);
+}
+
+export interface Where {
+  /** One question per page, in order; empty when this site has none (then there is no "Where do I start?"). */
+  questions: WhereQuestion[];
+  /** Language of the questions (levels.yaml may fall back to another language's). */
+  lang: string;
+}
+
+/**
+ * "Where do I start?" (src/lib/curriculum.ts › whereWalk): the questions of levels.yaml, each
+ * answer leading to a level that has lessons in this build.
+ */
+export async function whereFor(lang: string): Promise<Where> {
+  const { levels, lang: from } = await levelsFor(lang);
+  const shown = new Set((await lessonLevelsFor(lang)).map((l) => l.id));
+  return { questions: whereWalk(levels, (id) => shown.has(id)), lang: from };
 }
 
 export interface LearnFirstEntry {
