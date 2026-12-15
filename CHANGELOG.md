@@ -169,6 +169,21 @@ forks should read **Changed** and **Removed** before pulling).
     uses any more are removed (`shared/ai/chat-open.svg`, `chat-sign-up.svg`, `chat-voice.svg`,
     `chat-training-off.svg`, `chat-temporary.svg`, `chat-delete.svg`, `shared/browser/store-open.svg`,
     `store-reviews.svg`): point your own lessons at the new drawings, or keep a copy.
+- **Lessons 6 to 12 show ChatGPT's own screen.** Every AI-app step shows ChatGPT in a phone's
+  browser (chatgpt.com at the top, the spot enlarged beside the phone; lesson 9 on a computer, like
+  lesson 5), and the copy and paste steps a messaging app on a phone
+  (`public/media/shared/chatgpt/phone-*.svg`, `shared/phone/`). Lessons 8 and 11 say the real way to
+  the camera: **Add photos & files** (1), then the camera in the phone's own menu (2); lessons 6 and
+  8 say that a phone's browser takes a photo without an account (OpenAI's help page). One line on
+  each lesson's first page says other AI apps look much the same. No free photo (CC0 or CC BY)
+  shows the steps done away from the screen (a covered letter, a phone above a sheet, a machine's
+  label, the notes for a quote), so they keep their drawings: "real photo later (by a person)" in
+  `capture/manual/`.
+  - **Forks:** ten generic drawings no lesson uses any more are removed (`shared/ai/chat-plus.svg`,
+    `chat-camera.svg`, `chat-photo-question.svg`, `chat-ask-more.svg`, `chat-send.svg`,
+    `chat-shorter.svg`, `chat-copy.svg`, `copy-message.svg`, `paste.svg`, `read-send.svg`).
+    Translate the new alt texts, step 3 of lessons 6 and 8, step 2 of lesson 11, the tips of
+    lessons 6 and 8 and the new line under each introduction.
 - README rewritten: short, with the CI status, a quick start in the container and fresh screenshots.
 - Docs say what is true today: the Lithuanian site is served by this repository's own GitHub Pages
   (deploy mode a); capture no longer needs a `sed` after `new-locale`; links and anchors fixed.
