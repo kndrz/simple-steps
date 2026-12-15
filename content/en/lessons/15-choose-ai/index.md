@@ -35,6 +35,14 @@ short:
   - You have a Google account (an Android phone, Gmail)? Take [Gemini](lesson:17-gemini). You sign in to Windows or Outlook? Take [Copilot](lesson:19-copilot).
   - The free version is enough. Close every offer to pay.
   - In any of them, open the settings and switch off what the app learns and keeps from your chats. Never type passwords or bank details.
+explain:
+  image: media/shared/explain/four-counters.svg
+  alt: 'A hall with four counters side by side. Behind each stands the same kind of helper, under a sign with a plain shape: a circle, a square, a triangle, a diamond. A person looks at them.'
+  lines:
+    - The four big AI apps are four counters in the same hall.
+    - Behind each one stands much the same helper, and each will answer your question.
+    - Already a customer at one of them? Go there, and you save yourself a sign-up.
+    - Nobody minds if you try another counter tomorrow.
 steps:
   - title: They are more alike than different
     text: |

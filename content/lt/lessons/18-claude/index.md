@@ -43,6 +43,14 @@ short:
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (mygtukas su garso bangomis) arba pridėkite nuotrauką (pliuso ženklas).
   - 'Išjunkite DI mokymą iš savo pokalbių: **Settings**, **Privacy**, **Help improve Claude**.'
   - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės inkognito pokalbį (vaiduoklio ženklas).
+explain:
+  image: media/shared/explain/counter-third.svg
+  alt: Salė su keturiais langeliais, už kiekvieno – pagalbininkas po ženklu su paprasta figūra. Trečiasis, po trikampiu, yra geltonas. Kiti trys – pilki. Žmogus žiūri į juos.
+  lines:
+    - „Claude“ – vienas iš keturių langelių toje pačioje salėje. Šis priklauso bendrovei „Anthropic“.
+    - Čia aptarnaujami tik užsiregistravusieji – su el. pašto adresu ir mobiliuoju telefonu.
+    - Langelis jūsų pokalbius deda į aplanką, kad vėliau galėtumėte tęsti.
+    - Ar jis iš to aplanko mokosi, lemia jungiklis. Patikrinkite jį pirmą dieną.
 steps:
   - title: Atsidarykite „Claude“
     text: |
@@ -124,6 +132,14 @@ steps:
     image:
       src: media/shared/ai/chat-temporary.svg
       alt: DI programėlė su tuščiu nauju pokalbiu. Viršuje apibrėžtas punktyru nupieštas pokalbio burbulas. Aplink pokalbį – punktyrinė linija.
+    explain:
+      image: media/shared/explain/not-filed.svg
+      alt: Žmogus prie langelio kalbasi su pagalbininku. Kalbos burbulas nupieštas punktyru. Lentynose už pagalbininko – daug aplankų. Vienas mėlynas, ir jis lieka uždarytas.
+      lines:
+        - Paprastai langelis kiekvieną pokalbį įsega į aplanką su jūsų vardu.
+        - Inkognito pokalbis į aplanką neįsegamas. Kai jį uždarote, jo nebelieka jūsų sąraše.
+        - „Anthropic“ savo kopiją vis tiek laiko 30 dienų.
+        - Taigi į jūsų aplanką nepatenka nieko, bet paslaptis tai nėra.
     tip: „Anthropic“ inkognito pokalbį vis tiek laiko 30 dienų.
     warning: Inkognito nereiškia slaptas. Slaptažodžiams, banko kodams ir asmens kodui čia taip pat ne vieta.
   - title: Ištrinkite nebereikalingus pokalbius

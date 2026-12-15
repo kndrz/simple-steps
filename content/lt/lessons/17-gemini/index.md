@@ -37,6 +37,14 @@ short:
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (mikrofonas arba **Live** telefono programėlėje) arba pridėkite nuotrauką (**Pridėti failų**).
   - 'Išjunkite DI mokymą iš savo pokalbių: **Nustatymai**, **„Gemini“ istorija**, nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus**.'
   - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės **Laikinas pokalbis**.
+explain:
+  image: media/shared/explain/counter-second.svg
+  alt: Salė su keturiais langeliais, už kiekvieno – pagalbininkas po ženklu su paprasta figūra. Antrasis, po kvadratu, yra geltonas. Kiti trys – pilki. Žmogus žiūri į juos.
+  lines:
+    - „Gemini“ – vienas iš keturių langelių toje pačioje salėje. Šis priklauso „Google“.
+    - Turite „Gmail“ arba „Android“ telefoną? Vadinasi, čia jau esate klientas.
+    - Langelis jūsų pokalbius deda į aplanką ir iš jo mokosi, kol neuždraudžiate.
+    - Dalį pokalbių skaito darbuotojai. Nesakykite to, ko neturėtų girdėti nepažįstamasis.
 steps:
   - title: Atsidarykite „Gemini“
     text: |
@@ -117,6 +125,14 @@ steps:
     image:
       src: media/shared/ai/chat-temporary.svg
       alt: DI programėlė su tuščiu nauju pokalbiu. Viršuje apibrėžtas punktyru nupieštas pokalbio burbulas. Aplink pokalbį – punktyrinė linija.
+    explain:
+      image: media/shared/explain/not-filed.svg
+      alt: Žmogus prie langelio kalbasi su pagalbininku. Kalbos burbulas nupieštas punktyru. Lentynose už pagalbininko – daug aplankų. Vienas mėlynas, ir jis lieka uždarytas.
+      lines:
+        - Paprastai langelis kiekvieną pokalbį įsega į aplanką su jūsų vardu.
+        - Laikinas pokalbis į aplanką neįsegamas. Kai išeinate, jo nebegalima atidaryti.
+        - „Google“ savo kopiją vis tiek laiko apie du mėnesius.
+        - Taigi į jūsų aplanką nepatenka nieko, bet paslaptis tai nėra.
     tip: „Google“ laikiną pokalbį vis tiek laiko apie du mėnesius, kad paslauga veiktų ir būtų apsaugota.
     warning: Laikinas nereiškia slaptas. Slaptažodžiams, banko kodams ir asmens kodui čia taip pat ne vieta.
   - title: Ištrinkite nebereikalingus pokalbius

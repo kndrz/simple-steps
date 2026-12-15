@@ -44,6 +44,14 @@ short:
   - Ask in plain words. Type, speak (the voice button) or add a photo (the plus sign).
   - Microsoft says that chats in the new Copilot app do not train its AI models. Still switch off **Saved memories** and **Allow ads personalization**.
   - Never type passwords, card numbers or ID numbers. Copilot has no temporary chat. For a private question, ask without signing in.
+explain:
+  image: media/shared/explain/counter-fourth.svg
+  alt: A hall with four counters, each with a helper under a sign with a plain shape. The fourth helper, under the diamond, is yellow. The other three are grey. A person looks at them.
+  lines:
+    - Copilot is one of four counters in the same hall. This one belongs to Microsoft.
+    - It answers simple questions without asking who you are.
+    - You sign in to Windows or Outlook? Then you are already a customer, and the counter keeps your talks.
+    - It also keeps notes about you, and its adverts use your talks. You can switch both off.
 steps:
   - title: Open Copilot
     text: |

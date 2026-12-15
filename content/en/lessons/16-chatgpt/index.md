@@ -38,6 +38,14 @@ short:
   - Ask in plain words. Type, speak (the microphone) or add a photo (the plus sign).
   - 'Switch off training on your chats: **Settings**, **Data controls**, **Improve the model for everyone**.'
   - Never type passwords, card numbers or ID numbers. For a private question, use **Temporary**.
+explain:
+  image: media/shared/explain/counter-first.svg
+  alt: A hall with four counters, each with a helper under a sign with a plain shape. The first helper, under the circle, is yellow. The other three are grey. A person looks at them.
+  lines:
+    - ChatGPT is one of four counters in the same hall. It is the best known one.
+    - You can often ask here without giving your name. Then there is no folder of your talks.
+    - With a free account the counter keeps such a folder, so you can carry on later.
+    - It also learns from that folder, until you tell it not to. This lesson shows where.
 steps:
   - title: Open ChatGPT
     text: |
@@ -120,6 +128,14 @@ steps:
     image:
       src: media/shared/ai/chat-temporary.svg
       alt: The AI app with an empty new chat. At the top, a speech bubble drawn with a dashed line is circled. A dashed line runs around the chat.
+    explain:
+      image: media/shared/explain/not-filed.svg
+      alt: A person talks to a helper at a counter. The speech bubble is drawn with a broken line. On the shelves behind the helper stand many folders. One is blue, and it stays closed.
+      lines:
+        - Normally the counter files every talk in a folder with your name on it.
+        - A temporary chat is a talk that is not filed. When you leave, it is gone from your list.
+        - OpenAI may still keep its own copy for up to 30 days.
+        - So nothing goes into your folder, but it is not a secret.
     tip: OpenAI may still keep a copy for up to 30 days, for safety reasons.
     warning: Temporary does not mean secret. Passwords, bank codes and ID numbers do not belong here either.
   - title: Delete chats you no longer need

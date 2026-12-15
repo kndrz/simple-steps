@@ -35,6 +35,14 @@ short:
   - Ask in plain words. Type, speak (the microphone, or **Live** in the phone app) or add a photo (**Add files**).
   - 'Switch off training on your chats: **Settings**, **Gemini History**, untick **Chat content including text & uploads**.'
   - Never type passwords, card numbers or ID numbers. For a private question, use **Temporary chat**.
+explain:
+  image: media/shared/explain/counter-second.svg
+  alt: A hall with four counters, each with a helper under a sign with a plain shape. The second helper, under the square, is yellow. The other three are grey. A person looks at them.
+  lines:
+    - Gemini is one of four counters in the same hall. This one belongs to Google.
+    - You have Gmail or an Android phone? Then you are already a customer here.
+    - The counter keeps a folder of your talks and learns from it, until you tell it not to.
+    - Staff read some of the talks. Say nothing a stranger should not hear.
 steps:
   - title: Open Gemini
     text: |
@@ -115,6 +123,14 @@ steps:
     image:
       src: media/shared/ai/chat-temporary.svg
       alt: The AI app with an empty new chat. At the top, a speech bubble drawn with a dashed line is circled. A dashed line runs around the chat.
+    explain:
+      image: media/shared/explain/not-filed.svg
+      alt: A person talks to a helper at a counter. The speech bubble is drawn with a broken line. On the shelves behind the helper stand many folders. One is blue, and it stays closed.
+      lines:
+        - Normally the counter files every talk in a folder with your name on it.
+        - A temporary chat is a talk that is not filed. When you leave, you cannot open it again.
+        - Google still keeps its own copy for about two months.
+        - So nothing goes into your folder, but it is not a secret.
     tip: Google still keeps a temporary chat for about two months, to run and protect the service.
     warning: Temporary does not mean secret. Passwords, bank codes and ID numbers do not belong here either.
   - title: Delete chats you no longer need

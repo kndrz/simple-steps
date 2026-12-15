@@ -45,6 +45,14 @@ short:
   - Ask in plain words. Type, speak (the button with sound waves) or add a photo (the plus sign).
   - 'Switch off training on your chats: **Settings**, **Privacy**, **Help improve Claude**.'
   - Never type passwords, card numbers or ID numbers. For a private question, use the incognito chat (the ghost sign).
+explain:
+  image: media/shared/explain/counter-third.svg
+  alt: A hall with four counters, each with a helper under a sign with a plain shape. The third helper, under the triangle, is yellow. The other three are grey. A person looks at them.
+  lines:
+    - Claude is one of four counters in the same hall. This one belongs to the company Anthropic.
+    - It serves only people who have signed up, with an email address and a mobile phone.
+    - The counter keeps a folder of your talks, so you can carry on later.
+    - Whether it learns from that folder is a switch. Check it on the first day.
 steps:
   - title: Open Claude
     text: |
@@ -126,6 +134,14 @@ steps:
     image:
       src: media/shared/ai/chat-temporary.svg
       alt: The AI app with an empty new chat. At the top, a speech bubble drawn with a dashed line is circled. A dashed line runs around the chat.
+    explain:
+      image: media/shared/explain/not-filed.svg
+      alt: A person talks to a helper at a counter. The speech bubble is drawn with a broken line. On the shelves behind the helper stand many folders. One is blue, and it stays closed.
+      lines:
+        - Normally the counter files every talk in a folder with your name on it.
+        - An incognito chat is a talk that is not filed. When you close it, it is gone from your list.
+        - Anthropic still keeps its own copy for 30 days.
+        - So nothing goes into your folder, but it is not a secret.
     tip: Anthropic still keeps an incognito chat for 30 days.
     warning: Incognito does not mean secret. Passwords, bank codes and ID numbers do not belong here either.
   - title: Delete chats you no longer need

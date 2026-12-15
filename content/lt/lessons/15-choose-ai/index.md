@@ -32,6 +32,14 @@ short:
   - Turite „Google“ paskyrą („Android“ telefoną, „Gmail“)? Rinkitės [„Gemini“](lesson:17-gemini). Jungiatės prie „Windows“ ar „Outlook“? Rinkitės [„Copilot“](lesson:19-copilot).
   - Nemokamos versijos užtenka. Kiekvieną pasiūlymą mokėti uždarykite.
   - Bet kurioje iš jų nustatymuose išjunkite mokymąsi iš jūsų pokalbių ir jų įsiminimą. Niekada nerašykite slaptažodžių ar banko duomenų.
+explain:
+  image: media/shared/explain/four-counters.svg
+  alt: 'Salė su keturiais langeliais greta. Už kiekvieno – toks pat pagalbininkas, virš jo – ženklas su paprasta figūra: apskritimu, kvadratu, trikampiu, rombu. Žmogus žiūri į juos.'
+  lines:
+    - Keturios didžiosios DI programėlės – tarsi keturi langeliai toje pačioje salėje.
+    - Už kiekvieno stovi beveik toks pat pagalbininkas, ir kiekvienas atsakys į jūsų klausimą.
+    - Prie kurio nors jau esate klientas? Eikite ten – nereikės registruotis iš naujo.
+    - Niekas nesupyks, jei rytoj išbandysite kitą langelį.
 steps:
   - title: Jos labiau panašios nei skirtingos
     text: |

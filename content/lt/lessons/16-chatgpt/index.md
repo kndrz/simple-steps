@@ -40,6 +40,14 @@ short:
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (mikrofonas) arba pridėkite nuotrauką (pliuso ženklas).
   - 'Išjunkite DI mokymą iš savo pokalbių: **Settings**, **Data controls**, **Improve the model for everyone**.'
   - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės **Temporary**.
+explain:
+  image: media/shared/explain/counter-first.svg
+  alt: Salė su keturiais langeliais, už kiekvieno – pagalbininkas po ženklu su paprasta figūra. Pirmasis, po apskritimu, yra geltonas. Kiti trys – pilki. Žmogus žiūri į juos.
+  lines:
+    - „ChatGPT“ – vienas iš keturių langelių toje pačioje salėje, pats žinomiausias.
+    - Čia galima klausti ir nepasisakius, kas esate. Tada jūsų pokalbių aplanko nėra.
+    - Su nemokama paskyra langelis tokį aplanką turi, kad vėliau galėtumėte tęsti.
+    - Iš to aplanko jis dar ir mokosi, kol neuždraudžiate. Pamokoje parodyta, kur.
 steps:
   - title: Atsidarykite „ChatGPT“
     text: |
@@ -122,6 +130,14 @@ steps:
     image:
       src: media/shared/ai/chat-temporary.svg
       alt: DI programėlė su tuščiu nauju pokalbiu. Viršuje apibrėžtas punktyru nupieštas pokalbio burbulas. Aplink pokalbį – punktyrinė linija.
+    explain:
+      image: media/shared/explain/not-filed.svg
+      alt: Žmogus prie langelio kalbasi su pagalbininku. Kalbos burbulas nupieštas punktyru. Lentynose už pagalbininko – daug aplankų. Vienas mėlynas, ir jis lieka uždarytas.
+      lines:
+        - Paprastai langelis kiekvieną pokalbį įsega į aplanką su jūsų vardu.
+        - Laikinas pokalbis į aplanką neįsegamas. Kai išeinate, jo nebelieka jūsų sąraše.
+        - „OpenAI“ savo kopiją vis tiek gali laikyti iki 30 dienų.
+        - Taigi į jūsų aplanką nepatenka nieko, bet paslaptis tai nėra.
     tip: „OpenAI“ saugumo sumetimais vis tiek gali laikyti kopiją iki 30 dienų.
     warning: Laikinas nereiškia slaptas. Slaptažodžiams, banko kodams ir asmens kodui čia taip pat ne vieta.
   - title: Ištrinkite nebereikalingus pokalbius

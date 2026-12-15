@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+<style>@media screen and (prefers-color-scheme:dark){.f-plate{fill:#222221}.f-ink{fill:#eeeeec}.s-ink{stroke:#eeeeec}.s-line{stroke:#7c7b74}.f-line{fill:#7c7b74}.f-paper{fill:#3b3a37}.f-tone1{fill:#31312e}.f-tone2{fill:#494844}.f-blue{fill:#2870bd}}</style>
+<rect width="800" height="600" fill="#f1f0ef" class="f-plate"/>
+<rect x="214" y="66" width="620" height="16" fill="#fdfdfc" stroke="#8d8d86" class="f-paper s-line" stroke-width="3"/>
+<rect x="367" y="82" width="10" height="300" fill="#cfceca" stroke="#8d8d86" class="f-tone2 s-line" stroke-width="3"/>
+<rect x="513" y="82" width="10" height="300" fill="#cfceca" stroke="#8d8d86" class="f-tone2 s-line" stroke-width="3"/>
+<rect x="659" y="82" width="10" height="300" fill="#cfceca" stroke="#8d8d86" class="f-tone2 s-line" stroke-width="3"/>
+<path d="M299 82V112" fill="none" stroke="#8d8d86" class="s-line" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="262" y="110" width="74" height="74" rx="14" fill="#fdfdfc" stroke="#8d8d86" class="f-paper s-line" stroke-width="4"/>
+<circle cx="299" cy="147" r="20" fill="#8d8d86" class="f-line"/>
+<path d="M238.2 392C238.2 337.4 259.3 304 299 304S359.8 337.4 359.8 392z" fill="#cfceca" stroke="#21201c" class="f-tone2 s-ink" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="263" y="239.5" width="71.9" height="67" rx="18.6" fill="#fdfdfc" stroke="#21201c" class="f-paper s-ink" stroke-width="5"/>
+<circle cx="281" cy="270.5" r="4.2" fill="#21201c" class="f-ink"/>
+<circle cx="298.4" cy="270.5" r="4.2" fill="#21201c" class="f-ink"/>
+<path d="M283.5 284.7q6.2 4.3 12.4 0" fill="none" stroke="#21201c" class="s-ink" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M445 82V112" fill="none" stroke="#8d8d86" class="s-line" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="408" y="110" width="74" height="74" rx="14" fill="#fdfdfc" stroke="#8d8d86" class="f-paper s-line" stroke-width="4"/>
+<rect x="427" y="129" width="36" height="36" rx="5" fill="#8d8d86" class="f-line"/>
+<path d="M384.2 392C384.2 337.4 405.3 304 445 304S505.8 337.4 505.8 392z" fill="#cfceca" stroke="#21201c" class="f-tone2 s-ink" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="409" y="239.5" width="71.9" height="67" rx="18.6" fill="#fdfdfc" stroke="#21201c" class="f-paper s-ink" stroke-width="5"/>
+<circle cx="427" cy="270.5" r="4.2" fill="#21201c" class="f-ink"/>
+<circle cx="444.4" cy="270.5" r="4.2" fill="#21201c" class="f-ink"/>
+<path d="M429.5 284.7q6.2 4.3 12.4 0" fill="none" stroke="#21201c" class="s-ink" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M591 82V112" fill="none" stroke="#8d8d86" class="s-line" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="554" y="110" width="74" height="74" rx="14" fill="#fdfdfc" stroke="#21201c" class="f-paper s-ink" stroke-width="6"/>
+<path d="M591 127L613 164H569z" fill="#21201c" stroke="#21201c" class="f-ink s-ink" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M530.2 392C530.2 337.4 551.3 304 591 304S651.8 337.4 651.8 392z" fill="#ffc53d" stroke="#21201c" class="s-ink" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="555" y="239.5" width="71.9" height="67" rx="18.6" fill="#fdfdfc" stroke="#21201c" class="f-paper s-ink" stroke-width="5"/>
+<circle cx="573" cy="270.5" r="4.2" fill="#21201c" class="f-ink"/>
+<circle cx="590.4" cy="270.5" r="4.2" fill="#21201c" class="f-ink"/>
+<path d="M575.5 284.7q6.2 4.3 12.4 0" fill="none" stroke="#21201c" class="s-ink" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M737 82V112" fill="none" stroke="#8d8d86" class="s-line" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="700" y="110" width="74" height="74" rx="14" fill="#fdfdfc" stroke="#8d8d86" class="f-paper s-line" stroke-width="4"/>
+<path d="M737 124L760 147L737 170L714 147z" fill="#8d8d86" stroke="#8d8d86" class="f-line s-line" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M676.2 392C676.2 337.4 697.3 304 737 304S797.8 337.4 797.8 392z" fill="#cfceca" stroke="#21201c" class="f-tone2 s-ink" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="701" y="239.5" width="71.9" height="67" rx="18.6" fill="#fdfdfc" stroke="#21201c" class="f-paper s-ink" stroke-width="5"/>
+<circle cx="719" cy="270.5" r="4.2" fill="#21201c" class="f-ink"/>
+<circle cx="736.4" cy="270.5" r="4.2" fill="#21201c" class="f-ink"/>
+<path d="M721.5 284.7q6.2 4.3 12.4 0" fill="none" stroke="#21201c" class="s-ink" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="-10" y="520" width="820" height="90" fill="#e2e1de" stroke="#21201c" class="f-tone1 s-ink" stroke-width="6"/>
+<rect x="214" y="406" width="620" height="114" fill="#cfceca" stroke="#21201c" class="f-tone2 s-ink" stroke-width="6"/>
+<rect x="206" y="380" width="628" height="28" rx="4" fill="#fdfdfc" stroke="#21201c" class="f-paper s-ink" stroke-width="6"/>
+<path d="M10 520C10 404 44 350 108 350S206 404 206 520z" fill="#5eb1ef" stroke="#21201c" class="f-blue s-ink" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="108" cy="300" r="56" fill="#fdfdfc" stroke="#21201c" class="f-paper s-ink" stroke-width="6"/>
+<circle cx="109" cy="296" r="6" fill="#21201c" class="f-ink"/>
+<circle cx="137" cy="296" r="6" fill="#21201c" class="f-ink"/>
+<path d="M113 319q10 7 20 0" fill="none" stroke="#21201c" class="s-ink" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
