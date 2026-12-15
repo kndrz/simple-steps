@@ -43,6 +43,13 @@ lesson may not have any.
   `capture/test-data.yaml`. Cover anything personal (phone number, real name, profile photo, other
   chats) with a flat grey box, not a smudge: it must be clear something was hidden.
 - **Do not alter** another company's interface. Only cover and mark.
+- **A photo of a real thing** (a sheet of paper, a part, a notebook: lessons 6, 8, 9 and 11) is your
+  own, or someone else's under **CC0 or CC BY only**: never NC, ND or SA, never a stock site's own
+  licence (Unsplash, Pexels, Pixabay). Someone else's photo gets a `.license` file naming the
+  author, the source address and the licence, a line in `REUSE.toml` (which otherwise counts every
+  file in `public/media/` as ours) and a `credit:` line in the lesson. Nothing readable on it but
+  what the step marks. A search of Wikimedia Commons and Openverse on 2026-12-15 found no free photo
+  that shows one of these steps, so they keep their drawings: **real photo later (by a person)**.
 - Window about **800 × 600** CSS pixels (computer) or the phone screen cut to the part that matters,
   light theme, zoom 100 % (more when the page's words are too small to read). No browser bars,
   except for a step about the address: there, the address bar with the address in it. Save as WebP

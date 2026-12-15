@@ -15,3 +15,12 @@ client and no real price list.
 | `3.webp` | 3 | The same field with the request of step 3 added | the send key (the arrow) | nothing |
 | `5.webp` | 5 | The quote written by AI, a short request of step 5 typed under it | the message field | nothing |
 | `6.webp` | 6 | The end of the answer with the row of small signs under it | the copy sign (two small sheets) | nothing |
+
+## Real photo later (by a person)
+
+Step 1 shows a wordless drawing (`public/media/shared/ai/notes.svg`: a notepad with five lines). A real photo would
+show it better; no free photo (CC0 or CC BY) that shows it was found on 2026-12-15. Rules for a photo: [README.md](README.md).
+
+| File | Picture | Mark | Cover |
+|---|---|---|---|
+| `public/media/<lang>/09-quote-invoice/1.webp` | A notepad on a workbench with the five notes of step 1 (the work, the materials, the time, the price, the date), handwritten in the lesson's language | the notes (ring) | names, phone numbers |

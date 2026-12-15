@@ -9,8 +9,9 @@ them.
 **Real screenshot later (by a person)** for steps 3 to 5, and **real photo later (by a person)**
 for steps 1, 2 and 6, once per language (pictures 1, 2 and 6 have no words in them and can be shared
 by every language). Two are of real things (a sheet of paper, a phone above it) and three are
-screens of ChatGPT (it answers a script with a check for robots); none can be made by a script.
-The list below says what each one must show.
+screens of ChatGPT (it answers a script with a check for robots); none can be made by a script,
+and no free photo (CC0 or CC BY) that shows steps 1 or 2 was found on 2026-12-15. The list below
+says what each one must show.
 
 ## Rules
 
