@@ -1,4 +1,4 @@
-/** Home, the start question, the lessons list, a lesson's short version and "Who is learning?". */
+/** Home, the start question, the lessons list, a lesson's short version and "Who is learning?". Levels and topics: levels.spec.ts. */
 import { expect, test } from '@playwright/test';
 import { config, draftLesson, guide, guideUrl, lang, root, storedProgress, t } from './helpers';
 
@@ -91,9 +91,9 @@ test('lesson without steps yet: the short version, an honest note, no dead end',
   await expect(page.locator('.button-giant')).toHaveCount(0);
   expect((await page.request.get(`lessons/${draft}/1/`)).status()).toBe(404);
 
-  // Where am I, and where next: the group it belongs to, the next lesson, the whole list.
+  // Where am I, and where next: its topic in the list by topic, the next lesson, the whole list.
   await page.locator('.cover-group a').click();
-  await expect(page).toHaveURL(new RegExp(`${root}lessons/#group-`));
+  await expect(page).toHaveURL(new RegExp(`${root}lessons/topics/#group-`));
   await page.goBack();
   const next = page.locator('[data-next-lesson]');
   if (await next.count()) {
@@ -116,7 +116,7 @@ test('home: after a started lesson the big key says "Continue" and opens the nex
   await expect(page).toHaveURL(new RegExp(`${guideUrl}3/$`));
 });
 
-test('lessons list: groups from the content, every lesson open, time on every card', async ({ page }) => {
+test('lessons list: levels from the content, every lesson open, time on every card', async ({ page }) => {
   await page.goto(`lessons/`);
   const groups = page.locator('.lesson-group');
   const count = await groups.count();
@@ -129,7 +129,7 @@ test('lessons list: groups from the content, every lesson open, time on every ca
   await expect(page.locator('.lesson-card [data-lesson-link]')).toHaveCount(total); // nothing is locked
   await expect(page.locator('.lesson-card .meta li:first-child')).toHaveCount(total); // how long it takes
 
-  // With several groups, small keys under the intro jump to each of them.
+  // With several levels, small keys under the intro jump to each of them.
   const jump = page.locator('.group-jump a');
   await expect(jump).toHaveCount(count > 1 ? count : 0);
   if (count > 1) {

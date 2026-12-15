@@ -3,6 +3,7 @@
  * in the light and the dark theme and with dialogs open, plus this site's own rules that axe does
  * not know: text ≥ 20px, targets ≥ 48px, no sideways scrolling, layouts that survive bigger text.
  */
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { builtPages, config, draftLesson, explainPages, guide, guideStepWith, guideUrl, scrollsSideways, t } from './helpers';
@@ -10,6 +11,11 @@ import { builtPages, config, draftLesson, explainPages, guide, guideStepWith, gu
 const pages = builtPages();
 const draft = draftLesson();
 const explain = explainPages();
+/** A lesson's first page with "Good to know first", and one level's page (the first that has one). */
+const learnFirst = pages.find(
+  (p) => /^lessons\/[^/]+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('data-learn-first'),
+);
+const level = pages.find((p) => /^levels\/[^/]+\/$/.test(p));
 
 /**
  * The screens a learner really uses; the long tail of pages shares their templates. A set, because
@@ -20,7 +26,13 @@ const mainScreens = [
     ``,
     ...(config.start ? [`start/`] : []),
     `lessons/`,
+    `lessons/topics/`,
+    `levels/`,
+    ...(level ? [level] : []),
+    // "Where do I start?": the first question (with its intro) and one after it.
+    ...pages.filter((p) => p === 'where/' || p === 'where/2/'),
     guideUrl,
+    ...(learnFirst ? [learnFirst] : []),
     ...(draft ? [`lessons/${draft}/`] : []),
     `${guideUrl}${guideStepWith('data-zoom')}/`,
     `${guideUrl}${guideStepWith('<video')}/`,
@@ -158,7 +170,7 @@ test('text is at least 20px on every main screen', async ({ page }) => {
 
 test('everything pressable is at least 48px tall and wide', async ({ page }) => {
   const pressable =
-    '.button, .nav-list a, .footer-links a, .lang-switch a, .brand, .choice, .cover-group a, .zoom-link, .tick, .link-list a, .lesson-card, .who-tile, .emoji-option, summary';
+    '.button, .nav-list a, .footer-links a, .lang-switch a, .brand, .choice, .cover-group a, .cover-level a, .level-title a, .zoom-link, .tick, .link-list a, .lesson-card, .who-tile, .emoji-option, summary';
   let seen = 0;
   const measure = async (where: string) => {
     const boxes = await page.evaluate(

@@ -1,0 +1,218 @@
+/**
+ * Levels, topics and "Where do I start?": the lists by level and by topic, the ladder and each
+ * level's page, the walk of yes/no questions (with and without JavaScript), the walking order of
+ * the site, and "Good to know first" on a lesson's cover. Everything is read from the built pages,
+ * so the tests also run on a fork with other levels and lessons.
+ */
+import { readFileSync } from 'node:fs';
+import { expect, type Page, test } from '@playwright/test';
+import { builtPages, guide, guideUrl, root, t } from './helpers';
+
+const pages = builtPages();
+/** Ids of the levels that have a page, in the order of the ladder (as /levels/ lists them). */
+const levelIds = [...readFileSync('dist/levels/index.html', 'utf8').matchAll(/data-level="([^"]+)"/g)].map((m) => m[1]!);
+/** Number of questions of "Where do I start?" (0: this site has none). */
+const questions = pages.filter((p) => /^where\/(\d+\/)?$/.test(p)).length;
+
+const cardIds = (page: Page) =>
+  page.locator('[data-lesson-list] [data-lesson-id]').evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-id')));
+
+test('lessons list: level by level, the guide first, each level leads to its own page', async ({ page }) => {
+  await page.goto(`lessons/`);
+  const sections = page.locator('.lesson-group');
+  await expect(sections).toHaveCount(levelIds.length);
+  expect((await cardIds(page))[0]).toBe(guide); // the walking order starts with "How this website works"
+  for (const [i, id] of levelIds.entries()) {
+    const section = sections.nth(i);
+    await expect(section).toHaveAttribute('id', `level-${id}`);
+    await expect(section.getByRole('heading', { level: 2 }).getByRole('link')).toHaveAttribute('href', new RegExp(`/levels/${id}/$`));
+    expect(await section.locator('.lesson-card').count()).toBeGreaterThan(0);
+  }
+  // The row on top: this list is marked, the others are plain links.
+  const views = page.getByRole('navigation', { name: t('lessons.views') });
+  await expect(views.getByRole('link', { name: t('lessons.byLevel') })).toHaveAttribute('aria-current', 'page');
+  await views.getByRole('link', { name: t('lessons.byTopic') }).click();
+  await expect(page).toHaveURL(new RegExp(`${root}lessons/topics/$`));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('lessons.byTopicTitle'));
+  await expect(views.getByRole('link', { name: t('lessons.byTopic') })).toHaveAttribute('aria-current', 'page');
+  if (questions) {
+    await views.getByRole('link', { name: t('where.title') }).click();
+    await expect(page).toHaveURL(new RegExp(`${root}where/$`));
+  }
+});
+
+test('lists by level and by topic hold the same lessons; each card names what its list does not', async ({ page }) => {
+  await page.goto(`lessons/`);
+  const byLevel = await cardIds(page);
+  // A card in the list by level names its track (an icon and a word, next to time and steps).
+  for (const card of await page.locator('.lesson-card').all()) expect(await card.locator('.meta li').count()).toBeGreaterThanOrEqual(2);
+  await page.goto(`lessons/topics/`);
+  const byTopic = await cardIds(page);
+  expect([...byTopic].sort()).toEqual([...byLevel].sort());
+  // In the list by topic, every card says its level.
+  const [before] = t('lessons.level', { level: '\u0000' }).split('\u0000');
+  await expect(page.locator('.lesson-card .meta li').filter({ hasText: before! })).toHaveCount(byTopic.length);
+  // Small keys jump to each topic.
+  const groups = page.locator('.lesson-group');
+  const count = await groups.count();
+  await expect(page.locator('.group-jump a')).toHaveCount(count > 1 ? count : 0);
+});
+
+test('"next for you" is the same lesson in every list: the next one on the level path', async ({ page }) => {
+  await page.goto(`${guideUrl}done/`);
+  await page.goto(`lessons/`);
+  await expect(page.locator(`[data-lesson-id="${guide}"].is-done`)).toBeVisible();
+  const next = await page.locator('.lesson-card.is-next').getAttribute('data-lesson-id');
+  const path = await page.locator('.lesson-card:not([data-draft])').evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-id')));
+  expect(next).toBe(path[path.indexOf(guide) + 1]);
+  await page.goto(`lessons/topics/`);
+  await expect(page.locator('.lesson-card.is-next')).toHaveAttribute('data-lesson-id', next!);
+});
+
+test('the end of a lesson offers the next lesson on the level path', async ({ page }) => {
+  await page.goto(`lessons/`);
+  const path = await cardIds(page);
+  await page.goto(`${guideUrl}done/`);
+  const key = page.locator('.button-giant');
+  await expect(key).toHaveAttribute('href', new RegExp(`/lessons/${path[path.indexOf(guide) + 1]}/$`));
+});
+
+test('levels: the ladder leads to each level; a level lists its lessons and the levels around it', async ({ page }) => {
+  await page.goto(`levels/`);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('levels.title'));
+  const cards = page.locator('.level-card');
+  await expect(cards).toHaveCount(levelIds.length);
+  await page.goto(`lessons/`);
+  const listed = await Promise.all(
+    levelIds.map((id) =>
+      page.locator(`#level-${id} [data-lesson-id]`).evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-id'))),
+    ),
+  );
+  for (const [i, id] of levelIds.entries()) {
+    await page.goto(`levels/`);
+    await expect(cards.nth(i)).toContainText(t('levels.lessons', { n: listed[i]!.length }));
+    await cards.nth(i).getByRole('link').click(); // the whole card opens the level
+    await expect(page).toHaveURL(new RegExp(`${root}levels/${id}/$`));
+    // The same lessons as its part of the list by level, in the same (suggested) order.
+    expect(await cardIds(page)).toEqual(listed[i]);
+    await expect(page.locator('[data-level-before]')).toHaveCount(i > 0 ? 1 : 0);
+    await expect(page.locator('[data-level-after]')).toHaveCount(i < levelIds.length - 1 ? 1 : 0);
+    if (i > 0) await expect(page.locator('[data-level-before]')).toHaveAttribute('href', new RegExp(`/levels/${levelIds[i - 1]}/$`));
+    if (i < levelIds.length - 1)
+      await expect(page.locator('[data-level-after]')).toHaveAttribute('href', new RegExp(`/levels/${levelIds[i + 1]}/$`));
+  }
+});
+
+test('levels: "AI has its own ladder" links its lessons, each opens', async ({ page }) => {
+  await page.goto(`levels/`);
+  const stages = page.locator('.stage-list > li');
+  test.skip((await stages.count()) === 0, 'no lesson of this site has an AI stage');
+  for (const stage of await stages.all()) expect(await stage.getByRole('link').count()).toBeGreaterThan(0);
+  const link = stages.first().getByRole('link').first();
+  const href = await link.getAttribute('href');
+  await link.click();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+  await expect(page.locator('.short-list li').first()).toBeVisible();
+});
+
+/**
+ * The whole walk of "Where do I start?", every answer on every page, as plain links: "No, or not
+ * sure" opens a level page and names it, "Yes" goes on, the last "Yes" opens the last level.
+ */
+async function walkEveryAnswer(page: Page) {
+  test.skip(!questions, 'this site has no "Where do I start?" questions');
+  await page.goto(`where/`);
+  await expect(page.locator('input, textarea, select, form, button')).toHaveCount(0); // answers are pressed, never typed
+  for (let n = 1; n <= questions; n++) {
+    await expect(page).toHaveURL(new RegExp(`${root}where/${n === 1 ? '' : `${n}/`}$`));
+    await expect(page.locator('.step-count')).toHaveText(t('where.count', { n, total: questions }));
+    if (n === 1) await expect(page.getByText(t('where.intro'))).toBeVisible();
+    const no = page.locator('[data-answer="no"]');
+    const yes = page.locator('[data-answer="yes"]');
+    await expect(no).toContainText(t('where.no'));
+    await expect(yes).toContainText(t('where.yes'));
+    // "No, or not sure": a level page, named in the answer.
+    const named = (await no.locator('span span').innerText()).trim();
+    await no.click();
+    await expect(page).toHaveURL(new RegExp(`${root}levels/[^/]+/$`));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('lessons.level', { level: named }));
+    await page.goBack();
+    if (n < questions) {
+      await expect(yes).toContainText(t('where.yesNext'));
+      await yes.click();
+    } else {
+      await yes.click();
+      await expect(page).toHaveURL(new RegExp(`${root}levels/${levelIds.at(-1)}/$`));
+    }
+  }
+  await page.goto(`where/`);
+  await page.getByRole('link', { name: t('where.skip') }).click();
+  await expect(page).toHaveURL(new RegExp(`${root}levels/$`));
+}
+
+test('"Where do I start?": every answer of the walk, with JavaScript', async ({ page }) => {
+  await walkEveryAnswer(page);
+  // Nothing is stored: the walk leaves no trace on the device.
+  expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('"Where do I start?": every answer of the walk works as plain links', async ({ page }) => {
+    await walkEveryAnswer(page);
+  });
+
+  test('the lists, the levels and a level page work and link on', async ({ page }) => {
+    await page.goto(`lessons/`);
+    await page
+      .getByRole('navigation', { name: t('lessons.views') })
+      .getByRole('link', { name: t('lessons.byTopic') })
+      .click();
+    await expect(page).toHaveURL(new RegExp(`${root}lessons/topics/$`));
+    await page.locator('.lesson-card [data-lesson-link]').first().click();
+    await expect(page.locator('.short-list li').first()).toBeVisible();
+    await page.goto(`levels/`);
+    await page.locator('.level-card').first().getByRole('link').click();
+    await expect(page).toHaveURL(new RegExp(`${root}levels/${levelIds[0]}/$`));
+    await page.locator('.lesson-card [data-lesson-link]').first().click();
+    await expect(page).toHaveURL(new RegExp(`${root}lessons/${guide}/$`));
+  });
+});
+
+test('lesson cover: its level, and "Good to know first" links the lessons it builds on', async ({ page }) => {
+  // The cover says its level and leads to it.
+  await page.goto(guideUrl);
+  await page.locator('.cover-level a').click();
+  await expect(page).toHaveURL(new RegExp(`${root}levels/${levelIds[0]}/$`));
+
+  // A lesson with its steps written (a draft has no key to start), that builds on another one.
+  const cover = pages.find((p) => {
+    if (!/^lessons\/[^/]+\/$/.test(p)) return false;
+    const html = readFileSync(`dist/${p}index.html`, 'utf8');
+    return html.includes('data-learn-first') && html.includes('data-go');
+  });
+  test.skip(!cover, 'no lesson of this site builds on another one');
+  await page.goto(cover!);
+  const block = page.locator('[data-learn-first]');
+  await expect(block.getByRole('heading', { level: 2 })).toHaveText(t('lessons.learnFirst'));
+  const link = block.getByRole('link').first();
+  await expect(block.locator('.learn-first-why').first()).not.toBeEmpty(); // the skill it is there for
+  const href = await link.getAttribute('href');
+  await link.click();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+  // Never a lock: the cover that suggests it still starts at once.
+  await page.goto(cover!);
+  await expect(page.locator('.button-giant')).toHaveAttribute('href', new RegExp(`/${cover}1/$`));
+});
+
+test('a lesson for some devices only says which, on its cover and its card', async ({ page }) => {
+  const cover = pages.find((p) => /^lessons\/[^/]+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('data-devices'));
+  test.skip(!cover, 'no lesson of this site names its devices');
+  const [before] = t('lessons.devices', { devices: '\u0000' }).split('\u0000');
+  await page.goto(cover!);
+  await expect(page.locator('[data-devices]')).toContainText(before!);
+  const id = cover!.split('/')[1];
+  await page.goto(`lessons/`);
+  await expect(page.locator(`[data-lesson-id="${id}"] .meta`)).toContainText(before!);
+});
