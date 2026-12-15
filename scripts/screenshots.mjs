@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 /**
  * Screenshots of the built site for docs and reports, phone + desktop. Run `npm run build` first.
- *   node scripts/screenshots.mjs [out-dir] [--all]     (default out-dir: docs/screenshots)
+ *   node scripts/screenshots.mjs [out-dir] [--all] [--devices]     (default out-dir: docs/screenshots)
  * Default: the proof set kept in the repo (main screens in light + dark, the other states in light).
- * --all: every screen in every variant (about 60 files; for a review, not for the repo).
+ * --all: every screen in every variant (about 70 files; for a review, not for the repo).
+ * --devices: only the screens of a lesson with steps per device. No lesson of the site has them
+ *   yet, so they come from the test lessons of the devices-e2e copy: run
+ *   `npm run devices-e2e -- --build-only` first (it builds .cache/devices-e2e/dist/).
  */
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
@@ -16,6 +19,13 @@ const strings = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8'));
 const port = ownPort(1);
 const base = `http://127.0.0.1:${port}${basePath}`;
 const all = process.argv.includes('--all');
+const devicesOnly = process.argv.includes('--devices');
+// The site to serve: this checkout's dist/, or the devices-e2e copy with its test lessons.
+const site = devicesOnly ? '.cache/devices-e2e' : '.';
+if (devicesOnly && !existsSync(`${site}/dist/lessons/900-device-test/index.html`)) {
+  console.error('screenshots --devices: run `npm run devices-e2e -- --build-only` first');
+  process.exit(1);
+}
 const out = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? 'docs/screenshots';
 mkdirSync(out, { recursive: true });
 
@@ -28,6 +38,10 @@ const workLesson = existsSync('dist/lessons/08-part-photo/index.html') ? 'lesson
 const explainLesson = ['05-first-ai-question', '13-what-is-ai', '03-passwords']
   .map((id) => `lessons/${id}/`)
   .find((path) => existsSync(`dist/${path}index.html`) && readFileSync(`dist/${path}index.html`, 'utf8').includes('data-explain'));
+// One level's page: the second rung (the first one most learners skip), else the first.
+const levelPage = ['everyday', 'start'].map((id) => `levels/${id}/`).find((path) => existsSync(`dist/${path}index.html`));
+// "Where do I start?" exists when levels.yaml has questions.
+const wherePage = existsSync('dist/where/index.html') ? 'where/' : null;
 
 /**
  * name, path, what to do before the shot, full page or just the screen, and which variants the
@@ -47,6 +61,10 @@ const shots = [
   ['player-help', `${lesson}6/`, async (page) => page.locator('[data-help-open]').click(), false, 'light'],
   ['lesson-done', `${lesson}done/`, null, true, 'light'],
   ['lessons', 'lessons/', null, true, 'both'],
+  ['lessons-topics', 'lessons/topics/', null, true, 'none'],
+  ['levels', 'levels/', null, true, 'light'],
+  ...(levelPage ? [['level', levelPage, null, true, 'light']] : []),
+  ...(wherePage ? [['where', wherePage, null, true, 'light']] : []),
   ['home-continue', '', null, true, 'light'],
   ['progress', 'progress/', null, true, 'both'],
   ['progress-delete', 'progress/', async (page) => page.locator('[data-ask]').click(), true, 'none'],
@@ -56,6 +74,17 @@ const shots = [
   ['who', 'who/', addLearners, true, 'light'],
   ['who-form', 'who/', async (page) => page.locator('[data-who-add]').click(), true, 'none'],
   ['home-who', '', async (page) => page.evaluate(() => sessionStorage.clear()).then(() => page.reload()), true, 'none'],
+];
+
+/**
+ * --devices: a lesson with steps per device (tests/fixtures/devices/): "Which device do you have?"
+ * on its first page, the first page for one device, and a step on that device.
+ */
+const deviceLesson = 'lessons/900-device-test/';
+const deviceShots = [
+  ['device-picker', deviceLesson, null, true, 'light'],
+  ['device-cover', `${deviceLesson}iphone/`, null, true, 'none'],
+  ['device-step', `${deviceLesson}iphone/4/`, null, false, 'none'],
 ];
 
 /** A shared device: the first learner gets a name, then a second person is added. */
@@ -148,6 +177,7 @@ async function explainSheet(browser) {
 }
 
 const server = spawn('npx', ['astro', 'preview', '--host', '127.0.0.1', '--port', String(port), '--ignore-lock'], {
+  cwd: site,
   stdio: 'ignore',
   detached: true,
 });
@@ -170,7 +200,7 @@ try {
     for (const colorScheme of ['light', 'dark']) {
       const ctx = await browser.newContext({ ...opts, colorScheme, reducedMotion: 'reduce' });
       const page = await ctx.newPage();
-      for (const [name, path, prepare, fullPage, keep] of shots) {
+      for (const [name, path, prepare, fullPage, keep] of devicesOnly ? deviceShots : shots) {
         await page.goto(base + path);
         await page.waitForLoadState('networkidle');
         if (prepare) await prepare(page);
@@ -181,8 +211,10 @@ try {
       await ctx.close();
     }
   }
-  await readmeBanner(browser);
-  await explainSheet(browser);
+  if (!devicesOnly) {
+    await readmeBanner(browser);
+    await explainSheet(browser);
+  }
   await browser.close();
   console.log(`screenshots in ${out}/ (${strings.meta.langName})`);
 } finally {
