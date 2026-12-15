@@ -11,6 +11,7 @@ import { resolve } from 'node:path';
 import { getCollection } from 'astro:content';
 import { loadConfig } from './config';
 import { templateContext } from './i18n';
+import { curriculumIssues, learnFirst, suggestedOrder } from './curriculum';
 import { checkLesson, formatIssue, type CheckContext } from './lesson-check';
 import { asShown, pickVersions } from './lesson-versions';
 import { resolveContentLinks } from './links';
@@ -188,14 +189,67 @@ export async function skillNamesFor(lang: string): Promise<Record<string, SkillN
   return names;
 }
 
-/** Every lesson in the order of the lessons list: group by group, then by `order`. */
+/** Rules whose errors stop the build for any lesson it shows: a lesson without a known level or track has no place in the lists. */
+const PLACEMENT_RULES = new Set(['level', 'track']);
+
+const curriculumChecked = new Map<string, Promise<void>>();
+
+/**
+ * The curriculum rules (src/lib/curriculum.ts) over the lessons of one language, as this build
+ * shows them. The build stops on an error of a published lesson or of a file (levels.yaml,
+ * groups.yaml, skills.yaml), and on a shown lesson whose level or track does not exist. Hints are
+ * for `npm run lessons:check`. Runs once per language and build.
+ */
+function validateCurriculum(lang: string, lessons: LocalizedLesson[]): Promise<void> {
+  const known = curriculumChecked.get(lang);
+  if (known) return known;
+  const run = (async () => {
+    const config = loadConfig();
+    const [levels, groups, skills] = await Promise.all([levelsFor(lang), groupsFor(lang), skillIds()]);
+    const own = (await getCollection('skillNames')).find((e) => langOfEntry(e.id) === lang);
+    const reference =
+      lang === config.defaultLocale
+        ? undefined
+        : await Promise.all([levelsFor(config.defaultLocale), groupsFor(config.defaultLocale)]).then(([l, g]) => ({
+            lang: config.defaultLocale,
+            ladder: l,
+            tracks: g.groups.map((x) => x.id),
+          }));
+    const published = new Set(
+      (await getCollection('lessons')).filter((e) => e.data.status === 'published').map((e) => `${langOfEntry(e.id)}/${split(e.id).slug}`),
+    );
+    const bySlug = new Map(lessons.map((l) => [l.slug, l]));
+    const issues = curriculumIssues({
+      lessons: lessons.map((l) => ({ ...l.data, id: l.slug })),
+      ladder: levels,
+      tracks: groups.groups.map((g) => g.id),
+      skills,
+      names: own?.data.names,
+      reference,
+      files: { levels: levels.source, tracks: groups.source, names: `content/${lang}/skills.yaml` },
+    });
+    const problems = issues
+      .filter((i) => i.level === 'error')
+      .flatMap((i) => {
+        const lesson = i.lesson ? bySlug.get(i.lesson) : undefined;
+        if (!lesson) return [formatIssue(i, `content/${lang}`)];
+        const blocking = published.has(`${lesson.lang}/${lesson.slug}`) || PLACEMENT_RULES.has(i.rule);
+        return blocking ? [formatIssue(i, `content/${lesson.lang}/lessons/${lesson.slug}`)] : [];
+      });
+    if (problems.length) {
+      throw new Error(`Levels, tracks and skills must pass their checks (npm run lessons:check):\n${problems.join('\n')}`);
+    }
+  })();
+  curriculumChecked.set(lang, run);
+  return run;
+}
+
+/** Every lesson in the order of the lessons list: track by track, then by `order`. */
 export async function lessonsFor(lang: string): Promise<LocalizedLesson[]> {
   const list = await localized<Lesson>('lessons', lang);
-  const { groups, source } = await groupsFor(lang);
+  await validateCurriculum(lang, list);
+  const { groups } = await groupsFor(lang);
   const place = new Map(groups.map((g, i) => [g.id, i]));
-  for (const l of list) {
-    if (!place.has(l.data.group)) throw new Error(`${l.source}: group "${l.data.group}" is not in ${source}`);
-  }
   return list.sort(
     (a, b) =>
       (place.get(a.data.group) ?? 0) - (place.get(b.data.group) ?? 0) || a.data.order - b.data.order || a.slug.localeCompare(b.slug),
@@ -215,6 +269,47 @@ export async function lessonGroupsFor(lang: string): Promise<LessonGroup[]> {
   return groups
     .map((g) => ({ ...g, lang: groupLang, lessons: lessons.filter((l) => l.data.group === g.id) }))
     .filter((g) => g.lessons.length > 0);
+}
+
+export interface LessonLevel extends Level {
+  /** Language of the level's words (for the lang attribute on fallback). */
+  lang: string;
+  /** The lessons of this level, in suggested order (src/lib/curriculum.ts › suggestedOrder). */
+  lessons: LocalizedLesson[];
+}
+
+/** A lesson as the curriculum functions take it, with the way back to the lesson. */
+const forCurriculum = (l: LocalizedLesson) => ({ ...l.data, id: l.slug, localized: l });
+
+/** The lessons by level, from the first rung to the last, each in suggested order. Levels without lessons are left out. */
+export async function lessonLevelsFor(lang: string): Promise<LessonLevel[]> {
+  const { levels, lang: levelLang } = await levelsFor(lang);
+  const lessons = (await lessonsFor(lang)).map(forCurriculum);
+  return levels
+    .map((level) => ({ ...level, lang: levelLang, lessons: suggestedOrder(level.id, lessons, levels).map((l) => l.localized) }))
+    .filter((level) => level.lessons.length > 0);
+}
+
+export interface LearnFirstEntry {
+  /** The skill the lesson is there for, with its name in this language (or the fallback's). */
+  skill: string;
+  name: SkillName;
+  lesson: LocalizedLesson;
+}
+
+/**
+ * "Good to know first" on a lesson's cover: the lessons of this build that teach what it uses
+ * (src/lib/curriculum.ts › learnFirst), each with the skill as the reason. Empty: show nothing.
+ */
+export async function learnFirstFor(lang: string, lesson: LocalizedLesson): Promise<LearnFirstEntry[]> {
+  const { levels } = await levelsFor(lang);
+  const lessons = (await lessonsFor(lang)).map(forCurriculum);
+  const names = await skillNamesFor(lang);
+  return learnFirst(forCurriculum(lesson), lessons, levels).map((e) => ({
+    skill: e.skill,
+    name: names[e.skill] ?? { name: e.skill, lang },
+    lesson: e.lesson.localized,
+  }));
 }
 
 export async function pagesFor(lang: string): Promise<LocalizedPage[]> {

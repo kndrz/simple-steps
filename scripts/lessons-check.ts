@@ -12,8 +12,11 @@
  * translation exists, the same steps and media file names in every language, no raw HTML (lessons
  * and pages), outside links https only (every outside host is listed per lesson, so a reviewer
  * sees new ones), plus hints: plain language, and a `reviewed:` day that is over 6 months old
- * (facts about other companies' apps go stale). Errors in a published lesson fail (exit 1);
- * in a draft or review lesson they are listed as reminders. Part of `npm run gate`.
+ * (facts about other companies' apps go stale). Levels, tracks and skills (src/lib/curriculum.ts):
+ * known ids, no cycles, one number per lesson, the same ids in every language, plus hints (a skill
+ * nobody teaches, a level without a safety lesson …). Errors in a published lesson (or in
+ * levels.yaml, groups.yaml, skills.yaml) fail (exit 1); in a draft or review lesson they are
+ * listed as reminders. Part of `npm run gate`.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -29,7 +32,9 @@ import {
   type CheckContext,
   type Issue,
 } from '../src/lib/lesson-check.ts';
-import { lessonSchema, type Lesson } from '../src/lib/schema.ts';
+import type { z } from 'astro/zod';
+import { type CurriculumLesson, curriculumIssues, type Ladder } from '../src/lib/curriculum.ts';
+import { groupsSchema, type Lesson, lessonSchema, levelsSchema, skillNamesSchema, skillsSchema } from '../src/lib/schema.ts';
 import { contentLangs, lessonIds, readLesson } from './lib/lessons.ts';
 import { budgetProblems } from './lib/media.mjs';
 
@@ -81,7 +86,117 @@ function defaultLang(root: string): string | undefined {
   }
 }
 
+/** An issue of a file every lesson of a language shares (levels.yaml, groups.yaml, skills.yaml). */
+export interface FileIssue {
+  lang: string;
+  issue: Issue;
+}
+
+/** A YAML file of content/ checked against its schema: its data, nothing when it is missing, or the problem. */
+function readYaml<S extends z.ZodType>(root: string, path: string, schema: S): { data?: z.output<S>; problem?: string } {
+  const file = join(root, path);
+  if (!existsSync(file)) return {};
+  try {
+    const parsed = schema.safeParse(parse(readFileSync(file, 'utf8')));
+    if (parsed.success) return { data: parsed.data };
+    const first = parsed.error.issues[0];
+    return { problem: `${first?.path.join('.') || 'file'}: ${first?.message ?? 'not valid'}` };
+  } catch (e) {
+    return { problem: (e as Error).message.split('\n')[0] };
+  }
+}
+
+/**
+ * The curriculum rules for every language: over its own lessons and the ones it falls back to (as
+ * learners get them), with its levels.yaml and groups.yaml (or the default language's). Issues of
+ * a lesson go to that lesson in its own language; issues of a file are returned.
+ */
+function checkCurriculum(root: string, all: Loaded[]): FileIssue[] {
+  const files: FileIssue[] = [];
+  const langs = contentLangs(root);
+  const def = defaultLang(root) ?? langs[0] ?? '';
+  const fileError = (lang: string, where: string, message: string) =>
+    files.push({ lang, issue: { rule: 'schema', level: 'error', where, message } });
+
+  const skillsFile = readYaml(root, 'content/skills.yaml', skillsSchema);
+  if (skillsFile.problem) fileError(def, 'content/skills.yaml', skillsFile.problem);
+  const skills = skillsFile.data?.skills ?? [];
+
+  const own = new Map(
+    langs.map((lang) => {
+      const read = <S extends z.ZodType>(name: string, schema: S) => {
+        const r = readYaml(root, `content/${lang}/${name}`, schema);
+        if (r.problem) fileError(lang, `content/${lang}/${name}`, r.problem);
+        return r.data;
+      };
+      const levels = read('levels.yaml', levelsSchema);
+      const tracks = read('groups.yaml', groupsSchema)?.groups.map((g) => g.id);
+      const names = read('skills.yaml', skillNamesSchema)?.names;
+      return [lang, { levels, tracks, names }] as const;
+    }),
+  );
+  const order = (lang: string) => [...new Set([lang, def, ...langs])];
+  const ladderOf = (lang: string): { ladder: Ladder; from: string } | undefined => {
+    const from = order(lang).find((l) => own.get(l)?.levels);
+    const levels = from ? own.get(from)?.levels : undefined;
+    return from && levels ? { ladder: levels, from } : undefined;
+  };
+  const tracksOf = (lang: string): { tracks: string[]; from: string } | undefined => {
+    const from = order(lang).find((l) => own.get(l)?.tracks);
+    const tracks = from ? own.get(from)?.tracks : undefined;
+    return from && tracks ? { tracks, from } : undefined;
+  };
+
+  const seen = new Set<string>();
+  for (const lang of langs) {
+    const ladder = ladderOf(lang);
+    const tracks = tracksOf(lang);
+    if (!ladder || !tracks) {
+      if (!ladder) fileError(lang, `content/${lang}/levels.yaml`, 'missing (and no other language has one to fall back to)');
+      if (!tracks) fileError(lang, `content/${lang}/groups.yaml`, 'missing (and no other language has one to fall back to)');
+      continue;
+    }
+    // Its own lessons, then the ones it falls back to (the default language's first).
+    const lessons = new Map<string, CurriculumLesson>();
+    for (const l of order(lang)) {
+      for (const x of all) if (x.lang === l && x.lesson && !lessons.has(x.id)) lessons.set(x.id, x.lesson);
+    }
+    const refLadder = ladderOf(def);
+    const refTracks = tracksOf(def);
+    const issues = curriculumIssues({
+      lessons: [...lessons.values()],
+      ladder: ladder.ladder,
+      tracks: tracks.tracks,
+      skills,
+      names: own.get(lang)?.names,
+      reference: lang !== def && refLadder && refTracks ? { lang: def, ladder: refLadder.ladder, tracks: refTracks.tracks } : undefined,
+      files: {
+        levels: `content/${ladder.from}/levels.yaml`,
+        tracks: `content/${tracks.from}/groups.yaml`,
+        names: `content/${lang}/skills.yaml`,
+      },
+    });
+    for (const { lesson, ...issue } of issues) {
+      if (lesson) {
+        all.find((x) => x.lang === lang && x.id === lesson)?.issues.push(issue);
+        continue;
+      }
+      // Two languages that share one levels.yaml would report the same thing twice.
+      const key = `${issue.where} ${issue.rule} ${issue.message}`;
+      if (!seen.has(key)) files.push({ lang, issue });
+      seen.add(key);
+    }
+  }
+  return files;
+}
+
+/** Every lesson, checked (see checkContent). */
 export function checkAll(root = '.', only: { lang?: string; lesson?: string } = {}): Loaded[] {
+  return checkContent(root, only).lessons;
+}
+
+/** Every lesson with its issues, and the issues of the files of levels, tracks and skills. */
+export function checkContent(root = '.', only: { lang?: string; lesson?: string } = {}): { lessons: Loaded[]; files: FileIssue[] } {
   const all = loadAll(root);
   const pub = (p: string) => join(root, 'public', p);
   const pages = (lang: string) =>
@@ -118,8 +233,12 @@ export function checkAll(root = '.', only: { lang?: string; lesson?: string } = 
       target?.issues.push(issue);
     }
   }
+  const files = checkCurriculum(root, all);
   for (const l of all) if (l.lesson) l.issues = forStatus(l.issues, l.lesson.status);
-  return all.filter((l) => (!only.lang || l.lang === only.lang) && (!only.lesson || l.id === only.lesson));
+  return {
+    lessons: all.filter((l) => (!only.lang || l.lang === only.lang) && (!only.lesson || l.id === only.lesson)),
+    files: only.lesson ? [] : files.filter((f) => !only.lang || f.lang === only.lang),
+  };
 }
 
 /** Every text of a lesson learners read, joined (for the list of outside hosts). */
@@ -153,11 +272,16 @@ function main() {
   const { values } = parseArgs({
     options: { lang: { type: 'string' }, lesson: { type: 'string' }, quiet: { type: 'boolean', default: false } },
   });
-  const results = checkAll('.', { lang: values.lang, lesson: values.lesson });
+  const { lessons: results, files } = checkContent('.', { lang: values.lang, lesson: values.lesson });
   const pages = values.lesson ? [] : pageProblems('.');
   for (const p of pages) console.log(p);
   let errors = pages.length;
   let warnings = 0;
+  for (const { lang, issue } of files) {
+    if (issue.level === 'error') errors++;
+    else warnings++;
+    if (issue.level === 'error' || !values.quiet) console.log(formatIssue(issue, lang));
+  }
   const statuses: Record<string, number> = {};
   for (const r of results) {
     const status = r.lesson?.status ?? 'invalid';

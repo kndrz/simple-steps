@@ -2,11 +2,11 @@
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { lessonSchema } from '../../src/lib/schema';
 import { i18nStatus, markTranslated } from '../../scripts/i18n-status';
-import { checkAll } from '../../scripts/lessons-check';
+import { checkAll, checkContent } from '../../scripts/lessons-check';
 import { lessonIds, readLesson, setFrontMatter, translatableText } from '../../scripts/lib/lessons';
 import { newLesson, nextNumber } from '../../scripts/new-lesson';
 import { direction, nativeName, newLocale, retargetMedia, setMetaString } from '../../scripts/new-locale';
@@ -17,7 +17,7 @@ const git = (...args: string[]) =>
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'lessons-'));
-  for (const p of ['content/en', 'locales/en.json', 'public/media/en', 'public/media/placeholder.svg']) {
+  for (const p of ['content/en', 'content/skills.yaml', 'locales/en.json', 'public/media/en', 'public/media/placeholder.svg']) {
     cpSync(p, join(root, p), { recursive: true });
   }
   git('init', '-q');
@@ -133,6 +133,76 @@ describe('i18n:status', () => {
     const es = i18nStatus(root).find((s) => s.lang === 'es')!;
     expect(es.ui).toEqual({ missing: ['nav.home'], extra: ['nav.extra'] });
     expect(es.lessons.missing).toEqual(['01-email']);
+  });
+});
+
+describe('lessons:check: levels, tracks and skills', () => {
+  const edit = (path: string, change: (text: string) => string) =>
+    writeFileSync(join(root, path), change(readFileSync(join(root, path), 'utf8')));
+  /** Runs the command as a person would, in the scratch copy; returns its output and exit code. */
+  const cli = (...args: string[]) => {
+    try {
+      return {
+        out: execFileSync(process.execPath, [resolve('scripts/lessons-check.ts'), ...args], {
+          cwd: root,
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'pipe'],
+        }),
+        code: 0,
+      };
+    } catch (e) {
+      const err = e as { stdout: string; stderr: string; status: number };
+      return { out: err.stdout + err.stderr, code: err.status };
+    }
+  };
+
+  // The scratch copy has no shared drawings (media/shared/): only the curriculum rules count here.
+  const rules = ['level', 'ai-stage', 'track', 'skill', 'cycle', 'number', 'learn-first', 'structure'];
+  const curriculum = <T extends { rule: string; level: string }>(issues: T[]) =>
+    issues.filter((i) => i.level === 'error' && rules.includes(i.rule));
+
+  it('the upstream lessons pass', () => {
+    const { lessons, files } = checkContent(root);
+    expect(files).toEqual([]);
+    expect(lessons.flatMap((l) => curriculum(l.issues))).toEqual([]);
+  });
+
+  it('errors of a lesson go to that lesson; a draft only gets reminders', () => {
+    edit('content/en/lessons/03-passwords/index.md', (t) =>
+      t.replace(/^level: .*$/m, 'level: expert').replace(/^teaches: .*$/m, 'teaches: [typing]'),
+    );
+    const lesson = () => checkAll(root, { lesson: '03-passwords' })[0]!;
+    expect(curriculum(lesson().issues).map((i) => `${i.rule} ${i.where}`)).toEqual(['level level', 'skill teaches']);
+    const { out, code } = cli('--quiet');
+    expect(code).toBe(1);
+    expect(out).toContain('error    en/03-passwords  level: "expert" is not a level of content/en/levels.yaml');
+    edit('content/en/lessons/03-passwords/index.md', (t) => t.replace('status: published', 'status: draft'));
+    expect(lesson().issues.filter((i) => i.level === 'error')).toEqual([]);
+  });
+
+  it('problems of the shared files stand on their own; hints only without --quiet', () => {
+    edit('content/en/skills.yaml', (t) => t.replace(/^ {2}ask-ai: .*\n/m, '').concat('  typing: Type a few words\n'));
+    const { files } = checkContent(root);
+    expect(files.map((f) => `${f.issue.level} ${f.issue.where} ${f.issue.rule}`)).toEqual([
+      'error content/en/skills.yaml skill-name',
+      'warning content/en/skills.yaml skill-name',
+    ]);
+    expect(checkContent(root, { lesson: '00-how-to-use' }).files).toEqual([]);
+    const quiet = cli('--quiet');
+    expect(quiet.code).toBe(1);
+    expect(quiet.out).toContain('error    en  content/en/skills.yaml: names "typing"');
+    expect(quiet.out).not.toContain('warning');
+    expect(cli().out).toContain('warning  en  content/en/skills.yaml: no name for the skill "ask-ai"');
+  });
+
+  it('a broken or missing levels.yaml is an error', () => {
+    edit('content/en/levels.yaml', (t) => t.replace('- id: start', '- id: Start Here'));
+    expect(checkContent(root).files.map((f) => `${f.issue.where} ${f.issue.rule}`)).toEqual([
+      'content/en/levels.yaml schema',
+      'content/en/levels.yaml schema',
+    ]);
+    rmSync(join(root, 'content/en/levels.yaml'));
+    expect(checkContent(root).files.map((f) => f.issue.message)).toEqual(['missing (and no other language has one to fall back to)']);
   });
 });
 
