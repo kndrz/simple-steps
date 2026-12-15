@@ -1,7 +1,9 @@
 ---
 # Facts checked 2026-12-14 (not learner text):
-# - Steps and button names (Add to Chrome, Add extension, Extensions, Remove from Chrome, Remove, Reviews):
+# - Steps and button names (Add to Chrome, Add extension, Extensions, Remove from Chrome, Remove):
 #   https://support.google.com/chrome_webstore/answer/2664769 and https://support.google.com/chrome_webstore/answer/1050673
+# - Step 5: the help page calls the way to the reviews "Reviews", but on the store's own page it is the line
+#   under the stars, "… ratings" (seen on the real page 2026-12-15); the lesson uses the word on the screen.
 # - "Read and change all your data on all websites" is how Chrome itself words the widest permission
 #   (Chromium source: chrome/app/generated_resources.grd).
 # - The store's badges ("Established Publisher": identity verified, a good record; "Editors' Choice"),
@@ -13,8 +15,10 @@
 #   (January 2026): https://www.securityweek.com/chrome-extensions-with-900000-downloads-caught-stealing-ai-chats/
 #   More than 30 with at least 260,000 users took emails and keys, one of them with a badge from the store
 #   (February 2026): https://www.theregister.com/2026/02/12/30_chrome_extensions_ai/
-# Pictures: wordless drawings of a generic browser and a generic store (public/media/shared/browser/),
-# no company's screen. Nothing was installed and no account was used to write this lesson.
+# Pictures: steps 3 to 5 are the real Chrome Web Store without signing in, made in each language by
+# capture/20-browser-extensions.ts. The others are wordless drawings of a generic browser
+# (public/media/shared/browser/): ideas, and the browser's own windows. Nothing was installed and no
+# account was used to write this lesson.
 # Translating: write every button name in bold as Chrome shows it in your language. Google's help
 # pages above exist in most languages (add ?hl=<code> to the address). This lesson has no country facts.
 id: 20-browser-extensions
@@ -73,30 +77,33 @@ steps:
 
       Never add an extension from an advert or from an email. Never from a window that says you must install something.
     image:
-      src: media/shared/browser/store-open.svg
-      alt: A browser window with the address bar circled. Under it the store, with a search field and six extensions, each with its stars.
+      src: third-party/en/20-browser-extensions/3.webp
+      alt: A browser bar with the address chromewebstore.google.com, circled. Under it is the front page of the Chrome Web Store.
+      credit: Chrome is a trademark of Google LLC.
     tip: You use Edge? Press the three dots at the top right, then **Extensions**. A link there opens the store of Edge. The same checks apply.
   - title: Look at who made it
     text: |
-      Press an extension in the store. Its own page opens. Under its name you see who offers it.
+      Press an extension in the store. Its own page opens. Under its name you see who offers it. The picture shows an example: the translator is offered by Google.
 
       Is it the company you expected? A spelling checker should come from the company that makes it, not from a name nobody knows.
 
       A small tick badge next to the maker means that Google has checked who the maker is.
     image:
-      src: media/shared/browser/store-maker.svg
-      alt: The page of one extension in the store. Under its name, the line with the maker and a small tick badge is circled.
+      src: third-party/en/20-browser-extensions/4.webp
+      alt: The page of the extension Google Translate in the store. Under its name, an arrow points at the maker's name, Google, with a small tick badge. It is circled.
+      credit: Chrome is a trademark of Google LLC.
     tip: "The surest way to the real one: open the company's own website and follow its link to the store."
   - title: Read what people write
     text: |
-      On the same page, look at the stars and at the number of users (1). Then press **Reviews** (2).
+      On the same page, look at the stars and at the number of users: the picture has them circled. Then press the line under the stars that ends with **ratings**: the arrow points at it. The reviews open.
 
       Read a few reviews, and start with the worst ones. They tell you what goes wrong.
 
       Be careful when all the reviews are short, alike and written within a few days. Reviews can be bought.
     image:
-      src: media/shared/browser/store-reviews.svg
-      alt: 'The stars and the number of users, marked 1. Under them three reviews, marked 2: one with five stars, one with one star and one with four.'
+      src: third-party/en/20-browser-extensions/5.webp
+      alt: The same page of the extension. The line with the stars, the number of users and the year of the latest update is circled. An arrow points at the link "ratings" under the stars.
+      credit: Chrome is a trademark of Google LLC.
     warning: Many users and a badge are good signs. They are not proof. One of the fake AI extensions had a badge from the store.
   - title: Read what it asks for
     text: |
@@ -158,4 +165,4 @@ An extension adds something to your browser: it blocks adverts, checks spelling,
 
 You need the Chrome browser on a computer. To follow the steps you do not have to add anything: you can look, and then press **Cancel**.
 
-The pictures are simple drawings. The real screen has more words on it, but things sit in the same places.
+The pictures of steps 3, 4 and 5 show the real Chrome Web Store. The others are simple drawings: the real screen has more words on it, but things sit in the same places.

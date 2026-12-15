@@ -1,8 +1,10 @@
 ---
 # Faktai patikrinti 2026-12-14 (ne besimokančiajam skirtas tekstas):
 # - Žingsniai ir mygtukų pavadinimai (Pridėti prie „Chrome“, Pridėti plėtinį, Plėtiniai, Pašalinti iš „Chrome“,
-#   Pašalinti, Atsiliepimai): https://support.google.com/chrome_webstore/answer/2664769?hl=lt ir
+#   Pašalinti): https://support.google.com/chrome_webstore/answer/2664769?hl=lt ir
 #   https://support.google.com/chrome_webstore/answer/1050673?hl=lt
+# - 5 žingsnis: pagalbos puslapis nuorodą į atsiliepimus vadina „Atsiliepimai“, bet pačiame parduotuvės puslapyje
+#   ji yra eilutė po žvaigždutėmis „… įvertinimai“ (matyta tikrame puslapyje 2026-12-15); pamokoje – ekrano žodis.
 # - „Skaityti ir keisti visus jūsų duomenis visose svetainėse“, „Atšaukti“ – pačios „Chrome“ lietuviški žodžiai
 #   („Chromium“ kodas: chrome/app/resources/generated_resources_lt.xtb, ui/strings/translations/ui_strings_lt.xtb).
 # - Parduotuvės ženkleliai („Pripažintas leidėjas“ – tapatybė patvirtinta; „Redaktoriaus pasirinkimas“), kurių
@@ -15,8 +17,9 @@
 #   (2026 m. sausis): https://www.securityweek.com/chrome-extensions-with-900000-downloads-caught-stealing-ai-chats/
 #   Daugiau kaip 30 plėtinių, bent 260 000 naudotojų, ėmė el. laiškus ir raktus; vienas turėjo parduotuvės ženklelį
 #   (2026 m. vasaris): https://www.theregister.com/2026/02/12/30_chrome_extensions_ai/
-# Paveikslėliai – bežodžiai bendros naršyklės ir bendros parduotuvės piešiniai (public/media/shared/browser/),
-# ne kurios nors įmonės ekranas. Rašant pamoką niekas nebuvo diegiama ir prie jokios paskyros nesijungta.
+# Paveikslėliai: 3–5 žingsniai – tikra „Chrome“ internetinė parduotuvė neprisijungus, kiekviena kalba atskirai
+# (capture/20-browser-extensions.ts). Kiti – bežodžiai bendros naršyklės piešiniai (public/media/shared/browser/):
+# idėjos ir pačios naršyklės langai. Rašant pamoką niekas nebuvo diegiama ir prie jokios paskyros nesijungta.
 # Šalies faktų šioje pamokoje nėra.
 id: 20-browser-extensions
 status: published
@@ -74,30 +77,33 @@ steps:
 
       Niekada nediekite plėtinio iš reklamos ar iš el. laiško. Taip pat nediekite iš lango, kuris sako, kad privalote ką nors įsidiegti.
     image:
-      src: media/shared/browser/store-open.svg
-      alt: Naršyklės langas, adreso eilutė apibrėžta. Po ja – parduotuvė su paieškos laukeliu ir šešiais plėtiniais, prie kiekvieno – žvaigždutės.
+      src: third-party/lt/20-browser-extensions/3.webp
+      alt: Naršyklės adreso eilutė su adresu chromewebstore.google.com, ji apibrėžta. Po ja – „Chrome“ internetinės parduotuvės pradžios puslapis.
+      credit: Chrome yra Google LLC prekių ženklas.
     tip: Naudojate „Edge“? Viršuje dešinėje paspauskite tris taškus, tada **Plėtiniai**. Ten rasite nuorodą į „Edge“ parduotuvę. Tikrinkite taip pat, kaip aprašyta čia.
   - title: Pažiūrėkite, kas jį sukūrė
     text: |
-      Parduotuvėje paspauskite plėtinį. Atsidarys jo puslapis. Po pavadinimu parašyta, kas jį siūlo.
+      Parduotuvėje paspauskite plėtinį. Atsidarys jo puslapis. Po pavadinimu parašyta, kas jį siūlo. Paveikslėlyje – pavyzdys: vertėją siūlo „Google“.
 
       Ar tai ta įmonė, kurios tikėjotės? Rašybos tikrinimo plėtinį turi siūlyti jį kurianti įmonė, o ne niekam nežinomas vardas.
 
       Mažas ženklelis su varnele šalia kūrėjo reiškia, kad „Google“ patikrino, kas tas kūrėjas.
     image:
-      src: media/shared/browser/store-maker.svg
-      alt: Vieno plėtinio puslapis parduotuvėje. Po pavadinimu apibrėžta eilutė su kūrėju ir mažu ženkleliu su varnele.
+      src: third-party/lt/20-browser-extensions/4.webp
+      alt: Plėtinio „„Google“ vertėjas“ puslapis parduotuvėje. Po pavadinimu rodyklė rodo į apibrėžtą kūrėjo vardą „Google“ su mažu ženkleliu su varnele.
+      credit: Chrome yra Google LLC prekių ženklas.
     tip: 'Patikimiausias kelias iki tikrojo plėtinio: atidarykite pačios įmonės svetainę ir spauskite jos nuorodą į parduotuvę.'
   - title: Paskaitykite, ką rašo žmonės
     text: |
-      Tame pačiame puslapyje pažiūrėkite į žvaigždutes ir į naudotojų skaičių (1). Tada paspauskite **Atsiliepimai** (2).
+      Tame pačiame puslapyje pažiūrėkite į žvaigždutes ir į naudotojų skaičių: paveikslėlyje jie apibrėžti. Tada paspauskite eilutę po žvaigždutėmis, kuri baigiasi žodžiu **įvertinimai**: į ją rodo rodyklė. Atsidarys atsiliepimai.
 
       Perskaitykite kelis atsiliepimus, pradėkite nuo blogiausių. Iš jų matyti, kas būna negerai.
 
       Būkite atsargūs, jei visi atsiliepimai trumpi, vienodi ir parašyti per kelias dienas. Atsiliepimus galima nupirkti.
     image:
-      src: media/shared/browser/store-reviews.svg
-      alt: 'Žvaigždutės ir naudotojų skaičius pažymėti skaičiumi 1. Po jais – trys atsiliepimai, pažymėti skaičiumi 2: su penkiomis žvaigždutėmis, su viena ir su keturiomis.'
+      src: third-party/lt/20-browser-extensions/5.webp
+      alt: Tas pats plėtinio puslapis. Apibrėžta eilutė su žvaigždutėmis, naudotojų skaičiumi ir paskutinio atnaujinimo metais. Rodyklė rodo į nuorodą „įvertinimai“ po žvaigždutėmis.
+      credit: Chrome yra Google LLC prekių ženklas.
     warning: Daug naudotojų ir ženklelis – geri požymiai, bet ne įrodymas. Vienas iš netikrų DI plėtinių turėjo parduotuvės ženklelį.
   - title: Perskaitykite, ko jis prašo
     text: |
@@ -159,4 +165,4 @@ Plėtinys naršyklei ką nors prideda: blokuoja reklamas, tikrina rašybą, ver�
 
 Reikės kompiuterio su naršykle „Chrome“. Žingsnius galima atlikti nieko neįdiegus: pažiūrėkite ir paspauskite **Atšaukti**.
 
-Paveikslėliai – paprasti piešiniai. Tikrame ekrane žodžių daugiau, bet viskas yra tose pačiose vietose.
+Trečio, ketvirto ir penkto žingsnių paveikslėliai – tikra „Chrome“ internetinė parduotuvė. Kiti – paprasti piešiniai: tikrame ekrane žodžių daugiau, bet viskas yra tose pačiose vietose.
