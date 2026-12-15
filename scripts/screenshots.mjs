@@ -51,6 +51,30 @@ const diagramLesson = ['07-family-message']
 const levelPage = ['everyday', 'start'].map((id) => `levels/${id}/`).find((path) => existsSync(`dist/${path}index.html`));
 // "Where do I start?" exists when levels.yaml has questions.
 const wherePage = existsSync('dist/where/index.html') ? 'where/' : null;
+// "Try it" (practice.yaml): the step with the search page, and its lesson's "Check yourself" page.
+const tryLesson = 'lessons/22-find-a-recipe/';
+const tryStep =
+  existsSync(`dist/${tryLesson}6/index.html`) && readFileSync(`dist/${tryLesson}6/index.html`, 'utf8').includes('data-try-data');
+/** Type the search, then press the ad: the results with the ad's own answer under the screen. */
+async function tryAd(page) {
+  await page.locator('[data-try-screen] [data-part="address"]:visible').click();
+  const words = await page.locator('[data-try-data]').evaluate((el) => JSON.parse(el.textContent).tasks[1].accept[0]);
+  await page.locator('#try-input').fill(words);
+  await page.locator('#try-input').press('Enter');
+  await page.locator('[data-try-screen] [data-part="pots"]').click();
+}
+/** The first task with its hint: the address bar ringed. */
+async function tryHint(page) {
+  await page.locator('[data-try-hint]').click();
+  await page.locator('.try-task').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+}
+/** "Check yourself" with a wrong answer and the right one open. */
+async function checkOpen(page) {
+  const first = page.locator('.check-question').first();
+  await first.locator('details.check-answer:has(.is-again) summary').first().click();
+  await first.locator('details.check-answer:has(.is-right) summary').first().click();
+  await first.locator('h2').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+}
 
 /**
  * name, path, what to do before the shot, full page or just the screen, and which variants the
@@ -72,6 +96,13 @@ const shots = [
   ['player-video', `${lesson}5/`, null, false, 'both'],
   ['player-help', `${lesson}6/`, async (page) => page.locator('[data-help-open]').click(), false, 'light'],
   ['lesson-done', `${lesson}done/`, null, true, 'light'],
+  ...(tryStep
+    ? [
+        ['try-it', `${tryLesson}6/`, tryAd, false, 'both'],
+        ['try-it-hint', `${tryLesson}6/`, tryHint, false, 'light'],
+        ['try-it-check', `${tryLesson}check/`, checkOpen, false, 'light'],
+      ]
+    : []),
   ['lessons', 'lessons/', null, true, 'both'],
   ['lessons-topics', 'lessons/topics/', null, true, 'none'],
   ['levels', 'levels/', null, true, 'light'],
