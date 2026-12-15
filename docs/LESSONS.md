@@ -342,7 +342,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | `explain:` without `alt`, with fewer than 2 or more than 4 `lines`, or with a picture that is not an SVG in `media/shared/` | a line of an explanation over 20 words, its alt text over 200 characters |
 | `explain:` that the default language has and a translation lacks (or the other way round), or with another drawing | |
 | a `level`, `ai-stage`, `group` or skill id that does not exist; skills that form a cycle (two lessons each waiting for the other); two lessons with one number (`07-a`, `007-b`) | a skill used but taught by no lesson, or first taught at a higher level; a skill without a name in a language |
-| `level`, `ai-stage`, `teaches`, `uses`, `platforms` or a step's `only` that differ from the default language; level, stage or track ids that differ from it | a level with lessons but none in the track `safe`; "Where do I start?" with fewer than 5 or more than 7 questions |
+| `level`, `ai-stage`, `teaches`, `uses`, `platforms` or a step's `only` that differ from the default language; level, stage or track ids that differ from it, or a level with another number of questions | a level with lessons but none in the track `safe`; "Where do I start?" with fewer than 5 or more than 7 questions |
 | a step for some devices only (`only:`) without a picture or clip of its own ([several devices](#one-lesson-several-devices)) | `only:` naming every device of the lesson; one picture shown on steps for different devices |
 
 For drafts the errors are listed as reminders. For `published` lessons they fail the gate,

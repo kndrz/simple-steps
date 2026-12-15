@@ -216,7 +216,8 @@ const same = (a: readonly string[], b: readonly string[]) => a.length === b.leng
 /**
  * The rules of the curriculum for one language (docs/LESSONS.md). Errors: an unknown level, AI
  * stage, track or skill; skills that form a cycle; two lessons with one number; level, stage or
- * track ids other than the reference language's; a skill name for an id content/skills.yaml lacks.
+ * track ids other than the reference language's, or a level with another number of questions; a
+ * skill name for an id content/skills.yaml lacks.
  * Warnings: a skill used but taught nowhere, or first taught at a higher level; a skill without a
  * name; a level without a lesson in the safety track; "Where do I start?" with too few or too many
  * questions.
@@ -333,6 +334,22 @@ export function curriculumIssues(input: CurriculumInput): CurriculumIssue[] {
       ref.ladder.aiStages.map((s) => s.id),
     );
     compare('the tracks', files.tracks, tracks, ref.tracks);
+    // "Where do I start?" has one page per question: another number of questions would build pages
+    // in one language only, and send the same answers to different levels.
+    for (const level of ladder.levels) {
+      const theirs = ref.ladder.levels.find((l) => l.id === level.id);
+      if (!theirs) continue;
+      const mine = level.questions?.length ?? 0;
+      const count = theirs.questions?.length ?? 0;
+      if (mine !== count) {
+        add(
+          'error',
+          'structure',
+          files.levels,
+          `the level "${level.id}" has ${mine} questions for "Where do I start?", but ${ref.lang} has ${count}: every language asks as many questions per level, so each answer leads to the same level and the same pages exist`,
+        );
+      }
+    }
   }
 
   // Skill names: only for skills that exist, and one for each.

@@ -242,6 +242,22 @@ describe('curriculumIssues', () => {
     expect(found({ tracks: [...tracks, 'work'], reference: undefined })).toEqual([]);
   });
 
+  it('error: a level with another number of questions than in the reference language', () => {
+    // lt asking 3 everyday questions and en 2: /where/7/ would exist in one language only, and the
+    // same answers would lead to different levels.
+    const more = { ...ladder, levels: ladder.levels.map((l) => (l.id === 'everyday' ? { ...l, questions: ['a', 'b', 'x'] } : l)) };
+    expect(found({ ladder: more })).toEqual(['content/xx/levels.yaml structure']);
+    expect(run({ ladder: more }).find((i) => i.rule === 'structure')?.message).toContain(
+      'the level "everyday" has 3 questions for "Where do I start?", but en has 2',
+    );
+    // Other words for the same number of questions are a translation: fine.
+    const reworded = { ...ladder, levels: ladder.levels.map((l) => ({ ...l, questions: l.questions?.map((q) => `${q}?`) })) };
+    expect(found({ ladder: reworded })).toEqual([]);
+    // A level with no questions line counts as none.
+    const none = { ...ladder, levels: ladder.levels.map((l) => (l.id === 'start' ? { id: l.id } : l)) };
+    expect(found({ ladder: none })).toEqual([]);
+  });
+
   it('error: a skill name for an id content/skills.yaml lacks; warning: a skill without a name', () => {
     expect(found({ names: { ...clean.names, typing: 'Type' } })).toEqual(['content/xx/skills.yaml skill-name']);
     const { 'ask-ai': _, ...fewer } = clean.names ?? {};
