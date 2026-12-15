@@ -13,7 +13,9 @@ uses: [ask-ai, ai-photo]
 # Facts checked 2026-12-14:
 # - Photos are added with the "+" next to the message field: https://help.openai.com/en/articles/8555545-file-uploads-faq
 # - "Output may not always be accurate"; do not rely on it as the only source: https://openai.com/policies/eu-terms-of-use/
-# Pictures of the AI app (steps 2-5) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# - In a phone's browser photos can be added before signing in; the + icon, then "Add photos & files":
+#   https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq (read 2026-12-15).
+# Pictures of the AI app (steps 2-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
 # Real screenshots are an option: capture/manual/11-explain-document.md.
 # Translating: steps 1 and 7 have an "Adapt for your country" tip (the personal number to cover; free legal advice).
 short:
@@ -44,12 +46,12 @@ steps:
     tip: 'Adapt for your country: name the personal number people should cover, and say where it usually stands on a document.'
   - title: Take a photo of the document
     text: |
-      Open an AI app such as ChatGPT ([how to do that](lesson:05-first-ai-question)). Next to the text field, press the plus sign **+** and choose the camera.
+      Open an AI app such as ChatGPT ([how to do that](lesson:05-first-ai-question)). Next to the text field, press the plus sign **+** and choose **Add photos & files** (1). Your phone asks what to use: choose the camera (2).
 
       Photograph one page at a time, directly from above, in a bright place. All the text must fit in the picture.
     image:
-      src: media/shared/ai/chat-camera.svg
-      alt: The plus sign next to the text field is pressed, and a menu has opened above it. The first line of the menu, with a camera, is circled.
+      src: media/shared/chatgpt/phone-camera.svg
+      alt: 'Two phones with ChatGPT at chatgpt.com. Left: the menu over the plus sign is open, and 1 marks its first line, with a paper clip. Right: the phone''s own menu, and 2 marks the line with a camera.'
     tip: The document came by email? Then you can copy its text and paste it. No photo is needed.
   - title: Ask for an explanation
     text: |
@@ -57,16 +59,16 @@ steps:
 
       Press the send key, the arrow next to the text field.
     image:
-      src: media/shared/ai/chat-photo-question.svg
-      alt: The photo is added to the text field. The number 1 marks the question written under it, the number 2 the round send key with the arrow.
+      src: media/shared/chatgpt/phone-photo-question.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send key with the arrow (2).'
   - title: Ask what to watch out for
     text: |
       Then write: **What should I watch out for before I sign?**
 
       You can also ask more exactly: **Are there fines, extra fees or automatic renewal?**
     image:
-      src: media/shared/ai/chat-ask-more.svg
-      alt: An answer from AI and, at the bottom, the text field for the next question. The field is circled.
+      src: media/shared/chatgpt/phone-ask-more.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top: your photo and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
   - title: Ask about the parts you do not understand
     text: |
       You did not understand a word or a clause? Ask until it is clear. For example:
@@ -75,8 +77,8 @@ steps:
 
       **What does "late payment interest" mean?**
     image:
-      src: media/shared/ai/chat-answer.svg
-      alt: A short question at the top right and, under it, the answer from AI. The answer is circled.
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
   - title: Check amounts and dates in the document
     text: |
       AI can be wrong, or miss something. Ask: **In which clause does it say that?**
@@ -97,3 +99,5 @@ steps:
     confirm: false
 ---
 Do not sign what you do not understand. AI helps you understand faster, but the decision is yours.
+
+The app in the pictures is ChatGPT in a phone's browser, drawn without its words. Other AI apps have the same buttons in much the same places.

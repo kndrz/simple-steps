@@ -15,7 +15,9 @@ uses: [ask-ai, ai-photo]
 # - "Output may not always be accurate"; do not rely on it as the only source: https://openai.com/policies/eu-terms-of-use/
 # - Lithuania: municipalities give free primary legal aid, a one-hour consultation per question:
 #   https://vgtpt.lrv.lt/lt/duk/
-# Pictures of the AI app (steps 2-5) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# - In a phone's browser photos can be added before signing in; the + icon, then "Add photos & files":
+#   https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq (read 2026-12-15).
+# Pictures of the AI app (steps 2-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
 # Real screenshots are an option: capture/manual/11-explain-document.md.
 short:
   - Nufotografuokite dokumentą arba nukopijuokite jo tekstą. Prieš tai uždenkite ar ištrinkite asmens kodus ir banko sąskaitų numerius.
@@ -45,12 +47,12 @@ steps:
     tip: Lietuvoje svarbiausia uždengti asmens kodą – 11 skaitmenų, dažniausiai įrašytų šalia vardo ir pavardės.
   - title: Nufotografuokite dokumentą
     text: |
-      Atsidarykite DI programėlę, pavyzdžiui, ChatGPT ([kaip tai padaryti](lesson:05-first-ai-question)). Šalia teksto laukelio paspauskite pliuso ženklą **+** ir pasirinkite fotoaparatą.
+      Atsidarykite DI programėlę, pavyzdžiui, ChatGPT ([kaip tai padaryti](lesson:05-first-ai-question)). Šalia teksto laukelio paspauskite pliuso ženklą **+** ir pasirinkite nuotraukų ir failų pridėjimą (**Add photos & files**) (1). Telefonas paklaus, kuo naudotis: pasirinkite fotoaparatą (2).
 
       Fotografuokite po vieną puslapį, tiesiai iš viršaus, šviesioje vietoje. Visas tekstas turi tilpti į kadrą.
     image:
-      src: media/shared/ai/chat-camera.svg
-      alt: Paspaustas pliuso ženklas šalia teksto laukelio, virš jo atsidarė meniu. Apibrėžta pirmoji meniu eilutė su fotoaparatu.
+      src: media/shared/chatgpt/phone-camera.svg
+      alt: Du telefonai su „ChatGPT“ (chatgpt.com). Kairėje virš pliuso ženklo atsidaręs meniu, 1 žymi pirmąją jo eilutę su sąvaržėle. Dešinėje – paties telefono meniu, 2 žymi eilutę su fotoaparatu.
     tip: Dokumentą gavote el. paštu? Tada jo tekstą galite nukopijuoti ir įklijuoti. Fotografuoti nereikia.
   - title: Paprašykite paaiškinti
     text: |
@@ -58,16 +60,16 @@ steps:
 
       Paspauskite siuntimo mygtuką – rodyklę šalia teksto laukelio.
     image:
-      src: media/shared/ai/chat-photo-question.svg
-      alt: Nuotrauka pridėta teksto laukelyje. Skaičiumi 1 pažymėtas po ja parašytas klausimas, skaičiumi 2 – apvalus siuntimo mygtukas su rodykle.
+      src: media/shared/chatgpt/phone-photo-question.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: nuotrauka teksto laukelyje, po ja klausimas (1) ir apvalus siuntimo mygtukas su rodykle (2).'
   - title: Paklauskite, ko saugotis
     text: |
       Tada parašykite: **Į ką atkreipti dėmesį prieš pasirašant?**
 
       Galite klausti ir tiksliau: **Ar yra baudų, papildomų mokesčių arba automatinio pratęsimo?**
     image:
-      src: media/shared/ai/chat-ask-more.svg
-      alt: DI atsakymas ir apačioje – teksto laukelis kitam klausimui. Laukelis apibrėžtas.
+      src: media/shared/chatgpt/phone-ask-more.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų nuotrauka ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'
   - title: Klauskite apie nesuprantamas vietas
     text: |
       Nesupratote žodžio ar punkto? Klauskite tol, kol bus aišku. Pavyzdžiui:
@@ -76,8 +78,8 @@ steps:
 
       **Ką reiškia žodis „delspinigiai“?**
     image:
-      src: media/shared/ai/chat-answer.svg
-      alt: Viršuje dešinėje – trumpas klausimas, po juo – DI atsakymas. Atsakymas apibrėžtas.
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
   - title: Sumas ir datas pasitikrinkite dokumente
     text: |
       DI gali suklysti arba ką nors praleisti. Paklauskite: **Kuriame punkte tai parašyta?**
@@ -98,3 +100,5 @@ steps:
     confirm: false
 ---
 Pasirašyti to, ko nesuprantate, neverta. DI padeda suprasti greičiau, bet sprendžiate jūs.
+
+Paveikslėliuose – „ChatGPT“ telefono naršyklėje, nupieštas be užrašų. Kitų DI programėlių mygtukai tie patys ir beveik tose pačiose vietose.
