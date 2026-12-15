@@ -2,7 +2,7 @@
 
 Brief for AI coding agents (and a quick start for human contributors). Read it first.
 Look and behaviour of every screen: `DESIGN.md` (read before touching UI). Map of the code:
-`docs/ARCHITECTURE.md`. Rules nobody may break: `docs/PRINCIPLES.md`. Past decisions: `docs/decisions/`.
+`docs/ARCHITECTURE.md`; how lessons fit together: `docs/CURRICULUM.md`. Rules nobody may break: `docs/PRINCIPLES.md`. Past decisions: `docs/decisions/`.
 
 ## What it is
 Static Astro site teaching any adult beginner computers, phones and AI: the short version first, then one step per screen. Lithuanian first, fork-friendly for any country. No backend needed; optional "save my progress" (6-digit email code) uses the PocketBase in `server/` through `ProgressSyncAdapter` (`features.progressSync`).
@@ -12,7 +12,7 @@ The site is for any adult who is just starting, not only for old people: a 35-ye
 - Any age, any job. Never write "seniors", "older people", "easy for grandma"; never childish praise ("Well done!"). A unit test fails on these.
 - Adult, direct, respectful, a bit of humour allowed, zero condescension. Say once (on home) that nobody keeps score; don't repeat it everywhere.
 - Fast: every lesson opens with its short version (`short:`, 3 to 5 lines), nothing is locked, the start question can be skipped.
-- Lessons are grouped in `content/<lang>/groups.yaml` (content, not code). A lesson without written steps is `draft: true` and publishes only its short version.
+- Each lesson has a level (`content/<lang>/levels.yaml`), a topic (`groups.yaml`) and the skills it teaches and uses: content, not code (`docs/CURRICULUM.md`). A lesson without written steps is `draft: true` and publishes only its short version.
 
 ## Gate (run before calling work done)
 ```bash
