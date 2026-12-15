@@ -1,0 +1,139 @@
+---
+/**
+ * The lesson player: one step per screen. Plain links for Back/Next, so it works without
+ * JavaScript too. Same places on every step: Lessons and "Stuck?" at the top, Back and Next at the bottom.
+ *
+ * A lesson with steps per device (src/lib/progress/devices.ts) has a player per device, at
+ * /lessons/<id>/<device>/<n>/: `n` stays the step's number in the lesson (what progress stores),
+ * while "Step 4 of 5", the stones and Back/Next follow the device's own steps (`list`).
+ */
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import BookOpen from '@lucide/astro/icons/book-open';
+import Check from '@lucide/astro/icons/check';
+import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
+import Base from '../layouts/Base.astro';
+import ExplainSimply from './ExplainSimply.astro';
+import Figure from './Figure.astro';
+import HelpPanel from './HelpPanel.astro';
+import Note from './Note.astro';
+import Stones from './Stones.astro';
+import Video from './Video.astro';
+import ZoomDialog from './ZoomDialog.astro';
+import { fill, renderInline, renderMarkdown, type LocalizedLesson } from '../lib/content';
+import { makeT } from '../lib/i18n';
+import { localeHref } from '../lib/urls';
+
+interface Props {
+  lesson: LocalizedLesson;
+  lang: string;
+  /** The step, by its number in the lesson (1-based place in `steps:`). */
+  n: number;
+  /** The steps the learner follows, by number: every step, or the steps of one device. */
+  list: number[];
+  /** The device of the address, for a lesson with steps per device. */
+  device?: string;
+}
+const { lesson, lang, n, list, device } = Astro.props;
+const t = makeT(lang);
+const step = lesson.data.steps[n - 1];
+const position = list.indexOf(n) + 1;
+if (!step || position === 0) throw new Error(`${lesson.source}: there is no step ${n}${device ? ` for ${device}` : ''}`); // getStaticPaths makes only real steps
+const total = list.length;
+const src = lesson.source;
+const f = (s: string) => fill(s, lesson.lang, src);
+/** A page of this lesson, on the device's own addresses when there is one. */
+const here = (...rest: (string | number)[]) => localeHref(lang, 'lessons', lesson.slug, ...(device ? [device] : []), ...rest);
+const before = list[position - 2];
+const after = list[position];
+const back = before === undefined ? here() : here(before);
+const next = after === undefined ? here('done') : here(after);
+const labelLang = lesson.fallback ? lang : undefined;
+---
+<Base
+  lang={lang}
+  title={`${f(step.title)} (${t('player.stepOf', { n: position, total })})`}
+  contentLang={lesson.lang}
+  kind="player"
+  mainAttrs={{ 'data-lesson': lesson.slug, 'data-step': n, ...(device ? { 'data-device': device } : {}) }}
+  status={lesson.data.status}
+>
+  <header slot="header" class="player-bar">
+    <a class="button button-secondary button-small" href={localeHref(lang, 'lessons')}>
+      <BookOpen class="icon" />{t('nav.lessons')}
+    </a>
+    <a class="button button-secondary button-small" href="#help" data-help-open>
+      <CircleQuestionMark class="icon" />{t('help.open')}
+    </a>
+  </header>
+
+  <div class:list={['player', { 'has-media': step.image || step.video }]}>
+    <div class="player-head">
+      <p class="lesson-name">{f(lesson.data.title)}</p>
+      <div class="step-progress" lang={labelLang}>
+        <p class="step-count">{t('player.stepOf', { n: position, total })}</p>
+        <Stones total={total} current={position} />
+      </div>
+      <h1>{f(step.title)}</h1>
+    </div>
+
+    {
+      (step.image || step.video) && (
+        <div class="player-media">
+          {step.image && (
+            <Figure
+              src={step.image.src}
+              alt={f(step.image.alt)}
+              lang={lang}
+              credit={step.image.credit && f(step.image.credit)}
+              contentLang={lesson.lang}
+            />
+          )}
+          {step.video && <Video video={step.video} lang={lang} contentLang={lesson.lang} />}
+        </div>
+      )
+    }
+
+    <div class="player-body">
+      {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
+      <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
+      {step.explain && <ExplainSimply explain={step.explain} lesson={lesson} lang={lang} />}
+      {
+        step.tip && (
+          <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>
+            <p set:html={renderInline(step.tip, lesson.lang, src)} />
+          </Note>
+        )
+      }
+      {
+        step.warning && (
+          <Note kind="warning" label={t('player.warning')} labelLang={labelLang}>
+            <p set:html={renderInline(step.warning, lesson.lang, src)} />
+          </Note>
+        )
+      }
+      {
+        step.confirm && (
+          <div class="tick" data-did-it lang={labelLang}>
+            <input type="checkbox" id="did-it" />
+            <span class="tick-frame" />
+            <span class="tick-box"><Check class="icon" stroke-width="3.5" /></span>
+            <label for="did-it">{t('player.didIt')}</label>
+            <span class="tick-praise" role="status" data-praise={t('player.praise')} />
+          </div>
+        )
+      }
+    </div>
+
+    <nav class="player-nav" aria-label={t('player.stepOf', { n: position, total })} lang={labelLang}>
+      <a class="button button-secondary" href={back} rel="prev"><ArrowLeft class="icon icon-dir" />{t('player.back')}</a>
+      <a class="button" href={next} rel="next">{after === undefined ? t('player.finish') : t('player.next')}<ArrowRight class="icon icon-dir" /></a>
+    </nav>
+  </div>
+
+  <HelpPanel lang={lang} printHref={here('print')} />
+  {step.image && <ZoomDialog lang={lang} />}
+</Base>
+<script>
+  import '../scripts/player';
+</script>

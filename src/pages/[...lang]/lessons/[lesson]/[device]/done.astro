@@ -1,0 +1,20 @@
+---
+/**
+ * End of a lesson with steps per device, on that device (src/components/LessonDone.astro): marks
+ * it finished; "Next lesson" keeps the device when the next lesson has steps for it.
+ */
+import LessonDone from '../../../../../components/LessonDone.astro';
+import type { LocalizedLesson } from '../../../../../lib/content';
+import { devicePaths } from '../../../../../lib/paths';
+import { langOf } from '../../../../../lib/urls';
+
+export const getStaticPaths = devicePaths;
+
+interface Props {
+  lesson: LocalizedLesson;
+  next: LocalizedLesson | null;
+  device: string;
+}
+const { lesson, next, device } = Astro.props;
+---
+<LessonDone lesson={lesson} next={next} lang={langOf(Astro.params.lang)} device={device} />

@@ -1,0 +1,39 @@
+---
+/**
+ * "Which device do you have?": one big plain link per device a lesson has steps for, each with
+ * the device's long name ("iPhone or iPad"). The learner picks; nothing is stored, the device is
+ * part of the address it leads to. Equal choices, so no marker key.
+ *
+ * With JavaScript, the lesson's first page may put the device the learner used before first and
+ * show "You were here last time" on it (src/scripts/cover.ts reads data-device and [data-here]).
+ */
+import { makeT } from '../lib/i18n';
+
+interface Props {
+  lang: string;
+  /** One link per device, in the lesson's `platforms:` order. */
+  links: { device: string; href: string }[];
+  /** Language of the labels when the text around them is in another one (fallback). */
+  labelLang?: string;
+  /** Room for "You were here last time" (the lesson's first page, filled by its script). */
+  here?: boolean;
+}
+const { lang, links, labelLang, here = false } = Astro.props;
+const t = makeT(lang);
+---
+<ul class="choices device-choices" data-device-choices lang={labelLang}>
+  {
+    links.map((l) => (
+      <li data-device={l.device}>
+        <a class="choice device-choice" href={l.href}>
+          <span class="choice-title">{t(`platforms.${l.device}.long`)}</span>
+          {here && (
+            <span class="device-here" data-here hidden>
+              {t('devices.here')}
+            </span>
+          )}
+        </a>
+      </li>
+    ))
+  }
+</ul>

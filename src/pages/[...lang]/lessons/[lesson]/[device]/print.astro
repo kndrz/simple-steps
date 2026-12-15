@@ -1,0 +1,17 @@
+---
+/** The print sheet of one device's steps, numbered as the player counts them (src/components/PrintSheet.astro). */
+import PrintSheet from '../../../../../components/PrintSheet.astro';
+import type { LocalizedLesson } from '../../../../../lib/content';
+import { devicePaths } from '../../../../../lib/paths';
+import { langOf } from '../../../../../lib/urls';
+
+export const getStaticPaths = devicePaths;
+
+interface Props {
+  lesson: LocalizedLesson;
+  device: string;
+  list: number[];
+}
+const { lesson, device, list } = Astro.props;
+---
+<PrintSheet lesson={lesson} lang={langOf(Astro.params.lang)} list={list} device={device} />

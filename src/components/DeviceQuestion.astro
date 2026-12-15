@@ -1,0 +1,30 @@
+---
+/**
+ * The address of a step (or of the print sheet) of a lesson with steps per device, without a
+ * device in it: /lessons/<id>/<n>/, /lessons/<id>/print/. Such links never break when a lesson
+ * gets steps per device; this page asks for the device and leads to the same place on it (step
+ * `n` when the device has it, else the nearest step before it, src/lib/progress/devices.ts).
+ * Plain links, no script, nothing stored, and not for search engines.
+ */
+import DevicePicker from './DevicePicker.astro';
+import Base from '../layouts/Base.astro';
+import { fill, type LocalizedLesson } from '../lib/content';
+import { makeT } from '../lib/i18n';
+
+interface Props {
+  lesson: LocalizedLesson;
+  lang: string;
+  links: { device: string; href: string }[];
+}
+const { lesson, lang, links } = Astro.props;
+const t = makeT(lang);
+const title = fill(lesson.data.title, lesson.lang, lesson.source);
+---
+<Base lang={lang} title={`${t('devices.title')} (${title})`} noindex status={lesson.data.status}>
+  <div class="device-question" data-device-question={lesson.slug}>
+    <p class="lesson-name" lang={lesson.fallback ? lesson.lang : undefined}>{title}</p>
+    <h1>{t('devices.title')}</h1>
+    <p class="lead measure">{t('devices.hint')}</p>
+    <DevicePicker lang={lang} links={links} />
+  </div>
+</Base>

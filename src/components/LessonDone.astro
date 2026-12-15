@@ -1,0 +1,65 @@
+---
+/**
+ * End of a lesson: a quiet "well done" (one tick that draws itself), then the next lesson.
+ * The page marks the lesson finished (finishing is reaching this page, on any device).
+ *
+ * On a device's own end page (/lessons/<id>/<device>/done/) the stones are that device's steps,
+ * and "Next lesson" keeps the device when the next lesson has steps of its own for it
+ * (src/lib/progress/devices.ts › deviceForNext). The end page without a device stays for every
+ * lesson; for a lesson with steps per device it shows no stones (it does not know whose).
+ */
+import Base from '../layouts/Base.astro';
+import Stones from './Stones.astro';
+import { fill, type LocalizedLesson } from '../lib/content';
+import { makeT } from '../lib/i18n';
+import { deviceForNext, variantsOf } from '../lib/progress/devices';
+import { localeHref } from '../lib/urls';
+
+interface Props {
+  lesson: LocalizedLesson;
+  next: LocalizedLesson | null;
+  lang: string;
+  /** The device of the address, for a lesson with steps per device. */
+  device?: string;
+}
+const { lesson, next, lang, device } = Astro.props;
+const t = makeT(lang);
+const variants = variantsOf(lesson.data);
+const stones = device ? variants?.[device]?.length : variants ? undefined : lesson.data.steps.length;
+const nextDevice = deviceForNext(next?.data, device);
+---
+<Base lang={lang} title={t('player.lessonDone')} mainAttrs={{ 'data-finished': lesson.slug }} status={lesson.data.status}>
+  <div class="done column">
+    <svg class="done-badge" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+      <circle cx="48" cy="48" r="44" stroke-width="5"></circle>
+      <path d="M29 50l13 13 26-28" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+    <p class="lesson-name" lang={lesson.lang}>{fill(lesson.data.title, lesson.lang, lesson.source)}</p>
+    <h1>{t('player.lessonDone')}</h1>
+    {stones !== undefined && <Stones total={stones} />}
+    <p class="lead">{t('player.lessonDoneText')}</p>
+    {
+      next ? (
+        <a class="button button-giant" href={localeHref(lang, 'lessons', next.slug, ...(nextDevice ? [nextDevice] : []))} data-next-lesson>
+          {t('player.nextLesson', { title: fill(next.data.title, next.lang, next.source) })}
+        </a>
+      ) : (
+        <p>{t('player.allDone')}</p>
+      )
+    }
+    <ul class="link-list">
+      <li><a href={localeHref(lang, 'lessons')}>{t('player.backToLessons')}</a></li>
+      <li><a href={localeHref(lang, 'lessons', lesson.slug, ...(device ? [device] : []))}>{t('player.lessonStart')}</a></li>
+    </ul>
+  </div>
+</Base>
+<script>
+  import { must } from '../lib/client/ui';
+  import { progressStore, syncInBackground } from '../lib/progress';
+
+  const main = document.querySelector<HTMLElement>('main[data-finished]');
+  if (main) {
+    progressStore().markLessonFinished(must(main.dataset.finished, 'data-finished'));
+    syncInBackground();
+  }
+</script>

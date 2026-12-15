@@ -1,0 +1,120 @@
+---
+/**
+ * The whole lesson on one page, for paper: a helper can print it, and the learner ticks the
+ * boxes with a pen. Reached from "Stuck?" in the player. Kept out of search engines.
+ * For one device of a lesson with steps per device: that device's steps, numbered 1, 2, 3 … as
+ * the player counts them.
+ */
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
+import Printer from '@lucide/astro/icons/printer';
+import Base from '../layouts/Base.astro';
+import ExplainBlock from './ExplainBlock.astro';
+import Note from './Note.astro';
+import ShortVersion from './ShortVersion.astro';
+import { fill, renderInline, renderMarkdown, type LocalizedLesson } from '../lib/content';
+import { imageSize } from '../lib/image-size';
+import { makeT } from '../lib/i18n';
+import { absolute, asset, localeHref } from '../lib/urls';
+
+interface Props {
+  lesson: LocalizedLesson;
+  lang: string;
+  /** The steps on the sheet, by their number in the lesson: every step, or one device's. */
+  list: number[];
+  /** The device of the address, for a lesson with steps per device. */
+  device?: string;
+}
+const { lesson, lang, list, device } = Astro.props;
+const t = makeT(lang);
+const src = lesson.source;
+const f = (s: string) => fill(s, lesson.lang, src);
+const labelLang = lesson.fallback ? lang : undefined;
+const lessonHref = localeHref(lang, 'lessons', lesson.slug, ...(device ? [device] : []));
+const steps = list.flatMap((n) => {
+  const step = lesson.data.steps[n - 1];
+  return step ? [step] : [];
+});
+---
+<Base lang={lang} title={t('print.title', { title: f(lesson.data.title) })} contentLang={lesson.lang} noindex status={lesson.data.status}>
+  <div class="no-print" lang={labelLang}>
+    <p class="lead measure">{t('print.intro')}</p>
+    <div class="button-row">
+      <button type="button" class="button" data-print hidden><Printer class="icon" />{t('print.button')}</button>
+      <a class="button button-secondary" href={lessonHref}><ArrowLeft class="icon icon-dir" />{t('print.back')}</a>
+    </div>
+  </div>
+  <h1>{f(lesson.data.title)}</h1>
+  {
+    device && (
+      <ul class="meta" lang={labelLang}>
+        <li data-devices>
+          <MonitorSmartphone class="icon" />
+          {t('devices.stepsFor', { device: t(`platforms.${device}.name`) })}
+        </li>
+      </ul>
+    )
+  }
+  <p class="print-source" lang={labelLang}>{t('print.source')} {absolute(lessonHref)}</p>
+  <div class="column"><ShortVersion lesson={lesson} lang={lang} /></div>
+  {
+    lesson.data.explain && (
+      <div class="explain-print">
+        <ExplainBlock explain={lesson.data.explain} lesson={lesson} lang={lang} />
+      </div>
+    )
+  }
+  <ol class="print-steps">
+    {
+      steps.map((step, i) => (
+        <li class="print-step">
+          <h2>
+            <span class="print-box" aria-hidden="true" />
+            <span>
+              {i + 1}. {f(step.title)}
+            </span>
+          </h2>
+          {step.image && (
+            <img
+              src={asset(step.image.src)}
+              alt={f(step.image.alt)}
+              width={imageSize(`public/${step.image.src}`)?.width}
+              height={imageSize(`public/${step.image.src}`)?.height}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+          {step.image?.credit && <p class="figure-credit">{f(step.image.credit)}</p>}
+          <div class="measure" set:html={renderMarkdown(step.text, lesson.lang, src)} />
+          {step.explain && (
+            <div class="explain-print">
+              <ExplainBlock explain={step.explain} lesson={lesson} lang={lang} level={3} />
+            </div>
+          )}
+          {step.video && <p class="measure" lang={labelLang}>{t('print.video')}</p>}
+          {
+            step.tip && (
+              <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>
+                <p set:html={renderInline(step.tip, lesson.lang, src)} />
+              </Note>
+            )
+          }
+          {
+            step.warning && (
+              <Note kind="warning" label={t('player.warning')} labelLang={labelLang}>
+                <p set:html={renderInline(step.warning, lesson.lang, src)} />
+              </Note>
+            )
+          }
+        </li>
+      ))
+    }
+  </ol>
+</Base>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-print]');
+  if (button) {
+    button.hidden = false;
+    button.addEventListener('click', () => window.print());
+  }
+</script>

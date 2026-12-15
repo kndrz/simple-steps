@@ -36,9 +36,25 @@ interface Props {
   status?: string;
   /** A page that is not part of one language's pages (the 404 page): the language switch offers each home. */
   outsideLocales?: boolean;
+  /**
+   * The page search engines should show instead of this one (its own address when left out), e.g.
+   * a lesson's first page for the first page of one device. The language switch stays on this page.
+   */
+  canonical?: string;
 }
 
-const { lang, title, description, contentLang, mainAttrs = {}, kind = 'page', noindex = false, status, outsideLocales = false } = Astro.props;
+const {
+  lang,
+  title,
+  description,
+  contentLang,
+  mainAttrs = {},
+  kind = 'page',
+  noindex = false,
+  status,
+  outsideLocales = false,
+  canonical = Astro.url.pathname,
+} = Astro.props;
 const config = loadConfig();
 const t = makeT(lang);
 const siteName = config.siteName[lang] ?? config.siteName[config.defaultLocale];
@@ -46,13 +62,19 @@ const pageTitle = title === siteName ? title : `${title} – ${siteName}`;
 
 // The same page in the other languages: swap the language part of the path (the default
 // language has none, src/lib/locale-path.ts).
-const here = splitLocalePath(config, Astro.url.pathname);
-const rest = !outsideLocales && here?.lang === lang ? here.rest : '';
+const restOf = (path: string) => {
+  const here = splitLocalePath(config, path);
+  return !outsideLocales && here?.lang === lang ? here.rest : '';
+};
+const rest = restOf(Astro.url.pathname);
 const alternates = config.locales.map((l) => ({
   lang: l,
   name: localeFiles[l]?.meta && typeof localeFiles[l].meta === 'object' ? String((localeFiles[l].meta as Record<string, unknown>).langName) : l,
   path: localeHref(l) + rest,
 }));
+// What search engines are told: the canonical page and its versions in the other languages.
+const canonicalRest = restOf(canonical);
+const headAlternates = alternates.map((a) => ({ ...a, path: localeHref(a.lang) + canonicalRest }));
 const settings = jsonForScript({
   siteId: config.siteId,
   progressSync: config.features.progressSync,
@@ -77,9 +99,13 @@ const settings = jsonForScript({
     <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
     {(noindex || isNoindexBuild() || (status && status !== 'published')) && <meta name="robots" content="noindex" />}
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
-    <link rel="canonical" href={absolute(Astro.url.pathname)} />
-    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={absolute(a.path)} />)}
-    {alternates.length > 1 && <link rel="alternate" hreflang="x-default" href={absolute(alternates.find((a) => a.lang === config.defaultLocale)!.path)} />}
+    <link rel="canonical" href={absolute(canonical)} />
+    {headAlternates.map((a) => <link rel="alternate" hreflang={a.lang} href={absolute(a.path)} />)}
+    {
+      headAlternates.length > 1 && (
+        <link rel="alternate" hreflang="x-default" href={absolute(headAlternates.find((a) => a.lang === config.defaultLocale)!.path)} />
+      )
+    }
   </head>
   <body class={`kind-${kind}`}>
     <a class="skip-link" href="#main">{t('nav.skip')}</a>

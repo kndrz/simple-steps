@@ -188,6 +188,43 @@
     grid-column: auto;
   }
 }
+/* "Which device do you have?": one key per device, one under the other, the long name in words. */
+.device-choices {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 36rem;
+  margin: var(--s-4) 0 var(--s-5);
+}
+.device-choices li:last-child {
+  grid-column: auto;
+}
+.device-choice {
+  min-height: 5rem;
+}
+.device-choice .choice-title {
+  font-size: var(--t-button);
+}
+/* "You were here last time": the device used before (only with JavaScript), said in words. */
+.device-here {
+  font-weight: 600;
+}
+.device-pick {
+  margin-bottom: var(--s-4);
+}
+.device-pick h2 {
+  margin: var(--s-5) 0 0;
+}
+/* "Not your device? Choose another": a plain link right under "Steps for: iPhone". */
+.cover-other {
+  margin: calc(var(--s-2) * -1) 0 var(--s-3);
+}
+.cover-other a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  font-weight: 600;
+}
+.device-question .lesson-name {
+  margin-bottom: var(--s-2);
+}
 /* "I know this, skip": always there, never the loudest thing. */
 .start-skip {
   margin: var(--s-6) 0 var(--s-2);

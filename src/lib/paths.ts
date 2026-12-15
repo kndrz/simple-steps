@@ -1,5 +1,6 @@
 import { loadConfig } from './config';
 import { lessonLevelsFor, lessonsFor, pagesFor, whereFor } from './content';
+import { variantsOf } from './progress/devices';
 import { langParam } from './urls';
 
 // The default language has no URL segment (it lives at the site root), so its `lang` param is
@@ -23,6 +24,19 @@ export async function lessonPaths() {
 /** Lessons whose steps are written: only these have a player, an end page and a print sheet. */
 export async function playableLessonPaths() {
   return (await lessonPaths()).filter(({ props }) => !props.lesson.data.draft);
+}
+
+/**
+ * Lessons with steps per device (src/lib/progress/devices.ts): one set of pages per device, under
+ * /lessons/<id>/<device>/. Lessons that are the same on every device have none.
+ */
+export async function devicePaths() {
+  return (await playableLessonPaths()).flatMap(({ params, props }) =>
+    Object.entries(variantsOf(props.lesson.data) ?? {}).map(([device, list]) => ({
+      params: { ...params, device },
+      props: { ...props, device, list },
+    })),
+  );
 }
 
 /** A page per level that has lessons, with the levels before and after it (that have lessons too). */

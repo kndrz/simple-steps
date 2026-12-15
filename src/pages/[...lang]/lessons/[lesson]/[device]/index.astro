@@ -1,0 +1,21 @@
+---
+/**
+ * A lesson with steps per device, the first page for one device: /lessons/<id>/<device>/. The
+ * giant key leads to that device's steps; "Not your device? Choose another" back to the question
+ * (src/components/LessonCover.astro). Search engines are pointed to the lesson's own first page.
+ */
+import LessonCover from '../../../../../components/LessonCover.astro';
+import type { LocalizedLesson } from '../../../../../lib/content';
+import { devicePaths } from '../../../../../lib/paths';
+import { langOf } from '../../../../../lib/urls';
+
+export const getStaticPaths = devicePaths;
+
+interface Props {
+  lesson: LocalizedLesson;
+  next: LocalizedLesson | null;
+  device: string;
+}
+const { lesson, next, device } = Astro.props;
+---
+<LessonCover lesson={lesson} next={next} lang={langOf(Astro.params.lang)} device={device} />

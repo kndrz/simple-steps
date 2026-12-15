@@ -1,0 +1,24 @@
+---
+/**
+ * One step of a lesson with steps per device, on that device: /lessons/<id>/<device>/<n>/. `n` is
+ * the step's number in the lesson (what progress stores); only the device's own steps exist here,
+ * and "Step 4 of 5", the stones and Back/Next follow them (src/components/Player.astro).
+ */
+import Player from '../../../../../components/Player.astro';
+import type { LocalizedLesson } from '../../../../../lib/content';
+import { devicePaths } from '../../../../../lib/paths';
+import { langOf } from '../../../../../lib/urls';
+
+export async function getStaticPaths() {
+  return (await devicePaths()).flatMap(({ params, props }) => props.list.map((n) => ({ params: { ...params, step: String(n) }, props })));
+}
+
+interface Props {
+  lesson: LocalizedLesson;
+  device: string;
+  list: number[];
+}
+const lang = langOf(Astro.params.lang);
+const { lesson, device, list } = Astro.props;
+---
+<Player lesson={lesson} lang={lang} n={Number(Astro.params.step)} list={list} device={device} />
