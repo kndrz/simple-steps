@@ -72,7 +72,7 @@ Commands you will use most:
 | `npm run devices-e2e` | browser tests for lessons with steps per device, on test lessons in a scratch copy |
 | `npm run fork-test` | builds a made-up Spanish fork and fails on anything of ours left in it |
 | `npm run migrate:curriculum` | once, for a fork or branch from before levels: gives old lessons a level, topic and skills |
-| `npm run shots` | the screenshots in `docs/screenshots/` (after `npm run build`) |
+| `npm run shots` | the screenshots in `docs/screenshots/` (after `npm run build`; `-- --devices` for the device question, after `npm run devices-e2e -- --build-only`) |
 
 ## Start your own site in your language
 
