@@ -94,7 +94,7 @@ describe('new-locale', () => {
     expect(files()).toEqual({ missing: [], untranslated: ['groups.yaml', 'levels.yaml', 'skills.yaml'] });
     writeFileSync(
       join(root, 'content/es/levels.yaml'),
-      readFileSync(join(root, 'content/es/levels.yaml'), 'utf8').replace('title: Start', 'title: Inicio'),
+      readFileSync(join(root, 'content/es/levels.yaml'), 'utf8').replace('title: First steps', 'title: Primeros pasos'),
     );
     rmSync(join(root, 'content/es/skills.yaml'));
     expect(files()).toEqual({ missing: ['skills.yaml'], untranslated: ['groups.yaml'] });
