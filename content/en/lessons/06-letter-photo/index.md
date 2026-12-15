@@ -20,6 +20,14 @@ short:
   - 'Send the photo to AI and ask: "Explain this in simple words. What do I have to do, and by when?"'
   - Keep asking until it is clear. It never gets tired of questions.
   - Check dates and amounts on the paper itself. AI can misread a number.
+explain:
+  image: media/shared/explain/plain-words.svg
+  alt: A person has put a long letter on a counter, with one line covered. A helper in front of shelves full of papers hands back a short note with three clear lines.
+  lines:
+    - It is like handing a letter to someone at a counter who reads official language all day.
+    - 'You get it back in plain words: what they want from you, how much, and by when.'
+    - The helper needs no ID number for that, so you cover it first.
+    - The helper reads fast and can misread a number. What counts is what the paper itself says.
 steps:
   - title: Cover your personal details
     text: |

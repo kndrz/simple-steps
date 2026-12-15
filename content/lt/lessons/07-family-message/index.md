@@ -17,6 +17,14 @@ short:
   - 'Paprašykite: „Parašyk trumpą, šiltą žinutę.“'
   - Ne jūsų stilius? Parašykite „trumpiau“, „ne taip oficialiai“ arba „linksmiau“.
   - Prieš siųsdami pataisykite savais žodžiais. Po žinute – jūsų vardas.
+explain:
+  image: media/shared/explain/first-draft.svg
+  alt: Pagalbininkas pastūmė per stalą prirašytą lapą. Žmogus su pieštuku vieną eilutę išbraukė, vieną mėlyną įrašė pats ir pasirašė. Šalia paruoštas vokas.
+  lines:
+    - DI – tarsi draugas, kuris moka gražiai rašyti ir parašo jums pirmą variantą.
+    - Pasakote, kam žinutė ir ką norite pasakyti. Draugas tai sudeda į sakinius.
+    - Per daug oficialu? Pasakykite – iškart gausite kitą variantą.
+    - Tada kai ką išbraukiate, pridedate savo eilutę ir pasirašote. Žinutė išeina jūsų vardu.
 steps:
   - title: Pasakykite, kam žinutė ir apie ką
     text: |

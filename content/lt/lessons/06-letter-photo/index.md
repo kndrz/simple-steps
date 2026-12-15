@@ -22,6 +22,14 @@ short:
   - 'Nusiųskite nuotrauką DI ir paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?“'
   - Klauskite tol, kol bus aišku. DI nuo klausimų nepavargsta.
   - Datas ir sumas pasitikrinkite pačiame lape. DI gali neteisingai perskaityti skaičių.
+explain:
+  image: media/shared/explain/plain-words.svg
+  alt: Žmogus padėjo ant stalo ilgą laišką, kuriame viena eilutė uždengta. Pagalbininkas prie lentynų su popieriais grąžina trumpą raštelį su trimis aiškiomis eilutėmis.
+  lines:
+    - Tai tarsi paduoti laišką žmogui prie langelio, kuris oficialius raštus skaito kasdien.
+    - 'Atgal gaunate paprastais žodžiais: ko iš jūsų nori, kiek ir iki kada.'
+    - Asmens kodo jam tam nereikia, todėl pirma jį uždengiate.
+    - Jis skaito greitai ir gali supainioti skaičių. Galioja tai, kas parašyta pačiame lape.
 steps:
   - title: Uždenkite asmens duomenis
     text: |

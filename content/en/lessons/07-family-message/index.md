@@ -18,6 +18,14 @@ short:
   - 'Ask: "Write a short, warm message."'
   - 'Not your style? Say "shorter", "less formal" or "funnier".'
   - Change it in your own words before you send it. Your name is under it.
+explain:
+  image: media/shared/explain/first-draft.svg
+  alt: A helper has pushed a written sheet across a table. A person with a pencil has crossed out one line, written one line of their own in blue and signed it. An envelope lies ready.
+  lines:
+    - AI is like a friend who is good with words and writes the first version for you.
+    - You say who it is for and what you want to say. The friend turns that into sentences.
+    - Too stiff? Say so, and you get another version at once.
+    - Then you cross out, add a line of your own and sign. It goes out under your name.
 steps:
   - title: Say who the message is for and what it is about
     text: |
