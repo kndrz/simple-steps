@@ -51,15 +51,18 @@ export function guideStepWith(marker: string): number {
 
 /**
  * Pages with an "Explain it simply" key (a lesson with `explain:` in its front matter), found in
- * the built pages: a lesson's first page and a step. Null when this site has none.
+ * the built pages: a lesson's first page with a drawn scene, a step (scene or diagram), and a page
+ * whose explanation is a diagram of the kit. Null when this site has none.
  */
-export function explainPages(): { cover: string | null; step: string | null } {
-  const pages = builtPages().filter(
-    (p) => /^lessons\/.+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('data-explain'),
-  );
+export function explainPages(): { cover: string | null; step: string | null; diagram: string | null } {
+  const pages = builtPages()
+    .filter((p) => /^lessons\/.+\/$/.test(p) && !p.endsWith('/print/'))
+    .map((p) => ({ p, html: readFileSync(`dist/${p}index.html`, 'utf8') }))
+    .filter(({ html }) => html.includes('data-explain'));
   return {
-    cover: pages.find((p) => /^lessons\/[^/]+\/$/.test(p)) ?? null,
-    step: pages.find((p) => /^lessons\/[^/]+\/\d+\/$/.test(p)) ?? null,
+    cover: pages.find(({ p, html }) => /^lessons\/[^/]+\/$/.test(p) && html.includes('class="explain-drawing" src='))?.p ?? null,
+    step: pages.find(({ p }) => /^lessons\/[^/]+\/\d+\/$/.test(p))?.p ?? null,
+    diagram: pages.find(({ html }) => html.includes('class="explain-drawing diagram"'))?.p ?? null,
   };
 }
 

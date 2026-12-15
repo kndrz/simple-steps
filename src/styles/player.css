@@ -563,18 +563,19 @@ html.has-bottom-keys {
  * "Explain it simply" (MO-R1); the print sheet and reduced motion show it whole at once.
  */
 @media (prefers-reduced-motion: no-preference) {
+  /* The delay rides in a custom property: the shorthand below would reset a plain animation-delay. */
   .explain-sheet[open] .diagram .dg-in,
   .explain[open] > .explain-panel .diagram .dg-in {
-    animation: diagram-in var(--dur-3) var(--ease-out) both;
+    animation: diagram-in var(--dur-3) var(--ease-out) var(--dg-delay, 0ms) both;
   }
-  .diagram .dg-t2 { animation-delay: 70ms; }
-  .diagram .dg-t3 { animation-delay: 140ms; }
-  .diagram .dg-t4 { animation-delay: 210ms; }
-  .diagram .dg-t5 { animation-delay: 280ms; }
-  .diagram .dg-t6 { animation-delay: 350ms; }
-  .diagram .dg-t7 { animation-delay: 420ms; }
-  .diagram .dg-t8 { animation-delay: 490ms; }
-  .diagram .dg-t9 { animation-delay: 560ms; }
+  .diagram .dg-t2 { --dg-delay: 70ms; }
+  .diagram .dg-t3 { --dg-delay: 140ms; }
+  .diagram .dg-t4 { --dg-delay: 210ms; }
+  .diagram .dg-t5 { --dg-delay: 280ms; }
+  .diagram .dg-t6 { --dg-delay: 350ms; }
+  .diagram .dg-t7 { --dg-delay: 420ms; }
+  .diagram .dg-t8 { --dg-delay: 490ms; }
+  .diagram .dg-t9 { --dg-delay: 560ms; }
 }
 @keyframes diagram-in {
   from {

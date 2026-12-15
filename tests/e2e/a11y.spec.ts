@@ -38,9 +38,11 @@ const mainScreens = [
     `${guideUrl}${guideStepWith('<video')}/`,
     `${guideUrl}done/`,
     `${guideUrl}print/`,
-    // A lesson with an "Explain it simply" key under its short version, and a step with one.
+    // A lesson with an "Explain it simply" key under its short version, a step with one, and a
+    // page whose explanation is a diagram of the kit.
     ...(explain.cover ? [explain.cover] : []),
     ...(explain.step ? [explain.step] : []),
+    ...(explain.diagram ? [explain.diagram] : []),
     `who/`,
     `progress/`,
     `card/`,
@@ -206,6 +208,12 @@ test('everything pressable is at least 48px tall and wide', async ({ page }) => 
     await expect(page.getByRole('dialog')).toBeVisible();
     await measure('explanation');
   }
+  if (explain.diagram) {
+    await page.goto(explain.diagram);
+    await page.getByRole('button', { name: t('explain.open') }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await measure('explanation with a diagram');
+  }
   expect(seen).toBeGreaterThan(40);
 });
 
@@ -266,7 +274,7 @@ test('text twice as big: the open explanation is not cut off', async ({ page }, 
   test.skip(!explain.cover, 'no lesson of this site has an explanation');
   const phone = info.project.name === 'phone';
   if (!phone) await page.setViewportSize({ width: 640, height: 450 });
-  for (const path of [explain.cover, explain.step]) {
+  for (const path of [explain.cover, explain.step, explain.diagram]) {
     if (!path) continue;
     await page.goto(path);
     if (phone) await page.evaluate(() => (document.documentElement.style.fontSize = '250%'));
@@ -278,7 +286,7 @@ test('text twice as big: the open explanation is not cut off', async ({ page }, 
       const wide = el.scrollWidth > el.clientWidth + 1 ? ['the dialog scrolls sideways'] : [];
       return [
         ...wide,
-        ...[...el.querySelectorAll<HTMLElement>('h2, p, .button, img')]
+        ...[...el.querySelectorAll<HTMLElement>('h2, p, .button, img, svg.explain-drawing')]
           .filter((x) => x.getClientRects().length > 0)
           .filter((x) => x.scrollWidth > x.clientWidth + 1 || x.getBoundingClientRect().right > edge)
           .map((x) => x.innerText?.trim().slice(0, 30) || x.tagName),
@@ -300,14 +308,16 @@ test('reduced motion: nothing moves for longer than a blink', async ({ browser }
     Math.max(0, ...document.getAnimations().map((a) => Number(a.effect?.getComputedTiming().endTime ?? 0))),
   );
   expect(longest).toBeLessThanOrEqual(200);
-  if (explain.cover) {
-    await page.goto(explain.cover);
+  // The explanation sheet, and a diagram in it that would otherwise build up part by part.
+  for (const path of [explain.cover, explain.diagram]) {
+    if (!path) continue;
+    await page.goto(path);
     await page.getByRole('button', { name: t('explain.open') }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     const sheet = await page.evaluate(() =>
       Math.max(0, ...document.getAnimations().map((a) => Number(a.effect?.getComputedTiming().endTime ?? 0))),
     );
-    expect(sheet).toBeLessThanOrEqual(200);
+    expect(sheet, path).toBeLessThanOrEqual(200);
   }
   await context.close();
 });

@@ -110,7 +110,7 @@ test('a step can have its own explanation, opened the same way', async ({ page }
   await key.click();
   const dialog = dialogOf(page);
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole('img')).toHaveAttribute('alt', /\S{3,}/);
+  await expect(dialog.getByRole('img')).toHaveAccessibleName(/\S{3,}/); // a drawing's alt, or a diagram's name
   await dialog.getByRole('button', closeKey).click();
   await expect(dialog).toBeHidden();
   await expect(key).toBeFocused();
@@ -118,6 +118,35 @@ test('a step can have its own explanation, opened the same way', async ({ page }
   await expect(
     page.getByRole('link', { name: t('player.next'), exact: true }).or(page.getByRole('link', { name: t('player.finish'), exact: true })),
   ).toBeVisible();
+});
+
+test('a diagram of the kit: drawn in the page, named, wordless, and it builds up once in reading order', async ({ page }) => {
+  test.skip(!explain.diagram, 'no explanation of this site is a diagram');
+  await page.goto(explain.diagram!);
+  await page.getByRole('button', openKey).click();
+  const dialog = dialogOf(page);
+  const diagram = dialog.locator('svg.explain-drawing.diagram');
+  await expect(diagram).toBeVisible();
+  await expect(diagram).toHaveAttribute('role', 'img');
+  await expect(diagram).toHaveAccessibleName(/\S{3,}/);
+  expect(await diagram.evaluate((svg) => svg.querySelectorAll('text, image, a, foreignObject').length)).toBe(0);
+  // As wide as the sheet allows, never wider than the screen.
+  const box = (await diagram.boundingBox())!;
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
+  // Part after part, 70 ms apart, all there within 0.8 s (a shorthand must not wipe the delays).
+  const timing = await diagram.evaluate((svg) =>
+    [...svg.querySelectorAll('.dg-in')].map((g) => {
+      const t = g.getAnimations()[0]?.effect?.getComputedTiming();
+      const turn = Number(g.getAttribute('class')?.match(/dg-t(\d)/)?.[1]);
+      return { turn, delay: Number(t?.delay ?? -1), end: Number(t?.endTime ?? -1) };
+    }),
+  );
+  expect(new Set(timing.map((t) => t.turn)).size).toBeGreaterThanOrEqual(2);
+  expect(timing.map((t) => t.delay)).toEqual(timing.map((t) => (t.turn - 1) * 70));
+  expect(Math.max(...timing.map((t) => t.end))).toBeLessThanOrEqual(800);
+  // In the dark theme the page gives it the dark plate of the drawn scenes.
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await diagram.locator('.f-plate').evaluate((r) => getComputedStyle(r).fill)).toBe('rgb(34, 34, 33)');
 });
 
 test('the drawing follows the theme: its own light background, a dark one in the dark theme', async ({ browser }) => {
