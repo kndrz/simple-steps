@@ -12,7 +12,7 @@ teaches: [ai-draft, copy-paste]
 uses: [ask-ai]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
-# Pictures of the AI app (steps 2, 3, 5, 6) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# Pictures of the AI app (steps 2, 3, 5, 6) are drawings of ChatGPT on a computer (public/media/shared/chatgpt/).
 # Real screenshots are an option: capture/manual/09-quote-invoice.md.
 # Translating: the example in step 2 has no currency; add yours. Step 7 has an "Adapt for your country" tip.
 short:
@@ -44,8 +44,8 @@ steps:
 
       For example: **Bathroom repair. Remove the old tiles, lay 12 square metres of new ones. My work costs 960 and takes 4 days. The client buys the tiles. I can start on 3 March.**
     image:
-      src: media/shared/ai/chat-type.svg
-      alt: The AI app with several lines of notes typed in the text field. The whole field is circled. The microphone sign is at the bottom right, next to the round send key.
+      src: media/shared/chatgpt/type.svg
+      alt: The ChatGPT page, chatgpt.com in the address bar. Several lines of notes in the grown text field, which is circled. The microphone sign is at its bottom right, next to the round send key.
     tip: Typing is awkward? Press the microphone sign and say it all aloud.
     warning: Do not write the client's name, address or phone number. You add them yourself when the text is ready.
   - title: Ask for a price quote
@@ -54,8 +54,8 @@ steps:
 
       Press the send key, the arrow next to the text field. After a few seconds AI writes the text.
     image:
-      src: media/shared/ai/chat-send.svg
-      alt: The AI app with text typed in the text field. On the right of the field, the round send key with an arrow is circled.
+      src: media/shared/chatgpt/send.svg
+      alt: The ChatGPT page with text typed in the text field. At the right end of the field, the round send key with the arrow is circled.
   - title: Check every number
     text: |
       Compare the text with your notes. Are the amounts, the quantities and the dates the same?
@@ -76,16 +76,16 @@ steps:
 
       **Write it more simply, without official words.**
     image:
-      src: media/shared/ai/chat-shorter.svg
-      alt: The text written by AI. Under it the number 1 marks a short request, and the number 2 marks the new, shorter text.
+      src: media/shared/chatgpt/shorter.svg
+      alt: The ChatGPT page with the text written by ChatGPT. Under it the number 1 marks a short request, and the number 2 marks the new, shorter text.
   - title: Copy it and send it in your own name
     text: |
       Under the answer, press the copy sign, two small sheets. Then open your email or your messages and paste the text.
 
       Add the client's name, read it once more and send it.
     image:
-      src: media/shared/ai/chat-copy.svg
-      alt: The text written by AI with a row of small signs under it. The first one, two small sheets, is circled.
+      src: media/shared/chatgpt/copy.svg
+      alt: The ChatGPT page, chatgpt.com in the address bar. Under the text written by ChatGPT, a row of small signs. The first one, two sheets, is circled.
   - title: An invoice needs more than good text
     text: |
       You can also ask AI to write the text of an invoice. But an invoice has things it must contain, and they depend on how your work is registered.
@@ -98,3 +98,5 @@ steps:
     confirm: false
 ---
 You calculate the price. AI only turns your notes into a clear text.
+
+The app in the pictures is ChatGPT on a computer, drawn without its words. Other AI apps have the same buttons in much the same places.

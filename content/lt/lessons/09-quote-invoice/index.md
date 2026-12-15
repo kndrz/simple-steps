@@ -15,7 +15,7 @@ uses: [ask-ai]
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - Lithuania: the tax office (VMI) answers tax questions by phone 1882:
 #   https://www.vmi.lt/cms/mokesciu-informacijos-centro-kontaktai
-# Pictures of the AI app (steps 2, 3, 5, 6) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# Pictures of the AI app (steps 2, 3, 5, 6) are drawings of ChatGPT on a computer (public/media/shared/chatgpt/).
 # Real screenshots are an option: capture/manual/09-quote-invoice.md.
 short:
   - 'Savais žodžiais parašykite DI, koks darbas: ką darysite, kokios medžiagos, kiek valandų, kokia kaina.'
@@ -46,8 +46,8 @@ steps:
 
       Pavyzdžiui: **Vonios remontas. Nuimti senas plyteles, išklijuoti 12 kvadratinių metrų naujų. Darbas kainuoja 960 eurų ir trunka 4 dienas. Plyteles perka klientas. Pradėti galiu kovo 3 dieną.**
     image:
-      src: media/shared/ai/chat-type.svg
-      alt: DI programėlė, teksto laukelyje parašytos kelios užrašų eilutės. Visas laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.
+      src: media/shared/chatgpt/type.svg
+      alt: „ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.
     tip: Rašyti nepatogu? Paspauskite mikrofono ženklą ir viską pasakykite balsu.
     warning: Kliento vardo, adreso ir telefono numerio nerašykite. Juos įrašysite patys, kai tekstas bus paruoštas.
   - title: Paprašykite kainos pasiūlymo
@@ -56,8 +56,8 @@ steps:
 
       Paspauskite siuntimo mygtuką – rodyklę šalia teksto laukelio. Po kelių sekundžių DI parašys tekstą.
     image:
-      src: media/shared/ai/chat-send.svg
-      alt: DI programėlė, teksto laukelyje parašytas tekstas. Laukelio dešinėje apibrėžtas apvalus siuntimo mygtukas su rodykle.
+      src: media/shared/chatgpt/send.svg
+      alt: „ChatGPT“ puslapis, teksto laukelyje parašytas tekstas. Laukelio dešinėje apibrėžtas apvalus siuntimo mygtukas su rodykle.
   - title: Patikrinkite kiekvieną skaičių
     text: |
       Sulyginkite tekstą su savo užrašais. Ar sumos, kiekiai ir datos tokie patys?
@@ -78,16 +78,16 @@ steps:
 
       **Parašyk paprasčiau, be oficialių žodžių.**
     image:
-      src: media/shared/ai/chat-shorter.svg
-      alt: DI parašytas tekstas. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis tekstas.
+      src: media/shared/chatgpt/shorter.svg
+      alt: „ChatGPT“ puslapis su „ChatGPT“ parašytu tekstu. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis tekstas.
   - title: Nukopijuokite ir išsiųskite savo vardu
     text: |
       Po atsakymu paspauskite kopijavimo ženklą – du lapelius. Tada atsidarykite el. paštą arba žinutes ir tekstą įklijuokite.
 
       Įrašykite kliento vardą, perskaitykite dar kartą ir siųskite.
     image:
-      src: media/shared/ai/chat-copy.svg
-      alt: DI parašytas tekstas, po juo – eilė mažų ženklų. Apibrėžtas pirmasis – du lapeliai.
+      src: media/shared/chatgpt/copy.svg
+      alt: „ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Po „ChatGPT“ parašytu tekstu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.
   - title: Sąskaitai neužtenka gražaus teksto
     text: |
       DI galite paprašyti parašyti ir sąskaitos tekstą. Bet sąskaitoje yra privalomų dalykų, ir jie priklauso nuo to, kaip įforminta jūsų veikla.
@@ -100,3 +100,5 @@ steps:
     confirm: false
 ---
 Kainą skaičiuojate jūs. DI tik sudeda jūsų užrašus į tvarkingą tekstą.
+
+Paveikslėliuose – „ChatGPT“ kompiuteryje, nupieštas be užrašų. Kitų DI programėlių mygtukai tie patys ir beveik tose pačiose vietose.

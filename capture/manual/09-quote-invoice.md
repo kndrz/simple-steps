@@ -1,8 +1,10 @@
 # Lesson 9 (price quote or invoice text): real screenshots (optional)
 
-Steps 2, 3, 5 and 6 show wordless drawings of a generic AI app (`public/media/shared/ai/`), the same in
-every language; the lesson is complete with them. A person can replace a drawing with a real
-screenshot of the app. Rules and what to do with each file: [ai-app.md](ai-app.md).
+Steps 2, 3, 5 and 6 show drawings of ChatGPT on a computer (chatgpt.com in the address bar,
+`public/media/shared/chatgpt/`), the same in every language; the lesson is complete with them.
+**Real screenshot later (by a person)**: a person can replace a drawing with a real screenshot of
+the app, in a browser window about 800 × 600 with the address bar, as in [README.md](README.md).
+Rules and what to do with each file: [ai-app.md](ai-app.md).
 
 Type the example of step 2 exactly as the lesson has it (a made-up bathroom repair): no real
 client and no real price list.
