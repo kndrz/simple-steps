@@ -26,7 +26,7 @@ short:
   - Check dates and amounts on the paper itself. AI can misread a number.
 explain:
   image: media/shared/explain/plain-words.svg
-  alt: A person has put a long letter on a counter, with one line covered. A helper in front of shelves full of papers hands back a short note with three clear lines.
+  alt: At a counter, a person hands over a long letter with one line covered in blue. A helper hands back a short yellow note with three clear lines.
   lines:
     - It is like a counter clerk who reads official letters all day.
     - 'You get plain words back: what they want, how much, by when.'

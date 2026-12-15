@@ -30,7 +30,7 @@ short:
   - Datas ir sumas pasitikrinkite pačiame lape. DI gali neteisingai perskaityti skaičių.
 explain:
   image: media/shared/explain/plain-words.svg
-  alt: Žmogus padėjo ant stalo ilgą laišką, kuriame viena eilutė uždengta. Pagalbininkas prie lentynų su popieriais grąžina trumpą raštelį su trimis aiškiomis eilutėmis.
+  alt: Prie langelio žmogus paduoda ilgą laišką, kurio viena eilutė uždengta mėlynai. Pagalbininkas grąžina trumpą geltoną raštelį su trimis aiškiomis eilutėmis.
   lines:
     - Tai tarsi paduoti laišką žmogui prie langelio, kuris oficialius raštus skaito kasdien.
     - 'Atgal gaunate paprastais žodžiais: ko iš jūsų nori, kiek ir iki kada.'
