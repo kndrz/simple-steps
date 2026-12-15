@@ -5,6 +5,7 @@ import {
   checkLesson,
   externalHosts,
   forStatus,
+  hasMark,
   linkTargets,
   rawHtml,
   reviewProblem,
@@ -23,6 +24,9 @@ const files: Record<string, string> = {
   'media/en/01-x/bad.vtt': 'hello',
   'media/en/other/1.webp': '',
   'media/shared/a.svg': '',
+  'media/shared/marked.svg': '<svg xmlns="http://www.w3.org/2000/svg"><circle r="9" stroke="#FFC53D"/></svg>',
+  'media/shared/plain.svg': '<svg xmlns="http://www.w3.org/2000/svg"><circle r="9" stroke="#21201c"/></svg>',
+  'media/shared/idea.svg': '<svg xmlns="http://www.w3.org/2000/svg" data-mark="none"><circle r="9"/></svg>',
   'third-party/en/01-x/g.webp': '',
   'media/en/01-x/soon.webp': '',
   'media/en/01-x/soon.webp.placeholder': '',
@@ -112,9 +116,22 @@ describe('lesson checks', () => {
     ['a long sentence', lesson({}, { text: `${'word '.repeat(25)}end.` }), 'readability'],
     ['a long step', lesson({}, { text: 'Short one. '.repeat(45) }), 'readability'],
     ['a picture from another lesson folder', lesson({}, { image: { src: 'media/en/other/1.webp', alt: 'x' } }), 'media-folder'],
+    ['a drawing that marks nothing', lesson({}, { image: { src: 'media/shared/plain.svg', alt: 'x' } }), 'mark'],
   ])('hint only: %s', (_, l, rule) => {
     expect(rules(l, 'warning')).toContain(rule);
     expect(rules(l, 'error')).toEqual([]);
+  });
+
+  it('a step drawing shows where to look: a ring, arrow or number, a tick or a cross', () => {
+    const drawn = (src: string) => rules(lesson({}, { image: { src, alt: 'x' } }), 'warning');
+    expect(drawn('media/shared/marked.svg')).toEqual([]);
+    // Nothing to press (an idea, a thing done away from the screen): the drawing says so itself.
+    expect(drawn('media/shared/idea.svg')).toEqual([]);
+    expect(hasMark('<svg><path fill="#218358"/></svg>')).toBe(true);
+    expect(hasMark('<svg><path fill="#ce2c31"/></svg>')).toBe(true);
+    expect(hasMark('<svg><g data-mark="none"/></svg>'), 'only the drawing as a whole can say it').toBe(false);
+    // Screenshots are not read here: the capture tool refuses one without a mark.
+    expect(drawn('media/en/01-x/1.webp')).toEqual([]);
   });
 
   it('accepts web, mail, phone, lesson:, lesson:<id>/<step>, page: and placeholder links', () => {

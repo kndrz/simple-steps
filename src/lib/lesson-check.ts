@@ -49,6 +49,21 @@ export const REVIEW_MONTHS = 6;
 /** Plain-language limits (hints, not errors). */
 export const READABILITY = { sentenceWords: 20, stepWords: 80, altChars: 200 };
 
+/**
+ * What marks the spot in a drawing: the marker colour (ring, arrow, number), the tick and the
+ * cross (DESIGN.md, "Pointing in screenshots"). Screenshots get their marks from the capture tool,
+ * which refuses a picture without one.
+ */
+export const MARK_COLOURS = ['#ffc53d', '#218358', '#ce2c31'];
+/** A drawing with nothing to press (an idea, a thing done away from the screen) says so itself. */
+export const NO_MARK = 'data-mark="none"';
+
+/** Does this drawing (SVG text) show where to look or press, or say that there is nothing to press? */
+export function hasMark(svg: string): boolean {
+  const s = svg.toLowerCase();
+  return MARK_COLOURS.some((c) => s.includes(c)) || new RegExp(`<svg\\b[^>]*\\b${NO_MARK}`).test(s);
+}
+
 /** Links a lesson may contain: web addresses, email, phone, and the site's own lessons and pages. */
 const LINK = /\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
 /** Allowed ways out of the site: https only (no plain http), email and phone. */
@@ -222,6 +237,15 @@ export function checkLesson({ lang, folder, lesson, body }: LessonInput, ctx: Ch
       text(`${at} › image alt`, step.image.alt);
       if (step.image.alt.length > READABILITY.altChars) {
         add('warning', 'alt', `${at} › image`, `alt text has ${step.image.alt.length} characters (aim for ≤ ${READABILITY.altChars})`);
+      }
+      const drawing = step.image.src.endsWith('.svg') ? ctx.read(step.image.src) : undefined;
+      if (drawing !== undefined && !hasMark(drawing)) {
+        add(
+          'warning',
+          'mark',
+          `${at} › image`,
+          `public/${step.image.src} marks nothing: a step picture shows where to look or press (ring, arrow, number, tick or cross). Nothing to press in it? Say so in the drawing: <svg … ${NO_MARK}> (docs/CAPTURE.md)`,
+        );
       }
       if (step.image.src.startsWith('third-party/') && !(step.image as { credit?: string }).credit) {
         add('error', 'credit', `${at} › image`, "another company's screenshot needs a credit: line (trademark owner)");
