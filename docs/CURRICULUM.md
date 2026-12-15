@@ -1,0 +1,170 @@
+# The curriculum: levels, topics, skills and devices
+
+How the lessons hang together, on one page. Writing a lesson: [LESSONS.md](LESSONS.md). Translating
+the words: [TRANSLATING.md](TRANSLATING.md). Why it is built this way: [decision 004](decisions/DECISIONS.md).
+
+Every id below is the same in every language; every word a learner reads lives in a content file
+(`content/<lang>/`) or in `locales/<lang>.json`, so a fork changes words, never code.
+
+```mermaid
+flowchart TB
+  subgraph WH["Where do I start?"]
+    direction LR
+    Q["5 to 7 yes/no questions<br/>from levels.yaml, one per page"] -->|No, or not sure| BEFORE["the level before"]
+    Q -->|Yes to the last| LAST["the last level"]
+  end
+  subgraph PLACE["Where a lesson sits"]
+    direction TB
+    subgraph LV["Levels: how far along · levels.yaml · level:"]
+      direction LR
+      L1["Start<br/>complete beginner"] --> L2["Everyday<br/>beginner, amateur"] --> L3["Confident<br/>novice with AI"] --> L4["Advanced<br/>expert, then full prompter"]
+    end
+    subgraph AI["The AI ladder · ai-stage: · lessons that use AI"]
+      direction LR
+      A1[Understand] --> A2[Ask] --> A3[Check] --> A4[Create] --> A5["Delegate<br/>agents"]
+    end
+    subgraph TP["Topics: what about · groups.yaml · group:"]
+      direction LR
+      T1[Your device] ~~~ T2[The internet] ~~~ T3[Stay in touch] ~~~ T4[Get to know AI]
+      T5[Everyday life] ~~~ T6[Use AI for work] ~~~ T7["Services and<br/>paperwork"] ~~~ T8["Stay safe<br/>in every level"]
+    end
+    LV ~~~ AI ~~~ TP
+  end
+  WH -->|suggests a level| PLACE
+  PLACE --> LESSON["One lesson<br/>one level, one topic<br/>teaches: and uses: skills<br/>platforms: the devices it is for"]
+  subgraph SK["Skills map · content/skills.yaml"]
+    direction LR
+    TEACH["teaches: and uses:"] --> FIRST["Good to know first<br/>the lesson that teaches<br/>a skill this one uses"]
+    TEACH --> ORDER["Suggested order<br/>inside a level"] --> WALK["Walking order<br/>home, lists, Next lesson"]
+    FIRST ~~~ NOLOCK(["Nothing is ever locked"])
+  end
+  subgraph DV["Devices · platforms: on the lesson, only: on a step"]
+    direction LR
+    PICK["Which device do you have?<br/>Android, iPhone, Windows,<br/>Mac, Chromebook"] --> ADDR["/lessons/&lt;id&gt;/iphone/<br/>the device is in the address,<br/>nothing is stored"]
+    ANY["No platforms: line<br/>any device, a web page"]
+  end
+  subgraph FLOW["Inside a lesson"]
+    direction LR
+    SHORT["Short version<br/>+ Explain it simply"] --> STEPS["Steps, one per screen<br/>the spot marked"] --> PRACTICE["Practice on real screens<br/>try it, do it for real,<br/>check yourself"] --> END["End, print sheet,<br/>progress card"]
+  end
+  subgraph PIC["Pictures: real first"]
+    direction LR
+    P1["Real screenshots<br/>per language, by script"] ~~~ P2["Drawings of a screen<br/>where no script can go"] ~~~ P3["Explain it simply<br/>wordless drawings"] ~~~ P4["Real photos or screenshots<br/>for every step"]
+  end
+  LESSON --> SK
+  SK ~~~ DV
+  LESSON --> DV
+  DV ~~~ FLOW
+  LESSON --> FLOW
+  FLOW --> PIC
+  classDef planned stroke-dasharray: 6 4
+  class PRACTICE,P4 planned
+```
+
+Dashed boxes are planned, not built yet: practice tasks on real screens, and real photos or
+screenshots for every step.
+
+## Levels and topics: two separate fields
+
+Every lesson has one **level** (how far along a learner is) and one **topic** (what it is about).
+They are two fields, not one long ladder: a lesson about email can be for a first-timer or for
+someone who already writes to clients.
+
+| Level (`level:`) | The everyday word for it | DigComp 3.0 |
+|---|---|---|
+| `start` | complete beginner | Basic |
+| `everyday` | beginner, amateur | Intermediate |
+| `confident` | novice with AI | Advanced |
+| `advanced` | expert, then full prompter | Highly advanced |
+
+The four levels follow the four proficiency levels of the EU's digital competence framework,
+DigComp 3.0. That is an orientation for readers and forks, not a certificate: the site does not
+test or grade anyone.
+
+Each level in `content/<lang>/levels.yaml` has a title, a one-line summary, a "you can already …"
+line, its everyday word and the questions of "Where do I start?". The **topics** are the tracks in
+`content/<lang>/groups.yaml` (the field keeps its old name, `group:`): Your device, The internet,
+Stay in touch, Get to know AI, Everyday life, Use AI for work, Services and paperwork, Stay safe. A
+topic with no lessons is not shown. Safety is not a last chapter: every level has its own lesson in
+Stay safe, and `lessons:check` gives a hint when one is missing.
+
+## The AI ladder
+
+Skills with AI grow in the same order whatever the lesson is about: **understand** what it is and
+where it goes wrong, **ask**, **check** an answer, **create** something with it, **delegate** a task
+and keep the last word. A lesson that uses AI says its stage (`ai-stage:`); the levels page shows
+the ladder with its lessons.
+
+## The skills map
+
+A lesson lists the skills it **teaches** (`teaches:`, what a learner can do afterwards) and the ones
+it **uses** (`uses:`, what it builds on). Skill ids are in `content/skills.yaml`, their names per
+language in `content/<lang>/skills.yaml`. From these two lists the site works out, at build time:
+
+- **Who teaches a skill:** the lesson that teaches it first, on the lowest level, then by `order`.
+- **Good to know first:** on a lesson's first page, a plain link to the lesson that teaches each
+  skill it uses, with the skill as the reason. A suggestion, never a lock.
+- **Suggested order:** inside a level, a lesson comes after the lessons of the same level that teach
+  what it uses; otherwise `order` decides.
+- **Walking order:** the levels from first to last, each in its suggested order. Home, the lessons
+  list, a level's page, "Next lesson" and "next for you" all follow it, so the site never points two
+  ways at once.
+
+The build and `lessons:check` refuse skills that wait for each other in a circle, and give a hint for
+a skill nobody teaches or one first taught on a higher level than the lesson that uses it.
+
+## Devices
+
+A lesson works on any device unless it says otherwise. `platforms: [windows, mac, chromebook]`
+names the devices it is for ("For: Windows, Mac, or Chromebook" on its first page). When a step
+differs by device, it is written once per device, each a step of its own with its own picture and
+`only: [iphone]`. Such a lesson asks "Which device do you have?" once and then shows only that
+device's steps, counted from 1.
+
+The device is part of the address (`/lessons/<id>/iphone/4/`) and is never stored: progress keeps
+the step numbers as before, so nothing new is saved on the device or on a server. A lesson for one
+device only is still possible, and a lesson with `platforms:` but no `only:` keeps one list of steps
+for everyone. Details: [One lesson, several devices](LESSONS.md#one-lesson-several-devices).
+
+## "Where do I start?"
+
+`/where/` asks the questions of `levels.yaml`, level by level, one yes/no question per page (5 to 7
+in all). "No, or not sure" leads to the level before the question's level; "Yes" leads to the next
+question, and after the last one to the last level. Each answer says where it leads. The pages are
+plain links: nothing is typed, saved or sent, and anyone can skip straight to the levels.
+
+## Inside a lesson
+
+1. **Short version** (3 to 5 lines) and **Explain it simply** (one everyday comparison with a
+   wordless drawing).
+2. **Steps**, one per screen, each picture showing the real address and the spot to press.
+3. **Planned: practice on real screens.** Try it on a practice screen in the page, then do it for
+   real on your own phone or computer, then a few picture questions. No account, no score kept.
+4. **The end**, with the next lesson, a print sheet of the steps and the progress card.
+
+Pictures come real first: screenshots made by script in each language where a visitor needs no
+account, drawings of an app's screen where no script can go (a login, a code sent to a phone), and
+wordless drawings for "Explain it simply" ([CAPTURE.md](CAPTURE.md)). **Planned:** a real photo or
+screenshot for every step (a power button, hands on a phone).
+
+## Files a fork translates
+
+| File | What it holds | Translate |
+|---|---|---|
+| `content/<lang>/levels.yaml` | the levels, the AI ladder, the questions of "Where do I start?" | the words; keep every id |
+| `content/<lang>/groups.yaml` | the topics | `title`, `summary`; keep `id`, `icon` |
+| `content/skills.yaml` | the skill ids every language shares | nothing |
+| `content/<lang>/skills.yaml` | the name of each skill | the names |
+| `content/<lang>/lessons/<id>/index.md` | one lesson | its text; keep `level`, `ai-stage`, `group`, `teaches`, `uses`, `platforms`, `only` |
+| `locales/<lang>.json` | the words on keys and menus, device names (`platforms.*`) | the values |
+
+The checks then run on every build: the schema, the curriculum rules (`lessons:check`), and
+`reviewed:` dates for facts that go stale. Out come the level pages, the device pages and "Where do
+I start?" for every language.
+
+## Rules every part keeps
+
+No tracking, no cookies, no new stored data. No requests to other servers. Works without
+JavaScript. WCAG 2.2 AA. Code under MIT, lessons under CC BY 4.0. A fork in a new language in
+minutes. Capture scripts never sign up or log in on another company's site, and stop at a check
+for robots. Details: [PRINCIPLES.md](PRINCIPLES.md), [CAPTURE.md](CAPTURE.md).
