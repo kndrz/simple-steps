@@ -56,6 +56,20 @@ forks should read **Changed** and **Removed** before pulling).
 - Explain-simply illustrations (`public/media/shared/explain/`): a style of their own, chosen from
   three drawn directions and written down in DESIGN.md: everyday scenes, people like game pieces,
   colour by role, light and dark in one file, no letters. A unit test keeps new drawings to it.
+- **Every lesson has an "Explain it simply".** The 19 lessons that had none got one everyday
+  comparison each, in Lithuanian and English: a lesson is a row of stepping stones (0), an email
+  address is a letter box with your name (1), your progress is a bookmark (2), a scam is a
+  stranger at your door with a parcel you did not order (4), AI as a friend who writes the first
+  version (7), as an interpreter between you and a client (10), as an errand runner with your
+  shopping list (14), an extension as one more tool for a full toolbox (20), and so on. The four
+  AI apps are four counters in one hall: lessons 15 to 19 share the scene, each with its own
+  helper lit. Nine steps with a hard idea got their own: the login code (lesson 2), the next
+  word and where your words go (13), a page that tricks an agent (14), the temporary chat (16 to
+  18) and what an extension asks for (20).
+  25 new drawings in `public/media/shared/explain/`; `docs/screenshots/explain-all.png` shows all
+  of them, light and dark (`npm run shots` re-makes it).
+  **Forks:** translate `alt` and `lines` of every `explain:` block; `npm run lessons:check` names
+  a lesson or a step where one is missing.
 - Lessons with all their steps, in Lithuanian and English: 3 (safe passwords), 4 (spotting scams)
   and 8 to 12 (AI for work: part photo, price quote, client reply, explain a document; and "is this
   a scam?"). Country facts sit in tips: real ones in Lithuanian, "Adapt for your country" in the
