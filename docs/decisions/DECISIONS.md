@@ -1,10 +1,56 @@
 # Decisions
 
-Each decision lists the options that were weighed (see the briefs next to this file) and how hard it
-is to undo. The maintainers can revisit any of them.
+Each decision lists the options that were weighed (see the briefs next to this file, or the notes
+under the table) and how hard it is to undo. The maintainers can revisit any of them.
 
 | # | Date | Question | Pick | How decided | Undo |
 |---|---|---|---|---|---|
 | 001 | 2026-12-13 | Login + where progress lives | **B**: lessons always open, progress on the device, optional "save progress" with a 6-digit email code (self-hosted, EU), printable progress card fallback. Stack: Astro static, `content/<lang>/`. | Structured review of options A-D, unanimous | Low: login can be made required later |
 | 002 | 2026-12-13 | Licenses | **A**: MIT (code), CC BY 4.0 (lessons). Third-party screenshots excluded, own NOTICE. | Structured review of options A-C, unanimous | High after outside contributions |
 | 003 | 2026-12-13 | Lithuanian name + address | **Ir aš moku** ("I can do it too") on `irasmoku.denaskinderis.lt`; the project name stays Simple Steps (forks pick their own local name). | Maintainer | Low |
+| 004 | 2026-12-15 | How lessons are placed and ordered; one lesson for several devices | **Levels and topics as two fields** (four levels, a separate AI ladder, eight topics, skills a lesson teaches and uses) and **one lesson for several devices** (the device in the address, never stored). [Below](#004-levels-topics-and-devices). | Review council of four independent reviewers, 4 of 4 in favour | Medium: two fields can be merged into one ladder by a script |
+
+## 004: levels, topics and devices
+
+Decided on 2026-12-15 by a review council of four independent reviewers, 4 of 4 in favour. The
+model as built: [CURRICULUM.md](../CURRICULUM.md).
+
+**(a) Levels and topics, two separate fields.** Every lesson has a level (how far along: start,
+everyday, confident, advanced) and a topic (what it is about). Skills with AI have a ladder of their
+own (understand, ask, check, create, delegate). The other option was one ladder of six rungs that
+mixed the two. Why two: they can always be turned into one ladder by a script, while splitting one
+ladder into two needs a person to judge every lesson again. And a lesson about email can be for a
+first-timer or for someone who writes to clients.
+
+**(b) One lesson for several devices.** `platforms:` on a lesson names its devices; a step that
+differs by device is written once per device, as a step of its own with `only:` and its own
+picture. The learner picks the device once; it is part of the address (`/lessons/<id>/iphone/`) and
+is never stored, so the privacy allow-list did not change. A lesson for one device only is still
+possible. Why: one lesson to write, translate and check instead of near copies, and a step number
+keeps one meaning everywhere (progress, the card, picture names).
+
+**(c) The council's conditions, and how they were met.**
+- Levels live in a content file, not in code: `content/<lang>/levels.yaml`.
+- Lesson ids go past 99 first: up to four digits (`100-…`), done before the rest, with room on the
+  progress card and the server for a thousand lessons.
+- Counts, where to continue, finished, the print sheet and the progress card follow the device's own
+  list of steps, with tests: unit tests, and browser tests with JavaScript on and off, including
+  restoring from the card (`npm run devices-e2e`, part of the gate).
+
+**The research behind it** was a quick web pass that mostly read search summaries, so it is a
+starting point, not a review. Digital-skills frameworks ([DigComp](https://joint-research-centre.ec.europa.eu/scientific-activities-z/education-and-training/digital-transformation-education/digital-competence-framework-citizens-digcomp_en),
+[Essential Digital Skills](https://www.gov.uk/guidance/the-essential-digital-skills-framework-guidance-and-resources),
+[Northstar](https://www.digitalliteracyassessment.org/features), Learn My Way, Senior Planet) start
+with the device, then communicating, finding things and services, and run safety through every
+level instead of keeping it for the end. DigComp 3.0 has four levels (Basic to Highly advanced);
+that came from summaries of the official pages and is still to be checked in the full text.
+AI-literacy ladders (UNESCO, [Clemson](https://media.clemson.edu/otei/AI-literacy-framework-v1.pdf),
+[EDUCAUSE](https://er.educause.edu/articles/2024/6/a-framework-for-ai-literacy)) grade judgment
+(checking, privacy, when not to use AI) as much as technique; none covers agents. Worked examples
+helped older adults learn as well in less time ([van Gerven et al., 2002](https://cris.maastrichtuniversity.nl/files/73011680/merrienboer_2002_cognitive_load_theory_and_aging.pdf));
+no study was found on one step per screen or on practice screens versus screenshots, so that part is
+our own reasoning.
+
+**Still open:** practice tasks on real screens; a real photo or screenshot for every step; and
+"remember my device", which would need a new stored value and so is a separate decision for the
+maintainers.
