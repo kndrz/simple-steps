@@ -22,6 +22,8 @@ export type Variants = Record<string, number[]>;
 export interface DeviceLesson {
   platforms?: readonly string[];
   steps: readonly { only?: readonly string[] }[];
+  /** Only the short version is shown: no steps to follow, so no lists either. */
+  draft?: boolean;
 }
 
 /** True when some step is for some devices only: the lesson then has a list of steps per device. */
@@ -34,10 +36,21 @@ export function deviceSteps(lesson: DeviceLesson, platform: string): number[] {
   return lesson.steps.flatMap((s, i) => (!s.only || s.only.includes(platform) ? [i + 1] : []));
 }
 
-/** Every device's steps, in the order of `platforms:`; undefined for a lesson that is the same on every device. */
+/**
+ * Every device's steps, in the order of `platforms:`; undefined for a lesson that is the same on
+ * every device, and for one that shows only its short version.
+ */
 export function variantsOf(lesson: DeviceLesson): Variants | undefined {
-  if (!isSplit(lesson) || !lesson.platforms?.length) return undefined;
+  if (lesson.draft || !isSplit(lesson) || !lesson.platforms?.length) return undefined;
   return Object.fromEntries(lesson.platforms.map((p) => [p, deviceSteps(lesson, p)]));
+}
+
+/**
+ * The device "Next lesson" keeps: the learner's device when the next lesson has steps of its own
+ * for it, else none (the next lesson's first page, which asks when it needs to).
+ */
+export function deviceForNext(next: DeviceLesson | null | undefined, device: string | undefined): string | undefined {
+  return device && next && variantsOf(next)?.[device] ? device : undefined;
 }
 
 export interface DeviceGuess {

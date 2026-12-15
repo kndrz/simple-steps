@@ -6,7 +6,17 @@
  */
 import { describe, expect, it } from 'vitest';
 import { decodeProgress, encodeProgress } from '../../src/lib/progress/card';
-import { deviceFor, deviceSteps, isSplit, nearestStep, parseVariants, variantsOf, viewFor, viewHref } from '../../src/lib/progress/devices';
+import {
+  deviceFor,
+  deviceForNext,
+  deviceSteps,
+  isSplit,
+  nearestStep,
+  parseVariants,
+  variantsOf,
+  viewFor,
+  viewHref,
+} from '../../src/lib/progress/devices';
 import { LocalProgressStore } from '../../src/lib/progress/local';
 import { resumeStep } from '../../src/lib/progress/merge';
 import type { KeyValueStorage } from '../../src/lib/progress/types';
@@ -43,6 +53,10 @@ describe('the steps of each device', () => {
     expect(isSplit(sameEverywhere)).toBe(false);
     expect(variantsOf(sameEverywhere)).toBeUndefined();
     expect(variantsOf({ steps: [step('One')] })).toBeUndefined();
+  });
+
+  it('a lesson that shows only its short version has no steps to follow, so no lists', () => {
+    expect(variantsOf({ ...lesson, draft: true })).toBeUndefined();
   });
 });
 
@@ -173,6 +187,16 @@ describe('a lesson that is the same on every device', () => {
 });
 
 describe('addresses', () => {
+  it('"Next lesson" keeps the device when the next lesson has steps for it', () => {
+    const next = { platforms: ['android', 'iphone', 'windows'], steps: [step('One'), step('Windows way', ['windows'])] };
+    expect(deviceForNext(next, 'iphone')).toBe('iphone');
+    expect(deviceForNext({ ...next, platforms: ['android', 'windows'] }, 'iphone'), 'a device it is not for').toBeUndefined();
+    expect(deviceForNext({ platforms: ['android', 'iphone'], steps: [step('One')] }, 'iphone'), 'the same on every device').toBeUndefined();
+    expect(deviceForNext({ ...next, draft: true }, 'iphone'), 'only its short version').toBeUndefined();
+    expect(deviceForNext(null, 'iphone')).toBeUndefined();
+    expect(deviceForNext(next, undefined)).toBeUndefined();
+  });
+
   it('an old link to a step lands on that step of each device, or the nearest one before it', () => {
     expect(nearestStep(variants.iphone, 4)).toBe(4);
     expect(nearestStep(variants.android, 4)).toBe(3);
