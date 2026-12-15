@@ -1,24 +1,32 @@
 ---
 /**
- * The picture of a lesson group. The name comes from content (groups.yaml), the drawing from
- * this short list of Lucide icons, so the build only carries the ones a group can ask for.
+ * The picture of a lesson track (groups.yaml). The name comes from content, the drawing from
+ * this short list of Lucide icons, so the build only carries the ones a track can ask for.
  */
 import BookOpen from '@lucide/astro/icons/book-open';
 import DoorOpen from '@lucide/astro/icons/door-open';
+import Globe from '@lucide/astro/icons/globe';
 import House from '@lucide/astro/icons/house';
+import Landmark from '@lucide/astro/icons/landmark';
 import Lightbulb from '@lucide/astro/icons/lightbulb';
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
 import ShieldCheck from '@lucide/astro/icons/shield-check';
 import Wrench from '@lucide/astro/icons/wrench';
-import type { Group } from '../lib/schema';
+import type { GROUP_ICONS, Group } from '../lib/schema';
 
 interface Props {
   name?: Group['icon'];
 }
-const icons = {
+const icons: Record<(typeof GROUP_ICONS)[number], typeof BookOpen> = {
   'book-open': BookOpen,
   'door-open': DoorOpen,
+  globe: Globe,
   house: House,
+  landmark: Landmark,
   lightbulb: Lightbulb,
+  'message-circle': MessageCircle,
+  'monitor-smartphone': MonitorSmartphone,
   'shield-check': ShieldCheck,
   wrench: Wrench,
 };

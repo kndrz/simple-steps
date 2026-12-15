@@ -37,6 +37,20 @@ export const explainSchema = z.object({
   lines: z.array(z.string().min(1)).min(2).max(4),
 });
 
+/** A short lowercase name, e.g. "start" or "work". */
+const slug = z.string().regex(/^[a-z0-9-]+$/, 'lowercase letters, numbers and "-" only');
+
+const unique = (list: string[]) => new Set(list).size === list.length;
+
+/**
+ * The devices a lesson, or one step of it, can be written for (`platforms:`, `only:`). Their
+ * names for learners are in locales/<lang>.json › platforms. A lesson without `platforms:` works
+ * on any device (it happens in a web page).
+ */
+export const PLATFORMS = ['android', 'iphone', 'windows', 'mac', 'chromebook'] as const;
+export type Platform = (typeof PLATFORMS)[number];
+const platformList = z.array(z.enum(PLATFORMS)).min(1).refine(unique, 'a device is listed twice');
+
 export const stepSchema = z.object({
   title: z.string().min(1),
   /** Plain language. Blank line = new paragraph; **bold** for button names. */
@@ -49,10 +63,14 @@ export const stepSchema = z.object({
   confirm: z.boolean().default(true),
   /** A key under the step's text, "Explain it simply": this step's idea as a drawing and a few plain lines. */
   explain: explainSchema.optional(),
+  /**
+   * The step is only for these devices (a subset of the lesson's `platforms:`). A step that
+   * differs by device is written once per device, each as a step entry of its own with its own
+   * picture; a learner sees the entries for their device and the steps without `only:`
+   * (docs/LESSONS.md, "One lesson, several devices").
+   */
+  only: platformList.optional(),
 });
-
-/** A short lowercase name, e.g. "start" or "work". */
-const slug = z.string().regex(/^[a-z0-9-]+$/, 'lowercase letters, numbers and "-" only');
 
 /** Where a lesson is in its life (docs/LESSONS.md). Only "published" lessons are in a production build. */
 export const LESSON_STATUSES = ['draft', 'review', 'published'] as const;
@@ -110,7 +128,25 @@ export const lessonSchema = z
     title: z.string().min(1),
     summary: z.string().min(1),
     minutes: z.number().int().positive(),
-    level: z.enum(['beginner', 'intermediate', 'advanced']),
+    /** How far along a learner is expected to be: an id from content/<lang>/levels.yaml (`start`, `everyday` …). */
+    level: slug,
+    /**
+     * For a lesson that uses AI: its rung on the AI ladder, an id from `aiStages` in
+     * content/<lang>/levels.yaml (`understand`, `ask`, `check`, `create`, `delegate`).
+     */
+    'ai-stage': slug.optional(),
+    /** Skills a learner has after this lesson: ids from content/skills.yaml. */
+    teaches: z.array(slug).default([]).refine(unique, 'a skill is listed twice'),
+    /**
+     * Skills this lesson builds on (ids from content/skills.yaml). The site offers the lesson
+     * that teaches each as "good to know first"; it never locks anything.
+     */
+    uses: z.array(slug).default([]).refine(unique, 'a skill is listed twice'),
+    /**
+     * The devices the lesson is written for. Left out: any device (the lesson happens in a web
+     * page). The same in every language.
+     */
+    platforms: platformList.optional(),
     /**
      * The short version: the answer in half a minute, shown before the steps.
      * 3 to 5 plain sentences; **bold** for the words to press or to type.
@@ -134,15 +170,95 @@ export const lessonSchema = z
     needs: z.enum(LESSON_NEEDS).optional(),
     steps: z.array(stepSchema).default([]),
   })
-  .refine((l) => l.draft || l.steps.length > 0, {
-    path: ['steps'],
-    message: 'a lesson needs at least one step (or "draft: true" while only its short version is ready)',
+  .superRefine((l, ctx) => {
+    if (!l.draft && l.steps.length === 0) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['steps'],
+        message: 'a lesson needs at least one step (or "draft: true" while only its short version is ready)',
+      });
+    }
+    // `only:` names devices of this lesson, and every device of the lesson still has steps to follow.
+    const devices: readonly string[] = l.platforms ?? [];
+    let split = false;
+    for (const [i, step] of l.steps.entries()) {
+      if (!step.only) continue;
+      split = true;
+      const unknown = step.only.filter((p) => !devices.includes(p));
+      if (unknown.length) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['steps', i, 'only'],
+          message: `only: names ${unknown.join(', ')}, which is not in the lesson's platforms: (${devices.join(', ') || 'none'})`,
+        });
+      }
+    }
+    for (const device of split ? devices : []) {
+      if (!l.steps.some((s) => !s.only || (s.only as string[]).includes(device))) {
+        ctx.addIssue({ code: 'custom', path: ['platforms'], message: `no step is left for ${device}: every device needs steps to follow` });
+      }
+    }
   });
 
-/** Pictures a group may carry (Lucide names; the pages hold the drawings). */
-export const GROUP_ICONS = ['door-open', 'wrench', 'shield-check', 'book-open', 'lightbulb', 'house'] as const;
+/**
+ * content/<lang>/levels.yaml: the levels of the curriculum, from the first rung to the last, and
+ * the rungs of the AI ladder. Ids are the same in every language; the words are translated.
+ */
+export const levelsSchema = z
+  .object({
+    levels: z
+      .array(
+        z.object({
+          id: slug,
+          title: z.string().min(1),
+          /** What the lessons of this level are about, in one line. */
+          summary: z.string().min(1),
+          /** "You can already …": what a learner can do before this level (who it is for). */
+          canAlready: z.string().min(1),
+          /** An everyday word for someone at this level ("Complete beginner"); shown on the levels page. */
+          ladder: z.string().min(1).optional(),
+          /**
+           * Yes/no questions of "Where do I start?", easiest first. "Yes" to all of them: this
+           * level fits. "No" to one: the level before it. The first level has none.
+           */
+          questions: z.array(z.string().min(1)).max(4).default([]),
+        }),
+      )
+      .min(1)
+      .refine((l) => unique(l.map((x) => x.id)), 'a level id is used twice')
+      .refine((l) => !l[0]?.questions.length, 'the first level has no questions: everyone can start there'),
+    /** The AI ladder: the order a learner grows in with AI, whatever the topic of the lesson. */
+    aiStages: z
+      .array(z.object({ id: slug, title: z.string().min(1), summary: z.string().min(1) }))
+      .default([])
+      .refine((l) => unique(l.map((x) => x.id)), 'a stage id is used twice'),
+  })
+  .strict();
 
-/** content/<lang>/groups.yaml: the groups of the lessons list, in the order they are shown. */
+/** content/skills.yaml: the skills lessons teach and use, as ids every language shares. */
+export const skillsSchema = z.object({ skills: z.array(slug).min(1).refine(unique, 'a skill id is listed twice') }).strict();
+
+/** content/<lang>/skills.yaml: the name of each skill in one language. */
+export const skillNamesSchema = z.object({ names: z.record(slug, z.string().min(1)) }).strict();
+
+/** Pictures a group (track) may carry (Lucide names; src/components/GroupIcon.astro holds the drawings). */
+export const GROUP_ICONS = [
+  'monitor-smartphone',
+  'globe',
+  'message-circle',
+  'lightbulb',
+  'house',
+  'wrench',
+  'landmark',
+  'shield-check',
+  'door-open',
+  'book-open',
+] as const;
+
+/**
+ * content/<lang>/groups.yaml: the tracks (topics) of the lessons, in the order they are shown. The
+ * file and the lessons' `group:` field keep their old name.
+ */
 export const groupsSchema = z.object({
   groups: z
     .array(
@@ -166,5 +282,7 @@ export const pageSchema = z.object({
 
 export type Lesson = z.infer<typeof lessonSchema>;
 export type Group = z.infer<typeof groupsSchema>['groups'][number];
+export type Level = z.infer<typeof levelsSchema>['levels'][number];
+export type AiStage = z.infer<typeof levelsSchema>['aiStages'][number];
 export type Step = z.infer<typeof stepSchema>;
 export type Explain = z.infer<typeof explainSchema>;
