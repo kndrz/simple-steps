@@ -197,6 +197,11 @@ export default async function capture(cap: Capture) {
 }
 ```
 
+Our lesson: `cap.lessonUrl()` (its first page), `cap.lessonUrl(3)` (step 3), `cap.lessonUrl('done')`.
+A lesson with steps per device has its steps on the device's address: `cap.lessonUrl(4, 'iphone')`
+opens step 4 on an iPhone. The number stays the step's place in the lesson, so its picture is still
+`4.webp` ([One lesson, several devices](LESSONS.md#one-lesson-several-devices)); without a device,
+such a step address only asks "Which device do you have?".
 Other pages of the site: `cap.pageUrl()` (home), `cap.pageUrl('lessons')`, `cap.pageUrl('progress')`.
 It follows the site's address rule (the default language at `/`, others under `/<lang>/`), so never
 write `${cap.lang}/…` by hand.
