@@ -58,7 +58,43 @@
     "notTranslated": "This text is not translated yet. It is shown in another language.",
     "whatYouDo": "What you will do",
     "next": "Next for you",
-    "unpublished": "Not published yet: {status}"
+    "unpublished": "Not published yet: {status}",
+    "views": "Lists of lessons",
+    "byLevel": "By level",
+    "byTopic": "By topic",
+    "byTopicTitle": "Lessons by topic",
+    "levelJump": "Levels",
+    "level": "Level: {level}",
+    "devices": "For: {devices}",
+    "learnFirst": "Good to know first"
+  },
+  "levels": {
+    "title": "Lessons by level",
+    "intro": "From the very first step to working with AI. Nothing is locked: start wherever suits you.",
+    "lessons": "Lessons:\u00a0{n}",
+    "lessonsHere": "Lessons of this level",
+    "before": "Level before: {level}",
+    "after": "Next level: {level}",
+    "aiTitle": "AI has its own ladder",
+    "aiIntro": "Whatever the lesson is about, skills with AI grow in this order."
+  },
+  "where": {
+    "title": "Where do I start?",
+    "intro": "A few yes-or-no questions. Nothing is saved or sent.",
+    "count": "Question\u00a0{n} of\u00a0{total}",
+    "yes": "Yes",
+    "no": "No, or not sure",
+    "yesNext": "On to the next question",
+    "noHint": "Then start at: {level}",
+    "lastYesHint": "Then this fits: {level}",
+    "skip": "Skip the questions: see all levels"
+  },
+  "platforms": {
+    "android": { "name": "Android", "long": "Android phone or tablet" },
+    "iphone": { "name": "iPhone", "long": "iPhone or iPad" },
+    "windows": { "name": "Windows", "long": "Windows computer" },
+    "mac": { "name": "Mac", "long": "Mac" },
+    "chromebook": { "name": "Chromebook", "long": "Chromebook" }
   },
   "player": {
     "stepOf": "Step\u00a0{n} of\u00a0{total}",

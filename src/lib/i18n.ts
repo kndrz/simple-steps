@@ -26,6 +26,15 @@ export function makeT(lang: string, config: SiteConfig = loadConfig()) {
 }
 
 /**
+ * "Windows, Mac or Chromebook": the short names of devices (locales › platforms.<id>.name) as one
+ * list, joined the way the page's language joins "this or that".
+ */
+export function deviceList(lang: string, platforms: readonly string[], config: SiteConfig = loadConfig()): string {
+  const t = makeT(lang, config);
+  return new Intl.ListFormat(lang, { type: 'disjunction' }).format(platforms.map((p) => t(`platforms.${p}.name`)));
+}
+
+/**
  * Subtrees of the UI strings for a page's client script (e.g. ["save", "progress"]),
  * default language first, then the page's language on top.
  */

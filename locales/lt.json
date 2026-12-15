@@ -58,7 +58,43 @@
     "notTranslated": "Šis tekstas dar neišverstas. Jis rodomas kita kalba.",
     "whatYouDo": "Ką darysite",
     "next": "Toliau – ši pamoka",
-    "unpublished": "Dar nepaskelbta: {status}"
+    "unpublished": "Dar nepaskelbta: {status}",
+    "views": "Pamokų sąrašai",
+    "byLevel": "Pagal lygį",
+    "byTopic": "Pagal temą",
+    "byTopicTitle": "Pamokos pagal temą",
+    "levelJump": "Lygiai",
+    "level": "Lygis: {level}",
+    "devices": "Skirta: {devices}",
+    "learnFirst": "Pirmiau pravartu mokėti"
+  },
+  "levels": {
+    "title": "Pamokos pagal lygį",
+    "intro": "Nuo paties pirmo žingsnio iki darbo su DI. Niekas neužrakinta – pradėkite ten, kur jums tinka.",
+    "lessons": "Pamokų:\u00a0{n}",
+    "lessonsHere": "Šio lygio pamokos",
+    "before": "Ankstesnis lygis: {level}",
+    "after": "Kitas lygis: {level}",
+    "aiTitle": "DI turi savo laiptelius",
+    "aiIntro": "Kad ir apie ką būtų pamoka, įgūdžiai su DI auga tokia tvarka."
+  },
+  "where": {
+    "title": "Nuo ko pradėti?",
+    "intro": "Keli klausimai, į kuriuos atsakoma „taip“ arba „ne“. Niekas neišsaugoma ir niekur nesiunčiama.",
+    "count": "{n}\u00a0klausimas iš\u00a0{total}",
+    "yes": "Taip",
+    "no": "Ne arba nežinau",
+    "yesNext": "Toliau – kitas klausimas",
+    "noHint": "Tada pradėkite nuo: {level}",
+    "lastYesHint": "Tada jums tinka: {level}",
+    "skip": "Praleisti klausimus: visi lygiai"
+  },
+  "platforms": {
+    "android": { "name": "„Android“", "long": "„Android“ telefonas ar planšetė" },
+    "iphone": { "name": "„iPhone“", "long": "„iPhone“ arba „iPad“" },
+    "windows": { "name": "„Windows“", "long": "„Windows“ kompiuteris" },
+    "mac": { "name": "„Mac“", "long": "„Mac“ kompiuteris" },
+    "chromebook": { "name": "„Chromebook“", "long": "„Chromebook“ kompiuteris" }
   },
   "player": {
     "stepOf": "Žingsnis\u00a0{n} iš\u00a0{total}",
