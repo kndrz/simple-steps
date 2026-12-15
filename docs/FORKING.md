@@ -100,10 +100,21 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    [translation-ready checklist](LESSONS.md#translation-ready-checklist) says where country facts sit.
    Lesson 2 (logging in on this website) shows its steps only where logging in is switched on
    (`features.emailCodeLogin`); otherwise your site shows its short version, with nothing to do.
-4. **Tracks and levels:** `content/es/groups.yaml` (the tracks: rename, reorder or add; a lesson
-   joins one with `group: <id>`), `content/es/levels.yaml` (the levels, the AI ladder and the
-   questions of "Where do I start?") and `content/es/skills.yaml` (the skill names): translate
-   the words, keep the ids ([Levels, tracks and skills](LESSONS.md#levels-tracks-and-skills)).
+4. **Levels, topics, skills and "Where do I start?"** ([CURRICULUM.md](CURRICULUM.md)), all in
+   `content/es/`:
+   - `levels.yaml`: the four levels (title, summary, the "you can already …" line, the everyday
+     word for someone at that level), the AI ladder and the yes/no questions of "Where do I
+     start?". Translate the words and adapt them to your country. A level's questions are things
+     someone at that level can already do; keep 5 to 7 in all. Keep the ids: the lessons you get
+     from upstream use them, and a unit test expects them.
+   - `groups.yaml`: the topics. Translate, rename, reorder, or add one of your own (a new id, the
+     same in every language of your site; a lesson joins it with `group: <id>`). A topic without
+     lessons is not shown.
+   - `skills.yaml`: the name of each skill in `content/skills.yaml`, starting with a verb. Add a
+     skill for your own lessons to `content/skills.yaml` and name it in every language.
+
+   Your own lessons get a `level:`, `group:`, `teaches:` and `uses:` line
+   ([LESSONS.md](LESSONS.md#levels-tracks-and-skills)).
 5. **Pictures:** make Spanish ones with `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md));
    other companies' screenshots go in `public/third-party/es/` with a `.license` file each.
    Lessons 0, 1, 2, 17, 19 and 20 have screenshots. The others show drawings that every language
@@ -127,6 +138,37 @@ otherwise `git remote add upstream https://github.com/kndrz/simple-steps.git`), 
 `npm run i18n:status` then shows which of your translations are outdated because the English
 lesson changed. Your files (`site.config.yaml`, `content/es/`, `locales/es.json`) rarely conflict
 with ours.
+
+### Upgrading a fork from before levels
+
+A fork from before levels, topics and skills (December 2026) does this once, after
+`git pull upstream main`:
+
+1. **The new files.** `content/skills.yaml` comes with the pull. For each of your languages, copy
+   `content/en/levels.yaml` and `content/en/skills.yaml` to `content/es/` and translate the words
+   (until then the default language's words stand in).
+2. **The topics.** The old groups became eight topics. Copy `content/en/groups.yaml` to
+   `content/es/groups.yaml` and translate it. Keep any group of your own in it: its lessons keep
+   their `group:`.
+3. **The lessons:** `npm run migrate:curriculum`. Upstream lessons get their level, topic and
+   skills. Your own get a level for their old one (`beginner` → `everyday`, `intermediate` →
+   `confident`, `advanced` stays), `group: start` becomes `internet` (the first group is gone),
+   and `teaches: []` is added for you to fill in. It changes nothing else, can run twice, and names
+   any topic a `groups.yaml` still lacks.
+4. **The check:** `npm run lessons:check`. Errors (a published lesson with one does not build): a
+   `level:`, `group:` or skill that no file names; a lesson whose level, AI stage, skills or devices
+   differ between two languages; a `levels.yaml` or `groups.yaml` whose ids differ from the default
+   language's. Hints: a skill without a name in a language, a skill used but taught by no lesson,
+   a level without a lesson in Stay safe. Then fill in `teaches:` and `uses:` of your own lessons.
+5. **The words:** `npm run i18n:status` lists the new keys of `locales/es.json` (`lessons.*`,
+   `levels.*`, `where.*`, `platforms.*`, `devices.*`, `card.notStarted`).
+6. **The backend, if you run one:** rebuild and restart it
+   (`docker compose -f deploy/docker-compose.yml up -d --build`). It now takes up to 1000 lessons
+   per learner, and the progress card's QR code names lessons by number (cards printed before
+   still restore).
+
+New pages appear by themselves: `/levels/`, `/lessons/topics/`, `/where/`. The slugs `levels`,
+`topics` and `where` are taken: rename a page of yours that uses one.
 
 ## The rules every fork keeps
 
