@@ -19,7 +19,8 @@ uses: [ask-ai, spot-scam]
 # - Smart-ID: nobody ever needs your PINs; do not confirm a request you did not start:
 #   https://www.smart-id.com/help/faq/pin-codes/smart-id-asks-for-a-pin-code-without-you-initiating-the-authorisation/
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
-# Pictures of the AI app (steps 3-5) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# Pictures of the AI app (steps 3-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
+# step 2 of a message on a phone (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/12-scam-check.md.
 short:
   - Nespauskite nuorodos, neperskambinkite ir neskubėkite. Sukčiai visada skubina.
@@ -52,16 +53,16 @@ steps:
 
       Tai buvo skambutis? Tada kopijuoti nėra ko. Ketvirtame žingsnyje jį aprašysite savais žodžiais.
     image:
-      src: media/shared/ai/copy-message.svg
-      alt: Telefone – žinutė, ant kurios laikomas pirštas. Virš jos atsiradusiame meniu apibrėžtas kopijavimo ženklas – du lapeliai.
+      src: media/shared/phone/copy-message-link.svg
+      alt: 'Žinutė nuo nežinomo siuntėjo su mėlyna nuoroda. Pirštas laikomas ant žodžių, ne ant nuorodos. Dešinėje padidinta: atsiradusiame meniu apibrėžta eilutė su dviem lapeliais.'
   - title: Įklijuokite tekstą į DI programėlę
     text: |
       Atsidarykite DI programėlę, pavyzdžiui, ChatGPT. Dar jos nenaudojote? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
 
       Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**.
     image:
-      src: media/shared/ai/paste.svg
-      alt: Telefonas, pirštas laikomas teksto laukelyje ekrano apačioje. Virš piršto atsiradusiame mažame meniu apibrėžtas įklijavimo pasirinkimas.
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
     warning: Prieš siųsdami ištrinkite iš teksto savo asmens kodą, kortelės ir sąskaitos numerius. Slaptažodžių ir PIN kodų DI nerašykite niekada.
   - title: Paklauskite, ar tai sukčiai
     text: |
@@ -71,16 +72,16 @@ steps:
 
       Tada paspauskite siuntimo mygtuką – rodyklę šalia teksto laukelio.
     image:
-      src: media/shared/ai/chat-send.svg
-      alt: DI programėlė, teksto laukelyje – įklijuotas tekstas ir klausimas. Laukelio dešinėje apibrėžtas apvalus siuntimo mygtukas su rodykle.
+      src: media/shared/chatgpt/phone-send.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – įklijuotas tekstas ir klausimas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
   - title: Perskaitykite atsakymą
     text: |
       DI išvardys, kas žinutėje įtartina: skubinimas, keista nuoroda, prašymas mokėti ar pasakyti kodą.
 
       Ko nors nesupratote? Klauskite toliau, pavyzdžiui: **Paaiškink paprasčiau.**
     image:
-      src: media/shared/ai/chat-answer.svg
-      alt: Viršuje dešinėje – jūsų klausimas, po juo – DI atsakymas. Atsakymas apibrėžtas.
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
     confirm: false
   - title: Dėl pinigų pasitikrinkite patys
     text: |
@@ -102,3 +103,5 @@ steps:
     confirm: false
 ---
 DI – tai antra nuomonė per minutę. Sprendžiate vis tiek jūs.
+
+Paveikslėliuose – „ChatGPT“ telefono naršyklėje, nupieštas be užrašų. Kitų DI programėlių mygtukai tie patys ir beveik tose pačiose vietose.

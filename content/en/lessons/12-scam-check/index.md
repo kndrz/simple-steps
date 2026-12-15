@@ -12,7 +12,8 @@ teaches: [ai-second-opinion, copy-paste]
 uses: [ask-ai, spot-scam]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
-# Pictures of the AI app (steps 3-5) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# Pictures of the AI app (steps 3-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
+# step 2 of a message on a phone (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/12-scam-check.md.
 # Translating: step 7 has an "Adapt for your country" tip (where to report a scam). Write Copy and
 # Paste in bold as your phone shows them.
@@ -47,16 +48,16 @@ steps:
 
       It was a call? Then there is nothing to copy. You will describe it in your own words in step 4.
     image:
-      src: media/shared/ai/copy-message.svg
-      alt: A message on a phone with a finger held on it. In the menu that appeared above it, the copy sign with two small sheets is circled.
+      src: media/shared/phone/copy-message-link.svg
+      alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small sheets is circled.'
   - title: Paste the text into the AI app
     text: |
       Open an AI app such as ChatGPT. You have not used it yet? First read [the lesson about your first question](lesson:05-first-ai-question).
 
       Hold your finger in the text field and choose **Paste**.
     image:
-      src: media/shared/ai/paste.svg
-      alt: A phone with a finger held in the text field at the bottom of the screen. In the small menu that appeared above the finger, the choice to paste is circled.
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
     warning: Before you send, delete your ID number, card number and account number from the text. Never write passwords or PIN codes to AI.
   - title: Ask if it is a scam
     text: |
@@ -66,16 +67,16 @@ steps:
 
       Then press the send key, the arrow next to the text field.
     image:
-      src: media/shared/ai/chat-send.svg
-      alt: The AI app with the pasted text and the question in the text field. On the right of the field, the round send key with an arrow is circled.
+      src: media/shared/chatgpt/phone-send.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top, with the pasted text and the question in the text field. Enlarged on the right: the round send key with the arrow is circled.'
   - title: Read the answer
     text: |
       AI will list what is suspicious in the message. For example: the hurry, a strange link, a request to pay or to say a code.
 
       You did not understand something? Ask more, for example: **Explain it more simply.**
     image:
-      src: media/shared/ai/chat-answer.svg
-      alt: Your question at the top right and, under it, the answer from AI. The answer is circled.
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
     confirm: false
   - title: When it is about money, check for yourself
     text: |
@@ -97,3 +98,5 @@ steps:
     confirm: false
 ---
 AI is a second opinion in a minute. The decision is still yours.
+
+The app in the pictures is ChatGPT in a phone's browser, drawn without its words. Other AI apps have the same buttons in much the same places.
