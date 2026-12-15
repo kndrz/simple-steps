@@ -28,11 +28,12 @@
     "fork-test": "node scripts/fork-test.mjs",
     "build:server": "node scripts/build-server.mjs",
     "sync-e2e": "node scripts/sync-e2e.mjs",
+    "devices-e2e": "node scripts/devices-e2e.mjs",
     "shots": "node scripts/screenshots.mjs",
     "capture": "node capture/run.ts",
     "gate:container": "scripts/in-container.sh npm run gate",
     "build:container": "scripts/in-container.sh npm run build",
-    "gate": "npm run check && npm run lint && npm run test && npm run check:docs && npm run check:media && npm run lessons:check -- --quiet && npm run build:test && npm run check:dist && npm run a11y && npm run fork-test && npm run sync-e2e",
+    "gate": "npm run check && npm run lint && npm run test && npm run check:docs && npm run check:media && npm run lessons:check -- --quiet && npm run build:test && npm run check:dist && npm run a11y && npm run devices-e2e && npm run fork-test && npm run sync-e2e",
     "setup": "node scripts/setup.ts",
     "migrate:lesson-folders": "node scripts/migrate-lesson-folders.ts",
     "migrate:curriculum": "node scripts/migrate-curriculum.ts"
