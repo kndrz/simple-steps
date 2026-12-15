@@ -8,7 +8,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { isMap, parse, parseDocument } from 'yaml';
+import { isCollection, isMap, isScalar, parse, parseDocument } from 'yaml';
 
 export const LOCALE_CODE = /^[a-z]{2,3}(-[A-Z]{2})?$/;
 
@@ -63,29 +63,42 @@ export function readLesson(lang: string, id: string, root = '.'): LessonFile {
 }
 
 /**
- * Set top-level front matter fields, keeping comments, order and formatting of everything else.
- * `after` places a new field right after an existing one (e.g. status after id).
+ * Set top-level front matter fields, keeping comments, order and formatting of everything else (a
+ * comment after a value that changes stays too). A new field goes right after `after` (e.g. status
+ * after id), or after the field before it in `fields`, so several new fields keep their order.
+ * Fields named in `flow` are written on one line: `teaches: [ai-draft, copy-paste]`.
  */
-export function setFrontMatter(text: string, fields: Record<string, unknown>, after = 'id'): string {
+export function setFrontMatter(
+  text: string,
+  fields: Record<string, unknown>,
+  after = 'id',
+  options: { flow?: readonly string[] } = {},
+): string {
   const parts = splitFrontMatter(text);
   if (!parts) throw new Error('no front matter');
   const doc = parseDocument(parts.front);
   const map = doc.contents;
   if (!isMap(map)) throw new Error('front matter is not a list of "key: value" lines');
+  let anchor = after;
   for (const [key, value] of Object.entries(fields)) {
-    if (doc.has(key)) {
-      doc.set(key, value);
-      continue;
+    const node = doc.createNode(value, { aliasDuplicateObjects: false });
+    if (options.flow?.includes(key) && isCollection(node)) node.flow = true;
+    const old = doc.get(key, true);
+    if (isScalar(old) && isScalar(node)) old.value = node.value;
+    else if (doc.has(key)) doc.set(key, node);
+    else {
+      const at = map.items.findIndex((p) => (p.key as { value?: unknown } | null)?.value === anchor);
+      map.items.splice(at >= 0 ? at + 1 : map.items.length, 0, doc.createPair(key, node));
     }
-    const at = map.items.findIndex((p) => (p.key as { value?: unknown } | null)?.value === after);
-    map.items.splice(at >= 0 ? at + 1 : map.items.length, 0, doc.createPair(key, value));
+    anchor = key;
   }
-  return `---\n${doc.toString({ lineWidth: 0 })}---\n${parts.body}`;
+  return `---\n${doc.toString({ lineWidth: 0, flowCollectionPadding: false })}---\n${parts.body}`;
 }
 
 /**
  * The words of a lesson a translator translates, in order. Two versions of a lesson with the same
- * text give the same list, whatever else changed (status, order, media paths, formatting).
+ * text give the same list, whatever else changed (status, order, track, level, AI stage, skills,
+ * devices, media paths, formatting): a new tag never marks a translation outdated.
  */
 export function translatableText(data: Record<string, unknown>, body = ''): string[] {
   const out: string[] = [];

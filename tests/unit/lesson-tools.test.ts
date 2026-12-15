@@ -145,10 +145,33 @@ describe('front matter helpers', () => {
     expect(out.endsWith('---\nBody\n')).toBe(true);
   });
 
+  it('setFrontMatter: several new fields keep their order, id lists on one line, a comment stays', () => {
+    const text =
+      '---\n# about this lesson\nid: 01-a\ngroup: start # an id from groups.yaml\nlevel: beginner\nshort:\n  - One.\n---\nBody\n';
+    const out = setFrontMatter(text, { group: 'internet', level: 'everyday', 'ai-stage': 'ask', teaches: [], uses: ['a', 'b'] }, 'level', {
+      flow: ['teaches', 'uses'],
+    });
+    expect(out).toBe(
+      '---\n# about this lesson\nid: 01-a\ngroup: internet # an id from groups.yaml\nlevel: everyday\nai-stage: ask\nteaches: []\nuses: [a, b]\nshort:\n  - One.\n---\nBody\n',
+    );
+  });
+
   it('translatableText ignores what translators do not translate', () => {
     const a = { title: 'T', status: 'draft', order: 1, steps: [{ title: 's', text: 'x', image: { src: 'a', alt: 'b' } }] };
     const b = { ...a, status: 'published', order: 3, steps: [{ title: 's', text: 'x', image: { src: 'z', alt: 'b' } }] };
     expect(translatableText(a)).toEqual(translatableText(b));
+    // Its place in the curriculum is not text either: a new tag never marks a translation outdated.
+    const tagged = {
+      ...a,
+      group: 'internet',
+      level: 'advanced',
+      'ai-stage': 'ask',
+      teaches: ['ai-photo'],
+      uses: ['ask-ai'],
+      platforms: ['android'],
+      steps: [{ ...a.steps[0], only: ['android'] }],
+    };
+    expect(translatableText(tagged)).toEqual(translatableText(a));
     expect(translatableText(a)).not.toEqual(translatableText({ ...a, title: 'U' }));
     // "Explain it simply": the description and the lines are translated, the drawing is not.
     const explain = { image: 'media/shared/a.svg', alt: 'A helper.', lines: ['One.', 'Two.'] };
@@ -157,6 +180,51 @@ describe('front matter helpers', () => {
     expect(translatableText(c)).not.toEqual(translatableText(a));
     expect(translatableText(c)).not.toEqual(translatableText({ ...c, explain: { ...explain, lines: ['One.', 'Three.'] } }));
     expect(translatableText(c)).not.toEqual(translatableText({ ...c, steps: [{ ...a.steps[0], explain: { ...explain, alt: 'B' } }] }));
+  });
+});
+
+describe('migrate:curriculum', () => {
+  /** A lesson as it was before levels, tracks and skills: three old levels, the "start" track, no tags. */
+  const old = (text: string, level = 'beginner') =>
+    text
+      .replace(/^(ai-stage|teaches|uses|platforms):.*\n/gm, '')
+      .replace(/^level: .*$/m, `level: ${level}`)
+      .replace(/^group: .*$/m, 'group: start');
+  const file = (lang: string, id: string) => join(root, 'content', lang, 'lessons', id, 'index.md');
+
+  it('gives every lesson its level, track and skills, changes nothing else, and is safe to run twice', async () => {
+    const { migrateCurriculum, UPSTREAM } = await import('../../scripts/migrate-curriculum');
+    const ids = lessonIds('en', root);
+    expect(Object.keys(UPSTREAM).sort()).toEqual(ids);
+    const before = new Map(ids.map((id) => [id, old(readFileSync(file('en', id), 'utf8'))]));
+    for (const [id, text] of before) writeFileSync(file('en', id), text);
+    // A fork's own lesson, with a comment block and an old level.
+    const own = old(readFileSync(file('en', '01-email'), 'utf8'), 'intermediate').replace('id: 01-email', 'id: 50-own');
+    cpSync(join(root, 'content/en/lessons/01-email'), join(root, 'content/en/lessons/50-own'), { recursive: true });
+    writeFileSync(file('en', '50-own'), own);
+
+    const first = migrateCurriculum(root);
+    expect(first.changed).toEqual([...ids, '50-own'].map((id) => `en/${id}`));
+    const now = (id: string) => readFileSync(file('en', id), 'utf8');
+    expect(now('00-how-to-use')).toMatch(/\ngroup: internet\n[\s\S]*\nlevel: start\nteaches: \[this-website\]\nshort:\n/);
+    expect(now('21-ai-in-browser')).toContain(
+      '\nlevel: advanced\nai-stage: check\nteaches: [browser-ai]\nuses: [ask-ai, ai-agent, browser-extension]\nplatforms: [windows, mac, chromebook]\nshort:\n',
+    );
+    expect(now('50-own')).toMatch(/\ngroup: internet\n[\s\S]*\nlevel: confident\nteaches: \[\]\nshort:\n/);
+    // Only those lines changed: the comments, the text and its formatting are byte for byte the same.
+    for (const id of [...ids, '50-own']) {
+      const text = now(id);
+      expect(lessonSchema.safeParse(readLesson('en', id, root).data).success, id).toBe(true);
+      expect(old(text), id).toBe(id === '50-own' ? old(own) : before.get(id));
+    }
+    expect(migrateCurriculum(root).changed).toEqual([]);
+  });
+
+  it("names tracks a language's groups.yaml lacks", async () => {
+    const { migrateCurriculum } = await import('../../scripts/migrate-curriculum');
+    writeFileSync(file('en', '00-how-to-use'), old(readFileSync(file('en', '00-how-to-use'), 'utf8')));
+    writeFileSync(join(root, 'content/en/groups.yaml'), 'groups:\n  - id: start\n    title: First steps\n    summary: x\n');
+    expect(migrateCurriculum(root).missingTracks).toEqual([{ lang: 'en', tracks: ['ai', 'internet', 'life', 'safe', 'talk', 'work'] }]);
   });
 });
 

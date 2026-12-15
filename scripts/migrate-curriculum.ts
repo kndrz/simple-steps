@@ -1,0 +1,144 @@
+#!/usr/bin/env node
+/**
+ * One-time upgrade to levels, tracks and skills (docs/LESSONS.md), for forks and branches from
+ * before them:
+ *
+ *   npm run migrate:curriculum
+ *
+ * For every lesson in every language that has no `teaches:` line yet:
+ * - a lesson of this project (by id, table UPSTREAM below) gets its level, track, AI stage,
+ *   skills and devices from the table;
+ * - any other lesson (a fork's own) gets a new level for its old one (beginner → everyday,
+ *   intermediate → confident, advanced → advanced), `group: start` becomes `internet` (the "start"
+ *   track is gone) and `teaches: []` is added for its author to fill in.
+ * New lines go right after `level:`, in the order ai-stage, teaches, uses, platforms; lists of ids
+ * on one line. Comments, text and formatting of everything else stay as they are. Safe to run
+ * twice: a lesson that has `teaches:` is done. It changes lessons only: take content/skills.yaml,
+ * content/<lang>/levels.yaml, skills.yaml and groups.yaml from upstream (and translate them), then
+ * run npm run lessons:check. The summary names tracks a language's groups.yaml still lacks.
+ */
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parse } from 'yaml';
+import { contentLangs, lessonFile, lessonIds, setFrontMatter, splitFrontMatter } from './lib/lessons.ts';
+
+interface Tags {
+  level: string;
+  group: string;
+  'ai-stage'?: string;
+  teaches: string[];
+  uses?: string[];
+  platforms?: string[];
+}
+
+const assistant = { level: 'confident', group: 'ai', 'ai-stage': 'ask' };
+const appSkills = ['ai-account', 'ai-voice', 'ai-privacy-settings'];
+const computer = ['windows', 'mac', 'chromebook'];
+
+/** The lessons of this project: their place in the curriculum (the same in every language). */
+export const UPSTREAM: Record<string, Tags> = {
+  '00-how-to-use': { level: 'start', group: 'internet', teaches: ['this-website'] },
+  '01-email': { level: 'everyday', group: 'talk', teaches: ['email-address'] },
+  '02-save-progress': { level: 'everyday', group: 'internet', teaches: ['login-code'], uses: ['email-address'] },
+  '03-passwords': { level: 'everyday', group: 'safe', teaches: ['strong-password'] },
+  '04-scams': { level: 'start', group: 'safe', teaches: ['spot-scam'] },
+  '05-first-ai-question': { ...assistant, teaches: ['ask-ai'] },
+  '06-letter-photo': { level: 'advanced', group: 'life', 'ai-stage': 'ask', teaches: ['ai-photo', 'ai-explain'], uses: ['ask-ai'] },
+  '07-family-message': { level: 'advanced', group: 'talk', 'ai-stage': 'create', teaches: ['ai-draft', 'copy-paste'], uses: ['ask-ai'] },
+  '08-part-photo': { level: 'advanced', group: 'work', 'ai-stage': 'ask', teaches: ['ai-photo'], uses: ['ask-ai'] },
+  '09-quote-invoice': { level: 'advanced', group: 'work', 'ai-stage': 'create', teaches: ['ai-draft', 'copy-paste'], uses: ['ask-ai'] },
+  '10-client-reply': { level: 'advanced', group: 'work', 'ai-stage': 'create', teaches: ['ai-draft', 'copy-paste'], uses: ['ask-ai'] },
+  '11-explain-document': { level: 'advanced', group: 'work', 'ai-stage': 'ask', teaches: ['ai-explain'], uses: ['ask-ai', 'ai-photo'] },
+  '12-scam-check': {
+    level: 'confident',
+    group: 'safe',
+    'ai-stage': 'check',
+    teaches: ['ai-second-opinion', 'copy-paste'],
+    uses: ['ask-ai', 'spot-scam'],
+  },
+  '13-what-is-ai': { ...assistant, 'ai-stage': 'understand', teaches: ['ai-limits', 'ai-private-data'], uses: ['ask-ai'] },
+  '14-ai-agents': { level: 'advanced', group: 'ai', 'ai-stage': 'delegate', teaches: ['ai-agent'], uses: ['ask-ai', 'ai-limits'] },
+  '15-choose-ai': { ...assistant, 'ai-stage': 'understand', teaches: ['choose-ai-app'] },
+  '16-chatgpt': { ...assistant, teaches: appSkills, uses: ['email-address'] },
+  '17-gemini': { ...assistant, teaches: appSkills, uses: ['email-address'] },
+  '18-claude': { ...assistant, teaches: appSkills, uses: ['email-address'] },
+  '19-copilot': { ...assistant, teaches: appSkills, uses: ['email-address'] },
+  '20-browser-extensions': { level: 'confident', group: 'internet', teaches: ['browser-extension'], platforms: computer },
+  '21-ai-in-browser': {
+    level: 'advanced',
+    group: 'safe',
+    'ai-stage': 'check',
+    teaches: ['browser-ai'],
+    uses: ['ask-ai', 'ai-agent', 'browser-extension'],
+    platforms: computer,
+  },
+};
+
+/** The old three levels → the new four (a fork's own lessons). */
+export const LEVELS: Record<string, string> = { beginner: 'everyday', intermediate: 'confident', advanced: 'advanced' };
+
+/** Retired tracks → where their lessons go (a fork's own lessons). */
+export const TRACKS: Record<string, string> = { start: 'internet' };
+
+/** One lesson file in the new model, or undefined when it has nothing to change (no front matter, or done already). */
+export function migrateLesson(text: string, id: string): string | undefined {
+  const parts = splitFrontMatter(text);
+  if (!parts) return undefined;
+  const data = (parse(parts.front) ?? {}) as Record<string, unknown>;
+  if ('teaches' in data) return undefined;
+  const row = UPSTREAM[id];
+  const fields: Record<string, unknown> = {};
+  const group = row?.group ?? TRACKS[String(data.group)];
+  if (group && group !== data.group) fields.group = group;
+  const level = row?.level ?? LEVELS[String(data.level)] ?? data.level;
+  if (level !== undefined) fields.level = level;
+  if (row?.['ai-stage']) fields['ai-stage'] = row['ai-stage'];
+  fields.teaches = row?.teaches ?? [];
+  if (row?.uses?.length) fields.uses = row.uses;
+  if (row?.platforms?.length) fields.platforms = row.platforms;
+  return setFrontMatter(text, fields, 'level', { flow: ['teaches', 'uses', 'platforms'] });
+}
+
+export interface MigrateResult {
+  /** "lt/01-email" … */
+  changed: string[];
+  /** Tracks the lessons of a language now use that its groups.yaml lacks. */
+  missingTracks: { lang: string; tracks: string[] }[];
+}
+
+export function migrateCurriculum(root = '.'): MigrateResult {
+  const result: MigrateResult = { changed: [], missingTracks: [] };
+  for (const lang of contentLangs(root)) {
+    const used = new Set<string>();
+    for (const id of lessonIds(lang, root)) {
+      const file = lessonFile(lang, id, root);
+      const text = readFileSync(file, 'utf8');
+      const next = migrateLesson(text, id);
+      if (next !== undefined && next !== text) {
+        writeFileSync(file, next);
+        result.changed.push(`${lang}/${id}`);
+      }
+      const group = (parse(splitFrontMatter(next ?? text)?.front ?? '') as { group?: unknown } | null)?.group;
+      if (typeof group === 'string') used.add(group);
+    }
+    const groupsFile = join(root, 'content', lang, 'groups.yaml');
+    if (!existsSync(groupsFile)) continue;
+    const have = ((parse(readFileSync(groupsFile, 'utf8')) as { groups?: { id?: string }[] } | null)?.groups ?? []).map((g) => g.id);
+    const missing = [...used].filter((g) => !have.includes(g)).sort();
+    if (missing.length) result.missingTracks.push({ lang, tracks: missing });
+  }
+  return result;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const { changed, missingTracks } = migrateCurriculum();
+  console.log(
+    `migrate:curriculum: ${changed.length} lessons got levels, tracks and skills${changed.length ? ` (${changed.join(', ')})` : ''}`,
+  );
+  for (const { lang, tracks } of missingTracks) {
+    console.log(
+      `  content/${lang}/groups.yaml lacks the tracks ${tracks.join(', ')}: take them from upstream's groups.yaml and translate them`,
+    );
+  }
+  console.log('Next: npm run lessons:check (fill in teaches: and uses: of your own lessons; docs/LESSONS.md)');
+}
