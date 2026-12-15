@@ -9,6 +9,7 @@ under the table) and how hard it is to undo. The maintainers can revisit any of 
 | 002 | 2026-12-13 | Licenses | **A**: MIT (code), CC BY 4.0 (lessons). Third-party screenshots excluded, own NOTICE. | Structured review of options A-C, unanimous | High after outside contributions |
 | 003 | 2026-12-13 | Lithuanian name + address | **Ir aš moku** ("I can do it too") on `irasmoku.denaskinderis.lt`; the project name stays Simple Steps (forks pick their own local name). | Maintainer | Low |
 | 004 | 2026-12-15 | How lessons are placed and ordered; one lesson for several devices | **Levels and topics as two fields** (four levels, a separate AI ladder, eight topics, skills a lesson teaches and uses) and **one lesson for several devices** (the device in the address, never stored). [Below](#004-levels-topics-and-devices). | Review council of four independent reviewers, 4 of 4 in favour | Medium: two fields can be merged into one ladder by a script |
+| 005 | 2026-12-15 | How a learner practises on a screen | **Our own look-alike screens** ("Try it": browser, search, app store, phone home screen, settings; every word from `practice.yaml`) and 2 to 3 picture questions ("Check yourself"), feedback only, nothing stored. [Below](#005-practice-screens). | Review council of four independent reviewers, 4 of 4 in favour | Low: a lesson can drop its `practice.yaml`; nothing is stored |
 
 ## 004: levels, topics and devices
 
@@ -51,6 +52,31 @@ helped older adults learn as well in less time ([van Gerven et al., 2002](https:
 no study was found on one step per screen or on practice screens versus screenshots, so that part is
 our own reasoning.
 
-**Still open:** practice tasks on real screens; a real photo or screenshot for every step; and
+**Still open:** practice tasks on real screens (look-alike screens instead: [005](#005-practice-screens)); a real photo or screenshot for every step; and
 "remember my device", which would need a new stored value and so is a separate decision for the
 maintainers.
+
+## 005: practice screens
+
+Decided on 2026-12-15 by a review council of four independent reviewers, 4 of 4 in favour. How it
+works and how to write one: [LESSONS.md](../LESSONS.md#try-it-and-check-yourself).
+
+**What was picked.** A learner practises on a screen of our own that looks like the kind of app the
+lesson is about (no logo, made-up addresses, every word from the lesson's `practice.yaml`, so it
+translates like a step). The tasks are press, type and choose; each try gets a plain answer and a
+hint is one press away. Nothing is counted, stored or sent, and the steps work without it. After
+the lesson, two or three picture questions; each answer says right or not, and why.
+
+**Why not the other options.** Pressable spots over real screenshots of other companies' apps, and
+a practice chat that looks like an AI app, were weighed and left out of v1:
+
+- **TODO (needs the maintainers' OK): a mock AI chat box.** [LEGAL-CHECKLIST.md](../LEGAL-CHECKLIST.md#avoid-in-v1)
+  lists an AI chat box under "Avoid in v1": a chat that answers like an AI may have to say it is
+  not one (AI Act, Art. 50) and gives the site a new purpose. A scripted "practice chat" is close
+  enough to need that review first.
+- **TODO (needs the maintainers' OK): pressable spots over third-party screenshots.** The same list
+  avoids "editing third-party UIs in screenshots". The screenshots are shown under the quotation
+  exception; making their buttons pressable turns a quote into an imitation of the app.
+
+Either can come later as another `screen:` in `practice.yaml` without changing the lessons that
+use the others.
