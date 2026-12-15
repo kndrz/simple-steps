@@ -293,7 +293,7 @@ stroke, and so on). A printer, or a browser that ignores the block, shows the li
 |---|---|---|---|
 | `plate` | sand-3 `#f1f0ef` | sand-3 `#222221` | the drawing's own background |
 | `ink` | sand-12 `#21201c` | sand-12 `#eeeeec` | outline of people and of the subject; eyes |
-| `line` | sand-9 `#8d8d86` | sand-10 `#7c7b74` | soft outline of scenery |
+| `line` | sand-9 `#8d8d86` | sand-10 `#7c7b74` | soft outline of scenery; a sign that is not lit |
 | `paper` | sand-1 `#fdfdfc` | sand-6 `#3b3a37` | faces, hands, cards, speech bubbles |
 | `tone1`, `tone2` | sand-5 `#e2e1de`, sand-7 `#cfceca` | sand-5 `#31312e`, sand-7 `#494844` | scenery: walls, shelves, doors, floors |
 | `shade` | sand-11 `#63635e` | sand-1 `#111110` | a stranger's clothes, a dark opening |
@@ -309,6 +309,24 @@ To add a drawing, copy one from the folder, keep its `<style>` block, and draw w
 and classes only. `tests/unit/explain-drawings.test.ts` fails on a letter, a colour outside the
 table, a missing dark palette, a link to anywhere, or a file over 20 KB. The lesson side
 (`explain:` in the front matter): [docs/LESSONS.md](docs/LESSONS.md#explain-it-simply).
+
+**The whole set.** Every lesson has a drawing of its own (22), and ten steps with a hard idea use
+seven more. All 29, light next to dark, at the width a small phone shows them
+(`npm run shots` re-makes the sheet, so a new drawing is seen next to the others):
+
+<img src="docs/screenshots/explain-all.png" alt="All 29 Explain it simply drawings in the order of the lessons, each in the light and in the dark theme: from stepping stones across a stream for lesson 0 to a helper who reads a newspaper at your desk for lesson 21." width="800">
+
+What drawing the whole set added to the rules:
+
+- **Blue is also what is yours:** the name plate on your letter box, your folder on the shelf,
+  the line you wrote yourself, your shopping list.
+- **A helper the explanation is not about is grey,** with the same rounded-square head. Lessons 15
+  to 19 share one hall with four counters; each lesson lights one helper and the sign above it
+  (four plain shapes, never a company's sign).
+- **A comparison carries on in the next lesson.** A password is a key (lesson 3), so the scammer
+  reaches for your key (4) and a permission is a key you hand over (20). The stranger at the door
+  (4) is still outside while you ask someone else (12). The errand runner (14) meets a stranger's
+  note on its way. A learner who has seen one reads the next one faster.
 
 ## Rules to keep when adding a screen
 
@@ -389,7 +407,7 @@ filler (TL-22).
 - **"Short version first"** as a content pattern: 3 to 5 useful lines, then one key to the full steps.
 - **"Counter scenes"**: the explain-simply illustration style above (own work, CC BY 4.0 with the
   lesson content): game-piece people, ink outline on the subject, soft line on scenery, colour by
-  role, light and dark in one SVG; with the four first drawings in `public/media/shared/explain/`.
+  role, light and dark in one SVG; with its 29 drawings in `public/media/shared/explain/`.
 - **"Explain it simply"** as a content pattern: one plain key, one wordless drawing, 2 to 4 lines
   of everyday comparison, closed until asked for.
 - **Lucide name** for the vocabulary: `shapes` (explain simply).
