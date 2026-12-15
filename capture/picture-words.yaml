@@ -1,0 +1,10 @@
+# Words a drawing shared by every language may carry (docs/CAPTURE.md, "What a step picture shows").
+#
+# A shared drawing never holds words of ours: no labels, no captions, no speech. It may hold what
+# reads the same in every language: numbers, web addresses (claude.ai) and the names listed here.
+# A name is the name of a product or a company as it is written everywhere, never a button's words
+# or a sentence. "Explain it simply" drawings hold no words at all.
+#
+# tests/unit/translation-ready.test.ts reads this list: a name in a drawing that is not here fails,
+# and so does a name here that no drawing uses.
+names: []

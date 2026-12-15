@@ -1,7 +1,8 @@
 /**
  * The translation-ready checklist (docs/LESSONS.md): every language has the same steps and
- * pictures, pictures carry no words (shared drawings and capture marks), capture scripts work for
- * any --lang and type no words of their own, and a lesson about this website names its buttons as
+ * pictures, pictures carry no words of ours (shared drawings hold only numbers, web addresses and
+ * listed names; capture marks are rings, arrows and numbers), capture scripts work for any --lang
+ * and type no words of their own, and a lesson about this website names its buttons as
  * locales/<lang>.json does.
  */
 import { readdirSync, readFileSync } from 'node:fs';
@@ -98,20 +99,45 @@ describe('the same lesson in every language', () => {
   });
 });
 
-describe('no words in shared pictures', () => {
+describe('words in shared pictures', () => {
   const svgs: string[] = walk('public/media/shared').filter((f: string) => f.endsWith('.svg'));
+  const { names } = parse(readFileSync('capture/picture-words.yaml', 'utf8')) as { names: string[] };
+  /** A web address as it is typed: claude.ai, gemini.google.com, example.com/help. */
+  const ADDRESS = /^[a-z0-9-]+(\.[a-z0-9-]+)+(\/[a-z0-9\-._/]*)?$/;
+  /** Every <text> of a drawing that holds letters. */
+  const lettered = (f: string) =>
+    [...readFileSync(join('public/media/shared', f), 'utf8').matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)]
+      .map((m) => (m[1] ?? '').replace(/<[^>]+>/g, '').trim())
+      .filter((t) => /\p{L}/u.test(t));
 
   it('finds the shared drawings', () => expect(svgs.length).toBeGreaterThan(0));
 
-  it('their <text> holds numbers and signs only, no letters', () => {
-    const words = svgs.flatMap((f) => {
-      const svg = readFileSync(join('public/media/shared', f), 'utf8');
-      return [...svg.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)]
-        .map((m) => (m[1] ?? '').replace(/<[^>]+>/g, ''))
-        .filter((t) => /\p{L}/u.test(t))
-        .map((t) => `${f}: "${t.trim()}"`);
-    });
+  it('their <text> holds only what reads the same in every language: numbers, web addresses, listed names', () => {
+    // Words of ours (labels, captions, speech) live in the step text, so a translator never redraws a picture.
+    const words = svgs.flatMap((f) =>
+      lettered(f)
+        .filter((t) => !ADDRESS.test(t) && !names.includes(t))
+        .map((t) => `${f}: "${t}" (a name every language writes the same way? add it to capture/picture-words.yaml)`),
+    );
     expect(words).toEqual([]);
+  });
+
+  it('"Explain it simply" drawings hold no letters at all', () => {
+    const explain = svgs.filter((f) => f.startsWith('explain/'));
+    expect(explain.flatMap((f) => lettered(f).map((t) => `${f}: "${t}"`))).toEqual([]);
+  });
+
+  it('the list holds names only (one or two words, a capital first), each used by a drawing', () => {
+    const used = new Set(svgs.flatMap(lettered));
+    for (const name of names) {
+      expect(name, 'a name, not a label or a sentence').toMatch(/^\p{Lu}[\p{L}\p{N}]*( [\p{L}\p{N}]+)?$/u);
+      expect(used.has(name), `${name} is in capture/picture-words.yaml but in no drawing`).toBe(true);
+    }
+  });
+
+  it('a web address or a name passes, a word of ours does not', () => {
+    for (const ok of ['claude.ai', 'gemini.google.com', 'chromewebstore.google.com', 'example.com/help']) expect(ok).toMatch(ADDRESS);
+    for (const bad of ['Press here', 'Send', 'claude', 'Go to claude.ai']) expect(bad).not.toMatch(ADDRESS);
   });
 });
 
