@@ -7,7 +7,7 @@
 #               Į vieną atsakyta „ne“ – tinka ankstesnis lygis. Pirmasis lygis klausimų neturi.
 levels:
   - id: start
-    title: Pradžia
+    title: Pirmieji žingsniai
     summary: Patys pirmieji dalykai – ši svetainė, jūsų įrenginys ir kaip atpažinti sukčius.
     canAlready: Jau mokate įjungti savo įrenginį. To užtenka.
     ladder: Visiškas naujokas
