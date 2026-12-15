@@ -13,7 +13,8 @@ forks should read **Changed** and **Removed** before pulling).
   ones it builds on; home, "Next lesson" and "next for you" follow the same path. New pages: lessons
   by topic (`/lessons/topics/`), the levels with a separate AI ladder (`/levels/`, `/levels/<id>/`)
   and "Where do I start?" (`/where/`): one yes/no question per page that suggests a level, plain
-  links, nothing stored. A lesson's first page shows its level, the devices it is for and "Good to
+  links, nothing stored (only levels with lessons take part; a site with lessons on one level has
+  no such pages). A lesson's first page shows its level, the devices it is for and "Good to
   know first", the lessons that teach what it builds on. Nothing is locked
   ([docs/CURRICULUM.md](docs/CURRICULUM.md)).
 - **One lesson, several devices.** Where a step differs by device, a lesson asks once "Which device
@@ -36,8 +37,9 @@ forks should read **Changed** and **Removed** before pulling).
   with names in `content/<lang>/skills.yaml`, and the lesson lines `level:`, `ai-stage:`,
   `teaches:`, `uses:`, `platforms:` and a step's `only:`
   ([docs/LESSONS.md](docs/LESSONS.md#levels-tracks-and-skills)). The build and `lessons:check` refuse
-  unknown ids, skills that wait for each other, two lessons with one number and ids that differ
-  between languages, and hint at a skill nobody teaches or a level without a safety lesson.
+  unknown ids, skills that wait for each other, two lessons with one number, and ids or numbers of
+  questions per level that differ between languages, and hint at a skill nobody teaches or a level
+  without a safety lesson.
 - Lessons 20 (browser extensions: check the maker, the reviews and what it asks for; pin, remove,
   warning signs) and 21 (AI in the browser: what the built-in AI of Edge and Chrome reads, where it
   has no place, agents and their stop button, how to switch it off), in Lithuanian and English, in
