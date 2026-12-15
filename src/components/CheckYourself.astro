@@ -1,0 +1,92 @@
+---
+/**
+ * "Check yourself" (/lessons/<id>/check/): 2 or 3 questions about the lesson, each with a picture
+ * (practice.yaml › check, docs/LESSONS.md). Every answer is a key that unfolds what it means:
+ * "Right." or "Not this one." and why. Plain <details>, so it works the same without JavaScript.
+ * Nothing is counted, stored or sent; the learner may open every answer.
+ */
+import Check from '@lucide/astro/icons/check';
+import X from '@lucide/astro/icons/x';
+import Base from '../layouts/Base.astro';
+import Figure from './Figure.astro';
+import ZoomDialog from './ZoomDialog.astro';
+import { fill, renderInline, type LocalizedLesson } from '../lib/content';
+import { makeT } from '../lib/i18n';
+import type { Question } from '../lib/practice';
+import { localeHref } from '../lib/urls';
+
+interface Props {
+  lesson: LocalizedLesson;
+  questions: Question[];
+  next: LocalizedLesson | null;
+  lang: string;
+}
+const { lesson, questions, next, lang } = Astro.props;
+const t = makeT(lang);
+const labelLang = lesson.fallback ? lang : undefined;
+const f = (s: string) => fill(s, lesson.lang, lesson.source);
+const md = (s: string) => renderInline(s, lesson.lang, lesson.source);
+const total = questions.length;
+---
+<Base lang={lang} title={`${t('check.title')}: ${f(lesson.data.title)}`} contentLang={lesson.lang} status={lesson.data.status}>
+  <div class="column check">
+    <p class="lesson-name" lang={lesson.lang}>{f(lesson.data.title)}</p>
+    <h1>{t('check.title')}</h1>
+    <p class="lead">{t('check.intro')}</p>
+    <ol class="check-list">
+      {
+        questions.map((q, i) => (
+          <li class="check-question" lang={lesson.lang}>
+            <p class="check-count" lang={labelLang ?? lang}>
+              {t('check.questionOf', { n: i + 1, total })}
+            </p>
+            <h2>{f(q.question)}</h2>
+            {q.image && <Figure src={q.image.src} alt={f(q.image.alt)} lang={lang} credit={q.image.credit && f(q.image.credit)} contentLang={lesson.lang} />}
+            <ul class="check-answers">
+              {q.answers.map((a) => (
+                <li>
+                  <details class="check-answer">
+                    <summary class="button button-secondary">
+                      {a.right ? <Check class="icon" /> : <X class="icon" />}
+                      {f(a.text)}
+                    </summary>
+                    <p class:list={['try-says', a.right ? 'is-right' : 'is-again']}>
+                      <span>
+                        <strong lang={labelLang ?? lang}>{t(a.right ? 'check.right' : 'check.wrong')}</strong>
+                        {a.why && (
+                          <>
+                            {' '}
+                            <span set:html={md(a.why)} />
+                          </>
+                        )}
+                      </span>
+                    </p>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+    {
+      next ? (
+        <a class="button button-giant" href={localeHref(lang, 'lessons', next.slug)}>
+          {t('player.nextLesson', { title: fill(next.data.title, next.lang, next.source) })}
+        </a>
+      ) : (
+        <p>{t('player.allDone')}</p>
+      )
+    }
+    <ul class="link-list">
+      <li><a href={localeHref(lang, 'lessons', lesson.slug, 'done')}>{t('check.back')}</a></li>
+      <li><a href={localeHref(lang, 'lessons')}>{t('player.backToLessons')}</a></li>
+    </ul>
+  </div>
+  {questions.some((q) => q.image) && <ZoomDialog lang={lang} />}
+</Base>
+<script>
+  import { initZoom } from '../scripts/zoom';
+
+  initZoom();
+</script>

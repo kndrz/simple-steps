@@ -1,0 +1,25 @@
+---
+/** "Check yourself" after a lesson (src/components/CheckYourself.astro): only lessons whose practice.yaml has questions. */
+import CheckYourself from '../../../../components/CheckYourself.astro';
+import { type LocalizedLesson, practiceFor } from '../../../../lib/content';
+import { playableLessonPaths } from '../../../../lib/paths';
+import type { Question } from '../../../../lib/practice';
+import { langOf } from '../../../../lib/urls';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const path of await playableLessonPaths()) {
+    const questions = (await practiceFor(path.props.lesson))?.check;
+    if (questions?.length) out.push({ params: path.params, props: { ...path.props, questions } });
+  }
+  return out;
+}
+
+interface Props {
+  lesson: LocalizedLesson;
+  next: LocalizedLesson | null;
+  questions: Question[];
+}
+const { lesson, next, questions } = Astro.props;
+---
+<CheckYourself lesson={lesson} next={next} questions={questions} lang={langOf(Astro.params.lang)} />

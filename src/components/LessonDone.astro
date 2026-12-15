@@ -8,9 +8,10 @@
  * (src/lib/progress/devices.ts › deviceForNext). The end page without a device stays for every
  * lesson; for a lesson with steps per device it shows no stones (it does not know whose).
  */
+import ListChecks from '@lucide/astro/icons/list-checks';
 import Base from '../layouts/Base.astro';
 import Stones from './Stones.astro';
-import { fill, type LocalizedLesson } from '../lib/content';
+import { fill, practiceFor, type LocalizedLesson } from '../lib/content';
 import { makeT } from '../lib/i18n';
 import { deviceForNext, variantsOf } from '../lib/progress/devices';
 import { localeHref } from '../lib/urls';
@@ -27,6 +28,8 @@ const t = makeT(lang);
 const variants = variantsOf(lesson.data);
 const stones = device ? variants?.[device]?.length : variants ? undefined : lesson.data.steps.length;
 const nextDevice = deviceForNext(next?.data, device);
+/** "Check yourself": a few questions on a page of their own, when practice.yaml has them. */
+const questions = (await practiceFor(lesson))?.check ?? [];
 ---
 <Base lang={lang} title={t('player.lessonDone')} mainAttrs={{ 'data-finished': lesson.slug }} status={lesson.data.status}>
   <div class="done column">
@@ -38,6 +41,17 @@ const nextDevice = deviceForNext(next?.data, device);
     <h1>{t('player.lessonDone')}</h1>
     {stones !== undefined && <Stones total={stones} />}
     <p class="lead">{t('player.lessonDoneText')}</p>
+    {
+      questions.length > 0 && (
+        <p class="check-link">
+          <a class="button button-secondary" href={localeHref(lang, 'lessons', lesson.slug, 'check')} data-check-link>
+            <ListChecks class="icon" />
+            {t('check.open')}
+          </a>
+          <span class="small">{t('check.count', { n: questions.length })}</span>
+        </p>
+      )
+    }
     {
       next ? (
         <a class="button button-giant" href={localeHref(lang, 'lessons', next.slug, ...(nextDevice ? [nextDevice] : []))} data-next-lesson>
