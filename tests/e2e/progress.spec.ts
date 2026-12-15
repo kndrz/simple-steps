@@ -61,6 +61,7 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
   await expect(page.locator('[data-card-lessons] li[data-done="true"]')).toHaveCount(1);
   await expect(page.locator('[data-not-started]')).toHaveText(t('card.notStarted', { n: lessons - 1 }));
   await expect(page.locator('[data-empty]')).toBeHidden();
+  await expect(page.locator('[data-left-out]')).toBeHidden(); // everything fits the code
   const link = await page.locator('[data-card]').getAttribute('data-restore');
   expect(link).toMatch(new RegExp(`^${config.url}${config.basePath}restore/#p=v2~0=1-2!$`));
   // Static site: no word code section.
@@ -80,6 +81,37 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
   expect(restored['00-how-to-use'].seenSteps).toEqual([1, 2]);
   expect(restored['00-how-to-use'].finishedAt).toBeTruthy();
   await other.close();
+});
+
+test('progress that does not fit the code: the card says how many lessons are left out', async ({ page }) => {
+  await page.goto(`${lesson}1/`);
+  await page.goto(`progress/`);
+  const ids = (await page.locator('[data-lesson-id]').evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-id')!)))
+    .filter((id) => id !== '00-how-to-use')
+    .slice(0, 4);
+  // Four started lessons, each with every second step of 500 seen: far more than one code holds.
+  await page.evaluate(
+    ({ key, ids }) => {
+      const state = JSON.parse(localStorage.getItem(key) ?? 'null');
+      const lessons = state.progress[state.activeProfileId].lessons;
+      for (const id of ids)
+        lessons[id] = { seenSteps: Array.from({ length: 250 }, (_, i) => 2 * i + 1), updatedAt: new Date().toISOString() };
+      localStorage.setItem(key, JSON.stringify(state));
+    },
+    { key, ids },
+  );
+  await page.goto(`card/`);
+  const left = page.locator('[data-left-out]');
+  await expect(left).toBeVisible();
+  const n = Number((await left.innerText()).match(/\d+/)?.[0]);
+  expect(n).toBeGreaterThan(0);
+  await expect(left).toHaveText(t('card.leftOut', { n }));
+  // The code holds the others: every lesson with progress is in it or counted in that line.
+  const link = (await page.locator('[data-card]').getAttribute('data-restore'))!;
+  expect(link.split('#p=')[1]!.split('~').length - 1 + n).toBe(ids.length + 1);
+  // Printed too, next to the code.
+  await page.emulateMedia({ media: 'print' });
+  await expect(left).toBeVisible();
 });
 
 test('a broken QR link says so and changes nothing', async ({ page }) => {

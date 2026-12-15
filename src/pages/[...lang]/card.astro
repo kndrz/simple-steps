@@ -54,6 +54,7 @@ const words = config.features.progressSync;
         <h3>{t('card.qrTitle')}</h3>
         <div class="qr" data-qr></div>
         <p>{t('card.qrHint')}</p>
+        <p data-left-out hidden></p>
       </section>
     </div>
     {
@@ -95,7 +96,7 @@ const words = config.features.progressSync;
     type CardLesson,
     cardRows,
     displayWordCode,
-    encodeProgress,
+    encodeCard,
     makeWordCode,
     normalizeWordCode,
     qrSvgElement,
@@ -113,7 +114,9 @@ const words = config.features.progressSync;
   const store = progressStore();
   const profile = store.activeProfile();
   const progress = store.get();
-  const payload = encodeProgress(progress);
+  // The square code and the words hold the same text; past what a code holds, it says how many
+  // lessons are left out (their progress stays on this device).
+  const { text: payload, leftOut } = encodeCard(progress);
   const restoreLink = `${data.restoreUrl}#p=${payload}`;
 
   const card = $('[data-card]');
@@ -148,6 +151,9 @@ const words = config.features.progressSync;
   rest.hidden = !any || notStarted === 0;
 
   $('[data-qr]').replaceChildren(qrSvgElement(restoreLink, s.card.qrLabel));
+  const left = $('[data-left-out]');
+  left.textContent = fmt(s.card.leftOut, { n: leftOut });
+  left.hidden = leftOut === 0;
 
   // Word code (backend on): only on a press, because it keeps a copy of the progress on the
   // server: the same short text as the square code, so it fits however many lessons there are.

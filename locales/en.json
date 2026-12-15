@@ -284,6 +284,7 @@
     "lessons": "My lessons",
     "empty": "No lesson started yet. Start one, then print the card.",
     "notStarted": "Lessons not started yet: {n}",
+    "leftOut": "Lessons that do not fit in the code: {n}. You will see their progress on this device only.",
     "qrTitle": "Continue on another device",
     "qrHint": "Point the phone camera at this square. Then open the link it shows.",
     "qrLabel": "Square code that opens your progress on another device",

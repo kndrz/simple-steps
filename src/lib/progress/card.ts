@@ -55,12 +55,24 @@ export const CARD_EASY = 900;
 /** The longest text the encoder makes: with the page address it still fits one QR code (2.3 KB). */
 export const CARD_MAX = 1800;
 
+/** The card's text, and how many lessons with progress it leaves out for lack of room. */
+export interface CardText {
+  text: string;
+  /** Lessons started or finished that are not in the text at all (0 on almost every card). */
+  leftOut: number;
+}
+
+/** Progress → compact text for the QR code and the word code (encodeCard without the count). */
+export function encodeProgress(p: ProgressData, easy = CARD_EASY, max = CARD_MAX): string {
+  return encodeCard(p, easy, max).text;
+}
+
 /**
  * Progress → compact text for the QR code (no times, no names). Never longer than `max`: a long
  * card keeps every finished lesson (without its steps) and then as many started lessons as fit,
- * the ones touched last first.
+ * the ones touched last first. `leftOut` counts the lessons that did not fit, so the card can say so.
  */
-export function encodeProgress(p: ProgressData, easy = CARD_EASY, max = CARD_MAX): string {
+export function encodeCard(p: ProgressData, easy = CARD_EASY, max = CARD_MAX): CardText {
   // By lesson number: two ids with one number (a lesson whose name changed) are one lesson.
   const byNumber = new Map<number, { steps: Set<number>; finished: boolean; updatedAt: string }>();
   for (const [id, l] of Object.entries(p.lessons)) {
@@ -78,7 +90,7 @@ export function encodeProgress(p: ProgressData, easy = CARD_EASY, max = CARD_MAX
     return l ? `${n}=${ranges(l.steps)}${l.finished ? '!' : ''}` : '';
   };
   const full = ['v2', ...numbers.map(part)].join('~');
-  if (full.length <= easy) return full;
+  if (full.length <= easy) return { text: full, leftOut: 0 };
 
   const finished = numbers.filter((n) => byNumber.get(n)?.finished);
   const kept: number[] = [];
@@ -100,7 +112,10 @@ export function encodeProgress(p: ProgressData, easy = CARD_EASY, max = CARD_MAX
       return true;
     })
     .sort((a, b) => a - b);
-  return ['v2', ...(list ? [`f=${list}`] : []), ...started.map(part)].join('~');
+  return {
+    text: ['v2', ...(list ? [`f=${list}`] : []), ...started.map(part)].join('~'),
+    leftOut: numbers.length - kept.length - started.length,
+  };
 }
 
 /** A QR code holds at most ~2.3 KB; anything much longer is not a real card. */

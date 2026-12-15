@@ -24,11 +24,12 @@ forks should read **Changed** and **Removed** before pulling).
 - **Room for hundreds of lessons.** Lesson ids may have up to four digits: after `99-…` comes
   `100-…`, and no older address changes. The progress card's QR code names lessons by number (600
   finished lessons fit; cards printed before still restore); the printed card lists only the lessons
-  started or finished, one line for the rest, and puts the code first. Saving with email takes up
-  to 1000 lessons per learner. The word code of the card keeps the same short text as the QR code,
-  so it no longer stops at about 60 lessons; typed words now ask before they add anything, like a
-  card link. Redeploy the backend with the site (an older one cannot make words; words made before
-  still restore). A build with 522 lessons took 25 seconds
+  started or finished, one line for the rest, and puts the code first; when a learner's progress
+  is more than the code holds, one line says how many lessons are left out. Saving with email
+  takes up to 1000 lessons per learner. The word code of the card keeps the same short text as the
+  QR code, so it no longer stops at about 60 lessons; typed words now ask before they add anything,
+  like a card link. Redeploy the backend with the site (an older one cannot make words; words made
+  before still restore). A build with 522 lessons took 25 seconds
   ([Known limits](docs/ARCHITECTURE.md#known-limits)).
 - **For authors: levels, topics and skills are content.** `content/<lang>/levels.yaml` (levels, the
   AI ladder from understand to delegate, the questions of "Where do I start?"), `content/skills.yaml`
@@ -141,8 +142,9 @@ forks should read **Changed** and **Removed** before pulling).
   `levels.yaml`, `skills.yaml` and the new `groups.yaml` for each language, run
   `npm run migrate:curriculum`, then `npm run lessons:check` and fill in `teaches:` and `uses:` of
   your own lessons. Translate the new UI strings (`lessons.*`, `levels.*`, `where.*`,
-  `platforms.*`, `devices.*`, `card.notStarted`; the unused `lessons.level.*` are gone). The page
-  slugs `levels`, `topics` and `where` are taken. Rebuild the backend if you run one.
+  `platforms.*`, `devices.*`, `card.notStarted`, `card.leftOut`; the unused `lessons.level.*` are
+  gone). The page slugs `levels`, `topics` and `where` are taken. Rebuild the backend if you run
+  one.
 - **Every step picture shows exactly what to do.** The old rule "no words in pictures" gave
   pictures nobody could recognise (a browser with an empty address bar for "type claude.ai"). The
   new rule ([docs/CAPTURE.md](docs/CAPTURE.md#what-a-step-picture-shows)): the real web address,

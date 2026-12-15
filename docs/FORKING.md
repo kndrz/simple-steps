@@ -162,7 +162,7 @@ A fork from before levels, topics and skills (December 2026) does this once, aft
    skill without a name in a language, a skill used but taught by no lesson, a level without a
    lesson in Stay safe. Then fill in `teaches:` and `uses:` of your own lessons.
 5. **The words:** `npm run i18n:status` lists the new keys of `locales/es.json` (`lessons.*`,
-   `levels.*`, `where.*`, `platforms.*`, `devices.*`, `card.notStarted`).
+   `levels.*`, `where.*`, `platforms.*`, `devices.*`, `card.notStarted`, `card.leftOut`).
 6. **The backend, if you run one:** rebuild and restart it together with the site
    (`docker compose -f deploy/docker-compose.yml up -d --build`). It now takes up to 1000 lessons
    per learner, the progress card's QR code names lessons by number (cards printed before still

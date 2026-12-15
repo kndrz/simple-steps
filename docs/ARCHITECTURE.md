@@ -222,10 +222,11 @@ How far the code goes as the site grows. Each number is checked by a test or was
   was 1.2 MB of HTML (26 KB compressed). The browser checks of the gate open every page, so the
   gate's time grows with every lesson.
 - **Progress card:** the QR code holds at least 600 finished lessons; when a learner's progress
-  does not fit, it keeps the finished lessons first, then the ones touched last, and never grows
-  past what a QR code holds. The printed card
-  lists only the lessons started or finished (about 25 fit one sheet, a longer list goes on to a
-  second) and one line with how many are not started; the code is always on the first sheet.
+  does not fit, it keeps the finished lessons first (without their steps), then the started ones
+  touched last, never grows past what a QR code holds, and the card says in one line how many
+  lessons did not fit (the word code holds the same text). The printed card lists only the lessons
+  started or finished (about 25 fit one sheet, a longer list goes on to a second) and one line
+  with how many are not started; the code is always on the first sheet.
 - **Saving with email (optional backend):** up to 1000 lessons and 12,000 finished steps per
   learner, 500 steps per lesson ([SECURITY-MODEL.md](SECURITY-MODEL.md)).
 - **Word code of the card (optional backend, off by default):** the server keeps the same short

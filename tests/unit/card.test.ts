@@ -7,6 +7,7 @@ import {
   cardRows,
   decodeProgress,
   displayWordCode,
+  encodeCard,
   encodeProgress,
   MAX_CARD_TEXT,
   makeWordCode,
@@ -163,6 +164,23 @@ describe('a site with hundreds of lessons', () => {
     const started = Object.entries(back.lessons).filter(([, l]) => !l.finishedAt);
     expect(started.length).toBeGreaterThan(0);
     expect(started.every(([, l]) => l.seenSteps.length === 8)).toBe(true);
+  });
+
+  it('the card knows how many lessons did not fit, so it can say so in one line', () => {
+    expect(encodeCard(progress)).toEqual({ text: encodeProgress(progress), leftOut: 0 });
+    expect(encodeCard(all(() => true)).leftOut).toBe(0); // 600 finished: all in "f=0-599"
+    // Every second lesson finished, the others started: the started ones touched first are left out.
+    const mixed = all((n) => n % 2 === 0);
+    const { text, leftOut } = encodeCard(mixed);
+    const back = Object.keys(decodeProgress(text, site)!.lessons);
+    expect(leftOut).toBeGreaterThan(0);
+    expect(back.length + leftOut).toBe(600);
+    // Lessons with no progress, or no number, are no lessons left out.
+    const quiet = {
+      ...mixed,
+      lessons: { ...mixed.lessons, '999-none': { seenSteps: [], updatedAt: at(0) }, 'no-number': { seenSteps: [1], updatedAt: at(0) } },
+    };
+    expect(encodeCard(quiet).leftOut).toBe(leftOut);
   });
 
   it('a short card keeps every step of a finished lesson', () => {
