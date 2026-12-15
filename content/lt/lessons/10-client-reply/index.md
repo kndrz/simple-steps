@@ -14,7 +14,8 @@ uses: [ask-ai]
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - Chats may be used to improve the model unless the setting is switched off, so personal details stay out:
 #   https://help.openai.com/en/articles/7730893-data-controls-faq
-# Pictures of the AI app (steps 2-5) are wordless drawings of a generic AI app (public/media/shared/ai/).
+# Pictures of the AI app (steps 2-6) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
+# step 1 of a messaging app (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/10-client-reply.md.
 short:
   - Nukopijuokite kliento žinutę į DI. Vardus, telefono numerius ir adresus praleiskite.
@@ -36,16 +37,16 @@ steps:
 
       El. laiške pirštu pažymėkite tekstą ir taip pat pasirinkite **Kopijuoti**.
     image:
-      src: media/shared/ai/copy-message.svg
-      alt: Telefone – žinutė, ant kurios laikomas pirštas. Virš jos atsiradusiame meniu apibrėžtas kopijavimo ženklas – du lapeliai.
+      src: media/shared/phone/copy-message.svg
+      alt: 'Žinučių programėlė telefone. Pirštas laikomas ant kliento žinutės, po ja atsirado meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
   - title: Įklijuokite ją į DI programėlę
     text: |
       Atsidarykite DI programėlę, pavyzdžiui, ChatGPT ([kaip tai padaryti](lesson:05-first-ai-question)).
 
       Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**.
     image:
-      src: media/shared/ai/paste.svg
-      alt: Telefonas, pirštas laikomas teksto laukelyje ekrano apačioje. Virš piršto atsiradusiame mažame meniu apibrėžtas įklijavimo pasirinkimas.
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
     warning: Prieš siųsdami ištrinkite iš žinutės vardus, telefono numerius ir adresus. Atsakymui parašyti DI jų nereikia.
   - title: Parašykite, ką norite atsakyti
     text: |
@@ -53,16 +54,16 @@ steps:
 
       Pavyzdžiui: **Pasakyk, kad galiu atvažiuoti ketvirtadienį, ne anksčiau. Kaina nesikeičia.**
     image:
-      src: media/shared/ai/chat-type.svg
-      alt: DI programėlė, teksto laukelyje – dvi teksto dalys. Pirmoji – kliento žinutė, antroji – jūsų žodžiai. Visas laukelis apibrėžtas.
+      src: media/shared/chatgpt/phone-type.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Teksto laukelyje – ilgas tekstas: kliento žinutė, o po ja jūsų žodžiai. Dešinėje visas laukelis padidintas ir apibrėžtas.'
   - title: Paprašykite mandagaus atsakymo
     text: |
       Pridėkite: **Parašyk mandagų, trumpą atsakymą klientui.**
 
       Paspauskite siuntimo mygtuką – rodyklę šalia teksto laukelio.
     image:
-      src: media/shared/ai/chat-send.svg
-      alt: DI programėlė, teksto laukelyje parašytas tekstas. Laukelio dešinėje apibrėžtas apvalus siuntimo mygtukas su rodykle.
+      src: media/shared/chatgpt/phone-send.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – jūsų tekstas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
   - title: Pakeiskite toną
     text: |
       Atsakymas ne toks, kokio norėjote? Pasakykite tai vienu žodžiu ar sakiniu:
@@ -73,16 +74,18 @@ steps:
 
       **Paprasčiau, taip, kaip kalbu aš.**
     image:
-      src: media/shared/ai/chat-shorter.svg
-      alt: DI parašytas atsakymas. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis atsakymas.
+      src: media/shared/chatgpt/phone-shorter.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmąja atsakymu skaičius 1 žymi trumpą prašymą, 2 – naują, trumpesnį atsakymą.'
   - title: Perskaitykite ir išsiųskite patys
     text: |
       Atsakymas išeis jūsų vardu. Patikrinkite datas, kainas ir pažadus. DI galėjo pridėti to, ko nesakėte.
 
       Po atsakymu paspauskite kopijavimo ženklą – du lapelius. Įklijuokite tekstą į žinutę klientui ir siųskite.
     image:
-      src: media/shared/ai/read-send.svg
-      alt: 'Du žingsniai: 1 – parašytas tekstas perskaitomas, 2 – siuntimo mygtukas su rodykle.'
+      src: media/shared/chatgpt/phone-copy.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
     tip: Klientas labai piktas? Atsakymą paruoškite dabar, o išsiųskite po valandos, dar kartą perskaitę.
 ---
 Ką atsakyti, nusprendžiate jūs. DI tik padeda tai pasakyti mandagiai ir trumpai.
+
+Paveikslėliuose – „ChatGPT“ telefono naršyklėje, nupieštas be užrašų. Kitų DI programėlių mygtukai tie patys ir beveik tose pačiose vietose.
