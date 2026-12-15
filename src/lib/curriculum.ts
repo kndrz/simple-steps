@@ -1,0 +1,414 @@
+/**
+ * The curriculum: levels, tracks and skills (docs/LESSONS.md, "Levels, tracks and skills").
+ *
+ * - A lesson sits on one level (levels.yaml) and in one track (groups.yaml, field `group:`).
+ * - It `teaches` skills and `uses` skills: ids from content/skills.yaml.
+ * - The lesson that teaches a skill first (lowest level, then base order) is that skill's teacher.
+ * - "Good to know first" on a lesson = the teachers of the skills it uses. Nothing is ever locked.
+ * - A level's suggested order = the base order, with a lesson moved after the lessons of the same
+ *   level that teach what it uses.
+ *
+ * Pure functions, shared by the build (src/lib/content.ts), `npm run lessons:check` and the unit
+ * tests. No Astro imports and no value imports: Node runs this file from scripts/ as it is.
+ */
+import type { Issue } from './lesson-check';
+
+/** What the curriculum needs to know about a lesson (a Lesson of src/lib/schema.ts has all of it). */
+export interface CurriculumLesson {
+  id: string;
+  order: number;
+  level: string;
+  group: string;
+  'ai-stage'?: string;
+  teaches: readonly string[];
+  uses: readonly string[];
+}
+
+/** Rungs of a ladder in order: levels.yaml › levels, or › aiStages. */
+export type Rungs = readonly { id: string }[];
+
+/** levels.yaml, as far as the checks need it. */
+export interface Ladder {
+  levels: readonly { id: string; questions?: readonly string[] }[];
+  aiStages: Rungs;
+}
+
+/** The track every level should have a lesson in: "every level carries its own safety lesson". */
+export const SAFETY_TRACK = 'safe';
+
+/** "Where do I start?" asks one question per page: fewer is too rough a guess, more is a quiz. */
+export const WHERE_QUESTIONS = { min: 5, max: 7 };
+
+/** Position of a level: 0 = the first rung. An unknown id ranks after every level. */
+export function levelRank(levels: Rungs, id: string): number {
+  const i = levels.findIndex((l) => l.id === id);
+  return i < 0 ? levels.length : i;
+}
+
+/** The number a lesson id starts with: "07-family-message" → 7 (the same as lessonNumber in schema.ts). */
+export const numberOf = (id: string): number => Number(id.match(/^\d+/)?.[0] ?? Number.NaN);
+
+const compareBase = (a: { order: number; id: string }, b: { order: number; id: string }) =>
+  a.order - b.order || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+
+/** Lessons in their base order: by `order`, then by id. A new list; the input stays as it is. */
+export function baseOrder<T extends { order: number; id: string }>(lessons: readonly T[]): T[] {
+  return [...lessons].sort(compareBase);
+}
+
+/** Every skill → the lesson that teaches it first (lowest level, then base order). */
+function teacherMap<T extends CurriculumLesson>(lessons: readonly T[], levels: Rungs): Map<string, T> {
+  const rank = (l: T) => levelRank(levels, l.level);
+  const teachers = new Map<string, T>();
+  for (const lesson of lessons) {
+    for (const skill of lesson.teaches) {
+      const best = teachers.get(skill);
+      if (!best || rank(lesson) < rank(best) || (rank(lesson) === rank(best) && compareBase(lesson, best) < 0)) {
+        teachers.set(skill, lesson);
+      }
+    }
+  }
+  return teachers;
+}
+
+/** The lesson that teaches a skill first: the lowest level, then the base order. Undefined: no lesson teaches it. */
+export function teacherOf<T extends CurriculumLesson>(skill: string, lessons: readonly T[], levels: Rungs): T | undefined {
+  return teacherMap(lessons, levels).get(skill);
+}
+
+/** One entry of "Good to know first": a lesson to look at before, and the skill it is there for. */
+export interface LearnFirst<T> {
+  skill: string;
+  lesson: T;
+}
+
+/**
+ * "Good to know first" for a lesson: for each skill it uses and does not teach itself, the lesson
+ * that teaches it (teacherOf), in `uses` order. Each lesson once (with the first skill it is there
+ * for), never the lesson itself. `lessons` are the lessons of this build: a lesson that is not
+ * shown is never offered.
+ */
+export function learnFirst<T extends CurriculumLesson>(lesson: CurriculumLesson, lessons: readonly T[], levels: Rungs): LearnFirst<T>[] {
+  const teachers = teacherMap(lessons, levels);
+  const out: LearnFirst<T>[] = [];
+  for (const skill of lesson.uses) {
+    if (lesson.teaches.includes(skill)) continue;
+    const teacher = teachers.get(skill);
+    if (!teacher || teacher.id === lesson.id || out.some((e) => e.lesson.id === teacher.id)) continue;
+    out.push({ skill, lesson: teacher });
+  }
+  return out;
+}
+
+/**
+ * The lessons of one level in the order to take them: the base order, but a lesson comes after
+ * the lessons of the same level that teach a skill it uses (teacherOf). Never throws: where lessons
+ * wait for each other (a cycle, which curriculumIssues reports), the first in base order goes first.
+ */
+export function suggestedOrder<T extends CurriculumLesson>(levelId: string, lessons: readonly T[], levels: Rungs): T[] {
+  const own = baseOrder(lessons.filter((l) => l.level === levelId));
+  const teachers = teacherMap(lessons, levels);
+  const waitsFor = new Map<T, T[]>();
+  for (const lesson of own) {
+    const before = lesson.uses
+      .filter((s) => !lesson.teaches.includes(s))
+      .map((s) => teachers.get(s))
+      .filter((t): t is T => !!t && t !== lesson && t.level === levelId);
+    waitsFor.set(lesson, before);
+  }
+  const placed = new Set<T>();
+  const out: T[] = [];
+  while (out.length < own.length) {
+    const open = own.filter((l) => !placed.has(l));
+    const next = open.find((l) => (waitsFor.get(l) ?? []).every((t) => placed.has(t))) ?? open[0];
+    if (!next) break;
+    placed.add(next);
+    out.push(next);
+  }
+  return out;
+}
+
+/** An issue of the curriculum: about one lesson (`lesson` = its id), or about a file. */
+export interface CurriculumIssue extends Issue {
+  /** The lesson the issue is about; left out for a file (levels.yaml, groups.yaml, skills.yaml). */
+  lesson?: string;
+}
+
+export interface CurriculumInput {
+  /** The lessons of one language, as its learners get them (with the lessons it falls back to). */
+  lessons: readonly CurriculumLesson[];
+  /** The language's levels.yaml (its own, or the one it falls back to). */
+  ladder: Ladder;
+  /** Track ids of the language's groups.yaml, in order. */
+  tracks: readonly string[];
+  /** content/skills.yaml */
+  skills: readonly string[];
+  /**
+   * The language's own content/<lang>/skills.yaml. Left out when it has none: then it uses the
+   * default language's names, which are checked there.
+   */
+  names?: Readonly<Record<string, string>>;
+  /** The reference language (the default one) and its ids. Left out for the reference itself. */
+  reference?: { lang: string; ladder: Ladder; tracks: readonly string[] };
+  /** File names for the messages, e.g. { levels: "content/en/levels.yaml" }. */
+  files?: { levels?: string; tracks?: string; names?: string };
+}
+
+const list = (ids: readonly string[]) => ids.join(', ') || 'none';
+const same = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+/**
+ * The rules of the curriculum for one language (docs/LESSONS.md). Errors: an unknown level, AI
+ * stage, track or skill; skills that form a cycle; two lessons with one number; level, stage or
+ * track ids other than the reference language's; a skill name for an id content/skills.yaml lacks.
+ * Warnings: a skill used but taught nowhere, or first taught at a higher level; a skill without a
+ * name; a level without a lesson in the safety track; "Where do I start?" with too few or too many
+ * questions.
+ */
+export function curriculumIssues(input: CurriculumInput): CurriculumIssue[] {
+  const { lessons, ladder, tracks, skills } = input;
+  const files = { levels: 'levels.yaml', tracks: 'groups.yaml', names: 'skills.yaml', ...input.files };
+  const issues: CurriculumIssue[] = [];
+  const add = (level: Issue['level'], rule: string, where: string, message: string, lesson?: string) =>
+    issues.push(lesson ? { rule, level, where, message, lesson } : { rule, level, where, message });
+
+  const levelIds = ladder.levels.map((l) => l.id);
+  const stageIds = ladder.aiStages.map((s) => s.id);
+  const known = new Set(skills);
+
+  // Each lesson: its level, stage, track and skills exist.
+  for (const l of lessons) {
+    if (!levelIds.includes(l.level)) {
+      add('error', 'level', 'level', `"${l.level}" is not a level of ${files.levels} (${list(levelIds)})`, l.id);
+    }
+    const stage = l['ai-stage'];
+    if (stage !== undefined && !stageIds.includes(stage)) {
+      add('error', 'ai-stage', 'ai-stage', `"${stage}" is not a stage of the AI ladder in ${files.levels} (${list(stageIds)})`, l.id);
+    }
+    if (!tracks.includes(l.group)) {
+      add('error', 'track', 'group', `"${l.group}" is not a track of ${files.tracks} (${list(tracks)})`, l.id);
+    }
+    for (const field of ['teaches', 'uses'] as const) {
+      for (const skill of l[field]) {
+        if (!known.has(skill)) {
+          add(
+            'error',
+            'skill',
+            field,
+            `"${skill}" is not a skill of content/skills.yaml: fix the spelling, or add the id there and its name to ${files.names}`,
+            l.id,
+          );
+        }
+      }
+    }
+  }
+
+  // Two lessons with one number: the printed progress card names a lesson by its number.
+  const byNumber = new Map<number, string[]>();
+  for (const l of lessons) byNumber.set(numberOf(l.id), [...(byNumber.get(numberOf(l.id)) ?? []), l.id]);
+  for (const [n, ids] of byNumber) {
+    if (ids.length < 2) continue;
+    for (const id of ids) {
+      const others = ids.filter((x) => x !== id);
+      add(
+        'error',
+        'number',
+        'id',
+        `lesson number ${n} is also the number of ${others.join(', ')}: the progress card names a lesson by its number, so each lesson needs its own (npm run new-lesson picks a free one)`,
+        id,
+      );
+    }
+  }
+
+  // Skills used: someone teaches them, at this level or below, and no lessons wait for each other.
+  const teachers = teacherMap(lessons, ladder.levels);
+  for (const l of lessons) {
+    for (const skill of l.uses) {
+      if (!known.has(skill) || l.teaches.includes(skill)) continue;
+      const teacher = teachers.get(skill);
+      if (!teacher) {
+        add(
+          'warning',
+          'skill',
+          'uses',
+          `"${skill}" is used, but no lesson teaches it: "good to know first" has nothing to offer for it`,
+          l.id,
+        );
+      } else if (
+        levelIds.includes(l.level) &&
+        levelIds.includes(teacher.level) &&
+        levelRank(ladder.levels, teacher.level) > levelRank(ladder.levels, l.level)
+      ) {
+        add(
+          'warning',
+          'learn-first',
+          'uses',
+          `"${skill}" is first taught at a higher level (${teacher.level}, in ${teacher.id}) than this lesson's (${l.level}): move one of them, or teach the skill here too`,
+          l.id,
+        );
+      }
+    }
+  }
+  for (const issue of cycles(lessons, known)) issues.push(issue);
+
+  // The same ids in every language: only the words are translated.
+  const ref = input.reference;
+  if (ref) {
+    const compare = (what: string, file: string, mine: readonly string[], theirs: readonly string[]) => {
+      if (!same(mine, theirs)) {
+        add(
+          'error',
+          'structure',
+          file,
+          `${what} are ${list(mine)}, but ${ref.lang} has ${list(theirs)}: every language keeps the same ids in the same order and translates only the words`,
+        );
+      }
+    };
+    compare(
+      'the levels',
+      files.levels,
+      levelIds,
+      ref.ladder.levels.map((l) => l.id),
+    );
+    compare(
+      'the stages of the AI ladder',
+      files.levels,
+      stageIds,
+      ref.ladder.aiStages.map((s) => s.id),
+    );
+    compare('the tracks', files.tracks, tracks, ref.tracks);
+  }
+
+  // Skill names: only for skills that exist, and one for each.
+  if (input.names) {
+    for (const id of Object.keys(input.names)) {
+      if (!known.has(id)) add('error', 'skill-name', files.names, `names "${id}", which is not a skill of content/skills.yaml`);
+    }
+    for (const id of skills) {
+      if (!input.names[id]) {
+        add('warning', 'skill-name', files.names, `no name for the skill "${id}": the default language's name is shown (or the id)`);
+      }
+    }
+  }
+
+  // Every level that has lessons carries its own safety lesson.
+  if (tracks.includes(SAFETY_TRACK)) {
+    for (const id of levelIds) {
+      const here = lessons.filter((l) => l.level === id);
+      if (here.length && !here.some((l) => l.group === SAFETY_TRACK)) {
+        add(
+          'warning',
+          'safety',
+          files.levels,
+          `the level "${id}" has lessons but none in the track "${SAFETY_TRACK}": every level carries its own safety lesson`,
+        );
+      }
+    }
+  }
+
+  const questions = ladder.levels.reduce((n, l) => n + (l.questions?.length ?? 0), 0);
+  if (questions < WHERE_QUESTIONS.min || questions > WHERE_QUESTIONS.max) {
+    add(
+      'warning',
+      'where',
+      files.levels,
+      `"Where do I start?" has ${questions} questions in all: aim for ${WHERE_QUESTIONS.min} to ${WHERE_QUESTIONS.max} (one per page)`,
+    );
+  }
+  return issues;
+}
+
+/**
+ * Lessons that wait for each other: each uses a skill that only the others teach, so a learner
+ * could start none of them. A lesson can be started when every skill it uses (and does not teach
+ * itself) is taught by a lesson that can be started, or by no lesson at all (that is a warning of
+ * its own). What is left over holds at least one cycle; each lesson in one gets an error.
+ */
+function cycles(lessons: readonly CurriculumLesson[], known: Set<string>): CurriculumIssue[] {
+  const teachersOf = new Map<string, CurriculumLesson[]>();
+  for (const l of lessons) for (const s of l.teaches) teachersOf.set(s, [...(teachersOf.get(s) ?? []), l]);
+  const needs = new Map(
+    lessons.map((l) => [l, l.uses.filter((s) => known.has(s) && !l.teaches.includes(s) && teachersOf.has(s))] as const),
+  );
+
+  const startable = new Set<CurriculumLesson>();
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const l of lessons) {
+      if (startable.has(l)) continue;
+      if ((needs.get(l) ?? []).every((s) => (teachersOf.get(s) ?? []).some((t) => startable.has(t)))) {
+        startable.add(l);
+        grew = true;
+      }
+    }
+  }
+  const stuck = lessons.filter((l) => !startable.has(l));
+  if (!stuck.length) return [];
+
+  // Among the stuck lessons: l → t when t teaches a skill l waits for. Cycles = strongly connected parts.
+  const unmet = (l: CurriculumLesson) => (needs.get(l) ?? []).filter((s) => !(teachersOf.get(s) ?? []).some((t) => startable.has(t)));
+  const edges = new Map(stuck.map((l) => [l, [...new Set(unmet(l).flatMap((s) => teachersOf.get(s) ?? []))]] as const));
+  const issues: CurriculumIssue[] = [];
+  for (const part of stronglyConnected(stuck, (l) => edges.get(l) ?? [])) {
+    if (part.length < 2) continue;
+    const inPart = new Set(part);
+    const members = baseOrder(part);
+    const chain = members
+      .map((l) => {
+        const why = unmet(l)
+          .map((s) => {
+            const by = (teachersOf.get(s) ?? []).filter((t) => inPart.has(t)).map((t) => t.id);
+            return by.length ? `"${s}" (taught only by ${by.join(', ')})` : '';
+          })
+          .filter(Boolean);
+        return `${l.id} uses ${why.join(' and ')}`;
+      })
+      .join('; ');
+    for (const l of members) {
+      issues.push({
+        rule: 'cycle',
+        level: 'error',
+        where: 'uses',
+        message: `skills form a cycle, so a learner could start none of these lessons: ${chain}. Let one of them teach the skill itself, or take it out of uses`,
+        lesson: l.id,
+      });
+    }
+  }
+  return issues;
+}
+
+/** Tarjan's algorithm: the strongly connected parts of a small graph. */
+function stronglyConnected<T>(nodes: readonly T[], next: (n: T) => readonly T[]): T[][] {
+  let counter = 0;
+  const index = new Map<T, number>();
+  const low = new Map<T, number>();
+  const stack: T[] = [];
+  const onStack = new Set<T>();
+  const parts: T[][] = [];
+  const visit = (n: T) => {
+    index.set(n, counter);
+    low.set(n, counter);
+    counter++;
+    stack.push(n);
+    onStack.add(n);
+    for (const m of next(n)) {
+      if (!index.has(m)) {
+        visit(m);
+        low.set(n, Math.min(low.get(n) ?? 0, low.get(m) ?? 0));
+      } else if (onStack.has(m)) {
+        low.set(n, Math.min(low.get(n) ?? 0, index.get(m) ?? 0));
+      }
+    }
+    if (low.get(n) === index.get(n)) {
+      const part: T[] = [];
+      for (let m = stack.pop(); m !== undefined; m = stack.pop()) {
+        onStack.delete(m);
+        part.push(m);
+        if (m === n) break;
+      }
+      parts.push(part);
+    }
+  };
+  for (const n of nodes) if (!index.has(n)) visit(n);
+  return parts;
+}

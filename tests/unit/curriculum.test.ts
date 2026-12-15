@@ -1,0 +1,237 @@
+/** The curriculum (src/lib/curriculum.ts): teachers, "good to know first", suggested order and the checks. */
+import { describe, expect, it } from 'vitest';
+import {
+  baseOrder,
+  type CurriculumInput,
+  type CurriculumLesson,
+  curriculumIssues,
+  learnFirst,
+  levelRank,
+  numberOf,
+  suggestedOrder,
+  teacherOf,
+} from '../../src/lib/curriculum';
+import { lessonNumber } from '../../src/lib/schema';
+
+const levels = [{ id: 'start' }, { id: 'everyday' }, { id: 'confident' }, { id: 'advanced' }];
+const ladder: CurriculumInput['ladder'] = {
+  levels: [
+    { id: 'start', questions: [] },
+    { id: 'everyday', questions: ['a', 'b'] },
+    { id: 'confident', questions: ['c', 'd'] },
+    { id: 'advanced', questions: ['e', 'f'] },
+  ],
+  aiStages: [{ id: 'understand' }, { id: 'ask' }],
+};
+const tracks = ['internet', 'talk', 'ai', 'safe'];
+
+let order = 0;
+function lesson(id: string, patch: Partial<CurriculumLesson> = {}): CurriculumLesson {
+  return { id, order: order++, level: 'everyday', group: 'internet', teaches: [], uses: [], ...patch };
+}
+const ids = (list: { id: string }[]) => list.map((l) => l.id);
+
+describe('levels and base order', () => {
+  it('levelRank: the first rung is 0, an unknown id ranks after every level', () => {
+    expect(levelRank(levels, 'start')).toBe(0);
+    expect(levelRank(levels, 'advanced')).toBe(3);
+    expect(levelRank(levels, 'expert')).toBe(4);
+  });
+
+  it('baseOrder: by order, then by id; the input stays as it is', () => {
+    const input = [lesson('03-c', { order: 2 }), lesson('01-a', { order: 1 }), lesson('02-b', { order: 1 })];
+    expect(ids(baseOrder(input))).toEqual(['01-a', '02-b', '03-c']);
+    expect(ids(input)).toEqual(['03-c', '01-a', '02-b']);
+  });
+
+  it('numberOf reads a lesson number like lessonNumber of the schema', () => {
+    for (const id of ['00-how-to-use', '07-a', '007-b', '120-first-photo', '9999-x']) expect(numberOf(id)).toBe(lessonNumber(id));
+    expect(numberOf('07-a')).toBe(numberOf('007-b'));
+  });
+});
+
+describe('teacherOf and learnFirst', () => {
+  const email = lesson('01-email', { level: 'everyday', teaches: ['email-address'], order: 1 });
+  const ask = lesson('05-ask', { level: 'confident', teaches: ['ask-ai'], order: 5 });
+  const askAgain = lesson('16-app', { level: 'confident', teaches: ['ask-ai', 'ai-account'], uses: ['email-address'], order: 16 });
+  const askEarly = lesson('30-early', { level: 'start', teaches: ['ask-ai'], order: 30 });
+  const photo = lesson('06-photo', { level: 'advanced', teaches: ['ai-photo'], uses: ['ask-ai'], order: 6 });
+  const doc = lesson('11-doc', {
+    level: 'advanced',
+    teaches: ['ai-explain'],
+    uses: ['ask-ai', 'ai-photo', 'ask-ai', 'ai-explain', 'nobody-teaches'],
+    order: 11,
+  });
+
+  it('the teacher is the lowest level first, then the base order', () => {
+    expect(teacherOf('ask-ai', [askAgain, ask, photo], levels)?.id).toBe('05-ask');
+    // A lower level wins over a smaller order number.
+    expect(teacherOf('ask-ai', [askAgain, ask, askEarly], levels)?.id).toBe('30-early');
+    expect(teacherOf('nobody-teaches', [ask], levels)).toBeUndefined();
+  });
+
+  it('learnFirst: the teachers of the used skills, in uses order, each once, never itself', () => {
+    const all = [email, ask, askAgain, photo, doc];
+    expect(learnFirst(doc, all, levels).map((e) => [e.skill, e.lesson.id])).toEqual([
+      ['ask-ai', '05-ask'],
+      ['ai-photo', '06-photo'],
+    ]);
+    expect(learnFirst(askAgain, all, levels).map((e) => e.lesson.id)).toEqual(['01-email']);
+    // A skill the lesson teaches itself needs nothing first.
+    expect(learnFirst({ ...photo, teaches: ['ai-photo', 'ask-ai'] }, all, levels)).toEqual([]);
+    // The same lesson twice (two skills it teaches) is offered once, for the first skill.
+    const both = lesson('40-both', { teaches: ['x', 'y'] });
+    const user = lesson('41-user', { uses: ['x', 'y'] });
+    expect(learnFirst(user, [both, user], levels)).toEqual([{ skill: 'x', lesson: both }]);
+  });
+
+  it('learnFirst offers only lessons of this build (a lesson left out is never offered)', () => {
+    expect(learnFirst(doc, [doc, photo], levels).map((e) => e.lesson.id)).toEqual(['06-photo']);
+  });
+});
+
+describe('suggestedOrder', () => {
+  it('base order, but after the lessons of the same level that teach what a lesson uses', () => {
+    const a = lesson('10-a', { level: 'advanced', uses: ['y'], order: 10 });
+    const b = lesson('11-b', { level: 'advanced', order: 11 });
+    const c = lesson('12-c', { level: 'advanced', teaches: ['y'], uses: ['x'], order: 12 });
+    const d = lesson('13-d', { level: 'advanced', teaches: ['x'], order: 13 });
+    const lower = lesson('05-low', { level: 'confident', teaches: ['z'], order: 5 });
+    const e = lesson('09-e', { level: 'advanced', uses: ['z'], order: 9 });
+    expect(ids(suggestedOrder('advanced', [a, b, c, d, e, lower], levels))).toEqual(['09-e', '11-b', '13-d', '12-c', '10-a']);
+    expect(ids(suggestedOrder('confident', [a, b, c, d, e, lower], levels))).toEqual(['05-low']);
+    expect(suggestedOrder('start', [a, b], levels)).toEqual([]);
+  });
+
+  it('a teacher at a lower level puts no constraint on the order', () => {
+    const user = lesson('01-user', { level: 'advanced', uses: ['s'], order: 1 });
+    const low = lesson('09-low', { level: 'everyday', teaches: ['s'], order: 9 });
+    const high = lesson('02-high', { level: 'advanced', teaches: ['s'], order: 2 });
+    expect(ids(suggestedOrder('advanced', [user, low, high], levels))).toEqual(['01-user', '02-high']);
+  });
+
+  it('a cycle never throws: the first in base order goes first', () => {
+    const a = lesson('01-a', { level: 'advanced', teaches: ['x'], uses: ['y'], order: 1 });
+    const b = lesson('02-b', { level: 'advanced', teaches: ['y'], uses: ['x'], order: 2 });
+    const c = lesson('03-c', { level: 'advanced', uses: ['y'], order: 3 });
+    expect(ids(suggestedOrder('advanced', [c, b, a], levels))).toEqual(['01-a', '02-b', '03-c']);
+  });
+});
+
+describe('curriculumIssues', () => {
+  const clean: CurriculumInput = {
+    lessons: [
+      lesson('00-site', { level: 'start', group: 'internet', teaches: ['this-website'] }),
+      lesson('04-scams', { level: 'start', group: 'safe', teaches: ['spot-scam'] }),
+      lesson('01-email', { level: 'everyday', group: 'talk', teaches: ['email-address'] }),
+      lesson('03-passwords', { level: 'everyday', group: 'safe', teaches: ['strong-password'], uses: ['email-address'] }),
+      lesson('05-ask', { level: 'confident', group: 'ai', 'ai-stage': 'ask', teaches: ['ask-ai'] }),
+      lesson('12-check', { level: 'confident', group: 'safe', 'ai-stage': 'ask', teaches: [], uses: ['ask-ai', 'spot-scam'] }),
+      lesson('21-browser', { level: 'advanced', group: 'safe', uses: ['ask-ai'] }),
+    ],
+    ladder,
+    tracks,
+    skills: ['this-website', 'spot-scam', 'email-address', 'strong-password', 'ask-ai'],
+    names: { 'this-website': 'a', 'spot-scam': 'b', 'email-address': 'c', 'strong-password': 'd', 'ask-ai': 'e' },
+    reference: { lang: 'en', ladder, tracks },
+    files: { levels: 'content/xx/levels.yaml', tracks: 'content/xx/groups.yaml', names: 'content/xx/skills.yaml' },
+  };
+  const run = (patch: Partial<CurriculumInput> = {}) => curriculumIssues({ ...clean, ...patch });
+  const found = (patch: Partial<CurriculumInput>, level: 'error' | 'warning' = 'error') =>
+    run(patch)
+      .filter((i) => i.level === level)
+      .map((i) => `${i.lesson ?? i.where} ${i.rule}`);
+  const withLesson = (extra: CurriculumLesson) => ({ lessons: [...clean.lessons, extra] });
+
+  it('a sound curriculum has nothing to report', () => {
+    expect(run()).toEqual([]);
+  });
+
+  it('error: an unknown level, AI stage, track or skill', () => {
+    expect(found(withLesson(lesson('30-x', { level: 'expert' })))).toEqual(['30-x level']);
+    expect(found(withLesson(lesson('30-x', { 'ai-stage': 'dream' })))).toEqual(['30-x ai-stage']);
+    expect(found(withLesson(lesson('30-x', { group: 'start' })))).toEqual(['30-x track']);
+    expect(found(withLesson(lesson('30-x', { teaches: ['typing'], uses: ['ask-aii'] })))).toEqual(['30-x skill', '30-x skill']);
+    const [unknown] = run(withLesson(lesson('30-x', { level: 'expert' })));
+    expect(unknown).toMatchObject({ where: 'level', lesson: '30-x' });
+    expect(unknown?.message).toContain('content/xx/levels.yaml (start, everyday, confident, advanced)');
+  });
+
+  it('error: skills that form a cycle (each lesson waits for the other)', () => {
+    const a = lesson('30-a', { level: 'advanced', group: 'ai', teaches: ['x-skill'], uses: ['y-skill'] });
+    const b = lesson('31-b', { level: 'advanced', group: 'ai', teaches: ['y-skill'], uses: ['x-skill'] });
+    const behind = lesson('32-c', { level: 'advanced', group: 'ai', uses: ['y-skill'] });
+    const input = { lessons: [...clean.lessons, a, b, behind], skills: [...clean.skills, 'x-skill', 'y-skill'], names: undefined };
+    expect(found(input)).toEqual(['30-a cycle', '31-b cycle']);
+    expect(run(input).find((i) => i.rule === 'cycle')?.message).toContain(
+      '30-a uses "y-skill" (taught only by 31-b); 31-b uses "x-skill" (taught only by 30-a)',
+    );
+    // A second lesson that teaches one of the skills (and waits for nothing) breaks the cycle.
+    const way = lesson('33-way', { level: 'advanced', group: 'ai', teaches: ['x-skill'] });
+    expect(found({ ...input, lessons: [...input.lessons, way] })).toEqual([]);
+  });
+
+  it('error: two lessons with one number (07-a and 007-b)', () => {
+    const issues = run({ lessons: [...clean.lessons, lesson('07-a'), lesson('007-b')] }).filter((i) => i.level === 'error');
+    expect(issues.map((i) => `${i.lesson} ${i.rule}`)).toEqual(['07-a number', '007-b number']);
+    expect(issues[0]?.message).toContain('lesson number 7 is also the number of 007-b');
+  });
+
+  it("error: level, stage or track ids other than the reference language's", () => {
+    const other = { ...ladder, levels: [...ladder.levels].reverse() };
+    expect(found({ ladder: other })).toEqual(['content/xx/levels.yaml structure']);
+    expect(found({ ladder: { ...ladder, aiStages: [{ id: 'ask' }] } })).toEqual(['content/xx/levels.yaml structure']);
+    expect(found({ tracks: [...tracks, 'work'] })).toEqual(['content/xx/groups.yaml structure']);
+    // The reference itself is not compared.
+    expect(found({ tracks: [...tracks, 'work'], reference: undefined })).toEqual([]);
+  });
+
+  it('error: a skill name for an id content/skills.yaml lacks; warning: a skill without a name', () => {
+    expect(found({ names: { ...clean.names, typing: 'Type' } })).toEqual(['content/xx/skills.yaml skill-name']);
+    const { 'ask-ai': _, ...fewer } = clean.names ?? {};
+    expect(found({ names: fewer }, 'warning')).toEqual(['content/xx/skills.yaml skill-name']);
+    // Without a file of its own the language uses the default language's names: nothing to check here.
+    expect(run({ names: undefined })).toEqual([]);
+  });
+
+  it('warning: a skill is used but no lesson teaches it', () => {
+    expect(found(withLesson(lesson('30-x', { group: 'safe', uses: ['strong-password', 'this-website'] })), 'warning')).toEqual([]);
+    const input = {
+      lessons: [...clean.lessons, lesson('30-x', { group: 'safe', uses: ['copy-paste'] })],
+      skills: [...clean.skills, 'copy-paste'],
+    };
+    expect(found({ ...input, names: undefined }, 'warning')).toEqual(['30-x skill']);
+  });
+
+  it('warning: a lesson uses a skill first taught at a higher level', () => {
+    const early = lesson('30-x', { level: 'start', group: 'safe', uses: ['ask-ai'] });
+    expect(found(withLesson(early), 'warning')).toEqual(['30-x learn-first']);
+    expect(run(withLesson(early)).find((i) => i.rule === 'learn-first')?.message).toContain('(confident, in 05-ask)');
+  });
+
+  it('warning: a level with lessons has no lesson in the safety track (not when the language has no such track)', () => {
+    const lessons = clean.lessons
+      .filter((l) => l.id !== '21-browser')
+      .concat(lesson('21-browser', { level: 'advanced', group: 'ai', uses: ['ask-ai'] }));
+    expect(found({ lessons }, 'warning')).toEqual(['content/xx/levels.yaml safety']);
+    expect(run({ lessons }).find((i) => i.rule === 'safety')?.message).toContain('"advanced"');
+    const noSafe = {
+      lessons: lessons.map((l) => ({ ...l, group: l.group === 'safe' ? 'internet' : l.group })),
+      tracks: ['internet', 'talk', 'ai'],
+    };
+    expect(found({ ...noSafe, reference: undefined }, 'warning')).toEqual([]);
+    // A level without lessons needs no safety lesson either.
+    expect(found({ lessons: clean.lessons.filter((l) => l.level !== 'advanced') }, 'warning')).toEqual([]);
+  });
+
+  it('warning: "Where do I start?" with fewer than 5 or more than 7 questions in all', () => {
+    const asked = (n: number) => ({
+      ...ladder,
+      levels: ladder.levels.map((l, i) => ({ ...l, questions: i === 0 ? [] : Array.from({ length: i === 1 ? n : 0 }, () => 'q') })),
+    });
+    expect(found({ ladder: asked(4), reference: undefined }, 'warning')).toEqual(['content/xx/levels.yaml where']);
+    expect(found({ ladder: asked(5), reference: undefined }, 'warning')).toEqual([]);
+    expect(found({ ladder: asked(7), reference: undefined }, 'warning')).toEqual([]);
+    expect(found({ ladder: asked(8), reference: undefined }, 'warning')).toEqual(['content/xx/levels.yaml where']);
+  });
+});
