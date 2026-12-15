@@ -25,7 +25,9 @@ interface Props {
 const lang = langOf(Astro.params.lang);
 const { level, before, after } = Astro.props;
 const t = makeT(lang);
-const walk = new Map((await lessonsFor(lang)).map((l, i) => [l.slug, i]));
+// The walking order of the whole site (lessons with steps), so "next for you" is the same lesson
+// in every list, and in none when it is not on this page (src/scripts/lessons.ts).
+const walk = JSON.stringify((await lessonsFor(lang)).filter((l) => !l.data.draft).map((l) => l.slug));
 const tracks = await groupsFor(lang);
 const trackOf = (id: string) => {
   const g = tracks.groups.find((x) => x.id === id);
@@ -50,9 +52,9 @@ const [nextBefore, nextAfter] = around('levels.after');
   </div>
   <section class="level-lessons" aria-labelledby="level-lessons-title">
     <h2 id="level-lessons-title">{t('levels.lessonsHere')}</h2>
-    <div data-lesson-list data-continue={t('lessons.continue', { n: '{n}' })}>
+    <div data-lesson-list data-continue={t('lessons.continue', { n: '{n}' })} data-walk={walk}>
       <ol class="lesson-list">
-        {level.lessons.map((l) => <LessonCard lesson={l} lang={lang} walk={walk.get(l.slug) ?? 0} track={trackOf(l.data.group)} />)}
+        {level.lessons.map((l) => <LessonCard lesson={l} lang={lang} track={trackOf(l.data.group)} />)}
       </ol>
     </div>
   </section>

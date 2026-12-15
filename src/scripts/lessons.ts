@@ -1,8 +1,9 @@
 /**
  * A list of lessons (by level, by topic, one level), in the browser: done lessons get the green
  * tick, started ones a "Continue from step n" key, and one lesson, the next one, gets the marker
- * key. The next one is the first unfinished lesson in the walking order of the site (data-walk),
- * so every list marks the same lesson, whatever order it shows them in.
+ * key. The next one is the first unfinished lesson in the walking order of the whole site (the
+ * list's data-walk: the ids of every lesson with steps), so every list marks the same lesson,
+ * whatever order it shows them in, and a list that does not hold it (one level) marks none.
  * A first-time visitor gets no marker at all: they came for something, and pick it themselves.
  * Lessons that only have their short version yet (drafts) have no steps to follow, so no state.
  * A lesson with steps per device (data-variants) is counted over the learner's device; when the
@@ -15,17 +16,26 @@ import { parseVariants, viewFor, viewHref } from '../lib/progress/devices';
 
 const list = document.querySelector<HTMLElement>('[data-lesson-list]');
 
+/** The ids of the site's lessons with steps, in the walking order (data-walk on the list). */
+function walkingOrder(text: string | undefined): string[] {
+  try {
+    const ids: unknown = JSON.parse(text ?? '[]');
+    return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
 function render(data: ProgressData) {
   if (!list) return;
   const progress = data.lessons;
+  const walk = walkingOrder(list.dataset.walk);
   const cards = [...list.querySelectorAll<HTMLElement>('[data-lesson-id]:not([data-draft])')];
-  const begun = cards.some((card) => {
-    const p = progress[card.dataset.lessonId ?? ''];
+  const begun = walk.some((id) => {
+    const p = Object.hasOwn(progress, id) ? progress[id] : undefined;
     return !!p && (!!p.finishedAt || p.seenSteps.length > 0);
   });
-  const walk = (card: HTMLElement) => Number(card.dataset.walk ?? 0);
-  const open = cards.filter((card) => !progress[card.dataset.lessonId ?? '']?.finishedAt);
-  const next = begun ? open.sort((a, b) => walk(a) - walk(b))[0] : undefined;
+  const next = begun ? walk.find((id) => !(Object.hasOwn(progress, id) && progress[id]?.finishedAt)) : undefined;
   for (const card of cards) {
     const p = progress[card.dataset.lessonId ?? ''];
     const go = $<HTMLAnchorElement>('[data-go]', card);
@@ -47,7 +57,7 @@ function render(data: ProgressData) {
       continue;
     }
     const started = !!p && p.seenSteps.length > 0;
-    const isNext = card === next;
+    const isNext = card.dataset.lessonId === next;
     if (started) {
       const view = viewFor(p, parseVariants(card.dataset.variants) ?? Number(card.dataset.steps));
       go.href = viewHref(base, view);

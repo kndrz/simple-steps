@@ -293,8 +293,9 @@ says "do these in order"), every card says how long it takes, its topic (icon + 
 it is for some devices only, "For: …". Done = green tick + the word "Done"; started ones say
 "Continue from step n". A card is marked "next for you" with the amber key only after the learner
 has begun something: on a first visit nothing is pushed. It is the first open lesson of the
-walking order, the same one in every list. A lesson with only its short version says "Half a
-minute. Only the short version, for now."
+walking order of the whole site, the same one in every list; a level's page that does not hold it
+marks none. A lesson with only its short version says "Half a minute. Only the short version, for
+now."
 
 **Lessons by topic** (`/lessons/topics/`): the same row on top ("By topic" marked), the tracks
 named in `content/<lang>/groups.yaml` ("Your device", "Get to know AI", "Stay safe"), each a

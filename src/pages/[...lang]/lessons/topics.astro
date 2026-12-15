@@ -19,7 +19,9 @@ export const getStaticPaths = localePaths;
 const lang = langOf(Astro.params.lang);
 const t = makeT(lang);
 const groups = await lessonGroupsFor(lang);
-const walk = new Map((await lessonsFor(lang)).map((l, i) => [l.slug, i]));
+// The walking order of the whole site (lessons with steps), so "next for you" is the same lesson
+// in every list, and in none when it is not on this page (src/scripts/lessons.ts).
+const walk = JSON.stringify((await lessonsFor(lang)).filter((l) => !l.data.draft).map((l) => l.slug));
 const ladder = await levelsFor(lang);
 const levelOf = (id: string) => {
   const level = ladder.levels.find((x) => x.id === id);
@@ -47,7 +49,7 @@ const otherLang = (l: string) => (l !== lang ? l : undefined);
       </nav>
     )
   }
-  <div data-lesson-list data-continue={t('lessons.continue', { n: '{n}' })}>
+  <div data-lesson-list data-continue={t('lessons.continue', { n: '{n}' })} data-walk={walk}>
     {
       groups.map((g) => (
         <section class="lesson-group" id={`group-${g.id}`} aria-labelledby={`group-${g.id}-title`}>
@@ -60,7 +62,7 @@ const otherLang = (l: string) => (l !== lang ? l : undefined);
           </div>
           <ol class="lesson-list">
             {g.lessons.map((l) => (
-              <LessonCard lesson={l} lang={lang} walk={walk.get(l.slug) ?? 0} level={levelOf(l.data.level)} />
+              <LessonCard lesson={l} lang={lang} level={levelOf(l.data.level)} />
             ))}
           </ol>
         </section>

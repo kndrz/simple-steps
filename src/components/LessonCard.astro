@@ -8,7 +8,6 @@
  *   data-lesson-id, data-steps, data-draft   the lesson, its number of steps, "short version only"
  *   data-variants                            a lesson with steps per device: each device's steps
  *                                            (src/lib/progress/devices.ts)
- *   data-walk                                its place in the walking order of the site ("next for you")
  *   [data-lesson-link]                       the lesson's address
  *   [data-done], [data-next], [data-go]      the states it shows: done, next for you, continue
  */
@@ -27,14 +26,12 @@ import { localeHref } from '../lib/urls';
 interface Props {
   lesson: LocalizedLesson;
   lang: string;
-  /** Place in the walking order of the site (lessonsFor). */
-  walk: number;
   /** The lesson's track, named on the card in a list that is not by track. */
   track?: Pick<Group, 'title' | 'icon'> & { lang: string };
   /** The lesson's level, named on the card in a list that is not by level. */
   level?: { title: string; lang: string };
 }
-const { lesson: l, lang, walk, track, level } = Astro.props;
+const { lesson: l, lang, track, level } = Astro.props;
 const t = makeT(lang);
 const href = localeHref(lang, 'lessons', l.slug);
 const otherLang = (x: string) => (x !== lang ? x : undefined);
@@ -50,7 +47,6 @@ const steps = variants ? (counts.size === 1 ? [...counts][0] : undefined) : l.da
   lang={l.fallback ? l.lang : undefined}
   data-lesson-id={l.slug}
   data-steps={l.data.steps.length}
-  data-walk={walk}
   data-draft={l.data.draft ? '' : undefined}
   data-variants={variants ? JSON.stringify(variants) : undefined}
 >

@@ -69,6 +69,57 @@ test('"next for you" is the same lesson in every list: the next one on the level
   await expect(page.locator('.lesson-card.is-next')).toHaveAttribute('data-lesson-id', next!);
 });
 
+/**
+ * The lessons with steps of each level, as the list by level shows them, the walking order, and per
+ * level a lesson whose step 1 is one address for every device (opening it counts as progress).
+ */
+async function playableByLevel(page: Page) {
+  await page.goto(`lessons/`);
+  const ids = (selector: string) => page.locator(selector).evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-id')!));
+  const path = await ids('.lesson-card:not([data-draft])');
+  const byLevel = new Map<string, string[]>();
+  const toOpen = new Map<string, string | undefined>();
+  for (const id of levelIds) {
+    byLevel.set(id, await ids(`#level-${id} .lesson-card:not([data-draft])`));
+    toOpen.set(id, (await ids(`#level-${id} .lesson-card:not([data-draft]):not([data-variants])`))[0]);
+  }
+  return { path, byLevel, toOpen };
+}
+
+/** On every level's page: the marker sits on `next` when the level holds it, else on no lesson. */
+async function expectMarkerOnLevels(page: Page, byLevel: Map<string, string[]>, next: string) {
+  for (const id of levelIds) {
+    await page.goto(`levels/${id}/`);
+    const marked = page.locator('.lesson-card.is-next');
+    if (byLevel.get(id)?.includes(next)) await expect(marked, id).toHaveAttribute('data-lesson-id', next);
+    else await expect(marked, id).toHaveCount(0);
+  }
+}
+
+test('"next for you" on a level page is the lesson the other lists mark, or none at all', async ({ page }) => {
+  const { path, byLevel, toOpen } = await playableByLevel(page);
+  const later = levelIds.slice(1).find((id) => toOpen.get(id));
+  test.skip(!later, 'this site has lessons with steps on one level only');
+  // Finish the guide, then open a lesson of a later level: next is still the guide's neighbour on the path.
+  await page.goto(`${guideUrl}done/`);
+  await page.goto(`lessons/${toOpen.get(later!)}/1/`);
+  const next = path.find((id) => id !== guide)!;
+  await page.goto(`lessons/`);
+  await expect(page.locator('.lesson-card.is-next')).toHaveAttribute('data-lesson-id', next);
+  await expectMarkerOnLevels(page, byLevel, next);
+});
+
+test('"next for you" on a level page counts progress made on other levels', async ({ page }) => {
+  const { path, byLevel, toOpen } = await playableByLevel(page);
+  const last = [...levelIds].reverse().find((id) => toOpen.get(id) && !byLevel.get(id)?.includes(path[0]!));
+  test.skip(!last, 'this site has lessons with steps on one level only');
+  // Progress only on a later level: the first lesson of the path is next, on its level's page too.
+  await page.goto(`lessons/${toOpen.get(last!)}/1/`);
+  await page.goto(`lessons/`);
+  await expect(page.locator('.lesson-card.is-next')).toHaveAttribute('data-lesson-id', path[0]!);
+  await expectMarkerOnLevels(page, byLevel, path[0]!);
+});
+
 test('the end of a lesson offers the next lesson on the level path', async ({ page }) => {
   await page.goto(`lessons/`);
   const path = await cardIds(page);
