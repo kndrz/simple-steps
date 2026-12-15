@@ -1,0 +1,24 @@
+# The skills lessons teach and use: ids only, shared by every language.
+# Their names are in content/<lang>/skills.yaml. A lesson lists them under "teaches:" and "uses:";
+# from that the site works out "good to know first" and a suggested order. Nothing is ever locked.
+skills:
+  - this-website
+  - email-address
+  - login-code
+  - strong-password
+  - spot-scam
+  - copy-paste
+  - ask-ai
+  - ai-limits
+  - ai-private-data
+  - choose-ai-app
+  - ai-account
+  - ai-voice
+  - ai-privacy-settings
+  - ai-second-opinion
+  - ai-photo
+  - ai-explain
+  - ai-draft
+  - ai-agent
+  - browser-extension
+  - browser-ai

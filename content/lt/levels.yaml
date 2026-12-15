@@ -1,0 +1,55 @@
+# Mokymosi lygiai – nuo pirmo laiptelio iki paskutinio – ir DI laipteliai.
+# Pamoka priskiriama lygiui eilute „level: <id>“ (o jei joje naudojamas DI – ir „ai-stage: <id>“).
+# id visose kalbose turi būti tie patys; verčiami tik žodžiai.
+#   canAlready  kam lygis skirtas: ką žmogus jau moka prieš jį
+#   ladder      kasdienis žodis žmogui, esančiam šiame lygyje (rodomas lygių puslapyje)
+#   questions   puslapio „Nuo ko pradėti?“ klausimai. Į visus atsakyta „taip“ – šis lygis tinka.
+#               Į vieną atsakyta „ne“ – tinka ankstesnis lygis. Pirmasis lygis klausimų neturi.
+levels:
+  - id: start
+    title: Pradžia
+    summary: Patys pirmieji dalykai – ši svetainė, jūsų įrenginys ir kaip atpažinti sukčius.
+    canAlready: Jau mokate įjungti savo įrenginį. To užtenka.
+    ladder: Visiškas naujokas
+  - id: everyday
+    title: Kasdien
+    summary: El. pašto adresas, prisijungimas, slaptažodžiai – tai, ko prireikia beveik kasdien.
+    canAlready: Jau mokate atsidaryti svetainę ir parašyti kelis žodžius.
+    ladder: Pradedantysis, mėgėjas
+    questions:
+      - Ar mokate atsidaryti svetainę ir joje judėti – slinkti, paspausti nuorodą, grįžti atgal?
+      - Ar mokate savo įrenginyje parašyti kelis žodžius, pavyzdžiui, vardą paieškos laukelyje?
+  - id: confident
+    title: Užtikrintai
+    summary: Pirmieji klausimai DI, kurį DI pasirinkti ir kiek juo pasitikėti.
+    canAlready: Jau mokate perskaityti savo el. laiškus ir prisijungti svetainėje.
+    ladder: Naujokas su DI
+    questions:
+      - Ar turite el. pašto adresą ir mokate atsidaryti bei perskaityti laiškus?
+      - Ar esate kur nors prisijungę su slaptažodžiu arba jums atsiųstu kodu?
+  - id: advanced
+    title: Pažengusiems
+    summary: DI kaip pagalbininkas laiškams, klientams ir dokumentams – ir DI, kuris atlieka užduotis už jus.
+    canAlready: Jau mokate užduoti klausimą DI ir pasitikrinate, ką jis atsako.
+    ladder: Žinovas, o vėliau – tikras užklausų meistras
+    questions:
+      - Ar esate uždavę klausimą dirbtiniam intelektui (DI) ir gavę naudingą atsakymą?
+      - Ar pasitikrinate, ką DI pasako, prieš tuo pasikliaudami?
+
+# DI laipteliai: kad ir apie ką būtų pamoka, įgūdžiai su DI auga tokia tvarka.
+aiStages:
+  - id: understand
+    title: Suprasti
+    summary: Kas yra DI, kur jis klysta ir ko jam nesakyti.
+  - id: ask
+    title: Klausti
+    summary: Paprastais žodžiais užduoti klausimą ir gauti naudingą atsakymą.
+  - id: check
+    title: Tikrinti
+    summary: Patikrinti atsakymą prieš juo pasikliaujant.
+  - id: create
+    title: Kurti
+    summary: Ką nors su juo sukurti – žinutę, laišką, kainos pasiūlymą.
+  - id: delegate
+    title: Pavesti
+    summary: Leisti jam atlikti užduotį, o paskutinį žodį tarti pačiam.

@@ -1,0 +1,22 @@
+# The name of each skill of content/skills.yaml: what a learner can do, starting with a verb.
+names:
+  this-website: Find your way around this website
+  email-address: Have an email address of your own
+  login-code: Log in with a code sent to your email
+  strong-password: Make a password that is hard to guess
+  spot-scam: Spot a scam
+  copy-paste: Copy a text and paste it somewhere else
+  ask-ai: Ask AI a question
+  ai-limits: Know where AI gets things wrong
+  ai-private-data: Know what not to tell AI
+  choose-ai-app: Choose an AI assistant
+  ai-account: Set up an AI app
+  ai-voice: Talk to AI by voice
+  ai-privacy-settings: Decide what an AI app keeps about you
+  ai-second-opinion: Check a strange message with AI
+  ai-photo: Show AI a photo and ask about it
+  ai-explain: Ask AI to explain a text in plain words
+  ai-draft: Write a message or a letter with AI
+  ai-agent: Know what an AI agent is and when to let it act
+  browser-extension: Add and remove a browser extension
+  browser-ai: See what AI in your browser can read, and stop it

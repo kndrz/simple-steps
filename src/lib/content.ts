@@ -1,5 +1,5 @@
 /**
- * Lessons, their groups and pages per language, with fallback: a lesson that is not translated yet
+ * Lessons, their tracks (groups), levels, skills and pages per language, with fallback: a lesson that is not translated yet
  * is shown from the default language, else from another published language (marked so, with the
  * right lang attribute). Lessons and pages that are not `published` exist only in `npm run dev` and
  * preview builds (SHOW_DRAFTS=true); a draft translation falls back like a missing one. One
@@ -17,7 +17,7 @@ import { resolveContentLinks } from './links';
 import { markdown } from './markdown';
 import { renderTemplate } from './template';
 import { localeHref } from './urls';
-import type { Group, Lesson } from './schema';
+import type { AiStage, Group, Lesson, Level } from './schema';
 
 interface Localized<T> {
   slug: string;
@@ -119,18 +119,73 @@ export interface LocalizedGroups {
   source: string;
 }
 
+/** The languages whose files stand in for `lang`'s, in order: its own, the default language's, then the others (as for lessons). */
+function fallbackOrder(lang: string): string[] {
+  const config = loadConfig();
+  return [...new Set([lang, config.defaultLocale, ...config.locales])];
+}
+
+/** "lt/groups" → "lt" */
+const langOfEntry = (id: string) => id.split('/')[0] ?? '';
+
 /**
- * The groups of the lessons list, in order: content/<lang>/groups.yaml, else the default
+ * The tracks (topics) of the lessons list, in order: content/<lang>/groups.yaml, else the default
  * language's, else any other language's (the same fallback order as lessons).
  */
 export async function groupsFor(lang: string): Promise<LocalizedGroups> {
-  const config = loadConfig();
-  const files = new Map((await getCollection('groups')).map((e) => [e.id.split('/')[0], e.data.groups]));
-  const order = [...new Set([lang, config.defaultLocale, ...config.locales])];
-  const from = order.find((l) => files.has(l)) ?? lang;
+  const files = new Map((await getCollection('groups')).map((e) => [langOfEntry(e.id), e.data.groups]));
+  const from = fallbackOrder(lang).find((l) => files.has(l)) ?? lang;
   const groups = files.get(from);
-  if (!groups) throw new Error(`content/${lang}/groups.yaml is missing: it names the groups of the lessons list`);
+  if (!groups) throw new Error(`content/${lang}/groups.yaml is missing: it names the tracks of the lessons list`);
   return { groups, lang: from, source: `content/${from}/groups.yaml` };
+}
+
+export interface LocalizedLevels {
+  /** From the first rung to the last. */
+  levels: Level[];
+  /** The rungs of the AI ladder, in order. */
+  aiStages: AiStage[];
+  /** Language the words are actually in. */
+  lang: string;
+  source: string;
+}
+
+/**
+ * The levels and the AI ladder: content/<lang>/levels.yaml, else the default language's, else any
+ * other language's (as for tracks).
+ */
+export async function levelsFor(lang: string): Promise<LocalizedLevels> {
+  const files = new Map((await getCollection('levels')).map((e) => [langOfEntry(e.id), e.data]));
+  const from = fallbackOrder(lang).find((l) => files.has(l)) ?? lang;
+  const data = files.get(from);
+  if (!data) throw new Error(`content/${lang}/levels.yaml is missing: it names the levels of the lessons`);
+  return { levels: data.levels, aiStages: data.aiStages, lang: from, source: `content/${from}/levels.yaml` };
+}
+
+/** The skills lessons teach and use (content/skills.yaml), as ids every language shares. Empty when a site has none. */
+export async function skillIds(): Promise<string[]> {
+  return (await getCollection('skills')).flatMap((e) => e.data.skills);
+}
+
+export interface SkillName {
+  name: string;
+  /** Language the name is in (differs from the page language on fallback). */
+  lang: string;
+}
+
+/**
+ * The name of every skill of content/skills.yaml in a language: from content/<lang>/skills.yaml,
+ * else the default language's name, else another language's, else the id itself.
+ */
+export async function skillNamesFor(lang: string): Promise<Record<string, SkillName>> {
+  const files = new Map((await getCollection('skillNames')).map((e) => [langOfEntry(e.id), e.data.names]));
+  const order = fallbackOrder(lang);
+  const names: Record<string, SkillName> = {};
+  for (const id of await skillIds()) {
+    const from = order.find((l) => files.get(l)?.[id]);
+    names[id] = { name: (from && files.get(from)?.[id]) || id, lang: from ?? lang };
+  }
+  return names;
 }
 
 /** Every lesson in the order of the lessons list: group by group, then by `order`. */

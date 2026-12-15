@@ -1,17 +1,20 @@
-/** Every content file: valid schema, ids match folder names, groups exist, placeholders resolve, media exists. */
+/** Every content file: valid schema, ids match folder names, tracks and levels exist, placeholders resolve, media exists. */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { parseConfig } from '../../src/lib/config';
 import { templateContext } from '../../src/lib/i18n';
-import { groupsSchema, lessonSchema, pageSchema } from '../../src/lib/schema';
+import { groupsSchema, lessonSchema, levelsSchema, pageSchema, skillNamesSchema, skillsSchema } from '../../src/lib/schema';
 import { renderTemplate } from '../../src/lib/template';
 import { lessonFile, lessonIds } from '../../scripts/lib/lessons';
 import { parseWords } from '../../src/lib/words';
 
 const config = parseConfig(readFileSync('site.config.yaml', 'utf8'));
 const withSync = { ...config, features: { ...config.features, progressSync: true, emailCodeLogin: true } };
-const langs = readdirSync('content');
+/** Language folders only: content/ also holds files every language shares (skills.yaml). */
+const langs = readdirSync('content', { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name);
 
 function read(path: string) {
   const text = readFileSync(path, 'utf8');
@@ -29,6 +32,9 @@ const files = (lang: string, kind: string) =>
       : [];
 
 const groupsOf = (lang: string) => groupsSchema.parse(parse(readFileSync(`content/${lang}/groups.yaml`, 'utf8'))).groups;
+const levelsOf = (lang: string) => levelsSchema.parse(parse(readFileSync(`content/${lang}/levels.yaml`, 'utf8')));
+const skillNamesOf = (lang: string) => skillNamesSchema.parse(parse(readFileSync(`content/${lang}/skills.yaml`, 'utf8'))).names;
+const skills = skillsSchema.parse(parse(readFileSync('content/skills.yaml', 'utf8'))).skills;
 
 describe.each(langs)('content/%s', (lang) => {
   it('has a UI strings file', () => {
@@ -51,6 +57,16 @@ describe.each(langs)('content/%s', (lang) => {
         }
       }
     }
+  });
+
+  it('levels, the AI ladder and the skill names are valid; every name belongs to a skill of content/skills.yaml', () => {
+    const { levels, aiStages } = levelsOf(lang);
+    expect(levels.length).toBeGreaterThan(0);
+    expect(aiStages.length).toBeGreaterThan(0);
+    const names = skillNamesOf(lang);
+    for (const id of Object.keys(names)) expect(skills, `content/${lang}/skills.yaml: ${id}`).toContain(id);
+    // Upstream names every skill in every language (a fork may leave some out: they fall back).
+    for (const id of skills) expect(names[id], `content/${lang}/skills.yaml has no name for ${id}`).toBeTruthy();
   });
 
   it("lesson media come from this language's folders (or shared ones)", () => {
@@ -119,6 +135,8 @@ describe.each(langs)('content/%s', (lang) => {
     const texts = [
       ...['lessons', 'pages'].flatMap((kind) => files(lang, kind).map((f) => `content/${lang}/${kind}/${f}`)),
       `content/${lang}/groups.yaml`,
+      `content/${lang}/levels.yaml`,
+      `content/${lang}/skills.yaml`,
       `locales/${lang}.json`,
     ];
     for (const path of texts) {
@@ -178,12 +196,25 @@ describe('fork rules', () => {
     }
   });
 
+  it('upstream has four levels and five AI stages, with the same ids in every language', () => {
+    // The schema takes any ids (a fork may have other levels); these are the ones the lessons here use.
+    for (const lang of langs) {
+      const { levels, aiStages } = levelsOf(lang);
+      expect(levels.map((l) => l.id)).toEqual(['start', 'everyday', 'confident', 'advanced']);
+      expect(aiStages.map((s) => s.id)).toEqual(['understand', 'ask', 'check', 'create', 'delegate']);
+      // "Where do I start?": one question per page, 5 to 7 in all.
+      const questions = levels.flatMap((l) => l.questions);
+      expect(questions.length).toBeGreaterThanOrEqual(5);
+      expect(questions.length).toBeLessThanOrEqual(7);
+    }
+  });
+
   it('en content (the fork template) is country-neutral', () => {
     const lt = /[ąčęėįšųūžĄČĘĖĮŠŲŪŽ]|lithuan|lietuv|\bvdai\b|sodra/i;
     for (const kind of ['lessons', 'pages']) {
       for (const f of files('en', kind)) expect(read(`content/en/${kind}/${f}`).text, f).not.toMatch(lt);
     }
-    expect(readFileSync('content/en/groups.yaml', 'utf8')).not.toMatch(lt);
+    for (const f of ['groups.yaml', 'levels.yaml', 'skills.yaml']) expect(readFileSync(`content/en/${f}`, 'utf8'), f).not.toMatch(lt);
     for (const f of readdirSync('content/en/emails')) expect(readFileSync(`content/en/emails/${f}`, 'utf8'), f).not.toMatch(lt);
     expect(readFileSync('locales/en.json', 'utf8')).not.toMatch(lt);
   });

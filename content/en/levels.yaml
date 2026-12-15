@@ -1,0 +1,55 @@
+# The levels of the curriculum, from the first rung to the last, and the rungs of the AI ladder.
+# A lesson joins a level with "level: <id>" in its front matter (and, when it uses AI, "ai-stage: <id>").
+# Keep the ids the same in every language; translate the words.
+#   canAlready  who the level is for: what a learner can do before it
+#   ladder      an everyday word for someone at this level (shown on the levels page)
+#   questions   the yes/no questions of "Where do I start?". "Yes" to all of them: this level fits.
+#               "No" to one: the level before it. The first level has none.
+levels:
+  - id: start
+    title: Start
+    summary: 'The very first things: this website, your device, and how to spot a scam.'
+    canAlready: You can already switch your device on. That is enough.
+    ladder: Complete beginner
+  - id: everyday
+    title: Everyday
+    summary: 'An email address, logging in, passwords: what most days ask for.'
+    canAlready: You can already open a website and type a few words.
+    ladder: Beginner, amateur
+    questions:
+      - 'Can you open a website and move around it: scroll, press a link, go back?'
+      - Can you type a few words on your device, for example a name into a search box?
+  - id: confident
+    title: Confident
+    summary: Your first questions to AI, which AI to choose, and how far to trust it.
+    canAlready: You can already read your email and log in to a website.
+    ladder: Novice with AI
+    questions:
+      - Do you have an email address that you can open and read?
+      - Have you logged in somewhere with a password or with a code sent to you?
+  - id: advanced
+    title: Advanced
+    summary: AI as a helper with letters, clients and documents, and AI that does tasks for you.
+    canAlready: You can already ask AI a question, and you check what it answers.
+    ladder: Expert, then full prompter
+    questions:
+      - Have you asked an AI assistant a question and got a useful answer?
+      - Do you check what AI tells you before you rely on it?
+
+# The AI ladder: skills with AI grow in this order, whatever the lesson is about.
+aiStages:
+  - id: understand
+    title: Understand
+    summary: What AI is, where it gets things wrong, and what not to tell it.
+  - id: ask
+    title: Ask
+    summary: Put a question in plain words and get a useful answer.
+  - id: check
+    title: Check
+    summary: Test an answer before you rely on it.
+  - id: create
+    title: Create
+    summary: 'Make something with it: a message, a letter, a price quote.'
+  - id: delegate
+    title: Delegate
+    summary: Let it do a task for you, and keep the last word yourself.
