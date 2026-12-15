@@ -196,7 +196,7 @@ Every lesson has a place in two lists, and says what it teaches:
   suggested in an order where that lesson comes first. Nothing is ever locked.
 - **Devices** (`platforms:`, a step's `only:`): left out, the lesson works on any device. A step
   that differs by device is written once per device, each with its own picture and an
-  `only: [android]` line.
+  `only: [android]` line ([One lesson, several devices](#one-lesson-several-devices)).
 
 These are ids, the same in every language: a translator never changes them, and changing them
 never marks a translation outdated. `npm run lessons:check` checks them (below) and the build
@@ -204,6 +204,54 @@ refuses a published lesson with an unknown level, stage, track or skill. A branc
 before these fields: `npm run migrate:curriculum` adds them (this project's lessons get theirs; a
 fork's own lessons get `beginner` → `everyday`, `intermediate` → `confident`, `teaches: []`, and
 the retired `start` group becomes `internet`).
+
+### One lesson, several devices
+
+When the way differs a little from one device to another (the setting is in another place on an
+iPhone than on an Android phone), keep one lesson and write the step that differs once per device:
+
+```yaml
+platforms: [android, iphone]   # the devices of this lesson, ids from locales/<lang>.json › platforms
+steps:
+  - title: Open Settings       # 1: for every device (no only: line)
+  - title: Find Display        # 2: for every device
+  - title: Open Text size      # 3: for every device
+  - title: Press Display & Brightness
+    only: [iphone]             # 4: on an iPhone only
+    image: { src: media/en/<id>/4.webp, alt: … }
+  - title: Press Display
+    only: [android]            # 5: on an Android phone only
+    image: { src: media/en/<id>/5.webp, alt: … }
+  - title: Check the new size  # 6: for every device
+```
+
+- **Each variant is a step of its own**, with its own title, text and picture of that device's
+  screen. A picture is named by the step's place in the lesson like any other (`4.webp`, `5.webp`),
+  so capture scripts, translations and the media name check work as before
+  (`cap.lessonUrl(4, 'iphone')` opens step 4 on an iPhone, [CAPTURE.md](CAPTURE.md)).
+- **What the learner sees:** the lesson's first page asks "Which device do you have?" (one link per
+  device, after the short version). Then only that device's steps: the steps without `only:` and the
+  ones whose `only:` names it, counted from 1 ("Step 4 of 5" on an iPhone above). Lists, home and
+  "My progress" count the same way. Nothing about the device is stored: it is in the address.
+- **The addresses:**
+
+  | Address | What it shows |
+  |---|---|
+  | `/lessons/<id>/` | the lesson's first page with the device question |
+  | `/lessons/<id>/iphone/` | the first page for an iPhone: its steps, "Steps for: iPhone" |
+  | `/lessons/<id>/iphone/6/` | step 6 of the lesson on an iPhone: the number stays the step's place in the lesson |
+  | `/lessons/<id>/iphone/done/`, `/iphone/print/` | the end and the print sheet for an iPhone |
+  | `/lessons/<id>/4/`, `/lessons/<id>/print/` | the device question again; its links open that step (or the nearest earlier one) on each device |
+
+  `/lessons/<id>/android/4/` does not exist (step 4 is for iPhone only). A
+  `[link to a step](lesson:<id>/4)` opens the question, so link to the lesson rather than a step of it.
+- **Rules** (the build and `lessons:check` refuse the rest): `only:` names devices from the lesson's
+  `platforms:`; every device keeps steps to follow; a step for some devices only has a picture or
+  clip of its own. `only:` naming every device is a hint (leave the line out), as is one picture
+  shown for two different devices. Two look-alike steps for one device are fine.
+- **Same in every language:** `platforms:` and `only:` are ids, never translated (rule `structure`).
+- **Only one way for everyone?** Then no `only:` at all: a lesson for some devices only just has
+  `platforms:` (it says "For: …" under its title).
 
 ### Translation-ready checklist
 
@@ -286,6 +334,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | `explain:` that the default language has and a translation lacks (or the other way round), or with another drawing | |
 | a `level`, `ai-stage`, `group` or skill id that does not exist; skills that form a cycle (two lessons each waiting for the other); two lessons with one number (`07-a`, `007-b`) | a skill used but taught by no lesson, or first taught at a higher level; a skill without a name in a language |
 | `level`, `ai-stage`, `teaches`, `uses`, `platforms` or a step's `only` that differ from the default language; level, stage or track ids that differ from it | a level with lessons but none in the track `safe`; "Where do I start?" with fewer than 5 or more than 7 questions |
+| a step for some devices only (`only:`) without a picture or clip of its own ([several devices](#one-lesson-several-devices)) | `only:` naming every device of the lesson; one picture shown on steps for different devices |
 
 For drafts the errors are listed as reminders. For `published` lessons they fail the gate,
 and the build itself refuses to publish them (so no host can serve a broken lesson).

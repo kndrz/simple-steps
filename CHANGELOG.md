@@ -16,6 +16,13 @@ forks should read **Changed** and **Removed** before pulling).
   says its level, the devices it is for ("For: …") and "Good to know first". The slugs `levels`,
   `where` and `topics` are taken by routes. Forks: translate the new `lessons.*`, `levels.*`,
   `where.*` and `platforms.*` strings in `locales/<lang>.json`.
+- **One lesson, several devices.** A lesson whose steps differ a little per device (`only:` on a
+  step) asks "Which device do you have?" on its first page, then shows only that device's steps,
+  counted from 1, at `/lessons/<id>/<device>/…`; a step address without a device asks the question.
+  The device is in the address only: nothing new is stored. Lists, home, "My progress" and the
+  progress card count the learner's device. `lessons:check` wants a picture of its own on each
+  device's step; `npm run devices-e2e` (part of the gate) tests two test lessons in a scratch copy.
+  Forks: translate the new `devices.*` strings in `locales/<lang>.json`.
 - Lessons 20 (browser extensions: check the maker, the reviews and what it asks for; pin, remove,
   warning signs) and 21 (AI in the browser: what the built-in AI of Edge and Chrome reads, where it
   has no place, agents and their stop button, how to switch it off), in Lithuanian and English, in

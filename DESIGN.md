@@ -229,6 +229,33 @@ lesson whose steps are not written yet (`draft: true`) shows its short version, 
 a plain key to the next lesson, a link back to the list and "Good to know first"; it has no
 player, end or print page, so nobody lands on an empty step.
 
+**One lesson, several devices** (a lesson whose steps differ a little per device, `only:` on a
+step; `docs/LESSONS.md`). The device is chosen by the address alone (`/lessons/<id>/iphone/`),
+never stored, so a shared link or a bookmark opens the same steps for anyone.
+- **The question, on the lesson's first page:** where the giant key would be, a heading "Which
+  device do you have?" and one plain link per device, stacked in one column, each a big card with
+  the device's full name ("iPhone or iPad"). Words only, no logos; no amber key, the learner picks.
+  The short version stays above it: someone who only came for the answer never has to choose.
+  The number of steps shows only when it is the same on every device; the list of steps waits for
+  the device's page. With JavaScript, the device the learner used before (when their finished
+  steps tell it) moves to the top and says "You were here last time"; nothing jumps on its own.
+- **The device's first page** (`/lessons/<id>/<device>/`): the same first page with "Steps for:
+  iPhone" under the title and a plain link under it, "Not your device? Choose another", back to the
+  question. The giant key, the step count, "Continue from step n" and the list of steps are the
+  device's own.
+- **Player, end, print on a device:** the same screens, counted over that device's steps only:
+  "Step 4 of 5" and five stones even when the lesson has six entries. The address keeps the step's
+  place in the lesson (`/iphone/6/` is the fifth step on an iPhone), so a step number never changes
+  meaning. "Next lesson" keeps the device when the next lesson also has steps per device. The
+  print sheet says "Steps for: iPhone" and numbers its steps 1 to 5.
+- **A step address without a device** (`/lessons/<id>/4/`, an old link, or `/print/`): the same
+  question on a page of its own ("Which device do you have?", the lesson's name above it), whose
+  links open that step (or the nearest earlier one) on the chosen device. Plain links: it works
+  without JavaScript.
+- **Lists, home, "My progress", the progress card:** "Continue from step n", "n of total" and Done
+  count the learner's device. When the finished steps cannot tell which device (only common steps
+  so far), the link opens the question instead of guessing.
+
 **"Explain it simply"** (a lesson or a step with `explain:`): one plain key with the `shapes` icon,
 at the foot of the short version's sheet (on a step: under its text). It opens a sheet named "Put
 simply": one drawing, the same idea in 2 to 4 everyday sentences, and an amber "Close the
