@@ -11,25 +11,30 @@ const pages = builtPages();
 const draft = draftLesson();
 const explain = explainPages();
 
-/** The screens a learner really uses; the long tail of pages shares their templates. */
+/**
+ * The screens a learner really uses; the long tail of pages shares their templates. A set, because
+ * one page can be two of these at once (the guide lesson has an "Explain it simply" key too).
+ */
 const mainScreens = [
-  ``,
-  ...(config.start ? [`start/`] : []),
-  `lessons/`,
-  guideUrl,
-  ...(draft ? [`lessons/${draft}/`] : []),
-  `${guideUrl}${guideStepWith('data-zoom')}/`,
-  `${guideUrl}${guideStepWith('<video')}/`,
-  `${guideUrl}done/`,
-  `${guideUrl}print/`,
-  // A lesson with an "Explain it simply" key under its short version, and a step with one.
-  ...(explain.cover ? [explain.cover] : []),
-  ...(explain.step ? [explain.step] : []),
-  `who/`,
-  `progress/`,
-  `card/`,
-  `restore/`,
-  `privacy/`,
+  ...new Set([
+    ``,
+    ...(config.start ? [`start/`] : []),
+    `lessons/`,
+    guideUrl,
+    ...(draft ? [`lessons/${draft}/`] : []),
+    `${guideUrl}${guideStepWith('data-zoom')}/`,
+    `${guideUrl}${guideStepWith('<video')}/`,
+    `${guideUrl}done/`,
+    `${guideUrl}print/`,
+    // A lesson with an "Explain it simply" key under its short version, and a step with one.
+    ...(explain.cover ? [explain.cover] : []),
+    ...(explain.step ? [explain.step] : []),
+    `who/`,
+    `progress/`,
+    `card/`,
+    `restore/`,
+    `privacy/`,
+  ]),
 ];
 
 async function axe(page: Page) {
