@@ -313,6 +313,99 @@ steps:
 - **Only one way for everyone?** Then no `only:` at all: a lesson for some devices only just has
   `platforms:` (it says "For: …" under its title).
 
+### Try it and Check yourself
+
+A lesson can let the learner practise on a screen of our own before they do it for real, and ask
+two or three questions at the end. Both live in an optional file next to the lesson,
+`content/<lang>/lessons/<id>/practice.yaml`; the lesson's own file does not change.
+
+<img src="screenshots/try-it-phone-light.png" alt="A phone with a look-alike search page under a step: results, the first one labelled as an ad; under the screen the answer after pressing the ad: Not there yet, this one is marked as paid for, pick a result below." width="260"> <img src="screenshots/try-it-check-phone-light.png" alt="A phone with Check yourself: a question with a drawing of search results, the right answer open with Right and why, and a wrong one." width="260">
+
+**Try it** puts a look-alike screen (`screen:`) under one step (`step:`) and asks for a few things
+on it, one at a time: press a part (`tap`), type into a field (`type`, in our own field under the
+screen) or pick one of two to four answers (`choose`). A right answer says so and moves on; a wrong
+one says where to look; **Show me a hint** says it and rings the part. Nothing is counted, stored
+or sent, and nothing moves by itself. Without JavaScript the block is hidden and the step works as
+before, so write the step text as if the screen were not there.
+
+```yaml
+try:
+  step: 6                       # the step whose page shows the screen
+  screen: search                # browser, search, app-store, phone-home or settings
+  words:                        # every word on the screen (the screen's own list, below)
+    address: search.example     # made-up addresses: <something>.example
+    placeholder: Search
+    button: Search
+    results:
+      - { id: pots, ad: Sponsored, title: Soup pots at half price, address: shop.example }
+      - id: vegetable
+        title: Easy vegetable soup
+        address: recipes.example/vegetable-soup
+        page: { title: Easy vegetable soup, lines: [1. Cut the vegetables., 2. Boil for 20 minutes.] }
+  tasks:                        # 1 to 8
+    - do: tap
+      target: address           # a part of the screen, or an id from words:
+      show: home                # the state the screen is in for this task
+      ask: Press the address bar at the top.
+      wrong:                    # a wrong part that needs words of its own (optional)
+        search-box: That box works too. Here, use the address bar at the very top.
+      feedback:
+        right: The address bar is ready. Now you can type.
+        again: The address bar is the long bar at the very top.   # where to look, never just "wrong"
+        hint: It is the bar at the top that shows search.example.
+    - do: type
+      target: address           # a field: it shows what is typed
+      accept: [soup recipe, recipe for soup]   # what counts; case, accents, spaces don't matter
+      typos: true               # false for a web address: one wrong letter opens another site
+      ask: Type **soup recipe**, then press Enter.
+      feedback: { right: The results appear., again: …, hint: …, close: … }  # close: a letter or two off
+    - do: tap
+      target: [vegetable]       # several ids: any of them is right
+      show: results
+      ask: Open a recipe. Skip the ad.
+      wrong: { pots: That one says **Sponsored**. Pick a result below it. }
+      feedback: { right: …, again: …, hint: … }
+  done: { text: You found a recipe and skipped the ad., show: page }
+
+check:                          # "Check yourself": 2 or 3 questions
+  - question: Why skip the first result in this picture?
+    image: { src: media/shared/search/results.svg, alt: … }
+    answers:                    # 2 to 4; at least one right and one not
+      - { text: It is an ad. Someone paid to put it first., right: true, why: … }
+      - { text: It is the best recipe., why: The first place of an ad is bought, not earned. }
+```
+
+The screens, their parts (what a task may name besides the ids in `words:`) and their states:
+
+| `screen:` | Parts | Fields (`type`) | States (`show:`) | `words:` |
+|---|---|---|---|---|
+| `browser` | back, address, reload, menu, link ids | address | the page ids | `pages:` id, address, title, lines, links |
+| `search` | back, address, search-box, search-button, result ids | address, search-box | home, results, page | address, placeholder, button, results (an ad has `ad:`, its label) |
+| `app-store` | search-box, search-button, open, app ids (their Install key) | search-box | home, results, installing, installed, opened | store, placeholder, install, open, installing, apps (icon, maker, `ad:`) |
+| `phone-home` | app ids | none | home, opened | time, apps (2 to 16, each with an icon) |
+| `settings` | back, row ids (a row with `switch:` flips when it is the right answer) | none | the page ids | `pages:` id, title, rows (icon, value, switch) |
+
+Icons are names from `src/lib/practice.ts` (`PRACTICE_ICONS`): plain shapes, never an app's logo.
+A screen shows the state of the item pressed last (the recipe opened, the app installed).
+
+- **Practise what the step just taught, in its words.** The same buttons, the same order. One
+  screen per lesson, on the step that says "practise here"; then a step "do it for real".
+- **Look-alike, not a copy.** No logos, no company names, made-up addresses (`….example`). The
+  screen is ours and every word on it is in the file, so a translator translates it like a step.
+- **Feedback says where to look.** `again:` points at the place ("the long bar at the very top"),
+  `hint:` nearly gives the answer. A part that is a typical mistake (an ad, a look-alike key) gets
+  words of its own under `wrong:`.
+- **No links** in a practice text (it never leads anywhere), plain short sentences like the steps.
+- **Check yourself** questions are about the lesson's main point, with a picture where it helps.
+  They open as a page from the lesson's end (`/lessons/<id>/check/`); each answer unfolds "Right."
+  or "Not this one." and `why:`. No score.
+- **Rules** (`lessons:check` rule `practice` and the build refuse the rest): the step exists, a task
+  names parts and states the screen has, typing goes into a field, a choice has a right and a wrong
+  answer; fewer or more than 2 to 3 questions is a hint. Every language has the same `practice.yaml`
+  apart from the words (rule `structure`).
+- **Not in v1:** a mock AI chat box and pressable spots over other companies' screenshots
+  ([decisions](decisions/DECISIONS.md)).
+
 ### Translation-ready checklist
 
 A lesson is written once and then lives in many languages and countries: a translator copies
@@ -326,6 +419,9 @@ check what a machine can):
 - [ ] **Same explanations.** Where the default language has `explain:` (on the lesson or on a
   step), every language has it, with the same `image`; `alt` and `lines` are translated.
   `lessons:check` (rule `structure`) checks this.
+- [ ] **Same practice.** Where the default language has a `practice.yaml`, every language has it
+  with the same screen, step, ids, tasks, states and right answers; the words are translated
+  (`accept:` lists what people of that language type). `lessons:check` (rule `structure`) checks this.
 - [ ] **Same media file names.** A step's picture is `<step>.webp` (clip: `<step>.mp4`, `.webm`,
   `.vtt`, `-poster.webp`) in every language; only the folder differs (`media/<lang>/`,
   `third-party/<lang>/`). A unit test checks the names.

@@ -192,7 +192,9 @@ Added for this site (library candidates): `zoom-in`, `zoom-out`, `printer`, `rot
 its drawings), `chart-no-axes-column-increasing` (a level: bars that grow), `layout-grid` (the
 list by topic), `signpost` ("Where do I start?"), `monitor-smartphone` (the devices a lesson is
 for), and the pictures a lesson group can ask for in `groups.yaml`: `door-open` (start), `wrench`
-(work), `shield-check` (safety).
+(work), `shield-check` (safety), `pointer` ("Try it": a hand that presses), `list-checks` ("Check
+yourself"). Inside a "Try it" look-alike screen, apps and settings rows get plain pictures from a
+fixed list (`PRACTICE_ICONS` in `src/lib/practice.ts`), never an app's logo.
 Arrows flip in right-to-left languages (`.icon-dir`). Icons are decorative (`aria-hidden`); the
 word next to them is the name.
 
@@ -337,6 +339,27 @@ picks, nothing is pushed.
 first: "No, keep" comes first, "Yes, remove" is the only red-outlined key on the site. Stays on the device.
 
 **Print:** each step with a box to tick by pen, the picture and the tips, black on white.
+
+**Try it** (under one step's text, `practice.yaml`): the heading "Try it" with a pointing hand,
+one line, then the task ("Task 1 of 3" and what to do, in bold weight) **above** the screen, so it
+is read first. The screen is ours: a browser window or a phone in a plain ink frame, its parts
+drawn like the app they stand for (thin outlines, pill-shaped fields, underlined blue result
+titles, an ad marked by its own word), not like our keys: no bottom edge, no amber. That is the
+one place where a pressable thing does not look like our key, because it is a picture of another
+app that the learner may press; every part is still a real button with a name and at least 48px.
+Under the screen: the answer (green with a tick for right, grey for "not there yet", blue with a
+lightbulb for the hint), our own field with an **Enter** key for typing, two to four answer keys
+for a choice, and the plain key **Show me a hint**, which also rings the part with the marker
+(amber with an ink line, as on the drawings). At the end: "Practice finished." and **Practise
+again**. A field being typed into shows a still caret; nothing blinks or slides. On a narrow frame
+or with big text the address bar moves under the browser's keys. No amber key in the block: Next
+stays the one amber key of the step.
+
+**Check yourself** (`/lessons/<id>/check/`, a plain key on the lesson's end page): two or three
+questions, each with "Question 1 of 3", a picture, and the answers as full-width plain keys. A key
+opens its verdict under it: a tick and "Right." in green, or a cross and "Not this one." in grey,
+with one line why. The learner may open every answer; no score, nothing remembered. The amber key
+is the next lesson.
 
 ## Explain-simply illustrations
 
@@ -513,6 +536,7 @@ explanation's lines were tightened: English lines were mostly 15 to 20 words, no
 1. One amber key per screen. If two things look equally important, one of them is not.
 2. A new control is a key (`.button`, `.choice`, `.lesson-card`, `.tick`, `.who-tile`) or an
    underlined link. Never a bare icon, never hover-only, never a hamburger, never a carousel.
+   (The one exception: the parts of a "Try it" look-alike screen look like the app they copy.)
 3. Words first: every icon has a label; every state has a word (Done, Next for you, Learning now).
 4. Same thing, same place, same name. A key's label is the name the lesson text uses for it.
 5. Sizes in `rem`, widths by `min-height` / `max-width`, never a fixed height around text.

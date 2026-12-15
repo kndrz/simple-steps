@@ -15,6 +15,7 @@ npm run i18n:status                    # per language: what is missing, draft or
 |---|---|---|
 | `locales/<lang>.json` | Buttons, menus, short texts | Copy `en.json`. Keep the keys, translate the values. Keep `{n}`, `{total}`, `{title}`, `{name}`, `{level}`, `{device}`, `{devices}` as they are, and keep `\u00a0` (a space that does not break the line, so "Step 3" stays together). |
 | `content/<lang>/lessons/<id>/index.md` | One lesson | Keep the folder name, `id:`, `order:`, `group:`, `level:`, `ai-stage:`, `teaches:`, `uses:`, `platforms:` and `needs:` (and a step's `only:`), the number and order of the steps and the file names of the pictures. Translate `title`, `summary`, every line under `short:` (the short version, 3 to 5 lines), each step's `title`, `text`, `tip`, `warning`, `alt`. Leave `confirm: false` as it is (it hides the "I did it" tick on steps with nothing to do). Leave `translatedFrom` as it is. `reviewed:` (only some lessons have it) is the day the facts were last checked: set it to the day **you** checked them for your language and country ([Keeping facts fresh](LESSONS.md#keeping-facts-fresh)). `draft: true` means the steps are not written yet: only the short version is shown (not the same as `status: draft`). When the lesson is translated and checked, change `status: draft` to `status: published` (see [LESSONS.md](LESSONS.md)). |
+| `content/<lang>/lessons/<id>/practice.yaml` | "Try it" and "Check yourself" (some lessons) | Translate the words; keep every id, `screen:`, `step:`, `do:`, `target:`, `show:`, `icon:`, `right:`, `typos:`, `switch:` and the picture paths. See [Try it and Check yourself](#try-it-and-check-yourself) below. |
 | `content/<lang>/groups.yaml` | The topics: the list by topic and the topic on each lesson | Translate `title` and `summary`. Keep the `id` and `icon`. |
 | `content/<lang>/levels.yaml` | The levels, the AI ladder and the questions of "Where do I start?" | Translate `title`, `summary`, `canAlready`, `ladder` and the `questions`. Keep every `id`, the order and the number of questions of each level. |
 | `content/<lang>/skills.yaml` | The name of each skill (`content/skills.yaml` holds the ids) | Translate the names, starting with a verb. Keep the ids. A skill without a name here shows the default language's. |
@@ -114,6 +115,46 @@ translation has drifted from the original):
       comment there says which tips these are.
 - [ ] Examples (a first name, a dish, a word from a letter) may become ones people in your country
       know. Keep them as plain as the original.
+- [ ] A lesson with a `practice.yaml` has it in your language too: same ids and tasks, your words,
+      your `accept:` answers.
+
+## Try it and Check yourself
+
+Some lessons have a `practice.yaml` next to their `index.md`: a look-alike screen to practise on
+under one step ("Try it"), and two or three questions at the end ("Check yourself").
+Everything on the screen is a word in this file, so the screen speaks your language once you
+translate it.
+
+```yaml
+try:
+  step: 6                     # leave
+  screen: search              # leave
+  words:
+    address: search.example   # leave: made-up addresses stay as they are
+    placeholder: Search       # translate: the grey word in the box on your screen
+    results:
+      - id: pots              # leave every id
+        ad: Sponsored         # translate: the word search pages in your language put on an ad
+        title: Soup pots at half price          # translate
+  tasks:
+    - do: type                # leave do:, target:, show:, typos:
+      target: address
+      accept: [soup recipe, recipe for soup]   # rewrite: what people in your language type
+      ask: Type **soup recipe**, then press Enter.   # translate, with the same words as accept:
+      feedback: { right: …, again: …, hint: … }      # translate
+check:
+  - question: …               # translate the question, each answer's text and why:
+    image: { src: media/shared/search/results.svg, alt: … }   # leave src, translate alt
+```
+
+- The words on the screen are what **your** screen says: the button of a search page, the label of
+  an ad, the name of a setting. Write them as the step text names them.
+- `accept:` is a list of answers that count. Write the ones people of your language type (word
+  order, singular and plural). Case, accents, extra spaces and a small typo already do not matter.
+- Keep the number and order of tasks, answers and `right: true`. `lessons:check` stops a file
+  whose ids or tasks differ from the original.
+- The site's own words around the screen ("Show me a hint", "Task 1 of 3", "Right.") are in
+  `locales/<lang>.json` › `practice` and `check`.
 
 ## Placeholders
 

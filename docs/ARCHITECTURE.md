@@ -51,6 +51,7 @@ budget, `lessons:check`, build, `check-dist`, browser checks with axe, steps per
 | `site.config.yaml` | The one deployment file. Checked by `src/lib/config.ts` | a fork (`npm run setup`) |
 | `locales/<lang>.json` | UI strings; `en.json` is the template, every locale has the same keys | translators |
 | `content/<lang>/lessons/<id>/index.md` | One lesson: front matter (level, topic, skills, devices, steps) + optional intro | authors, translators |
+| `content/<lang>/lessons/<id>/practice.yaml` | Optional: a "Try it" screen on one step and "Check yourself" questions ([LESSONS.md](LESSONS.md#try-it-and-check-yourself)) | authors, translators |
 | `content/<lang>/levels.yaml`, `groups.yaml`, `skills.yaml` | The levels with the AI ladder and the questions of "Where do I start?", the topics, the skill names ([CURRICULUM.md](CURRICULUM.md)) | authors, translators |
 | `content/skills.yaml` | The skill ids every language shares | authors |
 | `content/<lang>/pages/<slug>.md` | Privacy, terms, accessibility, imprint, with `{{placeholders}}` | a fork (legal) |
@@ -60,12 +61,12 @@ budget, `lessons:check`, build, `check-dist`, browser checks with axe, steps per
 | `src/lib/` | Config, schema, content loading, lesson and curriculum rules, i18n, URLs, templates, progress store | developers |
 | `src/pages/` | Routes ([Pages](#pages)); `[legacy]/[...rest]` forwards old addresses | developers |
 | `src/components/`, `src/layouts/`, `src/styles/` | The look ([DESIGN.md](../DESIGN.md)) | developers |
-| `src/scripts/` | Small browser scripts (progress, tick, zoom, video, help, "Explain it simply", the device a learner was on). Everything works without them | developers |
+| `src/scripts/` | Small browser scripts (progress, tick, zoom, video, help, "Explain it simply", "Try it", the device a learner was on). Everything works without them | developers |
 | `scripts/` | Command-line tools: `setup`, `new-locale`, `new-lesson`, `lessons-check`, `i18n-status`, `migrate-curriculum` and `migrate-lesson-folders` (one-time upgrades), `check-dist`, `check-media`, `check-doc-links`, `fork-test`, `devices-e2e`, `sync-e2e`, `prepare-pages`, `deploy-pages.sh`, `screenshots`, `steps-overview` (every step picture on one sheet) | developers |
 | `capture/` | Makes lesson pictures and clips from the real pages ([CAPTURE.md](CAPTURE.md)) | authors |
 | `server/`, `deploy/` | The optional progress backend: PocketBase hooks and migrations, its image, and the Docker Compose file + `.env.example` to run it ([FORKING.md](FORKING.md#optional-turn-on-saving-progress)) | operators who turn saving on |
 | `tests/unit/`, `tests/e2e/` | Vitest; Playwright + axe on the built site | developers |
-| `tests/e2e-devices/`, `tests/fixtures/devices/` | Browser tests for steps per device, on two test lessons that only a scratch copy gets (`npm run devices-e2e`) | developers |
+| `tests/e2e-devices/`, `tests/fixtures/devices/`, `tests/fixtures/practice/` | Browser tests for steps per device and for the "Try it" screens no real lesson uses yet, on test lessons that only a scratch copy gets (`npm run devices-e2e`) | developers |
 | `tests/e2e-sync/` | Browser tests with the backend on (`npm run sync-e2e`) | developers |
 | `.github/` | CI (gate → deploy), Dependabot, issue and PR templates | maintainers |
 | `Containerfile`, `.devcontainer/`, `scripts/in-container.sh` | The pinned image every build and check runs in (local, CI, Codespaces) | maintainers |
@@ -98,6 +99,12 @@ budget, `lessons:check`, build, `check-dist`, browser checks with axe, steps per
   steps already seen) and what they see counted over that list (`viewFor`: "Step 4 of 5", where to
   continue, finished). Pages hand the lists to the browser scripts as `data-variants`; nothing about
   the device is stored.
+- **`src/lib/practice.ts`** is the model of `practice.yaml`: the look-alike screens (browser,
+  search, app-store, phone-home, settings) with their parts, fields and states, the tasks (press,
+  type, choose) and the "Check yourself" questions. **`src/lib/practice-match.ts`** (pure) judges a
+  typed answer: case, accents, spaces and small typos do not matter. `src/components/TryIt.astro`
+  and `src/components/practice/` build the screen with every state and every answer in the page;
+  **`src/scripts/try-it.ts`** only shows and hides them (no HTML from strings, nothing stored).
 - **`src/lib/i18n.ts`** looks up UI strings with fallback; **`src/lib/template.ts`** is the tiny
   `{{placeholder}}` / `{{#if}}` language (an unknown placeholder fails the build).
 - **`src/lib/locale-path.ts`** is the one rule for addresses (see *Addresses* below);
@@ -142,7 +149,8 @@ Every route is in `src/pages/[...lang]/`; addresses below are for the default la
 | `/lessons/` | `lessons/index.astro` | Lessons by level, in the walking order (`LessonCard`, `LessonViews`) |
 | `/lessons/topics/` | `lessons/topics.astro` | Lessons by topic (`LessonCard`, `LessonViews`) |
 | `/lessons/<id>/` | `lessons/[lesson]/index.astro` | A lesson's first page (`LessonCover`: short version, `LearnFirst`, and `DevicePicker` for a lesson with steps per device) |
-| `/lessons/<id>/<n>/`, `…/done/`, `…/print/` | `lessons/[lesson]/[step].astro`, `done.astro`, `print.astro` | Player, end, print sheet (`Player`, `LessonDone`, `PrintSheet`). For a lesson with steps per device, a step and the print sheet ask for the device (`DeviceQuestion`) |
+| `/lessons/<id>/<n>/`, `…/done/`, `…/print/` | `lessons/[lesson]/[step].astro`, `done.astro`, `print.astro` | Player, end, print sheet (`Player`, `LessonDone`, `PrintSheet`). For a lesson with steps per device, a step and the print sheet ask for the device (`DeviceQuestion`). The step named in `practice.yaml` shows "Try it" (`TryIt`) |
+| `/lessons/<id>/check/` | `lessons/[lesson]/check.astro` | "Check yourself" (`CheckYourself`): only lessons with questions in `practice.yaml` |
 | `/lessons/<id>/<device>/…` | `lessons/[lesson]/[device]/` | The same four screens over one device's steps; only lessons with steps per device have them |
 | `/levels/`, `/levels/<id>/` | `levels/index.astro`, `levels/[level].astro` | The ladder with the AI ladder; one level (`LessonCard`) |
 | `/where/`, `/where/<n>/` | `where/index.astro`, `where/[n].astro` | "Where do I start?": one question per page (`WhereQuestion`) |
