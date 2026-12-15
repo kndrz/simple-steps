@@ -113,16 +113,31 @@ One family, weights 400 / 600 / 750 / 800. Sizes are in `rem`, and `1rem` is 20p
 | `--t-hero` | 40 to 66px | home headline |
 
 Line height 1.55 for text, 1.15 for titles; lesson text is at most about 60 characters wide
-(`--measure`). No capitals-only labels, no italics for meaning, no text drawn into pictures that
-all languages share (lesson pictures are screenshots per language, made by `npm run capture`, or
-wordless drawings that every language shares, `public/media/shared/`).
+(`--measure`). No capitals-only labels, no italics for meaning, no words of ours written into a
+picture (lesson pictures are screenshots per language, made by `npm run capture`, or drawings that
+every language shares, `public/media/shared/`; a shared drawing holds only numbers, web addresses
+and product names).
+
+**A step picture shows exactly what the learner does** ([docs/CAPTURE.md](docs/CAPTURE.md#what-a-step-picture-shows)):
+the real web address, the real page, the real button or icon, the spot marked. In a picture:
+text that reads the same in every language (web addresses, product names, numbers, example codes)
+and the real interface of a page in the lesson's language. Not in a picture: words we add (labels,
+captions, speech bubbles); they live in the step text.
 
 **Pointing in screenshots** (`capture/`, [docs/CAPTURE.md](docs/CAPTURE.md)): the marker again. A
 thick amber ring with an ink line on both sides around the thing to press, an amber arrow with an
 ink edge, numbered amber badges like the current stone, and never a word. Captures are 800 × 600
-at 1.5× (a tablet-sized single column, readable when shrunk), light theme. The shared drawings
-use the same ring and numbers on simple grey shapes (a generic phone, browser or AI app, no
-company's screen), always in the light palette, so they read the same in the dark theme.
+at 1.5× (a tablet-sized single column, readable when shrunk), light theme. A screenshot of a page
+the learner opens by typing its address sits under a plain browser bar (72px: back, forward and
+reload signs, the address in a white field with an ink line, in the site's font) that shows that
+address; the bar is ours, in our colours, so it is never taken for part of the other company's page.
+
+**Shared drawings** use the same ring and numbers on simple grey shapes, always in the light
+palette, so they read the same in the dark theme. A drawing of one app's screen (`shared/chatgpt/`,
+`claude/`, `copilot/`, `gemini/`) is a browser window with the real address and the app's name as
+plain text, the app's real layout and the real shapes of its icons, and no logo or brand colour. A
+drawing for "any AI app" or "any browser" stays generic. Every step picture marks the spot; an
+idea with nothing to press is the only exception.
 
 ## Shape, space, targets
 

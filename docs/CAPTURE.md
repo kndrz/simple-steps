@@ -2,10 +2,52 @@
 
 A lesson picture is one of two things. A **screenshot or clip** of a real page, made by a script
 (`capture/<lesson-id>.ts`), so any language can re-make all of them in one command. Or a
-**wordless drawing** shared by every language (`public/media/shared/`), for an idea and for a
-screen no script can reach (an AI app, a code sent to a phone): see
-[Drawings without words](#drawings-without-words). Captures are **manual and reviewed**: never run
-them in CI and never commit them without looking.
+**drawing** shared by every language (`public/media/shared/`), for an idea and for a screen no
+script can reach (an app that wants an account, a code sent to a phone): see
+[Drawings](#drawings-without-words). Captures are **manual and reviewed**: never run them in CI and
+never commit them without looking.
+
+## What a step picture shows
+
+**A step picture shows exactly what the learner does on that step**: the real web address, the real
+page, the real button or icon, and the spot marked (a ring, an arrow, a number). A beginner must
+see from the picture alone where to look and what to press. A browser with an empty address bar
+above a grey box teaches nothing.
+
+| In a picture | |
+|---|---|
+| **Yes** | Text that reads the same in every language: web addresses (`claude.ai`), names of products and companies (ChatGPT, Gemini), numbers, example codes |
+| **Yes** | The real interface of a page **in the lesson's language**, in a screenshot made for that language |
+| **No** | Words **we** add: labels, captions, speech bubbles, "press here". They live in the step text, so a translation never needs a new picture |
+| **No** | Any word at all in an ["Explain it simply"](LESSONS.md#explain-it-simply) drawing |
+
+How each step gets its picture, in this order:
+
+1. **A public page a visitor sees without signing in** (the front page of an AI app, a store page,
+   the first screens of a sign-up): a real screenshot by script, once per language, with the
+   address shown above it ([the browser bar](#writing-a-capture-script)).
+2. **Everything else** (a screen behind an account, a site that turns scripts away, the browser's
+   own menus): a drawing that is *specific*: the real address in the address bar, the product's
+   name, the real places and shapes of its buttons (microphone, plus sign, send arrow, the path
+   through the settings as icons), the exact spot marked. Never a logo, never a brand colour.
+   List the step in `capture/manual/<lesson>.md` as "real screenshot later (by a person)".
+3. **An idea** (a strong password, what an extension can see): a drawing with ticks, crosses and
+   numbers.
+
+**Respect the sites.** A script only opens pages any visitor may open, declines the cookie window,
+looks, and leaves. It never signs up, never logs in, never sends a question to an AI app and never
+installs anything. If a page answers with a check for robots, a CAPTCHA or a block page, the script
+stops there: **never work around a check**. That step gets a drawing (2). Seen on 2026-12-15:
+
+| Site | A plain script gets | So the lesson shows |
+|---|---|---|
+| gemini.google.com, chromewebstore.google.com, accounts.google.com (sign-up), login.live.com | The page, in the language asked for | Real screenshots (lessons 1, 17, 19 step 2, 20) |
+| chatgpt.com, claude.ai | A check for robots (HTTP 403) | Drawings of the app's own screen (lessons 5, 16, 18) |
+| copilot.microsoft.com | A sign-in page for companies, in English, not the app a visitor at home gets | Drawings (lesson 19) |
+
+Every step of every lesson on one sheet, to check that rule by eye:
+`node scripts/steps-overview.mjs` writes [screenshots/steps-overview.png](screenshots/steps-overview.png)
+(`--lang`, `--lesson a,b`, `--columns`, `--cell`, `--out`). Look at it after any change to pictures.
 
 ## What you need
 
@@ -33,9 +75,11 @@ It builds the site, serves it, opens a browser **in that language** (light theme
 | Other companies' pages | `public/third-party/<lang>/<lesson>/<name>.webp` + `<name>.webp.license` |
 | A screen the script could not reach this time | `public/media/<lang>/<lesson>/<step>.webp`, a "picture coming" card in that language, with a mark file `<step>.webp.placeholder` next to it |
 
-**No words are ever drawn on a picture or a clip.** Marks are rings, arrows and numbers, so the same
+**We never write words on a picture or a clip.** Marks are rings, arrows and numbers, so the same
 script makes the pictures of every language; what to press is said in the step text and the
-captions. Pictures are named after their step (`3.webp` for step 3) in every language.
+captions (the step text uses the same numbers: "press your name (1), then **Settings** (2)").
+The only text the tool adds is the web address in the browser bar. Every picture has a mark: the
+tool refuses one without. Pictures are named after their step (`3.webp` for step 3) in every language.
 
 Where the words come from (nothing is typed into the scripts):
 - The two lines of the "picture coming" card: `locales/<lang>.json › capture`.
@@ -56,8 +100,8 @@ Where the words come from (nothing is typed into the scripts):
 4. **Review** every file: `git status`, open each picture and play each clip with its captions.
    Is the ring on the right thing? Nothing personal visible? Captions in time and in Spanish?
 5. Fix the `alt:` text of each picture in `content/es/` to say what it shows.
-6. Steps that show a wordless drawing (an AI app, the code from a text message) need nothing: the
-   drawing is the same in every language. Real screenshots are an option:
+6. Steps that show a shared drawing (an AI app's screen, the code from a text message) need nothing:
+   the drawing is the same in every language. Real screenshots are an option:
    `capture/manual/<lesson>.md`. If a run left a "picture coming" card (a page did not open this
    time), run it again or make that picture by hand: a lesson with a card left cannot be published,
    and `lessons:check` lists them.
@@ -67,13 +111,16 @@ Where the words come from (nothing is typed into the scripts):
 
 Allowed as a quotation to explain a step (see [LEGAL-CHECKLIST.md](LEGAL-CHECKLIST.md) #10):
 - Unaltered interface; only rings, arrows and numbers added. Test accounts and made-up data only;
-  cover anything personal with a flat box.
+  cover anything personal with a flat box. The browser bar with the address is drawn by us above
+  the screenshot, in the site's own colours, so nobody takes it for a part of the other company's
+  page; the `.license` file says so.
 - Each file gets a `.license` (the script writes it) and, in the lesson, a trademark line under the
   picture: `credit: Gmail is a trademark of Google LLC.` (a unit test requires it).
-- Many sign-up pages block scripts, AI apps turn scripts away and want an account for photos, and
-  a script must not hold a conversation with an AI app. Scripts never finish a sign-up and never
-  log in anywhere. Those steps show a wordless drawing instead (lesson 1, steps 7 and 8; lessons 5
-  to 12 and 16 to 19), so the lesson is complete without anybody's test account.
+- Many sign-up pages block scripts, some AI apps turn scripts away and all want an account for
+  photos and settings, and a script must not hold a conversation with an AI app. Scripts never
+  finish a sign-up and never log in anywhere. Those steps show a drawing instead (lesson 1, steps 7
+  and 8; lessons 5 to 12, 16 and 18; the steps behind an account in lessons 17 and 19), so the
+  lesson is complete without anybody's test account.
 - A person can replace such a drawing with a real screenshot later. That is optional: the lesson's
   own list says what it must show (`capture/manual/<lesson>.md`), with the shared rules in
   `capture/manual/README.md` (lessons 1, 5 to 7), `capture/manual/ai-app.md` (lessons 8 to 12) and
@@ -85,38 +132,51 @@ Allowed as a quotation to explain a step (see [LEGAL-CHECKLIST.md](LEGAL-CHECKLI
 
 ## Drawings without words
 
+(The heading keeps its old name for links. The rule today: no words *of ours*; see
+[What a step picture shows](#what-a-step-picture-shows).)
+
 A step that explains an idea (a strong password, the signs of a scam, "check the number
-yourself") has no screen to show. It gets a drawing from `public/media/shared/`: no words, only
-rings, ticks, crosses and numbers, so **one file serves every language** and a translation needs
-no new picture.
+yourself") has no screen to show. It gets a drawing from `public/media/shared/`: only rings,
+ticks, crosses and numbers, so **one file serves every language** and a translation needs no new
+picture.
 
 The drawings behind the **Explain it simply** key (`public/media/shared/explain/`) are something
 else: an everyday scene instead of a screen, with their own style, colours and a dark version in
-the same file. Their rules: [DESIGN.md](../DESIGN.md#explain-simply-illustrations); how a lesson
-uses one: [LESSONS.md](LESSONS.md#explain-it-simply).
+the same file, and never a word. Their rules: [DESIGN.md](../DESIGN.md#explain-simply-illustrations);
+how a lesson uses one: [LESSONS.md](LESSONS.md#explain-it-simply).
 
 A screen no script can reach gets a drawing too:
 
 | Folder | What is drawn |
 |---|---|
-| `shared/ai/chat-*.svg` | A generic AI chat app: a message field with a plus sign, a microphone and a round send key; a question, an answer, the small signs under it; the ways to sign up, the two voice keys, a switch in the settings turned off, a temporary chat, deleting a chat from the list |
+| `shared/chatgpt/`, `shared/claude/`, `shared/copilot/`, `shared/gemini/` | **One app's own screen** (lessons 5 and 16 to 19): a browser window with the real address in the address bar, the app's name, its real layout (where the side menu, the message field, the plus sign, the microphone and the send key sit) and the real shapes of its icons. Open, sign up, send, voice, plus, the path to the privacy switch (numbered), a temporary chat, deleting a chat |
+| `shared/ai/chat-*.svg` | A generic AI chat app, for lessons about **any** AI app (6 to 13): a message field with a plus sign, a microphone and a round send key; a question, an answer, the small signs under it |
 | `shared/ai/` (the others) | A phone with the copy or paste menu, a phone above a sheet of paper, notes, a covered document, checking an answer against its source |
 | `shared/email/` | A generic sign-up page: the code from a text message, the long page of terms |
-| `shared/browser/` | A generic browser: its add-ons (the puzzle key, a store page, the window that says what an add-on may see, pin, remove) and its AI panel (what it reads, an agent at work, the stop key, the switch in the settings) |
+| `shared/browser/` | A generic browser: its add-ons (the puzzle key, the window that says what an add-on may see, pin, remove) and its AI panel (what it reads, an agent at work, the stop key, the switch in the settings). These are the browser's own windows, not web pages, so a script cannot reach them |
 | `shared/safety/`, `shared/how-to-use/` | Passwords, scams, calls; this website's own screen |
-| `shared/ai-basics/` | Lessons 13 to 15. Ideas about AI, not screens: how it picks the next word, what it is good and bad at, where your words go, what never to type; an agent at work (a pointer with a small four-point star means "AI does this by itself"), its stop key, its question before it acts; four AI apps as four plain shapes (never a company's sign), an offer to pay, a setting switched off |
+| `shared/ai-basics/` | Lessons 13 to 15. Ideas about AI, not screens: how it picks the next word, what it is good and bad at, where your words go, what never to type; an agent at work (a pointer with a small four-point star means "AI does this by itself"), its stop key, its question before it acts; the four AI apps side by side, each with its name; an offer to pay, a setting switched off |
 
-Rules for a new drawing (a unit test fails on letters; the rest is for the reviewer):
-- No letters and no digits except our marks 1, 2 and 3. Text is grey or dark lines.
-- Simple shapes of **no company's** screen: no logo, no brand colour, no copied layout. The lesson
-  text names the app; the drawing fits any of them.
+Rules for a new drawing (unit tests check the words and the mark; the rest is for the reviewer):
+- **No words of ours.** `<text>` holds only numbers, a web address, or a name listed in
+  [`capture/picture-words.yaml`](../capture/picture-words.yaml) (products and companies as every
+  language writes them; add a name there when a drawing needs it). Everything else that is text on
+  the real screen is drawn as grey or dark lines.
+- **One app's screen is drawn as it is**: where things sit and what the icons look like, so the
+  learner recognises the real screen. Still **no logo, no brand colour, no copied artwork**: the
+  name is plain text in the site's font, the icons are plain line signs. A drawing for "any AI app"
+  stays generic and names no company.
+- **The spot is marked**: a ring around the thing to press, numbers for an order (and the same
+  numbers in the step text), a tick or a cross for right and wrong. A drawing with nothing to
+  press (an idea, a thing done away from the screen) says so itself, `<svg … data-mark="none">`;
+  `lessons:check` gives the hint `mark` for a step drawing that has neither.
 - The site's light palette on its own background (`#e9e8e6`), so it reads the same in the light
-  and the dark theme. Amber only for the marks: a ring around the thing to press, numbers for an
-  order ([DESIGN.md](../DESIGN.md)).
-- 1200 × 750, SVG, a few KB. Describe it in `alt:` in every language.
+  and the dark theme. Amber only for the marks ([DESIGN.md](../DESIGN.md)).
+- 1200 × 750, SVG, a few KB. Describe it in `alt:` in every language: name the app and the address.
+- When the app moves a button, redraw: a drawing of one app's screen goes stale like a screenshot
+  does (`reviewed:` in the lesson, [LESSONS.md](LESSONS.md)).
 
-Lessons 3 to 12, 20 and 21 use only such drawings: their capture scripts say "nothing to capture".
-Lessons 3 to 12 and 16 to 19 use only such drawings: their capture scripts say "nothing to capture".
+Lessons 3 to 16, 18 and 21 use only drawings: their capture scripts say "nothing to capture".
 
 ## Writing a capture script
 
@@ -142,8 +202,35 @@ It follows the site's address rule (the default language at `/`, others under `/
 write `${cap.lang}/…` by hand.
 
 A mark: `target` (a Playwright locator), `arrow` (`true` or the side it comes from), `badge` (1, 2, 3),
-`pad`, `fit` (ring the text only), `ring: false` (number or arrow only). There is no way to write words. Colours are the design tokens: the amber marker with an
-ink line, as on the site ([DESIGN.md](../DESIGN.md)). One ringed thing per picture where possible.
+`pad`, `fit` (ring the text only), `ring: false` (number or arrow only). There is no way to write
+words. Colours are the design tokens: the amber marker with an ink line, as on the site
+([DESIGN.md](../DESIGN.md)). One ringed thing per picture where possible. A picture without a mark
+is refused (`{ unmarked: true }` for the rare one that only shows a result).
+
+**Another company's page** (see `capture/17-gemini.ts`, `capture/20-browser-extensions.ts`):
+
+```ts
+const page = await cap.page({ browserBar: true });           // room for the bar from the start
+await page.goto(`https://example.com/?hl=${encodeURIComponent(cap.lang)}`);
+await cap.shot(page, '1', [], {                              // step 1: "type the address"
+  thirdParty: { owner: 'Example Inc.', product: 'Example web page' },
+  scroll: false,
+  browser: { address: 'example.com', mark: true },           // the address shown and ringed
+});
+await page.locator('[role="textbox"]').click();
+await page.keyboard.type(cap.example(3));                    // the example of step 3, from the lesson text
+await cap.shot(page, '3', [{ target: page.locator('button[type="submit"]'), arrow: 'top' }], {
+  thirdParty: …, scroll: false, browser: { address: 'example.com' },
+});
+```
+
+- `browser: { address, mark }` puts the screenshot under a plain browser bar that shows the address
+  the learner types. `mark: true` rings it; `mark: { badge: 1 }` numbers it.
+- `cap.example(n)` is the paragraph of step n that is bold from end to end (the example question
+  in a lesson). The script types it and stops: it never sends it.
+- `cap.page({ zoom: 1.25 })` shows a page enlarged, as the browser's own zoom does, when its words
+  would be too small to read in a picture. Marks keep their size.
+- Wrap the steps in `try` and call `cap.placeholder(name, why)` when the page does not open.
 
 Rules a unit test checks (`tests/unit/translation-ready.test.ts`): a script never looks for the
 words of one language (`getByText('Next')`, `hasText: 'Kitas'`), never names a language (`hl=lt`,
@@ -155,8 +242,8 @@ The runner then builds a second copy of the site with them on (`dist-capture/`) 
 answers the backend's requests itself (`page.route(`${cap.backend}/**`, …)`): no server, no real
 email. Made-up people for such screens: `testPerson(cap.lang)` (`capture/lib/people.ts`).
 
-**A step no script can reach:** point it at a wordless drawing in `public/media/shared/` (draw a
-new one by the rules above when none fits). If a real screenshot would be better one day, say
+**A step no script can reach:** point it at a drawing in `public/media/shared/` (draw a new one by
+the rules above when none fits). If a real screenshot would be better one day, say
 what it must show in `capture/manual/<lesson>.md` ([capture/manual/README.md](../capture/manual/README.md)).
 `await cap.placeholder('4', 'why')` is only for a page that did not open this time: it writes a
 "picture coming" card, and the lesson cannot be published until a real picture replaces it.

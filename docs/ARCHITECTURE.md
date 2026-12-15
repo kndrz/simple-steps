@@ -49,14 +49,14 @@ through `scripts/in-container.sh`), the same image contributors and `.devcontain
 | `locales/<lang>.json` | UI strings; `en.json` is the template, every locale has the same keys | translators |
 | `content/<lang>/lessons/<id>/index.md` | One lesson: front matter (steps) + optional intro | authors, translators |
 | `content/<lang>/pages/<slug>.md` | Privacy, terms, accessibility, imprint, with `{{placeholders}}` | a fork (legal) |
-| `public/media/<lang>/<id>/` | A lesson's own pictures, clips, captions (`media/shared/` for wordless ones) | authors (`npm run capture`) |
+| `public/media/<lang>/<id>/` | A lesson's own pictures, clips, captions (`media/shared/` for drawings every language shares) | authors (`npm run capture`) |
 | `public/third-party/<lang>/<id>/` | Other companies' screenshots, each with a `.license` | authors |
 | `public/_headers` | HTTP headers for hosts that read it | rarely |
 | `src/lib/` | Config, schema, content loading, lesson rules, i18n, URLs, templates, progress store | developers |
 | `src/pages/` | Routes: `[...lang]/` (home), `[...lang]/lessons/[lesson]/[step]`, `…/done`, `…/print`, `[...lang]/start`, `[...lang]/who`, `[...lang]/[page]`; `[legacy]/[...rest]` forwards old addresses | developers |
 | `src/components/`, `src/layouts/`, `src/styles/` | The look ([DESIGN.md](../DESIGN.md)) | developers |
 | `src/scripts/` | Small browser scripts (progress, tick, zoom, video, help, "Explain it simply"). Everything works without them | developers |
-| `scripts/` | Command-line tools: `setup`, `new-locale`, `new-lesson`, `lessons-check`, `i18n-status`, `check-dist`, `check-media`, `check-doc-links`, `fork-test`, `prepare-pages`, `deploy-pages.sh`, `screenshots` | developers |
+| `scripts/` | Command-line tools: `setup`, `new-locale`, `new-lesson`, `lessons-check`, `i18n-status`, `check-dist`, `check-media`, `check-doc-links`, `fork-test`, `prepare-pages`, `deploy-pages.sh`, `screenshots`, `steps-overview` (every step picture on one sheet) | developers |
 | `capture/` | Makes lesson pictures and clips from the real pages ([CAPTURE.md](CAPTURE.md)) | authors |
 | `server/`, `deploy/` | The optional progress backend: PocketBase hooks and migrations, its image, and the Docker Compose file + `.env.example` to run it ([FORKING.md](FORKING.md#optional-turn-on-saving-progress)) | operators who turn saving on |
 | `tests/unit/`, `tests/e2e/` | Vitest; Playwright + axe on the built site | developers |
@@ -162,4 +162,4 @@ routes (`lessons`, `start`, `who`) or language codes; a unit test checks.
 | Exact dependency versions, no install scripts in CI, `npm audit` | `package.json`, CI |
 | Licences machine-readable | `reuse lint` in CI |
 | Every relative link and `#anchor` in the docs exists | `check:docs` in the gate |
-| Lessons ready for every language (same steps and pictures, wordless drawings) | unit test ([LESSONS.md](LESSONS.md#translation-ready-checklist)) |
+| Lessons ready for every language (same steps and pictures, no words of ours in a picture) | unit test ([LESSONS.md](LESSONS.md#translation-ready-checklist)) |

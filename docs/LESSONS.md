@@ -87,13 +87,20 @@ steps:
 `explain:` (optional, on the lesson and on any step) adds the "Explain it simply" key:
 [Explain it simply](#explain-it-simply).
 
+- **A step picture shows exactly what the learner does on that step**: the real web address, the
+  real page, the real button or icon, the spot marked. Could a beginner tell from the picture alone
+  where to look and what to press? If not, it is the wrong picture
+  ([the rule](CAPTURE.md#what-a-step-picture-shows)).
 - **Pictures and clips:** `npm run capture` makes them from real pages ([CAPTURE.md](CAPTURE.md)).
   Other companies' screenshots go in `public/third-party/<lang>/<id>/` with a `.license` file and
   a `credit:` line. Size budget: pictures ≤ 120 KB, clips ≤ 2 MB per 30 s.
-- **A step with no screen a script can reach** (an idea, an AI app, a code sent to a phone) shows a
-  wordless drawing shared by every language: `src: media/shared/ai/chat-send.svg`
-  ([the list and the rules](CAPTURE.md#drawings-without-words)). No test account is needed, so
-  such a lesson can be published at once.
+- **A step with no screen a script can reach** (an idea, a screen behind an account, a site that
+  turns scripts away, a code sent to a phone) shows a drawing shared by every language:
+  `src: media/shared/claude/open.svg` ([the list and the rules](CAPTURE.md#drawings-without-words)).
+  A drawing of one app's screen carries the real address and the app's name, and follows where its
+  buttons really sit. No test account is needed, so such a lesson can be published at once.
+- **Several things to press in one picture** get numbers, and the step text carries the same
+  numbers: "Press your name (1), then **Settings** (2)".
 - **Videos** need `captions:` (WebVTT) and a `poster:`.
 - **Links to other lessons or pages:** `[the passwords lesson](lesson:03-passwords)`,
   `[step 3](lesson:03-passwords/3)`, `[privacy](page:privacy)`. Never `/lessons/…` or `/en/lessons/…`:
@@ -176,11 +183,18 @@ check what a machine can):
 - [ ] **Same media file names.** A step's picture is `<step>.webp` (clip: `<step>.mp4`, `.webm`,
   `.vtt`, `-poster.webp`) in every language; only the folder differs (`media/<lang>/`,
   `third-party/<lang>/`). A unit test checks the names.
-- [ ] **No words in pictures or clips, ever.** Marks are rings, arrows and numbers, and drawings
-  shared by all languages (`public/media/shared/`) carry no letters (a unit test checks the SVGs
-  and the marking tool). Words a picture needs go in the step text, `alt` or the captions (made
-  from the step text). A machine cannot see words baked into a screenshot, so reviewers look for
-  them: this is the one rule here without a full test.
+- [ ] **No words of ours in pictures or clips, ever.** No labels, no captions, no speech bubbles:
+  marks are rings, arrows and numbers. Words a picture needs go in the step text, `alt` or the
+  captions (made from the step text). What a picture *may* show: text that reads the same in every
+  language (a web address, the name of a product or a company, numbers, example codes) and the
+  real interface of a page in the lesson's language, in a screenshot made for that language. A
+  drawing shared by all languages (`public/media/shared/`) holds only numbers, web addresses and
+  the names listed in `capture/picture-words.yaml`; "Explain it simply" drawings hold no words at
+  all (a unit test checks the SVGs and the marking tool). A machine cannot see words pasted onto
+  a screenshot, so reviewers look for them.
+- [ ] **Every step picture marks the spot.** The capture tool refuses a screenshot without a mark;
+  `lessons:check` (hint `mark`) names a step drawing without one. A drawing with nothing to press
+  says so: `<svg … data-mark="none">`.
 - [ ] **Capture works for any `--lang`.** `npm run capture -- --lang <xx> --lesson <id> --no-video`
   remakes the pictures. A capture script (`capture/<id>.ts`) never types or looks for words of its
   own: it finds things by selectors and by their place on the page; labels come from
@@ -221,6 +235,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a picture, clip, poster or captions file is missing | alt text over 200 characters |
 | media outside `media/<lang>/`, `media/shared/`, `third-party/<lang>/` | a picture outside the lesson's own folder |
 | captions that are not WebVTT, a video without a poster | `order` differs between languages |
+| | a step drawing (SVG) that marks nothing: no ring, arrow, number, tick or cross, and no `data-mark="none"` ([CAPTURE.md](CAPTURE.md#drawings-without-words)) |
 | | `reviewed:` is over 6 months old, or a day that has not come yet |
 | a file over the size budget | |
 | a third-party screenshot without `credit:` | |

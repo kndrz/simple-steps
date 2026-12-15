@@ -1,8 +1,8 @@
 /**
  * Annotations drawn into the page before a capture: a thick ring around the thing to press,
- * an arrow pointing at it and an optional numbered badge. Never words: a picture must work in
- * every language, so what to press is said in the step text and the captions (docs/LESSONS.md,
- * "Translation-ready checklist"). Colours are the design tokens ("the marker": amber with an ink
+ * an arrow pointing at it and an optional numbered badge. Never words of ours: what to press is
+ * said in the step text and the captions, so a translation never needs a new picture
+ * (docs/CAPTURE.md, "What a step picture shows"). Colours are the design tokens ("the marker": amber with an ink
  * line, DESIGN.md), so a screenshot points at things the way the site itself does.
  */
 import type { Locator, Page } from '@playwright/test';
