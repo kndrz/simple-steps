@@ -18,7 +18,7 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { parse } from 'yaml';
+import { parse, parseDocument } from 'yaml';
 import { externalRequestsInHtml, findLeaks, scanDist } from './lib/scan.mjs';
 
 const root = resolve('.');
@@ -45,6 +45,16 @@ for (const name of readdirSync(root)) {
     filter: (src) => !src.startsWith(join(root, 'docs/screenshots')),
   });
 }
+// A fork is a git clone: new-locale records the commit each translation starts from
+// (translatedFrom), and lessons:check and i18n:status read it. One commit of the copy stands in.
+const git = (...args) =>
+  execFileSync('git', ['-c', 'user.name=fork-test', '-c', 'user.email=fork-test@example.invalid', '-c', 'commit.gpgsign=false', ...args], {
+    cwd: work,
+    stdio: 'ignore',
+  });
+git('init', '-q');
+git('add', '-A');
+git('commit', '-qm', 'fork');
 symlinkSync(join(root, 'node_modules'), join(work, 'node_modules'), 'dir');
 
 const env = { ...process.env };
@@ -75,6 +85,33 @@ for (const id of readdirSync(join(work, 'content/es/lessons'))) {
   const file = join(work, 'content/es/lessons', id, 'index.md');
   if (id !== stillDraft) publish(file);
   else writeFileSync(file, readFileSync(file, 'utf8').replace(/^title: .*$/m, `title: ${draftMark}`));
+}
+// A copied country fact may not go live (docs/LESSONS.md#country-facts): lessons:check stops it...
+const copied = (() => {
+  try {
+    execFileSync(process.execPath, [join(work, 'scripts/lessons-check.ts'), '--quiet', '--lang', 'es'], { cwd: work, env, stdio: 'pipe' });
+    return '';
+  } catch (e) {
+    return String(e.stdout ?? '');
+  }
+})();
+if (!/es\/04-scams .*step 2 tip is word for word the one of en .*\[country\]/.test(copied)) {
+  console.error(`fork-test: lessons:check let a published copy of an English country fact through:\n${copied.slice(0, 2000)}`);
+  process.exit(1);
+}
+// ...so the translator rewrites every place a lesson lists under country:, here with one made-up fact.
+const fact = 'En España: llama al 091 o denúncialo en la web de la Policía Nacional.';
+for (const id of readdirSync(join(work, 'content/es/lessons'))) {
+  const file = join(work, 'content/es/lessons', id, 'index.md');
+  const [, front = '', body = ''] = readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? [];
+  const doc = parseDocument(front);
+  for (const place of Object.keys(doc.toJS().country ?? {})) {
+    const [, n, field] = place.match(/^(?:short|step) (\d+)(?: (tip|warning))?$/) ?? [];
+    if (place === 'title' || place === 'summary') doc.set(place, fact);
+    else if (field) doc.setIn(['steps', Number(n) - 1, field], fact);
+    else if (n) doc.setIn(['short', Number(n) - 1], fact);
+  }
+  writeFileSync(file, `---\n${doc.toString({ lineWidth: 0, flowCollectionPadding: false })}---\n${body}`);
 }
 for (const name of readdirSync(join(work, 'content/es/pages'))) {
   const file = join(work, 'content/es/pages', name);
