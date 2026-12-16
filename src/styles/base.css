@@ -552,6 +552,47 @@ legend {
   text-align: start;
   vertical-align: top;
 }
+/*
+ * A narrow phone: a table's rows stack, each value under the name of its column (data-label from
+ * src/lib/markdown.ts), so nothing is wider than the screen at 320px. The roles keep it a table
+ * for screen readers; the names drawn in front of the values are for the eyes only.
+ */
+@media (max-width: 30em) {
+  .prose table,
+  .prose tbody,
+  .prose tr,
+  .prose td {
+    display: block;
+    width: 100%;
+  }
+  .prose table {
+    overflow: visible;
+  }
+  .prose thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .prose tr {
+    margin-bottom: var(--s-3);
+    border: 0.05rem solid var(--line-strong);
+  }
+  .prose td {
+    border: 0;
+  }
+  .prose td + td {
+    border-top: 0.05rem solid var(--line);
+  }
+  .prose td[data-label]::before {
+    content: attr(data-label); /* browsers without the "/ alt" form below */
+    content: attr(data-label) / "";
+    display: block;
+    font-weight: 750;
+  }
+}
 
 /* ---- Dialogs (help sheet, bigger picture). The page behind does not scroll. ---- */
 html.dialog-open {

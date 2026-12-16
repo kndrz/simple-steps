@@ -323,11 +323,32 @@ test.describe('phone header (360px)', () => {
 
 test.describe('small screen (320px wide, the WCAG reflow size)', () => {
   test.use({ viewport: { width: 320, height: 568 } });
-  test('nothing scrolls sideways, Next stays reachable', async ({ page }) => {
-    for (const path of mainScreens) {
-      await page.goto(path);
-      expect(await scrollsSideways(page), path).toBe(false);
-    }
+  // Every page, not only the main screens: a table on the privacy page was 20px too wide once.
+  const others = config.locales.filter((l: string) => l !== config.defaultLocale);
+  for (const l of config.locales as string[]) {
+    const ofLocale = pages.filter((p) =>
+      l === config.defaultLocale ? !others.some((o: string) => p.startsWith(`${o}/`)) : p.startsWith(`${l}/`),
+    );
+    test(`nothing on any page scrolls sideways, not even a part of it (${l})`, async ({ page }, info) => {
+      test.skip(info.project.name === 'phone', 'the same screen size in both runs');
+      test.setTimeout(600_000);
+      const wrong: string[] = [];
+      for (const path of ofLocale) {
+        await page.goto(path);
+        if (await scrollsSideways(page)) wrong.push(`/${path}: the page`);
+        // A part that scrolls sideways on its own (a table in a box with overflow: auto).
+        const parts = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('main *, header *, footer *')]
+            .filter((el) => ['auto', 'scroll'].includes(getComputedStyle(el).overflowX) && el.scrollWidth > el.clientWidth + 1)
+            .map((el) => el.tagName.toLowerCase() + (el.className ? `.${String(el.className).split(' ')[0]}` : '')),
+        );
+        wrong.push(...parts.map((part) => `/${path}: ${part}`));
+      }
+      expect(wrong).toEqual([]);
+    });
+  }
+
+  test('Next stays reachable', async ({ page }) => {
     await page.goto(`${guideUrl}2/`);
     await expect(page.locator('.player-nav a[rel="next"]')).toBeInViewport({ ratio: 1 });
   });
