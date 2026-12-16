@@ -11,7 +11,7 @@
  *      rewritten, the lessons with screenshots wait in review
  *   3. npm run setup -- --yes …                 (Spanish default, fake operator, other domain, under /pasos/)
  *   4. delete Lithuanian (content/lt/, locales/lt.json, its media: docs/FORKING.md says a fork may),
- *      then npm run lessons:check, npm run i18n:status and the unit tests, as the fork's own gate runs them
+ *      then npm run lessons:check, npm run i18n:status (and --strict) and the unit tests, as the fork's own gate runs them
  *   5. build; checks of the public build (sitemap, no noindex, no "test site"), 6. a preview build with drafts
  * Then fails if anything from the original deployment leaks into the fork's build:
  * Lithuanian letters, /lt/ pages, the original site names, operator, domain or authority.
@@ -224,6 +224,13 @@ if (
   status.ui.missing.length
 ) {
   console.error(`fork-test: i18n:status does not match the fork (${JSON.stringify(status.lessons.unpublished)})`);
+  process.exit(1);
+}
+// The fork's gate: every published translation names its source, though English's (lt) is gone.
+try {
+  run('scripts/i18n-status.ts', ['--strict'], 'pipe');
+} catch (e) {
+  console.error(`fork-test: i18n:status --strict fails in the fork:\n${e.stderr ?? e.message}`);
   process.exit(1);
 }
 
@@ -445,5 +452,5 @@ if (problems.length) {
 }
 rmSync(work, { recursive: true, force: true });
 console.log(
-  `fork-test: OK (new-locale + setup + lt deleted + lessons:check + unit tests; es at /pasos/ + en at /pasos/en/, drafts fall back to en, preview build shows them, ${terms.length} original config strings and Lithuanian patterns absent)`,
+  `fork-test: OK (new-locale + setup + lt deleted + lessons:check + i18n:status --strict + unit tests; es at /pasos/ + en at /pasos/en/, drafts fall back to en, preview build shows them, ${terms.length} original config strings and Lithuanian patterns absent)`,
 );

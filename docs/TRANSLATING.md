@@ -176,7 +176,8 @@ and blocks: `{{#if features.progressSync}} … {{else}} … {{/if}}`. A typo sto
 ## Check
 
 ```bash
-npm run i18n:status              # missing UI keys, lessons missing / draft / outdated
+npm run i18n:status              # missing UI keys, lessons missing / draft / outdated / untracked
+npm run i18n:status -- --strict  # the gate: every published translation has translatedFrom
 npm run lessons:check -- --lang es   # pictures, captions, links, TODOs left, long sentences
 npm run test                     # missing/extra keys, schema, placeholders
 npm run dev                      # look at it (drafts too): http://localhost:4321/<lang>/ (the default language: /)
@@ -184,5 +185,8 @@ npm run dev                      # look at it (drafts too): http://localhost:432
 
 Untranslated and draft lessons show the default language with a "not translated yet" note, so you can publish lesson by lesson.
 
-When the original lesson changes later, `i18n:status` marks your translation **outdated**. Update it, then
+Every translated lesson keeps `translatedFrom: { lang, rev }` (`new-locale` writes it): the lesson
+and the commit it was translated from. The gate (`i18n:status -- --strict`) fails on a published
+lesson of a language other than the site's default one without it. When the original lesson
+changes later, `i18n:status` marks your translation **outdated**. Update it, then
 `npm run i18n:status -- --mark es/01-email` records that it matches the original again.

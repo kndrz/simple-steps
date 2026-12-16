@@ -278,7 +278,8 @@ export function checkContent(root = '.', only: { lang?: string; lesson?: string 
   const ids = new Set(all.map((l) => l.id));
   for (const id of ids) {
     const versions = all.filter((l) => l.id === id && l.lesson).map((l) => ({ lang: l.lang, lesson: l.lesson!, practice: l.practice }));
-    for (const issue of checkAcrossLanguages(versions, defaultLang(root), (lang) => localeMeta(root, lang).letters ?? '')) {
+    const letters = (lang: string) => localeMeta(root, lang).letters ?? '';
+    for (const issue of checkAcrossLanguages(versions, defaultLang(root), letters, contentLangs(root))) {
       const target = all.find((l) => l.id === id && (l.lang === issue.where || issue.where === 'all languages'));
       target?.issues.push(issue);
     }

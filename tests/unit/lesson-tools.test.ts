@@ -3,13 +3,16 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { lessonSchema, RECIPES } from '../../src/lib/schema';
-import { i18nStatus, markTranslated } from '../../scripts/i18n-status';
+import { i18nStatus, markTranslated, untrackedTranslations } from '../../scripts/i18n-status';
 import { checkAll, checkContent } from '../../scripts/lessons-check';
 import { lessonIds, readLesson, setFrontMatter, translatableText } from '../../scripts/lib/lessons';
 import { newLesson, nextNumber, RECIPE_STEPS, recipeSteps } from '../../scripts/new-lesson';
 import { direction, nativeName, newLocale, retargetMedia, setMetaString } from '../../scripts/new-locale';
+
+// Each test copies the lessons and their media (several MB) and runs git: slow on a busy machine.
+vi.setConfig({ testTimeout: 30_000 });
 
 let root: string;
 const git = (...args: string[]) =>
@@ -124,6 +127,23 @@ describe('new-locale', () => {
     expect(files()).toEqual({ missing: ['skills.yaml'], untranslated: ['groups.yaml'] });
   });
 
+  it('a copy made without a commit to point at keeps no translatedFrom of its source', () => {
+    // A lesson not committed yet, itself translated from Lithuanian (as the English template is).
+    cpSync(join(root, 'content/en/lessons/04-scams'), join(root, 'content/en/lessons/60-new'), { recursive: true });
+    const file = join(root, 'content/en/lessons/60-new/index.md');
+    writeFileSync(
+      file,
+      readFileSync(file, 'utf8')
+        .replace('id: 04-scams', 'id: 60-new')
+        .replace(/^translatedFrom:.*\n/m, '')
+        .replace(/^status: published$/m, 'status: published\ntranslatedFrom: {lang: lt, rev: abc1234}'),
+    );
+    const r = newLocale('es', 'en', root);
+    expect(r.untracked).toEqual(['60-new']);
+    expect(readLesson('es', '60-new', root).data.translatedFrom).toBeUndefined();
+    expect(readLesson('es', '04-scams', root).data.translatedFrom).toMatchObject({ lang: 'en' });
+  });
+
   it('helpers', () => {
     expect(nativeName('lt')).toBe('Lietuvių');
     expect(direction('ar')).toBe('rtl');
@@ -158,6 +178,27 @@ describe('i18n:status', () => {
     git('commit', '-qam', 'new title');
     markTranslated('es', '00-how-to-use', root);
     expect(i18nStatus(root).find((s) => s.lang === 'es')!.lessons.outdated).toEqual([]);
+  });
+
+  it('--strict: a published translation in a language other than the default names its source', () => {
+    newLocale('es', 'en', root);
+    git('add', '-A');
+    git('commit', '-qm', 'es');
+    const file = join(root, 'content/es/lessons/01-email/index.md');
+    writeFileSync(file, readFileSync(file, 'utf8').replace('status: draft', 'status: published'));
+    // new-locale wrote translatedFrom: tracked.
+    expect(untrackedTranslations(i18nStatus(root), 'en')).toEqual([]);
+    writeFileSync(file, readFileSync(file, 'utf8').replace(/^translatedFrom:.*\n(?: {2}.*\n)*/m, ''));
+    expect(untrackedTranslations(i18nStatus(root), 'en')).toEqual([
+      'content/es/lessons/01-email: add translatedFrom: { lang: <its source>, rev: <commit> } (npm run i18n:status -- --mark es/01-email fills rev)',
+    ]);
+    // The default language's lessons are the originals; drafts are not checked.
+    expect(
+      untrackedTranslations(
+        i18nStatus(root).filter((r) => r.lang === 'es'),
+        'es',
+      ),
+    ).toEqual([]);
   });
 
   it('reports UI keys missing and extra against en.json, and missing lessons', () => {

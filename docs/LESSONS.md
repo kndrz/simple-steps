@@ -641,8 +641,11 @@ npm run new-locale -- es --from en          # a whole new language (once)
 npm run i18n:status                         # what is missing, draft or outdated, per language
 ```
 
-Each translated lesson records its source: `translatedFrom: { lang: en, rev: 1a2b3c4 }`. When the
-source text changes later, `i18n:status` marks the translation **outdated**. After updating it:
+Each translated lesson records its source: `translatedFrom: { lang: en, rev: 1a2b3c4 }`. A
+published lesson in any language but the site's default one must have it: the gate runs
+`npm run i18n:status -- --strict`, which fails on one without (a translation nobody could tell is
+behind). When the source text changes later, `i18n:status` marks the translation **outdated**
+(work to do, not a failure). After updating it:
 
 ```bash
 npm run i18n:status -- --mark es/13-send-a-photo   # rev → the source's latest commit

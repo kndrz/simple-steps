@@ -282,6 +282,15 @@ describe('lesson checks', () => {
     expect(found.find((i) => i.rule === 'translation')?.level).toBe('error');
     expect(found.find((i) => i.rule === 'order')?.level).toBe('warning');
     expect(() => lesson({ translatedFrom: { lang: 'en', rev: 'not-a-hash' } })).toThrow();
+    // A fork that deleted the source language whole (no content/fr/): nothing left to compare, no error.
+    const versions = [
+      { lang: 'en', lesson: en },
+      { lang: 'es', lesson: es },
+    ];
+    const translation = (languages: string[]) =>
+      checkAcrossLanguages(versions, 'en', () => '', languages).filter((i) => i.rule === 'translation');
+    expect(translation(['en', 'es'])).toEqual([]);
+    expect(translation(['en', 'es', 'fr']).map((i) => i.level)).toEqual(['error']);
   });
 
   it('across languages: the same steps, kinds and media file names as the reference language', () => {

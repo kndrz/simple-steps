@@ -17,7 +17,7 @@ The site is for any adult who is just starting, not only for old people: a 35-ye
 ## Gate (run before calling work done)
 ```bash
 scripts/in-container.sh npm run gate   # THE reference: the pinned image CI uses (Containerfile; podman or docker)
-npm run gate        # same checks on the bare machine: astro check + Biome + vitest + doc links + media budget + lessons:check + build + check-dist + playwright (axe) + devices-e2e (steps per device) + fork test + sync-e2e (backend)
+npm run gate        # same checks on the bare machine: astro check + Biome + vitest + doc links + media budget + lessons:check + i18n:status --strict + build + check-dist + playwright (axe) + devices-e2e (steps per device) + fork test + sync-e2e (backend)
 scripts/gate.sh     # bare, from a clean npm ci
 ```
 Build and every check run in ONE pinned image (`Containerfile`, `.devcontainer/`, CI). Bare runs are fine for speed, not as proof. Playwright bump = `package.json` + `Containerfile` FROM (tag + digest) together; `tests/unit/container.test.ts` fails while they differ.

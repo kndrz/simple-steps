@@ -104,7 +104,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `new-locale.ts` | `npm run new-locale -- es --from en` | Copies a language: UI strings, content (lessons and pages as drafts that remember their source), media |
 | `new-lesson.ts` | `npm run new-lesson` | Starts a lesson from its recipe, as a draft ([LESSONS.md](LESSONS.md#1-start-npm-run-new-lesson)) |
 | `lessons-check.ts` | `npm run lessons:check` | The lesson rules, errors and hints ([LESSONS.md](LESSONS.md#3-check-npm-run-lessonscheck)) |
-| `i18n-status.ts` | `npm run i18n:status` | What is translated, missing or outdated per language ([TRANSLATING.md](TRANSLATING.md)) |
+| `i18n-status.ts` | `npm run i18n:status` | What is translated, missing or outdated per language ([TRANSLATING.md](TRANSLATING.md)); `--strict` (in the gate) fails on a published translation without `translatedFrom` |
 | `migrate.ts`, `migrations/` | `npm run migrate -- <name>` | One-time upgrades for forks and branches from before a change of the content model |
 | `lesson-sheet.mjs` | `npm run lesson:sheet -- <id>` | One lesson on one sheet (phone, light and dark), plus its review pack |
 | `lesson-review-prompt.md` | (copied by `lesson:sheet`) | The prompt for an AI reader of the rubric, layer B of the checks |
@@ -263,6 +263,7 @@ routes (`lessons`, `levels`, `where`, `topics`, `start`, `who`) or language code
 | `content/en` and `locales/en.json` stay country-neutral (forks copy them) | unit test |
 | Same UI keys in every locale | unit test, `i18n:status` |
 | A published lesson passes the lesson rules | the build itself, `lessons:check` in the gate |
+| A published translation names its source (`translatedFrom`) | `i18n:status --strict` in the gate |
 | Known levels, topics and skills, no skills waiting for each other, the same ids in every language | the build itself, `lessons:check` |
 | Steps per device: counts, where to continue, finished, print sheet and card follow the device's steps, with and without JavaScript | unit tests, `devices-e2e` in the gate |
 | No third-party requests, strict CSP, no cookies, storage under `siteId` | `check-dist`, browser tests |

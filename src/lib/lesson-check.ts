@@ -789,12 +789,16 @@ export function checkAcrossLanguages(
   referenceLang?: string,
   /** The alphabet of a language (meta.letters in locales/<lang>.json), small letters. */
   letters: (lang: string) => string = () => '',
+  /** The languages with a content/<lang>/ folder (left out: any). A fork may delete a source language. */
+  languages?: string[],
 ): Issue[] {
   const issues: Issue[] = [];
   const byLang = new Map(versions.map((v) => [v.lang, v.lesson]));
   for (const { lang, lesson } of versions) {
     const from = lesson.translatedFrom;
-    if (from && !byLang.has(from.lang)) {
+    // A language deleted whole (a fork dropped it, docs/FORKING.md) leaves translations without a
+    // source to compare: no error. A language that lacks only this lesson is a mistake.
+    if (from && !byLang.has(from.lang) && (!languages || languages.includes(from.lang))) {
       issues.push({
         rule: 'translation',
         level: 'error',

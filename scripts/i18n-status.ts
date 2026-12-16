@@ -7,13 +7,17 @@
  *   npm run i18n:status -- --json             for scripts
  *   npm run i18n:status -- --mark es/01-email after updating a translation: point its
  *                                             translatedFrom.rev at the source's latest commit
+ *   npm run i18n:status -- --strict           the gate: fails when a published lesson of a language
+ *                                             other than the default one has no translatedFrom
  *
  * UI keys are compared with locales/en.json (the template). A lesson is "missing" in a language
  * when another language has it; "outdated" when its source text (translatedFrom: { lang, rev })
  * changed since that commit; "untracked" when it has no translatedFrom (written there first, or
  * translated before the field existed). The tracks, levels and skill names (groups.yaml,
- * levels.yaml, skills.yaml) are listed while missing or still the same as the template's. Never
- * fails: it is a to-do list, not a gate.
+ * levels.yaml, skills.yaml) are listed while missing or still the same as the template's. A to-do
+ * list, not a gate; only --strict fails, on one thing: a published translation nobody can follow
+ * (untracked in a language other than the site's default). Outdated is work, not a failure, and
+ * "unknown" (a commit a shallow clone lacks, or a source language a fork deleted) is no failure.
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -109,6 +113,26 @@ export function i18nStatus(root = '.', template = 'en'): LangStatus[] {
   });
 }
 
+/** The site's default language (site.config.yaml, or SITE_CONFIG): its lessons are the originals. */
+function defaultLocale(root = '.'): string | undefined {
+  const file = process.env.SITE_CONFIG || join(root, 'site.config.yaml');
+  return existsSync(file) ? /^defaultLocale:\s*["']?([\w-]+)/m.exec(readFileSync(file, 'utf8'))?.[1] : undefined;
+}
+
+/** Published lessons of the other languages that do not say what they were translated from. */
+export function untrackedTranslations(rows: LangStatus[], defaultLang: string | undefined): string[] {
+  return rows
+    .filter((r) => r.lang !== defaultLang)
+    .flatMap((r) =>
+      r.lessons.untracked
+        .filter((id) => r.lessons.published.includes(id))
+        .map(
+          (id) =>
+            `content/${r.lang}/lessons/${id}: add translatedFrom: { lang: <its source>, rev: <commit> } (npm run i18n:status -- --mark ${r.lang}/${id} fills rev)`,
+        ),
+    );
+}
+
 /** After updating a translation: translatedFrom.rev = the latest commit of the source lesson's folder (index.md, practice.yaml). */
 export function markTranslated(lang: string, id: string, root = '.'): string {
   const file = readLesson(lang, id, root);
@@ -141,7 +165,12 @@ function table(rows: LangStatus[]): string {
 
 function main() {
   const { values } = parseArgs({
-    options: { lang: { type: 'string' }, json: { type: 'boolean', default: false }, mark: { type: 'string' } },
+    options: {
+      lang: { type: 'string' },
+      json: { type: 'boolean', default: false },
+      mark: { type: 'string' },
+      strict: { type: 'boolean', default: false },
+    },
   });
   if (values.mark) {
     const [lang, id] = values.mark.split('/');
@@ -150,6 +179,16 @@ function main() {
     return;
   }
   const rows = i18nStatus().filter((r) => !values.lang || r.lang === values.lang);
+  if (values.strict) {
+    const problems = untrackedTranslations(rows, defaultLocale());
+    if (problems.length) {
+      console.error(`i18n:status --strict: published translations without translatedFrom (docs/TRANSLATING.md#check):`);
+      for (const p of problems) console.error(`  ${p}`);
+      process.exit(1);
+    }
+    console.log(`i18n:status --strict: every published translation names its source (${rows.length} languages)`);
+    return;
+  }
   if (values.json) {
     console.log(JSON.stringify(rows, null, 2));
     return;

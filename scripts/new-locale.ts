@@ -103,7 +103,11 @@ export function newLocale(lang: string, from = 'en', root = '.'): NewLocaleResul
     const fields: Record<string, unknown> = { status: 'draft' };
     if (rev) fields.translatedFrom = { lang: from, rev };
     else result.untracked.push(id);
-    writeFileSync(file.path, retargetMedia(setFrontMatter(file.text, fields, 'status'), from, lang));
+    let text = setFrontMatter(file.text, fields, 'status');
+    // Without a commit to point at, the copy must not keep the source's own translatedFrom
+    // (the English template says it came from Lithuanian; this copy comes from English).
+    if (!rev) text = text.replace(/^translatedFrom:.*\n(?:[ \t]+.*\n)*/m, '');
+    writeFileSync(file.path, retargetMedia(text, from, lang));
     result.lessons.push(id);
   }
 
