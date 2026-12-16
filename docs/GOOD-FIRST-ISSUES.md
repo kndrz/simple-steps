@@ -19,14 +19,12 @@ Open each picture of a lesson (`npm run dev`, then the lesson) and compare it wi
 Does the text say what the picture shows, in one short sentence, without "image of"?
 *Done when:* every `alt:` of that lesson matches its picture, in every language you read.
 
-**Write an "Explain it simply" for one lesson.**
-Pick a published lesson whose idea stays abstract (a scam that hurries you, what a browser is) and
-that has no `explain:` yet. Find one everyday comparison, write it in 2 to 4 lines in every
-language you speak, and use a drawing from `public/media/shared/explain/` or draw one in the same
-style ([LESSONS.md › Explain it simply](LESSONS.md#explain-it-simply),
-[DESIGN.md](../DESIGN.md#explain-simply-illustrations)).
-*Done when:* `npm run lessons:check -- --lesson <id>` and `npm test` are green, and someone who
-does not know the topic can tell you the idea back after reading only your lines.
+**Test one lesson with a real beginner.**
+Sit next to someone who would really use the site (a first smartphone, never tried AI) while they
+do one lesson on their own phone. Say nothing unless they are stuck for a minute; note where they
+stop, which word they read twice, which picture they misread. No names, no recordings
+([USER-TESTING.md](USER-TESTING.md)).
+*Done when:* an issue lists what you saw, one line per problem, with the lesson and step number.
 
 **Translate the UI into your language.**
 `npm run new-locale -- <code> --from en`, then translate the values in `locales/<code>.json` only

@@ -163,6 +163,11 @@ forks should read **Changed** and **Removed** before pulling).
   (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
 ### Changed
+- **README for contributors**: a visual hero (five phone screens, English), badges, a "no code needed"
+  contribution table, a docs index and the project's promise up front. The good first issues are now
+  real issues (#2 to #9, label `good first issue`), with a pinned call for translators and country
+  sites (#10); "write an Explain it simply" (every lesson has one) became "test one lesson with a
+  real beginner".
 - **The Lithuanian site moved to its own address, `irasmoku.lt`** (was `irasmoku.denaskinderis.lt`):
   `site.config.yaml` `url`, README and `docs/DEPLOY.md` (how an own domain is pointed at GitHub
   Pages). Still hidden from search engines until launch.

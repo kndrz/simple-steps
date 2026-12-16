@@ -1,131 +1,193 @@
-# Simple Steps
+<div align="center">
+
+<img src="docs/screenshots/readme-hero.webp" alt="Simple Steps: computers, phones and AI, in plain words. Five phone screens: the home page with a big Start here key; a lesson's short version; a step showing claude.ai with the address bar marked; a practice screen to try a search; an everyday drawing that explains a scam. Below: free forever, no ads, no tracking, no accounts needed, fork it for your country." width="900">
 
 [![Gate](https://github.com/kndrz/simple-steps/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kndrz/simple-steps/actions/workflows/ci.yml)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![Lessons: CC BY 4.0](https://img.shields.io/badge/lessons-CC%20BY%204.0-lightgrey)](LICENSE-CONTENT.md)
+[![Accessibility: WCAG 2.2 AA](https://img.shields.io/badge/accessibility-WCAG%202.2%20AA-green)](docs/PRINCIPLES.md)
+[![Good first issues](https://img.shields.io/github/issues/kndrz/simple-steps/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/kndrz/simple-steps/labels/good%20first%20issue)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 
-Free, open-source lessons for anyone who is just starting with computers, phones and AI. Any age,
-any job: a mechanic who never needed a computer, a plumber who wants AI to write a price quote, a
-pensioner with a first smartphone.
+**[See it live](https://irasmoku.lt/en/)** ·
+**[Contribute](#contribute-no-code-needed)** ·
+**[Bring it to your country](#bring-it-to-your-country)** ·
+**[Docs](#documentation)**
 
-- **The answer first.** Every lesson opens with a short version (3 to 5 lines). The full lesson, one
-  step per screen with pictures, is one press away.
-- **Start where you are.** Four levels, from the very first steps to working with AI, and eight
-  topics, from your device to staying safe. "Where do I start?" asks a few yes/no questions and
-  suggests a level; a lesson names what is good to know first. Nothing is locked. How it fits
-  together: [docs/CURRICULUM.md](docs/CURRICULUM.md).
-- **Steps for your device.** Where the way differs between an iPhone and an Android phone, a lesson
-  can ask once which device you have and then show only its steps. Nothing is stored: the device
-  is in the address.
-- **Try it before you do it.** Some steps have a look-alike screen of our own to practise on: press
-  the address bar, type a search, skip the ad. Each try gets a plain answer and a hint is one press
-  away. A few picture questions at the end check the main point. No score, nothing stored.
-- **Pictures that show what to do.** Each step picture shows the real web address, the real page
-  and the exact spot to press: real screenshots in each language where a visitor needs no account,
-  drawings of the app's own screen where a script cannot go. Every step on one sheet:
-  [docs/screenshots/steps-overview.png](docs/screenshots/steps-overview.png).
-- **Explained simply, on request.** In every lesson one plain key opens an everyday comparison
-  (an email address is a letter box with your name; a scam is a stranger at your door with a
-  parcel you never ordered): a wordless drawing, or a small diagram where the idea is a path or a
-  choice, and a few lines. The same picture serves every language
-  ([all of them](docs/screenshots/explain-all.png)).
-- **Good lessons by construction.** Each step says what it asks: something to do now (only then
-  an "I did it" tick), an idea to read, or an example to spot. Each lesson follows a proven shape,
-  and passes machine checks, a phone sheet of every step, a review rubric and tests with real
-  beginners ([docs/LESSONS.md](docs/LESSONS.md#the-four-layers)).
-- **Nobody is made to feel small.** Plain adult words, nothing about age, big text and big keys.
-- **Made to be adapted.** One config file and a text folder per language. Your country's site can be
-  live in about 10 minutes.
+</div>
 
-<img src="docs/screenshots/readme.png" alt="Three phone screens: the home page with one big Start here key; a lesson's short version (photo of a broken part, ask AI what it is); a lesson step in the dark theme with Back and Next" width="720">
+---
 
-## Principles
+## Why
 
-**Free forever. No ads. No tracking. No monetization.** No cookies, no analytics, no third-party
-scripts or requests, no dark patterns. Progress stays on the learner's device. The build checks
-most of this, and contributions that break it are closed. Details: [docs/PRINCIPLES.md](docs/PRINCIPLES.md).
+Millions of adults are left out of a world that now runs on phones, apps and AI: a mechanic who
+never needed a computer, a plumber who wants AI to write a price quote, a pensioner with a first
+smartphone. Most courses for them are made for children, paid for by ads, or full of jargon.
 
-## Live example
+**Simple Steps** is the opposite: short lessons in plain adult words, one step per screen, a
+picture that shows exactly where to press, and nothing to sign up for. It is free forever, it never
+tracks anyone, and anyone can copy it for their own country and language.
 
-**[Ir aš moku](https://irasmoku.lt)** ("I can do it too"): the Lithuanian site, built
-and published from this repository on every merge (test phase, hidden from search engines).
-*Simple Steps* is the project; every country site picks its own name.
+## What makes it different
 
-## Quick start
-
-You need [Node](https://nodejs.org) (version in `.nvmrc`) to look at the site, and
-[Podman](https://podman.io) or Docker to run the checks.
-
-```bash
-git clone https://github.com/kndrz/simple-steps.git && cd simple-steps
-npm ci
-npm run dev                          # the site at http://localhost:4321, drafts included
-scripts/in-container.sh npm run gate # all checks, exactly as CI runs them
-```
-
-The **gate** is every check in one command: types, lint, unit tests, doc links, lesson rules, build,
-privacy (no request leaves the site), accessibility (axe, big text, 320px), lessons with steps per
-device, the fork test and the optional backend. It runs inside one pinned container image
-(`Containerfile`), the same one CI uses, so green here means green there. The first run builds the
-image (a few minutes); a full run takes about 10 minutes. VS Code / Codespaces: "Reopen in
-Container" uses the same image. Without a container, `npm run gate` works too
-(`npx playwright install chromium` once), but it is not the reference.
-
-Commands you will use most:
-
-| Command | What it does |
+| Feature | What it means for the learner |
 |---|---|
-| `npm run new-lesson -- --lang en --slug send-a-photo` | a new lesson, as a draft ([docs/LESSONS.md](docs/LESSONS.md)) |
-| `npm run lessons:check` | the lesson rules: pictures, links, levels, topics, skills, devices |
-| `npm run i18n:status` | per language: what is missing, a draft or outdated |
-| `npm run capture -- --lang en --lesson <id>` | step pictures from the real pages ([docs/CAPTURE.md](docs/CAPTURE.md)) |
-| `npm run devices-e2e` | browser tests for lessons with steps per device, on test lessons in a scratch copy |
-| `npm run fork-test` | builds a made-up Spanish fork and fails on anything of ours left in it |
-| `npm run migrate:curriculum` | once, for a fork or branch from before levels: gives old lessons a level, topic and skills |
-| `npm run shots` | the screenshots in `docs/screenshots/` (after `npm run build`; `-- --devices` for the device question, after `npm run devices-e2e -- --build-only`) |
+| **The answer first** | Every lesson opens with a half-minute short version. The full lesson, one step per screen, is one press away. |
+| **Pictures that show where to press** | The real web address, the real page, the exact spot marked. Real screenshots in each language where no account is needed ([every step on one sheet](docs/screenshots/steps-overview.png)). |
+| **Try it before you do it** | Look-alike practice screens of our own: press the address bar, type a search, skip the ad. A hint is one press away; nothing is scored or stored. |
+| **Explained simply** | One everyday comparison per lesson (a scam is a stranger at your door with a parcel you never ordered), as a wordless drawing or small diagram ([all of them](docs/screenshots/explain-all.png)). |
+| **Start where you are** | Four levels, from first touch to working with AI, and eight topics. "Where do I start?" suggests a level after a few yes/no questions. Nothing is locked ([curriculum](docs/CURRICULUM.md)). |
+| **Steps for your device** | Where iPhone and Android differ, the lesson asks once and shows only your steps. The choice lives in the address; nothing is stored. |
+| **Good lessons by construction** | Every step says what it asks (*do*, *read* or *spot*), every lesson follows a proven shape, and each passes four layers of checks before it is published ([how](docs/LESSONS.md#the-four-layers)). |
+| **Made for everyone** | Big text and keys, works on old phones and without JavaScript, WCAG 2.2 AA tested on every change, light and dark. |
 
-## Start your own site in your language
+## Our promise
 
-A *fork* is your own copy on GitHub. Fork it, add your language, answer a few questions, push:
+> **Free forever. No ads. No tracking. No monetization.**
+> No cookies, no analytics, no third-party scripts or requests, no dark patterns. Progress stays on
+> the learner's device. The build checks most of this, and a contribution that breaks it is closed
+> however good it is. [Read the principles](docs/PRINCIPLES.md).
+
+## See it live
+
+**[Ir aš moku](https://irasmoku.lt)** ("I can do it too") is the Lithuanian site, built from this
+repository on every merge ([English version](https://irasmoku.lt/en/)). It is in its test phase
+and hidden from search engines. *Simple Steps* is the project; every country site picks its own
+name.
+
+Today: 23 lessons in Lithuanian and English, from "how this site works" and your first email
+address to passwords, scams, finding a recipe, using AI for work and choosing an AI app.
+
+## Contribute (no code needed)
+
+Most of the work is plain text, pictures and patience. Every kind of help counts:
+
+| You can… | How |
+|---|---|
+| 🧪 **Test with a real beginner** | Sit next to someone while they do one lesson; note where they stop. [USER-TESTING.md](docs/USER-TESTING.md) |
+| ✍️ **Write or improve a lesson** | [LESSONS.md](docs/LESSONS.md) · suggest one with a [Lesson idea](https://github.com/kndrz/simple-steps/issues/new?template=lesson-idea.yml) issue |
+| 🌍 **Translate** | [TRANSLATING.md](docs/TRANSLATING.md) · [say hello in #10](https://github.com/kndrz/simple-steps/issues/10) |
+| 🎨 **Draw or design** | [DESIGN.md](DESIGN.md) (style, colours, the "Explain it simply" drawings) |
+| 💻 **Code** | [ARCHITECTURE.md](docs/ARCHITECTURE.md) · TypeScript, Astro, Playwright |
+| 🐞 **Report a problem** | a [bug report](https://github.com/kndrz/simple-steps/issues/new?template=bug.yml); for security see [below](#security) |
+
+**Your first contribution:** pick a
+[good first issue](https://github.com/kndrz/simple-steps/labels/good%20first%20issue), say in a
+comment that you are taking it, then:
+
+1. Fork the repository and create a branch.
+2. Make one change. Run the checks: `scripts/in-container.sh npm run gate`.
+3. Sign off every commit (`git commit -s`, [DCO](https://developercertificate.org), no CLA).
+4. Open a pull request; anything learners will see gets a screenshot (phone + desktop).
+
+The full guide: **[CONTRIBUTING.md](CONTRIBUTING.md)**. Everyone takes part under our
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Bring it to your country
+
+Simple Steps is built to be copied: a developer in Spain forks it, translates it, buys a domain and
+has a working Spanish site. No language, brand or legal text is hard-coded; everything lives in one
+config file and a text folder per language.
 
 ```bash
 npm run new-locale -- es --from en   # Spanish, copied from the English template
 npm run setup                        # name, domain, who runs it → site.config.yaml
 ```
 
-Step by step, with a worked Spanish example: **[docs/FORKING.md](docs/FORKING.md)**.
-Publishing (GitHub Pages, Netlify, Cloudflare Pages, your own server): [docs/DEPLOY.md](docs/DEPLOY.md).
+Step by step, with a worked Spanish example: **[FORKING.md](docs/FORKING.md)**. Publishing on
+GitHub Pages, Netlify, Cloudflare Pages or your own server: [DEPLOY.md](docs/DEPLOY.md). The fork
+test in CI builds a made-up Spanish site on every change and fails if anything of ours is left in
+it. Running a site? Open a [New country](https://github.com/kndrz/simple-steps/issues/new?template=new-country.yml)
+issue so we can link to you.
 
-## Contribute
+## Quick start
 
-| You want to… | Start here |
+You need [Node](https://nodejs.org) (version in `.nvmrc`) and [Podman](https://podman.io) or
+Docker for the checks.
+
+```bash
+git clone https://github.com/kndrz/simple-steps.git && cd simple-steps
+npm ci
+npm run dev                            # the site at http://localhost:4321, drafts included
+scripts/in-container.sh npm run gate   # every check, exactly as CI runs it
+```
+
+The **gate** runs types, lint, unit tests, doc links, lesson rules, the build, privacy (no request
+leaves the site), accessibility (axe, big text, 320 px), per-device lessons, the fork test and the
+optional backend, inside one pinned container image (`Containerfile`), the same one CI and
+Codespaces use. Green here means green there. The first run builds the image; a full run takes
+about 10 minutes.
+
+<details>
+<summary><b>Commands you will use most</b></summary>
+
+| Command | What it does |
 |---|---|
-| Suggest a lesson | a [Lesson idea](https://github.com/kndrz/simple-steps/issues/new?template=lesson-idea.yml) issue |
-| Write or improve a lesson | [docs/LESSONS.md](docs/LESSONS.md) |
-| Translate | [docs/TRANSLATING.md](docs/TRANSLATING.md) |
-| Fix code or design | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [DESIGN.md](DESIGN.md) |
-| Find a small first task | [docs/GOOD-FIRST-ISSUES.md](docs/GOOD-FIRST-ISSUES.md) |
+| `npm run new-lesson -- --lang en --slug send-a-photo` | a new lesson as a draft, from a recipe ([LESSONS.md](docs/LESSONS.md)) |
+| `npm run lessons:check` | the lesson rules: step kinds, pictures, links, levels, topics, devices |
+| `npm run i18n:status` | per language: what is missing, a draft or outdated |
+| `npm run capture -- --lang en --lesson <id>` | step pictures from the real pages ([CAPTURE.md](docs/CAPTURE.md)) |
+| `npm run fork-test` | builds a made-up Spanish fork and fails on anything of ours left in it |
+| `npm run shots` | the screenshots in `docs/screenshots/` (after `npm run build`) |
 
-Rules and sign-off (DCO, no CLA): [CONTRIBUTING.md](CONTRIBUTING.md) ·
-[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [GOVERNANCE.md](GOVERNANCE.md) · [CHANGELOG.md](CHANGELOG.md)
+</details>
 
-## How it works, in one paragraph
+## How it works
 
-A static [Astro](https://astro.build) site: `site.config.yaml` (name, domain, languages, operator),
-`locales/<lang>.json` (buttons and menus) and `content/<lang>/` (lessons and legal pages in
-Markdown; levels, topics and skill names in YAML) go in; plain HTML, CSS and a little JavaScript come out (`dist/`), ready for any static host. No
-server, no database. Optional "save my progress" with a 6-digit email code uses a small self-hosted
-PocketBase (`server/`), off by default. Map of the code: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md);
-how the lessons fit together: [docs/CURRICULUM.md](docs/CURRICULUM.md).
+A static [Astro](https://astro.build) site. Plain text goes in, plain HTML comes out, ready for
+any static host. No server and no database, unless a site turns on the optional "save my progress"
+backend (a small self-hosted PocketBase, off by default).
 
-## Licences
+```mermaid
+flowchart LR
+  C["site.config.yaml<br/>name, domain, languages"] --> B
+  L["locales/&lt;lang&gt;.json<br/>buttons and menus"] --> B
+  K["content/&lt;lang&gt;/<br/>lessons, practice screens,<br/>levels, legal pages"] --> B
+  M["public/media/<br/>pictures and clips"] --> B
+  B["checks + astro build"] --> D[("dist/<br/>static HTML, CSS, JS")]
+  D --> H["any static host"]
+  D -. optional .-> P[("PocketBase<br/>email + finished steps")]
+```
 
-- Code: [MIT](LICENSE).
-- Lesson texts and our own pictures: [CC BY 4.0](LICENSE-CONTENT.md).
-- Screenshots of other companies' apps (`public/third-party/`): **not** covered; they belong to
-  their owners (see [LICENSE-CONTENT.md](LICENSE-CONTENT.md)).
-- Font, icons and colours by others: [CREDITS.md](CREDITS.md). Machine-readable: `REUSE.toml`
-  (`reuse lint` runs in CI).
+The map of the code: [ARCHITECTURE.md](docs/ARCHITECTURE.md). How the lessons fit together:
+[CURRICULUM.md](docs/CURRICULUM.md).
+
+## Documentation
+
+| For | Read |
+|---|---|
+| Lesson writers | [LESSONS.md](docs/LESSONS.md) · [CURRICULUM.md](docs/CURRICULUM.md) · [CAPTURE.md](docs/CAPTURE.md) · [USER-TESTING.md](docs/USER-TESTING.md) |
+| Translators | [TRANSLATING.md](docs/TRANSLATING.md) |
+| Country sites | [FORKING.md](docs/FORKING.md) · [DEPLOY.md](docs/DEPLOY.md) · [LEGAL-CHECKLIST.md](docs/LEGAL-CHECKLIST.md) |
+| Developers | [ARCHITECTURE.md](docs/ARCHITECTURE.md) · [DESIGN.md](DESIGN.md) · [SECURITY-MODEL.md](docs/SECURITY-MODEL.md) |
+| Everyone | [PRINCIPLES.md](docs/PRINCIPLES.md) · [GOVERNANCE.md](GOVERNANCE.md) · [decisions](docs/decisions/DECISIONS.md) · [CHANGELOG.md](CHANGELOG.md) |
 
 ## Security
 
-Please report privately: **Security → Report a vulnerability** on this repository.
-More: [SECURITY.md](SECURITY.md) and [docs/SECURITY-MODEL.md](docs/SECURITY-MODEL.md).
+Please report vulnerabilities privately: **Security → Report a vulnerability** on this repository.
+How we handle them: [SECURITY.md](SECURITY.md). What we protect and how: [SECURITY-MODEL.md](docs/SECURITY-MODEL.md).
+
+## License
+
+- **Code:** [MIT](LICENSE).
+- **Lesson texts and our own pictures:** [CC BY 4.0](LICENSE-CONTENT.md), so anyone may copy and
+  adapt them with credit.
+- **Screenshots of other companies' apps** (`public/third-party/`) are **not** ours to license;
+  they belong to their owners ([details](LICENSE-CONTENT.md)).
+- Font, icons and colours by others: [CREDITS.md](CREDITS.md). Machine-readable in `REUSE.toml`;
+  `reuse lint` runs in CI.
+
+## Thanks
+
+Built on the shoulders of [Astro](https://astro.build),
+[Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) (Braille Institute),
+[Lucide](https://lucide.dev) icons, [Radix Colors](https://www.radix-ui.com/colors),
+[axe-core](https://github.com/dequelabs/axe-core), [Playwright](https://playwright.dev) and the
+[Contributor Covenant](https://www.contributor-covenant.org).
+
+<div align="center">
+
+**Know someone who is just starting? Send them the [live site](https://irasmoku.lt/en/).**<br>
+**Want to help? [Pick a first issue](https://github.com/kndrz/simple-steps/labels/good%20first%20issue).**
+
+</div>
