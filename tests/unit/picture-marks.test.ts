@@ -49,13 +49,28 @@ describe(MARKS_FILE, () => {
     .filter((f: string) => /\.(webp|png|jpe?g|avif)$/i.test(f));
   const marks = allMarks();
 
-  it('knows every picture (after a capture: node scripts/picture-marks.mjs)', () => {
+  const FIX = 'run: npm run marks (or scripts/in-container.sh npm run marks), then commit capture/picture-marks.json';
+
+  it('knows every picture (after a capture: npm run marks)', () => {
     const missing = files.filter((f: string) => {
       const entry = marks[pictureId(readFileSync(f))];
       const real = imageSize(f);
       return !entry || entry.size[0] !== real?.width || entry.size[1] !== real?.height;
     });
-    expect(missing, 'run: node scripts/picture-marks.mjs').toEqual([]);
+    expect(missing, FIX).toEqual([]);
+  });
+
+  it('holds no picture that is gone: every entry is a file of today (npm run marks drops the others)', () => {
+    const ids = new Set(files.map((f: string) => pictureId(readFileSync(f))));
+    // A fork may delete a whole language (docs/FORKING.md): the entries of its folders stay harmless.
+    const folderGone = (file: string) => {
+      const folder = file.match(/^((?:media|third-party)\/[^/]+)\//)?.[1];
+      return folder !== undefined && !existsSync(`public/${folder}`);
+    };
+    const leftovers = Object.entries(marks)
+      .filter(([id, p]) => !ids.has(id) && !folderGone(p.file))
+      .map(([id, p]) => `${id} ${p.file}`);
+    expect(leftovers, FIX).toEqual([]);
   });
 
   it('every mark lies inside its picture, and every window holds all its marks', () => {

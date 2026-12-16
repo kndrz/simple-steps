@@ -4,12 +4,13 @@
  * where they are to capture/picture-marks.json. A phone then shows a bigger window around them
  * (src/lib/crop.ts); the zoom key still shows the whole picture.
  *
- *   node scripts/picture-marks.mjs                 # new or changed pictures only; hand fixes stay
- *   node scripts/picture-marks.mjs --again         # look at every picture again
- *   node scripts/picture-marks.mjs --sheet x.png   # also draw what was found, to look at
+ *   npm run marks                                  # new or changed pictures only; hand fixes stay
+ *   npm run marks -- --again                       # look at every picture again
+ *   npm run marks -- --sheet x.png                 # also draw what was found, to look at
+ *   scripts/in-container.sh npm run marks          # the same in the project's container
  *
  * Run it after a capture (or a picture made by hand); tests/unit/picture-marks.test.ts fails until
- * every picture is in the file. A wrong find can be fixed by hand in the file: x, y, width, height
+ * every picture is in the file, and while it holds a picture that is gone (each run drops those). A wrong find can be fixed by hand in the file: x, y, width, height
  * in pixels of the picture. Reads the pixels in a headless browser (Playwright, no other tool).
  */
 import { createHash } from 'node:crypto';
