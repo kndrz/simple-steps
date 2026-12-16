@@ -163,13 +163,37 @@ html.has-bottom-keys {
   transform: translateY(var(--edge));
   box-shadow: 0 0 0 var(--key-line);
 }
-.zoom-link img {
+.zoom-link img,
+.zoom-link .crop {
   display: block;
   width: 100%;
   /* --fit: set on a phone so the first line of the text stays above Back / Next (src/scripts/fit.ts). */
   max-height: min(46vh, var(--fit, 46vh));
   object-fit: contain;
   background: var(--sunken);
+}
+.zoom-link .crop {
+  height: auto;
+}
+/*
+ * A phone shows the window around the marks (src/lib/crop.ts), bigger; wider screens the whole
+ * picture. The key says what it does: a cropped picture opens whole.
+ */
+.zoom-link .crop,
+.zoom-whole {
+  display: none;
+}
+@media (max-width: 39.99em) {
+  .has-crop img,
+  .has-crop .zoom-bigger {
+    display: none;
+  }
+  .has-crop .crop {
+    display: block;
+  }
+  .has-crop .zoom-whole {
+    display: inline;
+  }
 }
 .zoom-hint {
   display: flex;

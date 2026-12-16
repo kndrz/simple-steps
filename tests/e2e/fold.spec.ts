@@ -5,6 +5,7 @@
  * the "I did it" tick or the zoom key in two, and the stones of the longest lesson keep one row.
  * Every step of every lesson in every language, so a new lesson or a longer title can't break it.
  */
+import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import { builtPages, config } from './helpers';
 
@@ -15,6 +16,9 @@ const inLocale = (l: string) => (p: string) =>
 const pages = builtPages();
 /** Every step page (lessons/<id>/<n>/, lessons/<id>/<device>/<n>/) of one language. */
 const stepsOf = (l: string) => pages.filter((p) => /lessons\/[^/]+\/(?:[^/]+\/)?\d+\/$/.test(p)).filter(inLocale(l));
+const html = (p: string) => `dist/${p}index.html`;
+/** A UI string in the language of a page. */
+const say = (l: string, key: string) => key.split('.').reduce((o: any, k) => o?.[k], JSON.parse(readFileSync(`locales/${l}.json`, 'utf8')));
 
 /** Where the parts of the first screen are, with the page at its top, once fonts and fitting are done. */
 async function measure(page: Page, path: string) {
@@ -139,4 +143,58 @@ test('"Step 3 of 8" stands above the stones, and the stones of every lesson keep
     if (!above) misses.push(`${path}: "Step x of y" is not above the stones`);
   }
   expect(misses).toEqual([]);
+});
+
+test('pictures on a phone (393px): a screenshot shows at 0.6 of its size or more, or a bigger window around its marks', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'phone size');
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 393, height: 727 });
+  const withPicture = locales
+    .flatMap(stepsOf)
+    .filter((p) => /<img src="[^"]+\.(?:webp|png|jpe?g|avif)"/.test(readFileSync(html(p), 'utf8')));
+  expect(withPicture.length).toBeGreaterThan(0);
+  const misses: string[] = [];
+  const spread: string[] = [];
+  for (const path of withPicture) {
+    await page.goto(path);
+    const shown = await page.locator('.zoom-link').evaluate((link) => {
+      const visible = (el: Element | null) => !!el && el.getClientRects().length > 0;
+      const img = link.querySelector('img')!;
+      const crop = link.querySelector<SVGSVGElement>('svg.crop');
+      const box = (visible(crop) ? crop! : img).getBoundingClientRect();
+      // The part of the file on screen: the window (viewBox) or the whole file; drawn "contain".
+      const [w, h] = visible(crop) ? [crop!.viewBox.baseVal.width, crop!.viewBox.baseVal.height] : [img.naturalWidth, img.naturalHeight];
+      return {
+        crop: visible(crop),
+        scale: Math.min(box.width / w, box.height / h),
+        spread: link.hasAttribute('data-marks-spread'),
+        hint: (link.querySelector('.zoom-hint') as HTMLElement).innerText.trim(),
+      };
+    });
+    if (shown.spread) spread.push(path);
+    else if (!shown.crop && shown.scale < 0.6)
+      misses.push(`${path}: shown at ${shown.scale.toFixed(2)} of its size, no window around marks`);
+    // A window says what the key does: it opens the whole picture.
+    const l = locales.find((x) => inLocale(x)(path))!;
+    if (shown.crop && shown.hint !== say(l, 'player.zoomWhole')) misses.push(`${path}: the key says "${shown.hint}"`);
+  }
+  // Marks over nearly the whole picture: it shows whole (the zoom key makes it bigger).
+  info.annotations.push({ type: 'marks over the whole picture', description: spread.join(', ') });
+  expect(misses).toEqual([]);
+});
+
+test('wide screens show the whole picture, never the phone window', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'wide screen');
+  const path = locales.flatMap(stepsOf).find((p) => readFileSync(html(p), 'utf8').includes('class="crop"'));
+  test.skip(!path, 'no picture of this site has a window');
+  for (const width of [800, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(path!);
+    await expect(page.locator('.zoom-link img')).toBeVisible();
+    await expect(page.locator('.zoom-link svg.crop')).toBeHidden();
+    await expect(page.locator('.zoom-bigger')).toBeVisible();
+    await expect(page.locator('.zoom-whole')).toBeHidden();
+  }
 });

@@ -136,7 +136,9 @@ try {
     for (const n of cap.notes) console.log(`  note: ${n}`);
   }
   await browser.close();
-  console.log('\nNext: look at every file (git diff --stat; open the pictures), then npm run gate. docs/CAPTURE.md');
+  console.log(
+    '\nNext: look at every file (git diff --stat; open the pictures), node scripts/picture-marks.mjs, then npm run gate. docs/CAPTURE.md',
+  );
 } finally {
   for (const server of servers) if (server.pid) process.kill(-server.pid);
 }

@@ -51,6 +51,7 @@ export function initZoom() {
       scroll.setAttribute('aria-label', img.alt);
       openDialog(dialog, link);
       // Start clearly bigger than the picture in the step: at least one and a half times as wide.
+      // A phone's window around the marks ("Show the whole picture") hides the <img>: it starts whole.
       const want = (small?.clientWidth ?? 0) * 1.5;
       const start = LEVELS.findIndex((l) => l * scroll.clientWidth >= want);
       level = 0;

@@ -37,7 +37,8 @@ export function initFit() {
   const fitPicture = () => {
     if (!media) return;
     media.style.removeProperty('--fit');
-    const picture = media.querySelector('img, video');
+    // The picture shown: the file, its window around the marks (a phone, src/lib/crop.ts), or a video.
+    const picture = [...media.querySelectorAll('img, video, .crop')].find((el) => el.getClientRects().length);
     // Side by side with the text (wide screens): nothing to fit.
     const oneColumn = media.getBoundingClientRect().bottom <= text.getBoundingClientRect().top + 1;
     if (!picture || !oneColumn) return;

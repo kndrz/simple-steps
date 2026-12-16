@@ -75,6 +75,12 @@ It builds the site, serves it, opens a browser **in that language** (light theme
 | Other companies' pages | `public/third-party/<lang>/<lesson>/<name>.webp` + `<name>.webp.license` |
 | A screen the script could not reach this time | `public/media/<lang>/<lesson>/<step>.webp`, a "picture coming" card in that language, with a mark file `<step>.webp.placeholder` next to it |
 
+Then find the marks on the new pictures: `node scripts/picture-marks.mjs` (add `--sheet
+.cache/marks.png` to see what it found). It writes where the rings, arrows and numbers are to
+`capture/picture-marks.json`; a phone shows a bigger window around them ([DESIGN.md](DESIGN.md),
+"Player"). The same goes for a picture made by hand. A unit test fails while a picture is missing
+from the file; a wrong find can be fixed in the file by hand (x, y, width, height in pixels).
+
 **We never write words on a picture or a clip.** Marks are rings, arrows and numbers, so the same
 script makes the pictures of every language; what to press is said in the step text and the
 captions (the step text uses the same numbers: "press your name (1), then **Settings** (2)").
@@ -105,7 +111,8 @@ Where the words come from (nothing is typed into the scripts):
    `capture/manual/<lesson>.md`. If a run left a "picture coming" card (a page did not open this
    time), run it again or make that picture by hand: a lesson with a card left cannot be published,
    and `lessons:check` lists them.
-7. `scripts/in-container.sh npm run gate` (checks sizes, that every referenced file exists, licences, credit lines), then commit.
+7. `node scripts/picture-marks.mjs` (the phone windows around the marks, above).
+8. `scripts/in-container.sh npm run gate` (checks sizes, that every referenced file exists, licences, credit lines), then commit.
 
 ## Other companies' screenshots (Gmail, ChatGPT, Smart-ID …)
 
