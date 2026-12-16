@@ -1,6 +1,7 @@
 ---
 id: 12-scam-check
 status: published
+translatedFrom: {lang: lt, rev: 4b19e1f}
 order: 12
 group: safe
 title: "Is this a scam? Check a message or a call with AI"

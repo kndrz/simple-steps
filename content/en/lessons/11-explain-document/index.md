@@ -1,6 +1,7 @@
 ---
 id: 11-explain-document
 status: published
+translatedFrom: {lang: lt, rev: 4b19e1f}
 order: 11
 group: work
 title: Ask AI to explain a document, a contract or a bill in simple words

@@ -1,6 +1,7 @@
 ---
 id: 04-scams
 status: published
+translatedFrom: {lang: lt, rev: d672833}
 order: 4
 group: safe
 title: Spotting scams

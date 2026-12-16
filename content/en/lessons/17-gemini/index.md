@@ -24,6 +24,7 @@
 # Write each bold button name as your language's page shows it.
 id: 17-gemini
 status: published
+translatedFrom: {lang: lt, rev: d2fa147}
 order: 17
 group: ai
 title: Start with Gemini

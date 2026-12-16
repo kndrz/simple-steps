@@ -1,6 +1,7 @@
 ---
 id: 03-passwords
 status: published
+translatedFrom: {lang: lt, rev: 45a4167}
 order: 3
 group: safe
 title: Safe passwords

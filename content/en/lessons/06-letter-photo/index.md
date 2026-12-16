@@ -9,6 +9,7 @@
 # report a scam (police, national cyber security centre) and the phone number.
 id: 06-letter-photo
 status: published
+translatedFrom: {lang: lt, rev: 4b19e1f}
 order: 6
 group: life
 title: "Photo of a letter: ask AI"

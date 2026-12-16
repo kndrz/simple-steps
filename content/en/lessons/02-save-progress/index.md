@@ -7,6 +7,7 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
+translatedFrom: {lang: lt, rev: 45a4167}
 order: 2
 group: internet
 title: "Save your progress: log in here"

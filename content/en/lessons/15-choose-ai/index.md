@@ -22,6 +22,7 @@
 # "Start with ..." are the titles of lessons 16 to 19.
 id: 15-choose-ai
 status: published
+translatedFrom: {lang: lt, rev: 4b19e1f}
 order: 15
 group: ai
 title: Which AI to choose

@@ -14,6 +14,7 @@
 #   language's letters there (for example ñ or ö).
 id: 01-email
 status: published
+translatedFrom: {lang: lt, rev: 45a4167}
 order: 1
 group: talk
 title: Create an email address

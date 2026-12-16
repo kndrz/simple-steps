@@ -12,6 +12,7 @@
 # say whether it needs an account, and keep the five steps.
 id: 05-first-ai-question
 status: published
+translatedFrom: {lang: lt, rev: 18ff45b}
 order: 5
 group: ai
 title: Your first question to AI

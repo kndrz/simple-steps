@@ -11,6 +11,7 @@
 # Translating: the four app names in step 1 are examples. Keep the ones people in your country use.
 id: 13-what-is-ai
 status: published
+translatedFrom: {lang: lt, rev: 4b19e1f}
 order: 13
 group: ai
 title: What AI is and how far to trust it
