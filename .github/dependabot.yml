@@ -12,6 +12,12 @@ updates:
     # A release must be a week old before we take it (time for the community to spot a bad one).
     cooldown:
       default-days: 7
+    ignore:
+      # @astrojs/check (astro check, the first step of the gate) supports TypeScript ^5 || ^6 only;
+      # a TypeScript major breaks the gate until it does. Take the major by hand together with an
+      # @astrojs/check release that lists it in its peerDependencies.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     groups:
       astro:
         patterns: ['astro', '@astrojs/*']
