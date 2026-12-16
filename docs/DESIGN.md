@@ -380,7 +380,7 @@ They are not step pictures (those show a screen and where to press,
 Three directions were drawn for the same idea ("what is AI": a helper who has read a whole library
 answers at once, and is sometimes wrong) and compared at phone size, light and dark:
 
-<img src="docs/screenshots/explain-styles.png" alt="The same idea in three styles, each in the light and the dark theme and as a small phone-size picture: A, a flat scene at a counter with two people, bookshelves and three answer cards; B, a hand-drawn line sketch with one amber accent; C, isometric bookcases and a desk without people." width="800">
+<img src="screenshots/explain-styles.png" alt="The same idea in three styles, each in the light and the dark theme and as a small phone-size picture: A, a flat scene at a counter with two people, bookshelves and three answer cards; B, a hand-drawn line sketch with one amber accent; C, isometric bookcases and a desk without people." width="800">
 
 | Direction | Verdict |
 |---|---|
@@ -445,7 +445,7 @@ table, a missing dark palette, a link to anywhere, or a file over 20 KB. The les
 seven more: 24 drawn scenes and 5 diagrams. All of them, light next to dark, at the width a small
 phone shows them (`npm run shots` re-makes the sheet, so a new one is seen next to the others):
 
-<img src="docs/screenshots/explain-all.png" alt="Every Explain it simply picture in the order of the lessons, each in the light and in the dark theme: drawn scenes from stepping stones across a stream for lesson 0 to a helper who reads a newspaper at your desk for lesson 21, and five low diagrams of cards and arrows, among them the login code as a ticket and the first draft of a message." width="800">
+<img src="screenshots/explain-all.png" alt="Every Explain it simply picture in the order of the lessons, each in the light and in the dark theme: drawn scenes from stepping stones across a stream for lesson 0 to a helper who reads a newspaper at your desk for lesson 21, and five low diagrams of cards and arrows, among them the login code as a ticket and the first draft of a message." width="800">
 
 What drawing the whole set added to the rules:
 
@@ -468,7 +468,7 @@ An author writes a few lines in the lesson; nobody draws by hand
 ([docs/LESSONS.md](LESSONS.md#a-diagram-instead-of-a-drawing)). `src/lib/diagram.ts` draws it at build time,
 inline in the page.
 
-<img src="docs/screenshots/explain-kit.png" alt="The six layouts of the diagram kit, each in the light and in the dark theme: a flow of four cards with arrows, a comparison of two panels with a tick and a cross, a before and after, a sorting of things to places, layers, and a cycle of four parts." width="800">
+<img src="screenshots/explain-kit.png" alt="The six layouts of the diagram kit, each in the light and in the dark theme: a flow of four cards with arrows, a comparison of two panels with a tick and a cross, a before and after, a sorting of things to places, layers, and a cycle of four parts." width="800">
 
 | Layout | For | Parts |
 |---|---|---|
