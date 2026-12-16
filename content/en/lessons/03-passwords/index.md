@@ -62,6 +62,7 @@ steps:
     image:
       src: media/shared/safety/password-each.svg
       alt: On the left one key opens three padlocks, which is the wrong way. On the right every padlock has its own key.
+    confirm: false
   - title: Write them in a notebook
     text: |
       You do not have to remember every password. Write them by hand in a notebook. Next to each one, note which account it is for.

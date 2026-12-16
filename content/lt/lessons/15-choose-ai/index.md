@@ -78,6 +78,7 @@ steps:
       src: media/shared/ai-basics/choose-have.svg
       alt: 'Trys atvejai, nuo kiekvieno rodyklė veda žemyn į programėlės pavadinimą. 1: telefonas su voku – Gemini. 2: stalinis kompiuteris – Copilot. 3: naršyklės langas – ChatGPT.'
     warning: Programėlę atsidarykite adresu, nurodytu jos pamokoje. Programėlių parduotuvėse ir reklamose pasitaiko kopijų beveik tokiu pačiu pavadinimu.
+    confirm: false
   - title: Ko kiekviena iš jūsų paprašys
     text: |
       Nė viena nėra visai be sąlygų. Trumpai:

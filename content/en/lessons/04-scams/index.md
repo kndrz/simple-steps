@@ -51,6 +51,7 @@ steps:
       alt: A message on a phone. The number 1 marks an unknown sender, 2 marks a line with a clock, 3 marks a blue link with a red cross next to it.
     tip: 'Adapt for your country: name the parcel companies and public offices whose names scammers use most often. None of them asks for card details or codes in a message.'
     warning: The same kind of message can come in the name of a bank, the tax office or an electricity company. The rule is the same. Do not press the link.
+    confirm: false
   - title: A call "from the bank" or "from the police"
     text: |
       The caller says they work for your bank or for the police. They say money is leaving your account, or that somebody is taking a loan in your name.
@@ -62,6 +63,7 @@ steps:
       src: media/shared/safety/call-asks-code.svg
       alt: A phone with a call from an unknown number. The caller asks for a password and card details. The red key that ends the call is circled.
     warning: The screen may show the real number of your bank. Scammers know how to fake it.
+    confirm: false
   - title: Call the real number yourself
     text: |
       You are not sure if the call really came from your bank? End the call, then call the bank yourself.
@@ -72,6 +74,7 @@ steps:
     image:
       src: media/shared/safety/call-back.svg
       alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone where this number is dialled.
+    confirm: false
   - title: '"Mum, my phone is broken"'
     text: |
       A message comes from a number you do not know. It says your child or a friend has lost their phone and needs money fast.
@@ -83,6 +86,7 @@ steps:
       src: media/shared/safety/scam-relative.svg
       alt: On the left an unknown sender asks for money in a message, which you should not answer. On the right a call to the relative on their real number.
     tip: Your family can agree on a secret word. Anyone who does not know it is not your relative.
+    confirm: false
   - title: An offer that is too good
     text: |
       An advert promises a large profit with no risk. A message says you have won a prize. A new friend on the internet asks for a loan after a few weeks.
@@ -93,6 +97,7 @@ steps:
     image:
       src: media/shared/safety/scam-offer.svg
       alt: A fishing hook with coins on it as bait. Next to it a gift box and a red cross.
+    confirm: false
   - title: A request to confirm that you did not expect
     text: |
       A request to type your PIN code appears on your phone. But you were not signing in anywhere and you were not paying for anything.
@@ -105,6 +110,7 @@ steps:
       alt: A phone with a screen for typing a PIN code and a large question mark next to it. The cancel key with a cross is circled.
     tip: 'Adapt for your country: name the app people use to confirm sign-ins and payments. Say what each of its codes is for. Neither a bank nor the police ever ask for these codes.'
     warning: When you type the PIN code, you confirm what another person asked for. It may be too late to cancel afterwards.
+    confirm: false
   - title: If you have already paid or said a code
     text: |
       This happens to careful people too. Now speed matters most.
@@ -118,5 +124,6 @@ steps:
       src: media/shared/safety/act-fast.svg
       alt: 'Three steps: 1, a call to the bank; 2, a call to the police; 3, an old key is replaced with a new one.'
     tip: 'Adapt for your country: give the police number and the police website for reports. Add the national centre that takes reports about fake messages and websites.'
+    confirm: false
 ---
 Scammers are not stupid, and anybody can be tricked. This lesson shows how they work and what to do then.

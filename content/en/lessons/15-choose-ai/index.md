@@ -81,6 +81,7 @@ steps:
       src: media/shared/ai-basics/choose-have.svg
       alt: 'Three cases, each with an arrow down to the name of an app. 1: a phone with an envelope, Gemini. 2: a desktop computer, Copilot. 3: a browser window, ChatGPT.'
     warning: Open the app from the address in its lesson. App shops and adverts show copies with almost the same name.
+    confirm: false
   - title: What each one asks of you
     text: |
       None of them comes without conditions. In short:

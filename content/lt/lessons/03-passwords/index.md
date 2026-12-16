@@ -63,6 +63,7 @@ steps:
     image:
       src: media/shared/safety/password-each.svg
       alt: Kairėje vienas raktas atrakina tris spynas – taip nedarykite. Dešinėje kiekviena spyna turi savo raktą.
+    confirm: false
   - title: Užsirašykite į sąsiuvinį
     text: |
       Visų slaptažodžių prisiminti nereikia. Užsirašykite juos ranka į sąsiuvinį. Šalia pažymėkite, kuriai paskyrai kuris skirtas.
