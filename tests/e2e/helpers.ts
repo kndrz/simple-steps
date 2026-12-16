@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { parseConfig } from '../../src/lib/config';
 import { walk } from '../../scripts/lib/scan.mjs';
@@ -82,3 +82,21 @@ export async function storedProgress(page: Page) {
 /** True when the page is wider than the screen (the learner would have to scroll sideways). */
 export const scrollsSideways = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+
+/**
+ * Lessons whose `needs:` switch is off in this site's config (e.g. logging in while
+ * features.emailCodeLogin is false): their page exists, but no list may name them.
+ */
+export function switchedOffLessons(): string[] {
+  const dir = `content/${lang}/lessons`;
+  return readdirSync(dir).filter((id) => {
+    let text: string;
+    try {
+      text = readFileSync(`${dir}/${id}/index.md`, 'utf8');
+    } catch {
+      return false;
+    }
+    const need = text.match(/^needs:\s*(\w+)\s*$/m)?.[1];
+    return need !== undefined && !(config.features as Record<string, boolean>)[need];
+  });
+}

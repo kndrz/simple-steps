@@ -6,10 +6,23 @@
 import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { builtPages, config, draftLesson, explainPages, guide, guideStepWith, guideUrl, scrollsSideways, t } from './helpers';
+import {
+  builtPages,
+  config,
+  draftLesson,
+  explainPages,
+  guide,
+  guideStepWith,
+  guideUrl,
+  scrollsSideways,
+  switchedOffLessons,
+  t,
+} from './helpers';
 
 const pages = builtPages();
 const draft = draftLesson();
+/** A lesson whose switch is off here: its page has the short version and a note, like a draft. */
+const off = switchedOffLessons()[0];
 const explain = explainPages();
 /** A lesson's first page with "Good to know first", and one level's page (the first that has one). */
 const learnFirst = pages.find(
@@ -34,6 +47,7 @@ const mainScreens = [
     guideUrl,
     ...(learnFirst ? [learnFirst] : []),
     ...(draft ? [`lessons/${draft}/`] : []),
+    ...(off ? [`lessons/${off}/`] : []),
     `${guideUrl}${guideStepWith('data-zoom')}/`,
     `${guideUrl}${guideStepWith('<video')}/`,
     `${guideUrl}done/`,

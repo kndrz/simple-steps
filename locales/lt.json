@@ -54,6 +54,7 @@
     "stepByStep": "Parodyti žingsnis po žingsnio",
     "draft": "Pusė minutės. Kol kas tik trumpoji versija.",
     "draftNote": "Pamoka su žingsniais ir paveikslėliais dar rašoma. Svarbiausia jau pasakyta trumpojoje versijoje aukščiau.",
+    "offNote": "Šioje svetainėje tai neįjungta, todėl žingsnių čia nėra.",
     "start": "Pradėti pamoką",
     "continue": "Tęsti nuo {n}\u00a0žingsnio",
     "done": "Baigta",

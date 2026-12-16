@@ -8,7 +8,7 @@
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import Base from '../../layouts/Base.astro';
 import { loadConfig } from '../../lib/config';
-import { fill, lessonsFor } from '../../lib/content';
+import { fill, lessonPagesFor } from '../../lib/content';
 import { makeT } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
 import { langOf, localeHref } from '../../lib/urls';
@@ -21,7 +21,7 @@ const lang = langOf(Astro.params.lang);
 const config = loadConfig();
 const t = makeT(lang);
 const start = config.start!;
-const lessons = new Map((await lessonsFor(lang)).map((l) => [l.slug, l]));
+const lessons = new Map((await lessonPagesFor(lang)).map((l) => [l.slug, l]));
 for (const [answer, id] of Object.entries(start)) {
   if (!lessons.has(id)) throw new Error(`site.config.yaml: start.${answer} is "${id}", but there is no such lesson in content/`);
 }

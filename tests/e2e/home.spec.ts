@@ -1,6 +1,7 @@
 /** Home, the start question, the lessons list, a lesson's short version and "Who is learning?". Levels and topics: levels.spec.ts. */
 import { expect, test } from '@playwright/test';
-import { config, draftLesson, guide, guideUrl, lang, root, storedProgress, t } from './helpers';
+import { readFileSync } from 'node:fs';
+import { builtPages, config, draftLesson, guide, guideUrl, lang, root, storedProgress, switchedOffLessons, t } from './helpers';
 
 test('home: one big "Start here" key, seen without scrolling', async ({ page }) => {
   await page.goto(``);
@@ -76,6 +77,24 @@ test('lesson: the short version comes first, then "Show me step by step"', async
   await expect(key).toHaveText(t('lessons.stepByStep'));
   await key.click();
   await expect(page).toHaveURL(new RegExp(`${guideUrl}1/$`));
+});
+
+test('a lesson whose switch is off here is in no list, path or menu: only at its own address', async ({ page }) => {
+  const off = switchedOffLessons();
+  test.skip(!off.length, 'every lesson this site has is switched on');
+  for (const id of off) {
+    // Home, the lists, levels, "Where do I start?", next-lesson keys, my progress, the card: nowhere.
+    const elsewhere = builtPages().filter((p) => !p.includes(`lessons/${id}/`));
+    const html = (p: string) => readFileSync(`dist/${p.endsWith('.html') ? p : `${p}index.html`}`, 'utf8');
+    const naming = elsewhere.filter((p) => html(p).includes(id));
+    expect(naming, `pages that name ${id}`).toEqual([]);
+    // Its own address still answers: the short version and why there are no steps.
+    await page.goto(`lessons/${id}/`);
+    await expect(page.locator('[data-off-note]')).toHaveText(t('lessons.offNote'));
+    await expect(page.locator('[data-draft-note]')).toHaveCount(0);
+    await expect(page.locator('.button-giant')).toHaveCount(0);
+    expect((await page.request.get(`lessons/${id}/1/`)).status()).toBe(404);
+  }
 });
 
 test('lesson without steps yet: the short version, an honest note, no dead end', async ({ page }) => {

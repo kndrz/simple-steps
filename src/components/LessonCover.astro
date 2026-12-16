@@ -17,6 +17,7 @@ import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-colum
 import Clock from '@lucide/astro/icons/clock';
 import Footprints from '@lucide/astro/icons/footprints';
 import Hourglass from '@lucide/astro/icons/hourglass';
+import ToggleLeft from '@lucide/astro/icons/toggle-left';
 import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
 import Base from '../layouts/Base.astro';
 import DevicePicker from './DevicePicker.astro';
@@ -24,7 +25,7 @@ import ExplainSimply from './ExplainSimply.astro';
 import GroupIcon from './GroupIcon.astro';
 import LearnFirst from './LearnFirst.astro';
 import ShortVersion from './ShortVersion.astro';
-import { fill, groupsFor, learnFirstFor, levelsFor, renderMarkdown, type LocalizedLesson } from '../lib/content';
+import { fill, groupsFor, isSwitchedOff, learnFirstFor, levelsFor, renderMarkdown, type LocalizedLesson } from '../lib/content';
 import { deviceList, makeT } from '../lib/i18n';
 import { variantsOf } from '../lib/progress/devices';
 import { localeHref } from '../lib/urls';
@@ -42,6 +43,8 @@ const f = (s: string) => fill(s, lesson.lang, lesson.source);
 const intro = lesson.body.trim() ? renderMarkdown(lesson.body, lesson.lang, lesson.source) : '';
 const labelLang = lesson.fallback ? lang : undefined;
 const { draft, steps, explain } = lesson.data;
+// Its steps need a switch that is off on this site (`needs:`): reachable by address, in no list.
+const off = isSwitchedOff(lesson);
 const lessonsHref = localeHref(lang, 'lessons');
 const coverHref = localeHref(lang, 'lessons', lesson.slug);
 // Where am I: the track this lesson sits in, as the way back to its place in the list by topic.
@@ -126,10 +129,17 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
     {
       draft ? (
         <>
-          <div class="note" lang={labelLang} data-draft-note>
-            <Hourglass class="icon" />
-            <p>{t('lessons.draftNote')}</p>
-          </div>
+          {off ? (
+            <div class="note" lang={labelLang} data-off-note>
+              <ToggleLeft class="icon" />
+              <p>{t('lessons.offNote')}</p>
+            </div>
+          ) : (
+            <div class="note" lang={labelLang} data-draft-note>
+              <Hourglass class="icon" />
+              <p>{t('lessons.draftNote')}</p>
+            </div>
+          )}
           {next && (
             <a class="button button-secondary cover-next" href={localeHref(lang, 'lessons', next.slug)} lang={labelLang} data-next-lesson>
               <span>

@@ -283,6 +283,12 @@ must(
 must(read('imprint/index.html').includes(fork.operator.name), 'imprint does not show the fork operator');
 // A public build: sitemap with the fork's own addresses, robots.txt names it, no noindex, no test note.
 must(existsSync(join(dist, 'sitemap.xml')), 'a public build has no sitemap.xml');
+/** Lessons whose `needs:` switch is off on the fork: their page stays, no list or sitemap names them. */
+const switchedOff = readdirSync(join(work, 'content/en/lessons')).filter((id) => {
+  const md = join(work, 'content/en/lessons', id, 'index.md');
+  const need = existsSync(md) ? readFileSync(md, 'utf8').match(/^needs:\s*(\w+)\s*$/m)?.[1] : undefined;
+  return need !== undefined && !written.features?.[need];
+});
 if (existsSync(join(dist, 'sitemap.xml'))) {
   const sitemap = read('sitemap.xml');
   must(
@@ -295,6 +301,8 @@ if (existsSync(join(dist, 'sitemap.xml'))) {
   }
   must(!sitemap.includes('/pasos/where/2/'), 'sitemap lists a question after the first of "Where do I start?"');
   must(!sitemap.includes('/progress/'), 'sitemap lists a device-only page');
+  // A lesson whose switch is off on the fork (needs: emailCodeLogin without login) keeps its page, unlisted.
+  for (const id of switchedOff) must(!sitemap.includes(`/${id}/`), `sitemap lists ${id}, whose switch is off`);
 }
 must(read('robots.txt').includes('Sitemap: https://pasos-fork.example/pasos/sitemap.xml'), 'robots.txt does not name the sitemap');
 must(!read('index.html').includes('name="robots"'), 'a public build tells search engines to skip it');
@@ -380,8 +388,9 @@ must(
   'old /pasos/es/levels/ does not forward to /pasos/levels/',
 );
 must(
-  (read('index.html').match(/data-home-lesson/g) ?? []).length === readdirSync(join(work, 'content/es/lessons')).length,
-  'home does not link to every lesson',
+  (read('index.html').match(/data-home-lesson/g) ?? []).length ===
+    readdirSync(join(work, 'content/es/lessons')).filter((id) => !switchedOff.includes(id)).length,
+  'home does not link to every lesson that is switched on',
 );
 must(/class="short-list"/.test(read('lessons/00-how-to-use/index.html')), 'a lesson does not start with its short version');
 must(existsSync(join(dist, 'lessons/00-how-to-use/print/index.html')), 'no printable lesson page');

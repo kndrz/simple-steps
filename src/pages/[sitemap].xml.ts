@@ -7,7 +7,7 @@
 import type { APIRoute } from 'astro';
 import { loadConfig } from '../lib/config';
 import { isNoindexBuild } from '../lib/context';
-import { lessonPaths, levelPaths, pagePaths, wherePaths } from '../lib/paths';
+import { levelPaths, listedLessonPaths, pagePaths, wherePaths } from '../lib/paths';
 import { absolute, langOf, localeHref } from '../lib/urls';
 
 export function getStaticPaths() {
@@ -26,7 +26,8 @@ export const GET: APIRoute = async () => {
   for (const { params } of await levelPaths()) urls.push(localeHref(langOf(params.lang), 'levels', params.level));
   // The questions after the first are steps of one walk, like a lesson's steps: not listed.
   for (const { params } of await wherePaths(true)) urls.push(localeHref(langOf(params.lang), 'where'));
-  for (const { params, props } of await lessonPaths()) {
+  // A lesson whose switch is off on this site keeps its page but is not listed (src/lib/paths.ts).
+  for (const { params, props } of await listedLessonPaths()) {
     if (props.lesson.data.status === 'published') urls.push(localeHref(langOf(params.lang), 'lessons', params.lesson));
   }
   for (const { params } of await pagePaths()) urls.push(localeHref(langOf(params.lang), params.page));

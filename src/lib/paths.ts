@@ -1,5 +1,5 @@
 import { loadConfig } from './config';
-import { lessonLevelsFor, lessonsFor, pagesFor, whereFor } from './content';
+import { isSwitchedOff, lessonLevelsFor, lessonPagesFor, pagesFor, whereFor } from './content';
 import { variantsOf } from './progress/devices';
 import { langParam } from './urls';
 
@@ -10,15 +10,25 @@ export function localePaths() {
   return loadConfig().locales.map((lang) => ({ params: { lang: langParam(lang) } }));
 }
 
+/**
+ * A page for every lesson, also one whose switch is off on this site (reachable by its address
+ * only). "Next lesson" is the next one in the walking order that the lists show.
+ */
 export async function lessonPaths() {
   const out = [];
   for (const lang of loadConfig().locales) {
-    const lessons = await lessonsFor(lang);
+    const lessons = await lessonPagesFor(lang);
     for (const [i, lesson] of lessons.entries()) {
-      out.push({ params: { lang: langParam(lang), lesson: lesson.slug }, props: { lesson, next: lessons[i + 1] ?? null } });
+      const next = lessons.slice(i + 1).find((l) => !isSwitchedOff(l)) ?? null;
+      out.push({ params: { lang: langParam(lang), lesson: lesson.slug }, props: { lesson, next } });
     }
   }
   return out;
+}
+
+/** The lessons a list, a path or the sitemap may name: not those whose switch is off on this site. */
+export async function listedLessonPaths() {
+  return (await lessonPaths()).filter(({ props }) => !isSwitchedOff(props.lesson));
 }
 
 /** Lessons whose steps are written: only these have a player, an end page and a print sheet. */

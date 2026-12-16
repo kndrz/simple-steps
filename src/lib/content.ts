@@ -13,7 +13,7 @@ import { loadConfig } from './config';
 import { localeFiles, templateContext } from './i18n';
 import { curriculumIssues, learnFirst, levelPath, type WhereQuestion, whereWalk } from './curriculum';
 import { checkLesson, formatIssue, type CheckContext } from './lesson-check';
-import { asShown, pickVersions } from './lesson-versions';
+import { asShown, pickVersions, switchedOff } from './lesson-versions';
 import { resolveContentLinks } from './links';
 import { markdown } from './markdown';
 import { renderTemplate } from './template';
@@ -261,16 +261,30 @@ function validateCurriculum(lang: string, lessons: LocalizedLesson[]): Promise<v
 /** A lesson as the curriculum functions take it, with the way back to the lesson. */
 const forCurriculum = (l: LocalizedLesson) => ({ ...l.data, id: l.slug, localized: l });
 
+/** True while a switch this lesson needs is off on this site (src/lib/lesson-versions.ts › switchedOff). */
+export function isSwitchedOff(lesson: LocalizedLesson): boolean {
+  return switchedOff(lesson.data, loadConfig().features);
+}
+
 /**
- * Every lesson in the walking order of the site, the level path: level by level from the first
- * rung, each level in its suggested order (src/lib/curriculum.ts › levelPath). "Next lesson", home,
- * the lists, my progress and the progress card all follow it.
+ * Every lesson that has a page, in the walking order of the site: the lessons of lessonsFor() and
+ * those whose switch is off on this site (they keep their address, but no list shows them).
  */
-export async function lessonsFor(lang: string): Promise<LocalizedLesson[]> {
+export async function lessonPagesFor(lang: string): Promise<LocalizedLesson[]> {
   const list = await localized<Lesson>('lessons', lang);
   await validateCurriculum(lang, list);
   const { levels } = await levelsFor(lang);
   return levelPath(list.map(forCurriculum), levels).map((l) => l.localized);
+}
+
+/**
+ * Every lesson in the walking order of the site, the level path: level by level from the first
+ * rung, each level in its suggested order (src/lib/curriculum.ts › levelPath). "Next lesson", home,
+ * the lists, my progress and the progress card all follow it. A lesson whose switch is off on
+ * this site (`needs:`) is left out: nobody is sent to something that is not there.
+ */
+export async function lessonsFor(lang: string): Promise<LocalizedLesson[]> {
+  return (await lessonPagesFor(lang)).filter((l) => !isSwitchedOff(l));
 }
 
 export interface LessonGroup extends Group {

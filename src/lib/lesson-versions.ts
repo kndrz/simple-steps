@@ -10,9 +10,17 @@ import type { Lesson } from './schema';
  *   - `shortOnly`: in a production build while its steps are in review (see localized()).
  */
 export function asShown(lesson: Lesson, features: Record<string, boolean>, shortOnly = false): Lesson {
-  const off = lesson.needs !== undefined && !features[lesson.needs];
   if (shortOnly) return { ...lesson, draft: true, status: 'published' };
-  return off ? { ...lesson, draft: true } : lesson;
+  return switchedOff(lesson, features) ? { ...lesson, draft: true } : lesson;
+}
+
+/**
+ * True while a switch the lesson needs is off on this site (`needs: emailCodeLogin` without
+ * login). Such a lesson is in no list, path or sitemap: its page stays at its address, with its
+ * short version and a note that this is not switched on here.
+ */
+export function switchedOff(lesson: Pick<Lesson, 'needs'>, features: Record<string, boolean>): boolean {
+  return lesson.needs !== undefined && !features[lesson.needs];
 }
 
 /**
