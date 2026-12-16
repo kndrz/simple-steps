@@ -600,6 +600,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a straight `"` or another language's quotation mark in what learners read, or a quote never closed (each language's marks: `meta.quotes` in `locales/<lang>.json`) | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |
 | `translatedFrom` names a language that lacks the lesson | |
+| a language without its own `meta.quotes` (two marks) or `meta.letters` (its alphabet) in `locales/<lang>.json`: `new-locale` leaves both empty for the translator | |
 | other steps than the default language: another count or order, another kind, other media file names, a lost `needs:` | a line of the short version with another language's screen word in bold, none of this language's own letters (`meta.letters` beyond a to z) and nothing in brackets next to it; a tip or warning the default language has (or lacks); a step over 25% longer or shorter than in the default language, measured against the lesson's other steps (letters counted, at least a sentence's worth, `country:` places left out): a sentence lost or added in one language |
 | a step without `kind:`, or with the old `confirm:` ([migrate](FORKING.md#upgrading-a-fork-from-before-step-kinds)) | a `read` step over 100 words with its tip and warning |
 | a `do` step without a picture or clip (or the Try it screen), or whose drawing marks nothing ([step kinds](#step-kinds)) | a lesson without a `do` step (except `recipe: understand`) |

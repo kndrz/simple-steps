@@ -4,7 +4,9 @@
  *
  *   npm run new-locale -- es --from en
  *
- * - locales/es.json from locales/en.json, with meta.langName ("Español") and meta.dir filled in;
+ * - locales/es.json from locales/en.json, with meta.langName ("Español") and meta.dir filled in,
+ *   and meta.quotes and meta.letters left empty: the translator writes the language's own
+ *   (lessons:check fails until then; copied, the checks would hold Spanish to English marks);
  * - content/es/ from content/en/: every lesson becomes `status: draft` with
  *   `translatedFrom: { lang: en, rev: <commit> }`, its picture paths point at media/es/ and
  *   third-party/es/; every page (privacy, terms …) becomes `status: draft` too; other files are
@@ -85,6 +87,9 @@ export function newLocale(lang: string, from = 'en', root = '.'): NewLocaleResul
   let ui = readFileSync(at('locales', `${from}.json`), 'utf8');
   ui = setMetaString(ui, 'langName', nativeName(lang));
   ui = setMetaString(ui, 'dir', direction(lang));
+  // Quotation marks and alphabet: the translator's, never the source's (see the top).
+  ui = setMetaString(ui, 'quotes', '');
+  ui = setMetaString(ui, 'letters', '');
   writeFileSync(at('locales', `${lang}.json`), ui);
 
   // Content: everything, then lessons become drafts that remember their source.
@@ -139,8 +144,8 @@ function main() {
   const lines = [
     `new-locale: ${lang} from ${values.from}`,
     `  locales/${lang}.json           translate the values, keep the keys and {placeholders} (docs/TRANSLATING.md);`,
-    `                                 meta.quotes: your language's quotation marks, opening then closing (lessons:check holds lessons to them);`,
-    `                                 meta.letters: its alphabet in small letters`,
+    `                                 meta.quotes (empty): your language's quotation marks, opening then closing (lessons:check holds lessons to them);`,
+    `                                 meta.letters (empty): its alphabet in small letters. lessons:check fails until both are filled`,
     `  content/${lang}/lessons/       ${r.lessons.length} lessons as status: draft (learners see ${values.from} or the default language until you publish each)`,
     `  content/${lang}/pages/         ${r.pages.length} pages as status: draft: translate AND adapt to your country (docs/LEGAL-CHECKLIST.md)`,
     ...r.names.map((f) => `  content/${lang}/${f.padEnd(15)}${NAME_NOTES[f] ?? ''}: translate the words, keep every id`),

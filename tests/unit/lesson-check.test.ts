@@ -9,6 +9,7 @@ import {
   hasMark,
   isNationalHost,
   linkTargets,
+  localeMetaProblems,
   quoteProblem,
   rawHtml,
   reviewProblem,
@@ -18,6 +19,7 @@ import {
   wordCount,
   type CheckContext,
 } from '../../src/lib/lesson-check';
+import { localeFiles } from '../../src/lib/i18n';
 import { lessonSchema, type Lesson } from '../../src/lib/schema';
 
 const files: Record<string, string> = {
@@ -690,6 +692,21 @@ describe('lesson checks', () => {
         (i) => i.rule === 'quotes',
       ),
     ).toEqual([]);
+  });
+
+  it('meta.quotes and meta.letters: two marks, an alphabet of small letters; never empty', () => {
+    expect(localeMetaProblems({ quotes: '“”', letters: 'abcdefghijklmnopqrstuvwxyz' })).toEqual([]);
+    expect(localeMetaProblems({ quotes: '„“', letters: 'aąbcčdeęėfghiįyjklmnoprsštuųūvzž' })).toEqual([]);
+    expect(localeMetaProblems({ quotes: '«»', letters: 'абвгд' })).toEqual([]);
+    for (const meta of [undefined, {}, { quotes: '', letters: '' }, { quotes: '"', letters: 'ab c' }, { quotes: 'ab', letters: 'aA' }]) {
+      expect(
+        localeMetaProblems(meta).map((p) => p.split(' ')[0]),
+        JSON.stringify(meta),
+      ).toEqual(['meta.quotes', 'meta.letters']);
+    }
+    expect(localeMetaProblems({ quotes: '“”', letters: 'abca' })).toHaveLength(1);
+    // Every language of the site has its own.
+    for (const [lang, strings] of Object.entries(localeFiles)) expect(localeMetaProblems(strings.meta as object), lang).toEqual([]);
   });
 
   it('a short version gives a screen word copied from another language its own word in brackets (meta.letters)', () => {

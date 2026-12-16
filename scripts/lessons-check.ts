@@ -28,6 +28,7 @@ import {
   externalHosts,
   forStatus,
   formatIssue,
+  localeMetaProblems,
   rawHtml,
   type CheckContext,
   type Issue,
@@ -226,7 +227,7 @@ export function checkAll(root = '.', only: { lang?: string; lesson?: string } = 
   return checkContent(root, only).lessons;
 }
 
-/** meta of locales/<lang>.json (empty when the language has no UI strings). */
+/** meta of locales/<lang>.json (empty when the language has no UI strings: localeMetaProblems then says so). */
 function localeMeta(root: string, lang: string): { quotes?: string; letters?: string } {
   const file = join(root, 'locales', `${lang}.json`);
   return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')).meta ?? {}) : {};
@@ -285,6 +286,13 @@ export function checkContent(root = '.', only: { lang?: string; lesson?: string 
     }
   }
   const files = checkCurriculum(root, all);
+  // Every language's quotation marks and alphabet: the quote and bracket rules above use them, and
+  // would skip a language without them, or hold it to another language's marks.
+  for (const lang of contentLangs(root)) {
+    for (const message of localeMetaProblems(localeMeta(root, lang))) {
+      files.push({ lang, issue: { rule: 'schema', level: 'error', where: `locales/${lang}.json`, message } });
+    }
+  }
   for (const l of all) if (l.lesson) l.issues = forStatus(l.issues, l.lesson.status);
   return {
     lessons: all.filter((l) => (!only.lang || l.lang === only.lang) && (!only.lesson || l.id === only.lesson)),

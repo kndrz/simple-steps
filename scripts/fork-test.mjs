@@ -69,10 +69,18 @@ const run = (script, args = [], stdio = 'ignore') =>
 
 // --- 1. new language from the English template
 run('scripts/new-locale.ts', ['es', '--from', 'en']);
+// The quotation marks and the alphabet are the translator's to write (new-locale leaves them empty):
+// copied from English, the quote and bracket rules of lessons:check would hold Spanish to English
+// marks, or skip it without a word.
+const esUi = join(work, 'locales/es.json');
+const metaOf = (lang) => JSON.parse(readFileSync(join(work, 'locales', `${lang}.json`), 'utf8')).meta;
+if (metaOf('es').quotes !== '' || metaOf('es').letters !== '') {
+  console.error(`fork-test: new-locale copied meta.quotes / meta.letters from en: ${JSON.stringify(metaOf('es'))}`);
+  process.exit(1);
+}
 
 // --- 2. the translator's work: some UI strings, every lesson and page published but one of each
 // (and the lessons whose screenshots are not captured in Spanish yet: in review)
-const esUi = join(work, 'locales/es.json');
 const exportAbout = 'Todo lo que esta web guarda sobre ti.';
 writeFileSync(
   esUi,
@@ -100,6 +108,11 @@ function lessonsCheckOutput() {
   }
 }
 const copied = lessonsCheckOutput();
+// ...as it stops a language without its own quotation marks and alphabet...
+if (!/es {2}locales\/es\.json: meta\.quotes is ""/.test(copied) || !/es {2}locales\/es\.json: meta\.letters is ""/.test(copied)) {
+  console.error(`fork-test: lessons:check let a language without meta.quotes / meta.letters through:\n${copied.slice(0, 2000)}`);
+  process.exit(1);
+}
 if (!/es\/04-scams .*step 2 tip is word for word the one of en .*\[country\]/.test(copied)) {
   console.error(`fork-test: lessons:check let a published copy of an English country fact through:\n${copied.slice(0, 2000)}`);
   process.exit(1);
@@ -119,6 +132,19 @@ if (!withCopies.length || !withCopies.every((id) => new RegExp(`es/${id} .*is th
 for (const id of withCopies) {
   const file = join(work, 'content/es/lessons', id, 'index.md');
   writeFileSync(file, readFileSync(file, 'utf8').replace(/^status: published$/m, 'status: review'));
+}
+// The translator writes Spanish quotation marks and alphabet, and puts the lessons' quotes in them.
+writeFileSync(
+  esUi,
+  readFileSync(esUi, 'utf8')
+    .replace(/"quotes": ""/, '"quotes": "«»"')
+    .replace(/"letters": ""/, '"letters": "aábcdeéfghiíjklmnñoópqrstuúüvwxyz"'),
+);
+for (const id of readdirSync(join(work, 'content/es/lessons'))) {
+  for (const name of readdirSync(join(work, 'content/es/lessons', id)).filter((f) => /\.(md|yaml)$/.test(f))) {
+    const file = join(work, 'content/es/lessons', id, name);
+    writeFileSync(file, readFileSync(file, 'utf8').replaceAll('“', '«').replaceAll('”', '»'));
+  }
 }
 // ...so the translator rewrites every place a lesson lists under country:, here with one made-up fact.
 const fact = 'En España: llama al 091 o denúncialo en la web de la Policía Nacional.';
@@ -403,6 +429,21 @@ must(!scanDist(dist, ['.html'], (html) => (html.includes(draftMark) ? ['draft te
 must(existsSync(join(dist, `en/lessons/${stillDraft}/index.html`)), `en lost ${stillDraft} (only the es copy is a draft)`);
 must(read('index.html').includes('Inicio'), 'the translated UI string is not used');
 must(read('lessons/16-chatgpt/index.html').includes('data-unverified-note'), 'an unverified lesson has no note on its page');
+// Each language of the fork has its own quotation marks and alphabet, not those of the language its
+// lessons were translated from (a copy turns the quote and bracket rules off or wrong).
+for (const lang of written.locales) {
+  const dir = join(work, 'content', lang, 'lessons');
+  const sources = existsSync(dir)
+    ? readdirSync(dir).map((id) => readFileSync(join(dir, id, 'index.md'), 'utf8').match(/^translatedFrom: \{lang: ([\w-]+)/m)?.[1])
+    : [];
+  for (const from of new Set(sources.filter((l) => l && l !== lang && existsSync(join(work, 'locales', `${l}.json`))))) {
+    const [mine, theirs] = [metaOf(lang), metaOf(from)];
+    must(
+      mine.quotes !== theirs.quotes || mine.letters !== theirs.letters,
+      `locales/${lang}.json: meta.quotes and meta.letters are those of ${from}, its lessons' source: write ${lang}'s own`,
+    );
+  }
+}
 // The page tells its scripts the fork's default language (the backend's fallback), never a fixed one.
 must(/"defaultLocale":"es"/.test(read('index.html')), 'the page settings lack defaultLocale "es"');
 

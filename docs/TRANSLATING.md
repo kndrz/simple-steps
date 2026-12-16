@@ -70,10 +70,12 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
   source in a comment at the top of the file. Keep it in the same place. `npm run lessons:check`
   stops a published translation whose country place is still word for word its source's.
 - Quotation marks of your language: set `meta.quotes` in `locales/<lang>.json`, the opening mark
-  then the closing one (“” in English, „“ in Lithuanian, «» in Spanish or French). `npm run
-  lessons:check` stops a published lesson with a straight `"`, a mark of another language, or a
-  quote that is never closed.
-- Letters of your language: `meta.letters`, its alphabet in small letters. A line of the short
+  then the closing one (“” in English, „“ in Lithuanian, «» in Spanish or French). `new-locale`
+  leaves it empty, and `npm run lessons:check` fails until you fill it (with the source's marks the
+  check would hold your lessons to another language's). It stops a published lesson with a straight
+  `"`, a mark of another language, or a quote that is never closed.
+- Letters of your language: `meta.letters`, its alphabet in small letters (empty after
+  `new-locale` too; `lessons:check` fails until you fill it). A line of the short
   version that keeps an English screen word (`**Settings**`) with none of your letters beyond a to z
   and nothing in brackets gets a hint: write your word next to it, as the steps do
   (`nustatymai (**Settings**)`).

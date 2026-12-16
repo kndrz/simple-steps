@@ -104,6 +104,19 @@ describe('new-locale', () => {
     const ui = readFileSync(join(root, 'locales/es.json'), 'utf8');
     expect(JSON.parse(ui).meta).toMatchObject({ langName: 'Español', dir: 'ltr' });
     expect(ui).toContain('\\u00a0'); // escapes kept as written
+    // Quotation marks and alphabet are the translator's to write: copied, the quote and bracket
+    // rules would hold Spanish to English marks or skip it. lessons:check fails until they are there.
+    expect(JSON.parse(ui).meta).toMatchObject({ quotes: '', letters: '' });
+    const metaErrors = () =>
+      checkContent(root)
+        .files.filter((f) => f.lang === 'es' && f.issue.level === 'error')
+        .map((f) => `${f.issue.where}: ${f.issue.message.split(':')[0]}`);
+    expect(metaErrors()).toEqual(['locales/es.json: meta.quotes is ""', 'locales/es.json: meta.letters is ""']);
+    writeFileSync(
+      join(root, 'locales/es.json'),
+      setMetaString(setMetaString(ui, 'quotes', '«»'), 'letters', 'aábcdeéfghiíjklmnñoópqrstuúüvwxyz'),
+    );
+    expect(metaErrors()).toEqual([]);
     for (const id of r.lessons) {
       const { data, text } = readLesson('es', id, root);
       expect(data.status).toBe('draft');

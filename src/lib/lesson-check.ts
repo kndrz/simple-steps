@@ -196,6 +196,32 @@ export function quoteProblem(value: string, quotes: string): string | undefined 
   return depth ? `a ${open} that is never closed: write ${open}…${close}` : undefined;
 }
 
+/**
+ * What is wrong with the `meta` of locales/<lang>.json for the lesson checks, which hold every
+ * lesson of the language to it: `quotes`, its two quotation marks (opening, then closing: “” in
+ * English, „“ in Lithuanian, «» in Spanish), and `letters`, its alphabet in small letters (the
+ * short-version rule needs the letters English lacks). new-locale leaves both empty for the
+ * translator to fill: copied from the source language, the checks would hold the new language to
+ * the source's marks, or (letters a to z) skip it without a word.
+ */
+export function localeMetaProblems(meta: { quotes?: unknown; letters?: unknown } | undefined): string[] {
+  const problems: string[] = [];
+  const quotes = typeof meta?.quotes === 'string' ? [...meta.quotes] : [];
+  if (quotes.length !== 2 || quotes.some((c) => /[\p{L}\p{N}\s]/u.test(c))) {
+    problems.push(
+      `meta.quotes is "${typeof meta?.quotes === 'string' ? meta.quotes : ''}": write the language's two quotation marks, opening then closing ("“”", "„“", "«»")`,
+    );
+  }
+  const letters = typeof meta?.letters === 'string' ? [...meta.letters] : [];
+  const wrong = letters.filter((c) => !/\p{L}/u.test(c) || c !== c.toLowerCase());
+  if (!letters.length || wrong.length || new Set(letters).size !== letters.length) {
+    problems.push(
+      `meta.letters is "${typeof meta?.letters === 'string' ? meta.letters : ''}": write the language's alphabet in small letters, each once (English: "abcdefghijklmnopqrstuvwxyz")`,
+    );
+  }
+  return problems;
+}
+
 /** A date as it is written in a lesson: 2026-12-14. */
 const isoDay = (d: Date) => d.toISOString().slice(0, 10);
 
