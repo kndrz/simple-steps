@@ -15,6 +15,7 @@
  *      npm run setup -- --yes …                  (Spanish default, fake operator, other domain, under /pasos/)
  *   4. delete Lithuanian (content/lt/, locales/lt.json, its media: docs/FORKING.md says a fork may),
  *      then npm run lessons:check, npm run i18n:status (and --strict) and the unit tests, as the fork's own gate runs them
+ *      (but two files that read nothing a fork changes: sameInFork below)
  *   5. build; checks of the public build (sitemap, no noindex, no "test site"), 6. a preview build with drafts
  * Then fails if anything from the original deployment leaks into the fork's build:
  * Lithuanian letters, /lt/ pages, the original site names, operator, domain or authority.
@@ -290,8 +291,21 @@ try {
   process.exit(1);
 }
 
+// Two test files read nothing the fork changes, so the run before this one (npm run test) already
+// gave their answer: lesson-tools builds its own scratch copies from content/en, locales/en.json
+// and public/media/en (the fork leaves English as it is) and runs the tools there; cli only asks
+// every tool for --help. Together over half of the suite's time. Every other test runs in the fork.
+const sameInFork = ['lesson-tools', 'cli'];
+for (const name of sameInFork) {
+  const file = join(work, `tests/unit/${name}.test.ts`);
+  if (!existsSync(file) || /site\.config|SITE_CONFIG/.test(readFileSync(file, 'utf8'))) {
+    console.error(`fork-test: tests/unit/${name}.test.ts is gone or reads the site config a fork changes: take it out of sameInFork`);
+    process.exit(1);
+  }
+}
 try {
-  execFileSync(process.execPath, [join(root, 'node_modules/vitest/vitest.mjs'), 'run', '--config', 'tests/config/vitest.config.ts'], {
+  const vitest = [join(root, 'node_modules/vitest/vitest.mjs'), 'run', '--config', 'tests/config/vitest.config.ts'];
+  execFileSync(process.execPath, [...vitest, ...sameInFork.flatMap((name) => ['--exclude', `**/${name}.test.ts`])], {
     cwd: work,
     env,
     stdio: ['ignore', 'pipe', 'pipe'],
