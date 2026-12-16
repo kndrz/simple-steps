@@ -118,14 +118,14 @@ steps:
     text: |
       Claude can look at a photo: a plant, a broken part, a letter, an error on a screen.
 
-      Press the plus sign (**+**) in the lower left corner of the text field. On a computer, choose **Add files or photos**. In the phone app, choose **Camera** or **Photos**.
+      Press the plus sign (**+**) (1) in the lower left corner of the text field. On a computer, choose **Add files or photos** (2). In the phone app, choose **Camera** or **Photos**.
 
       Then write what you want to know, and press the button with the arrow. For example:
 
       **What is this plant, and how do I look after it?**
     image:
       src: media/shared/claude/plus.svg
-      alt: The Claude page. In the lower left corner of the text field, the plus sign is circled.
+      alt: The Claude page with the menu of the plus sign open under the text field. 1 is the plus sign in its lower left corner. 2 is the first line of the menu, with a paper clip.
     tip: 'A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
     warning: Look at the photo before you send it. Cover names, addresses and document numbers that Claude does not need.
   - title: Switch off training on your chats
@@ -146,12 +146,12 @@ steps:
     text: |
       Claude calls its temporary chat an incognito chat. It is not saved in your list of chats, and it is not used for training.
 
-      Start a new chat. In the upper right corner, press the ghost sign. A black border and the words **Incognito chat** show that it is on.
+      Start a new chat. In the upper right corner, press the ghost sign (1). A black border and the words **Incognito chat** (2) show that it is on.
 
-      Ask as usual. To finish, press the **x** in the upper right corner.
+      Ask as usual. To finish, press the **x** (3) in the upper right corner.
     image:
       src: media/shared/claude/temporary.svg
-      alt: The Claude page with an empty new chat. In the upper right corner, the ghost sign is circled. A dark border runs around the chat.
+      alt: 'Two Claude pages with an arrow between them. First, 1 is the ghost sign at the top right, circled. Then the chat has a black border: 2 is a label at the top left, 3 is the x at the top right.'
     explain:
       diagram: what-goes-where
       rows:

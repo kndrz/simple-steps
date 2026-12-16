@@ -114,14 +114,14 @@ steps:
     text: |
       „Claude“ gali pažiūrėti į nuotrauką: augalą, sugedusią detalę, laišką, klaidą ekrane.
 
-      Teksto laukelio apatiniame kairiajame kampe paspauskite pliuso ženklą (**+**). Kompiuteryje pasirinkite **Add files or photos** (pridėti failų ar nuotraukų). Telefono programėlėje – **Camera** (kamera) arba **Photos** (nuotraukos).
+      Teksto laukelio apatiniame kairiajame kampe paspauskite pliuso ženklą (**+**) (1). Kompiuteryje pasirinkite **Add files or photos** (pridėti failų ar nuotraukų) (2). Telefono programėlėje – **Camera** (kamera) arba **Photos** (nuotraukos).
 
       Tada parašykite, ką norite sužinoti, ir paspauskite mygtuką su rodykle. Pavyzdžiui:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
       src: media/shared/claude/plus.svg
-      alt: „Claude“ puslapis. Teksto laukelio apatiniame kairiajame kampe apibrėžtas pliuso ženklas.
+      alt: „Claude“ puslapis, po teksto laukeliu atidarytas pliuso ženklo meniu. 1 – pliuso ženklas laukelio apatiniame kairiajame kampe. 2 – pirmoji meniu eilutė su sąvaržėle.
     tip: 'Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
     warning: Prieš siųsdami pažiūrėkite į nuotrauką. Uždenkite vardus, adresus ir dokumentų numerius, kurių „Claude“ nereikia.
   - title: Išjunkite DI mokymą iš savo pokalbių
@@ -142,12 +142,12 @@ steps:
     text: |
       Laikiną pokalbį „Claude“ vadina inkognito pokalbiu. Jis neišsaugomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti.
 
-      Pradėkite naują pokalbį. Viršutiniame dešiniajame kampe paspauskite vaiduoklio ženklą. Juodas rėmelis ir užrašas **Incognito chat** rodo, kad jis įjungtas.
+      Pradėkite naują pokalbį. Viršutiniame dešiniajame kampe paspauskite vaiduoklio ženklą (1). Juodas rėmelis ir užrašas **Incognito chat** (2) rodo, kad jis įjungtas.
 
-      Klauskite kaip įprastai. Baigę paspauskite **x** viršutiniame dešiniajame kampe.
+      Klauskite kaip įprastai. Baigę paspauskite **x** (3) viršutiniame dešiniajame kampe.
     image:
       src: media/shared/claude/temporary.svg
-      alt: „Claude“ puslapis su tuščiu nauju pokalbiu. Viršutiniame dešiniajame kampe apibrėžtas vaiduoklio ženklas. Aplink pokalbį – tamsus rėmelis.
+      alt: 'Du „Claude“ puslapiai, tarp jų rodyklė. Pirmajame 1 – apibrėžtas vaiduoklio ženklas viršuje dešinėje. Antrajame pokalbis apvestas juodu rėmeliu: 2 – užrašas viršuje kairėje, 3 – x viršuje dešinėje.'
     explain:
       diagram: what-goes-where
       rows:

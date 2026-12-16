@@ -140,12 +140,12 @@ steps:
     text: |
       A temporary chat does not appear in your list of chats, and it is not used for training.
 
-      Next to **New chat**, press **Temporary chat**. On a phone, press **Menu** first. Then ask as usual.
+      Next to **New chat** (1), press **Temporary chat** (2). On a phone, press **Menu** (3) first. Then ask as usual.
 
       When you leave the chat, you cannot open it again.
     image:
       src: media/shared/gemini/temporary.svg
-      alt: The side panel of Gemini. At the top, next to the line for a new chat, a speech bubble drawn with a dashed line is circled.
+      alt: The side panel of Gemini. 1 is the line for a new chat, with a pen. 2 is the speech bubble drawn with a dashed line next to it, circled. 3 is the menu sign at the top.
     explain:
       diagram: what-goes-where
       rows:

@@ -140,12 +140,12 @@ steps:
     text: |
       Laikinas pokalbis nerodomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti.
 
-      Šalia **Naujas pokalbis** paspauskite **Laikinas pokalbis**. Telefone pirmiausia paspauskite meniu. Tada klauskite kaip įprastai.
+      Šalia **Naujas pokalbis** (1) paspauskite **Laikinas pokalbis** (2). Telefone pirmiausia paspauskite meniu (3). Tada klauskite kaip įprastai.
 
       Kai iš pokalbio išeinate, jo nebegalima atidaryti.
     image:
       src: media/shared/gemini/temporary.svg
-      alt: „Gemini“ šoninis skydelis. Viršuje, šalia naujo pokalbio eilutės, apibrėžtas punktyru nupieštas pokalbio burbulas.
+      alt: „Gemini“ šoninis skydelis. 1 – naujo pokalbio eilutė su pieštuku. 2 – šalia jos apibrėžtas punktyru nupieštas pokalbio burbulas. 3 – meniu ženklas viršuje.
     explain:
       diagram: what-goes-where
       rows:
