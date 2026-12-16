@@ -8,6 +8,26 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **Checks that stop each kind of lesson mistake from coming back** (`lessons:check`, the build,
+  the gate; [docs/LESSONS.md](docs/LESSONS.md#3-check-npm-run-lessonscheck)):
+  - errors: "Adapt for your country" left anywhere; a translation whose country place is word for
+    word its source's; a straight `"` or another language's quotation mark (each language names its
+    own in `locales/<lang>.json` › `meta.quotes`); a translation that publishes its source's
+    screenshots byte for byte (the stand-ins `new-locale` copies); a lesson marked `unverified:`
+    unless the site allows it; a Try it task whose target the screen hides in that state;
+  - hints: a link to a national or government site outside a country place; a step over 25% longer
+    or shorter than in the default language; a drawing that labels none of the several controls its
+    step names; a short-version line that keeps another language's screen word bare
+    (`meta.letters`);
+  - the gate runs `npm run i18n:status -- --strict`: a published translation must name its source
+    (`translatedFrom`). The English lessons now do.
+- **`unverified:` and `allowUnverified`.** A lesson whose button names nobody could read off the real
+  screen says so; it goes live only where `site.config.yaml` has `allowUnverified: true`, with
+  "Not yet checked on a real screen" on its first page. `npm run setup` sets it to `false` for a new
+  site. Lessons 16, 18 and 19 carry it.
+- **`npm run migrate -- <name>`** runs a one-time upgrade from `scripts/migrations/`; without a name it
+  lists them. A table in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#command-line-tools-scripts) names
+  every command-line tool, and a test keeps it whole.
 - **Lessons good by construction: step kinds, recipes and four layers.** Every step says what it
   asks of the learner, `kind: do` (act now: only these steps have the "I did it" tick), `read` (an
   idea or advice) or `spot` (an example to recognise, its signs marked). Every lesson names its
@@ -163,6 +183,20 @@ forks should read **Changed** and **Removed** before pulling).
   (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
 ### Changed
+- **Country facts have a place (forks: rewrite these).** A lesson lists under `country:` the places
+  that hold a fact of one country (`step 8 tip: where to report a scam`). The English template says
+  them in general words instead of "Adapt for your country"; a fork rewrites exactly those places
+  ([docs/LESSONS.md](docs/LESSONS.md#country-facts)).
+- **Forks that delete Lithuanian keep a green gate.** The unit tests loop over the configured
+  languages, the privacy test is language-neutral, the server's export text and language fallback
+  come from the site's own files and default language; the fork test deletes Lithuanian and runs
+  the unit tests and `i18n:status --strict`.
+- `migrate:curriculum` and `migrate:step-kinds` are now `npm run migrate -- curriculum` and
+  `npm run migrate -- step-kinds`; `migrate-lesson-folders` is gone (every fork has run it).
+- Lesson 4 has a step to do (save the bank's real number); English lesson 21 is shorter; English
+  lessons use typographic quotes; lesson 5 names ChatGPT's real **Log in** and **Sign up for free**;
+  the Lithuanian short versions of lessons 16 to 19 explain the English menu names they mention.
+- Dependabot no longer proposes TypeScript major versions until `@astrojs/check` supports them.
 - **A tidier repository root (forks pulling: move your edits along).** `CONTRIBUTING.md`,
   `CODE_OF_CONDUCT.md` and `SECURITY.md` now live in `.github/`; `GOVERNANCE.md`, `DESIGN.md`,
   `CREDITS.md` and `LICENSE-CONTENT.md` in `docs/`; the Playwright and Vitest configs in
@@ -268,6 +302,10 @@ forks should read **Changed** and **Removed** before pulling).
     on amber), is in the drawings' palette.
 
 ### Fixed
+- The English site showed notes for translators ("Adapt for your country: …") to learners in eight
+  lessons.
+- README counted eight topics with lessons; there are six (a test now compares its numbers with
+  the content).
 - Lessons list with very big text on a phone: the "Steps: 10" line under a lesson no longer sticks
   out of its card (it breaks, like every other long word). Seen with the first ten-step lesson.
 

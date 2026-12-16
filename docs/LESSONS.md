@@ -47,8 +47,8 @@ asks of the learner ([its kind](#step-kinds)), each lesson follows a proven shap
 
 | Layer | Who | What it catches | In the gate? |
 |---|---|---|---|
-| **A. Machine rules** | `npm run lessons:check` | Kinds and what each demands (a `do` step's picture marks the spot), the recipe's shape, sentence length, alt text, the same structure in every language, stale facts | yes (errors); hints are listed |
-| **B. A reader** | a maintainer, a native speaker, or an AI assistant with [the review prompt](../scripts/lesson-review-prompt.md) | Can a beginner tell from the picture and the words where to look and what to press? Plain words, adult tone, one idea per step ([the rubric](review/LESSON-RUBRIC.md)) | never: advice |
+| **A. Machine rules** | `npm run lessons:check`, `npm run i18n:status -- --strict` | Kinds and what each demands (a `do` step's picture marks the spot), the recipe's shape, sentence length, alt text, the same structure in every language, stale facts; country facts left as the template's or copied, quotation marks of the language, screenshots copied from the source language, words not read off a real screen (`unverified:`), Try it targets not on view, steps that drifted between languages, drawings that label none of their controls, a translation without its source | yes (errors); hints are listed |
+| **B. A reader** | a maintainer, a native speaker, or an AI assistant with [the review prompt](../scripts/lesson-review-prompt.md) | Can a beginner tell from the picture and the words where to look and what to press? Every "press X" names X as the screen shows it. Plain words, adult tone, one idea per step ([the rubric](review/LESSON-RUBRIC.md)) | never: advice |
 | **C. The sheet** | `npm run lesson:sheet -- <id>` | Every page of the lesson on a phone, light and dark, with each step's kind and the first screen marked: one look shows a tick in the wrong place, a picture below the fold | no: attached to the pull request |
 | **D. Real people** | five beginners, now and then ([USER-TESTING.md](USER-TESTING.md)) | Where they really get stuck. Their notes become new rules in A or B, so a mistake is fixed for every lesson after it | no |
 
