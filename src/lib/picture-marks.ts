@@ -6,7 +6,7 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { type Crop, cropFor, type MarkBox } from './crop';
+import { type Crop, cropFor, keepFor, type MarkBox } from './crop';
 
 export const MARKS_FILE = 'capture/picture-marks.json';
 
@@ -28,16 +28,19 @@ export function allMarks(): Record<string, PictureMarks> {
 
 /**
  * The window a phone shows of a picture file (public/<src>): `crop`, or null with `spread` when
- * the marks cover nearly the whole picture (it shows whole; the zoom key makes it bigger).
+ * the marks cover nearly the whole picture (it shows whole; the zoom key makes it bigger). `keep`
+ * is what every window must hold (the marks with room around them): src/scripts/fit.ts reshapes
+ * the window to the phone's box around it.
  */
-export function phoneCrop(file: string): { crop: Crop | null; spread: boolean } {
+export function phoneCrop(file: string): { crop: Crop | null; keep: Crop | null; spread: boolean } {
   let entry: PictureMarks | undefined;
   try {
     entry = allMarks()[pictureId(readFileSync(file))];
   } catch {
     entry = undefined;
   }
-  if (!entry) return { crop: null, spread: false };
-  const crop = cropFor({ width: entry.size[0], height: entry.size[1] }, entry.marks);
-  return { crop, spread: !crop && entry.marks.length > 0 };
+  if (!entry) return { crop: null, keep: null, spread: false };
+  const size = { width: entry.size[0], height: entry.size[1] };
+  const crop = cropFor(size, entry.marks);
+  return { crop, keep: keepFor(size, entry.marks), spread: !crop && entry.marks.length > 0 };
 }

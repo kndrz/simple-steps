@@ -4,7 +4,9 @@
  * picture file, with it a full-screen view with Bigger / Smaller / Close keys.
  * On a phone a picture with marks shows a window around them instead, bigger (src/lib/crop.ts):
  * an <svg> whose viewBox is that window, so it needs no script and no style attribute (CSP).
- * The key then says "Show the whole picture".
+ * The key then says "Show the whole picture". With JavaScript the window takes the shape of the
+ * phone's box around the same marks (`data-keep`, src/scripts/fit.ts), so it fills the box.
+ * The link is named by what it does (the key's words); the picture's own words describe it.
  */
 import ZoomIn from '@lucide/astro/icons/zoom-in';
 import { makeT } from '../lib/i18n';
@@ -23,13 +25,24 @@ interface Props {
 const { src, alt, lang, credit, contentLang } = Astro.props;
 const t = makeT(lang);
 const size = imageSize(`public/${src}`); // so the page does not jump when the picture loads
-const { crop, spread } = size ? phoneCrop(`public/${src}`) : { crop: null, spread: false };
+const { crop, keep, spread } = size ? phoneCrop(`public/${src}`) : { crop: null, keep: null, spread: false };
+// Ids for the link's name and description: counted per page, so two pictures never share one.
+const page = Astro.locals as { figures?: number };
+page.figures = (page.figures ?? 0) + 1;
+const id = `figure-${page.figures}`;
 ---
 <figure class="step-figure">
-  <a class:list={['zoom-link', { 'has-crop': crop }]} href={asset(src)} data-zoom data-marks-spread={spread ? '' : undefined}>
-    <img src={asset(src)} alt={alt} width={size?.width} height={size?.height} loading="eager" decoding="async" />
+  <a
+    class:list={['zoom-link', { 'has-crop': crop }]}
+    href={asset(src)}
+    data-zoom
+    data-marks-spread={spread ? '' : undefined}
+    aria-labelledby={`${id}-key`}
+    aria-describedby={`${id}-alt`}
+  >
+    <img id={`${id}-alt`} src={asset(src)} alt={alt} width={size?.width} height={size?.height} loading="eager" decoding="async" />
     {
-      crop && size && (
+      crop && keep && size && (
         <svg
           class="crop"
           viewBox={`${crop.x} ${crop.y} ${crop.width} ${crop.height}`}
@@ -38,12 +51,14 @@ const { crop, spread } = size ? phoneCrop(`public/${src}`) : { crop: null, sprea
           role="img"
           aria-label={alt}
           data-crop
+          data-size={`${size.width} ${size.height}`}
+          data-keep={`${keep.x} ${keep.y} ${keep.width} ${keep.height}`}
         >
           <image href={asset(src)} width={size.width} height={size.height} />
         </svg>
       )
     }
-    <span class="zoom-hint" lang={lang}>
+    <span class="zoom-hint" id={`${id}-key`} lang={lang}>
       <ZoomIn class="icon" /><span class="zoom-bigger">{t('player.zoom')}</span>
       {crop && <span class="zoom-whole">{t('player.zoomWhole')}</span>}
     </span>

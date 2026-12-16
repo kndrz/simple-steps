@@ -157,6 +157,9 @@ test('keyboard: nothing in focus hides under the Back / Next keys', async ({ pag
 test('picture: a press opens it bigger, Bigger / Smaller / Close work', async ({ page }) => {
   await page.goto(`${guideUrl}${guideStepWith('data-zoom')}/`);
   const picture = page.locator('a[data-zoom]');
+  // Named by what it does, short; what the picture shows is its description.
+  await expect(picture).toHaveAccessibleName(new RegExp(`^(${t('player.zoom')}|${t('player.zoomWhole')})$`));
+  await expect(picture).toHaveAccessibleDescription((await picture.locator('img').getAttribute('alt')) ?? 'no alt');
   const small = (await picture.locator('img').boundingBox())!.width;
   await picture.click();
 

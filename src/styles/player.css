@@ -179,8 +179,9 @@ html.has-bottom-keys {
   object-fit: contain;
   background: var(--sunken);
 }
+/* --crop-h: the box a phone gives the window; its viewBox takes the same shape (src/scripts/fit.ts). */
 .zoom-link .crop {
-  height: auto;
+  height: var(--crop-h, auto);
 }
 /*
  * A phone shows the window around the marks (src/lib/crop.ts), bigger; wider screens the whole
