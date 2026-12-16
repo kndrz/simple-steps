@@ -36,7 +36,7 @@ steps:
 
       Such a program finds a short password fast. It does not find a long one. So length matters most.
 
-      A name, a date of birth or "123456" are bad passwords. Programs try those first.
+      A name, a date of birth or “123456” are bad passwords. Programs try those first.
     image:
       src: media/shared/safety/password-length.svg
       alt: Two passwords. On the left a short one of four characters and an open padlock. On the right a long one and a closed padlock.
@@ -94,7 +94,7 @@ steps:
         - It is a second lock on the same door.
         - Its key is new every time and comes only to your phone.
         - A thief with your password opens the first lock and stays outside.
-    tip: In the settings this may be called "2-step verification" or "two-factor authentication". It is the same thing.
+    tip: In the settings this may be called “2-step verification” or “two-factor authentication”. It is the same thing.
     warning: Never tell anyone the code from the message. Only you type it, and only where you are signing in yourself.
   - title: Nobody should ask for your password
     kind: read

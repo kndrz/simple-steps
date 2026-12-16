@@ -21,7 +21,7 @@ teaches: [ai-photo, ai-explain]
 uses: [ask-ai]
 short:
   - Cover your ID number and your bank account number, then take a sharp photo of the letter.
-  - 'Send the photo to AI and ask: "Explain this in simple words. What do I have to do, and by when?"'
+  - 'Send the photo to AI and ask: “Explain this in simple words. What do I have to do, and by when?”'
   - Keep asking until it is clear. It never gets tired of questions.
   - Check dates and amounts on the paper itself. AI can misread a number.
 explain:
@@ -81,7 +81,7 @@ steps:
     text: |
       Something you did not understand? Ask again. For example:
 
-      - What does the word "arrears" mean?
+      - What does the word “arrears” mean?
       - What happens if I do nothing?
       - Who do I have to call?
     image:

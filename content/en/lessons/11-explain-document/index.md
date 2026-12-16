@@ -21,8 +21,8 @@ uses: [ask-ai, ai-photo]
 # Translating: the tips of steps 1 and 7 are country facts (country: below): the personal number to cover; free legal advice.
 short:
   - Take a photo of the document or copy its text. Cover or delete ID numbers and bank account numbers first.
-  - 'Ask: "Explain this in simple words. What do I have to do, by when, and what does it cost me?"'
-  - 'Then ask: "What should I watch out for before I sign?"'
+  - 'Ask: “Explain this in simple words. What do I have to do, by when, and what does it cost me?”'
+  - 'Then ask: “What should I watch out for before I sign?”'
   - Check amounts and dates in the document itself.
   - For a contract about a lot of money, AI does not replace a lawyer. Ask a lawyer before you sign.
 explain:
@@ -85,7 +85,7 @@ steps:
 
       **What does clause 5.2 mean?**
 
-      **What does "late payment interest" mean?**
+      **What does “late payment interest” mean?**
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.

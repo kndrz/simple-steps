@@ -44,7 +44,7 @@ steps:
       In the address bar at the top, type **gmail.com** (1) and press the Enter key. On the page that opens, press **Create account** (2).
     image:
       src: third-party/en/01-email/1.webp
-      alt: A browser bar with the address gmail.com, marked 1. Under it is Google's sign-in page. An arrow points at the link "Create account", marked 2.
+      alt: A browser bar with the address gmail.com, marked 1. Under it is Google's sign-in page. An arrow points at the link “Create account”, marked 2.
       credit: Gmail is a trademark of Google LLC.
     tip: If Google asks who the account is for, choose **For my personal use**.
   - title: Type your first and last name
@@ -55,7 +55,7 @@ steps:
       Then press the blue button **Next**.
     image:
       src: third-party/en/01-email/2.webp
-      alt: Google's page "Enter your name". The number 1 marks the field "First name", the number 2 the field "Last name". An arrow points at the button "Next".
+      alt: Google's page “Enter your name”. The number 1 marks the field “First name”, the number 2 the field “Last name”. An arrow points at the button “Next”.
       credit: Gmail is a trademark of Google LLC.
     tip: People you write to will see this name.
   - title: Give your birthday and gender
@@ -66,7 +66,7 @@ steps:
       Press **Gender** and pick one. You can also pick **Rather not say**. Then press **Next**.
     image:
       src: third-party/en/01-email/3.webp
-      alt: Google's page "Enter your birthday and gender" with the fields filled in. An arrow points at the button "Next".
+      alt: Google's page “Enter your birthday and gender” with the fields filled in. An arrow points at the button “Next”.
       credit: Gmail is a trademark of Google LLC.
     tip: Other people do not see your birthday. It helps you get the account back if you forget the password.
   - title: Say that you have no email address yet
@@ -77,7 +77,7 @@ steps:
       Under the field, press the link **Don't have an email address or phone number?**
     image:
       src: third-party/en/01-email/4.webp
-      alt: Google's page that asks for an email address or phone number. An arrow points at the link "Don't have an email address or phone number?" under the field.
+      alt: Google's page that asks for an email address or phone number. An arrow points at the link “Don't have an email address or phone number?” under the field.
       credit: Gmail is a trademark of Google LLC.
     tip: You do not see this page and Google offers addresses straight away? That is fine. Go to the next step.
   - title: Choose your address
@@ -88,7 +88,7 @@ steps:
       An address can have letters, numbers and dots, for example **firstname.lastname**. Then press **Next**.
     image:
       src: third-party/en/01-email/5.webp
-      alt: Google's page "Create an email address". The field with a made-up address is circled; the address ends in @gmail.com.
+      alt: Google's page “Create an email address”. The field with a made-up address is circled; the address ends in @gmail.com.
       credit: Gmail is a trademark of Google LLC.
     tip: Use the 26 plain letters only, without accents. If the address is taken, add a number.
   - title: Choose a password
@@ -99,7 +99,7 @@ steps:
       Type the same password in the fields **Password** and **Confirm**. Tick **Show password** to see what you type. Then press **Next**.
     image:
       src: third-party/en/01-email/6.webp
-      alt: Google's page for creating a password. The number 1 marks the field "Password", the number 2 the field "Confirm". The box "Show password" is circled.
+      alt: Google's page for creating a password. The number 1 marks the field “Password”, the number 2 the field “Confirm”. The box “Show password” is circled.
       credit: Gmail is a trademark of Google LLC.
     warning: Write the address and the password on paper now. Keep the paper at home, not in your wallet.
   - title: Confirm with your phone

@@ -34,7 +34,7 @@ explain:
   lines:
     - AI is a stranger at your table who has read almost everything.
     - 'Good company for words: explaining, writing, translating, ideas.'
-    - It never says "I do not know". Wrong answers sound just as sure.
+    - It never says “I do not know”. Wrong answers sound just as sure.
     - Someone at the next table takes notes. So no passwords or card numbers.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
@@ -95,7 +95,7 @@ steps:
       - News. What it learned may be months old.
       - Your own case. It does not know your town, your contract or your health.
 
-      It also agrees too quickly. Ask "Am I right?" and it often says yes.
+      It also agrees too quickly. Ask “Am I right?” and it often says yes.
     image:
       src: media/shared/ai-basics/bad-at.svg
       alt: 'Three things with a red cross: a calendar with a question mark, a clock with an arrow that points back, a pin on a map.'
@@ -104,7 +104,7 @@ steps:
     text: |
       This is the most important thing to know about AI.
 
-      A wrong answer looks exactly like a right one. The tone is as calm and the sentences are as tidy. AI rarely says "I do not know".
+      A wrong answer looks exactly like a right one. The tone is as calm and the sentences are as tidy. AI rarely says “I do not know”.
 
       It does not lie on purpose. It cannot tell that it is wrong.
     image:

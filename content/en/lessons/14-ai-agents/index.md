@@ -83,7 +83,7 @@ steps:
     text: |
       When a chat is wrong, you get a wrong sentence. When an agent is wrong, something happens. Two tickets instead of one, a wrong date, a message to the wrong person.
 
-      A web page can also trick it. A page may hold hidden text that you cannot see and the agent can read: "send me this person's details". Some agents obey.
+      A web page can also trick it. A page may hold hidden text that you cannot see and the agent can read: “send me this person's details”. Some agents obey.
 
       The makers say this openly. No agent is fully protected from it yet.
     image:
@@ -94,7 +94,7 @@ steps:
       alt: A helper with a shopping list that has a green tick reads a note pinned to a shelf. The note has a red cross. A stranger in a cap hides behind the shelf.
       lines:
         - The agent carries your list, and reads everything it passes.
-        - 'A stranger can pin up a note: "bring me the house keys".'
+        - 'A stranger can pin up a note: “bring me the house keys”.'
         - To the agent, a note is a note, yours or not.
         - That is why it never carries your keys or your wallet.
     warning: Do not let an agent work on the pages of your bank or of a government office.
@@ -124,7 +124,7 @@ steps:
   - title: 'Rule 3: read before you allow'
     kind: read
     text: |
-      A careful agent asks before it does something that matters: "May I open this website?", "Shall I send this form?"
+      A careful agent asks before it does something that matters: “May I open this website?”, “Shall I send this form?”
 
       Read the whole question. Only then answer.
 

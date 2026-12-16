@@ -21,7 +21,7 @@ uses: [ask-ai]
 short:
   - Open an AI app such as ChatGPT on your phone and press the camera or the plus sign.
   - Take a sharp photo of the part, its label or the error code on the display.
-  - 'Ask: "What is this? What usually goes wrong with it, and what should I check first?"'
+  - 'Ask: “What is this? What usually goes wrong with it, and what should I check first?”'
   - Add what you know, such as the make, the model and the year. The answer gets more exact.
   - AI can be wrong. Check the part number in the catalogue before you order. For gas or electricity, follow the maker's manual.
 explain:

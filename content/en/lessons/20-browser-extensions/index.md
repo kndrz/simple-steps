@@ -71,7 +71,7 @@ steps:
     image:
       src: media/shared/browser/extension-sees.svg
       alt: A web page with a bank card and a password field. Next to them a large puzzle piece with an eye. Dotted lines go from the eye to the card and to the password.
-    warning: In 2026, fake "AI assistant" extensions were caught copying people's chats and emails. Hundreds of thousands of people had added them.
+    warning: In 2026, fake “AI assistant” extensions were caught copying people's chats and emails. Hundreds of thousands of people had added them.
   - title: Open the store yourself
     kind: do
     text: |
@@ -108,7 +108,7 @@ steps:
       Be careful when all the reviews are short, alike and written within a few days. Reviews can be bought.
     image:
       src: third-party/en/20-browser-extensions/5.webp
-      alt: The same page of the extension. The line with the stars, the number of users and the year of the latest update is circled. An arrow points at the link "ratings" under the stars.
+      alt: The same page of the extension. The line with the stars, the number of users and the year of the latest update is circled. An arrow points at the link “ratings” under the stars.
       credit: Chrome is a trademark of Google LLC.
     warning: Many users and a badge are good signs. They are not proof. One of the fake AI extensions had a badge from the store.
   - title: Read what it asks for

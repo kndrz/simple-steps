@@ -20,8 +20,8 @@ uses: [ask-ai]
 # Real screenshots are an option: capture/manual/10-client-reply.md. Translating: write Copy and Paste in bold as your phone shows them.
 short:
   - Copy the client's message into AI. Leave out names, phone numbers and addresses.
-  - 'Say what you want to answer, in simple words: "Tell him I can come on Thursday, not sooner."'
-  - 'Ask: "Write a polite, short reply." Too soft? Say "firmer".'
+  - 'Say what you want to answer, in simple words: “Tell him I can come on Thursday, not sooner.”'
+  - 'Ask: “Write a polite, short reply.” Too soft? Say “firmer”.'
   - Read it before you send it. It is sent in your name.
 explain:
   image: media/shared/explain/interpreter.svg

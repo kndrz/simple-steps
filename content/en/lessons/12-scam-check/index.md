@@ -20,7 +20,7 @@ uses: [ask-ai, spot-scam]
 # and Paste in bold as your phone shows them.
 short:
   - Do not press the link, do not call back and do not hurry. Scams always hurry you.
-  - 'Copy the message into AI, or describe the call, and ask: "Is this a scam? What are the warning signs?"'
+  - 'Copy the message into AI, or describe the call, and ask: “Is this a scam? What are the warning signs?”'
   - AI can be wrong in both directions. If it is about money, call the bank or the company yourself, on the number from their official website.
   - Never give codes or passwords to anyone. Not to a caller, and not to AI either.
 explain:

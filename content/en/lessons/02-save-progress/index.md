@@ -38,8 +38,8 @@ steps:
       You only log in when you want to carry on from another phone or computer.
     image:
       src: media/en/02-save-progress/1.webp
-      alt: The list of lessons. The first lesson has a green tick and the word "Done". An arrow points at that word.
-  - title: Open "My progress"
+      alt: The list of lessons. The first lesson has a green tick and the word “Done”. An arrow points at that word.
+  - title: Open “My progress”
     kind: do
     text: |
       At the top of a lesson screen, press **Lessons**. The list of lessons opens.
@@ -47,7 +47,7 @@ steps:
       At the top of the list there are three links. Press **My progress**.
     image:
       src: media/en/02-save-progress/2.webp
-      alt: The top of the list of lessons. An arrow points at the link "My progress", the third of three at the top.
+      alt: The top of the list of lessons. An arrow points at the link “My progress”, the third of three at the top.
   - title: Choose saving with your email
     kind: do
     text: |
@@ -56,7 +56,7 @@ steps:
       There, press **Save my progress with my email**.
     image:
       src: media/en/02-save-progress/3.webp
-      alt: The part "Continue on another device" of the page "My progress". An arrow points at the button "Save my progress with my email".
+      alt: The part “Continue on another device” of the page “My progress”. An arrow points at the button “Save my progress with my email”.
   - title: Type your email address
     kind: do
     text: |
@@ -65,12 +65,12 @@ steps:
       Press **Send me the code**. You need no password here.
     image:
       src: media/en/02-save-progress/4.webp
-      alt: The page "Save my progress". An email address is typed in the field. An arrow points at the button "Send me the code".
+      alt: The page “Save my progress”. An email address is typed in the field. An arrow points at the button “Send me the code”.
     tip: No email address yet? [Make one first](lesson:01-email).
   - title: Find the email with the code
     kind: do
     text: |
-      Open your email. Find the newest message from "{{site.name}}".
+      Open your email. Find the newest message from “{{site.name}}”.
 
       The message has 6 numbers: that is your code. It works for a few minutes only, and only once.
     image:
@@ -95,11 +95,11 @@ steps:
     text: |
       Go back to this website. In the field **The code from the email (6 numbers)**, type the 6 numbers from the message.
 
-      Press **Check the code**. You will see the words "Done. Your progress is saved."
+      Press **Check the code**. You will see the words “Done. Your progress is saved.”
     image:
       src: media/en/02-save-progress/6.webp
-      alt: The page "Type the code from the email". 6 numbers are typed in the field. An arrow points at the button "Check the code".
-    tip: Still no email? Look in the "Spam" folder of your email, or press **Send a new code**.
+      alt: The page “Type the code from the email”. 6 numbers are typed in the field. An arrow points at the button “Check the code”.
+    tip: Still no email? Look in the “Spam” folder of your email, or press **Send a new code**.
   - title: Carry on from another device
     kind: read
     text: |
@@ -108,7 +108,7 @@ steps:
       Your finished lessons appear there too.
     image:
       src: media/en/02-save-progress/7.webp
-      alt: The part "My account" of the page "Save my progress". The button "Log out on this device" is circled.
+      alt: The part “My account” of the page “Save my progress”. The button “Log out on this device” is circled.
     warning: Not your own computer? When you finish, open **My progress**, press **My account**, then **Log out on this device**.
 ---
 Many websites log you in this way: you type your email address and get a short code. Here you can try it without any risk.

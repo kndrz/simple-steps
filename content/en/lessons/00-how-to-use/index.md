@@ -32,9 +32,9 @@ steps:
       Go at your own speed. Nothing here has a timer.
     image:
       src: media/en/00-how-to-use/1.webp
-      alt: 'A screenshot of a lesson. Marked: 1, the step number and the stones; 2, the title of the step; 3, the "Back" and "Next" buttons at the bottom.'
+      alt: 'A screenshot of a lesson. Marked: 1, the step number and the stones; 2, the title of the step; 3, the “Back” and “Next” buttons at the bottom.'
     tip: Nothing on this website can break. You can always go back.
-  - title: The "Next" and "Back" buttons
+  - title: The “Next” and “Back” buttons
     kind: read
     text: |
       At the bottom of the screen there are always two big buttons.
@@ -42,8 +42,8 @@ steps:
       Press **Next** to go to the next step. Press **Back** to read the step before again.
     image:
       src: media/en/00-how-to-use/2.webp
-      alt: A screenshot of a lesson. An arrow points at the yellow "Next" button at the bottom of the screen. The "Back" button next to it is circled too.
-  - title: Tick "I did it"
+      alt: A screenshot of a lesson. An arrow points at the yellow “Next” button at the bottom of the screen. The “Back” button next to it is circled too.
+  - title: Tick “I did it”
     kind: do
     text: |
       When you have done a step, press the box **I did it**. A tick appears in it.
@@ -51,7 +51,7 @@ steps:
       Try it now: press the box **I did it** under this text.
     image:
       src: media/en/00-how-to-use/3.webp
-      alt: A screenshot of a lesson. An arrow points at the "I did it" box. It has a green tick.
+      alt: A screenshot of a lesson. An arrow points at the “I did it” box. It has a green tick.
   - title: Make the picture bigger
     kind: do
     text: |
@@ -60,7 +60,7 @@ steps:
       The buttons **Bigger** and **Smaller** change its size. Press **Close the picture** when you want to go back.
     image:
       src: media/en/00-how-to-use/4.webp
-      alt: A screenshot of a lesson. An arrow points at the strip "Make the picture bigger" under the picture.
+      alt: A screenshot of a lesson. An arrow points at the strip “Make the picture bigger” under the picture.
   - title: How to watch a video
     kind: do
     text: |
@@ -80,7 +80,7 @@ steps:
       Press it to send the step to someone who can help, or to print the whole lesson.
     image:
       src: media/en/00-how-to-use/6.webp
-      alt: A screenshot of a lesson. An arrow points at the "Stuck?" button at the top right of the screen.
+      alt: A screenshot of a lesson. An arrow points at the “Stuck?” button at the top right of the screen.
     tip: Asking is normal. That is how everyone learns anything.
   - title: Your progress is saved
     kind: read
@@ -90,7 +90,7 @@ steps:
       Next time you can continue where you stopped.
     image:
       src: media/en/00-how-to-use/7.webp
-      alt: A screenshot of the home page. An arrow points at the yellow button "Continue where you stopped". Under it, the lesson and step where you stopped.
+      alt: A screenshot of the home page. An arrow points at the yellow button “Continue where you stopped”. Under it, the lesson and step where you stopped.
     tip: Progress is saved only on this computer or phone. No account is needed.
 ---
 This lesson is short. Every other lesson works the same way.

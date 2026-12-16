@@ -21,8 +21,8 @@ teaches: [ai-draft, copy-paste]
 uses: [ask-ai]
 short:
   - Tell AI who the message is for and what you want to say, in your own words.
-  - 'Ask: "Write a short, warm message."'
-  - 'Not your style? Say "shorter", "less formal" or "funnier".'
+  - 'Ask: “Write a short, warm message.”'
+  - 'Not your style? Say “shorter”, “less formal” or “funnier”.'
   - Change it in your own words before you send it. Your name is under it.
 explain:
   diagram: flow

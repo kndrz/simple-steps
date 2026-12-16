@@ -4,7 +4,7 @@ status: published
 order: 4
 group: safe
 title: Spotting scams
-summary: Fake parcel messages, calls "from your bank" and "a relative in trouble". How to spot them and what to do.
+summary: Fake parcel messages, calls “from your bank” and “a relative in trouble”. How to spot them and what to do.
 minutes: 15
 recipe: stay-safe
 level: start
@@ -36,7 +36,7 @@ steps:
     text: |
       Scammers write and call everybody, not only you. Three things nearly always show that it is a scam:
 
-      1. They hurry you: "now", "within 24 hours".
+      1. They hurry you: “now”, “within 24 hours”.
       2. They scare you or tempt you: a fine, a blocked account, a prize, a refund.
       3. They ask for money, card details, a code, or for you to press a link.
 
@@ -47,7 +47,7 @@ steps:
   - title: A fake message about a parcel
     kind: spot
     text: |
-      The most common scam is a message you did not expect. For example: "Your parcel has been stopped. Pay 1.99 within 24 hours", and a link.
+      The most common scam is a message you did not expect. For example: “Your parcel has been stopped. Pay 1.99 within 24 hours”, and a link.
 
       In the picture: 1 is a sender you do not know, 2 is the hurry, 3 is the link. It opens a fake website that asks for your card details.
 
@@ -57,12 +57,12 @@ steps:
       alt: A message on a phone. The number 1 marks an unknown sender, 2 marks a line with a clock, 3 marks a blue link with a red cross next to it.
     tip: Scammers often use the names of the post office, delivery companies and the tax office. None of them asks for card details or codes in a message.
     warning: The same kind of message can come in the name of a bank, the tax office or an electricity company. The rule is the same. Do not press the link.
-  - title: A call "from the bank" or "from the police"
+  - title: A call “from the bank” or “from the police”
     kind: spot
     text: |
       The caller says they work for your bank or for the police. They say money is leaving your account, or that somebody is taking a loan in your name.
 
-      Then they ask for codes, or tell you to move your money to a "safe account". Some tell you to install an app.
+      Then they ask for codes, or tell you to move your money to a “safe account”. Some tell you to install an app.
 
       A real bank and the real police do not do this. End the call. That is not rude.
     image:
@@ -74,13 +74,13 @@ steps:
     text: |
       You are not sure if the call really came from your bank? End the call, then call the bank yourself.
 
-      Get ready now, while nobody is hurrying you. Take the number from the back of your bank card, from your contract or from the bank's official website. Type it on your phone and save it as a contact called "My bank".
+      Get ready now, while nobody is hurrying you. Take the number from the back of your bank card, from your contract or from the bank's official website. Type it on your phone and save it as a contact called “My bank”.
 
       Do not call a number that the caller gave you, or a number written in the message.
     image:
       src: media/shared/safety/call-back.svg
       alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone where this number is typed in.
-  - title: '"Mum, my phone is broken"'
+  - title: “Mum, my phone is broken”
     kind: spot
     text: |
       A message comes from a number you do not know. It says your child or a friend has lost their phone and needs money fast.
@@ -97,7 +97,7 @@ steps:
     text: |
       An advert promises a large profit with no risk. A message says you have won a prize. A new friend on the internet asks for a loan after a few weeks.
 
-      One more way: you are selling something, and the "buyer" sends you a link. It says you must type your card details there to receive the money.
+      One more way: you are selling something, and the “buyer” sends you a link. It says you must type your card details there to receive the money.
 
       To receive money, your account number is enough. Card codes and passwords are never needed for that.
     image:
@@ -110,7 +110,7 @@ steps:
 
       This means somebody else is trying to sign in or to pay in your name. Do not type the code. Cancel the request.
 
-      Do the same when somebody on the phone tells you to "confirm" or "cancel" a payment with a code.
+      Do the same when somebody on the phone tells you to “confirm” or “cancel” a payment with a code.
     image:
       src: media/shared/safety/confirm-request.svg
       alt: A phone with a screen for typing a PIN code and a large question mark next to it. The cancel key with a cross is circled.

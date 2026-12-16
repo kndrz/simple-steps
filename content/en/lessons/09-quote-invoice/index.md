@@ -18,7 +18,7 @@ uses: [ask-ai]
 # Translating: the example in step 2 has no currency; add yours. The step 7 tip is a country fact (country: below).
 short:
   - 'Tell AI the job in your own words: what you will do, the materials, the hours, the price.'
-  - 'Ask: "Write a short, clear price quote for a client."'
+  - 'Ask: “Write a short, clear price quote for a client.”'
   - Check every number yourself. AI does not know your prices, and it can make mistakes in sums.
   - Copy the text into an email or a message and send it in your own name.
   - Invoices have rules in every country. AI writes the words; ask your accountant or the tax office what an invoice must contain.

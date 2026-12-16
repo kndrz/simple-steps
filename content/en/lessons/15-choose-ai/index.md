@@ -105,7 +105,7 @@ steps:
 
       The free version has a limit. After many questions the app asks you to wait, or its answers get simpler. Come back in a few hours, or ask in another app in the meantime.
 
-      An offer to pay appears? Close it with the small cross, or choose the words that mean "not now".
+      An offer to pay appears? Close it with the small cross, or choose the words that mean “not now”.
     image:
       src: media/shared/ai-basics/free-enough.svg
       alt: An AI app covered by an offer with a star and coins. The wide pay key has a red cross next to it. The small cross that closes the offer is circled.
