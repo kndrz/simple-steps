@@ -1,7 +1,7 @@
 /*
  * Colour steps: Radix Colors 3.0.0 (sand, amber, green, blue, red), sRGB values unchanged.
  * Radix Colors, Copyright (c) 2021 Radix, MIT License. Full text: src/notices/radix-colors.LICENSE.txt
- * (shipped with the site as /third-party-notices.txt), credit in CREDITS.md.
+ * (shipped with the site as /third-party-notices.txt), credit in docs/CREDITS.md.
  * Taken through the design library item PL-04. Step jobs: 1-2 backgrounds, 3-5 element fills,
  * 6-8 borders, 9-10 solid fills, 11-12 text.
  * Components never use a step directly: they use the role names in tokens.css.

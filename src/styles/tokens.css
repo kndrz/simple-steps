@@ -1,11 +1,11 @@
 /*
- * Design tokens: roles, type, shape, space, motion. Decisions and reasons: DESIGN.md.
+ * Design tokens: roles, type, shape, space, motion. Decisions and reasons: docs/DESIGN.md.
  * Only custom properties and media queries, so ten-year-old browsers still get the right colours.
  */
 :root {
   color-scheme: light dark;
 
-  /* ---- Colour roles (light). Contrast numbers: DESIGN.md ---- */
+  /* ---- Colour roles (light). Contrast numbers: docs/DESIGN.md ---- */
   --paper: var(--sand-2); /* the page */
   --card: var(--sand-1); /* a pressable key, a dialog */
   --sunken: var(--sand-3); /* quiet fills: media frame, future stones */

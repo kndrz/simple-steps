@@ -1,7 +1,7 @@
 # Contributing
 
 Thank you! Lessons, translations, fixes and accessibility reports are all welcome. Please read the
-[principles](docs/PRINCIPLES.md) first: free, no ads, no tracking, no monetization, no dark
+[principles](../docs/PRINCIPLES.md) first: free, no ads, no tracking, no monetization, no dark
 patterns, no third-party scripts. A pull request that adds any of these is closed.
 
 ## What you can do
@@ -9,19 +9,19 @@ patterns, no third-party scripts. A pull request that adds any of these is close
 | You want to… | Read | You need |
 |---|---|---|
 | Suggest a lesson | "Lesson idea" issue | a browser |
-| Write or improve a lesson | [docs/LESSONS.md](docs/LESSONS.md) | a text editor (GitHub's web editor is fine) |
-| Translate | [docs/TRANSLATING.md](docs/TRANSLATING.md) | a text editor |
-| Run the site for your country | [docs/FORKING.md](docs/FORKING.md) | Node, Podman or Docker, 10 minutes |
-| Change how something looks | [DESIGN.md](DESIGN.md) | Node |
-| Change code | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Node |
-| Find a small first task | [docs/GOOD-FIRST-ISSUES.md](docs/GOOD-FIRST-ISSUES.md) | depends on the task |
+| Write or improve a lesson | [docs/LESSONS.md](../docs/LESSONS.md) | a text editor (GitHub's web editor is fine) |
+| Translate | [docs/TRANSLATING.md](../docs/TRANSLATING.md) | a text editor |
+| Run the site for your country | [docs/FORKING.md](../docs/FORKING.md) | Node, Podman or Docker, 10 minutes |
+| Change how something looks | [DESIGN.md](../docs/DESIGN.md) | Node |
+| Change code | [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) | Node |
+| Find a small first task | [docs/GOOD-FIRST-ISSUES.md](../docs/GOOD-FIRST-ISSUES.md) | depends on the task |
 | Report a security problem | [SECURITY.md](SECURITY.md) (privately, please) | |
 
 Lessons and translations are written for an adult beginner of any age: nothing about age, no talking down.
 
 ## A lesson pull request
 
-A lesson is done when it passes the four layers of [docs/LESSONS.md](docs/LESSONS.md#the-four-layers).
+A lesson is done when it passes the four layers of [docs/LESSONS.md](../docs/LESSONS.md#the-four-layers).
 In the pull request:
 
 - [ ] Every step has its `kind:` (do, read or spot) and the lesson its `recipe:`;
@@ -29,7 +29,7 @@ In the pull request:
 - [ ] The lesson sheet is attached: `npm run lesson:sheet -- <id> --lang <code> --build` writes
   `.cache/lesson-sheets/<code>-<id>.png`. On it: a tick only on `do` steps, the picture or the
   Try it screen above the red line on every step.
-- [ ] Optional but welcome: a review with [the rubric](docs/review/LESSON-RUBRIC.md) (by you, a
+- [ ] Optional but welcome: a review with [the rubric](../docs/review/LESSON-RUBRIC.md) (by you, a
   native speaker or an AI assistant you already use), its FAIL lines in the pull request with what
   you changed or why you kept it.
 - [ ] The same lesson in the other languages has the same steps and kinds, or is marked outdated.
@@ -56,7 +56,7 @@ scripts/in-container.sh npm run gate   # everything CI runs, in CI's image; must
 - Keep `src/` free of any language, brand, operator, domain or country text: it goes in
   `site.config.yaml`, `locales/` or `content/` (the fork test checks this).
 - No external requests: no CDNs, web fonts from other servers, embeds or analytics. The gate fails on them.
-- Anything you can see: follow [DESIGN.md](DESIGN.md) (one amber key per screen, everything pressable
+- Anything you can see: follow [DESIGN.md](../docs/DESIGN.md) (one amber key per screen, everything pressable
   looks like a key, text from 20px) and attach screenshots, phone and desktop, light and dark
   (`npm run build && npm run shots`).
 - Small pull requests, one change each, with a clear title. Add a line to `CHANGELOG.md` under
@@ -85,4 +85,4 @@ By contributing you agree that your code is released under MIT and your lesson t
 
 ## How decisions are made
 
-[GOVERNANCE.md](GOVERNANCE.md). Be kind: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+[GOVERNANCE.md](../docs/GOVERNANCE.md). Be kind: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

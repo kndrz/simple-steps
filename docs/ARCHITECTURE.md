@@ -3,7 +3,7 @@
 Simple Steps is a **static site**: at build time Astro turns one config file and plain-text
 content into HTML, CSS and a little JavaScript. There is no server code unless a deployment turns
 on the optional progress backend. This page is the map; the rules behind it are in
-[PRINCIPLES.md](PRINCIPLES.md), the look in [DESIGN.md](../DESIGN.md), how the lessons fit together
+[PRINCIPLES.md](PRINCIPLES.md), the look in [DESIGN.md](DESIGN.md), how the lessons fit together
 (levels, topics, skills, devices) in [CURRICULUM.md](CURRICULUM.md).
 
 ## The pipeline
@@ -60,7 +60,7 @@ budget, `lessons:check`, build, `check-dist`, browser checks with axe, steps per
 | `public/_headers` | HTTP headers for hosts that read it | rarely |
 | `src/lib/` | Config, schema, content loading, lesson and curriculum rules, i18n, URLs, templates, progress store | developers |
 | `src/pages/` | Routes ([Pages](#pages)); `[legacy]/[...rest]` forwards old addresses | developers |
-| `src/components/`, `src/layouts/`, `src/styles/` | The look ([DESIGN.md](../DESIGN.md)) | developers |
+| `src/components/`, `src/layouts/`, `src/styles/` | The look ([DESIGN.md](DESIGN.md)) | developers |
 | `src/scripts/` | Small browser scripts (progress, tick, zoom, video, help, "Explain it simply", "Try it", the device a learner was on). Everything works without them | developers |
 | `scripts/` | Command-line tools: `setup`, `new-locale`, `new-lesson`, `lessons-check`, `i18n-status`, `migrate-curriculum`, `migrate-lesson-folders` and `migrate-step-kinds` (one-time upgrades), `check-dist`, `check-media`, `check-doc-links`, `fork-test`, `devices-e2e`, `sync-e2e`, `prepare-pages`, `deploy-pages.sh`, `screenshots`, `steps-overview` (every step picture on one sheet), `lesson-sheet` (one lesson on a phone, light and dark, plus its review pack) | developers |
 | `capture/` | Makes lesson pictures and clips from the real pages ([CAPTURE.md](CAPTURE.md)) | authors |
@@ -192,7 +192,7 @@ routes (`lessons`, `levels`, `where`, `topics`, `start`, `who`) or language code
 3. Translation: if it holds words, add them to `translatableText` (`scripts/lib/lessons.ts`) so
    `i18n:status` notices changes.
 4. Render it in `src/pages/[...lang]/lessons/[lesson]/[step].astro` and the print sheet `print.astro`
-   (a component in `src/components/`, following [DESIGN.md](../DESIGN.md)); it must work without
+   (a component in `src/components/`, following [DESIGN.md](DESIGN.md)); it must work without
    JavaScript and pass the browser checks.
 5. Document the field in [LESSONS.md](LESSONS.md) and [TRANSLATING.md](TRANSLATING.md).
 

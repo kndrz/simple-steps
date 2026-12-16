@@ -1,7 +1,7 @@
 # AGENTS.md: Simple Steps
 
 Brief for AI coding agents (and a quick start for human contributors). Read it first.
-Look and behaviour of every screen: `DESIGN.md` (read before touching UI). Map of the code:
+Look and behaviour of every screen: `docs/DESIGN.md` (read before touching UI). Map of the code:
 `docs/ARCHITECTURE.md`; how lessons fit together: `docs/CURRICULUM.md`. Rules nobody may break: `docs/PRINCIPLES.md`. Past decisions: `docs/decisions/`.
 
 ## What it is
@@ -42,6 +42,6 @@ WCAG 2.2 AA target: all text ≥ 20px, keys ≥ 64px and anything pressable ≥ 
 CI (`ci.yml`) runs the gate, then `deploy.yml` on `main`: GitHub Pages of the repo, or `PAGES_REPO` + secret `PAGES_DEPLOY_KEY` (+ `NOINDEX`). Never create or print secrets; see `docs/DEPLOY.md`.
 
 ## Conventions
-- Small commits and pull requests, one change each, DCO sign-off (`git commit -s`, see `CONTRIBUTING.md`). Don't push to `main` directly.
+- Small commits and pull requests, one change each, DCO sign-off (`git commit -s`, see `.github/CONTRIBUTING.md`). Don't push to `main` directly.
 - Pinned exact npm versions. No new runtime dependency without a reason in the commit message.
 - User- or fork-visible changes get a line in `CHANGELOG.md` under **Unreleased**.

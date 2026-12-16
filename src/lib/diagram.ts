@@ -1,5 +1,5 @@
 /**
- * The diagram kit of "Explain it simply" (DESIGN.md, "Diagram kit"): a few lines of front matter
+ * The diagram kit of "Explain it simply" (docs/DESIGN.md, "Diagram kit"): a few lines of front matter
  * (`diagram: flow` and its parts) become a wordless SVG in the style of the drawn scenes. Same
  * canvas (800 × 600), same palette and classes, same people, same badges; Lucide icons (design
  * library IC-01) for the things, drawn with the ink line of the scenes.
@@ -17,7 +17,7 @@ import type { DiagramPart, DiagramSide, Explain } from './schema';
 
 // ------------------------------------------------------------------------------------- colours
 
-/** The palette of the drawings (DESIGN.md, "Colour roles"): role → [light, dark]. */
+/** The palette of the drawings (docs/DESIGN.md, "Colour roles"): role → [light, dark]. */
 export const DRAWING_PALETTE = {
   plate: ['#f1f0ef', '#222221'],
   ink: ['#21201c', '#eeeeec'],
@@ -155,7 +155,7 @@ const side = (s: DiagramSide) => (Array.isArray(s) ? { parts: s.map(part) } : { 
 
 /**
  * A game piece seen from the chest up, inside a tile `s` wide whose bottom edge is `bottom`: round
- * head, bell-shaped body (DESIGN.md, "People are game pieces"). `face` turns the eyes.
+ * head, bell-shaped body (docs/DESIGN.md, "People are game pieces"). `face` turns the eyes.
  */
 function bust(p: Part, cx: number, bottom: number, s: number, face: -1 | 0 | 1): string {
   const r = s * 0.19;

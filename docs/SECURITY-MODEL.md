@@ -1,7 +1,7 @@
 # Security and privacy model
 
 What we protect, from whom, and how. Two parts: the static site (always) and the optional
-progress backend (only when `features.progressSync: true`). Report problems: [SECURITY.md](../SECURITY.md).
+progress backend (only when `features.progressSync: true`). Report problems: [SECURITY.md](../.github/SECURITY.md).
 
 ## 1. The static site (default)
 

@@ -29,4 +29,4 @@ If you add a font, an icon set or copied values, add a row here and its licence 
 ## Our own work
 
 Website code: MIT (`LICENSE`). Lesson texts and the drawings in `public/media/`: CC BY 4.0
-(`LICENSE-CONTENT.md`). The look ("keys, marker, stones") is described in `DESIGN.md`.
+(`docs/LICENSE-CONTENT.md`). The look ("keys, marker, stones") is described in `docs/DESIGN.md`.

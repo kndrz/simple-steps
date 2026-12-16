@@ -234,7 +234,7 @@ steps:
 - **Same voice as the rest:** adult, plain, no "easy", no "don't worry". One thought per line, at
   most 12 words where the facts allow; the picture carries the rest.
 - **The drawing** is an SVG in `public/media/shared/explain/`, drawn in the style, colours and
-  size written down in [DESIGN.md](../DESIGN.md#explain-simply-illustrations): an everyday scene
+  size written down in [DESIGN.md](DESIGN.md#explain-simply-illustrations): an everyday scene
   with no letters in it, light and dark in one file. Use one that is there, or add one (copy a
   file from the folder and redraw it); a unit test checks the rules a machine can check.
 - **`alt`** says what the drawing shows, for someone who cannot see it, in every language.
@@ -252,7 +252,7 @@ steps:
 
 When the idea is a path or a choice (where a code travels, what goes where, one way or the other),
 write a diagram of the kit instead of `image:`. Nobody draws: the site draws it in the same style
-([DESIGN.md, Diagram kit](../DESIGN.md#diagram-kit)).
+([DESIGN.md, Diagram kit](DESIGN.md#diagram-kit)).
 
 ```yaml
 explain:

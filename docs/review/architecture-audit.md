@@ -26,7 +26,7 @@ no-cookie test), **lint/format**, and the **open-source paperwork**. All blocker
 | B3 | No way to publish: only a manual `deploy-pages.sh`. | ✅ `deploy.yml` called by CI after a green gate on `main`: GitHub Pages (public forks, zero config) or a separate Pages repo with a deploy key ([DEPLOY.md](../DEPLOY.md)) |
 | B4 | The CSP was set by Astro but never verified; a future inline script or `style=""` would fail silently in browsers. | ✅ `check-dist` → `cspProblems`: CSP present on every page, no `unsafe-*`/wildcards, inline scripts only with their hash, no inline handlers, `style=""` or `javascript:` |
 | B5 | `features.analytics` ("reserved") contradicted the no-tracking promise. | ✅ removed; `analytics: true` is rejected with a pointer to the principles |
-| B6 | No security policy, code of conduct, governance, principles, changelog or templates: not ready for outside contributors. | ✅ SECURITY.md, CODE_OF_CONDUCT.md (Contributor Covenant 2.1), GOVERNANCE.md, docs/PRINCIPLES.md, CHANGELOG.md, issue forms, PR template, DCO |
+| B6 | No security policy, code of conduct, governance, principles, changelog or templates: not ready for outside contributors. | ✅ .github/SECURITY.md, .github/CODE_OF_CONDUCT.md (Contributor Covenant 2.1), docs/GOVERNANCE.md, docs/PRINCIPLES.md, CHANGELOG.md, issue forms, PR template, DCO |
 
 ## Should
 

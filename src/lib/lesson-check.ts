@@ -57,7 +57,7 @@ export const READABILITY = { sentenceWords: 20, stepWords: 80, altChars: 200, re
 
 /**
  * What marks the spot in a drawing: the marker colour (ring, arrow, number), the tick and the
- * cross (DESIGN.md, "Pointing in screenshots"). Screenshots get their marks from the capture tool,
+ * cross (docs/DESIGN.md, "Pointing in screenshots"). Screenshots get their marks from the capture tool,
  * which refuses a picture without one.
  */
 export const MARK_COLOURS = ['#ffc53d', '#218358', '#ce2c31'];

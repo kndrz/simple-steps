@@ -1,7 +1,7 @@
-# DESIGN.md: how Simple Steps looks and behaves
+# docs/DESIGN.md: how Simple Steps looks and behaves
 
 Read this before changing any screen. It records what was chosen, from where, and why.
-Proof: [`docs/screenshots/`](docs/screenshots/) (phone + desktop, light + dark) and a 25-second
+Proof: [`docs/screenshots/`](screenshots) (phone + desktop, light + dark) and a 25-second
 walkthrough (home, "Where do I start?", a level, a lesson's first page, a step),
 `docs/screenshots/walkthrough.mp4`. Tokens live in `src/styles/tokens.css`; this file
 explains them.
@@ -37,7 +37,7 @@ shown only when asked for.
 
 ## What comes from the design library
 
-From the maintainer's design library (approved, openly licensed items only; licences in `CREDITS.md`).
+From the maintainer's design library (approved, openly licensed items only; licences in `docs/CREDITS.md`).
 
 | Item | Used for | Notes |
 |---|---|---|
@@ -119,13 +119,13 @@ picture (lesson pictures are screenshots per language, made by `npm run capture`
 every language shares, `public/media/shared/`; a shared drawing holds only numbers, web addresses
 and product names).
 
-**A step picture shows exactly what the learner does** ([docs/CAPTURE.md](docs/CAPTURE.md#what-a-step-picture-shows)):
+**A step picture shows exactly what the learner does** ([docs/CAPTURE.md](CAPTURE.md#what-a-step-picture-shows)):
 the real web address, the real page, the real button or icon, the spot marked. In a picture:
 text that reads the same in every language (web addresses, product names, numbers, example codes)
 and the real interface of a page in the lesson's language. Not in a picture: words we add (labels,
 captions, speech bubbles); they live in the step text.
 
-**Pointing in screenshots** (`capture/`, [docs/CAPTURE.md](docs/CAPTURE.md)): the marker again. A
+**Pointing in screenshots** (`capture/`, [docs/CAPTURE.md](CAPTURE.md)): the marker again. A
 thick amber ring with an ink line on both sides around the thing to press, an amber arrow with an
 ink edge, numbered amber badges like the current stone, and never a word. Captures are 800 × 600
 at 1.5× (a tablet-sized single column, readable when shrunk), light theme. A screenshot of a page
@@ -215,7 +215,7 @@ word next to them is the name.
   The browser's own controls stay as the fallback without JavaScript.
 - "I did it": a paper-list tick, remembered per learner, answered with one plain word ("Good.").
   It never blocks Next. Only a step of `kind: do` has it (the learner acts now); a step to read or
-  an example to spot has none ([step kinds](docs/LESSONS.md#step-kinds)).
+  an example to spot has none ([step kinds](LESSONS.md#step-kinds)).
 - "Stuck?" opens a sheet over the step: send this step to a helper (the device's own share sheet,
   or the link is copied), print the whole lesson, go back to the step. Without JavaScript it is a
   plain section at the end of the page.
@@ -375,7 +375,7 @@ version is still too abstract. Wordless, and the same for every language. Two ki
   ([Diagram kit](#diagram-kit)).
 
 They are not step pictures (those show a screen and where to press,
-[docs/CAPTURE.md](docs/CAPTURE.md)).
+[docs/CAPTURE.md](CAPTURE.md)).
 
 Three directions were drawn for the same idea ("what is AI": a helper who has read a whole library
 answers at once, and is sometimes wrong) and compared at phone size, light and dark:
@@ -439,7 +439,7 @@ Soft blue or green book spines in the scenery are `blue` / `green` at 40% opacit
 To add a drawing, copy one from the folder, keep its `<style>` block, and draw with these colours
 and classes only. `tests/unit/explain-drawings.test.ts` fails on a letter, a colour outside the
 table, a missing dark palette, a link to anywhere, or a file over 20 KB. The lesson side
-(`explain:` in the front matter): [docs/LESSONS.md](docs/LESSONS.md#explain-it-simply).
+(`explain:` in the front matter): [docs/LESSONS.md](LESSONS.md#explain-it-simply).
 
 **The whole set.** Every lesson has a picture of its own (22), and nine steps with a hard idea have
 seven more: 24 drawn scenes and 5 diagrams. All of them, light next to dark, at the width a small
@@ -465,7 +465,7 @@ Some ideas are a path or a comparison: the code goes from the website to your em
 one key for the worker, not every key. A scene can show that only through small details, so the
 kit draws it plainly, in the same style: same canvas width, palette, ink line, people and badges.
 An author writes a few lines in the lesson; nobody draws by hand
-([docs/LESSONS.md](docs/LESSONS.md#a-diagram-instead-of-a-drawing)). `src/lib/diagram.ts` draws it at build time,
+([docs/LESSONS.md](LESSONS.md#a-diagram-instead-of-a-drawing)). `src/lib/diagram.ts` draws it at build time,
 inline in the page.
 
 <img src="docs/screenshots/explain-kit.png" alt="The six layouts of the diagram kit, each in the light and in the dark theme: a flow of four cards with arrows, a comparison of two panels with a tick and a cross, a before and after, a sorting of things to places, layers, and a cycle of four parts." width="800">

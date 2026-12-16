@@ -142,7 +142,7 @@ picture.
 
 The drawings behind the **Explain it simply** key (`public/media/shared/explain/`) are something
 else: an everyday scene instead of a screen, with their own style, colours and a dark version in
-the same file, and never a word. Their rules: [DESIGN.md](../DESIGN.md#explain-simply-illustrations);
+the same file, and never a word. Their rules: [DESIGN.md](DESIGN.md#explain-simply-illustrations);
 how a lesson uses one: [LESSONS.md](LESSONS.md#explain-it-simply).
 
 A screen no script can reach gets a drawing too:
@@ -175,7 +175,7 @@ Rules for a new drawing (unit tests check the words and the mark; the rest is fo
   neither. A `do` or `spot` step's drawing always marks something: there `data-mark="none"` is an
   error ([step kinds](LESSONS.md#step-kinds)).
 - The site's light palette on its own background (`#e9e8e6`), so it reads the same in the light
-  and the dark theme. Amber only for the marks ([DESIGN.md](../DESIGN.md)).
+  and the dark theme. Amber only for the marks ([DESIGN.md](DESIGN.md)).
 - 1200 × 750, SVG, a few KB. Describe it in `alt:` in every language: name the app and the address.
 - **A phone screen is small.** Draw the whole phone, so the address at its top stays in sight, frame
   the part that matters and show it again beside the phone, enlarged, with the mark there
@@ -217,7 +217,7 @@ write `${cap.lang}/…` by hand.
 A mark: `target` (a Playwright locator), `arrow` (`true` or the side it comes from), `badge` (1, 2, 3),
 `pad`, `fit` (ring the text only), `ring: false` (number or arrow only). There is no way to write
 words. Colours are the design tokens: the amber marker with an ink line, as on the site
-([DESIGN.md](../DESIGN.md)). One ringed thing per picture where possible. A picture without a mark
+([DESIGN.md](DESIGN.md)). One ringed thing per picture where possible. A picture without a mark
 is refused (`{ unmarked: true }` for the rare one that only shows a result).
 
 **Another company's page** (see `capture/17-gemini.ts`, `capture/20-browser-extensions.ts`):

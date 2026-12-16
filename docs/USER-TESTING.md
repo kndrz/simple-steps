@@ -57,7 +57,7 @@ by side and ask of each problem that came up twice or more:
 2. **Can a reader see it?** Then it becomes a line in the [rubric](review/LESSON-RUBRIC.md) and in
    [the review prompt](../scripts/lesson-review-prompt.md) (layer B): for example "the button word
    in the text is the word on the screen".
-3. **Is it about how a page looks?** Then it goes to [DESIGN.md](../DESIGN.md) and a browser test:
+3. **Is it about how a page looks?** Then it goes to [DESIGN.md](DESIGN.md) and a browser test:
    for example "the practice screen sits right under the title".
 4. **Is it one lesson's wording or picture?** Then fix that lesson in every language, and check
    whether other lessons have the same problem.

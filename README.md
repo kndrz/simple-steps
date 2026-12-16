@@ -4,10 +4,10 @@
 
 [![Gate](https://github.com/kndrz/simple-steps/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kndrz/simple-steps/actions/workflows/ci.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
-[![Lessons: CC BY 4.0](https://img.shields.io/badge/lessons-CC%20BY%204.0-lightgrey)](LICENSE-CONTENT.md)
+[![Lessons: CC BY 4.0](https://img.shields.io/badge/lessons-CC%20BY%204.0-lightgrey)](docs/LICENSE-CONTENT.md)
 [![Accessibility: WCAG 2.2 AA](https://img.shields.io/badge/accessibility-WCAG%202.2%20AA-green)](docs/PRINCIPLES.md)
 [![Good first issues](https://img.shields.io/github/issues/kndrz/simple-steps/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/kndrz/simple-steps/labels/good%20first%20issue)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](.github/CONTRIBUTING.md)
 
 **[See it live](https://irasmoku.lt/en/)** ·
 **[Contribute](#contribute-no-code-needed)** ·
@@ -67,7 +67,7 @@ Most of the work is plain text, pictures and patience. Every kind of help counts
 | 🧪 **Test with a real beginner** | Sit next to someone while they do one lesson; note where they stop. [USER-TESTING.md](docs/USER-TESTING.md) |
 | ✍️ **Write or improve a lesson** | [LESSONS.md](docs/LESSONS.md) · suggest one with a [Lesson idea](https://github.com/kndrz/simple-steps/issues/new?template=lesson-idea.yml) issue |
 | 🌍 **Translate** | [TRANSLATING.md](docs/TRANSLATING.md) · [say hello in #10](https://github.com/kndrz/simple-steps/issues/10) |
-| 🎨 **Draw or design** | [DESIGN.md](DESIGN.md) (style, colours, the "Explain it simply" drawings) |
+| 🎨 **Draw or design** | [DESIGN.md](docs/DESIGN.md) (style, colours, the "Explain it simply" drawings) |
 | 💻 **Code** | [ARCHITECTURE.md](docs/ARCHITECTURE.md) · TypeScript, Astro, Playwright |
 | 🐞 **Report a problem** | a [bug report](https://github.com/kndrz/simple-steps/issues/new?template=bug.yml); for security see [below](#security) |
 
@@ -80,8 +80,8 @@ comment that you are taking it, then:
 3. Sign off every commit (`git commit -s`, [DCO](https://developercertificate.org), no CLA).
 4. Open a pull request; anything learners will see gets a screenshot (phone + desktop).
 
-The full guide: **[CONTRIBUTING.md](CONTRIBUTING.md)**. Everyone takes part under our
-[Code of Conduct](CODE_OF_CONDUCT.md).
+The full guide: **[CONTRIBUTING.md](.github/CONTRIBUTING.md)**. Everyone takes part under our
+[Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
 ## Bring it to your country
 
@@ -159,22 +159,22 @@ The map of the code: [ARCHITECTURE.md](docs/ARCHITECTURE.md). How the lessons fi
 | Lesson writers | [LESSONS.md](docs/LESSONS.md) · [CURRICULUM.md](docs/CURRICULUM.md) · [CAPTURE.md](docs/CAPTURE.md) · [USER-TESTING.md](docs/USER-TESTING.md) |
 | Translators | [TRANSLATING.md](docs/TRANSLATING.md) |
 | Country sites | [FORKING.md](docs/FORKING.md) · [DEPLOY.md](docs/DEPLOY.md) · [LEGAL-CHECKLIST.md](docs/LEGAL-CHECKLIST.md) |
-| Developers | [ARCHITECTURE.md](docs/ARCHITECTURE.md) · [DESIGN.md](DESIGN.md) · [SECURITY-MODEL.md](docs/SECURITY-MODEL.md) |
-| Everyone | [PRINCIPLES.md](docs/PRINCIPLES.md) · [GOVERNANCE.md](GOVERNANCE.md) · [decisions](docs/decisions/DECISIONS.md) · [CHANGELOG.md](CHANGELOG.md) |
+| Developers | [ARCHITECTURE.md](docs/ARCHITECTURE.md) · [DESIGN.md](docs/DESIGN.md) · [SECURITY-MODEL.md](docs/SECURITY-MODEL.md) |
+| Everyone | [PRINCIPLES.md](docs/PRINCIPLES.md) · [GOVERNANCE.md](docs/GOVERNANCE.md) · [decisions](docs/decisions/DECISIONS.md) · [CHANGELOG.md](CHANGELOG.md) |
 
 ## Security
 
 Please report vulnerabilities privately: **Security → Report a vulnerability** on this repository.
-How we handle them: [SECURITY.md](SECURITY.md). What we protect and how: [SECURITY-MODEL.md](docs/SECURITY-MODEL.md).
+How we handle them: [SECURITY.md](.github/SECURITY.md). What we protect and how: [SECURITY-MODEL.md](docs/SECURITY-MODEL.md).
 
 ## License
 
 - **Code:** [MIT](LICENSE).
-- **Lesson texts and our own pictures:** [CC BY 4.0](LICENSE-CONTENT.md), so anyone may copy and
+- **Lesson texts and our own pictures:** [CC BY 4.0](docs/LICENSE-CONTENT.md), so anyone may copy and
   adapt them with credit.
 - **Screenshots of other companies' apps** (`public/third-party/`) are **not** ours to license;
-  they belong to their owners ([details](LICENSE-CONTENT.md)).
-- Font, icons and colours by others: [CREDITS.md](CREDITS.md). Machine-readable in `REUSE.toml`;
+  they belong to their owners ([details](docs/LICENSE-CONTENT.md)).
+- Font, icons and colours by others: [CREDITS.md](docs/CREDITS.md). Machine-readable in `REUSE.toml`;
   `reuse lint` runs in CI.
 
 ## Thanks

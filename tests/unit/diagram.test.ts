@@ -1,5 +1,5 @@
 /**
- * The diagram kit of "Explain it simply" (src/lib/diagram.ts, DESIGN.md "Diagram kit"): every
+ * The diagram kit of "Explain it simply" (src/lib/diagram.ts, docs/DESIGN.md "Diagram kit"): every
  * layout draws a wordless picture in the palette of the drawn scenes, every icon of the kit is a
  * plain Lucide icon, and the page's dark colours for diagrams are the same as the scenes' own.
  */
@@ -113,7 +113,7 @@ describe('diagram kit', () => {
       (m) => `.${m[1]}{${m[2]}:${m[3]}}`,
     );
     expect(rules.join('')).toBe(darkRules());
-    // The same pairs as the scenes (tests/unit/explain-drawings.test.ts, DESIGN.md "Colour roles").
+    // The same pairs as the scenes (tests/unit/explain-drawings.test.ts, docs/DESIGN.md "Colour roles").
     expect(DRAWING_PALETTE.ink).toEqual(['#21201c', '#eeeeec']);
     expect(DRAWING_PALETTE.amber).toEqual(['#ffc53d', '#ffc53d']);
   });

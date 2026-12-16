@@ -40,7 +40,7 @@ const workLesson = existsSync('dist/lessons/08-part-photo/index.html') ? 'lesson
 const explainLesson = ['05-first-ai-question', '13-what-is-ai', '03-passwords']
   .map((id) => `lessons/${id}/`)
   .find((path) => existsSync(`dist/${path}index.html`) && readFileSync(`dist/${path}index.html`, 'utf8').includes('data-explain'));
-// A lesson whose explanation is a diagram of the kit (DESIGN.md, "Diagram kit"), shown open.
+// A lesson whose explanation is a diagram of the kit (docs/DESIGN.md, "Diagram kit"), shown open.
 const diagramLesson = ['07-family-message']
   .map((id) => `lessons/${id}/`)
   .find(
@@ -181,7 +181,7 @@ async function readmeBanner(browser) {
 /**
  * explain-all.png: every "Explain it simply" picture at phone size, light next to dark, in the
  * order of the lessons that use them: the drawn scenes (public/media/shared/explain/) and the
- * diagrams of the kit (src/lib/diagram.ts). For checking a new one against the others (DESIGN.md,
+ * diagrams of the kit (src/lib/diagram.ts). For checking a new one against the others (docs/DESIGN.md,
  * "Explain-simply illustrations").
  */
 async function explainSheet(browser) {
@@ -233,7 +233,7 @@ async function explainSheet(browser) {
 }
 
 /**
- * explain-kit.png: one example of each layout of the diagram kit (DESIGN.md, "Diagram kit"),
+ * explain-kit.png: one example of each layout of the diagram kit (docs/DESIGN.md, "Diagram kit"),
  * light next to dark, at phone size. The examples are the ones docs/LESSONS.md shows.
  */
 async function kitSheet(browser) {

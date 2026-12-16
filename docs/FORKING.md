@@ -123,7 +123,7 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
 7. **Tell us:** open a "New country" issue upstream so we can link to you.
 
 Your own look, if you want one: the logo is `public/favicon.svg`, the colours are the role names in
-`src/styles/tokens.css` (rules and contrast numbers in [DESIGN.md](../DESIGN.md)). The drawings in
+`src/styles/tokens.css` (rules and contrast numbers in [DESIGN.md](DESIGN.md)). The drawings in
 `public/media/shared/` (this website's screen, passwords and scams, a generic AI app, a generic
 sign-up page, a generic browser, a messaging app on a phone, the screens of ChatGPT, Gemini, Claude
 and Copilot) have no words of ours in them, only web addresses and product names, so you can keep

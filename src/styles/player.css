@@ -493,7 +493,7 @@ html.has-bottom-keys {
 .explain-title:focus {
   outline: none;
 }
-/* The drawing carries its own background, light or dark (DESIGN.md). A thin line, no edge: it is looked at, not pressed. */
+/* The drawing carries its own background, light or dark (docs/DESIGN.md). A thin line, no edge: it is looked at, not pressed. */
 .explain-drawing {
   display: block;
   width: 100%;
@@ -530,7 +530,7 @@ html.has-bottom-keys {
 }
 /*
  * A diagram of the kit (src/lib/diagram.ts) is drawn inline. The light colours are written on its
- * shapes; on a dark screen its classes take the dark half of the drawings' palette (DESIGN.md,
+ * shapes; on a dark screen its classes take the dark half of the drawings' palette (docs/DESIGN.md,
  * "Colour roles"), the same rules the SVG files carry. tests/unit/diagram.test.ts keeps them equal.
  */
 @media screen and (prefers-color-scheme: dark) {

@@ -77,7 +77,7 @@ violation).
 | PR-4 | should | ✅ 9840f3f, 994f633: "deleted from the server now, from backups within 30 days"; the email sender's delivery log named on the privacy page and in ROPA |
 | PR-5 | nice | ✅ 27a7490: "Your progress is not sent anywhere: it stays on this device" |
 | PR-6 | nice | ✅ fc0b6b7: "beginners of any age" |
-| RH-1 | should | ✅ e7d380a: fallback contact placeholder + "ask for a private channel" in SECURITY.md. ⏳ switching on private vulnerability reporting is a repo setting (maintainers, at the public switch) |
+| RH-1 | should | ✅ e7d380a: fallback contact placeholder + "ask for a private channel" in .github/SECURITY.md. ⏳ switching on private vulnerability reporting is a repo setting (maintainers, at the public switch) |
 | RH-2 | nice | ✅ before the public release: maintainer notes and roadmap moved out of the repo, `AGENTS.md` made generic, history squashed into one public commit |
 
 ## 1. Static site (default config)
@@ -166,7 +166,7 @@ companies (such as video players or web fonts)". See Verified OK.
 
 | ID | Level | Finding | Evidence | Fix |
 |---|---|---|---|---|
-| RH-1 | should | `SECURITY.md` points to GitHub's "Report a vulnerability" button, which only exists once **private vulnerability reporting** is switched on in the repo settings (off by default). There is no fallback contact for the project itself. | `SECURITY.md` § Reporting | When the repo goes public: Settings → Code security → Private vulnerability reporting: on. Optionally add a project (not personal) security address. |
+| RH-1 | should | `.github/SECURITY.md` points to GitHub's "Report a vulnerability" button, which only exists once **private vulnerability reporting** is switched on in the repo settings (off by default). There is no fallback contact for the project itself. | `.github/SECURITY.md` § Reporting | When the repo goes public: Settings → Code security → Private vulnerability reporting: on. Optionally add a project (not personal) security address. |
 | RH-2 | nice | Internal paths and tool names of the maintainer's machine are in the tree (no secrets). | maintainer notes, roadmap, `AGENTS.md` | Accept, or move machine-specific notes out of the public repo. |
 
 ## Verified OK

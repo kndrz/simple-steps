@@ -11,7 +11,7 @@ async function axe(page: Page) {
   expect(bad.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`)).toEqual([]);
 }
 
-/** Keys ≥ 64px high (small keys 56px), fields ≥ 64px, anything pressable ≥ 48px (DESIGN.md). */
+/** Keys ≥ 64px high (small keys 56px), fields ≥ 64px, anything pressable ≥ 48px (docs/DESIGN.md). */
 async function bigTargets(page: Page) {
   const targets = page.locator('main .button:visible, main input:visible');
   const n = await targets.count();

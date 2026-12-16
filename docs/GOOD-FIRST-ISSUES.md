@@ -3,7 +3,7 @@
 Small tasks with a clear end, for a first pull request. Each one is written so a maintainer can
 copy it into an issue with the `good first issue` label. Taking one? Say so in its issue (or open
 one with this text) so two people don't do the same work. How to send a change:
-[CONTRIBUTING.md](../CONTRIBUTING.md).
+[CONTRIBUTING.md](../.github/CONTRIBUTING.md).
 
 ## Lessons and words (no programming)
 

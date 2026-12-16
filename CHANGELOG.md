@@ -33,7 +33,7 @@ forks should read **Changed** and **Removed** before pulling).
   or a cross). The site draws it wordless, in the style and palette of the scenes, light and dark,
   only as tall as it needs; when the sheet opens it builds up once in reading order (not with
   reduced motion, not in print). Authors: [docs/LESSONS.md](docs/LESSONS.md#a-diagram-instead-of-a-drawing);
-  the kit and the picture rubric: [DESIGN.md](DESIGN.md#diagram-kit).
+  the kit and the picture rubric: [DESIGN.md](docs/DESIGN.md#diagram-kit).
 - **One lesson, several devices.** Where a step differs by device, a lesson asks once "Which device
   do you have?" and then shows only that device's steps, counted from 1, at
   `/lessons/<id>/<device>/…`. The device is in the address, never stored. Lists, home, "My

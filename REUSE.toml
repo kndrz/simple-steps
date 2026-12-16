@@ -1,4 +1,4 @@
-# Machine-readable licensing (https://reuse.software). Human version: LICENSE-CONTENT.md.
+# Machine-readable licensing (https://reuse.software). Human version: docs/LICENSE-CONTENT.md.
 version = 1
 
 # Default: code and config.
@@ -15,6 +15,13 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 Simple Steps contributors"
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Project documents that lived at the root before 2026-12 keep their MIT licence in docs/.
+[[annotations]]
+path = ["docs/GOVERNANCE.md", "docs/DESIGN.md", "docs/CREDITS.md", "docs/LICENSE-CONTENT.md"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Simple Steps contributors"
+SPDX-License-Identifier = "MIT"
+
 # Other companies' screenshots: each file needs its own <file>.license naming owner and source.
 [[annotations]]
 path = ["public/third-party/**"]
@@ -22,7 +29,7 @@ precedence = "closest"
 SPDX-FileCopyrightText = "The respective owners, see the .license file next to each file"
 SPDX-License-Identifier = "LicenseRef-Quotation"
 
-# Colour values from Radix Colors 3.0.0 (unchanged) and its licence text. See CREDITS.md.
+# Colour values from Radix Colors 3.0.0 (unchanged) and its licence text. See docs/CREDITS.md.
 [[annotations]]
 path = ["src/styles/radix.css", "src/notices/radix-colors.LICENSE.txt"]
 precedence = "override"
@@ -31,7 +38,7 @@ SPDX-License-Identifier = "MIT"
 
 # The Contributor Covenant 2.1, adapted only in its contact line.
 [[annotations]]
-path = ["CODE_OF_CONDUCT.md"]
+path = [".github/CODE_OF_CONDUCT.md"]
 precedence = "override"
 SPDX-FileCopyrightText = "2014-2021 Coraline Ada Ehmke and the Contributor Covenant contributors"
 SPDX-License-Identifier = "CC-BY-4.0"

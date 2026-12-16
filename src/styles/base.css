@@ -1,6 +1,6 @@
 /*
  * Elements, page frame and the shared parts (keys, notes, meta lists, forms).
- * Rules this file keeps (DESIGN.md): text ≥ 20px, targets ≥ 64px for keys and ≥ 48px for links,
+ * Rules this file keeps (docs/DESIGN.md): text ≥ 20px, targets ≥ 64px for keys and ≥ 48px for links,
  * no hover-only UI, a visible focus ring everywhere, and one signifier for "you can press this":
  * an outline with a thick bottom edge (.button, .choice, .lesson-card, .tick).
  */

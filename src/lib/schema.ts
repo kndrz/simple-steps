@@ -25,7 +25,7 @@ const video = z
   .refine((v) => v.mp4 || v.webm, 'a video needs an mp4 or a webm file');
 
 /**
- * The diagram kit of "Explain it simply" (DESIGN.md, "Diagram kit"): six layouts drawn from a few
+ * The diagram kit of "Explain it simply" (docs/DESIGN.md, "Diagram kit"): six layouts drawn from a few
  * plain parts, so nobody has to draw by hand. src/lib/diagram.ts draws them.
  */
 export const DIAGRAM_KINDS = ['flow', 'compare', 'before-after', 'what-goes-where', 'layers', 'cycle'] as const;
@@ -37,7 +37,7 @@ export const DIAGRAM_PEOPLE = ['you', 'helper', 'someone', 'stranger'] as const;
 /**
  * The things a diagram may show: Lucide icons (design library IC-01), by their Lucide name. A short
  * list on purpose, so the same thing is always drawn the same way. Add one here when a lesson needs
- * it (a plain object, never a logo, a flag, money or a hand gesture: DESIGN.md).
+ * it (a plain object, never a logo, a flag, money or a hand gesture: docs/DESIGN.md).
  */
 export const DIAGRAM_ICONS = [
   'archive',
@@ -132,7 +132,7 @@ export const DIAGRAM_FIELDS: Record<DiagramKind, readonly string[]> = {
 };
 
 /**
- * "Explain it simply": the same idea as an everyday comparison, opened on request (DESIGN.md,
+ * "Explain it simply": the same idea as an everyday comparison, opened on request (docs/DESIGN.md,
  * "Explain-simply illustrations"). Optional on a lesson and on any step. The picture is either a
  * drawn scene (`image:`) or a diagram of the kit (`diagram:` and its parts); both are wordless and
  * the same in every language.

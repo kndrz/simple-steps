@@ -18,7 +18,7 @@ Please give us 90 days before publishing.
 
 ## What counts
 
-Anything that breaks the [principles](docs/PRINCIPLES.md) or the [security model](docs/SECURITY-MODEL.md), for example:
+Anything that breaks the [principles](../docs/PRINCIPLES.md) or the [security model](../docs/SECURITY-MODEL.md), for example:
 
 - a page that makes the browser contact another server, or a way around the Content-Security-Policy;
 - script injection (XSS) through content, translations or the URL;
@@ -33,7 +33,7 @@ by traffic volume, social engineering of maintainers.
 
 ## Supported versions
 
-Only the latest `main` (0.x, see [CHANGELOG.md](CHANGELOG.md)). Forks should pull our fixes;
+Only the latest `main` (0.x, see [CHANGELOG.md](../CHANGELOG.md)). Forks should pull our fixes;
 security releases are marked **Security** in the changelog.
 
 ## How the code defends itself
@@ -45,4 +45,4 @@ carry raw HTML; outside links must be `https:`. Exact dependency versions, a loc
 `npm audit`, `zizmor` and weekly grouped updates; GitHub Actions pinned by commit with
 least-privilege permissions; the deploy key only in a `main`-only environment. The optional
 backend: atomic code checks, per-email, per-IP and site-wide limits, body limits, nothing public
-outside its own routes. Details: [docs/SECURITY-MODEL.md](docs/SECURITY-MODEL.md).
+outside its own routes. Details: [docs/SECURITY-MODEL.md](../docs/SECURITY-MODEL.md).

@@ -1,5 +1,5 @@
 /**
- * The drawings behind "Explain it simply" (public/media/shared/explain/, DESIGN.md
+ * The drawings behind "Explain it simply" (public/media/shared/explain/, docs/DESIGN.md
  * "Explain-simply illustrations"): one wordless SVG for every language, small, only the colours
  * of the site, light by itself and dark in the dark theme, and nothing that leaves the site.
  */
@@ -13,7 +13,7 @@ const dir = 'public/media/shared/explain';
 const files = existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.svg')) : [];
 const read = (f: string) => readFileSync(join(dir, f), 'utf8');
 
-/** Light value → dark value of each colour role (the table in DESIGN.md; Radix steps in brackets). */
+/** Light value → dark value of each colour role (the table in docs/DESIGN.md; Radix steps in brackets). */
 const PALETTE: Record<string, string> = {
   '#f1f0ef': '#222221', // background (sand-3)
   '#21201c': '#eeeeec', // ink: outline of people and of what the drawing is about (sand-12)
