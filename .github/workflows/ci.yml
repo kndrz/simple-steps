@@ -27,6 +27,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The whole history: i18n:status --strict checks that every translatedFrom.rev is a real commit.
+          fetch-depth: 0
       # Base pinned by digest; dependencies from package-lock.json without install scripts (supply chain).
       # Built fresh each run: no shared layer cache, so nothing from another branch can leak into it.
       - name: Build the dev image (Containerfile)

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { lessonSchema, RECIPES } from '../../src/lib/schema';
-import { i18nStatus, markTranslated, untrackedTranslations } from '../../scripts/i18n-status';
+import { badRevs, i18nStatus, markTranslated, untrackedTranslations, wholeHistory } from '../../scripts/i18n-status';
 import { checkAll, checkContent } from '../../scripts/lessons-check';
 import { lessonIds, readLesson, setFrontMatter, translatableText } from '../../scripts/lib/lessons';
 import { newLesson, nextNumber, RECIPE_STEPS, recipeSteps } from '../../scripts/new-lesson';
@@ -206,6 +206,55 @@ describe('i18n:status', () => {
         'es',
       ),
     ).toEqual([]);
+  });
+
+  it('--strict: a made-up rev fails; a shallow clone or a deleted source language cannot tell, so it passes', () => {
+    newLocale('es', 'en', root);
+    git('add', '-A');
+    git('commit', '-qm', 'es');
+    const file = join(root, 'content/es/lessons/01-email/index.md');
+    writeFileSync(file, readFileSync(file, 'utf8').replace(/^(\s*rev:\s*|translatedFrom: \{lang: en, rev: )\w+/m, '$1bogus'));
+    expect(readFileSync(file, 'utf8')).toMatch(/bogus/);
+    git('commit', '-qam', 'bogus rev');
+    const strict = (cwd: string) => {
+      try {
+        execFileSync(process.execPath, [resolve('scripts/i18n-status.ts'), '--strict'], { cwd, encoding: 'utf8', stdio: 'pipe' });
+        return { code: 0, out: '' };
+      } catch (e) {
+        const err = e as { stdout: string; stderr: string; status: number };
+        return { code: err.status, out: err.stdout + err.stderr };
+      }
+    };
+    expect(wholeHistory(root)).toBe(true);
+    expect(i18nStatus(root).find((r) => r.lang === 'es')!.lessons.unknown).toEqual([
+      { id: '01-email', from: 'en', rev: 'bogus', why: 'rev' },
+    ]);
+    expect(badRevs(i18nStatus(root))).toEqual([
+      expect.stringMatching(/^content\/es\/lessons\/01-email: translatedFrom.rev bogus is not a commit/),
+    ]);
+    const run = strict(root);
+    expect(run.code).toBe(1);
+    expect(run.out).toMatch(/01-email: translatedFrom.rev bogus/);
+
+    // A shallow clone may lack a real commit: not checked, not failed.
+    const shallow = mkdtempSync(join(tmpdir(), 'lessons-shallow-'));
+    try {
+      gitIn(shallow, 'clone', '-q', '--depth', '1', `file://${root}`, '.');
+      expect(wholeHistory(shallow)).toBe(false);
+      expect(i18nStatus(shallow).find((r) => r.lang === 'es')!.lessons.unknown[0]?.why).toBe('history');
+      expect(strict(shallow).code).toBe(0);
+    } finally {
+      rmSync(shallow, { recursive: true, force: true });
+    }
+
+    // A fork that deleted the source language: nothing to compare with.
+    rmSync(join(root, 'content/en'), { recursive: true, force: true });
+    expect(
+      i18nStatus(root)
+        .find((r) => r.lang === 'es')!
+        .lessons.unknown.find((l) => l.id === '01-email')?.why,
+    ).toBe('gone');
+    expect(badRevs(i18nStatus(root))).toEqual([]);
   });
 
   it('reports UI keys missing and extra against en.json, and missing lessons', () => {

@@ -8,17 +8,22 @@
  *   npm run i18n:status -- --mark es/01-email after updating a translation: point its
  *                                             translatedFrom.rev at the source's latest commit
  *   npm run i18n:status -- --strict           the gate: fails when a published lesson of a language
- *                                             other than the default one has no translatedFrom
+ *                                             other than the default one has no translatedFrom, or
+ *                                             when a translatedFrom.rev names no commit of the source
  *
  * UI keys are compared with locales/en.json (the template). A lesson is "missing" in a language
  * when another language has it; "outdated" when its source text (translatedFrom: { lang, rev })
  * changed since that commit; "untracked" when it has no translatedFrom (written there first, or
  * translated before the field existed). The tracks, levels and skill names (groups.yaml,
  * levels.yaml, skills.yaml) are listed while missing or still the same as the template's. A to-do
- * list, not a gate; only --strict fails, on one thing: a published translation nobody can follow
- * (untracked in a language other than the site's default). Outdated is work, not a failure, and
- * "unknown" (a commit a shallow clone lacks, or a source language a fork deleted) is no failure.
+ * list, not a gate; only --strict fails, on two things: a published translation nobody can follow
+ * (untracked in a language other than the site's default), and a `rev:` that is not a commit of
+ * the source lesson (made up, mistyped, or from another repository). Outdated is work, not a
+ * failure. "Unknown" is no failure only when it cannot be checked here: a shallow clone (CI checks
+ * out the whole history), no git at all (a container run of a worktree), or a source language a
+ * fork deleted.
  */
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
@@ -27,6 +32,7 @@ import {
   contentLangs,
   lastCommit,
   lessonDir,
+  lessonFile,
   lessonIds,
   LOCALE_CODE,
   NAME_FILES,
@@ -44,7 +50,12 @@ export interface LangStatus {
     unpublished: { id: string; status: string }[];
     missing: string[];
     outdated: { id: string; from: string; rev: string }[];
-    unknown: { id: string; from: string; rev: string }[];
+    /**
+     * The source at `rev` could not be read. why: `gone` (the source lesson is not here: a fork
+     * deleted that language), `history` (a shallow clone or no git: the commit may exist elsewhere),
+     * `rev` (the history is all here, and `rev` is not a commit that has the source lesson).
+     */
+    unknown: { id: string; from: string; rev: string; why: 'gone' | 'history' | 'rev' }[];
     untracked: string[];
   };
   /** Pages (privacy, terms …) that are not published yet. */
@@ -67,6 +78,7 @@ export function i18nStatus(root = '.', template = 'en'): LangStatus[] {
   const reference = uiLangs.includes(template) ? flatKeys(read(template)) : [];
   const langs = [...new Set([...uiLangs, ...contentLangs(root)])].filter((l) => LOCALE_CODE.test(l)).sort();
   const allIds = new Set(contentLangs(root).flatMap((l) => lessonIds(l, root)));
+  let history: boolean | undefined;
 
   return langs.map((lang) => {
     const keys = uiLangs.includes(lang) ? flatKeys(read(lang)) : [];
@@ -107,10 +119,40 @@ export function i18nStatus(root = '.', template = 'en'): LangStatus[] {
       }
       const fresh = translationFreshness(from.lang, id, String(from.rev), root);
       if (fresh === 'outdated') status.lessons.outdated.push({ id, from: from.lang, rev: String(from.rev) });
-      if (fresh === 'unknown') status.lessons.unknown.push({ id, from: from.lang, rev: String(from.rev) });
+      if (fresh === 'unknown') {
+        history ??= wholeHistory(root);
+        const why = !existsSync(join(root, lessonFile(from.lang, id))) ? 'gone' : history ? 'rev' : 'history';
+        status.lessons.unknown.push({ id, from: from.lang, rev: String(from.rev), why });
+      }
     }
     return status;
   });
+}
+
+/** Is the whole git history here (not a shallow clone, and git works)? Only then can a rev be called wrong. */
+export function wholeHistory(root = '.'): boolean {
+  try {
+    const out = execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+    return out.trim() === 'false';
+  } catch {
+    return false;
+  }
+}
+
+/** Translations whose translatedFrom.rev is no commit of their source lesson (the whole history is here). */
+export function badRevs(rows: LangStatus[]): string[] {
+  return rows.flatMap((r) =>
+    r.lessons.unknown
+      .filter((l) => l.why === 'rev')
+      .map(
+        (l) =>
+          `content/${r.lang}/lessons/${l.id}: translatedFrom.rev ${l.rev} is not a commit that has content/${l.from}/lessons/${l.id}/index.md (npm run i18n:status -- --mark ${r.lang}/${l.id} sets the source's latest commit)`,
+      ),
+  );
 }
 
 /** The site's default language (site.config.yaml, or SITE_CONFIG): its lessons are the originals. */
@@ -180,13 +222,21 @@ function main() {
   }
   const rows = i18nStatus().filter((r) => !values.lang || r.lang === values.lang);
   if (values.strict) {
-    const problems = untrackedTranslations(rows, defaultLocale());
-    if (problems.length) {
+    const untracked = untrackedTranslations(rows, defaultLocale());
+    const wrong = badRevs(rows);
+    if (untracked.length) {
       console.error(`i18n:status --strict: published translations without translatedFrom (docs/TRANSLATING.md#check):`);
-      for (const p of problems) console.error(`  ${p}`);
-      process.exit(1);
+      for (const p of untracked) console.error(`  ${p}`);
     }
-    console.log(`i18n:status --strict: every published translation names its source (${rows.length} languages)`);
+    if (wrong.length) {
+      console.error(`i18n:status --strict: translatedFrom.rev that is no commit of the source (docs/TRANSLATING.md#check):`);
+      for (const p of wrong) console.error(`  ${p}`);
+    }
+    if (untracked.length || wrong.length) process.exit(1);
+    const unchecked = rows.flatMap((r) => r.lessons.unknown).filter((l) => l.why === 'history').length;
+    console.log(
+      `i18n:status --strict: every published translation names its source (${rows.length} languages)${unchecked ? `; ${unchecked} rev(s) not checked: no whole git history here (shallow clone or no git)` : ''}`,
+    );
     return;
   }
   if (values.json) {
@@ -207,7 +257,13 @@ function main() {
         (l) =>
           `lesson outdated: ${l.id} (content/${l.from}/lessons/${l.id} changed since ${l.rev}; after updating: --mark ${r.lang}/${l.id})`,
       ),
-      ...r.lessons.unknown.map((l) => `lesson source unknown: ${l.id} (commit ${l.rev} of ${l.from} not found in this git history)`),
+      ...r.lessons.unknown.map((l) =>
+        l.why === 'gone'
+          ? `lesson source gone: ${l.id} (content/${l.from}/lessons/${l.id} is not here)`
+          : l.why === 'history'
+            ? `lesson source not checked: ${l.id} (commit ${l.rev} of ${l.from}: no whole git history here)`
+            : `lesson source wrong: ${l.id} (commit ${l.rev} has no content/${l.from}/lessons/${l.id}/index.md; fix with --mark ${r.lang}/${l.id})`,
+      ),
     ];
     if (notes.length) console.log(`\n${r.lang}:\n${notes.map((n) => `  - ${n}`).join('\n')}`);
   }
