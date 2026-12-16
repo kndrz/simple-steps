@@ -223,6 +223,12 @@ export function checkAll(root = '.', only: { lang?: string; lesson?: string } = 
   return checkContent(root, only).lessons;
 }
 
+/** meta of locales/<lang>.json (empty when the language has no UI strings). */
+function localeMeta(root: string, lang: string): { quotes?: string } {
+  const file = join(root, 'locales', `${lang}.json`);
+  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')).meta ?? {}) : {};
+}
+
 /** Every lesson with its issues, and the issues of the files of levels, tracks and skills. */
 export function checkContent(root = '.', only: { lang?: string; lesson?: string } = {}): { lessons: Loaded[]; files: FileIssue[] } {
   const all = loadAll(root);
@@ -237,6 +243,7 @@ export function checkContent(root = '.', only: { lang?: string; lesson?: string 
     read: (p) => (existsSync(pub(p)) ? readFileSync(pub(p), 'utf8') : undefined),
     lessonExists: (_lang, id) => all.some((l) => l.id === id),
     pageExists: (lang, slug) => pages(lang).includes(slug) || contentLangs(root).some((l) => pages(l).includes(slug)),
+    quotes: (lang) => localeMeta(root, lang).quotes,
   };
   const budgetSeen = new Set<string>();
   for (const l of all) {

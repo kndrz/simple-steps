@@ -584,6 +584,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
 | "Adapt for your country" left anywhere; a translation whose `country:` place is word for word its source's ([country facts](#country-facts)) | a link to a site of one country (a national domain, a government site) outside a place listed under `country:` |
 | a `TODO` left anywhere | |
+| a straight `"` or another language's quotation mark in what learners read, or a quote never closed (each language's marks: `meta.quotes` in `locales/<lang>.json`) | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |
 | `translatedFrom` names a language that lacks the lesson | |
 | other steps than the default language: another count or order, another kind, other media file names, a lost `needs:` | a tip or warning the default language has (or lacks); a step over 25% longer or shorter than in the default language, measured against the lesson's other steps (letters counted, at least a sentence's worth, `country:` places left out): a sentence lost or added in one language |

@@ -27,6 +27,8 @@ export interface CheckContext {
   pageExists(lang: string, slug: string): boolean;
   /** The day of the check, for `reviewed:` (left out: now). */
   today?: Date;
+  /** The quotation marks of `lang`, opening then closing: meta.quotes of locales/<lang>.json. */
+  quotes?(lang: string): string | undefined;
 }
 
 export interface LessonInput {
@@ -166,6 +168,30 @@ export function sentences(markdown: string): string[] {
 
 export const wordCount = (text: string) => text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
 
+/** Every double quotation mark: straight, English, German and Lithuanian, French and others. */
+const DOUBLE_QUOTES = /["“”„‟«»]/gu;
+
+/**
+ * What is wrong with the double quotes of a text, for a language whose marks are `quotes`
+ * (opening, then closing: “” in English, „“ in Lithuanian): a straight quote or a mark of another
+ * language, or one that opens without closing. Code (`…`) and link targets are left out.
+ */
+export function quoteProblem(value: string, quotes: string): string | undefined {
+  const [open, close] = [...quotes];
+  if (!open || !close) return undefined;
+  const plain = value.replace(/`[^`]*`/g, '').replace(/\]\([^)]*\)/g, ']');
+  const marks = plain.match(DOUBLE_QUOTES) ?? [];
+  const wrong = marks.find((m) => m !== open && m !== close);
+  if (wrong) return `${wrong === '"' ? 'a straight quote "' : `the quotation mark ${wrong}`}: write ${open}…${close}`;
+  if (open === close) return marks.length % 2 ? `a ${open} without its pair` : undefined;
+  let depth = 0;
+  for (const m of marks) {
+    depth += m === open ? 1 : -1;
+    if (depth < 0) return `a ${close} that closes nothing: write ${open}…${close}`;
+  }
+  return depth ? `a ${open} that is never closed: write ${open}…${close}` : undefined;
+}
+
 /** A date as it is written in a lesson: 2026-12-14. */
 const isoDay = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -208,9 +234,12 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   // Every string learners read: TODO markers, links, readability. `place`: its country place
   // (title, summary, short 2, step 4 tip …), where a fact of one country may stand.
   const countryPlaces = new Set(Object.keys(lesson.country ?? {}));
+  const quotes = ctx.quotes?.(lang);
   const text = (where: string, value: string | undefined, kind: 'block' | 'inline' = 'inline', place?: string) => {
     if (!value) return;
     if (/\bTODO\b/.test(value)) add('error', 'todo', where, 'still has a TODO');
+    const quoted = quotes && quoteProblem(value, quotes);
+    if (quoted) add('error', 'quotes', where, `${quoted} (meta.quotes in locales/${lang}.json)`);
     if (TEMPLATE_TEXT.test(value)) {
       add(
         'error',

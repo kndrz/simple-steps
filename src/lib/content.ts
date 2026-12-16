@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { getCollection } from 'astro:content';
 import { loadConfig } from './config';
-import { templateContext } from './i18n';
+import { localeFiles, templateContext } from './i18n';
 import { curriculumIssues, learnFirst, levelPath, type WhereQuestion, whereWalk } from './curriculum';
 import { checkLesson, formatIssue, type CheckContext } from './lesson-check';
 import { asShown, pickVersions } from './lesson-versions';
@@ -68,6 +68,10 @@ function validatePublishedLessons(): Promise<void> {
       read: (p) => (existsSync(resolve('public', p)) ? readFileSync(resolve('public', p), 'utf8') : undefined),
       lessonExists: (lang, id) => reachable(lessons, lang, id),
       pageExists: (lang, slug) => reachable(pages, lang, slug),
+      quotes: (lang) => {
+        const quotes = (localeFiles[lang]?.meta as Record<string, unknown> | undefined)?.quotes;
+        return typeof quotes === 'string' ? quotes : undefined;
+      },
     };
     const problems = lessons
       .filter((l) => l.data.status === 'published')

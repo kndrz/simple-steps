@@ -69,6 +69,10 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
   number, the tax office's phone, free legal advice), checked with official sources, and put the
   source in a comment at the top of the file. Keep it in the same place. `npm run lessons:check`
   stops a published translation whose country place is still word for word its source's.
+- Quotation marks of your language: set `meta.quotes` in `locales/<lang>.json`, the opening mark
+  then the closing one (“” in English, „“ in Lithuanian, «» in Spanish or French). `npm run
+  lessons:check` stops a published lesson with a straight `"`, a mark of another language, or a
+  quote that is never closed.
 
 ## "Explain it simply"
 

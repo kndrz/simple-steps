@@ -8,6 +8,7 @@ import {
   hasMark,
   isNationalHost,
   linkTargets,
+  quoteProblem,
   rawHtml,
   reviewProblem,
   sentences,
@@ -608,6 +609,30 @@ describe('lesson checks', () => {
     es.steps[1] = { ...es.steps[1], tip: say(8, 'Policía') } as (typeof es.steps)[number];
     expect(drift(lesson({ ...es, country: { 'step 2 tip': 'who to call' } }))).toEqual([]);
     expect(drift(lesson(es)).map((i) => i.message.split(' than')[0])).toEqual(['step 2 is 67% longer']);
+  });
+
+  it('quotation marks: the ones of the language (meta.quotes), opened and closed', () => {
+    expect(quoteProblem('Ask: “Is this a scam?”', '“”')).toBeUndefined();
+    expect(quoteProblem('Paklauskite: „Ar tai sukčiai?“', '„“')).toBeUndefined();
+    expect(quoteProblem('Ask: "Is this a scam?"', '“”')).toBe('a straight quote ": write “…”');
+    expect(quoteProblem('Paklauskite: “Ar tai sukčiai?”', '„“')).toBe('the quotation mark ”: write „…“');
+    expect(quoteProblem('Ask: “Is this a scam?', '“”')).toBe('a “ that is never closed: write “…”');
+    expect(quoteProblem('Ask: Is this a scam?” “', '“”')).toBe('a ” that closes nothing: write “…”');
+    expect(quoteProblem('«Bonjour»', '«»')).toBeUndefined();
+    expect(quoteProblem('Säg ”hej”', '””')).toBeUndefined();
+    // Code and link targets are not text: their straight quotes stay.
+    expect(quoteProblem('Type `say "hi"`, see [the page](https://x.org "Title").', '“”')).toBeUndefined();
+    const withQuotes: CheckContext = { ...ctx, quotes: (lang) => (lang === 'en' ? '“”' : undefined) };
+    const found = (step: Record<string, unknown>) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({}, step), body: '' }, withQuotes).filter((i) => i.rule === 'quotes');
+    expect(found({ tip: 'Say "shorter".' }).map((i) => [i.level, i.where])).toEqual([['error', 'step 1 › tip']]);
+    expect(found({ tip: 'Say “shorter”.' })).toEqual([]);
+    // A language without meta.quotes is not checked.
+    expect(
+      checkLesson({ lang: 'xx', folder: '01-x', lesson: lesson({}, { tip: 'Say "x".' }), body: '' }, withQuotes).filter(
+        (i) => i.rule === 'quotes',
+      ),
+    ).toEqual([]);
   });
 
   it('text helpers', () => {
