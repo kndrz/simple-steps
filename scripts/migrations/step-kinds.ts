@@ -3,7 +3,7 @@
  * One-time upgrade to step kinds and recipes (docs/LESSONS.md, "Step kinds", "Recipes"), for
  * forks and branches from before them:
  *
- *   npm run migrate:step-kinds
+ *   npm run migrate -- step-kinds
  *
  * Every step gets `kind:` (do, read or spot) right under its `title:`, and the old `confirm:` line
  * goes (the "I did it" tick now follows the kind: only a `do` step has it).
@@ -20,8 +20,8 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { isMap, isSeq, parseDocument } from 'yaml';
-import type { Recipe, StepKind } from '../src/lib/schema.ts';
-import { contentLangs, lessonFile, lessonIds, setFrontMatter, splitFrontMatter } from './lib/lessons.ts';
+import type { Recipe, StepKind } from '../../src/lib/schema.ts';
+import { contentLangs, lessonFile, lessonIds, setFrontMatter, splitFrontMatter } from '../lib/lessons.ts';
 
 /**
  * This project's lessons: their recipe, and one kind per step in order (the same in every
@@ -117,10 +117,11 @@ export function migrateStepKinds(root = '.'): MigrateResult {
   return result;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+/** `npm run migrate -- step-kinds` (scripts/migrate.ts). */
+export function main() {
   const { changed, guessed } = migrateStepKinds();
   console.log(
-    `migrate:step-kinds: ${changed.length} lessons got step kinds and recipes${changed.length ? ` (${changed.join(', ')})` : ''}`,
+    `migrate step-kinds: ${changed.length} lessons got step kinds and recipes${changed.length ? ` (${changed.join(', ')})` : ''}`,
   );
   if (guessed.length) {
     console.log(`  Kinds taken from the old confirm: lines (false → read, else → do), so look at each step of: ${guessed.join(', ')}.
@@ -130,3 +131,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     'Next: npm run lessons:check (a do step needs a picture that marks where to act; give your own lessons a recipe: docs/LESSONS.md#recipes)',
   );
 }
+
+if (import.meta.url === `file://${process.argv[1]}`) main();

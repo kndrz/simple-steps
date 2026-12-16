@@ -292,7 +292,20 @@ describe('front matter helpers', () => {
   });
 });
 
-describe('migrate:curriculum', () => {
+describe('npm run migrate', () => {
+  it('knows every upgrade in scripts/migrations/: each says what it does and has a main()', async () => {
+    const { migrations } = await import('../../scripts/migrate');
+    const list = migrations();
+    expect(list.map((m) => m.name)).toEqual(['curriculum', 'step-kinds']);
+    for (const m of list) {
+      expect(m.about, m.name).toMatch(/^One-time upgrade to \w/);
+      const mod = await import(`../../scripts/migrations/${m.name}.ts`);
+      expect(typeof mod.main, m.name).toBe('function');
+    }
+  });
+});
+
+describe('migrate curriculum', () => {
   /** A lesson as it was before levels, tracks and skills: three old levels, the "start" track, no tags. */
   const old = (text: string, level = 'beginner') =>
     text
@@ -302,7 +315,7 @@ describe('migrate:curriculum', () => {
   const file = (lang: string, id: string) => join(root, 'content', lang, 'lessons', id, 'index.md');
 
   it('gives every lesson its level, track and skills, changes nothing else, and is safe to run twice', async () => {
-    const { migrateCurriculum, UPSTREAM } = await import('../../scripts/migrate-curriculum');
+    const { migrateCurriculum, UPSTREAM } = await import('../../scripts/migrations/curriculum');
     const ids = lessonIds('en', root);
     expect(Object.keys(UPSTREAM).sort()).toEqual(ids);
     const before = new Map(ids.map((id) => [id, old(readFileSync(file('en', id), 'utf8'))]));
@@ -330,14 +343,14 @@ describe('migrate:curriculum', () => {
   });
 
   it("names tracks a language's groups.yaml lacks", async () => {
-    const { migrateCurriculum } = await import('../../scripts/migrate-curriculum');
+    const { migrateCurriculum } = await import('../../scripts/migrations/curriculum');
     writeFileSync(file('en', '00-how-to-use'), old(readFileSync(file('en', '00-how-to-use'), 'utf8')));
     writeFileSync(join(root, 'content/en/groups.yaml'), 'groups:\n  - id: start\n    title: First steps\n    summary: x\n');
     expect(migrateCurriculum(root).missingTracks).toEqual([{ lang: 'en', tracks: ['ai', 'internet', 'life', 'safe', 'talk', 'work'] }]);
   });
 });
 
-describe('migrate:step-kinds', () => {
+describe('migrate step-kinds', () => {
   /** A lesson as it was before step kinds: no recipe: and kind: lines, and confirm: false where there is no tick. */
   const old = (text: string) =>
     text
@@ -346,7 +359,7 @@ describe('migrate:step-kinds', () => {
   const file = (lang: string, id: string) => join(root, 'content', lang, 'lessons', id, 'index.md');
 
   it('gives every step its kind and every lesson its recipe, drops confirm:, changes nothing else, and is safe to run twice', async () => {
-    const { migrateStepKinds, UPSTREAM } = await import('../../scripts/migrate-step-kinds');
+    const { migrateStepKinds, UPSTREAM } = await import('../../scripts/migrations/step-kinds');
     const ids = lessonIds('en', root);
     expect(Object.keys(UPSTREAM).sort()).toEqual(ids);
     const now = new Map(ids.map((id) => [id, readFileSync(file('en', id), 'utf8')]));
@@ -377,21 +390,8 @@ describe('migrate:step-kinds', () => {
     writeFileSync(file('en', '04-scams'), before);
     const error = lessonSchema.safeParse(readLesson('en', '04-scams', root).data).error?.issues.map((i) => i.message) ?? [];
     expect(error).toContain(
-      'confirm: is gone: the "I did it" tick follows kind: now. Run npm run migrate:step-kinds once (docs/FORKING.md)',
+      'confirm: is gone: the "I did it" tick follows kind: now. Run npm run migrate -- step-kinds once (docs/FORKING.md)',
     );
     expect(error.some((m) => m.startsWith('every step needs kind: do'))).toBe(true);
-  });
-});
-
-describe('migrate:lesson-folders', () => {
-  it('moves loose lesson files into folders, adds status once, and is safe to run twice', async () => {
-    const { migrateLessonFolders } = await import('../../scripts/migrate-lesson-folders');
-    const old = readFileSync(join(root, 'content/en/lessons/00-how-to-use/index.md'), 'utf8').replace(/^status: .*\n/m, '');
-    writeFileSync(join(root, 'content/en/lessons/50-old.md'), old.replace('id: 00-how-to-use', 'id: 50-old'));
-    const first = migrateLessonFolders(root);
-    expect(first.moved).toEqual(['en/50-old']);
-    expect(first.statusAdded).toEqual(['en/50-old']);
-    expect(readLesson('en', '50-old', root).data.status).toBe('published');
-    expect(migrateLessonFolders(root)).toEqual({ moved: [], statusAdded: [] });
   });
 });

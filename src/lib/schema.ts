@@ -251,10 +251,10 @@ export const stepSchema = z.object({
   warning: z.string().optional(),
   /**
    * Gone: the "I did it" tick follows `kind:` now. Kept only to say so to a lesson from before
-   * (a fork, an old branch); `npm run migrate:step-kinds` turns the line into a kind.
+   * (a fork, an old branch); `npm run migrate -- step-kinds` turns the line into a kind.
    */
   confirm: z
-    .never({ error: 'confirm: is gone: the "I did it" tick follows kind: now. Run npm run migrate:step-kinds once (docs/FORKING.md)' })
+    .never({ error: 'confirm: is gone: the "I did it" tick follows kind: now. Run npm run migrate -- step-kinds once (docs/FORKING.md)' })
     .optional(),
   /** A key under the step's text, "Explain it simply": this step's idea as a drawing and a few plain lines. */
   explain: explainSchema.optional(),

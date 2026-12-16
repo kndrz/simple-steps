@@ -3,7 +3,7 @@
  * One-time upgrade to levels, tracks and skills (docs/LESSONS.md), for forks and branches from
  * before them:
  *
- *   npm run migrate:curriculum
+ *   npm run migrate -- curriculum
  *
  * For every lesson in every language that has no `teaches:` line yet:
  * - a lesson of this project (by id, table UPSTREAM below) gets its level, track, AI stage,
@@ -20,7 +20,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
-import { contentLangs, lessonFile, lessonIds, setFrontMatter, splitFrontMatter } from './lib/lessons.ts';
+import { contentLangs, lessonFile, lessonIds, setFrontMatter, splitFrontMatter } from '../lib/lessons.ts';
 
 interface Tags {
   level: string;
@@ -131,10 +131,11 @@ export function migrateCurriculum(root = '.'): MigrateResult {
   return result;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+/** `npm run migrate -- curriculum` (scripts/migrate.ts). */
+export function main() {
   const { changed, missingTracks } = migrateCurriculum();
   console.log(
-    `migrate:curriculum: ${changed.length} lessons got levels, tracks and skills${changed.length ? ` (${changed.join(', ')})` : ''}`,
+    `migrate curriculum: ${changed.length} lessons got levels, tracks and skills${changed.length ? ` (${changed.join(', ')})` : ''}`,
   );
   for (const { lang, tracks } of missingTracks) {
     console.log(
@@ -143,3 +144,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   console.log('Next: npm run lessons:check (fill in teaches: and uses: of your own lessons; docs/LESSONS.md)');
 }
+
+if (import.meta.url === `file://${process.argv[1]}`) main();

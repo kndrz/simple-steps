@@ -173,7 +173,7 @@ what `lessons:check` demands, so nobody has to remember a rule per step.
   is for drawings of `read` steps only.
 - **Kinds are ids**, the same in every language: a translator never changes them
   (`lessons:check`, rule `structure`).
-- A branch or fork from before kinds (with `confirm: false` lines): run `npm run migrate:step-kinds`
+- A branch or fork from before kinds (with `confirm: false` lines): run `npm run migrate -- step-kinds`
   once ([FORKING.md](FORKING.md#upgrading-a-fork-from-before-step-kinds)).
 
 ### Recipes
@@ -337,7 +337,7 @@ gives a hint when either is not so.
 These lines are ids, the same in every language: a translator never changes them, and changing them
 never marks a translation outdated. `npm run lessons:check` checks them (below), and the build
 refuses a published lesson with an unknown level, stage, topic or skill. A branch or fork from
-before these fields: `npm run migrate:curriculum` adds them (this project's lessons get theirs; a
+before these fields: `npm run migrate -- curriculum` adds them (this project's lessons get theirs; a
 fork's own lessons get `beginner` → `everyday`, `intermediate` → `confident`, `teaches: []`, and
 the retired `start` group becomes `internet`; [FORKING.md](FORKING.md#upgrading-a-fork-from-before-levels)).
 

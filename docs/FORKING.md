@@ -151,7 +151,7 @@ A fork from before levels, topics and skills (December 2026) does this once, aft
 2. **The topics.** The old groups became eight topics. Copy `content/en/groups.yaml` to
    `content/es/groups.yaml` and translate it. Keep any group of your own in it: its lessons keep
    their `group:`.
-3. **The lessons:** `npm run migrate:curriculum`. Upstream lessons get their level, topic and
+3. **The lessons:** `npm run migrate -- curriculum`. Upstream lessons get their level, topic and
    skills. Your own get a level for their old one (`beginner` → `everyday`, `intermediate` →
    `confident`, `advanced` stays), `group: start` becomes `internet` (the first group is gone),
    and `teaches: []` is added for you to fill in. It changes nothing else, can run twice, and names
@@ -179,10 +179,10 @@ New pages appear by themselves: `/levels/`, `/lessons/topics/`, `/where/`. The s
 Since December 2026 every step says what it asks of the learner (`kind: do`, `read` or `spot`)
 and every lesson names its recipe ([LESSONS.md](LESSONS.md#step-kinds)). The old `confirm:` line is
 gone: the "I did it" tick follows the kind. Until a fork upgrades, the build stops with
-`confirm: is gone … Run npm run migrate:step-kinds once` and `every step needs kind: …`. Once,
+`confirm: is gone … Run npm run migrate -- step-kinds once` and `every step needs kind: …`. Once,
 after `git pull upstream main`:
 
-1. **The lessons:** `npm run migrate:step-kinds`. Every step gets `kind:` right under its `title:`,
+1. **The lessons:** `npm run migrate -- step-kinds`. Every step gets `kind:` right under its `title:`,
    and `confirm:` lines go. Upstream lessons get the kinds chosen by hand for each step, and their
    `recipe:`, in every language (as long as they still have upstream's number of steps). Your own
    lessons get `read` where they had `confirm: false` and `do` everywhere else, and the summary
