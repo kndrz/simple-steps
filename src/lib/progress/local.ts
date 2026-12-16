@@ -1,3 +1,4 @@
+import { DEFAULT_PICTURE, isOldEmoji, pictureName } from '../pictures';
 import { emptyProgress } from './merge';
 import type { KeyValueStorage, Profile, ProgressData, ProgressStore } from './types';
 
@@ -6,6 +7,27 @@ interface DeviceState {
   activeProfileId: string;
   profiles: Profile[];
   progress: Record<string, ProgressData>;
+}
+
+/**
+ * Learners saved before the pictures were drawings stored an emoji: as the picture (`emoji`), and
+ * as the label of a learner without a name (a smiling face for the first one). Both become the
+ * picture's name ("flower"), as a learner saved today has them. True when something changed.
+ */
+export function migratePictures(profiles: Profile[]): boolean {
+  let changed = false;
+  for (const p of profiles) {
+    if (p.emoji && isOldEmoji(p.emoji)) {
+      p.emoji = pictureName(p.emoji);
+      changed = true;
+    }
+    if (isOldEmoji(p.label)) {
+      p.label = pictureName(p.label);
+      p.emoji ??= p.label;
+      changed = true;
+    }
+  }
+  return changed;
 }
 
 /** Keep the device picker small and simple (decision: up to 4 learners per device). */
@@ -27,8 +49,8 @@ export class LocalProgressStore implements ProgressStore {
   constructor(
     siteId: string,
     private readonly storage: KeyValueStorage | null,
-    // A learner nobody named yet: a smiling face stands for them (stored; drawn as src/lib/pictures.ts › DEFAULT_PICTURE).
-    private readonly defaultLabel = '\u{1F642}',
+    // A learner nobody named yet: their picture's name stands for the name (src/lib/pictures.ts).
+    private readonly defaultLabel: string = DEFAULT_PICTURE,
     private readonly now = () => new Date().toISOString(),
   ) {
     this.key = `${siteId}:progress:v1`;
@@ -48,6 +70,7 @@ export class LocalProgressStore implements ProgressStore {
       state = { version: 1, activeProfileId: first.id, profiles: [first], progress: {} };
     }
     this.memory = state;
+    if (migratePictures(state.profiles)) this.save(state);
     return state;
   }
 

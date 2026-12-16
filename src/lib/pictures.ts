@@ -41,6 +41,9 @@ const FROM_EMOJI: Record<string, PictureName> = {
   '\u{1F642}': 'smile',
 };
 
+/** True for an emoji an older version stored (src/lib/progress/local.ts › migratePictures turns it into a name). */
+export const isOldEmoji = (stored: string): boolean => Object.hasOwn(FROM_EMOJI, stored);
+
 /** The picture to draw for what a profile stores (a name, an old emoji, or nothing). */
 export function pictureName(stored: string | undefined): PictureName {
   if (!stored) return DEFAULT_PICTURE;
