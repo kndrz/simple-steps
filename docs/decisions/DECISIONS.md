@@ -10,6 +10,7 @@ under the table) and how hard it is to undo. The maintainers can revisit any of 
 | 003 | 2026-12-13 | Lithuanian name + address | **Ir aš moku** ("I can do it too") on `irasmoku.denaskinderis.lt`; the project name stays Simple Steps (forks pick their own local name). | Maintainer | Low |
 | 004 | 2026-12-15 | How lessons are placed and ordered; one lesson for several devices | **Levels and topics as two fields** (four levels, a separate AI ladder, eight topics, skills a lesson teaches and uses) and **one lesson for several devices** (the device in the address, never stored). [Below](#004-levels-topics-and-devices). | Review council of four independent reviewers, 4 of 4 in favour | Medium: two fields can be merged into one ladder by a script |
 | 005 | 2026-12-15 | How a learner practises on a screen | **Our own look-alike screens** ("Try it": browser, search, app store, phone home screen, settings; every word from `practice.yaml`) and 2 to 3 picture questions ("Check yourself"), feedback only, nothing stored. [Below](#005-practice-screens). | Review council of four independent reviewers, 4 of 4 in favour | Low: a lesson can drop its `practice.yaml`; nothing is stored |
+| 006 | 2026-12-16 | How every future lesson is made good, not only fixed one by one | **Step kinds and recipes**: every step is `do`, `read` or `spot` and the tick follows the kind; every lesson names one of four recipes; four layers before publishing (machine rules in the gate, a phone sheet in the pull request, an advisory review rubric, tests with real beginners). [Below](#006-step-kinds-and-recipes). | Short review council of two independent reviewers, 2 of 2 in favour of option A | Low for recipes (warnings only); medium for kinds (a script can map them back to a tick switch) |
 
 ## 004: levels, topics and devices
 
@@ -80,3 +81,39 @@ a practice chat that looks like an AI app, were weighed and left out of v1:
 
 Either can come later as another `screen:` in `practice.yaml` without changing the lessons that
 use the others.
+
+## 006: step kinds and recipes
+
+Decided on 2026-12-16 by a short review council of two independent reviewers, 2 of 2 in favour of option A. How to write with
+it: [LESSONS.md](../LESSONS.md#step-kinds), [recipes](../LESSONS.md#recipes) and
+[the four layers](../LESSONS.md#the-four-layers).
+
+**The problem.** A step that only showed a scam sign had an "I did it" tick. The tick was a switch
+every author had to remember to turn off (`confirm: false`), so one forgotten line put a
+meaningless tick on a page, and nothing could say which steps needed a picture that marks the spot.
+
+**What was picked (A).** Every step names what it asks of the learner: `do` (act now; only these
+have the tick), `read` (an idea or advice) or `spot` (an example to recognise). The rules follow
+the kind, by structure, not by word lists: a `do` step needs a picture or clip that marks the spot
+(or the Try it screen), a `spot` step a picture that marks its signs, a `read` step stays short.
+Every lesson names one of four recipes (`how-to`, `stay-safe`, `understand`, `app-tour`); a lesson
+that leaves its recipe's shape gets warnings, never errors, so a good exception still ships.
+`new-lesson` writes the steps of the chosen recipe. Kinds and recipes are ids, the same in every
+language. Around the machine rules: a phone sheet of the lesson in every lesson pull request, a
+review rubric and prompt for maintainers (advice, never in the gate, no keys or services), and
+testing with real beginners; a mistake found twice becomes a rule.
+
+**Why not the other options.**
+
+- **B: keep `confirm:`, turn the tick off by default and add checks.** Smaller, but the author
+  still has to remember a switch; it only swaps which way a lesson goes wrong.
+- **C: A without the review rubric.** An AI review gives different answers from run to run and
+  costs tokens, so it never goes into the gate. But only a reader can tell whether a mark sits on
+  the right button, so the rubric stays as advice for maintainers (layer B), with no keys or
+  services in the project, and a fork never needs it.
+- **Fewer kinds than first proposed.** `try` and `real` were dropped: a Try it screen comes from
+  `practice.yaml` and sits on a `do` step (the check makes them agree), and "do it for real" is a
+  `do` step. Recipes are warnings, not errors, until more lessons show which shapes hold.
+
+**Undo.** Recipes are warnings only and can be dropped. Kinds can be mapped back to a tick switch
+by a script (`do` → tick), as `npm run migrate:step-kinds` did the other way.
