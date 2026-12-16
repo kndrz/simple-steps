@@ -60,12 +60,12 @@ steps:
   - title: Add the photo to your question
     kind: do
     text: |
-      Open the AI app, as in [the first question lesson](lesson:05-first-ai-question). Next to the text field, press the plus sign (**+**), then **Add photos & files**.
+      Open the AI app, as in [the first question lesson](lesson:05-first-ai-question). Next to the text field, press the plus sign (**+**) (1), then **Add photos & files** (2).
 
       Choose the photo you have just taken.
     image:
       src: media/shared/chatgpt/phone-plus.svg
-      alt: 'A phone with ChatGPT open in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: the plus sign at the left end of the text field is circled.'
+      alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the line with a paper clip in its open menu.'
     tip: In a phone's browser you can add a photo without an account. The ChatGPT app and a computer may ask you to log in. For that you need [an email address](lesson:01-email).
   - title: Ask what it wants from you
     kind: do

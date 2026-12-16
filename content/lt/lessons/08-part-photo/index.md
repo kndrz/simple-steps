@@ -49,10 +49,10 @@ steps:
     text: |
       Atsidarykite DI programėlę, pavyzdžiui, ChatGPT. Dar jos nenaudojote? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
 
-      Šalia teksto laukelio paspauskite pliuso ženklą **+**.
+      Šalia teksto laukelio paspauskite pliuso ženklą **+** (1). Virš laukelio atsivers meniu. Pirmoji jo eilutė – nuotraukų ir failų pridėjimas (**Add photos & files**) (2).
     image:
       src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Telefonas, jo naršyklėje atidarytas „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: teksto laukelio kairėje apibrėžtas pliuso ženklas.'
+      alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – atidaryto meniu eilutė su sąvaržėle.'
     tip: Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
   - title: Nufotografuokite
     kind: do

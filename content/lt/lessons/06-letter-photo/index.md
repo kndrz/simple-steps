@@ -62,12 +62,12 @@ steps:
   - title: Pridėkite nuotrauką prie klausimo
     kind: do
     text: |
-      Atidarykite DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Šalia teksto laukelio paspauskite pliuso ženklą (**+**), tada nuotraukų ir failų pridėjimą (**Add photos & files**).
+      Atidarykite DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Šalia teksto laukelio paspauskite pliuso ženklą (**+**) (1), tada nuotraukų ir failų pridėjimą (**Add photos & files**) (2).
 
       Pasirinkite ką tik padarytą nuotrauką.
     image:
       src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Telefonas, jo naršyklėje atidarytas „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: teksto laukelio kairėje apibrėžtas pliuso ženklas.'
+      alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – atidaryto meniu eilutė su sąvaržėle.'
     tip: Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. „ChatGPT“ programėlė ir kompiuteris gali paprašyti prisijungti. Tam reikia [el. pašto adreso](lesson:01-email).
   - title: Paklauskite, ko iš jūsų norima
     kind: do
