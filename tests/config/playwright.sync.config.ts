@@ -23,6 +23,7 @@ export default defineConfig({
     url: `http://127.0.0.1:${port}${config.basePath}`,
     cwd: join(import.meta.dirname, '../..'),
     reuseExistingServer: false,
-    timeout: 60_000,
+    // A slow or busy disk can take over a minute to start the preview server; a short limit only makes the gate flaky.
+    timeout: 180_000,
   },
 });

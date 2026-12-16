@@ -28,6 +28,7 @@ export default defineConfig({
     // Never test a server we didn't start (it may be another checkout's build).
     cwd: join(import.meta.dirname, '../..'),
     reuseExistingServer: false,
-    timeout: 60_000,
+    // A slow or busy disk can take over a minute to start the preview server; a short limit only makes the gate flaky.
+    timeout: 180_000,
   },
 });
