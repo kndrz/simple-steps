@@ -98,28 +98,28 @@ steps:
     text: |
       The text field has two voice buttons.
 
-      **Dictate** (a microphone): you speak, your words become text, and you send them as usual.
+      **Dictate** (1), the microphone: you speak, your words become text, and you send them as usual.
 
-      **Start Voice** (sound waves): a spoken conversation. ChatGPT answers aloud. To stop, press the button that closes the conversation.
+      **Start Voice** (2), the round button with sound waves: a spoken conversation. ChatGPT answers aloud. To stop, press the button that closes the conversation.
 
       The first time, your browser or phone asks to use the microphone. Allow it.
     image:
       src: media/shared/chatgpt/voice.svg
-      alt: The ChatGPT page. At the right end of the text field, the microphone and the round button with sound waves are circled together.
+      alt: 'The ChatGPT page. At the right end of the text field, one ring around two buttons: 1 is the microphone, 2 is the round button with sound waves.'
     tip: On the free plan the spoken conversation has a daily limit. ChatGPT tells you when you reach it. Typing still works.
   - title: Ask about a photo
     kind: do
     text: |
       ChatGPT can look at a photo: a plant, a broken part, a letter, an error on a screen.
 
-      Press the plus sign (**+**) in the text field and choose **Add photos & files**. Pick the photo.
+      Press the plus sign (**+**) (1) in the text field and choose **Add photos & files** (2). Pick the photo.
 
       Then write what you want to know, and press the button with the arrow. For example:
 
       **What is this plant, and how do I look after it?**
     image:
       src: media/shared/chatgpt/plus.svg
-      alt: The ChatGPT page. The plus sign at the left end of the text field is circled.
+      alt: The ChatGPT page with the menu of the plus sign open under the text field. 1 is the plus sign. 2 is the first line of the menu, with a paper clip.
     tip: 'A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
     warning: Look at the photo before you send it. Cover names, addresses and document numbers that ChatGPT does not need.
   - title: Switch off training on your chats
@@ -140,12 +140,12 @@ steps:
     text: |
       A temporary chat is not saved in your list of chats, and it is not used for training.
 
-      Start a new chat and press **Temporary** (on some screens **Temporary chat**). Look for it at the top of the screen. Then ask as usual.
+      Start a new chat and press **Temporary** (1). On some screens it is called **Temporary chat**. Look for it at the top of the screen. Then ask as usual.
 
       When you leave the chat, it is gone from your screen.
     image:
       src: media/shared/chatgpt/temporary.svg
-      alt: The ChatGPT page with an empty new chat. At the top right, a speech bubble drawn with a dashed line is circled.
+      alt: The ChatGPT page with an empty new chat. 1 is a speech bubble drawn with a dashed line at the top right, circled.
     explain:
       diagram: what-goes-where
       rows:

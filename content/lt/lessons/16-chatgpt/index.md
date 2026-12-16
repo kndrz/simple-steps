@@ -98,28 +98,28 @@ steps:
     text: |
       Teksto laukelyje yra du balso mygtukai.
 
-      Diktavimas (**Dictate**, mikrofonas): jūs kalbate, žodžiai virsta tekstu, o jūs jį išsiunčiate kaip įprastai.
+      Diktavimas (**Dictate**) (1) – mikrofonas: jūs kalbate, žodžiai virsta tekstu, o jūs jį išsiunčiate kaip įprastai.
 
-      Pokalbis balsu (**Start Voice**, garso bangos): „ChatGPT“ atsako balsu. Norėdami baigti, paspauskite mygtuką, kuris uždaro pokalbį.
+      Pokalbis balsu (**Start Voice**) (2) – apvalus mygtukas su garso bangomis: „ChatGPT“ atsako balsu. Norėdami baigti, paspauskite mygtuką, kuris uždaro pokalbį.
 
       Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite.
     image:
       src: media/shared/chatgpt/voice.svg
-      alt: „ChatGPT“ puslapis. Teksto laukelio dešinėje kartu apibrėžti mikrofonas ir apvalus mygtukas su garso bangomis.
+      alt: '„ChatGPT“ puslapis. Teksto laukelio dešinėje vienu žiedu apibrėžti du mygtukai: 1 – mikrofonas, 2 – apvalus mygtukas su garso bangomis.'
     tip: Nemokamame plane pokalbis balsu turi dienos limitą. Kai jį pasieksite, „ChatGPT“ apie tai praneš. Rašyti galima toliau.
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
       „ChatGPT“ gali pažiūrėti į nuotrauką: augalą, sugedusią detalę, laišką, klaidą ekrane.
 
-      Teksto laukelyje paspauskite pliuso ženklą (**+**) ir pasirinkite nuotraukų ir failų pridėjimą (**Add photos & files**). Pasirinkite nuotrauką.
+      Teksto laukelyje paspauskite pliuso ženklą (**+**) (1) ir pasirinkite nuotraukų ir failų pridėjimą (**Add photos & files**) (2). Pasirinkite nuotrauką.
 
       Tada parašykite, ką norite sužinoti, ir paspauskite mygtuką su rodykle. Pavyzdžiui:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
       src: media/shared/chatgpt/plus.svg
-      alt: „ChatGPT“ puslapis. Teksto laukelio kairėje apibrėžtas pliuso ženklas.
+      alt: „ChatGPT“ puslapis, po teksto laukeliu atidarytas pliuso ženklo meniu. 1 – pliuso ženklas. 2 – pirmoji meniu eilutė su sąvaržėle.
     tip: 'Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
     warning: Prieš siųsdami pažiūrėkite į nuotrauką. Uždenkite vardus, adresus ir dokumentų numerius, kurių „ChatGPT“ nereikia.
   - title: Išjunkite DI mokymą iš savo pokalbių
@@ -140,12 +140,12 @@ steps:
     text: |
       Laikinas pokalbis neišsaugomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti.
 
-      Pradėkite naują pokalbį ir paspauskite laikino pokalbio mygtuką (**Temporary** arba **Temporary chat**). Ieškokite jo ekrano viršuje. Tada klauskite kaip įprastai.
+      Pradėkite naują pokalbį ir paspauskite laikino pokalbio mygtuką (**Temporary** arba **Temporary chat**) (1). Ieškokite jo ekrano viršuje. Tada klauskite kaip įprastai.
 
       Kai iš pokalbio išeinate, jis dingsta iš jūsų ekrano.
     image:
       src: media/shared/chatgpt/temporary.svg
-      alt: „ChatGPT“ puslapis su tuščiu nauju pokalbiu. Viršuje dešinėje apibrėžtas punktyru nupieštas pokalbio burbulas.
+      alt: „ChatGPT“ puslapis su tuščiu nauju pokalbiu. 1 – viršuje dešinėje apibrėžtas punktyru nupieštas pokalbio burbulas.
     explain:
       diagram: what-goes-where
       rows:
