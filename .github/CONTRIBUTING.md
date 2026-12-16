@@ -33,6 +33,10 @@ In the pull request:
   native speaker or an AI assistant you already use), its FAIL lines in the pull request with what
   you changed or why you kept it.
 - [ ] The same lesson in the other languages has the same steps and kinds, or is marked outdated.
+- [ ] Button names you could not read off the real screen (taken from a help page): the lesson says
+  so in `unverified:` ([LESSONS.md](../docs/LESSONS.md)); drop the line once someone checked them.
+- [ ] New or changed pictures: `npm run marks` (or `scripts/in-container.sh npm run marks`) and
+  commit `capture/picture-marks.json` ([CAPTURE.md](../docs/CAPTURE.md#run)).
 
 ## Code and screens
 

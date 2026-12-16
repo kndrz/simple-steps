@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { anchors, linkProblems, links, markdownFiles, slug } from '../../scripts/lib/doc-links.mjs';
+import { anchors, BODY_TEMPLATE, linkProblems, links, markdownFiles, slug } from '../../scripts/lib/doc-links.mjs';
 
 describe('heading anchors (as GitHub makes them)', () => {
   it('drops punctuation and keeps double hyphens where symbols were', () => {
@@ -24,6 +24,33 @@ describe('heading anchors (as GitHub makes them)', () => {
       '1-start-npm-run-x',
       'x',
     ]);
+  });
+});
+
+describe('links in a pull request or issue template (GitHub copies them into the body)', () => {
+  it('must be full addresses of a file in the repository, and that file must exist', () => {
+    const root = mkdtempSync(join(tmpdir(), 'doc-links-'));
+    mkdirSync(join(root, '.github'));
+    mkdirSync(join(root, 'docs'));
+    writeFileSync(join(root, 'docs', 'B.md'), '# Real heading\n');
+    writeFileSync(
+      join(root, '.github', 'pull_request_template.md'),
+      [
+        '[rel](../docs/B.md) [same](CONTRIBUTING.md#x)',
+        '[ok](https://github.com/o/r/blob/main/docs/B.md#real-heading)',
+        '[gone](https://github.com/o/r/blob/main/docs/C.md) [bad](https://github.com/o/r/blob/main/docs/B.md#nope)',
+        '[web](https://example.org/x) [self](#top)',
+        '# Top',
+      ].join('\n'),
+    );
+    expect(linkProblems('.github/pull_request_template.md', root).map((p) => p.split(': GitHub')[0])).toEqual([
+      '.github/pull_request_template.md:1: ../docs/B.md is a relative link',
+      '.github/pull_request_template.md:1: CONTRIBUTING.md#x is a relative link',
+      '.github/pull_request_template.md:3: /docs/C.md → no such file',
+      '.github/pull_request_template.md:3: /docs/B.md#nope → no heading #nope in docs/B.md',
+    ]);
+    expect(BODY_TEMPLATE.test('.github/ISSUE_TEMPLATE/bug.md')).toBe(true);
+    expect(BODY_TEMPLATE.test('.github/CONTRIBUTING.md')).toBe(false);
   });
 });
 

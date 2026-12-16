@@ -84,14 +84,39 @@ export function links(markdown) {
   return out;
 }
 
+/**
+ * Files GitHub copies into a pull request or issue body: there a relative link points at nothing
+ * (it resolves against the pull request's page), so links are full addresses of a file in the
+ * repository (https://github.com/<owner>/<repo>/blob/main/docs/X.md), checked like relative ones.
+ */
+export const BODY_TEMPLATE = /^\.github\/(pull_request_template\.md|PULL_REQUEST_TEMPLATE\/|ISSUE_TEMPLATE\/)/i;
+const REPO_FILE = /^https:\/\/github\.com\/[^/]+\/[^/]+\/(?:blob|tree)\/[^/]+\/([^?#]+)(#.*)?$/;
+
 /** Problems with the relative links of one file (none: an empty list). */
 export function linkProblems(file, root = '.') {
   const problems = [];
   const markdown = readFileSync(join(root, file), 'utf8');
-  for (const { target, line } of links(markdown)) {
+  const body = BODY_TEMPLATE.test(file);
+  for (const link of links(markdown)) {
+    let { target } = link;
+    const { line } = link;
+    if (body) {
+      const repo = target.match(REPO_FILE);
+      if (repo) {
+        // Checked as a path from the repository's root.
+        const [, path = '', anchor = ''] = repo;
+        target = `/${path}${anchor}`;
+      } else if (!/^[a-z][a-z0-9+.-]*:/i.test(target) && !target.startsWith('#')) {
+        problems.push(
+          `${file}:${line}: ${target} is a relative link: GitHub puts this file into a pull request or issue, where it leads nowhere. Write the full address (https://github.com/<owner>/<repo>/blob/main/<path>)`,
+        );
+        continue;
+      }
+    }
     if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('//')) continue; // https:, mailto:, lesson: …
     const [path, anchor] = target.split('#');
-    const resolved = path ? normalize(join(dirname(file), decodeURIComponent(path))) : file;
+    const from = path?.startsWith('/') ? '.' : dirname(file);
+    const resolved = path ? normalize(join(from, decodeURIComponent(path.replace(/^\/+/, '')))) : file;
     const where = `${file}:${line}: ${target}`;
     if (resolved.startsWith('..')) {
       problems.push(`${where} points outside the repository`);
