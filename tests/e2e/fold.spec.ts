@@ -22,6 +22,8 @@ const pages = builtPages();
 /** Every step page (lessons/<id>/<n>/, lessons/<id>/<device>/<n>/) of one language. */
 const stepsOf = (l: string) => pages.filter((p) => /lessons\/[^/]+\/(?:[^/]+\/)?\d+\/$/.test(p)).filter(inLocale(l));
 const html = (p: string) => `dist/${p}index.html`;
+/** Time for a test that opens `n` pages: 3s a page (a busy machine), at least a minute. */
+const timeFor = (n: number) => 60_000 + n * 3_000;
 /** A UI string in the language of a page. */
 const say = (l: string, key: string) => key.split('.').reduce((o: any, k) => o?.[k], JSON.parse(readFileSync(`locales/${l}.json`, 'utf8')));
 
@@ -119,7 +121,7 @@ for (const size of PHONES) {
       page,
     }, info) => {
       test.skip(info.project.name !== 'phone', 'phone sizes');
-      test.setTimeout(300_000);
+      test.setTimeout(timeFor(stepsOf(l).length));
       await page.setViewportSize(size);
       const misses: string[] = [];
       for (const path of stepsOf(l)) misses.push(...(await firstScreen(page, path)));
@@ -185,7 +187,7 @@ function stretcher(file: string): (html: string) => string {
 test('a language with 40% longer words (360x740): the same first screen, the keys still in one row each', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'phone size');
   test.skip(!locales.includes('en'), 'the made-up language is made from English');
-  test.setTimeout(300_000);
+  test.setTimeout(timeFor(stepsOf('en').length));
   const stretch = stretcher('locales/en.json');
   await page.route('**/*', async (route) => {
     if (route.request().resourceType() !== 'document') return route.continue();
@@ -204,6 +206,7 @@ test('a language with 40% longer words (360x740): the same first screen, the key
 
 test('home on every phone and in every language: the title and the main key ("Start here") on the first screen', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'phone sizes');
+  test.setTimeout(timeFor(PHONES.length * locales.length));
   const misses: string[] = [];
   for (const size of PHONES) {
     await page.setViewportSize(size);
@@ -222,7 +225,7 @@ test('home on every phone and in every language: the title and the main key ("St
 
 test('wide screen 1280x800: the keys never cut the tick; at the end of the step it is in full view', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'one wide screen size');
-  test.setTimeout(240_000);
+  test.setTimeout(timeFor(locales.flatMap(stepsOf).length));
   await page.setViewportSize({ width: 1280, height: 800 });
   const misses: string[] = [];
   for (const l of locales) {
@@ -245,9 +248,9 @@ test('wide screen 1280x800: the keys never cut the tick; at the end of the step 
 
 test('"Step 3 of 8" stands above the stones, and the stones of every lesson keep one row (360px)', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'phone size');
-  test.setTimeout(120_000);
   await page.setViewportSize({ width: 360, height: 740 });
   const firstSteps = locales.flatMap((l) => stepsOf(l).filter((p) => /\/1\/$/.test(p)));
+  test.setTimeout(timeFor(firstSteps.length));
   const misses: string[] = [];
   for (const path of firstSteps) {
     await page.goto(path);
@@ -271,12 +274,12 @@ test('pictures on a phone (393px): a screenshot shows at 0.6 of its size or more
   page,
 }, info) => {
   test.skip(info.project.name !== 'phone', 'phone size');
-  test.setTimeout(120_000);
   await page.setViewportSize({ width: 393, height: 727 });
   const withPicture = locales
     .flatMap(stepsOf)
     .filter((p) => /<img [^>]*src="[^"]+\.(?:webp|png|jpe?g|avif)"/.test(readFileSync(html(p), 'utf8')));
   expect(withPicture.length).toBeGreaterThan(0);
+  test.setTimeout(timeFor(withPicture.length));
   const misses: string[] = [];
   const spread: string[] = [];
   for (const path of withPicture) {
@@ -309,9 +312,9 @@ test('pictures on a phone (393px): a screenshot shows at 0.6 of its size or more
 
 test('a window around the marks on a small phone: 140px tall or more, every mark whole and 24px or more', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'phone sizes');
-  test.setTimeout(240_000);
   const withWindow = locales.flatMap(stepsOf).filter((p) => readFileSync(html(p), 'utf8').includes('class="crop"'));
   test.skip(!withWindow.length, 'no picture of this site has a window');
+  test.setTimeout(timeFor(withWindow.length * 2));
   const marks = allMarks();
   const misses: string[] = [];
   for (const size of [

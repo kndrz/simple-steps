@@ -329,23 +329,29 @@ test.describe('small screen (320px wide, the WCAG reflow size)', () => {
     const ofLocale = pages.filter((p) =>
       l === config.defaultLocale ? !others.some((o: string) => p.startsWith(`${o}/`)) : p.startsWith(`${l}/`),
     );
-    test(`nothing on any page scrolls sideways, not even a part of it (${l})`, async ({ page }, info) => {
-      test.skip(info.project.name === 'phone', 'the same screen size in both runs');
-      test.setTimeout(600_000);
-      const wrong: string[] = [];
-      for (const path of ofLocale) {
-        await page.goto(path);
-        if (await scrollsSideways(page)) wrong.push(`/${path}: the page`);
-        // A part that scrolls sideways on its own (a table in a box with overflow: auto).
-        const parts = await page.evaluate(() =>
-          [...document.querySelectorAll<HTMLElement>('main *, header *, footer *')]
-            .filter((el) => ['auto', 'scroll'].includes(getComputedStyle(el).overflowX) && el.scrollWidth > el.clientWidth + 1)
-            .map((el) => el.tagName.toLowerCase() + (el.className ? `.${String(el.className).split(' ')[0]}` : '')),
-        );
-        wrong.push(...parts.map((part) => `/${path}: ${part}`));
-      }
-      expect(wrong).toEqual([]);
-    });
+    // In parts of 50 pages: each part has its own time, and the two workers share them.
+    const parts = Array.from({ length: Math.ceil(ofLocale.length / 50) }, (_, i) => ofLocale.slice(i * 50, (i + 1) * 50));
+    for (const [i, part] of parts.entries()) {
+      test(`nothing on any page scrolls sideways, not even a part of it (${l}, pages ${i * 50 + 1} to ${i * 50 + part.length})`, async ({
+        page,
+      }, info) => {
+        test.skip(info.project.name === 'phone', 'the same screen size in both runs');
+        test.setTimeout(300_000);
+        const wrong: string[] = [];
+        for (const path of part) {
+          await page.goto(path);
+          if (await scrollsSideways(page)) wrong.push(`/${path}: the page`);
+          // A part that scrolls sideways on its own (a table in a box with overflow: auto).
+          const boxes = await page.evaluate(() =>
+            [...document.querySelectorAll<HTMLElement>('main *, header *, footer *')]
+              .filter((el) => ['auto', 'scroll'].includes(getComputedStyle(el).overflowX) && el.scrollWidth > el.clientWidth + 1)
+              .map((el) => el.tagName.toLowerCase() + (el.className ? `.${String(el.className).split(' ')[0]}` : '')),
+          );
+          wrong.push(...boxes.map((box) => `/${path}: ${box}`));
+        }
+        expect(wrong).toEqual([]);
+      });
+    }
   }
 
   test('Next stays reachable', async ({ page }) => {
