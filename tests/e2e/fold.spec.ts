@@ -1,12 +1,17 @@
 /**
  * The first screen of every step (docs/DESIGN.md, "Lesson player"): on a phone the learner sees,
  * without scrolling, the step's title, the top of its picture or practice screen and the first line
- * of its text (on a "Try it" step: the task) above Back / Next. On any screen the keys never cut
- * the "I did it" tick or the zoom key in two, and the stones of the longest lesson keep one row.
- * Every step of every lesson in every language, so a new lesson or a longer title can't break it.
+ * of its text (on a "Try it" step: the task) above Back / Next. The two top keys keep one row, Back
+ * and Next stand side by side in a bar no taller than 80px. On any screen the keys never cut the
+ * "I did it" tick or the zoom key in two, and the stones of the longest lesson keep one row.
+ * Every step of every lesson in every language, on five phones from the first iPhone SE (320 × 568)
+ * up, so a new lesson, a longer title or a longer language can't break it; and once more in a
+ * made-up language whose words are 40% longer (what a German or Finnish fork brings).
  */
 import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
+import { PAD } from '../../src/lib/crop';
+import { allMarks, pictureId } from '../../src/lib/picture-marks';
 import { builtPages, config } from './helpers';
 
 const locales = config.locales as string[];
@@ -19,6 +24,15 @@ const stepsOf = (l: string) => pages.filter((p) => /lessons\/[^/]+\/(?:[^/]+\/)?
 const html = (p: string) => `dist/${p}index.html`;
 /** A UI string in the language of a page. */
 const say = (l: string, key: string) => key.split('.').reduce((o: any, k) => o?.[k], JSON.parse(readFileSync(`locales/${l}.json`, 'utf8')));
+
+/** Phones the first screen is checked on: the first iPhone SE, small and common Androids, the iPhone SE, a big phone. */
+const PHONES = [
+  { width: 320, height: 568 },
+  { width: 360, height: 740 },
+  { width: 375, height: 667 },
+  { width: 393, height: 727 },
+  { width: 412, height: 915 },
+];
 
 /** Where the parts of the first screen are, with the page at its top, once fonts and fitting are done. */
 async function measure(page: Page, path: string) {
@@ -46,6 +60,12 @@ async function measure(page: Page, path: string) {
       return null;
     };
     const tryBlock = document.querySelector('.player-media [data-try]:not([hidden])');
+    const keysOf = (sel: string) => [...document.querySelectorAll<HTMLElement>(`${sel} > *`)].filter((el) => el.getClientRects().length);
+    /** True when the keys of a row stand side by side (every key starts above the bottom of every other). */
+    const oneRow = (sel: string) => {
+      const boxes = keysOf(sel).map((k) => k.getBoundingClientRect());
+      return Math.max(...boxes.map((b) => b.top)) < Math.min(...boxes.map((b) => b.bottom)) - 1;
+    };
     return {
       scrollY: window.scrollY,
       nav: box(document.querySelector('.player-nav'))!,
@@ -56,6 +76,10 @@ async function measure(page: Page, path: string) {
       task: tryBlock ? firstLine(tryBlock.querySelector('[data-try-ask]')) : null,
       screen: tryBlock ? box(tryBlock.querySelector('[data-try-screen]')) : null,
       tick: box(document.querySelector('[data-did-it]')),
+      barOneRow: oneRow('.player-bar'),
+      navOneRow: oneRow('.player-nav'),
+      // Every key whole: its words do not spill out of it.
+      keysWhole: keysOf('.player-bar, .player-nav').every((k) => k.scrollWidth <= k.clientWidth + 1),
     };
   });
 }
@@ -64,39 +88,137 @@ type Box = { top: number; bottom: number; height: number } | null;
 /** True when the keys' top edge runs through the box (part of it shows, part is under the keys). */
 const cut = (b: Box, keysTop: number) => b !== null && b.top < keysTop && b.bottom > keysTop + 1;
 
-for (const size of [
-  { width: 393, height: 727 },
-  { width: 412, height: 915 },
-]) {
+/** What is wrong with the first screen of a step on a phone (nothing: an empty list). */
+async function firstScreen(page: Page, path: string): Promise<string[]> {
+  const m = await measure(page, path);
+  const keys = m.nav.top;
+  const misses: string[] = [];
+  const wrong = (what: string) => misses.push(`${path}: ${what} (keys at ${keys})`);
+  if (m.scrollY !== 0) wrong(`opens scrolled to ${m.scrollY}`);
+  if (!m.barOneRow) wrong('the top keys take two rows');
+  if (!m.navOneRow) wrong('Back and Next take two rows');
+  if (m.nav.height > 80) wrong(`the bar with Back / Next is ${m.nav.height}px tall`);
+  if (!m.keysWhole) wrong('the words of a key spill out of it');
+  if (m.h1.top < 0 || m.h1.bottom > keys) wrong(`title at ${m.h1.top}-${m.h1.bottom}`);
+  if (m.screen || m.task) {
+    // "Try it": the task, then the top of the practice screen, right under the title.
+    if (!m.task || m.task.bottom > keys) wrong(`task line ends at ${m.task?.bottom}`);
+    if (!m.screen || m.screen.top + 48 > keys) wrong(`practice screen starts at ${m.screen?.top}`);
+  } else {
+    if (m.picture && m.picture.bottom > keys) wrong(`picture ends at ${m.picture.bottom}`);
+    if (m.text && m.text.bottom > keys) wrong(`first line of the text ends at ${m.text.bottom}`);
+    if (m.zoom && m.zoom.bottom > keys) wrong(`zoom key ends at ${m.zoom.bottom}`);
+  }
+  if (cut(m.tick, keys)) wrong(`tick cut in two at ${m.tick!.top}-${m.tick!.bottom}`);
+  return misses;
+}
+
+for (const size of PHONES) {
   for (const l of locales) {
     test(`phone ${size.width}x${size.height}, ${l}: title, picture or practice and the first line above Back / Next`, async ({
       page,
     }, info) => {
       test.skip(info.project.name !== 'phone', 'phone sizes');
-      test.setTimeout(240_000);
+      test.setTimeout(300_000);
       await page.setViewportSize(size);
       const misses: string[] = [];
-      for (const path of stepsOf(l)) {
-        const m = await measure(page, path);
-        const keys = m.nav.top;
-        const wrong = (what: string) => misses.push(`${path}: ${what} (keys at ${keys})`);
-        expect(m.scrollY, path).toBe(0);
-        if (m.h1.top < 0 || m.h1.bottom > keys) wrong(`title at ${m.h1.top}-${m.h1.bottom}`);
-        if (m.screen || m.task) {
-          // "Try it": the task, then the top of the practice screen, right under the title.
-          if (!m.task || m.task.bottom > keys) wrong(`task line ends at ${m.task?.bottom}`);
-          if (!m.screen || m.screen.top + 48 > keys) wrong(`practice screen starts at ${m.screen?.top}`);
-        } else {
-          if (m.picture && m.picture.bottom > keys) wrong(`picture ends at ${m.picture.bottom}`);
-          if (m.text && m.text.bottom > keys) wrong(`first line of the text ends at ${m.text.bottom}`);
-          if (m.zoom && m.zoom.bottom > keys) wrong(`zoom key ends at ${m.zoom.bottom}`);
-        }
-        if (cut(m.tick, keys)) wrong(`tick cut in two at ${m.tick!.top}-${m.tick!.bottom}`);
-      }
+      for (const path of stepsOf(l)) misses.push(...(await firstScreen(page, path)));
       expect(misses).toEqual([]);
     });
   }
 }
+
+/**
+ * A made-up language for the layout: every word of the site's own texts (locales/en.json) 40%
+ * longer, at least one letter, the {placeholders} kept. Lesson texts stay as they are.
+ */
+function stretched(text: string): string {
+  return text
+    .split(/(\{\w+\})/)
+    .map((part) =>
+      part.startsWith('{')
+        ? part
+        : part.replace(/\p{L}+/gu, (word) => word + word.repeat(2).slice(0, Math.max(1, Math.ceil(word.length * 0.4)))),
+    )
+    .join('');
+}
+
+/**
+ * The page's HTML with every text of a locale file stretched: a text between tags (spaces around it
+ * kept) or a whole attribute value (aria-label, data-* texts) that is one of the file's texts.
+ * Texts with {placeholders} match with any number in their place.
+ */
+function stretcher(file: string): (html: string) => string {
+  const leaves: string[] = [];
+  const walk = (o: unknown) => {
+    if (typeof o === 'string') leaves.push(o);
+    else if (o && typeof o === 'object') for (const v of Object.values(o)) walk(v);
+  };
+  walk(JSON.parse(readFileSync(file, 'utf8')));
+  const esc = (t: string) =>
+    t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const literal = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const texts = [...new Set(leaves)].filter((t) => /\p{L}/u.test(t) && t.length > 1);
+  // One lookup for plain texts, a short list of patterns for texts with numbers in them.
+  const plain = new Map(texts.filter((t) => !/\{\w+\}/.test(t)).map((t) => [esc(t), esc(stretched(t))]));
+  const numbered = texts
+    .filter((t) => /\{\w+\}/.test(t))
+    .map((t) => ({
+      pattern: new RegExp(`^${literal(esc(t)).replace(/\\\{\w+\\\}/g, '(\\d+)')}$`),
+      long: esc(stretched(t)).split(/\{\w+\}/),
+    }));
+  const swap = (text: string): string => {
+    const found = plain.get(text);
+    if (found !== undefined) return found;
+    for (const { pattern, long } of numbered) {
+      const m = text.match(pattern);
+      if (m) return long.map((piece, i) => piece + (i < long.length - 1 ? (m[i + 1] ?? '') : '')).join('');
+    }
+    return text;
+  };
+  return (html) =>
+    html
+      .replace(/>(\s*)([^<]+?)(\s*)</g, (_, a: string, text: string, b: string) => `>${a}${swap(text)}${b}<`)
+      .replace(/="([^"]+)"/g, (_, value: string) => `="${swap(value)}"`);
+}
+
+test('a language with 40% longer words (360x740): the same first screen, the keys still in one row each', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'phone size');
+  test.skip(!locales.includes('en'), 'the made-up language is made from English');
+  test.setTimeout(300_000);
+  const stretch = stretcher('locales/en.json');
+  await page.route('**/*', async (route) => {
+    if (route.request().resourceType() !== 'document') return route.continue();
+    const response = await route.fetch();
+    await route.fulfill({ response, body: stretch(await response.text()) });
+  });
+  await page.setViewportSize({ width: 360, height: 740 });
+  const paths = stepsOf('en');
+  // The texts did change: the key for the lessons list says its longer word.
+  await page.goto(paths[0]!);
+  await expect(page.locator('.player-bar .key-label').first()).toHaveText(stretched(say('en', 'nav.lessons')));
+  const misses: string[] = [];
+  for (const path of paths) misses.push(...(await firstScreen(page, path)));
+  expect(misses).toEqual([]);
+});
+
+test('home on every phone and in every language: the title and the main key ("Start here") on the first screen', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'phone sizes');
+  const misses: string[] = [];
+  for (const size of PHONES) {
+    await page.setViewportSize(size);
+    for (const l of locales) {
+      await page.goto(l === config.defaultLocale ? '' : `${l}/`);
+      await page.evaluate(() => document.fonts.ready);
+      const { key, title } = await page.evaluate(() => ({
+        key: document.querySelector('[data-start]')!.getBoundingClientRect().bottom,
+        title: document.querySelector('h1')!.getBoundingClientRect().top,
+      }));
+      if (title < 0 || key > size.height) misses.push(`${size.width}x${size.height} ${l}: the main key ends at ${Math.round(key)}`);
+    }
+  }
+  expect(misses).toEqual([]);
+});
 
 test('wide screen 1280x800: the keys never cut the tick; at the end of the step it is in full view', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'one wide screen size');
@@ -153,7 +275,7 @@ test('pictures on a phone (393px): a screenshot shows at 0.6 of its size or more
   await page.setViewportSize({ width: 393, height: 727 });
   const withPicture = locales
     .flatMap(stepsOf)
-    .filter((p) => /<img src="[^"]+\.(?:webp|png|jpe?g|avif)"/.test(readFileSync(html(p), 'utf8')));
+    .filter((p) => /<img [^>]*src="[^"]+\.(?:webp|png|jpe?g|avif)"/.test(readFileSync(html(p), 'utf8')));
   expect(withPicture.length).toBeGreaterThan(0);
   const misses: string[] = [];
   const spread: string[] = [];
@@ -182,6 +304,53 @@ test('pictures on a phone (393px): a screenshot shows at 0.6 of its size or more
   }
   // Marks over nearly the whole picture: it shows whole (the zoom key makes it bigger).
   info.annotations.push({ type: 'marks over the whole picture', description: spread.join(', ') });
+  expect(misses).toEqual([]);
+});
+
+test('a window around the marks on a small phone: 140px tall or more, every mark whole and 24px or more', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'phone sizes');
+  test.setTimeout(240_000);
+  const withWindow = locales.flatMap(stepsOf).filter((p) => readFileSync(html(p), 'utf8').includes('class="crop"'));
+  test.skip(!withWindow.length, 'no picture of this site has a window');
+  const marks = allMarks();
+  const misses: string[] = [];
+  for (const size of [
+    { width: 320, height: 568 },
+    { width: 375, height: 667 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const path of withWindow) {
+      await measure(page, path);
+      const shown = await page.locator('.player-media svg.crop').evaluate((svg: SVGSVGElement) => {
+        const box = svg.getBoundingClientRect();
+        const v = svg.viewBox.baseVal;
+        return {
+          width: box.width,
+          height: box.height,
+          view: [v.x, v.y, v.width, v.height],
+          href: svg.querySelector('image')!.getAttribute('href')!,
+        };
+      });
+      const file = `public/${shown.href.slice(config.basePath.length)}`;
+      const entry = marks[pictureId(readFileSync(file))]!;
+      const [vx = 0, vy = 0, vw = 1, vh = 1] = shown.view;
+      const scale = Math.min(shown.width / vw, shown.height / vh);
+      const at = `${size.width}x${size.height} ${path}`;
+      // The window fills its box (no grey bars): its shape is the box's.
+      if (Math.abs(shown.width / shown.height - vw / vh) > 0.02) misses.push(`${at}: the window is not the shape of its box`);
+      if (shown.height < 140) misses.push(`${at}: the window is ${Math.round(shown.height)}px tall`);
+      const margin = PAD * entry.size[0];
+      for (const [x, y, w, h] of entry.marks) {
+        // Each mark whole, with room around it (as far as the picture goes).
+        const left = Math.max(0, x - margin);
+        const top = Math.max(0, y - margin);
+        const right = Math.min(entry.size[0], x + w + margin);
+        const bottom = Math.min(entry.size[1], y + h + margin);
+        if (left < vx - 1 || top < vy - 1 || right > vx + vw + 1 || bottom > vy + vh + 1) misses.push(`${at}: mark ${[x, y, w, h]} is cut`);
+        if (Math.max(w, h) * scale < 24) misses.push(`${at}: mark ${[x, y, w, h]} is ${Math.round(Math.max(w, h) * scale)}px`);
+      }
+    }
+  }
   expect(misses).toEqual([]);
 });
 
