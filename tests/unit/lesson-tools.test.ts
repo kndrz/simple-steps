@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { lessonSchema, RECIPES } from '../../src/lib/schema';
 import { i18nStatus, markTranslated, untrackedTranslations } from '../../scripts/i18n-status';
 import { checkAll, checkContent } from '../../scripts/lessons-check';
@@ -11,25 +11,32 @@ import { lessonIds, readLesson, setFrontMatter, translatableText } from '../../s
 import { newLesson, nextNumber, RECIPE_STEPS, recipeSteps } from '../../scripts/new-lesson';
 import { direction, nativeName, newLocale, retargetMedia, setMetaString } from '../../scripts/new-locale';
 
-// Each test copies the lessons and their media (several MB) and runs git: slow on a busy machine.
-vi.setConfig({ testTimeout: 30_000 });
-
+// The lessons and their media (several MB) are copied and committed once; each test gets a local
+// clone of that (git hard-links the objects). Timeouts for a busy machine: tests/config/vitest.config.ts.
+let template: string;
 let root: string;
-const git = (...args: string[]) =>
-  execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd: root, stdio: 'ignore' });
+const gitIn = (cwd: string, ...args: string[]) =>
+  execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd, stdio: 'ignore' });
+const git = (...args: string[]) => gitIn(root, ...args);
+
+beforeAll(() => {
+  template = mkdtempSync(join(tmpdir(), 'lessons-template-'));
+  for (const p of ['content/en', 'content/skills.yaml', 'locales/en.json', 'public/media/en', 'public/media/placeholder.svg']) {
+    cpSync(p, join(template, p), { recursive: true });
+  }
+  gitIn(template, 'init', '-q');
+  gitIn(template, 'add', '-A');
+  gitIn(template, 'commit', '-qm', 'start');
+});
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'lessons-'));
-  for (const p of ['content/en', 'content/skills.yaml', 'locales/en.json', 'public/media/en', 'public/media/placeholder.svg']) {
-    cpSync(p, join(root, p), { recursive: true });
-  }
-  git('init', '-q');
-  git('add', '-A');
-  git('commit', '-qm', 'start');
+  gitIn(root, 'clone', '-q', template, '.');
 });
 
 // Each scratch copy holds the lesson media (several MB): without this, every run leaves them in /tmp.
 afterEach(() => rmSync(root, { recursive: true, force: true }));
+afterAll(() => rmSync(template, { recursive: true, force: true }));
 
 describe('new-lesson', () => {
   it('scaffolds a draft with the next free number that passes the schema', () => {

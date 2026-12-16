@@ -14,7 +14,8 @@ export default defineConfig({
   // Configs live in tests/config/; results and the preview server stay at the project root.
   outputDir: '../../test-results',
   fullyParallel: true,
-  workers: process.env.CI ? 2 : 2,
+  // The same two workers on CI and locally: one setting, so a local run behaves like the CI one.
+  workers: 2,
   reporter: process.env.CI ? 'github' : 'list',
   use: { baseURL: `http://127.0.0.1:${port}${config.basePath}` },
   projects: [
