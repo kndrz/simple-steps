@@ -135,6 +135,24 @@ html.has-bottom-keys {
   }
 }
 
+/*
+ * Rows of keys that keep one row in any language (src/scripts/squeeze.ts): when the words do not
+ * fit, a key keeps only its icon (level 1: Lessons, Back; level 2: Stuck? too, and Next drops its
+ * arrow). The words stay in the page for screen readers.
+ */
+[data-squeeze] [data-squeeze-label='1'] .key-label,
+[data-squeeze='2'] [data-squeeze-label='2'] .key-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-squeeze='2'] [data-squeeze-arrow='2'] > .icon {
+  display: none;
+}
+
 /* Keys that share a row equally go to the next row when their words no longer fit (very big text). */
 .player-nav .button,
 .zoom-bar .button {
@@ -655,21 +673,102 @@ html.has-bottom-keys {
  * parts above the picture sit closer together; the picture itself gives way (src/scripts/fit.ts).
  */
 @media (max-width: 61.99em) {
+  /* The two top keys, 48px tall (tap targets: docs/DESIGN.md), in one row (squeeze.ts). */
   .player-bar {
-    padding-block: var(--s-2) var(--s-1);
+    gap: var(--s-2);
+    padding-block: var(--s-2) 0;
+  }
+  .player-bar .button {
+    min-height: 2.4rem;
+    min-width: 2.4rem;
+    padding: 0.15rem 0.6rem;
+    gap: 0.4em;
   }
   .lesson-name {
     line-height: 1.3;
   }
   .step-progress {
-    margin-bottom: var(--s-3);
+    gap: 0.1rem;
+    margin: 0 0 var(--s-2);
+  }
+  .step-count {
+    line-height: 1.3;
   }
   .player-head h1 {
     margin-bottom: var(--s-3);
+    font-size: clamp(1.45rem, 1.1rem + 1.6vw, 2.4rem);
   }
   .player-media .step-figure,
   .player-media .step-video {
     margin-bottom: var(--s-3);
+  }
+  .player-media .zoom-hint {
+    min-height: 2.2rem;
+    padding: 0.1rem var(--s-1);
+    gap: 0.35em;
+  }
+  /* Back / Next: 64px keys in a bar no taller than 80px. A long "I did it, next" takes two lines
+     inside its key; Back keeps only its arrow when even that does not fit (squeeze.ts). */
+  .player-nav {
+    gap: var(--s-2) var(--s-3);
+    padding: 0.3rem 0 calc(0.1rem + env(safe-area-inset-bottom, 0px));
+  }
+  .player-nav .button {
+    min-height: var(--target);
+    padding: 0.1rem 0.6rem;
+    gap: 0.4em;
+    font-size: 1.1rem;
+    line-height: 1.1;
+  }
+}
+/* A narrow phone (under 360px): the picture from edge to edge, so the marks of a window stay 24px
+   or more (tests/e2e/fold.spec.ts). */
+@media (max-width: 22.49em) {
+  .player-media .zoom-link {
+    margin-inline: calc(-1 * var(--gutter));
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .player-media .zoom-link:focus-visible {
+    outline-offset: -0.3rem;
+    border-radius: 0;
+  }
+}
+/* A short phone (iPhone SE: 667px, the first SE: 568px): the parts above the picture closer still,
+   smaller stones; the picture may go down to 140px (src/scripts/fit.ts). The stones say where the
+   learner is ("2" on the stone of now, one stone per step), so "Step 2 of 8" is there for screen
+   readers only. */
+@media (max-width: 61.99em) and (max-height: 43.75em) {
+  .player-bar {
+    padding-top: var(--s-1);
+  }
+  .lesson-name {
+    line-height: 1.2;
+  }
+  .step-count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .step-progress {
+    margin-top: var(--s-1);
+  }
+  .player-head .stones-s {
+    --stone: 1.1rem;
+  }
+  .player-head h1 {
+    margin-bottom: var(--s-2);
+    font-size: 1.3rem;
+  }
+  .player-media .step-figure,
+  .player-media .step-video {
+    margin-bottom: var(--s-2);
+  }
+  .player-nav {
+    padding-top: var(--s-1);
   }
 }
 

@@ -76,12 +76,14 @@ const forward = after === undefined ? t('player.finish') : t('player.next');
   mainAttrs={{ 'data-lesson': lesson.slug, 'data-step': n, ...(device ? { 'data-device': device } : {}) }}
   status={lesson.data.status}
 >
-  <header slot="header" class="player-bar">
-    <a class="button button-secondary button-small" href={localeHref(lang, 'lessons')}>
-      <BookOpen class="icon" />{t('nav.lessons')}
+  <!-- One row at any size and in any language: when the words do not fit, "Lessons", then "Stuck?"
+       keep only their icon (their words stay for screen readers; src/scripts/squeeze.ts). -->
+  <header slot="header" class="player-bar" data-squeeze-row>
+    <a class="button button-secondary button-small" href={localeHref(lang, 'lessons')} data-squeeze-label="1">
+      <BookOpen class="icon" /><span class="key-label">{t('nav.lessons')}</span>
     </a>
-    <a class="button button-secondary button-small" href="#help" data-help-open>
-      <CircleQuestionMark class="icon" />{t('help.open')}
+    <a class="button button-secondary button-small" href="#help" data-help-open data-squeeze-label="2">
+      <CircleQuestionMark class="icon" /><span class="key-label">{t('help.open')}</span>
     </a>
   </header>
 
@@ -164,10 +166,14 @@ const forward = after === undefined ? t('player.finish') : t('player.next');
       }
     </div>
 
-    <nav class="player-nav" aria-label={t('player.stepOf', { n: position, total })} lang={labelLang}>
-      <a class="button button-secondary" href={back} rel="prev"><ArrowLeft class="icon icon-dir" />{t('player.back')}</a>
-      <a class="button" href={next} rel="next" data-did-it-next={tick ? '' : undefined}>
-        {tick ? (after === undefined ? t('player.didItFinish') : t('player.didItNext')) : forward}
+    <!-- Back and Next side by side in a bar no taller than 80px on a phone. When the words do not fit,
+         Back keeps only its arrow, then Next drops its arrow (src/scripts/squeeze.ts). -->
+    <nav class="player-nav" aria-label={t('player.stepOf', { n: position, total })} lang={labelLang} data-squeeze-row>
+      <a class="button button-secondary" href={back} rel="prev" data-squeeze-label="1">
+        <ArrowLeft class="icon icon-dir" /><span class="key-label">{t('player.back')}</span>
+      </a>
+      <a class="button" href={next} rel="next" data-did-it-next={tick ? '' : undefined} data-squeeze-arrow="2">
+        <span>{tick ? (after === undefined ? t('player.didItFinish') : t('player.didItNext')) : forward}</span>
         <ArrowRight class="icon icon-dir" />
       </a>
     </nav>

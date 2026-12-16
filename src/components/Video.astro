@@ -31,13 +31,14 @@ const t = makeT(lang);
     <progress class="video-progress" max="1" value="0" data-video-progress hidden aria-hidden="true"></progress>
   </div>
   <p class="note note-warning" data-video-error hidden lang={lang}>{t('player.videoError')}</p>
-  <div class="button-row" data-video-controls hidden lang={lang}>
+  <!-- On a short phone the keys keep one row: "Show me again" then keeps only its icon (src/scripts/squeeze.ts). -->
+  <div class="button-row" data-video-controls hidden lang={lang} data-squeeze-row="short">
     <button type="button" class="button button-secondary" data-video-toggle data-play={t('player.play')} data-pause={t('player.pause')}>
       <Play class="icon when-paused" /><Pause class="icon when-playing" />
       <span data-label>{t('player.play')}</span>
     </button>
-    <button type="button" class="button button-secondary" data-replay>
-      <RotateCcw class="icon" />{t('player.replay')}
+    <button type="button" class="button button-secondary" data-replay data-squeeze-label="1">
+      <RotateCcw class="icon" /><span class="key-label">{t('player.replay')}</span>
     </button>
   </div>
 </figure>
