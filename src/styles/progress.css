@@ -192,9 +192,17 @@
   font-weight: 750;
 }
 .progress-row[data-state='done'] [data-icon='done'],
+.progress-row[data-state='end'] [data-icon='end'],
 .progress-row[data-state='started'] [data-icon='started'],
 .progress-row[data-state='new'] [data-icon='new'] {
   display: inline;
+}
+/* "Done: 2 of 5" (ticked steps to do) under the state. */
+.progress-count {
+  display: block;
+}
+.progress-count[hidden] {
+  display: none;
 }
 
 /* ---- Printable progress card ---- */

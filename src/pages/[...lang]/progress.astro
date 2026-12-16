@@ -3,7 +3,10 @@
  * "My progress": what is done, print the card, save with email, download or delete my data.
  * Lists the lessons that have steps to follow (drafts have none, so nothing to track). A lesson
  * with steps per device counts the steps of the learner's device (src/lib/progress/devices.ts).
+ * "Done: 2 of 5" counts the ticked steps to do; "Finished" needs all of them, else pressing Finish
+ * is "Reached the end" (src/lib/progress/state.ts).
  */
+import Flag from '@lucide/astro/icons/flag';
 import CircleCheck from '@lucide/astro/icons/circle-check';
 import CircleDashed from '@lucide/astro/icons/circle-dashed';
 import Download from '@lucide/astro/icons/download';
@@ -21,6 +24,7 @@ import { fill, lessonsFor } from '../../lib/content';
 import { makeT, stringsFor } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
 import { variantsOf } from '../../lib/progress/devices';
+import { hasTick } from '../../lib/schema';
 import { langOf, localeHref } from '../../lib/urls';
 
 export const getStaticPaths = localePaths;
@@ -46,15 +50,20 @@ const emailLogin = config.features.progressSync && config.features.emailCodeLogi
             data-lesson-id={l.slug}
             data-steps={l.data.steps.length}
             data-variants={variantsOf(l.data) ? JSON.stringify(variantsOf(l.data)) : undefined}
+            data-ticks={JSON.stringify(l.data.steps.flatMap((step, i) => (hasTick(step) ? [i + 1] : [])))}
             data-state="new"
             lang={l.fallback ? l.lang : undefined}
           >
             <a href={localeHref(lang, 'lessons', l.slug)}>{fill(l.data.title, l.lang, l.source)}</a>
             <span class="progress-state" lang={lang}>
               <CircleCheck class="icon" data-icon="done" />
+              <Flag class="icon" data-icon="end" />
               <Footprints class="icon" data-icon="started" />
               <CircleDashed class="icon" data-icon="new" />
-              <span data-state-text>{t('progress.notStarted')}</span>
+              <span>
+                <span data-state-text>{t('progress.notStarted')}</span>
+                <span class="progress-count" data-count-text hidden />
+              </span>
             </span>
           </li>
         ))
@@ -101,6 +110,7 @@ const emailLogin = config.features.progressSync && config.features.emailCodeLogi
 <script>
   import { clientSettings, progressStore, syncAdapter } from '../../lib/progress';
   import { parseVariants, viewFor } from '../../lib/progress/devices';
+  import { lessonStatus, parseTicks } from '../../lib/progress/state';
   import { $, confirmButton, downloadJson, fmt, must, pageData, say } from '../../lib/client/ui';
   import { exportMyData } from '../../lib/client/data';
 
@@ -117,18 +127,22 @@ const emailLogin = config.features.progressSync && config.features.emailCodeLogi
     for (const li of items) {
       const p = progress.lessons[li.dataset.lessonId!];
       const text = $('[data-state-text]', li);
-      if (p?.finishedAt) {
-        done++;
-        li.dataset.state = 'done';
-        text.textContent = s.progress.done;
-      } else if (p?.seenSteps.length) {
-        const view = viewFor(p, parseVariants(li.dataset.variants) ?? Number(li.dataset.steps));
-        li.dataset.state = 'started';
-        text.textContent = fmt(s.progress.stepsSeen, { n: view.seen, total: view.total });
-      } else {
-        li.dataset.state = 'new';
-        text.textContent = s.progress.notStarted;
-      }
+      const count = $('[data-count-text]', li);
+      const view = viewFor(p, parseVariants(li.dataset.variants) ?? Number(li.dataset.steps));
+      const status = lessonStatus(p, view, parseTicks(li.dataset.ticks));
+      li.dataset.state = status.state === 'finished' ? 'done' : status.state;
+      text.textContent = {
+        finished: s.progress.done,
+        end: s.progress.reachedEnd,
+        started: s.progress.started,
+        new: s.progress.notStarted,
+      }[status.state];
+      if (status.state === 'finished') done++;
+      // Ticked steps to do; a lesson without any counts the steps seen.
+      count.hidden = status.state === 'new' || status.state === 'finished';
+      count.textContent = status.toDo
+        ? fmt(s.progress.ticked, { n: status.ticked, total: status.toDo })
+        : fmt(s.progress.stepsSeen, { n: view.seen, total: view.total });
     }
     $('[data-summary]').textContent = fmt(s.progress.summary, { done, total: items.length });
   }

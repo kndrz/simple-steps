@@ -148,9 +148,11 @@ test.describe('where to continue (with JavaScript)', () => {
     await expect(page.locator('[data-start]')).toHaveAttribute('href', `${config.basePath}${lesson}iphone/6/`);
     const name = (await page.locator(`[data-home-lesson][href="${config.basePath}${lesson}"]`).textContent())?.trim() ?? '';
     await expect(page.locator('[data-start-hint]')).toHaveText(t('home.continueHint', { title: name, n: 5, total: 5 }));
-    // My progress and the card count the device's steps: 4 of 5, never 4 of 6.
+    // My progress and the card count the device's steps: 4 of 5, never 4 of 6; the steps to do
+    // (with the tick) of the iPhone are 4 of the lesson's 5.
     await page.goto('progress/');
-    await expect(card(page).locator('[data-state-text]')).toHaveText(t('progress.stepsSeen', { n: 4, total: 5 }));
+    await expect(card(page).locator('[data-state-text]')).toHaveText(t('progress.started'));
+    await expect(card(page).locator('[data-count-text]')).toHaveText(t('progress.ticked', { n: 0, total: 4 }));
     await page.goto('card/');
     await expect(page.locator('[data-card-lessons] li', { hasText: t('progress.stepsSeen', { n: 4, total: 5 }) })).toHaveCount(1);
   });
@@ -173,7 +175,7 @@ test.describe('where to continue (with JavaScript)', () => {
     await visit(page, 'iphone', [1, 2, 3, 4]);
     await visit(page, 'android', [5]);
     await page.goto('progress/');
-    await expect(card(page).locator('[data-state-text]')).toHaveText(t('progress.stepsSeen', { n: 4, total: 5 }));
+    await expect(card(page).locator('[data-count-text]')).toHaveText(t('progress.ticked', { n: 0, total: 4 }));
     await page.goto('lessons/');
     await expect(card(page).locator('[data-go]')).toHaveAttribute('href', `${config.basePath}${lesson}`);
   });
@@ -184,6 +186,16 @@ test.describe('where to continue (with JavaScript)', () => {
     await page.goto('lessons/');
     await expect(card(page)).toHaveClass(/is-done/);
     await expect(card(page).locator('[data-done]')).toBeVisible();
+    // Nothing ticked: My progress says the learner reached the end, not that it is finished.
+    await page.goto('progress/');
+    await expect(card(page).locator('[data-state-text]')).toHaveText(t('progress.reachedEnd'));
+    await expect(card(page).locator('[data-count-text]')).toHaveText(t('progress.ticked', { n: 0, total: 4 }));
+    // Every step to do of the iPhone ticked ("I did it, next"): finished.
+    for (const n of steps.iphone.slice(0, 4)) {
+      await page.goto(`${lesson}iphone/${n}/`);
+      await page.locator('.player-nav a[rel="next"]').click();
+      await page.waitForURL((url) => !url.pathname.endsWith(`/iphone/${n}/`));
+    }
     await page.goto('progress/');
     await expect(card(page).locator('[data-state-text]')).toHaveText(t('progress.done'));
     const stored = (await storedProgress(page)).lessons['900-device-test'];

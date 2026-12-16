@@ -2,6 +2,7 @@
  * Static mode (no backend): My progress, the printable card and restoring from its QR link.
  * Runs on any fork's build (texts come from the default locale's strings).
  */
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { config, root, t } from './helpers';
 
@@ -13,16 +14,49 @@ async function deviceProgress(page: import('@playwright/test').Page) {
   return state ? (state.progress[state.activeProfileId]?.lessons ?? {}) : {};
 }
 
-test('My progress shows finished and started lessons', async ({ page }) => {
-  await page.goto(`${lesson}1/`);
-  await page.goto(`${lesson}2/`);
+/** The steps to do (with the "I did it" tick) of the guide lesson, by number, from the built pages. */
+function stepsToDo(): number[] {
+  const list: number[] = [];
+  for (let n = 1; existsSync(`dist/${lesson}${n}/index.html`); n++) {
+    if (readFileSync(`dist/${lesson}${n}/index.html`, 'utf8').includes('data-did-it')) list.push(n);
+  }
+  return list;
+}
+
+test('My progress counts the ticked steps; a lesson is finished only when every step to do is ticked', async ({ page }) => {
+  const toDo = stepsToDo();
+  test.skip(toDo.length < 3, 'the guide lesson has fewer than three steps to do');
+  const row = page.locator('[data-lesson-id="00-how-to-use"]');
+  const lessons = async () => page.locator('[data-lesson-id]').count();
+  // Two ticked with the main key at the bottom ("I did it, next").
+  for (const n of toDo.slice(0, 2)) {
+    await page.goto(`${lesson}${n}/`);
+    await page.locator('.player-nav a[rel="next"]').click();
+    await expect(page.locator('main')).not.toHaveAttribute('data-step', String(n));
+  }
   await page.goto(`progress/`);
-  await expect(page.locator('[data-lesson-id="00-how-to-use"] [data-state-text]')).toContainText(/2/);
+  await expect(row).toHaveAttribute('data-state', 'started');
+  await expect(row.locator('[data-state-text]')).toHaveText(t('progress.started'));
+  await expect(row.locator('[data-count-text]')).toHaveText(t('progress.ticked', { n: 2, total: toDo.length }));
+
+  // Finish pressed with steps left unticked: the end is reached, the lesson is not finished.
   await page.goto(`${lesson}done/`);
   await page.getByRole('link', { name: t('nav.progress') }).click();
-  await expect(page.locator('[data-lesson-id="00-how-to-use"] [data-state-text]')).toHaveText(t('progress.done'));
-  await expect(page.locator('[data-lesson-id="00-how-to-use"]')).toHaveAttribute('data-state', 'done');
-  await expect(page.locator('[data-summary]')).toContainText('1');
+  await expect(row).toHaveAttribute('data-state', 'end');
+  await expect(row.locator('[data-state-text]')).toHaveText(t('progress.reachedEnd'));
+  await expect(row.locator('[data-count-text]')).toHaveText(t('progress.ticked', { n: 2, total: toDo.length }));
+  await expect(page.locator('[data-summary]')).toHaveText(t('progress.summary', { done: 0, total: await lessons() }));
+
+  // The rest ticked: finished.
+  for (const n of toDo.slice(2)) {
+    await page.goto(`${lesson}${n}/`);
+    await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+  }
+  await page.goto(`progress/`);
+  await expect(row).toHaveAttribute('data-state', 'done');
+  await expect(row.locator('[data-state-text]')).toHaveText(t('progress.done'));
+  await expect(row.locator('[data-count-text]')).toBeHidden();
+  await expect(page.locator('[data-summary]')).toHaveText(t('progress.summary', { done: 1, total: await lessons() }));
 });
 
 test('download my data gives a JSON file with the device progress', async ({ page }) => {
