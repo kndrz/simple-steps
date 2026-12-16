@@ -6,7 +6,9 @@
  * Does what docs/FORKING.md says, with the same commands, in a scratch copy (.fork-test/):
  *   1. npm run new-locale -- es --from en      (Spanish from the English template, lessons as drafts)
  *   2. "translate": a few UI strings, publish every lesson and page except one of each (those must
- *      not be built from the draft; learners see the English version, marked "not translated yet")
+ *      not be built from the draft; learners see the English version, marked "not translated yet");
+ *      lessons:check must stop copied country facts and English screenshots: the country places are
+ *      rewritten, the lessons with screenshots wait in review
  *   3. npm run setup -- --yes …                 (Spanish default, fake operator, other domain, under /pasos/)
  *   4. delete Lithuanian (content/lt/, locales/lt.json, its media: docs/FORKING.md says a fork may),
  *      then npm run lessons:check, npm run i18n:status and the unit tests, as the fork's own gate runs them
@@ -69,6 +71,7 @@ const run = (script, args = [], stdio = 'ignore') =>
 run('scripts/new-locale.ts', ['es', '--from', 'en']);
 
 // --- 2. the translator's work: some UI strings, every lesson and page published but one of each
+// (and the lessons whose screenshots are not captured in Spanish yet: in review)
 const esUi = join(work, 'locales/es.json');
 const exportAbout = 'Todo lo que esta web guarda sobre ti.';
 writeFileSync(
@@ -98,6 +101,20 @@ const copied = (() => {
 if (!/es\/04-scams .*step 2 tip is word for word the one of en .*\[country\]/.test(copied)) {
   console.error(`fork-test: lessons:check let a published copy of an English country fact through:\n${copied.slice(0, 2000)}`);
   process.exit(1);
+}
+// ...and English screenshots: new-locale copied them as stand-ins (media/es/, third-party/es/).
+// Until the translator captures them in Spanish, those lessons wait in review: Spanish visitors
+// get the English lesson meanwhile.
+const withCopies = readdirSync(join(work, 'content/es/lessons')).filter(
+  (id) => existsSync(join(work, 'public/media/es', id)) || existsSync(join(work, 'public/third-party/es', id)),
+);
+if (!withCopies.length || !withCopies.every((id) => new RegExp(`es/${id} .*is the en file byte for byte.*\\[media-copy\\]`).test(copied))) {
+  console.error(`fork-test: lessons:check let English screenshots through in ${withCopies.join(', ') || 'no lesson'}:\n${copied.slice(0, 2000)}`);
+  process.exit(1);
+}
+for (const id of withCopies) {
+  const file = join(work, 'content/es/lessons', id, 'index.md');
+  writeFileSync(file, readFileSync(file, 'utf8').replace(/^status: published$/m, 'status: review'));
 }
 // ...so the translator rewrites every place a lesson lists under country:, here with one made-up fact.
 const fact = 'En España: llama al 091 o denúncialo en la web de la Policía Nacional.';
@@ -183,7 +200,10 @@ for (const p of [
 run('scripts/lessons-check.ts', ['--quiet'], 'pipe');
 const status = JSON.parse(run('scripts/i18n-status.ts', ['--json', '--lang', 'es'], 'pipe').toString())[0];
 if (
-  status.lessons.unpublished.map((l) => l.id).join() !== stillDraft ||
+  status.lessons.unpublished
+    .map((l) => l.id)
+    .sort()
+    .join() !== [stillDraft, ...withCopies].sort().join() ||
   status.pagesUnpublished.join() !== draftPage ||
   status.ui.missing.length
 ) {

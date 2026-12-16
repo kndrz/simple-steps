@@ -109,7 +109,9 @@ translation has drifted from the original):
 
 - [ ] Same steps, in the same order. Do not merge, split, add or drop a step, a tip or a warning.
 - [ ] Same picture file names (`1.webp`, `2.webp` …); only the folder is yours (`media/<lang>/`,
-      `third-party/<lang>/`). Remake the pictures with `npm run capture -- --lang <lang>`.
+      `third-party/<lang>/`). Remake the pictures with `npm run capture -- --lang <lang>`: the
+      copies `new-locale` left there show the other language's screen, and `lessons:check` stops a
+      published lesson that still has one.
 - [ ] Button names in **bold** are the words **your** screen shows. Look at the re-made picture, or
       at the app in your language; for this website's own buttons, copy them from `locales/<lang>.json`.
 - [ ] Never put words into a picture: rings, arrows and numbers only. The words are in your text.

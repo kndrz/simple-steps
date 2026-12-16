@@ -577,6 +577,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | front matter does not match the schema | a step without a picture or video |
 | `id` ≠ folder name | a sentence over 20 words, a step over 80 words |
 | a picture, clip, poster or captions file is missing | alt text over 200 characters |
+| a translation's picture, clip or captions file that is byte for byte its source language's (a stand-in `new-locale` copied: capture it again) | |
 | media outside `media/<lang>/`, `media/shared/`, `third-party/<lang>/` | a picture outside the lesson's own folder |
 | captions that are not WebVTT, a video without a poster | `order` differs between languages |
 | | a drawing of a `read` step that marks nothing: no ring, arrow, number, tick or cross, and no `data-mark="none"` ([CAPTURE.md](CAPTURE.md#drawings-without-words)) |

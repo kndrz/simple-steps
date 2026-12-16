@@ -68,6 +68,10 @@ function validatePublishedLessons(): Promise<void> {
       read: (p) => (existsSync(resolve('public', p)) ? readFileSync(resolve('public', p), 'utf8') : undefined),
       lessonExists: (lang, id) => reachable(lessons, lang, id),
       pageExists: (lang, slug) => reachable(pages, lang, slug),
+      sameFile: (a, b) => {
+        const [x, y] = [resolve('public', a), resolve('public', b)];
+        return existsSync(x) && existsSync(y) && readFileSync(x).equals(readFileSync(y));
+      },
       quotes: (lang) => {
         const quotes = (localeFiles[lang]?.meta as Record<string, unknown> | undefined)?.quotes;
         return typeof quotes === 'string' ? quotes : undefined;

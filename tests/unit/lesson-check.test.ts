@@ -611,6 +611,21 @@ describe('lesson checks', () => {
     expect(drift(lesson(es)).map((i) => i.message.split(' than')[0])).toEqual(['step 2 is 67% longer']);
   });
 
+  it('a translation does not publish the pictures of its source language (new-locale copies them)', () => {
+    const copies = new Set(['media/es/01-x/1.webp|media/en/01-x/1.webp']);
+    const es: CheckContext = { ...ctx, exists: () => true, sameFile: (a, b) => copies.has(`${a}|${b}`) };
+    const step = { image: { src: 'media/es/01-x/1.webp', alt: 'The Photos app' } };
+    const found = (patch: Record<string, unknown>) =>
+      checkLesson({ lang: 'es', folder: '01-x', lesson: lesson(patch, step), body: '' }, es).filter((i) => i.rule === 'media-copy');
+    expect(found({ translatedFrom: { lang: 'en', rev: 'abc1234' } }).map((i) => [i.level, i.where, i.message.split(':')[0]])).toEqual([
+      ['error', 'step 1 › image', 'public/media/es/01-x/1.webp is the en file byte for byte (public/media/en/01-x/1.webp)'],
+    ]);
+    // Captured again in Spanish, or written in Spanish first: nothing to compare.
+    copies.clear();
+    expect(found({ translatedFrom: { lang: 'en', rev: 'abc1234' } })).toEqual([]);
+    expect(found({})).toEqual([]);
+  });
+
   it('quotation marks: the ones of the language (meta.quotes), opened and closed', () => {
     expect(quoteProblem('Ask: “Is this a scam?”', '“”')).toBeUndefined();
     expect(quoteProblem('Paklauskite: „Ar tai sukčiai?“', '„“')).toBeUndefined();

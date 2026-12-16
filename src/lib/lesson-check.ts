@@ -29,6 +29,8 @@ export interface CheckContext {
   today?: Date;
   /** The quotation marks of `lang`, opening then closing: meta.quotes of locales/<lang>.json. */
   quotes?(lang: string): string | undefined;
+  /** Are these two files under public/ the same, byte for byte (false when one is missing)? */
+  sameFile?(a: string, b: string): boolean;
 }
 
 export interface LessonInput {
@@ -219,7 +221,8 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   const stale = reviewProblem(lesson.reviewed, ctx.today);
   if (stale) add('warning', 'reviewed', 'lesson', stale);
 
-  // Media: present, in this language's folders, within the conventions.
+  // Media: present, in this language's folders, within the conventions, not a copy of the source's.
+  const from = lesson.translatedFrom?.lang !== lang ? lesson.translatedFrom?.lang : undefined;
   const own = new RegExp(`^(media/(${escapeRegExp(lang)}|shared)/|media/[^/]+$|third-party/${escapeRegExp(lang)}/)`);
   const media = (where: string, path: string | undefined) => {
     if (!path) return;
@@ -228,6 +231,17 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
       add('error', 'media-folder', where, `${path} is not in media/${lang}/, media/shared/ or third-party/${lang}/`);
     } else if (path.startsWith(`media/${lang}/`) && !path.startsWith(`media/${lang}/${id}/`)) {
       add('warning', 'media-folder', where, `${path}: this lesson's own pictures go in media/${lang}/${id}/`);
+    }
+    // A translation's own pictures show its own language: new-locale copies the source's into
+    // media/<lang>/ and third-party/<lang>/ as stand-ins, to be captured again.
+    const theirs = from && path.replace(new RegExp(`^(media|third-party)/${escapeRegExp(lang)}/`), `$1/${from}/`);
+    if (theirs && theirs !== path && ctx.sameFile?.(path, theirs)) {
+      add(
+        'error',
+        'media-copy',
+        where,
+        `public/${path} is the ${from} file byte for byte (public/${theirs}): the screen in ${from}. Capture it in ${lang} (docs/CAPTURE.md), or for a picture without words use one file in media/shared/`,
+      );
     }
   };
 

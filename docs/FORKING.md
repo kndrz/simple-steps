@@ -120,7 +120,9 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
 5. **Pictures:** make Spanish ones with `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md));
    other companies' screenshots go in `public/third-party/es/` with a `.license` file each.
    Lessons 0, 1, 2, 17, 19 and 20 have screenshots. The others show drawings that every language
-   shares: nothing to make, only their `alt:` text to translate.
+   shares: nothing to make, only their `alt:` text to translate. `new-locale` puts the English
+   screenshots in your folders as stand-ins; `npm run lessons:check` stops a published lesson that
+   still has one byte for byte, so keep such a lesson in `status: review` until its pictures are yours.
 6. **Progress:** `npm run i18n:status` shows what is still missing, draft or outdated.
 7. **Tell us:** open a "New country" issue upstream so we can link to you.
 

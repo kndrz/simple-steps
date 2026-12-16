@@ -244,6 +244,7 @@ export function checkContent(root = '.', only: { lang?: string; lesson?: string 
     lessonExists: (_lang, id) => all.some((l) => l.id === id),
     pageExists: (lang, slug) => pages(lang).includes(slug) || contentLangs(root).some((l) => pages(l).includes(slug)),
     quotes: (lang) => localeMeta(root, lang).quotes,
+    sameFile: (a, b) => existsSync(pub(a)) && existsSync(pub(b)) && readFileSync(pub(a)).equals(readFileSync(pub(b))),
   };
   const budgetSeen = new Set<string>();
   for (const l of all) {
