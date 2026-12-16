@@ -163,6 +163,9 @@ forks should read **Changed** and **Removed** before pulling).
   (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
 ### Changed
+- **The Lithuanian site moved to its own address, `irasmoku.lt`** (was `irasmoku.denaskinderis.lt`):
+  `site.config.yaml` `url`, README and `docs/DEPLOY.md` (how an own domain is pointed at GitHub
+  Pages). Still hidden from search engines until launch.
 - **Content format: `kind:` replaces `confirm:` on every step** (forks: read this). A step without
   `kind:` or with `confirm:` stops the build with a message. Run `npm run migrate:step-kinds` once:
   this project's lessons get the kinds chosen by hand and their recipe; a fork's own lessons get

@@ -45,7 +45,7 @@ most of this, and contributions that break it are closed. Details: [docs/PRINCIP
 
 ## Live example
 
-**[Ir aš moku](https://irasmoku.denaskinderis.lt)** ("I can do it too"): the Lithuanian site, built
+**[Ir aš moku](https://irasmoku.lt)** ("I can do it too"): the Lithuanian site, built
 and published from this repository on every merge (test phase, hidden from search engines).
 *Simple Steps* is the project; every country site picks its own name.
 

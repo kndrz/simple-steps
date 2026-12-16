@@ -5,7 +5,7 @@
 siteId: simple-steps
 
 # Your public address (no trailing slash) and the path the site lives under ("/" for a whole domain).
-url: https://irasmoku.denaskinderis.lt
+url: https://irasmoku.lt
 basePath: /
 
 # Languages: the first page people land on, and every language you publish.

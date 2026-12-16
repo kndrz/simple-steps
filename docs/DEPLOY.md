@@ -42,7 +42,7 @@ pages and info pages) and a `robots.txt` that names it. A test build has no site
 For a public fork. Nothing to configure in the workflow.
 
 **Example: the Lithuanian site (Ir aš moku)** runs this way: this repository's own GitHub Pages,
-custom domain `irasmoku.denaskinderis.lt` with HTTPS enforced, the variable `NOINDEX=true` while
+custom domain `irasmoku.lt` (A and AAAA records to GitHub Pages, `www` CNAME to `<user>.github.io`, domain verified in the GitHub account) with HTTPS enforced, the variable `NOINDEX=true` while
 it is in its test phase, and no `PAGES_REPO`.
 
 1. In `site.config.yaml` set `url` and `basePath` (or run `npm run setup`):
