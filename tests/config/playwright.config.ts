@@ -1,7 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { parseConfig } from './src/lib/config';
-import { ownPort } from './scripts/lib/port.mjs';
+import { join } from 'node:path';
+import { parseConfig } from '../../src/lib/config';
+import { ownPort } from '../../scripts/lib/port.mjs';
 
 // Serves the built dist/ (run the build first; `npm run gate` does), on this checkout's own port.
 const config = parseConfig(readFileSync(process.env.SITE_CONFIG || 'site.config.yaml', 'utf8'));
@@ -9,7 +10,9 @@ const config = parseConfig(readFileSync(process.env.SITE_CONFIG || 'site.config.
 const port = Number(process.env.PW_PORT) || ownPort(0);
 
 export default defineConfig({
-  testDir: 'tests/e2e',
+  testDir: '../e2e',
+  // Configs live in tests/config/; results and the preview server stay at the project root.
+  outputDir: '../../test-results',
   fullyParallel: true,
   workers: process.env.CI ? 2 : 2,
   reporter: process.env.CI ? 'github' : 'list',
@@ -22,6 +25,7 @@ export default defineConfig({
     command: `npx astro preview --host 127.0.0.1 --port ${port} --ignore-lock`,
     url: `http://127.0.0.1:${port}${config.basePath}`,
     // Never test a server we didn't start (it may be another checkout's build).
+    cwd: join(import.meta.dirname, '../..'),
     reuseExistingServer: false,
     timeout: 60_000,
   },

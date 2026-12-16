@@ -152,7 +152,7 @@ let code = 0;
 try {
   execFileSync(
     process.execPath,
-    [join(root, 'node_modules/@playwright/test/cli.js'), 'test', '-c', 'playwright.sync.config.ts', ...process.argv.slice(2)],
+    [join(root, 'node_modules/@playwright/test/cli.js'), 'test', '-c', 'tests/config/playwright.sync.config.ts', ...process.argv.slice(2)],
     {
       env: {
         ...buildEnv,

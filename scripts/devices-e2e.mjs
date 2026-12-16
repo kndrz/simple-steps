@@ -6,7 +6,7 @@
  *   1. copy the project to .cache/devices-e2e/ (like the fork test) and add
  *      tests/fixtures/{devices,practice}/<lang>/lessons/* to its content/<lang>/lessons/
  *   2. build it (a hidden test build, NOINDEX=true) and run check-dist on it
- *   3. run tests/e2e-devices/ with Playwright against it (playwright.devices.config.ts)
+ *   3. run tests/e2e-devices/ with Playwright against it (tests/config/playwright.devices.config.ts)
  * Part of `npm run gate`. The test lessons are never in content/, so never in a real build or a fork.
  *
  *   npm run devices-e2e                      everything
@@ -70,7 +70,7 @@ let code = 0;
 try {
   execFileSync(
     process.execPath,
-    [join(root, 'node_modules/@playwright/test/cli.js'), 'test', '-c', 'playwright.devices.config.ts', ...playwrightArgs],
+    [join(root, 'node_modules/@playwright/test/cli.js'), 'test', '-c', 'tests/config/playwright.devices.config.ts', ...playwrightArgs],
     // Its own port, apart from the main browser checks and the backend tests of this checkout.
     { env: { ...env, DEVICES_SITE: work, DEVICES_PORT: String(ownPort(0) + 20000) }, stdio: 'inherit' },
   );

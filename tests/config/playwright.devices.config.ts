@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseConfig } from './src/lib/config';
+import { parseConfig } from '../../src/lib/config';
 
 // Started by scripts/devices-e2e.mjs: a scratch copy of the site with test lessons that have steps
 // per device, built in DEVICES_SITE, served here on DEVICES_PORT.
@@ -11,7 +11,9 @@ if (!site || !port) throw new Error('run through scripts/devices-e2e.mjs (it set
 const config = parseConfig(readFileSync(process.env.SITE_CONFIG || join(site, 'site.config.yaml'), 'utf8'));
 
 export default defineConfig({
-  testDir: 'tests/e2e-devices',
+  testDir: '../e2e-devices',
+  // Configs live in tests/config/; results and the preview server stay at the project root.
+  outputDir: '../../test-results',
   fullyParallel: true,
   workers: 2,
   reporter: process.env.CI ? 'github' : 'list',

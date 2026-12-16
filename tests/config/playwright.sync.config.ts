@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { parseConfig } from './src/lib/config';
+import { join } from 'node:path';
+import { parseConfig } from '../../src/lib/config';
 
 // Started by scripts/sync-e2e.mjs (backend + fake mailbox already running).
 const config = parseConfig(readFileSync(process.env.SITE_CONFIG!, 'utf8'));
@@ -8,7 +9,9 @@ const port = Number(process.env.SYNC_SITE_PORT);
 if (!port) throw new Error('run through scripts/sync-e2e.mjs (it sets SYNC_SITE_PORT)');
 
 export default defineConfig({
-  testDir: 'tests/e2e-sync',
+  testDir: '../e2e-sync',
+  // Configs live in tests/config/; results and the preview server stay at the project root.
+  outputDir: '../../test-results',
   // One worker, files in order: the per-IP rate limit test runs last and blocks the IP.
   workers: 1,
   fullyParallel: false,
@@ -18,6 +21,7 @@ export default defineConfig({
   webServer: {
     command: `npx astro preview --host 127.0.0.1 --port ${port} --ignore-lock`,
     url: `http://127.0.0.1:${port}${config.basePath}`,
+    cwd: join(import.meta.dirname, '../..'),
     reuseExistingServer: false,
     timeout: 60_000,
   },
