@@ -5,8 +5,9 @@
 # - chatgpt.com answers a script with a check for robots (HTTP 403), so every picture is a drawing of
 #   ChatGPT's own layout without its words (public/media/shared/chatgpt/): the address, the name, the real
 #   places of the buttons. Real screenshots are an option: capture/manual/05-first-ai-question.md.
-# - ChatGPT's buttons are described by place and shape, not by name: its Lithuanian words could not be
-#   read by a script. Whoever captures real screenshots adds the words they see, in bold.
+# - ChatGPT's buttons are described by place and shape, not by name. Named in the tip of step 1, as
+#   chatgpt.com shows them logged out in Lithuanian (read off the page 2026-12-16): "Prisijungti" and
+#   "Registruotis nemokamai" at the top, the question field in the middle.
 # Translating: the step 4 tip says AI also understands text typed without Lithuanian letters.
 #   Name your own language's letters, or drop that sentence.
 id: 05-first-ai-question
@@ -44,7 +45,7 @@ steps:
     image:
       src: media/shared/chatgpt/open.svg
       alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta chatgpt.com. Po ja – „ChatGPT“ puslapis su teksto laukeliu klausimui.
-    tip: Atsirado langas, siūlantis prisijungti? Jo apačioje paspauskite nuorodą, kuri leidžia tęsti neprisijungus.
+    tip: '**Prisijungti** ir **Registruotis nemokamai** puslapio viršuje skirti paskyrai. Jos nereikia: klausimą rašykite laukelyje per vidurį.'
   - title: Parašykite klausimą
     kind: do
     text: |

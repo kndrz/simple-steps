@@ -6,6 +6,8 @@
 #   ChatGPT's own layout without its words (public/media/shared/chatgpt/): the address, the name, the real
 #   places of the buttons. Real screenshots are an option: capture/manual/05-first-ai-question.md.
 # - ChatGPT's buttons are described by place and shape, not by name, so the text holds in every language.
+#   Named in the tip of step 1, as chatgpt.com shows them logged out (read off the page 2026-12-16, en
+#   and lt): "Log in" and "Sign up for free" at the top, the question field in the middle.
 # Translators: if another AI app is the usual one in your country, name it in step 1 with its address,
 # say whether it needs an account, and keep the five steps.
 id: 05-first-ai-question
@@ -43,7 +45,7 @@ steps:
     image:
       src: media/shared/chatgpt/open.svg
       alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.
-    tip: A window that offers to log you in? At its bottom, press the link that lets you carry on without logging in.
+    tip: '**Log in** and **Sign up for free** at the top of the page are for an account. You do not need one: write your question in the field in the middle.'
   - title: Write a question
     kind: do
     text: |
