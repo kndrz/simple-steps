@@ -19,6 +19,7 @@ group: talk
 title: Create an email address
 summary: A free email address in about 20 minutes. You need it for bills, login codes and most apps, AI apps included.
 minutes: 20
+recipe: how-to
 level: everyday
 teaches: [email-address]
 short:

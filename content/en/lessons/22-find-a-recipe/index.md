@@ -11,6 +11,7 @@ group: internet
 title: Find a recipe on the internet
 summary: Type what you want in the address bar, skip the ads, open a result. Then practise on a look-alike page.
 minutes: 10
+recipe: how-to
 level: everyday
 teaches: [web-search]
 short:

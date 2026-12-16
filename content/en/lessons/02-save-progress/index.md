@@ -12,6 +12,7 @@ group: internet
 title: "Save your progress: log in here"
 summary: Carry on from another phone or computer. You log in with a 6-digit code from an email, with no password.
 minutes: 10
+recipe: how-to
 level: everyday
 teaches: [login-code]
 uses: [email-address]

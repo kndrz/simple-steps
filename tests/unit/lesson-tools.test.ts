@@ -316,12 +316,14 @@ describe('migrate:curriculum', () => {
 });
 
 describe('migrate:step-kinds', () => {
-  /** A lesson as it was before step kinds: no kind: lines, and confirm: false where there is no tick. */
+  /** A lesson as it was before step kinds: no recipe: and kind: lines, and confirm: false where there is no tick. */
   const old = (text: string) =>
-    text.replace(/^( +)kind: (do|read|spot)\n/gm, (_, indent: string, kind: string) => (kind === 'do' ? '' : `${indent}confirm: false\n`));
+    text
+      .replace(/^recipe: .*\n/m, '')
+      .replace(/^( +)kind: (do|read|spot)\n/gm, (_, indent: string, kind: string) => (kind === 'do' ? '' : `${indent}confirm: false\n`));
   const file = (lang: string, id: string) => join(root, 'content', lang, 'lessons', id, 'index.md');
 
-  it('gives every step its kind, drops confirm:, changes nothing else, and is safe to run twice', async () => {
+  it('gives every step its kind and every lesson its recipe, drops confirm:, changes nothing else, and is safe to run twice', async () => {
     const { migrateStepKinds, UPSTREAM } = await import('../../scripts/migrate-step-kinds');
     const ids = lessonIds('en', root);
     expect(Object.keys(UPSTREAM).sort()).toEqual(ids);
@@ -338,7 +340,12 @@ describe('migrate:step-kinds', () => {
     for (const id of ids) expect(readFileSync(file('en', id), 'utf8'), id).toBe(now.get(id));
     const own = lessonSchema.parse(readLesson('en', '50-own', root).data);
     expect(own.steps.map((s) => s.kind)).toEqual(own.steps.map(() => 'read'));
+    expect(own.recipe).toBeUndefined();
     expect(migrateStepKinds(root).changed).toEqual([]);
+    // A branch that has the kinds already only gets the recipe.
+    writeFileSync(file('en', '13-what-is-ai'), (now.get('13-what-is-ai') ?? '').replace('recipe: understand\n', ''));
+    expect(migrateStepKinds(root)).toEqual({ changed: ['en/13-what-is-ai'], guessed: [] });
+    expect(readFileSync(file('en', '13-what-is-ai'), 'utf8')).toBe(now.get('13-what-is-ai'));
   });
 
   it('a lesson from before says how to upgrade it', () => {

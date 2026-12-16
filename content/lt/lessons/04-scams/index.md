@@ -7,6 +7,7 @@ group: safe
 title: Sukčiai Lietuvoje – kaip juos atpažinti
 summary: Netikros SMS apie siuntinius, skambučiai „iš banko“ ar „iš Sodros“ ir „artimasis pateko į bėdą“. Kaip atpažinti ir ką daryti.
 minutes: 15
+recipe: stay-safe
 level: start
 teaches: [spot-scam]
 # Facts checked 2026-12-14 (Lithuania):

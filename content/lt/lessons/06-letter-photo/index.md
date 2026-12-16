@@ -19,6 +19,7 @@ group: life
 title: Laiško nuotrauka – paklauskite DI
 summary: Nufotografuokite laišką ar sąskaitą ir paprašykite DI paprastais žodžiais paaiškinti, ko iš jūsų norima.
 minutes: 15
+recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-photo, ai-explain]

@@ -15,6 +15,7 @@ group: ai
 title: Your first question to AI
 summary: What AI is and how to ask it something in plain words. No special commands, no right or wrong way.
 minutes: 15
+recipe: how-to
 level: confident
 ai-stage: ask
 teaches: [ask-ai]

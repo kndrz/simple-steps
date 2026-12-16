@@ -6,6 +6,7 @@ group: work
 title: Write a price quote or invoice text for a client with AI
 summary: You know the job and the price. AI turns your notes into a clear text a client can read.
 minutes: 15
+recipe: how-to
 level: advanced
 ai-stage: create
 teaches: [ai-draft, copy-paste]

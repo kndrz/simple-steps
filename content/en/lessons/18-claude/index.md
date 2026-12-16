@@ -39,6 +39,7 @@ group: ai
 title: Start with Claude
 summary: Open Claude, create a free account, ask by typing, by voice or with a photo. Then switch off training on your chats and learn to delete them.
 minutes: 20
+recipe: app-tour
 level: confident
 ai-stage: ask
 teaches: [ai-account, ai-voice, ai-privacy-settings]

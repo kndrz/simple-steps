@@ -32,6 +32,7 @@ group: ai
 title: Pradėkite su „Gemini“
 summary: Atsidarykite „Gemini“ su savo „Google“ paskyra, klauskite raštu, balsu ar su nuotrauka. Tada išjunkite DI mokymą iš savo pokalbių ir išmokite juos ištrinti.
 minutes: 20
+recipe: app-tour
 level: confident
 ai-stage: ask
 teaches: [ai-account, ai-voice, ai-privacy-settings]

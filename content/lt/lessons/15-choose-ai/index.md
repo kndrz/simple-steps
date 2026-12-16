@@ -25,6 +25,7 @@ group: ai
 title: Kurį DI pasirinkti
 summary: „ChatGPT“, „Gemini“, „Claude“ ar „Copilot“? Trumpas ir sąžiningas patarimas. Pradėkite nuo vieno, nemokamai, ir keiskite kada norite.
 minutes: 10
+recipe: understand
 level: confident
 ai-stage: understand
 teaches: [choose-ai-app]

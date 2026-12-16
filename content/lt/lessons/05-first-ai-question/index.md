@@ -16,6 +16,7 @@ group: ai
 title: Pirmasis klausimas dirbtiniam intelektui
 summary: Kas yra dirbtinis intelektas (DI) ir kaip jo ko nors paklausti paprastais žodžiais. Jokių specialių komandų, jokio „teisingo“ būdo.
 minutes: 15
+recipe: how-to
 level: confident
 ai-stage: ask
 teaches: [ask-ai]

@@ -11,6 +11,7 @@ group: internet
 title: Raskite receptą internete
 summary: Adreso eilutėje įrašykite, ko ieškote, praleiskite reklamas, atidarykite rezultatą. Paskui pasipraktikuokite panašiame puslapyje.
 minutes: 10
+recipe: how-to
 level: everyday
 teaches: [web-search]
 short:

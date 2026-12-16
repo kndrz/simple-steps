@@ -222,6 +222,16 @@ const platformList = z.array(z.enum(PLATFORMS)).min(1).refine(unique, 'a device 
 export const STEP_KINDS = ['do', 'read', 'spot'] as const;
 export type StepKind = (typeof STEP_KINDS)[number];
 
+/**
+ * Lesson recipes (docs/LESSONS.md, "Recipes"): the proven shapes a new lesson starts from.
+ * - `how-to`: one task from start to end (create an email address): mostly `do` steps.
+ * - `stay-safe`: a danger (scams, passwords): what it looks like (`read`, `spot`), then what to do.
+ * - `understand`: an idea (what AI is): mostly `read` steps, one everyday comparison, one try.
+ * - `app-tour`: the main places of one app (start with ChatGPT): open it, use it, its privacy settings.
+ */
+export const RECIPES = ['how-to', 'stay-safe', 'understand', 'app-tour'] as const;
+export type Recipe = (typeof RECIPES)[number];
+
 /** Does a step show the "I did it" tick? Only when the learner does something on it. */
 export const hasTick = (step: { kind: StepKind }): boolean => step.kind === 'do';
 
@@ -313,6 +323,11 @@ export const lessonSchema = z
     title: z.string().min(1),
     summary: z.string().min(1),
     minutes: z.number().int().positive(),
+    /**
+     * The lesson's shape, one of RECIPES. `lessons:check` compares the steps' kinds with it and
+     * gives hints (never errors); left out, it asks for one. The same in every language.
+     */
+    recipe: z.enum(RECIPES, { error: `recipe: one of ${RECIPES.join(', ')} (docs/LESSONS.md#recipes)` }).optional(),
     /** How far along a learner is expected to be: an id from content/<lang>/levels.yaml (`start`, `everyday` …). */
     level: slug,
     /**

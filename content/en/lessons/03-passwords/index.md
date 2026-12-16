@@ -6,6 +6,7 @@ group: safe
 title: Safe passwords
 summary: How to make a password that is hard to guess and easy to remember, and where to keep it.
 minutes: 10
+recipe: stay-safe
 level: everyday
 teaches: [strong-password]
 # Facts checked 2026-12-14:

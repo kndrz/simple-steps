@@ -6,6 +6,7 @@ group: work
 title: Mandagus ir greitas atsakymas klientui
 summary: Pikta, neaiški ar labai ilga kliento žinutė. DI paruošia atsakymą, jūs jį išsiunčiate.
 minutes: 10
+recipe: how-to
 level: advanced
 ai-stage: create
 teaches: [ai-draft, copy-paste]

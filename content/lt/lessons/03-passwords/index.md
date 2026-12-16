@@ -6,6 +6,7 @@ group: safe
 title: Saugūs slaptažodžiai
 summary: Kaip sugalvoti slaptažodį, kurį sunku atspėti ir lengva prisiminti, ir kur jį laikyti.
 minutes: 10
+recipe: stay-safe
 level: everyday
 teaches: [strong-password]
 # Facts checked 2026-12-14:

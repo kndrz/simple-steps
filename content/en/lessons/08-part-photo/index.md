@@ -6,6 +6,7 @@ group: work
 title: "Photo of a broken part or an error code: ask AI what it is"
 summary: You do not know what the part is called, or what the code on the display means. Take a photo and ask.
 minutes: 10
+recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-photo]

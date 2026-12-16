@@ -6,6 +6,7 @@ group: internet
 title: Kaip veikia ši svetainė
 summary: „Toliau“, „Atgal“, didesnis paveikslėlis ir ką daryti įstrigus. Po šios pamokos žinosite, kaip veikia visa svetainė.
 minutes: 5
+recipe: app-tour
 level: start
 teaches: [this-website]
 short:

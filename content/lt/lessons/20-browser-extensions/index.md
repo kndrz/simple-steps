@@ -29,6 +29,7 @@ reviewed: 2026-12-14
 title: "Naršyklės plėtiniai: kaip įsidiegti saugiai"
 summary: Mažos papildomos programos naršyklei. Ką jos mato, kaip plėtinį patikrinti prieš diegiant ir kaip jį pašalinti.
 minutes: 15
+recipe: stay-safe
 level: confident
 teaches: [browser-extension]
 platforms: [windows, mac, chromebook]

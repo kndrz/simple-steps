@@ -4,7 +4,7 @@
  * Pure functions: the caller says how to look at files, so tests need no disk.
  */
 import type { Practice } from './practice';
-import type { Explain, Lesson, Step } from './schema';
+import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
 
 export type Level = 'error' | 'warning';
 
@@ -284,8 +284,56 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     }
   }
   checkDevices(lesson, add);
+  checkRecipe(lesson, add);
   if (practice) checkPractice(lesson, practice, { media, text, add });
   return issues;
+}
+
+/**
+ * What each recipe's steps look like (docs/LESSONS.md, "Recipes"), as hints: the shapes come from
+ * 23 lessons, so they warn until more lessons show they hold. Each check returns what is off.
+ */
+export const RECIPE_SHAPES: Record<Recipe, (count: Record<StepKind, number>, total: number, lesson: Lesson) => string[]> = {
+  'how-to': (n, total) => [
+    n.do < 3 ? `a how-to walks through a task: at least 3 do steps (it has ${n.do})` : '',
+    n.do * 2 < total ? `most steps of a how-to are do steps: ${n.do} of ${total} here (is it recipe understand or stay-safe?)` : '',
+    n.do > 8 ? `${n.do} do steps: a how-to of more than 8 is two tasks, so make it two lessons` : '',
+  ],
+  'stay-safe': (_, _total, lesson) => [
+    lesson.steps[0]?.kind === 'do' ? 'a stay-safe lesson first shows the danger: start with a read or spot step' : '',
+  ],
+  understand: (n, total, lesson) => [
+    lesson.explain ? '' : 'an understand lesson carries one everyday comparison: add explain: (docs/LESSONS.md#explain-it-simply)',
+    n.read * 2 < total ? `most steps of an understand lesson are read steps: ${n.read} of ${total} here (is it a how-to?)` : '',
+  ],
+  'app-tour': (n) => [n.do < 3 ? `an app tour opens the app and uses its main places: at least 3 do steps (it has ${n.do})` : ''],
+};
+
+/** The lesson's recipe and its steps' kinds: hints only. */
+function checkRecipe(lesson: Lesson, add: Add) {
+  if (!lesson.recipe) {
+    add(
+      'warning',
+      'recipe',
+      'lesson',
+      'no recipe: set recipe: how-to, stay-safe, understand or app-tour, the shape it follows (docs/LESSONS.md#recipes)',
+    );
+  }
+  if (lesson.draft || lesson.steps.length === 0) return;
+  const count: Record<StepKind, number> = { do: 0, read: 0, spot: 0 };
+  for (const step of lesson.steps) count[step.kind]++;
+  if (count.do === 0 && lesson.recipe !== 'understand') {
+    add(
+      'warning',
+      'kind',
+      'lesson',
+      'no do step: nothing for the learner to try on their phone, computer or paper. Add one (they act on the advice once), or, for an idea only, set recipe: understand',
+    );
+  }
+  if (!lesson.recipe) return;
+  for (const problem of RECIPE_SHAPES[lesson.recipe](count, lesson.steps.length, lesson)) {
+    if (problem) add('warning', 'recipe', 'lesson', `recipe: ${lesson.recipe}: ${problem}`);
+  }
 }
 
 type Add = (level: Level, rule: string, where: string, message: string) => void;
@@ -558,9 +606,9 @@ export function stepShape(step: Step): { kind: string; media: string; notes: str
 
 /**
  * The lesson's place in the curriculum (docs/LESSONS.md, "Levels, tracks and skills"): its level,
- * AI stage, skills and devices. Ids, not words, so they are the same in every language.
+ * AI stage, skills, devices and recipe. Ids, not words, so they are the same in every language.
  */
-export function curriculumShape(lesson: Lesson): Record<'level' | 'ai-stage' | 'teaches' | 'uses' | 'platforms', string> {
+export function curriculumShape(lesson: Lesson): Record<'level' | 'ai-stage' | 'teaches' | 'uses' | 'platforms' | 'recipe', string> {
   const ids = (list: readonly string[] | undefined) => (list ? `[${list.join(', ')}]` : 'none');
   return {
     level: lesson.level,
@@ -568,6 +616,7 @@ export function curriculumShape(lesson: Lesson): Record<'level' | 'ai-stage' | '
     teaches: ids(lesson.teaches),
     uses: ids(lesson.uses),
     platforms: ids(lesson.platforms),
+    recipe: lesson.recipe ?? 'none',
   };
 }
 
@@ -633,7 +682,7 @@ export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson; p
     }
   }
 
-  // Level, AI stage, skills and devices: the same in every language (drafts too: they sit in the lists).
+  // Level, AI stage, skills, devices and recipe: the same in every language (drafts too: they sit in the lists).
   for (const { lang, lesson } of versions) {
     if (!first || lang === first.lang) continue;
     const mine = curriculumShape(lesson);
@@ -644,7 +693,7 @@ export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson; p
         rule: 'structure',
         level: 'error',
         where: lang,
-        message: `${key}: ${mine[key]}, but ${first.lang} has ${theirs[key]}: level, ai-stage, teaches, uses and platforms are ids, the same in every language`,
+        message: `${key}: ${mine[key]}, but ${first.lang} has ${theirs[key]}: level, ai-stage, teaches, uses, platforms and recipe are ids, the same in every language`,
       });
     }
   }

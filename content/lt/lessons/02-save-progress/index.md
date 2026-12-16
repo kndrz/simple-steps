@@ -11,6 +11,7 @@ group: internet
 title: Išsaugokite pažangą – prisijunkite čia
 summary: Tęskite kitame telefone ar kompiuteryje. Prisijungsite 6 skaitmenų kodu iš el. laiško – be slaptažodžio.
 minutes: 10
+recipe: how-to
 level: everyday
 teaches: [login-code]
 uses: [email-address]

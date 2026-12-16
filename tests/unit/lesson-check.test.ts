@@ -48,6 +48,8 @@ function lesson(patch: Record<string, unknown> = {}, step: Record<string, unknow
     minutes: 5,
     level: 'beginner',
     short: ['Open **Photos**.', 'Pick the photo.', 'Press **Send**.'],
+    recipe: 'how-to',
+    // The step under test, then three more of the task (so a how-to keeps its shape whatever the first one is).
     steps: [
       {
         title: 'Open the app',
@@ -56,6 +58,12 @@ function lesson(patch: Record<string, unknown> = {}, step: Record<string, unknow
         image: { src: 'media/en/01-x/1.webp', alt: 'The Photos app' },
         ...step,
       },
+      ...['Pick the photo', 'Press Share', 'Press Send'].map((title) => ({
+        title,
+        kind: 'do',
+        text: 'Press it.',
+        image: { src: 'media/shared/marked.svg', alt: title },
+      })),
     ],
     ...patch,
   });
@@ -174,6 +182,45 @@ describe('lesson checks', () => {
     // Text, tip and warning count together on a step to read.
     expect(found({ kind: 'read', text: 'Short one. '.repeat(51) })).toEqual(['warning readability step 1', 'warning kind step 1']);
     expect(found({ kind: 'do', text: 'Short one. '.repeat(51) })).toEqual(['warning readability step 1']);
+  });
+
+  it('recipes: the steps follow the shape of the lesson (hints only)', () => {
+    const steps = (kinds: string) =>
+      kinds
+        .split(' ')
+        .map((kind, i) => ({ title: `Step ${i + 1}`, kind, text: 'Press **Next**.', image: { src: 'media/shared/marked.svg', alt: 'x' } }));
+    const explain = { image: 'media/shared/a.svg', alt: 'x', lines: ['One.', 'Two.'] };
+    const hints = (recipe: string | undefined, kinds: string, patch: Record<string, unknown> = {}) =>
+      run(lesson({ recipe, steps: steps(kinds), ...patch }))
+        .filter((i) => i.rule === 'recipe' || (i.rule === 'kind' && i.where === 'lesson'))
+        .map((i) => `${i.level} ${i.rule}: ${i.message}`);
+    // Each recipe with a fitting lesson: nothing to say.
+    expect(hints('how-to', 'read do do do')).toEqual([]);
+    expect(hints('stay-safe', 'read spot spot do')).toEqual([]);
+    expect(hints('understand', 'read read read do', { explain })).toEqual([]);
+    expect(hints('understand', 'read read read', { explain })).toEqual([]);
+    expect(hints('app-tour', 'do do do do')).toEqual([]);
+    // Off the shape: hints, never errors.
+    expect(hints('how-to', 'read read do do')).toEqual([
+      'warning recipe: recipe: how-to: a how-to walks through a task: at least 3 do steps (it has 2)',
+    ]);
+    expect(hints('how-to', 'read read read read do do do')).toEqual([
+      'warning recipe: recipe: how-to: most steps of a how-to are do steps: 3 of 7 here (is it recipe understand or stay-safe?)',
+    ]);
+    expect(hints('how-to', 'do do do do do do do do do')[0]).toContain('9 do steps: a how-to of more than 8 is two tasks');
+    expect(hints('stay-safe', 'do spot spot')[0]).toContain('first shows the danger');
+    expect(hints('understand', 'read do do', { explain })[0]).toContain('most steps of an understand lesson are read steps: 1 of 3');
+    expect(hints('understand', 'read read read')[0]).toContain('add explain:');
+    expect(hints('app-tour', 'read do do')[0]).toContain('at least 3 do steps (it has 2)');
+    // No do step at all: a hint, except for an idea-only lesson.
+    expect(hints('stay-safe', 'read spot spot')).toEqual([
+      'warning kind: no do step: nothing for the learner to try on their phone, computer or paper. Add one (they act on the advice once), or, for an idea only, set recipe: understand',
+    ]);
+    // No recipe: a hint asking for one.
+    expect(hints(undefined, 'do do do')).toEqual([
+      'warning recipe: no recipe: set recipe: how-to, stay-safe, understand or app-tour, the shape it follows (docs/LESSONS.md#recipes)',
+    ]);
+    expect(() => lesson({ recipe: 'tutorial' })).toThrow(/recipe: one of how-to, stay-safe, understand, app-tour/);
   });
 
   it('accepts web, mail, phone, lesson:, lesson:<id>/<step>, page: and placeholder links', () => {

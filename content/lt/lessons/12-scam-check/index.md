@@ -7,6 +7,7 @@ group: safe
 title: Ar tai sukčiai? Pasitikrinkite žinutę ar skambutį su DI
 summary: Keista SMS, el. laiškas ar skambutis. Prieš ką nors spausdami ar mokėdami per minutę gaukite antrą nuomonę.
 minutes: 10
+recipe: stay-safe
 level: confident
 ai-stage: check
 teaches: [ai-second-opinion, copy-paste]

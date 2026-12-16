@@ -6,6 +6,7 @@ group: work
 title: Sugedusios detalės ar klaidos kodo nuotrauka – paklauskite DI, kas tai
 summary: Nežinote, kaip vadinasi detalė ar ką reiškia kodas ekranėlyje? Nufotografuokite ir paklauskite.
 minutes: 10
+recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-photo]

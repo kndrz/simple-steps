@@ -43,6 +43,7 @@ group: ai
 title: Pradėkite su „Copilot“
 summary: Atsidarykite „Microsoft Copilot“, klauskite raštu, balsu ar su nuotrauka. Tada išjunkite tai, ką jis apie jus kaupia, ir išmokite ištrinti pokalbius.
 minutes: 20
+recipe: app-tour
 level: confident
 ai-stage: ask
 teaches: [ai-account, ai-voice, ai-privacy-settings]

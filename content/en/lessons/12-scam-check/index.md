@@ -6,6 +6,7 @@ group: safe
 title: "Is this a scam? Check a message or a call with AI"
 summary: A strange text message, email or call. Before you press or pay anything, get a second opinion in a minute.
 minutes: 10
+recipe: stay-safe
 level: confident
 ai-stage: check
 teaches: [ai-second-opinion, copy-paste]

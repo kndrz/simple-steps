@@ -36,6 +36,7 @@ reviewed: 2026-12-14
 title: "DI naršyklėje: ką jis mato ir kaip jį sustabdyti"
 summary: DI mygtukas naršyklėse „Chrome“ bei „Edge“ ir DI, kuris spaudo už jus. Ką jis skaito, kur jam ne vieta ir kaip jį išjungti.
 minutes: 20
+recipe: stay-safe
 level: advanced
 ai-stage: check
 teaches: [browser-ai]

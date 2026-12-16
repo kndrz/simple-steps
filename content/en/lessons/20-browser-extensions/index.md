@@ -29,6 +29,7 @@ reviewed: 2026-12-14
 title: "Browser extensions: add one safely"
 summary: Small extra programs for your browser. What they can see, how to check one before you add it, and how to remove it.
 minutes: 15
+recipe: stay-safe
 level: confident
 teaches: [browser-extension]
 platforms: [windows, mac, chromebook]

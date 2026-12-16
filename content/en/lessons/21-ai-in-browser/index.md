@@ -32,6 +32,7 @@ reviewed: 2026-12-14
 title: "AI in your browser: what it sees and how to stop it"
 summary: The AI button in Chrome and Edge, and AI that clicks for you. What it reads, where it has no place, and how to switch it off.
 minutes: 20
+recipe: stay-safe
 level: advanced
 ai-stage: check
 teaches: [browser-ai]

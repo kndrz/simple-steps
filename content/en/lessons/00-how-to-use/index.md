@@ -6,6 +6,7 @@ group: internet
 title: How this website works
 summary: Next, Back, a bigger picture and what to do when you are stuck. After this you know the whole website.
 minutes: 5
+recipe: app-tour
 level: start
 teaches: [this-website]
 short:

@@ -7,6 +7,7 @@ group: work
 title: Kainos pasiūlymas ar sąskaitos tekstas klientui su DI
 summary: Darbą ir kainą žinote. DI iš jūsų užrašų padarys aiškų tekstą, kurį klientas supras.
 minutes: 15
+recipe: how-to
 level: advanced
 ai-stage: create
 teaches: [ai-draft, copy-paste]

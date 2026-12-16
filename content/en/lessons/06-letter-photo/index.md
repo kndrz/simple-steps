@@ -15,6 +15,7 @@ group: life
 title: "Photo of a letter: ask AI"
 summary: Take a photo of a letter or a bill and ask AI to explain in plain words what it wants from you.
 minutes: 15
+recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-photo, ai-explain]

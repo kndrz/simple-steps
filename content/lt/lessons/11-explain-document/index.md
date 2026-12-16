@@ -6,6 +6,7 @@ group: work
 title: Dokumentas, sutartis ar sąskaita – DI paaiškins paprastais žodžiais
 summary: Keli puslapiai smulkaus šrifto. DI paprastai pasakys, kas ten parašyta, ką turite padaryti ir ko saugotis.
 minutes: 15
+recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-explain]

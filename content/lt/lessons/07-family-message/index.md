@@ -13,6 +13,7 @@ group: talk
 title: Žinutė artimiesiems ar draugams – padės DI
 summary: Sveikinimas, padėka ar nelengva žinutė. DI parašo pirmą variantą, o ką siųsti – sprendžiate jūs.
 minutes: 10
+recipe: how-to
 level: advanced
 ai-stage: create
 teaches: [ai-draft, copy-paste]

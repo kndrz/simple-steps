@@ -6,6 +6,7 @@ group: work
 title: Ask AI to explain a document, a contract or a bill in simple words
 summary: Pages of small print. AI tells you in plain words what it says, what you must do and what to watch for.
 minutes: 15
+recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-explain]

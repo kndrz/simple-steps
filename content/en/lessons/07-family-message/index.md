@@ -14,6 +14,7 @@ group: talk
 title: A message to family or friends with AI's help
 summary: A greeting, a thank-you or a hard message. AI writes the first version, you decide what gets sent.
 minutes: 10
+recipe: how-to
 level: advanced
 ai-stage: create
 teaches: [ai-draft, copy-paste]

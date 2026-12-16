@@ -6,6 +6,7 @@ group: work
 title: Reply to a client politely and fast
 summary: An angry, vague or very long message from a client. AI drafts the answer, you send it.
 minutes: 10
+recipe: how-to
 level: advanced
 ai-stage: create
 teaches: [ai-draft, copy-paste]

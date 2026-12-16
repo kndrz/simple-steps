@@ -18,6 +18,7 @@ group: ai
 title: 'AI agents: AI that does tasks for you'
 summary: What an AI agent is, what it is useful for, and three rules that keep your money and your data safe.
 minutes: 15
+recipe: understand
 level: advanced
 ai-stage: delegate
 teaches: [ai-agent]
