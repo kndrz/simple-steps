@@ -114,12 +114,12 @@ steps:
   - title: Sutikite su sąlygomis
     kind: do
     text: |
-      „Google“ dar gali pasiūlyti pridėti atsarginį el. pašto adresą. Jo neturite, todėl paspauskite **Praleisti**.
+      „Google“ dar gali pasiūlyti pridėti atsarginį el. pašto adresą. Jo neturite, todėl paspauskite **Praleisti** (1).
 
-      Paskutiniame puslapyje – privatumo ir naudojimo sąlygos. Slinkite į apačią ir paspauskite **Sutinku**. Atsivers jūsų nauja pašto dėžutė.
+      Paskutiniame puslapyje – privatumo ir naudojimo sąlygos. Slinkite į apačią ir paspauskite **Sutinku** (2). Atsivers jūsų nauja pašto dėžutė.
     image:
       src: media/shared/email/terms-agree.svg
-      alt: Ilgas teksto puslapis, paslinktas iki galo, šalia – rodyklė žemyn. Iš dviejų mygtukų apačioje apibrėžtas tamsusis, dešinėje.
+      alt: 'Du puslapiai, tarp jų rodyklė. Pirmajame – vienas tuščias laukelis: 1 – šviesus mygtukas kairėje. Antrasis – ilgas teksto puslapis, paslinktas iki galo: 2 – tamsus mygtukas apačioje.'
     tip: Kitą kartą į paštą pateksite taip pat – naršyklėje įrašę **gmail.com**. Tada reikės tik adreso ir slaptažodžio.
 ---
 Pasidėkite šalia telefoną, lapą ir rašiklį.

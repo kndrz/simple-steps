@@ -116,12 +116,12 @@ steps:
   - title: Agree to the terms
     kind: do
     text: |
-      Google may offer to add a second email address for recovery. You do not have one, so press **Skip**.
+      Google may offer to add a second email address for recovery. You do not have one, so press **Skip** (1).
 
-      The last page shows the privacy and terms. Scroll to the bottom and press **I agree**. Your new mailbox opens.
+      The last page shows the privacy and terms. Scroll to the bottom and press **I agree** (2). Your new mailbox opens.
     image:
       src: media/shared/email/terms-agree.svg
-      alt: A long page of text, scrolled to its end, with an arrow that points down. Of the two buttons at the bottom, the dark one on the right is circled.
+      alt: 'Two pages with an arrow between them. First, a page with one empty field: 1 is the light button on the left. Then a long page of text, scrolled to its end: 2 is the dark button at the bottom.'
     tip: Next time you get to your email the same way. Type **gmail.com** in the browser. Then you only need the address and the password.
 ---
 Keep your phone, a sheet of paper and a pen next to you.
