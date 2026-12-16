@@ -44,6 +44,27 @@ budget, `lessons:check`, build, `check-dist`, browser checks with axe, steps per
 ([DEPLOY.md](DEPLOY.md)). Both run inside one pinned container image (`Containerfile`, through
 `scripts/in-container.sh`), the same image contributors and `.devcontainer/` use.
 
+## Repository layout
+
+The root keeps only what tools look for there; everything else sits in a folder.
+
+```text
+.github/        CI, templates, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY
+.devcontainer/  the pinned image for Codespaces and editors
+capture/        makes lesson pictures and clips from the real pages
+content/        lessons, levels, topics and legal pages, one folder per language
+deploy/         Docker Compose for the optional progress backend
+docs/           guides (this one, DESIGN, GOVERNANCE, CREDITS, licences), decisions, reviews
+LICENSES/       full licence texts (REUSE)
+locales/        UI strings, one JSON per language
+public/         pictures, clips and other files served as they are
+scripts/        command-line tools (setup, checks, fork test, deploy)
+server/         the optional PocketBase backend
+src/            the site: pages, components, styles, lib
+tests/          unit, browser and backend tests; config/ holds the Playwright and Vitest configs
+site.config.yaml  the one file a fork edits first
+```
+
 ## Folder map
 
 | Path | What | Who edits it |
@@ -65,10 +86,10 @@ budget, `lessons:check`, build, `check-dist`, browser checks with axe, steps per
 | `scripts/` | Command-line tools: `setup`, `new-locale`, `new-lesson`, `lessons-check`, `i18n-status`, `migrate-curriculum`, `migrate-lesson-folders` and `migrate-step-kinds` (one-time upgrades), `check-dist`, `check-media`, `check-doc-links`, `fork-test`, `devices-e2e`, `sync-e2e`, `prepare-pages`, `deploy-pages.sh`, `screenshots`, `steps-overview` (every step picture on one sheet), `lesson-sheet` (one lesson on a phone, light and dark, plus its review pack) | developers |
 | `capture/` | Makes lesson pictures and clips from the real pages ([CAPTURE.md](CAPTURE.md)) | authors |
 | `server/`, `deploy/` | The optional progress backend: PocketBase hooks and migrations, its image, and the Docker Compose file + `.env.example` to run it ([FORKING.md](FORKING.md#optional-turn-on-saving-progress)) | operators who turn saving on |
-| `tests/unit/`, `tests/e2e/` | Vitest; Playwright + axe on the built site | developers |
+| `tests/unit/`, `tests/e2e/`, `tests/config/` | Vitest; Playwright + axe on the built site; the configs of both | developers |
 | `tests/e2e-devices/`, `tests/fixtures/devices/`, `tests/fixtures/practice/` | Browser tests for steps per device and for the "Try it" screens no real lesson uses yet, on test lessons that only a scratch copy gets (`npm run devices-e2e`) | developers |
 | `tests/e2e-sync/` | Browser tests with the backend on (`npm run sync-e2e`) | developers |
-| `.github/` | CI (gate → deploy), Dependabot, issue and PR templates | maintainers |
+| `.github/` | CI (gate → deploy), Dependabot, issue and PR templates, [CONTRIBUTING](../.github/CONTRIBUTING.md), code of conduct, security policy | maintainers |
 | `Containerfile`, `.devcontainer/`, `scripts/in-container.sh` | The pinned image every build and check runs in (local, CI, Codespaces) | maintainers |
 | `docs/` | This and the other guides; `decisions/` for recorded choices; `review/` for audits | everyone |
 

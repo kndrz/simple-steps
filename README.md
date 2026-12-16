@@ -149,7 +149,8 @@ flowchart LR
   D -. optional .-> P[("PocketBase<br/>email + finished steps")]
 ```
 
-The map of the code: [ARCHITECTURE.md](docs/ARCHITECTURE.md). How the lessons fit together:
+The map of the code: [ARCHITECTURE.md](docs/ARCHITECTURE.md); which folder holds what:
+[Repository layout](docs/ARCHITECTURE.md#repository-layout). How the lessons fit together:
 [CURRICULUM.md](docs/CURRICULUM.md).
 
 ## Documentation

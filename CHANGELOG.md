@@ -163,6 +163,11 @@ forks should read **Changed** and **Removed** before pulling).
   (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
 ### Changed
+- **A tidier repository root (forks pulling: move your edits along).** `CONTRIBUTING.md`,
+  `CODE_OF_CONDUCT.md` and `SECURITY.md` now live in `.github/`; `GOVERNANCE.md`, `DESIGN.md`,
+  `CREDITS.md` and `LICENSE-CONTENT.md` in `docs/`; the Playwright and Vitest configs in
+  `tests/config/` (`npm test` and `npm run a11y` pass `--config`). A folder tree:
+  [Repository layout](docs/ARCHITECTURE.md#repository-layout).
 - **README for contributors**: a visual hero (five phone screens, English), badges, a "no code needed"
   contribution table, a docs index and the project's promise up front. The good first issues are now
   real issues (#2 to #9, label `good first issue`), with a pinned call for translators and country
