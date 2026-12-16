@@ -240,6 +240,56 @@ test('no screen scrolls sideways', async ({ page }) => {
   }
 });
 
+/**
+ * One page of every kind the site has, for the tap-target check: the main screens, plus a "Try it"
+ * step, a "Check yourself" page, an info page and the page for a wrong address.
+ */
+const pageKinds = [
+  ...new Set([
+    ...mainScreens,
+    ...pages.filter((p) => /^lessons\/[^/]+\/check\/$/.test(p)).slice(0, 1),
+    ...pages
+      .filter((p) => /^lessons\/[^/]+\/\d+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('data-try'))
+      .slice(0, 1),
+    ...pages.filter((p) => p === 'accessibility/' || p === 'save/'),
+    'no-such-page-x404/',
+  ]),
+];
+
+test.describe('tap targets (360px phone)', () => {
+  test.use({ viewport: { width: 360, height: 740 } });
+  test('every link and key on every kind of page is at least 44 x 44 (links inside a sentence excepted)', async ({ page }) => {
+    for (const path of pageKinds) {
+      await page.goto(path);
+      const small = await page.evaluate(() => {
+        const out: string[] = [];
+        const pressable = 'a[href], button, summary, input:not([type="hidden"]), select, textarea, [role="button"]';
+        for (const el of document.querySelectorAll<HTMLElement>(pressable)) {
+          if (!el.getClientRects().length || getComputedStyle(el).visibility === 'hidden') continue;
+          if (el.closest('.skip-link, .visually-hidden, dialog:not([open])')) continue;
+          const words = (x: Element | null) => (x as HTMLElement | null)?.innerText.replace(/\s+/g, ' ').trim() ?? '';
+          if (el.tagName === 'A' && getComputedStyle(el).display === 'inline') {
+            // A link inside a sentence: its block has words besides the link's own.
+            let block = el.parentElement;
+            while (block && getComputedStyle(block).display === 'inline') block = block.parentElement;
+            if (words(block).length > words(el).length) continue;
+          }
+          // A link stretched over its card (a ::after layer over the whole card) is as big as the card.
+          const after = getComputedStyle(el, '::after');
+          const stretched = after.content !== 'none' && after.position === 'absolute' && el.offsetParent;
+          const box = (stretched ? el.offsetParent! : el).getBoundingClientRect();
+          if (box.width < 44 || box.height < 44) {
+            const name = words(el) || el.getAttribute('aria-label') || el.getAttribute('name') || el.tagName;
+            out.push(`${el.tagName.toLowerCase()} "${name.slice(0, 30)}": ${Math.round(box.width)} x ${Math.round(box.height)}`);
+          }
+        }
+        return out;
+      });
+      expect(small, `/${path}`).toEqual([]);
+    }
+  });
+});
+
 test.describe('phone header (360px)', () => {
   test.use({ viewport: { width: 360, height: 740 } });
   test('the site name, then the menu in one row, in every language', async ({ page }) => {

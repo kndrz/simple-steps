@@ -137,20 +137,43 @@
   padding: 0;
   list-style: none;
 }
+/* One card per lesson, and the whole card is the link (like the lesson cards of the lists). */
 .progress-row {
+  position: relative;
   overflow-wrap: break-word;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-2) var(--s-4);
+  min-height: var(--target);
+  margin-bottom: var(--edge);
   padding: var(--s-3) var(--s-4);
-  border: var(--bw) solid var(--line);
+  border: var(--bw) solid var(--key-line);
   border-radius: var(--r-2);
+  box-shadow: 0 var(--edge) 0 var(--key-line);
   background: var(--card);
 }
+.progress-row:hover {
+  background: var(--sunken);
+}
 .progress-row a {
+  color: var(--ink);
   font-weight: 700;
+  text-decoration: none;
+}
+.progress-row a::after {
+  content: '';
+  position: absolute;
+  inset: 0; /* not past the card: big text would count it as cut off */
+  border-radius: var(--r-2);
+}
+.progress-row a:focus-visible {
+  outline: none;
+}
+.progress-row a:focus-visible::after {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.4rem;
 }
 .progress-state {
   display: inline-flex;
