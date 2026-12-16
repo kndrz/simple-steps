@@ -8,6 +8,7 @@ group: __GROUP__ # the track (topic): an id from content/<lang>/groups.yaml
 title: __TITLE__
 summary: TODO One or two short sentences - what the learner will do and why it helps.
 minutes: 10
+recipe: __RECIPE__ # the shape the steps follow: how-to, stay-safe, understand or app-tour (docs/LESSONS.md#recipes)
 level: __LEVEL__ # an id from content/<lang>/levels.yaml (here the first level: move the lesson where it fits)
 # ai-stage: ask # a lesson that uses AI: its rung of the AI ladder (aiStages in content/<lang>/levels.yaml)
 teaches: [] # skills a learner has afterwards: ids from content/skills.yaml (names: content/<lang>/skills.yaml)
@@ -17,13 +18,7 @@ short: # the short version: the answer in half a minute, 3 to 5 plain sentences
   - TODO First sentence, **bold** for the word to press or type.
   - TODO Second sentence.
   - TODO Third sentence.
-# Optional, for an idea that stays abstract: the "Explain it simply" key (docs/LESSONS.md#explain-it-simply).
-# explain:
-#   image: media/shared/explain/ai-helper.svg # a wordless drawing from that folder, the same in every language
-#   alt: What the drawing shows, in a short sentence.
-#   lines: # 2 to 4 short sentences: one everyday comparison, and what follows from it
-#     - The idea, compared with something from everyday life.
-#     - What follows from it.
+__EXPLAIN__# The steps below follow the recipe: replace each TODO, keep or change each kind (do, read, spot).
 # A step that differs by device is written once per device, each with its own picture and a line
 # "only: [android]" (devices from platforms:). Steps without only: are for every device.
 steps:

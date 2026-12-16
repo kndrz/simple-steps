@@ -4,11 +4,11 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } 
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { lessonSchema } from '../../src/lib/schema';
+import { lessonSchema, RECIPES } from '../../src/lib/schema';
 import { i18nStatus, markTranslated } from '../../scripts/i18n-status';
 import { checkAll, checkContent } from '../../scripts/lessons-check';
 import { lessonIds, readLesson, setFrontMatter, translatableText } from '../../scripts/lib/lessons';
-import { newLesson, nextNumber } from '../../scripts/new-lesson';
+import { newLesson, nextNumber, RECIPE_STEPS, recipeSteps } from '../../scripts/new-lesson';
 import { direction, nativeName, newLocale, retargetMedia, setMetaString } from '../../scripts/new-locale';
 
 let root: string;
@@ -31,11 +31,12 @@ afterEach(() => rmSync(root, { recursive: true, force: true }));
 describe('new-lesson', () => {
   it('scaffolds a draft with the next free number that passes the schema', () => {
     const before = nextNumber(root);
-    const { id, file } = newLesson({ lang: 'en', slug: 'send-a-photo', title: 'Send a photo', steps: 4, root });
+    const { id, file } = newLesson({ lang: 'en', slug: 'send-a-photo', recipe: 'how-to', title: 'Send a photo', steps: 5, root });
     expect(id).toBe(`${before}-send-a-photo`);
     const lesson = lessonSchema.parse(readLesson('en', id, root).data);
     expect(lesson).toMatchObject({ status: 'draft', title: 'Send a photo', group: 'device', level: 'start', teaches: [], uses: [] });
-    expect(lesson.steps).toHaveLength(4);
+    expect(lesson.steps.map((s) => s.kind)).toEqual(['read', 'do', 'do', 'do', 'do']);
+    expect(lesson.recipe).toBe('how-to');
     expect(existsSync(join(root, 'public/media/en', id))).toBe(true);
     expect(readFileSync(file, 'utf8')).toContain(`media/en/${id}/`);
     // A draft full of TODOs is fine; the same lesson published is not.
@@ -47,21 +48,42 @@ describe('new-lesson', () => {
   });
 
   it('after lesson 99 the number gets a third digit, and the older ids stay as they are', () => {
-    newLesson({ lang: 'en', slug: 'last-of-two-digits', id: '99-last-of-two-digits', root });
+    newLesson({ lang: 'en', slug: 'last-of-two-digits', recipe: 'how-to', id: '99-last-of-two-digits', root });
     expect(nextNumber(root)).toBe('100');
-    const { id } = newLesson({ lang: 'en', slug: 'first-photo', root });
+    const { id } = newLesson({ lang: 'en', slug: 'first-photo', recipe: 'how-to', root });
     expect(id).toBe('100-first-photo');
     expect(lessonSchema.safeParse(readLesson('en', id, root).data).success).toBe(true);
     expect(nextNumber(root)).toBe('101');
     expect(lessonIds('en', root)).toContain('00-how-to-use');
     // The tools list lessons by number: 99 and 100 come last, not 100 between 10 and 11.
     expect(lessonIds('en', root).slice(-2)).toEqual(['99-last-of-two-digits', '100-first-photo']);
-    expect(() => newLesson({ lang: 'en', slug: 'x', id: '12345-x', root })).toThrow(/not a lesson id/);
+    expect(() => newLesson({ lang: 'en', slug: 'x', recipe: 'how-to', id: '12345-x', root })).toThrow(/not a lesson id/);
+  });
+
+  it('each recipe scaffolds steps of its shape, with kinds and TODO placeholders', () => {
+    for (const recipe of RECIPES) {
+      const { id, file } = newLesson({ lang: 'en', slug: `shape-${recipe}`, recipe, root });
+      const text = readFileSync(file, 'utf8');
+      expect(text).toContain(`recipe: ${recipe} #`);
+      const lesson = lessonSchema.parse(readLesson('en', id, root).data);
+      expect(lesson.steps.map((s) => s.kind)).toEqual(RECIPE_STEPS[recipe].steps.map(([kind]) => kind));
+      // Its shape is the recipe's: the only hints left are about what is still to write.
+      const issues = checkAll(root, { lesson: id })[0]?.issues ?? [];
+      expect(
+        issues.filter((i) => i.rule === 'recipe' || (i.rule === 'kind' && i.where === 'lesson')),
+        recipe,
+      ).toEqual([]);
+      expect(issues.some((i) => i.rule === 'todo')).toBe(true);
+    }
+    // More steps than the recipe has: the recipe's own kind, before its last step.
+    expect(recipeSteps('stay-safe', 7).map(([kind]) => kind)).toEqual(['read', 'spot', 'spot', 'spot', 'spot', 'spot', 'do']);
+    expect(recipeSteps('how-to', 2)).toHaveLength(4);
   });
 
   it('refuses bad slugs and existing lessons', () => {
-    expect(() => newLesson({ lang: 'en', slug: 'Bad Slug', root })).toThrow(/slug/);
-    expect(() => newLesson({ lang: 'en', slug: 'x', id: '00-how-to-use', root })).toThrow(/exists/);
+    expect(() => newLesson({ lang: 'en', slug: 'Bad Slug', recipe: 'how-to', root })).toThrow(/slug/);
+    expect(() => newLesson({ lang: 'en', slug: 'x', recipe: 'how-to', id: '00-how-to-use', root })).toThrow(/exists/);
+    expect(() => newLesson({ lang: 'en', slug: 'x', recipe: 'tutorial' as 'how-to', root })).toThrow(/--recipe: one of how-to/);
   });
 });
 

@@ -2,17 +2,19 @@
 /**
  * Start a new lesson from the template, as a draft:
  *
- *   npm run new-lesson -- --lang lt --slug send-a-photo [--title "Send a photo"] [--steps 5]
+ *   npm run new-lesson -- --lang lt --slug send-a-photo [--recipe how-to] [--title "Send a photo"] [--steps 5]
  *
  * Makes content/<lang>/lessons/<NN>-<slug>/index.md (NN = the next free number, shared by every
- * language; three digits from the hundredth lesson on) with placeholder steps, in the first track
- * and on the first level, and the empty media folder public/media/<lang>/<NN>-<slug>/.
- * `npm run dev` shows it at once with a "Not published yet" band. Next steps: docs/LESSONS.md.
+ * language; three digits from the hundredth lesson on) with the steps of its recipe (each with its
+ * kind and TODO placeholders), in the first track and on the first level, and the empty media
+ * folder public/media/<lang>/<NN>-<slug>/. Without --recipe it asks which one. `npm run dev` shows
+ * it at once with a "Not published yet" band. Next steps: docs/LESSONS.md.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
-import { LESSON_ID, lessonNumber } from '../src/lib/schema.ts';
+import { LESSON_ID, lessonNumber, RECIPES, type Recipe, type StepKind } from '../src/lib/schema.ts';
 import { contentLangs, lessonFile, lessonIds, LOCALE_CODE, mediaFolder, readLesson } from './lib/lessons.ts';
 import { parse } from 'yaml';
 import { loadConfigFile } from './lib/config.mjs';
@@ -60,36 +62,108 @@ export function nextOrder(lang: string, root = '.'): number {
   return orders.length ? Math.max(...orders) + 1 : 0;
 }
 
+/** A scaffold step: its kind, and what its title should say (the TODO placeholder). */
+type Stub = [StepKind, string];
+
+/**
+ * The steps each recipe starts with (docs/LESSONS.md, "Recipes"): `steps` in order, and `more`,
+ * the kind and title added before `tail` steps from the end when --steps asks for more.
+ */
+export const RECIPE_STEPS: Record<Recipe, { about: string; steps: Stub[]; more: Stub; tail: number }> = {
+  'how-to': {
+    about: 'one task from start to end (create an email address): mostly do steps',
+    steps: [
+      ['read', 'Why it helps, e.g. "What an email address is for"'],
+      ['do', 'The first action, e.g. "Open the camera"'],
+      ['do', 'The next action, e.g. "Choose the photo"'],
+      ['do', 'The last action, e.g. "Press Send"'],
+    ],
+    more: ['do', 'The next action'],
+    tail: 1,
+  },
+  'stay-safe': {
+    about: 'a danger (scams, passwords): what it looks like, then what to do',
+    steps: [
+      ['read', 'The danger in a few words, e.g. "Three signs of a scam"'],
+      ['spot', 'An example to recognise, e.g. "A fake message about a parcel"'],
+      ['spot', 'Another example, e.g. "A call from the bank"'],
+      ['spot', 'One more example, e.g. "An offer that is too good"'],
+      ['do', 'What to do about it, e.g. "Switch on a second lock"'],
+    ],
+    more: ['spot', 'Another example to recognise'],
+    tail: 1,
+  },
+  understand: {
+    about: 'an idea (what AI is): mostly read steps, one everyday comparison, one try',
+    steps: [
+      ['read', 'The idea in a few words, e.g. "A program you talk to"'],
+      ['read', 'How it works, e.g. "It writes the most likely next word"'],
+      ['read', 'What follows for the learner, e.g. "Check what matters"'],
+      ['do', 'Try it once, e.g. "Test it on something you know well"'],
+    ],
+    more: ['read', 'One more idea'],
+    tail: 1,
+  },
+  'app-tour': {
+    about: 'the main places of one app (start with ChatGPT): open it, use it, its privacy settings',
+    steps: [
+      ['do', 'Open the app, e.g. "Open ChatGPT"'],
+      ['do', 'Sign in or create an account, e.g. "Create a free account"'],
+      ['do', 'Use it once, e.g. "Ask your first question"'],
+      ['do', 'Its privacy setting, e.g. "Switch off training on your chats"'],
+    ],
+    more: ['do', 'Another place of the app'],
+    tail: 1,
+  },
+};
+
+/** The recipe's steps, with `more` steps added before the tail up to `count` (never fewer than the recipe has). */
+export function recipeSteps(recipe: Recipe, count?: number): Stub[] {
+  const { steps, more, tail } = RECIPE_STEPS[recipe];
+  const extra = Math.max(0, (count ?? 0) - steps.length);
+  return [...steps.slice(0, steps.length - tail), ...Array.from({ length: extra }, () => more), ...steps.slice(steps.length - tail)];
+}
+
 export function renderLesson(o: {
   id: string;
   lang: string;
   order: number;
   group: string;
   level: string;
+  recipe: Recipe;
   title?: string;
-  steps: number;
+  steps?: number;
 }): string {
-  const step = template('step.yaml');
-  const steps = Array.from({ length: o.steps }, (_, i) =>
-    step
-      .replaceAll('__N__', String(i + 1))
-      .replaceAll('__MEDIA__', mediaFolder(o.lang, o.id))
-      .trimEnd(),
-  ).join('\n');
+  const steps = recipeSteps(o.recipe, o.steps)
+    .map(([kind, title], i) =>
+      template(`step-${kind}.yaml`)
+        .replace('__TITLE__', title)
+        .replaceAll('__N__', String(i + 1))
+        .replaceAll('__MEDIA__', mediaFolder(o.lang, o.id))
+        .trimEnd(),
+    )
+    .join('\n');
   const title = o.title ? JSON.stringify(o.title) : 'TODO What the learner can do afterwards, e.g. "Send a photo"';
+  // An idea lesson starts with its comparison written out; the others have it as a comment.
+  const explain = template(o.recipe === 'understand' ? 'explain.yaml' : 'explain-optional.yaml');
   return template('lesson.md')
     .replace('__ID__', o.id)
     .replace('__ORDER__', String(o.order))
     .replace('__GROUP__', o.group)
     .replace('__LEVEL__', o.level)
+    .replace('__RECIPE__', o.recipe)
+    .replace('__EXPLAIN__', explain)
     .replace('__TITLE__', title)
     .replace('__STEPS__', steps);
 }
 
-export function newLesson(o: { lang: string; slug: string; id?: string; title?: string; steps?: number; root?: string }) {
+const isRecipe = (value: string | undefined): value is Recipe => (RECIPES as readonly string[]).includes(value ?? '');
+
+export function newLesson(o: { lang: string; slug: string; recipe: Recipe; id?: string; title?: string; steps?: number; root?: string }) {
   const root = o.root ?? '.';
   if (!LOCALE_CODE.test(o.lang)) throw new Error(`"${o.lang}" is not a language code like "lt" or "pt-BR"`);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(o.slug)) throw new Error('--slug: lowercase letters, numbers and "-", e.g. send-a-photo');
+  if (!isRecipe(o.recipe)) throw new Error(`--recipe: one of ${RECIPES.join(', ')} (docs/LESSONS.md#recipes)`);
   const id = o.id ?? `${nextNumber(root)}-${o.slug}`;
   if (!LESSON_ID.test(id)) throw new Error(`"${id}" is not a lesson id like "13-send-a-photo"`);
   const file = lessonFile(o.lang, id, root);
@@ -103,8 +177,9 @@ export function newLesson(o: { lang: string; slug: string; id?: string; title?: 
       order: nextOrder(o.lang, root),
       group: firstGroup(o.lang, root),
       level: firstLevel(o.lang, root),
+      recipe: o.recipe,
       title: o.title,
-      steps: o.steps ?? 3,
+      steps: o.steps,
     }),
   );
   const media = join(root, 'public', mediaFolder(o.lang, id));
@@ -112,31 +187,55 @@ export function newLesson(o: { lang: string; slug: string; id?: string; title?: 
   return { id, file, media };
 }
 
-function main() {
+/** Ask which recipe, in a terminal; elsewhere (a script, CI) --recipe is required. */
+async function askRecipe(): Promise<Recipe> {
+  const list = RECIPES.map((r, i) => `  ${i + 1}. ${r.padEnd(11)} ${RECIPE_STEPS[r].about}`).join('\n');
+  if (!process.stdin.isTTY) throw new Error(`which recipe? Pass --recipe with one of:\n${list}`);
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    console.log(`Which recipe does the lesson follow? (docs/LESSONS.md#recipes)\n${list}`);
+    for (;;) {
+      const answer = (await rl.question('Number or name: ')).trim();
+      const picked = RECIPES[Number(answer) - 1] ?? answer;
+      if (isRecipe(picked)) return picked;
+    }
+  } finally {
+    rl.close();
+  }
+}
+
+async function main() {
   const { values } = parseArgs({
     options: {
       lang: { type: 'string' },
       slug: { type: 'string' },
+      recipe: { type: 'string' },
       id: { type: 'string' },
       title: { type: 'string' },
-      steps: { type: 'string', default: '3' },
+      steps: { type: 'string' },
     },
   });
-  if (!values.slug) throw new Error('usage: npm run new-lesson -- --lang lt --slug send-a-photo [--title "…"] [--steps 5]');
+  if (!values.slug) {
+    throw new Error(`usage: npm run new-lesson -- --lang lt --slug send-a-photo [--recipe ${RECIPES.join('|')}] [--title "…"] [--steps 5]`);
+  }
+  const recipe = values.recipe ?? (await askRecipe());
+  if (!isRecipe(recipe)) throw new Error(`--recipe: one of ${RECIPES.join(', ')} (docs/LESSONS.md#recipes)`);
   const { defaultLocale } = loadConfigFile();
   const lang = values.lang ?? defaultLocale;
-  const { id, file, media } = newLesson({ lang, slug: values.slug, id: values.id, title: values.title, steps: Number(values.steps) });
-  console.log(`new-lesson: ${file} (status: draft)
+  const steps = values.steps === undefined ? undefined : Number(values.steps);
+  const { id, file, media } = newLesson({ lang, slug: values.slug, recipe, id: values.id, title: values.title, steps });
+  console.log(`new-lesson: ${file} (status: draft, recipe: ${recipe})
   1. npm run dev → http://localhost:4321/${lang === defaultLocale ? '' : `${lang}/`}lessons/${id}/  (shown with a "Not published yet" band)
-  2. Write the steps; pictures and clips go in ${media} (npm run capture can make them).
-     Set its track (group:), level and skills (teaches:, uses:) in the front matter
+  2. Write the steps: each has its kind (do, read, spot) and TODO placeholders.
+     Pictures and clips go in ${media} (npm run capture can make them).
+     Set its track (group:), level and skills (teaches:, uses:) in the front matter.
   3. npm run lessons:check -- --lesson ${id}   until no errors are left
   4. Set status: review and open a pull request (docs/LESSONS.md)`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   try {
-    main();
+    await main();
   } catch (e) {
     console.error(`new-lesson: ${(e as Error).message}`);
     process.exit(1);
