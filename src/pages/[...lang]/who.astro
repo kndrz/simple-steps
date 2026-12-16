@@ -5,8 +5,10 @@
  */
 import Plus from '@lucide/astro/icons/plus';
 import Base from '../../layouts/Base.astro';
+import LearnerPictures from '../../components/LearnerPictures.astro';
 import WhoTiles from '../../components/WhoTiles.astro';
 import { makeT } from '../../lib/i18n';
+import { LEARNER_PICTURES } from '../../lib/pictures';
 import { localePaths } from '../../lib/paths';
 import { MAX_PROFILES } from '../../lib/progress/local';
 import { langOf, localeHref } from '../../lib/urls';
@@ -15,10 +17,7 @@ export const getStaticPaths = localePaths;
 
 const lang = langOf(Astro.params.lang);
 const t = makeT(lang);
-// Pictures a learner can pick: plain, friendly things, all from the oldest emoji set (2010),
-// so they also show on old phones and tablets.
 const NAME_MAX = 24; // letters in a learner's name; the hint under the field says so
-const pictures = ['🌷', '🐈', '🐕', '☕', '🌳', '🎣', '🚲', '📚', '⭐', '🔧', '⚽', '🚗'];
 ---
 <Base lang={lang} title={t('who.title')} description={t('who.intro')}>
   <div data-who-page data-home={localeHref(lang)} data-max={MAX_PROFILES}>
@@ -26,6 +25,7 @@ const pictures = ['🌷', '🐈', '🐕', '☕', '🌳', '🎣', '🚲', '📚',
     <p class="lead measure">{t('who.intro')}</p>
     <p class="note measure" data-who-noscript>{t('who.noScript')}</p>
 
+    <LearnerPictures />
     <WhoTiles lang={lang} />
 
     <p data-who-add-row hidden>
@@ -37,12 +37,15 @@ const pictures = ['🌷', '🐈', '🐕', '☕', '🌳', '🎣', '🚲', '📚',
       <h2 data-who-form-title data-new={t('who.newTitle')} data-edit={t('who.editTitle')} tabindex="-1">{t('who.newTitle')}</h2>
       <fieldset>
         <legend>{t('who.pickPicture')}</legend>
-        <div class="emoji-grid">
+        <div class="picture-grid">
           {
-            pictures.map((p, i) => (
-              <label class="emoji-option">
+            LEARNER_PICTURES.map((p, i) => (
+              <label class="picture-option">
                 <input type="radio" name="picture" value={p} checked={i === 0} />
-                <span>{p}</span>
+                <span>
+                  <LearnerPictures name={p} />
+                  <span class="visually-hidden">{t(`who.pictures.${p}`)}</span>
+                </span>
               </label>
             ))
           }
@@ -65,7 +68,7 @@ const pictures = ['🌷', '🐈', '🐕', '☕', '🌳', '🎣', '🚲', '📚',
     </details>
     <template data-who-manage-item>
       <li>
-        <p class="who-manage-name"><span aria-hidden="true" data-emoji></span> <span data-name></span></p>
+        <p class="who-manage-name"><span aria-hidden="true" data-learner-picture></span> <span data-name></span></p>
         <div class="button-row" data-actions>
           <button type="button" class="button button-secondary button-small" data-edit data-text={t('who.edit', { name: '{name}' })}></button>
           <button type="button" class="button button-secondary button-small" data-remove data-text={t('who.remove', { name: '{name}' })}></button>

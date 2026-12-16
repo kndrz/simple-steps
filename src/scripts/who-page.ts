@@ -5,7 +5,7 @@
 import { $ as find, must } from '../lib/client/ui';
 import { progressStore } from '../lib/progress';
 import type { Profile } from '../lib/progress/types';
-import { markAsked, nameOf, pictureOf, renderTiles } from './learner';
+import { markAsked, nameOf, pictureOf, renderTiles, showPicture } from './learner';
 
 const page = document.querySelector<HTMLElement>('[data-who-page]');
 if (page) {
@@ -42,7 +42,7 @@ if (page) {
   const manageRow = (profile: Profile) => {
     const item = must(manageItem.content.firstElementChild, 'the learner row in its template').cloneNode(true) as HTMLElement;
     const q = <T extends HTMLElement>(selector: string) => find<T>(selector, item);
-    q('[data-emoji]').textContent = pictureOf(profile);
+    showPicture(q('[data-learner-picture]'), profile);
     q('[data-name]').textContent = label(profile);
     const actions = q('[data-actions]');
     const confirm = q('[data-confirm]');
@@ -76,7 +76,7 @@ if (page) {
     formTitle.textContent = (profile ? formTitle.dataset.edit : formTitle.dataset.new) ?? '';
     nameInput.value = profile ? (nameOf(profile) ?? '') : '';
     // A new learner starts on a picture nobody uses yet.
-    const used = new Set(store.listProfiles().map(pictureOf));
+    const used = new Set<string>(store.listProfiles().map(pictureOf));
     const wanted = profile ? pictureOf(profile) : pictures.find((r) => !used.has(r.value))?.value;
     const pick = pictures.find((r) => r.value === wanted) ?? pictures[0];
     if (pick) pick.checked = true;

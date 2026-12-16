@@ -189,7 +189,7 @@ test('who is learning: add a learner by picture and name, switch, each has own p
 
   // A second learner: a picture by tap, a name typed (the name is optional).
   await page.getByRole('button', { name: t('who.add') }).click();
-  await page.locator('.emoji-option').nth(3).click();
+  await page.locator('.picture-option').nth(3).click();
   await page.getByLabel(t('who.nameLabel')).fill('Ona');
   await page.getByRole('button', { name: t('who.save'), exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`${root}$`));
@@ -252,4 +252,40 @@ test('who is learning: no more than four learners on one device', async ({ page 
   await expect(page.locator('.who-tile')).toHaveCount(4);
   await expect(page.getByRole('button', { name: t('who.add') })).toBeHidden();
   await expect(page.locator('[data-who-full]')).toBeVisible();
+});
+
+test('learner pictures are drawings, never emoji (old phones have no emoji font)', async ({ page }) => {
+  // Two learners as an older version saved them: the picture stored as an emoji.
+  await page.goto(`who/`);
+  await page.evaluate((key) => {
+    const at = new Date().toISOString();
+    const profiles = [
+      { id: 'a', label: '\u{1F642}', createdAt: at },
+      { id: 'b', label: 'Ona', emoji: '\u{1F337}', createdAt: at },
+    ];
+    localStorage.setItem(key, JSON.stringify({ version: 1, activeProfileId: 'b', profiles, progress: {} }));
+  }, `${config.siteId}:progress:v1`);
+  const emoji = /\p{Emoji_Presentation}|\u{FE0F}/u;
+  const noEmoji = async (where: string) => expect(emoji.test(await page.locator('body').innerText()), where).toBe(false);
+
+  await page.reload();
+  const tiles = page.locator('.who-tile');
+  await expect(tiles).toHaveCount(2);
+  await expect(tiles.nth(0).locator('svg[data-picture="smile"]')).toHaveCount(1);
+  await expect(tiles.nth(1).locator('svg[data-picture="flower"]')).toHaveCount(1);
+  await page.locator('[data-who-manage] summary').click();
+  await expect(page.locator('[data-who-manage-list] svg[data-picture]')).toHaveCount(2);
+  await page.getByRole('button', { name: t('who.add') }).click();
+  await expect(page.locator('.picture-option svg')).toHaveCount(await page.locator('.picture-option').count());
+  // Each picture key has a name a screen reader can say.
+  await expect(page.getByRole('radio', { name: t('who.pictures.flower') })).toHaveCount(1);
+  await noEmoji('who');
+
+  // Home asks who is learning (two learners), then greets the one picked.
+  await page.goto(``);
+  await expect(page.locator('.who-tile svg[data-picture]')).toHaveCount(2);
+  await noEmoji('home, the question');
+  await page.locator('.who-tile').nth(1).click();
+  await expect(page.locator('[data-greeting] svg[data-picture="flower"]')).toHaveCount(1);
+  await noEmoji('home');
 });

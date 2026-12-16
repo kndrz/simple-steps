@@ -3,16 +3,30 @@
  * default picture as a label. Names and pictures never leave this browser.
  */
 import { $, must } from '../lib/client/ui';
+import { pictureName } from '../lib/pictures';
 import { clientSettings, type ProgressStore } from '../lib/progress';
 import type { Profile } from '../lib/progress/types';
 
-const DEFAULT_PICTURE = '🙂';
+/** The label a learner gets before anyone names them (src/lib/progress/local.ts). */
+const DEFAULT_LABEL = '\u{1F642}';
 
-export const pictureOf = (p: Profile) => p.emoji ?? DEFAULT_PICTURE;
+/** The name of the learner's picture (src/lib/pictures.ts); old profiles stored an emoji. */
+export const pictureOf = (p: Profile) => pictureName(p.emoji);
 
 export function nameOf(p: Profile): string | null {
   const label = p.label.trim();
-  return label && label !== DEFAULT_PICTURE && label !== p.emoji ? label : null;
+  // No name typed: the picture stood in for it (its name, or the emoji of older profiles).
+  return label && label !== DEFAULT_LABEL && label !== p.emoji && label !== pictureOf(p) ? label : null;
+}
+
+/**
+ * Draw the learner's picture into `slot`: a copy of its drawing from the page's template
+ * (src/components/LearnerPictures.astro). Nodes, not HTML text, so Trusted Types stay happy.
+ */
+export function showPicture(slot: HTMLElement, p: Profile) {
+  const template = document.querySelector<HTMLTemplateElement>('template[data-learner-pictures]');
+  const drawing = template?.content.querySelector(`[data-picture="${pictureOf(p)}"]`);
+  slot.replaceChildren(...(drawing ? [drawing.cloneNode(true)] : []));
 }
 
 /**
@@ -27,7 +41,7 @@ export function renderTiles(list: HTMLElement, store: ProgressStore, onPick: (p:
   list.replaceChildren();
   for (const profile of store.listProfiles()) {
     const item = must(template.content.firstElementChild, 'the learner tile in its template').cloneNode(true) as HTMLElement;
-    $('[data-emoji]', item).textContent = pictureOf(profile);
+    showPicture($('[data-learner-picture]', item), profile);
     $('[data-name]', item).textContent = nameOf(profile) ?? list.dataset.unnamed ?? '';
     $<HTMLElement>('[data-now]', item).hidden = !(showCurrent && many && profile.id === active);
     $('button', item).addEventListener('click', () => {

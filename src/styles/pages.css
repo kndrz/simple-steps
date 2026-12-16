@@ -28,7 +28,7 @@
   font-size: var(--t-lead);
   font-weight: 750;
 }
-.home-greeting span[data-emoji] {
+.home-greeting-picture {
   font-size: 2rem;
   line-height: 1;
 }
@@ -607,9 +607,16 @@
   outline-offset: 0.4rem;
   border-radius: var(--r-3);
 }
-.who-emoji {
+.who-picture {
   font-size: 3rem;
   line-height: 1.15;
+}
+/* A learner's picture: a line drawing as big as the text around it (src/lib/pictures.ts). */
+.learner-picture {
+  width: 1em;
+  height: 1em;
+  stroke-width: 1.75;
+  vertical-align: -0.15em;
 }
 .who-name {
   font-size: 1.3rem;
@@ -624,17 +631,17 @@
   color: var(--on-marker);
   font-weight: 700;
 }
-.emoji-grid {
+.picture-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr));
   gap: var(--s-3);
   max-width: 28rem;
 }
-.emoji-option {
+.picture-option {
   position: relative;
   display: block;
 }
-.emoji-option input {
+.picture-option input {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -644,7 +651,7 @@
   opacity: 0;
   cursor: pointer;
 }
-.emoji-option span {
+.picture-option > span {
   position: relative;
   display: grid;
   place-items: center;
@@ -658,14 +665,14 @@
   line-height: 1;
 }
 /* The chosen picture stays pressed in, on the marker colour. */
-.emoji-option input:checked + span {
+.picture-option input:checked + span {
   transform: translateY(var(--edge));
   border-color: var(--marker-line);
   box-shadow: 0 0 0 var(--marker-line);
   background: var(--marker);
 }
 /* ...and carries a tick, so the choice does not depend on colour. */
-.emoji-option input:checked + span::before {
+.picture-option input:checked + span::before {
   content: '';
   position: absolute;
   top: -0.5rem;
@@ -675,7 +682,7 @@
   border-radius: 50%;
   background: var(--ink);
 }
-.emoji-option input:checked + span::after {
+.picture-option input:checked + span::after {
   content: '';
   position: absolute;
   top: -0.2rem;
@@ -686,7 +693,7 @@
   border-width: 0 0.18rem 0.18rem 0;
   transform: rotate(45deg);
 }
-.emoji-option input:focus-visible + span {
+.picture-option input:focus-visible + span {
   outline: 0.2rem solid var(--focus);
   outline-offset: 0.3rem;
 }

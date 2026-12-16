@@ -1,0 +1,54 @@
+---
+/**
+ * The learner pictures as inline drawings, in a template the scripts copy from
+ * (src/scripts/learner.ts › showPicture). No emoji: old phones without an emoji font show
+ * empty boxes. The names (src/lib/pictures.ts) are what a profile stores.
+ */
+import PersonCycling from '@lucide/astro/icons/person-cycling';
+import Car from '@lucide/astro/icons/car';
+import Cat from '@lucide/astro/icons/cat';
+import Coffee from '@lucide/astro/icons/coffee';
+import Dog from '@lucide/astro/icons/dog';
+import FishingRod from '@lucide/astro/icons/fishing-rod';
+import Flower2 from '@lucide/astro/icons/flower-2';
+import Library from '@lucide/astro/icons/library';
+import FaceSlightlySmiling from '@lucide/astro/icons/face-slightly-smiling';
+import Star from '@lucide/astro/icons/star';
+import TreeDeciduous from '@lucide/astro/icons/tree-deciduous';
+import Volleyball from '@lucide/astro/icons/volleyball';
+import Wrench from '@lucide/astro/icons/wrench';
+import type { PictureName } from '../lib/pictures';
+
+interface Props {
+  /** Only this picture, drawn in place (the form's radio keys); else the template of all of them. */
+  name?: PictureName;
+}
+const ICONS: Record<PictureName, typeof FaceSlightlySmiling> = {
+  flower: Flower2,
+  cat: Cat,
+  dog: Dog,
+  coffee: Coffee,
+  tree: TreeDeciduous,
+  fishing: FishingRod,
+  bike: PersonCycling,
+  books: Library,
+  star: Star,
+  wrench: Wrench,
+  ball: Volleyball,
+  car: Car,
+  smile: FaceSlightlySmiling,
+};
+const { name } = Astro.props;
+const Icon = name ? ICONS[name] : undefined;
+---
+{
+  Icon ? (
+    <Icon class="learner-picture" aria-hidden="true" />
+  ) : (
+    <template data-learner-pictures>
+      {Object.entries(ICONS).map(([n, I]) => (
+        <I class="learner-picture" aria-hidden="true" data-picture={n} />
+      ))}
+    </template>
+  )
+}

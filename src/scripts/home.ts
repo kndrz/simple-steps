@@ -5,7 +5,7 @@
 import { $, must } from '../lib/client/ui';
 import { progressStore } from '../lib/progress';
 import { type Variants, viewFor, viewHref } from '../lib/progress/devices';
-import { nameOf, pictureOf, renderTiles, wasAsked } from './learner';
+import { nameOf, renderTiles, showPicture, wasAsked } from './learner';
 
 interface LessonInfo {
   id: string;
@@ -35,7 +35,7 @@ if (root) {
     const greeting = $<HTMLElement>('[data-greeting]', hero);
     greeting.hidden = !name;
     if (!name) return;
-    $('[data-emoji]', greeting).textContent = pictureOf(profile);
+    showPicture($('[data-learner-picture]', greeting), profile);
     $('[data-name]', greeting).textContent = fillText(greeting.dataset.text, { name });
     const link = more.querySelector<HTMLAnchorElement>('[data-who-link]');
     if (link && store.listProfiles().length > 1) link.textContent = fillText(link.dataset.change, { name });

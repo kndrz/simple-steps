@@ -9,6 +9,7 @@ import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-colum
 import Check from '@lucide/astro/icons/check';
 import Signpost from '@lucide/astro/icons/signpost';
 import Base from '../../layouts/Base.astro';
+import LearnerPictures from '../../components/LearnerPictures.astro';
 import WhoTiles from '../../components/WhoTiles.astro';
 import { loadConfig } from '../../lib/config';
 import { fill, lessonLevelsFor, lessonsFor, whereFor } from '../../lib/content';
@@ -46,6 +47,7 @@ const data = jsonForScript(
   <div class="home" data-home data-lessons-url={lessonsHref}>
     <!-- "Who is learning?" on a shared device: put in place by the script only when it asks, so the
          page always has exactly one h1 (tests/e2e/a11y.spec.ts). -->
+    <LearnerPictures />
     <template data-who-picker>
       <section class="who-picker">
         <h1 tabindex="-1">{t('who.title')}</h1>
@@ -55,7 +57,7 @@ const data = jsonForScript(
 
     <div data-home-hero>
       <p class="home-greeting" data-greeting data-text={t('home.greeting', { name: '{name}' })} hidden>
-        <span data-emoji aria-hidden="true"></span>
+        <span class="home-greeting-picture" data-learner-picture aria-hidden="true"></span>
         <span data-name></span>
       </p>
       <h1 tabindex="-1">{t('home.title')}</h1>

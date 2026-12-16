@@ -103,6 +103,7 @@ const words = config.features.progressSync;
   } from '../../lib/progress/card';
   import { $, fmt, pageData } from '../../lib/client/ui';
   import { cachedCardCode, rememberCardCode } from '../../lib/client/card-cache';
+  import { nameOf } from '../../scripts/learner';
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const s = pageData<Record<string, any>>('page-strings');
@@ -125,9 +126,10 @@ const words = config.features.progressSync;
   $('[data-print-row]').hidden = false;
   $<HTMLButtonElement>('[data-print]').addEventListener('click', () => window.print());
 
-  if (profile.label && profile.label !== '🙂') {
+  const name = nameOf(profile);
+  if (name) {
     const learner = $('[data-learner]');
-    learner.textContent = fmt(s.card.learner, { name: profile.label });
+    learner.textContent = fmt(s.card.learner, { name });
     learner.hidden = false;
   }
   $('[data-date]').textContent = fmt(s.card.date, {

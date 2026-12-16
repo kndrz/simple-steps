@@ -27,7 +27,8 @@ export class LocalProgressStore implements ProgressStore {
   constructor(
     siteId: string,
     private readonly storage: KeyValueStorage | null,
-    private readonly defaultLabel = '🙂',
+    // A learner nobody named yet: a smiling face stands for them (stored; drawn as src/lib/pictures.ts › DEFAULT_PICTURE).
+    private readonly defaultLabel = '\u{1F642}',
     private readonly now = () => new Date().toISOString(),
   ) {
     this.key = `${siteId}:progress:v1`;
