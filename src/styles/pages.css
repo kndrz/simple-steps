@@ -102,6 +102,32 @@
   margin-inline-end: 0.4em;
   vertical-align: -0.25em;
 }
+/*
+ * Phones: the title smaller and the giant key right under it, so "Start here" is on the first
+ * screen in every language, from the first iPhone SE up (tests/e2e/fold.spec.ts). The lead
+ * follows the key's hint (screen readers keep the page's order: title, lead, key).
+ */
+@media (max-width: 33.99em) {
+  .home {
+    padding-top: 0;
+  }
+  [data-home-hero] {
+    display: flex;
+    flex-direction: column;
+  }
+  .home h1 {
+    margin-bottom: 0;
+    font-size: clamp(1.6rem, 1.2rem + 2vw, 2.2rem);
+    line-height: 1.12;
+  }
+  .home-start {
+    margin: var(--s-4) 0 var(--s-2);
+  }
+  [data-home-hero] .lead {
+    order: 1;
+    margin: var(--s-4) 0 0;
+  }
+}
 @media (min-width: 48em) {
   .topics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
