@@ -17,7 +17,7 @@ import { type Lesson, lessonSchema } from '../../src/lib/schema';
 interface Step {
   image?: { src?: string };
   video?: { src?: string; poster?: string; captions?: string };
-  confirm?: boolean;
+  kind?: string;
   explain?: { image?: string };
 }
 
@@ -29,7 +29,7 @@ const versions = (id: string) =>
 const scripts = readdirSync('capture').filter((f) => /^\d{2,4}-.*\.ts$/.test(f));
 const source = (file: string) => readFileSync(join('capture', file), 'utf8');
 
-/** One step's pictures and tick, with the language folder taken out: what must match across languages. */
+/** One step's pictures and kind, with the language folder taken out: what must match across languages. */
 function shape(step: Step, lang: string) {
   const own = (path?: string) => path?.replace(new RegExp(`^(media|third-party)/${lang}/`), '$1/<lang>/');
   return {
@@ -37,7 +37,7 @@ function shape(step: Step, lang: string) {
     video: own(step.video?.src),
     poster: own(step.video?.poster),
     captions: own(step.video?.captions),
-    confirm: step.confirm ?? true,
+    kind: step.kind,
     explain: step.explain?.image,
   };
 }

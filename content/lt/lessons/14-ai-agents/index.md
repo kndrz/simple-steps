@@ -37,6 +37,7 @@ explain:
     - 'Prie kasos stovite jūs: pažiūrite, kas krepšyje, ir sumokate.'
 steps:
   - title: Pokalbis atsako. Agentas veikia.
+    kind: read
     text: |
       Pokalbyje jūs klausiate, DI parašo atsakymą, o visa kita darote patys.
 
@@ -46,8 +47,8 @@ steps:
     image:
       src: media/shared/ai-basics/agent-acts.svg
       alt: 'Du paveikslėliai. 1 – DI programėlė su klausimu ir parašytu atsakymu. 2 – tinklalapis, kuriame žymeklis su maža žvaigždute pats spaudžia mygtuką.'
-    confirm: false
   - title: Viena užduotis, daug mažų žingsnių
+    kind: read
     text: |
       Užduotį parašote vienu sakiniu. Pavyzdžiui:
 
@@ -60,8 +61,8 @@ steps:
       src: media/shared/ai-basics/agent-steps.svg
       alt: Kairėje – trumpas prašymas. Rodyklė rodo į žingsnių sąrašą. Du pažymėti varnele, trečias atliekamas, dar du laukia.
     tip: Kiekvienoje programėlėje agentas vadinasi kitaip. Šiandien jis dažniausiai yra mokamo plano dalis ir veikia ne visose šalyse. DI galima gerai išmokti ir be jo.
-    confirm: false
   - title: Kam agentas praverčia
+    kind: read
     text: |
       Agentas sutaupo laiko, kai darbas ilgas ir nuobodus. Jis gali:
 
@@ -74,8 +75,8 @@ steps:
     image:
       src: media/shared/ai-basics/agent-compare.svg
       alt: Trys parduotuvių puslapiai su ta pačia dėže ir skirtingomis kainomis. Rodyklės veda į vieną sąrašą, kuriame mažiausia kaina pažymėta žalia varnele.
-    confirm: false
   - title: Agento klaida – jau veiksmas
+    kind: read
     text: |
       Kai klysta pokalbis, gaunate klaidingą sakinį. Kai klysta agentas, kas nors įvyksta. Du bilietai vietoj vieno, ne ta data, žinutė ne tam žmogui.
 
@@ -94,8 +95,8 @@ steps:
         - Agentui raštelis yra raštelis – jūsų ar svetimas.
         - Todėl jūsų raktų ir piniginės jis niekada nesinešioja.
     warning: Neleiskite agentui dirbti savo banko ar valstybės įstaigos puslapiuose.
-    confirm: false
   - title: '1 taisyklė: stebėkite ir žinokite, kur sustabdymo mygtukas'
+    kind: read
     text: |
       Kol agentas dirba, laikykite langą atvertą ir stebėkite. Nenueikite šalin.
 
@@ -105,8 +106,8 @@ steps:
     image:
       src: media/shared/ai-basics/agent-stop.svg
       alt: DI programėlė, kurioje agentas atlieka žingsnius iš sąrašo. Jį stebi akis. Apačioje dešinėje apibrėžtas apvalus mygtukas su kvadratu.
-    confirm: false
   - title: '2 taisyklė: mokate, jungiatės ir siunčiate jūs'
+    kind: read
     text: |
       Trys dalykai lieka jūsų rankose:
 
@@ -117,8 +118,8 @@ steps:
       src: media/shared/ai-basics/agent-you-type.svg
       alt: 'Du paveikslėliai su puslapiu, kuris prašo slaptažodžio ir banko kortelės. Kairėje, su raudonu kryželiu, rašo agento žymeklis. Dešinėje, su žalia varnele, rašo žmogus.'
     warning: Niekada neišsaugokite banko kortelės tam, kad ja naudotųsi agentas. Naršyklėje agentas veikia jūsų vardu. Prieš jam pradedant, atsijunkite nuo banko ir nuo parduotuvių, kuriose išsaugota jūsų kortelė.
-    confirm: false
   - title: '3 taisyklė: pirma perskaitykite, tada leiskite'
+    kind: read
     text: |
       Atsargus agentas prieš svarbų veiksmą paklausia: „Ar galiu atidaryti šią svetainę?“, „Ar siųsti šią formą?“
 
@@ -128,8 +129,8 @@ steps:
     image:
       src: media/shared/ai-basics/agent-allow.svg
       alt: 'Langas su agento klausimu ir dviem mygtukais: vienas su kryželiu, kitas su varnele. 1 žymi klausimo tekstą, 2 – mygtukus.'
-    confirm: false
   - title: Pradėkite nuo mažos užduoties arba nepradėkite visai
+    kind: read
     text: |
       Norite išbandyti agentą? Duokite jam užduotį, kurioje klaida nieko nekainuoja. Prašykite žiūrėti, o ne pirkti. Pavyzdžiui:
 
@@ -140,7 +141,6 @@ steps:
       src: media/shared/ai-basics/agent-look.svg
       alt: 'Du paveikslėliai. Su žalia varnele – didinamasis stiklas virš sąrašo. Su raudonu kryželiu – agento žymeklis ant mokėjimo mygtuko, šalia monetų.'
     tip: DI galima naudotis metų metus ir be agento. Daugumai reikalų užtenka paprasto pokalbio.
-    confirm: false
 ---
 DI agentas – tai DI, kuris ne tik atsako, bet ir pats atlieka darbą. Ši pamoka paaiškina, ką tai reiškia, ir duoda tris taisykles.
 

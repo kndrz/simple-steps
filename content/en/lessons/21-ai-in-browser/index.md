@@ -53,6 +53,7 @@ explain:
     - Some fill in forms for you. Never near money, never unwatched.
 steps:
   - title: Where AI sits in a browser
+    kind: read
     text: |
       Chrome and Edge now have an AI helper built in. In Edge its name is Copilot. In Chrome its name is Gemini.
 
@@ -63,8 +64,8 @@ steps:
       src: media/shared/browser/ai-panel.svg
       alt: A browser window with an article. At the top right, a button with a speech bubble is circled and marked 1. On the right of the article there is a panel with a chat, marked 2.
     tip: 'There is no such button? Then it is not offered in your country or for your account yet. (Adapt for your country: say which of the two works there today.)'
-    confirm: false
   - title: Open it and ask about the page
+    kind: do
     text: |
       Open a long article on a news website. Then press the AI button at the top right.
 
@@ -77,6 +78,7 @@ steps:
     tip: There is no button, or it asks you to sign in and you have no account? Read on without it. The other steps need no account.
     warning: AI is sometimes wrong, also about a page that it has just read. When it matters, read the page yourself.
   - title: What it can see
+    kind: read
     text: |
       When you ask a question, the AI gets the page that you have open (1, 2). Copilot in Edge can also use your other open tabs and your browsing history.
 
@@ -87,8 +89,8 @@ steps:
       src: media/shared/browser/ai-sees.svg
       alt: 'Three things in a row, with arrows from one to the next: 1, a web page with its text marked in blue; 2, the AI panel with an eye; 3, a cloud and the computers of the company.'
     tip: The rules for your chats are the same as in the AI app of that company. The setting that stops it learning from your chats is in your account there.
-    confirm: false
   - title: Keep it away from private pages
+    kind: read
     text: |
       Use the AI panel on public pages: news, a recipe, a manual, a long article.
 
@@ -99,8 +101,8 @@ steps:
       src: media/shared/browser/ai-private.svg
       alt: Two browser windows, each with the AI panel open. On the left a bank page with a card and a password, marked with a red cross. On the right an article, marked with a green tick.
     warning: Never type passwords, card numbers, ID numbers or PIN codes into the panel. No AI needs them.
-    confirm: false
   - title: 'AI that clicks for you: an agent'
+    kind: read
     text: |
       Some AI in a browser does more than answer. It opens pages, clicks, fills in forms and puts things into a shopping basket. This is called an agent.
 
@@ -111,8 +113,8 @@ steps:
       src: media/shared/browser/agent.svg
       alt: 'A web page with a form. The mouse pointer, with a small speech bubble next to it, presses the button under the form by itself. The panel on the right lists steps: two ticked, one in progress.'
     tip: 'Other names for it: agent mode, auto browse, "browse for you", actions. They all mean the same thing.'
-    confirm: false
   - title: Three rules for an agent
+    kind: read
     text: |
       1. Never on pages with your money or your documents: the bank, government services, health records, your email. Close those tabs before the agent starts.
 
@@ -123,8 +125,8 @@ steps:
       src: media/shared/browser/agent-rules.svg
       alt: 'Three rules: 1, a bank building with a red cross; 2, an eye above a mouse pointer; 3, a password field and a bank card with a red cross.'
     tip: 'Start with tasks where it only looks: compare three washing machines, find the opening hours of a shop. You do the buying and the sending yourself.'
-    confirm: false
   - title: Know the stop button
+    kind: read
     text: |
       While an agent works, its panel shows what it is doing, step by step.
 
@@ -135,8 +137,8 @@ steps:
       src: media/shared/browser/agent-stop.svg
       alt: The browser while an agent works. The mouse pointer is on the page and the panel shows a list of steps. At the bottom of the panel, a round button with a square is circled.
     warning: Before a risky step, an agent asks you to allow it. Read the question every time. Do not switch on a setting that approves everything by itself.
-    confirm: false
   - title: A page can give orders to the AI
+    kind: read
     text: |
       An agent reads everything on a page, also text that you cannot see. White letters on a white background, for example.
 
@@ -146,8 +148,8 @@ steps:
     image:
       src: media/shared/browser/hidden-text.svg
       alt: A web page with normal lines of text and, in a red dashed frame, faint lines that a person cannot see, with a warning sign. A red arrow goes from them to the AI, drawn with an eye and a mouse pointer.
-    confirm: false
   - title: Switch it off
+    kind: do
     text: |
       Press the three dots at the top right of the browser, then **Settings**.
 
@@ -159,6 +161,7 @@ steps:
       alt: The settings page of a browser. On the left a menu with one line chosen. On the right three lines, each with a switch. The first switch is off and circled.
     tip: These names change often. Look for a line with the word AI, or with the name of the AI, in it. There is none? Then there is nothing to switch off.
   - title: AI extensions from other companies
+    kind: read
     text: |
       AI companies also offer their own extensions for the browser, and some make a whole browser. They read pages and can work as agents, like the built-in ones.
 
@@ -169,7 +172,6 @@ steps:
       src: media/shared/browser/store-maker.svg
       alt: The page of one extension in the store. Under its name, the line with the maker and a small tick badge is circled.
     tip: You have stopped using an AI extension? Remove it. [Step 8 of the extensions lesson](lesson:20-browser-extensions/8) shows how.
-    confirm: false
 ---
 Chrome, Edge and other browsers now come with AI. It can explain the page you are reading. Some of it can even click for you.
 

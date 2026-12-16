@@ -53,6 +53,7 @@ explain:
     - It learns from that folder until you say no. This lesson shows where.
 steps:
   - title: Open ChatGPT
+    kind: do
     text: |
       ChatGPT is an AI app from the company OpenAI. You ask in plain words, and it answers in writing or aloud.
 
@@ -62,6 +63,7 @@ steps:
       alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.
     tip: On a phone you can install the app instead. In the app store, check that the maker is OpenAI. Apps with similar names exist.
   - title: Create a free account
+    kind: do
     text: |
       In many countries you can ask without an account. Then nothing is saved.
 
@@ -73,6 +75,7 @@ steps:
       alt: 'The ChatGPT page. The number 1 marks the button for signing up at the top right. The number 2 marks the window that opens: three accounts you may already have, and a field for an email address.'
     tip: No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that window.
   - title: Ask your first question
+    kind: do
     text: |
       Press the text field. Write your question the way you would ask a person. For example:
 
@@ -85,6 +88,7 @@ steps:
     tip: Answer too long? Write **Shorter.** More about asking is in [your first question to AI](lesson:05-first-ai-question).
     warning: Never type passwords, your bank card number, your ID number or codes from your bank.
   - title: Talk instead of typing
+    kind: do
     text: |
       The text field has two voice buttons.
 
@@ -98,6 +102,7 @@ steps:
       alt: The ChatGPT page. At the right end of the text field, the microphone and the round button with sound waves are circled together.
     tip: On the free plan the spoken conversation has a daily limit. ChatGPT tells you when you reach it. Typing still works.
   - title: Ask about a photo
+    kind: do
     text: |
       ChatGPT can look at a photo: a plant, a broken part, a letter, an error on a screen.
 
@@ -112,6 +117,7 @@ steps:
     tip: 'A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
     warning: Look at the photo before you send it. Cover names, addresses and document numbers that ChatGPT does not need.
   - title: Switch off training on your chats
+    kind: do
     text: |
       By default, OpenAI may use your chats to train its AI. You can switch that off. Your chats and everything else stay as they are.
 
@@ -124,6 +130,7 @@ steps:
     tip: With an account, the switch holds on every device. Without an account, it holds only in that browser. Check it again in another one.
     warning: A thumbs up or a thumbs down under an answer can still send that whole chat to OpenAI.
   - title: Use a temporary chat for private matters
+    kind: do
     text: |
       A temporary chat is not saved in your list of chats, and it is not used for training.
 
@@ -147,6 +154,7 @@ steps:
     tip: OpenAI may still keep a copy for up to 30 days, for safety reasons.
     warning: Temporary does not mean secret. Passwords, bank codes and ID numbers do not belong here either.
   - title: Delete chats you no longer need
+    kind: do
     text: |
       Your chats are listed in the side menu. Find the chat you want to remove.
 

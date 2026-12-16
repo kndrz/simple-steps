@@ -13,7 +13,7 @@ const lesson = (patch: Record<string, unknown> = {}) =>
     minutes: 5,
     level: 'beginner',
     short: ['One.', 'Two.', 'Three.'],
-    steps: [{ title: 'Open', text: 'Press **Open**.' }],
+    steps: [{ title: 'Open', kind: 'do', text: 'Press **Open**.' }],
     ...patch,
   });
 const on = { progressSync: true, emailCodeLogin: true };

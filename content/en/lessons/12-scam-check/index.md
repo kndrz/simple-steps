@@ -32,6 +32,7 @@ explain:
     - So when it is about money, you still call the bank yourself.
 steps:
   - title: First, press nothing
+    kind: read
     text: |
       You got a strange message, email or call? Do not press the link, do not answer and do not call back.
 
@@ -39,8 +40,8 @@ steps:
     image:
       src: media/shared/safety/scam-message.svg
       alt: A message on a phone. The number 1 marks an unknown sender, 2 marks a line with a clock, 3 marks a blue link with a red cross next to it.
-    confirm: false
   - title: Copy the text of the message
+    kind: do
     text: |
       Hold your finger on the message until a menu appears. Choose **Copy** or the sign with two small sheets.
 
@@ -51,6 +52,7 @@ steps:
       src: media/shared/phone/copy-message-link.svg
       alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small sheets is circled.'
   - title: Paste the text into the AI app
+    kind: do
     text: |
       Open an AI app such as ChatGPT. You have not used it yet? First read [the lesson about your first question](lesson:05-first-ai-question).
 
@@ -60,6 +62,7 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
     warning: Before you send, delete your ID number, card number and account number from the text. Never write passwords or PIN codes to AI.
   - title: Ask if it is a scam
+    kind: do
     text: |
       Under the pasted text, write: **Is this a scam? What are the warning signs? What should I do?**
 
@@ -70,6 +73,7 @@ steps:
       src: media/shared/chatgpt/phone-send.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top, with the pasted text and the question in the text field. Enlarged on the right: the round send key with the arrow is circled.'
   - title: Read the answer
+    kind: do
     text: |
       AI will list what is suspicious in the message. For example: the hurry, a strange link, a request to pay or to say a code.
 
@@ -77,8 +81,8 @@ steps:
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
-    confirm: false
   - title: When it is about money, check for yourself
+    kind: do
     text: |
       AI cannot see who really sent the message. It can be wrong in both directions. It can call a real message a scam, and a scam a real message.
 
@@ -87,6 +91,7 @@ steps:
       src: media/shared/safety/call-back.svg
       alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone where this number is dialled.
   - title: If it is a scam
+    kind: read
     text: |
       Do not answer the message. Block the sender.
 
@@ -95,7 +100,6 @@ steps:
       src: media/shared/safety/act-fast.svg
       alt: 'Three steps: 1, a call to the bank; 2, a call to the police; 3, an old key is replaced with a new one.'
     tip: 'Adapt for your country: say where to report a fake message or website. Add the police number and the police website for reports.'
-    confirm: false
 ---
 AI is a second opinion in a minute. The decision is still yours.
 

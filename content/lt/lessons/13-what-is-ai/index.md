@@ -39,6 +39,7 @@ explain:
     - Prie gretimo stalo kažkas užsirašinėja. Todėl jokių slaptažodžių ir kortelių numerių.
 steps:
   - title: Programa, su kuria kalbatės
+    kind: read
     text: |
       Pokalbių DI, dar vadinamas pokalbių robotu, yra programa. Jūs paprastais žodžiais parašote klausimą, o ji parašo atsakymą.
 
@@ -48,8 +49,8 @@ steps:
     image:
       src: media/shared/ai/chat-answer.svg
       alt: Viršuje dešinėje – klausimas, po juo – DI atsakymas. Atsakymas apibrėžtas.
-    confirm: false
   - title: DI rašo labiausiai tikėtiną kitą žodį
+    kind: read
     text: |
       Programa yra perskaičiusi labai daug tekstų: knygų, svetainių, pokalbių. Iš jų ji išmoko, kokie žodžiai paprastai eina vienas po kito.
 
@@ -68,8 +69,8 @@ steps:
         - Į natas jis nežiūri. Dažniausiai melodija būna teisinga.
         - Klaidingą natą jis sugroja taip pat užtikrintai kaip teisingas.
     tip: Daugelis DI programėlių atsakydamos gali ir paieškoti internete. Tada jos parodo nuorodas, ir galite patikrinti, iš kur atsakymas.
-    confirm: false
   - title: Ką DI moka gerai
+    kind: read
     text: |
       DI gerai dirba su žodžiais. Jis gali:
 
@@ -83,8 +84,8 @@ steps:
     image:
       src: media/shared/ai-basics/good-at.svg
       alt: 'Trys dalykai su žalia varnele: ilgas tekstas paverstas trumpu, lapas su pieštuku, lemputė.'
-    confirm: false
   - title: Ko DI nemoka
+    kind: read
     text: |
       DI silpnas ten, kur faktas turi būti tikslus.
 
@@ -96,8 +97,8 @@ steps:
     image:
       src: media/shared/ai-basics/bad-at.svg
       alt: 'Trys dalykai su raudonu kryželiu: kalendorius su klaustuku, laikrodis su atgal rodančia rodykle, smeigtukas žemėlapyje.'
-    confirm: false
   - title: DI gali klysti ir vis tiek kalbėti užtikrintai
+    kind: read
     text: |
       Tai svarbiausia, ką reikia žinoti apie DI.
 
@@ -108,8 +109,8 @@ steps:
       src: media/shared/ai-basics/same-look.svg
       alt: Du vienodai atrodantys atsakymai, tarp jų – lygybės ženklas. Po vienu – žalia varnelė, po kitu – raudonas kryželis.
     warning: Išgalvotas įstatymas, vaisto dozė ar telefono numeris atrodo taip pat tikroviškai kaip ir tikras.
-    confirm: false
   - title: Tai, kas svarbu, pasitikrinkite
+    kind: read
     text: |
       Kuo svarbesnis dalykas, tuo atidžiau tikrinkite.
 
@@ -120,8 +121,8 @@ steps:
       src: media/shared/ai/ask-expert.svg
       alt: Dokumentas su klaustuku. Rodyklė rodo į žmogų prie stalo, kuris į klausimą atsako.
     tip: 'Greitas būdas pasitikrinti: tą patį klausimą užduokite dar kartą naujame pokalbyje. Jei faktai skiriasi, bent vienas atsakymas klaidingas. Du vienodi atsakymai dar neįrodo, kad tai tiesa.'
-    confirm: false
   - title: Išbandykite DI tuo, ką gerai išmanote
+    kind: do
     text: |
       Atsidarykite DI programėlę. Paklauskite apie tai, ką gerai išmanote: savo darbą, savo miestą ar pomėgį.
 
@@ -133,6 +134,7 @@ steps:
       alt: DI programėlė, teksto laukelyje parašytos kelios eilutės. Visas laukelis apibrėžtas.
     tip: Dar neturite DI programėlės? Pamoka [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question) parodo, kaip ją atsidaryti.
   - title: Kur keliauja jūsų žodžiai
+    kind: read
     text: |
       Tai, ką parašote, nelieka jūsų įrenginyje. Tekstas nusiunčiamas programėlę sukūrusiai įmonei ir ten saugomas.
 
@@ -156,8 +158,8 @@ steps:
         - Paskui jis įdedamas į stalčių ir ten lieka.
         - Todėl rašykite tik tai, ką galėtų skaityti ir nepažįstamasis.
     tip: Tai išjungti galima kiekvienos programėlės nustatymuose. Pamoka [Kurį DI pasirinkti](lesson:15-choose-ai) nuves prie kiekvienos programėlės žingsnių.
-    confirm: false
   - title: Ko niekada nerašyti
+    kind: read
     text: |
       Niekada nerašykite DI:
 
@@ -172,7 +174,6 @@ steps:
       alt: 'Trys dalykai su raudonu kryželiu: raktas su slaptažodžiu, banko kortelė su jos kodu, asmens dokumentas su jo numeriu.'
     tip: Lietuvoje tai visų pirma „Smart-ID“ PIN1 ir PIN2 kodai. Pokalbyje su DI jiems ne vieta.
     warning: Svetimos paslaptys irgi svarbios. Nerašykite kliento, kaimyno ar giminaičio asmeninių duomenų.
-    confirm: false
 ---
 Pokalbių DI per kelias sekundes atsako beveik į bet kokį klausimą. Ši pamoka paprastais žodžiais paaiškina, kas tai yra, kada juo pasitikėti ir kada ne.
 

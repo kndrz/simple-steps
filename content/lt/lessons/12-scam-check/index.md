@@ -37,6 +37,7 @@ explain:
     - Todėl kai kalba apie pinigus, bankui vis tiek paskambinate patys.
 steps:
   - title: Pirmiausia nieko nespauskite
+    kind: read
     text: |
       Gavote keistą žinutę, el. laišką ar skambutį? Nuorodos nespauskite, neatsakykite ir neperskambinkite.
 
@@ -44,8 +45,8 @@ steps:
     image:
       src: media/shared/safety/scam-message.svg
       alt: Telefone – žinutė. Skaičiumi 1 pažymėtas nepažįstamas siuntėjas, 2 – eilutė su laikrodžiu, 3 – mėlyna nuoroda su raudonu kryželiu šalia.
-    confirm: false
   - title: Nukopijuokite žinutės tekstą
+    kind: do
     text: |
       Palaikykite pirštą ant žinutės, kol atsiras meniu. Pasirinkite **Kopijuoti** arba dviejų lapelių ženklą.
 
@@ -56,6 +57,7 @@ steps:
       src: media/shared/phone/copy-message-link.svg
       alt: 'Žinutė nuo nežinomo siuntėjo su mėlyna nuoroda. Pirštas laikomas ant žodžių, ne ant nuorodos. Dešinėje padidinta: atsiradusiame meniu apibrėžta eilutė su dviem lapeliais.'
   - title: Įklijuokite tekstą į DI programėlę
+    kind: do
     text: |
       Atsidarykite DI programėlę, pavyzdžiui, ChatGPT. Dar jos nenaudojote? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
 
@@ -65,6 +67,7 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
     warning: Prieš siųsdami ištrinkite iš teksto savo asmens kodą, kortelės ir sąskaitos numerius. Slaptažodžių ir PIN kodų DI nerašykite niekada.
   - title: Paklauskite, ar tai sukčiai
+    kind: do
     text: |
       Po įklijuotu tekstu parašykite: **Ar tai sukčiai? Kokie įspėjamieji ženklai? Ką man daryti?**
 
@@ -75,6 +78,7 @@ steps:
       src: media/shared/chatgpt/phone-send.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – įklijuotas tekstas ir klausimas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
   - title: Perskaitykite atsakymą
+    kind: do
     text: |
       DI išvardys, kas žinutėje įtartina: skubinimas, keista nuoroda, prašymas mokėti ar pasakyti kodą.
 
@@ -82,8 +86,8 @@ steps:
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
-    confirm: false
   - title: Dėl pinigų pasitikrinkite patys
+    kind: do
     text: |
       DI nemato, kas iš tikrųjų atsiuntė žinutę. Jis gali suklysti į abi puses: tikrą žinutę palaikyti apgavyste, o apgavystę – tikra.
 
@@ -92,6 +96,7 @@ steps:
       src: media/shared/safety/call-back.svg
       alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriuo šis numeris renkamas.
   - title: Jei tai sukčiai
+    kind: read
     text: |
       Į žinutę neatsakykite. Siuntėją užblokuokite.
 
@@ -100,7 +105,6 @@ steps:
       src: media/shared/safety/act-fast.svg
       alt: 'Trys žingsniai: 1 – skambutis bankui, 2 – skambutis policijai, 3 – senas raktas pakeičiamas nauju.'
     tip: Lietuvoje apie netikrą žinutę ar svetainę galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843. Jei praradote pinigų, skambinkite 112 arba praneškite svetainėje epolicija.lt.
-    confirm: false
 ---
 DI – tai antra nuomonė per minutę. Sprendžiate vis tiek jūs.
 

@@ -29,6 +29,7 @@ explain:
     - The longer the key, the harder it is to copy.
 steps:
   - title: A strong password is a long one
+    kind: read
     text: |
       Scammers do not guess passwords by hand. Programs do it, with millions of tries every second.
 
@@ -38,8 +39,8 @@ steps:
     image:
       src: media/shared/safety/password-length.svg
       alt: Two passwords. On the left a short one of four characters and an open padlock. On the right a long one and a closed padlock.
-    confirm: false
   - title: Build a password from words
+    kind: do
     text: |
       Choose three or four words that are not related to each other. Join them with hyphens.
 
@@ -51,6 +52,7 @@ steps:
       alt: Four small drawings, a bucket, a cloud, a wheel and a table, joined with hyphens. An arrow points to a long password in four parts and a closed padlock.
     tip: The website asks for a capital letter and a number? Make the first letter a capital and add a number at the end.
   - title: A different password for each account
+    kind: read
     text: |
       An account is your own place on a website or in an app, the one you sign in to.
 
@@ -62,8 +64,8 @@ steps:
     image:
       src: media/shared/safety/password-each.svg
       alt: On the left one key opens three padlocks, which is the wrong way. On the right every padlock has its own key.
-    confirm: false
   - title: Write them in a notebook
+    kind: do
     text: |
       You do not have to remember every password. Write them by hand in a notebook. Next to each one, note which account it is for.
 
@@ -74,6 +76,7 @@ steps:
     tip: Your phone may offer to remember a password. On your own phone, locked with a code or a fingerprint, you can say yes. On a device that is not yours, never.
     warning: Do not take photos of your passwords, and do not send them to yourself in a message or an email.
   - title: Switch on a second lock
+    kind: do
     text: |
       Switch on two-step verification for your most important accounts. Then a password alone is not enough to sign in from a new device. A code that comes to your phone is needed too.
 
@@ -93,6 +96,7 @@ steps:
     tip: In the settings this may be called "2-step verification" or "two-factor authentication". It is the same thing.
     warning: Never tell anyone the code from the message. Only you type it, and only where you are signing in yourself.
   - title: Nobody should ask for your password
+    kind: read
     text: |
       A bank, the police, a public office and this website never ask for your password. Not by phone, not by message, not by email.
 
@@ -103,8 +107,8 @@ steps:
       src: media/shared/safety/call-asks-code.svg
       alt: A phone with a call from an unknown number. The caller asks for a password and card details. The red key that ends the call is circled.
     tip: The [lesson about scams](lesson:04-scams) shows how to spot such calls and messages.
-    confirm: false
   - title: If somebody has learned your password
+    kind: read
     text: |
       You told your password to another person, or typed it on a website you do not trust? Change it immediately.
 
@@ -114,6 +118,5 @@ steps:
     image:
       src: media/shared/safety/password-change.svg
       alt: An old key with a red cross. Next to it a new key with a green tick and a closed padlock.
-    confirm: false
 ---
 After this lesson you will have two strong passwords and know where to keep them.

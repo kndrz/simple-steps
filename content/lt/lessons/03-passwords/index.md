@@ -30,6 +30,7 @@ explain:
     - Kuo ilgesnis raktas, tuo sunkiau jį nukopijuoti.
 steps:
   - title: Stiprus slaptažodis yra ilgas
+    kind: read
     text: |
       Sukčiai slaptažodžių nespėlioja patys. Tai daro programos – milijonus bandymų per sekundę.
 
@@ -39,8 +40,8 @@ steps:
     image:
       src: media/shared/safety/password-length.svg
       alt: Du slaptažodžiai. Kairėje – trumpas, iš keturių ženklų, ir atrakinta spyna. Dešinėje – ilgas ir užrakinta spyna.
-    confirm: false
   - title: Sudėkite slaptažodį iš žodžių
+    kind: do
     text: |
       Pasirinkite tris ar keturis žodžius, kurie tarpusavyje niekaip nesusiję. Sujunkite juos brūkšneliais.
 
@@ -52,6 +53,7 @@ steps:
       alt: Keturi piešinėliai – kibiras, debesis, ratas ir stalas – sujungti brūkšneliais. Rodyklė rodo į ilgą slaptažodį iš keturių dalių ir užrakintą spyną.
     tip: Svetainė prašo didžiosios raidės ir skaičiaus? Pirmą raidę parašykite didžiąją, o gale pridėkite skaičių.
   - title: Kiekvienai paskyrai – atskiras slaptažodis
+    kind: read
     text: |
       Paskyra – tai jūsų vieta svetainėje ar programėlėje, prie kurios prisijungiate.
 
@@ -63,8 +65,8 @@ steps:
     image:
       src: media/shared/safety/password-each.svg
       alt: Kairėje vienas raktas atrakina tris spynas – taip nedarykite. Dešinėje kiekviena spyna turi savo raktą.
-    confirm: false
   - title: Užsirašykite į sąsiuvinį
+    kind: do
     text: |
       Visų slaptažodžių prisiminti nereikia. Užsirašykite juos ranka į sąsiuvinį. Šalia pažymėkite, kuriai paskyrai kuris skirtas.
 
@@ -75,6 +77,7 @@ steps:
     tip: Telefonas gali pasiūlyti slaptažodį įsiminti. Savo telefone, kurį užrakinate kodu ar piršto atspaudu, galite sutikti. Svetimame įrenginyje – niekada.
     warning: Slaptažodžių nefotografuokite ir nesiųskite sau žinute ar el. laišku.
   - title: Įjunkite antrą užraktą
+    kind: do
     text: |
       Svarbiausioms paskyroms įjunkite patvirtinimą dviem žingsniais. Tada jungiantis iš naujo įrenginio vien slaptažodžio neužtenka. Dar reikia kodo, kuris ateina į jūsų telefoną.
 
@@ -94,6 +97,7 @@ steps:
     tip: Nustatymuose tai gali vadintis „patvirtinimas dviem veiksmais“ arba „dviejų veiksnių autentifikavimas“. Tai tas pats.
     warning: Kodo iš žinutės niekam nesakykite. Jį įrašote tik patys ir tik ten, kur patys jungiatės.
   - title: Slaptažodžio niekas neturi prašyti
+    kind: read
     text: |
       Bankas, policija, valstybės įstaigos ir ši svetainė slaptažodžio niekada neprašo. Nei telefonu, nei žinute, nei el. laišku.
 
@@ -104,8 +108,8 @@ steps:
       src: media/shared/safety/call-asks-code.svg
       alt: Telefone – skambutis iš nepažįstamo numerio. Skambinantysis klausia slaptažodžio ir kortelės duomenų. Apibrėžtas raudonas mygtukas pokalbiui baigti.
     tip: Kaip atpažinti tokius skambučius ir žinutes, rodo [pamoka apie sukčius](lesson:04-scams).
-    confirm: false
   - title: Jei slaptažodį kas nors sužinojo
+    kind: read
     text: |
       Pasakėte slaptažodį kitam žmogui arba įrašėte jį įtartinoje svetainėje? Pakeiskite jį tuoj pat.
 
@@ -115,6 +119,5 @@ steps:
     image:
       src: media/shared/safety/password-change.svg
       alt: Senas raktas su raudonu kryželiu, šalia – naujas raktas su žalia varnele ir užrakinta spyna.
-    confirm: false
 ---
 Po šios pamokos turėsite du stiprius slaptažodžius ir žinosite, kur juos laikyti.

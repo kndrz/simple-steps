@@ -48,6 +48,7 @@ explain:
     - Get it from the proper shop. Check who made it. Remove unused ones.
 steps:
   - title: What an extension is
+    kind: read
     text: |
       A browser is the program you open websites with. Chrome, Edge, Firefox and Safari are browsers.
 
@@ -58,8 +59,8 @@ steps:
       src: media/shared/browser/extension.svg
       alt: A browser window. On the page there is a large puzzle piece. An arrow points from it to the puzzle button at the top right, which is circled.
     tip: You need no extension to use the internet, email or AI. Having none at all is a safe choice.
-    confirm: false
   - title: What an extension can see
+    kind: read
     text: |
       An extension works inside the pages you open. So many extensions can read those pages and change them.
 
@@ -70,8 +71,8 @@ steps:
       src: media/shared/browser/extension-sees.svg
       alt: A web page with a bank card and a password field. Next to them a large puzzle piece with an eye. Dotted lines go from the eye to the card and to the password.
     warning: In 2026, fake "AI assistant" extensions were caught copying people's chats and emails. Hundreds of thousands of people had added them.
-    confirm: false
   - title: Open the store yourself
+    kind: do
     text: |
       Extensions for Chrome come from one place: the Chrome Web Store, which Google runs.
 
@@ -84,6 +85,7 @@ steps:
       credit: Chrome is a trademark of Google LLC.
     tip: You use Edge? Press the three dots at the top right, then **Extensions**. A link there opens the store of Edge. The same checks apply.
   - title: Look at who made it
+    kind: do
     text: |
       Press an extension in the store. Its own page opens. Under its name you see who offers it. The picture shows an example: the translator is offered by Google.
 
@@ -96,6 +98,7 @@ steps:
       credit: Chrome is a trademark of Google LLC.
     tip: "The surest way to the real one: open the company's own website and follow its link to the store."
   - title: Read what people write
+    kind: do
     text: |
       On the same page, look at the stars and at the number of users: the picture has them circled. Then press the line under the stars that ends with **ratings**: the arrow points at it. The reviews open.
 
@@ -108,6 +111,7 @@ steps:
       credit: Chrome is a trademark of Google LLC.
     warning: Many users and a badge are good signs. They are not proof. One of the fake AI extensions had a badge from the store.
   - title: Read what it asks for
+    kind: do
     text: |
       Press **Add to Chrome**. A small window opens. It lists what the extension will be able to do.
 
@@ -129,6 +133,7 @@ steps:
         - Some honest tools do need it. You cannot see why? Press **Cancel**.
     tip: You agree with the list? Press **Add extension**. You only wanted to look? Press **Cancel**, and nothing is added.
   - title: Keep it where you can see it
+    kind: do
     text: |
       A new extension often hides behind the puzzle button at the top right. Its name is **Extensions**. Press it (1).
 
@@ -140,6 +145,7 @@ steps:
       alt: The puzzle button at the top right, marked 1. In the list under it, the pin next to the first extension is circled and marked 2.
     tip: You added nothing? Then there is nothing to pin or to remove. Read this step and the next one for later.
   - title: Remove an extension
+    kind: do
     text: |
       Press the puzzle button again. Next to the extension, press the three dots (1).
 
@@ -151,6 +157,7 @@ steps:
       alt: The list of extensions. The three dots next to the first one are marked 1. In the menu that opened, the line with a bin is circled and marked 2.
     tip: Look through this list twice a year. Remove everything you do not use or do not remember adding.
   - title: Signs that something is wrong
+    kind: spot
     text: |
       Do not add an extension, or remove it, when you see one of these signs:
 
@@ -163,7 +170,6 @@ steps:
       src: media/shared/browser/extension-flags.svg
       alt: 'Three signs: 1, two extensions with almost the same name, the second with a question mark; 2, a window with a warning sign and a download key; 3, a page covered with small red windows.'
     tip: You typed a password while a bad extension was in the browser? Change that password. See [the passwords lesson](lesson:03-passwords).
-    confirm: false
 ---
 An extension adds something to your browser: it blocks adverts, checks spelling, translates. A bad one can read everything you do on the internet. This lesson shows how to tell them apart.
 

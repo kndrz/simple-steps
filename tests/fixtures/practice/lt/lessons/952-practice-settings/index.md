@@ -16,6 +16,7 @@ short:
   - Įjunkite „Tamsus režimas“.
 steps:
   - title: Įjunkite tamsų režimą
+    kind: do
     text: |
       **Nustatymuose** paspauskite **Ekranas**, tada įjunkite **Tamsus režimas**.
     image:

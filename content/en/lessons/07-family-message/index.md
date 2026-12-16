@@ -38,6 +38,7 @@ explain:
     - You cross out, add your own line, sign. It goes out as yours.
 steps:
   - title: Say who the message is for and what it is about
+    kind: do
     text: |
       Open the AI app, as in [the first question lesson](lesson:05-first-ai-question). Write in your own words who the message is for and what you want to say. For example:
 
@@ -47,6 +48,7 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top, with the request typed in the text field. Enlarged on the right: the round send key with the arrow is circled.'
     tip: 'The more you say, the more personal the message: who it is for, the occasion, what the person likes.'
   - title: Ask for changes
+    kind: do
     text: |
       Read what AI wrote. Not your style? Write what to change:
 
@@ -59,6 +61,7 @@ steps:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first message, 1 marks a short request and 2 the new, shorter message.'
   - title: Copy the message
+    kind: do
     text: |
       Under the answer from AI there are a few small buttons. Press the one with two sheets drawn on it. It copies the whole text.
 
@@ -67,6 +70,7 @@ steps:
       src: media/shared/chatgpt/phone-copy.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the answer, a row of small signs. The first one, two sheets, is circled.'
   - title: Paste it and change it in your own words
+    kind: do
     text: |
       Open the app you write messages in. Hold a finger in the text field and choose **Paste**.
 
@@ -76,6 +80,7 @@ steps:
       alt: 'A messaging app on a phone. A finger is held in the empty text field at the bottom. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
     tip: On a computer you paste text by pressing the keys Ctrl and V together.
   - title: Read it and send it
+    kind: do
     text: |
       Before you send the message, read it once more. Would you say it this way yourself?
 

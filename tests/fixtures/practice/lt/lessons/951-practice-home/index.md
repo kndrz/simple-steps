@@ -16,6 +16,7 @@ short:
   - Paspauskite ją vieną kartą.
 steps:
   - title: Atidarykite fotoaparatą
+    kind: do
     text: |
       Pradžios ekrane paspauskite **Fotoaparatas**.
     image:

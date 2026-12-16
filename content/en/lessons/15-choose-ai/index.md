@@ -48,6 +48,7 @@ explain:
     - Nobody minds if you try another counter tomorrow.
 steps:
   - title: They are more alike than different
+    kind: read
     text: |
       ChatGPT, Gemini, Claude and Copilot come from four different companies. For a beginner they do the same job.
 
@@ -58,8 +59,8 @@ steps:
       src: media/shared/ai-basics/choose-alike.svg
       alt: 'Four phones side by side. Each shows the same kind of AI app; only the name at the top differs: ChatGPT, Gemini, Claude, Copilot.'
     tip: There are more AI apps than these four, and they work in the same way. Once you know one, you can use any of them.
-    confirm: false
   - title: 'The quick answer: start with ChatGPT'
+    kind: read
     text: |
       You do not want to compare? Start with ChatGPT.
 
@@ -69,8 +70,8 @@ steps:
     image:
       src: media/shared/ai-basics/choose-one.svg
       alt: 'Four phones with AI apps side by side: ChatGPT, Gemini, Claude, Copilot. The first one, ChatGPT, is circled.'
-    confirm: false
   - title: Or choose by what you already have
+    kind: read
     text: |
       An account that you already have saves you a sign-up. Find your case in the picture:
 
@@ -81,8 +82,8 @@ steps:
       src: media/shared/ai-basics/choose-have.svg
       alt: 'Three cases, each with an arrow down to the name of an app. 1: a phone with an envelope, Gemini. 2: a desktop computer, Copilot. 3: a browser window, ChatGPT.'
     warning: Open the app from the address in its lesson. App shops and adverts show copies with almost the same name.
-    confirm: false
   - title: What each one asks of you
+    kind: read
     text: |
       None of them comes without conditions. In short:
 
@@ -94,8 +95,8 @@ steps:
       src: media/shared/ai-basics/trade-off.svg
       alt: A pair of scales. On one pan there is a green plus sign, on the other a red minus sign.
     tip: 'Adapt for your country: say from what age each app may be used. The makers set different ages in different countries.'
-    confirm: false
   - title: The free version is enough
+    kind: read
     text: |
       Each of these apps will offer you a paid plan. You do not need one to learn, or for everyday questions.
 
@@ -106,8 +107,8 @@ steps:
       src: media/shared/ai-basics/free-enough.svg
       alt: An AI app covered by an offer with a star and coins. The wide pay key has a red cross next to it. The small cross that closes the offer is circled.
     warning: A free version never needs your bank card. A page that asks for the card number is selling something, or it is a copy.
-    confirm: false
   - title: Two settings in any of them
+    kind: read
     text: |
       Whichever app you choose, do two things on the first day.
 
@@ -119,8 +120,8 @@ steps:
       src: media/shared/ai-basics/training-off.svg
       alt: A list of settings in an AI app. The middle one, about learning from your chats, has its switch turned off and circled.
     tip: 'Most apps also have a chat that does not stay in your list, often called temporary or incognito. The company still keeps it for a while, so the same rule holds: no passwords, no codes.'
-    confirm: false
   - title: Still not sure? Ask two of them
+    kind: do
     text: |
       Take a real question of your own. Ask it in one app, then ask exactly the same question in a second one.
 

@@ -24,6 +24,7 @@ explain:
     - Leave halfway, and your stone is still marked when you return.
 steps:
   - title: One step per screen
+    kind: read
     text: |
       Every lesson has a few short steps. One step per screen.
 
@@ -32,8 +33,8 @@ steps:
       src: media/en/00-how-to-use/1.webp
       alt: 'A screenshot of a lesson. Marked: 1, the step number and the stones; 2, the title of the step; 3, the "Back" and "Next" buttons at the bottom.'
     tip: Nothing on this website can break. You can always go back.
-    confirm: false
   - title: The "Next" and "Back" buttons
+    kind: read
     text: |
       At the bottom of the screen there are always two big buttons.
 
@@ -41,8 +42,8 @@ steps:
     image:
       src: media/en/00-how-to-use/2.webp
       alt: A screenshot of a lesson. An arrow points at the yellow "Next" button at the bottom of the screen. The "Back" button next to it is circled too.
-    confirm: false
   - title: Tick "I did it"
+    kind: do
     text: |
       When you have done a step, press the box **I did it**. A tick appears in it.
 
@@ -51,6 +52,7 @@ steps:
       src: media/en/00-how-to-use/3.webp
       alt: A screenshot of a lesson. An arrow points at the "I did it" box. It has a green tick.
   - title: Make the picture bigger
+    kind: do
     text: |
       If a picture is too small, press it. It opens on the whole screen.
 
@@ -59,6 +61,7 @@ steps:
       src: media/en/00-how-to-use/4.webp
       alt: A screenshot of a lesson. An arrow points at the strip "Make the picture bigger" under the picture.
   - title: How to watch a video
+    kind: do
     text: |
       Some steps have a short video. Press the button **Play**.
 
@@ -69,6 +72,7 @@ steps:
       captions: media/en/00-how-to-use/5.vtt
       poster: media/en/00-how-to-use/5-poster.webp
   - title: If you are stuck
+    kind: read
     text: |
       At the top of the screen there is a button **Stuck?**
 
@@ -77,8 +81,8 @@ steps:
       src: media/en/00-how-to-use/6.webp
       alt: A screenshot of a lesson. An arrow points at the "Stuck?" button at the top right of the screen.
     tip: Asking is normal. That is how everyone learns anything.
-    confirm: false
   - title: Your progress is saved
+    kind: read
     text: |
       The website remembers which steps you have seen. You don't need to do anything.
 
@@ -87,6 +91,5 @@ steps:
       src: media/en/00-how-to-use/7.webp
       alt: A screenshot of the home page. An arrow points at the yellow button "Continue where you stopped". Under it, the lesson and step where you stopped.
     tip: Progress is saved only on this computer or phone. No account is needed.
-    confirm: false
 ---
 This lesson is short. Every other lesson works the same way.

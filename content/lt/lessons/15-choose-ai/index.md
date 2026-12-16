@@ -45,6 +45,7 @@ explain:
     - Niekas nesupyks, jei rytoj išbandysite kitą langelį.
 steps:
   - title: Jos labiau panašios nei skirtingos
+    kind: read
     text: |
       „ChatGPT“, „Gemini“, „Claude“ ir „Copilot“ sukūrė keturios skirtingos įmonės. Pradedančiajam jos atlieka tą patį darbą.
 
@@ -55,8 +56,8 @@ steps:
       src: media/shared/ai-basics/choose-alike.svg
       alt: 'Keturi telefonai greta. Kiekviename – tokia pati DI programėlė, skiriasi tik pavadinimas viršuje: ChatGPT, Gemini, Claude, Copilot.'
     tip: DI programėlių yra ir daugiau, ne tik šios keturios, ir visos veikia taip pat. Išmokę naudotis viena, mokėsite ir kitomis.
-    confirm: false
   - title: 'Greitas atsakymas: pradėkite nuo „ChatGPT“'
+    kind: read
     text: |
       Nenorite lyginti? Pradėkite nuo „ChatGPT“.
 
@@ -66,8 +67,8 @@ steps:
     image:
       src: media/shared/ai-basics/choose-one.svg
       alt: 'Keturi telefonai su DI programėlėmis greta: ChatGPT, Gemini, Claude, Copilot. Pirmasis, ChatGPT, apibrėžtas.'
-    confirm: false
   - title: Arba rinkitės pagal tai, ką jau turite
+    kind: read
     text: |
       Jei paskyrą jau turite, registruotis nereikės. Paveikslėlyje raskite savo atvejį:
 
@@ -78,8 +79,8 @@ steps:
       src: media/shared/ai-basics/choose-have.svg
       alt: 'Trys atvejai, nuo kiekvieno rodyklė veda žemyn į programėlės pavadinimą. 1: telefonas su voku – Gemini. 2: stalinis kompiuteris – Copilot. 3: naršyklės langas – ChatGPT.'
     warning: Programėlę atsidarykite adresu, nurodytu jos pamokoje. Programėlių parduotuvėse ir reklamose pasitaiko kopijų beveik tokiu pačiu pavadinimu.
-    confirm: false
   - title: Ko kiekviena iš jūsų paprašys
+    kind: read
     text: |
       Nė viena nėra visai be sąlygų. Trumpai:
 
@@ -91,8 +92,8 @@ steps:
       src: media/shared/ai-basics/trade-off.svg
       alt: Svarstyklės. Vienoje lėkštėje – žalias pliuso ženklas, kitoje – raudonas minuso ženklas.
     tip: Europos Sąjungoje „Gemini“ ir „Claude“ galima naudotis tik nuo 18 metų.
-    confirm: false
   - title: Nemokamos versijos užtenka
+    kind: read
     text: |
       Kiekviena iš šių programėlių siūlys mokamą planą. Nei mokytis, nei kasdieniams klausimams jo nereikia.
 
@@ -103,8 +104,8 @@ steps:
       src: media/shared/ai-basics/free-enough.svg
       alt: DI programėlė, kurią uždengęs pasiūlymas su žvaigžde ir monetomis. Šalia plataus mokėjimo mygtuko – raudonas kryželis. Mažas kryželis, kuris pasiūlymą uždaro, apibrėžtas.
     warning: Nemokamai versijai banko kortelės niekada nereikia. Puslapis, prašantis kortelės numerio, ką nors parduoda arba yra kopija.
-    confirm: false
   - title: Du nustatymai bet kurioje iš jų
+    kind: read
     text: |
       Kad ir kurią programėlę pasirinktumėte, pirmą dieną padarykite du dalykus.
 
@@ -116,8 +117,8 @@ steps:
       src: media/shared/ai-basics/training-off.svg
       alt: DI programėlės nustatymų sąrašas. Vidurinio nustatymo – apie mokymąsi iš jūsų pokalbių – jungiklis išjungtas ir apibrėžtas.
     tip: Dauguma programėlių turi ir pokalbį, kuris nelieka jūsų pokalbių sąraše. Dažnai jis vadinamas laikinuoju arba inkognito. Įmonė jį vis tiek kurį laiką saugo, todėl slaptažodžių ir kodų nerašykite ir ten.
-    confirm: false
   - title: Vis dar abejojate? Paklauskite dviejų
+    kind: do
     text: |
       Sugalvokite tikrą, jums rūpimą klausimą. Užduokite jį vienoje programėlėje, tada lygiai tą patį – kitoje.
 

@@ -58,6 +58,7 @@ explain:
     - Ar jis iš to aplanko mokosi, lemia jungiklis. Patikrinkite jį pirmą dieną.
 steps:
   - title: Atsidarykite „Claude“
+    kind: do
     text: |
       „Claude“ – bendrovės „Anthropic“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
 
@@ -67,6 +68,7 @@ steps:
       alt: 'Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta claude.ai. Po ja – „Claude“ prisijungimo puslapis: mygtukas jau turimai paskyrai, laukelis el. pašto adresui ir tamsus mygtukas.'
     tip: Telefone galite įsidiegti programėlę. Programėlių parduotuvėje ji vadinasi „Claude by Anthropic“. Yra programėlių panašiais pavadinimais.
   - title: Susikurkite nemokamą paskyrą
+    kind: do
     text: |
       Be paskyros „Claude“ neatsako. Paskyra nemokama.
 
@@ -79,6 +81,7 @@ steps:
     tip: Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
     warning: Turite būti bent 18 metų. Telefono numerio vėliau pakeisti negalima, todėl nurodykite savo.
   - title: Užduokite pirmąjį klausimą
+    kind: do
     text: |
       Paspauskite teksto laukelį. Parašykite klausimą taip, kaip klaustumėte žmogaus. Pavyzdžiui:
 
@@ -91,6 +94,7 @@ steps:
     tip: Atsakymas per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
     warning: Niekada nerašykite slaptažodžių, banko kortelės numerio, asmens kodo ar „Smart-ID“ PIN kodų.
   - title: Kalbėkite užuot rašę
+    kind: do
     text: |
       Teksto laukelyje yra mygtukas su garso bangomis. Kompiuteryje jis apatiniame dešiniajame kampe. Telefono programėlėje – šalia mikrofono.
 
@@ -102,6 +106,7 @@ steps:
       alt: „Claude“ puslapis. Teksto laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su garso bangomis.
     tip: 'Balsu dar ne visos kalbos veikia vienodai gerai. „Claude“ jus girdi klaidingai? Tada rašykite. Kalbėjimo kalba nustatoma čia: **Settings**, **Capabilities**, **Voice**.'
   - title: Paklauskite apie nuotrauką
+    kind: do
     text: |
       „Claude“ gali pažiūrėti į nuotrauką: augalą, sugedusią detalę, laišką, klaidą ekrane.
 
@@ -116,6 +121,7 @@ steps:
     tip: 'Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
     warning: Prieš siųsdami pažiūrėkite į nuotrauką. Uždenkite vardus, adresus ir dokumentų numerius, kurių „Claude“ nereikia.
   - title: Išjunkite DI mokymą iš savo pokalbių
+    kind: do
     text: |
       Kol tam skirtas jungiklis įjungtas, „Anthropic“ gali naudoti jūsų pokalbius savo DI mokyti. Patikrinkite jį. Pokalbiai lieka kaip buvę.
 
@@ -128,6 +134,7 @@ steps:
     tip: Kai jungiklis įjungtas, „Anthropic“ gali laikyti jūsų pokalbius mokymui iki penkerių metų.
     warning: Nykštys aukštyn ar žemyn po atsakymu nusiunčia tą pokalbį bendrovei „Anthropic“ kaip atsiliepimą. Tada jis saugomas penkerius metus.
   - title: Asmeniškiems dalykams – laikinas pokalbis
+    kind: do
     text: |
       Laikiną pokalbį „Claude“ vadina inkognito pokalbiu. Jis neišsaugomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti.
 
@@ -151,6 +158,7 @@ steps:
     tip: „Anthropic“ inkognito pokalbį vis tiek laiko 30 dienų.
     warning: Inkognito nereiškia slaptas. Slaptažodžiams, banko kodams ir asmens kodui čia taip pat ne vieta.
   - title: Ištrinkite nebereikalingus pokalbius
+    kind: do
     text: |
       Jūsų pokalbių sąrašas yra šoniniame meniu. Raskite pokalbį, kurį norite pašalinti.
 

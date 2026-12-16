@@ -51,6 +51,7 @@ explain:
     - Staff read some of the talks. Say nothing a stranger should not hear.
 steps:
   - title: Open Gemini
+    kind: do
     text: |
       Gemini is an AI app from the company Google. You ask in plain words, and it answers in writing or aloud.
 
@@ -61,6 +62,7 @@ steps:
       credit: Gemini is a trademark of Google LLC.
     tip: On an Android phone the Gemini app may already be there. If not, install it from the app store. Check that the maker is Google.
   - title: Sign in with your Google account
+    kind: do
     text: |
       Gemini needs a Google account for almost everything: saved chats, photos, voice.
 
@@ -73,6 +75,7 @@ steps:
       credit: Gemini is a trademark of Google LLC.
     tip: No Google account yet? [Create an email address](lesson:01-email). In that lesson you make one. An offer to pay for a bigger plan? You do not need it. Close that window.
   - title: Ask your first question
+    kind: do
     text: |
       Press the text field at the bottom. Write your question the way you would ask a person. For example:
 
@@ -86,6 +89,7 @@ steps:
     tip: Answer too long? Write **Shorter.** More about asking is in [your first question to AI](lesson:05-first-ai-question).
     warning: Never type passwords, your bank card number, your ID number or codes from your bank.
   - title: Talk instead of typing
+    kind: do
     text: |
       On a computer: press the microphone in the text field and speak. Your words become text. Send them as usual.
 
@@ -98,6 +102,7 @@ steps:
       credit: Gemini is a trademark of Google LLC.
     tip: '**Live** works in the phone app only, not on the website. Google adds it step by step, so your phone may not have it yet.'
   - title: Ask about a photo
+    kind: do
     text: |
       Gemini can look at a photo: a plant, a broken part, a letter, an error on a screen.
 
@@ -113,6 +118,7 @@ steps:
     tip: 'A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
     warning: Look at the photo before you send it. Cover names, addresses and document numbers that Gemini does not need.
   - title: Switch off training on your chats
+    kind: do
     text: |
       By default, Google may use your chats to train its AI. You can switch that off. Your chats stay as they are.
 
@@ -125,6 +131,7 @@ steps:
     tip: Do you want no list of chats at all? In **Gemini History**, press **On** near the top, then **Turn off**. Google still keeps chats for about two months.
     warning: People who work for Google read some chats. A chat they have read is kept for up to three years. Never write what a stranger should not see.
   - title: Use a temporary chat for private matters
+    kind: do
     text: |
       A temporary chat does not appear in your list of chats, and it is not used for training.
 
@@ -148,6 +155,7 @@ steps:
     tip: Google still keeps a temporary chat for about two months, to run and protect the service.
     warning: Temporary does not mean secret. Passwords, bank codes and ID numbers do not belong here either.
   - title: Delete chats you no longer need
+    kind: do
     text: |
       Your chats are listed in the side panel. If it is hidden, press **Menu** at the top.
 

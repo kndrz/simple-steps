@@ -16,24 +16,28 @@ short:
   - Padidinkite tiek, kiek jums patogu. Bet kada galėsite pakeisti atgal.
 steps:
   - title: Atidarykite nustatymus
+    kind: do
     text: |
       Pradžios ekrane paspauskite **Nustatymai**.
     image:
       src: media/shared/how-to-use/screen.svg
       alt: Telefono ekranas, jame pažymėta viena piktograma.
   - title: Raskite ekrano nustatymus
+    kind: do
     text: |
       Paspauskite **Ekranas**.
     image:
       src: media/shared/how-to-use/bigger.svg
       alt: Nustatymų sąrašas, jame pažymėta viena eilutė.
   - title: Pasirinkite teksto dydį
+    kind: do
     text: |
       Paspauskite **Teksto dydis**.
     image:
       src: media/shared/how-to-use/tick.svg
       alt: Nustatymas, šalia jo – varnelė.
   - title: Patraukite slankiklį
+    kind: do
     only: [iphone]
     text: |
       Patraukite slankiklį į dešinę. Tekstas didėja, kol traukiate.
@@ -41,6 +45,7 @@ steps:
       src: media/shared/browser/extension-pin.svg
       alt: Slankiklis, pažymėta jo rankenėlė.
   - title: Paspauskite pliuso ženklą
+    kind: do
     only: [android]
     text: |
       Spauskite pliuso ženklą, kol tekstas bus pakankamai didelis.
@@ -48,10 +53,10 @@ steps:
       src: media/shared/browser/ai-panel.svg
       alt: Ekrane pažymėtas pliuso ženklas.
   - title: Patikrinkite puslapį
+    kind: read
     text: |
       Atidarykite bet kurį puslapį ir perskaitykite kelias eilutes. Per didelis ar per mažas? Grįžkite vienu žingsniu atgal ir pakeiskite.
     image:
       src: media/shared/how-to-use/next-back.svg
       alt: Puslapio mygtukai Atgal ir Toliau.
-    confirm: false
 ---

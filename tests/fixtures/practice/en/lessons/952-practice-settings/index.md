@@ -16,6 +16,7 @@ short:
   - Turn on Dark mode.
 steps:
   - title: Turn on dark mode
+    kind: do
     text: |
       In **Settings**, press **Display**, then turn on **Dark mode**.
     image:

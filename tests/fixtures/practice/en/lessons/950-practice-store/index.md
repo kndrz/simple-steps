@@ -16,12 +16,14 @@ short:
   - When it is installed, press Open.
 steps:
   - title: Install the app
+    kind: do
     text: |
       Search for the app, press **Install** and then **Open**.
     image:
       src: media/shared/how-to-use/screen.svg
       alt: A phone screen with one icon marked.
   - title: Find it on the home screen
+    kind: do
     text: |
       The new app is on your home screen too.
     image:

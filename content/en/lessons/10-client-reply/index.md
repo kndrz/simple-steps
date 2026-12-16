@@ -32,6 +32,7 @@ explain:
     - It may add a word you never said. Read the reply before sending.
 steps:
   - title: Copy the client's message
+    kind: do
     text: |
       Hold your finger on the client's message until a menu appears. Choose **Copy** or the sign with two small sheets.
 
@@ -40,6 +41,7 @@ steps:
       src: media/shared/phone/copy-message.svg
       alt: 'A messaging app on a phone. A finger is held on the client''s message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
   - title: Paste it into the AI app
+    kind: do
     text: |
       Open an AI app such as ChatGPT ([how to do that](lesson:05-first-ai-question)).
 
@@ -49,6 +51,7 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
     warning: Before you send, delete names, phone numbers and addresses from the message. AI does not need them to write a reply.
   - title: Say what you want to answer
+    kind: do
     text: |
       Under the client's message, write your answer the way you would say it to a colleague. It does not have to sound nice.
 
@@ -57,6 +60,7 @@ steps:
       src: media/shared/chatgpt/phone-type.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The text field holds a long text: the client''s message, then your own words. On the right the whole field is enlarged and circled.'
   - title: Ask for a polite reply
+    kind: do
     text: |
       Add: **Write a polite, short reply to the client.**
 
@@ -65,6 +69,7 @@ steps:
       src: media/shared/chatgpt/phone-send.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top, with your text in the text field. Enlarged on the right: the round send key with the arrow is circled.'
   - title: Change the tone
+    kind: do
     text: |
       The reply is not what you wanted? Say so in one word or one sentence:
 
@@ -77,6 +82,7 @@ steps:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first reply, 1 marks a short request and 2 the new, shorter reply.'
   - title: Read it and send it yourself
+    kind: do
     text: |
       The reply is sent in your name. Check the dates, the prices and the promises. AI may have added something you did not say.
 

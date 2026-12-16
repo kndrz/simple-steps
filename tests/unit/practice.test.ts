@@ -224,6 +224,7 @@ function lesson(steps = 2, patch: Record<string, unknown> = {}): Lesson {
     short: ['Open the browser.', 'Search.', 'Skip the ads.'],
     steps: Array.from({ length: steps }, (_, i) => ({
       title: `Step ${i + 1}`,
+      kind: 'do',
       text: 'Press **Search**.',
       image: { src: 'media/shared/a.svg', alt: 'A search page' },
     })),

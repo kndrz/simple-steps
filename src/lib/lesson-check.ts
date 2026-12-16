@@ -472,11 +472,11 @@ function checkDevices(lesson: Lesson, add: (level: Level, rule: string, where: s
 const fileName = (path: string | undefined) => path?.split('/').pop() ?? '';
 
 /**
- * What a step is made of, apart from its words: the kind of media and its file names (without the
- * language folder) and whether it has the "I did it" tick. The same in every language, so a
- * translator only translates text (docs/LESSONS.md, "Translation-ready checklist").
+ * What a step is made of, apart from its words: its kind (do, read, spot: it decides the "I did it"
+ * tick), the kind of media and its file names (without the language folder). The same in every
+ * language, so a translator only translates text (docs/LESSONS.md, "Translation-ready checklist").
  */
-export function stepShape(step: Step): { media: string; confirm: boolean; notes: string; explain: string; devices: string } {
+export function stepShape(step: Step): { kind: string; media: string; notes: string; explain: string; devices: string } {
   const v = step.video;
   const media = step.image
     ? `picture ${fileName(step.image.src)}`
@@ -485,7 +485,7 @@ export function stepShape(step: Step): { media: string; confirm: boolean; notes:
       : 'no picture';
   const notes = [step.tip ? 'tip' : '', step.warning ? 'warning' : ''].filter(Boolean).join(' + ') || 'no tip or warning';
   const devices = step.only ? `only: [${step.only.join(', ')}]` : 'no only:';
-  return { media, confirm: step.confirm, notes, explain: explainShape(step.explain), devices };
+  return { kind: step.kind, media, notes, explain: explainShape(step.explain), devices };
 }
 
 /**
@@ -517,7 +517,7 @@ function explainShape(e: Explain | undefined): string {
 /**
  * Rules across languages for one lesson id: the source of a translation exists, every language
  * puts the lesson in the same place (level, AI stage, skills, devices), and every language has the
- * same steps (count, order, media file names, ticks, `only:`) as the reference language (the
+ * same steps (count, order, kinds, media file names, `only:`) as the reference language (the
  * default one when it has the lesson). A version with `draft: true` has no final steps yet and its
  * steps are not compared.
  */
@@ -615,8 +615,8 @@ export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson; p
       if (mine.media !== theirs.media) {
         add('error', `step ${i + 1} has ${mine.media}, but ${ref.lang} has ${theirs.media}: ${same} (only the language folder differs)`);
       }
-      if (mine.confirm !== theirs.confirm) {
-        add('error', `step ${i + 1} has confirm: ${mine.confirm}, but ${ref.lang} has confirm: ${theirs.confirm}: keep this line as it is`);
+      if (mine.kind !== theirs.kind) {
+        add('error', `step ${i + 1} has kind: ${mine.kind}, but ${ref.lang} has kind: ${theirs.kind}: keep this line as it is`);
       }
       if (mine.devices !== theirs.devices) {
         add('error', `step ${i + 1} has ${mine.devices}, but ${ref.lang} has ${theirs.devices}: keep this line as it is`);

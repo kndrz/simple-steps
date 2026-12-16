@@ -61,6 +61,7 @@ explain:
     - 'Notes about you, ads from your talks: you can switch both off.'
 steps:
   - title: Open Copilot
+    kind: do
     text: |
       Copilot is an AI app from the company Microsoft. You ask in plain words, and it answers in writing or aloud.
 
@@ -70,6 +71,7 @@ steps:
       alt: A browser window. The address bar at the top shows copilot.microsoft.com and is circled. Under it is the Copilot page with a text field for a question at the bottom.
     tip: The address then changes to **copilot.com**. That is the same Microsoft page. Copilot is also an app for Windows and for phones. Check that the maker is Microsoft.
   - title: Sign in with a Microsoft account
+    kind: do
     text: |
       Copilot answers simple questions without signing in. Then nothing is saved.
 
@@ -82,6 +84,7 @@ steps:
       credit: Microsoft is a trademark of the Microsoft group of companies.
     tip: No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that window.
   - title: Ask your first question
+    kind: do
     text: |
       Press the text field. Write your question the way you would ask a person. For example:
 
@@ -94,6 +97,7 @@ steps:
     tip: Answer too long? Write **Shorter.** More about asking is in [your first question to AI](lesson:05-first-ai-question).
     warning: Never type passwords, your bank card number, your ID number or codes from your bank.
   - title: Talk instead of typing
+    kind: do
     text: |
       In the text field, press the voice button: a microphone or sound waves, on the right. Copilot greets you aloud. Then speak.
 
@@ -105,6 +109,7 @@ steps:
       alt: The Copilot page. At the right end of the text field, the microphone button is circled.
     tip: Voice needs a Microsoft account. A voice conversation has a time limit and can end by itself. Typing still works.
   - title: Ask about a photo
+    kind: do
     text: |
       Copilot can look at a photo: a plant, a broken part, a letter, an error on a screen.
 
@@ -119,6 +124,7 @@ steps:
     tip: 'Copilot may ask you to sign in before it takes a photo. A whole lesson on photos: [Photo of a letter: ask AI](lesson:06-letter-photo).'
     warning: Look at the photo before you send it. Cover names, addresses and document numbers that Copilot does not need.
   - title: Switch off memory and personal adverts
+    kind: do
     text: |
       Microsoft says that chats in the new Copilot app are not used to train the AI models behind it. So there is no training switch.
 
@@ -131,6 +137,7 @@ steps:
     tip: An older Copilot app has **Privacy** in the profile menu instead. There, switch off **Training on conversation activity** and **Training on voice conversations**.
     warning: Switching off does not delete what Copilot has already saved about you. Next to **Saved memories**, press **Manage**, then **Delete all memories**.
   - title: For private matters, ask without signing in
+    kind: do
     text: |
       Copilot has no temporary chat. The closest thing is to ask without signing in.
 
@@ -143,6 +150,7 @@ steps:
     tip: Copilot may ask you to sign in after a few questions. You can stop there. Or sign in, ask, and delete the chat afterwards.
     warning: Not signed in does not mean secret. Passwords, bank codes and ID numbers do not belong here either.
   - title: Delete chats you no longer need
+    kind: do
     text: |
       Your chats are in the **Chats** list on the left. On a phone, open the menu first to see it.
 

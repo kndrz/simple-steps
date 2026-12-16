@@ -37,6 +37,7 @@ explain:
     - Jūs išbraukiate, pridedate savo eilutę, pasirašote. Žinutė išeina jūsų vardu.
 steps:
   - title: Pasakykite, kam žinutė ir apie ką
+    kind: do
     text: |
       Atidarykite DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Parašykite savais žodžiais, kam žinutė ir ką norite pasakyti. Pavyzdžiui:
 
@@ -46,6 +47,7 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – parašytas prašymas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
     tip: Kuo daugiau pasakysite – kam, kokia proga, ką tas žmogus mėgsta – tuo asmeniškesnė bus žinutė.
   - title: Paprašykite pataisyti
+    kind: do
     text: |
       Perskaitykite, ką DI parašė. Ne jūsų stilius? Parašykite, ką keisti:
 
@@ -58,6 +60,7 @@ steps:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmąja žinute skaičius 1 žymi trumpą prašymą, 2 – naują, trumpesnę žinutę.'
   - title: Nukopijuokite žinutę
+    kind: do
     text: |
       Po DI atsakymu yra keli maži mygtukai. Paspauskite tą, kuriame nupiešti du lapeliai. Jis nukopijuoja visą tekstą.
 
@@ -66,6 +69,7 @@ steps:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
   - title: Įklijuokite ir pataisykite savais žodžiais
+    kind: do
     text: |
       Atidarykite programėlę, kuria rašote žinutes. Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**.
 
@@ -75,6 +79,7 @@ steps:
       alt: 'Žinučių programėlė telefone. Pirštas laikomas tuščiame teksto laukelyje apačioje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
     tip: Kompiuteryje tekstas įklijuojamas kartu nuspaudus klavišus „Ctrl“ ir „V“.
   - title: Perskaitykite ir išsiųskite
+    kind: do
     text: |
       Prieš siųsdami perskaitykite žinutę dar kartą. Ar taip pasakytumėte patys?
 

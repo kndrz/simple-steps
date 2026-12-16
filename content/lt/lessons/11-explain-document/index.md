@@ -35,6 +35,7 @@ explain:
     - Rašiklis – jūsų rankoje. Dėl paskolos ar būsto pasiimkite kartu ir teisininką.
 steps:
   - title: Uždenkite asmens duomenis
+    kind: do
     text: |
       DI nereikia žinoti, kas jūs. Jam reikia tik dokumento teksto.
 
@@ -46,6 +47,7 @@ steps:
       alt: Dokumentas, kuriame dvi eilutės uždengtos tamsiomis juostelėmis.
     tip: Lietuvoje svarbiausia uždengti asmens kodą – 11 skaitmenų, dažniausiai įrašytų šalia vardo ir pavardės.
   - title: Nufotografuokite dokumentą
+    kind: do
     text: |
       Atsidarykite DI programėlę, pavyzdžiui, ChatGPT ([kaip tai padaryti](lesson:05-first-ai-question)). Šalia teksto laukelio paspauskite pliuso ženklą **+** ir pasirinkite nuotraukų ir failų pridėjimą (**Add photos & files**) (1). Telefonas paklaus, kuo naudotis: pasirinkite fotoaparatą (2).
 
@@ -55,6 +57,7 @@ steps:
       alt: Du telefonai su „ChatGPT“ (chatgpt.com). Kairėje virš pliuso ženklo atsidaręs meniu, 1 žymi pirmąją jo eilutę su sąvaržėle. Dešinėje – paties telefono meniu, 2 žymi eilutę su fotoaparatu.
     tip: Dokumentą gavote el. paštu? Tada jo tekstą galite nukopijuoti ir įklijuoti. Fotografuoti nereikia.
   - title: Paprašykite paaiškinti
+    kind: do
     text: |
       Prie nuotraukos parašykite: **Paaiškink paprastais žodžiais. Ką turiu padaryti, iki kada ir kiek man tai kainuos?**
 
@@ -63,6 +66,7 @@ steps:
       src: media/shared/chatgpt/phone-photo-question.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: nuotrauka teksto laukelyje, po ja klausimas (1) ir apvalus siuntimo mygtukas su rodykle (2).'
   - title: Paklauskite, ko saugotis
+    kind: do
     text: |
       Tada parašykite: **Į ką atkreipti dėmesį prieš pasirašant?**
 
@@ -71,6 +75,7 @@ steps:
       src: media/shared/chatgpt/phone-ask-more.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų nuotrauka ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'
   - title: Klauskite apie nesuprantamas vietas
+    kind: do
     text: |
       Nesupratote žodžio ar punkto? Klauskite tol, kol bus aišku. Pavyzdžiui:
 
@@ -81,6 +86,7 @@ steps:
       src: media/shared/chatgpt/phone-answer.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
   - title: Sumas ir datas pasitikrinkite dokumente
+    kind: do
     text: |
       DI gali suklysti arba ką nors praleisti. Paklauskite: **Kuriame punkte tai parašyta?**
 
@@ -89,6 +95,7 @@ steps:
       src: media/shared/ai/check-source.svg
       alt: Kairėje – DI atsakymas su paryškinta eilute. Dešinėje – dokumentas, kuriame ta pati eilutė surasta per didinamąjį stiklą.
   - title: Dėl didelių pinigų tarkitės su teisininku
+    kind: read
     text: |
       DI padeda suprasti dokumentą ir pasiruošti klausimus. Už savo klaidas jis neatsako. Pasirašote jūs.
 
@@ -97,7 +104,6 @@ steps:
       src: media/shared/ai/ask-expert.svg
       alt: Dokumentas su klaustuku. Rodyklė rodo į žmogų prie stalo, kuris į klausimą atsako.
     tip: Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją. Kreipkitės į savo savivaldybę.
-    confirm: false
 ---
 Pasirašyti to, ko nesuprantate, neverta. DI padeda suprasti greičiau, bet sprendžiate jūs.
 

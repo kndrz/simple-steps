@@ -28,6 +28,7 @@ explain:
     - Walk past it. Good soup is usually at the next stall.
 steps:
   - title: Open your browser
+    kind: do
     text: |
       The browser is the app you open websites with. On a phone it may be called Chrome, Safari or Samsung Internet. On a computer, Chrome, Edge or Safari.
 
@@ -36,6 +37,7 @@ steps:
       src: media/shared/search/open-browser.svg
       alt: A phone's home screen with rows of app icons. The icon of the browser, a globe, is circled.
   - title: Press the address bar
+    kind: do
     text: |
       At the top of the browser window there is a long field. That is the address bar.
 
@@ -45,6 +47,7 @@ steps:
       alt: A browser window with an empty page. The long field at the top, the address bar, is circled.
     tip: On some iPhones the address bar is at the bottom of the screen.
   - title: Type what you want
+    kind: do
     text: |
       Type what you look for, in plain words. For example: **soup recipe** (1).
 
@@ -54,6 +57,7 @@ steps:
       alt: 'A browser window and a keyboard under it. Number 1: words typed in the address bar. Number 2: the Enter key with its bent arrow.'
     tip: Spelling mistakes are fine. The search usually understands.
   - title: Skip the ads
+    kind: spot
     text: |
       A list of results appears. Each one has a title and the address of its website.
 
@@ -61,8 +65,8 @@ steps:
     image:
       src: media/shared/search/results.svg
       alt: A list of search results. The first result has a dark label and a red cross. The second result is circled and has a green tick.
-    confirm: false
   - title: Open a recipe
+    kind: do
     text: |
       Press the title of a result. Its page opens.
 
@@ -71,12 +75,13 @@ steps:
       src: media/shared/search/recipe.svg
       alt: A recipe page with a title, a picture of a pot and three numbered lines. The Back arrow at the top left is circled.
   - title: Practise on a look-alike page
+    kind: do
     text: |
       Below is a search page of our own, made to practise on. Do what you just learned: press the address bar, type, open a recipe.
 
       Nothing you type there leaves this page.
-    confirm: false
   - title: Do it for real
+    kind: do
     text: |
       Now do the same on your own phone or computer:
 

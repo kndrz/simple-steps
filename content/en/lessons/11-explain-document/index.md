@@ -34,6 +34,7 @@ explain:
     - The pen stays yours. For a loan or a home, bring a lawyer.
 steps:
   - title: Cover your personal details
+    kind: do
     text: |
       AI does not need to know who you are. It only needs the text of the document.
 
@@ -45,6 +46,7 @@ steps:
       alt: A document with two lines covered by dark strips.
     tip: 'Adapt for your country: name the personal number people should cover, and say where it usually stands on a document.'
   - title: Take a photo of the document
+    kind: do
     text: |
       Open an AI app such as ChatGPT ([how to do that](lesson:05-first-ai-question)). Next to the text field, press the plus sign **+** and choose **Add photos & files** (1). Your phone asks what to use: choose the camera (2).
 
@@ -54,6 +56,7 @@ steps:
       alt: 'Two phones with ChatGPT at chatgpt.com. Left: the menu over the plus sign is open, and 1 marks its first line, with a paper clip. Right: the phone''s own menu, and 2 marks the line with a camera.'
     tip: The document came by email? Then you can copy its text and paste it. No photo is needed.
   - title: Ask for an explanation
+    kind: do
     text: |
       Next to the photo, write: **Explain this in simple words. What do I have to do, by when, and what does it cost me?**
 
@@ -62,6 +65,7 @@ steps:
       src: media/shared/chatgpt/phone-photo-question.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send key with the arrow (2).'
   - title: Ask what to watch out for
+    kind: do
     text: |
       Then write: **What should I watch out for before I sign?**
 
@@ -70,6 +74,7 @@ steps:
       src: media/shared/chatgpt/phone-ask-more.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top: your photo and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
   - title: Ask about the parts you do not understand
+    kind: do
     text: |
       You did not understand a word or a clause? Ask until it is clear. For example:
 
@@ -80,6 +85,7 @@ steps:
       src: media/shared/chatgpt/phone-answer.svg
       alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
   - title: Check amounts and dates in the document
+    kind: do
     text: |
       AI can be wrong, or miss something. Ask: **In which clause does it say that?**
 
@@ -88,6 +94,7 @@ steps:
       src: media/shared/ai/check-source.svg
       alt: On the left an answer from AI with one line highlighted. On the right the document, where the same line is found with a magnifying glass.
   - title: For large sums, talk to a lawyer
+    kind: read
     text: |
       AI helps you understand a document and prepare your questions. It does not answer for its mistakes. You are the one who signs.
 
@@ -96,7 +103,6 @@ steps:
       src: media/shared/ai/ask-expert.svg
       alt: A document with a question mark. An arrow points to a person at a desk who answers the question.
     tip: 'Adapt for your country: say where people get free or low-cost legal advice.'
-    confirm: false
 ---
 Do not sign what you do not understand. AI helps you understand faster, but the decision is yours.
 

@@ -16,6 +16,7 @@ short:
   - Press it once.
 steps:
   - title: Open the camera
+    kind: do
     text: |
       Press the **Camera** icon on the home screen.
     image:

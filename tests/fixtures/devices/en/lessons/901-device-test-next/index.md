@@ -17,12 +17,14 @@ short:
   - A short time keeps your phone safer.
 steps:
   - title: Open the settings
+    kind: do
     text: |
       Press **Settings** on the home screen.
     image:
       src: media/shared/how-to-use/screen.svg
       alt: A phone screen with one icon marked.
   - title: Press Auto-Lock
+    kind: do
     only: [iphone]
     text: |
       Press **Auto-Lock** and choose a time.
@@ -30,6 +32,7 @@ steps:
       src: media/shared/how-to-use/tick.svg
       alt: A setting with a tick next to it.
   - title: Press Screen timeout
+    kind: do
     only: [android]
     text: |
       Press **Screen timeout** and choose a time.

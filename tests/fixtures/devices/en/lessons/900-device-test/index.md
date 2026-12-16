@@ -18,24 +18,28 @@ short:
   - Make it as big as you like. You can change it back at any time.
 steps:
   - title: Open the settings
+    kind: do
     text: |
       Press **Settings** on the home screen.
     image:
       src: media/shared/how-to-use/screen.svg
       alt: A phone screen with one icon marked.
   - title: Find the display settings
+    kind: do
     text: |
       Press **Display**.
     image:
       src: media/shared/how-to-use/bigger.svg
       alt: A list of settings with one line marked.
   - title: Choose the text size
+    kind: do
     text: |
       Press **Text size**.
     image:
       src: media/shared/how-to-use/tick.svg
       alt: A setting with a tick next to it.
   - title: Drag the slider
+    kind: do
     only: [iphone]
     text: |
       Drag the slider to the right. The text grows while you drag.
@@ -43,6 +47,7 @@ steps:
       src: media/shared/browser/extension-pin.svg
       alt: A slider with its knob marked.
   - title: Press the plus sign
+    kind: do
     only: [android]
     text: |
       Press the plus sign until the text is big enough.
@@ -50,10 +55,10 @@ steps:
       src: media/shared/browser/ai-panel.svg
       alt: A plus sign marked on the screen.
   - title: Check a page
+    kind: read
     text: |
       Open any page and read a few lines. Too big or too small? Go back one step and change it.
     image:
       src: media/shared/how-to-use/next-back.svg
       alt: The Back and Next keys of a page.
-    confirm: false
 ---

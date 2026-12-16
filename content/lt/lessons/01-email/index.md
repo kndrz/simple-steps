@@ -35,6 +35,7 @@ explain:
     - Nauji namai ar naujas telefonas – dėžutė lieka ta pati ir jūsų.
 steps:
   - title: Atidarykite „Gmail“ puslapį
+    kind: do
     text: |
       „Gmail“ – nemokamas bendrovės „Google“ el. paštas. Atidarykite naršyklę – programą, kuria naršote internete, pavyzdžiui, „Chrome“.
 
@@ -45,6 +46,7 @@ steps:
       credit: Gmail yra Google LLC prekių ženklas.
     tip: Jei „Google“ paklaus, kam skirta paskyra, pasirinkite **Asmeniniams tikslams**.
   - title: Įrašykite vardą ir pavardę
+    kind: do
     text: |
       Laukelyje **Vardas** įrašykite savo vardą. Laukelyje **Pavardė** – pavardę.
 
@@ -55,6 +57,7 @@ steps:
       credit: Gmail yra Google LLC prekių ženklas.
     tip: Šį vardą matys žmonės, kuriems rašysite laiškus.
   - title: Nurodykite gimimo datą ir lytį
+    kind: do
     text: |
       Įrašykite gimimo metus ir dieną. Paspauskite **Mėnuo** ir sąraše pasirinkite savo mėnesį.
 
@@ -65,6 +68,7 @@ steps:
       credit: Gmail yra Google LLC prekių ženklas.
     tip: Gimimo datos kiti žmonės nemato. Ji padeda atgauti paskyrą, jei pamiršite slaptažodį.
   - title: Pasakykite, kad el. pašto dar neturite
+    kind: do
     text: |
       „Google“ gali paprašyti jau turimo el. pašto adreso arba telefono numerio. Jūs el. paštą dar tik kuriate.
 
@@ -75,6 +79,7 @@ steps:
       credit: Gmail yra Google LLC prekių ženklas.
     tip: Tokio puslapio nematote, o iš karto siūlomi adresai? Viskas gerai – eikite prie kito žingsnio.
   - title: Sugalvokite savo adresą
+    kind: do
     text: |
       „Google“ pasiūlys kelis adresus. Tinka – pažymėkite vieną iš jų. Norite kitokio – pažymėkite **Sukurti savo „Gmail“ adresą** ir įrašykite savo sugalvotą.
 
@@ -85,6 +90,7 @@ steps:
       credit: Gmail yra Google LLC prekių ženklas.
     tip: Rašykite be lietuviškų raidžių – a vietoj ą, s vietoj š. Jei adresas užimtas, pridėkite skaičių.
   - title: Sugalvokite slaptažodį
+    kind: do
     text: |
       Sugalvokite slaptažodį iš bent 12 ženklų. Rašykite be lietuviškų raidžių. Gerai tinka trys nesusiję žodžiai ir skaičius.
 
@@ -95,6 +101,7 @@ steps:
       credit: Gmail yra Google LLC prekių ženklas.
     warning: Adresą ir slaptažodį dabar užsirašykite ant popieriaus. Lapą laikykite namuose, ne piniginėje.
   - title: Patvirtinkite telefonu
+    kind: do
     text: |
       „Google“ patikrina, ar paskyrą kuria žmogus. Įrašykite savo mobiliojo telefono numerį ir paspauskite **Kitas**.
 
@@ -104,6 +111,7 @@ steps:
       alt: Telefone – SMS žinutė su 6 skaitmenų kodu, pažymėta skaičiumi 1. Rodyklė rodo į puslapį, kuriame skaičiumi 2 pažymėtas laukelis kodui, o po juo – mygtukas.
     warning: Šį kodą rašykite tik šiame „Google“ puslapyje. Niekam jo nesakykite telefonu ir nepersiųskite.
   - title: Sutikite su sąlygomis
+    kind: do
     text: |
       „Google“ dar gali pasiūlyti pridėti atsarginį el. pašto adresą. Jo neturite, todėl paspauskite **Praleisti**.
 

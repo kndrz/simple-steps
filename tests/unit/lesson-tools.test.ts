@@ -315,6 +315,43 @@ describe('migrate:curriculum', () => {
   });
 });
 
+describe('migrate:step-kinds', () => {
+  /** A lesson as it was before step kinds: no kind: lines, and confirm: false where there is no tick. */
+  const old = (text: string) =>
+    text.replace(/^( +)kind: (do|read|spot)\n/gm, (_, indent: string, kind: string) => (kind === 'do' ? '' : `${indent}confirm: false\n`));
+  const file = (lang: string, id: string) => join(root, 'content', lang, 'lessons', id, 'index.md');
+
+  it('gives every step its kind, drops confirm:, changes nothing else, and is safe to run twice', async () => {
+    const { migrateStepKinds, UPSTREAM } = await import('../../scripts/migrate-step-kinds');
+    const ids = lessonIds('en', root);
+    expect(Object.keys(UPSTREAM).sort()).toEqual(ids);
+    const now = new Map(ids.map((id) => [id, readFileSync(file('en', id), 'utf8')]));
+    for (const [id, text] of now) writeFileSync(file('en', id), old(text));
+    // A fork's own lesson: its kinds come from confirm: (false → read, else do), and it is named.
+    cpSync(join(root, 'content/en/lessons/04-scams'), join(root, 'content/en/lessons/50-own'), { recursive: true });
+    writeFileSync(file('en', '50-own'), old(now.get('04-scams') ?? '').replace('id: 04-scams', 'id: 50-own'));
+
+    const first = migrateStepKinds(root);
+    expect(first.changed).toEqual([...ids, '50-own'].map((id) => `en/${id}`));
+    expect(first.guessed).toEqual(['en/50-own']);
+    // This project's lessons come back byte for byte as they are in the repository.
+    for (const id of ids) expect(readFileSync(file('en', id), 'utf8'), id).toBe(now.get(id));
+    const own = lessonSchema.parse(readLesson('en', '50-own', root).data);
+    expect(own.steps.map((s) => s.kind)).toEqual(own.steps.map(() => 'read'));
+    expect(migrateStepKinds(root).changed).toEqual([]);
+  });
+
+  it('a lesson from before says how to upgrade it', () => {
+    const before = old(readFileSync(file('en', '04-scams'), 'utf8'));
+    const parsed = lessonSchema.safeParse(readLesson('en', '04-scams', root).data);
+    expect(parsed.success).toBe(true);
+    writeFileSync(file('en', '04-scams'), before);
+    const error = lessonSchema.safeParse(readLesson('en', '04-scams', root).data).error?.issues.map((i) => i.message) ?? [];
+    expect(error).toContain('confirm: is gone: the "I did it" tick follows kind: now. Run npm run migrate:step-kinds once (docs/FORKING.md)');
+    expect(error.some((m) => m.startsWith('every step needs kind: do'))).toBe(true);
+  });
+});
+
 describe('migrate:lesson-folders', () => {
   it('moves loose lesson files into folders, adds status once, and is safe to run twice', async () => {
     const { migrateLessonFolders } = await import('../../scripts/migrate-lesson-folders');

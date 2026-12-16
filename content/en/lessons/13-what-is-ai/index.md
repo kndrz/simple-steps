@@ -38,6 +38,7 @@ explain:
     - Someone at the next table takes notes. So no passwords or card numbers.
 steps:
   - title: A program you talk to
+    kind: read
     text: |
       A chat AI, also called a chatbot, is a program. You write a question in plain words, and it writes an answer.
 
@@ -47,8 +48,8 @@ steps:
     image:
       src: media/shared/ai/chat-answer.svg
       alt: The question at the top right and, under it, the answer from AI. The answer is circled.
-    confirm: false
   - title: It writes the most likely next word
+    kind: read
     text: |
       The program has read a huge amount of text: books, websites, conversations. From this it learned which words usually follow which.
 
@@ -67,8 +68,8 @@ steps:
         - It does not read the sheet. Mostly, the tune is right.
         - A wrong note is played just as surely as the right ones.
     tip: Many AI apps can also search the internet while they answer. Then they show links, and you can check where the answer comes from.
-    confirm: false
   - title: What it is good at
+    kind: read
     text: |
       AI is good with words. It can:
 
@@ -82,8 +83,8 @@ steps:
     image:
       src: media/shared/ai-basics/good-at.svg
       alt: 'Three things with a green tick: a long text made short, a sheet with a pencil, a light bulb.'
-    confirm: false
   - title: What it is bad at
+    kind: read
     text: |
       AI is weak where a fact must be exact.
 
@@ -95,8 +96,8 @@ steps:
     image:
       src: media/shared/ai-basics/bad-at.svg
       alt: 'Three things with a red cross: a calendar with a question mark, a clock with an arrow that points back, a pin on a map.'
-    confirm: false
   - title: It can be wrong and still sound sure
+    kind: read
     text: |
       This is the most important thing to know about AI.
 
@@ -107,8 +108,8 @@ steps:
       src: media/shared/ai-basics/same-look.svg
       alt: Two answers that look the same, with an equals sign between them. Under one is a green tick, under the other a red cross.
     warning: An invented law, dose of medicine or phone number looks as real as a true one.
-    confirm: false
   - title: Check what matters
+    kind: read
     text: |
       The more it matters, the more you check.
 
@@ -119,8 +120,8 @@ steps:
       src: media/shared/ai/ask-expert.svg
       alt: A document with a question mark. An arrow points to a person at a desk who answers the question.
     tip: 'A quick test: ask the same question again in a new chat. If the facts differ, at least one answer is wrong. The same answer twice still does not prove it is right.'
-    confirm: false
   - title: Test it on something you know well
+    kind: do
     text: |
       Open an AI app. Ask about something you know well: your work, your town or your hobby.
 
@@ -132,6 +133,7 @@ steps:
       alt: The AI app with several lines typed in the text field. The whole field is circled.
     tip: No AI app yet? The lesson [Your first question to AI](lesson:05-first-ai-question) shows how to open one.
   - title: Where your words go
+    kind: read
     text: |
       What you type does not stay on your device. It is sent to the company that makes the app, and it is kept there.
 
@@ -155,8 +157,8 @@ steps:
         - Then it is filed, and it stays in the drawer.
         - So write only what you would let a stranger read.
     tip: You can switch this off in the settings of each app. The lesson [Which AI to choose](lesson:15-choose-ai) leads to the steps for each app.
-    confirm: false
   - title: What never to type
+    kind: read
     text: |
       Never type into AI:
 
@@ -171,7 +173,6 @@ steps:
       alt: 'Three things with a red cross: a key with a password, a bank card with its code, an identity document with its number.'
     tip: 'Adapt for your country: name the codes people sign in and confirm payments with (the bank app, the national e-ID).'
     warning: Other people's secrets count too. Do not type the private details of a client, a neighbour or a relative.
-    confirm: false
 ---
 A chat AI answers almost any question in a few seconds. This lesson explains in plain words what it is, when to trust it and when not.
 

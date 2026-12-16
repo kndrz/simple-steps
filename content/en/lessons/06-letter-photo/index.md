@@ -34,6 +34,7 @@ explain:
     - It reads fast and can misread a number. The paper itself counts.
 steps:
   - title: Cover your personal details
+    kind: do
     text: |
       Before you take the photo, cover what AI does not need to know. That is your ID number, your bank account number and your card number.
 
@@ -43,6 +44,7 @@ steps:
       alt: A letter with two lines covered by dark strips.
     warning: Never send your ID number or card number to anyone you do not know, neither a person nor a program.
   - title: Take a photo of the letter
+    kind: do
     text: |
       Put the sheet on a table, in a bright place. Hold the phone straight above the sheet.
 
@@ -51,6 +53,7 @@ steps:
       src: media/shared/ai/photo-document.svg
       alt: A phone held flat above a sheet of paper on a table. The whole sheet fits on the phone's screen. A sun shows that the place is bright.
   - title: Add the photo to your question
+    kind: do
     text: |
       Open the AI app, as in [the first question lesson](lesson:05-first-ai-question). Next to the text field, press the plus sign (**+**), then **Add photos & files**.
 
@@ -60,6 +63,7 @@ steps:
       alt: 'A phone with ChatGPT open in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: the plus sign at the left end of the text field is circled.'
     tip: In a phone's browser you can add a photo without an account. The ChatGPT app and a computer may ask you to log in. For that you need [an email address](lesson:01-email).
   - title: Ask what it wants from you
+    kind: do
     text: |
       In the text field, write:
 
@@ -70,6 +74,7 @@ steps:
       src: media/shared/chatgpt/phone-photo-question.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send key with the arrow (2).'
   - title: Keep asking until it is clear
+    kind: do
     text: |
       Something you did not understand? Ask again. For example:
 
@@ -81,6 +86,7 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top: your photo and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
     tip: AI never gets tired of questions. Ask as many times as you need.
   - title: Check the dates and amounts
+    kind: do
     text: |
       AI can misread a number. Always compare the date, the amount and the account number with the paper itself.
 

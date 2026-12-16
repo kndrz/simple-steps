@@ -209,16 +209,43 @@ export const PLATFORMS = ['android', 'iphone', 'windows', 'mac', 'chromebook'] a
 export type Platform = (typeof PLATFORMS)[number];
 const platformList = z.array(z.enum(PLATFORMS)).min(1).refine(unique, 'a device is listed twice');
 
+/**
+ * What a step asks of the learner (docs/LESSONS.md, "Step kinds"). The kind decides what the page
+ * shows and what `lessons:check` demands, so nobody has to remember a rule per step:
+ * - `do`: they act now, on their device or on paper (press, type, open, write down). The only kind
+ *   with the "I did it" tick; its picture marks where to act.
+ * - `read`: an idea, a fact or advice for later. No tick; short.
+ * - `spot`: an example to recognise (a scam message, a fake app), its signs marked in the picture.
+ *   No tick.
+ * A step with a "Try it" screen is a `do` step: practice.yaml says which one (`try.step`).
+ */
+export const STEP_KINDS = ['do', 'read', 'spot'] as const;
+export type StepKind = (typeof STEP_KINDS)[number];
+
+/** Does a step show the "I did it" tick? Only when the learner does something on it. */
+export const hasTick = (step: { kind: StepKind }): boolean => step.kind === 'do';
+
+const KIND_HELP = 'docs/LESSONS.md#step-kinds';
+
 export const stepSchema = z.object({
   title: z.string().min(1),
+  /** do, read or spot: what the step asks of the learner (STEP_KINDS). The same in every language. */
+  kind: z.enum(STEP_KINDS, {
+    error: `every step needs kind: do (the learner acts now; it gets the "I did it" tick), read (an idea or advice) or spot (an example to recognise): ${KIND_HELP}`,
+  }),
   /** Plain language. Blank line = new paragraph; **bold** for button names. */
   text: z.string().min(1),
   image: image.optional(),
   video: video.optional(),
   tip: z.string().optional(),
   warning: z.string().optional(),
-  /** The "I did it" tick under the step. Set false on steps that only explain something. */
-  confirm: z.boolean().default(true),
+  /**
+   * Gone: the "I did it" tick follows `kind:` now. Kept only to say so to a lesson from before
+   * (a fork, an old branch); `npm run migrate:step-kinds` turns the line into a kind.
+   */
+  confirm: z
+    .never({ error: 'confirm: is gone: the "I did it" tick follows kind: now. Run npm run migrate:step-kinds once (docs/FORKING.md)' })
+    .optional(),
   /** A key under the step's text, "Explain it simply": this step's idea as a drawing and a few plain lines. */
   explain: explainSchema.optional(),
   /**

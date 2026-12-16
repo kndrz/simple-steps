@@ -53,6 +53,7 @@ explain:
     - Dalį pokalbių skaito darbuotojai. Nesakykite to, ko neturėtų girdėti nepažįstamasis.
 steps:
   - title: Atsidarykite „Gemini“
+    kind: do
     text: |
       „Gemini“ – bendrovės „Google“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
 
@@ -63,6 +64,7 @@ steps:
       credit: Gemini yra Google LLC prekių ženklas.
     tip: „Android“ telefone „Gemini“ programėlė gali jau būti. Jei ne, įsidiekite ją iš programėlių parduotuvės. Patikrinkite, ar kūrėjas – „Google“.
   - title: Prisijunkite su „Google“ paskyra
+    kind: do
     text: |
       Beveik viskam „Gemini“ reikia „Google“ paskyros: išsaugotiems pokalbiams, nuotraukoms, balsui.
 
@@ -75,6 +77,7 @@ steps:
       credit: Gemini yra Google LLC prekių ženklas.
     tip: Dar neturite „Google“ paskyros? [Susikurkite el. pašto dėžutę](lesson:01-email). Toje pamokoje ją ir susikursite. Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
   - title: Užduokite pirmąjį klausimą
+    kind: do
     text: |
       Paspauskite teksto laukelį apačioje. Parašykite klausimą taip, kaip klaustumėte žmogaus. Pavyzdžiui:
 
@@ -88,6 +91,7 @@ steps:
     tip: Atsakymas per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
     warning: Niekada nerašykite slaptažodžių, banko kortelės numerio, asmens kodo ar „Smart-ID“ PIN kodų.
   - title: Kalbėkite užuot rašę
+    kind: do
     text: |
       Kompiuteryje: teksto laukelyje paspauskite mikrofoną ir kalbėkite. Žodžiai virsta tekstu. Išsiųskite jį kaip įprastai.
 
@@ -100,6 +104,7 @@ steps:
       credit: Gemini yra Google LLC prekių ženklas.
     tip: '**Live** veikia tik telefono programėlėje, svetainėje jo nėra. „Google“ jį įjungia palaipsniui, todėl jūsų telefone jo dar gali nebūti.'
   - title: Paklauskite apie nuotrauką
+    kind: do
     text: |
       „Gemini“ gali pažiūrėti į nuotrauką: augalą, sugedusią detalę, laišką, klaidą ekrane.
 
@@ -115,6 +120,7 @@ steps:
     tip: 'Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
     warning: Prieš siųsdami pažiūrėkite į nuotrauką. Uždenkite vardus, adresus ir dokumentų numerius, kurių „Gemini“ nereikia.
   - title: Išjunkite DI mokymą iš savo pokalbių
+    kind: do
     text: |
       Jei nieko nekeičiate, „Google“ gali naudoti jūsų pokalbius savo DI mokyti. Tai galima išjungti. Pokalbiai lieka kaip buvę.
 
@@ -127,6 +133,7 @@ steps:
     tip: Nenorite jokio pokalbių sąrašo? Lange **„Gemini“ istorija** viršuje paspauskite užrašą, kad istorija įjungta, tada **Išjungti**. „Google“ pokalbius vis tiek laiko apie du mėnesius.
     warning: Dalį pokalbių skaito „Google“ dirbantys žmonės. Jų perskaitytas pokalbis saugomas iki trejų metų. Niekada nerašykite to, ko neturėtų matyti svetimas žmogus.
   - title: Asmeniškiems dalykams – laikinas pokalbis
+    kind: do
     text: |
       Laikinas pokalbis nerodomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti.
 
@@ -150,6 +157,7 @@ steps:
     tip: „Google“ laikiną pokalbį vis tiek laiko apie du mėnesius, kad paslauga veiktų ir būtų apsaugota.
     warning: Laikinas nereiškia slaptas. Slaptažodžiams, banko kodams ir asmens kodui čia taip pat ne vieta.
   - title: Ištrinkite nebereikalingus pokalbius
+    kind: do
     text: |
       Jūsų pokalbių sąrašas yra šoniniame skydelyje. Jei jis paslėptas, viršuje paspauskite meniu.
 

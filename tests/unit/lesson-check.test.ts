@@ -48,7 +48,15 @@ function lesson(patch: Record<string, unknown> = {}, step: Record<string, unknow
     minutes: 5,
     level: 'beginner',
     short: ['Open **Photos**.', 'Pick the photo.', 'Press **Send**.'],
-    steps: [{ title: 'Open the app', text: 'Press **Photos**.', image: { src: 'media/en/01-x/1.webp', alt: 'The Photos app' }, ...step }],
+    steps: [
+      {
+        title: 'Open the app',
+        kind: 'do',
+        text: 'Press **Photos**.',
+        image: { src: 'media/en/01-x/1.webp', alt: 'The Photos app' },
+        ...step,
+      },
+    ],
     ...patch,
   });
 }
@@ -191,16 +199,17 @@ describe('lesson checks', () => {
     expect(() => lesson({ translatedFrom: { lang: 'en', rev: 'not-a-hash' } })).toThrow();
   });
 
-  it('across languages: the same steps, media file names and ticks as the reference language', () => {
+  it('across languages: the same steps, kinds and media file names as the reference language', () => {
     const step = (n: number, more: Record<string, unknown> = {}) => ({
       title: `Step ${n}`,
+      kind: 'do',
       text: 'Press **Next**.',
       image: { src: `media/en/01-x/${n}.webp`, alt: 'x' },
       ...more,
     });
     const es = (steps: Record<string, unknown>[], patch: Record<string, unknown> = {}) =>
       lesson({ steps: JSON.parse(JSON.stringify(steps).replaceAll('/en/', '/es/')), ...patch });
-    const en = lesson({ steps: [step(1), step(2, { tip: 'A tip.' }), step(3, { confirm: false })] });
+    const en = lesson({ steps: [step(1), step(2, { tip: 'A tip.' }), step(3, { kind: 'read' })] });
     const found = (other: Lesson, reference = 'en') =>
       checkAcrossLanguages(
         [
@@ -211,22 +220,22 @@ describe('lesson checks', () => {
       ).filter((i) => i.rule === 'structure');
 
     // Only the language folder differs: fine.
-    expect(found(es([step(1), step(2, { tip: 'Un consejo.' }), step(3, { confirm: false })]))).toEqual([]);
-    // A step less, another file name, a lost "confirm: false": errors, reported on the translation.
+    expect(found(es([step(1), step(2, { tip: 'Un consejo.' }), step(3, { kind: 'read' })]))).toEqual([]);
+    // A step less, another file name, another kind: errors, reported on the translation.
     expect(found(es([step(1), step(2, { tip: 'x' })]))).toMatchObject([{ level: 'error', where: 'es' }]);
-    expect(found(es([step(1), step(2, { tip: 'x' }), step(4, { confirm: false })]))[0]?.message).toContain('step 3 has picture 4.webp');
-    expect(found(es([step(1), step(2, { tip: 'x' }), step(3)]))[0]?.message).toContain('confirm');
+    expect(found(es([step(1), step(2, { tip: 'x' }), step(4, { kind: 'read' })]))[0]?.message).toContain('step 3 has picture 4.webp');
+    expect(found(es([step(1), step(2, { tip: 'x' }), step(3)]))[0]?.message).toContain('step 3 has kind: do, but en has kind: read');
     // A real screenshot in one language and a placeholder in the other keep the same file name.
     const shot = { src: 'third-party/es/01-x/1.webp', alt: 'x', credit: 'X is a trademark of Y.' };
-    expect(found(es([step(1, { image: shot }), step(2, { tip: 'x' }), step(3, { confirm: false })]))).toEqual([]);
+    expect(found(es([step(1, { image: shot }), step(2, { tip: 'x' }), step(3, { kind: 'read' })]))).toEqual([]);
     // A dropped tip is a hint; a version whose steps are not written yet is not compared.
-    expect(found(es([step(1), step(2), step(3, { confirm: false })]))).toMatchObject([{ level: 'warning' }]);
+    expect(found(es([step(1), step(2), step(3, { kind: 'read' })]))).toMatchObject([{ level: 'warning' }]);
     expect(found(es([step(1)], { draft: true }))).toEqual([]);
     // The reference is the default language when it has the lesson.
     expect(found(es([step(1)]), 'es')[0]?.where).toBe('en');
     expect(stepShape(lessonSchema.parse(en).steps[0]!)).toEqual({
+      kind: 'do',
       media: 'picture 1.webp',
-      confirm: true,
       notes: 'no tip or warning',
       explain: 'no explanation',
       devices: 'no only:',
@@ -237,6 +246,7 @@ describe('lesson checks', () => {
     const tags = { level: 'advanced', 'ai-stage': 'ask', teaches: ['ai-photo'], uses: ['ask-ai'], platforms: ['android', 'iphone'] };
     const step = (n: number, more: Record<string, unknown> = {}) => ({
       title: `Step ${n}`,
+      kind: 'do',
       text: 'Press **Next**.',
       image: { src: `media/en/01-x/${n}.webp`, alt: 'x' },
       ...more,
@@ -271,7 +281,13 @@ describe('lesson checks', () => {
     const devices = (...steps: Record<string, unknown>[]) =>
       lesson({
         platforms: ['android', 'iphone'],
-        steps: steps.map((s, i) => ({ title: `Step ${i + 1}`, text: 'Press **Next**.', ...picture('media/en/01-x/1.webp'), ...s })),
+        steps: steps.map((s, i) => ({
+          title: `Step ${i + 1}`,
+          kind: 'do',
+          text: 'Press **Next**.',
+          ...picture('media/en/01-x/1.webp'),
+          ...s,
+        })),
       });
     const found = (l: Lesson) => run(l).filter((i) => i.rule === 'devices' || i.rule === 'step-media');
     const own = (n: number) => picture(`media/shared/${['a', 'marked', 'idea'][n]}.svg`);

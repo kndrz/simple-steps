@@ -28,6 +28,7 @@ explain:
     - Praeikite pro jį. Gera sriuba dažniausiai būna prie kito prekystalio.
 steps:
   - title: Atidarykite naršyklę
+    kind: do
     text: |
       Naršyklė – tai programėlė, kuria atidarote svetaines. Telefone ji gali vadintis „Chrome“, „Safari“ arba „Samsung Internet“. Kompiuteryje – „Chrome“, „Edge“ arba „Safari“.
 
@@ -36,6 +37,7 @@ steps:
       src: media/shared/search/open-browser.svg
       alt: Telefono pradžios ekranas su programėlių piktogramų eilėmis. Apibrėžta naršyklės piktograma – gaublys.
   - title: Paspauskite adreso eilutę
+    kind: do
     text: |
       Naršyklės lango viršuje yra ilgas laukelis. Tai adreso eilutė.
 
@@ -45,6 +47,7 @@ steps:
       alt: Naršyklės langas su tuščiu puslapiu. Apibrėžtas ilgas laukelis viršuje – adreso eilutė.
     tip: Kai kuriuose „iPhone“ adreso eilutė yra ekrano apačioje.
   - title: Įrašykite, ko ieškote
+    kind: do
     text: |
       Parašykite, ko ieškote, paprastais žodžiais. Pavyzdžiui: **sriubos receptas** (1).
 
@@ -54,6 +57,7 @@ steps:
       alt: 'Naršyklės langas, po juo klaviatūra. 1 – adreso eilutėje įrašyti žodžiai. 2 – klavišas „Enter“ su lenkta rodykle.'
     tip: Rašybos klaidos nesvarbu. Paieška dažniausiai supranta.
   - title: Praleiskite reklamas
+    kind: spot
     text: |
       Atsiras rezultatų sąrašas. Kiekvienas rezultatas turi pavadinimą ir svetainės adresą.
 
@@ -61,8 +65,8 @@ steps:
     image:
       src: media/shared/search/results.svg
       alt: Paieškos rezultatų sąrašas. Pirmasis rezultatas turi tamsią žymą ir raudoną kryžiuką. Antrasis rezultatas apibrėžtas ir turi žalią varnelę.
-    confirm: false
   - title: Atidarykite receptą
+    kind: do
     text: |
       Paspauskite rezultato pavadinimą. Atsidarys jo puslapis.
 
@@ -71,12 +75,13 @@ steps:
       src: media/shared/search/recipe.svg
       alt: Recepto puslapis su pavadinimu, puodo paveikslėliu ir trimis sunumeruotomis eilutėmis. Apibrėžta rodyklė „Atgal“ viršuje kairėje.
   - title: Pasipraktikuokite panašiame puslapyje
+    kind: do
     text: |
       Žemiau – mūsų pačių paieškos puslapis, skirtas praktikai. Padarykite tai, ką ką tik išmokote: paspauskite adreso eilutę, parašykite, atidarykite receptą.
 
       Niekas, ką ten parašysite, neišeina iš šio puslapio.
-    confirm: false
   - title: Dabar tikrai
+    kind: do
     text: |
       Dabar padarykite tą patį savo telefone ar kompiuteryje:
 

@@ -39,6 +39,7 @@ explain:
     - At the till it is you who looks inside and pays.
 steps:
   - title: A chat answers. An agent acts.
+    kind: read
     text: |
       In a chat you ask, AI writes an answer, and you do the rest yourself.
 
@@ -48,8 +49,8 @@ steps:
     image:
       src: media/shared/ai-basics/agent-acts.svg
       alt: 'Two pictures. 1: an AI app with a question and a written answer. 2: a web page where a pointer with a small star presses a button by itself.'
-    confirm: false
   - title: One job, many small steps
+    kind: read
     text: |
       You write the job in one sentence. For example:
 
@@ -62,8 +63,8 @@ steps:
       src: media/shared/ai-basics/agent-steps.svg
       alt: On the left a short request. An arrow points to a list of steps. Two are ticked, the third is being done, two more are waiting.
     tip: Each app gives its agent another name. Today it is mostly part of a paid plan, and not in every country. You can learn AI well without one.
-    confirm: false
   - title: What an agent is useful for
+    kind: read
     text: |
       An agent saves time on jobs that are long and dull. It can:
 
@@ -76,8 +77,8 @@ steps:
     image:
       src: media/shared/ai-basics/agent-compare.svg
       alt: Three shop pages with the same box at different prices. Arrows lead to one list, where the lowest price has a green tick.
-    confirm: false
   - title: Its mistake is an action
+    kind: read
     text: |
       When a chat is wrong, you get a wrong sentence. When an agent is wrong, something happens. Two tickets instead of one, a wrong date, a message to the wrong person.
 
@@ -96,8 +97,8 @@ steps:
         - To the agent, a note is a note, yours or not.
         - That is why it never carries your keys or your wallet.
     warning: Do not let an agent work on the pages of your bank or of a government office.
-    confirm: false
   - title: 'Rule 1: watch it, and know where the stop key is'
+    kind: read
     text: |
       Keep the window open and watch while the agent works. Do not walk away.
 
@@ -107,8 +108,8 @@ steps:
     image:
       src: media/shared/ai-basics/agent-stop.svg
       alt: An AI app where the agent works through a list of steps. An eye watches it. At the bottom right, the round key with a square is circled.
-    confirm: false
   - title: 'Rule 2: you pay, you log in, you send'
+    kind: read
     text: |
       Three things stay in your hands:
 
@@ -119,8 +120,8 @@ steps:
       src: media/shared/ai-basics/agent-you-type.svg
       alt: 'Two pictures of a page that asks for a password and a bank card. Left, with a red cross: the agent''s pointer types. Right, with a green tick: a person types.'
     warning: Never save a bank card for an agent to use. In your browser an agent acts as you. Before it starts, log out of your bank and of shops that keep your card.
-    confirm: false
   - title: 'Rule 3: read before you allow'
+    kind: read
     text: |
       A careful agent asks before it does something that matters: "May I open this website?", "Shall I send this form?"
 
@@ -130,8 +131,8 @@ steps:
     image:
       src: media/shared/ai-basics/agent-allow.svg
       alt: 'A window with a question from the agent and two keys, one with a cross and one with a tick. 1 marks the text of the question, 2 marks the keys.'
-    confirm: false
   - title: Start small, or not at all
+    kind: read
     text: |
       You want to try an agent? Give it a job where a mistake costs nothing. Ask it to look, not to buy. For example:
 
@@ -142,7 +143,6 @@ steps:
       src: media/shared/ai-basics/agent-look.svg
       alt: 'Two pictures. With a green tick: a magnifying glass over a list. With a red cross: the agent''s pointer on a pay key, next to coins.'
     tip: You can use AI for years without an agent. The plain chat does most of what people need.
-    confirm: false
 ---
 An AI agent is AI that does a job for you, and does not only answer. This lesson explains what that means and gives three rules.
 

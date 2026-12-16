@@ -35,6 +35,7 @@ explain:
     - Todėl tai, kas svarbu, pasitikrinkite dar kitur.
 steps:
   - title: Atidarykite „ChatGPT“
+    kind: do
     text: |
       „ChatGPT“ – viena iš dirbtinio intelekto programėlių. Pradžiai paskyros nereikia.
 
@@ -44,6 +45,7 @@ steps:
       alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta chatgpt.com. Po ja – „ChatGPT“ puslapis su teksto laukeliu klausimui.
     tip: Atsirado langas, siūlantis prisijungti? Jo apačioje paspauskite nuorodą, kuri leidžia tęsti neprisijungus.
   - title: Parašykite klausimą
+    kind: do
     text: |
       Paspauskite teksto laukelį ekrano viduryje arba apačioje. Parašykite klausimą taip, kaip klaustumėte žmogaus. Pavyzdžiui:
 
@@ -55,6 +57,7 @@ steps:
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
     warning: Niekada nerašykite slaptažodžių, banko kortelės numerio ar asmens kodo.
   - title: Perskaitykite atsakymą
+    kind: do
     text: |
       Atsakymas atsiranda po kelių sekundžių, žodis po žodžio. Palaukite, kol tekstas sustos.
 
@@ -64,6 +67,7 @@ steps:
       alt: „ChatGPT“ puslapis. Viršuje dešinėje – klausimas, po juo – atsakymas. Atsakymas apibrėžtas.
     warning: DI kartais klysta, nors rašo užtikrintai. Kai tai svarbu – sveikata, pinigai, dokumentai – pasitikrinkite kitur.
   - title: Paprašykite trumpiau arba paprasčiau
+    kind: do
     text: |
       DI prisimena, apie ką kalbate. Klausimo kartoti nereikia.
 
@@ -73,6 +77,7 @@ steps:
       alt: „ChatGPT“ puslapis su ilgu atsakymu. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis atsakymas.
     tip: Rašybos klaidos netrukdo. DI supras ir be lietuviškų raidžių.
   - title: Užduokite savo klausimą
+    kind: do
     text: |
       Dabar paklauskite to, kas rūpi jums. Keli pavyzdžiai:
 

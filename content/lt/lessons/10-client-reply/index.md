@@ -32,6 +32,7 @@ explain:
     - Vertėjas gali pridėti žodį, kurio nesakėte. Prieš siųsdami atsakymą perskaitykite.
 steps:
   - title: Nukopijuokite kliento žinutę
+    kind: do
     text: |
       Palaikykite pirštą ant kliento žinutės, kol atsiras meniu. Pasirinkite **Kopijuoti** arba dviejų lapelių ženklą.
 
@@ -40,6 +41,7 @@ steps:
       src: media/shared/phone/copy-message.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant kliento žinutės, po ja atsirado meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
   - title: Įklijuokite ją į DI programėlę
+    kind: do
     text: |
       Atsidarykite DI programėlę, pavyzdžiui, ChatGPT ([kaip tai padaryti](lesson:05-first-ai-question)).
 
@@ -49,6 +51,7 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
     warning: Prieš siųsdami ištrinkite iš žinutės vardus, telefono numerius ir adresus. Atsakymui parašyti DI jų nereikia.
   - title: Parašykite, ką norite atsakyti
+    kind: do
     text: |
       Po kliento žinute parašykite savo atsakymą taip, kaip pasakytumėte kolegai. Gražinti nereikia.
 
@@ -57,6 +60,7 @@ steps:
       src: media/shared/chatgpt/phone-type.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Teksto laukelyje – ilgas tekstas: kliento žinutė, o po ja jūsų žodžiai. Dešinėje visas laukelis padidintas ir apibrėžtas.'
   - title: Paprašykite mandagaus atsakymo
+    kind: do
     text: |
       Pridėkite: **Parašyk mandagų, trumpą atsakymą klientui.**
 
@@ -65,6 +69,7 @@ steps:
       src: media/shared/chatgpt/phone-send.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – jūsų tekstas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
   - title: Pakeiskite toną
+    kind: do
     text: |
       Atsakymas ne toks, kokio norėjote? Pasakykite tai vienu žodžiu ar sakiniu:
 
@@ -77,6 +82,7 @@ steps:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmąja atsakymu skaičius 1 žymi trumpą prašymą, 2 – naują, trumpesnį atsakymą.'
   - title: Perskaitykite ir išsiųskite patys
+    kind: do
     text: |
       Atsakymas išeis jūsų vardu. Patikrinkite datas, kainas ir pažadus. DI galėjo pridėti to, ko nesakėte.
 

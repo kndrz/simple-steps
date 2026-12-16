@@ -33,6 +33,7 @@ explain:
     - Todėl kiekvieną skaičių patikrinate patys, kol lapas dar neišėjo iš dirbtuvių.
 steps:
   - title: Susirašykite, ką žinote
+    kind: do
     text: |
       DI nežino nei jūsų darbo, nei kainų. Viską turite pasakyti patys.
 
@@ -41,6 +42,7 @@ steps:
       src: media/shared/ai/notes.svg
       alt: 'Užrašų lapas su penkiomis eilutėmis: darbai, medžiagos, laikas, kaina ir data.'
   - title: Parašykite tai DI savais žodžiais
+    kind: do
     text: |
       Atsidarykite DI programėlę, pavyzdžiui, ChatGPT ([kaip tai padaryti](lesson:05-first-ai-question)). Teksto laukelyje parašykite viską iš eilės. Gražiai rašyti nebūtina.
 
@@ -51,6 +53,7 @@ steps:
     tip: Rašyti nepatogu? Paspauskite mikrofono ženklą ir viską pasakykite balsu.
     warning: Kliento vardo, adreso ir telefono numerio nerašykite. Juos įrašysite patys, kai tekstas bus paruoštas.
   - title: Paprašykite kainos pasiūlymo
+    kind: do
     text: |
       Po savo užrašais pridėkite: **Parašyk trumpą ir aiškų kainos pasiūlymą klientui.**
 
@@ -59,6 +62,7 @@ steps:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas tekstas. Laukelio dešinėje apibrėžtas apvalus siuntimo mygtukas su rodykle.
   - title: Patikrinkite kiekvieną skaičių
+    kind: do
     text: |
       Sulyginkite tekstą su savo užrašais. Ar sumos, kiekiai ir datos tokie patys?
 
@@ -69,6 +73,7 @@ steps:
       src: media/shared/ai/check-source.svg
       alt: Kairėje – DI parašytas tekstas su paryškinta eilute. Dešinėje – jūsų užrašai, kuriuose ta pati eilutė tikrinama per didinamąjį stiklą.
   - title: Paprašykite pataisyti
+    kind: do
     text: |
       Tekstą galite taisyti tiek kartų, kiek reikia. Rašykite trumpai:
 
@@ -81,6 +86,7 @@ steps:
       src: media/shared/chatgpt/shorter.svg
       alt: „ChatGPT“ puslapis su „ChatGPT“ parašytu tekstu. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis tekstas.
   - title: Nukopijuokite ir išsiųskite savo vardu
+    kind: do
     text: |
       Po atsakymu paspauskite kopijavimo ženklą – du lapelius. Tada atsidarykite el. paštą arba žinutes ir tekstą įklijuokite.
 
@@ -89,6 +95,7 @@ steps:
       src: media/shared/chatgpt/copy.svg
       alt: „ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Po „ChatGPT“ parašytu tekstu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.
   - title: Sąskaitai neužtenka gražaus teksto
+    kind: read
     text: |
       DI galite paprašyti parašyti ir sąskaitos tekstą. Bet sąskaitoje yra privalomų dalykų, ir jie priklauso nuo to, kaip įforminta jūsų veikla.
 
@@ -97,7 +104,6 @@ steps:
       src: media/shared/ai/ask-expert.svg
       alt: Dokumentas su klaustuku. Rodyklė rodo į žmogų prie stalo, kuris į klausimą atsako.
     tip: Lietuvoje mokesčių klausimais VMI konsultuoja telefonu 1882.
-    confirm: false
 ---
 Kainą skaičiuojate jūs. DI tik sudeda jūsų užrašus į tvarkingą tekstą.
 

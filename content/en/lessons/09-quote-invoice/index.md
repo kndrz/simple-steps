@@ -31,6 +31,7 @@ explain:
     - So you check every number before the page leaves the workshop.
 steps:
   - title: Note down what you know
+    kind: do
     text: |
       AI does not know your work or your prices. You have to tell it everything.
 
@@ -39,6 +40,7 @@ steps:
       src: media/shared/ai/notes.svg
       alt: 'A notepad with five lines: the work, the materials, the time, the price and the date.'
   - title: Tell it to AI in your own words
+    kind: do
     text: |
       Open an AI app such as ChatGPT ([how to do that](lesson:05-first-ai-question)). Write everything in the text field, one thing after another. It does not have to be neat.
 
@@ -49,6 +51,7 @@ steps:
     tip: Typing is awkward? Press the microphone sign and say it all aloud.
     warning: Do not write the client's name, address or phone number. You add them yourself when the text is ready.
   - title: Ask for a price quote
+    kind: do
     text: |
       Under your notes, add: **Write a short, clear price quote for a client.**
 
@@ -57,6 +60,7 @@ steps:
       src: media/shared/chatgpt/send.svg
       alt: The ChatGPT page with text typed in the text field. At the right end of the field, the round send key with the arrow is circled.
   - title: Check every number
+    kind: do
     text: |
       Compare the text with your notes. Are the amounts, the quantities and the dates the same?
 
@@ -67,6 +71,7 @@ steps:
       src: media/shared/ai/check-source.svg
       alt: On the left the text written by AI with one line highlighted. On the right your notes, where the same line is checked with a magnifying glass.
   - title: Ask for changes
+    kind: do
     text: |
       You can change the text as many times as you need. Write short requests:
 
@@ -79,6 +84,7 @@ steps:
       src: media/shared/chatgpt/shorter.svg
       alt: The ChatGPT page with the text written by ChatGPT. Under it the number 1 marks a short request, and the number 2 marks the new, shorter text.
   - title: Copy it and send it in your own name
+    kind: do
     text: |
       Under the answer, press the copy sign, two small sheets. Then open your email or your messages and paste the text.
 
@@ -87,6 +93,7 @@ steps:
       src: media/shared/chatgpt/copy.svg
       alt: The ChatGPT page, chatgpt.com in the address bar. Under the text written by ChatGPT, a row of small signs. The first one, two sheets, is circled.
   - title: An invoice needs more than good text
+    kind: read
     text: |
       You can also ask AI to write the text of an invoice. But an invoice has things it must contain, and they depend on how your work is registered.
 
@@ -95,7 +102,6 @@ steps:
       src: media/shared/ai/ask-expert.svg
       alt: A document with a question mark. An arrow points to a person at a desk who answers the question.
     tip: 'Adapt for your country: say who answers questions about invoices, for example the tax office and its phone number.'
-    confirm: false
 ---
 You calculate the price. AI only turns your notes into a clear text.
 

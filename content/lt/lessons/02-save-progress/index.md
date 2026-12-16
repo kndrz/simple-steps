@@ -29,6 +29,7 @@ explain:
     - Svetainė jį suranda pagal el. pašto adresą. Slaptažodžio nereikia.
 steps:
   - title: Pažanga jau saugoma šiame įrenginyje
+    kind: read
     text: |
       Svetainė pati įsimena, kurias pamokas baigėte. Baigta pamoka sąraše pažymėta žodžiu **Baigta**.
 
@@ -36,8 +37,8 @@ steps:
     image:
       src: media/lt/02-save-progress/1.webp
       alt: Pamokų sąrašas. Pirmoji pamoka pažymėta žalia varnele ir žodžiu „Baigta“. Rodyklė rodo į šį žodį.
-    confirm: false
   - title: Atidarykite „Mano pažanga“
+    kind: do
     text: |
       Pamokos ekrano viršuje paspauskite **Pamokos**. Atsivers pamokų sąrašas.
 
@@ -46,6 +47,7 @@ steps:
       src: media/lt/02-save-progress/2.webp
       alt: Pamokų sąrašo viršus. Rodyklė rodo į nuorodą „Mano pažanga“ – trečią iš trijų viršuje.
   - title: Pasirinkite išsaugojimą su el. paštu
+    kind: do
     text: |
       Puslapyje matote savo pamokas. Žemiau yra dalis **Tęsti kitame įrenginyje**.
 
@@ -54,6 +56,7 @@ steps:
       src: media/lt/02-save-progress/3.webp
       alt: Puslapio „Mano pažanga“ dalis „Tęsti kitame įrenginyje“. Rodyklė rodo į mygtuką „Išsaugoti pažangą su el. paštu“.
   - title: Įrašykite savo el. pašto adresą
+    kind: do
     text: |
       Laukelyje **Jūsų el. pašto adresas** įrašykite savo adresą. Patikrinkite kiekvieną raidę.
 
@@ -63,6 +66,7 @@ steps:
       alt: Puslapis „Išsaugoti mano pažangą“. Laukelyje įrašytas el. pašto adresas. Rodyklė rodo į mygtuką „Atsiųsti man kodą“.
     tip: Dar neturite el. pašto adreso? Pirmiausia [susikurkite jį](lesson:01-email).
   - title: Raskite laišką su kodu
+    kind: do
     text: |
       Atsidarykite savo el. paštą. Raskite naujausią laišką nuo „{{site.name}}“.
 
@@ -85,6 +89,7 @@ steps:
         - Jis galioja kelias minutes. Kas jį turi, tas įeina jūsų vardu.
     warning: Kodo niekam nesakykite, net telefonu. Ši svetainė niekada neskambina ir kodo neklausia.
   - title: Įveskite kodą
+    kind: do
     text: |
       Grįžkite į šią svetainę. Laukelyje **Kodas iš laiško (6 skaičiai)** įrašykite 6 skaičius iš laiško.
 
@@ -94,6 +99,7 @@ steps:
       alt: Puslapis „Įveskite kodą iš laiško“. Laukelyje įrašyti 6 skaičiai. Rodyklė rodo į mygtuką „Tikrinti kodą“.
     tip: Laiško vis nėra? Pažiūrėkite el. pašto aplanke „Šlamštas“ arba paspauskite **Atsiųsti naują kodą**.
   - title: Tęskite kitame įrenginyje
+    kind: read
     text: |
       Kitame telefone ar kompiuteryje atsidarykite šią svetainę ir pakartokite tuos pačius žingsnius. Įrašykite tą patį el. pašto adresą.
 
@@ -102,6 +108,5 @@ steps:
       src: media/lt/02-save-progress/7.webp
       alt: Puslapio „Išsaugoti mano pažangą“ dalis „Mano paskyra“. Apibrėžtas mygtukas „Atsijungti šiame įrenginyje“.
     warning: Kompiuteris ne jūsų? Baigę atidarykite **Mano pažanga**, paspauskite **Mano paskyra**, tada **Atsijungti šiame įrenginyje**.
-    confirm: false
 ---
 Taip prisijungiama daugelyje svetainių: įrašote el. pašto adresą ir gaunate trumpą kodą. Čia galite tai išbandyti ramiai.

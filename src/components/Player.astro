@@ -23,6 +23,7 @@ import Video from './Video.astro';
 import ZoomDialog from './ZoomDialog.astro';
 import { fill, practiceFor, renderInline, renderMarkdown, type LocalizedLesson } from '../lib/content';
 import { makeT } from '../lib/i18n';
+import { hasTick } from '../lib/schema';
 import { localeHref } from '../lib/urls';
 
 interface Props {
@@ -118,7 +119,7 @@ const practice = tryIt?.step === n ? tryIt : undefined;
         )
       }
       {
-        step.confirm && (
+        hasTick(step) && (
           <div class="tick" data-did-it lang={labelLang}>
             <input type="checkbox" id="did-it" />
             <span class="tick-frame" />

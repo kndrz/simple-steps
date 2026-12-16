@@ -35,6 +35,7 @@ explain:
     - Dvi panašias detales jis vis tiek gali supainioti. Prieš mokėdami palyginkite numerį.
 steps:
   - title: Paruoškite detalę nuotraukai
+    kind: do
     text: |
       Ant detalės ar prietaiso susiraskite lentelę su užrašais ir numeriais. Ji pasako daugiau nei pati detalė.
 
@@ -43,6 +44,7 @@ steps:
       src: media/shared/ai/sharp-photo.svg
       alt: Kairėje telefono ekrane – susiliejusi lentelės nuotrauka, taip nedarykite. Dešinėje – ryški nuotrauka, lentelė apšviesta ir visa telpa į kadrą.
   - title: DI programėlėje paspauskite pliusą
+    kind: do
     text: |
       Atsidarykite DI programėlę, pavyzdžiui, ChatGPT. Dar jos nenaudojote? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
 
@@ -52,6 +54,7 @@ steps:
       alt: 'Telefonas, jo naršyklėje atidarytas „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: teksto laukelio kairėje apibrėžtas pliuso ženklas.'
     tip: Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
   - title: Nufotografuokite
+    kind: do
     text: |
       Atsidariusiame meniu pasirinkite nuotraukų ir failų pridėjimą (**Add photos & files**) – eilutę su sąvaržėle (1). Telefonas paklaus, kuo naudotis: pasirinkite fotoaparatą (2). Jis gali dar paklausti, ar leisti naudotis fotoaparatu. Leiskite.
 
@@ -62,6 +65,7 @@ steps:
       src: media/shared/chatgpt/phone-camera.svg
       alt: Du telefonai su „ChatGPT“ (chatgpt.com). Kairėje virš pliuso ženklo atsidaręs meniu, 1 žymi pirmąją jo eilutę su sąvaržėle. Dešinėje – paties telefono meniu, 2 žymi eilutę su fotoaparatu.
   - title: Parašykite klausimą
+    kind: do
     text: |
       Prie nuotraukos parašykite: **Kas tai? Kas dažniausiai genda ir ką tikrinti pirmiausia?**
 
@@ -73,6 +77,7 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: nuotrauka teksto laukelyje, po ja klausimas (1) ir apvalus siuntimo mygtukas su rodykle (2). Mikrofono ženklas – jo kairėje.'
     tip: Rašyti nepatogu? Paspauskite mikrofono ženklą ir klausimą pasakykite balsu.
   - title: Klauskite toliau
+    kind: do
     text: |
       DI parašys, kas tai per detalė ir ką tikrinti. Klauskite toliau taip, kaip klaustumėte kolegos:
 
@@ -85,6 +90,7 @@ steps:
       src: media/shared/chatgpt/phone-ask-more.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų nuotrauka ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'
   - title: Pasitikrinkite prieš užsakydami
+    kind: do
     text: |
       DI gali suklysti: supainioti panašias detales arba parašyti numerį, kurio nėra.
 

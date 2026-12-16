@@ -24,7 +24,7 @@ import { resumeStep } from '../../src/lib/progress/merge';
 import type { KeyValueStorage } from '../../src/lib/progress/types';
 import { lessonSchema } from '../../src/lib/schema';
 
-const step = (title: string, only?: string[]) => ({ title, text: `${title}.`, ...(only ? { only } : {}) });
+const step = (title: string, only?: string[]) => ({ title, kind: 'do', text: `${title}.`, ...(only ? { only } : {}) });
 /** The review's lesson: steps 1-3 and 6 for everyone, 4 for iPhone, 5 for Android. */
 const lesson = {
   platforms: ['android', 'iphone'],

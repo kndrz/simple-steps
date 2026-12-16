@@ -24,6 +24,7 @@ explain:
     - Išeisite pusiaukelėje – grįžę rasite savo akmenį pažymėtą.
 steps:
   - title: Viename ekrane – vienas žingsnis
+    kind: read
     text: |
       Kiekvienoje pamokoje yra keli trumpi žingsniai. Viename ekrane – vienas žingsnis.
 
@@ -32,8 +33,8 @@ steps:
       src: media/lt/00-how-to-use/1.webp
       alt: 'Pamokos ekrano nuotrauka. Pažymėta: 1 – žingsnio numeris ir akmenėliai, 2 – žingsnio pavadinimas, 3 – mygtukai „Atgal“ ir „Toliau“ apačioje.'
     tip: Šioje svetainėje nieko nesugadinsite. Bet kada galite grįžti atgal.
-    confirm: false
   - title: Mygtukai „Toliau“ ir „Atgal“
+    kind: read
     text: |
       Ekrano apačioje visada yra du dideli mygtukai.
 
@@ -41,8 +42,8 @@ steps:
     image:
       src: media/lt/00-how-to-use/2.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į geltoną mygtuką „Toliau“ ekrano apačioje. Šalia jo apibrėžtas mygtukas „Atgal“.
-    confirm: false
   - title: Pažymėkite „Padariau“
+    kind: do
     text: |
       Kai atliksite žingsnį, paspauskite langelį **Padariau**. Jame atsiras varnelė.
 
@@ -51,6 +52,7 @@ steps:
       src: media/lt/00-how-to-use/3.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į langelį „Padariau“. Jame žalia varnelė.
   - title: Padidinkite paveikslėlį
+    kind: do
     text: |
       Jei paveikslėlis per mažas, paspauskite jį. Jis atsivers per visą ekraną.
 
@@ -59,6 +61,7 @@ steps:
       src: media/lt/00-how-to-use/4.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į juostą „Padidinti paveikslėlį“ po paveikslėliu.
   - title: Kaip žiūrėti vaizdo įrašą
+    kind: do
     text: |
       Kai kuriuose žingsniuose yra trumpas vaizdo įrašas. Paspauskite mygtuką **Paleisti**.
 
@@ -69,6 +72,7 @@ steps:
       captions: media/lt/00-how-to-use/5.vtt
       poster: media/lt/00-how-to-use/5-poster.webp
   - title: Jei įstrigote
+    kind: read
     text: |
       Ekrano viršuje yra mygtukas **Įstrigote?**
 
@@ -77,8 +81,8 @@ steps:
       src: media/lt/00-how-to-use/6.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į mygtuką „Įstrigote?“ ekrano viršuje, dešinėje.
     tip: Klausti – normalu. Taip mokosi visi.
-    confirm: false
   - title: Jūsų pažanga išsaugoma
+    kind: read
     text: |
       Svetainė prisimena, kuriuos žingsnius jau matėte. Jums nieko nereikia daryti.
 
@@ -87,6 +91,5 @@ steps:
       src: media/lt/00-how-to-use/7.webp
       alt: Pradžios puslapio nuotrauka. Rodyklė rodo į geltoną mygtuką „Tęsti nuo ten, kur sustojote“. Po juo parašyta, kurioje pamokoje ir žingsnyje sustojote.
     tip: Pažanga saugoma tik šiame kompiuteryje ar telefone. Jokios paskyros nereikia.
-    confirm: false
 ---
 Ši pamoka trumpa. Visos kitos pamokos veikia taip pat.

@@ -64,6 +64,7 @@ explain:
     - Užrašai apie jus, reklama iš jūsų pokalbių – abu galima išjungti.
 steps:
   - title: Atsidarykite „Copilot“
+    kind: do
     text: |
       „Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
 
@@ -73,6 +74,7 @@ steps:
       alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta copilot.microsoft.com. Po ja – „Copilot“ puslapis su teksto laukeliu klausimui apačioje.
     tip: Adresas tada pasikeičia į **copilot.com**. Tai tas pats „Microsoft“ puslapis. „Copilot“ yra ir programėlė, skirta „Windows“ bei telefonams. Patikrinkite, ar kūrėjas – „Microsoft“.
   - title: Prisijunkite su „Microsoft“ paskyra
+    kind: do
     text: |
       Į paprastus klausimus „Copilot“ atsako ir neprisijungus. Tada niekas neišsaugoma.
 
@@ -85,6 +87,7 @@ steps:
       credit: Microsoft yra „Microsoft“ įmonių grupės prekių ženklas.
     tip: Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
   - title: Užduokite pirmąjį klausimą
+    kind: do
     text: |
       Paspauskite teksto laukelį. Parašykite klausimą taip, kaip klaustumėte žmogaus. Pavyzdžiui:
 
@@ -97,6 +100,7 @@ steps:
     tip: Atsakymas per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
     warning: Niekada nerašykite slaptažodžių, banko kortelės numerio, asmens kodo ar „Smart-ID“ PIN kodų.
   - title: Kalbėkite užuot rašę
+    kind: do
     text: |
       Teksto laukelio dešinėje paspauskite balso mygtuką: mikrofoną arba garso bangas. „Copilot“ pasisveikina balsu. Tada kalbėkite.
 
@@ -108,6 +112,7 @@ steps:
       alt: „Copilot“ puslapis. Teksto laukelio dešinėje apibrėžtas mikrofono mygtukas.
     tip: Balsui reikia „Microsoft“ paskyros. Pokalbis balsu turi laiko limitą ir gali baigtis pats. Rašyti galima toliau.
   - title: Paklauskite apie nuotrauką
+    kind: do
     text: |
       „Copilot“ gali pažiūrėti į nuotrauką: augalą, sugedusią detalę, laišką, klaidą ekrane.
 
@@ -122,6 +127,7 @@ steps:
     tip: 'Prieš priimdamas nuotrauką „Copilot“ gali paprašyti prisijungti. Nuotraukoms skirta visa pamoka: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
     warning: Prieš siųsdami pažiūrėkite į nuotrauką. Uždenkite vardus, adresus ir dokumentų numerius, kurių „Copilot“ nereikia.
   - title: Išjunkite atmintį ir asmeninę reklamą
+    kind: do
     text: |
       „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Todėl mokymo jungiklio nėra.
 
@@ -134,6 +140,7 @@ steps:
     tip: Senesnėje „Copilot“ programėlėje profilio meniu yra **Privacy** (privatumas). Ten išjunkite **Training on conversation activity** ir **Training on voice conversations**.
     warning: Išjungus neištrinama tai, ką „Copilot“ apie jus jau išsaugojo. Šalia **Saved memories** paspauskite **Manage**, tada **Delete all memories**.
   - title: Asmeniškų dalykų klauskite neprisijungę
+    kind: do
     text: |
       Laikino pokalbio „Copilot“ neturi. Artimiausias dalykas – klausti neprisijungus.
 
@@ -146,6 +153,7 @@ steps:
     tip: Po kelių klausimų „Copilot“ gali paprašyti prisijungti. Galite tuo ir baigti. Arba prisijunkite, paklauskite ir po to pokalbį ištrinkite.
     warning: Neprisijungus nereiškia slaptai. Slaptažodžiams, banko kodams ir asmens kodui čia taip pat ne vieta.
   - title: Ištrinkite nebereikalingus pokalbius
+    kind: do
     text: |
       Jūsų pokalbiai yra sąraše **Chats** (pokalbiai) kairėje. Telefone pirmiausia atidarykite meniu, kad jį pamatytumėte.
 

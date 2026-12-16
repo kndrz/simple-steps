@@ -36,6 +36,7 @@ explain:
     - 'New home or new phone: the box stays, and it stays yours.'
 steps:
   - title: Open the Gmail page
+    kind: do
     text: |
       Gmail is free email from the company Google. Open your browser: the program you use for the internet, for example Chrome.
 
@@ -46,6 +47,7 @@ steps:
       credit: Gmail is a trademark of Google LLC.
     tip: If Google asks who the account is for, choose **For my personal use**.
   - title: Type your first and last name
+    kind: do
     text: |
       In the field **First name**, type your first name. In the field **Last name**, type your last name.
 
@@ -56,6 +58,7 @@ steps:
       credit: Gmail is a trademark of Google LLC.
     tip: People you write to will see this name.
   - title: Give your birthday and gender
+    kind: do
     text: |
       Type the day and the year you were born. Press **Month** and pick your month from the list.
 
@@ -66,6 +69,7 @@ steps:
       credit: Gmail is a trademark of Google LLC.
     tip: Other people do not see your birthday. It helps you get the account back if you forget the password.
   - title: Say that you have no email address yet
+    kind: do
     text: |
       Google may ask for an email address or a phone number you already have. You are only now making your email address.
 
@@ -76,6 +80,7 @@ steps:
       credit: Gmail is a trademark of Google LLC.
     tip: You do not see this page and Google offers addresses straight away? That is fine. Go to the next step.
   - title: Choose your address
+    kind: do
     text: |
       Google may offer a few addresses. If you like one, select it. If you want another one, select **Create your own Gmail address** and type your own.
 
@@ -86,6 +91,7 @@ steps:
       credit: Gmail is a trademark of Google LLC.
     tip: Use the 26 plain letters only, without accents. If the address is taken, add a number.
   - title: Choose a password
+    kind: do
     text: |
       Think of a password with 12 characters or more. Use plain letters without accents. Three words that do not belong together, plus a number, work well.
 
@@ -96,6 +102,7 @@ steps:
       credit: Gmail is a trademark of Google LLC.
     warning: Write the address and the password on paper now. Keep the paper at home, not in your wallet.
   - title: Confirm with your phone
+    kind: do
     text: |
       Google checks that a person is making the account. Type your mobile phone number and press **Next**.
 
@@ -105,6 +112,7 @@ steps:
       alt: A phone with a text message that holds a 6-digit code, marked with the number 1. An arrow points to a page where the number 2 marks the field for the code, with a button under it.
     warning: Type this code only on this Google page. Never tell it to anyone on the phone, and never send it on.
   - title: Agree to the terms
+    kind: do
     text: |
       Google may offer to add a second email address for recovery. You do not have one, so press **Skip**.
 

@@ -33,6 +33,7 @@ explain:
     - Look-alike parts still get mixed up. Compare the number before paying.
 steps:
   - title: Prepare the part for the photo
+    kind: do
     text: |
       On the part or the machine, find the label with words and numbers. It tells more than the part itself.
 
@@ -41,6 +42,7 @@ steps:
       src: media/shared/ai/sharp-photo.svg
       alt: On the left a phone shows a blurred photo of a label, which is the wrong way. On the right the photo is sharp, the label is lit and fits in the picture.
   - title: Press the plus sign in the AI app
+    kind: do
     text: |
       Open an AI app such as ChatGPT. You have not used it yet? First read [the lesson about your first question](lesson:05-first-ai-question).
 
@@ -50,6 +52,7 @@ steps:
       alt: 'A phone with ChatGPT open in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: the plus sign at the left end of the text field is circled.'
     tip: In a phone's browser you can add a photo even without an account. For free you can add only a few photos a day.
   - title: Take the photo
+    kind: do
     text: |
       In the menu that opens, choose **Add photos & files**, the line with a paper clip (1). Your phone asks what to use: choose the camera (2). It may also ask if the camera may be used. Allow it.
 
@@ -60,6 +63,7 @@ steps:
       src: media/shared/chatgpt/phone-camera.svg
       alt: 'Two phones with ChatGPT at chatgpt.com. Left: the menu over the plus sign is open, and 1 marks its first line, with a paper clip. Right: the phone''s own menu, and 2 marks the line with a camera.'
   - title: Write your question
+    kind: do
     text: |
       Next to the photo, write: **What is this? What usually goes wrong with it, and what should I check first?**
 
@@ -71,6 +75,7 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send key with the arrow (2). The microphone sign is on its left.'
     tip: Typing is awkward? Press the microphone sign and say your question aloud.
   - title: Ask more
+    kind: do
     text: |
       AI will write what the part is and what to check. Ask more, the way you would ask a colleague:
 
@@ -83,6 +88,7 @@ steps:
       src: media/shared/chatgpt/phone-ask-more.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top: your photo and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
   - title: Check before you order
+    kind: do
     text: |
       AI can be wrong. It can confuse two similar parts, or write a part number that does not exist.
 

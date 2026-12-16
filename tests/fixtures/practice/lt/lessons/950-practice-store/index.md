@@ -16,12 +16,14 @@ short:
   - Kai ji įdiegta, paspauskite „Atidaryti“.
 steps:
   - title: Įdiekite programėlę
+    kind: do
     text: |
       Suraskite programėlę, paspauskite **Įdiegti**, tada **Atidaryti**.
     image:
       src: media/shared/how-to-use/screen.svg
       alt: Telefono ekranas, viena piktograma pažymėta.
   - title: Raskite ją pradžios ekrane
+    kind: do
     text: |
       Nauja programėlė yra ir pradžios ekrane.
     image:

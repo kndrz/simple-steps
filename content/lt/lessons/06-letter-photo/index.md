@@ -38,6 +38,7 @@ explain:
     - Jis skaito greitai ir gali supainioti skaičių. Galioja tai, kas parašyta pačiame lape.
 steps:
   - title: Uždenkite asmens duomenis
+    kind: do
     text: |
       Prieš fotografuodami uždenkite tai, ko DI žinoti nereikia: asmens kodą, banko sąskaitos ir kortelės numerius.
 
@@ -47,6 +48,7 @@ steps:
       alt: Laiškas, kuriame dvi eilutės uždengtos tamsiomis juostelėmis.
     warning: Asmens kodo ir kortelės numerio nesiųskite niekam, ko nepažįstate, – nei žmogui, nei programai.
   - title: Nufotografuokite laišką
+    kind: do
     text: |
       Padėkite lapą ant stalo, šviesioje vietoje. Telefoną laikykite tiesiai virš lapo.
 
@@ -55,6 +57,7 @@ steps:
       src: media/shared/ai/photo-document.svg
       alt: Telefonas laikomas tiesiai virš lapo, gulinčio ant stalo. Jo ekrane telpa visas lapas. Saulė rodo, kad vieta šviesi.
   - title: Pridėkite nuotrauką prie klausimo
+    kind: do
     text: |
       Atidarykite DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Šalia teksto laukelio paspauskite pliuso ženklą (**+**), tada nuotraukų ir failų pridėjimą (**Add photos & files**).
 
@@ -64,6 +67,7 @@ steps:
       alt: 'Telefonas, jo naršyklėje atidarytas „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: teksto laukelio kairėje apibrėžtas pliuso ženklas.'
     tip: Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. „ChatGPT“ programėlė ir kompiuteris gali paprašyti prisijungti. Tam reikia [el. pašto adreso](lesson:01-email).
   - title: Paklauskite, ko iš jūsų norima
+    kind: do
     text: |
       Teksto laukelyje parašykite:
 
@@ -74,6 +78,7 @@ steps:
       src: media/shared/chatgpt/phone-photo-question.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: nuotrauka teksto laukelyje, po ja klausimas (1) ir apvalus siuntimo mygtukas su rodykle (2).'
   - title: Klauskite, kol bus aišku
+    kind: do
     text: |
       Ko nors nesupratote? Klauskite toliau. Pavyzdžiui:
 
@@ -85,6 +90,7 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų nuotrauka ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'
     tip: DI nuo klausimų nepavargsta. Klauskite tiek kartų, kiek reikia.
   - title: Pasitikrinkite datas ir sumas
+    kind: do
     text: |
       DI gali neteisingai perskaityti skaičių. Datą, sumą ir sąskaitos numerį visada palyginkite su pačiu lapu.
 

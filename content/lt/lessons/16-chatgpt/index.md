@@ -55,6 +55,7 @@ explain:
     - Iš to aplanko jis dar ir mokosi, kol neuždraudžiate. Pamokoje parodyta, kur.
 steps:
   - title: Atsidarykite „ChatGPT“
+    kind: do
     text: |
       „ChatGPT“ – bendrovės „OpenAI“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
 
@@ -64,6 +65,7 @@ steps:
       alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta chatgpt.com. Po ja – „ChatGPT“ puslapis su teksto laukeliu klausimui.
     tip: Telefone galite įsidiegti programėlę. Programėlių parduotuvėje patikrinkite, ar kūrėjas – „OpenAI“. Yra programėlių panašiais pavadinimais.
   - title: Susikurkite nemokamą paskyrą
+    kind: do
     text: |
       Klausti galima ir be paskyros. Tada niekas neišsaugoma.
 
@@ -75,6 +77,7 @@ steps:
       alt: „ChatGPT“ puslapis. Skaičiumi 1 pažymėtas registracijos mygtukas viršuje dešinėje. Skaičiumi 2 – atsidaręs langas su trimis jau turimomis paskyromis ir laukeliu el. pašto adresui.
     tip: Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
   - title: Užduokite pirmąjį klausimą
+    kind: do
     text: |
       Paspauskite teksto laukelį. Parašykite klausimą taip, kaip klaustumėte žmogaus. Pavyzdžiui:
 
@@ -87,6 +90,7 @@ steps:
     tip: Atsakymas per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
     warning: Niekada nerašykite slaptažodžių, banko kortelės numerio, asmens kodo ar „Smart-ID“ PIN kodų.
   - title: Kalbėkite užuot rašę
+    kind: do
     text: |
       Teksto laukelyje yra du balso mygtukai.
 
@@ -100,6 +104,7 @@ steps:
       alt: „ChatGPT“ puslapis. Teksto laukelio dešinėje kartu apibrėžti mikrofonas ir apvalus mygtukas su garso bangomis.
     tip: Nemokamame plane pokalbis balsu turi dienos limitą. Kai jį pasieksite, „ChatGPT“ apie tai praneš. Rašyti galima toliau.
   - title: Paklauskite apie nuotrauką
+    kind: do
     text: |
       „ChatGPT“ gali pažiūrėti į nuotrauką: augalą, sugedusią detalę, laišką, klaidą ekrane.
 
@@ -114,6 +119,7 @@ steps:
     tip: 'Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
     warning: Prieš siųsdami pažiūrėkite į nuotrauką. Uždenkite vardus, adresus ir dokumentų numerius, kurių „ChatGPT“ nereikia.
   - title: Išjunkite DI mokymą iš savo pokalbių
+    kind: do
     text: |
       Jei nieko nekeičiate, „OpenAI“ gali naudoti jūsų pokalbius savo DI mokyti. Tai galima išjungti. Pokalbiai ir visa kita lieka kaip buvę.
 
@@ -126,6 +132,7 @@ steps:
     tip: Su paskyra jungiklis galioja visuose įrenginiuose. Be paskyros – tik toje naršyklėje. Kitoje patikrinkite dar kartą.
     warning: Nykštys aukštyn ar žemyn po atsakymu vis tiek gali nusiųsti visą tą pokalbį bendrovei „OpenAI“.
   - title: Asmeniškiems dalykams – laikinas pokalbis
+    kind: do
     text: |
       Laikinas pokalbis neišsaugomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti.
 
@@ -149,6 +156,7 @@ steps:
     tip: „OpenAI“ saugumo sumetimais vis tiek gali laikyti kopiją iki 30 dienų.
     warning: Laikinas nereiškia slaptas. Slaptažodžiams, banko kodams ir asmens kodui čia taip pat ne vieta.
   - title: Ištrinkite nebereikalingus pokalbius
+    kind: do
     text: |
       Jūsų pokalbių sąrašas yra šoniniame meniu. Raskite pokalbį, kurį norite pašalinti.
 

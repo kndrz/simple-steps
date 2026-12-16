@@ -57,6 +57,7 @@ explain:
     - Kai kurie pildo formas už jus. Niekada prie pinigų, niekada be priežiūros.
 steps:
   - title: Kur naršyklėje yra DI
+    kind: read
     text: |
       Naršyklėse „Chrome“ ir „Edge“ dabar yra įdiegtas DI pagalbininkas. Naršyklėje „Edge“ jis vadinasi „Copilot“. Naršyklėje „Chrome“ jis vadinasi „Gemini“.
 
@@ -67,8 +68,8 @@ steps:
       src: media/shared/browser/ai-panel.svg
       alt: Naršyklės langas su straipsniu. Viršuje dešinėje apibrėžtas ir skaičiumi 1 pažymėtas mygtukas su pokalbio debesėliu. Straipsnio dešinėje – skydelis su pokalbiu, pažymėtas skaičiumi 2.
     tip: Tokio mygtuko nėra? Vadinasi, jūsų šalyje ar jūsų paskyrai jis dar neveikia. Lietuvoje 2026 m. gruodį „Copilot“ naršyklėje „Edge“ veikia, o „Gemini“ naršyklėje „Chrome“ – dar ne.
-    confirm: false
   - title: Atidarykite ir paklauskite apie puslapį
+    kind: do
     text: |
       Naujienų svetainėje atidarykite ilgą straipsnį. Tada viršuje dešinėje paspauskite DI mygtuką.
 
@@ -81,6 +82,7 @@ steps:
     tip: Mygtuko nėra arba jis prašo prisijungti, o paskyros neturite? Skaitykite toliau be jo. Kitiems žingsniams paskyros nereikia.
     warning: DI kartais klysta – net apie puslapį, kurį ką tik perskaitė. Kai tai svarbu, puslapį perskaitykite patys.
   - title: Ką jis mato
+    kind: read
     text: |
       Kai užduodate klausimą, DI gauna jūsų atidarytą puslapį (1, 2). „Copilot“ naršyklėje „Edge“ gali naudoti ir kitus atidarytus skirtukus bei naršymo istoriją.
 
@@ -91,8 +93,8 @@ steps:
       src: media/shared/browser/ai-sees.svg
       alt: 'Trys dalykai eilėje, tarp jų rodyklės: 1 – interneto puslapis, jo tekstas pažymėtas mėlynai; 2 – DI skydelis su akimi; 3 – debesis ir įmonės kompiuteriai.'
     tip: Jūsų pokalbiams galioja tos pačios taisyklės kaip tos įmonės DI programėlėje. Nustatymą, kuris neleidžia DI mokytis iš jūsų pokalbių, rasite ten pat, savo paskyroje.
-    confirm: false
   - title: Privačiuose puslapiuose jo neatidarykite
+    kind: read
     text: |
       DI skydelį naudokite viešuose puslapiuose: naujienos, receptas, instrukcija, ilgas straipsnis.
 
@@ -103,8 +105,8 @@ steps:
       src: media/shared/browser/ai-private.svg
       alt: Du naršyklės langai, abiejuose atidarytas DI skydelis. Kairėje – banko puslapis su kortele ir slaptažodžiu, pažymėtas raudonu kryžiuku. Dešinėje – straipsnis, pažymėtas žalia varnele.
     warning: Niekada nerašykite į skydelį slaptažodžių, kortelės numerių, asmens kodo ar PIN kodų. Jokiam DI jų nereikia.
-    confirm: false
   - title: 'DI, kuris spaudo už jus: agentas'
+    kind: read
     text: |
       Kai kurie DI naršyklėje ne tik atsako. Jie atidaro puslapius, spaudo mygtukus, pildo formas ir deda prekes į krepšelį. Tai vadinama agentu.
 
@@ -115,8 +117,8 @@ steps:
       src: media/shared/browser/agent.svg
       alt: 'Interneto puslapis su forma. Pelės žymeklis, šalia kurio mažas pokalbio debesėlis, pats spaudžia mygtuką po forma. Skydelyje dešinėje – žingsnių sąrašas: du pažymėti varnele, vienas dar vykdomas.'
     tip: 'Kiti jo pavadinimai: agento režimas, automatinis naršymas, „naršyti už jus“, veiksmai. Visi reiškia tą patį.'
-    confirm: false
   - title: Trys taisyklės agentui
+    kind: read
     text: |
       1. Niekada puslapiuose, kur jūsų pinigai ar dokumentai: bankas, valstybės paslaugos, sveikatos duomenys, el. paštas. Prieš agentui pradedant, tuos skirtukus uždarykite.
 
@@ -127,8 +129,8 @@ steps:
       src: media/shared/browser/agent-rules.svg
       alt: 'Trys taisyklės: 1 – banko pastatas su raudonu kryžiuku; 2 – akis virš pelės žymeklio; 3 – slaptažodžio laukelis ir banko kortelė su raudonu kryžiuku.'
     tip: 'Pradėkite nuo užduočių, kuriose jis tik žiūri: palyginti tris skalbykles, rasti parduotuvės darbo laiką. Pirkite ir siųskite patys.'
-    confirm: false
   - title: Žinokite, kur sustabdymo mygtukas
+    kind: read
     text: |
       Kol agentas dirba, jo skydelyje matyti, ką jis daro, žingsnis po žingsnio.
 
@@ -139,8 +141,8 @@ steps:
       src: media/shared/browser/agent-stop.svg
       alt: Naršyklė, kol dirba agentas. Pelės žymeklis yra puslapyje, skydelyje – žingsnių sąrašas. Skydelio apačioje apibrėžtas apvalus mygtukas su kvadratėliu.
     warning: Prieš rizikingą žingsnį agentas paprašo jūsų leidimo. Klausimą perskaitykite kiekvieną kartą. Neįjunkite nustatymo, kuris viską patvirtina pats.
-    confirm: false
   - title: Puslapis gali duoti DI nurodymų
+    kind: read
     text: |
       Agentas perskaito viską, kas yra puslapyje, – ir tekstą, kurio jūs nematote. Pavyzdžiui, baltas raides baltame fone.
 
@@ -150,8 +152,8 @@ steps:
     image:
       src: media/shared/browser/hidden-text.svg
       alt: Interneto puslapis su įprastu tekstu ir raudonu punktyriniu rėmeliu, kuriame – blankios, žmogui nematomos eilutės ir įspėjimo ženklas. Raudona rodyklė nuo jų veda į DI su akimi ir pelės žymekliu.
-    confirm: false
   - title: Išjunkite
+    kind: do
     text: |
       Naršyklės viršuje dešinėje paspauskite tris taškus. Meniu pasirinkite nustatymus – eilutę su krumpliaračiu. Naršyklėje „Chrome“ ji vadinasi **Nustatymai**.
 
@@ -163,6 +165,7 @@ steps:
       alt: Naršyklės nustatymų puslapis. Kairėje – meniu, viena eilutė pasirinkta. Dešinėje – trys eilutės, kiekviena su jungikliu. Pirmasis jungiklis išjungtas ir apibrėžtas.
     tip: Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba su DI pavadinimu. Tokios nėra? Vadinasi, nėra ko išjungti.
   - title: Kitų įmonių DI plėtiniai
+    kind: read
     text: |
       DI įmonės siūlo ir savo plėtinius naršyklei, o kai kurios kuria visą naršyklę. Jie skaito puslapius ir gali dirbti kaip agentai – taip pat kaip naršyklėje įdiegtas DI.
 
@@ -173,7 +176,6 @@ steps:
       src: media/shared/browser/store-maker.svg
       alt: Vieno plėtinio puslapis parduotuvėje. Po pavadinimu apibrėžta eilutė su kūrėju ir mažu ženkleliu su varnele.
     tip: Nebenaudojate DI plėtinio? Pašalinkite jį. Kaip tai padaryti, parodo [plėtinių pamokos 8 žingsnis](lesson:20-browser-extensions/8).
-    confirm: false
 ---
 Naršyklėse „Chrome“, „Edge“ ir kitose dabar yra DI. Jis gali paaiškinti puslapį, kurį skaitote. Kai kurie netgi gali spausti mygtukus už jus.
 

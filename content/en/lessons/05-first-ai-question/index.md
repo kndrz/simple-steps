@@ -34,6 +34,7 @@ explain:
     - So check anything that matters in a second place.
 steps:
   - title: Open ChatGPT
+    kind: do
     text: |
       ChatGPT is one of the AI apps. To start, you need no account.
 
@@ -43,6 +44,7 @@ steps:
       alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.
     tip: A window that offers to log you in? At its bottom, press the link that lets you carry on without logging in.
   - title: Write a question
+    kind: do
     text: |
       Press the text field in the middle or at the bottom of the screen. Write your question the way you would ask a person. For example:
 
@@ -54,6 +56,7 @@ steps:
       alt: The ChatGPT page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
     warning: Never type passwords, your bank card number or your ID number.
   - title: Read the answer
+    kind: do
     text: |
       The answer appears after a few seconds, word by word. Wait until the text stops.
 
@@ -63,6 +66,7 @@ steps:
       alt: The ChatGPT page. The question is at the top right and, under it, the answer. The answer is circled.
     warning: AI is sometimes wrong and still writes as if it were sure. When it matters (health, money, documents), check somewhere else.
   - title: Ask for a shorter or simpler answer
+    kind: do
     text: |
       AI remembers what you are talking about. You do not repeat the question.
 
@@ -72,6 +76,7 @@ steps:
       alt: The ChatGPT page with a long answer. Under it the number 1 marks a short request, and the number 2 marks the new, shorter answer.
     tip: Spelling mistakes do not matter. AI still understands.
   - title: Ask your own question
+    kind: do
     text: |
       Now ask about something that matters to you. A few examples:
 

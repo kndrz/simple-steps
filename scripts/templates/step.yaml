@@ -1,4 +1,5 @@
   - title: TODO Step __N__ as an action, e.g. "Open the camera"
+    kind: do
     text: |
       TODO One action per step. Name the button in **bold**, with the exact word on the screen.
     image:

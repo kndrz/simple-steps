@@ -60,6 +60,7 @@ explain:
     - Learning from that folder is a switch. Check it on day one.
 steps:
   - title: Open Claude
+    kind: do
     text: |
       Claude is an AI app from the company Anthropic. You ask in plain words, and it answers in writing or aloud.
 
@@ -69,6 +70,7 @@ steps:
       alt: 'A browser window. The address bar at the top shows claude.ai and is circled. Under it is the Claude sign-in page: a button for an account you have, a field for an email address and a dark button.'
     tip: On a phone you can install the app instead. In the app store its name is Claude by Anthropic. Apps with similar names exist.
   - title: Create a free account
+    kind: do
     text: |
       Claude does not answer without an account. The account is free.
 
@@ -81,6 +83,7 @@ steps:
     tip: No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that window.
     warning: You must be 18 or older. The phone number cannot be changed later, so use your own.
   - title: Ask your first question
+    kind: do
     text: |
       Press the text field. Write your question the way you would ask a person. For example:
 
@@ -93,6 +96,7 @@ steps:
     tip: Answer too long? Write **Shorter.** More about asking is in [your first question to AI](lesson:05-first-ai-question).
     warning: Never type passwords, your bank card number, your ID number or codes from your bank.
   - title: Talk instead of typing
+    kind: do
     text: |
       The text field has a button with sound waves. On a computer it is in the lower right corner. In the phone app it is next to the microphone.
 
@@ -104,6 +108,7 @@ steps:
       alt: The Claude page. In the lower right corner of the text field, the button with sound waves is circled.
     tip: Voice does not work equally well in every language yet. Does Claude mishear you? Type instead. The spoken language is set in **Settings**, **Capabilities**, **Voice**.
   - title: Ask about a photo
+    kind: do
     text: |
       Claude can look at a photo: a plant, a broken part, a letter, an error on a screen.
 
@@ -118,6 +123,7 @@ steps:
     tip: 'A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
     warning: Look at the photo before you send it. Cover names, addresses and document numbers that Claude does not need.
   - title: Switch off training on your chats
+    kind: do
     text: |
       Anthropic may use your chats to train its AI while the switch for that is on. Check it. Your chats stay as they are.
 
@@ -130,6 +136,7 @@ steps:
     tip: With the switch on, Anthropic may keep your chats for training for up to five years.
     warning: A thumbs up or a thumbs down under an answer sends that chat to Anthropic as feedback. It is then kept for five years.
   - title: Use a temporary chat for private matters
+    kind: do
     text: |
       Claude calls its temporary chat an incognito chat. It is not saved in your list of chats, and it is not used for training.
 
@@ -153,6 +160,7 @@ steps:
     tip: Anthropic still keeps an incognito chat for 30 days.
     warning: Incognito does not mean secret. Passwords, bank codes and ID numbers do not belong here either.
   - title: Delete chats you no longer need
+    kind: do
     text: |
       Your chats are listed in the side menu. Find the chat you want to remove.
 
