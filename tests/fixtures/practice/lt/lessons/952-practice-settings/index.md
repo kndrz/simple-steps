@@ -18,8 +18,15 @@ steps:
   - title: Įjunkite tamsų režimą
     kind: do
     text: |
-      **Nustatymuose** paspauskite **Ekranas**, tada įjunkite **Tamsus režimas**.
+      Atidarykite nustatymus ir paspauskite **Ekranas**.
     image:
       src: media/shared/how-to-use/bigger.svg
       alt: Nustatymų sąrašas, viena eilutė pažymėta.
+  - title: Įjunkite jungiklį
+    kind: do
+    text: |
+      Įjunkite **Tamsus režimas**.
+    image:
+      src: media/shared/how-to-use/tick.svg
+      alt: Nustatymas su varnele šalia.
 ---

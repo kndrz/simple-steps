@@ -22,10 +22,14 @@ import {
   wordCount,
   type CheckContext,
 } from '../../src/lib/lesson-check';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parse as parseYaml } from 'yaml';
 import { parseConfig } from '../../src/lib/config';
 import { localeFiles } from '../../src/lib/i18n';
+import { practiceSchema } from '../../src/lib/practice';
 import { lessonSchema, type Lesson } from '../../src/lib/schema';
+import { splitFrontMatter } from '../../scripts/lib/lessons';
 
 const files: Record<string, string> = {
   'media/en/01-x/1.webp': '',
@@ -830,5 +834,41 @@ describe('lesson checks', () => {
     expect(sentences('One two. Three four!\n\nFive')).toEqual(['One two.', 'Three four!', 'Five']);
     expect(sentences('{{#if features.x}}It is on.{{else}}It is off on {{site.name}}.{{/if}}')).toEqual(['It is on.', 'It is off on X.']);
     expect(wordCount('Press **Next** – then wait.')).toBe(4);
+  });
+});
+
+/**
+ * npm run devices-e2e adds the test lessons of tests/fixtures/ to a copy of the site and builds it,
+ * and the build stops on any error of a published lesson (src/lib/content.ts). The same checks here,
+ * so a stricter rule shows on these lessons in the unit tests, not at the end of the gate.
+ */
+describe('the test lessons of npm run devices-e2e', () => {
+  const fixtures = ['devices', 'practice'].map((set) => join('tests/fixtures', set));
+  const all = fixtures.flatMap((dir) =>
+    readdirSync(dir)
+      .filter((lang) => existsSync(join('content', lang))) // devices-e2e skips a language the site does not have
+      .flatMap((lang) => readdirSync(join(dir, lang, 'lessons')).map((id) => ({ lang, id, folder: join(dir, lang, 'lessons', id) }))),
+  );
+  const pub = (p: string) => join('public', p);
+  const real: CheckContext = {
+    exists: (p) => existsSync(pub(p)),
+    read: (p) => (existsSync(pub(p)) ? readFileSync(pub(p), 'utf8') : undefined),
+    lessonExists: (lang, id) => existsSync(join('content', lang, 'lessons', id)) || all.some((l) => l.lang === lang && l.id === id),
+    pageExists: (lang, slug) => existsSync(join('content', lang, 'pages', `${slug}.md`)),
+    allowUnverified: true,
+    sameFile: (a, b) => existsSync(pub(a)) && existsSync(pub(b)) && readFileSync(pub(a)).equals(readFileSync(pub(b))),
+    quotes: (lang) => {
+      const quotes = (localeFiles[lang]?.meta as Record<string, unknown> | undefined)?.quotes;
+      return typeof quotes === 'string' ? quotes : undefined;
+    },
+  };
+
+  it.each(all.map((l) => [`${l.lang}/${l.id}`, l] as const))('%s passes the checks the build runs', (_, { lang, id, folder }) => {
+    const { front = '', body = '' } = splitFrontMatter(readFileSync(join(folder, 'index.md'), 'utf8')) ?? {};
+    const data = lessonSchema.parse(parseYaml(front));
+    const practiceFile = join(folder, 'practice.yaml');
+    const practice = existsSync(practiceFile) ? practiceSchema.parse(parseYaml(readFileSync(practiceFile, 'utf8'))) : undefined;
+    const errors = checkLesson({ lang, folder: id, lesson: data, body, practice }, real).filter((i) => i.level === 'error');
+    expect(errors.map((i) => `${i.where}: ${i.message} [${i.rule}]`)).toEqual([]);
   });
 });

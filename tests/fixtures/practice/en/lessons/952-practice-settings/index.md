@@ -18,8 +18,15 @@ steps:
   - title: Turn on dark mode
     kind: do
     text: |
-      In **Settings**, press **Display**, then turn on **Dark mode**.
+      Open the settings and press **Display**.
     image:
       src: media/shared/how-to-use/bigger.svg
       alt: A list of settings with one line marked.
+  - title: Turn the switch on
+    kind: do
+    text: |
+      Turn on **Dark mode**.
+    image:
+      src: media/shared/how-to-use/tick.svg
+      alt: A setting with a tick next to it.
 ---

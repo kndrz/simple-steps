@@ -18,14 +18,14 @@ steps:
   - title: Įdiekite programėlę
     kind: do
     text: |
-      Suraskite programėlę, paspauskite **Įdiegti**, tada **Atidaryti**.
+      Suraskite programėlę ir paspauskite **Įdiegti**.
     image:
       src: media/shared/how-to-use/screen.svg
       alt: Telefono ekranas, viena piktograma pažymėta.
-  - title: Raskite ją pradžios ekrane
+  - title: Atidarykite ją
     kind: do
     text: |
-      Nauja programėlė yra ir pradžios ekrane.
+      Kai įdiegta, paspauskite **Atidaryti**. Nauja programėlė yra ir pradžios ekrane.
     image:
       src: media/shared/how-to-use/tick.svg
       alt: Nustatymas su varnele šalia.

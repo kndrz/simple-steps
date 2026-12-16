@@ -18,14 +18,14 @@ steps:
   - title: Install the app
     kind: do
     text: |
-      Search for the app, press **Install** and then **Open**.
+      Search for the app and press **Install**.
     image:
       src: media/shared/how-to-use/screen.svg
       alt: A phone screen with one icon marked.
-  - title: Find it on the home screen
+  - title: Open it
     kind: do
     text: |
-      The new app is on your home screen too.
+      When it is installed, press **Open**. The new app is on your home screen too.
     image:
       src: media/shared/how-to-use/tick.svg
       alt: A setting with a tick next to it.
