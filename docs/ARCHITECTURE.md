@@ -83,7 +83,7 @@ site.config.yaml  the one file a fork edits first
 | `src/pages/` | Routes ([Pages](#pages)); `[legacy]/[...rest]` forwards old addresses | developers |
 | `src/components/`, `src/layouts/`, `src/styles/` | The look ([DESIGN.md](DESIGN.md)) | developers |
 | `src/scripts/` | Small browser scripts (progress, tick, zoom, video, help, "Explain it simply", "Try it", the device a learner was on). Everything works without them | developers |
-| `scripts/` | Command-line tools: `setup`, `new-locale`, `new-lesson`, `lessons-check`, `i18n-status`, `migrate` (one-time upgrades in `migrations/`), `check-dist`, `check-media`, `check-doc-links`, `fork-test`, `devices-e2e`, `sync-e2e`, `prepare-pages`, `deploy-pages.sh`, `screenshots`, `steps-overview` (every step picture on one sheet), `lesson-sheet` (one lesson on a phone, light and dark, plus its review pack) | developers |
+| `scripts/` | Command-line tools: [the list](#command-line-tools-scripts) | developers |
 | `capture/` | Makes lesson pictures and clips from the real pages ([CAPTURE.md](CAPTURE.md)) | authors |
 | `server/`, `deploy/` | The optional progress backend: PocketBase hooks and migrations, its image, and the Docker Compose file + `.env.example` to run it ([FORKING.md](FORKING.md#optional-turn-on-saving-progress)) | operators who turn saving on |
 | `tests/unit/`, `tests/e2e/`, `tests/config/` | Vitest; Playwright + axe on the built site; the configs of both | developers |
@@ -92,6 +92,39 @@ site.config.yaml  the one file a fork edits first
 | `.github/` | CI (gate → deploy), Dependabot, issue and PR templates, [CONTRIBUTING](../.github/CONTRIBUTING.md), code of conduct, security policy | maintainers |
 | `Containerfile`, `.devcontainer/`, `scripts/in-container.sh` | The pinned image every build and check runs in (local, CI, Codespaces) | maintainers |
 | `docs/` | This and the other guides; `decisions/` for recorded choices; `review/` for audits | everyone |
+
+### Command-line tools (`scripts/`)
+
+Every file and folder of `scripts/`, with the npm script that runs it. A unit test
+(`tests/unit/architecture.test.ts`) fails when one is missing here.
+
+| File | Run with | What it does |
+|---|---|---|
+| `setup.ts` | `npm run setup` | Writes `site.config.yaml` for a site: name, address, languages, operator, authority ([FORKING.md](FORKING.md)) |
+| `new-locale.ts` | `npm run new-locale -- es --from en` | Copies a language: UI strings, content (lessons and pages as drafts that remember their source), media |
+| `new-lesson.ts` | `npm run new-lesson` | Starts a lesson from its recipe, as a draft ([LESSONS.md](LESSONS.md#1-start-npm-run-new-lesson)) |
+| `lessons-check.ts` | `npm run lessons:check` | The lesson rules, errors and hints ([LESSONS.md](LESSONS.md#3-check-npm-run-lessonscheck)) |
+| `i18n-status.ts` | `npm run i18n:status` | What is translated, missing or outdated per language ([TRANSLATING.md](TRANSLATING.md)) |
+| `migrate.ts`, `migrations/` | `npm run migrate -- <name>` | One-time upgrades for forks and branches from before a change of the content model |
+| `lesson-sheet.mjs` | `npm run lesson:sheet -- <id>` | One lesson on one sheet (phone, light and dark), plus its review pack |
+| `lesson-review-prompt.md` | (copied by `lesson:sheet`) | The prompt for an AI reader of the rubric, layer B of the checks |
+| `steps-overview.mjs` | `node scripts/steps-overview.mjs` | Every step picture on one sheet, for reviewers |
+| `screenshots.mjs` | `npm run shots` | The pictures in `docs/screenshots/` |
+| `check-dist.mjs` | `npm run check:dist` | The built site: no outside requests, CSP, no leaks, sitemap and robots |
+| `check-media.mjs` | `npm run check:media` | The size budget of pictures and clips |
+| `check-doc-links.mjs` | `npm run check:docs` | Relative links and anchors in every Markdown file |
+| `fork-test.mjs` | `npm run fork-test` | The fork test: a Spanish fork without Lithuanian, built and checked from scratch |
+| `devices-e2e.mjs` | `npm run devices-e2e` | Browser tests of steps per device and of Try it screens, on test lessons |
+| `sync-e2e.mjs` | `npm run sync-e2e` | Browser tests with the backend on (PocketBase and a fake mail server) |
+| `build-server.mjs` | `npm run build:server` | `server/generated/site.json`: the emails and texts of the backend, per language |
+| `prepare-pages.mjs` | (the Deploy workflow) | Turns `dist/` into what a static host serves |
+| `deploy-pages.sh` | `scripts/deploy-pages.sh` | A deploy by hand to a separate Pages repository ([DEPLOY.md](DEPLOY.md)) |
+| `in-container.sh` | `npm run gate:container` | Runs a command in the pinned image (the reference gate) |
+| `container-link-deps.sh` | (the image's entrypoint) | Links the image's dependencies into the mounted checkout |
+| `gate.sh` | `scripts/gate.sh` | The gate on the bare machine, from a clean `npm ci` |
+| `lib/` | (imported) | Shared helpers: lesson files and git, config, emails, media budget, doc links, dist scans, free ports |
+| `data/` | (read by `setup`) | The data protection authorities of the EU and EEA |
+| `templates/` | (read by `new-lesson`) | The lesson and step templates of each recipe |
 
 ## Key modules
 
