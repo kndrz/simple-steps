@@ -129,6 +129,8 @@
     "didIt": "Padariau",
     "didItNext": "Padariau, toliau",
     "didItFinish": "Padariau, baigti",
+    "skip": "Praleisti šį žingsnį",
+    "skipHint": "Eina toliau, šio žingsnio nepažymėjus.",
     "praise": "Gerai.",
     "zoom": "Padidinti paveikslėlį",
     "zoomWhole": "Rodyti visą paveikslėlį",

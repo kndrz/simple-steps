@@ -251,7 +251,7 @@ test.describe('without JavaScript', () => {
     const note = page.locator('.try-noscript');
     await expect(note).toBeVisible();
     await expect(note).toHaveText(t('practice.noScript'));
-    await expect(page.getByRole('link', { name: t('player.next'), exact: true })).toBeVisible();
+    await expect(page.locator('.player-nav a[rel="next"]')).toBeVisible();
   });
 
   test('"Check yourself" answers open without it too', async ({ page }) => {

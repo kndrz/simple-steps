@@ -7,8 +7,11 @@
 import { expect, test } from '@playwright/test';
 import { allowList, config, lesson, nextLesson, root, steps, storedProgress, t, visit } from './helpers';
 
-const next = { name: t('player.next'), exact: true };
-const finish = { name: t('player.finish'), exact: true };
+/** On without ticking: "Skip this step" on a step to do, the main key ("Next", "Finish") elsewhere. */
+async function goOn(page: import('@playwright/test').Page) {
+  const plain = page.locator('[data-plain-next]');
+  await ((await plain.count()) ? plain : page.locator('.player-nav a[rel="next"]')).click();
+}
 const stepOf = (n: number, total: number) => t('player.stepOf', { n, total });
 const card = (page: import('@playwright/test').Page) => page.locator('[data-lesson-id="900-device-test"]');
 
@@ -41,7 +44,7 @@ for (const javaScriptEnabled of [true, false]) {
           await expect(page.locator('.stones .stone')).toHaveCount(5);
           await expect(page.locator('.stones .stone.is-now')).toHaveText(String(i + 1));
           await expect(page.locator('main')).toHaveAttribute('data-step', String(n));
-          await page.getByRole('link', i === 4 ? finish : next).click();
+          await goOn(page);
         }
         await expect(page).toHaveURL(new RegExp(`${root}${lesson}${device}/done/$`));
         await expect(page.locator('.stones .stone')).toHaveCount(5);

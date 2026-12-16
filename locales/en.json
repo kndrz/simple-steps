@@ -129,6 +129,8 @@
     "didIt": "I did it",
     "didItNext": "I did it, next",
     "didItFinish": "I did it, finish",
+    "skip": "Skip this step",
+    "skipHint": "Goes on without ticking this step.",
     "praise": "Good.",
     "zoom": "Make the picture bigger",
     "zoomWhole": "Show the whole picture",

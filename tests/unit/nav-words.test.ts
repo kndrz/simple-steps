@@ -1,0 +1,81 @@
+/**
+ * The site's own keys never share their words with an app button the same step names in bold
+ * (docs/DESIGN.md, "Lesson player"). A step that said "press **Next**" (Google's key) had the site's
+ * "Next" right under it, and the learner pressed the wrong one. So the plain key under the tick is
+ * "Skip this step", and this test compares, step by step and in every language, the bold words of
+ * the text, tip and warning with the words of the keys that step shows (locales/<lang>.json).
+ * Collisions known and kept on purpose are listed below by lesson, step and key, so they hold in
+ * every language and in a fork; any other one fails.
+ */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
+import { loadConfig } from '../../src/lib/config';
+
+/** `lesson:step:key` (or `lesson:*`) → why the same words are right there. */
+const KEPT: Record<string, string> = {
+  '00-how-to-use:*': 'the lesson about this website: its bold words are the site’s own keys',
+  '02-save-progress:2:nav.lessons': 'names the site’s own Lessons key',
+  '22-find-a-recipe:5:player.back': 'the text says which Back it means: the browser’s arrow at the top left',
+};
+
+interface Step {
+  kind: string;
+  text?: string;
+  tip?: string;
+  warning?: string;
+  image?: unknown;
+  video?: unknown;
+}
+
+/** The keys a step shows besides the lesson text (src/components/Player.astro). */
+function keysOf(step: Step, last: boolean): string[] {
+  const keys = ['player.back', 'nav.lessons', 'help.open'];
+  if (step.image) keys.push('player.zoom', 'player.zoomWhole');
+  if (step.video) keys.push('player.play', 'player.pause', 'player.replay');
+  if (step.kind === 'do') keys.push('player.didIt', last ? 'player.didItFinish' : 'player.didItNext', 'player.skip');
+  else keys.push(last ? 'player.finish' : 'player.next');
+  return keys;
+}
+
+/** Words to compare: no punctuation or spaces around them, small letters. */
+const plain = (s: string) => s.replace(/^[\s\p{P}]+|[\s\p{P}]+$/gu, '').toLocaleLowerCase();
+
+describe('the site’s keys and the app buttons a step names', () => {
+  const config = loadConfig();
+  for (const lang of config.locales) {
+    const dir = `content/${lang}/lessons`;
+    if (!existsSync(dir) || !existsSync(`locales/${lang}.json`)) continue;
+    it(`${lang}: no step names an app button with the words of a key the step shows`, () => {
+      const strings = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8'));
+      const say = (key: string): string => key.split('.').reduce((o, k) => o?.[k], strings) ?? '';
+      const found: string[] = [];
+      for (const id of readdirSync(dir)) {
+        const file = `${dir}/${id}/index.md`;
+        if (!existsSync(file)) continue;
+        const front = readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1];
+        const steps: Step[] = (front && parse(front)?.steps) || [];
+        steps.forEach((step, i) => {
+          const words = new Map(keysOf(step, i === steps.length - 1).map((key) => [plain(say(key)), key]));
+          const text = [step.text, step.tip, step.warning].filter(Boolean).join('\n');
+          for (const [, bold] of text.matchAll(/\*\*([^*]+)\*\*/g)) {
+            const key = words.get(plain(bold ?? ''));
+            if (!key) continue;
+            const where = `${id}:${i + 1}:${key}`;
+            if (!KEPT[where] && !KEPT[`${id}:*`]) found.push(`${where} (**${bold}**)`);
+          }
+        });
+      }
+      expect(found, 'rename the key in locales/ or say which button the text means').toEqual([]);
+    });
+  }
+
+  it('the plain key under the tick is not called Next', () => {
+    for (const lang of config.locales) {
+      if (!existsSync(`locales/${lang}.json`)) continue;
+      const player = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8')).player;
+      expect(plain(player.skip), lang).not.toBe(plain(player.next));
+      expect(plain(player.skip), lang).not.toBe(plain(player.finish));
+    }
+  });
+});

@@ -62,7 +62,8 @@ const shown = Boolean(step.image || step.video);
 const figureFirst = shown && !practice;
 /**
  * A step to do now has the "I did it" tick. Its main key says "I did it, next" and ticks on the
- * way (src/scripts/did-it.ts); a plain Next under the tick goes on without ticking.
+ * way (src/scripts/did-it.ts); "Skip this step" under the tick goes on without ticking. It is not
+ * called "Next": lessons tell the learner to press an app's own **Next** (tests/unit/nav-words.test.ts).
  */
 const tick = hasTick(step);
 const forward = after === undefined ? t('player.finish') : t('player.next');
@@ -152,10 +153,11 @@ const forward = after === undefined ? t('player.finish') : t('player.next');
       {
         tick && (
           <p class="tick-next" lang={labelLang}>
-            <a class="button button-secondary" href={next} data-plain-next>
-              {forward}
+            <a class="button button-secondary" href={next} data-plain-next aria-describedby="skip-hint">
+              {t('player.skip')}
               <ArrowRight class="icon icon-dir" />
             </a>
+            <span id="skip-hint" hidden>{t('player.skipHint')}</span>
           </p>
         )
       }

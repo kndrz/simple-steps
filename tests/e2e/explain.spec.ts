@@ -115,9 +115,7 @@ test('a step can have its own explanation, opened the same way', async ({ page }
   await expect(dialog).toBeHidden();
   await expect(key).toBeFocused();
   // Back and Next are where they always are.
-  await expect(
-    page.getByRole('link', { name: t('player.next'), exact: true }).or(page.getByRole('link', { name: t('player.finish'), exact: true })),
-  ).toBeVisible();
+  await expect(page.locator('.player-nav a[rel="next"]')).toBeVisible();
 });
 
 test('a diagram of the kit: drawn in the page, named, wordless, and it builds up once in reading order', async ({ page }) => {

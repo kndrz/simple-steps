@@ -2,10 +2,15 @@
 import { expect, test } from '@playwright/test';
 import { config, guide, guideStepWith, guideUrl, lang, storedProgress, t } from './helpers';
 
-const next = { name: t('player.next'), exact: true };
 const back = { name: t('player.back'), exact: true };
+const skip = { name: t('player.skip'), exact: true };
 /** The main key at the bottom: "Next", or "I did it, next" on a step with the tick. */
 const mainKey = (page: import('@playwright/test').Page) => page.locator('.player-nav a[rel="next"]');
+/** On without ticking: "Skip this step" on a step to do, the main key ("Next", "Finish") elsewhere. */
+async function goOn(page: import('@playwright/test').Page) {
+  const plain = page.locator('[data-plain-next]');
+  await ((await plain.count()) ? plain : mainKey(page)).click();
+}
 
 test('player: step x of n, Next, Back, finish, progress saved', async ({ page }) => {
   await page.goto(guideUrl);
@@ -16,13 +21,12 @@ test('player: step x of n, Next, Back, finish, progress saved', async ({ page })
     .then((s) => Number(s.match(/(\d+)\D*$/)![1]));
   await expect(page.locator('.step-count')).toHaveText(t('player.stepOf', { n: 1, total }));
 
-  await page.getByRole('link', next).click();
+  await goOn(page);
   await expect(page.locator('.step-count')).toHaveText(t('player.stepOf', { n: 2, total }));
   await page.getByRole('link', back).click();
   await expect(page.locator('.step-count')).toHaveText(t('player.stepOf', { n: 1, total }));
 
-  for (let n = 1; n < total; n++) await page.getByRole('link', next).click();
-  await page.getByRole('link', { name: t('player.finish'), exact: true }).click();
+  for (let n = 1; n <= total; n++) await goOn(page);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('player.lessonDone'));
 
   // The heading is static HTML; the page script saves "finished" right after, so wait for it.
@@ -63,12 +67,14 @@ test('"I did it": the tick is remembered and answered with praise', async ({ pag
   expect((await storedProgress(page)).lessons[guide].doneSteps).toEqual([]);
 });
 
-test('a step to do: the main key says "I did it, next" and ticks; the plain Next under the tick does not', async ({ page }) => {
+test('a step to do: the main key says "I did it, next" and ticks; "Skip this step" under the tick does not', async ({ page }) => {
   const n = guideStepWith('data-did-it');
   await page.goto(`${guideUrl}${n}/`);
   await expect(mainKey(page)).toHaveText(t('player.didItNext'));
-  // The plain one stands right under the tick and goes on without ticking.
-  const plain = page.locator('.player-body').getByRole('link', next);
+  // The plain one stands right under the tick and goes on without ticking. It is not called "Next":
+  // the lesson's text may ask to press an app's own Next right above it.
+  const plain = page.locator('.player-body').getByRole('link', skip);
+  await expect(plain).toHaveAccessibleDescription(t('player.skipHint'));
   await plain.click();
   await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
   expect((await storedProgress(page)).lessons[guide].doneSteps ?? []).toEqual([]);
@@ -237,7 +243,7 @@ test.describe('without JavaScript', () => {
 
   test('Next and Back still work (plain links)', async ({ page }) => {
     await page.goto(`${guideUrl}1/`);
-    await page.getByRole('link', next).click();
+    await mainKey(page).click();
     await expect(page).toHaveURL(new RegExp(`${guideUrl}2/$`));
     await page.getByRole('link', back).click();
     await expect(page).toHaveURL(new RegExp(`${guideUrl}1/$`));
