@@ -58,6 +58,10 @@ Spanish build. So these steps are known to work.
   they are true for your host. Until the operator is filled in, `npm run build` (a public build)
   stops; `npm run build:test` (`NOINDEX=true`) makes a hidden test site whose legal pages say
   "test site" instead ([DEPLOY.md](DEPLOY.md#settings-repository--settings--secrets-and-variables--actions)).
+  Editing `site.config.yaml` by hand instead of `npm run setup`? Change every value above, and set
+  `allowUnverified: false`. Upstream's line names upstream's address (`allowUnverified:
+  https://…`), so on your address it already counts as false and `lessons:check` says so; the fork
+  test checks a config copied that way.
   Lithuanian stays in the tree but is not built (`lt` is not in `locales`). Delete `content/lt/`,
   `locales/lt.json`, `public/media/lt/` and `public/third-party/lt/` if you like: the gate holds
   without them (the fork test deletes them too, then runs the unit tests).
@@ -121,8 +125,8 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    other companies' screenshots go in `public/third-party/es/` with a `.license` file each.
    Lessons 16, 18 and 19 carry `unverified:`: their button names come from help pages, nobody
    signed up to write them. Check them on the real screen in your language and drop the line, or
-   set `allowUnverified: true` in `site.config.yaml` to publish them with a note (`npm run setup`
-   sets it to `false` for a new site, and `lessons:check` stops them while it is).
+   set `allowUnverified:` in `site.config.yaml` to your site's url (or `true`) to publish them with
+   a note (`npm run setup` sets it to `false` for a new site, and `lessons:check` stops them while it is).
    Lessons 0, 1, 2, 17, 19 and 20 have screenshots. The others show drawings that every language
    shares: nothing to make, only their `alt:` text to translate. `new-locale` puts the English
    screenshots in your folders as stand-ins; `npm run lessons:check` stops a published lesson that

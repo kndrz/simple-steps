@@ -42,6 +42,16 @@ describe('setup', () => {
         .replace(/^allowUnverified: .*$/m, 'allowUnverified: true'),
     );
     expect(parseConfig(applySetup(again, spain).toString()).allowUnverified).toBe(true);
+    // Given as the site's address, the choice moves with the site to its new address.
+    const byAddress = parseDocument(
+      applySetup(parseDocument(shipped), spain)
+        .toString()
+        .replace(/^allowUnverified: .*$/m, `allowUnverified: ${spain.url}`),
+    );
+    const moved = parseConfig(applySetup(byAddress, { ...spain, url: 'https://pasos.example' }).toString());
+    expect(moved.allowUnverified).toBe('https://pasos.example');
+    // The shipped config (the upstream site's address) gives a new site nothing.
+    expect(parseConfig(applySetup(parseDocument(shipped), spain).toString()).allowUnverified).toBe(false);
   });
 
   it.each([

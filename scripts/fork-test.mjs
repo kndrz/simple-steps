@@ -4,12 +4,15 @@
  * buys a domain, has a fully working Spanish website".
  *
  * Does what docs/FORKING.md says, with the same commands, in a scratch copy (.fork-test/):
- *   1. npm run new-locale -- es --from en      (Spanish from the English template, lessons as drafts)
+ *   1. npm run new-locale -- es --from en      (Spanish from the English template, lessons as drafts,
+ *      quotation marks and alphabet left empty for the translator)
  *   2. "translate": a few UI strings, publish every lesson and page except one of each (those must
  *      not be built from the draft; learners see the English version, marked "not translated yet");
- *      lessons:check must stop copied country facts and English screenshots: the country places are
- *      rewritten, the lessons with screenshots wait in review
- *   3. npm run setup -- --yes …                 (Spanish default, fake operator, other domain, under /pasos/)
+ *      lessons:check must stop copied country facts, English screenshots and a language without its
+ *      own quotation marks and alphabet: the country places are rewritten, the marks filled in, the
+ *      lessons with screenshots wait in review
+ *   3. a config copied by hand to the fork's address must not publish unverified lessons; then
+ *      npm run setup -- --yes …                  (Spanish default, fake operator, other domain, under /pasos/)
  *   4. delete Lithuanian (content/lt/, locales/lt.json, its media: docs/FORKING.md says a fork may),
  *      then npm run lessons:check, npm run i18n:status (and --strict) and the unit tests, as the fork's own gate runs them
  *   5. build; checks of the public build (sitemap, no noindex, no "test site"), 6. a preview build with drafts
@@ -99,9 +102,13 @@ for (const id of readdirSync(join(work, 'content/es/lessons'))) {
 }
 // A copied country fact may not go live (docs/LESSONS.md#country-facts): lessons:check stops it...
 /** What lessons:check of the Spanish lessons says when it fails ('' when it passes). */
-function lessonsCheckOutput() {
+function lessonsCheckOutput(extraEnv = {}) {
   try {
-    execFileSync(process.execPath, [join(work, 'scripts/lessons-check.ts'), '--quiet', '--lang', 'es'], { cwd: work, env, stdio: 'pipe' });
+    execFileSync(process.execPath, [join(work, 'scripts/lessons-check.ts'), '--quiet', '--lang', 'es'], {
+      cwd: work,
+      env: { ...env, ...extraEnv },
+      stdio: 'pipe',
+    });
     return '';
   } catch (e) {
     return String(e.stdout ?? '');
@@ -168,6 +175,23 @@ for (const name of readdirSync(join(work, 'content/es/pages'))) {
 
 // --- 3. the fork's own deployment config, through npm run setup
 const original = parse(readFileSync(join(root, 'site.config.yaml'), 'utf8'));
+// Upstream publishes its unverified lessons (allowUnverified: its own address)...
+if (/es\/16-chatgpt .*\[unverified\]/.test(copied)) {
+  console.error(`fork-test: the upstream config stops unverified lessons:\n${copied.slice(0, 2000)}`);
+  process.exit(1);
+}
+// ...but a fork that copies site.config.yaml by hand and changes the address (no npm run setup)
+// does not inherit that choice: allowUnverified names upstream's address, not the fork's.
+const handCopy = parseDocument(readFileSync(join(work, 'site.config.yaml'), 'utf8'));
+handCopy.set('url', 'https://pasos-fork.example');
+handCopy.set('siteId', 'pasos-a-mano');
+mkdirSync(join(work, '.cache'), { recursive: true });
+writeFileSync(join(work, '.cache/hand-copied.site.config.yaml'), handCopy.toString());
+const byHand = lessonsCheckOutput({ SITE_CONFIG: join(work, '.cache/hand-copied.site.config.yaml') });
+if (!/es\/16-chatgpt .*\[unverified\]/.test(byHand)) {
+  console.error(`fork-test: a config copied by hand to another address publishes unverified lessons:\n${byHand.slice(0, 2000)}`);
+  process.exit(1);
+}
 const fork = {
   url: 'https://pasos-fork.example',
   basePath: '/pasos/',
@@ -215,7 +239,7 @@ if (written.siteId !== 'pasos-faciles-prueba' || written.defaultLocale !== 'es')
   process.exit(1);
 }
 // A new site starts strict: lessons whose words nobody read off the real screen (unverified:) stop
-// lessons:check. This fork accepts them with the note on their pages (allowUnverified: true).
+// lessons:check. This fork accepts them with the note on their pages (allowUnverified: its address).
 const unverified = lessonsCheckOutput();
 if (written.allowUnverified !== false || !/es\/16-chatgpt .*\[unverified\]/.test(unverified)) {
   console.error(
@@ -224,7 +248,7 @@ if (written.allowUnverified !== false || !/es\/16-chatgpt .*\[unverified\]/.test
   process.exit(1);
 }
 const configDoc = parseDocument(readFileSync(join(work, 'site.config.yaml'), 'utf8'));
-configDoc.set('allowUnverified', true);
+configDoc.set('allowUnverified', written.url);
 writeFileSync(join(work, 'site.config.yaml'), configDoc.toString());
 
 // --- 4. the fork drops Lithuanian (docs/FORKING.md: "Delete content/lt/, locales/lt.json and

@@ -9,6 +9,7 @@ import {
   hasMark,
   isNationalHost,
   linkTargets,
+  allowUnverifiedProblem,
   localeMetaProblems,
   quoteProblem,
   rawHtml,
@@ -16,9 +17,12 @@ import {
   sentences,
   stepShape,
   unlabeledControls,
+  unverifiedAllowed,
   wordCount,
   type CheckContext,
 } from '../../src/lib/lesson-check';
+import { readFileSync } from 'node:fs';
+import { parseConfig } from '../../src/lib/config';
 import { localeFiles } from '../../src/lib/i18n';
 import { lessonSchema, type Lesson } from '../../src/lib/schema';
 
@@ -646,6 +650,24 @@ describe('lesson checks', () => {
     expect(found(ctx).map((i) => i.level)).toEqual(['error']);
     expect(found({ ...ctx, allowUnverified: true }).map((i) => i.level)).toEqual(['warning']);
     expect(checkLesson({ lang: 'en', folder: '01-x', lesson: lesson(), body: '' }, ctx).filter((i) => i.rule === 'unverified')).toEqual([]);
+  });
+
+  it('allowUnverified as an address counts only on that site: a config copied to another address does not allow', () => {
+    expect(unverifiedAllowed(true, 'https://pasos.example')).toBe(true);
+    expect(unverifiedAllowed(false, 'https://pasos.example')).toBe(false);
+    expect(unverifiedAllowed(undefined, 'https://pasos.example')).toBe(false);
+    expect(unverifiedAllowed('https://pasos.example', 'https://pasos.example')).toBe(true);
+    expect(unverifiedAllowed('https://Pasos.example/', 'https://pasos.example')).toBe(true);
+    expect(allowUnverifiedProblem('https://pasos.example', 'https://pasos.example')).toBeUndefined();
+    expect(allowUnverifiedProblem(true, 'https://pasos.example')).toBeUndefined();
+    // The upstream config, its url changed by hand.
+    expect(unverifiedAllowed('https://upstream.example', 'https://pasos.example')).toBe(false);
+    expect(allowUnverifiedProblem('https://upstream.example', 'https://pasos.example')).toMatch(
+      /^allowUnverified names https:\/\/upstream\.example, but this site's url is https:\/\/pasos\.example: a config copied/,
+    );
+    // The shipped config names its own address.
+    const shipped = parseConfig(readFileSync('site.config.yaml', 'utf8'));
+    expect(shipped.allowUnverified).toBe(shipped.url);
   });
 
   it('a drawing tells apart the controls a step names: by their word or a number the text points to', () => {

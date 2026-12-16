@@ -70,8 +70,10 @@ start:
   hasEmail: 05-first-ai-question
 
 # Lessons marked unverified: (their button names are not yet read off the real screen) may be
-# published, each page with a short note saying so. npm run setup sets it to false for a new site.
-allowUnverified: true
+# published, each page with a short note saying so: false, true, or the url of the site this was
+# decided for (as here). A config copied to another address then counts as false: a new site
+# decides for itself. npm run setup sets it to false for a new site.
+allowUnverified: https://irasmoku.lt
 
 # Only used when features.progressSync is on.
 backend:

@@ -28,8 +28,10 @@ import {
   externalHosts,
   forStatus,
   formatIssue,
+  allowUnverifiedProblem,
   localeMetaProblems,
   rawHtml,
+  unverifiedAllowed,
   type CheckContext,
   type Issue,
 } from '../src/lib/lesson-check.ts';
@@ -106,7 +108,7 @@ export function loadAll(root = '.'): Loaded[] {
 }
 
 /** The language the others are compared with: defaultLocale of site.config.yaml (when readable). */
-function siteConfig(root: string): { defaultLocale?: string; allowUnverified?: boolean } {
+function siteConfig(root: string): { defaultLocale?: string; allowUnverified?: unknown; url?: unknown } {
   try {
     return parse(readFileSync(process.env.SITE_CONFIG || join(root, 'site.config.yaml'), 'utf8')) ?? {};
   } catch {
@@ -248,7 +250,7 @@ export function checkContent(root = '.', only: { lang?: string; lesson?: string 
     lessonExists: (_lang, id) => all.some((l) => l.id === id),
     pageExists: (lang, slug) => pages(lang).includes(slug) || contentLangs(root).some((l) => pages(l).includes(slug)),
     quotes: (lang) => localeMeta(root, lang).quotes,
-    allowUnverified: siteConfig(root).allowUnverified === true,
+    allowUnverified: unverifiedAllowed(siteConfig(root).allowUnverified, siteConfig(root).url),
     sameFile: (a, b) => existsSync(pub(a)) && existsSync(pub(b)) && readFileSync(pub(a)).equals(readFileSync(pub(b))),
   };
   const budgetSeen = new Set<string>();
@@ -286,6 +288,13 @@ export function checkContent(root = '.', only: { lang?: string; lesson?: string 
     }
   }
   const files = checkCurriculum(root, all);
+  const copied = allowUnverifiedProblem(siteConfig(root).allowUnverified, siteConfig(root).url);
+  if (copied) {
+    files.push({
+      lang: defaultLang(root) ?? '',
+      issue: { rule: 'unverified', level: 'warning', where: 'site.config.yaml', message: copied },
+    });
+  }
   // Every language's quotation marks and alphabet: the quote and bracket rules above use them, and
   // would skip a language without them, or hold it to another language's marks.
   for (const lang of contentLangs(root)) {

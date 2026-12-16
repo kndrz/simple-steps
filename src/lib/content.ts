@@ -12,7 +12,7 @@ import { getCollection } from 'astro:content';
 import { loadConfig } from './config';
 import { localeFiles, templateContext } from './i18n';
 import { curriculumIssues, learnFirst, levelPath, type WhereQuestion, whereWalk } from './curriculum';
-import { checkLesson, formatIssue, type CheckContext } from './lesson-check';
+import { checkLesson, formatIssue, type CheckContext, unverifiedAllowed } from './lesson-check';
 import { asShown, pickVersions, switchedOff } from './lesson-versions';
 import { resolveContentLinks } from './links';
 import { markdown } from './markdown';
@@ -68,7 +68,7 @@ function validatePublishedLessons(): Promise<void> {
       read: (p) => (existsSync(resolve('public', p)) ? readFileSync(resolve('public', p), 'utf8') : undefined),
       lessonExists: (lang, id) => reachable(lessons, lang, id),
       pageExists: (lang, slug) => reachable(pages, lang, slug),
-      allowUnverified: config.allowUnverified,
+      allowUnverified: unverifiedAllowed(config.allowUnverified, config.url),
       sameFile: (a, b) => {
         const [x, y] = [resolve('public', a), resolve('public', b)];
         return existsSync(x) && existsSync(y) && readFileSync(x).equals(readFileSync(y));

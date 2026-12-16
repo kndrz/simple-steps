@@ -29,7 +29,7 @@ export interface CheckContext {
   today?: Date;
   /** The quotation marks of `lang`, opening then closing: meta.quotes of locales/<lang>.json. */
   quotes?(lang: string): string | undefined;
-  /** allowUnverified of site.config.yaml: lessons with `unverified:` may be published, with a note. */
+  /** allowUnverified of site.config.yaml, for this site (unverifiedAllowed): lessons with `unverified:` may be published, with a note. */
   allowUnverified?: boolean;
   /** Are these two files under public/ the same, byte for byte (false when one is missing)? */
   sameFile?(a: string, b: string): boolean;
@@ -222,6 +222,29 @@ export function localeMetaProblems(meta: { quotes?: unknown; letters?: unknown }
   return problems;
 }
 
+/**
+ * Does site.config.yaml allow lessons marked `unverified:` on this site? `allowUnverified` is
+ * false, true, or the address of the site it was decided for (`https://example.org`, the config's
+ * `url`). The address form keeps the choice with its site: a config copied by hand to another
+ * address (a fork that skipped `npm run setup`) publishes no unverified lesson until its owner
+ * decides for it.
+ */
+export function unverifiedAllowed(allow: unknown, url: unknown): boolean {
+  if (allow === true) return true;
+  return typeof allow === 'string' && typeof url === 'string' && sameSite(allow, url);
+}
+
+/** Why `allowUnverified` does not count here (an address that is not this site's url), or undefined. */
+export function allowUnverifiedProblem(allow: unknown, url: unknown): string | undefined {
+  if (typeof allow !== 'string' || (typeof url === 'string' && sameSite(allow, url))) return undefined;
+  return `allowUnverified names ${allow}, but this site's url is ${String(url)}: a config copied from another site. Set allowUnverified: false, or this site's url once you accept unverified lessons with a note (docs/FORKING.md)`;
+}
+
+const sameSite = (a: string, b: string) => {
+  const origin = (u: string) => (URL.canParse(u) ? new URL(u).origin : u.replace(/\/+$/, '').toLowerCase());
+  return origin(a) === origin(b);
+};
+
 /** A date as it is written in a lesson: 2026-12-14. */
 const isoDay = (d: Date) => d.toISOString().slice(0, 10);
 
@@ -251,7 +274,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
       ctx.allowUnverified ? 'warning' : 'error',
       'unverified',
       'lesson',
-      `unverified: ${lesson.unverified}. Check every name in bold against the real screen, then drop unverified:${ctx.allowUnverified ? ' (published with a note: allowUnverified is on in site.config.yaml)' : ', or set allowUnverified: true in site.config.yaml to publish it with a note'}`,
+      `unverified: ${lesson.unverified}. Check every name in bold against the real screen, then drop unverified:${ctx.allowUnverified ? ' (published with a note: allowUnverified is on in site.config.yaml)' : ", or set allowUnverified: in site.config.yaml to this site's url (or true) to publish it with a note"}`,
     );
   }
 
