@@ -193,6 +193,25 @@ forks should read **Changed** and **Removed** before pulling).
   names (rule `label`, a hint before). Twelve drawings of lessons 1, 6, 8, 16 to 18 and 20 to 22
   got numbers, and their step text and alt in every language the same numbers
   ([docs/CAPTURE.md](docs/CAPTURE.md#drawings-without-words)).
+- **Stricter checks for translations and forks (forks: read before pulling).**
+  - A translation lists under `countryChecked:` each country place of its source once it is
+    rewritten for its own country or in general words; `lessons:check` stops a published one until
+    all are there (`new-locale` leaves the list out of a copy). A link to a site of one country
+    outside a `country:` place now stops a published lesson (was a hint). A fact still to write is
+    marked `{{country}}` in any language (drafts show it; a published lesson may not keep it).
+  - `new-locale` leaves `meta.quotes` and `meta.letters` empty for the translator (it copied the
+    source's, which turned the bracket check off and held the new language to another's quotation
+    marks); `lessons:check` fails for a language without its own.
+  - `allowUnverified` may name the site's own address, and upstream's does: a config copied by hand
+    to another address publishes no `unverified:` lesson until its owner decides.
+  - `i18n:status -- --strict` fails on a `translatedFrom.rev` that is no commit of the source (with
+    the whole history; CI now checks it out).
+  - Another language's screen word before the learner's own words, `**Settings** (nustatymai)`, is
+    an error in a published lesson: `nustatymai (**Settings**)`.
+  - `check:docs` refuses relative links in the pull request template (GitHub copies it into the
+    pull request, where they lead nowhere); the lesson numbers in `docs/FORKING.md` are checked.
+- **Tools:** `npm run marks` finds the marks on step pictures (`capture/picture-marks.json`, which
+  may no longer keep pictures that are gone); every `scripts/*.ts` tool answers `--help`.
 - **Forks that delete Lithuanian keep a green gate.** The unit tests loop over the configured
   languages, the privacy test is language-neutral, the server's export text and language fallback
   come from the site's own files and default language; the fork test deletes Lithuanian and runs
@@ -337,6 +356,11 @@ forks should read **Changed** and **Removed** before pulling).
 ### Fixed
 - The English site showed notes for translators ("Adapt for your country: …") to learners in eight
   lessons.
+- Lithuanian lessons 16 to 19 put English menu names first in places ("**Saved memories**
+  (išsaugoti prisiminimai)"), and the ChatGPT and Copilot lessons said names were written in
+  English: now Lithuanian first, the screen word in brackets.
+- Unit tests no longer fail on a busy machine for want of time (30 s per test, 60 s per hook; the
+  lesson tools copy their scratch lessons once).
 - README counted eight topics with lessons; there are six (a test now compares its numbers with
   the content).
 - Lessons list with very big text on a phone: the "Steps: 10" line under a lesson no longer sticks
