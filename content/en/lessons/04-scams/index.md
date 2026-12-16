@@ -69,17 +69,17 @@ steps:
       src: media/shared/safety/call-asks-code.svg
       alt: A phone with a call from an unknown number. The caller asks for a password and card details. The red key that ends the call is circled.
     warning: The screen may show the real number of your bank. Scammers know how to fake it.
-  - title: Call the real number yourself
-    kind: read
+  - title: Save your bank's real number
+    kind: do
     text: |
       You are not sure if the call really came from your bank? End the call, then call the bank yourself.
 
-      Take the number from the back of your bank card, from your contract or from the official website.
+      Get ready now, while nobody is hurrying you. Take the number from the back of your bank card, from your contract or from the bank's official website. Type it on your phone and save it as a contact called "My bank".
 
       Do not call a number that the caller gave you, or a number written in the message.
     image:
       src: media/shared/safety/call-back.svg
-      alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone where this number is dialled.
+      alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone where this number is typed in.
   - title: '"Mum, my phone is broken"'
     kind: spot
     text: |

@@ -85,17 +85,17 @@ steps:
       src: media/shared/safety/call-asks-code.svg
       alt: Telefone – skambutis iš nepažįstamo numerio. Skambinantysis klausia slaptažodžio ir kortelės duomenų. Apibrėžtas raudonas mygtukas pokalbiui baigti.
     warning: Ekrane gali būti rodomas tikras banko numeris. Sukčiai moka jį suklastoti.
-  - title: Patys paskambinkite tikru numeriu
-    kind: read
+  - title: Išsisaugokite tikrą banko numerį
+    kind: do
     text: |
       Abejojate, ar skambino tikrai bankas? Padėję ragelį, paskambinkite jam patys.
 
-      Numerį imkite iš savo mokėjimo kortelės kitos pusės, sutarties arba oficialios svetainės.
+      Pasiruoškite dabar, kol niekas neskubina. Numerį imkite iš savo mokėjimo kortelės kitos pusės, sutarties arba oficialios banko svetainės. Surinkite jį telefone ir išsisaugokite kontaktuose pavadinimu „Mano bankas“.
 
       Neskambinkite numeriu, kurį padiktavo skambinęs žmogus arba kuris parašytas žinutėje.
     image:
       src: media/shared/safety/call-back.svg
-      alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriuo šis numeris renkamas.
+      alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris renkamas.
   - title: „Mama, sugedo mano telefonas“
     kind: spot
     text: |

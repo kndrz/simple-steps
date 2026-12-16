@@ -374,7 +374,8 @@ describe('migrate step-kinds', () => {
     // This project's lessons come back byte for byte as they are in the repository.
     for (const id of ids) expect(readFileSync(file('en', id), 'utf8'), id).toBe(now.get(id));
     const own = lessonSchema.parse(readLesson('en', '50-own', root).data);
-    expect(own.steps.map((s) => s.kind)).toEqual(own.steps.map(() => 'read'));
+    const scams = lessonSchema.parse(readLesson('en', '04-scams', root).data);
+    expect(own.steps.map((s) => s.kind)).toEqual(scams.steps.map((s) => (s.kind === 'do' ? 'do' : 'read')));
     expect(own.recipe).toBeUndefined();
     expect(migrateStepKinds(root).changed).toEqual([]);
     // A branch that has the kinds already only gets the recipe.

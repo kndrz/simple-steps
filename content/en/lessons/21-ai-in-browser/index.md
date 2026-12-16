@@ -59,13 +59,13 @@ steps:
     text: |
       Chrome and Edge now have an AI helper built in. In Edge its name is Copilot. In Chrome its name is Gemini.
 
-      Look at the top right of the browser, next to the address bar. There is a button for it (1). It opens a panel next to the page (2).
+      Look at the top right of the browser, next to the address bar. Its button (1) opens a panel next to the page (2).
 
       You talk to it as in [the lesson about your first question](lesson:05-first-ai-question). One thing is new: it can read the page you have open.
     image:
       src: media/shared/browser/ai-panel.svg
       alt: A browser window with an article. At the top right, a button with a speech bubble is circled and marked 1. On the right of the article there is a panel with a chat, marked 2.
-    tip: 'There is no such button? Then it is not offered in your country or for your account yet. The AI of the other browser may be.'
+    tip: 'No such button? Then it is not offered in your country or for your account yet. The AI of the other browser may be.'
   - title: Open it and ask about the page
     kind: do
     text: |
@@ -82,15 +82,15 @@ steps:
   - title: What it can see
     kind: read
     text: |
-      When you ask a question, the AI gets the page that you have open (1, 2). Copilot in Edge can also use your other open tabs and your browsing history.
+      When you ask a question, the AI gets the page you have open (1, 2). Copilot in Edge can also use your other open tabs and your browsing history.
 
-      All of this goes to the computers of the company that makes the AI (3). The answer is made there, not on your computer.
+      All of it goes to the computers of the company that makes the AI (3). The answer is made there, not on your computer.
 
-      So the company gets whatever is on the page. That may be a news article. It may also be your inbox or your bank balance.
+      So the company gets whatever is on the page: a news article, or your inbox and your bank balance.
     image:
       src: media/shared/browser/ai-sees.svg
       alt: 'Three things in a row, with arrows from one to the next: 1, a web page with its text marked in blue; 2, the AI panel with an eye; 3, a cloud and the computers of the company.'
-    tip: The rules for your chats are the same as in the AI app of that company. The setting that stops it learning from your chats is in your account there.
+    tip: Your chats follow the rules of that company's AI app. The setting that stops it learning from them is in your account there.
   - title: Keep it away from private pages
     kind: read
     text: |
