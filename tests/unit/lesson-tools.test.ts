@@ -121,6 +121,8 @@ describe('new-locale', () => {
       const { data, text } = readLesson('es', id, root);
       expect(data.status).toBe('draft');
       expect(data.translatedFrom).toMatchObject({ lang: 'en' });
+      // The source's checks of its country places are not the translator's.
+      expect(data.countryChecked).toBeUndefined();
       expect(r.pages.length).toBeGreaterThan(0);
       expect(text).not.toMatch(/media\/en\//);
     }

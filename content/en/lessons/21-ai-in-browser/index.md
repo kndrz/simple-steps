@@ -25,6 +25,7 @@
 id: 21-ai-in-browser
 status: published
 translatedFrom: {lang: lt, rev: 4b19e1f}
+countryChecked: [step 1 tip]
 order: 21
 group: safe
 reviewed: 2026-12-14

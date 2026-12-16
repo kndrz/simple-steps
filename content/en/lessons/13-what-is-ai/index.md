@@ -12,6 +12,7 @@
 id: 13-what-is-ai
 status: published
 translatedFrom: {lang: lt, rev: 4b19e1f}
+countryChecked: [step 9 tip]
 order: 13
 group: ai
 title: What AI is and how far to trust it

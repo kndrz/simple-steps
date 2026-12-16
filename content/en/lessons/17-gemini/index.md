@@ -25,6 +25,7 @@
 id: 17-gemini
 status: published
 translatedFrom: {lang: lt, rev: d2fa147}
+countryChecked: [step 3 warning]
 order: 17
 group: ai
 title: Start with Gemini

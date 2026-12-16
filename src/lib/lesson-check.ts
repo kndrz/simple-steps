@@ -104,10 +104,13 @@ export function rawHtml(markdown: string): string | undefined {
 }
 
 /**
- * Words a fork must replace with its own country's fact (docs/LESSONS.md, "Country facts"). The
- * English template once carried them; a published lesson never does.
+ * A fact still to write for this site's country (docs/LESSONS.md, "Country facts"): the mark
+ * `{{country}}`, the same in every language, or the English note the template once carried
+ * ("Adapt for your country"). Allowed while a lesson is a draft (src/lib/template.ts leaves the
+ * mark as it is); a published lesson never has one.
  */
-export const TEMPLATE_TEXT = /adapt (this )?for your country/i;
+export const COUNTRY_MARK = '{{country}}';
+export const TEMPLATE_TEXT = /\{\{\s*country\s*\}\}|adapt (this )?for your country/i;
 
 /**
  * Two-letter top-level domains that are used like .com, not as a country's: an outside link to
@@ -320,16 +323,17 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
         'error',
         'country',
         where,
-        '"Adapt for your country" is a note of the template: write the fact for this site\'s country, or a general one, and list the place under country: (docs/LESSONS.md#country-facts)',
+        `${COUNTRY_MARK} (or "Adapt for your country") marks a fact still to write: write the fact for this site's country, or a general one, and list the place under country: (docs/LESSONS.md#country-facts)`,
       );
     }
+    // A site of one country is a country fact: only in a place a fork knows to rewrite.
     for (const host of externalHosts(value).filter(isNationalHost)) {
       if (place && countryPlaces.has(place)) continue;
       add(
-        'warning',
+        'error',
         'country',
         where,
-        `a link to ${host}, a site of one country: put it in a tip or warning and list that place under country: (docs/LESSONS.md#country-facts)`,
+        `a link to ${host}, a site of one country, outside the places listed under country:: put it in a tip or warning and list that place there (docs/LESSONS.md#country-facts)`,
       );
     }
     const tag = rawHtml(value);
@@ -886,13 +890,23 @@ export function checkAcrossLanguages(
     }
   }
 
-  // A translation rewrites the facts of one country: a country place of its source (country:)
-  // that it still has word for word was copied, not adapted (a fork's es copy of the en template).
+  // A translation rewrites the facts of one country: each country place of its source (country:)
+  // is checked by the translator (countryChecked:, which new-locale leaves out of a copy), and one
+  // it still has word for word was copied, not adapted (a fork's es copy of the en template).
   for (const { lang, lesson } of versions) {
     const from = lesson.translatedFrom?.lang;
     const source = from && from !== lang ? versions.find((v) => v.lang === from)?.lesson : undefined;
     if (!source) continue;
+    const checked = new Set(lesson.countryChecked ?? []);
     for (const [place, about] of Object.entries(source.country ?? {})) {
+      if (!checked.has(place)) {
+        issues.push({
+          rule: 'country',
+          level: 'error',
+          where: lang,
+          message: `${place} holds a fact of one country in ${from} (${about}): rewrite it for this site's country, or in general words, then add "${place}" to countryChecked: (docs/LESSONS.md#country-facts)`,
+        });
+      }
       const mine = placeText(lesson, place)?.trim();
       if (!mine || mine !== placeText(source, place)?.trim()) continue;
       issues.push({

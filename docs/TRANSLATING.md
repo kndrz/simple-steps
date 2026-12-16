@@ -67,8 +67,12 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
 - The places listed under **`country:`** in a lesson's front matter hold facts of one country
   (`step 8 tip: where to report a scam`). Rewrite each with the facts of your country (the police
   number, the tax office's phone, free legal advice), checked with official sources, and put the
-  source in a comment at the top of the file. Keep it in the same place. `npm run lessons:check`
-  stops a published translation whose country place is still word for word its source's.
+  source in a comment at the top of the file. Keep it in the same place. Then add the place to
+  `countryChecked: [step 8 tip, …]` (next to `translatedFrom`): `npm run lessons:check` stops a
+  published translation until every place of its source is there, and one whose country place is
+  still word for word its source's. A fact you cannot write yet: put `{{country}}` there (a draft
+  shows it; a published lesson may not keep it). A link to a site of one country (a national
+  domain, a government site) goes only in such a place.
 - Quotation marks of your language: set `meta.quotes` in `locales/<lang>.json`, the opening mark
   then the closing one (“” in English, „“ in Lithuanian, «» in Spanish or French). `new-locale`
   leaves it empty, and `npm run lessons:check` fails until you fill it (with the source's marks the
@@ -125,7 +129,8 @@ translation has drifted from the original):
       `diagram:` and parts); its `alt` and `lines` are in your language.
 - [ ] Every place under `country:` (a tip, a warning, a line of the short version) holds the fact
       of **your** country (where to report a scam, a phone number), with its source in a comment at
-      the top of the file. A fact of your country that is not in the list yet: add its place.
+      the top of the file, and is listed under `countryChecked:`. A fact of your country that is
+      not in the list yet: add its place. No `{{country}}` left.
 - [ ] Examples (a first name, a dish, a word from a letter) may become ones people in your country
       know. Keep them as plain as the original.
 - [ ] A lesson with a `practice.yaml` has it in your language too: same ids and tasks, your words,

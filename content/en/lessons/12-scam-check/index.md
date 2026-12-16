@@ -2,6 +2,7 @@
 id: 12-scam-check
 status: published
 translatedFrom: {lang: lt, rev: 4b19e1f}
+countryChecked: [short 4, step 7 tip]
 order: 12
 group: safe
 title: "Is this a scam? Check a message or a call with AI"

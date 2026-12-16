@@ -24,6 +24,11 @@ describe('content placeholders', () => {
     expect(() => renderTemplate('{{operator}}', ctx)).toThrow(/unknown placeholder/);
     expect(() => renderTemplate('{{#if features.sync}}open', ctx)).toThrow(/broken placeholder/);
   });
+  it('leaves {{country}} as it is: a fact still to write, shown in a draft (lessons:check stops it in a published lesson)', () => {
+    expect(renderTemplate('Call {{country}} or {{ country }}, by {{operator.name}}.', ctx)).toBe(
+      'Call {{country}} or {{ country }}, by Ana.',
+    );
+  });
 });
 
 describe('placeholders in Markdown are HTML-escaped', () => {

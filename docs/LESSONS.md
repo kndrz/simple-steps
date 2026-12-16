@@ -514,11 +514,22 @@ country:
   the lesson has no text in.
 - **The English lesson is the template** forks copy: its country places say the fact in general
   words that hold anywhere ("Report it to the police by phone or on the police website"), never
-  "Adapt for your country". A fork that keeps English can publish it as it is.
-- **A translation rewrites them.** `lessons:check` stops a published lesson in which a country
-  place of its source (`translatedFrom`) is still word for word the source's text, and any
-  "Adapt for your country" left anywhere. A link to a site of one country (a national domain, a
-  government site) outside a listed place is a hint.
+  a note to the translator. A fork that keeps English can publish it as it is.
+- **A fact still to write:** put `{{country}}` where it goes, in any language (`Denuncia la
+  estafa en {{country}}.`). A draft shows the mark as it is; `lessons:check` and the build stop a
+  published lesson that still has one (and the old English note "Adapt for your country").
+- **A translation rewrites them, and says so.** It lists each place its source names under
+  `country:` once the translator has rewritten it for this site's country, or in general words:
+  ```yaml
+  translatedFrom: {lang: en, rev: 1a2b3c4}
+  countryChecked: [step 2 tip, step 8 tip, short 5]
+  ```
+  `new-locale` leaves `countryChecked:` out of a copy, so `lessons:check` stops a published
+  translation until every place of its source is checked, and one whose place is still word for
+  word the source's text. A place that holds a fact of this country again goes under its own
+  `country:` too; one made general does not.
+- **A link to a site of one country** (a national domain, a government site) stops a published
+  lesson outside a place listed under `country:`.
 - The list is for people and tools: the fork test rewrites exactly these places of its Spanish
   copy before it publishes it.
 
@@ -594,7 +605,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a file over the size budget | |
 | a third-party screenshot without `credit:` | |
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
-| "Adapt for your country" left anywhere; a translation whose `country:` place is word for word its source's ([country facts](#country-facts)) | a link to a site of one country (a national domain, a government site) outside a place listed under `country:` |
+| `{{country}}` (or "Adapt for your country") left anywhere; a link to a site of one country (a national domain, a government site) outside a place listed under `country:`; a translation that has not checked a `country:` place of its source (`countryChecked:`), or keeps it word for word ([country facts](#country-facts)) | |
 | a `TODO` left anywhere | |
 | `unverified:` on a published lesson, unless `allowUnverified: true` in `site.config.yaml` | the lessons with `unverified:` (where the site allows them); a drawing on a `do` or `spot` step that labels none of the two or more controls its text names in bold (no word, no number the text points to) |
 | a straight `"` or another language's quotation mark in what learners read, or a quote never closed (each language's marks: `meta.quotes` in `locales/<lang>.json`) | |

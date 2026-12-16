@@ -23,6 +23,7 @@
 id: 15-choose-ai
 status: published
 translatedFrom: {lang: lt, rev: 4b19e1f}
+countryChecked: [step 4 tip]
 order: 15
 group: ai
 title: Which AI to choose

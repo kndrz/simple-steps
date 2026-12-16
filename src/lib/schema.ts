@@ -398,10 +398,18 @@ export const lessonSchema = z
      * an office, a law, an age rule), each with what the fact is about: a fork rewrites exactly
      * these for its own country. `step 4 tip: where to report a scam`. Places: COUNTRY_PLACE.
      * Country facts go only in these places; `lessons:check` stops a translation that left one
-     * as its source has it, and any "Adapt for your country" left in a published lesson.
+     * as its source has it, and any `{{country}}` (or "Adapt for your country") left in a published lesson.
      */
     country: z
       .record(z.string().regex(COUNTRY_PLACE, 'a place: title, summary, short <n>, step <n> tip or step <n> warning'), z.string().min(1))
+      .optional(),
+    /**
+     * A translation (translatedFrom): the places its source lists under country: that the
+     * translator has rewritten for this site's country, or in general words. `lessons:check`
+     * stops a published translation until every one is here; new-locale leaves it out of a copy.
+     */
+    countryChecked: z
+      .array(z.string().regex(COUNTRY_PLACE, 'a place: title, summary, short <n>, step <n> tip or step <n> warning'))
       .optional(),
     steps: z.array(stepSchema).default([]),
   })

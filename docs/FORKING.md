@@ -99,7 +99,7 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    name scammers use, where to report a scam, who answers questions about invoices, free legal
    advice, which sign-in codes never go into a chat, from what age each AI app may be used; the
    English template says it in general words, and `lessons:check` stops a published translation
-   that keeps them word for word), the
+   that keeps them word for word, or does not list each under `countryChecked:` once rewritten), the
    examples in lessons 8 to 12 a tradesperson in your country would recognise, the button names
    in lessons 16 to 19 (as the AI apps show them in your language), and
    `footer.notAffiliated` in `locales/es.json` (the companies your lessons mention). Each lesson's

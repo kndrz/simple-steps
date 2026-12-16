@@ -539,14 +539,19 @@ describe('lesson checks', () => {
 
   it('country facts: no template note left; a site of one country only in a place listed under country:', () => {
     const withTip = (tip: string, country?: Record<string, string>) => lesson({ country }, { tip });
-    // "Adapt for your country" is a note for a fork, never text for learners.
+    // {{country}} marks a fact still to write, in any language; the English note of old templates too.
+    expect(rules(withTip('{{country}}'))).toEqual(['country']);
+    expect(rules(withTip('Denuncia la estafa: {{ country }}.'))).toEqual(['country']);
     expect(rules(withTip('Adapt for your country: say where to report a scam.'))).toEqual(['country']);
     expect(rules(lesson({ summary: 'Spot scams. (adapt this for your country)' }))).toEqual(['country']);
-    // A link to a national or government site is a hint outside a country place, fine inside one.
+    // While a lesson is a draft it is a reminder, not an error.
+    expect(forStatus(run(withTip('{{country}}')), 'draft').map((i) => `${i.level} ${i.rule}`)).toEqual(['warning country']);
+    // A link to a national or government site stops a published lesson outside a country place, fine inside one.
     const police = 'Report it on [the police website](https://www.epolicija.lt).';
-    expect(rules(withTip(police), 'warning')).toEqual(['country']);
+    expect(rules(withTip(police))).toEqual(['country']);
+    expect(rules(withTip(police, { 'step 1 tip': 'where to report a scam' }))).toEqual([]);
     expect(rules(withTip(police, { 'step 1 tip': 'where to report a scam' }), 'warning')).toEqual([]);
-    expect(rules(lesson({}, { text: 'Read [the advice](https://www.gov.uk/x).' }), 'warning')).toEqual(['country']);
+    expect(rules(lesson({}, { text: 'Read [the advice](https://www.gov.uk/x).' }))).toEqual(['country']);
     // A place that does not exist is refused by the schema.
     expect(() => withTip('x', { 'step 9 tip': 'x' })).toThrow(/no text there/);
     expect(() => withTip('x', { 'step 1 text': 'x' })).toThrow(/a place/);
@@ -568,9 +573,10 @@ describe('lesson checks', () => {
 
   it('across languages: a translation rewrites the country facts of its source', () => {
     const country = { 'step 1 tip': 'where to report a scam', summary: 'the national office' };
+    const countryChecked = ['step 1 tip', 'summary'];
     const en = lesson({ country, summary: 'Report it to the office.' }, { tip: 'Call the police.' });
     const copy = lesson(
-      { country, summary: 'Report it to the office.', translatedFrom: { lang: 'en', rev: 'abc1234' } },
+      { country, countryChecked, summary: 'Report it to the office.', translatedFrom: { lang: 'en', rev: 'abc1234' } },
       { tip: 'Call the police.' },
     );
     const found = checkAcrossLanguages([
@@ -581,8 +587,21 @@ describe('lesson checks', () => {
       ['error', 'es', 'step 1 tip'],
       ['error', 'es', 'summary'],
     ]);
+    // Each country place of the source is checked by the translator, by name: a new copy has none.
+    const unchecked = lesson(
+      { country, summary: 'Denúncialo a la oficina.', translatedFrom: { lang: 'en', rev: 'abc1234' }, countryChecked: ['summary'] },
+      { tip: 'Llama al 091.' },
+    );
+    expect(
+      checkAcrossLanguages([
+        { lang: 'en', lesson: en },
+        { lang: 'es', lesson: unchecked },
+      ])
+        .filter((i) => i.rule === 'country')
+        .map((i) => [i.level, i.where, i.message.split(' holds ')[0]]),
+    ).toEqual([['error', 'es', 'step 1 tip']]);
     const adapted = lesson(
-      { country, summary: 'Denúncialo a la oficina.', translatedFrom: { lang: 'en', rev: 'abc1234' } },
+      { country, countryChecked, summary: 'Denúncialo a la oficina.', translatedFrom: { lang: 'en', rev: 'abc1234' } },
       { tip: 'Llama al 091.' },
     );
     expect(

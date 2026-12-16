@@ -8,7 +8,8 @@
  *   and meta.quotes and meta.letters left empty: the translator writes the language's own
  *   (lessons:check fails until then; copied, the checks would hold Spanish to English marks);
  * - content/es/ from content/en/: every lesson becomes `status: draft` with
- *   `translatedFrom: { lang: en, rev: <commit> }`, its picture paths point at media/es/ and
+ *   `translatedFrom: { lang: en, rev: <commit> }` and no `countryChecked:` (the translator checks
+ *   each country place of the source), its picture paths point at media/es/ and
  *   third-party/es/; every page (privacy, terms …) becomes `status: draft` too; other files are
  *   copied as they are: groups.yaml (the tracks), levels.yaml (the levels and the AI ladder),
  *   skills.yaml (the skill names), words.txt and the emails; translate their words, keep the ids;
@@ -112,6 +113,9 @@ export function newLocale(lang: string, from = 'en', root = '.'): NewLocaleResul
     // Without a commit to point at, the copy must not keep the source's own translatedFrom
     // (the English template says it came from Lithuanian; this copy comes from English).
     if (!rev) text = text.replace(/^translatedFrom:.*\n(?:[ \t]+.*\n)*/m, '');
+    // The source's country places are facts of the source's country until the translator checks
+    // each one (lessons:check lists them): the copy keeps none of the source's own checks.
+    text = text.replace(/^countryChecked:.*\n(?:[ \t]+.*\n)*/m, '');
     writeFileSync(file.path, retargetMedia(text, from, lang));
     result.lessons.push(id);
   }

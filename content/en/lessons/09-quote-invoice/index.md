@@ -2,6 +2,7 @@
 id: 09-quote-invoice
 status: published
 translatedFrom: {lang: lt, rev: 4b19e1f}
+countryChecked: [short 5, step 7 tip]
 order: 9
 group: work
 title: Write a price quote or invoice text for a client with AI

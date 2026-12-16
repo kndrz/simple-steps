@@ -5,6 +5,9 @@
  *   {{#if features.progressSync}}…{{else}}…{{/if}}
  *   {{#unless operator.companyCode}}…{{/unless}}
  * An unknown placeholder fails the build, so a fork can't ship "{{operator.nmae}}".
+ * One mark stays as it is: {{country}}, a fact a translator still has to write for their country
+ * (docs/LESSONS.md#country-facts). A draft shows it; lessons:check and the build stop a published
+ * lesson that still has it.
  * For Markdown/HTML output pass `{ escapeHtml: true }`: values are HTML-escaped, so a config
  * value can never become markup.
  */
@@ -42,14 +45,15 @@ export function renderTemplate(
     const pick = truthy(value) === (kind === 'if') ? yes : no;
     out = out.slice(0, m.index) + pick + out.slice(m.index + whole.length);
   }
-  out = out.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_, path: string) => {
+  out = out.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (whole, path: string) => {
+    if (path === 'country') return whole;
     const value = lookup(ctx, path);
     if (value === undefined || (typeof value === 'object' && value !== null)) {
       throw new Error(`${source}: unknown placeholder "{{${path}}}"`);
     }
     return escapeValues ? escapeHtml(String(value)) : String(value);
   });
-  const left = out.match(/\{\{[^}]*\}\}/);
+  const left = out.match(/\{\{(?!\s*country\s*\}\})[^}]*\}\}/);
   if (left) throw new Error(`${source}: broken placeholder "${left[0]}"`);
   return out;
 }

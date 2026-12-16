@@ -120,7 +120,10 @@ if (!/es {2}locales\/es\.json: meta\.quotes is ""/.test(copied) || !/es {2}local
   console.error(`fork-test: lessons:check let a language without meta.quotes / meta.letters through:\n${copied.slice(0, 2000)}`);
   process.exit(1);
 }
-if (!/es\/04-scams .*step 2 tip is word for word the one of en .*\[country\]/.test(copied)) {
+if (
+  !/es\/04-scams .*step 2 tip is word for word the one of en .*\[country\]/.test(copied) ||
+  !/es\/04-scams .*step 2 tip holds a fact of one country in en .*countryChecked.*\[country\]/.test(copied)
+) {
   console.error(`fork-test: lessons:check let a published copy of an English country fact through:\n${copied.slice(0, 2000)}`);
   process.exit(1);
 }
@@ -153,18 +156,21 @@ for (const id of readdirSync(join(work, 'content/es/lessons'))) {
     writeFileSync(file, readFileSync(file, 'utf8').replaceAll('“', '«').replaceAll('”', '»'));
   }
 }
-// ...so the translator rewrites every place a lesson lists under country:, here with one made-up fact.
+// ...so the translator rewrites every place a lesson lists under country:, here with one made-up fact,
+// and says so for each place (countryChecked:).
 const fact = 'En España: llama al 091 o denúncialo en la web de la Policía Nacional.';
 for (const id of readdirSync(join(work, 'content/es/lessons'))) {
   const file = join(work, 'content/es/lessons', id, 'index.md');
   const [, front = '', body = ''] = readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? [];
   const doc = parseDocument(front);
-  for (const place of Object.keys(doc.toJS().country ?? {})) {
+  const places = Object.keys(doc.toJS().country ?? {});
+  for (const place of places) {
     const [, n, field] = place.match(/^(?:short|step) (\d+)(?: (tip|warning))?$/) ?? [];
     if (place === 'title' || place === 'summary') doc.set(place, fact);
     else if (field) doc.setIn(['steps', Number(n) - 1, field], fact);
     else if (n) doc.setIn(['short', Number(n) - 1], fact);
   }
+  if (places.length) doc.set('countryChecked', doc.createNode(places, { flow: true }));
   writeFileSync(file, `---\n${doc.toString({ lineWidth: 0, flowCollectionPadding: false })}---\n${body}`);
 }
 for (const name of readdirSync(join(work, 'content/es/pages'))) {
