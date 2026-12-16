@@ -214,6 +214,21 @@ forks should read **Changed** and **Removed** before pulling).
   on "My progress" the whole lesson card is the link; every link and button is at least 44 × 44px
   (tested on every kind of page); learner pictures are line drawings instead of emoji (stored
   emoji still show the same picture); one `h1` per page.
+- **Small phones and longer languages (second phone review, 2026-12-16).** The first screen of a
+  step now holds from the first iPhone SE (320 × 568) up and in a made-up language whose words are
+  40% longer: the two top keys keep one row, Back / Next stand side by side in a bar no taller than
+  80px. A key that does not fit gives up its words, never its place (`src/scripts/squeeze.ts`). On
+  a short phone the parts above the picture sit closer and "Step 3 of 8" is left to the stones; a
+  window around marks takes the shape of its box (no grey bars) and holds every mark with 24px
+  around it; the picture's trademark line moved under the step's text. Home on a phone: a smaller
+  headline and "Start here" right under it. `tests/e2e/fold.spec.ts` checks five phone sizes in
+  every language ([docs/DESIGN.md](docs/DESIGN.md#screens)).
+- **"Skip this step"** (forks: translate `player.skip` and `player.skipHint`): the plain key under
+  the tick said "Next", right under a lesson's "press **Next**" (an app's key). A unit test now
+  compares each step's bold button names with the keys that step shows.
+- **My progress counts the ticks** (forks: translate `progress.started`, `progress.ticked` and
+  `progress.reachedEnd`; English `progress.done` now says "Finished"): "Done: 2 of 5" counts the
+  ticked steps to do. A lesson is "Finished" only when all of them are ticked, else "Reached the end".
 - **README for contributors**: a visual hero (five phone screens, English), badges, a "no code needed"
   contribution table, a docs index and the project's promise up front. The good first issues are now
   real issues (#2 to #9, label `good first issue`), with a pinned call for translators and country
@@ -325,6 +340,14 @@ forks should read **Changed** and **Removed** before pulling).
 - A lesson whose `needs:` switch is off on the site (e.g. logging in) was still on home, in the
   lists and in the sitemap. Its own address still opens, with a plain note.
 - Wide screens: Back / Next cut the top of the "I did it" tick in two; it now starts whole below them.
+- Wide screens: a step's text stood under its picture instead of beside it.
+- Browser Back after "I did it, next" showed the step unticked, although the tick was saved.
+- The table on the privacy page was 20px too wide at 320px: on a narrow phone its rows now stack,
+  each value under its column's name (every page is checked at 320px now).
+- Home and the "not found" page had a second `h1` in their HTML (inside a template).
+- Learners saved as emoji are now stored as the name of their picture (read once and written back).
+- A step picture's link was named by its whole description; now by what it does ("Show the whole
+  picture"), the description is read as its description.
 
 ## [0.1.0] - 2026-12-14
 

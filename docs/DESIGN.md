@@ -146,8 +146,9 @@ idea with nothing to press is the only exception.
 
 - Radius grows with size: `--r-1` 8px (tick box), `--r-2` 15px (keys, notes, pictures), `--r-3` 25px (cards, dialogs).
 - Key outline `--bw` 2.5px, bottom edge `--edge` 5px.
-- **Targets:** keys at least 64px tall (`--target`), Back / Next 72px, the home key 92px, menu and
-  footer links 60px, any link in a list at least 48px. Tests fail below 48px.
+- **Targets:** keys at least 64px tall (`--target`), Back / Next 72px (64px on a phone, in a bar
+  no taller than 80px), the home key 92px, menu and footer links 60px, the player's two top keys
+  56px (48px on a phone), any link in a list at least 48px. Tests fail below 48px.
 - Space scale `--s-1..8` (5 to 90px). Related things sit close, groups are far apart.
 
 ## Motion
@@ -211,25 +212,46 @@ word next to them is the name.
   step title, then the picture or video, the text, tips, and the "I did it" tick. On a step with a
   Try it screen the screen takes the picture's place, right under the title, and the step's own
   picture (if any) follows the text: on a phone the thing to act on is on the first screen.
-- **The first screen of a phone** (393 × 727 and bigger) shows, without scrolling, the title, the
-  top of the picture (or the Try it task and the top of its screen) and the first line of the text,
-  all above Back / Next. When the text would fall under the keys, the picture gets just that much
-  smaller (never under 96px; `src/scripts/fit.ts`). `tests/e2e/fold.spec.ts` walks every step of
-  every lesson in every language at 393 × 727 and 412 × 915.
+- **The first screen of a phone** (from the first iPhone SE, 320 × 568, up) shows, without
+  scrolling, the title, the picture (or the Try it task and the top of its screen) and the first
+  line of the text, all above Back / Next. When the text would fall under the keys, the picture
+  gets just that much smaller: never under 160px, on a short phone (under 700px) a window around
+  marks 140px and a whole picture or clip 120px (`src/scripts/fit.ts`). A short phone also sets the
+  parts above the picture closer, the title smaller, and leaves "Step 3 of 8" to the stones (screen
+  readers still hear it). The trademark line of a step's picture stands under the step's text, so
+  the text starts right under the picture.
+- **Sizes and languages it must hold** (`tests/e2e/fold.spec.ts`): every step of every lesson in
+  every language at 320 × 568, 360 × 740, 375 × 667, 393 × 727 and 412 × 915, and once more at
+  360 × 740 in a made-up language whose words are 40% longer than English (the test makes it from
+  `locales/en.json`): a German or Finnish fork must fit too. **Rule: no layout may depend on the
+  length of a language's words.** Measure, don't guess: a row of keys that must stay one row gives
+  up words, one key at a time, until it fits (`src/scripts/squeeze.ts`): "Lessons" and Back keep
+  only their icon first, then "Stuck?", and the amber key drops its arrow; their words stay for
+  screen readers. With very big text the keys get their words back and take two rows instead.
 - **Back / Next always in the same place**: stuck to the bottom of the screen on a phone, at the
   bottom of the text column on a wide screen. Next is amber and wider. They are plain links, so
   they work without JavaScript and with the browser's own Back button. On a step to do
   (`kind: do`) the amber key says **"I did it, next"** (last step: "I did it, finish"): it ticks
-  the step and goes on. A plain "Next" under the tick goes on without ticking. Steps to read or to
-  spot keep "Next". The keys never cut the tick in two: a tick that would peek out from under them
-  starts just below their top edge.
+  the step and goes on. **"Skip this step"** under the tick goes on without ticking (screen readers
+  hear "Goes on without ticking this step."). It is not called "Next": lessons ask to press an
+  app's own **Next** right above it, and the learner pressed ours. A unit test compares every
+  step's bold button names with the words of the keys that step shows (`tests/unit/nav-words.test.ts`).
+  Steps to read or to spot keep "Next". The keys never cut the tick in two: a tick that would peek
+  out from under them starts just below their top edge. Browser Back to a step shows its tick as
+  saved (the page is read again when the browser shows it from its memory).
 - Picture: the whole picture is a key with the words "Make the picture bigger". It opens full
   screen with Smaller / Bigger / Close keys (no pinching needed) and scrolls with one finger.
   **On a phone** a screenshot shrinks to a third and its words to 6 to 8px, so a picture with marks
   shows a window around them instead, about twice as big (`src/lib/crop.ts`; the marks are found
   in the pixels, `capture/picture-marks.json`). The key then says "Show the whole picture" and
   opens all of it. A picture whose marks cover nearly all of it shows whole. It is an `<svg>`
-  window on the same file: no script, no second download.
+  window on the same file: no second download. Without JavaScript the window has the picture's
+  shape; with it, the window takes the shape of the box the phone gives it, so a low box shows a
+  wider strip around the same marks, never a small picture between grey bars. Every mark stays
+  whole with 24px of the picture around it (an arrow's head is wider than its box in the marks
+  file), and on the small phones each mark is at least 24px on the screen (a test). Under 360px the
+  picture goes from edge to edge. The link is named by what it does ("Show the whole picture");
+  the picture's description is its description, not part of its name.
 - Video: never starts by itself, captions on by default, a big Play / Pause key and "Show me again".
   The browser's own controls stay as the fallback without JavaScript.
 - "I did it": a paper-list tick, remembered per learner, answered with one plain word ("Good.").
@@ -304,12 +326,18 @@ two links with their icons: "Where do I start?" and "Lessons by level". No pictu
 are the content. Without a start question "Start here" opens the first lesson of the level path.
 With progress, the giant key becomes "Continue" and says which lesson and step. On a shared device
 home first asks "Who is learning?"; that question is then the page's heading. Every page has
-exactly one `h1` (an axe pass checks it on every page).
+exactly one `h1` (an axe pass checks it on every page; a test counts them in the HTML too, so a
+part kept in a `<template>` holds an `h2 data-h1` that becomes the `h1` when it is shown). On a
+phone the headline is smaller and the giant key comes right under it, before the line about who
+it is for: "Start here" is on the first screen at every phone size in every language (a test).
 
 **Site menu** (every page but the player): the site name, then three equal tabs, Home, Lessons and
 My progress. On a phone they share one row under the name, icon above the word, so the header
 takes two rows at 360px in every language (a test). **My progress** (`/progress/`): each lesson is
-a card like a key, and the whole card is its link. Every link and button is at least 44 × 44px
+a card like a key, and the whole card is its link. It says how far the learner is in ticks:
+"Done: 2 of 5" counts the steps to do they ticked on their device. A lesson is "Finished" only when
+every one is ticked; pressing Finish before that is "Reached the end" (a lesson without steps to
+do is finished at its end). The lists and "Continue" still treat the end as the end. Every link and button is at least 44 × 44px
 (a link inside a sentence is the one exception); a test presses its way through every kind of page
 at 360px. **Not found:** a wrong address answers in the language of the address (`/en/…` in
 English), its menu and footer too.
@@ -643,6 +671,15 @@ a long lesson took two rows, the menu three rows, the progress links were 31px t
 found" page under `/en/` was Lithuanian, a switched-off lesson was still listed, home had two
 `h1`, the learner pictures were emoji, and on a laptop the keys cut the tick in two.
 <img src="review/phone-first-screen-2026-12-16.webp" alt="Six phone screens, each before and after: two lesson steps whose first screen now holds the first line of the text and the key I did it, next; a Try it step with its task above the practice screen; My progress with whole cards as links and the menu as one row of tabs; the not-found page under /en/ in English; a screenshot step with a bigger window around its marks and the key Show the whole picture." width="800">
+
+**Small phones and long words, round 2 (2026-12-16):** twelve points, all fixed, each with a
+test. In Lithuanian the two top keys took two rows and Back / Next a 201px bar; now one row each
+and a bar of at most 80px on five phones from 320 × 568 up, in every language and in a made-up one
+with 40% longer words. The window around the marks was 96px tall on an iPhone SE and cut words and
+arrow tails: it now takes the shape of its box, 140px and up, with whole marks and a margin. The
+plain key under the tick is "Skip this step", My progress counts the ticks, Back shows the tick,
+home's headline and "Start here" fit the first screen, the privacy table fits 320px.
+<img src="review/small-phones-2026-12-16.webp" alt="Four phone screens in Lithuanian at 375 by 667, each before and after: two lesson steps whose top keys now share one row and whose picture and first line of text fit above Back and Next; home with the headline in four lines and the Start here key on the first screen; a screenshot window on an iPhone SE that grew from a thin strip to a big view around the mark and its whole arrow." width="800">
 
 ## Library candidates (reusable patterns from this project)
 
