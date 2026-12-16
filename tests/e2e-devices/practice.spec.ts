@@ -6,7 +6,19 @@
  */
 import { expect, test, type Page } from '@playwright/test';
 import { axe, scrollsSideways, t } from './helpers';
-import { cutOff, doFirst, doRight, feedback, feedbackText, part, ready, says, smallTargets, tasksOf } from '../e2e/practice-helpers';
+import {
+  cutOff,
+  doFirst,
+  doRight,
+  feedback,
+  feedbackText,
+  offView,
+  part,
+  ready,
+  says,
+  smallTargets,
+  tasksOf,
+} from '../e2e/practice-helpers';
 
 const store = 'lessons/950-practice-store/1/';
 const home = 'lessons/951-practice-home/1/';
@@ -95,6 +107,7 @@ for (const path of [store, home, settings]) {
       const tasks = await tasksOf(page);
       for (const [i, task] of tasks.entries()) {
         expect(await axe(page), `task ${i + 1}`).toEqual([]);
+        expect(await offView(page, task), `task ${i + 1}: what it names is on view`).toEqual([]);
         await doRight(page, task);
       }
       expect(await axe(page), 'the end').toEqual([]);

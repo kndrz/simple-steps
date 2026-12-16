@@ -459,7 +459,7 @@ The screens, their parts (what a task may name besides the ids in `words:`) and 
 |---|---|---|---|---|
 | `browser` | back, address, reload, menu, link ids | address | the page ids | `pages:` id, address, title, lines, links |
 | `search` | back, address, search-box, search-button, result ids | address, search-box | home, results, page | address, placeholder, button, results (an ad has `ad:`, its label) |
-| `app-store` | search-box, search-button, open, app ids (their Install key) | search-box | home, results, installing, installed, opened | store, placeholder, install, open, installing, apps (icon, maker, `ad:`) |
+| `app-store` | search-box, open, app ids (their Install key) | search-box | home, results, installing, installed, opened | store, placeholder, install, open, installing, apps (icon, maker, `ad:`) |
 | `phone-home` | app ids | none | home, opened | time, apps (2 to 16, each with an icon) |
 | `settings` | back, row ids (a row with `switch:` flips when it is the right answer) | none | the page ids | `pages:` id, title, rows (icon, value, switch) |
 
@@ -478,7 +478,9 @@ A screen shows the state of the item pressed last (the recipe opened, the app in
   They open as a page from the lesson's end (`/lessons/<id>/check/`); each answer unfolds "Right."
   or "Not this one." and `why:`. No score.
 - **Rules** (`lessons:check` rule `practice` and the build refuse the rest): the step exists and is a `do` step, a task
-  names parts and states the screen has, typing goes into a field, a choice has a right and a wrong
+  names parts and states the screen has, what it names (its target, its `wrong:` parts) is on view
+  in the state it is asked in (its `show:`, or the one of the task before: a result is on view in
+  `results`, not on `home`), typing goes into a field, a choice has a right and a wrong
   answer; fewer or more than 2 to 3 questions is a hint. Every language has the same `practice.yaml`
   apart from the words (rule `structure`).
 - **Not in v1:** a mock AI chat box and pressable spots over other companies' screenshots

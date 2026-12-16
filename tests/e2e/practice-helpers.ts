@@ -48,6 +48,13 @@ export async function says(page: Page, key: string): Promise<string> {
 /** A part of the screen as it is on view now (a part may be drawn in several states). */
 export const part = (page: Page, id: string): Locator => page.locator(`[data-try-screen] [data-part="${id}"]:visible`).first();
 
+/** Parts the task names (its targets, its wrong parts with their own words) that are not on view now. */
+export async function offView(page: Page, task: TaskData): Promise<string[]> {
+  const off: string[] = [];
+  for (const id of [...task.target, ...task.wrong]) if (!(await part(page, id).count())) off.push(id);
+  return off;
+}
+
 /** Parts on view now that are not the answer to the task. */
 export async function wrongParts(page: Page, task: TaskData): Promise<string[]> {
   const ids = await page

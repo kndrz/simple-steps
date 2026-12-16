@@ -73,7 +73,7 @@ export type Screen = (typeof SCREENS)[number];
 export const SCREEN_PARTS: Record<Screen, { parts: readonly string[]; fields: readonly string[] }> = {
   browser: { parts: ['back', 'address', 'reload', 'menu'], fields: ['address'] },
   search: { parts: ['back', 'address', 'search-box', 'search-button'], fields: ['address', 'search-box'] },
-  'app-store': { parts: ['search-box', 'search-button', 'open'], fields: ['search-box'] },
+  'app-store': { parts: ['search-box', 'open'], fields: ['search-box'] },
   'phone-home': { parts: [], fields: [] },
   settings: { parts: ['back'], fields: [] },
 };
@@ -319,6 +319,23 @@ export const tryItSchema = tryItShape.superRefine((t, ctx) => {
     }
   }
   state(['done', 'show'], t.done.show);
+  // What a task asks for is on view while it is asked (in the state it shows, or the one before):
+  // a target or a wrong part that a state hides cannot be pressed.
+  const asked = taskStates(t);
+  for (const [i, task] of t.tasks.entries()) {
+    const now = asked[i] ?? '';
+    if (task.do === 'choose' || !states.has(now)) continue;
+    const seen = partsInState(t, now);
+    const named = task.do === 'tap' ? [...[task.target].flat(), ...Object.keys(task.wrong ?? {})] : [task.target];
+    for (const id of named.filter((id) => parts.has(id) && !seen.includes(id))) {
+      const there = [...states].find((s) => partsInState(t, s).includes(id));
+      ctx.addIssue({
+        code: 'custom',
+        path: ['tasks', i, 'show'],
+        message: `"${id}" is not on view while this task is asked: the ${t.screen} screen shows "${now}" (${seen.join(', ') || 'nothing to press'})${there ? `; add show: ${there}` : ''}`,
+      });
+    }
+  }
 });
 
 /** Ids written in `words:` that are parts a task can name: links, results, apps, settings rows. */
@@ -334,6 +351,39 @@ export function screenItems(t: TryIt): string[] {
     case 'settings':
       return t.words.pages.flatMap((p) => p.rows.map((r) => r.id));
   }
+}
+
+/**
+ * The parts a learner sees, and can press, while the screen is in `state`: what the components in
+ * src/components/practice/ draw there (the bar of a browser in every state). A task's target and
+ * its `wrong:` parts must be among them (lessons:check; tests/e2e/practice.spec.ts checks the
+ * real screens).
+ */
+export function partsInState(t: TryIt, state: string): string[] {
+  switch (t.screen) {
+    case 'browser':
+      return ['back', 'address', 'reload', 'menu', ...(t.words.pages.find((p) => p.id === state)?.links.map((l) => l.id) ?? [])];
+    case 'search': {
+      const box = ['search-box', 'search-button'];
+      if (state === 'home') return ['back', 'address', ...box];
+      if (state === 'results') return ['back', 'address', ...box, ...t.words.results.map((r) => r.id)];
+      return ['back', 'address'];
+    }
+    case 'app-store':
+      if (state === 'home') return ['search-box'];
+      if (state === 'results') return ['search-box', ...t.words.apps.map((a) => a.id)];
+      return state === 'installed' ? ['open'] : [];
+    case 'phone-home':
+      return state === 'home' ? t.words.apps.map((a) => a.id) : [];
+    case 'settings':
+      return ['back', ...(t.words.pages.find((p) => p.id === state)?.rows.map((r) => r.id) ?? [])];
+  }
+}
+
+/** The state each task is asked in: its `show:`, else the one before it (the first state at the start). */
+export function taskStates(t: TryIt): string[] {
+  let state = screenStates(t)[0] ?? '';
+  return t.tasks.map((task) => (state = task.show ?? state));
 }
 
 /** The states a task can show: the fixed ones, or the pages written in `words:`. The first is where the screen starts. */

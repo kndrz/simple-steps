@@ -8,7 +8,16 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { checkAcrossLanguages, checkLesson, practiceShape, type CheckContext } from '../../src/lib/lesson-check';
-import { PRACTICE_ICONS, SCREEN_PARTS, SCREENS, practiceSchema, screenStates, type Practice } from '../../src/lib/practice';
+import {
+  PRACTICE_ICONS,
+  partsInState,
+  SCREEN_PARTS,
+  SCREENS,
+  practiceSchema,
+  screenStates,
+  taskStates,
+  type Practice,
+} from '../../src/lib/practice';
 import { distance, judge, normalise, typosAllowed } from '../../src/lib/practice-match';
 import { lessonSchema, type Lesson } from '../../src/lib/schema';
 import { contentLangs, lessonIds, practiceFile, practiceText } from '../../scripts/lib/lessons';
@@ -120,11 +129,30 @@ describe('practice.yaml schema', () => {
   });
 
   it('a task presses a part the screen has, or an item of its words', () => {
-    const task = (target: unknown) => practice({}, { tasks: [{ ...practice().try.tasks[0], target }] });
+    const task = (target: unknown, show = 'home') => practice({}, { tasks: [{ ...practice().try.tasks[0], target, show }] });
     expect(ok(task('search-button'))).toBe(true);
-    expect(ok(task('veg'))).toBe(true);
+    expect(ok(task('veg', 'results'))).toBe(true);
     expect(problems(task('reload')).join()).toMatch(/reload/);
-    expect(ok(task(['veg', 'nothing']))).toBe(false);
+    expect(ok(task(['veg', 'nothing'], 'results'))).toBe(false);
+  });
+
+  it('what a task names is on view in the state it is asked in (its show:, or the one before)', () => {
+    const data = practice();
+    expect(taskStates(practiceSchema.parse(data).try!)).toEqual(['home', 'home', 'results']);
+    // Without show: results, the third task would ask for a result on the search page itself.
+    const tasks = data.try.tasks.map((t, i) => (i === 2 ? { ...t, show: undefined } : t));
+    expect(problems(practice({}, { tasks }))).toEqual([
+      '"veg" is not on view while this task is asked: the search screen shows "home" (back, address, search-box, search-button); add show: results',
+      '"ad" is not on view while this task is asked: the search screen shows "home" (back, address, search-box, search-button); add show: results',
+    ]);
+    // A results page has its box, but the page a result opens has only the bar.
+    const t = practiceSchema.parse(data).try!;
+    expect(partsInState(t, 'results')).toEqual(['back', 'address', 'search-box', 'search-button', 'ad', 'veg']);
+    expect(partsInState(t, 'page')).toEqual(['back', 'address']);
+    // Every part on view is a part of the screen or an item of its words.
+    for (const state of screenStates(t)) {
+      for (const id of partsInState(t, state)) expect([...SCREEN_PARTS.search.parts, 'ad', 'veg']).toContain(id);
+    }
   });
 
   it('a wrong part with its own words is a part too', () => {

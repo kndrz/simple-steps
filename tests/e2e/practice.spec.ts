@@ -14,6 +14,7 @@ import {
   feedback,
   feedbackText,
   input,
+  offView,
   part,
   practicePages,
   ready,
@@ -232,6 +233,7 @@ for (const path of tries) {
         const tasks = await tasksOf(page);
         for (const [i, task] of tasks.entries()) {
           await check(`${size}, task ${i + 1}`);
+          expect(await offView(page, task), `${size}, task ${i + 1}: what it names is on view`).toEqual([]);
           await doRight(page, task);
         }
         await check(`${size}, the end`);
