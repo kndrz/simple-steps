@@ -9,9 +9,8 @@ minutes: 15
 recipe: stay-safe
 level: start
 teaches: [spot-scam]
-# Translating: steps 2, 7 and 8 have a tip that starts with "Adapt for your country". Replace each
-# one with the facts of your country (who scammers pretend to be, the app people confirm payments
-# with, where to report a scam). Check them with official sources and list the sources here.
+# Translating: the tips of steps 2, 7 and 8 hold facts of one country (country: below). Rewrite each
+# with the facts of your country, check them with official sources and list the sources here.
 short:
   - The message hurries you, scares you or promises money? Stop. That is the main sign of a scam.
   - Do not press links in messages you did not expect, about parcels, fines or blocked accounts.
@@ -26,6 +25,11 @@ explain:
     - 'In a hurry, they want something small first: a payment, a code.'
     - The cap and the parcel prove nothing. Anyone can get them.
     - Keep your key. Shut the door, then call the company yourself.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 2 tip: the delivery companies and offices whose names scammers use
+  step 7 tip: the app people sign in and confirm payments with, and its codes
+  step 8 tip: 'where to report a scam: the police number and website, the office for fake messages'
 steps:
   - title: Three signs of a scam
     kind: read
@@ -51,7 +55,7 @@ steps:
     image:
       src: media/shared/safety/scam-message.svg
       alt: A message on a phone. The number 1 marks an unknown sender, 2 marks a line with a clock, 3 marks a blue link with a red cross next to it.
-    tip: 'Adapt for your country: name the parcel companies and public offices whose names scammers use most often. None of them asks for card details or codes in a message.'
+    tip: Scammers often use the names of the post office, delivery companies and the tax office. None of them asks for card details or codes in a message.
     warning: The same kind of message can come in the name of a bank, the tax office or an electricity company. The rule is the same. Do not press the link.
   - title: A call "from the bank" or "from the police"
     kind: spot
@@ -110,7 +114,7 @@ steps:
     image:
       src: media/shared/safety/confirm-request.svg
       alt: A phone with a screen for typing a PIN code and a large question mark next to it. The cancel key with a cross is circled.
-    tip: 'Adapt for your country: name the app people use to confirm sign-ins and payments. Say what each of its codes is for. Neither a bank nor the police ever ask for these codes.'
+    tip: Such requests come from the app you sign in and confirm payments with, for example your bank's app. Neither a bank nor the police ever ask for its codes.
     warning: When you type the PIN code, you confirm what another person asked for. It may be too late to cancel afterwards.
   - title: If you have already paid or said a code
     kind: read
@@ -125,6 +129,6 @@ steps:
     image:
       src: media/shared/safety/act-fast.svg
       alt: 'Three steps: 1, a call to the bank; 2, a call to the police; 3, an old key is replaced with a new one.'
-    tip: 'Adapt for your country: give the police number and the police website for reports. Add the national centre that takes reports about fake messages and websites.'
+    tip: Report it to the police by phone or on the police website. Many countries also have a national cyber security centre that takes reports about fake messages and websites.
 ---
 Scammers are not stupid, and anybody can be tricked. This lesson shows how they work and what to do then.

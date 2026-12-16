@@ -34,6 +34,10 @@ explain:
     - 'Jis parodo: čia mokestis, čia terminas, čia bauda už vėlavimą.'
     - Jis gali parodyti ne tą eilutę ar kurią praleisti. Kiekvieną punktą susiraskite patys.
     - Rašiklis – jūsų rankoje. Dėl paskolos ar būsto pasiimkite kartu ir teisininką.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 1 tip: the personal code (asmens kodas), 11 digits next to the name
+  step 7 tip: free legal advice from the municipality
 steps:
   - title: Uždenkite asmens duomenis
     kind: do

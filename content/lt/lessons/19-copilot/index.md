@@ -35,7 +35,6 @@
 #   pictures are drawings of Copilot's own layout without its words (public/media/shared/copilot/).
 #   Where the settings and your name sit is drawn as in the app before the renewal: check it on a
 #   real screen (capture/manual/ai-providers.md).
-# Country: step 3 warning (the national e-ID codes, "Smart-ID").
 id: 19-copilot
 status: published
 order: 19
@@ -63,6 +62,9 @@ explain:
     - Į paprastus klausimus jis atsako neklausdamas, kas esate.
     - Jungiatės prie „Windows“ ar „Outlook“? Langelis jau saugo jūsų pokalbius.
     - Užrašai apie jus, reklama iš jūsų pokalbių – abu galima išjungti.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 3 warning: the national e-ID codes, "Smart-ID"
 steps:
   - title: Atsidarykite „Copilot“
     kind: do

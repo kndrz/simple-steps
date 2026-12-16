@@ -1,5 +1,4 @@
 ---
-# Country: short line 4 (Smart-ID, the Lithuanian e-ID app). A fork names its own.
 id: 12-scam-check
 status: published
 order: 12
@@ -36,6 +35,10 @@ explain:
     - 'Kaimynas tokių matė daug ir parodo ženklus: skubinimą, keistą nuorodą, prašymą mokėti.'
     - Kas iš tikrųjų stovi už durų, nemato ir kaimynas. Kartais jis suklysta.
     - Todėl kai kalba apie pinigus, bankui vis tiek paskambinate patys.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  short 4: Smart-ID, the Lithuanian e-ID app
+  step 7 tip: 'where to report a scam in Lithuania: the cyber security centre 1843, 112, epolicija.lt'
 steps:
   - title: Pirmiausia nieko nespauskite
     kind: read

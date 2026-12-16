@@ -9,7 +9,6 @@
 # - Every picture is a wordless drawing shared by all languages (public/media/shared/ai-basics/ and
 #   …/ai/), so there is nothing to capture.
 # Translating: the four app names in step 1 are examples. Keep the ones people in your country use.
-# Country: step 9 tip (the codes people sign in and confirm payments with).
 id: 13-what-is-ai
 status: published
 order: 13
@@ -37,6 +36,9 @@ explain:
     - 'Good company for words: explaining, writing, translating, ideas.'
     - It never says "I do not know". Wrong answers sound just as sure.
     - Someone at the next table takes notes. So no passwords or card numbers.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 9 tip: the codes people sign in and confirm payments with (the bank app, the national e-ID)
 steps:
   - title: A program you talk to
     kind: read
@@ -172,7 +174,7 @@ steps:
     image:
       src: media/shared/ai-basics/never-type.svg
       alt: 'Three things with a red cross: a key with a password, a bank card with its code, an identity document with its number.'
-    tip: 'Adapt for your country: name the codes people sign in and confirm payments with (the bank app, the national e-ID).'
+    tip: Above all, the codes you sign in and confirm payments with, from your bank's app or your electronic ID. They never belong in a chat with AI.
     warning: Other people's secrets count too. Do not type the private details of a client, a neighbour or a relative.
 ---
 A chat AI answers almost any question in a few seconds. This lesson explains in plain words what it is, when to trust it and when not.

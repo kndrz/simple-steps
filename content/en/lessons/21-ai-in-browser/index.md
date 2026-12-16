@@ -20,8 +20,6 @@
 # - Fake AI extensions (step 10): see the sources in lesson 20.
 # Pictures: wordless drawings of a generic browser with a generic AI panel (public/media/shared/browser/),
 # no company's screen. No account was made or used to write this lesson.
-# Country: step 1 tip (which built-in AI is offered in the country). The sentence in brackets is for the
-# fork: replace it with the fact for your country and name your source here.
 # Translating: write the names in step 9 in bold as the browser shows them in your language. If you cannot
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
@@ -52,6 +50,9 @@ explain:
     - 'A newspaper? Useful: it tells you what the article says.'
     - A bank statement? It reads that too, and its company gets it.
     - Some fill in forms for you. Never near money, never unwatched.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 1 tip: which built-in AI is offered in the country today, with its source
 steps:
   - title: Where AI sits in a browser
     kind: read
@@ -64,7 +65,7 @@ steps:
     image:
       src: media/shared/browser/ai-panel.svg
       alt: A browser window with an article. At the top right, a button with a speech bubble is circled and marked 1. On the right of the article there is a panel with a chat, marked 2.
-    tip: 'There is no such button? Then it is not offered in your country or for your account yet. (Adapt for your country: say which of the two works there today.)'
+    tip: 'There is no such button? Then it is not offered in your country or for your account yet. The AI of the other browser may be.'
   - title: Open it and ask about the page
     kind: do
     text: |

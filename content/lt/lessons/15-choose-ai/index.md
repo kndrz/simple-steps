@@ -16,8 +16,8 @@
 # - Every picture is a drawing shared by all languages (public/media/shared/ai-basics/); the only words
 #   in them are the four app names, the same in every language.
 #   The four apps are four plain shapes, never a company's sign.
-# Country: step 4 tip (the age rule in the European Union). Short line 2, step 2 and step 4 say that
-#   ChatGPT works without an account: true in Lithuania; the English template says "in many countries".
+# Country (also country: below): short line 2, step 2 and step 4 say that ChatGPT works without an
+#   account: true in Lithuania; the English template says "in many countries".
 id: 15-choose-ai
 status: published
 order: 15
@@ -44,6 +44,9 @@ explain:
     - Už kiekvieno stovi beveik toks pat pagalbininkas, ir kiekvienas atsakys į jūsų klausimą.
     - Prie kurio nors jau esate klientas? Eikite ten – nereikės registruotis iš naujo.
     - Niekas nesupyks, jei rytoj išbandysite kitą langelį.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 4 tip: the age rule in the European Union
 steps:
   - title: Jos labiau panašios nei skirtingos
     kind: read

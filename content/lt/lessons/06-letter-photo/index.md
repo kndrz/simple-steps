@@ -11,7 +11,6 @@
 #   a computer may ask to log in (step 3 tip).
 # - Steps 3 to 5 are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 #   the others wordless drawings (public/media/shared/ai/); real pictures are an option: capture/manual/06-letter-photo.md.
-# Country: step 6 tip (where to report a scam in Lithuania: the police, 112, the cyber security centre's 1843). A fork rewrites it.
 id: 06-letter-photo
 status: published
 order: 6
@@ -37,6 +36,9 @@ explain:
     - 'Atgal gaunate paprastais žodžiais: ko iš jūsų nori, kiek ir iki kada.'
     - Asmens kodo jam tam nereikia, todėl pirma jį uždengiate.
     - Jis skaito greitai ir gali supainioti skaičių. Galioja tai, kas parašyta pačiame lape.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 6 tip: 'where to report a scam in Lithuania: the police, 112, the cyber security centre''s 1843'
 steps:
   - title: Uždenkite asmens duomenis
     kind: do

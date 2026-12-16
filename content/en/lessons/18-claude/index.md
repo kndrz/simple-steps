@@ -31,7 +31,6 @@
 # Translators: if Claude's menus exist in your language, write each bold button name as your screen
 # shows it. If not, keep the English names: that is what your readers see. Then change the last
 # paragraph of the introduction to say so.
-# Country: step 3 warning ("codes from your bank": a fork may name its national e-ID or bank code app).
 id: 18-claude
 status: published
 order: 18
@@ -59,6 +58,9 @@ explain:
     - It serves only people signed up with an email and a mobile number.
     - It keeps a folder of your talks, so you can carry on.
     - Learning from that folder is a switch. Check it on day one.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 3 warning: '"codes from your bank": a fork may name its national e-ID or bank code app'
 steps:
   - title: Open Claude
     kind: do

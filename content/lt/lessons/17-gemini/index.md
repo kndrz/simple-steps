@@ -24,7 +24,6 @@
 #   capture/17-gemini.ts in each language. Steps 6 to 8 need an account: they are drawings of
 #   Gemini's own layout without its words (public/media/shared/gemini/). A person may replace them
 #   with real screenshots: capture/manual/ai-providers.md.
-# Country: step 3 warning (the national e-ID codes, "Smart-ID").
 id: 17-gemini
 status: published
 order: 17
@@ -52,6 +51,9 @@ explain:
     - Turite „Gmail“ arba „Android“ telefoną? Vadinasi, čia jau esate klientas.
     - Langelis jūsų pokalbius deda į aplanką ir iš jo mokosi, kol neuždraudžiate.
     - Dalį pokalbių skaito darbuotojai. Nesakykite to, ko neturėtų girdėti nepažįstamasis.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 3 warning: the national e-ID codes, "Smart-ID"
 steps:
   - title: Atsidarykite „Gemini“
     kind: do

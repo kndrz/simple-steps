@@ -97,6 +97,45 @@ export function rawHtml(markdown: string): string | undefined {
   return withoutCode.match(RAW_HTML)?.[0];
 }
 
+/**
+ * Words a fork must replace with its own country's fact (docs/LESSONS.md, "Country facts"). The
+ * English template once carried them; a published lesson never does.
+ */
+export const TEMPLATE_TEXT = /adapt (this )?for your country/i;
+
+/**
+ * Two-letter top-level domains that are used like .com, not as a country's: an outside link to
+ * claude.ai or example.io is not a fact of one country.
+ */
+const GENERIC_CC = new Set(['ai', 'io', 'co', 'me', 'tv', 'fm', 'gg', 'ly', 'to', 'sh', 'so', 'cc', 'ws']);
+
+/**
+ * Is this the web address of one country or its government: a country domain (.lt, .es, .co.uk;
+ * .eu counts as one region), or a government one (.gov, .gov.uk, .gouv.fr, .gob.es, admin.ch,
+ * europa.eu)? Such a link is a country fact and belongs in a country place.
+ */
+export function isNationalHost(host: string): boolean {
+  const h = host.toLowerCase().replace(/\.$/, '');
+  const labels = h.split('.');
+  const tld = labels.at(-1) ?? '';
+  if (/^(gov|mil)$/.test(tld) || /(^|\.)europa\.eu$/.test(h)) return true;
+  if (labels.slice(0, -1).some((l) => /^(gov|gouv|gob|govt|gv|go|mil|admin|bund|lrv)$/.test(l))) return true;
+  return /^[a-z]{2}$/.test(tld) && !GENERIC_CC.has(tld);
+}
+
+/** The text at a country place of a lesson (as schema.ts countryPlaceText; no value import here, see the top). */
+export function placeText(
+  lesson: { title: string; summary: string; short?: readonly string[]; steps: readonly { tip?: string; warning?: string }[] },
+  place: string,
+): string | undefined {
+  if (place === 'title' || place === 'summary') return lesson[place];
+  const short = place.match(/^short (\d+)$/);
+  if (short) return lesson.short?.[Number(short[1]) - 1];
+  const step = place.match(/^step (\d+) (tip|warning)$/);
+  if (step) return lesson.steps[Number(step[1]) - 1]?.[step[2] as 'tip' | 'warning'];
+  return undefined;
+}
+
 /** Host names of every outside web link in a text ("www.example.org"), for reviewers. */
 export function externalHosts(markdown: string): string[] {
   const hosts = new Set<string>();
@@ -166,10 +205,29 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     }
   };
 
-  // Every string learners read: TODO markers, links, readability.
-  const text = (where: string, value: string | undefined, kind: 'block' | 'inline' = 'inline') => {
+  // Every string learners read: TODO markers, links, readability. `place`: its country place
+  // (title, summary, short 2, step 4 tip …), where a fact of one country may stand.
+  const countryPlaces = new Set(Object.keys(lesson.country ?? {}));
+  const text = (where: string, value: string | undefined, kind: 'block' | 'inline' = 'inline', place?: string) => {
     if (!value) return;
     if (/\bTODO\b/.test(value)) add('error', 'todo', where, 'still has a TODO');
+    if (TEMPLATE_TEXT.test(value)) {
+      add(
+        'error',
+        'country',
+        where,
+        '"Adapt for your country" is a note of the template: write the fact for this site\'s country, or a general one, and list the place under country: (docs/LESSONS.md#country-facts)',
+      );
+    }
+    for (const host of externalHosts(value).filter(isNationalHost)) {
+      if (place && countryPlaces.has(place)) continue;
+      add(
+        'warning',
+        'country',
+        where,
+        `a link to ${host}, a site of one country: put it in a tip or warning and list that place under country: (docs/LESSONS.md#country-facts)`,
+      );
+    }
     const tag = rawHtml(value);
     if (tag) add('error', 'html', where, `raw HTML "${clip(tag)}": lessons are Markdown only (the site would show it as text)`);
     for (const target of linkTargets(value)) checkLink(where, target);
@@ -223,9 +281,11 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     for (const [i, line] of e.lines.entries()) text(`${where}, line ${i + 1}`, line, 'block');
   };
 
-  text('title', lesson.title);
-  text('summary', lesson.summary);
-  for (const [i, line] of ((lesson as { short?: string[] }).short ?? []).entries()) text(`short version, line ${i + 1}`, line, 'block');
+  text('title', lesson.title, 'inline', 'title');
+  text('summary', lesson.summary, 'inline', 'summary');
+  for (const [i, line] of ((lesson as { short?: string[] }).short ?? []).entries()) {
+    text(`short version, line ${i + 1}`, line, 'block', `short ${i + 1}`);
+  }
   explain('explanation', lesson.explain);
   text('introduction', body, 'block');
 
@@ -233,8 +293,8 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     const at = `step ${i + 1}`;
     text(`${at} › title`, step.title);
     text(`${at} › text`, step.text, 'block');
-    text(`${at} › tip`, step.tip, 'block');
-    text(`${at} › warning`, step.warning, 'block');
+    text(`${at} › tip`, step.tip, 'block', `step ${i + 1} tip`);
+    text(`${at} › warning`, step.warning, 'block', `step ${i + 1} warning`);
     explain(`${at} › explanation`, step.explain);
     const words = wordCount(step.text);
     if (words > READABILITY.stepWords) {
@@ -678,6 +738,24 @@ export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson; p
         level: 'error',
         where: lang,
         message: `the lesson has ${mine}, but ${first.lang} has ${theirs}: every language keeps explain: with the same drawing and translates alt and lines`,
+      });
+    }
+  }
+
+  // A translation rewrites the facts of one country: a country place of its source (country:)
+  // that it still has word for word was copied, not adapted (a fork's es copy of the en template).
+  for (const { lang, lesson } of versions) {
+    const from = lesson.translatedFrom?.lang;
+    const source = from && from !== lang ? versions.find((v) => v.lang === from)?.lesson : undefined;
+    if (!source) continue;
+    for (const [place, about] of Object.entries(source.country ?? {})) {
+      const mine = placeText(lesson, place)?.trim();
+      if (!mine || mine !== placeText(source, place)?.trim()) continue;
+      issues.push({
+        rule: 'country',
+        level: 'error',
+        where: lang,
+        message: `${place} is word for word the one of ${from} (${about}): a fact of one country, so write the one for this site's country`,
       });
     }
   }

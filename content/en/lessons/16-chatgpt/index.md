@@ -24,7 +24,6 @@
 # Translators: write each bold button name as the app shows it in your language (the menus exist in
 # many languages: Settings > General > App language). Where you cannot see the screen, say what the
 # button does and keep the English name next to it.
-# Country: step 3 warning ("codes from your bank": a fork may name its national e-ID or bank code app).
 id: 16-chatgpt
 status: published
 order: 16
@@ -52,6 +51,9 @@ explain:
     - You can often ask here without a name. Then no folder is kept.
     - With a free account it keeps a folder, so you can carry on.
     - It learns from that folder until you say no. This lesson shows where.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 3 warning: '"codes from your bank": a fork may name its national e-ID or bank code app'
 steps:
   - title: Open ChatGPT
     kind: do

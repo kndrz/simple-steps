@@ -7,6 +7,7 @@ import { templateContext } from '../../src/lib/i18n';
 import { groupsSchema, lessonSchema, levelsSchema, pageSchema, skillNamesSchema, skillsSchema } from '../../src/lib/schema';
 import { renderTemplate } from '../../src/lib/template';
 import { lessonFile, lessonIds, practiceFile } from '../../scripts/lib/lessons';
+import { isNationalHost, TEMPLATE_TEXT } from '../../src/lib/lesson-check';
 import { parseWords } from '../../src/lib/words';
 
 const config = parseConfig(readFileSync('site.config.yaml', 'utf8'));
@@ -22,6 +23,10 @@ function read(path: string) {
   if (!m) throw new Error(`${path}: no front matter`);
   return { data: parse(m[1] ?? ''), body: m[2] ?? '', text };
 }
+
+/** Every string in a parsed YAML value (the words of a lesson or a practice file). */
+const strings = (v: unknown): string[] =>
+  typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : [];
 
 /** Pages: content/<lang>/pages/<slug>.md. Lessons: content/<lang>/lessons/<id>/index.md (listed as "<id>/index.md"). */
 const files = (lang: string, kind: string) =>
@@ -235,6 +240,24 @@ describe('fork rules', () => {
     for (const f of ['groups.yaml', 'levels.yaml', 'skills.yaml']) expect(readFileSync(`content/en/${f}`, 'utf8'), f).not.toMatch(lt);
     for (const f of readdirSync('content/en/emails')) expect(readFileSync(`content/en/emails/${f}`, 'utf8'), f).not.toMatch(lt);
     expect(readFileSync('locales/en.json', 'utf8')).not.toMatch(lt);
+  });
+
+  it('en lessons (the fork template) name no country in what learners read: no national site, no currency, no template note', () => {
+    // Comments may cite sources of any country; the learner's text may not (docs/LESSONS.md#country-facts).
+    const HOST = /\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b/gi;
+    const MONEY = /[€£$¥₹₽]|\b(EUR|USD|GBP|CHF|PLN|SEK|NOK|DKK|CZK|HUF|RON|JPY|CNY|INR|AUD|CAD|BRL|MXN)\b/;
+    const problems: string[] = [];
+    for (const id of lessonIds('en')) {
+      const { data, body } = read(lessonFile('en', id));
+      const practice = existsSync(practiceFile('en', id)) ? parse(readFileSync(practiceFile('en', id), 'utf8')) : {};
+      const { id: _id, country: _places, translatedFrom: _from, ...learner } = data;
+      for (const text of [...strings(learner), ...strings(practice), body]) {
+        for (const host of text.match(HOST) ?? []) if (isNationalHost(host)) problems.push(`${id}: ${host}`);
+        if (MONEY.test(text)) problems.push(`${id}: a currency in "${text.slice(0, 60)}"`);
+        if (TEMPLATE_TEXT.test(text)) problems.push(`${id}: "Adapt for your country" in "${text.slice(0, 60)}"`);
+      }
+    }
+    expect(problems).toEqual([]);
   });
 
   it('the privacy notice names data, legal basis, rights and the authority', () => {

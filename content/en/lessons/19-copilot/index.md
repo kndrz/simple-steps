@@ -32,7 +32,6 @@
 #   real screen (capture/manual/ai-providers.md).
 # Translators: write each bold button name as the app shows it in your language. Where you cannot
 # see the screen, say what the button does and keep the English name next to it.
-# Country: step 3 warning ("codes from your bank": a fork may name its national e-ID or bank code app).
 id: 19-copilot
 status: published
 order: 19
@@ -60,6 +59,9 @@ explain:
     - It answers simple questions without asking who you are.
     - Signed in to Windows or Outlook? It already keeps your talks.
     - 'Notes about you, ads from your talks: you can switch both off.'
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 3 warning: '"codes from your bank": a fork may name its national e-ID or bank code app'
 steps:
   - title: Open Copilot
     kind: do

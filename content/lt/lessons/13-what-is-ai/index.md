@@ -10,7 +10,6 @@
 #   https://www.smart-id.com/help/faq/pin-codes/smart-id-asks-for-a-pin-code-without-you-initiating-the-authorisation/
 # - Every picture is a wordless drawing shared by all languages (public/media/shared/ai-basics/ and
 #   …/ai/), so there is nothing to capture.
-# Country: step 9 tip (Smart-ID, the app people in Lithuania sign in and confirm payments with).
 id: 13-what-is-ai
 status: published
 order: 13
@@ -38,6 +37,9 @@ explain:
     - 'Gera kompanija, kai reikia žodžių: paaiškinti, parašyti, išversti, sugalvoti.'
     - Jis niekada nesako „nežinau“. Klaidingas atsakymas skamba taip pat užtikrintai.
     - Prie gretimo stalo kažkas užsirašinėja. Todėl jokių slaptažodžių ir kortelių numerių.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 9 tip: Smart-ID, the app people in Lithuania sign in and confirm payments with
 steps:
   - title: Programa, su kuria kalbatės
     kind: read

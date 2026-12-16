@@ -29,7 +29,6 @@
 # - claude.ai answers a script with a check for robots, and nobody signed up: every picture is a
 #   drawing of Claude's own layout without its words (public/media/shared/claude/). A person may
 #   replace them with real screenshots: capture/manual/ai-providers.md.
-# Country: step 3 warning (the national e-ID codes, "Smart-ID").
 id: 18-claude
 status: published
 order: 18
@@ -57,6 +56,9 @@ explain:
     - Čia aptarnaujami tik užsiregistravusieji – su el. pašto adresu ir mobiliuoju telefonu.
     - Langelis jūsų pokalbius deda į aplanką, kad vėliau galėtumėte tęsti.
     - Ar jis iš to aplanko mokosi, lemia jungiklis. Patikrinkite jį pirmą dieną.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 3 warning: the national e-ID codes, "Smart-ID"
 steps:
   - title: Atsidarykite „Claude“
     kind: do

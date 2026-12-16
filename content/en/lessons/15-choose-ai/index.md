@@ -20,7 +20,6 @@
 # Translating: the first sentence of the introduction ("Nobody pays to be named ..., and this website
 # earns nothing ...") must be true for your site. If it is not, remove it. The link texts
 # "Start with ..." are the titles of lessons 16 to 19.
-# Country: step 4 tip (from what age each app may be used in your country).
 id: 15-choose-ai
 status: published
 order: 15
@@ -47,6 +46,9 @@ explain:
     - Behind each stands much the same helper, ready for your question.
     - Already a customer at one? Go there and skip a sign-up.
     - Nobody minds if you try another counter tomorrow.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 4 tip: from what age each app may be used in your country
 steps:
   - title: They are more alike than different
     kind: read
@@ -95,7 +97,7 @@ steps:
     image:
       src: media/shared/ai-basics/trade-off.svg
       alt: A pair of scales. On one pan there is a green plus sign, on the other a red minus sign.
-    tip: 'Adapt for your country: say from what age each app may be used. The makers set different ages in different countries.'
+    tip: Each maker sets its own minimum age, and it can differ from country to country. The app's terms of use say the age where you live.
   - title: The free version is enough
     kind: read
     text: |

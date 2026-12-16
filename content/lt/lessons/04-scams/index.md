@@ -1,5 +1,4 @@
 ---
-# Country: title, summary and short lines 3 and 5 (Lithuanian scams, "Sodra", Smart-ID, who to call). A fork rewrites them.
 id: 04-scams
 status: published
 order: 4
@@ -38,6 +37,15 @@ explain:
     - 'Jis skuba ir pirmiausia nori kokios nors smulkmenos: mokėjimo, kortelės numerio, kodo.'
     - Kepurė ir siuntinys nieko neįrodo. Jų gali gauti bet kas.
     - Rakto neduokite. Uždarykite duris ir paskambinkite įmonei numeriu, kurį susiradote patys.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  title: scams in Lithuania
+  summary: calls "from Sodra", the social insurance office
+  short 3: Sodra and the Smart-ID PIN codes
+  short 5: who to call
+  step 2 tip: the companies and offices whose names scammers use in Lithuania
+  step 7 tip: Smart-ID and its PIN1 and PIN2 codes
+  step 8 tip: 'where to report a scam in Lithuania: 112, epolicija.lt, the cyber security centre 1843'
 steps:
   - title: Trys ženklai, kad tai sukčiai
     kind: read

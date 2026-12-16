@@ -5,9 +5,8 @@
 #   a computer may ask to log in (step 3 tip).
 # - Steps 3 to 5 are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 #   the others wordless drawings (public/media/shared/ai/); real pictures are an option: capture/manual/06-letter-photo.md.
-# Translators: the tip of step 6 is a country fact. Replace the sentence in brackets with where people
-# in your country report a scam (police, national cyber security centre) and the phone number.
-# Country: step 6 tip (the sentence in brackets is a placeholder: say where to report a scam in your country).
+# Translating: the tip of step 6 is a country fact (country: below): say where people in your country
+# report a scam (police, national cyber security centre) and the phone number.
 id: 06-letter-photo
 status: published
 order: 6
@@ -33,6 +32,9 @@ explain:
     - 'You get plain words back: what they want, how much, by when.'
     - The helper needs no ID number, so you cover it first.
     - It reads fast and can misread a number. The paper itself counts.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 6 tip: where to report a scam, with the phone number
 steps:
   - title: Cover your personal details
     kind: do
@@ -95,7 +97,7 @@ steps:
     image:
       src: media/shared/ai/check-source.svg
       alt: On the left an answer from AI with one line highlighted. On the right the letter, where the same line is found with a magnifying glass.
-    tip: 'A letter that pushes you to pay fast, or asks for codes, can be a scam. (Adapt for your country: say here where to report a scam and give the phone number.)'
+    tip: 'A letter that pushes you to pay fast, or asks for codes, can be a scam. Report it to the police, by phone or on the police website.'
 ---
 Any printed letter works: a bill, a notice from an office, a letter from an insurer or a bank.
 

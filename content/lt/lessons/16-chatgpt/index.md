@@ -26,7 +26,6 @@
 # - chatgpt.com answers a script with a check for robots, and nobody signed up: every picture is a
 #   drawing of ChatGPT's own layout without its words (public/media/shared/chatgpt/). A person may
 #   replace them with real screenshots: capture/manual/ai-providers.md.
-# Country: step 3 warning (the national e-ID codes, "Smart-ID").
 id: 16-chatgpt
 status: published
 order: 16
@@ -54,6 +53,9 @@ explain:
     - Čia galima klausti ir nepasisakius, kas esate. Tada jūsų pokalbių aplanko nėra.
     - Su nemokama paskyra langelis tokį aplanką turi, kad vėliau galėtumėte tęsti.
     - Iš to aplanko jis dar ir mokosi, kol neuždraudžiate. Pamokoje parodyta, kur.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 3 warning: the national e-ID codes, "Smart-ID"
 steps:
   - title: Atsidarykite „ChatGPT“
     kind: do

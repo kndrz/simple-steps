@@ -23,8 +23,6 @@
 # - Netikri DI plėtiniai (10 žingsnis): šaltiniai – 20 pamokoje.
 # Paveikslėliai – bežodžiai bendros naršyklės su bendru DI skydeliu piešiniai (public/media/shared/browser/),
 # ne kurios nors įmonės ekranas. Rašant pamoką nesukurta ir nenaudota jokia paskyra.
-# Country: 1 žingsnio patarimas (kuris įdiegtas DI veikia Lietuvoje; šaltiniai – aukščiau minėti „Google“ ir
-#   „Microsoft“ sąrašai).
 # Translating: 9 žingsnyje „Edge“ eilutės aprašytos pagal vietą, ne pavadinimu: lietuviškų „Edge“ žodžių ekrane
 #   pamatyti nepavyko, o „Microsoft“ lietuviškas pagalbos puslapis išverstas mašinos ir tą pačią eilutę vadina
 #   dviem skirtingais vardais. Kas mato tikrą ekraną, tegu įrašo jo žodžius paryškintai.
@@ -56,6 +54,9 @@ explain:
     - 'Laikraštis? Naudinga: jis pasako, kas straipsnyje parašyta.'
     - Banko išrašas? Jis perskaito ir jį – ir perduoda savo įmonei.
     - Kai kurie pildo formas už jus. Niekada prie pinigų, niekada be priežiūros.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 1 tip: 'which built-in AI works in Lithuania (sources: the Google and Microsoft lists above)'
 steps:
   - title: Kur naršyklėje yra DI
     kind: read

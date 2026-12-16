@@ -271,6 +271,25 @@ export const stepSchema = z.object({
 export const LESSON_STATUSES = ['draft', 'review', 'published'] as const;
 export type LessonStatus = (typeof LESSON_STATUSES)[number];
 
+/**
+ * A place of a lesson that may hold a fact of one country (docs/LESSONS.md, "Country facts"):
+ * `title`, `summary`, `short 2` (a line of the short version), `step 4 tip`, `step 4 warning`.
+ */
+export const COUNTRY_PLACE = /^(title|summary|short [1-5]|step [1-9]\d{0,2} (tip|warning))$/;
+
+/** The text at a country place of a lesson ("step 4 tip" → that step's tip), or undefined. */
+export function countryPlaceText(
+  lesson: { title: string; summary: string; short?: readonly string[]; steps: readonly { tip?: string; warning?: string }[] },
+  place: string,
+): string | undefined {
+  if (place === 'title' || place === 'summary') return lesson[place];
+  const short = place.match(/^short (\d+)$/);
+  if (short) return lesson.short?.[Number(short[1]) - 1];
+  const step = place.match(/^step (\d+) (tip|warning)$/);
+  if (step) return lesson.steps[Number(step[1]) - 1]?.[step[2] as 'tip' | 'warning'];
+  return undefined;
+}
+
 /** Switches of site.config.yaml > features a lesson's steps may depend on (`needs:`). */
 export const LESSON_NEEDS = ['progressSync', 'emailCodeLogin'] as const;
 
@@ -368,9 +387,24 @@ export const lessonSchema = z
      * off the site shows only the short version, as for `draft: true`. The same in every language.
      */
     needs: z.enum(LESSON_NEEDS).optional(),
+    /**
+     * The places that hold a fact of one country (a phone number to report fraud, a national app,
+     * an office, a law, an age rule), each with what the fact is about: a fork rewrites exactly
+     * these for its own country. `step 4 tip: where to report a scam`. Places: COUNTRY_PLACE.
+     * Country facts go only in these places; `lessons:check` stops a translation that left one
+     * as its source has it, and any "Adapt for your country" left in a published lesson.
+     */
+    country: z
+      .record(z.string().regex(COUNTRY_PLACE, 'a place: title, summary, short <n>, step <n> tip or step <n> warning'), z.string().min(1))
+      .optional(),
     steps: z.array(stepSchema).default([]),
   })
   .superRefine((l, ctx) => {
+    for (const place of Object.keys(l.country ?? {})) {
+      if (COUNTRY_PLACE.test(place) && !countryPlaceText(l, place)) {
+        ctx.addIssue({ code: 'custom', path: ['country', place], message: `country: names "${place}", but the lesson has no text there` });
+      }
+    }
     if (!l.draft && l.steps.length === 0) {
       ctx.addIssue({
         code: 'custom',

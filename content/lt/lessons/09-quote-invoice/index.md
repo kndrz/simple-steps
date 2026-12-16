@@ -1,5 +1,4 @@
 ---
-# Country: short line 5 (VMI, the Lithuanian tax office). A fork names its own.
 id: 09-quote-invoice
 status: published
 order: 9
@@ -32,6 +31,10 @@ explain:
     - DI – tarsi žmogus kontoroje, kuris iš to padaro tvarkingą lapą klientui.
     - Jūsų kainų jis nežino. Klaidingas skaičius atrodo taip pat tvarkingai kaip teisingas.
     - Todėl kiekvieną skaičių patikrinate patys, kol lapas dar neišėjo iš dirbtuvių.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  short 5: VMI, the Lithuanian tax office
+  step 7 tip: VMI and its phone number 1882
 steps:
   - title: Susirašykite, ką žinote
     kind: do

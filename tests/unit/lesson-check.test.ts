@@ -6,6 +6,7 @@ import {
   externalHosts,
   forStatus,
   hasMark,
+  isNationalHost,
   linkTargets,
   rawHtml,
   reviewProblem,
@@ -516,6 +517,69 @@ describe('lesson checks', () => {
     ]) {
       expect(() => lesson({ explain: { ...base, ...bad } }), JSON.stringify(bad)).toThrow();
     }
+  });
+
+  it('country facts: no template note left; a site of one country only in a place listed under country:', () => {
+    const withTip = (tip: string, country?: Record<string, string>) => lesson({ country }, { tip });
+    // "Adapt for your country" is a note for a fork, never text for learners.
+    expect(rules(withTip('Adapt for your country: say where to report a scam.'))).toEqual(['country']);
+    expect(rules(lesson({ summary: 'Spot scams. (adapt this for your country)' }))).toEqual(['country']);
+    // A link to a national or government site is a hint outside a country place, fine inside one.
+    const police = 'Report it on [the police website](https://www.epolicija.lt).';
+    expect(rules(withTip(police), 'warning')).toEqual(['country']);
+    expect(rules(withTip(police, { 'step 1 tip': 'where to report a scam' }), 'warning')).toEqual([]);
+    expect(rules(lesson({}, { text: 'Read [the advice](https://www.gov.uk/x).' }), 'warning')).toEqual(['country']);
+    // A place that does not exist is refused by the schema.
+    expect(() => withTip('x', { 'step 9 tip': 'x' })).toThrow(/no text there/);
+    expect(() => withTip('x', { 'step 1 text': 'x' })).toThrow(/a place/);
+    expect(() => lesson({ country: { 'step 1 warning': 'x' } })).toThrow(/no text there/);
+    for (const host of [
+      'www.epolicija.lt',
+      'vdai.lrv.lt',
+      'www.ncsc.gov.uk',
+      'www.gov.uk',
+      'www.usa.gov',
+      'service-public.fr',
+      'europa.eu',
+      'www.aepd.es',
+    ])
+      expect(isNationalHost(host), host).toBe(true);
+    for (const host of ['claude.ai', 'chatgpt.com', 'support.google.com', 'example.org', 'copilot.microsoft.com', 'gemini.google.com'])
+      expect(isNationalHost(host), host).toBe(false);
+  });
+
+  it('across languages: a translation rewrites the country facts of its source', () => {
+    const country = { 'step 1 tip': 'where to report a scam', summary: 'the national office' };
+    const en = lesson({ country, summary: 'Report it to the office.' }, { tip: 'Call the police.' });
+    const copy = lesson(
+      { country, summary: 'Report it to the office.', translatedFrom: { lang: 'en', rev: 'abc1234' } },
+      { tip: 'Call the police.' },
+    );
+    const found = checkAcrossLanguages([
+      { lang: 'en', lesson: en },
+      { lang: 'es', lesson: copy },
+    ]).filter((i) => i.rule === 'country');
+    expect(found.map((i) => [i.level, i.where, i.message.split(' is ')[0]])).toEqual([
+      ['error', 'es', 'step 1 tip'],
+      ['error', 'es', 'summary'],
+    ]);
+    const adapted = lesson(
+      { country, summary: 'Denúncialo a la oficina.', translatedFrom: { lang: 'en', rev: 'abc1234' } },
+      { tip: 'Llama al 091.' },
+    );
+    expect(
+      checkAcrossLanguages([
+        { lang: 'en', lesson: en },
+        { lang: 'es', lesson: adapted },
+      ]).filter((i) => i.rule === 'country'),
+    ).toEqual([]);
+    // Without translatedFrom (written there first) nothing is compared.
+    expect(
+      checkAcrossLanguages([
+        { lang: 'en', lesson: en },
+        { lang: 'es', lesson: lesson({ country }, { tip: 'Call the police.' }) },
+      ]).filter((i) => i.rule === 'country'),
+    ).toEqual([]);
   });
 
   it('text helpers', () => {

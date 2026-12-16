@@ -15,7 +15,7 @@ uses: [ask-ai]
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # Pictures of the AI app (steps 2, 3, 5, 6) are drawings of ChatGPT on a computer (public/media/shared/chatgpt/).
 # Real screenshots are an option: capture/manual/09-quote-invoice.md.
-# Translating: the example in step 2 has no currency; add yours. Step 7 has an "Adapt for your country" tip.
+# Translating: the example in step 2 has no currency; add yours. The step 7 tip is a country fact (country: below).
 short:
   - 'Tell AI the job in your own words: what you will do, the materials, the hours, the price.'
   - 'Ask: "Write a short, clear price quote for a client."'
@@ -30,6 +30,9 @@ explain:
     - AI is the office help who turns them into a clean page.
     - It does not know your prices. A wrong number looks just as neat.
     - So you check every number before the page leaves the workshop.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 7 tip: 'who answers questions about invoices: the tax office and its phone number'
 steps:
   - title: Note down what you know
     kind: do
@@ -102,7 +105,7 @@ steps:
     image:
       src: media/shared/ai/ask-expert.svg
       alt: A document with a question mark. An arrow points to a person at a desk who answers the question.
-    tip: 'Adapt for your country: say who answers questions about invoices, for example the tax office and its phone number.'
+    tip: Questions about invoices and taxes? Ask an accountant or the tax office. Its phone number is on its official website.
 ---
 You calculate the price. AI only turns your notes into a clear text.
 

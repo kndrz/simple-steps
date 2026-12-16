@@ -22,7 +22,6 @@
 #   with real screenshots: capture/manual/ai-providers.md.
 # Translators: Google's help pages exist in most languages (add ?hl=<code> to the addresses above).
 # Write each bold button name as your language's page shows it.
-# Country: step 3 warning ("codes from your bank": a fork may name its national e-ID or bank code app).
 id: 17-gemini
 status: published
 order: 17
@@ -50,6 +49,9 @@ explain:
     - Gmail or an Android phone? Then you are already a customer here.
     - It files your talks and learns from them, until you say no.
     - Staff read some of the talks. Say nothing a stranger should not hear.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 3 warning: '"codes from your bank": a fork may name its national e-ID or bank code app'
 steps:
   - title: Open Gemini
     kind: do

@@ -16,8 +16,8 @@ uses: [ask-ai, spot-scam]
 # Pictures of the AI app (steps 3-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 # step 2 of a message on a phone (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/12-scam-check.md.
-# Translating: step 7 has an "Adapt for your country" tip (where to report a scam). Write Copy and
-# Paste in bold as your phone shows them.
+# Translating: the step 7 tip is a country fact (country: below): where to report a scam. Write Copy
+# and Paste in bold as your phone shows them.
 short:
   - Do not press the link, do not call back and do not hurry. Scams always hurry you.
   - 'Copy the message into AI, or describe the call, and ask: "Is this a scam? What are the warning signs?"'
@@ -31,6 +31,9 @@ explain:
     - 'The neighbour knows the signs: hurry, an odd link, a request to pay.'
     - The neighbour cannot see who is really outside, and is sometimes wrong.
     - So when it is about money, you still call the bank yourself.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 7 tip: where to report a fake message or website, and the police
 steps:
   - title: First, press nothing
     kind: read
@@ -100,7 +103,7 @@ steps:
     image:
       src: media/shared/safety/act-fast.svg
       alt: 'Three steps: 1, a call to the bank; 2, a call to the police; 3, an old key is replaced with a new one.'
-    tip: 'Adapt for your country: say where to report a fake message or website. Add the police number and the police website for reports.'
+    tip: Report a fake message or website to your national cyber security centre, if your country has one. Lost money? Call the police or report it on the police website.
 ---
 AI is a second opinion in a minute. The decision is still yours.
 

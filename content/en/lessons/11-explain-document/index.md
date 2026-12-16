@@ -18,7 +18,7 @@ uses: [ask-ai, ai-photo]
 #   https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq (read 2026-12-15).
 # Pictures of the AI app (steps 2-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
 # Real screenshots are an option: capture/manual/11-explain-document.md.
-# Translating: steps 1 and 7 have an "Adapt for your country" tip (the personal number to cover; free legal advice).
+# Translating: the tips of steps 1 and 7 are country facts (country: below): the personal number to cover; free legal advice.
 short:
   - Take a photo of the document or copy its text. Cover or delete ID numbers and bank account numbers first.
   - 'Ask: "Explain this in simple words. What do I have to do, by when, and what does it cost me?"'
@@ -33,6 +33,10 @@ explain:
     - 'They point it out: a fee here, a deadline there, a late fine.'
     - They can point wrong or miss a line. Find each clause yourself.
     - The pen stays yours. For a loan or a home, bring a lawyer.
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 1 tip: the personal number to cover, and where it stands on a document
+  step 7 tip: where people get free or low-cost legal advice
 steps:
   - title: Cover your personal details
     kind: do
@@ -45,7 +49,7 @@ steps:
     image:
       src: media/shared/ai/cover-data.svg
       alt: A document with two lines covered by dark strips.
-    tip: 'Adapt for your country: name the personal number people should cover, and say where it usually stands on a document.'
+    tip: Cover your personal number above all, for example your national ID or social security number. It usually stands next to your name.
   - title: Take a photo of the document
     kind: do
     text: |
@@ -103,7 +107,7 @@ steps:
     image:
       src: media/shared/ai/ask-expert.svg
       alt: A document with a question mark. An arrow points to a person at a desk who answers the question.
-    tip: 'Adapt for your country: say where people get free or low-cost legal advice.'
+    tip: Free or low-cost legal advice is often offered by your town or city council and by legal aid offices. Ask at your town hall.
 ---
 Do not sign what you do not understand. AI helps you understand faster, but the decision is yours.
 
