@@ -191,13 +191,22 @@ describe('lesson layout', () => {
 });
 
 describe('fork rules', () => {
-  it('lt and en ship the same lessons, pages and emails, in the same tracks', () => {
-    for (const kind of ['lessons', 'pages']) expect(files('en', kind)).toEqual(files('lt', kind));
-    expect(readdirSync('content/en/emails').sort()).toEqual(readdirSync('content/lt/emails').sort());
-    expect(groupsOf('en').map((g) => g.id)).toEqual(groupsOf('lt').map((g) => g.id));
-    for (const f of files('en', 'lessons')) {
-      const [en, lt] = ['en', 'lt'].map((l) => read(`content/${l}/lessons/${f}`).data);
-      expect({ f, group: lt.group, order: lt.order }).toEqual({ f, group: en.group, order: en.order });
+  // The languages of site.config.yaml that have content, the default one first: a fork that deletes
+  // content/lt/ (docs/FORKING.md) checks its own languages (the fork test runs these tests so).
+  const siteLangs = [...new Set([config.defaultLocale, ...config.locales])].filter((l) => langs.includes(l));
+
+  it('the languages of the site ship the same lessons, pages and emails, in the same tracks', () => {
+    const [first, ...others] = siteLangs;
+    if (!first) return;
+    const emails = (lang: string) => (existsSync(`content/${lang}/emails`) ? readdirSync(`content/${lang}/emails`).sort() : []);
+    for (const lang of others) {
+      for (const kind of ['lessons', 'pages']) expect(files(lang, kind), `${lang} ${kind}`).toEqual(files(first, kind));
+      expect(emails(lang), `${lang} emails`).toEqual(emails(first));
+      expect(groupsOf(lang).map((g) => g.id)).toEqual(groupsOf(first).map((g) => g.id));
+      for (const f of files(first, 'lessons')) {
+        const [mine, theirs] = [lang, first].map((l) => read(`content/${l}/lessons/${f}`).data);
+        expect({ f, lang, group: mine.group, order: mine.order }).toEqual({ f, lang, group: theirs.group, order: theirs.order });
+      }
     }
   });
 

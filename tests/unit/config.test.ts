@@ -4,7 +4,27 @@ import { parse, stringify } from 'yaml';
 import { parseConfig } from '../../src/lib/config';
 import { isTestSite, publicBuildProblem, siteContext, templateValues } from '../../src/lib/context';
 
-const base = parse(readFileSync('site.config.yaml', 'utf8'));
+/**
+ * A config the rules below are tried on: fixed here, so the tests hold in any fork whatever its
+ * site.config.yaml says (two languages, a host outside the EEA, the email sender not filled in).
+ */
+const base = parse(`
+siteId: test-site
+url: https://site.example
+basePath: /
+defaultLocale: lt
+locales: [lt, en]
+siteName: { lt: Bandymas, en: Test }
+operator: { name: Ana Real, address: Street 1, email: ana@site.example }
+legal:
+  lastUpdated: 2026-12-14
+  dataProtectionAuthority: { name: Authority, url: https://authority.example }
+  hostingProvider: { name: Host, country: USA, outsideEEA: true, safeguard: EU-US Data Privacy Framework }
+  emailProvider: { name: Your email provider, country: Your country, outsideEEA: false }
+features: { progressSync: false, emailCodeLogin: false }
+backend: { url: '' }
+start: { noEmail: 01-email, hasEmail: 05-first-ai-question }
+`);
 const variant = (patch: (c: any) => void) => {
   const c = structuredClone(base);
   patch(c);
@@ -20,7 +40,11 @@ describe('site config', () => {
   });
 
   it('the deployment config has a real operator (no template values left)', () => {
-    expect(templateValues(base)).toEqual([]);
+    expect(templateValues(parseConfig(readFileSync('site.config.yaml', 'utf8')))).toEqual([]);
+  });
+
+  it('the config the rules are tried on is valid', () => {
+    expect(() => parseConfig(stringify(base))).not.toThrow();
   });
 
   it.each([
@@ -115,7 +139,7 @@ describe('site config', () => {
   });
 
   it('the privacy notice knows when data leaves the EEA (audit PR-2)', () => {
-    const shipped = parseConfig(readFileSync('site.config.yaml', 'utf8'));
+    const shipped = parseConfig(stringify(base));
     expect(shipped.legal.hostingProvider.outsideEEA).toBe(true);
     expect(shipped.legal.hostingProvider.safeguard).toMatch(/Data Privacy Framework/);
     expect(siteContext('en', shipped).legal.outsideEEA).toBe(true);

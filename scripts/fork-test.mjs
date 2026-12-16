@@ -8,8 +8,9 @@
  *   2. "translate": a few UI strings, publish every lesson and page except one of each (those must
  *      not be built from the draft; learners see the English version, marked "not translated yet")
  *   3. npm run setup -- --yes …                 (Spanish default, fake operator, other domain, under /pasos/)
- *   4. npm run lessons:check and npm run i18n:status, then build (the Lithuanian files stay in the tree, only switched off)
- *   5. checks of the public build (sitemap, no noindex, no "test site"), 6. a preview build with drafts
+ *   4. delete Lithuanian (content/lt/, locales/lt.json, its media: docs/FORKING.md says a fork may),
+ *      then npm run lessons:check, npm run i18n:status and the unit tests, as the fork's own gate runs them
+ *   5. build; checks of the public build (sitemap, no noindex, no "test site"), 6. a preview build with drafts
  * Then fails if anything from the original deployment leaks into the fork's build:
  * Lithuanian letters, /lt/ pages, the original site names, operator, domain or authority.
  */
@@ -123,7 +124,18 @@ if (written.siteId !== 'pasos-faciles-prueba' || written.defaultLocale !== 'es')
   process.exit(1);
 }
 
-// --- 4. lesson checks, as the fork's own gate runs them; the translation to-do list must know the draft
+// --- 4. the fork drops Lithuanian (docs/FORKING.md: "Delete content/lt/, locales/lt.json and
+// public/media/lt/ if you like"), then runs its own gate: lesson checks, the translation to-do list
+// (it must know the draft) and the unit tests, which must not need a language the fork deleted.
+const originalLang = original.defaultLocale;
+for (const p of [
+  `content/${originalLang}`,
+  `locales/${originalLang}.json`,
+  `public/media/${originalLang}`,
+  `public/third-party/${originalLang}`,
+]) {
+  rmSync(join(work, p), { recursive: true, force: true });
+}
 run('scripts/lessons-check.ts', ['--quiet'], 'pipe');
 const status = JSON.parse(run('scripts/i18n-status.ts', ['--json', '--lang', 'es'], 'pipe').toString())[0];
 if (
@@ -132,6 +144,18 @@ if (
   status.ui.missing.length
 ) {
   console.error(`fork-test: i18n:status does not match the fork (${JSON.stringify(status.lessons.unpublished)})`);
+  process.exit(1);
+}
+
+try {
+  execFileSync(process.execPath, [join(root, 'node_modules/vitest/vitest.mjs'), 'run', '--config', 'tests/config/vitest.config.ts'], {
+    cwd: work,
+    env,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+} catch (e) {
+  const out = `${e.stdout ?? ''}${e.stderr ?? ''}`.split('\n').filter((l) => /FAIL|×|AssertionError|Error:/.test(l));
+  console.error(`fork-test: the unit tests fail in a fork without ${originalLang}:\n${out.slice(0, 40).join('\n')}`);
   process.exit(1);
 }
 
@@ -322,5 +346,5 @@ if (problems.length) {
 }
 rmSync(work, { recursive: true, force: true });
 console.log(
-  `fork-test: OK (new-locale + setup + lessons:check; es at /pasos/ + en at /pasos/en/, drafts fall back to en, preview build shows them, ${terms.length} original config strings and Lithuanian patterns absent)`,
+  `fork-test: OK (new-locale + setup + lt deleted + lessons:check + unit tests; es at /pasos/ + en at /pasos/en/, drafts fall back to en, preview build shows them, ${terms.length} original config strings and Lithuanian patterns absent)`,
 );

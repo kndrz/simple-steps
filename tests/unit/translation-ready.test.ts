@@ -61,10 +61,12 @@ function writtenLessons() {
 }
 
 describe('translation-ready lessons', () => {
+  let compared = 0;
   for (const [id, byLang] of writtenLessons()) {
     const [first, ...others] = [...byLang.entries()];
     if (!first || !others.length) continue;
     for (const [lang, steps] of others) {
+      compared++;
       it(`${id}: ${lang} has the same steps, pictures and ticks as ${first[0]}`, () => {
         expect(steps.length, 'number of steps').toBe(first[1].length);
         steps.forEach((s, i) => {
@@ -73,6 +75,9 @@ describe('translation-ready lessons', () => {
       });
     }
   }
+  // A site in one language (a fork that deleted the others) has nothing to compare: say so.
+  if (!compared)
+    it('has no lesson written in two languages yet', () => expect([...writtenLessons().values()].every((l) => l.size < 2)).toBe(true));
 });
 
 describe('the same lesson in every language', () => {

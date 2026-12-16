@@ -59,7 +59,8 @@ Spanish build. So these steps are known to work.
   stops; `npm run build:test` (`NOINDEX=true`) makes a hidden test site whose legal pages say
   "test site" instead ([DEPLOY.md](DEPLOY.md#settings-repository--settings--secrets-and-variables--actions)).
   Lithuanian stays in the tree but is not built (`lt` is not in `locales`). Delete `content/lt/`,
-  `locales/lt.json` and `public/media/lt/` if you like.
+  `locales/lt.json`, `public/media/lt/` and `public/third-party/lt/` if you like: the gate holds
+  without them (the fork test deletes them too, then runs the unit tests).
 
 - [ ] **4. Check** (2 min)
   ```bash

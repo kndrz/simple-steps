@@ -27,7 +27,13 @@ describe('UI strings', () => {
 
   it('names devices as one list, the way each language says "this or that"', () => {
     expect(deviceList('en', ['windows', 'mac', 'chromebook'], fake('en'))).toBe('Windows, Mac, or Chromebook');
-    expect(deviceList('lt', ['windows', 'mac', 'chromebook'], fake('lt'))).toBe('„Windows“, „Mac“ ar „Chromebook“');
+    // Every language names each device and joins them its own way ("ar", "o", "oder").
+    for (const lang of Object.keys(localeFiles)) {
+      const list = deviceList(lang, ['windows', 'mac', 'chromebook'], fake(lang));
+      const names = ['windows', 'mac', 'chromebook'].map((p) => makeT(lang, fake(lang))(`platforms.${p}.name`));
+      for (const name of names) expect(list, lang).toContain(name);
+      expect(list.indexOf(names[0] ?? ''), lang).toBeLessThan(list.indexOf(names[2] ?? ''));
+    }
     expect(deviceList('en', ['iphone'], fake('en'))).toBe('iPhone');
     // Every device of the schema has a short and a long name in every language.
     for (const strings of Object.values(localeFiles)) {
