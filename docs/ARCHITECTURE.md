@@ -113,7 +113,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `picture-marks.mjs` | `npm run marks` | Finds the marks on step pictures for the phone's bigger window around them: `capture/picture-marks.json` ([CAPTURE.md](CAPTURE.md#run)) |
 | `check-dist.mjs` | `npm run check:dist` | The built site: no outside requests, CSP, no leaks, sitemap and robots |
 | `check-media.mjs` | `npm run check:media` | The size budget of pictures and clips |
-| `check-doc-links.mjs` | `npm run check:docs` | Relative links and anchors in every Markdown file |
+| `check-doc-links.mjs` | `npm run check:docs` | Relative links and anchors in every Markdown file; full addresses only in the pull request and issue templates |
 | `fork-test.mjs` | `npm run fork-test` | The fork test: a Spanish fork without Lithuanian, built and checked from scratch |
 | `devices-e2e.mjs` | `npm run devices-e2e` | Browser tests of steps per device and of Try it screens, on test lessons |
 | `sync-e2e.mjs` | `npm run sync-e2e` | Browser tests with the backend on (PocketBase and a fake mail server) |
@@ -123,7 +123,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `in-container.sh` | `npm run gate:container` | Runs a command in the pinned image (the reference gate) |
 | `container-link-deps.sh` | (the image's entrypoint) | Links the image's dependencies into the mounted checkout |
 | `gate.sh` | `scripts/gate.sh` | The gate on the bare machine, from a clean `npm ci` |
-| `lib/` | (imported) | Shared helpers: lesson files and git, config, emails, media budget, doc links, dist scans, free ports |
+| `lib/` | (imported) | Shared helpers: lesson files and git, config, emails, media budget, doc links, dist scans, free ports, `--help` of every tool (`cli.ts`) |
 | `data/` | (read by `setup`) | The data protection authorities of the EU and EEA |
 | `templates/` | (read by `new-lesson`) | The lesson and step templates of each recipe |
 
