@@ -250,7 +250,7 @@ describe('fork rules', () => {
     for (const id of lessonIds('en')) {
       const { data, body } = read(lessonFile('en', id));
       const practice = existsSync(practiceFile('en', id)) ? parse(readFileSync(practiceFile('en', id), 'utf8')) : {};
-      const { id: _id, country: _places, translatedFrom: _from, ...learner } = data;
+      const { id: _id, country: _places, translatedFrom: _from, unverified: _why, ...learner } = data;
       for (const text of [...strings(learner), ...strings(practice), body]) {
         for (const host of text.match(HOST) ?? []) if (isNationalHost(host)) problems.push(`${id}: ${host}`);
         if (MONEY.test(text)) problems.push(`${id}: a currency in "${text.slice(0, 60)}"`);

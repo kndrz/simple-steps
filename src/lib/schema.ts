@@ -330,6 +330,12 @@ export const lessonSchema = z
       })
       .optional(),
     /**
+     * Why the words of this lesson are not yet read off the real screen (a sign-up nobody could
+     * go through, buttons taken from a help page). `lessons:check` refuses to publish it unless
+     * site.config.yaml has `allowUnverified: true`; then its pages carry a short note.
+     */
+    unverified: z.string().min(1).optional(),
+    /**
      * The day somebody last checked this lesson's facts against the real thing (another company's
      * app, its menus, prices, age rules). For lessons whose facts go stale; leave it out for the
      * others. `npm run lessons:check` gives a hint once it is over 6 months old (REVIEW_MONTHS).

@@ -100,6 +100,8 @@ export function address(opts: { domain?: string; url?: string; githubPages?: str
 
 /** Put the answers into the config document, keeping its comments and every other key. */
 export function applySetup(doc: Document, a: SetupAnswers): Document {
+  // A new site starts strict: it publishes no lesson nobody has checked on a real screen (unverified:).
+  if (doc.get('siteId') !== a.siteId && doc.has('allowUnverified')) doc.set('allowUnverified', false);
   doc.set('siteId', a.siteId);
   doc.set('url', a.url);
   doc.set('basePath', a.basePath);

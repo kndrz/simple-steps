@@ -63,6 +63,8 @@ const configSchema = z
       analytics: z.literal(false, { error: 'Simple Steps has no analytics and never will (docs/PRINCIPLES.md)' }).optional(),
     }),
     backend: z.object({ url: z.string().default('') }).default({ url: '' }),
+    /** Publish lessons marked `unverified:` (words not yet read off the real screen), with a note on their pages. */
+    allowUnverified: z.boolean().default(false),
     /** "Start here" asks "Do you have an email?"; each answer opens a lesson. Left out = first lesson. */
     start: z.object({ noEmail: lessonId, hasEmail: lessonId }).optional(),
   })

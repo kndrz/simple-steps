@@ -90,14 +90,16 @@ for (const id of readdirSync(join(work, 'content/es/lessons'))) {
   else writeFileSync(file, readFileSync(file, 'utf8').replace(/^title: .*$/m, `title: ${draftMark}`));
 }
 // A copied country fact may not go live (docs/LESSONS.md#country-facts): lessons:check stops it...
-const copied = (() => {
+/** What lessons:check of the Spanish lessons says when it fails ('' when it passes). */
+function lessonsCheckOutput() {
   try {
     execFileSync(process.execPath, [join(work, 'scripts/lessons-check.ts'), '--quiet', '--lang', 'es'], { cwd: work, env, stdio: 'pipe' });
     return '';
   } catch (e) {
     return String(e.stdout ?? '');
   }
-})();
+}
+const copied = lessonsCheckOutput();
 if (!/es\/04-scams .*step 2 tip is word for word the one of en .*\[country\]/.test(copied)) {
   console.error(`fork-test: lessons:check let a published copy of an English country fact through:\n${copied.slice(0, 2000)}`);
   process.exit(1);
@@ -109,7 +111,9 @@ const withCopies = readdirSync(join(work, 'content/es/lessons')).filter(
   (id) => existsSync(join(work, 'public/media/es', id)) || existsSync(join(work, 'public/third-party/es', id)),
 );
 if (!withCopies.length || !withCopies.every((id) => new RegExp(`es/${id} .*is the en file byte for byte.*\\[media-copy\\]`).test(copied))) {
-  console.error(`fork-test: lessons:check let English screenshots through in ${withCopies.join(', ') || 'no lesson'}:\n${copied.slice(0, 2000)}`);
+  console.error(
+    `fork-test: lessons:check let English screenshots through in ${withCopies.join(', ') || 'no lesson'}:\n${copied.slice(0, 2000)}`,
+  );
   process.exit(1);
 }
 for (const id of withCopies) {
@@ -184,6 +188,18 @@ if (written.siteId !== 'pasos-faciles-prueba' || written.defaultLocale !== 'es')
   console.error(`fork-test: npm run setup wrote an unexpected config (siteId ${written.siteId}, defaultLocale ${written.defaultLocale})`);
   process.exit(1);
 }
+// A new site starts strict: lessons whose words nobody read off the real screen (unverified:) stop
+// lessons:check. This fork accepts them with the note on their pages (allowUnverified: true).
+const unverified = lessonsCheckOutput();
+if (written.allowUnverified !== false || !/es\/16-chatgpt .*\[unverified\]/.test(unverified)) {
+  console.error(
+    `fork-test: a new site publishes unverified lessons (allowUnverified: ${written.allowUnverified}):\n${unverified.slice(0, 2000)}`,
+  );
+  process.exit(1);
+}
+const configDoc = parseDocument(readFileSync(join(work, 'site.config.yaml'), 'utf8'));
+configDoc.set('allowUnverified', true);
+writeFileSync(join(work, 'site.config.yaml'), configDoc.toString());
 
 // --- 4. the fork drops Lithuanian (docs/FORKING.md: "Delete content/lt/, locales/lt.json and
 // public/media/lt/ if you like"), then runs its own gate: lesson checks, the translation to-do list
@@ -370,6 +386,7 @@ for (const page of [`lessons/${stillDraft}/index.html`, `${draftPage}/index.html
 must(!scanDist(dist, ['.html'], (html) => (html.includes(draftMark) ? ['draft text'] : [])).length, 'text of a draft was published');
 must(existsSync(join(dist, `en/lessons/${stillDraft}/index.html`)), `en lost ${stillDraft} (only the es copy is a draft)`);
 must(read('index.html').includes('Inicio'), 'the translated UI string is not used');
+must(read('lessons/16-chatgpt/index.html').includes('data-unverified-note'), 'an unverified lesson has no note on its page');
 // The page tells its scripts the fork's default language (the backend's fallback), never a fixed one.
 must(/"defaultLocale":"es"/.test(read('index.html')), 'the page settings lack defaultLocale "es"');
 

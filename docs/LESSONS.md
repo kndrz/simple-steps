@@ -36,6 +36,7 @@ And one line is for facts that go stale:
 
 | Line | Meaning |
 |---|---|
+| `unverified: the sign-up words come from a help page` | The words of the lesson are not yet read off the real screen (nobody could sign up, the buttons come from a help page). `lessons:check` stops it from going live unless `site.config.yaml` has `allowUnverified: true` (a new site starts with `false`); then its first page says "Not yet checked on a real screen". Drop the line once somebody has checked every name in bold on the real screen. |
 | `reviewed: 2026-12-14` | The day somebody last checked the lesson against the real thing. For lessons about other companies' apps (their menus, free plans, age rules, privacy switches change every few months); leave it out elsewhere. Over 6 months old: `lessons:check` gives a hint ([Keeping facts fresh](#keeping-facts-fresh)). |
 
 ## The four layers
@@ -151,6 +152,11 @@ steps:
 - **Placeholders** from the config: `{{site.name}}`, `{{operator.email}}` … ([TRANSLATING.md](TRANSLATING.md#placeholders)).
 - **Plain language:** one action per step, sentences under ~20 words, the button word in **bold**
   exactly as on screen ([TRANSLATING.md](TRANSLATING.md#writing-for-beginners-of-any-age)).
+- **Every "press X" names X as the screen shows it**, read off a real screen: "press **Log in**",
+  never "press the link that lets you carry on". Words nobody could read off a screen (a sign-up
+  nobody went through) make the lesson `unverified:`. A drawing that shows several of the named
+  controls numbers them, and the text puts each number after its name: "**Settings** (2)"
+  (rubric point 1 and 4, hint `label`).
 
 ### Step kinds
 
@@ -587,6 +593,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
 | "Adapt for your country" left anywhere; a translation whose `country:` place is word for word its source's ([country facts](#country-facts)) | a link to a site of one country (a national domain, a government site) outside a place listed under `country:` |
 | a `TODO` left anywhere | |
+| `unverified:` on a published lesson, unless `allowUnverified: true` in `site.config.yaml` | the lessons with `unverified:` (where the site allows them); a drawing on a `do` or `spot` step that labels none of the two or more controls its text names in bold (no word, no number the text points to) |
 | a straight `"` or another language's quotation mark in what learners read, or a quote never closed (each language's marks: `meta.quotes` in `locales/<lang>.json`) | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |
 | `translatedFrom` names a language that lacks the lesson | |

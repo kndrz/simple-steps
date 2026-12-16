@@ -68,6 +68,7 @@ function validatePublishedLessons(): Promise<void> {
       read: (p) => (existsSync(resolve('public', p)) ? readFileSync(resolve('public', p), 'utf8') : undefined),
       lessonExists: (lang, id) => reachable(lessons, lang, id),
       pageExists: (lang, slug) => reachable(pages, lang, slug),
+      allowUnverified: config.allowUnverified,
       sameFile: (a, b) => {
         const [x, y] = [resolve('public', a), resolve('public', b)];
         return existsSync(x) && existsSync(y) && readFileSync(x).equals(readFileSync(y));

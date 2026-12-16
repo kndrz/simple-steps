@@ -32,6 +32,18 @@ describe('setup', () => {
     expect(c.start).toEqual(parseConfig(shipped).start);
   });
 
+  it('a new site starts strict: no lesson marked unverified: goes live (allowUnverified: false)', () => {
+    const shippedDoc = parseDocument(shipped.replace(/^allowUnverified: .*$/m, 'allowUnverified: true'));
+    expect(parseConfig(applySetup(shippedDoc, spain).toString()).allowUnverified).toBe(false);
+    // Run again on the same site (a new domain, say): its own choice stays.
+    const again = parseDocument(
+      applySetup(parseDocument(shipped), spain)
+        .toString()
+        .replace(/^allowUnverified: .*$/m, 'allowUnverified: true'),
+    );
+    expect(parseConfig(applySetup(again, spain).toString()).allowUnverified).toBe(true);
+  });
+
   it.each([
     [{ domain: 'pasosfaciles.es' }, { url: 'https://pasosfaciles.es', basePath: '/' }],
     [{ url: 'https://example.org/pasos/' }, { url: 'https://example.org', basePath: '/pasos/' }],

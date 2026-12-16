@@ -29,6 +29,8 @@ export interface CheckContext {
   today?: Date;
   /** The quotation marks of `lang`, opening then closing: meta.quotes of locales/<lang>.json. */
   quotes?(lang: string): string | undefined;
+  /** allowUnverified of site.config.yaml: lessons with `unverified:` may be published, with a note. */
+  allowUnverified?: boolean;
   /** Are these two files under public/ the same, byte for byte (false when one is missing)? */
   sameFile?(a: string, b: string): boolean;
 }
@@ -216,6 +218,16 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   const id = lesson.id;
 
   if (id !== folder) add('error', 'id', 'lesson', `id is "${id}" but the folder is "${folder}": they must be the same`);
+
+  // Words not yet read off the real screen: published only where the site allows it (with a note).
+  if (lesson.unverified) {
+    add(
+      ctx.allowUnverified ? 'warning' : 'error',
+      'unverified',
+      'lesson',
+      `unverified: ${lesson.unverified}. Check every name in bold against the real screen, then drop unverified:${ctx.allowUnverified ? ' (published with a note: allowUnverified is on in site.config.yaml)' : ', or set allowUnverified: true in site.config.yaml to publish it with a note'}`,
+    );
+  }
 
   // A hint, never an error: a day passing must not break a build that was green the day before.
   const stale = reviewProblem(lesson.reviewed, ctx.today);
@@ -487,6 +499,37 @@ function checkKind(step: Step, s: { at: string; tryHere: boolean; drawing: strin
         : `public/${src} marks nothing: on a spot step the picture marks each sign to notice, with numbers when there are several`,
     );
   }
+  const unlabeled = s.drawing === undefined ? [] : unlabeledControls(step.text, s.drawing);
+  if (unlabeled.length >= 2) {
+    add(
+      'warning',
+      'label',
+      `${s.at} › image`,
+      `the text names ${unlabeled.map((n) => `**${n}**`).join(', ')}, but the drawing labels none of them: which shape is which? Number them in the drawing and write each number after its name (**Settings** (2)), or use a screenshot`,
+    );
+  }
+}
+
+/**
+ * The controls a step names in **bold** that its drawing (SVG text) does not label. A name is
+ * labelled when the drawing shows it as text (chatgpt.com, +) or when the text puts a number of the
+ * drawing after it ("**Settings** (2)"). Words to type (a sentence, over five words) are no control.
+ * Empty when the drawing labels any of them: then it does number its spots. One unlabelled name is
+ * fine: the ring shows it. Several are a hint (rule label): the learner cannot tell them apart.
+ */
+export function unlabeledControls(text: string, drawing: string): string[] {
+  const shown = new Set([...drawing.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map((m) => (m[1] ?? '').trim()));
+  const names: string[] = [];
+  for (const m of text.matchAll(/\*\*(.+?)\*\*/g)) {
+    const name = m[1] ?? '';
+    if (/[.?!:]$/.test(name) || name.split(/\s+/).length > 5) continue;
+    // Its number: the first "(n)" after it, before the next name in bold or the end of the sentence.
+    const after = text.slice((m.index ?? 0) + m[0].length).split(/\*\*|[.!?](?:\s|$)|\n/)[0] ?? '';
+    const n = after.match(/\((\d+)\)/)?.[1];
+    if (shown.has(name) || (n && shown.has(n))) return [];
+    if (!names.includes(name)) names.push(name);
+  }
+  return names;
 }
 
 /** The checks checkLesson hands to checkPractice. */

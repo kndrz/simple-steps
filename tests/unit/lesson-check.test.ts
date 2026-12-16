@@ -13,6 +13,7 @@ import {
   reviewProblem,
   sentences,
   stepShape,
+  unlabeledControls,
   wordCount,
   type CheckContext,
 } from '../../src/lib/lesson-check';
@@ -624,6 +625,37 @@ describe('lesson checks', () => {
     copies.clear();
     expect(found({ translatedFrom: { lang: 'en', rev: 'abc1234' } })).toEqual([]);
     expect(found({})).toEqual([]);
+  });
+
+  it('unverified: not live unless the site allows it (allowUnverified), and then still listed', () => {
+    const marked = lesson({ unverified: 'the sign-up words come from a help page' });
+    const found = (c: CheckContext) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: marked, body: '' }, c).filter((i) => i.rule === 'unverified');
+    expect(found(ctx).map((i) => i.level)).toEqual(['error']);
+    expect(found({ ...ctx, allowUnverified: true }).map((i) => i.level)).toEqual(['warning']);
+    expect(checkLesson({ lang: 'en', folder: '01-x', lesson: lesson(), body: '' }, ctx).filter((i) => i.rule === 'unverified')).toEqual([]);
+  });
+
+  it('a drawing tells apart the controls a step names: by their word or a number the text points to', () => {
+    const plain = '<svg><circle r="9" stroke="#FFC53D"/></svg>';
+    const numbered = '<svg><circle r="9" stroke="#FFC53D"/><text x="1">1</text><text x="2">2</text></svg>';
+    expect(unlabeledControls('Press **+**, then choose **Add photos**.', plain)).toEqual(['+', 'Add photos']);
+    expect(unlabeledControls('Press **+** (1), then choose **Add photos** (2).', numbered)).toEqual([]);
+    // The number may follow a name in brackets; a word the drawing shows is its own label.
+    expect(unlabeledControls('Paspauskite **Nustatymai** (**Settings**) (1).', numbered)).toEqual([]);
+    expect(unlabeledControls('Type **chatgpt.com**, press **Enter**.', '<svg><text>chatgpt.com</text></svg>')).toEqual([]);
+    // Words to type are no control.
+    expect(unlabeledControls('Write **What is this plant?** and press **Send**.', plain)).toEqual(['Send']);
+    const hint = (text: string, src: string) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({}, { text, image: { src, alt: 'A screen' } }), body: '' }, ctx).filter(
+        (i) => i.rule === 'label',
+      );
+    expect(hint('Press **+**, then choose **Add photos**.', 'media/shared/marked.svg').map((i) => [i.level, i.where])).toEqual([
+      ['warning', 'step 1 › image'],
+    ]);
+    // One name: the ring shows it. A screenshot shows the real words.
+    expect(hint('Press **Send**.', 'media/shared/marked.svg')).toEqual([]);
+    expect(hint('Press **+**, then choose **Add photos**.', 'media/en/01-x/1.webp')).toEqual([]);
   });
 
   it('quotation marks: the ones of the language (meta.quotes), opened and closed', () => {

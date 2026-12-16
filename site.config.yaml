@@ -69,6 +69,10 @@ start:
   noEmail: 01-email
   hasEmail: 05-first-ai-question
 
+# Lessons marked unverified: (their button names are not yet read off the real screen) may be
+# published, each page with a short note saying so. npm run setup sets it to false for a new site.
+allowUnverified: true
+
 # Only used when features.progressSync is on.
 backend:
   url: ""

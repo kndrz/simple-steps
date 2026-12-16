@@ -28,6 +28,7 @@
 #   replace them with real screenshots: capture/manual/ai-providers.md.
 id: 16-chatgpt
 status: published
+unverified: the sign-up buttons, what the sign-up asks for and the place of Temporary come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 16
 group: ai
 title: Pradėkite su „ChatGPT“

@@ -15,7 +15,7 @@ For each step, and then for the lesson as a whole.
 
 | # | Point | Passes when | Fails when |
 |---|---|---|---|
-| 1 | **Plain words** | Everyday words; a needed term (browser, address bar) is explained once. Sentences under about 20 words. The button word is in **bold**, exactly as on the screen. | Jargon, abbreviations, a button named differently from the picture. |
+| 1 | **Plain words** | Everyday words; a needed term (browser, address bar) is explained once. Sentences under about 20 words. Every "press X" names X in **bold**, as the screen shows it, read off a real screen (else the lesson has `unverified:`). | Jargon, abbreviations, a button named differently from the picture, "press the link that lets you…" instead of the link's words. |
 | 2 | **Adult tone** | Direct and respectful, a little dry humour at most. Written for a mechanic of 35 and a pensioner of 80 alike. | "Easy", "don't worry", "even you can", praise for children, anything about age, exclamation marks. |
 | 3 | **One idea per step** | A `do` step is one action (or two that belong together: type, then press Enter). A `read` step is one idea. A `spot` step is one example. | Two actions, two ideas, a step that needs scrolling twice on a phone. |
 | 4 | **The picture shows where to press** | From the picture alone a beginner can say where to look and what to press (`do`), or what sign to notice (`spot`). The real address, the real button, the spot marked. Several things to press carry numbers, and the text uses the same numbers. | A grey box, an empty address bar, a mark on the wrong thing, a picture of something else than the text says. |

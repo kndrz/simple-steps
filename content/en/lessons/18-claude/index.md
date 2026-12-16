@@ -33,6 +33,7 @@
 # paragraph of the introduction to say so.
 id: 18-claude
 status: published
+unverified: the words on the sign-up buttons come from Anthropic's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 18
 group: ai
 title: Start with Claude

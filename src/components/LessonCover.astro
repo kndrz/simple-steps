@@ -121,6 +121,7 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
       )
     }
     {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
+    {lesson.data.unverified && <p class="note" lang={labelLang} data-unverified-note>{t('lessons.unverified')}</p>}
     <ShortVersion lesson={lesson} lang={lang}>{explain && <ExplainSimply explain={explain} lesson={lesson} lang={lang} />}</ShortVersion>
     {
       draft ? (

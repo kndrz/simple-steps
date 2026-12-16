@@ -37,6 +37,7 @@
 #   real screen (capture/manual/ai-providers.md).
 id: 19-copilot
 status: published
+unverified: the sign-in button, the menu of the plus sign and where the settings sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
 group: ai
 title: Pradėkite su „Copilot“

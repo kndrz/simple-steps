@@ -105,13 +105,16 @@ export function loadAll(root = '.'): Loaded[] {
 }
 
 /** The language the others are compared with: defaultLocale of site.config.yaml (when readable). */
-function defaultLang(root: string): string | undefined {
+function siteConfig(root: string): { defaultLocale?: string; allowUnverified?: boolean } {
   try {
-    const config = parse(readFileSync(process.env.SITE_CONFIG || join(root, 'site.config.yaml'), 'utf8')) as { defaultLocale?: string };
-    return config.defaultLocale;
+    return parse(readFileSync(process.env.SITE_CONFIG || join(root, 'site.config.yaml'), 'utf8')) ?? {};
   } catch {
-    return undefined;
+    return {};
   }
+}
+
+function defaultLang(root: string): string | undefined {
+  return siteConfig(root).defaultLocale;
 }
 
 /** An issue of a file every lesson of a language shares (levels.yaml, groups.yaml, skills.yaml). */
@@ -244,6 +247,7 @@ export function checkContent(root = '.', only: { lang?: string; lesson?: string 
     lessonExists: (_lang, id) => all.some((l) => l.id === id),
     pageExists: (lang, slug) => pages(lang).includes(slug) || contentLangs(root).some((l) => pages(l).includes(slug)),
     quotes: (lang) => localeMeta(root, lang).quotes,
+    allowUnverified: siteConfig(root).allowUnverified === true,
     sameFile: (a, b) => existsSync(pub(a)) && existsSync(pub(b)) && readFileSync(pub(a)).equals(readFileSync(pub(b))),
   };
   const budgetSeen = new Set<string>();
