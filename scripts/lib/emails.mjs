@@ -4,6 +4,7 @@
  *   <name>.html  simple HTML version
  * Site values ({{site.name}}, {{site.url}}, …) are filled here at build time; the server fills
  * {CODE}, {CODE_SPACED}, {MINUTES}, {MONTHS}, {DAYS} when it sends.
+ * Plus the few texts the server writes itself, from locales/<lang>.json (the export's `about`).
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -33,12 +34,24 @@ function source(root, lang, defaultLocale, file) {
   throw new Error(`content/${defaultLocale}/emails/${file} is missing`);
 }
 
+/** A UI string of locales/<lang>.json ("progress.exportAbout"), or the default language's. */
+function uiString(root, lang, defaultLocale, key) {
+  for (const l of [lang, defaultLocale]) {
+    const p = join(root, 'locales', `${l}.json`);
+    if (!existsSync(p)) continue;
+    const value = key.split('.').reduce((o, k) => o?.[k], JSON.parse(readFileSync(p, 'utf8')));
+    if (typeof value === 'string') return value;
+  }
+  throw new Error(`locales/${defaultLocale}.json has no ${key}`);
+}
+
 export function buildEmails(config, root = '.') {
   const locales = {};
   for (const lang of config.locales) {
     const ctx = siteContext(lang, config);
     const htmlCtx = deepMap(ctx, escapeHtml);
-    const out = { siteName: ctx.site.name };
+    // What "Download my data" says about the account part, in the learner's language.
+    const out = { siteName: ctx.site.name, exportAbout: uiString(root, lang, config.defaultLocale, 'progress.exportAbout') };
     for (const name of EMAILS) {
       const txtPath = source(root, lang, config.defaultLocale, `${name}.txt`);
       const htmlPath = source(root, lang, config.defaultLocale, `${name}.html`);

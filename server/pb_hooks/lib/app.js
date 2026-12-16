@@ -10,7 +10,7 @@
  *   POST   /api/ss/logout                      → ends every login key of this account
  *   GET    /api/ss/progress                    → ProgressData
  *   PUT    /api/ss/progress   ProgressData     → union of server + sent progress
- *   GET    /api/ss/export                      → everything we hold about this learner
+ *   GET    /api/ss/export?lang=xx              → everything we hold about this learner
  *   DELETE /api/ss/account                     → erase account + progress at once
  *   POST   /api/ss/snapshot   { code, card }   → store a progress card's QR text (no account needed)
  *   POST   /api/ss/snapshot/find { code }      → { card } for a word code ({ version: 1, lessons }
@@ -322,9 +322,12 @@ function putProgress(e) {
 
 function exportAccount(e) {
   const u = e.auth;
+  // The page asks in its own language (?lang=); the text comes from locales/<lang>.json via site.json.
+  const all = emails();
+  const lang = core.pickLang(e.request.url.query().get('lang'), all);
   return e.json(200, {
     exportedAt: new Date().toISOString(),
-    about: 'Everything this website stores about you. Step 0 means "lesson finished".',
+    about: all && all.locales[lang] ? all.locales[lang].exportAbout || '' : '',
     account: {
       email: u.email(),
       verified: u.verified(),

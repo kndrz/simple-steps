@@ -95,7 +95,7 @@ export class PocketBaseSync implements ProgressSyncAdapter {
   }
 
   async exportAccount() {
-    return this.call<unknown>('GET', '/api/ss/export', undefined, true);
+    return this.call<unknown>('GET', `/api/ss/export?lang=${encodeURIComponent(this.lang)}`, undefined, true);
   }
 
   async saveCard(code: string, card: string) {

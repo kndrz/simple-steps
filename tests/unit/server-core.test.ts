@@ -104,6 +104,9 @@ describe('emails and retention', () => {
     // Built-in object keys are not languages (audit BE-13).
     expect(core.pickLang('constructor', emails)).toBe('lt');
     expect(core.pickLang('__proto__', emails)).toBe('lt');
+    // Never a fixed language: without a default, the site's first language; without site.json, none.
+    expect(core.pickLang('en', { locales: { es: {} } })).toBe('es');
+    expect(core.pickLang('en', null)).toBe('');
   });
 
   it('purge cutoffs: warn 30 days before deleting, configurable months', () => {

@@ -37,6 +37,8 @@ test('code login: device progress goes into the account; the email is plain and 
   const res = await fetch(`${backend}/api/ss/export`, { headers: { Authorization: (await token(page))! } });
   const data = await res.json();
   expect(data.account.email).toBe(email);
+  // Asked without a language, the export speaks the site's default one (never a fixed language).
+  expect(data.about).toBe(t('progress.exportAbout'));
   expect(data.account.verified).toBe(true);
   expect(data.progress.filter((r: any) => r.lesson === '00-how-to-use').map((r: any) => r.step)).toEqual([1, 2]);
   expect(Object.keys(data.account).sort()).toEqual(['created', 'email', 'inactivityWarningSent', 'lastActive', 'updated', 'verified']);

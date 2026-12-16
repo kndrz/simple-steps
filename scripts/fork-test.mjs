@@ -15,6 +15,7 @@
  * Lithuanian letters, /lt/ pages, the original site names, operator, domain or authority.
  */
 import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parse } from 'yaml';
@@ -59,7 +60,13 @@ run('scripts/new-locale.ts', ['es', '--from', 'en']);
 
 // --- 2. the translator's work: some UI strings, every lesson and page published but one of each
 const esUi = join(work, 'locales/es.json');
-writeFileSync(esUi, readFileSync(esUi, 'utf8').replace('"home": "Home"', '"home": "Inicio"'));
+const exportAbout = 'Todo lo que esta web guarda sobre ti.';
+writeFileSync(
+  esUi,
+  readFileSync(esUi, 'utf8')
+    .replace('"home": "Home"', '"home": "Inicio"')
+    .replace(/"exportAbout": "(?:[^"\\]|\\.)*"/, `"exportAbout": ${JSON.stringify(exportAbout)}`),
+);
 const stillDraft = '07-family-message';
 const draftPage = 'terms';
 const draftMark = 'BORRADOR SIN PUBLICAR';
@@ -306,6 +313,24 @@ for (const page of [`lessons/${stillDraft}/index.html`, `${draftPage}/index.html
 must(!scanDist(dist, ['.html'], (html) => (html.includes(draftMark) ? ['draft text'] : [])).length, 'text of a draft was published');
 must(existsSync(join(dist, `en/lessons/${stillDraft}/index.html`)), `en lost ${stillDraft} (only the es copy is a draft)`);
 must(read('index.html').includes('Inicio'), 'the translated UI string is not used');
+// The page tells its scripts the fork's default language (the backend's fallback), never a fixed one.
+must(/"defaultLocale":"es"/.test(read('index.html')), 'the page settings lack defaultLocale "es"');
+
+// The optional backend speaks the fork's languages: its texts come from the fork's files, and a
+// request without a known language gets the fork's default (scripts/build-server.mjs, server/).
+run('scripts/build-server.mjs', [join(work, '.cache/server')]);
+const site = JSON.parse(readFileSync(join(work, '.cache/server/site.json'), 'utf8'));
+must(site.defaultLocale === 'es', `server site.json: defaultLocale ${site.defaultLocale}, not es`);
+must(site.locales.es?.exportAbout === exportAbout, `server: the export's about line in es is "${site.locales.es?.exportAbout}"`);
+const serverCore = createRequire(import.meta.url)(join(work, 'server/pb_hooks/lib/core.js'));
+must(
+  serverCore.pickLang(undefined, site) === 'es' && serverCore.pickLang('de', site) === 'es',
+  'server: an unknown language does not fall back to es',
+);
+must(
+  !/Everything this website stores/.test(readFileSync(join(work, 'server/pb_hooks/lib/app.js'), 'utf8')),
+  'server: app.js holds English text of its own',
+);
 must(
   !/class="unpublished"/.test(read('lessons/index.html') + read('lessons/00-how-to-use/index.html')),
   'a production page shows the draft band',

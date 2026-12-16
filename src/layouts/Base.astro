@@ -78,6 +78,7 @@ const canonicalRest = restOf(canonical);
 const headAlternates = alternates.map((a) => ({ ...a, path: localeHref(a.lang) + canonicalRest }));
 const settings = jsonForScript({
   siteId: config.siteId,
+  defaultLocale: config.defaultLocale,
   progressSync: config.features.progressSync,
   backendUrl: config.features.progressSync ? config.backend.url : '',
 });

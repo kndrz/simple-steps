@@ -291,10 +291,15 @@ function purgeCutoffs(nowMs, months) {
   };
 }
 
-/** Pick the email language: the asked one when we have templates for it, else the default. */
+/**
+ * Pick the language of an email or a text: the asked one when site.json has it, else the site's
+ * default language (else its first one). Never a fixed language: a fork's default is its own.
+ */
 function pickLang(lang, emails) {
-  if (typeof lang === 'string' && emails && emails.locales && Object.prototype.hasOwnProperty.call(emails.locales, lang)) return lang;
-  return emails && emails.defaultLocale ? emails.defaultLocale : 'en';
+  const locales = (emails && emails.locales) || {};
+  if (typeof lang === 'string' && Object.prototype.hasOwnProperty.call(locales, lang)) return lang;
+  if (emails && emails.defaultLocale) return emails.defaultLocale;
+  return Object.keys(locales)[0] || '';
 }
 
 /** Paths the public may reach; everything else PocketBase serves answers 404 to them. */

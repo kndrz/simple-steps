@@ -22,6 +22,8 @@ describe('build-server emails', () => {
         expect(e.html).toMatch(/^<!doctype html>/);
         expect(e.html).toContain(`lang="${lang}"`);
       }
+      // The export's "about" line, from the language's UI strings (server/pb_hooks/lib/app.js).
+      expect(l.exportAbout).toBe(JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8')).progress.exportAbout);
       expect(l['login-code'].subject).toContain('{CODE}');
       expect(l['login-code'].text).toContain('{CODE_SPACED}');
     }
@@ -39,5 +41,6 @@ describe('build-server emails', () => {
     // no content/xx/emails → default language text
     const def = out.locales[config.defaultLocale]['login-code'].text.split('\n')[0];
     expect(out.locales.xx['login-code'].text.split('\n')[0]).toBe(def);
+    expect(out.locales.xx.exportAbout).toBe(out.locales[config.defaultLocale].exportAbout);
   });
 });

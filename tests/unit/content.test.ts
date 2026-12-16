@@ -238,12 +238,24 @@ describe('fork rules', () => {
   });
 
   it('the privacy notice names data, legal basis, rights and the authority', () => {
+    // The GDPR article as every language cites it, by its numbers and letter: "Article 6(1)(b)",
+    // "6 straipsnio 1 dalies b punktas", "artículo 6, apartado 1, letra b)", "Art. 6 Abs. 1 lit. b".
+    const article = (point: string) => new RegExp(`\\b6\\b\\D{0,40}\\b1\\b\\D{0,40}\\b${point}\\b`);
     for (const lang of langs) {
       const text = renderTemplate(read(`content/${lang}/pages/privacy.md`).text, templateContext(lang, withSync));
       expect(text).toContain(config.operator.email);
       expect(text).toContain(config.legal.dataProtectionAuthority.url);
-      expect(text).toMatch(/6\(1\)\(b\)|6 straipsnio 1 dalies b/);
+      expect(text, `${lang}: the contract basis, Article 6(1)(b)`).toMatch(article('b'));
+      expect(text, `${lang}: legitimate interest, Article 6(1)(f)`).toMatch(article('f'));
     }
+    for (const cited of [
+      'GDPR Article 6(1)(b)',
+      'BDAR 6 straipsnio 1 dalies b punktas',
+      'artículo 6, apartado 1, letra b)',
+      'Art. 6 Abs. 1 lit. b DSGVO',
+    ])
+      expect(cited).toMatch(article('b'));
+    expect('Article 6(1)(f)').not.toMatch(article('b'));
   });
 });
 

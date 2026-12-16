@@ -261,6 +261,7 @@
     "yourData": "Jūsų duomenys",
     "download": "Atsisiųsti mano duomenis",
     "downloadHint": "Failas su viskuo, ką ši svetainė apie jus saugo.",
+    "exportAbout": "Viskas, ką ši svetainė apie jus saugo. 0 žingsnis reiškia „pamoka baigta“.",
     "deleteDevice": "Ištrinti mano pažangą šiame įrenginyje",
     "deleteDeviceAsk": "Ar tikrai? Šiame įrenginyje baigti žingsniai dings.",
     "deleteDeviceYes": "Taip, ištrinti",

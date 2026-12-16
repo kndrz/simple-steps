@@ -261,6 +261,7 @@
     "yourData": "Your data",
     "download": "Download my data",
     "downloadHint": "A file with everything this website keeps about you.",
+    "exportAbout": "Everything this website stores about you. Step 0 means \"lesson finished\".",
     "deleteDevice": "Delete my progress on this device",
     "deleteDeviceAsk": "Are you sure? The steps you finished on this device will be gone.",
     "deleteDeviceYes": "Yes, delete it",

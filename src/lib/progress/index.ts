@@ -14,6 +14,8 @@ export { mergeProgress, resumeStep } from './merge';
 
 export interface ClientSettings {
   siteId: string;
+  /** The site's default language: what the backend uses when the page says none. */
+  defaultLocale: string;
   progressSync: boolean;
   backendUrl: string;
 }
@@ -57,7 +59,7 @@ export function syncAdapter(): ProgressSyncAdapter | null {
           s.backendUrl,
           new SessionStore(s.siteId, safeLocalStorage()),
           () => progressStore().activeProfile().id,
-          document.documentElement.lang || 'en',
+          document.documentElement.lang || s.defaultLocale,
         )
       : null;
   return adapter;
