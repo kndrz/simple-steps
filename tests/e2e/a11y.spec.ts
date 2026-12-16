@@ -240,6 +240,26 @@ test('no screen scrolls sideways', async ({ page }) => {
   }
 });
 
+test.describe('phone header (360px)', () => {
+  test.use({ viewport: { width: 360, height: 740 } });
+  test('the site name, then the menu in one row, in every language', async ({ page }) => {
+    for (const l of config.locales as string[]) {
+      for (const path of ['', 'lessons/', 'progress/']) {
+        const at = `${l === config.defaultLocale ? '' : `${l}/`}${path}`;
+        await page.goto(at);
+        const rows = await page.locator('.site-header').evaluate((header) => {
+          const tops = [header.querySelector('.brand'), ...header.querySelectorAll('.nav-list a')].map((el) =>
+            Math.round(el!.getBoundingClientRect().top),
+          );
+          return new Set(tops).size;
+        });
+        expect(rows, `/${at}: rows in the header`).toBeLessThanOrEqual(2);
+        expect(await scrollsSideways(page), `/${at}`).toBe(false);
+      }
+    }
+  });
+});
+
 test.describe('small screen (320px wide, the WCAG reflow size)', () => {
   test.use({ viewport: { width: 320, height: 568 } });
   test('nothing scrolls sideways, Next stays reachable', async ({ page }) => {

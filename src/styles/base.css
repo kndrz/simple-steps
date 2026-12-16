@@ -198,6 +198,36 @@ main {
 .site-header .nav-list {
   margin-inline: calc(var(--s-2) * -1);
 }
+/*
+ * Phones: the menu is one row of three equal tabs under the name, each word under its icon (a
+ * long word like "Mano pažanga" breaks between its words inside its tab). Beside each other the
+ * links would need three rows on a 360px phone. A tab grows to its longest word, so with very big
+ * text the tabs still go onto more rows instead of out of the screen.
+ */
+@media (max-width: 33.99em) {
+  .site-header nav {
+    flex: 1 1 100%;
+  }
+  .site-header .nav-list {
+    gap: 0 var(--s-1);
+    margin-inline: calc(var(--s-1) * -1);
+  }
+  .site-header .nav-list li {
+    flex: 1 1 0;
+    min-width: min-content;
+  }
+  /* Tabs of one row are as tall as the tallest, so the "you are here" marks line up. */
+  .site-header .nav-list a {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.15em;
+    width: 100%;
+    height: 100%;
+    padding: var(--s-1) var(--s-1) 0.55rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+}
 /* "You are here": the marker under the current page or language. */
 .nav-list a[aria-current] {
   text-decoration: none;
