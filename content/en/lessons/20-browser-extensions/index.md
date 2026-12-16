@@ -117,12 +117,12 @@ steps:
     text: |
       Press **Add to Chrome**. A small window opens. It lists what the extension will be able to do.
 
-      The widest permission is **Read and change all your data on all websites**. With it, the extension sees everything you do in the browser.
+      The widest permission is **Read and change all your data on all websites** (1). With it, the extension sees everything you do in the browser.
 
-      A spelling checker needs that. A calculator does not. It asks for more than it needs? Press **Cancel**.
+      A spelling checker needs that. A calculator does not. It asks for more than it needs? Press **Cancel** (2).
     image:
       src: media/shared/browser/extension-asks.svg
-      alt: A small window with the name of the extension, two lines that each start with an eye, and two keys under them. The two lines are circled.
+      alt: A small window with the name of the extension, two lines that each start with an eye, and two keys under them. 1 is the two lines, circled. 2 is the light key, circled.
     explain:
       diagram: compare
       left: {parts: [someone, {show: key, look: amber}], mark: tick}

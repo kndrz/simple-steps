@@ -157,14 +157,14 @@ steps:
   - title: Išjunkite
     kind: do
     text: |
-      Naršyklės viršuje dešinėje paspauskite tris taškus. Meniu pasirinkite nustatymus – eilutę su krumpliaračiu. Naršyklėje „Chrome“ ji vadinasi **Nustatymai**.
+      Naršyklės viršuje dešinėje paspauskite tris taškus (1). Meniu pasirinkite nustatymus – eilutę su krumpliaračiu. Naršyklėje „Chrome“ ji vadinasi **Nustatymai**.
 
-      Naršyklėje „Edge“ atidarykite skyrių, kurio pavadinime yra **Copilot**. Išjunkite jungiklį apie konteksto užuominas. Tada „Copilot“ jūsų puslapių nebeskaito.
+      Naršyklėje „Edge“ atidarykite skyrių, kurio pavadinime yra **Copilot** (2). Išjunkite jungiklį apie konteksto užuominas (3). Tada „Copilot“ jūsų puslapių nebeskaito.
 
-      Naršyklėje „Chrome“ atidarykite **DI naujovės**, tada **„Gemini“ naršyklėje „Chrome“**. Ten galite paslėpti mygtuką ir išjungti **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką**.
+      Naršyklėje „Chrome“ atidarykite **DI naujovės** (2), tada **„Gemini“ naršyklėje „Chrome“**. Ten galite paslėpti mygtuką ir išjungti **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (3).
     image:
       src: media/shared/browser/ai-off.svg
-      alt: Naršyklės nustatymų puslapis. Kairėje – meniu, viena eilutė pasirinkta. Dešinėje – trys eilutės, kiekviena su jungikliu. Pirmasis jungiklis išjungtas ir apibrėžtas.
+      alt: Naršyklės nustatymų puslapis. 1 – trys taškai viršuje dešinėje. 2 – pasirinkta kairiojo meniu eilutė. 3 – pirmasis iš trijų jungiklių dešinėje, išjungtas ir apibrėžtas.
     tip: Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba su DI pavadinimu. Tokios nėra? Vadinasi, nėra ko išjungti.
   - title: Kitų įmonių DI plėtiniai
     kind: read

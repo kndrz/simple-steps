@@ -116,12 +116,12 @@ steps:
     text: |
       Paspauskite **Pridėti prie „Chrome“**. Atsidarys mažas langas. Jame išvardyta, ką plėtinys galės daryti.
 
-      Plačiausias leidimas – **Skaityti ir keisti visus jūsų duomenis visose svetainėse**. Su juo plėtinys mato viską, ką darote naršyklėje.
+      Plačiausias leidimas – **Skaityti ir keisti visus jūsų duomenis visose svetainėse** (1). Su juo plėtinys mato viską, ką darote naršyklėje.
 
-      Rašybos tikrinimui to reikia. Skaičiuotuvui – ne. Prašo daugiau, negu reikia? Spauskite **Atšaukti**.
+      Rašybos tikrinimui to reikia. Skaičiuotuvui – ne. Prašo daugiau, negu reikia? Spauskite **Atšaukti** (2).
     image:
       src: media/shared/browser/extension-asks.svg
-      alt: Mažas langas su plėtinio pavadinimu, dviem eilutėmis, kurių kiekviena prasideda akimi, ir dviem mygtukais po jomis. Abi eilutės apibrėžtos.
+      alt: Mažas langas su plėtinio pavadinimu, dviem eilutėmis, kurių kiekviena prasideda akimi, ir dviem mygtukais po jomis. 1 – apibrėžtos abi eilutės. 2 – apibrėžtas šviesus mygtukas.
     explain:
       diagram: compare
       left: {parts: [someone, {show: key, look: amber}], mark: tick}

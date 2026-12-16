@@ -155,14 +155,14 @@ steps:
   - title: Switch it off
     kind: do
     text: |
-      Press the three dots at the top right of the browser, then **Settings**.
+      Press the three dots (1) at the top right of the browser, then **Settings**.
 
-      In Edge, open **Copilot and AI**. Switch off **Allow Copilot to read context clues on the web**. Copilot then no longer reads your pages.
+      In Edge, open **Copilot and AI** (2). Switch off **Allow Copilot to read context clues on the web** (3). Copilot then no longer reads your pages.
 
-      In Chrome, open **AI innovations**, then **Gemini in Chrome**. There you can hide the button and switch off **Share current tab by default**.
+      In Chrome, open **AI innovations** (2), then **Gemini in Chrome**. There you can hide the button and switch off **Share current tab by default** (3).
     image:
       src: media/shared/browser/ai-off.svg
-      alt: The settings page of a browser. On the left a menu with one line chosen. On the right three lines, each with a switch. The first switch is off and circled.
+      alt: The settings page of a browser. 1 is the three dots at the top right. 2 is the chosen line of the menu on the left. 3 is the first of three switches on the right, off and circled.
     tip: These names change often. Look for a line with the word AI, or with the name of the AI, in it. There is none? Then there is nothing to switch off.
   - title: AI extensions from other companies
     kind: read
