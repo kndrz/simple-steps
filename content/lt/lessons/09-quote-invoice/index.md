@@ -40,7 +40,7 @@ steps:
       Prieš rašydami pasižymėkite: kokie darbai, kokios medžiagos, kiek laiko užtruks, kokia kaina ir kada galite pradėti.
     image:
       src: media/shared/ai/notes.svg
-      alt: 'Užrašų lapas su penkiomis eilutėmis: darbai, medžiagos, laikas, kaina ir data.'
+      alt: 'Užrašų lapas su penkiomis eilutėmis: darbai, medžiagos, laikas, kaina ir data. Eilutės apibrėžtos.'
   - title: Parašykite tai DI savais žodžiais
     kind: do
     text: |

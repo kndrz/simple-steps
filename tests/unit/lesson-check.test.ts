@@ -120,18 +120,27 @@ describe('lesson checks', () => {
   });
 
   it.each([
-    ['a step without picture or video', lesson({}, { image: undefined }), 'step-media'],
+    ['a step to read without picture or video', lesson({}, { kind: 'read', image: undefined }), 'step-media'],
     ['a long sentence', lesson({}, { text: `${'word '.repeat(25)}end.` }), 'readability'],
     ['a long step', lesson({}, { text: 'Short one. '.repeat(45) }), 'readability'],
     ['a picture from another lesson folder', lesson({}, { image: { src: 'media/en/other/1.webp', alt: 'x' } }), 'media-folder'],
-    ['a drawing that marks nothing', lesson({}, { image: { src: 'media/shared/plain.svg', alt: 'x' } }), 'mark'],
+    [
+      'a drawing on a step to read that marks nothing',
+      lesson({}, { kind: 'read', image: { src: 'media/shared/plain.svg', alt: 'x' } }),
+      'mark',
+    ],
+    [
+      'a long step to read',
+      lesson({}, { kind: 'read', text: 'Short one. '.repeat(40), tip: 'A tip of five words.', warning: 'Short one. '.repeat(8) }),
+      'kind',
+    ],
   ])('hint only: %s', (_, l, rule) => {
     expect(rules(l, 'warning')).toContain(rule);
     expect(rules(l, 'error')).toEqual([]);
   });
 
   it('a step drawing shows where to look: a ring, arrow or number, a tick or a cross', () => {
-    const drawn = (src: string) => rules(lesson({}, { image: { src, alt: 'x' } }), 'warning');
+    const drawn = (src: string) => rules(lesson({}, { kind: 'read', image: { src, alt: 'x' } }), 'warning');
     expect(drawn('media/shared/marked.svg')).toEqual([]);
     // Nothing to press (an idea, a thing done away from the screen): the drawing says so itself.
     expect(drawn('media/shared/idea.svg')).toEqual([]);
@@ -140,6 +149,31 @@ describe('lesson checks', () => {
     expect(hasMark('<svg><g data-mark="none"/></svg>'), 'only the drawing as a whole can say it').toBe(false);
     // Screenshots are not read here: the capture tool refuses one without a mark.
     expect(drawn('media/en/01-x/1.webp')).toEqual([]);
+  });
+
+  it('step kinds: a do step shows where to act, a spot step marks its signs, a step to read stays short', () => {
+    const found = (step: Record<string, unknown>) => run(lesson({}, step)).map((i) => `${i.level} ${i.rule} ${i.where}`);
+    const picture = (src: string) => ({ image: { src, alt: 'x' } });
+    // do: a picture or clip whose drawing marks the spot; a screenshot is marked by the capture tool.
+    expect(found({ kind: 'do', ...picture('media/shared/marked.svg') })).toEqual([]);
+    expect(found({ kind: 'do', ...picture('media/en/01-x/1.webp') })).toEqual([]);
+    expect(found({ kind: 'do', image: undefined })).toEqual(['error kind step 1']);
+    expect(found({ kind: 'do', ...picture('media/shared/plain.svg') })).toEqual(['error kind step 1 › image']);
+    // "Nothing to press" is a drawing for a step to read, not for one that asks to act.
+    expect(found({ kind: 'do', ...picture('media/shared/idea.svg') })).toEqual(['error kind step 1 › image']);
+    expect(run(lesson({}, { kind: 'do', ...picture('media/shared/idea.svg') }))[0]?.message).toContain(
+      'data-mark="none" is for steps to read',
+    );
+    // spot: the example's signs are marked.
+    expect(found({ kind: 'spot', ...picture('media/shared/marked.svg') })).toEqual([]);
+    expect(found({ kind: 'spot', image: undefined })).toEqual(['error kind step 1']);
+    expect(found({ kind: 'spot', ...picture('media/shared/idea.svg') })).toEqual(['error kind step 1 › image']);
+    // read: an idea needs no mark; without any picture it is a hint, as before.
+    expect(found({ kind: 'read', ...picture('media/shared/idea.svg') })).toEqual([]);
+    expect(found({ kind: 'read', image: undefined })).toEqual(['warning step-media step 1']);
+    // Text, tip and warning count together on a step to read.
+    expect(found({ kind: 'read', text: 'Short one. '.repeat(51) })).toEqual(['warning readability step 1', 'warning kind step 1']);
+    expect(found({ kind: 'do', text: 'Short one. '.repeat(51) })).toEqual(['warning readability step 1']);
   });
 
   it('accepts web, mail, phone, lesson:, lesson:<id>/<step>, page: and placeholder links', () => {

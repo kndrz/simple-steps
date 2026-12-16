@@ -347,7 +347,9 @@ describe('migrate:step-kinds', () => {
     expect(parsed.success).toBe(true);
     writeFileSync(file('en', '04-scams'), before);
     const error = lessonSchema.safeParse(readLesson('en', '04-scams', root).data).error?.issues.map((i) => i.message) ?? [];
-    expect(error).toContain('confirm: is gone: the "I did it" tick follows kind: now. Run npm run migrate:step-kinds once (docs/FORKING.md)');
+    expect(error).toContain(
+      'confirm: is gone: the "I did it" tick follows kind: now. Run npm run migrate:step-kinds once (docs/FORKING.md)',
+    );
     expect(error.some((m) => m.startsWith('every step needs kind: do'))).toBe(true);
   });
 });

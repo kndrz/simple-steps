@@ -49,8 +49,11 @@ export const PLACEHOLDER_MARK = '.placeholder';
 /** `reviewed:` older than this many months gets a hint: other companies' apps change that fast. */
 export const REVIEW_MONTHS = 6;
 
-/** Plain-language limits (hints, not errors). */
-export const READABILITY = { sentenceWords: 20, stepWords: 80, altChars: 200 };
+/**
+ * Plain-language limits (hints, not errors). `readWords`: a step to read (kind: read) with its tip
+ * and warning; it has no action to break the reading, so it holds one idea.
+ */
+export const READABILITY = { sentenceWords: 20, stepWords: 80, altChars: 200, readWords: 100 };
 
 /**
  * What marks the spot in a drawing: the marker colour (ring, arrow, number), the tick and the
@@ -61,10 +64,15 @@ export const MARK_COLOURS = ['#ffc53d', '#218358', '#ce2c31'];
 /** A drawing with nothing to press (an idea, a thing done away from the screen) says so itself. */
 export const NO_MARK = 'data-mark="none"';
 
+/** Does this drawing (SVG text) mark a spot: a ring, an arrow, a number, a tick or a cross? */
+export function marksSpot(svg: string): boolean {
+  const s = svg.toLowerCase();
+  return MARK_COLOURS.some((c) => s.includes(c));
+}
+
 /** Does this drawing (SVG text) show where to look or press, or say that there is nothing to press? */
 export function hasMark(svg: string): boolean {
-  const s = svg.toLowerCase();
-  return MARK_COLOURS.some((c) => s.includes(c)) || new RegExp(`<svg\\b[^>]*\\b${NO_MARK}`).test(s);
+  return marksSpot(svg) || new RegExp(`<svg\\b[^>]*\\b${NO_MARK}`).test(svg.toLowerCase());
 }
 
 /** Links a lesson may contain: web addresses, email, phone, and the site's own lessons and pages. */
@@ -233,7 +241,10 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
       add('warning', 'readability', at, `${words} words: split it into two steps (aim for ≤ ${READABILITY.stepWords})`);
     }
 
-    if (!step.image && !step.video && !step.only && practice?.try?.step !== i + 1) {
+    const tryHere = practice?.try?.step === i + 1;
+    const drawing = step.image?.src.endsWith('.svg') ? ctx.read(step.image.src) : undefined;
+    checkKind(step, { at, tryHere, drawing }, add);
+    if (step.kind === 'read' && !step.image && !step.video && !step.only && !tryHere) {
       add('warning', 'step-media', at, 'no picture or video: beginners need to see where to press');
     }
     if (step.image) {
@@ -242,8 +253,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
       if (step.image.alt.length > READABILITY.altChars) {
         add('warning', 'alt', `${at} › image`, `alt text has ${step.image.alt.length} characters (aim for ≤ ${READABILITY.altChars})`);
       }
-      const drawing = step.image.src.endsWith('.svg') ? ctx.read(step.image.src) : undefined;
-      if (drawing !== undefined && !hasMark(drawing)) {
+      if (step.kind === 'read' && drawing !== undefined && !hasMark(drawing)) {
         add(
           'warning',
           'mark',
@@ -278,11 +288,61 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   return issues;
 }
 
+type Add = (level: Level, rule: string, where: string, message: string) => void;
+
+/**
+ * What a step's kind demands (docs/LESSONS.md, "Step kinds"). A `do` step shows where to act: a
+ * picture or clip (or the "Try it" screen) whose drawing marks the spot. A `spot` step shows the
+ * example: a picture whose drawing marks each sign. A `read` step stays short. Screenshots get
+ * their marks from the capture tool, which refuses one without; drawings are checked here, and
+ * `data-mark="none"` (nothing to press) is no mark for a step that asks to act or to look.
+ */
+function checkKind(step: Step, s: { at: string; tryHere: boolean; drawing: string | undefined }, add: Add) {
+  const src = step.image?.src;
+  if (step.kind === 'read') {
+    const words = wordCount(step.text) + wordCount(step.tip ?? '') + wordCount(step.warning ?? '');
+    if (words > READABILITY.readWords) {
+      add(
+        'warning',
+        'kind',
+        s.at,
+        `a step to read of ${words} words with its tip and warning (aim for ≤ ${READABILITY.readWords}): keep one idea, cut the rest or split it into two steps`,
+      );
+    }
+    return;
+  }
+  const act = step.kind === 'do';
+  if (!step.image && !step.video && !(act && s.tryHere)) {
+    // A step for some devices only already gets its own error for this (rule devices).
+    if (!step.only) {
+      add(
+        'error',
+        'kind',
+        s.at,
+        act
+          ? 'a do step shows where to act: add a picture or a clip with the spot marked (or put the Try it screen on this step)'
+          : 'a spot step shows the example to recognise: add a picture with its signs marked',
+      );
+    }
+    return;
+  }
+  if (s.drawing !== undefined && !marksSpot(s.drawing)) {
+    add(
+      'error',
+      'kind',
+      `${s.at} › image`,
+      act
+        ? `public/${src} marks nothing: on a do step the picture rings, points at or numbers where to act (${NO_MARK} is for steps to read)`
+        : `public/${src} marks nothing: on a spot step the picture marks each sign to notice, with numbers when there are several`,
+    );
+  }
+}
+
 /** The checks checkLesson hands to checkPractice. */
 interface Checks {
   media(where: string, path: string | undefined): void;
   text(where: string, value: string | undefined, kind?: 'block' | 'inline'): void;
-  add(level: Level, rule: string, where: string, message: string): void;
+  add: Add;
 }
 
 /** Questions of "Check yourself" a lesson should have (a hint outside). */
@@ -297,9 +357,17 @@ export const CHECK_QUESTIONS = { min: 2, max: 3 };
 function checkPractice(lesson: Lesson, practice: Practice, { media, text, add }: Checks) {
   const t = practice.try;
   if (t) {
+    const host = lesson.steps[t.step - 1];
     if (lesson.draft) add('warning', 'practice', 'practice › try', 'the lesson has draft: true, so no step shows the screen yet');
-    else if (t.step > lesson.steps.length) {
+    else if (!host) {
       add('error', 'practice', 'practice › try', `step: ${t.step}, but the lesson has ${lesson.steps.length} steps`);
+    } else if (host.kind !== 'do') {
+      add(
+        'error',
+        'practice',
+        'practice › try',
+        `step: ${t.step} is a ${host.kind} step: Try it goes on a do step, where the learner acts (docs/LESSONS.md#step-kinds)`,
+      );
     }
     const plain = (where: string, value: string | undefined, kind: 'block' | 'inline' = 'inline') => {
       if (value && linkTargets(value).length) add('error', 'practice', where, 'no links in a practice screen: it never leads anywhere');
@@ -436,7 +504,7 @@ export function practiceShape(practice: Practice | undefined): string {
  * Here: such a step exists because that device's screen differs, so it shows it in a picture of
  * its own. Two steps for the same device that look alike are fine (a device may need more steps).
  */
-function checkDevices(lesson: Lesson, add: (level: Level, rule: string, where: string, message: string) => void) {
+function checkDevices(lesson: Lesson, add: Add) {
   const devices = lesson.platforms ?? [];
   const pictures = new Map<string, { n: number; only: readonly string[] }>();
   for (const [i, step] of lesson.steps.entries()) {

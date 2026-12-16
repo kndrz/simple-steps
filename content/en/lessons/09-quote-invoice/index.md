@@ -38,7 +38,7 @@ steps:
       Before you write, note down: the work, the materials, how long it takes, the price, and when you can start.
     image:
       src: media/shared/ai/notes.svg
-      alt: 'A notepad with five lines: the work, the materials, the time, the price and the date.'
+      alt: 'A notepad with five lines: the work, the materials, the time, the price and the date. The lines are circled.'
   - title: Tell it to AI in your own words
     kind: do
     text: |

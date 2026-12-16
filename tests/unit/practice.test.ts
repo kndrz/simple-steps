@@ -245,6 +245,14 @@ describe('lesson checks of practice.yaml', () => {
     expect(found.some((i) => i.level === 'error' && /step: 3/.test(i.message))).toBe(true);
   });
 
+  it('the screen is on a do step: the learner acts there', () => {
+    const steps = lesson().steps.map((step, i) => (i === 0 ? { ...step, kind: 'read' as const } : step));
+    const found = issues(parsed(practice()), lesson(2, { steps }));
+    expect(found.map((i) => `${i.level} ${i.message}`)).toContain(
+      'error step: 1 is a read step: Try it goes on a do step, where the learner acts (docs/LESSONS.md#step-kinds)',
+    );
+  });
+
   it('no links: a practice screen never leads anywhere', () => {
     const found = issues(parsed(practice({}, { done: { text: 'See [this](https://example.com).', show: 'page' } })));
     expect(found.some((i) => i.level === 'error' && /no links/.test(i.message))).toBe(true);
