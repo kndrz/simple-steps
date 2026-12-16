@@ -262,7 +262,8 @@ word next to them is the name.
   plain section at the end of the page.
 - A step whose idea needs a comparison (`explain:` on the step) has a plain key under its text,
   "Explain it simply". It opens the same sheet as on the lesson's first page (below).
-- Wide screens: picture left, words and keys right, so a step fits without scrolling.
+- Wide screens: picture left, words and keys right, so a step fits without scrolling. A Try it step
+  has its title across the top, the practice screen under it on the left.
 
 **End of lesson:** one green tick that draws once, all stones green, one plain sentence, and one
 amber key to the next lesson. No confetti, no sound, no score.

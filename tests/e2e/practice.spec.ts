@@ -211,8 +211,11 @@ for (const path of tries) {
       // On a phone the Back / Next keys stick to the bottom: the screen starts well above them.
       const end = phone ? await top('.player-nav') : page.viewportSize()!.height;
       expect(screen, `the practice screen starts at ${screen}px, the first screen ends at ${end}px`).toBeLessThan(end - 48);
-      // What the step says comes after the screen, not between the title and it.
-      expect(await top('.step-text')).toBeGreaterThan(screen);
+      // What the step says comes after the screen (one column) or beside it (a wide screen), never
+      // between the title and it.
+      const text = (await page.locator('.step-text').boundingBox())!;
+      const box = (await page.locator('[data-try-screen]').first().boundingBox())!;
+      expect(text.y > screen || text.x >= box.x + box.width, 'the text stands under or beside the screen').toBe(true);
       expect(await top('h1')).toBeLessThan(screen);
     });
 

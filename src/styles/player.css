@@ -826,6 +826,13 @@ html.has-bottom-keys {
     max-width: none;
     padding-top: var(--s-4);
   }
+  /* A "Try it" step: the title across the top, so it is read before the practice screen under it. */
+  .player.has-try {
+    grid-template-areas:
+      'head head'
+      'media body'
+      'media nav';
+  }
   .player-media {
     align-self: start;
     position: sticky;
