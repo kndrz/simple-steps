@@ -156,7 +156,7 @@ steps:
   never "press the link that lets you carry on". Words nobody could read off a screen (a sign-up
   nobody went through) make the lesson `unverified:`. A drawing that shows several of the named
   controls numbers them, and the text puts each number after its name: "**Settings** (2)"
-  (rubric point 1 and 4, hint `label`).
+  (rubric point 1 and 4; `lessons:check` rule `label`, an error in a published lesson).
 
 ### Step kinds
 
@@ -607,7 +607,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
 | `{{country}}` (or "Adapt for your country") left anywhere; a link to a site of one country (a national domain, a government site) outside a place listed under `country:`; a translation that has not checked a `country:` place of its source (`countryChecked:`), or keeps it word for word ([country facts](#country-facts)) | |
 | a `TODO` left anywhere | |
-| `unverified:` on a published lesson, unless `allowUnverified: true` in `site.config.yaml` | the lessons with `unverified:` (where the site allows them); a drawing on a `do` or `spot` step that labels none of the two or more controls its text names in bold (no word, no number the text points to) |
+| `unverified:` on a published lesson, unless `allowUnverified: true` in `site.config.yaml` | the lessons with `unverified:` (where the site allows them) |
 | a straight `"` or another language's quotation mark in what learners read, or a quote never closed (each language's marks: `meta.quotes` in `locales/<lang>.json`) | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |
 | `translatedFrom` names a language that lacks the lesson | |
@@ -616,6 +616,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a step without `kind:`, or with the old `confirm:` ([migrate](FORKING.md#upgrading-a-fork-from-before-step-kinds)) | a `read` step over 100 words with its tip and warning |
 | a `do` step without a picture or clip (or the Try it screen), or whose drawing marks nothing ([step kinds](#step-kinds)) | a lesson without a `do` step (except `recipe: understand`) |
 | a `spot` step without a picture, or whose drawing marks nothing | no `recipe:`, or steps that do not have its shape ([recipes](#recipes)) |
+| a drawing on a `do` or `spot` step that labels none of the two or more controls its text names in bold: no word of them in it, no number the text points to (rule `label`: [number them](CAPTURE.md#drawings-without-words), "**Settings** (2)") | |
 | a Try it screen on a step that is not a `do` step | |
 | `explain:` without `alt`, with fewer than 2 or more than 4 `lines`, or with a picture that is not an SVG in `media/shared/` | a line of an explanation over 20 words, its alt text over 200 characters |
 | `explain:` that the default language has and a translation lacks (or the other way round), or with another drawing | |

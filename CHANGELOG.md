@@ -14,11 +14,11 @@ forks should read **Changed** and **Removed** before pulling).
     word its source's; a straight `"` or another language's quotation mark (each language names its
     own in `locales/<lang>.json` › `meta.quotes`); a translation that publishes its source's
     screenshots byte for byte (the stand-ins `new-locale` copies); a lesson marked `unverified:`
-    unless the site allows it; a Try it task whose target the screen hides in that state;
+    unless the site allows it; a Try it task whose target the screen hides in that state; a drawing
+    that labels none of the several controls its step names;
   - hints: a link to a national or government site outside a country place; a step over 25% longer
-    or shorter than in the default language; a drawing that labels none of the several controls its
-    step names; a short-version line that keeps another language's screen word bare
-    (`meta.letters`);
+    or shorter than in the default language; a short-version line that keeps another language's
+    screen word bare (`meta.letters`);
   - the gate runs `npm run i18n:status -- --strict`: a published translation must name its source
     (`translatedFrom`). The English lessons now do.
 - **`unverified:` and `allowUnverified`.** A lesson whose button names nobody could read off the real
@@ -187,6 +187,12 @@ forks should read **Changed** and **Removed** before pulling).
   that hold a fact of one country (`step 8 tip: where to report a scam`). The English template says
   them in general words instead of "Adapt for your country"; a fork rewrites exactly those places
   ([docs/LESSONS.md](docs/LESSONS.md#country-facts)).
+- **Every drawing that shows several controls numbers them (forks: check your translations).** The
+  step text writes each number after the control's name, "**Settings** (2)"; `lessons:check` and the
+  build now stop a published lesson whose drawing labels none of the two or more controls its step
+  names (rule `label`, a hint before). Twelve drawings of lessons 1, 6, 8, 16 to 18 and 20 to 22
+  got numbers, and their step text and alt in every language the same numbers
+  ([docs/CAPTURE.md](docs/CAPTURE.md#drawings-without-words)).
 - **Forks that delete Lithuanian keep a green gate.** The unit tests loop over the configured
   languages, the privacy test is language-neutral, the server's export text and language fallback
   come from the site's own files and default language; the fork test deletes Lithuanian and runs

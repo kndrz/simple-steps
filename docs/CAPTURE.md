@@ -161,7 +161,7 @@ A screen no script can reach gets a drawing too:
 | `shared/chatgpt/`, `shared/claude/`, `shared/copilot/`, `shared/gemini/` | **One app's own screen** (lessons 5 to 12 and 16 to 19): a browser window with the real address in the address bar, the app's name, its real layout (where the side menu, the message field, the plus sign, the microphone and the send key sit) and the real shapes of its icons. Open, sign up, send, voice, plus, the path to the privacy switch (numbered), a temporary chat, deleting a chat. `chatgpt/phone-*.svg` (lessons 6 to 12): ChatGPT in a phone's browser, with chatgpt.com at the top and the part that matters enlarged beside the phone: plus, the way to the camera, a photo with a question, send, a long text, shorter, copy, paste, the answer |
 | `shared/ai/chat-*.svg` | A generic AI chat app, for the lesson about **any** AI app (13): a message field with a plus sign, a microphone and a round send key; a question, an answer |
 | `shared/ai/` (the others) | Things done away from the screen: a phone above a sheet of paper, a blurred and a sharp photo, notes, a covered document, checking an answer against its source, asking an expert |
-| `shared/email/` | A generic sign-up page: the code from a text message, the long page of terms |
+| `shared/email/` | A generic sign-up page: the code from a text message, the offer of a recovery address and the long page of terms |
 | `shared/browser/` | A generic browser: its add-ons (the puzzle key, the window that says what an add-on may see, pin, remove) and its AI panel (what it reads, an agent at work, the stop key, the switch in the settings). These are the browser's own windows, not web pages, so a script cannot reach them |
 | `shared/search/` | A generic browser and search page (lesson 22): the browser icon on a phone, the address bar, typing and the Enter key, results with an ad on top (marked by a dark label, never a word), a recipe page and Back, doing it on your own phone. `typed.svg` and `recipe-page.svg` mark nothing: they are for "Check yourself" questions, where the mark would give the answer away |
 | `shared/safety/`, `shared/how-to-use/` | Passwords, scams, calls; this website's own screen |
@@ -178,8 +178,12 @@ Rules for a new drawing (unit tests check the words and the mark; the rest is fo
   name is plain text in the site's font, the icons are plain line signs. A drawing for "any AI app"
   stays generic and names no company.
 - **The spot is marked**: a ring around the thing to press, numbers for an order (and the same
-  numbers in the step text), a tick or a cross for right and wrong. A drawing of a `read` step
-  with nothing to press (an idea, a thing done away from the screen) says so itself,
+  numbers in the step text), a tick or a cross for right and wrong. When the step text names two
+  or more controls in bold that the drawing shows, the drawing numbers them (`<text>2</text>`,
+  the amber badge of `shared/chatgpt/settings.svg`, next to the thing, never on it) and the text
+  writes each number after its name: "**Settings** (2)". `lessons:check` stops a published lesson
+  whose drawing labels none of them (rule `label`; a reminder in a draft). A drawing of a `read`
+  step with nothing to press (an idea, a thing done away from the screen) says so itself,
   `<svg … data-mark="none">`; `lessons:check` gives the hint `mark` for a step drawing that has
   neither. A `do` or `spot` step's drawing always marks something: there `data-mark="none"` is an
   error ([step kinds](LESSONS.md#step-kinds)).

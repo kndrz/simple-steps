@@ -37,6 +37,8 @@ const files: Record<string, string> = {
   'media/shared/marked.svg': '<svg xmlns="http://www.w3.org/2000/svg"><circle r="9" stroke="#FFC53D"/></svg>',
   'media/shared/plain.svg': '<svg xmlns="http://www.w3.org/2000/svg"><circle r="9" stroke="#21201c"/></svg>',
   'media/shared/idea.svg': '<svg xmlns="http://www.w3.org/2000/svg" data-mark="none"><circle r="9"/></svg>',
+  'media/shared/numbered.svg':
+    '<svg xmlns="http://www.w3.org/2000/svg"><circle r="9" stroke="#ffc53d"/><text x="1">1</text><text x="2">2</text></svg>',
   'third-party/en/01-x/g.webp': '',
   'media/en/01-x/soon.webp': '',
   'media/en/01-x/soon.webp.placeholder': '',
@@ -704,11 +706,27 @@ describe('lesson checks', () => {
         (i) => i.rule === 'label',
       );
     expect(hint('Press **+**, then choose **Add photos**.', 'media/shared/marked.svg').map((i) => [i.level, i.where])).toEqual([
-      ['warning', 'step 1 › image'],
+      ['error', 'step 1 › image'],
     ]);
     // One name: the ring shows it. A screenshot shows the real words.
     expect(hint('Press **Send**.', 'media/shared/marked.svg')).toEqual([]);
     expect(hint('Press **+**, then choose **Add photos**.', 'media/en/01-x/1.webp')).toEqual([]);
+  });
+
+  it('label: a published lesson whose drawing numbers none of the controls it names is an error, a draft gets a reminder', () => {
+    const label = (text: string, src: string) =>
+      run(lesson({}, { kind: 'do', text, image: { src, alt: 'A screen' } })).filter((i) => i.rule === 'label');
+    const unnumbered = label('Press **Settings**, then **Data controls**.', 'media/shared/marked.svg');
+    expect(unnumbered.map((i) => [i.level, i.where])).toEqual([['error', 'step 1 › image']]);
+    expect(unnumbered[0]?.message).toContain('**Settings**, **Data controls**');
+    expect(forStatus(unnumbered, 'published').map((i) => i.level)).toEqual(['error']);
+    expect(forStatus(unnumbered, 'draft').map((i) => i.level)).toEqual(['warning']);
+    // The drawing shows <text>1</text> and the text points to it: nothing to say.
+    expect(label('Press **Settings** (1), then **Data controls** (2).', 'media/shared/numbered.svg')).toEqual([]);
+    expect(label('Press **Settings** (1), then **Data controls**.', 'media/shared/numbered.svg')).toEqual([]);
+    // Numbers in the text the drawing does not show are no label.
+    const elsewhere = label('Press **Settings** (3), then **Data controls** (4).', 'media/shared/numbered.svg');
+    expect(elsewhere.map((i) => i.level)).toEqual(['error']);
   });
 
   it('quotation marks: the ones of the language (meta.quotes), opened and closed', () => {

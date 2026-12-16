@@ -511,7 +511,9 @@ type Add = (level: Level, rule: string, where: string, message: string) => void;
  * picture or clip (or the "Try it" screen) whose drawing marks the spot. A `spot` step shows the
  * example: a picture whose drawing marks each sign. A `read` step stays short. Screenshots get
  * their marks from the capture tool, which refuses one without; drawings are checked here, and
- * `data-mark="none"` (nothing to press) is no mark for a step that asks to act or to look.
+ * `data-mark="none"` (nothing to press) is no mark for a step that asks to act or to look. A drawing
+ * that shows several of the controls the text names numbers them, and the text writes each number
+ * after its name (rule label, an error: a published lesson may not leave the learner guessing).
  */
 function checkKind(step: Step, s: { at: string; tryHere: boolean; drawing: string | undefined }, add: Add) {
   const src = step.image?.src;
@@ -555,10 +557,10 @@ function checkKind(step: Step, s: { at: string; tryHere: boolean; drawing: strin
   const unlabeled = s.drawing === undefined ? [] : unlabeledControls(step.text, s.drawing);
   if (unlabeled.length >= 2) {
     add(
-      'warning',
+      'error',
       'label',
       `${s.at} › image`,
-      `the text names ${unlabeled.map((n) => `**${n}**`).join(', ')}, but the drawing labels none of them: which shape is which? Number them in the drawing and write each number after its name (**Settings** (2)), or use a screenshot`,
+      `the text names ${unlabeled.map((n) => `**${n}**`).join(', ')}, but public/${src} labels none of them: which shape is which? Number them in the drawing and write each number after its name, **Settings** (2) (docs/CAPTURE.md), or use a screenshot`,
     );
   }
 }
@@ -568,7 +570,7 @@ function checkKind(step: Step, s: { at: string; tryHere: boolean; drawing: strin
  * labelled when the drawing shows it as text (chatgpt.com, +) or when the text puts a number of the
  * drawing after it ("**Settings** (2)"). Words to type (a sentence, over five words) are no control.
  * Empty when the drawing labels any of them: then it does number its spots. One unlabelled name is
- * fine: the ring shows it. Several are a hint (rule label): the learner cannot tell them apart.
+ * fine: the ring shows it. Several are an error (rule label): the learner cannot tell them apart.
  */
 export function unlabeledControls(text: string, drawing: string): string[] {
   const shown = new Set([...drawing.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map((m) => (m[1] ?? '').trim()));
