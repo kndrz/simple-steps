@@ -230,7 +230,8 @@ async function main() {
      Pictures and clips go in ${media} (npm run capture can make them).
      Set its track (group:), level and skills (teaches:, uses:) in the front matter.
   3. npm run lessons:check -- --lesson ${id}   until no errors are left
-  4. Set status: review and open a pull request (docs/LESSONS.md)`);
+  4. npm run lesson:sheet -- ${id} --lang ${lang} --build   every step on a phone, light and dark
+  5. Set status: review and open a pull request with the sheet (docs/LESSONS.md)`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

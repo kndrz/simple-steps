@@ -24,6 +24,7 @@
     "i18n:status": "node scripts/i18n-status.ts",
     "new-lesson": "node scripts/new-lesson.ts",
     "new-locale": "node scripts/new-locale.ts",
+    "lesson:sheet": "node scripts/lesson-sheet.mjs",
     "a11y": "playwright test",
     "fork-test": "node scripts/fork-test.mjs",
     "build:server": "node scripts/build-server.mjs",
