@@ -4,6 +4,8 @@ import { config, guide, guideStepWith, guideUrl, lang, storedProgress, t } from 
 
 const next = { name: t('player.next'), exact: true };
 const back = { name: t('player.back'), exact: true };
+/** The main key at the bottom: "Next", or "I did it, next" on a step with the tick. */
+const mainKey = (page: import('@playwright/test').Page) => page.locator('.player-nav a[rel="next"]');
 
 test('player: step x of n, Next, Back, finish, progress saved', async ({ page }) => {
   await page.goto(guideUrl);
@@ -35,13 +37,13 @@ test('player: step x of n, Next, Back, finish, progress saved', async ({ page })
 test('Back and Next stay at the same place on every step', async ({ page }) => {
   const place = async (n: number) => {
     await page.goto(`${guideUrl}${n}/`);
-    const box = await page.getByRole('link', next).boundingBox();
+    const box = await mainKey(page).boundingBox();
     return { x: Math.round(box!.x), fromBottom: Math.round(page.viewportSize()!.height - box!.y) };
   };
   const first = await place(1);
   expect(await place(2)).toEqual(first);
   expect(await place(3)).toEqual(first);
-  await expect(page.getByRole('link', next)).toBeInViewport({ ratio: 1 });
+  await expect(mainKey(page)).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('link', back)).toBeInViewport({ ratio: 1 });
 });
 
@@ -59,6 +61,38 @@ test('"I did it": the tick is remembered and answered with praise', async ({ pag
   await box.uncheck();
   await expect(page.locator('[data-praise]')).toHaveText('');
   expect((await storedProgress(page)).lessons[guide].doneSteps).toEqual([]);
+});
+
+test('a step to do: the main key says "I did it, next" and ticks; the plain Next under the tick does not', async ({ page }) => {
+  const n = guideStepWith('data-did-it');
+  await page.goto(`${guideUrl}${n}/`);
+  await expect(mainKey(page)).toHaveText(t('player.didItNext'));
+  // The plain one stands right under the tick and goes on without ticking.
+  const plain = page.locator('.player-body').getByRole('link', next);
+  await plain.click();
+  await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
+  expect((await storedProgress(page)).lessons[guide].doneSteps ?? []).toEqual([]);
+  await page.goto(`${guideUrl}${n}/`);
+  await mainKey(page).click();
+  await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
+  expect((await storedProgress(page)).lessons[guide].doneSteps).toEqual([n]);
+  // Back on the step, the tick shows it; the main key never unticks.
+  await page.goto(`${guideUrl}${n}/`);
+  await expect(page.getByRole('checkbox', { name: t('player.didIt') })).toBeChecked();
+  await mainKey(page).click();
+  await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
+  expect((await storedProgress(page)).lessons[guide].doneSteps).toEqual([n]);
+});
+
+test('a step to read or spot: the main key is the plain Next', async ({ page }) => {
+  for (let n = 1; n <= 3; n++) {
+    await page.goto(`${guideUrl}${n}/`);
+    if (await page.locator('[data-did-it]').count()) continue;
+    await expect(mainKey(page)).toHaveText(t('player.next'));
+    await expect(page.locator('[data-plain-next]')).toHaveCount(0);
+    return;
+  }
+  throw new Error(`no step without the tick among the first steps of ${guide}`);
 });
 
 test('keyboard: nothing in focus hides under the Back / Next keys', async ({ page }) => {

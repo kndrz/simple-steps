@@ -53,13 +53,14 @@ const data = {
 };
 ---
 <section class="try" data-try hidden aria-labelledby="try-title">
-  <h2 class="try-title" id="try-title" lang={labelLang}><Pointer class="icon" />{t('practice.title')}</h2>
-  {tryIt.intro ? <p class="try-intro" lang={lesson.lang} set:html={md(tryIt.intro)} /> : <p class="try-intro" lang={labelLang}>{t('practice.intro')}</p>}
-
-  <div class="try-task">
+  <!-- Right under the step's title: what this is and the one task to do now, then the screen. -->
+  <div class="try-head">
+    <h2 class="try-title" id="try-title" lang={labelLang}><Pointer class="icon" />{t('practice.title')}</h2>
     <p class="try-count" lang={labelLang} data-try-count data-template={t('practice.taskOf', { n: '{n}', total: '{total}' })}>
       {t('practice.taskOf', { n: 1, total })}
     </p>
+  </div>
+  <div class="try-task">
     <div class="try-ask" id="try-ask" tabindex="-1" data-try-ask lang={lesson.lang}></div>
   </div>
 
@@ -116,6 +117,9 @@ const data = {
       </button>
     </p>
   </div>
+
+  {/* What the screen is (nothing leaves the page): under it, so the task and the screen come first. */}
+  {tryIt.intro ? <p class="try-intro" lang={lesson.lang} set:html={md(tryIt.intro)} /> : <p class="try-intro" lang={labelLang}>{t('practice.intro')}</p>}
 
   <template data-try-texts>
     {

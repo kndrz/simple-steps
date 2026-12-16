@@ -466,7 +466,8 @@ main {
   line-height: 1;
 }
 .stones .path {
-  flex: 1 1 0.5rem;
+  /* Rows are filled by the smallest path, then the paths grow: 14 stones keep one row at 360px. */
+  flex: 1 1 0.2rem;
   min-width: 0.2rem;
   max-width: 1.75rem;
   height: 0.2rem;

@@ -127,6 +127,8 @@
     "pause": "Pause",
     "videoError": "The video did not load. The text below tells you the same thing.",
     "didIt": "I did it",
+    "didItNext": "I did it, next",
+    "didItFinish": "I did it, finish",
     "praise": "Good.",
     "zoom": "Make the picture bigger",
     "zoomTitle": "The picture, bigger",

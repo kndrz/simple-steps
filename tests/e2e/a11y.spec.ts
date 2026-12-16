@@ -318,7 +318,7 @@ test.describe('small screen (320px wide, the WCAG reflow size)', () => {
       expect(await scrollsSideways(page), path).toBe(false);
     }
     await page.goto(`${guideUrl}2/`);
-    await expect(page.getByRole('link', { name: t('player.next'), exact: true })).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.player-nav a[rel="next"]')).toBeInViewport({ ratio: 1 });
   });
 
   test('"Explain it simply": the open explanation fits, its Close key stays in sight', async ({ page }) => {

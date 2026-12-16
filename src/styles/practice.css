@@ -9,9 +9,18 @@
 .try {
   margin: var(--s-6) 0 var(--s-5);
 }
+/* "Try it here" and "Task 1 of 3" share a row while they fit: the task comes right after. */
+.try-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--s-4);
+  margin: 0 0 var(--s-1);
+}
 .try-title {
   display: block;
-  margin: 0 0 var(--s-2);
+  margin: 0;
   font-size: var(--t-h2);
 }
 .try-title .icon {
@@ -19,7 +28,8 @@
   vertical-align: -0.15em;
 }
 .try-intro {
-  margin: 0 0 var(--s-4);
+  margin: var(--s-4) 0 0;
+  color: var(--ink-soft);
 }
 .try-noscript {
   padding: var(--s-3) var(--s-4);
@@ -421,7 +431,7 @@
   margin: 0;
 }
 .try-count {
-  margin: 0 0 var(--s-2);
+  margin: 0;
   color: var(--ink-soft);
 }
 .try-ask {

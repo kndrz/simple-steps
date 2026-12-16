@@ -60,6 +60,12 @@ const practice = tryIt?.step === n ? tryIt : undefined;
  */
 const shown = Boolean(step.image || step.video);
 const figureFirst = shown && !practice;
+/**
+ * A step to do now has the "I did it" tick. Its main key says "I did it, next" and ticks on the
+ * way (src/scripts/did-it.ts); a plain Next under the tick goes on without ticking.
+ */
+const tick = hasTick(step);
+const forward = after === undefined ? t('player.finish') : t('player.next');
 ---
 <Base
   lang={lang}
@@ -79,29 +85,33 @@ const figureFirst = shown && !practice;
   </header>
 
   <div class:list={['player', { 'has-media': shown || practice, 'has-try': practice }]}>
-    <div class="player-head">
-      <p class="lesson-name">{f(lesson.data.title)}</p>
-      <div class="step-progress" lang={labelLang}>
-        <p class="step-count">{t('player.stepOf', { n: position, total })}</p>
-        <Stones total={total} current={position} />
+    <!-- The first screen on a phone: title, what to act on, then the text starts (docs/DESIGN.md). -->
+    <div class="player-top">
+      <div class="player-head">
+        <p class="lesson-name">{f(lesson.data.title)}</p>
+        <!-- "Step 3 of 8" above the stones, so the stones keep one row (tests/e2e/fold.spec.ts). -->
+        <div class="step-progress" lang={labelLang}>
+          <p class="step-count">{t('player.stepOf', { n: position, total })}</p>
+          <Stones total={total} current={position} />
+        </div>
+        <h1>{f(step.title)}</h1>
       </div>
-      <h1>{f(step.title)}</h1>
-    </div>
 
-    {
-      figureFirst && (
-        <div class="player-media">
-          <StepMedia step={step} lesson={lesson} lang={lang} />
-        </div>
-      )
-    }
-    {
-      practice && (
-        <div class="player-media player-try">
-          <TryIt tryIt={practice} lesson={lesson} lang={lang} />
-        </div>
-      )
-    }
+      {
+        figureFirst && (
+          <div class="player-media" data-fit-media>
+            <StepMedia step={step} lesson={lesson} lang={lang} />
+          </div>
+        )
+      }
+      {
+        practice && (
+          <div class="player-media player-try">
+            <TryIt tryIt={practice} lesson={lesson} lang={lang} />
+          </div>
+        )
+      }
+    </div>
 
     <div class="player-body">
       {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
@@ -139,11 +149,24 @@ const figureFirst = shown && !practice;
           </div>
         )
       }
+      {
+        tick && (
+          <p class="tick-next" lang={labelLang}>
+            <a class="button button-secondary" href={next} data-plain-next>
+              {forward}
+              <ArrowRight class="icon icon-dir" />
+            </a>
+          </p>
+        )
+      }
     </div>
 
     <nav class="player-nav" aria-label={t('player.stepOf', { n: position, total })} lang={labelLang}>
       <a class="button button-secondary" href={back} rel="prev"><ArrowLeft class="icon icon-dir" />{t('player.back')}</a>
-      <a class="button" href={next} rel="next">{after === undefined ? t('player.finish') : t('player.next')}<ArrowRight class="icon icon-dir" /></a>
+      <a class="button" href={next} rel="next" data-did-it-next={tick ? '' : undefined}>
+        {tick ? (after === undefined ? t('player.didItFinish') : t('player.didItNext')) : forward}
+        <ArrowRight class="icon icon-dir" />
+      </a>
     </nav>
   </div>
 
