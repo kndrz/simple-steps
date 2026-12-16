@@ -484,6 +484,33 @@ A screen shows the state of the item pressed last (the recipe opened, the app in
 - **Not in v1:** a mock AI chat box and pressable spots over other companies' screenshots
   ([decisions](decisions/DECISIONS.md)).
 
+### Country facts
+
+Anything true in one country only (a phone number to report fraud, an office, a national app such
+as an e-ID, a law, an age rule, a price) stands in a few places of a lesson, and the front matter
+lists them, with what each fact is about:
+
+```yaml
+# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
+country:
+  step 2 tip: the delivery companies and offices whose names scammers use
+  step 8 tip: 'where to report a scam: the police number and website'
+  short 5: who to call
+```
+
+- **Places:** `title`, `summary`, `short <n>` (a line of the short version), `step <n> tip`,
+  `step <n> warning`. A step's main text never holds a country fact. The schema refuses a place
+  the lesson has no text in.
+- **The English lesson is the template** forks copy: its country places say the fact in general
+  words that hold anywhere ("Report it to the police by phone or on the police website"), never
+  "Adapt for your country". A fork that keeps English can publish it as it is.
+- **A translation rewrites them.** `lessons:check` stops a published lesson in which a country
+  place of its source (`translatedFrom`) is still word for word the source's text, and any
+  "Adapt for your country" left anywhere. A link to a site of one country (a national domain, a
+  government site) outside a listed place is a hint.
+- The list is for people and tools: the fork test rewrites exactly these places of its Spanish
+  copy before it publishes it.
+
 ### Translation-ready checklist
 
 A lesson is written once and then lives in many languages and countries: a translator copies
@@ -527,15 +554,10 @@ check what a machine can):
   lesson 2).
 - [ ] **Plain, literal sentences** in `content/en/`: no idioms, puns, rhymes, local sayings or
   examples only one culture knows.
-- [ ] **Country facts only in marked tips.** Anything true in one country only (a phone number to
-  report fraud, an office, a national app such as an e-ID, a law, a price, a shop) goes in a step's
-  `tip:` or `warning:` (or a `short:` line, the title or the summary), never in a step's main
-  text, and a comment at the top of the front matter says where:
-  `# Country: step 4 tip (where to report a scam)`. The English lesson is the template forks copy,
-  so it names no country at all (a unit test checks `content/en`); its country tips say what to
-  look up instead ("your bank's number is on the back of your card"), or they start with "Adapt for
-  your country:" (a whole tip, or a sentence in brackets inside one) for a fork to replace with its
-  own fact. Sources go in a front-matter comment too, never in the learner's text.
+- [ ] **Country facts only in the places listed under `country:`** ([Country facts](#country-facts)):
+  a tip, a warning, a `short:` line, the title or the summary, never a step's main text. The
+  English lesson names no country, no national website and no currency (a unit test checks what
+  learners read in `content/en`). Sources go in a front-matter comment, never in the learner's text.
 - [ ] **Translators know the tricky parts.** Anything that must change together (an example
   password drawn in a picture, a word the learner types, letters of one alphabet) gets a
   `# Translating:` comment.
@@ -560,6 +582,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a file over the size budget | |
 | a third-party screenshot without `credit:` | |
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
+| "Adapt for your country" left anywhere; a translation whose `country:` place is word for word its source's ([country facts](#country-facts)) | a link to a site of one country (a national domain, a government site) outside a place listed under `country:` |
 | a `TODO` left anywhere | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |
 | `translatedFrom` names a language that lacks the lesson | |

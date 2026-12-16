@@ -64,9 +64,11 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
 - Short button texts: two to four words. A phone screen is narrow.
 - No jargon. If a word is needed (for example "browser"), explain it once.
 - Picture descriptions (`alt`) say what the picture shows, not "image of".
-- A tip that starts with **"Adapt for your country:"** is a note to you, not to the learner.
-  Replace it with the facts of your country (where to report a scam, the tax office's phone number,
-  free legal advice), checked with official sources. Keep it a tip, in the same step.
+- The places listed under **`country:`** in a lesson's front matter hold facts of one country
+  (`step 8 tip: where to report a scam`). Rewrite each with the facts of your country (the police
+  number, the tax office's phone, free legal advice), checked with official sources, and put the
+  source in a comment at the top of the file. Keep it in the same place. `npm run lessons:check`
+  stops a published translation whose country place is still word for word its source's.
 
 ## "Explain it simply"
 
@@ -109,10 +111,9 @@ translation has drifted from the original):
 - [ ] Never put words into a picture: rings, arrows and numbers only. The words are in your text.
 - [ ] Every `explain:` block of the original is in your file, with the same `image:` (or the same
       `diagram:` and parts); its `alt` and `lines` are in your language.
-- [ ] A tip, or a sentence in brackets inside a tip, that starts with "Adapt for your country:" is
-      a place for a fact of your country (where to report a scam, a phone number). Replace it with
-      the real fact, and put your source in a comment at the top of the file. The `# Country:`
-      comment there says which tips these are.
+- [ ] Every place under `country:` (a tip, a warning, a line of the short version) holds the fact
+      of **your** country (where to report a scam, a phone number), with its source in a comment at
+      the top of the file. A fact of your country that is not in the list yet: add its place.
 - [ ] Examples (a first name, a dish, a word from a letter) may become ones people in your country
       know. Keep them as plain as the original.
 - [ ] A lesson with a `practice.yaml` has it in your language too: same ids and tasks, your words,
