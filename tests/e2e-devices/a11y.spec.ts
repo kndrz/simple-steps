@@ -79,10 +79,14 @@ test.describe('small screen (320px wide)', () => {
 const cutOff = (page: Page) =>
   page.evaluate(() => {
     const edge = document.documentElement.clientWidth + 1;
-    return [...document.querySelectorAll<HTMLElement>('main .button, main .choice, main h1, main h2, main h3, main p, main li, .stone')]
-      .filter((el) => el.getClientRects().length > 0)
-      .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > edge)
-      .map((el) => el.innerText.trim().slice(0, 30));
+    return (
+      [...document.querySelectorAll<HTMLElement>('main .button, main .choice, main h1, main h2, main h3, main p, main li, .stone')]
+        .filter((el) => el.getClientRects().length > 0)
+        // Words left to screen readers on purpose (a 1px box: "Step 3 of 8" on a short screen) are not cut off.
+        .filter((el) => el.clientWidth > 1 || el.clientHeight > 1)
+        .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > edge)
+        .map((el) => el.innerText.trim().slice(0, 30))
+    );
   });
 
 test.describe('text twice as big', () => {

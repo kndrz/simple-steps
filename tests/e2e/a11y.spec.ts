@@ -381,14 +381,18 @@ test('text twice as big: nothing is cut off or scrolls sideways', async ({ page 
     expect(await scrollsSideways(page), path).toBe(false);
     const cut = await page.evaluate(() => {
       const edge = document.documentElement.clientWidth + 1;
-      return [
-        ...document.querySelectorAll<HTMLElement>(
-          'main .button, main .choice, main .who-tile, main h1, main h2, main h3, main p, main li, .stone',
-        ),
-      ]
-        .filter((el) => el.getClientRects().length > 0)
-        .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > edge)
-        .map((el) => el.innerText.trim().slice(0, 30));
+      return (
+        [
+          ...document.querySelectorAll<HTMLElement>(
+            'main .button, main .choice, main .who-tile, main h1, main h2, main h3, main p, main li, .stone',
+          ),
+        ]
+          .filter((el) => el.getClientRects().length > 0)
+          // Words left to screen readers on purpose (a 1px box: "Step 3 of 8" on a short screen) are not cut off.
+          .filter((el) => el.clientWidth > 1 || el.clientHeight > 1)
+          .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > edge)
+          .map((el) => el.innerText.trim().slice(0, 30))
+      );
     });
     expect(cut, path).toEqual([]);
   }
