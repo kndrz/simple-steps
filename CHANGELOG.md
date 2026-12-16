@@ -211,7 +211,9 @@ forks should read **Changed** and **Removed** before pulling).
   - `check:docs` refuses relative links in the pull request template (GitHub copies it into the
     pull request, where they lead nowhere); the lesson numbers in `docs/FORKING.md` are checked.
 - **Tools:** `npm run marks` finds the marks on step pictures (`capture/picture-marks.json`, which
-  may no longer keep pictures that are gone); every `scripts/*.ts` tool answers `--help`.
+  may no longer keep pictures that are gone); every `scripts/*.ts` tool answers `--help`. The fork
+  test leaves out the two unit test files a fork cannot change (its unit run: 239 s → 96 s on a busy
+  2-core machine); the README gives the gate's real time (30 to 45 minutes there).
 - **Forks that delete Lithuanian keep a green gate.** The unit tests loop over the configured
   languages, the privacy test is language-neutral, the server's export text and language fallback
   come from the site's own files and default language; the fork test deletes Lithuanian and runs

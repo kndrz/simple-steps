@@ -66,11 +66,13 @@ Spanish build. So these steps are known to work.
   `locales/lt.json`, `public/media/lt/` and `public/third-party/lt/` if you like: the gate holds
   without them (the fork test deletes them too, then runs the unit tests).
 
-- [ ] **4. Check** (2 min)
+- [ ] **4. Check** (2 min to start it)
   ```bash
   scripts/in-container.sh npm run gate   # typecheck, tests, lesson checks, build, privacy + accessibility checks, fork test
   # (needs Podman or Docker; CI uses the same image. Without either: npm run gate)
   ```
+  It runs on its own for half an hour or more ([README](../README.md#quick-start)); go on with step 5,
+  CI runs it again before anything goes live.
 
 - [ ] **5. Go live** (2 min) — push to `main` of your fork:
   1. GitHub → your fork → **Settings → Pages → Source: GitHub Actions** (and **Actions → enable workflows**).

@@ -115,8 +115,9 @@ scripts/in-container.sh npm run gate   # every check, exactly as CI runs it
 The **gate** runs types, lint, unit tests, doc links, lesson rules, translation tracking, the build, privacy (no request
 leaves the site), accessibility (axe, big text, 320 px), per-device lessons, the fork test and the
 optional backend, inside one pinned container image (`Containerfile`), the same one CI and
-Codespaces use. Green here means green there. The first run builds the image; a full run takes
-about 10 minutes.
+Codespaces use. Green here means green there. The first run builds the image. A full run takes
+30 to 45 minutes on a machine with 2 cores (measured December 2026); three quarters of that is the
+accessibility pass over every page (`npm run a11y`).
 
 <details>
 <summary><b>Commands you will use most</b></summary>
