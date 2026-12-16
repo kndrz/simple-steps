@@ -62,10 +62,10 @@ steps:
     text: |
       Atsiras rezultatų sąrašas. Kiekvienas rezultatas turi pavadinimą ir svetainės adresą.
 
-      Pirmieji rezultatai gali turėti užrašą **Remiama** arba **Reklama**. Už jų vietą sumokėta. Praleiskite juos ir žiūrėkite žemiau.
+      Pirmieji rezultatai gali turėti užrašą **Remiama** arba **Reklama** (1). Už jų vietą sumokėta. Praleiskite juos ir žiūrėkite žemiau (2).
     image:
       src: media/shared/search/results.svg
-      alt: Paieškos rezultatų sąrašas. Pirmasis rezultatas turi tamsią žymą ir raudoną kryžiuką. Antrasis rezultatas apibrėžtas ir turi žalią varnelę.
+      alt: Paieškos rezultatų sąrašas. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
   - title: Atidarykite receptą
     kind: do
     text: |
@@ -86,11 +86,11 @@ steps:
     text: |
       Dabar padarykite tą patį savo telefone ar kompiuteryje:
 
-      1. Atidarykite naršyklę ir paspauskite adreso eilutę.
+      1. Atidarykite naršyklę ir paspauskite adreso eilutę (1).
       2. Parašykite patiekalą, kurį norėtumėte pasigaminti šį vakarą.
-      3. Praleiskite rezultatus su užrašu **Remiama** arba **Reklama**.
+      3. Praleiskite rezultatus su užrašu **Remiama** arba **Reklama** (3).
       4. Atidarykite du receptus ir išsirinkite tą, kuris labiau patinka.
     image:
       src: media/shared/search/for-real.svg
-      alt: Telefonas su paieškos rezultatų sąrašu, šalia lapas su trimis eilutėmis. Prie kiekvienos eilutės žalia varnelė.
+      alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – apibrėžta adreso eilutė. 3 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas.
 ---

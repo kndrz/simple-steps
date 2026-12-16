@@ -63,10 +63,10 @@ steps:
     text: |
       A list of results appears. Each one has a title and the address of its website.
 
-      The first results may say **Sponsored** or **Ad**. Someone paid to be there. Skip them and look below.
+      The first results may say **Sponsored** or **Ad** (1). Someone paid to be there. Skip them and look below (2).
     image:
       src: media/shared/search/results.svg
-      alt: A list of search results. The first result has a dark label and a red cross. The second result is circled and has a green tick.
+      alt: A list of search results. 1 is the dark label of the first result, which has a red cross. 2 is the second result, circled, with a green tick.
   - title: Open a recipe
     kind: do
     text: |
@@ -87,11 +87,11 @@ steps:
     text: |
       Now do the same on your own phone or computer:
 
-      1. Open your browser and press the address bar.
+      1. Open your browser and press the address bar (1).
       2. Type a recipe you would like to cook tonight.
-      3. Skip the results that say **Sponsored** or **Ad**.
+      3. Skip the results that say **Sponsored** or **Ad** (3).
       4. Open two recipes and choose the one you like more.
     image:
       src: media/shared/search/for-real.svg
-      alt: A phone with a list of search results, next to a sheet with three lines. Each line has a green tick.
+      alt: A phone with a list of search results, its top part enlarged beside it. 1 is the address bar, circled. 3 is the dark label of the first result, which has a red cross.
 ---

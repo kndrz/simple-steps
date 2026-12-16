@@ -71,7 +71,7 @@ check:
   - question: Kodėl šiame paveikslėlyje pirmąjį rezultatą reikia praleisti?
     image:
       src: media/shared/search/results.svg
-      alt: Paieškos rezultatų sąrašas. Pirmasis rezultatas turi tamsią žymą ir raudoną kryžiuką. Antrasis rezultatas apibrėžtas ir turi žalią varnelę.
+      alt: Paieškos rezultatų sąrašas. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
     answers:
       - text: Tai reklama. Kažkas sumokėjo, kad ji būtų pirma.
         right: true
