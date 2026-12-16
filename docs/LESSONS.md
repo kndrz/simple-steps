@@ -172,7 +172,10 @@ what `lessons:check` demands, so nobody has to remember a rule per step.
 - **Ask: does the learner do something on this screen, now?** Yes: `do`. "If a bank calls, end the
   call" is advice for later: `read`. "This message is fake, see the three signs" is `spot`.
 - **The tick follows the kind.** There is no other switch: a `read` or `spot` step never has a
-  tick, a `do` step always has one.
+  tick, a `do` step always has one. On a `do` step the amber key says **I did it, next** and ticks.
+- **A phone's first screen** holds the title, the top of the picture and the first line of the
+  text (the picture shrinks to make room, [DESIGN.md](DESIGN.md#screens)): a long title or a long
+  first sentence costs picture, so keep both short.
 - **A Try it screen sits on a `do` step**: practising is doing ([Try it](#try-it-and-check-yourself)).
 - **A `do` step with nothing to press on screen** (write in a notebook, cover a line on a letter)
   still marks the spot in its drawing: the notebook's lines, the strip of paper. `data-mark="none"`

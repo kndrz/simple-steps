@@ -194,7 +194,12 @@ list by topic), `signpost` ("Where do I start?"), `monitor-smartphone` (the devi
 for), and the pictures a lesson group can ask for in `groups.yaml`: `door-open` (start), `wrench`
 (work), `shield-check` (safety), `pointer` ("Try it": a hand that presses), `list-checks` ("Check
 yourself"). Inside a "Try it" look-alike screen, apps and settings rows get plain pictures from a
-fixed list (`PRACTICE_ICONS` in `src/lib/practice.ts`), never an app's logo.
+fixed list (`PRACTICE_ICONS` in `src/lib/practice.ts`), never an app's logo. `toggle-left`: a
+lesson that is switched off on this website. **Learner pictures** ("Who is learning?") are line
+drawings too, never emoji (old phones without an emoji font showed empty boxes): `flower-2`,
+`cat`, `dog`, `coffee`, `tree-deciduous`, `fishing-rod`, `person-cycling`, `library`, `star`,
+`wrench`, `volleyball`, `car`, and `face-slightly-smiling` for a learner who has not picked one
+(`src/lib/pictures.ts`). No emoji anywhere in the site's own words or code (a unit test).
 Arrows flip in right-to-left languages (`.icon-dir`). Icons are decorative (`aria-hidden`); the
 word next to them is the name.
 
@@ -202,15 +207,29 @@ word next to them is the name.
 
 **Player** (`/lessons/<id>/<n>/`), the core:
 - Top bar with only two keys: "Lessons" (leave) and "Stuck?" (help). No site menu here.
-- Lesson name, "Step 3 of 8" + stones, the step title, then the picture or video, the text, tips,
-  and the "I did it" tick. On a step with a Try it screen the screen takes the picture's place,
-  right under the title, and the step's own picture (if any) follows the text: on a phone the
-  thing to act on is on the first screen.
+- Lesson name, "Step 3 of 8" with the stones under it (one row: fourteen stones fit at 360px), the
+  step title, then the picture or video, the text, tips, and the "I did it" tick. On a step with a
+  Try it screen the screen takes the picture's place, right under the title, and the step's own
+  picture (if any) follows the text: on a phone the thing to act on is on the first screen.
+- **The first screen of a phone** (393 × 727 and bigger) shows, without scrolling, the title, the
+  top of the picture (or the Try it task and the top of its screen) and the first line of the text,
+  all above Back / Next. When the text would fall under the keys, the picture gets just that much
+  smaller (never under 96px; `src/scripts/fit.ts`). `tests/e2e/fold.spec.ts` walks every step of
+  every lesson in every language at 393 × 727 and 412 × 915.
 - **Back / Next always in the same place**: stuck to the bottom of the screen on a phone, at the
   bottom of the text column on a wide screen. Next is amber and wider. They are plain links, so
-  they work without JavaScript and with the browser's own Back button.
+  they work without JavaScript and with the browser's own Back button. On a step to do
+  (`kind: do`) the amber key says **"I did it, next"** (last step: "I did it, finish"): it ticks
+  the step and goes on. A plain "Next" under the tick goes on without ticking. Steps to read or to
+  spot keep "Next". The keys never cut the tick in two: a tick that would peek out from under them
+  starts just below their top edge.
 - Picture: the whole picture is a key with the words "Make the picture bigger". It opens full
   screen with Smaller / Bigger / Close keys (no pinching needed) and scrolls with one finger.
+  **On a phone** a screenshot shrinks to a third and its words to 6 to 8px, so a picture with marks
+  shows a window around them instead, about twice as big (`src/lib/crop.ts`; the marks are found
+  in the pixels, `capture/picture-marks.json`). The key then says "Show the whole picture" and
+  opens all of it. A picture whose marks cover nearly all of it shows whole. It is an `<svg>`
+  window on the same file: no script, no second download.
 - Video: never starts by itself, captions on by default, a big Play / Pause key and "Show me again".
   The browser's own controls stay as the fallback without JavaScript.
 - "I did it": a paper-list tick, remembered per learner, answered with one plain word ("Good.").
@@ -284,7 +303,16 @@ someone who came for one answer is one press away from it. Then a plain "See all
 two links with their icons: "Where do I start?" and "Lessons by level". No pictures: the lessons
 are the content. Without a start question "Start here" opens the first lesson of the level path.
 With progress, the giant key becomes "Continue" and says which lesson and step. On a shared device
-home first asks "Who is learning?".
+home first asks "Who is learning?"; that question is then the page's heading. Every page has
+exactly one `h1` (an axe pass checks it on every page).
+
+**Site menu** (every page but the player): the site name, then three equal tabs, Home, Lessons and
+My progress. On a phone they share one row under the name, icon above the word, so the header
+takes two rows at 360px in every language (a test). **My progress** (`/progress/`): each lesson is
+a card like a key, and the whole card is its link. Every link and button is at least 44 × 44px
+(a link inside a sentence is the one exception); a test presses its way through every kind of page
+at 360px. **Not found:** a wrong address answers in the language of the address (`/en/…` in
+English), its menu and footer too.
 
 **Start question:** "Do you have an email address?" with three ready answers (yes / no / not sure)
 as big keys; each says which lesson it opens. Under them "I know this, skip" goes straight to the
@@ -306,7 +334,9 @@ it is for some devices only, "For: …". Done = green tick + the word "Done"; st
 has begun something: on a first visit nothing is pushed. It is the first open lesson of the
 walking order of the whole site, the same one in every list; a level's page that does not hold it
 marks none. A lesson with only its short version says "Half a minute. Only the short version, for
-now."
+now." A lesson that needs something switched off on this website (`needs:` in its front matter,
+`features` in `site.config.yaml`) is in no list, path, menu or sitemap; its own address still opens
+and says plainly that it is not switched on here (`toggle-left`).
 
 **Lessons by topic** (`/lessons/topics/`): the same row on top ("By topic" marked), the tracks
 named in `content/<lang>/groups.yaml` ("Your device", "Get to know AI", "Stay safe"), each a
@@ -343,9 +373,10 @@ first: "No, keep" comes first, "Yes, remove" is the only red-outlined key on the
 
 **Print:** each step with a box to tick by pen, the picture and the tips, black on white.
 
-**Try it** (on one `do` step, right under its title where the picture goes, `practice.yaml`): the heading "Try it" with a pointing hand,
-one line, then the task ("Task 1 of 3" and what to do, in bold weight) **above** the screen, so it
-is read first. The screen is ours: a browser window or a phone in a plain ink frame, its parts
+**Try it** (on one `do` step, right under its title where the picture goes, `practice.yaml`): the heading "Try it" with a pointing hand
+and "Task 1 of 3" on one row, then the task (what to do, in bold weight) **above** the screen, so
+it is read first and the top of the screen is still on a phone's first screen. The one line about
+the practice comes under the screen. The screen is ours: a browser window or a phone in a plain ink frame, its parts
 drawn like the app they stand for (thin outlines, pill-shaped fields, underlined blue result
 titles, an ad marked by its own word), not like our keys: no bottom edge, no amber. That is the
 one place where a pressable thing does not look like our key, because it is a picture of another
@@ -603,6 +634,15 @@ the panel open on a lesson and on a step; it fits 320px, text twice as big and r
 UX-01: one point accepted on purpose: the open panel is not kept in the address (IR-14), because
 it stays closed until asked for. UX-04: "simply" in the key's words is the plain meaning, not
 filler (TL-22).
+
+**A beginner's walk on a phone (2026-12-16):** ten points, all fixed, each with a test that keeps
+it fixed. The first screen of a step showed only the title and the picture: now the first line of
+the text (or the Try it task) is there too, at 393 × 727 and up, and a step to do ends in "I did
+it, next". Real screenshots had 6 to 8px words on a phone: a window around the marks. The stones of
+a long lesson took two rows, the menu three rows, the progress links were 31px tall, the "not
+found" page under `/en/` was Lithuanian, a switched-off lesson was still listed, home had two
+`h1`, the learner pictures were emoji, and on a laptop the keys cut the tick in two.
+<img src="review/phone-first-screen-2026-12-16.webp" alt="Six phone screens, each before and after: two lesson steps whose first screen now holds the first line of the text and the key I did it, next; a Try it step with its task above the practice screen; My progress with whole cards as links and the menu as one row of tabs; the not-found page under /en/ in English; a screenshot step with a bigger window around its marks and the key Show the whole picture." width="800">
 
 ## Library candidates (reusable patterns from this project)
 

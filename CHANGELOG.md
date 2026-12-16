@@ -202,6 +202,18 @@ forks should read **Changed** and **Removed** before pulling).
   `CREDITS.md` and `LICENSE-CONTENT.md` in `docs/`; the Playwright and Vitest configs in
   `tests/config/` (`npm test` and `npm run a11y` pass `--config`). A folder tree:
   [Repository layout](docs/ARCHITECTURE.md#repository-layout).
+- **A phone's first screen lets the learner act (review of 2026-12-16).** Every step shows its
+  title, the top of its picture (or the Try it task and screen) and the first line of its text
+  above Back / Next, at 393 × 727 and up; the picture gets smaller when it must. On a step to do
+  the amber key says "I did it, next" and ticks on the way (a plain "Next" under the tick does
+  not). "Step 3 of 8" stands above the stones, which keep one row. On a phone a screenshot with
+  marks shows a bigger window around them; "Show the whole picture" opens all of it (forks: run
+  `node scripts/picture-marks.mjs` after a capture, [docs/CAPTURE.md](docs/CAPTURE.md#run)).
+  `tests/e2e/fold.spec.ts` walks every step of every lesson in every language.
+- **Phone menu and pages** (same review): the menu is one row of three tabs under the site name;
+  on "My progress" the whole lesson card is the link; every link and button is at least 44 × 44px
+  (tested on every kind of page); learner pictures are line drawings instead of emoji (stored
+  emoji still show the same picture); one `h1` per page.
 - **README for contributors**: a visual hero (five phone screens, English), badges, a "no code needed"
   contribution table, a docs index and the project's promise up front. The good first issues are now
   real issues (#2 to #9, label `good first issue`), with a pinned call for translators and country
@@ -308,6 +320,11 @@ forks should read **Changed** and **Removed** before pulling).
   the content).
 - Lessons list with very big text on a phone: the "Steps: 10" line under a lesson no longer sticks
   out of its card (it breaks, like every other long word). Seen with the first ten-step lesson.
+- A wrong address under `/en/` said "not found" in Lithuanian: the page now follows the language
+  of the address, its menu and footer too (every configured language is tested).
+- A lesson whose `needs:` switch is off on the site (e.g. logging in) was still on home, in the
+  lists and in the sitemap. Its own address still opens, with a plain note.
+- Wide screens: Back / Next cut the top of the "I did it" tick in two; it now starts whole below them.
 
 ## [0.1.0] - 2026-12-14
 
