@@ -9,6 +9,20 @@ export function fmt(text: string, vars: Record<string, string | number> = {}): s
   return text.replace(/\{(\w+)\}/g, (whole, name: string) => (name in vars ? String(vars[name]) : whole));
 }
 
+/**
+ * The h1 of a part kept in a <template> until it takes the page's place (the question on home, the
+ * "not found" text of another language). In the page's HTML it is an <h2 data-h1>, so the HTML has
+ * one h1 only (tests/e2e/a11y.spec.ts); this makes it the h1 once it is shown. Nodes, not HTML text.
+ */
+export function promoteHeading(root: ParentNode) {
+  for (const h2 of root.querySelectorAll('h2[data-h1]')) {
+    const h1 = document.createElement('h1');
+    for (const { name, value } of h2.attributes) if (name !== 'data-h1') h1.setAttribute(name, value);
+    h1.append(...h2.childNodes);
+    h2.replaceWith(h1);
+  }
+}
+
 /** An element the page always renders; throws "missing <selector>" instead of a vague null error. */
 export function $<T extends Element = HTMLElement>(sel: string, root: ParentNode = document): T {
   const el = root.querySelector<T>(sel);

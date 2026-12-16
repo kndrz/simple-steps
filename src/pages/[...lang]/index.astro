@@ -46,11 +46,12 @@ const data = jsonForScript(
 <Base lang={lang} title={config.siteName[lang] ?? config.siteName[config.defaultLocale] ?? ''} description={t('home.lead')}>
   <div class="home" data-home data-lessons-url={lessonsHref}>
     <!-- "Who is learning?" on a shared device: put in place by the script only when it asks, so the
-         page always has exactly one h1 (tests/e2e/a11y.spec.ts). -->
+         page always has exactly one h1 (tests/e2e/a11y.spec.ts). An h2 here, the h1 once it is shown
+         (src/lib/client/ui.ts › promoteHeading): the HTML has one h1 too. -->
     <LearnerPictures />
     <template data-who-picker>
       <section class="who-picker">
-        <h1 tabindex="-1">{t('who.title')}</h1>
+        <h2 tabindex="-1" data-h1>{t('who.title')}</h2>
         <WhoTiles lang={lang} />
       </section>
     </template>

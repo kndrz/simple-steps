@@ -2,7 +2,7 @@
  * Home, in the browser: greet a named learner, ask "Who is learning?" on a shared device,
  * and turn the giant key into "Continue where you stopped" once there is progress.
  */
-import { $, must } from '../lib/client/ui';
+import { $, must, promoteHeading } from '../lib/client/ui';
 import { progressStore } from '../lib/progress';
 import { type Variants, viewFor, viewHref } from '../lib/progress/devices';
 import { nameOf, renderTiles, showPicture, wasAsked } from './learner';
@@ -89,6 +89,7 @@ if (root) {
     more.hidden = true;
     promises.hidden = true;
     const picker = must(pickerTemplate.content.firstElementChild, 'the question in its template').cloneNode(true) as HTMLElement;
+    promoteHeading(picker);
     root.prepend(picker);
     const picked = () => {
       picker.remove();

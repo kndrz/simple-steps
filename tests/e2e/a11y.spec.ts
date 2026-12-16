@@ -86,6 +86,17 @@ test.describe('axe', () => {
   }
 });
 
+test('the HTML of every page has one h1, templates included (tools that read the HTML see one main heading)', () => {
+  const wrong = pages
+    .map((path) => ({
+      path,
+      count: readFileSync(`dist/${path}${path.endsWith('.html') ? '' : 'index.html'}`, 'utf8').match(/<h1[\s>]/g)?.length ?? 0,
+    }))
+    .filter(({ count }) => count !== 1)
+    .map(({ path, count }) => `/${path}: ${count}`);
+  expect(wrong).toEqual([]);
+});
+
 test.describe('axe, dark theme', () => {
   test.use({ colorScheme: 'dark' });
   for (const path of mainScreens) {

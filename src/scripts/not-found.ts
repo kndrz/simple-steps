@@ -3,6 +3,7 @@
  * The page holds every other language's header, text and footer in templates (src/pages/404.astro);
  * this swaps them in as nodes, so it needs no HTML from strings (Trusted Types stay happy).
  */
+import { promoteHeading } from '../lib/client/ui';
 import { splitLocalePath } from '../lib/locale-path';
 
 const root = document.querySelector<HTMLElement>('[data-not-found]');
@@ -18,6 +19,7 @@ if (root) {
   );
   if (lang && copy) {
     const parts = copy.content.cloneNode(true) as DocumentFragment;
+    promoteHeading(parts);
     const html = document.documentElement;
     html.lang = lang;
     html.dir = copy.dataset.dir ?? 'ltr';

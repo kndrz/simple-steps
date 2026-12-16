@@ -49,7 +49,7 @@ const siteName = (l: string) => config.siteName[l] ?? config.siteName[config.def
         >
           <SiteHeader lang={l} />
           <div data-not-found-text>
-            <h1>{tl('notFound.title')}</h1>
+            <h2 data-h1>{tl('notFound.title')}</h2>
             <p class="lead">{tl('notFound.text')}</p>
             <p>
               <a class="button" href={localeHref(l)}>
