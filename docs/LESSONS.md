@@ -38,18 +38,51 @@ And one line is for facts that go stale:
 |---|---|
 | `reviewed: 2026-12-14` | The day somebody last checked the lesson against the real thing. For lessons about other companies' apps (their menus, free plans, age rules, privacy switches change every few months); leave it out elsewhere. Over 6 months old: `lessons:check` gives a hint ([Keeping facts fresh](#keeping-facts-fresh)). |
 
+## The four layers
+
+A lesson is good by construction, not by everybody remembering every rule. Each step says what it
+asks of the learner ([its kind](#step-kinds)), each lesson follows a proven shape
+([its recipe](#recipes)), and four layers check it before it is published:
+
+| Layer | Who | What it catches | In the gate? |
+|---|---|---|---|
+| **A. Machine rules** | `npm run lessons:check` | Kinds and what each demands (a `do` step's picture marks the spot), the recipe's shape, sentence length, alt text, the same structure in every language, stale facts | yes (errors); hints are listed |
+| **B. A reader** | a maintainer, a native speaker, or an AI assistant with [the review prompt](../scripts/lesson-review-prompt.md) | Can a beginner tell from the picture and the words where to look and what to press? Plain words, adult tone, one idea per step ([the rubric](review/LESSON-RUBRIC.md)) | never: advice |
+| **C. The sheet** | `npm run lesson:sheet -- <id>` | Every page of the lesson on a phone, light and dark, with each step's kind and the first screen marked: one look shows a tick in the wrong place, a picture below the fold | no: attached to the pull request |
+| **D. Real people** | five beginners, now and then ([USER-TESTING.md](USER-TESTING.md)) | Where they really get stuck. Their notes become new rules in A or B, so a mistake is fixed for every lesson after it | no |
+
+### Definition of done
+
+A lesson moves to `status: published` when:
+
+- [ ] Every step has its kind, and the lesson its recipe; `npm run lessons:check -- --lesson <id>`
+  shows no errors, and each hint is fixed or explained in the pull request.
+- [ ] Every `do` step's picture shows the real screen with the spot marked; every `spot` step's
+  picture numbers its signs.
+- [ ] The sheet (`npm run lesson:sheet -- <id> --lang <code> --build`) is attached to the pull
+  request, for every language, and nobody found a tick, a picture or a practice screen in the wrong
+  place on it.
+- [ ] A reader went through [the rubric](review/LESSON-RUBRIC.md) (a person, or an AI assistant
+  with the review prompt); its FAIL lines are fixed or answered in the pull request.
+- [ ] A native speaker read it aloud ([review](#4-review-pull-request)), and the
+  [translation-ready checklist](#translation-ready-checklist) holds.
+- [ ] A lesson about another company's app has `reviewed:` and its sources.
+
 ## 1. Start: `npm run new-lesson`
 
 ```bash
-npm run new-lesson -- --lang lt --slug send-a-photo --title "Nusiųskite nuotrauką" --steps 5
+npm run new-lesson -- --lang lt --slug send-a-photo --recipe how-to --title "Nusiųskite nuotrauką"
 ```
 
-Creates:
+Without `--recipe` it asks which [recipe](#recipes) the lesson follows. Creates:
 
 ```
-content/lt/lessons/13-send-a-photo/index.md   the lesson (status: draft, placeholder steps with TODO)
+content/lt/lessons/13-send-a-photo/index.md   the lesson (status: draft, the recipe's steps with their kinds and TODO)
 public/media/lt/13-send-a-photo/              its pictures, clips, captions
 ```
+
+Each step starts with its kind and a TODO title that says what that step of the recipe is for (with
+an example from a real lesson). `--steps 7` adds steps of the recipe's own kind before its last one.
 
 The number is the next free one across every language: a lesson keeps the **same id in every
 language** (`13-send-a-photo`), only the text inside changes. From the hundredth lesson on the
@@ -70,6 +103,7 @@ reviewed: 2026-12-14       # optional: the day the facts were last checked (less
 title: Send a photo
 summary: You send a photo from your phone to someone else.
 minutes: 10
+recipe: how-to             # the shape of the lesson: how-to, stay-safe, understand or app-tour
 level: everyday            # how far along: an id from content/<lang>/levels.yaml
 ai-stage: ask              # optional, lessons that use AI: understand, ask, check, create or delegate
 teaches: [send-photo]      # skills a learner has afterwards (ids from content/skills.yaml)
@@ -81,6 +115,7 @@ short:                     # the short version, 3 to 5 lines, useful on its own
   - Check the name before you send. A sent photo cannot be taken back.
 steps:
   - title: Open the photos
+    kind: do                                 # do, read or spot: what the step asks of the learner
     text: |
       Press **Photos** on the home screen.
     image:
@@ -88,7 +123,6 @@ steps:
       alt: The phone's home screen. The Photos app is circled in yellow.
     tip: You can't break anything.          # optional
     warning: Never send a photo of your ID.  # optional
-    confirm: false                           # optional: no "I did it" tick on steps with nothing to do
 ```
 
 `explain:` (optional, on the lesson and on any step) adds the "Explain it simply" key:
@@ -117,6 +151,48 @@ steps:
 - **Placeholders** from the config: `{{site.name}}`, `{{operator.email}}` … ([TRANSLATING.md](TRANSLATING.md#placeholders)).
 - **Plain language:** one action per step, sentences under ~20 words, the button word in **bold**
   exactly as on screen ([TRANSLATING.md](TRANSLATING.md#writing-for-beginners-of-any-age)).
+
+### Step kinds
+
+Every step says what it asks of the learner, with `kind:`. The kind decides what the page shows and
+what `lessons:check` demands, so nobody has to remember a rule per step.
+
+| `kind:` | The step | The page shows | `lessons:check` demands |
+|---|---|---|---|
+| `do` | The learner acts **now**, on their phone, computer or paper: press, type, open, write down, call | the **I did it** tick | a picture or clip (or the [Try it](#try-it-and-check-yourself) screen); a drawing must mark the spot (ring, arrow, number, tick or cross) |
+| `read` | An idea, a fact, or advice for later ("if this happens, do that") | no tick, only **Next** | at most 100 words with its tip and warning (hint); one idea |
+| `spot` | An example to recognise: a scam message, a fake app, an ad among results | no tick | a picture whose drawing marks each sign, with numbers when there are several, and the text uses the same numbers |
+
+- **Ask: does the learner do something on this screen, now?** Yes: `do`. "If a bank calls, end the
+  call" is advice for later: `read`. "This message is fake, see the three signs" is `spot`.
+- **The tick follows the kind.** There is no other switch: a `read` or `spot` step never has a
+  tick, a `do` step always has one.
+- **A Try it screen sits on a `do` step**: practising is doing ([Try it](#try-it-and-check-yourself)).
+- **A `do` step with nothing to press on screen** (write in a notebook, cover a line on a letter)
+  still marks the spot in its drawing: the notebook's lines, the strip of paper. `data-mark="none"`
+  is for drawings of `read` steps only.
+- **Kinds are ids**, the same in every language: a translator never changes them
+  (`lessons:check`, rule `structure`).
+- A branch or fork from before kinds (with `confirm: false` lines): run `npm run migrate:step-kinds`
+  once ([FORKING.md](FORKING.md#upgrading-a-fork-from-before-step-kinds)).
+
+### Recipes
+
+A new lesson starts from a proven shape. `recipe:` in the front matter names it; `npm run
+new-lesson` asks for it and writes the first steps. `lessons:check` compares the lesson's steps
+with its recipe and gives **hints, never errors** while the shapes are young (they come from the
+first 23 lessons).
+
+| `recipe:` | For | Its steps | Hints when |
+|---|---|---|---|
+| `how-to` | One task from start to end: create an email address, find a recipe | why it helps (`read`), then 3 to 8 `do` steps; a Try it screen and "do it for real" when they help | fewer than 3 `do` steps, more than 8, or `do` steps are not most of them |
+| `stay-safe` | A danger: scams, passwords, extensions | the danger (`read`), examples to recognise (`spot` ×3-5), what to do (`do`) | the first step is a `do` step |
+| `understand` | An idea: what AI is, which AI to choose | its [Explain it simply](#explain-it-simply) comparison, `read` ×3-6, one `do` step that tests it | no `explain:`, or `read` steps are not most of them |
+| `app-tour` | The main places of one app: start with ChatGPT | open it, sign in, use it, its privacy settings (`do` each), Try it, for real | fewer than 3 `do` steps |
+
+Every lesson but an `understand` one needs at least one `do` step: something the learner tries on
+their own phone, computer or paper (hint). A lesson without `recipe:` gets a hint asking for one.
+Like kinds, recipes are ids, the same in every language.
 
 ### Explain it simply
 
@@ -321,12 +397,14 @@ two or three questions at the end. Both live in an optional file next to the les
 
 <img src="screenshots/try-it-phone-light.png" alt="A phone with a look-alike search page under a step: results, the first one labelled as an ad; under the screen the answer after pressing the ad: Not there yet, this one is marked as paid for, pick a result below." width="260"> <img src="screenshots/try-it-check-phone-light.png" alt="A phone with Check yourself: a question with a drawing of search results, the right answer open with Right and why, and a wrong one." width="260">
 
-**Try it** puts a look-alike screen (`screen:`) under one step (`step:`) and asks for a few things
-on it, one at a time: press a part (`tap`), type into a field (`type`, in our own field under the
+**Try it** puts a look-alike screen (`screen:`) on one step (`step:`, a `do` step) and asks for a
+few things on it, one at a time. The screen comes right under the step's title, where a picture
+goes, so it is on the first screen of a phone; the step's text (and its own picture, if any)
+follows under it: press a part (`tap`), type into a field (`type`, in our own field under the
 screen) or pick one of two to four answers (`choose`). A right answer says so and moves on; a wrong
 one says where to look; **Show me a hint** says it and rings the part. Nothing is counted, stored
 or sent, and nothing moves by itself. Without JavaScript the block is hidden and the step works as
-before, so write the step text as if the screen were not there.
+before, so write the step text as if the screen were not there (and never "below" or "above").
 
 ```yaml
 try:
@@ -399,7 +477,7 @@ A screen shows the state of the item pressed last (the recipe opened, the app in
 - **Check yourself** questions are about the lesson's main point, with a picture where it helps.
   They open as a page from the lesson's end (`/lessons/<id>/check/`); each answer unfolds "Right."
   or "Not this one." and `why:`. No score.
-- **Rules** (`lessons:check` rule `practice` and the build refuse the rest): the step exists, a task
+- **Rules** (`lessons:check` rule `practice` and the build refuse the rest): the step exists and is a `do` step, a task
   names parts and states the screen has, typing goes into a field, a choice has a right and a wrong
   answer; fewer or more than 2 to 3 questions is a hint. Every language has the same `practice.yaml`
   apart from the words (rule `structure`).
@@ -413,8 +491,8 @@ A lesson is written once and then lives in many languages and countries: a trans
 check what a machine can):
 
 - [ ] **Same steps and pictures in every language.** The same lesson id, the same number of steps
-  in the same order, the same picture or clip in the same step and the same `confirm: false` and
-  `needs:` lines. Change the steps in one language, change them in all (or set the others back to
+  in the same order, the same `kind:` on each step, the same picture or clip in the same step and
+  the same `recipe:` and `needs:` lines. Change the steps in one language, change them in all (or set the others back to
   `draft: true`). `lessons:check` (rule `structure`) and a unit test check this.
 - [ ] **Same explanations.** Where the default language has `explain:` (on the lesson or on a
   step), every language has it, with the same `image`; `alt` and `lines` are translated.
@@ -477,7 +555,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a picture, clip, poster or captions file is missing | alt text over 200 characters |
 | media outside `media/<lang>/`, `media/shared/`, `third-party/<lang>/` | a picture outside the lesson's own folder |
 | captions that are not WebVTT, a video without a poster | `order` differs between languages |
-| | a step drawing (SVG) that marks nothing: no ring, arrow, number, tick or cross, and no `data-mark="none"` ([CAPTURE.md](CAPTURE.md#drawings-without-words)) |
+| | a drawing of a `read` step that marks nothing: no ring, arrow, number, tick or cross, and no `data-mark="none"` ([CAPTURE.md](CAPTURE.md#drawings-without-words)) |
 | | `reviewed:` is over 6 months old, or a day that has not come yet |
 | a file over the size budget | |
 | a third-party screenshot without `credit:` | |
@@ -485,11 +563,15 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a `TODO` left anywhere | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |
 | `translatedFrom` names a language that lacks the lesson | |
-| other steps than the default language: another count or order, other media file names, a lost `confirm: false` or `needs:` | a tip or warning the default language has (or lacks) |
+| other steps than the default language: another count or order, another kind, other media file names, a lost `needs:` | a tip or warning the default language has (or lacks) |
+| a step without `kind:`, or with the old `confirm:` ([migrate](FORKING.md#upgrading-a-fork-from-before-step-kinds)) | a `read` step over 100 words with its tip and warning |
+| a `do` step without a picture or clip (or the Try it screen), or whose drawing marks nothing ([step kinds](#step-kinds)) | a lesson without a `do` step (except `recipe: understand`) |
+| a `spot` step without a picture, or whose drawing marks nothing | no `recipe:`, or steps that do not have its shape ([recipes](#recipes)) |
+| a Try it screen on a step that is not a `do` step | |
 | `explain:` without `alt`, with fewer than 2 or more than 4 `lines`, or with a picture that is not an SVG in `media/shared/` | a line of an explanation over 20 words, its alt text over 200 characters |
 | `explain:` that the default language has and a translation lacks (or the other way round), or with another drawing | |
 | a `level`, `ai-stage`, `group` or skill id that does not exist; skills that form a cycle (two lessons each waiting for the other); two lessons with one number (`07-a`, `007-b`) | a skill used but taught by no lesson, or first taught at a higher level; a skill without a name in a language |
-| `level`, `ai-stage`, `teaches`, `uses`, `platforms` or a step's `only` that differ from the default language; level, stage or track ids that differ from it, or a level with another number of questions | a level with lessons but none in the track `safe`; "Where do I start?" asking fewer than 5 or more than 7 questions (over the levels with lessons) |
+| `level`, `ai-stage`, `teaches`, `uses`, `platforms`, `recipe` or a step's `only` that differ from the default language; level, stage or track ids that differ from it, or a level with another number of questions | a level with lessons but none in the track `safe`; "Where do I start?" asking fewer than 5 or more than 7 questions (over the levels with lessons) |
 | a step for some devices only (`only:`) without a picture or clip of its own ([several devices](#one-lesson-several-devices)) | `only:` naming every device of the lesson; one picture shown on steps for different devices |
 
 For drafts the errors are listed as reminders. For `published` lessons they fail the gate,
@@ -497,14 +579,19 @@ and the build itself refuses to publish them (so no host can serve a broken less
 
 ## 4. Review: pull request
 
-Set `status: review`, commit, open a pull request (the template has the checklist). A lesson that
-still has a "picture coming" card stays in `review` too, also on `main`: the public site then shows
-its short version only. Reviewers:
+Set `status: review`, commit, open a pull request (the template has the checklist) with the sheet
+of every language attached (`npm run lesson:sheet -- <id> --lang <code> --build`, layer C). A
+lesson that still has a "picture coming" card stays in `review` too, also on `main`: the public
+site then shows its short version only. Reviewers:
 
 - a **native speaker** reads it aloud: is every step one clear action? would a beginner know where to press?
+- a **reader** goes through [the rubric](review/LESSON-RUBRIC.md), on their own or with an AI
+  assistant and the review prompt (layer B); the FAIL lines go in the pull request;
 - a **maintainer** checks facts, screenshots (test data only, nothing personal), the principles
-  ([PRINCIPLES.md](PRINCIPLES.md)) and that the gate is green;
+  ([PRINCIPLES.md](PRINCIPLES.md)), the sheet and that the gate is green;
 - whoever can, tries it on a phone with big text.
+
+The lesson is ready when the [Definition of done](#definition-of-done) holds.
 
 Preview the review build locally: `SHOW_DRAFTS=true npm run build && npm run preview`.
 

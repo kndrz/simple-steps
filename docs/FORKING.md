@@ -174,6 +174,29 @@ A fork from before levels, topics and skills (December 2026) does this once, aft
 New pages appear by themselves: `/levels/`, `/lessons/topics/`, `/where/`. The slugs `levels`,
 `topics` and `where` are taken: rename a page of yours that uses one.
 
+### Upgrading a fork from before step kinds
+
+Since December 2026 every step says what it asks of the learner (`kind: do`, `read` or `spot`)
+and every lesson names its recipe ([LESSONS.md](LESSONS.md#step-kinds)). The old `confirm:` line is
+gone: the "I did it" tick follows the kind. Until a fork upgrades, the build stops with
+`confirm: is gone … Run npm run migrate:step-kinds once` and `every step needs kind: …`. Once,
+after `git pull upstream main`:
+
+1. **The lessons:** `npm run migrate:step-kinds`. Every step gets `kind:` right under its `title:`,
+   and `confirm:` lines go. Upstream lessons get the kinds chosen by hand for each step, and their
+   `recipe:`, in every language (as long as they still have upstream's number of steps). Your own
+   lessons get `read` where they had `confirm: false` and `do` everywhere else, and the summary
+   lists them. It changes nothing else and can run twice.
+2. **Look at your own lessons**, step by step: a step that shows an example to recognise (a fake
+   message, a fake app) is `spot`; advice for later is `read`; only what the learner does now is
+   `do`. Give each lesson a `recipe:` (how-to, stay-safe, understand or app-tour).
+3. **The check:** `npm run lessons:check`. New errors in a published lesson: a `do` step whose
+   picture is missing or marks nothing (a drawing with `data-mark="none"` counts as no mark there),
+   a `spot` step without a marked picture, a Try it screen on a step that is not `do`, a kind that
+   differs between languages. New hints: a long `read` step, a lesson without a `do` step, no recipe,
+   steps that do not have the recipe's shape. `npm run lesson:sheet -- <id>` shows a lesson's
+   steps with their kinds on one sheet.
+
 ## The rules every fork keeps
 
 The licences let you do almost anything, but please keep the [principles](PRINCIPLES.md): free,
