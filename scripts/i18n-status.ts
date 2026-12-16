@@ -41,6 +41,7 @@ import {
   splitFrontMatter,
   translationFreshness,
 } from './lib/lessons.ts';
+import { answerHelp } from './lib/cli.ts';
 
 export interface LangStatus {
   lang: string;
@@ -206,6 +207,7 @@ function table(rows: LangStatus[]): string {
 }
 
 function main() {
+  answerHelp(import.meta.url);
   const { values } = parseArgs({
     options: {
       lang: { type: 'string' },

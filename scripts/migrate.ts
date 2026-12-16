@@ -9,6 +9,7 @@
  * twice: a lesson that has what it adds is left alone.
  */
 import { readdirSync, readFileSync } from 'node:fs';
+import { answerHelp } from './lib/cli.ts';
 
 const dir = new URL('./migrations/', import.meta.url);
 
@@ -25,6 +26,7 @@ export function migrations(): { name: string; about: string }[] {
 }
 
 async function main() {
+  answerHelp(import.meta.url);
   const name = process.argv[2];
   const all = migrations();
   if (!name) {

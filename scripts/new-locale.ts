@@ -24,6 +24,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { lastCommit, lessonDir, lessonIds, LOCALE_CODE, NAME_FILES, readLesson, setFrontMatter } from './lib/lessons.ts';
+import { answerHelp } from './lib/cli.ts';
 
 /** "Español", "Português (Brasil)", "Lietuvių": the language's name in itself, first letter big. */
 export function nativeName(lang: string): string {
@@ -141,6 +142,7 @@ export function newLocale(lang: string, from = 'en', root = '.'): NewLocaleResul
 }
 
 function main() {
+  answerHelp(import.meta.url);
   const { values, positionals } = parseArgs({ allowPositionals: true, options: { from: { type: 'string', default: 'en' } } });
   const lang = positionals[0];
   if (!lang) throw new Error('usage: npm run new-locale -- <lang> [--from en]');

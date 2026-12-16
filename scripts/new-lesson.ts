@@ -18,6 +18,7 @@ import { LESSON_ID, lessonNumber, RECIPES, type Recipe, type StepKind } from '..
 import { contentLangs, lessonFile, lessonIds, LOCALE_CODE, mediaFolder, readLesson } from './lib/lessons.ts';
 import { parse } from 'yaml';
 import { loadConfigFile } from './lib/config.mjs';
+import { answerHelp } from './lib/cli.ts';
 
 const template = (name: string) => readFileSync(new URL(`./templates/${name}`, import.meta.url), 'utf8');
 
@@ -205,6 +206,7 @@ async function askRecipe(): Promise<Recipe> {
 }
 
 async function main() {
+  answerHelp(import.meta.url);
   const { values } = parseArgs({
     options: {
       lang: { type: 'string' },

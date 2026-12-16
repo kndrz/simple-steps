@@ -20,6 +20,7 @@ import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 import { parseDocument, type Document } from 'yaml';
 import { parseConfig } from '../src/lib/config.ts';
+import { answerHelp } from './lib/cli.ts';
 
 export interface Authority {
   country: string;
@@ -146,6 +147,7 @@ export function takeLocalizedNames(argv: string[]): { names: Record<string, stri
 }
 
 async function main() {
+  answerHelp(import.meta.url);
   const { names: localizedNames, rest: args } = takeLocalizedNames(process.argv.slice(2));
   const { values: v } = parseArgs({
     args,

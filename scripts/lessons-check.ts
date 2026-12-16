@@ -41,6 +41,7 @@ import { type Practice, practiceSchema } from '../src/lib/practice.ts';
 import { groupsSchema, type Lesson, lessonSchema, levelsSchema, skillNamesSchema, skillsSchema } from '../src/lib/schema.ts';
 import { contentLangs, lessonIds, practiceFile, readLesson } from './lib/lessons.ts';
 import { budgetProblems } from './lib/media.mjs';
+import { answerHelp } from './lib/cli.ts';
 
 interface Loaded {
   lang: string;
@@ -337,6 +338,7 @@ export function pageProblems(root = '.'): string[] {
 }
 
 function main() {
+  answerHelp(import.meta.url);
   const { values } = parseArgs({
     options: { lang: { type: 'string' }, lesson: { type: 'string' }, quiet: { type: 'boolean', default: false } },
   });
