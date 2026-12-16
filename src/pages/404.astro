@@ -1,17 +1,69 @@
 ---
+/**
+ * The one "page not found" for the whole site: hosts like GitHub Pages serve /404.html for any
+ * wrong address, in every language. The page is in the default language; with JavaScript it
+ * switches to the language of the address (/en/… → English) from the copies in its templates:
+ * header, text and footer are put in place as nodes, no HTML from strings (Trusted Types).
+ */
 import House from '@lucide/astro/icons/house';
 import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import { loadConfig } from '../lib/config';
-import { makeT } from '../lib/i18n';
+import { localeFiles, makeT } from '../lib/i18n';
 import { localeHref } from '../lib/urls';
 
-const lang = loadConfig().defaultLocale;
+const config = loadConfig();
+const lang = config.defaultLocale;
 const t = makeT(lang);
+const langName = (l: string) => {
+  const meta = localeFiles[l]?.meta;
+  return meta && typeof meta === 'object' ? String((meta as Record<string, unknown>).langName) : l;
+};
+// Each language's home, as the language switch of this page offers them (Base, outsideLocales).
+const alternates = config.locales.map((l) => ({ lang: l, name: langName(l), path: localeHref(l) }));
+const others = config.locales.filter((l) => l !== lang);
+const siteName = (l: string) => config.siteName[l] ?? config.siteName[config.defaultLocale];
 ---
 <Base lang={lang} title={t('notFound.title')} outsideLocales noindex>
-  <div class="column">
+  <div
+    class="column"
+    data-not-found
+    data-base={config.basePath}
+    data-default={lang}
+    data-locales={config.locales.join(' ')}
+  >
     <h1>{t('notFound.title')}</h1>
     <p class="lead">{t('notFound.text')}</p>
     <p><a class="button" href={localeHref(lang)}><House class="icon" />{t('notFound.home')}</a></p>
   </div>
+  {
+    others.map((l) => {
+      const tl = makeT(l);
+      return (
+        <template
+          data-not-found-lang={l}
+          data-dir={tl('meta.dir')}
+          data-title={`${tl('notFound.title')} – ${siteName(l)}`}
+          data-skip={tl('nav.skip')}
+        >
+          <SiteHeader lang={l} />
+          <div data-not-found-text>
+            <h1>{tl('notFound.title')}</h1>
+            <p class="lead">{tl('notFound.text')}</p>
+            <p>
+              <a class="button" href={localeHref(l)}>
+                <House class="icon" />
+                {tl('notFound.home')}
+              </a>
+            </p>
+          </div>
+          <Footer lang={l} alternates={alternates} />
+        </template>
+      );
+    })
+  }
 </Base>
+<script>
+  import '../scripts/not-found';
+</script>

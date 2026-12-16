@@ -2,6 +2,7 @@
  * Addresses: the default language is the site root, other languages live under
  * their ISO code (/en/), and the old /<defaultLocale>/... addresses still lead to the right page.
  */
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { config, guide, guideUrl, lang, legacyPrefix, root, storedProgress, t } from './helpers';
 
@@ -70,4 +71,23 @@ test('without JavaScript an old address still forwards (meta refresh)', async ({
   await page.goto(`${legacyPrefix}lessons/`);
   await expect(page).toHaveURL(new RegExp(`${root}lessons/$`));
   await context.close();
+});
+
+test('a wrong address says "not found" in the language of the address', async ({ page }) => {
+  // Hosts serve the one /404.html for every wrong address; it follows the address's language.
+  for (const l of config.locales as string[]) {
+    const words = JSON.parse(readFileSync(`locales/${l}.json`, 'utf8'));
+    const prefix = l === lang ? '' : `${l}/`;
+    const response = await page.goto(`${prefix}no-such-page-x404/`);
+    expect(response?.status(), l).toBe(404);
+    await expect(page.locator('html'), l).toHaveAttribute('lang', l);
+    await expect(page.getByRole('heading', { level: 1 }), l).toHaveText(words.notFound.title);
+    await expect(page.locator('h1'), l).toHaveCount(1);
+    const home = page.getByRole('link', { name: words.notFound.home });
+    await expect(home, l).toHaveAttribute('href', `${config.basePath}${prefix}`);
+    // The menu and the footer are in that language too.
+    await expect(page.locator('.site-header nav'), l).toHaveAttribute('aria-label', words.nav.main);
+    if (config.locales.length > 1) await expect(page.locator('.lang-switch'), l).toHaveAttribute('aria-label', words.nav.language);
+    await expect(page, l).toHaveTitle(new RegExp(`^${words.notFound.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+  }
 });
