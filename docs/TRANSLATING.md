@@ -73,6 +73,10 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
   then the closing one (“” in English, „“ in Lithuanian, «» in Spanish or French). `npm run
   lessons:check` stops a published lesson with a straight `"`, a mark of another language, or a
   quote that is never closed.
+- Letters of your language: `meta.letters`, its alphabet in small letters. A line of the short
+  version that keeps an English screen word (`**Settings**`) with none of your letters beyond a to z
+  and nothing in brackets gets a hint: write your word next to it, as the steps do
+  (`nustatymai (**Settings**)`).
 
 ## "Explain it simply"
 

@@ -53,7 +53,7 @@ short:
   - „Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausti raštu nemokama. Atsidarykite **copilot.microsoft.com**.
   - Jis atsako ir neprisijungus. Nemokama „Microsoft“ paskyra išsaugo jūsų pokalbius ir prideda balsą.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (balso mygtukas) arba pridėkite nuotrauką (pliuso ženklas).
-  - „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Vis tiek išjunkite **Saved memories** ir **Allow ads personalization**.
+  - „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Vis tiek išjunkite **Saved memories** (išsaugoti prisiminimai) ir **Allow ads personalization** (leisti suasmeninti reklamą).
   - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Laikino pokalbio „Copilot“ neturi. Asmeniško dalyko klauskite neprisijungę.
 explain:
   image: media/shared/explain/counter-fourth.svg

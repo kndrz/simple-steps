@@ -47,7 +47,7 @@ short:
   - „Claude“ – bendrovės „Anthropic“ DI programėlė. Su paskyra ji nemokama. Atsidarykite **claude.ai**.
   - Registracijai reikia el. pašto adreso ir mobiliojo telefono kodui gauti. Turite būti bent 18 metų.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (mygtukas su garso bangomis) arba pridėkite nuotrauką (pliuso ženklas).
-  - 'Išjunkite DI mokymą iš savo pokalbių: **Settings**, **Privacy**, **Help improve Claude**.'
+  - 'Išjunkite DI mokymą iš savo pokalbių: **Settings** (nustatymai), **Privacy** (privatumas), jungiklis **Help improve Claude** (padėti tobulinti „Claude“).'
   - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės inkognito pokalbį (vaiduoklio ženklas).
 explain:
   image: media/shared/explain/counter-third.svg

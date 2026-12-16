@@ -135,7 +135,8 @@ function main() {
   const lines = [
     `new-locale: ${lang} from ${values.from}`,
     `  locales/${lang}.json           translate the values, keep the keys and {placeholders} (docs/TRANSLATING.md);`,
-    `                                 meta.quotes: your language's quotation marks, opening then closing (lessons:check holds lessons to them)`,
+    `                                 meta.quotes: your language's quotation marks, opening then closing (lessons:check holds lessons to them);`,
+    `                                 meta.letters: its alphabet in small letters`,
     `  content/${lang}/lessons/       ${r.lessons.length} lessons as status: draft (learners see ${values.from} or the default language until you publish each)`,
     `  content/${lang}/pages/         ${r.pages.length} pages as status: draft: translate AND adapt to your country (docs/LEGAL-CHECKLIST.md)`,
     ...r.names.map((f) => `  content/${lang}/${f.padEnd(15)}${NAME_NOTES[f] ?? ''}: translate the words, keep every id`),

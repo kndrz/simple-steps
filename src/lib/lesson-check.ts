@@ -784,7 +784,12 @@ function explainShape(e: Explain | undefined): string {
  * default one when it has the lesson). A version with `draft: true` has no final steps yet and its
  * steps are not compared.
  */
-export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson; practice?: Practice }[], referenceLang?: string): Issue[] {
+export function checkAcrossLanguages(
+  versions: { lang: string; lesson: Lesson; practice?: Practice }[],
+  referenceLang?: string,
+  /** The alphabet of a language (meta.letters in locales/<lang>.json), small letters. */
+  letters: (lang: string) => string = () => '',
+): Issue[] {
   const issues: Issue[] = [];
   const byLang = new Map(versions.map((v) => [v.lang, v.lesson]));
   for (const { lang, lesson } of versions) {
@@ -842,6 +847,26 @@ export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson; p
         level: 'error',
         where: lang,
         message: `${place} is word for word the one of ${from} (${about}): a fact of one country, so write the one for this site's country`,
+      });
+    }
+  }
+
+  // The short version is read alone: a screen word copied from another language's version
+  // ("**Settings**") gets this language's word in brackets next to it, as the steps do.
+  for (const { lang, lesson } of versions) {
+    // Its own letters: those of its alphabet beyond the a to z of the English template (ą, č, ė …;
+    // every letter of an alphabet that is not Latin). English itself has none, so it is not asked.
+    const own = [...letters(lang)].filter((c) => !/[a-z]/.test(c)).join('');
+    if (!own) continue;
+    const theirs = new Set(versions.filter((v) => v.lang !== lang).flatMap((v) => boldNames(lessonStrings(v.lesson))));
+    for (const [i, line] of lesson.short.entries()) {
+      const bare = bareForeignNames(line, theirs, own);
+      if (!bare.length) continue;
+      issues.push({
+        rule: 'translation',
+        level: 'warning',
+        where: lang,
+        message: `short version, line ${i + 1}: ${bare.map((n) => `**${n}**`).join(', ')} as another language writes it, with nothing in ${lang} next to it: add the ${lang} word in brackets, as the steps do`,
       });
     }
   }
@@ -961,6 +986,35 @@ export function driftedSteps(mine: Lesson, theirs: Lesson): { step: number; perc
     .map((p) => ({ step: p.step, gap: p.mine / p.theirs / median }))
     .filter((p) => p.gap > DRIFT.ratio || p.gap < 1 / DRIFT.ratio)
     .map((p) => ({ step: p.step, percent: Math.round((p.gap - 1) * 100) }));
+}
+
+/** Names in **bold** in these texts. */
+const boldNames = (texts: string[]) => texts.flatMap((t) => [...t.matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1] ?? ''));
+
+/** The texts learners read in a lesson: title, summary, short version, explanation, steps. */
+function lessonStrings(l: Lesson): string[] {
+  const steps = l.steps.flatMap((s) => [s.title, s.text, s.tip ?? '', s.warning ?? '']);
+  return [l.title, l.summary, ...l.short, ...(l.explain?.lines ?? []), ...steps];
+}
+
+/**
+ * Screen words of another language in a line, left bare: in **bold** as `theirs` writes them, with
+ * none of the letters only this language has (`own`), and no brackets next to them
+ * ("(**Settings**)", "**Settings** (…)"). Addresses, symbols and words to type (ending in . ? ! :)
+ * are left out.
+ */
+export function bareForeignNames(line: string, theirs: Set<string>, own: string): string[] {
+  const mine = new Set([...own.toLowerCase()]);
+  const out: string[] = [];
+  for (const m of line.matchAll(/\*\*(.+?)\*\*/g)) {
+    const name = m[1] ?? '';
+    if (!theirs.has(name) || /[.?!:]$/.test(name) || /^\S+\.\S+$/.test(name)) continue;
+    if ((name.match(/\p{L}/gu) ?? []).length < 2 || [...name.toLowerCase()].some((c) => mine.has(c))) continue;
+    const start = m.index ?? 0;
+    if (/\(\s*$/.test(line.slice(0, start)) || /^\s*\(/.test(line.slice(start + m[0].length))) continue;
+    if (!out.includes(name)) out.push(name);
+  }
+  return out;
 }
 
 /** The first part where two shapes differ: "task 2: … here, … there". */

@@ -40,7 +40,7 @@ reviewed: 2026-12-14
 short:
   - „Gemini“ – bendrovės „Google“ DI programėlė. Su „Google“ paskyra ji nemokama. Atsidarykite **gemini.google.com**.
   - Turite „Gmail“ arba „Android“ telefoną? Vadinasi, „Google“ paskyrą jau turite.
-  - Klauskite paprastais žodžiais. Rašykite, kalbėkite (mikrofonas arba **Live** telefono programėlėje) arba pridėkite nuotrauką (**Pridėti failų**).
+  - Klauskite paprastais žodžiais. Rašykite, kalbėkite (mikrofonas, o telefono programėlėje – pokalbis balsu **Live** (gyvai)) arba pridėkite nuotrauką (**Pridėti failų**).
   - 'Išjunkite DI mokymą iš savo pokalbių: **Nustatymai**, **„Gemini“ istorija**, nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus**.'
   - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės **Laikinas pokalbis**.
 explain:

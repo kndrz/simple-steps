@@ -44,8 +44,8 @@ short:
   - „ChatGPT“ – bendrovės „OpenAI“ DI programėlė. Klausti raštu nemokama. Atsidarykite **chatgpt.com**.
   - Nemokama paskyra išsaugo jūsų pokalbius. Be jos klausti irgi galima, bet niekas neišsaugoma.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (mikrofonas) arba pridėkite nuotrauką (pliuso ženklas).
-  - 'Išjunkite DI mokymą iš savo pokalbių: **Settings**, **Data controls**, **Improve the model for everyone**.'
-  - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės **Temporary**.
+  - 'Išjunkite DI mokymą: nustatymai (**Settings**), duomenų valdymas (**Data controls**), jungiklis „Tobulinti modelį visiems“ (**Improve the model for everyone**).'
+  - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės laikiną pokalbį (**Temporary**).
 explain:
   image: media/shared/explain/counter-first.svg
   alt: Salė su keturiais langeliais, už kiekvieno – pagalbininkas po ženklu su paprasta figūra. Pirmasis, po apskritimu, yra geltonas. Kiti trys – pilki. Žmogus žiūri į juos.

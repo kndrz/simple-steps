@@ -227,7 +227,7 @@ export function checkAll(root = '.', only: { lang?: string; lesson?: string } = 
 }
 
 /** meta of locales/<lang>.json (empty when the language has no UI strings). */
-function localeMeta(root: string, lang: string): { quotes?: string } {
+function localeMeta(root: string, lang: string): { quotes?: string; letters?: string } {
   const file = join(root, 'locales', `${lang}.json`);
   return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')).meta ?? {}) : {};
 }
@@ -278,7 +278,7 @@ export function checkContent(root = '.', only: { lang?: string; lesson?: string 
   const ids = new Set(all.map((l) => l.id));
   for (const id of ids) {
     const versions = all.filter((l) => l.id === id && l.lesson).map((l) => ({ lang: l.lang, lesson: l.lesson!, practice: l.practice }));
-    for (const issue of checkAcrossLanguages(versions, defaultLang(root))) {
+    for (const issue of checkAcrossLanguages(versions, defaultLang(root), (lang) => localeMeta(root, lang).letters ?? '')) {
       const target = all.find((l) => l.id === id && (l.lang === issue.where || issue.where === 'all languages'));
       target?.issues.push(issue);
     }

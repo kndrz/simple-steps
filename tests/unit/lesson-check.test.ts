@@ -1,6 +1,7 @@
 /** The lesson checks (src/lib/lesson-check.ts): what blocks publishing, what is only a hint. */
 import { describe, expect, it } from 'vitest';
 import {
+  bareForeignNames,
   checkAcrossLanguages,
   checkLesson,
   externalHosts,
@@ -680,6 +681,29 @@ describe('lesson checks', () => {
         (i) => i.rule === 'quotes',
       ),
     ).toEqual([]);
+  });
+
+  it('a short version gives a screen word copied from another language its own word in brackets (meta.letters)', () => {
+    const theirs = new Set(['Settings', 'Data controls', 'chatgpt.com', '+', 'Shorter.']);
+    expect(bareForeignNames('Išjunkite: **Settings**, **Data controls**.', theirs, 'ąčęėįšųūž')).toEqual(['Settings', 'Data controls']);
+    expect(bareForeignNames('Išjunkite: nustatymai (**Settings**), **Data controls** (duomenys).', theirs, 'ąčęėįšųūž')).toEqual([]);
+    // Addresses, symbols and words to type are not screen words; a word with the language's letters is its own.
+    expect(bareForeignNames('Atidarykite **chatgpt.com**, paspauskite **+**, parašykite **Shorter.**', theirs, 'ąčęėįšųūž')).toEqual([]);
+    expect(bareForeignNames('Paspauskite **Nustatymų**.', new Set(['Nustatymų']), 'ąčęėįšųūž')).toEqual([]);
+    const en = lesson({ short: ['Switch off **Settings**, **Data controls**.', 'B.', 'C.'] });
+    const lt = lesson({ short: ['Išjunkite **Settings**, **Data controls**.', 'B.', 'C.'] });
+    const versions = [
+      { lang: 'en', lesson: en },
+      { lang: 'lt', lesson: lt },
+    ];
+    const hints = (letters: (lang: string) => string) =>
+      checkAcrossLanguages(versions, 'lt', letters).filter((i) => i.message.startsWith('short version'));
+    const alphabet = { en: 'abcdefghijklmnopqrstuvwxyz', lt: 'aąbcčdeęėfghiįyjklmnoprsštuųūvzž' };
+    expect(hints((l) => alphabet[l as 'en' | 'lt']).map((i) => [i.level, i.where, i.message.split(':')[0]])).toEqual([
+      ['warning', 'lt', 'short version, line 1'],
+    ]);
+    // English (a to z only) is never asked for brackets, nor a language whose letters are not set.
+    expect(hints(() => '')).toEqual([]);
   });
 
   it('text helpers', () => {

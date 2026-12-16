@@ -3,6 +3,7 @@
     "langName": "English",
     "dir": "ltr",
     "quotes": "“”",
+    "letters": "abcdefghijklmnopqrstuvwxyz",
     "tagline": "Computers, phones and AI, in plain words"
   },
   "nav": {
