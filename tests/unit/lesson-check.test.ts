@@ -582,6 +582,34 @@ describe('lesson checks', () => {
     ).toEqual([]);
   });
 
+  it('across languages: a hint when one step lost or gained a sentence in one language', () => {
+    const say = (n: number, word: string) => Array.from({ length: n }, () => `${word} is here.`).join(' ');
+    // Spanish runs about a third longer than English all through the lesson: that is the language, no hint.
+    const steps = (lengths: number[], word: string) => ({
+      steps: lengths.map((n, i) => ({ title: `Step ${i + 1}`, kind: 'read', text: say(n, word) })),
+      recipe: 'understand',
+    });
+    const en = lesson(steps([12, 12, 12, 12], 'Word'));
+    const drift = (es: Lesson) =>
+      checkAcrossLanguages(
+        [
+          { lang: 'en', lesson: en },
+          { lang: 'es', lesson: es },
+        ],
+        'en',
+      ).filter((i) => i.rule === 'drift');
+    expect(drift(lesson(steps([12, 12, 12, 12], 'Palabra')))).toEqual([]);
+    // Step 3 lost half its sentences in Spanish.
+    expect(drift(lesson(steps([12, 12, 6, 12], 'Palabra'))).map((i) => [i.level, i.where, i.message.split(' than')[0]])).toEqual([
+      ['warning', 'es', 'step 3 is 50% shorter'],
+    ]);
+    // A country fact differs on purpose: its tip is left out.
+    const es = steps([12, 12, 12, 12], 'Palabra');
+    es.steps[1] = { ...es.steps[1], tip: say(8, 'Policía') } as (typeof es.steps)[number];
+    expect(drift(lesson({ ...es, country: { 'step 2 tip': 'who to call' } }))).toEqual([]);
+    expect(drift(lesson(es)).map((i) => i.message.split(' than')[0])).toEqual(['step 2 is 67% longer']);
+  });
+
   it('text helpers', () => {
     expect(linkTargets('a [x](lesson:01-a) b [y](<https://x.org> "t")')).toEqual(['lesson:01-a', 'https://x.org']);
     expect(sentences('One two. Three four!\n\nFive')).toEqual(['One two.', 'Three four!', 'Five']);

@@ -829,8 +829,52 @@ export function checkAcrossLanguages(versions: { lang: string; lesson: Lesson; p
         );
       }
     }
+    for (const n of driftedSteps(lesson, ref.lesson)) {
+      issues.push({
+        rule: 'drift',
+        level: 'warning',
+        where: lang,
+        message: `step ${n.step} is ${Math.abs(n.percent)}% ${n.percent > 0 ? 'longer' : 'shorter'} than in ${ref.lang}, measured against the other steps of this lesson in these two languages: did a sentence get lost, or added, in one of them?`,
+      });
+    }
   }
   return issues;
+}
+
+/**
+ * Translations drift: one language gets a sentence cut or added and the other does not. Languages
+ * differ in length (Lithuanian says in about 30% fewer words what English says), so a step is
+ * compared with the lesson's own ratio between the two languages (the median over its steps), in
+ * letters (steadier than words between languages), tips and warnings included, the places of
+ * country facts left out (they differ on purpose). A step more than DRIFT.ratio longer or shorter
+ * than that ratio, by at least DRIFT.minLetters (about a sentence), is a hint.
+ */
+export const DRIFT = { ratio: 1.25, minLetters: 60 };
+
+const letters = (text: string | undefined) => text?.match(/\p{L}/gu)?.length ?? 0;
+
+/** A step's letters, without the places its lesson lists under country:. */
+function stepLetters(lesson: Lesson, n: number): number {
+  const step = lesson.steps[n - 1];
+  if (!step) return 0;
+  const mine = (field: 'tip' | 'warning') => (lesson.country?.[`step ${n} ${field}`] ? 0 : letters(step[field]));
+  return letters(step.text) + mine('tip') + mine('warning');
+}
+
+/** Steps (1-based) whose length drifted from the reference lesson's, with the gap in %. */
+export function driftedSteps(mine: Lesson, theirs: Lesson): { step: number; percent: number }[] {
+  const pairs = mine.steps.map((_, i) => ({ step: i + 1, mine: stepLetters(mine, i + 1), theirs: stepLetters(theirs, i + 1) }));
+  const judged = pairs.filter((p) => p.mine > 0 && p.theirs > 0);
+  if (judged.length < 3) return [];
+  const ratios = judged.map((p) => p.mine / p.theirs).sort((a, b) => a - b);
+  const mid = ratios.length >> 1;
+  const at = (i: number) => ratios[i] ?? 1;
+  const median = ratios.length % 2 ? at(mid) : (at(mid - 1) + at(mid)) / 2;
+  return judged
+    .filter((p) => Math.abs(p.mine - p.theirs * median) >= DRIFT.minLetters)
+    .map((p) => ({ step: p.step, gap: p.mine / p.theirs / median }))
+    .filter((p) => p.gap > DRIFT.ratio || p.gap < 1 / DRIFT.ratio)
+    .map((p) => ({ step: p.step, percent: Math.round((p.gap - 1) * 100) }));
 }
 
 /** The first part where two shapes differ: "task 2: … here, … there". */
