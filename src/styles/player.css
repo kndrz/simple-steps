@@ -2,7 +2,7 @@
  * The lesson player: one step per screen.
  * Phone: lesson name, "Step 3 of 8" + stones, title, picture or video, text, the "I did it" tick,
  * then Back / Next stuck to the bottom of the screen. Wide screens: picture left, the rest right,
- * so a step fits without scrolling.
+ * so a step fits without scrolling. A "Try it" step has its practice screen where the picture goes.
  */
 /* Tab or a jump never leaves the thing in focus hidden under the Back / Next keys. */
 html.has-bottom-keys {
@@ -54,6 +54,10 @@ html.has-bottom-keys {
 .player-body {
   grid-area: body;
   padding-bottom: var(--s-4);
+}
+/* A "Try it" step: the practice screen right under the title, what the step says under it. */
+.player-try .try {
+  margin-top: 0;
 }
 
 .lesson-name {
@@ -653,6 +657,10 @@ html.has-bottom-keys {
     align-self: start;
     position: sticky;
     top: var(--s-4);
+  }
+  /* The practice screen is pressed and typed in, and often taller than the window: it scrolls. */
+  .player-try {
+    position: static;
   }
   .zoom-link img {
     max-height: calc(100vh - 14rem);

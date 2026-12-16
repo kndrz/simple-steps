@@ -14,12 +14,11 @@ import Check from '@lucide/astro/icons/check';
 import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
 import Base from '../layouts/Base.astro';
 import ExplainSimply from './ExplainSimply.astro';
-import Figure from './Figure.astro';
 import HelpPanel from './HelpPanel.astro';
 import Note from './Note.astro';
+import StepMedia from './StepMedia.astro';
 import Stones from './Stones.astro';
 import TryIt from './TryIt.astro';
-import Video from './Video.astro';
 import ZoomDialog from './ZoomDialog.astro';
 import { fill, practiceFor, renderInline, renderMarkdown, type LocalizedLesson } from '../lib/content';
 import { makeT } from '../lib/i18n';
@@ -51,9 +50,16 @@ const after = list[position];
 const back = before === undefined ? here() : here(before);
 const next = after === undefined ? here('done') : here(after);
 const labelLang = lesson.fallback ? lang : undefined;
-/** "Try it" on this step (practice.yaml): a look-alike screen under the step's text. */
+/** "Try it" on this step (practice.yaml): a look-alike screen to practise on. */
 const tryIt = (await practiceFor(lesson))?.try;
 const practice = tryIt?.step === n ? tryIt : undefined;
+/**
+ * What the learner acts on comes first, right under the title (DESIGN.md, "Lesson player"): the
+ * step's picture or clip, or on a "Try it" step the practice screen. Such a step's own picture, if
+ * it has one, follows its text.
+ */
+const shown = Boolean(step.image || step.video);
+const figureFirst = shown && !practice;
 ---
 <Base
   lang={lang}
@@ -72,7 +78,7 @@ const practice = tryIt?.step === n ? tryIt : undefined;
     </a>
   </header>
 
-  <div class:list={['player', { 'has-media': step.image || step.video }]}>
+  <div class:list={['player', { 'has-media': shown || practice, 'has-try': practice }]}>
     <div class="player-head">
       <p class="lesson-name">{f(lesson.data.title)}</p>
       <div class="step-progress" lang={labelLang}>
@@ -83,18 +89,16 @@ const practice = tryIt?.step === n ? tryIt : undefined;
     </div>
 
     {
-      (step.image || step.video) && (
+      figureFirst && (
         <div class="player-media">
-          {step.image && (
-            <Figure
-              src={step.image.src}
-              alt={f(step.image.alt)}
-              lang={lang}
-              credit={step.image.credit && f(step.image.credit)}
-              contentLang={lesson.lang}
-            />
-          )}
-          {step.video && <Video video={step.video} lang={lang} contentLang={lesson.lang} />}
+          <StepMedia step={step} lesson={lesson} lang={lang} />
+        </div>
+      )
+    }
+    {
+      practice && (
+        <div class="player-media player-try">
+          <TryIt tryIt={practice} lesson={lesson} lang={lang} />
         </div>
       )
     }
@@ -102,8 +106,14 @@ const practice = tryIt?.step === n ? tryIt : undefined;
     <div class="player-body">
       {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
       <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
+      {
+        shown && !figureFirst && (
+          <div class="player-figure">
+            <StepMedia step={step} lesson={lesson} lang={lang} />
+          </div>
+        )
+      }
       {step.explain && <ExplainSimply explain={step.explain} lesson={lesson} lang={lang} />}
-      {practice && <TryIt tryIt={practice} lesson={lesson} lang={lang} />}
       {
         step.tip && (
           <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>

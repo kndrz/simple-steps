@@ -200,6 +200,21 @@ for (const path of tries) {
       });
     }
 
+    test('the practice screen comes first: right under the title, on the first screen', async ({ page }, info) => {
+      const phone = info.project.name === 'phone';
+      if (phone) await page.setViewportSize({ width: 412, height: 915 });
+      await page.goto(path);
+      await ready(page);
+      const top = async (selector: string) => (await page.locator(selector).first().boundingBox())?.y ?? Number.NaN;
+      const screen = await top('[data-try-screen]');
+      // On a phone the Back / Next keys stick to the bottom: the screen starts well above them.
+      const end = phone ? await top('.player-nav') : page.viewportSize()!.height;
+      expect(screen, `the practice screen starts at ${screen}px, the first screen ends at ${end}px`).toBeLessThan(end - 48);
+      // What the step says comes after the screen, not between the title and it.
+      expect(await top('.step-text')).toBeGreaterThan(screen);
+      expect(await top('h1')).toBeLessThan(screen);
+    });
+
     test('every state: keys at least 48px, nothing cut off; 320px wide and text twice as big', async ({ page }, info) => {
       const phone = info.project.name === 'phone';
       const check = async (where: string) => {

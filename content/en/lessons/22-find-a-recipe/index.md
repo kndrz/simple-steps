@@ -78,7 +78,7 @@ steps:
   - title: Practise on a look-alike page
     kind: do
     text: |
-      Below is a search page of our own, made to practise on. Do what you just learned: press the address bar, type, open a recipe.
+      This search page is our own, made to practise on. Do what you just learned: press the address bar, type, open a recipe.
 
       Nothing you type there leaves this page.
   - title: Do it for real

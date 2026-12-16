@@ -78,7 +78,7 @@ steps:
   - title: Pasipraktikuokite panašiame puslapyje
     kind: do
     text: |
-      Žemiau – mūsų pačių paieškos puslapis, skirtas praktikai. Padarykite tai, ką ką tik išmokote: paspauskite adreso eilutę, parašykite, atidarykite receptą.
+      Šis paieškos puslapis – mūsų pačių, skirtas praktikai. Padarykite tai, ką ką tik išmokote: paspauskite adreso eilutę, parašykite, atidarykite receptą.
 
       Niekas, ką ten parašysite, neišeina iš šio puslapio.
   - title: Dabar tikrai

@@ -1,0 +1,21 @@
+---
+/** A step's picture (bigger on a press) or clip with captions, in the lesson's language. */
+import Figure from './Figure.astro';
+import Video from './Video.astro';
+import { fill, type LocalizedLesson } from '../lib/content';
+import type { Step } from '../lib/schema';
+
+interface Props {
+  step: Step;
+  lesson: LocalizedLesson;
+  lang: string;
+}
+const { step, lesson, lang } = Astro.props;
+const f = (s: string) => fill(s, lesson.lang, lesson.source);
+---
+{
+  step.image && (
+    <Figure src={step.image.src} alt={f(step.image.alt)} lang={lang} credit={step.image.credit && f(step.image.credit)} contentLang={lesson.lang} />
+  )
+}
+{step.video && <Video video={step.video} lang={lang} contentLang={lesson.lang} />}
