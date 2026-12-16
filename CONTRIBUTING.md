@@ -19,6 +19,21 @@ patterns, no third-party scripts. A pull request that adds any of these is close
 
 Lessons and translations are written for an adult beginner of any age: nothing about age, no talking down.
 
+## A lesson pull request
+
+A lesson is done when it passes the four layers of [docs/LESSONS.md](docs/LESSONS.md#the-four-layers).
+In the pull request:
+
+- [ ] Every step has its `kind:` (do, read or spot) and the lesson its `recipe:`;
+  `npm run lessons:check -- --lesson <id>` has no errors (hints answered or explained).
+- [ ] The lesson sheet is attached: `npm run lesson:sheet -- <id> --lang <code> --build` writes
+  `.cache/lesson-sheets/<code>-<id>.png`. On it: a tick only on `do` steps, the picture or the
+  Try it screen above the red line on every step.
+- [ ] Optional but welcome: a review with [the rubric](docs/review/LESSON-RUBRIC.md) (by you, a
+  native speaker or an AI assistant you already use), its FAIL lines in the pull request with what
+  you changed or why you kept it.
+- [ ] The same lesson in the other languages has the same steps and kinds, or is marked outdated.
+
 ## Code and screens
 
 ```bash

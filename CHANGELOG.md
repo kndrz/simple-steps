@@ -8,6 +8,16 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **Lessons good by construction: step kinds, recipes and four layers.** Every step says what it
+  asks of the learner, `kind: do` (act now: only these steps have the "I did it" tick), `read` (an
+  idea or advice) or `spot` (an example to recognise, its signs marked). Every lesson names its
+  shape, `recipe: how-to`, `stay-safe`, `understand` or `app-tour`; `lessons:check` warns when the
+  steps do not fit it and `npm run new-lesson` asks for it and writes the steps of that shape. New:
+  `npm run lesson:sheet -- <id>`, the lesson on a phone in light and dark with the first screen
+  marked, for every lesson pull request, plus a review pack; a review rubric and prompt for
+  maintainers (`docs/review/LESSON-RUBRIC.md`, never in the gate, no keys or services); testing
+  with real beginners (`docs/USER-TESTING.md`). The four layers and a Definition of done:
+  [docs/LESSONS.md](docs/LESSONS.md#the-four-layers).
 - **Lessons by level, and "Where do I start?".** Every lesson has a level (First steps, Everyday,
   Confident, Advanced) and a topic. The lessons list goes level by level, each lesson after the
   ones it builds on; home, "Next lesson" and "next for you" follow the same path. New pages: lessons
@@ -153,6 +163,18 @@ forks should read **Changed** and **Removed** before pulling).
   (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
 ### Changed
+- **Content format: `kind:` replaces `confirm:` on every step** (forks: read this). A step without
+  `kind:` or with `confirm:` stops the build with a message. Run `npm run migrate:step-kinds` once:
+  this project's lessons get the kinds chosen by hand and their recipe; a fork's own lessons get
+  `read` where they had `confirm: false`, else `do` (the summary lists them: look at each step).
+  `lessons:check` now demands what each kind needs: a `do` step has a picture or clip (or the Try
+  it screen) whose drawing marks the spot, a `spot` step a picture that marks its signs; a `read`
+  step stays under 100 words. Ticks moved on two lessons: "Check a message with AI" step 5 and
+  "Find a recipe" step 6 got one (the learner acts there). How:
+  [docs/FORKING.md](docs/FORKING.md#upgrading-a-fork-from-before-step-kinds).
+- **Try it sits right under the step title.** On a step with a practice screen the screen comes
+  first, where the picture goes, and the step's own picture follows the text, so on a phone it is
+  on the first screen (a browser test checks it on a 412 × 915 phone).
 - **Eight topics instead of the old groups:** Your device, The internet, Stay in touch, Get to know
   AI, Everyday life, Use AI for work, Services and paperwork, Stay safe (a topic without lessons is
   not shown yet). The old group `start` is gone (its name, "First steps", now names the first

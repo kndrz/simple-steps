@@ -27,6 +27,10 @@ pensioner with a first smartphone.
   parcel you never ordered): a wordless drawing, or a small diagram where the idea is a path or a
   choice, and a few lines. The same picture serves every language
   ([all of them](docs/screenshots/explain-all.png)).
+- **Good lessons by construction.** Each step says what it asks: something to do now (only then
+  an "I did it" tick), an idea to read, or an example to spot. Each lesson follows a proven shape,
+  and passes machine checks, a phone sheet of every step, a review rubric and tests with real
+  beginners ([docs/LESSONS.md](docs/LESSONS.md#the-four-layers)).
 - **Nobody is made to feel small.** Plain adult words, nothing about age, big text and big keys.
 - **Made to be adapted.** One config file and a text folder per language. Your country's site can be
   live in about 10 minutes.

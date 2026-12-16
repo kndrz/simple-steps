@@ -169,9 +169,11 @@ Rules for a new drawing (unit tests check the words and the mark; the rest is fo
   name is plain text in the site's font, the icons are plain line signs. A drawing for "any AI app"
   stays generic and names no company.
 - **The spot is marked**: a ring around the thing to press, numbers for an order (and the same
-  numbers in the step text), a tick or a cross for right and wrong. A drawing with nothing to
-  press (an idea, a thing done away from the screen) says so itself, `<svg … data-mark="none">`;
-  `lessons:check` gives the hint `mark` for a step drawing that has neither.
+  numbers in the step text), a tick or a cross for right and wrong. A drawing of a `read` step
+  with nothing to press (an idea, a thing done away from the screen) says so itself,
+  `<svg … data-mark="none">`; `lessons:check` gives the hint `mark` for a step drawing that has
+  neither. A `do` or `spot` step's drawing always marks something: there `data-mark="none"` is an
+  error ([step kinds](LESSONS.md#step-kinds)).
 - The site's light palette on its own background (`#e9e8e6`), so it reads the same in the light
   and the dark theme. Amber only for the marks ([DESIGN.md](../DESIGN.md)).
 - 1200 × 750, SVG, a few KB. Describe it in `alt:` in every language: name the app and the address.

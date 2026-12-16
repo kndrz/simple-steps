@@ -203,7 +203,9 @@ word next to them is the name.
 **Player** (`/lessons/<id>/<n>/`), the core:
 - Top bar with only two keys: "Lessons" (leave) and "Stuck?" (help). No site menu here.
 - Lesson name, "Step 3 of 8" + stones, the step title, then the picture or video, the text, tips,
-  and the "I did it" tick.
+  and the "I did it" tick. On a step with a Try it screen the screen takes the picture's place,
+  right under the title, and the step's own picture (if any) follows the text: on a phone the
+  thing to act on is on the first screen.
 - **Back / Next always in the same place**: stuck to the bottom of the screen on a phone, at the
   bottom of the text column on a wide screen. Next is amber and wider. They are plain links, so
   they work without JavaScript and with the browser's own Back button.
@@ -212,7 +214,8 @@ word next to them is the name.
 - Video: never starts by itself, captions on by default, a big Play / Pause key and "Show me again".
   The browser's own controls stay as the fallback without JavaScript.
 - "I did it": a paper-list tick, remembered per learner, answered with one plain word ("Good.").
-  It never blocks Next. A step with nothing to do sets `confirm: false`.
+  It never blocks Next. Only a step of `kind: do` has it (the learner acts now); a step to read or
+  an example to spot has none ([step kinds](docs/LESSONS.md#step-kinds)).
 - "Stuck?" opens a sheet over the step: send this step to a helper (the device's own share sheet,
   or the link is copied), print the whole lesson, go back to the step. Without JavaScript it is a
   plain section at the end of the page.
@@ -340,7 +343,7 @@ first: "No, keep" comes first, "Yes, remove" is the only red-outlined key on the
 
 **Print:** each step with a box to tick by pen, the picture and the tips, black on white.
 
-**Try it** (under one step's text, `practice.yaml`): the heading "Try it" with a pointing hand,
+**Try it** (on one `do` step, right under its title where the picture goes, `practice.yaml`): the heading "Try it" with a pointing hand,
 one line, then the task ("Task 1 of 3" and what to do, in bold weight) **above** the screen, so it
 is read first. The screen is ours: a browser window or a phone in a plain ink frame, its parts
 drawn like the app they stand for (thin outlines, pill-shaped fields, underlined blue result

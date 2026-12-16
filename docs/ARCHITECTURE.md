@@ -62,7 +62,7 @@ budget, `lessons:check`, build, `check-dist`, browser checks with axe, steps per
 | `src/pages/` | Routes ([Pages](#pages)); `[legacy]/[...rest]` forwards old addresses | developers |
 | `src/components/`, `src/layouts/`, `src/styles/` | The look ([DESIGN.md](../DESIGN.md)) | developers |
 | `src/scripts/` | Small browser scripts (progress, tick, zoom, video, help, "Explain it simply", "Try it", the device a learner was on). Everything works without them | developers |
-| `scripts/` | Command-line tools: `setup`, `new-locale`, `new-lesson`, `lessons-check`, `i18n-status`, `migrate-curriculum` and `migrate-lesson-folders` (one-time upgrades), `check-dist`, `check-media`, `check-doc-links`, `fork-test`, `devices-e2e`, `sync-e2e`, `prepare-pages`, `deploy-pages.sh`, `screenshots`, `steps-overview` (every step picture on one sheet) | developers |
+| `scripts/` | Command-line tools: `setup`, `new-locale`, `new-lesson`, `lessons-check`, `i18n-status`, `migrate-curriculum`, `migrate-lesson-folders` and `migrate-step-kinds` (one-time upgrades), `check-dist`, `check-media`, `check-doc-links`, `fork-test`, `devices-e2e`, `sync-e2e`, `prepare-pages`, `deploy-pages.sh`, `screenshots`, `steps-overview` (every step picture on one sheet), `lesson-sheet` (one lesson on a phone, light and dark, plus its review pack) | developers |
 | `capture/` | Makes lesson pictures and clips from the real pages ([CAPTURE.md](CAPTURE.md)) | authors |
 | `server/`, `deploy/` | The optional progress backend: PocketBase hooks and migrations, its image, and the Docker Compose file + `.env.example` to run it ([FORKING.md](FORKING.md#optional-turn-on-saving-progress)) | operators who turn saving on |
 | `tests/unit/`, `tests/e2e/` | Vitest; Playwright + axe on the built site | developers |
@@ -78,7 +78,7 @@ budget, `lessons:check`, build, `check-dist`, browser checks with axe, steps per
   Nothing else in `src/` knows a site name, domain, operator or language.
 - **`src/lib/schema.ts`** is the content model: lesson (id, status, level, AI stage, topic, skills
   taught and used, devices, translatedFrom, reviewed, needs, steps with
-  image/video/tip/warning/confirm/only), page, and the levels, topics and skills files.
+  kind/image/video/tip/warning/only; the lesson's recipe), page, and the levels, topics and skills files.
   `src/content.config.ts` loads them as collections.
 - **`src/lib/content.ts`** gives pages their lessons and pages per language: leaves out what is not
   `published` (unless `npm run dev` / `SHOW_DRAFTS=true`), falls back to the default language and
@@ -166,7 +166,7 @@ locally. No cookies, no requests to other servers ([SECURITY-MODEL.md](SECURITY-
 
 ## Extension points
 
-**A new lesson:** `npm run new-lesson -- --lang lt --slug send-a-photo` → write → `lessons:check`
+**A new lesson:** `npm run new-lesson -- --lang lt --slug send-a-photo --recipe how-to` → write → `lessons:check`
 → pull request ([LESSONS.md](LESSONS.md)). No code.
 
 **A new language:** `npm run new-locale -- es --from en`, translate, add it with `npm run setup`
