@@ -15,7 +15,7 @@ if (main) {
   const lesson = must(main.dataset.lesson, 'data-lesson');
   const step = Number(main.dataset.step);
   store.markStepSeen(lesson, step);
-  initDidIt(store, lesson, step);
+  initDidIt(progressStore, lesson, step);
   syncInBackground(); // only when logged in with the optional backend; never blocks the lesson
 }
 initVideos();

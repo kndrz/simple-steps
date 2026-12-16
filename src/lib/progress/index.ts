@@ -38,7 +38,15 @@ function safeLocalStorage(): Storage | null {
 }
 
 let store: ProgressStore | null = null;
+// A page the browser shows again from its back/forward memory reads the progress again: another
+// page may have changed it meanwhile (an old copy would also write stale progress back).
+if (typeof window !== 'undefined') {
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) store = null;
+  });
+}
 
+/** The progress on this device (read from storage once per page view). */
 export function progressStore(): ProgressStore {
   store ??= new LocalProgressStore(clientSettings().siteId, safeLocalStorage());
   return store;

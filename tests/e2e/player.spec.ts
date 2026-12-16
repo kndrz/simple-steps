@@ -84,6 +84,37 @@ test('a step to do: the main key says "I did it, next" and ticks; the plain Next
   expect((await storedProgress(page)).lessons[guide].doneSteps).toEqual([n]);
 });
 
+test('Back after "I did it, next": the step shows its tick, also when the browser keeps the page in memory', async ({ page }) => {
+  const n = guideStepWith('data-did-it');
+  await page.goto(`${guideUrl}${n}/`);
+  await mainKey(page).click();
+  await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
+  await page.goBack();
+  await expect(page.getByRole('checkbox', { name: t('player.didIt') })).toBeChecked();
+  await expect(page.locator('[data-praise]')).toHaveText(t('player.praise'));
+
+  // The page from the back/forward cache, as it looked before the tick (the test browser may not
+  // keep pages there, so the same is played here): showing it again reads the saved tick.
+  await page.goto(`${guideUrl}${n}/`);
+  await page.evaluate(() => {
+    const box = document.querySelector<HTMLInputElement>('#did-it')!;
+    box.checked = false;
+    window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+  });
+  await expect(page.getByRole('checkbox', { name: t('player.didIt') })).toBeChecked();
+  // A tick taken away on another page counts too: the page reads the storage again.
+  await page.evaluate(
+    ([key, lesson]) => {
+      const state = JSON.parse(localStorage.getItem(key)!);
+      state.progress[state.activeProfileId].lessons[lesson].doneSteps = [];
+      localStorage.setItem(key, JSON.stringify(state));
+      window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    },
+    [`${config.siteId}:progress:v1`, guide] as const,
+  );
+  await expect(page.getByRole('checkbox', { name: t('player.didIt') })).not.toBeChecked();
+});
+
 test('a step to read or spot: the main key is the plain Next', async ({ page }) => {
   for (let n = 1; n <= 3; n++) {
     await page.goto(`${guideUrl}${n}/`);
