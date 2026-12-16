@@ -1,5 +1,8 @@
 ---
-/** A step's picture (bigger on a press) or clip with captions, in the lesson's language. */
+/**
+ * A step's picture (bigger on a press) or clip with captions, in the lesson's language.
+ * `credit={false}`: the picture's trademark line is shown elsewhere (the player puts it under the text).
+ */
 import Figure from './Figure.astro';
 import Video from './Video.astro';
 import { fill, type LocalizedLesson } from '../lib/content';
@@ -9,13 +12,14 @@ interface Props {
   step: Step;
   lesson: LocalizedLesson;
   lang: string;
+  credit?: boolean;
 }
-const { step, lesson, lang } = Astro.props;
+const { step, lesson, lang, credit = true } = Astro.props;
 const f = (s: string) => fill(s, lesson.lang, lesson.source);
 ---
 {
   step.image && (
-    <Figure src={step.image.src} alt={f(step.image.alt)} lang={lang} credit={step.image.credit && f(step.image.credit)} contentLang={lesson.lang} />
+    <Figure src={step.image.src} alt={f(step.image.alt)} lang={lang} credit={credit && step.image.credit ? f(step.image.credit) : undefined} contentLang={lesson.lang} />
   )
 }
 {step.video && <Video video={step.video} lang={lang} contentLang={lesson.lang} />}

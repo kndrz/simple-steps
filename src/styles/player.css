@@ -45,6 +45,10 @@ html.has-bottom-keys {
   grid-template-rows: auto auto 1fr auto;
   grid-template-areas: 'head' 'media' 'body' 'nav';
 }
+/* A wrapper for reading order only: its parts are the grid's own (wide screens: picture left, title right). */
+.player-top {
+  display: contents;
+}
 .player-head {
   grid-area: head;
 }
@@ -84,6 +88,9 @@ html.has-bottom-keys {
 }
 .step-text > :last-child {
   margin-bottom: var(--s-4);
+}
+.player-body > .figure-credit {
+  margin: 0 0 var(--s-4);
 }
 /* Under the tick: on without ticking (the main key at the bottom says "I did it, next"). */
 .tick-next {
@@ -208,7 +215,8 @@ html.has-bottom-keys {
 .zoom-link:hover .zoom-hint {
   background: var(--sunken);
 }
-/* Trademark / source line under another company's screenshot. Quiet, never smaller. */
+/* Trademark / source line under another company's screenshot (on a step: under its text, so the
+   text starts right under the picture on a phone). Quiet, never smaller. */
 .figure-credit {
   margin: var(--s-2) 0 0;
   color: var(--ink-soft);

@@ -101,7 +101,7 @@ const forward = after === undefined ? t('player.finish') : t('player.next');
       {
         figureFirst && (
           <div class="player-media" data-fit-media>
-            <StepMedia step={step} lesson={lesson} lang={lang} />
+            <StepMedia step={step} lesson={lesson} lang={lang} credit={false} />
           </div>
         )
       }
@@ -117,6 +117,7 @@ const forward = after === undefined ? t('player.finish') : t('player.next');
     <div class="player-body">
       {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
       <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
+      {figureFirst && step.image?.credit && <p class="figure-credit" lang={lesson.lang}>{f(step.image.credit)}</p>}
       {
         shown && !figureFirst && (
           <div class="player-figure">
