@@ -44,10 +44,14 @@ const data = jsonForScript(
 ---
 <Base lang={lang} title={config.siteName[lang] ?? config.siteName[config.defaultLocale] ?? ''} description={t('home.lead')}>
   <div class="home" data-home data-lessons-url={lessonsHref}>
-    <section data-who-picker hidden>
-      <h1>{t('who.title')}</h1>
-      <WhoTiles lang={lang} />
-    </section>
+    <!-- "Who is learning?" on a shared device: put in place by the script only when it asks, so the
+         page always has exactly one h1 (tests/e2e/a11y.spec.ts). -->
+    <template data-who-picker>
+      <section class="who-picker">
+        <h1 tabindex="-1">{t('who.title')}</h1>
+        <WhoTiles lang={lang} />
+      </section>
+    </template>
 
     <div data-home-hero>
       <p class="home-greeting" data-greeting data-text={t('home.greeting', { name: '{name}' })} hidden>

@@ -66,6 +66,8 @@ test.describe('axe', () => {
       test.skip(info.project.name === 'phone' && !mainScreens.includes(path));
       await page.goto(path);
       expect(await axe(page)).toEqual([]);
+      // One page, one main heading: a screen reader's "jump to the heading" lands on the right one.
+      expect(await page.locator('h1').count(), 'h1 elements').toBe(1);
     });
   }
 });

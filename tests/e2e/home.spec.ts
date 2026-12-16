@@ -212,9 +212,13 @@ test('shared device: home asks "Who is learning?" once per visit', async ({ page
   await page.evaluate(() => sessionStorage.clear());
   await page.reload();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('who.title'));
+  // The question takes the hero's place (the hero and its h1 are hidden): one main heading.
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(page.locator('.button-giant')).toBeHidden();
   await page.locator('.who-tile').first().click();
   await expect(page.locator('.button-giant')).toBeVisible();
+  await expect(page.locator('h1')).toHaveCount(1); // the question is gone from the page
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('home.title'));
   await page.reload();
   await expect(page.locator('.button-giant')).toBeVisible(); // not asked again in this visit
 });

@@ -2,7 +2,7 @@
  * Home, in the browser: greet a named learner, ask "Who is learning?" on a shared device,
  * and turn the giant key into "Continue where you stopped" once there is progress.
  */
-import { $ } from '../lib/client/ui';
+import { $, must } from '../lib/client/ui';
 import { progressStore } from '../lib/progress';
 import { type Variants, viewFor, viewHref } from '../lib/progress/devices';
 import { nameOf, pictureOf, renderTiles, wasAsked } from './learner';
@@ -22,7 +22,7 @@ const root = document.querySelector<HTMLElement>('[data-home]');
 if (root) {
   const store = progressStore();
   const hero = $<HTMLElement>('[data-home-hero]', root);
-  const picker = $<HTMLElement>('[data-who-picker]', root);
+  const pickerTemplate = $<HTMLTemplateElement>('template[data-who-picker]', root);
   const more = $<HTMLElement>('[data-home-more]', root);
   const promises = $<HTMLElement>('[data-home-promises]', root);
   const lessons = JSON.parse(document.querySelector('script[data-lessons]')?.textContent || '[]') as LessonInfo[];
@@ -76,7 +76,6 @@ if (root) {
   };
 
   const show = () => {
-    picker.hidden = true;
     hero.hidden = false;
     more.hidden = false;
     promises.hidden = false;
@@ -85,11 +84,14 @@ if (root) {
   };
 
   if (store.listProfiles().length > 1 && !wasAsked()) {
+    // The question takes the place of the hero: one h1 on the page at any time.
     hero.hidden = true;
     more.hidden = true;
     promises.hidden = true;
-    picker.hidden = false;
+    const picker = must(pickerTemplate.content.firstElementChild, 'the question in its template').cloneNode(true) as HTMLElement;
+    root.prepend(picker);
     const picked = () => {
+      picker.remove();
       show();
       hero.querySelector<HTMLElement>('h1')?.focus();
     };
