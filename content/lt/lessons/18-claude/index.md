@@ -47,7 +47,7 @@ short:
   - „Claude“ – bendrovės „Anthropic“ DI programėlė. Su paskyra ji nemokama. Atsidarykite **claude.ai**.
   - Registracijai reikia el. pašto adreso ir mobiliojo telefono kodui gauti. Turite būti bent 18 metų.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (mygtukas su garso bangomis) arba pridėkite nuotrauką (pliuso ženklas).
-  - 'Išjunkite DI mokymą iš savo pokalbių: **Settings** (nustatymai), **Privacy** (privatumas), jungiklis **Help improve Claude** (padėti tobulinti „Claude“).'
+  - 'Išjunkite DI mokymą iš savo pokalbių: nustatymai (**Settings**), privatumas (**Privacy**), jungiklis, padedantis tobulinti „Claude“ (**Help improve Claude**).'
   - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės inkognito pokalbį (vaiduoklio ženklas).
 explain:
   image: media/shared/explain/counter-third.svg
@@ -114,7 +114,7 @@ steps:
     text: |
       „Claude“ gali pažiūrėti į nuotrauką: augalą, sugedusią detalę, laišką, klaidą ekrane.
 
-      Teksto laukelio apatiniame kairiajame kampe paspauskite pliuso ženklą (**+**) (1). Kompiuteryje pasirinkite **Add files or photos** (pridėti failų ar nuotraukų) (2). Telefono programėlėje – **Camera** (kamera) arba **Photos** (nuotraukos).
+      Teksto laukelio apatiniame kairiajame kampe paspauskite pliuso ženklą (**+**) (1). Kompiuteryje pasirinkite „Pridėti failų ar nuotraukų“ (**Add files or photos**) (2). Telefono programėlėje – kamerą (**Camera**) arba nuotraukas (**Photos**).
 
       Tada parašykite, ką norite sužinoti, ir paspauskite mygtuką su rodykle. Pavyzdžiui:
 
@@ -129,9 +129,9 @@ steps:
     text: |
       Kol tam skirtas jungiklis įjungtas, „Anthropic“ gali naudoti jūsų pokalbius savo DI mokyti. Patikrinkite jį. Pokalbiai lieka kaip buvę.
 
-      Paspauskite savo vardą (1). Kompiuteryje jis apatiniame kairiajame kampe. Paspauskite **Settings** (nustatymai) (2), tada **Privacy** (privatumas) (3).
+      Paspauskite savo vardą (1). Kompiuteryje jis apatiniame kairiajame kampe. Paspauskite nustatymus (**Settings**) (2), tada privatumą (**Privacy**) (3).
 
-      Raskite jungiklį **Help improve Claude** (kai kuriuose ekranuose **Help improve our AI models**) ir išjunkite jį (4).
+      Raskite jungiklį, padedantį tobulinti „Claude“ (**Help improve Claude**, kai kuriuose ekranuose **Help improve our AI models**), ir išjunkite jį (4).
     image:
       src: media/shared/claude/settings.svg
       alt: „Claude“ nustatymai. 1 – jūsų vardas šoninio meniu apačioje. 2 – eilutė su krumpliaračiu mažame meniu. 3 – skyrius su skydo ženklu. 4 – pirmasis jungiklis, išjungtas ir apibrėžtas.
@@ -166,7 +166,7 @@ steps:
     text: |
       Jūsų pokalbių sąrašas yra šoniniame meniu. Raskite pokalbį, kurį norite pašalinti.
 
-      Kompiuteryje: užveskite ant jo pelę, paspauskite tris taškus (**⋮**) (1), tada **Delete** (ištrinti) (2) ir dar kartą **Delete**.
+      Kompiuteryje: užveskite ant jo pelę, paspauskite tris taškus (**⋮**) (1), tada ištrynimą (**Delete**) (2) ir dar kartą **Delete**.
 
       „iPhone“ telefone: paspauskite ir palaikykite pokalbį, tada paspauskite **Delete**. „Android“ telefone: atidarykite pokalbį, viršuje dešinėje paspauskite **⋮**, tada **Delete**.
     image:
@@ -183,4 +183,4 @@ Paveikslėliai – „Claude“ ekrano piešiniai be užrašų. Pažymėta vieta
 
 Programėlės dažnai keičiasi. Mygtukas jūsų ekrane vadinasi kitaip? Ieškokite to, kuris daro tą patį.
 
-„Claude“ meniu lietuvių kalba nėra, todėl mygtukų pavadinimai čia angliški – tokius ir matysite. Rašyti jam galite lietuviškai.
+„Claude“ meniu lietuvių kalba nėra. Mygtuką vadiname lietuviškai, o skliaustuose rašome jo užrašą anglų kalba, kurį matysite ekrane: nustatymai (**Settings**). Rašyti jam galite lietuviškai.

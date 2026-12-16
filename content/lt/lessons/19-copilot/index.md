@@ -53,7 +53,7 @@ short:
   - „Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausti raštu nemokama. Atsidarykite **copilot.microsoft.com**.
   - Jis atsako ir neprisijungus. Nemokama „Microsoft“ paskyra išsaugo jūsų pokalbius ir prideda balsą.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (balso mygtukas) arba pridėkite nuotrauką (pliuso ženklas).
-  - „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Vis tiek išjunkite **Saved memories** (išsaugoti prisiminimai) ir **Allow ads personalization** (leisti suasmeninti reklamą).
+  - „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Vis tiek išjunkite išsaugotus prisiminimus (**Saved memories**) ir reklamos suasmeninimą (**Allow ads personalization**).
   - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Laikino pokalbio „Copilot“ neturi. Asmeniško dalyko klauskite neprisijungę.
 explain:
   image: media/shared/explain/counter-fourth.svg
@@ -135,13 +135,13 @@ steps:
     text: |
       „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Todėl mokymo jungiklio nėra.
 
-      Verta peržiūrėti du kitus jungiklius. Paspauskite nustatymus (**Settings**), tada **Personalization** (suasmeninimas) (1).
+      Verta peržiūrėti du kitus jungiklius. Paspauskite nustatymus (**Settings**), tada suasmeninimą (**Personalization**) (1).
 
-      Išjunkite **Saved memories** (išsaugoti prisiminimai). Tada „Copilot“ nebekaups žinių apie jus. Išjunkite **Allow ads personalization** (leisti suasmeninti reklamą). Tada reklama nebesirems jūsų pokalbiais. Abu jungikliai paveikslėlyje pažymėti skaičiumi 2.
+      Išjunkite išsaugotus prisiminimus (**Saved memories**). Tada „Copilot“ nebekaups žinių apie jus. Išjunkite reklamos suasmeninimą (**Allow ads personalization**). Tada reklama nebesirems jūsų pokalbiais. Abu jungikliai paveikslėlyje pažymėti skaičiumi 2.
     image:
       src: media/shared/copilot/settings.svg
       alt: „Copilot“ nustatymai. Skaičiumi 1 pažymėtas skyrius su žmogaus ženklu. Skaičiumi 2 – du išjungti jungikliai, apibrėžti kartu.
-    tip: Senesnėje „Copilot“ programėlėje profilio meniu yra **Privacy** (privatumas). Ten išjunkite **Training on conversation activity** ir **Training on voice conversations**.
+    tip: Senesnėje „Copilot“ programėlėje profilio meniu yra privatumo skiltis (**Privacy**). Ten išjunkite **Training on conversation activity** ir **Training on voice conversations**.
     warning: Išjungus neištrinama tai, ką „Copilot“ apie jus jau išsaugojo. Šalia **Saved memories** paspauskite **Manage**, tada **Delete all memories**.
   - title: Asmeniškų dalykų klauskite neprisijungę
     kind: do
@@ -159,9 +159,9 @@ steps:
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
-      Jūsų pokalbiai yra sąraše **Chats** (pokalbiai) kairėje. Telefone pirmiausia atidarykite meniu, kad jį pamatytumėte.
+      Jūsų pokalbiai yra kairėje, pokalbių sąraše (**Chats**). Telefone pirmiausia atidarykite meniu, kad jį pamatytumėte.
 
-      Raskite pokalbį, kurį norite pašalinti. Šalia jo paspauskite **More** (trys taškai) (1), tada **Delete** (ištrinti) (2).
+      Raskite pokalbį, kurį norite pašalinti. Šalia jo paspauskite tris taškus (**More**) (1), tada ištrynimą (**Delete**) (2).
     image:
       src: media/shared/copilot/delete.svg
       alt: „Copilot“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
@@ -173,6 +173,6 @@ Viskas, kas čia aprašyta, nemokama. „Microsoft“ turi ir mokamų planų. Mo
 
 Antrojo žingsnio paveikslėlis – tikras „Microsoft“ prisijungimo puslapis. Kiti – „Copilot“ ekrano piešiniai be užrašų. Pažymėta vieta – ta, kurią reikia spausti.
 
-Mygtukų pavadinimus rašome angliškai, kaip juos vadina „Microsoft“. Jūsų „Copilot“ lietuviškas? Ieškokite mygtuko, kuris daro tą patį. Nustatymai „Microsoft“ programose vadinasi „Parametrai“.
+Kiekvieną mygtuką vadiname lietuviškai, o skliaustuose rašome jo užrašą anglų kalba, kaip jį vadina „Microsoft“: pokalbiai (**Chats**). Jūsų „Copilot“ lietuviškas? Ieškokite mygtuko, kuris daro tą patį. Nustatymai „Microsoft“ programose vadinasi „Parametrai“.
 
 2026 m. „Microsoft“ atnaujino „Copilot“ programėlę. Ši pamoka aprašo naująją. Programėlės dažnai keičiasi.

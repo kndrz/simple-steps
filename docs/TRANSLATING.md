@@ -83,6 +83,10 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
   version that keeps an English screen word (`**Settings**`) with none of your letters beyond a to z
   and nothing in brackets gets a hint: write your word next to it, as the steps do
   (`nustatymai (**Settings**)`).
+- A button that keeps another language's word on your screen (the app has no menus in your
+  language): your words first, the screen word in bold in brackets after them, `nustatymai
+  (**Settings**)`, never `**Settings** (nustatymai)`. `lessons:check` stops the second order in a
+  published lesson.
 
 ## "Explain it simply"
 

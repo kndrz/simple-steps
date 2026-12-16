@@ -5,6 +5,7 @@ import {
   checkAcrossLanguages,
   checkLesson,
   externalHosts,
+  foreignFirst,
   forStatus,
   hasMark,
   isNationalHost,
@@ -789,6 +790,39 @@ describe('lesson checks', () => {
     ]);
     // English (a to z only) is never asked for brackets, nor a language whose letters are not set.
     expect(hints(() => '')).toEqual([]);
+  });
+
+  it("the learner's own words come first, another language's screen word in brackets after them", () => {
+    const theirs = new Set(['Saved memories', 'Delete', 'More', 'Help improve Claude', '⋮', 'chatgpt.com']);
+    const own = 'ąčęėįšųūž';
+    expect(foreignFirst('Išjunkite **Saved memories** (išsaugoti prisiminimai).', theirs, own)).toEqual([
+      { name: 'Saved memories', gloss: 'išsaugoti prisiminimai' },
+    ]);
+    // Several on one line, the right pairs (a symbol in bold before them does not swallow the next).
+    expect(foreignFirst('Paspauskite tris taškus (**⋮**) (1), tada **Delete** (ištrinti) (2).', theirs, own).map((f) => f.name)).toEqual([
+      'Delete',
+    ]);
+    // The right order, a number, an alternative name in bold, an address, a word of this language: fine.
+    for (const line of [
+      'Išjunkite išsaugotus prisiminimus (**Saved memories**).',
+      'Paspauskite **More** (1).',
+      'Raskite **Help improve Claude** (kai kuriuose ekranuose **Help improve our AI models**).',
+      'Atidarykite **chatgpt.com** (svetainė).',
+      'Paspauskite **Ištrinti** (ištrinti).',
+    ])
+      expect(foreignFirst(line, theirs, own), line).toEqual([]);
+    // As a rule of a published translation: an error, in every language with letters of its own.
+    const en = lesson({}, { text: 'Switch off **Saved memories**.' });
+    const lt = lesson({}, { text: 'Išjunkite **Saved memories** (išsaugoti prisiminimai).' });
+    const found = checkAcrossLanguages(
+      [
+        { lang: 'en', lesson: en },
+        { lang: 'lt', lesson: lt },
+      ],
+      'lt',
+      (l) => (l === 'lt' ? 'aąbcčdeęėfghiįyjklmnoprsštuųūvzž' : 'abcdefghijklmnopqrstuvwxyz'),
+    ).filter((i) => i.message.includes('screen word first'));
+    expect(found.map((i) => [i.level, i.where, i.message.split(':')[0]])).toEqual([['error', 'lt', 'step 1']]);
   });
 
   it('text helpers', () => {

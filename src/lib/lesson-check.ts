@@ -935,8 +935,20 @@ export function checkAcrossLanguages(
         rule: 'translation',
         level: 'warning',
         where: lang,
-        message: `short version, line ${i + 1}: ${bare.map((n) => `**${n}**`).join(', ')} as another language writes it, with nothing in ${lang} next to it: add the ${lang} word in brackets, as the steps do`,
+        message: `short version, line ${i + 1}: ${bare.map((n) => `**${n}**`).join(', ')} as another language writes it, with nothing in ${lang} next to it: write the ${lang} word, then the screen word in brackets, as the steps do (nustatymai (**Settings**))`,
       });
+    }
+    // The learner's own words come first, the other language's screen word in brackets after
+    // them: "nustatymai (**Settings**)", never "**Settings** (nustatymai)".
+    for (const [where, text] of placesOf(lesson)) {
+      for (const { name, gloss } of foreignFirst(text, theirs, own)) {
+        issues.push({
+          rule: 'translation',
+          level: 'error',
+          where: lang,
+          message: `${where}: **${name}** (${gloss}) puts another language's screen word first: write the ${lang} words, then the screen word in brackets: ${gloss} (**${name}**)`,
+        });
+      }
     }
   }
 
@@ -1055,6 +1067,45 @@ export function driftedSteps(mine: Lesson, theirs: Lesson): { step: number; perc
     .map((p) => ({ step: p.step, gap: p.mine / p.theirs / median }))
     .filter((p) => p.gap > DRIFT.ratio || p.gap < 1 / DRIFT.ratio)
     .map((p) => ({ step: p.step, percent: Math.round((p.gap - 1) * 100) }));
+}
+
+/** The texts learners read in a lesson, each with where it is ("short version, line 2", "step 4"). */
+function placesOf(l: Lesson): [string, string][] {
+  const out: [string, string][] = [
+    ['title', l.title],
+    ['summary', l.summary],
+  ];
+  for (const [i, line] of l.short.entries()) out.push([`short version, line ${i + 1}`, line]);
+  for (const [i, line] of (l.explain?.lines ?? []).entries()) out.push([`explanation, line ${i + 1}`, line]);
+  for (const [i, s] of l.steps.entries()) {
+    for (const [key, text] of [
+      ['', s.text],
+      [' tip', s.tip],
+      [' warning', s.warning],
+    ] as const)
+      if (text) out.push([`step ${i + 1}${key}`, text]);
+  }
+  return out;
+}
+
+/**
+ * Screen words of another language put before the learner's own words: "**Saved memories**
+ * (išsaugoti prisiminimai)". A name in **bold** as `theirs` writes it, with none of the letters only
+ * this language has (`own`), and words in brackets right after it (not a number "(2)", not a bold
+ * name). The order this language reads in is its own words first: "išsaugoti prisiminimai
+ * (**Saved memories**)".
+ */
+export function foreignFirst(text: string, theirs: Set<string>, own: string): { name: string; gloss: string }[] {
+  const mine = new Set([...own.toLowerCase()]);
+  const out: { name: string; gloss: string }[] = [];
+  for (const m of text.matchAll(/\*\*([^*]+?)\*\*[ \u00a0]*\(([^()]*)\)/g)) {
+    const [, name = '', gloss = ''] = m;
+    if (!theirs.has(name) || /[.?!:]$/.test(name) || /^\S+\.\S+$/.test(name)) continue;
+    if ((name.match(/\p{L}/gu) ?? []).length < 2 || [...name.toLowerCase()].some((c) => mine.has(c))) continue;
+    if (!/\p{L}/u.test(gloss) || gloss.includes('**')) continue;
+    out.push({ name, gloss: gloss.trim() });
+  }
+  return out;
 }
 
 /** Names in **bold** in these texts. */

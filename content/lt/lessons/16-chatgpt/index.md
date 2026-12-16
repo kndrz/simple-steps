@@ -129,7 +129,7 @@ steps:
 
       Atidarykite profilio meniu: paspauskite savo vardą arba paveikslėlį (1). Paspauskite nustatymus (**Settings**) (2), tada duomenų valdymą (**Data controls**) (3).
 
-      Išjunkite jungiklį **Improve the model for everyone** („Tobulinti modelį visiems“) (4).
+      Išjunkite jungiklį „Tobulinti modelį visiems“ (**Improve the model for everyone**) (4).
     image:
       src: media/shared/chatgpt/settings.svg
       alt: „ChatGPT“ nustatymai. 1 – jūsų vardas šoninio meniu apačioje. 2 – eilutė su krumpliaračiu mažame meniu. 3 – skyrius su duomenų ženklu. 4 – pirmasis jungiklis, išjungtas ir apibrėžtas.
@@ -179,4 +179,4 @@ Viskas, kas čia aprašyta, nemokama. „ChatGPT“ turi ir mokamų planų. Moky
 
 Paveikslėliai – „ChatGPT“ ekrano piešiniai be užrašų. Pažymėta vieta – ta, kurią reikia spausti.
 
-Mygtukų pavadinimus rašome angliškai, kaip juos vadina „OpenAI“. Jūsų „ChatGPT“ lietuviškas? Ieškokite mygtuko, kuris daro tą patį. Programėlės dažnai keičiasi.
+Kiekvieną mygtuką vadiname lietuviškai, o skliaustuose rašome jo užrašą anglų kalba, kaip jį vadina „OpenAI“: nustatymai (**Settings**). Jūsų „ChatGPT“ lietuviškas? Ieškokite mygtuko, kuris daro tą patį. Programėlės dažnai keičiasi.
