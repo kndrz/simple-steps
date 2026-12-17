@@ -162,3 +162,85 @@ test("a Try it step practises first: its key follows the practice screen and the
   const text = (await page.locator('.player-body .step-text').boundingBox())!;
   expect(key.y).toBeGreaterThanOrEqual(text.y + text.height - 1);
 });
+
+/** Every built first page of a lesson whose short version has its own key (a lesson's `open:`). */
+function openCovers(): OpenStep[] {
+  const found: OpenStep[] = [];
+  for (const path of builtPages()) {
+    const m = path.match(/(?:^|\/)lessons\/([^/]+)\/(?:(?:android|iphone|windows|mac|chromebook)\/)?$/);
+    if (!m) continue;
+    const lang = langOf(path);
+    let source: string;
+    try {
+      source = readFileSync(`content/${lang}/lessons/${m[1]}/index.md`, 'utf8');
+    } catch {
+      continue;
+    }
+    const open = parse(source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '')?.open;
+    if (!open) continue;
+    const url: string = typeof open === 'string' ? open : open.url;
+    const address: string = (typeof open === 'string' ? undefined : open.label) ?? new URL(url).hostname.replace(/^www\./, '');
+    found.push({ path, lang, url, address });
+  }
+  return found;
+}
+
+test('a lesson with open: has the key under its short version: its url in a new tab, its words, the way back', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'phone size');
+  const covers = openCovers();
+  expect(covers.length, 'lessons 16 to 19 and 22 open their site from the short version').toBeGreaterThan(0);
+  test.setTimeout(60_000 + covers.length * 3_000);
+  const misses: string[] = [];
+  for (const c of covers) {
+    await page.goto(c.path);
+    const key = page.locator('.short [data-open]');
+    if ((await key.count()) !== 1 || (await page.locator('[data-open]').count()) !== 1) {
+      misses.push(`${c.path}: ${await key.count()} keys under the short version, ${await page.locator('[data-open]').count()} on the page`);
+      continue;
+    }
+    const attrs = await key.evaluate((a) => ({
+      href: a.getAttribute('href'),
+      target: a.getAttribute('target'),
+      rel: a.getAttribute('rel'),
+    }));
+    if (attrs.href !== c.url) misses.push(`${c.path}: opens ${attrs.href}, the lesson says ${c.url}`);
+    if (attrs.target !== '_blank' || !attrs.rel?.split(' ').includes('noopener'))
+      misses.push(`${c.path}: target=${attrs.target} rel=${attrs.rel}`);
+    const want = say(c.lang, 'open.button').replace('{address}', c.address);
+    if ((await key.innerText()).trim() !== want) misses.push(`${c.path}: the key says "${(await key.innerText()).trim()}", not "${want}"`);
+    // The short version names the key as the learner sees it.
+    if (!(await page.locator('.short-list strong', { hasText: want }).count()))
+      misses.push(`${c.path}: the short version does not name **${want}**`);
+    const back = (await page.locator('.short [data-open-back]').innerText()).trim();
+    if (!back) misses.push(`${c.path}: no way back under the key`);
+  }
+  expect(misses).toEqual([]);
+});
+
+test("an outside link in a lesson's text opens in a new tab, says so, and the lesson stays", async ({ page, context }) => {
+  // Any step page of the default language with a link to another website in its text, tip or warning.
+  const own = new URL(test.info().project.use.baseURL!).host;
+  const linked = builtPages().find(
+    (p) =>
+      langOf(p) === config.defaultLocale &&
+      /lessons\/[^/]+\/(?:[^/]+\/)?\d+\/$/.test(p) &&
+      /<main[\s\S]*<a href="https:\/\/(?!www\.w3\.org)[^"]*" target="_blank" rel="noopener">/.test(
+        readFileSync(`dist/${p}index.html`, 'utf8'),
+      ),
+  );
+  test.skip(!linked, 'no step links to another website');
+  await standIn(context);
+  await page.goto(linked!);
+  const link = page.locator('main a[href^="https://"]:not([data-open])').first();
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAttribute('rel', 'noopener');
+  await expect(link.locator('.visually-hidden')).toHaveText(say(config.defaultLocale, 'open.newTab'));
+  await expect(link.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+  await expect(link).toHaveAccessibleName(new RegExp(`${say(config.defaultLocale, 'open.newTab').replace(/[()]/g, '\\$&')}$`));
+  const lesson = page.url();
+  const [site] = await Promise.all([context.waitForEvent('page'), link.click()]);
+  await site.waitForLoadState();
+  expect(new URL(site.url()).host).not.toBe(own);
+  expect(await site.evaluate(() => window.opener)).toBeNull();
+  expect(page.url()).toBe(lesson);
+});
