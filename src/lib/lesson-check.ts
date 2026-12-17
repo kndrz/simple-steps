@@ -877,17 +877,18 @@ function checkOpen(
 function checkOpenText(
   where: string,
   value: string | undefined,
-  { words, keyed, help = 'docs/LESSONS.md#doing-it-on-the-same-device' }: { words: OpenWords | undefined; keyed: boolean; help?: string },
+  { words, keyed, page = false }: { words: OpenWords | undefined; keyed: boolean; page?: boolean },
   add: Add,
 ) {
   if (!value || !words || keyed) return;
+  const help = 'docs/LESSONS.md#doing-it-on-the-same-device';
   for (const { sentence, addresses } of sentToAddresses(value, words)) {
     const [first] = addresses;
     add(
       'error',
       'open',
       where,
-      `"${clip(sentence)}" sends the learner to ${addresses.join(', ')} as plain words: typed into this tab, it takes the lesson away. Make it a link, [${first}](https://${first}) (it opens in a new tab), name a step's key (**${openLabel(words.button, first ?? '')}**), or give the short version its own key (open:) (${help})`,
+      `"${clip(sentence)}" sends the learner to ${addresses.join(', ')} as plain words: typed into this tab, it takes the lesson away. Make it a link, [${first}](https://${first}) (it opens in a new tab)${page ? '' : `, name a step's key (**${openLabel(words.button, first ?? '')}**), or give the short version its own key (open:)`} (${help})`,
     );
   }
   for (const sentence of typedAddresses(value, words)) {
@@ -898,6 +899,15 @@ function checkOpenText(
       `"${clip(sentence)}" tells the learner to type into the address bar: in the lesson's own tab that takes the lesson away. Point to the step with the key (open:), or to a new tab; typing is practised on a Try it screen (${help})`,
     );
   }
+}
+
+/** Rule open on a page of content/<lang>/pages (legal pages): the same as on a lesson's other texts. */
+export function checkPageText(where: string, text: string, words: OpenWords | undefined): Issue[] {
+  const issues: Issue[] = [];
+  checkOpenText(where, text, { words, keyed: false, page: true }, (level, rule, at, message) =>
+    issues.push({ rule, level, where: at, message }),
+  );
+  return issues;
 }
 
 /**

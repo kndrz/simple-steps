@@ -25,6 +25,7 @@ import { parseArgs } from 'node:util';
 import { parse } from 'yaml';
 import {
   checkAcrossLanguages,
+  checkPageText,
   checkLesson,
   externalHosts,
   forStatus,
@@ -335,15 +336,22 @@ function lessonText(l: Loaded): string {
 /** Outside hosts a lesson links to ("www.example.org"). */
 export const lessonHosts = (l: Loaded) => externalHosts(lessonText(l));
 
-/** Raw HTML in content/<lang>/pages/*.md (legal pages): one line per page that has some. */
+/**
+ * content/<lang>/pages/*.md (legal pages): raw HTML, and rule open (a page never sends the reader
+ * to a web address as plain words: a link opens in a new tab). One line per problem.
+ */
 export function pageProblems(root = '.', langs = siteLangs(root).langs): string[] {
   const problems: string[] = [];
   for (const lang of langs) {
     const dir = join(root, 'content', lang, 'pages');
     if (!existsSync(dir)) continue;
+    const words = openWordsOf(localeFile(root, lang));
     for (const file of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
-      const tag = rawHtml(readFileSync(join(dir, file), 'utf8'));
+      const text = readFileSync(join(dir, file), 'utf8');
+      const tag = rawHtml(text);
       if (tag) problems.push(`error    ${lang}/pages/${file}: raw HTML "${tag.slice(0, 60)}": pages are Markdown only [html]`);
+      const body = text.replace(/^---\n[\s\S]*?\n---\n?/, '');
+      for (const i of checkPageText('text', body, words)) problems.push(`error    ${lang}/pages/${file}: ${i.message} [${i.rule}]`);
     }
   }
   return problems;

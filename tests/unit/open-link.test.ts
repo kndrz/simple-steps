@@ -11,6 +11,7 @@ import { parse } from 'yaml';
 import {
   checkAcrossLanguages,
   checkLesson,
+  checkPageText,
   openWordsOf,
   sentToAddresses,
   typedAddresses,
@@ -220,6 +221,13 @@ describe('rule open beyond the steps: every text a learner reads', () => {
     ]);
     expect(sentToAddresses('Press **Open chatgpt.com**. Open [claude.ai](https://claude.ai).', words)).toEqual([]);
     expect(sentToAddresses('The answer: chatgpt.com.', words)).toEqual([]);
+  });
+
+  it('a page of content/<lang>/pages is read the same way', () => {
+    const found = checkPageText('text', 'To complain, go to vdai.lrv.lt.\n\nOr open [vdai.lrv.lt](https://vdai.lrv.lt).', words);
+    expect(found.map((i) => [i.rule, i.level])).toEqual([['open', 'error']]);
+    expect(found[0]?.message).toContain('[vdai.lrv.lt](https://vdai.lrv.lt)');
+    expect(found[0]?.message).not.toContain('short version');
   });
 
   it('every language keeps the short version key, or none does', () => {
