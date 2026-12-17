@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: 064242fe1e33}
+translatedFrom: {lang: lt, source: ecf890acb828}
 order: 0
 group: internet
 title: How this website works
@@ -106,14 +106,12 @@ steps:
 
       To come back, press the square with a number (1), then this lesson's tab (2). To the website the same way: press its tab (3). It works after any number of pages.
 
-      Right after opening, Back works too: swipe in from the left or right edge (4).
-
-      In an app? Swipe up from the bottom edge and hold, then press the browser (5).
+      In an app? Swipe up from the bottom edge and hold, then press the browser (4).
 
       Try it now: press that button, come back here, then switch to Wikipedia and back.
     image:
       src: media/shared/how-to-use/new-tab-android.svg
-      alt: 'Three Android phones. 1: the square with the number of tabs ringed. 2 and 3: the open tabs, the lesson''s and the website''s, each ringed. 4: an arrow from the screen''s edge. 5: the list of apps.'
+      alt: 'Three Android phones. 1: the square with the number of tabs ringed. 2 and 3: the open tabs, the lesson''s and the website''s, each ringed. 4: the list of apps.'
     tip: In Samsung Internet the tabs key is at the bottom. Three keys under the screen? The one with a square or three lines opens the list of apps.
   - title: Do it for real on the same phone or computer
     kind: do
@@ -125,14 +123,12 @@ steps:
 
       To come back, press **⋯** at the bottom right (1), then **All Tabs** (2), then this lesson's tab (3). To the website the same way: press its tab (4).
 
-      Right after opening, ‹ at the bottom left works too (5).
-
-      In an app? Swipe up from the bottom edge and hold, then press Safari (6).
+      In an app? Swipe up from the bottom edge and hold, then press Safari (5).
 
       Try it now: press that button, come back here, then switch to Wikipedia and back.
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
-      alt: 'Three iPhones. 1: ⋯ at the bottom ringed, a menu above it. 2: the row with two squares ringed. 3 and 4: the open tabs, the lesson''s and the website''s, each ringed. 5: ‹ ringed. 6: the list of apps.'
+      alt: 'Three iPhones. 1: ⋯ at the bottom ringed, a menu above it. 2: the row with two squares ringed. 3 and 4: the open tabs, the lesson''s and the website''s, each ringed. 5: the list of apps.'
     tip: Two squares at the bottom right instead of **⋯**? Press them, then this lesson's tab. A round button under the screen? Press it twice for the list of apps.
   - title: Do it for real on the same phone or computer
     kind: do

@@ -105,14 +105,12 @@ steps:
 
       Norėdami grįžti, paspauskite kvadratėlį su skaičiumi (1), tada šios pamokos skirtuką (2). Į svetainę pereisite taip pat: paspauskite jos skirtuką (3). Tai veikia, kad ir kiek puslapių ten atvertumėte.
 
-      Iškart po atidarymo tinka ir „Atgal“: perbraukite nuo kairiojo arba dešiniojo ekrano krašto (4).
-
-      Programėlėje? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite naršyklę (5).
+      Programėlėje? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite naršyklę (4).
 
       Pabandykite dabar: paspauskite tą mygtuką, grįžkite čia, tada pereikite į „Vikipediją“ ir atgal.
     image:
       src: media/shared/how-to-use/new-tab-android.svg
-      alt: 'Trys „Android“ telefonai. 1: apibrėžtas kvadratėlis su skirtukų skaičiumi. 2 ir 3: atverti skirtukai, apibrėžti pamokos ir svetainės. 4: rodyklė nuo ekrano krašto. 5: programėlių sąrašas.'
+      alt: 'Trys „Android“ telefonai. 1: apibrėžtas kvadratėlis su skirtukų skaičiumi. 2 ir 3: atverti skirtukai, apibrėžti pamokos ir svetainės. 4: programėlių sąrašas.'
     tip: Naršyklėje „Samsung Internet“ skirtukų mygtukas – apačioje. Po ekranu trys mygtukai? Programėlių sąrašą atveria tas, kuris su kvadratu arba trimis brūkšniais.
   - title: Darykite tikrai tame pačiame telefone ar kompiuteryje
     kind: do
@@ -124,14 +122,12 @@ steps:
 
       Norėdami grįžti, paspauskite **⋯** apačioje dešinėje (1), tada **Visi skirtukai** (2), tada šios pamokos skirtuką (3). Į svetainę pereisite taip pat: paspauskite jos skirtuką (4).
 
-      Iškart po atidarymo tinka ir ‹ apačioje kairėje (5).
-
-      Programėlėje? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite „Safari“ (6).
+      Programėlėje? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite „Safari“ (5).
 
       Pabandykite dabar: paspauskite tą mygtuką, grįžkite čia, tada pereikite į „Vikipediją“ ir atgal.
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
-      alt: 'Trys „iPhone“ telefonai. 1: apibrėžtas ⋯ apačioje, virš jo meniu. 2: eilutė su dviem kvadratėliais. 3 ir 4: atverti skirtukai, apibrėžti pamokos ir svetainės. 5: apibrėžtas ‹. 6: programėlių sąrašas.'
+      alt: 'Trys „iPhone“ telefonai. 1: apibrėžtas ⋯ apačioje, virš jo meniu. 2: eilutė su dviem kvadratėliais. 3 ir 4: atverti skirtukai, apibrėžti pamokos ir svetainės. 5: programėlių sąrašas.'
     tip: Apačioje dešinėje vietoj **⋯** du kvadratėliai? Paspauskite juos, tada šios pamokos skirtuką. Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
   - title: Darykite tikrai tame pačiame telefone ar kompiuteryje
     kind: do

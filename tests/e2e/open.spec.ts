@@ -127,20 +127,13 @@ test("the way back under the key follows the device: the address's device, else 
     await page.goto(shared!.path);
     await expect(page.locator('.open-back strong'), family).toHaveText(say(l, 'wayBack.tab.label'));
     expect(await shownWays(page, '.open-back'), family).toEqual([{ device: family, words: written(l, `wayBack.tab.${family}`, family) }]);
-    // Right after opening, Back closes the new tab on a phone: said on the Open key's step, not on a computer.
-    if (family === 'computer') await expect(page.locator('.open-shortcut')).toBeHidden();
-    else
-      expect(await shownWays(page, '.open-shortcut'), family).toEqual([
-        { device: family, words: written(l, `open.shortcut.${family}`, family) },
-      ]);
     await context.close();
   }
-  // Without JavaScript: the words for any device, and no Back shortcut (it differs by device).
+  // Without JavaScript: the words for any device.
   const plain = await browser.newContext({ javaScriptEnabled: false });
   const page = await plain.newPage();
   await page.goto(shared!.path);
   expect(await shownWays(page, '.open-back')).toEqual([{ device: 'any', words: written(l, 'wayBack.tab.any', 'any') }]);
-  await expect(page.locator('.open-shortcut')).toBeHidden();
   await plain.close();
   // A step written for one device (lesson 0) says that device's way, whatever the browser.
   const own = steps.find((s) => /\/android\/\d+\/$/.test(s.path));

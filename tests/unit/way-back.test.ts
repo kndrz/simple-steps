@@ -249,7 +249,6 @@ describe('the words of the way back', () => {
         expect(at(t, `wayBack.tab.${f}`), f).toContain('{icon}');
         expect(at(t, `wayBack.site.${f}`), f).toContain('{icon}');
         expect(at(t, `wayBack.icon.${f}`), f).toBeTruthy();
-        expect(at(t, `open.shortcut.${f}`), f).toBeTruthy();
         // The site's own app may open instead of the website (docs/USER-TESTING.md): how to come back from it.
         expect(at(t, `wayBack.how.${f}.app`), f).toBeTruthy();
       }

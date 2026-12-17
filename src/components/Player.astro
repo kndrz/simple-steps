@@ -94,15 +94,14 @@ const comeBack = comeBackStep(learnerSteps, isHome) === position;
  * tab: …"), read here before the learner goes there; a step that involves another app says after
  * its text how to come back from one, once the step has said what to do. Under the text of such a
  * step (and of the Open key's), "Show me how to switch tabs" opens the drawing of the way on this
- * device, over the step: the learner stays on the lesson's page. Back, which returns to the lesson
- * only right after opening, is named on the Open key's step only.
+ * device, over the step: the learner stays on the lesson's page. Back is never named as a way back:
+ * on a phone it closes the tab the key opened (docs/LESSONS.md, "Doing it on the same device").
  */
 const open = openLink(step.open);
 /** The device of the address, else the computer for a lesson for computers only (its words fit every screen it is read on). */
 const family = backFamily(device) ?? (lesson.data.platforms?.length && lesson.data.platforms.every((p) => backFamily(p) === 'computer') ? 'computer' : undefined);
 const wayBack = wayBackLines(learnerSteps, isHome)[position - 1];
 const wayBackHow = !isHome && (open || wayBack || comeBack) ? await wayBackPictures(lang) : undefined;
-const shortcuts = (family ? [family] : (['android', 'iphone'] as const)).filter((f) => f !== 'computer');
 /** The tab's name, so the lesson's tab is found in a list of tabs: "Simple Steps · 3/8 Create an email address". */
 const tabTitle = stepTabTitle(lang, { n: position, total }, f(lesson.data.title));
 ---
@@ -187,18 +186,6 @@ const tabTitle = stepTabTitle(lang, { n: position, total }, f(lesson.data.title)
       {wayBack?.app && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} />}
       {/* A Try it step practises first (the screen under the title), then opens the real site: the key turns amber when the practice is finished. */}
       {open && practice && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} first afterPractice />}
-      {/* Right after opening, Back closes the new tab on a phone: named here, on the Open key's step only. */}
-      {
-        open && !isHome && shortcuts.length > 0 && (
-          <p class="open-shortcut" lang={labelLang} data-way-back="shortcut" data-family={family} hidden={!family}>
-            {shortcuts.map((s) => (
-              <span data-for={s} hidden={!family}>
-                {t(`open.shortcut.${s}`)}
-              </span>
-            ))}
-          </p>
-        )
-      }
       {/* The way back on this device, drawn: opens over the step, the lesson's address stays. */}
       {wayBackHow && <WayBackHow lang={lang} labelLang={labelLang} family={family} pictures={wayBackHow} />}
       {/* After the text, not above it: on a small phone its first line stays above Back / Next. */}

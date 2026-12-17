@@ -156,11 +156,7 @@
   "open": {
     "newTab": "(opens in a new tab)",
     "button": "Open {address}",
-    "opens": "It opens in a new tab.",
-    "shortcut": {
-      "android": "Right after opening, Back brings you here too: swipe in from the left or right edge of the screen.",
-      "iphone": "Right after opening, Back brings you here too: press ‹ at the bottom left."
-    }
+    "opens": "It opens in a new tab."
   },
   "wayBack": {
     "tab": {
@@ -196,8 +192,7 @@
         "1": "Press the square with a number at the top right (1).",
         "2": "Press this lesson's tab (2).",
         "3": "To the site the same way: press its tab (3).",
-        "4": "Right after opening, Back works too: swipe in from the left or right edge of the screen (4).",
-        "5": "In another app? Swipe up from the bottom edge, hold, then press the browser (5).",
+        "4": "In another app? Swipe up from the bottom edge, hold, then press the browser (4).",
         "note": "Samsung Internet, or the address bar at the bottom: the square with a number is at the bottom.",
         "app": "Did the site's own app open instead of the website? That's fine. Back to this lesson from it: swipe in from the left or right edge of the screen."
       },
@@ -206,8 +201,7 @@
         "2": "Press “All Tabs” (2).",
         "3": "Press this lesson's tab (3).",
         "4": "To the site the same way: press its tab (4).",
-        "5": "Right after opening, Back works too: press ‹ at the bottom left (5).",
-        "6": "In another app? Swipe up from the bottom edge, hold, then press Safari (6).",
+        "5": "In another app? Swipe up from the bottom edge, hold, then press Safari (5).",
         "note": "Two squares at the bottom right instead of ⋯? Press them, then this lesson's tab.",
         "app": "Did the site's own app open instead of the website? That's fine. Back to this lesson from it: press “◀ Safari” at the top left of the screen."
       },

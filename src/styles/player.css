@@ -438,10 +438,6 @@ html.has-bottom-keys {
   margin: var(--s-2) 0 0;
 }
 /* Back right after opening (a phone only), under the step's text. */
-.open-shortcut {
-  margin: 0 0 var(--s-3);
-}
-
 /* ---- One way back (src/components/WayBack.astro): "Back to this lesson: press ⧉ at the top right,
    then its tab." One line under the title of every step done in the opened tab or in
    another app, the same words under the Open key. A thin rule at its left, like a note in the

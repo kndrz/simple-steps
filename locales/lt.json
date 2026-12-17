@@ -156,11 +156,7 @@
   "open": {
     "newTab": "(atsivers naujame skirtuke)",
     "button": "Atidaryti {address}",
-    "opens": "Atsivers naujame skirtuke.",
-    "shortcut": {
-      "android": "Iškart po atidarymo čia grąžins ir „Atgal“: perbraukite nuo kairiojo arba dešiniojo ekrano krašto.",
-      "iphone": "Iškart po atidarymo čia grąžins ir „Atgal“: paspauskite ‹ apačioje kairėje."
-    }
+    "opens": "Atsivers naujame skirtuke."
   },
   "wayBack": {
     "tab": {
@@ -196,8 +192,7 @@
         "1": "Paspauskite kvadratėlį su skaičiumi viršuje dešinėje (1).",
         "2": "Paspauskite šios pamokos skirtuką (2).",
         "3": "Į svetainę – taip pat: paspauskite jos skirtuką (3).",
-        "4": "Iškart po atidarymo tinka ir „Atgal“: perbraukite nuo kairiojo arba dešiniojo ekrano krašto (4).",
-        "5": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite naršyklę (5).",
+        "4": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite naršyklę (4).",
         "note": "„Samsung Internet“ arba adreso eilutė apačioje: kvadratėlis su skaičiumi yra apačioje.",
         "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Grįžti iš jos į pamoką: perbraukite nuo kairiojo arba dešiniojo ekrano krašto."
       },
@@ -206,8 +201,7 @@
         "2": "Paspauskite „Visi skirtukai“ (2).",
         "3": "Paspauskite šios pamokos skirtuką (3).",
         "4": "Į svetainę – taip pat: paspauskite jos skirtuką (4).",
-        "5": "Iškart po atidarymo tinka ir „Atgal“: paspauskite ‹ apačioje kairėje (5).",
-        "6": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite „Safari“ (6).",
+        "5": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite „Safari“ (5).",
         "note": "Apačioje dešinėje vietoj ⋯ du kvadratėliai? Paspauskite juos, tada šios pamokos skirtuką.",
         "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Grįžti iš jos į pamoką: paspauskite „◀ Safari“ ekrano viršuje kairėje."
       },

@@ -22,7 +22,7 @@ export function familyOf(userAgent: string): BackFamily {
 export function showWayBack(root: ParentNode, family: BackFamily) {
   for (const line of root.querySelectorAll<HTMLElement>('[data-way-back]:not([data-family])')) {
     for (const words of line.querySelectorAll<HTMLElement>(':scope > [data-for]')) words.hidden = words.dataset.for !== family;
-    // A line with nothing for this device (Back right after opening, on a computer) stays out of sight.
+    // A line with nothing for this device stays out of sight.
     line.hidden = !line.querySelector(':scope > [data-for]:not([hidden])');
   }
   for (const panel of root.querySelectorAll<HTMLElement>('[data-way-back-panel]')) {

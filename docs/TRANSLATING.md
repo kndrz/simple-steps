@@ -93,7 +93,6 @@ and does it on a website in another tab ([LESSONS.md](LESSONS.md#doing-it-on-the
 |---|---|---|
 | `open.button` | the big key, "Open {address}" | `{address}`: the address on the key, gmail.com |
 | `open.opens`, `open.newTab` | "It opens in a new tab." under the short version's key; "(opens in a new tab)" after a link, for screen readers | |
-| `open.shortcut.<device>` | under an Open key's step: Back, right after opening (phones only) | |
 | `wayBack.tab.*` | under the Open key: one way, "Back to this lesson: …" (the key is the way there) | `{icon}` |
 | `wayBack.site.*` | first line under the title of each step done in the site's tab: both ways, "Switch to the {site} tab: press {icon} and choose it. Come back the same way: choose this lesson." | `{site}`, `{icon}` |
 | `wayBack.app.*` | after the text of a step that involves another app: "If you opened another app: …" | |
