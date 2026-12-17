@@ -691,7 +691,9 @@ Where it comes from: `src/components/EmailAddress.astro` in a component (the foo
 Markdown renderer for page and lesson text: `[x](mailto:x)` or a bare address becomes the same
 markup (the address is shown, whatever the link's words), and the line goes after the paragraph or
 at the end of the list item the address stands in. Words: `locales/<lang>.json` › `email.*`.
-`check-dist` fails on any `mailto:` link that does not stand in this markup with its key.
+`check-dist` fails on any `mailto:` link that does not stand in this markup with its key, and on
+an address written as plain text in a page (a made-up one on a reserved name, `name@example.org`,
+only shows what an address looks like and passes).
 
 ## Rules to keep when adding a screen
 

@@ -103,6 +103,28 @@ export function mailtoWithoutCopyKey(html) {
   return found;
 }
 
+/**
+ * Email addresses a page shows as plain text, outside the markup of src/lib/email-copy.ts (the
+ * address link with its Copy key): typed into a sentence or a list, the learner can only read it
+ * and copy it by hand (docs/DESIGN.md, "Email addresses"). Only the words the page shows count:
+ * scripts, styles and attributes (alt texts, a key's name for screen readers) are left out, and so
+ * is the address inside the copy markup itself. A made-up address on a reserved name (RFC 2606:
+ * name@example.org, a@shop.example) shows what an address looks like and is nobody's: it passes.
+ * Returns each address found once.
+ */
+export function plainEmailAddresses(html) {
+  const shown = html
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    // The address of the copy markup: its link, right after the wrapper (mailtoWithoutCopyKey checks the rest).
+    .replace(/<span class="email-copy" data-email-copy><a\b[^>]*>[^<]*<\/a>/g, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&#0*64;|&#x0*40;|&commat;/gi, '@');
+  const found = shown.match(/[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}/gu) ?? [];
+  const madeUp = /@(?:[^@]+\.)?(?:example\.(?:com|net|org)|example|test|invalid|localhost)$/i;
+  return [...new Set(found)].filter((a) => !madeUp.test(a));
+}
+
 /** Absolute web addresses inside bundled JS/CSS (they could be fetched). */
 export function externalUrlsInAsset(text) {
   return [...text.matchAll(/(?:https?:)?\/\/[a-z0-9.-]+\.[a-z]{2,}[^\s'"`)]*/gi)]

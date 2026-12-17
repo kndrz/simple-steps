@@ -7,6 +7,7 @@ import {
   findLeaks,
   linksLeavingTheTab,
   mailtoWithoutCopyKey,
+  plainEmailAddresses,
 } from '../../scripts/lib/scan.mjs';
 import { emailCopyHtml, emailWords } from '../../src/lib/email-copy';
 
@@ -88,6 +89,30 @@ describe('every email link comes with its Copy key', () => {
       ),
     ).toHaveLength(1);
     expect(mailtoWithoutCopyKey("<a class='x' href='mailto:a@example.org'>write</a>")).toHaveLength(1);
+  });
+});
+
+describe('email addresses as plain text', () => {
+  const words = emailWords((key) => (key === 'email.copyName' ? 'Copy the email address {address}' : key));
+
+  it('passes the copy markup, and addresses only in attributes, scripts or comments', () => {
+    expect(plainEmailAddresses(`<footer><p>Contact: ${emailCopyHtml('hola@pasosfaciles.es', words)}</p></footer>`)).toEqual([]);
+    expect(plainEmailAddresses('<img src="/a.webp" alt="A form with a@example.org in its field">')).toEqual([]);
+    expect(plainEmailAddresses('<script type="application/ld+json">{"email":"a@example.org"}</script><!-- a@example.org -->')).toEqual([]);
+    // A made-up address on a reserved name shows what an address looks like (the start question).
+    expect(plainEmailAddresses('<p>like name@example.org, a@shop.example or b@x.test</p>')).toEqual([]);
+    // Half an address is no address: the end of one, a handle.
+    expect(plainEmailAddresses('<p>It ends in @gmail.com. Ask @someone.</p>')).toEqual([]);
+  });
+
+  it('finds an address typed into the text, once, written with an entity too', () => {
+    expect(plainEmailAddresses('<p>Write to <strong>info@pasosfaciles.es</strong> or info@pasosfaciles.es.</p>')).toEqual([
+      'info@pasosfaciles.es',
+    ]);
+    expect(plainEmailAddresses('<li>vardas.pavardė@paštas.lt</li>')).toEqual(['vardas.pavardė@paštas.lt']);
+    expect(plainEmailAddresses('<p>a&#64;irasmoku.lt</p>')).toEqual(['a@irasmoku.lt']);
+    // The copy markup's own address passes, an address beside it does not.
+    expect(plainEmailAddresses(`<p>${emailCopyHtml('a@irasmoku.lt', words)} or b@irasmoku.lt</p>`)).toEqual(['b@irasmoku.lt']);
   });
 });
 

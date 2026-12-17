@@ -269,7 +269,7 @@ routes (`lessons`, `levels`, `where`, `topics`, `start`, `who`) or language code
 | Steps per device: counts, where to continue, finished, print sheet and card follow the device's steps, with and without JavaScript | unit tests, `devices-e2e` in the gate |
 | No third-party requests, strict CSP, no cookies, storage under `siteId` | `check-dist`, browser tests |
 | WCAG 2.2 AA, text ≥ 20px, targets ≥ 48px, no sideways scroll at 320px | Playwright + axe in the gate |
-| Every email address has its "Copy" key (no bare `mailto:` link) | `check-dist`, browser tests (`email-copy.spec.ts`) |
+| Every email address has its "Copy" key (no bare `mailto:` link, no address as plain text) | `check-dist`, browser tests (`email-copy.spec.ts`) |
 | Media within budget (pictures 120 KB, clips 2 MB / 30 s) | `check:media`, `lessons:check` |
 | Exact dependency versions, no install scripts in CI, `npm audit` | `package.json`, CI |
 | Licences machine-readable | `reuse lint` in CI |

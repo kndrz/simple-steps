@@ -7,7 +7,7 @@
  *  - a strict Content-Security-Policy on every page, and nothing in the page that it would block
  *  - every link to another website opens in a new tab (target=_blank rel=noopener): the learner
  *    never leaves the lesson's own tab
- *  - every email address comes with its "Copy" key (no bare mailto: link)
+ *  - every email address comes with its "Copy" key (no bare mailto: link, no address as plain text)
  */
 import { existsSync } from 'node:fs';
 import { loadConfigFile } from './lib/config.mjs';
@@ -17,6 +17,7 @@ import {
   externalUrlsInAsset,
   linksLeavingTheTab,
   mailtoWithoutCopyKey,
+  plainEmailAddresses,
   scanDist,
 } from './lib/scan.mjs';
 
@@ -41,6 +42,11 @@ const problems = [
     p.push(
       ...mailtoWithoutCopyKey(html).map(
         (a) => `email link without its Copy key (use src/components/EmailAddress.astro or a Markdown mailto: link): ${a}`,
+      ),
+    );
+    p.push(
+      ...plainEmailAddresses(html).map(
+        (a) => `email address as plain text, without its Copy key (use src/components/EmailAddress.astro or a Markdown mailto: link): ${a}`,
       ),
     );
     if (/\{\{[^}]*\}\}/.test(html)) p.push(`unfilled placeholder ${html.match(/\{\{[^}]*\}\}/)[0]}`);
