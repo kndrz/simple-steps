@@ -352,7 +352,7 @@ describe('lesson checks', () => {
       notes: 'no tip or warning',
       explain: 'no explanation',
       devices: 'no only:',
-      marks: 'no away:, comeBack: or control:',
+      marks: 'no away:, open:, comeBack: or control:',
     });
   });
 

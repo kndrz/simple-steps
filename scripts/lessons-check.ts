@@ -31,6 +31,7 @@ import {
   formatIssue,
   allowUnverifiedProblem,
   localeMetaProblems,
+  openWordsOf,
   positionWordsOf,
   rawHtml,
   unverifiedAllowed,
@@ -230,8 +231,13 @@ export function checkAll(root = '.', only: { lang?: string; lesson?: string } = 
 
 /** meta of locales/<lang>.json (empty when the language has no UI strings: localeMetaProblems then says so). */
 function localeMeta(root: string, lang: string): { quotes?: string; letters?: string; positionWords?: string; controlWords?: string } {
+  return localeFile(root, lang).meta ?? {};
+}
+
+/** locales/<lang>.json (empty when the language has no UI strings). */
+function localeFile(root: string, lang: string): { meta?: Record<string, string>; open?: { button?: string } } {
   const file = join(root, 'locales', `${lang}.json`);
-  return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')).meta ?? {}) : {};
+  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
 }
 
 /** Every lesson with its issues, and the issues of the files of levels, tracks and skills. */
@@ -257,6 +263,7 @@ export function checkContent(
     sameFile: (a, b) => existsSync(pub(a)) && existsSync(pub(b)) && readFileSync(pub(a)).equals(readFileSync(pub(b))),
     pictureNumbers: pictureNumbers(root),
     positionWords: (lang) => positionWordsOf(localeMeta(root, lang)),
+    openWords: (lang) => openWordsOf(localeFile(root, lang)),
   };
   const budgetSeen = new Set<string>();
   for (const l of all) {

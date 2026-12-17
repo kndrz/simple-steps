@@ -4,7 +4,7 @@
  * Pure functions: the caller says how to look at files, so tests need no disk.
  */
 import { goesAway, webAddresses } from './come-back.ts';
-import { openLink } from './open-link.ts';
+import { openLabel, openLink, openProblems } from './open-link.ts';
 import type { Practice } from './practice';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
 
@@ -39,6 +39,49 @@ export interface CheckContext {
   pictureNumbers?(publicPath: string): number[];
   /** Words of `lang` for where a control is and for the controls (meta.positionWords, meta.controlWords); left out: not checked. */
   positionWords?(lang: string): PositionWords | undefined;
+  /** Words of `lang` for typing an address and the "Open …" key's words (meta.addressWords, meta.typeWords, open.button); left out: not checked. */
+  openWords?(lang: string): OpenWords | undefined;
+}
+
+/**
+ * How a language tells the learner to type an address (locales/<lang>.json › meta.addressWords,
+ * meta.typeWords: comma-separated, small letters, a word ending in * is a stem, as in PositionWords)
+ * and what the "Open …" key says (open.button, "Open {address}"). A step to do whose sentence has
+ * one of each ("In the address bar, type gmail.com") sends the learner out of the lesson's tab
+ * unless the step has the key (rule `open`).
+ */
+export interface OpenWords {
+  address: string[];
+  type: string[];
+  /** The key's words with {address} in them: "Open {address}". */
+  button: string;
+}
+
+/** The words of a locale file (its meta and open.button), or undefined when it lacks one of them. */
+export function openWordsOf(locale: { meta?: Record<string, unknown>; open?: { button?: unknown } } | undefined): OpenWords | undefined {
+  const list = (v: unknown) =>
+    typeof v === 'string'
+      ? v
+          .split(',')
+          .map((w) => w.trim().toLowerCase())
+          .filter(Boolean)
+      : [];
+  const address = list(locale?.meta?.addressWords);
+  const type = list(locale?.meta?.typeWords);
+  const button = locale?.open?.button;
+  return address.length && type.length && typeof button === 'string' && button.includes('{address}')
+    ? { address, type, button }
+    : undefined;
+}
+
+/** The sentences of a text that tell the learner to type an address or press the address bar. */
+export function typedAddresses(text: string, words: Pick<OpenWords, 'address' | 'type'>): string[] {
+  const address = words.address.map(wordPattern);
+  const type = words.type.map(wordPattern);
+  return text
+    .split(/(?<=[.!?…])\s+|\n\s*\n|\n\s*-\s/)
+    .map((s) => s.replace(/^[-*]\s+/, '').trim())
+    .filter((s) => address.some((a) => a.test(s)) && type.some((t) => t.test(s)));
 }
 
 /**
@@ -493,6 +536,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     const drawing = step.image?.src.endsWith('.svg') ? ctx.read(step.image.src) : undefined;
     checkKind(step, { at, tryHere, drawing }, add);
     checkAway(step, at, add);
+    checkOpen(step, { at, tryHere, words: ctx.openWords?.(lang), lang }, add);
     const picture = step.image?.src ?? step.video?.poster;
     const numbers =
       drawing !== undefined ? drawingNumbers(drawing) : picture && !picture.endsWith('.svg') ? ctx.pictureNumbers?.(picture) : undefined;
@@ -712,6 +756,58 @@ function checkNumbers(step: Step, at: string, src: string, numbers: number[], ad
       'numbers',
       at,
       `the text says ${say(unmarked)}, but public/${src} has no mark with that number: number the mark in the picture, or take the number out of the text (docs/LESSONS.md#numbers-in-pictures)`,
+    );
+  }
+}
+
+/**
+ * A learner never leaves the lesson's tab (docs/LESSONS.md, "Doing it on the same device"): a real
+ * website opens with the step's "Open …" key (`open:`) in a new tab, and typing an address is
+ * practised on a Try it screen. So a step to do that names a web address, or tells the learner to
+ * type into the address bar, has the key; and the key's step names it as the learner sees it.
+ */
+function checkOpen(
+  step: Step,
+  { at, tryHere, words, lang }: { at: string; tryHere: boolean; words: OpenWords | undefined; lang: string },
+  add: Add,
+) {
+  const help = 'docs/LESSONS.md#doing-it-on-the-same-device';
+  if (step.open !== undefined) {
+    if (step.kind !== 'do')
+      add('error', 'open', at, `open: on a ${step.kind} step: only a step to do sends the learner to a website (${help})`);
+    for (const problem of openProblems(step.open)) add('error', 'open', at, problem);
+    const link = openLink(step.open);
+    if (link && words) {
+      const key = openLabel(words.button, link.address);
+      if (!step.text.includes(`**${key}**`)) {
+        add(
+          'error',
+          'open',
+          at,
+          `the text names the key as the learner sees it, in bold: **${key}** (locales/${lang}.json › open.button) (${help})`,
+        );
+      }
+    }
+    return;
+  }
+  if (step.kind !== 'do' || tryHere) return;
+  // What the learner reads: a link's own address is not read (and is checked by the link rules).
+  const named = webAddresses(step.text.replace(/\]\([^)]*\)/g, ']'));
+  if (named.length) {
+    add(
+      'error',
+      'open',
+      at,
+      `names ${named.join(', ')}: typed into the lesson's own address bar, it takes the lesson away. Give the step the key that opens it in a new tab, open: https://${named[0]} (and name the key in the text), or leave the address out (${help})`,
+    );
+    return;
+  }
+  for (const sentence of words ? typedAddresses(step.text, words) : []) {
+    add(
+      'error',
+      'open',
+      at,
+      `"${clip(sentence)}" tells the learner to type into the address bar: in the lesson's own tab that takes the lesson away. Open the website with the step's key (open:) and practise typing on a Try it screen (${help})`,
     );
   }
 }
@@ -1078,9 +1174,14 @@ export function stepShape(step: Step): { kind: string; media: string; notes: str
   const notes = [step.tip ? 'tip' : '', step.warning ? 'warning' : ''].filter(Boolean).join(' + ') || 'no tip or warning';
   const devices = step.only ? `only: [${step.only.join(', ')}]` : 'no only:';
   const marks =
-    [step.away ? 'away: true' : '', step.comeBack ? 'comeBack: true' : '', step.control ? `control: ${step.control}` : '']
+    [
+      step.away ? 'away: true' : '',
+      step.open !== undefined ? 'open:' : '',
+      step.comeBack ? 'comeBack: true' : '',
+      step.control ? `control: ${step.control}` : '',
+    ]
       .filter(Boolean)
-      .join(' + ') || 'no away:, comeBack: or control:';
+      .join(' + ') || 'no away:, open:, comeBack: or control:';
   return { kind: step.kind, media, notes, explain: explainShape(step.explain), devices, marks };
 }
 

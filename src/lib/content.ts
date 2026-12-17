@@ -13,7 +13,7 @@ import { getCollection } from 'astro:content';
 import { loadConfig } from './config';
 import { localeFiles, templateContext } from './i18n';
 import { curriculumIssues, learnFirst, levelPath, type WhereQuestion, whereWalk } from './curriculum';
-import { checkLesson, formatIssue, type CheckContext, unverifiedAllowed } from './lesson-check';
+import { checkLesson, formatIssue, openWordsOf, type CheckContext, unverifiedAllowed } from './lesson-check';
 import { asShown, pickVersions, shownAs, switchedOff } from './lesson-versions';
 import { resolveContentLinks } from './links';
 import { markdown } from './markdown';
@@ -80,6 +80,7 @@ function validatePublishedLessons(): Promise<void> {
         const quotes = (localeFiles[lang]?.meta as Record<string, unknown> | undefined)?.quotes;
         return typeof quotes === 'string' ? quotes : undefined;
       },
+      openWords: (lang) => openWordsOf(localeFiles[lang] as Parameters<typeof openWordsOf>[0]),
     };
     const problems = lessons
       .filter((l) => l.data.status === 'published')

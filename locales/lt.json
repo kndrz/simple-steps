@@ -6,7 +6,9 @@
     "letters": "aąbcčdeęėfghiįyjklmnoprsštuųūvzž",
     "tagline": "Kompiuteris, telefonas ir dirbtinis intelektas – paprastais žodžiais",
     "positionWords": "viršuje, apačioje, kairėje, dešinėje, viršutin*, apatin*",
-    "controlWords": "adreso eilut*, skirtuk*, **atgal**"
+    "controlWords": "adreso eilut*, skirtuk*, **atgal**",
+    "addressWords": "adreso eilut*, interneto adres*, svetainės adres*",
+    "typeWords": "įrašyk*, įvesk*, parašyk*, rašyk*, paspausk*, spausk*, bakstel*"
   },
   "nav": {
     "skip": "Pereiti prie pagrindinės dalies",
