@@ -27,7 +27,7 @@ A developer in Spain forks the project, adapts it to Spanish, buys a domain and 
 - Never hardcode language, brand/site name, operator, contact, domain, country legal text or country-specific links in `src/`.
 - Deployment values → `site.config.yaml`. UI text → `locales/<lang>.json` (`en.json` = template, same keys everywhere). Lessons/legal → `content/<lang>/` with `{{placeholders}}`.
 - `content/en` + `locales/en.json` stay country-neutral (they are what forks copy). A unit test enforces it.
-- `npm run fork-test` builds a fake Spanish fork and fails on any leak.
+- `npm run fork-test` runs the command blocks of `docs/FORKING.md` (tagged `sh fork-step`) word for word in a fresh copy, then the fork's checks and builds, and fails on any leak. A fork needs one more action to pass? Add it to FORKING.md, never to the test.
 
 ## Privacy / legal red lines
 - No third-party requests: no CDNs, remote fonts, YouTube, analytics, pixels. `check-dist` + CSP + e2e enforce it.

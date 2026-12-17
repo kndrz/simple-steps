@@ -104,7 +104,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `new-locale.ts` | `npm run new-locale -- es --from en` | Copies a language: UI strings, content (lessons and pages as drafts that remember their source), media |
 | `new-lesson.ts` | `npm run new-lesson` | Starts a lesson from its recipe, as a draft ([LESSONS.md](LESSONS.md#1-start-npm-run-new-lesson)) |
 | `lessons-check.ts` | `npm run lessons:check` | The lesson rules, errors and hints ([LESSONS.md](LESSONS.md#3-check-npm-run-lessonscheck)) |
-| `i18n-status.ts` | `npm run i18n:status` | What is translated, missing or outdated per language ([TRANSLATING.md](TRANSLATING.md)); `--strict` (in the gate) fails on a published translation without `translatedFrom` |
+| `i18n-status.ts` | `npm run i18n:status` | What is translated, missing or outdated per language ([TRANSLATING.md](TRANSLATING.md)); `--strict` (in the gate) fails on a published translation without `translatedFrom`, and on an outdated lesson of the template language |
 | `migrate.ts`, `migrations/` | `npm run migrate -- <name>` | One-time upgrades for forks and branches from before a change of the content model |
 | `lesson-sheet.mjs` | `npm run lesson:sheet -- <id>` | One lesson on one sheet (phone, light and dark), plus its review pack |
 | `lesson-review-prompt.md` | (copied by `lesson:sheet`) | The prompt for an AI reader of the rubric, layer B of the checks |
@@ -114,7 +114,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `check-dist.mjs` | `npm run check:dist` | The built site: no outside requests, CSP, no leaks, sitemap and robots |
 | `check-media.mjs` | `npm run check:media` | The size budget of pictures and clips |
 | `check-doc-links.mjs` | `npm run check:docs` | Relative links and anchors in every Markdown file; full addresses only in the pull request and issue templates |
-| `fork-test.mjs` | `npm run fork-test` | The fork test: a Spanish fork without Lithuanian, built and checked from scratch |
+| `fork-test.mjs` | `npm run fork-test` | The fork test: runs the command blocks of [FORKING.md](FORKING.md) word for word in a fresh copy, then the fork's checks and builds (with and without Lithuanian, at a domain and under a path) |
 | `devices-e2e.mjs` | `npm run devices-e2e` | Browser tests of steps per device and of Try it screens, on test lessons |
 | `sync-e2e.mjs` | `npm run sync-e2e` | Browser tests with the backend on (PocketBase and a fake mail server) |
 | `build-server.mjs` | `npm run build:server` | `server/generated/site.json`: the emails and texts of the backend, per language |
@@ -123,7 +123,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `in-container.sh` | `npm run gate:container` | Runs a command in the pinned image (the reference gate) |
 | `container-link-deps.sh` | (the image's entrypoint) | Links the image's dependencies into the mounted checkout |
 | `gate.sh` | `scripts/gate.sh` | The gate on the bare machine, from a clean `npm ci` |
-| `lib/` | (imported) | Shared helpers: lesson files and git, config, emails, media budget, doc links, dist scans, free ports, `--help` of every tool (`cli.ts`) |
+| `lib/` | (imported) | Shared helpers: lesson files and git, config, emails, media budget, doc links, dist scans, free ports, `--help` of every tool (`cli.ts`), the command blocks of FORKING.md (`fork-steps.mjs`) |
 | `data/` | (read by `setup`) | The data protection authorities of the EU and EEA |
 | `templates/` | (read by `new-lesson`) | The lesson and step templates of each recipe |
 
@@ -260,7 +260,7 @@ routes (`lessons`, `levels`, `where`, `topics`, `start`, `who`) or language code
 
 | Rule | Enforced by |
 |---|---|
-| Nothing language-, brand-, operator- or country-specific in `src/` | fork test (builds a Spanish fork, scans for leaks) |
+| Nothing language-, brand-, operator- or country-specific in `src/` | fork test (follows FORKING.md word for word, builds the Spanish fork, scans for leaks) |
 | `content/en` and `locales/en.json` stay country-neutral (forks copy them) | unit test |
 | Same UI keys in every locale | unit test, `i18n:status` |
 | A published lesson passes the lesson rules | the build itself, `lessons:check` in the gate |

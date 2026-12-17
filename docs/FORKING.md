@@ -7,9 +7,11 @@ yours lives in `site.config.yaml`, `locales/<lang>.json` and `content/<lang>/`.
 **Example:** Lucía, a developer in Spain, wants the site for beginners in Spanish on her own
 domain `pasosfaciles.es`. She keeps English as a second language.
 
-`npm run fork-test` runs steps 2-4 below on every gate run, in a scratch copy, and fails if
-anything of the original deployment (Lithuanian text, our name, operator, domain) shows up in the
-Spanish build. So these steps are known to work.
+This page is a script too: `npm run fork-test` runs every command block of steps 2 and 3 below
+as written (and the optional ones), with Lucía's values, in a clean copy of the repository, and
+nothing else. Then it runs her site's checks (lessons, translations, unit tests, a public build)
+and fails if anything of the original deployment (Lithuanian text, our name, operator, domain)
+shows up in the Spanish site. It is part of the gate, so these steps are checked on every change.
 
 ## The 10 minutes
 
@@ -22,13 +24,17 @@ Spanish build. So these steps are known to work.
   don't need to install browsers.
 
 - [ ] **2. Add Spanish** (1 min)
-  ```bash
-  npm run new-locale -- es --from en
+  ```sh fork-step
+  npm run new-locale -- es --from en --quotes «» --letters aábcdeéfghiíjklmnñoópqrstuúüvwxyz
   ```
   Copies `locales/en.json` → `locales/es.json` and `content/en/` → `content/es/`. Every Spanish
   lesson and page starts as `status: draft`, so nothing untranslated is ever presented as Spanish:
   until Lucía publishes a lesson, learners see the English one with a "not translated yet" note.
   Pictures are copied to `public/media/es/` to start from.
+  `--quotes` are Spanish quotation marks, opening then closing, and `--letters` the Spanish
+  alphabet in small letters; they go into `locales/es.json` (`meta.quotes`, `meta.letters`), and
+  `lessons:check` holds every Spanish lesson to them. Leave the two flags out and `lessons:check`
+  fails until you write both into `locales/es.json` yourself.
 
   Translating comes after the 10 minutes ([below](#after-the-10-minutes-make-it-spanish)); the
   site already works with English text.
@@ -49,7 +55,7 @@ Spanish build. So these steps are known to work.
   | Hosting provider | where the files will be served (it sees visitors' IP addresses): its country, whether it is outside the EEA (then the legal safeguard, e.g. "EU-US Data Privacy Framework"), how long it keeps logs, its privacy notice. `--github-pages` fills in GitHub, Inc. (USA) |
 
   The same without questions (CI, scripts):
-  ```bash
+  ```sh fork-step
   npm run setup -- --yes --name "Pasos Fáciles" --domain pasosfaciles.es --langs es,en \
     --operator-name "Asociación Ejemplo" --operator-address "Calle Mayor 1, 28013 Madrid, España" \
     --operator-email hola@pasosfaciles.es --authority ES --host-name "Hosting Ejemplo S.L." --host-country España
@@ -58,13 +64,29 @@ Spanish build. So these steps are known to work.
   they are true for your host. Until the operator is filled in, `npm run build` (a public build)
   stops; `npm run build:test` (`NOINDEX=true`) makes a hidden test site whose legal pages say
   "test site" instead ([DEPLOY.md](DEPLOY.md#settings-repository--settings--secrets-and-variables--actions)).
+  The other languages' names start from the main one (Pasos Fáciles in English too); give one of
+  its own with `--name-en "Easy Steps"`.
+  A new site starts with `allowUnverified: false`: the three lessons whose button names nobody has
+  read off a real screen yet (`unverified:`) show only their short version until you decide
+  ([below](#after-the-10-minutes-make-it-spanish), point 5).
   Editing `site.config.yaml` by hand instead of `npm run setup`? Change every value above, and set
   `allowUnverified: false`. Upstream's line names upstream's address (`allowUnverified:
-  https://…`), so on your address it already counts as false and `lessons:check` says so; the fork
-  test checks a config copied that way.
-  Lithuanian stays in the tree but is not built (`lt` is not in `locales`). Delete `content/lt/`,
-  `locales/lt.json`, `public/media/lt/` and `public/third-party/lt/` if you like: the gate holds
-  without them (the fork test deletes them too, then runs the unit tests).
+  https://…`), so on your address it already counts as false and `lessons:check` says so.
+
+  No domain yet? Start on GitHub Pages; run `npm run setup` with `--domain` once you have one (the
+  other answers stay):
+  ```sh fork-option
+  npm run setup -- --yes --github-pages lucia/simple-steps
+  ```
+  The site is then at `https://lucia.github.io/simple-steps/`, and its privacy notice names GitHub,
+  Inc. (USA) as the host.
+
+  Lithuanian stays in the tree but is not built (`lt` is not in `locales`), and `lessons:check` and
+  `i18n:status` skip it with one line. Delete it if you like; the gate holds either way (the fork
+  test checks both):
+  ```sh fork-option
+  rm -rf content/lt locales/lt.json public/media/lt public/third-party/lt
+  ```
 
 - [ ] **4. Check** (2 min to start it)
   ```bash
@@ -72,7 +94,8 @@ Spanish build. So these steps are known to work.
   # (needs Podman or Docker; CI uses the same image. Without either: npm run gate)
   ```
   It runs on its own for half an hour or more ([README](../README.md#quick-start)); go on with step 5,
-  CI runs it again before anything goes live.
+  CI runs it again before anything goes live. In your fork the fork test skips itself with one line:
+  it tries these steps on a tree without Spanish, and yours has Spanish now.
 
 - [ ] **5. Go live** (2 min) — push to `main` of your fork:
   1. GitHub → your fork → **Settings → Pages → Source: GitHub Actions** (and **Actions → enable workflows**).
@@ -127,8 +150,9 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    other companies' screenshots go in `public/third-party/es/` with a `.license` file each.
    Lessons 16, 18 and 19 carry `unverified:`: their button names come from help pages, nobody
    signed up to write them. Check them on the real screen in your language and drop the line, or
-   set `allowUnverified:` in `site.config.yaml` to your site's url (or `true`) to publish them with
-   a note (`npm run setup` sets it to `false` for a new site, and `lessons:check` stops them while it is).
+   set `allowUnverified:` in `site.config.yaml` to your site's url (or `true`) to publish their
+   steps with a note (`npm run setup` sets it to `false` for a new site; while it is, they show only
+   their short version, and `lessons:check` lists them as hints).
    Lessons 0, 1, 2, 17, 19 and 20 have screenshots. The others show drawings that every language
    shares: nothing to make, only their `alt:` text to translate. `new-locale` puts the English
    screenshots in your folders as stand-ins; `npm run lessons:check` stops a published lesson that

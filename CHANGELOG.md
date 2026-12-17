@@ -186,6 +186,14 @@ forks should read **Changed** and **Removed** before pulling).
   that hold a fact of one country (`step 8 tip: where to report a scam`). The English template says
   them in general words instead of "Adapt for your country"; a fork rewrites exactly those places
   ([docs/LESSONS.md](docs/LESSONS.md#country-facts)).
+- **The fork test runs docs/FORKING.md word for word (forks: nothing to do).** It used to do
+  things the page did not say (allow unverified lessons, delete Lithuanian, fill in quotation
+  marks), so a fork that followed the page literally failed at `lessons:check`, `i18n:status`, the
+  unit tests and the build. Now `npm run fork-test` runs every command block of the page tagged
+  `sh fork-step` (and the optional `sh fork-option` ones) in a fresh copy with Lucía's values, then
+  the fork's checks and two public builds: with Lithuanian kept at a domain, and without it under a
+  GitHub Pages path. Step 2 now gives the Spanish quotation marks and alphabet. In a fork that has
+  done the steps (`content/es/` is there) the test skips itself with one line.
 - **The English template may not fall behind (forks: nothing to do).** `i18n:status -- --strict`
   (the gate) now also fails while a published lesson of the language forks copy is outdated; that
   language is `templateLocale` in `site.config.yaml` (default `en`). Ten English lessons were behind

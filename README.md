@@ -129,7 +129,7 @@ Codespaces use. Green here means green there. The first run builds the image. A 
 | `npm run lessons:check` | the lesson rules: step kinds, pictures, links, levels, topics, devices, country facts, quotation marks |
 | `npm run i18n:status` | per language: what is missing, a draft or outdated (`--strict`: fails on a published translation without its source, or an outdated one in the template language, English) |
 | `npm run capture -- --lang en --lesson <id>` | step pictures from the real pages ([CAPTURE.md](docs/CAPTURE.md)) |
-| `npm run fork-test` | builds a made-up Spanish fork and fails on anything of ours left in it |
+| `npm run fork-test` | follows [FORKING.md](docs/FORKING.md) word for word in a fresh copy and fails on anything of ours left in the Spanish site |
 | `npm run shots` | the screenshots in `docs/screenshots/` (after `npm run build`) |
 
 </details>
