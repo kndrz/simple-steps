@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/screenshots/readme-hero.webp" alt="Simple Steps: computers, phones and AI, in plain words. Five phone screens: the home page with a big Start here key; a lesson's short version; a step showing claude.ai with the address bar marked; a practice screen to try a search; an everyday drawing that explains a scam. Below: free forever, no ads, no tracking, no accounts needed, fork it for your country." width="900">
+<img src="docs/screenshots/readme-hero.webp" alt="Simple Steps: computers, phones and AI, in plain words. Five phone screens: the home page with a big Start here key; a lesson's short version; a step with a big Open claude.ai key, the way back to the lesson under it, then a picture of the site; a practice screen to try a search; an everyday drawing that explains a scam. Below: free forever, no ads, no tracking, no accounts needed, fork it for your country." width="900">
 
 [![Gate](https://github.com/kndrz/simple-steps/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kndrz/simple-steps/actions/workflows/ci.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
@@ -37,7 +37,7 @@ tracks anyone, and anyone can copy it for their own country and language.
 | **Try it before you do it** | Look-alike practice screens of our own: press the address bar, type a search, skip the ad. A hint is one press away; nothing is scored or stored. |
 | **Explained simply** | One everyday comparison per lesson (a scam is a stranger at your door with a parcel you never ordered), as a wordless drawing or small diagram ([all of them](docs/screenshots/explain-all.png)). |
 | **Start where you are** | Four levels, from first touch to working with AI, and six topics (two more, your device and public services, are ready for their first lessons). "Where do I start?" suggests a level after a few yes/no questions. Nothing is locked ([curriculum](docs/CURRICULUM.md)). |
-| **The lesson stays open** | A step that sends you to a real website has a big key with its address, "Open gmail.com". The site opens in a new tab; Back on a phone brings you to the lesson again. You type an address only on the practice screens. |
+| **The lesson stays open** | A step that sends you to a real website has a big key with its address, "Open gmail.com". The site opens in a new tab, and the lesson keeps its own. Every step done there starts with the way between the two tabs: "Switch to the Google tab: press ⧉ and choose it. Come back the same way: choose this lesson." Back works only right after opening, so the key's step names it once. You type an address only on the practice screens. |
 | **Steps for your device** | Where iPhone and Android differ, the lesson asks once and shows only your steps. The choice lives in the address; nothing is stored. |
 | **Good lessons by construction** | Every step says what it asks (*do*, *read* or *spot*), every lesson follows a proven shape, and each passes four layers of checks before it is published ([how](docs/LESSONS.md#the-four-layers)). |
 | **Made for everyone** | Big text and keys, works on old phones and without JavaScript, WCAG 2.2 AA tested on every change, light and dark. |
