@@ -60,6 +60,15 @@ describe('which step sends the learner away', () => {
     expect(comeBackStep(steps, true)).toBeUndefined();
     expect(comeBackStep(steps.slice(0, 2))).toBeUndefined();
   });
+
+  it('no card where the "Open …" key comes first: on the first step that goes out, or before it', () => {
+    const app = step({ image: { src: 'media/shared/phone/paste.svg' } });
+    const site = { ...step({ text: 'Press **Open gmail.com**.' }), open: 'https://gmail.com' };
+    expect(comeBackStep([site, app])).toBeUndefined();
+    expect(comeBackStep([{ kind: 'do', text: 'Practise here.', open: 'https://gmail.com' }, app])).toBeUndefined();
+    // An app first (the camera, an email app): the card, and later keys change nothing.
+    expect(comeBackStep([app, site])).toBe(1);
+  });
 });
 
 describe('lesson checks', () => {

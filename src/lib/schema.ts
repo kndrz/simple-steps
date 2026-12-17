@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { openProblems } from './open-link.ts';
 
 /** A file under public/, written without a leading slash, e.g. "media/lt/01-email/step-1.webp". */
 const publicPath = z.string().regex(/^(?!\/)(?!https?:)[\w./-]+$/, 'a path inside public/, no leading "/" and no web address');
@@ -274,6 +275,19 @@ export const stepSchema = z.object({
    * such step (src/lib/come-back.ts, docs/LESSONS.md "Doing it on the same device"). Rarely needed.
    */
   away: z.literal(true).optional(),
+  /**
+   * The real website this step sends the learner to: the player shows a big key, "Open gmail.com",
+   * that opens it in a new tab, so the lesson keeps its own tab (src/lib/open-link.ts, docs/LESSONS.md
+   * "Doing it on the same device"). A web address (`https://gmail.com`), or `{url, label}` when the
+   * key should show another address than the url's own. Nobody types an address into the lesson's
+   * address bar: typing addresses is practised on a Try it screen.
+   */
+  open: z
+    .union([z.string(), z.object({ url: z.string(), label: z.string().optional() }).strict()])
+    .superRefine((open, ctx) => {
+      for (const message of openProblems(open)) ctx.addIssue({ code: 'custom', message });
+    })
+    .optional(),
   /**
    * This step teaches how to do a lesson's task on the same phone or computer and come back (lesson
    * 0): the come-back card links here. One step of one lesson per language.

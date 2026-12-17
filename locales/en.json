@@ -145,8 +145,18 @@
   "comeBack": {
     "title": "Doing it on this phone or computer?",
     "text": "Keep this lesson open: do it in a new tab or in the app, then come back here.",
-    "how": "How to open a new tab and come back",
+    "how": "How to come back here",
     "close": "Got it"
+  },
+  "open": {
+    "button": "Open {address}",
+    "back": {
+      "any": "It opens in a new tab, and this lesson stays open.",
+      "android": "It opens in a new tab. To come back, swipe in from the edge or use the back key.",
+      "iphone": "It opens in a new tab. To come back, press ‹ at the bottom left.",
+      "computer": "It opens in a new tab. This lesson stays in its tab at the top."
+    },
+    "how": "Not back here? How to switch tabs"
   },
   "help": {
     "open": "Stuck?",

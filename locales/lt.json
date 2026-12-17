@@ -145,8 +145,18 @@
   "comeBack": {
     "title": "Darote tai šiame telefone ar kompiuteryje?",
     "text": "Šią pamoką palikite atvertą: darykite naujame skirtuke ar programėlėje, tada grįžkite čia.",
-    "how": "Kaip atverti naują skirtuką ir grįžti",
+    "how": "Kaip grįžti čia",
     "close": "Supratau"
+  },
+  "open": {
+    "button": "Atidaryti {address}",
+    "back": {
+      "any": "Atsivers naujame skirtuke, o ši pamoka liks atverta.",
+      "android": "Atsivers naujame skirtuke. Grįšite perbraukę nuo krašto arba grįžimo mygtuku.",
+      "iphone": "Atsivers naujame skirtuke. Grįšite paspaudę ‹ apačioje kairėje.",
+      "computer": "Atsivers naujame skirtuke. Ši pamoka liks savo skirtuke viršuje."
+    },
+    "how": "Negrįžote? Kaip perjungti skirtukus"
   },
   "help": {
     "open": "Įstrigote?",

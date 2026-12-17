@@ -8,6 +8,11 @@
  *   much smaller (never below 160px; less on a short phone, see minPicture). Only while the keys
  *   are stuck to the bottom of a one-column screen; the CSS cap (player.css) is what a browser
  *   without JavaScript gets.
+ * - Phone, a step with the "Open gmail.com" key under its title (src/components/OpenKey.astro): the
+ *   key and its way back come first. When the first line cannot come up even with the picture at
+ *   its smallest, the picture and its zoom key stand whole above the keys instead (the text follows
+ *   them); on a phone too short for that, the picture reaches down to the keys and its zoom key
+ *   waits whole under them, never cut in two.
  * - Phone, a picture with marks: its window (src/lib/crop.ts) takes the shape of the box it gets, so
  *   a lower box shows a wider strip around the same marks instead of a small picture with grey bars.
  * - Any screen: the keys never cut the "I did it" tick in two. A tick that would peek out from
@@ -66,6 +71,7 @@ export function initFit() {
   const nav = document.querySelector<HTMLElement>('.player-nav');
   const text = document.querySelector('.player-body .step-text');
   const media = document.querySelector<HTMLElement>('[data-fit-media]');
+  const openKey = document.querySelector('.player-head [data-open]');
   const tick = document.querySelector<HTMLElement>('[data-did-it]');
 
   // Keys not stuck (a short screen, very big text): they wait at the end, nothing to make room for.
@@ -84,10 +90,18 @@ export function initFit() {
     const oneColumn = media.getBoundingClientRect().bottom <= text.getBoundingClientRect().top + 1;
     if (!picture || !oneColumn) return;
     const height = picture.getBoundingClientRect().height;
+    const smallest = Math.min(minPicture(picture), height);
     const line = firstLineBottom(text);
     const over = line === null ? 0 : line + window.scrollY - keysTop() + AIR;
-    const fitted = over > 0 ? Math.max(Math.min(minPicture(picture), height), Math.floor(height - over)) : Math.floor(height);
-    if (over > 0) media.style.setProperty('--fit', `${fitted}px`);
+    let fitted = over > 0 ? Math.max(smallest, Math.floor(height - over)) : Math.floor(height);
+    if (openKey && over > height - smallest) {
+      const top = picture.getBoundingClientRect().top + window.scrollY;
+      const below = media.getBoundingClientRect().bottom - picture.getBoundingClientRect().bottom; // the zoom key
+      const whole = Math.floor(keysTop() - AIR - below - top);
+      const toKeys = Math.ceil(keysTop() - top);
+      fitted = whole >= smallest ? Math.min(height, whole) : toKeys <= height ? Math.max(smallest, toKeys) : whole;
+    }
+    if (over > 0 || fitted !== Math.floor(height)) media.style.setProperty('--fit', `${fitted}px`);
     if (picture === crop) shapeWindow(crop, fitted);
   };
 

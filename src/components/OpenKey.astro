@@ -1,0 +1,32 @@
+---
+/**
+ * "Open gmail.com" (src/lib/open-link.ts, docs/DESIGN.md "Lesson player"): a big key that opens a
+ * real website in a new tab, so the lesson keeps its own tab, and under it one line on how to come
+ * back. The line is written for the device of the address when the page has one, else for any
+ * device until src/scripts/open-link.ts finds the device (every device's words wait in data-*).
+ * Short, so the key and the way back stand on a phone's first screen with the top of the picture;
+ * "Not back here? How to switch tabs" follows the step's text (src/components/Player.astro).
+ */
+import ExternalLink from '@lucide/astro/icons/external-link';
+import { makeT } from '../lib/i18n';
+import { BACK_FAMILIES, type BackFamily, type OpenLink, openLabel } from '../lib/open-link';
+
+interface Props {
+  open: OpenLink;
+  lang: string;
+  /** The language of the key's words when the lesson is shown in another language (a fallback). */
+  labelLang?: string;
+  /** The device of the page's address, when it has one. */
+  family?: BackFamily;
+}
+const { open, lang, labelLang, family } = Astro.props;
+const t = makeT(lang);
+const lines = Object.fromEntries(BACK_FAMILIES.map((f) => [`data-${f}`, t(`open.back.${f}`)]));
+---
+<div class="open-site" lang={labelLang}>
+  <a class="button button-secondary button-open" href={open.url} target="_blank" rel="noopener" aria-describedby="open-back" data-open>
+    <span>{openLabel(t('open.button'), open.address)}</span>
+    <ExternalLink class="icon" />
+  </a>
+  <p class="open-back" id="open-back" data-open-back data-family={family} {...lines}>{t(`open.back.${family ?? 'any'}`)}</p>
+</div>

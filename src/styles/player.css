@@ -420,6 +420,31 @@ html.has-bottom-keys {
   flex: 1 1 auto;
 }
 
+/* ---- "Open gmail.com": the real website in a new tab (src/components/OpenKey.astro). A key as
+   wide as the text, under the step's title, so it is on the first screen; the way back right under
+   it. Not amber: the amber key stays "I did it, next" (docs/DESIGN.md, "The marker"). ---- */
+.open-site {
+  margin: 0 0 var(--s-4);
+}
+.button-open {
+  width: 100%;
+  max-width: var(--measure);
+}
+.button-open .icon {
+  flex: none;
+}
+.open-back {
+  margin: var(--s-2) 0 0;
+}
+.open-how {
+  margin: 0 0 var(--s-4);
+}
+.open-how a {
+  display: inline-flex; /* alone on its line: a target, 48px tall */
+  align-items: center;
+  min-height: 2.4rem;
+}
+
 /* ---- "I did it": a tick like on a paper list ---- */
 .tick {
   position: relative;
@@ -769,6 +794,20 @@ html.has-bottom-keys {
     padding: 0.2rem 0.7rem;
     font-size: var(--t-body);
     line-height: 1.2;
+  }
+  /* "Open gmail.com" and its way back, tight like the come-back card: the key's words on one line
+     on a 360px phone, the way back in two. */
+  .open-site {
+    margin-bottom: var(--s-3);
+    line-height: 1.4;
+  }
+  .button-open {
+    padding: 0.1rem 0.8rem;
+    gap: 0.4em;
+    font-size: 1.1rem;
+  }
+  .open-back {
+    margin-top: var(--s-1);
   }
   /* Back / Next: 64px keys in a bar no taller than 80px. A long "I did it, next" takes two lines
      inside its key; Back keeps only its arrow when even that does not fit (squeeze.ts). */

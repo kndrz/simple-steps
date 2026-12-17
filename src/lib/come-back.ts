@@ -3,6 +3,9 @@
  * send the learner to another website or app, often on the phone they read the lesson on: typed
  * into the lesson's own address bar, the address takes the lesson away. Lesson 0 teaches a new tab
  * and the way back; the player shows a card once, on the first step that sends the learner out.
+ * A real website has its own key instead, "Open gmail.com" (`open:`, src/lib/open-link.ts): it opens
+ * the site in a new tab, so a lesson whose first such step has one (or an earlier one) has no card.
+ * The card stays for another app (the camera, an email app) and for a website without the key.
  *
  * Which step that is comes from the step's data, the same in every language, so nobody has to
  * remember to switch the card on:
@@ -40,6 +43,8 @@ export interface AwayStep {
   kind: string;
   text: string;
   away?: boolean;
+  /** The step's "Open gmail.com" key (src/lib/open-link.ts): it opens a real website in a new tab. */
+  open?: unknown;
   image?: { src: string };
   video?: { mp4?: string; webm?: string; poster?: string };
 }
@@ -61,9 +66,12 @@ export function goesAway(step: AwayStep): boolean {
 /**
  * The step (1-based) that shows the come-back card: the first one that sends the learner out;
  * undefined when none does. `home` is the lesson that teaches the way back: it never shows the card.
+ * Neither does a lesson whose "Open …" key comes first (on that step or before it): the key opens
+ * the site in a new tab and says how to come back.
  */
 export function comeBackStep(steps: readonly AwayStep[], isHome = false): number | undefined {
   if (isHome) return undefined;
   const i = steps.findIndex(goesAway);
-  return i < 0 ? undefined : i + 1;
+  if (i < 0 || steps.slice(0, i + 1).some((s) => s.open !== undefined)) return undefined;
+  return i + 1;
 }
