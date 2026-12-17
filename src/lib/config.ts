@@ -86,6 +86,8 @@ const configSchema = z
     allowUnverified: z.union([z.boolean(), z.url()]).default(false),
     /** "Start here" asks "Do you have an email?"; each answer opens a lesson. Left out = first lesson. */
     start: z.object({ noEmail: lessonId, hasEmail: lessonId }).optional(),
+    /** One lesson offered on home above the title, for those who came for it (lesson 5, a first AI question). Left out = none. */
+    featured: lessonId.optional(),
   })
   .superRefine((c, ctx) => {
     if (!c.locales.includes(c.defaultLocale)) {

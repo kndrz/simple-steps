@@ -19,6 +19,43 @@
 .home .lead {
   max-width: 30rem;
 }
+/* The featured lesson (site.config.yaml › featured:): a short link above the title, not a second giant key. */
+.home-featured {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.featured-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  max-width: 100%;
+  min-height: var(--target);
+  padding: var(--s-2) var(--s-3);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: var(--r-2);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.featured-link:hover {
+  background: var(--sunken);
+}
+.featured-link .icon {
+  flex: none;
+}
+/* A short phone (the first iPhone SE): the title and "Start here" keep the first screen; the link
+   follows them, before the promises (tests/e2e/fold.spec.ts). */
+@media (max-height: 37.5em) {
+  .home-featured {
+    order: 1;
+  }
+  .home > .promises,
+  .home > .home-more {
+    order: 2;
+  }
+}
 .home-greeting {
   display: flex;
   flex-wrap: wrap;
@@ -109,6 +146,7 @@
  */
 @media (max-width: 33.99em) {
   .home {
+    gap: var(--s-4);
     padding-top: 0;
   }
   [data-home-hero] {

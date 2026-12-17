@@ -3,16 +3,20 @@
  * Home: one giant key, what stays private, and every lesson one press away, level by level in the
  * walking order of the site. New visitors get "Start here"; someone who already began gets
  * "Continue where you stopped" (filled in the browser from the progress on the device).
+ * Above the title, a short link to the lesson `featured:` in site.config.yaml names, for visitors
+ * who came for it (lesson 5, a first question to AI): on the first screen of every phone.
  */
+import ArrowRight from '@lucide/astro/icons/arrow-right';
 import BookOpen from '@lucide/astro/icons/book-open';
 import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
 import Check from '@lucide/astro/icons/check';
 import Signpost from '@lucide/astro/icons/signpost';
 import Base from '../../layouts/Base.astro';
+import GroupIcon from '../../components/GroupIcon.astro';
 import LearnerPictures from '../../components/LearnerPictures.astro';
 import WhoTiles from '../../components/WhoTiles.astro';
 import { loadConfig } from '../../lib/config';
-import { fill, lessonLevelsFor, lessonsFor, whereFor } from '../../lib/content';
+import { fill, groupsFor, lessonLevelsFor, lessonsFor, whereFor } from '../../lib/content';
 import { makeT } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
 import { variantsOf } from '../../lib/progress/devices';
@@ -29,6 +33,9 @@ const levels = await lessonLevelsFor(lang);
 const lessons = await lessonsFor(lang);
 const first = lessons[0];
 const where = (await whereFor(lang)).questions.length > 0;
+// The featured lesson, when this language has it; its track's picture in front of its title.
+const featured = config.featured ? lessons.find((l) => l.slug === config.featured) : undefined;
+const featuredIcon = featured && (await groupsFor(lang)).groups.find((g) => g.id === featured.data.group)?.icon;
 const lessonsHref = localeHref(lang, 'lessons');
 // With a start question configured, "Start here" asks it; otherwise it opens the first lesson.
 const startHref = config.start ? localeHref(lang, 'start') : first ? localeHref(lang, 'lessons', first.slug) : lessonsHref;
@@ -56,6 +63,18 @@ const data = jsonForScript(
       </section>
     </template>
 
+    {/* Outside the hero: lesson 0's pictures show the hero (capture/lib/fingerprint.ts). */}
+    {
+      featured && (
+        <p class="home-featured" data-home-featured>
+          <a class="featured-link" href={localeHref(lang, 'lessons', featured.slug)} lang={featured.fallback ? featured.lang : undefined}>
+            {featuredIcon && <GroupIcon name={featuredIcon} />}
+            <span>{t('home.featured', { title: fill(featured.data.title, featured.lang, featured.source) })}</span>
+            <ArrowRight class="icon icon-dir" />
+          </a>
+        </p>
+      )
+    }
     <div data-home-hero>
       <p class="home-greeting" data-greeting data-text={t('home.greeting', { name: '{name}' })} hidden>
         <span class="home-greeting-picture" data-learner-picture aria-hidden="true"></span>

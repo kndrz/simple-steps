@@ -75,6 +75,10 @@ start:
   noEmail: 01-email
   hasEmail: 05-first-ai-question
 
+# One lesson offered on home above the title, a short link for visitors who came for it (its id;
+# the link shows the lesson's title). Leave it out for none.
+featured: 05-first-ai-question
+
 # Lessons marked unverified: (their button names are not yet read off the real screen) may be
 # published, each page with a short note saying so: false, true, or the url of the site this was
 # decided for (as here). A config copied to another address then counts as false: a new site

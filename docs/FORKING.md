@@ -166,6 +166,10 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
 6. **Progress:** `npm run i18n:status` shows what is still missing, draft or outdated.
 7. **Tell us:** open a "New country" issue upstream so we can link to you.
 
+Home offers one lesson above its title, a short link for visitors who came for it: `featured:` in
+`site.config.yaml` (upstream: lesson 5, a first question to AI; the link shows the lesson's
+title). Name another lesson, or leave the line out for none.
+
 Your own look, if you want one: the logo is `public/favicon.svg`, the colours are the role names in
 `src/styles/tokens.css` (rules and contrast numbers in [DESIGN.md](DESIGN.md)). The drawings in
 `public/media/shared/` (this website's screen, passwords and scams, a generic AI app, a generic

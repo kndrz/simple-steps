@@ -20,6 +20,7 @@
     "title": "Computers, phones and AI, in plain words",
     "lead": "Free lessons for anyone who is just starting. Age and job don't matter: everyone starts somewhere.",
     "start": "Start here",
+    "featured": "Jump straight in: {title}",
     "startHint": "One quick question first. You can skip it.",
     "allLessons": "See all lessons",
     "noAccount": "No account and no password.",

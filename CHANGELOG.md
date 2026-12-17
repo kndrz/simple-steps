@@ -8,6 +8,9 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **A featured lesson on home.** `featured:` in `site.config.yaml` names one lesson; home shows it
+  as a short link above its title ("Jump straight in: Your first question to AI" upstream), on the
+  first screen of a phone. Leave the line out for none. New string `home.featured`.
 - **My progress starts with "Continue where you stopped"** (the lesson and step, as on home), then
   the lessons in three lists: started, finished, not started yet (short rows). New strings
   `progress.listStarted`, `progress.listDone`, `progress.listNew`.

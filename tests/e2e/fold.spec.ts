@@ -254,6 +254,31 @@ test('home on every phone and in every language: the title and the main key ("St
   expect(misses).toEqual([]);
 });
 
+test('home: the featured lesson (site.config.yaml › featured:) is a short link on the first screen of a phone (375x667), in every language', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'phone size');
+  test.skip(!config.featured, 'this site features no lesson');
+  await page.setViewportSize({ width: 375, height: 667 });
+  for (const l of locales) {
+    await page.goto(l === config.defaultLocale ? '' : `${l}/`);
+    await page.evaluate(() => document.fonts.ready);
+    const link = page.locator('[data-home-featured] a');
+    await expect(link, l).toBeInViewport({ ratio: 1 });
+    await expect(link, l).toHaveAttribute('href', new RegExp(`lessons/${config.featured}/$`));
+    await expect(link, l).toContainText(
+      say(l, 'home.featured')
+        .replace(/\{title\}.*/, '')
+        .trim(),
+    );
+    // Above the title, and "Start here" keeps its place on the first screen.
+    expect((await link.boundingBox())!.y).toBeLessThan((await page.locator('h1').boundingBox())!.y);
+    await expect(page.locator('[data-start]'), l).toBeInViewport({ ratio: 1 });
+  }
+  await page.locator('[data-home-featured] a').click();
+  await expect(page).toHaveURL(new RegExp(`lessons/${config.featured}/$`));
+});
+
 test('wide screen 1280x800: the keys never cut the tick; at the end of the step it is in full view', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'one wide screen size');
   test.setTimeout(timeFor(locales.flatMap(stepsOf).length));

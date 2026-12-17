@@ -26,6 +26,8 @@ if (root) {
   const pickerTemplate = $<HTMLTemplateElement>('template[data-who-picker]', root);
   const more = $<HTMLElement>('[data-home-more]', root);
   const promises = $<HTMLElement>('[data-home-promises]', root);
+  // The featured lesson's link above the title (site.config.yaml › featured:), when there is one.
+  const featured = root.querySelector<HTMLElement>('[data-home-featured]');
   const lessons = JSON.parse(document.querySelector('script[data-lessons]')?.textContent || '[]') as LessonInfo[];
   const fillText = (text: string | undefined, vars: Record<string, string | number>) =>
     (text ?? '').replace(/\{(\w+)\}/g, (whole, key: string) => (key in vars ? String(vars[key]) : whole));
@@ -75,6 +77,7 @@ if (root) {
     hero.hidden = false;
     more.hidden = false;
     promises.hidden = false;
+    if (featured) featured.hidden = false;
     greet();
     offerNext();
   };
@@ -84,6 +87,7 @@ if (root) {
     hero.hidden = true;
     more.hidden = true;
     promises.hidden = true;
+    if (featured) featured.hidden = true;
     const picker = must(pickerTemplate.content.firstElementChild, 'the question in its template').cloneNode(true) as HTMLElement;
     promoteHeading(picker);
     root.prepend(picker);

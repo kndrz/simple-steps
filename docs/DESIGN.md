@@ -345,6 +345,11 @@ level by level in the walking order (each level's name links to its page), as pl
 someone who came for one answer is one press away from it. Then a plain "See all lessons" key and
 two links with their icons: "Where do I start?" and "Lessons by level". No pictures: the lessons
 are the content. Without a start question "Start here" opens the first lesson of the level path.
+Above the headline, one lesson may wait as a short link with its track's icon, "Jump straight in:
+Your first question to AI" (`featured:` in `site.config.yaml`, so a fork picks its own): for the
+visitor who came for that one thing, on the first screen of a phone (a test at 375 × 667). It is a
+plain bordered link, not a second amber key; on a short phone (the first iPhone SE) it follows
+"Start here", which keeps the first screen.
 With progress, the giant key becomes "Continue" and says which lesson and step: the step where the
 learner stopped ("You stopped at step 6 of 7"), the furthest one they opened, also when they came
 straight to it by a link and ticked nothing; "Continue from step n" on the lists and the lesson's
