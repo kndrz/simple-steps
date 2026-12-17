@@ -26,7 +26,8 @@ interface Props {
 const { lesson, next, lang, device } = Astro.props;
 const t = makeT(lang);
 const variants = variantsOf(lesson.data);
-const stones = device ? variants?.[device]?.length : variants ? undefined : lesson.data.steps.length;
+/** The steps the stones stand for: the device's own, or every step; none for a lesson with steps per device on the page without a device. */
+const stoneSteps = device ? variants?.[device] : variants ? undefined : lesson.data.steps.map((_, i) => i + 1);
 const nextDevice = deviceForNext(next?.data, device);
 /** "Check yourself": a few questions on a page of their own, when practice.yaml has them. */
 const questions = (await practiceFor(lesson))?.check ?? [];
@@ -39,7 +40,7 @@ const questions = (await practiceFor(lesson))?.check ?? [];
     </svg>
     <p class="lesson-name" lang={lesson.lang}>{fill(lesson.data.title, lesson.lang, lesson.source)}</p>
     <h1>{t('player.lessonDone')}</h1>
-    {stones !== undefined && <Stones total={stones} />}
+    {stoneSteps !== undefined && <Stones total={stoneSteps.length} steps={stoneSteps} />}
     <p class="lead">{t('player.lessonDoneText')}</p>
     {
       questions.length > 0 && (
@@ -70,10 +71,13 @@ const questions = (await practiceFor(lesson))?.check ?? [];
 <script>
   import { must } from '../lib/client/ui';
   import { progressStore, syncInBackground } from '../lib/progress';
+  import { paintStones } from '../scripts/stones';
 
   const main = document.querySelector<HTMLElement>('main[data-finished]');
   if (main) {
-    progressStore().markLessonFinished(must(main.dataset.finished, 'data-finished'));
+    const lesson = must(main.dataset.finished, 'data-finished');
+    progressStore().markLessonFinished(lesson);
+    paintStones(progressStore().get().lessons[lesson]);
     syncInBackground();
   }
 </script>

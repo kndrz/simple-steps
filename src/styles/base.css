@@ -431,7 +431,8 @@ main {
   color: var(--warn-icon);
 }
 
-/* ---- Stones: the path of steps. Done is green with a tick, "now" carries the marker. ---- */
+/* ---- Stones: the path of steps. Ticked is green with a tick, passed (seen, no tick) is a full grey
+   stone, not seen yet is empty, "now" carries the marker (src/components/Stones.astro). ---- */
 .stones {
   --stone: 1.5rem;
   display: flex;
@@ -451,8 +452,16 @@ main {
   background: var(--sunken);
 }
 .stone .icon {
+  display: none;
   width: 0.9rem;
   height: 0.9rem;
+}
+.stone.is-done .icon {
+  display: block;
+}
+.stone.is-passed {
+  border-color: var(--line-strong);
+  background: var(--line-strong);
 }
 .stone.is-done {
   border-color: var(--done);

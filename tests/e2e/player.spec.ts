@@ -121,6 +121,34 @@ test('Back after "I did it, next": the step shows its tick, also when the browse
   await expect(page.getByRole('checkbox', { name: t('player.didIt') })).not.toBeChecked();
 });
 
+test('stones: a tick only on a step ticked "I did it"; a step skipped or read is a grey stone, one not seen is empty', async ({ page }) => {
+  const n = guideStepWith('data-did-it');
+  const stone = (k: number) => page.locator('.player-head [data-stone]').nth(k - 1);
+  // Opened straight on a later step: the steps before were never seen, so none of them has a tick.
+  await page.goto(`${guideUrl}${n + 1}/`);
+  for (let k = 1; k <= n; k++) {
+    await expect(stone(k), `step ${k}`).not.toHaveClass(/is-done/);
+    await expect(stone(k), `step ${k}`).not.toHaveClass(/is-passed/);
+  }
+  // Skip the step to do: on the next step its stone is grey, without a tick.
+  for (let k = 1; k <= n; k++) {
+    await page.goto(`${guideUrl}${k}/`);
+    await goOn(page);
+  }
+  await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
+  await expect(stone(n)).toHaveClass(/is-passed/);
+  await expect(stone(n)).not.toHaveClass(/is-done/);
+  await expect(stone(n).locator('svg')).toBeHidden();
+  for (let k = 1; k < n; k++) await expect(stone(k), `step ${k} (read)`).toHaveClass(/is-passed/);
+  // Ticked with the main key: now it has its tick.
+  await page.goto(`${guideUrl}${n}/`);
+  await mainKey(page).click();
+  await expect(page.locator('main')).toHaveAttribute('data-step', String(n + 1));
+  await expect(stone(n)).toHaveClass(/is-done/);
+  // Small stones (a lesson of up to 8 steps) carry the tick sign itself.
+  if (await stone(n).locator('svg').count()) await expect(stone(n).locator('svg')).toBeVisible();
+});
+
 test('a step to read or spot: the main key is the plain Next', async ({ page }) => {
   for (let n = 1; n <= 3; n++) {
     await page.goto(`${guideUrl}${n}/`);

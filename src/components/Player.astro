@@ -95,7 +95,7 @@ const forward = after === undefined ? t('player.finish') : t('player.next');
         <!-- "Step 3 of 8" above the stones, so the stones keep one row (tests/e2e/fold.spec.ts). -->
         <div class="step-progress" lang={labelLang}>
           <p class="step-count">{t('player.stepOf', { n: position, total })}</p>
-          <Stones total={total} current={position} />
+          <Stones total={total} current={position} steps={list} />
         </div>
         <h1>{f(step.title)}</h1>
       </div>

@@ -26,7 +26,7 @@ Big text and big keys stay: they help everyone, and they are never mentioned as 
 |---|---|---|
 | **The marker** | Amber is used for one thing per screen: the key to press next. It also marks "you are here" (current stone, current menu item, current learner). Nothing else is amber. | Like a highlighter on a paper manual: the eye finds the next action without reading. |
 | **Keys** | Everything you can press has a dark outline and a thick bottom edge, and sinks when pressed. Nothing else has them. | One sign for "this can be pressed", learned once on the first screen. No hover is needed to find out. |
-| **Stones** | Steps are a path of round stones: done = green with a tick, now = bigger, amber, with the number, to come = hollow. Always next to the words "Step 3 of 8". | Shows how far it is without a percentage, and never by colour alone. |
+| **Stones** | Steps are a path of round stones: ticked "I did it" = green with a tick, passed (read, or skipped) = full grey, now = bigger, amber, with the number, not seen yet = hollow. Always next to the words "Step 3 of 8". | Shows how far it is without a percentage, and never by colour alone. A tick only where the learner ticked: opened on step 6, steps 1 to 5 are hollow. |
 
 Tone: a sturdy everyday tool, the kind you would keep in a workshop. Amber on near-black ink
 (the colours of a tape measure or a warning label), warm grey paper, plain words, nothing cute.
@@ -265,8 +265,14 @@ word next to them is the name.
 - Wide screens: picture left, words and keys right, so a step fits without scrolling. A Try it step
   has its title across the top, the practice screen under it on the left.
 
-**End of lesson:** one green tick that draws once, all stones green, one plain sentence, and one
-amber key to the next lesson. No confetti, no sound, no score.
+- The stones show what the learner did, not where they are: a tick only on a step they ticked, a
+  full grey stone on one they read or skipped, an empty one on a step they never opened (lesson 0
+  says so on its tick step). The page is built without the learner, so it draws every stone before
+  "now" grey; `src/scripts/stones.ts` paints them from the saved progress (`tests/e2e/player.spec.ts`).
+
+**End of lesson:** one green tick that draws once, the stones as the learner left them (ticked
+green, the rest grey or empty), one plain sentence, and one amber key to the next lesson. No
+confetti, no sound, no score.
 
 **Lesson, first page** (`/lessons/<id>/`): the answer first. Above the title one small row says
 where it sits: its topic (a link to it in the list by topic) and "Level: Everyday" (a link to the
