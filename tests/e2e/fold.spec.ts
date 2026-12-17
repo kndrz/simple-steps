@@ -22,9 +22,17 @@ const others = locales.filter((l) => l !== config.defaultLocale);
 const inLocale = (l: string) => (p: string) =>
   l === config.defaultLocale ? !others.some((o) => p.startsWith(`${o}/`)) : p.startsWith(`${l}/`);
 const pages = builtPages();
-/** Every step page (lessons/<id>/<n>/, lessons/<id>/<device>/<n>/) of one language. */
-const stepsOf = (l: string) => pages.filter((p) => /lessons\/[^/]+\/(?:[^/]+\/)?\d+\/$/.test(p)).filter(inLocale(l));
 const html = (p: string) => `dist/${p}index.html`;
+/**
+ * Every step page (lessons/<id>/<n>/, lessons/<id>/<device>/<n>/) of one language. Not the
+ * "Which device do you have?" page a step without a device shows when it differs by device
+ * (lesson 0's new tab): no player there, its device versions are the steps.
+ */
+const stepsOf = (l: string) =>
+  pages
+    .filter((p) => /lessons\/[^/]+\/(?:[^/]+\/)?\d+\/$/.test(p))
+    .filter(inLocale(l))
+    .filter((p) => !readFileSync(html(p), 'utf8').includes('data-device-question'));
 /** True when the step's page has the come-back card (it shows until the learner closes it). */
 const hasCard = (p: string) => readFileSync(html(p), 'utf8').includes('data-come-back');
 /** localStorage: the come-back card was closed with "Got it" (src/scripts/come-back.ts). */
