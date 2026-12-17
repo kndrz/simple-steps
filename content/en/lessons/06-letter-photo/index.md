@@ -9,7 +9,7 @@
 # report a scam (police, national cyber security centre) and the phone number.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, rev: cbdc950}
+translatedFrom: {lang: lt, rev: a742589}
 countryChecked: [step 6 tip]
 order: 6
 group: life

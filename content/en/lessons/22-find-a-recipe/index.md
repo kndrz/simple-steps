@@ -6,7 +6,7 @@
 # step 4, practice.yaml). Every picture is a drawing shared by all languages (media/shared/search/).
 id: 22-find-a-recipe
 status: published
-translatedFrom: {lang: lt, rev: e1c2472}
+translatedFrom: {lang: lt, rev: 6b904b5}
 order: 22
 group: internet
 title: Find a recipe on the internet
