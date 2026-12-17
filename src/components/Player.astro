@@ -25,6 +25,7 @@ import WayBack from './WayBack.astro';
 import WayBackHow from './WayBackHow.astro';
 import ZoomDialog from './ZoomDialog.astro';
 import { comeBackStep, wayBackLines } from '../lib/come-back';
+import { loadConfig } from '../lib/config';
 import { backFamily, openLink } from '../lib/open-link';
 import { fill, practiceFor, renderInline, renderMarkdown, type LocalizedLesson, wayBackPictures } from '../lib/content';
 import { makeT } from '../lib/i18n';
@@ -100,10 +101,15 @@ const family = backFamily(device);
 const wayBack = wayBackLines(learnerSteps, isHome)[position - 1];
 const wayBackHow = !isHome && (open || wayBack || comeBack) ? await wayBackPictures(lang) : undefined;
 const shortcuts = (family ? [family] : (['android', 'iphone'] as const)).filter((f) => f !== 'computer');
+/** The tab's name, so the lesson's tab is found in a list of tabs: "Simple Steps · 3/8 Create an email address". */
+const config = loadConfig();
+const siteName = config.siteName[lang] ?? config.siteName[config.defaultLocale] ?? '';
+const tabTitle = t('player.tabTitle', { site: siteName, n: position, total, lesson: f(lesson.data.title) });
 ---
 <Base
   lang={lang}
-  title={`${f(step.title)} (${t('player.stepOf', { n: position, total })})`}
+  title={tabTitle}
+  bareTitle
   contentLang={lesson.lang}
   kind="player"
   mainAttrs={{ 'data-lesson': lesson.slug, 'data-step': n, ...(device ? { 'data-device': device } : {}) }}

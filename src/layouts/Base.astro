@@ -37,6 +37,8 @@ interface Props {
   status?: string;
   /** A page that is not part of one language's pages (the 404 page): the language switch offers each home. */
   outsideLocales?: boolean;
+  /** The title is whole as it is (a lesson step: "Simple Steps · 3/8 …", the site's name first): no " – Simple Steps" after it. */
+  bareTitle?: boolean;
   /**
    * The page search engines should show instead of this one (its own address when left out), e.g.
    * a lesson's first page for the first page of one device. The language switch stays on this page.
@@ -55,11 +57,12 @@ const {
   status,
   outsideLocales = false,
   canonical = Astro.url.pathname,
+  bareTitle = false,
 } = Astro.props;
 const config = loadConfig();
 const t = makeT(lang);
 const siteName = config.siteName[lang] ?? config.siteName[config.defaultLocale];
-const pageTitle = title === siteName ? title : `${title} – ${siteName}`;
+const pageTitle = bareTitle || title === siteName ? title : `${title} – ${siteName}`;
 
 // The same page in the other languages: swap the language part of the path (the default
 // language has none, src/lib/locale-path.ts).

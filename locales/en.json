@@ -115,6 +115,7 @@
     "here": "You were here last time"
   },
   "player": {
+    "tabTitle": "{site} · {n}/{total} {lesson}",
     "stepOf": "Step\u00a0{n} of\u00a0{total}",
     "back": "Back",
     "next": "Next",
