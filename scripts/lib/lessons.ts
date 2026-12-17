@@ -122,8 +122,9 @@ export function setFrontMatter(
   let anchor = after;
   for (const [key, value] of Object.entries(fields)) {
     const node = doc.createNode(value, { aliasDuplicateObjects: false });
-    if (options.flow?.includes(key) && isCollection(node)) node.flow = true;
     const old = doc.get(key, true);
+    // On one line when asked, or when it was on one line (`translatedFrom: {lang: lt, rev: …}` stays so).
+    if ((options.flow?.includes(key) || (isCollection(old) && old.flow)) && isCollection(node)) node.flow = true;
     if (isScalar(old) && isScalar(node)) old.value = node.value;
     else if (doc.has(key)) doc.set(key, node);
     else {

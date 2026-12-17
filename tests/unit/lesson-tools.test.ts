@@ -410,6 +410,15 @@ describe('front matter helpers', () => {
     );
   });
 
+  it('setFrontMatter: a value written on one line stays on one line (--mark keeps translatedFrom so)', () => {
+    const text = '---\nid: 01-a\ntranslatedFrom: {lang: lt, rev: abc1234}\ntitle: A\n---\n';
+    expect(setFrontMatter(text, { translatedFrom: { lang: 'lt', rev: 'def5678' } })).toBe(
+      '---\nid: 01-a\ntranslatedFrom: {lang: lt, rev: def5678}\ntitle: A\n---\n',
+    );
+    const block = '---\nid: 01-a\ntranslatedFrom:\n  lang: lt\n  rev: abc1234\n---\n';
+    expect(setFrontMatter(block, { translatedFrom: { lang: 'lt', rev: 'def5678' } })).toBe(block.replace('abc1234', 'def5678'));
+  });
+
   it('translatableText ignores what translators do not translate', () => {
     const a = { title: 'T', status: 'draft', order: 1, steps: [{ title: 's', text: 'x', image: { src: 'a', alt: 'b' } }] };
     const b = { ...a, status: 'published', order: 3, steps: [{ title: 's', text: 'x', image: { src: 'z', alt: 'b' } }] };
