@@ -124,6 +124,9 @@ if (head && objects) {
 git('add', '-A');
 git('commit', '-qm', 'fork', '--allow-empty');
 if (!head || !objects) writeFileSync(join(work, '.git/shallow'), `${git('rev-parse', 'HEAD')}\n`);
+// Without the whole history the fork's i18n:status --strict cannot check a stamp that needs it (a
+// real fork is a whole clone): only then does the copy's gate let those through, as a shallow clone may.
+const shallowCopy = existsSync(join(work, '.git/shallow'));
 symlinkSync(join(root, 'node_modules'), join(work, 'node_modules'), 'dir');
 
 const env = { ...process.env };
@@ -174,7 +177,7 @@ for (const name of sameInFork) {
 /** The fork's gate, the parts that read what the fork changed. */
 function forkGate(when) {
   const checked = check(`lessons:check (${when})`, [join(work, 'scripts/lessons-check.ts'), '--quiet']);
-  check(`i18n:status --strict (${when})`, [join(work, 'scripts/i18n-status.ts'), '--strict']);
+  check(`i18n:status --strict (${when})`, [join(work, 'scripts/i18n-status.ts'), '--strict', ...(shallowCopy ? ['--allow-shallow'] : [])]);
   check(`unit tests (${when})`, [
     join(root, 'node_modules/vitest/vitest.mjs'),
     'run',
