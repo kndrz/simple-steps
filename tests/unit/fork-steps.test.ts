@@ -40,7 +40,9 @@ describe('docs/FORKING.md', () => {
 
   it('its steps add a language from the English template, then set the site up without questions', () => {
     expect(steps).toEqual([
-      expect.stringMatching(/^npm run new-locale -- es --from en --quotes \S+ --letters \S+$/),
+      expect.stringMatching(
+        /^npm run new-locale -- es --from en --quotes \S+ --letters \S+ \\\n {2}--position-words "[^"]+" \\\n {2}--control-words "[^"]+" \\\n {2}--address-words "[^"]+" \\\n {2}--type-words "[^"]+" \\\n {2}--app-words "[^"]+" \\\n {2}--go-words "[^"]+"$/,
+      ),
       expect.stringMatching(/^npm run setup -- --yes /),
     ]);
   });
@@ -107,8 +109,9 @@ describe('README.md', () => {
     const commands = shellCommands(readme, '## Bring it to your country');
     const documented = new Set(shellCommands(forking));
     for (const command of commands) expect(documented, `README.md: ${command}`).toContain(command);
-    // The new language as the fork test runs it (with its quotation marks and alphabet).
+    // The new language as the fork test runs it (with its quotation marks, alphabet and words).
     const step = forkBlocks(forking).find((b) => b.tag === 'fork-step' && b.code.startsWith('npm run new-locale'));
-    if (commands.some((c) => c.startsWith('npm run new-locale'))) expect(commands).toContain(step?.code);
+    const asRead = step?.code.replace(/\\\n\s*/g, '').replace(/\s+/g, ' ');
+    if (commands.some((c) => c.startsWith('npm run new-locale'))) expect(commands).toContain(asRead);
   });
 });

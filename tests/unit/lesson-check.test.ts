@@ -12,6 +12,8 @@ import {
   linkTargets,
   allowUnverifiedProblem,
   localeMetaProblems,
+  META_WORDS,
+  openWordsOf,
   placedControls,
   positionWordsOf,
   quoteProblem,
@@ -893,18 +895,63 @@ describe('lesson checks', () => {
   });
 
   it('meta.quotes and meta.letters: two marks, an alphabet of small letters; never empty', () => {
-    expect(localeMetaProblems({ quotes: '“”', letters: 'abcdefghijklmnopqrstuvwxyz' })).toEqual([]);
-    expect(localeMetaProblems({ quotes: '„“', letters: 'aąbcčdeęėfghiįyjklmnoprsštuųūvzž' })).toEqual([]);
-    expect(localeMetaProblems({ quotes: '«»', letters: 'абвгд' })).toEqual([]);
-    for (const meta of [undefined, {}, { quotes: '', letters: '' }, { quotes: '"', letters: 'ab c' }, { quotes: 'ab', letters: 'aA' }]) {
+    const words = Object.fromEntries(Object.keys(META_WORDS).map((k) => [k, 'x']));
+    expect(localeMetaProblems({ ...words, quotes: '“”', letters: 'abcdefghijklmnopqrstuvwxyz' })).toEqual([]);
+    expect(localeMetaProblems({ ...words, quotes: '„“', letters: 'aąbcčdeęėfghiįyjklmnoprsštuųūvzž' })).toEqual([]);
+    expect(localeMetaProblems({ ...words, quotes: '«»', letters: 'абвгд' })).toEqual([]);
+    for (const meta of [{}, { quotes: '', letters: '' }, { quotes: '"', letters: 'ab c' }, { quotes: 'ab', letters: 'aA' }]) {
       expect(
-        localeMetaProblems(meta).map((p) => p.split(' ')[0]),
+        localeMetaProblems({ ...words, ...meta }).map((p) => p.split(' ')[0]),
         JSON.stringify(meta),
       ).toEqual(['meta.quotes', 'meta.letters']);
     }
-    expect(localeMetaProblems({ quotes: '“”', letters: 'abca' })).toHaveLength(1);
+    expect(localeMetaProblems({ ...words, quotes: '“”', letters: 'abca' })).toHaveLength(1);
     // Every language of the site has its own.
-    for (const [lang, strings] of Object.entries(localeFiles)) expect(localeMetaProblems(strings.meta as object), lang).toEqual([]);
+    for (const [lang, strings] of Object.entries(localeFiles))
+      expect(localeMetaProblems(strings.meta as Record<string, unknown>), lang).toEqual([]);
+  });
+
+  it("meta word lists: never empty, and in a new language never the template's words (a de copy of en)", () => {
+    const en = localeFiles.en!.meta as Record<string, string>;
+    const lists = Object.keys(META_WORDS).map((k) => `meta.${k}`);
+    const marks = { quotes: '„“', letters: 'abcdefghijklmnopqrstuvwxyzäöüß' };
+    const copy = { lang: 'de', template: 'en', templateMeta: en };
+    // new-locale leaves them empty: every list is an error until the translator writes it.
+    const blank = Object.fromEntries(Object.keys(META_WORDS).map((k) => [k, '']));
+    expect(localeMetaProblems({ ...marks, ...blank }, copy).map((p) => p.split(' ')[0])).toEqual(lists);
+    expect(localeMetaProblems({ ...marks, ...blank }, copy)[0]).toMatch(
+      /^meta\.positionWords is empty: write your language's words for where/,
+    );
+    // Copied from English (what new-locale did before): each list is English, never German.
+    const copied = localeMetaProblems({ ...en, ...marks }, copy);
+    expect(copied.map((p) => p.split(' ')[0])).toEqual(lists);
+    expect(copied[0]).toMatch(/^meta\.positionWords is the en words \("at the top, /);
+    // The same words in another order or case are still the template's.
+    expect(localeMetaProblems({ ...en, ...marks, goWords: 'Visit, open, go to' }, copy).join()).toMatch(/meta\.goWords is the en words/);
+    const german = {
+      ...marks,
+      positionWords: 'oben, unten, links, rechts, oben links, oben rechts, unten links, unten rechts',
+      controlWords: 'adressleiste, tab*, **zurück**',
+      addressWords: 'adressleiste, webadresse, internetadresse',
+      typeWords: 'geben sie, gib, tipp*, drück*, schreib*',
+      appWords: 'sms, textnachricht*, benachrichtigung*',
+      goWords: 'öffn*, geh* zu, besuch*',
+    };
+    expect(localeMetaProblems(german, copy)).toEqual([]);
+    // The template itself is not compared with itself; English beside English (en-GB) may share words.
+    expect(localeMetaProblems(en)).toEqual([]);
+    expect(localeMetaProblems(en, { lang: 'en-GB', template: 'en', templateMeta: en })).toEqual([]);
+
+    // Why: with English words the rule open says nothing about a German tip that sends the learner
+    // to type an address into the lesson's own tab; with German words it does.
+    const tip = 'Geben Sie example.org in die Adresszeile ein.';
+    const issues = (meta: Record<string, string>) =>
+      checkLesson(
+        { lang: 'de', folder: '01-x', lesson: lesson({}, { tip }), body: '' },
+        { ...ctx, openWords: () => openWordsOf({ meta, open: { button: '{address} öffnen' } }) },
+      ).filter((i) => i.rule === 'open');
+    expect(issues({ ...en, ...marks })).toEqual([]);
+    expect(issues(german).map((i) => [i.level, i.where])).toEqual([['error', 'step 1 › tip']]);
   });
 
   it('a short version gives a screen word copied from another language its own word in brackets (meta.letters)', () => {

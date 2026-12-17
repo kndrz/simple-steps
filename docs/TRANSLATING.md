@@ -9,6 +9,11 @@ npm run new-locale -- es --from en     # copies locales/en.json and content/en/ 
 npm run i18n:status                    # per language: what is missing, draft or outdated
 ```
 
+`new-locale` leaves the language's own marks and words empty in `locales/es.json` (`meta.quotes`,
+`meta.letters` and six word lists): `lessons:check` fails until you write them
+([The site's own words](#the-sites-own-words)), or give them as flags
+([FORKING.md](FORKING.md#the-10-minutes), step 2).
+
 ## Files
 
 | File | What | Notes |
@@ -51,6 +56,35 @@ What a learner reads about where a lesson sits comes from four places
 **Never translate an id:** `id:` in these files, and in a lesson `level:`, `ai-stage:`, `group:`,
 `teaches:`, `uses:`, `platforms:` and a step's `only:`. They are the same in every language;
 `lessons:check` reports a lesson whose ids differ from the original.
+
+## The site's own words
+
+`locales/<lang>.json` holds every word of the site that is not in a lesson. Most of it is plain
+translation; the groups below need a closer look, because they line up with something else or the
+lesson checks read them.
+
+**`meta`: the language itself.** The lesson checks hold every lesson of the language to these;
+`new-locale` leaves them empty, and `lessons:check` fails until each is written (a list copied
+from English is an error too: English words never match a sentence in your language, so the rules
+that read them would say nothing).
+
+| Key | What to write | English | Lithuanian |
+|---|---|---|---|
+| `quotes` | the two quotation marks, opening then closing | `“”` | `„“` |
+| `letters` | the alphabet in small letters, each once | `abc…z` | `aąbcčd…ž` |
+| `positionWords` | where a control is on the screen | at the top, top left, on the right … | viršuje, kairėje, viršutin* … |
+| `controlWords` | the browser's controls; `**back**` only in bold | address bar, tab, tabs, \*\*back\*\* | adreso eilut\*, skirtuk\*, \*\*atgal\*\* |
+| `addressWords` | the address bar and a web address | address bar, web address | adreso eilut\*, interneto adres\* |
+| `typeWords` | typing and pressing | type, enter, press, tap, write | įrašyk\*, įvesk\*, paspausk\* … |
+| `appWords` | a message from another app | text message, sms, notification\* | sms, pranešim\* |
+| `goWords` | going to a place | open, go to, visit | atidaryk\*, eik\*, apsilank\* … |
+
+The lists are comma-separated, in small letters. A word ending in `*` is a stem (`skirtuk*`:
+skirtukas, skirtuke, skirtukų), so one entry covers every ending your language adds; a word in
+`**…**` counts only when a lesson writes it in bold (the screen word **Back**, not "go back").
+Write the forms your lessons use: the polite command ("escriba", "pulse") as well as the plain one.
+The rules that read them: `position` and `control` (where a browser's control is), `open` (an
+address typed into the lesson's own tab), `come-back` (a text message: the step says `away:`).
 
 ## Writing for beginners of any age
 

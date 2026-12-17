@@ -67,13 +67,7 @@ export interface OpenWords {
 
 /** The words of a locale file (its meta and open.button), or undefined when it lacks one of them. */
 export function openWordsOf(locale: { meta?: Record<string, unknown>; open?: { button?: unknown } } | undefined): OpenWords | undefined {
-  const list = (v: unknown) =>
-    typeof v === 'string'
-      ? v
-          .split(',')
-          .map((w) => w.trim().toLowerCase())
-          .filter(Boolean)
-      : [];
+  const list = metaWordList;
   const address = list(locale?.meta?.addressWords);
   const type = list(locale?.meta?.typeWords);
   const go = list(locale?.meta?.goWords);
@@ -129,13 +123,7 @@ export interface PositionWords {
 
 /** The two lists of a locale file's meta, or undefined when it has none (a hint nobody can give). */
 export function positionWordsOf(meta: Record<string, unknown> | undefined): PositionWords | undefined {
-  const list = (v: unknown) =>
-    typeof v === 'string'
-      ? v
-          .split(',')
-          .map((w) => w.trim().toLowerCase())
-          .filter(Boolean)
-      : [];
+  const list = metaWordList;
   const where = list(meta?.positionWords);
   const controls = list(meta?.controlWords);
   return where.length && controls.length ? { where, controls } : undefined;
@@ -353,14 +341,48 @@ export function quoteProblem(value: string, quotes: string): string | undefined 
 }
 
 /**
+ * The word lists of a locale's `meta` that lesson rules read, and what each one holds: comma-separated,
+ * small letters, a word ending in * is a stem, one in ** counts only in bold (PositionWords, OpenWords).
+ * Copied from another language, a list never matches a lesson's words, so its rules (`position`,
+ * `control`, `open`, `come-back`, `way-back`) would say nothing about the new language.
+ */
+export const META_WORDS = {
+  positionWords: 'where a control is on the screen ("at the top", "top left")',
+  controlWords: 'the browser\'s controls ("address bar", "tab", "**back**")',
+  addressWords: 'the address bar and a web address ("address bar", "web address")',
+  typeWords: 'typing and pressing ("type", "enter", "press")',
+  appWords: 'a message from another app ("text message", "sms", "notification*")',
+  goWords: 'going to a place ("open", "go to", "visit")',
+} as const;
+export type MetaWordList = keyof typeof META_WORDS;
+
+/** A word list of a locale's meta as the rules read it: trimmed, small letters, no empty words. */
+export const metaWordList = (v: unknown): string[] =>
+  typeof v === 'string'
+    ? v
+        .split(',')
+        .map((w) => w.trim().toLowerCase())
+        .filter(Boolean)
+    : [];
+
+/** The language of a code without its region: pt-BR → pt. */
+const baseLang = (lang: string) => lang.toLowerCase().split('-')[0] ?? lang;
+
+/**
  * What is wrong with the `meta` of locales/<lang>.json for the lesson checks, which hold every
  * lesson of the language to it: `quotes`, its two quotation marks (opening, then closing: “” in
- * English, „“ in Lithuanian, «» in Spanish), and `letters`, its alphabet in small letters (the
- * short-version rule needs the letters English lacks). new-locale leaves both empty for the
- * translator to fill: copied from the source language, the checks would hold the new language to
- * the source's marks, or (letters a to z) skip it without a word.
+ * English, „“ in Lithuanian, «» in Spanish), `letters`, its alphabet in small letters (the
+ * short-version rule needs the letters English lacks), and the word lists of META_WORDS, never empty.
+ * new-locale leaves them all empty for the translator to fill: copied from the source language, the
+ * checks would hold the new language to the source's marks, or (letters a to z, English words) skip
+ * it without a word. `copy`: the language is not the template forks copy (templateLocale, en), so a
+ * word list equal to the template's is one nobody translated (unless both are the same language,
+ * en-GB beside en).
  */
-export function localeMetaProblems(meta: { quotes?: unknown; letters?: unknown } | undefined): string[] {
+export function localeMetaProblems(
+  meta: Record<string, unknown> | undefined,
+  copy?: { lang: string; template: string; templateMeta?: Record<string, unknown> },
+): string[] {
   const problems: string[] = [];
   const quotes = typeof meta?.quotes === 'string' ? [...meta.quotes] : [];
   if (quotes.length !== 2 || quotes.some((c) => /[\p{L}\p{N}\s]/u.test(c))) {
@@ -374,6 +396,18 @@ export function localeMetaProblems(meta: { quotes?: unknown; letters?: unknown }
     problems.push(
       `meta.letters is "${typeof meta?.letters === 'string' ? meta.letters : ''}": write the language's alphabet in small letters, each once (English: "abcdefghijklmnopqrstuvwxyz")`,
     );
+  }
+  const translated = copy && baseLang(copy.lang) !== baseLang(copy.template);
+  for (const [key, what] of Object.entries(META_WORDS) as [MetaWordList, string][]) {
+    const words = metaWordList(meta?.[key]);
+    const help = `comma-separated, small letters, a * ends a stem (docs/TRANSLATING.md#the-sites-own-words)`;
+    if (!words.length) {
+      problems.push(`meta.${key} is empty: write your language's words for ${what}, ${help}`);
+    } else if (translated && [...words].sort().join() === metaWordList(copy.templateMeta?.[key]).sort().join()) {
+      problems.push(
+        `meta.${key} is the ${copy.template} words ("${words.join(', ')}"): write ${copy.lang}'s own words for ${what}, ${help}; ${copy.template} words never match a ${copy.lang} lesson, so the rules that read them say nothing`,
+      );
+    }
   }
   return problems;
 }

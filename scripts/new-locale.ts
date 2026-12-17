@@ -3,13 +3,17 @@
  * Add a language by copying an existing one (English is the template forks start from):
  *
  *   npm run new-locale -- es --from en
- *   npm run new-locale -- es --from en --quotes «» --letters aábcdeéfghiíjklmnñoópqrstuúüvwxyz
+ *   npm run new-locale -- es --from en --quotes «» --letters aábcdeéfghiíjklmnñoópqrstuúüvwxyz \
+ *     --position-words "arriba, abajo, …" --control-words … --address-words … --type-words … \
+ *     --app-words … --go-words …
  *
  * - locales/es.json from locales/en.json, with meta.langName ("Español") and meta.dir filled in,
  *   and meta.quotes and meta.letters as given by --quotes (the language's quotation marks, opening
- *   then closing) and --letters (its alphabet in small letters), or left empty: the translator
+ *   then closing) and --letters (its alphabet in small letters), and the word lists the lesson
+ *   rules read (meta.positionWords, controlWords, addressWords, typeWords, appWords, goWords:
+ *   --position-words …, docs/TRANSLATING.md "The site's own words"), or left empty: the translator
  *   writes the language's own (lessons:check fails until then; copied, the checks would hold Spanish
- *   to English marks);
+ *   to English marks, and English words never match a Spanish lesson, so their rules say nothing);
  * - content/es/ from content/en/: every lesson becomes `status: draft` with
  *   `translatedFrom: { lang: en, source: <blob id>, practice: <blob id> }` (the English text it starts
  *   from, i18n:status) and no `countryChecked:` (the translator checks
@@ -27,7 +31,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { localeMetaProblems } from '../src/lib/lesson-check.ts';
+import { localeMetaProblems, META_WORDS, type MetaWordList, metaWordList } from '../src/lib/lesson-check.ts';
 import { lessonIds, LOCALE_CODE, NAME_FILES, readLesson, setFrontMatter, stampOf } from './lib/lessons.ts';
 import { answerHelp } from './lib/cli.ts';
 
@@ -78,18 +82,30 @@ export interface NewLocaleResult {
   copiedMedia: string[];
 }
 
-/** The language's own quotation marks and alphabet (meta.quotes, meta.letters); empty when not given. */
-export interface LocaleMeta {
+/** The language's own quotation marks, alphabet and word lists (meta.quotes, meta.letters, META_WORDS); empty when not given. */
+export interface LocaleMeta extends Partial<Record<MetaWordList, string>> {
   quotes?: string;
   letters?: string;
 }
+
+/** The word lists as command-line flags: positionWords ↔ --position-words. */
+export const WORD_FLAGS = Object.fromEntries(
+  Object.keys(META_WORDS).map((key) => [key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`), key]),
+) as Record<string, MetaWordList>;
 
 export function newLocale(lang: string, from = 'en', root = '.', meta: LocaleMeta = {}): NewLocaleResult {
   if (!LOCALE_CODE.test(lang)) throw new Error(`"${lang}" is not a language code like "es" or "pt-BR"`);
   if (lang === from) throw new Error('the new language and --from are the same');
   // A value given must be right (the same rule as lessons:check); one left out stays empty.
-  const given = localeMetaProblems({ quotes: meta.quotes ?? '«»', letters: meta.letters ?? 'a' });
-  if (given.length) throw new Error(`${given.map((p) => p.replace(/^meta\.(\w+)/, '--$1')).join('; ')}: nothing changed`);
+  const flagOf = (key: string) => key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+  const given = localeMetaProblems({ quotes: meta.quotes ?? '«»', letters: meta.letters ?? 'a' }).filter((p) =>
+    /^meta\.(quotes|letters) /.test(p),
+  );
+  for (const key of Object.keys(META_WORDS) as MetaWordList[]) {
+    if (meta[key] !== undefined && !metaWordList(meta[key]).length) given.push(`meta.${key} is empty: give the words, comma-separated`);
+  }
+  if (given.length)
+    throw new Error(`${given.map((p) => p.replace(/^meta\.(\w+)/, (_, k: string) => `--${flagOf(k)}`)).join('; ')}: nothing changed`);
   const at = (...p: string[]) => join(root, ...p);
   if (!existsSync(at('locales', `${from}.json`)) || !existsSync(at('content', from))) {
     throw new Error(`no locales/${from}.json or content/${from}/ to copy from`);
@@ -105,6 +121,8 @@ export function newLocale(lang: string, from = 'en', root = '.', meta: LocaleMet
   // Quotation marks and alphabet: the translator's, never the source's (see the top).
   ui = setMetaString(ui, 'quotes', meta.quotes ?? '');
   ui = setMetaString(ui, 'letters', meta.letters ?? '');
+  // The words the lesson rules look for: the translator's too (an English list never matches Spanish).
+  for (const key of Object.keys(META_WORDS) as MetaWordList[]) ui = setMetaString(ui, key, meta[key] ?? '');
   writeFileSync(at('locales', `${lang}.json`), ui);
 
   // Content: everything, then lessons become drafts that remember their source.
@@ -152,11 +170,26 @@ function main() {
   answerHelp(import.meta.url);
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { from: { type: 'string', default: 'en' }, quotes: { type: 'string' }, letters: { type: 'string' } },
+    options: {
+      from: { type: 'string', default: 'en' },
+      quotes: { type: 'string' },
+      letters: { type: 'string' },
+      ...Object.fromEntries(Object.keys(WORD_FLAGS).map((flag) => [flag, { type: 'string' as const }])),
+    },
   });
   const lang = positionals[0];
-  if (!lang) throw new Error('usage: npm run new-locale -- <lang> [--from en] [--quotes «»] [--letters abc…]');
-  const r = newLocale(lang, values.from, '.', { quotes: values.quotes, letters: values.letters });
+  if (!lang) {
+    throw new Error(
+      `usage: npm run new-locale -- <lang> [--from en] [--quotes «»] [--letters abc…] ${Object.keys(WORD_FLAGS)
+        .map((f) => `[--${f} "a, b*"]`)
+        .join(' ')}`,
+    );
+  }
+  const words = Object.fromEntries(
+    Object.entries(WORD_FLAGS).map(([flag, key]) => [key, (values as Record<string, string | undefined>)[flag]]),
+  ) as Partial<Record<MetaWordList, string>>;
+  const r = newLocale(lang, values.from, '.', { quotes: values.quotes, letters: values.letters, ...words });
+  const missing = Object.entries(WORD_FLAGS).filter(([, key]) => !words[key]);
   const lines = [
     `new-locale: ${lang} from ${values.from}`,
     `  locales/${lang}.json           translate the values, keep the keys and {placeholders} (docs/TRANSLATING.md);`,
@@ -166,6 +199,9 @@ function main() {
     values.letters
       ? `                                 meta.letters: ${values.letters}`
       : `                                 meta.letters (empty): its alphabet in small letters. lessons:check fails until both are filled`,
+    missing.length
+      ? `                                 meta.${missing.map(([, k]) => k).join(', meta.')} (empty): your language's words the lesson rules look for (docs/TRANSLATING.md#the-sites-own-words); lessons:check fails until each is filled`
+      : `                                 meta word lists: ${Object.values(WORD_FLAGS).join(', ')} as given`,
     `  content/${lang}/lessons/       ${r.lessons.length} lessons as status: draft (learners see ${values.from} or the default language until you publish each)`,
     `  content/${lang}/pages/         ${r.pages.length} pages as status: draft: translate AND adapt to your country (docs/LEGAL-CHECKLIST.md)`,
     ...r.names.map((f) => `  content/${lang}/${f.padEnd(15)}${NAME_NOTES[f] ?? ''}: translate the words, keep every id`),

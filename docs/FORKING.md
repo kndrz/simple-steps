@@ -25,7 +25,13 @@ shows up in the Spanish site. It is part of the gate, so these steps are checked
 
 - [ ] **2. Add Spanish** (1 min)
   ```sh fork-step
-  npm run new-locale -- es --from en --quotes «» --letters aábcdeéfghiíjklmnñoópqrstuúüvwxyz
+  npm run new-locale -- es --from en --quotes «» --letters aábcdeéfghiíjklmnñoópqrstuúüvwxyz \
+    --position-words "arriba, abajo, izquierda, derecha, superior*, inferior*" \
+    --control-words "barra de direcciones, pestaña*, **atrás**" \
+    --address-words "barra de direcciones, dirección web, dirección de internet" \
+    --type-words "escrib*, introduzc*, puls*, toque, toca" \
+    --app-words "sms, mensaje de texto, mensajes de texto, notificaci*" \
+    --go-words "abr*, vaya a, ve a, visit*"
   ```
   Copies `locales/en.json` → `locales/es.json` and `content/en/` → `content/es/`. Every Spanish
   lesson and page starts as `status: draft`, so nothing untranslated is ever presented as Spanish:
@@ -34,8 +40,15 @@ shows up in the Spanish site. It is part of the gate, so these steps are checked
   `.license` files) to `public/third-party/es/`, to start from.
   `--quotes` are Spanish quotation marks, opening then closing, and `--letters` the Spanish
   alphabet in small letters; they go into `locales/es.json` (`meta.quotes`, `meta.letters`), and
-  `lessons:check` holds every Spanish lesson to them. Leave the two flags out and `lessons:check`
-  fails until you write both into `locales/es.json` yourself.
+  `lessons:check` holds every Spanish lesson to them. The six word flags are the Spanish words the
+  lesson checks look for (`meta.positionWords` … `meta.goWords`): where a control is ("arriba"),
+  the browser's controls ("pestaña"), the address bar, typing and pressing ("escriba", "pulse"), a
+  text message, going to a place ("abra"). Comma-separated, small letters; a `*` ends a stem
+  (`pestaña*`: pestaña, pestañas), a word in `**…**` counts only in bold. With English words there
+  the checks never match a Spanish sentence, so "Escriba example.org en la barra de direcciones"
+  would pass ([TRANSLATING.md](TRANSLATING.md#the-sites-own-words) says what each list is for).
+  Leave any flag out and `lessons:check` fails until you write that value into `locales/es.json`
+  yourself.
 
   Translating comes after the 10 minutes ([below](#after-the-10-minutes-make-it-spanish)); the
   site already works with English text.

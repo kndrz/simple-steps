@@ -17,7 +17,7 @@ import { checkAll, checkContent } from '../../scripts/lessons-check';
 import { lessonIds, readLesson, setFrontMatter, translatableText, wholeHistory } from '../../scripts/lib/lessons';
 import { migrateStamps } from '../../scripts/migrations/stamps';
 import { newLesson, nextNumber, RECIPE_STEPS, recipeSteps } from '../../scripts/new-lesson';
-import { direction, nativeName, newLocale, retargetMedia, setMetaString } from '../../scripts/new-locale';
+import { direction, nativeName, newLocale, retargetMedia, setMetaString, WORD_FLAGS } from '../../scripts/new-locale';
 
 // The lessons and their media (several MB) are copied and committed once; each test gets a local
 // clone of that (git hard-links the objects). Timeouts for a busy machine: tests/config/vitest.config.ts.
@@ -116,6 +116,17 @@ describe('new-lesson', () => {
   });
 });
 
+/** The Spanish words of docs/FORKING.md step 2 (what the fork test runs). */
+const spanishWords = {
+  positionWords: 'arriba, abajo, izquierda, derecha, superior*, inferior*',
+  controlWords: 'barra de direcciones, pestaña*, **atrás**',
+  addressWords: 'barra de direcciones, dirección web, dirección de internet',
+  typeWords: 'escrib*, introduzc*, puls*, toque, toca',
+  appWords: 'sms, mensaje de texto, mensajes de texto, notificaci*',
+  goWords: 'abr*, vaya a, ve a, visit*',
+};
+const spanishBlank = Object.fromEntries(Object.keys(spanishWords).map((k) => [k, '']));
+
 describe('new-locale', () => {
   it('copies UI strings, content and media; lessons become drafts that remember their source', () => {
     const r = newLocale('es', 'en', root);
@@ -123,18 +134,22 @@ describe('new-locale', () => {
     const ui = readFileSync(join(root, 'locales/es.json'), 'utf8');
     expect(JSON.parse(ui).meta).toMatchObject({ langName: 'Español', dir: 'ltr' });
     expect(ui).toContain('\\u00a0'); // escapes kept as written
-    // Quotation marks and alphabet are the translator's to write: copied, the quote and bracket
-    // rules would hold Spanish to English marks or skip it. lessons:check fails until they are there.
-    expect(JSON.parse(ui).meta).toMatchObject({ quotes: '', letters: '' });
+    // Quotation marks, alphabet and the words the lesson rules look for are the translator's to
+    // write: copied, the quote and bracket rules would hold Spanish to English marks or skip it, and
+    // English words never match a Spanish lesson. lessons:check fails until they are there.
+    expect(JSON.parse(ui).meta).toMatchObject({ quotes: '', letters: '', ...spanishBlank });
     const metaErrors = () =>
       checkContent(root)
         .files.filter((f) => f.lang === 'es' && f.issue.level === 'error')
         .map((f) => `${f.issue.where}: ${f.issue.message.split(':')[0]}`);
-    expect(metaErrors()).toEqual(['locales/es.json: meta.quotes is ""', 'locales/es.json: meta.letters is ""']);
-    writeFileSync(
-      join(root, 'locales/es.json'),
-      setMetaString(setMetaString(ui, 'quotes', '«»'), 'letters', 'aábcdeéfghiíjklmnñoópqrstuúüvwxyz'),
-    );
+    expect(metaErrors()).toEqual([
+      'locales/es.json: meta.quotes is ""',
+      'locales/es.json: meta.letters is ""',
+      ...Object.keys(spanishBlank).map((k) => `locales/es.json: meta.${k} is empty`),
+    ]);
+    let filled = setMetaString(setMetaString(ui, 'quotes', '«»'), 'letters', 'aábcdeéfghiíjklmnñoópqrstuúüvwxyz');
+    for (const [k, v] of Object.entries(spanishWords)) filled = setMetaString(filled, k, v);
+    writeFileSync(join(root, 'locales/es.json'), filled);
     expect(metaErrors()).toEqual([]);
     for (const id of r.lessons) {
       const { data, text } = readLesson('es', id, root);
@@ -168,14 +183,19 @@ describe('new-locale', () => {
     expect(files()).toEqual({ missing: ['skills.yaml'], untranslated: ['groups.yaml'] });
   });
 
-  it("--quotes and --letters write the language's own marks and alphabet; a wrong one changes nothing", () => {
-    const spanish = { quotes: '«»', letters: 'aábcdeéfghiíjklmnñoópqrstuúüvwxyz' };
+  it("--quotes, --letters and the word flags write the language's own marks, alphabet and words; a wrong one changes nothing", () => {
+    const spanish = { quotes: '«»', letters: 'aábcdeéfghiíjklmnñoópqrstuúüvwxyz', ...spanishWords };
     expect(() => newLocale('es', 'en', root, { quotes: '"' })).toThrow(/^--quotes is """: .*nothing changed$/);
     expect(() => newLocale('es', 'en', root, { letters: 'ABC' })).toThrow(/^--letters is "ABC"/);
+    expect(() => newLocale('es', 'en', root, { goWords: ' , ' })).toThrow(/^--go-words is empty: .*nothing changed$/);
     expect(existsSync(join(root, 'locales/es.json')) || existsSync(join(root, 'content/es'))).toBe(false);
     newLocale('es', 'en', root, spanish);
     expect(JSON.parse(readFileSync(join(root, 'locales/es.json'), 'utf8')).meta).toMatchObject({ langName: 'Español', ...spanish });
     expect(checkContent(root).files.filter((f) => f.lang === 'es' && f.issue.level === 'error')).toEqual([]);
+    // One flag per list, named after its key.
+    expect(Object.entries(WORD_FLAGS)).toEqual(
+      Object.keys(spanishWords).map((k) => [k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`), k]),
+    );
   });
 
   it("a copy names the source's text as it is (committed or not), never the source's own stamp", () => {
@@ -562,7 +582,7 @@ describe('lessons:check: levels, tracks and skills', () => {
       checkContent(root, { lang: 'es' })
         .files.filter((f) => f.issue.level === 'error')
         .map((f) => f.lang),
-    ).toEqual(['es', 'es']);
+    ).toEqual(Array(8).fill('es')); // quotes, letters and the six word lists
     // Switched on, it counts.
     writeFileSync(join(root, 'site.config.yaml'), 'defaultLocale: en\nlocales: [en, es]\n');
     expect(checkContent(root).others).toEqual([]);

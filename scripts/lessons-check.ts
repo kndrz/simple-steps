@@ -114,8 +114,14 @@ export function loadAll(root = '.', langs = siteLangs(root).langs): Loaded[] {
 }
 
 /** The language the others are compared with: defaultLocale of site.config.yaml (when readable). */
-function siteConfig(root: string): { defaultLocale?: string; allowUnverified?: unknown; url?: unknown } {
+function siteConfig(root: string): { defaultLocale?: string; allowUnverified?: unknown; url?: unknown; templateLocale?: unknown } {
   return readSiteConfig(root);
+}
+
+/** The language forks copy from: templateLocale of site.config.yaml (en when it does not say). */
+function templateLang(root: string): string {
+  const value = siteConfig(root).templateLocale;
+  return typeof value === 'string' && value ? value : 'en';
 }
 
 function defaultLang(root: string): string | undefined {
@@ -231,7 +237,7 @@ export function checkAll(root = '.', only: { lang?: string; lesson?: string } = 
 }
 
 /** meta of locales/<lang>.json (empty when the language has no UI strings: localeMetaProblems then says so). */
-function localeMeta(root: string, lang: string): { quotes?: string; letters?: string; positionWords?: string; controlWords?: string } {
+function localeMeta(root: string, lang: string): Record<string, string> {
   return localeFile(root, lang).meta ?? {};
 }
 
@@ -308,10 +314,12 @@ export function checkContent(
       issue: { rule: 'unverified', level: 'warning', where: 'site.config.yaml', message: copied },
     });
   }
-  // Every language's quotation marks and alphabet: the quote and bracket rules above use them, and
-  // would skip a language without them, or hold it to another language's marks.
+  // Every language's quotation marks, alphabet and word lists: the rules above use them, and would
+  // skip a language without them, or hold it to another language's marks and words.
+  const template = templateLang(root);
   for (const lang of langs) {
-    for (const message of localeMetaProblems(localeMeta(root, lang))) {
+    const copy = lang === template ? undefined : { lang, template, templateMeta: localeMeta(root, template) };
+    for (const message of localeMetaProblems(localeMeta(root, lang), copy)) {
       files.push({ lang, issue: { rule: 'schema', level: 'error', where: `locales/${lang}.json`, message } });
     }
   }

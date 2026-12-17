@@ -91,8 +91,15 @@ has a working Spanish site. No language, brand or legal text is hard-coded; ever
 config file and a text folder per language.
 
 ```bash
-# Spanish from the English template, with Spanish quotation marks and alphabet:
-npm run new-locale -- es --from en --quotes «» --letters aábcdeéfghiíjklmnñoópqrstuúüvwxyz
+# Spanish from the English template, with Spanish quotation marks, alphabet and the words the
+# lesson checks look for (docs/TRANSLATING.md#the-sites-own-words):
+npm run new-locale -- es --from en --quotes «» --letters aábcdeéfghiíjklmnñoópqrstuúüvwxyz \
+  --position-words "arriba, abajo, izquierda, derecha, superior*, inferior*" \
+  --control-words "barra de direcciones, pestaña*, **atrás**" \
+  --address-words "barra de direcciones, dirección web, dirección de internet" \
+  --type-words "escrib*, introduzc*, puls*, toque, toca" \
+  --app-words "sms, mensaje de texto, mensajes de texto, notificaci*" \
+  --go-words "abr*, vaya a, ve a, visit*"
 npm run setup                        # name, domain, who runs it → site.config.yaml
 ```
 
