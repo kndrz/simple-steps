@@ -44,7 +44,12 @@ test('word code: print on one device, type the words (without accents) on anothe
   });
   await page.goto(`card/`);
   await expect(page.locator('[data-qr] svg')).toBeVisible();
-  await page.waitForTimeout(500);
+  // "Sends nothing" needs a window to watch, not a fixed pause: Playwright's network idle (no
+  // request open for half a second after the page loaded) waits as long as the page's scripts keep
+  // fetching, so a request they start while loading or drawing the card is counted, however slow
+  // the machine. One page only, with its own time limit (it can hang under heavy load:
+  // tests/e2e/privacy.spec.ts counts requests itself for many pages).
+  await page.waitForLoadState('networkidle', { timeout: 15_000 });
   expect(toBackend).toEqual([]);
   await expect(page.locator('[data-word-code]')).toBeHidden();
   await page.getByRole('button', { name: t('card.wordMake') }).click();
