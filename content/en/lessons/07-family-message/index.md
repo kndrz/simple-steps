@@ -9,7 +9,7 @@
 # write them as your phone shows them. Use a first name that is common in your country.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, rev: 3eafba0}
+translatedFrom: {lang: lt, rev: a742589}
 order: 7
 group: talk
 title: A message to family or friends with AI's help
