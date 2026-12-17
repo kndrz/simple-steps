@@ -1,19 +1,23 @@
-/** npm run setup: writes a valid site.config.yaml for a fork and keeps everything else. */
+/**
+ * npm run setup: writes a valid site.config.yaml for a fork and keeps everything else. Starts from a
+ * pinned copy of upstream's config (tests/fixtures/config/), not the working tree's: in a fork that
+ * ran setup, site.config.yaml is the fork's own (docs/FORKING.md), and these tests still hold there.
+ */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseDocument } from 'yaml';
 import { parseConfig } from '../../src/lib/config';
 import { address, AUTHORITIES, applySetup, findAuthority, slugify, takeLocalizedNames } from '../../scripts/setup';
 
-const shipped = readFileSync('site.config.yaml', 'utf8');
+const shipped = readFileSync('tests/fixtures/config/upstream.site.config.yaml', 'utf8');
 const spain = {
   siteId: 'pasos-faciles',
   siteName: { es: 'Pasos Fáciles', en: 'Easy Steps' },
-  url: 'https://pasosfaciles.es',
+  url: 'https://pasos.test',
   basePath: '/',
   locales: ['es', 'en'],
   defaultLocale: 'es',
-  operator: { name: 'Asociación Ejemplo', address: 'Calle Mayor 1, Madrid', email: 'hola@pasosfaciles.es', companyCode: '', website: '' },
+  operator: { name: 'Asociación Ejemplo', address: 'Calle Mayor 1, Madrid', email: 'hola@pasos.test', companyCode: '', website: '' },
   authority: { name: findAuthority('es')!.name, url: findAuthority('es')!.url },
   hosting: { name: 'Hosting Ejemplo', country: 'España' },
   emailProvider: { name: 'Correo Ejemplo', country: 'España' },
@@ -24,10 +28,11 @@ describe('setup', () => {
   it('writes a config the build accepts, keeping comments and untouched settings', () => {
     const text = applySetup(parseDocument(shipped), spain).toString();
     const c = parseConfig(text);
-    expect(c).toMatchObject({ siteId: 'pasos-faciles', defaultLocale: 'es', locales: ['es', 'en'], url: 'https://pasosfaciles.es' });
+    expect(c).toMatchObject({ siteId: 'pasos-faciles', defaultLocale: 'es', locales: ['es', 'en'], url: 'https://pasos.test' });
     expect(c.legal.dataProtectionAuthority.url).toBe('https://www.aepd.es');
     expect(c.siteName).toEqual(spain.siteName); // old names are gone, not merged
     expect(text).toContain('# The one deployment file');
+    expect(text).not.toContain('upstream.test');
     expect(c.features).toEqual(parseConfig(shipped).features);
     expect(c.start).toEqual(parseConfig(shipped).start);
   });

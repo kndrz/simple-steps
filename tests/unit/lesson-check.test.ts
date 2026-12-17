@@ -691,9 +691,12 @@ describe('lesson checks', () => {
     expect(allowUnverifiedProblem('https://upstream.example', 'https://pasos.example')).toMatch(
       /^allowUnverified names https:\/\/upstream\.example, but this site's url is https:\/\/pasos\.example: a config copied/,
     );
-    // The shipped config names its own address.
-    const shipped = parseConfig(readFileSync('site.config.yaml', 'utf8'));
-    expect(shipped.allowUnverified).toBe(shipped.url);
+    // Upstream ships its choice as its own address (a pinned copy: a fork's own config differs).
+    const upstream = parseConfig(readFileSync('tests/fixtures/config/upstream.site.config.yaml', 'utf8'));
+    expect(upstream.allowUnverified).toBe(upstream.url);
+    // This repository's config (upstream's or a fork's): an address there is its own.
+    const mine = parseConfig(readFileSync('site.config.yaml', 'utf8'));
+    expect(allowUnverifiedProblem(mine.allowUnverified, mine.url)).toBeUndefined();
   });
 
   it('a drawing tells apart the controls a step names: by their word or a number the text points to', () => {
