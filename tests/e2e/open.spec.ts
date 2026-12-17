@@ -1,0 +1,164 @@
+/**
+ * "Open gmail.com" (src/components/OpenKey.astro, docs/LESSONS.md "Doing it on the same device"): a
+ * learner never leaves the lesson's tab. Every step with `open:` has a key that opens the real
+ * website in a new tab (target=_blank, rel=noopener, the step's own url), with its words from the
+ * page language's UI string and the address. On every phone it stands on the first screen, with the
+ * first line of the way back (fold.spec.ts measures every step on five phones; here the review's
+ * phone, 360x740). Pressing it opens a new page and the lesson's page stays as it was. Nothing
+ * leaves the test machine: the outside website is answered by a stand-in page.
+ */
+import { readFileSync } from 'node:fs';
+import { type BrowserContext, expect, test } from '@playwright/test';
+import { parse } from 'yaml';
+import { builtPages, config } from './helpers';
+
+const say = (l: string, key: string): string =>
+  key.split('.').reduce((o: any, k) => o?.[k], JSON.parse(readFileSync(`locales/${l}.json`, 'utf8')));
+const others = (config.locales as string[]).filter((l) => l !== config.defaultLocale);
+/** The language of a built page's path: the default one at the root, the others under their code. */
+const langOf = (p: string) => others.find((o) => p.startsWith(`${o}/`)) ?? config.defaultLocale;
+
+interface OpenStep {
+  path: string;
+  lang: string;
+  url: string;
+  address: string;
+}
+
+/** Every built step page whose step has `open:`, with what the lesson says it opens. */
+function openSteps(): OpenStep[] {
+  const found: OpenStep[] = [];
+  for (const path of builtPages()) {
+    const m = path.match(/(?:^|\/)lessons\/([^/]+)\/(?:[^/]+\/)?(\d+)\/$/);
+    if (!m) continue;
+    const html = readFileSync(`dist/${path}index.html`, 'utf8');
+    if (html.includes('data-device-question')) continue; // "Which device?": its device versions are the steps
+    const lang = langOf(path);
+    let source: string;
+    try {
+      source = readFileSync(`content/${lang}/lessons/${m[1]}/index.md`, 'utf8');
+    } catch {
+      continue; // a lesson shown from another language (not translated yet)
+    }
+    const step = parse(source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '')?.steps?.[Number(m[2]) - 1];
+    if (!step?.open) continue;
+    const url: string = typeof step.open === 'string' ? step.open : step.open.url;
+    const address: string = (typeof step.open === 'string' ? undefined : step.open.label) ?? new URL(url).hostname.replace(/^www\./, '');
+    found.push({ path, lang, url, address });
+  }
+  return found;
+}
+
+/** Answer every outside website with a stand-in page: no request leaves the test machine. */
+async function standIn(context: BrowserContext) {
+  const own = new URL(test.info().project.use.baseURL!).host;
+  await context.route(
+    (url) => url.host !== own,
+    (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Stand-in</title><h1>Stand-in</h1>' }),
+  );
+}
+
+test("every step with open: has its key: the step's url in a new tab, its words from the page language, on a phone's first screen", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'phone size');
+  const steps = openSteps();
+  expect(steps.length, 'lessons 1, 5, 7, 16 to 22 and lesson 0 open real websites').toBeGreaterThan(0);
+  test.setTimeout(60_000 + steps.length * 3_000);
+  await page.setViewportSize({ width: 360, height: 740 });
+  const misses: string[] = [];
+  for (const s of steps) {
+    await page.goto(s.path);
+    const key = page.locator('[data-open]');
+    if ((await key.count()) !== 1) {
+      misses.push(`${s.path}: ${await key.count()} Open keys`);
+      continue;
+    }
+    const attrs = await key.evaluate((a) => ({
+      href: a.getAttribute('href'),
+      target: a.getAttribute('target'),
+      rel: a.getAttribute('rel'),
+    }));
+    if (attrs.href !== s.url) misses.push(`${s.path}: opens ${attrs.href}, the step says ${s.url}`);
+    if (attrs.target !== '_blank') misses.push(`${s.path}: target=${attrs.target}`);
+    if (!attrs.rel?.split(' ').includes('noopener')) misses.push(`${s.path}: rel=${attrs.rel}`);
+    const words = (await key.innerText()).trim();
+    const want = say(s.lang, 'open.button').replace('{address}', s.address);
+    if (words !== want) misses.push(`${s.path}: the key says "${words}", not "${want}"`);
+    // On the first screen (a Try it step practises first: there the key follows the step's text).
+    if (await page.locator('.player-head [data-open]').count()) {
+      const box = (await key.boundingBox())!;
+      const keys = (await page.locator('.player-nav').boundingBox())!.y;
+      if (box.y < 0 || box.y + box.height > keys)
+        misses.push(`${s.path}: the key at ${Math.round(box.y)}, Back / Next at ${Math.round(keys)}`);
+    }
+  }
+  expect(misses).toEqual([]);
+});
+
+test('pressing the key opens the website in a new tab; the lesson stays in its own tab, as it was', async ({ page, context }) => {
+  const [first] = openSteps().filter((s) => s.lang === config.defaultLocale);
+  test.skip(!first, 'no step opens a website');
+  await standIn(context);
+  await page.goto(first!.path);
+  const lesson = page.url();
+  const title = await page.locator('.player-head h1').innerText();
+  const [site] = await Promise.all([context.waitForEvent('page'), page.locator('[data-open]').click()]);
+  await site.waitForLoadState();
+  expect(new URL(site.url()).href).toBe(new URL(first!.url).href);
+  await expect(site.locator('h1')).toHaveText('Stand-in');
+  // The new tab has no way back into this page's script (rel=noopener).
+  expect(await site.evaluate(() => window.opener)).toBeNull();
+  // The lesson's tab did not move.
+  expect(page.url()).toBe(lesson);
+  await expect(page.locator('.player-head h1')).toHaveText(title);
+  // Back in the lesson after the site's tab is closed (what Back does on a phone, see docs/LESSONS.md).
+  await site.close();
+  await page.bringToFront();
+  await expect(page.locator('[data-open]')).toBeVisible();
+});
+
+test("the way back under the key follows the device: the address's device, else the browser's", async ({ browser }) => {
+  const steps = openSteps().filter((s) => s.lang === config.defaultLocale);
+  const shared = steps.find((s) => !/\/(android|iphone|windows|mac|chromebook)\/\d+\/$/.test(s.path));
+  test.skip(!shared, 'no step opens a website');
+  const l = config.defaultLocale;
+  const agents = {
+    android: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36',
+    iphone:
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1',
+    computer: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+  };
+  for (const [family, userAgent] of Object.entries(agents)) {
+    const context = await browser.newContext({ userAgent });
+    const page = await context.newPage();
+    await page.goto(shared!.path);
+    await expect(page.locator('[data-open-back]'), family).toHaveText(say(l, `open.back.${family}`));
+    await context.close();
+  }
+  // Without JavaScript: the words for any device.
+  const plain = await browser.newContext({ javaScriptEnabled: false });
+  const page = await plain.newPage();
+  await page.goto(shared!.path);
+  await expect(page.locator('[data-open-back]')).toHaveText(say(l, 'open.back.any'));
+  await plain.close();
+  // A step written for one device (lesson 0) says that device's way, whatever the browser.
+  const own = steps.find((s) => /\/android\/\d+\/$/.test(s.path));
+  if (own) {
+    const context = await browser.newContext({ userAgent: agents.computer });
+    const p = await context.newPage();
+    await p.goto(own.path);
+    await expect(p.locator('[data-open-back]')).toHaveText(say(l, 'open.back.android'));
+    await context.close();
+  }
+});
+
+test("a Try it step practises first: its key follows the practice screen and the step's text", async ({ page }) => {
+  const practising = openSteps().find((s) => readFileSync(`dist/${s.path}index.html`, 'utf8').includes('data-try'));
+  test.skip(!practising, 'no Try it step opens a website');
+  await page.goto(practising!.path);
+  await expect(page.locator('.player-head [data-open]')).toHaveCount(0);
+  const key = (await page.locator('.player-body [data-open]').boundingBox())!;
+  const text = (await page.locator('.player-body .step-text').boundingBox())!;
+  expect(key.y).toBeGreaterThanOrEqual(text.y + text.height - 1);
+});

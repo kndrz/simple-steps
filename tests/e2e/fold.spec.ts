@@ -9,7 +9,10 @@
  * made-up language whose words are 40% longer (what a German or Finnish fork brings).
  * A step that sends the learner away shows the come-back card under its title (src/lib/come-back.ts):
  * there the card is on the first screen, read before the step's text; once closed, the step's own
- * first screen is checked as on any other step.
+ * first screen is checked as on any other step. A step with the "Open gmail.com" key
+ * (src/components/OpenKey.astro) has the key and the first line of its way back on the first
+ * screen, then the top of the picture; the text's first line follows when there is room (it says
+ * the same as the key).
  */
 import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
@@ -94,6 +97,8 @@ async function measure(page: Page, path: string) {
       screen: tryBlock ? box(tryBlock.querySelector('[data-try-screen]')) : null,
       tick: box(document.querySelector('[data-did-it]')),
       card: box(document.querySelector('[data-come-back]:not([hidden])')),
+      open: box(document.querySelector('.player-head [data-open]')),
+      openBack: firstLine(document.querySelector('.player-head [data-open-back]')),
       cardTitle: firstLine(document.querySelector('[data-come-back]:not([hidden]) .come-back-title')),
       barOneRow: oneRow('.player-bar'),
       navOneRow: oneRow('.player-nav'),
@@ -124,6 +129,12 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
     // the picture and the text on this screen; they are checked with the card closed.
     if (m.card.top < m.h1.bottom) wrong(`the come-back card starts at ${m.card.top}, above the end of the title`);
     if (!m.cardTitle || m.cardTitle.bottom > keys) wrong(`the come-back card's title ends at ${m.cardTitle?.bottom}`);
+  } else if (m.open) {
+    // "Open gmail.com": the key whole and the way back's first line, under the title; the picture starts above the keys.
+    if (m.open.top < m.h1.bottom || m.open.bottom > keys) wrong(`the Open key at ${m.open.top}-${m.open.bottom}`);
+    if (!m.openBack || m.openBack.bottom > keys) wrong(`the way back's first line ends at ${m.openBack?.bottom}`);
+    if (m.picture && m.picture.top + 48 > keys) wrong(`picture starts at ${m.picture.top}`);
+    if (cut(m.zoom, keys)) wrong(`zoom key cut in two at ${m.zoom!.top}-${m.zoom!.bottom}`);
   } else if (m.screen || m.task) {
     // "Try it": the task, then the top of the practice screen, right under the title.
     if (!m.task || m.task.bottom > keys) wrong(`task line ends at ${m.task?.bottom}`);
