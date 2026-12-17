@@ -33,7 +33,7 @@
 # paragraph of the introduction to say so.
 id: 18-claude
 status: published
-translatedFrom: {lang: lt, rev: e14a164}
+translatedFrom: {lang: lt, source: 6699748727a3}
 countryChecked: [step 3 warning]
 unverified: the words on the sign-up buttons come from Anthropic's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 18

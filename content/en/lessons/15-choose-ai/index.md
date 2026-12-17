@@ -22,7 +22,7 @@
 # "Start with ..." are the titles of lessons 16 to 19.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, rev: 4b19e1f}
+translatedFrom: {lang: lt, source: ce13b3e972da}
 countryChecked: [step 4 tip]
 order: 15
 group: ai

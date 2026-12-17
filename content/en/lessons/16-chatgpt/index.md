@@ -26,7 +26,7 @@
 # button does and keep the English name next to it.
 id: 16-chatgpt
 status: published
-translatedFrom: {lang: lt, rev: e14a164}
+translatedFrom: {lang: lt, source: 2c5c9aa7285c}
 countryChecked: [step 3 warning]
 unverified: the sign-up buttons, what the sign-up asks for and the place of Temporary come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 16

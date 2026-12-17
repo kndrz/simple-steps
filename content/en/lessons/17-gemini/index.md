@@ -24,7 +24,7 @@
 # Write each bold button name as your language's page shows it.
 id: 17-gemini
 status: published
-translatedFrom: {lang: lt, rev: e14a164}
+translatedFrom: {lang: lt, source: 6cf3f808424e}
 countryChecked: [step 3 warning]
 order: 17
 group: ai
