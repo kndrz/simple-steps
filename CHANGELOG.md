@@ -212,6 +212,12 @@ forks should read **Changed** and **Removed** before pulling).
   address, so a config copied by hand to a new address cannot go live with someone else's name and
   email on its imprint and privacy pages (a hidden test build says "test site" there instead).
   Left out, nothing is checked. The fork test tries such a config.
+- **The fork test skips only in a fork (forks: nothing to do).** It skipped whenever `content/es`
+  existed, so upstream adding a real Spanish translation would have switched it off unseen. Now it
+  reads `site.config.yaml`: upstream's address or languages, and it runs (`UPSTREAM_SITE` in
+  `scripts/lib/fork-steps.mjs`); a fork's own address and languages, any of them, and it skips with
+  one line. README's fork commands are FORKING's word for word (with `--quotes` and `--letters`),
+  and a unit test keeps them so.
 - **Country facts have a place (forks: rewrite these).** A lesson lists under `country:` the places
   that hold a fact of one country (`step 8 tip: where to report a scam`). The English template says
   them in general words instead of "Adapt for your country"; a fork rewrites exactly those places
@@ -414,6 +420,9 @@ forks should read **Changed** and **Removed** before pulling).
   with `npm run migrate -- stamps` ([docs/FORKING.md](docs/FORKING.md#upgrading-a-fork-from-before-blob-id-stamps)).
 
 ### Fixed
+- `lessons:check`'s hint for a bare screen word in a short version gave every language a Lithuanian
+  example ("nustatymai (**Settings**)"); it now shows the lesson's own screen word. A unit test
+  keeps Lithuanian words out of every tool message.
 - The English site showed notes for translators ("Adapt for your country: …") to learners in eight
   lessons.
 - A new site (after `npm run setup`, `allowUnverified: false`) did not build: the English lessons 16,
