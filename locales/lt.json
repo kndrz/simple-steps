@@ -190,7 +190,8 @@
         "2": "Paspauskite šios pamokos skirtuką (2).",
         "3": "Iškart po atidarymo tinka ir „Atgal“: perbraukite nuo kairiojo arba dešiniojo ekrano krašto (3).",
         "4": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite naršyklę (4).",
-        "note": "„Samsung Internet“ arba adreso eilutė apačioje: kvadratėlis su skaičiumi yra apačioje."
+        "note": "„Samsung Internet“ arba adreso eilutė apačioje: kvadratėlis su skaičiumi yra apačioje.",
+        "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Grįžti iš jos į pamoką: perbraukite nuo kairiojo arba dešiniojo ekrano krašto."
       },
       "iphone": {
         "1": "Paspauskite ⋯ apačioje dešinėje (1).",
@@ -198,7 +199,8 @@
         "3": "Paspauskite šios pamokos skirtuką (3).",
         "4": "Iškart po atidarymo tinka ir „Atgal“: paspauskite ‹ apačioje kairėje (4).",
         "5": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite „Safari“ (5).",
-        "note": "Apačioje dešinėje vietoj ⋯ du kvadratėliai? Paspauskite juos, tada šios pamokos skirtuką."
+        "note": "Apačioje dešinėje vietoj ⋯ du kvadratėliai? Paspauskite juos, tada šios pamokos skirtuką.",
+        "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Grįžti iš jos į pamoką: paspauskite „◀ Safari“ ekrano viršuje kairėje."
       },
       "computer": {
         "1": "Paspauskite šios pamokos skirtuką lango viršuje (1).",

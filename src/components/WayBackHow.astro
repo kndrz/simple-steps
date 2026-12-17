@@ -4,11 +4,12 @@
  * "Open …" key or a way-back line, and behind the come-back card's "How to come back here". It
  * opens in place, over the step, so the learner stays on the lesson's page: the drawing of the way
  * back on their device (lesson 0's, src/lib/content.ts › wayBackPictures) and its numbered lines
- * (locales › wayBack.how.<device>, numbered like the drawing; tests/unit/way-back.test.ts).
+ * (locales › wayBack.how.<device>, numbered like the drawing; tests/unit/way-back.test.ts), and on
+ * a phone what to do when the site's own app opened instead of the website (`.app`).
  *
  * Without JavaScript it is a <details> that opens under its key, with every device's way (the page
  * cannot know the device unless its address has it). With JavaScript it is a dialog over the page
- * (src/scripts/explain.ts › initSheets) with the browser's own device only (src/scripts/way-back.ts).
+ * (src/scripts/explain.ts › initSheets) with the browser's own device only (src/scripts/open-link.ts).
  */
 import Undo2 from '@lucide/astro/icons/undo-2';
 import X from '@lucide/astro/icons/x';
@@ -38,7 +39,7 @@ const families: BackFamily[] = family ? [family] : [...BACK_FAMILIES];
 const ways = families.map((f) => {
   const lines: string[] = [];
   for (let n = 1, l = line(`wayBack.how.${f}.1`); l !== undefined; n++, l = line(`wayBack.how.${f}.${n}`)) lines.push(l);
-  return { family: f, lines, note: line(`wayBack.how.${f}.note`), picture: pictures[f] };
+  return { family: f, lines, note: line(`wayBack.how.${f}.note`), app: line(`wayBack.how.${f}.app`), picture: pictures[f] };
 });
 const name = (f: BackFamily) => (f === 'computer' ? deviceList(lang, ['windows', 'mac', 'chromebook']) : t(`platforms.${f}.name`));
 ---
@@ -61,6 +62,7 @@ const name = (f: BackFamily) => (f === 'computer' ? deviceList(lang, ['windows',
             ))}
           </ul>
           {w.note && <p class="way-back-note">{w.note}</p>}
+          {w.app && <p class="way-back-note">{w.app}</p>}
         </section>
       ))
     }
