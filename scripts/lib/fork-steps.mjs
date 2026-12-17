@@ -33,11 +33,14 @@ export function forkBlocks(markdown) {
 }
 
 /**
- * Upstream's own site: the address and languages of site.config.yaml in github.com/kndrz/simple-steps.
- * Change them here when upstream's change (a new address alone, or a new language alone, still
- * counts as upstream's: see forkTestSkip).
+ * Upstream's own site: the address and languages of site.config.yaml in github.com/kndrz/simple-steps,
+ * and its repository on GitHub (owner/name, as GitHub Actions names it in GITHUB_REPOSITORY). Change
+ * them here when upstream's change (a new address alone, or a new language alone, still counts as
+ * upstream's: see forkTestSkip). The repository is written here, not read from a file a fork edits
+ * (package.json, site.config.yaml): a fork that wrote its own name there would make its own CI look
+ * like upstream's. tests/unit/fork-steps.test.ts holds it to the README's badge and FORKING.md.
  */
-export const UPSTREAM_SITE = { url: 'https://irasmoku.lt', locales: ['lt', 'en'] };
+export const UPSTREAM_SITE = { url: 'https://irasmoku.lt', locales: ['lt', 'en'], repo: 'kndrz/simple-steps' };
 
 /**
  * Why the fork test does not run on this tree (one line), or undefined when it must run. It runs
@@ -45,11 +48,15 @@ export const UPSTREAM_SITE = { url: 'https://irasmoku.lt', locales: ['lt', 'en']
  * same address, or the same languages (upstream moving to a new address, or adding a language such
  * as Spanish, is still upstream). A fork's config has its own address and its own languages, any of
  * them (es, pt …): the steps were done there already, so the test says so and passes.
+ * In upstream's own CI (`repository`, GitHub's GITHUB_REPOSITORY, is upstream's) it never skips,
+ * whatever site.config.yaml says: a config changed by mistake there must not switch the test off.
  * @param {{ url?: unknown, locales?: unknown } | null | undefined} config
- * @param {{ url: string, locales: string[] }} [upstream]
+ * @param {{ url: string, locales: string[], repo: string }} [upstream]
+ * @param {string | undefined} [repository] GITHUB_REPOSITORY of the run (owner/name), if any
  * @returns {string | undefined}
  */
-export function forkTestSkip(config, upstream = UPSTREAM_SITE) {
+export function forkTestSkip(config, upstream = UPSTREAM_SITE, repository = undefined) {
+  if (repository && repository.toLowerCase() === upstream.repo.toLowerCase()) return undefined;
   const url = typeof config?.url === 'string' ? config.url.replace(/\/+$/, '') : '';
   const locales = Array.isArray(config?.locales) ? config.locales.map(String) : [];
   const sameLocales = [...locales].sort().join() === [...upstream.locales].sort().join();

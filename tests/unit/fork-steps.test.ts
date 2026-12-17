@@ -64,6 +64,24 @@ describe("forkTestSkip: the fork test runs on upstream's tree, and skips in a fo
     expect(forkTestSkip(undefined)).toBeUndefined();
   });
 
+  it("never skips in upstream's own CI (GITHUB_REPOSITORY), even with a fork's config there by mistake", () => {
+    const fork = { url: 'https://pasosfaciles.es', locales: ['es', 'en'] };
+    expect(forkTestSkip(fork, UPSTREAM_SITE, UPSTREAM_SITE.repo)).toBeUndefined();
+    expect(forkTestSkip(fork, UPSTREAM_SITE, UPSTREAM_SITE.repo.toUpperCase())).toBeUndefined();
+    // A fork's own CI, or a run outside GitHub: the config decides.
+    expect(forkTestSkip(fork, UPSTREAM_SITE, 'lucia/simple-steps')).toBeDefined();
+    expect(forkTestSkip(fork, UPSTREAM_SITE, undefined)).toBeDefined();
+    // The container passes it in, and fork-test hands it over.
+    expect(readFileSync('scripts/in-container.sh', 'utf8')).toMatch(/-e GITHUB_REPOSITORY\b/);
+    expect(readFileSync('scripts/fork-test.mjs', 'utf8')).toContain('process.env.GITHUB_REPOSITORY');
+  });
+
+  it("upstream's repository is the one the README's badge and FORKING.md's fork command name", () => {
+    const repo = UPSTREAM_SITE.repo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    expect(readFileSync('README.md', 'utf8')).toMatch(new RegExp(`github\\.com/${repo}/actions/workflows/ci\\.yml`));
+    expect(readFileSync('docs/FORKING.md', 'utf8')).toMatch(new RegExp(`gh repo fork ${repo} `));
+  });
+
   it('skips in a fork, whatever its language, with one line that names both sites', () => {
     const pt = forkTestSkip({ url: 'https://passosfaceis.pt', locales: ['pt', 'en'] });
     expect(pt).toMatch(/^site\.config\.yaml is your site's \(https:\/\/passosfaceis\.pt, pt, en\), not upstream's \(/);

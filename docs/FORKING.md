@@ -100,7 +100,8 @@ shows up in the Spanish site. It is part of the gate, so these steps are checked
   It runs on its own for half an hour or more ([README](../README.md#quick-start)); go on with step 5,
   CI runs it again before anything goes live. In your fork the fork test skips itself with one line:
   it runs these steps on upstream's tree, and your `site.config.yaml` (its own address and
-  languages) shows that yours has done them.
+  languages) shows that yours has done them. (In upstream's own CI it never skips, whatever the
+  config says: `GITHUB_REPOSITORY` there is upstream's.)
 
 - [ ] **5. Go live** (2 min) — push to `main` of your fork:
   1. GitHub → your fork → **Settings → Pages → Source: GitHub Actions** (and **Actions → enable workflows**).

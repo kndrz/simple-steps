@@ -27,7 +27,8 @@
  *
  * It always runs on upstream's own tree (site.config.yaml with upstream's address or languages,
  * forkTestSkip in scripts/lib/fork-steps.mjs), even one that has the doc's language already: then
- * the steps fail, loudly, rather than the test switching itself off. A fork (its own address and
+ * the steps fail, loudly, rather than the test switching itself off; in upstream's own CI
+ * (GITHUB_REPOSITORY) it runs whatever site.config.yaml says. A fork (its own address and
  * languages) has done the steps: the test says so in one line and passes; the rest of the fork's
  * gate checks its own site. `--keep` leaves .fork-test/ in place after a run that passed.
  */
@@ -36,7 +37,7 @@ import { createRequire } from 'node:module';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parse, parseDocument } from 'yaml';
-import { forkBlocks, forkTestSkip } from './lib/fork-steps.mjs';
+import { forkBlocks, forkTestSkip, UPSTREAM_SITE } from './lib/fork-steps.mjs';
 import { externalRequestsInHtml, findLeaks, scanDist } from './lib/scan.mjs';
 
 const root = resolve('.');
@@ -64,7 +65,7 @@ if (!lang) fail('docs/FORKING.md has no ```sh fork-step block with "npm run new-
 
 // A fork has done the steps already (its own address and languages): say so and pass. Upstream's
 // own tree always runs them, even when it has the doc's language itself (then they fail loudly).
-const skip = forkTestSkip(parse(readFileSync(join(root, 'site.config.yaml'), 'utf8')));
+const skip = forkTestSkip(parse(readFileSync(join(root, 'site.config.yaml'), 'utf8')), UPSTREAM_SITE, process.env.GITHUB_REPOSITORY);
 if (skip) {
   console.log(`fork-test: skipped: ${skip}`);
   process.exit(0);
