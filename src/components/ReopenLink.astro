@@ -1,0 +1,21 @@
+---
+/**
+ * "Tab gone? Open Google again" (src/components/WayBack.astro, docs/LESSONS.md "Doing it on the
+ * same device"): the Open key's address once more, in a new tab. On a phone, Back on the site's
+ * first page closes the tab the key opened, and the steps after the key have no key of their own.
+ * A plain link with the Open key's arrow out of a box, 48px tall to press (player.css).
+ */
+import ExternalLink from '@lucide/astro/icons/external-link';
+import { makeT } from '../lib/i18n';
+
+interface Props {
+  lang: string;
+  /** The address the Open key opened. */
+  url: string;
+  /** The site's name, as the line calls its tab. */
+  site: string;
+}
+const { lang, url, site } = Astro.props;
+const t = makeT(lang);
+---
+<a class="reopen" href={url} target="_blank" rel="noopener" data-reopen><span>{t('wayBack.site.reopen', { site })}<ExternalLink class="icon icon-new-tab" aria-hidden="true" /><span class="visually-hidden"> {t('open.newTab')}</span></span></a>

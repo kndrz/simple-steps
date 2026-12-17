@@ -453,11 +453,11 @@ html.has-bottom-keys {
   border-inline-start: 0.3rem solid var(--line-strong);
 }
 /* "Tab gone? Open Google again": the site's line ends with a plain link (not a key: the Open key was
-   the step before), big enough to press, the same arrow out of a box as the Open key. */
+   the step before), with the Open key's arrow out of a box. It runs on after the words, so it costs
+   at most one more row above the picture (a row of its own took the marks of lesson 1's pictures
+   under 24px on a 667px phone); the padding makes it 48px tall to press without moving a line. */
 .way-back .reopen {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
+  padding-block: 0.6em;
 }
 .tabs-icon {
   display: inline-block;
@@ -973,15 +973,31 @@ html.has-bottom-keys {
     padding-top: var(--s-1);
   }
 }
-/* The shortest phones (568px, the first iPhone SE): the line with both ways between the tabs takes
-   four rows at 320px; tighter, so the marks of a picture's window stay 24px (tests/e2e/fold.spec.ts). */
-@media (max-width: 61.99em) and (max-height: 37em) {
+/* Short phones (under 700px: the iPhone SE): the line with both ways between the tabs and "Tab
+   gone? …" takes five rows at 320px; tighter, so the marks of a picture's window stay 24px
+   (tests/e2e/fold.spec.ts; fit.ts › minPicture gives a window 140px there). */
+/* The same link after the step's text: hidden but on the shortest phones (below). */
+.reopen-after {
+  display: none;
+  margin: 0 0 var(--s-3);
+}
+@media (max-width: 61.99em) and (max-height: 43.74em) {
   .player-head .step-progress {
     margin-bottom: var(--s-1);
   }
   .player-head > .way-back {
     margin-bottom: var(--s-1);
     line-height: 1.2;
+  }
+}
+/* The shortest phones (568px, the first iPhone SE): lesson 1's marks were 24px with the line alone;
+   "Tab gone? …" follows the step's text there, not the line (one of the two shows, never both). */
+@media (max-width: 61.99em) and (max-height: 37em) {
+  .player-head > .way-back .reopen {
+    display: none;
+  }
+  .reopen-after {
+    display: block;
   }
 }
 

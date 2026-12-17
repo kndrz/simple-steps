@@ -7,8 +7,9 @@
  * - `site`, under the title of every step that goes on in the tab the key opened (the learner reads
  *   it here, then works there): both ways, with the site's name, "Switch to the Google tab: press ②
  *   and choose it. Come back the same way: choose this lesson." It ends with a link, "Tab gone?
- *   Open Google again" (`reopen`, the key's address, in a new tab): Back on the site's first page
- *   closes its tab on a phone, and these steps have no Open key of their own.
+ *   Open Google again" (`reopen`, the key's address, in a new tab, src/components/ReopenLink.astro):
+ *   Back on the site's first page closes its tab on a phone, and these steps have no Open key of
+ *   their own. On the shortest phones it follows the step's text instead (Player.astro).
  * - `app`, after the text of a step that involves another app (`away:`): the step says what to do
  *   first, then "If you opened another app: swipe up …, then press the browser."
  *
@@ -18,7 +19,7 @@
  * made in the browser: it only shows and hides these spans. The key's own drawing ({icon}) stands
  * in the words (src/components/TabsIcon.astro), the site's name for {site}.
  */
-import ExternalLink from '@lucide/astro/icons/external-link';
+import ReopenLink from './ReopenLink.astro';
 import TabsIcon from './TabsIcon.astro';
 import { makeT } from '../lib/i18n';
 import { BACK_FAMILIES, type BackFamily } from '../lib/open-link';
@@ -67,11 +68,7 @@ const words = (f: 'any' | BackFamily) => {
     kind === 'site' && reopen && (
       <>
         {' '}
-        <a class="reopen" href={reopen} target="_blank" rel="noopener" data-reopen>
-          {t('wayBack.site.reopen', { site })}
-          <ExternalLink class="icon icon-new-tab" aria-hidden="true" />
-          <span class="visually-hidden"> {t('open.newTab')}</span>
-        </a>
+        <ReopenLink lang={lang} url={reopen} site={site} />
       </>
     )
   }

@@ -167,7 +167,11 @@ test('open, two pages further in the new tab, back to the lesson: its next step 
     const [reopened] = await Promise.all([context.waitForEvent('page'), again.click()]);
     await reopened.waitForLoadState();
     expect(reopened.url(), family).toBe(opened);
-    expect(page.url(), `${family}: the lesson keeps its tab`).toBe(lesson);
+    await expect(page, `${family}: the lesson keeps its tab, on its step`).toHaveURL(new RegExp(`${found!.next}$`));
+    // The shortest phone (568px): the link follows the step's text instead, so the picture keeps its room; one link, never two.
+    await page.setViewportSize({ width: 320, height: 568 });
+    await expect(page.locator('.reopen:visible'), family).toHaveCount(1);
+    await expect(page.locator('.player-body > .reopen-after .reopen'), family).toBeVisible();
     await context.close();
   }
 });
