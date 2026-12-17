@@ -8,7 +8,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { checkLesson, openWordsOf, typedAddresses, type CheckContext } from '../../src/lib/lesson-check';
+import {
+  checkAcrossLanguages,
+  checkLesson,
+  openWordsOf,
+  sentToAddresses,
+  typedAddresses,
+  type CheckContext,
+} from '../../src/lib/lesson-check';
 import { localeFiles } from '../../src/lib/i18n';
 import { backFamily, hostOf, openLabel, openLink, openProblems } from '../../src/lib/open-link';
 import { practiceSchema } from '../../src/lib/practice';
@@ -71,7 +78,7 @@ describe('the key', () => {
 });
 
 const words = openWordsOf({
-  meta: { addressWords: 'address bar, web address', typeWords: 'type, enter, press' },
+  meta: { addressWords: 'address bar, web address', typeWords: 'type, enter, press', goWords: 'open, go to' },
   open: { button: 'Open {address}' },
 })!;
 const ctx: CheckContext = {
@@ -82,7 +89,7 @@ const ctx: CheckContext = {
   openWords: () => words,
 };
 
-function lesson(step: Record<string, unknown> = {}): Lesson {
+function lesson(step: Record<string, unknown> = {}, top: Record<string, unknown> = {}): Lesson {
   return lessonSchema.parse({
     id: '01-x',
     order: 1,
@@ -102,6 +109,7 @@ function lesson(step: Record<string, unknown> = {}): Lesson {
         image: { src: 'media/shared/a.svg', alt: title },
       })),
     ],
+    ...top,
   });
 }
 const open = (l: Lesson, practice?: Parameters<typeof checkLesson>[0]['practice']) =>
@@ -144,10 +152,83 @@ describe('rule open', () => {
 
   it('every language of this site has the words the rule reads', () => {
     for (const [lang, strings] of Object.entries(localeFiles)) {
-      expect(
-        openWordsOf(strings as Parameters<typeof openWordsOf>[0]),
-        `locales/${lang}.json › meta.addressWords, meta.typeWords, open.button`,
-      ).toBeDefined();
+      const found = openWordsOf(strings as Parameters<typeof openWordsOf>[0]);
+      expect(found, `locales/${lang}.json › meta.addressWords, meta.typeWords, open.button`).toBeDefined();
+      expect(found?.go.length, `locales/${lang}.json › meta.goWords`).toBeGreaterThan(0);
     }
+  });
+});
+
+/** A first step that sends nobody anywhere, so only the text under test can break rule open. */
+const plainStep = { text: 'Press it.' };
+
+describe('rule open beyond the steps: every text a learner reads', () => {
+  it('a short version that sends the learner to an address as plain words fails; one that names its own key passes', () => {
+    const plain = open(lesson(plainStep, { short: ['ChatGPT is an AI app.', 'Open **chatgpt.com**.', 'Ask in plain words.'] }));
+    expect(plain.map((i) => i.where)).toEqual(['short version, line 2']);
+    expect(plain[0]?.message).toContain('[chatgpt.com](https://chatgpt.com)');
+    const keyed = { open: 'https://chatgpt.com', short: ['ChatGPT is an AI app.', 'Press **Open chatgpt.com** below.', 'Ask.'] };
+    expect(open(lesson(plainStep, keyed))).toEqual([]);
+    // Beside its key, the short version may say what to do in the new tab.
+    expect(open(lesson(plainStep, { ...keyed, short: [...keyed.short.slice(0, 2), 'Then press the address bar.'] }))).toEqual([]);
+  });
+
+  it("the short version's key is named in it, and is a whole website", () => {
+    const found = open(lesson(plainStep, { open: 'https://chatgpt.com', short: ['An AI app.', 'Ask in plain words.', 'Delete chats.'] }));
+    expect(found.map((i) => i.message).join()).toContain('**Open chatgpt.com**');
+    expect(() => lesson(plainStep, { open: 'chatgpt.com' })).toThrow(/https:\/\//);
+  });
+
+  it('a tip, a summary or an introduction may not send the learner out of the tab; a link or a key may', () => {
+    expect(open(lesson({ ...plainStep, tip: 'Next time, type **gmail.com** in the browser.' })).map((i) => i.where)).toEqual([
+      'step 1 › tip',
+    ]);
+    expect(open(lesson({ ...plainStep, warning: 'Go to gmail.com first.' })).map((i) => i.where)).toEqual(['step 1 › warning']);
+    expect(open(lesson({ ...plainStep, tip: 'Next time, go to [gmail.com](https://gmail.com) the same way.' }))).toEqual([]);
+    expect(open(lesson(plainStep, { summary: 'Type what you want in the address bar.' })).map((i) => i.where)).toEqual(['summary']);
+    expect(open(lesson(plainStep, { summary: 'Search from the address bar, skip the ads.' }))).toEqual([]);
+    const intro = checkLesson(
+      { lang: 'en', folder: '01-x', lesson: lesson(plainStep), body: 'First, open **gmail.com**.', practice: undefined },
+      ctx,
+    );
+    expect(intro.filter((i) => i.rule === 'open').map((i) => i.where)).toEqual(['introduction']);
+    // On a step with the key, its tip is read in the new tab.
+    expect(open(lesson({ open: 'https://gmail.com', tip: 'There, press the address bar and type gmail.com.' }))).toEqual([]);
+    // Naming an address is not sending the learner there.
+    expect(open(lesson({ ...plainStep, tip: 'The address then changes to **copilot.com**.' }))).toEqual([]);
+  });
+
+  it('Check yourself and the end of Try it are read too; the Try it screen itself is not', () => {
+    const practice = practiceSchema.parse(parse(readFileSync('content/en/lessons/05-first-ai-question/practice.yaml', 'utf8')));
+    const at = (p: typeof practice) =>
+      open(lesson({ open: 'https://chatgpt.com', text: 'Press **Open chatgpt.com**.' }), p).map((i) => i.where);
+    expect(at(practice)).toEqual([]);
+    const [q] = practice.check ?? [];
+    if (!q) throw new Error('lesson 5 has Check yourself');
+    const wrong = { ...practice, check: [{ ...q, answers: q.answers.map((a, i) => (i ? a : { ...a, why: 'Then open chatgpt.com.' })) }] };
+    expect(at(wrong)).toEqual(['practice › check › question 1 › why']);
+    const done = {
+      ...practice,
+      try: practice.try && { ...practice.try, done: { ...practice.try.done, text: 'Now type **chatgpt.com** in your browser.' } },
+    };
+    expect(at(done)).toContain('practice › try › done');
+  });
+
+  it('sentToAddresses: the address with a word that sends, not in a link or a key name', () => {
+    expect(sentToAddresses('Open **chatgpt.com**. It is free.', words)).toEqual([
+      { sentence: 'Open **chatgpt.com**.', addresses: ['chatgpt.com'] },
+    ]);
+    expect(sentToAddresses('Press **Open chatgpt.com**. Open [claude.ai](https://claude.ai).', words)).toEqual([]);
+    expect(sentToAddresses('The answer: chatgpt.com.', words)).toEqual([]);
+  });
+
+  it('every language keeps the short version key, or none does', () => {
+    const lt = {
+      lang: 'lt',
+      lesson: lesson(plainStep, { open: 'https://chatgpt.com', short: ['A.', 'Press **Open chatgpt.com**.', 'C.'] }),
+    };
+    const en = { lang: 'en', lesson: lesson(plainStep) };
+    expect(checkAcrossLanguages([lt, en], 'lt').filter((i) => i.message.includes('short version'))).toHaveLength(1);
+    expect(checkAcrossLanguages([lt, { ...en, lesson: lt.lesson }], 'lt').filter((i) => i.message.includes('short version'))).toEqual([]);
   });
 });

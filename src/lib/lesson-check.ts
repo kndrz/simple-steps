@@ -53,6 +53,8 @@ export interface CheckContext {
 export interface OpenWords {
   address: string[];
   type: string[];
+  /** Words that send the learner to a place: "open", "go to", "visit" (meta.goWords; may be empty). */
+  go: string[];
   /** The key's words with {address} in them: "Open {address}". */
   button: string;
 }
@@ -68,20 +70,42 @@ export function openWordsOf(locale: { meta?: Record<string, unknown>; open?: { b
       : [];
   const address = list(locale?.meta?.addressWords);
   const type = list(locale?.meta?.typeWords);
+  const go = list(locale?.meta?.goWords);
   const button = locale?.open?.button;
   return address.length && type.length && typeof button === 'string' && button.includes('{address}')
-    ? { address, type, button }
+    ? { address, type, go, button }
     : undefined;
 }
+
+/** A text cut into sentences, list items and paragraphs, without their list marks. */
+const sentencesOf = (text: string) =>
+  text
+    .split(/(?<=[.!?…])\s+|\n\s*\n|\n\s*-\s/)
+    .map((s) => s.replace(/^[-*]\s+/, '').trim())
+    .filter(Boolean);
 
 /** The sentences of a text that tell the learner to type an address or press the address bar. */
 export function typedAddresses(text: string, words: Pick<OpenWords, 'address' | 'type'>): string[] {
   const address = words.address.map(wordPattern);
   const type = words.type.map(wordPattern);
-  return text
-    .split(/(?<=[.!?…])\s+|\n\s*\n|\n\s*-\s/)
-    .map((s) => s.replace(/^[-*]\s+/, '').trim())
-    .filter((s) => address.some((a) => a.test(s)) && type.some((t) => t.test(s)));
+  return sentencesOf(text).filter((s) => address.some((a) => a.test(s)) && type.some((t) => t.test(s)));
+}
+
+/**
+ * The sentences of a text that send the learner to a real web address as plain words: the address
+ * with a word that types, presses or opens (meta.typeWords, meta.goWords) in the same sentence,
+ * "Open **chatgpt.com**". Not a link's words (a link opens in a new tab, src/lib/markdown.ts) and
+ * not the name of an "Open …" key (**Open chatgpt.com**): the key is on the page.
+ */
+export function sentToAddresses(text: string, words: OpenWords): { sentence: string; addresses: string[] }[] {
+  const [before = '', after = ''] = words.button.split('{address}');
+  const keyName = new RegExp(`\\*\\*${escapeRegExp(before)}[^*]+${escapeRegExp(after)}\\*\\*`, 'g');
+  const go = [...words.type, ...words.go].map(wordPattern);
+  const read = text.replace(/\[[^\]]*\]\([^)]*\)/g, ' ').replace(keyName, ' ');
+  return sentencesOf(read)
+    .filter((s) => go.some((g) => g.test(s)))
+    .map((sentence) => ({ sentence, addresses: webAddresses(sentence) }))
+    .filter((s) => s.addresses.length);
 }
 
 /**
@@ -520,6 +544,30 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   explain('explanation', lesson.explain);
   text('introduction', body, 'block');
 
+  // Rule open beyond the steps' own texts (checkOpenText); the short version's key (open:).
+  const openWords = ctx.openWords?.(lang);
+  const goesOut = (where: string, value: string | undefined, keyed = false) =>
+    checkOpenText(where, value, { words: openWords, keyed }, add);
+  const short = (lesson as { short?: string[] }).short ?? [];
+  goesOut('title', lesson.title);
+  goesOut('summary', lesson.summary);
+  for (const [i, line] of short.entries()) goesOut(`short version, line ${i + 1}`, line, lesson.open !== undefined);
+  for (const [i, line] of (lesson.explain?.lines ?? []).entries()) goesOut(`explanation, line ${i + 1}`, line);
+  goesOut('introduction', body);
+  if (lesson.open !== undefined) {
+    for (const problem of openProblems(lesson.open)) add('error', 'open', 'short version', problem);
+    const link = openLink(lesson.open);
+    const key = link && openWords && openLabel(openWords.button, link.address);
+    if (key && !short.some((line) => line.includes(`**${key}**`))) {
+      add(
+        'error',
+        'open',
+        'short version',
+        `open: puts the key under the short version: a line names it as the learner sees it, in bold: **${key}** (locales/${lang}.json › open.button) (docs/LESSONS.md#doing-it-on-the-same-device)`,
+      );
+    }
+  }
+
   for (const [i, step] of lesson.steps.entries()) {
     const at = `step ${i + 1}`;
     text(`${at} › title`, step.title);
@@ -527,6 +575,9 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     text(`${at} › tip`, step.tip, 'block', `step ${i + 1} tip`);
     text(`${at} › warning`, step.warning, 'block', `step ${i + 1} warning`);
     explain(`${at} › explanation`, step.explain);
+    goesOut(`${at} › tip`, step.tip, step.open !== undefined);
+    goesOut(`${at} › warning`, step.warning, step.open !== undefined);
+    for (const [n, line] of (step.explain?.lines ?? []).entries()) goesOut(`${at} › explanation, line ${n + 1}`, line);
     const words = wordCount(step.text);
     if (words > READABILITY.stepWords) {
       add('warning', 'readability', at, `${words} words: split it into two steps (aim for ≤ ${READABILITY.stepWords})`);
@@ -584,7 +635,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkRecipe(lesson, add, practice?.try?.step);
   const places = ctx.positionWords?.(lang);
   if (places) checkPositions(lesson, practice, places, add);
-  if (practice) checkPractice(lesson, practice, { media, text, add });
+  if (practice) checkPractice(lesson, practice, { media, text, add, goesOut });
   return issues;
 }
 
@@ -813,6 +864,43 @@ function checkOpen(
 }
 
 /**
+ * Rule `open` beyond a step's own text: every other text a learner reads (title, summary, short
+ * version, introduction, explanations, tips and warnings, Check yourself, the end of Try it). None
+ * of them sends the learner to a real website as plain words ("Open **chatgpt.com**": typed into
+ * this tab, it takes the lesson away) or tells them to type into the address bar. A link is fine
+ * (it opens in a new tab, src/lib/markdown.ts), and so is naming a key (**Open chatgpt.com**).
+ * `keyed`: the text stands beside a key that opens the site in a new tab (a step with `open:`, the
+ * short version of a lesson with `open:`), where the typing happens in that new tab. Left out: a
+ * step's text (checkOpen), Try it's own screen (typing is practised there), alt texts (they
+ * describe a screen).
+ */
+function checkOpenText(
+  where: string,
+  value: string | undefined,
+  { words, keyed, help = 'docs/LESSONS.md#doing-it-on-the-same-device' }: { words: OpenWords | undefined; keyed: boolean; help?: string },
+  add: Add,
+) {
+  if (!value || !words || keyed) return;
+  for (const { sentence, addresses } of sentToAddresses(value, words)) {
+    const [first] = addresses;
+    add(
+      'error',
+      'open',
+      where,
+      `"${clip(sentence)}" sends the learner to ${addresses.join(', ')} as plain words: typed into this tab, it takes the lesson away. Make it a link, [${first}](https://${first}) (it opens in a new tab), name a step's key (**${openLabel(words.button, first ?? '')}**), or give the short version its own key (open:) (${help})`,
+    );
+  }
+  for (const sentence of typedAddresses(value, words)) {
+    add(
+      'error',
+      'open',
+      where,
+      `"${clip(sentence)}" tells the learner to type into the address bar: in the lesson's own tab that takes the lesson away. Point to the step with the key (open:), or to a new tab; typing is practised on a Try it screen (${help})`,
+    );
+  }
+}
+
+/**
  * The come-back card (src/lib/come-back.ts) is found from the step's data. Here: the derivation can
  * read the web address the text names (written in small letters, as the address bar shows it), and
  * `away: true` stands only on a step to do that nothing else marks as going away.
@@ -874,6 +962,8 @@ export function unlabeledControls(text: string, drawing: string): string[] {
 interface Checks {
   media(where: string, path: string | undefined): void;
   text(where: string, value: string | undefined, kind?: 'block' | 'inline'): void;
+  /** Rule open on a text beyond a step's own (checkOpenText). */
+  goesOut(where: string, value: string | undefined): void;
   add: Add;
 }
 
@@ -886,7 +976,7 @@ export const CHECK_QUESTIONS = { min: 2, max: 3 };
  * it, the words are as plain as the lesson's (and hold no links: a practice screen never leads
  * anywhere), and the pictures of the questions follow the rules of step pictures.
  */
-function checkPractice(lesson: Lesson, practice: Practice, { media, text, add }: Checks) {
+function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOut, add }: Checks) {
   const t = practice.try;
   if (t) {
     const host = lesson.steps[t.step - 1];
@@ -916,6 +1006,7 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, add }:
       if (task.do === 'choose') for (const o of task.options) plain(`${at} › options`, o.text);
     }
     plain('practice › try › done', t.done.text, 'block');
+    goesOut('practice › try › done', t.done.text);
     // The end hands over to the real task: "Now do it for real: in your own browser, type **chatgpt.com**."
     const targets = webAddresses(host?.text);
     const named = webAddresses(t.done.text);
@@ -942,9 +1033,12 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, add }:
   for (const [i, q] of questions.entries()) {
     const at = `practice › check › question ${i + 1}`;
     text(`${at} › question`, q.question, 'block');
+    goesOut(`${at} › question`, q.question);
     for (const a of q.answers) {
       text(`${at} › answer`, a.text);
       text(`${at} › why`, a.why, 'block');
+      goesOut(`${at} › answer`, a.text);
+      goesOut(`${at} › why`, a.why);
     }
     if (!q.image) {
       add('warning', 'practice', at, 'no picture: a question about a picture of the screen is easier to answer');

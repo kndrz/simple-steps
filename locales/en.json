@@ -8,7 +8,8 @@
     "positionWords": "at the top, at the bottom, top left, top right, bottom left, bottom right, upper left, upper right, on the left, on the right, top of the screen, bottom of the screen",
     "controlWords": "address bar, tab, tabs, **back**",
     "addressWords": "address bar, web address, website address",
-    "typeWords": "type, enter, press, tap, write"
+    "typeWords": "type, enter, press, tap, write",
+    "goWords": "open, go to, visit"
   },
   "nav": {
     "skip": "Skip to the main part",

@@ -8,7 +8,8 @@
     "positionWords": "viršuje, apačioje, kairėje, dešinėje, viršutin*, apatin*",
     "controlWords": "adreso eilut*, skirtuk*, **atgal**",
     "addressWords": "adreso eilut*, interneto adres*, svetainės adres*",
-    "typeWords": "įrašyk*, įvesk*, parašyk*, rašyk*, paspausk*, spausk*, bakstel*"
+    "typeWords": "įrašyk*, įvesk*, parašyk*, rašyk*, paspausk*, spausk*, bakstel*",
+    "goWords": "atidaryk*, atsidaryk*, atverk*, atsiverk*, eik*, nueik*, užeik*, apsilank*"
   },
   "nav": {
     "skip": "Pereiti prie pagrindinės dalies",
