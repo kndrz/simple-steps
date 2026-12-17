@@ -777,6 +777,17 @@ on a phone: [open-key-flow-2026-12-17.mp4](review/open-key-flow-2026-12-17.mp4) 
 stand-in page plays the website).
 <img src="review/open-key-2026-12-17.webp" alt="Six pairs of phone screens in Lithuanian, before with a grey frame, after with an amber one. Lesson 1 step 1 and lesson 22 step 7: before, the card Keep this lesson open filled the first screen; after, the key Open gmail.com or Open google.com stands under the title with one line on how to come back, then the picture. Lesson 5 step 1: before, the card pushed the Try it practice down; after, the practice starts right under the title. Lesson 0 step 8 on Android and on an iPhone: after, the key Open lt.wikipedia.org and a drawing numbered 1 to 4 for Back, the tabs, the lesson's tab and the app list. Lesson 22 step 2, about the address bar, is unchanged." width="800">
 
+**Review round 5 (2026-12-17, a real learner lost the lesson):** one way back that always works.
+After the Open key, Back walks through the site's pages and stops; the tabs never fail. So every
+step that goes on in the opened tab says it under its title, for the device ("Back to this lesson:
+press ⧉ at the top right, then its tab"; iPhone: ⋯, All Tabs, then its tab), found from the steps'
+data (rule `way-back`). "Not back here? Show me how" opens lesson 0's drawing over the step, the
+address unchanged. The Open key is amber until pressed; after Try it it stands in the "Practice
+finished" box, in sight above Back / Next at 320 px. A texted code is read in the notice. The tab
+is named "Ir aš moku · 3/8 …". The fold test now reads the iPhone's words on the iPhone sizes.
+<img src="review/way-back-2026-12-17.webp" alt="Three pairs of phone screens in Lithuanian, before with a grey frame, after with an amber one. Lesson 1 step 3 on Android and on an iPhone: after, a line under the title, Grįžti į pamoką, with the drawn tabs key and where it is, then the picture. Lesson 5 step 1 after the practice: before, the Open key was below the screen; after, it stands amber under Praktika baigta with the way back under it." width="800">
+<img src="review/way-back-open-2026-12-17.webp" alt="Two pairs of phone screens in Lithuanian. Lesson 1 step 1: before, the Open gmail.com key was plain and I did it, next amber; after, the Open key is amber, the way back under it, and the next key plain. Lesson 1 step 3: after, the sheet Kaip grįžti į šią pamoką over the step, with the numbered Android drawing and its lines, and the key Atgal į žingsnį." width="800">
+
 ## Library candidates (reusable patterns from this project)
 
 - **Atkinson Hyperlegible Next** (Braille Institute, OFL-1.1, `@fontsource-variable/atkinson-hyperlegible-next` 5.3.1,
