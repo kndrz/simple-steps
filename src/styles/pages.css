@@ -45,6 +45,11 @@
 .featured-link .icon {
   flex: none;
 }
+/* A long word with text twice as big (Lithuanian "dirbtiniam") breaks instead of cutting the link. */
+.featured-link span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 /* A short phone (the first iPhone SE): the title and "Start here" keep the first screen; the link
    follows them, before the promises (tests/e2e/fold.spec.ts). */
 @media (max-height: 37.5em) {
