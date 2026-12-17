@@ -35,7 +35,7 @@ explain:
   lines:
     - DI – tarsi pagalbininkas, perskaitęs visą biblioteką.
     - Klausiate savais žodžiais. Jis iškart atsako, irgi paprastais žodžiais.
-    - Atsako iš to, ką prisimena. Kartais suklysta, o kalba taip pat užtikrintai.
+    - Atsako iš to, ką prisimena. Kartais suklysta, bet kalba vis tiek užtikrintai.
     - Todėl tai, kas svarbu, pasitikrinkite dar kitur.
 steps:
   - title: Atidarykite „ChatGPT“
@@ -44,7 +44,7 @@ steps:
     text: |
       „ChatGPT“ – viena iš dirbtinio intelekto programėlių. Pradžiai paskyros nereikia.
 
-      Pirma pasipraktikuokite panašioje naršyklėje: jos adreso eilutėje įrašykite **chatgpt.com**. Tada paspauskite **Atidaryti chatgpt.com** – tikrasis „ChatGPT“ atsivers naujame skirtuke.
+      Pirma pasipraktikuokite paveikslėlyje žemiau: jo adreso eilutėje įrašykite **chatgpt.com**. Tada paspauskite **Atidaryti chatgpt.com** – tikrasis „ChatGPT“ atsivers naujame skirtuke.
     image:
       src: media/shared/chatgpt/open.svg
       alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta chatgpt.com. Po ja – „ChatGPT“ puslapis su teksto laukeliu klausimui.
@@ -94,7 +94,7 @@ steps:
       alt: '„ChatGPT“ puslapis: klausimas, atsakymas, o apačioje – tuščias teksto laukelis naujam klausimui. Laukelis apibrėžtas.'
     tip: Neprisijungus pokalbiai neišsaugomi. Kitą kartą tiesiog pradėsite iš naujo.
 ---
-Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais. Ji atsako raštu per kelias sekundes. Specialių komandų nėra.
+Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais. Ji atsako per kelias sekundes. Specialių komandų nėra.
 
 Paveikslėliai – „ChatGPT“ ekrano piešiniai be užrašų. Pažymėta vieta – ta, kurią reikia spausti.
 
