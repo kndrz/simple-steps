@@ -73,7 +73,7 @@ const data = {
   >
     {tryIt.screen === 'browser' && <BrowserScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
     {tryIt.screen === 'search' && <SearchScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
-    {tryIt.screen === 'app-store' && <AppStoreScreen tryIt={tryIt} w={w} />}
+    {tryIt.screen === 'app-store' && <AppStoreScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
     {tryIt.screen === 'phone-home' && <PhoneHomeScreen tryIt={tryIt} w={w} />}
     {tryIt.screen === 'settings' && <SettingsScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
   </div>

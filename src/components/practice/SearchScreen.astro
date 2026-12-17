@@ -24,10 +24,16 @@ const address = w(words.address);
 <div class="try-window">
   <BrowserBar t={t} parts={['back', 'address']} address={address} labelLang={labelLang} />
   <div class="try-state try-search-home" data-try-state="home" data-address={address}>
-    <SearchBox placeholder={w(words.placeholder)} button={w(words.button)} big />
+    <SearchBox label={t('practice.parts.searchBox')} labelLang={labelLang} placeholder={w(words.placeholder)} button={w(words.button)} big />
   </div>
   <div class="try-state try-search-results" data-try-state="results" data-address={address} hidden>
-    <SearchBox placeholder={w(words.placeholder)} button={w(words.button)} mirror="search-box address" />
+    <SearchBox
+      label={t('practice.parts.searchBox')}
+      labelLang={labelLang}
+      placeholder={w(words.placeholder)}
+      button={w(words.button)}
+      mirror="search-box address"
+    />
     <ul class="try-results">
       {
         words.results.map((r) => (

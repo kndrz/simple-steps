@@ -19,6 +19,7 @@ import {
   practicePages,
   ready,
   says,
+  sharedNames,
   smallTargets,
   storage,
   tasksOf,
@@ -62,6 +63,17 @@ for (const path of tries) {
       await expect(count).toHaveText(t('practice.taskOf', { n: 1, total: tasks.length }));
       await expect(feedback(page)).toBeEmpty();
       await expect(page.locator('[data-try-ask]')).toBeFocused();
+    });
+
+    test('no two keys share a name, in every state (a screen reader could not tell them apart)', async ({ page }) => {
+      await page.goto(path);
+      await ready(page);
+      const tasks = await tasksOf(page);
+      for (const [i, task] of tasks.entries()) {
+        expect(await sharedNames(page), `task ${i + 1}`).toEqual([]);
+        await doRight(page, task);
+      }
+      expect(await sharedNames(page), 'the end').toEqual([]);
     });
 
     test('a wrong press says where to look, never just "wrong"; the hint rings the part', async ({ page }) => {

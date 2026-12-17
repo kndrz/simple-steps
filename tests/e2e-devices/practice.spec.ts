@@ -16,6 +16,7 @@ import {
   part,
   ready,
   says,
+  sharedNames,
   smallTargets,
   tasksOf,
 } from '../e2e/practice-helpers';
@@ -108,9 +109,11 @@ for (const path of [store, home, settings]) {
       for (const [i, task] of tasks.entries()) {
         expect(await axe(page), `task ${i + 1}`).toEqual([]);
         expect(await offView(page, task), `task ${i + 1}: what it names is on view`).toEqual([]);
+        expect(await sharedNames(page), `task ${i + 1}: no two keys share a name`).toEqual([]);
         await doRight(page, task);
       }
       expect(await axe(page), 'the end').toEqual([]);
+      expect(await sharedNames(page), 'the end: no two keys share a name').toEqual([]);
     });
   }
 

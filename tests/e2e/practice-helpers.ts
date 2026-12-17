@@ -115,6 +115,16 @@ export async function smallTargets(page: Page): Promise<string[]> {
   );
 }
 
+/**
+ * Names that two or more keys of the block share, as a screen reader hears them (the accessibility
+ * tree of what is on view): two keys both called "Search" cannot be told apart.
+ */
+export async function sharedNames(page: Page): Promise<string[]> {
+  const tree = await tryBlock(page).ariaSnapshot();
+  const names = [...tree.matchAll(/^\s*- (?:button|link|textbox|checkbox|switch) "((?:[^"\\]|\\.)*)"/gm)].map((m) => m[1] ?? '');
+  return [...new Set(names.filter((n, i) => names.indexOf(n) !== i))];
+}
+
 /** The block is on view and ready (the script has shown it). */
 export async function ready(page: Page) {
   await expect(tryBlock(page)).toBeVisible();
