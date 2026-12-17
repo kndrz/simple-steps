@@ -26,7 +26,7 @@
 # button does and keep the English name next to it.
 id: 16-chatgpt
 status: published
-translatedFrom: {lang: lt, source: f422ccf8e478}
+translatedFrom: {lang: lt, source: dad2e0eb91b7}
 countryChecked: [step 3 warning]
 unverified: the sign-up buttons, what the sign-up asks for and the place of Temporary come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 16
@@ -61,7 +61,7 @@ country:
 steps:
   - title: Open ChatGPT
     kind: do
-    open: https://chatgpt.com
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       ChatGPT is an AI app from the company OpenAI. You ask in plain words, and it answers in writing or aloud.
 

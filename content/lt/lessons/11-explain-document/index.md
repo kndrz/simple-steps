@@ -53,7 +53,7 @@ steps:
     tip: Lietuvoje svarbiausia uždengti asmens kodą – 11 skaitmenų, dažniausiai įrašytų šalia vardo ir pavardės.
   - title: Nufotografuokite dokumentą
     kind: do
-    open: https://chatgpt.com
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę ([kaip tai padaryti](lesson:05-first-ai-question)). Šalia teksto laukelio paspauskite pliuso ženklą **+** ir pasirinkite nuotraukų ir failų pridėjimą (**Add photos & files**) (1). Telefonas paklaus, kuo naudotis: pasirinkite fotoaparatą (2).
 

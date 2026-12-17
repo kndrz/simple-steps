@@ -79,7 +79,7 @@ export function initExplain() {
   });
 }
 
-/** "Not back here? Show me how" (src/components/WayBackHow.astro). */
+/** "Show me how to switch tabs" (src/components/WayBackHow.astro). */
 export function initWayBackHow() {
   initSheets({
     details: 'way-back-how',

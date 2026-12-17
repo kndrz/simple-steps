@@ -52,8 +52,8 @@ the browser and its version (Settings, About):
   (Samsung Internet keeps it at the bottom)? Put the answers in that table.
 - **Samsung Internet: where is the tabs button?** On a Samsung phone, in Samsung Internet: lesson
   1, **Open gmail.com**, then back to the lesson and **I did it, next**. Step 2 says "Switch to the
-  Gmail tab: press ② and choose Gmail". Does the tester find the tabs button (Samsung Internet
-  keeps it in the bar at the bottom, not at the top right as Chrome does), the Gmail tab in its
+  Google tab: press ② and choose it". Does the tester find the tabs button (Samsung Internet
+  keeps it in the bar at the bottom, not at the top right as Chrome does), the Google tab in its
   list, and the lesson's tab on the way back? Note where the button is and what it looks like (a
   square with a number, or two squares).
 - **How long does the text-message notice stay?** Lesson 1, step 7 (and lesson 18, step 2): the

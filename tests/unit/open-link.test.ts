@@ -18,7 +18,7 @@ import {
   type CheckContext,
 } from '../../src/lib/lesson-check';
 import { localeFiles } from '../../src/lib/i18n';
-import { backFamily, hostOf, openLabel, openLink, openProblems } from '../../src/lib/open-link';
+import { backFamily, hostOf, openLabel, openLink, openProblems, siteNameOf } from '../../src/lib/open-link';
 import { practiceSchema } from '../../src/lib/practice';
 import { lessonSchema, type Lesson } from '../../src/lib/schema';
 import { familyOf } from '../../src/scripts/open-link';
@@ -58,6 +58,20 @@ describe('the key', () => {
     }
     expect(openProblems({ url: 'https://gmail.com', label: 'Gmail' })).not.toEqual([]);
     expect(() => lesson({ open: 'gmail.com' })).toThrow(/https:\/\//);
+  });
+
+  it("the site's name for the steps in its tab: name:, else the address on the key", () => {
+    expect(siteNameOf('https://www.chatgpt.com/')).toBe('chatgpt.com');
+    expect(siteNameOf({ url: 'https://lt.wikipedia.org/wiki/Sriuba', label: 'wikipedia.org' })).toBe('wikipedia.org');
+    expect(siteNameOf({ url: 'https://accounts.google.com/signup', label: 'gmail.com', name: ' Google ' })).toBe('Google');
+    expect(siteNameOf('gmail.com')).toBeUndefined();
+    expect(siteNameOf(undefined)).toBeUndefined();
+    expect(openProblems({ url: 'https://chromewebstore.google.com', name: 'Chrome internetinė parduotuvė' })).toEqual([]);
+    for (const name of ['', '  ', '**Gmail**', 'Gmail\nmail', '{site}', 'A name far too long for the tab of any browser at all']) {
+      expect(openProblems({ url: 'https://gmail.com', name }), JSON.stringify(name)).toMatchObject([
+        expect.stringMatching(/is not a site's name/),
+      ]);
+    }
   });
 
   it("the way back follows the device: the phone's Back, Safari's ‹, the lesson's tab", () => {

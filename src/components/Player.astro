@@ -89,14 +89,17 @@ const comeBack = comeBackStep(learnerSteps, isHome) === position;
  * on the first screen; on a Try it step after the text, so the learner practises first. Until it
  * is pressed it is the amber key and "I did it, next" waits as a plain one (src/scripts/open-link.ts).
  *
- * One way back (src/lib/come-back.ts › wayBackLines): every step that goes on in the tab the key
- * opened, or happens in another app, says how to come back in one line under its title. Under the
- * text of such a step (and of the Open key's), "Not back here? Show me how" opens the drawing of
- * the way back on this device, over the step: the learner stays on the lesson's page. Back, which
- * returns to the lesson only right after opening, is named on the Open key's step only.
+ * Between the tabs (src/lib/come-back.ts › wayBackLines): every step that goes on in the tab the
+ * key opened says under its title how to switch to the site's tab and back ("Switch to the Google
+ * tab: …"), read here before the learner goes there; a step that involves another app says after
+ * its text how to come back from one, once the step has said what to do. Under the text of such a
+ * step (and of the Open key's), "Show me how to switch tabs" opens the drawing of the way on this
+ * device, over the step: the learner stays on the lesson's page. Back, which returns to the lesson
+ * only right after opening, is named on the Open key's step only.
  */
 const open = openLink(step.open);
-const family = backFamily(device);
+/** The device of the address, else the computer for a lesson for computers only (its words fit every screen it is read on). */
+const family = backFamily(device) ?? (lesson.data.platforms?.length && lesson.data.platforms.every((p) => backFamily(p) === 'computer') ? 'computer' : undefined);
 const wayBack = wayBackLines(learnerSteps, isHome)[position - 1];
 const wayBackHow = !isHome && (open || wayBack || comeBack) ? await wayBackPictures(lang) : undefined;
 const shortcuts = (family ? [family] : (['android', 'iphone'] as const)).filter((f) => f !== 'computer');
@@ -158,8 +161,8 @@ const tabTitle = stepTabTitle(lang, { n: position, total }, f(lesson.data.title)
             </div>
           )
         }
-        {/* One way back, under the title: read before the learner goes to the other tab or app. */}
-        {wayBack && <WayBack kind={wayBack} lang={lang} labelLang={labelLang} family={family} />}
+        {/* Both ways between the tabs, under the title: read before the learner goes to the site's tab. */}
+        {wayBack?.site !== undefined && <WayBack kind="site" site={wayBack.site} lang={lang} labelLang={labelLang} family={family} />}
       </div>
 
       {
@@ -180,6 +183,8 @@ const tabTitle = stepTabTitle(lang, { n: position, total }, f(lesson.data.title)
 
     <div class="player-body">
       <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
+      {/* Another app: after the text, which says what to do there (or to read a notice without opening it). */}
+      {wayBack?.app && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} />}
       {/* A Try it step practises first (the screen under the title), then opens the real site. */}
       {open && practice && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} first />}
       {/* Right after opening, Back closes the new tab on a phone: named here, on the Open key's step only. */}

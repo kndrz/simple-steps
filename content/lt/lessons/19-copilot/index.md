@@ -70,7 +70,7 @@ country:
 steps:
   - title: Atsidarykite „Copilot“
     kind: do
-    open: https://copilot.microsoft.com
+    open: {url: https://copilot.microsoft.com, name: Copilot}
     text: |
       „Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
 

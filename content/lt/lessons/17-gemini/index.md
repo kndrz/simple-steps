@@ -58,7 +58,7 @@ country:
 steps:
   - title: Atsidarykite „Gemini“
     kind: do
-    open: https://gemini.google.com
+    open: {url: https://gemini.google.com, name: Gemini}
     text: |
       „Gemini“ – bendrovės „Google“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
 

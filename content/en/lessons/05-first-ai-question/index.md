@@ -12,7 +12,7 @@
 # say whether it needs an account, and keep the five steps.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: b23607d0a85c, practice: 309929c8eb05}
+translatedFrom: {lang: lt, source: 0570d5f86b34, practice: 309929c8eb05}
 order: 5
 group: ai
 title: Your first question to AI
@@ -39,7 +39,7 @@ explain:
 steps:
   - title: Open ChatGPT
     kind: do
-    open: https://chatgpt.com
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       ChatGPT is one of the AI apps. To start, you need no account.
 

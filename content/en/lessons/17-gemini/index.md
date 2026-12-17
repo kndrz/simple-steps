@@ -24,7 +24,7 @@
 # Write each bold button name as your language's page shows it.
 id: 17-gemini
 status: published
-translatedFrom: {lang: lt, source: 6b8fda0ac91a}
+translatedFrom: {lang: lt, source: d878cc75f864}
 countryChecked: [step 3 warning]
 order: 17
 group: ai
@@ -58,7 +58,7 @@ country:
 steps:
   - title: Open Gemini
     kind: do
-    open: https://gemini.google.com
+    open: {url: https://gemini.google.com, name: Gemini}
     text: |
       Gemini is an AI app from the company Google. You ask in plain words, and it answers in writing or aloud.
 

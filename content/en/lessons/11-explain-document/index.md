@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: 0d3353cee70d}
+translatedFrom: {lang: lt, source: 55ee716b78e9}
 countryChecked: [step 1 tip, step 7 tip]
 order: 11
 group: work
@@ -54,7 +54,7 @@ steps:
     tip: Cover your personal number above all, for example your national ID or social security number. It usually stands next to your name.
   - title: Take a photo of the document
     kind: do
-    open: https://chatgpt.com
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**, or open another AI app ([how to do that](lesson:05-first-ai-question)). Next to the text field, press the plus sign **+** and choose **Add photos & files** (1). Your phone asks what to use: choose the camera (2).
 

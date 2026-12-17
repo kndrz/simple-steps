@@ -46,7 +46,7 @@ steps:
       alt: Kairėje telefono ekrane – susiliejusi lentelės nuotrauka, taip nedarykite. Dešinėje – ryški nuotrauka, lentelė apšviesta ir visa telpa į kadrą.
   - title: DI programėlėje paspauskite pliusą
     kind: do
-    open: https://chatgpt.com
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
 

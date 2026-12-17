@@ -64,7 +64,7 @@ country:
 steps:
   - title: Atsidarykite „Claude“
     kind: do
-    open: https://claude.ai
+    open: {url: https://claude.ai, name: Claude}
     text: |
       „Claude“ – bendrovės „Anthropic“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
 
@@ -75,7 +75,7 @@ steps:
     tip: Telefone galite įsidiegti programėlę. Programėlių parduotuvėje ji vadinasi „Claude by Anthropic“. Yra programėlių panašiais pavadinimais.
   - title: Susikurkite nemokamą paskyrą
     kind: do
-    away: true
+    away: notice
     text: |
       Be paskyros „Claude“ neatsako. Paskyra nemokama.
 

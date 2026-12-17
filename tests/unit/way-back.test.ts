@@ -45,29 +45,42 @@ const read = (more: Partial<AwayStep> = {}): AwayStep => ({
   ...more,
 });
 
-describe('which steps say how to come back', () => {
-  it('after the Open key, every step to do on another site or app goes on in that tab', () => {
-    expect(wayBackLines([open(), site(), site({ image: { src: 'media/shared/email/terms-agree.svg' } })])).toEqual([
-      undefined,
-      'tab',
-      'tab',
-    ]);
+const tab = { site: 'gmail.com' };
+
+describe('which steps say how to switch to the site and back', () => {
+  it("after the Open key, every step to do on another site or app goes on in that tab: the line names the key's site", () => {
+    expect(wayBackLines([open(), site(), site({ image: { src: 'media/shared/email/terms-agree.svg' } })])).toEqual([undefined, tab, tab]);
+    // The site's name: open: {name:}, else the address on the key.
+    expect(wayBackLines([open({ open: { url: 'https://gmail.com', name: 'Google' } }), site()])).toEqual([undefined, { site: 'Google' }]);
+    expect(wayBackLines([open({ open: { url: 'https://lt.wikipedia.org', label: 'wikipedia.org' } }), site()])[1]).toEqual({
+      site: 'wikipedia.org',
+    });
   });
 
   it('none before the Open key, none on its own step (the key has its way back), none on steps to read', () => {
-    expect(wayBackLines([site(), open(), read(), site()])).toEqual([undefined, undefined, undefined, 'tab']);
+    expect(wayBackLines([site(), open(), read(), site()])).toEqual([undefined, undefined, undefined, tab]);
   });
 
   it("the site's part ends at a step on this website again (its own picture, a Try it screen)", () => {
-    expect(wayBackLines([open(), site(), here(), site()])).toEqual([undefined, 'tab', undefined, undefined]);
+    expect(wayBackLines([open(), site(), here(), site()])).toEqual([undefined, tab, undefined, undefined]);
     expect(wayBackLines([open(), { kind: 'do', text: 'Practise here.' }, site()])).toEqual([undefined, undefined, undefined]);
-    // The next Open key starts it again.
-    expect(wayBackLines([open(), here(), open(), site()])).toEqual([undefined, undefined, undefined, 'tab']);
+    // The next Open key starts it again, with its own site.
+    expect(wayBackLines([open(), here(), open({ open: 'https://chatgpt.com' }), site()])).toEqual([
+      undefined,
+      undefined,
+      undefined,
+      { site: 'chatgpt.com' },
+    ]);
   });
 
-  it('away: true is another app, anywhere: the way back from an app; the site part goes on after it', () => {
-    expect(wayBackLines([here({ away: true }), site()])).toEqual(['app', undefined]);
-    expect(wayBackLines([open(), site(), site({ away: true }), site()])).toEqual([undefined, 'tab', 'app', 'tab']);
+  it('away: true is another app, anywhere: only the way back from an app; the site part goes on after it', () => {
+    expect(wayBackLines([here({ away: true }), site()])).toEqual([{ app: true }, undefined]);
+    expect(wayBackLines([open(), site(), site({ away: true }), site()])).toEqual([undefined, tab, { app: true }, tab]);
+  });
+
+  it("away: notice stays in the site's tab with a notice of another app: both lines (only the app's outside the site's part)", () => {
+    expect(wayBackLines([open(), site(), site({ away: 'notice' }), site()])).toEqual([undefined, tab, { ...tab, app: true }, tab]);
+    expect(wayBackLines([here({ away: 'notice' })])).toEqual([{ app: true }]);
   });
 
   it('the lesson that teaches the way back shows no line', () => {
@@ -80,6 +93,7 @@ describe('which steps say how to come back', () => {
     expect(unplacedSteps([open(), bare], 2)).toEqual([]);
     expect(unplacedSteps([bare, open()])).toEqual([]);
     expect(unplacedSteps([open(), { ...bare, away: true }])).toEqual([]);
+    expect(unplacedSteps([open(), { ...bare, away: 'notice' }])).toEqual([]);
     expect(unplacedSteps([open(), here(), bare])).toEqual([]);
   });
 });
@@ -130,6 +144,22 @@ describe('lessons:check rule way-back', () => {
       ),
     ).toEqual([]);
   });
+
+  it("names the site's tab: the key's step says the name the line uses (open: name:, else its address)", () => {
+    const next = { title: 'Next', kind: 'do', text: 'Press **Next**.', image: { src: 'third-party/en/01-x/2.webp', alt: 'A page' } };
+    // The address on the key is in its text: "Open gmail.com".
+    expect(found(lesson([key, next]))).toEqual([]);
+    // A name the step says, in any case and with or without quotation marks.
+    const named = (name: string, text = key.text) => found(lesson([{ ...key, open: { url: 'https://gmail.com', name }, text }, next]));
+    expect(named('Google', 'Google’s page opens. Press **Open gmail.com**.')).toEqual([]);
+    expect(named('Chrome Web Store', 'The “Chrome” Web Store opens. Press **Open gmail.com**.')).toEqual([]);
+    // A name the learner never read: which tab is that?
+    expect(named('Inbox')).toMatchObject([
+      { where: 'step 1', level: 'error', message: expect.stringMatching(/"Switch to the Inbox tab", but this step never names Inbox/) },
+    ]);
+    // Once per key, not on every step after it.
+    expect(found(lesson([{ ...key, open: { url: 'https://gmail.com', name: 'Inbox' } }, next, next]))).toHaveLength(1);
+  });
 });
 
 describe('the real lessons', () => {
@@ -155,14 +185,25 @@ describe('the real lessons', () => {
       expect(stuck).toEqual([]);
     });
 
-    it(`${lang}: the review's lessons say the way back on every step in the opened tab, from an app on the text message`, () => {
+    it(`${lang}: the review's lessons say both ways on every step in the opened tab, and the way back from an app after the text message`, () => {
       const lines = (id: string) => {
         const l = lessons.find((x) => x.id === id);
         return l && wayBackLines(l.data.steps);
       };
-      // Owner's real-user feedback (review round 5): after a few pages in the new tab, Back stays there.
-      expect(lines('01-email') ?? []).toEqual(lines('01-email') ? [undefined, 'tab', 'tab', 'tab', 'tab', 'tab', 'app', 'tab'] : []);
-      expect(lines('05-first-ai-question') ?? []).toEqual(lines('05-first-ai-question') ? [undefined, 'tab', 'tab', 'tab', 'tab'] : []);
+      // Owner's real-user feedback (review round 5): after a few pages in the new tab, Back stays
+      // there. Review round 6: the learner reads the step here, so the line says how to get there too.
+      const google = lines('01-email')?.[1]?.site;
+      expect(lines('01-email') ?? []).toEqual(
+        lines('01-email') ? [undefined, ...Array(5).fill({ site: google }), { site: google, app: true }, { site: google }] : [],
+      );
+      const chat = lines('05-first-ai-question')?.[1]?.site;
+      expect(lines('05-first-ai-question') ?? []).toEqual(
+        lines('05-first-ai-question') ? [undefined, ...Array(4).fill({ site: chat })] : [],
+      );
+      // The names the learner sees on the tabs (a fork's copy may name them otherwise).
+      if (lang === 'lt' || lang === 'en') {
+        expect([google, chat]).toEqual(lines('01-email') ? ['Google', 'ChatGPT'] : [undefined, undefined]);
+      }
     });
   }
 });
@@ -198,17 +239,28 @@ describe('the words of the way back', () => {
     });
 
     it(`${lang}: the line names the key and where it is; the tabs key is drawn in the words on a phone`, () => {
-      for (const kind of ['tab', 'app']) {
+      for (const kind of ['tab', 'site', 'app']) {
         expect(at(t, `wayBack.${kind}.label`), kind).toBeTruthy();
         for (const f of ['any', ...BACK_FAMILIES]) expect(at(t, `wayBack.${kind}.${f}`), `${kind}.${f}`).toBeTruthy();
       }
+      // The site's tab by its name, in the line's first words (the label).
+      expect(at(t, 'wayBack.site.label')).toContain('{site}');
       for (const f of ['android', 'iphone']) {
         expect(at(t, `wayBack.tab.${f}`), f).toContain('{icon}');
+        expect(at(t, `wayBack.site.${f}`), f).toContain('{icon}');
         expect(at(t, `wayBack.icon.${f}`), f).toBeTruthy();
         expect(at(t, `open.shortcut.${f}`), f).toBeTruthy();
         // The site's own app may open instead of the website (docs/USER-TESTING.md): how to come back from it.
         expect(at(t, `wayBack.how.${f}.app`), f).toBeTruthy();
       }
+    });
+
+    it.runIf(lang === 'lt' || lang === 'en')(`${lang}: the site's line says both ways; the app's line starts with its condition`, () => {
+      // Review round 6: "Switch to the Google tab: … Come back the same way: choose this lesson."
+      const lesson = lang === 'lt' ? /šią pamoką|šios pamokos/ : /this lesson/;
+      for (const f of ['any', ...BACK_FAMILIES]) expect(at(t, `wayBack.site.${f}`), f).toMatch(lesson);
+      // After the step's own words, never as an order: "If you opened another app: …" (the player puts it after the text).
+      expect(at(t, 'wayBack.app.label')).toMatch(lang === 'lt' ? /^Jei atidarėte / : /^If you opened /);
     });
 
     it(`${lang}: a step page's tab name starts with the site's name and the step, then the lesson`, () => {

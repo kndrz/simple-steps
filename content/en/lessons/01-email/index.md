@@ -14,7 +14,7 @@
 #   language's letters there (for example ñ or ö).
 id: 01-email
 status: published
-translatedFrom: {lang: lt, source: fafc49929385}
+translatedFrom: {lang: lt, source: c7014a2cefd2}
 order: 1
 group: talk
 title: Create an email address
@@ -39,7 +39,7 @@ explain:
 steps:
   - title: Open the Gmail page
     kind: do
-    open: https://gmail.com
+    open: {url: https://gmail.com, name: Google}
     text: |
       Gmail is free email from the company Google. Press **Open gmail.com**: Google's sign-in page opens in a new tab.
 
@@ -106,7 +106,7 @@ steps:
     warning: Write the address and the password on paper now. Keep the paper at home, not in your wallet.
   - title: Confirm with your phone
     kind: do
-    away: true
+    away: notice
     text: |
       Google checks that a person is making the account. Type your mobile phone number and press **Next**.
 

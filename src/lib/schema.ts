@@ -247,10 +247,12 @@ export const hasTick = (step: { kind: StepKind }): boolean => step.kind === 'do'
 
 const KIND_HELP = 'docs/LESSONS.md#step-kinds';
 
-/** `open:` of a step or of the short version: a web address, or `{url, label}` (src/lib/open-link.ts). */
-const openField = z.union([z.string(), z.object({ url: z.string(), label: z.string().optional() }).strict()]).superRefine((open, ctx) => {
-  for (const message of openProblems(open)) ctx.addIssue({ code: 'custom', message });
-});
+/** `open:` of a step or of the short version: a web address, or `{url, label, name}` (src/lib/open-link.ts). */
+const openField = z
+  .union([z.string(), z.object({ url: z.string(), label: z.string().optional(), name: z.string().optional() }).strict()])
+  .superRefine((open, ctx) => {
+    for (const message of openProblems(open)) ctx.addIssue({ code: 'custom', message });
+  });
 
 export const stepSchema = z.object({
   title: z.string().min(1),
@@ -274,18 +276,22 @@ export const stepSchema = z.object({
   /** A key under the step's text, "Explain it simply": this step's idea as a drawing and a few plain lines. */
   explain: explainSchema.optional(),
   /**
-   * The learner does this step in another app or on another website, though neither its text (a
-   * web address) nor its picture (not one of this website's) says so: an email from this website,
-   * read in their own email app. The player then shows the come-back card on the lesson's first
-   * such step (src/lib/come-back.ts, docs/LESSONS.md "Doing it on the same device"). Rarely needed.
+   * The step involves another app (src/lib/come-back.ts, docs/LESSONS.md "Doing it on the same
+   * device"), and after its text the player says how to get back from one: "If you opened another
+   * app: …". `true`: the learner does it in that app (an email from this website, read in their own
+   * email app; a message they paste and send). `notice`: they stay on the site's tab while a code
+   * arrives in a notice of another app (a text message), read without opening it; the step also
+   * says how to switch to the site's tab. Both count for the come-back card, like a step whose text
+   * or picture is not of this website.
    */
-  away: z.literal(true).optional(),
+  away: z.union([z.literal(true), z.literal('notice')]).optional(),
   /**
    * The real website this step sends the learner to: the player shows a big key, "Open gmail.com",
    * that opens it in a new tab, so the lesson keeps its own tab (src/lib/open-link.ts, docs/LESSONS.md
    * "Doing it on the same device"). A web address (`https://gmail.com`), or `{url, label}` when the
-   * key should show another address than the url's own. Nobody types an address into the lesson's
-   * address bar: typing addresses is practised on a Try it screen.
+   * key should show another address than the url's own, with `name:` the site's name for the steps
+   * after it, "Switch to the Gmail tab" (else the address). Nobody types an address into the
+   * lesson's address bar: typing addresses is practised on a Try it screen.
    */
   open: openField.optional(),
   /**

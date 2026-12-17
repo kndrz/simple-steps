@@ -225,7 +225,8 @@ open with the Open button; addresses are practised in Try it.**
     text: Press **Open gmail.com**: Google's sign-in page opens in a new tab.
   ```
 
-  `open: {url: https://lt.wikipedia.org, label: wikipedia.org}` shows another address on the key.
+  `open: {url: https://lt.wikipedia.org, label: wikipedia.org}` shows another address on the key;
+  `name: Google` is the site's name as its tab shows it, for the steps after the key (below).
   The key's words are a UI string with the address in it (`open.button` in `locales/<lang>.json`,
   "Open {address}"), so a fork's language gets them without touching a lesson; the step's text
   names the key in bold, as the screen shows it, and says the site opens in a new tab. Under the
@@ -261,28 +262,38 @@ open with the Open button; addresses are practised in Try it.**
   ([DESIGN.md](DESIGN.md#screens)). A lesson whose first step out has `open:` gets no card: the key
   and its way back say it. A code sent by text message or shown in a notice is read in the notice
   at the top of the screen, without opening it ("On this phone, read the code in the notice at the
-  top of the screen, without opening it"): the lesson stays in front.
+  top of the screen, without opening it"): the lesson stays in front. Such a step, done on the
+  site with a notice from another app, says `away: notice` (below).
 
-**One way back, the same on every step.** Back brings the lesson only right after opening: after a
-page or two on the site, Back walks through those pages and stops. What always works is the
-browser's tabs key, then the lesson's tab. So every step that goes on in the tab the Open key
-opened says it under its title, in one line, for the learner's device:
+**Both ways between the tabs, on every step.** Back brings the lesson only right after opening:
+after a page or two on the site, Back walks through those pages and stops. What always works is
+the browser's tabs key. And the learner reads each step here, then does it on the site. So every
+step that goes on in the tab the Open key opened says first, under its title, both ways for the
+learner's device, with the site's name:
 
-| Device | "Back to this lesson: …" (`wayBack.tab.<device>`) |
+| Device | "Switch to the Google tab: …" (`wayBack.site.<device>`) |
 |---|---|
-| Android (Chrome) | press the square with a number at the top right, then its tab |
-| iPhone (Safari) | press More (⋯) at the bottom right, "All Tabs", then its tab |
-| a computer | press its tab at the top of the window |
-| no JavaScript | switch to its tab |
+| Android (Chrome) | press the square with a number and choose it; come back the same way: choose this lesson |
+| iPhone (Safari) | press More (⋯), "All Tabs", and choose it; come back the same way |
+| a computer | press its tab at the top of the window; come back: press this lesson's tab |
+| no JavaScript | choose it among the browser's tabs; come back the same way |
 
-A step done in another app says the way back from the app instead (`wayBack.app.<device>`: the
-app switcher, then the browser). Which steps get which line is found from the steps' data, not
-written by hand (`src/lib/come-back.ts` › `wayBackLines`): after the Open key's step, every `do`
-step that goes on in that tab gets the tabs line, a step with `away: true` the app line; a step
-with its own picture of this site, a Try it, a `read` or `spot` step ends the run. Back stays only
-as the shortcut right after opening, on the Open key's step (`open.shortcut.<device>`, phones
-only). Under the text, **Not back here? Show me how** opens lesson 0's drawing of the way back on
-the learner's device over the step (`wayBack.how.<device>.<n>`, numbered like the drawing): the
+The site's name is `open:`'s `name:` (as the site's tab shows it: Google's sign-up pages say
+"Google"), else the address on the key. The key's step says that name in its title or text
+("Google's sign-in page opens"), so the learner knows which tab it is. The Open key's own line
+says one way, "Back to this lesson: …" (`wayBack.tab.<device>`): pressing the key is the way there.
+
+A step that involves another app says first what to do, then, after its text, "If you opened
+another app: …" (`wayBack.app.<device>`: the app switcher, then the browser). `away: true` is a
+step done in another app (that line only); `away: notice` a step done on the site with a notice
+from another app, such as a code sent by text message: the site's line under the title, the app's
+after the text, for the learner who opened the message anyway. Which steps get which line is found
+from the steps' data, not written by hand (`src/lib/come-back.ts` › `wayBackLines`): after the
+Open key's step, every `do` step that goes on in that tab gets the site's line; a step with its
+own picture of this site, a Try it, a `read` or `spot` step ends the run. Back stays only as the
+shortcut right after opening, on the Open key's step (`open.shortcut.<device>`, phones only).
+Under the text, **Show me how to switch tabs** opens lesson 0's drawing of both ways on the
+learner's device over the step (`wayBack.how.<device>.<n>`, numbered like the drawing): the
 lesson's address stays. The page's tab is named after the site and the step first ("Ir aš moku ·
 3/8 …", `player.tabTitle`), so it is easy to find among the tabs.
 
@@ -327,7 +338,10 @@ the phone opening the site's own app instead (Gmail, ChatGPT) are checked by han
 
 `lessons:check` rule `way-back` (an error in a published lesson): a `do` step after an Open key
 whose place the steps' data cannot tell, so no way back can be derived for it: no picture or clip
-of its own, no web address, no `away: true`. Give it its picture, its address or `away: true`.
+of its own, no web address, no `away:`. Give it its picture, its address or `away:`. And the
+site's name the lines use: the key's step must say it (in its title or text, in any case, with or
+without quotation marks); give `open:` the `name:` the step does use. A step that names a text
+message or a notice (`meta.appWords`) without `away:` is an error of rule `come-back`.
 Rule `away`: a `do` step whose text names a text message, a notification or another app's code
 (`meta.appWords` in `locales/<lang>.json`, `*` ends a word stem) needs `away: true`.
 

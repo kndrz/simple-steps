@@ -166,12 +166,19 @@
     "tab": {
       "label": "Back to this lesson:",
       "any": "switch to its tab.",
-      "android": "press {icon} at the top right, then its tab.",
-      "iphone": "press {icon} at the bottom right, “All Tabs”, then its tab.",
+      "android": "press {icon} and choose this lesson.",
+      "iphone": "press {icon} at the bottom right, “All Tabs”, then choose this lesson.",
       "computer": "press its tab at the top of the window."
     },
+    "site": {
+      "label": "Switch to the {site} tab:",
+      "any": "choose it among the browser's tabs. Come back the same way: choose this lesson.",
+      "android": "press {icon} and choose it. Come back the same way: choose this lesson.",
+      "iphone": "press {icon}, “All Tabs”, and choose it. Come back the same way: choose this lesson.",
+      "computer": "press its tab at the top of the window. Come back the same way: press this lesson's tab."
+    },
     "app": {
-      "label": "Back from the app:",
+      "label": "If you opened another app:",
       "any": "open the browser again.",
       "android": "swipe up from the bottom edge, hold, then press the browser.",
       "iphone": "swipe up from the bottom edge, hold, then press Safari.",
@@ -182,14 +189,15 @@
       "iphone": "the More button (⋯)"
     },
     "how": {
-      "open": "Not back here? Show me how",
-      "title": "How to come back to this lesson",
+      "open": "Show me how to switch tabs",
+      "title": "Between this lesson and the site",
       "close": "Back to the step",
       "android": {
         "1": "Press the square with a number at the top right (1).",
         "2": "Press this lesson's tab (2).",
-        "3": "Right after opening, Back works too: swipe in from the left or right edge of the screen (3).",
-        "4": "In another app? Swipe up from the bottom edge, hold, then press the browser (4).",
+        "3": "To the site the same way: press its tab (3).",
+        "4": "Right after opening, Back works too: swipe in from the left or right edge of the screen (4).",
+        "5": "In another app? Swipe up from the bottom edge, hold, then press the browser (5).",
         "note": "Samsung Internet, or the address bar at the bottom: the square with a number is at the bottom.",
         "app": "Did the site's own app open instead of the website? That's fine. Back to this lesson from it: swipe in from the left or right edge of the screen."
       },
@@ -197,14 +205,16 @@
         "1": "Press ⋯ at the bottom right (1).",
         "2": "Press “All Tabs” (2).",
         "3": "Press this lesson's tab (3).",
-        "4": "Right after opening, Back works too: press ‹ at the bottom left (4).",
-        "5": "In another app? Swipe up from the bottom edge, hold, then press Safari (5).",
+        "4": "To the site the same way: press its tab (4).",
+        "5": "Right after opening, Back works too: press ‹ at the bottom left (5).",
+        "6": "In another app? Swipe up from the bottom edge, hold, then press Safari (6).",
         "note": "Two squares at the bottom right instead of ⋯? Press them, then this lesson's tab.",
         "app": "Did the site's own app open instead of the website? That's fine. Back to this lesson from it: press “◀ Safari” at the top left of the screen."
       },
       "computer": {
         "1": "Press this lesson's tab at the top of the window (1).",
-        "2": "In another program? Press the browser in the bar at the bottom of the screen (on a Mac, in the Dock)."
+        "2": "To the site: press its tab, next to the lesson's (2).",
+        "3": "In another program? Press the browser in the bar at the bottom of the screen (on a Mac, in the Dock)."
       }
     }
   },

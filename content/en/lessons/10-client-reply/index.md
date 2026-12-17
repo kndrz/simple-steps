@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: 77a1fa14573e}
+translatedFrom: {lang: lt, source: c83e2ac3d201}
 order: 10
 group: work
 title: Reply to a client politely and fast
@@ -44,7 +44,7 @@ steps:
       alt: 'A messaging app on a phone. A finger is held on the client''s message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
   - title: Paste it into the AI app
     kind: do
-    open: https://chatgpt.com
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**, or open another AI app ([how to do that](lesson:05-first-ai-question)).
 

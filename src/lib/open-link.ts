@@ -7,12 +7,17 @@
  *
  *   open: https://gmail.com                                  the key says "Open gmail.com"
  *   open: {url: https://lt.wikipedia.org, label: wikipedia.org}   another address on the key
+ *   open: {url: https://gmail.com, name: Gmail}              the site's name in the way back
+ *
+ * The site's name (`name:`, else the address on the key) is how the steps after the key call the
+ * tab the key opened: "Switch to the Gmail tab: press ② and choose it" (src/lib/come-back.ts ›
+ * wayBackLines). Write it as the site calls itself, the word the learner sees on its tab.
  *
  * Pure, no imports: the player, `lessons:check` (Node's type stripping) and the tests load it.
  */
 
 /** `open:` as a lesson writes it. */
-export type OpenField = string | { url: string; label?: string };
+export type OpenField = string | { url: string; label?: string; name?: string };
 
 /** What the player needs: where the key goes and the address it shows. */
 export interface OpenLink {
@@ -37,9 +42,22 @@ export function openLink(open: OpenField | undefined): OpenLink | undefined {
   return { url, address: label ?? hostOf(url) };
 }
 
+/**
+ * The site's name for the steps that go on in the tab the key opened: `name:`, else the address on
+ * the key (gmail.com). Undefined for a field that is no `open:`.
+ */
+export function siteNameOf(open: unknown): string | undefined {
+  if (typeof open === 'string') return URL.canParse(open) ? hostOf(open) : undefined;
+  if (!open || typeof open !== 'object') return undefined;
+  const { url, label, name } = open as { url?: unknown; label?: unknown; name?: unknown };
+  if (typeof name === 'string' && name.trim()) return name.trim();
+  if (typeof label === 'string' && label) return label;
+  return typeof url === 'string' && URL.canParse(url) ? hostOf(url) : undefined;
+}
+
 /** What is wrong with an `open:` (empty when nothing is): checked by the schema and `lessons:check`. */
 export function openProblems(open: OpenField): string[] {
-  const { url, label } = typeof open === 'string' ? { url: open, label: undefined } : open;
+  const { url, label, name } = typeof open === 'string' ? { url: open, label: undefined, name: undefined } : open;
   const problems: string[] = [];
   if (!WEB.test(url)) {
     problems.push(
@@ -48,6 +66,11 @@ export function openProblems(open: OpenField): string[] {
   }
   if (label !== undefined && !/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(label)) {
     problems.push(`open: label "${label}" is not a web address: the key shows an address as the address bar does (gmail.com), never words`);
+  }
+  if (name !== undefined && (!name.trim() || name.length > 40 || /[*_[\]{}<>`\n]/.test(name))) {
+    problems.push(
+      `open: name "${name}" is not a site's name: write it as the site calls itself on its tab, plain words up to 40 characters (Gmail, ChatGPT)`,
+    );
   }
   return problems;
 }

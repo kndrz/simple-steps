@@ -34,7 +34,7 @@
 # see the screen, say what the button does and keep the English name next to it.
 id: 19-copilot
 status: published
-translatedFrom: {lang: lt, source: 01734766a23d}
+translatedFrom: {lang: lt, source: e1d317ac5385}
 countryChecked: [step 3 warning]
 unverified: the sign-in button, the menu of the plus sign and where the settings sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
@@ -69,7 +69,7 @@ country:
 steps:
   - title: Open Copilot
     kind: do
-    open: https://copilot.microsoft.com
+    open: {url: https://copilot.microsoft.com, name: Copilot}
     text: |
       Copilot is an AI app from the company Microsoft. You ask in plain words, and it answers in writing or aloud.
 

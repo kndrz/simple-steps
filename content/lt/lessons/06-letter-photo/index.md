@@ -61,7 +61,7 @@ steps:
       alt: Telefonas laikomas tiesiai virš lapo, gulinčio ant stalo. Jo ekrane telpa visas lapas. Saulė rodo, kad vieta šviesi.
   - title: Pridėkite nuotrauką prie klausimo
     kind: do
-    open: https://chatgpt.com
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com** arba atidarykite savo DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Šalia teksto laukelio paspauskite pliuso ženklą (**+**) (1), tada nuotraukų ir failų pridėjimą (**Add photos & files**) (2).
 

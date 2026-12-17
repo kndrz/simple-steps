@@ -1,24 +1,30 @@
 ---
 /**
- * One way back, the same on every step (docs/LESSONS.md, "Doing it on the same device"): "Back to
- * this lesson: press ⧉ at the top right, then its tab." Under the "Open …" key, and under
- * the title of every step that goes on in the tab the key opened (`tab`) or happens in another app
- * (`app`), as found from the steps' data (src/lib/come-back.ts › wayBackLines).
+ * How to get between this lesson and the other tab or app (docs/LESSONS.md, "Doing it on the same
+ * device"), found from the steps' data (src/lib/come-back.ts › wayBackLines):
+ * - `tab`, under the "Open …" key: the key takes the learner to the site; this says the way back,
+ *   "Back to this lesson: press ② and choose this lesson."
+ * - `site`, under the title of every step that goes on in the tab the key opened (the learner reads
+ *   it here, then works there): both ways, with the site's name, "Switch to the Google tab: press ②
+ *   and choose it. Come back the same way: choose this lesson."
+ * - `app`, after the text of a step that involves another app (`away:`): the step says what to do
+ *   first, then "If you opened another app: swipe up …, then press the browser."
  *
  * The words differ by device (locales › wayBack.<kind>.<device>): a page whose address has the
  * device says that device's way only; any other page holds every device's words, shows the words
  * for any device and lets src/scripts/open-link.ts show the browser's own device instead. No HTML is
  * made in the browser: it only shows and hides these spans. The key's own drawing ({icon}) stands
- * in the words (src/components/TabsIcon.astro).
+ * in the words (src/components/TabsIcon.astro), the site's name for {site}.
  */
 import TabsIcon from './TabsIcon.astro';
-import type { WayBack } from '../lib/come-back';
 import { makeT } from '../lib/i18n';
 import { BACK_FAMILIES, type BackFamily } from '../lib/open-link';
 
 interface Props {
-  kind: WayBack;
+  kind: 'tab' | 'site' | 'app';
   lang: string;
+  /** The site's name, for `site` (src/lib/open-link.ts › siteNameOf). */
+  site?: string;
   /** The language of the words when the lesson is shown in another language (a fallback). */
   labelLang?: string;
   /** The device of the page's address, when it has one. */
@@ -28,18 +34,18 @@ interface Props {
   id?: string;
   class?: string;
 }
-const { kind, lang, labelLang, family, lead, id, class: className } = Astro.props;
+const { kind, lang, site = '', labelLang, family, lead, id, class: className } = Astro.props;
 const t = makeT(lang);
 const shown: ('any' | BackFamily)[] = family ? [family] : ['any', ...BACK_FAMILIES];
 const words = (f: 'any' | BackFamily) => {
-  const [before = '', ...after] = t(`wayBack.${kind}.${f}`).split('{icon}');
+  const [before = '', ...after] = t(`wayBack.${kind}.${f}`, { site }).split('{icon}');
   const icon = after.length > 0 && (f === 'android' || f === 'iphone') ? f : undefined;
   return { before, icon, after: after.join('') };
 };
 ---
-<p class:list={['way-back', className]} id={id} lang={labelLang} data-way-back={kind} data-family={family}>
+<p class:list={['way-back', className]} id={id} lang={labelLang} data-way-back={kind} data-site={kind === 'site' ? site : undefined} data-family={family}>
   {lead && <span class="way-back-lead">{lead} </span>}
-  <strong>{t(`wayBack.${kind}.label`)}</strong>{' '}
+  <strong>{t(`wayBack.${kind}.label`, { site })}</strong>{' '}
   {
     shown.map((f) => {
       const w = words(f);

@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: 985b5498c8d1}
+translatedFrom: {lang: lt, source: 064242fe1e33}
 order: 0
 group: internet
 title: How this website works
@@ -104,16 +104,16 @@ steps:
     text: |
       Some steps have a big button such as **Open wikipedia.org**. It opens the website in a new tab. This lesson stays open.
 
-      To come back, press the square with a number (1), then this lesson's tab (2). It works after any number of pages.
+      To come back, press the square with a number (1), then this lesson's tab (2). To the website the same way: press its tab (3). It works after any number of pages.
 
-      Right after opening, Back works too: swipe in from the left or right edge (3).
+      Right after opening, Back works too: swipe in from the left or right edge (4).
 
-      In an app? Swipe up from the bottom edge and hold, then press the browser (4).
+      In an app? Swipe up from the bottom edge and hold, then press the browser (5).
 
-      Try it now: press **Open wikipedia.org**, then come back here.
+      Try it now: press that button, come back here, then switch to Wikipedia and back.
     image:
       src: media/shared/how-to-use/new-tab-android.svg
-      alt: 'Three Android phones. 1: the square with the number of tabs ringed. 2: the open tabs, the lesson''s tab ringed. 3: an arrow from the screen''s edge. 4: the list of apps, the browser with the lesson.'
+      alt: 'Three Android phones. 1: the square with the number of tabs ringed. 2 and 3: the open tabs, the lesson''s and the website''s, each ringed. 4: an arrow from the screen''s edge. 5: the list of apps.'
     tip: In Samsung Internet the tabs key is at the bottom. Three keys under the screen? The one with a square or three lines opens the list of apps.
   - title: Do it for real on the same phone or computer
     kind: do
@@ -123,16 +123,16 @@ steps:
     text: |
       Some steps have a big button such as **Open wikipedia.org**. It opens the website in a new tab. This lesson stays open.
 
-      To come back, press **⋯** at the bottom right (1), then **All Tabs** (2), then this lesson's tab (3).
+      To come back, press **⋯** at the bottom right (1), then **All Tabs** (2), then this lesson's tab (3). To the website the same way: press its tab (4).
 
-      Right after opening, ‹ at the bottom left works too (4).
+      Right after opening, ‹ at the bottom left works too (5).
 
-      In an app? Swipe up from the bottom edge and hold, then press Safari (5).
+      In an app? Swipe up from the bottom edge and hold, then press Safari (6).
 
-      Try it now: press **Open wikipedia.org**, then come back here.
+      Try it now: press that button, come back here, then switch to Wikipedia and back.
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
-      alt: 'Three iPhones. 1: ⋯ at the bottom ringed, a menu above it. 2: the menu row with two squares ringed. 3: the lesson''s tab ringed. 4: ‹ at the bottom ringed. 5: the list of apps, Safari with the lesson.'
+      alt: 'Three iPhones. 1: ⋯ at the bottom ringed, a menu above it. 2: the row with two squares ringed. 3 and 4: the open tabs, the lesson''s and the website''s, each ringed. 5: ‹ ringed. 6: the list of apps.'
     tip: Two squares at the bottom right instead of **⋯**? Press them, then this lesson's tab. A round button under the screen? Press it twice for the list of apps.
   - title: Do it for real on the same phone or computer
     kind: do
@@ -142,12 +142,12 @@ steps:
     text: |
       Some steps have a big button such as **Open wikipedia.org**. It opens the website in a new tab, next to this lesson's tab at the top.
 
-      To come back, press this lesson's tab (1).
+      To come back, press this lesson's tab (1). To the website again, press its tab (2).
 
-      Try it now: press **Open wikipedia.org**, then come back here.
+      Try it now: press that button, come back here, then switch to Wikipedia and back.
     image:
       src: media/shared/how-to-use/new-tab-computer.svg
-      alt: 'Two browser windows. 1: a website in a new tab, the lesson''s tab next to it ringed. An arrow leads to the second window: the lesson again.'
+      alt: 'Two browser windows. 1: a website in a new tab, the lesson''s tab next to it ringed. An arrow leads to the second window: the lesson again. 2: the website''s tab next to it ringed.'
     tip: Doing it in another program? Press the browser at the bottom of the screen (on a Mac, in the Dock). You can also print the lesson (**Stuck?**) or read it on a second device.
 ---
 This lesson is short. Every other lesson works the same way.

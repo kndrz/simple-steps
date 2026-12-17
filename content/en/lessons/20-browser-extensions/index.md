@@ -23,7 +23,7 @@
 # pages above exist in most languages (add ?hl=<code> to the address). This lesson has no country facts.
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: ae1d8b163ae5}
+translatedFrom: {lang: lt, source: e2b976959cda}
 order: 20
 group: internet
 reviewed: 2026-12-14
@@ -75,7 +75,7 @@ steps:
     warning: In 2026, fake “AI assistant” extensions were caught copying people's chats and emails. Hundreds of thousands of people had added them.
   - title: Open the store yourself
     kind: do
-    open: https://chromewebstore.google.com
+    open: {url: https://chromewebstore.google.com, name: Chrome Web Store}
     text: |
       Extensions for Chrome come from one place: the Chrome Web Store, which Google runs.
 

@@ -142,7 +142,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       });
     }
 
-    test('"Not back here? Show me how" open', async ({ page }) => {
+    test('"Show me how to switch tabs" open', async ({ page }) => {
       test.skip(!wayBack, 'no step goes on in an opened tab');
       await page.goto(wayBack!);
       await page.getByRole('button', { name: t('wayBack.how.open') }).click();

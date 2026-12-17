@@ -37,7 +37,7 @@ explain:
 steps:
   - title: Atidarykite „Gmail“ puslapį
     kind: do
-    open: https://gmail.com
+    open: {url: https://gmail.com, name: Google}
     text: |
       „Gmail“ – nemokamas bendrovės „Google“ el. paštas. Paspauskite **Atidaryti gmail.com**: naujame skirtuke atsivers „Google“ prisijungimo puslapis.
 
@@ -104,7 +104,7 @@ steps:
     warning: Adresą ir slaptažodį dabar užsirašykite ant popieriaus. Lapą laikykite namuose, ne piniginėje.
   - title: Patvirtinkite telefonu
     kind: do
-    away: true
+    away: notice
     text: |
       „Google“ patikrina, ar paskyrą kuria žmogus. Įrašykite savo mobiliojo telefono numerį ir paspauskite **Kitas**.
 

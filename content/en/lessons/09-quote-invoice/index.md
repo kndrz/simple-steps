@@ -1,7 +1,7 @@
 ---
 id: 09-quote-invoice
 status: published
-translatedFrom: {lang: lt, source: 98177f7cfa2e}
+translatedFrom: {lang: lt, source: 14ebd10c81b2}
 countryChecked: [short 5, step 7 tip]
 order: 9
 group: work
@@ -47,7 +47,7 @@ steps:
       alt: 'A notepad with five lines: the work, the materials, the time, the price and the date. The lines are circled.'
   - title: Tell it to AI in your own words
     kind: do
-    open: https://chatgpt.com
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**, or open another AI app ([how to do that](lesson:05-first-ai-question)). Write everything in the text field, one thing after another. It does not have to be neat.
 

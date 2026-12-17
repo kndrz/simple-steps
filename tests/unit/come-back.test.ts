@@ -110,7 +110,7 @@ describe('lesson checks', () => {
     expect(found(lesson({ image: { src: 'media/en/01-x/1.webp', alt: 'This site' }, away: true }))).toEqual([]);
   });
 
-  it('a step that names a text message or a notice (meta.appWords) says away: true', () => {
+  it('a step that names a text message or a notice (meta.appWords) says away: notice or away: true', () => {
     const words = {
       address: ['address bar'],
       type: ['type'],
@@ -127,8 +127,14 @@ describe('lesson checks', () => {
       { rule: 'come-back', level: 'error' },
     ]);
     expect(check(lesson({ text: 'Read the code in the Notifications, then type it.' }))).toMatchObject([{ level: 'error' }]);
+    expect(check(lesson({ text: 'A text message with a code arrives. Type the code.' }))[0]?.message).toMatch(
+      /add away: notice .* or away: true/,
+    );
     expect(check(lesson({ text: 'A text message with a code arrives. Type the code.', away: true }))).toEqual([]);
+    // Read in its notice, typed on the site: the site's tab, and the way back from the app if it opened.
+    expect(check(lesson({ text: 'A text message with a code arrives. Type the code.', away: 'notice' }))).toEqual([]);
     expect(check(lesson({ text: 'Press **Next**.' }))).toEqual([]);
+    expect(() => lesson({ text: 'Press **Next**.', away: 'app' })).toThrow();
   });
 });
 

@@ -1,10 +1,12 @@
 /**
- * One way back that always works (docs/LESSONS.md "Doing it on the same device", docs/DESIGN.md
+ * Between the lesson and the site (docs/LESSONS.md "Doing it on the same device", docs/DESIGN.md
  * "Lesson player"). The "Open …" key opens the website in a new tab; Back only closes that tab
- * right after opening, so every step that goes on in that tab says the way that works after any
- * number of pages, under its title: "Back to this lesson: press ⧉ at the top right, then this
- * lesson's tab" (src/components/WayBack.astro, src/lib/come-back.ts › wayBackLines). "Not back
- * here? Show me how" opens the drawing of that way over the step: the lesson's address stays.
+ * right after opening. Every step that goes on in that tab is read here and done there, so its
+ * first line, under its title, says both ways by the tabs, with the site's name: "Switch to the
+ * Google tab: press ⧉ and choose it. Come back the same way: choose this lesson."
+ * (src/components/WayBack.astro, src/lib/come-back.ts › wayBackLines). A step that involves another
+ * app says first what to do, then "If you opened another app: …". "Show me how to switch tabs"
+ * opens the drawing of the way over the step: the lesson's address stays.
  * On a "Try it" step the Open key comes once the practice is finished, in sight under "Practice
  * finished", and it is the amber key until it is pressed. The tab's name starts with the site's
  * name and the step, so the learner can find the lesson's tab among the others.
@@ -12,6 +14,9 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
+import { parse } from 'yaml';
+import { wayBackLines } from '../../src/lib/come-back';
+import type { Lesson } from '../../src/lib/schema';
 import { doFirst, ready, tasksOf } from './practice-helpers';
 import { agents, builtPages, config, shownWays, standIn, t } from './helpers';
 
@@ -28,7 +33,7 @@ function openThenTab(): { open: string; next: string } | undefined {
     if (!/class="player-head"[\s\S]*data-open[\s>]/.test(html(p).split('class="player-body"')[0] ?? '')) continue;
     const next = p.replace(/(\d+)\/$/, (_, n) => `${Number(n) + 1}/`);
     try {
-      if (lineOf('tab').test(html(next))) return { open: p, next };
+      if (lineOf('site').test(html(next))) return { open: p, next };
     } catch {
       /* the last step */
     }
@@ -36,14 +41,76 @@ function openThenTab(): { open: string; next: string } | undefined {
   return undefined;
 }
 
-/** The words of a way back as the default locale writes them, with the key's name for {icon}. */
-const written = (key: string, device: string) =>
-  t(key)
+/** The words of a way back as the default locale writes them, with the key's name for {icon} and the site's for {site}. */
+const written = (key: string, device: string, site = '') =>
+  t(key, { site })
     .replace('{icon}', `[${device === 'any' || device === 'computer' ? '' : t(`wayBack.icon.${device}`)}]`)
     .replace(/\s+/g, ' ')
     .trim();
 
-test('open, two pages further in the new tab, back to the lesson: its next step says the way back by its tabs, on each device', async ({
+/** Text as written in a built page: Astro writes ' " & < > as entities. */
+const decode = (text: string) =>
+  text.replace(/&(#39|#x27|quot|amp|lt|gt);/g, (_, e: string) => ({ '#39': "'", '#x27': "'", quot: '"', amp: '&', lt: '<', gt: '>' })[e]!);
+
+/** A built step page's lesson as written (content/<lang>/lessons/<id>/index.md), or undefined (another language's). */
+function lessonOf(p: string): Lesson['steps'] | undefined {
+  const id = p.match(/^lessons\/([^/]+)\//)?.[1];
+  try {
+    const source = readFileSync(`content/${config.defaultLocale}/lessons/${id}/index.md`, 'utf8');
+    return parse(source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '')?.steps;
+  } catch {
+    return undefined;
+  }
+}
+
+test("every step after an Open key that goes on in the site's tab says first how to switch to that tab and back to the lesson", () => {
+  test.skip(test.info().project.name !== 'phone', 'reads the built pages once');
+  const checked: string[] = [];
+  const misses: string[] = [];
+  for (const p of steps()) {
+    const all = lessonOf(p);
+    // Lesson 0 teaches the way itself (its step per device); a lesson shown from another language is read in its own.
+    if (!all || all.some((s) => s.only || s.comeBack)) continue;
+    const want = wayBackLines(all)[Number(p.match(/(\d+)\/$/)![1]) - 1];
+    const page = html(p);
+    const head = page.split('class="player-body"')[0] ?? '';
+    // The first line under the step's title, before the picture: the site's tab, by its name.
+    const first = head.match(
+      /<\/h1>\s*<p class="way-back" [^>]*data-way-back="site"[^>]*data-site="([^"]*)"(?:[^>]*data-family="([^"]*)")?[^>]*>([\s\S]*?)<\/p>/,
+    );
+    if (want?.site === undefined) {
+      if (lineOf('site').test(page)) misses.push(`${p}: a site's line on a step that does not go on in its tab`);
+      continue;
+    }
+    checked.push(p);
+    if (!first) {
+      misses.push(`${p}: no "${t('wayBack.site.label', { site: want.site })}" line right under the title`);
+      continue;
+    }
+    const plain = (text: string) =>
+      decode(text.replace(/<[^>]+>/g, ''))
+        .replace(/\{icon\}/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    const words = plain(first[3]!);
+    if (decode(first[1]!) !== want.site || !words.startsWith(t('wayBack.site.label', { site: want.site }))) {
+      misses.push(`${p}: the line names "${first[1]}", not the site of its Open key, "${want.site}"`);
+    }
+    // Both ways for every device (the page shows the reader's; a lesson for computers only, the
+    // computer's): to the site's tab, then back to this lesson, in the locale's words
+    // (way-back.test.ts holds them to name the lesson).
+    for (const f of first[2] ? [first[2]] : ['any', ...Object.keys(agents)]) {
+      if (!words.includes(plain(t(`wayBack.site.${f}`, { site: want.site })))) misses.push(`${p}: no ${f} way in "${words}"`);
+    }
+  }
+  expect(misses).toEqual([]);
+  expect(checked.length, 'lessons 1 and 5 go on in the tabs their keys open').toBeGreaterThan(0);
+  // The review's steps: lesson 1, steps 2 to 8 (the new email address), when the site has that lesson.
+  const email = steps().filter((p) => p.startsWith('lessons/01-email/') && !/\/1\/$/.test(p));
+  for (const p of email) expect(checked, p).toContain(p);
+});
+
+test('open, two pages further in the new tab, back to the lesson: its next step says both ways by the tabs, on each device', async ({
   browser,
 }, info) => {
   test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
@@ -71,11 +138,14 @@ test('open, two pages further in the new tab, back to the lesson: its next step 
     await page.bringToFront();
     await page.locator('.player-nav a[rel="next"]').click();
     await expect(page).toHaveURL(new RegExp(`${found!.next}$`));
-    const line = page.locator('.player-head > [data-way-back="tab"]');
+    const line = page.locator('.player-head > h1 + [data-way-back="site"]');
     await expect(line, family).toBeVisible();
-    await expect(line.locator('strong')).toHaveText(t('wayBack.tab.label'));
-    expect(await shownWays(page, '.player-head > [data-way-back="tab"]'), family).toEqual([
-      { device: family, words: written(`wayBack.tab.${family}`, family) },
+    // The page's script shows this device's words (src/scripts/open-link.ts).
+    await expect(line.locator(`[data-for="${family}"]`), family).toBeVisible();
+    const name = (await line.getAttribute('data-site'))!;
+    await expect(line.locator('strong')).toHaveText(t('wayBack.site.label', { site: name }));
+    expect(await shownWays(page, '.player-head > [data-way-back="site"]'), family).toEqual([
+      { device: family, words: written(`wayBack.site.${family}`, family, name) },
     ]);
     // Above the picture and the text: read before the learner goes to the other tab.
     const box = (await line.boundingBox())!;
@@ -84,24 +154,39 @@ test('open, two pages further in the new tab, back to the lesson: its next step 
   }
 });
 
-test('a step done in another app says the way back from the app under its title', async ({ browser }, info) => {
+test('a step that involves another app says what to do first, then "If you opened another app: …"', async ({ browser }, info) => {
   test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
-  const step = steps().find((p) => lineOf('app').test(html(p)));
-  test.skip(!step, 'no step is done in another app');
+  const all = steps().filter((p) => lineOf('app').test(html(p)));
+  test.skip(all.length === 0, 'no step involves another app');
+  // On every such step: right after the step's text, never above it; its first words are the condition.
+  for (const p of all) {
+    const body = html(p).split('class="player-body"')[1] ?? '';
+    expect(body, p).toMatch(
+      new RegExp(
+        `^[^]*?<div class="step-text"[^]*?</div>\\s*<p class="way-back" [^>]*data-way-back="app"[^>]*>\\s*<strong>${t('wayBack.app.label')}</strong>`,
+      ),
+    );
+    expect(html(p).split('class="player-body"')[0], p).not.toMatch(lineOf('app'));
+  }
+  // Lesson 1's text message is read in its notice on the site's page: both lines there.
+  const notice = all.find((p) => lineOf('site').test(html(p)));
   for (const [family, userAgent] of Object.entries(agents)) {
     const context = await browser.newContext({ userAgent });
     const page = await context.newPage();
-    await page.goto(step!);
-    await expect(page.locator('.player-head > [data-way-back="app"] strong'), family).toHaveText(t('wayBack.app.label'));
-    expect(await shownWays(page, '.player-head > [data-way-back="app"]'), family).toEqual([
+    await page.goto(notice ?? all[0]!);
+    const line = page.locator('.player-body > .step-text + [data-way-back="app"]');
+    await expect(line.locator('strong'), family).toHaveText(t('wayBack.app.label'));
+    await expect(line.locator(`[data-for="${family}"]`), family).toBeVisible();
+    expect(await shownWays(page, '.player-body > [data-way-back="app"]'), family).toEqual([
       { device: family, words: written(`wayBack.app.${family}`, family) },
     ]);
+    if (notice) await expect(page.locator('.player-head > h1 + [data-way-back="site"]'), family).toBeVisible();
     await context.close();
   }
 });
 
-test('"Not back here? Show me how" opens over the step, the drawing for this device; the address stays', async ({ page }) => {
-  const step = steps().find((p) => lineOf('tab').test(html(p)));
+test('"Show me how to switch tabs" opens over the step, the drawing for this device; the address stays', async ({ page }) => {
+  const step = steps().find((p) => lineOf('site').test(html(p)));
   test.skip(!step, 'no step goes on in an opened tab');
   await page.goto(step!);
   const lesson = page.url();
@@ -128,7 +213,7 @@ test('"Not back here? Show me how" opens over the step, the drawing for this dev
 
 test('without JavaScript, "Show me how" opens under its key with every device\'s way; the address stays', async ({ browser }, info) => {
   test.skip(info.project.name !== 'phone', 'one run');
-  const step = steps().find((p) => lineOf('tab').test(html(p)));
+  const step = steps().find((p) => lineOf('site').test(html(p)));
   test.skip(!step, 'no step goes on in an opened tab');
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();

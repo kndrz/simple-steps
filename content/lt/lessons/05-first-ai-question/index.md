@@ -38,7 +38,7 @@ explain:
 steps:
   - title: Atidarykite „ChatGPT“
     kind: do
-    open: https://chatgpt.com
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ – viena iš dirbtinio intelekto programėlių. Pradžiai paskyros nereikia.
 

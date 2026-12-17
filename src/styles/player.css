@@ -451,7 +451,8 @@ html.has-bottom-keys {
   margin: 0 0 var(--s-3);
   max-width: var(--measure);
 }
-.player-head > .way-back {
+.player-head > .way-back,
+.player-body > .way-back {
   padding-inline-start: var(--s-3);
   border-inline-start: 0.3rem solid var(--line-strong);
 }
@@ -463,7 +464,7 @@ html.has-bottom-keys {
   vertical-align: -0.3em;
 }
 
-/* ---- "Not back here? Show me how" (src/components/WayBackHow.astro): the drawing of the way back
+/* ---- "Show me how to switch tabs" (src/components/WayBackHow.astro): the drawing of the way back
    on this device and its numbered lines, over the step (a dialog, src/scripts/explain.ts); without
    JavaScript it opens under its key, every device in turn. ---- */
 .way-back-how {
@@ -967,6 +968,17 @@ html.has-bottom-keys {
   }
   .player-nav {
     padding-top: var(--s-1);
+  }
+}
+/* The shortest phones (568px, the first iPhone SE): the line with both ways between the tabs takes
+   four rows at 320px; tighter, so the marks of a picture's window stay 24px (tests/e2e/fold.spec.ts). */
+@media (max-width: 61.99em) and (max-height: 37em) {
+  .player-head .step-progress {
+    margin-bottom: var(--s-1);
+  }
+  .player-head > .way-back {
+    margin-bottom: var(--s-1);
+    line-height: 1.2;
   }
 }
 

@@ -12,13 +12,16 @@
  * - a step to do (`kind: do`) whose text names a real web address (**gmail.com**), or
  * - whose picture or clip is not of this website (another company's screenshot, a drawing of an
  *   app or of a browser), or
- * - that says so itself, `away: true` (an email from this website, read in the learner's own email app).
+ * - that says so itself, `away: true` (an email from this website, read in the learner's own email
+ *   app) or `away: notice` (a code by text message, read in its notice).
  * A step is on this website when its picture is a capture of this site (`media/<lang>/<lesson>/`) or
  * one of its own drawings (`media/shared/how-to-use/`); a step without a picture (a "Try it" screen)
  * goes nowhere unless its text names an address.
  *
- * Pure, no imports: the player, `lessons:check` (Node's type stripping) and the tests load it.
+ * Pure, no imports but the pure src/lib/open-link.ts: the player, `lessons:check` (Node's type
+ * stripping) and the tests load it.
  */
+import { siteNameOf } from './open-link.ts';
 
 /** Made-up and reserved names (RFC 2606, 6761): practice screens use them; nobody can be sent there. */
 const NOT_REAL = /\.(example|test|invalid|localhost)$/;
@@ -42,7 +45,8 @@ export const OWN_DRAWINGS = 'media/shared/how-to-use/';
 export interface AwayStep {
   kind: string;
   text: string;
-  away?: boolean;
+  /** In another app (`true`), or on the site with a notice of another app to read (`notice`). */
+  away?: boolean | 'notice';
   /** The step's "Open gmail.com" key (src/lib/open-link.ts): it opens a real website in a new tab. */
   open?: unknown;
   image?: { src: string };
@@ -77,44 +81,55 @@ export function comeBackStep(steps: readonly AwayStep[], isHome = false): number
 }
 
 /**
- * The line under a step's title that says how to come back to this lesson (src/components/WayBack.astro,
- * docs/LESSONS.md "Doing it on the same device"). One way back, the same everywhere:
- * - `tab`: the step goes on in the tab the "Open …" key opened. After a few pages there the
- *   browser's Back goes to the site's previous page, not to the lesson, so the line names the tabs
- *   button (a square with a number on Android, More then All Tabs on an iPhone), then the lesson's tab.
- * - `app`: the step happens in another app (`away: true`: the messages app, the email app). The
- *   line says how to get back to the browser from there.
+ * What a step says about the other tab or app (src/components/WayBack.astro, docs/LESSONS.md
+ * "Doing it on the same device"), the same everywhere:
+ * - `site`: the step goes on in the tab the "Open …" key opened, while the learner reads it here,
+ *   in the lesson's tab. Under its title, both ways: "Switch to the Gmail tab: press ② and choose
+ *   it. Come back the same way: choose this lesson." (`site` is the site's name, open-link.ts ›
+ *   siteNameOf.) Back would walk through the site's pages, not reach the lesson: the tabs always work.
+ * - `app`: the step sends the learner to another app (`away:`). After its text, once the step has
+ *   said what to do there: "If you opened another app: swipe up …, then press the browser."
+ * A step with `away: notice` has both: it goes on in the site's tab, and a code arrives in a notice
+ * of another app (a text message), to be read without opening it; if the app opened anyway, the
+ * way back from it follows the text.
  */
-export type WayBack = 'tab' | 'app';
+export interface StepWayBack {
+  site?: string;
+  app?: true;
+}
 
 /**
- * Each of the learner's steps' way-back line (same order as `steps`; undefined: none). Read from
- * the steps' data, the same in every language, so no lesson has to switch it on:
+ * Each of the learner's steps' way back (same order as `steps`; undefined: none). Read from the
+ * steps' data, the same in every language, so no lesson has to switch it on:
  * - the step with the "Open …" key has its way back under the key (src/components/OpenKey.astro);
  * - from there on, every step to do that is not on this website (goesAway: a picture of the site,
- *   another site or an app) goes on in the opened tab: `tab`;
+ *   another site or an app) goes on in the opened tab: `site`, the name of the key's site;
  * - the site's part is over at the first step to do on this website again (its own picture, a Try
  *   it screen): no line from there until the next "Open …" key;
- * - a step with `away: true` is in another app: `app`, wherever it stands;
+ * - a step with `away: true` is in another app: `app` only, wherever it stands (the site's part goes
+ *   on after it); with `away: notice` it is in the site's tab with a notice of another app: `site`
+ *   (inside the site's part) and `app`;
  * - steps to read or to spot are read here, in the lesson: no line, and the site's part goes on;
  * - the lesson that teaches the way back (`isHome`, lesson 0) has no line at all.
- * lessons:check (rule `way-back`) reports a step after an "Open …" key the reading cannot place.
+ * lessons:check (rule `way-back`) reports a step after an "Open …" key the reading cannot place,
+ * and a site whose name the learner never read.
  */
-export function wayBackLines(steps: readonly AwayStep[], isHome = false): (WayBack | undefined)[] {
-  let onSite = false;
+export function wayBackLines(steps: readonly AwayStep[], isHome = false): (StepWayBack | undefined)[] {
+  let site: string | undefined;
   return steps.map((s) => {
     if (isHome) return undefined;
     if (s.open !== undefined) {
-      onSite = true;
+      site = siteNameOf(s.open) ?? '';
       return undefined;
     }
     if (s.kind !== 'do') return undefined;
-    if (s.away) return 'app';
+    if (s.away === true) return { app: true };
+    if (s.away === 'notice') return site === undefined ? { app: true } : { site, app: true };
     if (!goesAway(s)) {
-      onSite = false;
+      site = undefined;
       return undefined;
     }
-    return onSite ? 'tab' : undefined;
+    return site === undefined ? undefined : { site };
   });
 }
 

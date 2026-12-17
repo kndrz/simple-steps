@@ -263,8 +263,8 @@ word next to them is the name.
   [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)) has a big key right under its title with
   the real address on it, "Open gmail.com" and the new-tab icon. It opens the site in a new tab
   (`target="_blank" rel="noopener"`), so the lesson keeps its tab and nobody types an address into
-  the lesson's own address bar. Under it, the way back: "**Back to this lesson:** press ⧉ at the
-  top right, then its tab." The key is amber until it is
+  the lesson's own address bar. Under it, the way back: "**Back to this lesson:** press ⧉ and
+  choose this lesson." The key is amber until it is
   pressed, the bar's "I did it, next" a plain key; once pressed they swap (the marker). On a phone
   the key, the first line of the way back, the top of the picture and its zoom key stand above
   Back / Next at every size and language (`tests/e2e/fold.spec.ts`, `tests/e2e/open.spec.ts`).
@@ -274,20 +274,24 @@ word next to them is the name.
   `open:` of its own has the same key and way back at the foot of its short version on its first
   page (not on the print sheet), as a plain key there (the amber one is "Show me step by step"),
   its way back starting "It opens in a new tab." (read on its own, nothing else says it).
-- **One way back.** Back brings the lesson only right after opening; after a page or two on the
-  site it walks through those pages and stops. The tabs always work, so every step that goes on in
-  the opened tab has one compact line under its title, left-ruled, the same words every time:
-  "**Back to this lesson:** press ⧉ at the top right, then its tab." The words name the
-  exact key and its place on the learner's device, with a small drawing of that key in the line
-  (`src/components/TabsIcon.astro`): Chrome on Android the square with a number at the top right,
-  Safari on an iPhone More (⋯) at the bottom right, then All Tabs, a computer the lesson's tab at
-  the top of the window; without JavaScript "switch to its tab". A step done in another app says
-  "**Back from the app:**" the app switcher, then the browser. Which steps get a line is found from
-  the steps' data (`src/lib/come-back.ts`, [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)).
-  Back right after opening is named once, on the Open key's step, under its text, on phones only.
-- **"Not back here? Show me how"**, a plain key under the text of every step with the key or a
+- **Both ways between the tabs.** Back brings the lesson only right after opening; after a page or
+  two on the site it walks through those pages and stops. The tabs always work. The learner reads
+  a step here and does it on the site, so every step that goes on in the opened tab has one
+  compact line under its title, left-ruled, the first thing after it, with the site's name: "**Switch
+  to the Google tab:** press ⧉ and choose it. Come back the same way: choose this lesson." The
+  words name the exact key on the learner's device, with a small drawing of that key in the line
+  (`src/components/TabsIcon.astro`): Chrome on Android the square with a number (no place: Samsung
+  Internet has it at the bottom), Safari on an iPhone More (⋯) at the bottom right, then All Tabs,
+  a computer the tabs at the top of the window; without JavaScript "choose it among the browser's
+  tabs". A lesson for computers only says the computer's words on every screen. A step that
+  involves another app says what to do first; after its text, "**If you opened another app:**" the
+  app switcher, then the browser. Which steps get a line is found from the steps' data
+  (`src/lib/come-back.ts`, [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). Under the Open
+  key the line is one way, "**Back to this lesson:** …"; Back right after opening is named once,
+  on the Open key's step, under its text, on phones only.
+- **"Show me how to switch tabs"**, a plain key under the text of every step with the key or a
   way-back line, and behind the come-back card's "How to come back here". It opens a sheet over the
-  step, like "Explain it simply": lesson 0's drawing of the way back on the learner's device and its
+  step, like "Explain it simply": lesson 0's drawing of both ways on the learner's device and its
   lines, numbered like the drawing, then Close. The lesson's address never changes, so nothing is
   lost (`tests/e2e/way-back.spec.ts`). Without JavaScript it opens under its key with every device.
 - **The tab's name** starts with the site and the step, "Ir aš moku · 3/8 Susikurkite el. pašto
@@ -811,7 +815,7 @@ stand-in page plays the website).
 After the Open key, Back walks through the site's pages and stops; the tabs never fail. So every
 step that goes on in the opened tab says it under its title, for the device ("Back to this lesson:
 press ⧉ at the top right, then its tab"; iPhone: ⋯, All Tabs, then its tab), found from the steps'
-data (rule `way-back`). "Not back here? Show me how" opens lesson 0's drawing over the step, the
+data (rule `way-back`). "Show me how to switch tabs" opens lesson 0's drawing over the step, the
 address unchanged. The Open key is amber until pressed; after Try it it stands in the "Practice
 finished" box, in sight above Back / Next at 320 px. A texted code is read in the notice. The tab
 is named "Ir aš moku · 3/8 …". The fold test now reads the iPhone's words on the iPhone sizes.

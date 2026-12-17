@@ -39,7 +39,7 @@ explain:
 steps:
   - title: Pasakykite, kam žinutė ir apie ką
     kind: do
-    open: https://chatgpt.com
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com** arba atidarykite savo DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Parašykite savais žodžiais, kam žinutė ir ką norite pasakyti. Pavyzdžiui:
 

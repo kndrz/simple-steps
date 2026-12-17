@@ -47,7 +47,7 @@ steps:
       alt: 'Užrašų lapas su penkiomis eilutėmis: darbai, medžiagos, laikas, kaina ir data. Eilutės apibrėžtos.'
   - title: Parašykite tai DI savais žodžiais
     kind: do
-    open: https://chatgpt.com
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę ([kaip tai padaryti](lesson:05-first-ai-question)). Teksto laukelyje parašykite viską iš eilės. Gražiai rašyti nebūtina.
 

@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: 2beadc0566f5}
+translatedFrom: {lang: lt, source: 5c54ee5ea608}
 countryChecked: [short 4, step 7 tip]
 order: 12
 group: safe
@@ -61,7 +61,7 @@ steps:
       alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small sheets is circled.'
   - title: Paste the text into the AI app
     kind: do
-    open: https://chatgpt.com
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**, or open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
 

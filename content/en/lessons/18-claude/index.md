@@ -33,7 +33,7 @@
 # paragraph of the introduction to say so.
 id: 18-claude
 status: published
-translatedFrom: {lang: lt, source: 4548fd2930b6}
+translatedFrom: {lang: lt, source: 71011f311d98}
 countryChecked: [step 3 warning]
 unverified: the words on the sign-up buttons come from Anthropic's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 18
@@ -68,7 +68,7 @@ country:
 steps:
   - title: Open Claude
     kind: do
-    open: https://claude.ai
+    open: {url: https://claude.ai, name: Claude}
     text: |
       Claude is an AI app from the company Anthropic. You ask in plain words, and it answers in writing or aloud.
 
@@ -79,7 +79,7 @@ steps:
     tip: On a phone you can install the app instead. In the app store its name is Claude by Anthropic. Apps with similar names exist.
   - title: Create a free account
     kind: do
-    away: true
+    away: notice
     text: |
       Claude does not answer without an account. The account is free.
 

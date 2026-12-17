@@ -306,7 +306,7 @@ export interface WayBackPicture {
 
 /**
  * The drawings of the way back, per device (android, iphone, computer), from the steps that teach
- * it (`comeBack: true`, lesson 0: one step per device, `only:`). "Not back here? Show me how"
+ * it (`comeBack: true`, lesson 0: one step per device, `only:`). "Show me how to switch tabs"
  * (src/components/WayBackHow.astro) shows the learner's own one, numbered like its lines
  * (locales › wayBack.how.<device>). Empty on a site without such a step: the lines stay, without
  * a picture.

@@ -3,7 +3,7 @@
  * `npm run lessons:check` (every lesson, with hints) and the build (published lessons: errors stop it).
  * Pure functions: the caller says how to look at files, so tests need no disk.
  */
-import { unplacedSteps, webAddresses } from './come-back.ts';
+import { unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
 import { openLabel, openLink, openProblems } from './open-link.ts';
 import type { Practice } from './practice';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
@@ -955,13 +955,18 @@ export function checkPageText(where: string, text: string, words: OpenWords | un
 /**
  * The come-back card and the one way back (src/lib/come-back.ts) are found from the step's data.
  * Here: the derivation can read the web address the text names (written in small letters, as the
- * address bar shows it); `away: true` stands only on a step to do; and a step to do that names a
- * message from another app (a text message, a notification: meta.appWords) says `away: true`, so
- * its line says how to come back from an app, not through the tabs.
+ * address bar shows it); `away:` stands only on a step to do; and a step to do that names a
+ * message from another app (a text message, a notification: meta.appWords) says `away:`, so after
+ * its text it says how to come back from an app if one opened.
  */
 function checkAway(step: Step, at: string, words: OpenWords | undefined, add: Add) {
   if (step.away && step.kind !== 'do') {
-    add('error', 'come-back', at, `away: true on a ${step.kind} step: only a step to do sends the learner to another app or website`);
+    add(
+      'error',
+      'come-back',
+      at,
+      `away: ${step.away} on a ${step.kind} step: only a step to do sends the learner to another app or website`,
+    );
   }
   if (step.kind !== 'do') return;
   const app = (words?.app ?? []).map(wordPattern);
@@ -971,7 +976,7 @@ function checkAway(step: Step, at: string, words: OpenWords | undefined, add: Ad
       'error',
       'come-back',
       at,
-      `"${clip(named)}" sends the learner to another app (meta.appWords): add away: true, so the step says how to come back from an app; tell them to read it without leaving, where they can (a notice at the top of the screen) (docs/LESSONS.md#doing-it-on-the-same-device)`,
+      `"${clip(named)}" sends the learner to another app (meta.appWords): add away: notice when they read it in its notice and stay on the site (tell them to read it without opening it), or away: true when the step happens in that app; then the step says how to come back from an app (docs/LESSONS.md#doing-it-on-the-same-device)`,
     );
   }
   const read = new Set(webAddresses(step.text));
@@ -988,18 +993,48 @@ function checkAway(step: Step, at: string, words: OpenWords | undefined, add: Ad
 
 /**
  * The one way back (src/lib/come-back.ts › wayBackLines): after an "Open …" key, each step to do
- * says how to come back from the site's tab, from another app, or nothing (back here). The reading
- * uses the step's picture: a step to do with none, no web address and no `away:`, that is not the
- * Try it step, cannot be placed (rule `way-back`, an error in a published lesson). Read once per
- * device of a lesson with steps per device, as the learner walks it.
+ * says how to switch to the site's tab and back, how to come back from another app, or nothing
+ * (back here). The reading uses the step's picture: a step to do with none, no web address and no
+ * `away:`, that is not the Try it step, cannot be placed (rule `way-back`, an error in a published
+ * lesson). The line names the site ("Switch to the Gmail tab"): its name comes from the key
+ * (`open: {name: Gmail}`, else its address), and the step with the key names it too, so the learner
+ * knows which tab that is. Read once per device of a lesson with steps per device, as the learner
+ * walks it.
  */
 function checkWayBack(lesson: Lesson, tryStep: number | undefined, add: Add) {
   const devices = lesson.steps.some((s) => s.only) ? (lesson.platforms ?? []) : [undefined];
   const seen = new Set<number>();
+  const named = new Set<number>();
+  const isHome = lesson.steps.some((s) => s.comeBack);
   for (const device of devices) {
     const numbers = lesson.steps.flatMap((s, i) => (!device || !s.only || s.only.includes(device) ? [i + 1] : []));
     const steps = numbers.map((n) => lesson.steps[n - 1]!);
     const tryAt = tryStep === undefined ? undefined : numbers.indexOf(tryStep) + 1 || undefined;
+    let key: number | undefined;
+    const lines = wayBackLines(steps, isHome);
+    steps.forEach((step, k) => {
+      if (step.open !== undefined) key = numbers[k];
+      const site = lines[k]?.site;
+      if (site === undefined || key === undefined || named.has(key)) return;
+      named.add(key);
+      const keyStep = lesson.steps[key - 1]!;
+      const where = `step ${numbers[k]}`;
+      if (!site.trim()) {
+        add(
+          'error',
+          'way-back',
+          where,
+          `goes on in the tab the key of step ${key} opened, but no site's name comes from its open: (${JSON.stringify(keyStep.open)}): the line "Switch to the … tab" needs one. Write open: {url: …, name: Gmail} (docs/LESSONS.md#doing-it-on-the-same-device)`,
+        );
+      } else if (!plainWords(`${keyStep.title}\n${keyStep.text}`).includes(plainWords(site))) {
+        add(
+          'error',
+          'way-back',
+          `step ${key}`,
+          `the steps after it say "Switch to the ${site} tab", but this step never names ${site}: say it in its title or text, so the learner knows which tab that is, or give open: the name it does use (name: …) (docs/LESSONS.md#doing-it-on-the-same-device)`,
+        );
+      }
+    });
     for (const k of unplacedSteps(steps, tryAt)) {
       const n = numbers[k - 1]!;
       if (seen.has(n)) continue;
@@ -1013,6 +1048,9 @@ function checkWayBack(lesson: Lesson, tryStep: number | undefined, add: Add) {
     }
   }
 }
+
+/** Words to compare a name with: small letters, no quotation marks („Chrome“ internetinė parduotuvė names Chrome internetinė parduotuvė). */
+const plainWords = (text: string) => text.replace(DOUBLE_QUOTES, '').toLowerCase();
 
 /** A step's text without the name of its "Open …" key: the key is on this website's page, not in the picture. */
 function withoutOpenKey(step: Step): string {
@@ -1353,7 +1391,7 @@ export function stepShape(step: Step): { kind: string; media: string; notes: str
   const devices = step.only ? `only: [${step.only.join(', ')}]` : 'no only:';
   const marks =
     [
-      step.away ? 'away: true' : '',
+      step.away ? `away: ${step.away}` : '',
       step.open !== undefined ? 'open:' : '',
       step.comeBack ? 'comeBack: true' : '',
       step.control ? `control: ${step.control}` : '',

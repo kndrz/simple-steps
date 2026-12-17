@@ -16,9 +16,9 @@ lesson's language, with this website open in its usual browser and one other tab
 | Step | Shows today | Real screenshot later (by a person) must show |
 |---|---|---|
 | 1 to 7 | real screenshots of this site (`media/<lang>/00-how-to-use/`) | nothing to do; run the capture again when the player changes |
-| 8 (Android) | drawing `shared/how-to-use/new-tab-android.svg` | three Chrome screens side by side: this lesson with the square of tabs ringed (1); the open tabs with **+** (2) and this lesson's tab (3); the list of open apps with the browser card (4) |
-| 9 (iPhone) | drawing `shared/how-to-use/new-tab-iphone.svg` | the same in Safari: the tabs button, two squares (1); **+** (2) and this lesson's tab (3); the App Switcher with Safari (4) |
-| 10 (computer) | drawing `shared/how-to-use/new-tab-computer.svg` | a browser window with this lesson and the **+** after its tab ringed (1); the new tab open, this lesson's tab ringed (2) |
+| 8 (Android) | drawing `shared/how-to-use/new-tab-android.svg` | three Chrome screens side by side: this lesson with the square of tabs ringed (1); the open tabs, this lesson's card (2) and the website's card (3), each ringed; an arrow from the screen's edge (4); the list of open apps with the browser card (5) |
+| 9 (iPhone) | drawing `shared/how-to-use/new-tab-iphone.svg` | the same in Safari: **⋯** at the bottom right (1) and **All Tabs** (2) in its menu; this lesson's card (3) and the website's card (4); ‹ at the bottom left (5); the App Switcher with Safari (6) |
+| 10 (computer) | drawing `shared/how-to-use/new-tab-computer.svg` | two browser windows: the website in a new tab, this lesson's tab ringed (1); the lesson again, the website's tab ringed (2) |
 
 A real picture of Android's step differs by browser (Chrome or Samsung Internet): pick the most
 used one in the site's country, and keep the text's numbers.

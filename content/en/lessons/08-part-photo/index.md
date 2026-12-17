@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: 9204ad29f20c}
+translatedFrom: {lang: lt, source: 5c435dc27ac1}
 order: 8
 group: work
 title: "Photo of a broken part or an error code: ask AI what it is"
@@ -45,7 +45,7 @@ steps:
       alt: On the left a phone shows a blurred photo of a label, which is the wrong way. On the right the photo is sharp, the label is lit and fits in the picture.
   - title: Press the plus sign in the AI app
     kind: do
-    open: https://chatgpt.com
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**, or open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
 

@@ -166,12 +166,19 @@
     "tab": {
       "label": "Grįžti į pamoką:",
       "any": "perjunkite į jos skirtuką.",
-      "android": "paspauskite {icon} viršuje dešinėje, tada jos skirtuką.",
-      "iphone": "paspauskite {icon} apačioje dešinėje, „Visi skirtukai“, tada jos skirtuką.",
+      "android": "paspauskite {icon} ir pasirinkite šią pamoką.",
+      "iphone": "paspauskite {icon} apačioje dešinėje, „Visi skirtukai“ ir šią pamoką.",
       "computer": "paspauskite jos skirtuką lango viršuje."
     },
+    "site": {
+      "label": "Perjunkite į „{site}“ skirtuką:",
+      "any": "pasirinkite jį tarp naršyklės skirtukų. Grįžkite taip pat – pasirinkite šią pamoką.",
+      "android": "paspauskite {icon} ir pasirinkite jį. Grįžkite taip pat – pasirinkite šią pamoką.",
+      "iphone": "paspauskite {icon}, „Visi skirtukai“ ir jį. Grįžkite taip pat – į šią pamoką.",
+      "computer": "paspauskite jį lango viršuje. Grįžkite taip pat – paspauskite šios pamokos skirtuką."
+    },
     "app": {
-      "label": "Grįžti iš programėlės:",
+      "label": "Jei atidarėte kitą programėlę:",
       "any": "vėl atidarykite naršyklę.",
       "android": "perbraukite nuo apatinio krašto aukštyn, palaikykite, paspauskite naršyklę.",
       "iphone": "perbraukite nuo apatinio krašto aukštyn, palaikykite, paspauskite „Safari“.",
@@ -182,14 +189,15 @@
       "iphone": "mygtuką „Daugiau“ (⋯)"
     },
     "how": {
-      "open": "Negrįžote? Parodykite, kaip",
-      "title": "Kaip grįžti į šią pamoką",
+      "open": "Parodykite, kaip perjungti skirtukus",
+      "title": "Tarp šios pamokos ir svetainės",
       "close": "Atgal į žingsnį",
       "android": {
         "1": "Paspauskite kvadratėlį su skaičiumi viršuje dešinėje (1).",
         "2": "Paspauskite šios pamokos skirtuką (2).",
-        "3": "Iškart po atidarymo tinka ir „Atgal“: perbraukite nuo kairiojo arba dešiniojo ekrano krašto (3).",
-        "4": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite naršyklę (4).",
+        "3": "Į svetainę – taip pat: paspauskite jos skirtuką (3).",
+        "4": "Iškart po atidarymo tinka ir „Atgal“: perbraukite nuo kairiojo arba dešiniojo ekrano krašto (4).",
+        "5": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite naršyklę (5).",
         "note": "„Samsung Internet“ arba adreso eilutė apačioje: kvadratėlis su skaičiumi yra apačioje.",
         "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Grįžti iš jos į pamoką: perbraukite nuo kairiojo arba dešiniojo ekrano krašto."
       },
@@ -197,14 +205,16 @@
         "1": "Paspauskite ⋯ apačioje dešinėje (1).",
         "2": "Paspauskite „Visi skirtukai“ (2).",
         "3": "Paspauskite šios pamokos skirtuką (3).",
-        "4": "Iškart po atidarymo tinka ir „Atgal“: paspauskite ‹ apačioje kairėje (4).",
-        "5": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite „Safari“ (5).",
+        "4": "Į svetainę – taip pat: paspauskite jos skirtuką (4).",
+        "5": "Iškart po atidarymo tinka ir „Atgal“: paspauskite ‹ apačioje kairėje (5).",
+        "6": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite „Safari“ (6).",
         "note": "Apačioje dešinėje vietoj ⋯ du kvadratėliai? Paspauskite juos, tada šios pamokos skirtuką.",
         "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Grįžti iš jos į pamoką: paspauskite „◀ Safari“ ekrano viršuje kairėje."
       },
       "computer": {
         "1": "Paspauskite šios pamokos skirtuką lango viršuje (1).",
-        "2": "Esate kitoje programoje? Paspauskite naršyklę juostoje ekrano apačioje („Mac“ kompiuteryje – juostoje „Dock“)."
+        "2": "Į svetainę: paspauskite jos skirtuką šalia pamokos skirtuko (2).",
+        "3": "Esate kitoje programoje? Paspauskite naršyklę juostoje ekrano apačioje („Mac“ kompiuteryje – juostoje „Dock“)."
       }
     }
   },

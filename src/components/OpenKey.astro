@@ -1,14 +1,13 @@
 ---
 /**
  * "Open gmail.com" (src/lib/open-link.ts, docs/DESIGN.md "Lesson player"): a big key that opens a
- * real website in a new tab, so the lesson keeps its own tab, and under it the one way back: "Back
- * to this lesson: press ⧉ at the top right, then its tab." (src/components/WayBack.astro;
- * under the short version, read on its own, it starts "It opens in a new tab."), written for the
- * device of the address when the page has one,
- * else for the browser's device (src/scripts/open-link.ts). The same line stands under the title
- * of every step that goes on in that tab. Short, so the key and the way back stand on a phone's
- * first screen with the top of the picture; "Not back here? Show me how" follows the step's text
- * (src/components/WayBackHow.astro).
+ * real website in a new tab, so the lesson keeps its own tab, and under it the way back: "Back to
+ * this lesson: press ⧉ and choose this lesson." (src/components/WayBack.astro, kind `tab`; under
+ * the short version, read on its own, it starts "It opens in a new tab."), written for the device
+ * of the address when the page has one, else for the browser's device (src/scripts/open-link.ts).
+ * The steps that go on in that tab say both ways under their titles (kind `site`). Short, so the
+ * key and the way back stand on a phone's first screen with the top of the picture; "Show me how
+ * to switch tabs" follows the step's text (src/components/WayBackHow.astro).
  *
  * On a step the key is amber (`first`): until it is pressed, opening the site is the next thing to
  * do, and the step's main key ("I did it, next") waits as a plain key (src/components/Player.astro,
