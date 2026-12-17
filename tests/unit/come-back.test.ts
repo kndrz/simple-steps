@@ -104,10 +104,13 @@ describe('the real lessons', () => {
   for (const lang of loadConfig().locales) {
     const dir = `content/${lang}/lessons`;
     if (!existsSync(dir)) continue;
-    const lessons = readdirSync(dir)
+    const written = readdirSync(dir)
       .filter((id) => existsSync(`${dir}/${id}/index.md`))
-      .map((id) => ({ id, data: parse(readFileSync(`${dir}/${id}/index.md`, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '') as Lesson }))
-      .filter((l) => (l.data.status ?? 'published') === 'published' && !l.data.draft);
+      .map((id) => ({
+        id,
+        data: parse(readFileSync(`${dir}/${id}/index.md`, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '') as Lesson,
+      }));
+    const lessons = written.filter((l) => (l.data.status ?? 'published') === 'published' && !l.data.draft);
 
     it(`${lang}: every step that names a web address gets the card at or before it`, () => {
       const missed: string[] = [];
@@ -123,9 +126,10 @@ describe('the real lessons', () => {
     });
 
     it(`${lang}: one step teaches the way back, and its lesson shows no card`, () => {
-      const homes = lessons.flatMap((l) => l.data.steps.flatMap((s, i) => (s.comeBack ? [`${l.id}/${i + 1}`] : [])));
-      expect(homes).toHaveLength(1);
-      const home = lessons.find((l) => l.data.steps.some((s) => s.comeBack))!;
+      // Drafts count too: a new language starts with every lesson a draft (npm run new-locale).
+      const homes = written.flatMap((l) => l.data.steps.flatMap((s, i) => (s.comeBack ? [`${l.id}/${i + 1}`] : [])));
+      expect(homes, 'a lesson step with comeBack: true (lesson 0 has it)').toHaveLength(1);
+      const home = written.find((l) => l.data.steps.some((s) => s.comeBack))!;
       expect(home.data.steps.find((s) => s.comeBack)?.kind).toBe('do');
       expect(comeBackStep(home.data.steps, true)).toBeUndefined();
     });

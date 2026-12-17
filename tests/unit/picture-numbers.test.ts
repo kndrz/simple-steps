@@ -21,7 +21,12 @@ describe('the numbers on a picture', () => {
   });
 
   it('every screenshot in capture/picture-numbers.json exists', () => {
-    const missing = Object.keys(readNumbers().pictures).filter((p) => !existsSync(`public/${p}`));
+    // A fork may delete a whole language (docs/FORKING.md): the lines of its folders stay harmless.
+    const folderGone = (file: string) => {
+      const folder = file.match(/^((?:media|third-party)\/[^/]+)\//)?.[1];
+      return folder !== undefined && !existsSync(`public/${folder}`);
+    };
+    const missing = Object.keys(readNumbers().pictures).filter((p) => !existsSync(`public/${p}`) && !folderGone(p));
     expect(missing, 'run the capture again, or take the line out of capture/picture-numbers.json').toEqual([]);
   });
 });
