@@ -189,6 +189,18 @@ function templateLocale(root = '.'): string {
 const whatChanged = (l: { from: string; id: string; stamp: string }) =>
   l.stamp.startsWith('source ') ? `; what changed: git diff ${l.stamp.slice(7)} HEAD:content/${l.from}/lessons/${l.id}/index.md` : '';
 
+/** Lessons of the template language (the one forks copy) that still have the old stamp, a commit id. */
+export function oldTemplateStamps(rows: LangStatus[], template: string): string[] {
+  return rows
+    .filter((r) => r.lang === template)
+    .flatMap((r) =>
+      r.lessons.oldStamps.map(
+        (id) =>
+          `content/${template}/lessons/${id}: translatedFrom.rev is the old stamp (a commit id, which a rebase rewrites): npm run migrate -- stamps`,
+      ),
+    );
+}
+
 /** Published lessons of the template language (the one forks copy) that are behind their source. */
 export function outdatedTemplate(rows: LangStatus[], template: string): string[] {
   return rows
@@ -294,10 +306,10 @@ function main() {
       );
       for (const p of unchecked) console.error(`  ${p}`);
     }
-    const behind = outdatedTemplate(rows, template);
+    const behind = [...outdatedTemplate(rows, template), ...oldTemplateStamps(rows, template)];
     if (behind.length) {
       console.error(
-        `i18n:status --strict: ${template} is the template forks copy, and these lessons are behind their source (docs/TRANSLATING.md#check):`,
+        `i18n:status --strict: ${template} is the template forks copy, and these lessons are behind their source or name it the old way (docs/TRANSLATING.md#check):`,
       );
       for (const p of behind) console.error(`  ${p}`);
     }

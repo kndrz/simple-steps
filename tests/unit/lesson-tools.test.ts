@@ -5,7 +5,14 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { lessonSchema, RECIPES } from '../../src/lib/schema';
-import { badStamps, i18nStatus, markTranslated, outdatedTemplate, untrackedTranslations } from '../../scripts/i18n-status';
+import {
+  badStamps,
+  i18nStatus,
+  markTranslated,
+  oldTemplateStamps,
+  outdatedTemplate,
+  untrackedTranslations,
+} from '../../scripts/i18n-status';
 import { checkAll, checkContent } from '../../scripts/lessons-check';
 import { lessonIds, readLesson, setFrontMatter, translatableText, wholeHistory } from '../../scripts/lib/lessons';
 import { migrateStamps } from '../../scripts/migrations/stamps';
@@ -261,6 +268,19 @@ describe('i18n:status', () => {
     expect(strict()).toMatchObject({ code: 1, out: expect.stringContaining('es is the template forks copy') });
     markTranslated('es', '00-how-to-use', root);
     expect(strict().code).toBe(0);
+    // Its stamps are the new kind too (forks copy them): an old rev: is read elsewhere, here it fails.
+    writeFileSync(
+      es,
+      readFileSync(es, 'utf8').replace(
+        /^translatedFrom: .*$/m,
+        `translatedFrom: {lang: en, rev: ${gitOut('rev-parse', '--short', 'HEAD')}}`,
+      ),
+    );
+    git('commit', '-qam', 'old stamp');
+    expect(oldTemplateStamps(i18nStatus(root), 'es')).toEqual([
+      'content/es/lessons/00-how-to-use: translatedFrom.rev is the old stamp (a commit id, which a rebase rewrites): npm run migrate -- stamps',
+    ]);
+    expect(strict()).toMatchObject({ code: 1, out: expect.stringContaining('npm run migrate -- stamps') });
   });
 
   it('--strict: a published translation in a language other than the default names its source', () => {
