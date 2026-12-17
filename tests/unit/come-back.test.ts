@@ -134,10 +134,14 @@ describe('the real lessons', () => {
       expect(comeBackStep(home.data.steps, true)).toBeUndefined();
     });
 
-    it(`${lang}: the lessons from the review show the card on their first step to do`, () => {
+    it(`${lang}: the lessons from the review show the card on their first step to do (a Try it practice stays here)`, () => {
       const first = (id: string) => {
         const l = lessons.find((x) => x.id === id);
-        return l ? [comeBackStep(l.data.steps), l.data.steps.findIndex((s) => s.kind === 'do') + 1] : [undefined, undefined];
+        const practice = `${dir}/${id}/practice.yaml`;
+        const tryStep = existsSync(practice) ? (parse(readFileSync(practice, 'utf8'))?.try?.step as number | undefined) : undefined;
+        return l
+          ? [comeBackStep(l.data.steps), l.data.steps.findIndex((s, i) => s.kind === 'do' && (i + 1 !== tryStep || goesAway(s))) + 1]
+          : [undefined, undefined];
       };
       for (const id of ['01-email', '05-first-ai-question', '07-family-message', '22-find-a-recipe']) {
         const [card, firstDo] = first(id);

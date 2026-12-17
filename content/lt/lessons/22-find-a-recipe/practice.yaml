@@ -38,7 +38,7 @@ try:
     - do: tap
       target: address
       show: home
-      ask: Paspauskite adreso eilutę viršuje.
+      ask: Paspauskite adreso eilutę paveikslėlyje žemiau.
       wrong:
         search-box: Tas laukelis irgi tinka. Čia naudokite adreso eilutę pačiame viršuje. Ji yra kiekvienoje naršyklėje.
       feedback:

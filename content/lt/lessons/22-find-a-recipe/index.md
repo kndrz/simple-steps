@@ -9,13 +9,13 @@ status: published
 order: 22
 group: internet
 title: Raskite receptą internete
-summary: Adreso eilutėje įrašykite, ko ieškote, praleiskite reklamas, atidarykite rezultatą. Paskui pasipraktikuokite panašiame puslapyje.
+summary: Adreso eilutėje įrašykite, ko ieškote, praleiskite reklamas, atidarykite rezultatą. Pirmiausia pasipraktikuokite panašiame puslapyje.
 minutes: 10
 recipe: how-to
 level: everyday
 teaches: [web-search]
 short:
-  - Atidarykite naršyklę ir paspauskite adreso eilutę viršuje.
+  - Atidarykite naršyklę ir paspauskite adreso eilutę.
   - Įrašykite, ko ieškote, pavyzdžiui, **sriubos receptas**, ir paspauskite „Enter“.
   - Rezultatai su užrašu **Remiama** arba **Reklama** yra reklamos. Kažkas sumokėjo, kad jie būtų pirmi. Praleiskite juos.
   - Paspauskite rezultato pavadinimą, kad jį atidarytumėte. **Atgal** grąžina į sąrašą.
@@ -28,31 +28,30 @@ explain:
     - Pirmasis prekystalis už savo vietą sumokėjo ir iškabino mažą vėliavėlę, kuri tai sako. Tai reklama.
     - Praeikite pro jį. Gera sriuba dažniausiai būna prie kito prekystalio.
 steps:
-  - title: Atidarykite naršyklę
-    kind: do
+  - title: Naršyklė
+    kind: read
     text: |
       Naršyklė – tai programėlė, kuria atidarote svetaines. Telefone ji gali vadintis „Chrome“, „Safari“ arba „Samsung Internet“. Kompiuteryje – „Chrome“, „Edge“ arba „Safari“.
 
-      Paspauskite jos piktogramą vieną kartą. Kompiuteryje spustelėkite ją juostoje ekrano apačioje.
+      Naršyklę atidarote vieną kartą paspaudę jos piktogramą. Kompiuteryje ji dažnai būna juostoje ekrano apačioje.
     image:
       src: media/shared/search/open-browser.svg
       alt: Telefono pradžios ekranas su programėlių piktogramų eilėmis. Apibrėžta naršyklės piktograma – gaublys.
-  - title: Paspauskite adreso eilutę
-    kind: do
+  - title: Adreso eilutė
+    kind: read
     text: |
-      Naršyklės lango viršuje yra ilgas laukelis. Tai adreso eilutė.
+      Naršyklės lange yra ilgas laukelis su svetainės adresu. Tai adreso eilutė. Telefone ji būna ekrano viršuje arba apačioje.
 
-      Paspauskite jį vieną kartą. Jame atsiras mirksintis brūkšnelis: dabar galite rašyti.
+      Paspaudus ją vieną kartą, joje atsiranda mirksintis brūkšnelis: tada galite rašyti.
     image:
       src: media/shared/search/address-bar.svg
       alt: Naršyklės langas su tuščiu puslapiu. Apibrėžtas ilgas laukelis viršuje – adreso eilutė.
-    tip: Kai kuriuose „iPhone“ adreso eilutė yra ekrano apačioje.
-  - title: Įrašykite, ko ieškote
-    kind: do
+  - title: Ką įrašyti
+    kind: read
     text: |
-      Parašykite, ko ieškote, paprastais žodžiais. Pavyzdžiui: **sriubos receptas** (1).
+      Į adreso eilutę parašote, ko ieškote, paprastais žodžiais. Pavyzdžiui: **sriubos receptas** (1).
 
-      Tada paspauskite klavišą „Enter“ (2). Telefone tai klavišas su rodykle arba didinamuoju stiklu, apačioje dešinėje.
+      Tada paspaudžiate klavišą „Enter“ (2). Telefone tai klavišas su rodykle arba didinamuoju stiklu, apačioje dešinėje.
     image:
       src: media/shared/search/type.svg
       alt: 'Naršyklės langas, po juo klaviatūra. 1 – adreso eilutėje įrašyti žodžiai. 2 – klavišas „Enter“ su lenkta rodykle.'
@@ -66,19 +65,19 @@ steps:
     image:
       src: media/shared/search/results.svg
       alt: Paieškos rezultatų sąrašas. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
-  - title: Atidarykite receptą
-    kind: do
+  - title: Rezultatas ir kelias atgal
+    kind: read
     text: |
-      Paspauskite rezultato pavadinimą. Atsidarys jo puslapis.
+      Paspaudus rezultato pavadinimą, atsidaro jo puslapis.
 
-      Ne tai, ko norėjote? Paspauskite **Atgal** – rodyklę viršuje kairėje. Rezultatų sąrašas vis dar ten, tad išbandykite kitą.
+      Ne tai, ko norėjote? Grįžkite į sąrašą: naršyklėje paspauskite rodyklę į kairę (←). „Android“ telefone vietoj to perbraukite nuo ekrano krašto į vidurį. Rezultatų sąrašas vis dar ten, tad galite išbandyti kitą.
     image:
       src: media/shared/search/recipe.svg
       alt: Recepto puslapis su pavadinimu, puodo paveikslėliu ir trimis sunumeruotomis eilutėmis. Apibrėžta rodyklė „Atgal“ viršuje kairėje.
   - title: Pasipraktikuokite panašiame puslapyje
     kind: do
     text: |
-      Šis paieškos puslapis – mūsų pačių, skirtas praktikai. Padarykite tai, ką ką tik išmokote: paspauskite adreso eilutę, parašykite, atidarykite receptą.
+      Šis paieškos puslapis – mūsų pačių, skirtas praktikai. Padarykite tai, apie ką ką tik skaitėte: paspauskite adreso eilutę, parašykite, atidarykite receptą.
 
       Niekas, ką ten parašysite, neišeina iš šio puslapio.
   - title: Dabar tikrai
@@ -86,11 +85,11 @@ steps:
     text: |
       Dabar padarykite tą patį savo telefone ar kompiuteryje:
 
-      1. Atidarykite naršyklę ir paspauskite adreso eilutę (1).
-      2. Parašykite patiekalą, kurį norėtumėte pasigaminti šį vakarą.
-      3. Praleiskite rezultatus su užrašu **Remiama** arba **Reklama** (3).
-      4. Atidarykite du receptus ir išsirinkite tą, kuris labiau patinka.
+      - Atidarykite naršyklę ir paspauskite adreso eilutę (1).
+      - Parašykite patiekalą, kurį norėtumėte pasigaminti šį vakarą.
+      - Praleiskite rezultatus su užrašu **Remiama** arba **Reklama** (2).
+      - Atidarykite du receptus ir išsirinkite tą, kuris labiau patinka.
     image:
       src: media/shared/search/for-real.svg
-      alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – apibrėžta adreso eilutė. 3 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas.
+      alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – apibrėžta adreso eilutė. 2 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas.
 ---

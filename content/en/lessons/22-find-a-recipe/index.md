@@ -10,13 +10,13 @@ translatedFrom: {lang: lt, source: f6b17189b12f, practice: 39e656f52124}
 order: 22
 group: internet
 title: Find a recipe on the internet
-summary: Type what you want in the address bar, skip the ads, open a result. Then practise on a look-alike page.
+summary: Type what you want in the address bar, skip the ads, open a result. Practise first on a look-alike page.
 minutes: 10
 recipe: how-to
 level: everyday
 teaches: [web-search]
 short:
-  - Open your browser and press the address bar at the top.
+  - Open your browser and press the address bar.
   - Type what you want, for example **soup recipe**, and press Enter.
   - Results that say **Sponsored** or **Ad** are ads. Someone paid to put them first. Skip them.
   - Press the title of a result to open it. **Back** takes you to the list again.
@@ -29,31 +29,30 @@ explain:
     - The first stall paid for its place and hangs a small flag that says so. That is an ad.
     - Walk past it. Good soup is usually at the next stall.
 steps:
-  - title: Open your browser
-    kind: do
+  - title: The browser
+    kind: read
     text: |
       The browser is the app you open websites with. On a phone it may be called Chrome, Safari or Samsung Internet. On a computer, Chrome, Edge or Safari.
 
-      Press its icon once. On a computer, click it on the bar at the bottom of the screen.
+      You open the browser by pressing its icon once. On a computer it is often on the bar at the bottom of the screen.
     image:
       src: media/shared/search/open-browser.svg
       alt: A phone's home screen with rows of app icons. The icon of the browser, a globe, is circled.
-  - title: Press the address bar
-    kind: do
+  - title: The address bar
+    kind: read
     text: |
-      At the top of the browser window there is a long field. That is the address bar.
+      The browser window has a long field with the address of the website. That is the address bar. On a phone it is at the top or at the bottom of the screen.
 
-      Press it once. A blinking line appears in it: now you can type.
+      When you press it once, a blinking line appears in it: then you can type.
     image:
       src: media/shared/search/address-bar.svg
       alt: A browser window with an empty page. The long field at the top, the address bar, is circled.
-    tip: On some iPhones the address bar is at the bottom of the screen.
-  - title: Type what you want
-    kind: do
+  - title: What to type
+    kind: read
     text: |
-      Type what you look for, in plain words. For example: **soup recipe** (1).
+      In the address bar you type what you look for, in plain words. For example: **soup recipe** (1).
 
-      Then press the Enter key (2). On a phone it is the key with an arrow or a magnifying glass, bottom right.
+      Then you press the Enter key (2). On a phone it is the key with an arrow or a magnifying glass, bottom right.
     image:
       src: media/shared/search/type.svg
       alt: 'A browser window and a keyboard under it. Number 1: words typed in the address bar. Number 2: the Enter key with its bent arrow.'
@@ -67,19 +66,19 @@ steps:
     image:
       src: media/shared/search/results.svg
       alt: A list of search results. 1 is the dark label of the first result, which has a red cross. 2 is the second result, circled, with a green tick.
-  - title: Open a recipe
-    kind: do
+  - title: A result, and the way back
+    kind: read
     text: |
-      Press the title of a result. Its page opens.
+      When you press the title of a result, its page opens.
 
-      Not what you wanted? Press **Back**, the arrow at the top left. The list of results is still there, so try the next one.
+      Not what you wanted? Go back to the list: in the browser, press the arrow that points left (←). On an Android phone, swipe in from the edge of the screen instead. The list of results is still there, so you can try the next one.
     image:
       src: media/shared/search/recipe.svg
       alt: A recipe page with a title, a picture of a pot and three numbered lines. The Back arrow at the top left is circled.
   - title: Practise on a look-alike page
     kind: do
     text: |
-      This search page is our own, made to practise on. Do what you just learned: press the address bar, type, open a recipe.
+      This search page is our own, made to practise on. Do what you just read about: press the address bar, type, open a recipe.
 
       Nothing you type there leaves this page.
   - title: Do it for real
@@ -87,11 +86,11 @@ steps:
     text: |
       Now do the same on your own phone or computer:
 
-      1. Open your browser and press the address bar (1).
-      2. Type a recipe you would like to cook tonight.
-      3. Skip the results that say **Sponsored** or **Ad** (3).
-      4. Open two recipes and choose the one you like more.
+      - Open your browser and press the address bar (1).
+      - Type a recipe you would like to cook tonight.
+      - Skip the results that say **Sponsored** or **Ad** (2).
+      - Open two recipes and choose the one you like more.
     image:
       src: media/shared/search/for-real.svg
-      alt: A phone with a list of search results, its top part enlarged beside it. 1 is the address bar, circled. 3 is the dark label of the first result, which has a red cross.
+      alt: A phone with a list of search results, its top part enlarged beside it. 1 is the address bar, circled. 2 is the dark label of the first result, which has a red cross.
 ---

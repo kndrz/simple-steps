@@ -39,7 +39,7 @@ try:
     - do: tap
       target: address
       show: home
-      ask: Press the address bar at the top.
+      ask: Press the address bar in the picture below.
       wrong:
         search-box: That box works too. Here, use the address bar at the very top. Every browser has one.
       feedback:
