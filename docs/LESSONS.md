@@ -452,7 +452,7 @@ try:
       ask: Open a recipe. Skip the ad.
       wrong: { pots: That one says **Sponsored**. Pick a result below it. }
       feedback: { right: …, again: …, hint: … }
-  done: { text: You found a recipe and skipped the ad., show: page }
+  done: { text: 'You found a recipe and skipped the ad. Now do it for real: in your own browser, find a recipe you would like to cook.', show: page }
 
 check:                          # "Check yourself": 2 or 3 questions
   - question: Why skip the first result in this picture?
@@ -477,6 +477,10 @@ A screen shows the state of the item pressed last (the recipe opened, the app in
 
 - **Practise what the step just taught, in its words.** The same buttons, the same order. One
   screen per lesson, on the step that says "practise here"; then a step "do it for real".
+- **The end text hands over to the real task, as an order:** "Now do it for real: in your own
+  browser, type **chatgpt.com**." Never as if it had happened already ("On your device the page now
+  opens"): nothing happened on the learner's device yet. When the step names a web address, the end
+  text names it too (`lessons:check`, rule `practice`).
 - **Look-alike, not a copy.** No logos, no company names, made-up addresses (`….example`). The
   screen is ours and every word on it is in the file, so a translator translates it like a step.
 - **Feedback says where to look.** `again:` points at the place ("the long bar at the very top"),
@@ -619,6 +623,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a `spot` step without a picture, or whose drawing marks nothing | no `recipe:`, or steps that do not have its shape ([recipes](#recipes)) |
 | a drawing on a `do` or `spot` step that labels none of the two or more controls its text names in bold: no word of them in it, no number the text points to (rule `label`: [number them](CAPTURE.md#drawings-without-words), "**Settings** (2)") | |
 | a Try it screen on a step that is not a `do` step | |
+| the end text of a Try it (`done:`) that does not name the web address its step names ([hand over](#try-it-and-check-yourself)) | |
 | `explain:` without `alt`, with fewer than 2 or more than 4 `lines`, or with a picture that is not an SVG in `media/shared/` | a line of an explanation over 20 words, its alt text over 200 characters |
 | `explain:` that the default language has and a translation lacks (or the other way round), or with another drawing | |
 | a `level`, `ai-stage`, `group` or skill id that does not exist; skills that form a cycle (two lessons each waiting for the other); two lessons with one number (`07-a`, `007-b`) | a skill used but taught by no lesson, or first taught at a higher level; a skill without a name in a language |

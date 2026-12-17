@@ -268,6 +268,20 @@ describe('lesson checks of practice.yaml', () => {
     expect(issues(parsed(practice())).filter((i) => i.level === 'error')).toEqual([]);
   });
 
+  it('the end text hands over to the real task: it names the web address its step names', () => {
+    const step = lesson(2);
+    step.steps[0] = { ...step.steps[0]!, text: 'Type **chatgpt.com**, then press Enter.' };
+    const done = (text: string) => parsed(practice({}, { done: { text } }));
+    expect(issues(done('On your device the page now opens.'), step).filter((i) => i.level === 'error')).toMatchObject([
+      { where: 'practice › try › done' },
+    ]);
+    expect(issues(done('Now do it for real: in your own browser, type **chatgpt.com**.'), step).filter((i) => i.level === 'error')).toEqual(
+      [],
+    );
+    // A step that names no address: the end text may hand over in its own words.
+    expect(issues(done('You found it. Now find a recipe in your own browser.')).filter((i) => i.level === 'error')).toEqual([]);
+  });
+
   it('the screen is on a step the lesson has', () => {
     const found = issues(parsed(practice({}, { step: 3 })));
     expect(found.some((i) => i.level === 'error' && /step: 3/.test(i.message))).toBe(true);

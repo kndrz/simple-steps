@@ -666,6 +666,17 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, add }:
       if (task.do === 'choose') for (const o of task.options) plain(`${at} › options`, o.text);
     }
     plain('practice › try › done', t.done.text, 'block');
+    // The end hands over to the real task: "Now do it for real: in your own browser, type **chatgpt.com**."
+    const targets = webAddresses(host?.text);
+    const named = webAddresses(t.done.text);
+    if (targets.length && !targets.some((a) => named.includes(a))) {
+      add(
+        'error',
+        'practice',
+        'practice › try › done',
+        `the end text hands over to the real task, so it names where to go: ${targets.map((a) => `**${a}**`).join(' or ')} (docs/LESSONS.md#try-it)`,
+      );
+    }
   }
   const questions = practice.check ?? [];
   if (practice.check && (questions.length < CHECK_QUESTIONS.min || questions.length > CHECK_QUESTIONS.max)) {
