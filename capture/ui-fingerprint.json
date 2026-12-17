@@ -1,0 +1,22 @@
+{
+  "about": "What the pages in the pictures of lesson 0 looked like when they were captured (capture/lib/fingerprint.ts). Written by npm run capture; tests/e2e/capture-fresh.spec.ts compares it with the build.",
+  "lesson": "00-how-to-use",
+  "languages": {
+    "en": {
+      "1": "d7f175fe5663aa6a",
+      "2": "6a3a97741ca37d83",
+      "3": "9eab876753d97566",
+      "4": "79fa5edc2e95e589",
+      "6": "a8850e4b5500ae48",
+      "home": "0a02be710c9e88dc"
+    },
+    "lt": {
+      "1": "8535fc71cb08c35a",
+      "2": "45cb7b32d0886996",
+      "3": "a42af8329fd825b2",
+      "4": "8a131067eb87ecd0",
+      "6": "21add474b22727fa",
+      "home": "3f6d5e8a4f9ab045"
+    }
+  }
+}
