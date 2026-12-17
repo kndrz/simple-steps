@@ -895,7 +895,7 @@ describe('lesson checks', () => {
   });
 
   it('meta.quotes and meta.letters: two marks, an alphabet of small letters; never empty', () => {
-    const words = Object.fromEntries(Object.keys(META_WORDS).map((k) => [k, 'x']));
+    const words = Object.fromEntries(Object.keys(META_WORDS).map((k) => [k, 'x, y']));
     expect(localeMetaProblems({ ...words, quotes: '“”', letters: 'abcdefghijklmnopqrstuvwxyz' })).toEqual([]);
     expect(localeMetaProblems({ ...words, quotes: '„“', letters: 'aąbcčdeęėfghiįyjklmnoprsštuųūvzž' })).toEqual([]);
     expect(localeMetaProblems({ ...words, quotes: '«»', letters: 'абвгд' })).toEqual([]);
@@ -936,8 +936,23 @@ describe('lesson checks', () => {
       typeWords: 'geben sie, gib, tipp*, drück*, schreib*',
       appWords: 'sms, textnachricht*, benachrichtigung*',
       goWords: 'öffn*, geh* zu, besuch*',
+      sameWords: 'sms',
     };
     expect(localeMetaProblems(german, copy)).toEqual([]);
+    // One English word left in a German list (a list cut down from the English one): an error, in any
+    // case. A word German shares on purpose (sms) is named in meta.sameWords; a German stem that
+    // looks English ("tab*") is another entry than the English word ("tab").
+    const leftover = (more: Record<string, string>) => localeMetaProblems({ ...german, ...more }, copy);
+    expect(leftover({ typeWords: 'geben sie, gib, tipp*, drück*, press' })).toEqual([
+      expect.stringMatching(/^meta\.typeWords has en words \("press"\): write de's own words/),
+    ]);
+    expect(leftover({ typeWords: 'geben sie, Tipp*, Press' })).toEqual([
+      expect.stringMatching(/^meta\.typeWords has en words \("press"\)/),
+    ]);
+    expect(leftover({ sameWords: '' })).toEqual([expect.stringMatching(/^meta\.appWords has en words \("sms"\).*meta\.sameWords/)]);
+    // A list of one word: an error in any language, the template's too.
+    expect(leftover({ goWords: 'öffn*' })).toEqual([expect.stringMatching(/^meta\.goWords has one word \("öffn\*"\)/)]);
+    expect(localeMetaProblems({ ...en, goWords: 'open' }).map((p) => p.split(' ')[0])).toEqual(['meta.goWords']);
     // The template itself is not compared with itself; English beside English (en-GB) may share words.
     expect(localeMetaProblems(en)).toEqual([]);
     expect(localeMetaProblems(en, { lang: 'en-GB', template: 'en', templateMeta: en })).toEqual([]);

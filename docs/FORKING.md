@@ -31,7 +31,8 @@ shows up in the Spanish site. It is part of the gate, so these steps are checked
     --address-words "barra de direcciones, dirección web, dirección de internet" \
     --type-words "escrib*, introduzc*, puls*, toque, toca" \
     --app-words "sms, mensaje de texto, mensajes de texto, notificaci*" \
-    --go-words "abr*, vaya a, ve a, visit*"
+    --go-words "abr*, vaya a, ve a, visit*" \
+    --same-words "sms"
   ```
   Copies `locales/en.json` → `locales/es.json` and `content/en/` → `content/es/`. Every Spanish
   lesson and page starts as `status: draft`, so nothing untranslated is ever presented as Spanish:
@@ -47,6 +48,8 @@ shows up in the Spanish site. It is part of the gate, so these steps are checked
   (`pestaña*`: pestaña, pestañas), a word in `**…**` counts only in bold. With English words there
   the checks never match a Spanish sentence, so "Escriba example.org en la barra de direcciones"
   would pass ([TRANSLATING.md](TRANSLATING.md#the-sites-own-words) says what each list is for).
+  A word a list shares with the English list is an error too (an English word left in), unless
+  `--same-words` names it: "sms" is Spanish as well (`meta.sameWords`).
   Leave any flag out and `lessons:check` fails until you write that value into `locales/es.json`
   yourself.
 

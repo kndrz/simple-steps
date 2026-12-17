@@ -66,7 +66,8 @@ lesson checks read them.
 **`meta`: the language itself.** The lesson checks hold every lesson of the language to these;
 `new-locale` leaves them empty, and `lessons:check` fails until each is written (a list copied
 from English is an error too: English words never match a sentence in your language, so the rules
-that read them would say nothing).
+that read them would say nothing). So is one English word left in a list, and a list of one word.
+A word your language really shares with the English list ("sms") goes in `sameWords` as well.
 
 | Key | What to write | English | Lithuanian |
 |---|---|---|---|
@@ -78,6 +79,7 @@ that read them would say nothing).
 | `typeWords` | typing and pressing | type, enter, press, tap, write | įrašyk\*, įvesk\*, paspausk\* … |
 | `appWords` | a message from another app | text message, sms, notification\* | sms, pranešim\* |
 | `goWords` | going to a place | open, go to, visit | atidaryk\*, eik\*, apsilank\* … |
+| `sameWords` | words of the lists above your language shares with English on purpose; may be empty | sms | sms |
 
 The lists are comma-separated, in small letters. A word ending in `*` is a stem (`skirtuk*`:
 skirtukas, skirtuke, skirtukų), so one entry covers every ending your language adds; a word in

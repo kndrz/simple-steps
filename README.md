@@ -99,7 +99,8 @@ npm run new-locale -- es --from en --quotes «» --letters aábcdeéfghiíjklmn�
   --address-words "barra de direcciones, dirección web, dirección de internet" \
   --type-words "escrib*, introduzc*, puls*, toque, toca" \
   --app-words "sms, mensaje de texto, mensajes de texto, notificaci*" \
-  --go-words "abr*, vaya a, ve a, visit*"
+  --go-words "abr*, vaya a, ve a, visit*" \
+  --same-words "sms"
 npm run setup                        # name, domain, who runs it → site.config.yaml
 ```
 

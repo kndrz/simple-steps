@@ -365,6 +365,14 @@ export const metaWordList = (v: unknown): string[] =>
         .filter(Boolean)
     : [];
 
+/**
+ * meta.sameWords: the words a language shares with the template's lists on purpose ("sms" in
+ * Lithuanian and Spanish as in English). Any other word a list shares with the template's same list
+ * is an English leftover: it never matches a sentence of the language, so the rule that reads the
+ * list goes quiet without a word. Not one of META_WORDS: it may be empty.
+ */
+export const SAME_WORDS = 'sameWords';
+
 /** The language of a code without its region: pt-BR → pt. */
 const baseLang = (lang: string) => lang.toLowerCase().split('-')[0] ?? lang;
 
@@ -375,9 +383,12 @@ const baseLang = (lang: string) => lang.toLowerCase().split('-')[0] ?? lang;
  * short-version rule needs the letters English lacks), and the word lists of META_WORDS, never empty.
  * new-locale leaves them all empty for the translator to fill: copied from the source language, the
  * checks would hold the new language to the source's marks, or (letters a to z, English words) skip
- * it without a word. `copy`: the language is not the template forks copy (templateLocale, en), so a
- * word list equal to the template's is one nobody translated (unless both are the same language,
- * en-GB beside en).
+ * it without a word. Each list has at least two words (a list cut down to one rarely covers the
+ * language's forms). `copy`: the language is not the template forks copy (templateLocale, en), so
+ * a list equal to the template's is one nobody translated, and a word it shares with the
+ * template's list is a leftover, unless meta.sameWords names it (SAME_WORDS; and unless both are the
+ * same language, en-GB beside en). Entries compare in small letters, marks and all: the stem
+ * "visit*" (Spanish visitar) is not the English word "visit".
  */
 export function localeMetaProblems(
   meta: Record<string, unknown> | undefined,
@@ -398,15 +409,25 @@ export function localeMetaProblems(
     );
   }
   const translated = copy && baseLang(copy.lang) !== baseLang(copy.template);
+  const same = new Set(metaWordList(meta?.[SAME_WORDS]));
   for (const [key, what] of Object.entries(META_WORDS) as [MetaWordList, string][]) {
     const words = metaWordList(meta?.[key]);
+    const template = translated ? metaWordList(copy.templateMeta?.[key]) : [];
+    const theirs = new Set(template);
+    const leftovers = words.filter((w) => theirs.has(w) && !same.has(w));
     const help = `comma-separated, small letters, a * ends a stem (docs/TRANSLATING.md#the-sites-own-words)`;
     if (!words.length) {
       problems.push(`meta.${key} is empty: write your language's words for ${what}, ${help}`);
-    } else if (translated && [...words].sort().join() === metaWordList(copy.templateMeta?.[key]).sort().join()) {
+    } else if (translated && [...words].sort().join() === [...template].sort().join()) {
       problems.push(
         `meta.${key} is the ${copy.template} words ("${words.join(', ')}"): write ${copy.lang}'s own words for ${what}, ${help}; ${copy.template} words never match a ${copy.lang} lesson, so the rules that read them say nothing`,
       );
+    } else if (leftovers.length) {
+      problems.push(
+        `meta.${key} has ${copy!.template} words ("${leftovers.join(', ')}"): write ${copy!.lang}'s own words for ${what} instead; a word ${copy!.lang} really shares with ${copy!.template} (sms) goes in meta.${SAME_WORDS} too`,
+      );
+    } else if (words.length < 2) {
+      problems.push(`meta.${key} has one word ("${words[0]}"): write every form your language uses for ${what}, ${help}`);
     }
   }
   return problems;

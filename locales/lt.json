@@ -10,7 +10,8 @@
     "addressWords": "adreso eilut*, interneto adres*, svetainės adres*",
     "typeWords": "įrašyk*, įvesk*, parašyk*, rašyk*, paspausk*, spausk*, bakstel*",
     "appWords": "sms, pranešim*",
-    "goWords": "atidaryk*, atsidaryk*, atverk*, atsiverk*, eik*, nueik*, užeik*, apsilank*"
+    "goWords": "atidaryk*, atsidaryk*, atverk*, atsiverk*, eik*, nueik*, užeik*, apsilank*",
+    "sameWords": "sms"
   },
   "nav": {
     "skip": "Pereiti prie pagrindinės dalies",

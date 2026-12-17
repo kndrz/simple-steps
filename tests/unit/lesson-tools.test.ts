@@ -150,6 +150,9 @@ describe('new-locale', () => {
     let filled = setMetaString(setMetaString(ui, 'quotes', '«»'), 'letters', 'aábcdeéfghiíjklmnñoópqrstuúüvwxyz');
     for (const [k, v] of Object.entries(spanishWords)) filled = setMetaString(filled, k, v);
     writeFileSync(join(root, 'locales/es.json'), filled);
+    // "sms" is in the English list too: a leftover, until meta.sameWords says Spanish shares it.
+    expect(metaErrors()).toEqual(['locales/es.json: meta.appWords has en words ("sms")']);
+    writeFileSync(join(root, 'locales/es.json'), setMetaString(filled, 'sameWords', 'sms'));
     expect(metaErrors()).toEqual([]);
     for (const id of r.lessons) {
       const { data, text } = readLesson('es', id, root);
@@ -184,7 +187,7 @@ describe('new-locale', () => {
   });
 
   it("--quotes, --letters and the word flags write the language's own marks, alphabet and words; a wrong one changes nothing", () => {
-    const spanish = { quotes: '«»', letters: 'aábcdeéfghiíjklmnñoópqrstuúüvwxyz', ...spanishWords };
+    const spanish = { quotes: '«»', letters: 'aábcdeéfghiíjklmnñoópqrstuúüvwxyz', sameWords: 'sms', ...spanishWords };
     expect(() => newLocale('es', 'en', root, { quotes: '"' })).toThrow(/^--quotes is """: .*nothing changed$/);
     expect(() => newLocale('es', 'en', root, { letters: 'ABC' })).toThrow(/^--letters is "ABC"/);
     expect(() => newLocale('es', 'en', root, { goWords: ' , ' })).toThrow(/^--go-words is empty: .*nothing changed$/);

@@ -10,7 +10,8 @@
     "addressWords": "address bar, web address, website address",
     "typeWords": "type, enter, press, tap, write",
     "appWords": "text message, sms, notification*",
-    "goWords": "open, go to, visit"
+    "goWords": "open, go to, visit",
+    "sameWords": "sms"
   },
   "nav": {
     "skip": "Skip to the main part",

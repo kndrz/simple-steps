@@ -5,13 +5,14 @@
  *   npm run new-locale -- es --from en
  *   npm run new-locale -- es --from en --quotes «» --letters aábcdeéfghiíjklmnñoópqrstuúüvwxyz \
  *     --position-words "arriba, abajo, …" --control-words … --address-words … --type-words … \
- *     --app-words … --go-words …
+ *     --app-words … --go-words … --same-words "sms"
  *
  * - locales/es.json from locales/en.json, with meta.langName ("Español") and meta.dir filled in,
  *   and meta.quotes and meta.letters as given by --quotes (the language's quotation marks, opening
  *   then closing) and --letters (its alphabet in small letters), and the word lists the lesson
  *   rules read (meta.positionWords, controlWords, addressWords, typeWords, appWords, goWords:
- *   --position-words …, docs/TRANSLATING.md "The site's own words"), or left empty: the translator
+ *   --position-words …, docs/TRANSLATING.md "The site's own words"; --same-words: the words of those
+ *   lists the language shares with English on purpose, meta.sameWords), or left empty: the translator
  *   writes the language's own (lessons:check fails until then; copied, the checks would hold Spanish
  *   to English marks, and English words never match a Spanish lesson, so their rules say nothing);
  * - content/es/ from content/en/: every lesson becomes `status: draft` with
@@ -31,7 +32,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { localeMetaProblems, META_WORDS, type MetaWordList, metaWordList } from '../src/lib/lesson-check.ts';
+import { localeMetaProblems, META_WORDS, type MetaWordList, metaWordList, SAME_WORDS } from '../src/lib/lesson-check.ts';
 import { lessonIds, LOCALE_CODE, NAME_FILES, readLesson, setFrontMatter, stampOf } from './lib/lessons.ts';
 import { answerHelp } from './lib/cli.ts';
 
@@ -86,6 +87,8 @@ export interface NewLocaleResult {
 export interface LocaleMeta extends Partial<Record<MetaWordList, string>> {
   quotes?: string;
   letters?: string;
+  /** meta.sameWords: words the language shares with the template's lists on purpose ("sms"). */
+  sameWords?: string;
 }
 
 /** The word lists as command-line flags: positionWords ↔ --position-words. */
@@ -123,6 +126,8 @@ export function newLocale(lang: string, from = 'en', root = '.', meta: LocaleMet
   ui = setMetaString(ui, 'letters', meta.letters ?? '');
   // The words the lesson rules look for: the translator's too (an English list never matches Spanish).
   for (const key of Object.keys(META_WORDS) as MetaWordList[]) ui = setMetaString(ui, key, meta[key] ?? '');
+  // Words shared with the source's lists on purpose: the translator's alone (lessons:check reads them).
+  ui = setMetaString(ui, SAME_WORDS, meta.sameWords ?? '');
   writeFileSync(at('locales', `${lang}.json`), ui);
 
   // Content: everything, then lessons become drafts that remember their source.
@@ -175,6 +180,7 @@ function main() {
       quotes: { type: 'string' },
       letters: { type: 'string' },
       ...Object.fromEntries(Object.keys(WORD_FLAGS).map((flag) => [flag, { type: 'string' as const }])),
+      'same-words': { type: 'string' },
     },
   });
   const lang = positionals[0];
@@ -182,13 +188,18 @@ function main() {
     throw new Error(
       `usage: npm run new-locale -- <lang> [--from en] [--quotes «»] [--letters abc…] ${Object.keys(WORD_FLAGS)
         .map((f) => `[--${f} "a, b*"]`)
-        .join(' ')}`,
+        .join(' ')} [--same-words "sms"]`,
     );
   }
   const words = Object.fromEntries(
     Object.entries(WORD_FLAGS).map(([flag, key]) => [key, (values as Record<string, string | undefined>)[flag]]),
   ) as Partial<Record<MetaWordList, string>>;
-  const r = newLocale(lang, values.from, '.', { quotes: values.quotes, letters: values.letters, ...words });
+  const r = newLocale(lang, values.from, '.', {
+    quotes: values.quotes,
+    letters: values.letters,
+    sameWords: values['same-words'],
+    ...words,
+  });
   const missing = Object.entries(WORD_FLAGS).filter(([, key]) => !words[key]);
   const lines = [
     `new-locale: ${lang} from ${values.from}`,

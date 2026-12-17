@@ -41,7 +41,7 @@ describe('docs/FORKING.md', () => {
   it('its steps add a language from the English template, then set the site up without questions', () => {
     expect(steps).toEqual([
       expect.stringMatching(
-        /^npm run new-locale -- es --from en --quotes \S+ --letters \S+ \\\n {2}--position-words "[^"]+" \\\n {2}--control-words "[^"]+" \\\n {2}--address-words "[^"]+" \\\n {2}--type-words "[^"]+" \\\n {2}--app-words "[^"]+" \\\n {2}--go-words "[^"]+"$/,
+        /^npm run new-locale -- es --from en --quotes \S+ --letters \S+ \\\n {2}--position-words "[^"]+" \\\n {2}--control-words "[^"]+" \\\n {2}--address-words "[^"]+" \\\n {2}--type-words "[^"]+" \\\n {2}--app-words "[^"]+" \\\n {2}--go-words "[^"]+" \\\n {2}--same-words "[^"]+"$/,
       ),
       expect.stringMatching(/^npm run setup -- --yes /),
     ]);
