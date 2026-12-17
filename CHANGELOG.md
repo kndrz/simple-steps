@@ -207,6 +207,11 @@ forks should read **Changed** and **Removed** before pulling).
   shallow clone; `--allow-shallow` lets them pass) and on old stamps in the template language
   ([docs/TRANSLATING.md](docs/TRANSLATING.md#check)). `scripts/in-container.sh` mounts a
   worktree's git folder, so git works in the container there too.
+- **`operator.forUrl` in `site.config.yaml` (forks: `npm run setup` writes it; by hand: your `url`).**
+  It names the site the operator details are for. A public build stops while it names another
+  address, so a config copied by hand to a new address cannot go live with someone else's name and
+  email on its imprint and privacy pages (a hidden test build says "test site" there instead).
+  Left out, nothing is checked. The fork test tries such a config.
 - **Country facts have a place (forks: rewrite these).** A lesson lists under `country:` the places
   that hold a fact of one country (`step 8 tip: where to report a scam`). The English template says
   them in general words instead of "Adapt for your country"; a fork rewrites exactly those places

@@ -54,6 +54,15 @@ const configSchema = z
       email: z.email(),
       companyCode: z.string().default(''),
       website: z.string().default(''),
+      /**
+       * The site these details are for (`npm run setup` writes `url`). A public build stops when it
+       * names another address: a config copied by hand to a new address kept someone else's
+       * operator (publicBuildProblem). Left out: not checked.
+       */
+      forUrl: z
+        .url()
+        .transform((u) => u.replace(/\/+$/, ''))
+        .optional(),
     }),
     legal: z.object({
       lastUpdated: z.union([z.string(), z.date()]).transform((d) => (d instanceof Date ? d.toISOString().slice(0, 10) : d)),

@@ -30,21 +30,42 @@ export function templateValues(config: SiteConfig): string[] {
   return fields.filter(([, value]) => TEMPLATE_VALUE.test(value.trim())).map(([path]) => path);
 }
 
-/** Why a build must stop (a public build with template values), or null when it may go on. */
+/**
+ * The address whose operator these details are, when it is not this site's (operator.forUrl): a
+ * config copied by hand to a new address that kept the original site's name and email.
+ */
+export function otherSitesOperator(config: SiteConfig): string | undefined {
+  const forUrl = config.operator.forUrl;
+  return forUrl && forUrl !== config.url ? forUrl : undefined;
+}
+
+/** Why a build must stop (a public build with template values, or another site's operator), or null when it may go on. */
 export function publicBuildProblem(config: SiteConfig, env: Record<string, string | undefined> = process.env): string | null {
   if (isNoindexBuild(env)) return null;
   const left = templateValues(config);
-  if (!left.length) return null;
+  if (left.length) {
+    return (
+      `site.config.yaml still has template values in: ${left.join(', ')}.\n` +
+      'Fill them in before the site goes public (docs/FORKING.md), or build a hidden test site that ' +
+      'search engines skip: NOINDEX=true npm run build (npm run build:test)'
+    );
+  }
+  const other = otherSitesOperator(config);
+  if (!other) return null;
   return (
-    `site.config.yaml still has template values in: ${left.join(', ')}.\n` +
-    'Fill them in before the site goes public (docs/FORKING.md), or build a hidden test site that ' +
-    'search engines skip: NOINDEX=true npm run build (npm run build:test)'
+    `site.config.yaml: the operator (${config.operator.name}, ${config.operator.email}) is the one of ${other} ` +
+    `(operator.forUrl), but this site is ${config.url}. A public site names who runs it: write your own ` +
+    `name, address and email under operator:, then set operator.forUrl: ${config.url} ` +
+    '(npm run setup asks for both; docs/FORKING.md step 3). A hidden test site builds without: NOINDEX=true npm run build'
   );
 }
 
-/** The build is a hidden test site whose operator is not filled in yet: legal pages say so instead of showing fake details. */
+/**
+ * The build is a hidden test site whose operator is not filled in yet (or is another site's): legal
+ * pages say so instead of showing fake or someone else's details.
+ */
 export function isTestSite(config: SiteConfig, env: Record<string, string | undefined> = process.env): boolean {
-  return isNoindexBuild(env) && templateValues(config).some((f) => f.startsWith('operator.'));
+  return isNoindexBuild(env) && (templateValues(config).some((f) => f.startsWith('operator.')) || !!otherSitesOperator(config));
 }
 
 export function siteContext(lang: string, config: SiteConfig) {

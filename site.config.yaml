@@ -30,6 +30,9 @@ operator:
   email: dkndriz@gmail.com
   companyCode: ""          # optional: company / organisation code
   website: ""              # optional
+  # The site these details are for (npm run setup writes it): a public build at another url stops,
+  # so a copy of this file at a new address cannot go live with this operator's name and email.
+  forUrl: https://irasmoku.lt
 
 legal:
   lastUpdated: 2026-12-14

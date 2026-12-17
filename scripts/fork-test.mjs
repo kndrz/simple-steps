@@ -19,7 +19,8 @@
  *      copied country fact and an English screenshot first. The checks again, a public build under
  *      the base path, the backend's texts, and a preview build with drafts.
  * Each build fails if anything of the original deployment leaks into it: Lithuanian letters, /lt/
- * pages, the original site names, operator, domain or authority.
+ * pages, the original site names, operator, domain or authority. And a config edited by hand to the
+ * fork's address that kept upstream's operator must stop the public build (operator.forUrl).
  *
  * Anything more the copy needs to pass is a step missing from docs/FORKING.md: add it there (in a
  * fork-step block), never here.
@@ -323,6 +324,36 @@ function publicBuild(config) {
   }
 }
 
+/**
+ * site.config.yaml edited by hand instead of npm run setup: the fork's address, upstream's operator
+ * left in (its name, email and operator.forUrl). A public build must stop and say why, so nobody's
+ * site goes live with our name and email on its imprint and privacy pages.
+ */
+function handEditedOperatorStops() {
+  const doc = parseDocument(readFileSync(join(work, 'site.config.yaml'), 'utf8'));
+  doc.set('operator', doc.createNode(original.operator));
+  const file = join(work, '.cache/hand-edited.site.config.yaml');
+  mkdirSync(join(work, '.cache'), { recursive: true });
+  writeFileSync(file, doc.toString());
+  const { name, email, forUrl } = original.operator;
+  try {
+    execFileSync(process.execPath, [join(root, 'node_modules/astro/bin/astro.mjs'), 'build'], {
+      cwd: work,
+      env: { ...env, SITE_CONFIG: file, ASTRO_OUT_DIR: 'dist-hand-edited' },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+  } catch (e) {
+    if (tail(e, 80).includes(`the operator (${name}, ${email}) is the one of ${forUrl} (operator.forUrl)`)) {
+      console.log("fork-test:   a public build with upstream's operator at the fork's address stops  ok");
+      return;
+    }
+    fail(`a hand-edited config with upstream's operator stopped the build, but not with the operator message:\n${tail(e)}`);
+  }
+  fail(
+    "a hand-edited config (the fork's url, upstream's operator) built a public site: operator.forUrl in site.config.yaml and publicBuildProblem (src/lib/context.ts) must stop it",
+  );
+}
+
 // ============================================================ 1. The 10 minutes, word for word
 console.log(`fork-test: a fresh copy runs docs/FORKING.md (${steps.length} steps, then ${options.length} options)`);
 for (const block of steps) runBlock(block);
@@ -344,6 +375,7 @@ must(
 );
 const terms = noLeaks(tenMinutes);
 if (problems.length) fail(`FAILED after the 10 minutes (${problems.length})\n${problems.slice(0, 50).join('\n')}`);
+handEditedOperatorStops();
 layout('after the 10 minutes');
 
 // ============================================================ 2. The options, then the translator's work
@@ -583,5 +615,5 @@ must(!existsSync(join(work, 'dist-preview/sitemap.xml')), 'preview build has a s
 if (problems.length) fail(`FAILED (${problems.length})\n${problems.slice(0, 50).join('\n')}`);
 if (!keep) rmSync(work, { recursive: true, force: true });
 console.log(
-  `fork-test: OK (docs/FORKING.md word for word: ${steps.length} steps + ${options.length} options; lessons:check, i18n:status --strict, unit tests and a public build after each part; ${lang} at the root + en under /en/, then under ${base}; drafts and unverified lessons fall back or stay short; big text and a small phone fit while nothing is translated; ${terms} original config strings and Lithuanian patterns absent)`,
+  `fork-test: OK (docs/FORKING.md word for word: ${steps.length} steps + ${options.length} options; lessons:check, i18n:status --strict, unit tests and a public build after each part; ${lang} at the root + en under /en/, then under ${base}; drafts and unverified lessons fall back or stay short; big text and a small phone fit while nothing is translated; upstream's operator at the fork's address stops the build; ${terms} original config strings and Lithuanian patterns absent)`,
 );

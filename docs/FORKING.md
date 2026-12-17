@@ -72,7 +72,10 @@ shows up in the Spanish site. It is part of the gate, so these steps are checked
   ([below](#after-the-10-minutes-make-it-spanish), point 5).
   Editing `site.config.yaml` by hand instead of `npm run setup`? Change every value above, and set
   `allowUnverified: false`. Upstream's line names upstream's address (`allowUnverified:
-  https://…`), so on your address it already counts as false and `lessons:check` says so.
+  https://…`), so on your address it already counts as false and `lessons:check` says so. Under
+  `operator:`, write your own name, address and email and set `forUrl:` to your `url`: it says
+  whose site the details are for, and a public build stops while it still names upstream's address
+  (so no site goes live with our name and email on its legal pages).
 
   No domain yet? Start on GitHub Pages; run `npm run setup` with `--domain` once you have one (the
   other answers stay):

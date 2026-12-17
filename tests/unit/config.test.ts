@@ -106,6 +106,23 @@ describe('site config', () => {
     expect(c.backend.url).toBe('http://127.0.0.1:8091');
   });
 
+  it("a public build stops when the operator is another site's (a config copied by hand to a new address)", () => {
+    const own = parseConfig(variant((c) => (c.operator.forUrl = 'https://site.example/')));
+    expect(own.operator.forUrl).toBe('https://site.example');
+    expect(publicBuildProblem(own, {})).toBeNull();
+    // A fork changed url and kept the original site's operator (name, email and forUrl).
+    const copied = parseConfig(variant((c) => (c.operator.forUrl = 'https://original.example')));
+    expect(publicBuildProblem(copied, {})).toBe(
+      'site.config.yaml: the operator (Ana Real, ana@site.example) is the one of https://original.example (operator.forUrl), but this site is https://site.example. A public site names who runs it: write your own name, address and email under operator:, then set operator.forUrl: https://site.example (npm run setup asks for both; docs/FORKING.md step 3). A hidden test site builds without: NOINDEX=true npm run build',
+    );
+    // A hidden test build goes on, and its legal pages say "test site" instead of someone else's details.
+    expect(publicBuildProblem(copied, { NOINDEX: 'true' })).toBeNull();
+    expect(isTestSite(copied, { NOINDEX: 'true' })).toBe(true);
+    expect(isTestSite(own, { NOINDEX: 'true' })).toBe(false);
+    // Left out (a config from before the field): not checked.
+    expect(publicBuildProblem(parseConfig(variant(() => {})), {})).toBeNull();
+  });
+
   it('a public build stops while operator or host still hold template values (audit PR-1)', () => {
     const shipped = parseConfig(
       variant((c) => {

@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseDocument } from 'yaml';
 import { parseConfig } from '../../src/lib/config';
+import { publicBuildProblem } from '../../src/lib/context';
 import { address, AUTHORITIES, applySetup, findAuthority, slugify, takeLocalizedNames } from '../../scripts/setup';
 
 const shipped = readFileSync('tests/fixtures/config/upstream.site.config.yaml', 'utf8');
@@ -36,6 +37,9 @@ describe('setup', () => {
     expect(text).not.toContain('upstream.test');
     expect(c.features).toEqual(parseConfig(shipped).features);
     expect(c.start).toEqual(parseConfig(shipped).start);
+    // The operator details are this site's: they name its address, so a public build goes on.
+    expect(c.operator.forUrl).toBe('https://pasos.test');
+    expect(publicBuildProblem(c, {})).toBeNull();
   });
 
   it('a new site starts strict: no lesson marked unverified: goes live (allowUnverified: false)', () => {
