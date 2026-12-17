@@ -69,6 +69,15 @@ if [ "$engine" = podman ]; then
   tmpfs+=,notmpcopyup
 fi
 args+=(--tmpfs "$tmpfs")
+# A git worktree's .git is a file that names a folder of the main checkout (outside this mount):
+# mount that git folder read-only at the same path, so git and the checks that read the history
+# (i18n:status --strict, the fork test) see the whole history inside too.
+if [ -f .git ]; then
+  common="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
+  if [ -n "$common" ] && [ -d "$common" ] && [ "${common#"$root"/}" = "$common" ]; then
+    args+=(-v "$common:$common:ro")
+  fi
+fi
 if [ "$engine" = podman ] && [ "$(podman info --format '{{.Host.Security.Rootless}}')" = true ]; then
   # Rootless podman: your user is pwuser (uid 1001) inside, so files on the mount stay yours.
   args+=(--userns=keep-id:uid=1001,gid=1001 --user 1001:1001)
