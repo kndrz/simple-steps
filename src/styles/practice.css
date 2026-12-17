@@ -449,6 +449,11 @@
   align-items: flex-start;
   margin: 0 0 var(--s-3);
 }
+.try-type-ask {
+  flex: 1 1 100%;
+  font-size: var(--t-read);
+  font-weight: 600;
+}
 .try-type[hidden],
 .try-options[hidden] {
   display: none;

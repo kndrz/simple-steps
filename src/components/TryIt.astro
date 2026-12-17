@@ -6,7 +6,9 @@
  * Nothing is counted, stored or sent; nothing moves by itself.
  *
  * The task stands above the screen (read it first), the answer and our own field under it (where
- * the learner acts). Built in full here: every state of the screen, every task's words and feedback (in a <template>).
+ * the learner acts). The field's label is the task again ("Type chatgpt.com, then press Enter"):
+ * on a phone the field and the keyboard push the task above the screen out of sight, so the words
+ * to type stand right over the field, and each new task is scrolled into view with it. Built in full here: every state of the screen, every task's words and feedback (in a <template>).
  * src/scripts/try-it.ts only shows and hides them, so no HTML is ever made from a string. Without
  * JavaScript the block stays hidden and a short note says the steps work without it.
  */
@@ -81,7 +83,7 @@ const data = {
   <div class="try-panel" data-try-panel>
     <div class="try-feedback" role="status" data-try-feedback></div>
     <form class="try-type" data-try-type hidden>
-      <label class="visually-hidden" for="try-input" lang={labelLang}>{t('practice.typeHere')}</label>
+      <label class="try-type-ask" for="try-input" lang={labelLang} data-try-type-ask>{t('practice.typeHere')}</label>
       <input
         class="try-input"
         id="try-input"
@@ -91,7 +93,6 @@ const data = {
         spellcheck="false"
         enterkeyhint="go"
         lang={lesson.lang}
-        aria-describedby="try-ask"
       />
       <button type="submit" class="button button-secondary" lang={labelLang}>{t('practice.enter')}</button>
     </form>

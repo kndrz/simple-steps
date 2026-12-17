@@ -20,6 +20,7 @@ import {
   ready,
   says,
   sharedNames,
+  taskOffView,
   smallTargets,
   storage,
   tasksOf,
@@ -63,6 +64,28 @@ for (const path of tries) {
       await expect(count).toHaveText(t('practice.taskOf', { n: 1, total: tasks.length }));
       await expect(feedback(page)).toBeEmpty();
       await expect(page.locator('[data-try-ask]')).toBeFocused();
+    });
+
+    test('each new task is on view: 320 and 375 wide, and with a phone keyboard open', async ({ page }, info) => {
+      test.skip(info.project.name !== 'phone', 'phone sizes');
+      for (const [width, height] of [
+        [320, 568],
+        [375, 667],
+      ] as const) {
+        // A phone keyboard takes about 45% of the screen: the window is that much lower.
+        for (const keyboard of [false, true]) {
+          await page.setViewportSize({ width, height: keyboard ? Math.round(height * 0.55) : height });
+          await page.goto(path);
+          await ready(page);
+          const tasks = await tasksOf(page);
+          for (const [i, task] of tasks.entries()) {
+            await doRight(page, task);
+            if (i + 1 === tasks.length) break;
+            const where = `${width} × ${height}${keyboard ? ' with a keyboard' : ''}, task ${i + 2}`;
+            await expect.poll(() => taskOffView(page), where).toBe('');
+          }
+        }
+      }
     });
 
     test('no two keys share a name, in every state (a screen reader could not tell them apart)', async ({ page }) => {

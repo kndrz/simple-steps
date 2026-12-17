@@ -7,6 +7,10 @@
  *
  * Every word is already in the page (a <template>); this only clones, shows and hides, so it
  * needs no HTML from strings (Trusted Types stay happy).
+ *
+ * The task the learner works on stays in sight: on each new task its words are scrolled into
+ * view (the task above the screen, or for typing the same words as the label over our field), clear
+ * of the Back / Next keys at the bottom and of a phone's keyboard (the visual viewport).
  */
 import { judge } from '../lib/practice-match';
 
@@ -38,9 +42,10 @@ function setUp(root: HTMLElement) {
   const ask = root.querySelector<HTMLElement>('[data-try-ask]');
   const form = root.querySelector<HTMLFormElement>('form[data-try-type]');
   const input = form?.querySelector<HTMLInputElement>('input');
+  const typeAsk = form?.querySelector<HTMLElement>('[data-try-type-ask]');
   const hintKey = root.querySelector<HTMLButtonElement>('[data-try-hint]');
   const restartKey = root.querySelector<HTMLButtonElement>('[data-try-restart]');
-  if (!data || !screen || !texts || !count || !feedback || !ask || !form || !input || !hintKey || !restartKey) return;
+  if (!data || !screen || !texts || !count || !feedback || !ask || !form || !input || !typeAsk || !hintKey || !restartKey) return;
 
   const parts = () => [...screen.querySelectorAll<HTMLElement>('[data-part]')];
   /** Switch rows (settings): on or off now, and as practice.yaml set them. */
@@ -114,7 +119,12 @@ function setUp(root: HTMLElement) {
       count!.textContent = (count!.dataset.template ?? '').replace('{n}', String(task + 1)).replace('{total}', String(data!.tasks.length));
       const words = clone(`ask-${task}`);
       ask!.replaceChildren(...(words ? [words] : []));
-      if (current.do === 'type') input!.value = typed.get(current.target[0] ?? '') ?? '';
+      if (current.do === 'type') {
+        input!.value = typed.get(current.target[0] ?? '') ?? '';
+        // The label over our field: the task's words again (phrasing only: the <p>'s children).
+        typeAsk!.replaceChildren(...[...(clone(`ask-${task}`)?.childNodes ?? [])]);
+        typeAsk!.lang = data!.lang;
+      }
     } else {
       if (data!.done.show) state = data!.done.show;
       count!.textContent = '';
@@ -122,19 +132,28 @@ function setUp(root: HTMLElement) {
     }
     draw();
     if (!focus) return;
-    if (current?.do === 'type') input!.focus();
-    else if (current) ask!.focus();
-    else restartKey!.focus();
+    if (current?.do === 'type') typeHere();
+    else if (current) {
+      ask!.focus({ preventScroll: true });
+      reveal(ask!, ask!);
+    } else restartKey!.focus();
+  }
+
+  /** Into our field, with the words to type over it in sight. */
+  function typeHere() {
+    input!.focus({ preventScroll: true });
+    reveal(typeAsk!, input!);
   }
 
   function right() {
     const done = task;
     task++;
-    present(true);
     const finished = task === data!.tasks.length;
+    // The answer first: it stands over our field, so the next task is brought into view after it.
     feedback!.replaceChildren(
       ...[clone(`right-${done}`), finished ? clone('done') : undefined].filter((x): x is HTMLElement => Boolean(x)),
     );
+    present(true);
   }
 
   screen.addEventListener('click', (event) => {
@@ -145,7 +164,7 @@ function setUp(root: HTMLElement) {
     const id = part.dataset.part ?? '';
     if (current.do === 'type') {
       // Pressing the field again: the typing happens in our own field under the screen.
-      if (current.target.includes(id)) input!.focus();
+      if (current.target.includes(id)) typeHere();
       else sayUnder(`again-${task}`);
       return;
     }
@@ -206,6 +225,35 @@ function setUp(root: HTMLElement) {
     ask!.focus();
   });
 
+  // A phone's keyboard opens over the page after the field takes the focus: keep the task over it.
+  window.visualViewport?.addEventListener('resize', () => {
+    if (document.activeElement === input && !form.hidden) reveal(typeAsk, input);
+  });
+
   root.hidden = false;
   present(false);
+}
+
+/**
+ * Scroll as little as needed so that everything from the top of `first` to the bottom of `last` is
+ * on view: inside the visual viewport (a phone's keyboard makes it smaller) and above the Back /
+ * Next keys stuck to the bottom of a phone's screen. When it is taller than the room, its top wins.
+ */
+function reveal(first: HTMLElement, last: HTMLElement) {
+  const vv = window.visualViewport;
+  const room = 8;
+  const top = (vv?.offsetTop ?? 0) + room;
+  let bottom = (vv ? vv.offsetTop + vv.height : window.innerHeight) - room;
+  const nav = document.querySelector<HTMLElement>('.player-nav');
+  // The keys count only where they are stuck to the bottom of the screen (a phone), over the page.
+  if (nav && ['sticky', 'fixed'].includes(getComputedStyle(nav).position)) {
+    const keys = nav.getBoundingClientRect();
+    if (keys.top < bottom) bottom = keys.top - room;
+  }
+  const from = first.getBoundingClientRect().top;
+  const to = last.getBoundingClientRect().bottom;
+  let by = 0;
+  if (to - from > bottom - top || from < top) by = from - top;
+  else if (to > bottom) by = to - bottom;
+  if (Math.abs(by) >= 1) window.scrollBy({ top: by, behavior: 'instant' });
 }

@@ -125,6 +125,27 @@ export async function sharedNames(page: Page): Promise<string[]> {
   return [...new Set(names.filter((n, i) => names.indexOf(n) !== i))];
 }
 
+/**
+ * Is the task the learner works on fully on view? Its words stand above the screen, or, for a task
+ * to type, over our field (the field's label). On view: inside the window and above the Back /
+ * Next keys when they are stuck to the bottom. Empty when it is; else where it is and where the room is.
+ */
+export async function taskOffView(page: Page): Promise<string> {
+  return tryBlock(page).evaluate((root) => {
+    const form = root.querySelector<HTMLElement>('form[data-try-type]');
+    const words =
+      form && !form.hidden ? form.querySelector<HTMLElement>('[data-try-type-ask]') : root.querySelector<HTMLElement>('[data-try-ask]');
+    if (!words?.textContent?.trim()) return 'no task words on the page';
+    const r = words.getBoundingClientRect();
+    let bottom = window.innerHeight;
+    const nav = document.querySelector<HTMLElement>('.player-nav');
+    if (nav && ['sticky', 'fixed'].includes(getComputedStyle(nav).position)) bottom = Math.min(bottom, nav.getBoundingClientRect().top);
+    return r.top >= -0.5 && r.bottom <= bottom + 0.5
+      ? ''
+      : `"${words.textContent.trim().slice(0, 40)}" is at ${Math.round(r.top)}…${Math.round(r.bottom)}px, the room is 0…${Math.round(bottom)}px`;
+  });
+}
+
 /** The block is on view and ready (the script has shown it). */
 export async function ready(page: Page) {
   await expect(tryBlock(page)).toBeVisible();
