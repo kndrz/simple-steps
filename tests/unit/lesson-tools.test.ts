@@ -8,6 +8,7 @@ import { lessonSchema, RECIPES } from '../../src/lib/schema';
 import { badStamps, i18nStatus, markTranslated, outdatedTemplate, untrackedTranslations } from '../../scripts/i18n-status';
 import { checkAll, checkContent } from '../../scripts/lessons-check';
 import { lessonIds, readLesson, setFrontMatter, translatableText, wholeHistory } from '../../scripts/lib/lessons';
+import { migrateStamps } from '../../scripts/migrations/stamps';
 import { newLesson, nextNumber, RECIPE_STEPS, recipeSteps } from '../../scripts/new-lesson';
 import { direction, nativeName, newLocale, retargetMedia, setMetaString } from '../../scripts/new-locale';
 
@@ -336,7 +337,7 @@ describe('i18n:status', () => {
     expect(gitOut('diff', row!.stamp.slice(7), 'HEAD:content/en/lessons/22-find-a-recipe/index.md')).toContain('+status: review');
   });
 
-  it('a stamp survives a rebase (new commit ids, the same text); an old rev: stamp does not', () => {
+  it('a stamp survives a rebase (new commit ids, the same text); an old rev: stamp does not, and migrate rescues it', () => {
     const main = gitOut('branch', '--show-current');
     git('checkout', '-qb', 'translation');
     newLocale('es', 'en', root);
@@ -365,6 +366,10 @@ describe('i18n:status', () => {
     expect(run.code).toBe(1);
     expect(run.out).toMatch(/01-email: translatedFrom.rev \w+ is not a commit of this branch .*a rebase rewrites commit ids/);
     expect(run.out).not.toMatch(/00-how-to-use/);
+    // The commit is still in the local store: the migration turns it into the text it named.
+    expect(migrateStamps(root)).toEqual({ changed: ['es/01-email'], failed: [] });
+    expect(es()).toMatchObject({ outdated: [], unknown: [], oldStamps: [] });
+    expect(strictIn(root).code).toBe(0);
   });
 
   it('--strict: a made-up stamp fails, and so does a version that a squash dropped (on a fresh clone it is gone)', () => {
@@ -605,7 +610,7 @@ describe('npm run migrate', () => {
   it('knows every upgrade in scripts/migrations/: each says what it does and has a main()', async () => {
     const { migrations } = await import('../../scripts/migrate');
     const list = migrations();
-    expect(list.map((m) => m.name)).toEqual(['curriculum', 'step-kinds']);
+    expect(list.map((m) => m.name)).toEqual(['curriculum', 'stamps', 'step-kinds']);
     for (const m of list) {
       expect(m.about, m.name).toMatch(/^One-time upgrade to \w/);
       const mod = await import(`../../scripts/migrations/${m.name}.ts`);
@@ -656,6 +661,44 @@ describe('migrate curriculum', () => {
     writeFileSync(file('en', '00-how-to-use'), old(readFileSync(file('en', '00-how-to-use'), 'utf8')));
     writeFileSync(join(root, 'content/en/groups.yaml'), 'groups:\n  - id: start\n    title: First steps\n    summary: x\n');
     expect(migrateCurriculum(root).missingTracks).toEqual([{ lang: 'en', tracks: ['ai', 'internet', 'life', 'safe', 'talk', 'work'] }]);
+  });
+});
+
+describe('migrate stamps', () => {
+  it('turns rev: into the blob ids of the source at that commit, changes nothing else, is safe to run twice, and names a commit it cannot find', () => {
+    newLocale('es', 'en', root);
+    git('add', '-A');
+    git('commit', '-qm', 'es');
+    const file = (id: string) => join(root, 'content/es/lessons', id, 'index.md');
+    const now = new Map(['01-email', '04-scams', '22-find-a-recipe'].map((id) => [id, readFileSync(file(id), 'utf8')]));
+    // Stamps as the tools wrote them before: the commit; one of them made up.
+    const at = gitOut('rev-parse', '--short', 'HEAD');
+    for (const [id, text] of now) {
+      writeFileSync(
+        file(id),
+        text.replace(/^translatedFrom: \{lang: en, .*\}$/m, `translatedFrom: {lang: en, rev: ${id === '04-scams' ? 'abcdef0' : at}}`),
+      );
+    }
+    git('commit', '-qam', 'old stamps');
+    // The source changes after that commit: the stamp names the text at the commit, not the one now.
+    const src = join(root, 'content/en/lessons/01-email/index.md');
+    writeFileSync(src, readFileSync(src, 'utf8').replace(/^title: (.*)$/m, 'title: $1, now'));
+    git('commit', '-qam', 'new title');
+
+    expect(migrateStamps(root)).toEqual({
+      changed: ['es/01-email', 'es/22-find-a-recipe'],
+      failed: [{ lesson: 'es/04-scams', why: 'commit abcdef0 is not here, or has no content/en/lessons/04-scams/index.md' }],
+    });
+    // Byte for byte what new-locale wrote at that commit (practice.yaml too), so 01-email is outdated.
+    expect(readFileSync(file('01-email'), 'utf8')).toBe(now.get('01-email'));
+    expect(readFileSync(file('22-find-a-recipe'), 'utf8')).toBe(now.get('22-find-a-recipe'));
+    expect(readFileSync(file('22-find-a-recipe'), 'utf8')).toMatch(
+      /^translatedFrom: \{lang: en, source: [0-9a-f]{12}, practice: [0-9a-f]{12}\}$/m,
+    );
+    const es = i18nStatus(root).find((r) => r.lang === 'es')!.lessons;
+    expect(es.outdated.map((l) => l.id)).toEqual(['01-email']);
+    expect(es.oldStamps).toEqual(['04-scams']);
+    expect(migrateStamps(root).changed).toEqual([]);
   });
 });
 
