@@ -38,11 +38,12 @@ teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
 reviewed: 2026-12-14
 short:
-  - „Gemini“ – bendrovės „Google“ DI programėlė. Su „Google“ paskyra ji nemokama. Atsidarykite **gemini.google.com**.
+  - „Gemini“ – bendrovės „Google“ DI programėlė. Su „Google“ paskyra ji nemokama. Žemiau paspauskite **Atidaryti gemini.google.com**.
   - Turite „Gmail“ arba „Android“ telefoną? Vadinasi, „Google“ paskyrą jau turite.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite į mikrofoną arba pridėkite nuotrauką (**Pridėti failų**). Telefono programėlėje galima ir pokalbis balsu (**Live**).
   - 'Išjunkite DI mokymą iš savo pokalbių: **Nustatymai**, **„Gemini“ istorija**, nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus**.'
   - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės **Laikinas pokalbis**.
+open: https://gemini.google.com
 explain:
   image: media/shared/explain/counter-second.svg
   alt: Salė su keturiais langeliais, už kiekvieno – pagalbininkas po ženklu su paprasta figūra. Antrasis, po kvadratu, yra geltonas. Kiti trys – pilki. Žmogus žiūri į juos.

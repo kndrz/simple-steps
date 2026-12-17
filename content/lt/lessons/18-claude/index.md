@@ -44,11 +44,12 @@ teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
 reviewed: 2026-12-14
 short:
-  - „Claude“ – bendrovės „Anthropic“ DI programėlė. Su paskyra ji nemokama. Atsidarykite **claude.ai**.
+  - „Claude“ – bendrovės „Anthropic“ DI programėlė. Su paskyra ji nemokama. Žemiau paspauskite **Atidaryti claude.ai**.
   - Registracijai reikia el. pašto adreso ir mobiliojo telefono kodui gauti. Turite būti bent 18 metų.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (mygtukas su garso bangomis) arba pridėkite nuotrauką (pliuso ženklas).
   - 'Išjunkite DI mokymą iš savo pokalbių: nustatymai (**Settings**), privatumas (**Privacy**), jungiklis, padedantis tobulinti „Claude“ (**Help improve Claude**).'
   - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės inkognito pokalbį (vaiduoklio ženklas).
+open: https://claude.ai
 explain:
   image: media/shared/explain/counter-third.svg
   alt: Salė su keturiais langeliais, už kiekvieno – pagalbininkas po ženklu su paprasta figūra. Trečiasis, po trikampiu, yra geltonas. Kiti trys – pilki. Žmogus žiūri į juos.
@@ -173,7 +174,7 @@ steps:
     image:
       src: media/shared/claude/delete.svg
       alt: „Claude“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
-    tip: 'Keli iš karto, kompiuteryje: atsidarykite **claude.ai/recents**. Šalia pokalbio paspauskite **⋮**, tada **Select**, **Select all** ir **Delete**.'
+    tip: 'Keli iš karto, kompiuteryje: atsidarykite [claude.ai/recents](https://claude.ai/recents). Šalia pokalbio paspauskite **⋮**, tada **Select**, **Select all** ir **Delete**.'
     warning: Ištrinto pokalbio susigrąžinti negalima. „Anthropic“ per 30 dienų ištrina jį iš savo sistemų.
 ---
 „Claude“ – viena iš kelių DI programėlių. Ši pamoka veda nuo jos atidarymo iki pokalbių ištrynimo.

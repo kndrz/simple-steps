@@ -26,7 +26,7 @@
 # button does and keep the English name next to it.
 id: 16-chatgpt
 status: published
-translatedFrom: {lang: lt, source: 0b0d3b3f6572}
+translatedFrom: {lang: lt, source: f422ccf8e478}
 countryChecked: [step 3 warning]
 unverified: the sign-up buttons, what the sign-up asks for and the place of Temporary come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 16
@@ -41,11 +41,12 @@ teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
 reviewed: 2026-12-14
 short:
-  - ChatGPT is an AI app from the company OpenAI. Asking by typing is free. Open **chatgpt.com**.
+  - ChatGPT is an AI app from the company OpenAI. Asking by typing is free. Press **Open chatgpt.com** below.
   - A free account saves your chats. Without one you can still ask, but nothing is kept.
   - Ask in plain words. Type, speak (the microphone) or add a photo (the plus sign).
   - 'Switch off training on your chats: **Settings**, **Data controls**, **Improve the model for everyone**.'
   - Never type passwords, card numbers or ID numbers. For a private question, use **Temporary**.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/counter-first.svg
   alt: A hall with four counters, each with a helper under a sign with a plain shape. The first helper, under the circle, is yellow. The other three are grey. A person looks at them.

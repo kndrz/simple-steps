@@ -50,11 +50,12 @@ teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
 reviewed: 2026-12-14
 short:
-  - „Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausti raštu nemokama. Atsidarykite **copilot.microsoft.com**.
+  - „Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausti raštu nemokama. Žemiau paspauskite **Atidaryti copilot.microsoft.com**.
   - Jis atsako ir neprisijungus. Nemokama „Microsoft“ paskyra išsaugo jūsų pokalbius ir prideda balsą.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (balso mygtukas) arba pridėkite nuotrauką (pliuso ženklas).
   - „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Vis tiek išjunkite išsaugotus prisiminimus (**Saved memories**) ir reklamos suasmeninimą (**Allow ads personalization**).
   - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Laikino pokalbio „Copilot“ neturi. Asmeniško dalyko klauskite neprisijungę.
+open: https://copilot.microsoft.com
 explain:
   image: media/shared/explain/counter-fourth.svg
   alt: Salė su keturiais langeliais, už kiekvieno – pagalbininkas po ženklu su paprasta figūra. Ketvirtasis, po rombu, yra geltonas. Kiti trys – pilki. Žmogus žiūri į juos.
@@ -166,7 +167,7 @@ steps:
     image:
       src: media/shared/copilot/delete.svg
       alt: „Copilot“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
-    tip: 'Visi pokalbiai iš karto: atsidarykite **account.microsoft.com/privacy** ir prisijunkite. Raskite **Copilot**, tada **Copilot apps**. Paspauskite **Delete all activity history**, tada **Clear**.'
+    tip: 'Visi pokalbiai iš karto: atsidarykite [account.microsoft.com/privacy](https://account.microsoft.com/privacy) ir prisijunkite. Raskite **Copilot**, tada **Copilot apps**. Paspauskite **Delete all activity history**, tada **Clear**.'
 ---
 „Copilot“ – viena iš kelių DI programėlių. Ši pamoka veda nuo jos atidarymo iki pokalbių ištrynimo.
 

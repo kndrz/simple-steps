@@ -33,7 +33,7 @@
 # paragraph of the introduction to say so.
 id: 18-claude
 status: published
-translatedFrom: {lang: lt, source: 9c612f0ffddb}
+translatedFrom: {lang: lt, source: 43d1b6fdc872}
 countryChecked: [step 3 warning]
 unverified: the words on the sign-up buttons come from Anthropic's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 18
@@ -48,11 +48,12 @@ teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
 reviewed: 2026-12-14
 short:
-  - Claude is an AI app from the company Anthropic. It is free with an account. Open **claude.ai**.
+  - Claude is an AI app from the company Anthropic. It is free with an account. Press **Open claude.ai** below.
   - To sign up you need an email address and a mobile phone for a code. You must be 18 or older.
   - Ask in plain words. Type, speak (the button with sound waves) or add a photo (the plus sign).
   - 'Switch off training on your chats: **Settings**, **Privacy**, **Help improve Claude**.'
   - Never type passwords, card numbers or ID numbers. For a private question, use the incognito chat (the ghost sign).
+open: https://claude.ai
 explain:
   image: media/shared/explain/counter-third.svg
   alt: A hall with four counters, each with a helper under a sign with a plain shape. The third helper, under the triangle, is yellow. The other three are grey. A person looks at them.
@@ -177,7 +178,7 @@ steps:
     image:
       src: media/shared/claude/delete.svg
       alt: The list of chats in the side menu of Claude. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu; it is circled.
-    tip: 'Several at once, on a computer: open **claude.ai/recents**. Press **⋮** next to a chat, then **Select**, **Select all** and **Delete**.'
+    tip: 'Several at once, on a computer: open [claude.ai/recents](https://claude.ai/recents). Press **⋮** next to a chat, then **Select**, **Select all** and **Delete**.'
     warning: A deleted chat cannot be brought back. Anthropic erases it from its systems within 30 days.
 ---
 Claude is one of several AI apps. This lesson takes you from opening it to deleting your chats.

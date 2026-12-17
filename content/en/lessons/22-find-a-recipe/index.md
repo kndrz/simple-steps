@@ -6,20 +6,21 @@
 # step 4, practice.yaml). Every picture is a drawing shared by all languages (media/shared/search/).
 id: 22-find-a-recipe
 status: published
-translatedFrom: {lang: lt, source: 3c9444813566, practice: 805013634a97}
+translatedFrom: {lang: lt, source: 2efa63a46b7c, practice: 805013634a97}
 order: 22
 group: internet
 title: Find a recipe on the internet
-summary: Type what you want in the address bar, skip the ads, open a result. Practise first on a look-alike page.
+summary: Search from the address bar, skip the ads, open a result. Practise first on a look-alike page.
 minutes: 10
 recipe: how-to
 level: everyday
 teaches: [web-search]
 short:
-  - Open your browser and press the address bar.
+  - Press **Open google.com** below, then the address bar of the new tab.
   - Type what you want, for example **soup recipe**, and press Enter.
   - Results that say **Sponsored** or **Ad** are ads. Someone paid to put them first. Skip them.
   - Press the title of a result to open it. **Back** takes you to the list again.
+open: https://www.google.com
 explain:
   image: media/shared/explain/market-stalls.svg
   alt: A person asks for soup at three market stalls. The first stall has a small flag and a red cross. The second stall is yellow and has a green tick.

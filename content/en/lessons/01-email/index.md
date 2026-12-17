@@ -14,7 +14,7 @@
 #   language's letters there (for example ñ or ö).
 id: 01-email
 status: published
-translatedFrom: {lang: lt, source: 2fc84ff72f90}
+translatedFrom: {lang: lt, source: 637e075fb0fe}
 order: 1
 group: talk
 title: Create an email address
@@ -123,7 +123,7 @@ steps:
     image:
       src: media/shared/email/terms-agree.svg
       alt: 'Two pages with an arrow between them. First, a page with one empty field: 1 is the light button on the left. Then a long page of text, scrolled to its end: 2 is the dark button at the bottom.'
-    tip: Next time you get to your email the same way. Type **gmail.com** in the browser. Then you only need the address and the password.
+    tip: Next time, go to [gmail.com](https://gmail.com) the same way. Then you only need the address and the password.
 ---
 Keep your phone, a sheet of paper and a pen next to you.
 

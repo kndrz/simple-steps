@@ -9,16 +9,17 @@ status: published
 order: 22
 group: internet
 title: Raskite receptą internete
-summary: Adreso eilutėje įrašykite, ko ieškote, praleiskite reklamas, atidarykite rezultatą. Pirmiausia pasipraktikuokite panašiame puslapyje.
+summary: Ieškokite per adreso eilutę, praleiskite reklamas, atidarykite rezultatą. Pirmiausia pasipraktikuokite panašiame puslapyje.
 minutes: 10
 recipe: how-to
 level: everyday
 teaches: [web-search]
 short:
-  - Atidarykite naršyklę ir paspauskite adreso eilutę.
+  - Žemiau paspauskite **Atidaryti google.com**, tada – naujo skirtuko adreso eilutę.
   - Įrašykite, ko ieškote, pavyzdžiui, **sriubos receptas**, ir paspauskite „Enter“.
   - Rezultatai su užrašu **Remiama** arba **Reklama** yra reklamos. Kažkas sumokėjo, kad jie būtų pirmi. Praleiskite juos.
   - Paspauskite rezultato pavadinimą, kad jį atidarytumėte. **Atgal** grąžina į sąrašą.
+open: https://www.google.com
 explain:
   image: media/shared/explain/market-stalls.svg
   alt: Žmogus prie trijų turgaus prekystalių prašo sriubos. Ant pirmojo prekystalio – maža vėliavėlė ir raudonas kryžiukas. Antrasis prekystalis geltonas, virš jo žalia varnelė.

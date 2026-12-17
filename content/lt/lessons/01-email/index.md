@@ -121,7 +121,7 @@ steps:
     image:
       src: media/shared/email/terms-agree.svg
       alt: 'Du puslapiai, tarp jų rodyklė. Pirmajame – vienas tuščias laukelis: 1 – šviesus mygtukas kairėje. Antrasis – ilgas teksto puslapis, paslinktas iki galo: 2 – tamsus mygtukas apačioje.'
-    tip: Kitą kartą į paštą pateksite taip pat – naršyklėje įrašę **gmail.com**. Tada reikės tik adreso ir slaptažodžio.
+    tip: Kitą kartą į paštą pateksite taip pat – per [gmail.com](https://gmail.com). Tada reikės tik adreso ir slaptažodžio.
 ---
 Pasidėkite šalia telefoną, lapą ir rašiklį.
 
