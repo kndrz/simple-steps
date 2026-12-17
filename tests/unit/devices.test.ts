@@ -12,8 +12,12 @@ import {
   deviceFor,
   deviceForNext,
   deviceSteps,
+  EVERY_DEVICE,
+  forEveryDevice,
   isSplit,
   nearestStep,
+  sharedStart,
+  stepOn,
   parseVariants,
   variantsOf,
   viewFor,
@@ -22,7 +26,7 @@ import {
 import { LocalProgressStore } from '../../src/lib/progress/local';
 import { resumeStep } from '../../src/lib/progress/merge';
 import type { KeyValueStorage } from '../../src/lib/progress/types';
-import { lessonSchema } from '../../src/lib/schema';
+import { lessonSchema, PLATFORMS } from '../../src/lib/schema';
 
 const step = (title: string, only?: string[]) => ({ title, kind: 'do', text: `${title}.`, ...(only ? { only } : {}) });
 /** The review's lesson: steps 1-3 and 6 for everyone, 4 for iPhone, 5 for Android. */
@@ -219,6 +223,57 @@ describe('addresses', () => {
     for (const bad of [undefined, '', 'nope', '[]', '{}', '{"android":[0]}', '{"android":"1"}', '{"android":[1.5]}', 'null']) {
       expect(parseVariants(bad), String(bad)).toBeUndefined();
     }
+  });
+});
+
+/** Lesson 0's shape: 7 steps for everyone, then the new tab once per device (Android, iPhone, computers). */
+const everyDevice = {
+  platforms: [...EVERY_DEVICE],
+  steps: [
+    ...[1, 2, 3, 4, 5, 6, 7].map((n) => step(`Step ${n}`)),
+    step('New tab', ['android']),
+    step('New tab', ['iphone']),
+    step('New tab', ['windows', 'mac', 'chromebook']),
+  ],
+};
+const everyVariants = variantsOf(everyDevice)!;
+
+describe('a lesson for every device: it asks on its first step that differs', () => {
+  it('the device list is the schema’s', () => {
+    expect([...EVERY_DEVICE]).toEqual([...PLATFORMS]);
+    expect(forEveryDevice([...PLATFORMS])).toBe(true);
+    expect(forEveryDevice(['android', 'iphone'])).toBe(false);
+    expect(forEveryDevice(undefined)).toBe(false);
+  });
+
+  it('the steps every device has at the start play without a device; a lesson for some devices asks first', () => {
+    expect(sharedStart(everyVariants)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(sharedStart(variants)).toEqual([]); // Android and iPhone only: the first page asks
+    expect(sharedStart(undefined)).toEqual([]);
+    // Devices with a different number of steps: "Step 3 of ?" cannot be said, so it asks first.
+    const uneven = { ...everyDevice, steps: [...everyDevice.steps, step('More', ['android'])] };
+    expect(sharedStart(variantsOf(uneven))).toEqual([]);
+  });
+
+  it('the question on a step leads each device to its own version of it', () => {
+    expect(stepOn(everyVariants, 'android', 8)).toBe(8);
+    expect(stepOn(everyVariants, 'iphone', 8)).toBe(9);
+    expect(stepOn(everyVariants, 'mac', 8)).toBe(10);
+    expect(stepOn(everyVariants, 'android', 10)).toBe(8);
+    expect(stepOn(everyVariants, 'chromebook', 3)).toBe(3);
+    // The review's lesson: Android has no step 4, its version is 5.
+    expect(stepOn(variants, 'android', 4)).toBe(5);
+    expect(stepOn(variants, 'iphone', 5)).toBe(4);
+  });
+
+  it('"Continue" while the device is not known: a shared step without a device; after it, the question', () => {
+    const v = viewFor(seen(1, 2, 3), everyVariants);
+    expect(v).toMatchObject({ known: false, resume: 3, position: 3, total: 8, shared: [1, 2, 3, 4, 5, 6, 7] });
+    expect(viewHref('/lessons/00-how-to-use/', v)).toBe('/lessons/00-how-to-use/3/');
+    // The iPhone's own step seen: known, on its address.
+    expect(viewHref('/lessons/00-how-to-use/', viewFor(seen(1, 9), everyVariants))).toBe('/lessons/00-how-to-use/iphone/9/');
+    // A lesson for some devices: still its first page.
+    expect(viewHref(lessonHref, viewFor(seen(1, 2, 3), variants))).toBe(lessonHref);
   });
 });
 

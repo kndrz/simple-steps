@@ -10,7 +10,8 @@
  * A lesson with steps per device (src/lib/progress/devices.ts): its first page asks "Which device
  * do you have?" where the giant key would be, one plain link per device; each device has a first
  * page of its own (`device`), with the giant key for that device's steps, "Steps for: iPhone" and
- * the way back to the question.
+ * the way back to the question. A lesson for every device (lesson 0) does not ask here: its first
+ * steps are the same everywhere, and the question comes on the first step that differs.
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
@@ -27,7 +28,7 @@ import LearnFirst from './LearnFirst.astro';
 import ShortVersion from './ShortVersion.astro';
 import { fill, groupsFor, isSwitchedOff, learnFirstFor, levelsFor, renderMarkdown, type LocalizedLesson } from '../lib/content';
 import { deviceList, makeT } from '../lib/i18n';
-import { variantsOf } from '../lib/progress/devices';
+import { forEveryDevice, sharedStart, variantsOf } from '../lib/progress/devices';
 import { localeHref } from '../lib/urls';
 
 interface Props {
@@ -59,9 +60,12 @@ const learnFirst = await learnFirstFor(lang, lesson);
 // "Next lesson: <title>", with the title marked when it is in another language (fallback).
 const [before, after] = t('player.nextLesson', { title: '\u0000' }).split('\u0000');
 // Steps per device: the question on the lesson's own first page, the device's steps on its page.
+// A lesson for every device asks later, on its first step that differs (sharedStart): its first
+// page keeps the giant key and lists the steps as its first device has them.
 const variants = variantsOf(lesson.data);
-const picker = variants && !device;
-const list = (device && variants?.[device]) || steps.map((_, i) => i + 1);
+const late = sharedStart(variants).length > 0;
+const picker = variants && !device && !late;
+const list = (device && variants?.[device]) || (late && Object.values(variants ?? {})[0]) || steps.map((_, i) => i + 1);
 const deviceHref = (d: string) => localeHref(lang, 'lessons', lesson.slug, d);
 const links = Object.keys(variants ?? {}).map((d) => ({ device: d, href: deviceHref(d) }));
 // On the question, the number of steps only when it is the same on every device.
@@ -113,7 +117,7 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
           </p>
         </>
       ) : (
-        platforms && (
+        platforms && !forEveryDevice(platforms) && (
           <ul class="meta cover-for" lang={labelLang}>
             <li data-devices>
               <MonitorSmartphone class="icon" />

@@ -10,6 +10,10 @@
  * - The device comes from the address only (/lessons/<id>/<device>/…). Nothing about it is stored:
  *   elsewhere it is read from the steps already seen, and when they do not tell, the learner is
  *   asked (the lesson's first page lists the devices).
+ * - A lesson for every device (`platforms:` names them all, lesson 0) is about something else than
+ *   the device: only a step or two differ (where the tabs are). It asks later: the steps every
+ *   device has at the start play without a device (/lessons/<id>/<n>/), and the question comes on
+ *   the first step that differs (`sharedStart`).
  *
  * Pure: the pages use it at build time, the browser scripts with the lists the pages hand them
  * (`data-variants`). No imports, so command-line tools can load it too.
@@ -24,6 +28,14 @@ export interface DeviceLesson {
   steps: readonly { only?: readonly string[] }[];
   /** Only the short version is shown: no steps to follow, so no lists either. */
   draft?: boolean;
+}
+
+/** Every device a lesson can name (src/lib/schema.ts › PLATFORMS; tests/unit/devices.test.ts keeps them equal). */
+export const EVERY_DEVICE = ['android', 'iphone', 'windows', 'mac', 'chromebook'] as const;
+
+/** True when `platforms:` names every device: the lesson is for any device ("For: …" says nothing then). */
+export function forEveryDevice(platforms: readonly string[] | undefined): boolean {
+  return EVERY_DEVICE.every((d) => platforms?.includes(d));
 }
 
 /** True when some step is for some devices only: the lesson then has a list of steps per device. */
@@ -43,6 +55,25 @@ export function deviceSteps(lesson: DeviceLesson, platform: string): number[] {
 export function variantsOf(lesson: DeviceLesson): Variants | undefined {
   if (lesson.draft || !isSplit(lesson) || !lesson.platforms?.length) return undefined;
   return Object.fromEntries(lesson.platforms.map((p) => [p, deviceSteps(lesson, p)]));
+}
+
+/**
+ * The steps a lesson plays before it asks for the device: for a lesson for every device whose
+ * devices have as many steps each, the steps they all have at the same place, from the first one to
+ * the one before the first that differs. Empty for any other lesson (a lesson for some devices
+ * asks on its first page). Lesson 0: steps 1 to 7, then step 8 asks (the new tab differs).
+ */
+export function sharedStart(variants: Variants | undefined): number[] {
+  const lists = variants ? EVERY_DEVICE.map((d) => variants[d]) : [];
+  if (!lists.length || lists.some((l) => !l?.length)) return [];
+  const first = lists[0] ?? [];
+  if (lists.some((l) => l?.length !== first.length)) return [];
+  const shared: number[] = [];
+  for (const [k, n] of first.entries()) {
+    if (!lists.every((l) => l?.[k] === n)) break;
+    shared.push(n);
+  }
+  return shared.length < first.length ? shared : [];
 }
 
 /**
@@ -112,6 +143,8 @@ export interface View {
   position: number;
   /** Every step of the list was seen. */
   allSeen: boolean;
+  /** The steps it plays without a device (sharedStart): where "Continue" may lead while the device is not known. */
+  shared: number[];
 }
 
 /**
@@ -142,16 +175,18 @@ export function viewFor(progress: { seenSteps: readonly number[] } | undefined, 
     resume,
     position: Math.max(1, list.indexOf(resume) + 1),
     allSeen: list.length > 0 && next === undefined,
+    shared: typeof steps === 'number' ? [] : sharedStart(steps),
   };
 }
 
 /**
  * Where "Continue" leads: the step to continue on, on the device's own address; or, when the
- * device is not known, the lesson's first page, which asks for it. `lessonHref` is the address of
+ * device is not known, the lesson's first page, which asks for it (a step every device plays
+ * before the question, sharedStart: that step, without a device). `lessonHref` is the address of
  * the lesson's first page, ending in "/".
  */
 export function viewHref(lessonHref: string, view: View): string {
-  if (!view.known) return lessonHref;
+  if (!view.known) return view.shared.includes(view.resume) ? `${lessonHref}${view.resume}/` : lessonHref;
   return view.device ? `${lessonHref}${view.device}/${view.resume}/` : `${lessonHref}${view.resume}/`;
 }
 
@@ -164,6 +199,25 @@ export function nearestStep(list: readonly number[], n: number): number {
   if (list.includes(n)) return n;
   const before = list.filter((m) => m < n);
   return before.at(-1) ?? list[0] ?? 1;
+}
+
+/**
+ * The step a device shows for step `n` of the lesson: `n` itself when the device has it; else its
+ * own version of that step (a step written once per device: in the run of steps for some devices
+ * only around `n`, the first that is the device's); else nearestStep. The question "Which device
+ * do you have?" on lesson 0's step 8 (Android) leads an iPhone to step 9, its own new tab.
+ */
+export function stepOn(variants: Variants, device: string, n: number): number {
+  const list = variants[device] ?? [];
+  if (list.includes(n)) return n;
+  const lists = Object.values(variants);
+  const forAll = (m: number) => lists.every((l) => l.includes(m));
+  const last = Math.max(0, ...lists.flat());
+  let from = n;
+  let to = n;
+  while (from > 1 && !forAll(from - 1)) from--;
+  while (to < last && !forAll(to + 1)) to++;
+  return list.find((m) => m >= from && m <= to) ?? nearestStep(list, n);
 }
 
 /** The lists a page hands its script (`data-variants`), or undefined when there are none or they are not valid. */

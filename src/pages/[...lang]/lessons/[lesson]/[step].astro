@@ -2,13 +2,15 @@
 /**
  * One step of a lesson (src/components/Player.astro). A lesson with steps per device has its
  * players under /lessons/<id>/<device>/<n>/; here it asks "Which device do you have?" and leads
- * to the same step on each device, so an old link to a step still works.
+ * to the same step on each device (its own version of the step, when it has one), so an old link
+ * to a step still works. A lesson for every device plays its first steps here, without a device,
+ * and asks on the first step that differs (sharedStart, src/lib/progress/devices.ts).
  */
 import DeviceQuestion from '../../../../components/DeviceQuestion.astro';
 import Player from '../../../../components/Player.astro';
 import type { LocalizedLesson } from '../../../../lib/content';
 import { playableLessonPaths } from '../../../../lib/paths';
-import { nearestStep, variantsOf } from '../../../../lib/progress/devices';
+import { sharedStart, stepOn, variantsOf } from '../../../../lib/progress/devices';
 import { langOf, localeHref } from '../../../../lib/urls';
 
 export async function getStaticPaths() {
@@ -24,15 +26,13 @@ const lang = langOf(Astro.params.lang);
 const { lesson } = Astro.props;
 const n = Number(Astro.params.step);
 const variants = variantsOf(lesson.data);
-const links = Object.entries(variants ?? {}).map(([device, list]) => ({
+const links = Object.keys(variants ?? {}).map((device) => ({
   device,
-  href: localeHref(lang, 'lessons', lesson.slug, device, nearestStep(list, n)),
+  href: localeHref(lang, 'lessons', lesson.slug, device, stepOn(variants!, device, n)),
 }));
+// Played without a device: every step of a lesson the same everywhere; the shared first steps of a
+// lesson for every device, counted like its first device's steps (every device has as many).
+const shared = sharedStart(variants);
+const list = !variants ? lesson.data.steps.map((_, i) => i + 1) : shared.includes(n) ? Object.values(variants)[0] : undefined;
 ---
-{
-  variants ? (
-    <DeviceQuestion lesson={lesson} lang={lang} links={links} />
-  ) : (
-    <Player lesson={lesson} lang={lang} n={n} list={lesson.data.steps.map((_, i) => i + 1)} />
-  )
-}
+{list ? <Player lesson={lesson} lang={lang} n={n} list={list} /> : <DeviceQuestion lesson={lesson} lang={lang} links={links} />}

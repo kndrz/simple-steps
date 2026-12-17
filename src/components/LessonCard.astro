@@ -19,7 +19,7 @@ import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
 import GroupIcon from './GroupIcon.astro';
 import { fill, type LocalizedLesson } from '../lib/content';
 import { deviceList, makeT } from '../lib/i18n';
-import { variantsOf } from '../lib/progress/devices';
+import { forEveryDevice, variantsOf } from '../lib/progress/devices';
 import type { Group } from '../lib/schema';
 import { localeHref } from '../lib/urls';
 
@@ -93,7 +93,7 @@ const steps = variants ? (counts.size === 1 ? [...counts][0] : undefined) : l.da
       )
     }
     {
-      l.data.platforms && (
+      l.data.platforms && !forEveryDevice(l.data.platforms) && (
         <li>
           <MonitorSmartphone class="icon" />
           {t('lessons.devices', { devices: deviceList(lang, l.data.platforms) })}
