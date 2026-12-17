@@ -1,0 +1,25 @@
+---
+/**
+ * An email address with its "Copy" key and the line on how to use it (src/lib/email-copy.ts,
+ * docs/DESIGN.md "Email addresses"). The Markdown pages get the same markup from the renderer.
+ */
+import { emailCopyHtml, emailHintHtml, emailWords } from '../lib/email-copy';
+import { makeT } from '../lib/i18n';
+
+interface Props {
+  address: string;
+  lang: string;
+  /** Words before the address on its line ("Contact:"). */
+  label?: string;
+}
+const { address, lang, label } = Astro.props;
+const words = emailWords(makeT(lang));
+---
+<div class="email-block">
+  <p>{label && <>{label} </>}<Fragment set:html={emailCopyHtml(address, words)} /></p>
+  <Fragment set:html={emailHintHtml(words)} />
+</div>
+<script>
+  import { initEmailCopy } from '../scripts/email-copy';
+  initEmailCopy();
+</script>

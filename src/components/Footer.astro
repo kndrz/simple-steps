@@ -1,5 +1,6 @@
 ---
 import Languages from '@lucide/astro/icons/languages';
+import EmailAddress from './EmailAddress.astro';
 import { loadConfig } from '../lib/config';
 import { makeT } from '../lib/i18n';
 import { pagesFor } from '../lib/content';
@@ -45,7 +46,7 @@ const email = config.operator.email;
         {pages.map((p) => <li><a href={localeHref(lang, p.slug)}>{t(`footer.${p.slug}`)}</a></li>)}
       </ul>
     </nav>
-    <p>{t('footer.contact')} <a href={`mailto:${email}`}>{email}</a></p>
+    <EmailAddress address={email} lang={lang} label={t('footer.contact')} />
     <p class="small">{t('footer.notAffiliated')}</p>
     <p class="small">{t('footer.licenses')}</p>
     <p class="small"><a href={asset('third-party-notices.txt')} hreflang="en">{t('footer.thirdParty')}</a></p>
