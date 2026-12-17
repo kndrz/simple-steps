@@ -272,7 +272,7 @@
     "summary": "Baigta pamokų: {done} iš\u00a0{total}.",
     "stepsSeen": "Peržiūrėta žingsnių: {n} iš\u00a0{total}",
     "started": "Pradėta",
-    "ticked": "Padaryta: {n} iš {total}",
+    "ticked": "Atlikta užduočių: {n} iš\u00a0{total}",
     "reachedEnd": "Pasiekta pabaiga",
     "notStarted": "Dar nepradėta",
     "done": "Baigta",

@@ -272,7 +272,7 @@
     "summary": "Lessons finished: {done} of\u00a0{total}.",
     "stepsSeen": "Steps seen: {n} of\u00a0{total}",
     "started": "Started",
-    "ticked": "Done: {n} of {total}",
+    "ticked": "Tasks done: {n} of\u00a0{total}",
     "reachedEnd": "Reached the end",
     "notStarted": "Not started yet",
     "done": "Finished",

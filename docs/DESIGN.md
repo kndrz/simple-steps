@@ -342,7 +342,9 @@ it is for: "Start here" is on the first screen at every phone size in every lang
 My progress. On a phone they share one row under the name, icon above the word, so the header
 takes two rows at 360px in every language (a test). **My progress** (`/progress/`): each lesson is
 a card like a key, and the whole card is its link. It says how far the learner is in ticks:
-"Done: 2 of 5" counts the steps to do they ticked on their device. A lesson is "Finished" only when
+"Tasks done: 2 of 5" counts the steps to do they ticked on their device (tasks, not steps: the
+player's "Step 4 of 7" counts every step, steps to read too; `countLine` in `src/lib/progress/state.ts`
+picks the words, `tests/unit/progress-words.test.ts`). A lesson is "Finished" only when
 every one is ticked; pressing Finish before that is "Reached the end" (a lesson without steps to
 do is finished at its end). The lists and "Continue" still treat the end as the end. Every link and button is at least 44 × 44px
 (a link inside a sentence is the one exception); a test presses its way through every kind of page

@@ -3,7 +3,7 @@
  * "My progress": what is done, print the card, save with email, download or delete my data.
  * Lists the lessons that have steps to follow (drafts have none, so nothing to track). A lesson
  * with steps per device counts the steps of the learner's device (src/lib/progress/devices.ts).
- * "Done: 2 of 5" counts the ticked steps to do; "Finished" needs all of them, else pressing Finish
+ * "Tasks done: 2 of 5" counts the ticked steps to do; "Finished" needs all of them, else pressing Finish
  * is "Reached the end" (src/lib/progress/state.ts).
  */
 import Flag from '@lucide/astro/icons/flag';
@@ -110,7 +110,7 @@ const emailLogin = config.features.progressSync && config.features.emailCodeLogi
 <script>
   import { clientSettings, progressStore, syncAdapter } from '../../lib/progress';
   import { parseVariants, viewFor } from '../../lib/progress/devices';
-  import { lessonStatus, parseTicks } from '../../lib/progress/state';
+  import { countLine, lessonStatus, parseTicks } from '../../lib/progress/state';
   import { $, confirmButton, downloadJson, fmt, must, pageData, say } from '../../lib/client/ui';
   import { exportMyData } from '../../lib/client/data';
 
@@ -138,11 +138,10 @@ const emailLogin = config.features.progressSync && config.features.emailCodeLogi
         new: s.progress.notStarted,
       }[status.state];
       if (status.state === 'finished') done++;
-      // Ticked steps to do; a lesson without any counts the steps seen.
-      count.hidden = status.state === 'new' || status.state === 'finished';
-      count.textContent = status.toDo
-        ? fmt(s.progress.ticked, { n: status.ticked, total: status.toDo })
-        : fmt(s.progress.stepsSeen, { n: view.seen, total: view.total });
+      // Ticked tasks (steps to do); a lesson without any counts the steps seen.
+      const line = countLine(status, view);
+      count.hidden = !line;
+      count.textContent = line ? fmt(line.key === 'progress.ticked' ? s.progress.ticked : s.progress.stepsSeen, line) : '';
     }
     $('[data-summary]').textContent = fmt(s.progress.summary, { done, total: items.length });
   }

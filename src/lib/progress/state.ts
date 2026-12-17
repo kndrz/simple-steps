@@ -1,6 +1,8 @@
 /**
  * How far a learner is with one lesson, in the words of "My progress" (docs/DESIGN.md, "Screens").
- * Steps to do (`kind: do`) have the "I did it" tick: "Done: 2 of 5" counts those ticks. A lesson is
+ * Steps to do (`kind: do`) have the "I did it" tick: "Tasks done: 2 of 5" counts those ticks. They are
+ * called tasks, not steps, because the player counts every step ("Step 4 of 7"): the two numbers
+ * differ whenever a lesson has steps to read. A lesson is
  * finished only when every step to do on the learner's device is ticked; pressing Finish without
  * that is "Reached the end". A lesson without steps to do is finished at its end, as before.
  *
@@ -40,4 +42,19 @@ export function parseTicks(text: string | undefined): number[] {
   } catch {
     return [];
   }
+}
+
+/**
+ * The count line of a lesson on "My progress": the ticked tasks (`progress.ticked`, "Tasks done:
+ * 2 of 5"), or for a lesson without steps to do the steps seen (`progress.stepsSeen`); none for a
+ * lesson not started or finished. The one place that picks the words, so they are the same everywhere.
+ */
+export function countLine(
+  status: LessonStatus,
+  view: Pick<View, 'seen' | 'total'>,
+): { key: 'progress.ticked' | 'progress.stepsSeen'; n: number; total: number } | undefined {
+  if (status.state === 'new' || status.state === 'finished') return undefined;
+  return status.toDo
+    ? { key: 'progress.ticked', n: status.ticked, total: status.toDo }
+    : { key: 'progress.stepsSeen', n: view.seen, total: view.total };
 }
