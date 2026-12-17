@@ -5,6 +5,7 @@
 import { $, must, promoteHeading } from '../lib/client/ui';
 import { progressStore } from '../lib/progress';
 import { type Variants, viewFor, viewHref } from '../lib/progress/devices';
+import { lessonToContinue } from '../lib/progress/state';
 import { nameOf, renderTiles, showPicture, wasAsked } from './learner';
 
 interface LessonInfo {
@@ -45,13 +46,8 @@ if (root) {
     const start = $<HTMLAnchorElement>('[data-start]', hero);
     const hint = $<HTMLElement>('[data-start-hint]', hero);
     const progress = store.get().lessons;
-    const started = (id: string) => {
-      const p = progress[id];
-      return p && !p.finishedAt && p.seenSteps.length > 0 ? p : undefined;
-    };
-    const lastChange = (id: string) => progress[id]?.updatedAt ?? '';
-    const open = lessons.filter((l) => started(l.id)).sort((a, b) => lastChange(b.id).localeCompare(lastChange(a.id)))[0];
-    const openProgress = open && started(open.id);
+    const open = lessonToContinue(lessons, progress);
+    const openProgress = open && progress[open.id];
     if (open && openProgress) {
       // Counted over the learner's device; not known from the steps seen: the lesson asks for it.
       const view = viewFor(openProgress, open.variants ?? open.steps);

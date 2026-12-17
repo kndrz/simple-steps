@@ -125,9 +125,31 @@
 }
 
 /* ---- My progress ---- */
+/* "Continue where you stopped" right under the title, as on home: on the first screen of a phone. */
+.progress-continue p {
+  margin-block: var(--s-2);
+}
+.progress-continue .button {
+  max-width: 100%;
+}
 .progress-summary {
   font-size: var(--t-lead);
   font-weight: 750;
+}
+/* Three lists: under way, finished, not started. */
+.progress-group > h2 {
+  margin-block: var(--s-5) 0;
+}
+/* Not started: short rows side by side where they fit; the list's heading says their state. */
+.progress-list-short {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--s-2) var(--s-3);
+}
+.progress-list-short .progress-row {
+  padding: var(--s-2) var(--s-3);
+}
+.progress-list-short .progress-state {
+  display: none;
 }
 .progress-list {
   display: grid;

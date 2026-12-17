@@ -8,6 +8,9 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **My progress starts with "Continue where you stopped"** (the lesson and step, as on home), then
+  the lessons in three lists: started, finished, not started yet (short rows). New strings
+  `progress.listStarted`, `progress.listDone`, `progress.listNew`.
 - **Lesson 0's new tab, per device.** "Do it for real on the same phone or computer" now has a
   version for Android (Chrome's square with a number), one for an iPhone (Safari's two squares) and
   one for computers (the **+** after the tabs, Ctrl+T), each with its own numbered drawing. A lesson

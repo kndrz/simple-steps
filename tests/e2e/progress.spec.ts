@@ -67,6 +67,63 @@ test('My progress counts the ticked steps; a lesson is finished only when every 
   await expect(page.locator('[data-summary]')).toHaveText(t('progress.summary', { done: 1, total: await lessons() }));
 });
 
+test('My progress: "Continue where you stopped" on the first screen of a phone, then the lessons under way, finished, not started', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('progress/');
+  await expect(page.locator('[data-continue]')).toBeHidden();
+  const rows = await page.locator('[data-lesson-id]').evaluateAll((list) =>
+    list.map((r) => {
+      const el = r as HTMLElement;
+      return {
+        id: el.dataset.lessonId!,
+        steps: Number(el.dataset.steps),
+        ticks: JSON.parse(el.dataset.ticks ?? '[]') as number[],
+        split: !!el.dataset.variants,
+      };
+    }),
+  );
+  test.skip(rows.length < 3, 'fewer than three lessons');
+  // Started in the player: the last lesson of the list (the same on every device), two steps seen.
+  const started = rows.filter((r) => !r.split && r.steps >= 2).at(-1)!;
+  const finished = rows.find((r) => r.id !== started.id && !r.split)!;
+  await page.goto(`lessons/${started.id}/1/`);
+  await page.goto(`lessons/${started.id}/2/`);
+  await expect.poll(async () => (await deviceProgress(page))[started.id]?.seenSteps).toEqual([1, 2]);
+  // Finished earlier: every step seen and every task ticked.
+  await page.evaluate(
+    ({ k, f }) => {
+      const state = JSON.parse(localStorage.getItem(k)!);
+      const day = '2026-12-01T10:00:00.000Z';
+      const all = Array.from({ length: f.steps }, (_, i) => i + 1);
+      state.progress[state.activeProfileId].lessons[f.id] = { seenSteps: all, doneSteps: f.ticks, finishedAt: day, updatedAt: day };
+      localStorage.setItem(k, JSON.stringify(state));
+    },
+    { k: key, f: finished },
+  );
+
+  await page.goto('progress/');
+  const go = page.locator('[data-continue-link]');
+  await expect(go).toHaveText(t('home.continue'));
+  await expect(go).toBeInViewport({ ratio: 1 });
+  await expect(go).toHaveAttribute('href', new RegExp(`lessons/${started.id}/2/$`));
+  const title = (await page.locator(`[data-lesson-id="${started.id}"] a`).innerText()).trim();
+  await expect(page.locator('[data-continue-hint]')).toHaveText(t('home.continueHint', { title, n: 2, total: started.steps }));
+  // The lists: under way, finished, not started; the lesson under way first.
+  await expect(page.locator('.progress-group:not([hidden]) h2')).toHaveText([
+    t('progress.listStarted'),
+    t('progress.listDone'),
+    t('progress.listNew'),
+  ]);
+  await expect(page.locator('[data-group="started"] [data-lesson-id]')).toHaveCount(1);
+  await expect(page.locator('[data-group="started"] [data-lesson-id]')).toHaveAttribute('data-lesson-id', started.id);
+  await expect(page.locator(`[data-group="done"] [data-lesson-id="${finished.id}"]`)).toHaveAttribute('data-state', 'done');
+  await expect(page.locator('[data-group="new"] [data-lesson-id]')).toHaveCount(rows.length - 2);
+  await go.click();
+  await expect(page).toHaveURL(new RegExp(`lessons/${started.id}/2/$`));
+});
+
 test('download my data gives a JSON file with the device progress', async ({ page }) => {
   await page.goto(`${lesson}1/`);
   await page.goto(`progress/`);

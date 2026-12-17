@@ -1,11 +1,14 @@
 ---
 /**
  * "My progress": what is done, print the card, save with email, download or delete my data.
+ * On top, "Continue where you stopped" (the lesson changed last, as on home). Then the lessons in
+ * three lists: under way, finished, not started (short rows, the list says it); src/lib/progress/state.ts.
  * Lists the lessons that have steps to follow (drafts have none, so nothing to track). A lesson
  * with steps per device counts the steps of the learner's device (src/lib/progress/devices.ts).
  * "Tasks done: 2 of 5" counts the ticked steps to do; "Finished" needs all of them, else pressing Finish
  * is "Reached the end" (src/lib/progress/state.ts).
  */
+import ArrowRight from '@lucide/astro/icons/arrow-right';
 import Flag from '@lucide/astro/icons/flag';
 import CircleCheck from '@lucide/astro/icons/circle-check';
 import CircleDashed from '@lucide/astro/icons/circle-dashed';
@@ -34,41 +37,62 @@ const config = loadConfig();
 const t = makeT(lang);
 const lessons = (await lessonsFor(lang)).filter((l) => !l.data.draft);
 const emailLogin = config.features.progressSync && config.features.emailCodeLogin;
+/** The three lists, top to bottom; every lesson starts in the last one, the script moves it. */
+const lists = [
+  { group: 'started', title: t('progress.listStarted') },
+  { group: 'done', title: t('progress.listDone') },
+  { group: 'new', title: t('progress.listNew') },
+];
 ---
 <Base lang={lang} title={t('progress.title')} description={t('progress.intro')}>
   <h1>{t('progress.title')}</h1>
+  <!-- The first thing under the title: back to the lesson under way (tests/e2e/progress.spec.ts). -->
+  <div class="progress-continue" data-continue hidden>
+    <p>
+      <a class="button" href={localeHref(lang, 'lessons')} data-continue-link aria-describedby="continue-hint">
+        {t('home.continue')}<ArrowRight class="icon icon-dir" />
+      </a>
+    </p>
+    <p class="hint" id="continue-hint" data-continue-hint data-text={t('home.continueHint', { title: '{title}', n: '{n}', total: '{total}' })}></p>
+  </div>
   <p class="lead measure">{t('progress.intro')}</p>
   <noscript><p class="note">{t('progress.needsJs')}</p></noscript>
 
   <div data-progress-page hidden>
     <p class="progress-summary" data-summary></p>
-    <ul class="progress-list">
-      {
-        lessons.map((l) => (
-          <li
-            class="progress-row"
-            data-lesson-id={l.slug}
-            data-steps={l.data.steps.length}
-            data-variants={variantsOf(l.data) ? JSON.stringify(variantsOf(l.data)) : undefined}
-            data-ticks={JSON.stringify(l.data.steps.flatMap((step, i) => (hasTick(step) ? [i + 1] : [])))}
-            data-state="new"
-            lang={l.fallback ? l.lang : undefined}
-          >
-            <a href={localeHref(lang, 'lessons', l.slug)}>{fill(l.data.title, l.lang, l.source)}</a>
-            <span class="progress-state" lang={lang}>
-              <CircleCheck class="icon" data-icon="done" />
-              <Flag class="icon" data-icon="end" />
-              <Footprints class="icon" data-icon="started" />
-              <CircleDashed class="icon" data-icon="new" />
-              <span>
-                <span data-state-text>{t('progress.notStarted')}</span>
-                <span class="progress-count" data-count-text hidden />
-              </span>
-            </span>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      lists.map(({ group, title }) => (
+        <section class="progress-group" aria-labelledby={`list-${group}`} data-group={group} hidden={group !== 'new'}>
+          <h2 id={`list-${group}`}>{title}</h2>
+          <ul class:list={['progress-list', { 'progress-list-short': group === 'new' }]}>
+            {group === 'new' &&
+              lessons.map((l) => (
+                <li
+                  class="progress-row"
+                  data-lesson-id={l.slug}
+                  data-steps={l.data.steps.length}
+                  data-variants={variantsOf(l.data) ? JSON.stringify(variantsOf(l.data)) : undefined}
+                  data-ticks={JSON.stringify(l.data.steps.flatMap((step, i) => (hasTick(step) ? [i + 1] : [])))}
+                  data-state="new"
+                  lang={l.fallback ? l.lang : undefined}
+                >
+                  <a href={localeHref(lang, 'lessons', l.slug)}>{fill(l.data.title, l.lang, l.source)}</a>
+                  <span class="progress-state" lang={lang}>
+                    <CircleCheck class="icon" data-icon="done" />
+                    <Flag class="icon" data-icon="end" />
+                    <Footprints class="icon" data-icon="started" />
+                    <CircleDashed class="icon" data-icon="new" />
+                    <span>
+                      <span data-state-text>{t('progress.notStarted')}</span>
+                      <span class="progress-count" data-count-text hidden />
+                    </span>
+                  </span>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))
+    }
     <p class="measure">{t('progress.onDevice')}</p>
 
     <section class="panel" aria-labelledby="other-device">
@@ -109,8 +133,9 @@ const emailLogin = config.features.progressSync && config.features.emailCodeLogi
 </Base>
 <script>
   import { clientSettings, progressStore, syncAdapter } from '../../lib/progress';
-  import { parseVariants, viewFor } from '../../lib/progress/devices';
-  import { countLine, lessonStatus, parseTicks } from '../../lib/progress/state';
+  import { parseVariants, viewFor, viewHref } from '../../lib/progress/devices';
+  import { countLine, type LessonState, lessonStatus, lessonToContinue, parseTicks, progressGroups } from '../../lib/progress/state';
+  import type { LessonProgress } from '../../lib/progress/types';
   import { $, confirmButton, downloadJson, fmt, must, pageData, say } from '../../lib/client/ui';
   import { exportMyData } from '../../lib/client/data';
 
@@ -120,16 +145,37 @@ const emailLogin = config.features.progressSync && config.features.emailCodeLogi
   const status = $('[data-status]');
   page.hidden = false;
 
+  // In the lessons' own order, as the page came; render() moves them into their lists.
+  const items = [...page.querySelectorAll<HTMLElement>('[data-lesson-id]')];
+  const stepsOf = (li: HTMLElement) => parseVariants(li.dataset.variants) ?? Number(li.dataset.steps);
+
+  /** "Continue where you stopped" on top: the lesson changed last, on the learner's device (as home). */
+  function offerContinue(lessons: Record<string, LessonProgress>) {
+    const box = $('[data-continue]');
+    const li = lessonToContinue(
+      items.map((el) => ({ id: el.dataset.lessonId!, el })),
+      lessons,
+    )?.el;
+    box.hidden = !li;
+    if (!li) return;
+    const link = $<HTMLAnchorElement>('a', li);
+    const view = viewFor(lessons[li.dataset.lessonId!], stepsOf(li));
+    $<HTMLAnchorElement>('[data-continue-link]', box).href = viewHref(link.getAttribute('href') ?? '', view);
+    const hint = $('[data-continue-hint]', box);
+    hint.textContent = fmt(hint.dataset.text ?? '', { title: link.textContent?.trim() ?? '', n: view.position, total: view.total });
+  }
+
   function render() {
     const progress = progressStore().get();
-    const items = [...page.querySelectorAll<HTMLElement>('[data-lesson-id]')];
     let done = 0;
+    const rows: { id: string; state: LessonState; el: HTMLElement }[] = [];
     for (const li of items) {
       const p = progress.lessons[li.dataset.lessonId!];
       const text = $('[data-state-text]', li);
       const count = $('[data-count-text]', li);
-      const view = viewFor(p, parseVariants(li.dataset.variants) ?? Number(li.dataset.steps));
+      const view = viewFor(p, stepsOf(li));
       const status = lessonStatus(p, view, parseTicks(li.dataset.ticks));
+      rows.push({ id: li.dataset.lessonId!, state: status.state, el: li });
       li.dataset.state = status.state === 'finished' ? 'done' : status.state;
       text.textContent = {
         finished: s.progress.done,
@@ -144,6 +190,12 @@ const emailLogin = config.features.progressSync && config.features.emailCodeLogi
       count.textContent = line ? fmt(line.key === 'progress.ticked' ? s.progress.ticked : s.progress.stepsSeen, line) : '';
     }
     $('[data-summary]').textContent = fmt(s.progress.summary, { done, total: items.length });
+    for (const [group, list] of Object.entries(progressGroups(rows, progress.lessons))) {
+      const section = $(`[data-group="${group}"]`, page);
+      $('ul', section).append(...list.map((r) => r.el));
+      section.hidden = list.length === 0;
+    }
+    offerContinue(progress.lessons);
   }
   render();
 

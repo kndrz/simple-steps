@@ -357,8 +357,12 @@ it is for: "Start here" is on the first screen at every phone size in every lang
 
 **Site menu** (every page but the player): the site name, then three equal tabs, Home, Lessons and
 My progress. On a phone they share one row under the name, icon above the word, so the header
-takes two rows at 360px in every language (a test). **My progress** (`/progress/`): each lesson is
-a card like a key, and the whole card is its link. It says how far the learner is in ticks:
+takes two rows at 360px in every language (a test). **My progress** (`/progress/`): right under the title, the
+key "Continue where you stopped" and under it the lesson and the step, as on home (the lesson changed
+last; on the first screen of every phone, a test). Then the lessons in three lists: started (the
+last changed first), finished, and not started yet, short rows with the title only
+(`progressGroups` in `src/lib/progress/state.ts`). Each lesson is a card like a key, and the whole
+card is its link. It says how far the learner is in ticks:
 "Tasks done: 2 of 5" counts the steps to do they ticked on their device (tasks, not steps: the
 player's "Step 4 of 7" counts every step, steps to read too; `countLine` in `src/lib/progress/state.ts`
 picks the words, `tests/unit/progress-words.test.ts`). A lesson is "Finished" only when

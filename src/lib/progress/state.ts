@@ -58,3 +58,39 @@ export function countLine(
     ? { key: 'progress.ticked', n: status.ticked, total: status.toDo }
     : { key: 'progress.stepsSeen', n: view.seen, total: view.total };
 }
+
+/**
+ * The lesson to continue: of the lessons started and not finished, the one the learner changed
+ * last. Home's giant key and the top of "My progress" both lead there.
+ */
+export function lessonToContinue<T extends { id: string }>(
+  lessons: readonly T[],
+  progress: Readonly<Record<string, LessonProgress | undefined>>,
+): T | undefined {
+  const open = (id: string) => {
+    const p = progress[id];
+    return !!p && !p.finishedAt && p.seenSteps.length > 0;
+  };
+  const changed = (id: string) => progress[id]?.updatedAt ?? '';
+  return lessons.filter((l) => open(l.id)).sort((a, b) => changed(b.id).localeCompare(changed(a.id)))[0];
+}
+
+/** The three lists of "My progress", top to bottom. */
+export type ProgressGroup = 'started' | 'done' | 'new';
+
+/**
+ * "My progress", top to bottom: the lessons under way (started, or reached the end with tasks
+ * left), the one changed last first; then the finished ones; then the ones not started, short.
+ * Finished and not started keep the lessons' own order.
+ */
+export function progressGroups<T extends { id: string; state: LessonState }>(
+  rows: readonly T[],
+  progress: Readonly<Record<string, LessonProgress | undefined>>,
+): Record<ProgressGroup, T[]> {
+  const changed = (id: string) => progress[id]?.updatedAt ?? '';
+  return {
+    started: rows.filter((r) => r.state === 'started' || r.state === 'end').sort((a, b) => changed(b.id).localeCompare(changed(a.id))),
+    done: rows.filter((r) => r.state === 'finished'),
+    new: rows.filter((r) => r.state === 'new'),
+  };
+}
