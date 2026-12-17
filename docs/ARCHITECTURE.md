@@ -114,7 +114,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `check-dist.mjs` | `npm run check:dist` | The built site: no outside requests, CSP, no leaks, sitemap and robots |
 | `check-media.mjs` | `npm run check:media` | The size budget of pictures and clips |
 | `check-doc-links.mjs` | `npm run check:docs` | Relative links and anchors in every Markdown file; full addresses only in the pull request and issue templates |
-| `fork-test.mjs` | `npm run fork-test` | The fork test: runs the command blocks of [FORKING.md](FORKING.md) word for word in a fresh copy, then the fork's checks and builds (with and without Lithuanian, at a domain and under a path) |
+| `fork-test.mjs` | `npm run fork-test` | The fork test: runs the command blocks of [FORKING.md](FORKING.md) word for word in a fresh copy, then the fork's checks and builds (with and without Lithuanian, at a domain and under a path) and two browser tests of its untranslated screens (text twice as big, the smallest phone) |
 | `devices-e2e.mjs` | `npm run devices-e2e` | Browser tests of steps per device and of Try it screens, on test lessons |
 | `sync-e2e.mjs` | `npm run sync-e2e` | Browser tests with the backend on (PocketBase and a fake mail server) |
 | `build-server.mjs` | `npm run build:server` | `server/generated/site.json`: the emails and texts of the backend, per language |

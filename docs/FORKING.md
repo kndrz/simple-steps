@@ -9,8 +9,8 @@ domain `pasosfaciles.es`. She keeps English as a second language.
 
 This page is a script too: `npm run fork-test` runs every command block of steps 2 and 3 below
 as written (and the optional ones), with Lucía's values, in a clean copy of the repository, and
-nothing else. Then it runs her site's checks (lessons, translations, unit tests, a public build)
-and fails if anything of the original deployment (Lithuanian text, our name, operator, domain)
+nothing else. Then it runs her site's checks (lessons, translations, unit tests, a public build,
+and in a browser: text twice as big and the smallest phone, with nothing translated yet) and fails if anything of the original deployment (Lithuanian text, our name, operator, domain)
 shows up in the Spanish site. It is part of the gate, so these steps are checked on every change.
 
 ## The 10 minutes

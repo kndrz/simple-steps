@@ -9,7 +9,9 @@
  *      from the English template, npm run setup with Lucía's answers), and nothing else. Then the
  *      fork's own checks: lessons:check, i18n:status --strict, the unit tests and a public build, and
  *      that build: Spanish at the root, English under /en/, every lesson in English marked "not
- *      translated yet", Lithuanian kept in the tree but not built.
+ *      translated yet", Lithuanian kept in the tree but not built; and two of the gate's browser
+ *      tests on it (text twice as big, the first screen on the smallest phone), since only a new fork
+ *      shows that note on every lesson.
  *   2. on the same copy, the rest of the doc: every ```sh fork-option block (GitHub Pages without a
  *      domain, Lithuanian deleted), then the translator's work that "After the 10 minutes" describes
  *      in words (translate UI strings, publish every lesson and page but one of each, rewrite each
@@ -195,6 +197,26 @@ function build(name, extraEnv = {}) {
   console.log(`fork-test:   ${name}  ok`);
 }
 
+/**
+ * Screens only a new fork has: every lesson "not translated yet", a note in every list and on every
+ * step, which upstream's own pages never show. Two checks of the gate's browser tests (tests/e2e),
+ * on the fork's build: text twice as big cuts nothing off, and the first screen of every step on the
+ * smallest phone keeps its title, picture and first line above Back / Next.
+ */
+function layout(when) {
+  const grep = `text twice as big: nothing is cut off|phone 320x568, ${lang}: `;
+  try {
+    execFileSync(
+      process.execPath,
+      [join(root, 'node_modules/@playwright/test/cli.js'), 'test', '--config', 'tests/config/playwright.config.ts', '--grep', grep],
+      { cwd: work, env: { ...env, PW_PORT: '' }, stdio: ['ignore', 'pipe', 'pipe'] },
+    );
+  } catch (e) {
+    fail(`layout (${when}) fails in the fork (browser tests "${grep}"; they need Playwright's browsers):\n${tail(e, 60)}`);
+  }
+  console.log(`fork-test:   layout: text twice as big, first screen on a 320x568 phone (${when})  ok`);
+}
+
 const problems = [];
 const must = (ok, msg) => ok || problems.push(msg);
 const dist = join(work, 'dist');
@@ -321,6 +343,7 @@ must(
 );
 const terms = noLeaks(tenMinutes);
 if (problems.length) fail(`FAILED after the 10 minutes (${problems.length})\n${problems.slice(0, 50).join('\n')}`);
+layout('after the 10 minutes');
 
 // ============================================================ 2. The options, then the translator's work
 for (const block of options) runBlock(block);
@@ -559,5 +582,5 @@ must(!existsSync(join(work, 'dist-preview/sitemap.xml')), 'preview build has a s
 if (problems.length) fail(`FAILED (${problems.length})\n${problems.slice(0, 50).join('\n')}`);
 if (!keep) rmSync(work, { recursive: true, force: true });
 console.log(
-  `fork-test: OK (docs/FORKING.md word for word: ${steps.length} steps + ${options.length} options; lessons:check, i18n:status --strict, unit tests and a public build after each part; ${lang} at the root + en under /en/, then under ${base}; drafts and unverified lessons fall back or stay short; ${terms} original config strings and Lithuanian patterns absent)`,
+  `fork-test: OK (docs/FORKING.md word for word: ${steps.length} steps + ${options.length} options; lessons:check, i18n:status --strict, unit tests and a public build after each part; ${lang} at the root + en under /en/, then under ${base}; drafts and unverified lessons fall back or stay short; big text and a small phone fit while nothing is translated; ${terms} original config strings and Lithuanian patterns absent)`,
 );
