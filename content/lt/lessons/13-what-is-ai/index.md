@@ -126,8 +126,9 @@ steps:
     tip: 'Greitas būdas pasitikrinti: tą patį klausimą užduokite dar kartą naujame pokalbyje. Jei faktai skiriasi, bent vienas atsakymas klaidingas. Du vienodi atsakymai dar neįrodo, kad tai tiesa.'
   - title: Išbandykite DI tuo, ką gerai išmanote
     kind: do
+    open: https://chatgpt.com
     text: |
-      Atsidarykite DI programėlę. Paklauskite apie tai, ką gerai išmanote: savo darbą, savo miestą ar pomėgį.
+      Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę. Paklauskite apie tai, ką gerai išmanote: savo darbą, savo miestą ar pomėgį.
 
       Atsakymą perskaitykite lėtai. Kas teisinga? Ko trūksta? Kas klaidinga?
 

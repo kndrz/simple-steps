@@ -9,7 +9,7 @@
 # write them as your phone shows them. Use a first name that is common in your country.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: 4310e7927f6c}
+translatedFrom: {lang: lt, source: b1202a5b36ac}
 order: 7
 group: talk
 title: A message to family or friends with AI's help
@@ -41,8 +41,9 @@ explain:
 steps:
   - title: Say who the message is for and what it is about
     kind: do
+    open: https://chatgpt.com
     text: |
-      Open the AI app, as in [the first question lesson](lesson:05-first-ai-question). Write in your own words who the message is for and what you want to say. For example:
+      Press **Open chatgpt.com**, or open your AI app as in [the first question lesson](lesson:05-first-ai-question). Write in your own words who the message is for and what you want to say. For example:
 
       **Write a short, warm greeting for my sister Anna for her 50th birthday. She likes her garden.**
     image:

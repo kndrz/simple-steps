@@ -60,10 +60,11 @@ country:
 steps:
   - title: Atsidarykite „ChatGPT“
     kind: do
+    open: https://chatgpt.com
     text: |
       „ChatGPT“ – bendrovės „OpenAI“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
 
-      Naršyklės adreso eilutėje įrašykite **chatgpt.com** ir paspauskite klavišą „Enter“.
+      Paspauskite **Atidaryti chatgpt.com**: „ChatGPT“ atsivers naujame skirtuke.
     image:
       src: media/shared/chatgpt/open.svg
       alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta chatgpt.com. Po ja – „ChatGPT“ puslapis su teksto laukeliu klausimui.

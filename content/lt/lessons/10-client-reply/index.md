@@ -43,8 +43,9 @@ steps:
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant kliento žinutės, po ja atsirado meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
   - title: Įklijuokite ją į DI programėlę
     kind: do
+    open: https://chatgpt.com
     text: |
-      Atsidarykite DI programėlę, pavyzdžiui, ChatGPT ([kaip tai padaryti](lesson:05-first-ai-question)).
+      Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę ([kaip tai padaryti](lesson:05-first-ai-question)).
 
       Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**.
     image:

@@ -4,6 +4,7 @@
  * Pure functions: the caller says how to look at files, so tests need no disk.
  */
 import { goesAway, webAddresses } from './come-back.ts';
+import { openLink } from './open-link.ts';
 import type { Practice } from './practice';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
 
@@ -664,7 +665,7 @@ function checkKind(step: Step, s: { at: string; tryHere: boolean; drawing: strin
         : `public/${src} marks nothing: on a spot step the picture marks each sign to notice, with numbers when there are several`,
     );
   }
-  const unlabeled = s.drawing === undefined ? [] : unlabeledControls(step.text, s.drawing);
+  const unlabeled = s.drawing === undefined ? [] : unlabeledControls(withoutOpenKey(step), s.drawing);
   if (unlabeled.length >= 2) {
     add(
       'error',
@@ -743,6 +744,12 @@ function checkAway(step: Step, at: string, add: Add) {
       `write the web address ${written} in small letters, as the address bar shows it: the come-back card is found from it (docs/LESSONS.md#doing-it-on-the-same-device)`,
     );
   }
+}
+
+/** A step's text without the name of its "Open …" key: the key is on this website's page, not in the picture. */
+function withoutOpenKey(step: Step): string {
+  const link = openLink(step.open);
+  return link ? step.text.replace(new RegExp(`\\*\\*[^*]*${escapeRegExp(link.address)}[^*]*\\*\\*`, 'g'), '') : step.text;
 }
 
 /**

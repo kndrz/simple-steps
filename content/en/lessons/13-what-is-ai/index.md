@@ -11,7 +11,7 @@
 # Translating: the four app names in step 1 are examples. Keep the ones people in your country use.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: cd6165fe953c}
+translatedFrom: {lang: lt, source: f88cec5c3fec}
 countryChecked: [step 9 tip]
 order: 13
 group: ai
@@ -127,8 +127,9 @@ steps:
     tip: 'A quick test: ask the same question again in a new chat. If the facts differ, at least one answer is wrong. The same answer twice still does not prove it is right.'
   - title: Test it on something you know well
     kind: do
+    open: https://chatgpt.com
     text: |
-      Open an AI app. Ask about something you know well: your work, your town or your hobby.
+      Press **Open chatgpt.com**, or open another AI app. Ask about something you know well: your work, your town or your hobby.
 
       Read the answer slowly. What is right? What is missing? What is wrong?
 

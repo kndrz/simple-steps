@@ -57,10 +57,11 @@ country:
 steps:
   - title: Atsidarykite „Gemini“
     kind: do
+    open: https://gemini.google.com
     text: |
       „Gemini“ – bendrovės „Google“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
 
-      Naršyklės adreso eilutėje įrašykite **gemini.google.com** ir paspauskite klavišą „Enter“.
+      Paspauskite **Atidaryti gemini.google.com**: „Gemini“ atsivers naujame skirtuke.
     image:
       src: third-party/lt/17-gemini/1.webp
       alt: 'Naršyklės adreso eilutė su adresu gemini.google.com, ji apibrėžta. Po ja – „Gemini“ puslapis: viršuje dešinėje mygtukas „Prisijungti“, apačioje teksto laukelis klausimui.'

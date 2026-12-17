@@ -99,53 +99,54 @@ steps:
     kind: do
     only: [android]
     comeBack: true
+    open: https://lt.wikipedia.org
     text: |
-      Šią pamoką palikite atvertą, o užduotį darykite naujame skirtuke.
+      Kai kuriuose žingsniuose yra didelis mygtukas, pavyzdžiui, **Atidaryti lt.wikipedia.org**. Jis atveria svetainę naujame skirtuke. Ši pamoka lieka atverta.
 
-      Naršyklėje „Chrome“ paspauskite kvadratėlį su skaičiumi (1), tada **+** (2). Naujame skirtuke įrašykite adresą iš pamokos.
+      Norėdami grįžti, perbraukite nuo ekrano krašto (1) arba paspauskite telefono mygtuką „Atgal“.
 
-      Norėdami grįžti, paspauskite kvadratėlį (1), tada šios pamokos skirtuką (3).
+      Ten jau atvėrėte kitų puslapių? Paspauskite kvadratėlį su skaičiumi (2), tada šios pamokos skirtuką (3).
 
-      Programėlėje? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir atvertų programėlių sąraše (4) paspauskite naršyklę.
+      Programėlėje? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite naršyklę (4).
 
-      Pabandykite dabar: atverkite naują skirtuką ir grįžkite čia.
+      Pabandykite dabar: paspauskite **Atidaryti lt.wikipedia.org** ir grįžkite čia.
     image:
       src: media/shared/how-to-use/new-tab-android.svg
-      alt: 'Trys „Android“ telefonai. 1: pamoka „Chrome“, apibrėžtas kvadratėlis su skaičiumi. 2 ir 3: atverti skirtukai, mygtukas + ir pamokos skirtukas. 4: atvertų programėlių sąrašas, naršyklė su pamoka.'
+      alt: 'Trys „Android“ telefonai. 1: svetainė naujame skirtuke, rodyklė nuo ekrano krašto. 2: apibrėžtas kvadratėlis su skirtukų skaičiumi. 3: atverti skirtukai, apibrėžtas pamokos skirtukas. 4: atvertų programėlių sąrašas, naršyklė su pamoka.'
     tip: Naršyklėje „Samsung Internet“ skirtukų mygtukas – apačioje. Po ekranu trys mygtukai? Programėlių sąrašą atveria tas, kuris su kvadratu arba trimis brūkšniais.
   - title: Darykite tikrai tame pačiame telefone ar kompiuteryje
     kind: do
     only: [iphone]
     comeBack: true
+    open: https://lt.wikipedia.org
     text: |
-      Šią pamoką palikite atvertą, o užduotį darykite naujame skirtuke.
+      Kai kuriuose žingsniuose yra didelis mygtukas, pavyzdžiui, **Atidaryti lt.wikipedia.org**. Jis atveria svetainę naujame skirtuke. Ši pamoka lieka atverta.
 
-      Naršyklėje „Safari“ paspauskite skirtukų mygtuką – du kvadratėlius (1). Tada paspauskite **+** (2). Naujame skirtuke įrašykite adresą iš pamokos.
+      Norėdami grįžti, paspauskite ‹ apačioje kairėje (1).
 
-      Norėdami grįžti, paspauskite du kvadratėlius (1), tada šios pamokos skirtuką (3).
+      Ten jau atvėrėte kitų puslapių? Paspauskite skirtukų mygtuką – du kvadratėlius (2), tada šios pamokos skirtuką (3).
 
-      Programėlėje? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir atvertų programėlių sąraše (4) paspauskite „Safari“.
+      Programėlėje? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite „Safari“ (4).
 
-      Pabandykite dabar: atverkite naują skirtuką ir grįžkite čia.
+      Pabandykite dabar: paspauskite **Atidaryti lt.wikipedia.org** ir grįžkite čia.
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
-      alt: 'Trys „iPhone“ telefonai. 1: pamoka „Safari“, apibrėžti du kvadratėliai. 2 ir 3: atverti skirtukai, mygtukas + ir pamokos skirtukas. 4: atvertų programėlių sąrašas, „Safari“ su pamoka.'
+      alt: 'Trys „iPhone“ telefonai. 1: svetainė naujame skirtuke, apibrėžtas ‹ apačioje. 2: apibrėžti du kvadratėliai. 3: atverti skirtukai, apibrėžtas pamokos skirtukas. 4: atvertų programėlių sąrašas, „Safari“ su pamoka.'
     tip: Apačioje tik adresas ir **⋯**? Pirma paspauskite **⋯**, tada skirtukų mygtuką. Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
   - title: Darykite tikrai tame pačiame telefone ar kompiuteryje
     kind: do
     only: [windows, mac, chromebook]
     comeBack: true
+    open: https://lt.wikipedia.org
     text: |
-      Šią pamoką palikite atvertą, o užduotį darykite naujame skirtuke.
+      Kai kuriuose žingsniuose yra didelis mygtukas, pavyzdžiui, **Atidaryti lt.wikipedia.org**. Jis atveria svetainę naujame skirtuke, šalia šios pamokos skirtuko viršuje.
 
-      Paspauskite **+** už skirtukų naršyklės viršuje (1) arba paspauskite **Ctrl** + **T** („Mac“ kompiuteryje – **Cmd** + **T**). Naujame skirtuke įrašykite adresą iš pamokos.
+      Norėdami grįžti, paspauskite šios pamokos skirtuką (1).
 
-      Norėdami grįžti, paspauskite šios pamokos skirtuką (2).
-
-      Pabandykite dabar: atverkite naują skirtuką ir grįžkite čia.
+      Pabandykite dabar: paspauskite **Atidaryti lt.wikipedia.org** ir grįžkite čia.
     image:
       src: media/shared/how-to-use/new-tab-computer.svg
-      alt: 'Du naršyklės langai. 1: pamoka, apibrėžtas + už jos skirtuko. 2: atvertas naujas tuščias skirtukas, apibrėžtas pamokos skirtukas.'
+      alt: 'Du naršyklės langai. 1: svetainė naujame skirtuke, apibrėžtas pamokos skirtukas šalia jo. Rodyklė veda į antrą langą: vėl matoma pamoka.'
     tip: Darote kitoje programoje? Paspauskite naršyklę ekrano apačioje („Mac“ kompiuteryje – juostoje „Dock“). Pamoką taip pat galite atsispausdinti (**Įstrigote?**) arba skaityti kitame įrenginyje.
 ---
 Ši pamoka trumpa. Visos kitos pamokos veikia taip pat.

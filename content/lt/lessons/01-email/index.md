@@ -37,13 +37,14 @@ explain:
 steps:
   - title: Atidarykite „Gmail“ puslapį
     kind: do
+    open: https://gmail.com
     text: |
-      „Gmail“ – nemokamas bendrovės „Google“ el. paštas. Atidarykite naršyklę – programą, kuria naršote internete, pavyzdžiui, „Chrome“.
+      „Gmail“ – nemokamas bendrovės „Google“ el. paštas. Paspauskite **Atidaryti gmail.com**: naujame skirtuke atsivers „Google“ prisijungimo puslapis.
 
-      Adreso eilutėje įrašykite **gmail.com** (1) ir paspauskite klavišą „Enter“. Atsivėrusiame puslapyje paspauskite **Sukurti paskyrą** (2).
+      Jame paspauskite **Sukurti paskyrą** (1).
     image:
       src: third-party/lt/01-email/1.webp
-      alt: Naršyklės adreso eilutė su adresu gmail.com, pažymėta skaičiumi 1. Po ja – „Google“ prisijungimo puslapis. Rodyklė rodo į nuorodą „Sukurti paskyrą“, pažymėtą skaičiumi 2.
+      alt: „Google“ prisijungimo puslapis naujame skirtuke, viršuje jo adresas accounts.google.com. Rodyklė rodo į nuorodą „Sukurti paskyrą“, pažymėtą skaičiumi 1.
       credit: Gmail yra Google LLC prekių ženklas.
     tip: Jei „Google“ paklaus, kam skirta paskyra, pasirinkite **Asmeniniams tikslams**.
   - title: Įrašykite vardą ir pavardę

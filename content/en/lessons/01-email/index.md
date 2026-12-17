@@ -14,7 +14,7 @@
 #   language's letters there (for example ñ or ö).
 id: 01-email
 status: published
-translatedFrom: {lang: lt, source: 057b4423b9d0}
+translatedFrom: {lang: lt, source: 2fc84ff72f90}
 order: 1
 group: talk
 title: Create an email address
@@ -39,13 +39,14 @@ explain:
 steps:
   - title: Open the Gmail page
     kind: do
+    open: https://gmail.com
     text: |
-      Gmail is free email from the company Google. Open your browser: the program you use for the internet, for example Chrome.
+      Gmail is free email from the company Google. Press **Open gmail.com**: Google's sign-in page opens in a new tab.
 
-      In the address bar, type **gmail.com** (1) and press the Enter key. On the page that opens, press **Create account** (2).
+      There, press **Create account** (1).
     image:
       src: third-party/en/01-email/1.webp
-      alt: A browser bar with the address gmail.com, marked 1. Under it is Google's sign-in page. An arrow points at the link “Create account”, marked 2.
+      alt: Google's sign-in page in a new tab, its address accounts.google.com at the top. An arrow points at the link “Create account”, marked 1.
       credit: Gmail is a trademark of Google LLC.
     tip: If Google asks who the account is for, choose **For my personal use**.
   - title: Type your first and last name

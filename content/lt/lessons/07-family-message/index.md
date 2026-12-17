@@ -39,8 +39,9 @@ explain:
 steps:
   - title: Pasakykite, kam žinutė ir apie ką
     kind: do
+    open: https://chatgpt.com
     text: |
-      Atidarykite DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Parašykite savais žodžiais, kam žinutė ir ką norite pasakyti. Pavyzdžiui:
+      Paspauskite **Atidaryti chatgpt.com** arba atidarykite savo DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Parašykite savais žodžiais, kam žinutė ir ką norite pasakyti. Pavyzdžiui:
 
       **Parašyk trumpą, šiltą sveikinimą sesei Rasai 50-ojo gimtadienio proga. Ji mėgsta sodą.**
     image:

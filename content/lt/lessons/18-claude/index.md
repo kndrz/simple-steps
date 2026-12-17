@@ -63,10 +63,11 @@ country:
 steps:
   - title: Atsidarykite „Claude“
     kind: do
+    open: https://claude.ai
     text: |
       „Claude“ – bendrovės „Anthropic“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
 
-      Naršyklės adreso eilutėje įrašykite **claude.ai** ir paspauskite klavišą „Enter“.
+      Paspauskite **Atidaryti claude.ai**: „Claude“ atsivers naujame skirtuke.
     image:
       src: media/shared/claude/open.svg
       alt: 'Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta claude.ai. Po ja – „Claude“ prisijungimo puslapis: mygtukas jau turimai paskyrai, laukelis el. pašto adresui ir tamsus mygtukas.'

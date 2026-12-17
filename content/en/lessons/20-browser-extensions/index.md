@@ -23,7 +23,7 @@
 # pages above exist in most languages (add ?hl=<code> to the address). This lesson has no country facts.
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: c31285bf8a30}
+translatedFrom: {lang: lt, source: ae1d8b163ae5}
 order: 20
 group: internet
 reviewed: 2026-12-14
@@ -75,10 +75,11 @@ steps:
     warning: In 2026, fake “AI assistant” extensions were caught copying people's chats and emails. Hundreds of thousands of people had added them.
   - title: Open the store yourself
     kind: do
+    open: https://chromewebstore.google.com
     text: |
       Extensions for Chrome come from one place: the Chrome Web Store, which Google runs.
 
-      In the address bar, type **chromewebstore.google.com** and press the Enter key.
+      Press **Open chromewebstore.google.com**: the store opens in a new tab.
 
       Never add an extension from an advert or from an email. Never from a window that says you must install something.
     image:

@@ -12,7 +12,7 @@
 # say whether it needs an account, and keep the five steps.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: 8746275b0382, practice: 4094ceb2f7c6}
+translatedFrom: {lang: lt, source: b23607d0a85c, practice: 309929c8eb05}
 order: 5
 group: ai
 title: Your first question to AI
@@ -39,10 +39,11 @@ explain:
 steps:
   - title: Open ChatGPT
     kind: do
+    open: https://chatgpt.com
     text: |
       ChatGPT is one of the AI apps. To start, you need no account.
 
-      In the address bar of your browser, type **chatgpt.com** and press the Enter key.
+      First practise on the look-alike browser: type **chatgpt.com** in its address bar. Then press **Open chatgpt.com**: the real ChatGPT opens in a new tab.
     image:
       src: media/shared/chatgpt/open.svg
       alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.

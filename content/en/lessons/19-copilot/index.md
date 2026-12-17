@@ -34,7 +34,7 @@
 # see the screen, say what the button does and keep the English name next to it.
 id: 19-copilot
 status: published
-translatedFrom: {lang: lt, source: 4f362d415ddb}
+translatedFrom: {lang: lt, source: 144b9179aee9}
 countryChecked: [step 3 warning]
 unverified: the sign-in button, the menu of the plus sign and where the settings sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
@@ -68,10 +68,11 @@ country:
 steps:
   - title: Open Copilot
     kind: do
+    open: https://copilot.microsoft.com
     text: |
       Copilot is an AI app from the company Microsoft. You ask in plain words, and it answers in writing or aloud.
 
-      In the address bar of your browser, type **copilot.microsoft.com** and press the Enter key.
+      Press **Open copilot.microsoft.com**: Copilot opens in a new tab.
     image:
       src: media/shared/copilot/open.svg
       alt: A browser window. The address bar at the top shows copilot.microsoft.com and is circled. Under it is the Copilot page with a text field for a question at the bottom.
@@ -147,7 +148,7 @@ steps:
     text: |
       Copilot has no temporary chat. The closest thing is to ask without signing in.
 
-      Sign out in the profile menu: press your name (1), then the line for signing out (2). Or open copilot.microsoft.com in a private window of your browser.
+      Sign out in the profile menu: press your name (1), then the line for signing out (2). Or open Copilot in a private window of your browser.
 
       Then ask your question. Nothing is saved to an account, and Copilot does not adapt its answers to you.
     image:

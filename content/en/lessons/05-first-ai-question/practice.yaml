@@ -30,7 +30,7 @@ try:
         again: Type the address exactly as it is written, **chatgpt.com**, with a dot before **com**.
         hint: c, h, a, t, g, p, t, then a dot, then c, o, m. No spaces.
   done:
-    text: 'That is the way to any website. Now do it for real: in your own browser, type **chatgpt.com**.'
+    text: 'That is the way to any website. Now do it for real: press **Open chatgpt.com**.'
     show: chatgpt
 
 check:

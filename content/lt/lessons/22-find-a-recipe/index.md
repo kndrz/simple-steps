@@ -82,10 +82,11 @@ steps:
       Niekas, ką ten parašysite, neišeina iš šio puslapio.
   - title: Dabar tikrai
     kind: do
+    open: https://www.google.com
     text: |
-      Dabar padarykite tą patį savo telefone ar kompiuteryje:
+      Dabar padarykite tą patį tikroje paieškoje. Paspauskite **Atidaryti google.com**: ji atsivers naujame skirtuke.
 
-      - Atidarykite naršyklę ir paspauskite adreso eilutę (1).
+      - Naujame skirtuke paspauskite adreso eilutę (1).
       - Parašykite patiekalą, kurį norėtumėte pasigaminti šį vakarą.
       - Praleiskite rezultatus su užrašu **Remiama** arba **Reklama** (2).
       - Atidarykite du receptus ir išsirinkite tą, kuris labiau patinka.

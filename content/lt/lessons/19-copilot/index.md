@@ -69,10 +69,11 @@ country:
 steps:
   - title: Atsidarykite „Copilot“
     kind: do
+    open: https://copilot.microsoft.com
     text: |
       „Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
 
-      Naršyklės adreso eilutėje įrašykite **copilot.microsoft.com** ir paspauskite klavišą „Enter“.
+      Paspauskite **Atidaryti copilot.microsoft.com**: „Copilot“ atsivers naujame skirtuke.
     image:
       src: media/shared/copilot/open.svg
       alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta copilot.microsoft.com. Po ja – „Copilot“ puslapis su teksto laukeliu klausimui apačioje.
@@ -148,7 +149,7 @@ steps:
     text: |
       Laikino pokalbio „Copilot“ neturi. Artimiausias dalykas – klausti neprisijungus.
 
-      Atsijunkite profilio meniu: paspauskite savo vardą (1), tada atsijungimo eilutę (2). Arba atsidarykite copilot.microsoft.com privačiame naršyklės lange.
+      Atsijunkite profilio meniu: paspauskite savo vardą (1), tada atsijungimo eilutę (2). Arba atsidarykite „Copilot“ privačiame naršyklės lange.
 
       Tada užduokite klausimą. Niekas neišsaugoma paskyroje, ir „Copilot“ atsakymų jums nepritaiko.
     image:

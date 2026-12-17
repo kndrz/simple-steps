@@ -30,7 +30,7 @@ try:
         again: Parašykite adresą tiksliai taip, kaip parašyta, **chatgpt.com**, su tašku prieš **com**.
         hint: c, h, a, t, g, p, t, tada taškas, tada c, o, m. Be tarpų.
   done:
-    text: 'Taip atidaroma bet kuri svetainė. Dabar tikrai: savo naršyklėje įrašykite **chatgpt.com**.'
+    text: 'Taip atidaroma bet kuri svetainė. Dabar tikrai: paspauskite **Atidaryti chatgpt.com**.'
     show: chatgpt
 
 check:

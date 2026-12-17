@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: 132b1dfe4413}
+translatedFrom: {lang: lt, source: 9204ad29f20c}
 order: 8
 group: work
 title: "Photo of a broken part or an error code: ask AI what it is"
@@ -45,8 +45,9 @@ steps:
       alt: On the left a phone shows a blurred photo of a label, which is the wrong way. On the right the photo is sharp, the label is lit and fits in the picture.
   - title: Press the plus sign in the AI app
     kind: do
+    open: https://chatgpt.com
     text: |
-      Open an AI app such as ChatGPT. You have not used it yet? First read [the lesson about your first question](lesson:05-first-ai-question).
+      Press **Open chatgpt.com**, or open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
 
       Next to the text field, press the plus sign **+** (1). A menu opens above the field. Its first line is **Add photos & files** (2).
     image:

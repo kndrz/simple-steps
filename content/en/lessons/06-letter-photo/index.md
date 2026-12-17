@@ -9,7 +9,7 @@
 # report a scam (police, national cyber security centre) and the phone number.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: 79e17780b5ec}
+translatedFrom: {lang: lt, source: 0dde8a69e1cc}
 countryChecked: [step 6 tip]
 order: 6
 group: life
@@ -59,8 +59,9 @@ steps:
       alt: A phone held flat above a sheet of paper on a table. The whole sheet fits on the phone's screen. A sun shows that the place is bright.
   - title: Add the photo to your question
     kind: do
+    open: https://chatgpt.com
     text: |
-      Open the AI app, as in [the first question lesson](lesson:05-first-ai-question). Next to the text field, press the plus sign (**+**) (1), then **Add photos & files** (2).
+      Press **Open chatgpt.com**, or open your AI app as in [the first question lesson](lesson:05-first-ai-question). Next to the text field, press the plus sign (**+**) (1), then **Add photos & files** (2).
 
       Choose the photo you have just taken.
     image:

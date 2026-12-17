@@ -9,7 +9,8 @@
  * Any language: the browser and `hl=` follow --lang; things are found by Google's own field
  * names and by their place on the page, never by their words.
  *
- * Step 1 shows the page under a plain browser bar with the address the learner types (gmail.com).
+ * Step 1 shows the page the lesson's key "Open gmail.com" opens in a new tab, under a plain browser
+ * bar with the address that tab shows (Google sends gmail.com on to its sign-in page).
  *
  * Output: public/third-party/<lang>/01-email/<step>.webp (+ .license per file). The lesson must
  * add `credit:` (the trademark line) to every such picture; a unit test checks it.
@@ -19,8 +20,6 @@ import { addressName, testPerson } from './lib/people.ts';
 import type { Capture, ThirdParty } from './lib/session.ts';
 
 const google: ThirdParty = { owner: 'Google LLC', product: 'Google Account sign-up page' };
-/** What the lesson tells the learner to type; Google sends it on to its sign-in page. */
-const ADDRESS = 'gmail.com';
 const TIMEOUT = 20_000;
 
 /** Steps a script can reach, in order. When Google stops it, that step and the later ones keep what they have. */
@@ -63,18 +62,18 @@ export default async function capture(cap: Capture) {
   };
 
   const steps: Record<(typeof reachable)[number], () => Promise<void>> = {
-    // 1. What gmail.com opens for someone who is not logged in: the sign-in page with "Create account".
+    // 1. What the key "Open gmail.com" opens for someone who is not logged in: the sign-in page with
+    //    "Create account", under the address the new tab shows (Google's own, not ours).
     '1': async () => {
       await page.goto(`https://accounts.google.com/ServiceLogin?service=mail&hl=${hl}`);
       await settle(field('identifier'));
       // The only link or button on the page that leads to the sign-up pages.
       const create = page.locator('a[href*="signup" i], a[href*="lifecycle" i], button[jsname][type="button"]:not([aria-haspopup])');
       const visible = create.filter({ visible: true }).filter({ hasNotText: /^$/ });
-      // The learner types the address first (1), then presses the link (2): the picture shows both.
-      await cap.shot(page, '1', [{ target: (await visible.count()) ? visible.last() : next(page), arrow: 'left', badge: 2 }], {
+      await cap.shot(page, '1', [{ target: (await visible.count()) ? visible.last() : next(page), arrow: 'left', badge: 1 }], {
         thirdParty: google,
         scroll: false,
-        browser: { address: ADDRESS, mark: { badge: 1 } },
+        browser: { address: new URL(page.url()).hostname },
       });
     },
     // 2. First and last name, then Next.

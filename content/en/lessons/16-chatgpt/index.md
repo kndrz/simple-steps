@@ -26,7 +26,7 @@
 # button does and keep the English name next to it.
 id: 16-chatgpt
 status: published
-translatedFrom: {lang: lt, source: 2c5c9aa7285c}
+translatedFrom: {lang: lt, source: 0b0d3b3f6572}
 countryChecked: [step 3 warning]
 unverified: the sign-up buttons, what the sign-up asks for and the place of Temporary come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 16
@@ -60,10 +60,11 @@ country:
 steps:
   - title: Open ChatGPT
     kind: do
+    open: https://chatgpt.com
     text: |
       ChatGPT is an AI app from the company OpenAI. You ask in plain words, and it answers in writing or aloud.
 
-      In the address bar of your browser, type **chatgpt.com** and press the Enter key.
+      Press **Open chatgpt.com**: ChatGPT opens in a new tab.
     image:
       src: media/shared/chatgpt/open.svg
       alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.

@@ -1,7 +1,7 @@
 ---
 id: 09-quote-invoice
 status: published
-translatedFrom: {lang: lt, source: 2c62c08b4484}
+translatedFrom: {lang: lt, source: 98177f7cfa2e}
 countryChecked: [short 5, step 7 tip]
 order: 9
 group: work
@@ -47,8 +47,9 @@ steps:
       alt: 'A notepad with five lines: the work, the materials, the time, the price and the date. The lines are circled.'
   - title: Tell it to AI in your own words
     kind: do
+    open: https://chatgpt.com
     text: |
-      Open an AI app such as ChatGPT ([how to do that](lesson:05-first-ai-question)). Write everything in the text field, one thing after another. It does not have to be neat.
+      Press **Open chatgpt.com**, or open another AI app ([how to do that](lesson:05-first-ai-question)). Write everything in the text field, one thing after another. It does not have to be neat.
 
       For example: **Bathroom repair. Remove the old tiles, lay 12 square metres of new ones. My work costs 960 and takes 4 days. The client buys the tiles. I can start on 3 March.**
     image:

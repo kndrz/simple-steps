@@ -6,7 +6,7 @@
 # step 4, practice.yaml). Every picture is a drawing shared by all languages (media/shared/search/).
 id: 22-find-a-recipe
 status: published
-translatedFrom: {lang: lt, source: a4a11657b47a, practice: 06725afe0c7e}
+translatedFrom: {lang: lt, source: 3c9444813566, practice: 805013634a97}
 order: 22
 group: internet
 title: Find a recipe on the internet
@@ -83,10 +83,11 @@ steps:
       Nothing you type there leaves this page.
   - title: Do it for real
     kind: do
+    open: https://www.google.com
     text: |
-      Now do the same on your own phone or computer:
+      Now do the same in a real search. Press **Open google.com**: it opens in a new tab.
 
-      - Open your browser and press the address bar (1).
+      - In the new tab, press the address bar (1).
       - Type a recipe you would like to cook tonight.
       - Skip the results that say **Sponsored** or **Ad** (2).
       - Open two recipes and choose the one you like more.

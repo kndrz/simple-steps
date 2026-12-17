@@ -74,10 +74,11 @@ steps:
     warning: 2026 m. paaiškėjo, kad netikri „DI asistentų“ plėtiniai kopijavo žmonių pokalbius ir el. laiškus. Juos buvo įsidiegę šimtai tūkstančių žmonių.
   - title: Parduotuvę atidarykite patys
     kind: do
+    open: https://chromewebstore.google.com
     text: |
       „Chrome“ plėtiniai gaunami vienoje vietoje – „Chrome“ internetinėje parduotuvėje. Ją valdo „Google“.
 
-      Adreso eilutėje įrašykite **chromewebstore.google.com** ir paspauskite klavišą „Enter“.
+      Paspauskite **Atidaryti chromewebstore.google.com**: parduotuvė atsivers naujame skirtuke.
 
       Niekada nediekite plėtinio iš reklamos ar iš el. laiško. Taip pat nediekite iš lango, kuris sako, kad privalote ką nors įsidiegti.
     image:

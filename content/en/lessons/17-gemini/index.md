@@ -24,7 +24,7 @@
 # Write each bold button name as your language's page shows it.
 id: 17-gemini
 status: published
-translatedFrom: {lang: lt, source: 6cf3f808424e}
+translatedFrom: {lang: lt, source: 13b9c11a9a0b}
 countryChecked: [step 3 warning]
 order: 17
 group: ai
@@ -57,10 +57,11 @@ country:
 steps:
   - title: Open Gemini
     kind: do
+    open: https://gemini.google.com
     text: |
       Gemini is an AI app from the company Google. You ask in plain words, and it answers in writing or aloud.
 
-      In the address bar of your browser, type **gemini.google.com** and press the Enter key.
+      Press **Open gemini.google.com**: Gemini opens in a new tab.
     image:
       src: third-party/en/17-gemini/1.webp
       alt: 'A browser bar with the address gemini.google.com, circled. Under it is the Gemini page: a Sign in button at the top right and a text field for a question at the bottom.'

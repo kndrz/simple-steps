@@ -1,8 +1,9 @@
 /**
  * "Do it for real, then come back" (src/lib/come-back.ts): which step shows the come-back card is
  * read from the step's data, and the lesson checks make sure the reading finds every web address.
- * On the real lessons: a lesson that sends the learner to an address gets the card at or before
- * that step, lesson 0 (the way back) never does, and every language has the step the card links to.
+ * On the real lessons: a step that sends the learner to a website opens it with its "Open …" key in
+ * a new tab (no card then), lesson 0 (the way back) never shows the card, and every language has
+ * the step the card links to.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -122,14 +123,12 @@ describe('the real lessons', () => {
       }));
     const lessons = written.filter((l) => (l.data.status ?? 'published') === 'published' && !l.data.draft);
 
-    it(`${lang}: every step that names a web address gets the card at or before it`, () => {
+    it(`${lang}: every step to do that names a web address opens it with its key, in a new tab`, () => {
       const missed: string[] = [];
       for (const l of lessons) {
-        if (l.data.steps.some((s) => s.comeBack)) continue;
-        const card = comeBackStep(l.data.steps);
         l.data.steps.forEach((s, i) => {
-          if (s.kind !== 'do' || !webAddresses(s.text.toLowerCase()).length) return;
-          if (card === undefined || card > i + 1) missed.push(`${l.id} step ${i + 1} (card: ${card ?? 'none'})`);
+          if (s.kind !== 'do' || !webAddresses(s.text.toLowerCase().replace(/\]\([^)]*\)/g, ']')).length) return;
+          if (s.open === undefined) missed.push(`${l.id} step ${i + 1}`);
         });
       }
       expect(missed).toEqual([]);
@@ -150,19 +149,14 @@ describe('the real lessons', () => {
       expect(comeBackStep(home.steps, true)).toBeUndefined();
     });
 
-    it(`${lang}: the lessons from the review show the card on their first step to do (a Try it practice stays here)`, () => {
-      const first = (id: string) => {
-        const l = lessons.find((x) => x.id === id);
-        const practice = `${dir}/${id}/practice.yaml`;
-        const tryStep = existsSync(practice) ? (parse(readFileSync(practice, 'utf8'))?.try?.step as number | undefined) : undefined;
-        return l
-          ? [comeBackStep(l.data.steps), l.data.steps.findIndex((s, i) => s.kind === 'do' && (i + 1 !== tryStep || goesAway(s))) + 1]
-          : [undefined, undefined];
-      };
+    it(`${lang}: the lessons from the review open the website with the key on their first step that goes out, and show no card`, () => {
+      // Real-user feedback (2026-12-17): learners typed the address into the lesson's own address bar.
       for (const id of ['01-email', '05-first-ai-question', '07-family-message', '22-find-a-recipe']) {
-        const [card, firstDo] = first(id);
-        if (firstDo === undefined) continue; // a fork without this lesson
-        expect(card, id).toBe(firstDo);
+        const l = lessons.find((x) => x.id === id);
+        if (!l) continue; // a fork without this lesson
+        const out = l.data.steps.find(goesAway);
+        expect(out?.open, id).toBeDefined();
+        expect(comeBackStep(l.data.steps), id).toBeUndefined();
       }
     });
   }

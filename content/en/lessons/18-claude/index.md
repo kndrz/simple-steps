@@ -33,7 +33,7 @@
 # paragraph of the introduction to say so.
 id: 18-claude
 status: published
-translatedFrom: {lang: lt, source: 6699748727a3}
+translatedFrom: {lang: lt, source: 9c612f0ffddb}
 countryChecked: [step 3 warning]
 unverified: the words on the sign-up buttons come from Anthropic's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 18
@@ -67,10 +67,11 @@ country:
 steps:
   - title: Open Claude
     kind: do
+    open: https://claude.ai
     text: |
       Claude is an AI app from the company Anthropic. You ask in plain words, and it answers in writing or aloud.
 
-      In the address bar of your browser, type **claude.ai** and press the Enter key.
+      Press **Open claude.ai**: Claude opens in a new tab.
     image:
       src: media/shared/claude/open.svg
       alt: 'A browser window. The address bar at the top shows claude.ai and is circled. Under it is the Claude sign-in page: a button for an account you have, a field for an email address and a dark button.'
