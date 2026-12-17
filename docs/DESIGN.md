@@ -740,6 +740,17 @@ now runs 1, 2, 3 (rule `numbers`). My progress starts with "Continue where you s
 started, finished, not started. Home offers a first question to AI above its title (`featured:`).
 <img src="review/review-round-4-2026-12-17.webp" alt="Nine phone screens, before with a grey frame, after with an amber one. Step 1 of the email lesson: the card Keep this lesson open was not on the first screen, now it stands under the title. Lesson 0 step 8: one drawing of three generic phones before; after, Chrome on Android with its square of tabs and Safari on an iPhone with its two squares, each numbered 1 to 4. My progress: before a list of lessons, after the key Continue where you stopped with the lesson and step, then the started lessons. Home in English: after, a short link Jump straight in: Your first question to AI above the headline, Start here still on the first screen." width="800">
 
+**The learner never leaves the lesson tab (2026-12-17, a real learner's report):** a card said
+"open google", the learner typed **google.com** into the lesson's own address bar, and the lesson
+was gone. Now a step that sends the learner to a website has the key "Open google.com" under its
+title: the site opens in a new tab, and one line says how to come back on this device. The come-back
+card is left for other apps; typing an address is practised only on a Try it screen (rule `open`).
+Lesson 0's way back is built around the key and Back, with the tabs as the fallback. The key, its
+way back and the picture fit the first screen of every phone (fold test). A recording of the flow
+on a phone: [open-key-flow-2026-12-17.mp4](review/open-key-flow-2026-12-17.mp4) (16 s; a
+stand-in page plays the website).
+<img src="review/open-key-2026-12-17.webp" alt="Six pairs of phone screens in Lithuanian, before with a grey frame, after with an amber one. Lesson 1 step 1 and lesson 22 step 7: before, the card Keep this lesson open filled the first screen; after, the key Open gmail.com or Open google.com stands under the title with one line on how to come back, then the picture. Lesson 5 step 1: before, the card pushed the Try it practice down; after, the practice starts right under the title. Lesson 0 step 8 on Android and on an iPhone: after, the key Open lt.wikipedia.org and a drawing numbered 1 to 4 for Back, the tabs, the lesson's tab and the app list. Lesson 22 step 2, about the address bar, is unchanged." width="800">
+
 ## Library candidates (reusable patterns from this project)
 
 - **Atkinson Hyperlegible Next** (Braille Institute, OFL-1.1, `@fontsource-variable/atkinson-hyperlegible-next` 5.3.1,
