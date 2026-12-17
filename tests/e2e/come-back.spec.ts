@@ -1,6 +1,6 @@
 /**
  * "Do it for real, then come back" (src/lib/come-back.ts): the first step of a lesson that sends the
- * learner to another website or app shows a card once, "Keep this lesson open", with a link to the
+ * learner to another website or app shows a card once, under its title, "Keep this lesson open", with a link to the
  * step of lesson 0 that shows the new tab and the way back. "Got it" closes it on this device for
  * good; the lesson that teaches the way back never shows it.
  */
@@ -24,13 +24,27 @@ test('come-back card: once on the step that sends the learner away, closed for g
   await expect(card).toBeVisible();
   await expect(card).toContainText(t('comeBack.title'));
   await expect(card.getByRole('link', { name: t('comeBack.how') })).toHaveAttribute('href', new RegExp(`/lessons/${guide}/\\d+/$`));
-  // Below the step text: the first line of what to do stays the first thing to read.
-  const text = await page.locator('.step-text').boundingBox();
-  expect((await card.boundingBox())!.y).toBeGreaterThan(text!.y);
+  // Under the title, above the picture and the step text: read before "type gmail.com in the
+  // address bar", so the address does not go into this lesson's own address bar.
+  const box = (await card.boundingBox())!;
+  expect(box.y).toBeGreaterThanOrEqual((await page.locator('.player-head h1').boundingBox())!.y);
+  expect(box.y + box.height).toBeLessThanOrEqual((await page.locator('.step-text').boundingBox())!.y);
+  // One column (a phone): the picture comes after it. Wide screens have the picture beside it.
+  const media = await page.locator('.player-media').first().boundingBox();
+  if (media && media.x < box.x + box.width && box.x < media.x + media.width) expect(box.y + box.height).toBeLessThanOrEqual(media.y);
 
-  await card.getByRole('button', { name: t('comeBack.close') }).click();
+  const close = card.getByRole('button', { name: t('comeBack.close') });
+  await close.scrollIntoViewIfNeeded();
+  const before = await page.evaluate(() => window.scrollY);
+  await close.click();
   await expect(card).toBeHidden();
-  await expect(page.locator('#did-it')).toBeFocused();
+  // The focus goes to what followed the card (the picture's key), not down past the text.
+  const focused = page.locator(':focus');
+  await expect(focused).toHaveCount(1);
+  expect(await focused.evaluate((el) => !!el.closest('.player-media, .player-body, .player-nav'))).toBe(true);
+  await expect(focused).toBeInViewport();
+  // The page does not move down to it, past the start of the step text.
+  expect(await page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(before + 1);
   await page.reload();
   await expect(page.locator('[data-come-back]')).toBeHidden();
   await page.goto(second);

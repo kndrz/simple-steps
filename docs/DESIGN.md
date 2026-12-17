@@ -219,7 +219,8 @@ word next to them is the name.
   marks 140px and a whole picture or clip 120px (`src/scripts/fit.ts`). A short phone also sets the
   parts above the picture closer, the title smaller, and leaves "Step 3 of 8" to the stones (screen
   readers still hear it). The trademark line of a step's picture stands under the step's text, so
-  the text starts right under the picture.
+  the text starts right under the picture. A step that shows the come-back card (below) has the
+  card there instead of part of the picture, until the learner closes it.
 - **Sizes and languages it must hold** (`tests/e2e/fold.spec.ts`): every step of every lesson in
   every language at 320 × 568, 360 × 740, 375 × 667, 393 × 727 and 412 × 915, and once more at
   360 × 740 in a made-up language whose words are 40% longer than English (the test makes it from
@@ -260,11 +261,16 @@ word next to them is the name.
 - **Come-back card.** Most lessons send the learner to another website or app, often on the phone
   they read the lesson on: typed into the lesson's own address bar, the address takes the lesson
   away. On the first of the learner's steps that sends them out (found from the step's data,
-  `src/lib/come-back.ts`), a framed card under the step text says "Doing it on this phone or
-  computer? Keep this lesson open: do it in a new tab or in the app, then come back here.", with a
-  key to the step of lesson 0 that shows the new tab and the way back, and "Got it". "Got it" closes
-  it on this device for good (`<siteId>:come-back:v1`). Under the text, so the first line of what
-  to do stays first; never in lesson 0; hidden without JavaScript (`tests/e2e/come-back.spec.ts`).
+  `src/lib/come-back.ts`), a framed card right under the step's title says "Doing it on this phone
+  or computer? Keep this lesson open: do it in a new tab or in the app, then come back here.", with
+  a key to the step of lesson 0 that shows the new tab and the way back, and "Got it". "Got it"
+  closes it on this device for good (`<siteId>:come-back:v1`). Above the picture and the text, so
+  it is read before "type **gmail.com** in the address bar" (under the text it was two screens
+  down, and learners typed the address into the lesson's own address bar). On a phone it takes the
+  place of part of the picture: the picture shrinks as far as it may, and the card's title stands
+  on the first screen at every phone size, in every language (`tests/e2e/fold.spec.ts`). Closed,
+  the picture takes its room back and the focus goes to it. Never in lesson 0; hidden without
+  JavaScript (`tests/e2e/come-back.spec.ts`).
 - "Stuck?" opens a sheet over the step: send this step to a helper (the device's own share sheet,
   or the link is copied), print the whole lesson, go back to the step. Without JavaScript it is a
   plain section at the end of the page.

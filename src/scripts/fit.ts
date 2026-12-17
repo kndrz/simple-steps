@@ -2,6 +2,8 @@
  * The first screen of a step (docs/DESIGN.md, "Lesson player"; tests/e2e/fold.spec.ts).
  * - Any screen, any language: the top keys and Back / Next keep one row each (src/scripts/squeeze.ts).
  * - Phone: the title, the picture and the first line of the text, all above the Back / Next keys.
+ *   On a step with the come-back card (under the title), the card takes the place of part of the
+ *   picture: the picture shrinks as far as it may, and gets its room back when the card closes.
  *   The picture gives way: when the first line would be under the keys, the picture gets just that
  *   much smaller (never below 160px; less on a short phone, see minPicture). Only while the keys
  *   are stuck to the bottom of a one-column screen; the CSS cap (player.css) is what a browser
@@ -12,6 +14,7 @@
  *   under them moves down, whole, below their top edge; the main key ("I did it, next") ticks too.
  */
 import { type Crop, windowAround } from '../lib/crop';
+import { LAYOUT_CHANGED } from './come-back';
 import { squeezeRows } from './squeeze';
 
 /**
@@ -112,6 +115,8 @@ export function initFit() {
 
   refit();
   void document.fonts?.ready.then(refit);
+  // The come-back card above the picture closed: the picture takes its room back.
+  document.addEventListener(LAYOUT_CHANGED, refit);
   let width = window.innerWidth;
   let height = window.innerHeight;
   window.addEventListener('resize', () => {

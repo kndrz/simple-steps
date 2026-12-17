@@ -7,6 +7,9 @@
  * Every step of every lesson in every language, on five phones from the first iPhone SE (320 × 568)
  * up, so a new lesson, a longer title or a longer language can't break it; and once more in a
  * made-up language whose words are 40% longer (what a German or Finnish fork brings).
+ * A step that sends the learner away shows the come-back card under its title (src/lib/come-back.ts):
+ * there the card is on the first screen, read before the step's text; once closed, the step's own
+ * first screen is checked as on any other step.
  */
 import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
@@ -22,6 +25,10 @@ const pages = builtPages();
 /** Every step page (lessons/<id>/<n>/, lessons/<id>/<device>/<n>/) of one language. */
 const stepsOf = (l: string) => pages.filter((p) => /lessons\/[^/]+\/(?:[^/]+\/)?\d+\/$/.test(p)).filter(inLocale(l));
 const html = (p: string) => `dist/${p}index.html`;
+/** True when the step's page has the come-back card (it shows until the learner closes it). */
+const hasCard = (p: string) => readFileSync(html(p), 'utf8').includes('data-come-back');
+/** localStorage: the come-back card was closed with "Got it" (src/scripts/come-back.ts). */
+const cardKey = `${config.siteId}:come-back:v1`;
 /** Time for a test that opens `n` pages: 3s a page (a busy machine), at least a minute. */
 const timeFor = (n: number) => 60_000 + n * 3_000;
 /** A UI string in the language of a page. */
@@ -78,6 +85,8 @@ async function measure(page: Page, path: string) {
       task: tryBlock ? firstLine(tryBlock.querySelector('[data-try-ask]')) : null,
       screen: tryBlock ? box(tryBlock.querySelector('[data-try-screen]')) : null,
       tick: box(document.querySelector('[data-did-it]')),
+      card: box(document.querySelector('[data-come-back]:not([hidden])')),
+      cardTitle: firstLine(document.querySelector('[data-come-back]:not([hidden]) .come-back-title')),
       barOneRow: oneRow('.player-bar'),
       navOneRow: oneRow('.player-nav'),
       // Every key whole: its words do not spill out of it.
@@ -102,7 +111,12 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
   if (m.nav.height > 80) wrong(`the bar with Back / Next is ${m.nav.height}px tall`);
   if (!m.keysWhole) wrong('the words of a key spill out of it');
   if (m.h1.top < 0 || m.h1.bottom > keys) wrong(`title at ${m.h1.top}-${m.h1.bottom}`);
-  if (m.screen || m.task) {
+  if (m.card) {
+    // The come-back card: under the title, its own title line above the keys. It takes the place of
+    // the picture and the text on this screen; they are checked with the card closed.
+    if (m.card.top < m.h1.bottom) wrong(`the come-back card starts at ${m.card.top}, above the end of the title`);
+    if (!m.cardTitle || m.cardTitle.bottom > keys) wrong(`the come-back card's title ends at ${m.cardTitle?.bottom}`);
+  } else if (m.screen || m.task) {
     // "Try it": the task, then the top of the practice screen, right under the title.
     if (!m.task || m.task.bottom > keys) wrong(`task line ends at ${m.task?.bottom}`);
     if (!m.screen || m.screen.top + 48 > keys) wrong(`practice screen starts at ${m.screen?.top}`);
@@ -115,17 +129,34 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
   return misses;
 }
 
+/**
+ * Every step of a list on this phone. A step with the come-back card twice: as a learner sees it
+ * first (the card on the first screen) and after "Got it" (the step's own first screen).
+ */
+async function firstScreens(page: Page, paths: string[]): Promise<string[]> {
+  const misses: string[] = [];
+  for (const path of paths) {
+    misses.push(...(await firstScreen(page, path)));
+    if (!hasCard(path)) continue;
+    const shown = await page.locator('[data-come-back]').isVisible();
+    if (!shown) misses.push(`${path}: the come-back card does not show`);
+    await page.evaluate((key) => localStorage.setItem(key, 'closed'), cardKey);
+    misses.push(...(await firstScreen(page, path)).map((m) => `${m} [card closed]`));
+    await page.evaluate((key) => localStorage.removeItem(key), cardKey);
+  }
+  return misses;
+}
+
 for (const size of PHONES) {
   for (const l of locales) {
     test(`phone ${size.width}x${size.height}, ${l}: title, picture or practice and the first line above Back / Next`, async ({
       page,
     }, info) => {
       test.skip(info.project.name !== 'phone', 'phone sizes');
-      test.setTimeout(timeFor(stepsOf(l).length));
+      const paths = stepsOf(l);
+      test.setTimeout(timeFor(paths.length + paths.filter(hasCard).length));
       await page.setViewportSize(size);
-      const misses: string[] = [];
-      for (const path of stepsOf(l)) misses.push(...(await firstScreen(page, path)));
-      expect(misses).toEqual([]);
+      expect(await firstScreens(page, paths)).toEqual([]);
     });
   }
 }
@@ -184,10 +215,12 @@ function stretcher(file: string): (html: string) => string {
       .replace(/="([^"]+)"/g, (_, value: string) => `="${swap(value)}"`);
 }
 
-test('a language with 40% longer words (360x740): the same first screen, the keys still in one row each', async ({ page }, info) => {
+test('a language with 40% longer words (360x740): the same first screen, the keys still in one row each, the come-back card in it', async ({
+  page,
+}, info) => {
   test.skip(info.project.name !== 'phone', 'phone size');
   test.skip(!locales.includes('en'), 'the made-up language is made from English');
-  test.setTimeout(timeFor(stepsOf('en').length));
+  test.setTimeout(timeFor(stepsOf('en').length + stepsOf('en').filter(hasCard).length));
   const stretch = stretcher('locales/en.json');
   await page.route('**/*', async (route) => {
     if (route.request().resourceType() !== 'document') return route.continue();
@@ -199,9 +232,7 @@ test('a language with 40% longer words (360x740): the same first screen, the key
   // The texts did change: the key for the lessons list says its longer word.
   await page.goto(paths[0]!);
   await expect(page.locator('.player-bar .key-label').first()).toHaveText(stretched(say('en', 'nav.lessons')));
-  const misses: string[] = [];
-  for (const path of paths) misses.push(...(await firstScreen(page, path)));
-  expect(misses).toEqual([]);
+  expect(await firstScreens(page, paths)).toEqual([]);
 });
 
 test('home on every phone and in every language: the title and the main key ("Start here") on the first screen', async ({ page }, info) => {

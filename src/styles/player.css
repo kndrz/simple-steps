@@ -381,7 +381,9 @@ html.has-bottom-keys {
 }
 
 /* ---- The come-back card: keep the lesson open, do it in a new tab (src/scripts/come-back.ts).
-   A frame like a printed note, with its own keys; [hidden] until the script shows it. ---- */
+   A frame like a printed note, with its own keys; [hidden] until the script shows it. It stands
+   under the step's title, before the picture: on a phone it takes the place of part of the
+   picture, so it is on the first screen (tests/e2e/fold.spec.ts). ---- */
 .come-back {
   margin: 0 0 var(--s-4);
   padding: var(--s-3) var(--s-4);
@@ -747,6 +749,26 @@ html.has-bottom-keys {
     min-height: 2.2rem;
     padding: 0.1rem var(--s-1);
     gap: 0.35em;
+  }
+  /* The come-back card, tight: its title, its line and its two keys take as little of the first
+     screen as they can; the keys share a row when their words fit. */
+  .come-back {
+    margin-bottom: var(--s-3);
+    padding: var(--s-2) var(--s-3);
+    line-height: 1.4;
+  }
+  .come-back p {
+    margin-bottom: var(--s-1);
+  }
+  .come-back-keys {
+    gap: var(--s-2);
+    margin-top: var(--s-2);
+  }
+  .come-back-keys .button {
+    min-height: 2.8rem;
+    padding: 0.2rem 0.7rem;
+    font-size: var(--t-body);
+    line-height: 1.2;
   }
   /* Back / Next: 64px keys in a bar no taller than 80px. A long "I did it, next" takes two lines
      inside its key; Back keeps only its arrow when even that does not fit (squeeze.ts). */

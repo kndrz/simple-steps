@@ -72,8 +72,9 @@ const forward = after === undefined ? t('player.finish') : t('player.next');
 /**
  * "Do it for real, then come back" (src/lib/come-back.ts): on the first step of the learner's steps
  * that sends them to another website or app, a card says to keep the lesson open and links to the
- * step that shows how. Shown by src/scripts/come-back.ts until the learner closes it, never in the
- * lesson that teaches the way back.
+ * step that shows how. It stands under the title, before the picture and the text, so it is read
+ * before the step's first order. Shown by src/scripts/come-back.ts until the learner closes it,
+ * never in the lesson that teaches the way back.
  */
 const isHome = lesson.data.steps.some((s) => s.comeBack);
 const comeBack = comeBackStep(list.map((k) => lesson.data.steps[k - 1]!), isHome) === position;
@@ -109,6 +110,29 @@ const comeBackHow = comeBack ? await comeBackFor(lang) : undefined;
           <Stones total={total} current={position} steps={list} />
         </div>
         <h1>{f(step.title)}</h1>
+        {/* Right under the title, before the picture and the text: read before the step says "type
+             gmail.com in the address bar", so nobody types it into this lesson's own address bar. */}
+        {
+          comeBack && (
+            <div class="come-back" role="note" aria-labelledby="come-back-title" lang={labelLang} data-come-back hidden>
+              <p class="come-back-title" id="come-back-title">
+                <AppWindowPlus class="icon" />
+                <span>{t('comeBack.title')}</span>
+              </p>
+              <p>{t('comeBack.text')}</p>
+              <p class="come-back-keys">
+                {comeBackHow && (
+                  <a class="button button-secondary" href={comeBackHow.href} data-come-back-how>
+                    {t('comeBack.how')}
+                  </a>
+                )}
+                <button type="button" class="button button-secondary" data-come-back-close>
+                  {t('comeBack.close')}
+                </button>
+              </p>
+            </div>
+          )
+        }
       </div>
 
       {
@@ -131,27 +155,6 @@ const comeBackHow = comeBack ? await comeBackFor(lang) : undefined;
       <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
       {/* After the text, not above it: on a small phone its first line stays above Back / Next. */}
       {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
-      {
-        comeBack && (
-          <div class="come-back" role="note" aria-labelledby="come-back-title" lang={labelLang} data-come-back hidden>
-            <p class="come-back-title" id="come-back-title">
-              <AppWindowPlus class="icon" />
-              <span>{t('comeBack.title')}</span>
-            </p>
-            <p>{t('comeBack.text')}</p>
-            <p class="come-back-keys">
-              {comeBackHow && (
-                <a class="button button-secondary" href={comeBackHow.href} data-come-back-how>
-                  {t('comeBack.how')}
-                </a>
-              )}
-              <button type="button" class="button button-secondary" data-come-back-close>
-                {t('comeBack.close')}
-              </button>
-            </p>
-          </div>
-        )
-      }
       {figureFirst && step.image?.credit && <p class="figure-credit" lang={lesson.lang}>{f(step.image.credit)}</p>}
       {
         shown && !figureFirst && (

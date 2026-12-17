@@ -1,10 +1,23 @@
 /**
  * The come-back card (src/components/Player.astro, src/lib/come-back.ts): "Doing it on this phone
- * or computer? Keep this lesson open". It waits hidden in the page and shows until the learner
- * presses "Got it"; from then on this device never shows it again. Without JavaScript it stays
- * hidden (lesson 0 teaches the same).
+ * or computer? Keep this lesson open", under the step's title. It waits hidden in the page and
+ * shows until the learner presses "Got it"; from then on this device never shows it again. Without
+ * JavaScript it stays hidden (lesson 0 teaches the same).
  */
 import { clientSettings } from '../lib/progress';
+
+/** Sent on the document when a part above the picture comes or goes: the picture is fitted again. */
+export const LAYOUT_CHANGED = 'player:layout';
+
+/** What follows the card, in reading order: the first of these on the page takes the focus. */
+const AFTER_CARD = [
+  '.player-media a[href]',
+  '.player-media button',
+  '.player-media input',
+  '.player-body a[href]',
+  '[data-did-it] input',
+  '.player-nav [rel="next"]',
+].join(', ');
 
 /** localStorage: "closed" once the learner pressed "Got it" (docs/ROPA.md, the privacy page). */
 export const comeBackKey = () => `${clientSettings().siteId}:come-back:v1`;
@@ -28,7 +41,13 @@ export function initComeBack(root: ParentNode = document) {
       /* private mode: it shows again next time */
     }
     card.hidden = true;
-    // The key that had the focus is gone: the focus moves on to what follows, the tick.
-    root.querySelector<HTMLElement>('[data-did-it] input, .player-nav [rel="next"]')?.focus();
+    // The picture takes back the room the card had (src/scripts/fit.ts).
+    document.dispatchEvent(new Event(LAYOUT_CHANGED));
+    // The key that had the focus is gone: the focus moves on to what follows the card, the picture
+    // (or the practice screen, a link of the text, the tick). When its top is on the screen the page
+    // stays where it is, so it does not jump past the start of the text.
+    const next = root.querySelector<HTMLElement>(AFTER_CARD);
+    const top = next?.getBoundingClientRect().top ?? -1;
+    next?.focus({ preventScroll: top >= 0 && top < window.innerHeight });
   });
 }
