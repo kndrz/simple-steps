@@ -14,7 +14,7 @@ try:
   tasks:
     - do: tap
       target: address
-      ask: Press the address bar at the top of the window.
+      ask: Press the address bar in the picture below.
       feedback:
         right: The address bar is ready for typing.
         again: The address bar is the long field at the very top, between the arrows and the dots.

@@ -14,7 +14,7 @@ try:
   tasks:
     - do: tap
       target: address
-      ask: Paspauskite adreso eilutę lango viršuje.
+      ask: Paspauskite adreso eilutę paveikslėlyje žemiau.
       feedback:
         right: Adreso eilutė paruošta rašyti.
         again: Adreso eilutė – ilgas laukelis pačiame viršuje, tarp rodyklių ir taškų.
