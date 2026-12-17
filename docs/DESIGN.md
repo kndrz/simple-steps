@@ -24,7 +24,7 @@ Big text and big keys stay: they help everyone, and they are never mentioned as 
 
 | Idea | Rule | Why |
 |---|---|---|
-| **The marker** | Amber is used for one thing per screen: the key to press next. It also marks "you are here" (current stone, current menu item, current learner). Nothing else is amber. | Like a highlighter on a paper manual: the eye finds the next action without reading. |
+| **The marker** | Amber is used for one thing per screen: the key to press next. It also marks "you are here" (current stone, current menu item, current learner). Nothing else is amber. On a step with "Open gmail.com" that key is the amber one until it is pressed; then "I did it, next" takes the amber back. | Like a highlighter on a paper manual: the eye finds the next action without reading. |
 | **Keys** | Everything you can press has a dark outline and a thick bottom edge, and sinks when pressed. Nothing else has them. | One sign for "this can be pressed", learned once on the first screen. No hover is needed to find out. |
 | **Stones** | Steps are a path of round stones: ticked "I did it" = green with a tick, passed (read, or skipped) = full grey, now = bigger, amber, with the number, not seen yet = hollow. Always next to the words "Step 3 of 8". | Shows how far it is without a percentage, and never by colour alone. A tick only where the learner ticked: opened on step 6, steps 1 to 5 are hollow. |
 
@@ -262,18 +262,38 @@ word next to them is the name.
   [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)) has a big key right under its title with
   the real address on it, "Open gmail.com" and the new-tab icon. It opens the site in a new tab
   (`target="_blank" rel="noopener"`), so the lesson keeps its tab and nobody types an address into
-  the lesson's own address bar. Under it, one line says how to come back on this device: Android
-  "swipe in from the edge or use the back key", iPhone "press ‹ at the bottom left", a computer
-  "this lesson stays in its tab at the top" (the step's device, else the browser's; without
-  JavaScript "this lesson stays open"). Back on the site's first page closes its tab in Chrome and
-  Safari on a phone, and the lesson is there again. Under the step's text a plain link, "Not back
-  here? How to switch tabs", leads to lesson 0's way back. The key is a plain (secondary) key, not
-  amber: amber stays the one way on, "I did it, next". On a phone the key, the first line of the way
-  back, the whole picture (it shrinks as far as it may) and its zoom key stand above Back / Next at
-  every size and language (`tests/e2e/fold.spec.ts`, `tests/e2e/open.spec.ts`). On a Try it step
-  the key follows the practice screen and the text: practise first, then the real thing.
-  A lesson with `open:` of its own has the same key and way back at the foot of its short version
-  on its first page (not on the print sheet).
+  the lesson's own address bar. Under it, the way back: "**Back to this lesson:** press ⧉ at the
+  top right, then its tab." The key is amber until it is
+  pressed, the bar's "I did it, next" a plain key; once pressed they swap (the marker). On a phone
+  the key, the first line of the way back, the top of the picture and its zoom key stand above
+  Back / Next at every size and language (`tests/e2e/fold.spec.ts`, `tests/e2e/open.spec.ts`).
+  On a Try it step the key follows the practice and the text: practise first, then the real thing.
+  When the practice is finished it moves into the "Practice finished" box, whole and in sight above
+  Back / Next on a 320px phone, and takes the focus (`tests/e2e/way-back.spec.ts`). A lesson with
+  `open:` of its own has the same key and way back at the foot of its short version on its first
+  page (not on the print sheet), as a plain key there (the amber one is "Show me step by step"),
+  its way back starting "It opens in a new tab." (read on its own, nothing else says it).
+- **One way back.** Back brings the lesson only right after opening; after a page or two on the
+  site it walks through those pages and stops. The tabs always work, so every step that goes on in
+  the opened tab has one compact line under its title, left-ruled, the same words every time:
+  "**Back to this lesson:** press ⧉ at the top right, then its tab." The words name the
+  exact key and its place on the learner's device, with a small drawing of that key in the line
+  (`src/components/TabsIcon.astro`): Chrome on Android the square with a number at the top right,
+  Safari on an iPhone More (⋯) at the bottom right, then All Tabs, a computer the lesson's tab at
+  the top of the window; without JavaScript "switch to its tab". A step done in another app says
+  "**Back from the app:**" the app switcher, then the browser. Which steps get a line is found from
+  the steps' data (`src/lib/come-back.ts`, [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)).
+  Back right after opening is named once, on the Open key's step, under its text, on phones only.
+- **"Not back here? Show me how"**, a plain key under the text of every step with the key or a
+  way-back line, and behind the come-back card's "How to come back here". It opens a sheet over the
+  step, like "Explain it simply": lesson 0's drawing of the way back on the learner's device and its
+  lines, numbered like the drawing, then Close. The lesson's address never changes, so nothing is
+  lost (`tests/e2e/way-back.spec.ts`). Without JavaScript it opens under its key with every device.
+- **The tab's name** starts with the site and the step, "Ir aš moku · 3/8 Susikurkite el. pašto
+  dėžutę" (`player.tabTitle`): in a list of tabs the lesson's tab is the one with the site's name,
+  and the number says where the learner stopped. The tab's icon is the site's own, an amber square
+  with a dark stair (`public/favicon.svg`), unlike any other site's; Chrome, Samsung Internet,
+  Firefox and Safari from 26 show it (older iPhones show a letter tile, and the name does the work).
 - **Outside links in text** (a tip's link to a help page, a legal page's link to an authority)
   open in a new tab like the key, with its new-tab icon small after the words and "(opens in a new
   tab)" for screen readers (`src/lib/markdown.ts`). The lesson never loses its tab.
@@ -282,7 +302,7 @@ word next to them is the name.
   steps that sends them out (found from the step's data, `src/lib/come-back.ts`; a lesson whose
   first step out has the Open key gets none), a framed card right under the step's title says "Doing it on this phone
   or computer? Keep this lesson open: do it in a new tab or in the app, then come back here.", with
-  a key to the step of lesson 0 that shows the new tab and the way back, and "Got it". "Got it"
+  "How to come back here" (it opens the "Show me how" sheet over the step), and "Got it". "Got it"
   closes it on this device for good (`<siteId>:come-back:v1`). Above the picture and the text, so
   it is read before the step sends the learner away (under the text it was two screens down). On a phone it takes the
   place of part of the picture: the picture shrinks as far as it may, and the card's title stands

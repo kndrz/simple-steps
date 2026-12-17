@@ -228,9 +228,9 @@ open with the Open button; addresses are practised in Try it.**
   `open: {url: https://lt.wikipedia.org, label: wikipedia.org}` shows another address on the key.
   The key's words are a UI string with the address in it (`open.button` in `locales/<lang>.json`,
   "Open {address}"), so a fork's language gets them without touching a lesson; the step's text
-  names the key in bold, as the screen shows it. Under the key one line says how to come back, for
-  the learner's device (`open.back.android`, `.iphone`, `.computer`; `.any` without JavaScript),
-  and a link leads to lesson 0's way back.
+  names the key in bold, as the screen shows it, and says the site opens in a new tab. Under the
+  key stands the one way back (below). Until it is pressed the key is the amber one and the
+  step's "I did it, next" waits as a plain key ([DESIGN.md](DESIGN.md#three-ideas-that-carry-the-design), the marker).
 - **The short version has its own key: `open:` on the lesson.** Someone may read only the short
   version (a lesson marked `unverified:` shows nothing else on most sites). A lesson whose short
   version sends the learner to its main website has `open:` next to `short:`, the same field as a
@@ -251,11 +251,44 @@ open with the Open button; addresses are practised in Try it.**
   a link to another website that stays in the tab.
 - **Typing an address is practised only in Try it**, on the look-alike browser
   ([Try it](#try-it-and-check-yourself)). The same step then has `open:` for the real visit, and the
-  end text of the Try it hands over to the key ("Now do it for real: press **Open chatgpt.com**").
-- **Another app** (the email app, WhatsApp, the phone's camera): the player shows a card once, on
-  the first step of a lesson that sends the learner out: "Keep this lesson open: do it in a new tab
-  or in the app, then come back here" ([DESIGN.md](DESIGN.md#screens)). A lesson whose first step
-  out has `open:` gets no card: the key and its way back say it.
+  end text of the Try it hands over to the key ("Now do it for real: press **Open chatgpt.com**"):
+  once the practice is finished the key moves into the "Practice finished" box, in sight above
+  Back / Next, with the focus. A tip never sends the learner to type an address either: "next time,
+  press **Open gmail.com** in [step 1](lesson:01-email/1)", or a bookmark, or the app.
+- **Another app** (the email app, WhatsApp, the phone's camera, a texted code): `away: true` on the
+  step. The player shows a card once, on the first step of a lesson that sends the learner out:
+  "Keep this lesson open: do it in a new tab or in the app, then come back here"
+  ([DESIGN.md](DESIGN.md#screens)). A lesson whose first step out has `open:` gets no card: the key
+  and its way back say it. A code sent by text message or shown in a notice is read in the notice
+  at the top of the screen, without opening it ("On this phone, read the code in the notice at the
+  top of the screen, without opening it"): the lesson stays in front.
+
+**One way back, the same on every step.** Back brings the lesson only right after opening: after a
+page or two on the site, Back walks through those pages and stops. What always works is the
+browser's tabs key, then the lesson's tab. So every step that goes on in the tab the Open key
+opened says it under its title, in one line, for the learner's device:
+
+| Device | "Back to this lesson: …" (`wayBack.tab.<device>`) |
+|---|---|
+| Android (Chrome) | press the square with a number at the top right, then its tab |
+| iPhone (Safari) | press More (⋯) at the bottom right, "All Tabs", then its tab |
+| a computer | press its tab at the top of the window |
+| no JavaScript | switch to its tab |
+
+A step done in another app says the way back from the app instead (`wayBack.app.<device>`: the
+app switcher, then the browser). Which steps get which line is found from the steps' data, not
+written by hand (`src/lib/come-back.ts` › `wayBackLines`): after the Open key's step, every `do`
+step that goes on in that tab gets the tabs line, a step with `away: true` the app line; a step
+with its own picture of this site, a Try it, a `read` or `spot` step ends the run. Back stays only
+as the shortcut right after opening, on the Open key's step (`open.shortcut.<device>`, phones
+only). Under the text, **Not back here? Show me how** opens lesson 0's drawing of the way back on
+the learner's device over the step (`wayBack.how.<device>.<n>`, numbered like the drawing): the
+lesson's address stays. The page's tab is named after the site and the step first ("Ir aš moku ·
+3/8 …", `player.tabTitle`), so it is easy to find among the tabs.
+
+A way back names the exact control and its place, as the screen shows it: "the square with a
+number at the top right", "swipe in from the left or right edge", "its tab at the top of the
+window"; never "go back" or "switch tabs" alone ([the rubric](review/LESSON-RUBRIC.md), point 8).
 
 **Back returns to the lesson** (checked 2026-12-17; notes in the project's research):
 
@@ -269,7 +302,9 @@ open with the Open button; addresses are practised in Try it.**
 
 `noreferrer` adds nothing: the site already sends `Referrer-Policy: no-referrer`. When Back does not
 bring the lesson (a browser not in the table, or after a few pages on the site), the tabs key
-does: lesson 0 teaches both.
+does: that is why the tabs are the one way back, and Back only its shortcut. Samsung Internet and
+the phone opening the site's own app instead (Gmail, ChatGPT) are checked by hand
+([USER-TESTING.md](USER-TESTING.md)).
 
 `lessons:check` rule `open` (an error in a published lesson):
 - a step to do whose text names a real web address (**gmail.com**; not a made-up `shop.example`)
@@ -290,20 +325,27 @@ does: lesson 0 teaches both.
   that does not name the key (**Open gmail.com**); a lesson's `open:` whose short version does not
   name its key.
 
+`lessons:check` rule `way-back` (an error in a published lesson): a `do` step after an Open key
+whose place the steps' data cannot tell, so no way back can be derived for it: no picture or clip
+of its own, no web address, no `away: true`. Give it its picture, its address or `away: true`.
+Rule `away`: a `do` step whose text names a text message, a notification or another app's code
+(`meta.appWords` in `locales/<lang>.json`, `*` ends a word stem) needs `away: true`.
+
 Write web addresses in small letters, as the address bar shows them (rule `come-back`).
-`away: true` still marks a step on another app that shows a capture of this site (the email this
-website sends, read in the learner's own email app). `open:`, `away:`, `comeBack:` and `control:`
+`away: true` marks a step done in another app, also one that shows a capture of this site (the
+email this website sends, read in the learner's own email app). `open:`, `away:`, `comeBack:` and `control:`
 are on the same steps in every language, and a lesson's own `open:` is in every language or in
 none (rule `structure`); the address on the key may differ (`lt.wikipedia.org`, `www.wikipedia.org`).
 
 The tabs, the back key and the address bar are in another place on each device: a square with a
-number in Chrome on Android, two squares in Safari on an iPhone, a row of tabs on a computer. A
+number in Chrome on Android, More (⋯) then All Tabs in Safari on an iPhone (iOS 26's compact bar;
+two squares in its Bottom and Top layouts), a row of tabs on a computer. A
 step that teaches one of them (`comeBack: true`, or `control: tabs`, `back` or `address-bar`) is
 written once per device, each with its own drawing ([several devices](#one-lesson-several-devices)),
 so the picture shows exactly the learner's screen (`lessons:check` rule `control`, an error in a
 published lesson). Lesson 0's way back is three steps: `only: [android]`, `only: [iphone]`,
-`only: [windows, mac, chromebook]`, each built around the key and Back, with the tabs and the
-app switcher as the fallback.
+`only: [windows, mac, chromebook]`, each built around the tabs key, with Back right after opening
+and the app switcher; their drawings are the ones **Show me how** shows.
 
 ### Recipes
 
@@ -753,7 +795,8 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a `do` step without a picture or clip (or the Try it screen), or whose drawing marks nothing ([step kinds](#step-kinds)) | a lesson without a `do` step (except `recipe: understand`) |
 | a `spot` step without a picture, or whose drawing marks nothing | no `recipe:`, or steps that do not have its shape ([recipes](#recipes)) |
 | a drawing on a `do` or `spot` step that labels none of the two or more controls its text names in bold: no word of them in it, no number the text points to (rule `label`: [number them](CAPTURE.md#drawings-without-words), "**Settings** (2)") | |
-| a web address in capital letters on a `do` step (the come-back card cannot read it); `away: true` on a step that is not `do` ([same device](#doing-it-on-the-same-device)) | `away: true` on a step whose address or picture already says it goes away |
+| a web address in capital letters on a `do` step (the come-back card cannot read it); `away: true` on a step that is not `do`; a `do` step naming a text message, a notification or another app's code (`meta.appWords`) without `away: true` ([same device](#doing-it-on-the-same-device)) | |
+| a `do` step after an Open key whose place the data cannot tell: no picture of its own, no address, no `away: true` (rule `way-back`, [same device](#doing-it-on-the-same-device)) | |
 | a step to do that names a real web address without `open:`, or tells the learner to type into (or press) the address bar outside the Try it step; `open:` on a step that is not `do`, not a whole `https://` address, or a text that does not name the key, **Open gmail.com** (rule `open`, [same device](#doing-it-on-the-same-device)) | |
 | a number on a step picture that the text never says as "(n)" (or as a numbered list), a "(n)" in the text that is on no mark of the picture, or a drawing's numbers with a gap (1 and 3, no 2) ([numbers in pictures](#numbers-in-pictures)) | |
 | a Try it screen on a step that is not a `do` step; a `do` step before it ([recipes](#recipes)) | a place word ("at the top", "viršuje") next to the address bar, the tabs or **Back** in a step for every device, the short version or a Try it task (rule `position`) |

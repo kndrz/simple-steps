@@ -8,6 +8,25 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **One way back that always works (review round 5).** Back brings the lesson only right after
+  opening; after a page or two on the site it never does. Now every step that goes on in the tab
+  the Open key opened says, under its title, the way that always works, for the learner's device:
+  "**Back to this lesson:** press ⧉ at the top right, then its tab" (Chrome on Android), "press ⋯
+  at the bottom right, “All Tabs”, then its tab" (Safari on an iPhone, iOS 26), "press its tab at
+  the top of the window" (a computer); a step done in another app says the way back from the app.
+  Which steps get it is found from the steps' data (`src/lib/come-back.ts` › `wayBackLines`), and
+  `lessons:check` rule `way-back` fails on a step whose place it cannot tell. Back stays as the
+  shortcut on the Open key's step. **Not back here? Show me how** opens lesson 0's drawing of the
+  way back over the step, the lesson's address unchanged (also behind the come-back card's "How to
+  come back here", which used to leave for lesson 0). The Open key is the amber key until it is
+  pressed. After Try it the key stands in the "Practice finished" box, in sight above Back / Next.
+  A step page's tab is named "Ir aš moku · 3/8 …" (site, step, lesson). Lessons 1 and 18: a texted
+  code is read in the notice at the top, without opening it (`away: true`); lesson 1's tip no longer
+  sends the learner to type an address. New `lessons:check` check: a step naming a text message, a
+  notification or another app's code needs `away: true` (`meta.appWords`). New strings `wayBack.*`
+  (`tab`, `app`, `icon`, `how`), `open.opens`, `open.shortcut.android|iphone`, `player.tabTitle`,
+  `meta.appWords`; lesson 0's iPhone drawing shows More (⋯) then All Tabs. Forks: translate the
+  new strings, then run `npm run lessons:check` (`away: true` on your steps done in another app).
 - **Review round 4.** The come-back card ("Keep this lesson open") stands under the step's title,
   on the first screen of a phone. Lesson 22 looks at each part first, practises on the look-alike
   page, then does it for real; its back arrow and the address bar of lessons 1 and 5 are named
@@ -243,6 +262,12 @@ forks should read **Changed** and **Removed** before pulling).
   (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
 ### Changed
+- **The way back under the Open key is the tabs, not Back (forks: translate `wayBack.*`).** The
+  strings `open.back.any|android|iphone|computer` and `open.how` are gone: the line under the key
+  and under the title of the steps after it is `wayBack.tab.*`, the panel is `wayBack.how.*`, Back
+  right after opening is `open.shortcut.*`. `comeBack.how` is a key that opens the panel in place.
+  `away: true` is no longer warned about when the address or picture already says it: it now marks
+  every step done in another app, and the way back from the app follows from it.
 - **Translation stamps name text, not commits (forks: run `npm run migrate -- stamps` once).**
   `translatedFrom: {lang: en, rev: <commit>}` broke whenever a branch was rebased (or merged with
   GitHub's "Rebase and merge"): the commit ids changed, so `i18n:status -- --strict` failed. Now a

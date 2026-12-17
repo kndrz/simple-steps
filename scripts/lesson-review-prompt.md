@@ -37,6 +37,8 @@ Each step has a kind:
    - more than one action or idea in the step;
    - a step that sends the learner to type a web address into their own browser's address bar
      instead of pressing the step's "Open …" key (typing is practised only on a look-alike screen);
+   - a way back to the lesson that does not name the exact control and its direction ("go back",
+     "switch tabs", "swipe back" without the edge to swipe from);
    - a word a beginner would not know, a sentence over about 20 words;
    - a talking-down tone: "easy", "don't worry", praise for children, anything about age;
    - an idiom or joke that would not survive translation.

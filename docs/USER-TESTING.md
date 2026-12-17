@@ -39,13 +39,28 @@ Some questions no test machine and no source settles. When a tester happens to h
 add the check after the five tasks (still without pointing), and note the answer with the phone,
 the browser and its version (Settings, About):
 
+- **iPhone, Safari: does ‹ right after opening return to the lesson?** Lesson 1, press **Open
+  gmail.com**, then ‹ at the bottom left on Google's first page. The tab opens with
+  `rel="noopener"`; WebKit's "back to close tab" should still close it and show the lesson. Then
+  once more after two pages on the site: ‹ should walk back through them and stop, and
+  **⋯ → All Tabs → the lesson's tab** (the line under the step's title) should get them there.
 - **Samsung Internet: does Back return to the lesson?** On a Samsung phone, in Samsung Internet:
   lesson 1, press the **Open gmail.com** key, then the phone's Back (a swipe from the edge, or the
   back key) on Google's first page. Is the lesson there again? Chrome on Android and Safari on an
   iPhone close the new tab and show the lesson; Samsung Internet is not verified
-  ([LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). Whatever it does, put the answer in that
-  table, and when Back does not bring the lesson, check that "Not back here? How to switch tabs"
-  gets them there.
+  ([LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). Is its tabs key where the line says
+  (Samsung Internet keeps it at the bottom)? Put the answers in that table.
+- **Does the site's own app open instead?** With the Gmail app installed, lesson 1 **Open
+  gmail.com**; with the ChatGPT app installed, lesson 5 **Open chatgpt.com**. On Android and on an
+  iPhone: does the website open in the new tab, or the app? If the app: what does the learner see
+  (a sign-in, the inbox, a chat), can they do the step there, and does the way back in **Not back
+  here? Show me how** work ("swipe in from the left or right edge" on Android, "◀ Safari" at the
+  top left on an iPhone)? Note the app and its version.
+- **Does the tab show the site's icon?** In the tab list (Android: the square with a number;
+  iPhone: ⋯ → All Tabs), is the lesson's tab the one with the amber stair and the site's name?
+
+When a phone does something else, fix the words in `locales/<lang>.json` › `wayBack` and
+`open.shortcut`, and the table in LESSONS.md, in the same pull request.
 
 ## What to note
 
