@@ -9,6 +9,7 @@ minutes: 5
 recipe: app-tour
 level: start
 teaches: [this-website]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Viename ekrane – vienas žingsnis. **Toliau** veda pirmyn, **Atgal** – vienu žingsniu atgal.
   - Paveikslėlis per mažas? Paspauskite jį – atsivers per visą ekraną.
@@ -96,20 +97,55 @@ steps:
     tip: Pažanga saugoma tik šiame kompiuteryje ar telefone. Jokios paskyros nereikia.
   - title: Darykite tikrai tame pačiame telefone ar kompiuteryje
     kind: do
+    only: [android]
     comeBack: true
     text: |
       Šią pamoką palikite atvertą, o užduotį darykite naujame skirtuke.
 
-      Naršyklėje paspauskite skirtukų mygtuką (1), tada **+** (2). Naujame skirtuke įrašykite adresą iš pamokos.
+      Naršyklėje „Chrome“ paspauskite kvadratėlį su skaičiumi (1), tada **+** (2). Naujame skirtuke įrašykite adresą iš pamokos.
 
-      Norėdami grįžti, paspauskite skirtukų mygtuką (1) ir šios pamokos skirtuką (3).
+      Norėdami grįžti, paspauskite kvadratėlį (1), tada šios pamokos skirtuką (3).
 
-      Darote programėlėje? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir atvertų programėlių sąraše (4) paspauskite naršyklę su šia pamoka.
+      Programėlėje? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir atvertų programėlių sąraše (4) paspauskite naršyklę.
 
       Pabandykite dabar: atverkite naują skirtuką ir grįžkite čia.
     image:
-      src: media/shared/how-to-use/new-tab.svg
-      alt: 'Trys telefonai. 1: pamoka naršyklėje, apibrėžtas skirtukų mygtukas. 2 ir 3: atverti skirtukai, mygtukas + ir pamokos skirtukas. 4: atvertų programėlių sąrašas, naršyklė su pamoka.'
-    tip: Kompiuteryje naują skirtuką atveria **Ctrl** + **T** („Mac“ kompiuteryje – **Cmd** + **T**). Telefone su trimis mygtukais apačioje programėlių sąrašą atveria kvadratas. „iPhone“ su apvaliu mygtuku – paspauskite jį du kartus. Pamoką taip pat galite atsispausdinti (**Įstrigote?**) arba skaityti kitame įrenginyje.
+      src: media/shared/how-to-use/new-tab-android.svg
+      alt: 'Trys „Android“ telefonai. 1: pamoka „Chrome“, apibrėžtas kvadratėlis su skaičiumi. 2 ir 3: atverti skirtukai, mygtukas + ir pamokos skirtukas. 4: atvertų programėlių sąrašas, naršyklė su pamoka.'
+    tip: Naršyklėje „Samsung Internet“ skirtukų mygtukas – apačioje. Po ekranu trys mygtukai? Programėlių sąrašą atveria tas, kuris su kvadratu arba trimis brūkšniais.
+  - title: Darykite tikrai tame pačiame telefone ar kompiuteryje
+    kind: do
+    only: [iphone]
+    comeBack: true
+    text: |
+      Šią pamoką palikite atvertą, o užduotį darykite naujame skirtuke.
+
+      Naršyklėje „Safari“ paspauskite skirtukų mygtuką – du kvadratėlius (1). Tada paspauskite **+** (2). Naujame skirtuke įrašykite adresą iš pamokos.
+
+      Norėdami grįžti, paspauskite du kvadratėlius (1), tada šios pamokos skirtuką (3).
+
+      Programėlėje? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir atvertų programėlių sąraše (4) paspauskite „Safari“.
+
+      Pabandykite dabar: atverkite naują skirtuką ir grįžkite čia.
+    image:
+      src: media/shared/how-to-use/new-tab-iphone.svg
+      alt: 'Trys „iPhone“ telefonai. 1: pamoka „Safari“, apibrėžti du kvadratėliai. 2 ir 3: atverti skirtukai, mygtukas + ir pamokos skirtukas. 4: atvertų programėlių sąrašas, „Safari“ su pamoka.'
+    tip: Apačioje tik adresas ir **⋯**? Pirma paspauskite **⋯**, tada skirtukų mygtuką. Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
+  - title: Darykite tikrai tame pačiame telefone ar kompiuteryje
+    kind: do
+    only: [windows, mac, chromebook]
+    comeBack: true
+    text: |
+      Šią pamoką palikite atvertą, o užduotį darykite naujame skirtuke.
+
+      Paspauskite **+** už skirtukų naršyklės viršuje (1) arba paspauskite **Ctrl** + **T** („Mac“ kompiuteryje – **Cmd** + **T**). Naujame skirtuke įrašykite adresą iš pamokos.
+
+      Norėdami grįžti, paspauskite šios pamokos skirtuką (2).
+
+      Pabandykite dabar: atverkite naują skirtuką ir grįžkite čia.
+    image:
+      src: media/shared/how-to-use/new-tab-computer.svg
+      alt: 'Du naršyklės langai. 1: pamoka, apibrėžtas + už jos skirtuko. 2: atvertas naujas tuščias skirtukas, apibrėžtas pamokos skirtukas.'
+    tip: Darote kitoje programoje? Paspauskite naršyklę ekrano apačioje („Mac“ kompiuteryje – juostoje „Dock“). Pamoką taip pat galite atsispausdinti (**Įstrigote?**) arba skaityti kitame įrenginyje.
 ---
 Ši pamoka trumpa. Visos kitos pamokos veikia taip pat.

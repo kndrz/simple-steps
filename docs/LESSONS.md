@@ -215,9 +215,17 @@ language. A step sends the learner out when it is a `do` step and
   email this website sends, read in the learner's own email app).
 
 Write web addresses in small letters, as the address bar shows them: the card is found from them
-(`lessons:check` rule `come-back`, an error). `away:` and `comeBack:` are ids: every language keeps
-them on the same steps (rule `structure`). The end text of a Try it hands over to the real task in
+(`lessons:check` rule `come-back`, an error). `away:`, `comeBack:` and `control:` are ids: every
+language keeps them on the same steps (rule `structure`). The end text of a Try it hands over to the real task in
 the learner's own browser, a new tab ([Try it](#try-it-and-check-yourself)).
+
+The tabs, the back key and the address bar are in another place on each device: a square with a
+number in Chrome on Android, two squares in Safari on an iPhone, a row of tabs on a computer. A
+step that teaches one of them (`comeBack: true`, or `control: tabs`, `back` or `address-bar`) is
+written once per device, each with its own drawing ([several devices](#one-lesson-several-devices)),
+so the picture shows exactly the learner's screen (`lessons:check` rule `control`, an error in a
+published lesson). Lesson 0's way back is three steps: `only: [android]`, `only: [iphone]`,
+`only: [windows, mac, chromebook]`.
 
 ### Recipes
 
@@ -360,6 +368,7 @@ uses. The whole model, with a diagram: [CURRICULUM.md](CURRICULUM.md).
 | `uses: [email-address]` | no | What it builds on. A skill it also teaches itself does not count. |
 | `platforms: [windows, mac]` | no | The devices it is for; left out, it works on any device (it happens in a web page). Ids: `android`, `iphone`, `windows`, `mac`, `chromebook`. |
 | `only: [iphone]` on a step | no | The step is for these devices only ([below](#one-lesson-several-devices)). |
+| `control: tabs` on a step | no | The step teaches a control of the browser or the phone that sits in another place on each device: `tabs`, `back`, `address-bar` ([same device](#doing-it-on-the-same-device)). |
 
 What the site makes of them, at build time:
 
@@ -431,6 +440,12 @@ steps:
 - **Same in every language:** `platforms:` and `only:` are ids, never translated (rule `structure`).
 - **Only one way for everyone?** Then no `only:` at all: a lesson for some devices only just has
   `platforms:` (it says "For: …" under its title).
+- **A lesson for every device** (`platforms:` names all five) is about something else than the
+  device; only a step or two differ. Lesson 0 is one: only its new-tab step has a version for
+  Android, one for an iPhone and one for computers. It asks later: the steps every device has at
+  the start play at `/lessons/<id>/<n>/` without a device (its first page starts them, it says no
+  "For: …"), and the question comes on the first step that differs. Then the learner goes on on
+  that device's addresses. For this, every device must have as many steps.
 
 ### Try it and Check yourself
 
@@ -651,7 +666,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | `translatedFrom` names a language that lacks the lesson | |
 | a language without its own `meta.quotes` (two marks) or `meta.letters` (its alphabet) in `locales/<lang>.json`: `new-locale` leaves both empty for the translator | |
 | another language's screen word before the language's own words, `**Settings** (nustatymai)`: the own words come first, `nustatymai (**Settings**)` (languages with letters beyond a to z) | |
-| other steps than the default language: another count or order, another kind, other media file names, a lost `needs:`, `away:` or `comeBack:` on other steps | a line of the short version with another language's screen word in bold, none of this language's own letters (`meta.letters` beyond a to z) and nothing in brackets next to it; a tip or warning the default language has (or lacks); a step over 25% longer or shorter than in the default language, measured against the lesson's other steps (letters counted, at least a sentence's worth, `country:` places left out): a sentence lost or added in one language |
+| other steps than the default language: another count or order, another kind, other media file names, a lost `needs:`, `away:`, `comeBack:` or `control:` on other steps | a line of the short version with another language's screen word in bold, none of this language's own letters (`meta.letters` beyond a to z) and nothing in brackets next to it; a tip or warning the default language has (or lacks); a step over 25% longer or shorter than in the default language, measured against the lesson's other steps (letters counted, at least a sentence's worth, `country:` places left out): a sentence lost or added in one language |
 | a step without `kind:`, or with the old `confirm:` ([migrate](FORKING.md#upgrading-a-fork-from-before-step-kinds)) | a `read` step over 100 words with its tip and warning |
 | a `do` step without a picture or clip (or the Try it screen), or whose drawing marks nothing ([step kinds](#step-kinds)) | a lesson without a `do` step (except `recipe: understand`) |
 | a `spot` step without a picture, or whose drawing marks nothing | no `recipe:`, or steps that do not have its shape ([recipes](#recipes)) |
@@ -665,6 +680,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a `level`, `ai-stage`, `group` or skill id that does not exist; skills that form a cycle (two lessons each waiting for the other); two lessons with one number (`07-a`, `007-b`) | a skill used but taught by no lesson, or first taught at a higher level; a skill without a name in a language |
 | `level`, `ai-stage`, `teaches`, `uses`, `platforms`, `recipe` or a step's `only` that differ from the default language; level, stage or track ids that differ from it, or a level with another number of questions | a level with lessons but none in the track `safe`; "Where do I start?" asking fewer than 5 or more than 7 questions (over the levels with lessons) |
 | a step for some devices only (`only:`) without a picture or clip of its own ([several devices](#one-lesson-several-devices)) | `only:` naming every device of the lesson; one picture shown on steps for different devices |
+| a step that teaches the tabs, the back key or the address bar (`comeBack: true`, `control:`) without a version for each device of the lesson's `platforms:` (rule `control`, [same device](#doing-it-on-the-same-device)) | |
 
 For drafts the errors are listed as reminders. For `published` lessons they fail the gate,
 and the build itself refuses to publish them (so no host can serve a broken lesson).

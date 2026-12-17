@@ -6,10 +6,16 @@ const back = { name: t('player.back'), exact: true };
 const skip = { name: t('player.skip'), exact: true };
 /** The main key at the bottom: "Next", or "I did it, next" on a step with the tick. */
 const mainKey = (page: import('@playwright/test').Page) => page.locator('.player-nav a[rel="next"]');
-/** On without ticking: "Skip this step" on a step to do, the main key ("Next", "Finish") elsewhere. */
+/**
+ * On without ticking: "Skip this step" on a step to do, the main key ("Next", "Finish") elsewhere.
+ * A step that differs by device asks for it first (lesson 0's new tab): the first device it lists.
+ */
 async function goOn(page: import('@playwright/test').Page) {
   const plain = page.locator('[data-plain-next]');
   await ((await plain.count()) ? plain : mainKey(page)).click();
+  await page.waitForLoadState();
+  const asks = page.locator('[data-device-question] a');
+  if (await asks.count()) await asks.first().click();
 }
 
 test('player: step x of n, Next, Back, finish, progress saved', async ({ page }) => {
@@ -236,11 +242,15 @@ test('"Stuck?" opens help over the step: print the lesson, or go back to the ste
   await opener.click();
   await sheet.getByRole('link', { name: t('help.print') }).click();
   await expect(page).toHaveURL(new RegExp(`${guideUrl}print/$`));
+  // A lesson with a step per device (lesson 0's new tab): the sheet asks for the device first.
+  const device = page.locator('[data-device-question] a');
+  if (await device.count()) await device.first().click();
+  await expect(page).toHaveURL(new RegExp(`${guideUrl}([a-z]+/)?print/$`));
   const steps = await page.locator('.print-step').count();
   expect(steps).toBeGreaterThan(2);
   await expect(page.getByRole('button', { name: t('print.button') })).toBeVisible();
   await page.getByRole('link', { name: t('print.back') }).click();
-  await expect(page).toHaveURL(new RegExp(`${guideUrl}$`));
+  await expect(page).toHaveURL(new RegExp(`${guideUrl}([a-z]+/)?$`));
 });
 
 test('help: "send this step to a helper" copies the link where there is no share sheet', async ({ page, browserName }, info) => {

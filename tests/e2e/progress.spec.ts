@@ -14,11 +14,19 @@ async function deviceProgress(page: import('@playwright/test').Page) {
   return state ? (state.progress[state.activeProfileId]?.lessons ?? {}) : {};
 }
 
-/** The steps to do (with the "I did it" tick) of the guide lesson, by number, from the built pages. */
-function stepsToDo(): number[] {
-  const list: number[] = [];
+/**
+ * The steps to do (with the "I did it" tick) of the guide lesson, by address, from the built pages.
+ * A step that asks for the device (lesson 0's new tab differs by device) counts as its first
+ * device's version: the device "My progress" counts while it does not know the learner's.
+ */
+function stepsToDo(): string[] {
+  const list: string[] = [];
+  const page = (path: string) => readFileSync(`dist/${path}index.html`, 'utf8');
   for (let n = 1; existsSync(`dist/${lesson}${n}/index.html`); n++) {
-    if (readFileSync(`dist/${lesson}${n}/index.html`, 'utf8').includes('data-did-it')) list.push(n);
+    let path = `${lesson}${n}/`;
+    const asks = page(path).match(/data-device-question[\s\S]*?href="[^"]*?(lessons\/[^"]+\/)"/);
+    if (asks) path = asks[1]!;
+    if (page(path).includes('data-did-it') && !list.includes(path)) list.push(path);
   }
   return list;
 }
@@ -29,10 +37,10 @@ test('My progress counts the ticked steps; a lesson is finished only when every 
   const row = page.locator('[data-lesson-id="00-how-to-use"]');
   const lessons = async () => page.locator('[data-lesson-id]').count();
   // Two ticked with the main key at the bottom ("I did it, next").
-  for (const n of toDo.slice(0, 2)) {
-    await page.goto(`${lesson}${n}/`);
+  for (const path of toDo.slice(0, 2)) {
+    await page.goto(path);
     await page.locator('.player-nav a[rel="next"]').click();
-    await expect(page.locator('main')).not.toHaveAttribute('data-step', String(n));
+    await expect(page).not.toHaveURL(new RegExp(`${path}$`));
   }
   await page.goto(`progress/`);
   await expect(row).toHaveAttribute('data-state', 'started');
@@ -48,8 +56,8 @@ test('My progress counts the ticked steps; a lesson is finished only when every 
   await expect(page.locator('[data-summary]')).toHaveText(t('progress.summary', { done: 0, total: await lessons() }));
 
   // The rest ticked: finished.
-  for (const n of toDo.slice(2)) {
-    await page.goto(`${lesson}${n}/`);
+  for (const path of toDo.slice(2)) {
+    await page.goto(path);
     await page.getByRole('checkbox', { name: t('player.didIt') }).check();
   }
   await page.goto(`progress/`);

@@ -223,6 +223,15 @@ export const STEP_KINDS = ['do', 'read', 'spot'] as const;
 export type StepKind = (typeof STEP_KINDS)[number];
 
 /**
+ * A control of the browser or of the phone itself that sits in another place on each device
+ * (`control:` on a step): the tabs, the way back, the address bar. Chrome on Android has the tabs
+ * at the top right, Safari on an iPhone at the bottom, a computer a row of tabs and Ctrl + T. A step
+ * that teaches one is written once per device (docs/LESSONS.md, "One lesson, several devices").
+ */
+export const CONTROLS = ['tabs', 'back', 'address-bar'] as const;
+export type Control = (typeof CONTROLS)[number];
+
+/**
  * Lesson recipes (docs/LESSONS.md, "Recipes"): the proven shapes a new lesson starts from.
  * - `how-to`: one task from start to end (create an email address): mostly `do` steps.
  * - `stay-safe`: a danger (scams, passwords): what it looks like (`read`, `spot`), then what to do.
@@ -270,6 +279,12 @@ export const stepSchema = z.object({
    * 0): the come-back card links here. One step of one lesson per language.
    */
   comeBack: z.literal(true).optional(),
+  /**
+   * This step teaches a control that sits in another place on each device (CONTROLS: the tabs,
+   * Back, the address bar). It is written once per device, with `only:` and a picture of that
+   * device (lessons:check, rule `devices`). A `comeBack: true` step teaches the tabs too.
+   */
+  control: z.enum(CONTROLS).optional(),
   /**
    * The step is only for these devices (a subset of the lesson's `platforms:`). A step that
    * differs by device is written once per device, each as a step entry of its own with its own

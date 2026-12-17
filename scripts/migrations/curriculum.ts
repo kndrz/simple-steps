@@ -34,10 +34,12 @@ interface Tags {
 const assistant = { level: 'confident', group: 'ai', 'ai-stage': 'ask' };
 const appSkills = ['ai-account', 'ai-voice', 'ai-privacy-settings'];
 const computer = ['windows', 'mac', 'chromebook'];
+/** Lesson 0: one step per device (where the tabs are), the rest the same everywhere. */
+const everyDevice = ['android', 'iphone', ...computer];
 
 /** The lessons of this project: their place in the curriculum (the same in every language). */
 export const UPSTREAM: Record<string, Tags> = {
-  '00-how-to-use': { level: 'start', group: 'internet', teaches: ['this-website'] },
+  '00-how-to-use': { level: 'start', group: 'internet', teaches: ['this-website'], platforms: everyDevice },
   '01-email': { level: 'everyday', group: 'talk', teaches: ['email-address'] },
   '02-save-progress': { level: 'everyday', group: 'internet', teaches: ['login-code'], uses: ['email-address'] },
   '03-passwords': { level: 'everyday', group: 'safe', teaches: ['strong-password'] },

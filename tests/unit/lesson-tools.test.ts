@@ -662,7 +662,9 @@ describe('migrate curriculum', () => {
     const first = migrateCurriculum(root);
     expect(first.changed).toEqual([...ids, '50-own'].map((id) => `en/${id}`));
     const now = (id: string) => readFileSync(file('en', id), 'utf8');
-    expect(now('00-how-to-use')).toMatch(/\ngroup: internet\n[\s\S]*\nlevel: start\nteaches: \[this-website\]\nshort:\n/);
+    expect(now('00-how-to-use')).toMatch(
+      /\ngroup: internet\n[\s\S]*\nlevel: start\nteaches: \[this-website\]\nplatforms: \[android, iphone, windows, mac, chromebook\]\nshort:\n/,
+    );
     expect(now('21-ai-in-browser')).toContain(
       '\nlevel: advanced\nai-stage: check\nteaches: [browser-ai]\nuses: [ask-ai, ai-agent, browser-extension]\nplatforms: [windows, mac, chromebook]\nshort:\n',
     );

@@ -352,7 +352,7 @@ describe('lesson checks', () => {
       notes: 'no tip or warning',
       explain: 'no explanation',
       devices: 'no only:',
-      marks: 'no away: or comeBack:',
+      marks: 'no away:, comeBack: or control:',
     });
   });
 
@@ -425,6 +425,44 @@ describe('lesson checks', () => {
     expect(all[0]?.message).toContain('leave the line out');
     // A draft or review lesson gets reminders only.
     expect(forStatus(bare, 'draft').every((i) => i.level === 'warning')).toBe(true);
+  });
+
+  it('a step that teaches the tabs, Back or the address bar comes once per device, covering every device', () => {
+    const own = (n: number) => ({ image: { src: `media/shared/${['a', 'marked', 'idea'][n]}.svg`, alt: 'x' } });
+    const step = (s: Record<string, unknown>) => ({ title: 'Step', kind: 'do', text: 'Press **Next**.', ...own(1), ...s });
+    const lessonWith = (platforms: string[] | undefined, ...steps: Record<string, unknown>[]) =>
+      lesson({ ...(platforms ? { platforms } : {}), steps: [step({}), ...steps.map(step)] });
+    const found = (l: Lesson) =>
+      run(l)
+        .filter((i) => i.rule === 'devices')
+        .map((i) => `${i.level} ${i.where}: ${i.message}`);
+    // One step for every device: an error, with or without platforms:.
+    expect(found(lessonWith(undefined, { control: 'back' }))[0]).toMatch(
+      /^error step 2: teaches the way back \(control: back\).*list the devices in platforms:/,
+    );
+    expect(found(lessonWith(['android', 'iphone'], { comeBack: true }))[0]).toMatch(/^error step 2: teaches the tabs \(control: tabs\)/);
+    // Once per device, side by side, every device: fine.
+    expect(
+      found(
+        lessonWith(
+          ['android', 'iphone', 'windows'],
+          { comeBack: true, only: ['android'], ...own(0) },
+          { comeBack: true, only: ['iphone'], ...own(1) },
+          { comeBack: true, only: ['windows'], ...own(2) },
+        ),
+      ),
+    ).toEqual([]);
+    // A device left out: an error that names it.
+    const short = found(
+      lessonWith(
+        ['android', 'iphone', 'windows'],
+        { control: 'address-bar', only: ['android'], ...own(0) },
+        { control: 'address-bar', only: ['iphone'] },
+      ),
+    );
+    expect(short).toEqual([expect.stringMatching(/^error step 2: teaches the address bar .* on android, iphone, but not on windows/)]);
+    // The schema knows the controls.
+    expect(() => lessonWith(undefined, { control: 'menu' })).toThrow(/control/);
   });
 
   it('numbers on a picture run 1, 2, 3 with none left out', () => {

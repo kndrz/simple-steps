@@ -8,6 +8,13 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **Lesson 0's new tab, per device.** "Do it for real on the same phone or computer" now has a
+  version for Android (Chrome's square with a number), one for an iPhone (Safari's two squares) and
+  one for computers (the **+** after the tabs, Ctrl+T), each with its own numbered drawing. A lesson
+  for every device (`platforms:` names all five) plays its shared first steps without asking and
+  asks "Which device do you have?" on the first step that differs. New step field `control:`
+  (`tabs`, `back`, `address-bar`) and `lessons:check` rule `control`: a step that teaches one of
+  them (or `comeBack: true`) needs a version for each device of the lesson.
 - **Checks that stop each kind of lesson mistake from coming back** (`lessons:check`, the build,
   the gate; [docs/LESSONS.md](docs/LESSONS.md#3-check-npm-run-lessonscheck)):
   - errors: "Adapt for your country" left anywhere; a translation whose country place is word for

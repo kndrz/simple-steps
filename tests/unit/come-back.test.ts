@@ -10,6 +10,7 @@ import { parse } from 'yaml';
 import { comeBackStep, goesAway, isOwnMedia, webAddresses } from '../../src/lib/come-back';
 import { loadConfig } from '../../src/lib/config';
 import { checkLesson, type CheckContext } from '../../src/lib/lesson-check';
+import { variantsOf } from '../../src/lib/progress/devices';
 import { lessonSchema, type Lesson } from '../../src/lib/schema';
 
 describe('web addresses a step names', () => {
@@ -40,7 +41,7 @@ describe('which step sends the learner away', () => {
 
   it('not a step on this website, one without a picture, or one to read', () => {
     expect(goesAway(step({ image: { src: 'media/en/02-save-progress/2.webp' } }))).toBe(false);
-    expect(goesAway(step({ image: { src: 'media/shared/how-to-use/new-tab.svg' } }))).toBe(false);
+    expect(goesAway(step({ image: { src: 'media/shared/how-to-use/new-tab-android.svg' } }))).toBe(false);
     expect(goesAway(step({ video: { mp4: 'media/lt/00-how-to-use/5.mp4' } }))).toBe(false);
     expect(goesAway(step({}))).toBe(false); // a "Try it" screen
     expect(goesAway({ kind: 'read', text: 'Type **gmail.com**.' })).toBe(false);
@@ -125,13 +126,19 @@ describe('the real lessons', () => {
       expect(missed).toEqual([]);
     });
 
-    it(`${lang}: one step teaches the way back, and its lesson shows no card`, () => {
+    it(`${lang}: one lesson teaches the way back, one step on each device, and it shows no card`, () => {
       // Drafts count too: a new language starts with every lesson a draft (npm run new-locale).
-      const homes = written.flatMap((l) => l.data.steps.flatMap((s, i) => (s.comeBack ? [`${l.id}/${i + 1}`] : [])));
-      expect(homes, 'a lesson step with comeBack: true (lesson 0 has it)').toHaveLength(1);
-      const home = written.find((l) => l.data.steps.some((s) => s.comeBack))!;
-      expect(home.data.steps.find((s) => s.comeBack)?.kind).toBe('do');
-      expect(comeBackStep(home.data.steps, true)).toBeUndefined();
+      const homes = written.filter((l) => l.data.steps.some((s) => s.comeBack));
+      expect(
+        homes.map((l) => l.id),
+        'a lesson with comeBack: true (lesson 0 has it)',
+      ).toHaveLength(1);
+      const home = homes[0]!.data;
+      // The tabs sit in another place on each device: each device follows one step that shows them.
+      const lists = Object.values(variantsOf({ ...home, draft: false }) ?? { all: home.steps.map((_, i) => i + 1) });
+      for (const list of lists) expect(list.filter((n) => home.steps[n - 1]?.comeBack)).toHaveLength(1);
+      expect(home.steps.filter((s) => s.comeBack).every((s) => s.kind === 'do')).toBe(true);
+      expect(comeBackStep(home.steps, true)).toBeUndefined();
     });
 
     it(`${lang}: the lessons from the review show the card on their first step to do (a Try it practice stays here)`, () => {

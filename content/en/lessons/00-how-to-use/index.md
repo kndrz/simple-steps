@@ -10,6 +10,7 @@ minutes: 5
 recipe: app-tour
 level: start
 teaches: [this-website]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - One step per screen. **Next** moves on, **Back** goes one step back.
   - Picture too small? Press it and it opens on the whole screen.
@@ -97,20 +98,55 @@ steps:
     tip: Progress is saved only on this computer or phone. No account is needed.
   - title: Do it for real on the same phone or computer
     kind: do
+    only: [android]
     comeBack: true
     text: |
       Keep this lesson open and do the task in a new tab.
 
-      In the browser, press the tabs button (1), then **+** (2). In the new tab, type the address from the lesson.
+      In Chrome, press the square with a number (1), then **+** (2). In the new tab, type the address from the lesson.
 
-      To come back, press the tabs button (1) and this lesson's tab (3).
+      To come back, press the square (1), then this lesson's tab (3).
 
-      Doing it in an app? Swipe up from the bottom edge and hold, then press the browser in the list of open apps (4).
+      In an app? Swipe up from the bottom edge and hold, then press the browser in the list of open apps (4).
 
       Try it now: open a new tab and come back here.
     image:
-      src: media/shared/how-to-use/new-tab.svg
-      alt: 'Three phones. 1: the lesson in a browser, the tabs button ringed. 2 and 3: the open tabs, the + key and the lesson''s tab. 4: the list of open apps, the browser with the lesson.'
-    tip: On a computer, **Ctrl** + **T** opens a new tab (**Cmd** + **T** on a Mac). On a phone with three keys at the bottom, the square key opens the list of apps. On an iPhone with a round button, press it twice. You can also print the lesson (**Stuck?**) or read it on a second device.
+      src: media/shared/how-to-use/new-tab-android.svg
+      alt: 'Three Android phones. 1: the lesson in Chrome, the square with the number of tabs ringed. 2 and 3: the open tabs, the + key and the lesson''s tab. 4: the list of open apps, the browser with the lesson.'
+    tip: In Samsung Internet the tabs key is at the bottom. Three keys under the screen? The one with a square or three lines opens the list of apps.
+  - title: Do it for real on the same phone or computer
+    kind: do
+    only: [iphone]
+    comeBack: true
+    text: |
+      Keep this lesson open and do the task in a new tab.
+
+      In Safari, press the tabs button, two squares (1). Then press **+** (2). In the new tab, type the address from the lesson.
+
+      To come back, press the two squares (1), then this lesson's tab (3).
+
+      In an app? Swipe up from the bottom edge and hold, then press Safari in the list of open apps (4).
+
+      Try it now: open a new tab and come back here.
+    image:
+      src: media/shared/how-to-use/new-tab-iphone.svg
+      alt: 'Three iPhones. 1: the lesson in Safari, the tabs button (two squares) ringed. 2 and 3: the open tabs, the + key and the lesson''s tab. 4: the list of open apps, Safari with the lesson.'
+    tip: Only the address and **⋯** at the bottom? Press **⋯** first, then the tabs button. A round button under the screen? Press it twice for the list of apps.
+  - title: Do it for real on the same phone or computer
+    kind: do
+    only: [windows, mac, chromebook]
+    comeBack: true
+    text: |
+      Keep this lesson open and do the task in a new tab.
+
+      Press **+** after the tabs at the top of the browser (1), or press **Ctrl** + **T** (**Cmd** + **T** on a Mac). In the new tab, type the address from the lesson.
+
+      To come back, press this lesson's tab (2).
+
+      Try it now: open a new tab and come back here.
+    image:
+      src: media/shared/how-to-use/new-tab-computer.svg
+      alt: 'Two browser windows. 1: the lesson, the + after its tab ringed. 2: a new empty tab is open, the lesson''s tab ringed.'
+    tip: Doing it in another program? Press the browser at the bottom of the screen (on a Mac, in the Dock). You can also print the lesson (**Stuck?**) or read it on a second device.
 ---
 This lesson is short. Every other lesson works the same way.

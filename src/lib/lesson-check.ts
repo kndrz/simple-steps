@@ -974,6 +974,7 @@ function checkDevices(lesson: Lesson, add: Add) {
     }
     if (picture && !twin) pictures.set(picture, { n: i + 1, only });
   }
+  checkControls(lesson, add);
 }
 
 /**
@@ -1008,6 +1009,50 @@ function checkPositions(lesson: Lesson, practice: Practice | undefined, words: P
 /** The devices whose browsers put their controls in different places (the address bar at the top or the bottom). */
 const PHONE_PLATFORMS: readonly string[] = ['android', 'iphone'];
 
+/** What a step teaches that sits in another place on each device: its `control:`; a `comeBack:` step teaches the tabs. */
+const taughtControl = (step: Step): string | undefined => step.control ?? (step.comeBack ? 'tabs' : undefined);
+
+/**
+ * A step that teaches a control of the browser or the phone (`control:`, or the come-back step of
+ * lesson 0) says where it is and draws it: Chrome on Android has the tabs at the top right, Safari
+ * on an iPhone at the bottom, a computer has a row of tabs. One picture is wrong on most devices, so
+ * such a step comes once per device (`only:`), next to each other, and together they cover every
+ * device the lesson lists (an error: a learner on the missing device gets no way to do it).
+ */
+function checkControls(lesson: Lesson, add: Add) {
+  const devices = lesson.platforms ?? [];
+  const steps = lesson.steps;
+  for (let i = 0; i < steps.length; i++) {
+    const control = taughtControl(steps[i]!);
+    if (!control) continue;
+    const at = `step ${i + 1}`;
+    const what = `teaches ${control === 'address-bar' ? 'the address bar' : control === 'back' ? 'the way back' : 'the tabs'} (control: ${control})`;
+    if (!devices.length || !steps[i]!.only) {
+      add(
+        'error',
+        'devices',
+        at,
+        `${what}, which sits in another place on each device: ${devices.length ? '' : 'list the devices in platforms: and '}write this step once per device, with only: and a picture of that device (docs/LESSONS.md#one-lesson-several-devices)`,
+      );
+      continue;
+    }
+    // Its versions: the steps right after it for other devices that teach the same control.
+    let end = i;
+    while (end + 1 < steps.length && steps[end + 1]!.only && taughtControl(steps[end + 1]!) === control) end++;
+    const covered = new Set(steps.slice(i, end + 1).flatMap((st) => st.only ?? []));
+    const missing = devices.filter((d) => !covered.has(d));
+    if (missing.length) {
+      add(
+        'error',
+        'devices',
+        at,
+        `${what} on ${[...covered].join(', ')}, but not on ${missing.join(', ')}: add a version of this step for ${missing.join(', ')} right after it (only:, its own picture)`,
+      );
+    }
+    i = end;
+  }
+}
+
 /** File name of a media path: "media/lt/01-email/3.webp" → "3.webp". */
 const fileName = (path: string | undefined) => path?.split('/').pop() ?? '';
 
@@ -1026,7 +1071,9 @@ export function stepShape(step: Step): { kind: string; media: string; notes: str
   const notes = [step.tip ? 'tip' : '', step.warning ? 'warning' : ''].filter(Boolean).join(' + ') || 'no tip or warning';
   const devices = step.only ? `only: [${step.only.join(', ')}]` : 'no only:';
   const marks =
-    [step.away ? 'away: true' : '', step.comeBack ? 'comeBack: true' : ''].filter(Boolean).join(' + ') || 'no away: or comeBack:';
+    [step.away ? 'away: true' : '', step.comeBack ? 'comeBack: true' : '', step.control ? `control: ${step.control}` : '']
+      .filter(Boolean)
+      .join(' + ') || 'no away:, comeBack: or control:';
   return { kind: step.kind, media, notes, explain: explainShape(step.explain), devices, marks };
 }
 

@@ -51,7 +51,7 @@ test('come-back card: once on the step that sends the learner away, closed for g
   await expect(page.locator('[data-come-back]')).toBeHidden();
 });
 
-test('come-back card: its link opens the step that shows the new tab and the way back', async ({ page }) => {
+test("come-back card: its link opens the step that shows the new tab and the way back, on the learner's device", async ({ page }) => {
   const [first] = comeBackPages();
   test.skip(!first, 'no lesson sends the learner away');
   await page.goto(first!);
@@ -60,6 +60,53 @@ test('come-back card: its link opens the step that shows the new tab and the way
     .getByRole('link', { name: t('comeBack.how') })
     .click();
   await expect(page).toHaveURL(new RegExp(`/lessons/${guide}/\\d+/$`));
-  await expect(page.locator('.player-body img, .player-media img').first()).toBeVisible();
-  await expect(page.locator('[data-come-back]')).toHaveCount(0);
+  // The tabs sit in another place on each device: the step asks which one, then shows that one's.
+  const devices = await page.locator('[data-device-question] a').evaluateAll((a) => a.map((l) => (l as HTMLAnchorElement).href));
+  const pictures = new Set<string>();
+  for (const href of devices.length ? devices : [page.url()]) {
+    await page.goto(href);
+    await expect(page.locator('.player-head h1')).toBeVisible();
+    const picture = page.locator('.player-media img, .player-body img').first();
+    await expect(picture).toBeVisible();
+    pictures.add((await picture.getAttribute('src')) ?? '');
+    await expect(page.locator('[data-come-back]')).toHaveCount(0);
+  }
+  // Lesson 0: one drawing for Android, one for an iPhone, one for a computer.
+  if (devices.length) expect(pictures.size).toBeGreaterThan(1);
+});
+
+test('lesson 0, a lesson for every device: its first steps play without asking; the step that differs asks, then goes on on that device', async ({
+  page,
+}) => {
+  // The cover starts the steps straight away: no device question on it.
+  await page.goto(guideUrl);
+  await expect(page.locator('[data-device-pick]')).toHaveCount(0);
+  await page.goto(`${guideUrl}1/`);
+  const total = Number((await page.locator('.step-count').innerText()).match(/(\d+)\D*$/)![1]);
+  let n = 1;
+  for (; n <= total; n++) {
+    await expect(page.locator('main')).toHaveAttribute('data-step', String(n));
+    await expect(page.locator('main')).not.toHaveAttribute('data-device', /./);
+    const next = page.locator('.player-nav a[rel="next"]');
+    await next.click();
+    await page.waitForLoadState();
+    if (await page.locator('[data-device-question]').count()) break;
+  }
+  test.skip(n > total, 'every step of the guide lesson is the same on every device');
+  const asked = n + 1;
+  await expect(page).toHaveURL(new RegExp(`${guideUrl}${asked}/$`));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('devices.title'));
+  const choices = page.locator('[data-device-question] a');
+  expect(await choices.count()).toBeGreaterThan(1);
+  // Each device: its own version of the step, counted as the same place in the lesson; Back goes to
+  // the step before, now on that device's own address.
+  for (const href of await choices.evaluateAll((a) => a.map((l) => (l as HTMLAnchorElement).href))) {
+    await page.goto(href);
+    const device = href.match(new RegExp(`${guide}/([a-z]+)/\\d+/$`))?.[1];
+    expect(device, href).toBeTruthy();
+    await expect(page.locator('main')).toHaveAttribute('data-device', device!);
+    await expect(page.locator('.step-count')).toHaveText(t('player.stepOf', { n: asked, total }));
+    await page.locator('.player-nav a[rel="prev"]').click();
+    await expect(page).toHaveURL(new RegExp(`${guideUrl}${device}/${n}/$`));
+  }
 });
