@@ -31,3 +31,28 @@ export function forkBlocks(markdown) {
   }
   return out;
 }
+
+/**
+ * Upstream's own site: the address and languages of site.config.yaml in github.com/kndrz/simple-steps.
+ * Change them here when upstream's change (a new address alone, or a new language alone, still
+ * counts as upstream's: see forkTestSkip).
+ */
+export const UPSTREAM_SITE = { url: 'https://irasmoku.lt', locales: ['lt', 'en'] };
+
+/**
+ * Why the fork test does not run on this tree (one line), or undefined when it must run. It runs
+ * docs/FORKING.md on upstream's tree, so it always runs where site.config.yaml is upstream's: the
+ * same address, or the same languages (upstream moving to a new address, or adding a language such
+ * as Spanish, is still upstream). A fork's config has its own address and its own languages, any of
+ * them (es, pt …): the steps were done there already, so the test says so and passes.
+ * @param {{ url?: unknown, locales?: unknown } | null | undefined} config
+ * @param {{ url: string, locales: string[] }} [upstream]
+ * @returns {string | undefined}
+ */
+export function forkTestSkip(config, upstream = UPSTREAM_SITE) {
+  const url = typeof config?.url === 'string' ? config.url.replace(/\/+$/, '') : '';
+  const locales = Array.isArray(config?.locales) ? config.locales.map(String) : [];
+  const sameLocales = [...locales].sort().join() === [...upstream.locales].sort().join();
+  if (!url || url === upstream.url || sameLocales) return undefined;
+  return `site.config.yaml is your site's (${url}, ${locales.join(', ')}), not upstream's (${upstream.url}, ${upstream.locales.join(', ')}): this test runs docs/FORKING.md on upstream's tree, and your site has done those steps. Nothing to fix; the rest of the gate checks your site.`;
+}

@@ -4,7 +4,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { forkBlocks } from '../../scripts/lib/fork-steps.mjs';
+import { forkBlocks, forkTestSkip, UPSTREAM_SITE } from '../../scripts/lib/fork-steps.mjs';
 
 describe('forkBlocks', () => {
   it('reads tagged sh blocks in order, inside list items too, and leaves every other block alone', () => {
@@ -49,5 +49,26 @@ describe('docs/FORKING.md', () => {
     for (const { code, line } of blocks) {
       for (const command of code.split(/\n(?! )/)) expect(command, `docs/FORKING.md:${line}`).toMatch(/^(npm run [\w:-]+ -- |rm -rf )/);
     }
+  });
+});
+
+describe("forkTestSkip: the fork test runs on upstream's tree, and skips in a fork", () => {
+  it("never skips on upstream's config: as it is, at a new address, or with a new language such as Spanish", () => {
+    const upstream = { url: UPSTREAM_SITE.url, locales: UPSTREAM_SITE.locales };
+    expect(forkTestSkip(upstream)).toBeUndefined();
+    expect(forkTestSkip({ ...upstream, url: `${UPSTREAM_SITE.url}/` })).toBeUndefined();
+    expect(forkTestSkip({ ...upstream, url: 'https://a-new-address.example' })).toBeUndefined();
+    // Upstream adds a real Spanish translation: the steps then fail loudly; the test never goes quiet.
+    expect(forkTestSkip({ ...upstream, locales: [...UPSTREAM_SITE.locales, 'es'] })).toBeUndefined();
+    // No config to read: run (and fail on it), never skip.
+    expect(forkTestSkip(undefined)).toBeUndefined();
+  });
+
+  it('skips in a fork, whatever its language, with one line that names both sites', () => {
+    const pt = forkTestSkip({ url: 'https://passosfaceis.pt', locales: ['pt', 'en'] });
+    expect(pt).toMatch(/^site\.config\.yaml is your site's \(https:\/\/passosfaceis\.pt, pt, en\), not upstream's \(/);
+    expect(pt).not.toContain('\n');
+    expect(forkTestSkip({ url: 'https://pasosfaciles.es', locales: ['es', 'en'] })).toMatch(/pasosfaciles\.es/);
+    expect(forkTestSkip({ url: 'https://lucia.github.io', locales: ['es', 'en', 'lt'] })).toBeDefined();
   });
 });

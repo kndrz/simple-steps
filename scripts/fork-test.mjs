@@ -24,16 +24,18 @@
  * Anything more the copy needs to pass is a step missing from docs/FORKING.md: add it there (in a
  * fork-step block), never here.
  *
- * A fork that has done these steps already has Spanish (content/es/ or locales/es.json): the steps
- * cannot run on it again, so the test says so in one line and passes; the rest of the fork's gate
- * checks its own site. `--keep` leaves .fork-test/ in place after a run that passed.
+ * It always runs on upstream's own tree (site.config.yaml with upstream's address or languages,
+ * forkTestSkip in scripts/lib/fork-steps.mjs), even one that has the doc's language already: then
+ * the steps fail, loudly, rather than the test switching itself off. A fork (its own address and
+ * languages) has done the steps: the test says so in one line and passes; the rest of the fork's
+ * gate checks its own site. `--keep` leaves .fork-test/ in place after a run that passed.
  */
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parse, parseDocument } from 'yaml';
-import { forkBlocks } from './lib/fork-steps.mjs';
+import { forkBlocks, forkTestSkip } from './lib/fork-steps.mjs';
 import { externalRequestsInHtml, findLeaks, scanDist } from './lib/scan.mjs';
 
 const root = resolve('.');
@@ -59,17 +61,16 @@ const options = blocks.filter((b) => b.tag === 'fork-option');
 const lang = steps.map((b) => b.code.match(/npm run new-locale -- ([\w-]+)/)?.[1]).find(Boolean);
 if (!lang) fail('docs/FORKING.md has no ```sh fork-step block with "npm run new-locale -- <lang>": nothing to run');
 
-// A fork that has done the steps: they add the language to upstream's tree, and this tree has it.
-const done = [`content/${lang}`, `locales/${lang}.json`].find((p) => existsSync(join(root, p)));
-if (done) {
-  console.log(
-    `fork-test: skipped: ${done} is here already, so this is a fork that has done docs/FORKING.md (its steps add "${lang}" to upstream's tree). Nothing to fix; the rest of the gate checks your site.`,
-  );
+// A fork has done the steps already (its own address and languages): say so and pass. Upstream's
+// own tree always runs them, even when it has the doc's language itself (then they fail loudly).
+const skip = forkTestSkip(parse(readFileSync(join(root, 'site.config.yaml'), 'utf8')));
+if (skip) {
+  console.log(`fork-test: skipped: ${skip}`);
   process.exit(0);
 }
 
 // --- the clean copy
-const skip = new Set([
+const notCopied = new Set([
   'node_modules',
   'dist',
   'dist-sync',
@@ -86,7 +87,7 @@ const skip = new Set([
 rmSync(work, { recursive: true, force: true });
 mkdirSync(work);
 for (const name of readdirSync(root)) {
-  if (skip.has(name)) continue;
+  if (notCopied.has(name)) continue;
   cpSync(join(root, name), join(work, name), {
     recursive: true,
     filter: (src) => !src.startsWith(join(root, 'docs/screenshots')),
