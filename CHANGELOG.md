@@ -196,6 +196,17 @@ forks should read **Changed** and **Removed** before pulling).
   (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
 ### Changed
+- **Translation stamps name text, not commits (forks: run `npm run migrate -- stamps` once).**
+  `translatedFrom: {lang: en, rev: <commit>}` broke whenever a branch was rebased (or merged with
+  GitHub's "Rebase and merge"): the commit ids changed, so `i18n:status -- --strict` failed. Now a
+  stamp is `{lang: en, source: <blob>, practice: <blob>}`: the git blob ids of the original's
+  `index.md` and `practice.yaml`. A blob id is the address of the content, so no history rewrite
+  changes it. `--mark` and `new-locale` write it, `npm run migrate -- stamps` converts old stamps
+  (the same versions, so nothing becomes outdated), and an outdated lesson says how to see what
+  changed (`git diff <blob> HEAD:<file>`). `--strict` now also fails on stamps it cannot check (a
+  shallow clone; `--allow-shallow` lets them pass) and on old stamps in the template language
+  ([docs/TRANSLATING.md](docs/TRANSLATING.md#check)). `scripts/in-container.sh` mounts a
+  worktree's git folder, so git works in the container there too.
 - **Country facts have a place (forks: rewrite these).** A lesson lists under `country:` the places
   that hold a fact of one country (`step 8 tip: where to report a scam`). The English template says
   them in general words instead of "Adapt for your country"; a fork rewrites exactly those places
@@ -392,6 +403,10 @@ forks should read **Changed** and **Removed** before pulling).
     `postcard.svg`, `not-filed.svg`, `key-ring.svg`): copy the new `diagram:` blocks from
     `content/en/`, or keep a copy of the old file. A new colour role, `onamber` (ink that stays dark
     on amber), is in the drawings' palette.
+
+### Deprecated
+- `translatedFrom.rev` (a commit id) is read until 0.3.0, with a hint, and then removed. Convert it
+  with `npm run migrate -- stamps` ([docs/FORKING.md](docs/FORKING.md#upgrading-a-fork-from-before-blob-id-stamps)).
 
 ### Fixed
 - The English site showed notes for translators ("Adapt for your country: …") to learners in eight

@@ -38,6 +38,15 @@ In the pull request:
 - [ ] New or changed pictures: `npm run marks` (or `scripts/in-container.sh npm run marks`) and
   commit `capture/picture-marks.json` ([CAPTURE.md](../docs/CAPTURE.md#run)).
 
+## A translation pull request
+
+- [ ] Each lesson you translated or brought up to date: `npm run i18n:status -- --mark <lang>/<id>`
+  after your last change to it. Its `translatedFrom` then names the original's text as it is now
+  (by git blob id; never type it by hand). Changed the original in the same pull request? Run
+  `--mark` after both changes and commit them together.
+- [ ] `npm run i18n:status -- --strict` passes ([TRANSLATING.md](../docs/TRANSLATING.md#check)).
+- [ ] Rebasing your branch, squashing it or "Rebase and merge" is fine: the stamp names text, not commits.
+
 ## Code and screens
 
 ```bash

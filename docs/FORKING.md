@@ -236,6 +236,21 @@ after `git pull upstream main`:
    steps that do not have the recipe's shape. `npm run lesson:sheet -- <id>` shows a lesson's
    steps with their kinds on one sheet.
 
+### Upgrading a fork from before blob-id stamps
+
+Until 0.1.x a translation's `translatedFrom` named a commit (`rev:`). A rebase rewrites commits, so
+those stamps broke. Since December 2026 they name the original's text by git blob id
+([TRANSLATING.md](TRANSLATING.md#check)). `i18n:status` still reads `rev:` until 0.3.0, with a hint.
+Once, after `git pull upstream main`, in a clone with its whole history:
+
+```bash
+npm run migrate -- stamps          # each rev: becomes source: (and practice:) at that commit
+npm run i18n:status -- --strict    # nothing became outdated by this
+```
+
+A commit it cannot find is named, and that lesson is left as it is: check it against its
+original, then `npm run i18n:status -- --mark es/<id>`.
+
 ## The rules every fork keeps
 
 The licences let you do almost anything, but please keep the [principles](PRINCIPLES.md): free,

@@ -14,7 +14,7 @@ npm run i18n:status                    # per language: what is missing, draft or
 | File | What | Notes |
 |---|---|---|
 | `locales/<lang>.json` | Buttons, menus, short texts | Copy `en.json`. Keep the keys, translate the values. Keep `{n}`, `{total}`, `{title}`, `{name}`, `{level}`, `{device}`, `{devices}` as they are, and keep `\u00a0` (a space that does not break the line, so "Step 3" stays together). |
-| `content/<lang>/lessons/<id>/index.md` | One lesson | Keep the folder name, `id:`, `order:`, `group:`, `level:`, `ai-stage:`, `teaches:`, `uses:`, `platforms:` and `needs:` (and a step's `only:`), the number and order of the steps and the file names of the pictures. Translate `title`, `summary`, every line under `short:` (the short version, 3 to 5 lines), each step's `title`, `text`, `tip`, `warning`, `alt`. Keep each step's `kind:` (do, read or spot: it decides the "I did it" tick) and the lesson's `recipe:` as they are: they are the same in every language, and `lessons:check` stops a lesson whose kinds differ from the English. Leave `translatedFrom` as it is. `reviewed:` (only some lessons have it) is the day the facts were last checked: set it to the day **you** checked them for your language and country ([Keeping facts fresh](LESSONS.md#keeping-facts-fresh)). `draft: true` means the steps are not written yet: only the short version is shown (not the same as `status: draft`). When the lesson is translated and checked, change `status: draft` to `status: published` (see [LESSONS.md](LESSONS.md)). |
+| `content/<lang>/lessons/<id>/index.md` | One lesson | Keep the folder name, `id:`, `order:`, `group:`, `level:`, `ai-stage:`, `teaches:`, `uses:`, `platforms:` and `needs:` (and a step's `only:`), the number and order of the steps and the file names of the pictures. Translate `title`, `summary`, every line under `short:` (the short version, 3 to 5 lines), each step's `title`, `text`, `tip`, `warning`, `alt`. Keep each step's `kind:` (do, read or spot: it decides the "I did it" tick) and the lesson's `recipe:` as they are: they are the same in every language, and `lessons:check` stops a lesson whose kinds differ from the English. Leave `translatedFrom` as it is (`--mark` updates it, see [Check](#check)). `reviewed:` (only some lessons have it) is the day the facts were last checked: set it to the day **you** checked them for your language and country ([Keeping facts fresh](LESSONS.md#keeping-facts-fresh)). `draft: true` means the steps are not written yet: only the short version is shown (not the same as `status: draft`). When the lesson is translated and checked, change `status: draft` to `status: published` (see [LESSONS.md](LESSONS.md)). |
 | `content/<lang>/lessons/<id>/practice.yaml` | "Try it" and "Check yourself" (some lessons) | Translate the words; keep every id, `screen:`, `step:`, `do:`, `target:`, `show:`, `icon:`, `right:`, `typos:`, `switch:` and the picture paths. See [Try it and Check yourself](#try-it-and-check-yourself) below. |
 | `content/<lang>/groups.yaml` | The topics: the list by topic and the topic on each lesson | Translate `title` and `summary`. Keep the `id` and `icon`. |
 | `content/<lang>/levels.yaml` | The levels, the AI ladder and the questions of "Where do I start?" | Translate `title`, `summary`, `canAlready`, `ladder` and the `questions`. Keep every `id`, the order and the number of questions of each level. |
@@ -188,7 +188,7 @@ and blocks: `{{#if features.progressSync}} … {{else}} … {{/if}}`. A typo sto
 
 ```bash
 npm run i18n:status              # missing UI keys, lessons missing / draft / outdated / untracked
-npm run i18n:status -- --strict  # the gate: every published translation has translatedFrom, every rev is a real commit, the template is up to date
+npm run i18n:status -- --strict  # the gate: every published translation has translatedFrom, every stamp names a real version of its original, the template is up to date
 npm run lessons:check -- --lang es   # pictures, captions, links, TODOs left, long sentences
 npm run test                     # missing/extra keys, schema, placeholders
 npm run dev                      # look at it (drafts too): http://localhost:4321/<lang>/ (the default language: /)
@@ -196,14 +196,38 @@ npm run dev                      # look at it (drafts too): http://localhost:432
 
 Untranslated and draft lessons show the default language with a "not translated yet" note, so you can publish lesson by lesson.
 
-Every translated lesson keeps `translatedFrom: { lang, rev }` (`new-locale` writes it): the lesson
-and the commit it was translated from. The gate (`i18n:status -- --strict`) fails on a published
-lesson of a language other than the site's default one without it, and on a `rev:` that is no
-commit of the original lesson (typed by hand, or copied from another repository): set it with
-`--mark`, never by hand. A shallow clone cannot tell (it lacks old commits), so there the gate
-only says how many it could not check; CI checks out the whole history. When the original lesson
-changes later, `i18n:status` marks your translation **outdated**. Update it, then
-`npm run i18n:status -- --mark es/01-email` records that it matches the original again.
+Every translated lesson keeps a stamp of what it was translated from (`new-locale` and `--mark`
+write it, never type it by hand):
+
+```yaml
+translatedFrom: {lang: en, source: 4b50b73d8057, practice: 39e656f52124}
+```
+
+`lang` is the original's language; `source` is the original `index.md` as it was then, by its git
+blob id, and `practice` its `practice.yaml` (only a lesson with one has it). A blob id is the
+address of a file's content, not of a commit: rebasing your branch, squashing it or GitHub's
+"Rebase and merge" never makes it wrong.
+
+When the original changes later, `i18n:status` marks your translation **outdated**. Only its words
+count: a new status, comment, id, tag or picture path does not. It also says how to see what
+changed: `git diff 4b50b73d8057 HEAD:content/en/lessons/01-email/index.md`. Update your
+translation, then `npm run i18n:status -- --mark es/01-email`: the stamp now names the original
+as it is (the original's change need not be committed first; commit both together).
+
+The gate (`i18n:status -- --strict`) fails on:
+
+- a published lesson of a language other than the site's default one without `translatedFrom`;
+- a stamp that names no version of the original in this branch's history (typed by hand, copied
+  from another repository, or a text that was never committed): check the translation, then `--mark`;
+- a stamp it cannot check because the history is not here (a shallow clone, `git clone --depth 1`):
+  `git fetch --unshallow` (CI checks out the whole history), or `--allow-shallow` to let it pass.
+  Most stamps need no history at all: they name the original as it is now;
+- in the template language (below): a published lesson that is outdated, or an old stamp.
+
+**The old stamp** (until 0.1.x) was a commit: `translatedFrom: {lang: en, rev: 1a2b3c4}`. A rebase
+rewrites commits, so those broke. `i18n:status` still reads them, with a hint, until 0.3.0, which
+drops `rev:`. Convert them once with `npm run migrate -- stamps` (in a clone with its history: it
+looks up each commit).
 
 The template language (`templateLocale` in `site.config.yaml`, English upstream) is what forks copy,
 so the gate holds it to more: a published lesson of it may not be outdated. Change a Lithuanian

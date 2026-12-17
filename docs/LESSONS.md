@@ -559,7 +559,7 @@ country:
 - **A translation rewrites them, and says so.** It lists each place its source names under
   `country:` once the translator has rewritten it for this site's country, or in general words:
   ```yaml
-  translatedFrom: {lang: en, rev: 1a2b3c4}
+  translatedFrom: {lang: en, source: 4b50b73d8057}
   countryChecked: [step 2 tip, step 8 tip, short 5]
   ```
   `new-locale` leaves `countryChecked:` out of a copy, so `lessons:check` stops a published
@@ -699,14 +699,15 @@ npm run new-locale -- es --from en          # a whole new language (once)
 npm run i18n:status                         # what is missing, draft or outdated, per language
 ```
 
-Each translated lesson records its source: `translatedFrom: { lang: en, rev: 1a2b3c4 }`. A
+Each translated lesson records its source: `translatedFrom: {lang: en, source: 4b50b73d8057}`,
+the original's text by its git blob id, which no rebase changes ([TRANSLATING.md](TRANSLATING.md#check)). A
 published lesson in any language but the site's default one must have it: the gate runs
 `npm run i18n:status -- --strict`, which fails on one without (a translation nobody could tell is
 behind). When the source text changes later, `i18n:status` marks the translation **outdated**
 (work to do, not a failure). After updating it:
 
 ```bash
-npm run i18n:status -- --mark es/13-send-a-photo   # rev → the source's latest commit
+npm run i18n:status -- --mark es/13-send-a-photo   # the stamp → the source as it is now
 ```
 
 A translation goes through the same draft → review → published steps.
