@@ -56,3 +56,37 @@ export function forkTestSkip(config, upstream = UPSTREAM_SITE) {
   if (!url || url === upstream.url || sameLocales) return undefined;
   return `site.config.yaml is your site's (${url}, ${locales.join(', ')}), not upstream's (${upstream.url}, ${upstream.locales.join(', ')}): this test runs docs/FORKING.md on upstream's tree, and your site has done those steps. Nothing to fix; the rest of the gate checks your site.`;
 }
+
+/**
+ * The shell commands of the ```bash / ```sh blocks of a Markdown text (or of one of its sections, by
+ * heading), as written: comments and blank lines dropped, a line ending in "\" joined with the next.
+ * @param {string} markdown
+ * @param {string} [section] a heading line, e.g. "## Bring it to your country": only that section
+ * @returns {string[]}
+ */
+export function shellCommands(markdown, section) {
+  let text = markdown;
+  if (section) {
+    // From the heading to the next one of its level or higher (a "# comment" in a code block is no heading).
+    const level = section.match(/^#+/)?.[0].length ?? 2;
+    const lines = markdown.split('\n');
+    const start = lines.indexOf(section);
+    if (start < 0) return [];
+    let end = start + 1;
+    for (let fenced = false; end < lines.length; end++) {
+      const line = lines[end] ?? '';
+      if (/^ *```/.test(line)) fenced = !fenced;
+      else if (!fenced && new RegExp(`^#{1,${level}} `).test(line)) break;
+    }
+    text = lines.slice(start + 1, end).join('\n');
+  }
+  const out = [];
+  for (const [, body = ''] of text.matchAll(/^ *```(?:bash|sh)\b[^\n]*\n([\s\S]*?)^ *```\s*$/gm)) {
+    const lines = body.replace(/\\\n\s*/g, '').split('\n');
+    for (const line of lines) {
+      const command = line.replace(/(^|\s)#.*$/, '').trim();
+      if (command) out.push(command.replace(/\s+/g, ' '));
+    }
+  }
+  return out;
+}

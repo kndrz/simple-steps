@@ -4,7 +4,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { forkBlocks, forkTestSkip, UPSTREAM_SITE } from '../../scripts/lib/fork-steps.mjs';
+import { forkBlocks, forkTestSkip, shellCommands, UPSTREAM_SITE } from '../../scripts/lib/fork-steps.mjs';
 
 describe('forkBlocks', () => {
   it('reads tagged sh blocks in order, inside list items too, and leaves every other block alone', () => {
@@ -70,5 +70,27 @@ describe("forkTestSkip: the fork test runs on upstream's tree, and skips in a fo
     expect(pt).not.toContain('\n');
     expect(forkTestSkip({ url: 'https://pasosfaciles.es', locales: ['es', 'en'] })).toMatch(/pasosfaciles\.es/);
     expect(forkTestSkip({ url: 'https://lucia.github.io', locales: ['es', 'en', 'lt'] })).toBeDefined();
+  });
+});
+
+describe('README.md', () => {
+  const readme = readFileSync('README.md', 'utf8');
+  const forking = readFileSync('docs/FORKING.md', 'utf8');
+
+  it('shellCommands reads the commands of a section as written', () => {
+    const md =
+      '# A\n## One\n```bash\nnpm ci   # comment\n# only a comment\nnpm run x -- \\\n  --y z\n```\n## Two\n```sh\nnpm run two\n```\n';
+    expect(shellCommands(md, '## One')).toEqual(['npm ci', 'npm run x -- --y z']);
+    expect(shellCommands(md)).toEqual(['npm ci', 'npm run x -- --y z', 'npm run two']);
+    expect(shellCommands(md, '## Three')).toEqual([]);
+  });
+
+  it('"Bring it to your country" uses the commands of docs/FORKING.md, word for word', () => {
+    const commands = shellCommands(readme, '## Bring it to your country');
+    const documented = new Set(shellCommands(forking));
+    for (const command of commands) expect(documented, `README.md: ${command}`).toContain(command);
+    // The new language as the fork test runs it (with its quotation marks and alphabet).
+    const step = forkBlocks(forking).find((b) => b.tag === 'fork-step' && b.code.startsWith('npm run new-locale'));
+    if (commands.some((c) => c.startsWith('npm run new-locale'))) expect(commands).toContain(step?.code);
   });
 });

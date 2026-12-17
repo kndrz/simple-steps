@@ -90,7 +90,8 @@ has a working Spanish site. No language, brand or legal text is hard-coded; ever
 config file and a text folder per language.
 
 ```bash
-npm run new-locale -- es --from en   # Spanish, copied from the English template
+# Spanish from the English template, with Spanish quotation marks and alphabet:
+npm run new-locale -- es --from en --quotes «» --letters aábcdeéfghiíjklmnñoópqrstuúüvwxyz
 npm run setup                        # name, domain, who runs it → site.config.yaml
 ```
 
