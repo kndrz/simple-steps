@@ -102,12 +102,33 @@ describe('lesson checks', () => {
     expect(found(lesson({ text: 'Type **gmail.com** and press Enter.' }))).toEqual([]);
   });
 
-  it('away: true only on a step to do, and only where nothing else says it', () => {
+  it('away: true only on a step to do; it also picks the way back from an app, so it is never left over', () => {
     const read = lesson({});
     read.steps[1] = { ...read.steps[1]!, away: true };
     expect(found(read)).toMatchObject([{ rule: 'come-back', level: 'error' }]);
-    expect(found(lesson({ text: 'Open **gmail.com**.', away: true }))).toMatchObject([{ rule: 'come-back', level: 'warning' }]);
+    expect(found(lesson({ image: { src: 'media/shared/phone/paste.svg', alt: 'An app' }, away: true }))).toEqual([]);
     expect(found(lesson({ image: { src: 'media/en/01-x/1.webp', alt: 'This site' }, away: true }))).toEqual([]);
+  });
+
+  it('a step that names a text message or a notice (meta.appWords) says away: true', () => {
+    const words = {
+      address: ['address bar'],
+      type: ['type'],
+      go: ['open'],
+      app: ['text message', 'sms', 'notification*'],
+      button: 'Open {address}',
+    };
+    const withWords: CheckContext = { ...ctx, openWords: () => words };
+    const check = (l: Lesson) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '', practice: undefined }, withWords).filter(
+        (i) => i.rule === 'come-back',
+      );
+    expect(check(lesson({ text: 'A text message with a code arrives. Type the code.' }))).toMatchObject([
+      { rule: 'come-back', level: 'error' },
+    ]);
+    expect(check(lesson({ text: 'Read the code in the Notifications, then type it.' }))).toMatchObject([{ level: 'error' }]);
+    expect(check(lesson({ text: 'A text message with a code arrives. Type the code.', away: true }))).toEqual([]);
+    expect(check(lesson({ text: 'Press **Next**.' }))).toEqual([]);
   });
 });
 

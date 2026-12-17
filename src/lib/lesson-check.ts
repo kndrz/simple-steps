@@ -3,7 +3,7 @@
  * `npm run lessons:check` (every lesson, with hints) and the build (published lessons: errors stop it).
  * Pure functions: the caller says how to look at files, so tests need no disk.
  */
-import { goesAway, webAddresses } from './come-back.ts';
+import { unplacedSteps, webAddresses } from './come-back.ts';
 import { openLabel, openLink, openProblems } from './open-link.ts';
 import type { Practice } from './practice';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
@@ -55,6 +55,12 @@ export interface OpenWords {
   type: string[];
   /** Words that send the learner to a place: "open", "go to", "visit" (meta.goWords; may be empty). */
   go: string[];
+  /**
+   * Words for a message from another app (meta.appWords: "text message, sms, notification*"; may
+   * be empty): a step to do that names one sends the learner to that app, so it says `away: true`
+   * and gets the way back from an app (rule `come-back`).
+   */
+  app: string[];
   /** The key's words with {address} in them: "Open {address}". */
   button: string;
 }
@@ -71,9 +77,10 @@ export function openWordsOf(locale: { meta?: Record<string, unknown>; open?: { b
   const address = list(locale?.meta?.addressWords);
   const type = list(locale?.meta?.typeWords);
   const go = list(locale?.meta?.goWords);
+  const app = list(locale?.meta?.appWords);
   const button = locale?.open?.button;
   return address.length && type.length && typeof button === 'string' && button.includes('{address}')
-    ? { address, type, go, button }
+    ? { address, type, go, app, button }
     : undefined;
 }
 
@@ -586,7 +593,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     const tryHere = practice?.try?.step === i + 1;
     const drawing = step.image?.src.endsWith('.svg') ? ctx.read(step.image.src) : undefined;
     checkKind(step, { at, tryHere, drawing }, add);
-    checkAway(step, at, add);
+    checkAway(step, at, ctx.openWords?.(lang), add);
     checkOpen(step, { at, tryHere, words: ctx.openWords?.(lang), lang }, add);
     const picture = step.image?.src ?? step.video?.poster;
     const numbers =
@@ -632,6 +639,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     }
   }
   checkDevices(lesson, add);
+  checkWayBack(lesson, practice?.try?.step, add);
   checkRecipe(lesson, add, practice?.try?.step);
   const places = ctx.positionWords?.(lang);
   if (places) checkPositions(lesson, practice, places, add);
@@ -911,23 +919,27 @@ export function checkPageText(where: string, text: string, words: OpenWords | un
 }
 
 /**
- * The come-back card (src/lib/come-back.ts) is found from the step's data. Here: the derivation can
- * read the web address the text names (written in small letters, as the address bar shows it), and
- * `away: true` stands only on a step to do that nothing else marks as going away.
+ * The come-back card and the one way back (src/lib/come-back.ts) are found from the step's data.
+ * Here: the derivation can read the web address the text names (written in small letters, as the
+ * address bar shows it); `away: true` stands only on a step to do; and a step to do that names a
+ * message from another app (a text message, a notification: meta.appWords) says `away: true`, so
+ * its line says how to come back from an app, not through the tabs.
  */
-function checkAway(step: Step, at: string, add: Add) {
+function checkAway(step: Step, at: string, words: OpenWords | undefined, add: Add) {
   if (step.away && step.kind !== 'do') {
     add('error', 'come-back', at, `away: true on a ${step.kind} step: only a step to do sends the learner to another app or website`);
   }
-  if (step.away && goesAway({ ...step, away: undefined })) {
+  if (step.kind !== 'do') return;
+  const app = (words?.app ?? []).map(wordPattern);
+  const named = sentencesOf(step.text).find((s) => app.some((w) => w.test(s)));
+  if (named && !step.away) {
     add(
-      'warning',
+      'error',
       'come-back',
       at,
-      'away: true is not needed: the web address in the text or the picture already says the step happens elsewhere',
+      `"${clip(named)}" sends the learner to another app (meta.appWords): add away: true, so the step says how to come back from an app; tell them to read it without leaving, where they can (a notice at the top of the screen) (docs/LESSONS.md#doing-it-on-the-same-device)`,
     );
   }
-  if (step.kind !== 'do') return;
   const read = new Set(webAddresses(step.text));
   for (const written of webAddresses(step.text.toLowerCase())) {
     if (read.has(written)) continue;
@@ -937,6 +949,34 @@ function checkAway(step: Step, at: string, add: Add) {
       at,
       `write the web address ${written} in small letters, as the address bar shows it: the come-back card is found from it (docs/LESSONS.md#doing-it-on-the-same-device)`,
     );
+  }
+}
+
+/**
+ * The one way back (src/lib/come-back.ts › wayBackLines): after an "Open …" key, each step to do
+ * says how to come back from the site's tab, from another app, or nothing (back here). The reading
+ * uses the step's picture: a step to do with none, no web address and no `away:`, that is not the
+ * Try it step, cannot be placed (rule `way-back`, an error in a published lesson). Read once per
+ * device of a lesson with steps per device, as the learner walks it.
+ */
+function checkWayBack(lesson: Lesson, tryStep: number | undefined, add: Add) {
+  const devices = lesson.steps.some((s) => s.only) ? (lesson.platforms ?? []) : [undefined];
+  const seen = new Set<number>();
+  for (const device of devices) {
+    const numbers = lesson.steps.flatMap((s, i) => (!device || !s.only || s.only.includes(device) ? [i + 1] : []));
+    const steps = numbers.map((n) => lesson.steps[n - 1]!);
+    const tryAt = tryStep === undefined ? undefined : numbers.indexOf(tryStep) + 1 || undefined;
+    for (const k of unplacedSteps(steps, tryAt)) {
+      const n = numbers[k - 1]!;
+      if (seen.has(n)) continue;
+      seen.add(n);
+      add(
+        'error',
+        'way-back',
+        `step ${n}`,
+        `after the "Open …" key, this step to do has no picture: the player cannot tell whether it goes on in the site's tab (a picture of the site), back here (a picture of this website, the Try it screen) or in another app (away: true), so it cannot say how to come back (docs/LESSONS.md#doing-it-on-the-same-device)`,
+      );
+    }
   }
 }
 
