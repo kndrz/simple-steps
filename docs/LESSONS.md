@@ -152,6 +152,13 @@ steps:
 - **Placeholders** from the config: `{{site.name}}`, `{{operator.email}}` … ([TRANSLATING.md](TRANSLATING.md#placeholders)).
 - **Plain language:** one action per step, sentences under ~20 words, the button word in **bold**
   exactly as on screen ([TRANSLATING.md](TRANSLATING.md#writing-for-beginners-of-any-age)).
+- **Say where a browser control is only where it is true.** "The address bar at the top" is wrong
+  on a phone that shows it at the bottom, "the back arrow at the top left" in another browser. In
+  a step for every device (and in the short version, and the tasks of a Try it), say what it looks
+  like or point at the picture: "Press the address bar in the picture below". A step for one device
+  (`only:`) and a lesson for computers only may say the place (`lessons:check` rule `position`, a
+  hint; each language's place words and control words are in `locales/<lang>.json` › `meta`:
+  `positionWords`, `controlWords`, a `*` ends a stem, a word in `**…**` counts only in bold).
 - **Every "press X" names X as the screen shows it**, read off a real screen: "press **Log in**",
   never "press the link that lets you carry on". Words nobody could read off a screen (a sign-up
   nobody went through) make the lesson `unverified:`. A drawing that shows several of the named
@@ -167,6 +174,8 @@ the text is on the picture (`lessons:check` rule `numbers`, an error in a publis
 - Write the number right after the thing it marks: "In the field **First name** (1), type your
   first name", "Write your question (1). Press the arrow (2)". A group works too: "(1, 2)".
 - A step that lists the numbered things may be a numbered list instead: "1. They hurry you."
+- The numbers run 1, 2, 3 with none left out: a picture marked 1 and 3 makes the learner look
+  for a 2.
 - A drawing's numbers are the ones in yellow badges; a number in a white circle is part of the
   drawing (the numbered lines of a recipe). A screenshot's numbers are written by the capture tool
   to `capture/picture-numbers.json`; a picture made by hand gets its line there by hand.
@@ -231,8 +240,10 @@ published lesson). Lesson 0's way back is three steps: `only: [android]`, `only:
 
 A new lesson starts from a proven shape. `recipe:` in the front matter names it; `npm run
 new-lesson` asks for it and writes the first steps. `lessons:check` compares the lesson's steps
-with its recipe and gives **hints, never errors** while the shapes are young (they come from the
-first 23 lessons).
+with its recipe and gives **hints** while the shapes are young (they come from the first 23
+lessons). One order is an error in a published lesson: in a lesson with a Try it screen, the
+learner first looks at each part (`read`, `spot`), then practises on the look-alike screen, then
+does it for real. A `do` step before the practice would have them do the real task first.
 
 | `recipe:` | For | Its steps | Hints when |
 |---|---|---|---|
@@ -672,8 +683,8 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a `spot` step without a picture, or whose drawing marks nothing | no `recipe:`, or steps that do not have its shape ([recipes](#recipes)) |
 | a drawing on a `do` or `spot` step that labels none of the two or more controls its text names in bold: no word of them in it, no number the text points to (rule `label`: [number them](CAPTURE.md#drawings-without-words), "**Settings** (2)") | |
 | a web address in capital letters on a `do` step (the come-back card cannot read it); `away: true` on a step that is not `do` ([same device](#doing-it-on-the-same-device)) | `away: true` on a step whose address or picture already says it goes away |
-| a number on a step picture that the text never says as "(n)" (or as a numbered list), or a "(n)" in the text that is on no mark of the picture ([numbers in pictures](#numbers-in-pictures)) | |
-| a Try it screen on a step that is not a `do` step | |
+| a number on a step picture that the text never says as "(n)" (or as a numbered list), a "(n)" in the text that is on no mark of the picture, or a drawing's numbers with a gap (1 and 3, no 2) ([numbers in pictures](#numbers-in-pictures)) | |
+| a Try it screen on a step that is not a `do` step; a `do` step before it ([recipes](#recipes)) | a place word ("at the top", "viršuje") next to the address bar, the tabs or **Back** in a step for every device, the short version or a Try it task (rule `position`) |
 | the end text of a Try it (`done:`) that does not name the web address its step names ([hand over](#try-it-and-check-yourself)) | |
 | `explain:` without `alt`, with fewer than 2 or more than 4 `lines`, or with a picture that is not an SVG in `media/shared/` | a line of an explanation over 20 words, its alt text over 200 characters |
 | `explain:` that the default language has and a translation lacks (or the other way round), or with another drawing | |
