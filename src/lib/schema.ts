@@ -247,6 +247,11 @@ export const hasTick = (step: { kind: StepKind }): boolean => step.kind === 'do'
 
 const KIND_HELP = 'docs/LESSONS.md#step-kinds';
 
+/** `open:` of a step or of the short version: a web address, or `{url, label}` (src/lib/open-link.ts). */
+const openField = z.union([z.string(), z.object({ url: z.string(), label: z.string().optional() }).strict()]).superRefine((open, ctx) => {
+  for (const message of openProblems(open)) ctx.addIssue({ code: 'custom', message });
+});
+
 export const stepSchema = z.object({
   title: z.string().min(1),
   /** do, read or spot: what the step asks of the learner (STEP_KINDS). The same in every language. */
@@ -282,12 +287,7 @@ export const stepSchema = z.object({
    * key should show another address than the url's own. Nobody types an address into the lesson's
    * address bar: typing addresses is practised on a Try it screen.
    */
-  open: z
-    .union([z.string(), z.object({ url: z.string(), label: z.string().optional() }).strict()])
-    .superRefine((open, ctx) => {
-      for (const message of openProblems(open)) ctx.addIssue({ code: 'custom', message });
-    })
-    .optional(),
+  open: openField.optional(),
   /**
    * This step teaches how to do a lesson's task on the same phone or computer and come back (lesson
    * 0): the come-back card links here. One step of one lesson per language.
@@ -432,6 +432,14 @@ export const lessonSchema = z
      * 3 to 5 plain sentences; **bold** for the words to press or to type.
      */
     short: z.array(z.string().min(1)).min(3).max(5),
+    /**
+     * The lesson's main website, for those who read only the short version: an "Open chatgpt.com"
+     * key under it opens the site in a new tab, like a step's `open:` (src/lib/open-link.ts,
+     * docs/LESSONS.md "Doing it on the same device"). The short version names the key in bold
+     * (**Open chatgpt.com**) instead of telling the learner to type the address. The same in every
+     * language; the address on the key may differ.
+     */
+    open: openField.optional(),
     /**
      * A key under the short version, "Explain it simply": the lesson's idea as an everyday
      * comparison, a wordless drawing and 2 to 4 plain lines. Closed until the learner asks.

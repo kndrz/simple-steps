@@ -3,18 +3,28 @@
  * The short version of a lesson: the answer in half a minute, before any step.
  * Shown first on the lesson's page and at the top of its print sheet. The slot is for what
  * belongs to it on the lesson's page: the "Explain it simply" key.
+ * A lesson with `open:` (its main website) has the "Open chatgpt.com" key under the list on its
+ * page, so a learner who reads only the short version never types the address into this tab.
+ * The print sheet leaves the key out (`withKey={false}`): paper has nothing to press.
  */
 import ClipboardList from '@lucide/astro/icons/clipboard-list';
 import { renderInline, type LocalizedLesson } from '../lib/content';
 import { makeT } from '../lib/i18n';
+import { type BackFamily, openLink } from '../lib/open-link';
+import OpenKey from './OpenKey.astro';
 
 interface Props {
   lesson: LocalizedLesson;
   lang: string;
+  /** Show the lesson's "Open …" key (its page), or not (the print sheet). */
+  withKey?: boolean;
+  /** The device of the page's address, when it has one: the key's way back is written for it. */
+  family?: BackFamily;
 }
-const { lesson, lang } = Astro.props;
+const { lesson, lang, withKey = true, family } = Astro.props;
 const t = makeT(lang);
 const labelLang = lesson.fallback ? lang : undefined;
+const open = withKey ? openLink(lesson.data.open) : undefined;
 ---
 <section class="short" aria-labelledby="short-title">
   <div class="short-head" lang={labelLang}>
@@ -24,5 +34,6 @@ const labelLang = lesson.fallback ? lang : undefined;
   <ul class="short-list">
     {lesson.data.short.map((line) => <li set:html={renderInline(line, lesson.lang, lesson.source)} />)}
   </ul>
+  {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} />}
   <slot />
 </section>

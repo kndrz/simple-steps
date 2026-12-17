@@ -1,5 +1,6 @@
 /**
- * A lesson's cover: when the learner already began, the giant key says "Continue from step n"; the "Explain it simply" key opens its dialog.
+ * A lesson's cover: when the learner already began, the giant key says "Continue from step n"; the "Explain it simply" key opens its dialog;
+ * the way back under "Open chatgpt.com" (src/scripts/open-link.ts) is written for the device.
  * A lesson with steps per device (src/lib/progress/devices.ts): counted over the device's own steps.
  * On its first page, which asks "Which device do you have?", the device the learner used before
  * (when their steps tell it) comes first and says "You were here last time". Nothing more: no
@@ -8,6 +9,7 @@
 import { progressStore } from '../lib/progress';
 import { parseVariants, viewFor, viewHref } from '../lib/progress/devices';
 import { initExplain } from './explain';
+import { initOpenLink } from './open-link';
 
 const cover = document.querySelector<HTMLElement>('[data-cover]');
 if (cover) {
@@ -29,3 +31,4 @@ if (cover) {
   }
 }
 initExplain();
+initOpenLink();

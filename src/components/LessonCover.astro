@@ -5,7 +5,8 @@
  * to the steps ("Show me step by step", or "Continue from step n") and "Good to know first": the
  * lessons that teach what this one builds on. A lesson whose steps are not written yet (draft)
  * shows the short version only, and the way to the next lesson.
- * A lesson with `explain:` has a plain key under its short version: "Explain it simply".
+ * A lesson with `explain:` has a plain key under its short version: "Explain it simply"; one with
+ * `open:` (its main website) has the "Open chatgpt.com" key there first.
  *
  * A lesson with steps per device (src/lib/progress/devices.ts): its first page asks "Which device
  * do you have?" where the giant key would be, one plain link per device; each device has a first
@@ -29,6 +30,7 @@ import ShortVersion from './ShortVersion.astro';
 import { fill, groupsFor, isSwitchedOff, learnFirstFor, levelsFor, renderMarkdown, type LocalizedLesson } from '../lib/content';
 import { deviceList, makeT } from '../lib/i18n';
 import { forEveryDevice, sharedStart, variantsOf } from '../lib/progress/devices';
+import { backFamily } from '../lib/open-link';
 import { localeHref } from '../lib/urls';
 
 interface Props {
@@ -129,7 +131,7 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
     }
     {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
     {lesson.data.unverified && <p class="note" lang={labelLang} data-unverified-note>{t('lessons.unverified')}</p>}
-    <ShortVersion lesson={lesson} lang={lang}>{explain && <ExplainSimply explain={explain} lesson={lesson} lang={lang} />}</ShortVersion>
+    <ShortVersion lesson={lesson} lang={lang} family={backFamily(device)}>{explain && <ExplainSimply explain={explain} lesson={lesson} lang={lang} />}</ShortVersion>
     {
       draft ? (
         <>

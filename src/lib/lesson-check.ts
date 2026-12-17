@@ -1272,6 +1272,21 @@ export function checkAcrossLanguages(
     }
   }
 
+  // The short version's "Open …" key (open:): every language has it, or none does (the address on
+  // the key may differ: lt.wikipedia.org, www.wikipedia.org).
+  for (const { lang, lesson } of versions) {
+    if (!first || lang === first.lang) continue;
+    const has = (l: Lesson) => (l.open !== undefined ? 'open: (the key under the short version)' : 'no open:');
+    if (has(lesson) !== has(first.lesson)) {
+      issues.push({
+        rule: 'structure',
+        level: 'error',
+        where: lang,
+        message: `the lesson has ${has(lesson)}, but ${first.lang} has ${has(first.lesson)}: every language keeps the short version's key (docs/LESSONS.md#doing-it-on-the-same-device)`,
+      });
+    }
+  }
+
   // A translation rewrites the facts of one country: each country place of its source (country:)
   // is checked by the translator (countryChecked:, which new-locale leaves out of a copy), and one
   // it still has word for word was copied, not adapted (a fork's es copy of the en template).
