@@ -436,6 +436,36 @@ describe('lesson checks', () => {
     ]);
   });
 
+  it('a lesson with a Try it screen: look first, practise, then do it for real', () => {
+    const steps = (kinds: string) =>
+      kinds
+        .split(' ')
+        .map((kind, i) => ({ title: `Step ${i + 1}`, kind, text: 'Press **Next**.', image: { src: 'media/shared/marked.svg', alt: 'x' } }));
+    const practice = (step: number) =>
+      practiceSchema.parse({
+        try: {
+          step,
+          screen: 'browser',
+          words: { pages: [{ id: 'home', title: 'Home' }] },
+          tasks: [
+            { do: 'tap', target: 'address', ask: 'Press the address bar.', feedback: { right: 'Yes.', again: 'No.', hint: 'There.' } },
+          ],
+          done: { text: 'Now do it for real.' },
+        },
+      });
+    const found = (kinds: string, at: number) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({ steps: steps(kinds) }), body: '', practice: practice(at) }, ctx)
+        .filter((i) => i.rule === 'recipe')
+        .map((i) => `${i.level} ${i.where}`);
+    // Look (read, spot), practise, real: fine, and no "at least 3 do steps" hint.
+    expect(found('read spot read do do', 4)).toEqual([]);
+    expect(found('do do do', 1)).toEqual([]);
+    // The task done for real before the practice: an error on each such step.
+    expect(found('do read do do', 3)).toEqual(['error step 1']);
+    // No "do it for real" after the practice: a hint.
+    expect(found('read read do', 3)).toEqual(['warning lesson']);
+  });
+
   it('raw HTML in a lesson is an error (the site would show it as text)', () => {
     expect(rules(lesson({}, { text: 'Press <a href="https://scam.example">Bank</a>.' }))).toContain('html');
     expect(rules(lesson({}, { tip: '<meta http-equiv="refresh" content="0;url=/x">' }))).toContain('html');

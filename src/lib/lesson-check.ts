@@ -485,7 +485,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     }
   }
   checkDevices(lesson, add);
-  checkRecipe(lesson, add);
+  checkRecipe(lesson, add, practice?.try?.step);
   if (practice) checkPractice(lesson, practice, { media, text, add });
   return issues;
 }
@@ -494,24 +494,48 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
  * What each recipe's steps look like (docs/LESSONS.md, "Recipes"), as hints: the shapes come from
  * 23 lessons, so they warn until more lessons show they hold. Each check returns what is off.
  */
-export const RECIPE_SHAPES: Record<Recipe, (count: Record<StepKind, number>, total: number, lesson: Lesson) => string[]> = {
-  'how-to': (n, total) => [
-    n.do < 3 ? `a how-to walks through a task: at least 3 do steps (it has ${n.do})` : '',
-    n.do * 2 < total ? `most steps of a how-to are do steps: ${n.do} of ${total} here (is it recipe understand or stay-safe?)` : '',
-    n.do > 8 ? `${n.do} do steps: a how-to of more than 8 is two tasks, so make it two lessons` : '',
-  ],
-  'stay-safe': (_, _total, lesson) => [
-    lesson.steps[0]?.kind === 'do' ? 'a stay-safe lesson first shows the danger: start with a read or spot step' : '',
-  ],
-  understand: (n, total, lesson) => [
-    lesson.explain ? '' : 'an understand lesson carries one everyday comparison: add explain: (docs/LESSONS.md#explain-it-simply)',
-    n.read * 2 < total ? `most steps of an understand lesson are read steps: ${n.read} of ${total} here (is it a how-to?)` : '',
-  ],
-  'app-tour': (n) => [n.do < 3 ? `an app tour opens the app and uses its main places: at least 3 do steps (it has ${n.do})` : ''],
-};
+export const RECIPE_SHAPES: Record<Recipe, (count: Record<StepKind, number>, total: number, lesson: Lesson, tryStep?: number) => string[]> =
+  {
+    // With a Try it screen: look at each part first (read, spot), practise on the screen, then do it for real.
+    'how-to': (n, total, lesson, tryStep) =>
+      tryStep
+        ? [
+            lesson.steps.slice(tryStep).some((s) => s.kind === 'do')
+              ? ''
+              : `after the Try it screen (step ${tryStep}) comes "do it for real": a do step after it`,
+          ]
+        : [
+            n.do < 3 ? `a how-to walks through a task: at least 3 do steps (it has ${n.do})` : '',
+            n.do * 2 < total ? `most steps of a how-to are do steps: ${n.do} of ${total} here (is it recipe understand or stay-safe?)` : '',
+            n.do > 8 ? `${n.do} do steps: a how-to of more than 8 is two tasks, so make it two lessons` : '',
+          ],
+    'stay-safe': (_, _total, lesson) => [
+      lesson.steps[0]?.kind === 'do' ? 'a stay-safe lesson first shows the danger: start with a read or spot step' : '',
+    ],
+    understand: (n, total, lesson) => [
+      lesson.explain ? '' : 'an understand lesson carries one everyday comparison: add explain: (docs/LESSONS.md#explain-it-simply)',
+      n.read * 2 < total ? `most steps of an understand lesson are read steps: ${n.read} of ${total} here (is it a how-to?)` : '',
+    ],
+    'app-tour': (n) => [n.do < 3 ? `an app tour opens the app and uses its main places: at least 3 do steps (it has ${n.do})` : ''],
+  };
 
-/** The lesson's recipe and its steps' kinds: hints only. */
-function checkRecipe(lesson: Lesson, add: Add) {
+/**
+ * The lesson's recipe and its steps' kinds: hints, and one error. In a lesson with a Try it screen
+ * the learner first looks (read, spot), then practises, then does it for real: a step to do before
+ * the practice has them do the task for real first (twice, or in the lesson's own tab).
+ */
+function checkRecipe(lesson: Lesson, add: Add, tryStep?: number) {
+  if (tryStep && !lesson.draft) {
+    for (const [i, step] of lesson.steps.entries()) {
+      if (i + 1 >= tryStep || step.kind !== 'do') continue;
+      add(
+        'error',
+        'recipe',
+        `step ${i + 1}`,
+        `a do step before the Try it screen (step ${tryStep}): the learner would do the task for real before practising it. Make it a step to look at (read, or spot with marks), or put it after the practice (docs/LESSONS.md#recipes)`,
+      );
+    }
+  }
   if (!lesson.recipe) {
     add(
       'warning',
@@ -532,7 +556,7 @@ function checkRecipe(lesson: Lesson, add: Add) {
     );
   }
   if (!lesson.recipe) return;
-  for (const problem of RECIPE_SHAPES[lesson.recipe](count, lesson.steps.length, lesson)) {
+  for (const problem of RECIPE_SHAPES[lesson.recipe](count, lesson.steps.length, lesson, tryStep)) {
     if (problem) add('warning', 'recipe', 'lesson', `recipe: ${lesson.recipe}: ${problem}`);
   }
 }
