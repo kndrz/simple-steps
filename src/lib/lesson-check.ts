@@ -1039,7 +1039,7 @@ export function checkAcrossLanguages(
         rule: 'translation',
         level: 'warning',
         where: lang,
-        message: `short version, line ${i + 1}: ${bare.map((n) => `**${n}**`).join(', ')} as another language writes it, with nothing in ${lang} next to it: write the ${lang} word, then the screen word in brackets, as the steps do (nustatymai (**Settings**))`,
+        message: `short version, line ${i + 1}: ${bare.map((n) => `**${n}**`).join(', ')} as another language writes it, with nothing in ${lang} next to it: write the ${lang} word, then the screen word in brackets, as the steps do: <your word> (**${bare[0]}**)`,
       });
     }
     // The learner's own words come first, the other language's screen word in brackets after
