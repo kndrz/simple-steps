@@ -75,3 +75,66 @@ export function comeBackStep(steps: readonly AwayStep[], isHome = false): number
   if (i < 0 || steps.slice(0, i + 1).some((s) => s.open !== undefined)) return undefined;
   return i + 1;
 }
+
+/**
+ * The line under a step's title that says how to come back to this lesson (src/components/WayBack.astro,
+ * docs/LESSONS.md "Doing it on the same device"). One way back, the same everywhere:
+ * - `tab`: the step goes on in the tab the "Open …" key opened. After a few pages there the
+ *   browser's Back goes to the site's previous page, not to the lesson, so the line names the tabs
+ *   button (a square with a number on Android, two squares on an iPhone), then this lesson's tab.
+ * - `app`: the step happens in another app (`away: true`: the messages app, the email app). The
+ *   line says how to get back to the browser from there.
+ */
+export type WayBack = 'tab' | 'app';
+
+/**
+ * Each of the learner's steps' way-back line (same order as `steps`; undefined: none). Read from
+ * the steps' data, the same in every language, so no lesson has to switch it on:
+ * - the step with the "Open …" key has its way back under the key (src/components/OpenKey.astro);
+ * - from there on, every step to do that is not on this website (goesAway: a picture of the site,
+ *   another site or an app) goes on in the opened tab: `tab`;
+ * - the site's part is over at the first step to do on this website again (its own picture, a Try
+ *   it screen): no line from there until the next "Open …" key;
+ * - a step with `away: true` is in another app: `app`, wherever it stands;
+ * - steps to read or to spot are read here, in the lesson: no line, and the site's part goes on;
+ * - the lesson that teaches the way back (`isHome`, lesson 0) has no line at all.
+ * lessons:check (rule `way-back`) reports a step after an "Open …" key the reading cannot place.
+ */
+export function wayBackLines(steps: readonly AwayStep[], isHome = false): (WayBack | undefined)[] {
+  let onSite = false;
+  return steps.map((s) => {
+    if (isHome) return undefined;
+    if (s.open !== undefined) {
+      onSite = true;
+      return undefined;
+    }
+    if (s.kind !== 'do') return undefined;
+    if (s.away) return 'app';
+    if (!goesAway(s)) {
+      onSite = false;
+      return undefined;
+    }
+    return onSite ? 'tab' : undefined;
+  });
+}
+
+/**
+ * The steps (1-based places in `steps`) the way-back reading cannot place: a step to do after an
+ * "Open …" key with no picture or clip, no web address and no `away:`, which is not the Try it step
+ * (`tryStep`). Is it still on the site, back here, or in an app? Empty when every step is placed.
+ */
+export function unplacedSteps(steps: readonly AwayStep[], tryStep?: number): number[] {
+  const out: number[] = [];
+  let onSite = false;
+  steps.forEach((s, i) => {
+    if (s.open !== undefined) {
+      onSite = true;
+      return;
+    }
+    if (s.kind !== 'do' || s.away) return;
+    const shown = s.image !== undefined || s.video !== undefined || webAddresses(s.text).length > 0;
+    if (onSite && !shown && tryStep !== i + 1) out.push(i + 1);
+    if (!goesAway(s)) onSite = false;
+  });
+  return out;
+}
