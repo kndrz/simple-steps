@@ -16,6 +16,7 @@ import { curriculumIssues, learnFirst, levelPath, type WhereQuestion, whereWalk 
 import { checkLesson, formatIssue, openWordsOf, type CheckContext, unverifiedAllowed } from './lesson-check';
 import { asShown, pickVersions, shownAs, switchedOff } from './lesson-versions';
 import { resolveContentLinks } from './links';
+import { emailWords } from './email-copy';
 import { createMarkdown } from './markdown';
 import { pictureNumbers } from './picture-numbers';
 import { renderTemplate } from './template';
@@ -421,7 +422,8 @@ const renderers = new Map<string, ReturnType<typeof createMarkdown>>();
 const markdownFor = (lang: string) => {
   let md = renderers.get(lang);
   if (!md) {
-    md = createMarkdown(makeT(lang)('open.newTab'));
+    const t = makeT(lang);
+    md = createMarkdown(t('open.newTab'), emailWords(t));
     renderers.set(lang, md);
   }
   return md;

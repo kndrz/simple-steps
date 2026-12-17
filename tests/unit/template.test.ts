@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { emailWords } from '../../src/lib/email-copy';
 import { createMarkdown } from '../../src/lib/markdown';
 import { renderTemplate } from '../../src/lib/template';
 
@@ -41,7 +42,9 @@ describe('placeholders in Markdown are HTML-escaped', () => {
   });
 });
 
-const markdown = createMarkdown('(opens in a new tab)');
+/** The words around an email address: here their keys, so a test sees which one went where. */
+const email = emailWords((key) => key);
+const markdown = createMarkdown('(opens in a new tab)', email);
 
 describe('Markdown never passes raw HTML', () => {
   it('block and inline HTML come out as text', () => {
@@ -73,8 +76,8 @@ describe('Markdown: every outside link opens in a new tab', () => {
     expect(html('[x](https://example.org/a?b=1&c=2 "T & U")')).toContain('href="https://example.org/a?b=1&amp;c=2" title="T &amp; U"');
   });
 
-  it("the site's own links, anchors and email addresses stay in the tab, unmarked", () => {
-    for (const md of ['[Lesson 2](/lt/pamokos/02-save-progress/)', '[up](#top)', '[Write](mailto:a@b.example)']) {
+  it("the site's own links and anchors stay in the tab, unmarked", () => {
+    for (const md of ['[Lesson 2](/lt/pamokos/02-save-progress/)', '[up](#top)']) {
       const out = html(md);
       expect(out, md).toContain('<a href=');
       expect(out, md).not.toMatch(/target=|noopener|visually-hidden|icon-new-tab/);
@@ -82,8 +85,51 @@ describe('Markdown: every outside link opens in a new tab', () => {
   });
 
   it('the words come from the language the renderer is made for, escaped', () => {
-    expect(createMarkdown('(atsivers <naujame> skirtuke)').parseInline('[a](https://a.example)', { async: false })).toContain(
+    expect(createMarkdown('(atsivers <naujame> skirtuke)', email).parseInline('[a](https://a.example)', { async: false })).toContain(
       '> (atsivers &lt;naujame&gt; skirtuke)</span>',
     );
+  });
+});
+
+describe('Markdown: every email address comes with its Copy key and the line on how to use it', () => {
+  const html = (md: string) => markdown.parse(md, { async: false });
+  const key = (address: string) =>
+    `<span class="email-copy" data-email-copy><a class="email-address" href="mailto:${address}">${address}</a> <button type="button"`;
+
+  it('a mailto: link and a bare address show the whole address, a mailto: link and the key', () => {
+    for (const md of [
+      'Write [a.b@example.org](mailto:a.b@example.org).',
+      'Write a.b@example.org.',
+      'Write [to us](mailto:a.b@example.org).',
+    ]) {
+      const out = html(md);
+      expect(out, md).toContain(key('a.b@example.org'));
+      expect(out, md).toContain('data-copy-email="a.b@example.org" aria-label="email.copyName"');
+      expect(out, md).not.toMatch(/target=|icon-new-tab/);
+    }
+  });
+
+  it('the line comes once, after the paragraph or at the end of the list item', () => {
+    const para = html('Write a@example.org or b@example.org. We answer.\n\nNext.');
+    expect(para.match(/data-email-hint/g)).toHaveLength(1);
+    expect(para).toMatch(
+      /We answer\.<\/p>\n<p class="email-hint" data-email-hint data-js="email\.hint">email\.hintNoJs<\/p>\n<p>Next\.<\/p>/,
+    );
+    const list = html('- Name: X\n- Email: a@example.org\n- Phone: 1');
+    expect(list).toMatch(
+      /<li>Email: <span class="email-copy"[\s\S]*<\/span><span class="email-hint" data-email-hint data-js="email\.hint">email\.hintNoJs<\/span><\/li>/,
+    );
+    expect(list.match(/data-email-hint/g)).toHaveLength(1);
+    expect(html('Nothing to copy here.')).not.toContain('email-hint');
+  });
+
+  it('the words are escaped', () => {
+    const out = createMarkdown(
+      'x',
+      emailWords((k) => `<${k}> & "q"`),
+    ).parse('a@example.org', { async: false });
+    expect(out).toContain('aria-label="&lt;email.copyName&gt; &amp; &quot;q&quot;"');
+    expect(out).toContain('data-js="&lt;email.hint&gt; &amp; &quot;q&quot;"');
+    expect(out).not.toContain('<email.');
   });
 });

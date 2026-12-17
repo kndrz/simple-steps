@@ -7,8 +7,12 @@
  * own tab (docs/LESSONS.md, "Doing it on the same device"): `target="_blank" rel="noopener"`, the
  * same as the "Open gmail.com" key, with a small icon and words for screen readers, "(opens in a
  * new tab)", from the page's language (locales › open.newTab). Nobody marks a link by hand.
+ *
+ * Every email address (`[x](mailto:x)` or a bare address) comes with its "Copy" key, and the
+ * paragraph or list item it stands in ends with the line on how to use it (src/lib/email-copy.ts).
  */
 import { Marked, type Tokens } from 'marked';
+import { type EmailWords, emailCopyHtml, emailHintHtml, isEmailAddress } from './email-copy';
 import { escapeHtml } from './template';
 
 /** A link that leaves this website: a whole web address. The site's own links are paths (/lt/…). */
@@ -18,15 +22,30 @@ export const OUTSIDE_LINK = /^https?:\/\//i;
 const NEW_TAB_ICON =
   '<svg class="icon icon-new-tab" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
 
+/** Does rendered HTML hold an address with its key but not yet the line under it? */
+const needsEmailHint = (html: string) => html.includes('data-email-copy') && !html.includes('data-email-hint');
+
 /**
  * A Markdown renderer for one language. `newTab`: the words a screen reader says after an outside
- * link, "(opens in a new tab)" (locales › open.newTab).
+ * link, "(opens in a new tab)" (locales › open.newTab); `email`: the words around an email address
+ * (locales › email.*).
  */
-export function createMarkdown(newTab: string): Marked {
+export function createMarkdown(newTab: string, email: EmailWords): Marked {
   return new Marked({
     renderer: {
       html: ({ text }) => escapeHtml(text),
+      paragraph({ tokens }: Tokens.Paragraph) {
+        const inner = this.parser.parseInline(tokens);
+        return `<p>${inner}</p>\n${needsEmailHint(inner) ? `${emailHintHtml(email)}\n` : ''}`;
+      },
+      listitem(item: Tokens.ListItem) {
+        const body = this.parser.parse(item.tokens);
+        return `<li>${body}${needsEmailHint(body) ? emailHintHtml(email, 'span') : ''}</li>\n`;
+      },
       link(token: Tokens.Link) {
+        // The address is shown whole, whatever the link's words: it is what people copy.
+        const address = token.href.replace(/^mailto:/i, '');
+        if (address !== token.href && isEmailAddress(address)) return emailCopyHtml(address, email);
         if (!OUTSIDE_LINK.test(token.href) || !URL.canParse(token.href)) return false;
         const text = token.tokens ? this.parser.parseInline(token.tokens) : escapeHtml(token.text);
         const title = token.title ? ` title="${escapeHtml(token.title)}"` : '';
