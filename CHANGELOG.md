@@ -187,6 +187,10 @@ forks should read **Changed** and **Removed** before pulling).
   that hold a fact of one country (`step 8 tip: where to report a scam`). The English template says
   them in general words instead of "Adapt for your country"; a fork rewrites exactly those places
   ([docs/LESSONS.md](docs/LESSONS.md#country-facts)).
+- **`npm run new-locale -- es --from en --quotes «» --letters aábc…`** writes the new language's
+  quotation marks and alphabet (`meta.quotes`, `meta.letters` of `locales/es.json`) in the same step;
+  a wrong value changes nothing. Left out, both stay empty and `lessons:check` fails until the
+  translator fills them, as before.
 - **Every drawing that shows several controls numbers them (forks: check your translations).** The
   step text writes each number after the control's name, "**Settings** (2)"; `lessons:check` and the
   build now stop a published lesson whose drawing labels none of the two or more controls its step

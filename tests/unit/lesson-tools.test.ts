@@ -149,6 +149,16 @@ describe('new-locale', () => {
     expect(files()).toEqual({ missing: ['skills.yaml'], untranslated: ['groups.yaml'] });
   });
 
+  it("--quotes and --letters write the language's own marks and alphabet; a wrong one changes nothing", () => {
+    const spanish = { quotes: '«»', letters: 'aábcdeéfghiíjklmnñoópqrstuúüvwxyz' };
+    expect(() => newLocale('es', 'en', root, { quotes: '"' })).toThrow(/^--quotes is """: .*nothing changed$/);
+    expect(() => newLocale('es', 'en', root, { letters: 'ABC' })).toThrow(/^--letters is "ABC"/);
+    expect(existsSync(join(root, 'locales/es.json')) || existsSync(join(root, 'content/es'))).toBe(false);
+    newLocale('es', 'en', root, spanish);
+    expect(JSON.parse(readFileSync(join(root, 'locales/es.json'), 'utf8')).meta).toMatchObject({ langName: 'Español', ...spanish });
+    expect(checkContent(root).files.filter((f) => f.lang === 'es' && f.issue.level === 'error')).toEqual([]);
+  });
+
   it('a copy made without a commit to point at keeps no translatedFrom of its source', () => {
     // A lesson not committed yet, itself translated from Lithuanian (as the English template is).
     cpSync(join(root, 'content/en/lessons/04-scams'), join(root, 'content/en/lessons/60-new'), { recursive: true });
