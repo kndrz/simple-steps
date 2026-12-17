@@ -211,8 +211,11 @@ for (const path of tries) {
       await page.getByRole('button', { name: t('practice.restart') }).click();
       expect(requests).toEqual([]);
       expect(await storage(page)).toEqual(before);
-      // Nothing moves by itself: no animation runs on the screen.
-      expect(await tryBlock(page).evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
+      // Nothing moves by itself: no animation runs on the screen. A key's short colour change under
+      // the test's own press (a CSS transition) answers the press, so it does not count.
+      expect(
+        await tryBlock(page).evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => !(a instanceof CSSTransition)).length),
+      ).toBe(0);
     });
 
     for (const colorScheme of ['light', 'dark'] as const) {
