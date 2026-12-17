@@ -239,7 +239,7 @@ for (const size of [
   { width: 320, height: 568 },
   { width: 375, height: 667 },
 ]) {
-  test(`${size.width}x${size.height}: once Try it is finished, its Open key stands in sight above Back / Next, amber until pressed`, async ({
+  test(`${size.width}x${size.height}: once Try it is finished, its Open key stands in sight above Back / Next, plain before, amber until pressed`, async ({
     page,
     context,
   }, info) => {
@@ -250,6 +250,8 @@ for (const size of [
     await page.setViewportSize(size);
     await page.goto(step!);
     const next = page.locator('.player-nav a[rel="next"]');
+    // Before the practice it waits as a plain key under the text: the practice comes first (review round 6).
+    await expect(page.locator('.player-body [data-open]')).toHaveClass(/button-secondary/);
     await finishPractice(page);
     const key = page.locator('[data-try-open] [data-open]');
     await expect(key).toBeFocused();

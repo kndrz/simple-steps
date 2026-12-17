@@ -11,8 +11,9 @@
  *
  * On a step the key is amber (`first`): until it is pressed, opening the site is the next thing to
  * do, and the step's main key ("I did it, next") waits as a plain key (src/components/Player.astro,
- * docs/DESIGN.md "The marker"). Under a lesson's short version it is a plain key: the amber one
- * there is "Show me step by step".
+ * docs/DESIGN.md "The marker"). On a Try it step it waits as a plain key too (`afterPractice`):
+ * the practice comes first, and the key turns amber once it is finished (src/scripts/try-it.ts).
+ * Under a lesson's short version it is a plain key: the amber one there is "Show me step by step".
  */
 import ExternalLink from '@lucide/astro/icons/external-link';
 import WayBack from './WayBack.astro';
@@ -28,12 +29,22 @@ interface Props {
   family?: BackFamily;
   /** The amber key, the next thing to press (a step), or a plain one (the short version). */
   first?: boolean;
+  /** On a Try it step: plain until the practice is finished, then amber (src/scripts/try-it.ts). */
+  afterPractice?: boolean;
 }
-const { open, lang, labelLang, family, first = false } = Astro.props;
+const { open, lang, labelLang, family, first = false, afterPractice = false } = Astro.props;
 const t = makeT(lang);
 ---
 <div class="open-site" lang={labelLang} data-open-site>
-  <a class:list={['button', 'button-open', { 'button-secondary': !first }]} href={open.url} target="_blank" rel="noopener" aria-describedby="open-back" data-open>
+  <a
+    class:list={['button', 'button-open', { 'button-secondary': !first || afterPractice }]}
+    href={open.url}
+    target="_blank"
+    rel="noopener"
+    aria-describedby="open-back"
+    data-open
+    data-after-practice={afterPractice ? '' : undefined}
+  >
     <span>{openLabel(t('open.button'), open.address)}</span>
     <ExternalLink class="icon" />
   </a>

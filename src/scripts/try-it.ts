@@ -50,11 +50,19 @@ function setUp(root: HTMLElement) {
    * The step's "Open chatgpt.com" key (src/components/OpenKey.astro) waits under the step's text.
    * When the practice is finished it moves under "Practice finished." (`[data-try-open]`), in sight
    * above Back / Next and with the focus: the done text says to press it. "Practise again" puts it back.
+   * Until then it is a plain key (the practice comes first); finished, it is the amber one, unless
+   * the learner has pressed it already (src/scripts/open-link.ts swaps it with "I did it, next").
    */
   const openSite = document.querySelector<HTMLElement>('.player-body [data-open-site]');
   const openSpot = root.querySelector<HTMLElement>('[data-try-open]');
   const openHome = document.createComment('open key');
   openSite?.before(openHome);
+  const openKey = openSite?.querySelector<HTMLElement>('[data-open][data-after-practice]');
+  /** Amber (the next thing to press) once the practice is finished, while it has not been pressed. */
+  const leadOpen = (lead: boolean) => {
+    const pressed = !document.querySelector('.player-nav [data-open-first]');
+    openKey?.classList.toggle('button-secondary', !lead || pressed);
+  };
 
   const parts = () => [...screen.querySelectorAll<HTMLElement>('[data-part]')];
   /** Switch rows (settings): on or off now, and as practice.yaml set them. */
@@ -148,6 +156,7 @@ function setUp(root: HTMLElement) {
     } else if (openSite && openSpot) {
       openSpot.append(openSite);
       openSpot.hidden = false;
+      leadOpen(true);
       openSite.querySelector<HTMLElement>('[data-open]')?.focus({ preventScroll: true });
       reveal(feedback!, openSpot);
     } else restartKey!.focus();
@@ -238,6 +247,7 @@ function setUp(root: HTMLElement) {
     if (openSite && openSpot && !openSpot.hidden) {
       openHome.after(openSite);
       openSpot.hidden = true;
+      leadOpen(false);
     }
     present(false);
     ask!.focus();

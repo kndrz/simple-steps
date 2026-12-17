@@ -185,8 +185,8 @@ const tabTitle = stepTabTitle(lang, { n: position, total }, f(lesson.data.title)
       <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
       {/* Another app: after the text, which says what to do there (or to read a notice without opening it). */}
       {wayBack?.app && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} />}
-      {/* A Try it step practises first (the screen under the title), then opens the real site. */}
-      {open && practice && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} first />}
+      {/* A Try it step practises first (the screen under the title), then opens the real site: the key turns amber when the practice is finished. */}
+      {open && practice && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} first afterPractice />}
       {/* Right after opening, Back closes the new tab on a phone: named here, on the Open key's step only. */}
       {
         open && !isHome && shortcuts.length > 0 && (

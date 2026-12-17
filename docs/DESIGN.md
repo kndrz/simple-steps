@@ -269,8 +269,9 @@ word next to them is the name.
   the key, the first line of the way back, the top of the picture and its zoom key stand above
   Back / Next at every size and language (`tests/e2e/fold.spec.ts`, `tests/e2e/open.spec.ts`).
   On a Try it step the key follows the practice and the text: practise first, then the real thing.
-  When the practice is finished it moves into the "Practice finished" box, whole and in sight above
-  Back / Next on a 320px phone, and takes the focus (`tests/e2e/way-back.spec.ts`). A lesson with
+  Until the practice is finished it is a plain key (the practice is the thing to do); then it moves
+  into the "Practice finished" box, turns amber, whole and in sight above Back / Next on a 320px
+  phone, and takes the focus (`tests/e2e/way-back.spec.ts`). "Practise again" makes it plain again. A lesson with
   `open:` of its own has the same key and way back at the foot of its short version on its first
   page (not on the print sheet), as a plain key there (the amber one is "Show me step by step"),
   its way back starting "It opens in a new tab." (read on its own, nothing else says it).
