@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { deviceList, flatKeys, localeFiles, makeT } from '../../src/lib/i18n';
 import type { SiteConfig } from '../../src/lib/config';
 
@@ -46,5 +47,26 @@ describe('UI strings', () => {
   it('falls back to the default locale, then fails loudly', () => {
     expect(makeT('xx', fake('en'))('nav.home')).toBe('Home');
     expect(() => makeT('xx', fake('en'))('nav.nope')).toThrow(/missing/);
+  });
+});
+
+describe('docs/TRANSLATING.md › "The site\'s own words"', () => {
+  const section = (() => {
+    const doc = readFileSync('docs/TRANSLATING.md', 'utf8');
+    const start = doc.indexOf("## The site's own words");
+    return doc.slice(start, doc.indexOf('\n## ', start + 1));
+  })();
+  const template = localeFiles.en as Record<string, unknown>;
+
+  it('names every group of locales/en.json, so a translator knows where its words show', () => {
+    expect(section.length).toBeGreaterThan(0);
+    const missing = Object.keys(template).filter((group) => !section.includes(`\`${group}\``));
+    expect(missing, 'add a row to the table "Every group, and where it shows"').toEqual([]);
+  });
+
+  it('names every placeholder of the way between the tabs and the words that must line up', () => {
+    for (const word of ['{address}', '{site}', '{icon}', 'wayBack.how', 'email.hint', 'email.copy', 'player.tabTitle', 'home.featured']) {
+      expect(section, word).toContain(word);
+    }
   });
 });

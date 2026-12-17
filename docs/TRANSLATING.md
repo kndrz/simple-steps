@@ -18,7 +18,7 @@ npm run i18n:status                    # per language: what is missing, draft or
 
 | File | What | Notes |
 |---|---|---|
-| `locales/<lang>.json` | Buttons, menus, short texts | Copy `en.json`. Keep the keys, translate the values. Keep `{n}`, `{total}`, `{title}`, `{name}`, `{level}`, `{device}`, `{devices}` as they are, and keep `\u00a0` (a space that does not break the line, so "Step 3" stays together). |
+| `locales/<lang>.json` | Buttons, menus, short texts | Copy `en.json`. Keep the keys, translate the values. Keep every word in braces as it is (`{n}`, `{total}`, `{title}`, `{name}`, `{level}`, `{device}`, `{address}`, `{site}`, `{icon}` …: the site fills them in), and keep `\u00a0` (a space that does not break the line, so "Step 3" stays together). |
 | `content/<lang>/lessons/<id>/index.md` | One lesson | Keep the folder name, `id:`, `order:`, `group:`, `level:`, `ai-stage:`, `teaches:`, `uses:`, `platforms:` and `needs:` (and a step's `only:`), the number and order of the steps and the file names of the pictures. Translate `title`, `summary`, every line under `short:` (the short version, 3 to 5 lines), each step's `title`, `text`, `tip`, `warning`, `alt`. Keep each step's `kind:` (do, read or spot: it decides the "I did it" tick) and the lesson's `recipe:` as they are: they are the same in every language, and `lessons:check` stops a lesson whose kinds differ from the English. Leave `translatedFrom` as it is (`--mark` updates it, see [Check](#check)). `reviewed:` (only some lessons have it) is the day the facts were last checked: set it to the day **you** checked them for your language and country ([Keeping facts fresh](LESSONS.md#keeping-facts-fresh)). `draft: true` means the steps are not written yet: only the short version is shown (not the same as `status: draft`). When the lesson is translated and checked, change `status: draft` to `status: published` (see [LESSONS.md](LESSONS.md)). |
 | `content/<lang>/lessons/<id>/practice.yaml` | "Try it" and "Check yourself" (some lessons) | Translate the words; keep every id, `screen:`, `step:`, `do:`, `target:`, `show:`, `icon:`, `right:`, `typos:`, `switch:` and the picture paths. See [Try it and Check yourself](#try-it-and-check-yourself) below. |
 | `content/<lang>/groups.yaml` | The topics: the list by topic and the topic on each lesson | Translate `title` and `summary`. Keep the `id` and `icon`. |
@@ -85,6 +85,64 @@ skirtukas, skirtuke, skirtukų), so one entry covers every ending your language 
 Write the forms your lessons use: the polite command ("escriba", "pulse") as well as the plain one.
 The rules that read them: `position` and `control` (where a browser's control is), `open` (an
 address typed into the lesson's own tab), `come-back` (a text message: the step says `away:`).
+
+**Between the lesson and a website: `open`, `wayBack`, `comeBack`.** A learner reads a step here
+and does it on a website in another tab ([LESSONS.md](LESSONS.md#doing-it-on-the-same-device)).
+
+| Key | Where it shows | Keep |
+|---|---|---|
+| `open.button` | the big key, "Open {address}" | `{address}`: the address on the key, gmail.com |
+| `open.opens`, `open.newTab` | "It opens in a new tab." under the short version's key; "(opens in a new tab)" after a link, for screen readers | |
+| `open.shortcut.<device>` | under an Open key's step: Back, right after opening (phones only) | |
+| `wayBack.tab.*` | under the Open key: one way, "Back to this lesson: …" (the key is the way there) | `{icon}` |
+| `wayBack.site.*` | first line under the title of each step done in the site's tab: both ways, "Switch to the {site} tab: press {icon} and choose it. Come back the same way: choose this lesson." | `{site}`, `{icon}` |
+| `wayBack.app.*` | after the text of a step that involves another app: "If you opened another app: …" | |
+| `wayBack.icon.<device>` | the name of the drawn tabs key, read by screen readers where `{icon}` stands | |
+| `wayBack.how.*` | "Show me how to switch tabs": a sheet with lesson 0's drawing and its numbered lines | the numbers |
+| `comeBack.*` | the card on the first step that sends the learner out without an Open key | |
+
+Each of `wayBack.tab`, `site` and `app` has a `label` (the words in bold) and the way for `any`
+device (no JavaScript), `android`, `iphone` and `computer`. `{site}` is the site's name as its tab
+shows it (a lesson's `open: {name: Google}`, else the address), so write the label to take any name
+("Switch to the {site} tab:", in Lithuanian „Perjunkite į „{site}“ skirtuką:“). `{icon}` is a small
+drawing of the tabs key: put it where the key's name stands in your sentence. The app's label
+starts with its condition ("If you opened another app:", „Jei atidarėte kitą programėlę:“): the
+step has already said what to do, and this line is only for the learner who left. Write "this
+lesson" as the learner finds it among the tabs: its tab is named by `player.tabTitle` below.
+
+**Words that must line up with something else.**
+
+- `wayBack.how.<device>.<n>` ↔ lesson 0's drawings (`public/media/shared/how-to-use/new-tab-<device>.svg`)
+  and the text of its step about tabs: line `n` says what the number (n) in the drawing marks, in
+  the same order ("Press the square with a number (1)", then "this lesson's tab (2)"). Keep the
+  numbers; a drawing that changes changes these lines in every language.
+- `email.hint` ↔ `email.copy`: the hint names the Copy key by its words ("Press “Copy”, then paste
+  …"), so write the same word in both. `email.copyName` and `email.copiedSay` keep `{address}`.
+- `player.tabTitle` is the name of a step's tab, "{site} · {n}/{total} {lesson}": keep the site's
+  name and the step number first, so the lesson's tab is found in a list of tabs.
+- `home.featured` is the key to the lesson the home page shows first, "Jump straight in: {title}".
+- `player.next`, `player.didIt`, `help.open` and every other key of this website that a lesson
+  names in bold: lesson 0 and the steps use the same words ([below](#writing-for-beginners-of-any-age)).
+- `platforms.*` are the device names of the device question (`devices.*`) and of a lesson's
+  `platforms:`; `levels.*` and `lessons.*` name what `levels.yaml` and `groups.yaml` hold.
+
+**Every group, and where it shows.** `npm run test` fails on a group this table does not name.
+
+| Group | Where |
+|---|---|
+| `meta` | the language itself (above) |
+| `nav`, `footer` | the menu and the foot of every page |
+| `home`, `start` | the home page and the start question ("Do you have an email address?") |
+| `lessons`, `levels`, `where` | the list of lessons, the levels page and "Where do I start?" |
+| `platforms`, `devices` | device names, and the question "Which device?" on a step |
+| `player` | a step: its keys, "Step 3 of 8", the tab's name, the lesson's end |
+| `open`, `wayBack`, `comeBack` | between the lesson and a website (above) |
+| `help`, `explain`, `print` | "Stuck?", "Explain it simply", the printed lesson |
+| `practice`, `check` | Try it and Check yourself |
+| `who`, `progress`, `card`, `restore`, `save` | who is learning, my progress, the progress card, and "Save my progress" (when the site has it) |
+| `email` | the Copy key next to an email address in a lesson |
+| `capture` | a step whose picture is not made yet |
+| `notFound`, `moved` | the page that does not exist, and a page with a new address |
 
 ## Writing for beginners of any age
 
