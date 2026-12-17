@@ -331,7 +331,10 @@ level by level in the walking order (each level's name links to its page), as pl
 someone who came for one answer is one press away from it. Then a plain "See all lessons" key and
 two links with their icons: "Where do I start?" and "Lessons by level". No pictures: the lessons
 are the content. Without a start question "Start here" opens the first lesson of the level path.
-With progress, the giant key becomes "Continue" and says which lesson and step. On a shared device
+With progress, the giant key becomes "Continue" and says which lesson and step: the step where the
+learner stopped ("You stopped at step 6 of 7"), the furthest one they opened, also when they came
+straight to it by a link and ticked nothing; "Continue from step n" on the lists and the lesson's
+first page leads to the same step (`viewFor` in `src/lib/progress/devices.ts`). On a shared device
 home first asks "Who is learning?"; that question is then the page's heading. Every page has
 exactly one `h1` (an axe pass checks it on every page; a test counts them in the HTML too, so a
 part kept in a `<template>` holds an `h2 data-h1` that becomes the `h1` when it is shown). On a

@@ -71,7 +71,7 @@ test('merge: two devices end up with the union of their progress', async ({ brow
   // Device A picks up B's step on its next visit to the lessons list, and redraws its keys.
   await a.goto(`lessons/`);
   await expect.poll(async () => (await deviceLessons(a))['00-how-to-use']?.seenSteps).toEqual([1, 2, 4]);
-  await expect(a.getByRole('link', { name: t('lessons.continue', { n: 3 }) })).toBeVisible();
+  await expect(a.getByRole('link', { name: t('lessons.continue', { n: 4 }) })).toBeVisible();
 
   // A new step on B reaches the account right away.
   await b.goto(`${lesson0}5/`);

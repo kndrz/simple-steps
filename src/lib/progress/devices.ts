@@ -102,9 +102,13 @@ export interface View {
   seen: number;
   /** How many steps the list has. */
   total: number;
-  /** Where to continue: the first step of the list not seen yet (the last step when all are seen), by its step number. */
+  /**
+   * Where to continue, by its step number: where the learner stopped, the furthest step of the list
+   * they opened (a learner who opened step 6 straight away and practised there continues on step 6,
+   * not on step 1); the list's first step when they opened none.
+   */
   resume: number;
-  /** The place of `resume` in the list, 1-based: what the learner reads ("Continue from step 5"). */
+  /** The place of `resume` in the list, 1-based: what the learner reads ("You stopped at step 5 of 7"). */
   position: number;
   /** Every step of the list was seen. */
   allSeen: boolean;
@@ -113,7 +117,7 @@ export interface View {
 /**
  * How far a learner is in a lesson: `steps` is the lesson's lists per device (a lesson that
  * differs by device) or its number of steps (one list for every device, 1 … n). For a lesson that
- * is the same everywhere the result means what `resumeStep` and "Steps seen" always meant.
+ * is the same everywhere `seen` and `allSeen` mean what "Steps seen" and `resumeStep` always meant.
  */
 export function viewFor(progress: { seenSteps: readonly number[] } | undefined, steps: Variants | number, urlDevice?: string): View {
   const seenSteps = progress?.seenSteps ?? [];
@@ -128,7 +132,7 @@ export function viewFor(progress: { seenSteps: readonly number[] } | undefined, 
   }
   const seen = new Set(seenSteps);
   const next = list.find((n) => !seen.has(n));
-  const resume = next ?? list.at(-1) ?? 1;
+  const resume = list.filter((n) => seen.has(n)).at(-1) ?? list[0] ?? 1;
   return {
     device,
     known,

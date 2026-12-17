@@ -126,15 +126,15 @@ test('an old address with the default language in it forwards to the device page
 });
 
 test.describe('where to continue (with JavaScript)', () => {
-  test('an iPhone learner who saw steps 1 to 4: every way back in leads to step 6, shown as step 5 of 5', async ({ page }) => {
+  test('an iPhone learner who saw steps 1 to 4: every way back in leads to step 4, where they stopped', async ({ page }) => {
     await visit(page, 'iphone', [1, 2, 3, 4]);
     expect((await storedProgress(page)).lessons['900-device-test'].seenSteps).toEqual([1, 2, 3, 4]);
 
     // The device's own first page.
     await page.goto(`${lesson}iphone/`);
     const go = page.locator('[data-go]');
-    await expect(go).toHaveText(t('lessons.continue', { n: 5 }));
-    await expect(go).toHaveAttribute('href', `${config.basePath}${lesson}iphone/6/`);
+    await expect(go).toHaveText(t('lessons.continue', { n: 4 }));
+    await expect(go).toHaveAttribute('href', `${config.basePath}${lesson}iphone/4/`);
     // The lesson's first page: iPhone first, "You were here last time"; no jump, no marker key.
     await page.goto(lesson);
     const choices = page.locator('[data-device-choices] li');
@@ -144,13 +144,13 @@ test.describe('where to continue (with JavaScript)', () => {
     await expect(page).toHaveURL(new RegExp(`${root}${lesson}$`));
     // The lessons list.
     await page.goto('lessons/');
-    await expect(card(page).locator('[data-go]')).toHaveText(t('lessons.continue', { n: 5 }));
-    await expect(card(page).locator('[data-go]')).toHaveAttribute('href', `${config.basePath}${lesson}iphone/6/`);
+    await expect(card(page).locator('[data-go]')).toHaveText(t('lessons.continue', { n: 4 }));
+    await expect(card(page).locator('[data-go]')).toHaveAttribute('href', `${config.basePath}${lesson}iphone/4/`);
     // Home.
     await page.goto('');
-    await expect(page.locator('[data-start]')).toHaveAttribute('href', `${config.basePath}${lesson}iphone/6/`);
+    await expect(page.locator('[data-start]')).toHaveAttribute('href', `${config.basePath}${lesson}iphone/4/`);
     const name = (await page.locator(`[data-home-lesson][href="${config.basePath}${lesson}"]`).textContent())?.trim() ?? '';
-    await expect(page.locator('[data-start-hint]')).toHaveText(t('home.continueHint', { title: name, n: 5, total: 5 }));
+    await expect(page.locator('[data-start-hint]')).toHaveText(t('home.continueHint', { title: name, n: 4, total: 5 }));
     // My progress and the card count the device's steps: 4 of 5, never 4 of 6; the steps to do
     // (with the tick) of the iPhone are 4 of the lesson's 5.
     await page.goto('progress/');
@@ -164,14 +164,14 @@ test.describe('where to continue (with JavaScript)', () => {
     await visit(page, 'android', [1, 2, 3]);
     await page.goto('lessons/');
     await expect(card(page).locator('[data-go]')).toHaveAttribute('href', `${config.basePath}${lesson}`);
-    await expect(card(page).locator('[data-go]')).toHaveText(t('lessons.continue', { n: 4 }));
+    await expect(card(page).locator('[data-go]')).toHaveText(t('lessons.continue', { n: 3 }));
     await page.goto('');
     await expect(page.locator('[data-start]')).toHaveAttribute('href', `${config.basePath}${lesson}`);
     await page.goto(lesson);
     await expect(page.locator('[data-here]:visible')).toHaveCount(0);
     // On the device's own page the address says it.
     await page.goto(`${lesson}android/`);
-    await expect(page.locator('[data-go]')).toHaveAttribute('href', `${config.basePath}${lesson}android/5/`);
+    await expect(page.locator('[data-go]')).toHaveAttribute('href', `${config.basePath}${lesson}android/3/`);
   });
 
   test('a learner who changed device: counts use the best guess, "Continue" asks for the device', async ({ page }) => {
@@ -212,8 +212,8 @@ test.describe('where to continue (with JavaScript)', () => {
     await expect(page.getByRole('status')).toHaveText(t('restore.fromQr'));
     expect((await storedProgress(page)).lessons['900-device-test'].seenSteps).toEqual([1, 2, 3, 4]);
     await page.goto('lessons/');
-    await expect(card(page).locator('[data-go]')).toHaveAttribute('href', `${config.basePath}${lesson}iphone/6/`);
-    await expect(card(page).locator('[data-go]')).toHaveText(t('lessons.continue', { n: 5 }));
+    await expect(card(page).locator('[data-go]')).toHaveAttribute('href', `${config.basePath}${lesson}iphone/4/`);
+    await expect(card(page).locator('[data-go]')).toHaveText(t('lessons.continue', { n: 4 }));
     // And the card made on this device carries the same step numbers.
     await page.goto('card/');
     await expect(page.locator('[data-card]')).toHaveAttribute('data-restore', /#p=v2~900=1-4$/);

@@ -26,7 +26,7 @@
     "noAds": "Free. No ads, no tracking.",
     "topics": "What you can learn here",
     "continue": "Continue where you stopped",
-    "continueHint": "{title}. Step\u00a0{n} of\u00a0{total}.",
+    "continueHint": "{title}. You stopped at step\u00a0{n} of\u00a0{total}.",
     "nextLesson": "Start the next lesson",
     "moreSoon": "More step-by-step lessons are being written. The short versions are ready now.",
     "greeting": "Hello, {name}",

@@ -164,9 +164,11 @@ test('lessons list: nothing is pushed on a first visit; then "continue" and one 
   await expect(page.locator('.lesson-card .button:visible')).toHaveCount(0);
 
   await page.goto(`${guideUrl}1/`);
+  await page.goto(`${guideUrl}2/`);
   await page.goto(`lessons/`);
   await expect(page.locator('.lesson-card.is-next')).toHaveCount(1);
   await expect(page.locator('.lesson-card.is-next')).toHaveAttribute('data-lesson-id', guide);
+  // Where the learner stopped: the furthest step they opened.
   const go = page.getByRole('link', { name: t('lessons.continue', { n: 2 }) });
   await expect(go).toBeVisible();
   await go.click();
@@ -176,9 +178,31 @@ test('lessons list: nothing is pushed on a first visit; then "continue" and one 
 test('lesson cover: the big key continues where the learner stopped', async ({ page }) => {
   await page.goto(`${guideUrl}1/`);
   await page.goto(`${guideUrl}2/`);
+  await page.goto(`${guideUrl}3/`);
   await page.goto(guideUrl);
   await page.getByRole('link', { name: t('lessons.continue', { n: 3 }) }).click();
   await expect(page).toHaveURL(new RegExp(`${guideUrl}3/$`));
+});
+
+test('home: "Continue where you stopped" leads to the step the learner was on, also one opened straight away, and says which', async ({
+  page,
+}) => {
+  // Opened a later step straight away (a link from someone), practised there without ticking anything.
+  const total = await page
+    .goto(`${guideUrl}1/`)
+    .then(() => page.locator('.step-count').innerText())
+    .then((s) => Number(s.match(/(\d+)\D*$/)![1]));
+  await page.evaluate((key) => localStorage.removeItem(key), `${config.siteId}:progress:v1`);
+  const n = total - 1;
+  await page.goto(`${guideUrl}${n}/`);
+  await page.goto('');
+  const start = page.locator('[data-start]');
+  await expect(start).toHaveText(t('home.continue'));
+  await expect(start).toHaveAttribute('href', new RegExp(`${guideUrl}${n}/$`));
+  const name = (await page.locator(`[data-home-lesson][href="${config.basePath}${guideUrl}"]`).textContent())?.trim() ?? '';
+  await expect(page.locator('[data-start-hint]')).toHaveText(t('home.continueHint', { title: name, n, total }));
+  await start.click();
+  await expect(page).toHaveURL(new RegExp(`${guideUrl}${n}/$`));
 });
 
 test('who is learning: add a learner by picture and name, switch, each has own progress, remove', async ({ page }) => {

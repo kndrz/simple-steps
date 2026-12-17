@@ -26,7 +26,7 @@
     "noAds": "Nemokamai. Be reklamų ir sekimo.",
     "topics": "Ko čia išmoksite",
     "continue": "Tęsti nuo ten, kur sustojote",
-    "continueHint": "{title}. Žingsnis\u00a0{n} iš\u00a0{total}.",
+    "continueHint": "{title}. Sustojote ties {n}\u00a0žingsniu iš\u00a0{total}.",
     "nextLesson": "Pradėti kitą pamoką",
     "moreSoon": "Daugiau pamokų su žingsniais dar rašoma. Trumposios versijos jau paruoštos.",
     "greeting": "Sveiki, {name}",

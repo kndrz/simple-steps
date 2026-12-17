@@ -88,7 +88,7 @@ describe('which device', () => {
     expect(deviceFor([4], three).known).toBe(false);
     // Counts may still use the shared list: the view counts Mac's steps, but "Continue" asks.
     const v = viewFor(seen(1, 3), three);
-    expect(v).toMatchObject({ device: 'mac', known: false, seen: 2, total: 3, resume: 4, position: 3 });
+    expect(v).toMatchObject({ device: 'mac', known: false, seen: 2, total: 3, resume: 3, position: 2 });
     expect(viewHref(lessonHref, v)).toBe(lessonHref);
     // The address still names it.
     expect(deviceFor([1, 3], three, 'chromebook')).toEqual({ device: 'chromebook', known: true });
@@ -128,30 +128,28 @@ describe('what the learner sees (the review’s cases)', () => {
     const v = viewFor(seen(1, 2, 3), variants);
     expect(v.known).toBe(false);
     expect(viewHref(lessonHref, v)).toBe(lessonHref);
-    // The count is the same for both devices here: 3 of 5, step 4 next.
-    expect(v).toMatchObject({ seen: 3, total: 5, position: 4 });
+    // The count is the same for both devices here: 3 of 5, stopped at step 3.
+    expect(v).toMatchObject({ seen: 3, total: 5, position: 3 });
   });
 
-  it('saw 1, 2, 3, 4: iPhone, continue on step 6 of the lesson, shown as step 5 of 5', () => {
+  it('saw 1, 2, 3, 4: iPhone, continue where they stopped, step 4 of the lesson, shown as step 4 of 5', () => {
     const v = viewFor(seen(1, 2, 3, 4), variants);
-    expect(v).toMatchObject({ device: 'iphone', known: true, resume: 6, position: 5, total: 5, seen: 4, allSeen: false });
-    expect(viewHref(lessonHref, v)).toBe(`${lessonHref}iphone/6/`);
+    expect(v).toMatchObject({ device: 'iphone', known: true, resume: 4, position: 4, total: 5, seen: 4, allSeen: false });
+    expect(viewHref(lessonHref, v)).toBe(`${lessonHref}iphone/4/`);
+    // Then step 6 of the lesson, the iPhone's step 5: they continue there.
+    expect(viewFor(seen(1, 2, 3, 4, 6), variants)).toMatchObject({ resume: 6, position: 5 });
   });
 
   it('an Android learner never gets step 4', () => {
     expect(variants.android).not.toContain(4);
-    const walked: number[] = [];
-    for (let v = viewFor(seen(), variants, 'android'); !v.allSeen; v = viewFor(seen(...walked), variants, 'android')) {
-      walked.push(v.resume);
-    }
-    expect(walked).toEqual([1, 2, 3, 5, 6]);
-    expect(viewFor(seen(1, 2, 3), variants, 'android')).toMatchObject({ resume: 5, position: 4 });
-    expect(viewHref(lessonHref, viewFor(seen(1, 2, 3, 5), variants))).toBe(`${lessonHref}android/6/`);
+    expect(viewFor(seen(), variants, 'android').list).toEqual([1, 2, 3, 5, 6]);
+    expect(viewFor(seen(1, 2, 3, 5), variants, 'android')).toMatchObject({ resume: 5, position: 4 });
+    expect(viewHref(lessonHref, viewFor(seen(1, 2, 3, 5, 6), variants))).toBe(`${lessonHref}android/6/`);
   });
 
   it('a learner who changed device: counts use the guess, "Continue" asks which device', () => {
     const v = viewFor(seen(1, 2, 3, 4, 5), variants);
-    expect(v).toMatchObject({ device: 'android', known: false, seen: 4, total: 5, resume: 6, position: 5 });
+    expect(v).toMatchObject({ device: 'android', known: false, seen: 4, total: 5, resume: 5, position: 4 });
     expect(viewHref(lessonHref, v)).toBe(lessonHref);
   });
 
@@ -181,10 +179,10 @@ describe('what the learner sees (the review’s cases)', () => {
 });
 
 describe('a lesson that is the same on every device', () => {
-  it('means what resumeStep and "Steps seen: n of total" always meant', () => {
+  it('counts what "Steps seen: n of total" always counted; continues where the learner stopped', () => {
     for (const steps of [[], [1], [1, 2], [2, 3], [1, 2, 3, 4, 5], [1, 3, 5]]) {
       const v = viewFor(seen(...steps), 5);
-      expect(v.resume, String(steps)).toBe(resumeStep(seen(...steps) as never, 5) ?? 5);
+      expect(v.resume, String(steps)).toBe(steps.length ? Math.max(...steps) : 1);
       expect(v.position).toBe(v.resume);
       expect(v.seen).toBe(Math.min(steps.length, 5));
       expect(v.total).toBe(5);
@@ -192,7 +190,9 @@ describe('a lesson that is the same on every device', () => {
       expect(v).toMatchObject({ device: null, known: true });
     }
     expect(viewFor(undefined, 4)).toMatchObject({ resume: 1, position: 1, seen: 0 });
-    expect(viewHref(lessonHref, viewFor(seen(1, 2), 4))).toBe(`${lessonHref}3/`);
+    expect(viewHref(lessonHref, viewFor(seen(1, 2), 4))).toBe(`${lessonHref}2/`);
+    // Opened step 6 straight away (a link from someone) and practised there: continue on step 6.
+    expect(viewFor(seen(6), 7)).toMatchObject({ resume: 6, position: 6, seen: 1, allSeen: false });
   });
 });
 
