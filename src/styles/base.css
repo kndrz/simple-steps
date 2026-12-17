@@ -401,6 +401,9 @@ main {
   padding: var(--s-3) var(--s-4);
   border-radius: var(--r-2);
   background: var(--sunken);
+  /* Text right inside the flex box cannot shrink below its longest word: with text twice as big in a
+     narrow card ("not translated yet" on every lesson of a new fork) that word breaks instead. */
+  overflow-wrap: anywhere;
 }
 .note > .icon {
   margin-top: 0.15em;

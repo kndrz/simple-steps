@@ -117,8 +117,9 @@ const forward = after === undefined ? t('player.finish') : t('player.next');
     </div>
 
     <div class="player-body">
-      {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
       <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
+      {/* After the text, not above it: on a small phone its first line stays above Back / Next. */}
+      {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
       {figureFirst && step.image?.credit && <p class="figure-credit" lang={lesson.lang}>{f(step.image.credit)}</p>}
       {
         shown && !figureFirst && (

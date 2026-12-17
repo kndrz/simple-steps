@@ -381,6 +381,10 @@ forks should read **Changed** and **Removed** before pulling).
   `content/lt/` (docs/FORKING.md lets it) failed on Lithuanian lessons it does not publish. They now
   check the languages of `locales` in `site.config.yaml` and print one line for any other folder
   (`--lang` still checks a language that is not switched on yet).
+- A new fork failed its own gate in the browser tests: every lesson shows "not translated yet", and
+  that note did not wrap with text twice as big in the lesson lists, and above each step's text it
+  pushed the first line under Back / Next on small phones (and shrank the picture). The note now
+  wraps, and on a step it comes after the text; the fork test runs those two checks on the fork.
 - docs/FORKING.md step 5 said `git commit -am`, which leaves new files out: a fork pushed that way
   had no `content/es/` or `locales/es.json`. It now says `git add -A` first.
 - `npm run setup` for a new site kept the old site's name in its other languages: a Spanish fork
