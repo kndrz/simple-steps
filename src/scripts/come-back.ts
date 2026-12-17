@@ -36,8 +36,22 @@ export function initComeBack(root: ParentNode = document) {
   if (!card || closed()) return;
   card.hidden = false;
   // "How to come back here": the drawing of the way back on this device, over the step (src/components/WayBackHow.astro).
-  card.querySelector('[data-come-back-how]')?.addEventListener('click', () => {
-    root.querySelector<HTMLElement>('[data-way-back-how-open]')?.click();
+  const how = card.querySelector<HTMLElement>('[data-come-back-how]');
+  how?.addEventListener('click', () => {
+    const key = root.querySelector<HTMLElement>('[data-way-back-how-open]');
+    const sheet = document.querySelector<HTMLDialogElement>('dialog.way-back-sheet');
+    if (key && sheet) {
+      key.click();
+      // Closed: the focus comes back to this key, not to "Show me how" further down.
+      sheet.addEventListener('close', () => how.focus(), { once: true });
+      return;
+    }
+    // No dialog in this browser: the panel opens where it stands, under the step's text.
+    const details = root.querySelector<HTMLDetailsElement>('details[data-way-back-how]');
+    if (!details) return;
+    details.open = true;
+    details.scrollIntoView({ block: 'start' });
+    details.querySelector('summary')?.focus({ preventScroll: true });
   });
   card.querySelector('[data-come-back-close]')?.addEventListener('click', () => {
     try {
