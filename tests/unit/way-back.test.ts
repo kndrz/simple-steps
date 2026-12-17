@@ -1,0 +1,227 @@
+/**
+ * One way back (src/lib/come-back.ts › wayBackLines, docs/LESSONS.md "Doing it on the same device"):
+ * which steps say "Back to this lesson: …" is read from the steps' data, the check reports a step it
+ * cannot place, and the words of "Show me how" (locales › wayBack.how.<device>) point at the numbers
+ * of the drawing they stand beside (lesson 0's way back, one drawing per device). The tab's name of
+ * a step page starts with the site's name and the step, so the lesson's tab is found in a list.
+ */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
+import { type AwayStep, unplacedSteps, wayBackLines } from '../../src/lib/come-back';
+import { loadConfig } from '../../src/lib/config';
+import { type CheckContext, checkLesson, drawingNumbers, numberRefs } from '../../src/lib/lesson-check';
+import { backFamily, BACK_FAMILIES } from '../../src/lib/open-link';
+import { variantsOf } from '../../src/lib/progress/devices';
+import { type Lesson, lessonSchema } from '../../src/lib/schema';
+
+const config = loadConfig();
+const strings = (lang: string) => JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8'));
+const at = (o: any, key: string) => key.split('.').reduce((x, k) => x?.[k], o);
+
+const open = (more: Partial<AwayStep> = {}): AwayStep => ({
+  kind: 'do',
+  text: 'Press **Open gmail.com**.',
+  open: 'https://gmail.com',
+  ...more,
+});
+const site = (more: Partial<AwayStep> = {}): AwayStep => ({
+  kind: 'do',
+  text: 'Press **Next**.',
+  image: { src: 'third-party/en/01-email/2.webp' },
+  ...more,
+});
+const here = (more: Partial<AwayStep> = {}): AwayStep => ({
+  kind: 'do',
+  text: 'Tick it.',
+  image: { src: 'media/en/02-save-progress/2.webp' },
+  ...more,
+});
+const read = (more: Partial<AwayStep> = {}): AwayStep => ({
+  kind: 'read',
+  text: 'An idea.',
+  image: { src: 'media/shared/ai/ask-expert.svg' },
+  ...more,
+});
+
+describe('which steps say how to come back', () => {
+  it('after the Open key, every step to do on another site or app goes on in that tab', () => {
+    expect(wayBackLines([open(), site(), site({ image: { src: 'media/shared/email/terms-agree.svg' } })])).toEqual([
+      undefined,
+      'tab',
+      'tab',
+    ]);
+  });
+
+  it('none before the Open key, none on its own step (the key has its way back), none on steps to read', () => {
+    expect(wayBackLines([site(), open(), read(), site()])).toEqual([undefined, undefined, undefined, 'tab']);
+  });
+
+  it("the site's part ends at a step on this website again (its own picture, a Try it screen)", () => {
+    expect(wayBackLines([open(), site(), here(), site()])).toEqual([undefined, 'tab', undefined, undefined]);
+    expect(wayBackLines([open(), { kind: 'do', text: 'Practise here.' }, site()])).toEqual([undefined, undefined, undefined]);
+    // The next Open key starts it again.
+    expect(wayBackLines([open(), here(), open(), site()])).toEqual([undefined, undefined, undefined, 'tab']);
+  });
+
+  it('away: true is another app, anywhere: the way back from an app; the site part goes on after it', () => {
+    expect(wayBackLines([here({ away: true }), site()])).toEqual(['app', undefined]);
+    expect(wayBackLines([open(), site(), site({ away: true }), site()])).toEqual([undefined, 'tab', 'app', 'tab']);
+  });
+
+  it('the lesson that teaches the way back shows no line', () => {
+    expect(wayBackLines([open(), site(), here({ away: true })], true)).toEqual([undefined, undefined, undefined]);
+  });
+
+  it('a step to do after the key with no picture, no address and no away: cannot be placed (unless it is the Try it step)', () => {
+    const bare: AwayStep = { kind: 'do', text: 'Do it.' };
+    expect(unplacedSteps([open(), site(), bare])).toEqual([3]);
+    expect(unplacedSteps([open(), bare], 2)).toEqual([]);
+    expect(unplacedSteps([bare, open()])).toEqual([]);
+    expect(unplacedSteps([open(), { ...bare, away: true }])).toEqual([]);
+    expect(unplacedSteps([open(), here(), bare])).toEqual([]);
+  });
+});
+
+describe('lessons:check rule way-back', () => {
+  const ctx: CheckContext = {
+    exists: () => true,
+    read: () => '<svg xmlns="http://www.w3.org/2000/svg"><circle r="9" stroke="#FFC53D"/></svg>',
+    lessonExists: () => true,
+    pageExists: () => true,
+  };
+  const lesson = (steps: unknown[], more: Record<string, unknown> = {}): Lesson =>
+    lessonSchema.parse({
+      ...more,
+      id: '01-x',
+      status: 'published',
+      order: 1,
+      group: 'start',
+      title: 'Open a website',
+      summary: 'You open a website.',
+      minutes: 5,
+      level: 'beginner',
+      short: ['Open the browser.', 'Type the address.', 'Press Enter.'],
+      steps,
+    });
+  const found = (l: Lesson) =>
+    checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '', practice: undefined }, ctx).filter((i) => i.rule === 'way-back');
+  const key = {
+    title: 'Open it',
+    kind: 'do',
+    open: 'https://gmail.com',
+    text: 'Press **Open gmail.com**.',
+    image: { src: 'third-party/en/01-x/1.webp', alt: 'A page' },
+  };
+
+  it('fails on a step after the key it cannot place, per device', () => {
+    const bare = { title: 'Do it', kind: 'do', text: 'Do it.', only: ['android'] };
+    const l = lesson([key, bare, { ...bare, only: ['iphone'], image: { src: 'media/shared/a.svg', alt: 'A page' } }], {
+      platforms: ['android', 'iphone'],
+    });
+    expect(found(l)).toMatchObject([{ where: 'step 2', level: 'error' }]);
+  });
+
+  it('passes when every step is placed', () => {
+    expect(
+      found(
+        lesson([key, { title: 'Next', kind: 'do', text: 'Press **Next**.', image: { src: 'third-party/en/01-x/2.webp', alt: 'A page' } }]),
+      ),
+    ).toEqual([]);
+  });
+});
+
+describe('the real lessons', () => {
+  for (const lang of config.locales) {
+    const dir = `content/${lang}/lessons`;
+    if (!existsSync(dir)) continue;
+    const lessons = readdirSync(dir)
+      .filter((id) => existsSync(`${dir}/${id}/index.md`))
+      .map((id) => ({ id, data: parse(readFileSync(`${dir}/${id}/index.md`, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '') as Lesson }))
+      .filter((l) => (l.data.status ?? 'published') === 'published' && !l.data.draft);
+
+    it(`${lang}: every step after an Open key gets its way back (none left that the reading cannot place)`, () => {
+      // A fork's own lessons too (its copies start as drafts: then there is nothing to check yet).
+      // Which lines lessons 1 and 5 get: the test below.
+      const stuck: string[] = [];
+      for (const l of lessons) {
+        const lists = Object.values(variantsOf({ ...l.data, draft: false }) ?? { all: l.data.steps.map((_, i) => i + 1) });
+        for (const list of lists) {
+          const steps = list.map((n) => l.data.steps[n - 1]!);
+          for (const k of unplacedSteps(steps)) stuck.push(`${l.id} step ${list[k - 1]}`);
+        }
+      }
+      expect(stuck).toEqual([]);
+    });
+
+    it(`${lang}: the review's lessons say the way back on every step in the opened tab, from an app on the text message`, () => {
+      const lines = (id: string) => {
+        const l = lessons.find((x) => x.id === id);
+        return l && wayBackLines(l.data.steps);
+      };
+      // Owner's real-user feedback (review round 5): after a few pages in the new tab, Back stays there.
+      expect(lines('01-email') ?? []).toEqual(lines('01-email') ? [undefined, 'tab', 'tab', 'tab', 'tab', 'tab', 'app', 'tab'] : []);
+      expect(lines('05-first-ai-question') ?? []).toEqual(lines('05-first-ai-question') ? [undefined, 'tab', 'tab', 'tab', 'tab'] : []);
+    });
+  }
+});
+
+describe('the words of the way back', () => {
+  const home = (lang: string) => {
+    const dir = `content/${lang}/lessons`;
+    for (const id of existsSync(dir) ? readdirSync(dir) : []) {
+      const path = `${dir}/${id}/index.md`;
+      if (!existsSync(path)) continue;
+      const data = parse(readFileSync(path, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '') as Lesson;
+      if (data.steps.some((s) => s.comeBack)) return data;
+    }
+    return undefined;
+  };
+
+  for (const lang of config.locales) {
+    const t = strings(lang);
+    it(`${lang}: "Show me how" points at the numbers of the drawing it shows, on each device`, () => {
+      const lesson = home(lang);
+      expect(lesson, 'lesson 0 teaches the way back').toBeDefined();
+      for (const step of lesson!.steps.filter((s) => s.comeBack && s.image)) {
+        const family = backFamily(step.only?.[0]);
+        const lines = Object.entries(at(t, `wayBack.how.${family}`) ?? {})
+          .filter(([k]) => /^\d+$/.test(k))
+          .map(([, v]) => v as string);
+        const svg = readFileSync(`public/${step.image!.src}`, 'utf8');
+        const { pointed } = numberRefs(lines.join('\n'));
+        expect([...new Set(pointed)].sort(), `${family}: wayBack.how.${family} and public/${step.image!.src}`).toEqual(
+          [...new Set(drawingNumbers(svg))].sort(),
+        );
+      }
+    });
+
+    it(`${lang}: the line names the key and where it is; the tabs key is drawn in the words on a phone`, () => {
+      for (const kind of ['tab', 'app']) {
+        expect(at(t, `wayBack.${kind}.label`), kind).toBeTruthy();
+        for (const f of ['any', ...BACK_FAMILIES]) expect(at(t, `wayBack.${kind}.${f}`), `${kind}.${f}`).toBeTruthy();
+      }
+      for (const f of ['android', 'iphone']) {
+        expect(at(t, `wayBack.tab.${f}`), f).toContain('{icon}');
+        expect(at(t, `wayBack.icon.${f}`), f).toBeTruthy();
+        expect(at(t, `open.shortcut.${f}`), f).toBeTruthy();
+      }
+    });
+
+    it(`${lang}: a step page's tab name starts with the site's name and the step, then the lesson`, () => {
+      const pattern: string = at(t, 'player.tabTitle');
+      expect(pattern.indexOf('{site}')).toBe(0);
+      expect(pattern).toMatch(/\{n\}\/\{total\}/);
+      expect(pattern.indexOf('{lesson}')).toBeGreaterThan(pattern.indexOf('{total}'));
+      const name = config.siteName[lang] ?? config.siteName[config.defaultLocale]!;
+      const shown = pattern.replace('{site}', name).replace('{n}', '3').replace('{total}', '8').replace('{lesson}', 'Gmail');
+      expect(shown).toMatch(new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\S* ?3/8 Gmail$`));
+    });
+  }
+
+  it('the player uses the tab name, and no " – site" after it', () => {
+    const player = readFileSync('src/components/Player.astro', 'utf8');
+    expect(player).toContain("t('player.tabTitle'");
+    expect(player).toMatch(/title=\{tabTitle\}\s+bareTitle/);
+  });
+});
