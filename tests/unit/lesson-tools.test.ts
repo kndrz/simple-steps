@@ -5,9 +5,9 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { lessonSchema, RECIPES } from '../../src/lib/schema';
-import { badRevs, i18nStatus, markTranslated, outdatedTemplate, untrackedTranslations, wholeHistory } from '../../scripts/i18n-status';
+import { badStamps, i18nStatus, markTranslated, outdatedTemplate, untrackedTranslations } from '../../scripts/i18n-status';
 import { checkAll, checkContent } from '../../scripts/lessons-check';
-import { lessonIds, readLesson, setFrontMatter, translatableText } from '../../scripts/lib/lessons';
+import { lessonIds, readLesson, setFrontMatter, translatableText, wholeHistory } from '../../scripts/lib/lessons';
 import { newLesson, nextNumber, RECIPE_STEPS, recipeSteps } from '../../scripts/new-lesson';
 import { direction, nativeName, newLocale, retargetMedia, setMetaString } from '../../scripts/new-locale';
 
@@ -18,6 +18,17 @@ let root: string;
 const gitIn = (cwd: string, ...args: string[]) =>
   execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd, stdio: 'ignore' });
 const git = (...args: string[]) => gitIn(root, ...args);
+const gitOut = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+/** i18n:status --strict in a folder, as the gate runs it: its exit code and what it printed. */
+const strictIn = (cwd: string, ...args: string[]) => {
+  try {
+    execFileSync(process.execPath, [resolve('scripts/i18n-status.ts'), '--strict', ...args], { cwd, encoding: 'utf8', stdio: 'pipe' });
+    return { code: 0, out: '' };
+  } catch (e) {
+    const err = e as { stdout: string; stderr: string; status: number };
+    return { code: err.status, out: err.stdout + err.stderr };
+  }
+};
 
 beforeAll(() => {
   template = mkdtempSync(join(tmpdir(), 'lessons-template-'));
@@ -159,21 +170,26 @@ describe('new-locale', () => {
     expect(checkContent(root).files.filter((f) => f.lang === 'es' && f.issue.level === 'error')).toEqual([]);
   });
 
-  it('a copy made without a commit to point at keeps no translatedFrom of its source', () => {
+  it("a copy names the source's text as it is (committed or not), never the source's own stamp", () => {
     // A lesson not committed yet, itself translated from Lithuanian (as the English template is).
     cpSync(join(root, 'content/en/lessons/04-scams'), join(root, 'content/en/lessons/60-new'), { recursive: true });
     const file = join(root, 'content/en/lessons/60-new/index.md');
-    writeFileSync(
-      file,
-      readFileSync(file, 'utf8')
-        .replace('id: 04-scams', 'id: 60-new')
-        .replace(/^translatedFrom:.*\n/m, '')
-        .replace(/^status: published$/m, 'status: published\ntranslatedFrom: {lang: lt, rev: abc1234}'),
-    );
-    const r = newLocale('es', 'en', root);
-    expect(r.untracked).toEqual(['60-new']);
-    expect(readLesson('es', '60-new', root).data.translatedFrom).toBeUndefined();
-    expect(readLesson('es', '04-scams', root).data.translatedFrom).toMatchObject({ lang: 'en' });
+    writeFileSync(file, readFileSync(file, 'utf8').replace('id: 04-scams', 'id: 60-new'));
+    expect(readLesson('en', '60-new', root).data.translatedFrom).toMatchObject({ lang: 'lt' });
+    newLocale('es', 'en', root);
+    const blob = (path: string) => gitOut('hash-object', path).slice(0, 12);
+    expect(readLesson('es', '60-new', root).data.translatedFrom).toEqual({
+      lang: 'en',
+      source: blob('content/en/lessons/60-new/index.md'),
+    });
+    // A lesson with "Try it" names its practice.yaml too.
+    expect(readLesson('es', '22-find-a-recipe', root).data.translatedFrom).toEqual({
+      lang: 'en',
+      source: blob('content/en/lessons/22-find-a-recipe/index.md'),
+      practice: blob('content/en/lessons/22-find-a-recipe/practice.yaml'),
+    });
+    // Current at once, committed or not; the es copies need no git history for that.
+    expect(i18nStatus(root).find((s) => s.lang === 'es')!.lessons).toMatchObject({ outdated: [], unknown: [] });
   });
 
   it('helpers', () => {
@@ -237,7 +253,7 @@ describe('i18n:status', () => {
     // Only the published one counts (01-email is a draft); another language's outdated lesson is work, not a failure.
     expect(outdatedTemplate(i18nStatus(root), 'es')).toEqual([
       expect.stringMatching(
-        /^content\/es\/lessons\/00-how-to-use: content\/en\/lessons\/00-how-to-use changed since \w+\. .*--mark es\/00-how-to-use$/,
+        /^content\/es\/lessons\/00-how-to-use: content\/en\/lessons\/00-how-to-use changed since the text it was translated from \(source [0-9a-f]{12}; what changed: git diff [0-9a-f]{12} HEAD:content\/en\/lessons\/00-how-to-use\/index\.md\)\. .*--mark es\/00-how-to-use$/,
       ),
     ]);
     expect(outdatedTemplate(i18nStatus(root), 'en')).toEqual([]);
@@ -256,7 +272,7 @@ describe('i18n:status', () => {
     expect(untrackedTranslations(i18nStatus(root), 'en')).toEqual([]);
     writeFileSync(file, readFileSync(file, 'utf8').replace(/^translatedFrom:.*\n(?: {2}.*\n)*/m, ''));
     expect(untrackedTranslations(i18nStatus(root), 'en')).toEqual([
-      'content/es/lessons/01-email: add translatedFrom: { lang: <its source>, rev: <commit> } (npm run i18n:status -- --mark es/01-email fills rev)',
+      "content/es/lessons/01-email: add translatedFrom: { lang: <its source> }, then npm run i18n:status -- --mark es/01-email (it names the source's text)",
     ]);
     // The default language's lessons are the originals; drafts are not checked.
     expect(
@@ -267,67 +283,158 @@ describe('i18n:status', () => {
     ).toEqual([]);
   });
 
-  it('--strict: a rev left behind by a rebase (a commit not in this branch) fails, as on a fresh clone', () => {
+  it('--mark names the source as it is now: blob ids of index.md and practice.yaml, and an old rev: goes', () => {
     newLocale('es', 'en', root);
-    git('add', '-A');
-    git('commit', '-qm', 'es');
-    git('checkout', '-qb', 'side');
-    git('commit', '-q', '--allow-empty', '-m', 'only on a side branch');
-    const side = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
-    git('checkout', '-q', '-');
-    const file = join(root, 'content/es/lessons/01-email/index.md');
-    writeFileSync(file, readFileSync(file, 'utf8').replace(/^(\s*rev:\s*|translatedFrom: \{lang: en, rev: )\w+/m, `$1${side}`));
-    git('commit', '-qam', 'rev from the side branch');
-    expect(i18nStatus(root).find((r) => r.lang === 'es')!.lessons.unknown).toEqual([{ id: '01-email', from: 'en', rev: side, why: 'rev' }]);
+    const file = join(root, 'content/es/lessons/22-find-a-recipe/index.md');
+    writeFileSync(
+      file,
+      readFileSync(file, 'utf8').replace(/^translatedFrom:.*\n(?: {2}.*\n)*/m, 'translatedFrom: {lang: en, rev: abc1234}\n'),
+    );
+    const stamp = markTranslated('es', '22-find-a-recipe', root);
+    const blob = (path: string) => gitOut('hash-object', path).slice(0, 12);
+    expect(stamp).toEqual({
+      lang: 'en',
+      source: blob('content/en/lessons/22-find-a-recipe/index.md'),
+      practice: blob('content/en/lessons/22-find-a-recipe/practice.yaml'),
+    });
+    expect(readFileSync(file, 'utf8')).toContain(`translatedFrom: {lang: en, source: ${stamp.source}, practice: ${stamp.practice}}\n`);
+    expect(lessonSchema.safeParse(readLesson('es', '22-find-a-recipe', root).data).success).toBe(true);
+    // Only the language: --mark fills in the rest; nothing at all: it says what to add.
+    writeFileSync(file, readFileSync(file, 'utf8').replace(/^translatedFrom:.*$/m, 'translatedFrom: {lang: en}'));
+    expect(lessonSchema.safeParse(readLesson('es', '22-find-a-recipe', root).data).error?.issues[0]?.message).toMatch(
+      /names no version of its source: npm run i18n:status -- --mark/,
+    );
+    expect(markTranslated('es', '22-find-a-recipe', root)).toEqual(stamp);
+    writeFileSync(file, readFileSync(file, 'utf8').replace(/^translatedFrom:.*\n/m, ''));
+    expect(() => markTranslated('es', '22-find-a-recipe', root)).toThrow(/has no translatedFrom.lang: add "translatedFrom: \{lang: en\}"/);
   });
 
-  it('--strict: a made-up rev fails; a shallow clone or a deleted source language cannot tell, so it passes', () => {
+  it('a change of comments, status or ids in the source keeps a translation current; its words (practice too) make it outdated', () => {
+    newLocale('es', 'en', root);
+    git('add', '-A');
+    git('commit', '-qm', 'es');
+    const state = (id: string) => {
+      const es = i18nStatus(root).find((r) => r.lang === 'es')!.lessons;
+      return es.outdated.some((l) => l.id === id) ? 'outdated' : es.unknown.some((l) => l.id === id) ? 'unknown' : 'current';
+    };
+    const edit = (path: string, change: (t: string) => string) =>
+      writeFileSync(join(root, path), change(readFileSync(join(root, path), 'utf8')));
+    const lesson = 'content/en/lessons/22-find-a-recipe/index.md';
+    const practice = 'content/en/lessons/22-find-a-recipe/practice.yaml';
+    edit(lesson, (t) => t.replace(/^id:/m, '# A comment for the next author.\nid:').replace('status: published', 'status: review'));
+    edit(practice, (t) => `# A comment.\n${t}`);
+    git('commit', '-qam', 'comments');
+    expect(state('22-find-a-recipe')).toBe('current');
+    edit(practice, (t) => t.replace(/^(\s+)placeholder: .*$/m, '$1placeholder: Look for something'));
+    expect(state('22-find-a-recipe')).toBe('outdated');
+    git('checkout', '-q', '--', practice);
+    edit(lesson, (t) => t.replace(/^title: .*$/m, 'title: Find a recipe online'));
+    expect(state('22-find-a-recipe')).toBe('outdated');
+    // What changed, by the stamp: git shows the old text next to the new one.
+    const [row] = i18nStatus(root).find((r) => r.lang === 'es')!.lessons.outdated;
+    expect(row?.stamp).toMatch(/^source [0-9a-f]{12}$/);
+    expect(gitOut('diff', row!.stamp.slice(7), 'HEAD:content/en/lessons/22-find-a-recipe/index.md')).toContain('+status: review');
+  });
+
+  it('a stamp survives a rebase (new commit ids, the same text); an old rev: stamp does not', () => {
+    const main = gitOut('branch', '--show-current');
+    git('checkout', '-qb', 'translation');
+    newLocale('es', 'en', root);
+    git('add', '-A');
+    git('commit', '-qm', 'es');
+    // The old stamp: the commit it was translated at.
+    const at = gitOut('rev-parse', '--short', 'HEAD');
+    const old = join(root, 'content/es/lessons/01-email/index.md');
+    writeFileSync(old, readFileSync(old, 'utf8').replace(/^translatedFrom:.*\n(?: {2}.*\n)*/m, `translatedFrom: {lang: en, rev: ${at}}\n`));
+    git('commit', '-qam', 'an old stamp');
+    // Meanwhile main moves on: a status and a comment in both sources, no new words.
+    git('checkout', '-q', main);
+    for (const id of ['00-how-to-use', '01-email']) {
+      const src = join(root, `content/en/lessons/${id}/index.md`);
+      writeFileSync(src, readFileSync(src, 'utf8').replace('status: published', '# Reviewed again.\nstatus: review'));
+    }
+    git('commit', '-qam', 'main moves on');
+    git('checkout', '-q', 'translation');
+    git('rebase', '-q', main);
+    expect(() => gitOut('merge-base', '--is-ancestor', at, 'HEAD')).toThrow(); // the rebase left it behind
+    const es = () => i18nStatus(root).find((r) => r.lang === 'es')!.lessons;
+    expect(es().outdated).toEqual([]);
+    expect(es().unknown).toEqual([{ id: '01-email', from: 'en', stamp: `rev ${at}`, why: 'wrong' }]);
+    expect(es().oldStamps).toEqual(['01-email']);
+    const run = strictIn(root);
+    expect(run.code).toBe(1);
+    expect(run.out).toMatch(/01-email: translatedFrom.rev \w+ is not a commit of this branch .*a rebase rewrites commit ids/);
+    expect(run.out).not.toMatch(/00-how-to-use/);
+  });
+
+  it('--strict: a made-up stamp fails, and so does a version that a squash dropped (on a fresh clone it is gone)', () => {
     newLocale('es', 'en', root);
     git('add', '-A');
     git('commit', '-qm', 'es');
     const file = join(root, 'content/es/lessons/01-email/index.md');
-    writeFileSync(file, readFileSync(file, 'utf8').replace(/^(\s*rev:\s*|translatedFrom: \{lang: en, rev: )\w+/m, '$1bogus'));
-    expect(readFileSync(file, 'utf8')).toMatch(/bogus/);
-    git('commit', '-qam', 'bogus rev');
-    const strict = (cwd: string) => {
-      try {
-        execFileSync(process.execPath, [resolve('scripts/i18n-status.ts'), '--strict'], { cwd, encoding: 'utf8', stdio: 'pipe' });
-        return { code: 0, out: '' };
-      } catch (e) {
-        const err = e as { stdout: string; stderr: string; status: number };
-        return { code: err.status, out: err.stdout + err.stderr };
-      }
-    };
+    const src = join(root, 'content/en/lessons/01-email/index.md');
+    // Made up (or from another repository).
+    writeFileSync(file, readFileSync(file, 'utf8').replace(/source: [0-9a-f]+/, 'source: deadbeefdead'));
+    writeFileSync(src, readFileSync(src, 'utf8').replace('status: published', 'status: review'));
+    git('commit', '-qam', 'made-up stamp');
     expect(wholeHistory(root)).toBe(true);
     expect(i18nStatus(root).find((r) => r.lang === 'es')!.lessons.unknown).toEqual([
-      { id: '01-email', from: 'en', rev: 'bogus', why: 'rev' },
+      { id: '01-email', from: 'en', stamp: 'source deadbeefdead', why: 'wrong' },
     ]);
-    expect(badRevs(i18nStatus(root))).toEqual([
-      expect.stringMatching(/^content\/es\/lessons\/01-email: translatedFrom.rev bogus is not a commit/),
+    expect(badStamps(i18nStatus(root))).toEqual([
+      expect.stringMatching(
+        /^content\/es\/lessons\/01-email: translatedFrom source deadbeefdead is no version of content\/en\/lessons\/01-email\//,
+      ),
     ]);
-    const run = strict(root);
+    const run = strictIn(root);
     expect(run.code).toBe(1);
-    expect(run.out).toMatch(/01-email: translatedFrom.rev bogus/);
+    expect(run.out).toMatch(/translatedFrom that names no version of the source/);
 
-    // A shallow clone may lack a real commit: not checked, not failed.
+    // A version only an amended commit had: still in the local store, but not in this branch.
+    writeFileSync(src, readFileSync(src, 'utf8').replace(/^title: (.*)$/m, 'title: $1, first try'));
+    git('commit', '-qam', 'first try');
+    markTranslated('es', '01-email', root);
+    writeFileSync(src, readFileSync(src, 'utf8').replace(', first try', ', second try'));
+    git('commit', '-q', '--amend', '-am', 'second try');
+    expect(i18nStatus(root).find((r) => r.lang === 'es')!.lessons.unknown).toMatchObject([{ id: '01-email', why: 'wrong' }]);
+  });
+
+  it('--strict without the whole history: a stamp that needs none passes; one that does fails unless --allow-shallow', () => {
+    newLocale('es', 'en', root);
+    git('add', '-A');
+    git('commit', '-qm', 'es');
     const shallow = mkdtempSync(join(tmpdir(), 'lessons-shallow-'));
+    const later = mkdtempSync(join(tmpdir(), 'lessons-shallow-'));
     try {
+      // Every stamp is the source as it is: no history needed.
       gitIn(shallow, 'clone', '-q', '--depth', '1', `file://${root}`, '.');
       expect(wholeHistory(shallow)).toBe(false);
-      expect(i18nStatus(shallow).find((r) => r.lang === 'es')!.lessons.unknown[0]?.why).toBe('history');
-      expect(strict(shallow).code).toBe(0);
+      expect(strictIn(shallow).code).toBe(0);
+      // The source changed (only its status): telling whether its words did needs the old text.
+      const src = join(root, 'content/en/lessons/01-email/index.md');
+      writeFileSync(src, readFileSync(src, 'utf8').replace('status: published', 'status: review'));
+      git('commit', '-qam', 'review');
+      expect(strictIn(root).code).toBe(0);
+      gitIn(later, 'clone', '-q', '--depth', '1', `file://${root}`, '.');
+      expect(i18nStatus(later).find((r) => r.lang === 'es')!.lessons.unknown).toMatchObject([{ id: '01-email', why: 'history' }]);
+      const run = strictIn(later);
+      expect(run.code).toBe(1);
+      expect(run.out).toMatch(/1 stamps cannot be checked: no whole git history here .*--allow-shallow/);
+      expect(run.out).toContain('content/es/lessons/01-email (translatedFrom source ');
+      expect(strictIn(later, '--allow-shallow')).toEqual({ code: 0, out: '' });
     } finally {
       rmSync(shallow, { recursive: true, force: true });
+      rmSync(later, { recursive: true, force: true });
     }
 
-    // A fork that deleted the source language: nothing to compare with.
+    // A fork that deleted the source language: nothing to compare with, and no failure.
     rmSync(join(root, 'content/en'), { recursive: true, force: true });
     expect(
       i18nStatus(root)
         .find((r) => r.lang === 'es')!
         .lessons.unknown.find((l) => l.id === '01-email')?.why,
     ).toBe('gone');
-    expect(badRevs(i18nStatus(root))).toEqual([]);
+    expect(badStamps(i18nStatus(root))).toEqual([]);
   });
 
   it('reports UI keys missing and extra against en.json, and missing lessons', () => {

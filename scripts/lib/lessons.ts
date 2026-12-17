@@ -7,6 +7,7 @@
  *   content/<lang>/lessons/<id>/practice.yaml   optional: "Try it" and "Check yourself"
  */
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isCollection, isMap, isScalar, parse, parseDocument } from 'yaml';
@@ -195,9 +196,9 @@ function git(args: string[], root: string): string | undefined {
   }
 }
 
-/** Short hash of the last commit that changed a file (undefined: not committed yet, or no git). */
-export function lastCommit(path: string, root = '.'): string | undefined {
-  return git(['log', '-1', '--format=%h', '--', path.replace(/^\.\//, '')], root) || undefined;
+/** Is the whole git history here (not a shallow clone, and git works)? Only then can a stamp be called wrong. */
+export function wholeHistory(root = '.'): boolean {
+  return git(['rev-parse', '--is-shallow-repository'], root) === 'false';
 }
 
 /** A file's text at a commit (undefined: unknown commit, or the file did not exist there). */
@@ -205,30 +206,122 @@ export function fileAt(rev: string, path: string, root = '.'): string | undefine
   return git(['show', `${rev}:${path.replace(/^\.\//, '')}`], root);
 }
 
+/**
+ * What a translation was translated from (`translatedFrom:` in its front matter): the source's
+ * language, and the source's text at that time as git blob ids, `source` for its index.md and
+ * `practice` for its practice.yaml (when it had one). A blob id is the address of a file's content:
+ * a rebase, a squash or GitHub's "Rebase and merge" rewrite commit ids, never these.
+ * `rev` (the commit the translation started from) is the old form, still read until 0.3.0:
+ * `npm run migrate -- stamps` turns it into `source:` and `practice:`.
+ */
+export interface Stamp {
+  lang: string;
+  source?: string;
+  practice?: string;
+  /** @deprecated a commit id; rewritten by a rebase (`npm run migrate -- stamps`). */
+  rev?: string;
+}
+
+/** Hex digits of a blob id a stamp keeps, as a short commit id does: enough to tell the versions of a file apart. */
+export const STAMP_DIGITS = 12;
+
+/**
+ * The git blob id of a file as it is now (what `git hash-object` says, nothing stored), or undefined
+ * when the file does not exist. Git applies the checkout's line-ending settings (a Windows checkout
+ * hashes as the committed file); where git does not work (a container run of a worktree), the bytes
+ * are hashed the way git hashes them.
+ */
+export function blobId(path: string, root = '.'): string | undefined {
+  const file = join(root, path);
+  if (!existsSync(file)) return undefined;
+  const id = git(['hash-object', '--', path.replace(/^\.\//, '')], root);
+  if (id && /^[0-9a-f]{40,64}$/.test(id)) return id;
+  const bytes = readFileSync(file);
+  return createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
+}
+
+/** The stamp of a translation of `lang`/`id` as its source is now (what `--mark` and `new-locale` write). */
+export function stampOf(lang: string, id: string, root = '.'): Stamp {
+  const source = blobId(lessonFile(lang, id), root);
+  if (!source) throw new Error(`content/${lang}/lessons/${id}/index.md does not exist`);
+  const practice = blobId(practiceFile(lang, id), root);
+  return { lang, source: source.slice(0, STAMP_DIGITS), ...(practice ? { practice: practice.slice(0, STAMP_DIGITS) } : {}) };
+}
+
+/** "source 1a2b3c4d5e6f" or "rev 1a2b3c4": a stamp in a message. */
+export const stampLabel = (s: Stamp): string => (s.source ? `source ${s.source}` : `rev ${s.rev}`);
+
+/**
+ * The text of a version of a file, by its blob id. With the whole history here, only a version the
+ * file had in this branch's history counts: a version from a commit that a squash or an amend
+ * dropped is still in the local store, but not on a fresh clone. (Its path first, as that is fast;
+ * then anywhere, for a lesson whose folder was renamed.)
+ */
+function versionText(blob: string, path: string, root: string, whole: boolean): string | undefined {
+  if (!/^[0-9a-f]{7,64}$/.test(blob)) return undefined;
+  if (whole) {
+    const seen =
+      git(['log', '-1', '--format=%h', `--find-object=${blob}`, 'HEAD', '--', path], root) ||
+      git(['log', '-1', '--format=%h', `--find-object=${blob}`, 'HEAD'], root);
+    if (!seen) return undefined;
+  }
+  return git(['cat-file', 'blob', blob], root);
+}
+
 export type Freshness = 'current' | 'outdated' | 'unknown';
 
 /**
- * Is a translation still in step with its source lesson? Compares the source's translatable text
- * at `rev` (where the translation started) with the source as it is now.
+ * Why a stamp could not be checked: `gone` (the source lesson is not here: a fork deleted that
+ * language), `history` (no whole git history here, a shallow clone or no git: the version may exist
+ * elsewhere), `wrong` (the history is all here, and the stamp names no version of the source in it).
  */
-export function translationFreshness(sourceLang: string, id: string, rev: string, root = '.'): Freshness {
-  const path = lessonFile(sourceLang, id);
-  if (!existsSync(join(root, path))) return 'unknown';
-  // The commit must be in this branch's history, not only somewhere in the local object store: a
-  // rebase leaves the old commits behind locally, so a stale rev passed here and failed on a fresh clone.
-  if (git(['merge-base', '--is-ancestor', rev, 'HEAD'], root) === undefined) return 'unknown';
-  const then = fileAt(rev, path, root);
-  if (then === undefined) return 'unknown';
-  const thenParts = splitFrontMatter(then);
-  if (!thenParts) return 'unknown';
-  const now = readLesson(sourceLang, id, root);
-  const a = translatableText(parse(thenParts.front) ?? {}, thenParts.body);
-  const b = translatableText(now.data, now.body);
-  // The practice words too ("Try it", "Check yourself"). Git is asked only when the source has a
-  // practice.yaml now (a removed one is a structure error in lessons:check already).
-  const practice = practiceFile(sourceLang, id);
-  const has = existsSync(join(root, practice));
-  const thenPractice = has ? practiceText(parse(fileAt(rev, practice, root) ?? '') ?? {}) : [];
-  const nowPractice = has ? practiceText(parse(readFileSync(join(root, practice), 'utf8')) ?? {}) : [];
-  return JSON.stringify([a, thenPractice]) === JSON.stringify([b, nowPractice]) ? 'current' : 'outdated';
+export type Unchecked = 'gone' | 'history' | 'wrong';
+
+/**
+ * Is a translation still in step with its source lesson? Current when the source's files are still
+ * the ones its stamp names (no git needed). Otherwise their translatable text then (read from git by
+ * blob id, or at `rev` for an old stamp) is compared with the text now: a change of status, tags,
+ * comments or formatting keeps it current.
+ * `whole`: is the whole history here (asked of git when needed and not given).
+ */
+export function translationFreshness(stamp: Stamp, id: string, root = '.', whole?: () => boolean): { state: Freshness; why?: Unchecked } {
+  const path = lessonFile(stamp.lang, id);
+  if (!existsSync(join(root, path))) return { state: 'unknown', why: 'gone' };
+  const practice = practiceFile(stamp.lang, id);
+  const hasPractice = existsSync(join(root, practice));
+  const history = whole ?? (() => wholeHistory(root));
+  const unchecked = () => ({ state: 'unknown' as const, why: history() ? ('wrong' as const) : ('history' as const) });
+  const nowText = readFileSync(join(root, path), 'utf8');
+  // Git is asked about practice.yaml only when the source has one now (a removed one is a structure
+  // error in lessons:check already).
+  const nowPractice = hasPractice ? readFileSync(join(root, practice), 'utf8') : '';
+  let thenText: string | undefined;
+  let thenPractice: string | undefined = '';
+  if (stamp.source) {
+    const same = (stamped: string | undefined, file: string) => !!stamped && !!blobId(file, root)?.startsWith(stamped.toLowerCase());
+    const sameText = same(stamp.source, path);
+    const samePractice = !hasPractice || same(stamp.practice, practice);
+    if (sameText && samePractice) return { state: 'current' };
+    thenText = sameText ? nowText : versionText(stamp.source, path, root, history());
+    // No practice in the stamp: the source had none when it was translated.
+    if (hasPractice)
+      thenPractice = samePractice ? nowPractice : stamp.practice ? versionText(stamp.practice, practice, root, history()) : '';
+  } else if (stamp.rev) {
+    // The commit must be in this branch's history, not only somewhere in the local object store: a
+    // rebase leaves the old commits behind locally, so a stale rev passed here and failed on a fresh clone.
+    if (git(['merge-base', '--is-ancestor', stamp.rev, 'HEAD'], root) === undefined) return unchecked();
+    thenText = fileAt(stamp.rev, path, root);
+    if (hasPractice) thenPractice = fileAt(stamp.rev, practice, root) ?? '';
+  }
+  if (thenText === undefined || thenPractice === undefined) return unchecked();
+  // Line endings do not count (a checkout on Windows without git's conversion).
+  const lf = (s: string) => s.replace(/\r\n/g, '\n');
+  const words = (text: string, yaml: string) => {
+    const parts = splitFrontMatter(lf(text));
+    if (!parts) return undefined;
+    return JSON.stringify([translatableText(parse(parts.front) ?? {}, parts.body), practiceText(parse(lf(yaml)) ?? {})]);
+  };
+  const then = words(thenText, thenPractice);
+  if (then === undefined) return unchecked();
+  return then === words(nowText, nowPractice) ? { state: 'current' } : { state: 'outdated' };
 }

@@ -332,14 +332,28 @@ export const lessonSchema = z
      */
     status: z.enum(LESSON_STATUSES).default('published'),
     /**
-     * For a translation: the language and git commit of the text it was translated from.
-     * `npm run i18n:status` marks it outdated when that text changed since.
+     * For a translation: the language of the text it was translated from, and that text as git blob
+     * ids (`source`: its index.md, `practice`: its practice.yaml), which a rebase never changes.
+     * `npm run i18n:status` marks it outdated when that text changed since; `--mark` writes it.
+     * `rev` (a commit id) is the old form, read until 0.3.0 (`npm run migrate -- stamps`).
      */
     translatedFrom: z
       .object({
         lang: z.string().regex(/^[a-z]{2,3}(-[A-Z]{2})?$/),
-        rev: z.string().regex(/^[0-9a-f]{7,40}$/, 'a git commit hash'),
+        source: z
+          .string()
+          .regex(/^[0-9a-f]{7,64}$/, 'a git blob id (npm run i18n:status -- --mark writes it)')
+          .optional(),
+        practice: z
+          .string()
+          .regex(/^[0-9a-f]{7,64}$/, 'a git blob id (npm run i18n:status -- --mark writes it)')
+          .optional(),
+        rev: z
+          .string()
+          .regex(/^[0-9a-f]{7,40}$/, 'a git commit hash')
+          .optional(),
       })
+      .refine((t) => t.source || t.rev, 'names no version of its source: npm run i18n:status -- --mark <lang>/<lesson-id> adds it')
       .optional(),
     /**
      * Why the words of this lesson are not yet read off the real screen (a sign-up nobody could

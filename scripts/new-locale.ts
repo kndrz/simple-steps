@@ -11,7 +11,8 @@
  *   writes the language's own (lessons:check fails until then; copied, the checks would hold Spanish
  *   to English marks);
  * - content/es/ from content/en/: every lesson becomes `status: draft` with
- *   `translatedFrom: { lang: en, rev: <commit> }` and no `countryChecked:` (the translator checks
+ *   `translatedFrom: { lang: en, source: <blob id>, practice: <blob id> }` (the English text it starts
+ *   from, i18n:status) and no `countryChecked:` (the translator checks
  *   each country place of the source), its picture paths point at media/es/ and
  *   third-party/es/; every page (privacy, terms …) becomes `status: draft` too; other files are
  *   copied as they are: groups.yaml (the tracks), levels.yaml (the levels and the AI ladder),
@@ -27,7 +28,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { localeMetaProblems } from '../src/lib/lesson-check.ts';
-import { lastCommit, lessonDir, lessonIds, LOCALE_CODE, NAME_FILES, readLesson, setFrontMatter } from './lib/lessons.ts';
+import { lessonIds, LOCALE_CODE, NAME_FILES, readLesson, setFrontMatter, stampOf } from './lib/lessons.ts';
 import { answerHelp } from './lib/cli.ts';
 
 /** "Español", "Português (Brasil)", "Lietuvių": the language's name in itself, first letter big. */
@@ -74,7 +75,6 @@ export interface NewLocaleResult {
   pages: string[];
   /** Which of NAME_FILES were copied. */
   names: string[];
-  untracked: string[];
   copiedMedia: string[];
 }
 
@@ -113,20 +113,14 @@ export function newLocale(lang: string, from = 'en', root = '.', meta: LocaleMet
     lessons: [],
     pages: [],
     names: NAME_FILES.filter((f) => existsSync(at('content', lang, f))),
-    untracked: [],
     copiedMedia: [],
   };
   for (const id of lessonIds(lang, root)) {
     const file = readLesson(lang, id, root);
-    // The whole folder: the lesson and its practice.yaml are translated together.
-    const rev = lastCommit(lessonDir(from, id), root);
-    const fields: Record<string, unknown> = { status: 'draft' };
-    if (rev) fields.translatedFrom = { lang: from, rev };
-    else result.untracked.push(id);
+    // The text it starts from: the source's index.md and practice.yaml as they are (committed or
+    // not). It replaces the source's own stamp (the English template says it came from Lithuanian).
+    const fields = { status: 'draft', translatedFrom: stampOf(from, id, root) };
     let text = setFrontMatter(file.text, fields, 'status');
-    // Without a commit to point at, the copy must not keep the source's own translatedFrom
-    // (the English template says it came from Lithuanian; this copy comes from English).
-    if (!rev) text = text.replace(/^translatedFrom:.*\n(?:[ \t]+.*\n)*/m, '');
     // The source's country places are facts of the source's country until the translator checks
     // each one (lessons:check lists them): the copy keeps none of the source's own checks.
     text = text.replace(/^countryChecked:.*\n(?:[ \t]+.*\n)*/m, '');
@@ -176,7 +170,6 @@ function main() {
     `  content/${lang}/pages/         ${r.pages.length} pages as status: draft: translate AND adapt to your country (docs/LEGAL-CHECKLIST.md)`,
     ...r.names.map((f) => `  content/${lang}/${f.padEnd(15)}${NAME_NOTES[f] ?? ''}: translate the words, keep every id`),
     ...r.copiedMedia.map((m) => `  ${m}  copies: re-capture them in ${lang} (npm run capture -- --lang ${lang})`),
-    ...(r.untracked.length ? [`  note: ${r.untracked.length} source lessons are not committed, so they got no translatedFrom`] : []),
     `Next: npm run setup (add "${lang}" to the languages), npm run dev, npm run i18n:status`,
   ];
   console.log(lines.join('\n'));

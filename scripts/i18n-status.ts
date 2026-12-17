@@ -5,38 +5,39 @@
  *   npm run i18n:status                       table + details
  *   npm run i18n:status -- --lang es          one language
  *   npm run i18n:status -- --json             for scripts
- *   npm run i18n:status -- --mark es/01-email after updating a translation: point its
- *                                             translatedFrom.rev at the source's latest commit
+ *   npm run i18n:status -- --mark es/01-email after updating a translation: its translatedFrom names
+ *                                             the source's text as it is now (git blob ids)
  *   npm run i18n:status -- --strict           the gate: fails when a published lesson of a language
  *                                             other than the default one has no translatedFrom,
- *                                             when a translatedFrom.rev names no commit of the source,
- *                                             or when a published lesson of the template language
- *                                             (templateLocale, the one forks copy) is outdated
+ *                                             when a stamp names no version of the source, when a
+ *                                             stamp cannot be checked (no whole git history here;
+ *                                             --allow-shallow lets that pass), or when a published
+ *                                             lesson of the template language (templateLocale, the
+ *                                             one forks copy) is outdated
  *
  * UI keys are compared with locales/<templateLocale>.json (site.config.yaml, default en). A lesson is "missing" in a language
- * when another language has it; "outdated" when its source text (translatedFrom: { lang, rev })
- * changed since that commit; "untracked" when it has no translatedFrom (written there first, or
- * translated before the field existed). The tracks, levels and skill names (groups.yaml,
- * levels.yaml, skills.yaml) are listed while missing or still the same as the template's. A to-do
- * list, not a gate; only --strict fails, on three things: a published translation nobody can follow
- * (untracked in a language other than the site's default), a `rev:` that is not a commit of the
- * source lesson (made up, mistyped, or from another repository), and an outdated published lesson
- * of the template language (forks copy it: it must say what its source says). Elsewhere outdated is
- * work, not a failure. "Unknown" is no failure only when it cannot be checked here: a shallow clone (CI checks
- * out the whole history), no git at all (a container run of a worktree), or a source language a
- * fork deleted. Only the languages of `locales` in site.config.yaml are listed; a content folder of
- * another language (a fork keeps upstream's) gets one line.
+ * when another language has it; "outdated" when its source text changed since the version its stamp
+ * names (translatedFrom: { lang, source, practice }, git blob ids of the source's index.md and
+ * practice.yaml: content addresses, so a rebase never makes them stale); "untracked" when it has no
+ * translatedFrom (written there first, or translated before the field existed). The tracks, levels
+ * and skill names (groups.yaml, levels.yaml, skills.yaml) are listed while missing or still the same
+ * as the template's. A to-do list, not a gate; only --strict fails, on four things: a published
+ * translation nobody can follow (untracked in a language other than the site's default), a stamp
+ * that names no version of the source in this branch's history (made up, mistyped, from another
+ * repository, or a text that was never committed), a stamp that cannot be checked here (no whole
+ * history: CI fetches it; --allow-shallow for a shallow clone), and an outdated published lesson of
+ * the template language (forks copy it: it must say what its source says). Elsewhere outdated is
+ * work, not a failure. A source language a fork deleted is no failure. Only the languages of
+ * `locales` in site.config.yaml are listed; a content folder of another language (a fork keeps
+ * upstream's) gets one line. The old stamp `rev:` (a commit id) is still read until 0.3.0, with a
+ * hint: `npm run migrate -- stamps`.
  */
-import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { flatKeys, type Strings } from '../src/lib/strings.ts';
 import {
   contentLangs,
-  lastCommit,
-  lessonDir,
-  lessonFile,
   lessonIds,
   LOCALE_CODE,
   NAME_FILES,
@@ -45,8 +46,13 @@ import {
   readSiteConfig,
   setFrontMatter,
   siteLangs,
+  type Stamp,
+  stampLabel,
+  stampOf,
   splitFrontMatter,
   translationFreshness,
+  type Unchecked,
+  wholeHistory,
 } from './lib/lessons.ts';
 import { answerHelp } from './lib/cli.ts';
 
@@ -57,14 +63,13 @@ export interface LangStatus {
     published: string[];
     unpublished: { id: string; status: string }[];
     missing: string[];
-    outdated: { id: string; from: string; rev: string }[];
-    /**
-     * The source at `rev` could not be read. why: `gone` (the source lesson is not here: a fork
-     * deleted that language), `history` (a shallow clone or no git: the commit may exist elsewhere),
-     * `rev` (the history is all here, and `rev` is not a commit that has the source lesson).
-     */
-    unknown: { id: string; from: string; rev: string; why: 'gone' | 'history' | 'rev' }[];
+    /** `stamp`: what its translatedFrom names ("source 1a2b3c4d5e6f", or "rev 1a2b3c4" in the old form). */
+    outdated: { id: string; from: string; stamp: string }[];
+    /** The source's text at the stamp could not be read (Unchecked says why). */
+    unknown: { id: string; from: string; stamp: string; why: Unchecked }[];
     untracked: string[];
+    /** Lessons whose stamp is still the old `rev:` (a commit id): `npm run migrate -- stamps`. */
+    oldStamps: string[];
   };
   /** Pages (privacy, terms …) that are not published yet. */
   pagesUnpublished: string[];
@@ -90,13 +95,14 @@ export function i18nStatus(root = '.', template = 'en'): LangStatus[] {
   const langs = [...new Set([...uiLangs, ...contentLangs(root)])].filter((l) => LOCALE_CODE.test(l) && shown(l)).sort();
   const allIds = new Set(siteLangs(root).langs.flatMap((l) => lessonIds(l, root)));
   let history: boolean | undefined;
+  const whole = () => (history ??= wholeHistory(root));
 
   return langs.map((lang) => {
     const keys = uiLangs.includes(lang) ? flatKeys(read(lang)) : [];
     const status: LangStatus = {
       lang,
       ui: { missing: reference.filter((k) => !keys.includes(k)), extra: keys.filter((k) => !reference.includes(k)) },
-      lessons: { published: [], unpublished: [], missing: [], outdated: [], unknown: [], untracked: [] },
+      lessons: { published: [], unpublished: [], missing: [], outdated: [], unknown: [], untracked: [], oldStamps: [] },
       pagesUnpublished: [],
       files: { missing: [], untranslated: [] },
     };
@@ -123,46 +129,47 @@ export function i18nStatus(root = '.', template = 'en'): LangStatus[] {
       const state = typeof data.status === 'string' ? data.status : 'published';
       if (state === 'published') status.lessons.published.push(id);
       else status.lessons.unpublished.push({ id, status: state });
-      const from = data.translatedFrom as { lang?: string; rev?: string } | undefined;
-      if (!from?.lang || !from.rev) {
+      const stamp = readStamp(data.translatedFrom);
+      if (!stamp) {
         status.lessons.untracked.push(id);
         continue;
       }
-      const fresh = translationFreshness(from.lang, id, String(from.rev), root);
-      if (fresh === 'outdated') status.lessons.outdated.push({ id, from: from.lang, rev: String(from.rev) });
-      if (fresh === 'unknown') {
-        history ??= wholeHistory(root);
-        const why = !existsSync(join(root, lessonFile(from.lang, id))) ? 'gone' : history ? 'rev' : 'history';
-        status.lessons.unknown.push({ id, from: from.lang, rev: String(from.rev), why });
-      }
+      if (!stamp.source) status.lessons.oldStamps.push(id);
+      const fresh = translationFreshness(stamp, id, root, whole);
+      const row = { id, from: stamp.lang, stamp: stampLabel(stamp) };
+      if (fresh.state === 'outdated') status.lessons.outdated.push(row);
+      if (fresh.state === 'unknown') status.lessons.unknown.push({ ...row, why: fresh.why ?? 'wrong' });
     }
     return status;
   });
 }
 
-/** Is the whole git history here (not a shallow clone, and git works)? Only then can a rev be called wrong. */
-export function wholeHistory(root = '.'): boolean {
-  try {
-    const out = execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
-      cwd: root,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    });
-    return out.trim() === 'false';
-  } catch {
-    return false;
-  }
+/** A lesson's translatedFrom as written, when it names a language and a version (a blob id, or the old commit id). */
+export function readStamp(value: unknown): Stamp | undefined {
+  const v = value as Record<string, unknown> | undefined;
+  if (!v || typeof v !== 'object' || typeof v.lang !== 'string' || !v.lang) return undefined;
+  const hex = (x: unknown) => (x === undefined || x === null ? undefined : String(x));
+  const stamp: Stamp = { lang: v.lang, source: hex(v.source), practice: hex(v.practice), rev: hex(v.rev) };
+  return stamp.source || stamp.rev ? stamp : undefined;
 }
 
-/** Translations whose translatedFrom.rev is no commit of their source lesson (the whole history is here). */
-export function badRevs(rows: LangStatus[]): string[] {
+/** Translations whose stamp names no version of their source (the whole history is here). */
+export function badStamps(rows: LangStatus[]): string[] {
   return rows.flatMap((r) =>
     r.lessons.unknown
-      .filter((l) => l.why === 'rev')
-      .map(
-        (l) =>
-          `content/${r.lang}/lessons/${l.id}: translatedFrom.rev ${l.rev} is not a commit that has content/${l.from}/lessons/${l.id}/index.md (npm run i18n:status -- --mark ${r.lang}/${l.id} sets the source's latest commit)`,
+      .filter((l) => l.why === 'wrong')
+      .map((l) =>
+        l.stamp.startsWith('rev ')
+          ? `content/${r.lang}/lessons/${l.id}: translatedFrom.rev ${l.stamp.slice(4)} is not a commit of this branch that has content/${l.from}/lessons/${l.id}/index.md (a rebase rewrites commit ids). Check the translation against its source, then npm run i18n:status -- --mark ${r.lang}/${l.id}`
+          : `content/${r.lang}/lessons/${l.id}: translatedFrom ${l.stamp} is no version of content/${l.from}/lessons/${l.id}/ in this branch's history (made up, from another repository, or a text that was never committed). Check the translation against its source, then npm run i18n:status -- --mark ${r.lang}/${l.id}`,
       ),
+  );
+}
+
+/** Stamps that cannot be checked here: no whole git history (a shallow clone, or no git). */
+export function uncheckedStamps(rows: LangStatus[]): string[] {
+  return rows.flatMap((r) =>
+    r.lessons.unknown.filter((l) => l.why === 'history').map((l) => `content/${r.lang}/lessons/${l.id} (translatedFrom ${l.stamp})`),
   );
 }
 
@@ -178,6 +185,10 @@ function templateLocale(root = '.'): string {
   return typeof value === 'string' && LOCALE_CODE.test(value) ? value : 'en';
 }
 
+/** How to see what changed in the source since a stamp (a blob id can be compared with the committed source). */
+const whatChanged = (l: { from: string; id: string; stamp: string }) =>
+  l.stamp.startsWith('source ') ? `; what changed: git diff ${l.stamp.slice(7)} HEAD:content/${l.from}/lessons/${l.id}/index.md` : '';
+
 /** Published lessons of the template language (the one forks copy) that are behind their source. */
 export function outdatedTemplate(rows: LangStatus[], template: string): string[] {
   return rows
@@ -187,7 +198,7 @@ export function outdatedTemplate(rows: LangStatus[], template: string): string[]
         .filter((l) => r.lessons.published.includes(l.id))
         .map(
           (l) =>
-            `content/${template}/lessons/${l.id}: content/${l.from}/lessons/${l.id} changed since ${l.rev}. Bring the ${template} text up to date (a fact of one country stays in general words), then npm run i18n:status -- --mark ${template}/${l.id}`,
+            `content/${template}/lessons/${l.id}: content/${l.from}/lessons/${l.id} changed since the text it was translated from (${l.stamp}${whatChanged(l)}). Bring the ${template} text up to date (a fact of one country stays in general words), then npm run i18n:status -- --mark ${template}/${l.id}`,
         ),
     );
 }
@@ -201,20 +212,22 @@ export function untrackedTranslations(rows: LangStatus[], defaultLang: string | 
         .filter((id) => r.lessons.published.includes(id))
         .map(
           (id) =>
-            `content/${r.lang}/lessons/${id}: add translatedFrom: { lang: <its source>, rev: <commit> } (npm run i18n:status -- --mark ${r.lang}/${id} fills rev)`,
+            `content/${r.lang}/lessons/${id}: add translatedFrom: { lang: <its source> }, then npm run i18n:status -- --mark ${r.lang}/${id} (it names the source's text)`,
         ),
     );
 }
 
-/** After updating a translation: translatedFrom.rev = the latest commit of the source lesson's folder (index.md, practice.yaml). */
-export function markTranslated(lang: string, id: string, root = '.'): string {
+/**
+ * After updating a translation: its translatedFrom names the source's text as it is now (the blob
+ * ids of its index.md and practice.yaml; the source need not be committed yet). Replaces an old `rev:`.
+ */
+export function markTranslated(lang: string, id: string, root = '.'): Stamp {
   const file = readLesson(lang, id, root);
   const from = file.data.translatedFrom as { lang?: string } | undefined;
-  if (!from?.lang) throw new Error(`${file.path} has no translatedFrom.lang: add "translatedFrom: { lang: en, rev: … }" first`);
-  const rev = lastCommit(lessonDir(from.lang, id), root);
-  if (!rev) throw new Error(`content/${from.lang}/lessons/${id}/index.md is not committed yet: commit the source first`);
-  writeFileSync(file.path, setFrontMatter(file.text, { translatedFrom: { lang: from.lang, rev } }));
-  return rev;
+  if (!from?.lang) throw new Error(`${file.path} has no translatedFrom.lang: add "translatedFrom: {lang: en}" (its source language) first`);
+  const stamp = stampOf(from.lang, id, root);
+  writeFileSync(file.path, setFrontMatter(file.text, { translatedFrom: stamp }));
+  return stamp;
 }
 
 function table(rows: LangStatus[]): string {
@@ -244,27 +257,42 @@ function main() {
       json: { type: 'boolean', default: false },
       mark: { type: 'string' },
       strict: { type: 'boolean', default: false },
+      'allow-shallow': { type: 'boolean', default: false },
     },
   });
   if (values.mark) {
     const [lang, id] = values.mark.split('/');
     if (!lang || !id) throw new Error('--mark <lang>/<lesson-id>, e.g. --mark es/01-email');
-    console.log(`i18n:status: ${lang}/${id} now matches its source at ${markTranslated(lang, id)}`);
+    const stamp = markTranslated(lang, id);
+    console.log(`i18n:status: ${lang}/${id} now matches content/${stamp.lang}/lessons/${id} as it is now (${stampLabel(stamp)})`);
     return;
   }
   const template = templateLocale();
   const rows = i18nStatus('.', template).filter((r) => !values.lang || r.lang === values.lang);
   if (!values.json && !values.lang) for (const lang of siteLangs().others) console.log(`skipped: ${notInLocales(lang)}`);
+  const old = rows.flatMap((r) => r.lessons.oldStamps.map((id) => `${r.lang}/${id}`));
+  if (old.length && !values.json) {
+    console.log(
+      `i18n:status: ${old.length} translations still name a commit (translatedFrom.rev), which a rebase rewrites: npm run migrate -- stamps (rev: is read until 0.3.0; docs/TRANSLATING.md#check)`,
+    );
+  }
   if (values.strict) {
     const untracked = untrackedTranslations(rows, defaultLocale());
-    const wrong = badRevs(rows);
+    const wrong = badStamps(rows);
+    const unchecked = uncheckedStamps(rows);
     if (untracked.length) {
       console.error(`i18n:status --strict: published translations without translatedFrom (docs/TRANSLATING.md#check):`);
       for (const p of untracked) console.error(`  ${p}`);
     }
     if (wrong.length) {
-      console.error(`i18n:status --strict: translatedFrom.rev that is no commit of the source (docs/TRANSLATING.md#check):`);
+      console.error(`i18n:status --strict: translatedFrom that names no version of the source (docs/TRANSLATING.md#check):`);
       for (const p of wrong) console.error(`  ${p}`);
+    }
+    if (unchecked.length && !values['allow-shallow']) {
+      console.error(
+        `i18n:status --strict: ${unchecked.length} stamps cannot be checked: no whole git history here (a shallow clone, or git does not work here). Fetch it (git fetch --unshallow), or pass --allow-shallow to let them through (docs/TRANSLATING.md#check):`,
+      );
+      for (const p of unchecked) console.error(`  ${p}`);
     }
     const behind = outdatedTemplate(rows, template);
     if (behind.length) {
@@ -273,10 +301,9 @@ function main() {
       );
       for (const p of behind) console.error(`  ${p}`);
     }
-    if (untracked.length || wrong.length || behind.length) process.exit(1);
-    const unchecked = rows.flatMap((r) => r.lessons.unknown).filter((l) => l.why === 'history').length;
+    if (untracked.length || wrong.length || (unchecked.length && !values['allow-shallow']) || behind.length) process.exit(1);
     console.log(
-      `i18n:status --strict: every published translation names its source, ${template} (the template) is up to date (${rows.length} languages)${unchecked ? `; ${unchecked} rev(s) not checked: no whole git history here (shallow clone or no git)` : ''}`,
+      `i18n:status --strict: every published translation names its source, ${template} (the template) is up to date (${rows.length} languages)${unchecked.length ? `; ${unchecked.length} stamps not checked (--allow-shallow: no whole git history here)` : ''}`,
     );
     return;
   }
@@ -296,14 +323,14 @@ function main() {
       ...r.files.missing.map((f) => `file missing: content/${r.lang}/${f} (another language's is used)`),
       ...r.lessons.outdated.map(
         (l) =>
-          `lesson outdated: ${l.id} (content/${l.from}/lessons/${l.id} changed since ${l.rev}; after updating: --mark ${r.lang}/${l.id})`,
+          `lesson outdated: ${l.id} (content/${l.from}/lessons/${l.id} changed since ${l.stamp}${whatChanged(l)}; after updating: --mark ${r.lang}/${l.id})`,
       ),
       ...r.lessons.unknown.map((l) =>
         l.why === 'gone'
           ? `lesson source gone: ${l.id} (content/${l.from}/lessons/${l.id} is not here)`
           : l.why === 'history'
-            ? `lesson source not checked: ${l.id} (commit ${l.rev} of ${l.from}: no whole git history here)`
-            : `lesson source wrong: ${l.id} (commit ${l.rev} has no content/${l.from}/lessons/${l.id}/index.md; fix with --mark ${r.lang}/${l.id})`,
+            ? `lesson source not checked: ${l.id} (${l.stamp} of ${l.from}: no whole git history here)`
+            : `lesson source wrong: ${l.id} (${l.stamp} is no version of content/${l.from}/lessons/${l.id}/ in this branch; check it, then --mark ${r.lang}/${l.id})`,
       ),
     ];
     if (notes.length) console.log(`\n${r.lang}:\n${notes.map((n) => `  - ${n}`).join('\n')}`);
