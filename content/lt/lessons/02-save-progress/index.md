@@ -68,6 +68,7 @@ steps:
     tip: Dar neturite el. pašto adreso? Pirmiausia [susikurkite jį](lesson:01-email).
   - title: Raskite laišką su kodu
     kind: do
+    away: true
     text: |
       Atsidarykite savo el. paštą. Raskite naujausią laišką nuo „{{site.name}}“.
 

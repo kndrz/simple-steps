@@ -49,6 +49,8 @@ steps:
       Kai atliksite žingsnį, paspauskite langelį **Padariau**. Jame atsiras varnelė.
 
       Pabandykite dabar: paspauskite langelį **Padariau** po šiuo tekstu.
+
+      Apačioje **Padariau, toliau** pažymi žingsnį ir veda toliau. **Praleisti šį žingsnį** veda toliau be varnelės. Akmenėliai viršuje rodo: žalias su varnele – padaryta, pilkas – praleista ar perskaityta, tuščias – dar nematyta.
     image:
       src: media/lt/00-how-to-use/3.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į langelį „Padariau“. Jame žalia varnelė.
@@ -92,5 +94,22 @@ steps:
       src: media/lt/00-how-to-use/7.webp
       alt: Pradžios puslapio nuotrauka. Rodyklė rodo į geltoną mygtuką „Tęsti nuo ten, kur sustojote“. Po juo parašyta, kurioje pamokoje ir žingsnyje sustojote.
     tip: Pažanga saugoma tik šiame kompiuteryje ar telefone. Jokios paskyros nereikia.
+  - title: Darykite tikrai tame pačiame telefone ar kompiuteryje
+    kind: do
+    comeBack: true
+    text: |
+      Šią pamoką palikite atvertą, o užduotį darykite naujame skirtuke.
+
+      Naršyklėje paspauskite skirtukų mygtuką (1), tada **+** (2). Naujame skirtuke įrašykite adresą iš pamokos.
+
+      Norėdami grįžti, paspauskite skirtukų mygtuką (1) ir šios pamokos skirtuką (3).
+
+      Darote programėlėje? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir atvertų programėlių sąraše (4) paspauskite naršyklę su šia pamoka.
+
+      Pabandykite dabar: atverkite naują skirtuką ir grįžkite čia.
+    image:
+      src: media/shared/how-to-use/new-tab.svg
+      alt: 'Trys telefonai. 1: pamoka naršyklėje, apibrėžtas skirtukų mygtukas. 2 ir 3: atverti skirtukai, mygtukas + ir pamokos skirtukas. 4: atvertų programėlių sąrašas, naršyklė su pamoka.'
+    tip: Kompiuteryje naują skirtuką atveria **Ctrl** + **T** („Mac“ kompiuteryje – **Cmd** + **T**). Telefone su trimis mygtukais apačioje programėlių sąrašą atveria kvadratas. „iPhone“ su apvaliu mygtuku – paspauskite jį du kartus. Pamoką taip pat galite atsispausdinti (**Įstrigote?**) arba skaityti kitame įrenginyje.
 ---
 Ši pamoka trumpa. Visos kitos pamokos veikia taip pat.
