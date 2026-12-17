@@ -188,7 +188,7 @@ and blocks: `{{#if features.progressSync}} … {{else}} … {{/if}}`. A typo sto
 
 ```bash
 npm run i18n:status              # missing UI keys, lessons missing / draft / outdated / untracked
-npm run i18n:status -- --strict  # the gate: every published translation has translatedFrom, every rev is a real commit
+npm run i18n:status -- --strict  # the gate: every published translation has translatedFrom, every rev is a real commit, the template is up to date
 npm run lessons:check -- --lang es   # pictures, captions, links, TODOs left, long sentences
 npm run test                     # missing/extra keys, schema, placeholders
 npm run dev                      # look at it (drafts too): http://localhost:4321/<lang>/ (the default language: /)
@@ -204,3 +204,8 @@ commit of the original lesson (typed by hand, or copied from another repository)
 only says how many it could not check; CI checks out the whole history. When the original lesson
 changes later, `i18n:status` marks your translation **outdated**. Update it, then
 `npm run i18n:status -- --mark es/01-email` records that it matches the original again.
+
+The template language (`templateLocale` in `site.config.yaml`, English upstream) is what forks copy,
+so the gate holds it to more: a published lesson of it may not be outdated. Change a Lithuanian
+lesson upstream and the English one changes in the same pull request (a fact of one country stays in
+general words in English), then `--mark en/<id>`. A fork's own translations stay a to-do list.

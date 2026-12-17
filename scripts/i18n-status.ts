@@ -8,18 +8,21 @@
  *   npm run i18n:status -- --mark es/01-email after updating a translation: point its
  *                                             translatedFrom.rev at the source's latest commit
  *   npm run i18n:status -- --strict           the gate: fails when a published lesson of a language
- *                                             other than the default one has no translatedFrom, or
- *                                             when a translatedFrom.rev names no commit of the source
+ *                                             other than the default one has no translatedFrom,
+ *                                             when a translatedFrom.rev names no commit of the source,
+ *                                             or when a published lesson of the template language
+ *                                             (templateLocale, the one forks copy) is outdated
  *
- * UI keys are compared with locales/en.json (the template). A lesson is "missing" in a language
+ * UI keys are compared with locales/<templateLocale>.json (site.config.yaml, default en). A lesson is "missing" in a language
  * when another language has it; "outdated" when its source text (translatedFrom: { lang, rev })
  * changed since that commit; "untracked" when it has no translatedFrom (written there first, or
  * translated before the field existed). The tracks, levels and skill names (groups.yaml,
  * levels.yaml, skills.yaml) are listed while missing or still the same as the template's. A to-do
- * list, not a gate; only --strict fails, on two things: a published translation nobody can follow
- * (untracked in a language other than the site's default), and a `rev:` that is not a commit of
- * the source lesson (made up, mistyped, or from another repository). Outdated is work, not a
- * failure. "Unknown" is no failure only when it cannot be checked here: a shallow clone (CI checks
+ * list, not a gate; only --strict fails, on three things: a published translation nobody can follow
+ * (untracked in a language other than the site's default), a `rev:` that is not a commit of the
+ * source lesson (made up, mistyped, or from another repository), and an outdated published lesson
+ * of the template language (forks copy it: it must say what its source says). Elsewhere outdated is
+ * work, not a failure. "Unknown" is no failure only when it cannot be checked here: a shallow clone (CI checks
  * out the whole history), no git at all (a container run of a worktree), or a source language a
  * fork deleted. Only the languages of `locales` in site.config.yaml are listed; a content folder of
  * another language (a fork keeps upstream's) gets one line.
@@ -169,6 +172,26 @@ function defaultLocale(root = '.'): string | undefined {
   return existsSync(file) ? /^defaultLocale:\s*["']?([\w-]+)/m.exec(readFileSync(file, 'utf8'))?.[1] : undefined;
 }
 
+/** The language forks copy from: templateLocale of site.config.yaml (en when it does not say). */
+function templateLocale(root = '.'): string {
+  const value = readSiteConfig(root).templateLocale;
+  return typeof value === 'string' && LOCALE_CODE.test(value) ? value : 'en';
+}
+
+/** Published lessons of the template language (the one forks copy) that are behind their source. */
+export function outdatedTemplate(rows: LangStatus[], template: string): string[] {
+  return rows
+    .filter((r) => r.lang === template)
+    .flatMap((r) =>
+      r.lessons.outdated
+        .filter((l) => r.lessons.published.includes(l.id))
+        .map(
+          (l) =>
+            `content/${template}/lessons/${l.id}: content/${l.from}/lessons/${l.id} changed since ${l.rev}. Bring the ${template} text up to date (a fact of one country stays in general words), then npm run i18n:status -- --mark ${template}/${l.id}`,
+        ),
+    );
+}
+
 /** Published lessons of the other languages that do not say what they were translated from. */
 export function untrackedTranslations(rows: LangStatus[], defaultLang: string | undefined): string[] {
   return rows
@@ -229,7 +252,8 @@ function main() {
     console.log(`i18n:status: ${lang}/${id} now matches its source at ${markTranslated(lang, id)}`);
     return;
   }
-  const rows = i18nStatus().filter((r) => !values.lang || r.lang === values.lang);
+  const template = templateLocale();
+  const rows = i18nStatus('.', template).filter((r) => !values.lang || r.lang === values.lang);
   if (!values.json && !values.lang) for (const lang of siteLangs().others) console.log(`skipped: ${notInLocales(lang)}`);
   if (values.strict) {
     const untracked = untrackedTranslations(rows, defaultLocale());
@@ -242,10 +266,17 @@ function main() {
       console.error(`i18n:status --strict: translatedFrom.rev that is no commit of the source (docs/TRANSLATING.md#check):`);
       for (const p of wrong) console.error(`  ${p}`);
     }
-    if (untracked.length || wrong.length) process.exit(1);
+    const behind = outdatedTemplate(rows, template);
+    if (behind.length) {
+      console.error(
+        `i18n:status --strict: ${template} is the template forks copy, and these lessons are behind their source (docs/TRANSLATING.md#check):`,
+      );
+      for (const p of behind) console.error(`  ${p}`);
+    }
+    if (untracked.length || wrong.length || behind.length) process.exit(1);
     const unchecked = rows.flatMap((r) => r.lessons.unknown).filter((l) => l.why === 'history').length;
     console.log(
-      `i18n:status --strict: every published translation names its source (${rows.length} languages)${unchecked ? `; ${unchecked} rev(s) not checked: no whole git history here (shallow clone or no git)` : ''}`,
+      `i18n:status --strict: every published translation names its source, ${template} (the template) is up to date (${rows.length} languages)${unchecked ? `; ${unchecked} rev(s) not checked: no whole git history here (shallow clone or no git)` : ''}`,
     );
     return;
   }

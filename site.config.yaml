@@ -12,6 +12,9 @@ basePath: /
 # Each one needs locales/<lang>.json and content/<lang>/. Missing texts fall back to defaultLocale.
 defaultLocale: lt
 locales: [lt, en]
+# The language forks copy from (npm run new-locale -- es --from en). It must stay in step with the
+# lessons it is translated from: the gate (i18n:status --strict) fails while one is outdated.
+templateLocale: en
 
 # The site's name in each language.
 siteName:

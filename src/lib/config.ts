@@ -41,6 +41,12 @@ const configSchema = z
       .default('/'),
     defaultLocale: localeCode,
     locales: z.array(localeCode).min(1),
+    /**
+     * The language forks copy from (`npm run new-locale -- es --from en`): its UI strings are the
+     * keys every language has, and `i18n:status --strict` fails while one of its published lessons
+     * is behind the lesson it was translated from (outdated). Need not be in `locales`.
+     */
+    templateLocale: localeCode.default('en'),
     siteName: z.record(z.string(), z.string().min(1)),
     operator: z.object({
       name: z.string().min(1),

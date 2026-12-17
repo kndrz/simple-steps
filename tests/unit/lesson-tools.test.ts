@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { lessonSchema, RECIPES } from '../../src/lib/schema';
-import { badRevs, i18nStatus, markTranslated, untrackedTranslations, wholeHistory } from '../../scripts/i18n-status';
+import { badRevs, i18nStatus, markTranslated, outdatedTemplate, untrackedTranslations, wholeHistory } from '../../scripts/i18n-status';
 import { checkAll, checkContent } from '../../scripts/lessons-check';
 import { lessonIds, readLesson, setFrontMatter, translatableText } from '../../scripts/lib/lessons';
 import { newLesson, nextNumber, RECIPE_STEPS, recipeSteps } from '../../scripts/new-lesson';
@@ -210,6 +210,40 @@ describe('i18n:status', () => {
     git('commit', '-qam', 'new title');
     markTranslated('es', '00-how-to-use', root);
     expect(i18nStatus(root).find((s) => s.lang === 'es')!.lessons.outdated).toEqual([]);
+  });
+
+  it('--strict: a published lesson of the template language (templateLocale) may not be outdated', () => {
+    // es stands in for the template here: forks would copy it, so it must say what its source says.
+    newLocale('es', 'en', root);
+    const es = join(root, 'content/es/lessons/00-how-to-use/index.md');
+    writeFileSync(es, readFileSync(es, 'utf8').replace('status: draft', 'status: published'));
+    writeFileSync(join(root, 'site.config.yaml'), 'defaultLocale: en\nlocales: [en, es]\ntemplateLocale: es\n');
+    git('add', '-A');
+    git('commit', '-qm', 'es');
+    for (const id of ['00-how-to-use', '01-email']) {
+      const src = join(root, `content/en/lessons/${id}/index.md`);
+      writeFileSync(src, readFileSync(src, 'utf8').replace(/^title: (.*)$/m, 'title: $1, now'));
+    }
+    git('commit', '-qam', 'new titles');
+    const strict = () => {
+      try {
+        execFileSync(process.execPath, [resolve('scripts/i18n-status.ts'), '--strict'], { cwd: root, encoding: 'utf8', stdio: 'pipe' });
+        return { code: 0, out: '' };
+      } catch (e) {
+        const err = e as { stdout: string; stderr: string; status: number };
+        return { code: err.status, out: err.stdout + err.stderr };
+      }
+    };
+    // Only the published one counts (01-email is a draft); another language's outdated lesson is work, not a failure.
+    expect(outdatedTemplate(i18nStatus(root), 'es')).toEqual([
+      expect.stringMatching(
+        /^content\/es\/lessons\/00-how-to-use: content\/en\/lessons\/00-how-to-use changed since \w+\. .*--mark es\/00-how-to-use$/,
+      ),
+    ]);
+    expect(outdatedTemplate(i18nStatus(root), 'en')).toEqual([]);
+    expect(strict()).toMatchObject({ code: 1, out: expect.stringContaining('es is the template forks copy') });
+    markTranslated('es', '00-how-to-use', root);
+    expect(strict().code).toBe(0);
   });
 
   it('--strict: a published translation in a language other than the default names its source', () => {
