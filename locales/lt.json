@@ -166,8 +166,8 @@
     "tab": {
       "label": "Grįžti į pamoką:",
       "any": "perjunkite į jos skirtuką.",
-      "android": "paspauskite {icon} viršuje dešinėje, tada šios pamokos skirtuką.",
-      "iphone": "paspauskite {icon} apačioje dešinėje, tada „Visi skirtukai“, tada šios pamokos skirtuką.",
+      "android": "paspauskite {icon} viršuje dešinėje, tada jos skirtuką.",
+      "iphone": "paspauskite {icon} apačioje dešinėje, „Visi skirtukai“, tada jos skirtuką.",
       "computer": "paspauskite jos skirtuką lango viršuje."
     },
     "app": {

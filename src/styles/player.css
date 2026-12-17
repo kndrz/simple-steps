@@ -443,9 +443,10 @@ html.has-bottom-keys {
 }
 
 /* ---- One way back (src/components/WayBack.astro): "Back to this lesson: press ⧉ at the top right,
-   then this lesson's tab." One line under the title of every step done in the opened tab or in
+   then its tab." One line under the title of every step done in the opened tab or in
    another app, the same words under the Open key. A thin rule at its left, like a note in the
-   margin: read, not pressed. The key it names is drawn in the words (TabsIcon.astro). ---- */
+   margin: read, not pressed (no icon before it: at 320px that one icon pushed the words to a fourth
+   line). The key it names is drawn in the words (TabsIcon.astro). ---- */
 .way-back {
   margin: 0 0 var(--s-3);
   max-width: var(--measure);
@@ -453,12 +454,6 @@ html.has-bottom-keys {
 .player-head > .way-back {
   padding-inline-start: var(--s-3);
   border-inline-start: 0.3rem solid var(--line-strong);
-}
-.way-back-mark {
-  width: 1.1em;
-  height: 1.1em;
-  margin-inline-end: 0.3em;
-  vertical-align: -0.15em;
 }
 .tabs-icon {
   display: inline-block;

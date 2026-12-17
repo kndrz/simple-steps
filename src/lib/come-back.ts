@@ -81,7 +81,7 @@ export function comeBackStep(steps: readonly AwayStep[], isHome = false): number
  * docs/LESSONS.md "Doing it on the same device"). One way back, the same everywhere:
  * - `tab`: the step goes on in the tab the "Open …" key opened. After a few pages there the
  *   browser's Back goes to the site's previous page, not to the lesson, so the line names the tabs
- *   button (a square with a number on Android, two squares on an iPhone), then this lesson's tab.
+ *   button (a square with a number on Android, More then All Tabs on an iPhone), then the lesson's tab.
  * - `app`: the step happens in another app (`away: true`: the messages app, the email app). The
  *   line says how to get back to the browser from there.
  */

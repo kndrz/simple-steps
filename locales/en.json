@@ -166,8 +166,8 @@
     "tab": {
       "label": "Back to this lesson:",
       "any": "switch to its tab.",
-      "android": "press {icon} at the top right, then this lesson's tab.",
-      "iphone": "press {icon} at the bottom right, then “All Tabs”, then this lesson's tab.",
+      "android": "press {icon} at the top right, then its tab.",
+      "iphone": "press {icon} at the bottom right, “All Tabs”, then its tab.",
       "computer": "press its tab at the top of the window."
     },
     "app": {

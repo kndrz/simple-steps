@@ -1,9 +1,10 @@
 ---
 /**
  * "Open gmail.com" (src/lib/open-link.ts, docs/DESIGN.md "Lesson player"): a big key that opens a
- * real website in a new tab, so the lesson keeps its own tab, and under it the one way back: "It
- * opens in a new tab. Back to this lesson: press ⧉ at the top right, then this lesson's tab."
- * (src/components/WayBack.astro), written for the device of the address when the page has one,
+ * real website in a new tab, so the lesson keeps its own tab, and under it the one way back: "Back
+ * to this lesson: press ⧉ at the top right, then its tab." (src/components/WayBack.astro;
+ * under the short version, read on its own, it starts "It opens in a new tab."), written for the
+ * device of the address when the page has one,
  * else for the browser's device (src/scripts/open-link.ts). The same line stands under the title
  * of every step that goes on in that tab. Short, so the key and the way back stand on a phone's
  * first screen with the top of the picture; "Not back here? Show me how" follows the step's text
@@ -37,5 +38,5 @@ const t = makeT(lang);
     <span>{openLabel(t('open.button'), open.address)}</span>
     <ExternalLink class="icon" />
   </a>
-  <WayBack kind="tab" lang={lang} family={family} lead={t('open.opens')} id="open-back" class="open-back" />
+  <WayBack kind="tab" lang={lang} family={family} lead={first ? undefined : t('open.opens')} id="open-back" class="open-back" />
 </div>

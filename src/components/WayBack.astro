@@ -1,17 +1,16 @@
 ---
 /**
  * One way back, the same on every step (docs/LESSONS.md, "Doing it on the same device"): "Back to
- * this lesson: press ⧉ at the top right, then this lesson's tab." Under the "Open …" key, and under
+ * this lesson: press ⧉ at the top right, then its tab." Under the "Open …" key, and under
  * the title of every step that goes on in the tab the key opened (`tab`) or happens in another app
  * (`app`), as found from the steps' data (src/lib/come-back.ts › wayBackLines).
  *
  * The words differ by device (locales › wayBack.<kind>.<device>): a page whose address has the
  * device says that device's way only; any other page holds every device's words, shows the words
- * for any device and lets src/scripts/way-back.ts show the browser's own device instead. No HTML is
+ * for any device and lets src/scripts/open-link.ts show the browser's own device instead. No HTML is
  * made in the browser: it only shows and hides these spans. The key's own drawing ({icon}) stands
  * in the words (src/components/TabsIcon.astro).
  */
-import Undo2 from '@lucide/astro/icons/undo-2';
 import TabsIcon from './TabsIcon.astro';
 import type { WayBack } from '../lib/come-back';
 import { makeT } from '../lib/i18n';
@@ -40,7 +39,6 @@ const words = (f: 'any' | BackFamily) => {
 ---
 <p class:list={['way-back', className]} id={id} lang={labelLang} data-way-back={kind} data-family={family}>
   {lead && <span class="way-back-lead">{lead} </span>}
-  {!lead && <Undo2 class="icon way-back-mark" />}
   <strong>{t(`wayBack.${kind}.label`)}</strong>{' '}
   {
     shown.map((f) => {
