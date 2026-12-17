@@ -8,9 +8,9 @@
  * leaves the test machine: the outside website is answered by a stand-in page.
  */
 import { readFileSync } from 'node:fs';
-import { type BrowserContext, expect, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
-import { builtPages, config } from './helpers';
+import { agents, builtPages, config, shownWays, standIn } from './helpers';
 
 const say = (l: string, key: string): string =>
   key.split('.').reduce((o: any, k) => o?.[k], JSON.parse(readFileSync(`locales/${l}.json`, 'utf8')));
@@ -47,15 +47,6 @@ function openSteps(): OpenStep[] {
     found.push({ path, lang, url, address });
   }
   return found;
-}
-
-/** Answer every outside website with a stand-in page: no request leaves the test machine. */
-async function standIn(context: BrowserContext) {
-  const own = new URL(test.info().project.use.baseURL!).host;
-  await context.route(
-    (url) => url.host !== own,
-    (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Stand-in</title><h1>Stand-in</h1>' }),
-  );
 }
 
 test("every step with open: has its key: the step's url in a new tab, its words from the page language, on a phone's first screen", async ({
@@ -118,29 +109,38 @@ test('pressing the key opens the website in a new tab; the lesson stays in its o
   await expect(page.locator('[data-open]')).toBeVisible();
 });
 
+/** A way back's words as the locale writes them, with the key's name for {icon}. */
+const written = (l: string, key: string, device: string) =>
+  say(l, key)
+    .replace('{icon}', `[${say(l, `wayBack.icon.${device}`)}]`)
+    .replace(/\s+/g, ' ')
+    .trim();
+
 test("the way back under the key follows the device: the address's device, else the browser's", async ({ browser }) => {
   const steps = openSteps().filter((s) => s.lang === config.defaultLocale);
   const shared = steps.find((s) => !/\/(android|iphone|windows|mac|chromebook)\/\d+\/$/.test(s.path));
   test.skip(!shared, 'no step opens a website');
   const l = config.defaultLocale;
-  const agents = {
-    android: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36',
-    iphone:
-      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1',
-    computer: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
-  };
   for (const [family, userAgent] of Object.entries(agents)) {
     const context = await browser.newContext({ userAgent });
     const page = await context.newPage();
     await page.goto(shared!.path);
-    await expect(page.locator('[data-open-back]'), family).toHaveText(say(l, `open.back.${family}`));
+    await expect(page.locator('.open-back strong'), family).toHaveText(say(l, 'wayBack.tab.label'));
+    expect(await shownWays(page, '.open-back'), family).toEqual([{ device: family, words: written(l, `wayBack.tab.${family}`, family) }]);
+    // Right after opening, Back closes the new tab on a phone: said on the Open key's step, not on a computer.
+    if (family === 'computer') await expect(page.locator('.open-shortcut')).toBeHidden();
+    else
+      expect(await shownWays(page, '.open-shortcut'), family).toEqual([
+        { device: family, words: written(l, `open.shortcut.${family}`, family) },
+      ]);
     await context.close();
   }
-  // Without JavaScript: the words for any device.
+  // Without JavaScript: the words for any device, and no Back shortcut (it differs by device).
   const plain = await browser.newContext({ javaScriptEnabled: false });
   const page = await plain.newPage();
   await page.goto(shared!.path);
-  await expect(page.locator('[data-open-back]')).toHaveText(say(l, 'open.back.any'));
+  expect(await shownWays(page, '.open-back')).toEqual([{ device: 'any', words: written(l, 'wayBack.tab.any', 'any') }]);
+  await expect(page.locator('.open-shortcut')).toBeHidden();
   await plain.close();
   // A step written for one device (lesson 0) says that device's way, whatever the browser.
   const own = steps.find((s) => /\/android\/\d+\/$/.test(s.path));
@@ -148,7 +148,7 @@ test("the way back under the key follows the device: the address's device, else 
     const context = await browser.newContext({ userAgent: agents.computer });
     const p = await context.newPage();
     await p.goto(own.path);
-    await expect(p.locator('[data-open-back]')).toHaveText(say(l, 'open.back.android'));
+    expect(await shownWays(p, '.open-back')).toEqual([{ device: 'android', words: written(l, 'wayBack.tab.android', 'android') }]);
     await context.close();
   }
 });
@@ -211,8 +211,9 @@ test('a lesson with open: has the key under its short version: its url in a new 
     // The short version names the key as the learner sees it.
     if (!(await page.locator('.short-list strong', { hasText: want }).count()))
       misses.push(`${c.path}: the short version does not name **${want}**`);
-    const back = (await page.locator('.short [data-open-back]').innerText()).trim();
-    if (!back) misses.push(`${c.path}: no way back under the key`);
+    const back = (await page.locator('.short .open-back').innerText()).trim();
+    if (!back.startsWith(`${say(c.lang, 'open.opens')} ${say(c.lang, 'wayBack.tab.label')}`))
+      misses.push(`${c.path}: under the key "${back}", not "${say(c.lang, 'open.opens')} ${say(c.lang, 'wayBack.tab.label')} …"`);
   }
   expect(misses).toEqual([]);
 });

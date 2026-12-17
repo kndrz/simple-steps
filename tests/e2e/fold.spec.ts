@@ -12,13 +12,14 @@
  * first screen is checked as on any other step. A step with the "Open gmail.com" key
  * (src/components/OpenKey.astro) has the key and the first line of its way back on the first
  * screen, then the top of the picture; the text's first line follows when there is room (it says
- * the same as the key).
+ * the same as the key). A step that goes on in the opened tab has the first line of "Back to this
+ * lesson: …" (src/components/WayBack.astro) under its title, then the top of the picture.
  */
 import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import { PAD } from '../../src/lib/crop';
 import { allMarks, pictureId } from '../../src/lib/picture-marks';
-import { builtPages, config } from './helpers';
+import { agents, builtPages, config } from './helpers';
 
 const locales = config.locales as string[];
 const others = locales.filter((l) => l !== config.defaultLocale);
@@ -45,11 +46,14 @@ const timeFor = (n: number) => 60_000 + n * 3_000;
 /** A UI string in the language of a page. */
 const say = (l: string, key: string) => key.split('.').reduce((o: any, k) => o?.[k], JSON.parse(readFileSync(`locales/${l}.json`, 'utf8')));
 
-/** Phones the first screen is checked on: the first iPhone SE, small and common Androids, the iPhone SE, a big phone. */
+/**
+ * Phones the first screen is checked on: the first iPhone SE, small and common Androids, the iPhone
+ * SE, a big phone. The two iPhones say the iPhone's way back, the longest words (src/scripts/open-link.ts).
+ */
 const PHONES = [
-  { width: 320, height: 568 },
+  { width: 320, height: 568, iphone: true },
   { width: 360, height: 740 },
-  { width: 375, height: 667 },
+  { width: 375, height: 667, iphone: true },
   { width: 393, height: 727 },
   { width: 412, height: 915 },
 ];
@@ -98,7 +102,9 @@ async function measure(page: Page, path: string) {
       tick: box(document.querySelector('[data-did-it]')),
       card: box(document.querySelector('[data-come-back]:not([hidden])')),
       open: box(document.querySelector('.player-head [data-open]')),
-      openBack: firstLine(document.querySelector('.player-head [data-open-back]')),
+      openBack: firstLine(document.querySelector('.player-head .open-back')),
+      // "Back to this lesson: …" under the title of a step that goes on in the opened tab or an app.
+      line: firstLine(document.querySelector('.player-head > [data-way-back]:not([hidden])')),
       cardTitle: firstLine(document.querySelector('[data-come-back]:not([hidden]) .come-back-title')),
       barOneRow: oneRow('.player-bar'),
       navOneRow: oneRow('.player-nav'),
@@ -135,6 +141,11 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
     if (!m.openBack || m.openBack.bottom > keys) wrong(`the way back's first line ends at ${m.openBack?.bottom}`);
     if (m.picture && m.picture.top + 48 > keys) wrong(`picture starts at ${m.picture.top}`);
     if (cut(m.zoom, keys)) wrong(`zoom key cut in two at ${m.zoom!.top}-${m.zoom!.bottom}`);
+  } else if (m.line) {
+    // "Back to this lesson: …" under the title, its first line above the keys; then the top of the picture.
+    if (m.line.top < m.h1.bottom || m.line.bottom > keys) wrong(`the way back's first line at ${m.line.top}-${m.line.bottom}`);
+    if (m.picture && m.picture.top + 48 > keys) wrong(`picture starts at ${m.picture.top}`);
+    if (cut(m.zoom, keys)) wrong(`zoom key cut in two at ${m.zoom!.top}-${m.zoom!.bottom}`);
   } else if (m.screen || m.task) {
     // "Try it": the task, then the top of the practice screen, right under the title.
     if (!m.task || m.task.bottom > keys) wrong(`task line ends at ${m.task?.bottom}`);
@@ -166,18 +177,21 @@ async function firstScreens(page: Page, paths: string[]): Promise<string[]> {
   return misses;
 }
 
-for (const size of PHONES) {
-  for (const l of locales) {
-    test(`phone ${size.width}x${size.height}, ${l}: title, picture or practice and the first line above Back / Next`, async ({
-      page,
-    }, info) => {
-      test.skip(info.project.name !== 'phone', 'phone sizes');
-      const paths = stepsOf(l);
-      test.setTimeout(timeFor(paths.length + paths.filter(hasCard).length));
-      await page.setViewportSize(size);
-      expect(await firstScreens(page, paths)).toEqual([]);
-    });
-  }
+for (const { iphone, ...size } of PHONES) {
+  test.describe(() => {
+    if (iphone) test.use({ userAgent: agents.iphone });
+    for (const l of locales) {
+      test(`phone ${size.width}x${size.height}, ${l}: title, picture or practice and the first line above Back / Next`, async ({
+        page,
+      }, info) => {
+        test.skip(info.project.name !== 'phone', 'phone sizes');
+        const paths = stepsOf(l);
+        test.setTimeout(timeFor(paths.length + paths.filter(hasCard).length));
+        await page.setViewportSize(size);
+        expect(await firstScreens(page, paths)).toEqual([]);
+      });
+    }
+  });
 }
 
 /**
@@ -259,7 +273,7 @@ test('home on every phone and in every language: the title and the main key ("St
   test.setTimeout(timeFor(PHONES.length * locales.length));
   const misses: string[] = [];
   for (const size of PHONES) {
-    await page.setViewportSize(size);
+    await page.setViewportSize({ width: size.width, height: size.height });
     for (const l of locales) {
       await page.goto(l === config.defaultLocale ? '' : `${l}/`);
       await page.evaluate(() => document.fonts.ready);

@@ -1,11 +1,12 @@
 /**
  * "Do it for real, then come back" (src/lib/come-back.ts): the first step of a lesson that sends the
- * learner to another website or app shows a card once, under its title, "Keep this lesson open", with a link to the
- * step of lesson 0 that shows the new tab and the way back. "Got it" closes it on this device for
- * good; the lesson that teaches the way back never shows it.
+ * learner to another website or app shows a card once, under its title, "Keep this lesson open", with a key that
+ * opens the way back on the learner's device over the step (lesson 0's drawing, src/components/WayBackHow.astro):
+ * the lesson's address stays. "Got it" closes it on this device for good; the lesson that teaches
+ * the way back never shows it.
  */
 import { expect, test } from '@playwright/test';
-import { comeBackPages, guide, guideUrl, t } from './helpers';
+import { agents, comeBackPages, guide, guideUrl, t } from './helpers';
 
 test('come-back card: once on the step that sends the learner away, closed for good with "Got it"', async ({ page }) => {
   const pages = comeBackPages();
@@ -23,7 +24,7 @@ test('come-back card: once on the step that sends the learner away, closed for g
   const card = page.locator('[data-come-back]');
   await expect(card).toBeVisible();
   await expect(card).toContainText(t('comeBack.title'));
-  await expect(card.getByRole('link', { name: t('comeBack.how') })).toHaveAttribute('href', new RegExp(`/lessons/${guide}/\\d+/$`));
+  await expect(card.getByRole('button', { name: t('comeBack.how') })).toBeVisible();
   // Under the title, above the picture and the step text: read before "type gmail.com in the
   // address bar", so the address does not go into this lesson's own address bar.
   const box = (await card.boundingBox())!;
@@ -51,28 +52,40 @@ test('come-back card: once on the step that sends the learner away, closed for g
   await expect(page.locator('[data-come-back]')).toBeHidden();
 });
 
-test("come-back card: its link opens the step that shows the new tab and the way back, on the learner's device", async ({ page }) => {
+test("come-back card: its key opens the way back over the step, drawn for the learner's device; the address stays", async ({
+  browser,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
   const [first] = comeBackPages();
   test.skip(!first, 'no lesson sends the learner away');
-  await page.goto(first!);
-  await page
-    .locator('[data-come-back]')
-    .getByRole('link', { name: t('comeBack.how') })
-    .click();
-  await expect(page).toHaveURL(new RegExp(`/lessons/${guide}/\\d+/$`));
-  // The tabs sit in another place on each device: the step asks which one, then shows that one's.
-  const devices = await page.locator('[data-device-question] a').evaluateAll((a) => a.map((l) => (l as HTMLAnchorElement).href));
-  const pictures = new Set<string>();
-  for (const href of devices.length ? devices : [page.url()]) {
-    await page.goto(href);
-    await expect(page.locator('.player-head h1')).toBeVisible();
-    const picture = page.locator('.player-media img, .player-body img').first();
-    await expect(picture).toBeVisible();
-    pictures.add((await picture.getAttribute('src')) ?? '');
-    await expect(page.locator('[data-come-back]')).toHaveCount(0);
+  const drawings = new Set<string>();
+  for (const [family, userAgent] of Object.entries(agents)) {
+    const context = await browser.newContext({ userAgent, viewport: { width: 375, height: 667 } });
+    const page = await context.newPage();
+    await page.goto(first!);
+    const lesson = page.url();
+    const key = page.locator('[data-come-back]').getByRole('button', { name: t('comeBack.how') });
+    await key.click();
+    const panel = page.getByRole('dialog', { name: t('wayBack.how.title') });
+    await expect(panel, family).toBeVisible();
+    expect(page.url(), 'the panel opens in place: the lesson stays where it is').toBe(lesson);
+    // The learner's device only: its drawing (lesson 0's) and its numbered lines.
+    const ways = panel.locator('.way-back-device:visible');
+    await expect(ways, family).toHaveCount(1);
+    await expect(ways).toHaveAttribute('data-for', family);
+    const drawing = ways.locator('img.way-back-drawing');
+    await expect(drawing).toBeVisible();
+    await expect(drawing).toHaveJSProperty('complete', true);
+    drawings.add((await drawing.getAttribute('src')) ?? '');
+    await expect(ways.locator('.way-back-lines li').first()).toHaveText(t(`wayBack.how.${family}.1`));
+    await panel.getByRole('button', { name: t('wayBack.how.close') }).click();
+    await expect(panel).toBeHidden();
+    await expect(key, 'the focus comes back to the key that opened it').toBeFocused();
+    expect(page.url()).toBe(lesson);
+    await context.close();
   }
-  // Lesson 0: one drawing for Android, one for an iPhone, one for a computer.
-  if (devices.length) expect(pictures.size).toBeGreaterThan(1);
+  // One drawing for Android, one for an iPhone, one for a computer.
+  expect(drawings.size).toBe(Object.keys(agents).length);
 });
 
 test('lesson 0, a lesson for every device: its first steps play without asking; the step that differs asks, then goes on on that device', async ({

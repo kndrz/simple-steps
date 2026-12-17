@@ -29,6 +29,11 @@ const learnFirst = pages.find(
   (p) => /^lessons\/[^/]+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('data-learn-first'),
 );
 const level = pages.find((p) => /^levels\/[^/]+\/$/.test(p));
+/** A step that goes on in the tab an Open key opened: "Back to this lesson: …" under its title, "Show me how" under its text. */
+const wayBack = pages.find(
+  (p) =>
+    /^lessons\/[^/]+\/\d+\/$/.test(p) && /<p class="way-back" [^>]*data-way-back="tab"/.test(readFileSync(`dist/${p}index.html`, 'utf8')),
+);
 
 /**
  * The screens a learner really uses; the long tail of pages shares their templates. A set, because
@@ -57,6 +62,7 @@ const mainScreens = [
     ...(explain.cover ? [explain.cover] : []),
     ...(explain.step ? [explain.step] : []),
     ...(explain.diagram ? [explain.diagram] : []),
+    ...(wayBack ? [wayBack] : []),
     `who/`,
     `progress/`,
     `card/`,
@@ -135,6 +141,14 @@ for (const colorScheme of ['light', 'dark'] as const) {
         expect(await axe(page)).toEqual([]);
       });
     }
+
+    test('"Not back here? Show me how" open', async ({ page }) => {
+      test.skip(!wayBack, 'no step goes on in an opened tab');
+      await page.goto(wayBack!);
+      await page.getByRole('button', { name: t('wayBack.how.open') }).click();
+      await expect(page.getByRole('dialog', { name: t('wayBack.how.title') })).toBeVisible();
+      expect(await axe(page)).toEqual([]);
+    });
 
     test('ticked "I did it"', async ({ page }) => {
       await page.goto(`${guideUrl}${guideStepWith('data-did-it')}/`);
@@ -398,31 +412,35 @@ test('text twice as big: nothing is cut off or scrolls sideways', async ({ page 
   }
 });
 
-test('text twice as big: the open explanation is not cut off', async ({ page }, info) => {
-  test.skip(!explain.cover, 'no lesson of this site has an explanation');
+test('text twice as big: the open explanation and "Show me how" are not cut off', async ({ page }, info) => {
+  test.skip(!explain.cover && !wayBack, 'no lesson of this site has an explanation or a way back');
   const phone = info.project.name === 'phone';
   if (!phone) await page.setViewportSize({ width: 640, height: 450 });
-  for (const path of [explain.cover, explain.step, explain.diagram]) {
+  const sheets = [
+    ...[explain.cover, explain.step, explain.diagram].map((path) => ({ path, key: 'explain' })),
+    { path: wayBack, key: 'wayBack.how' },
+  ];
+  for (const { path, key } of sheets) {
     if (!path) continue;
     await page.goto(path);
     if (phone) await page.evaluate(() => (document.documentElement.style.fontSize = '250%'));
-    await page.getByRole('button', { name: t('explain.open') }).click();
-    const dialog = page.getByRole('dialog', { name: t('explain.title') });
+    await page.getByRole('button', { name: t(`${key}.open`) }).click();
+    const dialog = page.getByRole('dialog', { name: t(`${key}.title`) });
     await expect(dialog).toBeVisible();
     const cut = await dialog.evaluate((el) => {
       const edge = document.documentElement.clientWidth + 1;
       const wide = el.scrollWidth > el.clientWidth + 1 ? ['the dialog scrolls sideways'] : [];
       return [
         ...wide,
-        ...[...el.querySelectorAll<HTMLElement>('h2, p, .button, img, svg.explain-drawing')]
+        ...[...el.querySelectorAll<HTMLElement>('h2, h3, p, li, .button, img, svg.explain-drawing')]
           .filter((x) => x.getClientRects().length > 0)
           .filter((x) => x.scrollWidth > x.clientWidth + 1 || x.getBoundingClientRect().right > edge)
           .map((x) => x.innerText?.trim().slice(0, 30) || x.tagName),
       ];
     });
     expect(cut, path).toEqual([]);
-    // The Close key is reached by scrolling the explanation, never lost.
-    const close = dialog.getByRole('button', { name: t('explain.close') });
+    // The Close key is reached by scrolling the sheet, never lost.
+    const close = dialog.getByRole('button', { name: t(`${key}.close`) });
     await close.scrollIntoViewIfNeeded();
     await expect(close).toBeInViewport({ ratio: 1 });
   }

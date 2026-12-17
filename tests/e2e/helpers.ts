@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import type { Page } from '@playwright/test';
+import { type BrowserContext, type Page, test } from '@playwright/test';
 import { parseConfig } from '../../src/lib/config';
 import { walk } from '../../scripts/lib/scan.mjs';
 
@@ -115,4 +115,40 @@ export function switchedOffLessons(): string[] {
     const need = text.match(/^needs:\s*(\w+)\s*$/m)?.[1];
     return need !== undefined && !(config.features as Record<string, boolean>)[need];
   });
+}
+
+/** Answer every outside website with a stand-in page: no request leaves the test machine. */
+export async function standIn(context: BrowserContext) {
+  const own = new URL(test.info().project.use.baseURL!).host;
+  await context.route(
+    (url) => url.host !== own,
+    (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Stand-in</title><h1>Stand-in</h1>' }),
+  );
+}
+
+/** A browser on each device a way back is written for (src/scripts/open-link.ts › familyOf). */
+export const agents = {
+  android: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36',
+  iphone:
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1',
+  computer: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+};
+
+/**
+ * The words of a way back the learner sees: the devices whose words show, and those words with the
+ * key's drawing (src/components/TabsIcon.astro) read as its name.
+ */
+export async function shownWays(page: Page, selector: string) {
+  return page.locator(selector).evaluate((line) =>
+    [...line.querySelectorAll<HTMLElement>(':scope > [data-for]')]
+      .filter((span) => span.getClientRects().length)
+      .map((span) => ({
+        device: span.dataset.for,
+        words: [...span.childNodes]
+          .map((n) => (n instanceof SVGElement ? `[${n.getAttribute('aria-label')}]` : n.textContent))
+          .join('')
+          .replace(/\s+/g, ' ')
+          .trim(),
+      })),
+  );
 }
