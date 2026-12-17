@@ -1,6 +1,6 @@
 /** Which version of a lesson a build shows, and when only its short version (src/lib/lesson-versions.ts). */
 import { describe, expect, it } from 'vitest';
-import { asShown, pickVersions } from '../../src/lib/lesson-versions';
+import { asShown, pickVersions, shownAs } from '../../src/lib/lesson-versions';
 import { lessonSchema } from '../../src/lib/schema';
 
 const lesson = (patch: Record<string, unknown> = {}) =>
@@ -35,6 +35,23 @@ describe('a lesson as a build shows it', () => {
     const shown = asShown(lesson({ status: 'review' }), on, true);
     expect(shown).toMatchObject({ draft: true, status: 'published' });
     expect(shown.steps).toHaveLength(1); // still there for the tools; the pages do not show them
+  });
+});
+
+describe('how much of a lesson a build shows', () => {
+  const prod = { showUnpublished: false, allowUnverified: false };
+  it('published whole, in review short, a draft not at all; a preview build everything', () => {
+    expect(shownAs(lesson(), prod)).toBe('full');
+    expect(shownAs(lesson({ status: 'review' }), prod)).toBe('short');
+    expect(shownAs(lesson({ status: 'draft' }), prod)).toBe('none');
+    expect(shownAs(lesson({ status: 'draft' }), { ...prod, showUnpublished: true })).toBe('full');
+  });
+
+  it('unverified: whole only where the site allows it, short elsewhere (a new site still builds)', () => {
+    const marked = lesson({ unverified: 'the words come from a help page' });
+    expect(shownAs(marked, prod)).toBe('short');
+    expect(shownAs(marked, { ...prod, allowUnverified: true })).toBe('full');
+    expect(shownAs({ ...marked, status: 'review' }, { ...prod, allowUnverified: true })).toBe('short');
   });
 });
 

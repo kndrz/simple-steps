@@ -271,13 +271,14 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
 
   if (id !== folder) add('error', 'id', 'lesson', `id is "${id}" but the folder is "${folder}": they must be the same`);
 
-  // Words not yet read off the real screen: published only where the site allows it (with a note).
+  // Words not yet read off the real screen: its steps go live only where the site allows it (with a
+  // note); elsewhere the build shows its short version only (shownAs in lesson-versions.ts).
   if (lesson.unverified) {
     add(
-      ctx.allowUnverified ? 'warning' : 'error',
+      'warning',
       'unverified',
       'lesson',
-      `unverified: ${lesson.unverified}. Check every name in bold against the real screen, then drop unverified:${ctx.allowUnverified ? ' (published with a note: allowUnverified is on in site.config.yaml)' : ", or set allowUnverified: in site.config.yaml to this site's url (or true) to publish it with a note"}`,
+      `unverified: ${lesson.unverified}. Check every name in bold against the real screen, then drop unverified:${ctx.allowUnverified ? ' (published with a note: allowUnverified is on in site.config.yaml)' : ". Until then this site shows only its short version; set allowUnverified: in site.config.yaml to this site's url (or true) to publish its steps with a note"}`,
     );
   }
 

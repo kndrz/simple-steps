@@ -13,8 +13,7 @@ forks should read **Changed** and **Removed** before pulling).
   - errors: "Adapt for your country" left anywhere; a translation whose country place is word for
     word its source's; a straight `"` or another language's quotation mark (each language names its
     own in `locales/<lang>.json` › `meta.quotes`); a translation that publishes its source's
-    screenshots byte for byte (the stand-ins `new-locale` copies); a lesson marked `unverified:`
-    unless the site allows it; a Try it task whose target the screen hides in that state; a drawing
+    screenshots byte for byte (the stand-ins `new-locale` copies); a Try it task whose target the screen hides in that state; a drawing
     that labels none of the several controls its step names;
   - hints: a link to a national or government site outside a country place; a step over 25% longer
     or shorter than in the default language; a short-version line that keeps another language's
@@ -22,9 +21,9 @@ forks should read **Changed** and **Removed** before pulling).
   - the gate runs `npm run i18n:status -- --strict`: a published translation must name its source
     (`translatedFrom`). The English lessons now do.
 - **`unverified:` and `allowUnverified`.** A lesson whose button names nobody could read off the real
-  screen says so; it goes live only where `site.config.yaml` has `allowUnverified: true`, with
-  "Not yet checked on a real screen" on its first page. `npm run setup` sets it to `false` for a new
-  site. Lessons 16, 18 and 19 carry it.
+  screen says so; its steps go live only where `site.config.yaml` has `allowUnverified: true`, with
+  "Not yet checked on a real screen" on its first page; elsewhere the site shows its short version.
+  `npm run setup` sets it to `false` for a new site. Lessons 16, 18 and 19 carry it.
 - **`npm run migrate -- <name>`** runs a one-time upgrade from `scripts/migrations/`; without a name it
   lists them. A table in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#command-line-tools-scripts) names
   every command-line tool, and a test keeps it whole.
@@ -207,7 +206,7 @@ forks should read **Changed** and **Removed** before pulling).
     source's, which turned the bracket check off and held the new language to another's quotation
     marks); `lessons:check` fails for a language without its own.
   - `allowUnverified` may name the site's own address, and upstream's does: a config copied by hand
-    to another address publishes no `unverified:` lesson until its owner decides.
+    to another address shows no `unverified:` lesson's steps until its owner decides.
   - `i18n:status -- --strict` fails on a `translatedFrom.rev` that is no commit of the source (with
     the whole history; CI now checks it out).
   - Another language's screen word before the learner's own words, `**Settings** (nustatymai)`, is
@@ -362,6 +361,10 @@ forks should read **Changed** and **Removed** before pulling).
 ### Fixed
 - The English site showed notes for translators ("Adapt for your country: …") to learners in eight
   lessons.
+- A new site (after `npm run setup`, `allowUnverified: false`) did not build: the English lessons 16,
+  18 and 19 carry `unverified:`, which was an error for every published lesson. Such a lesson now
+  shows only its short version where the site does not allow it, its steps (with the note) where it
+  does; `lessons:check` lists it as a hint either way.
 - `lessons:check` and `i18n:status` checked every folder in `content/`, so a fork that kept
   `content/lt/` (docs/FORKING.md lets it) failed on Lithuanian lessons it does not publish. They now
   check the languages of `locales` in `site.config.yaml` and print one line for any other folder

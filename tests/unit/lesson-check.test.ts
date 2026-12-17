@@ -669,11 +669,17 @@ describe('lesson checks', () => {
     expect(found({})).toEqual([]);
   });
 
-  it('unverified: not live unless the site allows it (allowUnverified), and then still listed', () => {
+  it('unverified: a hint either way; the steps go live only where the site allows it (allowUnverified)', () => {
     const marked = lesson({ unverified: 'the sign-up words come from a help page' });
     const found = (c: CheckContext) =>
       checkLesson({ lang: 'en', folder: '01-x', lesson: marked, body: '' }, c).filter((i) => i.rule === 'unverified');
-    expect(found(ctx).map((i) => i.level)).toEqual(['error']);
+    // Never an error: the build shows such a lesson short where it may not go live (shownAs), so a new site builds.
+    expect(found(ctx).map((i) => [i.level, i.message.split('. ').at(-1)])).toEqual([
+      [
+        'warning',
+        "Until then this site shows only its short version; set allowUnverified: in site.config.yaml to this site's url (or true) to publish its steps with a note",
+      ],
+    ]);
     expect(found({ ...ctx, allowUnverified: true }).map((i) => i.level)).toEqual(['warning']);
     expect(checkLesson({ lang: 'en', folder: '01-x', lesson: lesson(), body: '' }, ctx).filter((i) => i.rule === 'unverified')).toEqual([]);
   });

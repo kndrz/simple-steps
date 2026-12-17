@@ -5,9 +5,26 @@
 import type { Lesson } from './schema';
 
 /**
+ * How much of a lesson a build shows: `full`, `short` (its short version only) or `none`. A
+ * production build shows a published lesson whole, a lesson in review short, a draft not at all;
+ * a lesson marked `unverified:` (words nobody read off the real screen yet) whole only where the
+ * site allows it (allowUnverified), otherwise short, so a new site that has not decided still
+ * builds and shows no unchecked button names. Preview builds and `npm run dev` show everything.
+ */
+export function shownAs(
+  lesson: Pick<Lesson, 'status' | 'unverified'>,
+  site: { showUnpublished: boolean; allowUnverified: boolean },
+): 'full' | 'short' | 'none' {
+  if (site.showUnpublished) return 'full';
+  if (lesson.status === 'published') return lesson.unverified && !site.allowUnverified ? 'short' : 'full';
+  return lesson.status === 'review' ? 'short' : 'none';
+}
+
+/**
  * A lesson as this build shows it. Without its steps (short version only, like `draft: true`):
  *   - while a switch it needs is off (`needs: emailCodeLogin` and no login on this site);
- *   - `shortOnly`: in a production build while its steps are in review (see localized()).
+ *   - `shortOnly`: in a production build while its steps are in review, or unverified on a site
+ *     that does not allow it (shownAs).
  */
 export function asShown(lesson: Lesson, features: Record<string, boolean>, shortOnly = false): Lesson {
   if (shortOnly) return { ...lesson, draft: true, status: 'published' };

@@ -4,7 +4,8 @@
  * right lang attribute). Lessons and pages that are not `published` exist only in `npm run dev` and
  * preview builds (SHOW_DRAFTS=true); a draft translation falls back like a missing one. One
  * exception keeps the list whole: a lesson in `review` that no language has published yet shows
- * its short version (not its steps) in production.
+ * its short version (not its steps) in production; so does a lesson marked `unverified:` on a
+ * site that does not allow it (shownAs in lesson-versions.ts).
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -13,7 +14,7 @@ import { loadConfig } from './config';
 import { localeFiles, templateContext } from './i18n';
 import { curriculumIssues, learnFirst, levelPath, type WhereQuestion, whereWalk } from './curriculum';
 import { checkLesson, formatIssue, type CheckContext, unverifiedAllowed } from './lesson-check';
-import { asShown, pickVersions, switchedOff } from './lesson-versions';
+import { asShown, pickVersions, shownAs, switchedOff } from './lesson-versions';
 import { resolveContentLinks } from './links';
 import { markdown } from './markdown';
 import { renderTemplate } from './template';
@@ -100,14 +101,17 @@ async function localized<T>(collection: 'lessons' | 'pages', lang: string): Prom
   if (collection === 'lessons') await validatePublishedLessons();
   const byLang = new Map<string, Map<string, Localized<T>>>();
   const inReview = new Map<string, Map<string, Localized<T>>>();
+  const site = { showUnpublished: showUnpublished(), allowUnverified: unverifiedAllowed(config.allowUnverified, config.url) };
   for (const entry of await getCollection(collection)) {
     const { lang: l, slug } = split(entry.id);
     if (!config.locales.includes(l)) continue;
-    const shown = isPublished(entry.data) || showUnpublished();
-    // A lesson in review is not live, but its short version is (when no language has it published).
-    const shortOnly = !shown && collection === 'lessons' && (entry.data as Lesson).status === 'review';
-    if (!shown && !shortOnly) continue;
-    const target = shown ? byLang : inReview;
+    // A lesson in review (or unverified where the site does not allow it) is not live, but its
+    // short version is, when no language has it live in full.
+    const how =
+      collection === 'lessons' ? shownAs(entry.data as Lesson, site) : isPublished(entry.data) || site.showUnpublished ? 'full' : 'none';
+    if (how === 'none') continue;
+    const shortOnly = how === 'short';
+    const target = shortOnly ? inReview : byLang;
     const own = target.get(l) ?? new Map<string, Localized<T>>();
     target.set(l, own);
     const data = collection === 'lessons' ? asShown(entry.data as Lesson, config.features, shortOnly) : entry.data;

@@ -36,7 +36,7 @@ And one line is for facts that go stale:
 
 | Line | Meaning |
 |---|---|
-| `unverified: the sign-up words come from a help page` | The words of the lesson are not yet read off the real screen (nobody could sign up, the buttons come from a help page). `lessons:check` stops it from going live unless `site.config.yaml` has `allowUnverified:` set to the site's own url (or `true`; a new site starts with `false`, and a config copied to another address counts as `false`); then its first page says "Not yet checked on a real screen". Drop the line once somebody has checked every name in bold on the real screen. |
+| `unverified: the sign-up words come from a help page` | The words of the lesson are not yet read off the real screen (nobody could sign up, the buttons come from a help page). Its steps go live only where `site.config.yaml` has `allowUnverified:` set to the site's own url (or `true`); then its first page says "Not yet checked on a real screen". Elsewhere (a new site starts with `false`, and a config copied to another address counts as `false`) the site shows only its short version, and `lessons:check` lists it as a hint. Drop the line once somebody has checked every name in bold on the real screen. |
 | `reviewed: 2026-12-14` | The day somebody last checked the lesson against the real thing. For lessons about other companies' apps (their menus, free plans, age rules, privacy switches change every few months); leave it out elsewhere. Over 6 months old: `lessons:check` gives a hint ([Keeping facts fresh](#keeping-facts-fresh)). |
 
 ## The four layers
@@ -607,7 +607,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
 | `{{country}}` (or "Adapt for your country") left anywhere; a link to a site of one country (a national domain, a government site) outside a place listed under `country:`; a translation that has not checked a `country:` place of its source (`countryChecked:`), or keeps it word for word ([country facts](#country-facts)) | |
 | a `TODO` left anywhere | |
-| `unverified:` on a published lesson, unless `allowUnverified: true` in `site.config.yaml` | the lessons with `unverified:` (where the site allows them) |
+| | the lessons with `unverified:`: with their steps and a note where `site.config.yaml` allows them (`allowUnverified`), only their short version elsewhere |
 | a straight `"` or another language's quotation mark in what learners read, or a quote never closed (each language's marks: `meta.quotes` in `locales/<lang>.json`) | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |
 | `translatedFrom` names a language that lacks the lesson | |
