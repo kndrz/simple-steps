@@ -24,6 +24,20 @@ forks should read **Changed** and **Removed** before pulling).
   screen says so; its steps go live only where `site.config.yaml` has `allowUnverified: true`, with
   "Not yet checked on a real screen" on its first page; elsewhere the site shows its short version.
   `npm run setup` sets it to `false` for a new site. Lessons 16, 18 and 19 carry it.
+- **Do it for real on the same phone, then come back.** Lessons that send the learner to another
+  website or app no longer lose them: lesson 0 has a new last step, "Do it for real on the same
+  phone or computer" (a new tab, the way back through the tabs and the list of open apps; Ctrl+T,
+  printing or a second device in its tip), and the first such step of every other lesson shows a
+  card once: "Keep this lesson open: do it in a new tab or in the app, then come back here", with a
+  link to that step. "Got it" closes it on the device for good (`<siteId>:come-back:v1`, in the
+  privacy pages). Which step shows it is read from the step's data (a web address, a picture of
+  another app, or `away: true`); forks get it with their lessons
+  ([docs/LESSONS.md](docs/LESSONS.md#doing-it-on-the-same-device)).
+- **Checks for numbered pictures and old screenshots.** `lessons:check` rule `numbers`: every number
+  on a step picture is in the text as "(1)" (or a numbered list), and every "(1)" is on the picture;
+  a screenshot's numbers come from `capture/picture-numbers.json`, written by `npm run capture`. A
+  capture of lesson 0 keeps a fingerprint of the pages it shows; the gate fails with "run npm run
+  capture -- --lesson 00-how-to-use --lang <lang>" when the player, home or lesson 0 changed since.
 - **`npm run migrate -- <name>`** runs a one-time upgrade from `scripts/migrations/`; without a name it
   lists them. A table in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#command-line-tools-scripts) names
   every command-line tool, and a test keeps it whole.
@@ -208,6 +222,15 @@ forks should read **Changed** and **Removed** before pulling).
   names (rule `label`, a hint before). Twelve drawings of lessons 1, 6, 8, 16 to 18 and 20 to 22
   got numbers, and their step text and alt in every language the same numbers
   ([docs/CAPTURE.md](docs/CAPTURE.md#drawings-without-words)).
+- **Stones, counts and "Continue" say what happened.** A stone shows a tick only on a step ticked "I
+  did it"; a step read or skipped is a full grey stone, one not seen is empty (lesson 0 says so).
+  My progress says "Tasks done: 3 of 6", not "Done", next to "Step 4 of 7". "Continue where you
+  stopped" opens the furthest step the learner opened and says which ("You stopped at step 4 of
+  7"). Lesson 0's pictures and clip were taken again from the current player.
+- **Try it keeps its task in sight.** Each new task scrolls into view above the keys (also with a
+  phone keyboard open), and the field has a visible label that repeats what to type. The end text
+  hands over to the real task: "Now do it for real: in your own browser, type **chatgpt.com**."
+  The practice search box has its own name, so no two keys share one.
 - **Stricter checks for translations and forks (forks: read before pulling).**
   - A translation lists under `countryChecked:` each country place of its source once it is
     rewritten for its own country or in general words; `lessons:check` stops a published one until
@@ -393,6 +416,8 @@ forks should read **Changed** and **Removed** before pulling).
 - Lithuanian lessons 16 to 19 put English menu names first in places ("**Saved memories**
   (išsaugoti prisiminimai)"), and the ChatGPT and Copilot lessons said names were written in
   English: now Lithuanian first, the screen word in brackets.
+- Step pictures numbered their marks and the text never said which was which (lessons 0 to 14 and 19):
+  each number is now written after the thing it marks.
 - Unit tests no longer fail on a busy machine for want of time (30 s per test, 60 s per hook; the
   lesson tools copy their scratch lessons once).
 - README counted eight topics with lessons; there are six (a test now compares its numbers with
