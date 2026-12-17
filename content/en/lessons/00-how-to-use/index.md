@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: 2158ae0dd5ac}
+translatedFrom: {lang: lt, source: 3f0e91ce3e91}
 order: 0
 group: internet
 title: How this website works

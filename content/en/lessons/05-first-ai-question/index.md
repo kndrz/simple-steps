@@ -12,7 +12,7 @@
 # say whether it needs an account, and keep the five steps.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: 8746275b0382, practice: 77dd5b16993f}
+translatedFrom: {lang: lt, source: 8746275b0382, practice: 4094ceb2f7c6}
 order: 5
 group: ai
 title: Your first question to AI
