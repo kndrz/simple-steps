@@ -10,6 +10,7 @@
 import { execFileSync, spawn } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import { chmodSync, existsSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { connect } from 'node:net';
 import { join, resolve } from 'node:path';
 import { parse, stringify } from 'yaml';
 import { buildEmails } from './lib/emails.mjs';
@@ -84,6 +85,24 @@ async function waitFor(url, what, ms = 30_000) {
   throw new Error(`${what} did not start (${url})`);
 }
 
+/** Waits until a TCP port takes connections (mailpit's web page can be up before its SMTP port). */
+async function waitForPort(port, what, ms = 30_000) {
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    const open = await new Promise((done) => {
+      const socket = connect(port, '127.0.0.1');
+      socket.once('connect', () => {
+        socket.end();
+        done(true);
+      });
+      socket.once('error', () => done(false));
+    });
+    if (open) return;
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  throw new Error(`${what} did not open port ${port}`);
+}
+
 const procs = [];
 function start(cmd, args, env, logName) {
   const log = openSync(join(work, `${logName}.log`), 'w');
@@ -145,6 +164,8 @@ start(
   'pocketbase',
 );
 await waitFor(`http://127.0.0.1:${ports.mailpit}/api/v1/info`, 'mailpit');
+// The backend sends login codes over SMTP: a CI run saw 502 "send" on the first requests (2026-12-17).
+await waitForPort(ports.smtp, 'mailpit SMTP');
 await waitFor(`http://127.0.0.1:${ports.backend}/api/health`, 'PocketBase');
 
 // --- 4. tests
