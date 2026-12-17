@@ -823,6 +823,13 @@ is named "Ir aš moku · 3/8 …". The fold test now reads the iPhone's words on
 <img src="review/way-back-2026-12-17.webp" alt="Three pairs of phone screens in Lithuanian, before with a grey frame, after with an amber one. Lesson 1 step 3 on Android and on an iPhone: after, a line under the title, Grįžti į pamoką, with the drawn tabs key and where it is, then the picture. Lesson 5 step 1 after the practice: before, the Open key was below the screen; after, it stands amber under Praktika baigta with the way back under it." width="800">
 <img src="review/way-back-open-2026-12-17.webp" alt="Two pairs of phone screens in Lithuanian. Lesson 1 step 1: before, the Open gmail.com key was plain and I did it, next amber; after, the Open key is amber, the way back under it, and the next key plain. Lesson 1 step 3: after, the sheet Kaip grįžti į šią pamoką over the step, with the numbered Android drawing and its lines, and the key Atgal į žingsnį." width="800">
 
+**Review round 6 (2026-12-17):** both ways between the tabs. The learner reads a step here and does
+it on the site, so a step in the site's tab starts with both ways and the site's name: "**Perjunkite
+į „Google“ skirtuką:** paspauskite ⧉ ir pasirinkite jį. Grįžkite taip pat – pasirinkite šią
+pamoką." A step with another app says what to do first, then "**Jei atidarėte kitą programėlę:**
+…" after its text. On a Try it step the Open key stays plain until the practice is finished.
+<img src="review/both-ways-2026-12-17.webp" alt="Three pairs of phone screens in Lithuanian, before with a grey frame, after with an amber one. Lesson 1 step 2: before, the line said only the way back; after, Perjunkite į Google skirtuką with both ways. Lesson 1 step 7: before, the line from an app stood under the title; after, the text comes first, then Jei atidarėte kitą programėlę. Lesson 5 step 1: before, the Open key under the text was amber before the practice was done; after, it is a plain key until then." width="800">
+
 ## Library candidates (reusable patterns from this project)
 
 - **Atkinson Hyperlegible Next** (Braille Institute, OFL-1.1, `@fontsource-variable/atkinson-hyperlegible-next` 5.3.1,

@@ -8,6 +8,21 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **Both ways between the tabs (review round 6).** The learner reads a step here and does it on
+  the site, so every step that goes on in the tab the Open key opened now starts with both ways,
+  with the site's name: "**Switch to the Google tab:** press ⧉ and choose it. Come back the same
+  way: choose this lesson." (Android; iPhone: ⋯, “All Tabs”; a computer: the tabs at the top). The
+  name comes from `open:`'s new `name:` (as the site's tab shows it), else the address on the key;
+  `lessons:check` rule `way-back` fails when the key's step never says it. A step that involves
+  another app says what to do first, then "**If you opened another app:** …" after its text
+  (`wayBack.app.label`). New `away: notice`: a step done on the site with a notice from another app
+  (a texted code read at the top of the screen) gets both lines (lessons 1 and 18). Lesson 0's step
+  about tabs and its three drawings teach both directions (new numbers). "Show me how to switch
+  tabs" replaces "Not back here? Show me how". On a Try it step the Open key is a plain key until
+  the practice is finished, then the amber one. The device question on a step's address is named
+  like the step ("Ir aš moku · 8/8 …"). New strings `wayBack.site.*`; changed `wayBack.tab.*`,
+  `wayBack.app.label`, `wayBack.how.*` (renumbered like the drawings). Forks: translate them, add
+  `name:` where your site's tab shows another name than the address, and run `npm run lessons:check`.
 - **One way back that always works (review round 5).** Back brings the lesson only right after
   opening; after a page or two on the site it never does. Now every step that goes on in the tab
   the Open key opened says, under its title, the way that always works, for the learner's device:
@@ -271,6 +286,16 @@ forks should read **Changed** and **Removed** before pulling).
   (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
 ### Changed
+- **A new language starts with its six word lists empty.** `new-locale` leaves `meta.positionWords`,
+  `controlWords`, `addressWords`, `typeWords`, `appWords` and `goWords` empty (or takes them as
+  flags, `--position-words "…"`), and `lessons:check` fails on an empty list or one copied from
+  English: copied, the rules that read them say nothing in another language. docs/FORKING.md step 2
+  and docs/TRANSLATING.md › "The site's own words" say what to write, with examples; that section
+  now names every group of `locales/<lang>.json` (a unit test holds it to them).
+- **`check-dist` fails on an email address written as plain text** in a built page (not in the Copy
+  key's markup); made-up addresses (`name@example.org`) stay fine.
+- **The fork test never skips in upstream's own CI** (`GITHUB_REPOSITORY` is upstream's), whatever
+  `site.config.yaml` says there.
 - **The way back under the Open key is the tabs, not Back (forks: translate `wayBack.*`).** The
   strings `open.back.any|android|iphone|computer` and `open.how` are gone: the line under the key
   and under the title of the steps after it is `wayBack.tab.*`, the panel is `wayBack.how.*`, Back
