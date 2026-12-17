@@ -67,11 +67,11 @@ steps:
   - title: Write your question
     kind: do
     text: |
-      Next to the photo, write: **What is this? What usually goes wrong with it, and what should I check first?**
+      Next to the photo, write your question (1): **What is this? What usually goes wrong with it, and what should I check first?**
 
       Add what you know: the make, the model, the year. For example: **Washing machine from 2018, the display shows E21.**
 
-      Press the send key, the arrow next to the text field.
+      Press the send key (2), the arrow next to the text field.
     image:
       src: media/shared/chatgpt/phone-photo-question.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send key with the arrow (2). The microphone sign is on its left.'

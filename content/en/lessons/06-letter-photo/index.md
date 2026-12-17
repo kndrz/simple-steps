@@ -70,11 +70,11 @@ steps:
   - title: Ask what it wants from you
     kind: do
     text: |
-      In the text field, write:
+      In the text field, write your question (1):
 
       **Explain this in simple words. What do I have to do, and by when?**
 
-      Press the button with the arrow and wait for the answer.
+      Press the button with the arrow (2) and wait for the answer.
     image:
       src: media/shared/chatgpt/phone-photo-question.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send key with the arrow (2).'

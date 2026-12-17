@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, rev: 45a4167}
+translatedFrom: {lang: lt, rev: 3eafba0}
 order: 10
 group: work
 title: Reply to a client politely and fast
@@ -73,13 +73,15 @@ steps:
   - title: Change the tone
     kind: do
     text: |
-      The reply is not what you wanted? Say so in one word or one sentence:
+      The reply is not what you wanted? Say so in one word or one sentence (1):
 
       **Firmer.**
 
       **Shorter.**
 
       **Simpler, the way I talk.**
+
+      AI writes a new reply (2).
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first reply, 1 marks a short request and 2 the new, shorter reply.'

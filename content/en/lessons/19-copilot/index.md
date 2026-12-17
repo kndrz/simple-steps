@@ -136,7 +136,7 @@ steps:
 
       Two other switches are worth a look. Press **Settings**, then **Personalization** (1).
 
-      Switch off **Saved memories**. Copilot then stops keeping details about you. Switch off **Allow ads personalization**. Adverts then stop using your chats. The number 2 in the picture marks both switches.
+      Switch off **Saved memories**. Copilot then stops keeping details about you. Switch off **Allow ads personalization**. Adverts then stop using your chats. Both switches have the same number in the picture (2).
     image:
       src: media/shared/copilot/settings.svg
       alt: The settings of Copilot. The number 1 marks the section with a person sign. The number 2 marks two switches, turned off and circled together.

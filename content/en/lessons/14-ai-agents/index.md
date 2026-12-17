@@ -13,7 +13,7 @@
 # them; a station, a hotel and a drill may become other everyday things.
 id: 14-ai-agents
 status: published
-translatedFrom: {lang: lt, rev: 45a4167}
+translatedFrom: {lang: lt, rev: 3eafba0}
 order: 14
 group: ai
 title: 'AI agents: AI that does tasks for you'
@@ -47,7 +47,7 @@ steps:
 
       An AI agent goes one step further. You give it a job, and it does the job on your device or in your browser. It opens pages, presses buttons and types into forms.
 
-      In the picture, 1 is a chat and 2 is an agent at work.
+      In the picture: a chat (1) and an agent at work (2).
     image:
       src: media/shared/ai-basics/agent-acts.svg
       alt: 'Two pictures. 1: an AI app with a question and a written answer. 2: a web page where a pointer with a small star presses a button by itself.'
@@ -127,7 +127,7 @@ steps:
     text: |
       A careful agent asks before it does something that matters: “May I open this website?”, “Shall I send this form?”
 
-      Read the whole question. Only then answer.
+      Read the whole question (1). Only then answer (2).
 
       The question offers to allow it always? Choose the answer for this one time only. You can allow again later. You cannot take back what is done.
     image:

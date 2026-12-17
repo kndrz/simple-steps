@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, rev: 4b19e1f}
+translatedFrom: {lang: lt, rev: 3eafba0}
 countryChecked: [step 1 tip, step 7 tip]
 order: 11
 group: work
@@ -65,9 +65,9 @@ steps:
   - title: Ask for an explanation
     kind: do
     text: |
-      Next to the photo, write: **Explain this in simple words. What do I have to do, by when, and what does it cost me?**
+      Next to the photo, write your question (1): **Explain this in simple words. What do I have to do, by when, and what does it cost me?**
 
-      Press the send key, the arrow next to the text field.
+      Press the send key (2), the arrow next to the text field.
     image:
       src: media/shared/chatgpt/phone-photo-question.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send key with the arrow (2).'

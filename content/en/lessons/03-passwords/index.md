@@ -1,7 +1,7 @@
 ---
 id: 03-passwords
 status: published
-translatedFrom: {lang: lt, rev: 45a4167}
+translatedFrom: {lang: lt, rev: 3eafba0}
 order: 3
 group: safe
 title: Safe passwords
@@ -80,7 +80,7 @@ steps:
   - title: Switch on a second lock
     kind: do
     text: |
-      Switch on two-step verification for your most important accounts. Then a password alone is not enough to sign in from a new device. A code that comes to your phone is needed too.
+      Switch on two-step verification for your most important accounts. Then a password (1) alone is not enough to sign in from a new device. A code that comes to your phone (2) is needed too.
 
       Even with your password, a stranger cannot sign in without your phone.
 

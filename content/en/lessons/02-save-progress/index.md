@@ -7,7 +7,7 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
-translatedFrom: {lang: lt, rev: 45a4167}
+translatedFrom: {lang: lt, rev: 3eafba0}
 order: 2
 group: internet
 title: "Save your progress: log in here"
@@ -61,7 +61,7 @@ steps:
   - title: Type your email address
     kind: do
     text: |
-      In the field **Your email address**, type your address. Check every letter.
+      In the field **Your email address** (1), type your address. Check every letter.
 
       Press **Send me the code**. You need no password here.
     image:
@@ -94,7 +94,7 @@ steps:
   - title: Type the code
     kind: do
     text: |
-      Go back to this website. In the field **The code from the email (6 numbers)**, type the 6 numbers from the message.
+      Go back to this website. In the field **The code from the email (6 numbers)** (1), type the 6 numbers from the message.
 
       Press **Check the code**. You will see the words “Done. Your progress is saved.”
     image:

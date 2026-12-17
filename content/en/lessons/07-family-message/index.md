@@ -9,7 +9,7 @@
 # write them as your phone shows them. Use a first name that is common in your country.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, rev: 45a4167}
+translatedFrom: {lang: lt, rev: 3eafba0}
 order: 7
 group: talk
 title: A message to family or friends with AI's help
@@ -52,13 +52,13 @@ steps:
   - title: Ask for changes
     kind: do
     text: |
-      Read what AI wrote. Not your style? Write what to change:
+      Read what AI wrote. Not your style? Write what to change (1):
 
       - **Shorter.**
       - **Less formal.**
       - **Funnier.**
 
-      You can ask as many times as you like.
+      AI writes a new message (2). You can ask as many times as you like.
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first message, 1 marks a short request and 2 the new, shorter message.'

@@ -1,7 +1,7 @@
 ---
 id: 04-scams
 status: published
-translatedFrom: {lang: lt, rev: d672833}
+translatedFrom: {lang: lt, rev: 3eafba0}
 countryChecked: [title, summary, short 3, short 5, step 2 tip, step 7 tip, step 8 tip]
 order: 4
 group: safe
@@ -51,7 +51,7 @@ steps:
     text: |
       The most common scam is a message you did not expect. For example: “Your parcel has been stopped. Pay 1.99 within 24 hours”, and a link.
 
-      In the picture: 1 is a sender you do not know, 2 is the hurry, 3 is the link. It opens a fake website that asks for your card details.
+      In the picture: a sender you do not know (1), the hurry (2) and the link (3). It opens a fake website that asks for your card details.
 
       Do not press the link. You are waiting for a parcel? Open the delivery company's app or website yourself and check there.
     image:

@@ -1,7 +1,7 @@
 ---
 id: 09-quote-invoice
 status: published
-translatedFrom: {lang: lt, rev: 4b19e1f}
+translatedFrom: {lang: lt, rev: 3eafba0}
 countryChecked: [short 5, step 7 tip]
 order: 9
 group: work
@@ -79,13 +79,15 @@ steps:
   - title: Ask for changes
     kind: do
     text: |
-      You can change the text as many times as you need. Write short requests:
+      You can change the text as many times as you need. Write a short request (1):
 
       **Shorter.**
 
       **Add that the price is valid for 14 days.**
 
       **Write it more simply, without official words.**
+
+      AI writes a new, changed text (2).
     image:
       src: media/shared/chatgpt/shorter.svg
       alt: The ChatGPT page with the text written by ChatGPT. Under it the number 1 marks a short request, and the number 2 marks the new, shorter text.

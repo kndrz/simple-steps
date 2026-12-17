@@ -12,7 +12,7 @@
 # say whether it needs an account, and keep the five steps.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, rev: 76c2a67}
+translatedFrom: {lang: lt, rev: 3eafba0}
 order: 5
 group: ai
 title: Your first question to AI
@@ -74,7 +74,7 @@ steps:
     text: |
       AI remembers what you are talking about. You do not repeat the question.
 
-      In the same field, write **Shorter.** or **Explain it in simple words.** Press the button with the arrow again.
+      In the same field, write a short request (1): **Shorter.** or **Explain it in simple words.** Press the button with the arrow again. A new, shorter answer appears under it (2).
     image:
       src: media/shared/chatgpt/shorter.svg
       alt: The ChatGPT page with a long answer. Under it the number 1 marks a short request, and the number 2 marks the new, shorter answer.

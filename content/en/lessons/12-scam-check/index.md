@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, rev: 4b19e1f}
+translatedFrom: {lang: lt, rev: 3eafba0}
 countryChecked: [short 4, step 7 tip]
 order: 12
 group: safe
@@ -43,6 +43,8 @@ steps:
       You got a strange message, email or call? Do not press the link, do not answer and do not call back.
 
       The message stays where it is. Checking takes a minute, and scammers want you to hurry.
+
+      The example in the picture: a sender you do not know (1), a hurry (2) and a link (3).
     image:
       src: media/shared/safety/scam-message.svg
       alt: A message on a phone. The number 1 marks an unknown sender, 2 marks a line with a clock, 3 marks a blue link with a red cross next to it.
@@ -101,7 +103,7 @@ steps:
     text: |
       Do not answer the message. Block the sender.
 
-      You already pressed the link, typed your details or paid? Then act fast, as in [the last step of the lesson about scams](lesson:04-scams/8).
+      You already pressed the link, typed your details or paid? Then act fast: call your bank (1), report it to the police (2) and change your passwords (3). More in [the last step of the lesson about scams](lesson:04-scams/8).
     image:
       src: media/shared/safety/act-fast.svg
       alt: 'Three steps: 1, a call to the bank; 2, a call to the police; 3, an old key is replaced with a new one.'

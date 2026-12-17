@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, rev: 45a4167}
+translatedFrom: {lang: lt, rev: 3eafba0}
 order: 0
 group: internet
 title: How this website works
@@ -28,7 +28,7 @@ steps:
   - title: One step per screen
     kind: read
     text: |
-      Every lesson has a few short steps. One step per screen.
+      Every lesson has a few short steps. One step per screen. At the top: the step number and the stones (1), then the title of the step (2). At the bottom: the keys to go on or back (3).
 
       Go at your own speed. Nothing here has a timer.
     image:
