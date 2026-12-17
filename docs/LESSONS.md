@@ -198,6 +198,27 @@ what `lessons:check` demands, so nobody has to remember a rule per step.
 - A branch or fork from before kinds (with `confirm: false` lines): run `npm run migrate -- step-kinds`
   once ([FORKING.md](FORKING.md#upgrading-a-fork-from-before-step-kinds)).
 
+### Doing it on the same device
+
+Most lessons send the learner to another website or app, and many learners read the lesson on the
+phone they do it on. Typed into the lesson's own address bar, **gmail.com** takes the lesson away.
+So lesson 0 has a step that shows the new tab and the way back (`comeBack: true`), and the player
+shows a card once, on the first step of a lesson that sends the learner out: "Keep this lesson
+open: do it in a new tab or in the app, then come back here" ([DESIGN.md](DESIGN.md#screens)).
+
+Nobody switches the card on: `src/lib/come-back.ts` finds the step from its data, the same in every
+language. A step sends the learner out when it is a `do` step and
+- its text names a real web address (**gmail.com**; not a made-up `shop.example` of a Try it), or
+- its picture or clip is not of this website (another company's screenshot, a drawing of an app or
+  a browser), or
+- it says so itself, `away: true`: a step on another app that shows a capture of this site (the
+  email this website sends, read in the learner's own email app).
+
+Write web addresses in small letters, as the address bar shows them: the card is found from them
+(`lessons:check` rule `come-back`, an error). `away:` and `comeBack:` are ids: every language keeps
+them on the same steps (rule `structure`). The end text of a Try it hands over to the real task in
+the learner's own browser, a new tab ([Try it](#try-it-and-check-yourself)).
+
 ### Recipes
 
 A new lesson starts from a proven shape. `recipe:` in the front matter names it; `npm run
@@ -630,11 +651,12 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | `translatedFrom` names a language that lacks the lesson | |
 | a language without its own `meta.quotes` (two marks) or `meta.letters` (its alphabet) in `locales/<lang>.json`: `new-locale` leaves both empty for the translator | |
 | another language's screen word before the language's own words, `**Settings** (nustatymai)`: the own words come first, `nustatymai (**Settings**)` (languages with letters beyond a to z) | |
-| other steps than the default language: another count or order, another kind, other media file names, a lost `needs:` | a line of the short version with another language's screen word in bold, none of this language's own letters (`meta.letters` beyond a to z) and nothing in brackets next to it; a tip or warning the default language has (or lacks); a step over 25% longer or shorter than in the default language, measured against the lesson's other steps (letters counted, at least a sentence's worth, `country:` places left out): a sentence lost or added in one language |
+| other steps than the default language: another count or order, another kind, other media file names, a lost `needs:`, `away:` or `comeBack:` on other steps | a line of the short version with another language's screen word in bold, none of this language's own letters (`meta.letters` beyond a to z) and nothing in brackets next to it; a tip or warning the default language has (or lacks); a step over 25% longer or shorter than in the default language, measured against the lesson's other steps (letters counted, at least a sentence's worth, `country:` places left out): a sentence lost or added in one language |
 | a step without `kind:`, or with the old `confirm:` ([migrate](FORKING.md#upgrading-a-fork-from-before-step-kinds)) | a `read` step over 100 words with its tip and warning |
 | a `do` step without a picture or clip (or the Try it screen), or whose drawing marks nothing ([step kinds](#step-kinds)) | a lesson without a `do` step (except `recipe: understand`) |
 | a `spot` step without a picture, or whose drawing marks nothing | no `recipe:`, or steps that do not have its shape ([recipes](#recipes)) |
 | a drawing on a `do` or `spot` step that labels none of the two or more controls its text names in bold: no word of them in it, no number the text points to (rule `label`: [number them](CAPTURE.md#drawings-without-words), "**Settings** (2)") | |
+| a web address in capital letters on a `do` step (the come-back card cannot read it); `away: true` on a step that is not `do` ([same device](#doing-it-on-the-same-device)) | `away: true` on a step whose address or picture already says it goes away |
 | a number on a step picture that the text never says as "(n)" (or as a numbered list), or a "(n)" in the text that is on no mark of the picture ([numbers in pictures](#numbers-in-pictures)) | |
 | a Try it screen on a step that is not a `do` step | |
 | the end text of a Try it (`done:`) that does not name the web address its step names ([hand over](#try-it-and-check-yourself)) | |

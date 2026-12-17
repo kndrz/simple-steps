@@ -257,6 +257,14 @@ word next to them is the name.
 - "I did it": a paper-list tick, remembered per learner, answered with one plain word ("Good.").
   It never blocks Next. Only a step of `kind: do` has it (the learner acts now); a step to read or
   an example to spot has none ([step kinds](LESSONS.md#step-kinds)).
+- **Come-back card.** Most lessons send the learner to another website or app, often on the phone
+  they read the lesson on: typed into the lesson's own address bar, the address takes the lesson
+  away. On the first of the learner's steps that sends them out (found from the step's data,
+  `src/lib/come-back.ts`), a framed card under the step text says "Doing it on this phone or
+  computer? Keep this lesson open: do it in a new tab or in the app, then come back here.", with a
+  key to the step of lesson 0 that shows the new tab and the way back, and "Got it". "Got it" closes
+  it on this device for good (`<siteId>:come-back:v1`). Under the text, so the first line of what
+  to do stays first; never in lesson 0; hidden without JavaScript (`tests/e2e/come-back.spec.ts`).
 - "Stuck?" opens a sheet over the step: send this step to a helper (the device's own share sheet,
   or the link is copied), print the whole lesson, go back to the step. Without JavaScript it is a
   plain section at the end of the page.
