@@ -1,8 +1,9 @@
 /**
  * The come-back card (src/components/Player.astro, src/lib/come-back.ts): "Doing it on this phone
  * or computer? Keep this lesson open", under the step's title. It waits hidden in the page and
- * shows until the learner presses "Got it"; from then on this device never shows it again. Without
- * JavaScript it stays hidden (lesson 0 teaches the same).
+ * shows until the learner presses "Got it"; from then on this device never shows it again. Its
+ * "How to come back here" opens the drawing of the way back over the step, like "Not back here?
+ * Show me how" under the text. Without JavaScript it stays hidden (lesson 0 teaches the same).
  */
 import { clientSettings } from '../lib/progress';
 
@@ -34,6 +35,10 @@ export function initComeBack(root: ParentNode = document) {
   const card = root.querySelector<HTMLElement>('[data-come-back]');
   if (!card || closed()) return;
   card.hidden = false;
+  // "How to come back here": the drawing of the way back on this device, over the step (src/components/WayBackHow.astro).
+  card.querySelector('[data-come-back-how]')?.addEventListener('click', () => {
+    root.querySelector<HTMLElement>('[data-way-back-how-open]')?.click();
+  });
   card.querySelector('[data-come-back-close]')?.addEventListener('click', () => {
     try {
       localStorage.setItem(comeBackKey(), 'closed');

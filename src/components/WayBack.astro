@@ -1,0 +1,57 @@
+---
+/**
+ * One way back, the same on every step (docs/LESSONS.md, "Doing it on the same device"): "Back to
+ * this lesson: press ⧉ at the top right, then this lesson's tab." Under the "Open …" key, and under
+ * the title of every step that goes on in the tab the key opened (`tab`) or happens in another app
+ * (`app`), as found from the steps' data (src/lib/come-back.ts › wayBackLines).
+ *
+ * The words differ by device (locales › wayBack.<kind>.<device>): a page whose address has the
+ * device says that device's way only; any other page holds every device's words, shows the words
+ * for any device and lets src/scripts/way-back.ts show the browser's own device instead. No HTML is
+ * made in the browser: it only shows and hides these spans. The key's own drawing ({icon}) stands
+ * in the words (src/components/TabsIcon.astro).
+ */
+import Undo2 from '@lucide/astro/icons/undo-2';
+import TabsIcon from './TabsIcon.astro';
+import type { WayBack } from '../lib/come-back';
+import { makeT } from '../lib/i18n';
+import { BACK_FAMILIES, type BackFamily } from '../lib/open-link';
+
+interface Props {
+  kind: WayBack;
+  lang: string;
+  /** The language of the words when the lesson is shown in another language (a fallback). */
+  labelLang?: string;
+  /** The device of the page's address, when it has one. */
+  family?: BackFamily;
+  /** Words before the way back, in the same line: "It opens in a new tab." under the Open key. */
+  lead?: string;
+  id?: string;
+  class?: string;
+}
+const { kind, lang, labelLang, family, lead, id, class: className } = Astro.props;
+const t = makeT(lang);
+const shown: ('any' | BackFamily)[] = family ? [family] : ['any', ...BACK_FAMILIES];
+const words = (f: 'any' | BackFamily) => {
+  const [before = '', ...after] = t(`wayBack.${kind}.${f}`).split('{icon}');
+  const icon = after.length > 0 && (f === 'android' || f === 'iphone') ? f : undefined;
+  return { before, icon, after: after.join('') };
+};
+---
+<p class:list={['way-back', className]} id={id} lang={labelLang} data-way-back={kind} data-family={family}>
+  {lead && <span class="way-back-lead">{lead} </span>}
+  {!lead && <Undo2 class="icon way-back-mark" />}
+  <strong>{t(`wayBack.${kind}.label`)}</strong>{' '}
+  {
+    shown.map((f) => {
+      const w = words(f);
+      return (
+        <span data-for={f} hidden={!family && f !== 'any'}>
+          {w.before}
+          {w.icon && <TabsIcon family={w.icon} label={t(`wayBack.icon.${w.icon}`)} />}
+          {w.after}
+        </span>
+      );
+    })
+  }
+</p>

@@ -8,8 +8,8 @@
  *   much smaller (never below 160px; less on a short phone, see minPicture). Only while the keys
  *   are stuck to the bottom of a one-column screen; the CSS cap (player.css) is what a browser
  *   without JavaScript gets.
- * - Phone, a step with the "Open gmail.com" key under its title (src/components/OpenKey.astro): the
- *   key and its way back come first. When the first line cannot come up even with the picture at
+ * - Phone, a step with the "Open gmail.com" key or the one way back under its title
+ *   (src/components/OpenKey.astro, WayBack.astro): the key and the way back come first. When the first line cannot come up even with the picture at
  *   its smallest, the picture and its zoom key stand whole above the keys instead (the text follows
  *   them); on a phone too short for that, the picture reaches down to the keys and its zoom key
  *   waits whole under them, never cut in two.
@@ -71,7 +71,8 @@ export function initFit() {
   const nav = document.querySelector<HTMLElement>('.player-nav');
   const text = document.querySelector('.player-body .step-text');
   const media = document.querySelector<HTMLElement>('[data-fit-media]');
-  const openKey = document.querySelector('.player-head [data-open]');
+  // The Open key or the one way back under the title: read first, before the text (see above).
+  const openKey = document.querySelector('.player-head :is([data-open], [data-way-back])');
   const tick = document.querySelector<HTMLElement>('[data-did-it]');
 
   // Keys not stuck (a short screen, very big text): they wait at the end, nothing to make room for.

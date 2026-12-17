@@ -19,6 +19,7 @@ import { resolveContentLinks } from './links';
 import { createMarkdown } from './markdown';
 import { pictureNumbers } from './picture-numbers';
 import { renderTemplate } from './template';
+import { backFamily, type BackFamily } from './open-link';
 import { localeHref } from './urls';
 import type { Practice } from './practice';
 import type { AiStage, Group, Lesson, Level } from './schema';
@@ -294,17 +295,34 @@ export async function lessonsFor(lang: string): Promise<LocalizedLesson[]> {
   return (await lessonPagesFor(lang)).filter((l) => !isSwitchedOff(l));
 }
 
+/** A drawing of the way back on one device, as the lesson that teaches it shows it. */
+export interface WayBackPicture {
+  src: string;
+  alt: string;
+  /** The language of `alt` (the lesson's, which may be a fallback). */
+  lang: string;
+}
+
 /**
- * The step that teaches doing a task on the same phone or computer and coming back (`comeBack: true`,
- * lesson 0). The come-back card links to it (src/lib/come-back.ts); a site without such a step
- * shows the card without the link.
+ * The drawings of the way back, per device (android, iphone, computer), from the steps that teach
+ * it (`comeBack: true`, lesson 0: one step per device, `only:`). "Not back here? Show me how"
+ * (src/components/WayBackHow.astro) shows the learner's own one, numbered like its lines
+ * (locales › wayBack.how.<device>). Empty on a site without such a step: the lines stay, without
+ * a picture.
  */
-export async function comeBackFor(lang: string): Promise<{ slug: string; step: number; href: string } | undefined> {
+export async function wayBackPictures(lang: string): Promise<Partial<Record<BackFamily, WayBackPicture>>> {
+  const out: Partial<Record<BackFamily, WayBackPicture>> = {};
   for (const l of await lessonsFor(lang)) {
-    const i = l.data.steps.findIndex((s) => s.comeBack);
-    if (i >= 0) return { slug: l.slug, step: i + 1, href: localeHref(lang, 'lessons', l.slug, i + 1) };
+    for (const s of l.data.steps) {
+      if (!s.comeBack || !s.image) continue;
+      for (const device of s.only ?? ['android', 'iphone', 'windows']) {
+        const family = backFamily(device);
+        if (family && !out[family]) out[family] = { src: s.image.src, alt: fill(s.image.alt, l.lang, l.source), lang: l.lang };
+      }
+    }
+    if (Object.keys(out).length) return out;
   }
-  return undefined;
+  return out;
 }
 
 export interface LessonGroup extends Group {

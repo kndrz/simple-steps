@@ -1,0 +1,71 @@
+---
+/**
+ * "Not back here? Show me how" (docs/DESIGN.md, "Lesson player"): under the text of a step with the
+ * "Open …" key or a way-back line, and behind the come-back card's "How to come back here". It
+ * opens in place, over the step, so the learner stays on the lesson's page: the drawing of the way
+ * back on their device (lesson 0's, src/lib/content.ts › wayBackPictures) and its numbered lines
+ * (locales › wayBack.how.<device>, numbered like the drawing; tests/unit/way-back.test.ts).
+ *
+ * Without JavaScript it is a <details> that opens under its key, with every device's way (the page
+ * cannot know the device unless its address has it). With JavaScript it is a dialog over the page
+ * (src/scripts/explain.ts › initSheets) with the browser's own device only (src/scripts/way-back.ts).
+ */
+import Undo2 from '@lucide/astro/icons/undo-2';
+import X from '@lucide/astro/icons/x';
+import type { WayBackPicture } from '../lib/content';
+import { deviceList, makeT } from '../lib/i18n';
+import { BACK_FAMILIES, type BackFamily } from '../lib/open-link';
+import { asset } from '../lib/urls';
+
+interface Props {
+  lang: string;
+  labelLang?: string;
+  /** The device of the page's address, when it has one. */
+  family?: BackFamily;
+  pictures: Partial<Record<BackFamily, WayBackPicture>>;
+}
+const { lang, labelLang, family, pictures } = Astro.props;
+const t = makeT(lang);
+/** A line of the panel, in the page's language, else the default one (as makeT); undefined: none. */
+const line = (key: string) => {
+  try {
+    return t(key);
+  } catch {
+    return undefined;
+  }
+};
+const families: BackFamily[] = family ? [family] : [...BACK_FAMILIES];
+const ways = families.map((f) => {
+  const lines: string[] = [];
+  for (let n = 1, l = line(`wayBack.how.${f}.1`); l !== undefined; n++, l = line(`wayBack.how.${f}.${n}`)) lines.push(l);
+  return { family: f, lines, note: line(`wayBack.how.${f}.note`), picture: pictures[f] };
+});
+const name = (f: BackFamily) => (f === 'computer' ? deviceList(lang, ['windows', 'mac', 'chromebook']) : t(`platforms.${f}.name`));
+---
+<details class="way-back-how" data-way-back-how>
+  <summary class="button button-secondary" lang={labelLang}><Undo2 class="icon" />{t('wayBack.how.open')}</summary>
+  <div class="way-back-panel" data-way-back-panel lang={labelLang}>
+    <h2 class="way-back-title" id="way-back-title" tabindex="-1">{t('wayBack.how.title')}</h2>
+    {
+      ways.map((w) => (
+        <section class="way-back-device" data-for={family ? undefined : w.family} aria-labelledby={families.length > 1 ? `way-back-${w.family}` : undefined}>
+          {families.length > 1 && (
+            <h3 class="way-back-device-name" id={`way-back-${w.family}`}>
+              {name(w.family)}
+            </h3>
+          )}
+          {w.picture && <img class="way-back-drawing" src={asset(w.picture.src)} alt={w.picture.alt} lang={w.picture.lang} loading="lazy" decoding="async" />}
+          <ul class="way-back-lines">
+            {w.lines.map((l) => (
+              <li>{l}</li>
+            ))}
+          </ul>
+          {w.note && <p class="way-back-note">{w.note}</p>}
+        </section>
+      ))
+    }
+    <p class="way-back-close" data-way-back-close-row hidden>
+      <button type="button" class="button" data-way-back-close><X class="icon" />{t('wayBack.how.close')}</button>
+    </p>
+  </div>
+</details>

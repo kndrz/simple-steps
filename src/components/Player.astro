@@ -21,10 +21,12 @@ import OpenKey from './OpenKey.astro';
 import StepMedia from './StepMedia.astro';
 import Stones from './Stones.astro';
 import TryIt from './TryIt.astro';
+import WayBack from './WayBack.astro';
+import WayBackHow from './WayBackHow.astro';
 import ZoomDialog from './ZoomDialog.astro';
-import { comeBackStep } from '../lib/come-back';
+import { comeBackStep, wayBackLines } from '../lib/come-back';
 import { backFamily, openLink } from '../lib/open-link';
-import { comeBackFor, fill, practiceFor, renderInline, renderMarkdown, type LocalizedLesson } from '../lib/content';
+import { fill, practiceFor, renderInline, renderMarkdown, type LocalizedLesson, wayBackPictures } from '../lib/content';
 import { makeT } from '../lib/i18n';
 import { hasTick } from '../lib/schema';
 import { localeHref } from '../lib/urls';
@@ -79,17 +81,25 @@ const forward = after === undefined ? t('player.finish') : t('player.next');
  * never in the lesson that teaches the way back.
  */
 const isHome = lesson.data.steps.some((s) => s.comeBack);
-const comeBack = comeBackStep(list.map((k) => lesson.data.steps[k - 1]!), isHome) === position;
-const comeBackHow = comeBack ? await comeBackFor(lang) : undefined;
+const learnerSteps = list.map((k) => lesson.data.steps[k - 1]!);
+const comeBack = comeBackStep(learnerSteps, isHome) === position;
 /**
  * "Open gmail.com" (src/components/OpenKey.astro): a step that sends the learner to a real website
  * has a big key that opens the site in a new tab, so the lesson keeps its own tab. Under the title,
- * on the first screen; on a Try it step after the text, so the learner practises first. Under the
- * text, "Not back here? How to switch tabs" leads to the step of lesson 0 that teaches the way back.
+ * on the first screen; on a Try it step after the text, so the learner practises first. Until it
+ * is pressed it is the amber key and "I did it, next" waits as a plain one (src/scripts/open-link.ts).
+ *
+ * One way back (src/lib/come-back.ts › wayBackLines): every step that goes on in the tab the key
+ * opened, or happens in another app, says how to come back in one line under its title. Under the
+ * text of such a step (and of the Open key's), "Not back here? Show me how" opens the drawing of
+ * the way back on this device, over the step: the learner stays on the lesson's page. Back, which
+ * returns to the lesson only right after opening, is named on the Open key's step only.
  */
 const open = openLink(step.open);
 const family = backFamily(device);
-const openHow = open && !isHome ? await comeBackFor(lang) : undefined;
+const wayBack = wayBackLines(learnerSteps, isHome)[position - 1];
+const wayBackHow = !isHome && (open || wayBack || comeBack) ? await wayBackPictures(lang) : undefined;
+const shortcuts = (family ? [family] : (['android', 'iphone'] as const)).filter((f) => f !== 'computer');
 ---
 <Base
   lang={lang}
@@ -121,7 +131,7 @@ const openHow = open && !isHome ? await comeBackFor(lang) : undefined;
           <Stones total={total} current={position} steps={list} />
         </div>
         <h1>{f(step.title)}</h1>
-        {open && !practice && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} />}
+        {open && !practice && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} first />}
         {/* Right under the title, before the picture and the text: read before the step says "type
              gmail.com in the address bar", so nobody types it into this lesson's own address bar. */}
         {
@@ -133,10 +143,10 @@ const openHow = open && !isHome ? await comeBackFor(lang) : undefined;
               </p>
               <p>{t('comeBack.text')}</p>
               <p class="come-back-keys">
-                {comeBackHow && (
-                  <a class="button button-secondary" href={comeBackHow.href} data-come-back-how>
+                {wayBackHow && (
+                  <button type="button" class="button button-secondary" data-come-back-how>
                     {t('comeBack.how')}
-                  </a>
+                  </button>
                 )}
                 <button type="button" class="button button-secondary" data-come-back-close>
                   {t('comeBack.close')}
@@ -145,6 +155,8 @@ const openHow = open && !isHome ? await comeBackFor(lang) : undefined;
             </div>
           )
         }
+        {/* One way back, under the title: read before the learner goes to the other tab or app. */}
+        {wayBack && <WayBack kind={wayBack} lang={lang} labelLang={labelLang} family={family} />}
       </div>
 
       {
@@ -166,15 +178,21 @@ const openHow = open && !isHome ? await comeBackFor(lang) : undefined;
     <div class="player-body">
       <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
       {/* A Try it step practises first (the screen under the title), then opens the real site. */}
-      {open && practice && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} />}
-      {/* The step of lesson 0 that teaches the way back: the tabs, the list of apps. */}
+      {open && practice && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} first />}
+      {/* Right after opening, Back closes the new tab on a phone: named here, on the Open key's step only. */}
       {
-        openHow && (
-          <p class="open-how" lang={labelLang}>
-            <a href={openHow.href}>{t('open.how')}</a>
+        open && !isHome && shortcuts.length > 0 && (
+          <p class="open-shortcut" lang={labelLang} data-way-back="shortcut" data-family={family} hidden={!family}>
+            {shortcuts.map((s) => (
+              <span data-for={s} hidden={!family}>
+                {t(`open.shortcut.${s}`)}
+              </span>
+            ))}
           </p>
         )
       }
+      {/* The way back on this device, drawn: opens over the step, the lesson's address stays. */}
+      {wayBackHow && <WayBackHow lang={lang} labelLang={labelLang} family={family} pictures={wayBackHow} />}
       {/* After the text, not above it: on a small phone its first line stays above Back / Next. */}
       {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
       {figureFirst && step.image?.credit && <p class="figure-credit" lang={lesson.lang}>{f(step.image.credit)}</p>}
@@ -230,7 +248,14 @@ const openHow = open && !isHome ? await comeBackFor(lang) : undefined;
       <a class="button button-secondary" href={back} rel="prev" data-squeeze-label="1">
         <ArrowLeft class="icon icon-dir" /><span class="key-label">{t('player.back')}</span>
       </a>
-      <a class="button" href={next} rel="next" data-did-it-next={tick ? '' : undefined} data-squeeze-arrow="2">
+      <a
+        class:list={['button', { 'button-secondary': open }]}
+        href={next}
+        rel="next"
+        data-did-it-next={tick ? '' : undefined}
+        data-open-first={open ? '' : undefined}
+        data-squeeze-arrow="2"
+      >
         <span>{tick ? (after === undefined ? t('player.didItFinish') : t('player.didItNext')) : forward}</span>
         <ArrowRight class="icon icon-dir" />
       </a>

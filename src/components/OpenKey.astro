@@ -1,15 +1,23 @@
 ---
 /**
  * "Open gmail.com" (src/lib/open-link.ts, docs/DESIGN.md "Lesson player"): a big key that opens a
- * real website in a new tab, so the lesson keeps its own tab, and under it one line on how to come
- * back. The line is written for the device of the address when the page has one, else for any
- * device until src/scripts/open-link.ts finds the device (every device's words wait in data-*).
- * Short, so the key and the way back stand on a phone's first screen with the top of the picture;
- * "Not back here? How to switch tabs" follows the step's text (src/components/Player.astro).
+ * real website in a new tab, so the lesson keeps its own tab, and under it the one way back: "It
+ * opens in a new tab. Back to this lesson: press ⧉ at the top right, then this lesson's tab."
+ * (src/components/WayBack.astro), written for the device of the address when the page has one,
+ * else for the browser's device (src/scripts/open-link.ts). The same line stands under the title
+ * of every step that goes on in that tab. Short, so the key and the way back stand on a phone's
+ * first screen with the top of the picture; "Not back here? Show me how" follows the step's text
+ * (src/components/WayBackHow.astro).
+ *
+ * On a step the key is amber (`first`): until it is pressed, opening the site is the next thing to
+ * do, and the step's main key ("I did it, next") waits as a plain key (src/components/Player.astro,
+ * docs/DESIGN.md "The marker"). Under a lesson's short version it is a plain key: the amber one
+ * there is "Show me step by step".
  */
 import ExternalLink from '@lucide/astro/icons/external-link';
+import WayBack from './WayBack.astro';
 import { makeT } from '../lib/i18n';
-import { BACK_FAMILIES, type BackFamily, type OpenLink, openLabel } from '../lib/open-link';
+import { type BackFamily, type OpenLink, openLabel } from '../lib/open-link';
 
 interface Props {
   open: OpenLink;
@@ -18,15 +26,16 @@ interface Props {
   labelLang?: string;
   /** The device of the page's address, when it has one. */
   family?: BackFamily;
+  /** The amber key, the next thing to press (a step), or a plain one (the short version). */
+  first?: boolean;
 }
-const { open, lang, labelLang, family } = Astro.props;
+const { open, lang, labelLang, family, first = false } = Astro.props;
 const t = makeT(lang);
-const lines = Object.fromEntries(BACK_FAMILIES.map((f) => [`data-${f}`, t(`open.back.${f}`)]));
 ---
-<div class="open-site" lang={labelLang}>
-  <a class="button button-secondary button-open" href={open.url} target="_blank" rel="noopener" aria-describedby="open-back" data-open>
+<div class="open-site" lang={labelLang} data-open-site>
+  <a class:list={['button', 'button-open', { 'button-secondary': !first }]} href={open.url} target="_blank" rel="noopener" aria-describedby="open-back" data-open>
     <span>{openLabel(t('open.button'), open.address)}</span>
     <ExternalLink class="icon" />
   </a>
-  <p class="open-back" id="open-back" data-open-back data-family={family} {...lines}>{t(`open.back.${family ?? 'any'}`)}</p>
+  <WayBack kind="tab" lang={lang} family={family} lead={t('open.opens')} id="open-back" class="open-back" />
 </div>

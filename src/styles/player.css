@@ -422,7 +422,8 @@ html.has-bottom-keys {
 
 /* ---- "Open gmail.com": the real website in a new tab (src/components/OpenKey.astro). A key as
    wide as the text, under the step's title, so it is on the first screen; the way back right under
-   it. Not amber: the amber key stays "I did it, next" (docs/DESIGN.md, "The marker"). ---- */
+   it. Amber on a step until it is pressed: opening the site is the next thing to do, and "I did it,
+   next" waits as a plain key (docs/DESIGN.md, "The marker"). Plain under a short version. ---- */
 .open-site {
   margin: 0 0 var(--s-4);
 }
@@ -436,13 +437,108 @@ html.has-bottom-keys {
 .open-back {
   margin: var(--s-2) 0 0;
 }
-.open-how {
+/* Back right after opening (a phone only), under the step's text. */
+.open-shortcut {
+  margin: 0 0 var(--s-3);
+}
+
+/* ---- One way back (src/components/WayBack.astro): "Back to this lesson: press ⧉ at the top right,
+   then this lesson's tab." One line under the title of every step done in the opened tab or in
+   another app, the same words under the Open key. A thin rule at its left, like a note in the
+   margin: read, not pressed. The key it names is drawn in the words (TabsIcon.astro). ---- */
+.way-back {
+  margin: 0 0 var(--s-3);
+  max-width: var(--measure);
+}
+.player-head > .way-back {
+  padding-inline-start: var(--s-3);
+  border-inline-start: 0.3rem solid var(--line-strong);
+}
+.way-back-mark {
+  width: 1.1em;
+  height: 1.1em;
+  margin-inline-end: 0.3em;
+  vertical-align: -0.15em;
+}
+.tabs-icon {
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  margin-inline: 0.1em;
+  vertical-align: -0.3em;
+}
+
+/* ---- "Not back here? Show me how" (src/components/WayBackHow.astro): the drawing of the way back
+   on this device and its numbered lines, over the step (a dialog, src/scripts/explain.ts); without
+   JavaScript it opens under its key, every device in turn. ---- */
+.way-back-how {
   margin: 0 0 var(--s-4);
 }
-.open-how a {
-  display: inline-flex; /* alone on its line: a target, 48px tall */
-  align-items: center;
-  min-height: 2.4rem;
+.way-back-how > summary {
+  list-style: none;
+}
+.way-back-how > summary::-webkit-details-marker {
+  display: none;
+}
+.way-back-how[open] > summary {
+  transform: translateY(var(--edge));
+  box-shadow: 0 0 0 var(--_line);
+  background: var(--_bg-press);
+}
+.way-back-how[open] > .way-back-panel {
+  margin-top: var(--s-4);
+  padding-top: var(--s-4);
+  border-top: var(--bw) solid var(--line);
+}
+.way-back-title {
+  margin: 0 0 var(--s-3);
+  font-size: var(--t-h2);
+}
+.way-back-title:focus {
+  outline: none;
+}
+.way-back-device + .way-back-device {
+  margin-top: var(--s-5);
+}
+.way-back-device-name {
+  margin: 0 0 var(--s-2);
+  font-size: var(--t-lead);
+}
+/* The drawing carries its own background; a thin line, no edge: it is looked at, not pressed. */
+.way-back-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--sunken);
+}
+.way-back-lines {
+  margin: var(--s-4) 0 var(--s-3);
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-read);
+}
+.way-back-lines li {
+  margin: 0 0 var(--s-2);
+}
+.way-back-note {
+  margin: 0 0 var(--s-4);
+}
+.way-back-close {
+  position: sticky;
+  bottom: 0;
+  bottom: min(0px, calc((100vh - 24rem) * 100));
+  margin: 0;
+  padding: var(--s-3) 0 calc(var(--s-4) + env(safe-area-inset-bottom, 0px));
+  border-top: var(--bw) solid var(--line);
+  background: var(--paper);
+}
+.way-back-close .button {
+  width: 100%;
+}
+.way-back-sheet .sheet-inner {
+  padding-bottom: 0;
 }
 
 /* ---- "I did it": a tick like on a paper list ---- */
@@ -809,6 +905,10 @@ html.has-bottom-keys {
   .open-back {
     margin-top: var(--s-1);
   }
+  .player-head > .way-back {
+    margin-bottom: var(--s-2);
+    line-height: 1.4;
+  }
   /* Back / Next: 64px keys in a bar no taller than 80px. A long "I did it, next" takes two lines
      inside its key; Back keeps only its arrow when even that does not fit (squeeze.ts). */
   .player-nav {
@@ -916,6 +1016,30 @@ html.has-bottom-keys {
     justify-content: flex-end;
   }
   .explain-sheet .explain-close .button {
+    width: auto;
+    min-width: 20rem;
+  }
+  /* "Show me how" too: the drawing next to its lines. */
+  .way-back-sheet {
+    max-width: 58rem;
+  }
+  .way-back-sheet .way-back-device {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: var(--s-6);
+    align-items: start;
+  }
+  .way-back-sheet .way-back-lines {
+    margin-top: 0;
+  }
+  .way-back-sheet .way-back-note {
+    grid-column: 2;
+  }
+  .way-back-sheet .way-back-close {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .way-back-sheet .way-back-close .button {
     width: auto;
     min-width: 20rem;
   }
