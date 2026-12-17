@@ -64,7 +64,7 @@ try:
         again: Paspauskite recepto pavadinimą rezultatų sąraše.
         hint: Pirmasis rezultatas pažymėtas Remiama. Paspauskite vieną iš dviejų žemiau.
   done:
-    text: Radote receptą ir praleidote reklamą. Savo įrenginyje viskas vyksta taip pat.
+    text: 'Radote receptą ir praleidote reklamą. Dabar tikrai: savo naršyklėje susiraskite receptą, kurį norėtumėte pasigaminti.'
     show: page
 
 check:
