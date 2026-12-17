@@ -50,6 +50,19 @@ the browser and its version (Settings, About):
   iPhone close the new tab and show the lesson; Samsung Internet is not verified
   ([LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). Is its tabs key where the line says
   (Samsung Internet keeps it at the bottom)? Put the answers in that table.
+- **Samsung Internet: where is the tabs button?** On a Samsung phone, in Samsung Internet: lesson
+  1, **Open gmail.com**, then back to the lesson and **I did it, next**. Step 2 says "Switch to the
+  Gmail tab: press ② and choose Gmail". Does the tester find the tabs button (Samsung Internet
+  keeps it in the bar at the bottom, not at the top right as Chrome does), the Gmail tab in its
+  list, and the lesson's tab on the way back? Note where the button is and what it looks like (a
+  square with a number, or two squares).
+- **How long does the text-message notice stay?** Lesson 1, step 7 (and lesson 18, step 2): the
+  6-digit code arrives by text message, and the step says to read it in the notice at the top of
+  the screen without opening it. On Android and on an iPhone: how many seconds does the notice
+  stay, can the tester read and type the six digits before it goes, and when it has gone, do they
+  find it again (Android: swipe down from the top; iPhone: swipe down from the top left)? If they
+  open the message by mistake, does the line under the step ("If you opened another app: …") get
+  them back to the browser?
 - **Does the site's own app open instead?** With the Gmail app installed, lesson 1 **Open
   gmail.com**; with the ChatGPT app installed, lesson 5 **Open chatgpt.com**. On Android and on an
   iPhone: does the website open in the new tab, or the app? If the app: what does the learner see
