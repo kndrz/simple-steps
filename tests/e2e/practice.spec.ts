@@ -57,7 +57,11 @@ for (const path of tries) {
       }
       await expect(feedback(page)).toContainText(await says(page, 'done'));
       const restart = page.getByRole('button', { name: t('practice.restart') });
-      await expect(restart).toBeFocused();
+      await expect(restart).toBeVisible();
+      // The focus goes to what comes next: the step's "Open …" key, now under "Practice finished"
+      // (tests/e2e/way-back.spec.ts), else "Practise again".
+      const open = page.locator('[data-try-open] [data-open]');
+      await expect((await open.count()) ? open : restart).toBeFocused();
       await expect(page.getByRole('button', { name: t('practice.hint') })).toBeHidden();
 
       await restart.click();
@@ -190,7 +194,9 @@ for (const path of tries) {
         }
         await expect(feedback(page)).toContainText(await says(page, `right-${i}`));
       }
-      await expect(page.getByRole('button', { name: t('practice.restart') })).toBeFocused();
+      // Then on to what comes next: the step's "Open …" key when it has one, else "Practise again".
+      const open = page.locator('[data-try-open] [data-open]');
+      await expect((await open.count()) ? open : page.getByRole('button', { name: t('practice.restart') })).toBeFocused();
     });
 
     test('practising sends nothing and stores nothing', async ({ page }) => {

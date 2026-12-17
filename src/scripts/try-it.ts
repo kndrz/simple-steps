@@ -46,6 +46,15 @@ function setUp(root: HTMLElement) {
   const hintKey = root.querySelector<HTMLButtonElement>('[data-try-hint]');
   const restartKey = root.querySelector<HTMLButtonElement>('[data-try-restart]');
   if (!data || !screen || !texts || !count || !feedback || !ask || !form || !input || !typeAsk || !hintKey || !restartKey) return;
+  /**
+   * The step's "Open chatgpt.com" key (src/components/OpenKey.astro) waits under the step's text.
+   * When the practice is finished it moves under "Practice finished." (`[data-try-open]`), in sight
+   * above Back / Next and with the focus: the done text says to press it. "Practise again" puts it back.
+   */
+  const openSite = document.querySelector<HTMLElement>('.player-body [data-open-site]');
+  const openSpot = root.querySelector<HTMLElement>('[data-try-open]');
+  const openHome = document.createComment('open key');
+  openSite?.before(openHome);
 
   const parts = () => [...screen.querySelectorAll<HTMLElement>('[data-part]')];
   /** Switch rows (settings): on or off now, and as practice.yaml set them. */
@@ -136,6 +145,11 @@ function setUp(root: HTMLElement) {
     else if (current) {
       ask!.focus({ preventScroll: true });
       reveal(ask!, ask!);
+    } else if (openSite && openSpot) {
+      openSpot.append(openSite);
+      openSpot.hidden = false;
+      openSite.querySelector<HTMLElement>('[data-open]')?.focus({ preventScroll: true });
+      reveal(feedback!, openSpot);
     } else restartKey!.focus();
   }
 
@@ -221,6 +235,10 @@ function setUp(root: HTMLElement) {
     typed.clear();
     for (const [p, on] of initial) switches.set(p, on);
     feedback!.replaceChildren();
+    if (openSite && openSpot && !openSpot.hidden) {
+      openHome.after(openSite);
+      openSpot.hidden = true;
+    }
     present(false);
     ask!.focus();
   });

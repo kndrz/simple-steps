@@ -489,6 +489,14 @@
 .try-keys {
   margin-bottom: 0;
 }
+/* Practice finished: the step's "Open …" key under the done words, the real thing next (src/scripts/try-it.ts). */
+.try-open {
+  margin: 0 0 var(--s-3);
+}
+.try-open .open-site {
+  margin: 0;
+}
+
 .try-says {
   display: flex;
   gap: var(--s-3);

@@ -82,6 +82,9 @@ const data = {
 
   <div class="try-panel" data-try-panel>
     <div class="try-feedback" role="status" data-try-feedback></div>
+    {/* When the practice is finished, the step's "Open …" key moves in here, under "Practice finished.",
+         in sight above Back / Next: the real thing is the next thing to press (src/scripts/try-it.ts). */}
+    <div class="try-open" data-try-open hidden></div>
     <form class="try-type" data-try-type hidden>
       <label class="try-type-ask" for="try-input" lang={labelLang} data-try-type-ask>{t('practice.typeHere')}</label>
       <input
