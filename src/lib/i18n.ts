@@ -35,6 +35,18 @@ export function deviceList(lang: string, platforms: readonly string[], config: S
 }
 
 /**
+ * The tab's name of a step page (locales › player.tabTitle, "Ir aš moku · 3/8 Susikurkite el. pašto
+ * dėžutę"): the site's name first, then the step and the lesson, so the lesson's tab is the one
+ * with the site's name in a list of tabs (docs/DESIGN.md, "Lesson player"). The step pages and the
+ * device question a step without a device shows (lesson 0's way back) use it; the layout adds
+ * nothing after it (`bareTitle`).
+ */
+export function stepTabTitle(lang: string, place: { n: number; total: number }, lesson: string, config: SiteConfig = loadConfig()): string {
+  const site = config.siteName[lang] ?? config.siteName[config.defaultLocale] ?? '';
+  return makeT(lang, config)('player.tabTitle', { site, n: place.n, total: place.total, lesson });
+}
+
+/**
  * Subtrees of the UI strings for a page's client script (e.g. ["save", "progress"]),
  * default language first, then the page's language on top.
  */

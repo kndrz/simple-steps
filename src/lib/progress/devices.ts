@@ -220,6 +220,19 @@ export function stepOn(variants: Variants, device: string, n: number): number {
   return list.find((m) => m >= from && m <= to) ?? nearestStep(list, n);
 }
 
+/**
+ * Where a step without a device stands for the learner, as "n of total" (the device question at
+ * /lessons/<id>/<n>/, src/components/DeviceQuestion.astro): its place among the steps of the first
+ * device that has it, else of the lesson's first device (its own version of the step, stepOn).
+ * Lesson 0's /8/, /9/ and /10/ are each 8 of 8.
+ */
+export function questionPlace(variants: Variants, n: number): { n: number; total: number } {
+  const lists = Object.entries(variants);
+  const [device, list = []] = lists.find(([, l]) => l.includes(n)) ?? lists[0] ?? [];
+  const at = device === undefined ? -1 : list.indexOf(stepOn(variants, device, n));
+  return { n: at < 0 ? n : at + 1, total: list.length || n };
+}
+
 /** The lists a page hands its script (`data-variants`), or undefined when there are none or they are not valid. */
 export function parseVariants(text: string | undefined): Variants | undefined {
   if (!text) return undefined;

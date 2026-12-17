@@ -10,9 +10,10 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { type AwayStep, unplacedSteps, wayBackLines } from '../../src/lib/come-back';
 import { loadConfig } from '../../src/lib/config';
+import { stepTabTitle } from '../../src/lib/i18n';
 import { type CheckContext, checkLesson, drawingNumbers, numberRefs } from '../../src/lib/lesson-check';
 import { backFamily, BACK_FAMILIES } from '../../src/lib/open-link';
-import { variantsOf } from '../../src/lib/progress/devices';
+import { questionPlace, variantsOf } from '../../src/lib/progress/devices';
 import { type Lesson, lessonSchema } from '../../src/lib/schema';
 
 const config = loadConfig();
@@ -223,7 +224,26 @@ describe('the words of the way back', () => {
 
   it('the player uses the tab name, and no " – site" after it', () => {
     const player = readFileSync('src/components/Player.astro', 'utf8');
-    expect(player).toContain("t('player.tabTitle'");
+    expect(player).toContain('stepTabTitle(lang, { n: position, total }');
     expect(player).toMatch(/title=\{tabTitle\}\s+bareTitle/);
+  });
+
+  it("the device question on a step's address is named like the step: lesson 0's /8/ is 8 of 8", () => {
+    for (const lang of config.locales) {
+      const name = config.siteName[lang] ?? config.siteName[config.defaultLocale]!;
+      const title = stepTabTitle(lang, { n: 8, total: 8 }, 'Lesson');
+      expect(title.startsWith(`${name} `), title).toBe(true);
+      expect(title).toMatch(/ 8\/8 Lesson$/);
+    }
+    // Lesson 0: steps 1 to 7 for every device, then one way back per device (8, 9, 10).
+    const variants = { android: [1, 2, 3, 4, 5, 6, 7, 8], iphone: [1, 2, 3, 4, 5, 6, 7, 9], windows: [1, 2, 3, 4, 5, 6, 7, 10] };
+    for (const n of [8, 9, 10]) expect(questionPlace(variants, n), String(n)).toEqual({ n: 8, total: 8 });
+    // A lesson for some devices asks on every step's address: the count of the device that has the step.
+    expect(questionPlace({ android: [1, 2, 3], iphone: [1, 4, 5, 6] }, 2)).toEqual({ n: 2, total: 3 });
+    expect(questionPlace({ android: [1, 2, 3], iphone: [1, 4, 5, 6] }, 5)).toEqual({ n: 3, total: 4 });
+    const question = readFileSync('src/components/DeviceQuestion.astro', 'utf8');
+    expect(question).toContain('stepTabTitle(lang, place, title)');
+    expect(question).toMatch(/title=\{tabTitle\} bareTitle=\{Boolean\(place\)\}/);
+    expect(readFileSync('src/pages/[...lang]/lessons/[lesson]/[step].astro', 'utf8')).toContain('place={questionPlace(variants!, n)}');
   });
 });

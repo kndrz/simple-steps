@@ -292,7 +292,8 @@ word next to them is the name.
   lost (`tests/e2e/way-back.spec.ts`). Without JavaScript it opens under its key with every device.
 - **The tab's name** starts with the site and the step, "Ir aš moku · 3/8 Susikurkite el. pašto
   dėžutę" (`player.tabTitle`): in a list of tabs the lesson's tab is the one with the site's name,
-  and the number says where the learner stopped. The tab's icon is the site's own, an amber square
+  and the number says where the learner stopped. The device question on a step's address (lesson
+  0 asks it on its step about tabs) is named the same way, "Ir aš moku · 8/8 …". The tab's icon is the site's own, an amber square
   with a dark stair (`public/favicon.svg`), unlike any other site's; Chrome, Samsung Internet,
   Firefox and Safari from 26 show it (older iPhones show a letter tile, and the name does the work).
 - **Outside links in text** (a tip's link to a help page, a legal page's link to an authority)

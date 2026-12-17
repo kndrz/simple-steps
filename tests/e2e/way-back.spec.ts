@@ -194,3 +194,18 @@ test("a step's tab is named after the site and the step first, then the lesson",
   const start = t('player.tabTitle', { site, n: 2, total, lesson: '' }).trim();
   expect((await page.title()).startsWith(start), `"${await page.title()}" starts with "${start}"`).toBe(true);
 });
+
+test("the device question on a step's address is named like that step (lesson 0 asks on its way-back step)", async ({ page }) => {
+  const question = steps().find((p) => html(p).includes('data-device-question'));
+  test.skip(!question, 'no lesson asks for the device on a step');
+  await page.goto(question!);
+  const site = config.siteName[config.defaultLocale]!;
+  const n = Number(question!.match(/(\d+)\/$/)![1]);
+  // The device's own version of the step: its place on the first device's link.
+  await page.locator('[data-device-question] a').first().click();
+  const total = Number((await page.locator('.step-count').innerText()).match(/(\d+)\D*$/)![1]);
+  const place = Number((await page.locator('.step-count').innerText()).match(/(\d+)/)![1]);
+  await page.goBack();
+  const start = t('player.tabTitle', { site, n: place, total, lesson: '' }).trim();
+  expect((await page.title()).startsWith(start), `step ${n}: "${await page.title()}" starts with "${start}"`).toBe(true);
+});

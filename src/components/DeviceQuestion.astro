@@ -6,22 +6,29 @@
  * `n` when the device has it, else the device's own version of it, else the nearest step before
  * it: stepOn in src/lib/progress/devices.ts).
  * Plain links, no script, nothing stored, and not for search engines.
+ *
+ * On a step's address (`place`) the tab is named like a step's, "Ir aš moku · 8/8 Kaip veikia ši
+ * svetainė": lesson 0 asks here, in its step on switching tabs, and teaches to find the lesson's
+ * tab by the site's name (src/lib/i18n.ts › stepTabTitle).
  */
 import DevicePicker from './DevicePicker.astro';
 import Base from '../layouts/Base.astro';
 import { fill, type LocalizedLesson } from '../lib/content';
-import { makeT } from '../lib/i18n';
+import { makeT, stepTabTitle } from '../lib/i18n';
 
 interface Props {
   lesson: LocalizedLesson;
   lang: string;
   links: { device: string; href: string }[];
+  /** The step this address is, for the learner (questionPlace); left out on the print sheet's address. */
+  place?: { n: number; total: number };
 }
-const { lesson, lang, links } = Astro.props;
+const { lesson, lang, links, place } = Astro.props;
 const t = makeT(lang);
 const title = fill(lesson.data.title, lesson.lang, lesson.source);
+const tabTitle = place ? stepTabTitle(lang, place, title) : `${t('devices.title')} (${title})`;
 ---
-<Base lang={lang} title={`${t('devices.title')} (${title})`} noindex status={lesson.data.status}>
+<Base lang={lang} title={tabTitle} bareTitle={Boolean(place)} noindex status={lesson.data.status}>
   <div class="device-question" data-device-question={lesson.slug}>
     <p class="lesson-name" lang={lesson.fallback ? lesson.lang : undefined}>{title}</p>
     <h1>{t('devices.title')}</h1>
