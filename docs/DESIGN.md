@@ -323,7 +323,8 @@ never stored, so a shared link or a bookmark opens the same steps for anyone.
   print sheet says "Steps for: iPhone" and numbers its steps 1 to 5.
 - **A step address without a device** (`/lessons/<id>/4/`, an old link, or `/print/`): the same
   question on a page of its own ("Which device do you have?", the lesson's name above it), whose
-  links open that step (or the nearest earlier one) on the chosen device. Plain links: it works
+  links open that step on the chosen device: the step itself, the device's own version of it (lesson
+  0's new tab: step 8 on Android, 9 on an iPhone), else the nearest earlier one. Plain links: it works
   without JavaScript.
 - **Lists, home, "My progress", the progress card:** "Continue from step n", "n of total" and Done
   count the learner's device. When the finished steps cannot tell which device (only common steps

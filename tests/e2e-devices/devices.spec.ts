@@ -74,8 +74,8 @@ for (const javaScriptEnabled of [true, false]) {
       const links = page.locator('[data-device-choices] a');
       await expect(links).toHaveText([t('platforms.android.long'), t('platforms.iphone.long')]);
       await expect(page.locator('[data-here]')).toHaveCount(0);
-      // Android has no step 4: the nearest step before it.
-      await expect(links.nth(0)).toHaveAttribute('href', `${config.basePath}${lesson}android/3/`);
+      // Android has no step 4 (iPhone only): Android's own version of it, step 5 (Android only).
+      await expect(links.nth(0)).toHaveAttribute('href', `${config.basePath}${lesson}android/5/`);
       await expect(links.nth(1)).toHaveAttribute('href', `${config.basePath}${lesson}iphone/4/`);
       await page.goto(`${lesson}6/`);
       await expect(links.nth(0)).toHaveAttribute('href', `${config.basePath}${lesson}android/6/`);

@@ -440,7 +440,7 @@ steps:
   | `/lessons/<id>/iphone/` | the first page for an iPhone: its steps, "Steps for: iPhone" |
   | `/lessons/<id>/iphone/6/` | step 6 of the lesson on an iPhone: the number stays the step's place in the lesson |
   | `/lessons/<id>/iphone/done/`, `/iphone/print/` | the end and the print sheet for an iPhone |
-  | `/lessons/<id>/4/`, `/lessons/<id>/print/` | the device question again; its links open that step (or the nearest earlier one) on each device |
+  | `/lessons/<id>/4/`, `/lessons/<id>/print/` | the device question again; its links open that step on each device: the step itself, or the device's own version of it (written once per device, `only:`), else the nearest earlier one |
 
   `/lessons/<id>/android/4/` does not exist (step 4 is for iPhone only). A
   `[link to a step](lesson:<id>/4)` opens the question, so link to the lesson rather than a step of it.

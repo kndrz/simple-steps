@@ -3,7 +3,8 @@
  * The address of a step (or of the print sheet) of a lesson with steps per device, without a
  * device in it: /lessons/<id>/<n>/, /lessons/<id>/print/. Such links never break when a lesson
  * gets steps per device; this page asks for the device and leads to the same place on it (step
- * `n` when the device has it, else the nearest step before it, src/lib/progress/devices.ts).
+ * `n` when the device has it, else the device's own version of it, else the nearest step before
+ * it: stepOn in src/lib/progress/devices.ts).
  * Plain links, no script, nothing stored, and not for search engines.
  */
 import DevicePicker from './DevicePicker.astro';
