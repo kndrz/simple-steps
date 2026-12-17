@@ -18,6 +18,7 @@ import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 import { parse, stringify } from 'yaml';
+import { keepFingerprints, SHOWN_LESSON } from './lib/fingerprint.ts';
 import { Capture } from './lib/session.ts';
 
 const args = process.argv.slice(2);
@@ -126,6 +127,8 @@ try {
     });
     try {
       await mod.default(cap);
+      // Lesson 0 shows this site itself: keep what its pages looked like (tests/e2e/capture-fresh.spec.ts).
+      if (id === SHOWN_LESSON) keepFingerprints(site.env.ASTRO_OUT_DIR ?? 'dist', lang, config.defaultLocale);
     } catch (err) {
       failed = true;
       console.error(`  FAILED: ${err instanceof Error ? err.message : err}`);
