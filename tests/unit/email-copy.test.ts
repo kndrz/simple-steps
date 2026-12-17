@@ -31,7 +31,8 @@ describe('emailCopyHtml', () => {
   it('fills the address into the key name; the key waits hidden for the script', () => {
     expect(html).toContain('aria-label="Copy a@example.org"');
     expect(html).toMatch(/<button [^>]*\shidden>/);
-    expect(html).toContain('role="status"');
+    expect(html).toContain('aria-live="polite"');
+    expect(html).not.toContain('role="status"');
   });
 
   it('knows a plain address from anything else', () => {

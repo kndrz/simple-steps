@@ -58,7 +58,8 @@ export function isEmailAddress(text: string): boolean {
 
 /**
  * The address with its key, inline (it can stand inside a sentence): the mailto: link, the hidden
- * key (shown by the script) and a quiet status line for screen readers. The line under it is
+ * key (shown by the script) and a quiet line for screen readers (aria-live, no role=status: the
+ * footer is on every page, and a page's own status line stays the only one). The line under it is
  * `emailHintHtml`, placed after the sentence or block the address is in.
  */
 export function emailCopyHtml(address: string, words: EmailWords): string {
@@ -69,7 +70,7 @@ export function emailCopyHtml(address: string, words: EmailWords): string {
     `<a class="email-address" href="mailto:${a}">${a}</a> ` +
     `<button type="button" class="button button-secondary button-small email-copy-button" data-copy-email="${a}" aria-label="${name}" data-copy="${escapeHtml(words.copy)}" data-copied="${escapeHtml(words.copied)}" data-copied-say="${escapeHtml(words.copiedSay)}" data-failed="${escapeHtml(words.failed)}" hidden>` +
     `${COPY_ICON}${DONE_ICON}<span class="email-copy-label">${escapeHtml(words.copy)}</span></button>` +
-    `<span class="email-copy-status" role="status" data-email-status></span>` +
+    `<span class="email-copy-status" aria-live="polite" data-email-status></span>` +
     `</span>`
   );
 }
