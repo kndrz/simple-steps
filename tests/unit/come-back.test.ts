@@ -122,6 +122,14 @@ describe('the real lessons', () => {
       expect(missed).toEqual([]);
     });
 
+    it(`${lang}: one step teaches the way back, and its lesson shows no card`, () => {
+      const homes = lessons.flatMap((l) => l.data.steps.flatMap((s, i) => (s.comeBack ? [`${l.id}/${i + 1}`] : [])));
+      expect(homes).toHaveLength(1);
+      const home = lessons.find((l) => l.data.steps.some((s) => s.comeBack))!;
+      expect(home.data.steps.find((s) => s.comeBack)?.kind).toBe('do');
+      expect(comeBackStep(home.data.steps, true)).toBeUndefined();
+    });
+
     it(`${lang}: the lessons from the review show the card on their first step to do`, () => {
       const first = (id: string) => {
         const l = lessons.find((x) => x.id === id);
