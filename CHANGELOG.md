@@ -292,6 +292,20 @@ forks should read **Changed** and **Removed** before pulling).
   English: copied, the rules that read them say nothing in another language. docs/FORKING.md step 2
   and docs/TRANSLATING.md › "The site's own words" say what to write, with examples; that section
   now names every group of `locales/<lang>.json` (a unit test holds it to them).
+- **Back is never a way back; "Tab gone? Open Google again" (review round 7).** On a phone, Back
+  on the first page of a tab the Open key opened closes that tab, and the next steps said "switch
+  to the Google tab" with no key to open it again. `open.shortcut.android|iphone` is removed (no
+  line names Back; a unit test holds every locale to it), lesson 0's Android and iPhone steps and
+  drawings drop Back (renumbered: the app switcher is 4 and 5), and the site's line on every step
+  after an Open key ends with a link that opens the key's address in a new tab once more (new
+  string `wayBack.site.reopen`, "Tab gone? Open {site} again"; after the step's text on 568px
+  phones). Forks: translate `wayBack.site.reopen`, drop `open.shortcut` and `wayBack.how.*.6`
+  (android `.5`) from your locale, and re-mark lesson 0.
+- **Word lists: one English word left in a translated list is an error now**, and so is a list
+  of one word. A word your language shares with the English list on purpose (sms) goes in the new
+  `meta.sameWords` (`new-locale --same-words "sms"`, docs/FORKING.md step 2). Forks: add
+  `"sameWords": ""` (or your shared words) to `meta` in `locales/<lang>.json`, then run
+  `npm run lessons:check`.
 - **`check-dist` fails on an email address written as plain text** in a built page (not in the Copy
   key's markup); made-up addresses (`name@example.org`) stay fine.
 - **The fork test never skips in upstream's own CI** (`GITHUB_REPOSITORY` is upstream's), whatever
