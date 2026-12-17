@@ -95,7 +95,8 @@ const comeBack = comeBackStep(learnerSteps, isHome) === position;
  * its text how to come back from one, once the step has said what to do. Under the text of such a
  * step (and of the Open key's), "Show me how to switch tabs" opens the drawing of the way on this
  * device, over the step: the learner stays on the lesson's page. Back is never named as a way back:
- * on a phone it closes the tab the key opened (docs/LESSONS.md, "Doing it on the same device").
+ * on a phone it closes the tab the key opened (docs/LESSONS.md, "Doing it on the same device"), so
+ * the site's line ends with "Tab gone? Open Google again", the key's address in a new tab.
  */
 const open = openLink(step.open);
 /** The device of the address, else the computer for a lesson for computers only (its words fit every screen it is read on). */
@@ -161,7 +162,7 @@ const tabTitle = stepTabTitle(lang, { n: position, total }, f(lesson.data.title)
           )
         }
         {/* Both ways between the tabs, under the title: read before the learner goes to the site's tab. */}
-        {wayBack?.site !== undefined && <WayBack kind="site" site={wayBack.site} lang={lang} labelLang={labelLang} family={family} />}
+        {wayBack?.site !== undefined && <WayBack kind="site" site={wayBack.site} reopen={wayBack.url} lang={lang} labelLang={labelLang} family={family} />}
       </div>
 
       {

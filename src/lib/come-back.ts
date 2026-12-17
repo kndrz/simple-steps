@@ -23,6 +23,12 @@
  */
 import { siteNameOf } from './open-link.ts';
 
+/** The address an `open:` field opens (its `url:`), when it is a web address; else undefined. */
+function openedUrl(open: unknown): string | undefined {
+  const url = typeof open === 'string' ? open : open && typeof open === 'object' ? (open as { url?: unknown }).url : undefined;
+  return typeof url === 'string' && URL.canParse(url) ? url : undefined;
+}
+
 /** Made-up and reserved names (RFC 2606, 6761): practice screens use them; nobody can be sent there. */
 const NOT_REAL = /\.(example|test|invalid|localhost)$/;
 
@@ -86,7 +92,9 @@ export function comeBackStep(steps: readonly AwayStep[], isHome = false): number
  * - `site`: the step goes on in the tab the "Open …" key opened, while the learner reads it here,
  *   in the lesson's tab. Under its title, both ways: "Switch to the Gmail tab: press ② and choose
  *   it. Come back the same way: choose this lesson." (`site` is the site's name, open-link.ts ›
- *   siteNameOf.) Back would walk through the site's pages, not reach the lesson: the tabs always work.
+ *   siteNameOf.) The tabs are the one way back: Back walks through the site's pages, and on a phone
+ *   Back on the site's first page closes its tab. That is why the line ends with "Tab gone? Open
+ *   Google again" (`url`, the key's address): it opens the site in a new tab once more.
  * - `app`: the step sends the learner to another app (`away:`). After its text, once the step has
  *   said what to do there: "If you opened another app: swipe up …, then press the browser."
  * A step with `away: notice` has both: it goes on in the site's tab, and a code arrives in a notice
@@ -95,6 +103,8 @@ export function comeBackStep(steps: readonly AwayStep[], isHome = false): number
  */
 export interface StepWayBack {
   site?: string;
+  /** With `site`: the address the "Open …" key opened, for "Tab gone? Open Google again". */
+  url?: string;
   app?: true;
 }
 
@@ -103,7 +113,8 @@ export interface StepWayBack {
  * steps' data, the same in every language, so no lesson has to switch it on:
  * - the step with the "Open …" key has its way back under the key (src/components/OpenKey.astro);
  * - from there on, every step to do that is not on this website (goesAway: a picture of the site,
- *   another site or an app) goes on in the opened tab: `site`, the name of the key's site;
+ *   another site or an app) goes on in the opened tab: `site`, the name of the key's site, and
+ *   `url`, the key's address (when it is one);
  * - the site's part is over at the first step to do on this website again (its own picture, a Try
  *   it screen): no line from there until the next "Open …" key;
  * - a step with `away: true` is in another app: `app` only, wherever it stands (the site's part goes
@@ -116,20 +127,25 @@ export interface StepWayBack {
  */
 export function wayBackLines(steps: readonly AwayStep[], isHome = false): (StepWayBack | undefined)[] {
   let site: string | undefined;
+  let url: string | undefined;
+  /** The site's line: its name, and the key's address when there is one. */
+  const siteLine = (more: { app?: true } = {}): StepWayBack => ({ site, ...(url ? { url } : {}), ...more });
   return steps.map((s) => {
     if (isHome) return undefined;
     if (s.open !== undefined) {
       site = siteNameOf(s.open) ?? '';
+      url = openedUrl(s.open);
       return undefined;
     }
     if (s.kind !== 'do') return undefined;
     if (s.away === true) return { app: true };
-    if (s.away === 'notice') return site === undefined ? { app: true } : { site, app: true };
+    if (s.away === 'notice') return site === undefined ? { app: true } : siteLine({ app: true });
     if (!goesAway(s)) {
       site = undefined;
+      url = undefined;
       return undefined;
     }
-    return site === undefined ? undefined : { site };
+    return site === undefined ? undefined : siteLine();
   });
 }
 

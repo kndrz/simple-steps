@@ -171,7 +171,8 @@
       "any": "choose it among the browser's tabs. Come back the same way: choose this lesson.",
       "android": "press {icon} and choose it. Come back the same way: choose this lesson.",
       "iphone": "press {icon}, “All Tabs”, and choose it. Come back the same way: choose this lesson.",
-      "computer": "press its tab at the top of the window. Come back the same way: press this lesson's tab."
+      "computer": "press its tab at the top of the window. Come back the same way: press this lesson's tab.",
+      "reopen": "Tab gone? Open {site} again"
     },
     "app": {
       "label": "If you opened another app:",

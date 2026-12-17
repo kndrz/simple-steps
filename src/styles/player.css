@@ -452,6 +452,13 @@ html.has-bottom-keys {
   padding-inline-start: var(--s-3);
   border-inline-start: 0.3rem solid var(--line-strong);
 }
+/* "Tab gone? Open Google again": the site's line ends with a plain link (not a key: the Open key was
+   the step before), big enough to press, the same arrow out of a box as the Open key. */
+.way-back .reopen {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
 .tabs-icon {
   display: inline-block;
   width: 1.3em;

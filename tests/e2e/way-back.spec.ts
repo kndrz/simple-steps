@@ -1,9 +1,10 @@
 /**
  * Between the lesson and the site (docs/LESSONS.md "Doing it on the same device", docs/DESIGN.md
- * "Lesson player"). The "Open …" key opens the website in a new tab; Back only closes that tab
- * right after opening. Every step that goes on in that tab is read here and done there, so its
- * first line, under its title, says both ways by the tabs, with the site's name: "Switch to the
- * Google tab: press ⧉ and choose it. Come back the same way: choose this lesson."
+ * "Lesson player"). The "Open …" key opens the website in a new tab; on a phone, Back on its first
+ * page closes that tab, so Back is never a way back. Every step that goes on in that tab is read
+ * here and done there, so its first line, under its title, says both ways by the tabs, with the
+ * site's name: "Switch to the Google tab: press ⧉ and choose it. Come back the same way: choose
+ * this lesson." It ends with "Tab gone? Open Google again": the key's address, in a new tab.
  * (src/components/WayBack.astro, src/lib/come-back.ts › wayBackLines). A step that involves another
  * app says first what to do, then "If you opened another app: …". "Show me how to switch tabs"
  * opens the drawing of the way over the step: the lesson's address stays.
@@ -102,6 +103,15 @@ test("every step after an Open key that goes on in the site's tab says first how
     for (const f of first[2] ? [first[2]] : ['any', ...Object.keys(agents)]) {
       if (!words.includes(plain(t(`wayBack.site.${f}`, { site: want.site })))) misses.push(`${p}: no ${f} way in "${words}"`);
     }
+    // The tab is gone (Back closed it): the line ends with a link that opens the key's site again, in a new tab.
+    const reopen = first[3]!.match(/<a class="reopen" href="([^"]*)" target="([^"]*)"[^>]*>([\s\S]*?)<\/a>\s*$/);
+    if (!reopen) misses.push(`${p}: the line does not end with "${t('wayBack.site.reopen', { site: want.site })}"`);
+    else {
+      if (decode(reopen[1]!) !== want.url) misses.push(`${p}: "open again" goes to ${reopen[1]}, not the Open key's ${want.url}`);
+      if (reopen[2] !== '_blank') misses.push(`${p}: "open again" opens in ${reopen[2]}, not a new tab`);
+      if (!plain(reopen[3]!).startsWith(t('wayBack.site.reopen', { site: want.site })))
+        misses.push(`${p}: "open again" says "${plain(reopen[3]!)}"`);
+    }
   }
   expect(misses).toEqual([]);
   expect(checked.length, 'lessons 1 and 5 go on in the tabs their keys open').toBeGreaterThan(0);
@@ -150,6 +160,14 @@ test('open, two pages further in the new tab, back to the lesson: its next step 
     // Above the picture and the text: read before the learner goes to the other tab.
     const box = (await line.boundingBox())!;
     expect(box.y + box.height, family).toBeLessThanOrEqual((await page.locator('.step-text').boundingBox())!.y + 1);
+    // Back on the site's first page closed its tab (a phone does): "Tab gone? Open … again" opens it once more.
+    await site.close();
+    const again = line.getByRole('link', { name: t('wayBack.site.reopen', { site: name }) });
+    await expect(again, family).toBeVisible();
+    const [reopened] = await Promise.all([context.waitForEvent('page'), again.click()]);
+    await reopened.waitForLoadState();
+    expect(reopened.url(), family).toBe(opened);
+    expect(page.url(), `${family}: the lesson keeps its tab`).toBe(lesson);
     await context.close();
   }
 });

@@ -171,7 +171,8 @@
       "any": "pasirinkite jį tarp naršyklės skirtukų. Grįžkite taip pat – pasirinkite šią pamoką.",
       "android": "paspauskite {icon} ir pasirinkite jį. Grįžkite taip pat – pasirinkite šią pamoką.",
       "iphone": "paspauskite {icon}, „Visi skirtukai“ ir jį. Grįžkite taip pat – į šią pamoką.",
-      "computer": "paspauskite jį lango viršuje. Grįžkite taip pat – paspauskite šios pamokos skirtuką."
+      "computer": "paspauskite jį lango viršuje. Grįžkite taip pat – paspauskite šios pamokos skirtuką.",
+      "reopen": "Skirtuko nebėra? Atidaryti „{site}“ dar kartą"
     },
     "app": {
       "label": "Jei atidarėte kitą programėlę:",

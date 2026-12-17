@@ -213,7 +213,7 @@ test('text is at least 20px on every main screen', async ({ page }) => {
 
 test('everything pressable is at least 48px tall and wide', async ({ page }) => {
   const pressable =
-    '.button, .nav-list a, .footer-links a, .lang-switch a, .brand, .choice, .cover-group a, .cover-level a, .level-title a, .zoom-link, .tick, .link-list a, .lesson-card, .who-tile, .picture-option, summary';
+    '.button, .reopen, .nav-list a, .footer-links a, .lang-switch a, .brand, .choice, .cover-group a, .cover-level a, .level-title a, .zoom-link, .tick, .link-list a, .lesson-card, .who-tile, .picture-option, summary';
   let seen = 0;
   const measure = async (where: string) => {
     const boxes = await page.evaluate(

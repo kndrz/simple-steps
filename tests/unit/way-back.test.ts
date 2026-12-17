@@ -45,15 +45,19 @@ const read = (more: Partial<AwayStep> = {}): AwayStep => ({
   ...more,
 });
 
-const tab = { site: 'gmail.com' };
+const tab = { site: 'gmail.com', url: 'https://gmail.com' };
 
 describe('which steps say how to switch to the site and back', () => {
   it("after the Open key, every step to do on another site or app goes on in that tab: the line names the key's site", () => {
     expect(wayBackLines([open(), site(), site({ image: { src: 'media/shared/email/terms-agree.svg' } })])).toEqual([undefined, tab, tab]);
     // The site's name: open: {name:}, else the address on the key.
-    expect(wayBackLines([open({ open: { url: 'https://gmail.com', name: 'Google' } }), site()])).toEqual([undefined, { site: 'Google' }]);
+    expect(wayBackLines([open({ open: { url: 'https://gmail.com', name: 'Google' } }), site()])).toEqual([
+      undefined,
+      { site: 'Google', url: 'https://gmail.com' },
+    ]);
     expect(wayBackLines([open({ open: { url: 'https://lt.wikipedia.org', label: 'wikipedia.org' } }), site()])[1]).toEqual({
       site: 'wikipedia.org',
+      url: 'https://lt.wikipedia.org',
     });
   });
 
@@ -69,7 +73,7 @@ describe('which steps say how to switch to the site and back', () => {
       undefined,
       undefined,
       undefined,
-      { site: 'chatgpt.com' },
+      { site: 'chatgpt.com', url: 'https://chatgpt.com' },
     ]);
   });
 
@@ -192,17 +196,26 @@ describe('the real lessons', () => {
       };
       // Owner's real-user feedback (review round 5): after a few pages in the new tab, Back stays
       // there. Review round 6: the learner reads the step here, so the line says how to get there too.
-      const google = lines('01-email')?.[1]?.site;
+      // Back may close that tab on a phone: each line carries the key's address, for "Tab gone? Open … again".
+      const google = { site: lines('01-email')?.[1]?.site, url: lines('01-email')?.[1]?.url };
       expect(lines('01-email') ?? []).toEqual(
-        lines('01-email') ? [undefined, ...Array(5).fill({ site: google }), { site: google, app: true }, { site: google }] : [],
+        lines('01-email') ? [undefined, ...Array(5).fill(google), { ...google, app: true }, google] : [],
       );
-      const chat = lines('05-first-ai-question')?.[1]?.site;
-      expect(lines('05-first-ai-question') ?? []).toEqual(
-        lines('05-first-ai-question') ? [undefined, ...Array(4).fill({ site: chat })] : [],
-      );
+      const chat = { site: lines('05-first-ai-question')?.[1]?.site, url: lines('05-first-ai-question')?.[1]?.url };
+      expect(lines('05-first-ai-question') ?? []).toEqual(lines('05-first-ai-question') ? [undefined, ...Array(4).fill(chat)] : []);
       // The names the learner sees on the tabs (a fork's copy may name them otherwise).
       if (lang === 'lt' || lang === 'en') {
-        expect([google, chat]).toEqual(lines('01-email') ? ['Google', 'ChatGPT'] : [undefined, undefined]);
+        expect([google, chat]).toEqual(
+          lines('01-email')
+            ? [
+                { site: 'Google', url: 'https://gmail.com' },
+                { site: 'ChatGPT', url: 'https://chatgpt.com' },
+              ]
+            : [
+                { site: undefined, url: undefined },
+                { site: undefined, url: undefined },
+              ],
+        );
       }
     });
   }
@@ -236,6 +249,26 @@ describe('the words of the way back', () => {
           [...new Set(drawingNumbers(svg))].sort(),
         );
       }
+    });
+
+    it(`${lang}: the tabs are the one way back: no line names Back, and the site's line can open the site again`, () => {
+      // Back on the first page of a tab a link opened closes that tab on a phone (Chrome, Safari);
+      // the steps after the Open key then point at a tab that is gone (docs/LESSONS.md).
+      expect(at(t, 'open.shortcut'), 'open.shortcut is gone: Back is no way back').toBeUndefined();
+      const back = at(t, 'practice.parts.back') as string;
+      const names = new RegExp(`(^|[^\\p{L}])${back}([^\\p{L}]|$)|‹`, 'u');
+      const ways: [string, string][] = [];
+      const walk = (o: unknown, key: string) => {
+        if (typeof o === 'string') ways.push([key, o]);
+        else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) walk(v, `${key}.${k}`);
+      };
+      walk(t.open, 'open');
+      for (const kind of ['tab', 'site']) walk(at(t, `wayBack.${kind}`), `wayBack.${kind}`);
+      for (const f of BACK_FAMILIES) walk(at(t, `wayBack.how.${f}`), `wayBack.how.${f}`);
+      // Labels ("Back to this lesson:") are not the key; `.app` leaves the site's own app, which Back does.
+      const named = ways.filter(([key, words]) => !/\.(label|app)$/.test(key) && names.test(words)).map(([key]) => key);
+      expect(named, `these name ${back} as a way back`).toEqual([]);
+      expect(at(t, 'wayBack.site.reopen'), 'wayBack.site.reopen').toContain('{site}');
     });
 
     it(`${lang}: the line names the key and where it is; the tabs key is drawn in the words on a phone`, () => {
