@@ -358,6 +358,9 @@ forks should read **Changed** and **Removed** before pulling).
 ### Fixed
 - The English site showed notes for translators ("Adapt for your country: …") to learners in eight
   lessons.
+- `npm run setup` for a new site kept the old site's name in its other languages: a Spanish fork
+  set up as in docs/FORKING.md called its English pages "Simple Steps". A new site's other
+  languages now start from its own name (`--name-<lang>` or the question still changes each).
 - Lithuanian lessons 16 to 19 put English menu names first in places ("**Saved memories**
   (išsaugoti prisiminimai)"), and the ChatGPT and Copilot lessons said names were written in
   English: now Lithuanian first, the screen word in brackets.

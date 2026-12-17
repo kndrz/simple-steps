@@ -219,11 +219,13 @@ async function main() {
       .filter(Boolean);
     const defaultLocale = str('default') ?? langs[0];
     if (!defaultLocale) throw new Error('give at least one language (e.g. es,en)');
+    const siteId = str('id') ?? (slugify(name) || current.siteId);
+    // A new site keeps none of the old site's names: its other languages start from its own name.
+    const oldNames: Record<string, string> = siteId === current.siteId ? (current.siteName ?? {}) : {};
     const siteName: Record<string, string> = {};
     for (const lang of langs) {
       siteName[lang] =
-        localizedNames[lang] ??
-        (lang === defaultLocale ? name : await ask(`Site name in "${lang}"`, undefined, current.siteName?.[lang] ?? name));
+        localizedNames[lang] ?? (lang === defaultLocale ? name : await ask(`Site name in "${lang}"`, undefined, oldNames[lang] ?? name));
     }
     const where = str('github-pages')
       ? address({ githubPages: str('github-pages') })
@@ -291,7 +293,7 @@ async function main() {
     };
 
     const answers: SetupAnswers = {
-      siteId: str('id') ?? (slugify(name) || current.siteId),
+      siteId,
       siteName,
       ...where,
       locales: langs,

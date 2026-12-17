@@ -3,6 +3,7 @@
  * pinned copy of upstream's config (tests/fixtures/config/), not the working tree's: in a fork that
  * ran setup, site.config.yaml is the fork's own (docs/FORKING.md), and these tests still hold there.
  */
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseDocument } from 'yaml';
@@ -57,6 +58,22 @@ describe('setup', () => {
     expect(moved.allowUnverified).toBe('https://pasos.example');
     // The shipped config (the upstream site's address) gives a new site nothing.
     expect(parseConfig(applySetup(parseDocument(shipped), spain).toString()).allowUnverified).toBe(false);
+  });
+
+  it('a new site keeps none of the old names: its other languages start from its own name', () => {
+    const fixture = 'tests/fixtures/config/upstream.site.config.yaml';
+    const setup = (...args: string[]) =>
+      parseConfig(
+        execFileSync(process.execPath, ['scripts/setup.ts', '--yes', '--dry-run', '--config', fixture, ...args], {
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'pipe'],
+        }).replace(/\nsetup: [\s\S]*$|\n {2}next: [\s\S]*$/, '\n'),
+      );
+    const answers = ['--domain', 'pasos.test', '--operator-name', 'Asociación Ejemplo', '--authority', 'ES'];
+    expect(setup('--name', 'Pasos Fáciles', '--langs', 'es,en', ...answers).siteName).toEqual({ es: 'Pasos Fáciles', en: 'Pasos Fáciles' });
+    expect(setup('--name', 'Pasos Fáciles', '--name-en', 'Easy Steps', '--langs', 'es,en', ...answers).siteName.en).toBe('Easy Steps');
+    // The same site (its siteId stays): its other names stay too.
+    expect(setup('--name', 'Upstream LT', '--id', 'simple-steps', '--langs', 'lt,en', ...answers).siteName.en).toBe('Upstream EN');
   });
 
   it.each([
