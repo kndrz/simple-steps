@@ -373,6 +373,52 @@ main {
   margin-bottom: var(--s-4);
 }
 
+/* ---- Email addresses (src/lib/email-copy.ts): the address, its Copy key, the line under it ---- */
+.email-address {
+  overflow-wrap: anywhere; /* a long address breaks at 320px and with big text, never sideways */
+}
+.email-copy-button {
+  gap: 0.4em;
+  margin-inline-start: var(--s-1);
+  vertical-align: middle;
+}
+.email-done-icon,
+.email-copy[data-state='copied'] .email-copy-icon {
+  display: none;
+}
+.email-copy[data-state='copied'] .email-done-icon {
+  display: inline-block;
+  color: var(--done);
+}
+/* Said by screen readers; shown only when copying failed (then it says what to do). */
+.email-copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.email-copy[data-state='failed'] .email-copy-status {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  margin-top: var(--s-2);
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  color: var(--warn-ink);
+  font-weight: 750;
+}
+.email-hint {
+  display: block;
+  color: var(--ink-soft);
+}
+.email-block p {
+  margin-bottom: var(--s-2);
+}
+
 .lead {
   font-size: var(--t-lead);
 }

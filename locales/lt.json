@@ -323,6 +323,15 @@
     "accessibility": "Prieinamumas",
     "imprint": "Kas valdo svetainę"
   },
+  "email": {
+    "copy": "Kopijuoti",
+    "copyName": "Kopijuoti el. pašto adresą {address}",
+    "copied": "Nukopijuota",
+    "copiedSay": "Adresas nukopijuotas. Dabar įklijuokite jį savo el. pašte.",
+    "failed": "Nepavyko nukopijuoti. Pažymėkite adresą ir nukopijuokite jį patys.",
+    "hint": "Paspauskite „Kopijuoti“, tada įklijuokite adresą savo el. pašte, laukelyje „Kam“.",
+    "hintNoJs": "Pažymėkite adresą ir nukopijuokite, tada įklijuokite jį savo el. pašte, laukelyje „Kam“."
+  },
   "notFound": {
     "title": "Tokio puslapio nėra",
     "text": "Gal adrese yra klaida. Niekas nesugedo.",

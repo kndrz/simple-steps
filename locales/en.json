@@ -323,6 +323,15 @@
     "accessibility": "Accessibility",
     "imprint": "Who runs this site"
   },
+  "email": {
+    "copy": "Copy",
+    "copyName": "Copy the email address {address}",
+    "copied": "Copied",
+    "copiedSay": "Address copied. Now paste it into your own email.",
+    "failed": "That did not work. Select the address and copy it yourself.",
+    "hint": "Press “Copy”, then paste the address into the “To” box of your own email.",
+    "hintNoJs": "Select the address and copy it, then paste it into the “To” box of your own email."
+  },
   "notFound": {
     "title": "This page does not exist",
     "text": "Maybe the address has a typo. Nothing is broken.",
