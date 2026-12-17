@@ -34,6 +34,8 @@ export interface CheckContext {
   allowUnverified?: boolean;
   /** Are these two files under public/ the same, byte for byte (false when one is missing)? */
   sameFile?(a: string, b: string): boolean;
+  /** The numbers on the marks of a screenshot under public/ (capture/picture-numbers.json); left out: not checked. */
+  pictureNumbers?(publicPath: string): number[];
 }
 
 export interface LessonInput {
@@ -80,6 +82,30 @@ export function marksSpot(svg: string): boolean {
 /** Does this drawing (SVG text) show where to look or press, or say that there is nothing to press? */
 export function hasMark(svg: string): boolean {
   return marksSpot(svg) || new RegExp(`<svg\\b[^>]*\\b${NO_MARK}`).test(svg.toLowerCase());
+}
+
+/**
+ * The numbers on a drawing's marks: a number in a marker-coloured circle. A number in a white
+ * circle is part of what is drawn (the numbered lines of a recipe), not a mark.
+ */
+export function drawingNumbers(svg: string): number[] {
+  const found = [...svg.matchAll(/<circle\b([^>]*)\/>\s*<text\b[^>]*>\s*(\d{1,2})\s*<\/text>/gi)]
+    .filter((m) => new RegExp(`\\bfill="${MARK_COLOURS[0]}"`, 'i').test(m[1] ?? ''))
+    .map((m) => Number(m[2]));
+  return [...new Set(found)].sort((a, b) => a - b);
+}
+
+/**
+ * The numbers a text points at: `pointed`, written after a thing, "(2)", "(1, 2)", "(1 and 2)";
+ * `listed`, the items of a numbered list ("1. They hurry you."), one per number of the picture.
+ */
+export function numberRefs(text: string): { pointed: number[]; listed: number[] } {
+  const pointed = [...text.matchAll(/\((\d{1,2}(?:\s*(?:,|–|\p{L}{1,4})\s*\d{1,2})*)\)/gu)].flatMap((m) =>
+    (m[1]?.match(/\d+/g) ?? []).map(Number),
+  );
+  const listed = [...text.matchAll(/^\s*(\d{1,2})[.)]\s/gm)].map((m) => Number(m[1]));
+  const tidy = (ns: number[]) => [...new Set(ns)].sort((a, b) => a - b);
+  return { pointed: tidy(pointed), listed: tidy(listed) };
 }
 
 /** Links a lesson may contain: web addresses, email, phone, and the site's own lessons and pages. */
@@ -415,6 +441,10 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     const drawing = step.image?.src.endsWith('.svg') ? ctx.read(step.image.src) : undefined;
     checkKind(step, { at, tryHere, drawing }, add);
     checkAway(step, at, add);
+    const picture = step.image?.src ?? step.video?.poster;
+    const numbers =
+      drawing !== undefined ? drawingNumbers(drawing) : picture && !picture.endsWith('.svg') ? ctx.pictureNumbers?.(picture) : undefined;
+    if (picture && numbers) checkNumbers(step, at, picture, numbers, add);
     if (step.kind === 'read' && !step.image && !step.video && !step.only && !tryHere) {
       add('warning', 'step-media', at, 'no picture or video: beginners need to see where to press');
     }
@@ -564,6 +594,34 @@ function checkKind(step: Step, s: { at: string; tryHere: boolean; drawing: strin
       'label',
       `${s.at} › image`,
       `the text names ${unlabeled.map((n) => `**${n}**`).join(', ')}, but public/${src} labels none of them: which shape is which? Number them in the drawing and write each number after its name, **Settings** (2) (docs/CAPTURE.md), or use a screenshot`,
+    );
+  }
+}
+
+/**
+ * The numbers on a picture's marks and the "(n)" in the step text tell the learner which mark is
+ * which (docs/LESSONS.md, "Numbers in pictures"): every number in the picture is in the text (after
+ * the thing it marks, or as the item of a numbered list), and every "(n)" of the text is in the picture.
+ */
+function checkNumbers(step: Step, at: string, src: string, numbers: number[], add: Add) {
+  const { pointed, listed } = numberRefs([step.text, step.tip, step.warning].filter(Boolean).join('\n'));
+  const say = (ns: number[]) => ns.map((n) => `(${n})`).join(', ');
+  const unsaid = numbers.filter((n) => !pointed.includes(n) && !listed.includes(n));
+  if (unsaid.length) {
+    add(
+      'error',
+      'numbers',
+      `${at} › image`,
+      `public/${src} numbers its marks, but the text never says ${say(unsaid)}: write each number right after what it marks, **Next** (2), or make the text a numbered list (docs/LESSONS.md#numbers-in-pictures)`,
+    );
+  }
+  const unmarked = pointed.filter((n) => !numbers.includes(n));
+  if (unmarked.length) {
+    add(
+      'error',
+      'numbers',
+      at,
+      `the text says ${say(unmarked)}, but public/${src} has no mark with that number: number the mark in the picture, or take the number out of the text (docs/LESSONS.md#numbers-in-pictures)`,
     );
   }
 }

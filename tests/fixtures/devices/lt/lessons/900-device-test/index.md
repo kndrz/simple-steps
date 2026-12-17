@@ -42,7 +42,7 @@ steps:
     text: |
       Patraukite slankiklį į dešinę. Tekstas didėja, kol traukiate.
     image:
-      src: media/shared/browser/extension-pin.svg
+      src: media/shared/browser/extension.svg
       alt: Slankiklis, pažymėta jo rankenėlė.
   - title: Paspauskite pliuso ženklą
     kind: do
@@ -50,7 +50,7 @@ steps:
     text: |
       Spauskite pliuso ženklą, kol tekstas bus pakankamai didelis.
     image:
-      src: media/shared/browser/ai-panel.svg
+      src: media/shared/browser/ai-ask.svg
       alt: Ekrane pažymėtas pliuso ženklas.
   - title: Patikrinkite puslapį
     kind: read

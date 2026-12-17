@@ -44,7 +44,7 @@ steps:
     text: |
       Drag the slider to the right. The text grows while you drag.
     image:
-      src: media/shared/browser/extension-pin.svg
+      src: media/shared/browser/extension.svg
       alt: A slider with its knob marked.
   - title: Press the plus sign
     kind: do
@@ -52,7 +52,7 @@ steps:
     text: |
       Press the plus sign until the text is big enough.
     image:
-      src: media/shared/browser/ai-panel.svg
+      src: media/shared/browser/ai-ask.svg
       alt: A plus sign marked on the screen.
   - title: Check a page
     kind: read

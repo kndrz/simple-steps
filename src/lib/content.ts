@@ -17,6 +17,7 @@ import { checkLesson, formatIssue, type CheckContext, unverifiedAllowed } from '
 import { asShown, pickVersions, shownAs, switchedOff } from './lesson-versions';
 import { resolveContentLinks } from './links';
 import { markdown } from './markdown';
+import { pictureNumbers } from './picture-numbers';
 import { renderTemplate } from './template';
 import { localeHref } from './urls';
 import type { Practice } from './practice';
@@ -74,6 +75,7 @@ function validatePublishedLessons(): Promise<void> {
         const [x, y] = [resolve('public', a), resolve('public', b)];
         return existsSync(x) && existsSync(y) && readFileSync(x).equals(readFileSync(y));
       },
+      pictureNumbers: pictureNumbers(),
       quotes: (lang) => {
         const quotes = (localeFiles[lang]?.meta as Record<string, unknown> | undefined)?.quotes;
         return typeof quotes === 'string' ? quotes : undefined;

@@ -38,6 +38,7 @@ import {
 } from '../src/lib/lesson-check.ts';
 import type { z } from 'astro/zod';
 import { type CurriculumLesson, curriculumIssues, type Ladder } from '../src/lib/curriculum.ts';
+import { pictureNumbers } from '../src/lib/picture-numbers.ts';
 import { type Practice, practiceSchema } from '../src/lib/practice.ts';
 import { groupsSchema, type Lesson, lessonSchema, levelsSchema, skillNamesSchema, skillsSchema } from '../src/lib/schema.ts';
 import { lessonIds, notInLocales, practiceFile, readLesson, readSiteConfig, siteLangs } from './lib/lessons.ts';
@@ -253,6 +254,7 @@ export function checkContent(
     quotes: (lang) => localeMeta(root, lang).quotes,
     allowUnverified: unverifiedAllowed(siteConfig(root).allowUnverified, siteConfig(root).url),
     sameFile: (a, b) => existsSync(pub(a)) && existsSync(pub(b)) && readFileSync(pub(a)).equals(readFileSync(pub(b))),
+    pictureNumbers: pictureNumbers(root),
   };
   const budgetSeen = new Set<string>();
   for (const l of all) {

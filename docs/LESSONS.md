@@ -144,7 +144,7 @@ steps:
   A drawing of one app's screen carries the real address and the app's name, and follows where its
   buttons really sit. No test account is needed, so such a lesson can be published at once.
 - **Several things to press in one picture** get numbers, and the step text carries the same
-  numbers: "Press your name (1), then **Settings** (2)".
+  numbers: "Press your name (1), then **Settings** (2)" ([numbers in pictures](#numbers-in-pictures)).
 - **Videos** need `captions:` (WebVTT) and a `poster:`.
 - **Links to other lessons or pages:** `[the passwords lesson](lesson:03-passwords)`,
   `[step 3](lesson:03-passwords/3)`, `[privacy](page:privacy)`. Never `/lessons/…` or `/en/lessons/…`:
@@ -157,6 +157,19 @@ steps:
   nobody went through) make the lesson `unverified:`. A drawing that shows several of the named
   controls numbers them, and the text puts each number after its name: "**Settings** (2)"
   (rubric point 1 and 4; `lessons:check` rule `label`, an error in a published lesson).
+
+### Numbers in pictures
+
+A number on a picture tells the learner "this one first, then that one". It only helps when the
+text says which is which, so every number on a picture is in the step text and every "(n)" of
+the text is on the picture (`lessons:check` rule `numbers`, an error in a published lesson):
+
+- Write the number right after the thing it marks: "In the field **First name** (1), type your
+  first name", "Write your question (1). Press the arrow (2)". A group works too: "(1, 2)".
+- A step that lists the numbered things may be a numbered list instead: "1. They hurry you."
+- A drawing's numbers are the ones in yellow badges; a number in a white circle is part of the
+  drawing (the numbered lines of a recipe). A screenshot's numbers are written by the capture tool
+  to `capture/picture-numbers.json`; a picture made by hand gets its line there by hand.
 
 ### Step kinds
 
@@ -622,6 +635,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a `do` step without a picture or clip (or the Try it screen), or whose drawing marks nothing ([step kinds](#step-kinds)) | a lesson without a `do` step (except `recipe: understand`) |
 | a `spot` step without a picture, or whose drawing marks nothing | no `recipe:`, or steps that do not have its shape ([recipes](#recipes)) |
 | a drawing on a `do` or `spot` step that labels none of the two or more controls its text names in bold: no word of them in it, no number the text points to (rule `label`: [number them](CAPTURE.md#drawings-without-words), "**Settings** (2)") | |
+| a number on a step picture that the text never says as "(n)" (or as a numbered list), or a "(n)" in the text that is on no mark of the picture ([numbers in pictures](#numbers-in-pictures)) | |
 | a Try it screen on a step that is not a `do` step | |
 | the end text of a Try it (`done:`) that does not name the web address its step names ([hand over](#try-it-and-check-yourself)) | |
 | `explain:` without `alt`, with fewer than 2 or more than 4 `lines`, or with a picture that is not an SVG in `media/shared/` | a line of an explanation over 20 words, its alt text over 200 characters |

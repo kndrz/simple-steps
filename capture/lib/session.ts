@@ -4,6 +4,7 @@
  *   our own site            → public/media/<lang>/<lesson-id>/<name>.webp
  *   other companies' sites  → public/third-party/<lang>/<lesson-id>/<name>.webp + .license
  *   clips                   → <name>.mp4, <name>.webm, <name>.vtt, <name>-poster.webp
+ *   numbers on the marks     → capture/picture-numbers.json (the lesson checks compare them with the text's "(1)")
  */
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -15,6 +16,7 @@ import { exampleLine, plain, readingTime, sentences, sentenceWith, webvtt, type 
 import { readLesson } from '../../scripts/lib/lessons.ts';
 import { PLACEHOLDER_MARK } from '../../src/lib/lesson-check.ts';
 import { localePath } from '../../src/lib/locale-path.ts';
+import { NUMBERS_FILE, readNumbers } from '../../src/lib/picture-numbers.ts';
 import { lightColors, type Colors } from './tokens.ts';
 import { CLIP_MAX_SECONDS, encodeClip, ffmpegPath, Screencast } from './video.ts';
 
@@ -231,7 +233,8 @@ export class Capture {
 
   /**
    * A step has one picture: when a real one is saved, an older "picture coming" card of the same
-   * name (and its mark), or a copy in the other folder, goes away.
+   * name (and its mark), or a copy in the other folder, goes away. `numbers`: the numbers on its
+   * badges, kept in capture/picture-numbers.json.
    */
   private async savePicture(
     png: Buffer,
@@ -240,12 +243,14 @@ export class Capture {
     placeholder = false,
     framed = false,
     zoom = 1,
+    numbers: number[] = [],
   ): Promise<string> {
     const path = join(this.outDir(thirdParty), `${name}.webp`);
     for (const old of this.places(name)) {
       rmSync(`${old}${PLACEHOLDER_MARK}`, { force: true });
       if (old !== path) for (const file of [old, `${old}.license`]) rmSync(file, { force: true });
     }
+    this.keepNumbers(path, numbers, this.places(name));
     const { data, quality } = await toWebp(this.browser, png);
     this.write(path, data, `, quality ${quality}`);
     if (thirdParty) this.license(path, thirdParty, framed, zoom);
@@ -253,6 +258,16 @@ export class Capture {
     if (placeholder)
       writeFileSync(`${path}${PLACEHOLDER_MARK}`, `Not a real picture yet: run the capture again or make it by hand (capture/manual/).\n`);
     return path;
+  }
+
+  /** Write the numbers on a picture's badges to capture/picture-numbers.json (none: its line goes). */
+  private keepNumbers(path: string, numbers: number[], places: string[]): void {
+    const file = readNumbers();
+    const key = (p: string) => p.replace(/^public\//, '');
+    for (const p of places) delete file.pictures[key(p)];
+    if (numbers.length) file.pictures[key(path)] = [...new Set(numbers)].sort((a, b) => a - b);
+    const pictures = Object.fromEntries(Object.entries(file.pictures).sort(([a], [b]) => a.localeCompare(b)));
+    writeFileSync(NUMBERS_FILE, `${JSON.stringify({ about: file.about, pictures }, null, 2)}\n`);
   }
 
   /** Inject the site font into a page that is not ours (for the numbers on badges). */
@@ -303,7 +318,9 @@ export class Capture {
     await clearMarks(page);
     if (resize && before) await page.setViewportSize(before);
     if (browser) png = await this.underBrowserBar(png, browser);
-    return this.savePicture(png, name, thirdParty, false, Boolean(browser), zoom);
+    const barMark = typeof browser?.mark === 'object' ? browser.mark.badge : undefined;
+    const numbers = [...marks.map((m) => m.badge), barMark].filter((n): n is number => n !== undefined);
+    return this.savePicture(png, name, thirdParty, false, Boolean(browser), zoom, numbers);
   }
 
   /** The screenshot under a plain browser bar that shows the address (and, if asked, a mark on it). */
