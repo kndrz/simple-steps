@@ -17,7 +17,7 @@ Fill the `‹…›` fields before launch; keep the values in line with `site.co
 | 6 | Backups | Restore after a failure | Art. 6(1)(f) | Learners with an account | Copy of rows 2-4 | Backup storage ‹provider, EU› | None | ‹≤ 30 days› rotation, so deleted accounts are gone from backups within that time | Encrypted; settings (SMTP password) also encrypted with `PB_ENCRYPTION_KEY` |
 
 **Not processed:** names, age, phone, health or disability data, analytics, advertising IDs, cookies.
-Profile labels ("Mum") and device progress stay in the browser (localStorage) and never reach the server.
+Profile labels ("Mum"), device progress and the closed "Doing it on this phone?" card stay in the browser (localStorage) and never reach the server.
 
 **DPIA:** not required. No special-category data, no large-scale systematic monitoring, no profiling or automated decisions (Art. 35). Learners are beginners of any age, so texts stay plain and every step is optional.
 

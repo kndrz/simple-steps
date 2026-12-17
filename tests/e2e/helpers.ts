@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { parseConfig } from '../../src/lib/config';
 import { walk } from '../../scripts/lib/scan.mjs';
@@ -35,6 +35,22 @@ export function builtPages(): string[] {
 /** The lesson every site has: "How to use this website" (it has a picture, a video and a tick). */
 export const guide = '00-how-to-use';
 export const guideUrl = `lessons/${guide}/`;
+
+/**
+ * The built lesson steps that show the come-back card (src/lib/come-back.ts), by address: found in
+ * dist/, so a fork's own lessons count. The first one, or null when no lesson sends the learner away.
+ */
+export function comeBackPages(): string[] {
+  const pages: string[] = [];
+  if (!existsSync('dist/lessons')) return pages;
+  for (const id of readdirSync('dist/lessons').sort()) {
+    for (let n = 1; existsSync(`dist/lessons/${id}/${n}/index.html`); n++) {
+      if (readFileSync(`dist/lessons/${id}/${n}/index.html`, 'utf8').includes('data-come-back')) pages.push(`lessons/${id}/${n}/`);
+    }
+  }
+  return pages;
+}
+export const comeBackPage = (): string | null => comeBackPages()[0] ?? null;
 
 /** Number of the first step of the guide lesson that has the wanted part (found in the built pages). */
 export function guideStepWith(marker: string): number {

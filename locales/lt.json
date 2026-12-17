@@ -139,6 +139,12 @@
     "zoomSmaller": "Mažesnis",
     "zoomClose": "Užverti paveikslėlį"
   },
+  "comeBack": {
+    "title": "Darote tai šiame telefone ar kompiuteryje?",
+    "text": "Šią pamoką palikite atvertą: darykite naujame skirtuke ar programėlėje, tada grįžkite čia.",
+    "how": "Kaip atverti naują skirtuką ir grįžti",
+    "close": "Supratau"
+  },
   "help": {
     "open": "Įstrigote?",
     "title": "Įstrigote? Pasitaiko visiems.",

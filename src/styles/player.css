@@ -380,6 +380,44 @@ html.has-bottom-keys {
   display: block;
 }
 
+/* ---- The come-back card: keep the lesson open, do it in a new tab (src/scripts/come-back.ts).
+   A frame like a printed note, with its own keys; [hidden] until the script shows it. ---- */
+.come-back {
+  margin: 0 0 var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--r-2);
+  background: var(--card);
+}
+.come-back p {
+  margin: 0 0 var(--s-2);
+}
+/* The icon sits in the title's line, so on a narrow phone the text and keys get the whole width. */
+.come-back-title {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  font-weight: 750;
+}
+.come-back-title .icon {
+  flex: none;
+  margin-top: 0.1em;
+  width: 1.5em;
+  height: 1.5em;
+}
+.come-back-title span {
+  min-width: 0;
+}
+.come-back-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin: var(--s-3) 0 0;
+}
+.come-back-keys .button {
+  flex: 1 1 auto;
+}
+
 /* ---- "I did it": a tick like on a paper list ---- */
 .tick {
   position: relative;

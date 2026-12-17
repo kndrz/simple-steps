@@ -6,7 +6,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, test, type BrowserContext, type Page, type Request } from '@playwright/test';
-import { builtPages, config, guide, guideStepWith, guideUrl, t } from './helpers';
+import { builtPages, comeBackPage, config, guide, guideStepWith, guideUrl, t } from './helpers';
 
 /** Rows of the allow-list table in docs/SECURITY-MODEL.md: | `localStorage` | `<siteId>:progress:v1` | … | always | */
 function allowList(sync: boolean): { local: string[]; session: string[] } {
@@ -92,11 +92,16 @@ test('default build: every page talks only to this site, no cookies, only allow-
   expect(opened, 'every built page was opened').toBe(pages.length);
   for (const tab of more) await tab.close();
 
-  // The learner flows that write storage: pick the learner, tick a step, finish, the card, restore.
+  // The learner flows that write storage: pick the learner, tick a step, finish, close the come-back card, the card, restore.
   await page.goto('who/');
   await page.goto(`${guideUrl}${guideStepWith('data-did-it')}/`);
   await page.getByRole('checkbox', { name: t('player.didIt') }).check();
   await page.goto(`${guideUrl}done/`);
+  const comeBack = comeBackPage();
+  if (comeBack) {
+    await page.goto(comeBack);
+    await page.getByRole('button', { name: t('comeBack.close') }).click();
+  }
   await page.goto('card/');
   await expect(page.locator('[data-qr] svg[role="img"]')).toBeVisible();
   await page.goto('');

@@ -293,6 +293,19 @@ export async function lessonsFor(lang: string): Promise<LocalizedLesson[]> {
   return (await lessonPagesFor(lang)).filter((l) => !isSwitchedOff(l));
 }
 
+/**
+ * The step that teaches doing a task on the same phone or computer and coming back (`comeBack: true`,
+ * lesson 0). The come-back card links to it (src/lib/come-back.ts); a site without such a step
+ * shows the card without the link.
+ */
+export async function comeBackFor(lang: string): Promise<{ slug: string; step: number; href: string } | undefined> {
+  for (const l of await lessonsFor(lang)) {
+    const i = l.data.steps.findIndex((s) => s.comeBack);
+    if (i >= 0) return { slug: l.slug, step: i + 1, href: localeHref(lang, 'lessons', l.slug, i + 1) };
+  }
+  return undefined;
+}
+
 export interface LessonGroup extends Group {
   /** Language of the group's name (for the lang attribute on fallback). */
   lang: string;

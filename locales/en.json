@@ -139,6 +139,12 @@
     "zoomSmaller": "Smaller",
     "zoomClose": "Close the picture"
   },
+  "comeBack": {
+    "title": "Doing it on this phone or computer?",
+    "text": "Keep this lesson open: do it in a new tab or in the app, then come back here.",
+    "how": "How to open a new tab and come back",
+    "close": "Got it"
+  },
   "help": {
     "open": "Stuck?",
     "title": "Stuck? It happens to everyone.",
