@@ -99,7 +99,8 @@ shows up in the Spanish site. It is part of the gate, so these steps are checked
 
 - [ ] **5. Go live** (2 min) — push to `main` of your fork:
   1. GitHub → your fork → **Settings → Pages → Source: GitHub Actions** (and **Actions → enable workflows**).
-  2. `git commit -am "Pasos Fáciles: Spanish site" && git push`.
+  2. `git add -A && git commit -m "Pasos Fáciles: Spanish site" && git push` (`-A` takes the new
+     `content/es/` and `locales/es.json` along; `commit -a` alone would leave them out).
   3. The **Deploy** workflow publishes the site when the gate is green. With your own domain:
      **Settings → Pages → Custom domain** `pasosfaciles.es`, then the DNS record at your registrar
      ([DEPLOY.md](DEPLOY.md#mode-a-public-repository-its-own-github-pages-zero-config)). Other hosts
