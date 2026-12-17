@@ -7,7 +7,7 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
-translatedFrom: {lang: lt, rev: 3eafba0}
+translatedFrom: {lang: lt, rev: 216d954}
 order: 2
 group: internet
 title: "Save your progress: log in here"
@@ -70,6 +70,7 @@ steps:
     tip: No email address yet? [Make one first](lesson:01-email).
   - title: Find the email with the code
     kind: do
+    away: true
     text: |
       Open your email. Find the newest message from “{{site.name}}”.
 

@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, rev: 3eafba0}
+translatedFrom: {lang: lt, rev: 216d954}
 order: 0
 group: internet
 title: How this website works
@@ -50,6 +50,8 @@ steps:
       When you have done a step, press the box **I did it**. A tick appears in it.
 
       Try it now: press the box **I did it** under this text.
+
+      At the bottom, **I did it, next** ticks the step and goes on. **Skip this step** goes on without a tick. The stones at the top show it: green with a tick, done; grey, skipped or read; empty, not seen yet.
     image:
       src: media/en/00-how-to-use/3.webp
       alt: A screenshot of a lesson. An arrow points at the “I did it” box. It has a green tick.
@@ -93,5 +95,22 @@ steps:
       src: media/en/00-how-to-use/7.webp
       alt: A screenshot of the home page. An arrow points at the yellow button “Continue where you stopped”. Under it, the lesson and step where you stopped.
     tip: Progress is saved only on this computer or phone. No account is needed.
+  - title: Do it for real on the same phone or computer
+    kind: do
+    comeBack: true
+    text: |
+      Keep this lesson open and do the task in a new tab.
+
+      In the browser, press the tabs button (1), then **+** (2). In the new tab, type the address from the lesson.
+
+      To come back, press the tabs button (1) and this lesson's tab (3).
+
+      Doing it in an app? Swipe up from the bottom edge and hold, then press the browser in the list of open apps (4).
+
+      Try it now: open a new tab and come back here.
+    image:
+      src: media/shared/how-to-use/new-tab.svg
+      alt: 'Three phones. 1: the lesson in a browser, the tabs button ringed. 2 and 3: the open tabs, the + key and the lesson''s tab. 4: the list of open apps, the browser with the lesson.'
+    tip: On a computer, **Ctrl** + **T** opens a new tab (**Cmd** + **T** on a Mac). On a phone with three keys at the bottom, the square key opens the list of apps. On an iPhone with a round button, press it twice. You can also print the lesson (**Stuck?**) or read it on a second device.
 ---
 This lesson is short. Every other lesson works the same way.
