@@ -214,6 +214,9 @@ export type Freshness = 'current' | 'outdated' | 'unknown';
 export function translationFreshness(sourceLang: string, id: string, rev: string, root = '.'): Freshness {
   const path = lessonFile(sourceLang, id);
   if (!existsSync(join(root, path))) return 'unknown';
+  // The commit must be in this branch's history, not only somewhere in the local object store: a
+  // rebase leaves the old commits behind locally, so a stale rev passed here and failed on a fresh clone.
+  if (git(['merge-base', '--is-ancestor', rev, 'HEAD'], root) === undefined) return 'unknown';
   const then = fileAt(rev, path, root);
   if (then === undefined) return 'unknown';
   const thenParts = splitFrontMatter(then);

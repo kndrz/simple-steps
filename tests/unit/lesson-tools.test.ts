@@ -267,6 +267,20 @@ describe('i18n:status', () => {
     ).toEqual([]);
   });
 
+  it('--strict: a rev left behind by a rebase (a commit not in this branch) fails, as on a fresh clone', () => {
+    newLocale('es', 'en', root);
+    git('add', '-A');
+    git('commit', '-qm', 'es');
+    git('checkout', '-qb', 'side');
+    git('commit', '-q', '--allow-empty', '-m', 'only on a side branch');
+    const side = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+    git('checkout', '-q', '-');
+    const file = join(root, 'content/es/lessons/01-email/index.md');
+    writeFileSync(file, readFileSync(file, 'utf8').replace(/^(\s*rev:\s*|translatedFrom: \{lang: en, rev: )\w+/m, `$1${side}`));
+    git('commit', '-qam', 'rev from the side branch');
+    expect(i18nStatus(root).find((r) => r.lang === 'es')!.lessons.unknown).toEqual([{ id: '01-email', from: 'en', rev: side, why: 'rev' }]);
+  });
+
   it('--strict: a made-up rev fails; a shallow clone or a deleted source language cannot tell, so it passes', () => {
     newLocale('es', 'en', root);
     git('add', '-A');
