@@ -65,7 +65,7 @@ try:
         again: Press the title of a recipe in the list of results.
         hint: The first result says Sponsored. Press one of the two below it.
   done:
-    text: You found a recipe and skipped the ad. On your own device it works the same way.
+    text: 'You found a recipe and skipped the ad. Now do it for real: in your own browser, find a recipe you would like to cook.'
     show: page
 
 check:
