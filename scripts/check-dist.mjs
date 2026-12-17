@@ -7,10 +7,18 @@
  *  - a strict Content-Security-Policy on every page, and nothing in the page that it would block
  *  - every link to another website opens in a new tab (target=_blank rel=noopener): the learner
  *    never leaves the lesson's own tab
+ *  - every email address comes with its "Copy" key (no bare mailto: link)
  */
 import { existsSync } from 'node:fs';
 import { loadConfigFile } from './lib/config.mjs';
-import { cspProblems, externalRequestsInHtml, externalUrlsInAsset, linksLeavingTheTab, scanDist } from './lib/scan.mjs';
+import {
+  cspProblems,
+  externalRequestsInHtml,
+  externalUrlsInAsset,
+  linksLeavingTheTab,
+  mailtoWithoutCopyKey,
+  scanDist,
+} from './lib/scan.mjs';
 
 const dist = process.argv[2] ?? 'dist';
 if (!existsSync(dist)) {
@@ -30,6 +38,11 @@ const problems = [
         (a) => `outside link without target="_blank" rel="noopener" (it would take the lesson's tab away): ${a}`,
       ),
     );
+    p.push(
+      ...mailtoWithoutCopyKey(html).map(
+        (a) => `email link without its Copy key (use src/components/EmailAddress.astro or a Markdown mailto: link): ${a}`,
+      ),
+    );
     if (/\{\{[^}]*\}\}/.test(html)) p.push(`unfilled placeholder ${html.match(/\{\{[^}]*\}\}/)[0]}`);
     if (!/<html[^>]*\slang="[^"]+"/.test(html)) p.push('missing <html lang>');
     if (/<iframe\b/i.test(html)) p.push('<iframe> found');
@@ -43,4 +56,6 @@ if (problems.length) {
   console.error(`check-dist: ${problems.length} problem(s)\n${problems.join('\n')}`);
   process.exit(1);
 }
-console.log('check-dist: OK (no third-party requests, strict CSP, outside links in a new tab, placeholders filled, lang + alt present)');
+console.log(
+  'check-dist: OK (no third-party requests, strict CSP, outside links in a new tab, emails with a Copy key, placeholders filled, lang + alt present)',
+);

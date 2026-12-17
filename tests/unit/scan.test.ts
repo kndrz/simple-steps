@@ -1,6 +1,14 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { cspProblems, externalRequestsInHtml, externalUrlsInAsset, findLeaks, linksLeavingTheTab } from '../../scripts/lib/scan.mjs';
+import {
+  cspProblems,
+  externalRequestsInHtml,
+  externalUrlsInAsset,
+  findLeaks,
+  linksLeavingTheTab,
+  mailtoWithoutCopyKey,
+} from '../../scripts/lib/scan.mjs';
+import { emailCopyHtml, emailWords } from '../../src/lib/email-copy';
 
 describe('third-party request scanner', () => {
   it('flags resources from other servers', () => {
@@ -57,6 +65,29 @@ describe('outside links open in a new tab', () => {
       <a href="/lt/">own</a> <a href="#main">skip</a> <a href="mailto:a@b.example">mail</a> <a>none</a>`;
     expect(linksLeavingTheTab(html, 'https://example.org')).toEqual([]);
     expect(linksLeavingTheTab('<a href="https://example.org.evil.example/">x</a>', 'https://example.org')).toHaveLength(1);
+  });
+});
+
+describe('every email link comes with its Copy key', () => {
+  const words = emailWords((key) => key);
+
+  it('passes the markup of src/lib/email-copy.ts', () => {
+    expect(mailtoWithoutCopyKey(`<p>Write ${emailCopyHtml('a.b+c@example.org', words)}.</p>`)).toEqual([]);
+  });
+
+  it('flags a bare mailto: link, one outside the markup, and a key for another address', () => {
+    expect(mailtoWithoutCopyKey('<p>Write <a href="mailto:a@example.org">a@example.org</a>.</p>')).toHaveLength(1);
+    expect(
+      mailtoWithoutCopyKey(
+        `<div>${emailCopyHtml('a@example.org', words).replace('<span class="email-copy" data-email-copy>', '<span>')}</div>`,
+      ),
+    ).toHaveLength(1);
+    expect(
+      mailtoWithoutCopyKey(
+        emailCopyHtml('a@example.org', words).replace('data-copy-email="a@example.org"', 'data-copy-email="b@example.org"'),
+      ),
+    ).toHaveLength(1);
+    expect(mailtoWithoutCopyKey("<a class='x' href='mailto:a@example.org'>write</a>")).toHaveLength(1);
   });
 });
 

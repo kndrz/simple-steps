@@ -87,6 +87,22 @@ export function linksLeavingTheTab(html, ownOrigin = '') {
   return found;
 }
 
+/**
+ * Email links without their "Copy" key (docs/DESIGN.md, "Email addresses"): a mailto: link alone
+ * does nothing useful for many people, so every one stands in src/lib/email-copy.ts's markup, the
+ * address link right before a key that copies the same address. Returns the bare links.
+ */
+export function mailtoWithoutCopyKey(html) {
+  const found = [];
+  for (const m of html.matchAll(/<a\b[^>]*\shref\s*=\s*["']?mailto:([^"'\s>]*)[^>]*>/gi)) {
+    const address = m[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const wrapped = html.slice(0, m.index).endsWith('<span class="email-copy" data-email-copy>');
+    const keyed = new RegExp(`^<a\\b[^>]*>[^<]*</a>\\s*<button\\b[^>]*\\sdata-copy-email="${address}"`).test(html.slice(m.index));
+    if (!wrapped || !keyed) found.push(m[0]);
+  }
+  return found;
+}
+
 /** Absolute web addresses inside bundled JS/CSS (they could be fetched). */
 export function externalUrlsInAsset(text) {
   return [...text.matchAll(/(?:https?:)?\/\/[a-z0-9.-]+\.[a-z]{2,}[^\s'"`)]*/gi)]
