@@ -716,6 +716,16 @@ plain key under the tick is "Skip this step", My progress counts the ticks, Back
 home's headline and "Start here" fit the first screen, the privacy table fits 320px.
 <img src="review/small-phones-2026-12-16.webp" alt="Four phone screens in Lithuanian at 375 by 667, each before and after: two lesson steps whose top keys now share one row and whose picture and first line of text fit above Back and Next; home with the headline in four lines and the Start here key on the first screen; a screenshot window on an iPhone SE that grew from a thin strip to a big view around the mark and its whole arrow." width="800">
 
+**Review round 4 (2026-12-17):** eight points, all fixed, each with a check that keeps it fixed.
+The come-back card stands under the title, on the first screen (a fold test on every step with it,
+five phones, every language and a 40% longer one). Lesson 0's new tab has a version per device with
+its own numbered drawing, and the step asks for the device (rule `control`). Lesson 22 looks at each
+part, practises, then does it for real (rule `recipe`); its back arrow and the address bar of
+lessons 1 and 5 no longer say "at the top" (rule `position`, a hint); a picture numbered 1 and 3
+now runs 1, 2, 3 (rule `numbers`). My progress starts with "Continue where you stopped" and lists
+started, finished, not started. Home offers a first question to AI above its title (`featured:`).
+<img src="review/review-round-4-2026-12-17.webp" alt="Nine phone screens, before with a grey frame, after with an amber one. Step 1 of the email lesson: the card Keep this lesson open was not on the first screen, now it stands under the title. Lesson 0 step 8: one drawing of three generic phones before; after, Chrome on Android with its square of tabs and Safari on an iPhone with its two squares, each numbered 1 to 4. My progress: before a list of lessons, after the key Continue where you stopped with the lesson and step, then the started lessons. Home in English: after, a short link Jump straight in: Your first question to AI above the headline, Start here still on the first screen." width="800">
+
 ## Library candidates (reusable patterns from this project)
 
 - **Atkinson Hyperlegible Next** (Braille Institute, OFL-1.1, `@fontsource-variable/atkinson-hyperlegible-next` 5.3.1,

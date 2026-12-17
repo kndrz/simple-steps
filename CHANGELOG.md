@@ -8,6 +8,14 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **Review round 4.** The come-back card ("Keep this lesson open") stands under the step's title,
+  on the first screen of a phone. Lesson 22 looks at each part first, practises on the look-alike
+  page, then does it for real; its back arrow and the address bar of lessons 1 and 5 are named
+  without "at the top"; lesson 22's picture is numbered 1, 2, 3. New `lessons:check` rules: `numbers`
+  (a drawing's numbers have no gap), `recipe` (no step to do before the Try it practice, an error)
+  and `position` (a hint: a place word next to the address bar, the tabs or **Back** in a step for
+  every device; each language's words in `locales/<lang>.json` › `meta.positionWords`,
+  `meta.controlWords`).
 - **A featured lesson on home.** `featured:` in `site.config.yaml` names one lesson; home shows it
   as a short link above its title ("Jump straight in: Your first question to AI" upstream), on the
   first screen of a phone. Leave the line out for none. New string `home.featured`.
