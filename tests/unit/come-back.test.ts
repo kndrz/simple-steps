@@ -1,0 +1,137 @@
+/**
+ * "Do it for real, then come back" (src/lib/come-back.ts): which step shows the come-back card is
+ * read from the step's data, and the lesson checks make sure the reading finds every web address.
+ * On the real lessons: a lesson that sends the learner to an address gets the card at or before
+ * that step, lesson 0 (the way back) never does, and every language has the step the card links to.
+ */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
+import { comeBackStep, goesAway, isOwnMedia, webAddresses } from '../../src/lib/come-back';
+import { loadConfig } from '../../src/lib/config';
+import { checkLesson, type CheckContext } from '../../src/lib/lesson-check';
+import { lessonSchema, type Lesson } from '../../src/lib/schema';
+
+describe('web addresses a step names', () => {
+  it('finds real addresses, in bold or not, once each', () => {
+    expect(webAddresses('Type **gmail.com** and press Enter. Then gmail.com again.')).toEqual(['gmail.com']);
+    expect(webAddresses('Open gemini.google.com or copilot.microsoft.com.')).toEqual(['gemini.google.com', 'copilot.microsoft.com']);
+    expect(webAddresses('See [the store](https://chromewebstore.google.com/category).')).toEqual(['chromewebstore.google.com']);
+    expect(webAddresses('**chatgpt.com**')).toEqual(['chatgpt.com']);
+  });
+
+  it('skips made-up addresses, placeholders, email addresses and dotted words', () => {
+    expect(webAddresses('The practice page search.example and shop.example/soup.')).toEqual([]);
+    expect(webAddresses('The newest message from “{{site.name}}”.')).toEqual([]);
+    expect(webAddresses('Your address looks like jonas.petrai@gmail.com or name@gmail.com.')).toEqual([]);
+    expect(webAddresses('Write firstname.lastname, then press Next. It ends. Then 2.5 more.')).toEqual([]);
+    expect(webAddresses(undefined)).toEqual([]);
+  });
+});
+
+describe('which step sends the learner away', () => {
+  const step = (more: Record<string, unknown>) => ({ kind: 'do', text: 'Press it.', ...more });
+  it('a step to do with a web address, a picture of another app or site, or away: true', () => {
+    expect(goesAway(step({ text: 'Type **gmail.com**.' }))).toBe(true);
+    expect(goesAway(step({ image: { src: 'third-party/en/01-email/1.webp' } }))).toBe(true);
+    expect(goesAway(step({ image: { src: 'media/shared/chatgpt/phone-send.svg' } }))).toBe(true);
+    expect(goesAway(step({ image: { src: 'media/en/02-save-progress/5.webp' }, away: true }))).toBe(true);
+  });
+
+  it('not a step on this website, one without a picture, or one to read', () => {
+    expect(goesAway(step({ image: { src: 'media/en/02-save-progress/2.webp' } }))).toBe(false);
+    expect(goesAway(step({ image: { src: 'media/shared/how-to-use/new-tab.svg' } }))).toBe(false);
+    expect(goesAway(step({ video: { mp4: 'media/lt/00-how-to-use/5.mp4' } }))).toBe(false);
+    expect(goesAway(step({}))).toBe(false); // a "Try it" screen
+    expect(goesAway({ kind: 'read', text: 'Type **gmail.com**.' })).toBe(false);
+    expect(isOwnMedia('media/es/00-how-to-use/1.webp')).toBe(true);
+    expect(isOwnMedia('media/shared/search/type.svg')).toBe(false);
+  });
+
+  it('the card goes on the first step that sends the learner away; never in the lesson that teaches the way back', () => {
+    const steps = [
+      step({ image: { src: 'media/en/02-save-progress/2.webp' } }),
+      { kind: 'read', text: 'An idea.' },
+      step({ text: 'Open **gmail.com**.' }),
+      step({ image: { src: 'third-party/en/01-email/2.webp' } }),
+    ];
+    expect(comeBackStep(steps)).toBe(3);
+    expect(comeBackStep(steps, true)).toBeUndefined();
+    expect(comeBackStep(steps.slice(0, 2))).toBeUndefined();
+  });
+});
+
+describe('lesson checks', () => {
+  const ctx: CheckContext = {
+    exists: () => true,
+    read: () => '<svg xmlns="http://www.w3.org/2000/svg"><circle r="9" stroke="#FFC53D"/></svg>',
+    lessonExists: () => true,
+    pageExists: () => true,
+  };
+  const lesson = (first: Record<string, unknown>): Lesson =>
+    lessonSchema.parse({
+      id: '01-x',
+      order: 1,
+      group: 'start',
+      title: 'Open a website',
+      summary: 'You open a website.',
+      minutes: 5,
+      level: 'beginner',
+      short: ['Open the browser.', 'Type the address.', 'Press Enter.'],
+      steps: [
+        { title: 'Open it', kind: 'do', text: 'Press **Open**.', image: { src: 'media/shared/a.svg', alt: 'A page' }, ...first },
+        { title: 'Read', kind: 'read', text: 'An idea.', image: { src: 'media/shared/a.svg', alt: 'A page' } },
+      ],
+    });
+  const found = (l: Lesson) =>
+    checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '', practice: undefined }, ctx).filter((i) => i.rule === 'come-back');
+
+  it('an address the card cannot read (capital letters) stops a lesson', () => {
+    expect(found(lesson({ text: 'Type **Gmail.com** and press Enter.' }))).toMatchObject([{ rule: 'come-back', level: 'error' }]);
+    expect(found(lesson({ text: 'Type **gmail.com** and press Enter.' }))).toEqual([]);
+  });
+
+  it('away: true only on a step to do, and only where nothing else says it', () => {
+    const read = lesson({});
+    read.steps[1] = { ...read.steps[1]!, away: true };
+    expect(found(read)).toMatchObject([{ rule: 'come-back', level: 'error' }]);
+    expect(found(lesson({ text: 'Open **gmail.com**.', away: true }))).toMatchObject([{ rule: 'come-back', level: 'warning' }]);
+    expect(found(lesson({ image: { src: 'media/en/01-x/1.webp', alt: 'This site' }, away: true }))).toEqual([]);
+  });
+});
+
+describe('the real lessons', () => {
+  for (const lang of loadConfig().locales) {
+    const dir = `content/${lang}/lessons`;
+    if (!existsSync(dir)) continue;
+    const lessons = readdirSync(dir)
+      .filter((id) => existsSync(`${dir}/${id}/index.md`))
+      .map((id) => ({ id, data: parse(readFileSync(`${dir}/${id}/index.md`, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '') as Lesson }))
+      .filter((l) => (l.data.status ?? 'published') === 'published' && !l.data.draft);
+
+    it(`${lang}: every step that names a web address gets the card at or before it`, () => {
+      const missed: string[] = [];
+      for (const l of lessons) {
+        if (l.data.steps.some((s) => s.comeBack)) continue;
+        const card = comeBackStep(l.data.steps);
+        l.data.steps.forEach((s, i) => {
+          if (s.kind !== 'do' || !webAddresses(s.text.toLowerCase()).length) return;
+          if (card === undefined || card > i + 1) missed.push(`${l.id} step ${i + 1} (card: ${card ?? 'none'})`);
+        });
+      }
+      expect(missed).toEqual([]);
+    });
+
+    it(`${lang}: the lessons from the review show the card on their first step to do`, () => {
+      const first = (id: string) => {
+        const l = lessons.find((x) => x.id === id);
+        return l ? [comeBackStep(l.data.steps), l.data.steps.findIndex((s) => s.kind === 'do') + 1] : [undefined, undefined];
+      };
+      for (const id of ['01-email', '05-first-ai-question', '07-family-message', '22-find-a-recipe']) {
+        const [card, firstDo] = first(id);
+        if (firstDo === undefined) continue; // a fork without this lesson
+        expect(card, id).toBe(firstDo);
+      }
+    });
+  }
+});

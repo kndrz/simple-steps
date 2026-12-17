@@ -259,6 +259,18 @@ export const stepSchema = z.object({
   /** A key under the step's text, "Explain it simply": this step's idea as a drawing and a few plain lines. */
   explain: explainSchema.optional(),
   /**
+   * The learner does this step in another app or on another website, though neither its text (a
+   * web address) nor its picture (not one of this website's) says so: an email from this website,
+   * read in their own email app. The player then shows the come-back card on the lesson's first
+   * such step (src/lib/come-back.ts, docs/LESSONS.md "Doing it on the same device"). Rarely needed.
+   */
+  away: z.literal(true).optional(),
+  /**
+   * This step teaches how to do a lesson's task on the same phone or computer and come back (lesson
+   * 0): the come-back card links here. One step of one lesson per language.
+   */
+  comeBack: z.literal(true).optional(),
+  /**
    * The step is only for these devices (a subset of the lesson's `platforms:`). A step that
    * differs by device is written once per device, each as a step entry of its own with its own
    * picture; a learner sees the entries for their device and the steps without `only:`

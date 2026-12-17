@@ -3,6 +3,7 @@
  * `npm run lessons:check` (every lesson, with hints) and the build (published lessons: errors stop it).
  * Pure functions: the caller says how to look at files, so tests need no disk.
  */
+import { goesAway, webAddresses } from './come-back.ts';
 import type { Practice } from './practice';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
 
@@ -413,6 +414,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     const tryHere = practice?.try?.step === i + 1;
     const drawing = step.image?.src.endsWith('.svg') ? ctx.read(step.image.src) : undefined;
     checkKind(step, { at, tryHere, drawing }, add);
+    checkAway(step, at, add);
     if (step.kind === 'read' && !step.image && !step.video && !step.only && !tryHere) {
       add('warning', 'step-media', at, 'no picture or video: beginners need to see where to press');
     }
@@ -562,6 +564,36 @@ function checkKind(step: Step, s: { at: string; tryHere: boolean; drawing: strin
       'label',
       `${s.at} › image`,
       `the text names ${unlabeled.map((n) => `**${n}**`).join(', ')}, but public/${src} labels none of them: which shape is which? Number them in the drawing and write each number after its name, **Settings** (2) (docs/CAPTURE.md), or use a screenshot`,
+    );
+  }
+}
+
+/**
+ * The come-back card (src/lib/come-back.ts) is found from the step's data. Here: the derivation can
+ * read the web address the text names (written in small letters, as the address bar shows it), and
+ * `away: true` stands only on a step to do that nothing else marks as going away.
+ */
+function checkAway(step: Step, at: string, add: Add) {
+  if (step.away && step.kind !== 'do') {
+    add('error', 'come-back', at, `away: true on a ${step.kind} step: only a step to do sends the learner to another app or website`);
+  }
+  if (step.away && goesAway({ ...step, away: undefined })) {
+    add(
+      'warning',
+      'come-back',
+      at,
+      'away: true is not needed: the web address in the text or the picture already says the step happens elsewhere',
+    );
+  }
+  if (step.kind !== 'do') return;
+  const read = new Set(webAddresses(step.text));
+  for (const written of webAddresses(step.text.toLowerCase())) {
+    if (read.has(written)) continue;
+    add(
+      'error',
+      'come-back',
+      at,
+      `write the web address ${written} in small letters, as the address bar shows it: the come-back card is found from it (docs/LESSONS.md#doing-it-on-the-same-device)`,
     );
   }
 }
@@ -794,7 +826,7 @@ const fileName = (path: string | undefined) => path?.split('/').pop() ?? '';
  * tick), the kind of media and its file names (without the language folder). The same in every
  * language, so a translator only translates text (docs/LESSONS.md, "Translation-ready checklist").
  */
-export function stepShape(step: Step): { kind: string; media: string; notes: string; explain: string; devices: string } {
+export function stepShape(step: Step): { kind: string; media: string; notes: string; explain: string; devices: string; marks: string } {
   const v = step.video;
   const media = step.image
     ? `picture ${fileName(step.image.src)}`
@@ -803,7 +835,9 @@ export function stepShape(step: Step): { kind: string; media: string; notes: str
       : 'no picture';
   const notes = [step.tip ? 'tip' : '', step.warning ? 'warning' : ''].filter(Boolean).join(' + ') || 'no tip or warning';
   const devices = step.only ? `only: [${step.only.join(', ')}]` : 'no only:';
-  return { kind: step.kind, media, notes, explain: explainShape(step.explain), devices };
+  const marks =
+    [step.away ? 'away: true' : '', step.comeBack ? 'comeBack: true' : ''].filter(Boolean).join(' + ') || 'no away: or comeBack:';
+  return { kind: step.kind, media, notes, explain: explainShape(step.explain), devices, marks };
 }
 
 /**
@@ -1008,6 +1042,9 @@ export function checkAcrossLanguages(
       }
       if (mine.devices !== theirs.devices) {
         add('error', `step ${i + 1} has ${mine.devices}, but ${ref.lang} has ${theirs.devices}: keep this line as it is`);
+      }
+      if (mine.marks !== theirs.marks) {
+        add('error', `step ${i + 1} has ${mine.marks}, but ${ref.lang} has ${theirs.marks}: keep these lines as they are`);
       }
       if (mine.explain !== theirs.explain) {
         add(
