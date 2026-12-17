@@ -104,16 +104,16 @@ steps:
     text: |
       Some steps have a big button such as **Open wikipedia.org**. It opens the website in a new tab. This lesson stays open.
 
-      To come back, swipe in from the edge of the screen (1) or press your phone's Back key.
+      To come back, press the square with a number (1), then this lesson's tab (2). It works after any number of pages.
 
-      Gone on to other pages there? Press the square with a number (2), then this lesson's tab (3).
+      Right after opening, Back works too: swipe in from the left or right edge (3).
 
       In an app? Swipe up from the bottom edge and hold, then press the browser (4).
 
       Try it now: press **Open wikipedia.org**, then come back here.
     image:
       src: media/shared/how-to-use/new-tab-android.svg
-      alt: 'Three Android phones. 1: a website in a new tab, an arrow from the edge of the screen. 2: the square with the number of tabs ringed. 3: the open tabs, the lesson''s tab ringed. 4: the list of open apps, the browser with the lesson.'
+      alt: 'Three Android phones. 1: the square with the number of tabs ringed. 2: the open tabs, the lesson''s tab ringed. 3: an arrow from the screen''s edge. 4: the list of apps, the browser with the lesson.'
     tip: In Samsung Internet the tabs key is at the bottom. Three keys under the screen? The one with a square or three lines opens the list of apps.
   - title: Do it for real on the same phone or computer
     kind: do
@@ -123,17 +123,17 @@ steps:
     text: |
       Some steps have a big button such as **Open wikipedia.org**. It opens the website in a new tab. This lesson stays open.
 
-      To come back, press ‹ at the bottom left (1).
+      To come back, press **⋯** at the bottom right (1), then **All Tabs** (2), then this lesson's tab (3).
 
-      Gone on to other pages there? Press the tabs button, two squares (2), then this lesson's tab (3).
+      Right after opening, ‹ at the bottom left works too (4).
 
-      In an app? Swipe up from the bottom edge and hold, then press Safari (4).
+      In an app? Swipe up from the bottom edge and hold, then press Safari (5).
 
       Try it now: press **Open wikipedia.org**, then come back here.
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
-      alt: 'Three iPhones. 1: a website in a new tab, the ‹ at the bottom ringed. 2: the two squares ringed. 3: the open tabs, the lesson''s tab ringed. 4: the list of open apps, Safari with the lesson.'
-    tip: Only the address and **⋯** at the bottom? Press **⋯** first, then the tabs button. A round button under the screen? Press it twice for the list of apps.
+      alt: 'Three iPhones. 1: ⋯ at the bottom ringed, a menu above it. 2: the menu row with two squares ringed. 3: the lesson''s tab ringed. 4: ‹ at the bottom ringed. 5: the list of apps, Safari with the lesson.'
+    tip: Two squares at the bottom right instead of **⋯**? Press them, then this lesson's tab. A round button under the screen? Press it twice for the list of apps.
   - title: Do it for real on the same phone or computer
     kind: do
     only: [windows, mac, chromebook]

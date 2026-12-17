@@ -103,16 +103,16 @@ steps:
     text: |
       Kai kuriuose žingsniuose yra didelis mygtukas, pavyzdžiui, **Atidaryti lt.wikipedia.org**. Jis atveria svetainę naujame skirtuke. Ši pamoka lieka atverta.
 
-      Norėdami grįžti, perbraukite nuo ekrano krašto (1) arba paspauskite telefono mygtuką „Atgal“.
+      Norėdami grįžti, paspauskite kvadratėlį su skaičiumi (1), tada šios pamokos skirtuką (2). Taip grįšite, kad ir kiek puslapių ten atvertumėte.
 
-      Ten jau atvėrėte kitų puslapių? Paspauskite kvadratėlį su skaičiumi (2), tada šios pamokos skirtuką (3).
+      Iškart po atidarymo tinka ir „Atgal“: perbraukite nuo kairiojo arba dešiniojo ekrano krašto (3).
 
       Programėlėje? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite naršyklę (4).
 
       Pabandykite dabar: paspauskite **Atidaryti lt.wikipedia.org** ir grįžkite čia.
     image:
       src: media/shared/how-to-use/new-tab-android.svg
-      alt: 'Trys „Android“ telefonai. 1: svetainė naujame skirtuke, rodyklė nuo ekrano krašto. 2: apibrėžtas kvadratėlis su skirtukų skaičiumi. 3: atverti skirtukai, apibrėžtas pamokos skirtukas. 4: atvertų programėlių sąrašas, naršyklė su pamoka.'
+      alt: 'Trys „Android“ telefonai. 1: apibrėžtas kvadratėlis su skirtukų skaičiumi. 2: atverti skirtukai, apibrėžtas pamokos skirtukas. 3: rodyklė nuo ekrano krašto. 4: programėlių sąrašas, naršyklė su pamoka.'
     tip: Naršyklėje „Samsung Internet“ skirtukų mygtukas – apačioje. Po ekranu trys mygtukai? Programėlių sąrašą atveria tas, kuris su kvadratu arba trimis brūkšniais.
   - title: Darykite tikrai tame pačiame telefone ar kompiuteryje
     kind: do
@@ -122,17 +122,17 @@ steps:
     text: |
       Kai kuriuose žingsniuose yra didelis mygtukas, pavyzdžiui, **Atidaryti lt.wikipedia.org**. Jis atveria svetainę naujame skirtuke. Ši pamoka lieka atverta.
 
-      Norėdami grįžti, paspauskite ‹ apačioje kairėje (1).
+      Norėdami grįžti, paspauskite **⋯** apačioje dešinėje (1), tada **Visi skirtukai** (2), tada šios pamokos skirtuką (3).
 
-      Ten jau atvėrėte kitų puslapių? Paspauskite skirtukų mygtuką – du kvadratėlius (2), tada šios pamokos skirtuką (3).
+      Iškart po atidarymo tinka ir ‹ apačioje kairėje (4).
 
-      Programėlėje? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite „Safari“ (4).
+      Programėlėje? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite „Safari“ (5).
 
       Pabandykite dabar: paspauskite **Atidaryti lt.wikipedia.org** ir grįžkite čia.
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
-      alt: 'Trys „iPhone“ telefonai. 1: svetainė naujame skirtuke, apibrėžtas ‹ apačioje. 2: apibrėžti du kvadratėliai. 3: atverti skirtukai, apibrėžtas pamokos skirtukas. 4: atvertų programėlių sąrašas, „Safari“ su pamoka.'
-    tip: Apačioje tik adresas ir **⋯**? Pirma paspauskite **⋯**, tada skirtukų mygtuką. Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
+      alt: 'Trys „iPhone“ telefonai. 1: apibrėžtas ⋯ apačioje, virš jo meniu. 2: eilutė su dviem kvadratėliais. 3: apibrėžtas pamokos skirtukas. 4: apibrėžtas ‹ apačioje. 5: programėlių sąrašas su „Safari“.'
+    tip: Apačioje dešinėje vietoj **⋯** du kvadratėliai? Paspauskite juos, tada šios pamokos skirtuką. Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
   - title: Darykite tikrai tame pačiame telefone ar kompiuteryje
     kind: do
     only: [windows, mac, chromebook]
