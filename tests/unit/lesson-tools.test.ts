@@ -365,6 +365,29 @@ describe('lessons:check: levels, tracks and skills', () => {
       'missing or not valid, and no other language has one to fall back to',
     ]);
   });
+
+  it('only the languages of the site count: a folder of another gets one line, none of its errors', () => {
+    newLocale('es', 'en', root); // no quotation marks or alphabet: an error wherever es counts
+    writeFileSync(join(root, 'site.config.yaml'), 'defaultLocale: en\nlocales: [en]\n');
+    const { lessons, files, others } = checkContent(root);
+    expect(others).toEqual(['es']);
+    expect([...new Set(lessons.map((l) => l.lang))]).toEqual(['en']);
+    expect(files.filter((f) => f.lang === 'es')).toEqual([]);
+    const { out } = cli('--quiet');
+    expect(out).toContain('skipped  es is not in locales of site.config.yaml, so it is not checked: delete content/es/ or ignore it');
+    expect(out).not.toMatch(/^error +es[/ ]/m);
+    expect(i18nStatus(root).map((r) => r.lang)).toEqual(['en']);
+    // Asked for by name, a language on its way is checked.
+    expect(
+      checkContent(root, { lang: 'es' })
+        .files.filter((f) => f.issue.level === 'error')
+        .map((f) => f.lang),
+    ).toEqual(['es', 'es']);
+    // Switched on, it counts.
+    writeFileSync(join(root, 'site.config.yaml'), 'defaultLocale: en\nlocales: [en, es]\n');
+    expect(checkContent(root).others).toEqual([]);
+    expect(i18nStatus(root).map((r) => r.lang)).toEqual(['en', 'es']);
+  });
 });
 
 describe('front matter helpers', () => {

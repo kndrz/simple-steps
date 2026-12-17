@@ -362,6 +362,10 @@ forks should read **Changed** and **Removed** before pulling).
 ### Fixed
 - The English site showed notes for translators ("Adapt for your country: …") to learners in eight
   lessons.
+- `lessons:check` and `i18n:status` checked every folder in `content/`, so a fork that kept
+  `content/lt/` (docs/FORKING.md lets it) failed on Lithuanian lessons it does not publish. They now
+  check the languages of `locales` in `site.config.yaml` and print one line for any other folder
+  (`--lang` still checks a language that is not switched on yet).
 - `npm run setup` for a new site kept the old site's name in its other languages: a Spanish fork
   set up as in docs/FORKING.md called its English pages "Simple Steps". A new site's other
   languages now start from its own name (`--name-<lang>` or the question still changes each).

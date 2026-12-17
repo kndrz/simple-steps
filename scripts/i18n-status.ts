@@ -21,7 +21,8 @@
  * the source lesson (made up, mistyped, or from another repository). Outdated is work, not a
  * failure. "Unknown" is no failure only when it cannot be checked here: a shallow clone (CI checks
  * out the whole history), no git at all (a container run of a worktree), or a source language a
- * fork deleted.
+ * fork deleted. Only the languages of `locales` in site.config.yaml are listed; a content folder of
+ * another language (a fork keeps upstream's) gets one line.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -36,8 +37,11 @@ import {
   lessonIds,
   LOCALE_CODE,
   NAME_FILES,
+  notInLocales,
   readLesson,
+  readSiteConfig,
   setFrontMatter,
+  siteLangs,
   splitFrontMatter,
   translationFreshness,
 } from './lib/lessons.ts';
@@ -77,8 +81,11 @@ export function i18nStatus(root = '.', template = 'en'): LangStatus[] {
     : [];
   const read = (lang: string): Strings => JSON.parse(readFileSync(join(localeDir, `${lang}.json`), 'utf8'));
   const reference = uiLangs.includes(template) ? flatKeys(read(template)) : [];
-  const langs = [...new Set([...uiLangs, ...contentLangs(root)])].filter((l) => LOCALE_CODE.test(l)).sort();
-  const allIds = new Set(contentLangs(root).flatMap((l) => lessonIds(l, root)));
+  // The site's languages (every one there is, when the config names none).
+  const locales = readSiteConfig(root).locales;
+  const shown = (l: string) => !Array.isArray(locales) || locales.includes(l);
+  const langs = [...new Set([...uiLangs, ...contentLangs(root)])].filter((l) => LOCALE_CODE.test(l) && shown(l)).sort();
+  const allIds = new Set(siteLangs(root).langs.flatMap((l) => lessonIds(l, root)));
   let history: boolean | undefined;
 
   return langs.map((lang) => {
@@ -223,6 +230,7 @@ function main() {
     return;
   }
   const rows = i18nStatus().filter((r) => !values.lang || r.lang === values.lang);
+  if (!values.json && !values.lang) for (const lang of siteLangs().others) console.log(`skipped: ${notInLocales(lang)}`);
   if (values.strict) {
     const untracked = untrackedTranslations(rows, defaultLocale());
     const wrong = badRevs(rows);

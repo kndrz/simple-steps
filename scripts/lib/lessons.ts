@@ -37,6 +37,33 @@ export function contentLangs(root = '.'): string[] {
     .sort();
 }
 
+/** site.config.yaml (or the file in $SITE_CONFIG) as written, not checked; {} when there is none or it is no YAML. */
+export function readSiteConfig(root = '.'): Record<string, unknown> {
+  try {
+    return (parse(readFileSync(process.env.SITE_CONFIG || join(root, 'site.config.yaml'), 'utf8')) as Record<string, unknown>) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * The languages of content/ this site publishes (`locales` of site.config.yaml), and `others`: folders
+ * of languages it does not (a fork keeps upstream's, or a language is not switched on yet). Every
+ * folder counts when the config names no locales. `also`: a language asked for by name (--lang),
+ * switched on or not.
+ */
+export function siteLangs(root = '.', also?: string): { langs: string[]; others: string[] } {
+  const all = contentLangs(root);
+  const locales = readSiteConfig(root).locales;
+  if (!Array.isArray(locales)) return { langs: all, others: [] };
+  const langs = all.filter((l) => locales.includes(l) || l === also);
+  return { langs, others: all.filter((l) => !langs.includes(l)) };
+}
+
+/** The one line the checks print for a content folder of a language the site does not publish. */
+export const notInLocales = (lang: string) =>
+  `${lang} is not in locales of site.config.yaml, so it is not checked: delete content/${lang}/ or ignore it`;
+
 /** Lesson ids in the order of their numbers: "99-…" before "100-…" (plain text order puts "100-…" after "10-…"). */
 export const byLessonNumber = (a: string, b: string): number =>
   (Number.parseInt(a, 10) || 0) - (Number.parseInt(b, 10) || 0) || (a < b ? -1 : a > b ? 1 : 0);

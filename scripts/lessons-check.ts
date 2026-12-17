@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Check every lesson in every language (docs/LESSONS.md):
+ * Check every lesson in every language of the site (docs/LESSONS.md):
  *
  *   npm run lessons:check                     all lessons
- *   npm run lessons:check -- --lang lt        one language
+ *   npm run lessons:check -- --lang lt        one language (also one that is not in locales yet)
  *   npm run lessons:check -- --lesson 01-email
  *   npm run lessons:check -- --quiet          errors only
  *
@@ -16,7 +16,8 @@
  * known ids, no cycles, one number per lesson, the same ids in every language, plus hints (a skill
  * nobody teaches, a level without a safety lesson …). Errors in a published lesson (or in
  * levels.yaml, groups.yaml, skills.yaml) fail (exit 1); in a draft or review lesson they are
- * listed as reminders. Part of `npm run gate`.
+ * listed as reminders. Part of `npm run gate`. Only the languages of `locales` in site.config.yaml
+ * are checked; a content folder of another language (a fork keeps upstream's) gets one line.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -39,7 +40,7 @@ import type { z } from 'astro/zod';
 import { type CurriculumLesson, curriculumIssues, type Ladder } from '../src/lib/curriculum.ts';
 import { type Practice, practiceSchema } from '../src/lib/practice.ts';
 import { groupsSchema, type Lesson, lessonSchema, levelsSchema, skillNamesSchema, skillsSchema } from '../src/lib/schema.ts';
-import { contentLangs, lessonIds, practiceFile, readLesson } from './lib/lessons.ts';
+import { lessonIds, notInLocales, practiceFile, readLesson, readSiteConfig, siteLangs } from './lib/lessons.ts';
 import { budgetProblems } from './lib/media.mjs';
 import { answerHelp } from './lib/cli.ts';
 
@@ -77,9 +78,9 @@ function loadPractice(lang: string, id: string, root: string): { practice?: Prac
   }
 }
 
-export function loadAll(root = '.'): Loaded[] {
+export function loadAll(root = '.', langs = siteLangs(root).langs): Loaded[] {
   const out: Loaded[] = [];
-  for (const lang of contentLangs(root)) {
+  for (const lang of langs) {
     for (const id of lessonIds(lang, root)) {
       try {
         const file = readLesson(lang, id, root);
@@ -110,11 +111,7 @@ export function loadAll(root = '.'): Loaded[] {
 
 /** The language the others are compared with: defaultLocale of site.config.yaml (when readable). */
 function siteConfig(root: string): { defaultLocale?: string; allowUnverified?: unknown; url?: unknown } {
-  try {
-    return parse(readFileSync(process.env.SITE_CONFIG || join(root, 'site.config.yaml'), 'utf8')) ?? {};
-  } catch {
-    return {};
-  }
+  return readSiteConfig(root);
 }
 
 function defaultLang(root: string): string | undefined {
@@ -146,9 +143,8 @@ function readYaml<S extends z.ZodType>(root: string, path: string, schema: S): {
  * learners get them), with its levels.yaml and groups.yaml (or the default language's). Issues of
  * a lesson go to that lesson in its own language; issues of a file are returned.
  */
-function checkCurriculum(root: string, all: Loaded[]): FileIssue[] {
+function checkCurriculum(root: string, all: Loaded[], langs: string[]): FileIssue[] {
   const files: FileIssue[] = [];
-  const langs = contentLangs(root);
   const def = defaultLang(root) ?? langs[0] ?? '';
   const fileError = (lang: string, where: string, message: string) =>
     files.push({ lang, issue: { rule: 'schema', level: 'error', where, message } });
@@ -237,8 +233,12 @@ function localeMeta(root: string, lang: string): { quotes?: string; letters?: st
 }
 
 /** Every lesson with its issues, and the issues of the files of levels, tracks and skills. */
-export function checkContent(root = '.', only: { lang?: string; lesson?: string } = {}): { lessons: Loaded[]; files: FileIssue[] } {
-  const all = loadAll(root);
+export function checkContent(
+  root = '.',
+  only: { lang?: string; lesson?: string } = {},
+): { lessons: Loaded[]; files: FileIssue[]; others: string[] } {
+  const { langs, others } = siteLangs(root, only.lang);
+  const all = loadAll(root, langs);
   const pub = (p: string) => join(root, 'public', p);
   const pages = (lang: string) =>
     existsSync(join(root, 'content', lang, 'pages'))
@@ -249,7 +249,7 @@ export function checkContent(root = '.', only: { lang?: string; lesson?: string 
     exists: (p) => existsSync(pub(p)),
     read: (p) => (existsSync(pub(p)) ? readFileSync(pub(p), 'utf8') : undefined),
     lessonExists: (_lang, id) => all.some((l) => l.id === id),
-    pageExists: (lang, slug) => pages(lang).includes(slug) || contentLangs(root).some((l) => pages(l).includes(slug)),
+    pageExists: (lang, slug) => pages(lang).includes(slug) || langs.some((l) => pages(l).includes(slug)),
     quotes: (lang) => localeMeta(root, lang).quotes,
     allowUnverified: unverifiedAllowed(siteConfig(root).allowUnverified, siteConfig(root).url),
     sameFile: (a, b) => existsSync(pub(a)) && existsSync(pub(b)) && readFileSync(pub(a)).equals(readFileSync(pub(b))),
@@ -283,12 +283,12 @@ export function checkContent(root = '.', only: { lang?: string; lesson?: string 
   for (const id of ids) {
     const versions = all.filter((l) => l.id === id && l.lesson).map((l) => ({ lang: l.lang, lesson: l.lesson!, practice: l.practice }));
     const letters = (lang: string) => localeMeta(root, lang).letters ?? '';
-    for (const issue of checkAcrossLanguages(versions, defaultLang(root), letters, contentLangs(root))) {
+    for (const issue of checkAcrossLanguages(versions, defaultLang(root), letters, langs)) {
       const target = all.find((l) => l.id === id && (l.lang === issue.where || issue.where === 'all languages'));
       target?.issues.push(issue);
     }
   }
-  const files = checkCurriculum(root, all);
+  const files = checkCurriculum(root, all, langs);
   const copied = allowUnverifiedProblem(siteConfig(root).allowUnverified, siteConfig(root).url);
   if (copied) {
     files.push({
@@ -298,7 +298,7 @@ export function checkContent(root = '.', only: { lang?: string; lesson?: string 
   }
   // Every language's quotation marks and alphabet: the quote and bracket rules above use them, and
   // would skip a language without them, or hold it to another language's marks.
-  for (const lang of contentLangs(root)) {
+  for (const lang of langs) {
     for (const message of localeMetaProblems(localeMeta(root, lang))) {
       files.push({ lang, issue: { rule: 'schema', level: 'error', where: `locales/${lang}.json`, message } });
     }
@@ -307,6 +307,7 @@ export function checkContent(root = '.', only: { lang?: string; lesson?: string 
   return {
     lessons: all.filter((l) => (!only.lang || l.lang === only.lang) && (!only.lesson || l.id === only.lesson)),
     files: only.lesson ? [] : files.filter((f) => !only.lang || f.lang === only.lang),
+    others: only.lang ? [] : others,
   };
 }
 
@@ -324,9 +325,9 @@ function lessonText(l: Loaded): string {
 export const lessonHosts = (l: Loaded) => externalHosts(lessonText(l));
 
 /** Raw HTML in content/<lang>/pages/*.md (legal pages): one line per page that has some. */
-export function pageProblems(root = '.'): string[] {
+export function pageProblems(root = '.', langs = siteLangs(root).langs): string[] {
   const problems: string[] = [];
-  for (const lang of contentLangs(root)) {
+  for (const lang of langs) {
     const dir = join(root, 'content', lang, 'pages');
     if (!existsSync(dir)) continue;
     for (const file of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
@@ -342,8 +343,9 @@ function main() {
   const { values } = parseArgs({
     options: { lang: { type: 'string' }, lesson: { type: 'string' }, quiet: { type: 'boolean', default: false } },
   });
-  const { lessons: results, files } = checkContent('.', { lang: values.lang, lesson: values.lesson });
-  const pages = values.lesson ? [] : pageProblems('.');
+  const { lessons: results, files, others } = checkContent('.', { lang: values.lang, lesson: values.lesson });
+  for (const lang of others) console.log(`skipped  ${notInLocales(lang)}`);
+  const pages = values.lesson ? [] : pageProblems('.', siteLangs('.', values.lang).langs);
   for (const p of pages) console.log(p);
   let errors = pages.length;
   let warnings = 0;
