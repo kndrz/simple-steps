@@ -125,14 +125,14 @@ test('lesson without steps yet: the short version, an honest note, no dead end',
   await expect(page).toHaveURL(new RegExp(`${root}lessons/$`));
 });
 
-test('home: after a started lesson the big key says "Continue" and opens the next step', async ({ page }) => {
+test('home: after a started lesson the big key says "Continue" and opens the step where the learner stopped', async ({ page }) => {
   await page.goto(`${guideUrl}1/`);
   await page.goto(`${guideUrl}2/`);
   await page.goto(``);
   const key = page.locator('.button-giant');
   await expect(key).toHaveText(t('home.continue'));
   await key.click();
-  await expect(page).toHaveURL(new RegExp(`${guideUrl}3/$`));
+  await expect(page).toHaveURL(new RegExp(`${guideUrl}2/$`));
 });
 
 test('lessons list: levels from the content, every lesson open, time on every card', async ({ page }) => {
