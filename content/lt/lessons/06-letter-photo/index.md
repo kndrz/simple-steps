@@ -72,11 +72,11 @@ steps:
   - title: Paklauskite, ko iš jūsų norima
     kind: do
     text: |
-      Teksto laukelyje parašykite:
+      Teksto laukelyje parašykite klausimą (1):
 
       **Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?**
 
-      Paspauskite mygtuką su rodykle ir palaukite atsakymo.
+      Paspauskite mygtuką su rodykle (2) ir palaukite atsakymo.
     image:
       src: media/shared/chatgpt/phone-photo-question.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: nuotrauka teksto laukelyje, po ja klausimas (1) ir apvalus siuntimo mygtukas su rodykle (2).'

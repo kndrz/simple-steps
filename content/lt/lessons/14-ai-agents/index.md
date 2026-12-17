@@ -44,7 +44,7 @@ steps:
 
       DI agentas žengia žingsnį toliau. Jūs duodate jam užduotį, ir jis ją atlieka jūsų įrenginyje arba naršyklėje. Atidaro puslapius, spaudžia mygtukus ir rašo į formas.
 
-      Paveikslėlyje 1 – pokalbis, 2 – dirbantis agentas.
+      Paveikslėlyje: pokalbis (1) ir dirbantis agentas (2).
     image:
       src: media/shared/ai-basics/agent-acts.svg
       alt: 'Du paveikslėliai. 1 – DI programėlė su klausimu ir parašytu atsakymu. 2 – tinklalapis, kuriame žymeklis su maža žvaigždute pats spaudžia mygtuką.'
@@ -124,7 +124,7 @@ steps:
     text: |
       Atsargus agentas prieš svarbų veiksmą paklausia: „Ar galiu atidaryti šią svetainę?“, „Ar siųsti šią formą?“
 
-      Perskaitykite visą klausimą. Tik tada atsakykite.
+      Perskaitykite visą klausimą (1). Tik tada atsakykite (2).
 
       Klausimas siūlo leisti visada? Rinkitės atsakymą tik šiam kartui. Leisti dar kartą galėsite ir vėliau. To, kas padaryta, nebeatšauksite.
     image:

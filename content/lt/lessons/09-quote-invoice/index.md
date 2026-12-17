@@ -79,13 +79,15 @@ steps:
   - title: Paprašykite pataisyti
     kind: do
     text: |
-      Tekstą galite taisyti tiek kartų, kiek reikia. Rašykite trumpai:
+      Tekstą galite taisyti tiek kartų, kiek reikia. Rašykite trumpą prašymą (1):
 
       **Trumpiau.**
 
       **Pridėk, kad kaina galioja 14 dienų.**
 
       **Parašyk paprasčiau, be oficialių žodžių.**
+
+      DI parašys naują, pataisytą tekstą (2).
     image:
       src: media/shared/chatgpt/shorter.svg
       alt: „ChatGPT“ puslapis su „ChatGPT“ parašytu tekstu. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis tekstas.

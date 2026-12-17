@@ -137,7 +137,7 @@ steps:
 
       Verta peržiūrėti du kitus jungiklius. Paspauskite nustatymus (**Settings**), tada suasmeninimą (**Personalization**) (1).
 
-      Išjunkite išsaugotus prisiminimus (**Saved memories**). Tada „Copilot“ nebekaups žinių apie jus. Išjunkite reklamos suasmeninimą (**Allow ads personalization**). Tada reklama nebesirems jūsų pokalbiais. Abu jungikliai paveikslėlyje pažymėti skaičiumi 2.
+      Išjunkite išsaugotus prisiminimus (**Saved memories**). Tada „Copilot“ nebekaups žinių apie jus. Išjunkite reklamos suasmeninimą (**Allow ads personalization**). Tada reklama nebesirems jūsų pokalbiais. Abu jungikliai paveikslėlyje pažymėti tuo pačiu numeriu (2).
     image:
       src: media/shared/copilot/settings.svg
       alt: „Copilot“ nustatymai. Skaičiumi 1 pažymėtas skyrius su žmogaus ženklu. Skaičiumi 2 – du išjungti jungikliai, apibrėžti kartu.

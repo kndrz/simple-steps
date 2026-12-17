@@ -50,13 +50,13 @@ steps:
   - title: Paprašykite pataisyti
     kind: do
     text: |
-      Perskaitykite, ką DI parašė. Ne jūsų stilius? Parašykite, ką keisti:
+      Perskaitykite, ką DI parašė. Ne jūsų stilius? Parašykite, ką keisti (1):
 
       - **Trumpiau.**
       - **Ne taip oficialiai.**
       - **Linksmiau.**
 
-      Prašyti galite tiek kartų, kiek norite.
+      DI parašys naują žinutę (2). Prašyti galite tiek kartų, kiek norite.
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmąja žinute skaičius 1 žymi trumpą prašymą, 2 – naują, trumpesnę žinutę.'

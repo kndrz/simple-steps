@@ -80,7 +80,7 @@ steps:
   - title: Įjunkite antrą užraktą
     kind: do
     text: |
-      Svarbiausioms paskyroms įjunkite patvirtinimą dviem žingsniais. Tada jungiantis iš naujo įrenginio vien slaptažodžio neužtenka. Dar reikia kodo, kuris ateina į jūsų telefoną.
+      Svarbiausioms paskyroms įjunkite patvirtinimą dviem žingsniais. Tada jungiantis iš naujo įrenginio vien slaptažodžio (1) neužtenka. Dar reikia kodo, kuris ateina į jūsų telefoną (2).
 
       Net sužinojęs slaptažodį, svetimas žmogus be jūsų telefono neprisijungs.
 

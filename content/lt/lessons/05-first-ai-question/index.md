@@ -73,7 +73,7 @@ steps:
     text: |
       DI prisimena, apie ką kalbate. Klausimo kartoti nereikia.
 
-      Tame pačiame laukelyje parašykite **Trumpiau.** arba **Paaiškink paprastais žodžiais.** Vėl paspauskite mygtuką su rodykle.
+      Tame pačiame laukelyje parašykite trumpą prašymą (1): **Trumpiau.** arba **Paaiškink paprastais žodžiais.** Vėl paspauskite mygtuką su rodykle. Po juo atsiras naujas, trumpesnis atsakymas (2).
     image:
       src: media/shared/chatgpt/shorter.svg
       alt: „ChatGPT“ puslapis su ilgu atsakymu. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis atsakymas.

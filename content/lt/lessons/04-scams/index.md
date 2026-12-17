@@ -65,7 +65,7 @@ steps:
     text: |
       Dažniausia apgavystė – žinutė, kurios nelaukėte. Pavyzdžiui: „Jūsų siuntinys sulaikytas. Sumokėkite 1,99 € per 24 valandas“ ir nuoroda.
 
-      Paveikslėlyje: 1 – nepažįstamas siuntėjas, 2 – skubinimas, 3 – nuoroda. Ji veda į netikrą svetainę, kuri paprašys kortelės duomenų.
+      Paveikslėlyje: nepažįstamas siuntėjas (1), skubinimas (2) ir nuoroda (3). Ji veda į netikrą svetainę, kuri paprašys kortelės duomenų.
 
       Nuorodos nespauskite. Laukiate siuntinio? Patys atsidarykite kurjerio programėlę arba svetainę ir pasitikrinkite ten.
     image:

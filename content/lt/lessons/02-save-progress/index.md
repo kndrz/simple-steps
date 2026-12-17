@@ -59,7 +59,7 @@ steps:
   - title: Įrašykite savo el. pašto adresą
     kind: do
     text: |
-      Laukelyje **Jūsų el. pašto adresas** įrašykite savo adresą. Patikrinkite kiekvieną raidę.
+      Laukelyje **Jūsų el. pašto adresas** (1) įrašykite savo adresą. Patikrinkite kiekvieną raidę.
 
       Paspauskite **Atsiųsti man kodą**. Slaptažodžio čia nereikia.
     image:
@@ -92,7 +92,7 @@ steps:
   - title: Įveskite kodą
     kind: do
     text: |
-      Grįžkite į šią svetainę. Laukelyje **Kodas iš laiško (6 skaičiai)** įrašykite 6 skaičius iš laiško.
+      Grįžkite į šią svetainę. Laukelyje **Kodas iš laiško (6 skaičiai)** (1) įrašykite 6 skaičius iš laiško.
 
       Paspauskite **Tikrinti kodą**. Pamatysite užrašą „Atlikta. Jūsų pažanga išsaugota.“
     image:

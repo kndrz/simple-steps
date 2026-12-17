@@ -72,13 +72,15 @@ steps:
   - title: Pakeiskite toną
     kind: do
     text: |
-      Atsakymas ne toks, kokio norėjote? Pasakykite tai vienu žodžiu ar sakiniu:
+      Atsakymas ne toks, kokio norėjote? Pasakykite tai vienu žodžiu ar sakiniu (1):
 
       **Griežčiau.**
 
       **Trumpiau.**
 
       **Paprasčiau, taip, kaip kalbu aš.**
+
+      DI parašys naują atsakymą (2).
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmąja atsakymu skaičius 1 žymi trumpą prašymą, 2 – naują, trumpesnį atsakymą.'

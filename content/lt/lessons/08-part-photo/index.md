@@ -68,11 +68,11 @@ steps:
   - title: Parašykite klausimą
     kind: do
     text: |
-      Prie nuotraukos parašykite: **Kas tai? Kas dažniausiai genda ir ką tikrinti pirmiausia?**
+      Prie nuotraukos parašykite klausimą (1): **Kas tai? Kas dažniausiai genda ir ką tikrinti pirmiausia?**
 
       Pridėkite, ką žinote: markę, modelį, pagaminimo metus. Pavyzdžiui: **Skalbyklė, 2018 metų, ekranėlyje rodo E21.**
 
-      Paspauskite siuntimo mygtuką – rodyklę šalia teksto laukelio.
+      Paspauskite siuntimo mygtuką (2) – rodyklę šalia teksto laukelio.
     image:
       src: media/shared/chatgpt/phone-photo-question.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: nuotrauka teksto laukelyje, po ja klausimas (1) ir apvalus siuntimo mygtukas su rodykle (2). Mikrofono ženklas – jo kairėje.'

@@ -46,6 +46,8 @@ steps:
       Gavote keistą žinutę, el. laišką ar skambutį? Nuorodos nespauskite, neatsakykite ir neperskambinkite.
 
       Žinutė niekur nedings. Pasitikrinti užtruks minutę, o sukčiai kaip tik tikisi, kad skubėsite.
+
+      Pavyzdys paveikslėlyje: nepažįstamas siuntėjas (1), skubinimas (2) ir nuoroda (3).
     image:
       src: media/shared/safety/scam-message.svg
       alt: Telefone – žinutė. Skaičiumi 1 pažymėtas nepažįstamas siuntėjas, 2 – eilutė su laikrodžiu, 3 – mėlyna nuoroda su raudonu kryželiu šalia.
@@ -104,7 +106,7 @@ steps:
     text: |
       Į žinutę neatsakykite. Siuntėją užblokuokite.
 
-      Jau paspaudėte nuorodą, įvedėte duomenis ar sumokėjote? Tada skubiai darykite tai, kas aprašyta [pamokos apie sukčius paskutiniame žingsnyje](lesson:04-scams/8).
+      Jau paspaudėte nuorodą, įvedėte duomenis ar sumokėjote? Tada skubiai: skambinkite bankui (1), praneškite policijai (2) ir pakeiskite slaptažodžius (3). Daugiau – [pamokos apie sukčius paskutiniame žingsnyje](lesson:04-scams/8).
     image:
       src: media/shared/safety/act-fast.svg
       alt: 'Trys žingsniai: 1 – skambutis bankui, 2 – skambutis policijai, 3 – senas raktas pakeičiamas nauju.'

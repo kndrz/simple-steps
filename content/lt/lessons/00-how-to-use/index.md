@@ -27,7 +27,7 @@ steps:
   - title: Viename ekrane – vienas žingsnis
     kind: read
     text: |
-      Kiekvienoje pamokoje yra keli trumpi žingsniai. Viename ekrane – vienas žingsnis.
+      Kiekvienoje pamokoje yra keli trumpi žingsniai. Viename ekrane – vienas žingsnis. Viršuje matote žingsnio numerį ir akmenėlius (1), po jais – žingsnio pavadinimą (2). Apačioje – mygtukus, kuriais einate toliau ar atgal (3).
 
       Eikite savo tempu. Čia niekas neskaičiuoja laiko.
     image:

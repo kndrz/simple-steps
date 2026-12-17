@@ -49,7 +49,7 @@ steps:
   - title: Įrašykite vardą ir pavardę
     kind: do
     text: |
-      Laukelyje **Vardas** įrašykite savo vardą. Laukelyje **Pavardė** – pavardę.
+      Laukelyje **Vardas** (1) įrašykite savo vardą. Laukelyje **Pavardė** (2) – pavardę.
 
       Tada paspauskite mėlyną mygtuką **Kitas**.
     image:
@@ -95,7 +95,7 @@ steps:
     text: |
       Sugalvokite slaptažodį iš bent 12 ženklų. Rašykite be lietuviškų raidžių. Gerai tinka trys nesusiję žodžiai ir skaičius.
 
-      Tą patį slaptažodį įrašykite laukeliuose **Slaptažodis** ir **Patvirtinti**. Pažymėkite **Rodyti slaptažodį** – matysite, ką rašote. Tada paspauskite **Kitas**.
+      Tą patį slaptažodį įrašykite laukeliuose **Slaptažodis** (1) ir **Patvirtinti** (2). Pažymėkite **Rodyti slaptažodį** – matysite, ką rašote. Tada paspauskite **Kitas**.
     image:
       src: third-party/lt/01-email/6.webp
       alt: „Google“ puslapis slaptažodžiui sukurti. Skaičius 1 žymi laukelį „Slaptažodis“, skaičius 2 – laukelį „Patvirtinti“. Apibrėžtas langelis „Rodyti slaptažodį“.
@@ -106,7 +106,7 @@ steps:
     text: |
       „Google“ patikrina, ar paskyrą kuria žmogus. Įrašykite savo mobiliojo telefono numerį ir paspauskite **Kitas**.
 
-      Į telefoną ateis SMS žinutė su 6 skaitmenų kodu. Įrašykite kodą puslapyje ir vėl paspauskite **Kitas**.
+      Į telefoną ateis SMS žinutė su 6 skaitmenų kodu (1). Įrašykite kodą į laukelį puslapyje (2) ir vėl paspauskite **Kitas**.
     image:
       src: media/shared/email/phone-code.svg
       alt: Telefone – SMS žinutė su 6 skaitmenų kodu, pažymėta skaičiumi 1. Rodyklė rodo į puslapį, kuriame skaičiumi 2 pažymėtas laukelis kodui, o po juo – mygtukas.
