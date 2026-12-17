@@ -275,8 +275,9 @@ word next to them is the name.
   `open:` of its own has the same key and way back at the foot of its short version on its first
   page (not on the print sheet), as a plain key there (the amber one is "Show me step by step"),
   its way back starting "It opens in a new tab." (read on its own, nothing else says it).
-- **Both ways between the tabs.** Back brings the lesson only right after opening; after a page or
-  two on the site it walks through those pages and stops. The tabs always work. The learner reads
+- **Both ways between the tabs.** Back is never a way back: on a phone it closes a tab a link
+  opened, on its first page; after a page or two on the site it walks through those pages and
+  stops. The tabs always work. The learner reads
   a step here and does it on the site, so every step that goes on in the opened tab has one
   compact line under its title, left-ruled, the first thing after it, with the site's name: "**Switch
   to the Google tab:** press ⧉ and choose it. Come back the same way: choose this lesson." The
@@ -288,8 +289,10 @@ word next to them is the name.
   involves another app says what to do first; after its text, "**If you opened another app:**" the
   app switcher, then the browser. Which steps get a line is found from the steps' data
   (`src/lib/come-back.ts`, [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). Under the Open
-  key the line is one way, "**Back to this lesson:** …"; Back right after opening is named once,
-  on the Open key's step, under its text, on phones only.
+  key the line is one way, "**Back to this lesson:** …". The site's line ends with a plain link
+  (the Open key's arrow out of a box), "Tab gone? Open Google again", running on after its words
+  and 48px tall to press: the key's address again, in a new tab. On the shortest phones (568px) it
+  follows the step's text instead, so the picture's marks stay 24px.
 - **"Show me how to switch tabs"**, a plain key under the text of every step with the key or a
   way-back line, and behind the come-back card's "How to come back here". It opens a sheet over the
   step, like "Explain it simply": lesson 0's drawing of both ways on the learner's device and its

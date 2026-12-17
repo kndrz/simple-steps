@@ -39,17 +39,17 @@ Some questions no test machine and no source settles. When a tester happens to h
 add the check after the five tasks (still without pointing), and note the answer with the phone,
 the browser and its version (Settings, About):
 
-- **iPhone, Safari: does ‹ right after opening return to the lesson?** Lesson 1, press **Open
-  gmail.com**, then ‹ at the bottom left on Google's first page. The tab opens with
-  `rel="noopener"`; WebKit's "back to close tab" should still close it and show the lesson. Then
-  once more after two pages on the site: ‹ should walk back through them and stop, and
-  **⋯ → All Tabs → the lesson's tab** (the line under the step's title) should get them there.
-- **Samsung Internet: does Back return to the lesson?** On a Samsung phone, in Samsung Internet:
-  lesson 1, press the **Open gmail.com** key, then the phone's Back (a swipe from the edge, or the
-  back key) on Google's first page. Is the lesson there again? Chrome on Android and Safari on an
-  iPhone close the new tab and show the lesson; Samsung Internet is not verified
-  ([LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). Is its tabs key where the line says
-  (Samsung Internet keeps it at the bottom)? Put the answers in that table.
+- **After pressing Back in the opened site tab: does the tab close? Does "Open again" help?** In
+  Chrome on Android, Samsung Internet and Safari on an iPhone: lesson 1, press **Open gmail.com**,
+  then Back on Google's first page (Android: a swipe from the edge, or the back key; iPhone: ‹ at
+  the bottom left). Does the Google tab close and the lesson show? Chrome and Safari should close
+  it ("back to close tab"); Samsung Internet is not verified. Then **I did it, next**: step 2 says
+  "Switch to the Google tab", which is gone. Does the tester find **Tab gone? Open Google again**
+  at the end of that line, and does it open Google's page in a new tab with the lesson still in its
+  own? Once more after two pages on the site: Back should walk back through them and stop, and the
+  tabs (the line under the step's title) should get them to the lesson. Is the tabs key where the
+  line says (Samsung Internet keeps it at the bottom)? Put the answers in the table in
+  [LESSONS.md](LESSONS.md#doing-it-on-the-same-device).
 - **Samsung Internet: where is the tabs button?** On a Samsung phone, in Samsung Internet: lesson
   1, **Open gmail.com**, then back to the lesson and **I did it, next**. Step 2 says "Switch to the
   Google tab: press ② and choose it". Does the tester find the tabs button (Samsung Internet
@@ -72,8 +72,8 @@ the browser and its version (Settings, About):
 - **Does the tab show the site's icon?** In the tab list (Android: the square with a number;
   iPhone: ⋯ → All Tabs), is the lesson's tab the one with the amber stair and the site's name?
 
-When a phone does something else, fix the words in `locales/<lang>.json` › `wayBack` and
-`open.shortcut`, and the table in LESSONS.md, in the same pull request.
+When a phone does something else, fix the words in `locales/<lang>.json` › `wayBack`, and the
+table in LESSONS.md, in the same pull request.
 
 ## What to note
 

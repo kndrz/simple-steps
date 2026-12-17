@@ -159,6 +159,8 @@ steps:
   (`only:`) and a lesson for computers only may say the place (`lessons:check` rule `position`, a
   hint; each language's place words and control words are in `locales/<lang>.json` › `meta`:
   `positionWords`, `controlWords`, a `*` ends a stem, a word in `**…**` counts only in bold).
+  It stays a warning in a published lesson on purpose: it matches words, not meaning, and "at the
+  top" beside "tab" may well be a website's own tab or menu, which only a person can tell apart.
 - **Every "press X" names X as the screen shows it**, read off a real screen: "press **Log in**",
   never "press the link that lets you carry on". Words nobody could read off a screen (a sign-up
   nobody went through) make the lesson `unverified:`. A drawing that shows several of the named
@@ -265,9 +267,11 @@ open with the Open button; addresses are practised in Try it.**
   top of the screen, without opening it"): the lesson stays in front. Such a step, done on the
   site with a notice from another app, says `away: notice` (below).
 
-**Both ways between the tabs, on every step.** Back brings the lesson only right after opening:
-after a page or two on the site, Back walks through those pages and stops. What always works is
-the browser's tabs key. And the learner reads each step here, then does it on the site. So every
+**Both ways between the tabs, on every step.** Back is never a way back. On a phone, Back on the
+first page of a tab a link opened closes that tab (table below): the lesson shows, but the next
+step says "switch to the Google tab", which is gone. After a page or two on the site, Back walks
+through those pages and stops. What always works is the browser's tabs key. And the learner reads
+each step here, then does it on the site. So every
 step that goes on in the tab the Open key opened says first, under its title, both ways for the
 learner's device, with the site's name:
 
@@ -290,8 +294,10 @@ from another app, such as a code sent by text message: the site's line under the
 after the text, for the learner who opened the message anyway. Which steps get which line is found
 from the steps' data, not written by hand (`src/lib/come-back.ts` › `wayBackLines`): after the
 Open key's step, every `do` step that goes on in that tab gets the site's line; a step with its
-own picture of this site, a Try it, a `read` or `spot` step ends the run. Back stays only as the
-shortcut right after opening, on the Open key's step (`open.shortcut.<device>`, phones only).
+own picture of this site, a Try it, a `read` or `spot` step ends the run. The site's line ends
+with a link, "Tab gone? Open Google again" (`wayBack.site.reopen`): the Open key's address once
+more, in a new tab, for the learner whose tab Back closed (on the shortest phones, 568px, it
+follows the step's text, so the picture keeps its room).
 Under the text, **Show me how to switch tabs** opens lesson 0's drawing of both ways on the
 learner's device over the step (`wayBack.how.<device>.<n>`, numbered like the drawing): the
 lesson's address stays. The page's tab is named after the site and the step first ("Ir aš moku ·
@@ -301,7 +307,7 @@ A way back names the exact control and its place, as the screen shows it: "the s
 number at the top right", "swipe in from the left or right edge", "its tab at the top of the
 window"; never "go back" or "switch tabs" alone ([the rubric](review/LESSON-RUBRIC.md), point 8).
 
-**Back returns to the lesson** (checked 2026-12-17; notes in the project's research):
+**Back on the new tab's first page closes it** (checked 2026-12-17; notes in the project's research):
 
 | Browser | Back on the new tab's first page | `rel="noopener"` |
 |---|---|---|
@@ -313,7 +319,7 @@ window"; never "go back" or "switch tabs" alone ([the rubric](review/LESSON-RUBR
 
 `noreferrer` adds nothing: the site already sends `Referrer-Policy: no-referrer`. When Back does not
 bring the lesson (a browser not in the table, or after a few pages on the site), the tabs key
-does: that is why the tabs are the one way back, and Back only its shortcut. Samsung Internet and
+does: that is why the tabs are the one way back, and no line names Back. Samsung Internet and
 the phone opening the site's own app instead (Gmail, ChatGPT) are checked by hand
 ([USER-TESTING.md](USER-TESTING.md)).
 
@@ -358,8 +364,8 @@ step that teaches one of them (`comeBack: true`, or `control: tabs`, `back` or `
 written once per device, each with its own drawing ([several devices](#one-lesson-several-devices)),
 so the picture shows exactly the learner's screen (`lessons:check` rule `control`, an error in a
 published lesson). Lesson 0's way back is three steps: `only: [android]`, `only: [iphone]`,
-`only: [windows, mac, chromebook]`, each built around the tabs key, with Back right after opening
-and the app switcher; their drawings are the ones **Show me how** shows.
+`only: [windows, mac, chromebook]`, each built around the tabs key, with the app switcher; their
+drawings are the ones **Show me how** shows.
 
 ### Recipes
 
@@ -802,7 +808,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a straight `"` or another language's quotation mark in what learners read, or a quote never closed (each language's marks: `meta.quotes` in `locales/<lang>.json`) | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |
 | `translatedFrom` names a language that lacks the lesson | |
-| a language without its own `meta.quotes` (two marks), `meta.letters` (its alphabet) or word lists (`meta.positionWords`, `controlWords`, `addressWords`, `typeWords`, `appWords`, `goWords`; empty, or the template's English ones) in `locales/<lang>.json`: `new-locale` leaves them empty for the translator ([TRANSLATING.md](TRANSLATING.md#the-sites-own-words)) | |
+| a language without its own `meta.quotes` (two marks), `meta.letters` (its alphabet) or word lists (`meta.positionWords`, `controlWords`, `addressWords`, `typeWords`, `appWords`, `goWords`; empty, one word only, or with a word of the template's same list that `meta.sameWords` does not name) in `locales/<lang>.json`: `new-locale` leaves them empty for the translator ([TRANSLATING.md](TRANSLATING.md#the-sites-own-words)) | |
 | another language's screen word before the language's own words, `**Settings** (nustatymai)`: the own words come first, `nustatymai (**Settings**)` (languages with letters beyond a to z) | |
 | other steps than the default language: another count or order, another kind, other media file names, a lost `needs:`, `away:`, `open:`, `comeBack:` or `control:` on other steps | a line of the short version with another language's screen word in bold, none of this language's own letters (`meta.letters` beyond a to z) and nothing in brackets next to it; a tip or warning the default language has (or lacks); a step over 25% longer or shorter than in the default language, measured against the lesson's other steps (letters counted, at least a sentence's worth, `country:` places left out): a sentence lost or added in one language |
 | a step without `kind:`, or with the old `confirm:` ([migrate](FORKING.md#upgrading-a-fork-from-before-step-kinds)) | a `read` step over 100 words with its tip and warning |
