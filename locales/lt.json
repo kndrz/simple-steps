@@ -151,6 +151,7 @@
     "close": "Supratau"
   },
   "open": {
+    "newTab": "(atsivers naujame skirtuke)",
     "button": "Atidaryti {address}",
     "back": {
       "any": "Atsivers naujame skirtuke, o ši pamoka liks atverta.",

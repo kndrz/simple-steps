@@ -66,6 +66,14 @@ a {
 a:hover {
   text-decoration-thickness: 0.18em;
 }
+/* An outside link in a lesson's or a page's text opens in a new tab (src/lib/markdown.ts): a small
+   arrow out of a box after its words says so, like on the "Open gmail.com" key. */
+a .icon-new-tab {
+  width: 0.8em;
+  height: 0.8em;
+  margin-inline-start: 0.2em;
+  vertical-align: -0.05em;
+}
 
 :focus-visible {
   outline: 0.2rem solid var(--focus);

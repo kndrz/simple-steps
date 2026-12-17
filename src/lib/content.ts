@@ -11,12 +11,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { getCollection } from 'astro:content';
 import { loadConfig } from './config';
-import { localeFiles, templateContext } from './i18n';
+import { localeFiles, makeT, templateContext } from './i18n';
 import { curriculumIssues, learnFirst, levelPath, type WhereQuestion, whereWalk } from './curriculum';
 import { checkLesson, formatIssue, openWordsOf, type CheckContext, unverifiedAllowed } from './lesson-check';
 import { asShown, pickVersions, shownAs, switchedOff } from './lesson-versions';
 import { resolveContentLinks } from './links';
-import { markdown } from './markdown';
+import { createMarkdown } from './markdown';
 import { pictureNumbers } from './picture-numbers';
 import { renderTemplate } from './template';
 import { localeHref } from './urls';
@@ -398,13 +398,27 @@ export async function pagesFor(lang: string): Promise<LocalizedPage[]> {
 const prepare = (text: string, lang: string, source: string) =>
   resolveContentLinks(renderTemplate(text, templateContext(lang), source, { escapeHtml: true }), lang, localeHref);
 
-/** Fill {{placeholders}} (HTML-escaped), resolve lesson:/page: links, then Markdown to HTML (raw HTML is escaped; build time only). */
+/** One Markdown renderer per language: its outside links say "(opens in a new tab)" in that language. */
+const renderers = new Map<string, ReturnType<typeof createMarkdown>>();
+const markdownFor = (lang: string) => {
+  let md = renderers.get(lang);
+  if (!md) {
+    md = createMarkdown(makeT(lang)('open.newTab'));
+    renderers.set(lang, md);
+  }
+  return md;
+};
+
+/**
+ * Fill {{placeholders}} (HTML-escaped), resolve lesson:/page: links, then Markdown to HTML (raw HTML
+ * is escaped; outside links open in a new tab, src/lib/markdown.ts; build time only).
+ */
 export function renderMarkdown(text: string, lang: string, source: string): string {
-  return markdown.parse(prepare(text, lang, source), { async: false });
+  return markdownFor(lang).parse(prepare(text, lang, source), { async: false });
 }
 
 export function renderInline(text: string, lang: string, source: string): string {
-  return markdown.parseInline(prepare(text, lang, source), { async: false });
+  return markdownFor(lang).parseInline(prepare(text, lang, source), { async: false });
 }
 
 /** Fill placeholders in a plain string (titles, alt text). */

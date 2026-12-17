@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { markdown } from '../../src/lib/markdown';
+import { createMarkdown } from '../../src/lib/markdown';
 import { renderTemplate } from '../../src/lib/template';
 
 const ctx = { operator: { name: 'Ana', code: '' }, features: { sync: true, off: false }, list: [] };
@@ -41,6 +41,8 @@ describe('placeholders in Markdown are HTML-escaped', () => {
   });
 });
 
+const markdown = createMarkdown('(opens in a new tab)');
+
 describe('Markdown never passes raw HTML', () => {
   it('block and inline HTML come out as text', () => {
     const html = markdown.parse('<a href="https://scam.example">Bank</a>\n\n<meta http-equiv="refresh" content="0">\n\nHi <b>x</b> **y**', {
@@ -49,5 +51,39 @@ describe('Markdown never passes raw HTML', () => {
     expect(html).not.toMatch(/<a |<meta|<b>/);
     expect(html).toContain('&lt;a href=&quot;https://scam.example&quot;&gt;');
     expect(html).toContain('<strong>y</strong>');
+  });
+});
+
+describe('Markdown: every outside link opens in a new tab', () => {
+  const html = (md: string) => markdown.parse(md, { async: false });
+
+  it('a written link, a bare address and a plain http link get target=_blank, rel=noopener and the words for screen readers', () => {
+    for (const md of [
+      'Report it ([epolicija.lt](https://www.epolicija.lt)).',
+      'See https://example.org/a?b=1&c=2 now.',
+      '[old](http://example.org)',
+    ]) {
+      const out = html(md);
+      const tag = out.match(/<a [^>]*>/)?.[0] ?? '';
+      expect(tag, md).toContain('target="_blank"');
+      expect(tag, md).toContain('rel="noopener"');
+      expect(out, md).toContain('<span class="visually-hidden"> (opens in a new tab)</span></a>');
+      expect(out, md).toMatch(/<svg class="icon icon-new-tab"[^>]*aria-hidden="true"/);
+    }
+    expect(html('[x](https://example.org/a?b=1&c=2 "T & U")')).toContain('href="https://example.org/a?b=1&amp;c=2" title="T &amp; U"');
+  });
+
+  it("the site's own links, anchors and email addresses stay in the tab, unmarked", () => {
+    for (const md of ['[Lesson 2](/lt/pamokos/02-save-progress/)', '[up](#top)', '[Write](mailto:a@b.example)']) {
+      const out = html(md);
+      expect(out, md).toContain('<a href=');
+      expect(out, md).not.toMatch(/target=|noopener|visually-hidden|icon-new-tab/);
+    }
+  });
+
+  it('the words come from the language the renderer is made for, escaped', () => {
+    expect(createMarkdown('(atsivers <naujame> skirtuke)').parseInline('[a](https://a.example)', { async: false })).toContain(
+      '> (atsivers &lt;naujame&gt; skirtuke)</span>',
+    );
   });
 });
