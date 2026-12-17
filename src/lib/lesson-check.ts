@@ -601,7 +601,8 @@ function checkKind(step: Step, s: { at: string; tryHere: boolean; drawing: strin
 /**
  * The numbers on a picture's marks and the "(n)" in the step text tell the learner which mark is
  * which (docs/LESSONS.md, "Numbers in pictures"): every number in the picture is in the text (after
- * the thing it marks, or as the item of a numbered list), and every "(n)" of the text is in the picture.
+ * the thing it marks, or as the item of a numbered list), every "(n)" of the text is in the picture,
+ * and the picture's numbers run 1, 2, 3 with none left out.
  */
 function checkNumbers(step: Step, at: string, src: string, numbers: number[], add: Add) {
   const { pointed, listed } = numberRefs([step.text, step.tip, step.warning].filter(Boolean).join('\n'));
@@ -613,6 +614,17 @@ function checkNumbers(step: Step, at: string, src: string, numbers: number[], ad
       'numbers',
       `${at} › image`,
       `public/${src} numbers its marks, but the text never says ${say(unsaid)}: write each number right after what it marks, **Next** (2), or make the text a numbered list (docs/LESSONS.md#numbers-in-pictures)`,
+    );
+  }
+  // The learner counts along: 1, 2, 3. A picture whose numbers skip one (1 and 3) leaves them looking for 2.
+  const own = [...new Set(numbers)].sort((a, b) => a - b);
+  const missing = own.length ? Array.from({ length: own.at(-1)! }, (_, i) => i + 1).filter((n) => !own.includes(n)) : [];
+  if (missing.length) {
+    add(
+      'error',
+      'numbers',
+      `${at} › image`,
+      `public/${src} numbers its marks ${own.join(', ')}: no ${say(missing)}. Number the marks 1 to ${own.length} with no gaps, and the text with them (docs/LESSONS.md#numbers-in-pictures)`,
     );
   }
   const unmarked = pointed.filter((n) => !numbers.includes(n));

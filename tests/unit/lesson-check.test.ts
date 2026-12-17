@@ -44,6 +44,10 @@ const files: Record<string, string> = {
   'media/shared/idea.svg': '<svg xmlns="http://www.w3.org/2000/svg" data-mark="none"><circle r="9"/></svg>',
   'media/shared/numbered.svg':
     '<svg xmlns="http://www.w3.org/2000/svg"><circle r="9" stroke="#ffc53d"/><text x="1">1</text><text x="2">2</text></svg>',
+  'media/shared/badges.svg':
+    '<svg xmlns="http://www.w3.org/2000/svg"><circle r="9" fill="#ffc53d"/><text x="1">1</text><circle r="9" fill="#ffc53d"/><text x="2">2</text></svg>',
+  'media/shared/gap.svg':
+    '<svg xmlns="http://www.w3.org/2000/svg"><circle r="9" fill="#ffc53d"/><text x="1">1</text><circle r="9" fill="#ffc53d"/><text x="2">3</text></svg>',
   'third-party/en/01-x/g.webp': '',
   'media/en/01-x/soon.webp': '',
   'media/en/01-x/soon.webp.placeholder': '',
@@ -419,6 +423,17 @@ describe('lesson checks', () => {
     expect(all[0]?.message).toContain('leave the line out');
     // A draft or review lesson gets reminders only.
     expect(forStatus(bare, 'draft').every((i) => i.level === 'warning')).toBe(true);
+  });
+
+  it('numbers on a picture run 1, 2, 3 with none left out', () => {
+    const found = (src: string, text: string) =>
+      run(lesson({}, { text, image: { src, alt: 'x' } }))
+        .filter((i) => i.rule === 'numbers')
+        .map((i) => `${i.level}: ${i.message}`);
+    expect(found('media/shared/badges.svg', 'Press **A** (1), then **B** (2).')).toEqual([]);
+    expect(found('media/shared/gap.svg', 'Press **A** (1), then **B** (3).')).toEqual([
+      expect.stringMatching(/^error: public\/media\/shared\/gap.svg numbers its marks 1, 3: no \(2\)/),
+    ]);
   });
 
   it('raw HTML in a lesson is an error (the site would show it as text)', () => {
