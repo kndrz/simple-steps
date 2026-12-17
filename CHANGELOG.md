@@ -27,6 +27,15 @@ forks should read **Changed** and **Removed** before pulling).
   (`tab`, `app`, `icon`, `how`), `open.opens`, `open.shortcut.android|iphone`, `player.tabTitle`,
   `meta.appWords`; lesson 0's iPhone drawing shows More (⋯) then All Tabs. Forks: translate the
   new strings, then run `npm run lessons:check` (`away: true` on your steps done in another app).
+- **Every email address can be copied with one press.** Next to each address (footer contact,
+  privacy, terms, accessibility, "Who runs this site", any address in a lesson) there is a "Copy"
+  key and one line under it: "Press "Copy", then paste the address into the "To" box of your own
+  email." The key says "Copied" for two seconds and screen readers hear it; old browsers fall back
+  to select-and-copy; without JavaScript the line says to select and copy the address. The address
+  stays a `mailto:` link. One markup for all of them (`src/lib/email-copy.ts`,
+  `src/components/EmailAddress.astro`; Markdown `mailto:` links and bare addresses get it by
+  themselves), words in `locales/<lang>.json` › `email.*` (forks: translate them). `check-dist`
+  fails on a `mailto:` link without its key.
 - **Review round 4.** The come-back card ("Keep this lesson open") stands under the step's title,
   on the first screen of a phone. Lesson 22 looks at each part first, practises on the look-alike
   page, then does it for real; its back arrow and the address bar of lessons 1 and 5 are named

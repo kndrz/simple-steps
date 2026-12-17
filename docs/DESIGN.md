@@ -196,7 +196,8 @@ for), and the pictures a lesson group can ask for in `groups.yaml`: `door-open` 
 (work), `shield-check` (safety), `pointer` ("Try it": a hand that presses), `list-checks` ("Check
 yourself"). Inside a "Try it" look-alike screen, apps and settings rows get plain pictures from a
 fixed list (`PRACTICE_ICONS` in `src/lib/practice.ts`), never an app's logo. `toggle-left`: a
-lesson that is switched off on this website. **Learner pictures** ("Who is learning?") are line
+lesson that is switched off on this website. `copy` (the key next to an email address; `check`
+once it is copied). **Learner pictures** ("Who is learning?") are line
 drawings too, never emoji (old phones without an emoji font showed empty boxes): `flower-2`,
 `cat`, `dog`, `coffee`, `tree-deciduous`, `fishing-rod`, `person-cycling`, `library`, `star`,
 `wrench`, `volleyball`, `car`, and `face-slightly-smiling` for a learner who has not picked one
@@ -668,6 +669,30 @@ allow (at most 16, for a number of days or a key's exact name).
 The rest scored 12 to 14 and stay as drawn (stepping stones and the interpreter: 14). Every
 explanation's lines were tightened: English lines were mostly 15 to 20 words, now mostly 10 to 13.
 
+## Email addresses
+
+A `mailto:` link alone does nothing useful for many people: no mail app is set up, or a strange
+app opens. So every email address on the site (the footer's contact, the legal pages, any address
+in a lesson) comes as one piece (`src/lib/email-copy.ts`):
+
+- **The address itself**, whole, as text you can select. It stays a `mailto:` link (what people
+  expect from an address); a long one breaks inside the line at 320px, never sideways.
+- **A "Copy" key** next to it (`copy` icon, `.button-secondary.button-small`, 56px). Pressed, the
+  clipboard holds exactly the address, the key says **Copied** with a tick for two seconds, screen
+  readers hear "Address copied…" (a polite status line) and focus stays on the key. Its name for
+  screen readers is "Copy the email address …" (starts with its visible word). Old browsers get
+  the old select-and-copy; when even that fails, the address is left selected and a line in bold
+  says to copy it by hand.
+- **One plain line under it**: "Press "Copy", then paste the address into the "To" box of your own
+  email." It names the key by its word and the field by the word mail apps use.
+- **Without JavaScript** the key stays hidden and the line says to select the address and copy it.
+
+Where it comes from: `src/components/EmailAddress.astro` in a component (the footer), and the
+Markdown renderer for page and lesson text: `[x](mailto:x)` or a bare address becomes the same
+markup (the address is shown, whatever the link's words), and the line goes after the paragraph or
+at the end of the list item the address stands in. Words: `locales/<lang>.json` › `email.*`.
+`check-dist` fails on any `mailto:` link that does not stand in this markup with its key.
+
 ## Rules to keep when adding a screen
 
 1. One amber key per screen. If two things look equally important, one of them is not.
@@ -684,6 +709,8 @@ explanation's lines were tightened: English lines were mostly 15 to 20 words, no
 9. The answer first: a screen that teaches something starts with the short version, and the long
    way is one press away. Nothing is locked behind a question or an earlier lesson.
 10. Written for an adult of any age: no word about age, no childish praise, no "easy".
+11. An email address always comes with its "Copy" key and line ("Email addresses" above); never a
+    bare `mailto:` link.
 
 ## Old devices
 

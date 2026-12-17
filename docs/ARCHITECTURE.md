@@ -111,7 +111,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `steps-overview.mjs` | `node scripts/steps-overview.mjs` | Every step picture on one sheet, for reviewers |
 | `screenshots.mjs` | `npm run shots` | The pictures in `docs/screenshots/` |
 | `picture-marks.mjs` | `npm run marks` | Finds the marks on step pictures for the phone's bigger window around them: `capture/picture-marks.json` ([CAPTURE.md](CAPTURE.md#run)) |
-| `check-dist.mjs` | `npm run check:dist` | The built site: no outside requests, CSP, no leaks, sitemap and robots |
+| `check-dist.mjs` | `npm run check:dist` | The built site: no outside requests, CSP, no leaks, every email address with its Copy key, sitemap and robots |
 | `check-media.mjs` | `npm run check:media` | The size budget of pictures and clips |
 | `check-doc-links.mjs` | `npm run check:docs` | Relative links and anchors in every Markdown file; full addresses only in the pull request and issue templates |
 | `fork-test.mjs` | `npm run fork-test` | The fork test: runs the command blocks of [FORKING.md](FORKING.md) word for word in a fresh copy, then the fork's checks and builds (with and without Lithuanian, at a domain and under a path) and two browser tests of its untranslated screens (text twice as big, the smallest phone) |
@@ -269,6 +269,7 @@ routes (`lessons`, `levels`, `where`, `topics`, `start`, `who`) or language code
 | Steps per device: counts, where to continue, finished, print sheet and card follow the device's steps, with and without JavaScript | unit tests, `devices-e2e` in the gate |
 | No third-party requests, strict CSP, no cookies, storage under `siteId` | `check-dist`, browser tests |
 | WCAG 2.2 AA, text ≥ 20px, targets ≥ 48px, no sideways scroll at 320px | Playwright + axe in the gate |
+| Every email address has its "Copy" key (no bare `mailto:` link) | `check-dist`, browser tests (`email-copy.spec.ts`) |
 | Media within budget (pictures 120 KB, clips 2 MB / 30 s) | `check:media`, `lessons:check` |
 | Exact dependency versions, no install scripts in CI, `npm audit` | `package.json`, CI |
 | Licences machine-readable | `reuse lint` in CI |
