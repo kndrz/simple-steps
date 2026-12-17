@@ -30,6 +30,18 @@ forks should read **Changed** and **Removed** before pulling).
   ("Open {address}"), `open.back.any|android|iphone|computer`, `open.how`; `comeBack.how` now says "How to come back
   here". Forks:
   add `open:` to your own lessons' steps that send learners to a website ([LESSONS.md](docs/LESSONS.md#doing-it-on-the-same-device)).
+- **Never leaving the lesson covers every text, not only steps.** Every outside link in a lesson's
+  or a page's text opens in a new tab (`target="_blank" rel="noopener"`) with a small new-tab icon
+  and, for screen readers, "(opens in a new tab)": new string `open.newTab`; `check:dist` fails on
+  an outside link that stays in the tab. A lesson can put the Open key under its short version
+  (`open:` on the lesson, next to `short:`); lessons 16 to 19 and 22 do, and their short versions
+  name the key instead of "Open chatgpt.com" or "press the address bar". Rule `open` of
+  `lessons:check` now reads every text a learner reads (short version, summary, introduction,
+  explanations, tips, warnings, Check yourself, the end of Try it, the legal pages): an address to
+  go to in plain words, or typing into the address bar, is an error; a link or a key name passes.
+  New words per language: `meta.goWords` in `locales/<lang>.json`. Tips in lessons 1, 18 and 19
+  link to the page they name. Forks: translate `open.newTab` and `meta.goWords`, then run
+  `npm run lessons:check` and turn named addresses into links or keys.
 - **A featured lesson on home.** `featured:` in `site.config.yaml` names one lesson; home shows it
   as a short link above its title ("Jump straight in: Your first question to AI" upstream), on the
   first screen of a phone. Leave the line out for none. New string `home.featured`.

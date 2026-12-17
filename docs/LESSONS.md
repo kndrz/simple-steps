@@ -47,7 +47,7 @@ asks of the learner ([its kind](#step-kinds)), each lesson follows a proven shap
 
 | Layer | Who | What it catches | In the gate? |
 |---|---|---|---|
-| **A. Machine rules** | `npm run lessons:check`, `npm run i18n:status -- --strict` | Kinds and what each demands (a `do` step's picture marks the spot), the recipe's shape, sentence length, alt text, the same structure in every language, stale facts; country facts left as the template's or copied, quotation marks of the language, screenshots copied from the source language, words not read off a real screen (`unverified:`), Try it targets not on view, steps that drifted between languages, drawings that label none of their controls, a real website not opened with the Open key, a translation without its source | yes (errors); hints are listed |
+| **A. Machine rules** | `npm run lessons:check`, `npm run i18n:status -- --strict` | Kinds and what each demands (a `do` step's picture marks the spot), the recipe's shape, sentence length, alt text, the same structure in every language, stale facts; country facts left as the template's or copied, quotation marks of the language, screenshots copied from the source language, words not read off a real screen (`unverified:`), Try it targets not on view, steps that drifted between languages, drawings that label none of their controls, a real website not opened with the Open key (in a step, the short version, a tip or a page; a link passes), a translation without its source | yes (errors); hints are listed |
 | **B. A reader** | a maintainer, a native speaker, or an AI assistant with [the review prompt](../scripts/lesson-review-prompt.md) | Can a beginner tell from the picture and the words where to look and what to press? Every "press X" names X as the screen shows it. Plain words, adult tone, one idea per step ([the rubric](review/LESSON-RUBRIC.md)) | never: advice |
 | **C. The sheet** | `npm run lesson:sheet -- <id>` | Every page of the lesson on a phone, light and dark, with each step's kind and the first screen marked: one look shows a tick in the wrong place, a picture below the fold | no: attached to the pull request |
 | **D. Real people** | five beginners, now and then ([USER-TESTING.md](USER-TESTING.md)) | Where they really get stuck. Their notes become new rules in A or B, so a mistake is fixed for every lesson after it | no |
@@ -231,6 +231,24 @@ open with the Open button; addresses are practised in Try it.**
   names the key in bold, as the screen shows it. Under the key one line says how to come back, for
   the learner's device (`open.back.android`, `.iphone`, `.computer`; `.any` without JavaScript),
   and a link leads to lesson 0's way back.
+- **The short version has its own key: `open:` on the lesson.** Someone may read only the short
+  version (a lesson marked `unverified:` shows nothing else on most sites). A lesson whose short
+  version sends the learner to its main website has `open:` next to `short:`, the same field as a
+  step's: the same key and way back stand under the short version, and a line of it names the key
+  in bold.
+
+  ```yaml
+  short:
+    - ChatGPT is an AI app from the company OpenAI. Asking by typing is free. Press **Open chatgpt.com** below.
+    - …
+  open: https://chatgpt.com
+  ```
+- **Every outside link opens in a new tab**, with no work per link: the Markdown renderer marks each
+  `https://` link in a lesson's or a page's text `target="_blank" rel="noopener"`, adds the key's
+  small new-tab icon and, for screen readers, "(opens in a new tab)" (`open.newTab` in
+  `locales/<lang>.json`). So a tip that sends the learner to a page links to it:
+  `open [claude.ai/recents](https://claude.ai/recents)`. `check:dist` fails on any built page with
+  a link to another website that stays in the tab.
 - **Typing an address is practised only in Try it**, on the look-alike browser
   ([Try it](#try-it-and-check-yourself)). The same step then has `open:` for the real visit, and the
   end text of the Try it hands over to the key ("Now do it for real: press **Open chatgpt.com**").
@@ -259,14 +277,24 @@ does: lesson 0 teaches both.
 - a step that tells the learner to type into the address bar or press it (a sentence with an
   address word and a typing word, from `meta.addressWords` and `meta.typeWords` in
   `locales/<lang>.json`, `*` ends a word stem), except on the Try it step;
+- every other text a learner reads (title, summary, short version, introduction, explanations, tips
+  and warnings, Check yourself, the end text of Try it, and the pages in `content/<lang>/pages/`):
+  a sentence that sends the learner to a real web address as plain words, the address with a
+  typing or going word (`meta.typeWords`, `meta.goWords`: "open, go to, visit"), as in "Open
+  **chatgpt.com**"; or one that tells them to type into the address bar. Fine: a link (it opens in
+  a new tab), the name of a key (**Open chatgpt.com**), an address only named ("the address then
+  changes to **copilot.com**"), and the tip of a step with `open:` or the short version of a lesson
+  with `open:` (read beside the key: the typing happens in the new tab). Try it's own screen
+  (where typing is practised) and alt texts (they describe a screen) are not read;
 - `open:` on a step that is not `do`, an address that is not a whole `https://` website, or a text
-  that does not name the key (**Open gmail.com**).
+  that does not name the key (**Open gmail.com**); a lesson's `open:` whose short version does not
+  name its key.
 
 Write web addresses in small letters, as the address bar shows them (rule `come-back`).
 `away: true` still marks a step on another app that shows a capture of this site (the email this
 website sends, read in the learner's own email app). `open:`, `away:`, `comeBack:` and `control:`
-are on the same steps in every language (rule `structure`); the address on the key may differ
-(`lt.wikipedia.org`, `www.wikipedia.org`).
+are on the same steps in every language, and a lesson's own `open:` is in every language or in
+none (rule `structure`); the address on the key may differ (`lt.wikipedia.org`, `www.wikipedia.org`).
 
 The tabs, the back key and the address bar are in another place on each device: a square with a
 number in Chrome on Android, two squares in Safari on an iPhone, a row of tabs on a computer. A

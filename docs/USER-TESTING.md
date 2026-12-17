@@ -33,6 +33,20 @@ Say each task in one sentence, then stay quiet. Do not point, do not explain, do
 
 At the end ask two questions only: "What was hardest?" and "What would you tell a friend about it?"
 
+## What only a real phone can answer
+
+Some questions no test machine and no source settles. When a tester happens to have the phone,
+add the check after the five tasks (still without pointing), and note the answer with the phone,
+the browser and its version (Settings, About):
+
+- **Samsung Internet: does Back return to the lesson?** On a Samsung phone, in Samsung Internet:
+  lesson 1, press the **Open gmail.com** key, then the phone's Back (a swipe from the edge, or the
+  back key) on Google's first page. Is the lesson there again? Chrome on Android and Safari on an
+  iPhone close the new tab and show the lesson; Samsung Internet is not verified
+  ([LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). Whatever it does, put the answer in that
+  table, and when Back does not bring the lesson, check that "Not back here? How to switch tabs"
+  gets them there.
+
 ## What to note
 
 One line per moment, with the lesson, the step and what happened. Write what they **did**, not what

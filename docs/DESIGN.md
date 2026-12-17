@@ -272,6 +272,11 @@ word next to them is the name.
   back, the whole picture (it shrinks as far as it may) and its zoom key stand above Back / Next at
   every size and language (`tests/e2e/fold.spec.ts`, `tests/e2e/open.spec.ts`). On a Try it step
   the key follows the practice screen and the text: practise first, then the real thing.
+  A lesson with `open:` of its own has the same key and way back at the foot of its short version
+  on its first page (not on the print sheet).
+- **Outside links in text** (a tip's link to a help page, a legal page's link to an authority)
+  open in a new tab like the key, with its new-tab icon small after the words and "(opens in a new
+  tab)" for screen readers (`src/lib/markdown.ts`). The lesson never loses its tab.
 - **Come-back card**, for another app. Some steps send the learner to another app (the email app,
   WhatsApp, the camera), often on the phone they read the lesson on. On the first of the learner's
   steps that sends them out (found from the step's data, `src/lib/come-back.ts`; a lesson whose
@@ -306,7 +311,8 @@ where it sits: its topic (a link to it in the list by topic) and "Level: Everyda
 level's page). A lesson for some devices only says so under the title: "For: Windows, Mac, or
 Chromebook" (the names come from the locale, joined the way the language joins "or"). Then the
 **short version**: 3 to 5 lines on a plain sheet (a thin grey line around it, so it does not look like a
-key), marked with the `clipboard-list` icon and "The main points in half a minute". Under it one
+key), marked with the `clipboard-list` icon and "The main points in half a minute" (with the
+lesson's own "Open chatgpt.com" key at its foot when it has `open:`). Under it one
 giant amber key, "Show me step by step" (or "Continue from step n"), the minutes, the intro, then
 **"Good to know first"**: the lessons that teach what this one builds on, each a plain link with
 the skill it is there for in grey under it. A suggestion, never a lock and never a warning; the
