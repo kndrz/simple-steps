@@ -258,15 +258,28 @@ word next to them is the name.
 - "I did it": a paper-list tick, remembered per learner, answered with one plain word ("Good.").
   It never blocks Next. Only a step of `kind: do` has it (the learner acts now); a step to read or
   an example to spot has none ([step kinds](LESSONS.md#step-kinds)).
-- **Come-back card.** Most lessons send the learner to another website or app, often on the phone
-  they read the lesson on: typed into the lesson's own address bar, the address takes the lesson
-  away. On the first of the learner's steps that sends them out (found from the step's data,
-  `src/lib/come-back.ts`), a framed card right under the step's title says "Doing it on this phone
+- **"Open gmail.com".** A step that sends the learner to a real website (`open:` in the step,
+  [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)) has a big key right under its title with
+  the real address on it, "Open gmail.com" and the new-tab icon. It opens the site in a new tab
+  (`target="_blank" rel="noopener"`), so the lesson keeps its tab and nobody types an address into
+  the lesson's own address bar. Under it, one line says how to come back on this device: Android
+  "swipe in from the edge or use the back key", iPhone "press ‹ at the bottom left", a computer
+  "this lesson stays in its tab at the top" (the step's device, else the browser's; without
+  JavaScript "this lesson stays open"). Back on the site's first page closes its tab in Chrome and
+  Safari on a phone, and the lesson is there again. Under the step's text a plain link, "Not back
+  here? How to switch tabs", leads to lesson 0's way back. The key is a plain (secondary) key, not
+  amber: amber stays the one way on, "I did it, next". On a phone the key, the first line of the way
+  back, the whole picture (it shrinks as far as it may) and its zoom key stand above Back / Next at
+  every size and language (`tests/e2e/fold.spec.ts`, `tests/e2e/open.spec.ts`). On a Try it step
+  the key follows the practice screen and the text: practise first, then the real thing.
+- **Come-back card**, for another app. Some steps send the learner to another app (the email app,
+  WhatsApp, the camera), often on the phone they read the lesson on. On the first of the learner's
+  steps that sends them out (found from the step's data, `src/lib/come-back.ts`; a lesson whose
+  first step out has the Open key gets none), a framed card right under the step's title says "Doing it on this phone
   or computer? Keep this lesson open: do it in a new tab or in the app, then come back here.", with
   a key to the step of lesson 0 that shows the new tab and the way back, and "Got it". "Got it"
   closes it on this device for good (`<siteId>:come-back:v1`). Above the picture and the text, so
-  it is read before "type **gmail.com** in the address bar" (under the text it was two screens
-  down, and learners typed the address into the lesson's own address bar). On a phone it takes the
+  it is read before the step sends the learner away (under the text it was two screens down). On a phone it takes the
   place of part of the picture: the picture shrinks as far as it may, and the card's title stands
   on the first screen at every phone size, in every language (`tests/e2e/fold.spec.ts`). Closed,
   the picture takes its room back and the focus goes to it. Never in lesson 0; hidden without

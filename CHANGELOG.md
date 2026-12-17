@@ -16,6 +16,20 @@ forks should read **Changed** and **Removed** before pulling).
   and `position` (a hint: a place word next to the address bar, the tabs or **Back** in a step for
   every device; each language's words in `locales/<lang>.json` › `meta.positionWords`,
   `meta.controlWords`).
+- **"Open gmail.com": the learner never leaves the lesson tab.** A step that sends the learner to
+  a real website has `open: https://…` in its data, and the player shows a big key with the real
+  address under the title. It opens the site in a new tab (`target="_blank" rel="noopener"`), with
+  one line on how to come back for the learner's device (Back closes the new tab in Chrome and
+  Safari on a phone) and a link to lesson 0's way back. Typing an address is practised only on a Try
+  it screen. Lessons 1, 5 to 13, 16 to 20 and 22 open their websites with the key; lesson 0's new
+  tab is rewritten around the key and Back, with the tabs and the app list as the fallback, and new
+  drawings. The come-back card stays for steps that send the learner to another app. New
+  `lessons:check` rule `open` (an error): a step to do that names a real web address without
+  `open:`, or tells the learner to type into the address bar outside Try it; each language's words
+  in `locales/<lang>.json` › `meta.addressWords`, `meta.typeWords`. New strings `open.button`
+  ("Open {address}"), `open.back.any|android|iphone|computer`, `open.how`; `comeBack.how` now says "How to come back
+  here". Forks:
+  add `open:` to your own lessons' steps that send learners to a website ([LESSONS.md](docs/LESSONS.md#doing-it-on-the-same-device)).
 - **A featured lesson on home.** `featured:` in `site.config.yaml` names one lesson; home shows it
   as a short link above its title ("Jump straight in: Your first question to AI" upstream), on the
   first screen of a phone. Leave the line out for none. New string `home.featured`.

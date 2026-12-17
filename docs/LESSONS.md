@@ -47,7 +47,7 @@ asks of the learner ([its kind](#step-kinds)), each lesson follows a proven shap
 
 | Layer | Who | What it catches | In the gate? |
 |---|---|---|---|
-| **A. Machine rules** | `npm run lessons:check`, `npm run i18n:status -- --strict` | Kinds and what each demands (a `do` step's picture marks the spot), the recipe's shape, sentence length, alt text, the same structure in every language, stale facts; country facts left as the template's or copied, quotation marks of the language, screenshots copied from the source language, words not read off a real screen (`unverified:`), Try it targets not on view, steps that drifted between languages, drawings that label none of their controls, a translation without its source | yes (errors); hints are listed |
+| **A. Machine rules** | `npm run lessons:check`, `npm run i18n:status -- --strict` | Kinds and what each demands (a `do` step's picture marks the spot), the recipe's shape, sentence length, alt text, the same structure in every language, stale facts; country facts left as the template's or copied, quotation marks of the language, screenshots copied from the source language, words not read off a real screen (`unverified:`), Try it targets not on view, steps that drifted between languages, drawings that label none of their controls, a real website not opened with the Open key, a translation without its source | yes (errors); hints are listed |
 | **B. A reader** | a maintainer, a native speaker, or an AI assistant with [the review prompt](../scripts/lesson-review-prompt.md) | Can a beginner tell from the picture and the words where to look and what to press? Every "press X" names X as the screen shows it. Plain words, adult tone, one idea per step ([the rubric](review/LESSON-RUBRIC.md)) | never: advice |
 | **C. The sheet** | `npm run lesson:sheet -- <id>` | Every page of the lesson on a phone, light and dark, with each step's kind and the first screen marked: one look shows a tick in the wrong place, a picture below the fold | no: attached to the pull request |
 | **D. Real people** | five beginners, now and then ([USER-TESTING.md](USER-TESTING.md)) | Where they really get stuck. Their notes become new rules in A or B, so a mistake is fixed for every lesson after it | no |
@@ -210,23 +210,63 @@ what `lessons:check` demands, so nobody has to remember a rule per step.
 ### Doing it on the same device
 
 Most lessons send the learner to another website or app, and many learners read the lesson on the
-phone they do it on. Typed into the lesson's own address bar, **gmail.com** takes the lesson away.
-So lesson 0 has a step that shows the new tab and the way back (`comeBack: true`), and the player
-shows a card once, on the first step of a lesson that sends the learner out: "Keep this lesson
-open: do it in a new tab or in the app, then come back here" ([DESIGN.md](DESIGN.md#screens)).
+phone they do it on. Typed into the lesson's own address bar, **gmail.com** takes the lesson away,
+and the learner has to find the way back. So **a learner never leaves the lesson tab: real sites
+open with the Open button; addresses are practised in Try it.**
 
-Nobody switches the card on: `src/lib/come-back.ts` finds the step from its data, the same in every
-language. A step sends the learner out when it is a `do` step and
-- its text names a real web address (**gmail.com**; not a made-up `shop.example` of a Try it), or
-- its picture or clip is not of this website (another company's screenshot, a drawing of an app or
-  a browser), or
-- it says so itself, `away: true`: a step on another app that shows a capture of this site (the
-  email this website sends, read in the learner's own email app).
+- **A real website: `open:`.** The step to do that sends the learner to a website says so in its
+  data, and the player shows a big key under the title, "Open gmail.com", that opens the site in a
+  new tab (`target="_blank" rel="noopener"`); the lesson keeps its own tab.
 
-Write web addresses in small letters, as the address bar shows them: the card is found from them
-(`lessons:check` rule `come-back`, an error). `away:`, `comeBack:` and `control:` are ids: every
-language keeps them on the same steps (rule `structure`). The end text of a Try it hands over to the real task in
-the learner's own browser, a new tab ([Try it](#try-it-and-check-yourself)).
+  ```yaml
+  - title: Open Gmail
+    kind: do
+    open: https://gmail.com                 # the key says "Open gmail.com"
+    text: Press **Open gmail.com**: Google's sign-in page opens in a new tab.
+  ```
+
+  `open: {url: https://lt.wikipedia.org, label: wikipedia.org}` shows another address on the key.
+  The key's words are a UI string with the address in it (`open.button` in `locales/<lang>.json`,
+  "Open {address}"), so a fork's language gets them without touching a lesson; the step's text
+  names the key in bold, as the screen shows it. Under the key one line says how to come back, for
+  the learner's device (`open.back.android`, `.iphone`, `.computer`; `.any` without JavaScript),
+  and a link leads to lesson 0's way back.
+- **Typing an address is practised only in Try it**, on the look-alike browser
+  ([Try it](#try-it-and-check-yourself)). The same step then has `open:` for the real visit, and the
+  end text of the Try it hands over to the key ("Now do it for real: press **Open chatgpt.com**").
+- **Another app** (the email app, WhatsApp, the phone's camera): the player shows a card once, on
+  the first step of a lesson that sends the learner out: "Keep this lesson open: do it in a new tab
+  or in the app, then come back here" ([DESIGN.md](DESIGN.md#screens)). A lesson whose first step
+  out has `open:` gets no card: the key and its way back say it.
+
+**Back returns to the lesson** (checked 2026-12-17; notes in the project's research):
+
+| Browser | Back on the new tab's first page | `rel="noopener"` |
+|---|---|---|
+| Chrome on Android | closes the tab; the lesson shows | no change: both ways open the tab as one Back closes ([`TabLaunchTypeUtils.shouldCloseTabOnBackPress`](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/chrome/browser/tab/java/src/org/chromium/chrome/browser/tab/TabLaunchTypeUtils.java), [`TabModelJniBridge.openNewTab`](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/chrome/browser/tabmodel/android/java/src/org/chromium/chrome/browser/tabmodel/TabModelJniBridge.java), [`ChromeTabbedActivity`](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java), [review 2165053002](https://codereview.chromium.org/2165053002)) |
+| Safari on an iPhone | "back to close tab": closes it; the lesson shows ([WebKit 221547](https://bugs.webkit.org/show_bug.cgi?id=221547), [221546](https://bugs.webkit.org/show_bug.cgi?id=221546), [Apple forum](https://developer.apple.com/forums/thread/720146)) | none known; WebKit treats every `_blank` link as noopener anyway |
+| Firefox on Android | closes the tab ([Bugzilla 1202803](https://bugzilla.mozilla.org/show_bug.cgi?id=1202803)) | not checked |
+| Samsung Internet | not verified (no source found; built on Chromium) | not verified |
+| a computer | no Back to close: the lesson stays in its tab at the top | |
+
+`noreferrer` adds nothing: the site already sends `Referrer-Policy: no-referrer`. When Back does not
+bring the lesson (a browser not in the table, or after a few pages on the site), the tabs key
+does: lesson 0 teaches both.
+
+`lessons:check` rule `open` (an error in a published lesson):
+- a step to do whose text names a real web address (**gmail.com**; not a made-up `shop.example`)
+  without `open:` on it; a link's own address does not count;
+- a step that tells the learner to type into the address bar or press it (a sentence with an
+  address word and a typing word, from `meta.addressWords` and `meta.typeWords` in
+  `locales/<lang>.json`, `*` ends a word stem), except on the Try it step;
+- `open:` on a step that is not `do`, an address that is not a whole `https://` website, or a text
+  that does not name the key (**Open gmail.com**).
+
+Write web addresses in small letters, as the address bar shows them (rule `come-back`).
+`away: true` still marks a step on another app that shows a capture of this site (the email this
+website sends, read in the learner's own email app). `open:`, `away:`, `comeBack:` and `control:`
+are on the same steps in every language (rule `structure`); the address on the key may differ
+(`lt.wikipedia.org`, `www.wikipedia.org`).
 
 The tabs, the back key and the address bar are in another place on each device: a square with a
 number in Chrome on Android, two squares in Safari on an iPhone, a row of tabs on a computer. A
@@ -234,7 +274,8 @@ step that teaches one of them (`comeBack: true`, or `control: tabs`, `back` or `
 written once per device, each with its own drawing ([several devices](#one-lesson-several-devices)),
 so the picture shows exactly the learner's screen (`lessons:check` rule `control`, an error in a
 published lesson). Lesson 0's way back is three steps: `only: [android]`, `only: [iphone]`,
-`only: [windows, mac, chromebook]`.
+`only: [windows, mac, chromebook]`, each built around the key and Back, with the tabs and the
+app switcher as the fallback.
 
 ### Recipes
 
@@ -537,10 +578,12 @@ A screen shows the state of the item pressed last (the recipe opened, the app in
 
 - **Practise what the step just taught, in its words.** The same buttons, the same order. One
   screen per lesson, on the step that says "practise here"; then a step "do it for real".
-- **The end text hands over to the real task, as an order:** "Now do it for real: in your own
-  browser, type **chatgpt.com**." Never as if it had happened already ("On your device the page now
+- **The end text hands over to the real task, as an order:** "Now do it for real: press
+  **Open chatgpt.com**." Never as if it had happened already ("On your device the page now
   opens"): nothing happened on the learner's device yet. When the step names a web address, the end
-  text names it too (`lessons:check`, rule `practice`).
+  text names it too (`lessons:check`, rule `practice`). The real visit is the step's key, a new tab:
+  never "type it in your own browser", which takes the lesson away
+  ([same device](#doing-it-on-the-same-device)).
 - **Look-alike, not a copy.** No logos, no company names, made-up addresses (`….example`). The
   screen is ours and every word on it is in the file, so a translator translates it like a step.
 - **Feedback says where to look.** `again:` points at the place ("the long bar at the very top"),
@@ -677,12 +720,13 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | `translatedFrom` names a language that lacks the lesson | |
 | a language without its own `meta.quotes` (two marks) or `meta.letters` (its alphabet) in `locales/<lang>.json`: `new-locale` leaves both empty for the translator | |
 | another language's screen word before the language's own words, `**Settings** (nustatymai)`: the own words come first, `nustatymai (**Settings**)` (languages with letters beyond a to z) | |
-| other steps than the default language: another count or order, another kind, other media file names, a lost `needs:`, `away:`, `comeBack:` or `control:` on other steps | a line of the short version with another language's screen word in bold, none of this language's own letters (`meta.letters` beyond a to z) and nothing in brackets next to it; a tip or warning the default language has (or lacks); a step over 25% longer or shorter than in the default language, measured against the lesson's other steps (letters counted, at least a sentence's worth, `country:` places left out): a sentence lost or added in one language |
+| other steps than the default language: another count or order, another kind, other media file names, a lost `needs:`, `away:`, `open:`, `comeBack:` or `control:` on other steps | a line of the short version with another language's screen word in bold, none of this language's own letters (`meta.letters` beyond a to z) and nothing in brackets next to it; a tip or warning the default language has (or lacks); a step over 25% longer or shorter than in the default language, measured against the lesson's other steps (letters counted, at least a sentence's worth, `country:` places left out): a sentence lost or added in one language |
 | a step without `kind:`, or with the old `confirm:` ([migrate](FORKING.md#upgrading-a-fork-from-before-step-kinds)) | a `read` step over 100 words with its tip and warning |
 | a `do` step without a picture or clip (or the Try it screen), or whose drawing marks nothing ([step kinds](#step-kinds)) | a lesson without a `do` step (except `recipe: understand`) |
 | a `spot` step without a picture, or whose drawing marks nothing | no `recipe:`, or steps that do not have its shape ([recipes](#recipes)) |
 | a drawing on a `do` or `spot` step that labels none of the two or more controls its text names in bold: no word of them in it, no number the text points to (rule `label`: [number them](CAPTURE.md#drawings-without-words), "**Settings** (2)") | |
 | a web address in capital letters on a `do` step (the come-back card cannot read it); `away: true` on a step that is not `do` ([same device](#doing-it-on-the-same-device)) | `away: true` on a step whose address or picture already says it goes away |
+| a step to do that names a real web address without `open:`, or tells the learner to type into (or press) the address bar outside the Try it step; `open:` on a step that is not `do`, not a whole `https://` address, or a text that does not name the key, **Open gmail.com** (rule `open`, [same device](#doing-it-on-the-same-device)) | |
 | a number on a step picture that the text never says as "(n)" (or as a numbered list), a "(n)" in the text that is on no mark of the picture, or a drawing's numbers with a gap (1 and 3, no 2) ([numbers in pictures](#numbers-in-pictures)) | |
 | a Try it screen on a step that is not a `do` step; a `do` step before it ([recipes](#recipes)) | a place word ("at the top", "viršuje") next to the address bar, the tabs or **Back** in a step for every device, the short version or a Try it task (rule `position`) |
 | the end text of a Try it (`done:`) that does not name the web address its step names ([hand over](#try-it-and-check-yourself)) | |

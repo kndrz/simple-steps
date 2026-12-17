@@ -9,7 +9,7 @@ This page is **layer B** of the four layers a lesson passes before it is publish
 ([LESSONS.md](../LESSONS.md#the-four-layers)). It is advice for the people who review a lesson. It
 is never part of the gate, and a fork does not need it to build or publish anything.
 
-## The seven points
+## The eight points
 
 For each step, and then for the lesson as a whole.
 
@@ -22,6 +22,7 @@ For each step, and then for the lesson as a whole.
 | 5 | **A tick only when doing** | `kind: do` only where the learner acts now, on their phone, computer or paper. A step that explains, warns or shows an example is `read` or `spot`, so it has no "I did it" tick. | A tick under an idea or a scam sign; no tick where the learner just typed or pressed something. |
 | 6 | **Translation-ready** | Literal sentences; no idioms, puns or local sayings. Facts of one country only in a tip or warning listed under `country:` (the English template words them in general). No words of ours in pictures. | A joke that does not translate, a country's phone number in the main text, a label drawn into a picture. |
 | 7 | **Facts dated** | A lesson about another company's app has `reviewed:` with the day the facts were checked, and its sources in a front-matter comment. | Menu names, prices or age rules without a date or a source. |
+| 8 | **Never leaves the lesson tab** | A learner never leaves the lesson tab: real sites open with the Open button; addresses are practised in Try it. A step that sends the learner to a website has the key ("Open gmail.com", `open:`) and names it; another app gets the come-back card. | "Type gmail.com in the address bar" on a real step, a link to a website in the main text, "in your own browser, go to …". |
 
 Points 4 and 5 are the ones beginners hit first: they stop when they cannot find the button, and
 they lose trust in a tick that means nothing.
