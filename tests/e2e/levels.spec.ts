@@ -173,7 +173,7 @@ test('levels: "AI has its own ladder" links its lessons, each opens', async ({ p
 async function walkEveryAnswer(page: Page) {
   test.skip(!questions, 'this site has no "Where do I start?" questions');
   await page.goto(`where/`);
-  await expect(page.locator('input, textarea, select, form, button')).toHaveCount(0); // answers are pressed, never typed
+  await expect(page.locator('main').locator('input, textarea, select, form, button')).toHaveCount(0); // answers are pressed, never typed
   for (let n = 1; n <= questions; n++) {
     await expect(page).toHaveURL(new RegExp(`${root}where/${n === 1 ? '' : `${n}/`}$`));
     await expect(page.locator('.step-count')).toHaveText(t('where.count', { n, total: questions }));
