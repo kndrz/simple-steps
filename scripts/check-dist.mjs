@@ -5,10 +5,12 @@
  *  - no unfilled {{placeholders}}
  *  - every page declares its language; every image has alt text; no <iframe>
  *  - a strict Content-Security-Policy on every page, and nothing in the page that it would block
+ *  - every link to another website opens in a new tab (target=_blank rel=noopener): the learner
+ *    never leaves the lesson's own tab
  */
 import { existsSync } from 'node:fs';
 import { loadConfigFile } from './lib/config.mjs';
-import { cspProblems, externalRequestsInHtml, externalUrlsInAsset, scanDist } from './lib/scan.mjs';
+import { cspProblems, externalRequestsInHtml, externalUrlsInAsset, linksLeavingTheTab, scanDist } from './lib/scan.mjs';
 
 const dist = process.argv[2] ?? 'dist';
 if (!existsSync(dist)) {
@@ -23,6 +25,11 @@ const problems = [
     const p = externalRequestsInHtml(html, own).map((x) => `external request ${x}`);
     // The root redirect page is plain HTML too, so every page gets the same policy check.
     p.push(...cspProblems(html));
+    p.push(
+      ...linksLeavingTheTab(html, own).map(
+        (a) => `outside link without target="_blank" rel="noopener" (it would take the lesson's tab away): ${a}`,
+      ),
+    );
     if (/\{\{[^}]*\}\}/.test(html)) p.push(`unfilled placeholder ${html.match(/\{\{[^}]*\}\}/)[0]}`);
     if (!/<html[^>]*\slang="[^"]+"/.test(html)) p.push('missing <html lang>');
     if (/<iframe\b/i.test(html)) p.push('<iframe> found');
@@ -36,4 +43,4 @@ if (problems.length) {
   console.error(`check-dist: ${problems.length} problem(s)\n${problems.join('\n')}`);
   process.exit(1);
 }
-console.log('check-dist: OK (no third-party requests, strict CSP, placeholders filled, lang + alt present)');
+console.log('check-dist: OK (no third-party requests, strict CSP, outside links in a new tab, placeholders filled, lang + alt present)');

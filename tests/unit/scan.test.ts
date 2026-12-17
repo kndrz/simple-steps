@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { cspProblems, externalRequestsInHtml, externalUrlsInAsset, findLeaks } from '../../scripts/lib/scan.mjs';
+import { cspProblems, externalRequestsInHtml, externalUrlsInAsset, findLeaks, linksLeavingTheTab } from '../../scripts/lib/scan.mjs';
 
 describe('third-party request scanner', () => {
   it('flags resources from other servers', () => {
@@ -31,6 +31,32 @@ describe('third-party request scanner', () => {
   it('flags absolute URLs in bundles, ignores XML namespaces', () => {
     expect(externalUrlsInAsset('fetch("https://api.example.com/x")')).toEqual(['https://api.example.com/x']);
     expect(externalUrlsInAsset('"http://www.w3.org/2000/svg"')).toEqual([]);
+  });
+});
+
+describe('outside links open in a new tab', () => {
+  it('flags a link to another site without target=_blank and rel=noopener', () => {
+    const html = `
+      <a href="https://www.epolicija.lt">same tab</a>
+      <a href="https://gmail.com" target="_blank">no rel</a>
+      <a href='//x.example/' rel="noopener">no target</a>
+      <a href="http://old.example" target="_self" rel="noopener">wrong target</a>`;
+    expect(linksLeavingTheTab(html, 'https://example.org')).toEqual([
+      '<a href="https://www.epolicija.lt">',
+      '<a href="https://gmail.com" target="_blank">',
+      '<a href="//x.example/" rel="noopener">',
+      '<a href="http://old.example" target="_self" rel="noopener">',
+    ]);
+  });
+
+  it("passes the key's and the renderer's links, the site's own links, mailto: and anchors", () => {
+    const html = `
+      <a class="button" href="https://gmail.com" target="_blank" rel="noopener" data-open>Open gmail.com</a>
+      <a href="https://www.epolicija.lt/" target="_blank" rel="noreferrer noopener">x</a>
+      <a href="https://example.org/lt/pamokos/">own, absolute</a>
+      <a href="/lt/">own</a> <a href="#main">skip</a> <a href="mailto:a@b.example">mail</a> <a>none</a>`;
+    expect(linksLeavingTheTab(html, 'https://example.org')).toEqual([]);
+    expect(linksLeavingTheTab('<a href="https://example.org.evil.example/">x</a>', 'https://example.org')).toHaveLength(1);
   });
 });
 

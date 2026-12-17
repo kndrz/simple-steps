@@ -64,6 +64,29 @@ export function externalRequestsInHtml(html, ownOrigin = '') {
   return found;
 }
 
+/**
+ * Outside links that would take the lesson's own tab away (docs/LESSONS.md, "Doing it on the same
+ * device"): every <a href> to another site opens in a new tab, `target="_blank"` with
+ * `rel="noopener"` (src/lib/markdown.ts for lesson and page text, src/components/OpenKey.astro for
+ * the key). Links to this site itself (ownOrigin, or a path) and mailto:/tel: are fine.
+ */
+export function linksLeavingTheTab(html, ownOrigin = '') {
+  const found = [];
+  for (const m of html.matchAll(/<a\b([^>]*)>/gi)) {
+    const attrs = m[1];
+    const attr = (name) => {
+      const a = attrs.match(new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'));
+      return a ? (a[2] ?? a[3] ?? a[4]) : undefined;
+    };
+    const href = attr('href')?.trim();
+    if (!href || !EXTERNAL.test(href) || (ownOrigin && (href === ownOrigin || href.startsWith(`${ownOrigin}/`)))) continue;
+    const rel = (attr('rel') ?? '').toLowerCase().split(/\s+/);
+    if (attr('target') !== '_blank' || !rel.includes('noopener'))
+      found.push(`<a href="${href}"${attr('target') ? ` target="${attr('target')}"` : ''}${attr('rel') ? ` rel="${attr('rel')}"` : ''}>`);
+  }
+  return found;
+}
+
 /** Absolute web addresses inside bundled JS/CSS (they could be fetched). */
 export function externalUrlsInAsset(text) {
   return [...text.matchAll(/(?:https?:)?\/\/[a-z0-9.-]+\.[a-z]{2,}[^\s'"`)]*/gi)]
