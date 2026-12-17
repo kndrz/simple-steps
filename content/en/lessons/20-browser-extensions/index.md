@@ -23,7 +23,7 @@
 # pages above exist in most languages (add ?hl=<code> to the address). This lesson has no country facts.
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, rev: 45a4167}
+translatedFrom: {lang: lt, rev: b74a88a}
 order: 20
 group: internet
 reviewed: 2026-12-14

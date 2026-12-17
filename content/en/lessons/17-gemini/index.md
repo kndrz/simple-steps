@@ -24,7 +24,7 @@
 # Write each bold button name as your language's page shows it.
 id: 17-gemini
 status: published
-translatedFrom: {lang: lt, rev: d2fa147}
+translatedFrom: {lang: lt, rev: e14a164}
 countryChecked: [step 3 warning]
 order: 17
 group: ai
@@ -40,7 +40,7 @@ reviewed: 2026-12-14
 short:
   - Gemini is an AI app from the company Google. It is free with a Google account. Open **gemini.google.com**.
   - Do you have Gmail or an Android phone? Then you already have a Google account.
-  - Ask in plain words. Type, speak (the microphone, or **Live** in the phone app) or add a photo (**Add files**).
+  - Ask in plain words. Type, speak into the microphone or add a photo (**Add files**). The phone app also has a spoken conversation (**Live**).
   - 'Switch off training on your chats: **Settings**, **Gemini History**, untick **Chat content including text & uploads**.'
   - Never type passwords, card numbers or ID numbers. For a private question, use **Temporary chat**.
 explain:
