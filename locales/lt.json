@@ -4,7 +4,9 @@
     "dir": "ltr",
     "quotes": "„“",
     "letters": "aąbcčdeęėfghiįyjklmnoprsštuųūvzž",
-    "tagline": "Kompiuteris, telefonas ir dirbtinis intelektas – paprastais žodžiais"
+    "tagline": "Kompiuteris, telefonas ir dirbtinis intelektas – paprastais žodžiais",
+    "positionWords": "viršuje, apačioje, kairėje, dešinėje, viršutin*, apatin*",
+    "controlWords": "adreso eilut*, skirtuk*, **atgal**"
   },
   "nav": {
     "skip": "Pereiti prie pagrindinės dalies",

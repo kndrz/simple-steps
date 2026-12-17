@@ -12,6 +12,8 @@ import {
   linkTargets,
   allowUnverifiedProblem,
   localeMetaProblems,
+  placedControls,
+  positionWordsOf,
   quoteProblem,
   rawHtml,
   reviewProblem,
@@ -464,6 +466,45 @@ describe('lesson checks', () => {
     expect(found('do read do do', 3)).toEqual(['error step 1']);
     // No "do it for real" after the practice: a hint.
     expect(found('read read do', 3)).toEqual(['warning lesson']);
+  });
+
+  it('position words: where a control of the browser is, in a step for every device, is a hint', () => {
+    const words = positionWordsOf({ positionWords: 'at the top, top left', controlWords: 'address bar, tab*, **back**' })!;
+    expect(words).toEqual({ where: ['at the top', 'top left'], controls: ['address bar', 'tab*', '**back**'] });
+    expect(positionWordsOf({ positionWords: 'at the top' })).toBeUndefined();
+    expect(placedControls('Press the address bar at the top. Then type.', words)).toEqual(['Press the address bar at the top.']);
+    expect(placedControls('Press **Back**, the arrow at the top left.', words)).toHaveLength(1);
+    expect(placedControls('Open the tabs at the top.', words)).toHaveLength(1);
+    // "back" only as the screen word; a place without a control; a control without a place.
+    expect(placedControls('At the top: the keys to go on or back.', words)).toEqual([]);
+    expect(placedControls('The menu is at the top left.', words)).toEqual([]);
+    expect(placedControls('Press the address bar in the picture.', words)).toEqual([]);
+    const withWords: CheckContext = { ...ctx, positionWords: () => words };
+    const hints = (l: Lesson) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '' }, withWords)
+        .filter((i) => i.rule === 'position')
+        .map((i) => `${i.level} ${i.where}`);
+    expect(hints(lesson({}, { text: 'Press the address bar at the top.' }))).toEqual(['warning step 1 › text']);
+    expect(hints(lesson({ short: ['Press the address bar at the top.', 'Type.', 'Go.'] }))).toEqual(['warning short version, line 1']);
+    // A step for one device may say where; so may a lesson for computers only.
+    expect(
+      hints(
+        lesson({
+          platforms: ['android', 'iphone'],
+          steps: [
+            {
+              title: 'A',
+              kind: 'do',
+              text: 'Press the address bar at the top.',
+              only: ['android'],
+              image: { src: 'media/shared/a.svg', alt: 'x' },
+            },
+            { title: 'B', kind: 'do', text: 'Press it.', only: ['iphone'], image: { src: 'media/shared/marked.svg', alt: 'x' } },
+          ],
+        }),
+      ),
+    ).toEqual([]);
+    expect(hints(lesson({ platforms: ['windows', 'mac'] }, { text: 'Press the address bar at the top.' }))).toEqual([]);
   });
 
   it('raw HTML in a lesson is an error (the site would show it as text)', () => {

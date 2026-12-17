@@ -31,6 +31,7 @@ import {
   formatIssue,
   allowUnverifiedProblem,
   localeMetaProblems,
+  positionWordsOf,
   rawHtml,
   unverifiedAllowed,
   type CheckContext,
@@ -228,7 +229,7 @@ export function checkAll(root = '.', only: { lang?: string; lesson?: string } = 
 }
 
 /** meta of locales/<lang>.json (empty when the language has no UI strings: localeMetaProblems then says so). */
-function localeMeta(root: string, lang: string): { quotes?: string; letters?: string } {
+function localeMeta(root: string, lang: string): { quotes?: string; letters?: string; positionWords?: string; controlWords?: string } {
   const file = join(root, 'locales', `${lang}.json`);
   return existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')).meta ?? {}) : {};
 }
@@ -255,6 +256,7 @@ export function checkContent(
     allowUnverified: unverifiedAllowed(siteConfig(root).allowUnverified, siteConfig(root).url),
     sameFile: (a, b) => existsSync(pub(a)) && existsSync(pub(b)) && readFileSync(pub(a)).equals(readFileSync(pub(b))),
     pictureNumbers: pictureNumbers(root),
+    positionWords: (lang) => positionWordsOf(localeMeta(root, lang)),
   };
   const budgetSeen = new Set<string>();
   for (const l of all) {

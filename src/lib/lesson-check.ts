@@ -36,6 +36,57 @@ export interface CheckContext {
   sameFile?(a: string, b: string): boolean;
   /** The numbers on the marks of a screenshot under public/ (capture/picture-numbers.json); left out: not checked. */
   pictureNumbers?(publicPath: string): number[];
+  /** Words of `lang` for where a control is and for the controls (meta.positionWords, meta.controlWords); left out: not checked. */
+  positionWords?(lang: string): PositionWords | undefined;
+}
+
+/**
+ * Words that place a control of the browser or the phone on the screen ("top left", "viršuje
+ * kairėje") and the names of those controls ("address bar", "Back", "tab"), from
+ * locales/<lang>.json › meta.positionWords and meta.controlWords: comma-separated, small letters; a
+ * word ending in * is a stem ("skirtuk*": skirtukas, skirtuke, skirtukų), and one in ** only counts
+ * as the screen word in bold ("**back**": "press **Back**", not "go on or back").
+ */
+export interface PositionWords {
+  where: string[];
+  controls: string[];
+}
+
+/** The two lists of a locale file's meta, or undefined when it has none (a hint nobody can give). */
+export function positionWordsOf(meta: Record<string, unknown> | undefined): PositionWords | undefined {
+  const list = (v: unknown) =>
+    typeof v === 'string'
+      ? v
+          .split(',')
+          .map((w) => w.trim().toLowerCase())
+          .filter(Boolean)
+      : [];
+  const where = list(meta?.positionWords);
+  const controls = list(meta?.controlWords);
+  return where.length && controls.length ? { where, controls } : undefined;
+}
+
+const wordPattern = (w: string) => {
+  const bold = /^\*\*(.+)\*\*$/.exec(w);
+  if (bold) return new RegExp(`\\*\\*${escapeRegExp(bold[1] ?? '')}\\*\\*`, 'iu');
+  const stem = w.endsWith('*');
+  return new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(stem ? w.slice(0, -1) : w)}${stem ? '' : '(?![\\p{L}\\p{N}])'}`, 'iu');
+};
+
+/**
+ * The sentences of a text that say where a browser's or phone's control is: "Press **Back**, the
+ * arrow at the top left". That place differs between phones and browsers (Safari on an iPhone has
+ * its address bar and tabs at the bottom; Android has a Back key of its own), so it is right on
+ * some devices only (a hint: rule `position`).
+ */
+export function placedControls(text: string, words: PositionWords): string[] {
+  const where = words.where.map(wordPattern);
+  const controls = words.controls.map(wordPattern);
+  // Sentences as written, bold marks kept (sentences() drops them).
+  return text
+    .split(/(?<=[.!?…])\s+|\n\s*\n/)
+    .map((s) => s.trim())
+    .filter((s) => controls.some((c) => c.test(s)) && where.some((w) => w.test(s)));
 }
 
 export interface LessonInput {
@@ -486,6 +537,8 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   }
   checkDevices(lesson, add);
   checkRecipe(lesson, add, practice?.try?.step);
+  const places = ctx.positionWords?.(lang);
+  if (places) checkPositions(lesson, practice, places, add);
   if (practice) checkPractice(lesson, practice, { media, text, add });
   return issues;
 }
@@ -922,6 +975,38 @@ function checkDevices(lesson: Lesson, add: Add) {
     if (picture && !twin) pictures.set(picture, { n: i + 1, only });
   }
 }
+
+/**
+ * "The address bar at the top", "Back, the arrow at the top left": true on some phones and browsers
+ * only. A step written once per device (`only:`) may say it, and so may a lesson for computers
+ * only; anywhere else (a step for every device, the short version, the task of a Try it screen) the
+ * text says what the control looks like, or points at the picture, or the step is written once per
+ * device (a hint, rule `position`).
+ */
+function checkPositions(lesson: Lesson, practice: Practice | undefined, words: PositionWords, add: Add) {
+  // A lesson for computers only: their browsers keep the address bar, the tabs and Back at the top.
+  if (lesson.platforms && !lesson.platforms.some((p) => PHONE_PLATFORMS.includes(p))) return;
+  const hint = (where: string, value: string | undefined) => {
+    for (const s of value ? placedControls(value, words) : []) {
+      add(
+        'warning',
+        'position',
+        where,
+        `"${clip(s)}" says where a control of the browser or phone is: that place differs between devices (Safari on an iPhone has the address bar and the tabs at the bottom, Android phones have their own Back key). Say what it looks like or point at the picture, or write the step once per device (docs/LESSONS.md#one-lesson-several-devices)`,
+      );
+    }
+  };
+  hint('summary', lesson.summary);
+  for (const [i, line] of ((lesson as { short?: string[] }).short ?? []).entries()) hint(`short version, line ${i + 1}`, line);
+  for (const [i, step] of lesson.steps.entries()) {
+    if (step.only) continue;
+    for (const key of ['title', 'text', 'tip', 'warning'] as const) hint(`step ${i + 1} › ${key}`, step[key]);
+  }
+  for (const [i, task] of (practice?.try?.tasks ?? []).entries()) hint(`practice › try › task ${i + 1} › ask`, task.ask);
+}
+
+/** The devices whose browsers put their controls in different places (the address bar at the top or the bottom). */
+const PHONE_PLATFORMS: readonly string[] = ['android', 'iphone'];
 
 /** File name of a media path: "media/lt/01-email/3.webp" → "3.webp". */
 const fileName = (path: string | undefined) => path?.split('/').pop() ?? '';
