@@ -30,7 +30,8 @@ shows up in the Spanish site. It is part of the gate, so these steps are checked
   Copies `locales/en.json` → `locales/es.json` and `content/en/` → `content/es/`. Every Spanish
   lesson and page starts as `status: draft`, so nothing untranslated is ever presented as Spanish:
   until Lucía publishes a lesson, learners see the English one with a "not translated yet" note.
-  Pictures are copied to `public/media/es/` to start from.
+  Pictures are copied to `public/media/es/`, and other companies' screenshots (with their
+  `.license` files) to `public/third-party/es/`, to start from.
   `--quotes` are Spanish quotation marks, opening then closing, and `--letters` the Spanish
   alphabet in small letters; they go into `locales/es.json` (`meta.quotes`, `meta.letters`), and
   `lessons:check` holds every Spanish lesson to them. Leave the two flags out and `lessons:check`
