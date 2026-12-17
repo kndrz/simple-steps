@@ -74,6 +74,7 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the answer, a row of small signs. The first one, two sheets, is circled.'
   - title: Paste it and change it in your own words
     kind: do
+    away: true
     text: |
       Open the app you write messages in. Hold a finger in the text field and choose **Paste**.
 
@@ -84,6 +85,7 @@ steps:
     tip: On a computer you paste text by pressing the keys Ctrl and V together.
   - title: Read it and send it
     kind: do
+    away: true
     text: |
       Before you send the message, read it once more. Would you say it this way yourself?
 

@@ -104,10 +104,11 @@ steps:
     warning: Adresą ir slaptažodį dabar užsirašykite ant popieriaus. Lapą laikykite namuose, ne piniginėje.
   - title: Patvirtinkite telefonu
     kind: do
+    away: true
     text: |
       „Google“ patikrina, ar paskyrą kuria žmogus. Įrašykite savo mobiliojo telefono numerį ir paspauskite **Kitas**.
 
-      Į telefoną ateis SMS žinutė su 6 skaitmenų kodu (1). Įrašykite kodą į laukelį puslapyje (2) ir vėl paspauskite **Kitas**.
+      Į telefoną ateis SMS žinutė su 6 skaitmenų kodu (1). Jei tai šis telefonas, kodą perskaitykite pranešime ekrano viršuje, jo neatidarę. Įrašykite kodą į laukelį puslapyje (2) ir vėl paspauskite **Kitas**.
     image:
       src: media/shared/email/phone-code.svg
       alt: Telefone – SMS žinutė su 6 skaitmenų kodu, pažymėta skaičiumi 1. Rodyklė rodo į puslapį, kuriame skaičiumi 2 pažymėtas laukelis kodui, o po juo – mygtukas.
@@ -121,7 +122,7 @@ steps:
     image:
       src: media/shared/email/terms-agree.svg
       alt: 'Du puslapiai, tarp jų rodyklė. Pirmajame – vienas tuščias laukelis: 1 – šviesus mygtukas kairėje. Antrasis – ilgas teksto puslapis, paslinktas iki galo: 2 – tamsus mygtukas apačioje.'
-    tip: Kitą kartą į paštą pateksite taip pat – per [gmail.com](https://gmail.com). Tada reikės tik adreso ir slaptažodžio.
+    tip: Kitą kartą naudokitės programėle „Gmail“ („Android“ telefonuose ji jau yra) arba paspauskite **Atidaryti gmail.com** [1 žingsnyje](lesson:01-email/1). Tada reikės tik adreso ir slaptažodžio.
 ---
 Pasidėkite šalia telefoną, lapą ir rašiklį.
 

@@ -72,6 +72,7 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
   - title: Įklijuokite ir pataisykite savais žodžiais
     kind: do
+    away: true
     text: |
       Atidarykite programėlę, kuria rašote žinutes. Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**.
 
@@ -82,6 +83,7 @@ steps:
     tip: Kompiuteryje tekstas įklijuojamas kartu nuspaudus klavišus „Ctrl“ ir „V“.
   - title: Perskaitykite ir išsiųskite
     kind: do
+    away: true
     text: |
       Prieš siųsdami perskaitykite žinutę dar kartą. Ar taip pasakytumėte patys?
 

@@ -79,12 +79,13 @@ steps:
     tip: On a phone you can install the app instead. In the app store its name is Claude by Anthropic. Apps with similar names exist.
   - title: Create a free account
     kind: do
+    away: true
     text: |
       Claude does not answer without an account. The account is free.
 
       Type your email address, or choose a Google account you already have. Then do what the screens ask.
 
-      Claude asks for your mobile phone number and sends a six-digit code by text message. Type the code and press **Verify code**.
+      Claude asks for your mobile phone number and sends a six-digit code by text message. On this phone, read it in the notice at the top of the screen, without opening it. Type the code and press **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
       alt: The Claude sign-in page. The button for an account you already have and, under it, the field for an email address are circled together.

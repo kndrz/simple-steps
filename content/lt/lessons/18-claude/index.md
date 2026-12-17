@@ -75,12 +75,13 @@ steps:
     tip: Telefone galite įsidiegti programėlę. Programėlių parduotuvėje ji vadinasi „Claude by Anthropic“. Yra programėlių panašiais pavadinimais.
   - title: Susikurkite nemokamą paskyrą
     kind: do
+    away: true
     text: |
       Be paskyros „Claude“ neatsako. Paskyra nemokama.
 
       Įrašykite savo el. pašto adresą arba pasirinkite jau turimą „Google“ paskyrą. Toliau vadovaukitės nurodymais ekrane.
 
-      „Claude“ paprašys mobiliojo telefono numerio ir SMS žinute atsiųs šešių skaitmenų kodą. Įrašykite kodą ir paspauskite patvirtinimo mygtuką (**Verify code**).
+      „Claude“ paprašys mobiliojo telefono numerio ir SMS žinute atsiųs šešių skaitmenų kodą. Jei tai šis telefonas, perskaitykite jį pranešime ekrano viršuje, jo neatidarę. Įrašykite kodą ir paspauskite patvirtinimo mygtuką (**Verify code**).
     image:
       src: media/shared/claude/sign-up.svg
       alt: „Claude“ prisijungimo puslapis. Kartu apibrėžti mygtukas jau turimai paskyrai ir po juo esantis laukelis el. pašto adresui.

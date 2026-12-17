@@ -106,10 +106,11 @@ steps:
     warning: Write the address and the password on paper now. Keep the paper at home, not in your wallet.
   - title: Confirm with your phone
     kind: do
+    away: true
     text: |
       Google checks that a person is making the account. Type your mobile phone number and press **Next**.
 
-      A text message with a 6-digit code arrives on your phone (1). Type the code in the field on the page (2) and press **Next** again.
+      A text message with a 6-digit code arrives on your phone (1). On this phone, read the code in the notice at the top of the screen, without opening it. Type it in the field on the page (2) and press **Next** again.
     image:
       src: media/shared/email/phone-code.svg
       alt: A phone with a text message that holds a 6-digit code, marked with the number 1. An arrow points to a page where the number 2 marks the field for the code, with a button under it.
@@ -123,7 +124,7 @@ steps:
     image:
       src: media/shared/email/terms-agree.svg
       alt: 'Two pages with an arrow between them. First, a page with one empty field: 1 is the light button on the left. Then a long page of text, scrolled to its end: 2 is the dark button at the bottom.'
-    tip: Next time, go to [gmail.com](https://gmail.com) the same way. Then you only need the address and the password.
+    tip: Next time, use the Gmail app (Android phones already have it), or press **Open gmail.com** in [step 1](lesson:01-email/1). Then you only need the address and the password.
 ---
 Keep your phone, a sheet of paper and a pen next to you.
 
