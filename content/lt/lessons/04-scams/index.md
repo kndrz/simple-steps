@@ -65,7 +65,7 @@ steps:
     text: |
       Dažniausia apgavystė – žinutė, kurios nelaukėte. Pavyzdžiui: „Jūsų siuntinys sulaikytas. Sumokėkite 1,99 € per 24 valandas“ ir nuoroda.
 
-      Paveikslėlyje: nepažįstamas siuntėjas (1), skubinimas (2) ir nuoroda (3). Ji veda į netikrą svetainę, kuri paprašys kortelės duomenų.
+      Paveikslėlyje: nepažįstamas siuntėjas (1), terminas, kuris skubina (2), ir nuoroda (3). Ji veda į netikrą svetainę, kuri paprašys kortelės duomenų.
 
       Nuorodos nespauskite. Laukiate siuntinio? Patys atsidarykite kurjerio programėlę arba svetainę ir pasitikrinkite ten.
     image:
@@ -87,10 +87,11 @@ steps:
     warning: Ekrane gali būti rodomas tikras banko numeris. Sukčiai moka jį suklastoti.
   - title: Išsisaugokite tikrą banko numerį
     kind: do
+    away: true
     text: |
       Abejojate, ar skambino tikrai bankas? Padėję ragelį, paskambinkite jam patys.
 
-      Pasiruoškite dabar, kol niekas neskubina. Numerį imkite iš savo mokėjimo kortelės kitos pusės, sutarties arba oficialios banko svetainės. Surinkite jį telefone ir išsisaugokite kontaktuose pavadinimu „Mano bankas“.
+      Pasiruoškite dabar, kol niekas neskubina. Numerį imkite iš savo mokėjimo kortelės kitos pusės, sutarties arba oficialios banko svetainės. Įveskite jį telefono programėlėje „Telefonas“ neskambindami ir išsisaugokite kontaktuose pavadinimu „Mano bankas“.
 
       Neskambinkite numeriu, kurį padiktavo skambinęs žmogus arba kuris parašytas žinutėje.
     image:
@@ -145,6 +146,6 @@ steps:
     image:
       src: media/shared/safety/act-fast.svg
       alt: 'Trys žingsniai: 1 – skambutis bankui, 2 – skambutis policijai, 3 – senas raktas pakeičiamas nauju.'
-    tip: Lietuvoje policijai skambinkite 112 arba praneškite svetainėje epolicija.lt. Apie netikras žinutes ir svetaines galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.
+    tip: Lietuvoje policijai skambinkite 112 arba praneškite svetainėje [epolicija.lt](https://www.epolicija.lt). Apie netikras žinutes ir svetaines galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.
 ---
 Sukčiai nėra kvaili, ir apgauti galima bet ką. Ši pamoka parodo, kaip jie veikia ir ką tada daryti.

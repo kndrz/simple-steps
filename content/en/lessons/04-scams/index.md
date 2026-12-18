@@ -1,7 +1,7 @@
 ---
 id: 04-scams
 status: published
-translatedFrom: {lang: lt, source: dab2a3c424c1}
+translatedFrom: {lang: lt, source: 5cef325886e5}
 countryChecked: [title, summary, short 3, short 5, step 2 tip, step 7 tip, step 8 tip]
 order: 4
 group: safe
@@ -51,7 +51,7 @@ steps:
     text: |
       The most common scam is a message you did not expect. For example: “Your parcel has been stopped. Pay 1.99 within 24 hours”, and a link.
 
-      In the picture: a sender you do not know (1), the hurry (2) and the link (3). It opens a fake website that asks for your card details.
+      In the picture: an unknown sender (1), a time limit that hurries you (2) and the link (3). It opens a fake website that asks for your card details.
 
       Do not press the link. You are waiting for a parcel? Open the delivery company's app or website yourself and check there.
     image:
@@ -73,10 +73,11 @@ steps:
     warning: The screen may show the real number of your bank. Scammers know how to fake it.
   - title: Save your bank's real number
     kind: do
+    away: true
     text: |
       You are not sure if the call really came from your bank? End the call, then call the bank yourself.
 
-      Get ready now, while nobody is hurrying you. Take the number from the back of your bank card, from your contract or from the bank's official website. Type it on your phone and save it as a contact called “My bank”.
+      Get ready now, while nobody is hurrying you. Take the number from the back of your bank card, your contract or the bank's official website. Type it in your phone's Phone app without calling, and save it as a contact called “My bank”.
 
       Do not call a number that the caller gave you, or a number written in the message.
     image:
@@ -116,7 +117,7 @@ steps:
     image:
       src: media/shared/safety/confirm-request.svg
       alt: A phone with a screen for typing a PIN code and a large question mark next to it. The cancel key with a cross is circled.
-    tip: Such requests come from the app you sign in and confirm payments with, for example your bank's app. Neither a bank nor the police ever ask for its codes.
+    tip: Such requests come from an app that you use to sign in and to confirm payments. Often it is your bank's app. Neither a bank nor the police ever ask for its codes.
     warning: When you type the PIN code, you confirm what another person asked for. It may be too late to cancel afterwards.
   - title: If you have already paid or said a code
     kind: read
