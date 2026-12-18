@@ -109,6 +109,14 @@ describe('lesson checks', () => {
     expect(run(lesson())).toEqual([]);
   });
 
+  it('a lesson names what it teaches: its end page says "You can now: …" from those skills', () => {
+    expect(rules(lesson({ teaches: [] }))).toEqual(['teaches']);
+    // A draft lists it as a reminder (forStatus), like every other error.
+    expect(forStatus(run(lesson({ teaches: [], status: 'draft' })), 'draft').map((i) => `${i.level} ${i.rule}`)).toEqual([
+      'warning teaches',
+    ]);
+  });
+
   it('status defaults to published; draft and review are allowed', () => {
     expect(lesson().status).toBe('published');
     expect(lesson({ status: 'review' }).status).toBe('review');

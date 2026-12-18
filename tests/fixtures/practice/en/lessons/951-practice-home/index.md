@@ -9,7 +9,7 @@ title: Open an app (test lesson)
 summary: Find an app on the home screen and open it.
 minutes: 3
 level: everyday
-teaches: []
+teaches: [this-website]
 short:
   - Look at the home screen of your phone.
   - Find the icon of the app.

@@ -688,6 +688,38 @@
 .done .stones {
   margin: 0 0 var(--s-5);
 }
+/* "You can now:" the skills of the lesson, each with a green tick (the colour of done, never amber:
+   the next lesson is the key to press), then "Print my progress card" as a plain key. A sheet like
+   the short version: read, not pressed. */
+.can-now {
+  max-width: var(--measure);
+  margin: 0 0 var(--s-5);
+  padding: var(--s-4);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-3);
+}
+.can-now h2 {
+  margin: 0 0 var(--s-3);
+  font-size: var(--t-lead);
+}
+.can-now-list {
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-read);
+}
+.can-now-list li {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-start;
+  margin: 0 0 var(--s-2);
+  overflow-wrap: anywhere;
+}
+.can-now-list .icon {
+  flex: none;
+  margin-top: 0.2em;
+  color: var(--done);
+}
 .done .button-giant {
   max-width: var(--measure);
   margin: var(--s-4) 0 calc(var(--s-5) + var(--edge));

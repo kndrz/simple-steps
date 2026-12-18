@@ -9,7 +9,7 @@ title: Turn on dark mode (test lesson)
 summary: Find a switch in the settings and turn it on.
 minutes: 3
 level: everyday
-teaches: []
+teaches: [this-website]
 short:
   - Open the settings.
   - Press Display.

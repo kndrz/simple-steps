@@ -697,6 +697,15 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     for (const [i, line] of e.lines.entries()) text(`${where}, line ${i + 1}`, line, 'block');
   };
 
+  // The end of the lesson says what the learner can do now, from the names of these skills.
+  if (!lesson.teaches.length) {
+    add(
+      'error',
+      'teaches',
+      'lesson',
+      'no teaches: list the skills this lesson teaches (ids of content/skills.yaml); its end page says "You can now: …" with their names (docs/LESSONS.md#levels-tracks-and-skills)',
+    );
+  }
   text('title', lesson.title, 'inline', 'title');
   text('summary', lesson.summary, 'inline', 'summary');
   for (const [i, line] of ((lesson as { short?: string[] }).short ?? []).entries()) {

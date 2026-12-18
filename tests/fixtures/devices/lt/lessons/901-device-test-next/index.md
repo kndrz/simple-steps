@@ -8,7 +8,7 @@ title: Ekrano užrakinimas (bandomoji pamoka)
 summary: Dar viena pamoka, kurios žingsniai „Android“ ir „iPhone“ telefonuose skiriasi.
 minutes: 3
 level: everyday
-teaches: []
+teaches: [this-website]
 platforms: [android, iphone]
 short:
   - Atidarykite telefono nustatymus.

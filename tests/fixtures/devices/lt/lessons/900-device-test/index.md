@@ -8,7 +8,7 @@ title: Didesnis tekstas telefone (bandomoji pamoka)
 summary: Pamoka, kurios žingsniai „Android“ ir „iPhone“ telefonuose šiek tiek skiriasi.
 minutes: 5
 level: everyday
-teaches: []
+teaches: [this-website]
 platforms: [android, iphone]
 short:
   - Atidarykite telefono nustatymus.

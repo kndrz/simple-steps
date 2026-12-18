@@ -9,7 +9,7 @@ title: Lock the screen (test lesson)
 summary: A second lesson whose steps differ between Android and iPhone.
 minutes: 3
 level: everyday
-teaches: []
+teaches: [this-website]
 platforms: [android, iphone]
 short:
   - Open the settings of your phone.

@@ -9,7 +9,7 @@ title: Įsidiekite programėlę (bandomoji pamoka)
 summary: Raskite programėlę parduotuvėje ir ją įsidiekite.
 minutes: 5
 level: everyday
-teaches: []
+teaches: [this-website]
 short:
   - Atidarykite programėlių parduotuvę ir suraskite programėlę.
   - Paspauskite „Įdiegti“ prie tinkamos programėlės, ne prie reklamos.

@@ -9,7 +9,7 @@ title: Įjunkite tamsų režimą (bandomoji pamoka)
 summary: Raskite jungiklį nustatymuose ir jį įjunkite.
 minutes: 3
 level: everyday
-teaches: []
+teaches: [this-website]
 short:
   - Atidarykite nustatymus.
   - Paspauskite „Ekranas“.

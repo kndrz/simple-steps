@@ -133,6 +133,7 @@
     "videoFallback": "Your browser can't play this video. The picture and text above show the same step.",
     "lessonDone": "That's it. Lesson finished.",
     "lessonDoneText": "Your progress is saved on this device. Carry on whenever you like.",
+    "canNow": "You can now:",
     "nextLesson": "Next lesson: {title}",
     "backToLessons": "Back to all lessons",
     "lessonStart": "Back to the start of the lesson",

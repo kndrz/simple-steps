@@ -9,7 +9,7 @@ title: Atidarykite programėlę (bandomoji pamoka)
 summary: Raskite programėlę pradžios ekrane ir ją atidarykite.
 minutes: 3
 level: everyday
-teaches: []
+teaches: [this-website]
 short:
   - Pažiūrėkite į telefono pradžios ekraną.
   - Raskite programėlės piktogramą.

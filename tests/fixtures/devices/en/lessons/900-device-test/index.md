@@ -10,7 +10,7 @@ title: Bigger text on your phone (test lesson)
 summary: A lesson whose steps differ a little between Android and iPhone.
 minutes: 5
 level: everyday
-teaches: []
+teaches: [this-website]
 platforms: [android, iphone]
 short:
   - Open the settings of your phone.

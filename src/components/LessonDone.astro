@@ -1,17 +1,23 @@
 ---
 /**
- * End of a lesson: a quiet "well done" (one tick that draws itself), then the next lesson.
- * The page marks the lesson finished (finishing is reaching this page, on any device).
+ * End of a lesson: a quiet "well done" (one tick that draws itself), what the learner can do now,
+ * then the next lesson. "You can now:" lists the names of the skills the lesson teaches (its
+ * `teaches:`, content/<lang>/skills.yaml: each name says what a person can do, starting with a
+ * verb), with "Print my progress card" under it: a result to keep, never a score, a streak, points
+ * or a badge (docs/DESIGN.md, "End of lesson"). The page marks the lesson finished (finishing is
+ * reaching this page, on any device).
  *
  * On a device's own end page (/lessons/<id>/<device>/done/) the stones are that device's steps,
  * and "Next lesson" keeps the device when the next lesson has steps of its own for it
  * (src/lib/progress/devices.ts › deviceForNext). The end page without a device stays for every
  * lesson; for a lesson with steps per device it shows no stones (it does not know whose).
  */
+import Check from '@lucide/astro/icons/check';
 import ListChecks from '@lucide/astro/icons/list-checks';
+import Printer from '@lucide/astro/icons/printer';
 import Base from '../layouts/Base.astro';
 import Stones from './Stones.astro';
-import { fill, practiceFor, type LocalizedLesson } from '../lib/content';
+import { fill, practiceFor, skillNamesFor, type LocalizedLesson } from '../lib/content';
 import { makeT } from '../lib/i18n';
 import { deviceForNext, variantsOf } from '../lib/progress/devices';
 import { localeHref } from '../lib/urls';
@@ -31,6 +37,9 @@ const stoneSteps = device ? variants?.[device] : variants ? undefined : lesson.d
 const nextDevice = deviceForNext(next?.data, device);
 /** "Check yourself": a few questions on a page of their own, when practice.yaml has them. */
 const questions = (await practiceFor(lesson))?.check ?? [];
+/** What the learner can do now: the names of the skills the lesson teaches (lessons:check wants at least one). */
+const skills = await skillNamesFor(lang);
+const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : []));
 ---
 <Base lang={lang} title={t('player.lessonDone')} mainAttrs={{ 'data-finished': lesson.slug }} status={lesson.data.status}>
   <div class="done column">
@@ -41,6 +50,25 @@ const questions = (await practiceFor(lesson))?.check ?? [];
     <p class="lesson-name" lang={lesson.lang}>{fill(lesson.data.title, lesson.lang, lesson.source)}</p>
     <h1>{t('player.lessonDone')}</h1>
     {stoneSteps !== undefined && <Stones total={stoneSteps.length} steps={stoneSteps} />}
+    {
+      canNow.length > 0 && (
+        <section class="can-now" aria-labelledby="can-now-title" data-can-now>
+          <h2 id="can-now-title">{t('player.canNow')}</h2>
+          <ul class="can-now-list">
+            {canNow.map((s) => (
+              <li lang={s.lang !== lang ? s.lang : undefined}>
+                <Check class="icon" stroke-width="3" />
+                <span>{s.name}</span>
+              </li>
+            ))}
+          </ul>
+          <a class="button button-secondary" href={localeHref(lang, 'card')} data-card-link>
+            <Printer class="icon" />
+            {t('progress.print')}
+          </a>
+        </section>
+      )
+    }
     <p class="lead">{t('player.lessonDoneText')}</p>
     {
       questions.length > 0 && (

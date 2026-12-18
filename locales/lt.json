@@ -133,6 +133,7 @@
     "videoFallback": "Jūsų naršyklė negali parodyti šio vaizdo įrašo. Paveikslėlis ir tekstas aukščiau rodo tą patį žingsnį.",
     "lessonDone": "Viskas. Pamoka baigta.",
     "lessonDoneText": "Pažanga išsaugota šiame įrenginyje. Tęsti galėsite bet kada.",
+    "canNow": "Dabar mokate:",
     "nextLesson": "Kita pamoka: {title}",
     "backToLessons": "Grįžti į pamokų sąrašą",
     "lessonStart": "Grįžti į pamokos pradžią",

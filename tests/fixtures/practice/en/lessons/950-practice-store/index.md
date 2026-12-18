@@ -9,7 +9,7 @@ title: Install an app (test lesson)
 summary: Find an app in the store and install it.
 minutes: 5
 level: everyday
-teaches: []
+teaches: [this-website]
 short:
   - Open the app store and search for the app.
   - Press Install next to the right app, not next to an ad.
