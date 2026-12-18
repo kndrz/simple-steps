@@ -112,7 +112,7 @@ One family, weights 400 / 600 / 750 / 800. Sizes are in `rem`, and `1rem` is 20p
 | `--t-body` | 20px | the smallest text anywhere, small print included (it is quieter, not smaller) |
 | `--t-read` | 23px | lesson text |
 | `--t-lead`, `--t-button` | 25px, 24px | intro lines, key labels |
-| `--t-h1` | 34 to 48px | page and step titles |
+| `--t-h1` | 34 to 48px | page and step titles (a step's title beside its picture on a wide screen: 36px) |
 | `--t-hero` | 40 to 66px | home headline |
 
 Line height 1.55 for text, 1.15 for titles; lesson text is at most about 60 characters wide
@@ -327,7 +327,10 @@ word next to them is the name.
 - A step whose idea needs a comparison (`explain:` on the step) has a plain key under its text,
   "Explain it simply". It opens the same sheet as on the lesson's first page (below).
 - Wide screens: picture left, words and keys right, so a step fits without scrolling. A Try it step
-  has its title across the top, the practice screen under it on the left.
+  has its title across the top, the practice screen under it on the left. The title beside the
+  picture is 36px, not a page title's 48px: on a 1280 × 800 laptop every step's title and the first
+  line of its text stand above Back / Next, in every language (`tests/e2e/fold.spec.ts`); tips and
+  the tick may follow under them.
 
 - The stones show what the learner did, not where they are: a tick only on a step they ticked, a
   full grey stone on one they read or skipped, an empty one on a step they never opened (lesson 0
@@ -348,7 +351,10 @@ lesson's own "Open chatgpt.com" key at its foot when it has `open:`). Under it o
 giant amber key, "Show me step by step" (or "Continue from step n"), the minutes, the intro, then
 **"Good to know first"**: the lessons that teach what this one builds on, each a plain link with
 the skill it is there for in grey under it. A suggestion, never a lock and never a warning; the
-giant key above still starts at once. Nothing to suggest: no block. Then the list of steps. A
+giant key above still starts at once. Nothing to suggest: no block. Then the list of steps. On a
+laptop (from 992px) the title runs across the top and the list of steps ("What you will do")
+stands right of the short version and the giant key, with a thin line beside it, so the first
+screen holds the whole lesson and no half of it stands empty (`tests/e2e/look.spec.ts`). A
 lesson whose steps are not written yet (`draft: true`) shows its short version, an honest note,
 a plain key to the next lesson, a link back to the list and "Good to know first"; it has no
 player, end or print page, so nobody lands on an empty step.
@@ -394,7 +400,9 @@ so nobody is marked as someone who asked. The print sheet shows the explanation 
 **Home:** a headline, who it is for in one line, one giant amber key, and next to it three promises
 on a plain sheet (no account, progress is not sent anywhere, no ads). Under them every lesson by name,
 level by level in the walking order (each level's name links to its page), as plain links:
-someone who came for one answer is one press away from it. Then a plain "See all lessons" key and
+someone who came for one answer is one press away from it. Each level is a plain sheet (thin line,
+no edge: read, not pressed) with a thin line between its lessons, and the whole row is the
+lesson's link; two sheets side by side from 768px (`tests/e2e/look.spec.ts`). Then a plain "See all lessons" key and
 two links with their icons: "Where do I start?" and "Lessons by level". No pictures: the lessons
 are the content. Without a start question "Start here" opens the first lesson of the level path.
 Above the headline, one lesson may wait as a short link with its track's icon, "Jump straight in:
@@ -419,7 +427,8 @@ key "Continue where you stopped" and under it the lesson and the step, as on hom
 last; on the first screen of every phone, a test). Then the lessons in three lists: started (the
 last changed first), finished, and not started yet, short rows with the title only
 (`progressGroups` in `src/lib/progress/state.ts`). Each lesson is a card like a key, and the whole
-card is its link. It says how far the learner is in ticks:
+card is its link. Under the lists, "Print my progress card" is a plain key: "Continue" is the one
+amber key of the page (`tests/e2e/look.spec.ts` counts them on every kind of page). It says how far the learner is in ticks:
 "Tasks done: 2 of 5" counts the steps to do they ticked on their device (tasks, not steps: the
 player's "Step 4 of 7" counts every step, steps to read too; `countLine` in `src/lib/progress/state.ts`
 picks the words, `tests/unit/progress-words.test.ts`). A lesson is "Finished" only when
@@ -428,6 +437,13 @@ do is finished at its end). The lists and "Continue" still treat the end as the 
 (a link inside a sentence is the one exception); a test presses its way through every kind of page
 at 360px. **Not found:** a wrong address answers in the language of the address (`/en/…` in
 English), its menu and footer too.
+
+**Footer** (every page but the player): the language and the four page links (privacy, terms,
+accessibility, who runs the site) left, the contact with its Copy key right (from 768px); then,
+under a thin line, the small print: "not affiliated" and the trademarks, the licences and the
+link to the font, icon and colour licences, side by side from 992px. On a phone the page links
+stand two by two in even columns (one column with very big text), not a ragged run of rows
+(`tests/e2e/look.spec.ts`). The small print stays 20px and in `--ink-soft`: quieter, not smaller.
 
 **Start question:** "Do you have an email address?" with three ready answers (yes / no / not sure)
 as big keys; each says which lesson it opens. Under them "I know this, skip" goes straight to the
@@ -443,7 +459,8 @@ and inside each topic it keeps the same order.
 one, marked as current) · "By topic" · "Where do I start?" (`signpost`). Small keys jump to a
 level. Each level is a heading that links to its page, with one line on who it is for, then its
 cards. Big cards, the whole card is a link, nothing is locked and nothing is numbered (a number
-says "do these in order"), every card says how long it takes, its topic (icon + word) and, when
+says "do these in order"); on a laptop (from 992px) they stand two by two, row by row in the
+walking order, here, on a level's page and in the list by topic (the ladder of levels stays one column), every card says how long it takes, its topic (icon + word) and, when
 it is for some devices only, "For: …". Done = green tick + the word "Done"; started ones say
 "Continue from step n". A card is marked "next for you" with the amber key only after the learner
 has begun something: on a first visit nothing is pushed. It is the first open lesson of the
@@ -859,6 +876,42 @@ it on the site, so a step in the site's tab starts with both ways and the site's
 pamoką." A step with another app says what to do first, then "**Jei atidarėte kitą programėlę:**
 …" after its text. On a Try it step the Open key stays plain until the practice is finished.
 <img src="review/both-ways-2026-12-17.webp" alt="Three pairs of phone screens in Lithuanian, before with a grey frame, after with an amber one. Lesson 1 step 2: before, the line said only the way back; after, Perjunkite į Google skirtuką with both ways. Lesson 1 step 7: before, the line from an app stood under the title; after, the text comes first, then Jei atidarėte kitą programėlę. Lesson 5 step 1: before, the Open key under the text was amber before the practice was done; after, it is a plain key until then." width="800">
+
+**Look-and-feel round 1 (2026-12-18):** the site for adults of about 40 to 60 who never got on
+with technology ("Who it is for"): a normal, modern, well-made site, not one built for the very
+old. Every kind of page was shot at 360, 768 and 1280px (light and dark at 360 and 1280, Lithuanian,
+English for home and a lesson) and scored 1 to 10 against UX-01, UX-02 and visual craft (one obvious
+next action, spacing, type scale, the same component looks the same, colour used with restraint, no
+empty half at 1280). Round 1 fixed what was not a matter of taste; the loop goes on until every
+kind of page scores 9 or more two rounds in a row.
+
+| Page | Before | After | What changed |
+|---|---|---|---|
+| Home | 6 | 8 | the lessons were a wall of underlined links: now a plain sheet per level, rows with a thin line, the whole row the link (IR-44, IR-45, IR-53); footer |
+| "Where do I start?" | 7.5 | 8 | footer |
+| A level's page, the lists | 7 | 8.5 | cards two by two on a laptop (half the screen stood empty); a card's facts have room on a phone |
+| A lesson's first page | 6.5 | 8.5 | the list of steps beside the short version on a laptop; the short version's title keeps one line on a phone |
+| A step with the Open key | 7.5 | 8 | the title beside the picture at 36px on a laptop |
+| A step in the opened tab | 7 | 8.5 | on a laptop the title takes one line and "Show me how to switch tabs" is no longer cut by Back / Next; 10 steps had their first line under the keys at 1280 × 800, now none (a test) |
+| Try it | 7 | 7.5 | title size on a laptop |
+| End of a lesson, Check yourself | 7 | 7.5 | footer |
+| My progress, the card | 6.5 | 8 | two amber keys broke the marker's one rule (IR-43): "Print my progress card" is plain (a test); footer |
+| Stuck? sheet, footer | 6 | 8 | the footer was one narrow column of loud small print on every page (IR-35, IR-44): links left, contact right, small print last, in two columns on a laptop, page links two by two on a phone |
+| Legal pages | 6.5 | 7.5 | footer |
+| Not found | 7 | 8 | footer |
+
+<img src="review/look-r1-overview.webp" alt="Five pairs of laptop screens in Lithuanian, before with a grey frame, after with an amber one. Home: the lessons, before a wall of underlined links, after one plain sheet per level with a line between lessons. A lesson's first page: after, the list of steps stands right of the short version. A level's page: after, the lesson cards two by two. A step in the opened tab: before, the title took two lines and a key was cut by Back and Next; after, the title is one line and the key is whole. The not-found page: after, the footer has its links left, the contact right and the small print in two columns." width="800">
+
+Per page group, phone and laptop, before and after: [home](review/look-r1-home.webp),
+[lists](review/look-r1-lists.webp), [a lesson's pages](review/look-r1-lesson.webp),
+[steps](review/look-r1-steps.webp), [progress](review/look-r1-progress.webp),
+[footer, legal, not found, Stuck?](review/look-r1-pages.webp).
+
+Two taste calls are left to the maintainer, each shown as A (built) and B in light and dark:
+the home lessons' links in blue or in ink with a grey underline
+([look-r1-taste-home-links.png](review/look-r1-taste-home-links.png)), and the footer on the
+page's paper or on a tinted band (`--sunken`; small print on it 5.3:1,
+[look-r1-taste-footer.png](review/look-r1-taste-footer.png)).
 
 ## Library candidates (reusable patterns from this project)
 
