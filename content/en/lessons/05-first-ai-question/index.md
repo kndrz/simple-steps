@@ -12,13 +12,14 @@
 # say whether it needs an account, and keep the five steps.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: a15f0ac31b00, practice: 309929c8eb05}
+translatedFrom: {lang: lt, source: eee0655dc945, practice: 309929c8eb05}
 order: 5
 group: ai
 title: Your first question to AI
 summary: What AI is and how to ask it something in plain words. No special commands, no right or wrong way.
 minutes: 15
 recipe: how-to
+practiceFirst: true
 level: confident
 ai-stage: ask
 teaches: [ask-ai]

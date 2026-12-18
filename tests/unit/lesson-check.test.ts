@@ -550,6 +550,23 @@ describe('lesson checks', () => {
     expect(found('do read do do', 3)).toEqual(['error step 1']);
     // No "do it for real" after the practice: a hint.
     expect(found('read read do', 3)).toEqual(['warning lesson']);
+    // Try it first (decision 008): the practice is step 1, the steps to read come after it, then the real task.
+    const first = (kinds: string, at: number | undefined, practiceFirst = true) =>
+      checkLesson(
+        {
+          lang: 'en',
+          folder: '01-x',
+          lesson: lesson({ steps: steps(kinds), practiceFirst }),
+          body: '',
+          practice: at ? practice(at) : undefined,
+        },
+        ctx,
+      )
+        .filter((i) => i.rule === 'recipe' || i.rule === 'practice')
+        .map((i) => `${i.level} ${i.rule} ${i.where}`);
+    expect(first('do read spot read do', 1)).toEqual([]);
+    expect(first('read spot read do do', 4)).toEqual(['error practice lesson']);
+    expect(first('read do do do', undefined)).toEqual(['error practice lesson']);
   });
 
   it('position words: where a control of the browser is, in a step for every device, is a hint', () => {

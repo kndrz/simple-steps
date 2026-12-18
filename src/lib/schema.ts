@@ -417,6 +417,13 @@ export const lessonSchema = z
      * gives hints (never errors); left out, it asks for one. The same in every language.
      */
     recipe: z.enum(RECIPES, { error: `recipe: one of ${RECIPES.join(', ')} (docs/LESSONS.md#recipes)` }).optional(),
+    /**
+     * Try it first (docs/LESSONS.md#recipes, decision 007): the lesson opens with its practice on a
+     * look-alike screen, step 1, before any step to read; its first page's key says "Try it right
+     * away". Only with a practice.yaml whose `try:` is on step 1 (lessons:check). The practice still
+     * comes before doing it for real (decision 006). The same in every language.
+     */
+    practiceFirst: z.boolean().optional(),
     /** How far along a learner is expected to be: an id from content/<lang>/levels.yaml (`start`, `everyday` …). */
     level: slug,
     /**

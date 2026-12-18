@@ -16,7 +16,7 @@ import { loadConfig } from '../../src/lib/config';
 const KEPT: Record<string, string> = {
   '00-how-to-use:*': 'the lesson about this website: its bold words are the site’s own keys',
   '02-save-progress:2:nav.lessons': 'names the site’s own Lessons key',
-  '22-find-a-recipe:5:player.back': 'the text says which Back it means: the browser’s arrow at the top left',
+  '22-find-a-recipe:6:player.back': 'the text says which Back it means: the browser’s arrow at the top left',
 };
 
 interface Step {

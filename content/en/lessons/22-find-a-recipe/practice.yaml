@@ -3,7 +3,7 @@
 # addresses (….example) stay as they are. "Sponsored" is the word search pages in your language
 # put on an ad. accept: lists what counts as typed right: add the usual ways to write it.
 try:
-  step: 6
+  step: 1
   screen: search
   words:
     address: search.example
@@ -65,7 +65,7 @@ try:
         again: Press the title of a recipe in the list of results.
         hint: The first result says Sponsored. Press one of the two below it.
   done:
-    text: 'You found a recipe and skipped the ad. Now do it for real, on the next step.'
+    text: 'You found a recipe and skipped the ad. Next, each part on its own, then a real search.'
     show: page
 
 check:

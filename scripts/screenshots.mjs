@@ -54,7 +54,7 @@ const wherePage = existsSync('dist/where/index.html') ? 'where/' : null;
 // "Try it" (practice.yaml): the step with the search page, and its lesson's "Check yourself" page.
 const tryLesson = 'lessons/22-find-a-recipe/';
 const tryStep =
-  existsSync(`dist/${tryLesson}6/index.html`) && readFileSync(`dist/${tryLesson}6/index.html`, 'utf8').includes('data-try-data');
+  existsSync(`dist/${tryLesson}1/index.html`) && readFileSync(`dist/${tryLesson}1/index.html`, 'utf8').includes('data-try-data');
 /** Type the search, then press the ad: the results with the ad's own answer under the screen. */
 async function tryAd(page) {
   await page.locator('[data-try-screen] [data-part="address"]:visible').click();
@@ -98,8 +98,8 @@ const shots = [
   ['lesson-done', `${lesson}done/`, null, true, 'light'],
   ...(tryStep
     ? [
-        ['try-it', `${tryLesson}6/`, tryAd, false, 'both'],
-        ['try-it-hint', `${tryLesson}6/`, tryHint, false, 'light'],
+        ['try-it', `${tryLesson}1/`, tryAd, false, 'both'],
+        ['try-it-hint', `${tryLesson}1/`, tryHint, false, 'light'],
         ['try-it-check', `${tryLesson}check/`, checkOpen, false, 'light'],
       ]
     : []),

@@ -6,7 +6,7 @@
 # bendri visoms kalboms (media/shared/search/).
 # Slapukų langas (trumpoji versija, 7 žingsnis): „Google“ jį rodo naršyklei, neprisijungusiai prie „Google“
 # (ES): „Prieš pereinant į „Google““, mygtukai „Atmesti viską“ / „Priimti viską“ (gyvas google.com, hl=lt, 2026-12-18).
-# Mygtukas atgal (5 žingsnis): kompiuteryje ← viršuje kairėje; „iPhone“ „Safari“ – ‹ apačioje kairėje;
+# Mygtukas atgal (6 žingsnis): kompiuteryje ← viršuje kairėje; „iPhone“ „Safari“ – ‹ apačioje kairėje;
 # „Chrome“ „Android“ telefone savo rodyklės neturi – telefono grįžimas (perbraukti nuo krašto arba „Atgal“).
 id: 22-find-a-recipe
 status: published
@@ -16,6 +16,7 @@ title: Raskite receptą internete
 summary: Ieškokite per adreso eilutę, praleiskite reklamas, atidarykite rezultatą. Pirmiausia pasipraktikuokite panašiame puslapyje.
 minutes: 10
 recipe: how-to
+practiceFirst: true
 level: everyday
 teaches: [web-search]
 short:
@@ -33,6 +34,12 @@ explain:
     - Pirmasis prekystalis už savo vietą sumokėjo ir iškabino mažą vėliavėlę, kuri tai sako. Tai reklama.
     - Praeikite pro jį. Gera sriuba dažniausiai būna prie kito prekystalio.
 steps:
+  - title: Pasipraktikuokite panašiame puslapyje
+    kind: do
+    text: |
+      Šis paieškos puslapis – mūsų pačių, skirtas praktikai. Išbandykite iš karto: paspauskite adreso eilutę, parašykite, atidarykite receptą.
+
+      Kiti žingsniai paaiškins kiekvieną dalį.
   - title: Naršyklė
     kind: read
     text: |
@@ -81,10 +88,6 @@ steps:
     image:
       src: media/shared/search/recipe.svg
       alt: Recepto puslapis su pavadinimu, puodo paveikslėliu ir trimis sunumeruotomis eilutėmis. Apibrėžta rodyklė „Atgal“ viršuje kairėje.
-  - title: Pasipraktikuokite panašiame puslapyje
-    kind: do
-    text: |
-      Šis paieškos puslapis – mūsų pačių, skirtas praktikai. Padarykite tai, apie ką ką tik skaitėte: paspauskite adreso eilutę, parašykite, atidarykite receptą.
   - title: Dabar tikrai
     kind: do
     open: https://www.google.com

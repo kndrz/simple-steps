@@ -2,7 +2,7 @@
 # Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Išgalvoti adresai
 # (….example) lieka tokie patys. accept: – kas laikoma parašyta teisingai.
 try:
-  step: 6
+  step: 1
   screen: search
   words:
     address: search.example
@@ -64,7 +64,7 @@ try:
         again: Paspauskite recepto pavadinimą rezultatų sąraše.
         hint: Pirmasis rezultatas pažymėtas Remiama. Paspauskite vieną iš dviejų žemiau.
   done:
-    text: 'Radote receptą ir praleidote reklamą. Dabar tikrai – kitame žingsnyje.'
+    text: 'Radote receptą ir praleidote reklamą. Toliau – kiekviena dalis atskirai, tada tikra paieška.'
     show: page
 
 check:

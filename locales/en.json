@@ -65,6 +65,7 @@
     "short": "Short version",
     "shortHint": "The main points in half a minute.",
     "stepByStep": "Show me step by step",
+    "tryFirst": "Try it right away",
     "draft": "Half a minute. Only the short version, for now.",
     "draftNote": "The step-by-step version with pictures is still being written. The short version above has the main points.",
     "offNote": "This is not switched on on this website, so there are no steps to follow here.",

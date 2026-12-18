@@ -2,7 +2,8 @@
 /**
  * A lesson's first page: where it sits (its track and its level, each a link), the devices it is
  * for when it names them, then one giant key to the steps ("Show me step by step", or "Continue
- * from step n") with the minutes and the number of steps under it, on the first screen of a phone
+ * from step n"; "Try it right away" for a lesson that opens with its practice, `practiceFirst:`)
+ * with the minutes and the number of steps under it, on the first screen of a phone
  * (tests/e2e/lesson-start.spec.ts), then the short version (the answer in half a minute) and
  * "Good to know first": the lessons that teach what this one builds on. A lesson whose steps are
  * not written yet (draft) shows the short version only, and the way to the next lesson.
@@ -145,7 +146,7 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
               lang={labelLang}
               data-go
               data-base={coverHref}
-              data-continue={t('lessons.continue', { n: '{n}' })}>{t('lessons.stepByStep')}</a
+              data-continue={t('lessons.continue', { n: '{n}' })}>{lesson.data.practiceFirst ? t('lessons.tryFirst') : t('lessons.stepByStep')}</a
             >
             <ul class="meta" lang={labelLang}>
               <li><Clock class="icon" />{t('lessons.minutes', { n: lesson.data.minutes })}</li>

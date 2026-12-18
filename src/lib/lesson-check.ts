@@ -864,6 +864,17 @@ export const RECIPE_SHAPES: Record<Recipe, (count: Record<StepKind, number>, tot
  * the practice has them do the task for real first (twice, or in the lesson's own tab).
  */
 function checkRecipe(lesson: Lesson, add: Add, tryStep?: number) {
+  // Try it first (decision 007): the practice is step 1, so nothing comes before it, not even a step to read.
+  if (lesson.practiceFirst && tryStep !== 1) {
+    add(
+      'error',
+      'practice',
+      'lesson',
+      tryStep
+        ? `practiceFirst: true opens the lesson with its Try it, but practice.yaml puts it on step ${tryStep}: move that step to step 1 (and try: step: 1), or drop practiceFirst (docs/LESSONS.md#recipes)`
+        : 'practiceFirst: true opens the lesson with its Try it: add a practice.yaml with try: on step 1, or drop practiceFirst (docs/LESSONS.md#try-it-and-check-yourself)',
+    );
+  }
   if (tryStep && !lesson.draft) {
     for (const [i, step] of lesson.steps.entries()) {
       if (i + 1 >= tryStep || step.kind !== 'do') continue;
@@ -1591,7 +1602,9 @@ export function stepShape(step: Step): { kind: string; media: string; notes: str
  * The lesson's place in the curriculum (docs/LESSONS.md, "Levels, tracks and skills"): its level,
  * AI stage, skills, devices and recipe. Ids, not words, so they are the same in every language.
  */
-export function curriculumShape(lesson: Lesson): Record<'level' | 'ai-stage' | 'teaches' | 'uses' | 'platforms' | 'recipe', string> {
+export function curriculumShape(
+  lesson: Lesson,
+): Record<'level' | 'ai-stage' | 'teaches' | 'uses' | 'platforms' | 'recipe' | 'practiceFirst', string> {
   const ids = (list: readonly string[] | undefined) => (list ? `[${list.join(', ')}]` : 'none');
   return {
     level: lesson.level,
@@ -1600,6 +1613,7 @@ export function curriculumShape(lesson: Lesson): Record<'level' | 'ai-stage' | '
     uses: ids(lesson.uses),
     platforms: ids(lesson.platforms),
     recipe: lesson.recipe ?? 'none',
+    practiceFirst: lesson.practiceFirst ? 'true' : 'false',
   };
 }
 
@@ -1760,7 +1774,7 @@ export function checkAcrossLanguages(
         rule: 'structure',
         level: 'error',
         where: lang,
-        message: `${key}: ${mine[key]}, but ${first.lang} has ${theirs[key]}: level, ai-stage, teaches, uses, platforms and recipe are ids, the same in every language`,
+        message: `${key}: ${mine[key]}, but ${first.lang} has ${theirs[key]}: level, ai-stage, teaches, uses, platforms, recipe and practiceFirst are the same in every language`,
       });
     }
   }

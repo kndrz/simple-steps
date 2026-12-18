@@ -7,17 +7,18 @@
 # The cookie window (short version, step 7): Google shows it to a browser not signed in to Google (in the
 # EU): "Before you continue to Google", buttons "Reject all" / "Accept all" (live google.com, hl=en, 2026-12-18).
 # Translating: use the words Google shows in your language, or drop the line where no such window shows.
-# The back button (step 5): on a computer ← at the top left; Safari on an iPhone ‹ at the bottom left;
+# The back button (step 6): on a computer ← at the top left; Safari on an iPhone ‹ at the bottom left;
 # Chrome on an Android phone has none of its own: the phone's back (swipe in from an edge, or its Back key).
 id: 22-find-a-recipe
 status: published
-translatedFrom: {lang: lt, source: 5c05b9415d44, practice: 0e90e2df9f8d}
+translatedFrom: {lang: lt, source: b819b0eb7af3, practice: 21d57e4ebb08}
 order: 22
 group: internet
 title: Find a recipe on the internet
 summary: Search from the address bar, skip the ads, open a result. Practise first on a look-alike page.
 minutes: 10
 recipe: how-to
+practiceFirst: true
 level: everyday
 teaches: [web-search]
 short:
@@ -35,6 +36,12 @@ explain:
     - The first stall paid for its place and hangs a small flag that says so. That is an ad.
     - Walk past it. Good soup is usually at the next stall.
 steps:
+  - title: Practise on a look-alike page
+    kind: do
+    text: |
+      This search page is our own, made to practise on. Try it right away: press the address bar, type, open a recipe.
+
+      The next steps explain each part.
   - title: The browser
     kind: read
     text: |
@@ -83,10 +90,6 @@ steps:
     image:
       src: media/shared/search/recipe.svg
       alt: A recipe page with a title, a picture of a pot and three numbered lines. The Back arrow at the top left is circled.
-  - title: Practise on a look-alike page
-    kind: do
-    text: |
-      This search page is our own, made to practise on. Do what you just read about: press the address bar, type, open a recipe.
   - title: Do it for real
     kind: do
     open: https://www.google.com
