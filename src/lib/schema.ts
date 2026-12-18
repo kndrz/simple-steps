@@ -356,6 +356,24 @@ export const lessonNumber = (id: string): number => Number(id.match(/^\d+/)?.[0]
  */
 const day = z.union([z.date(), z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'a day written as 2026-12-14')]).pipe(z.coerce.date());
 
+/**
+ * A git id written by hand without quotes can be read as a number by YAML: `rev: 7e95201` is
+ * 7 x 10^95201 (Infinity), `0123456` loses its 0. `--mark` always writes quotes when needed; this
+ * message tells a person who typed one what to do.
+ */
+const QUOTE_ID = 'write it in quotes, e.g. "7e95201": YAML reads an id of digits (and one e) as a number';
+const gitId = (max: number, what: string) => z.string({ error: QUOTE_ID }).regex(new RegExp(`^[0-9a-f]{7,${max}}$`), what);
+
+/** A translation's source: its language and that text as git blob ids (see lessonSchema). */
+export const translatedFromSchema = z
+  .object({
+    lang: z.string().regex(/^[a-z]{2,3}(-[A-Z]{2})?$/),
+    source: gitId(64, 'a git blob id (npm run i18n:status -- --mark writes it)').optional(),
+    practice: gitId(64, 'a git blob id (npm run i18n:status -- --mark writes it)').optional(),
+    rev: gitId(40, 'a git commit hash').optional(),
+  })
+  .refine((t) => t.source || t.rev, 'names no version of its source: npm run i18n:status -- --mark <lang>/<lesson-id> adds it');
+
 export const lessonSchema = z
   .object({
     /** Same id (and folder name) in every language, e.g. "01-email". */
@@ -372,24 +390,7 @@ export const lessonSchema = z
      * `npm run i18n:status` marks it outdated when that text changed since; `--mark` writes it.
      * `rev` (a commit id) is the old form, read until 0.3.0 (`npm run migrate -- stamps`).
      */
-    translatedFrom: z
-      .object({
-        lang: z.string().regex(/^[a-z]{2,3}(-[A-Z]{2})?$/),
-        source: z
-          .string()
-          .regex(/^[0-9a-f]{7,64}$/, 'a git blob id (npm run i18n:status -- --mark writes it)')
-          .optional(),
-        practice: z
-          .string()
-          .regex(/^[0-9a-f]{7,64}$/, 'a git blob id (npm run i18n:status -- --mark writes it)')
-          .optional(),
-        rev: z
-          .string()
-          .regex(/^[0-9a-f]{7,40}$/, 'a git commit hash')
-          .optional(),
-      })
-      .refine((t) => t.source || t.rev, 'names no version of its source: npm run i18n:status -- --mark <lang>/<lesson-id> adds it')
-      .optional(),
+    translatedFrom: translatedFromSchema.optional(),
     /**
      * Why the words of this lesson are not yet read off the real screen (a sign-up nobody could
      * go through, buttons taken from a help page). `lessons:check` refuses to publish it unless

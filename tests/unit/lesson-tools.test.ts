@@ -296,7 +296,7 @@ describe('i18n:status', () => {
       es,
       readFileSync(es, 'utf8').replace(
         /^translatedFrom: .*$/m,
-        `translatedFrom: {lang: en, rev: ${gitOut('rev-parse', '--short', 'HEAD')}}`,
+        `translatedFrom: {lang: en, rev: "${gitOut('rev-parse', '--short', 'HEAD')}"}`,
       ),
     );
     git('commit', '-qam', 'old stamp');
@@ -389,7 +389,10 @@ describe('i18n:status', () => {
     // The old stamp: the commit it was translated at.
     const at = gitOut('rev-parse', '--short', 'HEAD');
     const old = join(root, 'content/es/lessons/01-email/index.md');
-    writeFileSync(old, readFileSync(old, 'utf8').replace(/^translatedFrom:.*\n(?: {2}.*\n)*/m, `translatedFrom: {lang: en, rev: ${at}}\n`));
+    writeFileSync(
+      old,
+      readFileSync(old, 'utf8').replace(/^translatedFrom:.*\n(?: {2}.*\n)*/m, `translatedFrom: {lang: en, rev: "${at}"}\n`),
+    );
     git('commit', '-qam', 'an old stamp');
     // Meanwhile main moves on: a status and a comment in both sources, no new words.
     git('checkout', '-q', main);
@@ -721,7 +724,7 @@ describe('migrate stamps', () => {
     for (const [id, text] of now) {
       writeFileSync(
         file(id),
-        text.replace(/^translatedFrom: \{lang: en, .*\}$/m, `translatedFrom: {lang: en, rev: ${id === '04-scams' ? 'abcdef0' : at}}`),
+        text.replace(/^translatedFrom: \{lang: en, .*\}$/m, `translatedFrom: {lang: en, rev: "${id === '04-scams' ? 'abcdef0' : at}"}`),
       );
     }
     git('commit', '-qam', 'old stamps');
