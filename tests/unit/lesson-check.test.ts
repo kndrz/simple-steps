@@ -46,6 +46,7 @@ const files: Record<string, string> = {
   'media/shared/marked.svg': '<svg xmlns="http://www.w3.org/2000/svg"><circle r="9" stroke="#FFC53D"/></svg>',
   'media/shared/plain.svg': '<svg xmlns="http://www.w3.org/2000/svg"><circle r="9" stroke="#21201c"/></svg>',
   'media/shared/idea.svg': '<svg xmlns="http://www.w3.org/2000/svg" data-mark="none"><circle r="9"/></svg>',
+  'media/shared/paper.svg': '<svg xmlns="http://www.w3.org/2000/svg" data-screen="none"><circle r="9" stroke="#FFC53D"/></svg>',
   'media/shared/numbered.svg':
     '<svg xmlns="http://www.w3.org/2000/svg"><circle r="9" stroke="#ffc53d"/><text x="1">1</text><text x="2">2</text></svg>',
   'media/shared/badges.svg':
@@ -545,6 +546,20 @@ describe('lesson checks', () => {
       ),
     ).toEqual([]);
     expect(hints(lesson({ platforms: ['windows', 'mac'] }, { text: 'Press the address bar at the top.' }))).toEqual([]);
+  });
+
+  it('away: none, a step done on paper or by hand; a drawing that shows no screen asks for it', () => {
+    const paper = { image: { src: 'media/shared/paper.svg', alt: 'A sheet of paper' } };
+    const comeBack = (l: Lesson) =>
+      run(l)
+        .filter((i) => i.rule === 'come-back')
+        .map((i) => `${i.level} ${i.where}`);
+    expect(comeBack(lesson({}, paper))).toEqual(['error step 1 › image']);
+    expect(comeBack(lesson({}, { ...paper, away: 'none' }))).toEqual([]);
+    // It goes nowhere: not on a step to read, not with an Open key or a web address.
+    expect(comeBack(lesson({}, { ...paper, kind: 'read', away: 'none' }))).toEqual(['error step 1']);
+    expect(comeBack(lesson({}, { ...paper, away: 'none', text: 'Write down **gmail.com**.' }))).toContain('error step 1');
+    expect(() => lesson({}, { away: 'paper' })).toThrow();
   });
 
   it('raw HTML in a lesson is an error (the site would show it as text)', () => {

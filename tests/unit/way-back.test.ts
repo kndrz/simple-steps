@@ -82,6 +82,12 @@ describe('which steps say how to switch to the site and back', () => {
     expect(wayBackLines([open(), site(), site({ away: true }), site()])).toEqual([undefined, tab, { app: true }, tab]);
   });
 
+  it('away: none is done on paper or by hand: no line, and the site part goes on after it', () => {
+    const paper = here({ image: { src: 'media/shared/ai/notes.svg' }, away: 'none' });
+    expect(wayBackLines([open(), site(), paper, site()])).toEqual([undefined, tab, undefined, tab]);
+    expect(unplacedSteps([open(), { kind: 'do', text: 'Write it down.', away: 'none' }])).toEqual([]);
+  });
+
   it("away: notice stays in the site's tab with a notice of another app: both lines (only the app's outside the site's part)", () => {
     expect(wayBackLines([open(), site(), site({ away: 'notice' }), site()])).toEqual([undefined, tab, { ...tab, app: true }, tab]);
     expect(wayBackLines([here({ away: 'notice' })])).toEqual([{ app: true }]);

@@ -14,6 +14,8 @@
  *   app or of a browser), or
  * - that says so itself, `away: true` (an email from this website, read in the learner's own email
  *   app) or `away: notice` (a code by text message, read in its notice).
+ * A step that says `away: none` is done away from any screen (on paper, by hand): it sends the
+ * learner nowhere, whatever its drawing shows.
  * A step is on this website when its picture is a capture of this site (`media/<lang>/<lesson>/`) or
  * one of its own drawings (`media/shared/how-to-use/`); a step without a picture (a "Try it" screen)
  * goes nowhere unless its text names an address.
@@ -51,8 +53,11 @@ export const OWN_DRAWINGS = 'media/shared/how-to-use/';
 export interface AwayStep {
   kind: string;
   text: string;
-  /** In another app (`true`), or on the site with a notice of another app to read (`notice`). */
-  away?: boolean | 'notice';
+  /**
+   * In another app (`true`), on the site with a notice of another app to read (`notice`), or away
+   * from any screen, on paper or by hand (`none`: it goes nowhere).
+   */
+  away?: boolean | 'notice' | 'none';
   /** The step's "Open gmail.com" key (src/lib/open-link.ts): it opens a real website in a new tab. */
   open?: unknown;
   image?: { src: string };
@@ -66,7 +71,7 @@ export function isOwnMedia(src: string): boolean {
 
 /** Does this step send the learner to another website or app? */
 export function goesAway(step: AwayStep): boolean {
-  if (step.kind !== 'do') return false;
+  if (step.kind !== 'do' || step.away === 'none') return false;
   if (step.away) return true;
   if (webAddresses(step.text).length) return true;
   const media = step.image?.src ?? step.video?.mp4 ?? step.video?.webm ?? step.video?.poster;
@@ -120,7 +125,8 @@ export interface StepWayBack {
  * - a step with `away: true` is in another app: `app` only, wherever it stands (the site's part goes
  *   on after it); with `away: notice` it is in the site's tab with a notice of another app: `site`
  *   (inside the site's part) and `app`;
- * - steps to read or to spot are read here, in the lesson: no line, and the site's part goes on;
+ * - steps to read or to spot are read here, in the lesson: no line, and the site's part goes on; so
+ *   is a step done away from any screen (`away: none`: on paper, by hand);
  * - the lesson that teaches the way back (`isHome`, lesson 0) has no line at all.
  * lessons:check (rule `way-back`) reports a step after an "Open …" key the reading cannot place,
  * and a site whose name the learner never read.
@@ -137,7 +143,7 @@ export function wayBackLines(steps: readonly AwayStep[], isHome = false): (StepW
       url = openedUrl(s.open);
       return undefined;
     }
-    if (s.kind !== 'do') return undefined;
+    if (s.kind !== 'do' || s.away === 'none') return undefined;
     if (s.away === true) return { app: true };
     if (s.away === 'notice') return site === undefined ? { app: true } : siteLine({ app: true });
     if (!goesAway(s)) {

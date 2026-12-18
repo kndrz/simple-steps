@@ -185,7 +185,10 @@ Rules for a new drawing (unit tests check the words and the mark; the rest is fo
   whose drawing labels none of them (rule `label`; a reminder in a draft). A drawing of a `read`
   step with nothing to press (an idea, a thing done away from the screen) says so itself,
   `<svg … data-mark="none">`; `lessons:check` gives the hint `mark` for a step drawing that has
-  neither. A `do` or `spot` step's drawing always marks something: there `data-mark="none"` is an
+  neither. A drawing of a thing done away from any screen (a sheet of paper, a notebook, a label to
+  clean) says that too, `<svg … data-screen="none">`: a step to do that shows it is done on paper
+  or by hand, so it says `away: none` and gets no come-back card (rule `come-back`,
+  [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). A `do` or `spot` step's drawing always marks something: there `data-mark="none"` is an
   error ([step kinds](LESSONS.md#step-kinds)).
 - The site's light palette on its own background (`#e9e8e6`), so it reads the same in the light
   and the dark theme. Amber only for the marks ([DESIGN.md](DESIGN.md)).

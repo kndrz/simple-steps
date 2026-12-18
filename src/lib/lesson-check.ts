@@ -225,6 +225,14 @@ export function numberRefs(text: string): { pointed: number[]; listed: number[] 
 /** Links a lesson may contain: web addresses, email, phone, and the site's own lessons and pages. */
 const LINK = /\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
 /** Allowed ways out of the site: https only (no plain http), email and phone. */
+/**
+ * A drawing of a thing done away from any screen (a sheet of paper, a notebook, a label to clean)
+ * says so itself: a step to do that shows it says `away: none`, so the player shows it no come-back
+ * card and no line about tabs or apps (review round clear-r1: the card stood on "make up a
+ * password" and "cover a line of the letter").
+ */
+export const NO_SCREEN_MARK = 'data-screen="none"';
+const NO_SCREEN = /<svg\b[^>]*\bdata-screen="none"/;
 const EXTERNAL = /^(https:\/\/|mailto:|tel:)/i;
 /** Bare web addresses Markdown turns into links on its own. */
 const AUTOLINK = /(?:^|[\s(])((?:https?:\/\/|www\.)[^\s<>)]+)/gi;
@@ -697,6 +705,14 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkWayBack(lesson, practice?.try?.step, add);
   checkRecipe(lesson, add, practice?.try?.step);
   const places = ctx.positionWords?.(lang);
+    if (step.kind === 'do' && drawing !== undefined && NO_SCREEN.test(drawing) && step.away !== 'none') {
+      add(
+        'error',
+        'come-back',
+        `${at} › image`,
+        `public/${step.image!.src} shows no screen (${NO_SCREEN_MARK}): the step is done on paper or by hand, so it says away: none; without it the player shows it the come-back card ("do it in a new tab or in the app") or a line about switching tabs (docs/LESSONS.md#doing-it-on-the-same-device)`,
+      );
+    }
   if (places) checkPositions(lesson, practice, places, add);
   if (practice) checkPractice(lesson, practice, { media, text, add, goesOut });
   return issues;
@@ -978,7 +994,8 @@ export function checkPageText(where: string, text: string, words: OpenWords | un
  * Here: the derivation can read the web address the text names (written in small letters, as the
  * address bar shows it); `away:` stands only on a step to do; and a step to do that names a
  * message from another app (a text message, a notification: meta.appWords) says `away:`, so after
- * its text it says how to come back from an app if one opened.
+ * its text it says how to come back from an app if one opened. `away: none` (done on paper or by
+ * hand) goes nowhere: no web address, no key, no other app in its text.
  */
 function checkAway(step: Step, at: string, words: OpenWords | undefined, add: Add) {
   if (step.away && step.kind !== 'do') {
@@ -986,13 +1003,15 @@ function checkAway(step: Step, at: string, words: OpenWords | undefined, add: Ad
       'error',
       'come-back',
       at,
-      `away: ${step.away} on a ${step.kind} step: only a step to do sends the learner to another app or website`,
+      step.away === 'none'
+        ? `away: none on a ${step.kind} step: it says a step to do is done on paper or by hand; a ${step.kind} step is read here anyway, so drop the line`
+        : `away: ${step.away} on a ${step.kind} step: only a step to do sends the learner to another app or website`,
     );
   }
   if (step.kind !== 'do') return;
   const app = (words?.app ?? []).map(wordPattern);
   const named = sentencesOf(step.text).find((s) => app.some((w) => w.test(s)));
-  if (named && !step.away) {
+  if (named && (!step.away || step.away === 'none')) {
     add(
       'error',
       'come-back',
@@ -1039,6 +1058,14 @@ function checkWayBack(lesson: Lesson, tryStep: number | undefined, add: Add) {
       if (site === undefined || key === undefined || named.has(key)) return;
       named.add(key);
       const keyStep = lesson.steps[key - 1]!;
+  if (step.away === 'none' && (step.open !== undefined || webAddresses(step.text).length)) {
+    add(
+      'error',
+      'come-back',
+      at,
+      `away: none says the step is done on paper or by hand, but it ${step.open !== undefined ? 'has an Open key (open:)' : `names a web address (${webAddresses(step.text).join(', ')})`}: drop away: none, the step goes to that website`,
+    );
+  }
       const where = `step ${numbers[k]}`;
       if (!site.trim()) {
         add(

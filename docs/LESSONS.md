@@ -266,6 +266,13 @@ open with the Open button; addresses are practised in Try it.**
   at the top of the screen, without opening it ("On this phone, read the code in the notice at the
   top of the screen, without opening it"): the lesson stays in front. Such a step, done on the
   site with a notice from another app, says `away: notice` (below).
+- **On paper or by hand** (make up a password, cover a line of a letter, clean a label, write
+  notes, check a number in a catalogue): `away: none`. The learner stays with the lesson, so no
+  card and no line about tabs or apps, whatever the step's drawing shows; after an Open key the
+  site's part goes on past it, like a step to read. Without it a `do` step with a drawing counts
+  as "another app" (the card stood on "make up a password", review round clear-r1). A drawing that
+  shows no screen says so itself, `<svg … data-screen="none">` ([CAPTURE.md](CAPTURE.md#drawings-without-words)),
+  and a step that shows one without `away: none` is an error (rule `come-back`).
 
 **Both ways between the tabs, on every step.** Back is never a way back. On a phone, Back on the
 first page of a tab a link opened closes that tab (table below): the lesson shows, but the next
@@ -349,7 +356,9 @@ site's name the lines use: the key's step must say it (in its title or text, in 
 without quotation marks); give `open:` the `name:` the step does use. A step that names a text
 message or a notice (`meta.appWords`) without `away:` is an error of rule `come-back`.
 Rule `away`: a `do` step whose text names a text message, a notification or another app's code
-(`meta.appWords` in `locales/<lang>.json`, `*` ends a word stem) needs `away: true`.
+(`meta.appWords` in `locales/<lang>.json`, `*` ends a word stem) needs `away: true`. `away: none`
+stands only on a `do` step, without `open:` or a web address, and a step whose drawing shows no
+screen (`data-screen="none"`) has it (rule `come-back`).
 
 Write web addresses in small letters, as the address bar shows them (rule `come-back`).
 `away: true` marks a step done in another app, also one that shows a capture of this site (the
@@ -817,6 +826,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a drawing on a `do` or `spot` step that labels none of the two or more controls its text names in bold: no word of them in it, no number the text points to (rule `label`: [number them](CAPTURE.md#drawings-without-words), "**Settings** (2)") | |
 | a web address in capital letters on a `do` step (the come-back card cannot read it); `away: true` on a step that is not `do`; a `do` step naming a text message, a notification or another app's code (`meta.appWords`) without `away: true` ([same device](#doing-it-on-the-same-device)) | |
 | a `do` step after an Open key whose place the data cannot tell: no picture of its own, no address, no `away: true` (rule `way-back`, [same device](#doing-it-on-the-same-device)) | |
+| a `do` step whose drawing shows no screen (`data-screen="none"`) without `away: none`; `away: none` on a step that is not `do`, or with `open:` or a web address (rule `come-back`) | |
 | a step to do that names a real web address without `open:`, or tells the learner to type into (or press) the address bar outside the Try it step; `open:` on a step that is not `do`, not a whole `https://` address, or a text that does not name the key, **Open gmail.com** (rule `open`, [same device](#doing-it-on-the-same-device)) | |
 | a number on a step picture that the text never says as "(n)" (or as a numbered list), a "(n)" in the text that is on no mark of the picture, or a drawing's numbers with a gap (1 and 3, no 2) ([numbers in pictures](#numbers-in-pictures)) | |
 | a Try it screen on a step that is not a `do` step; a `do` step before it ([recipes](#recipes)) | a place word ("at the top", "viršuje") next to the address bar, the tabs or **Back** in a step for every device, the short version or a Try it task (rule `position`) |
