@@ -1,10 +1,10 @@
 ---
 /**
- * A lesson's first page: where it sits (its track and its level, each a link), the devices it is
- * for when it names them, then one giant key to the steps ("Show me step by step", or "Continue
- * from step n"; "Try it right away" for a lesson that opens with its practice, `practiceFirst:`)
- * with the minutes and the number of steps under it, on the first screen of a phone
- * (tests/e2e/lesson-start.spec.ts), then the short version (the answer in half a minute) and
+ * A lesson's first page: where it sits (its track and its level, each a link), then one giant key
+ * to the steps ("Show me step by step", or "Continue from step n"; "Try it right away" for a lesson
+ * that opens with its practice, `practiceFirst:`) on the first screen of a phone
+ * (tests/e2e/lesson-start.spec.ts), with the minutes, the number of steps and the devices it is for
+ * under it (CoverFor.astro), then the short version (the answer in half a minute) and
  * "Good to know first": the lessons that teach what this one builds on. A lesson whose steps are
  * not written yet (draft) shows the short version only, and the way to the next lesson.
  * A lesson with `explain:` has a plain key under its short version: "Explain it simply"; one with
@@ -23,16 +23,16 @@ import Clock from '@lucide/astro/icons/clock';
 import Footprints from '@lucide/astro/icons/footprints';
 import Hourglass from '@lucide/astro/icons/hourglass';
 import ToggleLeft from '@lucide/astro/icons/toggle-left';
-import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
 import Base from '../layouts/Base.astro';
+import CoverFor from './CoverFor.astro';
 import DevicePicker from './DevicePicker.astro';
 import ExplainSimply from './ExplainSimply.astro';
 import GroupIcon from './GroupIcon.astro';
 import LearnFirst from './LearnFirst.astro';
 import ShortVersion from './ShortVersion.astro';
 import { fill, groupsFor, isSwitchedOff, learnFirstFor, levelsFor, renderMarkdown, type LocalizedLesson } from '../lib/content';
-import { deviceList, makeT } from '../lib/i18n';
-import { forEveryDevice, sharedStart, variantsOf } from '../lib/progress/devices';
+import { makeT } from '../lib/i18n';
+import { sharedStart, variantsOf } from '../lib/progress/devices';
 import { backFamily } from '../lib/open-link';
 import { localeHref } from '../lib/urls';
 
@@ -60,7 +60,6 @@ const group = groups.groups.find((g) => g.id === lesson.data.group)!;
 const ladder = await levelsFor(lang);
 const level = ladder.levels.find((l) => l.id === lesson.data.level);
 const [levelBefore, levelAfter] = t('lessons.level', { level: '\u0000' }).split('\u0000');
-const { platforms } = lesson.data;
 const learnFirst = await learnFirstFor(lang, lesson);
 // "Next lesson: <title>", with the title marked when it is in another language (fallback).
 const [before, after] = t('player.nextLesson', { title: '\u0000' }).split('\u0000');
@@ -110,32 +109,8 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
     <h1>{f(lesson.data.title)}</h1>
     <!-- Wide screens: the short version and the key left, the list of steps right (docs/DESIGN.md). -->
     <div class="cover-main column">
-      {
-        device ? (
-          <>
-            <ul class="meta cover-for" lang={labelLang}>
-              <li data-devices>
-                <MonitorSmartphone class="icon" />
-                {t('devices.stepsFor', { device: t(`platforms.${device}.name`) })}
-              </li>
-            </ul>
-            <p class="cover-other" lang={labelLang}>
-              <a href={coverHref} data-other-device>{t('devices.other')}</a>
-            </p>
-          </>
-        ) : (
-          platforms && !forEveryDevice(platforms) && (
-            <ul class="meta cover-for" lang={labelLang}>
-              <li data-devices>
-                <MonitorSmartphone class="icon" />
-                {t('lessons.devices', { devices: deviceList(lang, platforms) })}
-              </li>
-            </ul>
-          )
-        )
-      }
       {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
-      {lesson.data.unverified && <p class="note" lang={labelLang} data-unverified-note>{t('lessons.unverified')}</p>}
+      {(draft || picker) && <CoverFor lesson={lesson} lang={lang} labelLang={labelLang} device={device} coverHref={coverHref} />}
       {/* Start first: the key to the steps, on a phone's first screen; the short version under it. */}
       {
         !draft && !picker && (
@@ -152,6 +127,7 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
               <li><Clock class="icon" />{t('lessons.minutes', { n: lesson.data.minutes })}</li>
               {stepCount !== undefined && <li><Footprints class="icon" />{t('lessons.steps', { n: stepCount })}</li>}
             </ul>
+            <CoverFor lesson={lesson} lang={lang} labelLang={labelLang} device={device} coverHref={coverHref} />
           </>
         )
       }

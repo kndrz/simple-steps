@@ -368,24 +368,25 @@ each step (it reads as praise; the tick, the stones and "Good." are the step's a
 
 **Lesson, first page** (`/lessons/<id>/`): the answer first. Above the title one small row says
 where it sits: its topic (a link to it in the list by topic) and "Level: Everyday" (a link to the
-level's page). A lesson for some devices only says so under the title: "For: Windows, Mac, or
-Chromebook" (the names come from the locale, joined the way the language joins "or"). Then **Start
-first**: one giant amber key, "Show me step by step" (or "Continue from step n"; "Try it right
-away" on a lesson that opens with its practice, `practiceFirst:`), with the minutes and the number
-of steps under it, on the first screen of every phone (a test at 360 × 640, every lesson, every
-language). Then the **short version**: 3 to 5 lines on a plain sheet (a thin grey line around it, so it does not look like a
-key), marked with the `clipboard-list` icon and "The main points in half a minute" (with the
-lesson's own "Open chatgpt.com" key at its foot when it has `open:`, and "Explain it simply", one
-press away). Under it the intro, then
-**"Good to know first"**: the lessons that teach what this one builds on, each a plain link with
-the skill it is there for in grey under it. A suggestion, never a lock and never a warning; the
-giant key above still starts at once. Nothing to suggest: no block. Then the list of steps. On a
-laptop (from 992px) the title runs across the top and the list of steps ("What you will do")
-stands right of the giant key and the short version, with a thin line beside it, so the first
-screen holds the whole lesson and no half of it stands empty (`tests/e2e/look.spec.ts`). A
-lesson whose steps are not written yet (`draft: true`) shows its short version, an honest note,
-a plain key to the next lesson, a link back to the list and "Good to know first"; it has no
-player, end or print page, so nobody lands on an empty step.
+level's page). Then **Start first**: one giant amber key, "Show me step by step" (or "Continue from
+step n"; "Try it right away" on a lesson that opens with its practice, `practiceFirst:`), whole on
+the first screen of a 390 × 844 phone and starting on that of a 360 × 640 one (a test, every lesson,
+every language). Under it the minutes and the number of steps, then the small print: a lesson for
+some devices only says so ("For: Windows, Mac, or Chromebook", the names from the locale, joined the
+way the language joins "or"; "Steps for: iPhone" on a device's own page) and "Not yet checked on a
+real screen" (`unverified:`). Then the **short version**: 3 to 5 lines on a plain sheet (a thin grey
+line around it, so it does not look like a key), marked with the `clipboard-list` icon and "The main
+points in half a minute" (with the lesson's own "Open chatgpt.com" key at its foot when it has
+`open:`, and "Explain it simply", one press away). Under it the intro, then **"Good to know
+first"**: the lessons that teach what this one builds on, each a plain link with the skill it is
+there for in grey under it. A suggestion, never a lock and never a warning; the giant key above
+still starts at once. Nothing to suggest: no block. Then the list of steps. On a laptop (from 992px)
+the title runs across the top and the list of steps ("What you will do") stands right of the giant
+key and the short version, with a thin line beside it, so the first screen holds the whole lesson
+and no half of it stands empty (`tests/e2e/look.spec.ts`). A lesson whose steps are not written yet
+(`draft: true`) shows its short version, an honest note, a plain key to the next lesson, a link back
+to the list and "Good to know first"; it has no player, end or print page, so nobody lands on an
+empty step.
 
 **One lesson, several devices** (a lesson whose steps differ a little per device, `only:` on a
 step; `docs/LESSONS.md`). The device is chosen by the address alone (`/lessons/<id>/iphone/`),
@@ -398,8 +399,8 @@ never stored, so a shared link or a bookmark opens the same steps for anyone.
   the device's page. With JavaScript, the device the learner used before (when their finished
   steps tell it) moves to the top and says "You were here last time"; nothing jumps on its own.
 - **The device's first page** (`/lessons/<id>/<device>/`): the same first page with "Steps for:
-  iPhone" under the title and a plain link under it, "Not your device? Choose another", back to the
-  question. The giant key, the step count, "Continue from step n" and the list of steps are the
+  iPhone" under the Start key and a plain link under it, "Not your device? Choose another", back to
+  the question. The giant key, the step count, "Continue from step n" and the list of steps are the
   device's own.
 - **Player, end, print on a device:** the same screens, counted over that device's steps only:
   "Step 4 of 5" and five stones even when the lesson has six entries. The address keeps the step's
