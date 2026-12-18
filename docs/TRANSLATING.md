@@ -88,6 +88,23 @@ Write the forms your lessons use: the polite command ("escriba", "pulse") as wel
 The rules that read them: `position` and `control` (where a browser's control is), `open` (an
 address typed into the lesson's own tab), `come-back` (a text message: the step says `away:`).
 
+**Three more lists are optional.** `new-locale` leaves them empty too, and an empty list keeps its
+rule silent, so fill them when your lessons are written:
+
+| Key | What to write | English | Lithuanian |
+|---|---|---|---|
+| `touchWords` | what only a phone has or does | hold a finger, swipe, camera … | palaikykite pirštą, pirštu, fotoaparat\* … |
+| `computerWords` | what says how to do it on a computer instead | computer, mouse, ctrl | kompiuter\*, pele, ctrl … |
+| `hardWords` | phrases beginners of your language misread, each with plainer words after `=` | by default = unless you change it, above all = most important … | jungiatės = prisijungiate |
+
+Rule `touch` (an error in a published lesson): a step to do in a lesson for computers too that
+says something only a phone does ("hold a finger on the text") says in its text or tip what to do
+on a computer ("on a computer, select it with the mouse, then press Ctrl and C"). Rule `plain` (a
+hint): a phrase of `hardWords` anywhere a learner reads, with the plainer words to write instead.
+Add a phrase when a reader of your language stumbled on it (review round clear-r1 found the
+English ones: a reader for whom English is a second language read "by default" and "another name"
+wrong).
+
 **Between the lesson and a website: `open`, `wayBack`, `comeBack`.** A learner reads a step here
 and does it on a website in another tab ([LESSONS.md](LESSONS.md#doing-it-on-the-same-device)).
 

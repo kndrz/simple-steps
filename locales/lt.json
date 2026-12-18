@@ -11,7 +11,10 @@
     "typeWords": "įrašyk*, įvesk*, parašyk*, rašyk*, paspausk*, spausk*, bakstel*",
     "appWords": "sms, pranešim*",
     "goWords": "atidaryk*, atsidaryk*, atverk*, atsiverk*, eik*, nueik*, užeik*, apsilank*",
-    "sameWords": "sms"
+    "sameWords": "sms",
+    "touchWords": "palaikykite pirštą, palaikyti pirštą, pirštu, perbrauk*, fotoaparat*",
+    "computerWords": "kompiuter*, pele, pelės, ctrl",
+    "hardWords": "jungiatės = prisijungiate, jungiasi = prisijungia"
   },
   "nav": {
     "skip": "Pereiti prie pagrindinės dalies",

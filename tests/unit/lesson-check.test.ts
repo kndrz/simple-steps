@@ -7,7 +7,9 @@ import {
   externalHosts,
   foreignFirst,
   forStatus,
+  hardWordsIn,
   hasMark,
+  hintWordsOf,
   isNationalHost,
   linkTargets,
   allowUnverifiedProblem,
@@ -546,6 +548,46 @@ describe('lesson checks', () => {
       ),
     ).toEqual([]);
     expect(hints(lesson({ platforms: ['windows', 'mac'] }, { text: 'Press the address bar at the top.' }))).toEqual([]);
+  });
+
+  it('touch: a step only a phone can do, in a lesson for computers too, says what to do on a computer', () => {
+    const words = hintWordsOf({ touchWords: 'hold a finger, swipe, camera', computerWords: 'computer, mouse, ctrl' });
+    const withWords: CheckContext = { ...ctx, hintWords: () => words };
+    const found = (l: Lesson) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '' }, withWords)
+        .filter((i) => i.rule === 'touch')
+        .map((i) => `${i.level} ${i.where}`);
+    expect(found(lesson({}, { text: 'Hold a finger on the text, then choose **Copy**.' }))).toEqual(['error step 1']);
+    expect(found(lesson({}, { text: 'Your phone asks what to use: choose the camera.' }))).toEqual(['error step 1']);
+    // The computer's way in the text or the tip; a lesson or a step for phones only; a step to read.
+    expect(
+      found(lesson({}, { text: 'Hold a finger on the text, then choose **Copy**.', tip: 'On a computer, press Ctrl and C.' })),
+    ).toEqual([]);
+    expect(found(lesson({}, { text: 'Hold a finger on the text. On a computer, select it with the mouse.' }))).toEqual([]);
+    expect(found(lesson({ platforms: ['android', 'iphone'] }, { text: 'Hold a finger on the text.' }))).toEqual([]);
+    expect(found(lesson({}, { kind: 'read', text: 'You can also swipe.' }))).toEqual([]);
+    // A language without the lists: silent.
+    expect(
+      checkLesson(
+        { lang: 'en', folder: '01-x', lesson: lesson({}, { text: 'Hold a finger on it.' }), body: '' },
+        { ...ctx, hintWords: () => hintWordsOf({}) },
+      ).filter((i) => i.rule === 'touch'),
+    ).toEqual([]);
+  });
+
+  it('plain: a phrase beginners misread (meta.hardWords) is a hint with its plainer words', () => {
+    const words = hintWordsOf({ hardWords: 'by default = unless you change it, above all' });
+    expect(words.hard).toEqual([{ word: 'by default', plain: 'unless you change it' }, { word: 'above all' }]);
+    expect(hardWordsIn('By default, it keeps your chats.', words.hard)).toEqual([words.hard[0]]);
+    // A screen's own words in bold are not ours to change.
+    expect(hardWordsIn('Switch off **Share current tab by default**.', words.hard)).toEqual([]);
+    expect(hardWordsIn('A defaulting payment.', words.hard)).toEqual([]);
+    const hints = checkLesson(
+      { lang: 'en', folder: '01-x', lesson: lesson({}, { tip: 'By default, the app keeps it.' }), body: '' },
+      { ...ctx, hintWords: () => words },
+    ).filter((i) => i.rule === 'plain');
+    expect(hints).toMatchObject([{ level: 'warning', where: 'step 1 › tip' }]);
+    expect(hints[0]?.message).toMatch(/write "unless you change it"/);
   });
 
   it('away: none, a step done on paper or by hand; a drawing that shows no screen asks for it', () => {

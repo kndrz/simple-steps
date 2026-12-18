@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { deviceList, flatKeys, localeFiles, makeT } from '../../src/lib/i18n';
 import type { SiteConfig } from '../../src/lib/config';
+import { HINT_WORDS } from '../../src/lib/lesson-check';
 
 const fake = (defaultLocale: string) => ({ defaultLocale }) as SiteConfig;
 
@@ -16,8 +17,11 @@ describe('UI strings', () => {
   });
 
   it('no empty strings', () => {
+    // The optional word lists of lessons:check may stay empty: that turns their check off (docs/TRANSLATING.md).
+    const optional = new Set<string>(HINT_WORDS.map((k) => `meta.${k}`));
     for (const [lang, strings] of Object.entries(localeFiles)) {
-      for (const key of flatKeys(strings)) expect(makeT(lang, fake(lang))(key).trim(), `${lang}:${key}`).not.toBe('');
+      for (const key of flatKeys(strings).filter((k) => !optional.has(k)))
+        expect(makeT(lang, fake(lang))(key).trim(), `${lang}:${key}`).not.toBe('');
     }
   });
 

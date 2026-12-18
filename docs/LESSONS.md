@@ -273,6 +273,11 @@ open with the Open button; addresses are practised in Try it.**
   as "another app" (the card stood on "make up a password", review round clear-r1). A drawing that
   shows no screen says so itself, `<svg … data-screen="none">` ([CAPTURE.md](CAPTURE.md#drawings-without-words)),
   and a step that shows one without `away: none` is an error (rule `come-back`).
+- **A step only a phone can do** ("hold a finger on the text", "choose the camera") in a lesson for
+  computers too says what to do on a computer, in its text or tip: "On a computer, select the text
+  with the mouse, then press Ctrl and C"; "On a computer? Take the photo with your phone and do
+  these steps there". Rule `touch`, an error in a published lesson (`meta.touchWords` and
+  `meta.computerWords` of the language, [TRANSLATING.md](TRANSLATING.md#the-sites-own-words)).
 
 **Both ways between the tabs, on every step.** Back is never a way back. On a phone, Back on the
 first page of a tab a link opened closes that tab (table below): the lesson shows, but the next
@@ -826,7 +831,8 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a drawing on a `do` or `spot` step that labels none of the two or more controls its text names in bold: no word of them in it, no number the text points to (rule `label`: [number them](CAPTURE.md#drawings-without-words), "**Settings** (2)") | |
 | a web address in capital letters on a `do` step (the come-back card cannot read it); `away: true` on a step that is not `do`; a `do` step naming a text message, a notification or another app's code (`meta.appWords`) without `away: true` ([same device](#doing-it-on-the-same-device)) | |
 | a `do` step after an Open key whose place the data cannot tell: no picture of its own, no address, no `away: true` (rule `way-back`, [same device](#doing-it-on-the-same-device)) | |
-| a `do` step whose drawing shows no screen (`data-screen="none"`) without `away: none`; `away: none` on a step that is not `do`, or with `open:` or a web address (rule `come-back`) | |
+| a `do` step whose drawing shows no screen (`data-screen="none"`) without `away: none`; `away: none` on a step that is not `do`, or with `open:` or a web address (rule `come-back`) | a phrase beginners misread, from `meta.hardWords`, anywhere a learner reads (rule `plain`) |
+| a `do` step that only a phone can do (`meta.touchWords`: "hold a finger", "camera") in a lesson for computers too, saying nothing of a computer in its text or tip (`meta.computerWords`) (rule `touch`) | |
 | a step to do that names a real web address without `open:`, or tells the learner to type into (or press) the address bar outside the Try it step; `open:` on a step that is not `do`, not a whole `https://` address, or a text that does not name the key, **Open gmail.com** (rule `open`, [same device](#doing-it-on-the-same-device)) | |
 | a number on a step picture that the text never says as "(n)" (or as a numbered list), a "(n)" in the text that is on no mark of the picture, or a drawing's numbers with a gap (1 and 3, no 2) ([numbers in pictures](#numbers-in-pictures)) | |
 | a Try it screen on a step that is not a `do` step; a `do` step before it ([recipes](#recipes)) | a place word ("at the top", "viršuje") next to the address bar, the tabs or **Back** in a step for every device, the short version or a Try it task (rule `position`) |

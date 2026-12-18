@@ -41,6 +41,8 @@ export interface CheckContext {
   positionWords?(lang: string): PositionWords | undefined;
   /** Words of `lang` for typing an address and the "Open …" key's words (meta.addressWords, meta.typeWords, open.button); left out: not checked. */
   openWords?(lang: string): OpenWords | undefined;
+  /** The optional word lists of `lang` (meta.touchWords, meta.computerWords, meta.hardWords); left out: not checked. */
+  hintWords?(lang: string): HintWords;
 }
 
 /**
@@ -129,6 +131,47 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
   return where.length && controls.length ? { where, controls } : undefined;
 }
 
+/**
+ * Optional word lists of locales/<lang>.json › meta (docs/TRANSLATING.md#the-sites-own-words); an
+ * empty list keeps its rule silent, so a new language can fill them later:
+ * - `touch`: what only a phone has or does, "hold a finger", "swipe", "camera" (meta.touchWords), and
+ *   `computer`: the words that say what to do on a computer instead, "computer", "mouse", "ctrl"
+ *   (meta.computerWords). A step to do with one of the first in a lesson for computers too names
+ *   one of the second (rule `touch`).
+ * - `hard`: words and phrases beginners of the language misread, each with a plainer way to say it
+ *   after "=": "by default = unless you change it" (meta.hardWords, a hint: rule `plain`).
+ * Same format as the other lists: comma-separated, small letters, a * ends a stem.
+ */
+/** The keys of the optional lists in locales/<lang>.json › meta (HintWords): new-locale leaves them empty. */
+export const HINT_WORDS = ['touchWords', 'computerWords', 'hardWords'] as const;
+
+export interface HintWords {
+  touch: string[];
+  computer: string[];
+  hard: { word: string; plain?: string }[];
+}
+
+export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWords {
+  const list = metaWordList;
+  return {
+    touch: list(meta?.touchWords),
+    computer: list(meta?.computerWords),
+    hard: list(meta?.hardWords).map((entry) => {
+      const [word = '', plain] = entry.split('=').map((w) => w.trim());
+      return plain ? { word, plain } : { word };
+    }),
+  };
+}
+
+/**
+ * The hard words (meta.hardWords) a text uses, in the list's order. Words in bold are left out:
+ * they are what a screen shows (Chrome's **Share current tab by default**), not ours to change.
+ */
+export function hardWordsIn(text: string, hard: HintWords['hard']): HintWords['hard'] {
+  const ours = text.replace(/\*\*[^*]+\*\*/g, ' ');
+  return hard.filter((h) => h.word && wordPattern(h.word).test(ours));
+}
+
 const wordPattern = (w: string) => {
   const bold = /^\*\*(.+)\*\*$/.exec(w);
   if (bold) return new RegExp(`\\*\\*${escapeRegExp(bold[1] ?? '')}\\*\\*`, 'iu');
@@ -186,6 +229,14 @@ export const READABILITY = { sentenceWords: 20, stepWords: 80, altChars: 200, re
 export const MARK_COLOURS = ['#ffc53d', '#218358', '#ce2c31'];
 /** A drawing with nothing to press (an idea, a thing done away from the screen) says so itself. */
 export const NO_MARK = 'data-mark="none"';
+/**
+ * A drawing of a thing done away from any screen (a sheet of paper, a notebook, a label to clean)
+ * says so itself: a step to do that shows it says `away: none`, so the player shows it no come-back
+ * card and no line about tabs or apps (review round clear-r1: the card stood on "make up a
+ * password" and "cover a line of the letter").
+ */
+export const NO_SCREEN_MARK = 'data-screen="none"';
+const NO_SCREEN = /<svg\b[^>]*\bdata-screen="none"/;
 
 /** Does this drawing (SVG text) mark a spot: a ring, an arrow, a number, a tick or a cross? */
 export function marksSpot(svg: string): boolean {
@@ -225,14 +276,6 @@ export function numberRefs(text: string): { pointed: number[]; listed: number[] 
 /** Links a lesson may contain: web addresses, email, phone, and the site's own lessons and pages. */
 const LINK = /\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
 /** Allowed ways out of the site: https only (no plain http), email and phone. */
-/**
- * A drawing of a thing done away from any screen (a sheet of paper, a notebook, a label to clean)
- * says so itself: a step to do that shows it says `away: none`, so the player shows it no come-back
- * card and no line about tabs or apps (review round clear-r1: the card stood on "make up a
- * password" and "cover a line of the letter").
- */
-export const NO_SCREEN_MARK = 'data-screen="none"';
-const NO_SCREEN = /<svg\b[^>]*\bdata-screen="none"/;
 const EXTERNAL = /^(https:\/\/|mailto:|tel:)/i;
 /** Bare web addresses Markdown turns into links on its own. */
 const AUTOLINK = /(?:^|[\s(])((?:https?:\/\/|www\.)[^\s<>)]+)/gi;
@@ -530,9 +573,18 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   // (title, summary, short 2, step 4 tip …), where a fact of one country may stand.
   const countryPlaces = new Set(Object.keys(lesson.country ?? {}));
   const quotes = ctx.quotes?.(lang);
+  const hints = ctx.hintWords?.(lang);
   const text = (where: string, value: string | undefined, kind: 'block' | 'inline' = 'inline', place?: string) => {
     if (!value) return;
     if (/\bTODO\b/.test(value)) add('error', 'todo', where, 'still has a TODO');
+    for (const h of hardWordsIn(value, hints?.hard ?? [])) {
+      add(
+        'warning',
+        'plain',
+        where,
+        `"${h.word}" is a phrase beginners of this language often misread (meta.hardWords in locales/${lang}.json)${h.plain ? `: write "${h.plain}"` : ': say it in plainer words'}`,
+      );
+    }
     const quoted = quotes && quoteProblem(value, quotes);
     if (quoted) add('error', 'quotes', where, `${quoted} (meta.quotes in locales/${lang}.json)`);
     if (TEMPLATE_TEXT.test(value)) {
@@ -657,6 +709,14 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     const drawing = step.image?.src.endsWith('.svg') ? ctx.read(step.image.src) : undefined;
     checkKind(step, { at, tryHere, drawing }, add);
     checkAway(step, at, ctx.openWords?.(lang), add);
+    if (step.kind === 'do' && drawing !== undefined && NO_SCREEN.test(drawing) && step.away !== 'none') {
+      add(
+        'error',
+        'come-back',
+        `${at} › image`,
+        `public/${step.image!.src} shows no screen (${NO_SCREEN_MARK}): the step is done on paper or by hand, so it says away: none; without it the player shows it the come-back card ("do it in a new tab or in the app") or a line about switching tabs (docs/LESSONS.md#doing-it-on-the-same-device)`,
+      );
+    }
     checkOpen(step, { at, tryHere, words: ctx.openWords?.(lang), lang }, add);
     const picture = step.image?.src ?? step.video?.poster;
     const numbers =
@@ -703,16 +763,9 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   }
   checkDevices(lesson, add);
   checkWayBack(lesson, practice?.try?.step, add);
+  if (hints) checkTouch(lesson, hints, add);
   checkRecipe(lesson, add, practice?.try?.step);
   const places = ctx.positionWords?.(lang);
-    if (step.kind === 'do' && drawing !== undefined && NO_SCREEN.test(drawing) && step.away !== 'none') {
-      add(
-        'error',
-        'come-back',
-        `${at} › image`,
-        `public/${step.image!.src} shows no screen (${NO_SCREEN_MARK}): the step is done on paper or by hand, so it says away: none; without it the player shows it the come-back card ("do it in a new tab or in the app") or a line about switching tabs (docs/LESSONS.md#doing-it-on-the-same-device)`,
-      );
-    }
   if (places) checkPositions(lesson, practice, places, add);
   if (practice) checkPractice(lesson, practice, { media, text, add, goesOut });
   return issues;
@@ -1009,6 +1062,14 @@ function checkAway(step: Step, at: string, words: OpenWords | undefined, add: Ad
     );
   }
   if (step.kind !== 'do') return;
+  if (step.away === 'none' && (step.open !== undefined || webAddresses(step.text).length)) {
+    add(
+      'error',
+      'come-back',
+      at,
+      `away: none says the step is done on paper or by hand, but it ${step.open !== undefined ? 'has an Open key (open:)' : `names a web address (${webAddresses(step.text).join(', ')})`}: drop away: none, the step goes to that website`,
+    );
+  }
   const app = (words?.app ?? []).map(wordPattern);
   const named = sentencesOf(step.text).find((s) => app.some((w) => w.test(s)));
   if (named && (!step.away || step.away === 'none')) {
@@ -1058,14 +1119,6 @@ function checkWayBack(lesson: Lesson, tryStep: number | undefined, add: Add) {
       if (site === undefined || key === undefined || named.has(key)) return;
       named.add(key);
       const keyStep = lesson.steps[key - 1]!;
-  if (step.away === 'none' && (step.open !== undefined || webAddresses(step.text).length)) {
-    add(
-      'error',
-      'come-back',
-      at,
-      `away: none says the step is done on paper or by hand, but it ${step.open !== undefined ? 'has an Open key (open:)' : `names a web address (${webAddresses(step.text).join(', ')})`}: drop away: none, the step goes to that website`,
-    );
-  }
       const where = `step ${numbers[k]}`;
       if (!site.trim()) {
         add(
@@ -1094,6 +1147,33 @@ function checkWayBack(lesson: Lesson, tryStep: number | undefined, add: Add) {
         `after the "Open …" key, this step to do has no picture: the player cannot tell whether it goes on in the site's tab (a picture of the site), back here (a picture of this website, the Try it screen) or in another app (away: true), so it cannot say how to come back (docs/LESSONS.md#doing-it-on-the-same-device)`,
       );
     }
+  }
+}
+
+/**
+ * "Hold a finger on the text", "swipe up", "choose the camera": only a phone does that. In a lesson
+ * for computers too, the learner at a computer stopped there (review round clear-r1: the photo is on
+ * the phone, the email to copy is on the work computer). Such a step says in its text, tip or
+ * warning what to do on a computer (meta.computerWords), or has a version for computers (`only:`).
+ * Rule `touch`, an error in a published lesson; silent while a language has no touchWords.
+ */
+function checkTouch(lesson: Lesson, words: HintWords, add: Add) {
+  if (!words.touch.length || !words.computer.length) return;
+  const computer = (p: string) => !PHONE_PLATFORMS.includes(p);
+  if (lesson.platforms && !lesson.platforms.some(computer)) return;
+  const touch = words.touch.map(wordPattern);
+  const computerWords = words.computer.map(wordPattern);
+  for (const [i, step] of lesson.steps.entries()) {
+    if (step.kind !== 'do' || (step.only && !step.only.some(computer))) continue;
+    const sentence = sentencesOf(step.text).find((s) => touch.some((w) => w.test(s)));
+    if (!sentence) continue;
+    if (computerWords.some((w) => w.test([step.text, step.tip, step.warning].filter(Boolean).join('\n')))) continue;
+    add(
+      'error',
+      'touch',
+      `step ${i + 1}`,
+      `"${clip(sentence)}" can only be done on a phone (meta.touchWords), but the lesson is for computers too: say in the text or the tip what to do on a computer (meta.computerWords: "On a computer, select the text with the mouse, then press Ctrl and C"), or give the step a version for computers (only:) (docs/LESSONS.md#one-lesson-several-devices)`,
+    );
   }
 }
 

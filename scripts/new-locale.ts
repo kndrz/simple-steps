@@ -32,7 +32,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { localeMetaProblems, META_WORDS, type MetaWordList, metaWordList, SAME_WORDS } from '../src/lib/lesson-check.ts';
+import { HINT_WORDS, localeMetaProblems, META_WORDS, type MetaWordList, metaWordList, SAME_WORDS } from '../src/lib/lesson-check.ts';
 import { lessonIds, LOCALE_CODE, NAME_FILES, readLesson, setFrontMatter, stampOf } from './lib/lessons.ts';
 import { answerHelp } from './lib/cli.ts';
 
@@ -128,6 +128,8 @@ export function newLocale(lang: string, from = 'en', root = '.', meta: LocaleMet
   for (const key of Object.keys(META_WORDS) as MetaWordList[]) ui = setMetaString(ui, key, meta[key] ?? '');
   // Words shared with the source's lists on purpose: the translator's alone (lessons:check reads them).
   ui = setMetaString(ui, SAME_WORDS, meta.sameWords ?? '');
+  // Optional lists of hints (phone-only actions, words beginners misread): the translator's, later.
+  for (const key of HINT_WORDS) ui = setMetaString(ui, key, '');
   writeFileSync(at('locales', `${lang}.json`), ui);
 
   // Content: everything, then lessons become drafts that remember their source.

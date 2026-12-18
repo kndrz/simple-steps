@@ -11,7 +11,10 @@
     "typeWords": "type, enter, press, tap, write",
     "appWords": "text message, sms, notification*",
     "goWords": "open, go to, visit",
-    "sameWords": "sms"
+    "sameWords": "sms",
+    "touchWords": "hold a finger, hold your finger, with your finger, with a finger, swipe, camera",
+    "computerWords": "computer, computers, mouse, ctrl",
+    "hardWords": "above all = most important, by default = unless you change it, another name = a different name, carry on = continue, carrying on = continuing, answer for = be responsible for, send it on = forward it"
   },
   "nav": {
     "skip": "Skip to the main part",
