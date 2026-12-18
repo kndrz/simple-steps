@@ -640,10 +640,19 @@
 .step-list li::marker {
   font-weight: 800;
 }
-/* Phones: a level's sheet gives its room to the words, not to padding. */
+/* Phones: sheets and cards give their room to the words, not to padding: the short version keeps
+   its title on one line at 360px, and a card has more room for its facts. */
 @media (max-width: 33.99em) {
-  .topic {
+  .topic,
+  .short,
+  .lesson-card {
     padding-inline: var(--s-4);
+  }
+  .short h2 {
+    font-size: var(--t-h3);
+  }
+  .lesson-card .meta {
+    column-gap: var(--s-4);
   }
 }
 
