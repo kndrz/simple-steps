@@ -12,7 +12,7 @@
 # say whether it needs an account, and keep the five steps.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: 0570d5f86b34, practice: 309929c8eb05}
+translatedFrom: {lang: lt, source: a15f0ac31b00, practice: 309929c8eb05}
 order: 5
 group: ai
 title: Your first question to AI
@@ -24,10 +24,11 @@ ai-stage: ask
 teaches: [ask-ai]
 short:
   - AI (artificial intelligence) is a program you talk to in plain words, typed or spoken.
-  - Open an AI app such as ChatGPT and write your question the way you would ask a person.
+  - Press **Open chatgpt.com** below (no account needed) and write your question the way you would ask a person.
   - 'Answer too long or too complicated? Tell it so: “shorter” or “explain it simply”.'
   - AI is sometimes wrong and still sounds sure. Check anything that matters.
   - Never type passwords, card numbers or ID numbers into it.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/ai-helper.svg
   alt: A person asks a question at a counter. A helper in front of full bookshelves hands over three answers. Two have a green tick, one has a red cross.
@@ -75,7 +76,7 @@ steps:
     text: |
       AI remembers what you are talking about. You do not repeat the question.
 
-      In the same field, write a short request (1): **Shorter.** or **Explain it in simple words.** Press the button with the arrow again. A new, shorter answer appears under it (2).
+      In the same field, write a short request (1): **Shorter.** or **Explain it in simple words.** Press the button with the arrow again. A new, shorter answer appears under your request (2).
     image:
       src: media/shared/chatgpt/shorter.svg
       alt: The ChatGPT page with a long answer. Under it the number 1 marks a short request, and the number 2 marks the new, shorter answer.
@@ -97,4 +98,4 @@ AI (artificial intelligence) is a program you talk to in plain words. It answers
 
 The pictures are drawings of ChatGPT's screen without its words. The marked spot is where you press.
 
-It is easiest to read this lesson on one device and write the question on another. Only have one? Print the lesson: on any step, press **Stuck?** at the top.
+It is easiest to read this lesson on one device and write the question on another. Only have one? That works too: each step says how to go between this lesson and ChatGPT.

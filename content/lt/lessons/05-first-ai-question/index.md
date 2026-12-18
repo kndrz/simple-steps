@@ -23,10 +23,11 @@ ai-stage: ask
 teaches: [ask-ai]
 short:
   - Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais, raštu arba balsu.
-  - Atsidarykite DI programėlę, pavyzdžiui, ChatGPT, ir parašykite klausimą taip, kaip klaustumėte žmogaus.
+  - Žemiau paspauskite **Atidaryti chatgpt.com** (paskyros nereikia) ir parašykite klausimą taip, kaip klaustumėte žmogaus.
   - 'Atsakymas per ilgas ar per sudėtingas? Taip ir parašykite: „trumpiau“ arba „paaiškink paprastai“.'
   - DI kartais klysta, nors kalba užtikrintai. Svarbius dalykus pasitikrinkite.
   - Niekada nerašykite jam slaptažodžių, kortelės numerių ar asmens kodo.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/ai-helper.svg
   alt: Žmogus prie stalo užduoda klausimą. Pagalbininkas, už kurio – pilnos knygų lentynos, paduoda tris atsakymus. Du pažymėti žalia varnele, vienas – raudonu kryžiuku.
@@ -74,7 +75,7 @@ steps:
     text: |
       DI prisimena, apie ką kalbate. Klausimo kartoti nereikia.
 
-      Tame pačiame laukelyje parašykite trumpą prašymą (1): **Trumpiau.** arba **Paaiškink paprastais žodžiais.** Vėl paspauskite mygtuką su rodykle. Po juo atsiras naujas, trumpesnis atsakymas (2).
+      Tame pačiame laukelyje parašykite trumpą prašymą (1): **Trumpiau.** arba **Paaiškink paprastais žodžiais.** Vėl paspauskite mygtuką su rodykle. Po jūsų prašymu atsiras naujas, trumpesnis atsakymas (2).
     image:
       src: media/shared/chatgpt/shorter.svg
       alt: „ChatGPT“ puslapis su ilgu atsakymu. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis atsakymas.
@@ -96,4 +97,4 @@ Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodž
 
 Paveikslėliai – „ChatGPT“ ekrano piešiniai be užrašų. Pažymėta vieta – ta, kurią reikia spausti.
 
-Šią pamoką patogu skaityti viename įrenginyje, o klausimą rašyti kitame. Turite tik vieną? Atsispausdinkite pamoką – bet kuriame žingsnyje viršuje paspauskite **Įstrigote?**
+Šią pamoką patogu skaityti viename įrenginyje, o klausimą rašyti kitame. Turite tik vieną? Tinka ir jis: kiekviename žingsnyje parašyta, kaip pereiti tarp šios pamokos ir „ChatGPT“.
