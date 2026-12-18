@@ -7,11 +7,11 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
-translatedFrom: {lang: lt, source: 201981b8c045}
+translatedFrom: {lang: lt, source: ef0c6b3c2176}
 order: 2
 group: internet
-title: "Save your progress: log in here"
-summary: Carry on from another phone or computer. You log in with a 6-digit code from an email, with no password.
+title: How to continue on another phone or computer
+summary: You log in with a 6-digit code from an email, with no password. Your finished lessons appear there too.
 minutes: 10
 recipe: how-to
 level: everyday
@@ -19,8 +19,8 @@ teaches: [login-code]
 uses: [email-address]
 needs: emailCodeLogin
 short:
-  - Your progress is already saved on this device, by itself. For that you need no account.
-  - "{{#if features.emailCodeLogin}}Logging in is only for carrying on from another phone or computer.{{else}}Logging in is not switched on yet on this website. It will only be for carrying on from another phone or computer.{{/if}}"
+  - Your progress is already saved on this device, by itself. You need no account for that.
+  - "{{#if features.emailCodeLogin}}You only need to log in to continue on another phone or computer.{{else}}This website has not switched on logging in yet. You will only need it to continue on another phone or computer.{{/if}}"
   - There is no password. You type your email address and get a 6-digit code by email.
   - Type the code only on this website. Never tell it to anyone, whoever asks.
 explain:
@@ -36,16 +36,16 @@ steps:
     text: |
       The website remembers by itself which lessons you finished. A finished lesson is marked **Done** in the list.
 
-      You only log in when you want to carry on from another phone or computer.
+      You only log in when you want to continue on another phone or computer.
     image:
       src: media/en/02-save-progress/1.webp
       alt: The list of lessons. The first lesson has a green tick and the word “Done”. An arrow points at that word.
   - title: Open “My progress”
     kind: do
     text: |
-      At the top of a lesson screen, press **Lessons**. The list of lessons opens.
+      At the top of a lesson screen, press **Lessons**, the button with a book. The list of lessons opens.
 
-      At the top of the list there are three links. Press **My progress**.
+      At the very top of the page, next to **Home** and **Lessons**, press **My progress**.
     image:
       src: media/en/02-save-progress/2.webp
       alt: The top of the list of lessons. An arrow points at the link “My progress”, the third of three at the top.
@@ -95,19 +95,19 @@ steps:
   - title: Type the code
     kind: do
     text: |
-      Go back to this website. In the field **The code from the email (6 numbers)** (1), type the 6 numbers from the message.
+      Go back to this website. Type the 6 numbers from the message in the field (1), **The code from the email (6 numbers)**.
 
       Press **Check the code**. You will see the words “Done. Your progress is saved.”
     image:
       src: media/en/02-save-progress/6.webp
       alt: The page “Type the code from the email”. 6 numbers are typed in the field. An arrow points at the button “Check the code”.
     tip: Still no email? Look in the “Spam” folder of your email, or press **Send a new code**.
-  - title: Carry on from another device
+  - title: Continue on another device
     kind: read
     text: |
-      On another phone or computer, open this website and do the same steps again. Type the same email address.
+      On another phone or computer, open this website and do the same steps again. Type the same email address. Your finished lessons appear there too.
 
-      Your finished lessons appear there too.
+      In the picture, the button **Log out on this device** is circled. You do not need to press it on your own phone or computer.
     image:
       src: media/en/02-save-progress/7.webp
       alt: The part “My account” of the page “Save my progress”. The button “Log out on this device” is circled.

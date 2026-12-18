@@ -8,8 +8,8 @@ id: 02-save-progress
 status: published
 order: 2
 group: internet
-title: Išsaugokite pažangą – prisijunkite čia
-summary: Tęskite kitame telefone ar kompiuteryje. Prisijungsite 6 skaitmenų kodu iš el. laiško – be slaptažodžio.
+title: Kaip tęsti kitame telefone ar kompiuteryje
+summary: Prisijungsite 6 skaitmenų kodu iš el. laiško – be slaptažodžio. Baigtos pamokos atsiras ir ten.
 minutes: 10
 recipe: how-to
 level: everyday
@@ -41,9 +41,9 @@ steps:
   - title: Atidarykite „Mano pažanga“
     kind: do
     text: |
-      Pamokos ekrano viršuje paspauskite **Pamokos**. Atsivers pamokų sąrašas.
+      Pamokos ekrano viršuje paspauskite **Pamokos** – mygtuką su knygele. Atsivers pamokų sąrašas.
 
-      Sąrašo viršuje yra trys nuorodos. Paspauskite **Mano pažanga**.
+      Puslapio viršuje, šalia **Pradžia** ir **Pamokos**, paspauskite **Mano pažanga**.
     image:
       src: media/lt/02-save-progress/2.webp
       alt: Pamokų sąrašo viršus. Rodyklė rodo į nuorodą „Mano pažanga“ – trečią iš trijų viršuje.
@@ -93,7 +93,7 @@ steps:
   - title: Įveskite kodą
     kind: do
     text: |
-      Grįžkite į šią svetainę. Laukelyje **Kodas iš laiško (6 skaičiai)** (1) įrašykite 6 skaičius iš laiško.
+      Grįžkite į šią svetainę. Įrašykite 6 skaičius iš laiško į laukelį (1) **Kodas iš laiško (6 skaičiai)**.
 
       Paspauskite **Tikrinti kodą**. Pamatysite užrašą „Atlikta. Jūsų pažanga išsaugota.“
     image:
@@ -103,9 +103,9 @@ steps:
   - title: Tęskite kitame įrenginyje
     kind: read
     text: |
-      Kitame telefone ar kompiuteryje atsidarykite šią svetainę ir pakartokite tuos pačius žingsnius. Įrašykite tą patį el. pašto adresą.
+      Kitame telefone ar kompiuteryje atsidarykite šią svetainę ir pakartokite tuos pačius žingsnius. Įrašykite tą patį el. pašto adresą. Baigtos pamokos atsiras ir ten.
 
-      Baigtos pamokos atsiras ir ten.
+      Paveikslėlyje apibrėžtas mygtukas **Atsijungti šiame įrenginyje**. Savo telefone ar kompiuteryje jo spausti nereikia.
     image:
       src: media/lt/02-save-progress/7.webp
       alt: Puslapio „Išsaugoti mano pažangą“ dalis „Mano paskyra“. Apibrėžtas mygtukas „Atsijungti šiame įrenginyje“.
