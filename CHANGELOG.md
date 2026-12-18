@@ -23,6 +23,19 @@ forks should read **Changed** and **Removed** before pulling).
   like the step ("Ir aš moku · 8/8 …"). New strings `wayBack.site.*`; changed `wayBack.tab.*`,
   `wayBack.app.label`, `wayBack.how.*` (renumbered like the drawings). Forks: translate them, add
   `name:` where your site's tab shows another name than the address, and run `npm run lessons:check`.
+- **Clarity round 1: four readers.** Every published lesson was read step by step as four
+  beginners would read it (an Android mechanic who never used AI, an office worker at a computer, an
+  iPhone at text 150 %, a reader of English as a second language): 21 MAJOR findings, all fixed in
+  LT and EN. A step only a phone can do (hold a finger, the camera) now says what to do on a
+  computer; warnings stand before the risky step; in the AI-app lessons a phone opens the side menu
+  first; lesson 22 names Google's cookie window. New `away: none`: a step done on paper or by hand
+  gets no come-back card and no line about tabs or apps; a drawing that shows no screen says
+  `data-screen="none"` on its `<svg>`, and `lessons:check` (rule `come-back`) fails when its step
+  lacks `away: none`. New rule `touch` (error) and hint `plain`, from three optional locale lists:
+  `meta.touchWords`, `meta.computerWords`, `meta.hardWords` (`phrase = plainer phrase`). Rubric
+  points 9 to 11 (every reader's device, nothing out of order, the first visit). Changed EN
+  `lesson.unverified` ("a different name"). Forks: fill the three lists for your language (empty
+  lists turn the checks off) and run `npm run lessons:check`.
 - **One way back that always works (review round 5).** Back brings the lesson only right after
   opening; after a page or two on the site it never does. Now every step that goes on in the tab
   the Open key opened says, under its title, the way that always works, for the learner's device:
