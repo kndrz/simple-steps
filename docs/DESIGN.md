@@ -8,10 +8,12 @@ explains them.
 
 ## Who it is for
 
-Any adult who is just starting with computers, phones or AI, at any age: a mechanic or a plumber
-of 35 who never needed a computer, a parent, someone long retired. Some have slower hands or
-weaker eyes, some hold the phone with dirty hands in a workshop. None has the habit of "just try
-it", and nobody wants to be seen not knowing. So:
+The main group is adults of about **40 to 60** who never got on with computers, phones or AI;
+then anyone, at any age, who is not at ease with technology: a mechanic or a plumber who never
+needed a computer, a parent, someone retired. The site is not built "for the very old": it should
+look and feel like a normal, modern, well-made site that a 45-year-old is happy to use, and good
+accessibility (big enough text, clear contrast, large targets) comes with it, not instead of it.
+None of them has the habit of "just try it", and nobody wants to be seen not knowing. So:
 
 - they must always know **where am I, what do I press next, and that nothing can break**;
 - they get **the answer first** (the short version), the full lesson only if they ask for it;
