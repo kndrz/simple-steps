@@ -83,7 +83,7 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
   canonical={device ? coverHref : undefined}
 >
   <div
-    class="cover column"
+    class="cover"
     data-cover={lesson.slug}
     data-steps={steps.length}
     data-variants={variants ? JSON.stringify(variants) : undefined}
@@ -105,96 +105,101 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
       }
     </ul>
     <h1>{f(lesson.data.title)}</h1>
-    {
-      device ? (
-        <>
-          <ul class="meta cover-for" lang={labelLang}>
-            <li data-devices>
-              <MonitorSmartphone class="icon" />
-              {t('devices.stepsFor', { device: t(`platforms.${device}.name`) })}
-            </li>
-          </ul>
-          <p class="cover-other" lang={labelLang}>
-            <a href={coverHref} data-other-device>{t('devices.other')}</a>
-          </p>
-        </>
-      ) : (
-        platforms && !forEveryDevice(platforms) && (
-          <ul class="meta cover-for" lang={labelLang}>
-            <li data-devices>
-              <MonitorSmartphone class="icon" />
-              {t('lessons.devices', { devices: deviceList(lang, platforms) })}
-            </li>
-          </ul>
+    <!-- Wide screens: the short version and the key left, the list of steps right (docs/DESIGN.md). -->
+    <div class="cover-main column">
+      {
+        device ? (
+          <>
+            <ul class="meta cover-for" lang={labelLang}>
+              <li data-devices>
+                <MonitorSmartphone class="icon" />
+                {t('devices.stepsFor', { device: t(`platforms.${device}.name`) })}
+              </li>
+            </ul>
+            <p class="cover-other" lang={labelLang}>
+              <a href={coverHref} data-other-device>{t('devices.other')}</a>
+            </p>
+          </>
+        ) : (
+          platforms && !forEveryDevice(platforms) && (
+            <ul class="meta cover-for" lang={labelLang}>
+              <li data-devices>
+                <MonitorSmartphone class="icon" />
+                {t('lessons.devices', { devices: deviceList(lang, platforms) })}
+              </li>
+            </ul>
+          )
         )
-      )
-    }
-    {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
-    {lesson.data.unverified && <p class="note" lang={labelLang} data-unverified-note>{t('lessons.unverified')}</p>}
-    <ShortVersion lesson={lesson} lang={lang} family={backFamily(device)}>{explain && <ExplainSimply explain={explain} lesson={lesson} lang={lang} />}</ShortVersion>
+      }
+      {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
+      {lesson.data.unverified && <p class="note" lang={labelLang} data-unverified-note>{t('lessons.unverified')}</p>}
+      <ShortVersion lesson={lesson} lang={lang} family={backFamily(device)}>{explain && <ExplainSimply explain={explain} lesson={lesson} lang={lang} />}</ShortVersion>
+      {
+        draft ? (
+          <>
+            {off ? (
+              <div class="note" lang={labelLang} data-off-note>
+                <ToggleLeft class="icon" />
+                <p>{t('lessons.offNote')}</p>
+              </div>
+            ) : (
+              <div class="note" lang={labelLang} data-draft-note>
+                <Hourglass class="icon" />
+                <p>{t('lessons.draftNote')}</p>
+              </div>
+            )}
+            {next && (
+              <a class="button button-secondary cover-next" href={localeHref(lang, 'lessons', next.slug)} lang={labelLang} data-next-lesson>
+                <span>
+                  {before}
+                  <span lang={next.lang !== lang ? next.lang : undefined}>{fill(next.data.title, next.lang, next.source)}</span>
+                  {after}
+                </span>
+                <ArrowRight class="icon icon-dir" />
+              </a>
+            )}
+            <ul class="link-list" lang={labelLang}>
+              <li>
+                <a href={lessonsHref}>{t('player.backToLessons')}</a>
+              </li>
+            </ul>
+            <LearnFirst entries={learnFirst} lang={lang} textLang={lesson.lang} />
+          </>
+        ) : (
+          <>
+            {picker ? (
+              <section class="device-pick" aria-labelledby="device-pick-title" lang={labelLang} data-device-pick>
+                <h2 id="device-pick-title">{t('devices.title')}</h2>
+                <DevicePicker lang={lang} links={links} here />
+              </section>
+            ) : (
+              <a
+                class="button button-giant"
+                href={device ? localeHref(lang, 'lessons', lesson.slug, device, list[0] ?? 1) : localeHref(lang, 'lessons', lesson.slug, 1)}
+                lang={labelLang}
+                data-go
+                data-base={coverHref}
+                data-continue={t('lessons.continue', { n: '{n}' })}>{t('lessons.stepByStep')}</a
+              >
+            )}
+            <ul class="meta" lang={labelLang}>
+              <li><Clock class="icon" />{t('lessons.minutes', { n: lesson.data.minutes })}</li>
+              {stepCount !== undefined && <li><Footprints class="icon" />{t('lessons.steps', { n: stepCount })}</li>}
+            </ul>
+            {intro && <div class="prose" set:html={intro} />}
+            <LearnFirst entries={learnFirst} lang={lang} textLang={lesson.lang} />
+          </>
+        )
+      }
+    </div>
     {
-      draft ? (
-        <>
-          {off ? (
-            <div class="note" lang={labelLang} data-off-note>
-              <ToggleLeft class="icon" />
-              <p>{t('lessons.offNote')}</p>
-            </div>
-          ) : (
-            <div class="note" lang={labelLang} data-draft-note>
-              <Hourglass class="icon" />
-              <p>{t('lessons.draftNote')}</p>
-            </div>
-          )}
-          {next && (
-            <a class="button button-secondary cover-next" href={localeHref(lang, 'lessons', next.slug)} lang={labelLang} data-next-lesson>
-              <span>
-                {before}
-                <span lang={next.lang !== lang ? next.lang : undefined}>{fill(next.data.title, next.lang, next.source)}</span>
-                {after}
-              </span>
-              <ArrowRight class="icon icon-dir" />
-            </a>
-          )}
-          <ul class="link-list" lang={labelLang}>
-            <li>
-              <a href={lessonsHref}>{t('player.backToLessons')}</a>
-            </li>
-          </ul>
-          <LearnFirst entries={learnFirst} lang={lang} textLang={lesson.lang} />
-        </>
-      ) : (
-        <>
-          {picker ? (
-            <section class="device-pick" aria-labelledby="device-pick-title" lang={labelLang} data-device-pick>
-              <h2 id="device-pick-title">{t('devices.title')}</h2>
-              <DevicePicker lang={lang} links={links} here />
-            </section>
-          ) : (
-            <a
-              class="button button-giant"
-              href={device ? localeHref(lang, 'lessons', lesson.slug, device, list[0] ?? 1) : localeHref(lang, 'lessons', lesson.slug, 1)}
-              lang={labelLang}
-              data-go
-              data-base={coverHref}
-              data-continue={t('lessons.continue', { n: '{n}' })}>{t('lessons.stepByStep')}</a
-            >
-          )}
-          <ul class="meta" lang={labelLang}>
-            <li><Clock class="icon" />{t('lessons.minutes', { n: lesson.data.minutes })}</li>
-            {stepCount !== undefined && <li><Footprints class="icon" />{t('lessons.steps', { n: stepCount })}</li>}
-          </ul>
-          {intro && <div class="prose" set:html={intro} />}
-          <LearnFirst entries={learnFirst} lang={lang} textLang={lesson.lang} />
-          {!picker && (
-            <>
-              <h2 lang={labelLang}>{t('lessons.whatYouDo')}</h2>
-              <ol class="step-list">
-                {list.map((n) => <li>{f(steps[n - 1]?.title ?? '')}</li>)}
-              </ol>
-            </>
-          )}
-        </>
+      !draft && !picker && (
+        <section class="cover-steps" aria-labelledby="cover-steps-title">
+          <h2 id="cover-steps-title" lang={labelLang}>{t('lessons.whatYouDo')}</h2>
+          <ol class="step-list">
+            {list.map((n) => <li>{f(steps[n - 1]?.title ?? '')}</li>)}
+          </ol>
+        </section>
       )
     }
   </div>

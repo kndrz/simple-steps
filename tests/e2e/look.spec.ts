@@ -6,6 +6,7 @@
  * marker (docs/DESIGN.md, "Three ideas"). Runs on any fork's build: it reads the layout, not words.
  */
 import { expect, type Page, test } from '@playwright/test';
+import { guideUrl } from './helpers';
 
 const LAPTOP = { width: 1280, height: 800 };
 const PHONE = { width: 360, height: 740 };
@@ -61,4 +62,15 @@ test("home: one sheet per level, two side by side on a wide screen; every lesson
     expect(rows.length).toBeGreaterThan(0);
     expect(rows.filter((r) => r.link < r.row - 1)).toEqual([]);
   }
+});
+
+test("a lesson's first page on a laptop: the list of steps beside the short version, on the first screen", async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  await page.setViewportSize(LAPTOP);
+  await page.goto(guideUrl);
+  const short = await box(page, '.short');
+  const steps = await box(page, '.cover-steps');
+  expect(steps.x, 'the steps stand right of the short version').toBeGreaterThanOrEqual(short.x + short.width);
+  expect(steps.y, 'and beside it, not under it').toBeLessThan(short.y + short.height);
+  expect(steps.y + 48).toBeLessThan(LAPTOP.height);
 });

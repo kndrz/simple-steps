@@ -579,8 +579,49 @@
 .cover .meta {
   margin-bottom: var(--s-4);
 }
-.cover > h2 {
+.cover > h1,
+.cover-steps {
+  max-width: var(--measure);
+}
+.cover-steps h2 {
   margin-top: var(--s-5);
+}
+/* Wide screens: the title across the top, the short version and the key left, the list of steps
+   right, beside them, so a laptop's first screen holds the whole lesson at a glance and no half
+   of it stands empty (tests/e2e/look.spec.ts). */
+@media (min-width: 62em) {
+  .cover {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+    grid-template-areas:
+      'place place'
+      'title title'
+      'main steps';
+    column-gap: var(--s-7);
+    align-items: start;
+  }
+  .cover-place {
+    grid-area: place;
+  }
+  .cover > h1 {
+    grid-area: title;
+    max-width: 24em;
+    margin-bottom: var(--s-4);
+  }
+  .cover-main {
+    grid-area: main;
+  }
+  .cover-main > :first-child {
+    margin-top: 0;
+  }
+  .cover-steps {
+    grid-area: steps;
+    padding-inline-start: var(--s-6);
+    border-inline-start: var(--bw) solid var(--line);
+  }
+  .cover-steps h2 {
+    margin-top: var(--s-2);
+  }
 }
 .cover-next {
   justify-content: space-between;
