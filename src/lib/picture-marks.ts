@@ -30,9 +30,10 @@ export function allMarks(): Record<string, PictureMarks> {
  * The window a phone shows of a picture file (public/<src>): `crop`, or null with `spread` when
  * the marks cover nearly the whole picture (it shows whole; the zoom key makes it bigger). `keep`
  * is what every window must hold (the marks with room around them): src/scripts/fit.ts reshapes
- * the window to the phone's box around it.
+ * the window to the phone's box around it. `mark` is the size of its smallest mark (the longer side,
+ * pixels of the file): fit.ts never makes the window so low that this mark shows under 24px.
  */
-export function phoneCrop(file: string): { crop: Crop | null; keep: Crop | null; spread: boolean } {
+export function phoneCrop(file: string): { crop: Crop | null; keep: Crop | null; spread: boolean; mark?: number } {
   let entry: PictureMarks | undefined;
   try {
     entry = allMarks()[pictureId(readFileSync(file))];
@@ -42,5 +43,6 @@ export function phoneCrop(file: string): { crop: Crop | null; keep: Crop | null;
   if (!entry) return { crop: null, keep: null, spread: false };
   const size = { width: entry.size[0], height: entry.size[1] };
   const crop = cropFor(size, entry.marks);
-  return { crop, keep: keepFor(size, entry.marks), spread: !crop && entry.marks.length > 0 };
+  const mark = entry.marks.length ? Math.min(...entry.marks.map(([, , w, h]) => Math.max(w, h))) : undefined;
+  return { crop, keep: keepFor(size, entry.marks), spread: !crop && entry.marks.length > 0, mark };
 }

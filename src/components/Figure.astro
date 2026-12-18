@@ -5,7 +5,8 @@
  * On a phone a picture with marks shows a window around them instead, bigger (src/lib/crop.ts):
  * an <svg> whose viewBox is that window, so it needs no script and no style attribute (CSP).
  * The key then says "Show the whole picture". With JavaScript the window takes the shape of the
- * phone's box around the same marks (`data-keep`, src/scripts/fit.ts), so it fills the box.
+ * phone's box around the same marks (`data-keep`, src/scripts/fit.ts), so it fills the box, never
+ * so low that its smallest mark (`data-mark`) shows under 24px.
  * The link is named by what it does (the key's words); the picture's own words describe it.
  */
 import ZoomIn from '@lucide/astro/icons/zoom-in';
@@ -25,7 +26,7 @@ interface Props {
 const { src, alt, lang, credit, contentLang } = Astro.props;
 const t = makeT(lang);
 const size = imageSize(`public/${src}`); // so the page does not jump when the picture loads
-const { crop, keep, spread } = size ? phoneCrop(`public/${src}`) : { crop: null, keep: null, spread: false };
+const { crop, keep, spread, mark } = size ? phoneCrop(`public/${src}`) : { crop: null, keep: null, spread: false, mark: undefined };
 // Ids for the link's name and description: counted per page, so two pictures never share one.
 const page = Astro.locals as { figures?: number };
 page.figures = (page.figures ?? 0) + 1;
@@ -53,6 +54,7 @@ const id = `figure-${page.figures}`;
           data-crop
           data-size={`${size.width} ${size.height}`}
           data-keep={`${keep.x} ${keep.y} ${keep.width} ${keep.height}`}
+          data-mark={mark}
         >
           <image href={asset(src)} width={size.width} height={size.height} />
         </svg>

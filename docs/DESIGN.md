@@ -269,7 +269,9 @@ word next to them is the name.
   shape; with it, the window takes the shape of the box the phone gives it, so a low box shows a
   wider strip around the same marks, never a small picture between grey bars. Every mark stays
   whole with 24px of the picture around it (an arrow's head is wider than its box in the marks
-  file), and on the small phones each mark is at least 24px on the screen (a test). Under 360px the
+  file), and on the small phones each mark is at least 24px on the screen (a test): the window
+  never gets so low that its smallest mark would be less; it reaches down to the keys instead
+  (`src/scripts/fit.ts`, the marks file's sizes in `data-mark`). Under 360px the
   picture goes from edge to edge. The link is named by what it does ("Show the whole picture");
   the picture's description is its description, not part of its name.
 - Video: never starts by itself, captions on by default, a big Play / Pause key and "Show me again".
