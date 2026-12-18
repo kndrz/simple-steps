@@ -1,8 +1,11 @@
 ---
 # Faktai patikrinti 2026-12-14 (ne besimokančiajam skirtas tekstas):
-# - Žingsniai ir mygtukų pavadinimai (Pridėti prie „Chrome“, Pridėti plėtinį, Plėtiniai, Pašalinti iš „Chrome“,
+# - Žingsniai ir mygtukų pavadinimai (Pridėti plėtinį, Plėtiniai, Pašalinti iš „Chrome“,
 #   Pašalinti): https://support.google.com/chrome_webstore/answer/2664769?hl=lt ir
 #   https://support.google.com/chrome_webstore/answer/1050673?hl=lt
+# - 6 žingsnis: pagalbos puslapis rašo „Pridėti prie „Chrome““, bet parduotuvės mygtukas rodo „Prid. į „Chrome““
+#   (gyvas puslapis 2026-12-18 ir 4–5 žingsnių paveikslėliai); pamokoje – ekrano žodis. 5 žingsnio rūšiavimo
+#   žodžiai („Rūšiuoti pagal“, „Nuo mažiausio iki didžiausio įvertinimo“) – iš gyvo atsiliepimų puslapio 2026-12-18.
 # - 5 žingsnis: pagalbos puslapis nuorodą į atsiliepimus vadina „Atsiliepimai“, bet pačiame parduotuvės puslapyje
 #   ji yra eilutė po žvaigždutėmis „… įvertinimai“ (matyta tikrame puslapyje 2026-12-15); pamokoje – ekrano žodis.
 # - „Skaityti ir keisti visus jūsų duomenis visose svetainėse“, „Atšaukti“ – pačios „Chrome“ lietuviški žodžiai
@@ -53,7 +56,7 @@ steps:
     text: |
       Naršyklė – tai programa, kuria atidarote interneto svetaines. „Chrome“, „Edge“, „Firefox“ ir „Safari“ yra naršyklės.
 
-      Plėtinys – maža papildoma programa, kurią pridedate prie naršyklės. Vienas blokuoja reklamas. Kitas tikrina rašybą arba verčia puslapius.
+      Plėtinys – maža papildoma programa, kurią pridedate prie naršyklės. Vienas blokuoja reklamas. Kitas tikrina rašybą arba verčia puslapius. Įdiegti plėtiniai slepiasi už mygtuko su dėlionės detale viršuje dešinėje.
 
       Plėtiniai skirti kompiuterio naršyklei. Todėl ši pamoka – kompiuteriui.
     image:
@@ -89,9 +92,9 @@ steps:
   - title: Pažiūrėkite, kas jį sukūrė
     kind: do
     text: |
-      Parduotuvėje paspauskite plėtinį. Atsidarys jo puslapis. Po pavadinimu parašyta, kas jį siūlo. Paveikslėlyje – pavyzdys: vertėją siūlo „Google“.
+      Parduotuvėje paspauskite bet kurį plėtinį, pavyzdžiui, „Google“ vertėją. Atsidarys jo puslapis. Po pavadinimu parašyta, kas jį siūlo. Paveikslėlyje vertėją siūlo „Google“.
 
-      Ar tai ta įmonė, kurios tikėjotės? Rašybos tikrinimo plėtinį turi siūlyti jį kurianti įmonė, o ne niekam nežinomas vardas.
+      Ar tai ta įmonė, kurios tikėjotės? Plėtinį turi siūlyti įmonė, kurią žinote, o ne niekam nežinomas vardas.
 
       Mažas ženklelis su varnele šalia kūrėjo reiškia, kad „Google“ patikrino, kas tas kūrėjas.
     image:
@@ -104,7 +107,7 @@ steps:
     text: |
       Tame pačiame puslapyje pažiūrėkite į žvaigždutes ir į naudotojų skaičių: paveikslėlyje jie apibrėžti. Tada paspauskite eilutę po žvaigždutėmis, kuri baigiasi žodžiu **įvertinimai**: į ją rodo rodyklė. Atsidarys atsiliepimai.
 
-      Perskaitykite kelis atsiliepimus, pradėkite nuo blogiausių. Iš jų matyti, kas būna negerai.
+      Perskaitykite kelis blogiausius atsiliepimus: prie **Rūšiuoti pagal** pasirinkite **Nuo mažiausio iki didžiausio įvertinimo**. Iš jų matyti, kas būna negerai.
 
       Būkite atsargūs, jei visi atsiliepimai trumpi, vienodi ir parašyti per kelias dienas. Atsiliepimus galima nupirkti.
     image:
@@ -115,11 +118,11 @@ steps:
   - title: Perskaitykite, ko jis prašo
     kind: do
     text: |
-      Paspauskite **Pridėti prie „Chrome“**. Atsidarys mažas langas. Jame išvardyta, ką plėtinys galės daryti.
+      Paspauskite **Prid. į „Chrome“**. Atsidarys mažas langas, bet plėtinys dar nebus įdiegtas. Lange išvardyta, ką plėtinys galės daryti.
 
       Plačiausias leidimas – **Skaityti ir keisti visus jūsų duomenis visose svetainėse** (1). Su juo plėtinys mato viską, ką darote naršyklėje.
 
-      Rašybos tikrinimui to reikia. Skaičiuotuvui – ne. Prašo daugiau, negu reikia? Spauskite **Atšaukti** (2).
+      Rašybos tikrinimui to reikia. Skaičiuotuvui – ne. Prašo daugiau, negu reikia? Spauskite **Atšaukti** (2), šviesų mygtuką.
     image:
       src: media/shared/browser/extension-asks.svg
       alt: Mažas langas su plėtinio pavadinimu, dviem eilutėmis, kurių kiekviena prasideda akimi, ir dviem mygtukais po jomis. 1 – apibrėžtos abi eilutės. 2 – apibrėžtas šviesus mygtukas.
@@ -149,7 +152,7 @@ steps:
   - title: Pašalinkite plėtinį
     kind: do
     text: |
-      Vėl paspauskite mygtuką su dėlionės detale. Šalia plėtinio paspauskite tris taškus (1).
+      Vėl paspauskite mygtuką su dėlionės detale. Šalia plėtinio, kurį norite pašalinti, paspauskite tris taškus (1).
 
       Meniu pasirinkite **Pašalinti iš „Chrome“** (2). Tada patvirtinkite mygtuku **Pašalinti**.
 
@@ -161,7 +164,7 @@ steps:
   - title: Ženklai, kad kažkas negerai
     kind: spot
     text: |
-      Nediekite plėtinio arba jį pašalinkite, jei matote bent vieną iš šių ženklų:
+      Matote bent vieną iš šių ženklų? Tada plėtinio nediekite, o jau įdiegtą pašalinkite:
 
       1. Jo pavadinimas kopijuoja žinomą pavadinimą ir prideda žodį ar du.
       2. Puslapis ar langas ragina jį įsidiegti ir skubina.

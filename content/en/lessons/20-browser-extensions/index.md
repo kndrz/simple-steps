@@ -2,6 +2,7 @@
 # Facts checked 2026-12-14 (not learner text):
 # - Steps and button names (Add to Chrome, Add extension, Extensions, Remove from Chrome, Remove):
 #   https://support.google.com/chrome_webstore/answer/2664769 and https://support.google.com/chrome_webstore/answer/1050673
+# - Step 5: the sort words ("Sort by", "Lowest to highest rating") are from the live reviews page, 2026-12-18.
 # - Step 5: the help page calls the way to the reviews "Reviews", but on the store's own page it is the line
 #   under the stars, "… ratings" (seen on the real page 2026-12-15); the lesson uses the word on the screen.
 # - "Read and change all your data on all websites" is how Chrome itself words the widest permission
@@ -23,7 +24,7 @@
 # pages above exist in most languages (add ?hl=<code> to the address). This lesson has no country facts.
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: e2b976959cda}
+translatedFrom: {lang: lt, source: 40cec7228f44}
 order: 20
 group: internet
 reviewed: 2026-12-14
@@ -39,7 +40,7 @@ short:
   - Many extensions can read every page you open. Add one only when you know what you need it for.
   - Take it from the browser's own store, never from an advert or a pop-up window. For Chrome that is the **Chrome Web Store**.
   - 'Before you add one, check three things: who made it, what people write, and what it asks to see.'
-  - 'You no longer use it? Remove it: the puzzle button, the three dots next to its name, then **Remove from Chrome**.'
+  - 'You no longer use it? Remove it: the button with a puzzle piece, the three dots next to its name, then **Remove from Chrome**.'
 explain:
   image: media/shared/explain/toolbox.svg
   alt: A blue toolbox stands on the floor with a hammer and a screwdriver in it. A person stands on one side. On the other, someone else holds out one more tool, a yellow spanner.
@@ -54,7 +55,7 @@ steps:
     text: |
       A browser is the program you open websites with. Chrome, Edge, Firefox and Safari are browsers.
 
-      An extension is a small extra program that you add to the browser. One blocks adverts. Another checks your spelling or translates pages.
+      An extension is a small extra program that you add to the browser. One blocks adverts. Another checks your spelling or translates pages. Added extensions are behind the button with a puzzle piece at the top right.
 
       Extensions are made for the browser on a computer. So this lesson is for a computer.
     image:
@@ -68,7 +69,7 @@ steps:
 
       That means everything: what you read, what you type, your email, your bank page.
 
-      Most extensions are honest. Some are made to steal. And an honest one can be sold to a new owner who is not.
+      Most extensions are honest. Some are made to steal. And an honest one can be sold to a new owner who is not honest.
     image:
       src: media/shared/browser/extension-sees.svg
       alt: A web page with a bank card and a password field. Next to them a large puzzle piece with an eye. Dotted lines go from the eye to the card and to the password.
@@ -90,9 +91,9 @@ steps:
   - title: Look at who made it
     kind: do
     text: |
-      Press an extension in the store. Its own page opens. Under its name you see who offers it. The picture shows an example: the translator is offered by Google.
+      Press any extension in the store, for example Google Translate. Its own page opens. Under its name you see who offers it. In the picture, Google offers the translator.
 
-      Is it the company you expected? A spelling checker should come from the company that makes it, not from a name nobody knows.
+      Is it the company you expected? It should come from a company you know, not from a name nobody knows.
 
       A small tick badge next to the maker means that Google has checked who the maker is.
     image:
@@ -105,7 +106,7 @@ steps:
     text: |
       On the same page, look at the stars and at the number of users: the picture has them circled. Then press the line under the stars that ends with **ratings**: the arrow points at it. The reviews open.
 
-      Read a few reviews, and start with the worst ones. They tell you what goes wrong.
+      Read a few of the worst reviews: at **Sort by**, choose **Lowest to highest rating**. They tell you what goes wrong.
 
       Be careful when all the reviews are short, alike and written within a few days. Reviews can be bought.
     image:
@@ -116,11 +117,11 @@ steps:
   - title: Read what it asks for
     kind: do
     text: |
-      Press **Add to Chrome**. A small window opens. It lists what the extension will be able to do.
+      Press **Add to Chrome**. A small window opens, and nothing is added yet. It lists what the extension will be able to do.
 
       The widest permission is **Read and change all your data on all websites** (1). With it, the extension sees everything you do in the browser.
 
-      A spelling checker needs that. A calculator does not. It asks for more than it needs? Press **Cancel** (2).
+      A spelling checker needs that. A calculator does not. It asks for more than it needs? Press **Cancel** (2), the light button.
     image:
       src: media/shared/browser/extension-asks.svg
       alt: A small window with the name of the extension, two lines that each start with an eye, and two keys under them. 1 is the two lines, circled. 2 is the light key, circled.
@@ -138,7 +139,7 @@ steps:
   - title: Keep it where you can see it
     kind: do
     text: |
-      A new extension often hides behind the puzzle button at the top right. Its name is **Extensions**. Press it (1).
+      A new extension often hides behind the button with a puzzle piece at the top right. Its name is **Extensions**. Press it (1).
 
       A list of your extensions opens. Press the pin next to the name (2).
 
@@ -150,7 +151,7 @@ steps:
   - title: Remove an extension
     kind: do
     text: |
-      Press the puzzle button again. Next to the extension, press the three dots (1).
+      Press the button with a puzzle piece again. Next to the extension you want to remove, press the three dots (1).
 
       In the menu, choose **Remove from Chrome** (2). Then confirm with **Remove**.
 
@@ -162,13 +163,13 @@ steps:
   - title: Signs that something is wrong
     kind: spot
     text: |
-      Do not add an extension, or remove it, when you see one of these signs:
+      You see one of these signs? Do not add the extension, and remove it if you added it:
 
       1. Its name copies a well-known name and adds a word or two.
       2. A page or a window pushes you to install it, and hurries you.
       3. After you added it, adverts appear everywhere, or your search page has changed.
 
-      Chrome can also switch an extension off by itself and say that it is not safe. Leave it off and remove it.
+      Chrome can also switch an extension off and say that it is not safe. Leave it off and remove it.
     image:
       src: media/shared/browser/extension-flags.svg
       alt: 'Three signs: 1, two extensions with almost the same name, the second with a question mark; 2, a window with a warning sign and a download key; 3, a page covered with small red windows.'
@@ -178,4 +179,4 @@ An extension adds something to your browser: it blocks adverts, checks spelling,
 
 You need the Chrome browser on a computer. To follow the steps you do not have to add anything: you can look, and then press **Cancel**.
 
-The pictures of steps 3, 4 and 5 show the real Chrome Web Store. The others are simple drawings: the real screen has more words on it, but things sit in the same places.
+The pictures of steps 3, 4 and 5 show the real Chrome Web Store. The others are simple drawings: the real screen has more words on it, but everything is in the same place.
