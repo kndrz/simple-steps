@@ -114,15 +114,33 @@
 .topics {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--s-5) var(--s-6);
+  gap: var(--s-4);
   margin-bottom: var(--s-5);
+}
+/* Each level a plain sheet (thin line, no edge: read, not pressed), its lessons as rows with a thin
+   line between them; the whole row is the link (tests/e2e/look.spec.ts). */
+.topic {
+  padding: var(--s-2) var(--s-5) var(--s-3);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-3);
+  background: var(--card);
 }
 .topic h3 {
   display: flex;
   align-items: center;
   gap: 0.5em;
-  margin-bottom: var(--s-1);
+  margin-bottom: 0;
   overflow-wrap: anywhere;
+}
+.topic .link-list {
+  gap: 0;
+}
+.topic .link-list li {
+  border-top: 0.0625rem solid var(--line);
+}
+.topic .link-list a {
+  display: block;
+  padding-block: 0.7rem;
 }
 .home-all {
   margin: 0 0 var(--s-5);
@@ -174,6 +192,7 @@
 @media (min-width: 48em) {
   .topics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4);
   }
 }
 @media (min-width: 62em) {
@@ -579,6 +598,12 @@
 }
 .step-list li::marker {
   font-weight: 800;
+}
+/* Phones: a level's sheet gives its room to the words, not to padding. */
+@media (max-width: 33.99em) {
+  .topic {
+    padding-inline: var(--s-4);
+  }
 }
 
 /* ---- End of a lesson: warm, quiet ---- */

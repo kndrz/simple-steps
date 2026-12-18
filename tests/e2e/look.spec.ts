@@ -36,3 +36,29 @@ test('footer: on a wide screen the links left, the contact right, the small prin
   const [first, second] = [(await links.nth(0).boundingBox())!, (await links.nth(1).boundingBox())!];
   expect(Math.abs(first.y - second.y), 'the first two page links share a row').toBeLessThan(2);
 });
+
+test("home: one sheet per level, two side by side on a wide screen; every lesson's row is its link from edge to edge", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  await page.setViewportSize(LAPTOP);
+  await page.goto('');
+  const sheets = page.locator('.topic');
+  if ((await sheets.count()) > 1) {
+    const [a, b] = [(await sheets.nth(0).boundingBox())!, (await sheets.nth(1).boundingBox())!];
+    expect(Math.abs(a.y - b.y), 'the first two levels stand side by side').toBeLessThan(2);
+    expect(b.x).toBeGreaterThan(a.x + a.width);
+  }
+  for (const size of [LAPTOP, PHONE]) {
+    await page.setViewportSize(size);
+    const rows = await page.locator('.topic .link-list li').evaluateAll((items) =>
+      items.map((li) => ({
+        row: Math.round(li.getBoundingClientRect().width),
+        link: Math.round(li.querySelector('a')!.getBoundingClientRect().width),
+        name: li.textContent?.trim(),
+      })),
+    );
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.filter((r) => r.link < r.row - 1)).toEqual([]);
+  }
+});
