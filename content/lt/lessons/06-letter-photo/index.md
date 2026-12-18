@@ -8,7 +8,9 @@
 #   https://www.nksc.lt/pranesti.html or short number 1843 (https://www.nksc.lt/kontaktai.html).
 # - "On mobile web, you can also attach photos before signing in"; the + icon, then "Add photos & files"
 #   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq, read 2026-12-15). The app and
-#   a computer may ask to log in (step 3 tip).
+#   a computer may ask to log in; the photo is on the phone, so a computer reader does steps 3 to 6 there
+#   (end of step 2, step 3 tip). The menu line's Lithuanian words could not be read (chatgpt.com turns
+#   scripts away): step 3 names it by its paper clip.
 # - Steps 3 to 5 are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 #   the others wordless drawings (public/media/shared/ai/); real pictures are an option: capture/manual/06-letter-photo.md.
 id: 06-letter-photo
@@ -24,7 +26,7 @@ ai-stage: ask
 teaches: [ai-photo, ai-explain]
 uses: [ask-ai]
 short:
-  - Uždenkite asmens kodą ir banko sąskaitos numerį, tada ryškiai nufotografuokite laišką.
+  - Uždenkite asmens kodą ir savo banko sąskaitos numerį, tada ryškiai nufotografuokite laišką.
   - 'Nusiųskite nuotrauką DI ir paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?“'
   - Klauskite tol, kol bus aišku. DI nuo klausimų nepavargsta.
   - Datas ir sumas pasitikrinkite pačiame lape. DI gali neteisingai perskaityti skaičių.
@@ -42,8 +44,9 @@ country:
 steps:
   - title: Uždenkite asmens duomenis
     kind: do
+    away: none
     text: |
-      Prieš fotografuodami uždenkite tai, ko DI žinoti nereikia: asmens kodą, banko sąskaitos ir kortelės numerius.
+      Prieš fotografuodami uždenkite tai, ko DI žinoti nereikia: asmens kodą, savo banko sąskaitos ir kortelės numerius.
 
       Užtenka ant tų eilučių uždėti popieriaus lapelį.
     image:
@@ -52,10 +55,13 @@ steps:
     warning: Asmens kodo ir kortelės numerio nesiųskite niekam, ko nepažįstate, – nei žmogui, nei programai.
   - title: Nufotografuokite laišką
     kind: do
+    away: true
     text: |
       Padėkite lapą ant stalo, šviesioje vietoje. Telefoną laikykite tiesiai virš lapo.
 
       Į nuotrauką turi tilpti visas lapas, o raidės turi būti ryškios. Neryšku? Fotografuokite dar kartą.
+
+      Skaitote kompiuteryje? Nuotrauka yra telefone, todėl kitus žingsnius darykite telefone.
     image:
       src: media/shared/ai/photo-document.svg
       alt: Telefonas laikomas tiesiai virš lapo, gulinčio ant stalo. Jo ekrane telpa visas lapas. Saulė rodo, kad vieta šviesi.
@@ -63,13 +69,13 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com** arba atidarykite savo DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Šalia teksto laukelio paspauskite pliuso ženklą (**+**) (1), tada nuotraukų ir failų pridėjimą (**Add photos & files**) (2).
+      Paspauskite **Atidaryti chatgpt.com** arba atidarykite savo DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Šalia teksto laukelio paspauskite pliuso ženklą (**+**) (1), tada atsivėrusio meniu eilutę su sąvaržėle (2).
 
-      Pasirinkite ką tik padarytą nuotrauką.
+      Telefonas gali paklausti, iš kur: pasirinkite nuotraukas, tada ką tik padarytą nuotrauką.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – atidaryto meniu eilutė su sąvaržėle.'
-    tip: Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. „ChatGPT“ programėlė ir kompiuteris gali paprašyti prisijungti. Tam reikia [el. pašto adreso](lesson:01-email).
+    tip: Kompiuteryje šios nuotraukos nėra, ji telefone. Telefono naršyklėje ją galima pridėti ir be paskyros. „ChatGPT“ programėlė gali paprašyti prisijungti. Tam reikia [el. pašto adreso](lesson:01-email).
   - title: Paklauskite, ko iš jūsų norima
     kind: do
     text: |
@@ -96,7 +102,7 @@ steps:
   - title: Pasitikrinkite datas ir sumas
     kind: do
     text: |
-      DI gali neteisingai perskaityti skaičių. Datą, sumą ir sąskaitos numerį visada palyginkite su pačiu lapu.
+      DI gali neteisingai perskaityti skaičių. Datą, sumą ir banko sąskaitą, į kurią reikia mokėti, visada palyginkite su pačiu lapu.
 
       Abejojate? Paskambinkite laišką atsiuntusiai įstaigai ir paklauskite.
     image:

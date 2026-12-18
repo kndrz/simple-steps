@@ -2,14 +2,15 @@
 # Facts checked 2026-12-14 (not learner text):
 # - "On mobile web, you can also attach photos before signing in"; the + icon, then "Add photos & files"
 #   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq, read 2026-12-15). The app and
-#   a computer may ask to log in (step 3 tip).
+#   a computer may ask to log in; the photo is on the phone, so a computer reader does steps 3 to 6 there
+#   (end of step 2, step 3 tip).
 # - Steps 3 to 5 are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 #   the others wordless drawings (public/media/shared/ai/); real pictures are an option: capture/manual/06-letter-photo.md.
 # Translating: the tip of step 6 is a country fact (country: below): say where people in your country
 # report a scam (police, national cyber security centre) and the phone number.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: 101d77e12ede}
+translatedFrom: {lang: lt, source: c4938860ba9c}
 countryChecked: [step 6 tip]
 order: 6
 group: life
@@ -22,7 +23,7 @@ ai-stage: ask
 teaches: [ai-photo, ai-explain]
 uses: [ask-ai]
 short:
-  - Cover your ID number and your bank account number, then take a sharp photo of the letter.
+  - Cover your ID number and your own bank account number, then take a sharp photo of the letter.
   - 'Send the photo to AI and ask: “Explain this in simple words. What do I have to do, and by when?”'
   - Keep asking until it is clear. It never gets tired of questions.
   - Check dates and amounts on the paper itself. AI can misread a number.
@@ -40,8 +41,9 @@ country:
 steps:
   - title: Cover your personal details
     kind: do
+    away: none
     text: |
-      Before you take the photo, cover what AI does not need to know. That is your ID number, your bank account number and your card number.
+      Before you take the photo, cover what AI does not need to know. That is your ID number, your own bank account number and your card number.
 
       A slip of paper on top of those lines is enough.
     image:
@@ -50,10 +52,13 @@ steps:
     warning: Never send your ID number or card number to anyone you do not know, neither a person nor a program.
   - title: Take a photo of the letter
     kind: do
+    away: true
     text: |
       Put the sheet on a table, in a bright place. Hold the phone straight above the sheet.
 
       The whole sheet must fit in the photo, and the letters must be sharp. Not sharp? Take the photo again.
+
+      Reading this on a computer? The photo is on your phone, so do the next steps on your phone.
     image:
       src: media/shared/ai/photo-document.svg
       alt: A phone held flat above a sheet of paper on a table. The whole sheet fits on the phone's screen. A sun shows that the place is bright.
@@ -61,14 +66,14 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**, or open your AI app as in [the first question lesson](lesson:05-first-ai-question). Next to the text field, press the plus sign (**+**) (1), then **Add photos & files** (2).
+      Press **Open chatgpt.com**, or open your AI app as in [the first question lesson](lesson:05-first-ai-question). Next to the text field, press the plus sign (**+**) (1). Then press **Add photos & files** (2), the line with a paper clip.
 
-      Choose the photo you have just taken.
+      Your phone may ask where from: choose your photos, then the photo you have just taken.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the line with a paper clip in its open menu.'
-    tip: In a phone's browser you can add a photo without an account. The ChatGPT app and a computer may ask you to log in. For that you need [an email address](lesson:01-email).
-  - title: Ask what it wants from you
+    tip: A computer does not have this photo, your phone does. In a phone's browser you can add it without an account. The ChatGPT app may ask you to log in. For that you need [an email address](lesson:01-email).
+  - title: Ask what the letter wants
     kind: do
     text: |
       In the text field, write your question (1):
@@ -94,7 +99,7 @@ steps:
   - title: Check the dates and amounts
     kind: do
     text: |
-      AI can misread a number. Always compare the date, the amount and the account number with the paper itself.
+      AI can misread a number. Always compare the date, the amount and the bank account you must pay to with the paper itself.
 
       Not sure? Call the office that sent the letter and ask.
     image:
