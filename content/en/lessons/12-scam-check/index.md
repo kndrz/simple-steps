@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: 5c54ee5ea608}
+translatedFrom: {lang: lt, source: 71599e5b25c8}
 countryChecked: [short 4, step 7 tip]
 order: 12
 group: safe
@@ -23,7 +23,7 @@ uses: [ask-ai, spot-scam]
 short:
   - Do not press the link, do not call back and do not hurry. Scams always hurry you.
   - 'Copy the message into AI, or describe the call, and ask: “Is this a scam? What are the warning signs?”'
-  - AI can be wrong in both directions. If it is about money, call the bank or the company yourself, on the number from their official website.
+  - 'AI can be wrong: it may say that a real message is a scam, or that a scam is real. If it is about money, call the bank or the company yourself, on the number from their official website.'
   - Never give codes or passwords to anyone. Not to a caller, and not to AI either.
 explain:
   image: media/shared/explain/second-opinion.svg
@@ -44,28 +44,31 @@ steps:
 
       The message stays where it is. Checking takes a minute, and scammers want you to hurry.
 
-      The example in the picture: a sender you do not know (1), a hurry (2) and a link (3).
+      The example in the picture: an unknown sender (1), words that rush you (2) and a link (3).
     image:
       src: media/shared/safety/scam-message.svg
       alt: A message on a phone. The number 1 marks an unknown sender, 2 marks a line with a clock, 3 marks a blue link with a red cross next to it.
   - title: Copy the text of the message
     kind: do
+    away: true
     text: |
-      Hold your finger on the message until a menu appears. Choose **Copy** or the sign with two small sheets.
+      On a phone, hold your finger on the text, not the link, until a menu or icons appear. Choose **Copy** or the icon with two small pages.
 
-      Keep your finger on the text, not on the link.
+      On a computer, select the text with the mouse. Press at the first word, hold the button and move the mouse to the last word. Then press Ctrl and C together (on a Mac, Cmd and C).
 
-      It was a call? Then there is nothing to copy. You will describe it in your own words in step 4.
+      It was a call? Then there is nothing to copy. You describe it in step 4.
     image:
       src: media/shared/phone/copy-message-link.svg
-      alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small sheets is circled.'
+      alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small pages is circled.'
   - title: Paste the text into the AI app
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**, or open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
 
-      Hold your finger in the text field and choose **Paste**.
+      On a phone, hold your finger in the text field and choose **Paste**. On a computer, press the text field, then press Ctrl and V together (on a Mac, Cmd and V).
+
+      It was a call? Only open the AI: there is nothing to paste.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
@@ -75,7 +78,7 @@ steps:
     text: |
       Under the pasted text, write: **Is this a scam? What are the warning signs? What should I do?**
 
-      Describe a call in your own words: who called, what they asked for, what they scared you with.
+      It was a call? Describe it in your own words: who called, what they wanted, how they tried to scare you.
 
       Then press the send key, the arrow next to the text field.
     image:
@@ -84,7 +87,7 @@ steps:
   - title: Read the answer
     kind: do
     text: |
-      AI will list what is suspicious in the message. For example: the hurry, a strange link, a request to pay or to say a code.
+      AI will list what is suspicious in the message. For example: pressure to hurry, a strange link, a request to pay or to say a code.
 
       You did not understand something? Ask more, for example: **Explain it more simply.**
     image:
@@ -92,8 +95,9 @@ steps:
       alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
   - title: When it is about money, check for yourself
     kind: do
+    away: none
     text: |
-      AI cannot see who really sent the message. It can be wrong in both directions. It can call a real message a scam, and a scam a real message.
+      AI cannot see who really sent the message. It can be wrong: it can say that a real message is a scam, or that a scam is real.
 
       If the message is about money, call the bank or the company yourself. Take the number from your card or from the official website, not from the message.
     image:
@@ -102,7 +106,7 @@ steps:
   - title: If it is a scam
     kind: read
     text: |
-      Do not answer the message. Block the sender.
+      Do not answer the message. Block the sender if you know how; if not, just delete the message.
 
       You already pressed the link, typed your details or paid? Then act fast: call your bank (1), report it to the police (2) and change your passwords (3). More in [the last step of the lesson about scams](lesson:04-scams/8).
     image:

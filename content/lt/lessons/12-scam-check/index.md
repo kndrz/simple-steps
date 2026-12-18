@@ -25,7 +25,7 @@ uses: [ask-ai, spot-scam]
 short:
   - Nespauskite nuorodos, neperskambinkite ir neskubėkite. Sukčiai visada skubina.
   - 'Nukopijuokite žinutę į DI arba aprašykite skambutį ir paklauskite: „Ar tai sukčiai? Kokie įspėjamieji ženklai?“'
-  - DI gali suklysti į abi puses. Jei reikalas susijęs su pinigais, patys paskambinkite bankui ar įmonei numeriu iš jų oficialios svetainės.
+  - 'DI gali suklysti: tikrą žinutę palaikyti apgavyste, o apgavystę – tikra. Jei reikalas susijęs su pinigais, patys paskambinkite bankui ar įmonei numeriu iš jų oficialios svetainės.'
   - Kodų, slaptažodžių ir Smart-ID PIN nesakykite niekam – nei skambinančiam žmogui, nei DI. Netikėtų Smart-ID užklausų netvirtinkite.
 explain:
   image: media/shared/explain/second-opinion.svg
@@ -53,12 +53,13 @@ steps:
       alt: Telefone – žinutė. Skaičiumi 1 pažymėtas nepažįstamas siuntėjas, 2 – eilutė su laikrodžiu, 3 – mėlyna nuoroda su raudonu kryželiu šalia.
   - title: Nukopijuokite žinutės tekstą
     kind: do
+    away: true
     text: |
-      Palaikykite pirštą ant žinutės, kol atsiras meniu. Pasirinkite **Kopijuoti** arba dviejų lapelių ženklą.
+      Telefone palaikykite pirštą ant žinutės teksto, ne ant nuorodos, kol atsiras meniu arba ženklų eilė. Pasirinkite **Kopijuoti** arba dviejų lapelių ženklą.
 
-      Pirštą laikykite ant teksto, ne ant nuorodos.
+      Kompiuteryje pele pažymėkite tekstą. Paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite pelę iki paskutinio žodžio. Tada kartu paspauskite „Ctrl“ ir „C“ („Mac“ kompiuteryje – „Cmd“ ir „C“).
 
-      Tai buvo skambutis? Tada kopijuoti nėra ko. Ketvirtame žingsnyje jį aprašysite savais žodžiais.
+      Tai buvo skambutis? Tada kopijuoti nėra ko. Jį aprašysite ketvirtame žingsnyje.
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'Žinutė nuo nežinomo siuntėjo su mėlyna nuoroda. Pirštas laikomas ant žodžių, ne ant nuorodos. Dešinėje padidinta: atsiradusiame meniu apibrėžta eilutė su dviem lapeliais.'
@@ -68,7 +69,9 @@ steps:
     text: |
       Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
 
-      Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**.
+      Telefone palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**. Kompiuteryje paspauskite teksto laukelį, tada kartu paspauskite „Ctrl“ ir „V“ („Mac“ kompiuteryje – „Cmd“ ir „V“).
+
+      Tai buvo skambutis? Tik atidarykite DI – įklijuoti nieko nereikia.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -78,7 +81,7 @@ steps:
     text: |
       Po įklijuotu tekstu parašykite: **Ar tai sukčiai? Kokie įspėjamieji ženklai? Ką man daryti?**
 
-      Skambutį aprašykite savais žodžiais: kas skambino, ko prašė, kuo gąsdino.
+      Tai buvo skambutis? Aprašykite jį savais žodžiais: kas skambino, ko prašė, kuo gąsdino.
 
       Tada paspauskite siuntimo mygtuką – rodyklę šalia teksto laukelio.
     image:
@@ -95,6 +98,7 @@ steps:
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
   - title: Dėl pinigų pasitikrinkite patys
     kind: do
+    away: none
     text: |
       DI nemato, kas iš tikrųjų atsiuntė žinutę. Jis gali suklysti į abi puses: tikrą žinutę palaikyti apgavyste, o apgavystę – tikra.
 
@@ -105,7 +109,7 @@ steps:
   - title: Jei tai sukčiai
     kind: read
     text: |
-      Į žinutę neatsakykite. Siuntėją užblokuokite.
+      Į žinutę neatsakykite. Jei mokate, siuntėją užblokuokite, jei ne – žinutę tiesiog ištrinkite.
 
       Jau paspaudėte nuorodą, įvedėte duomenis ar sumokėjote? Tada skubiai: skambinkite bankui (1), praneškite policijai (2) ir pakeiskite slaptažodžius (3). Daugiau – [pamokos apie sukčius paskutiniame žingsnyje](lesson:04-scams/8).
     image:
