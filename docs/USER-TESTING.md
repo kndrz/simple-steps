@@ -37,7 +37,19 @@ At the end ask two questions only: "What was hardest?" and "What would you tell 
 
 Some questions no test machine and no source settles. When a tester happens to have the phone,
 add the check after the five tasks (still without pointing), and note the answer with the phone,
-the browser and its version (Settings, About):
+the browser and its version (Settings, About).
+
+Already confirmed on a real phone (no need to ask again unless the words or the browser change):
+
+- **The Open key opens a new tab on an iPhone**: confirmed 2026-12-18 (Safari, iOS 26). Lesson 1,
+  **Open gmail.com** opened Google in a new tab; the lesson stayed in its own.
+- **The tab's name is easy to find**: confirmed 2026-12-18 (Safari, iOS 26). The tab strip showed
+  "Ir aš moku · 1/8 Susikur…", the site and the step first.
+- **Found then: an iPhone held sideways shows its tabs in a row at the top**, not behind ⋯ → All
+  Tabs. The iPhone's line for both ways between the tabs, its "Show me how" note and lesson 0 now
+  say so ("phone sideways: its tab at the top").
+
+Still open:
 
 - **After pressing Back in the opened site tab: does the tab close? Does "Open again" help?** In
   Chrome on Android, Samsung Internet and Safari on an iPhone: lesson 1, press **Open gmail.com**,
