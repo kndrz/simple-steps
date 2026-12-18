@@ -540,6 +540,14 @@ forks should read **Changed** and **Removed** before pulling).
   with `npm run migrate -- stamps` ([docs/FORKING.md](docs/FORKING.md#upgrading-a-fork-from-before-blob-id-stamps)).
 
 ### Fixed
+- **Nothing under the iPhone clock, notch or home bar.** The page asks for the whole screen
+  (`viewport-fit=cover`) but kept only the bottom keys out of the home bar. Now the side gutters
+  make room for a notch held sideways, the footer's last line and every bar stuck to the bottom
+  clear the home bar and the iOS 26 floating address bar, and a home-screen web app starts below
+  the clock (a Safari tab looks as before). The insets go through `--safe-top`, `--safe-right`,
+  `--safe-bottom`, `--safe-left` and `--gutter-left` / `--gutter-right` (`tokens.css`); new
+  checks `tests/unit/safe-area.test.ts` and `tests/e2e/safe-area.spec.ts`. Forks with their own
+  CSS: use those names, not `env()` or `--gutter` on a side.
 - `lessons:check`'s hint for a bare screen word in a short version gave every language a Lithuanian
   example ("nustatymai (**Settings**)"); it now shows the lesson's own screen word. A unit test
   keeps Lithuanian words out of every tool message.
