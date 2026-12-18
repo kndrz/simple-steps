@@ -286,6 +286,17 @@ forks should read **Changed** and **Removed** before pulling).
   (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
 ### Changed
+- **Look-and-feel round 1 (a normal, modern site for adults of about 40 to 60).** The footer on
+  every page: the language and the page links left, the contact right, the small print last under
+  a thin line, in two columns on a laptop; the page links two by two on a phone. Home lists each
+  level's lessons on a plain sheet, a row per lesson, the whole row its link, two sheets side by
+  side from 768px. A lesson's first page on a laptop has its list of steps beside the short
+  version. The lists of lessons stand two by two on a laptop. On a laptop a step's title beside
+  its picture is 36px (was up to 48px), so every step's first line stands above Back / Next at
+  1280 × 800 (`tests/e2e/fold.spec.ts`). My progress has one amber key: "Print my progress card"
+  is a plain key. On a phone the short version's title keeps one line. New checks:
+  `tests/e2e/look.spec.ts`. Scores and before/after boards: `docs/DESIGN.md` › "Look-and-feel
+  round 1". No new strings; forks get it with the CSS.
 - **A new language starts with its six word lists empty.** `new-locale` leaves `meta.positionWords`,
   `controlWords`, `addressWords`, `typeWords`, `appWords` and `goWords` empty (or takes them as
   flags, `--position-words "…"`), and `lessons:check` fails on an empty list or one copied from
