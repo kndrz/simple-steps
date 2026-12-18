@@ -71,6 +71,13 @@ the browser and its version (Settings, About):
   top left on an iPhone)? Note the app and its version.
 - **Does the tab show the site's icon?** In the tab list (Android: the square with a number;
   iPhone: ⋯ → All Tabs), is the lesson's tab the one with the amber stair and the site's name?
+- **iPhone: does anything sit under the clock and battery, or under the address bar at the
+  bottom?** In Safari on an iPhone with a notch or an island (iOS 26: the address bar floats over
+  the bottom of the page): the home page, then a lesson step. Scroll to the end: are the last
+  words and the footer above the address bar? On a step: are Back / Next whole and pressable above
+  it? Turn the phone sideways: does any word sit under the notch? Once more from the home screen
+  (Share → Add to Home Screen, then open it there): does the header start below the clock? Note
+  the iPhone model and the iOS version. A problem: [DESIGN.md](DESIGN.md#safe-areas-iphone-clock-notch-home-bar).
 
 When a phone does something else, fix the words in `locales/<lang>.json` › `wayBack`, and the
 table in LESSONS.md, in the same pull request.

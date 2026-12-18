@@ -743,6 +743,29 @@ page and the picture link opens the file. `min()` and `dvh` have plain fallbacks
 - Known limits: iOS "Larger Text" does not reach web pages (Safari's own "aA" zoom does);
   the text-scale tag is new and not yet checked on a real Android phone at the largest setting.
 
+## Safe areas (iPhone clock, notch, home bar)
+
+- The viewport keeps `viewport-fit=cover`: the page paints its own colour behind the home bar
+  and a sideways notch, and the sticky Back / Next bar reaches the bottom edge instead of ending
+  on a white strip. Without it iOS would keep the page out of those edges itself, but with blank
+  bars of the browser's colour around it. The price: the page must keep its words and keys out
+  of the unsafe edges. It does, through four names in `tokens.css`: `--safe-top`, `--safe-right`,
+  `--safe-bottom`, `--safe-left` (= `env(safe-area-inset-*)`). Nothing else calls `env()`, so
+  tests can fake a notch.
+- **Top:** in a Safari tab the top inset is 0 (the page starts under the browser's own bar and
+  slides under the clock only while scrolling, as every page does): no gap there. A home-screen web
+  app gets the clock's height above the header, the player's top row, the bigger picture, a
+  tall help sheet, a sticky picture (wide screens) and the skip link.
+- **Sides:** gutters are `max(gutter, inset)` (`--gutter-left`, `--gutter-right`): held sideways,
+  no words sit under the notch.
+- **Bottom:** Back / Next, the Close keys of the sheets, the bigger picture's keys and the footer
+  add `--safe-bottom`, so the last words clear the home bar and the iOS 26 floating address bar
+  over it; the scroll padding under the sticky keys too.
+- Checks: `tests/unit/safe-area.test.ts` (every `position: fixed | sticky` rule keeps the
+  matching `--safe-*`; dialogs and gutters too) and `tests/e2e/safe-area.spec.ts` (fakes 47px of
+  clock, 34px of home bar, 47px of notch sideways; measures every kind of page in every language,
+  the help sheet and the bigger picture). A real iPhone stays the proof: USER-TESTING.md asks.
+
 ## Review results (2026-12-13)
 
 | Checklist | Result |
