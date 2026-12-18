@@ -37,20 +37,22 @@ explain:
 steps:
   - title: Paruoškite detalę nuotraukai
     kind: do
+    away: none
     text: |
       Ant detalės ar prietaiso susiraskite lentelę su užrašais ir numeriais. Ji pasako daugiau nei pati detalė.
 
-      Nuvalykite ją ir pašvieskite. Klaidos kodą fotografuokite tiesiai iš priekio, kad ekranėlis neblizgėtų.
+      Nuvalykite ją ir gerai apšvieskite. Klaidos kodą fotografuokite tiesiai iš priekio, kad ekranėlis neblizgėtų.
     image:
       src: media/shared/ai/sharp-photo.svg
       alt: Kairėje telefono ekrane – susiliejusi lentelės nuotrauka, taip nedarykite. Dešinėje – ryški nuotrauka, lentelė apšviesta ir visa telpa į kadrą.
+    tip: Skaitote kompiuteryje? Nufotografuokite telefonu ir šiuos žingsnius darykite telefone.
   - title: DI programėlėje paspauskite pliusą
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
 
-      Šalia teksto laukelio paspauskite pliuso ženklą **+** (1). Virš laukelio atsivers meniu. Pirmoji jo eilutė – nuotraukų ir failų pridėjimas (**Add photos & files**) (2).
+      Šalia teksto laukelio paspauskite pliuso ženklą **+** (1). Virš laukelio atsivers meniu. Paspauskite pirmąją jo eilutę – su sąvaržėle (2).
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – atidaryto meniu eilutė su sąvaržėle.'
@@ -58,7 +60,7 @@ steps:
   - title: Nufotografuokite
     kind: do
     text: |
-      Atsidariusiame meniu pasirinkite nuotraukų ir failų pridėjimą (**Add photos & files**) – eilutę su sąvaržėle (1). Telefonas paklaus, kuo naudotis: pasirinkite fotoaparatą (2). Jis gali dar paklausti, ar leisti naudotis fotoaparatu. Leiskite.
+      Paspaudėte eilutę su sąvaržėle (1). Dabar telefonas klausia, kuo naudotis: pasirinkite fotoaparatą (2). Jis gali dar paklausti, ar leisti naudotis fotoaparatu. Leiskite.
 
       Nufotografuokite lentelę, detalę arba ekranėlį ir patvirtinkite nuotrauką.
 
@@ -66,10 +68,11 @@ steps:
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: Du telefonai su „ChatGPT“ (chatgpt.com). Kairėje virš pliuso ženklo atsidaręs meniu, 1 žymi pirmąją jo eilutę su sąvaržėle. Dešinėje – paties telefono meniu, 2 žymi eilutę su fotoaparatu.
+    tip: Kompiuteryje? Nufotografuokite telefonu ir šiuos žingsnius darykite telefone. Nuotrauka jau kompiuteryje? Atsivers failų langas – pasirinkite ją jame.
   - title: Parašykite klausimą
     kind: do
     text: |
-      Prie nuotraukos parašykite klausimą (1): **Kas tai? Kas dažniausiai genda ir ką tikrinti pirmiausia?**
+      Po nuotrauka, tame pačiame laukelyje, parašykite klausimą (1): **Kas tai? Kas dažniausiai genda ir ką tikrinti pirmiausia?**
 
       Pridėkite, ką žinote: markę, modelį, pagaminimo metus. Pavyzdžiui: **Skalbyklė, 2018 metų, ekranėlyje rodo E21.**
 
@@ -93,6 +96,7 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų nuotrauka ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'
   - title: Pasitikrinkite prieš užsakydami
     kind: do
+    away: none
     text: |
       DI gali suklysti: supainioti panašias detales arba parašyti numerį, kurio nėra.
 

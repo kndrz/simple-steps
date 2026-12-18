@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: 5c435dc27ac1}
+translatedFrom: {lang: lt, source: 0798efe6a807}
 order: 8
 group: work
 title: "Photo of a broken part or an error code: ask AI what it is"
@@ -36,20 +36,22 @@ explain:
 steps:
   - title: Prepare the part for the photo
     kind: do
+    away: none
     text: |
       On the part or the machine, find the label with words and numbers. It tells more than the part itself.
 
-      Clean it and light it well. Photograph an error code directly from the front, so that the display does not reflect the light.
+      Clean it and put good light on it. Photograph an error code directly from the front, so that the display does not reflect the light.
     image:
       src: media/shared/ai/sharp-photo.svg
       alt: On the left a phone shows a blurred photo of a label, which is the wrong way. On the right the photo is sharp, the label is lit and fits in the picture.
+    tip: Reading this on a computer? Take the photo with your phone and do these steps on the phone.
   - title: Press the plus sign in the AI app
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**, or open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
 
-      Next to the text field, press the plus sign **+** (1). A menu opens above the field. Its first line is **Add photos & files** (2).
+      Next to the text field, press the plus sign **+** (1). A menu opens above the field. Press its first line, **Add photos & files**, with a paper clip (2).
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the line with a paper clip in its open menu.'
@@ -57,7 +59,7 @@ steps:
   - title: Take the photo
     kind: do
     text: |
-      In the menu that opens, choose **Add photos & files**, the line with a paper clip (1). Your phone asks what to use: choose the camera (2). It may also ask if the camera may be used. Allow it.
+      You pressed the line with a paper clip (1). Now your phone asks what to use: choose the camera (2). It may also ask if the camera may be used. Allow it.
 
       Take a photo of the label, the part or the display, and confirm the photo.
 
@@ -65,10 +67,11 @@ steps:
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: 'Two phones with ChatGPT at chatgpt.com. Left: the menu over the plus sign is open, and 1 marks its first line, with a paper clip. Right: the phone''s own menu, and 2 marks the line with a camera.'
+    tip: 'On a computer? Take the photo with your phone and do these steps on the phone. The photo is already on the computer? A file window opens: choose it there.'
   - title: Write your question
     kind: do
     text: |
-      Next to the photo, write your question (1): **What is this? What usually goes wrong with it, and what should I check first?**
+      Under the photo, in the same field, write your question (1): **What is this? What usually goes wrong with it, and what should I check first?**
 
       Add what you know: the make, the model, the year. For example: **Washing machine from 2018, the display shows E21.**
 
@@ -92,6 +95,7 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top: your photo and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
   - title: Check before you order
     kind: do
+    away: none
     text: |
       AI can be wrong. It can confuse two similar parts, or write a part number that does not exist.
 
