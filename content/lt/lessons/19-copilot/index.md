@@ -62,7 +62,7 @@ explain:
   lines:
     - „Copilot“ – vienas iš keturių langelių. Šis priklauso „Microsoft“.
     - Į paprastus klausimus jis atsako neklausdamas, kas esate.
-    - Jungiatės prie „Windows“ ar „Outlook“? Langelis jau saugo jūsų pokalbius.
+    - Prisijungiate prie „Windows“ ar „Outlook“? Langelis jau saugo jūsų pokalbius.
     - Užrašai apie jus, reklama iš jūsų pokalbių – abu galima išjungti.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
@@ -74,11 +74,11 @@ steps:
     text: |
       „Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
 
-      Paspauskite **Atidaryti copilot.microsoft.com**: „Copilot“ atsivers naujame skirtuke.
+      Paspauskite **Atidaryti copilot.microsoft.com**: „Copilot“ atsivers naujame skirtuke. Adresas ten bus **copilot.com**: tai tas pats „Microsoft“ puslapis.
     image:
       src: media/shared/copilot/open.svg
       alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta copilot.microsoft.com. Po ja – „Copilot“ puslapis su teksto laukeliu klausimui apačioje.
-    tip: Adresas tada pasikeičia į **copilot.com**. Tai tas pats „Microsoft“ puslapis. „Copilot“ yra ir programėlė, skirta „Windows“ bei telefonams. Patikrinkite, ar kūrėjas – „Microsoft“.
+    tip: „Copilot“ yra ir programėlė, skirta „Windows“ bei telefonams. Patikrinkite, ar kūrėjas – „Microsoft“.
   - title: Prisijunkite su „Microsoft“ paskyra
     kind: do
     text: |
@@ -86,12 +86,12 @@ steps:
 
       Nemokama „Microsoft“ paskyra išsaugo jūsų pokalbius, prideda balsą ir ilgesnius pokalbius. Paspauskite prisijungimo mygtuką (**Sign in**). Atsidarys „Microsoft“ prisijungimo puslapis.
 
-      Prie „Windows“ ar „Outlook“ jungiatės el. pašto adresu? Tai ir yra „Microsoft“ paskyra: įrašykite tą adresą į laukelį. Jei jos neturite, tame pačiame puslapyje paspauskite **Sukurkite paskyrą**.
+      Prie „Windows“ ar „Outlook“ prisijungiate el. pašto adresu? Tai ir yra „Microsoft“ paskyra: įrašykite tą adresą į laukelį. Jei jos neturite, tame pačiame puslapyje paspauskite **Sukurkite paskyrą**.
     image:
       src: third-party/lt/19-copilot/2.webp
       alt: „Microsoft“ prisijungimo puslapis. Apibrėžtas laukelis el. pašto adresui. Po mygtuku „Kitas“ rodyklė rodo į eilutę „Sukurkite paskyrą“.
       credit: Microsoft yra „Microsoft“ įmonių grupės prekių ženklas.
-    tip: Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
+    tip: Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.
   - title: Užduokite pirmąjį klausimą
     kind: do
     text: |
@@ -108,15 +108,15 @@ steps:
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
-      Teksto laukelio dešinėje paspauskite balso mygtuką: mikrofoną arba garso bangas. „Copilot“ pasisveikina balsu. Tada kalbėkite.
+      Balsui reikia būti prisijungus, kaip 2 žingsnyje. Teksto laukelio dešinėje paspauskite balso mygtuką: mikrofoną arba garso bangas. „Copilot“ pasisveikina balsu. Tada kalbėkite.
 
-      Tai pokalbis balsu. „Copilot“ atsako balsu. Mikrofono mygtukas išjungia ir vėl įjungia jūsų mikrofoną. Norėdami baigti, paspauskite **X**.
+      Tai pokalbis balsu. „Copilot“ atsako balsu. Pokalbio metu yra ir kitas mikrofono mygtukas: juo nutildote save, kol paspausite dar kartą. Norėdami baigti, paspauskite **X**.
 
       Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite.
     image:
       src: media/shared/copilot/voice.svg
       alt: „Copilot“ puslapis. Teksto laukelio dešinėje apibrėžtas mikrofono mygtukas.
-    tip: Balsui reikia „Microsoft“ paskyros. Pokalbis balsu turi laiko limitą ir gali baigtis pats. Rašyti galima toliau.
+    tip: Pokalbis balsu turi laiko limitą ir gali baigtis pats. Rašyti galima toliau.
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
@@ -137,20 +137,20 @@ steps:
     text: |
       „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Todėl mokymo jungiklio nėra.
 
-      Verta peržiūrėti du kitus jungiklius. Paspauskite nustatymus (**Settings**), tada suasmeninimą (**Personalization**) (1).
+      Telefone pirmiausia atidarykite „Copilot“ meniu: mygtuką viršuje kairėje. Šoninio meniu apačioje paspauskite savo vardą, tada nustatymus (**Settings**, lietuviškai – „Parametrai“): eilutę su krumpliaračiu. Tada paspauskite suasmeninimą (**Personalization**) (1).
 
-      Išjunkite išsaugotus prisiminimus (**Saved memories**). Tada „Copilot“ nebekaups žinių apie jus. Išjunkite reklamos suasmeninimą (**Allow ads personalization**). Tada reklama nebesirems jūsų pokalbiais. Abu jungikliai paveikslėlyje pažymėti tuo pačiu numeriu (2).
+      Išjunkite išsaugotus prisiminimus (**Saved memories**): „Copilot“ nebekaups žinių apie jus. Išjunkite reklamos suasmeninimą (**Allow ads personalization**): reklama nebesirems jūsų pokalbiais. Abu jungikliai pažymėti (2).
     image:
       src: media/shared/copilot/settings.svg
       alt: „Copilot“ nustatymai. Skaičiumi 1 pažymėtas skyrius su žmogaus ženklu. Skaičiumi 2 – du išjungti jungikliai, apibrėžti kartu.
-    tip: Senesnėje „Copilot“ programėlėje profilio meniu yra privatumo skiltis (**Privacy**). Ten išjunkite **Training on conversation activity** ir **Training on voice conversations**.
+    tip: 'Nerandate **Personalization**? Tada jūsų „Copilot“ senesnis: profilio meniu atidarykite privatumo skiltį (**Privacy**). Ten išjunkite **Training on conversation activity** ir **Training on voice conversations**.'
     warning: Išjungus neištrinama tai, ką „Copilot“ apie jus jau išsaugojo. Šalia **Saved memories** paspauskite **Manage**, tada **Delete all memories**.
   - title: Asmeniškų dalykų klauskite neprisijungę
     kind: do
     text: |
       Laikino pokalbio „Copilot“ neturi. Artimiausias dalykas – klausti neprisijungus.
 
-      Atsijunkite profilio meniu: paspauskite savo vardą (1), tada atsijungimo eilutę (2). Arba atsidarykite „Copilot“ privačiame naršyklės lange.
+      Telefone pirmiausia atidarykite „Copilot“ meniu: mygtuką viršuje kairėje. Tada paspauskite savo vardą (1) ir atsijungimo eilutę (2): rodyklę, išeinančią pro duris. Jūsų pokalbiai paskyroje lieka.
 
       Tada užduokite klausimą. Niekas neišsaugoma paskyroje, ir „Copilot“ atsakymų jums nepritaiko.
     image:
@@ -161,7 +161,9 @@ steps:
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
-      Jūsų pokalbiai yra kairėje, pokalbių sąraše (**Chats**). Telefone pirmiausia atidarykite meniu, kad jį pamatytumėte.
+      7 žingsnyje atsijungėte? Pirmiausia vėl prisijunkite, kaip 2 žingsnyje.
+
+      Jūsų pokalbiai yra kairėje, pokalbių sąraše (**Chats**). Telefone pirmiausia atidarykite „Copilot“ meniu: mygtuką viršuje kairėje.
 
       Raskite pokalbį, kurį norite pašalinti. Šalia jo paspauskite tris taškus (**More**) (1), tada ištrynimą (**Delete**) (2).
     image:

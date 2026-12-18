@@ -34,7 +34,7 @@
 # see the screen, say what the button does and keep the English name next to it.
 id: 19-copilot
 status: published
-translatedFrom: {lang: lt, source: e1d317ac5385}
+translatedFrom: {lang: lt, source: 265969fc1bcc}
 countryChecked: [step 3 warning]
 unverified: the sign-in button, the menu of the plus sign and where the settings sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
@@ -73,24 +73,24 @@ steps:
     text: |
       Copilot is an AI app from the company Microsoft. You ask in plain words, and it answers in writing or aloud.
 
-      Press **Open copilot.microsoft.com**: Copilot opens in a new tab.
+      Press **Open copilot.microsoft.com**: Copilot opens in a new tab. Its address there is **copilot.com**: the same Microsoft page.
     image:
       src: media/shared/copilot/open.svg
       alt: A browser window. The address bar at the top shows copilot.microsoft.com and is circled. Under it is the Copilot page with a text field for a question at the bottom.
-    tip: The address then changes to **copilot.com**. That is the same Microsoft page. Copilot is also an app for Windows and for phones. Check that the maker is Microsoft.
+    tip: Copilot is also an app for Windows and for phones. Check that the maker is Microsoft.
   - title: Sign in with a Microsoft account
     kind: do
     text: |
       Copilot answers simple questions without signing in. Then nothing is saved.
 
-      A free Microsoft account saves your chats and adds voice and longer conversations. Press the button for signing in (**Sign in**). Microsoft's sign-in page opens.
+      A free Microsoft account saves your chats and adds voice and longer conversations. Press **Sign in**. Microsoft's sign-in page opens.
 
       Do you sign in to Windows or Outlook with an email address? That is a Microsoft account: type that address in the field. If you have none, press **Create an account** on the same page.
     image:
       src: third-party/en/19-copilot/2.webp
       alt: Microsoft's sign-in page. The field for an email address is circled. Under the Next button, an arrow points at the line Create an account.
       credit: Microsoft is a trademark of the Microsoft group of companies.
-    tip: No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that window.
+    tip: No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that offer.
   - title: Ask your first question
     kind: do
     text: |
@@ -102,20 +102,20 @@ steps:
     image:
       src: media/shared/copilot/send.svg
       alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
-    tip: Answer too long? Write **Shorter.** More about asking is in [your first question to AI](lesson:05-first-ai-question).
+    tip: Answer too long? Write **Shorter.** More about asking is in the lesson [Your first question to AI](lesson:05-first-ai-question).
     warning: Never type passwords, your bank card number, your ID number or codes from your bank.
   - title: Talk instead of typing
     kind: do
     text: |
-      In the text field, press the voice button: a microphone or sound waves, on the right. Copilot greets you aloud. Then speak.
+      Voice needs you signed in, as in step 2. In the text field, press the voice button: a microphone or sound waves, on the right. Copilot greets you aloud. Then speak.
 
-      This is a spoken conversation. Copilot answers aloud. The microphone button switches your microphone off and on. To end, press the **X**.
+      This is a spoken conversation. Copilot answers aloud. During it there is another microphone button: it mutes you until you press it again. To end, press the **X**.
 
       The first time, your browser or phone asks to use the microphone. Allow it.
     image:
       src: media/shared/copilot/voice.svg
       alt: The Copilot page. At the right end of the text field, the microphone button is circled.
-    tip: Voice needs a Microsoft account. A voice conversation has a time limit and can end by itself. Typing still works.
+    tip: A voice conversation has a time limit and can end by itself. Typing still works.
   - title: Ask about a photo
     kind: do
     text: |
@@ -131,25 +131,25 @@ steps:
       alt: The Copilot page. The plus sign at the left end of the text field is circled.
     tip: 'Copilot may ask you to sign in before it takes a photo. A whole lesson on photos: [Photo of a letter: ask AI](lesson:06-letter-photo).'
     warning: Look at the photo before you send it. Cover names, addresses and document numbers that Copilot does not need.
-  - title: Switch off memory and personal adverts
+  - title: Switch off memory and personalised ads
     kind: do
     text: |
-      Microsoft says that chats in the new Copilot app are not used to train the AI models behind it. So there is no training switch.
+      Microsoft says chats in the new Copilot app do not train its AI. So there is no training switch.
 
-      Two other switches are worth a look. Press **Settings**, then **Personalization** (1).
+      On a phone, first open the Copilot menu: the button at the top left. At the bottom of the side menu, press your name, then **Settings**: the line with a gear. Then press **Personalization** (1).
 
-      Switch off **Saved memories**. Copilot then stops keeping details about you. Switch off **Allow ads personalization**. Adverts then stop using your chats. Both switches have the same number in the picture (2).
+      Switch off **Saved memories**: Copilot stops keeping details about you. Switch off **Allow ads personalization**: ads stop using your chats. Both switches are marked (2).
     image:
       src: media/shared/copilot/settings.svg
       alt: The settings of Copilot. The number 1 marks the section with a person sign. The number 2 marks two switches, turned off and circled together.
-    tip: An older Copilot app has **Privacy** in the profile menu instead. There, switch off **Training on conversation activity** and **Training on voice conversations**.
+    tip: 'No **Personalization**? Then your Copilot is the older one: open **Privacy** in the profile menu. There, switch off **Training on conversation activity** and **Training on voice conversations**.'
     warning: Switching off does not delete what Copilot has already saved about you. Next to **Saved memories**, press **Manage**, then **Delete all memories**.
   - title: For private matters, ask without signing in
     kind: do
     text: |
       Copilot has no temporary chat. The closest thing is to ask without signing in.
 
-      Sign out in the profile menu: press your name (1), then the line for signing out (2). Or open Copilot in a private window of your browser.
+      On a phone, first open the Copilot menu: the button at the top left. Then press your name (1) and the line for signing out (2): an arrow leaving a door. Your chats stay in your account.
 
       Then ask your question. Nothing is saved to an account, and Copilot does not adapt its answers to you.
     image:
@@ -160,7 +160,9 @@ steps:
   - title: Delete chats you no longer need
     kind: do
     text: |
-      Your chats are in the **Chats** list on the left. On a phone, open the menu first to see it.
+      Signed out in step 7? First sign in again, as in step 2.
+
+      Your chats are in the **Chats** list on the left. On a phone, first open the Copilot menu: the button at the top left.
 
       Find the chat you want to remove. Next to it, press **More** (three dots) (1), then **Delete** (2).
     image:
@@ -174,6 +176,6 @@ Everything here is free. Microsoft also sells paid plans. You do not need one to
 
 The picture of step 2 shows Microsoft's real sign-in page. The others are drawings of Copilot's screen without its words. The marked spot is where you press.
 
-Apps change often. A button has another name on your screen? Look for the one that does the same thing.
+Apps change often. A button has a different name on your screen? Look for the one that does the same thing.
 
 Microsoft renewed the Copilot app in 2026. This lesson describes the new one.
