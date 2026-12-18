@@ -361,7 +361,7 @@ const day = z.union([z.date(), z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'a day wr
  * 7 x 10^95201 (Infinity), `0123456` loses its 0. `--mark` always writes quotes when needed; this
  * message tells a person who typed one what to do.
  */
-const QUOTE_ID = 'write it in quotes, e.g. "7e95201": YAML reads an id of digits (and one e) as a number';
+const QUOTE_ID = 'write it in quotes, e.g. "7e95201": YAML reads an id like that as a number';
 const gitId = (max: number, what: string) => z.string({ error: QUOTE_ID }).regex(new RegExp(`^[0-9a-f]{7,${max}}$`), what);
 
 /** A translation's source: its language and that text as git blob ids (see lessonSchema). */
