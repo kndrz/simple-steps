@@ -1081,6 +1081,12 @@ html.has-bottom-keys {
     max-width: none;
     padding-top: var(--s-4);
   }
+  /* The title in the narrow column beside a picture: the phone's size, not the page title's, so a
+     two-line title does not push the step's words under Back / Next on a laptop (tests/e2e/look.spec.ts). */
+  .player.has-media .player-head h1 {
+    margin-bottom: var(--s-3);
+    font-size: 1.8rem;
+  }
   /* A "Try it" step: the title across the top, so it is read before the practice screen under it. */
   .player.has-try {
     grid-template-areas:

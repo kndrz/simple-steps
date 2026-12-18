@@ -195,6 +195,36 @@ for (const { iphone, ...size } of PHONES) {
 }
 
 /**
+ * A laptop (1280 × 800): the picture left, the words right, Back / Next at the foot of the words
+ * (docs/DESIGN.md, "Wide screens"). The title and the first line of the step's text stand above
+ * Back / Next on every step, in every language; with the come-back card, its title (then the text
+ * once it is closed).
+ */
+for (const l of locales) {
+  test(`laptop 1280x800, ${l}: the title and the first line of the text above Back / Next`, async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'a laptop size');
+    const paths = stepsOf(l);
+    test.setTimeout(timeFor(paths.length + paths.filter(hasCard).length));
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const misses: string[] = [];
+    for (const path of paths) {
+      for (const closed of hasCard(path) ? [false, true] : [false]) {
+        if (closed) await page.evaluate((key) => localStorage.setItem(key, 'closed'), cardKey);
+        const m = await measure(page, path);
+        const keys = m.nav.top;
+        const where = `${path}${closed ? ' [card closed]' : ''}`;
+        if (m.h1.top < 0 || m.h1.bottom > keys) misses.push(`${where}: title at ${m.h1.top}-${m.h1.bottom} (keys at ${keys})`);
+        const first = m.card ? m.cardTitle : m.text;
+        const what = m.card ? "the come-back card's title" : 'the first line of the text';
+        if (first && first.bottom > keys) misses.push(`${where}: ${what} ends at ${first.bottom} (keys at ${keys})`);
+        if (closed) await page.evaluate((key) => localStorage.removeItem(key), cardKey);
+      }
+    }
+    expect(misses).toEqual([]);
+  });
+}
+
+/**
  * A made-up language for the layout: every word of the site's own texts (locales/en.json) 40%
  * longer, at least one letter, the {placeholders} kept. Lesson texts stay as they are.
  */
