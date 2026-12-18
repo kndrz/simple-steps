@@ -23,6 +23,24 @@ forks should read **Changed** and **Removed** before pulling).
   like the step ("Ir aš moku · 8/8 …"). New strings `wayBack.site.*`; changed `wayBack.tab.*`,
   `wayBack.app.label`, `wayBack.how.*` (renumbered like the drawings). Forks: translate them, add
   `name:` where your site's tab shows another name than the address, and run `npm run lessons:check`.
+- **Less to read, a clear win (council 2026-12-18, decision 008).** A step shows one action: its
+  title, picture, text, Open key, warning and "I did it, next". The tip, both ways between the tabs
+  in full, "If you opened another app" and "Show me how to switch tabs" wait in one fold after the
+  text, closed on every visit, whose key names them ("Help: tabs and tip"; a `<details>`, so it
+  works without JavaScript). On the Open key's step "Back to this lesson" stays in sight; later
+  steps say "Do this step in the Google tab." with "Tab gone? Open Google again". Lesson 1, LT, on
+  a 390px phone: 94 → 74 visible words per step on average (step 7: 115 → 95). A lesson's first
+  page puts its Start key first, on a phone's first screen, the short version right under it. The
+  end of a lesson says "You can now: …" with the names of the skills in `teaches:` and links the
+  printable progress card (no score, streak or badge). `lessons:check`: new rule `text-budget`, a
+  hint when a step's text and warning hold more letters than `meta.textBudget` of its language
+  (lt 240, en 220; an error with `meta.textBudgetStrict: "true"`); new rule `teaches` (an error
+  without it). Try it first, a pilot: `practiceFirst: true` opens a lesson with its practice on
+  step 1 and its key says "Try it right away" (lesson 5; lesson 22's practice moved from step 6 to
+  step 1). New strings `player.extra.*`, `player.canNow`, `wayBack.site.short`,
+  `lessons.tryFirst`, `meta.textBudget`, `meta.textBudgetStrict`. Forks: translate them, set your
+  language's budget ([TRANSLATING.md](docs/TRANSLATING.md#the-sites-own-words)) and give every
+  lesson `teaches:`.
 - **Clarity round 1: four readers.** Every published lesson was read step by step as four
   beginners would read it (an Android mechanic who never used AI, an office worker at a computer, an
   iPhone at text 150 %, a reader of English as a second language): 21 MAJOR findings, all fixed in
