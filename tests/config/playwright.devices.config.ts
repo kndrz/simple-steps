@@ -16,6 +16,9 @@ export default defineConfig({
   outputDir: '../../test-results',
   fullyParallel: true,
   workers: 2,
+  // A test's own time. Playwright's 30 s ran out on a busy machine (several gates at once) for tests
+  // that walk lesson 0 or run axe a few times; tests that walk many pages set more (test.setTimeout).
+  timeout: 90_000,
   reporter: process.env.CI ? 'github' : 'list',
   use: { baseURL: `http://127.0.0.1:${port}${config.basePath}` },
   projects: [{ name: 'desktop', use: { ...devices['Desktop Chrome'] } }],

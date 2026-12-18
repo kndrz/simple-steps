@@ -212,6 +212,8 @@ test('text is at least 20px on every main screen', async ({ page }) => {
 });
 
 test('everything pressable is at least 48px tall and wide', async ({ page }) => {
+  // About 30 pages and four dialogs: on a busy machine that alone took the default 30 s.
+  test.setTimeout(60_000 + (mainScreens.length + 4) * 3_000);
   const pressable =
     '.button, .reopen, .nav-list a, .footer-links a, .lang-switch a, .brand, .choice, .cover-group a, .cover-level a, .level-title a, .zoom-link, .tick, .link-list a, .lesson-card, .who-tile, .picture-option, summary';
   let seen = 0;

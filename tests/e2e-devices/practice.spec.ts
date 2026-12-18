@@ -106,6 +106,8 @@ for (const path of [store, home, settings]) {
       await page.goto(path);
       await ready(page);
       const tasks = await tasksOf(page);
+      // One axe run per task and one at the end: on a busy machine a few took the default 30 s.
+      test.setTimeout(60_000 + (tasks.length + 1) * 10_000);
       for (const [i, task] of tasks.entries()) {
         expect(await axe(page), `task ${i + 1}`).toEqual([]);
         expect(await offView(page, task), `task ${i + 1}: what it names is on view`).toEqual([]);

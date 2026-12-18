@@ -16,6 +16,9 @@ export default defineConfig({
   fullyParallel: true,
   // The same two workers on CI and locally: one setting, so a local run behaves like the CI one.
   workers: 2,
+  // A test's own time. Playwright's 30 s ran out on a busy machine (several gates at once) for tests
+  // that walk lesson 0 or run axe a few times; tests that walk many pages set more (test.setTimeout).
+  timeout: 90_000,
   reporter: process.env.CI ? 'github' : 'list',
   use: { baseURL: `http://127.0.0.1:${port}${config.basePath}` },
   projects: [

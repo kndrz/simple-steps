@@ -14,6 +14,9 @@ export default defineConfig({
   outputDir: '../../test-results',
   // One worker, files in order: the per-IP rate limit test runs last and blocks the IP.
   workers: 1,
+  // A test's own time. Playwright's 30 s ran out on a busy machine (several gates at once) for tests
+  // that walk lesson 0 or run axe a few times; tests that walk many pages set more (test.setTimeout).
+  timeout: 90_000,
   fullyParallel: false,
   reporter: process.env.CI ? 'github' : 'list',
   use: { baseURL: `http://127.0.0.1:${port}${config.basePath}`, acceptDownloads: true },
