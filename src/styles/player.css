@@ -838,7 +838,7 @@ html.has-bottom-keys {
   /* The two top keys, 48px tall (tap targets: docs/DESIGN.md), in one row (squeeze.ts). */
   .player-bar {
     gap: var(--s-2);
-    padding-block: var(--s-2) 0;
+    padding-block: calc(var(--s-2) + var(--safe-top)) 0;
   }
   .player-bar .button {
     min-height: 2.4rem;
@@ -943,7 +943,7 @@ html.has-bottom-keys {
    readers only. */
 @media (max-width: 61.99em) and (max-height: 43.75em) {
   .player-bar {
-    padding-top: var(--s-1);
+    padding-top: calc(var(--s-1) + var(--safe-top));
   }
   /* The lesson player only: "Where do I start?" keeps its "Question 1 of 6" (it has no stones). */
   .player-head .lesson-name {
