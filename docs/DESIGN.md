@@ -766,6 +766,8 @@ page and the picture link opens the file. `min()` and `dvh` have plain fallbacks
   clock, 34px of home bar, 47px of notch sideways; measures every kind of page in every language,
   the help sheet and the bigger picture). A real iPhone stays the proof: USER-TESTING.md asks.
 
+<img src="review/safe-area-2026-12-18.webp" alt="Phone screens in dark mode, each before and after, with the iPhone's clock bar, island and home bar drawn in red over them: home as a web app from the home screen, whose header now starts below the clock; a lesson step whose top keys move below the clock and whose Back and Next keys move above the home bar; the same step held sideways, whose keys and text move out from under the notch." width="800">
+
 ## Review results (2026-12-13)
 
 | Checklist | Result |
