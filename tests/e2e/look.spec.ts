@@ -5,6 +5,7 @@
  * with its list of steps beside the short version on a laptop; and one amber key per page, the
  * marker (docs/DESIGN.md, "Three ideas"). Runs on any fork's build: it reads the layout, not words.
  */
+import { existsSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import { guideUrl } from './helpers';
 
@@ -73,4 +74,31 @@ test("a lesson's first page on a laptop: the list of steps beside the short vers
   expect(steps.x, 'the steps stand right of the short version').toBeGreaterThanOrEqual(short.x + short.width);
   expect(steps.y, 'and beside it, not under it').toBeLessThan(short.y + short.height);
   expect(steps.y + 48).toBeLessThan(LAPTOP.height);
+});
+
+test('one amber key per page: the one thing to press next', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the same on every size');
+  const amber = page.locator('.button:visible:not(.button-secondary):not(.button-careful):not([disabled])');
+  const pages = ['', 'lessons/', 'levels/', 'where/', guideUrl, `${guideUrl}2/`, `${guideUrl}done/`, 'card/', 'no-such-page/'];
+  const counts: string[] = [];
+  for (const path of pages) {
+    if (path === 'where/' && !existsSync('dist/where/index.html')) continue;
+    await page.goto(path);
+    const n = await amber.count();
+    if (n > 1) counts.push(`${path || 'home'}: ${n}`);
+  }
+  // My progress with a lesson under way (one with the same steps on every device, two seen):
+  // "Continue where you stopped" is the amber one.
+  await page.goto('progress/');
+  const started = await page
+    .locator('[data-lesson-id]')
+    .evaluateAll((rows) => rows.map((r) => (r as HTMLElement).dataset).find((d) => !d.variants && Number(d.steps) >= 2)?.lessonId);
+  test.skip(!started, 'no lesson with two steps');
+  await page.goto(`lessons/${started}/1/`);
+  await page.goto(`lessons/${started}/2/`);
+  await page.goto('progress/');
+  await expect(page.locator('[data-continue]')).toBeVisible();
+  const n = await amber.count();
+  if (n !== 1) counts.push(`progress/: ${n}`);
+  expect(counts).toEqual([]);
 });
