@@ -3,6 +3,7 @@
 # - The AI app and how to open it: see lesson 05-first-ai-question (ChatGPT without an account,
 #   https://help.openai.com/en/articles/9125172-how-can-i-use-chatgpt-without-an-account).
 # - "Kopijuoti" and "Įklijuoti" are the words Android and iOS show in Lithuanian when you hold a finger on text.
+# - Step 3: once pressed, ChatGPT's copy key shows a tick for a moment (clarity review clear-r1; confirm on the real screenshots).
 # - Steps 1 to 3 are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 #   steps 4 and 5 of a messaging app (public/media/shared/phone/); real screenshots are an option:
 #   capture/manual/07-family-message.md.
@@ -22,7 +23,7 @@ short:
   - Savais žodžiais pasakykite DI, kam skirta žinutė ir ką norite pasakyti.
   - 'Paprašykite: „Parašyk trumpą, šiltą žinutę.“'
   - Ne jūsų stilius? Parašykite „trumpiau“, „ne taip oficialiai“ arba „linksmiau“.
-  - Prieš siųsdami pataisykite savais žodžiais. Po žinute – jūsų vardas.
+  - Prieš siųsdami pataisykite savais žodžiais. Pabaigoje parašykite savo vardą.
 explain:
   diagram: flow
   parts:
@@ -44,14 +45,17 @@ steps:
       Paspauskite **Atidaryti chatgpt.com** arba atidarykite savo DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Parašykite savais žodžiais, kam žinutė ir ką norite pasakyti. Pavyzdžiui:
 
       **Parašyk trumpą, šiltą sveikinimą sesei Rasai 50-ojo gimtadienio proga. Ji mėgsta sodą.**
+
+      Paspauskite rodyklę šalia teksto laukelio.
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – parašytas prašymas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
     tip: Kuo daugiau pasakysite – kam, kokia proga, ką tas žmogus mėgsta – tuo asmeniškesnė bus žinutė.
+    warning: Nerašykite DI kitų žmonių paslapčių – ligų, skolų, šeimos bėdų. Užtenka bendrų žodžių.
   - title: Paprašykite pataisyti
     kind: do
     text: |
-      Perskaitykite, ką DI parašė. Ne jūsų stilius? Parašykite, ką keisti (1):
+      Perskaitykite, ką DI parašė. Ne jūsų stilius? Parašykite, ką keisti (1), pavyzdžiui:
 
       - **Trumpiau.**
       - **Ne taip oficialiai.**
@@ -66,7 +70,7 @@ steps:
     text: |
       Po DI atsakymu yra keli maži mygtukai. Paspauskite tą, kuriame nupiešti du lapeliai. Jis nukopijuoja visą tekstą.
 
-      Telefone galite ir palaikyti pirštą ant teksto, o tada pasirinkti **Kopijuoti**.
+      Ženklas trumpam virs varnele – tekstas nukopijuotas.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
@@ -74,7 +78,7 @@ steps:
     kind: do
     away: true
     text: |
-      Atidarykite programėlę, kuria rašote žinutes. Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**.
+      Atidarykite programėlę, kuria rašote žinutes, ir pokalbį su tuo žmogumi. Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**.
 
       Bent vieną sakinį pakeiskite savais žodžiais. Pabaigoje parašykite savo vardą.
     image:
@@ -91,7 +95,6 @@ steps:
     image:
       src: media/shared/phone/send.svg
       alt: 'Žinučių programėlė telefone, apačioje laukelyje – jūsų tekstas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas šalia laukelio.'
-    warning: Nerašykite DI kitų žmonių paslapčių – ligų, skolų, šeimos bėdų. Užtenka bendrų žodžių.
 ---
 Sveikinimas, padėka, užuojauta ar atsiprašymas. DI parašo pirmą variantą, o jūs jį pataisote.
 

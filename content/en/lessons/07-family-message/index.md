@@ -5,11 +5,12 @@
 # - Steps 1 to 3 are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 #   steps 4 and 5 of a messaging app (public/media/shared/phone/); real screenshots are an option:
 #   capture/manual/07-family-message.md.
+# - Step 3: once pressed, ChatGPT's copy key shows a tick for a moment (clarity review clear-r1; confirm on the real screenshots).
 # Translators: "Copy" and "Paste" are the words your phone shows when you hold a finger on text;
 # write them as your phone shows them. Use a first name that is common in your country.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: aaf2323ff886}
+translatedFrom: {lang: lt, source: 25db9fd6ba72}
 order: 7
 group: talk
 title: A message to family or friends with AI's help
@@ -24,7 +25,7 @@ short:
   - Tell AI who the message is for and what you want to say, in your own words.
   - 'Ask: “Write a short, warm message.”'
   - 'Not your style? Say “shorter”, “less formal” or “funnier”.'
-  - Change it in your own words before you send it. Your name is under it.
+  - Change it in your own words before you send it. Write your name at the end.
 explain:
   diagram: flow
   parts:
@@ -46,14 +47,17 @@ steps:
       Press **Open chatgpt.com**, or open your AI app as in [the first question lesson](lesson:05-first-ai-question). Write in your own words who the message is for and what you want to say. For example:
 
       **Write a short, warm greeting for my sister Anna for her 50th birthday. She likes her garden.**
+
+      Press the arrow next to the text field.
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top, with the request typed in the text field. Enlarged on the right: the round send key with the arrow is circled.'
     tip: 'The more you say, the more personal the message: who it is for, the occasion, what the person likes.'
+    warning: Do not tell AI other people's private matters, such as illness, debts or family trouble. General words are enough.
   - title: Ask for changes
     kind: do
     text: |
-      Read what AI wrote. Not your style? Write what to change (1):
+      Read what AI wrote. Not your style? Write what to change (1), for example:
 
       - **Shorter.**
       - **Less formal.**
@@ -68,7 +72,7 @@ steps:
     text: |
       Under the answer from AI there are a few small buttons. Press the one with two sheets drawn on it. It copies the whole text.
 
-      On a phone you can also hold a finger on the text and then choose **Copy**.
+      The sign turns into a tick for a moment: the text is copied.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the answer, a row of small signs. The first one, two sheets, is circled.'
@@ -76,7 +80,7 @@ steps:
     kind: do
     away: true
     text: |
-      Open the app you write messages in. Hold a finger in the text field and choose **Paste**.
+      Open the app you write messages in, and the chat with that person. Hold a finger in the text field and choose **Paste**.
 
       Change one sentence or more into your own words. Write your name at the end.
     image:
@@ -93,7 +97,6 @@ steps:
     image:
       src: media/shared/phone/send.svg
       alt: 'A messaging app on a phone with your text in the field at the bottom. Enlarged on the right: the round send key next to the field is circled.'
-    warning: Do not tell AI other people's private matters, such as illness, debts or family trouble. General words are enough.
 ---
 A greeting, a thank-you, condolences or an apology. AI writes the first version and you change it.
 
