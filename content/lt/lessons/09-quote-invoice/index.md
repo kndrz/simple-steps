@@ -38,10 +38,11 @@ country:
 steps:
   - title: Susirašykite, ką žinote
     kind: do
+    away: none
     text: |
       DI nežino nei jūsų darbo, nei kainų. Viską turite pasakyti patys.
 
-      Prieš rašydami pasižymėkite: kokie darbai, kokios medžiagos, kiek laiko užtruks, kokia kaina ir kada galite pradėti.
+      Pirmiausia pasižymėkite: kokie darbai, kokios medžiagos, kiek laiko užtruks, kokia kaina ir kada galite pradėti. Rašykite popieriuje ar telefone.
     image:
       src: media/shared/ai/notes.svg
       alt: 'Užrašų lapas su penkiomis eilutėmis: darbai, medžiagos, laikas, kaina ir data. Eilutės apibrėžtos.'
@@ -52,6 +53,8 @@ steps:
       Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę ([kaip tai padaryti](lesson:05-first-ai-question)). Teksto laukelyje parašykite viską iš eilės. Gražiai rašyti nebūtina.
 
       Pavyzdžiui: **Vonios remontas. Nuimti senas plyteles, išklijuoti 12 kvadratinių metrų naujų. Darbas kainuoja 960 eurų ir trunka 4 dienas. Plyteles perka klientas. Pradėti galiu kovo 3 dieną.**
+
+      Dar nesiųskite: prašymą pridėsite kitame žingsnyje.
     image:
       src: media/shared/chatgpt/type.svg
       alt: „ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.
@@ -60,12 +63,13 @@ steps:
   - title: Paprašykite kainos pasiūlymo
     kind: do
     text: |
-      Po savo užrašais pridėkite: **Parašyk trumpą ir aiškų kainos pasiūlymą klientui.**
+      Tame pačiame laukelyje, po savo užrašais, pridėkite: **Parašyk trumpą ir aiškų kainos pasiūlymą klientui.**
 
       Paspauskite siuntimo mygtuką – rodyklę šalia teksto laukelio. Po kelių sekundžių DI parašys tekstą.
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas tekstas. Laukelio dešinėje apibrėžtas apvalus siuntimo mygtukas su rodykle.
+    tip: Kompiuteryje klavišas „Enter“ iškart išsiunčia. Naujai eilutei kartu nuspauskite „Shift“ ir „Enter“.
   - title: Patikrinkite kiekvieną skaičių
     kind: do
     text: |
@@ -94,13 +98,15 @@ steps:
       alt: „ChatGPT“ puslapis su „ChatGPT“ parašytu tekstu. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis tekstas.
   - title: Nukopijuokite ir išsiųskite savo vardu
     kind: do
+    away: true
     text: |
       Po atsakymu paspauskite kopijavimo ženklą – du lapelius. Tada atsidarykite el. paštą arba žinutes ir tekstą įklijuokite.
 
-      Įrašykite kliento vardą, perskaitykite dar kartą ir siųskite.
+      Įrašykite kliento vardą ir viską, kas [laužtiniuose skliaustuose]. Perskaitykite dar kartą ir siųskite.
     image:
       src: media/shared/chatgpt/copy.svg
       alt: „ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Po „ChatGPT“ parašytu tekstu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.
+    tip: Kompiuteryje tekstas įklijuojamas kartu nuspaudus klavišus „Ctrl“ ir „V“.
   - title: Sąskaitai neužtenka gražaus teksto
     kind: read
     text: |

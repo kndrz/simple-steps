@@ -1,7 +1,7 @@
 ---
 id: 09-quote-invoice
 status: published
-translatedFrom: {lang: lt, source: 14ebd10c81b2}
+translatedFrom: {lang: lt, source: 15ca8ca9e4d1}
 countryChecked: [short 5, step 7 tip]
 order: 9
 group: work
@@ -38,10 +38,11 @@ country:
 steps:
   - title: Note down what you know
     kind: do
+    away: none
     text: |
       AI does not know your work or your prices. You have to tell it everything.
 
-      Before you write, note down: the work, the materials, how long it takes, the price, and when you can start.
+      First, note down: the work, the materials, how long it takes, the price, and when you can start. Use paper or your phone.
     image:
       src: media/shared/ai/notes.svg
       alt: 'A notepad with five lines: the work, the materials, the time, the price and the date. The lines are circled.'
@@ -52,6 +53,8 @@ steps:
       Press **Open chatgpt.com**, or open another AI app ([how to do that](lesson:05-first-ai-question)). Write everything in the text field, one thing after another. It does not have to be neat.
 
       For example: **Bathroom repair. Remove the old tiles, lay 12 square metres of new ones. My work costs 960 and takes 4 days. The client buys the tiles. I can start on 3 March.**
+
+      Do not send it yet: you add the request in the next step.
     image:
       src: media/shared/chatgpt/type.svg
       alt: The ChatGPT page, chatgpt.com in the address bar. Several lines of notes in the grown text field, which is circled. The microphone sign is at its bottom right, next to the round send key.
@@ -60,12 +63,13 @@ steps:
   - title: Ask for a price quote
     kind: do
     text: |
-      Under your notes, add: **Write a short, clear price quote for a client.**
+      In the same field, under your notes, add: **Write a short, clear price quote for a client.**
 
       Press the send key, the arrow next to the text field. After a few seconds AI writes the text.
     image:
       src: media/shared/chatgpt/send.svg
       alt: The ChatGPT page with text typed in the text field. At the right end of the field, the round send key with the arrow is circled.
+    tip: On a computer, the Enter key sends at once. For a new line, press Shift and Enter together.
   - title: Check every number
     kind: do
     text: |
@@ -94,13 +98,15 @@ steps:
       alt: The ChatGPT page with the text written by ChatGPT. Under it the number 1 marks a short request, and the number 2 marks the new, shorter text.
   - title: Copy it and send it in your own name
     kind: do
+    away: true
     text: |
       Under the answer, press the copy sign, two small sheets. Then open your email or your messages and paste the text.
 
-      Add the client's name, read it once more and send it.
+      Fill in the client's name and anything in [square brackets]. Read it once more and send it.
     image:
       src: media/shared/chatgpt/copy.svg
       alt: The ChatGPT page, chatgpt.com in the address bar. Under the text written by ChatGPT, a row of small signs. The first one, two sheets, is circled.
+    tip: On a computer you paste text by pressing the keys Ctrl and V together.
   - title: An invoice needs more than good text
     kind: read
     text: |
@@ -110,7 +116,7 @@ steps:
     image:
       src: media/shared/ai/ask-expert.svg
       alt: A document with a question mark. An arrow points to a person at a desk who answers the question.
-    tip: Questions about invoices and taxes? Ask an accountant or the tax office. Its phone number is on its official website.
+    tip: Questions about invoices and taxes? Ask an accountant or the tax office. The tax office's phone number is on its official website.
 ---
 You calculate the price. AI only turns your notes into a clear text.
 
