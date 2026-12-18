@@ -43,7 +43,7 @@ try:
         search-box: Tas laukelis irgi tinka. Čia naudokite adreso eilutę pačiame viršuje. Ji yra kiekvienoje naršyklėje.
       feedback:
         right: Adreso eilutė paruošta. Dabar galite rašyti.
-        again: Adreso eilutė – ilga juosta pačiame viršuje, šalia rodyklės.
+        again: Šiame ekrane adreso eilutė – ilga juosta pačiame viršuje, šalia rodyklės.
         hint: Tai juosta viršuje, kurioje parašyta search.example.
     - do: type
       target: address
@@ -87,7 +87,7 @@ check:
     answers:
       - text: Paspaudžiu „Enter“.
         right: true
-        why: Telefone tai klavišas su rodykle arba didinamuoju stiklu.
+        why: Telefone tai klavišas su rodykle, didinamuoju stiklu arba žodžiu.
       - text: Laukiu. Rezultatai atsiras patys.
         why: Kol nepaspausite „Enter“, niekas neįvyks.
   - question: Receptas ne toks, kokio norėjote. Kaip grįžti į sąrašą?
@@ -95,8 +95,8 @@ check:
       src: media/shared/search/recipe-page.svg
       alt: Recepto puslapis su pavadinimu, puodo paveikslėliu ir trimis sunumeruotomis eilutėmis. Viršuje kairėje rodyklės, po to adreso eilutė.
     answers:
-      - text: Paspaudžiu „Atgal“ – rodyklę viršuje kairėje.
+      - text: Grįžtu vienu puslapiu atgal.
         right: true
-        why: Rezultatų sąrašas vis dar ten.
+        why: Rezultatų sąrašas vis dar ten. Kompiuteryje paspauskite ←, „iPhone“ telefone – ‹ apačioje kairėje. „Android“ telefone perbraukite nuo kairiojo ar dešiniojo krašto.
       - text: Uždarau naršyklę.
-        why: Nereikia. „Atgal“ grąžina į sąrašą vienu paspaudimu.
+        why: Nereikia. Užtenka grįžti vienu puslapiu atgal.

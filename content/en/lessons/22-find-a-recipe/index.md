@@ -4,9 +4,14 @@
 # mark paid results with a word of their own: "Sponsored" (Google) or "Ad" (Bing, DuckDuckGo).
 # Translating: use the words the search pages of your language put on an ad (short version line 3,
 # step 4, practice.yaml). Every picture is a drawing shared by all languages (media/shared/search/).
+# The cookie window (short version, step 7): Google shows it to a browser not signed in to Google (in the
+# EU): "Before you continue to Google", buttons "Reject all" / "Accept all" (live google.com, hl=en, 2026-12-18).
+# Translating: use the words Google shows in your language, or drop the line where no such window shows.
+# The back button (step 5): on a computer ← at the top left; Safari on an iPhone ‹ at the bottom left;
+# Chrome on an Android phone has none of its own: the phone's back (swipe in from an edge, or its Back key).
 id: 22-find-a-recipe
 status: published
-translatedFrom: {lang: lt, source: 2efa63a46b7c, practice: 805013634a97}
+translatedFrom: {lang: lt, source: 5c05b9415d44, practice: 0e90e2df9f8d}
 order: 22
 group: internet
 title: Find a recipe on the internet
@@ -16,10 +21,10 @@ recipe: how-to
 level: everyday
 teaches: [web-search]
 short:
-  - Press **Open google.com** below, then the address bar of the new tab.
-  - Type what you want, for example **soup recipe**, and press Enter.
+  - Press **Open google.com** below. A window about cookies opens first? Press **Reject all**.
+  - Press the address bar of the new tab. Type what you want, for example **soup recipe**, and press Enter.
   - Results that say **Sponsored** or **Ad** are ads. Someone paid to put them first. Skip them.
-  - Press the title of a result to open it. **Back** takes you to the list again.
+  - 'Press the title of a result to open it. Back to the list: in the browser, press ← or ‹. On an Android phone, swipe in from the left or right edge of the screen.'
 open: https://www.google.com
 explain:
   image: media/shared/explain/market-stalls.svg
@@ -35,7 +40,7 @@ steps:
     text: |
       The browser is the app you open websites with. On a phone it may be called Chrome, Safari or Samsung Internet. On a computer, Chrome, Edge or Safari.
 
-      You open the browser by pressing its icon once. On a computer it is often on the bar at the bottom of the screen.
+      You are reading this lesson in a browser right now. You open the browser by pressing its icon once. On a computer it is often on the bar at the bottom of the screen.
     image:
       src: media/shared/search/open-browser.svg
       alt: A phone's home screen with rows of app icons. The icon of the browser, a globe, is circled.
@@ -53,7 +58,7 @@ steps:
     text: |
       In the address bar you type what you look for, in plain words. For example: **soup recipe** (1).
 
-      Then you press the Enter key (2). On a phone it is the key with an arrow or a magnifying glass, bottom right.
+      Then you press the Enter key (2). On a phone it is the key at the bottom right: with an arrow, a magnifying glass or a word.
     image:
       src: media/shared/search/type.svg
       alt: 'A browser window and a keyboard under it. Number 1: words typed in the address bar. Number 2: the Enter key with its bent arrow.'
@@ -72,7 +77,9 @@ steps:
     text: |
       When you press the title of a result, its page opens.
 
-      Not what you wanted? Go back to the list: in the browser, press the arrow that points left (←). On an Android phone, swipe in from the edge of the screen instead. The list of results is still there, so you can try the next one.
+      Not what you wanted? Go back to the list. On a computer, press the arrow that points left (←) at the top left of the browser. On an iPhone, press ‹ at the bottom left. On an Android phone, swipe in from the left or right edge, or press the phone's Back key.
+
+      The list of results is still there, so you can try the next one.
     image:
       src: media/shared/search/recipe.svg
       alt: A recipe page with a title, a picture of a pot and three numbered lines. The Back arrow at the top left is circled.
@@ -80,8 +87,6 @@ steps:
     kind: do
     text: |
       This search page is our own, made to practise on. Do what you just read about: press the address bar, type, open a recipe.
-
-      Nothing you type there leaves this page.
   - title: Do it for real
     kind: do
     open: https://www.google.com
@@ -89,10 +94,11 @@ steps:
       Now do the same in a real search. Press **Open google.com**: it opens in a new tab.
 
       - In the new tab, press the address bar (1).
-      - Type a recipe you would like to cook tonight.
+      - Type what you would like to cook tonight, and press Enter.
       - Skip the results that say **Sponsored** or **Ad** (2).
       - Open two recipes and choose the one you like more.
     image:
       src: media/shared/search/for-real.svg
       alt: A phone with a list of search results, its top part enlarged beside it. 1 is the address bar, circled. 2 is the dark label of the first result, which has a red cross.
+    tip: A window “Before you continue to Google” opens first? Press **Reject all**. The search works the same.
 ---
