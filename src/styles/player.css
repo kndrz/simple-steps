@@ -449,7 +449,7 @@ html.has-bottom-keys {
   max-width: var(--measure);
 }
 .player-head > .way-back,
-.player-body > .way-back {
+.step-extra-body > .way-back {
   padding-inline-start: var(--s-3);
   border-inline-start: 0.3rem solid var(--line-strong);
 }
@@ -466,6 +466,36 @@ html.has-bottom-keys {
   height: 1.3em;
   margin-inline: 0.1em;
   vertical-align: -0.3em;
+}
+
+/* ---- "Help: tabs and tip" (src/components/StepExtra.astro): what a step says besides its one
+   action, under one plain key after the text. Closed on every visit; the key names what is inside
+   and stays down while it is open, its arrow turned up. One level: inside it, "Show me how to
+   switch tabs" opens a sheet over the step (with JavaScript), not another fold. ---- */
+.step-extra {
+  margin: 0 0 var(--s-4);
+}
+.step-extra > summary {
+  list-style: none;
+  justify-content: flex-start;
+  text-align: start;
+}
+.step-extra > summary::-webkit-details-marker {
+  display: none;
+}
+.step-extra[open] > summary {
+  transform: translateY(var(--edge));
+  box-shadow: 0 0 0 var(--_line);
+  background: var(--_bg-press);
+}
+.step-extra[open] .step-extra-chevron {
+  transform: rotate(180deg);
+}
+.step-extra-body {
+  margin-top: var(--s-4);
+}
+.step-extra-body > :last-child {
+  margin-bottom: 0;
 }
 
 /* ---- "Show me how to switch tabs" (src/components/WayBackHow.astro): the drawing of the way back

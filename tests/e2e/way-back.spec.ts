@@ -2,12 +2,14 @@
  * Between the lesson and the site (docs/LESSONS.md "Doing it on the same device", docs/DESIGN.md
  * "Lesson player"). The "Open …" key opens the website in a new tab; on a phone, Back on its first
  * page closes that tab, so Back is never a way back. Every step that goes on in that tab is read
- * here and done there, so its first line, under its title, says both ways by the tabs, with the
- * site's name: "Switch to the Google tab: press ⧉ and choose it. Come back the same way: choose
- * this lesson." It ends with "Tab gone? Open Google again": the key's address, in a new tab.
- * (src/components/WayBack.astro, src/lib/come-back.ts › wayBackLines). A step that involves another
- * app says first what to do, then "If you opened another app: …". "Show me how to switch tabs"
- * opens the drawing of the way over the step: the lesson's address stays.
+ * here and done there, so its first line, under its title, names that tab: "Do this step in the
+ * Google tab." It ends with "Tab gone? Open Google again": the key's address, in a new tab. Both
+ * ways by the tabs in full, with the site's name ("Switch to the Google tab: press ⧉ and choose it.
+ * Come back the same way: choose this lesson."), wait in the step's "Help" fold after its text
+ * (src/components/WayBack.astro, StepExtra.astro, src/lib/come-back.ts › wayBackLines). A step that
+ * involves another app says first what to do, then, in that fold, "If you opened another app: …".
+ * "Show me how to switch tabs" (in the fold too) opens the drawing of the way over the step: the
+ * lesson's address stays.
  * On a "Try it" step the Open key comes once the practice is finished, in sight under "Practice
  * finished", and it is the amber key until it is pressed. The tab's name starts with the site's
  * name and the step, so the learner can find the lesson's tab among the others.
@@ -19,13 +21,15 @@ import { parse } from 'yaml';
 import { wayBackLines } from '../../src/lib/come-back';
 import type { Lesson } from '../../src/lib/schema';
 import { doFirst, ready, tasksOf } from './practice-helpers';
-import { agents, builtPages, config, shownWays, standIn, t } from './helpers';
+import { agents, builtPages, config, openExtra, shownWays, standIn, t } from './helpers';
 
 const others = (config.locales as string[]).filter((l) => l !== config.defaultLocale);
 const ownLanguage = (p: string) => !others.some((o) => p.startsWith(`${o}/`));
 const html = (p: string) => readFileSync(`dist/${p}index.html`, 'utf8');
-/** A line under a step's title (not the one under the Open key, which has the class open-back too). */
+/** A line with the ways in full, in a step's "Help" fold (not the one under the Open key, which has the class open-back too, nor the short one under the title). */
 const lineOf = (kind: string) => new RegExp(`<p class="way-back" [^>]*data-way-back="${kind}"`);
+/** The step's "Help" fold, as built: the last part of the step's body before the tick (or Back / Next). */
+const foldOf = (page: string) => page.split('<details class="step-extra"')[1]?.split(/<div class="tick"|<nav class="player-nav"/)[0];
 const steps = () => builtPages().filter((p) => ownLanguage(p) && /^lessons\/[^/]+\/\d+\/$/.test(p));
 
 /** A step with the Open key on its first screen whose next step goes on in the opened tab. */
@@ -64,7 +68,7 @@ function lessonOf(p: string): Lesson['steps'] | undefined {
   }
 }
 
-test("every step after an Open key that goes on in the site's tab says first how to switch to that tab and back to the lesson", () => {
+test("every step after an Open key that goes on in the site's tab names that tab first, and has both ways in its fold", () => {
   test.skip(test.info().project.name !== 'phone', 'reads the built pages once');
   const checked: string[] = [];
   const misses: string[] = [];
@@ -77,7 +81,12 @@ test("every step after an Open key that goes on in the site's tab says first how
     const head = page.split('class="player-body"')[0] ?? '';
     // The first line under the step's title, before the picture: the site's tab, by its name.
     const first = head.match(
-      /<\/h1>\s*<p class="way-back" [^>]*data-way-back="site"[^>]*data-site="([^"]*)"(?:[^>]*data-family="([^"]*)")?[^>]*>([\s\S]*?)<\/p>/,
+      /<\/h1>\s*<p class="way-back way-back-short" [^>]*data-way-back="site"[^>]*data-site="([^"]*)"[^>]*>([\s\S]*?)<\/p>/,
+    );
+    // Both ways in full, in the "Help" fold after the step's text.
+    const fold = foldOf(page.split('class="player-body"')[1] ?? '') ?? '';
+    const full = fold.match(
+      /<p class="way-back" [^>]*data-way-back="site"[^>]*data-site="([^"]*)"(?:[^>]*data-family="([^"]*)")?[^>]*>([\s\S]*?)<\/p>/,
     );
     if (want?.site === undefined) {
       if (lineOf('site').test(page)) misses.push(`${p}: a site's line on a step that does not go on in its tab`);
@@ -85,7 +94,11 @@ test("every step after an Open key that goes on in the site's tab says first how
     }
     checked.push(p);
     if (!first) {
-      misses.push(`${p}: no "${t('wayBack.site.label', { site: want.site })}" line right under the title`);
+      misses.push(`${p}: no "${t('wayBack.site.short', { site: want.site })}" line right under the title`);
+      continue;
+    }
+    if (!full) {
+      misses.push(`${p}: no "${t('wayBack.site.label', { site: want.site })}" line in the step's "Help" fold`);
       continue;
     }
     const plain = (text: string) =>
@@ -93,18 +106,21 @@ test("every step after an Open key that goes on in the site's tab says first how
         .replace(/\{icon\}/g, '')
         .replace(/\s+/g, ' ')
         .trim();
-    const words = plain(first[3]!);
-    if (decode(first[1]!) !== want.site || !words.startsWith(t('wayBack.site.label', { site: want.site }))) {
+    if (decode(first[1]!) !== want.site || !plain(first[2]!).startsWith(t('wayBack.site.short', { site: want.site }))) {
       misses.push(`${p}: the line names "${first[1]}", not the site of its Open key, "${want.site}"`);
+    }
+    const words = plain(full[3]!);
+    if (decode(full[1]!) !== want.site || !words.startsWith(t('wayBack.site.label', { site: want.site }))) {
+      misses.push(`${p}: the fold's line names "${full[1]}", not the site of its Open key, "${want.site}"`);
     }
     // Both ways for every device (the page shows the reader's; a lesson for computers only, the
     // computer's): to the site's tab, then back to this lesson, in the locale's words
     // (way-back.test.ts holds them to name the lesson).
-    for (const f of first[2] ? [first[2]] : ['any', ...Object.keys(agents)]) {
+    for (const f of full[2] ? [full[2]] : ['any', ...Object.keys(agents)]) {
       if (!words.includes(plain(t(`wayBack.site.${f}`, { site: want.site })))) misses.push(`${p}: no ${f} way in "${words}"`);
     }
     // The tab is gone (Back closed it): the line ends with a link that opens the key's site again, in a new tab.
-    const reopen = first[3]!.match(/<a class="reopen" href="([^"]*)" target="([^"]*)"[^>]*>([\s\S]*?)<\/a>\s*$/);
+    const reopen = first[2]!.match(/<a class="reopen" href="([^"]*)" target="([^"]*)"[^>]*>([\s\S]*?)<\/a>\s*$/);
     if (!reopen) misses.push(`${p}: the line does not end with "${t('wayBack.site.reopen', { site: want.site })}"`);
     else {
       if (decode(reopen[1]!) !== want.url) misses.push(`${p}: "open again" goes to ${reopen[1]}, not the Open key's ${want.url}`);
@@ -144,22 +160,26 @@ test('open, two pages further in the new tab, back to the lesson: its next step 
     await site.goBack();
     expect(site.url(), family).toBe(opened);
     expect(await site.goBack(), `${family}: Back in the new tab has nowhere further to go`).toBeNull();
-    // The way that works: the lesson's own tab. Its next step says it under the title.
+    // The way that works: the lesson's own tab. Its next step names the site's tab under the title.
     await page.bringToFront();
     await page.locator('.player-nav a[rel="next"]').click();
     await expect(page).toHaveURL(new RegExp(`${found!.next}$`));
     const line = page.locator('.player-head > h1 + [data-way-back="site"]');
     await expect(line, family).toBeVisible();
-    // The page's script shows this device's words (src/scripts/open-link.ts).
-    await expect(line.locator(`[data-for="${family}"]`), family).toBeVisible();
     const name = (await line.getAttribute('data-site'))!;
-    await expect(line.locator('strong')).toHaveText(t('wayBack.site.label', { site: name }));
-    expect(await shownWays(page, '.player-head > [data-way-back="site"]'), family).toEqual([
-      { device: family, words: written(`wayBack.site.${family}`, family, name) },
-    ]);
+    await expect(line.locator('strong')).toHaveText(t('wayBack.site.short', { site: name }));
     // Above the picture and the text: read before the learner goes to the other tab.
     const box = (await line.boundingBox())!;
     expect(box.y + box.height, family).toBeLessThanOrEqual((await page.locator('.step-text').boundingBox())!.y + 1);
+    // Both ways, in the step's "Help" fold: the page's script shows this device's words (src/scripts/open-link.ts).
+    const both = page.locator('[data-step-extra] [data-way-back="site"]');
+    await expect(both, family).toBeHidden();
+    await openExtra(page);
+    await expect(both.locator(`[data-for="${family}"]`), family).toBeVisible();
+    await expect(both.locator('strong')).toHaveText(t('wayBack.site.label', { site: name }));
+    expect(await shownWays(page, '[data-step-extra] [data-way-back="site"]'), family).toEqual([
+      { device: family, words: written(`wayBack.site.${family}`, family, name) },
+    ]);
     // Back on the site's first page closed its tab (a phone does): "Tab gone? Open … again" opens it once more.
     await site.close();
     const again = line.getByRole('link', { name: t('wayBack.site.reopen', { site: name }) });
@@ -176,17 +196,18 @@ test('open, two pages further in the new tab, back to the lesson: its next step 
   }
 });
 
-test('a step that involves another app says what to do first, then "If you opened another app: …"', async ({ browser }, info) => {
+test('a step that involves another app says what to do first, then, in its "Help" fold, "If you opened another app: …"', async ({
+  browser,
+}, info) => {
   test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
   const all = steps().filter((p) => lineOf('app').test(html(p)));
   test.skip(all.length === 0, 'no step involves another app');
-  // On every such step: right after the step's text, never above it; its first words are the condition.
+  // On every such step: in the fold after the step's text, never above it; its first words are the condition.
   for (const p of all) {
     const body = html(p).split('class="player-body"')[1] ?? '';
-    expect(body, p).toMatch(
-      new RegExp(
-        `^[^]*?<div class="step-text"[^]*?</div>\\s*<p class="way-back" [^>]*data-way-back="app"[^>]*>\\s*<strong>${t('wayBack.app.label')}</strong>`,
-      ),
+    expect(body.split('<details class="step-extra"')[0], p).not.toMatch(lineOf('app'));
+    expect(foldOf(body), p).toMatch(
+      new RegExp(`<p class="way-back" [^>]*data-way-back="app"[^>]*>\\s*<strong>${t('wayBack.app.label')}</strong>`),
     );
     expect(html(p).split('class="player-body"')[0], p).not.toMatch(lineOf('app'));
   }
@@ -196,10 +217,12 @@ test('a step that involves another app says what to do first, then "If you opene
     const context = await browser.newContext({ userAgent });
     const page = await context.newPage();
     await page.goto(notice ?? all[0]!);
-    const line = page.locator('.player-body > .step-text + [data-way-back="app"]');
+    const line = page.locator('[data-step-extra] [data-way-back="app"]');
+    await expect(line, family).toBeHidden();
+    await openExtra(page);
     await expect(line.locator('strong'), family).toHaveText(t('wayBack.app.label'));
     await expect(line.locator(`[data-for="${family}"]`), family).toBeVisible();
-    expect(await shownWays(page, '.player-body > [data-way-back="app"]'), family).toEqual([
+    expect(await shownWays(page, '[data-step-extra] [data-way-back="app"]'), family).toEqual([
       { device: family, words: written(`wayBack.app.${family}`, family) },
     ]);
     if (notice) await expect(page.locator('.player-head > h1 + [data-way-back="site"]'), family).toBeVisible();
@@ -213,6 +236,7 @@ test('"Show me how to switch tabs" opens over the step, the drawing for this dev
   await page.goto(step!);
   const lesson = page.url();
   const key = page.getByRole('button', { name: t('wayBack.how.open') });
+  await openExtra(page);
   await key.click();
   const panel = page.getByRole('dialog', { name: t('wayBack.how.title') });
   await expect(panel).toBeVisible();
@@ -241,6 +265,7 @@ test('without JavaScript, "Show me how" opens under its key with every device\'s
   const page = await context.newPage();
   await page.goto(step!);
   const lesson = page.url();
+  await openExtra(page);
   await page.locator('details[data-way-back-how] > summary').click();
   const ways = page.locator('details[data-way-back-how] .way-back-device');
   await expect(ways).toHaveCount(Object.keys(agents).length);

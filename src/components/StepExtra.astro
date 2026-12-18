@@ -1,0 +1,35 @@
+---
+/**
+ * "Help: tabs and tip" (docs/DESIGN.md, "Lesson player"): what a step says besides its one action,
+ * folded under one plain key after the step's text, closed until the learner opens it. A step
+ * shows its title, its picture, its text, its Open key, its warning and "I did it, next"; the rest
+ * waits here: both ways between the tabs in full (the line under the title says only which tab,
+ * with "Tab gone? Open … again"), "If you opened another app: …", "Show me how to switch tabs" and
+ * the tip. The key names what is inside (locales › player.extra), so nobody has to open it to find
+ * out. A <details>: it opens and closes without JavaScript, by keyboard too, and everything in it
+ * is in the page (screen readers, find in page, the print sheet has its own copy of the tip).
+ */
+import ChevronDown from '@lucide/astro/icons/chevron-down';
+import LifeBuoy from '@lucide/astro/icons/life-buoy';
+import { makeT } from '../lib/i18n';
+
+interface Props {
+  lang: string;
+  /** The language of the key's words when the lesson is shown in another language (a fallback). */
+  labelLang?: string;
+  /** What is inside, in the order it stands there. */
+  parts: ('tabs' | 'app' | 'tip')[];
+}
+const { lang, labelLang, parts } = Astro.props;
+const t = makeT(lang);
+/** "tabs and tip": the language's own way to list a few things (src/lib/i18n.ts › deviceList joins with "or"). */
+const names = new Intl.ListFormat(lang, { type: 'conjunction' }).format(parts.map((p) => t(`player.extra.${p}`)));
+---
+<details class="step-extra" data-step-extra={parts.join(' ')}>
+  <summary class="button button-secondary" lang={labelLang}>
+    <LifeBuoy class="icon" /><span>{t('player.extra.summary', { parts: names })}</span><ChevronDown class="icon step-extra-chevron" />
+  </summary>
+  <div class="step-extra-body">
+    <slot />
+  </div>
+</details>

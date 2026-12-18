@@ -149,7 +149,13 @@
     "zoomTitle": "Padidintas paveikslėlis",
     "zoomBigger": "Didesnis",
     "zoomSmaller": "Mažesnis",
-    "zoomClose": "Užverti paveikslėlį"
+    "zoomClose": "Užverti paveikslėlį",
+    "extra": {
+      "summary": "Pagalba: {parts}",
+      "tabs": "skirtukai",
+      "app": "kita programėlė",
+      "tip": "patarimas"
+    }
   },
   "comeBack": {
     "title": "Darote tai šiame telefone ar kompiuteryje?",
@@ -176,6 +182,7 @@
       "android": "paspauskite {icon} ir pasirinkite jį. Grįžkite taip pat – pasirinkite šią pamoką.",
       "iphone": "paspauskite {icon}, „Visi skirtukai“ ir jį. Grįžkite taip pat – į šią pamoką.",
       "computer": "paspauskite jį lango viršuje. Grįžkite taip pat – paspauskite šios pamokos skirtuką.",
+      "short": "Šį žingsnį darykite „{site}“ skirtuke.",
       "reopen": "Skirtuko nebėra? Atidaryti „{site}“ dar kartą"
     },
     "app": {

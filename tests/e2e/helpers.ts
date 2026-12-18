@@ -152,3 +152,14 @@ export async function shownWays(page: Page, selector: string) {
       })),
   );
 }
+
+/**
+ * Open the step's "Help: tabs and tip" fold (src/components/StepExtra.astro), as a learner does:
+ * the full way between the tabs, "If you opened another app", "Show me how to switch tabs" and the
+ * tip wait in it, closed.
+ */
+export async function openExtra(page: Page) {
+  const fold = page.locator('details[data-step-extra]');
+  if ((await fold.count()) === 0 || (await fold.getAttribute('open')) !== null) return;
+  await fold.locator('> summary').click();
+}

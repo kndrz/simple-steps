@@ -149,7 +149,13 @@
     "zoomTitle": "The picture, bigger",
     "zoomBigger": "Bigger",
     "zoomSmaller": "Smaller",
-    "zoomClose": "Close the picture"
+    "zoomClose": "Close the picture",
+    "extra": {
+      "summary": "Help: {parts}",
+      "tabs": "tabs",
+      "app": "another app",
+      "tip": "tip"
+    }
   },
   "comeBack": {
     "title": "Doing it on this phone or computer?",
@@ -176,6 +182,7 @@
       "android": "press {icon} and choose it. Come back the same way: choose this lesson.",
       "iphone": "press {icon}, “All Tabs”, and choose it. Come back the same way: choose this lesson.",
       "computer": "press its tab at the top of the window. Come back the same way: press this lesson's tab.",
+      "short": "Do this step in the {site} tab.",
       "reopen": "Tab gone? Open {site} again"
     },
     "app": {

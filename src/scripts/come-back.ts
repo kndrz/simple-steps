@@ -49,6 +49,9 @@ export function initComeBack(root: ParentNode = document) {
     // No dialog in this browser: the panel opens where it stands, under the step's text.
     const details = root.querySelector<HTMLDetailsElement>('details[data-way-back-how]');
     if (!details) return;
+    // It waits in the step's "Help" fold (src/components/StepExtra.astro): open that first.
+    const fold = details.parentElement?.closest<HTMLDetailsElement>('details[data-step-extra]');
+    if (fold) fold.open = true;
     details.open = true;
     details.scrollIntoView({ block: 'start' });
     details.querySelector('summary')?.focus({ preventScroll: true });

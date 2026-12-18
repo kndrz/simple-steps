@@ -21,6 +21,8 @@ export function familyOf(userAgent: string): BackFamily {
 /** Show the words of `family` in every way back that does not know its device yet. */
 export function showWayBack(root: ParentNode, family: BackFamily) {
   for (const line of root.querySelectorAll<HTMLElement>('[data-way-back]:not([data-family])')) {
+    // The short line under a step's title names the tab only: it has no device's words.
+    if (line.hasAttribute('data-short')) continue;
     for (const words of line.querySelectorAll<HTMLElement>(':scope > [data-for]')) words.hidden = words.dataset.for !== family;
     // A line with nothing for this device stays out of sight.
     line.hidden = !line.querySelector(':scope > [data-for]:not([hidden])');

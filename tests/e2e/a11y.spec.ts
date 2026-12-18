@@ -14,6 +14,7 @@ import {
   guide,
   guideStepWith,
   guideUrl,
+  openExtra,
   scrollsSideways,
   switchedOffLessons,
   t,
@@ -142,9 +143,18 @@ for (const colorScheme of ['light', 'dark'] as const) {
       });
     }
 
+    test('the step\'s "Help" fold open', async ({ page }) => {
+      test.skip(!wayBack, 'no step goes on in an opened tab');
+      await page.goto(wayBack!);
+      await openExtra(page);
+      await expect(page.locator('details[data-step-extra] > .step-extra-body')).toBeVisible();
+      expect(await axe(page)).toEqual([]);
+    });
+
     test('"Show me how to switch tabs" open', async ({ page }) => {
       test.skip(!wayBack, 'no step goes on in an opened tab');
       await page.goto(wayBack!);
+      await openExtra(page);
       await page.getByRole('button', { name: t('wayBack.how.open') }).click();
       await expect(page.getByRole('dialog', { name: t('wayBack.how.title') })).toBeVisible();
       expect(await axe(page)).toEqual([]);
@@ -426,6 +436,7 @@ test('text twice as big: the open explanation and "Show me how" are not cut off'
     if (!path) continue;
     await page.goto(path);
     if (phone) await page.evaluate(() => (document.documentElement.style.fontSize = '250%'));
+    if (key === 'wayBack.how') await openExtra(page);
     await page.getByRole('button', { name: t(`${key}.open`) }).click();
     const dialog = page.getByRole('dialog', { name: t(`${key}.title`) });
     await expect(dialog).toBeVisible();
