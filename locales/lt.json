@@ -14,7 +14,9 @@
     "sameWords": "sms",
     "touchWords": "palaikykite pirštą, palaikyti pirštą, pirštu, perbrauk*, fotoaparat*",
     "computerWords": "kompiuter*, pele, pelės, ctrl",
-    "hardWords": "jungiatės = prisijungiate, jungiasi = prisijungia"
+    "hardWords": "jungiatės = prisijungiate, jungiasi = prisijungia",
+    "textBudget": "240",
+    "textBudgetStrict": "false"
   },
   "nav": {
     "skip": "Pereiti prie pagrindinės dalies",

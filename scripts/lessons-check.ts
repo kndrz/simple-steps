@@ -36,6 +36,7 @@ import {
   positionWordsOf,
   hintWordsOf,
   rawHtml,
+  textBudgetOf,
   unverifiedAllowed,
   type CheckContext,
   type Issue,
@@ -273,6 +274,7 @@ export function checkContent(
     positionWords: (lang) => positionWordsOf(localeMeta(root, lang)),
     openWords: (lang) => openWordsOf(localeFile(root, lang)),
     hintWords: (lang) => hintWordsOf(localeMeta(root, lang)),
+    textBudget: (lang) => textBudgetOf(localeMeta(root, lang)),
   };
   const budgetSeen = new Set<string>();
   for (const l of all) {

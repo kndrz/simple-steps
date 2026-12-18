@@ -43,6 +43,34 @@ export interface CheckContext {
   openWords?(lang: string): OpenWords | undefined;
   /** The optional word lists of `lang` (meta.touchWords, meta.computerWords, meta.hardWords); left out: not checked. */
   hintWords?(lang: string): HintWords;
+  /** How many letters a step of `lang` shows in sight (meta.textBudget, meta.textBudgetStrict; textBudgetOf); left out: not checked. */
+  textBudget?(lang: string): TextBudget | undefined;
+}
+
+/**
+ * What a step may show in sight, by letters, in one language (docs/LESSONS.md, "Less to read"): its
+ * text and its warning. The tip waits folded under "Help" and does not count; neither do the
+ * site's own lines. Letters, not words: Lithuanian says in about 30% fewer words what English says
+ * (DRIFT). locales/<lang>.json › meta.textBudget, a whole number written as text ("240"), set from
+ * that language's own steps (the median in-sight step of 2026-12-18: lt 244, en 223). A hint while
+ * the Clarity loop trims the steps to it; meta.textBudgetStrict "true" makes it an error, which
+ * stops the build of a published lesson over it.
+ */
+export interface TextBudget {
+  letters: number;
+  strict: boolean;
+}
+
+/** The text budget a locale file's meta sets, or undefined when it sets none (or not a whole number above 0). */
+export function textBudgetOf(meta: Record<string, unknown> | undefined): TextBudget | undefined {
+  const value = typeof meta?.textBudget === 'string' ? meta.textBudget.trim() : '';
+  if (!/^\d+$/.test(value) || Number(value) === 0) return undefined;
+  return { letters: Number(value), strict: meta?.textBudgetStrict === 'true' };
+}
+
+/** The letters a step shows in sight: its text and its warning (TextBudget). */
+export function lettersInSight(step: Pick<Step, 'text' | 'warning'>): number {
+  return countLetters(step.text) + countLetters(step.warning);
 }
 
 /**
@@ -217,7 +245,8 @@ export const REVIEW_MONTHS = 6;
 
 /**
  * Plain-language limits (hints, not errors). `readWords`: a step to read (kind: read) with its tip
- * and warning; it has no action to break the reading, so it holds one idea.
+ * and warning; it has no action to break the reading, so it holds one idea. What a step shows in
+ * sight has a budget per language, in letters (TextBudget, rule `text-budget`).
  */
 export const READABILITY = { sentenceWords: 20, stepWords: 80, altChars: 200, readWords: 100 };
 
@@ -459,6 +488,16 @@ export function localeMetaProblems(
       `meta.letters is "${typeof meta?.letters === 'string' ? meta.letters : ''}": write the language's alphabet in small letters, each once (English: "abcdefghijklmnopqrstuvwxyz")`,
     );
   }
+  if (meta?.textBudget !== undefined && !textBudgetOf(meta)) {
+    problems.push(
+      `meta.textBudget is "${String(meta.textBudget)}": write how many letters a step may show in sight, a whole number as text ("240"), from your language's own steps (docs/TRANSLATING.md#the-sites-own-words)`,
+    );
+  }
+  if (meta?.textBudgetStrict !== undefined && meta.textBudgetStrict !== 'true' && meta.textBudgetStrict !== 'false') {
+    problems.push(
+      `meta.textBudgetStrict is "${String(meta.textBudgetStrict)}": "true" (a step over meta.textBudget is an error) or "false" (a hint)`,
+    );
+  }
   const translated = copy && baseLang(copy.lang) !== baseLang(copy.template);
   const same = new Set(metaWordList(meta?.[SAME_WORDS]));
   for (const [key, what] of Object.entries(META_WORDS) as [MetaWordList, string][]) {
@@ -690,6 +729,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     }
   }
 
+  const budget = ctx.textBudget?.(lang);
   for (const [i, step] of lesson.steps.entries()) {
     const at = `step ${i + 1}`;
     text(`${at} › title`, step.title);
@@ -703,6 +743,15 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     const words = wordCount(step.text);
     if (words > READABILITY.stepWords) {
       add('warning', 'readability', at, `${words} words: split it into two steps (aim for ≤ ${READABILITY.stepWords})`);
+    }
+    const inSight = budget && lettersInSight(step);
+    if (budget && inSight && inSight > budget.letters) {
+      add(
+        budget.strict ? 'error' : 'warning',
+        'text-budget',
+        at,
+        `${inSight} letters in sight (text and warning), over the ${budget.letters} of this language (meta.textBudget in locales/${lang}.json): say the one action and let the picture show the rest; a side remark can go into the tip, which waits folded under "Help" (docs/LESSONS.md#less-to-read)`,
+      );
     }
 
     const tryHere = practice?.try?.step === i + 1;
@@ -1785,7 +1834,11 @@ export function checkAcrossLanguages(
  */
 export const DRIFT = { ratio: 1.25, minLetters: 60 };
 
-const letters = (text: string | undefined) => text?.match(/\p{L}/gu)?.length ?? 0;
+const letters = (text: string | undefined) => countLetters(text);
+/** The letters of a text: a function declaration, so the rules above can use it too (TextBudget). */
+function countLetters(text: string | undefined): number {
+  return text?.match(/\p{L}/gu)?.length ?? 0;
+}
 
 /** A step's letters, without the places its lesson lists under country:. */
 function stepLetters(lesson: Lesson, n: number): number {

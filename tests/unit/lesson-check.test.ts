@@ -23,6 +23,7 @@ import {
   reviewProblem,
   sentences,
   stepShape,
+  textBudgetOf,
   unlabeledControls,
   unverifiedAllowed,
   wordCount,
@@ -75,6 +76,7 @@ function lesson(patch: Record<string, unknown> = {}, step: Record<string, unknow
     summary: 'You send a photo.',
     minutes: 5,
     level: 'beginner',
+    teaches: ['send-photo'],
     short: ['Open **Photos**.', 'Pick the photo.', 'Press **Send**.'],
     recipe: 'how-to',
     // The step under test, then three more of the task (so a how-to keeps its shape whatever the first one is).
@@ -210,6 +212,37 @@ describe('lesson checks', () => {
     // Text, tip and warning count together on a step to read.
     expect(found({ kind: 'read', text: 'Short one. '.repeat(51) })).toEqual(['warning readability step 1', 'warning kind step 1']);
     expect(found({ kind: 'do', text: 'Short one. '.repeat(51) })).toEqual(['warning readability step 1']);
+  });
+
+  it('text budget: the letters a step shows in sight (text and warning, not the folded tip), a hint until meta.textBudgetStrict', () => {
+    const budget = (meta: Record<string, string>) => ({ ...ctx, textBudget: () => textBudgetOf(meta) });
+    const found = (step: Record<string, unknown>, meta: Record<string, string>) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({}, step), body: '' }, budget(meta))
+        .filter((i) => i.rule === 'text-budget')
+        .map((i) => `${i.level} ${i.where}`);
+    const forty = 'Abcde fghij klmno pqrst uvwxy zabcd efghi jklmn.'; // 40 letters
+    expect(found({ text: forty }, { textBudget: '40' })).toEqual([]);
+    expect(found({ text: `${forty} A` }, { textBudget: '40' })).toEqual(['warning step 1']);
+    // The warning stays in sight, so it counts; the tip waits folded under "Help", so it does not.
+    expect(found({ text: forty, warning: 'Careful.' }, { textBudget: '40' })).toEqual(['warning step 1']);
+    expect(found({ text: forty, tip: 'A long tip that does not count at all.' }, { textBudget: '40' })).toEqual([]);
+    expect(found({ text: `${forty} A` }, { textBudget: '40', textBudgetStrict: 'true' })).toEqual(['error step 1']);
+    expect(found({ text: `${forty} A` }, { textBudget: '40', textBudgetStrict: 'false' })).toEqual(['warning step 1']);
+    // No budget (or not a whole number): not checked.
+    expect(found({ text: forty.repeat(20) }, {})).toEqual([]);
+    expect(found({ text: forty.repeat(20) }, { textBudget: 'many' })).toEqual([]);
+    expect(textBudgetOf({ textBudget: '240' })).toEqual({ letters: 240, strict: false });
+    expect(textBudgetOf({ textBudget: '0' })).toBeUndefined();
+    const words = Object.fromEntries(Object.keys(META_WORDS).map((k) => [k, 'x, y']));
+    const meta = { ...words, quotes: '“”', letters: 'abcdefghijklmnopqrstuvwxyz' };
+    expect(localeMetaProblems({ ...meta, textBudget: '220', textBudgetStrict: 'false' })).toEqual([]);
+    expect(localeMetaProblems({ ...meta, textBudget: '2.5', textBudgetStrict: 'yes' }).map((p) => p.split(' ')[0])).toEqual([
+      'meta.textBudget',
+      'meta.textBudgetStrict',
+    ]);
+    // Every language of the site sets one: the Clarity loop trims to it (docs/LESSONS.md#less-to-read).
+    for (const [lang, strings] of Object.entries(localeFiles))
+      expect(textBudgetOf(strings.meta as Record<string, unknown>), lang).toBeDefined();
   });
 
   it('recipes: the steps follow the shape of the lesson (hints only)', () => {
