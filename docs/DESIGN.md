@@ -229,8 +229,8 @@ word next to them is the name.
   me how" opens a sheet over the step, never a second fold. It opens without JavaScript and by
   keyboard, and nothing leaves the page (`tests/e2e/step-extra.spec.ts`). About half of a step's
   words were lines the site adds: lesson 1 step 7 on a 390px phone went from 115 visible words
-  to 95 (whole lesson 1, LT: 94 → 74 on average; the step texts themselves are the Clarity loop's,
-  held to a [budget in letters](LESSONS.md#less-to-read)).
+  to 95; all 164 steps: LT 85 → 72 on average, EN 113 → 95 (the step texts themselves are the
+  Clarity loop's, held to a [budget in letters](LESSONS.md#less-to-read)).
 - **The first screen of a phone** (from the first iPhone SE, 320 × 568, up) shows, without
   scrolling, the title, the picture (or the Try it task and the top of its screen) and the first
   line of the text, all above Back / Next. When the text would fall under the keys, the picture
@@ -358,13 +358,13 @@ word next to them is the name.
   "now" grey; `src/scripts/stones.ts` paints them from the saved progress (`tests/e2e/player.spec.ts`).
 
 **End of lesson:** one green tick that draws once, the stones as the learner left them (ticked
-green, the rest grey or empty), then the win: a plain sheet, "You can now:" / "Dabar mokate:", with
-the names of the skills the lesson teaches (`teaches:`, `content/<lang>/skills.yaml`, each a verb
-phrase) each after a small green tick, and "Print my progress card" as a plain key under them.
-Then one plain sentence and one amber key to the next lesson. A result to keep, never a score, a
-streak, points, a badge or a percentage, and no "You did X" line after each step (it reads as
-praise; the tick, the stones and "Good." are the step's answer) (`tests/e2e/lesson-end.spec.ts`).
-No confetti, no sound.
+green, the rest grey or empty), then the win: "You can now:" / "Dabar mokate:", with the names of
+the skills the lesson teaches (`teaches:`, `content/<lang>/skills.yaml`, each a verb phrase) each
+after a small green tick. Right under it the one amber key to the next lesson, still on a 390 px
+phone's first screen; then one plain sentence and "Print my progress card" as a plain key. A result
+to keep, never a score, a streak, points, a badge or a percentage, and no "You did X" line after
+each step (it reads as praise; the tick, the stones and "Good." are the step's answer)
+(`tests/e2e/lesson-end.spec.ts`). No confetti, no sound.
 
 **Lesson, first page** (`/lessons/<id>/`): the answer first. Above the title one small row says
 where it sits: its topic (a link to it in the list by topic) and "Level: Everyday" (a link to the
