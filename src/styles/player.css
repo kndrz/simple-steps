@@ -6,7 +6,7 @@
  */
 /* Tab or a jump never leaves the thing in focus hidden under the Back / Next keys. */
 html.has-bottom-keys {
-  scroll-padding-bottom: 7rem;
+  scroll-padding-bottom: calc(7rem + var(--safe-bottom));
 }
 .kind-player .frame {
   min-height: 100vh;
@@ -27,7 +27,7 @@ html.has-bottom-keys {
   width: 100%;
   max-width: var(--page);
   margin-inline: auto;
-  padding: var(--s-3) var(--gutter) var(--s-2);
+  padding: calc(var(--s-3) + var(--safe-top)) var(--gutter-right) var(--s-2) var(--gutter-left);
 }
 
 .player {
@@ -110,7 +110,7 @@ html.has-bottom-keys {
   display: flex;
   flex-wrap: wrap; /* very big text: Back above Next, both still whole */
   gap: var(--s-3);
-  padding: var(--s-3) 0 calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
+  padding: var(--s-3) 0 calc(var(--s-3) + var(--safe-bottom));
   border-top: var(--bw) solid var(--line);
   background: var(--paper);
 }
@@ -249,7 +249,8 @@ html.has-bottom-keys {
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: 0;
+  /* The picture keeps out of the clock and a sideways notch; the keys out of the home bar (.zoom-bar). */
+  padding: var(--safe-top) var(--safe-right) 0 var(--safe-left);
   border: 0;
   background: var(--paper);
 }
@@ -285,7 +286,7 @@ html.has-bottom-keys {
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--s-3);
-  padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
+  padding: var(--s-3) var(--gutter) calc(var(--s-3) + var(--safe-bottom));
   border-top: var(--bw) solid var(--line);
 }
 .zoom-bar .button {
@@ -529,7 +530,7 @@ html.has-bottom-keys {
   bottom: 0;
   bottom: min(0px, calc((100vh - 24rem) * 100));
   margin: 0;
-  padding: var(--s-3) 0 calc(var(--s-4) + env(safe-area-inset-bottom, 0px));
+  padding: var(--s-3) 0 calc(var(--s-4) + var(--safe-bottom));
   border-top: var(--bw) solid var(--line);
   background: var(--paper);
 }
@@ -662,8 +663,9 @@ html.has-bottom-keys {
 .sheet {
   width: 100%;
   max-width: 34rem;
-  max-height: 100vh;
-  max-height: 100dvh;
+  /* A tall sheet stops under the clock of a home-screen web app. */
+  max-height: calc(100vh - var(--safe-top));
+  max-height: calc(100dvh - var(--safe-top));
   margin: auto auto 0;
   padding: 0;
   border: 0;
@@ -676,7 +678,7 @@ html.has-bottom-keys {
   animation: sheet-up var(--dur-4) var(--ease-out) both;
 }
 .sheet-inner {
-  padding: var(--s-5) var(--gutter) calc(var(--s-5) + env(safe-area-inset-bottom, 0px));
+  padding: var(--s-5) var(--gutter-right) calc(var(--s-5) + var(--safe-bottom)) var(--gutter-left);
 }
 .sheet .help {
   padding: 0;
@@ -743,7 +745,7 @@ html.has-bottom-keys {
   bottom: 0;
   bottom: min(0px, calc((100vh - 24rem) * 100));
   margin: 0;
-  padding: var(--s-3) 0 calc(var(--s-4) + env(safe-area-inset-bottom, 0px));
+  padding: var(--s-3) 0 calc(var(--s-4) + var(--safe-bottom));
   border-top: var(--bw) solid var(--line);
   background: var(--paper);
 }
@@ -912,7 +914,7 @@ html.has-bottom-keys {
      inside its key; Back keeps only its arrow when even that does not fit (squeeze.ts). */
   .player-nav {
     gap: var(--s-2) var(--s-3);
-    padding: 0.3rem 0 calc(0.1rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.3rem 0 calc(0.1rem + var(--safe-bottom));
   }
   .player-nav .button {
     min-height: var(--target);
@@ -1089,7 +1091,7 @@ html.has-bottom-keys {
   .player-media {
     align-self: start;
     position: sticky;
-    top: var(--s-4);
+    top: calc(var(--s-4) + var(--safe-top));
   }
   /* The practice screen is pressed and typed in, and often taller than the window: it scrolls. */
   .player-try {

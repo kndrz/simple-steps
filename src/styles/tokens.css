@@ -71,6 +71,16 @@
   --s-7: 3rem;
   --s-8: 4.5rem;
   --gutter: clamp(1rem, 4vw, 2rem);
+  /* The edges of an iPhone screen under the clock, a sideways notch and the home bar (viewport-fit=cover
+     in Base.astro; docs/DESIGN.md › Safe areas). 0 everywhere else, and at the top of a Safari tab.
+     Used through these names, never env() directly: tests/e2e/safe-area.spec.ts sets them to fake a notch. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  /* Side room: the gutter, or more where a phone held sideways has its notch. */
+  --gutter-left: max(var(--gutter), var(--safe-left));
+  --gutter-right: max(var(--gutter), var(--safe-right));
   --page: 62rem;
 
   /* ---- Motion (design library MO-01; easings after Material 3 "standard") ---- */
