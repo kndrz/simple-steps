@@ -13,7 +13,7 @@
 # them; a station, a hotel and a drill may become other everyday things.
 id: 14-ai-agents
 status: published
-translatedFrom: {lang: lt, source: d0a90de8835a}
+translatedFrom: {lang: lt, source: c108f5398651}
 order: 14
 group: ai
 title: 'AI agents: AI that does tasks for you'
@@ -64,7 +64,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-steps.svg
       alt: On the left a short request. An arrow points to a list of steps. Two are ticked, the third is being done, two more are waiting.
-    tip: Each app gives its agent another name. Today it is mostly part of a paid plan, and not in every country. You can learn AI well without one.
+    tip: Each app gives its agent a different name, often with the word agent in it. Today it is mostly part of a paid plan, and not in every country. You can learn AI well without one.
   - title: What an agent is useful for
     kind: read
     text: |
@@ -73,13 +73,13 @@ steps:
       - Compare the price of one thing in several shops.
       - Collect opening hours, addresses or phone numbers into one list.
       - Look through many pages for one answer.
-      - Make a table or a draft from what it found.
+      - Make a table or a draft letter from what it found.
 
       None of these jobs needs the agent to buy or send anything.
     image:
       src: media/shared/ai-basics/agent-compare.svg
       alt: Three shop pages with the same box at different prices. Arrows lead to one list, where the lowest price has a green tick.
-  - title: Its mistake is an action
+  - title: Agent errors are actions
     kind: read
     text: |
       When a chat is wrong, you get a wrong sentence. When an agent is wrong, something happens. Two tickets instead of one, a wrong date, a message to the wrong person.
@@ -121,15 +121,15 @@ steps:
     image:
       src: media/shared/ai-basics/agent-you-type.svg
       alt: 'Two pictures of a page that asks for a password and a bank card. Left, with a red cross: the agent''s pointer types. Right, with a green tick: a person types.'
-    warning: Never save a bank card for an agent to use. In your browser an agent acts as you. Before it starts, log out of your bank and of shops that keep your card.
+    warning: Never save a bank card for an agent to use. In your browser an agent can use every account you are logged in to. Before it starts, log out of your bank and of shops that keep your card.
   - title: 'Rule 3: read before you allow'
     kind: read
     text: |
       A careful agent asks before it does something that matters: “May I open this website?”, “Shall I send this form?”
 
-      Read the whole question (1). Only then answer (2).
+      Read the whole question (1). Only then answer yes or no (2).
 
-      The question offers to allow it always? Choose the answer for this one time only. You can allow again later. You cannot take back what is done.
+      You can choose “always” or “only this time”? Choose “only this time”. You can allow again later. You cannot take back what is done.
     image:
       src: media/shared/ai-basics/agent-allow.svg
       alt: 'A window with a question from the agent and two keys, one with a cross and one with a tick. 1 marks the text of the question, 2 marks the keys.'

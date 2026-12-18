@@ -61,7 +61,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-steps.svg
       alt: Kairėje – trumpas prašymas. Rodyklė rodo į žingsnių sąrašą. Du pažymėti varnele, trečias atliekamas, dar du laukia.
-    tip: Kiekvienoje programėlėje agentas vadinasi kitaip. Šiandien jis dažniausiai yra mokamo plano dalis ir veikia ne visose šalyse. DI galima gerai išmokti ir be jo.
+    tip: Kiekvienoje programėlėje agentas vadinasi kitaip, dažnai jo pavadinime yra žodis „agentas“ (agent). Šiandien jis dažniausiai yra mokamo plano dalis ir veikia ne visose šalyse. DI galima gerai išmokti ir be jo.
   - title: Kam agentas praverčia
     kind: read
     text: |
@@ -70,7 +70,7 @@ steps:
       - Palyginti vieno daikto kainą keliose parduotuvėse.
       - Surinkti darbo laiką, adresus ar telefono numerius į vieną sąrašą.
       - Peržiūrėti daug puslapių ieškant vieno atsakymo.
-      - Iš to, ką rado, paruošti lentelę ar juodraštį.
+      - Iš to, ką rado, paruošti lentelę ar laiško juodraštį.
 
       Šiems darbams agentui nereikia nieko nei pirkti, nei siųsti.
     image:
@@ -107,7 +107,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-stop.svg
       alt: DI programėlė, kurioje agentas atlieka žingsnius iš sąrašo. Jį stebi akis. Apačioje dešinėje apibrėžtas apvalus mygtukas su kvadratu.
-  - title: '2 taisyklė: mokate, jungiatės ir siunčiate jūs'
+  - title: '2 taisyklė: mokate, prisijungiate, siunčiate'
     kind: read
     text: |
       Trys dalykai lieka jūsų rankose:
@@ -118,15 +118,15 @@ steps:
     image:
       src: media/shared/ai-basics/agent-you-type.svg
       alt: 'Du paveikslėliai su puslapiu, kuris prašo slaptažodžio ir banko kortelės. Kairėje, su raudonu kryželiu, rašo agento žymeklis. Dešinėje, su žalia varnele, rašo žmogus.'
-    warning: Niekada neišsaugokite banko kortelės tam, kad ja naudotųsi agentas. Naršyklėje agentas veikia jūsų vardu. Prieš jam pradedant, atsijunkite nuo banko ir nuo parduotuvių, kuriose išsaugota jūsų kortelė.
+    warning: Niekada neišsaugokite banko kortelės tam, kad ja naudotųsi agentas. Naršyklėje agentas gali naudotis kiekviena paskyra, prie kurios esate prisijungę. Prieš jam pradedant, atsijunkite nuo banko ir nuo parduotuvių, kuriose išsaugota jūsų kortelė.
   - title: '3 taisyklė: pirma perskaitykite, tada leiskite'
     kind: read
     text: |
       Atsargus agentas prieš svarbų veiksmą paklausia: „Ar galiu atidaryti šią svetainę?“, „Ar siųsti šią formą?“
 
-      Perskaitykite visą klausimą (1). Tik tada atsakykite (2).
+      Perskaitykite visą klausimą (1). Tik tada atsakykite: taip arba ne (2).
 
-      Klausimas siūlo leisti visada? Rinkitės atsakymą tik šiam kartui. Leisti dar kartą galėsite ir vėliau. To, kas padaryta, nebeatšauksite.
+      Galite rinktis „visada“ arba „tik šį kartą“? Rinkitės „tik šį kartą“. Leisti dar kartą galėsite ir vėliau. To, kas padaryta, nebeatšauksite.
     image:
       src: media/shared/ai-basics/agent-allow.svg
       alt: 'Langas su agento klausimu ir dviem mygtukais: vienas su kryželiu, kitas su varnele. 1 žymi klausimo tekstą, 2 – mygtukus.'
