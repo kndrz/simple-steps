@@ -184,7 +184,7 @@
       "label": "Perjunkite į „{site}“ skirtuką:",
       "any": "pasirinkite jį tarp naršyklės skirtukų. Grįžkite taip pat – pasirinkite šią pamoką.",
       "android": "paspauskite {icon} ir pasirinkite jį. Grįžkite taip pat – pasirinkite šią pamoką.",
-      "iphone": "paspauskite {icon}, „Visi skirtukai“ ir jį. Grįžkite taip pat – į šią pamoką.",
+      "iphone": "paspauskite {icon}, „Visi skirtukai“ ir jį (telefoną laikant gulsčiai – jo skirtuką viršuje). Grįžkite taip pat – į šią pamoką.",
       "computer": "paspauskite jį lango viršuje. Grįžkite taip pat – paspauskite šios pamokos skirtuką.",
       "short": "Šį žingsnį darykite „{site}“ skirtuke.",
       "reopen": "Skirtuko nebėra? Atidaryti „{site}“ dar kartą"
@@ -218,7 +218,7 @@
         "3": "Paspauskite šios pamokos skirtuką (3).",
         "4": "Į svetainę – taip pat: paspauskite jos skirtuką (4).",
         "5": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite „Safari“ (5).",
-        "note": "Apačioje dešinėje vietoj ⋯ du kvadratėliai? Paspauskite juos, tada šios pamokos skirtuką.",
+        "note": "Apačioje dešinėje vietoj ⋯ du kvadratėliai? Paspauskite juos, tada šios pamokos skirtuką. Telefoną laikote gulsčiai? Skirtukai yra eilutėje viršuje.",
         "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Grįžti iš jos į pamoką: paspauskite „◀ Safari“ ekrano viršuje kairėje."
       },
       "computer": {
