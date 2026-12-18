@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: c83e2ac3d201}
+translatedFrom: {lang: lt, source: dd117807b288}
 order: 10
 group: work
 title: Reply to a client politely and fast
@@ -22,7 +22,7 @@ uses: [ask-ai]
 short:
   - Copy the client's message into AI. Leave out names, phone numbers and addresses.
   - 'Say what you want to answer, in simple words: “Tell him I can come on Thursday, not sooner.”'
-  - 'Ask: “Write a polite, short reply.” Too soft? Say “firmer”.'
+  - 'Ask: “Write a polite, short reply.” Not strict enough? Say “stricter”.'
   - Read it before you send it. It is sent in your name.
 explain:
   image: media/shared/explain/interpreter.svg
@@ -35,20 +35,22 @@ explain:
 steps:
   - title: Copy the client's message
     kind: do
+    away: true
     text: |
       Hold your finger on the client's message until a menu appears. Choose **Copy** or the sign with two small sheets.
 
-      In an email, mark the text with your finger and choose **Copy** in the same way.
+      In an email, hold a finger on the text. Drag the two small markers over all of the text and choose **Copy**.
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'A messaging app on a phone. A finger is held on the client''s message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
+    tip: On a computer, select the text with the mouse, then press the keys Ctrl and C together.
   - title: Paste it into the AI app
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**, or open another AI app ([how to do that](lesson:05-first-ai-question)).
 
-      Hold your finger in the text field and choose **Paste**.
+      Hold your finger in the text field and choose **Paste**. On a computer, press the keys Ctrl and V together. Do not send it yet.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
@@ -56,16 +58,19 @@ steps:
   - title: Say what you want to answer
     kind: do
     text: |
-      Under the client's message, write your answer the way you would say it to a colleague. It does not have to sound nice.
+      In the same field, under the client's message, write your answer the way you would say it to a colleague. It does not have to sound nice.
 
       For example: **Tell him I can come on Thursday, not sooner. The price stays the same.**
+
+      Do not send it yet.
     image:
       src: media/shared/chatgpt/phone-type.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The text field holds a long text: the client''s message, then your own words. On the right the whole field is enlarged and circled.'
+    tip: On a computer, the Enter key sends at once. For a new line, press Shift and Enter together.
   - title: Ask for a polite reply
     kind: do
     text: |
-      Add: **Write a polite, short reply to the client.**
+      Under your words, add: **Write a polite, short reply to the client.**
 
       Press the send key, the arrow next to the text field.
     image:
@@ -76,7 +81,7 @@ steps:
     text: |
       The reply is not what you wanted? Say so in one word or one sentence (1):
 
-      **Firmer.**
+      **Stricter.**
 
       **Shorter.**
 
@@ -88,6 +93,7 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first reply, 1 marks a short request and 2 the new, shorter reply.'
   - title: Read it and send it yourself
     kind: do
+    away: true
     text: |
       The reply is sent in your name. Check the dates, the prices and the promises. AI may have added something you did not say.
 
