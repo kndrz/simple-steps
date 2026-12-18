@@ -5,7 +5,7 @@
 # - 18 or older: https://support.claude.com/en/articles/15171100-age-assurance-on-claude
 # - Voice mode on every plan, the free one included: on the web a sound wave symbol in the lower right
 #   corner of the chat window and "Stop"; in the phone app the sound wave symbol next to the microphone;
-#   spoken language under Settings > Capabilities > Voice; no list of languages is published:
+#   spoken language under Settings > Capabilities > Voice; the help page lists the voice languages:
 #   https://support.claude.com/en/articles/11101966-use-voice-mode
 # - Photos: "+" in the lower left corner of the chat box, "Add files or photos"; phone app: "+", then
 #   "Camera", "Photos" or "Files": https://support.claude.com/en/articles/8241126-upload-files-to-claude
@@ -33,13 +33,13 @@
 # paragraph of the introduction to say so.
 id: 18-claude
 status: published
-translatedFrom: {lang: lt, source: 71011f311d98}
+translatedFrom: {lang: lt, source: c1763fa8a45c}
 countryChecked: [step 3 warning]
 unverified: the words on the sign-up buttons come from Anthropic's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 18
 group: ai
 title: Start with Claude
-summary: Open Claude, create a free account, ask by typing, by voice or with a photo. Then switch off training on your chats and learn to delete them.
+summary: Open Claude, create a free account, ask by typing, by voice or with a photo. Then switch off AI training on your chats and learn to delete them.
 minutes: 20
 recipe: app-tour
 level: confident
@@ -51,7 +51,7 @@ short:
   - Claude is an AI app from the company Anthropic. It is free with an account. Press **Open claude.ai** below.
   - To sign up you need an email address and a mobile phone for a code. You must be 18 or older.
   - Ask in plain words. Type, speak (the button with sound waves) or add a photo (the plus sign).
-  - 'Switch off training on your chats: **Settings**, **Privacy**, **Help improve Claude**.'
+  - 'Switch off AI training on your chats: **Settings**, **Privacy**, **Help improve our AI models**.'
   - Never type passwords, card numbers or ID numbers. For a private question, use the incognito chat (the ghost sign).
 open: https://claude.ai
 explain:
@@ -60,7 +60,7 @@ explain:
   lines:
     - Claude is one of the four counters. This one is Anthropic's.
     - It serves only people signed up with an email and a mobile number.
-    - It keeps a folder of your talks, so you can carry on.
+    - It keeps a folder of your talks, so you can continue later.
     - Learning from that folder is a switch. Check it on day one.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
@@ -85,11 +85,11 @@ steps:
 
       Type your email address, or choose a Google account you already have. Then do what the screens ask.
 
-      Claude asks for your mobile phone number and sends a six-digit code by text message. On this phone, read it in the notice at the top of the screen, without opening it. Type the code and press **Verify code**.
+      Claude asks for your mobile phone number and sends a six-digit code by text message. Code on this phone? Read it in the notice at the top of the screen, without opening the message. Type the code and press **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
       alt: The Claude sign-in page. The button for an account you already have and, under it, the field for an email address are circled together.
-    tip: No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that window.
+    tip: No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that offer.
     warning: You must be 18 or older. The phone number cannot be changed later, so use your own.
   - title: Ask your first question
     kind: do
@@ -102,14 +102,14 @@ steps:
     image:
       src: media/shared/claude/send.svg
       alt: The Claude page with a question typed in the text field. In the lower right corner of the field, the button with an arrow is circled.
-    tip: Answer too long? Write **Shorter.** More about asking is in [your first question to AI](lesson:05-first-ai-question).
+    tip: Answer too long? Write **Shorter.** More about asking is in the lesson [Your first question to AI](lesson:05-first-ai-question).
     warning: Never type passwords, your bank card number, your ID number or codes from your bank.
   - title: Talk instead of typing
     kind: do
     text: |
-      The text field has a button with sound waves. On a computer it is in the lower right corner. In the phone app it is next to the microphone.
+      The text field has a button with sound waves. In the browser it is in the lower right corner. In the phone app it is next to the microphone.
 
-      Press it and speak. Claude answers aloud. To stop on a computer, press **Stop**.
+      Press it and speak. Claude answers aloud. To stop in the browser, press **Stop**.
 
       The first time, your browser or phone asks to use the microphone. Allow it.
     image:
@@ -136,9 +136,9 @@ steps:
     text: |
       Anthropic may use your chats to train its AI while the switch for that is on. Check it. Your chats stay as they are.
 
-      Press your name (1). On a computer it is in the lower left corner. Press **Settings** (2), then **Privacy** (3).
+      On a phone, first open the side menu: the button at the top left. At the bottom of the side menu, press your name (1), then **Settings** (2), then **Privacy** (3).
 
-      Find **Help improve Claude** (on some screens **Help improve our AI models**) and switch it off (4).
+      Find the switch **Help improve our AI models** and switch it off (4). On some screens it is called **Help improve Claude**.
     image:
       src: media/shared/claude/settings.svg
       alt: The settings of Claude. 1 is your name at the bottom of the side menu. 2 is the line with a gear in the small menu. 3 is the section with a shield. 4 is the first switch, off and circled.
@@ -149,9 +149,9 @@ steps:
     text: |
       Claude calls its temporary chat an incognito chat. It is not saved in your list of chats, and it is not used for training.
 
-      Start a new chat. In the upper right corner, press the ghost sign (1). A black border and the words **Incognito chat** (2) show that it is on.
+      Start a new chat with the plus sign at the top of the side menu. On a phone, open the menu first. Then press the ghost sign (1) in the upper right corner. A black border and the words **Incognito chat** (2) show that it is on.
 
-      Ask as usual. To finish, press the **x** (3) in the upper right corner.
+      Ask as usual. To finish, press the **x** (3).
     image:
       src: media/shared/claude/temporary.svg
       alt: 'Two Claude pages with an arrow between them. First, 1 is the ghost sign at the top right, circled. Then the chat has a black border: 2 is a label at the top left, 3 is the x at the top right.'
@@ -171,11 +171,11 @@ steps:
   - title: Delete chats you no longer need
     kind: do
     text: |
-      Your chats are listed in the side menu. Find the chat you want to remove.
+      Your chats are in the side menu. On a phone, first open it: the button at the top left.
 
-      On a computer: point at it, press the three dots (**⋮**) (1), then **Delete** (2), and **Delete** once more.
+      In the browser: next to the chat, press the three dots (**⋮**) (1), then **Delete** (2), and **Delete** again. On a computer, the dots show when the mouse is on the chat.
 
-      On an iPhone: press and hold the chat, then press **Delete**. On an Android phone: open the chat, press **⋮** at the top right, then **Delete**.
+      In the Claude app: on an iPhone, press and hold the chat, then **Delete**. On Android, open the chat, press **⋮** at the top right, then **Delete**.
     image:
       src: media/shared/claude/delete.svg
       alt: The list of chats in the side menu of Claude. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu; it is circled.
@@ -188,6 +188,6 @@ Everything here is free. Anthropic also sells paid plans. You do not need one to
 
 The pictures are drawings of Claude's screen without its words. The marked spot is where you press.
 
-Apps change often. A button has another name on your screen? Look for the one that does the same thing.
+Apps change often. A button has a different name on your screen? Look for the one that does the same thing.
 
 Claude's menus exist in English, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Portuguese and Spanish. You can write to it in any language.

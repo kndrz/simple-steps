@@ -5,8 +5,8 @@
 # - 18 or older: https://support.claude.com/en/articles/15171100-age-assurance-on-claude
 # - Voice mode on every plan, the free one included: on the web a sound wave symbol in the lower right
 #   corner of the chat window and "Stop"; in the phone app the sound wave symbol next to the microphone;
-#   spoken language under Settings > Capabilities > Voice; no list of languages is published, so
-#   Lithuanian is not confirmed: https://support.claude.com/en/articles/11101966-use-voice-mode
+#   spoken language under Settings > Capabilities > Voice; the list of voice languages (read
+#   2026-12-18) has Latvian and Estonian but not Lithuanian: https://support.claude.com/en/articles/11101966-use-voice-mode
 # - Photos: "+" in the lower left corner of the chat box, "Add files or photos"; phone app: "+", then
 #   "Camera", "Photos" or "Files": https://support.claude.com/en/articles/8241126-upload-files-to-claude
 # - Training: your name > Settings > Privacy > the switch under "Help Improve our AI models" (older
@@ -47,7 +47,7 @@ short:
   - „Claude“ – bendrovės „Anthropic“ DI programėlė. Su paskyra ji nemokama. Žemiau paspauskite **Atidaryti claude.ai**.
   - Registracijai reikia el. pašto adreso ir mobiliojo telefono kodui gauti. Turite būti bent 18 metų.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (mygtukas su garso bangomis) arba pridėkite nuotrauką (pliuso ženklas).
-  - 'Išjunkite DI mokymą iš savo pokalbių: nustatymai (**Settings**), privatumas (**Privacy**), jungiklis, padedantis tobulinti „Claude“ (**Help improve Claude**).'
+  - 'Išjunkite DI mokymą iš savo pokalbių: nustatymai (**Settings**), privatumas (**Privacy**), DI mokymo jungiklis (**Help improve our AI models**).'
   - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės inkognito pokalbį (vaiduoklio ženklas).
 open: https://claude.ai
 explain:
@@ -81,11 +81,11 @@ steps:
 
       Įrašykite savo el. pašto adresą arba pasirinkite jau turimą „Google“ paskyrą. Toliau vadovaukitės nurodymais ekrane.
 
-      „Claude“ paprašys mobiliojo telefono numerio ir SMS žinute atsiųs šešių skaitmenų kodą. Jei tai šis telefonas, perskaitykite jį pranešime ekrano viršuje, jo neatidarę. Įrašykite kodą ir paspauskite patvirtinimo mygtuką (**Verify code**).
+      „Claude“ paprašys mobiliojo telefono numerio ir SMS žinute atsiųs šešių skaitmenų kodą. Kodas atėjo į šį telefoną? Perskaitykite jį pranešime ekrano viršuje, žinutės neatidarę. Įrašykite kodą ir paspauskite patvirtinimo mygtuką (**Verify code**).
     image:
       src: media/shared/claude/sign-up.svg
       alt: „Claude“ prisijungimo puslapis. Kartu apibrėžti mygtukas jau turimai paskyrai ir po juo esantis laukelis el. pašto adresui.
-    tip: Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
+    tip: Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.
     warning: Turite būti bent 18 metų. Telefono numerio vėliau pakeisti negalima, todėl nurodykite savo.
   - title: Užduokite pirmąjį klausimą
     kind: do
@@ -103,15 +103,15 @@ steps:
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
-      Teksto laukelyje yra mygtukas su garso bangomis. Kompiuteryje jis apatiniame dešiniajame kampe. Telefono programėlėje – šalia mikrofono.
+      Teksto laukelyje yra mygtukas su garso bangomis. Naršyklėje jis apatiniame dešiniajame kampe. Telefono programėlėje – šalia mikrofono.
 
-      Paspauskite jį ir kalbėkite. „Claude“ atsako balsu. Norėdami baigti kompiuteryje, paspauskite **Stop**.
+      Paspauskite jį ir kalbėkite. „Claude“ atsako balsu. Norėdami baigti naršyklėje, paspauskite **Stop**.
 
       Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite.
     image:
       src: media/shared/claude/voice.svg
       alt: „Claude“ puslapis. Teksto laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su garso bangomis.
-    tip: 'Balsu dar ne visos kalbos veikia vienodai gerai. „Claude“ jus girdi klaidingai? Tada rašykite. Kalbėjimo kalba nustatoma čia: **Settings**, **Capabilities**, **Voice**.'
+    tip: 'Balsu dar ne visos kalbos veikia vienodai gerai. „Claude“ jus girdi klaidingai? Tada rašykite. Kalbėjimo kalba nustatoma čia: nustatymai (**Settings**), galimybės (**Capabilities**), balsas (**Voice**).'
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
@@ -132,9 +132,9 @@ steps:
     text: |
       Kol tam skirtas jungiklis įjungtas, „Anthropic“ gali naudoti jūsų pokalbius savo DI mokyti. Patikrinkite jį. Pokalbiai lieka kaip buvę.
 
-      Paspauskite savo vardą (1). Kompiuteryje jis apatiniame kairiajame kampe. Paspauskite nustatymus (**Settings**) (2), tada privatumą (**Privacy**) (3).
+      Telefone pirmiausia atidarykite šoninį meniu: mygtuką viršuje kairėje. Šoninio meniu apačioje paspauskite savo vardą (1), tada nustatymus (**Settings**) (2) ir privatumą (**Privacy**) (3).
 
-      Raskite jungiklį, padedantį tobulinti „Claude“ (**Help improve Claude**, kai kuriuose ekranuose **Help improve our AI models**), ir išjunkite jį (4).
+      Raskite jungiklį **Help improve our AI models** ir išjunkite jį (4). Kai kuriuose ekranuose jis vadinasi **Help improve Claude**.
     image:
       src: media/shared/claude/settings.svg
       alt: „Claude“ nustatymai. 1 – jūsų vardas šoninio meniu apačioje. 2 – eilutė su krumpliaračiu mažame meniu. 3 – skyrius su skydo ženklu. 4 – pirmasis jungiklis, išjungtas ir apibrėžtas.
@@ -145,9 +145,9 @@ steps:
     text: |
       Laikiną pokalbį „Claude“ vadina inkognito pokalbiu. Jis neišsaugomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti.
 
-      Pradėkite naują pokalbį. Viršutiniame dešiniajame kampe paspauskite vaiduoklio ženklą (1). Juodas rėmelis ir užrašas **Incognito chat** (2) rodo, kad jis įjungtas.
+      Naują pokalbį pradėkite pliuso ženklu šoninio meniu viršuje. Telefone pirmiausia atidarykite meniu. Tada viršutiniame dešiniajame kampe paspauskite vaiduoklio ženklą (1). Juodas rėmelis ir užrašas **Incognito chat** (2) rodo, kad jis įjungtas.
 
-      Klauskite kaip įprastai. Baigę paspauskite **x** (3) viršutiniame dešiniajame kampe.
+      Klauskite kaip įprastai. Baigę paspauskite **x** (3).
     image:
       src: media/shared/claude/temporary.svg
       alt: 'Du „Claude“ puslapiai, tarp jų rodyklė. Pirmajame 1 – apibrėžtas vaiduoklio ženklas viršuje dešinėje. Antrajame pokalbis apvestas juodu rėmeliu: 2 – užrašas viršuje kairėje, 3 – x viršuje dešinėje.'
@@ -167,11 +167,11 @@ steps:
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
-      Jūsų pokalbių sąrašas yra šoniniame meniu. Raskite pokalbį, kurį norite pašalinti.
+      Jūsų pokalbiai yra šoniniame meniu. Telefone pirmiausia atidarykite jį: mygtuką viršuje kairėje.
 
-      Kompiuteryje: užveskite ant jo pelę, paspauskite tris taškus (**⋮**) (1), tada ištrynimą (**Delete**) (2) ir dar kartą **Delete**.
+      Naršyklėje: šalia pokalbio paspauskite tris taškus (**⋮**) (1), tada ištrynimą (**Delete**) (2) ir dar kartą **Delete**. Kompiuteryje taškai atsiranda, kai pelė yra ant pokalbio.
 
-      „iPhone“ telefone: paspauskite ir palaikykite pokalbį, tada paspauskite **Delete**. „Android“ telefone: atidarykite pokalbį, viršuje dešinėje paspauskite **⋮**, tada **Delete**.
+      „Claude“ programėlėje: „iPhone“ telefone paspauskite ir palaikykite pokalbį, tada **Delete**. „Android“ telefone atidarykite pokalbį, viršuje dešinėje paspauskite **⋮**, tada **Delete**.
     image:
       src: media/shared/claude/delete.svg
       alt: „Claude“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
