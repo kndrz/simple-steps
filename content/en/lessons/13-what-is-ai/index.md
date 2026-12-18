@@ -11,7 +11,7 @@
 # Translating: the four app names in step 1 are examples. Keep the ones people in your country use.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: f88cec5c3fec}
+translatedFrom: {lang: lt, source: 7d05a735af79}
 countryChecked: [step 9 tip]
 order: 13
 group: ai
@@ -56,7 +56,7 @@ steps:
   - title: It writes the most likely next word
     kind: read
     text: |
-      The program has read a huge amount of text: books, websites, conversations. From this it learned which words usually follow which.
+      The program has read a huge amount of text: books, websites, conversations. From this it learned which words usually come after other words.
 
       When you ask, it builds the answer word by word. Each time it takes a word that fits well.
 
@@ -79,7 +79,7 @@ steps:
       AI is good with words. It can:
 
       - Explain a letter, a contract or a difficult word in simple language.
-      - Write or tidy a message, a letter or a price quote.
+      - Write a message, a letter or a price quote, or make one better.
       - Translate a text.
       - Shorten a long text to its main points.
       - Give ideas for a dinner, a present or a plan.
@@ -95,7 +95,7 @@ steps:
 
       - Dates, numbers, names, prices, phone numbers. It may invent them.
       - News. What it learned may be months old.
-      - Your own case. It does not know your town, your contract or your health.
+      - Your own situation. It does not know your contract, your health or what is new in your town.
 
       It also agrees too quickly. Ask “Am I right?” and it often says yes.
     image:
@@ -106,7 +106,7 @@ steps:
     text: |
       This is the most important thing to know about AI.
 
-      A wrong answer looks exactly like a right one. The tone is as calm and the sentences are as tidy. AI rarely says “I do not know”.
+      A wrong answer looks exactly like a right one. The tone is just as calm, and the sentences are just as neat. AI rarely says “I do not know”.
 
       It does not lie on purpose. It cannot tell that it is wrong.
     image:
@@ -124,12 +124,12 @@ steps:
     image:
       src: media/shared/ai/ask-expert.svg
       alt: A document with a question mark. An arrow points to a person at a desk who answers the question.
-    tip: 'A quick test: ask the same question again in a new chat. If the facts differ, at least one answer is wrong. The same answer twice still does not prove it is right.'
+    tip: 'A quick test: ask the same question again in a new chat. You start one from the menu of the app. If the facts differ, at least one answer is wrong. The same answer twice still does not prove it is right.'
   - title: Test it on something you know well
     kind: do
     open: https://chatgpt.com
     text: |
-      Press **Open chatgpt.com**, or open another AI app. Ask about something you know well: your work, your town or your hobby.
+      Press **Open chatgpt.com**, or open another AI app. Ask about something you know well: your work, your town or your hobby. For example: **How do I change a car tire the right way?**
 
       Read the answer slowly. What is right? What is missing? What is wrong?
 
@@ -162,7 +162,7 @@ steps:
         - It travels to the company, and people there can read it.
         - Then it is filed, and it stays in the drawer.
         - So write only what you would let a stranger read.
-    tip: You can switch this off in the settings of each app. The lesson [Which AI to choose](lesson:15-choose-ai) leads to the steps for each app.
+    tip: You can switch off the learning from your chats in the settings of each app. The lesson [Which AI to choose](lesson:15-choose-ai) leads to the steps for each app.
   - title: What never to type
     kind: read
     text: |
@@ -177,7 +177,7 @@ steps:
     image:
       src: media/shared/ai-basics/never-type.svg
       alt: 'Three things with a red cross: a key with a password, a bank card with its code, an identity document with its number.'
-    tip: Above all, the codes you sign in and confirm payments with, from your bank's app or your electronic ID. They never belong in a chat with AI.
+    tip: Most important are the codes from your bank's app or your electronic ID, for signing in and confirming payments. They never belong in a chat with AI.
     warning: Other people's secrets count too. Do not type the private details of a client, a neighbour or a relative.
 ---
 A chat AI answers almost any question in a few seconds. This lesson explains in plain words what it is, when to trust it and when not.

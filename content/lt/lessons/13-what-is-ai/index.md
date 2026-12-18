@@ -94,7 +94,7 @@ steps:
 
       - Datos, skaičiai, vardai, kainos, telefono numeriai. Juos jis gali išgalvoti.
       - Naujienos. Tai, ko jis išmoko, gali būti kelių mėnesių senumo.
-      - Jūsų atvejis. Jis nežino jūsų miesto, jūsų sutarties ar jūsų sveikatos.
+      - Jūsų atvejis. Jis nežino jūsų sutarties, jūsų sveikatos ar to, kas naujo jūsų mieste.
 
       Be to, jis per greitai sutinka. Paklauskite „Ar aš teisingai manau?“ – dažnai atsakys „taip“.
     image:
@@ -123,12 +123,12 @@ steps:
     image:
       src: media/shared/ai/ask-expert.svg
       alt: Dokumentas su klaustuku. Rodyklė rodo į žmogų prie stalo, kuris į klausimą atsako.
-    tip: 'Greitas būdas pasitikrinti: tą patį klausimą užduokite dar kartą naujame pokalbyje. Jei faktai skiriasi, bent vienas atsakymas klaidingas. Du vienodi atsakymai dar neįrodo, kad tai tiesa.'
+    tip: 'Greitas būdas pasitikrinti: tą patį klausimą užduokite dar kartą naujame pokalbyje. Jį pradėsite per programėlės meniu. Jei faktai skiriasi, bent vienas atsakymas klaidingas. Du vienodi atsakymai dar neįrodo, kad tai tiesa.'
   - title: Išbandykite DI tuo, ką gerai išmanote
     kind: do
     open: https://chatgpt.com
     text: |
-      Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę. Paklauskite apie tai, ką gerai išmanote: savo darbą, savo miestą ar pomėgį.
+      Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę. Paklauskite apie tai, ką gerai išmanote: savo darbą, savo miestą ar pomėgį. Pavyzdžiui: **Kaip teisingai pakeisti automobilio padangą?**
 
       Atsakymą perskaitykite lėtai. Kas teisinga? Ko trūksta? Kas klaidinga?
 
@@ -161,7 +161,7 @@ steps:
         - Jis nukeliauja į įmonę, ir ten dirbantys žmonės gali jį perskaityti.
         - Paskui jis įdedamas į stalčių ir ten lieka.
         - Todėl rašykite tik tai, ką galėtų skaityti ir nepažįstamasis.
-    tip: Tai išjungti galima kiekvienos programėlės nustatymuose. Pamoka [Kurį DI pasirinkti](lesson:15-choose-ai) nuves prie kiekvienos programėlės žingsnių.
+    tip: Mokymą iš jūsų pokalbių galima išjungti kiekvienos programėlės nustatymuose. Pamoka [Kurį DI pasirinkti](lesson:15-choose-ai) nuves prie kiekvienos programėlės žingsnių.
   - title: Ko niekada nerašyti
     kind: read
     text: |
