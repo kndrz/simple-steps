@@ -45,7 +45,7 @@ short:
   - Kai ko nors paklausiate, jis perskaito jūsų atidarytą puslapį. Banko, sveikatos ir valstybės paslaugų puslapiuose jo neatidarykite.
   - Kai kurie DI gali ir spausti bei rašyti už jus. Tai vadinama agentu. Jis gali viską, ką naršyklėje galite jūs.
   - 'Trys taisyklės agentui: niekada prie jūsų pinigų ar dokumentų, stebėkite jį dirbantį, slaptažodžius rašykite patys.'
-  - Viso to jums nereikia. Sustabdymo mygtukas yra skydelyje, o jungiklis – naršyklės nustatymuose.
+  - Naudoti to neprivalote. Agentą sustabdo mygtukas skydelyje, o DI išjungia jungiklis naršyklės nustatymuose.
 explain:
   image: media/shared/explain/at-your-desk.svg
   alt: Žmogus ir pagalbininkas sėdi prie stalo. Tarp jų – laikraštis, pažymėtas žalia varnele. Kitoje pagalbininko pusėje guli banko kortelė ir laiškas su raudonu kryžiuku.
@@ -61,9 +61,9 @@ steps:
   - title: Kur naršyklėje yra DI
     kind: read
     text: |
-      Naršyklėse „Chrome“ ir „Edge“ dabar yra įdiegtas DI pagalbininkas. Naršyklėje „Edge“ jis vadinasi „Copilot“. Naršyklėje „Chrome“ jis vadinasi „Gemini“.
+      Naršyklėse „Chrome“ ir „Edge“ dabar yra įdiegtas DI pagalbininkas. Naršyklėje „Edge“ jis vadinasi „Copilot“, naršyklėje „Chrome“ – „Gemini“.
 
-      Pažiūrėkite į naršyklės viršų dešinėje, šalia adreso eilutės. Ten yra jo mygtukas (1). Jis atidaro skydelį šalia puslapio (2).
+      Pažiūrėkite į naršyklės viršų dešinėje, šalia adreso eilutės. Ten yra jo mygtukas (1): naršyklėje „Edge“ – spalvotas „Copilot“ ženklas, naršyklėje „Chrome“ – „Gemini“ žvaigždutė. Jis atidaro skydelį šalia puslapio (2).
 
       Su juo kalbate taip pat, kaip [pamokoje apie pirmąjį klausimą](lesson:05-first-ai-question). Nauja tik viena: jis gali skaityti jūsų atidarytą puslapį.
     image:
@@ -72,10 +72,11 @@ steps:
     tip: Tokio mygtuko nėra? Vadinasi, jūsų šalyje ar jūsų paskyrai jis dar neveikia. Lietuvoje 2026 m. gruodį „Copilot“ naršyklėje „Edge“ veikia, o „Gemini“ naršyklėje „Chrome“ – dar ne.
   - title: Atidarykite ir paklauskite apie puslapį
     kind: do
+    open: {url: https://lt.wikipedia.org, name: Vikipedija}
     text: |
-      Naujienų svetainėje atidarykite ilgą straipsnį. Tada viršuje dešinėje paspauskite DI mygtuką.
+      Paspauskite **Atidaryti lt.wikipedia.org**: naujame skirtuke atsivers Vikipedija. Joje atidarykite ilgą straipsnį. Tada viršuje dešinėje paspauskite DI mygtuką.
 
-      Pirmą kartą atsiras langas, kuriame parašyta, ką DI skaitys. Jis gali paprašyti jūsų sutikimo. Perskaitykite, prieš ką nors spausdami.
+      Pirmą kartą atsiras langas, kuriame parašyta, ką DI skaitys. Jis gali paprašyti jūsų sutikimo. Perskaitykite jį. Jei nesutinkate, uždarykite skydelį ir skaitykite toliau.
 
       Laukelyje skydelio apačioje parašykite **Apie ką šis puslapis? Atsakyk penkiais sakiniais.** Tada paspauskite apvalų mygtuką su rodykle.
     image:
@@ -94,7 +95,7 @@ steps:
     image:
       src: media/shared/browser/ai-sees.svg
       alt: 'Trys dalykai eilėje, tarp jų rodyklės: 1 – interneto puslapis, jo tekstas pažymėtas mėlynai; 2 – DI skydelis su akimi; 3 – debesis ir įmonės kompiuteriai.'
-    tip: Jūsų pokalbiams galioja tos pačios taisyklės kaip tos įmonės DI programėlėje. Nustatymą, kuris neleidžia DI mokytis iš jūsų pokalbių, rasite ten pat, savo paskyroje.
+    tip: Jūsų pokalbiams galioja tos pačios taisyklės kaip tos įmonės DI programėlėje. Jos paskyros nustatymuose galbūt galėsite uždrausti DI mokytis iš jūsų pokalbių.
   - title: Privačiuose puslapiuose jo neatidarykite
     kind: read
     text: |
@@ -161,7 +162,7 @@ steps:
 
       Naršyklėje „Edge“ atidarykite skyrių, kurio pavadinime yra **Copilot** (2). Išjunkite jungiklį apie konteksto užuominas (3). Tada „Copilot“ jūsų puslapių nebeskaito.
 
-      Naršyklėje „Chrome“ atidarykite **DI naujovės** (2), tada **„Gemini“ naršyklėje „Chrome“**. Ten galite paslėpti mygtuką ir išjungti **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (3).
+      Naršyklėje „Chrome“ atidarykite **DI naujovės** (2), tada **„Gemini“ naršyklėje „Chrome“**. Išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (3). Ten galite ir paslėpti mygtuką. Visa tai vėliau galite vėl įjungti.
     image:
       src: media/shared/browser/ai-off.svg
       alt: Naršyklės nustatymų puslapis. 1 – trys taškai viršuje dešinėje. 2 – pasirinkta kairiojo meniu eilutė. 3 – pirmasis iš trijų jungiklių dešinėje, išjungtas ir apibrėžtas.

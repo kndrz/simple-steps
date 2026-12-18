@@ -24,7 +24,7 @@
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: dda003296800}
+translatedFrom: {lang: lt, source: a2750c707da1}
 countryChecked: [step 1 tip]
 order: 21
 group: safe
@@ -43,7 +43,7 @@ short:
   - When you ask it something, it reads the page you have open. Keep it closed on bank, health and government pages.
   - Some AI can also click and type for you. That is called an agent. It can do whatever you can do in the browser.
   - 'Three rules for an agent: never near your money or documents, watch it work, type passwords yourself.'
-  - You do not need any of this. The stop button is in the panel, and the switch is in the settings of the browser.
+  - You do not have to use any of it. A button in the panel stops the agent, and a switch in the browser settings turns the AI off.
 explain:
   image: media/shared/explain/at-your-desk.svg
   alt: A person and a helper sit at a desk. Between them stands a newspaper with a green tick. On the other side of the helper lie a bank card and a letter with a red cross.
@@ -59,21 +59,22 @@ steps:
   - title: Where AI sits in a browser
     kind: read
     text: |
-      Chrome and Edge now have an AI helper built in. In Edge its name is Copilot. In Chrome its name is Gemini.
+      Chrome and Edge now have an AI helper built in: Copilot in Edge, Gemini in Chrome.
 
-      Look at the top right of the browser, next to the address bar. Its button (1) opens a panel next to the page (2).
+      Look at the top right, next to the address bar. Its button (1) is there: in Edge the coloured Copilot logo, in Chrome the Gemini star. It opens a panel next to the page (2).
 
       You talk to it as in [the lesson about your first question](lesson:05-first-ai-question). One thing is new: it can read the page you have open.
     image:
       src: media/shared/browser/ai-panel.svg
       alt: A browser window with an article. At the top right, a button with a speech bubble is circled and marked 1. On the right of the article there is a panel with a chat, marked 2.
-    tip: 'No such button? Then it is not offered in your country or for your account yet. The AI of the other browser may be.'
+    tip: "No such button? It is not offered in your country or for your account yet. The other browser's AI may work for you."
   - title: Open it and ask about the page
     kind: do
+    open: {url: https://en.wikipedia.org, name: Wikipedia}
     text: |
-      Open a long article on a news website. Then press the AI button at the top right.
+      Press **Open en.wikipedia.org**: Wikipedia opens in a new tab. Open a long article there. Then press the AI button at the top right.
 
-      The first time, a window says what the AI will read, and it may ask you to agree. Read it before you press anything.
+      The first time, a window says what the AI will read and may ask you to agree. Read it. If you do not agree, close the panel and read on.
 
       In the field at the bottom of the panel, write **What is this page about? Answer in five sentences.** Then press the round button with the arrow.
     image:
@@ -92,7 +93,7 @@ steps:
     image:
       src: media/shared/browser/ai-sees.svg
       alt: 'Three things in a row, with arrows from one to the next: 1, a web page with its text marked in blue; 2, the AI panel with an eye; 3, a cloud and the computers of the company.'
-    tip: Your chats follow the rules of that company's AI app. The setting that stops it learning from them is in your account there.
+    tip: Your chats follow the rules of that company's AI app. Its account settings may let you stop the AI from learning from your chats.
   - title: Keep it away from private pages
     kind: read
     text: |
@@ -110,7 +111,7 @@ steps:
     text: |
       Some AI in a browser does more than answer. It opens pages, clicks, fills in forms and puts things into a shopping basket. This is called an agent.
 
-      An agent works in your browser, as you. Where you are signed in, the agent is signed in too.
+      An agent works in your browser, in your name. Where you are signed in, the agent is signed in too.
 
       Today most agents need a paid plan, and some are offered in a few countries only. That will change, so learn the rules now.
     image:
@@ -159,7 +160,7 @@ steps:
 
       In Edge, open **Copilot and AI** (2). Switch off **Allow Copilot to read context clues on the web** (3). Copilot then no longer reads your pages.
 
-      In Chrome, open **AI innovations** (2), then **Gemini in Chrome**. There you can hide the button and switch off **Share current tab by default** (3).
+      In Chrome, open **AI innovations** (2), then **Gemini in Chrome**. Switch off **Share current tab by default** (3). There you can also hide the button. You can switch it all on again later.
     image:
       src: media/shared/browser/ai-off.svg
       alt: The settings page of a browser. 1 is the three dots at the top right. 2 is the chosen line of the menu on the left. 3 is the first of three switches on the right, off and circled.
@@ -181,4 +182,4 @@ Chrome, Edge and other browsers now come with AI. It can explain the page you ar
 
 This lesson shows what that AI sees, where it has no place and how to switch it off. Most of it is reading. Only steps 2 and 9 ask you to do something on a computer.
 
-The pictures are simple drawings. The real screen has more words on it, but things sit in the same places.
+The pictures are simple drawings. The real screen has more words on it, but everything is in the same place.
