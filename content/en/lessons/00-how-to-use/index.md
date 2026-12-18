@@ -121,7 +121,7 @@ steps:
     text: |
       Some steps have a big button such as **Open wikipedia.org**. It opens the website in a new tab. This lesson stays open.
 
-      To come back, press **⋯** at the bottom right (1), then **All Tabs** (2), then this lesson's tab (3). Go to the website the same way: press its tab (4).
+      To come back, press **⋯** at the bottom right (1), then **All Tabs** (2), then this lesson's tab (3). Go to the website the same way: press its tab (4). Phone on its side? The tabs are in a row at the top: press the one you need.
 
       Did an app open? Swipe up from the bottom edge, hold, then press Safari (5).
 

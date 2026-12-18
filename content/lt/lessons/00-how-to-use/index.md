@@ -120,7 +120,7 @@ steps:
     text: |
       Kai kuriuose žingsniuose yra didelis mygtukas, pavyzdžiui, **Atidaryti lt.wikipedia.org**. Jis atveria svetainę naujame skirtuke. Ši pamoka lieka atverta.
 
-      Norėdami grįžti, paspauskite **⋯** apačioje dešinėje (1), tada **Visi skirtukai** (2), tada šios pamokos skirtuką (3). Į svetainę pereisite taip pat: paspauskite jos skirtuką (4).
+      Norėdami grįžti, paspauskite **⋯** apačioje dešinėje (1), tada **Visi skirtukai** (2), tada šios pamokos skirtuką (3). Į svetainę pereisite taip pat: paspauskite jos skirtuką (4). Telefoną laikote gulsčiai? Skirtukai yra eilutėje viršuje: paspauskite reikiamą.
 
       Atsivėrė programėlė, ne „Safari“? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite „Safari“ (5).
 
