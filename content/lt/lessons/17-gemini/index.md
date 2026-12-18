@@ -18,6 +18,8 @@
 #   „Gemini“ istorija, Istorija, Pokalbio turinys, įskaitant tekstą ir įkėlimus, Išjungti, Daugiau,
 #   Ištrinti, Visas laikotarpis, Live, Baigti. Those pages say they may be translated by AI, and nobody
 #   signed in to write this lesson: check the words on a real screen (capture/manual/ai-providers.md).
+# - Seen 2026-12-18 in a phone-sized browser (Android and iPhone sizes, signed out): Menu (three lines)
+#   at the top left, the plus at the left and the microphone at the right of the text field.
 # - Not on a help page: the microphone in the text field of the website and the look of the
 #   "Add files" button (steps 4 and 5 name them by their signs).
 # - Pictures: steps 1 to 5 are the real page of gemini.google.com before signing in, made by
@@ -67,20 +69,20 @@ steps:
       src: third-party/lt/17-gemini/1.webp
       alt: 'Naršyklės adreso eilutė su adresu gemini.google.com, ji apibrėžta. Po ja – „Gemini“ puslapis: viršuje dešinėje mygtukas „Prisijungti“, apačioje teksto laukelis klausimui.'
       credit: Gemini yra Google LLC prekių ženklas.
-    tip: „Android“ telefone „Gemini“ programėlė gali jau būti. Jei ne, įsidiekite ją iš programėlių parduotuvės. Patikrinkite, ar kūrėjas – „Google“.
+    tip: Šią pamoką darykite naršyklėje. Tik „Gemini“ programėlė telefonui turi pokalbį balsu (**Live**, 4 žingsnis). Diegiate ją? Patikrinkite, ar kūrėjas – „Google“.
   - title: Prisijunkite su „Google“ paskyra
     kind: do
     text: |
       Beveik viskam „Gemini“ reikia „Google“ paskyros: išsaugotiems pokalbiams, nuotraukoms, balsui.
 
-      Turite „Gmail“ arba „Android“ telefoną? Vadinasi, paskyrą jau turite. Paspauskite **Prisijungti** ir pasirinkite savo paskyrą.
+      Turite „Gmail“ arba „Android“ telefoną? Vadinasi, paskyrą jau turite. Paspauskite **Prisijungti** ir pasirinkite savo paskyrą arba įrašykite jos el. pašto adresą.
 
       „Gemini“ nemokama. Banko kortelės ji neprašo.
     image:
       src: third-party/lt/17-gemini/2.webp
       alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mygtuką „Prisijungti“ viršuje dešinėje.
       credit: Gemini yra Google LLC prekių ženklas.
-    tip: Dar neturite „Google“ paskyros? [Susikurkite el. pašto dėžutę](lesson:01-email). Toje pamokoje ją ir susikursite. Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
+    tip: Dar neturite „Google“ paskyros? [Susikurkite el. pašto dėžutę](lesson:01-email). Toje pamokoje ją ir susikursite. Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.
   - title: Užduokite pirmąjį klausimą
     kind: do
     text: |
@@ -98,7 +100,7 @@ steps:
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
-      Kompiuteryje: teksto laukelyje paspauskite mikrofoną ir kalbėkite. Žodžiai virsta tekstu. Išsiųskite jį kaip įprastai.
+      Naršyklėje (kompiuteryje ar telefone): teksto laukelyje paspauskite mikrofoną ir kalbėkite. Žodžiai virsta tekstu. Išsiųskite jį kaip įprastai.
 
       Telefono programėlėje „Gemini“: ekrano apačioje paspauskite **Live**. Tai pokalbis balsu. „Gemini“ atsako balsu. Norėdami baigti, paspauskite **Baigti**.
 
@@ -129,20 +131,20 @@ steps:
     text: |
       Jei nieko nekeičiate, „Google“ gali naudoti jūsų pokalbius savo DI mokyti. Tai galima išjungti. Pokalbiai lieka kaip buvę.
 
-      Kompiuteryje: paspauskite **Nustatymai** (1), tada **„Gemini“ istorija** (2). Telefono programėlėje: paspauskite meniu, tada **Nustatymai**, tada **Istorija**.
+      Telefone pirmiausia paspauskite meniu viršuje kairėje. Paspauskite **Nustatymai** (1), tada **„Gemini“ istorija** (2). Telefono programėlėje ši eilutė vadinasi **Istorija**.
 
       Nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus** (3). Tada paspauskite **Išjungti** (4).
     image:
       src: media/shared/gemini/history.svg
       alt: „Gemini“ puslapis. 1 – nustatymai su krumpliaračiu šoninio skydelio apačioje. 2 – eilutė su laikrodžiu mažame meniu. 3 – apibrėžtas tuščias žymimasis langelis. 4 – apibrėžtas tamsus mygtukas.
-    tip: Nenorite jokio pokalbių sąrašo? Lange **„Gemini“ istorija** viršuje paspauskite užrašą, kad istorija įjungta, tada **Išjungti**. „Google“ pokalbius vis tiek laiko apie du mėnesius.
+    tip: Nenorite jokio pokalbių sąrašo? Lange **„Gemini“ istorija** viršuje paspauskite mygtuką, rodantį, kad istorija įjungta, tada **Išjungti**. „Google“ pokalbius vis tiek laiko apie du mėnesius.
     warning: Dalį pokalbių skaito „Google“ dirbantys žmonės. Jų perskaitytas pokalbis saugomas iki trejų metų. Niekada nerašykite to, ko neturėtų matyti svetimas žmogus.
   - title: Asmeniškiems dalykams – laikinas pokalbis
     kind: do
     text: |
       Laikinas pokalbis nerodomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti.
 
-      Šalia **Naujas pokalbis** (1) paspauskite **Laikinas pokalbis** (2). Telefone pirmiausia paspauskite meniu (3). Tada klauskite kaip įprastai.
+      Telefone pirmiausia paspauskite meniu (3). Šalia **Naujas pokalbis** (1) paspauskite **Laikinas pokalbis** (2): punktyru nupieštą kalbos burbulą. Tada klauskite kaip įprastai.
 
       Kai iš pokalbio išeinate, jo nebegalima atidaryti.
     image:
@@ -164,9 +166,9 @@ steps:
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
-      Jūsų pokalbių sąrašas yra šoniniame skydelyje. Jei jis paslėptas, viršuje paspauskite meniu.
+      Jūsų pokalbių sąrašas yra šoniniame skydelyje. Jei jis paslėptas (telefone), viršuje kairėje paspauskite meniu.
 
-      Kompiuteryje: užveskite pelę ant pokalbio, paspauskite **Daugiau** (trys taškai) (1), tada **Ištrinti** (2).
+      Naršyklėje: šalia pokalbio paspauskite **Daugiau** (trys taškai) (1), tada **Ištrinti** (2). Kompiuteryje taškai atsiranda, kai pelė yra ant pokalbio.
 
       Telefono programėlėje: paspauskite ir palaikykite pokalbį, tada paspauskite **Ištrinti**.
     image:
