@@ -1,8 +1,8 @@
 /**
  * The end of a lesson (docs/DESIGN.md, "End of lesson"): a clear win, never a score. "You can now:"
- * lists the names of the skills the lesson teaches (`teaches:`, content/<lang>/skills.yaml), with
- * "Print my progress card" under it, then the next lesson as the one amber key. No points, no
- * streak, no badge, no percentage.
+ * lists the names of the skills the lesson teaches (`teaches:`, content/<lang>/skills.yaml), the
+ * next lesson as the one amber key right under it (on a phone's first screen), then "Print my
+ * progress card". No points, no streak, no badge, no percentage.
  */
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
@@ -64,28 +64,37 @@ test('every end page says "You can now:" with the skills of its lesson, and link
         .trim();
     const shown = [...block.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => plain(m[1]!));
     const want = teaches(lang, id).map((s) => skillName(lang, s) ?? s);
-    if (shown.join(' | ') !== want.join(' | ')) misses.push(`${p}: says ${JSON.stringify(shown)}, the lesson teaches ${JSON.stringify(want)}`);
-    if (!/<a class="button button-secondary" href="[^"]*\/card\/"[^>]*data-card-link/.test(block)) misses.push(`${p}: no link to the progress card`);
+    if (shown.join(' | ') !== want.join(' | '))
+      misses.push(`${p}: says ${JSON.stringify(shown)}, the lesson teaches ${JSON.stringify(want)}`);
+    const after = page.split('data-can-now')[1] ?? '';
+    if (!/<a class="button button-secondary" href="[^"]*\/card\/"[^>]*data-card-link/.test(after))
+      misses.push(`${p}: no link to the progress card`);
     // A result, not a score: no percentage, no points.
     if (/\d\s?%/.test(plain(page.split('<main')[1]?.split('</main>')[0] ?? ''))) misses.push(`${p}: a percentage on the end page`);
   }
   expect(misses).toEqual([]);
 });
 
-test('the end page in a browser: the win under the title, the card one press away, the next lesson the amber key', async ({ page }) => {
+test('on a phone: the win, then the next lesson in sight, then the card', async ({ browser }, info) => {
   const end = ends.find(({ p }) => langOf(p) === config.defaultLocale && html(p).includes('data-next-lesson'));
   test.skip(!end, 'no end page with a next lesson');
+  test.skip(info.project.name !== 'phone', "a phone's first screen");
+  // A small phone: the next lesson's key starts on its first screen, under the win.
+  const context = await browser.newContext({ ...info.project.use, viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
   await page.goto(end!.p);
   const win = page.locator('[data-can-now]');
   await expect(win.getByRole('heading', { name: t('player.canNow') })).toBeVisible();
   await expect(win.locator('li').first()).toBeVisible();
-  // Under the title and the stones, above the next lesson.
-  const [title, block, next] = await Promise.all(
-    [page.locator('h1'), win, page.locator('[data-next-lesson]')].map(async (l) => (await l.boundingBox())!.y),
-  );
+  const next = page.locator('[data-next-lesson]');
+  const card = page.locator('[data-card-link]');
+  const [title, block, key, print] = await Promise.all([page.locator('h1'), win, next, card].map(async (l) => (await l.boundingBox())!.y));
   expect(block).toBeGreaterThan(title!);
-  expect(next).toBeGreaterThan(block!);
+  expect(key).toBeGreaterThan(block!);
+  expect(print).toBeGreaterThan(key!);
+  expect(key, 'the next lesson starts on the first screen').toBeLessThan(844);
   await expect(page.locator('main .button:not(.button-secondary)')).toHaveCount(1);
-  await win.getByRole('link', { name: t('progress.print') }).click();
+  await card.click();
   await expect(page).toHaveURL(/\/card\/$/);
+  await context.close();
 });

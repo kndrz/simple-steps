@@ -3,8 +3,9 @@
  * End of a lesson: a quiet "well done" (one tick that draws itself), what the learner can do now,
  * then the next lesson. "You can now:" lists the names of the skills the lesson teaches (its
  * `teaches:`, content/<lang>/skills.yaml: each name says what a person can do, starting with a
- * verb), with "Print my progress card" under it: a result to keep, never a score, a streak, points
- * or a badge (docs/DESIGN.md, "End of lesson"). The page marks the lesson finished (finishing is
+ * verb); the next lesson's amber key comes right under it, still on a phone's first screen, then
+ * "Print my progress card": a result to keep, never a score, a streak, points or a badge
+ * (docs/DESIGN.md, "End of lesson"). The page marks the lesson finished (finishing is
  * reaching this page, on any device).
  *
  * On a device's own end page (/lessons/<id>/<device>/done/) the stones are that device's steps,
@@ -62,23 +63,7 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
               </li>
             ))}
           </ul>
-          <a class="button button-secondary" href={localeHref(lang, 'card')} data-card-link>
-            <Printer class="icon" />
-            {t('progress.print')}
-          </a>
         </section>
-      )
-    }
-    <p class="lead">{t('player.lessonDoneText')}</p>
-    {
-      questions.length > 0 && (
-        <p class="check-link">
-          <a class="button button-secondary" href={localeHref(lang, 'lessons', lesson.slug, 'check')} data-check-link>
-            <ListChecks class="icon" />
-            {t('check.open')}
-          </a>
-          <span class="small">{t('check.count', { n: questions.length })}</span>
-        </p>
       )
     }
     {
@@ -88,6 +73,24 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
         </a>
       ) : (
         <p>{t('player.allDone')}</p>
+      )
+    }
+    <p class="lead">{t('player.lessonDoneText')}</p>
+    <p class="card-link">
+      <a class="button button-secondary" href={localeHref(lang, 'card')} data-card-link>
+        <Printer class="icon" />
+        {t('progress.print')}
+      </a>
+    </p>
+    {
+      questions.length > 0 && (
+        <p class="check-link">
+          <a class="button button-secondary" href={localeHref(lang, 'lessons', lesson.slug, 'check')} data-check-link>
+            <ListChecks class="icon" />
+            {t('check.open')}
+          </a>
+          <span class="small">{t('check.count', { n: questions.length })}</span>
+        </p>
       )
     }
     <ul class="link-list">

@@ -689,21 +689,18 @@
   margin: 0 0 var(--s-5);
 }
 /* "You can now:" the skills of the lesson, each with a green tick (the colour of done, never amber:
-   the next lesson is the key to press), then "Print my progress card" as a plain key. A sheet like
-   the short version: read, not pressed. */
+   the next lesson is the key to press). No sheet around it: the next lesson's key comes right under
+   it and stays on a phone's first screen; "Print my progress card" waits under that key. */
 .can-now {
   max-width: var(--measure);
-  margin: 0 0 var(--s-5);
-  padding: var(--s-4);
-  border: var(--bw) solid var(--line);
-  border-radius: var(--r-3);
+  margin: 0 0 var(--s-4);
 }
 .can-now h2 {
-  margin: 0 0 var(--s-3);
+  margin: 0 0 var(--s-2);
   font-size: var(--t-lead);
 }
 .can-now-list {
-  margin: 0 0 var(--s-4);
+  margin: 0;
   padding: 0;
   list-style: none;
   font-size: var(--t-read);
@@ -715,10 +712,16 @@
   margin: 0 0 var(--s-2);
   overflow-wrap: anywhere;
 }
+.can-now-list li:last-child {
+  margin-bottom: 0;
+}
 .can-now-list .icon {
   flex: none;
   margin-top: 0.2em;
   color: var(--done);
+}
+.done .card-link {
+  margin: 0 0 var(--s-4);
 }
 .done .button-giant {
   max-width: var(--measure);
