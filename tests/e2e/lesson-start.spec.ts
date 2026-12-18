@@ -1,0 +1,42 @@
+/**
+ * A lesson's first page starts with Start (docs/DESIGN.md, "Lesson, first page"): the giant key to
+ * the steps ("Show me step by step", "Continue from step n") stands on the first screen of a small
+ * phone in every language, before the short version, which follows right under it with its
+ * "Explain it simply" key: the answer and the comparison stay one press away. A lesson that asks
+ * for the device first keeps the short version above the question (nobody has to choose to read it).
+ */
+import { readFileSync } from 'node:fs';
+import { expect, test } from '@playwright/test';
+import { builtPages } from './helpers';
+
+const html = (p: string) => readFileSync(`dist/${p}index.html`, 'utf8');
+/** Every lesson's first page with the giant key: /lessons/<id>/ and a device's /lessons/<id>/<device>/, in every language. */
+const covers = builtPages().filter(
+  (p) => /^(?:[a-z-]+\/)?lessons\/[^/]+\/(?:[a-z]+\/)?$/.test(p) && html(p).includes('data-cover=') && html(p).includes('data-go'),
+);
+
+test('the Start key stands on the first screen of a 360 x 640 phone, before the short version, on every lesson', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'a phone size');
+  test.setTimeout(30_000 + covers.length * 1_500);
+  expect(covers.length).toBeGreaterThan(10);
+  await page.setViewportSize({ width: 360, height: 640 });
+  const misses: string[] = [];
+  for (const p of covers) {
+    await page.goto(p);
+    const key = (await page.locator('[data-go]').boundingBox())!;
+    const short = (await page.locator('.short').boundingBox())!;
+    if (key.y < 0 || key.y + key.height > 640) misses.push(`${p}: the Start key at ${Math.round(key.y)}-${Math.round(key.y + key.height)}`);
+    if (short.y < key.y + key.height) misses.push(`${p}: the short version starts at ${Math.round(short.y)}, above the end of the key`);
+    if (html(p).includes('data-explain') && !(await page.locator('.short [data-explain-open], .short details[data-explain] > summary').count()))
+      misses.push(`${p}: no "Explain it simply" key in the short version`);
+  }
+  expect(misses).toEqual([]);
+});
+
+test('a lesson that asks for the device keeps the short version above the question', async ({ page }) => {
+  const asks = builtPages().find((p) => /^lessons\/[^/]+\/$/.test(p) && html(p).includes('data-device-pick'));
+  test.skip(!asks, 'no lesson asks for the device on its first page');
+  await page.goto(asks!);
+  expect((await page.locator('.short').boundingBox())!.y).toBeLessThan((await page.locator('[data-device-pick]').boundingBox())!.y);
+  await expect(page.locator('[data-go]')).toHaveCount(0);
+});

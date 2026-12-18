@@ -66,15 +66,16 @@ test('start: the question can be skipped ("I know this, skip")', async ({ page }
   await expect(page).toHaveURL(new RegExp(`${root}lessons/$`));
 });
 
-test('lesson: the short version comes first, then "Show me step by step"', async ({ page }) => {
+test('lesson: "Show me step by step" comes first, then the short version', async ({ page }) => {
   await page.goto(guideUrl);
   await expect(page.getByRole('heading', { level: 2, name: t('lessons.short') })).toBeVisible();
   const lines = await page.locator('.short-list li').count();
   expect(lines).toBeGreaterThanOrEqual(3);
   expect(lines).toBeLessThanOrEqual(5);
-  // The short version and the key to the steps fit on the first screen of a desktop.
+  // The key to the steps first (tests/e2e/lesson-start.spec.ts: on a phone's first screen), the short version under it.
   const key = page.locator('.button-giant');
   await expect(key).toHaveText(t('lessons.stepByStep'));
+  expect((await key.boundingBox())!.y).toBeLessThan((await page.locator('.short').boundingBox())!.y);
   await key.click();
   await expect(page).toHaveURL(new RegExp(`${guideUrl}1/$`));
 });
