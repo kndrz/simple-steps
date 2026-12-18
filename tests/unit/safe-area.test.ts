@@ -47,6 +47,47 @@ const pinned = (body: string) => {
   if (/(^|[;\s])inset\s*:/.test(body)) return [...SIDES];
   return SIDES.filter((side) => new RegExp(`(^|[;\\s])${side}\\s*:`).test(body));
 };
+/** Room for an unsafe edge: the edge's own --safe-* or, on a side, the gutter that includes it. */
+const keeps = (value: string, side: string) => value.includes(`var(--safe-${side})`) || value.includes(`var(--gutter-${side})`);
+
+/** Splits a value at its top-level spaces: "calc(a + b) 0" → ["calc(a + b)", "0"]. */
+function words(value: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let word = '';
+  for (const ch of value.trim()) {
+    if (ch === '(') depth++;
+    if (ch === ')') depth--;
+    if (/\s/.test(ch) && depth === 0) {
+      if (word) out.push(word);
+      word = '';
+    } else word += ch;
+  }
+  if (word) out.push(word);
+  return out;
+}
+
+/** What a rule sets one side to: its offset (top, inset) or its padding (padding, padding-block, …). */
+function sideValues(body: string, side: (typeof SIDES)[number], family: 'offset' | 'padding') {
+  const axis = side === 'top' || side === 'bottom' ? 'block' : 'inline';
+  const first = side === 'top' || side === 'left';
+  const four = { top: 0, right: 1, bottom: 2, left: 3 }[side];
+  const props =
+    family === 'offset' ? [side, 'inset'] : ['padding', `padding-${side}`, `padding-${axis}`, `padding-${axis}-${first ? 'start' : 'end'}`];
+  const found: { prop: string; value: string }[] = [];
+  for (const decl of body.split(';')) {
+    const at = decl.indexOf(':');
+    const prop = decl.slice(0, at).trim();
+    if (at < 0 || !props.includes(prop)) continue;
+    const w = words(decl.slice(at + 1));
+    let value = w.join(' ');
+    if (prop === 'padding' || prop === 'inset') value = [w[0], w[1] ?? w[0], w[2] ?? w[0], w[3] ?? w[1] ?? w[0]][four] ?? '';
+    else if (prop === `padding-${axis}`) value = (first ? w[0] : (w[1] ?? w[0])) ?? '';
+    found.push({ prop, value });
+  }
+  return found;
+}
+
 const stuck = rules.filter((r) => /position\s*:\s*(fixed|sticky)/.test(r.body));
 
 describe('safe areas (viewport-fit=cover)', () => {
@@ -75,17 +116,22 @@ describe('safe areas (viewport-fit=cover)', () => {
     }
   });
 
-  it('a later rule for a stuck part does not drop its safe padding', () => {
-    for (const part of stuck) {
-      const needs = pinned(part.body).filter((side) => !new RegExp(`(^|[;\\s])${side}\\s*:[^;]*var\\(--safe-${side}\\)`).test(part.body));
-      for (const side of needs) {
-        // The shorthand or the side's own padding sets that side again.
-        const sets = new RegExp(`(^|[;\\s])padding(-${side}|-block)?\\s*:`);
-        for (const other of rules.filter((r) => r.selector === part.selector && r !== part && sets.test(r.body))) {
-          expect(other.body, `${other.file} ${other.selector} padding`).toContain(`var(--safe-${side})`);
+  it('a rule that sets a side again keeps its safe room (a short screen, a phone layout)', () => {
+    const problems: string[] = [];
+    for (const side of SIDES) {
+      for (const family of ['offset', 'padding'] as const) {
+        const values = (r: Rule) => sideValues(r.body, side, family);
+        // Selectors with safe room on this side somewhere: every other rule that sets the side keeps it.
+        const safe = new Set(rules.filter((r) => values(r).some((v) => keeps(v.value, side))).map((r) => r.selector));
+        for (const r of rules.filter((x) => safe.has(x.selector))) {
+          for (const v of values(r)) {
+            if (v.value !== '0' && !keeps(v.value, side))
+              problems.push(`${r.file} ${r.selector} { ${v.prop}: ${v.value} } drops --safe-${side}`);
+          }
         }
       }
     }
+    expect(problems).toEqual([]);
   });
 
   it('the dialogs (top layer, fixed to the screen) keep out of the clock and the home bar', () => {
