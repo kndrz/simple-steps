@@ -1,0 +1,38 @@
+/**
+ * How the pages look, where a machine can keep it (docs/DESIGN.md, "Look-and-feel round 1"):
+ * the footer's parts side by side on a wide screen and its page links in even columns on a phone;
+ * home's lessons in one sheet per level, each row a link from edge to edge; a lesson's first page
+ * with its list of steps beside the short version on a laptop; and one amber key per page, the
+ * marker (docs/DESIGN.md, "Three ideas"). Runs on any fork's build: it reads the layout, not words.
+ */
+import { expect, type Page, test } from '@playwright/test';
+
+const LAPTOP = { width: 1280, height: 800 };
+const PHONE = { width: 360, height: 740 };
+
+async function box(page: Page, selector: string) {
+  const b = await page.locator(selector).first().boundingBox();
+  if (!b) throw new Error(`${selector} is not shown on ${page.url()}`);
+  return b;
+}
+
+test('footer: on a wide screen the links left, the contact right, the small print in two columns; on a phone the page links two by two', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  await page.setViewportSize(LAPTOP);
+  await page.goto('');
+  const nav = await box(page, '.footer-nav');
+  const contact = await box(page, '.footer-contact');
+  expect(contact.x, 'the contact stands right of the links').toBeGreaterThanOrEqual(nav.x + nav.width);
+  const fine = page.locator('.footer-fine > *');
+  await expect(fine).toHaveCount(2);
+  const [left, right] = [(await fine.nth(0).boundingBox())!, (await fine.nth(1).boundingBox())!];
+  expect(Math.abs(left.y - right.y), 'the two parts of the small print start on one line').toBeLessThan(2);
+  expect(right.x).toBeGreaterThanOrEqual(left.x + left.width);
+
+  await page.setViewportSize(PHONE);
+  const links = page.locator('.site-footer .footer-links a');
+  const [first, second] = [(await links.nth(0).boundingBox())!, (await links.nth(1).boundingBox())!];
+  expect(Math.abs(first.y - second.y), 'the first two page links share a row').toBeLessThan(2);
+});

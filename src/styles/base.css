@@ -254,10 +254,51 @@ main {
 .site-footer-inner {
   max-width: var(--page);
   margin-inline: auto;
-  padding: var(--s-4) var(--gutter-right) calc(var(--s-6) + var(--safe-bottom)) var(--gutter-left);
+  padding: var(--s-5) var(--gutter-right) calc(var(--s-6) + var(--safe-bottom)) var(--gutter-left);
 }
 .site-footer p {
   max-width: var(--measure);
+}
+/* Where to go and whom to write first; the small print after a thin line, quieter and last. */
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3) var(--s-7);
+}
+.footer-contact .email-block > :last-child,
+.footer-fine > :last-child,
+.footer-fine > div > :last-child {
+  margin-bottom: 0;
+}
+.footer-fine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--s-7);
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: var(--bw) solid var(--line);
+}
+/* The page links side by side in even columns (two on a phone), not a ragged run of rows; with
+   very big text one column. */
+.site-footer .footer-links {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.5rem), 1fr));
+  gap: 0 var(--s-2);
+}
+@media (min-width: 48em) {
+  .footer-main {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .site-footer .footer-links {
+    display: flex;
+  }
+}
+@media (min-width: 62em) {
+  .footer-fine {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .footer-row {
   display: flex;

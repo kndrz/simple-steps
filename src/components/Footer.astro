@@ -22,33 +22,45 @@ const email = config.operator.email;
 ---
 <footer class="site-footer">
   <div class="site-footer-inner">
-    {
-      alternates.length > 1 && (
-        <nav aria-label={t('nav.language')} class="lang-switch footer-row">
-          <p class="lang-label" aria-hidden="true">
-            <Languages class="icon" />
-            {t('nav.language')}
-          </p>
-          <ul class="nav-list">
-            {alternates.map((a) => (
-              <li>
-                <a href={a.path} hreflang={a.lang} lang={a.lang} aria-current={a.lang === lang ? 'true' : undefined}>
-                  {a.name}
-                </a>
-              </li>
-            ))}
+    <!-- Wide screens: the ways to go (language, the legal pages) left, the contact right; the small
+         print under a thin line, in two columns (docs/DESIGN.md › Footer). -->
+    <div class="footer-main">
+      <div class="footer-nav">
+        {
+          alternates.length > 1 && (
+            <nav aria-label={t('nav.language')} class="lang-switch footer-row">
+              <p class="lang-label" aria-hidden="true">
+                <Languages class="icon" />
+                {t('nav.language')}
+              </p>
+              <ul class="nav-list">
+                {alternates.map((a) => (
+                  <li>
+                    <a href={a.path} hreflang={a.lang} lang={a.lang} aria-current={a.lang === lang ? 'true' : undefined}>
+                      {a.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )
+        }
+        <nav aria-label={t('footer.imprint')} class="footer-row">
+          <ul class="footer-links">
+            {pages.map((p) => <li><a href={localeHref(lang, p.slug)}>{t(`footer.${p.slug}`)}</a></li>)}
           </ul>
         </nav>
-      )
-    }
-    <nav aria-label={t('footer.imprint')} class="footer-row">
-      <ul class="footer-links">
-        {pages.map((p) => <li><a href={localeHref(lang, p.slug)}>{t(`footer.${p.slug}`)}</a></li>)}
-      </ul>
-    </nav>
-    <EmailAddress address={email} lang={lang} label={t('footer.contact')} />
-    <p class="small">{t('footer.notAffiliated')}</p>
-    <p class="small">{t('footer.licenses')}</p>
-    <p class="small"><a href={asset('third-party-notices.txt')} hreflang="en">{t('footer.thirdParty')}</a></p>
+      </div>
+      <div class="footer-contact">
+        <EmailAddress address={email} lang={lang} label={t('footer.contact')} />
+      </div>
+    </div>
+    <div class="footer-fine">
+      <p class="small">{t('footer.notAffiliated')}</p>
+      <div>
+        <p class="small">{t('footer.licenses')}</p>
+        <p class="small"><a href={asset('third-party-notices.txt')} hreflang="en">{t('footer.thirdParty')}</a></p>
+      </div>
+    </div>
   </div>
 </footer>
