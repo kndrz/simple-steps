@@ -25,7 +25,7 @@ short:
   - 'Paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti, iki kada ir kiek man tai kainuos?“'
   - 'Tada paklauskite: „Į ką atkreipti dėmesį prieš pasirašant?“'
   - Sumas ir datas pasitikrinkite pačiame dokumente.
-  - Kai sutartyje – rimti pinigai, DI teisininko neatstoja. Prieš pasirašydami pasitarkite su juo.
+  - Kai sutartyje – rimti pinigai, DI teisininko neatstoja. Prieš pasirašydami pasitarkite su teisininku.
 explain:
   image: media/shared/explain/small-print.svg
   alt: Tarp žmogaus ir pagalbininko – ilgas lapas smulkaus teksto. Pagalbininkas laiko padidinamąjį stiklą virš dviejų eilučių. Žmogus laiko rašiklį ir dar nepasirašė.
@@ -41,10 +41,11 @@ country:
 steps:
   - title: Uždenkite asmens duomenis
     kind: do
+    away: none
     text: |
       DI nereikia žinoti, kas jūs. Jam reikia tik dokumento teksto.
 
-      Prieš fotografuodami, popieriaus juostele uždenkite asmens kodą. Taip pat uždenkite banko sąskaitos numerį ir parašą.
+      Prieš fotografuodami, popieriaus juostele uždenkite asmens kodą. Taip pat uždenkite vardą ir pavardę, banko sąskaitos numerį ir parašą.
 
       Kopijuojate tekstą? Tada šiuos dalykus ištrinkite.
     image:
@@ -55,17 +56,21 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę ([kaip tai padaryti](lesson:05-first-ai-question)). Šalia teksto laukelio paspauskite pliuso ženklą **+** ir pasirinkite nuotraukų ir failų pridėjimą (**Add photos & files**) (1). Telefonas paklaus, kuo naudotis: pasirinkite fotoaparatą (2).
+      Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę ([kaip tai padaryti](lesson:05-first-ai-question)).
 
-      Fotografuokite po vieną puslapį, tiesiai iš viršaus, šviesioje vietoje. Visas tekstas turi tilpti į kadrą.
+      Šalia teksto laukelio paspauskite pliuso ženklą **+**. Pasirinkite eilutę su sąvaržėle (1). Telefonas paklaus, kuo naudotis: pasirinkite fotoaparatą (2). Jei paklaus, leiskite juo naudotis.
+
+      Kiekvieną puslapį fotografuokite iš viršaus, šviesioje vietoje, kad tilptų visas tekstas.
+
+      Kompiuteryje? Šį ir tolesnius žingsnius darykite telefone.
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: Du telefonai su „ChatGPT“ (chatgpt.com). Kairėje virš pliuso ženklo atsidaręs meniu, 1 žymi pirmąją jo eilutę su sąvaržėle. Dešinėje – paties telefono meniu, 2 žymi eilutę su fotoaparatu.
-    tip: Dokumentą gavote el. paštu? Tada jo tekstą galite nukopijuoti ir įklijuoti. Fotografuoti nereikia.
+    tip: 'Dokumentą gavote el. paštu? Fotografuoti nereikia – nukopijuokite jo tekstą ir įklijuokite į teksto laukelį. Kompiuteryje: pele pažymėkite tekstą, paspauskite „Ctrl“ ir „C“, tada laukelyje – „Ctrl“ ir „V“.'
   - title: Paprašykite paaiškinti
     kind: do
     text: |
-      Prie nuotraukos parašykite klausimą (1): **Paaiškink paprastais žodžiais. Ką turiu padaryti, iki kada ir kiek man tai kainuos?**
+      Teksto laukelyje po nuotrauka parašykite klausimą (1): **Paaiškink paprastais žodžiais. Ką turiu padaryti, iki kada ir kiek man tai kainuos?**
 
       Paspauskite siuntimo mygtuką (2) – rodyklę šalia teksto laukelio.
     image:
@@ -74,7 +79,7 @@ steps:
   - title: Paklauskite, ko saugotis
     kind: do
     text: |
-      Tada parašykite: **Į ką atkreipti dėmesį prieš pasirašant?**
+      Kai DI atsakys, teksto laukelyje parašykite ir išsiųskite: **Į ką atkreipti dėmesį prieš pasirašant?**
 
       Galite klausti ir tiksliau: **Ar yra baudų, papildomų mokesčių arba automatinio pratęsimo?**
     image:
@@ -83,7 +88,7 @@ steps:
   - title: Klauskite apie nesuprantamas vietas
     kind: do
     text: |
-      Nesupratote žodžio ar punkto? Klauskite tol, kol bus aišku. Pavyzdžiui:
+      Perskaitykite atsakymą. Nesupratote žodžio ar punkto? Klauskite tol, kol bus aišku. Pavyzdžiui:
 
       **Ką reiškia 5.2 punktas?**
 
@@ -94,9 +99,9 @@ steps:
   - title: Sumas ir datas pasitikrinkite dokumente
     kind: do
     text: |
-      DI gali suklysti arba ką nors praleisti. Paklauskite: **Kuriame punkte tai parašyta?**
+      DI gali suklysti arba ką nors praleisti. Paklauskite: **Kuriuose punktuose parašytos šios sumos ir datos?**
 
-      Tada tą punktą susiraskite pačiame dokumente. Kiekviena suma ir data ten turi būti tokia pati.
+      Tada tuos punktus susiraskite pačiame dokumente. Kiekviena suma ir data dokumente turi būti tokia pati kaip DI atsakyme.
     image:
       src: media/shared/ai/check-source.svg
       alt: Kairėje – DI atsakymas su paryškinta eilute. Dešinėje – dokumentas, kuriame ta pati eilutė surasta per didinamąjį stiklą.

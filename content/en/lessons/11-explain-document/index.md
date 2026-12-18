@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: 55ee716b78e9}
+translatedFrom: {lang: lt, source: 3ae0d38ec00d}
 countryChecked: [step 1 tip, step 7 tip]
 order: 11
 group: work
@@ -42,31 +42,36 @@ country:
 steps:
   - title: Cover your personal details
     kind: do
+    away: none
     text: |
       AI does not need to know who you are. It only needs the text of the document.
 
-      Before you take the photo, lay a strip of paper over your ID number. Do the same with your bank account number and your signature.
+      Before you take the photo, lay a strip of paper over your ID number. Do the same with your name, your bank account number and your signature.
 
       You are copying the text instead? Then delete these things.
     image:
       src: media/shared/ai/cover-data.svg
       alt: A document with two lines covered by dark strips.
-    tip: Cover your personal number above all, for example your national ID or social security number. It usually stands next to your name.
+    tip: 'Most important: cover your ID number, for example your national ID or social security number. It usually stands next to your name.'
   - title: Take a photo of the document
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**, or open another AI app ([how to do that](lesson:05-first-ai-question)). Next to the text field, press the plus sign **+** and choose **Add photos & files** (1). Your phone asks what to use: choose the camera (2).
+      Press **Open chatgpt.com**, or open another AI app ([how to do that](lesson:05-first-ai-question)).
 
-      Photograph one page at a time, directly from above, in a bright place. All the text must fit in the picture.
+      Next to the text field, press the plus sign **+**. Choose **Add photos & files**, the line with a paper clip (1). Your phone asks what to use: choose the camera (2). Allow the camera if it asks.
+
+      Photograph each page from above, in good light, with all its text in the picture.
+
+      On a computer? Do this step and the next ones on your phone.
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: 'Two phones with ChatGPT at chatgpt.com. Left: the menu over the plus sign is open, and 1 marks its first line, with a paper clip. Right: the phone''s own menu, and 2 marks the line with a camera.'
-    tip: The document came by email? Then you can copy its text and paste it. No photo is needed.
+    tip: 'The document came by email? No photo is needed. Copy its text and paste it into the text field. On a computer: select the text with the mouse, press Ctrl and C, then Ctrl and V in the field.'
   - title: Ask for an explanation
     kind: do
     text: |
-      Next to the photo, write your question (1): **Explain this in simple words. What do I have to do, by when, and what does it cost me?**
+      In the text field, under the photo, write your question (1): **Explain this in simple words. What do I have to do, by when, and what does it cost me?**
 
       Press the send key (2), the arrow next to the text field.
     image:
@@ -75,7 +80,7 @@ steps:
   - title: Ask what to watch out for
     kind: do
     text: |
-      Then write: **What should I watch out for before I sign?**
+      When AI has answered, write in the text field and send: **What should I watch out for before I sign?**
 
       You can also ask more exactly: **Are there fines, extra fees or automatic renewal?**
     image:
@@ -84,7 +89,7 @@ steps:
   - title: Ask about the parts you do not understand
     kind: do
     text: |
-      You did not understand a word or a clause? Ask until it is clear. For example:
+      Read the answer. You did not understand a word or a clause? Ask until it is clear. For example:
 
       **What does clause 5.2 mean?**
 
@@ -95,16 +100,16 @@ steps:
   - title: Check amounts and dates in the document
     kind: do
     text: |
-      AI can be wrong, or miss something. Ask: **In which clause does it say that?**
+      AI can be wrong, or miss something. Ask: **In which clauses are these amounts and dates?**
 
-      Then find that clause in the document itself. Every amount and every date there must be the same.
+      Then find those clauses in the document itself. Every amount and date in the document must be the same as in the AI's answer.
     image:
       src: media/shared/ai/check-source.svg
       alt: On the left an answer from AI with one line highlighted. On the right the document, where the same line is found with a magnifying glass.
   - title: For large sums, talk to a lawyer
     kind: read
     text: |
-      AI helps you understand a document and prepare your questions. It does not answer for its mistakes. You are the one who signs.
+      AI helps you understand a document and prepare your questions. It is not responsible for its mistakes. You are the one who signs.
 
       Before you sign a loan, a housing contract or a work contract, show it to a lawyer.
     image:
