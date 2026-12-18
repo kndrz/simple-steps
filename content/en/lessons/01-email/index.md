@@ -14,7 +14,7 @@
 #   language's letters there (for example ñ or ö).
 id: 01-email
 status: published
-translatedFrom: {lang: lt, source: c7014a2cefd2}
+translatedFrom: {lang: lt, source: e82f01d8db66}
 order: 1
 group: talk
 title: Create an email address
@@ -48,7 +48,7 @@ steps:
       src: third-party/en/01-email/1.webp
       alt: Google's sign-in page in a new tab, its address accounts.google.com at the top. An arrow points at the link “Create account”, marked 1.
       credit: Gmail is a trademark of Google LLC.
-    tip: If Google asks who the account is for, choose **For my personal use**.
+    tip: If Google asks who the account is for, choose **For my personal use**. Did the Gmail app or a mailbox open? Then this device is already signed in to a Google account with an email address. Press the round picture at the top right to see it. Want a new address? Press that picture, choose to add another account, then **Create account**.
   - title: Type your first and last name
     kind: do
     text: |
@@ -74,9 +74,9 @@ steps:
   - title: Say that you have no email address yet
     kind: do
     text: |
-      Google may ask for an email address or a phone number you already have. You are only now making your email address.
+      Google may ask for an email address or a phone number you already have. You do not have one yet: you are making it now.
 
-      Under the field, press the link **Don't have an email address or phone number?**
+      Do not type anything in the field. Under it, press the link **Don't have an email address or phone number?**
     image:
       src: third-party/en/01-email/4.webp
       alt: Google's page that asks for an email address or phone number. An arrow points at the link “Don't have an email address or phone number?” under the field.
@@ -110,17 +110,18 @@ steps:
     text: |
       Google checks that a person is making the account. Type your mobile phone number and press **Next**.
 
-      A text message with a 6-digit code arrives on your phone (1). On this phone, read the code in the notice at the top of the screen, without opening it. Type it in the field on the page (2) and press **Next** again.
+      A text message with a 6-digit code arrives on your phone (1). Doing this on that same phone? Then read the code in the notification at the top of the screen, and do not open the message. Type the code in the field on the page (2) and press **Next** again.
     image:
       src: media/shared/email/phone-code.svg
       alt: A phone with a text message that holds a 6-digit code, marked with the number 1. An arrow points to a page where the number 2 marks the field for the code, with a button under it.
-    warning: Type this code only on this Google page. Never tell it to anyone on the phone, and never send it on.
+    tip: Notification gone? Swipe down from the top edge of the screen. Doing this on a computer? You can open the message on your phone.
+    warning: Type this code only on this Google page. Never tell it to anyone on the phone, and never forward it.
   - title: Agree to the terms
     kind: do
     text: |
-      Google may offer to add a second email address for recovery. You do not have one, so press **Skip** (1).
+      Google may offer to add a second email address for recovery. No other address, or you do not want to add it? Press **Skip** (1).
 
-      The last page shows the privacy and terms. Scroll to the bottom and press **I agree** (2). Your new mailbox opens.
+      On the last page you see the privacy rules and the terms. Scroll to the bottom and press **I agree** (2). Your new mailbox opens.
     image:
       src: media/shared/email/terms-agree.svg
       alt: 'Two pages with an arrow between them. First, a page with one empty field: 1 is the light button on the left. Then a long page of text, scrolled to its end: 2 is the dark button at the bottom.'
@@ -128,4 +129,4 @@ steps:
 ---
 Keep your phone, a sheet of paper and a pen next to you.
 
-It is easiest to read the lesson on one device and make the email address on another. Only have one? Print the lesson: on any step, press **Stuck?** at the top.
+It is easiest to read the lesson on one device and make the email address on another. Only have a phone? That works too: the lesson and Google will be in separate tabs.

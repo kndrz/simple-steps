@@ -46,7 +46,7 @@ steps:
       src: third-party/lt/01-email/1.webp
       alt: „Google“ prisijungimo puslapis naujame skirtuke, viršuje jo adresas accounts.google.com. Rodyklė rodo į nuorodą „Sukurti paskyrą“, pažymėtą skaičiumi 1.
       credit: Gmail yra Google LLC prekių ženklas.
-    tip: Jei „Google“ paklaus, kam skirta paskyra, pasirinkite **Asmeniniams tikslams**.
+    tip: Jei „Google“ paklaus, kam skirta paskyra, pasirinkite **Asmeniniams tikslams**. Atsivėrė „Gmail“ programėlė ar pašto dėžutė? Vadinasi, čia jau prisijungta prie „Google“ paskyros su el. pašto adresu. Jį pamatysite paspaudę apvalų paveikslėlį viršuje dešinėje. Norite naujo adreso? Paspaudę tą paveikslėlį, pasirinkite pridėti kitą paskyrą, tada **Sukurti paskyrą**.
   - title: Įrašykite vardą ir pavardę
     kind: do
     text: |
@@ -74,7 +74,7 @@ steps:
     text: |
       „Google“ gali paprašyti jau turimo el. pašto adreso arba telefono numerio. Jūs el. paštą dar tik kuriate.
 
-      Po laukeliu paspauskite nuorodą **Neturite el. pašto adreso ar telefono numerio?**
+      Į laukelį nieko nerašykite. Po juo paspauskite nuorodą **Neturite el. pašto adreso ar telefono numerio?**
     image:
       src: third-party/lt/01-email/4.webp
       alt: „Google“ puslapis, prašantis el. pašto adreso arba telefono numerio. Rodyklė rodo į nuorodą „Neturite el. pašto adreso ar telefono numerio?“ po laukeliu.
@@ -108,15 +108,16 @@ steps:
     text: |
       „Google“ patikrina, ar paskyrą kuria žmogus. Įrašykite savo mobiliojo telefono numerį ir paspauskite **Kitas**.
 
-      Į telefoną ateis SMS žinutė su 6 skaitmenų kodu (1). Jei tai šis telefonas, kodą perskaitykite pranešime ekrano viršuje, jo neatidarę. Įrašykite kodą į laukelį puslapyje (2) ir vėl paspauskite **Kitas**.
+      Į telefoną ateis SMS žinutė su 6 skaitmenų kodu (1). Darote tame pačiame telefone? Tada kodą perskaitykite pranešime ekrano viršuje ir žinutės neatidarykite. Įrašykite kodą į laukelį puslapyje (2) ir vėl paspauskite **Kitas**.
     image:
       src: media/shared/email/phone-code.svg
       alt: Telefone – SMS žinutė su 6 skaitmenų kodu, pažymėta skaičiumi 1. Rodyklė rodo į puslapį, kuriame skaičiumi 2 pažymėtas laukelis kodui, o po juo – mygtukas.
+    tip: Pranešimas dingo? Perbraukite nuo viršutinio ekrano krašto žemyn. Darote kompiuteryje? Žinutę galite atidaryti telefone.
     warning: Šį kodą rašykite tik šiame „Google“ puslapyje. Niekam jo nesakykite telefonu ir nepersiųskite.
   - title: Sutikite su sąlygomis
     kind: do
     text: |
-      „Google“ dar gali pasiūlyti pridėti atsarginį el. pašto adresą. Jo neturite, todėl paspauskite **Praleisti** (1).
+      „Google“ dar gali pasiūlyti pridėti atsarginį el. pašto adresą. Kito adreso neturite arba nenorite jo pridėti? Paspauskite **Praleisti** (1).
 
       Paskutiniame puslapyje – privatumo ir naudojimo sąlygos. Slinkite į apačią ir paspauskite **Sutinku** (2). Atsivers jūsų nauja pašto dėžutė.
     image:
@@ -126,4 +127,4 @@ steps:
 ---
 Pasidėkite šalia telefoną, lapą ir rašiklį.
 
-Patogiausia pamoką skaityti viename įrenginyje, o el. paštą kurti kitame. Turite tik vieną? Atsispausdinkite pamoką – bet kuriame žingsnyje viršuje paspauskite **Įstrigote?**
+Patogiausia pamoką skaityti viename įrenginyje, o el. paštą kurti kitame. Turite tik telefoną? Tiks ir jis: pamoka ir „Google“ bus skirtinguose skirtukuose.
