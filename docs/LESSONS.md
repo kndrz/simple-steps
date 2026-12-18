@@ -167,6 +167,24 @@ steps:
   controls numbers them, and the text puts each number after its name: "**Settings** (2)"
   (rubric point 1 and 4; `lessons:check` rule `label`, an error in a published lesson).
 
+### Less to read
+
+A step shows one action. In sight on the page: its title, its picture, its text, its Open key, its
+warning and "I did it, next". The tip, both ways between the tabs and "If you opened another app"
+wait folded under one key, "Help: tabs and tip" ([DESIGN.md](DESIGN.md#screens), decision
+[008](decisions/DECISIONS.md#008-less-reading-a-clear-win)). So:
+
+- **The text says the one action**, where first, then what to press or type. What the picture
+  shows needs no words; a reason, an aside or "if it looks different" goes into the `tip:`.
+- **`warning:` only where the step can cost something** (money, an account, a code given away):
+  it stays in sight on every phone.
+- **A budget in letters, per language** (`lessons:check` rule `text-budget`): a step's text and
+  warning together may hold `meta.textBudget` letters of `locales/<lang>.json` (Lithuanian 240,
+  English 220: the middle step of each language on 2026-12-18; letters, because languages differ
+  in words). Over it is a hint while the Clarity loop trims the lessons to it; once the count is
+  zero, `meta.textBudgetStrict: "true"` makes it an error, and the build refuses a published
+  lesson over it.
+
 ### Numbers in pictures
 
 A number on a picture tells the learner "this one first, then that one". It only helps when the
@@ -401,6 +419,15 @@ Every lesson but an `understand` one needs at least one `do` step: something the
 their own phone, computer or paper (hint). A lesson without `recipe:` gets a hint asking for one.
 Like kinds, recipes are ids, the same in every language.
 
+**Try it first** (`practiceFirst: true`, a pilot on lessons 5 and 22, decision
+[008](decisions/DECISIONS.md#008-less-reading-a-clear-win)): the lesson opens with its practice,
+step 1, before any step to read; the steps to look at come after it, then "do it for real". The
+first page's key says "Try it right away". The order rule above still holds (nothing is done for
+real before the practice). `lessons:check` accepts the flag only with a `practice.yaml` whose
+`try:` is on step 1 (rule `practice`, an error), and every language has the same. **A new lesson
+for the first level** (`npm run new-lesson` puts it there) that can practise on a look-alike
+screen opens this way; `new-lesson` reminds of it.
+
 ### Explain it simply
 
 Some ideas stay abstract even in the short version: what AI is, why every account needs its own
@@ -520,7 +547,7 @@ uses. The whole model, with a diagram: [CURRICULUM.md](CURRICULUM.md).
 | `level: everyday` | yes | How far along a learner is: an id from `content/<lang>/levels.yaml`, from the first rung to the last: `start`, `everyday`, `confident`, `advanced`. |
 | `group: talk` | yes | The topic: an id from `content/<lang>/groups.yaml` (`device`, `internet`, `talk`, `ai`, `life`, `work`, `services`, `safe`). The field keeps its old name. |
 | `ai-stage: ask` | lessons that use AI | Its rung on the AI ladder (`aiStages` in `levels.yaml`): `understand`, `ask`, `check`, `create`, `delegate`. |
-| `teaches: [email-address]` | yes, `[]` is fine | What a learner can do after it: ids from `content/skills.yaml`. Only what its steps really do. |
+| `teaches: [email-address]` | yes, at least one | What a learner can do after it: ids from `content/skills.yaml`. Only what its steps really do. Its end page says "You can now:" with their names (`content/<lang>/skills.yaml`), so it is never empty (`lessons:check` rule `teaches`). |
 | `uses: [email-address]` | no | What it builds on. A skill it also teaches itself does not count. |
 | `platforms: [windows, mac]` | no | The devices it is for; left out, it works on any device (it happens in a web page). Ids: `android`, `iphone`, `windows`, `mac`, `chromebook`. |
 | `only: [iphone]` on a step | no | The step is for these devices only ([below](#one-lesson-several-devices)). |
@@ -806,6 +833,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | Blocks publishing (error) | Hint (warning) |
 |---|---|
 | front matter does not match the schema | a step without a picture or video |
+| no `teaches:` (the end page's "You can now:" comes from it) | a step whose text and warning hold more letters than `meta.textBudget` of its language (rule `text-budget`; an error with `meta.textBudgetStrict: "true"`, [less to read](#less-to-read)) |
 | `id` ≠ folder name | a sentence over 20 words, a step over 80 words |
 | a picture, clip, poster or captions file is missing | alt text over 200 characters |
 | a translation's picture, clip or captions file that is byte for byte its source language's (a stand-in `new-locale` copied: capture it again) | |
@@ -835,12 +863,12 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a `do` step that only a phone can do (`meta.touchWords`: "hold a finger", "camera") in a lesson for computers too, saying nothing of a computer in its text or tip (`meta.computerWords`) (rule `touch`) | |
 | a step to do that names a real web address without `open:`, or tells the learner to type into (or press) the address bar outside the Try it step; `open:` on a step that is not `do`, not a whole `https://` address, or a text that does not name the key, **Open gmail.com** (rule `open`, [same device](#doing-it-on-the-same-device)) | |
 | a number on a step picture that the text never says as "(n)" (or as a numbered list), a "(n)" in the text that is on no mark of the picture, or a drawing's numbers with a gap (1 and 3, no 2) ([numbers in pictures](#numbers-in-pictures)) | |
-| a Try it screen on a step that is not a `do` step; a `do` step before it ([recipes](#recipes)) | a place word ("at the top", "viršuje") next to the address bar, the tabs or **Back** in a step for every device, the short version or a Try it task (rule `position`) |
+| a Try it screen on a step that is not a `do` step; a `do` step before it; `practiceFirst: true` without a Try it on step 1 ([recipes](#recipes)) | a place word ("at the top", "viršuje") next to the address bar, the tabs or **Back** in a step for every device, the short version or a Try it task (rule `position`) |
 | the end text of a Try it (`done:`) that does not name the web address its step names ([hand over](#try-it-and-check-yourself)) | |
 | `explain:` without `alt`, with fewer than 2 or more than 4 `lines`, or with a picture that is not an SVG in `media/shared/` | a line of an explanation over 20 words, its alt text over 200 characters |
 | `explain:` that the default language has and a translation lacks (or the other way round), or with another drawing | |
 | a `level`, `ai-stage`, `group` or skill id that does not exist; skills that form a cycle (two lessons each waiting for the other); two lessons with one number (`07-a`, `007-b`) | a skill used but taught by no lesson, or first taught at a higher level; a skill without a name in a language |
-| `level`, `ai-stage`, `teaches`, `uses`, `platforms`, `recipe` or a step's `only` that differ from the default language; level, stage or track ids that differ from it, or a level with another number of questions | a level with lessons but none in the track `safe`; "Where do I start?" asking fewer than 5 or more than 7 questions (over the levels with lessons) |
+| `level`, `ai-stage`, `teaches`, `uses`, `platforms`, `recipe`, `practiceFirst` or a step's `only` that differ from the default language; level, stage or track ids that differ from it, or a level with another number of questions | a level with lessons but none in the track `safe`; "Where do I start?" asking fewer than 5 or more than 7 questions (over the levels with lessons) |
 | a step for some devices only (`only:`) without a picture or clip of its own ([several devices](#one-lesson-several-devices)) | `only:` naming every device of the lesson; one picture shown on steps for different devices |
 | a step that teaches the tabs, the back key or the address bar (`comeBack: true`, `control:`) without a version for each device of the lesson's `platforms:` (rule `control`, [same device](#doing-it-on-the-same-device)) | |
 

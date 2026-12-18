@@ -80,6 +80,8 @@ A word your language really shares with the English list ("sms") goes in `sameWo
 | `appWords` | a message from another app | text message, sms, notification\* | sms, pranešim\* |
 | `goWords` | going to a place | open, go to, visit | atidaryk\*, eik\*, apsilank\* … |
 | `sameWords` | words of the lists above your language shares with English on purpose; may be empty | sms | sms |
+| `textBudget` | how many letters a step may show in sight (its text and warning; the tip is folded), a whole number as text; `new-locale` copies the template's | 220 | 240 |
+| `textBudgetStrict` | `"true"`: a step over `textBudget` is an error; `"false"`: a hint | false | false |
 
 The lists are comma-separated, in small letters. A word ending in `*` is a stem (`skirtuk*`:
 skirtukas, skirtuke, skirtukų), so one entry covers every ending your language adds; a word in
@@ -87,6 +89,11 @@ skirtukas, skirtuke, skirtukų), so one entry covers every ending your language 
 Write the forms your lessons use: the polite command ("escriba", "pulse") as well as the plain one.
 The rules that read them: `position` and `control` (where a browser's control is), `open` (an
 address typed into the lesson's own tab), `come-back` (a text message: the step says `away:`).
+
+`textBudget` is a number, not words: set it from your own language. Languages differ in length
+(Lithuanian says in about 30% fewer words what English says, but in about as many letters). Take
+the template's (English 220) times how much longer your translated steps are, or count your own
+steps' text and warning letters and take the middle one ([LESSONS.md](LESSONS.md#less-to-read)).
 
 **Three more lists are optional.** `new-locale` leaves them empty too, and an empty list keeps its
 rule silent, so fill them when your lessons are written:
@@ -113,8 +120,9 @@ and does it on a website in another tab ([LESSONS.md](LESSONS.md#doing-it-on-the
 | `open.button` | the big key, "Open {address}" | `{address}`: the address on the key, gmail.com |
 | `open.opens`, `open.newTab` | "It opens in a new tab." under the short version's key; "(opens in a new tab)" after a link, for screen readers | |
 | `wayBack.tab.*` | under the Open key: one way, "Back to this lesson: …" (the key is the way there) | `{icon}` |
-| `wayBack.site.*` | first line under the title of each step done in the site's tab: both ways, "Switch to the {site} tab: press {icon} and choose it. Come back the same way: choose this lesson." It ends with `wayBack.site.reopen`, a link: "Tab gone? Open {site} again" | `{site}`, `{icon}` |
-| `wayBack.app.*` | after the text of a step that involves another app: "If you opened another app: …" | |
+| `wayBack.site.short` | first line under the title of each step done in the site's tab: which tab, "Do this step in the {site} tab." It ends with `wayBack.site.reopen`, a link: "Tab gone? Open {site} again" | `{site}` |
+| `wayBack.site.*` | in that step's "Help" fold: both ways, "Switch to the {site} tab: press {icon} and choose it. Come back the same way: choose this lesson." | `{site}`, `{icon}` |
+| `wayBack.app.*` | in the "Help" fold of a step that involves another app: "If you opened another app: …" | |
 | `wayBack.icon.<device>` | the name of the drawn tabs key, read by screen readers where `{icon}` stands | |
 | `wayBack.how.*` | "Show me how to switch tabs": a sheet with lesson 0's drawing and its numbered lines | the numbers |
 | `comeBack.*` | the card on the first step that sends the learner out without an Open key | |
@@ -139,6 +147,13 @@ lesson" as the learner finds it among the tabs: its tab is named by `player.tabT
 - `player.tabTitle` is the name of a step's tab, "{site} · {n}/{total} {lesson}": keep the site's
   name and the step number first, so the lesson's tab is found in a list of tabs.
 - `home.featured` is the key to the lesson the home page shows first, "Jump straight in: {title}".
+- `player.extra.summary` is the key of a step's "Help" fold, "Help: {parts}": `{parts}` is the
+  names of what is inside (`player.extra.tabs`, `app`, `tip`, small letters, as words in a
+  sentence), joined the language's own way ("tabs and tip", „skirtukai ir patarimas“).
+- `player.canNow` heads the end of a lesson, "You can now:", over the names of the skills the
+  lesson teaches (`content/<lang>/skills.yaml`): write it so a verb phrase can follow it, as the
+  skill names start with a verb. `lessons.tryFirst`, "Try it right away", is the Start key of a
+  lesson that opens with its practice (`practiceFirst:`).
 - `player.next`, `player.didIt`, `help.open` and every other key of this website that a lesson
   names in bold: lesson 0 and the steps use the same words ([below](#writing-for-beginners-of-any-age)).
 - `platforms.*` are the device names of the device question (`devices.*`) and of a lesson's

@@ -12,6 +12,7 @@ under the table) and how hard it is to undo. The maintainers can revisit any of 
 | 005 | 2026-12-15 | How a learner practises on a screen | **Our own look-alike screens** ("Try it": browser, search, app store, phone home screen, settings; every word from `practice.yaml`) and 2 to 3 picture questions ("Check yourself"), feedback only, nothing stored. [Below](#005-practice-screens). | Review council of four independent reviewers, 4 of 4 in favour | Low: a lesson can drop its `practice.yaml`; nothing is stored |
 | 006 | 2026-12-16 | How every future lesson is made good, not only fixed one by one | **Step kinds and recipes**: every step is `do`, `read` or `spot` and the tick follows the kind; every lesson names one of four recipes; four layers before publishing (machine rules in the gate, a phone sheet in the pull request, an advisory review rubric, tests with real beginners). [Below](#006-step-kinds-and-recipes). | Short review council of two independent reviewers, 2 of 2 in favour of option A | Low for recipes (warnings only); medium for kinds (a script can map them back to a tick switch) |
 | 007 | 2026-12-16 | The Lithuanian site's own address | **`irasmoku.lt`** replaces `irasmoku.denaskinderis.lt` (still GitHub Pages, still hidden from search engines until launch). | Maintainer | Low: point `url` and the Pages domain back |
+| 008 | 2026-12-18 | Too much to read; a hook of trying and a sense of getting somewhere | **C: less reading first, Try it first where it is cheap**: one action in sight per step, the rest in one "Help" fold; a budget in letters per language; the Start key first on a lesson's page; "You can now: …" at the end, from `teaches:`; `practiceFirst:` piloted on lessons 5 and 22. [Below](#008-less-reading-a-clear-win). | Review council of three independent reviewers, 3 of 3 for option C | Low: the fold, the order and the flag are markup and one front-matter line; the budget is a hint |
 
 ## 004: levels, topics and devices
 
@@ -118,3 +119,53 @@ testing with real beginners; a mistake found twice becomes a rule.
 
 **Undo.** Recipes are warnings only and can be dropped. Kinds can be mapped back to a tick switch
 by a script (`do` → tick), as `npm run migrate:step-kinds` did the other way.
+
+## 008: less reading, a clear win
+
+Decided on 2026-12-18 by a review council of three independent reviewers, 3 of 3 in favour of
+option C. How it shows: [DESIGN.md](../DESIGN.md#screens) (step page, a lesson's first page, end of
+lesson); how to write for it: [LESSONS.md](../LESSONS.md#less-to-read) and
+[recipes](../LESSONS.md#recipes).
+
+**The problem.** "Are we not putting too much text for people?" A step of lesson 1 on a 390px
+phone showed 115 words in six blocks, about half of them lines the site adds (both ways between
+the tabs, "If you opened another app", "Show me how", the tip); a lesson's first page showed 130
+before its Start key. And learners should try something early and feel they got somewhere.
+
+**What was picked (C).** A, then the hook where it is cheap:
+
+- **One action on top.** A step shows its title, picture, text, Open key, warning and "I did it,
+  next". The rest waits in one `<details>` after the text, whose key names what is inside
+  ("Help: tabs and tip"). On the Open key's own step the way back stays in sight (real-user
+  feedback of 2026-12-17); later steps say only which tab, with "Tab gone? Open … again".
+- **A budget in letters, per language** (`meta.textBudget`), a hint in `lessons:check` until the
+  Clarity loop has trimmed the steps to it, then an error (`meta.textBudgetStrict`). Letters, not
+  words: Lithuanian says in about 30% fewer words what English says.
+- **Start first.** A lesson's first page puts its Start key on the first screen of a phone, the
+  short version right under it.
+- **A win without a score.** No "You did X" line after each step (112 new lines per language, and
+  it reads as praise); the tick, the stones and "Good." stay. The end page says "You can now: …"
+  with the names of the skills in `teaches:` (required now) and links the printable progress card.
+  No streak, points or badge.
+- **Try it first, as a pilot.** `practiceFirst: true` opens a lesson with its practice on step 1.
+  Lesson 5 already did; lesson 22's practice moved from step 6 to step 1. Decision 006's order
+  rule still holds: nothing is done for real before it is practised. New lessons of the first
+  level that can practise open this way (a recipe hint, not a rule).
+
+**Why not the other options.**
+
+- **A alone (fold and trim only).** Right for the steps, but it leaves out the owner's wish for a
+  hook of trying something.
+- **B (every lesson opens with a Try it).** Only 2 of 23 lessons have a practice screen: 21 new
+  ones per language before anything ships, about half of them a mock AI chat box that decision 005
+  keeps out of v1, and a reversal of "the answer first" for people without the habit of "just try it".
+- **A hard 30-word cap.** No study gives a number; one action per step would turn some lessons'
+  8 steps into 13, and a cap in words fails translations that pass in Lithuanian.
+
+**Watch.** Whether learners find the folded help when they are lost (the USER-TESTING questions
+about leaving and coming back); whether the budget's hint count falls between Clarity rounds;
+whether cut tips survive inside the fold.
+
+**Undo.** Low. The fold and the order of a lesson's first page are markup; the budget is a hint
+until a language sets `textBudgetStrict`; `practiceFirst` is one front-matter line (lesson 22's
+practice can move back to step 6).

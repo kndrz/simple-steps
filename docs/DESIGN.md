@@ -16,7 +16,10 @@ accessibility (big enough text, clear contrast, large targets) comes with it, no
 None of them has the habit of "just try it", and nobody wants to be seen not knowing. So:
 
 - they must always know **where am I, what do I press next, and that nothing can break**;
-- they get **the answer first** (the short version), the full lesson only if they ask for it;
+- they **start at once**: a lesson's first page has its Start key on the first screen, the answer
+  (the short version) right under it, the full lesson only if they ask for it;
+- they read **one action at a time**: a step shows what to do now; its other lines wait folded
+  under one key that names them ("Help: tabs and tip");
 - nothing on a screen may make them feel old, slow or small: nobody should feel ashamed that
   they came to learn, and they should get the information easily and quickly.
 
@@ -212,9 +215,22 @@ word next to them is the name.
 **Player** (`/lessons/<id>/<n>/`), the core:
 - Top bar with only two keys: "Lessons" (leave) and "Stuck?" (help). No site menu here.
 - Lesson name, "Step 3 of 8" with the stones under it (one row: fourteen stones fit at 360px), the
-  step title, then the picture or video, the text, tips, and the "I did it" tick. On a step with a
+  step title, then the picture or video, the text, the warning, the "Help" fold and the "I did it"
+  tick. On a step with a
   Try it screen the screen takes the picture's place, right under the title, and the step's own
   picture (if any) follows the text: on a phone the thing to act on is on the first screen.
+- **One action on top, the rest in one fold** (council 2026-12-18, [decision 008](decisions/DECISIONS.md#008-less-reading-a-clear-win)).
+  In sight: the title, the picture, the step's text, its Open key, its warning (only where the
+  lesson has one) and "I did it, next". Everything else the step says waits in one `<details>`
+  after the text and the warning, closed on every visit: a plain key with a lifebuoy and a small
+  arrow that names what is inside, "Help: tabs and tip" (`player.extra.*`, the parts joined the
+  language's own way), and stays down while open. Inside: both ways between the tabs in full,
+  "If you opened another app: …", "Show me how to switch tabs" and the tip. One level only: "Show
+  me how" opens a sheet over the step, never a second fold. It opens without JavaScript and by
+  keyboard, and nothing leaves the page (`tests/e2e/step-extra.spec.ts`). About half of a step's
+  words were lines the site adds: lesson 1 step 7 on a 390px phone went from 115 visible words
+  to 95 (whole lesson 1, LT: 94 → 74 on average; the step texts themselves are the Clarity loop's,
+  held to a [budget in letters](LESSONS.md#less-to-read)).
 - **The first screen of a phone** (from the first iPhone SE, 320 × 568, up) shows, without
   scrolling, the title, the picture (or the Try it task and the top of its screen) and the first
   line of the text, all above Back / Next. When the text would fall under the keys, the picture
@@ -281,22 +297,26 @@ word next to them is the name.
   opened, on its first page; after a page or two on the site it walks through those pages and
   stops. The tabs always work. The learner reads
   a step here and does it on the site, so every step that goes on in the opened tab has one
-  compact line under its title, left-ruled, the first thing after it, with the site's name: "**Switch
-  to the Google tab:** press ⧉ and choose it. Come back the same way: choose this lesson." The
+  short line under its title, left-ruled, the first thing after it, with the site's name: "**Do this
+  step in the Google tab.** Tab gone? Open Google again" (`wayBack.site.short`). Both ways in full
+  wait in the step's "Help" fold: "**Switch to the Google tab:** press ⧉ and choose it. Come back
+  the same way: choose this lesson." (on the Open key's own step "**Back to this lesson:** …"
+  stays in sight under the key: 2026-12-17 real-user feedback). The
   words name the exact key on the learner's device, with a small drawing of that key in the line
   (`src/components/TabsIcon.astro`): Chrome on Android the square with a number (no place: Samsung
   Internet has it at the bottom), Safari on an iPhone More (⋯) at the bottom right, then All Tabs,
   a computer the tabs at the top of the window; without JavaScript "choose it among the browser's
   tabs". A lesson for computers only says the computer's words on every screen. A step that
-  involves another app says what to do first; after its text, "**If you opened another app:**" the
-  app switcher, then the browser. Which steps get a line is found from the steps' data
+  involves another app says what to do first; in its "Help" fold, "**If you opened another app:**"
+  the app switcher, then the browser. Which steps get a line is found from the steps' data
   (`src/lib/come-back.ts`, [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). Under the Open
   key the line is one way, "**Back to this lesson:** …". The site's line ends with a plain link
   (the Open key's arrow out of a box), "Tab gone? Open Google again", running on after its words
   and 48px tall to press: the key's address again, in a new tab. On the shortest phones (568px) it
   follows the step's text instead, so the picture's marks stay 24px.
-- **"Show me how to switch tabs"**, a plain key under the text of every step with the key or a
-  way-back line, and behind the come-back card's "How to come back here". It opens a sheet over the
+- **"Show me how to switch tabs"**, a plain key in the "Help" fold of every step with the key or a
+  way-back line, and behind the come-back card's "How to come back here" (which opens the sheet
+  without opening the fold). It opens a sheet over the
   step, like "Explain it simply": lesson 0's drawing of both ways on the learner's device and its
   lines, numbered like the drawing, then Close. The lesson's address never changes, so nothing is
   lost (`tests/e2e/way-back.spec.ts`). Without JavaScript it opens under its key with every device.
@@ -338,22 +358,30 @@ word next to them is the name.
   "now" grey; `src/scripts/stones.ts` paints them from the saved progress (`tests/e2e/player.spec.ts`).
 
 **End of lesson:** one green tick that draws once, the stones as the learner left them (ticked
-green, the rest grey or empty), one plain sentence, and one amber key to the next lesson. No
-confetti, no sound, no score.
+green, the rest grey or empty), then the win: a plain sheet, "You can now:" / "Dabar mokate:", with
+the names of the skills the lesson teaches (`teaches:`, `content/<lang>/skills.yaml`, each a verb
+phrase) each after a small green tick, and "Print my progress card" as a plain key under them.
+Then one plain sentence and one amber key to the next lesson. A result to keep, never a score, a
+streak, points, a badge or a percentage, and no "You did X" line after each step (it reads as
+praise; the tick, the stones and "Good." are the step's answer) (`tests/e2e/lesson-end.spec.ts`).
+No confetti, no sound.
 
 **Lesson, first page** (`/lessons/<id>/`): the answer first. Above the title one small row says
 where it sits: its topic (a link to it in the list by topic) and "Level: Everyday" (a link to the
 level's page). A lesson for some devices only says so under the title: "For: Windows, Mac, or
-Chromebook" (the names come from the locale, joined the way the language joins "or"). Then the
-**short version**: 3 to 5 lines on a plain sheet (a thin grey line around it, so it does not look like a
+Chromebook" (the names come from the locale, joined the way the language joins "or"). Then **Start
+first**: one giant amber key, "Show me step by step" (or "Continue from step n"; "Try it right
+away" on a lesson that opens with its practice, `practiceFirst:`), with the minutes and the number
+of steps under it, on the first screen of every phone (a test at 360 × 640, every lesson, every
+language). Then the **short version**: 3 to 5 lines on a plain sheet (a thin grey line around it, so it does not look like a
 key), marked with the `clipboard-list` icon and "The main points in half a minute" (with the
-lesson's own "Open chatgpt.com" key at its foot when it has `open:`). Under it one
-giant amber key, "Show me step by step" (or "Continue from step n"), the minutes, the intro, then
+lesson's own "Open chatgpt.com" key at its foot when it has `open:`, and "Explain it simply", one
+press away). Under it the intro, then
 **"Good to know first"**: the lessons that teach what this one builds on, each a plain link with
 the skill it is there for in grey under it. A suggestion, never a lock and never a warning; the
 giant key above still starts at once. Nothing to suggest: no block. Then the list of steps. On a
 laptop (from 992px) the title runs across the top and the list of steps ("What you will do")
-stands right of the short version and the giant key, with a thin line beside it, so the first
+stands right of the giant key and the short version, with a thin line beside it, so the first
 screen holds the whole lesson and no half of it stands empty (`tests/e2e/look.spec.ts`). A
 lesson whose steps are not written yet (`draft: true`) shows its short version, an honest note,
 a plain key to the next lesson, a link back to the list and "Good to know first"; it has no
@@ -362,7 +390,7 @@ player, end or print page, so nobody lands on an empty step.
 **One lesson, several devices** (a lesson whose steps differ a little per device, `only:` on a
 step; `docs/LESSONS.md`). The device is chosen by the address alone (`/lessons/<id>/iphone/`),
 never stored, so a shared link or a bookmark opens the same steps for anyone.
-- **The question, on the lesson's first page:** where the giant key would be, a heading "Which
+- **The question, on the lesson's first page:** under the short version (where the giant key stood before Start came first), a heading "Which
   device do you have?" and one plain link per device, stacked in one column, each a big card with
   the device's full name ("iPhone or iPad"). Words only, no logos; no amber key, the learner picks.
   The short version stays above it: someone who only came for the answer never has to choose.
