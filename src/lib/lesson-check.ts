@@ -864,7 +864,7 @@ export const RECIPE_SHAPES: Record<Recipe, (count: Record<StepKind, number>, tot
  * the practice has them do the task for real first (twice, or in the lesson's own tab).
  */
 function checkRecipe(lesson: Lesson, add: Add, tryStep?: number) {
-  // Try it first (decision 007): the practice is step 1, so nothing comes before it, not even a step to read.
+  // Try it first (decision 008): the practice is step 1, so nothing comes before it, not even a step to read.
   if (lesson.practiceFirst && tryStep !== 1) {
     add(
       'error',

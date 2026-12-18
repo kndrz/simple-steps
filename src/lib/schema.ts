@@ -418,7 +418,7 @@ export const lessonSchema = z
      */
     recipe: z.enum(RECIPES, { error: `recipe: one of ${RECIPES.join(', ')} (docs/LESSONS.md#recipes)` }).optional(),
     /**
-     * Try it first (docs/LESSONS.md#recipes, decision 007): the lesson opens with its practice on a
+     * Try it first (docs/LESSONS.md#recipes, decision 008): the lesson opens with its practice on a
      * look-alike screen, step 1, before any step to read; its first page's key says "Try it right
      * away". Only with a practice.yaml whose `try:` is on step 1 (lessons:check). The practice still
      * comes before doing it for real (decision 006). The same in every language.
