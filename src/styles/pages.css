@@ -419,6 +419,14 @@
   padding: 0;
   list-style: none;
 }
+/* A laptop: the cards two by two, in the walking order row by row, so a list does not run down
+   one half of the screen (tests/e2e/look.spec.ts). The ladder of levels stays one column. */
+@media (min-width: 62em) {
+  .lesson-list:not(.level-list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
+}
 .lesson-card {
   position: relative;
   margin-bottom: var(--edge);

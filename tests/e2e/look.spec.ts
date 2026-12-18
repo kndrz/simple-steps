@@ -2,8 +2,9 @@
  * How the pages look, where a machine can keep it (docs/DESIGN.md, "Look-and-feel round 1"):
  * the footer's parts side by side on a wide screen and its page links in even columns on a phone;
  * home's lessons in one sheet per level, each row a link from edge to edge; a lesson's first page
- * with its list of steps beside the short version on a laptop; and one amber key per page, the
- * marker (docs/DESIGN.md, "Three ideas"). Runs on any fork's build: it reads the layout, not words.
+ * with its list of steps beside the short version on a laptop; lists of lessons two by two on a
+ * laptop; and one amber key per page, the marker (docs/DESIGN.md, "Three ideas"). Runs on any
+ * fork's build: it reads the layout, not words.
  */
 import { existsSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
@@ -74,6 +75,17 @@ test("a lesson's first page on a laptop: the list of steps beside the short vers
   expect(steps.x, 'the steps stand right of the short version').toBeGreaterThanOrEqual(short.x + short.width);
   expect(steps.y, 'and beside it, not under it').toBeLessThan(short.y + short.height);
   expect(steps.y + 48).toBeLessThan(LAPTOP.height);
+});
+
+test('lists of lessons on a laptop: the cards two by two, in the walking order row by row', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  await page.setViewportSize(LAPTOP);
+  await page.goto('lessons/');
+  const cards = page.locator('.lesson-list:not(.level-list)').first().locator(':scope > li');
+  test.skip((await cards.count()) < 2, 'the first level has one lesson');
+  const [a, b] = [(await cards.nth(0).boundingBox())!, (await cards.nth(1).boundingBox())!];
+  expect(Math.abs(a.y - b.y), 'the first two cards stand side by side').toBeLessThan(2);
+  expect(b.x).toBeGreaterThan(a.x + a.width);
 });
 
 test('one amber key per page: the one thing to press next', async ({ page }, info) => {
