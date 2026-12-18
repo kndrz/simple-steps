@@ -582,6 +582,12 @@ forks should read **Changed** and **Removed** before pulling).
   with `npm run migrate -- stamps` ([docs/FORKING.md](docs/FORKING.md#upgrading-a-fork-from-before-blob-id-stamps)).
 
 ### Fixed
+- **An iPhone held sideways: its tab at the top.** Safari sideways shows the tabs in a row at the
+  top, not behind ⋯ → All Tabs (found on a real iPhone, iOS 26). The iPhone's line for both ways
+  between the tabs (`wayBack.site.iphone`), its note in "Show me how to switch tabs" and lesson 0's
+  iPhone step now say so ("phone sideways: its tab at the top"). The line under the Open key stays
+  as it was: one more row there pushes the picture below the fold on a 320 × 568 phone. The Open
+  key's new tab and the tab's name are confirmed on that iPhone (docs/USER-TESTING.md).
 - **Nothing under the iPhone clock, notch or home bar.** The page asks for the whole screen
   (`viewport-fit=cover`) but kept only the bottom keys out of the home bar. Now the side gutters
   make room for a notch held sideways, the footer's last line and every bar stuck to the bottom
