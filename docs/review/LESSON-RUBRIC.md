@@ -9,7 +9,7 @@ This page is **layer B** of the four layers a lesson passes before it is publish
 ([LESSONS.md](../LESSONS.md#the-four-layers)). It is advice for the people who review a lesson. It
 is never part of the gate, and a fork does not need it to build or publish anything.
 
-## The eight points
+## The points
 
 For each step, and then for the lesson as a whole.
 
@@ -23,6 +23,9 @@ For each step, and then for the lesson as a whole.
 | 6 | **Translation-ready** | Literal sentences; no idioms, puns or local sayings. Facts of one country only in a tip or warning listed under `country:` (the English template words them in general). No words of ours in pictures. | A joke that does not translate, a country's phone number in the main text, a label drawn into a picture. |
 | 7 | **Facts dated** | A lesson about another company's app has `reviewed:` with the day the facts were checked, and its sources in a front-matter comment. | Menu names, prices or age rules without a date or a source. |
 | 8 | **Never leaves the lesson tab** | A learner never leaves the lesson tab: real sites open with the Open button; addresses are practised in Try it. A step that sends the learner to a website has the key ("Open gmail.com", `open:`) and names it; another app gets the come-back card. The same in every other text: the short version names its own key (a lesson's `open:`), a tip links to the page it names (links open in a new tab). A way back names the exact control and the direction, as the screen shows it: "the square with a number at the top right", "swipe in from the left or right edge", "this lesson's tab at the top". | "Type gmail.com in the address bar" on a real step, "Open **chatgpt.com**" in the short version or a tip, "in your own browser, go to …", "go back to the lesson", "switch tabs", "swipe back" with no edge. |
+| 9 | **Every reader's device** | A lesson for every device works on each: a phone, a computer, a phone's browser. Where they differ, the step says it for each in plain sentences ("On a computer, select the text with the mouse, then press Ctrl and C"; "On a phone, first open the side menu"). A drawing of a computer screen is not the phone's screen: the side menu a computer shows is closed on a phone. A lesson opened in the browser gives the browser's way, not the app's (a long press on a link opens the browser's own menu). A button is named by its word and its look, not only by its side (Windows puts **OK** on the left). | "Hold a finger on the message" in a lesson for computers too; "press your name (1)" when the phone hides it; "the arrow at the top left" for an iPhone, whose Back is at the bottom. |
+| 10 | **Nothing out of order** | A warning stands on or before the step where the risk is (what not to tell AI, before the step that types to it). A step does not undo what the next one needs (signing out before the step that uses the chat list). A message built over several steps says "do not send it yet" until it is finished. A step done on paper or by hand says `away: none`, so it gets no "do it in a new tab" card. | The privacy warning on the step after the message was sent; "sign out" in step 7, "open your chats" in step 8; "Keep this lesson open: do it in a new tab" on "make up a password". |
+| 11 | **The first visit** | A real website shows a stranger more than a regular sees: a cookie window, "choose an account", an app that opens instead. The step names what the learner presses there ("A window says **Before you continue to Google**? Press **Reject all**"). | The lesson goes straight to the search field while a full-screen cookie window covers it. |
 
 Points 4 and 5 are the ones beginners hit first: they stop when they cannot find the button, and
 they lose trust in a tick that means nothing.
@@ -49,3 +52,24 @@ they lose trust in a tick that means nothing.
 5. The same mistake found twice becomes a rule: a check in `lessons:check` (layer A) when a machine
    can see it, otherwise a line in this rubric. That is how one lesson's mistake is fixed for all
    lessons after it ([USER-TESTING.md](../USER-TESTING.md) feeds this list too).
+
+## A clarity round: four readers
+
+Once in a while every published lesson is read again, step by step, by four readers at once
+(people, or AI assistants given the rendered step and its picture), one for each way the site is
+used:
+
+| Reader | Reads on | Looks out for |
+|---|---|---|
+| a 45-year-old car mechanic who never used AI | an Android phone, the same one he does the task on | vague words, a button he cannot find |
+| a 55-year-old office worker who uses email at work, afraid of breaking something | a Windows computer | a phone-only step, anything that cannot be undone |
+| a 60-year-old with weaker eyes | an iPhone, text at 150 % | a mark too small to see, the action below the first screen |
+| an adult for whom the site's language is a second language | a phone | idioms, long sentences, "it" with two meanings |
+
+Each step gets: what the reader would do, where they hesitate, and **MAJOR** (they would get stuck,
+do the wrong thing or leave the lesson) or **MINOR** (it slows them down). Each picture: the real
+address, the real button, the spot marked, the same as the text, the same as the device. MAJOR
+findings are fixed with a rule where a machine can see them (layer A), else a point above. The
+loop ends after two rounds in a row with no MAJOR finding. Round 1 (2026-12-18): 21 MAJOR, all
+fixed or turned into rules; its board is [clear-r1.webp](clear-r1.webp).
+

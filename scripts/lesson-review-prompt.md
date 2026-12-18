@@ -39,6 +39,10 @@ Each step has a kind:
      instead of pressing the step's "Open …" key (typing is practised only on a look-alike screen);
    - a way back to the lesson that does not name the exact control and its direction ("go back",
      "switch tabs", "swipe back" without the edge to swipe from);
+   - a step that works only on a phone (hold a finger, the camera) with nothing for a computer, or
+     the other way round; a picture of a computer screen for a step done on a phone;
+   - a warning that comes after the step where the risk is; a step that undoes what the next one
+     needs;
    - a word a beginner would not know, a sentence over about 20 words;
    - a talking-down tone: "easy", "don't worry", praise for children, anything about age;
    - an idiom or joke that would not survive translation.
