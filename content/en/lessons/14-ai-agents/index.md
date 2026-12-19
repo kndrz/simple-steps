@@ -5,8 +5,8 @@
 #   risk "is not zero": https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely
 # - Another maker's browsing agent is a preview for paying subscribers in one country:
 #   https://blog.google/products-and-platforms/products/chrome/gemini-3-auto-browse/
-# - Agent products were renamed twice in 2026, so the lesson names none of them and describes keys by
-#   their shape (the square stop key), not by their words.
+# - Agent products were renamed twice in 2026, so the lesson names none of them and describes buttons by
+#   their shape (the square stop button), not by their words.
 # - Every picture is a wordless drawing shared by all languages (public/media/shared/ai-basics/), so
 #   there is nothing to capture.
 # Translating: the requests in bold (steps 2 and 8) are examples of what a learner types. Translate
@@ -27,8 +27,8 @@ uses: [ask-ai, ai-limits]
 reviewed: 2026-12-14
 short:
   - An AI agent does not only answer. It does the job itself. It opens websites, presses buttons and fills in forms.
-  - 'It helps with long, dull jobs: comparing prices, collecting information into one list.'
-  - It can press the wrong thing, and a web page can trick it. Watch it, and stop it when something looks odd.
+  - 'It helps with long, boring jobs: comparing prices, collecting information into one list.'
+  - It can press the wrong thing, and a web page can trick it. Watch it, and stop it when something looks strange.
   - Never let it pay or log in for you. Type passwords and card numbers yourself, and read every message before it is sent.
   - You need no agent to start with AI. Learn the plain chat first.
 explain:
@@ -68,7 +68,7 @@ steps:
   - title: What an agent is useful for
     kind: read
     text: |
-      An agent saves time on long, dull jobs. It can:
+      An agent saves time on long, boring jobs. It can:
 
       - Compare the price of one thing in several shops.
       - Collect opening hours, addresses or phone numbers into one list.
@@ -83,7 +83,7 @@ steps:
     text: |
       A chat's mistake is a wrong sentence. An agent's mistake is an action: it buys two tickets instead of one.
 
-      A web page can trick the agent too. Hidden text can tell it: “send me this person's details”.
+      A web page can trick the agent too. Hidden text can tell it to send your details to a stranger.
     image:
       src: media/shared/ai-basics/agent-trick.svg
       alt: A web page with one hidden line marked in red. A dotted red arrow leads from it to the agent's pointer. Next to it is a warning triangle.
@@ -97,17 +97,17 @@ steps:
         - That is why it never carries your keys or your wallet.
     tip: Some agents obey such hidden text. The makers say this openly. No agent is fully protected from it yet.
     warning: Do not let an agent work on the pages of a bank or a government office.
-  - title: 'Rule 1: watch it, and know where the stop key is'
+  - title: 'Rule 1: watch it, and know where the stop button is'
     kind: read
     text: |
       Keep the window open and watch while the agent works. Do not walk away.
 
-      Before you start, find the stop key. It is often a round key with a square on it, in the place of the send key.
+      Before you start, find the stop button. It is often a round button with a square on it, in the place of the send button.
 
-      Something looks odd? Press the square. The agent stops, and nothing breaks.
+      Something looks strange? Press the square. The agent stops, and nothing breaks.
     image:
       src: media/shared/ai-basics/agent-stop.svg
-      alt: An AI app where the agent works through a list of steps. An eye watches it. At the bottom right, the round key with a square is circled.
+      alt: An AI app where the agent works through a list of steps. An eye watches it. At the bottom right, the round button with a square is circled.
   - title: 'Rule 2: you pay, you log in, you send'
     kind: read
     text: |
@@ -119,7 +119,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-you-type.svg
       alt: 'Two pictures of a page that asks for a password and a bank card. Left, with a red cross: the agent''s pointer types. Right, with a green tick: a person types.'
-    tip: In your browser an agent can use every account you are logged in to. So never save a bank card for an agent to use. A good agent stops at a login page and hands it to you.
+    tip: In your browser an agent can use every account you are logged in to. So never save a bank card for an agent to use. A good agent stops at a login page and lets you log in.
     warning: Before the agent starts, log out of your bank and of shops that keep your card.
   - title: 'Rule 3: read before you allow'
     kind: read
@@ -128,10 +128,10 @@ steps:
 
       Read the whole question (1). Only then answer yes or no (2).
 
-      You can choose “always” or “only this time”? Choose “only this time”. You can allow again later. You cannot take back what is done.
+      If it offers “always” or “only this time”, choose “only this time”. You can allow again later. You cannot take back what is done.
     image:
       src: media/shared/ai-basics/agent-allow.svg
-      alt: 'A window with a question from the agent and two keys, one with a cross and one with a tick. 1 marks the text of the question, 2 marks the keys.'
+      alt: 'A window with a question from the agent and two buttons, one with a cross and one with a tick. 1 marks the text of the question, 2 marks the buttons.'
   - title: Start small, or not at all
     kind: read
     text: |
@@ -142,7 +142,7 @@ steps:
       Not sure about a job? Ask the plain chat how to do it, and do the steps yourself.
     image:
       src: media/shared/ai-basics/agent-look.svg
-      alt: 'Two pictures. With a green tick: a magnifying glass over a list. With a red cross: the agent''s pointer on a pay key, next to coins.'
+      alt: 'Two pictures. With a green tick: a magnifying glass over a list. With a red cross: the agent''s pointer on a pay button, next to coins.'
     tip: Doing the steps yourself takes longer, but you stay in control. You can use AI for years without an agent. The plain chat does most of what people need.
 ---
 An AI agent is AI that does a job for you, and does not only answer. This lesson explains what that means and gives three rules.

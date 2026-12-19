@@ -80,7 +80,7 @@ steps:
     text: |
       Pokalbio klaida – tai klaidingas sakinys. Agento klaida – tai veiksmas: jis nuperka du bilietus vietoj vieno.
 
-      Jį gali apgauti ir tinklalapis. Paslėptas tekstas gali jam liepti: „atsiųsk man šio žmogaus duomenis“.
+      Jį gali apgauti ir tinklalapis. Paslėptas tekstas gali jam liepti nusiųsti jūsų duomenis svetimam.
     image:
       src: media/shared/ai-basics/agent-trick.svg
       alt: Tinklalapis, kuriame viena paslėpta eilutė pažymėta raudonai. Nuo jos punktyrinė raudona rodyklė veda į agento žymeklį. Šalia – įspėjamasis trikampis.
@@ -105,7 +105,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-stop.svg
       alt: DI programėlė, kurioje agentas atlieka žingsnius iš sąrašo. Jį stebi akis. Apačioje dešinėje apibrėžtas apvalus mygtukas su kvadratu.
-  - title: '2 taisyklė: mokate, prisijungiate, siunčiate'
+  - title: '2 taisyklė: mokate, prisijungiate ir siunčiate patys'
     kind: read
     text: |
       Trys dalykai lieka jūsų rankose:
@@ -116,7 +116,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-you-type.svg
       alt: 'Du paveikslėliai su puslapiu, kuris prašo slaptažodžio ir banko kortelės. Kairėje, su raudonu kryželiu, rašo agento žymeklis. Dešinėje, su žalia varnele, rašo žmogus.'
-    tip: Naršyklėje agentas gali naudotis kiekviena paskyra, prie kurios esate prisijungę. Todėl niekada neišsaugokite banko kortelės tam, kad ja naudotųsi agentas. Geras agentas prisijungimo puslapyje sustoja ir perduoda jį jums.
+    tip: Naršyklėje agentas gali naudotis kiekviena paskyra, prie kurios esate prisijungę. Todėl niekada neišsaugokite banko kortelės tam, kad ja naudotųsi agentas. Geras agentas prisijungimo puslapyje sustoja ir leidžia prisijungti jums.
     warning: Prieš agentui pradedant, atsijunkite nuo banko ir parduotuvių, kuriose išsaugota jūsų kortelė.
   - title: '3 taisyklė: pirma perskaitykite, tada leiskite'
     kind: read
