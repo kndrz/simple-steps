@@ -15,6 +15,9 @@ uses: [ask-ai]
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - Chats may be used to improve the model unless the setting is switched off, so personal details stay out:
 #   https://help.openai.com/en/articles/7730893-data-controls-faq
+# - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
+#   window first, „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 2, rule first-visit).
+#   On a computer Enter sends at once, Shift and Enter make a new line (step 3, in sight).
 # Pictures of the AI app (steps 2-6) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 # step 1 of a messaging app (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/10-client-reply.md.
@@ -38,35 +41,37 @@ steps:
     text: |
       Palaikykite pirštą ant kliento žinutės, kol atsiras meniu. Pasirinkite **Kopijuoti** arba dviejų lapelių ženklą.
 
-      El. laiške palaikykite pirštą ant teksto. Patempkite du mažus žymeklius per visą tekstą ir pasirinkite **Kopijuoti**.
+      El. laiške palaikykite pirštą ant teksto, patempkite žymeklius per visą tekstą ir pasirinkite **Kopijuoti**.
+
+      Kompiuteryje pažymėkite tekstą pele, tada – „Ctrl“ ir „C“ kartu.
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant kliento žinutės, po ja atsirado meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
-    tip: Kompiuteryje pažymėkite tekstą pele, tada kartu nuspauskite klavišus „Ctrl“ ir „C“.
+    tip: 'Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite pelę iki paskutinio žodžio. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.'
   - title: Įklijuokite ją į DI programėlę
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com**.
+      Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**. Kompiuteryje kartu nuspauskite klavišus „Ctrl“ ir „V“. Dar nesiųskite.
+      Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti** (kompiuteryje – „Ctrl“ ir „V“ kartu). Dar nesiųskite.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
     tip: Atsakymui parašyti DI vardų, numerių ir adresų nereikia. Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
-    warning: Prieš siųsdami ištrinkite iš žinutės vardus, telefono numerius ir adresus.
+    warning: Įklijavę ištrinkite laukelyje vardus, telefono numerius ir adresus.
   - title: Parašykite, ką norite atsakyti
     kind: do
     text: |
-      Tame pačiame laukelyje, po kliento žinute, parašykite savo atsakymą taip, kaip pasakytumėte kolegai. Gražinti nereikia.
+      Tame pačiame laukelyje, po kliento žinute, parašykite savo atsakymą taip, kaip pasakytumėte kolegai.
 
       Pavyzdžiui: **Pasakyk, kad galiu atvažiuoti ketvirtadienį, ne anksčiau. Kaina nesikeičia.**
 
-      Dar nesiųskite.
+      Dar nesiųskite. Kompiuteryje naujai eilutei – „Shift“ ir „Enter“ kartu.
     image:
       src: media/shared/chatgpt/phone-type.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Teksto laukelyje – ilgas tekstas: kliento žinutė, o po ja jūsų žodžiai. Dešinėje visas laukelis padidintas ir apibrėžtas.'
-    tip: Kompiuteryje klavišas „Enter“ iškart išsiunčia. Naujai eilutei kartu nuspauskite „Shift“ ir „Enter“.
+    tip: Gražinti nereikia. Kompiuteryje vienas „Enter“ iškart išsiunčia, todėl naujai eilutei spauskite „Shift“ ir „Enter“ kartu.
   - title: Paprašykite mandagaus atsakymo
     kind: do
     text: |
@@ -97,7 +102,7 @@ steps:
     text: |
       Atsakymas išeis jūsų vardu. Patikrinkite datas, kainas ir pažadus. DI galėjo pridėti to, ko nesakėte.
 
-      Po atsakymu paspauskite kopijavimo ženklą – du lapelius. Įklijuokite tekstą į žinutę klientui ir siųskite.
+      Po atsakymu paspauskite kopijavimo ženklą – du lapelius. Įklijuokite tekstą į žinutę klientui. Įrašykite vardą ir viską, kas [laužtiniuose skliaustuose]. Tada siųskite.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
