@@ -18,7 +18,7 @@ steps:
   - title: Įjunkite tamsų režimą
     kind: do
     text: |
-      Atidarykite nustatymus ir paspauskite **Ekranas**.
+      Atidarykite nustatymus ir paspauskite **Ekranas**. Įjunkite **Tamsus režimas**, nuimkite varnelę nuo **Rodyti laiką** ir paspauskite **Išsaugoti**.
     image:
       src: media/shared/how-to-use/bigger.svg
       alt: Nustatymų sąrašas, viena eilutė pažymėta.

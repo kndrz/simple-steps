@@ -1544,6 +1544,7 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
     }
     plain('practice › try › done', t.done.text, 'block');
     goesOut('practice › try › done', t.done.text);
+    if (host && host.kind === 'do') checkPracticeLabels(t, host, add);
     // The end hands over to the real task: "Now do it for real: in your own browser, type **chatgpt.com**."
     const targets = webAddresses(host?.text);
     const named = webAddresses(t.done.text);
@@ -1590,6 +1591,31 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
       add('error', 'credit', `${at} › image`, "another company's screenshot needs a credit: line (trademark owner)");
     }
   }
+}
+
+/**
+ * A label the practice names in bold is one the step itself uses: the learner presses **Settings**
+ * in the practice and then **Settings** on the real screen, not a translation the step never says.
+ * Checked where it matters: the name of the part a task presses, bold in its ask, and every bold
+ * name of the end text (it hands over to the real step).
+ */
+function checkPracticeLabels(t: NonNullable<Practice['try']>, host: Lesson['steps'][number], add: Add) {
+  const words = [host.text ?? '', host.tip ?? ''].join('\n');
+  const names = new Map<string, string>();
+  if (t.screen === 'settings') for (const r of t.words.pages.flatMap((p) => p.rows)) names.set(r.id, r.name);
+  if (t.screen === 'browser') for (const l of t.words.pages.flatMap((p) => p.links)) names.set(l.id, l.text);
+  const odd = (where: string, name: string) =>
+    add(
+      'error',
+      'practice',
+      where,
+      `**${name}** is not in the words of step ${t.step}: the practice names what the step names, in the step's own words (docs/LESSONS.md#try-it)`,
+    );
+  for (const [i, task] of t.tasks.entries()) {
+    const name = task.do === 'tap' ? names.get(task.target) : undefined;
+    if (name && task.ask.includes(`**${name}**`) && !words.includes(name)) odd(`practice › try › task ${i + 1} › ask`, name);
+  }
+  for (const name of boldNames([t.done.text])) if (!words.includes(name)) odd('practice › try › done', name);
 }
 
 /** Every word written on a look-alike screen, with where it is. */

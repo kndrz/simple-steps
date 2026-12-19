@@ -457,6 +457,30 @@ describe('lesson checks of practice.yaml', () => {
     expect(issues(done('You found it. Now find a recipe in your own browser.')).filter((i) => i.level === 'error')).toEqual([]);
   });
 
+  it("a label it names in bold is the step's own word, not a translation the step never uses", () => {
+    const step = lesson(2);
+    step.steps[0] = { ...step.steps[0]!, text: 'Press nustatymus (**Settings**), then switch it off.' };
+    const settings = (name: string, done: string) =>
+      parsed({
+        try: {
+          step: 1,
+          screen: 'settings',
+          words: { pages: [{ id: 'main', title: 'Menu', rows: [{ id: 'settings', name, icon: 'settings' }] }] },
+          tasks: [{ do: 'tap', target: 'settings', ask: `Press **${name}**.`, feedback: { right: 'Y', again: 'N', hint: 'H' } }],
+          done: { text: done },
+        },
+      });
+    const errors = (p: Practice) => issues(p, step).filter((i) => i.level === 'error');
+    expect(errors(settings('Settings', 'Now for real: press **Settings**.'))).toEqual([]);
+    expect(errors(settings('Nuostatos', 'Now for real: press **Nuostatos**.'))).toMatchObject([
+      { where: 'practice › try › task 1 › ask', message: expect.stringMatching(/\*\*Nuostatos\*\* is not in the words of step 1/) },
+      { where: 'practice › try › done' },
+    ]);
+    // The end text may name what the step says without bold ("save it as “My bank”").
+    step.steps[0] = { ...step.steps[0]!, text: 'Save it as “My bank”. Press **Settings**.' };
+    expect(errors(settings('Settings', 'Save it as **My bank**.'))).toEqual([]);
+  });
+
   it('the screen is on a step the lesson has', () => {
     const found = issues(parsed(practice({}, { step: 3 })));
     expect(found.some((i) => i.level === 'error' && /step: 3/.test(i.message))).toBe(true);
