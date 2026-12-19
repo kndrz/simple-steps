@@ -305,8 +305,10 @@ main {
   gap: 0 var(--s-2);
 }
 @media (min-width: 48em) {
+  /* The links' column as wide as its words (at 768px two Lithuanian links broke their line), the
+     contact takes the rest. */
   .footer-main {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, max-content) minmax(min(100%, 12rem), 1fr);
     align-items: start;
   }
   /* Two by two here too, each column as wide as its longest link: a row of four left the last
@@ -317,6 +319,8 @@ main {
   }
 }
 @media (min-width: 62em) {
+  /* Two even halves: the contact starts where the small print's second half starts. */
+  .footer-main,
   .footer-fine {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

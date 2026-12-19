@@ -38,6 +38,7 @@ test('footer: a band of its own; on a wide screen the links left, the contact ri
   const [left, right] = [(await fine.nth(0).boundingBox())!, (await fine.nth(1).boundingBox())!];
   expect(Math.abs(left.y - right.y), 'the two parts of the small print start on one line').toBeLessThan(2);
   expect(right.x).toBeGreaterThanOrEqual(left.x + left.width);
+  expect(Math.abs(contact.x - right.x), 'the contact starts where the second half of the small print starts').toBeLessThan(2);
 
   const links = page.locator('.site-footer .footer-links a');
   if ((await links.count()) === 4) {
@@ -45,6 +46,19 @@ test('footer: a band of its own; on a wide screen the links left, the contact ri
     const tops = await links.evaluateAll((all) => all.map((a) => Math.round(a.getBoundingClientRect().top)));
     expect(new Set(tops).size, 'the four page links in two rows of two').toBe(2);
   }
+
+  // A tablet: the contact beside the links takes the room left over, so no link breaks its line.
+  await page.setViewportSize({ width: 768, height: 1024 });
+  const broken = await links.evaluateAll((all) =>
+    all
+      .filter((a) => {
+        const range = document.createRange();
+        range.selectNodeContents(a);
+        return new Set([...range.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.top))).size > 1;
+      })
+      .map((a) => a.textContent?.trim()),
+  );
+  expect(broken, 'at 768px every page link on one line').toEqual([]);
 
   await page.setViewportSize(PHONE);
   const [first, second] = [(await links.nth(0).boundingBox())!, (await links.nth(1).boundingBox())!];

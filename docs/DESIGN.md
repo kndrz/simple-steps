@@ -492,7 +492,9 @@ as on home ("See all lessons", "Where do I start?"), so nobody has to start over
 **Footer** (every page but the player): a band of its own in `--sunken` under a thin line, so the
 end of the page is seen at a glance, on a short page too (small print on it 5.3:1 light, 8.4:1
 dark). The language and the four page links (privacy, terms,
-accessibility, who runs the site) left, the contact with its Copy key right (from 768px); then,
+accessibility, who runs the site) left, as wide as their words so none breaks its line, the
+contact with its Copy key right in the room left over (from 768px; from 992px two even halves, the
+contact starting where the small print's second half starts); then,
 under a thin line, the small print: "not affiliated" and the trademarks, the licences and the
 link to the font, icon and colour licences, side by side from 992px. The page links stand two by
 two in even columns (one column with very big text), not a ragged run of rows or three and one
