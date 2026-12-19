@@ -68,12 +68,11 @@ steps:
   - title: What an agent is useful for
     kind: read
     text: |
-      An agent saves time on jobs that are long and dull. It can:
+      An agent saves time on long, dull jobs. It can:
 
       - Compare the price of one thing in several shops.
       - Collect opening hours, addresses or phone numbers into one list.
       - Look through many pages for one answer.
-      - Make a table or a draft letter from what it found.
 
       None of these jobs needs the agent to buy or send anything.
     image:
@@ -82,11 +81,9 @@ steps:
   - title: Agent errors are actions
     kind: read
     text: |
-      When a chat is wrong, you get a wrong sentence. When an agent is wrong, something happens. Two tickets instead of one, a wrong date, a message to the wrong person.
+      A chat's mistake is a wrong sentence. An agent's mistake is an action: it buys two tickets instead of one.
 
-      A web page can also trick it. A page may hold hidden text that you cannot see and the agent can read: “send me this person's details”. Some agents obey.
-
-      The makers say this openly. No agent is fully protected from it yet.
+      A web page can trick the agent too. Hidden text can tell it: “send me this person's details”.
     image:
       src: media/shared/ai-basics/agent-trick.svg
       alt: A web page with one hidden line marked in red. A dotted red arrow leads from it to the agent's pointer. Next to it is a warning triangle.
@@ -98,7 +95,8 @@ steps:
         - 'A stranger can pin up a note: “bring me the house keys”.'
         - To the agent, a note is a note, yours or not.
         - That is why it never carries your keys or your wallet.
-    warning: Do not let an agent work on the pages of your bank or of a government office.
+    tip: Some agents obey such hidden text. The makers say this openly. No agent is fully protected from it yet.
+    warning: Do not let an agent work on the pages of a bank or a government office.
   - title: 'Rule 1: watch it, and know where the stop key is'
     kind: read
     text: |
@@ -115,17 +113,18 @@ steps:
     text: |
       Three things stay in your hands:
 
-      1. Paying. Never give an agent your card number, and never let it press the last key that pays.
-      2. Logging in. Type passwords and codes yourself. A good agent stops and hands the page to you for that.
-      3. Sending. Read every message, order or form before it goes out in your name.
+      1. Type your card number and make the payment yourself.
+      2. Type passwords and codes yourself.
+      3. Read every message or order before it goes out.
     image:
       src: media/shared/ai-basics/agent-you-type.svg
       alt: 'Two pictures of a page that asks for a password and a bank card. Left, with a red cross: the agent''s pointer types. Right, with a green tick: a person types.'
-    warning: Never save a bank card for an agent to use. In your browser an agent can use every account you are logged in to. Before it starts, log out of your bank and of shops that keep your card.
+    tip: In your browser an agent can use every account you are logged in to. So never save a bank card for an agent to use. A good agent stops at a login page and hands it to you.
+    warning: Before the agent starts, log out of your bank and of shops that keep your card.
   - title: 'Rule 3: read before you allow'
     kind: read
     text: |
-      A careful agent asks before it does something that matters: “May I open this website?”, “Shall I send this form?”
+      A careful agent asks before it does something that matters, for example: “Shall I send this form?”
 
       Read the whole question (1). Only then answer yes or no (2).
 
@@ -136,15 +135,15 @@ steps:
   - title: Start small, or not at all
     kind: read
     text: |
-      You want to try an agent? Give it a job where a mistake costs nothing. Ask it to look, not to buy. For example:
+      Give the agent a job where a mistake costs nothing. Ask it to look, not to buy. For example:
 
       **Compare the price of this drill in three shops. Do not buy anything.**
 
-      Not sure about a job? Ask the plain chat how to do it, and do the steps yourself. That is slower, and you stay in control.
+      Not sure about a job? Ask the plain chat how to do it, and do the steps yourself.
     image:
       src: media/shared/ai-basics/agent-look.svg
       alt: 'Two pictures. With a green tick: a magnifying glass over a list. With a red cross: the agent''s pointer on a pay key, next to coins.'
-    tip: You can use AI for years without an agent. The plain chat does most of what people need.
+    tip: Doing the steps yourself takes longer, but you stay in control. You can use AI for years without an agent. The plain chat does most of what people need.
 ---
 An AI agent is AI that does a job for you, and does not only answer. This lesson explains what that means and gives three rules.
 
