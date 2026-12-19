@@ -496,7 +496,8 @@ accessibility, who runs the site) left, the contact with its Copy key right (fro
 under a thin line, the small print: "not affiliated" and the trademarks, the licences and the
 link to the font, icon and colour licences, side by side from 992px. The page links stand two by
 two in even columns (one column with very big text), not a ragged run of rows or three and one
-alone (`tests/e2e/look.spec.ts`). The small print stays 20px and in `--ink-soft`: quieter, not smaller.
+alone (`tests/e2e/look.spec.ts`). The small print stays 20px and in `--ink-soft`: quieter, not smaller,
+its lines a little closer (1.45) so each note reads as one block.
 
 **Legal and info pages** (privacy, terms, accessibility, who runs the site; `content/<lang>/pages/`):
 the text in its reading column. On a laptop (from 992px) the site's four pages stand beside it,

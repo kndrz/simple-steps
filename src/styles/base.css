@@ -284,6 +284,10 @@ main {
 .footer-fine > div > :last-child {
   margin-bottom: 0;
 }
+/* Small print reads as a block, a little tighter than the page's text. */
+.footer-fine p {
+  line-height: 1.45;
+}
 .footer-fine {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
