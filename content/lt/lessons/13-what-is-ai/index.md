@@ -48,18 +48,18 @@ steps:
 
       „ChatGPT“, „Gemini“, „Claude“ ir „Copilot“ – tokios programėlės. Visos jos veikia labai panašiai.
 
-      DI rašo kaip žmogus, bet tai ne žmogus. Atsakymą parašo programa, ne žmogus.
+      DI rašo kaip žmogus, bet tai ne žmogus.
     image:
       src: media/shared/ai/chat-answer.svg
       alt: Viršuje dešinėje – klausimas, po juo – DI atsakymas. Atsakymas apibrėžtas.
   - title: DI rašo labiausiai tikėtiną kitą žodį
     kind: read
     text: |
-      Programa yra perskaičiusi labai daug tekstų: knygų, svetainių, pokalbių. Iš jų ji išmoko, kokie žodžiai paprastai eina vienas po kito.
+      Programa perskaitė labai daug tekstų ir išmoko, kokie žodžiai paprastai eina vienas po kito.
 
-      Kai paklausiate, ji dėlioja atsakymą žodis po žodžio. Kaskart parenka žodį, kuris toje vietoje gerai tinka.
+      Kai paklausiate, ji rašo atsakymą žodis po žodžio. Kaskart parenka tinkamiausią žodį.
 
-      Ji neatsiverčia knygos ir fakto neieško. Ji rašo tai, kas skamba teisingai. Dažniausiai tai ir būna tiesa.
+      Ji nesitikrina faktų knygose. Ji rašo tai, kas skamba teisingai. Dažniausiai tai ir būna tiesa.
     image:
       src: media/shared/ai-basics/next-word.svg
       alt: Kairėje – krūva lapų su tekstu. Dešinėje – rašomas atsakymas su tuščia vieta kitam žodžiui. Iš trijų žodžių po juo vienas apibrėžtas.
@@ -77,16 +77,13 @@ steps:
     text: |
       DI gerai dirba su žodžiais. Jis gali:
 
-      - Paprastai paaiškinti laišką, sutartį ar sudėtingą žodį.
+      - Paprastais žodžiais paaiškinti arba sutrumpinti laišką ar sutartį.
       - Parašyti arba sutvarkyti žinutę, laišką ar kainos pasiūlymą.
-      - Išversti tekstą.
-      - Sutrumpinti ilgą tekstą iki svarbiausių minčių.
       - Pasiūlyti idėjų vakarienei, dovanai ar planui.
-
-      Nesupratote atsakymo? Klauskite dar kartą. Klausti galima kiek norite kartų.
     image:
       src: media/shared/ai-basics/good-at.svg
       alt: 'Trys dalykai su žalia varnele: ilgas tekstas paverstas trumpu, lapas su pieštuku, lemputė.'
+    tip: DI taip pat išverčia tekstą ir paaiškina sudėtingą žodį. Nesupratote atsakymo? Klauskite dar kartą. Klausti galima kiek norite kartų.
   - title: Ko DI nemoka
     kind: read
     text: |
@@ -95,22 +92,20 @@ steps:
       - Datos, skaičiai, vardai, kainos, telefono numeriai. Juos jis gali išgalvoti.
       - Naujienos. Tai, ko jis išmoko, gali būti kelių mėnesių senumo.
       - Jūsų atvejis. Jis nežino jūsų sutarties, jūsų sveikatos ar to, kas naujo jūsų mieste.
-
-      Be to, jis per greitai sutinka. Paklauskite „Ar aš teisingai manau?“ – dažnai atsakys „taip“.
     image:
       src: media/shared/ai-basics/bad-at.svg
       alt: 'Trys dalykai su raudonu kryželiu: kalendorius su klaustuku, laikrodis su atgal rodančia rodykle, smeigtukas žemėlapyje.'
+    tip: Be to, DI per greitai sutinka. Paklauskite „Ar aš teisingai manau?“ – dažnai atsakys „taip“.
   - title: DI gali klysti ir vis tiek kalbėti užtikrintai
     kind: read
     text: |
       Tai svarbiausia, ką reikia žinoti apie DI.
 
-      Klaidingas atsakymas atrodo lygiai taip pat kaip teisingas. Tonas toks pat ramus, sakiniai tokie pat tvarkingi. „Nežinau“ DI sako retai.
-
-      Jis nemeluoja tyčia. Jis negali žinoti, kad klysta.
+      Klaidingas atsakymas atrodo lygiai taip pat kaip teisingas: toks pat ramus ir tvarkingas. „Nežinau“ DI sako retai.
     image:
       src: media/shared/ai-basics/same-look.svg
       alt: Du vienodai atrodantys atsakymai, tarp jų – lygybės ženklas. Po vienu – žalia varnelė, po kitu – raudonas kryželis.
+    tip: DI nemeluoja tyčia. Jis tiesiog negali žinoti, kad klysta.
     warning: Išgalvotas įstatymas, vaisto dozė ar telefono numeris atrodo taip pat tikroviškai kaip ir tikras.
   - title: Tai, kas svarbu, pasitikrinkite
     kind: read
@@ -118,12 +113,13 @@ steps:
       Kuo svarbesnis dalykas, tuo atidžiau tikrinkite.
 
       Sveikata, pinigai, teisė, dokumentai, terminai: klauskite žmogaus, kuris tai išmano, arba skaitykite oficialią svetainę. Tai gali būti gydytojas, vaistininkas, jūsų bankas ar laišką atsiuntusi įstaiga.
-
-      Kasdienius dalykus galima tikrinti mažiau: sveikinimą, pirkinių sąrašą, idėją savaitgaliui.
     image:
       src: media/shared/ai/ask-expert.svg
       alt: Dokumentas su klaustuku. Rodyklė rodo į žmogų prie stalo, kuris į klausimą atsako.
-    tip: 'Greitas būdas pasitikrinti: tą patį klausimą užduokite dar kartą naujame pokalbyje. Jį pradėsite per programėlės meniu. Jei faktai skiriasi, bent vienas atsakymas klaidingas. Du vienodi atsakymai dar neįrodo, kad tai tiesa.'
+    tip: |
+      Kasdienius dalykus galima tikrinti mažiau: sveikinimą, pirkinių sąrašą, idėją savaitgaliui.
+
+      Greitas būdas pasitikrinti: tą patį klausimą užduokite dar kartą naujame pokalbyje. Jį pradėsite per programėlės meniu. Jei faktai skiriasi, bent vienas atsakymas klaidingas. Du vienodi atsakymai dar neįrodo, kad tai tiesa.
   - title: Išbandykite DI tuo, ką gerai išmanote
     kind: do
     open: https://chatgpt.com
@@ -131,18 +127,19 @@ steps:
       Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę. Paklauskite apie tai, ką gerai išmanote: savo darbą, savo miestą ar pomėgį. Pavyzdžiui: **Kaip teisingai pakeisti automobilio padangą?**
 
       Atsakymą perskaitykite lėtai. Kas teisinga? Ko trūksta? Kas klaidinga?
-
-      Dabar žinote, kiek juo pasitikėti, kai klausiate apie tai, ko patys neišmanote.
     image:
       src: media/shared/ai/chat-type.svg
       alt: DI programėlė, teksto laukelyje parašytos kelios eilutės. Visas laukelis apibrėžtas.
-    tip: Dar neturite DI programėlės? Pamoka [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question) parodo, kaip ją atsidaryti.
+    tip: |
+      Taip pamatysite, kiek DI pasitikėti, kai klausiate apie tai, ko patys neišmanote.
+
+      Dar neturite DI programėlės? Pamoka [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question) parodo, kaip ją atsidaryti.
   - title: Kur keliauja jūsų žodžiai
     kind: read
     text: |
       Tai, ką parašote, nelieka jūsų įrenginyje. Tekstas nusiunčiamas programėlę sukūrusiai įmonei ir ten saugomas.
 
-      Daugelis programėlių iš jūsų pokalbių dar ir moko savo DI, kol to neišjungiate. Kai kuriuos pokalbius gali skaityti įmonės darbuotojai.
+      Kai kuriuos pokalbius gali skaityti įmonės darbuotojai.
 
       Gera taisyklė: rašykite tik tai, ką ramiai parodytumėte nepažįstamam žmogui.
     image:
@@ -161,23 +158,22 @@ steps:
         - Jis nukeliauja į įmonę, ir ten dirbantys žmonės gali jį perskaityti.
         - Paskui jis įdedamas į stalčių ir ten lieka.
         - Todėl rašykite tik tai, ką galėtų skaityti ir nepažįstamasis.
-    tip: Mokymą iš jūsų pokalbių galima išjungti kiekvienos programėlės nustatymuose. Pamoka [Kurį DI pasirinkti](lesson:15-choose-ai) nuves prie kiekvienos programėlės žingsnių.
+    tip: Daugelis programėlių iš jūsų pokalbių dar ir moko savo DI. Tai galima išjungti kiekvienos programėlės nustatymuose. Pamoka [Kurį DI pasirinkti](lesson:15-choose-ai) nuves prie kiekvienos programėlės žingsnių.
   - title: Ko niekada nerašyti
     kind: read
     text: |
       Niekada nerašykite DI:
 
-      - Slaptažodžių ir PIN kodų.
-      - Kodų, kuriuos atsiunčia bankas ar programėlė.
+      - Slaptažodžių, PIN kodų ir kodų iš banko ar programėlės.
       - Banko kortelės numerio.
       - Asmens kodo ar asmens dokumento nuotraukos.
 
-      Klausiate apie laišką ar sutartį? Pirmiausia uždenkite arba praleiskite vardą, adresą ir numerius.
+      Klausiate apie laišką? Pirmiausia uždenkite vardą, adresą ir numerius.
     image:
       src: media/shared/ai-basics/never-type.svg
       alt: 'Trys dalykai su raudonu kryželiu: raktas su slaptažodžiu, banko kortelė su jos kodu, asmens dokumentas su jo numeriu.'
     tip: Lietuvoje tai visų pirma „Smart-ID“ PIN1 ir PIN2 kodai. Pokalbyje su DI jiems ne vieta.
-    warning: Svetimos paslaptys irgi svarbios. Nerašykite kliento, kaimyno ar giminaičio asmeninių duomenų.
+    warning: Kliento, kaimyno ar giminaičio asmens duomenų irgi nerašykite.
 ---
 Pokalbių DI per kelias sekundes atsako beveik į bet kokį klausimą. Ši pamoka paprastais žodžiais paaiškina, kas tai yra, kada juo pasitikėti ir kada ne.
 
