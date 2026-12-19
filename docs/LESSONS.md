@@ -708,7 +708,10 @@ Icons are names from `src/lib/practice.ts` (`PRACTICE_ICONS`): plain shapes, nev
 A screen shows the state of the item pressed last (the recipe opened, the app installed).
 
 - **Practise what the step just taught, in its words.** The same buttons, the same order. One
-  screen per lesson, on the step that says "practise here"; then a step "do it for real".
+  screen per lesson, on the step that says "practise here"; then a step "do it for real". It is
+  the lesson's first `do` step: a `do` step before it is an error ([recipes](#recipes)), so a
+  lesson whose first steps all act practises the first of them (lesson 20: the store, on the step
+  that opens it) or none.
 - **The end text hands over to the real task, as an order:** "Now do it for real: press
   **Open chatgpt.com**." Never as if it had happened already ("On your device the page now
   opens"): nothing happened on the learner's device yet. When the step names a web address, the end
@@ -717,9 +720,12 @@ A screen shows the state of the item pressed last (the recipe opened, the app in
   ([same device](#doing-it-on-the-same-device)).
 - **Look-alike, not a copy.** No logos, no company names, made-up addresses (`….example`). The
   screen is ours and every word on it is in the file, so a translator translates it like a step.
+  Only what the step itself names keeps its name and real address (gmail.com, Google Translate);
+  a look-alike beside it gets a made-up name and maker.
 - **Feedback says where to look.** `again:` points at the place ("the long bar at the very top"),
   `hint:` nearly gives the answer. A part that is a typical mistake (an ad, a look-alike key) gets
-  words of its own under `wrong:`.
+  words of its own under `wrong:`. The site puts "Right." before `right:` and "Not there yet."
+  before `again:`, so neither starts with those words.
 - **No links** in a practice text (it never leads anywhere), plain short sentences like the steps.
 - **Check yourself** questions are about the lesson's main point, with a picture where it helps.
   They open as a page from the lesson's end (`/lessons/<id>/check/`); each answer unfolds "Right."
@@ -729,7 +735,10 @@ A screen shows the state of the item pressed last (the recipe opened, the app in
   in the state it is asked in (its `show:`, or the one of the task before: a result is on view in
   `results`, not on `home`), typing goes into a field, a choice has a right and a wrong
   answer; fewer or more than 2 to 3 questions is a hint. Every language has the same `practice.yaml`
-  apart from the words (rule `structure`).
+  apart from the words (rule `structure`). An item (a link, a result, an app, a row, an answer)
+  takes only its own keys: in a one-line item a comma ends the text, so
+  `{ text: Yes, the card, right: true }` is refused; quote the text or write the item over several
+  lines.
 - **Not in v1:** a mock AI chat box and pressable spots over other companies' screenshots
   ([decisions](decisions/DECISIONS.md)).
 
