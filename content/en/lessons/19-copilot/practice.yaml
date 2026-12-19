@@ -1,0 +1,90 @@
+# "Try it" for lesson 19 (docs/LESSONS.md, "Try it"): step 6, memory and personalised ads.
+# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The rows the
+# step names (Settings, Personalization, Saved memories, Allow ads personalization) use the same
+# words as step 6: where your lesson keeps the app's English words, keep them here too. The screen
+# starts with the menu that opens on your name. The other rows look like real ones, but nobody
+# checked their exact labels.
+try:
+  step: 6
+  screen: settings
+  words:
+    pages:
+      - id: profile
+        title: Your name
+        rows:
+          - id: settings
+            name: Settings
+            icon: settings
+          - id: feedback
+            name: Give feedback
+            icon: message-circle
+          - id: sign-out
+            name: Sign out
+            icon: log-out
+      - id: settings-page
+        title: Settings
+        rows:
+          - id: account
+            name: Account
+            icon: lock
+          - id: personalization
+            name: Personalization
+            icon: user
+          - id: voice
+            name: Voice
+            icon: volume-2
+          - id: appearance
+            name: Appearance
+            icon: sun
+          - id: language
+            name: Language
+            icon: languages
+      - id: personalization-page
+        title: Personalization
+        rows:
+          - id: memories
+            name: Saved memories
+            switch: true
+          - id: ads
+            name: Allow ads personalization
+            switch: true
+  tasks:
+    - do: tap
+      target: settings
+      show: profile
+      ask: Press **Settings**.
+      wrong:
+        sign-out: That would sign you out. Look for the line with a gear, **Settings**.
+      feedback:
+        right: The settings open.
+        again: Look for the line with a gear, **Settings**.
+        hint: It is the first line, with a gear.
+    - do: tap
+      target: personalization
+      show: settings-page
+      ask: Press **Personalization**.
+      wrong:
+        account: This is your account and signing in. Look for the line with a person sign, **Personalization**.
+      feedback:
+        right: Personalization opens. It has two switches.
+        again: Look for the line with a person sign, **Personalization**.
+        hint: It is the second line, with a person sign.
+    - do: tap
+      target: memories
+      show: personalization-page
+      ask: Switch off **Saved memories**.
+      wrong:
+        ads: This switch is about ads. You switch it off next. First, **Saved memories**.
+      feedback:
+        right: It is off. Copilot stops keeping details about you.
+        again: The switch for memories is on the first line.
+        hint: Press the first line, **Saved memories**.
+    - do: tap
+      target: ads
+      ask: Switch off **Allow ads personalization**.
+      feedback:
+        right: It is off. Ads stop using your chats.
+        again: The switch for ads is on the second line.
+        hint: Press the second line, **Allow ads personalization**.
+  done:
+    text: 'Both switches are off in the practice. Now do it for real in the Copilot tab: press your name, **Settings**, **Personalization**. Then switch off both.'

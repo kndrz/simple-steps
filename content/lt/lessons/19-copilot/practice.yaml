@@ -1,0 +1,89 @@
+# „Išbandykite čia“ 19-ajai pamokai (docs/LESSONS.md, "Try it"): 6 žingsnis, atmintis ir reklama.
+# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Ekrano užrašai angliški,
+# kaip 6 žingsnyje (Settings, Personalization, Saved memories, Allow ads personalization): jūsų kalba
+# juos rašykite taip, kaip juos vadina jūsų pamoka. Ekranas prasideda meniu, kuris atsiveria paspaudus
+# jūsų vardą. Kitos eilutės panašios į tikras, bet tikslių jų užrašų niekas nepatikrino.
+try:
+  step: 6
+  screen: settings
+  words:
+    pages:
+      - id: profile
+        title: Jūsų vardas
+        rows:
+          - id: settings
+            name: Settings
+            icon: settings
+          - id: feedback
+            name: Give feedback
+            icon: message-circle
+          - id: sign-out
+            name: Sign out
+            icon: log-out
+      - id: settings-page
+        title: Settings
+        rows:
+          - id: account
+            name: Account
+            icon: lock
+          - id: personalization
+            name: Personalization
+            icon: user
+          - id: voice
+            name: Voice
+            icon: volume-2
+          - id: appearance
+            name: Appearance
+            icon: sun
+          - id: language
+            name: Language
+            icon: languages
+      - id: personalization-page
+        title: Personalization
+        rows:
+          - id: memories
+            name: Saved memories
+            switch: true
+          - id: ads
+            name: Allow ads personalization
+            switch: true
+  tasks:
+    - do: tap
+      target: settings
+      show: profile
+      ask: Paspauskite nustatymus (**Settings**).
+      wrong:
+        sign-out: Taip atsijungtumėte. Ieškokite eilutės su krumpliaračiu, **Settings**.
+      feedback:
+        right: Atsidaro nustatymai.
+        again: Ieškokite eilutės su krumpliaračiu, **Settings**.
+        hint: Tai pirmoji eilutė, su krumpliaračiu.
+    - do: tap
+      target: personalization
+      show: settings-page
+      ask: Paspauskite suasmeninimą (**Personalization**).
+      wrong:
+        account: Čia – jūsų paskyra ir prisijungimas. Ieškokite eilutės su žmogaus ženklu, **Personalization**.
+      feedback:
+        right: Atsidaro suasmeninimas. Jame – du jungikliai.
+        again: Ieškokite eilutės su žmogaus ženklu, **Personalization**.
+        hint: Tai antroji eilutė, su žmogaus ženklu.
+    - do: tap
+      target: memories
+      show: personalization-page
+      ask: Išjunkite prisiminimus (**Saved memories**).
+      wrong:
+        ads: Šis jungiklis – apie reklamą. Jį išjungsite po to. Pirmiausia – **Saved memories**.
+      feedback:
+        right: Išjungta. „Copilot“ nebekaups žinių apie jus.
+        again: Prisiminimų jungiklis – pirmojoje eilutėje.
+        hint: Paspauskite pirmąją eilutę, **Saved memories**.
+    - do: tap
+      target: ads
+      ask: Išjunkite reklamos suasmeninimą (**Allow ads personalization**).
+      feedback:
+        right: Išjungta. Reklama nebesirems jūsų pokalbiais.
+        again: Reklamos jungiklis – antrojoje eilutėje.
+        hint: Paspauskite antrąją eilutę, **Allow ads personalization**.
+  done:
+    text: 'Pratime abu jungikliai išjungti. Dabar tikrai, „Copilot“ skirtuke: paspauskite savo vardą, nustatymus (**Settings**), suasmeninimą (**Personalization**). Tada išjunkite abu jungiklius.'
