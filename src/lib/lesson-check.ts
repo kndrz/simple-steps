@@ -1623,10 +1623,10 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
   for (const [i, task] of t.tasks.entries()) {
     if (task.do !== 'tap') continue;
     const at = `practice › try › task ${i + 1} › ask`;
-    const name = names.get(task.target);
+    const pressed = [task.target].flat().map((id) => names.get(id));
     for (const bold of boldNames([task.ask])) {
       if (words.includes(bold)) continue;
-      if (bold === name) odd(at, bold);
+      if (pressed.includes(bold)) odd(at, bold);
       else if (later.has(bold)) {
         add(
           'error',
