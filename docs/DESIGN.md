@@ -374,7 +374,9 @@ where it sits: its topic (a link to it in the list by topic) and "Level: Everyda
 level's page). Then **Start first**: one giant amber key, "Show me step by step" (or "Continue from
 step n"; "Try it right away" on a lesson that opens with its practice, `practiceFirst:`), whole on
 the first screen of a 390 × 844 phone and starting on that of a 360 × 640 one (a test, every lesson,
-every language). Under it the minutes and the number of steps, then the small print: a lesson for
+every language). On a phone a giant key's words are 27px and closer to its sides, so "Show me step
+by step" takes two lines, not three (a test); the topic and the level above the title are 48px
+rows. Under it the minutes and the number of steps, then the small print: a lesson for
 some devices only says so ("For: Windows, Mac, or Chromebook", the names from the locale, joined the
 way the language joins "or"; "Steps for: iPhone" on a device's own page) and "Not yet checked on a
 real screen" (`unverified:`). Then the **short version**: 3 to 5 lines on a plain sheet (a thin grey
@@ -457,7 +459,9 @@ it is for: "Start here" is on the first screen at every phone size in every lang
 
 **Site menu** (every page but the player): the site name, then three equal tabs, Home, Lessons and
 My progress. On a phone they share one row under the name, icon above the word, so the header
-takes two rows at 360px in every language (a test). **My progress** (`/progress/`): right under the title, the
+takes two rows at 360px in every language (a test), compact like an app's top bar: the name's row
+48px, the tabs right under it, the page 20px under them, at most 140px in all (172px before
+round 2; `tests/e2e/look.spec.ts`). **My progress** (`/progress/`): right under the title, the
 key "Continue where you stopped" and under it the lesson and the step, as on home (the lesson changed
 last; on the first screen of every phone, a test). Then the lessons in three lists: started (the
 last changed first), finished, and not started yet, short rows with the title only

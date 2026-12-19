@@ -681,6 +681,17 @@
   .lesson-card {
     padding-inline: var(--s-4);
   }
+  /* The lesson's track and level share one row where they fit, each a 48px target. */
+  .cover-place {
+    column-gap: var(--s-4);
+  }
+  .cover-group a,
+  .cover-level a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.4rem;
+    padding-block: 0;
+  }
   .short h2 {
     font-size: var(--t-h3);
   }

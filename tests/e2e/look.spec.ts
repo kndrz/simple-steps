@@ -86,6 +86,29 @@ test('home: the ways into the lessons in one row; the links for some visitors ea
   expect(bare, 'every link has its icon, like the ones above').toBe(0);
 });
 
+/** Lines of text a key takes (its words, measured where they wrap). */
+async function linesOf(page: Page, selector: string) {
+  return page.locator(selector).first().evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return new Set([...range.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.bottom))).size;
+  });
+}
+
+test('phone: the menu keeps to about 140px, and the giant key takes two lines at most', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  await page.setViewportSize(PHONE);
+  for (const path of ['', 'lessons/', 'progress/']) {
+    await page.goto(path);
+    const header = await box(page, '.site-header');
+    expect(header.height, `/${path}: the menu's height`).toBeLessThanOrEqual(140);
+  }
+  await page.goto('');
+  expect(await linesOf(page, '.button-giant'), 'home').toBeLessThanOrEqual(2);
+  await page.goto(guideUrl);
+  expect(await linesOf(page, '.cover .button-giant'), guideUrl).toBeLessThanOrEqual(2);
+});
+
 test("a lesson's first page on a laptop: the list of steps beside the short version, on the first screen", async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   await page.setViewportSize(LAPTOP);
