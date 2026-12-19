@@ -20,7 +20,7 @@ levels:
       - Ar mokate atsidaryti svetainę ir joje judėti – slinkti, paspausti nuorodą, grįžti atgal?
       - Ar mokate savo įrenginyje parašyti kelis žodžius, pavyzdžiui, vardą paieškos laukelyje?
   - id: confident
-    title: Pažintis su DI
+    title: DI naujokams
     summary: Pirmieji klausimai DI, kurį DI pasirinkti ir kiek juo pasitikėti.
     canAlready: Jau mokate perskaityti savo el. laiškus ir prisijungti svetainėje.
     ladder: Naujokas su DI

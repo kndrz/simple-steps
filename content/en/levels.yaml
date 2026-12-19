@@ -20,7 +20,7 @@ levels:
       - 'Can you open a website and move around it: scroll, press a link, go back?'
       - Can you type a few words on your device, for example a name into a search box?
   - id: confident
-    title: Meet AI
+    title: New to AI
     summary: Your first questions to AI, which AI to choose, and how far to trust it.
     canAlready: You can already read your email and log in to a website.
     ladder: Novice with AI

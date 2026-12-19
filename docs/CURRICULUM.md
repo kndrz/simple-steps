@@ -17,7 +17,7 @@ flowchart TB
     direction TB
     subgraph LV["Levels: how far along · levels.yaml · level:"]
       direction LR
-      L1["Start<br/>complete beginner"] --> L2["Everyday<br/>beginner, amateur"] --> L3["Meet AI<br/>novice with AI"] --> L4["Advanced<br/>expert, then full prompter"]
+      L1["Start<br/>complete beginner"] --> L2["Everyday<br/>beginner, amateur"] --> L3["New to AI<br/>novice with AI"] --> L4["Advanced<br/>expert, then full prompter"]
     end
     subgraph AI["The AI ladder · ai-stage: · lessons that use AI"]
       direction LR
