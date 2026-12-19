@@ -4,7 +4,7 @@
  * Pure functions: the caller says how to look at files, so tests need no disk.
  */
 import { unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
-import { openLabel, openLink, openProblems } from './open-link.ts';
+import { hostOf, openLabel, openLink, openProblems } from './open-link.ts';
 import type { Practice } from './practice';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
 
@@ -168,15 +168,20 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
  *   one of the second (rule `touch`).
  * - `hard`: words and phrases beginners of the language misread, each with a plainer way to say it
  *   after "=": "by default = unless you change it" (meta.hardWords, a hint: rule `plain`).
+ * - `cookies`: websites that show a stranger a window about cookies before anything else, each with
+ *   the key the learner presses there, as the window says it in this language after "=":
+ *   "google.com = Reject all" (meta.cookieWindows, rule `first-visit`). The host is compared without
+ *   "www."; the key keeps its capitals.
  * Same format as the other lists: comma-separated, small letters, a * ends a stem.
  */
 /** The keys of the optional lists in locales/<lang>.json › meta (HintWords): new-locale leaves them empty. */
-export const HINT_WORDS = ['touchWords', 'computerWords', 'hardWords'] as const;
+export const HINT_WORDS = ['touchWords', 'computerWords', 'hardWords', 'cookieWindows'] as const;
 
 export interface HintWords {
   touch: string[];
   computer: string[];
   hard: { word: string; plain?: string }[];
+  cookies: { host: string; key: string }[];
 }
 
 export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWords {
@@ -188,6 +193,10 @@ export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWord
       const [word = '', plain] = entry.split('=').map((w) => w.trim());
       return plain ? { word, plain } : { word };
     }),
+    cookies: (typeof meta?.cookieWindows === 'string' ? meta.cookieWindows.split(',') : [])
+      .map((entry) => entry.split('=').map((w) => w.trim()))
+      .filter(([host, key]) => host && key)
+      .map(([host = '', key = '']) => ({ host: host.toLowerCase().replace(/^www\./, ''), key })),
   };
 }
 
@@ -822,6 +831,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkDevices(lesson, add);
   checkWayBack(lesson, practice?.try?.step, add);
   if (hints) checkTouch(lesson, hints, add);
+  if (hints) checkFirstVisit(lesson, hints, add);
   checkRecipe(lesson, add, practice?.try?.step);
   const places = ctx.positionWords?.(lang);
   if (places) checkPositions(lesson, practice, places, add);
@@ -1242,6 +1252,47 @@ function checkTouch(lesson: Lesson, words: HintWords, add: Add) {
       'touch',
       `step ${i + 1}`,
       `"${clip(sentence)}" can only be done on a phone (meta.touchWords), but the lesson is for computers too: say in the text or the tip what to do on a computer (meta.computerWords: "On a computer, select the text with the mouse, then press Ctrl and C"), or give the step a version for computers (only:) (docs/LESSONS.md#one-lesson-several-devices)`,
+    );
+  }
+}
+
+/**
+ * A website that shows a stranger a window about cookies first (Google's „Prieš pereinant į
+ * „Google““ / "Before you continue to Google", signed out in the EU) covers the page the lesson
+ * talks about: the learner, sent there by the Open key, sees neither the search field nor the
+ * button the step names (review round clear-r2, rubric point 11). So a step whose key opens such a
+ * site names the window's key in bold, in its text, warning or tip, and a lesson whose short
+ * version has the key (`open:` on the lesson) says it in a line of the short version. The sites and
+ * their keys: meta.cookieWindows ("google.com = Reject all"); rule `first-visit`, an error in a
+ * published lesson; silent while a language lists none.
+ */
+function checkFirstVisit(lesson: Lesson, words: HintWords, add: Add) {
+  if (!words.cookies.length) return;
+  const windowOf = (open: Step['open']) => {
+    const link = openLink(open);
+    if (!link || !URL.canParse(link.url)) return undefined;
+    const host = hostOf(link.url).toLowerCase();
+    return words.cookies.find((c) => c.host === host);
+  };
+  const names = (key: string, texts: (string | undefined)[]) => texts.some((t) => t?.toLowerCase().includes(`**${key.toLowerCase()}**`));
+  const short = (lesson as { short?: string[] }).short ?? [];
+  const lessonWindow = windowOf(lesson.open);
+  if (lessonWindow && !names(lessonWindow.key, short)) {
+    add(
+      'error',
+      'first-visit',
+      'short version',
+      `the key under the short version opens ${lessonWindow.host}, which first shows a stranger a window about cookies: a line of the short version names the key to press there, in bold: **${lessonWindow.key}** (meta.cookieWindows) (docs/LESSONS.md#doing-it-on-the-same-device)`,
+    );
+  }
+  for (const [i, step] of lesson.steps.entries()) {
+    const found = windowOf(step.open);
+    if (!found || names(found.key, [step.text, step.warning, step.tip])) continue;
+    add(
+      'error',
+      'first-visit',
+      `step ${i + 1}`,
+      `the key opens ${found.host}, which first shows a stranger a window about cookies over the page this step talks about: name the key to press there, in bold, in the text or the tip: **${found.key}** (meta.cookieWindows) (docs/LESSONS.md#doing-it-on-the-same-device)`,
     );
   }
 }

@@ -15,6 +15,7 @@
     "touchWords": "palaikykite pirštą, palaikyti pirštą, pirštu, perbrauk*, fotoaparat*",
     "computerWords": "kompiuter*, pele, pelės, ctrl",
     "hardWords": "jungiatės = prisijungiate, jungiasi = prisijungia",
+    "cookieWindows": "google.com = Atmesti viską, gemini.google.com = Atmesti viską, chromewebstore.google.com = Atmesti viską",
     "textBudget": "240",
     "textBudgetStrict": "false"
   },

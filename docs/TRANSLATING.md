@@ -95,7 +95,7 @@ address typed into the lesson's own tab), `come-back` (a text message: the step 
 the template's (English 220) times how much longer your translated steps are, or count your own
 steps' text and warning letters and take the middle one ([LESSONS.md](LESSONS.md#less-to-read)).
 
-**Three more lists are optional.** `new-locale` leaves them empty too, and an empty list keeps its
+**Four more lists are optional.** `new-locale` leaves them empty too, and an empty list keeps its
 rule silent, so fill them when your lessons are written:
 
 | Key | What to write | English | Lithuanian |
@@ -103,6 +103,7 @@ rule silent, so fill them when your lessons are written:
 | `touchWords` | what only a phone has or does | hold a finger, swipe, camera … | palaikykite pirštą, pirštu, fotoaparat\* … |
 | `computerWords` | what says how to do it on a computer instead | computer, mouse, ctrl | kompiuter\*, pele, ctrl … |
 | `hardWords` | phrases beginners of your language misread, each with plainer words after `=` | by default = unless you change it, above all = most important … | jungiatės = prisijungiate |
+| `cookieWindows` | websites that show a stranger a window about cookies first, each with the key to press there after `=`, as the window says it in your language | google.com = Reject all, gemini.google.com = Reject all … | google.com = Atmesti viską … |
 
 Rule `touch` (an error in a published lesson): a step to do in a lesson for computers too that
 says something only a phone does ("hold a finger on the text") says in its text or tip what to do
@@ -110,7 +111,11 @@ on a computer ("on a computer, select it with the mouse, then press Ctrl and C")
 hint): a phrase of `hardWords` anywhere a learner reads, with the plainer words to write instead.
 Add a phrase when a reader of your language stumbled on it (review round clear-r1 found the
 English ones: a reader for whom English is a second language read "by default" and "another name"
-wrong).
+wrong). Rule `first-visit` (an error): an Open key to a site of `cookieWindows` stands on a step
+that names the window's key in bold, in its text or tip, and a short version with that key says it
+in one of its lines ("A window about cookies opens first? Press **Reject all**."). Whether a site
+shows the window depends on the country you serve: read the site signed out, from there, and list
+only what you saw.
 
 **Between the lesson and a website: `open`, `wayBack`, `comeBack`.** A learner reads a step here
 and does it on a website in another tab ([LESSONS.md](LESSONS.md#doing-it-on-the-same-device)).

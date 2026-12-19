@@ -276,6 +276,12 @@ open with the Open button; addresses are practised in Try it.**
   once the practice is finished the key moves into the "Practice finished" box, in sight above
   Back / Next, with the focus. A tip never sends the learner to type an address either: "next time,
   press **Open gmail.com** in [step 1](lesson:01-email/1)", or a bookmark, or the app.
+- **The first visit.** A stranger to a site sees more than its regulars: Google, signed out in the
+  EU, first covers its page with a window about cookies („Prieš pereinant į „Google““, "Before you
+  continue to Google"). A step whose Open key goes to such a site names the window's key in bold,
+  in its text or tip, and so does a line of a short version with that key ("A window about cookies
+  opens first? Press **Reject all**."). The sites and their keys are `meta.cookieWindows` of
+  `locales/<lang>.json` (rule `first-visit`, an error; review round clear-r2).
 - **Another app** (the email app, WhatsApp, the phone's camera, a texted code): `away: true` on the
   step. The player shows a card once, on the first step of a lesson that sends the learner out:
   "Keep this lesson open: do it in a new tab or in the app, then come back here"
@@ -870,6 +876,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a `do` step after an Open key whose place the data cannot tell: no picture of its own, no address, no `away: true` (rule `way-back`, [same device](#doing-it-on-the-same-device)) | |
 | a `do` step whose drawing shows no screen (`data-screen="none"`) without `away: none`; `away: none` on a step that is not `do`, or with `open:` or a web address (rule `come-back`) | a phrase beginners misread, from `meta.hardWords`, anywhere a learner reads (rule `plain`) |
 | a `do` step that only a phone can do (`meta.touchWords`: "hold a finger", "camera") in a lesson for computers too, saying nothing of a computer in its text or tip (`meta.computerWords`) (rule `touch`) | |
+| an Open key (a step's or the short version's) to a site that first shows a window about cookies (`meta.cookieWindows`), with no word in bold of the key to press there: in the step's text or tip, in a line of the short version (rule `first-visit`, [the first visit](#doing-it-on-the-same-device)) | |
 | a step to do that names a real web address without `open:`, or tells the learner to type into (or press) the address bar outside the Try it step; `open:` on a step that is not `do`, not a whole `https://` address, or a text that does not name the key, **Open gmail.com** (rule `open`, [same device](#doing-it-on-the-same-device)) | |
 | a number on a step picture that the text never says as "(n)" (or as a numbered list), a "(n)" in the text that is on no mark of the picture, or a drawing's numbers with a gap (1 and 3, no 2) ([numbers in pictures](#numbers-in-pictures)) | |
 | a Try it screen on a step that is not a `do` step; a `do` step before it; `practiceFirst: true` without a Try it on step 1 ([recipes](#recipes)) | a place word ("at the top", "viršuje") next to the address bar, the tabs or **Back** in a step for every device, the short version or a Try it task (rule `position`) |

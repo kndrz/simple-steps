@@ -633,6 +633,38 @@ describe('lesson checks', () => {
     ).toEqual([]);
   });
 
+  it('first-visit: an Open key to a site with a cookie window names the window key (meta.cookieWindows)', () => {
+    const words = hintWordsOf({ cookieWindows: 'google.com = Reject all, gemini.google.com = Reject all, broken' });
+    expect(words.cookies).toEqual([
+      { host: 'google.com', key: 'Reject all' },
+      { host: 'gemini.google.com', key: 'Reject all' },
+    ]);
+    const found = (l: Lesson) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '' }, { ...ctx, hintWords: () => words })
+        .filter((i) => i.rule === 'first-visit')
+        .map((i) => `${i.level} ${i.where}`);
+    const key = { open: 'https://www.google.com', text: 'Press **Open google.com**: it opens in a new tab.' };
+    expect(found(lesson({}, key))).toEqual(['error step 1']);
+    // In the text, the warning or the folded tip; any capitals; another site, or a subdomain not listed: silent.
+    expect(found(lesson({}, { ...key, tip: 'A window about cookies opens first? Press **Reject all**.' }))).toEqual([]);
+    expect(found(lesson({}, { ...key, text: `${key.text} Cookies? Press **reject all**.` }))).toEqual([]);
+    expect(found(lesson({}, { open: 'https://gmail.com', text: 'Press **Open gmail.com**.' }))).toEqual([]);
+    expect(found(lesson({}, { open: 'https://accounts.google.com', text: 'Press **Open accounts.google.com**.' }))).toEqual([]);
+    // The short version's key: a line of the short version says it.
+    const short = ['Press **Open gemini.google.com** below.', 'Ask.', 'Check.'];
+    const tip = { tip: 'Cookies? Press **Reject all**.' };
+    expect(found(lesson({ short, open: 'https://gemini.google.com' }, tip))).toEqual(['error short version']);
+    expect(
+      found(lesson({ short: [...short, 'A window about cookies? Press **Reject all**.'], open: 'https://gemini.google.com' }, tip)),
+    ).toEqual([]);
+    // A language without the list: silent.
+    expect(
+      checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({}, key), body: '' }, { ...ctx, hintWords: () => hintWordsOf({}) }).filter(
+        (i) => i.rule === 'first-visit',
+      ),
+    ).toEqual([]);
+  });
+
   it('plain: a phrase beginners misread (meta.hardWords) is a hint with its plainer words', () => {
     const words = hintWordsOf({ hardWords: 'by default = unless you change it, above all' });
     expect(words.hard).toEqual([{ word: 'by default', plain: 'unless you change it' }, { word: 'above all' }]);
