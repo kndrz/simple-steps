@@ -15,7 +15,10 @@ const SHORT_PHONE = '(max-width: 61.99em) and (max-height: 43.75em)';
 
 /** True when the row's keys stand side by side, none wider than its room, none taller than its own minimum height. */
 function fits(row: HTMLElement): boolean {
-  const keys = [...row.children].filter((el): el is HTMLElement => el instanceof HTMLElement && el.getClientRects().length > 0);
+  // Not a key: the stones a laptop shows in the top bar (`data-squeeze-skip`); they only must not overflow the row.
+  const keys = [...row.children].filter(
+    (el): el is HTMLElement => el instanceof HTMLElement && el.getClientRects().length > 0 && !el.hasAttribute('data-squeeze-skip'),
+  );
   if (keys.length === 0) return true;
   const boxes = keys.map((k) => k.getBoundingClientRect());
   // One row: every key starts above the bottom of every other key.

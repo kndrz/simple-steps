@@ -257,6 +257,24 @@ test("a Try it step on a phone: its heading is smaller than the step's title", a
   expect(await size('.try-title')).toBeLessThan(await size('.player-head h1'));
 });
 
+test('a step on a laptop: the stones in the top bar between the two keys; on a phone under "Step 3 of 8"', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  await page.setViewportSize(LAPTOP);
+  await page.goto(`${guideUrl}2/`);
+  const keys = page.locator('.player-bar > .button');
+  const first = (await keys.nth(0).boundingBox())!;
+  const last = (await keys.nth(1).boundingBox())!;
+  const stones = await box(page, '.player-bar .stones');
+  expect(stones.x, 'after the first key').toBeGreaterThan(first.x + first.width);
+  expect(stones.x + stones.width, 'before the second key').toBeLessThan(last.x);
+  const middle = (b: { y: number; height: number }) => b.y + b.height / 2;
+  expect(Math.abs(middle(stones) - middle(first)), 'one row with the keys').toBeLessThan(4);
+  await expect(page.locator('.player-head .stones')).toBeHidden();
+  await page.setViewportSize(PHONE);
+  await expect(page.locator('.player-bar .stones')).toBeHidden();
+  await expect(page.locator('.player-head .stones')).toBeVisible();
+});
+
 test('lists of lessons on a laptop: the cards two by two, in the walking order row by row', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   await page.setViewportSize(LAPTOP);

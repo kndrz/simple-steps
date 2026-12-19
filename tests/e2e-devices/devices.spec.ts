@@ -41,8 +41,8 @@ for (const javaScriptEnabled of [true, false]) {
         for (const [i, n] of steps[device].entries()) {
           await expect(page).toHaveURL(new RegExp(`${root}${lesson}${device}/${n}/$`));
           await expect(page.locator('.step-count')).toHaveText(stepOf(i + 1, 5));
-          await expect(page.locator('.stones .stone')).toHaveCount(5);
-          await expect(page.locator('.stones .stone.is-now')).toHaveText(String(i + 1));
+          await expect(page.locator('.player-head .stones .stone')).toHaveCount(5);
+          await expect(page.locator('.player-head .stones .stone.is-now')).toHaveText(String(i + 1));
           await expect(page.locator('main')).toHaveAttribute('data-step', String(n));
           await goOn(page);
         }

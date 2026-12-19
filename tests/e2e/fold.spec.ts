@@ -199,7 +199,7 @@ for (const { iphone, ...size } of PHONES) {
  * A laptop (1280 × 800): the picture left, the words right, Back / Next at the foot of the words
  * (docs/DESIGN.md, "Wide screens"). The title and the first line of the step's text stand above
  * Back / Next on every step, in every language; with the come-back card, its title (then the text
- * once it is closed). And on most steps (at least 70%) the whole text stands above them.
+ * once it is closed). And on nearly every step (at least 88%) the whole text stands above them.
  */
 for (const l of locales) {
   test(`laptop 1280x800, ${l}: the title and the first line of the text above Back / Next`, async ({ page }, info) => {
@@ -224,10 +224,10 @@ for (const l of locales) {
       }
     }
     expect(misses).toEqual([]);
-    // The whole text above the keys on most steps (look round 2: 67 of 161 ran under them, then 32
-    // in Lithuanian, 27 in English). A long step may scroll; most must not.
+    // The whole text above the keys on nearly every step (look round 2: 67 of 161 ran under them;
+    // with the stones in the top bar 10 in Lithuanian, 6 in English). A long step may scroll; few do.
     expect(runsUnder.length, `steps whose text runs under Back / Next:\n${runsUnder.join('\n')}`).toBeLessThanOrEqual(
-      Math.ceil(paths.length * 0.3),
+      Math.ceil(paths.length * 0.12),
     );
   });
 }
@@ -383,12 +383,12 @@ test('"Step 3 of 8" stands above the stones, and the stones of every lesson keep
     await page.goto(path);
     const { rows, above } = await page.evaluate(() => {
       // The stone of "now" is bigger: a row is told by the middles.
-      const tops = [...document.querySelectorAll('.stones .stone')].map((s) => {
+      const tops = [...document.querySelectorAll('.player-head .stones .stone')].map((s) => {
         const r = s.getBoundingClientRect();
         return Math.round((r.top + r.bottom) / 2);
       });
       const count = document.querySelector('.step-count')!.getBoundingClientRect();
-      const stones = document.querySelector('.stones')!.getBoundingClientRect();
+      const stones = document.querySelector('.player-head .stones')!.getBoundingClientRect();
       return { rows: new Set(tops).size, above: count.bottom <= stones.top + 1 };
     });
     if (rows !== 1) misses.push(`${path}: ${rows} rows of stones`);

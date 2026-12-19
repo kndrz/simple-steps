@@ -129,7 +129,8 @@ test('Back after "I did it, next": the step shows its tick, also when the browse
 
 test('stones: a tick only on a step ticked "I did it"; a step skipped or read is a grey stone, one not seen is empty', async ({ page }) => {
   const n = guideStepWith('data-did-it');
-  const stone = (k: number) => page.locator('.player-head [data-stone]').nth(k - 1);
+  // The stones shown: under "Step 3 of 8", or in the top bar on a laptop.
+  const stone = (k: number) => page.locator('[data-stones]:visible [data-stone]').nth(k - 1);
   // Opened straight on a later step: the steps before were never seen, so none of them has a tick.
   await page.goto(`${guideUrl}${n + 1}/`);
   for (let k = 1; k <= n; k++) {

@@ -131,6 +131,11 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
     <a class="button button-secondary button-small" href={localeHref(lang, 'lessons')} data-squeeze-label="1">
       <BookOpen class="icon" /><span class="key-label">{t('nav.lessons')}</span>
     </a>
+    {/* A laptop: the stones in the bar's empty middle, so the step's words get their row
+         (player.css; the stones under "Step 3 of 8" stay for every other size). Decoration only. */}
+    <div class="player-bar-stones" data-squeeze-skip>
+      <Stones total={total} current={position} steps={list} />
+    </div>
     <a class="button button-secondary button-small" href="#help" data-help-open data-squeeze-label="2">
       <CircleQuestionMark class="icon" /><span class="key-label">{t('help.open')}</span>
     </a>
