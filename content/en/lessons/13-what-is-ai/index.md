@@ -6,6 +6,8 @@
 #   https://help.openai.com/en/articles/7730893-data-controls-faq
 # - "Human reviewers ... review some of the data"; do not enter what a reviewer must not see:
 #   https://support.google.com/gemini/answer/13594961
+# - Cookie window: chatgpt.com, signed out, EU, phone, read 2026-12-19: "We use cookies", keys
+#   **Reject non-essential** / **Accept all**; **Log in** at the top right, no account needed to ask.
 # - Every picture is a wordless drawing shared by all languages (public/media/shared/ai-basics/ and
 #   …/ai/), so there is nothing to capture.
 # Translating: the four app names in step 1 are examples. Keep the ones people in your country use.
@@ -29,7 +31,7 @@ short:
   - 'It is good with words: it explains, writes, translates, shortens a long text and gives ideas.'
   - It can be wrong and still sound sure. Check anything about health, money, law and dates somewhere else.
   - What you type is sent to the company that makes the app, and it is kept there.
-  - Never type passwords, card numbers or ID numbers into it.
+  - Never type passwords, card numbers or ID numbers into an AI chat.
 explain:
   image: media/shared/explain/well-read-stranger.svg
   alt: A person and a helper at a table. Beside the helper, a pile of books. Of its three lines, two have a green tick, one a red cross. At the next table, someone takes notes.
@@ -53,12 +55,12 @@ steps:
     image:
       src: media/shared/ai/chat-answer.svg
       alt: The question at the top right and, under it, the answer from AI. The answer is circled.
-  - title: It writes the most likely next word
+  - title: AI writes the most likely next word
     kind: read
     text: |
       The program has read a huge amount of text and learned which words usually follow each other.
 
-      When you ask, it writes the answer word by word. Each time it picks the word that fits best.
+      When you ask, it writes the answer word by word. Each time it picks the most likely word.
 
       It does not check facts in books. It writes what sounds right. Usually that is true.
     image:
@@ -73,7 +75,7 @@ steps:
         - It does not read the sheet. Mostly, the tune is right.
         - A wrong note is played just as surely as the right ones.
     tip: Many AI apps can also search the internet while they answer. Then they show links, and you can check where the answer comes from.
-  - title: What it is good at
+  - title: What AI is good at
     kind: read
     text: |
       AI is good with words. It can:
@@ -85,7 +87,7 @@ steps:
       src: media/shared/ai-basics/good-at.svg
       alt: 'Three things with a green tick: a long text made short, a sheet with a pencil, a light bulb.'
     tip: AI also translates a text and explains a difficult word. Did not understand the answer? Ask again. You can ask as many times as you like.
-  - title: What it is bad at
+  - title: What AI is bad at
     kind: read
     text: |
       AI is weak where a fact must be exact.
@@ -97,12 +99,12 @@ steps:
       src: media/shared/ai-basics/bad-at.svg
       alt: 'Three things with a red cross: a calendar with a question mark, a clock with an arrow that points back, a pin on a map.'
     tip: AI also agrees too quickly. Ask “Am I right?” and it often says yes.
-  - title: It can be wrong and still sound sure
+  - title: AI can be wrong and still sound sure
     kind: read
     text: |
       This is the most important thing to know about AI.
 
-      A wrong answer looks exactly like a right one: just as calm and just as neat. AI rarely says “I do not know”.
+      A wrong answer looks exactly like a right one: just as calm and just as clear. AI rarely says “I do not know”.
     image:
       src: media/shared/ai-basics/same-look.svg
       alt: Two answers that look the same, with an equals sign between them. Under one is a green tick, under the other a red cross.
@@ -121,20 +123,22 @@ steps:
       Everyday things need less checking: a greeting, a shopping list, an idea for the weekend.
 
       A quick test: ask the same question again in a new chat. You start one from the menu of the app. If the facts differ, at least one answer is wrong. The same answer twice still does not prove it is right.
-  - title: Test it on something you know well
+  - title: Test AI on something you know well
     kind: do
     open: https://chatgpt.com
     text: |
-      Press **Open chatgpt.com**, or open another AI app. Ask about something you know well: your work, your town or your hobby. For example: **How do I change a car tire the right way?**
+      Press **Open chatgpt.com**. A window about cookies opens first? Press **Reject non-essential**. No account is needed.
+
+      Ask about something you know well. For example: **How do I change a car tire?**
 
       Read the answer slowly. What is right? What is missing? What is wrong?
     image:
       src: media/shared/ai/chat-type.svg
       alt: The AI app with several lines typed in the text field. The whole field is circled.
     tip: |
-      This shows you how far to trust AI on things you do not know.
+      The topic can be your work, your town or your hobby, but leave out names and clients' details. The answer shows how far to trust AI on things you do not know.
 
-      No AI app yet? The lesson [Your first question to AI](lesson:05-first-ai-question) shows how to open one.
+      You can also open another AI app. The lesson [Your first question to AI](lesson:05-first-ai-question) shows how.
   - title: Where your words go
     kind: read
     text: |
@@ -159,7 +163,7 @@ steps:
         - It travels to the company, and people there can read it.
         - Then it is filed, and it stays in the drawer.
         - So write only what you would let a stranger read.
-    tip: Many apps also use your chats to teach their AI. You can switch that off in the settings of each app. The lesson [Which AI to choose](lesson:15-choose-ai) leads to the steps for each app.
+    tip: Many apps also use your chats to teach their AI. You can switch that off in the settings. The lesson [Which AI to choose](lesson:15-choose-ai) shows how to do it in each app.
   - title: What never to type
     kind: read
     text: |

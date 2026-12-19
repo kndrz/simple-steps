@@ -8,6 +8,8 @@
 #   https://support.google.com/gemini/answer/13594961
 # - Smart-ID: nobody ever needs your PIN1 or PIN2:
 #   https://www.smart-id.com/help/faq/pin-codes/smart-id-asks-for-a-pin-code-without-you-initiating-the-authorisation/
+# - Cookie window: chatgpt.com, signed out, EU, phone, read 2026-12-19: „Naudojame slapukus“, keys
+#   **Atmesti nebūtinus** / **Priimti visus**; **Prisijungti** at the top right, no account needed to ask.
 # - Every picture is a wordless drawing shared by all languages (public/media/shared/ai-basics/ and
 #   …/ai/), so there is nothing to capture.
 id: 13-what-is-ai
@@ -57,7 +59,7 @@ steps:
     text: |
       Programa perskaitė labai daug tekstų ir išmoko, kokie žodžiai paprastai eina vienas po kito.
 
-      Kai paklausiate, ji rašo atsakymą žodis po žodžio. Kaskart parenka tinkamiausią žodį.
+      Kai paklausiate, ji rašo atsakymą žodis po žodžio. Kaskart parenka labiausiai tikėtiną žodį.
 
       Ji nesitikrina faktų knygose. Ji rašo tai, kas skamba teisingai. Dažniausiai tai ir būna tiesa.
     image:
@@ -124,16 +126,18 @@ steps:
     kind: do
     open: https://chatgpt.com
     text: |
-      Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę. Paklauskite apie tai, ką gerai išmanote: savo darbą, savo miestą ar pomėgį. Pavyzdžiui: **Kaip teisingai pakeisti automobilio padangą?**
+      Paspauskite **Atidaryti chatgpt.com**. Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Paskyros nereikia.
 
-      Atsakymą perskaitykite lėtai. Kas teisinga? Ko trūksta? Kas klaidinga?
+      Paklauskite apie tai, ką gerai išmanote. Pavyzdžiui: **Kaip pakeisti automobilio padangą?**
+
+      Atsakymą skaitykite lėtai. Kas teisinga? Ko trūksta? Kas klaidinga?
     image:
       src: media/shared/ai/chat-type.svg
       alt: DI programėlė, teksto laukelyje parašytos kelios eilutės. Visas laukelis apibrėžtas.
     tip: |
-      Taip pamatysite, kiek DI pasitikėti, kai klausiate apie tai, ko patys neišmanote.
+      Tema gali būti jūsų darbas, miestas ar pomėgis, tik be vardų ir klientų duomenų. Atsakymas parodys, kiek DI pasitikėti, kai klausiate apie tai, ko patys neišmanote.
 
-      Dar neturite DI programėlės? Pamoka [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question) parodo, kaip ją atsidaryti.
+      Galite atsidaryti ir kitą DI programėlę. Pamoka [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question) parodo, kaip tai padaryti.
   - title: Kur keliauja jūsų žodžiai
     kind: read
     text: |
@@ -158,7 +162,7 @@ steps:
         - Jis nukeliauja į įmonę, ir ten dirbantys žmonės gali jį perskaityti.
         - Paskui jis įdedamas į stalčių ir ten lieka.
         - Todėl rašykite tik tai, ką galėtų skaityti ir nepažįstamasis.
-    tip: Daugelis programėlių iš jūsų pokalbių dar ir moko savo DI. Tai galima išjungti kiekvienos programėlės nustatymuose. Pamoka [Kurį DI pasirinkti](lesson:15-choose-ai) nuves prie kiekvienos programėlės žingsnių.
+    tip: Daugelis programėlių iš jūsų pokalbių dar ir moko savo DI. Tai galima išjungti nustatymuose. Kaip tai padaryti kiekvienoje programėlėje, rodo pamoka [Kurį DI pasirinkti](lesson:15-choose-ai).
   - title: Ko niekada nerašyti
     kind: read
     text: |
@@ -172,7 +176,7 @@ steps:
     image:
       src: media/shared/ai-basics/never-type.svg
       alt: 'Trys dalykai su raudonu kryželiu: raktas su slaptažodžiu, banko kortelė su jos kodu, asmens dokumentas su jo numeriu.'
-    tip: Lietuvoje tai visų pirma „Smart-ID“ PIN1 ir PIN2 kodai. Pokalbyje su DI jiems ne vieta.
+    tip: Lietuvoje svarbiausi – „Smart-ID“ PIN1 ir PIN2 kodai, kuriais prisijungiate ir patvirtinate mokėjimus. Pokalbyje su DI jiems ne vieta.
     warning: Kliento, kaimyno ar giminaičio asmens duomenų irgi nerašykite.
 ---
 Pokalbių DI per kelias sekundes atsako beveik į bet kokį klausimą. Ši pamoka paprastais žodžiais paaiškina, kas tai yra, kada juo pasitikėti ir kada ne.
