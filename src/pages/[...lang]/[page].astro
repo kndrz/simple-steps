@@ -1,10 +1,10 @@
 ---
 /** Legal and info pages from content/<lang>/pages/*.md, with {{operator.*}} etc. filled in. */
 import Base from '../../layouts/Base.astro';
-import { fill, renderMarkdown, type LocalizedPage } from '../../lib/content';
+import { fill, pagesFor, renderMarkdown, type LocalizedPage } from '../../lib/content';
 import { makeT } from '../../lib/i18n';
 import { pagePaths } from '../../lib/paths';
-import { langOf } from '../../lib/urls';
+import { langOf, localeHref } from '../../lib/urls';
 
 export const getStaticPaths = pagePaths;
 
@@ -15,9 +15,36 @@ const lang = langOf(Astro.params.lang);
 const { page } = Astro.props;
 const t = makeT(lang);
 const title = fill(page.data.title, page.lang, page.source);
+// The site's own pages, as in the footer: beside the text on a laptop (docs/DESIGN.md › Legal pages).
+const order = ['privacy', 'terms', 'accessibility', 'imprint'];
+const siblings = (await pagesFor(lang))
+  .filter((p) => order.includes(p.slug))
+  .sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 ---
 <Base lang={lang} title={title} description={page.data.description} contentLang={page.lang}>
-  {page.fallback && <p class="note measure" lang={lang}>{t('lessons.notTranslated')}</p>}
-  <h1>{title}</h1>
-  <div class="prose" set:html={renderMarkdown(page.body, page.lang, page.source)} />
+  <!-- A laptop: the text in a reading column, the site's other pages beside it (GOV.UK's two
+       thirds and one third); a phone: the text only, the same links are in the footer under it. -->
+  <div class="info-page">
+    <div class="info-main">
+      {page.fallback && <p class="note measure" lang={lang}>{t('lessons.notTranslated')}</p>}
+      <h1>{title}</h1>
+      <div class="prose" set:html={renderMarkdown(page.body, page.lang, page.source)} />
+    </div>
+    {
+      siblings.length > 1 && (
+        <aside class="info-aside" aria-labelledby="info-aside-title">
+          <h2 id="info-aside-title">{t('footer.aboutSite')}</h2>
+          <ul class="link-list">
+            {siblings.map((p) => (
+              <li>
+                <a href={localeHref(lang, p.slug)} aria-current={p.slug === page.slug ? 'page' : undefined}>
+                  {t(`footer.${p.slug}`)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )
+    }
+  </div>
 </Base>

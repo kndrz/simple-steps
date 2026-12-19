@@ -45,7 +45,7 @@ const email = config.operator.email;
             </nav>
           )
         }
-        <nav aria-label={t('footer.imprint')} class="footer-row">
+        <nav aria-label={t('footer.aboutSite')} class="footer-row">
           <ul class="footer-links">
             {pages.map((p) => <li><a href={localeHref(lang, p.slug)}>{t(`footer.${p.slug}`)}</a></li>)}
           </ul>

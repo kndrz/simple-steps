@@ -490,6 +490,13 @@ link to the font, icon and colour licences, side by side from 992px. On a phone 
 stand two by two in even columns (one column with very big text), not a ragged run of rows
 (`tests/e2e/look.spec.ts`). The small print stays 20px and in `--ink-soft`: quieter, not smaller.
 
+**Legal and info pages** (privacy, terms, accessibility, who runs the site; `content/<lang>/pages/`):
+the text in its reading column. On a laptop (from 992px) the site's four pages stand beside it,
+GOV.UK's two thirds and one third: "About this website" (`footer.aboutSite`, also the name of the
+footer's list for screen readers) behind a thin line, staying in sight while the text scrolls, the
+current page with the "you are here" marker. On a phone the footer right under the text has the
+same links, so the list is not shown twice (`tests/e2e/look.spec.ts`).
+
 **Start question:** "Do you have an email address?" with three ready answers (yes / no / not sure)
 as big keys; each says which lesson it opens. Under them "I know this, skip" goes straight to the
 lessons list. Nothing is typed, nothing is stored. Where each answer leads: `site.config.yaml > start`.

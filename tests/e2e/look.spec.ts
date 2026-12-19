@@ -146,6 +146,24 @@ test('"Check yourself" on a laptop: each picture left, its question and answers 
   expect(answers.y, 'beside it').toBeLessThan(figure.y + figure.height);
 });
 
+test("the site's own pages on a laptop: the text left, the other pages beside it; on a phone only the footer has them", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  await page.setViewportSize(LAPTOP);
+  await page.goto('');
+  const href = await page.locator('.site-footer .footer-links a').first().getAttribute('href');
+  test.skip(!href, 'no page in the footer');
+  await page.goto(href!);
+  const text = await box(page, '.info-main');
+  const aside = await box(page, '.info-aside');
+  expect(aside.x, 'the list stands right of the text').toBeGreaterThanOrEqual(text.x + text.width);
+  expect(aside.y, 'beside the title').toBeLessThan(text.y + 120);
+  await expect(page.locator('.info-aside a[aria-current="page"]'), 'this page is marked').toHaveCount(1);
+  await page.setViewportSize(PHONE);
+  await expect(page.locator('.info-aside')).toBeHidden();
+});
+
 test('lists of lessons on a laptop: the cards two by two, in the walking order row by row', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   await page.setViewportSize(LAPTOP);

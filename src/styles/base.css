@@ -660,6 +660,40 @@ legend {
 .prose > * {
   max-width: var(--measure);
 }
+/* Legal and info pages: on a laptop the text in its reading column and the site's other pages
+   beside it, behind a thin line, staying in sight while the text scrolls (GOV.UK's two thirds and
+   one third); the current page carries the "you are here" marker. On a phone the footer under the
+   text has the same links, so the list is not shown twice (tests/e2e/look.spec.ts). */
+.info-aside {
+  display: none;
+}
+@media (min-width: 62em) {
+  .info-page {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+    column-gap: var(--s-8);
+    align-items: start;
+  }
+  .info-aside {
+    display: block;
+    position: sticky;
+    top: var(--s-5);
+    margin-top: var(--s-2);
+    padding-inline-start: var(--s-6);
+    border-inline-start: var(--bw) solid var(--line);
+  }
+  .info-aside h2 {
+    margin-bottom: var(--s-2);
+    font-size: var(--t-h3);
+  }
+  .info-aside a[aria-current] {
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow:
+      inset 0 -0.1rem 0 var(--marker-line),
+      inset 0 -0.4rem 0 var(--marker);
+  }
+}
 .prose h2 {
   margin-top: var(--s-6);
 }
