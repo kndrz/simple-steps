@@ -54,25 +54,28 @@ steps:
     text: |
       On a phone, hold your finger on the text, not the link, until a menu or icons appear. Choose **Copy** or the icon with two small pages.
 
-      On a computer, select the text with the mouse. Press at the first word, hold the button and move the mouse to the last word. Then press Ctrl and C together (on a Mac, Cmd and C).
+      On a computer, select the text with the mouse, then press Ctrl and C together.
 
-      It was a call? Then there is nothing to copy. You describe it in step 4.
+      It was a call? You describe it in step 4.
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small pages is circled.'
+    tip: 'To select: press at the first word, hold the button and move the mouse to the last word. On a Mac, press Cmd instead of Ctrl.'
   - title: Paste the text into the AI app
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**, or open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
+      Press **Open chatgpt.com**.
 
-      On a phone, hold your finger in the text field and choose **Paste**. On a computer, press the text field, then press Ctrl and V together (on a Mac, Cmd and V).
-
-      It was a call? Only open the AI: there is nothing to paste.
+      On a phone, hold your finger in the text field and choose **Paste**. On a computer, press the text field, then Ctrl and V together.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
-    warning: Before you send, delete your ID number, card number and account number from the text. Never write passwords or PIN codes to AI.
+    tip: |
+      It was a call? Only open the AI: there is nothing to paste.
+
+      You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question). On a Mac, press Cmd instead of Ctrl.
+    warning: Before you send, delete your ID number, card number and account number. Never write passwords or PIN codes to AI.
   - title: Ask if it is a scam
     kind: do
     text: |
@@ -106,9 +109,9 @@ steps:
   - title: If it is a scam
     kind: read
     text: |
-      Do not answer the message. Block the sender if you know how; if not, just delete the message.
+      Do not answer the message. Block the sender or delete the message.
 
-      You already pressed the link, typed your details or paid? Then act fast: call your bank (1), report it to the police (2) and change your passwords (3). More in [the last step of the lesson about scams](lesson:04-scams/8).
+      You already pressed the link, typed your details or paid? Then act fast: call your bank (1), report it to the police (2) and change your passwords (3). More in [the lesson about scams](lesson:04-scams/8).
     image:
       src: media/shared/safety/act-fast.svg
       alt: 'Three steps: 1, a call to the bank; 2, a call to the police; 3, an old key is replaced with a new one.'

@@ -57,25 +57,28 @@ steps:
     text: |
       Telefone palaikykite pirštą ant žinutės teksto, ne ant nuorodos, kol atsiras meniu arba ženklų eilė. Pasirinkite **Kopijuoti** arba dviejų lapelių ženklą.
 
-      Kompiuteryje pele pažymėkite tekstą. Paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite pelę iki paskutinio žodžio. Tada kartu paspauskite „Ctrl“ ir „C“ („Mac“ kompiuteryje – „Cmd“ ir „C“).
+      Kompiuteryje pele pažymėkite tekstą, tada kartu paspauskite „Ctrl“ ir „C“.
 
-      Tai buvo skambutis? Tada kopijuoti nėra ko. Jį aprašysite ketvirtame žingsnyje.
+      Tai buvo skambutis? Jį aprašysite 4 žingsnyje.
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'Žinutė nuo nežinomo siuntėjo su mėlyna nuoroda. Pirštas laikomas ant žodžių, ne ant nuorodos. Dešinėje padidinta: atsiradusiame meniu apibrėžta eilutė su dviem lapeliais.'
+    tip: 'Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite pelę iki paskutinio žodžio. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.'
   - title: Įklijuokite tekstą į DI programėlę
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
+      Paspauskite **Atidaryti chatgpt.com**.
 
-      Telefone palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**. Kompiuteryje paspauskite teksto laukelį, tada kartu paspauskite „Ctrl“ ir „V“ („Mac“ kompiuteryje – „Cmd“ ir „V“).
-
-      Tai buvo skambutis? Tik atidarykite DI – įklijuoti nieko nereikia.
+      Telefone palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**. Kompiuteryje paspauskite laukelį, tada „Ctrl“ ir „V“ kartu.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
-    warning: Prieš siųsdami ištrinkite iš teksto savo asmens kodą, kortelės ir sąskaitos numerius. Slaptažodžių ir PIN kodų DI nerašykite niekada.
+    tip: |
+      Tai buvo skambutis? Tik atidarykite DI – įklijuoti nieko nereikia.
+
+      Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question). „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
+    warning: Prieš siųsdami ištrinkite asmens kodą, kortelės ir sąskaitos numerius. Slaptažodžių ir PIN kodų niekada nerašykite.
   - title: Paklauskite, ar tai sukčiai
     kind: do
     text: |
@@ -109,9 +112,9 @@ steps:
   - title: Jei tai sukčiai
     kind: read
     text: |
-      Į žinutę neatsakykite. Jei mokate, siuntėją užblokuokite, jei ne – žinutę tiesiog ištrinkite.
+      Į žinutę neatsakykite. Siuntėją užblokuokite arba žinutę ištrinkite.
 
-      Jau paspaudėte nuorodą, įvedėte duomenis ar sumokėjote? Tada skubiai: skambinkite bankui (1), praneškite policijai (2) ir pakeiskite slaptažodžius (3). Daugiau – [pamokos apie sukčius paskutiniame žingsnyje](lesson:04-scams/8).
+      Jau paspaudėte nuorodą, įvedėte duomenis ar sumokėjote? Tada skubiai: skambinkite bankui (1), praneškite policijai (2) ir pakeiskite slaptažodžius (3). Daugiau – [pamokoje apie sukčius](lesson:04-scams/8).
     image:
       src: media/shared/safety/act-fast.svg
       alt: 'Trys žingsniai: 1 – skambutis bankui, 2 – skambutis policijai, 3 – senas raktas pakeičiamas nauju.'
