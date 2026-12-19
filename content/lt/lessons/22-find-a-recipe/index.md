@@ -5,7 +5,9 @@
 # (žodžius gimtakalbis recenzentas tepasitikrina tikrame ekrane). Visi paveikslėliai – piešiniai,
 # bendri visoms kalboms (media/shared/search/).
 # Slapukų langas (trumpoji versija, 7 žingsnis): „Google“ jį rodo naršyklei, neprisijungusiai prie „Google“
-# (ES): „Prieš pereinant į „Google““, mygtukai „Atmesti viską“ / „Priimti viską“ (gyvas google.com, hl=lt, 2026-12-18).
+# (ES): „Prieš pereinant į „Google““, mygtukai „Atmesti viską“ / „Priimti viską“ (gyvas google.com, hl=lt, 2026-12-18;
+# vėl patikrinta 2026-12-19: tai matoma antraštė (h1); ekrano skaitytuvo pavadinimas – „Prieš pereidami į „Google“ paiešką“).
+# „Edge“ adreso eilutė ieško per „Bing“ (jo reklamos žymimos kitaip), todėl 7 žingsnyje – abu žodžiai.
 # Mygtukas atgal (6 žingsnis): kompiuteryje ← viršuje kairėje; „iPhone“ „Safari“ – ‹ apačioje kairėje;
 # „Chrome“ „Android“ telefone savo rodyklės neturi – telefono grįžimas (perbraukti nuo krašto arba „Atgal“).
 id: 22-find-a-recipe
@@ -37,7 +39,7 @@ steps:
   - title: Pasipraktikuokite panašiame puslapyje
     kind: do
     text: |
-      Šis paieškos puslapis – mūsų pačių, skirtas praktikai. Išbandykite iš karto: paspauskite adreso eilutę, parašykite, atidarykite receptą.
+      Išbandykite iš karto: paspauskite adreso eilutę, parašykite, atidarykite receptą.
 
       Kiti žingsniai paaiškins kiekvieną dalį.
   - title: Naršyklė
@@ -55,7 +57,7 @@ steps:
     text: |
       Naršyklės lange yra ilgas laukelis su svetainės adresu. Tai adreso eilutė. Telefone ji būna ekrano viršuje arba apačioje.
 
-      Paspaudus ją vieną kartą, joje atsiranda mirksintis brūkšnelis: tada galite rašyti.
+      Paspaudus ją vieną kartą, adresas nusidažo mėlynai arba atsiranda mirksintis brūkšnelis. Rašykite iš karto: jūsų žodžiai pakeis adresą.
     image:
       src: media/shared/search/address-bar.svg
       alt: Naršyklės langas su tuščiu puslapiu. Apibrėžtas ilgas laukelis viršuje – adreso eilutė.
@@ -96,10 +98,10 @@ steps:
 
       - Paspauskite adreso eilutę (1).
       - Parašykite, ką norite išvirti, ir paspauskite „Enter“.
-      - Praleiskite reklamas su užrašu **Remiama** (2).
-      - Atidarykite ir palyginkite du receptus.
+      - Praleiskite reklamas su užrašu **Remiama** arba **Reklama** (2).
+      - Palyginkite du receptus.
     image:
       src: media/shared/search/for-real.svg
       alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – apibrėžta adreso eilutė. 2 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas.
-    tip: Paspaudus **Atmesti viską**, paieška veikia taip pat. Kitos paieškos sistemos reklamas žymi žodžiu **Reklama**.
+    tip: Paspaudus **Atmesti viską**, paieška veikia taip pat. Naršyklė „Edge“ gali ieškoti per „Bing“, ne per „Google“. Tai irgi tinka.
 ---

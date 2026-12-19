@@ -5,7 +5,9 @@
 # Translating: use the words the search pages of your language put on an ad (short version line 3,
 # steps 5 and 7, practice.yaml). Every picture is a drawing shared by all languages (media/shared/search/).
 # The cookie window (short version, step 7): Google shows it to a browser not signed in to Google (in the
-# EU): "Before you continue to Google", buttons "Reject all" / "Accept all" (live google.com, hl=en, 2026-12-18).
+# EU): "Before you continue to Google", buttons "Reject all" / "Accept all" (live google.com, hl=en, 2026-12-18;
+# checked again 2026-12-19: that is the heading on screen; the dialog's screen-reader name is "Before you continue to Google Search").
+# Edge's address bar searches with Bing (it marks ads in its own way), so step 7 keeps both words.
 # Translating: use the words Google shows in your language, or drop the line where no such window shows.
 # The back button (step 6): on a computer ← at the top left; Safari on an iPhone ‹ at the bottom left;
 # Chrome on an Android phone has none of its own: the phone's back (swipe in from an edge, or its Back key).
@@ -15,7 +17,7 @@ translatedFrom: {lang: lt, source: b819b0eb7af3, practice: 21d57e4ebb08}
 order: 22
 group: internet
 title: Find a recipe on the internet
-summary: Search from the address bar, skip the ads, open a result. Practise first on a look-alike page.
+summary: Search from the address bar, skip the ads, open a result. Practise first on a copy of a search page.
 minutes: 10
 recipe: how-to
 practiceFirst: true
@@ -36,10 +38,10 @@ explain:
     - The first stall paid for its place and hangs a small flag that says so. That is an ad.
     - Walk past it. Good soup is usually at the next stall.
 steps:
-  - title: Practise on a look-alike page
+  - title: Practise on a copy of a search page
     kind: do
     text: |
-      This search page is our own, made to practise on. Try it right away: press the address bar, type, open a recipe.
+      Try it right away: press the address bar, type, open a recipe.
 
       The next steps explain each part.
   - title: The browser
@@ -57,7 +59,7 @@ steps:
     text: |
       The browser window has a long field with the address of the website. That is the address bar. On a phone it is at the top or at the bottom of the screen.
 
-      When you press it once, a blinking line appears in it: then you can type.
+      When you press it once, the address turns blue or a blinking line appears. Type at once: your words replace the address.
     image:
       src: media/shared/search/address-bar.svg
       alt: A browser window with an empty page. The long field at the top, the address bar, is circled.
@@ -85,7 +87,7 @@ steps:
     text: |
       When you press the title of a result, its page opens.
 
-      Not the one? Go back to the list. On a computer, press ← at the top left. On an iPhone, press ‹ at the bottom left. On an Android phone, swipe in from the left or right edge, or press the phone's Back key.
+      Not the one? Go back to the list. On a computer, press ← at the top left. On an iPhone, press ‹ at the bottom left. On an Android phone, swipe in from the left or right edge, or press the phone's Back button.
     image:
       src: media/shared/search/recipe.svg
       alt: A recipe page with a title, a picture of a pot and three numbered lines. The Back arrow at the top left is circled.
@@ -98,10 +100,10 @@ steps:
 
       - Press the address bar (1).
       - Type what you would like to cook, and press Enter.
-      - Skip the results that say **Sponsored** (2).
-      - Open and compare two recipes.
+      - Skip the results that say **Sponsored** or **Ad** (2).
+      - Compare two recipes.
     image:
       src: media/shared/search/for-real.svg
       alt: A phone with a list of search results, its top part enlarged beside it. 1 is the address bar, circled. 2 is the dark label of the first result, which has a red cross.
-    tip: After **Reject all**, the search works the same. Other search engines mark ads with the word **Ad**.
+    tip: After **Reject all**, the search works the same. Edge may search with Bing, not Google. That is fine too.
 ---
