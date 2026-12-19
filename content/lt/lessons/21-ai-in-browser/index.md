@@ -57,6 +57,7 @@ explain:
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   step 1 tip: 'which built-in AI works in Lithuania (sources: the Google and Microsoft lists above)'
+  step 2 warning: 'Chrome in Lithuania has no AI button yet, so the learner skips the step (source: the Google list above)'
 steps:
   - title: Kur naršyklėje yra DI
     kind: read
@@ -74,15 +75,14 @@ steps:
     kind: do
     open: {url: https://lt.wikipedia.org, name: Vikipedija}
     text: |
-      Paspauskite **Atidaryti lt.wikipedia.org**: Vikipedija atsivers naujame skirtuke. Ten atidarykite ilgą straipsnį ir paspauskite DI mygtuką.
+      Paspauskite **Atidaryti lt.wikipedia.org**: Vikipedija atsivers naujame skirtuke. Atidarykite straipsnį ir paspauskite DI mygtuką.
 
-      DI prašo sutikimo? Jei nesutinkate, uždarykite skydelį.
-
-      Skydelyje parašykite **Apie ką šis puslapis? Atsakyk penkiais sakiniais.** Paspauskite rodyklę.
+      Skydelyje parašykite **Apie ką šis puslapis? Atsakyk 5 sakiniais.** Paspauskite rodyklę.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'Naršyklė: kairėje straipsnis, dešinėje DI skydelis. Laukelyje skydelio apačioje parašytas klausimas. Apvalus mygtukas su rodykle apibrėžtas.'
-    tip: Pirmą kartą atsiras langas, kuriame parašyta, ką DI skaitys. Perskaitykite jį. DI kartais klysta – net apie puslapį, kurį ką tik perskaitė. Kai tai svarbu, puslapį perskaitykite patys. Mygtuko nėra arba jis prašo prisijungti, o paskyros neturite? Skaitykite toliau be jo. Kitiems žingsniams paskyros nereikia.
+    tip: 'Kitame skirtuke atidarytas bankas ar el. paštas? Pirma jį uždarykite: „Copilot“ gali matyti ir kitus skirtukus. Pirmą kartą langas parašys, ką DI skaitys, ir gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį. DI kartais klysta, todėl, kai svarbu, puslapį perskaitykite patys. DI prašo prisijungti, o paskyros neturite? Paspauskite **Praleisti šį žingsnį**.'
+    warning: 'Lietuvoje „Chrome“ DI mygtuko dar neturi: spauskite **Praleisti šį žingsnį**.'
   - title: Ką jis mato
     kind: read
     text: |
@@ -90,7 +90,7 @@ steps:
 
       Visa tai keliauja į DI kuriančios įmonės kompiuterius (3).
 
-      Taigi įmonė gauna viską, kas yra puslapyje: naujienų straipsnį, bet ir jūsų el. laiškus ar banko likutį.
+      Taigi įmonė gauna viską, kas puslapyje: ne tik naujienų straipsnį, bet ir jūsų el. laiškus ar banko likutį.
     image:
       src: media/shared/browser/ai-sees.svg
       alt: 'Trys dalykai eilėje, tarp jų rodyklės: 1 – interneto puslapis, jo tekstas pažymėtas mėlynai; 2 – DI skydelis su akimi; 3 – debesis ir įmonės kompiuteriai.'
@@ -133,14 +133,14 @@ steps:
   - title: Žinokite, kur sustabdymo mygtukas
     kind: read
     text: |
-      Skydelyje yra sustabdymo mygtukas, dažniausiai kvadratėlis.
+      Skydelyje yra sustabdymo mygtukas.
 
       Spauskite jį, kai agentas atidaro neprašytą puslapį, prieina prie mokėjimo ar nori slaptažodžio. Tada tą skirtuką uždarykite.
     image:
       src: media/shared/browser/agent-stop.svg
       alt: Naršyklė, kol dirba agentas. Pelės žymeklis yra puslapyje, skydelyje – žingsnių sąrašas. Skydelio apačioje apibrėžtas apvalus mygtukas su kvadratėliu.
-    tip: Susiraskite mygtuką prieš duodami agentui užduotį. Kol agentas dirba, skydelyje matyti, ką jis daro, žingsnis po žingsnio. Prieš rizikingą žingsnį jis paprašo jūsų leidimo.
-    warning: Leidimo klausimą skaitykite kiekvieną kartą. Neįjunkite nustatymo, kuris viską patvirtina pats.
+    tip: Sustabdymo mygtukas dažniausiai yra kvadratėlis. Susiraskite jį prieš duodami agentui užduotį. Kol agentas dirba, skydelyje matyti, ką jis daro, žingsnis po žingsnio.
+    warning: Agentas prašo leidimo? Skaitykite kiekvieną klausimą. Neįjunkite nustatymo, kuris viską patvirtina pats.
   - title: Puslapis gali duoti DI nurodymų
     kind: read
     text: |
@@ -156,14 +156,14 @@ steps:
   - title: Išjunkite
     kind: do
     text: |
-      Viršuje dešinėje paspauskite tris taškus (1), tada nustatymus.
+      Paspauskite tris taškus (1), tada nustatymus su krumpliaračiu.
 
       - „Edge“: atidarykite skyrių su žodžiu **Copilot** (2). Išjunkite konteksto užuominų jungiklį (3).
       - „Chrome“: atidarykite **DI naujovės** (2), tada **„Gemini“ naršyklėje „Chrome“**. Išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (3).
     image:
       src: media/shared/browser/ai-off.svg
       alt: Naršyklės nustatymų puslapis. 1 – trys taškai viršuje dešinėje. 2 – pasirinkta kairiojo meniu eilutė. 3 – pirmasis iš trijų jungiklių dešinėje, išjungtas ir apibrėžtas.
-    tip: Nustatymų eilutė meniu pažymėta krumpliaračiu, naršyklėje „Chrome“ ji vadinasi **Nustatymai**. Išjungus jungiklį, „Copilot“ jūsų puslapių nebeskaito. Naršyklėje „Chrome“ ten pat galite paslėpti ir mygtuką. Visa tai vėliau galite vėl įjungti. Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba su DI pavadinimu. Tokios nėra? Vadinasi, nėra ko išjungti.
+    tip: Trys taškai yra naršyklės viršuje dešinėje. Naršyklėje „Chrome“ nustatymų eilutė vadinasi **Nustatymai**. Išjungus jungiklį, „Copilot“ jūsų puslapių nebeskaito. Naršyklėje „Chrome“ ten pat galite paslėpti ir mygtuką. Visa tai vėliau galite vėl įjungti. Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba su DI pavadinimu. Tokios nėra? Vadinasi, nėra ko išjungti.
   - title: Kitų įmonių DI plėtiniai
     kind: read
     text: |
