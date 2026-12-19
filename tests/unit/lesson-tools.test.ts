@@ -140,6 +140,9 @@ describe('new-locale', () => {
     expect(JSON.parse(ui).meta).toMatchObject({ quotes: '', letters: '', ...spanishBlank });
     // The template's letter budget is the template's: a hint until Spanish sets its own.
     expect(JSON.parse(ui).meta).toMatchObject({ textBudgetStrict: 'false' });
+    // The cookie keys stay: the copied lessons name them (rule label skips them by this list).
+    const source = JSON.parse(readFileSync(join(root, 'locales/en.json'), 'utf8')).meta;
+    expect(JSON.parse(ui).meta.cookieWindows ?? '').toBe(source.cookieWindows ?? '');
     const metaErrors = () =>
       checkContent(root)
         .files.filter((f) => f.lang === 'es' && f.issue.level === 'error')

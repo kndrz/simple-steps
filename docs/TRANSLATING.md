@@ -98,8 +98,10 @@ steps' text and warning letters and take the middle one ([LESSONS.md](LESSONS.md
 translate; once your published steps fit your own number, set it to `"true"` (English and
 Lithuanian did on 2026-12-19, after the second clarity round trimmed every step).
 
-**Four more lists are optional.** `new-locale` leaves them empty too, and an empty list keeps its
-rule silent, so fill them when your lessons are written:
+**Four more lists are optional.** `new-locale` leaves the first three empty too, and an empty list
+keeps its rule silent, so fill them when your lessons are written. It copies `cookieWindows`: the
+copied lessons name those keys until you translate them; then write the keys as the windows say
+them in your language (rule `first-visit` names any it misses):
 
 | Key | What to write | English | Lithuanian |
 |---|---|---|---|

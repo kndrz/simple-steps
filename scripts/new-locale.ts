@@ -129,7 +129,9 @@ export function newLocale(lang: string, from = 'en', root = '.', meta: LocaleMet
   // Words shared with the source's lists on purpose: the translator's alone (lessons:check reads them).
   ui = setMetaString(ui, SAME_WORDS, meta.sameWords ?? '');
   // Optional lists of hints (phone-only actions, words beginners misread): the translator's, later.
-  for (const key of HINT_WORDS) ui = setMetaString(ui, key, '');
+  // Not cookieWindows: the copied lessons name exactly the source's cookie keys, and rule label
+  // skips them by that list. Rule first-visit asks for the language's own once a lesson is translated.
+  for (const key of HINT_WORDS) if (key !== 'cookieWindows') ui = setMetaString(ui, key, '');
   // The letter budget is counted in the source's letters: a hint until the translator sets the
   // language's own (meta.textBudget, docs/TRANSLATING.md), then "true" makes it an error again.
   ui = setMetaString(ui, 'textBudgetStrict', 'false');
