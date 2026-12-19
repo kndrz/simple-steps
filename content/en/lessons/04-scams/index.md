@@ -36,11 +36,11 @@ steps:
   - title: Three signs of a scam
     kind: read
     text: |
-      Scammers write and call everybody, not only you. Three things nearly always show that it is a scam:
+      Scammers write to and call everybody. Three signs nearly always show a scam:
 
       1. They hurry you: “now”, “within 24 hours”.
-      2. They scare you or tempt you: a fine, a blocked account, a prize, a refund.
-      3. They ask for money, card details, a code, or for you to press a link.
+      2. They scare or tempt you: a fine, a blocked account, a prize, a refund.
+      3. They ask for money, card details or a code, or to press a link.
 
       You see one of these signs? Stop.
     image:
@@ -49,76 +49,76 @@ steps:
   - title: A fake message about a parcel
     kind: spot
     text: |
-      The most common scam is a message you did not expect. For example: “Your parcel has been stopped. Pay 1.99 within 24 hours”, and a link.
+      A message you did not expect: “Your parcel has been stopped. Pay 1.99 within 24 hours”.
 
-      In the picture: an unknown sender (1), a time limit that hurries you (2) and the link (3). It opens a fake website that asks for your card details.
+      The signs: an unknown sender (1), a time limit that hurries you (2) and a link (3).
 
-      Do not press the link. You are waiting for a parcel? Open the delivery company's app or website yourself and check there.
+      Waiting for a parcel? Open the delivery company's app or website yourself.
     image:
       src: media/shared/safety/scam-message.svg
       alt: A message on a phone. The number 1 marks an unknown sender, 2 marks a line with a clock, 3 marks a blue link with a red cross next to it.
-    tip: Scammers often use the names of the post office, delivery companies and the tax office. None of them asks for card details or codes in a message.
-    warning: The same kind of message can come in the name of a bank, the tax office or an electricity company. The rule is the same. Do not press the link.
+    tip: |
+      This is the most common scam. The fake website asks for your card details. The same kind of message can come in the name of a bank or an electricity company. The rule is the same.
+
+      Scammers often use the names of the post office, delivery companies and the tax office. None of them asks for card details or codes in a message.
+    warning: Do not press the link. It opens a fake website.
   - title: A call “from the bank” or “from the police”
     kind: spot
     text: |
-      The caller says they work for your bank or for the police. They say money is leaving your account, or that somebody is taking a loan in your name.
+      Somebody calls “from your bank” or “from the police”. Money is leaving your account, they say.
 
-      Then they ask for codes, or tell you to move your money to a “safe account”. Some tell you to install an app.
+      They ask for codes, or tell you to move money to a “safe account” or install an app.
 
-      A real bank and the real police do not do this. End the call. That is not rude.
+      The real bank and police never do this. End the call.
     image:
       src: media/shared/safety/call-asks-code.svg
       alt: A phone with a call from an unknown number. The caller asks for a password and card details. The red key that ends the call is circled.
-    warning: The screen may show the real number of your bank. Scammers know how to fake it.
+    tip: Ending the call is not rude. The caller may also say they are an investigator, or that somebody is taking a loan in your name.
+    warning: Scammers can fake your bank's number on the screen.
   - title: Save your bank's real number
     kind: do
     away: true
     text: |
-      You are not sure if the call really came from your bank? End the call, then call the bank yourself.
+      Get ready now, while nobody is hurrying you. Take the number from the back of your bank card, your contract or the bank's official website.
 
-      Get ready now, while nobody is hurrying you. Take the number from the back of your bank card, your contract or the bank's official website. Type it in your phone's Phone app without calling, and save it as a contact called “My bank”.
-
-      Do not call a number that the caller gave you, or a number written in the message.
+      Type it in your phone's Phone app without calling. Save it as a contact called “My bank”.
     image:
       src: media/shared/safety/call-back.svg
       alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone where this number is typed in.
+    tip: You are not sure if the call really came from your bank? End the call, then call the bank yourself on this number. Do not call a number that the caller gave you, or a number written in the message.
   - title: “Mum, my phone is broken”
     kind: spot
     text: |
-      A message comes from a number you do not know. It says your child or a friend has lost their phone and needs money fast.
+      A message from an unknown number: your child or a friend has lost their phone and needs money fast.
 
-      Or somebody calls: a relative has had an accident, they say, and a doctor or an officer must be paid.
+      Or a call: a relative has had an accident, they say, and a doctor or an officer must be paid.
 
-      Before you do anything, call your relative on the number you have always used. Most often they answer and know nothing about it.
+      Before you do anything, call your relative on the number you have always used.
     image:
       src: media/shared/safety/scam-relative.svg
       alt: On the left an unknown sender asks for money in a message, which you should not answer. On the right a call to the relative on their real number.
-    tip: Your family can agree on a secret word. Anyone who does not know it is not your relative.
+    tip: Most often your relative answers and knows nothing about it. Your family can agree on a secret word. Anyone who does not know it is not your relative.
   - title: An offer that is too good
     kind: spot
     text: |
-      An advert promises a large profit with no risk. A message says you have won a prize. A new friend on the internet asks for a loan after a few weeks.
+      An advert promises a large profit with no risk. A message says you have won a prize. A new friend online asks for a loan after a few weeks.
 
-      One more way: you are selling something, and the “buyer” sends you a link. It says you must type your card details there to receive the money.
-
-      To receive money, your account number is enough. Card codes and passwords are never needed for that.
+      You sell something, and the “buyer” sends a link to type in your card details? Also a scam: to receive money, your account number is enough.
     image:
       src: media/shared/safety/scam-offer.svg
       alt: A fishing hook with coins on it as bait. Next to it a gift box and a red cross.
+    tip: Card codes and passwords are never needed to receive money.
   - title: A request to confirm that you did not expect
     kind: spot
     text: |
-      A request to type your PIN code appears on your phone. But you were not signing in anywhere and you were not paying for anything.
+      Your phone asks for your PIN code, but you were not signing in or paying for anything?
 
-      This means somebody else is trying to sign in or to pay in your name. Do not type the code. Cancel the request.
-
-      Do the same when somebody on the phone tells you to “confirm” or “cancel” a payment with a code.
+      Do not type the code. Cancel the request. Do the same if a caller tells you to “confirm” or “cancel” a payment with a code.
     image:
       src: media/shared/safety/confirm-request.svg
       alt: A phone with a screen for typing a PIN code and a large question mark next to it. The cancel key with a cross is circled.
     tip: Such requests come from an app that you use to sign in and to confirm payments. Often it is your bank's app. Neither a bank nor the police ever ask for its codes.
-    warning: When you type the PIN code, you confirm what another person asked for. It may be too late to cancel afterwards.
+    warning: With the PIN code, you let somebody else sign in or pay in your name.
   - title: If you have already paid or said a code
     kind: read
     text: |

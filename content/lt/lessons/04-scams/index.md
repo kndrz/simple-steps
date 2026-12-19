@@ -50,11 +50,11 @@ steps:
   - title: Trys ženklai, kad tai sukčiai
     kind: read
     text: |
-      Sukčiai rašo ir skambina visiems, ne tik jums. Beveik visada juos išduoda trys dalykai:
+      Sukčiai rašo ir skambina visiems. Beveik visada juos išduoda trys dalykai:
 
       1. Skubina: „tuoj pat“, „per 24 valandas“.
-      2. Gąsdina arba vilioja: bauda, užblokuota sąskaita, laimėjimas, grąžinami pinigai.
-      3. Prašo pinigų, kortelės duomenų, kodo arba paspausti nuorodą.
+      2. Gąsdina ar vilioja: bauda, užblokuota sąskaita, laimėjimas, grąžinami pinigai.
+      3. Prašo pinigų, kortelės duomenų, kodo ar paspausti nuorodą.
 
       Pamatėte bent vieną ženklą? Sustokite.
     image:
@@ -63,40 +63,43 @@ steps:
   - title: Netikra žinutė apie siuntinį
     kind: spot
     text: |
-      Dažniausia apgavystė – žinutė, kurios nelaukėte. Pavyzdžiui: „Jūsų siuntinys sulaikytas. Sumokėkite 1,99 € per 24 valandas“ ir nuoroda.
+      Žinutė, kurios nelaukėte: „Jūsų siuntinys sulaikytas. Sumokėkite 1,99 € per 24 valandas“.
 
-      Paveikslėlyje: nepažįstamas siuntėjas (1), terminas, kuris skubina (2), ir nuoroda (3). Ji veda į netikrą svetainę, kuri paprašys kortelės duomenų.
+      Ženklai: nepažįstamas siuntėjas (1), skubus terminas (2) ir nuoroda (3).
 
-      Nuorodos nespauskite. Laukiate siuntinio? Patys atsidarykite kurjerio programėlę arba svetainę ir pasitikrinkite ten.
+      Laukiate siuntinio? Patys atsidarykite kurjerio programėlę ar svetainę.
     image:
       src: media/shared/safety/scam-message.svg
       alt: Telefone – žinutė. Skaičiumi 1 pažymėtas nepažįstamas siuntėjas, 2 – eilutė su laikrodžiu, 3 – mėlyna nuoroda su raudonu kryželiu šalia.
-    tip: Lietuvoje sukčiai dažnai rašo „Lietuvos pašto“, DPD, „Sodros“ ar VMI vardu. Nė viena iš jų žinute neprašo kortelės duomenų ar kodų.
-    warning: Tokia pati žinutė gali ateiti banko, mokesčių inspekcijos ar elektros tiekėjo vardu. Taisyklė ta pati – nuorodos nespauskite.
+    tip: |
+      Tai dažniausia apgavystė. Netikra svetainė paprašys kortelės duomenų. Tokia pati žinutė gali ateiti ir banko ar elektros tiekėjo vardu. Taisyklė ta pati.
+
+      Lietuvoje sukčiai dažnai rašo „Lietuvos pašto“, DPD, „Sodros“ ar VMI vardu. Nė viena iš jų žinute neprašo kortelės duomenų ar kodų.
+    warning: Nuorodos nespauskite – ji veda į netikrą svetainę.
   - title: Skambutis „iš banko“ ar „iš policijos“
     kind: spot
     text: |
-      Skambinantysis prisistato banko darbuotoju, policininku ar tyrėju. Sako, kad iš jūsų sąskaitos dingsta pinigai arba kad jūsų vardu imama paskola.
+      Kažkas skambina „iš banko“ ar „iš policijos“. Esą iš jūsų sąskaitos dingsta pinigai.
 
-      Tada prašo kodų, liepia pervesti pinigus į „saugią sąskaitą“ arba įdiegti programėlę.
+      Prašo kodų, liepia pervesti pinigus į „saugią sąskaitą“ ar įdiegti programėlę.
 
-      Tikras bankas ir tikra policija taip nedaro. Padėkite ragelį. Tai nėra nemandagu.
+      Tikras bankas ir policija taip nedaro. Padėkite ragelį.
     image:
       src: media/shared/safety/call-asks-code.svg
       alt: Telefone – skambutis iš nepažįstamo numerio. Skambinantysis klausia slaptažodžio ir kortelės duomenų. Apibrėžtas raudonas mygtukas pokalbiui baigti.
-    warning: Ekrane gali būti rodomas tikras banko numeris. Sukčiai moka jį suklastoti.
+    tip: Padėti ragelį nėra nemandagu. Skambinantysis gali prisistatyti ir tyrėju arba sakyti, kad jūsų vardu imama paskola.
+    warning: Sukčiai moka ekrane parodyti net tikrą banko numerį.
   - title: Išsisaugokite tikrą banko numerį
     kind: do
     away: true
     text: |
-      Abejojate, ar skambino tikrai bankas? Padėję ragelį, paskambinkite jam patys.
+      Pasiruoškite dabar, kol niekas neskubina. Numerį imkite iš mokėjimo kortelės kitos pusės, sutarties ar oficialios banko svetainės.
 
-      Pasiruoškite dabar, kol niekas neskubina. Numerį imkite iš savo mokėjimo kortelės kitos pusės, sutarties arba oficialios banko svetainės. Įveskite jį telefono programėlėje „Telefonas“ neskambindami ir išsisaugokite kontaktuose pavadinimu „Mano bankas“.
-
-      Neskambinkite numeriu, kurį padiktavo skambinęs žmogus arba kuris parašytas žinutėje.
+      Programėlėje „Telefonas“ įveskite jį neskambindami. Išsisaugokite kontaktuose pavadinimu „Mano bankas“.
     image:
       src: media/shared/safety/call-back.svg
       alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris renkamas.
+    tip: Abejojate, ar skambino tikrai bankas? Padėję ragelį, paskambinkite jam patys šiuo numeriu. Neskambinkite numeriu, kurį padiktavo skambinęs žmogus arba kuris parašytas žinutėje.
   - title: „Mama, sugedo mano telefonas“
     kind: spot
     text: |
@@ -104,35 +107,32 @@ steps:
 
       Kitas variantas – skambutis: artimasis esą pateko į avariją ir reikia sumokėti gydytojui ar pareigūnui.
 
-      Prieš ką nors darydami, paskambinkite artimajam jo senuoju numeriu. Dažniausiai jis atsilieps ir nieko apie tai nežinos.
+      Prieš ką nors darydami, paskambinkite artimajam jo senuoju numeriu.
     image:
       src: media/shared/safety/scam-relative.svg
       alt: Kairėje nepažįstamas siuntėjas žinute prašo pinigų – taip nedarykite. Dešinėje – skambutis artimajam jo tikruoju numeriu.
-    tip: Šeimoje galite susitarti dėl slapto žodžio. Kas jo nežino, tas ne jūsų artimasis.
+    tip: Dažniausiai artimasis atsilieps ir nieko apie tai nežinos. Šeimoje galite susitarti dėl slapto žodžio. Kas jo nežino, tas ne jūsų artimasis.
   - title: Pasiūlymas, kuris per geras
     kind: spot
     text: |
       Reklama žada didelį pelną be rizikos. Žinutė sveikina laimėjus prizą. Naujas pažįstamas internete po kelių savaičių paprašo paskolinti.
 
-      Dar vienas būdas: parduodate daiktą, o „pirkėjas“ atsiunčia nuorodą. Joje neva reikia įvesti kortelės duomenis, kad gautumėte pinigus.
-
-      Pinigams gauti užtenka sąskaitos numerio. Kortelės kodų ir slaptažodžių tam niekada nereikia.
+      Parduodate daiktą, o „pirkėjas“ atsiunčia nuorodą kortelės duomenims įvesti? Irgi sukčius: pinigams gauti užtenka sąskaitos numerio.
     image:
       src: media/shared/safety/scam-offer.svg
       alt: Žvejybos kabliukas su monetomis vietoj masalo. Šalia – dovanų dėžė ir raudonas kryželis.
+    tip: Kortelės kodų ir slaptažodžių pinigams gauti niekada nereikia.
   - title: Prašymas patvirtinti, kurio nelaukėte
     kind: spot
     text: |
-      Telefone netikėtai atsiranda prašymas įvesti PIN kodą. Bet jūs niekur nesijungėte ir nieko nemokėjote.
+      Telefone prašoma įvesti PIN kodą, nors niekur nesijungėte ir nieko nemokėjote?
 
-      Vadinasi, kažkas kitas bando prisijungti arba mokėti jūsų vardu. Kodo neveskite. Prašymą atšaukite.
-
-      Taip pat darykite, kai kas nors telefonu liepia kodu „patvirtinti“ arba „atšaukti“ mokėjimą.
+      Kodo neveskite. Prašymą atšaukite. Taip pat darykite, jei skambinantysis liepia kodu „patvirtinti“ ar „atšaukti“ mokėjimą.
     image:
       src: media/shared/safety/confirm-request.svg
       alt: Telefone – langas PIN kodui įvesti, šalia – didelis klaustukas. Apibrėžtas atšaukimo mygtukas su kryželiu.
     tip: Lietuvoje tai dažniausiai „Smart-ID“ programėlė. PIN1 skirtas prisijungti, PIN2 – mokėjimui patvirtinti ar dokumentui pasirašyti. Jų neprašo nei bankas, nei policija, nei „Smart-ID“.
-    warning: Įvedę PIN kodą, patvirtinate tai, ko prašo kitas žmogus. Vėliau atšaukti gali būti per vėlu.
+    warning: Įvedę PIN kodą, leisite kitam žmogui prisijungti ar mokėti jūsų vardu.
   - title: Jei jau sumokėjote ar pasakėte kodą
     kind: read
     text: |
