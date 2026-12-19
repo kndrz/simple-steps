@@ -8,6 +8,10 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **Lesson 23: a “relative” calls and asks for money (a cloned voice).** A stay-safe lesson (lt,
+  en, status review): a voice can be copied from a few seconds of video; three calls to recognise;
+  agree a family secret word; check the family's numbers in the contacts; what to do if you paid.
+  Six new wordless drawings in `public/media/shared/safety/`, a new skill `family-code-word`.
 - **Both ways between the tabs (review round 6).** The learner reads a step here and does it on
   the site, so every step that goes on in the tab the Open key opened now starts with both ways,
   with the site's name: "**Switch to the Google tab:** press ⧉ and choose it. Come back the same
