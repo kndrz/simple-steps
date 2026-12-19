@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: 71599e5b25c8}
+translatedFrom: {lang: lt, source: f767a1db52c0}
 countryChecked: [short 4, step 7 tip]
 order: 12
 group: safe
@@ -15,13 +15,15 @@ teaches: [ai-second-opinion, copy-paste]
 uses: [ask-ai, spot-scam]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
+# - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
+#   window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (step 3, rule first-visit).
 # Pictures of the AI app (steps 3-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 # step 2 of a message on a phone (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/12-scam-check.md.
 # Translating: the step 7 tip is a country fact (country: below): where to report a scam. Write Copy
 # and Paste in bold as your phone shows them.
 short:
-  - Do not press the link, do not call back and do not hurry. Scams always hurry you.
+  - Do not press the link, do not call back and do not hurry. Scammers always rush you.
   - 'Copy the message into AI, or describe the call, and ask: “Is this a scam? What are the warning signs?”'
   - 'AI can be wrong: it may say that a real message is a scam, or that a scam is real. If it is about money, call the bank or the company yourself, on the number from their official website.'
   - Never give codes or passwords to anyone. Not to a caller, and not to AI either.
@@ -30,7 +32,7 @@ explain:
   alt: A stranger in a cap waits outside a door and is seen through its window. Inside, a person with a question shows a note to a helper before opening.
   lines:
     - A money story at the door? First show the note to a neighbour.
-    - 'The neighbour knows the signs: hurry, an odd link, a request to pay.'
+    - 'The neighbour knows the signs: hurry, a strange link, a request to pay.'
     - The neighbour cannot see who is really outside, and is sometimes wrong.
     - So when it is about money, you still call the bank yourself.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
@@ -52,30 +54,33 @@ steps:
     kind: do
     away: true
     text: |
-      On a phone, hold your finger on the text, not the link, until a menu or icons appear. Choose **Copy** or the icon with two small pages.
+      On a phone, hold your finger on the text, not the link, until a menu or icons appear. Choose **Copy** or the icon with two small sheets.
 
       On a computer, select the text with the mouse, then press Ctrl and C together.
 
       It was a call? You describe it in step 4.
     image:
       src: media/shared/phone/copy-message-link.svg
-      alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small pages is circled.'
-    tip: 'To select: press at the first word, hold the button and move the mouse to the last word. On a Mac, press Cmd instead of Ctrl.'
+      alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small sheets is circled.'
+    tip: |
+      In an email, a finger selects only one word: drag the markers over all of the text.
+
+      To select with the mouse: press at the first word, hold the button and move to the last word. On a Mac, press Cmd instead of Ctrl.
   - title: Paste the text into the AI app
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**.
+      Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      On a phone, hold your finger in the text field and choose **Paste**. On a computer, press the text field, then Ctrl and V together.
+      Hold your finger in the text field and choose **Paste** (on a computer, Ctrl and V together).
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
     tip: |
       It was a call? Only open the AI: there is nothing to paste.
 
-      You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question). On a Mac, press Cmd instead of Ctrl.
-    warning: Before you send, delete your ID number, card number and account number. Never write passwords or PIN codes to AI.
+      You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question). On a computer, press the text field before you paste. On a Mac, press Cmd instead of Ctrl.
+    warning: After pasting, delete your ID number, card number and account number. Never write PIN codes or passwords.
   - title: Ask if it is a scam
     kind: do
     text: |
@@ -83,10 +88,10 @@ steps:
 
       It was a call? Describe it in your own words: who called, what they wanted, how they tried to scare you.
 
-      Then press the send key, the arrow next to the text field.
+      Then press the send button, the arrow next to the text field.
     image:
       src: media/shared/chatgpt/phone-send.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top, with the pasted text and the question in the text field. Enlarged on the right: the round send key with the arrow is circled.'
+      alt: 'ChatGPT on a phone, chatgpt.com at the top, with the pasted text and the question in the text field. Enlarged on the right: the round send button with the arrow is circled.'
   - title: Read the answer
     kind: do
     text: |
@@ -109,9 +114,9 @@ steps:
   - title: If it is a scam
     kind: read
     text: |
-      Do not answer the message. Block the sender or delete the message.
+      Do not answer the message. Block the sender, but keep the message: the police may need it.
 
-      You already pressed the link, typed your details or paid? Then act fast: call your bank (1), report it to the police (2) and change your passwords (3). More in [the lesson about scams](lesson:04-scams/8).
+      You already pressed the link, typed your details or paid? Act fast: call your bank (1), report it to the police (2) and change your passwords (3). More in [the lesson about scams](lesson:04-scams/8).
     image:
       src: media/shared/safety/act-fast.svg
       alt: 'Three steps: 1, a call to the bank; 2, a call to the police; 3, an old key is replaced with a new one.'

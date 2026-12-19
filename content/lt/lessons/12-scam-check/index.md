@@ -19,6 +19,8 @@ uses: [ask-ai, spot-scam]
 # - Smart-ID: nobody ever needs your PINs; do not confirm a request you did not start:
 #   https://www.smart-id.com/help/faq/pin-codes/smart-id-asks-for-a-pin-code-without-you-initiating-the-authorisation/
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
+# - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
+#   window first, „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 3, rule first-visit).
 # Pictures of the AI app (steps 3-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 # step 2 of a message on a phone (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/12-scam-check.md.
@@ -63,22 +65,25 @@ steps:
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'Žinutė nuo nežinomo siuntėjo su mėlyna nuoroda. Pirštas laikomas ant žodžių, ne ant nuorodos. Dešinėje padidinta: atsiradusiame meniu apibrėžta eilutė su dviem lapeliais.'
-    tip: 'Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite pelę iki paskutinio žodžio. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.'
+    tip: |
+      El. laiške pirštu pažymimas tik vienas žodis: patempkite žymeklius per visą tekstą.
+
+      Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite pelę iki paskutinio žodžio. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
   - title: Įklijuokite tekstą į DI programėlę
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com**.
+      Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Telefone palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**. Kompiuteryje paspauskite laukelį, tada „Ctrl“ ir „V“ kartu.
+      Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti** (kompiuteryje – „Ctrl“ ir „V“ kartu).
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
     tip: |
       Tai buvo skambutis? Tik atidarykite DI – įklijuoti nieko nereikia.
 
-      Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question). „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
-    warning: Prieš siųsdami ištrinkite asmens kodą, kortelės ir sąskaitos numerius. Slaptažodžių ir PIN kodų niekada nerašykite.
+      Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question). Kompiuteryje prieš įklijuodami paspauskite laukelį. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
+    warning: Įklijavę ištrinkite asmens kodą, kortelės ir sąskaitos numerius. PIN kodų ir slaptažodžių nerašykite.
   - title: Paklauskite, ar tai sukčiai
     kind: do
     text: |
@@ -112,9 +117,9 @@ steps:
   - title: Jei tai sukčiai
     kind: read
     text: |
-      Į žinutę neatsakykite. Siuntėją užblokuokite arba žinutę ištrinkite.
+      Į žinutę neatsakykite. Siuntėją užblokuokite, bet žinutės netrinkite: ji pravers policijai.
 
-      Jau paspaudėte nuorodą, įvedėte duomenis ar sumokėjote? Tada skubiai: skambinkite bankui (1), praneškite policijai (2) ir pakeiskite slaptažodžius (3). Daugiau – [pamokoje apie sukčius](lesson:04-scams/8).
+      Jau paspaudėte nuorodą, įvedėte duomenis ar sumokėjote? Skubiai skambinkite bankui (1), praneškite policijai (2) ir pakeiskite slaptažodžius (3). Daugiau – [pamokoje apie sukčius](lesson:04-scams/8).
     image:
       src: media/shared/safety/act-fast.svg
       alt: 'Trys žingsniai: 1 – skambutis bankui, 2 – skambutis policijai, 3 – senas raktas pakeičiamas nauju.'
