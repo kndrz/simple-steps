@@ -6,7 +6,7 @@
  * laptop; and one amber key per page, the marker (docs/DESIGN.md, "Three ideas"). Runs on any
  * fork's build: it reads the layout, not words.
  */
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import { guideUrl } from './helpers';
 
@@ -192,6 +192,40 @@ test("not found: besides home, the lessons' list one press away", async ({ page 
   test.skip(info.project.name !== 'desktop', 'the same on every size');
   await page.goto('no-such-page/');
   await expect(page.locator('main .not-found-ways a[href$="/lessons/"]')).toHaveCount(1);
+});
+
+test("My progress: the lessons not started on one plain sheet of rows, not key-shaped cards", async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  await page.setViewportSize(LAPTOP);
+  await page.goto('progress/');
+  const rows = page.locator('[data-group="new"] .progress-row');
+  await expect(rows.first()).toBeVisible();
+  const looks = await rows.evaluateAll((all) => [...new Set(all.map((r) => getComputedStyle(r).boxShadow))]);
+  expect(looks, 'no key edge under a row').toEqual(['none']);
+  const sheet = await page.locator('[data-group="new"] .progress-list').evaluate((ul) => getComputedStyle(ul).borderTopStyle);
+  expect(sheet, 'one sheet around them').toBe('solid');
+});
+
+test("not found: besides home, the lessons' list one press away", async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the same on every size');
+  await page.goto('no-such-page/');
+  await expect(page.locator('main .not-found-ways a[href$="/lessons/"]')).toHaveCount(1);
+});
+
+test('a Try it step on a laptop: the lesson\'s name and "Step 1 of n" share a row over the practice', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const lessons = existsSync('dist/lessons') ? readdirSync('dist/lessons') : [];
+  const path = lessons
+    .flatMap((id) => readdirSync(`dist/lessons/${id}`).filter((n) => /^\d+$/.test(n)).map((n) => `lessons/${id}/${n}/`))
+    .find((p) => /class="player has-media has-try/.test(readFileSync(`dist/${p}index.html`, 'utf8')));
+  test.skip(!path, 'no Try it step');
+  await page.setViewportSize(LAPTOP);
+  await page.goto(path!);
+  const name = await box(page, '.player-head .lesson-name');
+  const count = await box(page, '.player-head .step-count');
+  const screen = await box(page, '.player-try');
+  expect(Math.abs(name.y + name.height - (count.y + count.height)), 'on one row').toBeLessThan(8);
+  expect(count.x + count.width, 'the count ends where the practice ends').toBeLessThanOrEqual(screen.x + screen.width + 2);
 });
 
 test('lists of lessons on a laptop: the cards two by two, in the walking order row by row', async ({ page }, info) => {

@@ -352,7 +352,8 @@ word next to them is the name.
 - Wide screens: picture left, words and keys right (1.1 : 1), so a step fits without scrolling. A
   Try it step has its title across the top, the practice screen under it on the left. Beside a
   picture the lesson's name and "Step 3 of 8" share one row (name left, count right) with the stones
-  under them across the column, like a stepper's head, and the two top keys sit closer to the step.
+  under them across the column, like a stepper's head, and the two top keys sit closer to the step;
+  on a Try it step the same row stands over the practice screen, the count ending where it ends.
   The title beside the picture is 36px, not a page title's 48px: on a 1280 × 800 laptop every
   step's title and the first line of its text stand above Back / Next, in every language, and on at
   least 70% of the steps the whole text does (`tests/e2e/fold.spec.ts`; round 2: 67 of 161 steps
