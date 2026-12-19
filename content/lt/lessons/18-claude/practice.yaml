@@ -1,0 +1,112 @@
+# „Išbandykite čia“ 18-ajai pamokai (docs/LESSONS.md, "Try it"): 6 žingsnis, DI mokymo jungiklis.
+# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Ekrano užrašai angliški,
+# kaip 6 žingsnyje (Settings, Privacy, Help improve our AI models): jūsų kalba juos rašykite taip, kaip
+# juos vadina jūsų pamoka. Jūsų vardas ir pokalbių pavadinimai – jūsų kalba. Kitos eilutės panašios į
+# tikras, bet tikslių jų užrašų niekas nepatikrino.
+try:
+  step: 6
+  screen: settings
+  words:
+    pages:
+      - id: menu
+        title: Menu
+        rows:
+          - id: new-chat
+            name: New chat
+            icon: message-circle
+          - id: chats
+            name: Chats
+            icon: search
+          - id: chat-potatoes
+            name: Ką pagaminti iš bulvių?
+          - id: chat-plant
+            name: Koks čia augalas?
+          - id: name
+            name: Jūsų vardas
+            icon: user
+      - id: profile
+        title: Jūsų vardas
+        rows:
+          - id: settings
+            name: Settings
+            icon: settings
+          - id: language
+            name: Language
+            icon: languages
+          - id: help
+            name: Get help
+            icon: book-open
+          - id: log-out
+            name: Log out
+            icon: log-out
+      - id: settings-page
+        title: Settings
+        rows:
+          - id: profile-row
+            name: Profile
+            icon: user
+          - id: account
+            name: Account
+            icon: lock
+          - id: privacy
+            name: Privacy
+            icon: shield
+          - id: capabilities
+            name: Capabilities
+            icon: sparkles
+      - id: privacy-page
+        title: Privacy
+        rows:
+          - id: improve
+            name: Help improve our AI models
+            switch: true
+          - id: location
+            name: Location metadata
+            switch: true
+          - id: export
+            name: Export data
+          - id: shared
+            name: Shared chats
+  tasks:
+    - do: tap
+      target: name
+      show: menu
+      ask: Paspauskite savo vardą.
+      wrong:
+        new-chat: Taip pradedamas naujas pokalbis. Nustatymai – po jūsų vardu, paskutinėje eilutėje.
+      feedback:
+        right: Atsidaro mažas meniu.
+        again: Jūsų vardas – paskutinė meniu eilutė, su žmogaus ženklu.
+        hint: Paspauskite paskutinę eilutę, **Jūsų vardas**.
+    - do: tap
+      target: settings
+      show: profile
+      ask: Paspauskite nustatymus (**Settings**).
+      wrong:
+        language: Čia keičiama programėlės kalba. Ieškokite eilutės su krumpliaračiu, **Settings**.
+      feedback:
+        right: Atsidaro nustatymai.
+        again: Ieškokite eilutės su krumpliaračiu, **Settings**.
+        hint: Tai pirmoji eilutė, su krumpliaračiu.
+    - do: tap
+      target: privacy
+      show: settings-page
+      ask: Paspauskite privatumą (**Privacy**).
+      wrong:
+        account: Čia – jūsų paskyra ir prisijungimas. Mokymo jungiklis – skiltyje su skydu, **Privacy**.
+      feedback:
+        right: Atsidaro privatumo nustatymai. Pirmoji eilutė – jungiklis.
+        again: Ieškokite eilutės su skydo ženklu, **Privacy**.
+        hint: Tai trečioji eilutė, su skydu.
+    - do: tap
+      target: improve
+      show: privacy-page
+      ask: Išjunkite DI mokymo jungiklį (**Help improve our AI models**).
+      wrong:
+        location: Šis jungiklis – apie tai, kur esate, ne apie mokymą. Ieškokite **Help improve our AI models**.
+      feedback:
+        right: Jungiklis išjungtas. Pokalbiai lieka, bet DI iš jų nebesimoko.
+        again: Mokymą išjungia jungiklis pirmojoje eilutėje.
+        hint: Paspauskite pirmąją eilutę, **Help improve our AI models**.
+  done:
+    text: 'Pratime mokymas išjungtas. Dabar tikrai, „Claude“ skirtuke: paspauskite savo vardą, nustatymus (**Settings**), privatumą (**Privacy**). Tada išjunkite **Help improve our AI models**.'
