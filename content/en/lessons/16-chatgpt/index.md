@@ -182,7 +182,7 @@ steps:
     image:
       src: media/shared/chatgpt/delete.svg
       alt: The list of chats in the side menu of ChatGPT. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.
-    tip: 'No three dots on a phone? Press and hold the name of the chat, then **Delete**, and confirm. The ChatGPT app works the same way. OpenAI erases a deleted chat from its systems within 30 days. All chats at once: **Settings**, **Data controls**, then **Delete all** (you cannot get them back). In the iPhone app the button is **Delete all chats**, in the Android app **Clear chat history**.'
+    tip: 'No three dots on a phone? Press and hold the name of the chat, then **Delete**, and confirm. The ChatGPT app works the same way. OpenAI erases a deleted chat from its systems within 30 days. All chats at once: **Settings**, **Data controls**, then **Delete all**. You cannot get them back. In the iPhone app the button is **Delete all chats**, in the Android app **Clear chat history**.'
     warning: '**Archive** only hides a chat; it does not delete it.'
 ---
 ChatGPT is one of several AI apps. This lesson takes you from opening it to deleting your chats.

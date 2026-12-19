@@ -172,7 +172,7 @@ steps:
     text: |
       On a phone, first press **Menu** at the top left.
 
-      Next to the chat, press **More** (three dots) (1), then **Delete** (2). If it asks again, press **Delete** again. On a computer, the dots appear when you move the mouse over the chat.
+      Next to the chat, press the three dots, **More** (1), then **Delete** (2). If it asks again, press **Delete** again. On a computer, the dots appear when you move the mouse over the chat.
     image:
       src: media/shared/gemini/delete.svg
       alt: The list of chats in the side panel of Gemini. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.

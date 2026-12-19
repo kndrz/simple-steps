@@ -169,7 +169,7 @@ steps:
 
       Your chats are in the **Chats** list on the left. On a phone, first open the menu at the top left.
 
-      Next to the chat you want to remove, press **More** (three dots) (1), then **Delete** (2). On a computer, the dots show when the mouse is over the chat.
+      Next to the chat you want to remove, press the three dots, **More** (1), then **Delete** (2). On a computer, the dots show when the mouse is over the chat.
     image:
       src: media/shared/copilot/delete.svg
       alt: The list of chats in the side menu of Copilot. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.

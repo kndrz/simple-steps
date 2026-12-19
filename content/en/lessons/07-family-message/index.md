@@ -89,7 +89,7 @@ steps:
     kind: do
     away: true
     text: |
-      Open the app you write messages in, and the chat with that person. Hold a finger in the text field and choose **Paste** (on a computer, Ctrl and V together).
+      Open the app you write messages in, and the chat with that person. Hold a finger in the text field and choose **Paste**. On a computer, press Ctrl and V together.
 
       Change one sentence or more into your own words. Write your name at the end.
     image:

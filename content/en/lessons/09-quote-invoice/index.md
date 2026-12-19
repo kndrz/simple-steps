@@ -106,7 +106,7 @@ steps:
     kind: do
     away: true
     text: |
-      Under the answer, press the copy sign, two small sheets. Open your email or messages. Hold a finger in the text field and choose **Paste** (on a computer, Ctrl and V together).
+      Under the answer, press the copy sign, two small sheets. Open your email or messages. Hold a finger in the text field and choose **Paste**. On a computer, press Ctrl and V together.
 
       Fill in the client's name and anything in [square brackets]. Read it once more and send it.
     image:
