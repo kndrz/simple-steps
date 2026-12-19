@@ -17,9 +17,6 @@ try:
           - id: feedback
             name: Give feedback
             icon: message-circle
-          - id: help
-            name: Help
-            icon: book-open
           - id: sign-out
             name: Sign out
             icon: log-out
