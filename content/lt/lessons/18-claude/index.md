@@ -77,16 +77,17 @@ steps:
     kind: do
     away: notice
     text: |
-      Be paskyros „Claude“ neatsako. Paskyra nemokama.
+      Įrašykite el. pašto adresą arba pasirinkite „Google“ paskyrą.
 
-      Įrašykite savo el. pašto adresą arba pasirinkite jau turimą „Google“ paskyrą. Toliau vadovaukitės nurodymais ekrane.
-
-      „Claude“ paprašys mobiliojo telefono numerio ir SMS žinute atsiųs šešių skaitmenų kodą. Kodas atėjo į šį telefoną? Perskaitykite jį pranešime ekrano viršuje, žinutės neatidarę. Įrašykite kodą ir paspauskite patvirtinimo mygtuką (**Verify code**).
+      Įrašykite mobiliojo telefono numerį. SMS žinute ateis kodas. Šiame telefone jį perskaitykite pranešime, žinutės neatidarę. Įrašykite kodą ir paspauskite **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
       alt: „Claude“ prisijungimo puslapis. Kartu apibrėžti mygtukas jau turimai paskyrai ir po juo esantis laukelis el. pašto adresui.
-    tip: Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.
-    warning: Turite būti bent 18 metų. Telefono numerio vėliau pakeisti negalima, todėl nurodykite savo.
+    tip: |
+      Be paskyros „Claude“ neatsako. Paskyra nemokama, bet turite būti bent 18 metų. Tarp šių žingsnių darykite, ką prašo ekranas. Kodas susideda iš šešių skaitmenų.
+
+      Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.
+    warning: Numerio vėliau pakeisti negalima, todėl nurodykite savo.
   - title: Užduokite pirmąjį klausimą
     kind: do
     text: |
@@ -94,58 +95,50 @@ steps:
 
       **Ką pagaminti iš bulvių, kiaušinių ir svogūno?**
 
-      Tada paspauskite mygtuką su rodykle laukelio dešinėje. Atsakymas atsiras po kelių sekundžių.
+      Tada paspauskite mygtuką su rodykle laukelio dešinėje.
     image:
       src: media/shared/claude/send.svg
       alt: „Claude“ puslapis, teksto laukelyje parašytas klausimas. Laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su rodykle.
-    tip: Atsakymas per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
+    tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
     warning: Niekada nerašykite slaptažodžių, banko kortelės numerio, asmens kodo ar „Smart-ID“ PIN kodų.
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
-      Teksto laukelyje yra mygtukas su garso bangomis. Naršyklėje jis apatiniame dešiniajame kampe. Telefono programėlėje – šalia mikrofono.
-
-      Paspauskite jį ir kalbėkite. „Claude“ atsako balsu. Norėdami baigti naršyklėje, paspauskite **Stop**.
+      Teksto laukelyje paspauskite mygtuką su garso bangomis ir kalbėkite. „Claude“ atsako balsu. Norėdami baigti naršyklėje, paspauskite **Stop**.
 
       Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite.
     image:
       src: media/shared/claude/voice.svg
       alt: „Claude“ puslapis. Teksto laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su garso bangomis.
-    tip: 'Balsu dar ne visos kalbos veikia vienodai gerai. „Claude“ jus girdi klaidingai? Tada rašykite. Kalbėjimo kalba nustatoma čia: nustatymai (**Settings**), galimybės (**Capabilities**), balsas (**Voice**).'
+    tip: 'Telefono programėlėje šis mygtukas yra šalia mikrofono. Balsu dar ne visos kalbos veikia vienodai gerai. „Claude“ jus girdi klaidingai? Tada rašykite. Kalbėjimo kalba nustatoma čia: nustatymai (**Settings**), galimybės (**Capabilities**), balsas (**Voice**).'
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      „Claude“ gali pažiūrėti į nuotrauką: augalą, sugedusią detalę, laišką, klaidą ekrane.
+      Paspauskite pliuso ženklą (**+**) (1), tada failų pridėjimą (**Add files or photos**) (2). Pasirinkite nuotrauką.
 
-      Teksto laukelio apatiniame kairiajame kampe paspauskite pliuso ženklą (**+**) (1). Kompiuteryje pasirinkite „Pridėti failų ar nuotraukų“ (**Add files or photos**) (2). Telefono programėlėje – kamerą (**Camera**) arba nuotraukas (**Photos**).
-
-      Tada parašykite, ką norite sužinoti, ir paspauskite mygtuką su rodykle. Pavyzdžiui:
+      Parašykite klausimą ir paspauskite mygtuką su rodykle. Pavyzdžiui:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
       src: media/shared/claude/plus.svg
       alt: „Claude“ puslapis, po teksto laukeliu atidarytas pliuso ženklo meniu. 1 – pliuso ženklas laukelio apatiniame kairiajame kampe. 2 – pirmoji meniu eilutė su sąvaržėle.
-    tip: 'Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
-    warning: Prieš siųsdami pažiūrėkite į nuotrauką. Uždenkite vardus, adresus ir dokumentų numerius, kurių „Claude“ nereikia.
+    tip: '„Claude“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Telefono programėlėje po pliuso ženklo pasirinkite kamerą (**Camera**) arba nuotraukas (**Photos**). Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
+    warning: Prieš siųsdami uždenkite vardus, adresus ir dokumentų numerius, kurių „Claude“ nereikia.
   - title: Išjunkite DI mokymą iš savo pokalbių
     kind: do
     text: |
-      Kol tam skirtas jungiklis įjungtas, „Anthropic“ gali naudoti jūsų pokalbius savo DI mokyti. Patikrinkite jį. Pokalbiai lieka kaip buvę.
+      Telefone pirmiausia atverkite meniu viršuje kairėje. Šoninio meniu apačioje paspauskite savo vardą (1), tada nustatymus (**Settings**) (2) ir privatumą (**Privacy**) (3).
 
-      Telefone pirmiausia atidarykite šoninį meniu: mygtuką viršuje kairėje. Šoninio meniu apačioje paspauskite savo vardą (1), tada nustatymus (**Settings**) (2) ir privatumą (**Privacy**) (3).
-
-      Raskite jungiklį **Help improve our AI models** ir išjunkite jį (4). Kai kuriuose ekranuose jis vadinasi **Help improve Claude**.
+      Išjunkite DI mokymo jungiklį (**Help improve our AI models**) (4).
     image:
       src: media/shared/claude/settings.svg
       alt: „Claude“ nustatymai. 1 – jūsų vardas šoninio meniu apačioje. 2 – eilutė su krumpliaračiu mažame meniu. 3 – skyrius su skydo ženklu. 4 – pirmasis jungiklis, išjungtas ir apibrėžtas.
-    tip: Kai jungiklis įjungtas, „Anthropic“ gali laikyti jūsų pokalbius mokymui iki penkerių metų.
-    warning: Nykštys aukštyn ar žemyn po atsakymu nusiunčia tą pokalbį bendrovei „Anthropic“ kaip atsiliepimą. Tada jis saugomas penkerius metus.
+    tip: Kol jungiklis įjungtas, „Anthropic“ gali naudoti jūsų pokalbius savo DI mokyti ir laikyti juos iki penkerių metų. Išjungus pokalbiai lieka kaip buvę. Kai kuriuose ekranuose jungiklis vadinasi **Help improve Claude**.
+    warning: Paspaudus nykštį po atsakymu, „Anthropic“ tą pokalbį saugo penkerius metus.
   - title: Asmeniškiems dalykams – laikinas pokalbis
     kind: do
     text: |
-      Laikiną pokalbį „Claude“ vadina inkognito pokalbiu. Jis neišsaugomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti.
-
-      Naują pokalbį pradėkite pliuso ženklu šoninio meniu viršuje. Telefone pirmiausia atidarykite meniu. Tada viršutiniame dešiniajame kampe paspauskite vaiduoklio ženklą (1). Juodas rėmelis ir užrašas **Incognito chat** (2) rodo, kad jis įjungtas.
+      Telefone pirmiausia atverkite meniu. Jo viršuje paspauskite pliuso ženklą, tada vaiduoklio ženklą (1). Atsiras juodas rėmelis ir užrašas **Incognito chat** (2).
 
       Klauskite kaip įprastai. Baigę paspauskite **x** (3).
     image:
@@ -162,21 +155,22 @@ steps:
         - Inkognito pokalbis į aplanką neįsegamas. Kai jį uždarote, jo nebelieka jūsų sąraše.
         - „Anthropic“ savo kopiją vis tiek laiko 30 dienų.
         - Taigi į jūsų aplanką nepatenka nieko, bet paslaptis tai nėra.
-    tip: „Anthropic“ inkognito pokalbį vis tiek laiko 30 dienų.
-    warning: Inkognito nereiškia slaptas. Slaptažodžiams, banko kodams ir asmens kodui čia taip pat ne vieta.
+    tip: Laikiną pokalbį „Claude“ vadina inkognito pokalbiu. Jis neišsaugomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti. „Anthropic“ jį vis tiek laiko 30 dienų.
+    warning: 'Inkognito nereiškia slaptas: slaptažodžių, banko kodų ir asmens kodo čia irgi nerašykite.'
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
-      Jūsų pokalbiai yra šoniniame meniu. Telefone pirmiausia atidarykite jį: mygtuką viršuje kairėje.
+      Telefone pirmiausia atverkite šoninį meniu: mygtuką viršuje kairėje.
 
-      Naršyklėje: šalia pokalbio paspauskite tris taškus (**⋮**) (1), tada ištrynimą (**Delete**) (2) ir dar kartą **Delete**. Kompiuteryje taškai atsiranda, kai pelė yra ant pokalbio.
-
-      „Claude“ programėlėje: „iPhone“ telefone paspauskite ir palaikykite pokalbį, tada **Delete**. „Android“ telefone atidarykite pokalbį, viršuje dešinėje paspauskite **⋮**, tada **Delete**.
+      Šalia pokalbio paspauskite tris taškus (**⋮**) (1), tada ištrynimą (**Delete**) (2) ir dar kartą **Delete**. Kompiuteryje taškai atsiranda, kai pelė yra ant pokalbio.
     image:
       src: media/shared/claude/delete.svg
       alt: „Claude“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
-    tip: 'Keli iš karto, kompiuteryje: atsidarykite [claude.ai/recents](https://claude.ai/recents). Šalia pokalbio paspauskite **⋮**, tada **Select**, **Select all** ir **Delete**.'
-    warning: Ištrinto pokalbio susigrąžinti negalima. „Anthropic“ per 30 dienų ištrina jį iš savo sistemų.
+    tip: |
+      „Claude“ programėlėje: „iPhone“ telefone paspauskite ir palaikykite pokalbį, tada **Delete**. „Android“ telefone atidarykite pokalbį, viršuje dešinėje paspauskite **⋮**, tada **Delete**. „Anthropic“ ištrintą pokalbį iš savo sistemų ištrina per 30 dienų.
+
+      Keli iš karto, kompiuteryje: atsidarykite [claude.ai/recents](https://claude.ai/recents). Šalia pokalbio paspauskite **⋮**, tada **Select**, **Select all** ir **Delete**.
+    warning: Ištrinto pokalbio susigrąžinti negalima.
 ---
 „Claude“ – viena iš kelių DI programėlių. Ši pamoka veda nuo jos atidarymo iki pokalbių ištrynimo.
 

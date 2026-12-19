@@ -81,16 +81,17 @@ steps:
     kind: do
     away: notice
     text: |
-      Claude does not answer without an account. The account is free.
+      Type your email address, or choose a Google account.
 
-      Type your email address, or choose a Google account you already have. Then do what the screens ask.
-
-      Claude asks for your mobile phone number and sends a six-digit code by text message. Code on this phone? Read it in the notice at the top of the screen, without opening the message. Type the code and press **Verify code**.
+      Type your mobile phone number. A code comes by text message. On this phone, read it in the notice, without opening the message. Type the code and press **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
       alt: The Claude sign-in page. The button for an account you already have and, under it, the field for an email address are circled together.
-    tip: No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that offer.
-    warning: You must be 18 or older. The phone number cannot be changed later, so use your own.
+    tip: |
+      Claude does not answer without an account. The account is free, but you must be 18 or older. In between, do what the screens ask. The code has six digits.
+
+      No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that offer.
+    warning: The number cannot be changed later, so use your own.
   - title: Ask your first question
     kind: do
     text: |
@@ -98,58 +99,50 @@ steps:
 
       **What can I cook from potatoes, eggs and an onion?**
 
-      Then press the button with an arrow, on the right of the field. The answer appears after a few seconds.
+      Press the button with an arrow, on the right of the field.
     image:
       src: media/shared/claude/send.svg
       alt: The Claude page with a question typed in the text field. In the lower right corner of the field, the button with an arrow is circled.
-    tip: Answer too long? Write **Shorter.** More about asking is in the lesson [Your first question to AI](lesson:05-first-ai-question).
+    tip: The answer appears after a few seconds. Too long? Write **Shorter.** More about asking is in the lesson [Your first question to AI](lesson:05-first-ai-question).
     warning: Never type passwords, your bank card number, your ID number or codes from your bank.
   - title: Talk instead of typing
     kind: do
     text: |
-      The text field has a button with sound waves. In the browser it is in the lower right corner. In the phone app it is next to the microphone.
-
-      Press it and speak. Claude answers aloud. To stop in the browser, press **Stop**.
+      In the text field, press the button with sound waves and speak. Claude answers aloud. To stop in the browser, press **Stop**.
 
       The first time, your browser or phone asks to use the microphone. Allow it.
     image:
       src: media/shared/claude/voice.svg
       alt: The Claude page. In the lower right corner of the text field, the button with sound waves is circled.
-    tip: Voice does not work equally well in every language yet. Does Claude mishear you? Type instead. The spoken language is set in **Settings**, **Capabilities**, **Voice**.
+    tip: In the phone app, this button is next to the microphone. Voice does not work equally well in every language yet. Does Claude mishear you? Type instead. The spoken language is set in **Settings**, **Capabilities**, **Voice**.
   - title: Ask about a photo
     kind: do
     text: |
-      Claude can look at a photo: a plant, a broken part, a letter, an error on a screen.
+      Press the plus sign (**+**) (1), then **Add files or photos** (2). Pick the photo.
 
-      Press the plus sign (**+**) (1) in the lower left corner of the text field. On a computer, choose **Add files or photos** (2). In the phone app, choose **Camera** or **Photos**.
-
-      Then write what you want to know, and press the button with the arrow. For example:
+      Write your question and press the button with the arrow. For example:
 
       **What is this plant, and how do I look after it?**
     image:
       src: media/shared/claude/plus.svg
       alt: The Claude page with the menu of the plus sign open under the text field. 1 is the plus sign in its lower left corner. 2 is the first line of the menu, with a paper clip.
-    tip: 'A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
-    warning: Look at the photo before you send it. Cover names, addresses and document numbers that Claude does not need.
+    tip: 'Claude can look at a plant, a broken part, a letter or an error on a screen. In the phone app, press the plus sign, then **Camera** or **Photos**. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
+    warning: Before you send it, cover names, addresses and document numbers that Claude does not need.
   - title: Switch off training on your chats
     kind: do
     text: |
-      Anthropic may use your chats to train its AI while the switch for that is on. Check it. Your chats stay as they are.
+      On a phone, first open the menu at the top left. At the bottom of the side menu, press your name (1), then **Settings** (2), then **Privacy** (3).
 
-      On a phone, first open the side menu: the button at the top left. At the bottom of the side menu, press your name (1), then **Settings** (2), then **Privacy** (3).
-
-      Find the switch **Help improve our AI models** and switch it off (4). On some screens it is called **Help improve Claude**.
+      Switch off **Help improve our AI models** (4).
     image:
       src: media/shared/claude/settings.svg
       alt: The settings of Claude. 1 is your name at the bottom of the side menu. 2 is the line with a gear in the small menu. 3 is the section with a shield. 4 is the first switch, off and circled.
-    tip: With the switch on, Anthropic may keep your chats for training for up to five years.
-    warning: A thumbs up or a thumbs down under an answer sends that chat to Anthropic as feedback. It is then kept for five years.
+    tip: While the switch is on, Anthropic may use your chats to train its AI. It may keep them for up to five years. When you switch it off, your chats stay as they are. On some screens the switch is called **Help improve Claude**.
+    warning: If you press thumbs up or down under an answer, Anthropic keeps that chat for five years.
   - title: Use a temporary chat for private matters
     kind: do
     text: |
-      Claude calls its temporary chat an incognito chat. It is not saved in your list of chats, and it is not used for training.
-
-      Start a new chat with the plus sign at the top of the side menu. On a phone, open the menu first. Then press the ghost sign (1) in the upper right corner. A black border and the words **Incognito chat** (2) show that it is on.
+      On a phone, first open the menu. At the top of the side menu, press the plus sign, then the ghost sign (1). A black border and the words **Incognito chat** (2) appear.
 
       Ask as usual. To finish, press the **x** (3).
     image:
@@ -166,21 +159,22 @@ steps:
         - An incognito chat is not filed. Closed, it is gone from your list.
         - Anthropic still keeps its own copy for 30 days.
         - So nothing goes into your folder, but it is not a secret.
-    tip: Anthropic still keeps an incognito chat for 30 days.
-    warning: Incognito does not mean secret. Passwords, bank codes and ID numbers do not belong here either.
+    tip: Claude calls its temporary chat an incognito chat. It is not saved in your list of chats, and it is not used for training. Anthropic still keeps it for 30 days.
+    warning: 'Incognito does not mean secret: do not type passwords, bank codes or ID numbers here either.'
   - title: Delete chats you no longer need
     kind: do
     text: |
-      Your chats are in the side menu. On a phone, first open it: the button at the top left.
+      On a phone, first open the side menu: the button at the top left.
 
-      In the browser: next to the chat, press the three dots (**⋮**) (1), then **Delete** (2), and **Delete** again. On a computer, the dots show when the mouse is on the chat.
-
-      In the Claude app: on an iPhone, press and hold the chat, then **Delete**. On Android, open the chat, press **⋮** at the top right, then **Delete**.
+      Next to the chat, press the three dots (**⋮**) (1), then **Delete** (2), and **Delete** again. On a computer, the dots show when the mouse is on the chat.
     image:
       src: media/shared/claude/delete.svg
       alt: The list of chats in the side menu of Claude. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu; it is circled.
-    tip: 'Several at once, on a computer: open [claude.ai/recents](https://claude.ai/recents). Press **⋮** next to a chat, then **Select**, **Select all** and **Delete**.'
-    warning: A deleted chat cannot be brought back. Anthropic erases it from its systems within 30 days.
+    tip: |
+      In the Claude app: on an iPhone, press and hold the chat, then **Delete**. On Android, open the chat, press **⋮** at the top right, then **Delete**. Anthropic erases a deleted chat from its systems within 30 days.
+
+      Several at once, on a computer: open [claude.ai/recents](https://claude.ai/recents). Press **⋮** next to a chat, then **Select**, **Select all** and **Delete**.
+    warning: A deleted chat cannot be brought back.
 ---
 Claude is one of several AI apps. This lesson takes you from opening it to deleting your chats.
 
