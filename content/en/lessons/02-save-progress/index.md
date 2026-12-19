@@ -20,7 +20,7 @@ uses: [email-address]
 needs: emailCodeLogin
 short:
   - Your progress is already saved on this device, by itself. You need no account for that.
-  - "{{#if features.emailCodeLogin}}You only need to log in to continue on another phone or computer.{{else}}This website has not switched on logging in yet. You will only need it to continue on another phone or computer.{{/if}}"
+  - "{{#if features.emailCodeLogin}}You only need to log in to continue on another phone or computer.{{else}}Logging in is not available on this website yet. For now, on the other phone or computer, open the lesson from **Lessons** and go on to your step.{{/if}}"
   - There is no password. You type your email address and get a 6-digit code by email.
   - Type the code only on this website. Never tell it to anyone, whoever asks.
 explain:
@@ -28,7 +28,7 @@ explain:
   alt: Two open books on two stands. Both have the same yellow bookmark in the same place, joined by a dotted line. Between them, a person holds an envelope.
   lines:
     - Your progress is a bookmark in the book you read here.
-    - 'Log in on another phone or computer: the same bookmark is there.'
+    - '{{#if features.emailCodeLogin}}Log in on another phone or computer: the same bookmark is there.{{else}}Once logging in is available, the same bookmark is on your other phone or computer too.{{/if}}'
     - The website finds it by your email address. No password needed.
 steps:
   - title: Your progress is already saved on this device

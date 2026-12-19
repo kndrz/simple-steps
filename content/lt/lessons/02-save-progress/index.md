@@ -18,7 +18,7 @@ uses: [email-address]
 needs: emailCodeLogin
 short:
   - Jūsų pažanga šiame įrenginyje išsaugoma savaime. Tam paskyros nereikia.
-  - "{{#if features.emailCodeLogin}}Prisijungti reikia tik tada, kai norite tęsti kitame telefone ar kompiuteryje.{{else}}Prisijungimas šioje svetainėje dar neįjungtas. Jo reikės tik tada, kai norėsite tęsti kitame telefone ar kompiuteryje.{{/if}}"
+  - "{{#if features.emailCodeLogin}}Prisijungti reikia tik tada, kai norite tęsti kitame telefone ar kompiuteryje.{{else}}Prisijungimas šioje svetainėje dar neįjungtas. Kol kas kitame telefone ar kompiuteryje atsiverskite pamoką per **Pamokos** ir eikite iki savo žingsnio.{{/if}}"
   - Slaptažodžio nėra. Įrašote savo el. pašto adresą ir el. paštu gaunate 6 skaitmenų kodą.
   - Kodą įveskite tik šioje svetainėje. Niekam jo nesakykite, kad ir kas prašytų.
 explain:
@@ -26,7 +26,7 @@ explain:
   alt: Dvi atverstos knygos ant dviejų stovų. Abiejose toje pačioje vietoje – toks pat geltonas skirtukas, juos jungia taškuota linija. Tarp jų žmogus laiko voką.
   lines:
     - Jūsų pažanga – tarsi skirtukas knygoje, kurią skaitote čia.
-    - Prisijunkite kitame telefone ar kompiuteryje – ten bus tas pats skirtukas.
+    - "{{#if features.emailCodeLogin}}Prisijunkite kitame telefone ar kompiuteryje – ten bus tas pats skirtukas.{{else}}Kai prisijungimas bus įjungtas, tas pats skirtukas bus ir kitame telefone ar kompiuteryje.{{/if}}"
     - Svetainė jį suranda pagal el. pašto adresą. Slaptažodžio nereikia.
 steps:
   - title: Pažanga jau saugoma šiame įrenginyje
