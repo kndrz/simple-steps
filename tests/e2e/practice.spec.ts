@@ -7,7 +7,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { isAddress } from '../../src/lib/practice-match';
-import { scrollsSideways, t } from './helpers';
+import { langOf, scrollsSideways, t as tDefault, tIn } from './helpers';
 import {
   cutOff,
   doFirst,
@@ -58,7 +58,12 @@ async function axeInView(page: Page) {
   return axe(page);
 }
 
+/** UI strings of the default language: the tests outside the walk of every Try it page. */
+const t = tDefault;
+
 for (const path of tries) {
+  // Every language's pages: the page's own UI strings.
+  const t = tIn(langOf(path));
   test.describe(`/${path}`, () => {
     test('the right answers: each says so and moves on; the end offers to practise again', async ({ page }) => {
       await page.goto(path);
@@ -204,7 +209,9 @@ for (const path of tries) {
       await expect(feedback(page)).toContainText(await says(page, `right-${i}`));
     });
 
-    test('keyboard only: Tab to the part, Enter to press it, type, choose; to the end', async ({ page }) => {
+    test('keyboard only: Tab to the part, Enter to press it, type, choose; to the end', async ({ page }, info) => {
+      // On a phone at 360px, the width the finger test uses (a keyboard on a tablet or a phone).
+      if (info.project.name === 'phone') await page.setViewportSize({ width: 360, height: 780 });
       await page.goto(path);
       await ready(page);
       const tasks = await tasksOf(page);

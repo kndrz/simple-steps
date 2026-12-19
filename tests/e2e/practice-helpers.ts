@@ -5,7 +5,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, type Locator, type Page } from '@playwright/test';
-import { builtPages } from './helpers';
+import { builtPages, lang, langOf } from './helpers';
 
 export interface TaskData {
   do: 'tap' | 'type' | 'choose';
@@ -20,13 +20,18 @@ export interface TaskData {
   start?: string;
 }
 
-/** Step pages of this site with a "Try it" screen, and lesson pages with "Check yourself" questions. */
+/**
+ * Step pages of this site with a "Try it" screen, in every language (the default's first), and the
+ * default language's lesson pages with "Check yourself" questions.
+ */
 export function practicePages(): { tries: string[]; checks: string[] } {
-  const pages = builtPages().filter((p) => /^lessons\/.+\/$/.test(p));
+  const pages = builtPages().filter((p) => /^(?:[^/]+\/)?lessons\/.+\/$/.test(p));
   const has = (p: string, marker: string) => readFileSync(`dist/${p}index.html`, 'utf8').includes(marker);
+  const own = (p: string) => langOf(p) === lang;
+  const tries = pages.filter((p) => /\/\d+\/$/.test(p) && has(p, 'data-try-data'));
   return {
-    tries: pages.filter((p) => /\/\d+\/$/.test(p) && has(p, 'data-try-data')),
-    checks: pages.filter((p) => /\/check\/$/.test(p)),
+    tries: [...tries.filter(own), ...tries.filter((p) => !own(p))],
+    checks: pages.filter((p) => own(p) && /\/check\/$/.test(p)),
   };
 }
 
