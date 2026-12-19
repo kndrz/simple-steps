@@ -937,9 +937,19 @@ export const RECIPE_SHAPES: Record<Recipe, (count: Record<StepKind, number>, tot
   };
 
 /**
- * The lesson's recipe and its steps' kinds: hints, and one error. In a lesson with a Try it screen
- * the learner first looks (read, spot), then practises, then does it for real: a step to do before
- * the practice has them do the task for real first (twice, or in the lesson's own tab).
+ * Recipes whose steps to do are each a task of their own (decision 009): an app tour (open it, sign
+ * in, ask, its privacy switch) and a stay-safe lesson (save the bank's number, check the maker). Their
+ * Try it practises the step it sits on, so steps to do before it are other tasks. A how-to (and any
+ * other lesson) is one task from start to end: its Try it comes before any step to do.
+ */
+export const TASK_PER_STEP: readonly Recipe[] = ['app-tour', 'stay-safe'];
+
+/**
+ * The lesson's recipe and its steps' kinds: hints, and one error. Nobody does a task for real before
+ * practising that task: in a lesson with a Try it screen that is one task (a how-to), the learner
+ * first looks (read, spot), then practises, then does it for real, so a step to do before the
+ * practice has them do the task for real first (twice, or in the lesson's own tab). Counted along
+ * each device's own steps (`only:`), as the learner walks them.
  */
 function checkRecipe(lesson: Lesson, add: Add, tryStep?: number) {
   // Try it first (decision 008): the practice is step 1, so nothing comes before it, not even a step to read.
@@ -953,14 +963,20 @@ function checkRecipe(lesson: Lesson, add: Add, tryStep?: number) {
         : 'practiceFirst: true opens the lesson with its Try it: add a practice.yaml with try: on step 1, or drop practiceFirst (docs/LESSONS.md#try-it-and-check-yourself)',
     );
   }
-  if (tryStep && !lesson.draft) {
-    for (const [i, step] of lesson.steps.entries()) {
-      if (i + 1 >= tryStep || step.kind !== 'do') continue;
+  if (tryStep && !lesson.draft && !(lesson.recipe && TASK_PER_STEP.includes(lesson.recipe))) {
+    const devices = lesson.steps.some((s) => s.only) ? (lesson.platforms ?? []) : [undefined];
+    const early = new Set<number>();
+    for (const device of devices) {
+      const walk = lesson.steps.flatMap((s, i) => (!device || !s.only || s.only.includes(device) ? [i + 1] : []));
+      if (!walk.includes(tryStep)) continue;
+      for (const n of walk.slice(0, walk.indexOf(tryStep))) if (lesson.steps[n - 1]!.kind === 'do') early.add(n);
+    }
+    for (const n of [...early].sort((a, b) => a - b)) {
       add(
         'error',
         'recipe',
-        `step ${i + 1}`,
-        `a do step before the Try it screen (step ${tryStep}): the learner would do the task for real before practising it. Make it a step to look at (read, or spot with marks), or put it after the practice (docs/LESSONS.md#recipes)`,
+        `step ${n}`,
+        `a do step before the Try it screen (step ${tryStep}): in a ${lesson.recipe ?? 'how-to'} the learner would do the task for real before practising it. Make it a step to look at (read, or spot with marks), put it after the practice, or (if each step to do is a task of its own) use recipe: app-tour or stay-safe (docs/LESSONS.md#recipes)`,
       );
     }
   }

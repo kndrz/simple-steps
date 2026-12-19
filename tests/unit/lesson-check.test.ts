@@ -626,8 +626,8 @@ describe('lesson checks', () => {
           done: { text: 'Now do it for real.' },
         },
       });
-    const found = (kinds: string, at: number) =>
-      checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({ steps: steps(kinds) }), body: '', practice: practice(at) }, ctx)
+    const found = (kinds: string, at: number, recipe = 'how-to') =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({ steps: steps(kinds), recipe }), body: '', practice: practice(at) }, ctx)
         .filter((i) => i.rule === 'recipe')
         .map((i) => `${i.level} ${i.where}`);
     // Look (read, spot), practise, real: fine, and no "at least 3 do steps" hint.
@@ -635,8 +635,69 @@ describe('lesson checks', () => {
     expect(found('do do do', 1)).toEqual([]);
     // The task done for real before the practice: an error on each such step.
     expect(found('do read do do', 3)).toEqual(['error step 1']);
+    expect(found('do do read do do', 4)).toEqual(['error step 1', 'error step 2']);
     // No "do it for real" after the practice: a hint.
     expect(found('read read do', 3)).toEqual(['warning lesson']);
+    // Decision 009: one task per lesson (how-to, understand, none named) keeps the rule; in an app
+    // tour or a stay-safe lesson each step to do is a task of its own, and the Try it practises the
+    // step it sits on: steps to do before it are other tasks.
+    expect(found('do do do do do do', 6, 'app-tour')).toEqual([]);
+    expect(found('read spot do do do', 4, 'stay-safe')).toEqual([]);
+    expect(found('read do read do', 4, 'understand').filter((w) => w.startsWith('error'))).toEqual(['error step 2']);
+    const unnamed = checkLesson(
+      { lang: 'en', folder: '01-x', lesson: lesson({ steps: steps('do read do do'), recipe: undefined }), body: '', practice: practice(3) },
+      ctx,
+    ).filter((i) => i.level === 'error' && i.rule === 'recipe');
+    expect(unnamed.map((i) => i.where)).toEqual(['step 1']);
+    expect(unnamed[0]!.message).toMatch(
+      /in a how-to the learner would do the task for real before practising it.*recipe: app-tour or stay-safe/,
+    );
+    // Steps for some devices only (only:): counted along each device's own steps, as the learner walks them.
+    const devices = (kinds: [string, string[] | undefined][], at: number) =>
+      checkLesson(
+        {
+          lang: 'en',
+          folder: '01-x',
+          lesson: lesson({
+            platforms: ['android', 'iphone'],
+            steps: kinds.map(([kind, only], i) => ({
+              ...steps(kind)[0]!,
+              title: `Step ${i + 1}`,
+              only,
+              image: { src: `media/shared/marked-${i}.svg`, alt: 'x' },
+            })),
+          }),
+          body: '',
+          practice: practice(at),
+        },
+        ctx,
+      )
+        .filter((i) => i.rule === 'recipe' && i.level === 'error')
+        .map((i) => i.where);
+    // The Try it on the iPhone's version of step 2: Android's own step to do is not on the iPhone's walk.
+    expect(
+      devices(
+        [
+          ['read', undefined],
+          ['do', ['android']],
+          ['do', ['iphone']],
+          ['do', undefined],
+        ],
+        3,
+      ),
+    ).toEqual([]);
+    // A step to do for every device before it still counts.
+    expect(
+      devices(
+        [
+          ['do', undefined],
+          ['do', ['android']],
+          ['do', ['iphone']],
+          ['do', undefined],
+        ],
+        3,
+      ),
+    ).toEqual(['step 1']);
     // Try it first (decision 008): the practice is step 1, the steps to read come after it, then the real task.
     const first = (kinds: string, at: number | undefined, practiceFirst = true) =>
       checkLesson(
