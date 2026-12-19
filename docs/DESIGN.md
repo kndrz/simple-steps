@@ -214,7 +214,9 @@ word next to them is the name.
 ## Screens
 
 **Player** (`/lessons/<id>/<n>/`), the core:
-- Top bar with only two keys: "Lessons" (leave) and "Stuck?" (help). No site menu here.
+- Top bar with only two keys: "Lessons" (leave) and "Stuck?" (help). No site menu here. On a
+  laptop (from 992px) the stones stand between the two keys, like an app's progress bar, and the
+  words' column starts with the lesson's name and "Step 3 of 8" (`tests/e2e/look.spec.ts`).
 - Lesson name, "Step 3 of 8" with the stones under it (one row: fourteen stones fit at 360px), the
   step title, then the picture or video, the text, the warning, the "Help" fold and the "I did it"
   tick. On a step with a
@@ -349,15 +351,16 @@ word next to them is the name.
   plain section at the end of the page.
 - A step whose idea needs a comparison (`explain:` on the step) has a plain key under its text,
   "Explain it simply". It opens the same sheet as on the lesson's first page (below).
-- Wide screens: picture left, words and keys right (1.1 : 1), so a step fits without scrolling. A
-  Try it step has its title across the top, the practice screen under it on the left. Beside a
-  picture the lesson's name and "Step 3 of 8" share one row (name left, count right) with the stones
-  under them across the column, like a stepper's head, and the two top keys sit closer to the step;
-  on a Try it step the same row stands over the practice screen, the count ending where it ends.
-  The title beside the picture is 36px, not a page title's 48px: on a 1280 × 800 laptop every
-  step's title and the first line of its text stand above Back / Next, in every language, and on at
-  least 70% of the steps the whole text does (`tests/e2e/fold.spec.ts`; round 2: 67 of 161 steps
-  ran under the keys, now 32 in Lithuanian, 27 in English); tips and the tick may follow under them.
+- Wide screens: picture left, words and keys right (1 : 1.15: the words a little wider, about 60
+  letters a line), so a step fits without scrolling. A Try it step has its title across the top,
+  the practice screen under it on the left, in the wider column (1.1 : 1: it is pressed and typed in). Beside a picture the lesson's name and "Step 3 of 8"
+  share one row (name left, count right), the stones stand in the top bar between its two keys,
+  and the two top keys sit closer to the step; on a Try it step the same row stands over the
+  practice screen, the count ending where it ends. The title beside the picture is 36px, not a
+  page title's 48px: on a 1280 × 800 laptop every step's title and the first line of its text
+  stand above Back / Next, in every language, and on at least 88% of the steps the whole text does
+  (`tests/e2e/fold.spec.ts`; round 2: 67 of 161 steps ran under the keys, now 10 in Lithuanian, 6
+  in English, the come-back card closed); tips and the tick may follow under them.
 
 - The stones show what the learner did, not where they are: a tick only on a step they ticked, a
   full grey stone on one they read or skipped, an empty one on a step they never opened (lesson 0
@@ -498,7 +501,8 @@ contact starting where the small print's second half starts); then,
 under a thin line, the small print: "not affiliated" and the trademarks, the licences and the
 link to the font, icon and colour licences, side by side from 992px. The page links stand two by
 two in even columns (one column with very big text), not a ragged run of rows or three and one
-alone (`tests/e2e/look.spec.ts`). The small print stays 20px and in `--ink-soft`: quieter, not smaller,
+alone; a link on two lines starts on its neighbour's line (`tests/e2e/look.spec.ts`). The "not
+affiliated" note names each company once, with its trademarks (8 lines at 360px, was 11). The small print stays 20px and in `--ink-soft`: quieter, not smaller,
 its lines a little closer (1.45) so each note reads as one block.
 
 **Legal and info pages** (privacy, terms, accessibility, who runs the site; `content/<lang>/pages/`):
@@ -991,13 +995,13 @@ maintainer: the footer on a tinted band (B), home's lesson links stay blue (A).
 | "Where do I start?" | 8 | 9 | phone menu, footer band |
 | A level's page, the lists, the start question | 8.5 | 9 | phone menu, footer band; on a phone "I know this, skip" reads from the left, its arrow at the end |
 | A lesson's first page | 8.5 | 9 | the giant key two lines on a phone; topic and level above the title are 48px rows |
-| A step with the Open key | 8 | 8.5 | on a laptop the words' column is wider (1.1 : 1) and the lesson's name shares a row with "Step 3 of 8": steps whose text runs under Back / Next at 1280 × 800 from 67 to 32 of 161 (27 in English); still one in five |
+| A step with the Open key | 8 | 9 | on a laptop the stones stand in the top bar between "Lessons" and "Stuck?", the words' column is a little wider than the picture (1 : 1.15) and the lesson's name shares a row with "Step 3 of 8": steps whose text runs under Back / Next at 1280 × 800 from 67 to 14 of 161 (10 once the come-back card is closed; 6 in English) |
 | A step in the opened tab | 8.5 | 9 | the same laptop layout |
 | Try it | 7.5 | 9 | on a laptop the name and the count on one row over the practice; on a phone the heading is 25px, under the step's title (it was bigger; IR-42) |
 | End of a lesson | 7.5 | 9 | on a laptop the result left, what comes next right (no empty half, IR-48); the next lesson's key says what it is about, its minutes and steps |
 | Check yourself | 7.5 | 9 | on a laptop each picture left, its question and answers right, a thin line between questions |
 | My progress, the card | 8 | 9 | the lessons not started on one plain sheet of rows, not twenty key-shaped cards (IR-43); "Continue" reads from the left on a phone |
-| Stuck? sheet, footer | 8 | 8.5 | a band of its own; the page links two by two on every screen, none broken at 768px (IR-39); on a laptop the contact lines up with the small print (IR-47); on a phone the small print is still about 20 lines (it must be there: docs/LEGAL-CHECKLIST.md) |
+| Stuck? sheet, footer | 8 | 9 | a band of its own; the page links two by two on every screen, none broken at 768px (IR-39), a two-line link starting on its neighbour's line on a phone; on a laptop the contact lines up with the small print (IR-47); the "not affiliated" note names each company once (phone small print 19 → 16 lines, all of it required: docs/LEGAL-CHECKLIST.md) |
 | Legal pages | 7.5 | 9 | on a laptop the text two thirds, the site's four pages beside it (the current one marked) |
 | Not found | 8 | 9 | "See all lessons" and "Where do I start?" under the home key |
 

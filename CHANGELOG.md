@@ -340,10 +340,11 @@ forks should read **Changed** and **Removed** before pulling).
   yourself" on a laptop: each question's picture left, its answers right. The legal and info
   pages on a laptop: the text left, the site's four pages beside it ("About this website", the
   current one marked). New string `footer.aboutSite` (also the footer list's name for screen
-  readers, which said "Who runs this site"); forks: translate it. A step on a laptop: the words'
-  column is wider (picture : words 1.1 : 1, was 1.3 : 1), the lesson's name and "Step 3 of 8"
-  share a row above the stones and the top keys sit closer, so at 1280 × 800 the whole text of 32
-  steps (was 67 of 161) runs under Back / Next, 27 in English; `fold.spec` keeps it under 30%.
+  readers, which said "Who runs this site"); forks: translate it. A step on a laptop: the stones
+  stand in the top bar between "Lessons" and "Stuck?", the words' column is a little wider than the
+  picture (picture : words 1 : 1.15, was 1.3 : 1), the lesson's name and "Step 3 of 8" share a row
+  and the top keys sit closer, so at 1280 × 800 the whole text of 10 steps (was 67 of 161) runs
+  under Back / Next, 6 in English; `fold.spec` keeps it under 12%.
   My progress: the lessons not started stand on one plain sheet of rows, like home's lists,
   instead of twenty key-shaped cards. Not found: besides "Go to home", "See all lessons" and
   "Where do I start?". A Try it step on a laptop: the lesson's name and "Step 1 of 7" share a row
@@ -351,7 +352,10 @@ forks should read **Changed** and **Removed** before pulling).
   on every screen (on a laptop the fourth stood alone on a second row). Home's two links for some
   visitors stand one per row (side by side the second broke its line). On a phone "I know this,
   skip" and "Continue where you stopped" read from the left with the arrow at the end, and a Try it
-  heading is 25px, under the step's title. The footer's small print has closer lines; at 768px
+  heading is 25px, under the step's title. The footer's "not affiliated" note
+  names each company once, with its trademarks (`footer.notAffiliated`, en and lt; forks: shorten
+  yours the same way), and on a phone a page link on two lines starts on its neighbour's line. The
+  footer's small print has closer lines; at 768px
   no page link breaks its line, and on a laptop the contact lines up with the small print. New checks: `tests/e2e/look.spec.ts`. Scores
   and before/after boards: `docs/DESIGN.md` › "Look-and-feel round 2".
 - **Look-and-feel round 1 (a normal, modern site for adults of about 40 to 60).** The footer on
