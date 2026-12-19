@@ -28,12 +28,12 @@ steps:
   - title: Viename ekrane – vienas žingsnis
     kind: read
     text: |
-      Kiekvienoje pamokoje yra keli trumpi žingsniai. Viename ekrane – vienas žingsnis. Viršuje matote žingsnio numerį ir akmenėlius (1), po jais – žingsnio pavadinimą (2). Apačioje – mygtukus, kuriais einate toliau ar atgal (3).
+      Kiekvienoje pamokoje yra keli trumpi žingsniai. Viename ekrane – vienas žingsnis. Viršuje matote žingsnio numerį ir skrituliukus (1), po jais – žingsnio pavadinimą (2). Apačioje – mygtukus, kuriais einate toliau ar atgal (3).
 
       Eikite savo tempu. Čia niekas neskaičiuoja laiko.
     image:
       src: media/lt/00-how-to-use/1.webp
-      alt: 'Pamokos ekrano nuotrauka. Pažymėta: 1 – žingsnio numeris ir akmenėliai, 2 – žingsnio pavadinimas, 3 – mygtukai „Atgal“ ir „Toliau“ apačioje.'
+      alt: 'Pamokos ekrano nuotrauka. Pažymėta: 1 – žingsnio numeris ir skrituliukai, 2 – žingsnio pavadinimas, 3 – mygtukai „Atgal“ ir „Toliau“ apačioje.'
     tip: Šioje svetainėje nieko nesugadinsite. Bet kada galite grįžti atgal.
   - title: Mygtukai „Toliau“ ir „Atgal“
     kind: read
@@ -47,14 +47,13 @@ steps:
   - title: Pažymėkite „Padariau“
     kind: do
     text: |
-      Kai atliksite žingsnį, paspauskite langelį **Padariau**. Jame atsiras varnelė.
+      Kai atliksite žingsnį, paspauskite langelį **Padariau**: jame atsiras varnelė. Pabandykite dabar: paspauskite langelį po šiuo tekstu.
 
-      Pabandykite dabar: paspauskite langelį **Padariau** po šiuo tekstu.
-
-      Apačioje **Padariau, toliau** pažymi žingsnį ir veda toliau. **Praleisti šį žingsnį** veda toliau be varnelės. Akmenėliai viršuje rodo: žalias su varnele – padaryta, pilkas – praleista ar perskaityta, tuščias – dar nematyta.
+      Apačioje **Padariau, toliau** pažymi žingsnį ir veda toliau. **Praleisti šį žingsnį** veda toliau be varnelės.
     image:
       src: media/lt/00-how-to-use/3.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į langelį „Padariau“. Jame žalia varnelė.
+    tip: Skrituliukai viršuje rodo kiekvieną žingsnį. Žalias su varnele – padaryta. Pilkas – praleista ar perskaityta. Tuščias – dar nematyta.
   - title: Padidinkite paveikslėlį
     kind: do
     text: |
@@ -101,48 +100,50 @@ steps:
     comeBack: true
     open: https://lt.wikipedia.org
     text: |
-      Kai kuriuose žingsniuose yra didelis mygtukas, pavyzdžiui, **Atidaryti lt.wikipedia.org**. Jis atveria svetainę naujame skirtuke. Ši pamoka lieka atverta.
+      Mygtukas **Atidaryti lt.wikipedia.org** atveria svetainę naujame skirtuke, o ši pamoka lieka atverta.
 
-      Norėdami grįžti, paspauskite kvadratėlį su skaičiumi (1), tada šios pamokos skirtuką (2). Į svetainę pereisite taip pat: paspauskite jos skirtuką (3). Tai veikia, kad ir kiek puslapių ten atvertumėte.
+      Norėdami grįžti, paspauskite kvadratėlį su skaičiumi (1), tada šios pamokos skirtuką (2). Į svetainę pereisite paspaudę jos skirtuką (3).
 
-      Atsivėrė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite naršyklę (4).
-
-      Pabandykite dabar: paspauskite tą mygtuką, grįžkite čia, tada pereikite į „Vikipediją“ ir atgal.
+      Pabandykite: paspauskite mygtuką ir grįžkite čia.
     image:
       src: media/shared/how-to-use/new-tab-android.svg
       alt: 'Trys „Android“ telefonai. 1: apibrėžtas kvadratėlis su skirtukų skaičiumi. 2 ir 3: atverti skirtukai, apibrėžti pamokos ir svetainės. 4: programėlių sąrašas.'
-    tip: Naršyklėje „Samsung Internet“ skirtukų mygtukas – apačioje. Ekrano apačioje trys mygtukai? Programėlių sąrašą atveria tas, kuris su kvadratu arba trimis brūkšniais.
+    tip: |
+      Tokį mygtuką rasite daugelyje pamokų. Skirtukais grįšite, kad ir kiek puslapių svetainėje atvertumėte. Naršyklėje „Samsung Internet“ skirtukų mygtukas – apačioje.
+
+      Atsivėrė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite naršyklę (4). Ekrano apačioje trys mygtukai? Programėlių sąrašą atveria tas, kuris su kvadratu arba trimis brūkšniais.
   - title: Pereikite tarp pamokos ir svetainės
     kind: do
     only: [iphone]
     comeBack: true
     open: https://lt.wikipedia.org
     text: |
-      Kai kuriuose žingsniuose yra didelis mygtukas, pavyzdžiui, **Atidaryti lt.wikipedia.org**. Jis atveria svetainę naujame skirtuke. Ši pamoka lieka atverta.
+      Mygtukas **Atidaryti lt.wikipedia.org** atveria svetainę naujame skirtuke, o ši pamoka lieka atverta.
 
-      Norėdami grįžti, paspauskite **⋯** apačioje dešinėje (1), tada **Visi skirtukai** (2), tada šios pamokos skirtuką (3). Į svetainę pereisite taip pat: paspauskite jos skirtuką (4). Telefoną laikote gulsčiai? Skirtukai yra eilutėje viršuje: paspauskite reikiamą.
+      Norėdami grįžti, paspauskite **⋯** apačioje dešinėje (1), **Visi skirtukai** (2) ir šios pamokos skirtuką (3). Į svetainę pereisite paspaudę jos skirtuką (4).
 
-      Atsivėrė programėlė, ne „Safari“? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite „Safari“ (5).
-
-      Pabandykite dabar: paspauskite tą mygtuką, grįžkite čia, tada pereikite į „Vikipediją“ ir atgal.
+      Pabandykite: paspauskite mygtuką ir grįžkite čia.
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
       alt: 'Trys „iPhone“ telefonai. 1: apibrėžtas ⋯ apačioje, virš jo meniu. 2: eilutė su dviem kvadratėliais. 3 ir 4: atverti skirtukai, apibrėžti pamokos ir svetainės. 5: programėlių sąrašas.'
-    tip: Apačioje dešinėje vietoj **⋯** du kvadratėliai? Paspauskite juos, tada šios pamokos skirtuką. Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
+    tip: |
+      Tokį mygtuką rasite daugelyje pamokų. Apačioje dešinėje vietoj **⋯** du kvadratėliai? Paspauskite juos, tada šios pamokos skirtuką. Telefoną laikote gulsčiai? Skirtukai yra eilutėje viršuje: paspauskite reikiamą.
+
+      Atsivėrė programėlė, ne „Safari“? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite „Safari“ (5). Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
   - title: Pereikite tarp pamokos ir svetainės
     kind: do
     only: [windows, mac, chromebook]
     comeBack: true
     open: https://lt.wikipedia.org
     text: |
-      Kai kuriuose žingsniuose yra didelis mygtukas, pavyzdžiui, **Atidaryti lt.wikipedia.org**. Jis atveria svetainę naujame skirtuke, šalia šios pamokos skirtuko viršuje.
+      Mygtukas **Atidaryti lt.wikipedia.org** atveria svetainę naujame skirtuke, šalia šios pamokos skirtuko viršuje.
 
       Norėdami grįžti, paspauskite šios pamokos skirtuką (1). Į svetainę pereisite paspaudę jos skirtuką (2).
 
-      Pabandykite dabar: paspauskite tą mygtuką, grįžkite čia, tada pereikite į „Vikipediją“ ir atgal.
+      Pabandykite: paspauskite mygtuką ir grįžkite čia.
     image:
       src: media/shared/how-to-use/new-tab-computer.svg
       alt: 'Du naršyklės langai. 1: svetainė naujame skirtuke, apibrėžtas pamokos skirtukas šalia jo. Rodyklė veda į antrą langą: vėl matoma pamoka. 2: apibrėžtas svetainės skirtukas šalia jos.'
-    tip: Užduotį darote kitoje programoje, ne naršyklėje? Paspauskite naršyklės ženkliuką ekrano apačioje („Mac“ kompiuteryje – juostoje „Dock“). Pamoką taip pat galite atsispausdinti (**Įstrigote?**) arba skaityti kitame įrenginyje.
+    tip: Tokį mygtuką rasite daugelyje pamokų. Užduotį darote kitoje programoje, ne naršyklėje? Paspauskite naršyklės ženkliuką ekrano apačioje („Mac“ kompiuteryje – juostoje „Dock“). Pamoką taip pat galite atsispausdinti (**Įstrigote?**) arba skaityti kitame įrenginyje.
 ---
 Ši pamoka trumpa. Visos kitos pamokos veikia taip pat.

@@ -29,12 +29,12 @@ steps:
   - title: One step per screen
     kind: read
     text: |
-      Every lesson has a few short steps. One step per screen. At the top: the step number and the stones (1), then the title of the step (2). At the bottom: the keys to go on or back (3).
+      Every lesson has a few short steps. One step per screen. At the top: the step number and the circles (1), then the title of the step (2). At the bottom: the keys to go on or back (3).
 
       Go at your own speed. Nothing here has a timer.
     image:
       src: media/en/00-how-to-use/1.webp
-      alt: 'A screenshot of a lesson. Marked: 1, the step number and the stones; 2, the title of the step; 3, the “Back” and “Next” buttons at the bottom.'
+      alt: 'A screenshot of a lesson. Marked: 1, the step number and the circles; 2, the title of the step; 3, the “Back” and “Next” buttons at the bottom.'
     tip: Nothing on this website can break. You can always go back.
   - title: The “Next” and “Back” buttons
     kind: read
@@ -48,14 +48,13 @@ steps:
   - title: Tick “I did it”
     kind: do
     text: |
-      When you have done a step, press the box **I did it**. A tick appears in it.
+      When you have done a step, press the box **I did it**: a tick appears in it. Try it now: press the box under this text.
 
-      Try it now: press the box **I did it** under this text.
-
-      At the bottom, **I did it, next** ticks the step and goes on. **Skip this step** goes on without a tick. The stones at the top show it: green with a tick, done; grey, skipped or read; empty, not seen yet.
+      At the bottom, **I did it, next** ticks the step and goes on. **Skip this step** goes on without a tick.
     image:
       src: media/en/00-how-to-use/3.webp
       alt: A screenshot of a lesson. An arrow points at the “I did it” box. It has a green tick.
+    tip: 'The circles at the top show each step. Green with a tick: done. Grey: skipped or read. Empty: not seen yet.'
   - title: Make the picture bigger
     kind: do
     text: |
@@ -102,48 +101,50 @@ steps:
     comeBack: true
     open: https://www.wikipedia.org
     text: |
-      Some steps have a big button such as **Open wikipedia.org**. It opens the website in a new tab. This lesson stays open.
+      The button **Open wikipedia.org** opens the website in a new tab, and this lesson stays open.
 
-      To come back, press the square with a number (1), then this lesson's tab (2). Go to the website the same way: press its tab (3). This works even after many pages there.
+      To come back, press the square with a number (1), then this lesson's tab (2). To go to the website, press its tab (3).
 
-      Did an app open? Swipe up from the bottom edge, hold, then press the browser (4).
-
-      Try it now: press that button, come back, then switch to Wikipedia and back.
+      Try it: press the button and come back here.
     image:
       src: media/shared/how-to-use/new-tab-android.svg
       alt: 'Three Android phones. 1: the square with the number of tabs ringed. 2 and 3: the open tabs, the lesson''s and the website''s, each ringed. 4: the list of apps.'
-    tip: In Samsung Internet, the tabs button is at the bottom. Three buttons along the bottom of the screen? The one with a square or three lines opens the list of apps.
+    tip: |
+      Many lessons have a button like this. The tabs bring you back however many pages you open on the website. In Samsung Internet, the tabs button is at the bottom.
+
+      Did an app open, not the browser? Swipe up from the bottom edge, hold, then press the browser (4). Three buttons along the bottom of the screen? The one with a square or three lines opens the list of apps.
   - title: Switch between the lesson and the website
     kind: do
     only: [iphone]
     comeBack: true
     open: https://www.wikipedia.org
     text: |
-      Some steps have a big button such as **Open wikipedia.org**. It opens the website in a new tab. This lesson stays open.
+      The button **Open wikipedia.org** opens the website in a new tab, and this lesson stays open.
 
-      To come back, press **⋯** at the bottom right (1), then **All Tabs** (2), then this lesson's tab (3). Go to the website the same way: press its tab (4). Phone on its side? The tabs are in a row at the top: press the one you need.
+      To come back, press **⋯** at the bottom right (1), **All Tabs** (2) and this lesson's tab (3). To go to the website, press its tab (4).
 
-      Did an app open? Swipe up from the bottom edge, hold, then press Safari (5).
-
-      Try it now: press that button, come back, then switch to Wikipedia and back.
+      Try it: press the button and come back here.
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
       alt: 'Three iPhones. 1: ⋯ at the bottom ringed, a menu above it. 2: the row with two squares ringed. 3 and 4: the open tabs, the lesson''s and the website''s, each ringed. 5: the list of apps.'
-    tip: Two squares at the bottom right instead of **⋯**? Press them, then this lesson's tab. A round button under the screen? Press it twice for the list of apps.
+    tip: |
+      Many lessons have a button like this. Two squares at the bottom right instead of **⋯**? Press them, then this lesson's tab. Phone on its side? The tabs are in a row at the top: press the one you need.
+
+      Did an app open, not Safari? Swipe up from the bottom edge, hold, then press Safari (5). A round button under the screen? Press it twice for the list of apps.
   - title: Switch between the lesson and the website
     kind: do
     only: [windows, mac, chromebook]
     comeBack: true
     open: https://www.wikipedia.org
     text: |
-      Some steps have a big button such as **Open wikipedia.org**. It opens the website in a new tab, next to this lesson's tab at the top.
+      The button **Open wikipedia.org** opens the website in a new tab, next to this lesson's tab at the top.
 
-      To come back, press this lesson's tab (1). To go to the website again, press its tab (2).
+      To come back, press this lesson's tab (1). To go to the website, press its tab (2).
 
-      Try it now: press that button, come back, then switch to Wikipedia and back.
+      Try it: press the button and come back here.
     image:
       src: media/shared/how-to-use/new-tab-computer.svg
       alt: 'Two browser windows. 1: a website in a new tab, the lesson''s tab next to it ringed. An arrow leads to the second window: the lesson again. 2: the website''s tab next to it ringed.'
-    tip: Doing the task in another program, not the browser? Press the browser's icon at the bottom of the screen (on a Mac, in the Dock). You can also print the lesson (**Stuck?**) or read it on a second device.
+    tip: Many lessons have a button like this. Doing the task in another program, not the browser? Press the browser's icon at the bottom of the screen (on a Mac, in the Dock). You can also print the lesson (**Stuck?**) or read it on a second device.
 ---
 This lesson is short. Every other lesson works the same way.
