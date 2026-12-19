@@ -4,6 +4,10 @@
 #   https://help.openai.com/en/articles/9125172-how-can-i-use-chatgpt-without-an-account).
 # - "Kopijuoti" and "Įklijuoti" are the words Android and iOS show in Lithuanian when you hold a finger on text.
 # - Step 3: once pressed, ChatGPT's copy key shows a tick for a moment (clarity review clear-r1; confirm on the real screenshots).
+# - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
+#   window first, „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 1, rule first-visit).
+#   A written answer comes in a "Rašymas" card with its own copy sign at its top right; under the card a row of
+#   small signs, the first from the left is copy (two sheets), then 👍, 👎, share (step 3).
 # - Steps 1 to 3 are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 #   steps 4 and 5 of a messaging app (public/media/shared/phone/); real screenshots are an option:
 #   capture/manual/07-family-message.md.
@@ -42,19 +46,21 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com**. Parašykite savais žodžiais, kam žinutė ir ką norite pasakyti. Pavyzdžiui:
+      Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      **Parašyk trumpą, šiltą sveikinimą sesei Rasai 50-ojo gimtadienio proga. Ji mėgsta sodą.**
+      Parašykite savais žodžiais, kam žinutė ir ką norite pasakyti. Pavyzdžiui:
+
+      **Parašyk trumpą, šiltą sveikinimą sesei Rasai 50-mečio proga.**
 
       Paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – parašytas prašymas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
     tip: |
-      Kuo daugiau pasakysite – kam, kokia proga, ką tas žmogus mėgsta – tuo asmeniškesnė bus žinutė. Apie kitus žmones užtenka bendrų žodžių.
+      Kuo daugiau pasakysite – kam, kokia proga, ką tas žmogus mėgsta („Ji mėgsta sodą.“) – tuo asmeniškesnė bus žinutė. Paslaptys – tai ligos, skolos, šeimos bėdos: apie kitus žmones užtenka bendrų žodžių.
 
       Galite atidaryti ir savo DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question).
-    warning: Nerašykite DI kitų žmonių paslapčių – ligų, skolų, šeimos bėdų.
+    warning: Nerašykite DI kitų žmonių paslapčių.
   - title: Paprašykite pataisyti
     kind: do
     text: |
@@ -71,7 +77,7 @@ steps:
   - title: Nukopijuokite žinutę
     kind: do
     text: |
-      Po DI atsakymu yra keli maži mygtukai. Paspauskite tą, kuriame nupiešti du lapeliai. Jis nukopijuoja visą tekstą.
+      Po DI atsakymu yra eilė mažų mygtukų. Paspauskite pirmąjį iš kairės – du lapelius. Jis nukopijuoja visą tekstą.
 
       Ženklas trumpam virs varnele – tekstas nukopijuotas.
     image:
@@ -81,13 +87,13 @@ steps:
     kind: do
     away: true
     text: |
-      Atidarykite programėlę, kuria rašote žinutes, ir pokalbį su tuo žmogumi. Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**.
+      Atidarykite programėlę, kuria rašote žinutes, ir pokalbį su tuo žmogumi. Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti** (kompiuteryje – „Ctrl“ ir „V“ kartu).
 
       Bent vieną sakinį pakeiskite savais žodžiais. Pabaigoje parašykite savo vardą.
     image:
       src: media/shared/phone/paste.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas tuščiame teksto laukelyje apačioje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
-    tip: Kompiuteryje tekstas įklijuojamas kartu nuspaudus klavišus „Ctrl“ ir „V“.
+    tip: „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
   - title: Perskaitykite ir išsiųskite
     kind: do
     away: true

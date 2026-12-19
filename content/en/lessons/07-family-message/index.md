@@ -5,12 +5,16 @@
 # - Steps 1 to 3 are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 #   steps 4 and 5 of a messaging app (public/media/shared/phone/); real screenshots are an option:
 #   capture/manual/07-family-message.md.
-# - Step 3: once pressed, ChatGPT's copy key shows a tick for a moment (clarity review clear-r1; confirm on the real screenshots).
+# - Step 3: once pressed, ChatGPT's copy button shows a check mark for a moment (clarity review clear-r1; confirm on the real screenshots).
+# - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
+#   window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (step 1, rule first-visit).
+#   A written answer comes in a card with its own copy sign at its top right; under the card a row of small
+#   signs, the first from the left is copy (two sheets), then thumbs up, thumbs down, share (step 3).
 # Translators: "Copy" and "Paste" are the words your phone shows when you hold a finger on text;
 # write them as your phone shows them. Use a first name that is common in your country.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: 25db9fd6ba72}
+translatedFrom: {lang: lt, source: ba81ffbedbe1}
 order: 7
 group: talk
 title: A message to family or friends with AI's help
@@ -44,19 +48,21 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**. In your own words, write who the message is for and what to say. For example:
+      Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      **Write a short, warm greeting for my sister Anna for her 50th birthday. She likes her garden.**
+      In your own words, write who the message is for and what to say. For example:
+
+      **Write a short, warm greeting for my sister Anna's 50th birthday.**
 
       Press the arrow.
     image:
       src: media/shared/chatgpt/phone-send.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top, with the request typed in the text field. Enlarged on the right: the round send key with the arrow is circled.'
+      alt: 'ChatGPT on a phone, chatgpt.com at the top, with the request typed in the text field. Enlarged on the right: the round send button with the arrow is circled.'
     tip: |
-      The more you say, the more personal the message: who it is for, the occasion, what the person likes. About other people, general words are enough.
+      Say who it is for, the occasion and what the person likes (“She likes her garden.”). The more you say, the more personal the message. Secrets are things like illness, debts or family trouble: about other people, general words are enough.
 
       You can also open your own AI app, as in [the first question lesson](lesson:05-first-ai-question).
-    warning: 'Do not tell AI other people''s secrets: illness, debts, family trouble.'
+    warning: Do not tell AI other people's secrets.
   - title: Ask for changes
     kind: do
     text: |
@@ -73,9 +79,9 @@ steps:
   - title: Copy the message
     kind: do
     text: |
-      Under the answer from AI there are a few small buttons. Press the one with two sheets drawn on it. It copies the whole text.
+      Under the answer from AI there is a row of small buttons. Press the first one on the left, with two sheets. It copies the whole text.
 
-      The sign turns into a tick for a moment: the text is copied.
+      The button turns into a check mark (✓) for a moment: the text is copied.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the answer, a row of small signs. The first one, two sheets, is circled.'
@@ -83,13 +89,13 @@ steps:
     kind: do
     away: true
     text: |
-      Open the app you write messages in, and the chat with that person. Hold a finger in the text field and choose **Paste**.
+      Open the app you write messages in, and the chat with that person. Hold a finger in the text field and choose **Paste** (on a computer, Ctrl and V together).
 
       Change one sentence or more into your own words. Write your name at the end.
     image:
       src: media/shared/phone/paste.svg
       alt: 'A messaging app on a phone. A finger is held in the empty text field at the bottom. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
-    tip: On a computer you paste text by pressing the keys Ctrl and V together.
+    tip: On a Mac, press Cmd instead of Ctrl.
   - title: Read it and send it
     kind: do
     away: true
@@ -99,7 +105,7 @@ steps:
       If yes, send it.
     image:
       src: media/shared/phone/send.svg
-      alt: 'A messaging app on a phone with your text in the field at the bottom. Enlarged on the right: the round send key next to the field is circled.'
+      alt: 'A messaging app on a phone with your text in the field at the bottom. Enlarged on the right: the round send button next to the field is circled.'
 ---
 A greeting, a thank-you, condolences or an apology. AI writes the first version and you change it.
 
