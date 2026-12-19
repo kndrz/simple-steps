@@ -19,6 +19,7 @@ steps:
     kind: do
     text: |
       Pradžios ekrane paspauskite **Fotoaparatas**.
+    tip: Kompiuteryje fotoaparato programėlę atidarykite iš programų sąrašo.
     image:
       src: media/shared/how-to-use/screen.svg
       alt: Telefono ekranas, viena piktograma pažymėta.

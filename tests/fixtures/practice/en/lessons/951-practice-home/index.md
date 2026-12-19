@@ -19,6 +19,7 @@ steps:
     kind: do
     text: |
       Press the **Camera** icon on the home screen.
+    tip: On a computer, open the camera app from the list of apps.
     image:
       src: media/shared/how-to-use/screen.svg
       alt: A phone screen with one icon marked.
