@@ -1,0 +1,39 @@
+# "Try it" for lesson 3 (docs/LESSONS.md, "Try it").
+# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The address
+# shop.example stays as it is. The passwords are made-up examples: build them from usual words of
+# your language, and give the third answer of task 2 a letter your language has beyond a to z.
+try:
+  step: 2
+  screen: browser
+  words:
+    pages:
+      - id: new-password
+        address: shop.example/sign-up
+        title: Create a password
+        lines: [You will need it each time you sign in.]
+  tasks:
+    - do: choose
+      ask: Which of these passwords is built the way this step says?
+      options:
+        - text: Sam1975
+        - text: lamp-river-sock-cherry
+          right: true
+        - text: qwerty123
+      feedback:
+        right: Four words that have nothing to do with each other. Long, and easy for you to remember.
+        again: A name with a year, or keys next to each other on the keyboard, are guessed in seconds. Look for three or four words joined with hyphens.
+        hint: The one made of four words with hyphens between them.
+    - do: choose
+      ask: The website also wants a capital letter and a number. Which one do you type?
+      options:
+        - text: Lamp-river-sock-cherry7
+          right: true
+        - text: lamp-river-sock-cherry
+        - text: Lamp-river-sock-café7
+      feedback:
+        right: A capital first letter, a number at the end, and plain letters from a to z.
+        again: Make the first letter a capital and add a number at the end. Use plain letters from a to z, without accents.
+        hint: Look for a capital L at the start, a 7 at the end and no letter with an accent.
+  done:
+    text: 'Now do it for real: think of three or four unrelated words and join them with hyphens. Write the password on paper.'
+    show: new-password
