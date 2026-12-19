@@ -122,6 +122,20 @@ forks should read **Changed** and **Removed** before pulling).
   rings Next. Forks: add `marked:` to your own lessons' pictures (`npm run lessons:check` names
   each), fill `meta.offWords` (`new-locale` leaves it empty), and run `npm run lessons:check`.
   Board: `docs/review/clear-r3.webp`.
+- **Try it on the privacy switches (decision 009).** Five more lessons practise on a look-alike
+  of the settings, on their own privacy step: find the row among believable look-alikes (a "Delete
+  all chats" row is not the training switch), open it, switch it off. Lesson 16 (ChatGPT: your
+  name, Settings, Data controls, Improve the model for everyone), 17 (Gemini: untick chat content,
+  then Turn off), 18 (Claude: Help improve our AI models), 19 (Copilot: Saved memories and Allow ads
+  personalization) and 21 (Chrome's Share current tab by default; the end says the Edge way too).
+  Lesson 20's practice moves to step 4, the step it practises (who made the extension). The order
+  rule is about one task: a `how-to` keeps its Try it before every step to do; an `app-tour` or a
+  `stay-safe` lesson may practise any of its steps to do (`lessons:check` rule `recipe`, counted
+  along each device's steps). On such a later step "Do this step in the … tab" moves after the
+  practice. The settings screen gains a tick box row (`tick:`) and a key row (`key: true`), new
+  strings `practice.parts.ticked` / `unticked`, and four icons (database, log-out, palette,
+  sparkles). Forks: translate the five new `practice.yaml` files and the two strings (or delete the
+  files: the steps work without), then run `npm run i18n:status`.
 - **Try it on five more lessons.** A look-alike screen on the first step to do of lesson 1
   (Google's sign-in page: **Create account**, then **For my personal use**), lesson 3 (a password
   from words, then the capital letter and number a site asks for), lesson 4 (open Phone, then
