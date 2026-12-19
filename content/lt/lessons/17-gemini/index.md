@@ -20,9 +20,14 @@
 #   signed in to write this lesson: check the words on a real screen (capture/manual/ai-providers.md).
 # - Seen 2026-12-18 in a phone-sized browser (Android and iPhone sizes, signed out): Menu (three lines)
 #   at the top left, the plus at the left and the microphone at the right of the text field.
-# - Cookie window (short version line 1, step 1 tip): gemini.google.com opened signed out from the EU
-#   carries Google's cookie consent (its page links consent.google.com/save), checked 2026-12-19; the
-#   button „Atmesti viską“ as on google.com, hl=lt (lesson 22, read live 2026-12-18).
+# - Cookie window (short version line 1, step 1 text): gemini.google.com opened signed out from the EU
+#   shows Google's cookie window, button „Atmesti viską“ (checked live 2026-12-19, as on google.com).
+# - Checked 2026-12-19 by curl: "Add files" opens Photos / Camera / Files on a phone's browser, "Upload
+#   files" on a computer (lt help: „Nuotraukos“, „Įkelti failų“), https://support.google.com/gemini/answer/14903178;
+#   in a phone's browser the training box is under Menu > Settings > History (lt „Istorija“),
+#   https://support.google.com/gemini/answer/13278892 (Android); "Even if your settings do not allow
+#   generative AI model training on your chat content … human reviewers" (Privacy Hub, gaph_temp above).
+#   The help pages do not say whether deleting one chat asks again, so step 8 says "if it asks again".
 # - Not on a help page: the microphone in the text field of the website and the look of the
 #   "Add files" button (steps 4 and 5 name them by their signs).
 # - Pictures: steps 1 to 5 are the real page of gemini.google.com before signing in, made by
@@ -67,12 +72,12 @@ steps:
     text: |
       „Gemini“ – bendrovės „Google“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
 
-      Paspauskite **Atidaryti gemini.google.com**: „Gemini“ atsivers naujame skirtuke.
+      Paspauskite **Atidaryti gemini.google.com**: „Gemini“ atsivers naujame skirtuke. Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti viską**.
     image:
       src: third-party/lt/17-gemini/1.webp
       alt: 'Naršyklės adreso eilutė su adresu gemini.google.com, ji apibrėžta. Po ja – „Gemini“ puslapis: viršuje dešinėje mygtukas „Prisijungti“, apačioje teksto laukelis klausimui.'
       credit: Gemini yra Google LLC prekių ženklas.
-    tip: Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti viską**. Šią pamoką darykite naršyklėje. Tik „Gemini“ programėlė telefonui turi pokalbį balsu (**Live**, 4 žingsnis). Diegiate ją? Patikrinkite, ar kūrėjas – „Google“.
+    tip: Šią pamoką darykite naršyklėje. Tik „Gemini“ programėlė telefonui turi pokalbį balsu (**Live**, 4 žingsnis). Diegiate ją? Patikrinkite, ar kūrėjas – „Google“.
   - title: Prisijunkite su „Google“ paskyra
     kind: do
     text: |
@@ -114,31 +119,31 @@ steps:
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliuso ženklą (**Pridėti failų**) ir pasirinkite nuotrauką.
+      Paspauskite pliuso ženklą (**Pridėti failų**), tada **Nuotraukos** ir pasirinkite nuotrauką.
 
-      Parašykite, ką norite sužinoti, ir paspauskite mygtuką su rodykle. Pavyzdžiui:
+      Parašykite klausimą ir paspauskite mygtuką su rodykle. Pavyzdžiui:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
       src: third-party/lt/17-gemini/5.webp
       alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą pliuso ženklą teksto laukelio kairėje.
       credit: Gemini yra Google LLC prekių ženklas.
-    tip: '„Gemini“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
-    warning: Prieš siųsdami uždenkite nuotraukoje vardus, adresus ir dokumentų numerius, kurių „Gemini“ nereikia.
+    tip: 'Kompiuteryje vietoj **Nuotraukos** paspauskite **Įkelti failų**. „Gemini“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
+    warning: Prieš fotografuodami uždenkite vardus, adresus ir dokumentų numerius, kurių nereikia.
   - title: Išjunkite DI mokymą iš savo pokalbių
     kind: do
     text: |
       Telefone pirmiausia atverkite meniu viršuje kairėje. Paspauskite **Nustatymai** (1), tada **„Gemini“ istorija** (2).
 
-      Nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus** (3). Paspauskite **Išjungti** (4).
+      Nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus** (3). Paspauskite **Išjungti** (4). Pokalbiai liks kaip buvę.
     image:
       src: media/shared/gemini/history.svg
       alt: „Gemini“ puslapis. 1 – nustatymai su krumpliaračiu šoninio skydelio apačioje. 2 – eilutė su laikrodžiu mažame meniu. 3 – apibrėžtas tuščias žymimasis langelis. 4 – apibrėžtas tamsus mygtukas.
     tip: |
-      Jei nieko nekeičiate, „Google“ gali naudoti jūsų pokalbius savo DI mokyti. Išjungus pokalbiai lieka kaip buvę. Telefono programėlėje eilutė vadinasi **Istorija**. „Google“ darbuotojų perskaitytas pokalbis saugomas iki trejų metų.
+      Jei nieko nekeičiate, „Google“ gali naudoti jūsų pokalbius savo DI mokyti. Telefone antroji eilutė vadinasi **Istorija**. Žmonių perskaitytas pokalbis saugomas iki trejų metų.
 
       Nenorite jokio pokalbių sąrašo? Lange **„Gemini“ istorija** viršuje paspauskite mygtuką, rodantį, kad istorija įjungta, tada **Išjungti**. „Google“ pokalbius vis tiek laiko apie du mėnesius.
-    warning: 'Dalį pokalbių skaito „Google“ darbuotojai: nerašykite to, ko neturėtų matyti nepažįstamasis.'
+    warning: 'Net ir išjungus, dalį pokalbių skaito žmonės: nerašykite paslapčių.'
   - title: Asmeniškiems dalykams – laikinas pokalbis
     kind: do
     text: |
@@ -166,12 +171,12 @@ steps:
     text: |
       Telefone pirmiausia atverkite meniu viršuje kairėje.
 
-      Šalia pokalbio paspauskite **Daugiau** (trys taškai) (1), tada **Ištrinti** (2). Kompiuteryje taškai atsiranda, kai pelė yra ant pokalbio.
+      Šalia pokalbio paspauskite **Daugiau** (trys taškai) (1), tada **Ištrinti** (2). Jei paklaus dar kartą, vėl paspauskite **Ištrinti**. Kompiuteryje taškai atsiranda, kai pelė yra ant pokalbio.
     image:
       src: media/shared/gemini/delete.svg
       alt: „Gemini“ pokalbių sąrašas šoniniame skydelyje. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
-    tip: 'Telefono programėlėje: paspauskite ir palaikykite pokalbį, tada **Ištrinti**. Visi pokalbiai iš karto: atidarykite **„Gemini“ istorija**, virš sąrašo paspauskite **Ištrinti**, tada **Visas laikotarpis**.'
-    warning: Ištrintas pokalbis dingsta iš jūsų paskyros, bet „Google“ darbuotojų jau perskaityti pokalbiai lieka saugomi.
+    tip: 'Telefono programėlėje: paspauskite ir palaikykite pokalbį, tada **Ištrinti**. Visi pokalbiai iš karto: atidarykite **„Gemini“ istorija**, virš sąrašo paspauskite **Ištrinti**, tada **Visas laikotarpis**. Žmonių jau perskaityti pokalbiai lieka saugomi iki trejų metų, net ir ištrynus.'
+    warning: Ištrinto pokalbio susigrąžinti negalima.
 ---
 „Gemini“ – viena iš kelių DI programėlių. Ši pamoka veda nuo jos atidarymo iki pokalbių ištrynimo.
 
