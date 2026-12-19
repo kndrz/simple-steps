@@ -334,7 +334,7 @@
     "noScript": "Ši naršyklė negali čia parodyti vardų. Visos pamokos vis tiek veikia."
   },
   "footer": {
-    "notAffiliated": "Ši svetainė nesusijusi su Google, OpenAI, Anthropic, Microsoft, SK ID Solutions ar kitomis joje minimomis bendrovėmis ir jų neatstovauja. Gmail ir Gemini yra Google LLC prekių ženklai. ChatGPT yra OpenAI prekių ženklas. Claude yra Anthropic prekių ženklas. Copilot yra Microsoft bendrovių grupės prekių ženklas. Smart-ID yra SK ID Solutions AS prekių ženklas.",
+    "notAffiliated": "Ši svetainė nesusijusi su joje minimomis bendrovėmis ir jų neatstovauja. Gmail ir Gemini yra Google LLC prekių ženklai, ChatGPT – OpenAI, Claude – Anthropic, Copilot – Microsoft bendrovių grupės, Smart-ID – SK ID Solutions AS.",
     "licenses": "Svetainės kodas – MIT licencija. Pamokų tekstai – CC BY 4.0. Kitų bendrovių programų ekrano nuotraukos rodomos mokymo tikslais (citavimo išimtis) ir šioms licencijoms nepriklauso.",
     "thirdParty": "Šrifto, piktogramų ir spalvų licencijos",
     "contact": "Kontaktai:",

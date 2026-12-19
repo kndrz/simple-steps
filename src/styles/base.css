@@ -297,11 +297,13 @@ main {
   border-top: var(--bw) solid var(--line);
 }
 /* The page links in even columns (two on a phone, two by two on a wider screen), not a ragged run
-   of rows; with very big text one column. */
+   of rows; with very big text one column. A link on two lines and its one-line neighbour start on
+   the same line (on a phone a one-word link floated between its neighbour's two lines). */
 .site-footer .footer-links {
   flex: 1 1 100%;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 6.5rem), 1fr));
+  align-items: baseline;
   gap: 0 var(--s-2);
 }
 @media (min-width: 48em) {

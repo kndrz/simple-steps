@@ -60,9 +60,16 @@ test('footer: a band of its own; on a wide screen the links left, the contact ri
   );
   expect(broken, 'at 768px every page link on one line').toEqual([]);
 
+  // A phone: two by two, and a link on two lines starts on the line of its one-line neighbour.
   await page.setViewportSize(PHONE);
-  const [first, second] = [(await links.nth(0).boundingBox())!, (await links.nth(1).boundingBox())!];
-  expect(Math.abs(first.y - second.y), 'the first two page links share a row').toBeLessThan(2);
+  const firstLines = await links.evaluateAll((all) =>
+    all.slice(0, 2).map((a) => {
+      const range = document.createRange();
+      range.selectNodeContents(a);
+      return Math.min(...[...range.getClientRects()].filter((r) => r.width > 1).map((r) => r.top));
+    }),
+  );
+  expect(Math.abs(firstLines[0]! - firstLines[1]!), 'the first two page links share a row, their first lines on one line').toBeLessThan(2);
 });
 
 test("home: one sheet per level, two side by side on a wide screen; every lesson's row is its link from edge to edge", async ({
