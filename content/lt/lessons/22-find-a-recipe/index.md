@@ -45,10 +45,11 @@ steps:
     text: |
       Naršyklė – tai programėlė, kuria atidarote svetaines. Telefone ji gali vadintis „Chrome“, „Safari“ arba „Samsung Internet“. Kompiuteryje – „Chrome“, „Edge“ arba „Safari“.
 
-      Šią pamoką dabar skaitote naršyklėje. Naršyklę atidarote vieną kartą paspaudę jos piktogramą. Kompiuteryje ji dažnai būna juostoje ekrano apačioje.
+      Šią pamoką dabar skaitote naršyklėje. Naršyklę atidarote vieną kartą paspaudę jos piktogramą.
     image:
       src: media/shared/search/open-browser.svg
       alt: Telefono pradžios ekranas su programėlių piktogramų eilėmis. Apibrėžta naršyklės piktograma – gaublys.
+    tip: Kompiuteryje naršyklės piktograma dažnai būna juostoje ekrano apačioje.
   - title: Adreso eilutė
     kind: read
     text: |
@@ -82,24 +83,23 @@ steps:
     text: |
       Paspaudus rezultato pavadinimą, atsidaro jo puslapis.
 
-      Ne tai, ko norėjote? Grįžkite į sąrašą. Kompiuteryje naršyklės viršuje kairėje paspauskite rodyklę į kairę (←). „iPhone“ telefone paspauskite ‹ apačioje kairėje. „Android“ telefone perbraukite nuo kairiojo ar dešiniojo ekrano krašto į vidurį arba paspauskite telefono mygtuką „Atgal“.
-
-      Rezultatų sąrašas vis dar ten, tad galite išbandyti kitą.
+      Ne tas? Grįžkite į sąrašą. Kompiuteryje paspauskite ← viršuje kairėje. „iPhone“ telefone paspauskite ‹ apačioje kairėje. „Android“ telefone perbraukite nuo kairiojo ar dešiniojo ekrano krašto į vidurį arba paspauskite mygtuką „Atgal“.
     image:
       src: media/shared/search/recipe.svg
       alt: Recepto puslapis su pavadinimu, puodo paveikslėliu ir trimis sunumeruotomis eilutėmis. Apibrėžta rodyklė „Atgal“ viršuje kairėje.
+    tip: Rezultatų sąrašas vis dar ten, tad galite išbandyti kitą.
   - title: Dabar tikrai
     kind: do
     open: https://www.google.com
     text: |
-      Dabar padarykite tą patį tikroje paieškoje. Paspauskite **Atidaryti google.com**: ji atsivers naujame skirtuke.
+      Paspauskite **Atidaryti google.com**: ji atsivers naujame skirtuke. Langas „Prieš pereinant į „Google““? Paspauskite **Atmesti viską**.
 
-      - Naujame skirtuke paspauskite adreso eilutę (1).
-      - Parašykite, ką norėtumėte pasigaminti šį vakarą, ir paspauskite „Enter“.
-      - Praleiskite rezultatus su užrašu **Remiama** arba **Reklama** (2).
-      - Atidarykite du receptus ir išsirinkite tą, kuris labiau patinka.
+      - Paspauskite adreso eilutę (1).
+      - Parašykite, ką norite išvirti, ir paspauskite „Enter“.
+      - Praleiskite reklamas su užrašu **Remiama** (2).
+      - Atidarykite ir palyginkite du receptus.
     image:
       src: media/shared/search/for-real.svg
       alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – apibrėžta adreso eilutė. 2 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas.
-    tip: Pirmiausia atsivėrė langas „Prieš pereinant į „Google““? Paspauskite **Atmesti viską**. Paieška veiks taip pat.
+    tip: Paspaudus **Atmesti viską**, paieška veikia taip pat. Kitos paieškos sistemos reklamas žymi žodžiu **Reklama**.
 ---
