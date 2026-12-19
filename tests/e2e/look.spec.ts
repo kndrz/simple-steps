@@ -6,7 +6,7 @@
  * laptop; and one amber key per page, the marker (docs/DESIGN.md, "Three ideas"). Runs on any
  * fork's build: it reads the layout, not words.
  */
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import { guideUrl } from './helpers';
 
@@ -130,6 +130,20 @@ test("a lesson's end on a laptop: the result left, the next lesson right beside 
   expect(Math.abs(next.y - result.y), 'beside it, from the top').toBeLessThan(2);
   const key = page.locator('[data-next-lesson]');
   if (await key.count()) expect((await key.boundingBox())!.y + 48, 'the next lesson on the first screen').toBeLessThan(LAPTOP.height);
+});
+
+test('"Check yourself" on a laptop: each picture left, its question and answers right', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const lesson = existsSync('dist/lessons') ? readdirSync('dist/lessons').find((id) => existsSync(`dist/lessons/${id}/check/index.html`)) : undefined;
+  test.skip(!lesson, 'no lesson has questions');
+  await page.setViewportSize(LAPTOP);
+  await page.goto(`lessons/${lesson}/check/`);
+  const question = page.locator('.check-question:has(> .step-figure)').first();
+  test.skip((await question.count()) === 0, 'no question with a picture');
+  const figure = (await question.locator('> .step-figure').boundingBox())!;
+  const answers = (await question.locator('> .check-answers').boundingBox())!;
+  expect(answers.x, 'the answers stand right of the picture').toBeGreaterThanOrEqual(figure.x + figure.width);
+  expect(answers.y, 'beside it').toBeLessThan(figure.y + figure.height);
 });
 
 test('lists of lessons on a laptop: the cards two by two, in the walking order row by row', async ({ page }, info) => {

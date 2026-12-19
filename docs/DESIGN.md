@@ -570,7 +570,9 @@ stays the one amber key of the step.
 questions, each with "Question 1 of 3", a picture, and the answers as full-width plain keys. A key
 opens its verdict under it: a tick and "Right." in green, or a cross and "Not this one." in grey,
 with one line why. The learner may open every answer; no score, nothing remembered. The amber key
-is the next lesson.
+is the next lesson. On a laptop (from 992px) each question stands like a step, its picture left,
+the question and its answers right, with a thin line between questions (without `:has()`, in old
+browsers, one column; `tests/e2e/look.spec.ts`).
 
 ## Explain-simply illustrations
 

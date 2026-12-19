@@ -550,6 +550,42 @@
   padding: 0;
   list-style: none;
 }
+/* Laptops: each question like a step, its picture left, the question and its answers right, a thin
+   line between questions; half the screen no longer stands empty (tests/e2e/look.spec.ts). Without
+   :has() (old browsers) the one column stays. */
+@media (min-width: 62em) {
+  .check > .check-list {
+    max-width: none;
+  }
+  .check-question:has(> .step-figure) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      'figure count'
+      'figure question'
+      'figure answers';
+    column-gap: var(--s-6);
+    align-items: start;
+  }
+  .check-question:has(> .step-figure) > .step-figure {
+    grid-area: figure;
+    margin: 0;
+  }
+  .check-question:has(> .step-figure) > .check-count {
+    grid-area: count;
+  }
+  .check-question:has(> .step-figure) > h2 {
+    grid-area: question;
+  }
+  .check-question:has(> .step-figure) > .check-answers {
+    grid-area: answers;
+  }
+  .check-question + .check-question {
+    padding-top: var(--s-6);
+    border-top: 0.0625rem solid var(--line);
+  }
+}
 .check-answer > summary {
   justify-content: flex-start;
   width: 100%;
