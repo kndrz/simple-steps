@@ -83,7 +83,7 @@ try:
         delete: That deletes the chats you had, and training stays on. Press **Turn off**.
       feedback:
         right: It is off. Your chats stay, but the AI no longer learns from them.
-        again: Press the key **Turn off**, under the line with the tick.
+        again: Press the key **Turn off**, under the line with the empty box.
         hint: It is the first of the two keys, **Turn off**.
   done:
     text: 'Training is off in the practice. Now do it for real in the Gemini tab: press **Settings**, **Gemini History**. Remove the tick and press **Turn off**.'

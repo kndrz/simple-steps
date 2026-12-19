@@ -83,7 +83,7 @@ try:
         delete: Taip ištrinami jau buvę pokalbiai, o mokymas lieka įjungtas. Paspauskite **Išjungti**.
       feedback:
         right: Išjungta. Pokalbiai lieka, bet DI iš jų nebesimoko.
-        again: Paspauskite mygtuką **Išjungti**, po eilute su varnele.
+        again: Paspauskite mygtuką **Išjungti**, po eilute su tuščiu langeliu.
         hint: Tai pirmasis iš dviejų mygtukų, **Išjungti**.
   done:
     text: 'Pratime mokymas išjungtas. Dabar tikrai, „Gemini“ skirtuke: paspauskite **Nustatymai**, **„Gemini“ istorija**. Nuimkite varnelę ir paspauskite **Išjungti**.'
