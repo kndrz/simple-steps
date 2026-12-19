@@ -250,3 +250,18 @@ test('one amber key per page: the one thing to press next', async ({ page }, inf
   if (n !== 1) counts.push(`progress/: ${n}`);
   expect(counts).toEqual([]);
 });
+
+test('phone: the skip key under the start question reads from the left, its arrow at the end', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  test.skip(!existsSync('dist/start/index.html'), 'no start question');
+  await page.setViewportSize(PHONE);
+  await page.goto('start/');
+  const key = page.locator('.start-skip .button');
+  const { align, keyWidth, rowWidth } = await key.evaluate((a) => ({
+    align: getComputedStyle(a).textAlign,
+    keyWidth: a.getBoundingClientRect().width,
+    rowWidth: (a.parentElement as HTMLElement).getBoundingClientRect().width,
+  }));
+  expect(align).toBe('start');
+  expect(keyWidth, 'as wide as the text').toBeGreaterThan(rowWidth - 2);
+});

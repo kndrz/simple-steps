@@ -509,6 +509,8 @@ same links, so the list is not shown twice (`tests/e2e/look.spec.ts`).
 **Start question:** "Do you have an email address?" with three ready answers (yes / no / not sure)
 as big keys; each says which lesson it opens. Under them "I know this, skip" goes straight to the
 lessons list. Nothing is typed, nothing is stored. Where each answer leads: `site.config.yaml > start`.
+On a phone that key (and "Continue where you stopped" on My progress) is as wide as the text and
+reads from the left, its arrow at the end: centred, its two or three lines looked like a sign.
 
 **Walking order.** Every list goes the same way: level by level (`content/<lang>/levels.yaml`),
 and inside a level in its suggested order (a lesson after the ones that teach what it uses). Home,

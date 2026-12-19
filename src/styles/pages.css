@@ -337,6 +337,16 @@
 .start-skip {
   margin: var(--s-6) 0 var(--s-2);
 }
+/* Phones: a key whose words take two or three lines reads from the left like the text, its arrow
+   at the end (a centred block of three lines looked like a sign, round 2). */
+@media (max-width: 33.99em) {
+  .start-skip .button,
+  .progress-continue .button {
+    width: 100%;
+    justify-content: space-between;
+    text-align: start;
+  }
+}
 
 /* ---- "Where do I start?": one question per page, two equal answers ---- */
 .where-head {
