@@ -94,11 +94,14 @@ test('home: the ways into the lessons in one row; the links for some visitors ea
 
 /** Lines of text a key takes (its words, measured where they wrap). */
 async function linesOf(page: Page, selector: string) {
-  return page.locator(selector).first().evaluate((el) => {
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    return new Set([...range.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.bottom))).size;
-  });
+  return page
+    .locator(selector)
+    .first()
+    .evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return new Set([...range.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.bottom))).size;
+    });
 }
 
 test('phone: the menu keeps to about 140px, and the giant key takes two lines at most', async ({ page }, info) => {
@@ -140,7 +143,9 @@ test("a lesson's end on a laptop: the result left, the next lesson right beside 
 
 test('"Check yourself" on a laptop: each picture left, its question and answers right', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
-  const lesson = existsSync('dist/lessons') ? readdirSync('dist/lessons').find((id) => existsSync(`dist/lessons/${id}/check/index.html`)) : undefined;
+  const lesson = existsSync('dist/lessons')
+    ? readdirSync('dist/lessons').find((id) => existsSync(`dist/lessons/${id}/check/index.html`))
+    : undefined;
   test.skip(!lesson, 'no lesson has questions');
   await page.setViewportSize(LAPTOP);
   await page.goto(`lessons/${lesson}/check/`);
@@ -170,7 +175,7 @@ test("the site's own pages on a laptop: the text left, the other pages beside it
   await expect(page.locator('.info-aside')).toBeHidden();
 });
 
-test("My progress: the lessons not started on one plain sheet of rows, not key-shaped cards", async ({ page }, info) => {
+test('My progress: the lessons not started on one plain sheet of rows, not key-shaped cards', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   await page.setViewportSize(LAPTOP);
   await page.goto('progress/');
@@ -192,7 +197,11 @@ test('a Try it step on a laptop: the lesson\'s name and "Step 1 of n" share a ro
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   const lessons = existsSync('dist/lessons') ? readdirSync('dist/lessons') : [];
   const path = lessons
-    .flatMap((id) => readdirSync(`dist/lessons/${id}`).filter((n) => /^\d+$/.test(n)).map((n) => `lessons/${id}/${n}/`))
+    .flatMap((id) =>
+      readdirSync(`dist/lessons/${id}`)
+        .filter((n) => /^\d+$/.test(n))
+        .map((n) => `lessons/${id}/${n}/`),
+    )
     .find((p) => /class="player has-media has-try/.test(readFileSync(`dist/${p}index.html`, 'utf8')));
   test.skip(!path, 'no Try it step');
   await page.setViewportSize(LAPTOP);
