@@ -473,16 +473,22 @@ drawings are the ones **Show me how** shows.
 A new lesson starts from a proven shape. `recipe:` in the front matter names it; `npm run
 new-lesson` asks for it and writes the first steps. `lessons:check` compares the lesson's steps
 with its recipe and gives **hints** while the shapes are young (they come from the first 23
-lessons). One order is an error in a published lesson: in a lesson with a Try it screen, the
-learner first looks at each part (`read`, `spot`), then practises on the look-alike screen, then
-does it for real. A `do` step before the practice would have them do the real task first.
+lessons). One order is an error in a published lesson: nobody does a task for real before
+practising that task (decision [009](decisions/DECISIONS.md#009-a-try-it-on-the-step-it-practises)).
+A `how-to` is one task: with a Try it screen, the learner first looks at each part (`read`,
+`spot`), then practises on the look-alike screen, then does it for real, so a `do` step before the
+practice would have them do the real task first (an error; also for `understand` and a lesson
+without a recipe). In an `app-tour` or a `stay-safe` lesson every `do` step is a task of its own
+(open the app, switch off training; save the bank's number): the Try it may sit on any `do` step
+and practises that step, and the same step is then done for real. Steps for some devices only
+(`only:`) count along each device's own steps.
 
 | `recipe:` | For | Its steps | Hints when |
 |---|---|---|---|
 | `how-to` | One task from start to end: create an email address, find a recipe | why it helps (`read`), then 3 to 8 `do` steps; a Try it screen and "do it for real" when they help | fewer than 3 `do` steps, more than 8, or `do` steps are not most of them |
-| `stay-safe` | A danger: scams, passwords, extensions | the danger (`read`), examples to recognise (`spot` ×3-5), what to do (`do`) | the first step is a `do` step |
+| `stay-safe` | A danger: scams, passwords, extensions | the danger (`read`), examples to recognise (`spot` ×3-5), what to do (`do`); a Try it on the `do` step it practises | the first step is a `do` step |
 | `understand` | An idea: what AI is, which AI to choose | its [Explain it simply](#explain-it-simply) comparison, `read` ×3-6, one `do` step that tests it | no `explain:`, or `read` steps are not most of them |
-| `app-tour` | The main places of one app: start with ChatGPT | open it, sign in, use it, its privacy settings (`do` each), Try it, for real | fewer than 3 `do` steps |
+| `app-tour` | The main places of one app: start with ChatGPT | open it, sign in, use it, its privacy settings (`do` each); a Try it on the `do` step it practises (the privacy switch), done for real on that step | fewer than 3 `do` steps |
 
 Every lesson but an `understand` one needs at least one `do` step: something the learner tries on
 their own phone, computer or paper (hint). A lesson without `recipe:` gets a hint asking for one.
@@ -491,8 +497,8 @@ Like kinds, recipes are ids, the same in every language.
 **Try it first** (`practiceFirst: true`, a pilot on lessons 5 and 22, decision
 [008](decisions/DECISIONS.md#008-less-reading-a-clear-win)): the lesson opens with its practice,
 step 1, before any step to read; the steps to look at come after it, then "do it for real". The
-first page's key says "Try it right away". The order rule above still holds (nothing is done for
-real before the practice). `lessons:check` accepts the flag only with a `practice.yaml` whose
+first page's key says "Try it right away". The order rule above still holds (the task is not done
+for real before the practice). `lessons:check` accepts the flag only with a `practice.yaml` whose
 `try:` is on step 1 (rule `practice`, an error), and every language has the same. **A new lesson
 for the first level** (`npm run new-lesson` puts it there) that can practise on a look-alike
 screen opens this way; `new-lesson` reminds of it.
@@ -804,11 +810,14 @@ short tap there says "keep your finger on it a little longer", and a mouse click
 as it is. `start:` on a `type` task puts words in our field as the task begins, with a mistake to
 fix (`I am comign`).
 
-- **Practise what the step just taught, in its words.** The same buttons, the same order. One
-  screen per lesson, on the step that says "practise here"; then a step "do it for real". It is
-  the lesson's first `do` step: a `do` step before it is an error ([recipes](#recipes)), so a
-  lesson whose first steps all act practises the first of them (lesson 20: the store, on the step
-  that opens it) or none.
+- **Practise what the step just taught, in its words.** The same buttons, the same order, the
+  labels the step names. One screen per lesson, on the step it practises. In a `how-to` (one task)
+  that is the lesson's first `do` step: a `do` step before it is an error ([recipes](#recipes)),
+  and a step "do it for real" follows. In an `app-tour` or a `stay-safe` lesson it may be any `do`
+  step, and that same step is then done for real: lesson 16 practises its step 6, the switch that
+  stops AI training, on a `settings` screen (find the row among look-alikes, open it, switch it
+  off); lesson 20 practises its step 4, who made the extension. On such a later step the line
+  "Do this step in the … tab" follows the practice ([DESIGN.md](DESIGN.md#screens)).
 - **The end text hands over to the real task, as an order:** "Now do it for real: press
   **Open chatgpt.com**." Never as if it had happened already ("On your device the page now
   opens"): nothing happened on the learner's device yet. When the step names a web address, the end
@@ -979,7 +988,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | an Open key (a step's or the short version's) to a site that first shows a window about cookies (`meta.cookieWindows`), with no word in bold of the key to press there: in the step's text or warning (not only the folded tip), in a line of the short version (rule `first-visit`, [the first visit](#doing-it-on-the-same-device)) | |
 | a step to do that names a real web address without `open:`, or tells the learner to type into (or press) the address bar outside the Try it step; `open:` on a step that is not `do`, not a whole `https://` address, or a text that does not name the key, **Open gmail.com** (rule `open`, [same device](#doing-it-on-the-same-device)) | |
 | a number on a step picture that the text never says as "(n)" (or as a numbered list), a "(n)" in the text that is on no mark of the picture, or a drawing's numbers with a gap (1 and 3, no 2) ([numbers in pictures](#numbers-in-pictures)) | |
-| a Try it screen on a step that is not a `do` step; a `do` step before it; `practiceFirst: true` without a Try it on step 1 ([recipes](#recipes)) | a place word ("at the top", "viršuje") next to the address bar, the tabs or **Back** in a step for every device, the short version or a Try it task (rule `position`) |
+| a Try it screen on a step that is not a `do` step; a `do` step before it in a `how-to` (or `understand`, or no recipe; an `app-tour` or `stay-safe` lesson may practise any of its `do` steps); `practiceFirst: true` without a Try it on step 1 ([recipes](#recipes)) | a place word ("at the top", "viršuje") next to the address bar, the tabs or **Back** in a step for every device, the short version or a Try it task (rule `position`) |
 | the end text of a Try it (`done:`) that does not name the web address its step names ([hand over](#try-it-and-check-yourself)) | |
 | `explain:` without `alt`, with fewer than 2 or more than 4 `lines`, or with a picture that is not an SVG in `media/shared/` | a line of an explanation over 20 words, its alt text over 200 characters |
 | `explain:` that the default language has and a translation lacks (or the other way round), or with another drawing | |

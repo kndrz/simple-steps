@@ -232,8 +232,9 @@ async function main() {
   2. Write the steps: each has its kind (do, read, spot) and TODO placeholders.
      Pictures and clips go in ${media} (npm run capture can make them).
      Set its track (group:), level and skills (teaches:, uses:) in the front matter.
-     A lesson for the first level can open with a Try it: a practice.yaml with try: on step 1,
-     and practiceFirst: true (docs/LESSONS.md#recipes).
+     A Try it (practice.yaml) goes on the step it practises: in a how-to the first step to do,
+     in an app tour or a stay-safe lesson any of its steps to do. A lesson for the first level
+     can open with it: try: on step 1 and practiceFirst: true (docs/LESSONS.md#recipes).
   3. npm run lessons:check -- --lesson ${id}   until no errors are left
   4. npm run lesson:sheet -- ${id} --lang ${lang} --build   every step on a phone, light and dark
   5. Set status: review and open a pull request with the sheet (docs/LESSONS.md)`);

@@ -13,6 +13,7 @@ under the table) and how hard it is to undo. The maintainers can revisit any of 
 | 006 | 2026-12-16 | How every future lesson is made good, not only fixed one by one | **Step kinds and recipes**: every step is `do`, `read` or `spot` and the tick follows the kind; every lesson names one of four recipes; four layers before publishing (machine rules in the gate, a phone sheet in the pull request, an advisory review rubric, tests with real beginners). [Below](#006-step-kinds-and-recipes). | Short review council of two independent reviewers, 2 of 2 in favour of option A | Low for recipes (warnings only); medium for kinds (a script can map them back to a tick switch) |
 | 007 | 2026-12-16 | The Lithuanian site's own address | **`irasmoku.lt`** replaces `irasmoku.denaskinderis.lt` (still GitHub Pages, still hidden from search engines until launch). | Maintainer | Low: point `url` and the Pages domain back |
 | 008 | 2026-12-18 | Too much to read; a hook of trying and a sense of getting somewhere | **C: less reading first, Try it first where it is cheap**: one action in sight per step, the rest in one "Help" fold; a budget in letters per language; the Start key first on a lesson's page; "You can now: …" at the end, from `teaches:`; `practiceFirst:` piloted on lessons 5 and 22. [Below](#008-less-reading-a-clear-win). | Review council of three independent reviewers, 3 of 3 for option C | Low: the fold, the order and the flag are markup and one front-matter line; the budget is a hint |
+| 009 | 2026-12-19 | Where a Try it may sit when a lesson's steps to do are separate tasks | **A Try it on the step it practises**: in a `how-to` (one task) it stays before every step to do; in an `app-tour` or a `stay-safe` lesson (each step to do a task of its own) it may sit on any step to do and practises that step. [Below](#009-a-try-it-on-the-step-it-practises). | Maintainer (the review council was not available; reversible) | Low: one condition in `lessons:check`; the practices can move or go |
 
 ## 004: levels, topics and devices
 
@@ -169,3 +170,41 @@ whether cut tips survive inside the fold.
 **Undo.** Low. The fold and the order of a lesson's first page are markup; the budget is a hint
 until a language sets `textBudgetStrict`; `practiceFirst` is one front-matter line (lesson 22's
 practice can move back to step 6).
+
+## 009: a Try it on the step it practises
+
+Decided on 2026-12-19 by the maintainer; the review council was not available, and the choice is
+easy to undo. How to write with it: [LESSONS.md](../LESSONS.md#recipes) and
+[Try it](../LESSONS.md#try-it-and-check-yourself).
+
+**The problem.** Decision 006's order rule said: in a lesson with a Try it, no step to do comes
+before the practice, so nobody does the task for real before practising it. That fits a lesson
+that walks through one task (create an email address). It does not fit a lesson whose steps to do
+are each a task of their own. In the ChatGPT lesson the best thing to practise is the switch that
+stops AI training on your chats, step 6; steps 1 to 5 (open it, sign up, ask) are other tasks. The
+rule refused a practice there, and the extension lesson had to put its practice of "look at who
+made it" (step 4) on the step that opens the store (step 3). The recipe table even listed "its
+privacy settings, Try it" as the shape of an app tour.
+
+**What was picked.** The rule is about one task: nobody does a task for real before practising
+that task.
+
+- `how-to` (and `understand`, or a lesson without a recipe): one task from start to end. The Try
+  it stays on the first step to do; a step to do before it is an error. `practiceFirst:` still
+  needs the practice on step 1.
+- `app-tour` and `stay-safe`: every step to do is a task of its own. The Try it may sit on any
+  step to do, and it practises that step: its buttons, its words, its order. The same step is then
+  done for real, with its Open key or its text. Earlier steps to do are other tasks.
+- The rule counts along each device's own steps (`only:`), as the learner walks them.
+- On such a later step, the line "Do this step in the ChatGPT tab." moves from under the title to
+  the top of the step's text, after the practice ([DESIGN.md](../DESIGN.md#screens)).
+
+**Why not the other options.**
+
+- **Keep the rule and turn the earlier steps into steps to read.** Opening ChatGPT and asking a
+  question are real tasks; making them "read" steps would take away their tick and their Open key.
+- **Drop the rule.** A how-to would then let a learner create the account first and practise the
+  same thing afterwards.
+
+**Undo.** Low. One condition in `lessons:check` (`TASK_PER_STEP` in `src/lib/lesson-check.ts`); a
+practice that relies on it can move or go, and nothing is stored.
