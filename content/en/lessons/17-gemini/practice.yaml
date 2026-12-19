@@ -1,0 +1,89 @@
+# "Try it" for lesson 17 (docs/LESSONS.md, "Try it"): step 6, AI training on your chats.
+# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The rows the
+# step names (Settings, Gemini History, Chat content…, Turn off) use the same words as step 6. The
+# other rows look like real ones, but nobody checked their exact labels.
+try:
+  step: 6
+  screen: settings
+  words:
+    pages:
+      - id: menu
+        title: Menu
+        rows:
+          - id: new-chat
+            name: New chat
+            icon: message-circle
+          - id: chat-potatoes
+            name: What can I cook with potatoes?
+          - id: chat-plant
+            name: What plant is this?
+          - id: settings
+            name: Settings
+            icon: settings
+      - id: settings-menu
+        title: Settings
+        rows:
+          - id: history
+            name: Gemini History
+            icon: clock
+          - id: saved-info
+            name: Saved info
+            icon: file-text
+          - id: theme
+            name: Theme
+            icon: moon
+          - id: help
+            name: Help
+            icon: book-open
+      - id: history-page
+        title: Gemini History
+        rows:
+          - id: chat-content
+            name: Chat content including text & uploads
+            tick: true
+          - id: turn-off
+            name: Turn off
+            key: true
+          - id: delete
+            name: Delete
+            key: true
+  tasks:
+    - do: tap
+      target: settings
+      show: menu
+      ask: Press **Settings**.
+      wrong:
+        new-chat: That starts a new chat. Look for the line with a gear, **Settings**.
+      feedback:
+        right: A small menu opens.
+        again: Look for the line with a gear, **Settings**.
+        hint: It is the last line of the menu.
+    - do: tap
+      target: history
+      show: settings-menu
+      ask: Press **Gemini History**.
+      wrong:
+        saved-info: This is what you asked it to remember about you. **Gemini History** controls the training.
+      feedback:
+        right: Gemini History opens.
+        again: Look for the line with a clock, **Gemini History**.
+        hint: It is the first line, with a clock.
+    - do: tap
+      target: chat-content
+      show: history-page
+      ask: Remove the tick from **Chat content including text & uploads**.
+      feedback:
+        right: The tick is gone. Nothing changes until you press **Turn off**.
+        again: Press the line with the tick.
+        hint: Press the first line, with the tick.
+    - do: tap
+      target: turn-off
+      ask: Press **Turn off**.
+      wrong:
+        delete: That deletes the chats you had, and training stays on. Press **Turn off**.
+      feedback:
+        right: It is off. Your chats stay, but the AI no longer learns from them.
+        again: Press the key **Turn off**, under the line with the tick.
+        hint: It is the first of the two keys, **Turn off**.
+  done:
+    text: 'Training is off in the practice. Now do it for real in the Gemini tab: press **Settings**, **Gemini History**. Remove the tick and press **Turn off**.'
