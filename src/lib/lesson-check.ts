@@ -1235,7 +1235,8 @@ export function checkPageText(where: string, text: string, words: OpenWords | un
  * address bar shows it); `away:` stands only on a step to do; and a step to do that names a
  * message from another app (a text message, a notification: meta.appWords) says `away:`, so after
  * its text it says how to come back from an app if one opened. `away: none` (done on paper or by
- * hand) goes nowhere: no web address, no key, no other app in its text.
+ * hand) and `away: browser` (in the browser's own settings) go to no website: no web address and
+ * no key in their text.
  */
 function checkAway(step: Step, at: string, words: OpenWords | undefined, add: Add) {
   if (step.away && step.kind !== 'do') {
@@ -1249,12 +1250,12 @@ function checkAway(step: Step, at: string, words: OpenWords | undefined, add: Ad
     );
   }
   if (step.kind !== 'do') return;
-  if (step.away === 'none' && (step.open !== undefined || webAddresses(step.text).length)) {
+  if ((step.away === 'none' || step.away === 'browser') && (step.open !== undefined || webAddresses(step.text).length)) {
     add(
       'error',
       'come-back',
       at,
-      `away: none says the step is done on paper or by hand, but it ${step.open !== undefined ? 'has an Open key (open:)' : `names a web address (${webAddresses(step.text).join(', ')})`}: drop away: none, the step goes to that website`,
+      `away: ${step.away} says the step is done ${step.away === 'none' ? 'on paper or by hand' : "in the browser's own settings"}, but it ${step.open !== undefined ? 'has an Open key (open:)' : `names a web address (${webAddresses(step.text).join(', ')})`}: drop away: ${step.away}, the step goes to that website`,
     );
   }
   const app = (words?.app ?? []).map(wordPattern);

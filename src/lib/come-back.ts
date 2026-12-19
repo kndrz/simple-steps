@@ -54,10 +54,11 @@ export interface AwayStep {
   kind: string;
   text: string;
   /**
-   * In another app (`true`), on the site with a notice of another app to read (`notice`), or away
-   * from any screen, on paper or by hand (`none`: it goes nowhere).
+   * In another app (`true`), on the site with a notice of another app to read (`notice`), away
+   * from any screen, on paper or by hand (`none`: it goes nowhere), or in the browser's own menu
+   * or settings, from any tab (`browser`: not in the site's tab).
    */
-  away?: boolean | 'notice' | 'none';
+  away?: boolean | 'notice' | 'none' | 'browser';
   /** The step's "Open gmail.com" key (src/lib/open-link.ts): it opens a real website in a new tab. */
   open?: unknown;
   image?: { src: string };
@@ -71,7 +72,7 @@ export function isOwnMedia(src: string): boolean {
 
 /** Does this step send the learner to another website or app? */
 export function goesAway(step: AwayStep): boolean {
-  if (step.kind !== 'do' || step.away === 'none') return false;
+  if (step.kind !== 'do' || step.away === 'none' || step.away === 'browser') return false;
   if (step.away) return true;
   if (webAddresses(step.text).length) return true;
   const media = step.image?.src ?? step.video?.mp4 ?? step.video?.webm ?? step.video?.poster;
@@ -120,8 +121,10 @@ export interface StepWayBack {
  * - from there on, every step to do that is not on this website (goesAway: a picture of the site,
  *   another site or an app) goes on in the opened tab: `site`, the name of the key's site, and
  *   `url`, the key's address (when it is one);
- * - the site's part is over at the first step to do on this website again (its own picture, a Try
- *   it screen): no line from there until the next "Open …" key;
+ * - the site's part is over at the first step to do on this website again (its own picture, or
+ *   none: a Try it screen), or in the browser's own settings (`away: browser`): no line from there
+ *   until the next "Open …" key. A Try it on a step that shows the site (decision 009) keeps it:
+ *   the practice comes first, then that step is done in the site's tab (src/scripts/try-it.ts);
  * - a step with `away: true` is in another app: `app` only, wherever it stands (the site's part goes
  *   on after it); with `away: notice` it is in the site's tab with a notice of another app: `site`
  *   (inside the site's part) and `app`;
@@ -168,6 +171,7 @@ export function unplacedSteps(steps: readonly AwayStep[], tryStep?: number): num
       onSite = true;
       return;
     }
+    if (s.away === 'browser') onSite = false;
     if (s.kind !== 'do' || s.away) return;
     const shown = s.image !== undefined || s.video !== undefined || webAddresses(s.text).length > 0;
     if (onSite && !shown && tryStep !== i + 1) out.push(i + 1);

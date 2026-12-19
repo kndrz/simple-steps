@@ -56,6 +56,11 @@ describe('which step sends the learner away', () => {
     expect(comeBackStep([paper, step({ image: { src: 'media/shared/phone/paste.svg' } })])).toBe(2);
   });
 
+  it("away: browser, in the browser's own settings from any tab: never away, whatever its drawing shows", () => {
+    expect(goesAway(step({ image: { src: 'media/shared/browser/ai-off.svg' }, away: 'browser' }))).toBe(false);
+    expect(goesAway(step({ image: { src: 'media/shared/browser/ai-off.svg' } }))).toBe(true);
+  });
+
   it('the card goes on the first step that sends the learner away; never in the lesson that teaches the way back', () => {
     const steps = [
       step({ image: { src: 'media/en/02-save-progress/2.webp' } }),

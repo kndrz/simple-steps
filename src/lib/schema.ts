@@ -305,9 +305,12 @@ export const stepSchema = z.object({
    * says how to switch to the site's tab. Both count for the come-back card, like a step whose text
    * or picture is not of this website. `none`: the step is done away from any screen, on paper or
    * by hand (write a password down, clean a label): the learner stays with
-   * the lesson, so no card and no line about tabs or apps, whatever its drawing shows.
+   * the lesson, so no card and no line about tabs or apps, whatever its drawing shows. `browser`:
+   * the step is done in the browser's own menu or settings, which any tab opens (this lesson's
+   * too), not in the tab an "Open …" key opened: no card and no "Do this step in the … tab" line,
+   * and the site's steps end there.
    */
-  away: z.union([z.literal(true), z.literal('notice'), z.literal('none')]).optional(),
+  away: z.union([z.literal(true), z.literal('notice'), z.literal('none'), z.literal('browser')]).optional(),
   /**
    * The real website this step sends the learner to: the player shows a big key, "Open gmail.com",
    * that opens it in a new tab, so the lesson keeps its own tab (src/lib/open-link.ts, docs/LESSONS.md
