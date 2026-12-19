@@ -81,7 +81,10 @@ It writes where the rings, arrows and numbers are to `capture/picture-marks.json
 bigger window around them ([DESIGN.md](DESIGN.md), "Player"). The same goes for a picture made by
 hand. A unit test fails while a picture is missing from the file, and while the file still holds
 one that is gone (a replaced or deleted picture: `npm run marks` drops it); a wrong find can be
-fixed in the file by hand (x, y, width, height in pixels).
+fixed in the file by hand (x, y, width, height in pixels). It also fails when the same step picture
+has a different number of marks in two languages: the site's own amber step circle, for one, can
+pass for a number. Look at the sheet (`-- --sheet`) and delete the wrong box by hand (`--again`
+would find it again).
 
 **We never write words on a picture or a clip.** Marks are rings, arrows and numbers, so the same
 script makes the pictures of every language; what to press is said in the step text and the

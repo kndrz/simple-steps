@@ -37,7 +37,9 @@ forks should read **Changed** and **Removed** before pulling).
   neat, your own case, in the notice). Level 3 is „DI naujokams“ / "New to AI". Drawings redrawn
   as the learner finds the screen: copilot.com, switches still on, boxes ticked, numbers in
   pressing order, new `safety/save-number.svg` and `chatgpt/phone-plus-camera.svg`; lessons 0 and
-  2 re-captured. Changed EN `lessons.offNote`. Forks: list the cookie keys your visitors see in
+  2 re-captured; a unit test now fails when one step picture has a different number of marks in
+  two languages (`npm run marks` once took the site's amber step circle for a number). Changed EN
+  `lessons.offNote`. Forks: list the cookie keys your visitors see in
   `meta.cookieWindows` (empty turns the rule off), set `textBudgetStrict` to `"true"` once your
   steps fit, run `npm run lessons:check`. Board: `docs/review/clear-r2.webp`.
 - **Try it on five more lessons.** A look-alike screen on the first step to do of lesson 1

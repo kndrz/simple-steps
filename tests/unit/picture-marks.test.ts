@@ -73,6 +73,22 @@ describe(MARKS_FILE, () => {
     expect(leftovers, FIX).toEqual([]);
   });
 
+  it('a step picture has as many marks in every language (a capture marks the same things; a different count is a wrong find)', () => {
+    // npm run marks once took the amber step circle of the site's own progress row for a number
+    // (en 00-how-to-use/6, 2026-12-19): the phone window then shrank that picture's marks below 24px.
+    const counts = new Map<string, Map<string, number>>();
+    for (const p of Object.values(marks)) {
+      const [, lang, step] = p.file.match(/^media\/([^/]+)\/(.+)$/) ?? [];
+      if (!lang || !step || lang === 'shared') continue;
+      if (!counts.has(step)) counts.set(step, new Map());
+      counts.get(step)!.set(lang, p.marks.length);
+    }
+    const differ = [...counts]
+      .filter(([, by]) => new Set(by.values()).size > 1)
+      .map(([step, by]) => `${step} ${JSON.stringify(Object.fromEntries(by))}`);
+    expect(differ, `look with npm run marks -- --sheet .cache/marks.png, then fix the wrong entry in ${MARKS_FILE} by hand`).toEqual([]);
+  });
+
   it('every mark lies inside its picture, and every window holds all its marks', () => {
     for (const p of Object.values(marks)) {
       const [width, height] = p.size;
