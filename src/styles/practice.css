@@ -388,6 +388,10 @@
 }
 .try-screen .try-settings-head .try-page-title {
   margin: 0;
+  /* Beside Back, with text twice as big on a phone, even "Menu" is wider than the room left: the
+     title breaks a word it cannot fit, as the rows do (.try-part), instead of sticking out. */
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .try-row {
   width: 100%;
