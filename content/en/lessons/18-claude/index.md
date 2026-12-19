@@ -2,6 +2,15 @@
 # Facts checked 2026-12-14 on Anthropic's help pages (not learner text):
 # - A phone number is required for every new account: a six-digit code by text message, "Verify code",
 #   the number cannot be changed later: https://support.claude.com/en/articles/8287232
+# - Email sign-in (read by curl 2026-12-19): type the address, "Continue with email"; an email with the
+#   subject "Secure link to log in to Claude.ai" brings a login link; opened on another device, the link
+#   shows a code to type on the first one; or "Continue with Google":
+#   https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account
+# - Cookie window (short version line 1, step 1): claude.ai sets a consent cookie
+#   (anthropic-consent-preferences) beside analytics and marketing cookies, so an EU visitor is asked
+#   first: https://privacy.claude.com/en/articles/10023541-what-cookies-does-anthropic-use (read
+#   2026-12-19). The window's buttons were not read on a real screen, so the lesson names none.
+#   Translating: drop the line where no such window shows.
 # - 18 or older: https://support.claude.com/en/articles/15171100-age-assurance-on-claude
 # - Voice mode on every plan, the free one included: on the web a sound wave symbol in the lower right
 #   corner of the chat window and "Stop"; in the phone app the sound wave symbol next to the microphone;
@@ -48,7 +57,7 @@ teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
 reviewed: 2026-12-14
 short:
-  - Claude is an AI app from the company Anthropic. It is free with an account. Press **Open claude.ai** below.
+  - Claude is an AI app from the company Anthropic, free with an account. Press **Open claude.ai** below. A window about cookies opens first? Reject the optional ones.
   - To sign up you need an email address and a mobile phone for a code. You must be 18 or older.
   - Ask in plain words. Type, speak (the button with sound waves) or add a photo (the plus sign).
   - 'Switch off AI training on your chats: **Settings**, **Privacy**, **Help improve our AI models**.'
@@ -72,7 +81,7 @@ steps:
     text: |
       Claude is an AI app from the company Anthropic. You ask in plain words, and it answers in writing or aloud.
 
-      Press **Open claude.ai**: Claude opens in a new tab.
+      Press **Open claude.ai**: Claude opens in a new tab. A window about cookies opens first? Reject the optional ones.
     image:
       src: media/shared/claude/open.svg
       alt: 'A browser window. The address bar at the top shows claude.ai and is circled. Under it is the Claude sign-in page: a button for an account you have, a field for an email address and a dark button.'
@@ -81,16 +90,16 @@ steps:
     kind: do
     away: notice
     text: |
-      Type your email address, or choose a Google account.
+      Type your email address and press the dark button under it. In your mail, open the email with the login link and press the link.
 
-      Type your mobile phone number. A code comes by text message. On this phone, read it in the notice, without opening the message. Type the code and press **Verify code**.
+      Then type your mobile number and the code that comes by text message. Press **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
       alt: The Claude sign-in page. The button for an account you already have and, under it, the field for an email address are circled together.
     tip: |
-      Claude does not answer without an account. The account is free, but you must be 18 or older. In between, do what the screens ask. The code has six digits.
+      The dark button says **Continue with email**. The email's subject is “Secure link to log in to Claude.ai”. Have a Google account? You can press **Continue with Google** instead. Opened the email on another device? The link shows a code: type it where you are signing up.
 
-      No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that offer.
+      Text message code (six digits) on this phone? Read it in the notification at the top of the screen, without opening the message. The account is free, but you must be 18 or older. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it.
     warning: The number cannot be changed later, so use your own.
   - title: Ask your first question
     kind: do
@@ -127,7 +136,7 @@ steps:
       src: media/shared/claude/plus.svg
       alt: The Claude page with the menu of the plus sign open under the text field. 1 is the plus sign in its lower left corner. 2 is the first line of the menu, with a paper clip.
     tip: 'Claude can look at a plant, a broken part, a letter or an error on a screen. In the phone app, press the plus sign, then **Camera** or **Photos**. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
-    warning: Before you send it, cover names, addresses and document numbers that Claude does not need.
+    warning: Before you take the photo, cover names, addresses and document numbers that are not needed.
   - title: Switch off training on your chats
     kind: do
     text: |
@@ -142,9 +151,9 @@ steps:
   - title: Use a temporary chat for private matters
     kind: do
     text: |
-      On a phone, first open the menu. At the top of the side menu, press the plus sign, then the ghost sign (1). A black border and the words **Incognito chat** (2) appear.
+      On a phone, open the menu. At its top, press the plus sign. Then press the ghost sign (1) at the top right of the screen. A black border and **Incognito chat** (2) appear.
 
-      Ask as usual. To finish, press the **x** (3).
+      To finish, press the **x** (3): the chat is gone.
     image:
       src: media/shared/claude/temporary.svg
       alt: 'Two Claude pages with an arrow between them. First, 1 is the ghost sign at the top right, circled. Then the chat has a black border: 2 is a label at the top left, 3 is the x at the top right.'
@@ -160,13 +169,13 @@ steps:
         - Anthropic still keeps its own copy for 30 days.
         - So nothing goes into your folder, but it is not a secret.
     tip: Claude calls its temporary chat an incognito chat. It is not saved in your list of chats, and it is not used for training. Anthropic still keeps it for 30 days.
-    warning: 'Incognito does not mean secret: do not type passwords, bank codes or ID numbers here either.'
+    warning: 'Incognito does not mean secret: do not type passwords or codes here either.'
   - title: Delete chats you no longer need
     kind: do
     text: |
       On a phone, first open the side menu: the button at the top left.
 
-      Next to the chat, press the three dots (**⋮**) (1), then **Delete** (2), and **Delete** again. On a computer, the dots show when the mouse is on the chat.
+      Next to the chat, press the three dots (**⋮**) (1), then **Delete** (2), and **Delete** again. On a computer, the dots appear when you move the mouse over the chat.
     image:
       src: media/shared/claude/delete.svg
       alt: The list of chats in the side menu of Claude. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu; it is circled.

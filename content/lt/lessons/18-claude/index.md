@@ -2,6 +2,14 @@
 # Facts checked 2026-12-14 on Anthropic's help pages (not learner text):
 # - A phone number is required for every new account: a six-digit code by text message, "Verify code",
 #   the number cannot be changed later: https://support.claude.com/en/articles/8287232
+# - Email sign-in (read by curl 2026-12-19): type the address, "Continue with email"; an email with the
+#   subject "Secure link to log in to Claude.ai" brings a login link; opened on another device, the link
+#   shows a code to type on the first one; or "Continue with Google":
+#   https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account
+# - Cookie window (short version line 1, step 1): claude.ai sets a consent cookie
+#   (anthropic-consent-preferences) beside analytics and marketing cookies, so an EU visitor is asked
+#   first: https://privacy.claude.com/en/articles/10023541-what-cookies-does-anthropic-use (read
+#   2026-12-19). The window's buttons were not read on a real screen, so the lesson names none.
 # - 18 or older: https://support.claude.com/en/articles/15171100-age-assurance-on-claude
 # - Voice mode on every plan, the free one included: on the web a sound wave symbol in the lower right
 #   corner of the chat window and "Stop"; in the phone app the sound wave symbol next to the microphone;
@@ -44,7 +52,7 @@ teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
 reviewed: 2026-12-14
 short:
-  - „Claude“ – bendrovės „Anthropic“ DI programėlė. Su paskyra ji nemokama. Žemiau paspauskite **Atidaryti claude.ai**.
+  - „Claude“ – bendrovės „Anthropic“ DI programėlė, su paskyra nemokama. Žemiau paspauskite **Atidaryti claude.ai**. Pirmiausia atsivėrė langas apie slapukus? Atmeskite nebūtinus.
   - Registracijai reikia el. pašto adreso ir mobiliojo telefono kodui gauti. Turite būti bent 18 metų.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (mygtukas su garso bangomis) arba pridėkite nuotrauką (pliuso ženklas).
   - 'Išjunkite DI mokymą iš savo pokalbių: nustatymai (**Settings**), privatumas (**Privacy**), DI mokymo jungiklis (**Help improve our AI models**).'
@@ -68,7 +76,7 @@ steps:
     text: |
       „Claude“ – bendrovės „Anthropic“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
 
-      Paspauskite **Atidaryti claude.ai**: „Claude“ atsivers naujame skirtuke.
+      Paspauskite **Atidaryti claude.ai**: „Claude“ atsivers naujame skirtuke. Pirmiausia atsivėrė langas apie slapukus? Atmeskite nebūtinus.
     image:
       src: media/shared/claude/open.svg
       alt: 'Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta claude.ai. Po ja – „Claude“ prisijungimo puslapis: mygtukas jau turimai paskyrai, laukelis el. pašto adresui ir tamsus mygtukas.'
@@ -77,17 +85,17 @@ steps:
     kind: do
     away: notice
     text: |
-      Įrašykite el. pašto adresą arba pasirinkite „Google“ paskyrą.
+      Įrašykite el. pašto adresą ir paspauskite tamsų mygtuką po juo. Pašte atidarykite laišką su prisijungimo nuoroda ir paspauskite ją.
 
-      Įrašykite mobiliojo telefono numerį. SMS žinute ateis kodas. Šiame telefone jį perskaitykite pranešime, žinutės neatidarę. Įrašykite kodą ir paspauskite **Verify code**.
+      Tada įrašykite mobiliojo telefono numerį ir SMS žinute gautą kodą. Paspauskite **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
       alt: „Claude“ prisijungimo puslapis. Kartu apibrėžti mygtukas jau turimai paskyrai ir po juo esantis laukelis el. pašto adresui.
     tip: |
-      Be paskyros „Claude“ neatsako. Paskyra nemokama, bet turite būti bent 18 metų. Tarp šių žingsnių darykite, ką prašo ekranas. Kodas susideda iš šešių skaitmenų.
+      Tamsus mygtukas vadinasi **Continue with email**, laiško tema – „Secure link to log in to Claude.ai“. Turite „Google“ paskyrą? Vietoj el. pašto galite paspausti **Continue with Google**. Laišką atidarėte kitame įrenginyje? Nuoroda parodys kodą: įrašykite jį ten, kur registruojatės.
 
-      Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.
-    warning: Numerio vėliau pakeisti negalima, todėl nurodykite savo.
+      SMS kodas (šeši skaitmenys) atėjo į šį telefoną? Perskaitykite jį pranešime ekrano viršuje, žinutės neatidarę. Paskyra nemokama, bet turite būti bent 18 metų. Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia.
+    warning: 'Numerio vėliau pakeisti negalima: nurodykite savo.'
   - title: Užduokite pirmąjį klausimą
     kind: do
     text: |
@@ -123,7 +131,7 @@ steps:
       src: media/shared/claude/plus.svg
       alt: „Claude“ puslapis, po teksto laukeliu atidarytas pliuso ženklo meniu. 1 – pliuso ženklas laukelio apatiniame kairiajame kampe. 2 – pirmoji meniu eilutė su sąvaržėle.
     tip: '„Claude“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Telefono programėlėje po pliuso ženklo pasirinkite kamerą (**Camera**) arba nuotraukas (**Photos**). Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
-    warning: Prieš siųsdami uždenkite vardus, adresus ir dokumentų numerius, kurių „Claude“ nereikia.
+    warning: Prieš fotografuodami uždenkite vardus, adresus ir dokumentų numerius, kurių nereikia.
   - title: Išjunkite DI mokymą iš savo pokalbių
     kind: do
     text: |
@@ -138,9 +146,9 @@ steps:
   - title: Asmeniškiems dalykams – laikinas pokalbis
     kind: do
     text: |
-      Telefone pirmiausia atverkite meniu. Jo viršuje paspauskite pliuso ženklą, tada vaiduoklio ženklą (1). Atsiras juodas rėmelis ir užrašas **Incognito chat** (2).
+      Telefone atverkite meniu. Jo viršuje paspauskite pliuso ženklą. Tada ekrano viršuje dešinėje paspauskite vaiduoklio ženklą (1): atsiras juodas rėmelis ir užrašas **Incognito chat** (2).
 
-      Klauskite kaip įprastai. Baigę paspauskite **x** (3).
+      Baigę paspauskite **x** (3): pokalbis dings.
     image:
       src: media/shared/claude/temporary.svg
       alt: 'Du „Claude“ puslapiai, tarp jų rodyklė. Pirmajame 1 – apibrėžtas vaiduoklio ženklas viršuje dešinėje. Antrajame pokalbis apvestas juodu rėmeliu: 2 – užrašas viršuje kairėje, 3 – x viršuje dešinėje.'
@@ -156,7 +164,7 @@ steps:
         - „Anthropic“ savo kopiją vis tiek laiko 30 dienų.
         - Taigi į jūsų aplanką nepatenka nieko, bet paslaptis tai nėra.
     tip: Laikiną pokalbį „Claude“ vadina inkognito pokalbiu. Jis neišsaugomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti. „Anthropic“ jį vis tiek laiko 30 dienų.
-    warning: 'Inkognito nereiškia slaptas: slaptažodžių, banko kodų ir asmens kodo čia irgi nerašykite.'
+    warning: 'Inkognito nereiškia slaptas: slaptažodžių ir kodų čia irgi nerašykite.'
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
