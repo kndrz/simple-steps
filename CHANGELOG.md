@@ -23,6 +23,17 @@ forks should read **Changed** and **Removed** before pulling).
   like the step ("Ir aš moku · 8/8 …"). New strings `wayBack.site.*`; changed `wayBack.tab.*`,
   `wayBack.app.label`, `wayBack.how.*` (renumbered like the drawings). Forks: translate them, add
   `name:` where your site's tab shows another name than the address, and run `npm run lessons:check`.
+- **Try it on five more lessons.** A look-alike screen on the first step to do of lesson 1
+  (Google's sign-in page: **Create account**, then **For my personal use**), lesson 3 (a password
+  from words, then the capital letter and number a site asks for), lesson 4 (open Phone, then
+  choose the bank's real number: the back of the card, not a message or a caller), lesson 6 (open
+  the camera, then cover your ID, account and card numbers first) and lesson 20 (a store with two
+  look-alike translators: add the one its maker offers). Real lessons now use the phone's home
+  screen and the store too. Practice items (links, results, apps, rows, answers) refuse keys of
+  their own: in a one-line YAML item a comma ended the text without a word (`{ text: Yes, the card,
+  right: true }` showed "Yes"). A new e2e test answers every practice with a finger at 360px, each
+  wrong answer first. Forks: translate the five new `practice.yaml` files (or delete them: the
+  steps work without) and run `npm run i18n:status`.
 - **Less to read, a clear win (council 2026-12-18, decision 008).** A step shows one action: its
   title, picture, text, Open key, warning and "I did it, next". The tip, both ways between the tabs
   in full, "If you opened another app" and "Show me how to switch tabs" wait in one fold after the
