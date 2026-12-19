@@ -43,9 +43,9 @@ steps:
     kind: do
     away: none
     text: |
-      Before you take the photo, cover what AI does not need to know. That is your ID number, your own bank account number and your card number.
+      Before you take the photo, cover what AI does not need to know. That is your ID number, your own bank account number and card number.
 
-      A slip of paper on top of those lines is enough.
+      A slip of paper on those lines is enough.
     image:
       src: media/shared/ai/cover-data.svg
       alt: A letter with two lines covered by dark strips.
@@ -66,13 +66,16 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**, or open your AI app as in [the first question lesson](lesson:05-first-ai-question). Next to the text field, press the plus sign (**+**) (1). Then press **Add photos & files** (2), the line with a paper clip.
+      Press **Open chatgpt.com**. Next to the text field, press the plus sign (**+**) (1). Then press **Add photos & files** (2), the line with a paper clip.
 
       Your phone may ask where from: choose your photos, then the photo you have just taken.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the line with a paper clip in its open menu.'
-    tip: A computer does not have this photo, your phone does. In a phone's browser you can add it without an account. The ChatGPT app may ask you to log in. For that you need [an email address](lesson:01-email).
+    tip: |
+      A computer does not have this photo, your phone does. In a phone's browser you can add it without an account.
+
+      You can also open your own AI app, as in [the first question lesson](lesson:05-first-ai-question). The ChatGPT app may ask you to log in. For that you need [an email address](lesson:01-email).
   - title: Ask what the letter wants
     kind: do
     text: |
