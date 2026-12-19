@@ -23,6 +23,12 @@
   margin: 0;
   font-size: var(--t-h2);
 }
+/* Phones and tablets: under the step's title, never bigger than it (the title is 26 to 34px there). */
+@media (max-width: 61.99em) {
+  .try-title {
+    font-size: var(--t-h3);
+  }
+}
 .try-title .icon {
   margin-inline-end: 0.4em;
   vertical-align: -0.15em;

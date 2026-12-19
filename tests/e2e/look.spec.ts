@@ -193,16 +193,21 @@ test("not found: besides home, the lessons' list one press away", async ({ page 
   await expect(page.locator('main .not-found-ways a[href$="/lessons/"]')).toHaveCount(1);
 });
 
-test('a Try it step on a laptop: the lesson\'s name and "Step 1 of n" share a row over the practice', async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+/** The first built step with a "Try it" practice (found in dist/, so a fork's lessons count), or undefined. */
+function tryItStep(): string | undefined {
   const lessons = existsSync('dist/lessons') ? readdirSync('dist/lessons') : [];
-  const path = lessons
+  return lessons
     .flatMap((id) =>
       readdirSync(`dist/lessons/${id}`)
         .filter((n) => /^\d+$/.test(n))
         .map((n) => `lessons/${id}/${n}/`),
     )
     .find((p) => /class="player has-media has-try/.test(readFileSync(`dist/${p}index.html`, 'utf8')));
+}
+
+test('a Try it step on a laptop: the lesson\'s name and "Step 1 of n" share a row over the practice', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const path = tryItStep();
   test.skip(!path, 'no Try it step');
   await page.setViewportSize(LAPTOP);
   await page.goto(path!);
@@ -211,6 +216,20 @@ test('a Try it step on a laptop: the lesson\'s name and "Step 1 of n" share a ro
   const screen = await box(page, '.player-try');
   expect(Math.abs(name.y + name.height - (count.y + count.height)), 'on one row').toBeLessThan(8);
   expect(count.x + count.width, 'the count ends where the practice ends').toBeLessThanOrEqual(screen.x + screen.width + 2);
+});
+
+test("a Try it step on a phone: its heading is smaller than the step's title", async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const path = tryItStep();
+  test.skip(!path, 'no Try it step');
+  await page.setViewportSize(PHONE);
+  await page.goto(path!);
+  const size = (selector: string) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
+  expect(await size('.try-title')).toBeLessThan(await size('.player-head h1'));
 });
 
 test('lists of lessons on a laptop: the cards two by two, in the walking order row by row', async ({ page }, info) => {

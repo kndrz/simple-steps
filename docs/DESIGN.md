@@ -569,7 +569,7 @@ first: "No, keep" comes first, "Yes, remove" is the only red-outlined key on the
 **Print:** each step with a box to tick by pen, the picture and the tips, black on white.
 
 **Try it** (on one `do` step, right under its title where the picture goes, `practice.yaml`): the heading "Try it" with a pointing hand
-and "Task 1 of 3" on one row, then the task (what to do, in bold weight) **above** the screen, so
+(25px below 992px, so never bigger than the step's title above it) and "Task 1 of 3" on one row, then the task (what to do, in bold weight) **above** the screen, so
 it is read first and the top of the screen is still on a phone's first screen. The one line about
 the practice comes under the screen. The screen is ours: a browser window or a phone in a plain ink frame, its parts
 drawn like the app they stand for (thin outlines, pill-shaped fields, underlined blue result
