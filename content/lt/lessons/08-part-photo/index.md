@@ -19,7 +19,10 @@ uses: [ask-ai]
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - In a phone's browser photos can be added before signing in (https://help.openai.com/en/articles/8400551, read 2026-12-15).
 # Pictures of the AI app (steps 2-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
-# Real screenshots are an option: capture/manual/08-part-photo.md. Write the button names of steps 2-3 in bold once they are seen on a real screen.
+# Real screenshots are an option: capture/manual/08-part-photo.md.
+# - Step 2's menu line in Lithuanian, "Pridėti nuotraukų ir failų": the Lithuanian message catalog chatgpt.com loads
+#   (lt.*.json, id chatgptConversations.composer.addPhotosAndFiles, read 2026-12-19). Step 3's camera menu is the
+#   phone's own and differs per phone: it is named by its look.
 short:
   - Telefone atsidarykite DI programėlę, pavyzdžiui, ChatGPT, ir paspauskite fotoaparato arba pliuso ženklą.
   - Ryškiai nufotografuokite detalę, jos etiketę arba klaidos kodą ekranėlyje.
@@ -50,25 +53,29 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
+      Paspauskite **Atidaryti chatgpt.com**.
 
-      Šalia teksto laukelio paspauskite pliuso ženklą **+** (1). Virš laukelio atsivers meniu. Paspauskite pirmąją jo eilutę – su sąvaržėle (2).
+      Šalia teksto laukelio paspauskite pliuso ženklą **+** (1). Virš laukelio atsivers meniu. Paspauskite pirmąją jo eilutę, **Pridėti nuotraukų ir failų**, su sąvaržėle (2).
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – atidaryto meniu eilutė su sąvaržėle.'
-    tip: Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
+    tip: |
+      Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
+
+      Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
   - title: Nufotografuokite
     kind: do
     text: |
       Paspaudėte eilutę su sąvaržėle (1). Dabar telefonas klausia, kuo naudotis: pasirinkite fotoaparatą (2). Jis gali dar paklausti, ar leisti naudotis fotoaparatu. Leiskite.
 
       Nufotografuokite lentelę, detalę arba ekranėlį ir patvirtinkite nuotrauką.
-
-      Nuotrauką jau turite? Tada vietoj fotoaparato pasirinkite nuotraukų galeriją.
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: Du telefonai su „ChatGPT“ (chatgpt.com). Kairėje virš pliuso ženklo atsidaręs meniu, 1 žymi pirmąją jo eilutę su sąvaržėle. Dešinėje – paties telefono meniu, 2 žymi eilutę su fotoaparatu.
-    tip: Kompiuteryje? Nufotografuokite telefonu ir šiuos žingsnius darykite telefone. Nuotrauka jau kompiuteryje? Atsivers failų langas – pasirinkite ją jame.
+    tip: |
+      Nuotrauką jau turite? Tada vietoj fotoaparato pasirinkite nuotraukų galeriją.
+
+      Kompiuteryje? Nufotografuokite telefonu ir šiuos žingsnius darykite telefone. Nuotrauka jau kompiuteryje? Atsivers failų langas – pasirinkite ją jame.
   - title: Parašykite klausimą
     kind: do
     text: |
@@ -76,7 +83,7 @@ steps:
 
       Pridėkite, ką žinote: markę, modelį, pagaminimo metus. Pavyzdžiui: **Skalbyklė, 2018 metų, ekranėlyje rodo E21.**
 
-      Paspauskite siuntimo mygtuką (2) – rodyklę šalia teksto laukelio.
+      Paspauskite siuntimo mygtuką su rodykle (2).
     image:
       src: media/shared/chatgpt/phone-photo-question.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: nuotrauka teksto laukelyje, po ja klausimas (1) ir apvalus siuntimo mygtukas su rodykle (2). Mikrofono ženklas – jo kairėje.'

@@ -49,25 +49,29 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**, or open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
+      Press **Open chatgpt.com**.
 
       Next to the text field, press the plus sign **+** (1). A menu opens above the field. Press its first line, **Add photos & files**, with a paper clip (2).
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the line with a paper clip in its open menu.'
-    tip: In a phone's browser you can add a photo even without an account. For free you can add only a few photos a day.
+    tip: |
+      You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
+
+      In a phone's browser you can add a photo even without an account. For free you can add only a few photos a day.
   - title: Take the photo
     kind: do
     text: |
       You pressed the line with a paper clip (1). Now your phone asks what to use: choose the camera (2). It may also ask if the camera may be used. Allow it.
 
       Take a photo of the label, the part or the display, and confirm the photo.
-
-      You already have a photo? Then choose the photo gallery instead of the camera.
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: 'Two phones with ChatGPT at chatgpt.com. Left: the menu over the plus sign is open, and 1 marks its first line, with a paper clip. Right: the phone''s own menu, and 2 marks the line with a camera.'
-    tip: 'On a computer? Take the photo with your phone and do these steps on the phone. The photo is already on the computer? A file window opens: choose it there.'
+    tip: |
+      You already have a photo? Then choose the photo gallery instead of the camera.
+
+      On a computer? Take the photo with your phone and do these steps on the phone. The photo is already on the computer? A file window opens: choose it there.
   - title: Write your question
     kind: do
     text: |
@@ -75,7 +79,7 @@ steps:
 
       Add what you know: the make, the model, the year. For example: **Washing machine from 2018, the display shows E21.**
 
-      Press the send key (2), the arrow next to the text field.
+      Press the send key with the arrow (2).
     image:
       src: media/shared/chatgpt/phone-photo-question.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send key with the arrow (2). The microphone sign is on its left.'
@@ -97,7 +101,7 @@ steps:
     kind: do
     away: none
     text: |
-      AI can be wrong. It can confuse two similar parts, or write a part number that does not exist.
+      AI can be wrong: it can confuse similar parts or write a number that does not exist.
 
       Before you order a part, check its number in the maker's catalogue or ask the seller.
     image:
