@@ -44,10 +44,12 @@ async function axe(page: Page) {
 }
 
 /**
- * axe on the practice as the learner sees it while using it: its screen scrolled into view. At the
- * first scroll position a drawn key may sit half under the sticky Back / Next on a phone, and axe
- * then calls it too small for where it happens to be, not for what it is (round 2 of the look: a
- * smaller Try it heading moved lesson 1's practice up 35px and its "Next" peeked out under Back).
+ * axe on the practice with its screen scrolled to the top of the window. With the first screen as
+ * the page opens and wherever the page stands after each press (the learner's own scrolling, the
+ * script's), it is checked in the places a learner sees it: a drawn key half under the sticky
+ * Back / Next is too small to press (WCAG 2.5.8). src/scripts/fit.ts moves the practice down on the
+ * first screen until the keys' edge falls between two keys; the script scrolls what it asks about
+ * or puts the focus on clear of them.
  */
 async function axeInView(page: Page) {
   await tryBlock(page).evaluate((el) => el.scrollIntoView({ block: 'start' }));
@@ -276,10 +278,11 @@ for (const path of tries) {
     });
 
     for (const colorScheme of ['light', 'dark'] as const) {
-      test(`axe (${colorScheme}): at the start, after a wrong press with the hint, at the end`, async ({ page }) => {
+      test(`axe (${colorScheme}): on the first screen, at the start, after a wrong press with the hint, at the end`, async ({ page }) => {
         await page.emulateMedia({ colorScheme });
         await page.goto(path);
         await ready(page);
+        expect(await axe(page), 'the first screen, as the page opens').toEqual([]);
         expect(await axeInView(page)).toEqual([]);
         const tasks = await tasksOf(page);
         const tap = tasks.findIndex((task) => task.do === 'tap');
@@ -288,11 +291,12 @@ for (const path of tries) {
           const wrong = (await wrongParts(page, tasks[tap]!))[0];
           if (wrong) await part(page, wrong).click();
           await page.getByRole('button', { name: t('practice.hint') }).click();
-          expect(await axeInView(page)).toEqual([]);
+          expect(await axe(page), 'after the hint, where the page stands').toEqual([]);
         }
         await doFirst(page, tasks.slice(Math.max(tap, 0)), tasks.length);
         await expect(page.getByRole('button', { name: t('practice.restart') })).toBeVisible();
-        expect(await axeInView(page)).toEqual([]);
+        // Where the script leaves the page: the key in focus scrolled clear of Back / Next.
+        expect(await axe(page), 'at the end, where the page stands').toEqual([]);
       });
     }
 

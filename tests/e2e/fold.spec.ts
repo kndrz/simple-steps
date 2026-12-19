@@ -3,7 +3,9 @@
  * without scrolling, the step's title, the top of its picture or practice screen and the first line
  * of its text (on a "Try it" step: the task) above Back / Next. The two top keys keep one row, Back
  * and Next stand side by side in a bar no taller than 80px. On any screen the keys never cut the
- * "I did it" tick or the zoom key in two, and the stones of the longest lesson keep one row.
+ * zoom key or a key after the step's text ("I did it", "Skip this step", help) or of "Try it" (its
+ * drawn keys too) in two (WCAG 2.5.8, src/scripts/fit.ts), and the stones of the longest lesson
+ * keep one row.
  * Every step of every lesson in every language, on five phones from the first iPhone SE (320 × 568)
  * up, so a new lesson, a longer title or a longer language can't break it; and once more in a
  * made-up language whose words are 40% longer (what a German or Finnish fork brings).
@@ -101,6 +103,15 @@ async function measure(page: Page, path: string) {
       task: tryBlock ? firstLine(tryBlock.querySelector('[data-try-ask]')) : null,
       screen: tryBlock ? box(tryBlock.querySelector('[data-try-screen]')) : null,
       tick: box(document.querySelector('[data-did-it]')),
+      // What a learner presses after the step's text and in "Try it" (src/scripts/fit.ts moves them).
+      keys: [...document.querySelectorAll('.player-body > :not(.step-text), .player-try [data-try]:not([hidden]) > *')]
+        .flatMap((block) =>
+          block.matches('[data-did-it]')
+            ? [block]
+            : [...block.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')],
+        )
+        .map((el) => ({ name: `${el.tagName.toLowerCase()} "${(el.textContent ?? '').trim().slice(0, 30)}"`, box: box(el) }))
+        .filter((k) => k.box && k.box.height > 0),
       card: box(document.querySelector('[data-come-back]:not([hidden])')),
       open: box(document.querySelector('.player-head [data-open]')),
       openBack: firstLine(document.querySelector('.player-head .open-back')),
@@ -157,6 +168,7 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
     if (m.zoom && m.zoom.bottom > keys) wrong(`zoom key ends at ${m.zoom.bottom}`);
   }
   if (cut(m.tick, keys)) wrong(`tick cut in two at ${m.tick!.top}-${m.tick!.bottom}`);
+  for (const k of m.keys) if (cut(k.box, keys)) wrong(`${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}`);
   return misses;
 }
 
@@ -350,7 +362,9 @@ test('home: the featured lesson (site.config.yaml › featured:) is a short link
   await expect(page).toHaveURL(new RegExp(`lessons/${config.featured}/$`));
 });
 
-test('wide screen 1280x800: the keys never cut the tick; at the end of the step it is in full view', async ({ page }, info) => {
+test('wide screen 1280x800: the keys never cut the tick or another key in two; at the end of the step the tick is in full view', async ({
+  page,
+}, info) => {
   test.skip(info.project.name !== 'desktop', 'one wide screen size');
   test.setTimeout(timeFor(locales.flatMap(stepsOf).length));
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -359,6 +373,8 @@ test('wide screen 1280x800: the keys never cut the tick; at the end of the step 
     for (const path of stepsOf(l)) {
       const m = await measure(page, path);
       if (m.h1.top < 0 || m.h1.bottom > m.nav.top) misses.push(`${path}: title at ${m.h1.top}-${m.h1.bottom}`);
+      for (const k of m.keys)
+        if (cut(k.box, m.nav.top)) misses.push(`${path}: ${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}, keys at ${m.nav.top}`);
       if (!m.tick) continue;
       if (cut(m.tick, m.nav.top)) misses.push(`${path}: tick cut in two at ${m.tick.top}-${m.tick.bottom}, keys at ${m.nav.top}`);
       // Scrolled to the end, the tick stands whole above the keys.

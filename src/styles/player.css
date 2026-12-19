@@ -583,8 +583,8 @@ html.has-bottom-keys {
   align-items: center;
   gap: var(--s-3);
   min-height: var(--target);
-  /* --clear: moves the tick down, whole, when the keys would cut it in two (src/scripts/fit.ts). */
-  margin: calc(var(--s-5) + var(--clear, 0px)) 0 calc(var(--s-2) + var(--edge));
+  /* src/scripts/fit.ts adds to the top margin when the keys would cut the tick in two. */
+  margin: var(--s-5) 0 calc(var(--s-2) + var(--edge));
   padding: var(--s-2) var(--s-4);
 }
 .tick input {

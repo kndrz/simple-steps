@@ -17,8 +17,11 @@
  *   a lower box shows a wider strip around the same marks instead of a small picture with grey bars.
  *   Never so low that its smallest mark shows under 24px (windowFloor); it may reach down to the
  *   keys instead, the text then follows.
- * - Any screen: the keys never cut the "I did it" tick in two. A tick that would peek out from
- *   under them moves down, whole, below their top edge; the main key ("I did it, next") ticks too.
+ * - Any screen: the keys never cut a control in two (WCAG 2.5.8: a key half under them is too small
+ *   to press). What comes after the step's text (help, the "I did it" tick, "Skip this step") and
+ *   each part of "Try it" (the task, the look-alike screen with its drawn keys, our panel): one that
+ *   would peek out from under the keys moves down, whole, just below their top edge (the main key,
+ *   "I did it, next", ticks too). Links inside the text stay where they are (the text reads on).
  */
 import { type Crop, windowAround } from '../lib/crop';
 import { LAYOUT_CHANGED } from './come-back';
@@ -34,6 +37,8 @@ const minPicture = (picture: Element) => {
   return picture.matches('.crop') ? 140 : 120;
 };
 const AIR = 8; // px between the first line and the keys
+/** What a learner presses: the keys must never cut one in two. */
+const CONTROLS = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
 /** px: the smallest a mark may show in a window around the marks (tests/e2e/fold.spec.ts). */
 const MARK = 24;
 
@@ -96,7 +101,12 @@ export function initFit() {
   const media = document.querySelector<HTMLElement>('[data-fit-media]');
   // The Open key or the one way back under the title: read first, before the text (see above).
   const openKey = document.querySelector('.player-head :is([data-open], [data-way-back])');
-  const tick = document.querySelector<HTMLElement>('[data-did-it]');
+  // What the keys must never cut in two, top to bottom (see above); a block moves whole.
+  const blocks = [
+    ...document.querySelectorAll<HTMLElement>(
+      '.player-body > :not(.step-text), .player-try [data-try]:not([hidden]) > :not(template, script)',
+    ),
+  ];
 
   // Keys not stuck (a short screen, very big text): they wait at the end, nothing to make room for.
   const stuck = () => !!nav && getComputedStyle(nav).position === 'sticky' && Number.parseFloat(getComputedStyle(nav).bottom) === 0;
@@ -131,13 +141,47 @@ export function initFit() {
     if (picture === crop) shapeWindow(crop, fitted);
   };
 
-  const clearTick = () => {
-    if (!tick) return;
-    tick.style.removeProperty('--clear');
-    const box = tick.getBoundingClientRect();
-    const top = box.top + window.scrollY;
+  /**
+   * px: how far the block must move down so that the keys' top edge (page top) runs through none of
+   * its controls; 0 when it runs through none already. The least move: the edge then falls between
+   * two controls (a column of links touching each other moves just enough for the cut one).
+   */
+  const cutBy = (block: HTMLElement) => {
     const edge = keysTop();
-    if (top < edge && box.bottom + window.scrollY > edge) tick.style.setProperty('--clear', `${Math.ceil(edge - top) + 1}px`);
+    const controls = block.matches('[data-did-it]') ? [block] : [...block.querySelectorAll<HTMLElement>(CONTROLS)];
+    const spans = controls
+      .map((control) => control.getBoundingClientRect())
+      .filter((box) => box.height > 0)
+      .map((box) => [box.top + window.scrollY, box.bottom + window.scrollY] as const);
+    // Half a pixel either way: a control that only touches the edge is not cut.
+    const cutAt = (line: number) => spans.some(([top, bottom]) => top < line - 0.5 && bottom > line + 0.5);
+    if (!cutAt(edge)) return 0;
+    // Where the edge may fall instead: on the top of a control above it (the block moves edge - top).
+    const tops = spans
+      .map(([top]) => top)
+      .filter((top) => top < edge)
+      .sort((x, y) => y - x);
+    const free = tops.find((top) => !cutAt(top));
+    return free === undefined ? 0 : edge - free;
+  };
+
+  const unclear = () => {
+    for (const block of blocks) block.style.removeProperty('margin-top');
+  };
+  const clearCuts = () => {
+    unclear();
+    // One by one, top to bottom: a block that moves takes the ones under it along.
+    for (const block of blocks) {
+      // A top margin that collapses with the one above it moves the block only past the larger of
+      // the two: grow the room the block has now (the gap to the block above), not the margin.
+      for (let tries = 0, by = cutBy(block); by > 0 && tries < 3; tries++, by = cutBy(block)) {
+        const margin = Number.parseFloat(getComputedStyle(block).marginTop) || 0;
+        let above = block.previousElementSibling;
+        while (above && !above.getClientRects().length) above = above.previousElementSibling;
+        const gap = above ? block.getBoundingClientRect().top - above.getBoundingClientRect().bottom : margin;
+        block.style.setProperty('margin-top', `${Math.max(margin, gap) + by}px`);
+      }
+    }
   };
 
   const refit = () => {
@@ -146,11 +190,11 @@ export function initFit() {
       media?.style.removeProperty('--fit');
       const crop = media?.querySelector<SVGSVGElement>('svg.crop');
       if (crop) shapeWindow(crop, null);
-      tick?.style.removeProperty('--clear');
+      unclear();
       return;
     }
     fitPicture();
-    clearTick();
+    clearCuts();
   };
 
   refit();
