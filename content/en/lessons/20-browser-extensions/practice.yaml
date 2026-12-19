@@ -3,7 +3,7 @@
 # are named as the store shows them in your language (the lesson's words). The two look-alikes are
 # made up; keep their makers made up too.
 try:
-  step: 3
+  step: 4
   screen: app-store
   words:
     store: Web store
@@ -55,5 +55,5 @@ try:
         again: The first small line under each name says who offers it.
         hint: It is the second one. Under its name it says Google, with a tick.
   done:
-    text: 'You picked the real one by its maker. Nothing was added: this was practice. Now do it for real: press **Open chromewebstore.google.com**.'
+    text: 'You picked the real one by its maker. Nothing was added: this was practice. Now do it for real: in the store, press Google Translate. On its page, look under the name at who offers it.'
     show: results

@@ -2,7 +2,7 @@
 # Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Mygtukai – kaip juos
 # rodo parduotuvė jūsų kalba (pamokos žodžiai). Du panašūs plėtiniai išgalvoti; jų kūrėjai irgi.
 try:
-  step: 3
+  step: 4
   screen: app-store
   words:
     store: Internetinė parduotuvė
@@ -54,5 +54,5 @@ try:
         again: Pirmoji maža eilutė po kiekvienu pavadinimu sako, kas jį siūlo.
         hint: Tai antrasis. Po jo pavadinimu parašyta Google su varnele.
   done:
-    text: 'Tikrąjį atpažinote pagal kūrėją. Niekas neįdiegta – tai buvo pratimas. Dabar tikrai: paspauskite **Atidaryti chromewebstore.google.com**.'
+    text: 'Tikrąjį atpažinote pagal kūrėją. Niekas neįdiegta – tai buvo pratimas. Dabar tikrai: parduotuvėje paspauskite „Google“ vertėją. Jo puslapyje po pavadinimu pažiūrėkite, kas jį siūlo.'
     show: results
