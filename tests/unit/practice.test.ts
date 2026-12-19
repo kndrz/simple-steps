@@ -370,6 +370,52 @@ describe('practice.yaml schema', () => {
     for (const screen of SCREENS) expect(SCREEN_PARTS[screen].fields.every((f) => SCREEN_PARTS[screen].parts.includes(f))).toBe(true);
   });
 
+  it('app-store with details: true: pressing an app opens its page (maker, install key); without it, no such state', () => {
+    const store = (details: boolean, tasks: Record<string, unknown>[]) => ({
+      try: {
+        step: 1,
+        screen: 'app-store',
+        words: {
+          ...(details ? { details: true } : {}),
+          store: 'Web store',
+          placeholder: 'Search',
+          install: 'Add',
+          open: 'Remove',
+          installing: 'Adding',
+          apps: [
+            { id: 'real', name: 'Translate', maker: 'Big Co ✓', icon: 'languages' },
+            { id: 'copy', name: 'Translator', maker: 'nobody-dev', icon: 'languages' },
+          ],
+        },
+        tasks,
+        done: { text: 'D', show: 'details' },
+      },
+    });
+    const open = {
+      do: 'tap',
+      target: 'real',
+      show: 'results',
+      wrong: { copy: 'Not it.' },
+      ask: 'Open it.',
+      feedback: { right: 'Y', again: 'N', hint: 'H' },
+    };
+    expect(problems(store(true, [open]))).toEqual([]);
+    const t = practiceSchema.parse(store(true, [open])).try!;
+    expect(partsInState(t, 'results')).toEqual(['search-box', 'real', 'copy']);
+    expect(partsInState(t, 'details')).toEqual(['install']);
+    // The install key on the page can be a task of its own.
+    const add = { do: 'tap', target: 'install', show: 'details', ask: 'Add it.', feedback: { right: 'Y', again: 'N', hint: 'H' } };
+    expect(problems(store(true, [open, add]))).toEqual([]);
+    // A store whose list carries install keys has no page to show.
+    expect(problems(store(false, [open]))).toEqual([expect.stringMatching(/"details" is not a state of the app-store screen/)]);
+    // Every language keeps it: it changes what is pressed.
+    const shape = (details: boolean) => {
+      const data = store(details, [open]);
+      return practiceShape(practiceSchema.parse({ try: { ...data.try, done: { text: 'D' } } }));
+    };
+    expect(shape(true)).not.toBe(shape(false));
+  });
+
   it('settings: a row opens a page, or holds a value, a switch (on at the start too) or a tick box, or is a key', () => {
     const settings = (rows: Record<string, unknown>[]) => ({
       try: {

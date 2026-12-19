@@ -79,7 +79,7 @@ export type Screen = (typeof SCREENS)[number];
 export const SCREEN_PARTS: Record<Screen, { parts: readonly string[]; fields: readonly string[] }> = {
   browser: { parts: ['back', 'address', 'reload', 'menu'], fields: ['address'] },
   search: { parts: ['back', 'address', 'search-box', 'search-button'], fields: ['address', 'search-box'] },
-  'app-store': { parts: ['search-box', 'open'], fields: ['search-box'] },
+  'app-store': { parts: ['search-box', 'install', 'open'], fields: ['search-box'] },
   'phone-home': { parts: [], fields: [] },
   settings: { parts: ['back'], fields: [] },
   messages: { parts: ['box', 'send', 'copy', 'paste', 'camera', 'shutter', 'use'], fields: ['box'] },
@@ -89,7 +89,7 @@ export const SCREEN_PARTS: Record<Screen, { parts: readonly string[]; fields: re
 export const SCREEN_STATES: Record<Screen, readonly string[]> = {
   browser: [],
   search: ['home', 'results', 'page'],
-  'app-store': ['home', 'results', 'installing', 'installed', 'opened'],
+  'app-store': ['home', 'results', 'details', 'installing', 'installed', 'opened'],
   'phone-home': ['home', 'opened'],
   settings: [],
   // messages: the states its words make possible (screenStates): menu needs `copy:`, paste and
@@ -147,8 +147,14 @@ const searchWords = z.object({
     .min(2),
 });
 
-/** app-store: a store's search, a list of apps with an install key, the bar while it installs, then Open. */
+/**
+ * app-store: a store's search, a list of apps with an install key, the bar while it installs, then
+ * Open. With `details: true` the list has no install keys, as in a web store: pressing an app opens
+ * its own page (state `details`: its name, maker and line, and the install key, part `install`).
+ */
 const appStoreWords = z.object({
+  /** The apps open their own page when pressed (state `details`) instead of carrying an install key. */
+  details: z.literal(true).optional(),
   /** The store's name at the top: a plain word ("App store"), never a company's name or logo. */
   store: text,
   placeholder: text,
@@ -455,6 +461,7 @@ export function partsInState(t: TryIt, state: string): string[] {
     case 'app-store':
       if (state === 'home') return ['search-box'];
       if (state === 'results') return ['search-box', ...t.words.apps.map((a) => a.id)];
+      if (state === 'details') return ['install'];
       return state === 'installed' ? ['open'] : [];
     case 'phone-home':
       return state === 'home' ? t.words.apps.map((a) => a.id) : [];
@@ -494,6 +501,7 @@ export function screenStates(t: TryIt): string[] {
     ]);
     return SCREEN_STATES.messages.filter((s) => !off.has(s));
   }
+  if (t.screen === 'app-store' && !t.words.details) return SCREEN_STATES[t.screen].filter((s) => s !== 'details');
   return [...SCREEN_STATES[t.screen]];
 }
 

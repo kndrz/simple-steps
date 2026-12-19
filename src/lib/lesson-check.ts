@@ -1690,7 +1690,8 @@ export function practiceShape(practice: Practice | undefined): string {
                   ...(t.words.photo ? [`photo:${t.words.photo.icon}`] : []),
                 ]
               : t.words.apps.map((a) => `${a.id}:${a.icon}${'ad' in a && a.ad ? ':ad' : ''}`);
-    parts.push(`try: step ${t.step}, screen ${t.screen} [${items.join(', ')}]`);
+    const details = t.screen === 'app-store' && t.words.details ? ' details' : '';
+    parts.push(`try: step ${t.step}, screen ${t.screen}${details} [${items.join(', ')}]`);
     for (const [i, task] of t.tasks.entries()) {
       const what =
         task.do === 'tap'

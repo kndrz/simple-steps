@@ -341,6 +341,7 @@
   background: var(--link);
   color: var(--card);
 }
+.try-store-details,
 .try-store-installing,
 .try-store-installed,
 .try-store-opened {
@@ -350,6 +351,7 @@
   padding: var(--s-5) var(--s-2);
   text-align: center;
 }
+.try-store-details[hidden],
 .try-store-installing[hidden],
 .try-store-installed[hidden],
 .try-store-opened[hidden] {
