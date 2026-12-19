@@ -181,7 +181,10 @@ const phoneHomeWords = z.object({
     .max(16),
 });
 
-/** settings: lists of rows, a page per state; a row may hold a value or a switch. */
+/**
+ * settings: lists of rows, a page per state (a row that opens another list shows an arrow; the task
+ * after it shows that page). A row may hold a value, a switch or a tick box, or be a key of its own.
+ */
 const settingsWords = z.object({
   pages: z
     .array(
@@ -199,8 +202,18 @@ const settingsWords = z.object({
                 value: text.optional(),
                 /** A switch: on (true) or off (false). Pressing the row as the right answer flips it. */
                 switch: z.boolean().optional(),
+                /** A tick box instead of a switch: ticked (true) or not. Pressing the row as the right answer ticks or unticks it. */
+                tick: z.boolean().optional(),
+                /** A key in the list ("Turn off"), drawn as a key: no arrow, nothing on its right. */
+                key: z.literal(true).optional(),
               })
-              .strict(),
+              .strict()
+              .refine(
+                (r) =>
+                  (r.switch === undefined || r.tick === undefined) &&
+                  !(r.key && (r.value !== undefined || r.switch !== undefined || r.tick !== undefined)),
+                { message: 'a row has a switch or a tick box, not both; a key (key: true) holds no value, switch or tick box' },
+              ),
           )
           .min(1),
       }),

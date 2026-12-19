@@ -84,7 +84,7 @@ function setUp(root: HTMLElement) {
   };
 
   const parts = () => [...screen.querySelectorAll<HTMLElement>('[data-part]')];
-  /** Switch rows (settings): on or off now, and as practice.yaml set them. */
+  /** Switch and tick box rows (settings): on or off now, and as practice.yaml set them. */
   const switches = new Map(parts().map((p) => [p, p.dataset.switch]));
   const initial = new Map(switches);
   let task = 0;
@@ -148,6 +148,8 @@ function setUp(root: HTMLElement) {
         p.dataset.switch = on;
         const word = p.querySelector<HTMLElement>('[data-switch-word]');
         if (word) word.textContent = (on === 'true' ? word.dataset.on : word.dataset.off) ?? '';
+        // A tick box: the ticked or the empty box.
+        for (const box of p.querySelectorAll<HTMLElement>('[data-tick]')) box.hidden = box.dataset.tick !== on;
       }
     }
   }

@@ -369,6 +369,44 @@ describe('practice.yaml schema', () => {
     expect(PRACTICE_ICONS).toContain('camera');
     for (const screen of SCREENS) expect(SCREEN_PARTS[screen].fields.every((f) => SCREEN_PARTS[screen].parts.includes(f))).toBe(true);
   });
+
+  it('settings: a row opens a page, or holds a value, a switch (on at the start too) or a tick box, or is a key', () => {
+    const settings = (rows: Record<string, unknown>[]) => ({
+      try: {
+        step: 1,
+        screen: 'settings',
+        words: {
+          pages: [
+            { id: 'main', title: 'Settings', rows: [{ id: 'history', name: 'History', icon: 'clock' }] },
+            { id: 'history-page', title: 'History', rows },
+          ],
+        },
+        tasks: [
+          { do: 'tap', target: 'history', ask: 'Press **History**.', feedback: { right: 'Y', again: 'N', hint: 'H' } },
+          { do: 'tap', target: 'chats', show: 'history-page', ask: 'Untick it.', feedback: { right: 'Y', again: 'N', hint: 'H' } },
+          { do: 'tap', target: 'turn-off', ask: 'Press **Turn off**.', feedback: { right: 'Y', again: 'N', hint: 'H' } },
+        ],
+        done: { text: 'D' },
+      },
+    });
+    const rows = [
+      { id: 'train', name: 'Improve the model', switch: true },
+      { id: 'chats', name: 'Chat content', tick: true },
+      { id: 'turn-off', name: 'Turn off', key: true },
+      { id: 'size', name: 'Text size', value: 'Medium' },
+    ];
+    expect(problems(settings(rows))).toEqual([]);
+    const parsedRows = practiceSchema.parse(settings(rows)).try!;
+    expect(partsInState(parsedRows, 'history-page')).toEqual(['back', 'train', 'chats', 'turn-off', 'size']);
+    // One thing on a row's right: a switch or a tick box, never both; a key holds nothing else.
+    expect(problems(settings([{ id: 'chats', name: 'Chat content', tick: true, switch: true }, rows[2]!]))).toEqual([
+      expect.stringMatching(/a switch or a tick box, not both/),
+    ]);
+    expect(problems(settings([rows[1]!, { id: 'turn-off', name: 'Turn off', key: true, value: 'Now' }]))).toEqual([
+      expect.stringMatching(/a key \(key: true\) holds no value/),
+    ]);
+    expect(ok(settings([rows[1]!, { id: 'turn-off', name: 'Turn off', key: false }]))).toBe(false);
+  });
 });
 
 const ctx: CheckContext = {

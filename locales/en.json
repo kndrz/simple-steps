@@ -291,7 +291,9 @@
       "send": "Send",
       "camera": "Camera",
       "shutter": "Take the photo",
-      "use": "Use photo"
+      "use": "Use photo",
+      "ticked": "Ticked",
+      "unticked": "Not ticked"
     },
     "taskOf": "Task\u00a0{n} of\u00a0{total}",
     "typeHere": "Type here",

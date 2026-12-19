@@ -73,7 +73,7 @@ test('phone-home: a grid of apps with their names; the one pressed opens', async
   await expect(state(page, 'opened').locator('[data-try-item]:visible')).toHaveAttribute('data-try-item', 'camera');
 });
 
-test('settings: a page per state, Back, a switch the right press turns on and Practise again turns off', async ({ page }) => {
+test('settings: a page per state, Back, switches, a tick box and a key; Practise again puts them back', async ({ page }) => {
   await page.goto(settings);
   await ready(page);
   const tasks = await tasksOf(page);
@@ -91,12 +91,37 @@ test('settings: a page per state, Back, a switch the right press turns on and Pr
   await doRight(page, tasks[1]!);
   await expect(dark).toHaveAttribute('data-switch', 'true');
   await expect(dark).toContainText(t('practice.parts.on'));
+
+  // A switch that starts on stays on when it is not the answer (its own words); a tick box shows
+  // the ticked box and says so, and the right press unticks it.
+  const bright = part(page, 'bright');
+  const clock = part(page, 'clock');
+  await expect(bright).toHaveAttribute('data-switch', 'true');
+  await bright.click();
+  expect(await feedbackText(page)).toBe(await says(page, 'wrong-2-bright'));
+  await expect(bright).toHaveAttribute('data-switch', 'true');
+  await expect(clock).toContainText(t('practice.parts.ticked'));
+  await expect(clock.locator('[data-tick="true"]')).toBeVisible();
+  await expect(clock.locator('[data-tick="false"]')).toBeHidden();
+  await doRight(page, tasks[2]!);
+  await expect(clock).toHaveAttribute('data-switch', 'false');
+  await expect(clock).toContainText(t('practice.parts.unticked'));
+  await expect(clock.locator('[data-tick="false"]')).toBeVisible();
+  await expect(clock.locator('[data-tick="true"]')).toBeHidden();
+
+  // A key in the list: a key of its own (no arrow, no switch), pressed like any part.
+  const save = part(page, 'save');
+  await expect(save).toHaveClass(/try-pill/);
+  await expect(save.locator('svg')).toHaveCount(0);
+  await doRight(page, tasks[3]!);
   await expect(feedback(page)).toContainText(await says(page, 'done'));
 
   await page.getByRole('button', { name: t('practice.restart') }).click();
   await expect(state(page, 'main')).toBeVisible();
   await doRight(page, tasks[0]!);
   await expect(part(page, 'dark')).toHaveAttribute('data-switch', 'false');
+  await expect(part(page, 'clock')).toHaveAttribute('data-switch', 'true');
+  await expect(part(page, 'clock').locator('[data-tick="true"]')).toBeVisible();
 });
 
 for (const path of [store, home, settings]) {

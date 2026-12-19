@@ -1,4 +1,5 @@
-# Test practice: two settings pages, Back, and a switch that the right answer turns on.
+# Test practice: two settings pages, Back, a switch that the right answer turns on, one that starts
+# on (left alone), a tick box that the right answer unticks, and a key in the list.
 try:
   step: 1
   screen: settings
@@ -23,9 +24,18 @@ try:
           - id: dark
             name: Dark mode
             switch: false
+          - id: bright
+            name: Auto brightness
+            switch: true
+          - id: clock
+            name: Show the time
+            tick: true
           - id: size
             name: Text size
             value: Medium
+          - id: save
+            name: Save
+            key: true
   tasks:
     - do: tap
       target: display
@@ -45,5 +55,21 @@ try:
         right: Dark mode is on.
         again: Press the row named Dark mode.
         hint: It is the first row, with the switch.
+    - do: tap
+      target: clock
+      ask: Untick **Show the time**.
+      wrong:
+        bright: That switch is for brightness. Look for the tick box.
+      feedback:
+        right: The time is no longer shown.
+        again: Press the row named Show the time.
+        hint: It is the row with the tick box.
+    - do: tap
+      target: save
+      ask: Press **Save**.
+      feedback:
+        right: Saved.
+        again: Press the key named Save.
+        hint: It is the key at the end of the list.
   done:
-    text: You turned on a setting.
+    text: You turned on a setting, unticked a box and saved.

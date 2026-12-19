@@ -291,7 +291,9 @@
       "send": "Siųsti",
       "camera": "Kamera",
       "shutter": "Fotografuoti",
-      "use": "Naudoti nuotrauką"
+      "use": "Naudoti nuotrauką",
+      "ticked": "Pažymėta",
+      "unticked": "Nepažymėta"
     },
     "taskOf": "Užduotis\u00a0{n} iš\u00a0{total}",
     "typeHere": "Rašykite čia",

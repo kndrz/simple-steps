@@ -792,7 +792,7 @@ The screens, their parts (what a task may name besides the ids in `words:`) and 
 | `search` | back, address, search-box, search-button, result ids | address, search-box | home, results, page | address, placeholder, button, results (an ad has `ad:`, its label) |
 | `app-store` | search-box, open, app ids (their Install key) | search-box | home, results, installing, installed, opened | store, placeholder, install, open, installing, apps (icon, maker, `ad:`) |
 | `phone-home` | app ids | none | home, opened | time, apps (2 to 16, each with an icon) |
-| `settings` | back, row ids (a row with `switch:` flips when it is the right answer) | none | the page ids | `pages:` id, title, rows (icon, value, switch) |
+| `settings` | back, row ids (a row with `switch:` or `tick:` flips when it is the right answer; `key: true` draws a row as a key, "Turn off") | none | the page ids | `pages:` id, title, rows (icon, value, a switch or a tick box; or `key: true` alone) |
 | `messages` | box, send, message ids; copy, paste (with their words); camera, shutter, use (with `photo:`) | box | chat, menu, paste, pasted, camera, check, chosen, sent | title, placeholder, messages (1 to 4: id, text, `mine:`), copy, paste, photo (icon, name) |
 
 Icons are names from `src/lib/practice.ts` (`PRACTICE_ICONS`): plain shapes, never an app's logo.
