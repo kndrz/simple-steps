@@ -2,7 +2,7 @@
 
 Small project, simple rules.
 
-- **Maintainers** review and merge pull requests, publish releases and keep the [principles](PRINCIPLES.md).
+- **Maintainers** merge pull requests (a green Gate is all `main` asks for; no review is required or requested), publish releases and keep the [principles](PRINCIPLES.md).
   Today: @kndrz (lead). Anyone with a steady record of good reviews or lessons can be asked to join.
 - **Decisions** happen in issues and pull requests. Silence for a week after a clear proposal counts as
   agreement (lazy consensus). When people disagree, the maintainers decide and write the reason down;
