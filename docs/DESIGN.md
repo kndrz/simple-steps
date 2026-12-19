@@ -484,7 +484,8 @@ every one is ticked; pressing Finish before that is "Reached the end" (a lesson 
 do is finished at its end). The lists and "Continue" still treat the end as the end. Every link and button is at least 44 × 44px
 (a link inside a sentence is the one exception); a test presses its way through every kind of page
 at 360px. **Not found:** a wrong address answers in the language of the address (`/en/…` in
-English), its menu and footer too.
+English), its menu and footer too; under the amber "Go to home" key the two ways into the lessons,
+as on home ("See all lessons", "Where do I start?"), so nobody has to start over from the top.
 
 **Footer** (every page but the player): a band of its own in `--sunken` under a thin line, so the
 end of the page is seen at a glance, on a short page too (small print on it 5.3:1 light, 8.4:1
