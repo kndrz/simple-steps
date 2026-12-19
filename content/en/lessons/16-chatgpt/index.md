@@ -21,6 +21,19 @@
 #   "On mobile, select the message box if you don't see the option", and check the label before typing.
 #   Not on a help page: in a phone's browser the side menu is closed and opens with the button with
 #   two lines at the top left; the new chat key is a pencil.
+# - Cookie window (short line 1, step 1): chatgpt.com on a phone, signed out, from the EU, checked
+#   2026-12-19: "We use cookies", buttons "Reject non-essential" / "Accept all".
+# - Dictation (step 4), read 2026-12-19 in chatgpt.com's shipped code (the message box's dictation bar,
+#   icons stop-fill and xmark): while it records, a wave line with a filled square, "Stop dictation"
+#   (the words go into the text field to check), and a cross, "Cancel dictation" (the recording is
+#   thrown away). The help page says only "Select the microphone
+#   icon (Dictate) to record a message ... You can edit the text before you send it":
+#   https://help.openai.com/en/articles/12168547-voice-dictation-faq. The voice page above now opens
+#   https://help.openai.com/en/articles/20001274-chatgpt-voice ("Select the exit control to end").
+# - Temporary chat (step 7): the button is a dotted speech bubble without words; once it is on, the
+#   screen says "Temporary chat" (message id chatgptConversations.home.temporaryHero).
+# - A thumbs up or down: "the entire conversation associated with that feedback may be used to train
+#   OpenAI models" (https://help.openai.com/en/articles/7730893, re-read 2026-12-19).
 # - Not read off a real screen (nobody signed up to write this lesson): the words on the sign-up
 #   buttons, what the sign-up asks for (an email code?), the place of "Temporary", the side-menu button
 #   of a phone's browser (two lines?), the three dots there and the shape of the voice exit button
@@ -48,11 +61,11 @@ teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
 reviewed: 2026-12-14
 short:
-  - ChatGPT is an AI app from the company OpenAI. Asking by typing is free. Press **Open chatgpt.com** below.
+  - ChatGPT is an AI app from the company OpenAI. Asking by typing is free. Press **Open chatgpt.com** below. A window about cookies? Press **Reject non-essential**.
   - A free account saves your chats. Without one you can still ask, but nothing is kept.
   - Ask in plain words. Type, speak (the microphone) or add a photo (the plus sign).
   - 'Switch off AI training on your chats: **Settings**, **Data controls**, **Improve the model for everyone**.'
-  - Never type passwords, card numbers or ID numbers. For a private question, use **Temporary**.
+  - Never type passwords, card numbers or ID numbers. For a private question, use a temporary chat.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/counter-first.svg
@@ -72,7 +85,7 @@ steps:
     text: |
       ChatGPT is an AI app from the company OpenAI. You ask in plain words, and it answers in writing or aloud.
 
-      Press **Open chatgpt.com**: ChatGPT opens in a new tab. Its address is chatgpt.com (marked in the picture).
+      Press **Open chatgpt.com**: ChatGPT opens in a new tab. Its address is chatgpt.com (marked in the picture). A window about cookies? Press **Reject non-essential**.
     image:
       src: media/shared/chatgpt/open.svg
       alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.
@@ -104,13 +117,16 @@ steps:
   - title: Talk instead of typing
     kind: do
     text: |
-      Press the microphone, **Dictate** (1). Say your question: your words become text. Send it as usual. The first time, allow the use of the microphone.
+      Press the microphone (1) and say your question. Then press the square: your words appear in the text field. Check them and send. The first time, allow the use of the microphone.
 
-      The button with sound waves, **Start Voice** (2), starts a spoken conversation. The exit button (often a cross) ends it.
+      The button with sound waves (2) starts a spoken conversation. The exit button (often a cross) ends it.
     image:
       src: media/shared/chatgpt/voice.svg
       alt: 'The ChatGPT page. At the right end of the text field, one ring around two buttons: 1 is the microphone, 2 is the round button with sound waves.'
-    tip: In a spoken conversation ChatGPT answers aloud. On the free plan the spoken conversation has a daily limit. ChatGPT tells you when you reach it. Typing still works.
+    tip: |
+      The cross next to the square throws the recording away. With the mouse on them, the microphone says **Dictate** and the sound waves **Start Voice**. A computer without a microphone? Skip this step.
+
+      In a spoken conversation ChatGPT answers aloud. On the free plan the spoken conversation has a daily limit. ChatGPT tells you when you reach it. Typing still works.
   - title: Ask about a photo
     kind: do
     text: |
@@ -133,14 +149,14 @@ steps:
     image:
       src: media/shared/chatgpt/settings.svg
       alt: The settings of ChatGPT. 1 is your name at the bottom of the side menu. 2 is the line with a gear in the small menu. 3 is the section with a database sign. 4 is the first switch, off and circled.
-    tip: 'If you change nothing, OpenAI may use your chats to train its AI. Switching it off keeps your chats and everything else as they are. With an account, the switch works on every device. Without an account, open **Settings** and switch it off there: it then works only in that browser.'
-    warning: A thumbs up or down under an answer can still send the whole chat to OpenAI.
+    tip: 'Without an account there is no name: open **Settings** and turn off the same switch. It then works only in that browser. With an account, the switch works on every device. If you change nothing, OpenAI may use your chats to train its AI. Switching it off keeps your chats and everything else as they are.'
+    warning: Pressing the thumb up or thumb down under an answer still lets OpenAI train on that whole chat.
   - title: Use a temporary chat for private matters
     kind: do
     text: |
       For a new chat, press the pencil in the side menu. On a phone, open that menu first: two lines at the top left.
 
-      Press **Temporary** (1). Ask only when the screen says the chat is temporary.
+      Press the speech bubble with a dashed line (1). Ask only when the screen says **Temporary chat**.
     image:
       src: media/shared/chatgpt/temporary.svg
       alt: The ChatGPT page with an empty new chat. 1 is a speech bubble drawn with a dashed line at the top right, circled.
@@ -155,7 +171,7 @@ steps:
         - A temporary chat is not filed. Leave, and it is gone from your list.
         - OpenAI may still keep its own copy for up to 30 days.
         - So nothing goes into your folder, but it is not a secret.
-    tip: 'Button not there? Press the text field. The button may also say **Temporary chat**. A temporary chat is not saved in your chat list or used for training. When you leave, it is gone from your screen. OpenAI may still keep a copy for up to 30 days, for safety reasons.'
+    tip: 'Bubble not there? Press the text field. A temporary chat is not saved in your chat list or used for training. When you leave, it is gone from your screen. OpenAI may still keep a copy for up to 30 days, for safety reasons.'
     warning: 'Temporary does not mean secret: no passwords or codes here either.'
   - title: Delete chats you no longer need
     kind: do
@@ -166,7 +182,7 @@ steps:
     image:
       src: media/shared/chatgpt/delete.svg
       alt: The list of chats in the side menu of ChatGPT. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu; it is circled.
-    tip: 'In the ChatGPT app, press and hold the name of the chat, then **Delete**, and confirm. OpenAI erases a deleted chat from its systems within 30 days. All chats at once: **Settings**, **Data controls**, then **Delete all**. In the iPhone app the button is **Delete all chats**, in the Android app **Clear chat history**.'
+    tip: 'No three dots on a phone? Press and hold the name of the chat, then **Delete**, and confirm. The ChatGPT app works the same way. OpenAI erases a deleted chat from its systems within 30 days. All chats at once: **Settings**, **Data controls**, then **Delete all** (you cannot get them back). In the iPhone app the button is **Delete all chats**, in the Android app **Clear chat history**.'
     warning: '**Archive** only hides a chat; it does not delete it.'
 ---
 ChatGPT is one of several AI apps. This lesson takes you from opening it to deleting your chats.

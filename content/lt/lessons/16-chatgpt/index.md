@@ -35,6 +35,19 @@
 #   Delete all chats), Archyvuoti (Archive). No Lithuanian string for "Open sidebar" or the Android app's
 #   "Clear chat history": the text says what those look like or do. Nobody saw the Lithuanian screen
 #   signed in.
+# - Cookie window (short line 1, step 1): chatgpt.com on a phone, signed out, from the EU, checked
+#   2026-12-19: „Naudojame slapukus“, keys „Atmesti nebūtinus“ / „Priimti visus“.
+# - Dictation (step 4), read 2026-12-19 in chatgpt.com's shipped code (the message box's dictation bar,
+#   icons stop-fill and xmark): while it records, a wave line with a filled square, „Stabdyti diktavimą“
+#   ("Stop dictation": the words go into the text field to check), and a cross, „Atšaukti diktavimą“
+#   ("Cancel dictation": the recording is thrown away). The help page says only "Select the microphone
+#   icon (Dictate) to record a message ... You can edit the text before you send it":
+#   https://help.openai.com/en/articles/12168547-voice-dictation-faq. The voice page above now opens
+#   https://help.openai.com/en/articles/20001274-chatgpt-voice ("Select the exit control to end").
+# - Temporary chat (step 7): the button is a dotted speech bubble without words; once it is on, the
+#   screen says „Laikinas pokalbis“ (message id chatgptConversations.home.temporaryHero).
+# - A thumbs up or down: "the entire conversation associated with that feedback may be used to train
+#   OpenAI models" (https://help.openai.com/en/articles/7730893, re-read 2026-12-19).
 # - Not read off a real screen: the words on the sign-up buttons, what the sign-up asks for and the
 #   place of "Temporary"; also what the sign-up asks for (an email code?), the side-menu button of a
 #   phone's browser (two lines?), the three dots there and the shape of the voice exit button (a cross?).
@@ -56,11 +69,11 @@ teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
 reviewed: 2026-12-14
 short:
-  - „ChatGPT“ – bendrovės „OpenAI“ DI programėlė. Klausti raštu nemokama. Žemiau paspauskite **Atidaryti chatgpt.com**.
+  - „ChatGPT“ – bendrovės „OpenAI“ DI programėlė. Klausti raštu nemokama. Žemiau paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
   - Nemokama paskyra išsaugo jūsų pokalbius. Be jos klausti irgi galima, bet niekas neišsaugoma.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (mikrofonas) arba pridėkite nuotrauką (pliuso ženklas).
   - 'Išjunkite DI mokymą: **Nuostatos**, **Duomenų valdymas**, **Tobulinti modelį visiems**.'
-  - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės **Laikinas pokalbis**.
+  - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės laikiną pokalbį.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/counter-first.svg
@@ -80,7 +93,7 @@ steps:
     text: |
       „ChatGPT“ – bendrovės „OpenAI“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
 
-      Paspauskite **Atidaryti chatgpt.com**: „ChatGPT“ atsivers naujame skirtuke. Jo adresas – chatgpt.com (pažymėta paveikslėlyje).
+      Paspauskite **Atidaryti chatgpt.com**: „ChatGPT“ atsivers naujame skirtuke. Jo adresas – chatgpt.com (pažymėta paveikslėlyje). Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
     image:
       src: media/shared/chatgpt/open.svg
       alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta chatgpt.com. Po ja – „ChatGPT“ puslapis su teksto laukeliu klausimui.
@@ -112,13 +125,16 @@ steps:
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
-      Paspauskite mikrofoną, **Diktuoti** (1). Pasakykite klausimą: žodžiai virs tekstu. Išsiųskite kaip įprastai. Pirmą kartą leiskite naudotis mikrofonu.
+      Paspauskite mikrofoną (1) ir pasakykite klausimą. Tada paspauskite kvadratėlį: žodžiai atsiras teksto laukelyje. Patikrinkite juos ir išsiųskite. Pirmą kartą leiskite naudotis mikrofonu.
 
-      Mygtukas su garso bangomis, **Pradėti pokalbį balsu** (2), leidžia kalbėtis. Pokalbį baigia išėjimo mygtukas (dažnai kryželis).
+      Mygtukas su garso bangomis (2) pradeda pokalbį balsu. Jį baigia išėjimo mygtukas (dažnai kryželis).
     image:
       src: media/shared/chatgpt/voice.svg
       alt: '„ChatGPT“ puslapis. Teksto laukelio dešinėje vienu žiedu apibrėžti du mygtukai: 1 – mikrofonas, 2 – apvalus mygtukas su garso bangomis.'
-    tip: Pokalbyje balsu „ChatGPT“ atsako garsiai. Nemokamame plane pokalbis balsu turi dienos limitą. Kai jį pasieksite, „ChatGPT“ apie tai praneš. Rašyti galima toliau.
+    tip: |
+      Kryželis šalia kvadratėlio įrašą išmeta. Užvedus pelę, mikrofonas rodo užrašą **Diktuoti**, garso bangos – **Pradėti pokalbį balsu**. Kompiuteris be mikrofono? Šį žingsnį praleiskite.
+
+      Pokalbyje balsu „ChatGPT“ atsako garsiai. Nemokamame plane pokalbis balsu turi dienos limitą. Kai jį pasieksite, „ChatGPT“ apie tai praneš. Rašyti galima toliau.
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
@@ -141,14 +157,14 @@ steps:
     image:
       src: media/shared/chatgpt/settings.svg
       alt: „ChatGPT“ nuostatos. 1 – jūsų vardas šoninio meniu apačioje. 2 – eilutė su krumpliaračiu mažame meniu. 3 – skyrius su duomenų ženklu. 4 – pirmasis jungiklis, išjungtas ir apibrėžtas.
-    tip: 'Jei nieko nekeičiate, „OpenAI“ gali naudoti jūsų pokalbius savo DI mokyti. Išjungus pokalbiai ir visa kita lieka kaip buvę. Su paskyra jungiklis galioja visuose įrenginiuose. Be paskyros jungiklį išjunkite skiltyje **Nuostatos**: jis galios tik toje naršyklėje.'
-    warning: Nykštys aukštyn ar žemyn po atsakymu vis tiek gali nusiųsti visą pokalbį „OpenAI“.
+    tip: 'Be paskyros vardo nėra: atidarykite **Nuostatos** ir išjunkite tą patį jungiklį. Jis galios tik toje naršyklėje. Su paskyra jungiklis galioja visuose įrenginiuose. Jei nieko nekeičiate, „OpenAI“ gali naudoti jūsų pokalbius savo DI mokyti. Išjungus pokalbiai ir visa kita lieka kaip buvę.'
+    warning: Nykštys aukštyn ar žemyn po atsakymu vis tiek leidžia „OpenAI“ mokytis iš viso to pokalbio.
   - title: Asmeniškiems dalykams – laikinas pokalbis
     kind: do
     text: |
       Naujam pokalbiui šoniniame meniu paspauskite pieštuką. Telefone tą meniu pirmiausia atidarykite: du brūkšniai viršuje kairėje.
 
-      Paspauskite **Laikinas pokalbis** (1). Klauskite, kai ekrane parašyta, kad pokalbis laikinas.
+      Paspauskite punktyrinį debesėlį (1). Klauskite, kai ekrane parašyta **Laikinas pokalbis**.
     image:
       src: media/shared/chatgpt/temporary.svg
       alt: „ChatGPT“ puslapis su tuščiu nauju pokalbiu. 1 – viršuje dešinėje apibrėžtas punktyru nupieštas pokalbio burbulas.
@@ -163,7 +179,7 @@ steps:
         - Laikinas pokalbis į aplanką neįsegamas. Kai išeinate, jo nebelieka jūsų sąraše.
         - „OpenAI“ savo kopiją vis tiek gali laikyti iki 30 dienų.
         - Taigi į jūsų aplanką nepatenka nieko, bet paslaptis tai nėra.
-    tip: 'Nematote mygtuko? Paspauskite teksto laukelį. Laikinas pokalbis neišsaugomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti. Kai išeinate, jis dingsta iš jūsų ekrano. „OpenAI“ saugumo sumetimais vis tiek gali laikyti kopiją iki 30 dienų.'
+    tip: 'Nematote debesėlio? Paspauskite teksto laukelį. Laikinas pokalbis neišsaugomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti. Kai išeinate, jis dingsta iš jūsų ekrano. „OpenAI“ saugumo sumetimais vis tiek gali laikyti kopiją iki 30 dienų.'
     warning: 'Laikinas nereiškia slaptas: slaptažodžių ir kodų nerašykite ir čia.'
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
@@ -174,7 +190,7 @@ steps:
     image:
       src: media/shared/chatgpt/delete.svg
       alt: „ChatGPT“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
-    tip: '„ChatGPT“ programėlėje paspauskite ir palaikykite pokalbio pavadinimą, tada pasirinkite ištrynimą ir patvirtinkite. Ištrintą pokalbį „OpenAI“ per 30 dienų ištrina iš savo sistemų. Visi pokalbiai iš karto: **Nuostatos**, **Duomenų valdymas**, tada **Ištrinti viską**. Programėlėje ieškokite **Ištrinti visus pokalbius** arba mygtuko, kuris išvalo pokalbių istoriją.'
+    tip: 'Telefone trijų taškų nematote? Paspauskite ir palaikykite pokalbio pavadinimą, tada pasirinkite ištrynimą ir patvirtinkite. Taip ir „ChatGPT“ programėlėje. Ištrintą pokalbį „OpenAI“ per 30 dienų ištrina iš savo sistemų. Visi pokalbiai iš karto: **Nuostatos**, **Duomenų valdymas**, tada **Ištrinti viską** (atkurti jų nebus galima). Programėlėje ieškokite **Ištrinti visus pokalbius** arba mygtuko, kuris išvalo pokalbių istoriją.'
     warning: 'Mygtukas **Archyvuoti** pokalbį tik paslepia, bet neištrina.'
 ---
 „ChatGPT“ – viena iš kelių DI programėlių. Ši pamoka veda nuo jos atidarymo iki pokalbių ištrynimo.
