@@ -334,7 +334,9 @@ forks should read **Changed** and **Removed** before pulling).
   visitors (first time here, a shared device) under a thin line, each with its icon. Phones: the
   menu is compact like an app's top bar (172px → 137px at 360px; the page starts 20px under it);
   a giant key's words are 27px, so "Show me step by step" takes two lines, not three; a lesson's
-  topic and level above its title are 48px rows. New checks: `tests/e2e/look.spec.ts`. Scores
+  topic and level above its title are 48px rows. A lesson's end page: the next lesson's key now
+  says what that lesson is about, its minutes and steps, under it; on a laptop the result stands
+  left and what comes next right (no empty half); on a phone the tick is smaller. New checks: `tests/e2e/look.spec.ts`. Scores
   and before/after boards: `docs/DESIGN.md` › "Look-and-feel round 2".
 - **Look-and-feel round 1 (a normal, modern site for adults of about 40 to 60).** The footer on
   every page: the language and the page links left, the contact right, the small print last under

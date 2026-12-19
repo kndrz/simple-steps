@@ -120,6 +120,18 @@ test("a lesson's first page on a laptop: the list of steps beside the short vers
   expect(steps.y + 48).toBeLessThan(LAPTOP.height);
 });
 
+test("a lesson's end on a laptop: the result left, the next lesson right beside it", async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  await page.setViewportSize(LAPTOP);
+  await page.goto(`${guideUrl}done/`);
+  const result = await box(page, '.done-result');
+  const next = await box(page, '.done-next');
+  expect(next.x, 'what comes next stands right of the result').toBeGreaterThanOrEqual(result.x + result.width);
+  expect(Math.abs(next.y - result.y), 'beside it, from the top').toBeLessThan(2);
+  const key = page.locator('[data-next-lesson]');
+  if (await key.count()) expect((await key.boundingBox())!.y + 48, 'the next lesson on the first screen').toBeLessThan(LAPTOP.height);
+});
+
 test('lists of lessons on a laptop: the cards two by two, in the walking order row by row', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   await page.setViewportSize(LAPTOP);

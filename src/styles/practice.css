@@ -576,6 +576,6 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start; /* in line with the keys above it, not floating in the middle */
   gap: var(--s-2) var(--s-3);
 }

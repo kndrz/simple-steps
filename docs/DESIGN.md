@@ -364,7 +364,11 @@ word next to them is the name.
 green, the rest grey or empty), then the win: "You can now:" / "Dabar mokate:", with the names of
 the skills the lesson teaches (`teaches:`, `content/<lang>/skills.yaml`, each a verb phrase) each
 after a small green tick. Right under it the one amber key to the next lesson, still on a 390 px
-phone's first screen; then one plain sentence and "Print my progress card" as a plain key. A result
+phone's first screen, with what that lesson is about (the line of its card) and its minutes and
+steps close under it, so going on costs nothing to decide; then one plain sentence and "Print my
+progress card" as a plain key, and the two ways back, each with its icon. On a laptop (from 992px)
+the result stands left and what comes next right beside it behind a thin line, like a lesson's
+first page, so no half of the screen stands empty (`tests/e2e/look.spec.ts`). A result
 to keep, never a score, a streak, points, a badge or a percentage, and no "You did X" line after
 each step (it reads as praise; the tick, the stones and "Good." are the step's answer)
 (`tests/e2e/lesson-end.spec.ts`). No confetti, no sound.

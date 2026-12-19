@@ -704,12 +704,58 @@
 .done {
   padding-top: var(--s-5);
 }
+.done-result > *,
+.done-next > * {
+  max-width: var(--measure);
+}
 .done-badge {
   display: block;
   width: 6rem;
   height: 6rem;
   margin-bottom: var(--s-5);
   animation: done-pop var(--dur-4) var(--ease-out) both;
+}
+/* The next lesson: its key, then what it is about and how long it takes, close under the key. */
+.done-next-about {
+  margin: 0 0 var(--s-2);
+}
+.done-next-lesson .meta {
+  margin-bottom: var(--s-5);
+}
+.done-next .link-list {
+  margin-top: var(--s-2);
+}
+/* "Progress saved on this device": one plain sentence, quieter than the next lesson above it. */
+.done-next .lead {
+  font-size: var(--t-body);
+}
+/* Phones: a smaller tick, so the win and the next lesson's key stand higher on the first screen. */
+@media (max-width: 33.99em) {
+  .done {
+    padding-top: var(--s-2);
+  }
+  .done-badge {
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-bottom: var(--s-4);
+  }
+}
+/* Laptops: the result left, what comes next right beside it behind a thin line (like a lesson's
+   first page), so no half of the screen stands empty (tests/e2e/look.spec.ts). */
+@media (min-width: 62em) {
+  .done {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--s-7);
+    align-items: start;
+  }
+  .done-next {
+    padding-inline-start: var(--s-6);
+    border-inline-start: var(--bw) solid var(--line);
+  }
+  .done .done-next .button-giant {
+    margin-top: 0;
+  }
 }
 .done-badge circle {
   fill: var(--done-soft);
@@ -761,7 +807,7 @@
 }
 .done .button-giant {
   max-width: var(--measure);
-  margin: var(--s-4) 0 calc(var(--s-5) + var(--edge));
+  margin: var(--s-4) 0 calc(var(--s-3) + var(--edge));
 }
 @keyframes done-pop {
   from {
