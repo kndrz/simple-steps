@@ -2,7 +2,7 @@
 /**
  * Look-alike screen "settings": a phone's settings, one list per state (`words.pages`), with Back
  * and the list's title at the top. A row opens another list (an arrow on its right), shows a value,
- * a switch or a tick box, or is a key of its own ("Turn off", drawn like the store's keys).
+ * a switch or a tick box, or is a key of its own ("Turn off", drawn like the store's keys, in a row of its own).
  * Pressing a switch or a tick box as the right answer flips it (src/scripts/try-it.ts): both carry
  * `data-switch`, and the words a screen reader hears with it say on / off or ticked / not ticked.
  * Every word comes from practice.yaml.
@@ -42,7 +42,7 @@ const stateWords = (tick: boolean) =>
             const on = row.switch ?? row.tick;
             const words = stateWords(row.tick !== undefined);
             return row.key ? (
-              <li class="try-row-key">
+              <li class="try-row try-row-key">
                 <button type="button" class="try-part try-pill is-filled" data-part={row.id}>
                   {w(row.name)}
                 </button>
