@@ -1,0 +1,100 @@
+# „Išbandykite čia“ 21-ajai pamokai (docs/LESSONS.md, "Try it"): 9 žingsnis, DI naršyklėje išjungimas.
+# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Pratimas eina „Chrome“
+# keliu (žingsnis aprašo ir „Edge“; pabaigos tekstas – abu). Eilutės – „Chrome“ užrašai jūsų kalba:
+# tikslius žodžius rasite „Chromium“ vertimų failuose (chrome/app/resources/generated_resources_<kalba>.xtb,
+# components/strings/components_strings_<kalba>.xtb). Lietuviški patikrinti ten 2026-12-19.
+try:
+  step: 9
+  screen: settings
+  words:
+    pages:
+      - id: menu
+        title: Meniu
+        rows:
+          - id: new-tab
+            name: Naujas skirtukas
+          - id: new-window
+            name: Naujas langas
+          - id: history
+            name: Istorija
+            icon: clock
+          - id: downloads
+            name: Atsisiuntimai
+          - id: settings
+            name: Nustatymai
+            icon: settings
+      - id: settings-page
+        title: Nustatymai
+        rows:
+          - id: autofill
+            name: Automatinis pildymas ir slaptažodžiai
+            icon: lock
+          - id: privacy
+            name: Privatumas ir sauga
+            icon: shield
+          - id: appearance
+            name: Išvaizda
+            icon: palette
+          - id: search-engine
+            name: Paieškos variklis
+            icon: search
+          - id: ai
+            name: DI naujovės
+            icon: sparkles
+      - id: ai-page
+        title: DI naujovės
+        rows:
+          - id: gemini
+            name: „Gemini“ naršyklėje „Chrome“
+          - id: help-write
+            name: Padėkite man rašyti
+          - id: search-history
+            name: Ieškoti istorijoje
+      - id: gemini-page
+        title: „Gemini“ naršyklėje „Chrome“
+        rows:
+          - id: share-tab
+            name: Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką
+            switch: true
+          - id: show-button
+            name: Rodyti „Gemini“ naršyklės viršuje
+            switch: true
+  tasks:
+    - do: tap
+      target: settings
+      show: menu
+      ask: Paspauskite nustatymus su krumpliaračiu.
+      feedback:
+        right: Atsidaro nustatymai.
+        again: Ieškokite eilutės su krumpliaračiu, **Nustatymai**.
+        hint: Tai paskutinė meniu eilutė.
+    - do: tap
+      target: ai
+      show: settings-page
+      ask: Atidarykite **DI naujovės**.
+      wrong:
+        privacy: Čia – slapukai ir saugumas. DI nustatymai – skiltyje **DI naujovės**.
+      feedback:
+        right: Atsidaro DI naujovės.
+        again: Ieškokite eilutės su žodžiu DI, **DI naujovės**.
+        hint: Tai paskutinė eilutė, su žvaigždutėmis.
+    - do: tap
+      target: gemini
+      show: ai-page
+      ask: Atidarykite **„Gemini“ naršyklėje „Chrome“**.
+      feedback:
+        right: Atsidaro „Gemini“ nustatymai. Juose – du jungikliai.
+        again: Ieškokite eilutės su DI pavadinimu, **„Gemini“ naršyklėje „Chrome“**.
+        hint: Tai pirmoji eilutė.
+    - do: tap
+      target: share-tab
+      show: gemini-page
+      ask: Išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką**.
+      wrong:
+        show-button: Šis jungiklis tik paslepia mygtuką. Išjunkite pirmąjį, apie skirtuko bendrinimą.
+      feedback:
+        right: Išjungta. Atidarius „Gemini“, jūsų skirtukas nebesiunčiamas pats.
+        again: Skirtuko bendrinimo jungiklis – pirmojoje eilutėje.
+        hint: Paspauskite pirmąją eilutę, apie skirtuko bendrinimą.
+  done:
+    text: 'Pratime išjungta. Dabar tikrai: savo naršyklėje paspauskite tris taškus, tada nustatymus. Naršyklėje „Chrome“ – kaip čia. Naršyklėje „Edge“ atidarykite skyrių su žodžiu **Copilot** ir išjunkite konteksto užuominų jungiklį.'
