@@ -47,13 +47,14 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę ([kaip tai padaryti](lesson:05-first-ai-question)).
+      Paspauskite **Atidaryti chatgpt.com**.
 
       Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti**. Kompiuteryje kartu nuspauskite klavišus „Ctrl“ ir „V“. Dar nesiųskite.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
-    warning: Prieš siųsdami ištrinkite iš žinutės vardus, telefono numerius ir adresus. Atsakymui parašyti DI jų nereikia.
+    tip: Atsakymui parašyti DI vardų, numerių ir adresų nereikia. Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
+    warning: Prieš siųsdami ištrinkite iš žinutės vardus, telefono numerius ir adresus.
   - title: Parašykite, ką norite atsakyti
     kind: do
     text: |

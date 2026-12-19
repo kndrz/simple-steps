@@ -48,13 +48,14 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**, or open another AI app ([how to do that](lesson:05-first-ai-question)).
+      Press **Open chatgpt.com**.
 
       Hold your finger in the text field and choose **Paste**. On a computer, press the keys Ctrl and V together. Do not send it yet.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
-    warning: Before you send, delete names, phone numbers and addresses from the message. AI does not need them to write a reply.
+    tip: AI does not need names, numbers or addresses to write a reply. You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
+    warning: Before you send, delete names, phone numbers and addresses from the message.
   - title: Say what you want to answer
     kind: do
     text: |
