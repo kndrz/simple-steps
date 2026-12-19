@@ -130,6 +130,9 @@ export function newLocale(lang: string, from = 'en', root = '.', meta: LocaleMet
   ui = setMetaString(ui, SAME_WORDS, meta.sameWords ?? '');
   // Optional lists of hints (phone-only actions, words beginners misread): the translator's, later.
   for (const key of HINT_WORDS) ui = setMetaString(ui, key, '');
+  // The letter budget is counted in the source's letters: a hint until the translator sets the
+  // language's own (meta.textBudget, docs/TRANSLATING.md), then "true" makes it an error again.
+  ui = setMetaString(ui, 'textBudgetStrict', 'false');
   writeFileSync(at('locales', `${lang}.json`), ui);
 
   // Content: everything, then lessons become drafts that remember their source.

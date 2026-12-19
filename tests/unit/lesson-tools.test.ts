@@ -138,6 +138,8 @@ describe('new-locale', () => {
     // write: copied, the quote and bracket rules would hold Spanish to English marks or skip it, and
     // English words never match a Spanish lesson. lessons:check fails until they are there.
     expect(JSON.parse(ui).meta).toMatchObject({ quotes: '', letters: '', ...spanishBlank });
+    // The template's letter budget is the template's: a hint until Spanish sets its own.
+    expect(JSON.parse(ui).meta).toMatchObject({ textBudgetStrict: 'false' });
     const metaErrors = () =>
       checkContent(root)
         .files.filter((f) => f.lang === 'es' && f.issue.level === 'error')

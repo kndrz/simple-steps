@@ -81,7 +81,7 @@ A word your language really shares with the English list ("sms") goes in `sameWo
 | `goWords` | going to a place | open, go to, visit | atidaryk\*, eik\*, apsilank\* … |
 | `sameWords` | words of the lists above your language shares with English on purpose; may be empty | sms | sms |
 | `textBudget` | how many letters a step may show in sight (its text and warning; the tip is folded), a whole number as text; `new-locale` copies the template's | 220 | 240 |
-| `textBudgetStrict` | `"true"`: a step over `textBudget` is an error; `"false"`: a hint | false | false |
+| `textBudgetStrict` | `"true"`: a step over `textBudget` is an error; `"false"`: a hint; `new-locale` sets `"false"` until you have set your own `textBudget` | true | true |
 
 The lists are comma-separated, in small letters. A word ending in `*` is a stem (`skirtuk*`:
 skirtukas, skirtuke, skirtukų), so one entry covers every ending your language adds; a word in
@@ -94,6 +94,9 @@ address typed into the lesson's own tab), `come-back` (a text message: the step 
 (Lithuanian says in about 30% fewer words what English says, but in about as many letters). Take
 the template's (English 220) times how much longer your translated steps are, or count your own
 steps' text and warning letters and take the middle one ([LESSONS.md](LESSONS.md#less-to-read)).
+`new-locale` sets `textBudgetStrict` to `"false"`, so a step over the budget is a hint while you
+translate; once your published steps fit your own number, set it to `"true"` (English and
+Lithuanian did on 2026-12-19, after the second clarity round trimmed every step).
 
 **Four more lists are optional.** `new-locale` leaves them empty too, and an empty list keeps its
 rule silent, so fill them when your lessons are written:

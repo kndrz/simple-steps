@@ -17,7 +17,7 @@
     "hardWords": "jungiatės = prisijungiate, jungiasi = prisijungia",
     "cookieWindows": "chatgpt.com = Atmesti nebūtinus, google.com = Atmesti viską, gemini.google.com = Atmesti viską, chromewebstore.google.com = Atmesti viską",
     "textBudget": "240",
-    "textBudgetStrict": "false"
+    "textBudgetStrict": "true"
   },
   "nav": {
     "skip": "Pereiti prie pagrindinės dalies",
