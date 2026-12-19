@@ -182,7 +182,8 @@ Rules for a new drawing (unit tests check the words and the mark; the rest is fo
   or more controls in bold that the drawing shows, the drawing numbers them (`<text>2</text>`,
   the amber badge of `shared/chatgpt/settings.svg`, next to the thing, never on it) and the text
   writes each number after its name: "**Settings** (2)". `lessons:check` stops a published lesson
-  whose drawing labels none of them (rule `label`; a reminder in a draft). A drawing of a `read`
+  whose drawing labels none of them (rule `label`; a reminder in a draft). The key of a window the drawing
+  does not show, a cookie window's (`meta.cookieWindows`), does not count. A drawing of a `read`
   step with nothing to press (an idea, a thing done away from the screen) says so itself,
   `<svg … data-mark="none">`; `lessons:check` gives the hint `mark` for a step drawing that has
   neither. A drawing of a thing done away from any screen (a sheet of paper, a notebook, a label to
@@ -190,6 +191,9 @@ Rules for a new drawing (unit tests check the words and the mark; the rest is fo
   or by hand, so it says `away: none` and gets no come-back card (rule `come-back`,
   [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). A `do` or `spot` step's drawing always marks something: there `data-mark="none"` is an
   error ([step kinds](LESSONS.md#step-kinds)).
+- **A control is drawn as the learner finds it**: the box still ticked, the switch still on, the
+  ring on it; how it looks afterwards is the text's job. A number for a choice of two ("yes or
+  no (2)") sits by the row of both keys, not on one of them (review round clear-r2).
 - The site's light palette on its own background (`#e9e8e6`), so it reads the same in the light
   and the dark theme. Amber only for the marks ([DESIGN.md](DESIGN.md)).
 - 1200 × 750, SVG, a few KB. Describe it in `alt:` in every language: name the app and the address.

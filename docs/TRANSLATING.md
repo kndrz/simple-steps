@@ -112,8 +112,8 @@ hint): a phrase of `hardWords` anywhere a learner reads, with the plainer words 
 Add a phrase when a reader of your language stumbled on it (review round clear-r1 found the
 English ones: a reader for whom English is a second language read "by default" and "another name"
 wrong). Rule `first-visit` (an error): an Open key to a site of `cookieWindows` stands on a step
-that names the window's key in bold, in its text or tip, and a short version with that key says it
-in one of its lines ("A window about cookies opens first? Press **Reject all**."). Whether a site
+that names the window's key in bold in its text or warning (in sight: the folded tip comes too late),
+and a short version with that key says it in one of its lines ("A window about cookies opens first? Press **Reject all**."). Whether a site
 shows the window depends on the country you serve: read the site signed out, from there, and list
 only what you saw.
 

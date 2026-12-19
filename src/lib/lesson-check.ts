@@ -622,6 +622,8 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   const countryPlaces = new Set(Object.keys(lesson.country ?? {}));
   const quotes = ctx.quotes?.(lang);
   const hints = ctx.hintWords?.(lang);
+  // A cookie window's keys (meta.cookieWindows) are no control of a step's drawing (rule label).
+  const cookieKeys = [...new Set((hints?.cookies ?? []).map((c) => c.key))];
   const text = (where: string, value: string | undefined, kind: 'block' | 'inline' = 'inline', place?: string) => {
     if (!value) return;
     if (/\bTODO\b/.test(value)) add('error', 'todo', where, 'still has a TODO');
@@ -774,7 +776,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
 
     const tryHere = practice?.try?.step === i + 1;
     const drawing = step.image?.src.endsWith('.svg') ? ctx.read(step.image.src) : undefined;
-    checkKind(step, { at, tryHere, drawing }, add);
+    checkKind(step, { at, tryHere, drawing, cookieKeys }, add);
     checkAway(step, at, ctx.openWords?.(lang), add);
     if (step.kind === 'do' && drawing !== undefined && NO_SCREEN.test(drawing) && step.away !== 'none') {
       add(
@@ -932,7 +934,7 @@ type Add = (level: Level, rule: string, where: string, message: string) => void;
  * that shows several of the controls the text names numbers them, and the text writes each number
  * after its name (rule label, an error: a published lesson may not leave the learner guessing).
  */
-function checkKind(step: Step, s: { at: string; tryHere: boolean; drawing: string | undefined }, add: Add) {
+function checkKind(step: Step, s: { at: string; tryHere: boolean; drawing: string | undefined; cookieKeys: string[] }, add: Add) {
   const src = step.image?.src;
   if (step.kind === 'read') {
     const words = wordCount(step.text) + wordCount(step.tip ?? '') + wordCount(step.warning ?? '');
@@ -971,7 +973,7 @@ function checkKind(step: Step, s: { at: string; tryHere: boolean; drawing: strin
         : `public/${src} marks nothing: on a spot step the picture marks each sign to notice, with numbers when there are several`,
     );
   }
-  const unlabeled = s.drawing === undefined ? [] : unlabeledControls(withoutOpenKey(step), s.drawing);
+  const unlabeled = s.drawing === undefined ? [] : unlabeledControls(withoutOpenKey(step), s.drawing, s.cookieKeys);
   if (unlabeled.length >= 2) {
     add(
       'error',
@@ -1261,7 +1263,8 @@ function checkTouch(lesson: Lesson, words: HintWords, add: Add) {
  * „Google““ / "Before you continue to Google", signed out in the EU) covers the page the lesson
  * talks about: the learner, sent there by the Open key, sees neither the search field nor the
  * button the step names (review round clear-r2, rubric point 11). So a step whose key opens such a
- * site names the window's key in bold, in its text, warning or tip, and a lesson whose short
+ * site names the window's key in bold in sight, in its text or warning (the tip is folded: the
+ * readers of round 2 pressed the key before they ever saw it), and a lesson whose short
  * version has the key (`open:` on the lesson) says it in a line of the short version. The sites and
  * their keys: meta.cookieWindows ("google.com = Reject all"); rule `first-visit`, an error in a
  * published lesson; silent while a language lists none.
@@ -1287,12 +1290,12 @@ function checkFirstVisit(lesson: Lesson, words: HintWords, add: Add) {
   }
   for (const [i, step] of lesson.steps.entries()) {
     const found = windowOf(step.open);
-    if (!found || names(found.key, [step.text, step.warning, step.tip])) continue;
+    if (!found || names(found.key, [step.text, step.warning])) continue;
     add(
       'error',
       'first-visit',
       `step ${i + 1}`,
-      `the key opens ${found.host}, which first shows a stranger a window about cookies over the page this step talks about: name the key to press there, in bold, in the text or the tip: **${found.key}** (meta.cookieWindows) (docs/LESSONS.md#doing-it-on-the-same-device)`,
+      `the key opens ${found.host}, which first shows a stranger a window about cookies over the page this step talks about: name the key to press there, in bold, in the step's text (in sight, not only in the folded tip): **${found.key}** (meta.cookieWindows) (docs/LESSONS.md#doing-it-on-the-same-device)`,
     );
   }
 }
@@ -1312,13 +1315,14 @@ function withoutOpenKey(step: Step): string {
  * drawing after it ("**Settings** (2)"). Words to type (a sentence, over five words) are no control.
  * Empty when the drawing labels any of them: then it does number its spots. One unlabelled name is
  * fine: the ring shows it. Several are an error (rule label): the learner cannot tell them apart.
+ * `skip`: keys of a window the drawing does not show (a cookie window's, meta.cookieWindows).
  */
-export function unlabeledControls(text: string, drawing: string): string[] {
+export function unlabeledControls(text: string, drawing: string, skip: readonly string[] = []): string[] {
   const shown = new Set([...drawing.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map((m) => (m[1] ?? '').trim()));
   const names: string[] = [];
   for (const m of text.matchAll(/\*\*(.+?)\*\*/g)) {
     const name = m[1] ?? '';
-    if (/[.?!:]$/.test(name) || name.split(/\s+/).length > 5) continue;
+    if (/[.?!:]$/.test(name) || name.split(/\s+/).length > 5 || skip.includes(name)) continue;
     // Its number: the first "(n)" after it, before the next name in bold or the end of the sentence.
     const after = text.slice((m.index ?? 0) + m[0].length).split(/\*\*|[.!?](?:\s|$)|\n/)[0] ?? '';
     const n = after.match(/\((\d+)\)/)?.[1];

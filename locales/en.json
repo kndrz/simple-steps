@@ -15,7 +15,7 @@
     "touchWords": "hold a finger, hold your finger, with your finger, with a finger, swipe, camera",
     "computerWords": "computer, computers, mouse, ctrl",
     "hardWords": "above all = most important, by default = unless you change it, another name = a different name, carry on = continue, carrying on = continuing, answer for = be responsible for, send it on = forward it",
-    "cookieWindows": "google.com = Reject all, gemini.google.com = Reject all, chromewebstore.google.com = Reject all",
+    "cookieWindows": "chatgpt.com = Reject non-essential, google.com = Reject all, gemini.google.com = Reject all, chromewebstore.google.com = Reject all",
     "textBudget": "220",
     "textBudgetStrict": "false"
   },

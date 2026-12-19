@@ -178,6 +178,11 @@ wait folded under one key, "Help: tabs and tip" ([DESIGN.md](DESIGN.md#screens),
   shows needs no words; a reason, an aside or "if it looks different" goes into the `tip:`.
 - **`warning:` only where the step can cost something** (money, an account, a code given away):
   it stays in sight on every phone.
+- **A cut leaves the rest readable.** After cutting a sentence, read the next one again: an "it"
+  that could point at two things names the thing again. A button the learner must not press
+  ("Download the app") is named in quotes, not in bold: bold means "press this". An icon with no
+  word on it is named by its look ("the microphone", "the square"); the word of its tooltip may
+  follow in the tip (review round clear-r2).
 - **A budget in letters, per language** (`lessons:check` rule `text-budget`): a step's text and
   warning together may hold `meta.textBudget` letters of `locales/<lang>.json` (Lithuanian 240,
   English 220: the middle step of each language on 2026-12-18; letters, because languages differ
@@ -194,8 +199,8 @@ the text is on the picture (`lessons:check` rule `numbers`, an error in a publis
 - Write the number right after the thing it marks: "In the field **First name** (1), type your
   first name", "Write your question (1). Press the arrow (2)". A group works too: "(1, 2)".
 - A step that lists the numbered things may be a numbered list instead: "1. They hurry you."
-- The numbers run 1, 2, 3 with none left out: a picture marked 1 and 3 makes the learner look
-  for a 2.
+- The numbers run 1, 2, 3 in the order the learner presses, with none left out: a picture marked
+  1 and 3 makes the learner look for a 2, and one that starts at 3 sends them to the wrong place.
 - A drawing's numbers are the ones in yellow badges; a number in a white circle is part of the
   drawing (the numbered lines of a recipe). A screenshot's numbers are written by the capture tool
   to `capture/picture-numbers.json`; a picture made by hand gets its line there by hand.
@@ -278,10 +283,15 @@ open with the Open button; addresses are practised in Try it.**
   press **Open gmail.com** in [step 1](lesson:01-email/1)", or a bookmark, or the app.
 - **The first visit.** A stranger to a site sees more than its regulars: Google, signed out in the
   EU, first covers its page with a window about cookies („Prieš pereinant į „Google““, "Before you
-  continue to Google"). A step whose Open key goes to such a site names the window's key in bold,
-  in its text or tip, and so does a line of a short version with that key ("A window about cookies
+  continue to Google"). A step whose Open key goes to such a site names the window's key in bold
+  in its text, in sight (the folded tip comes too late: the learner presses the key first), and so
+  does a line of a short version with that key ("A window about cookies
   opens first? Press **Reject all**."). The sites and their keys are `meta.cookieWindows` of
-  `locales/<lang>.json` (rule `first-visit`, an error; review round clear-r2).
+  `locales/<lang>.json` (rule `first-visit`, an error; review round clear-r2). A regular sees
+  something else again, and that needs a line in sight too: a phone already signed in to Google
+  opens the inbox at **Open gmail.com**, an account page (myaccount.google.com) asks for the
+  password first. A sign-up step says, in sight, where its code or link arrives (the mailbox, a
+  text message) before the next thing to type.
 - **Another app** (the email app, WhatsApp, the phone's camera, a texted code): `away: true` on the
   step. The player shows a card once, on the first step of a lesson that sends the learner out:
   "Keep this lesson open: do it in a new tab or in the app, then come back here"
@@ -781,6 +791,10 @@ country:
   translation until every place of its source is checked, and one whose place is still word for
   word the source's text. A place that holds a fact of this country again goes under its own
   `country:` too; one made general does not.
+- **A feature this country does not have yet** (an AI button some browsers show only in some
+  countries): the first step that needs it says so in sight, in a `step <n> warning` listed under
+  `country:`, and names **Skip this step** (review round clear-r2). Said only in a tip, the
+  learner looks for a button that is not there.
 - **A link to a site of one country** (a national domain, a government site) stops a published
   lesson outside a place listed under `country:`.
 - The list is for people and tools: the fork test rewrites exactly these places of its Spanish
@@ -876,7 +890,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a `do` step after an Open key whose place the data cannot tell: no picture of its own, no address, no `away: true` (rule `way-back`, [same device](#doing-it-on-the-same-device)) | |
 | a `do` step whose drawing shows no screen (`data-screen="none"`) without `away: none`; `away: none` on a step that is not `do`, or with `open:` or a web address (rule `come-back`) | a phrase beginners misread, from `meta.hardWords`, anywhere a learner reads (rule `plain`) |
 | a `do` step that only a phone can do (`meta.touchWords`: "hold a finger", "camera") in a lesson for computers too, saying nothing of a computer in its text or tip (`meta.computerWords`) (rule `touch`) | |
-| an Open key (a step's or the short version's) to a site that first shows a window about cookies (`meta.cookieWindows`), with no word in bold of the key to press there: in the step's text or tip, in a line of the short version (rule `first-visit`, [the first visit](#doing-it-on-the-same-device)) | |
+| an Open key (a step's or the short version's) to a site that first shows a window about cookies (`meta.cookieWindows`), with no word in bold of the key to press there: in the step's text or warning (not only the folded tip), in a line of the short version (rule `first-visit`, [the first visit](#doing-it-on-the-same-device)) | |
 | a step to do that names a real web address without `open:`, or tells the learner to type into (or press) the address bar outside the Try it step; `open:` on a step that is not `do`, not a whole `https://` address, or a text that does not name the key, **Open gmail.com** (rule `open`, [same device](#doing-it-on-the-same-device)) | |
 | a number on a step picture that the text never says as "(n)" (or as a numbered list), a "(n)" in the text that is on no mark of the picture, or a drawing's numbers with a gap (1 and 3, no 2) ([numbers in pictures](#numbers-in-pictures)) | |
 | a Try it screen on a step that is not a `do` step; a `do` step before it; `practiceFirst: true` without a Try it on step 1 ([recipes](#recipes)) | a place word ("at the top", "viršuje") next to the address bar, the tabs or **Back** in a step for every device, the short version or a Try it task (rule `position`) |

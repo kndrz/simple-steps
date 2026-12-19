@@ -645,8 +645,9 @@ describe('lesson checks', () => {
         .map((i) => `${i.level} ${i.where}`);
     const key = { open: 'https://www.google.com', text: 'Press **Open google.com**: it opens in a new tab.' };
     expect(found(lesson({}, key))).toEqual(['error step 1']);
-    // In the text, the warning or the folded tip; any capitals; another site, or a subdomain not listed: silent.
-    expect(found(lesson({}, { ...key, tip: 'A window about cookies opens first? Press **Reject all**.' }))).toEqual([]);
+    // In sight (text or warning), any capitals; the folded tip alone is not enough; another site, or a subdomain not listed: silent.
+    expect(found(lesson({}, { ...key, tip: 'A window about cookies opens first? Press **Reject all**.' }))).toEqual(['error step 1']);
+    expect(found(lesson({}, { ...key, warning: 'Cookies? Press **Reject all**, never Accept.' }))).toEqual([]);
     expect(found(lesson({}, { ...key, text: `${key.text} Cookies? Press **reject all**.` }))).toEqual([]);
     expect(found(lesson({}, { open: 'https://gmail.com', text: 'Press **Open gmail.com**.' }))).toEqual([]);
     expect(found(lesson({}, { open: 'https://accounts.google.com', text: 'Press **Open accounts.google.com**.' }))).toEqual([]);
@@ -989,6 +990,8 @@ describe('lesson checks', () => {
     expect(unlabeledControls('Type **chatgpt.com**, press **Enter**.', '<svg><text>chatgpt.com</text></svg>')).toEqual([]);
     // Words to type are no control.
     expect(unlabeledControls('Write **What is this plant?** and press **Send**.', plain)).toEqual(['Send']);
+    // A cookie window's key is no control of the drawing (meta.cookieWindows).
+    expect(unlabeledControls('A cookie window? Press **Reject all**. Then press **Paste**.', plain, ['Reject all'])).toEqual(['Paste']);
     const hint = (text: string, src: string) =>
       checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({}, { text, image: { src, alt: 'A screen' } }), body: '' }, ctx).filter(
         (i) => i.rule === 'label',

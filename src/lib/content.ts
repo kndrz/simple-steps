@@ -13,7 +13,7 @@ import { getCollection } from 'astro:content';
 import { loadConfig } from './config';
 import { localeFiles, makeT, templateContext } from './i18n';
 import { curriculumIssues, learnFirst, levelPath, type WhereQuestion, whereWalk } from './curriculum';
-import { checkLesson, formatIssue, openWordsOf, textBudgetOf, type CheckContext, unverifiedAllowed } from './lesson-check';
+import { checkLesson, formatIssue, hintWordsOf, openWordsOf, textBudgetOf, type CheckContext, unverifiedAllowed } from './lesson-check';
 import { asShown, pickVersions, shownAs, switchedOff } from './lesson-versions';
 import { resolveContentLinks } from './links';
 import { emailWords } from './email-copy';
@@ -84,6 +84,8 @@ function validatePublishedLessons(): Promise<void> {
       },
       openWords: (lang) => openWordsOf(localeFiles[lang] as Parameters<typeof openWordsOf>[0]),
       textBudget: (lang) => textBudgetOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
+      // The optional word lists: rule first-visit is an error, and rule label skips a cookie window's key.
+      hintWords: (lang) => hintWordsOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
     };
     const problems = lessons
       .filter((l) => l.data.status === 'published')
