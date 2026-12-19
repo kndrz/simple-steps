@@ -7,7 +7,10 @@
 #   places of the buttons. Real screenshots are an option: capture/manual/05-first-ai-question.md.
 # - ChatGPT's buttons are described by place and shape, not by name. Named in the tip of step 1, as
 #   chatgpt.com shows them logged out in Lithuanian (read off the page 2026-12-16): "Prisijungti" and
-#   "Registruotis nemokamai" at the top, the question field in the middle.
+#   "Registruotis nemokamai" at the top, the question field in the middle. On a phone only
+#   "Prisijungti" shows, at the top right (review round clear-r2, 2026-12-19).
+# - Cookie window: chatgpt.com, signed out, EU, phone, read 2026-12-19: „Naudojame slapukus“, keys
+#   **Atmesti nebūtinus** / **Priimti visus** (short version, step 1; rule first-visit).
 # Translating: the step 4 tip says AI also understands text typed without Lithuanian letters.
 #   Name your own language's letters, or drop that sentence.
 id: 05-first-ai-question
@@ -24,8 +27,8 @@ ai-stage: ask
 teaches: [ask-ai]
 short:
   - Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais, raštu arba balsu.
-  - Žemiau paspauskite **Atidaryti chatgpt.com** (paskyros nereikia) ir parašykite klausimą taip, kaip klaustumėte žmogaus.
-  - 'Atsakymas per ilgas ar per sudėtingas? Taip ir parašykite: „trumpiau“ arba „paaiškink paprastai“.'
+  - Žemiau paspauskite **Atidaryti chatgpt.com** (paskyros nereikia). Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
+  - Parašykite klausimą taip, kaip klaustumėte žmogaus. Atsakymas per ilgas ar per sudėtingas? Parašykite „trumpiau“ arba „paaiškink paprastai“.
   - DI kartais klysta, nors kalba užtikrintai. Svarbius dalykus pasitikrinkite.
   - Niekada nerašykite jam slaptažodžių, kortelės numerių ar asmens kodo.
 open: https://chatgpt.com
@@ -42,13 +45,13 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      „ChatGPT“ – viena iš dirbtinio intelekto programėlių. Pradžiai paskyros nereikia.
-
       Pirma pasipraktikuokite paveikslėlyje žemiau: jo adreso eilutėje įrašykite **chatgpt.com**. Tada paspauskite **Atidaryti chatgpt.com** – tikrasis „ChatGPT“ atsivers naujame skirtuke.
+
+      Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Paskyros nereikia.
     image:
       src: media/shared/chatgpt/open.svg
       alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta chatgpt.com. Po ja – „ChatGPT“ puslapis su teksto laukeliu klausimui.
-    tip: '**Prisijungti** ir **Registruotis nemokamai** puslapio viršuje skirti paskyrai. Jos nereikia: klausimą rašykite laukelyje per vidurį.'
+    tip: '„ChatGPT“ – viena iš dirbtinio intelekto programėlių. **Prisijungti** puslapio viršuje (kompiuteryje ir **Registruotis nemokamai**) skirti paskyrai. Jos nereikia: klausimą rašykite laukelyje per vidurį.'
   - title: Parašykite klausimą
     kind: do
     text: |
@@ -76,7 +79,7 @@ steps:
     text: |
       DI prisimena, apie ką kalbate. Klausimo kartoti nereikia.
 
-      Tame pačiame laukelyje parašykite trumpą prašymą (1): **Trumpiau.** arba **Paaiškink paprastais žodžiais.** Vėl paspauskite mygtuką su rodykle. Po jūsų prašymu atsiras naujas, trumpesnis atsakymas (2).
+      Tame pačiame laukelyje parašykite trumpą prašymą, pavyzdžiui, **Trumpiau** arba **Paaiškink paprastais žodžiais** (1). Vėl paspauskite mygtuką su rodykle. Po jūsų prašymu atsiras naujas, trumpesnis atsakymas (2).
     image:
       src: media/shared/chatgpt/shorter.svg
       alt: „ChatGPT“ puslapis su ilgu atsakymu. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis atsakymas.

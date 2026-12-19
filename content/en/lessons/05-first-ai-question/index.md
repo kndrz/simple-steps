@@ -7,7 +7,10 @@
 #   places of the buttons. Real screenshots are an option: capture/manual/05-first-ai-question.md.
 # - ChatGPT's buttons are described by place and shape, not by name, so the text holds in every language.
 #   Named in the tip of step 1, as chatgpt.com shows them logged out (read off the page 2026-12-16, en
-#   and lt): "Log in" and "Sign up for free" at the top, the question field in the middle.
+#   and lt): "Log in" and "Sign up for free" at the top, the question field in the middle. On a phone
+#   only "Log in" shows, at the top right (review round clear-r2, 2026-12-19).
+# - Cookie window: chatgpt.com, signed out, EU, phone, read 2026-12-19: "We use cookies", keys
+#   **Reject non-essential** / **Accept all** (short version, step 1; rule first-visit).
 # Translators: if another AI app is the usual one in your country, name it in step 1 with its address,
 # say whether it needs an account, and keep the five steps.
 id: 05-first-ai-question
@@ -25,8 +28,8 @@ ai-stage: ask
 teaches: [ask-ai]
 short:
   - AI (artificial intelligence) is a program you talk to in plain words, typed or spoken.
-  - Press **Open chatgpt.com** below (no account needed) and write your question the way you would ask a person.
-  - 'Answer too long or too complicated? Tell it so: “shorter” or “explain it simply”.'
+  - Press **Open chatgpt.com** below (no account needed). A window about cookies opens first? Press **Reject non-essential**.
+  - Write your question the way you would ask a person. Answer too long or too complicated? Write “shorter” or “explain it simply”.
   - AI is sometimes wrong and still sounds sure. Check anything that matters.
   - Never type passwords, card numbers or ID numbers into it.
 open: https://chatgpt.com
@@ -43,13 +46,13 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      ChatGPT is one of the AI apps. To start, you need no account.
-
       First practise in the picture below: type **chatgpt.com** in its address bar. Then press **Open chatgpt.com**: the real ChatGPT opens in a new tab.
+
+      A window about cookies? Press **Reject non-essential**. No account is needed.
     image:
       src: media/shared/chatgpt/open.svg
       alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.
-    tip: '**Log in** and **Sign up for free** at the top of the page are for an account. You do not need one: write your question in the field in the middle.'
+    tip: 'ChatGPT is one of the AI apps. **Log in** at the top of the page (on a computer, also **Sign up for free**) is for an account. You do not need one: write your question in the field in the middle.'
   - title: Write a question
     kind: do
     text: |
@@ -75,9 +78,9 @@ steps:
   - title: Ask for a shorter or simpler answer
     kind: do
     text: |
-      AI remembers what you are talking about. You do not repeat the question.
+      AI remembers what you are talking about. You do not need to repeat the question.
 
-      In the same field, write a short request (1): **Shorter.** or **Explain it in simple words.** Press the button with the arrow again. A new, shorter answer appears under your request (2).
+      In the same field, write a short request, such as **Shorter** or **Explain it in simple words** (1). Press the button with the arrow again. A new, shorter answer appears under your request (2).
     image:
       src: media/shared/chatgpt/shorter.svg
       alt: The ChatGPT page with a long answer. Under it the number 1 marks a short request, and the number 2 marks the new, shorter answer.
