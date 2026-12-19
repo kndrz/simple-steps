@@ -447,6 +447,46 @@ for (const size of [
   });
 }
 
+test('a Try it on a step that goes on in the opened tab: "Do this step in the … tab" follows the practice, with one "Tab gone?" link', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'phone sizes (one column: the text under the practice)');
+  // Decision 009: a later step of an app tour (lesson 16's training switch) practises first.
+  const step = steps().find(
+    (p) =>
+      html(p).includes('data-try-data') &&
+      /<\/h1>\s*<p class="way-back way-back-short"/.test(html(p).split('class="player-body"')[0] ?? ''),
+  );
+  test.skip(!step, 'no Try it step goes on in the tab an earlier key opened');
+  for (const size of [
+    { width: 375, height: 667 },
+    { width: 320, height: 568 },
+  ]) {
+    await page.setViewportSize(size);
+    await page.goto(step!);
+    await ready(page);
+    const at = `${size.width}x${size.height} ${step}`;
+    // Not under the title (read there, it sends the learner away before the practice): at the top of the step's text.
+    await expect(page.locator('.player-head [data-way-back]'), at).toHaveCount(0);
+    const line = page.locator('.player-body > [data-way-back="site"]:first-child');
+    await expect(line, at).toBeVisible();
+    const screen = (await page.locator('[data-try-screen]').boundingBox())!;
+    expect((await line.boundingBox())!.y, `${at}: under the practice screen`).toBeGreaterThan(screen.y + screen.height);
+    // One "Tab gone? Open … again", never two (the copy after the text for the shortest phones goes).
+    await expect(page.locator('.reopen:visible'), at).toHaveCount(1);
+    await expect(line.locator('.reopen'), at).toBeVisible();
+  }
+  // Without JavaScript the practice is hidden: the line stays under the title.
+  const context = await page
+    .context()
+    .browser()!
+    .newContext({ baseURL: info.project.use.baseURL, javaScriptEnabled: false, viewport: { width: 375, height: 667 } });
+  const plain = await context.newPage();
+  await plain.goto(step!);
+  await expect(plain.locator('.player-head > h1 + [data-way-back="site"]')).toBeVisible();
+  await context.close();
+});
+
 test("a step's tab is named after the site and the step first, then the lesson", async ({ page }) => {
   const step = steps().find((p) => /\/2\/$/.test(p));
   test.skip(!step, 'no lesson has two steps');

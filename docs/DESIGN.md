@@ -338,7 +338,11 @@ word next to them is the name.
   key the line is one way, "**Back to this lesson:** …". The site's line ends with a plain link
   (the Open key's arrow out of a box), "Tab gone? Open Google again", running on after its words
   and 48px tall to press: the key's address again, in a new tab. On the shortest phones (568px) it
-  follows the step's text instead, so the picture's marks stay 24px.
+  follows the step's text instead, so the picture's marks stay 24px. On a Try it step (a later
+  step of an app tour, [decision 009](decisions/DECISIONS.md#009-a-try-it-on-the-step-it-practises))
+  the line, link and all, moves to the top of the step's text, after the practice: read under the
+  title it would send the learner to the other tab before practising. Without JavaScript the
+  practice is hidden and the line stays under the title.
 - **"Show me how to switch tabs"**, a plain key in the "Help" fold of every step with the key or a
   way-back line, and behind the come-back card's "How to come back here" (which opens the sheet
   without opening the fold). It opens a sheet over the
