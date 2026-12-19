@@ -1,0 +1,41 @@
+# „Išbandykite čia“ 6-ajai pamokai (docs/LESSONS.md, "Try it").
+# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Programėlių
+# pavadinimai – įprasti tų programėlių pavadinimai telefone jūsų kalba.
+try:
+  step: 1
+  screen: phone-home
+  words:
+    apps:
+      - { id: camera, name: Kamera, icon: camera }
+      - { id: photos, name: Nuotraukos, icon: image }
+      - { id: phone, name: Telefonas, icon: phone }
+      - { id: messages, name: Žinutės, icon: message-circle }
+      - { id: mail, name: Paštas, icon: mail }
+      - { id: calendar, name: Kalendorius, icon: calendar }
+      - { id: clock, name: Laikrodis, icon: clock }
+      - { id: settings, name: Nustatymai, icon: settings }
+  tasks:
+    - do: tap
+      target: camera
+      ask: Atidarykite programėlę **Kamera**, lyg fotografuotumėte laišką.
+      wrong:
+        photos: Ši rodo jau turimas nuotraukas. Naujai nuotraukai atidarykite programėlę **Kamera**.
+      feedback:
+        right: Atsidaro kamera. Kol kas nefotografuokite.
+        again: Ieškokite programėlės su fotoaparato ženklu. Jos pavadinimas – **Kamera**.
+        hint: Tai pirmoji programėlė, viršuje kairėje.
+    - do: choose
+      show: opened
+      ask: Kurias laiško eilutes uždengiate prieš fotografuodami?
+      options:
+        - text: 'Asmens kodą, savo banko sąskaitos ir kortelės numerius.'
+          right: true
+        - text: Datą ir mokėtiną sumą.
+        - text: Jokių. DI viską pasilaiko sau.
+      feedback:
+        right: Kad paaiškintų laišką, DI nereikia žinoti, kas jūs.
+        again: DI reikia datų ir sumų, bet ne to, kas jūs. Uždenkite asmens kodą ir savo sąskaitos bei kortelės numerius.
+        hint: Uždenkite numerius, kurie priklauso tik jums.
+  done:
+    text: 'Dabar tikrai: ant tų savo laiško eilučių uždėkite popieriaus lapelį.'
+    show: opened

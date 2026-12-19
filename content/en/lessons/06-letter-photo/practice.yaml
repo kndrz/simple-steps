@@ -1,0 +1,41 @@
+# "Try it" for lesson 6 (docs/LESSONS.md, "Try it").
+# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The apps'
+# names are the usual names of these apps on a phone in your language.
+try:
+  step: 1
+  screen: phone-home
+  words:
+    apps:
+      - { id: camera, name: Camera, icon: camera }
+      - { id: photos, name: Photos, icon: image }
+      - { id: phone, name: Phone, icon: phone }
+      - { id: messages, name: Messages, icon: message-circle }
+      - { id: mail, name: Mail, icon: mail }
+      - { id: calendar, name: Calendar, icon: calendar }
+      - { id: clock, name: Clock, icon: clock }
+      - { id: settings, name: Settings, icon: settings }
+  tasks:
+    - do: tap
+      target: camera
+      ask: Open the **Camera** app, as for a photo of the letter.
+      wrong:
+        photos: That one shows the photos you already have. For a new one, open **Camera**.
+      feedback:
+        right: The camera opens. Do not take the photo yet.
+        again: Look for the app with a camera. Its name is **Camera**.
+        hint: It is the first app, at the top left.
+    - do: choose
+      show: opened
+      ask: Before the photo, which lines of the letter do you cover?
+      options:
+        - text: 'My ID number, my bank account number and my card number.'
+          right: true
+        - text: The date and the amount to pay.
+        - text: None. AI keeps everything to itself.
+      feedback:
+        right: AI does not need to know who you are to explain the letter.
+        again: AI needs the dates and amounts, but not who you are. Cover your ID number and your own account and card numbers.
+        hint: Cover the numbers that belong to you alone.
+  done:
+    text: 'Now do it for real: lay a slip of paper over those lines of your letter.'
+    show: opened
