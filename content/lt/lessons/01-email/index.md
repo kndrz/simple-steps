@@ -9,6 +9,20 @@
 # - Steps 7 and 8 (phone check, terms) cannot be reached by a script: they show wordless drawings
 #   (public/media/shared/email/). Nobody has read their bold words off a real screen yet: check them
 #   when you can (capture/manual/01-email.md).
+# - Read 2026-12-19 on Google's help pages (Phase B of review round clear-r2):
+#   - Step 1, a device already signed in: sign out first, or add an account from the profile picture
+#     at the top right (web „Pridėti paskyrą“, Gmail app „Pridėti kitą paskyrą“; help-page words, not
+#     read off a screen, so not in bold): https://support.google.com/mail/answer/56256?hl=lt,
+#     https://support.google.com/accounts/answer/1721977?hl=lt,
+#     https://support.google.com/mail/answer/6078445?hl=lt&co=GENIE.Platform%3DAndroid
+#   - Step 7: the phone check is needed only "sometimes" (text or call; costs as a usual message):
+#     https://support.google.com/accounts/answer/114129?hl=lt. Google said in 2025-02 that a QR code to
+#     scan would replace the texted code (https://9to5google.com/2025/02/24/gmail-sms-account-creation/);
+#     no Google help page shows that screen yet, so the tip names it without button words.
+#   - Step 8: a choice of "express" (all on) or "manual" personalisation before the terms, reported in
+#     the EU in 2022 (https://www.beuc.eu/enforcement/fast-track-surveillance); not seen live, so no
+#     button words. The settings can be turned off at any time:
+#     https://support.google.com/accounts/answer/54068
 # Translating: the step 5 tip and step 6 name the letters an address or a password cannot have
 #   (here: Lithuanian letters). Name your own language's letters there.
 id: 01-email
@@ -39,14 +53,17 @@ steps:
     kind: do
     open: {url: https://gmail.com, name: Google}
     text: |
-      „Gmail“ – nemokamas bendrovės „Google“ el. paštas. Paspauskite **Atidaryti gmail.com**: naujame skirtuke atsivers „Google“ prisijungimo puslapis.
+      Paspauskite **Atidaryti gmail.com**: naujame skirtuke atsivers „Google“ prisijungimo puslapis. Jame paspauskite **Sukurti paskyrą** (1).
 
-      Jame paspauskite **Sukurti paskyrą** (1).
+      Atsivėrė pašto dėžutė ar „Gmail“ programėlė? Adresą jau turite. Kaip jį pamatyti ar sukurti naują, rasite paspaudę **Pagalba**.
     image:
       src: third-party/lt/01-email/1.webp
       alt: „Google“ prisijungimo puslapis naujame skirtuke, viršuje jo adresas accounts.google.com. Rodyklė rodo į nuorodą „Sukurti paskyrą“, pažymėtą skaičiumi 1.
       credit: Gmail yra Google LLC prekių ženklas.
-    tip: Jei „Google“ paklaus, kam skirta paskyra, pasirinkite **Asmeniniams tikslams**. Atsivėrė „Gmail“ programėlė ar pašto dėžutė? Vadinasi, čia jau prisijungta prie „Google“ paskyros su el. pašto adresu. Jį pamatysite paspaudę apvalų paveikslėlį viršuje dešinėje. Norite naujo adreso? Paspaudę tą paveikslėlį, pasirinkite pridėti kitą paskyrą, tada **Sukurti paskyrą**.
+    tip: |
+      „Gmail“ – nemokamas bendrovės „Google“ el. paštas. Jei „Google“ paklaus, kam skirta paskyra, pasirinkite **Asmeniniams tikslams**.
+
+      Jau prisijungta prie „Google“? Savo adresą pamatysite paspaudę apvalų paveikslėlį viršuje dešinėje. Norite naujo adreso? Tame meniu pasirinkite pridėti paskyrą, tada **Sukurti paskyrą**. Atsivėrė paskyrų sąrašas? Pasirinkite naudoti kitą paskyrą, tada **Sukurti paskyrą**.
   - title: Įrašykite vardą ir pavardę
     kind: do
     text: |
@@ -113,19 +130,27 @@ steps:
     image:
       src: media/shared/email/phone-code.svg
       alt: Telefone – SMS žinutė su 6 skaitmenų kodu, pažymėta skaičiumi 1. Rodyklė rodo į puslapį, kuriame skaičiumi 2 pažymėtas laukelis kodui, o po juo – mygtukas.
-    tip: Taip „Google“ patikrina, ar paskyrą kuria žmogus. Pranešimas dingo? Perbraukite nuo viršutinio ekrano krašto žemyn. Darote kompiuteryje? Žinutę galite atidaryti telefone.
+    tip: |
+      Taip „Google“ patikrina, ar paskyrą kuria žmogus. Telefono numerio neprašo? Eikite prie kito žingsnio. Pranešimas dingo? Perbraukite nuo viršutinio ekrano krašto žemyn. Darote kompiuteryje? Žinutę galite atidaryti telefone.
+
+      Vietoj laukelio kodui rodomas QR kodas? Nuskenuokite jį telefono kamera ir darykite, ką rodo telefonas. Gali tekti išsiųsti SMS žinutę: paprastai ji kainuoja kaip įprasta.
     warning: Šio kodo niekam nesakykite ir nepersiųskite.
   - title: Sutikite su sąlygomis
     kind: do
     text: |
-      „Google“ dar gali pasiūlyti pridėti atsarginį el. pašto adresą. Kito adreso neturite arba nenorite jo pridėti? Paspauskite **Praleisti** (1).
+      „Google“ gali pasiūlyti pridėti atsarginį el. pašto adresą. Neturite ar nenorite? Paspauskite **Praleisti** (1). Puslapis apie suasmeninimą? Rinkitės, kaip norite: vėliau tai pakeisite.
 
-      Paskutiniame puslapyje – privatumo ir naudojimo sąlygos. Slinkite į apačią ir paspauskite **Sutinku** (2). Atsivers jūsų nauja pašto dėžutė.
+      Paskutiniame puslapyje – sąlygos. Slinkite į apačią ir paspauskite **Sutinku** (2). Atsivers nauja pašto dėžutė.
     image:
       src: media/shared/email/terms-agree.svg
       alt: 'Du puslapiai, tarp jų rodyklė. Pirmajame – vienas tuščias laukelis: 1 – šviesus mygtukas kairėje. Antrasis – ilgas teksto puslapis, paslinktas iki galo: 2 – tamsus mygtukas apačioje.'
-    tip: Kitą kartą naudokitės programėle „Gmail“ („Android“ telefonuose ji jau yra) arba paspauskite **Atidaryti gmail.com** [1 žingsnyje](lesson:01-email/1). Tada reikės tik adreso ir slaptažodžio.
+    tip: |
+      Siūlomi du suasmeninimo būdai? Greitasis paprastai viską įjungia, rankinis leidžia pasirinkti. Šiuos nustatymus bet kada pakeisite svetainėje [myaccount.google.com](https://myaccount.google.com).
+
+      Kitą kartą paspauskite **Atidaryti gmail.com** [1 žingsnyje](lesson:01-email/1) arba naudokitės programėle „Gmail“ („Android“ telefonuose ji jau yra). Į ją šią paskyrą pridėsite paspaudę apvalų paveikslėlį viršuje dešinėje ir pasirinkę pridėti kitą paskyrą. Tada reikės tik adreso ir slaptažodžio.
 ---
 Pasidėkite šalia telefoną, lapą ir rašiklį.
+
+Turite „Android“ telefoną? Tada „Gmail“ adresą greičiausiai jau turite. Jį pamatysite programėlėje „Gmail“, paspaudę apvalų paveikslėlį viršuje dešinėje.
 
 Patogiausia pamoką skaityti viename įrenginyje, o el. paštą kurti kitame. Turite tik telefoną? Tiks ir jis: pamoka ir „Google“ bus skirtinguose skirtukuose.
