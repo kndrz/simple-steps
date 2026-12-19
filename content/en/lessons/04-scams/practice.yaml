@@ -1,0 +1,41 @@
+# "Try it" for lesson 4 (docs/LESSONS.md, "Try it").
+# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The apps'
+# names are the usual names of these apps on a phone in your language.
+try:
+  step: 4
+  screen: phone-home
+  words:
+    apps:
+      - { id: phone, name: Phone, icon: phone }
+      - { id: messages, name: Messages, icon: message-circle }
+      - { id: camera, name: Camera, icon: camera }
+      - { id: photos, name: Photos, icon: image }
+      - { id: mail, name: Mail, icon: mail }
+      - { id: calendar, name: Calendar, icon: calendar }
+      - { id: clock, name: Clock, icon: clock }
+      - { id: settings, name: Settings, icon: settings }
+  tasks:
+    - do: tap
+      target: phone
+      ask: Open the **Phone** app.
+      wrong:
+        messages: That one is for messages. The number goes into **Phone**, the app with a phone handset.
+      feedback:
+        right: Phone opens. Here you type the bank's number without calling.
+        again: Look for the app with a phone handset. Its name is **Phone**.
+        hint: It is the first app, at the top left.
+    - do: choose
+      show: opened
+      ask: Which number do you type and save as **My bank**?
+      options:
+        - text: The one on the back of my bank card.
+          right: true
+        - text: The one in a message that says my account is blocked.
+        - text: The one a caller “from the bank” just gave me.
+      feedback:
+        right: That number really belongs to your bank.
+        again: A message or a caller can give you a scammer's number. Take the real number from your card, your contract or the bank's website.
+        hint: Turn your bank card over. The number is on the back.
+  done:
+    text: 'Now do it for real: turn your bank card over and type the bank''s phone number in **Phone**. Save it as **My bank**.'
+    show: opened

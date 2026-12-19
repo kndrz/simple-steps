@@ -375,14 +375,16 @@ describe('practice.yaml files', () => {
     const fixtures = 'tests/fixtures/practice';
     const all = readdirSync(fixtures).flatMap((lang) => readdirSync(join(fixtures, lang, 'lessons')).map((id) => ({ lang, id })));
 
-    it('use the screens no real lesson uses, and are valid', () => {
+    it('cover the screens no real lesson uses, and are valid', () => {
       const screens = new Set<string>();
       for (const { lang, id } of all) {
         const data = parse(readFileSync(join(fixtures, lang, 'lessons', id, 'practice.yaml'), 'utf8'));
         expect(problems(data), `${lang}/${id}`).toEqual([]);
         screens.add(data.try.screen);
       }
-      expect([...screens].sort()).toEqual(['app-store', 'phone-home', 'settings']);
+      const real = new Set(files.map((f) => parse(readFileSync(f.path, 'utf8')).try?.screen));
+      // Every screen is tried in a browser: by a real lesson (tests/e2e/practice.spec.ts) or a test lesson.
+      for (const screen of SCREENS) expect(real.has(screen) || screens.has(screen), screen).toBe(true);
     });
 
     it('are not lessons of the site', () => {

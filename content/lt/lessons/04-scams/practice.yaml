@@ -1,0 +1,41 @@
+# „Išbandykite čia“ 4-ajai pamokai (docs/LESSONS.md, "Try it").
+# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Programėlių
+# pavadinimai – įprasti tų programėlių pavadinimai telefone jūsų kalba.
+try:
+  step: 4
+  screen: phone-home
+  words:
+    apps:
+      - { id: phone, name: Telefonas, icon: phone }
+      - { id: messages, name: Žinutės, icon: message-circle }
+      - { id: camera, name: Kamera, icon: camera }
+      - { id: photos, name: Nuotraukos, icon: image }
+      - { id: mail, name: Paštas, icon: mail }
+      - { id: calendar, name: Kalendorius, icon: calendar }
+      - { id: clock, name: Laikrodis, icon: clock }
+      - { id: settings, name: Nustatymai, icon: settings }
+  tasks:
+    - do: tap
+      target: phone
+      ask: Atidarykite programėlę **Telefonas**.
+      wrong:
+        messages: Ši skirta žinutėms. Numeris įvedamas programėlėje **Telefonas** – su ragelio ženklu.
+      feedback:
+        right: Atsidaro „Telefonas“. Čia banko numerį įvesite neskambindami.
+        again: Ieškokite programėlės su ragelio ženklu. Jos pavadinimas – **Telefonas**.
+        hint: Tai pirmoji programėlė, viršuje kairėje.
+    - do: choose
+      show: opened
+      ask: Kurį numerį įvedate ir išsisaugote pavadinimu **Mano bankas**?
+      options:
+        - text: 'Tą, kuris yra kitoje mano mokėjimo kortelės pusėje.'
+          right: true
+        - text: 'Tą, kuris yra žinutėje, kurioje rašoma, kad mano sąskaita užblokuota.'
+        - text: 'Tą, kurį ką tik padiktavo skambinęs „banko darbuotojas“.'
+      feedback:
+        right: Tas numeris tikrai yra jūsų banko.
+        again: Žinutė ar skambinantis žmogus gali duoti sukčiaus numerį. Tikrą numerį imkite iš kortelės, sutarties arba banko svetainės.
+        hint: Apverskite mokėjimo kortelę. Numeris – kitoje pusėje.
+  done:
+    text: 'Dabar tikrai: apverskite mokėjimo kortelę ir įveskite banko telefono numerį programėlėje **Telefonas**. Išsisaugokite jį pavadinimu **Mano bankas**.'
+    show: opened

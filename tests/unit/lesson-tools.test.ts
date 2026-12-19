@@ -204,6 +204,8 @@ describe('new-locale', () => {
   it("a copy names the source's text as it is (committed or not), never the source's own stamp", () => {
     // A lesson not committed yet, itself translated from Lithuanian (as the English template is).
     cpSync(join(root, 'content/en/lessons/04-scams'), join(root, 'content/en/lessons/60-new'), { recursive: true });
+    // A lesson without "Try it" (04-scams has one since lane ss-tryit-more): its stamp names index.md alone.
+    rmSync(join(root, 'content/en/lessons/60-new/practice.yaml'), { force: true });
     const file = join(root, 'content/en/lessons/60-new/index.md');
     writeFileSync(file, readFileSync(file, 'utf8').replace('id: 04-scams', 'id: 60-new'));
     expect(readLesson('en', '60-new', root).data.translatedFrom).toMatchObject({ lang: 'lt' });
