@@ -56,7 +56,7 @@ steps:
 
       **Kaip pašalinti kalkes iš virdulio?**
 
-      Tada paspauskite apvalų mygtuką su rodykle laukelio dešinėje.
+      Paspauskite apvalų mygtuką su rodykle.
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.

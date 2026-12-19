@@ -57,7 +57,7 @@ steps:
 
       **How do I remove limescale from a kettle?**
 
-      Then press the round button with an arrow, on the right of the field.
+      Press the round button with an arrow.
     image:
       src: media/shared/chatgpt/send.svg
       alt: The ChatGPT page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
