@@ -41,7 +41,8 @@ if (root) {
     showPicture($('[data-learner-picture]', greeting), profile);
     $('[data-name]', greeting).textContent = fillText(greeting.dataset.text, { name });
     const link = more.querySelector<HTMLAnchorElement>('[data-who-link]');
-    if (link && store.listProfiles().length > 1) link.textContent = fillText(link.dataset.change, { name });
+    const words = link?.querySelector<HTMLElement>('[data-who-words]');
+    if (link && words && store.listProfiles().length > 1) words.textContent = fillText(link.dataset.change, { name });
   };
 
   const offerNext = () => {

@@ -142,8 +142,28 @@
   display: block;
   padding-block: 0.7rem;
 }
+/* The ways into the lessons in one row: the key to the whole list, then the two other ways to
+   choose, centred on the key; on a phone the links wrap under it. */
+.home-ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-6);
+}
 .home-all {
-  margin: 0 0 var(--s-5);
+  margin: 0;
+}
+.home-ways .link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-5);
+}
+/* The links for some visitors only (first time here, a shared device): apart from the lessons,
+   under a thin line, side by side on a laptop. */
+.link-list.home-also {
+  margin-top: var(--s-5);
+  padding-top: var(--s-3);
+  border-top: 0.0625rem solid var(--line);
 }
 .link-list {
   display: grid;
@@ -208,6 +228,11 @@
   }
   .home-more {
     grid-column: 1 / -1;
+  }
+  .home-also {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    column-gap: var(--s-7);
   }
 }
 

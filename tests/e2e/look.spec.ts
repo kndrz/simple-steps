@@ -71,6 +71,21 @@ test("home: one sheet per level, two side by side on a wide screen; every lesson
   }
 });
 
+test('home: the ways into the lessons in one row; the links for some visitors each with its icon', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  await page.setViewportSize(LAPTOP);
+  await page.goto('');
+  const key = await box(page, '.home-ways .home-all a');
+  const links = page.locator('.home-ways .link-list a');
+  for (let i = 0; i < (await links.count()); i++) {
+    const link = (await links.nth(i).boundingBox())!;
+    expect(Math.abs(link.y + link.height / 2 - (key.y + key.height / 2)), 'beside the key, on its middle').toBeLessThan(8);
+    expect(link.x).toBeGreaterThan(key.x + key.width);
+  }
+  const bare = await page.locator('.home-also a').evaluateAll((all) => all.filter((a) => !a.querySelector('svg.icon')).length);
+  expect(bare, 'every link has its icon, like the ones above').toBe(0);
+});
+
 test("a lesson's first page on a laptop: the list of steps beside the short version, on the first screen", async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   await page.setViewportSize(LAPTOP);

@@ -194,7 +194,8 @@ Lucide, stroke 2, sized `1.25em` beside a label. Icons that are already in the l
 Added for this site (library candidates): `zoom-in`, `zoom-out`, `printer`, `rotate-ccw`
 ("show me again"), `lightbulb` (tip), `footprints` (number of steps), `languages`, `clipboard-list`
 (the short version; not a lightning bolt, which says "electricity" to anyone in a trade),
-`hourglass` (steps still being written), `shapes` ("Explain it simply": a few plain shapes, like
+`hourglass` (steps still being written), `info` (home: how this site works), `users` (home: a
+shared device), `shapes` ("Explain it simply": a few plain shapes, like
 its drawings), `chart-no-axes-column-increasing` (a level: bars that grow), `layout-grid` (the
 list by topic), `signpost` ("Where do I start?"), `monitor-smartphone` (the devices a lesson is
 for), and the pictures a lesson group can ask for in `groups.yaml`: `door-open` (start), `wrench`
@@ -433,8 +434,11 @@ on a plain sheet (no account, progress is not sent anywhere, no ads). Under them
 level by level in the walking order (each level's name links to its page), as plain links:
 someone who came for one answer is one press away from it. Each level is a plain sheet (thin line,
 no edge: read, not pressed) with a thin line between its lessons, and the whole row is the
-lesson's link; two sheets side by side from 768px (`tests/e2e/look.spec.ts`). Then a plain "See all lessons" key and
-two links with their icons: "Where do I start?" and "Lessons by level". No pictures: the lessons
+lesson's link; two sheets side by side from 768px (`tests/e2e/look.spec.ts`). Then the ways into
+the lessons in one row: a plain "See all lessons" key and, beside it on its middle, two links with
+their icons, "Where do I start?" and "Lessons by level". Under a thin line, the links for some
+visitors only, each with its icon too: "First time here? See how this website works" (`info`) and
+"Do several people learn on this device? Choose who is learning" (`users`). No pictures: the lessons
 are the content. Without a start question "Start here" opens the first lesson of the level path.
 Above the headline, one lesson may wait as a short link with its track's icon, "Jump straight in:
 Your first question to AI" (`featured:` in `site.config.yaml`, so a fork picks its own): for the

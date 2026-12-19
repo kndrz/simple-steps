@@ -10,7 +10,9 @@ import ArrowRight from '@lucide/astro/icons/arrow-right';
 import BookOpen from '@lucide/astro/icons/book-open';
 import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
 import Check from '@lucide/astro/icons/check';
+import Info from '@lucide/astro/icons/info';
 import Signpost from '@lucide/astro/icons/signpost';
+import Users from '@lucide/astro/icons/users';
 import Base from '../../layouts/Base.astro';
 import GroupIcon from '../../components/GroupIcon.astro';
 import LearnerPictures from '../../components/LearnerPictures.astro';
@@ -128,30 +130,49 @@ const data = jsonForScript(
             ))
           }
         </div>
-        <p class="home-all" data-all-row>
-          <a class="button button-secondary" href={lessonsHref}><BookOpen class="icon" />{t('home.allLessons')}</a>
-        </p>
-      </section>
-      <ul class="link-list">
-        {
-          where && (
+        <!-- The ways into the lessons in one row: the key to the whole list, then the two other
+             ways to choose (tests/e2e/look.spec.ts). -->
+        <div class="home-ways">
+          <p class="home-all" data-all-row>
+            <a class="button button-secondary" href={lessonsHref}><BookOpen class="icon" />{t('home.allLessons')}</a>
+          </p>
+          <ul class="link-list">
+            {
+              where && (
+                <li>
+                  <a class="icon-link" href={localeHref(lang, 'where')} data-where-link>
+                    <Signpost class="icon" />
+                    {t('where.title')}
+                  </a>
+                </li>
+              )
+            }
             <li>
-              <a class="icon-link" href={localeHref(lang, 'where')} data-where-link>
-                <Signpost class="icon" />
-                {t('where.title')}
+              <a class="icon-link" href={localeHref(lang, 'levels')} data-levels-link>
+                <ChartNoAxesColumnIncreasing class="icon" />
+                {t('levels.title')}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <!-- For some visitors only: each with its icon, like the links above, apart from the lessons. -->
+      <ul class="link-list home-also">
+        {
+          first && config.start && (
+            <li>
+              <a class="icon-link" href={localeHref(lang, 'lessons', first.slug)}>
+                <Info class="icon" />
+                {t('home.howItWorks')}
               </a>
             </li>
           )
         }
         <li>
-          <a class="icon-link" href={localeHref(lang, 'levels')} data-levels-link>
-            <ChartNoAxesColumnIncreasing class="icon" />
-            {t('levels.title')}
+          <a class="icon-link" href={localeHref(lang, 'who')} data-who-link data-change={t('who.change', { name: '{name}' })}>
+            <Users class="icon" />
+            <span data-who-words>{t('who.homeLink')}</span>
           </a>
-        </li>
-        {first && config.start && <li><a href={localeHref(lang, 'lessons', first.slug)}>{t('home.howItWorks')}</a></li>}
-        <li>
-          <a href={localeHref(lang, 'who')} data-who-link data-change={t('who.change', { name: '{name}' })}>{t('who.homeLink')}</a>
         </li>
       </ul>
     </div>

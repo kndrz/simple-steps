@@ -329,7 +329,9 @@ forks should read **Changed** and **Removed** before pulling).
 
 ### Changed
 - **Look-and-feel round 2.** The footer stands on a band of its own (`--sunken`, under a thin
-  line), so the end of the page shows at a glance. New checks: `tests/e2e/look.spec.ts`. Scores
+  line), so the end of the page shows at a glance. Home: the ways into the lessons in one row ("See
+  all lessons" with "Where do I start?" and "Lessons by level" beside it); the links for some
+  visitors (first time here, a shared device) under a thin line, each with its icon. New checks: `tests/e2e/look.spec.ts`. Scores
   and before/after boards: `docs/DESIGN.md` › "Look-and-feel round 2".
 - **Look-and-feel round 1 (a normal, modern site for adults of about 40 to 60).** The footer on
   every page: the language and the page links left, the contact right, the small print last under
