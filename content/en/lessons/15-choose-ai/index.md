@@ -17,6 +17,10 @@
 # - Every picture is a drawing shared by all languages (public/media/shared/ai-basics/); the only words
 #   in them are the four app names, the same in every language.
 #   The four apps are four plain shapes, never a company's sign.
+# - Step 7: its Open key goes to chatgpt.com. Its cookie window (a phone, signed out, from the EU,
+#   checked 2026-12-19): "We use cookies", buttons "Reject non-essential" / "Accept all". Copilot is a
+#   link to copilot.com (copilot.microsoft.com redirects there; its cookie strip says "Accept" /
+#   "Reject", checked 2026-12-19, see lesson 19).
 # Translating: the first sentence of the introduction ("Nobody pays to be named ..., and this website
 # earns nothing ...") must be true for your site. If it is not, remove it. The link texts
 # "Start with ..." are the titles of lessons 16 to 19.
@@ -37,9 +41,9 @@ reviewed: 2026-12-14
 short:
   - For a beginner the four big AI apps do much the same. Pick one and start. You can change at any time.
   - 'You do not want to compare? [Start with ChatGPT](lesson:16-chatgpt). It is the best known, and in many countries it works without an account.'
-  - You have a Google account (an Android phone, Gmail)? Take [Gemini](lesson:17-gemini). You sign in to Windows or Outlook? Take [Copilot](lesson:19-copilot).
+  - You have a Google account (an Android phone, Gmail)? Choose [Gemini](lesson:17-gemini). You sign in to Windows or Outlook? Choose [Copilot](lesson:19-copilot).
   - The free version is enough. Close every offer to pay.
-  - In any of them, open the settings and switch off what the app learns and keeps from your chats. Never type passwords or bank details.
+  - In any of them, switch off the settings that let the app learn from your chats. Never type passwords or bank details.
 explain:
   image: media/shared/explain/four-counters.svg
   alt: 'A hall with four counters side by side. Behind each stands the same kind of helper, under a sign with a plain shape: a circle, a square, a triangle, a diamond. A person looks at them.'
@@ -78,22 +82,22 @@ steps:
   - title: Or choose by what you already have
     kind: read
     text: |
-      Find your case in the picture.
-
       1. You have a Google account (Android, Gmail): [Gemini](lesson:17-gemini).
-      2. You sign in to Windows or Outlook: [Copilot](lesson:19-copilot).
+      2. You sign in to your own Windows or Outlook: [Copilot](lesson:19-copilot).
       3. You have neither, or are not sure: [ChatGPT](lesson:16-chatgpt).
+
+      Several fit? Any one will do.
     image:
       src: media/shared/ai-basics/choose-have.svg
       alt: 'Three cases, each with an arrow down to the name of an app. 1: a phone with an envelope, Gemini. 2: a desktop computer, Copilot. 3: a browser window, ChatGPT.'
-    tip: Several fit? Take the first one. With an account you already have, you do not need to sign up. Signing in to Windows or Outlook usually means a Microsoft account. Open the app with the key in its lesson.
-    warning: 'In an app store, check the maker: some copies have a similar name.'
+    tip: 'With an account you already have, you do not need to sign up. Signing in to Windows or Outlook usually means a Microsoft account. A work account belongs to your employer: do not use it for private questions.'
+    warning: 'Use the button in the app''s lesson: stores have fake apps.'
   - title: What each one asks of you
     kind: read
     text: |
       In each app, a free account keeps your chats.
 
-      - ChatGPT: in many countries it answers without one. Then nothing is saved.
+      - ChatGPT: in many countries it answers without an account, saving nothing.
       - Gemini: it needs a Google account.
       - Copilot: it answers without a Microsoft account.
       - Claude: it needs an account. Signing up sends a code to your mobile phone.
@@ -104,36 +108,36 @@ steps:
   - title: The free version is enough
     kind: read
     text: |
-      Each app will offer you a paid plan. You do not need one to learn, or for everyday questions.
+      Each app will offer a paid plan. You do not need one to learn, or for everyday questions.
 
-      Close an offer to pay with the small cross, or with words like “Not now” or “No, thanks”.
+      To close an offer to pay, press the small cross or words like “Not now” or “No, thanks”.
     image:
       src: media/shared/ai-basics/free-enough.svg
-      alt: An AI app covered by an offer with a star and coins. The wide pay key has a red cross next to it. The small cross that closes the offer is circled.
+      alt: An AI app covered by an offer with a star and coins. The wide pay button has a red cross next to it. The small cross that closes the offer is circled.
     tip: The free version has a limit. After many questions the app asks you to wait, or its answers get simpler. Come back in a few hours, or ask in another app in the meantime.
-    warning: A free version never needs your bank card. A page that asks for it is selling something, or it is a copy.
+    warning: A free version never needs your bank card. A page that asks for your card is selling something, or it is a fake.
   - title: The switches and one rule
     kind: read
     text: |
       Do two things on the first day.
 
-      1. In the settings, turn off the switches that let the app learn from your chats and keep them.
+      1. In the settings, turn off the switches that let the app learn from your chats and remember them. Each app's lesson shows where.
       2. Remember what never goes into a chat: passwords, codes, bank card numbers, ID numbers.
     image:
       src: media/shared/ai-basics/training-off.svg
       alt: A list of settings in an AI app. The middle one, about learning from your chats, has its switch turned off and circled.
-    tip: 'The lesson about each app shows where these switches are and what they are called. Most apps also have a chat that does not stay in your list, often called temporary or incognito. The company still keeps it for a while, so here too: no passwords, no codes.'
+    tip: 'Most apps also have a chat that does not stay in your list, often called temporary or incognito. The company still keeps it for a while, so here too: no passwords, no codes.'
   - title: Still not sure? Ask two of them
     kind: do
-    away: true
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Think of a real question of your own. Ask it in two apps, in the same words. The quickest are [ChatGPT](lesson:16-chatgpt) and [Copilot](lesson:19-copilot): in many countries both answer without an account.
+      Think of a real question of your own. Press **Open chatgpt.com** and ask it. A window about cookies? Press **Reject non-essential**.
 
-      Compare the answers. Which one did you understand at once? Keep that app.
+      Ask exactly the same question on [copilot.com](https://copilot.com). Which app's answer did you understand at once? Keep that app.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: One question at the top, with arrows to two phones. Each shows a different answer. The phone with the shorter answer is circled and ticked.
-    tip: 'Any two of the four will do. Each has its own lesson: [ChatGPT](lesson:16-chatgpt), [Gemini](lesson:17-gemini), [Claude](lesson:18-claude), [Copilot](lesson:19-copilot). There is no best one for everybody. The best one is the one whose answers you understand.'
+    tip: 'In many countries ChatGPT and Copilot answer without an account. A strip about cookies on Copilot? Press **Reject**. Any other two of the four will do too. Each has its own lesson: [ChatGPT](lesson:16-chatgpt), [Gemini](lesson:17-gemini), [Claude](lesson:18-claude), [Copilot](lesson:19-copilot). There is no best one for everybody. The best one is the one whose answers you understand.'
 ---
 Nobody pays to be named in this lesson, and this website earns nothing from your choice.
 
