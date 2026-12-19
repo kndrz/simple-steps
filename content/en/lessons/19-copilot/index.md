@@ -6,7 +6,17 @@
 #   https://support.microsoft.com/en-us/microsoft-365-copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365.
 # - Address: copilot.microsoft.com answers with a redirect to copilot.com (checked with a plain
 #   request); Microsoft's pages name both, and copilot.cloud.microsoft too.
-# - Cookie strip (step 1 tip): copilot.com shows Microsoft's strip "Accept" / "Reject" / "Manage cookies"
+# - The Open key goes to copilot.com (2026-12-19; it was copilot.microsoft.com, which redirects there).
+# - First visit, signed out (Chromium without an account from the EU, lt-LT and en-GB, 2026-12-19):
+#   copilot.com shows a page "Sign into Copilot", not the chat. On a computer it has a black "Sign in"
+#   button; on a phone (412 px) a round account button at the top right whose label "Sign in" is hidden
+#   (aria-label "Sign in"), "Download the app" (opens the app store) and sometimes "Upgrade Copilot".
+#   Its FAQ says "Microsoft Copilot is free with a signed-in Microsoft account", while the help page above
+#   still says sign-in isn't required. Maybe an effect of a data-centre address: check on a real phone
+#   at home (capture/manual/ai-providers.md). Steps 1 and 2 name these buttons; nothing else relies on it.
+#   Its sign-in link opens login.microsoftonline.com (lt-LT: "Neturite paskyros? Susikurkite!", "Tolyn"), not the
+#   login.live.com page of the step 2 picture.
+# - Cookie strip (step 1 text): copilot.com shows Microsoft's strip "Accept" / "Reject" / "Manage cookies"
 #   (Chromium without an account, en-GB and lt-LT, checked 2026-12-19).
 # - A new Copilot app for web, desktop and phones since 2026-08-18. Its controls: Settings >
 #   Personalization > "Saved memories" ("Manage" > "Delete all memories"), "One shared experience",
@@ -51,12 +61,12 @@ teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
 reviewed: 2026-12-14
 short:
-  - Copilot is an AI app from the company Microsoft. Asking by typing is free. Press **Open copilot.microsoft.com** below.
+  - Copilot is an AI app from the company Microsoft. Asking by typing is free. Press **Open copilot.com** below.
   - It answers without signing in. A free Microsoft account saves your chats and adds voice.
   - Ask in plain words. Type, speak (the voice button) or add a photo (the plus sign).
-  - Microsoft says that chats in the new Copilot app do not train its AI models. Still switch off **Saved memories** and **Allow ads personalization**.
+  - Microsoft says that chats in the new Copilot app do not train its AI models. Even so, switch off **Saved memories** and **Allow ads personalization**.
   - Never type passwords, card numbers or ID numbers. Copilot has no temporary chat. For a private question, ask without signing in.
-open: https://copilot.microsoft.com
+open: https://copilot.com
 explain:
   image: media/shared/explain/counter-fourth.svg
   alt: A hall with four counters, each with a helper under a sign with a plain shape. The fourth helper, under the diamond, is yellow. The other three are grey. A person looks at them.
@@ -71,26 +81,26 @@ country:
 steps:
   - title: Open Copilot
     kind: do
-    open: {url: https://copilot.microsoft.com, name: Copilot}
+    open: {url: https://copilot.com, name: Copilot}
     text: |
-      Copilot is an AI app from the company Microsoft. You ask in plain words, and it answers in writing or aloud.
+      Press **Open copilot.com**: Copilot opens in a new tab. A window about cookies? Press **Reject**.
 
-      Press **Open copilot.microsoft.com**: Copilot opens in a new tab. Its address there is **copilot.com**: the same Microsoft page.
+      Do not press “Download the app” or “Upgrade Copilot”: you need neither.
     image:
       src: media/shared/copilot/open.svg
       alt: A browser window. The address bar at the top shows copilot.microsoft.com and is circled. Under it is the Copilot page with a text field for a question at the bottom.
-    tip: A strip about cookies appears? Press **Reject**. Copilot is also an app for Windows and for phones. Check that the maker is Microsoft.
+    tip: 'Copilot is an AI app from the company Microsoft. You ask in plain words, and it answers in writing or aloud. You can also install it on Windows and on phones: then check that the maker is Microsoft.'
   - title: Sign in with a Microsoft account
     kind: do
     text: |
-      A free Microsoft account saves your chats and adds voice. Press **Sign in**.
+      Press **Sign in**. On a phone, **Sign in** may be the round button at the top right.
 
       Microsoft's sign-in page opens. Type the email address you use for Windows or Outlook. No account? Press **Create an account**.
     image:
       src: third-party/en/19-copilot/2.webp
       alt: Microsoft's sign-in page. The field for an email address is circled. Under the Next button, an arrow points at the line Create an account.
       credit: Microsoft is a trademark of the Microsoft group of companies.
-    tip: 'Signing in is not required: Copilot answers simple questions without it, but nothing is saved. An account also allows longer conversations. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that offer.'
+    tip: 'A free Microsoft account saves your chats and adds voice and longer conversations. Without signing in, Copilot can answer simple questions, but nothing is saved. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that offer.'
   - title: Ask your first question
     kind: do
     text: |
@@ -107,7 +117,7 @@ steps:
   - title: Talk instead of typing
     kind: do
     text: |
-      Voice needs you signed in. Press the voice button on the right of the text field: a microphone or sound waves. The first time, your browser asks to use the microphone: allow it.
+      For voice, you must be signed in. Press the voice button on the right of the text field: a microphone or sound waves. The first time, your browser asks to use the microphone: allow it.
 
       Copilot greets you. Speak, and it answers aloud. To end, press the **X**.
     image:
@@ -126,11 +136,11 @@ steps:
       src: media/shared/copilot/plus.svg
       alt: The Copilot page. The plus sign at the left end of the text field is circled.
     tip: 'Copilot can look at a plant, a broken part, a letter or an error on a screen. It may ask you to sign in before it takes a photo. A whole lesson on photos: [Photo of a letter: ask AI](lesson:06-letter-photo).'
-    warning: Before you send it, cover names, addresses and document numbers in the photo.
+    warning: Before you send the photo, cover names, addresses and document numbers on it.
   - title: Switch off memory and personalised ads
     kind: do
     text: |
-      On a phone, first open the menu at the top left. At the bottom, press your name, then **Settings** and **Personalization** (1).
+      On a phone, first open the menu at the top left. Press your name, then **Settings** and **Personalization** (1).
 
       Switch off both (2): **Saved memories** and **Allow ads personalization**.
     image:
@@ -151,7 +161,7 @@ steps:
       src: media/shared/copilot/sign-out.svg
       alt: The Copilot page. The number 1 marks your name at the bottom of the side menu. The number 2 marks the line for signing out in the small menu, an arrow leaving a door; it is circled.
     tip: Copilot has no temporary chat, so the closest thing is to ask without signing in. Then Copilot does not adapt its answers to you either. It may ask you to sign in after a few questions. You can stop there. Or sign in, ask, and delete the chat afterwards.
-    warning: 'Not signed in does not mean secret: no passwords or codes here either.'
+    warning: Signed out is not secret. Do not type passwords or codes here either.
   - title: Delete chats you no longer need
     kind: do
     text: |
@@ -159,7 +169,7 @@ steps:
 
       Your chats are in the **Chats** list on the left. On a phone, first open the menu at the top left.
 
-      Next to the chat you want to remove, press **More** (three dots) (1), then **Delete** (2).
+      Next to the chat you want to remove, press **More** (three dots) (1), then **Delete** (2). On a computer, the dots show when the mouse is over the chat.
     image:
       src: media/shared/copilot/delete.svg
       alt: The list of chats in the side menu of Copilot. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu; it is circled.
