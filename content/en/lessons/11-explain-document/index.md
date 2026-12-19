@@ -57,17 +57,18 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**, or open another AI app ([how to do that](lesson:05-first-ai-question)).
+      Press **Open chatgpt.com**.
 
-      Next to the text field, press the plus sign **+**. Choose **Add photos & files**, the line with a paper clip (1). Your phone asks what to use: choose the camera (2). Allow the camera if it asks.
+      Next to the text field, press the plus sign **+**. Choose **Add photos & files**, the line with a paper clip (1), then the camera (2). Allow the camera if your phone asks.
 
       Photograph each page from above, in good light, with all its text in the picture.
-
-      On a computer? Do this step and the next ones on your phone.
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: 'Two phones with ChatGPT at chatgpt.com. Left: the menu over the plus sign is open, and 1 marks its first line, with a paper clip. Right: the phone''s own menu, and 2 marks the line with a camera.'
-    tip: 'The document came by email? No photo is needed. Copy its text and paste it into the text field. On a computer: select the text with the mouse, press Ctrl and C, then Ctrl and V in the field.'
+    tip: |
+      On a computer? Do this step and the next ones on your phone. You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
+
+      The document came by email? No photo is needed. Copy its text and paste it into the text field. On a computer: select the text with the mouse, press Ctrl and C, then Ctrl and V in the field.
   - title: Ask for an explanation
     kind: do
     text: |

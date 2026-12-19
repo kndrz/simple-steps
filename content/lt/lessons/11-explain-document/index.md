@@ -17,7 +17,9 @@ uses: [ask-ai, ai-photo]
 # - Lithuania: municipalities give free primary legal aid, a one-hour consultation per question:
 #   https://vgtpt.lrv.lt/lt/duk/
 # - In a phone's browser photos can be added before signing in; the + icon, then "Add photos & files":
-#   https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq (read 2026-12-15).
+#   https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq (read 2026-12-15). In Lithuanian the line is
+#   "Pridėti nuotraukų ir failų": the Lithuanian message catalog chatgpt.com loads (lt.*.json, id
+#   chatgptConversations.composer.addPhotosAndFiles, read 2026-12-19).
 # Pictures of the AI app (steps 2-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
 # Real screenshots are an option: capture/manual/11-explain-document.md.
 short:
@@ -56,17 +58,18 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę ([kaip tai padaryti](lesson:05-first-ai-question)).
+      Paspauskite **Atidaryti chatgpt.com**.
 
-      Šalia teksto laukelio paspauskite pliuso ženklą **+**. Pasirinkite eilutę su sąvaržėle (1). Telefonas paklaus, kuo naudotis: pasirinkite fotoaparatą (2). Jei paklaus, leiskite juo naudotis.
+      Šalia teksto laukelio paspauskite pliuso ženklą **+**. Pasirinkite **Pridėti nuotraukų ir failų** su sąvaržėle (1), tada fotoaparatą (2). Jei telefonas paklaus, leiskite.
 
       Kiekvieną puslapį fotografuokite iš viršaus, šviesioje vietoje, kad tilptų visas tekstas.
-
-      Kompiuteryje? Šį ir tolesnius žingsnius darykite telefone.
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: Du telefonai su „ChatGPT“ (chatgpt.com). Kairėje virš pliuso ženklo atsidaręs meniu, 1 žymi pirmąją jo eilutę su sąvaržėle. Dešinėje – paties telefono meniu, 2 žymi eilutę su fotoaparatu.
-    tip: 'Dokumentą gavote el. paštu? Fotografuoti nereikia – nukopijuokite jo tekstą ir įklijuokite į teksto laukelį. Kompiuteryje: pele pažymėkite tekstą, paspauskite „Ctrl“ ir „C“, tada laukelyje – „Ctrl“ ir „V“.'
+    tip: |
+      Kompiuteryje? Šį ir tolesnius žingsnius darykite telefone. Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
+
+      Dokumentą gavote el. paštu? Fotografuoti nereikia – nukopijuokite jo tekstą ir įklijuokite į teksto laukelį. Kompiuteryje: pele pažymėkite tekstą, paspauskite „Ctrl“ ir „C“, tada laukelyje – „Ctrl“ ir „V“.
   - title: Paprašykite paaiškinti
     kind: do
     text: |
