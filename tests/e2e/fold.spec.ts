@@ -225,7 +225,7 @@ for (const l of locales) {
     }
     expect(misses).toEqual([]);
     // The whole text above the keys on nearly every step (look round 2: 67 of 161 ran under them;
-    // with the stones in the top bar 10 in Lithuanian, 6 in English). A long step may scroll; few do.
+    // with the stones in the top bar 10 in Lithuanian, 2 in English). A long step may scroll; few do.
     expect(runsUnder.length, `steps whose text runs under Back / Next:\n${runsUnder.join('\n')}`).toBeLessThanOrEqual(
       Math.ceil(paths.length * 0.12),
     );

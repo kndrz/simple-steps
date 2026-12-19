@@ -359,7 +359,7 @@ word next to them is the name.
   practice screen, the count ending where it ends. The title beside the picture is 36px, not a
   page title's 48px: on a 1280 × 800 laptop every step's title and the first line of its text
   stand above Back / Next, in every language, and on at least 88% of the steps the whole text does
-  (`tests/e2e/fold.spec.ts`; round 2: 67 of 161 steps ran under the keys, now 10 in Lithuanian, 6
+  (`tests/e2e/fold.spec.ts`; round 2: 67 of 161 steps ran under the keys, now 10 in Lithuanian, 2
   in English, the come-back card closed); tips and the tick may follow under them.
 
 - The stones show what the learner did, not where they are: a tick only on a step they ticked, a
@@ -995,7 +995,7 @@ maintainer: the footer on a tinted band (B), home's lesson links stay blue (A).
 | "Where do I start?" | 8 | 9 | phone menu, footer band |
 | A level's page, the lists, the start question | 8.5 | 9 | phone menu, footer band; on a phone "I know this, skip" reads from the left, its arrow at the end |
 | A lesson's first page | 8.5 | 9 | the giant key two lines on a phone; topic and level above the title are 48px rows |
-| A step with the Open key | 8 | 9 | on a laptop the stones stand in the top bar between "Lessons" and "Stuck?", the words' column is a little wider than the picture (1 : 1.15) and the lesson's name shares a row with "Step 3 of 8": steps whose text runs under Back / Next at 1280 × 800 from 67 to 14 of 161 (10 once the come-back card is closed; 6 in English) |
+| A step with the Open key | 8 | 9 | on a laptop the stones stand in the top bar between "Lessons" and "Stuck?", the words' column is a little wider than the picture (1 : 1.15) and the lesson's name shares a row with "Step 3 of 8": steps whose text runs under Back / Next at 1280 × 800 from 67 to 14 of 161 (10 once the come-back card is closed; in English 6 and 2) |
 | A step in the opened tab | 8.5 | 9 | the same laptop layout |
 | Try it | 7.5 | 9 | on a laptop the name and the count on one row over the practice; on a phone the heading is 25px, under the step's title (it was bigger; IR-42) |
 | End of a lesson | 7.5 | 9 | on a laptop the result left, what comes next right (no empty half, IR-48); the next lesson's key says what it is about, its minutes and steps |

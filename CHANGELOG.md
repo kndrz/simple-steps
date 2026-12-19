@@ -343,8 +343,9 @@ forks should read **Changed** and **Removed** before pulling).
   readers, which said "Who runs this site"); forks: translate it. A step on a laptop: the stones
   stand in the top bar between "Lessons" and "Stuck?", the words' column is a little wider than the
   picture (picture : words 1 : 1.15, was 1.3 : 1), the lesson's name and "Step 3 of 8" share a row
-  and the top keys sit closer, so at 1280 × 800 the whole text of 10 steps (was 67 of 161) runs
-  under Back / Next, 6 in English; `fold.spec` keeps it under 12%.
+  and the top keys sit closer, so at 1280 × 800 the whole text of 14 steps (was 67 of 161) runs
+  under Back / Next, 6 in English (10 and 2 once the come-back card is closed); `fold.spec` keeps
+  it under 12%.
   My progress: the lessons not started stand on one plain sheet of rows, like home's lists,
   instead of twenty key-shaped cards. Not found: besides "Go to home", "See all lessons" and
   "Where do I start?". A Try it step on a laptop: the lesson's name and "Step 1 of 7" share a row
