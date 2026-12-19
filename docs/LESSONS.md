@@ -350,6 +350,10 @@ open with the Open button; addresses are practised in Try it.**
   as "another app" (the card stood on "make up a password", review round clear-r1). A drawing that
   shows no screen says so itself, `<svg … data-screen="none">` ([CAPTURE.md](CAPTURE.md#drawings-without-words)),
   and a step that shows one without `away: none` is an error (rule `come-back`).
+- **In the browser's own menu or settings** (switch off the browser's AI, find its extensions):
+  `away: browser`. Any tab opens them, this lesson's too, so the step is not "in the Wikipedia
+  tab" that an earlier Open key opened: no card and no line about tabs, and the site's part ends
+  there (lesson 21, switch it off).
 - **A step only a phone can do** ("hold a finger on the text", "choose the camera") in a lesson for
   computers too says what to do on a computer, in its text or warning, in sight (the tip waits
   folded, and a reader at a computer stops at the first line that does not fit): "On a computer,
@@ -389,7 +393,11 @@ from another app, such as a code sent by text message: the site's line under the
 after the text, for the learner who opened the message anyway. Which steps get which line is found
 from the steps' data, not written by hand (`src/lib/come-back.ts` › `wayBackLines`): after the
 Open key's step, every `do` step that goes on in that tab gets the site's line; a step with its
-own picture of this site, a Try it, a `read` or `spot` step ends the run. The site's line ends
+own picture of this site (or none: a how-to's Try it screen) or one in the browser's own settings
+(`away: browser`) ends the run, and `read` or `spot` steps leave it going. A Try it on a step that
+shows the site (an app tour's privacy switch, [decision 009](decisions/DECISIONS.md)) keeps the
+line: the practice comes first, then the line moves to the top of the step's text, for the real
+task in that tab. The site's line ends
 with a link, "Tab gone? Open Google again" (`wayBack.site.reopen`): the Open key's address once
 more, in a new tab, for the learner whose tab Back closed (on the shortest phones, 568px, it
 follows the step's text, so the picture keeps its room).
@@ -446,7 +454,8 @@ message or a notice (`meta.appWords`) without `away:` is an error of rule `come-
 Rule `away`: a `do` step whose text names a text message, a notification or another app's code
 (`meta.appWords` in `locales/<lang>.json`, `*` ends a word stem) needs `away: true`. `away: none`
 stands only on a `do` step, without `open:` or a web address, and a step whose drawing shows no
-screen (`data-screen="none"`) has it (rule `come-back`).
+screen (`data-screen="none"`) has it (rule `come-back`); so does `away: browser`, without the
+drawing rule.
 
 Write web addresses in small letters, as the address bar shows them (rule `come-back`).
 `away: true` marks a step done in another app, also one that shows a capture of this site (the
@@ -796,7 +805,7 @@ The screens, their parts (what a task may name besides the ids in `words:`) and 
 |---|---|---|---|---|
 | `browser` | back, address, reload, menu, link ids | address | the page ids | `pages:` id, address, title, lines, links |
 | `search` | back, address, search-box, search-button, result ids | address, search-box | home, results, page | address, placeholder, button, results (an ad has `ad:`, its label) |
-| `app-store` | search-box, open, app ids (their Install key) | search-box | home, results, installing, installed, opened | store, placeholder, install, open, installing, apps (icon, maker, `ad:`) |
+| `app-store` | search-box, open, app ids (their Install key; with `details: true` the app's whole row), install (the key on its page) | search-box | home, results, details (only with `details: true`: the app's page, maker under its name), installing, installed, opened | `details:`, store, placeholder, install, open, installing, apps (icon, maker, `ad:`) |
 | `phone-home` | app ids | none | home, opened | time, apps (2 to 16, each with an icon) |
 | `settings` | back, row ids (a row with `switch:` or `tick:` flips when it is the right answer; `key: true` draws a row as a key, "Turn off") | none | the page ids | `pages:` id, title, rows (icon, value, a switch or a tick box; or `key: true` alone) |
 | `messages` | box, send, message ids; copy, paste (with their words); camera, shutter, use (with `photo:`) | box | chat, menu, paste, pasted, camera, check, chosen, sent | title, placeholder, messages (1 to 4: id, text, `mine:`), copy, paste, photo (icon, name) |
@@ -816,7 +825,10 @@ fix (`I am comign`).
   and a step "do it for real" follows. In an `app-tour` or a `stay-safe` lesson it may be any `do`
   step, and that same step is then done for real: lesson 16 practises its step 6, the switch that
   stops AI training, on a `settings` screen (find the row among look-alikes, open it, switch it
-  off); lesson 20 practises its step 4, who made the extension. On such a later step the line
+  off); lesson 20 practises its step 4, who made the extension (open it from the list, read its
+  maker: the store's `details: true`), and never presses **Add to Chrome**, which step 6 teaches.
+  A label in bold is the step's own word: where a step keeps the English screen label (**Settings**),
+  the practice's rows and asks use it too (`lessons:check`). On such a later step the line
   "Do this step in the … tab" follows the practice ([DESIGN.md](DESIGN.md#screens)).
 - **The end text hands over to the real task, as an order:** "Now do it for real: press
   **Open chatgpt.com**." Never as if it had happened already ("On your device the page now
@@ -980,7 +992,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a drawing on a `do` or `spot` step that labels none of the two or more controls its text names in bold: no word of them in it, no number the text points to (rule `label`: [number them](CAPTURE.md#drawings-without-words), "**Settings** (2)") | |
 | a web address in capital letters on a `do` step (the come-back card cannot read it); `away: true` on a step that is not `do`; a `do` step naming a text message, a notification or another app's code (`meta.appWords`) without `away: true` ([same device](#doing-it-on-the-same-device)) | |
 | a `do` step after an Open key whose place the data cannot tell: no picture of its own, no address, no `away: true` (rule `way-back`, [same device](#doing-it-on-the-same-device)) | |
-| a `do` step whose drawing shows no screen (`data-screen="none"`) without `away: none`; `away: none` on a step that is not `do`, or with `open:` or a web address (rule `come-back`) | a phrase beginners misread, from `meta.hardWords`, anywhere a learner reads (rule `plain`) |
+| a `do` step whose drawing shows no screen (`data-screen="none"`) without `away: none`; `away: none` or `away: browser` on a step that is not `do`, or with `open:` or a web address (rule `come-back`) | a phrase beginners misread, from `meta.hardWords`, anywhere a learner reads (rule `plain`) |
 | a `do` step that only a phone can do (`meta.touchWords`: "hold a finger", "camera") in a lesson for computers too, saying nothing of a computer in its text or warning (`meta.computerWords`; the folded tip does not count) (rule `touch`) | |
 | Ctrl in a step's text or warning without Cmd (or ⌘) beside it, in a lesson for Macs too (rule `mac-keys`) | |
 | a `do` step whose text names a control in bold, beside a screenshot with no mark in `capture/picture-marks.json`, without `marked:`, or with a `marked:` word that is neither a bold name of its text nor the look it gives an icon (rule `mark-on`, [write](#2-write)) | |
@@ -990,6 +1002,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a number on a step picture that the text never says as "(n)" (or as a numbered list), a "(n)" in the text that is on no mark of the picture, or a drawing's numbers with a gap (1 and 3, no 2) ([numbers in pictures](#numbers-in-pictures)) | |
 | a Try it screen on a step that is not a `do` step; a `do` step before it in a `how-to` (or `understand`, or no recipe; an `app-tour` or `stay-safe` lesson may practise any of its `do` steps); `practiceFirst: true` without a Try it on step 1 ([recipes](#recipes)) | a place word ("at the top", "viršuje") next to the address bar, the tabs or **Back** in a step for every device, the short version or a Try it task (rule `position`) |
 | the end text of a Try it (`done:`) that does not name the web address its step names ([hand over](#try-it-and-check-yourself)) | |
+| a Try it that names in bold, in a task it presses or in its end text, a label its step does not say (a how-to: its step or the steps after it); in an `app-tour` or `stay-safe` lesson, a task that presses a key in bold that a later step teaches (**Add to Chrome** before the reviews) ([practise what the step taught](#try-it-and-check-yourself)) | |
 | `explain:` without `alt`, with fewer than 2 or more than 4 `lines`, or with a picture that is not an SVG in `media/shared/` | a line of an explanation over 20 words, its alt text over 200 characters |
 | `explain:` that the default language has and a translation lacks (or the other way round), or with another drawing | |
 | a `level`, `ai-stage`, `group` or skill id that does not exist; skills that form a cycle (two lessons each waiting for the other); two lessons with one number (`07-a`, `007-b`) | a skill used but taught by no lesson, or first taught at a higher level; a skill without a name in a language |

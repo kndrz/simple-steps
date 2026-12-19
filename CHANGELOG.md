@@ -128,14 +128,21 @@ forks should read **Changed** and **Removed** before pulling).
   name, Settings, Data controls, Improve the model for everyone), 17 (Gemini: untick chat content,
   then Turn off), 18 (Claude: Help improve our AI models), 19 (Copilot: Saved memories and Allow ads
   personalization) and 21 (Chrome's Share current tab by default; the end says the Edge way too).
-  Lesson 20's practice moves to step 4, the step it practises (who made the extension). The order
+  Lesson 20's practice moves to step 4, the step it practises: it opens the extension from the
+  list and reads its maker on its page (the store screen's new `details: true` and state
+  `details`), and no longer presses Add to Chrome ahead of step 6. The order
   rule is about one task: a `how-to` keeps its Try it before every step to do; an `app-tour` or a
   `stay-safe` lesson may practise any of its steps to do (`lessons:check` rule `recipe`, counted
   along each device's steps). On such a later step "Do this step in the … tab" moves after the
   practice. The settings screen gains a tick box row (`tick:`) and a key row (`key: true`), new
   strings `practice.parts.ticked` / `unticked`, and four icons (database, log-out, palette,
-  sparkles). Forks: translate the five new `practice.yaml` files and the two strings (or delete the
-  files: the steps work without), then run `npm run i18n:status`.
+  sparkles). `lessons:check` now fails a Try it that names in bold a label its step does not say
+  (lesson 16 had made up Lithuanian names for the English screen labels its step teaches), or, in
+  an app tour or a stay-safe lesson, presses a key a later step teaches. New `away: browser`: a
+  step done in the browser's own settings, from any tab, gets no "Do this step in the … tab" line
+  (lesson 21's switch said "the Wikipedia tab"). Forks: translate the five new `practice.yaml`
+  files and the two strings (or delete the files: the steps work without), then run
+  `npm run i18n:status`.
 - **Try it on five more lessons.** A look-alike screen on the first step to do of lesson 1
   (Google's sign-in page: **Create account**, then **For my personal use**), lesson 3 (a password
   from words, then the capital letter and number a site asks for), lesson 4 (open Phone, then
