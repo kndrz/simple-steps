@@ -14,7 +14,7 @@
     "sameWords": "sms",
     "touchWords": "hold a finger, hold your finger, with your finger, with a finger, swipe, camera",
     "computerWords": "computer, computers, mouse, ctrl",
-    "hardWords": "above all = most important, by default = unless you change it, another name = a different name, carry on = continue, carrying on = continuing, answer for = be responsible for, send it on = forward it",
+    "hardWords": "above all = most important, by default = unless you change it, another name = a different name, carry on = continue, carrying on = continuing, answer for = be responsible for, send it on = forward it, tidy = clean up, your own case = your situation, dull = boring, odd = strange, neat = clear, in the notice = in the notification",
     "cookieWindows": "chatgpt.com = Reject non-essential, google.com = Reject all, gemini.google.com = Reject all, chromewebstore.google.com = Reject all",
     "textBudget": "220",
     "textBudgetStrict": "false"
@@ -69,7 +69,7 @@
     "tryFirst": "Try it right away",
     "draft": "Half a minute. Only the short version, for now.",
     "draftNote": "The step-by-step version with pictures is still being written. The short version above has the main points.",
-    "offNote": "This is not switched on on this website, so there are no steps to follow here.",
+    "offNote": "This website has not switched this on, so there are no steps to follow here.",
     "start": "Start the lesson",
     "continue": "Continue from step\u00a0{n}",
     "done": "Done",
