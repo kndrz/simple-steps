@@ -50,16 +50,19 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com** arba atsidarykite kitą DI programėlę ([kaip tai padaryti](lesson:05-first-ai-question)). Teksto laukelyje parašykite viską iš eilės. Gražiai rašyti nebūtina.
+      Paspauskite **Atidaryti chatgpt.com**. Parašykite savo užrašus, pavyzdžiui:
 
-      Pavyzdžiui: **Vonios remontas. Nuimti senas plyteles, išklijuoti 12 kvadratinių metrų naujų. Darbas kainuoja 960 eurų ir trunka 4 dienas. Plyteles perka klientas. Pradėti galiu kovo 3 dieną.**
+      **Vonios remontas: nuimti senas plyteles, išklijuoti 12 kvadratinių metrų naujų. Darbas – 960 eurų, 4 dienos. Plyteles perka klientas. Pradėsiu kovo 3 dieną.**
 
-      Dar nesiųskite: prašymą pridėsite kitame žingsnyje.
+      Dar nesiųskite.
     image:
       src: media/shared/chatgpt/type.svg
       alt: „ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.
-    tip: Rašyti nepatogu? Paspauskite mikrofono ženklą ir viską pasakykite balsu.
-    warning: Kliento vardo, adreso ir telefono numerio nerašykite. Juos įrašysite patys, kai tekstas bus paruoštas.
+    tip: |
+      Gražiai rašyti nebūtina: užtenka užrašų iš eilės. Prašymą pridėsite kitame žingsnyje, o kliento duomenis įrašysite patys, kai tekstas bus paruoštas. Kompiuteryje naujai eilutei kartu nuspauskite „Shift“ ir „Enter“: vienas „Enter“ iškart išsiunčia.
+
+      Rašyti nepatogu? Paspauskite mikrofono ženklą ir viską pasakykite balsu. Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
+    warning: Kliento vardo, adreso ir telefono numerio nerašykite.
   - title: Paprašykite kainos pasiūlymo
     kind: do
     text: |

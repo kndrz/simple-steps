@@ -50,16 +50,19 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**, or open another AI app ([how to do that](lesson:05-first-ai-question)). Write everything in the text field, one thing after another. It does not have to be neat.
+      Press **Open chatgpt.com**. Write your notes, for example:
 
-      For example: **Bathroom repair. Remove the old tiles, lay 12 square metres of new ones. My work costs 960 and takes 4 days. The client buys the tiles. I can start on 3 March.**
+      **Bathroom repair: remove the old tiles, lay 12 square metres of new ones. Work: 960, 4 days. The client buys the tiles. I can start on 3 March.**
 
-      Do not send it yet: you add the request in the next step.
+      Do not send it yet.
     image:
       src: media/shared/chatgpt/type.svg
       alt: The ChatGPT page, chatgpt.com in the address bar. Several lines of notes in the grown text field, which is circled. The microphone sign is at its bottom right, next to the round send key.
-    tip: Typing is awkward? Press the microphone sign and say it all aloud.
-    warning: Do not write the client's name, address or phone number. You add them yourself when the text is ready.
+    tip: |
+      It does not have to be neat: your notes, one thing after another, are enough. You add the request in the next step, and the client's details yourself when the text is ready. On a computer, press Shift and Enter together for a new line: Enter alone sends at once.
+
+      Typing is awkward? Press the microphone sign and say it all aloud. You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
+    warning: Do not write the client's name, address or phone number.
   - title: Ask for a price quote
     kind: do
     text: |
@@ -73,11 +76,11 @@ steps:
   - title: Check every number
     kind: do
     text: |
-      Compare the text with your notes. Are the amounts, the quantities and the dates the same?
+      Compare the text with your notes. Are the amounts, quantities and dates the same?
 
       AI can make mistakes in sums. It can also add things you did not say: a guarantee, a discount or a deadline.
 
-      You found a mistake? Write what to fix, for example: **I did not promise a guarantee, remove it.**
+      Found a mistake? Write what to fix, for example: **I did not promise a guarantee, remove it.**
     image:
       src: media/shared/ai/check-source.svg
       alt: On the left the text written by AI with one line highlighted. On the right your notes, where the same line is checked with a magnifying glass.
