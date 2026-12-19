@@ -12,10 +12,13 @@
 # - Chrome switches off an extension that contains malware or breaks the store's rules:
 #   https://support.google.com/chrome/answer/187443
 # - Edge (step 3 tip): https://support.microsoft.com/microsoft-edge/add-turn-off-or-remove-extensions-in-microsoft-edge-9c0ec68c-2fbc-2f2c-9ff0-bdc76f46b026
-# - Fake AI extensions (warnings of steps 2 and 5): two with over 900,000 downloads copied people's chats with AI
+# - Fake AI extensions (step 2 warning, step 5 tip): two with over 900,000 downloads copied people's chats with AI
 #   (January 2026): https://www.securityweek.com/chrome-extensions-with-900000-downloads-caught-stealing-ai-chats/
 #   More than 30 with at least 260,000 users took emails and keys, one of them with a badge from the store
 #   (February 2026): https://www.theregister.com/2026/02/12/30_chrome_extensions_ai/
+# - Cookie window (step 3 tip): for a browser not signed in to Google (in the EU), chromewebstore.google.com
+#   redirects to consent.google.com: "Before you continue to Google", buttons "Reject all" / "Accept all"
+#   (live page, Chromium without an account, en-GB, checked 2026-12-19). Same line as lesson 22.
 # Pictures: steps 3 to 5 are the real Chrome Web Store without signing in, made in each language by
 # capture/20-browser-extensions.ts. The others are wordless drawings of a generic browser
 # (public/media/shared/browser/): ideas, and the browser's own windows. Nothing was installed and no
@@ -53,49 +56,45 @@ steps:
   - title: What an extension is
     kind: read
     text: |
-      A browser is the program you open websites with. Chrome, Edge, Firefox and Safari are browsers.
+      A browser is the program you open websites with, such as Chrome or Edge. An extension is a small extra program you add to it. One blocks adverts. Another checks spelling or translates pages.
 
-      An extension is a small extra program that you add to the browser. One blocks adverts. Another checks your spelling or translates pages. Added extensions are behind the button with a puzzle piece at the top right.
-
-      Extensions are made for the browser on a computer. So this lesson is for a computer.
+      Added extensions are behind the button with a puzzle piece at the top right.
     image:
       src: media/shared/browser/extension.svg
       alt: A browser window. On the page there is a large puzzle piece. An arrow points from it to the puzzle button at the top right, which is circled.
-    tip: You need no extension to use the internet, email or AI. Having none at all is a safe choice.
+    tip: Extensions are made for the browser on a computer, so this lesson is for a computer. You need no extension to use the internet, email or AI. Having none at all is a safe choice.
   - title: What an extension can see
     kind: read
     text: |
-      An extension works inside the pages you open. So many extensions can read those pages and change them.
+      An extension works inside the pages you open. Many can read and change them: what you read, what you type, your email, your bank page.
 
-      That means everything: what you read, what you type, your email, your bank page.
-
-      Most extensions are honest. Some are made to steal. And an honest one can be sold to a new owner who is not honest.
+      Most are honest. Some are made to steal.
     image:
       src: media/shared/browser/extension-sees.svg
       alt: A web page with a bank card and a password field. Next to them a large puzzle piece with an eye. Dotted lines go from the eye to the card and to the password.
-    warning: In 2026, fake “AI assistant” extensions were caught copying people's chats and emails. Hundreds of thousands of people had added them.
+    tip: An honest extension can be sold to a new owner who is not honest.
+    warning: In 2026, fake AI extensions added by hundreds of thousands of people copied their chats and emails.
   - title: Open the store yourself
     kind: do
     open: {url: https://chromewebstore.google.com, name: Chrome Web Store}
     text: |
-      Extensions for Chrome come from one place: the Chrome Web Store, which Google runs.
+      Press **Open chromewebstore.google.com**: the Chrome Web Store opens in a new tab. Google runs it.
 
-      Press **Open chromewebstore.google.com**: the store opens in a new tab.
-
-      Never add an extension from an advert or from an email. Never from a window that says you must install something.
+      Take extensions only from there. Never add one from an advert, an email, or a window that says you must install something.
     image:
       src: third-party/en/20-browser-extensions/3.webp
       alt: A browser bar with the address chromewebstore.google.com, circled. Under it is the front page of the Chrome Web Store.
       credit: Chrome is a trademark of Google LLC.
-    tip: You use Edge? Press the three dots at the top right, then **Extensions**. A link there opens the store of Edge. The same checks apply.
+    tip: |
+      A window about cookies opens first? Press **Reject all**.
+
+      You use Edge? Press the three dots at the top right, then **Extensions**. A link there opens the store of Edge. The same checks apply.
   - title: Look at who made it
     kind: do
     text: |
-      Press any extension in the store, for example Google Translate. Its own page opens. Under its name you see who offers it. In the picture, Google offers the translator.
+      Press any extension, for example Google Translate. On its page, under the name, you see who offers it.
 
-      Is it the company you expected? It should come from a company you know, not from a name nobody knows.
-
-      A small tick badge next to the maker means that Google has checked who the maker is.
+      It should be a company you know, not a name nobody knows. A tick badge next to the maker means that Google has checked who the maker is.
     image:
       src: third-party/en/20-browser-extensions/4.webp
       alt: The page of the extension Google Translate in the store. Under its name, an arrow points at the maker's name, Google, with a small tick badge. It is circled.
@@ -104,24 +103,21 @@ steps:
   - title: Read what people write
     kind: do
     text: |
-      On the same page, look at the stars and at the number of users: the picture has them circled. Then press the line under the stars that ends with **ratings**: the arrow points at it. The reviews open.
+      Look at the stars and the number of users. Press the line under the stars that ends with **ratings**.
 
-      Read a few of the worst reviews: at **Sort by**, choose **Lowest to highest rating**. They tell you what goes wrong.
-
-      Be careful when all the reviews are short, alike and written within a few days. Reviews can be bought.
+      At **Sort by**, choose **Lowest to highest rating**. Read a few of the worst reviews.
     image:
       src: third-party/en/20-browser-extensions/5.webp
       alt: The same page of the extension. The line with the stars, the number of users and the year of the latest update is circled. An arrow points at the link “ratings” under the stars.
       credit: Chrome is a trademark of Google LLC.
-    warning: Many users and a badge are good signs. They are not proof. One of the fake AI extensions had a badge from the store.
+    tip: The worst reviews tell you what goes wrong. Be careful when all the reviews are short, alike and written within a few days. Reviews can be bought. One of the fake AI extensions had a badge from the store.
+    warning: Many users and a badge are good signs, not proof.
   - title: Read what it asks for
     kind: do
     text: |
-      Press **Add to Chrome**. A small window opens, and nothing is added yet. It lists what the extension will be able to do.
+      Press **Add to Chrome**. A small window lists what the extension will be able to do. Nothing is added yet.
 
-      The widest permission is **Read and change all your data on all websites** (1). With it, the extension sees everything you do in the browser.
-
-      A spelling checker needs that. A calculator does not. It asks for more than it needs? Press **Cancel** (2), the light button.
+      The widest permission is **Read and change all your data on all websites** (1): the extension sees everything. It asks for more than it needs? Press **Cancel** (2), the light button.
     image:
       src: media/shared/browser/extension-asks.svg
       alt: A small window with the name of the extension, two lines that each start with an eye, and two keys under them. 1 is the two lines, circled. 2 is the light key, circled.
@@ -135,15 +131,15 @@ steps:
         - A plumber needs the bathroom key, not the key to every room.
         - '**Read and change all your data on all websites** is the whole key ring.'
         - Some honest tools do need it. You cannot see why? Press **Cancel**.
-    tip: You agree with the list? Press **Add extension**. You only wanted to look? Press **Cancel**, and nothing is added.
+    tip: A spelling checker needs that permission. A calculator does not. You agree with the list? Press **Add extension**. You only wanted to look? Press **Cancel**, and nothing is added.
   - title: Keep it where you can see it
     kind: do
     text: |
       A new extension often hides behind the button with a puzzle piece at the top right. Its name is **Extensions**. Press it (1).
 
-      A list of your extensions opens. Press the pin next to the name (2).
+      In the list, press the pin next to the extension's name (2).
 
-      Now the extension has its own button next to the address bar. Press it when you need the extension.
+      Now the extension has its own button next to the address bar.
     image:
       src: media/shared/browser/extension-pin.svg
       alt: The puzzle button at the top right, marked 1. In the list under it, the pin next to the first extension is circled and marked 2.
@@ -163,13 +159,13 @@ steps:
   - title: Signs that something is wrong
     kind: spot
     text: |
-      You see one of these signs? Do not add the extension, and remove it if you added it:
+      One of these signs? Do not add the extension. Remove it if you did:
 
-      1. Its name copies a well-known name and adds a word or two.
-      2. A page or a window pushes you to install it, and hurries you.
-      3. After you added it, adverts appear everywhere, or your search page has changed.
+      1. Its name copies a known name and adds a word or two.
+      2. A page or a window hurries you to install it.
+      3. Once it is added, adverts appear everywhere or your search page changes.
 
-      Chrome can also switch an extension off and say that it is not safe. Leave it off and remove it.
+      Chrome turned it off as not safe? Remove it.
     image:
       src: media/shared/browser/extension-flags.svg
       alt: 'Three signs: 1, two extensions with almost the same name, the second with a question mark; 2, a window with a warning sign and a download key; 3, a page covered with small red windows.'

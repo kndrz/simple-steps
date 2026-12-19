@@ -16,10 +16,13 @@
 #   https://support.google.com/chrome/answer/187443
 # - „Edge“ (3 žingsnio patarimas): https://support.microsoft.com/lt-lt/microsoft-edge/add-turn-off-or-remove-extensions-in-microsoft-edge-9c0ec68c-2fbc-2f2c-9ff0-bdc76f46b026
 #   („Microsoft“ lietuviškas puslapis išverstas mašinos, todėl „Edge“ parduotuvės nuoroda aprašyta, o ne cituojama.)
-# - Netikri DI plėtiniai (2 ir 5 žingsnių įspėjimai): du plėtiniai, atsisiųsti per 900 000 kartų, kopijavo pokalbius su DI
+# - Netikri DI plėtiniai (2 žingsnio įspėjimas, 5 žingsnio patarimas): du plėtiniai, atsisiųsti per 900 000 kartų, kopijavo pokalbius su DI
 #   (2026 m. sausis): https://www.securityweek.com/chrome-extensions-with-900000-downloads-caught-stealing-ai-chats/
 #   Daugiau kaip 30 plėtinių, bent 260 000 naudotojų, ėmė el. laiškus ir raktus; vienas turėjo parduotuvės ženklelį
 #   (2026 m. vasaris): https://www.theregister.com/2026/02/12/30_chrome_extensions_ai/
+# - Slapukų langas (3 žingsnio patarimas): neprisijungusiai prie „Google“ naršyklei (ES) chromewebstore.google.com
+#   nukreipia į consent.google.com: „Prieš pereinant į „Google““, mygtukai „Atmesti viską“ / „Priimti viską“
+#   (gyvas puslapis, „Chromium“ be paskyros, lt-LT, patikrinta 2026-12-19). Eilutė ta pati kaip 22 pamokoje.
 # Paveikslėliai: 3–5 žingsniai – tikra „Chrome“ internetinė parduotuvė neprisijungus, kiekviena kalba atskirai
 # (capture/20-browser-extensions.ts). Kiti – bežodžiai bendros naršyklės piešiniai (public/media/shared/browser/):
 # idėjos ir pačios naršyklės langai. Rašant pamoką niekas nebuvo diegiama ir prie jokios paskyros nesijungta.
@@ -54,49 +57,45 @@ steps:
   - title: Kas yra plėtinys
     kind: read
     text: |
-      Naršyklė – tai programa, kuria atidarote interneto svetaines. „Chrome“, „Edge“, „Firefox“ ir „Safari“ yra naršyklės.
+      Naršyklė – programa, kuria atidarote svetaines, pavyzdžiui, „Chrome“ ar „Edge“. Plėtinys – maža papildoma programa, kurią prie jos pridedate. Vienas blokuoja reklamas, kitas tikrina rašybą ar verčia puslapius.
 
-      Plėtinys – maža papildoma programa, kurią pridedate prie naršyklės. Vienas blokuoja reklamas. Kitas tikrina rašybą arba verčia puslapius. Įdiegti plėtiniai slepiasi už mygtuko su dėlionės detale viršuje dešinėje.
-
-      Plėtiniai skirti kompiuterio naršyklei. Todėl ši pamoka – kompiuteriui.
+      Įdiegti plėtiniai slepiasi už mygtuko su dėlionės detale viršuje dešinėje.
     image:
       src: media/shared/browser/extension.svg
       alt: Naršyklės langas. Puslapyje – didelė dėlionės detalė. Rodyklė nuo jos veda į mygtuką su dėlionės detale viršuje dešinėje, jis apibrėžtas.
-    tip: Internetui, el. paštui ar DI naudoti plėtinių nereikia. Neturėti nė vieno – saugus pasirinkimas.
+    tip: Plėtiniai skirti kompiuterio naršyklei, todėl ši pamoka – kompiuteriui. Internetui, el. paštui ar DI naudoti plėtinių nereikia. Neturėti nė vieno – saugus pasirinkimas.
   - title: Ką plėtinys mato
     kind: read
     text: |
-      Plėtinys veikia jūsų atidarytuose puslapiuose. Todėl daugelis plėtinių gali tuos puslapius skaityti ir keisti.
+      Plėtinys veikia jūsų atidarytuose puslapiuose. Daugelis gali juos skaityti ir keisti: ką skaitote, ką rašote, jūsų el. paštą, banko puslapį.
 
-      Vadinasi, viską: ką skaitote, ką rašote, jūsų el. paštą, banko puslapį.
-
-      Dauguma plėtinių sąžiningi. Kai kurie sukurti tam, kad vogtų. O sąžiningą plėtinį gali nupirkti naujas, nesąžiningas savininkas.
+      Dauguma plėtinių sąžiningi. Kai kurie sukurti vogti.
     image:
       src: media/shared/browser/extension-sees.svg
       alt: Interneto puslapis su banko kortele ir slaptažodžio laukeliu. Šalia – didelė dėlionės detalė su akimi. Punktyrinės linijos nuo akies veda į kortelę ir į slaptažodį.
-    warning: 2026 m. paaiškėjo, kad netikri „DI asistentų“ plėtiniai kopijavo žmonių pokalbius ir el. laiškus. Juos buvo įsidiegę šimtai tūkstančių žmonių.
+    tip: Sąžiningą plėtinį gali nupirkti naujas, nesąžiningas savininkas.
+    warning: 2026 m. netikri DI plėtiniai, įdiegti šimtų tūkstančių žmonių, kopijavo jų pokalbius ir el. laiškus.
   - title: Parduotuvę atidarykite patys
     kind: do
     open: {url: https://chromewebstore.google.com, name: Chrome internetinė parduotuvė}
     text: |
-      „Chrome“ plėtiniai gaunami vienoje vietoje – „Chrome“ internetinėje parduotuvėje. Ją valdo „Google“.
+      Paspauskite **Atidaryti chromewebstore.google.com**: naujame skirtuke atsivers „Chrome“ internetinė parduotuvė. Ją valdo „Google“.
 
-      Paspauskite **Atidaryti chromewebstore.google.com**: naujame skirtuke atsivers „Chrome“ internetinė parduotuvė.
-
-      Niekada nediekite plėtinio iš reklamos ar iš el. laiško. Taip pat nediekite iš lango, kuris sako, kad privalote ką nors įsidiegti.
+      Plėtinius imkite tik iš jos. Niekada nediekite plėtinio iš reklamos, el. laiško ar lango, kuris sako, kad privalote ką nors įsidiegti.
     image:
       src: third-party/lt/20-browser-extensions/3.webp
       alt: Naršyklės adreso eilutė su adresu chromewebstore.google.com, ji apibrėžta. Po ja – „Chrome“ internetinės parduotuvės pradžios puslapis.
       credit: Chrome yra Google LLC prekių ženklas.
-    tip: Naudojate „Edge“? Viršuje dešinėje paspauskite tris taškus, tada **Plėtiniai**. Ten rasite nuorodą į „Edge“ parduotuvę. Tikrinkite taip pat, kaip aprašyta čia.
+    tip: |
+      Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti viską**.
+
+      Naudojate „Edge“? Viršuje dešinėje paspauskite tris taškus, tada **Plėtiniai**. Ten rasite nuorodą į „Edge“ parduotuvę. Tikrinkite taip pat, kaip aprašyta čia.
   - title: Pažiūrėkite, kas jį sukūrė
     kind: do
     text: |
-      Parduotuvėje paspauskite bet kurį plėtinį, pavyzdžiui, „Google“ vertėją. Atsidarys jo puslapis. Po pavadinimu parašyta, kas jį siūlo. Paveikslėlyje vertėją siūlo „Google“.
+      Paspauskite bet kurį plėtinį, pavyzdžiui, „Google“ vertėją. Jo puslapyje po pavadinimu parašyta, kas jį siūlo.
 
-      Ar tai ta įmonė, kurios tikėjotės? Plėtinį turi siūlyti įmonė, kurią žinote, o ne niekam nežinomas vardas.
-
-      Mažas ženklelis su varnele šalia kūrėjo reiškia, kad „Google“ patikrino, kas tas kūrėjas.
+      Tai turi būti įmonė, kurią žinote, o ne niekam nežinomas vardas. Ženklelis su varnele šalia kūrėjo reiškia, kad „Google“ patikrino, kas jis.
     image:
       src: third-party/lt/20-browser-extensions/4.webp
       alt: Plėtinio „„Google“ vertėjas“ puslapis parduotuvėje. Po pavadinimu rodyklė rodo į apibrėžtą kūrėjo vardą „Google“ su mažu ženkleliu su varnele.
@@ -105,24 +104,21 @@ steps:
   - title: Paskaitykite, ką rašo žmonės
     kind: do
     text: |
-      Tame pačiame puslapyje pažiūrėkite į žvaigždutes ir į naudotojų skaičių: paveikslėlyje jie apibrėžti. Tada paspauskite eilutę po žvaigždutėmis, kuri baigiasi žodžiu **įvertinimai**: į ją rodo rodyklė. Atsidarys atsiliepimai.
+      Pažiūrėkite į žvaigždutes ir naudotojų skaičių. Paspauskite eilutę, kuri baigiasi žodžiu **įvertinimai**.
 
-      Perskaitykite kelis blogiausius atsiliepimus: prie **Rūšiuoti pagal** pasirinkite **Nuo mažiausio iki didžiausio įvertinimo**. Iš jų matyti, kas būna negerai.
-
-      Būkite atsargūs, jei visi atsiliepimai trumpi, vienodi ir parašyti per kelias dienas. Atsiliepimus galima nupirkti.
+      Prie **Rūšiuoti pagal** pasirinkite **Nuo mažiausio iki didžiausio įvertinimo**. Perskaitykite kelis blogiausius atsiliepimus.
     image:
       src: third-party/lt/20-browser-extensions/5.webp
       alt: Tas pats plėtinio puslapis. Apibrėžta eilutė su žvaigždutėmis, naudotojų skaičiumi ir paskutinio atnaujinimo metais. Rodyklė rodo į nuorodą „įvertinimai“ po žvaigždutėmis.
       credit: Chrome yra Google LLC prekių ženklas.
-    warning: Daug naudotojų ir ženklelis – geri požymiai, bet ne įrodymas. Vienas iš netikrų DI plėtinių turėjo parduotuvės ženklelį.
+    tip: Iš blogiausių atsiliepimų matyti, kas būna negerai. Būkite atsargūs, jei visi atsiliepimai trumpi, vienodi ir parašyti per kelias dienas. Atsiliepimus galima nupirkti. Vienas iš netikrų DI plėtinių turėjo parduotuvės ženklelį.
+    warning: Daug naudotojų ir ženklelis – geri požymiai, ne įrodymas.
   - title: Perskaitykite, ko jis prašo
     kind: do
     text: |
-      Paspauskite **Prid. į „Chrome“**. Atsidarys mažas langas, bet plėtinys dar nebus įdiegtas. Lange išvardyta, ką plėtinys galės daryti.
+      Paspauskite **Prid. į „Chrome“**. Mažame lange išvardyta, ką plėtinys galės daryti. Jis dar neįdiegtas.
 
-      Plačiausias leidimas – **Skaityti ir keisti visus jūsų duomenis visose svetainėse** (1). Su juo plėtinys mato viską, ką darote naršyklėje.
-
-      Rašybos tikrinimui to reikia. Skaičiuotuvui – ne. Prašo daugiau, negu reikia? Spauskite **Atšaukti** (2), šviesų mygtuką.
+      Plačiausias leidimas – **Skaityti ir keisti visus jūsų duomenis visose svetainėse** (1): plėtinys matys viską. Prašo daugiau, negu reikia? Spauskite **Atšaukti** (2), šviesų mygtuką.
     image:
       src: media/shared/browser/extension-asks.svg
       alt: Mažas langas su plėtinio pavadinimu, dviem eilutėmis, kurių kiekviena prasideda akimi, ir dviem mygtukais po jomis. 1 – apibrėžtos abi eilutės. 2 – apibrėžtas šviesus mygtukas.
@@ -136,15 +132,15 @@ steps:
         - Santechnikui reikia vonios rakto, o ne visų kambarių raktų.
         - '**Skaityti ir keisti visus jūsų duomenis visose svetainėse** – tai visas raktų ryšulys.'
         - Kai kuriems sąžiningiems įrankiams jo tikrai reikia. Nesuprantate, kam? Spauskite **Atšaukti**.
-    tip: Sutinkate su sąrašu? Spauskite **Pridėti plėtinį**. Norėjote tik pažiūrėti? Spauskite **Atšaukti** – niekas nebus įdiegta.
+    tip: Rašybos tikrinimui tokio leidimo reikia, skaičiuotuvui – ne. Sutinkate su sąrašu? Spauskite **Pridėti plėtinį**. Norėjote tik pažiūrėti? Spauskite **Atšaukti** – niekas nebus įdiegta.
   - title: Laikykite jį matomoje vietoje
     kind: do
     text: |
-      Naujas plėtinys dažnai slepiasi už mygtuko su dėlionės detale viršuje dešinėje. Šis mygtukas vadinasi **Plėtiniai**. Paspauskite jį (1).
+      Naujas plėtinys dažnai slepiasi už mygtuko su dėlionės detale viršuje dešinėje. Jis vadinasi **Plėtiniai**. Paspauskite jį (1).
 
-      Atsidarys jūsų plėtinių sąrašas. Šalia pavadinimo paspauskite smeigtuką (2).
+      Sąraše šalia plėtinio pavadinimo paspauskite smeigtuką (2).
 
-      Dabar plėtinio mygtukas lieka šalia adreso eilutės. Spauskite jį, kai plėtinio prireiks.
+      Dabar plėtinio mygtukas lieka šalia adreso eilutės.
     image:
       src: media/shared/browser/extension-pin.svg
       alt: Mygtukas su dėlionės detale viršuje dešinėje pažymėtas skaičiumi 1. Po juo atsidariusiame sąraše smeigtukas šalia pirmojo plėtinio apibrėžtas ir pažymėtas skaičiumi 2.
@@ -164,13 +160,13 @@ steps:
   - title: Ženklai, kad kažkas negerai
     kind: spot
     text: |
-      Matote bent vieną iš šių ženklų? Tada plėtinio nediekite, o jau įdiegtą pašalinkite:
+      Matote bent vieną iš šių ženklų? Plėtinio nediekite, o įdiegtą pašalinkite:
 
-      1. Jo pavadinimas kopijuoja žinomą pavadinimą ir prideda žodį ar du.
-      2. Puslapis ar langas ragina jį įsidiegti ir skubina.
+      1. Jo pavadinimas kopijuoja žinomą ir prideda žodį ar du.
+      2. Puslapis ar langas skubina jį įsidiegti.
       3. Jį įdiegus visur atsirado reklamų arba pasikeitė paieškos puslapis.
 
-      „Chrome“ gali ir pati išjungti plėtinį ir parašyti, kad jis nesaugus. Palikite jį išjungtą ir pašalinkite.
+      „Chrome“ išjungė jį kaip nesaugų? Pašalinkite.
     image:
       src: media/shared/browser/extension-flags.svg
       alt: 'Trys ženklai: 1 – du plėtiniai beveik vienodais pavadinimais, prie antrojo klaustukas; 2 – langas su įspėjimo ženklu ir atsisiuntimo mygtuku; 3 – puslapis, uždengtas mažais raudonais langais.'
