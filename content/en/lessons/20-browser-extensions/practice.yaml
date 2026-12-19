@@ -1,0 +1,59 @@
+# "Try it" for lesson 20 (docs/LESSONS.md, "Try it").
+# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The keys
+# are named as the store shows them in your language (the lesson's words). The two look-alikes are
+# made up; keep their makers made up too.
+try:
+  step: 3
+  screen: app-store
+  words:
+    store: Web store
+    placeholder: Search extensions
+    install: Add to Chrome
+    open: Remove from Chrome
+    installing: Adding
+    apps:
+      - id: copy
+        name: Translator for Google
+        maker: fasttools-dev
+        line: ★ 5.0 · 40 users
+        icon: languages
+      - id: real
+        name: Google Translate
+        maker: Google ✓
+        line: ★ 4.4 · 10,000,000 users
+        icon: languages
+      - id: plus
+        name: Google Translate Plus
+        maker: Translate Plus Team
+        line: ★ 4.9 · 2,000 users
+        icon: languages
+  tasks:
+    - do: tap
+      target: search-box
+      ask: Press the search box of the store.
+      feedback:
+        right: The search box is ready. Now you can type.
+        again: The search box is the long field at the top, under the store's name.
+        hint: It is the field with a magnifying glass.
+    - do: type
+      target: search-box
+      ask: Type **translate**, then press Enter.
+      accept: [translate, translator, google translate, translation, translate google]
+      feedback:
+        right: Three translators appear. They look alike.
+        again: Type the word **translate** in the field under the screen, then press Enter.
+        hint: Type translate. Small typing mistakes are fine.
+    - do: tap
+      target: real
+      show: results
+      ask: Which one does Google offer? Look under each name, then press **Add to Chrome** next to it.
+      wrong:
+        copy: Look under the name. A maker nobody knows, **fasttools-dev**, made this one. Google is only in its name.
+        plus: Look under the name. **Translate Plus Team** made this one, not Google.
+      feedback:
+        right: Google offers it. The tick means that Google has checked who the maker is.
+        again: The first small line under each name says who offers it.
+        hint: It is the second one. Under its name it says Google, with a tick.
+  done:
+    text: 'You picked the real one by its maker. Nothing was added: this was practice. Now do it for real: press **Open chromewebstore.google.com**.'
+    show: results

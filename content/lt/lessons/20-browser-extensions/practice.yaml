@@ -1,0 +1,58 @@
+# „Išbandykite čia“ 20-ajai pamokai (docs/LESSONS.md, "Try it").
+# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Mygtukai – kaip juos
+# rodo parduotuvė jūsų kalba (pamokos žodžiai). Du panašūs plėtiniai išgalvoti; jų kūrėjai irgi.
+try:
+  step: 3
+  screen: app-store
+  words:
+    store: Internetinė parduotuvė
+    placeholder: Ieškoti plėtinių
+    install: Prid. į „Chrome“
+    open: Pašalinti iš „Chrome“
+    installing: Pridedama
+    apps:
+      - id: copy
+        name: Vertėjas „Google“
+        maker: fasttools-dev
+        line: ★ 5,0 · 40 naudotojų
+        icon: languages
+      - id: real
+        name: „Google“ vertėjas
+        maker: Google ✓
+        line: ★ 4,4 · 10 000 000 naudotojų
+        icon: languages
+      - id: plus
+        name: „Google“ vertėjas Plus
+        maker: Translate Plus Team
+        line: ★ 4,9 · 2 000 naudotojų
+        icon: languages
+  tasks:
+    - do: tap
+      target: search-box
+      ask: Paspauskite parduotuvės paieškos laukelį.
+      feedback:
+        right: Paieškos laukelis paruoštas. Dabar galite rašyti.
+        again: Paieškos laukelis – ilgas laukelis viršuje, po parduotuvės pavadinimu.
+        hint: Tai laukelis su didinamuoju stiklu.
+    - do: type
+      target: search-box
+      ask: Parašykite **vertėjas**, tada paspauskite „Enter“.
+      accept: [vertėjas, vertimas, vertėjai, google vertėjas, translate]
+      feedback:
+        right: Atsiranda trys vertėjai. Jie panašūs.
+        again: Laukelyje po ekranu parašykite žodį **vertėjas**, tada paspauskite „Enter“.
+        hint: Parašykite vertėjas. Smulkios rašybos klaidos nesvarbu.
+    - do: tap
+      target: real
+      show: results
+      ask: Kurį siūlo „Google“? Pažiūrėkite po kiekvienu pavadinimu, tada šalia jo paspauskite **Prid. į „Chrome“**.
+      wrong:
+        copy: Pažiūrėkite po pavadinimu. Šį sukūrė niekam nežinomas **fasttools-dev**. „Google“ yra tik pavadinime.
+        plus: Pažiūrėkite po pavadinimu. Šį sukūrė **Translate Plus Team**, ne „Google“.
+      feedback:
+        right: Jį siūlo „Google“. Varnelė reiškia, kad „Google“ patikrino, kas tas kūrėjas.
+        again: Pirmoji maža eilutė po kiekvienu pavadinimu sako, kas jį siūlo.
+        hint: Tai antrasis. Po jo pavadinimu parašyta Google su varnele.
+  done:
+    text: 'Tikrąjį atpažinote pagal kūrėją. Niekas neįdiegta – tai buvo pratimas. Dabar tikrai: paspauskite **Atidaryti chromewebstore.google.com**.'
+    show: results
