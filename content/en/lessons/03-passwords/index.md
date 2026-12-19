@@ -18,6 +18,9 @@ teaches: [strong-password]
 #   2-Step Verification and Password: https://support.google.com/accounts/answer/185839,
 #   https://support.google.com/accounts/answer/41078. Steps 5 and 7 name them. Translating: take the
 #   words from the same pages in your language (?hl=<code>); some are machine translated.
+# - Read 2026-12-19: opening 2-Step Verification or Password "you might need to sign in"; the same
+#   2-Step Verification page turns it off and gives backup codes for a lost phone (step 5 tip):
+#   https://support.google.com/accounts/answer/1064203, https://support.google.com/accounts/answer/1187538
 # Translating: the example password in step 2 is four everyday words (the picture shows a bucket,
 # a cloud, a wheel and a table). Write them in your language with plain letters.
 short:
@@ -51,31 +54,28 @@ steps:
     text: |
       Choose three or four words that are not related to each other. Join them with hyphens.
 
-      For example: **bucket-cloud-wheel-table**. Do not use this example: make your own. Write it on paper.
+      For example: **bucket-cloud-wheel-table**. Do not use this example: make your own. Write it down: step 4 shows where to keep it.
 
-      Use only the letters a to z: letters with accents cannot be typed everywhere.
+      Use only the letters a to z.
     image:
       src: media/shared/safety/password-words.svg
       alt: Four small drawings, a bucket, a cloud, a wheel and a table, joined with hyphens. An arrow points to a long password in four parts and a closed padlock.
     tip: |
-      Everybody can see the example, so it is not safe. You need the password on paper when you change a real password ([step 7](lesson:03-passwords/7)).
+      Everybody can see the example, so it is not safe. Letters with accents cannot be typed everywhere. You need the password on paper when you change a real password ([step 7](lesson:03-passwords/7)).
 
       The website asks for a capital letter and a number? Make the first letter a capital and add a number at the end.
   - title: A different password for each account
     kind: read
     text: |
-      An account is your own place on a website or in an app, the one you sign in to.
+      An account is your place on a website or in an app that you sign in to.
 
-      If you use one password everywhere, thieves only need to steal it from one website. Then it opens all your accounts.
+      One password everywhere? Thieves only need to steal it from one website, and that password opens all your accounts.
 
-      Start with two: one password for your email, another for your bank.
+      Start with two: one for your email, one for your bank or another important account.
     image:
       src: media/shared/safety/password-each.svg
       alt: On the left one key opens three padlocks, which is the wrong way. On the right every padlock has its own key.
-    tip: |
-      The email password matters most. Through your email, someone can change the passwords of all your other accounts.
-
-      Your bank uses an app or codes to sign in, not a password? Then make the second password for another important account.
+    tip: The email password matters most. Through your email, someone can change the passwords of all your other accounts. Your bank uses no password to sign in? Then make the second one for another important account.
   - title: Write them in a notebook
     kind: do
     away: none
@@ -92,9 +92,9 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      Switch on two-step verification. Then signing in takes your password (1) and a code that comes to your phone (2).
+      Do you use Gmail? Press **Open myaccount.google.com**, then **2-Step Verification**. If Google asks, type your Gmail password. Then follow the steps.
 
-      Do you use Gmail? Press **Open myaccount.google.com**. There, press **2-Step Verification** and follow the steps.
+      From then on, signing in needs your password (1) and a code from your phone (2).
     image:
       src: media/shared/safety/two-step.svg
       alt: A password marked with the number 1 and a phone with a code marked with the number 2. Only the two together open the padlock.
@@ -108,6 +108,8 @@ steps:
     tip: |
       The code is needed when you sign in from another phone or computer. Even with your password, a stranger cannot sign in without your phone. Start with your email, then your other important accounts.
 
+      You do not remember your Gmail password? The window that asks for it has a link for a forgotten password. The 2-Step Verification page also gives you backup codes, for when you lose your phone. Write them in your notebook. You can switch 2-Step Verification off on the same page.
+
       Another email service? In its settings, open the part about security. There it may be called “2-step verification” or “two-factor authentication”. It is the same thing.
     warning: Only you type the code. Never tell it to anyone.
   - title: Nobody should ask for your password
@@ -115,9 +117,9 @@ steps:
     text: |
       A bank, the police, a public office and this website never ask for your password.
 
-      Only you type your password, and only where you opened the website or the app yourself.
+      Only you type your password, only on a website or app you opened yourself.
 
-      Somebody asks for a password or a code? That is a scammer. End the call or delete the message.
+      Somebody calls or writes and asks for a password or a code? That is a scammer. End the call or delete the message.
     image:
       src: media/shared/safety/call-asks-code.svg
       alt: A phone with a call from an unknown number. The caller asks for a password and card details. The red key that ends the call is circled.
@@ -125,14 +127,14 @@ steps:
   - title: If somebody has learned your password
     kind: read
     text: |
-      You told your password to another person, or typed it on a website you do not trust? Change it immediately.
+      You told your password to someone, or typed it on a website you do not trust? Change it now. Change a short password, or one you use in several places, too.
 
-      Change the email password first. If you used the same password in other places, change it there too.
+      Start with the email password.
 
       If it was a bank password or code, call your bank immediately.
     image:
       src: media/shared/safety/password-change.svg
       alt: An old key with a red cross. Next to it a new key with a green tick and a closed padlock.
-    tip: To change a Gmail password, go to [Google's security page](https://myaccount.google.com/security) and press **Password**.
+    tip: To change a Gmail password, go to [Google's security page](https://myaccount.google.com/security) and press **Password**. You may need to sign in again.
 ---
 After this lesson you will have two strong passwords and know where to keep them.
