@@ -1,0 +1,53 @@
+# "Try it" for lesson 1 (docs/LESSONS.md, "Try it").
+# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The address
+# accounts.google.com stays as it is. Write the page's words as Google shows them in your language
+# (its sign-in page with ?hl=<code>).
+try:
+  step: 1
+  screen: browser
+  words:
+    pages:
+      - id: sign-in
+        address: accounts.google.com
+        title: Sign in
+        lines: [to continue to Gmail, Email or phone]
+        links:
+          - { id: forgot, text: Forgot email? }
+          - { id: create, text: Create account }
+          - { id: next, text: Next }
+      - id: who
+        address: accounts.google.com
+        title: Create account
+        links:
+          - { id: personal, text: For my personal use }
+          - { id: child, text: For my child }
+          - { id: work, text: For work or my business }
+      - id: name
+        address: accounts.google.com
+        title: Enter your name
+        lines: [First name, Last name]
+  tasks:
+    - do: tap
+      target: create
+      ask: This is Google's sign-in page. Press **Create account**.
+      wrong:
+        next: '**Next** is for an address you already have. You are making a new one.'
+        forgot: That is for an address you have forgotten. You are making a new one.
+      feedback:
+        right: A short list opens. It asks who the account is for.
+        again: Look at the three blue lines under the text. One of them is **Create account**.
+        hint: It is the middle one of the three, between Forgot email? and Next.
+    - do: tap
+      target: personal
+      show: who
+      ask: Who is the account for? Choose **For my personal use**.
+      wrong:
+        work: That one is for a company. This account is for you.
+        child: That one is for a child's account. This account is for you.
+      feedback:
+        right: The page for your name opens.
+        again: Look at the list under Create account. Press **For my personal use**.
+        hint: It is the first line of the list.
+  done:
+    text: 'That is how it starts. Now do it for real: press **Open gmail.com**, then **Create account**.'
+    show: name

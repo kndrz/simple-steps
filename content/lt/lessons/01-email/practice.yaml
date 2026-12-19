@@ -1,0 +1,53 @@
+# „Išbandykite čia“ 1-ajai pamokai (docs/LESSONS.md, "Try it").
+# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Adresas
+# accounts.google.com lieka toks pat. Puslapio žodžiai – kaip juos rodo „Google“ prisijungimo
+# puslapis jūsų kalba (?hl=<kodas>).
+try:
+  step: 1
+  screen: browser
+  words:
+    pages:
+      - id: sign-in
+        address: accounts.google.com
+        title: Prisijungti
+        lines: [Naudoti „Gmail“, El. pašto adresas arba telefono nr.]
+        links:
+          - { id: forgot, text: Pamiršote el. pašto adresą? }
+          - { id: create, text: Sukurti paskyrą }
+          - { id: next, text: Kitas }
+      - id: who
+        address: accounts.google.com
+        title: Sukurti paskyrą
+        links:
+          - { id: personal, text: Asmeniniams tikslams }
+          - { id: child, text: Vaikui }
+          - { id: work, text: Darbui ar verslui }
+      - id: name
+        address: accounts.google.com
+        title: Įveskite vardą
+        lines: [Vardas, Pavardė]
+  tasks:
+    - do: tap
+      target: create
+      ask: Tai „Google“ prisijungimo puslapis. Paspauskite **Sukurti paskyrą**.
+      wrong:
+        next: 'Mygtukas **Kitas** skirtas jau turimam adresui. O jūs kuriate naują.'
+        forgot: Tai skirta pamirštam adresui atgauti. O jūs kuriate naują.
+      feedback:
+        right: Atsiveria trumpas sąrašas. Klausiama, kam skirta paskyra.
+        again: Pažiūrėkite į tris mėlynas eilutes po puslapio tekstu. Viena jų – **Sukurti paskyrą**.
+        hint: Tai vidurinė iš trijų, tarp „Pamiršote el. pašto adresą?“ ir „Kitas“.
+    - do: tap
+      target: personal
+      show: who
+      ask: Kam skirta paskyra? Pasirinkite **Asmeniniams tikslams**.
+      wrong:
+        work: Ši skirta įmonei. O jūs kuriate paskyrą sau.
+        child: Ši skirta vaiko paskyrai. O jūs kuriate paskyrą sau.
+      feedback:
+        right: Atsiveria puslapis jūsų vardui.
+        again: Pažiūrėkite į sąrašą po „Sukurti paskyrą“. Paspauskite **Asmeniniams tikslams**.
+        hint: Tai pirmoji sąrašo eilutė.
+  done:
+    text: 'Taip pradedama. Dabar tikrai: paspauskite **Atidaryti gmail.com**, tada **Sukurti paskyrą**.'
+    show: name

@@ -443,16 +443,20 @@ test('a window around the marks on a small phone: 140px tall or more, every mark
     await page.setViewportSize(size);
     for (const path of withWindow) {
       await measure(page, path);
-      const shown = await page.locator('.player-media svg.crop').evaluate((svg: SVGSVGElement) => {
-        const box = svg.getBoundingClientRect();
-        const v = svg.viewBox.baseVal;
-        return {
-          width: box.width,
-          height: box.height,
-          view: [v.x, v.y, v.width, v.height],
-          href: svg.querySelector('image')!.getAttribute('href')!,
-        };
-      });
+      // Under the title, or after the text on a Try it step (the practice screen takes the top).
+      const shown = await page
+        .locator('.player-media svg.crop, .player-figure svg.crop')
+        .first()
+        .evaluate((svg: SVGSVGElement) => {
+          const box = svg.getBoundingClientRect();
+          const v = svg.viewBox.baseVal;
+          return {
+            width: box.width,
+            height: box.height,
+            view: [v.x, v.y, v.width, v.height],
+            href: svg.querySelector('image')!.getAttribute('href')!,
+          };
+        });
       const file = `public/${shown.href.slice(config.basePath.length)}`;
       const entry = marks[pictureId(readFileSync(file))]!;
       const [vx = 0, vy = 0, vw = 1, vh = 1] = shown.view;
