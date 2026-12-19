@@ -51,11 +51,11 @@ steps:
   - title: Jos labiau panašios nei skirtingos
     kind: read
     text: |
-      „ChatGPT“, „Gemini“, „Claude“ ir „Copilot“ sukūrė keturios skirtingos įmonės. Pradedančiajam jos atlieka tą patį darbą.
+      „ChatGPT“, „Gemini“, „Claude“ ir „Copilot“ sukūrė skirtingos įmonės. Pradedančiajam jos daro tą patį.
 
-      Kiekviena turi nemokamą versiją. Kiekviena atsako į parašytą ar pasakytą klausimą ir gali pažiūrėti į nuotrauką.
+      Kiekviena turi nemokamą versiją, atsako į parašytą ar pasakytą klausimą ir gali pažiūrėti į nuotrauką.
 
-      Tad tai nėra didelis sprendimas. Pasirinkite vieną. Pakeisti galėsite kada panorėję, o prarasite tik senus pokalbius.
+      Tad pasirinkite vieną. Pakeisti galėsite bet kada, prarasite tik senus pokalbius.
     image:
       src: media/shared/ai-basics/choose-alike.svg
       alt: 'Keturi telefonai greta. Kiekviename – tokia pati DI programėlė, skiriasi tik pavadinimas viršuje: ChatGPT, Gemini, Claude, Copilot.'
@@ -65,7 +65,7 @@ steps:
     text: |
       Nenorite lyginti? Pradėkite nuo „ChatGPT“.
 
-      Priežastys dvi ir paprastos. Jis žinomiausias, todėl aplinkiniai dažnai galės jums padėti. Be to, jį galima išbandyti be paskyros: atsidarote svetainę, parašote klausimą, perskaitote atsakymą.
+      Jis žinomiausias, todėl aplinkiniai dažnai galės padėti. Be to, jį galima išbandyti be paskyros: atsidarote svetainę, parašote klausimą, perskaitote atsakymą.
 
       Kiekvieną žingsnį parodo pamoka [Pradėkite su „ChatGPT“](lesson:16-chatgpt).
     image:
@@ -74,24 +74,25 @@ steps:
   - title: Arba rinkitės pagal tai, ką jau turite
     kind: read
     text: |
-      Jei paskyrą jau turite, registruotis nereikės. Paveikslėlyje raskite savo atvejį. Tinka keli? Rinkitės pirmąjį.
+      Raskite savo atvejį paveikslėlyje.
 
-      1. Turite „Google“ paskyrą, nes naudojatės „Android“ telefonu ar „Gmail“. Rinkitės „Gemini“: [Pradėkite su „Gemini“](lesson:17-gemini).
-      2. Prisijungiate prie „Windows“ ar „Outlook“. Dažniausiai tai „Microsoft“ paskyra. Rinkitės „Copilot“: [Pradėkite su „Copilot“](lesson:19-copilot).
-      3. Neturite nė vienos arba nesate tikri. Rinkitės „ChatGPT“: [Pradėkite su „ChatGPT“](lesson:16-chatgpt).
+      1. Turite „Google“ paskyrą („Android“, „Gmail“): [„Gemini“](lesson:17-gemini).
+      2. Prisijungiate prie „Windows“ ar „Outlook“: [„Copilot“](lesson:19-copilot).
+      3. Neturite nė vienos ar nežinote: [„ChatGPT“](lesson:16-chatgpt).
     image:
       src: media/shared/ai-basics/choose-have.svg
       alt: 'Trys atvejai, nuo kiekvieno rodyklė veda žemyn į programėlės pavadinimą. 1: telefonas su voku – Gemini. 2: stalinis kompiuteris – Copilot. 3: naršyklės langas – ChatGPT.'
-    warning: 'Programėlę atsidarykite mygtuku jos pamokoje. Parduotuvėje patikrinkite kūrėją: pasitaiko kopijų beveik tokiu pačiu pavadinimu.'
+    tip: Tinka keli? Rinkitės pirmąjį. Su jau turima paskyra registruotis nereikia. Prisijungimas prie „Windows“ ar „Outlook“ dažniausiai yra „Microsoft“ paskyra. Programėlę atsidarykite mygtuku jos pamokoje.
+    warning: 'Parduotuvėje patikrinkite kūrėją: yra kopijų panašiu pavadinimu.'
   - title: Ko kiekviena prašo iš jūsų
     kind: read
     text: |
-      Nė viena nėra visai be sąlygų. Trumpai:
+      Paskyra visose nemokama ir išsaugo jūsų pokalbius.
 
-      - „ChatGPT“: atsako ir be paskyros, bet tada niekas neišsaugoma. Nemokama paskyra pokalbius išsaugo.
-      - „Gemini“: veikia su jūsų „Google“ paskyra, kurioje pokalbiai ir išsaugomi.
-      - „Copilot“: atsako ir neprisijungus. Nemokama „Microsoft“ paskyra pokalbius išsaugo.
-      - „Claude“: reikia nemokamos paskyros. Registruojantis kodas ateina į mobilųjį telefoną.
+      - „ChatGPT“: atsako ir be paskyros, bet tada niekas neišsaugoma.
+      - „Gemini“: reikia „Google“ paskyros.
+      - „Copilot“: atsako ir be „Microsoft“ paskyros.
+      - „Claude“: reikia paskyros. Registruojantis kodas ateina į mobilųjį telefoną.
     image:
       src: media/shared/ai-basics/trade-off.svg
       alt: Svarstyklės. Vienoje lėkštėje – žalias pliuso ženklas, kitoje – raudonas minuso ženklas.
@@ -99,43 +100,36 @@ steps:
   - title: Nemokamos versijos užtenka
     kind: read
     text: |
-      Kiekviena iš šių programėlių siūlys mokamą planą. Nei mokytis, nei kasdieniams klausimams jo nereikia.
+      Kiekviena programėlė siūlys mokamą planą. Mokytis ir kasdien klausti jo nereikia.
 
-      Nemokama versija turi ribą. Po daugelio klausimų programėlė paprašys palaukti arba ims atsakinėti paprasčiau. Grįžkite po kelių valandų arba tuo metu klauskite kitoje programėlėje.
-
-      Atsirado pasiūlymas mokėti? Uždarykite jį mažu kryželiu arba rinkitės žodžius, pavyzdžiui, „Ne dabar“ ar „Ne, ačiū“.
+      Pasiūlymą mokėti uždarykite mažu kryželiu arba žodžiais „Ne dabar“, „Ne, ačiū“.
     image:
       src: media/shared/ai-basics/free-enough.svg
       alt: DI programėlė, kurią uždengęs pasiūlymas su žvaigžde ir monetomis. Šalia plataus mokėjimo mygtuko – raudonas kryželis. Mažas kryželis, kuris pasiūlymą uždaro, apibrėžtas.
-    warning: Nemokamai versijai banko kortelės niekada nereikia. Puslapis, prašantis kortelės numerio, ką nors parduoda arba yra kopija.
+    tip: Nemokama versija turi ribą. Po daugelio klausimų programėlė paprašys palaukti arba ims atsakinėti paprasčiau. Grįžkite po kelių valandų arba tuo metu klauskite kitoje programėlėje.
+    warning: Nemokamai versijai banko kortelės niekada nereikia. Puslapis, kuris jos prašo, ką nors parduoda arba yra kopija.
   - title: Jungikliai ir viena taisyklė
     kind: read
     text: |
-      Kad ir kurią programėlę pasirinktumėte, pirmą dieną padarykite du dalykus.
+      Pirmą dieną padarykite du dalykus.
 
-      1. Atsidarykite nustatymus ir susiraskite jungiklius, kurie leidžia programėlei mokytis iš jūsų pokalbių ir juos įsiminti. Išjunkite juos.
+      1. Nustatymuose išjunkite jungiklius, kurie leidžia programėlei mokytis iš jūsų pokalbių ir juos įsiminti.
       2. Įsiminkite, ko pokalbyje niekada nerašoma: slaptažodžių, kodų, banko kortelės numerių, asmens kodo.
-
-      Kiekvienos programėlės pamoka parodo, kur tie jungikliai ir kaip jie vadinasi.
     image:
       src: media/shared/ai-basics/training-off.svg
       alt: DI programėlės nustatymų sąrašas. Vidurinio nustatymo – apie mokymąsi iš jūsų pokalbių – jungiklis išjungtas ir apibrėžtas.
-    tip: Dauguma programėlių turi ir pokalbį, kuris nelieka jūsų pokalbių sąraše. Dažnai jis vadinamas laikinuoju arba inkognito. Įmonė jį vis tiek kurį laiką saugo, todėl slaptažodžių ir kodų nerašykite ir ten.
+    tip: Kiekvienos programėlės pamoka parodo, kur tie jungikliai ir kaip jie vadinasi. Dauguma programėlių turi ir pokalbį, kuris nelieka jūsų pokalbių sąraše. Dažnai jis vadinamas laikinuoju arba inkognito. Įmonė jį vis tiek kurį laiką saugo, todėl slaptažodžių ir kodų nerašykite ir ten.
   - title: Vis dar abejojate? Paklauskite dviejų
     kind: do
     away: true
     text: |
-      Sugalvokite tikrą, jums rūpimą klausimą. Užduokite jį vienoje programėlėje, tada lygiai tą patį – kitoje.
+      Sugalvokite tikrą, jums rūpimą klausimą. Užduokite jį vienoje programėlėje, tada lygiai tą patį – kitoje. Greičiausia – [„ChatGPT“](lesson:16-chatgpt) ir [„Copilot“](lesson:19-copilot): abu atsako be paskyros.
 
-      Tiks bet kurios dvi iš keturių. Greičiausia – „ChatGPT“ ir „Copilot“: abu atsako ir be paskyros.
-
-      Palyginkite atsakymus. Kurios programėlės atsakymą supratote iš karto? Tą ir pasilikite.
-
-      Kiekviena turi savo pamoką: [„ChatGPT“](lesson:16-chatgpt), [„Gemini“](lesson:17-gemini), [„Claude“](lesson:18-claude), [„Copilot“](lesson:19-copilot).
+      Palyginkite atsakymus. Kurios atsakymą supratote iš karto? Tą programėlę ir pasilikite.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: Viršuje – vienas klausimas, nuo jo rodyklės veda į du telefonus. Kiekviename – kitoks atsakymas. Telefonas su trumpesniu atsakymu apibrėžtas ir pažymėtas varnele.
-    tip: Geriausios visiems nėra. Geriausia ta, kurios atsakymus suprantate.
+    tip: 'Tiks bet kurios dvi iš keturių. Kiekviena turi savo pamoką: [„ChatGPT“](lesson:16-chatgpt), [„Gemini“](lesson:17-gemini), [„Claude“](lesson:18-claude), [„Copilot“](lesson:19-copilot). Geriausios visiems nėra. Geriausia ta, kurios atsakymus suprantate.'
 ---
 Niekas nemoka už tai, kad būtų paminėtas šioje pamokoje, ir ši svetainė iš jūsų pasirinkimo nieko neuždirba.
 
