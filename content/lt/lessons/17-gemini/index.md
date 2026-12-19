@@ -20,6 +20,9 @@
 #   signed in to write this lesson: check the words on a real screen (capture/manual/ai-providers.md).
 # - Seen 2026-12-18 in a phone-sized browser (Android and iPhone sizes, signed out): Menu (three lines)
 #   at the top left, the plus at the left and the microphone at the right of the text field.
+# - Cookie window (short version line 1, step 1 tip): gemini.google.com opened signed out from the EU
+#   carries Google's cookie consent (its page links consent.google.com/save), checked 2026-12-19; the
+#   button „Atmesti viską“ as on google.com, hl=lt (lesson 22, read live 2026-12-18).
 # - Not on a help page: the microphone in the text field of the website and the look of the
 #   "Add files" button (steps 4 and 5 name them by their signs).
 # - Pictures: steps 1 to 5 are the real page of gemini.google.com before signing in, made by
@@ -40,7 +43,7 @@ teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
 reviewed: 2026-12-14
 short:
-  - „Gemini“ – bendrovės „Google“ DI programėlė. Su „Google“ paskyra ji nemokama. Žemiau paspauskite **Atidaryti gemini.google.com**.
+  - „Gemini“ – bendrovės „Google“ DI programėlė, su „Google“ paskyra nemokama. Žemiau paspauskite **Atidaryti gemini.google.com**. Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti viską**.
   - Turite „Gmail“ arba „Android“ telefoną? Vadinasi, „Google“ paskyrą jau turite.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite į mikrofoną arba pridėkite nuotrauką (**Pridėti failų**). Telefono programėlėje galima ir pokalbis balsu (**Live**).
   - 'Išjunkite DI mokymą iš savo pokalbių: **Nustatymai**, **„Gemini“ istorija**, nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus**.'
@@ -69,13 +72,13 @@ steps:
       src: third-party/lt/17-gemini/1.webp
       alt: 'Naršyklės adreso eilutė su adresu gemini.google.com, ji apibrėžta. Po ja – „Gemini“ puslapis: viršuje dešinėje mygtukas „Prisijungti“, apačioje teksto laukelis klausimui.'
       credit: Gemini yra Google LLC prekių ženklas.
-    tip: Šią pamoką darykite naršyklėje. Tik „Gemini“ programėlė telefonui turi pokalbį balsu (**Live**, 4 žingsnis). Diegiate ją? Patikrinkite, ar kūrėjas – „Google“.
+    tip: Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti viską**. Šią pamoką darykite naršyklėje. Tik „Gemini“ programėlė telefonui turi pokalbį balsu (**Live**, 4 žingsnis). Diegiate ją? Patikrinkite, ar kūrėjas – „Google“.
   - title: Prisijunkite su „Google“ paskyra
     kind: do
     text: |
-      Beveik viskam „Gemini“ reikia „Google“ paskyros: išsaugotiems pokalbiams, nuotraukoms, balsui.
+      Beveik viskam „Gemini“ reikia „Google“ paskyros. Turite „Gmail“ arba „Android“ telefoną? Vadinasi, ją jau turite.
 
-      Turite „Gmail“ arba „Android“ telefoną? Vadinasi, paskyrą jau turite. Paspauskite **Prisijungti** ir pasirinkite savo paskyrą arba įrašykite jos el. pašto adresą.
+      Paspauskite **Prisijungti** ir pasirinkite savo paskyrą arba įrašykite jos el. pašto adresą.
 
       „Gemini“ nemokama. Banko kortelės ji neprašo.
     image:
@@ -86,67 +89,62 @@ steps:
   - title: Užduokite pirmąjį klausimą
     kind: do
     text: |
-      Paspauskite teksto laukelį apačioje. Parašykite klausimą taip, kaip klaustumėte žmogaus. Pavyzdžiui:
+      Paspauskite teksto laukelį. Parašykite klausimą taip, kaip klaustumėte žmogaus. Pavyzdžiui:
 
       **Ką pagaminti iš bulvių, kiaušinių ir svogūno?**
 
-      Tada paspauskite mygtuką su rodykle laukelio dešinėje. Atsakymas atsiras po kelių sekundžių.
+      Tada paspauskite mygtuką su rodykle laukelio dešinėje.
     image:
       src: third-party/lt/17-gemini/3.webp
       alt: „Gemini“ puslapis, apačioje esančiame laukelyje parašytas klausimas. Rodyklė rodo į apibrėžtą apvalų mygtuką su rodykle laukelio dešinėje.
       credit: Gemini yra Google LLC prekių ženklas.
-    tip: Atsakymas per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
+    tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
     warning: Niekada nerašykite slaptažodžių, banko kortelės numerio, asmens kodo ar „Smart-ID“ PIN kodų.
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
-      Naršyklėje (kompiuteryje ar telefone): teksto laukelyje paspauskite mikrofoną ir kalbėkite. Žodžiai virsta tekstu. Išsiųskite jį kaip įprastai.
-
-      Telefono programėlėje „Gemini“: ekrano apačioje paspauskite **Live**. Tai pokalbis balsu. „Gemini“ atsako balsu. Norėdami baigti, paspauskite **Baigti**.
+      Teksto laukelyje paspauskite mikrofoną ir kalbėkite. Žodžiai virsta tekstu. Išsiųskite jį kaip įprastai.
 
       Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite.
     image:
       src: third-party/lt/17-gemini/4.webp
       alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mikrofoną teksto laukelio dešinėje.
       credit: Gemini yra Google LLC prekių ženklas.
-    tip: '**Live** veikia tik telefono programėlėje, svetainėje jo nėra. „Google“ jį įjungia palaipsniui, todėl jūsų telefone jo dar gali nebūti.'
+    tip: 'Telefono programėlėje „Gemini“ galima ir pokalbis balsu. Ekrano apačioje paspauskite **Live**, ir „Gemini“ atsakys balsu. Norėdami baigti, paspauskite **Baigti**. Svetainėje **Live** nėra. „Google“ jį įjungia palaipsniui, todėl jūsų telefone jo dar gali nebūti.'
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      „Gemini“ gali pažiūrėti į nuotrauką: augalą, sugedusią detalę, laišką, klaidą ekrane.
+      Paspauskite pliuso ženklą (**Pridėti failų**) ir pasirinkite nuotrauką.
 
-      Teksto laukelyje paspauskite pliuso ženklą (**Pridėti failų**). Pasirinkite nuotrauką, kaip rodo ekranas.
-
-      Tada parašykite, ką norite sužinoti, ir paspauskite mygtuką su rodykle. Pavyzdžiui:
+      Parašykite, ką norite sužinoti, ir paspauskite mygtuką su rodykle. Pavyzdžiui:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
       src: third-party/lt/17-gemini/5.webp
       alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą pliuso ženklą teksto laukelio kairėje.
       credit: Gemini yra Google LLC prekių ženklas.
-    tip: 'Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
-    warning: Prieš siųsdami pažiūrėkite į nuotrauką. Uždenkite vardus, adresus ir dokumentų numerius, kurių „Gemini“ nereikia.
+    tip: '„Gemini“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
+    warning: Prieš siųsdami uždenkite nuotraukoje vardus, adresus ir dokumentų numerius, kurių „Gemini“ nereikia.
   - title: Išjunkite DI mokymą iš savo pokalbių
     kind: do
     text: |
-      Jei nieko nekeičiate, „Google“ gali naudoti jūsų pokalbius savo DI mokyti. Tai galima išjungti. Pokalbiai lieka kaip buvę.
+      Telefone pirmiausia atverkite meniu viršuje kairėje. Paspauskite **Nustatymai** (1), tada **„Gemini“ istorija** (2).
 
-      Telefone pirmiausia paspauskite meniu viršuje kairėje. Paspauskite **Nustatymai** (1), tada **„Gemini“ istorija** (2). Telefono programėlėje ši eilutė vadinasi **Istorija**.
-
-      Nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus** (3). Tada paspauskite **Išjungti** (4).
+      Nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus** (3). Paspauskite **Išjungti** (4).
     image:
       src: media/shared/gemini/history.svg
       alt: „Gemini“ puslapis. 1 – nustatymai su krumpliaračiu šoninio skydelio apačioje. 2 – eilutė su laikrodžiu mažame meniu. 3 – apibrėžtas tuščias žymimasis langelis. 4 – apibrėžtas tamsus mygtukas.
-    tip: Nenorite jokio pokalbių sąrašo? Lange **„Gemini“ istorija** viršuje paspauskite mygtuką, rodantį, kad istorija įjungta, tada **Išjungti**. „Google“ pokalbius vis tiek laiko apie du mėnesius.
-    warning: Dalį pokalbių skaito „Google“ dirbantys žmonės. Jų perskaitytas pokalbis saugomas iki trejų metų. Niekada nerašykite to, ko neturėtų matyti svetimas žmogus.
+    tip: |
+      Jei nieko nekeičiate, „Google“ gali naudoti jūsų pokalbius savo DI mokyti. Išjungus pokalbiai lieka kaip buvę. Telefono programėlėje eilutė vadinasi **Istorija**. „Google“ darbuotojų perskaitytas pokalbis saugomas iki trejų metų.
+
+      Nenorite jokio pokalbių sąrašo? Lange **„Gemini“ istorija** viršuje paspauskite mygtuką, rodantį, kad istorija įjungta, tada **Išjungti**. „Google“ pokalbius vis tiek laiko apie du mėnesius.
+    warning: 'Dalį pokalbių skaito „Google“ darbuotojai: nerašykite to, ko neturėtų matyti nepažįstamasis.'
   - title: Asmeniškiems dalykams – laikinas pokalbis
     kind: do
     text: |
-      Laikinas pokalbis nerodomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti.
+      Telefone pirmiausia atverkite meniu (3). Šalia **Naujas pokalbis** (1) paspauskite **Laikinas pokalbis** (2): punktyru nupieštą kalbos burbulą.
 
-      Telefone pirmiausia paspauskite meniu (3). Šalia **Naujas pokalbis** (1) paspauskite **Laikinas pokalbis** (2): punktyru nupieštą kalbos burbulą. Tada klauskite kaip įprastai.
-
-      Kai iš pokalbio išeinate, jo nebegalima atidaryti.
+      Klauskite kaip įprastai. Išėjus iš pokalbio, jo nebegalima atidaryti.
     image:
       src: media/shared/gemini/temporary.svg
       alt: „Gemini“ šoninis skydelis. 1 – naujo pokalbio eilutė su pieštuku. 2 – šalia jos apibrėžtas punktyru nupieštas pokalbio burbulas. 3 – meniu ženklas viršuje.
@@ -161,21 +159,19 @@ steps:
         - Laikinas pokalbis į aplanką neįsegamas. Kai išeinate, jo nebegalima atidaryti.
         - „Google“ savo kopiją vis tiek laiko apie du mėnesius.
         - Taigi į jūsų aplanką nepatenka nieko, bet paslaptis tai nėra.
-    tip: „Google“ laikiną pokalbį vis tiek laiko apie du mėnesius, kad paslauga veiktų ir būtų apsaugota.
-    warning: Laikinas nereiškia slaptas. Slaptažodžiams, banko kodams ir asmens kodui čia taip pat ne vieta.
+    tip: Laikinas pokalbis nerodomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti. „Google“ jį vis tiek laiko apie du mėnesius, kad paslauga veiktų ir būtų apsaugota.
+    warning: 'Laikinas nereiškia slaptas: slaptažodžių, banko kodų ir asmens kodo čia irgi nerašykite.'
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
-      Jūsų pokalbių sąrašas yra šoniniame skydelyje. Jei jis paslėptas (telefone), viršuje kairėje paspauskite meniu.
+      Telefone pirmiausia atverkite meniu viršuje kairėje.
 
-      Naršyklėje: šalia pokalbio paspauskite **Daugiau** (trys taškai) (1), tada **Ištrinti** (2). Kompiuteryje taškai atsiranda, kai pelė yra ant pokalbio.
-
-      Telefono programėlėje: paspauskite ir palaikykite pokalbį, tada paspauskite **Ištrinti**.
+      Šalia pokalbio paspauskite **Daugiau** (trys taškai) (1), tada **Ištrinti** (2). Kompiuteryje taškai atsiranda, kai pelė yra ant pokalbio.
     image:
       src: media/shared/gemini/delete.svg
       alt: „Gemini“ pokalbių sąrašas šoniniame skydelyje. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
-    tip: 'Visi pokalbiai iš karto: atidarykite **„Gemini“ istorija**, virš sąrašo paspauskite **Ištrinti**, tada **Visas laikotarpis**.'
-    warning: Ištrynus pokalbis pašalinamas iš jūsų paskyros. Pokalbiai, kuriuos „Google“ dirbantys žmonės jau perskaitė, vis tiek lieka saugomi.
+    tip: 'Telefono programėlėje: paspauskite ir palaikykite pokalbį, tada **Ištrinti**. Visi pokalbiai iš karto: atidarykite **„Gemini“ istorija**, virš sąrašo paspauskite **Ištrinti**, tada **Visas laikotarpis**.'
+    warning: Ištrintas pokalbis dingsta iš jūsų paskyros, bet „Google“ darbuotojų jau perskaityti pokalbiai lieka saugomi.
 ---
 „Gemini“ – viena iš kelių DI programėlių. Ši pamoka veda nuo jos atidarymo iki pokalbių ištrynimo.
 
