@@ -195,7 +195,11 @@ test("not found: besides home, the lessons' list one press away", async ({ page 
 
 /** The first built step with a "Try it" practice (found in dist/, so a fork's lessons count), or undefined. */
 function tryItStep(): string | undefined {
-  const lessons = existsSync('dist/lessons') ? readdirSync('dist/lessons') : [];
+  const lessons = existsSync('dist/lessons')
+    ? readdirSync('dist/lessons', { withFileTypes: true })
+        .filter((d) => d.isDirectory())
+        .map((d) => d.name)
+    : [];
   return lessons
     .flatMap((id) =>
       readdirSync(`dist/lessons/${id}`)
