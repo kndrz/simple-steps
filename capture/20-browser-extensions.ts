@@ -10,7 +10,8 @@
  * extension may see), which are no web pages and out of a script's reach.
  *
  * Any language: the browser and `hl=` follow --lang; things are found by the store's own
- * structure (the heading, the link to the reviews), never by their words.
+ * structure (the heading, the link to the reviews), never by their words. The one exception is the
+ * key that declines cookies: its words come from the lesson's own locales (meta.cookieWindows).
  *
  * Output: public/third-party/<lang>/20-browser-extensions/<step>.webp (+ .license per file).
  */
@@ -28,12 +29,20 @@ const reachable = ['3', '4', '5'] as const;
 export default async function capture(cap: Capture) {
   const page = await cap.page({ browserBar: true });
   const hl = encodeURIComponent(cap.lang);
+  // "chromewebstore.google.com = Reject all": the words on Google's cookie page in this language.
+  const decline = cap
+    .t('meta.cookieWindows')
+    .split(',')
+    .map((pair) => pair.split('=').map((part) => part.trim()))
+    .find(([host]) => host === ADDRESS)?.[1];
 
   /** Open a page of the store; the first visit goes through Google's cookie page: decline. */
   const open = async (p: Page, path: string, ready: string) => {
     await p.goto(`https://${ADDRESS}/${path}?hl=${hl}`);
     if (new URL(p.url()).hostname.startsWith('consent.')) {
-      await p.locator('button[jsname="tWT92d"]').first().click();
+      if (!decline) throw new Error(`no words for ${ADDRESS} in meta.cookieWindows (locales/${cap.lang}.json)`);
+      // The page holds each key twice (a wide and a narrow layout): press the one in sight.
+      await p.getByRole('button', { name: decline, exact: true }).filter({ visible: true }).first().click();
       await p.waitForURL((url) => url.hostname === ADDRESS, { timeout: TIMEOUT });
     }
     await p.locator(ready).first().waitFor({ timeout: TIMEOUT });
