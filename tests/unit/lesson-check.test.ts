@@ -1207,6 +1207,11 @@ describe('the test lessons of npm run devices-e2e', () => {
       const quotes = (localeFiles[lang]?.meta as Record<string, unknown> | undefined)?.quotes;
       return typeof quotes === 'string' ? quotes : undefined;
     },
+    // The word lists the build passes too (src/lib/content.ts): without them a rule of an optional
+    // list (touchWords, cookieWindows …) showed on these lessons only at the end of the gate.
+    openWords: (lang) => openWordsOf(localeFiles[lang] as Parameters<typeof openWordsOf>[0]),
+    textBudget: (lang) => textBudgetOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
+    hintWords: (lang) => hintWordsOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
   };
 
   it.each(all.map((l) => [`${l.lang}/${l.id}`, l] as const))('%s passes the checks the build runs', (_, { lang, id, folder }) => {
