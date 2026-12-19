@@ -688,7 +688,7 @@ legend {
   .info-aside {
     display: block;
     position: sticky;
-    top: var(--s-5);
+    top: calc(var(--s-5) + var(--safe-top)); /* clear of a notch on a tablet held sideways */
     margin-top: var(--s-2);
     padding-inline-start: var(--s-6);
     border-inline-start: var(--bw) solid var(--line);
