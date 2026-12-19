@@ -23,6 +23,23 @@ forks should read **Changed** and **Removed** before pulling).
   like the step ("Ir aš moku · 8/8 …"). New strings `wayBack.site.*`; changed `wayBack.tab.*`,
   `wayBack.app.label`, `wayBack.how.*` (renumbered like the drawings). Forks: translate them, add
   `name:` where your site's tab shows another name than the address, and run `npm run lessons:check`.
+- **Clarity round 2: every step fits its letter budget, and the budget is an error now.** All 23
+  lessons were trimmed to one action in sight (Lithuanian 240, English 220 letters of text and
+  warning; the rest moved into the folded tip), then read again by the four readers: 41 MAJOR
+  findings, all fixed in LT and EN (ChatGPT's phone + menu as it is today, the computer way in
+  sight, Shift and Enter for a new line, a phone already signed in to Google), 246 MINOR, 184
+  fixed. `meta.textBudgetStrict` is `"true"` in en and lt, so `lessons:check` and the build stop a
+  published step over the budget; `new-locale` writes `"false"` for a new language. New rule
+  `first-visit` (error) from the optional list `meta.cookieWindows` (`host = key`): a step whose
+  Open key goes to a listed site, and a short version with that key, names the cookie window's key
+  in its text or warning (chatgpt.com added); rule `label` does not ask a drawing to number that
+  key, and the build now reads the optional lists too. More EN `meta.hardWords` (tidy, dull, odd,
+  neat, your own case, in the notice). Level 3 is „DI naujokams“ / "New to AI". Drawings redrawn
+  as the learner finds the screen: copilot.com, switches still on, boxes ticked, numbers in
+  pressing order, new `safety/save-number.svg` and `chatgpt/phone-plus-camera.svg`; lessons 0 and
+  2 re-captured. Changed EN `lessons.offNote`. Forks: list the cookie keys your visitors see in
+  `meta.cookieWindows` (empty turns the rule off), set `textBudgetStrict` to `"true"` once your
+  steps fit, run `npm run lessons:check`. Board: `docs/review/clear-r2.webp`.
 - **Try it on five more lessons.** A look-alike screen on the first step to do of lesson 1
   (Google's sign-in page: **Create account**, then **For my personal use**), lesson 3 (a password
   from words, then the capital letter and number a site asks for), lesson 4 (open Phone, then

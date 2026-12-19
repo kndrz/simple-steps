@@ -71,5 +71,8 @@ do the wrong thing or leave the lesson) or **MINOR** (it slows them down). Each 
 address, the real button, the spot marked, the same as the text, the same as the device. MAJOR
 findings are fixed with a rule where a machine can see them (layer A), else a point above. The
 loop ends after two rounds in a row with no MAJOR finding. Round 1 (2026-12-18): 21 MAJOR, all
-fixed or turned into rules; its board is [clear-r1.webp](clear-r1.webp).
+fixed or turned into rules; its board is [clear-r1.webp](clear-r1.webp). Round 2 (2026-12-19) first trimmed
+every step to its letter budget, then read again: 41 MAJOR, all fixed (most were a phone's real
+menu, the computer way in sight, and a first visit: a cookie window, a device already signed in),
+new rule `first-visit`; its board is [clear-r2.webp](clear-r2.webp). Round 3 is still due.
 
