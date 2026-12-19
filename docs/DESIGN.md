@@ -447,7 +447,8 @@ no edge: read, not pressed) with a thin line between its lessons, and the whole 
 lesson's link; two sheets side by side from 768px (`tests/e2e/look.spec.ts`). Then the ways into
 the lessons in one row: a plain "See all lessons" key and, beside it on its middle, two links with
 their icons, "Where do I start?" and "Lessons by level". Under a thin line, the links for some
-visitors only, each with its icon too: "First time here? See how this website works" (`info`) and
+visitors only, each with its icon too and one per row (side by side the second one broke its
+line on a laptop): "First time here? See how this website works" (`info`) and
 "Do several people learn on this device? Choose who is learning" (`users`). No pictures: the lessons
 are the content. Without a start question "Start here" opens the first lesson of the level path.
 Above the headline, one lesson may wait as a short link with its track's icon, "Jump straight in:
