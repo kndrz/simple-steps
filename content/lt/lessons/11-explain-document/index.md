@@ -16,10 +16,13 @@ uses: [ask-ai, ai-photo]
 # - "Output may not always be accurate"; do not rely on it as the only source: https://openai.com/policies/eu-terms-of-use/
 # - Lithuania: municipalities give free primary legal aid, a one-hour consultation per question:
 #   https://vgtpt.lrv.lt/lt/duk/
-# - In a phone's browser photos can be added before signing in; the + icon, then "Add photos & files":
-#   https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq (read 2026-12-15). In Lithuanian the line is
-#   "Pridėti nuotraukų ir failų": the Lithuanian message catalog chatgpt.com loads (lt.*.json, id
-#   chatgptConversations.composer.addPhotosAndFiles, read 2026-12-19).
+# - In a phone's browser photos can be added before signing in:
+#   https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq (read 2026-12-15).
+# - chatgpt.com, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie window first,
+#   „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 2, rule first-visit). In a phone's
+#   browser the + opens a menu of three rows: "Kamera", "Nuotraukos", "Failai" (step 2). On a computer, signed
+#   out, the + offers "Pridėti nuotraukų" but "Pridėti failų" is greyed out until you log in: a PDF cannot be
+#   attached, so a computer reader copies the document's text (step 2, in sight).
 # Pictures of the AI app (steps 2-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
 # Real screenshots are an option: capture/manual/11-explain-document.md.
 short:
@@ -58,18 +61,18 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com**.
+      Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Šalia teksto laukelio paspauskite pliuso ženklą **+**. Pasirinkite **Pridėti nuotraukų ir failų** su sąvaržėle (1), tada fotoaparatą (2). Jei telefonas paklaus, leiskite.
+      Paspauskite pliuso ženklą **+** (1), tada **Kamera** (2). Fotografuokite iš viršaus, šviesioje vietoje.
 
-      Kiekvieną puslapį fotografuokite iš viršaus, šviesioje vietoje, kad tilptų visas tekstas.
+      Kompiuteryje? Dokumento tekstą nukopijuokite į laukelį. Popierių fotografuokite telefonu.
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: Du telefonai su „ChatGPT“ (chatgpt.com). Kairėje virš pliuso ženklo atsidaręs meniu, 1 žymi pirmąją jo eilutę su sąvaržėle. Dešinėje – paties telefono meniu, 2 žymi eilutę su fotoaparatu.
     tip: |
-      Kompiuteryje? Šį ir tolesnius žingsnius darykite telefone. Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
+      Kiekvienam puslapiui – atskira nuotrauka: vėl paspauskite **+** ir **Kamera**. Jei telefonas paklaus, ar leisti naudotis kamera, leiskite. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
 
-      Dokumentą gavote el. paštu? Fotografuoti nereikia – nukopijuokite jo tekstą ir įklijuokite į teksto laukelį. Kompiuteryje: pele pažymėkite tekstą, paspauskite „Ctrl“ ir „C“, tada laukelyje – „Ctrl“ ir „V“.
+      Kompiuteryje: pele pažymėkite dokumento tekstą, paspauskite „Ctrl“ ir „C“, tada laukelyje – „Ctrl“ ir „V“. Popierinį dokumentą fotografuokite telefonu ir šią pamoką tęskite ten. Telefone dokumentą gavote el. paštu? Nukopijuokite jo tekstą ir įklijuokite į laukelį. Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
   - title: Paprašykite paaiškinti
     kind: do
     text: |

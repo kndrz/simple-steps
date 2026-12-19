@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: 3ae0d38ec00d}
+translatedFrom: {lang: lt, source: a33e1146f88a}
 countryChecked: [step 1 tip, step 7 tip]
 order: 11
 group: work
@@ -16,8 +16,13 @@ uses: [ask-ai, ai-photo]
 # Facts checked 2026-12-14:
 # - Photos are added with the "+" next to the message field: https://help.openai.com/en/articles/8555545-file-uploads-faq
 # - "Output may not always be accurate"; do not rely on it as the only source: https://openai.com/policies/eu-terms-of-use/
-# - In a phone's browser photos can be added before signing in; the + icon, then "Add photos & files":
+# - In a phone's browser photos can be added before signing in:
 #   https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq (read 2026-12-15).
+# - chatgpt.com, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie window first,
+#   "We use cookies", buttons "Reject non-essential" / "Accept all" (step 2, rule first-visit). In a phone's
+#   browser the + opens a menu of three rows: "Camera", "Photos", "Files" (step 2). On a computer, signed out,
+#   attaching files is greyed out until you log in: a PDF cannot be attached, so a computer reader copies the
+#   document's text (step 2, in sight).
 # Pictures of the AI app (steps 2-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
 # Real screenshots are an option: capture/manual/11-explain-document.md.
 # Translating: the tips of steps 1 and 7 are country facts (country: below): the personal number to cover; free legal advice.
@@ -33,7 +38,7 @@ explain:
   lines:
     - Like bringing along someone who reads small print fast and never tires.
     - 'They point it out: a fee here, a deadline there, a late fine.'
-    - They can point wrong or miss a line. Find each clause yourself.
+    - They can point wrong or miss a line. Find each point yourself.
     - The pen stays yours. For a loan or a home, bring a lawyer.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
@@ -57,42 +62,42 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**.
+      Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Next to the text field, press the plus sign **+**. Choose **Add photos & files**, the line with a paper clip (1), then the camera (2). Allow the camera if your phone asks.
+      Press the plus sign **+** (1), then **Camera** (2). Photograph from above, in good light.
 
-      Photograph each page from above, in good light, with all its text in the picture.
+      On a computer? Copy the document's text into the field. Photograph a paper document with your phone.
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: 'Two phones with ChatGPT at chatgpt.com. Left: the menu over the plus sign is open, and 1 marks its first line, with a paper clip. Right: the phone''s own menu, and 2 marks the line with a camera.'
     tip: |
-      On a computer? Do this step and the next ones on your phone. You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
+      One photo for each page: press **+** and **Camera** again. If your phone asks to use the camera, allow it. For free you can add only a few photos a day.
 
-      The document came by email? No photo is needed. Copy its text and paste it into the text field. On a computer: select the text with the mouse, press Ctrl and C, then Ctrl and V in the field.
+      On a computer: select the document's text with the mouse and press Ctrl and C. In the field, press Ctrl and V. Photograph a paper document with your phone and continue this lesson there. The document came by email on your phone? Copy its text and paste it into the field. You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
   - title: Ask for an explanation
     kind: do
     text: |
       In the text field, under the photo, write your question (1): **Explain this in simple words. What do I have to do, by when, and what does it cost me?**
 
-      Press the send key (2), the arrow next to the text field.
+      Press the send button (2), the arrow next to the text field.
     image:
       src: media/shared/chatgpt/phone-photo-question.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send key with the arrow (2).'
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send button with the arrow (2).'
   - title: Ask what to watch out for
     kind: do
     text: |
       When AI has answered, write in the text field and send: **What should I watch out for before I sign?**
 
-      You can also ask more exactly: **Are there fines, extra fees or automatic renewal?**
+      You can also ask more exactly: **Are there fines or extra fees? Does it renew by itself?**
     image:
       src: media/shared/chatgpt/phone-ask-more.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top: your photo and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
   - title: Ask about the parts you do not understand
     kind: do
     text: |
-      Read the answer. You did not understand a word or a clause? Ask until it is clear. For example:
+      Read the answer. You did not understand a word or a point? Ask until it is clear. For example:
 
-      **What does clause 5.2 mean?**
+      **What does point 5.2 mean?**
 
       **What does “late payment interest” mean?**
     image:
@@ -101,9 +106,9 @@ steps:
   - title: Check amounts and dates in the document
     kind: do
     text: |
-      AI can be wrong, or miss something. Ask: **In which clauses are these amounts and dates?**
+      AI can be wrong, or miss something. Ask: **In which points are these amounts and dates?**
 
-      Then find those clauses in the document itself. Every amount and date in the document must be the same as in the AI's answer.
+      Then find those points in the document itself. Every amount and date in the document must be the same as in the AI's answer.
     image:
       src: media/shared/ai/check-source.svg
       alt: On the left an answer from AI with one line highlighted. On the right the document, where the same line is found with a magnifying glass.
