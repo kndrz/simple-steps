@@ -5,6 +5,7 @@ try:
   step: 4
   screen: app-store
   words:
+    details: true
     store: Internetinė parduotuvė
     placeholder: Ieškoti plėtinių
     install: Prid. į „Chrome“
@@ -45,14 +46,14 @@ try:
     - do: tap
       target: real
       show: results
-      ask: Kurį siūlo „Google“? Pažiūrėkite po kiekvienu pavadinimu, tada šalia jo paspauskite **Prid. į „Chrome“**.
+      ask: Kurį siūlo „Google“? Pažiūrėkite po kiekvienu pavadinimu, tada paspauskite tą plėtinį.
       wrong:
         copy: Pažiūrėkite po pavadinimu. Šį sukūrė niekam nežinomas **fasttools-dev**. „Google“ yra tik pavadinime.
         plus: Pažiūrėkite po pavadinimu. Šį sukūrė **Translate Plus Team**, ne „Google“.
       feedback:
-        right: Jį siūlo „Google“. Varnelė reiškia, kad „Google“ patikrino, kas tas kūrėjas.
+        right: Atsidaro jo puslapis. Jį siūlo „Google“. Varnelė reiškia, kad „Google“ patikrino, kas tas kūrėjas.
         again: Pirmoji maža eilutė po kiekvienu pavadinimu sako, kas jį siūlo.
         hint: Tai antrasis. Po jo pavadinimu parašyta Google su varnele.
   done:
-    text: 'Tikrąjį atpažinote pagal kūrėją. Niekas neįdiegta – tai buvo pratimas. Dabar tikrai: parduotuvėje paspauskite „Google“ vertėją. Jo puslapyje po pavadinimu pažiūrėkite, kas jį siūlo.'
-    show: results
+    text: 'Atidarėte tikrąjį ir pamatėte jo kūrėją. Niekas neįdiegta – tai buvo pratimas. Dabar tikrai: parduotuvėje paspauskite „Google“ vertėją. Jo puslapyje po pavadinimu pažiūrėkite, kas jį siūlo.'
+    show: details

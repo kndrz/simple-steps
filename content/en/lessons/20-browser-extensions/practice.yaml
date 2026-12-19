@@ -6,6 +6,7 @@ try:
   step: 4
   screen: app-store
   words:
+    details: true
     store: Web store
     placeholder: Search extensions
     install: Add to Chrome
@@ -46,14 +47,14 @@ try:
     - do: tap
       target: real
       show: results
-      ask: Which one does Google offer? Look under each name, then press **Add to Chrome** next to it.
+      ask: Which one does Google offer? Look under each name, then press that extension.
       wrong:
         copy: Look under the name. A maker nobody knows, **fasttools-dev**, made this one. Google is only in its name.
         plus: Look under the name. **Translate Plus Team** made this one, not Google.
       feedback:
-        right: Google offers it. The tick means that Google has checked who the maker is.
+        right: Its own page opens. Google offers it. The tick means that Google has checked who the maker is.
         again: The first small line under each name says who offers it.
         hint: It is the second one. Under its name it says Google, with a tick.
   done:
-    text: 'You picked the real one by its maker. Nothing was added: this was practice. Now do it for real: in the store, press Google Translate. On its page, look under the name at who offers it.'
-    show: results
+    text: 'You opened the real one and saw its maker. Nothing was added: this was practice. Now do it for real: in the store, press Google Translate. On its page, look under the name at who offers it.'
+    show: details
