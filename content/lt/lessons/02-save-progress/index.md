@@ -103,12 +103,11 @@ steps:
   - title: Tęskite kitame įrenginyje
     kind: read
     text: |
-      Kitame telefone ar kompiuteryje atsidarykite šią svetainę ir pakartokite tuos pačius žingsnius. Įrašykite tą patį el. pašto adresą. Baigtos pamokos atsiras ir ten.
-
-      Paveikslėlyje apibrėžtas mygtukas **Atsijungti šiame įrenginyje**. Savo telefone ar kompiuteryje jo spausti nereikia.
+      Kitame telefone ar kompiuteryje atsidarykite šią svetainę ir pakartokite šiuos žingsnius su tuo pačiu el. pašto adresu. Baigtos pamokos atsiras ir ten.
     image:
       src: media/lt/02-save-progress/7.webp
       alt: Puslapio „Išsaugoti mano pažangą“ dalis „Mano paskyra“. Apibrėžtas mygtukas „Atsijungti šiame įrenginyje“.
+    tip: Paveikslėlyje apibrėžtas mygtukas **Atsijungti šiame įrenginyje**. Savo telefone ar kompiuteryje jo spausti nereikia.
     warning: Kompiuteris ne jūsų? Baigę atidarykite **Mano pažanga**, paspauskite **Mano paskyra**, tada **Atsijungti šiame įrenginyje**.
 ---
 Taip prisijungiama daugelyje svetainių: įrašote el. pašto adresą ir gaunate trumpą kodą. Čia galite tai išbandyti ramiai.
