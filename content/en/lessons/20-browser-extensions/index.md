@@ -16,7 +16,11 @@
 #   (January 2026): https://www.securityweek.com/chrome-extensions-with-900000-downloads-caught-stealing-ai-chats/
 #   More than 30 with at least 260,000 users took emails and keys, one of them with a badge from the store
 #   (February 2026): https://www.theregister.com/2026/02/12/30_chrome_extensions_ai/
-# - Cookie window (step 3 tip): for a browser not signed in to Google (in the EU), chromewebstore.google.com
+# - Edge (step 3): the Extensions button to the right of the address bar (or Settings and more > Extensions),
+#   then "Get Extensions for Microsoft Edge", then "Get". In the Chrome Web Store, Edge shows "Get" and may ask
+#   "Allow extensions from other stores" > "Allow" (the Edge help page above, checked 2026-12-19). The lesson
+#   sends Edge users to the Edge store only.
+# - Cookie window (step 3 text): for a browser not signed in to Google (in the EU), chromewebstore.google.com
 #   redirects to consent.google.com: "Before you continue to Google", buttons "Reject all" / "Accept all"
 #   (live page, Chromium without an account, en-GB, checked 2026-12-19). Same line as lesson 22.
 # Pictures: steps 3 to 5 are the real Chrome Web Store without signing in, made in each language by
@@ -73,28 +77,28 @@ steps:
       src: media/shared/browser/extension-sees.svg
       alt: A web page with a bank card and a password field. Next to them a large puzzle piece with an eye. Dotted lines go from the eye to the card and to the password.
     tip: An honest extension can be sold to a new owner who is not honest.
-    warning: In 2026, fake AI extensions added by hundreds of thousands of people copied their chats and emails.
+    warning: In 2026, hundreds of thousands of people added fake AI extensions. These copied their chats and emails.
   - title: Open the store yourself
     kind: do
     open: {url: https://chromewebstore.google.com, name: Chrome Web Store}
     text: |
-      Press **Open chromewebstore.google.com**: the Chrome Web Store opens in a new tab. Google runs it.
+      Press **Open chromewebstore.google.com**: the Chrome Web Store opens in a new tab. A window about cookies? Press **Reject all**.
 
-      Take extensions only from there. Never add one from an advert, an email, or a window that says you must install something.
+      You use Edge? Look for extensions in the Edge store: see the tip. Never add them from an advert or an email.
     image:
       src: third-party/en/20-browser-extensions/3.webp
       alt: A browser bar with the address chromewebstore.google.com, circled. Under it is the front page of the Chrome Web Store.
       credit: Chrome is a trademark of Google LLC.
     tip: |
-      A window about cookies opens first? Press **Reject all**.
+      The Chrome Web Store belongs to Google. Take extensions for the Chrome browser from there, never from a window that says you must install something.
 
-      You use Edge? Press the three dots at the top right, then **Extensions**. A link there opens the store of Edge. The same checks apply.
+      The Edge store: press the button with a puzzle piece to the right of the address bar (**Extensions**). Not there? Press the three dots at the top right, then **Extensions**. Then press **Get Extensions for Microsoft Edge**. Check the same things: who made it, what people write and what it asks for.
   - title: Look at who made it
     kind: do
     text: |
       Press any extension, for example Google Translate. On its page, under the name, you see who offers it.
 
-      It should be a company you know, not a name nobody knows. A tick badge next to the maker means that Google has checked who the maker is.
+      The maker should be a company you know, not a name nobody knows. A tick badge next to the maker means that Google has checked who the maker is.
     image:
       src: third-party/en/20-browser-extensions/4.webp
       alt: The page of the extension Google Translate in the store. Under its name, an arrow points at the maker's name, Google, with a small tick badge. It is circled.
@@ -110,14 +114,14 @@ steps:
       src: third-party/en/20-browser-extensions/5.webp
       alt: The same page of the extension. The line with the stars, the number of users and the year of the latest update is circled. An arrow points at the link “ratings” under the stars.
       credit: Chrome is a trademark of Google LLC.
-    tip: The worst reviews tell you what goes wrong. Be careful when all the reviews are short, alike and written within a few days. Reviews can be bought. One of the fake AI extensions had a badge from the store.
+    tip: The stars are only a start. The worst reviews show what people complain about. Be careful when all the reviews are short, alike and written within a few days. Reviews can be bought. One of the fake AI extensions had a badge from the store.
     warning: Many users and a badge are good signs, not proof.
   - title: Read what it asks for
     kind: do
     text: |
-      Press **Add to Chrome**. A small window lists what the extension will be able to do. Nothing is added yet.
+      Press **Add to Chrome**. A small window lists what the extension will be able to do.
 
-      The widest permission is **Read and change all your data on all websites** (1): the extension sees everything. It asks for more than it needs? Press **Cancel** (2), the light button.
+      The widest permission is **Read and change all your data on all websites** (1): the extension sees everything. Too much, or not sure? Press **Cancel** (2), the light button: nothing is added.
     image:
       src: media/shared/browser/extension-asks.svg
       alt: A small window with the name of the extension, two lines that each start with an eye, and two keys under them. 1 is the two lines, circled. 2 is the light key, circled.
@@ -131,19 +135,20 @@ steps:
         - A plumber needs the bathroom key, not the key to every room.
         - '**Read and change all your data on all websites** is the whole key ring.'
         - Some honest tools do need it. You cannot see why? Press **Cancel**.
-    tip: A spelling checker needs that permission. A calculator does not. You agree with the list? Press **Add extension**. You only wanted to look? Press **Cancel**, and nothing is added.
+    tip: A spelling checker needs that permission. A calculator does not. You agree with the list? Press **Add extension**. You only wanted to look? Press **Cancel** too.
   - title: Keep it where you can see it
     kind: do
     text: |
-      A new extension often hides behind the button with a puzzle piece at the top right. Its name is **Extensions**. Press it (1).
+      You added nothing? Just read this step and the next one.
+
+      A new extension often hides behind the button with a puzzle piece at the top right. This button is called **Extensions**. Press it (1).
 
       In the list, press the pin next to the extension's name (2).
 
-      Now the extension has its own button next to the address bar.
     image:
       src: media/shared/browser/extension-pin.svg
       alt: The puzzle button at the top right, marked 1. In the list under it, the pin next to the first extension is circled and marked 2.
-    tip: You added nothing? Then there is nothing to pin or to remove. Read this step and the next one for later.
+    tip: Now the extension has its own button next to the address bar. Press it when you need the extension.
   - title: Remove an extension
     kind: do
     text: |
@@ -161,9 +166,9 @@ steps:
     text: |
       One of these signs? Do not add the extension. Remove it if you did:
 
-      1. Its name copies a known name and adds a word or two.
-      2. A page or a window hurries you to install it.
-      3. Once it is added, adverts appear everywhere or your search page changes.
+      - Its name copies a known name and adds a word or two (1).
+      - A page or a window hurries you to install it (2).
+      - Once it is added, adverts appear everywhere or your search page changes (3).
 
       Chrome turned it off as not safe? Remove it.
     image:
