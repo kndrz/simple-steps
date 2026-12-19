@@ -39,8 +39,14 @@ test('footer: a band of its own; on a wide screen the links left, the contact ri
   expect(Math.abs(left.y - right.y), 'the two parts of the small print start on one line').toBeLessThan(2);
   expect(right.x).toBeGreaterThanOrEqual(left.x + left.width);
 
-  await page.setViewportSize(PHONE);
   const links = page.locator('.site-footer .footer-links a');
+  if ((await links.count()) === 4) {
+    // Two by two, not three and one alone on a second row.
+    const tops = await links.evaluateAll((all) => all.map((a) => Math.round(a.getBoundingClientRect().top)));
+    expect(new Set(tops).size, 'the four page links in two rows of two').toBe(2);
+  }
+
+  await page.setViewportSize(PHONE);
   const [first, second] = [(await links.nth(0).boundingBox())!, (await links.nth(1).boundingBox())!];
   expect(Math.abs(first.y - second.y), 'the first two page links share a row').toBeLessThan(2);
 });
@@ -162,36 +168,6 @@ test("the site's own pages on a laptop: the text left, the other pages beside it
   await expect(page.locator('.info-aside a[aria-current="page"]'), 'this page is marked').toHaveCount(1);
   await page.setViewportSize(PHONE);
   await expect(page.locator('.info-aside')).toBeHidden();
-});
-
-test("My progress: the lessons not started on one plain sheet of rows, not key-shaped cards", async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
-  await page.setViewportSize(LAPTOP);
-  await page.goto('progress/');
-  const rows = page.locator('[data-group="new"] .progress-row');
-  await expect(rows.first()).toBeVisible();
-  const looks = await rows.evaluateAll((all) => [...new Set(all.map((r) => getComputedStyle(r).boxShadow))]);
-  expect(looks, 'no key edge under a row').toEqual(['none']);
-  const sheet = await page.locator('[data-group="new"] .progress-list').evaluate((ul) => getComputedStyle(ul).borderTopStyle);
-  expect(sheet, 'one sheet around them').toBe('solid');
-});
-
-test("My progress: the lessons not started on one plain sheet of rows, not key-shaped cards", async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
-  await page.setViewportSize(LAPTOP);
-  await page.goto('progress/');
-  const rows = page.locator('[data-group="new"] .progress-row');
-  await expect(rows.first()).toBeVisible();
-  const looks = await rows.evaluateAll((all) => [...new Set(all.map((r) => getComputedStyle(r).boxShadow))]);
-  expect(looks, 'no key edge under a row').toEqual(['none']);
-  const sheet = await page.locator('[data-group="new"] .progress-list').evaluate((ul) => getComputedStyle(ul).borderTopStyle);
-  expect(sheet, 'one sheet around them').toBe('solid');
-});
-
-test("not found: besides home, the lessons' list one press away", async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop', 'the same on every size');
-  await page.goto('no-such-page/');
-  await expect(page.locator('main .not-found-ways a[href$="/lessons/"]')).toHaveCount(1);
 });
 
 test("My progress: the lessons not started on one plain sheet of rows, not key-shaped cards", async ({ page }, info) => {

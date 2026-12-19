@@ -347,7 +347,8 @@ forks should read **Changed** and **Removed** before pulling).
   My progress: the lessons not started stand on one plain sheet of rows, like home's lists,
   instead of twenty key-shaped cards. Not found: besides "Go to home", "See all lessons" and
   "Where do I start?". A Try it step on a laptop: the lesson's name and "Step 1 of 7" share a row
-  over the practice screen, as on the other steps. New checks: `tests/e2e/look.spec.ts`. Scores
+  over the practice screen, as on the other steps. The footer's four page links stand two by two
+  on every screen (on a laptop the fourth stood alone on a second row). New checks: `tests/e2e/look.spec.ts`. Scores
   and before/after boards: `docs/DESIGN.md` › "Look-and-feel round 2".
 - **Look-and-feel round 1 (a normal, modern site for adults of about 40 to 60).** The footer on
   every page: the language and the page links left, the contact right, the small print last under

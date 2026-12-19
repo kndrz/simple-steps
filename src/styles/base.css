@@ -292,8 +292,8 @@ main {
   padding-top: var(--s-4);
   border-top: var(--bw) solid var(--line);
 }
-/* The page links side by side in even columns (two on a phone), not a ragged run of rows; with
-   very big text one column. */
+/* The page links in even columns (two on a phone, two by two on a wider screen), not a ragged run
+   of rows; with very big text one column. */
 .site-footer .footer-links {
   flex: 1 1 100%;
   display: grid;
@@ -305,8 +305,11 @@ main {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     align-items: start;
   }
+  /* Two by two here too, each column as wide as its longest link: a row of four left the last
+     one alone on a second row (round 2). */
   .site-footer .footer-links {
-    display: flex;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    column-gap: var(--s-5);
   }
 }
 @media (min-width: 62em) {
