@@ -1,7 +1,7 @@
 ---
 id: 09-quote-invoice
 status: published
-translatedFrom: {lang: lt, source: 15ca8ca9e4d1}
+translatedFrom: {lang: lt, source: 74f780b64d30}
 countryChecked: [short 5, step 7 tip]
 order: 9
 group: work
@@ -15,6 +15,9 @@ teaches: [ai-draft, copy-paste]
 uses: [ask-ai]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
+# - chatgpt.com, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie window first,
+#   "We use cookies", buttons "Reject non-essential" / "Accept all" (step 2, rule first-visit). On a computer
+#   Enter sends at once, Shift and Enter make a new line (step 2, in sight: the notes are typed line by line).
 # Pictures of the AI app (steps 2, 3, 5, 6) are drawings of ChatGPT on a computer (public/media/shared/chatgpt/).
 # Real screenshots are an option: capture/manual/09-quote-invoice.md.
 # Translating: the example in step 2 has no currency; add yours. The step 7 tip is a country fact (country: below).
@@ -30,7 +33,7 @@ explain:
   lines:
     - 'You bring your scribbled notes: job, materials, days, price.'
     - AI is the office help who turns them into a clean page.
-    - It does not know your prices. A wrong number looks just as neat.
+    - It does not know your prices. A wrong number looks just as clear.
     - So you check every number before the page leaves the workshop.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
@@ -50,28 +53,28 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**. Write your notes, for example:
+      Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      **Bathroom repair: remove the old tiles, lay 12 square metres of new ones. Work: 960, 4 days. The client buys the tiles. I can start on 3 March.**
+      Write your notes, for example: **Bathroom tiles, 12 square metres, 960, 4 days.**
 
-      Do not send it yet.
+      Do not send it yet. On a computer, Shift and Enter together make a new line.
     image:
       src: media/shared/chatgpt/type.svg
-      alt: The ChatGPT page, chatgpt.com in the address bar. Several lines of notes in the grown text field, which is circled. The microphone sign is at its bottom right, next to the round send key.
+      alt: The ChatGPT page, chatgpt.com in the address bar. Several lines of notes in the grown text field, which is circled. The microphone sign is at its bottom right, next to the round send button.
     tip: |
-      It does not have to be neat: your notes, one thing after another, are enough. You add the request in the next step, and the client's details yourself when the text is ready. On a computer, press Shift and Enter together for a new line: Enter alone sends at once.
+      It does not have to be well written. A longer example: “Bathroom repair: remove the old tiles, lay 12 square metres of new ones. Work: 960, 4 days. The client buys the tiles. I can start on 3 March.” You add the client's details yourself when the text is ready. On a computer, Enter alone sends at once.
 
-      Typing is awkward? Press the microphone sign and say it all aloud. You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
+      Typing is hard? Press the microphone sign and say it all aloud. You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
     warning: Do not write the client's name, address or phone number.
   - title: Ask for a price quote
     kind: do
     text: |
       In the same field, under your notes, add: **Write a short, clear price quote for a client.**
 
-      Press the send key, the arrow next to the text field. After a few seconds AI writes the text.
+      Press the send button, the arrow next to the text field. After a few seconds AI writes the text.
     image:
       src: media/shared/chatgpt/send.svg
-      alt: The ChatGPT page with text typed in the text field. At the right end of the field, the round send key with the arrow is circled.
+      alt: The ChatGPT page with text typed in the text field. At the right end of the field, the round send button with the arrow is circled.
     tip: On a computer, the Enter key sends at once. For a new line, press Shift and Enter together.
   - title: Check every number
     kind: do
@@ -103,13 +106,13 @@ steps:
     kind: do
     away: true
     text: |
-      Under the answer, press the copy sign, two small sheets. Then open your email or your messages and paste the text.
+      Under the answer, press the copy sign, two small sheets. Open your email or messages. Hold a finger in the text field and choose **Paste** (on a computer, Ctrl and V together).
 
       Fill in the client's name and anything in [square brackets]. Read it once more and send it.
     image:
       src: media/shared/chatgpt/copy.svg
       alt: The ChatGPT page, chatgpt.com in the address bar. Under the text written by ChatGPT, a row of small signs. The first one, two sheets, is circled.
-    tip: On a computer you paste text by pressing the keys Ctrl and V together.
+    tip: On a Mac, press Cmd instead of Ctrl.
   - title: An invoice needs more than good text
     kind: read
     text: |
@@ -123,4 +126,4 @@ steps:
 ---
 You calculate the price. AI only turns your notes into a clear text.
 
-The app in the pictures is ChatGPT on a computer, drawn without its words. Other AI apps have the same buttons in much the same places.
+The app in the pictures is ChatGPT on a computer, drawn without its words. On a phone the buttons are the same. Other AI apps have the same buttons too, in much the same places.

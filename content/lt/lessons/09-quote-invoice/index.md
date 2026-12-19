@@ -15,6 +15,9 @@ uses: [ask-ai]
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - Lithuania: the tax office (VMI) answers tax questions by phone 1882:
 #   https://www.vmi.lt/cms/mokesciu-informacijos-centro-kontaktai
+# - chatgpt.com, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie window first,
+#   „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 2, rule first-visit). On a computer
+#   Enter sends at once, Shift and Enter make a new line (step 2, in sight: the notes are typed line by line).
 # Pictures of the AI app (steps 2, 3, 5, 6) are drawings of ChatGPT on a computer (public/media/shared/chatgpt/).
 # Real screenshots are an option: capture/manual/09-quote-invoice.md.
 short:
@@ -50,19 +53,19 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com**. Parašykite savo užrašus, pavyzdžiui:
+      Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      **Vonios remontas: nuimti senas plyteles, išklijuoti 12 kvadratinių metrų naujų. Darbas – 960 eurų, 4 dienos. Plyteles perka klientas. Pradėsiu kovo 3 dieną.**
+      Parašykite užrašus, pavyzdžiui: **Vonios plytelės, 12 kvadratinių metrų, 960 eurų, 4 dienos.**
 
-      Dar nesiųskite.
+      Dar nesiųskite. Kompiuteryje naujai eilutei – „Shift“ ir „Enter“ kartu.
     image:
       src: media/shared/chatgpt/type.svg
       alt: „ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.
     tip: |
-      Gražiai rašyti nebūtina: užtenka užrašų iš eilės. Prašymą pridėsite kitame žingsnyje, o kliento duomenis įrašysite patys, kai tekstas bus paruoštas. Kompiuteryje naujai eilutei kartu nuspauskite „Shift“ ir „Enter“: vienas „Enter“ iškart išsiunčia.
+      Gražiai rašyti nebūtina. Ilgesnis pavyzdys: „Vonios remontas: nuimti senas plyteles, išklijuoti 12 kvadratinių metrų naujų. Darbas – 960 eurų, 4 dienos. Plyteles perka klientas. Pradėsiu kovo 3 dieną.“ Kliento duomenis įrašysite patys, kai tekstas bus paruoštas. Kompiuteryje vienas „Enter“ iškart išsiunčia.
 
       Rašyti nepatogu? Paspauskite mikrofono ženklą ir viską pasakykite balsu. Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
-    warning: Kliento vardo, adreso ir telefono numerio nerašykite.
+    warning: Kliento vardo, adreso ir telefono nerašykite.
   - title: Paprašykite kainos pasiūlymo
     kind: do
     text: |
@@ -103,13 +106,13 @@ steps:
     kind: do
     away: true
     text: |
-      Po atsakymu paspauskite kopijavimo ženklą – du lapelius. Tada atsidarykite el. paštą arba žinutes ir tekstą įklijuokite.
+      Po atsakymu paspauskite kopijavimo ženklą – du lapelius. Atsidarykite el. paštą ar žinutes. Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti** (kompiuteryje – „Ctrl“ ir „V“ kartu).
 
-      Įrašykite kliento vardą ir viską, kas [laužtiniuose skliaustuose]. Perskaitykite dar kartą ir siųskite.
+      Įrašykite kliento vardą ir viską, kas [laužtiniuose skliaustuose]. Perskaitykite ir siųskite.
     image:
       src: media/shared/chatgpt/copy.svg
       alt: „ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Po „ChatGPT“ parašytu tekstu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.
-    tip: Kompiuteryje tekstas įklijuojamas kartu nuspaudus klavišus „Ctrl“ ir „V“.
+    tip: „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
   - title: Sąskaitai neužtenka gražaus teksto
     kind: read
     text: |
@@ -123,4 +126,4 @@ steps:
 ---
 Kainą skaičiuojate jūs. DI tik sudeda jūsų užrašus į tvarkingą tekstą.
 
-Paveikslėliuose – „ChatGPT“ kompiuteryje, nupieštas be užrašų. Kitų DI programėlių mygtukai tie patys ir beveik tose pačiose vietose.
+Paveikslėliuose – „ChatGPT“ kompiuteryje, nupieštas be užrašų. Telefone mygtukai tie patys. Kitų DI programėlių mygtukai irgi tie patys ir beveik tose pačiose vietose.
