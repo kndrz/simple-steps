@@ -472,8 +472,10 @@ round 2; `tests/e2e/look.spec.ts`). **My progress** (`/progress/`): right under 
 key "Continue where you stopped" and under it the lesson and the step, as on home (the lesson changed
 last; on the first screen of every phone, a test). Then the lessons in three lists: started (the
 last changed first), finished, and not started yet, short rows with the title only
-(`progressGroups` in `src/lib/progress/state.ts`). Each lesson is a card like a key, and the whole
-card is its link. Under the lists, "Print my progress card" is a plain key: "Continue" is the one
+(`progressGroups` in `src/lib/progress/state.ts`). A started or finished lesson is a card like a
+key with its state, and the whole card is its link; the lessons not started yet stand on one plain
+sheet like home's (thin line, no edge), a row per lesson in two columns where they fit, each row
+its link (twenty key-shaped cards made the page loud; `tests/e2e/look.spec.ts`). Under the lists, "Print my progress card" is a plain key: "Continue" is the one
 amber key of the page (`tests/e2e/look.spec.ts` counts them on every kind of page). It says how far the learner is in ticks:
 "Tasks done: 2 of 5" counts the steps to do they ticked on their device (tasks, not steps: the
 player's "Step 4 of 7" counts every step, steps to read too; `countLine` in `src/lib/progress/state.ts`

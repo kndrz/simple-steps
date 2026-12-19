@@ -164,6 +164,18 @@ test("the site's own pages on a laptop: the text left, the other pages beside it
   await expect(page.locator('.info-aside')).toBeHidden();
 });
 
+test("My progress: the lessons not started on one plain sheet of rows, not key-shaped cards", async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  await page.setViewportSize(LAPTOP);
+  await page.goto('progress/');
+  const rows = page.locator('[data-group="new"] .progress-row');
+  await expect(rows.first()).toBeVisible();
+  const looks = await rows.evaluateAll((all) => [...new Set(all.map((r) => getComputedStyle(r).boxShadow))]);
+  expect(looks, 'no key edge under a row').toEqual(['none']);
+  const sheet = await page.locator('[data-group="new"] .progress-list').evaluate((ul) => getComputedStyle(ul).borderTopStyle);
+  expect(sheet, 'one sheet around them').toBe('solid');
+});
+
 test('lists of lessons on a laptop: the cards two by two, in the walking order row by row', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   await page.setViewportSize(LAPTOP);

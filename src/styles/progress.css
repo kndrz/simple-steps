@@ -140,16 +140,48 @@
 .progress-group > h2 {
   margin-block: var(--s-5) 0;
 }
-/* Not started: short rows side by side where they fit; the list's heading says their state. */
-.progress-list-short {
+/* Not started: one plain sheet like home's lists (thin line, no edge: read, not pressed), a row per
+   lesson with a thin line between rows, two columns where they fit; the whole row is the link. The
+   list's heading says their state. Twenty key-shaped cards made the page loud (round 2). */
+.progress-list.progress-list-short {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-  gap: var(--s-2) var(--s-3);
+  gap: 0 var(--s-5);
+  overflow: hidden;
+  padding: var(--s-1) var(--s-5) 0;
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-3);
+  background: var(--card);
 }
 .progress-list-short .progress-row {
-  padding: var(--s-2) var(--s-3);
+  min-height: 3rem;
+  margin: 0 0 -0.0625rem; /* the last row's line goes under the sheet's edge */
+  padding: 0.6rem 0;
+  border: 0;
+  border-bottom: 0.0625rem solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+.progress-list-short .progress-row:hover {
+  background: none;
+}
+.progress-list-short .progress-row a {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.2em;
+}
+.progress-list-short .progress-row:hover a {
+  text-decoration-thickness: 0.18em;
 }
 .progress-list-short .progress-state {
   display: none;
+}
+@media (max-width: 33.99em) {
+  .progress-list.progress-list-short {
+    padding-inline: var(--s-4);
+  }
 }
 .progress-list {
   display: grid;
