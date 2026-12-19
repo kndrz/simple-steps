@@ -12,7 +12,7 @@
 # say whether it needs an account, and keep the five steps.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: eee0655dc945, practice: 309929c8eb05}
+translatedFrom: {lang: lt, source: 241c7fdcf30d, practice: 309929c8eb05}
 order: 5
 group: ai
 title: Your first question to AI
@@ -36,7 +36,7 @@ explain:
   lines:
     - AI is like a helper who has read a whole library.
     - You ask in your own words; it answers at once, plainly.
-    - It answers from memory. Sometimes it is wrong, and sounds just as sure.
+    - It answers from memory. Sometimes it is wrong, but still sounds sure.
     - So check anything that matters in a second place.
 steps:
   - title: Open ChatGPT
@@ -45,7 +45,7 @@ steps:
     text: |
       ChatGPT is one of the AI apps. To start, you need no account.
 
-      First practise on the look-alike browser: type **chatgpt.com** in its address bar. Then press **Open chatgpt.com**: the real ChatGPT opens in a new tab.
+      First practise in the picture below: type **chatgpt.com** in its address bar. Then press **Open chatgpt.com**: the real ChatGPT opens in a new tab.
     image:
       src: media/shared/chatgpt/open.svg
       alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.
@@ -95,7 +95,7 @@ steps:
       alt: 'The ChatGPT page: the question, the answer and, at the bottom, the empty text field for a new question. The field is circled.'
     tip: Without logging in, your chats are not saved. Next time you simply start again.
 ---
-AI (artificial intelligence) is a program you talk to in plain words. It answers in writing within a few seconds. There are no special commands.
+AI (artificial intelligence) is a program you talk to in plain words. It answers within a few seconds. There are no special commands.
 
 The pictures are drawings of ChatGPT's screen without its words. The marked spot is where you press.
 
