@@ -31,7 +31,7 @@ explain:
 country:
   step 2 tip: the delivery companies and offices whose names scammers use
   step 7 tip: the app people sign in and confirm payments with, and its codes
-  step 8 tip: 'where to report a scam: the police number and website, the office for fake messages'
+  step 8 tip: 'where to report a scam: the police number and website, the office for fake messages; the PIN of a sign-in app told to someone'
 steps:
   - title: Three signs of a scam
     kind: read
@@ -81,15 +81,18 @@ steps:
     text: |
       Get ready now, while nobody is hurrying you. Take the number from the back of your bank card, your contract or the bank's official website.
 
-      Type it in your phone's Phone app without calling. Save it as a contact called “My bank”.
+      In your phone's Phone app, type it in, but do not call. Save it as a new contact called “My bank”.
     image:
       src: media/shared/safety/call-back.svg
       alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone where this number is typed in.
-    tip: You are not sure if the call really came from your bank? End the call, then call the bank yourself on this number. Do not call a number that the caller gave you, or a number written in the message.
+    tip: |
+      On an iPhone, press **Add Number**, then **Create New Contact**. On an Android phone, press **Create new contact**. On some phones the words are a little different.
+
+      You are not sure if the call really came from your bank? End the call, then call the bank yourself on this number. Do not call a number that the caller gave you, or a number written in the message.
   - title: “Mum, my phone is broken”
     kind: spot
     text: |
-      A message from an unknown number: your child or a friend has lost their phone and needs money fast.
+      A message from an unknown number: your child or a friend has broken their phone and needs money fast.
 
       Or a call: a relative has had an accident, they say, and a doctor or an officer must be paid.
 
@@ -101,9 +104,9 @@ steps:
   - title: An offer that is too good
     kind: spot
     text: |
-      An advert promises a large profit with no risk. A message says you have won a prize. A new friend online asks for a loan after a few weeks.
+      An advert promises a big profit with no risk. A message says you won a prize. A new friend online asks for a loan after a few weeks. These are scams.
 
-      You sell something, and the “buyer” sends a link to type in your card details? Also a scam: to receive money, your account number is enough.
+      You sell something, and the “buyer” sends a link for your card details? Also a scam: to receive money, your account number is enough.
     image:
       src: media/shared/safety/scam-offer.svg
       alt: A fishing hook with coins on it as bait. Next to it a gift box and a red cross.
@@ -111,27 +114,30 @@ steps:
   - title: A request to confirm that you did not expect
     kind: spot
     text: |
-      Your phone asks for your PIN code, but you were not signing in or paying for anything?
+      An app on your phone asks for your PIN code, but you were not signing in or paying?
 
       Do not type the code. Cancel the request. Do the same if a caller tells you to “confirm” or “cancel” a payment with a code.
     image:
       src: media/shared/safety/confirm-request.svg
       alt: A phone with a screen for typing a PIN code and a large question mark next to it. The cancel key with a cross is circled.
     tip: Such requests come from an app that you use to sign in and to confirm payments. Often it is your bank's app. Neither a bank nor the police ever ask for its codes.
-    warning: With the PIN code, you let somebody else sign in or pay in your name.
+    warning: If you type the PIN, you let somebody else sign in or pay in your name.
   - title: If you have already paid or said a code
     kind: read
     text: |
       This happens to careful people too. Now speed matters most.
 
-      1. Call your bank immediately. It can stop the payment and block the card.
+      1. Call your bank now (“My bank”). It can stop the payment and block the card.
       2. Report it to the police.
-      3. Change your passwords, the bank and email ones first.
+      3. Change your passwords: first for your bank and your email.
 
       Do not delete the messages. They are evidence.
     image:
       src: media/shared/safety/act-fast.svg
       alt: 'Three steps: 1, a call to the bank; 2, a call to the police; 3, an old key is replaced with a new one.'
-    tip: Report it to the police by phone or on the police website. Many countries also have a national cyber security centre that takes reports about fake messages and websites.
+    tip: |
+      Report it to the police by phone or on the police website. Many countries also have an office that takes reports about fake messages and websites.
+
+      Told somebody the PIN of a sign-in app? Check that app's help: you may need to set the app up again.
 ---
 Scammers are not stupid, and anybody can be tricked. This lesson shows how they work and what to do then.
