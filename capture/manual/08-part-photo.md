@@ -10,8 +10,8 @@ Have ready: a part with a label, or a display with an error code, that you may p
 
 | File (in `public/third-party/<lang>/08-part-photo/`) | Step | Screen | Mark | Cover |
 |---|---|---|---|---|
-| `2.webp` | 2 | A new chat with the empty message field | the plus sign next to the field | account name and picture |
-| `3.webp` | 3 | Two screenshots side by side: the menu that opens after the plus sign, then the phone's own menu after **Add photos & files** | **Add photos & files** (number 1), the camera (number 2) | nothing |
+| `2.webp` | 2 | The menu that opens after the plus sign (three rows: Camera, Photos, Files) | the plus sign (number 1), **Camera** (number 2) | account name and picture |
+| `3.webp` | 3 | Two screenshots side by side: the phone's camera pointed at the label, then the photo just taken | the big round button (number 1), the key that keeps the photo, a check mark on Android (number 2) | nothing |
 | `4.webp` | 4 | The photo attached, the question of step 4 typed in the field | the send key (the arrow) | nothing |
 | `5.webp` | 5 | The answer, with the message field under it | the message field | nothing |
 

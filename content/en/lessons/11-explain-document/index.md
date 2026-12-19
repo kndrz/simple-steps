@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: a33e1146f88a}
+translatedFrom: {lang: lt, source: 26fe9c155404}
 countryChecked: [step 1 tip, step 7 tip]
 order: 11
 group: work
@@ -68,8 +68,8 @@ steps:
 
       On a computer? Copy the document's text into the field. Photograph a paper document with your phone.
     image:
-      src: media/shared/chatgpt/phone-camera.svg
-      alt: 'Two phones with ChatGPT at chatgpt.com. Left: the menu over the plus sign is open, and 1 marks its first line, with a paper clip. Right: the phone''s own menu, and 2 marks the line with a camera.'
+      src: media/shared/chatgpt/phone-plus-camera.svg
+      alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the first line of its menu, with a camera.'
     tip: |
       One photo for each page: press **+** and **Camera** again. If your phone asks to use the camera, allow it. For free you can add only a few photos a day.
 

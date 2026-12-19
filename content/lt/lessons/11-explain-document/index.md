@@ -67,8 +67,8 @@ steps:
 
       Kompiuteryje? Dokumento tekstą nukopijuokite į laukelį. Popierių fotografuokite telefonu.
     image:
-      src: media/shared/chatgpt/phone-camera.svg
-      alt: Du telefonai su „ChatGPT“ (chatgpt.com). Kairėje virš pliuso ženklo atsidaręs meniu, 1 žymi pirmąją jo eilutę su sąvaržėle. Dešinėje – paties telefono meniu, 2 žymi eilutę su fotoaparatu.
+      src: media/shared/chatgpt/phone-plus-camera.svg
+      alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – pirmoji meniu eilutė su fotoaparatu.'
     tip: |
       Kiekvienam puslapiui – atskira nuotrauka: vėl paspauskite **+** ir **Kamera**. Jei telefonas paklaus, ar leisti naudotis kamera, leiskite. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
 

@@ -46,7 +46,7 @@
 # button does and keep the English name next to it.
 id: 16-chatgpt
 status: published
-translatedFrom: {lang: lt, source: 0f0daa8c6097}
+translatedFrom: {lang: lt, source: bd16f741779e}
 countryChecked: [step 3 warning]
 unverified: the sign-up buttons, what the sign-up asks for and the place of Temporary come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 16
@@ -148,18 +148,18 @@ steps:
       Press your name (1), **Settings** (2), then **Data controls** (3). Switch off **Improve the model for everyone** (4).
     image:
       src: media/shared/chatgpt/settings.svg
-      alt: The settings of ChatGPT. 1 is your name at the bottom of the side menu. 2 is the line with a gear in the small menu. 3 is the section with a database sign. 4 is the first switch, off and circled.
+      alt: The settings of ChatGPT. 1 is your name at the bottom of the side menu. 2 is the line with a gear in the small menu. 3 is the section with a database sign. 4 is the first switch, still on, circled.
     tip: 'Without an account there is no name: open **Settings** and turn off the same switch. It then works only in that browser. With an account, the switch works on every device. If you change nothing, OpenAI may use your chats to train its AI. Switching it off keeps your chats and everything else as they are.'
     warning: Pressing the thumb up or thumb down under an answer still lets OpenAI train on that whole chat.
   - title: Use a temporary chat for private matters
     kind: do
     text: |
-      For a new chat, press the pencil in the side menu. On a phone, open that menu first: two lines at the top left.
+      For a new chat, press the pencil (1) in the side menu. On a phone, open that menu first: two lines at the top left.
 
-      Press the speech bubble with a dashed line (1). Ask only when the screen says **Temporary chat**.
+      Press the speech bubble with a dashed line (2). Ask only when the screen says **Temporary chat**.
     image:
       src: media/shared/chatgpt/temporary.svg
-      alt: The ChatGPT page with an empty new chat. 1 is a speech bubble drawn with a dashed line at the top right, circled.
+      alt: The ChatGPT page with an empty new chat. 1 is the pencil for a new chat in the side menu, circled. 2 is a speech bubble drawn with a dashed line at the top right, circled.
     explain:
       diagram: what-goes-where
       rows:
@@ -181,7 +181,7 @@ steps:
       Press the three dots next to it (1), **Delete** (2), then confirm with **Delete chat**.
     image:
       src: media/shared/chatgpt/delete.svg
-      alt: The list of chats in the side menu of ChatGPT. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu; it is circled.
+      alt: The list of chats in the side menu of ChatGPT. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.
     tip: 'No three dots on a phone? Press and hold the name of the chat, then **Delete**, and confirm. The ChatGPT app works the same way. OpenAI erases a deleted chat from its systems within 30 days. All chats at once: **Settings**, **Data controls**, then **Delete all** (you cannot get them back). In the iPhone app the button is **Delete all chats**, in the Android app **Clear chat history**.'
     warning: '**Archive** only hides a chat; it does not delete it.'
 ---

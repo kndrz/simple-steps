@@ -89,7 +89,7 @@ steps:
       Programėlės atsisiuntimo („Download the app“) ir mokamo plano („Upgrade Copilot“) nespauskite: jų nereikia.
     image:
       src: media/shared/copilot/open.svg
-      alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta copilot.microsoft.com. Po ja – „Copilot“ puslapis su teksto laukeliu klausimui apačioje.
+      alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta copilot.com. Po ja – „Copilot“ puslapis su teksto laukeliu klausimui apačioje.
     tip: '„Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu. Ją galima įsidiegti ir „Windows“ kompiuteryje bei telefone: tada patikrinkite, ar kūrėjas – „Microsoft“.'
   - title: Prisijunkite su „Microsoft“ paskyra
     kind: do
@@ -146,7 +146,7 @@ steps:
       Išjunkite prisiminimus (**Saved memories**) ir reklamos suasmeninimą (**Allow ads personalization**) (2).
     image:
       src: media/shared/copilot/settings.svg
-      alt: „Copilot“ nustatymai. Skaičiumi 1 pažymėtas skyrius su žmogaus ženklu. Skaičiumi 2 – du išjungti jungikliai, apibrėžti kartu.
+      alt: „Copilot“ nustatymai. Skaičiumi 1 pažymėtas skyrius su žmogaus ženklu. Skaičiumi 2 – du dar įjungti jungikliai, apibrėžti kartu.
     tip: |
       Išsaugoti prisiminimai (**Saved memories**) – tai, ką „Copilot“ kaupia apie jus. Reklamos suasmeninimas (**Allow ads personalization**) – reklama pagal jūsų pokalbius. Mokymo jungiklio nėra: „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Nustatymai „Microsoft“ programose lietuviškai vadinasi „Parametrai“: eilutė su krumpliaračiu.
 
@@ -173,7 +173,7 @@ steps:
       Šalia nereikalingo pokalbio paspauskite tris taškus (**More**) (1), tada ištrynimą (**Delete**) (2). Kompiuteryje taškai atsiranda užvedus pelę.
     image:
       src: media/shared/copilot/delete.svg
-      alt: „Copilot“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
+      alt: „Copilot“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 – apibrėžti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
     tip: 'Visi pokalbiai iš karto: atsidarykite [account.microsoft.com/privacy](https://account.microsoft.com/privacy) ir prisijunkite. Raskite **Copilot**, tada **Copilot apps**. Paspauskite **Delete all activity history**, tada **Clear**.'
 ---
 „Copilot“ – viena iš kelių DI programėlių. Ši pamoka veda nuo jos atidarymo iki pokalbių ištrynimo.

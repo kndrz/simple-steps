@@ -11,7 +11,7 @@ Rules, the words to check on a real screen and how to save a screenshot:
 
 | Step | Shows today | Real screenshot later (by a person) must show |
 |---|---|---|
-| 1 | drawing `shared/copilot/open.svg` | the browser with copilot.microsoft.com typed and the first page open; the address bar ringed |
+| 1 | drawing `shared/copilot/open.svg` | the browser with copilot.com typed and the first page open; the address bar ringed |
 | 2 | real screenshot (`third-party/<lang>/19-copilot/2.webp`) | nothing to do; run the capture again when the page changes |
 | 3 | drawing `shared/copilot/send.svg` | the lesson's example question typed, not sent; the send key ringed |
 | 4 | drawing `shared/copilot/voice.svg` | the empty field; the microphone ringed |

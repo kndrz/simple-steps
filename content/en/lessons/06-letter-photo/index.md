@@ -77,7 +77,7 @@ steps:
       On a computer? Continue this lesson on your phone.
     image:
       src: media/shared/chatgpt/phone-plus.svg
-      alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the line with a paper clip in its open menu.'
+      alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the second line of its menu, with a picture.'
     tip: |
       In a phone's browser you can add a photo without an account. You have not taken the photo yet? Press **Camera** instead of **Photos**.
 

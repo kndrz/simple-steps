@@ -29,14 +29,14 @@ The rules for every picture: [README.md](README.md). For this lesson also:
 |---|---|---|---|
 | `public/media/<lang>/06-letter-photo/1.webp` | The sheet on a table, a slip of paper covering a few lines | the slip (ring) | every readable word |
 | `public/media/<lang>/06-letter-photo/2.webp` | A phone held straight above the sheet, the whole sheet on its screen | nothing, or the phone (ring) | every readable word |
-| `public/third-party/<lang>/06-letter-photo/3.webp` | ChatGPT's text field, chatgpt.com at the top | the plus sign next to the field (ring + arrow) | account name |
+| `public/third-party/<lang>/06-letter-photo/3.webp` | ChatGPT's text field, chatgpt.com at the top, the menu of the plus sign open (three rows: Camera, Photos, Files) | the plus sign (number 1), **Photos** (number 2) | account name |
 | `public/third-party/<lang>/06-letter-photo/4.webp` | The photo added to the message, the question typed under it | the question (number 1), the send button (number 2) | account name |
 | `public/third-party/<lang>/06-letter-photo/5.webp` | The start of the answer and one more question under it | the new question (ring) | account name |
 | `public/media/<lang>/06-letter-photo/6.webp` | The sheet and, next to it, the phone with the answer | the amount or date on the sheet (ring) | every readable word but the marked number |
 
 Words to read off the screen and check in the lesson text: step 3 names the plus sign (**+**) and
-**Add photos & files**, as OpenAI's help page does; write the line as the screen shows it in this
-language. The tip of step 3 says that a phone's browser takes a photo without an account (OpenAI's
+**Photos** (lt **Nuotraukos**, read in a phone's browser on 2026-12-19; a computer's menu differs: a line with a
+paper clip); write the line as the screen shows it in this language. The tip of step 3 says that a phone's browser takes a photo without an account (OpenAI's
 help page, 2026-12-15): check it, and say so if the screen asks you to log in.
 
 ## For each file

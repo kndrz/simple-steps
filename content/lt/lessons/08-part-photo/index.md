@@ -61,8 +61,8 @@ steps:
 
       Kompiuteryje? Šią pamoką tęskite telefone.
     image:
-      src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – atidaryto meniu eilutė su sąvaržėle.'
+      src: media/shared/chatgpt/phone-plus-camera.svg
+      alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – pirmoji meniu eilutė su fotoaparatu.'
     tip: |
       Nuotrauką jau turite? Vietoj **Kamera** paspauskite **Nuotraukos**. Telefono naršyklėje nuotrauką galima pridėti ir be paskyros, bet nemokamai – tik kelias per dieną.
 
@@ -75,7 +75,7 @@ steps:
       Tada patvirtinkite nuotrauką (2): dažniausiai tai varnelė (✓). „iPhone“ telefone – mygtukas apačioje dešinėje.
     image:
       src: media/shared/chatgpt/phone-camera.svg
-      alt: Du telefonai su „ChatGPT“ (chatgpt.com). Kairėje virš pliuso ženklo atsidaręs meniu, 1 žymi pirmąją jo eilutę su sąvaržėle. Dešinėje – paties telefono meniu, 2 žymi eilutę su fotoaparatu.
+      alt: Du telefonai. Kairėje – kamera nukreipta į lentelę, 1 žymi didelį apvalų mygtuką. Dešinėje – padaryta nuotrauka, 2 žymi varnelę.
     tip: |
       Nuotrauka neryški? Nufotografuokite dar kartą, kol raidės bus aiškios.
 

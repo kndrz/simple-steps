@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: c1cd00e62441}
+translatedFrom: {lang: lt, source: 773d59479211}
 order: 8
 group: work
 title: "Photo of a broken part or an error code: ask AI what it is"
@@ -60,8 +60,8 @@ steps:
 
       On a computer? Continue this lesson on your phone.
     image:
-      src: media/shared/chatgpt/phone-plus.svg
-      alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the line with a paper clip in its open menu.'
+      src: media/shared/chatgpt/phone-plus-camera.svg
+      alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the first line of its menu, with a camera.'
     tip: |
       You already have a photo? Press **Photos** instead of **Camera**. In a phone's browser you can add a photo without an account, but only a few a day for free.
 
@@ -74,7 +74,7 @@ steps:
       Then confirm the photo (2): usually with a check mark (✓). On an iPhone, press **Use Photo** at the bottom right.
     image:
       src: media/shared/chatgpt/phone-camera.svg
-      alt: 'Two phones with ChatGPT at chatgpt.com. Left: the menu over the plus sign is open, and 1 marks its first line, with a paper clip. Right: the phone''s own menu, and 2 marks the line with a camera.'
+      alt: 'Two phones. Left: the camera points at a label, 1 marks the big round button. Right: the photo just taken, 2 marks the check mark.'
     tip: |
       The photo is not sharp? Take it again until the letters are clear.
 

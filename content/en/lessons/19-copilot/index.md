@@ -46,7 +46,7 @@
 # see the screen, say what the button does and keep the English name next to it.
 id: 19-copilot
 status: published
-translatedFrom: {lang: lt, source: 265969fc1bcc}
+translatedFrom: {lang: lt, source: a095e721790e}
 countryChecked: [step 3 warning]
 unverified: the sign-in button, the menu of the plus sign and where the settings sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
@@ -88,7 +88,7 @@ steps:
       Do not press “Download the app” or “Upgrade Copilot”: you need neither.
     image:
       src: media/shared/copilot/open.svg
-      alt: A browser window. The address bar at the top shows copilot.microsoft.com and is circled. Under it is the Copilot page with a text field for a question at the bottom.
+      alt: A browser window. The address bar at the top shows copilot.com and is circled. Under it is the Copilot page with a text field for a question at the bottom.
     tip: 'Copilot is an AI app from the company Microsoft. You ask in plain words, and it answers in writing or aloud. You can also install it on Windows and on phones: then check that the maker is Microsoft.'
   - title: Sign in with a Microsoft account
     kind: do
@@ -145,7 +145,7 @@ steps:
       Switch off both (2): **Saved memories** and **Allow ads personalization**.
     image:
       src: media/shared/copilot/settings.svg
-      alt: The settings of Copilot. The number 1 marks the section with a person sign. The number 2 marks two switches, turned off and circled together.
+      alt: The settings of Copilot. The number 1 marks the section with a person sign. The number 2 marks two switches, still on and circled together.
     tip: |
       **Saved memories** are the details Copilot keeps about you. **Allow ads personalization** lets ads use your chats. There is no training switch: Microsoft says chats in the new Copilot app do not train its AI models. **Settings** is the line with a gear.
 
@@ -172,7 +172,7 @@ steps:
       Next to the chat you want to remove, press **More** (three dots) (1), then **Delete** (2). On a computer, the dots show when the mouse is over the chat.
     image:
       src: media/shared/copilot/delete.svg
-      alt: The list of chats in the side menu of Copilot. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu; it is circled.
+      alt: The list of chats in the side menu of Copilot. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.
     tip: 'All chats at once: open [account.microsoft.com/privacy](https://account.microsoft.com/privacy) and sign in. Find **Copilot**, then **Copilot apps**. Press **Delete all activity history**, then **Clear**.'
 ---
 Copilot is one of several AI apps. This lesson takes you from opening it to deleting your chats.

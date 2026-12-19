@@ -35,7 +35,7 @@
 # Write each bold button name as your language's page shows it.
 id: 17-gemini
 status: published
-translatedFrom: {lang: lt, source: 27a60ec82818}
+translatedFrom: {lang: lt, source: b844dc0e3d0c}
 countryChecked: [step 3 warning]
 order: 17
 group: ai
@@ -139,7 +139,7 @@ steps:
       Remove the tick (✓) from **Chat content including text & uploads** (3). Press **Turn off** (4). Your chats stay as they are.
     image:
       src: media/shared/gemini/history.svg
-      alt: The Gemini page. 1 is the settings, with a gear, at the bottom of the side panel. 2 is the line with a clock in the small menu. 3 is an empty tick box, circled. 4 is the dark button, circled.
+      alt: The Gemini page. 1 is the settings, with a gear, at the bottom of the side panel. 2 is the line with a clock in the small menu. 3 is a ticked box, circled. 4 is the dark button, circled.
     tip: |
       If you change nothing, Google may use your chats to train its AI. On a phone, the second line is called **History**. A chat that people have read is kept for up to three years.
 
@@ -148,12 +148,12 @@ steps:
   - title: Use a temporary chat for private matters
     kind: do
     text: |
-      On a phone, first press **Menu** (3). Next to **New chat** (1), press **Temporary chat** (2): the speech bubble drawn with a dashed line.
+      On a phone, first press **Menu** (1). Next to **New chat** (2), press **Temporary chat** (3): the speech bubble drawn with a dashed line.
 
       Ask as usual. Once you leave the chat, you cannot open it again.
     image:
       src: media/shared/gemini/temporary.svg
-      alt: The side panel of Gemini. 1 is the line for a new chat, with a pen. 2 is the speech bubble drawn with a dashed line next to it, circled. 3 is the menu sign at the top.
+      alt: The side panel of Gemini. 1 is the menu sign at the top. 2 is the line for a new chat, with a pen. 3 is the speech bubble drawn with a dashed line next to it, circled.
     explain:
       diagram: what-goes-where
       rows:
@@ -175,7 +175,7 @@ steps:
       Next to the chat, press **More** (three dots) (1), then **Delete** (2). If it asks again, press **Delete** again. On a computer, the dots appear when you move the mouse over the chat.
     image:
       src: media/shared/gemini/delete.svg
-      alt: The list of chats in the side panel of Gemini. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu; it is circled.
+      alt: The list of chats in the side panel of Gemini. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.
     tip: 'In the phone app: press and hold the chat, then **Delete**. All chats at once: open **Gemini History**, press **Delete** above the list, then **All time**. Chats that people have already read are kept for up to three years, even after you delete them.'
     warning: A deleted chat cannot be brought back.
 ---

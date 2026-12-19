@@ -138,7 +138,7 @@ steps:
       Nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus** (3). Paspauskite **Išjungti** (4). Pokalbiai liks kaip buvę.
     image:
       src: media/shared/gemini/history.svg
-      alt: „Gemini“ puslapis. 1 – nustatymai su krumpliaračiu šoninio skydelio apačioje. 2 – eilutė su laikrodžiu mažame meniu. 3 – apibrėžtas tuščias žymimasis langelis. 4 – apibrėžtas tamsus mygtukas.
+      alt: „Gemini“ puslapis. 1 – nustatymai su krumpliaračiu šoninio skydelio apačioje. 2 – eilutė su laikrodžiu mažame meniu. 3 – apibrėžtas pažymėtas žymimasis langelis. 4 – apibrėžtas tamsus mygtukas.
     tip: |
       Jei nieko nekeičiate, „Google“ gali naudoti jūsų pokalbius savo DI mokyti. Telefone antroji eilutė vadinasi **Istorija**. Žmonių perskaitytas pokalbis saugomas iki trejų metų.
 
@@ -147,12 +147,12 @@ steps:
   - title: Asmeniškiems dalykams – laikinas pokalbis
     kind: do
     text: |
-      Telefone pirmiausia atverkite meniu (3). Šalia **Naujas pokalbis** (1) paspauskite **Laikinas pokalbis** (2): punktyru nupieštą kalbos burbulą.
+      Telefone pirmiausia atverkite meniu (1). Šalia **Naujas pokalbis** (2) paspauskite **Laikinas pokalbis** (3): punktyru nupieštą kalbos burbulą.
 
       Klauskite kaip įprastai. Išėjus iš pokalbio, jo nebegalima atidaryti.
     image:
       src: media/shared/gemini/temporary.svg
-      alt: „Gemini“ šoninis skydelis. 1 – naujo pokalbio eilutė su pieštuku. 2 – šalia jos apibrėžtas punktyru nupieštas pokalbio burbulas. 3 – meniu ženklas viršuje.
+      alt: „Gemini“ šoninis skydelis. 1 – meniu ženklas viršuje. 2 – naujo pokalbio eilutė su pieštuku. 3 – šalia jos apibrėžtas punktyru nupieštas pokalbio burbulas.
     explain:
       diagram: what-goes-where
       rows:
@@ -174,7 +174,7 @@ steps:
       Šalia pokalbio paspauskite **Daugiau** (trys taškai) (1), tada **Ištrinti** (2). Jei paklaus dar kartą, vėl paspauskite **Ištrinti**. Kompiuteryje taškai atsiranda, kai pelė yra ant pokalbio.
     image:
       src: media/shared/gemini/delete.svg
-      alt: „Gemini“ pokalbių sąrašas šoniniame skydelyje. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
+      alt: „Gemini“ pokalbių sąrašas šoniniame skydelyje. Skaičiumi 1 – apibrėžti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
     tip: 'Telefono programėlėje: paspauskite ir palaikykite pokalbį, tada **Ištrinti**. Visi pokalbiai iš karto: atidarykite **„Gemini“ istorija**, virš sąrašo paspauskite **Ištrinti**, tada **Visas laikotarpis**. Žmonių jau perskaityti pokalbiai lieka saugomi iki trejų metų, net ir ištrynus.'
     warning: Ištrinto pokalbio susigrąžinti negalima.
 ---

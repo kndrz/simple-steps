@@ -140,7 +140,7 @@ steps:
       Išjunkite DI mokymo jungiklį (**Help improve our AI models**) (4).
     image:
       src: media/shared/claude/settings.svg
-      alt: „Claude“ nustatymai. 1 – jūsų vardas šoninio meniu apačioje. 2 – eilutė su krumpliaračiu mažame meniu. 3 – skyrius su skydo ženklu. 4 – pirmasis jungiklis, išjungtas ir apibrėžtas.
+      alt: „Claude“ nustatymai. 1 – jūsų vardas šoninio meniu apačioje. 2 – eilutė su krumpliaračiu mažame meniu. 3 – skyrius su skydo ženklu. 4 – pirmasis jungiklis, dar įjungtas, apibrėžtas.
     tip: Kol jungiklis įjungtas, „Anthropic“ gali naudoti jūsų pokalbius savo DI mokyti ir laikyti juos iki penkerių metų. Išjungus pokalbiai lieka kaip buvę. Kai kuriuose ekranuose jungiklis vadinasi **Help improve Claude**.
     warning: Paspaudus nykštį po atsakymu, „Anthropic“ tą pokalbį saugo penkerius metus.
   - title: Asmeniškiems dalykams – laikinas pokalbis
@@ -173,7 +173,7 @@ steps:
       Šalia pokalbio paspauskite tris taškus (**⋮**) (1), tada ištrynimą (**Delete**) (2) ir dar kartą **Delete**. Kompiuteryje taškai atsiranda, kai pelė yra ant pokalbio.
     image:
       src: media/shared/claude/delete.svg
-      alt: „Claude“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
+      alt: „Claude“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 – apibrėžti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
     tip: |
       „Claude“ programėlėje: „iPhone“ telefone paspauskite ir palaikykite pokalbį, tada **Delete**. „Android“ telefone atidarykite pokalbį, viršuje dešinėje paspauskite **⋮**, tada **Delete**. „Anthropic“ ištrintą pokalbį iš savo sistemų ištrina per 30 dienų.
 

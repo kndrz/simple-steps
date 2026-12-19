@@ -156,18 +156,18 @@ steps:
       Paspauskite savo vardą (1), **Nuostatos** (2), tada **Duomenų valdymas** (3). Išjunkite **Tobulinti modelį visiems** (4).
     image:
       src: media/shared/chatgpt/settings.svg
-      alt: „ChatGPT“ nuostatos. 1 – jūsų vardas šoninio meniu apačioje. 2 – eilutė su krumpliaračiu mažame meniu. 3 – skyrius su duomenų ženklu. 4 – pirmasis jungiklis, išjungtas ir apibrėžtas.
+      alt: „ChatGPT“ nuostatos. 1 – jūsų vardas šoninio meniu apačioje. 2 – eilutė su krumpliaračiu mažame meniu. 3 – skyrius su duomenų ženklu. 4 – pirmasis jungiklis, dar įjungtas, apibrėžtas.
     tip: 'Be paskyros vardo nėra: atidarykite **Nuostatos** ir išjunkite tą patį jungiklį. Jis galios tik toje naršyklėje. Su paskyra jungiklis galioja visuose įrenginiuose. Jei nieko nekeičiate, „OpenAI“ gali naudoti jūsų pokalbius savo DI mokyti. Išjungus pokalbiai ir visa kita lieka kaip buvę.'
     warning: Nykštys aukštyn ar žemyn po atsakymu vis tiek leidžia „OpenAI“ mokytis iš viso to pokalbio.
   - title: Asmeniškiems dalykams – laikinas pokalbis
     kind: do
     text: |
-      Naujam pokalbiui šoniniame meniu paspauskite pieštuką. Telefone tą meniu pirmiausia atidarykite: du brūkšniai viršuje kairėje.
+      Naujam pokalbiui šoniniame meniu paspauskite pieštuką (1). Telefone tą meniu pirmiausia atidarykite: du brūkšniai viršuje kairėje.
 
-      Paspauskite punktyrinį debesėlį (1). Klauskite, kai ekrane parašyta **Laikinas pokalbis**.
+      Paspauskite punktyrinį debesėlį (2). Klauskite, kai ekrane parašyta **Laikinas pokalbis**.
     image:
       src: media/shared/chatgpt/temporary.svg
-      alt: „ChatGPT“ puslapis su tuščiu nauju pokalbiu. 1 – viršuje dešinėje apibrėžtas punktyru nupieštas pokalbio burbulas.
+      alt: „ChatGPT“ puslapis su tuščiu nauju pokalbiu. 1 – apibrėžtas pieštukas naujam pokalbiui šoniniame meniu. 2 – viršuje dešinėje apibrėžtas punktyru nupieštas pokalbio burbulas.
     explain:
       diagram: what-goes-where
       rows:
@@ -189,7 +189,7 @@ steps:
       Paspauskite tris taškus šalia jo (1), tada **Ištrinti** (2) ir patvirtinkite: **Ištrinti pokalbį**.
     image:
       src: media/shared/chatgpt/delete.svg
-      alt: „ChatGPT“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 pažymėti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
+      alt: „ChatGPT“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 – apibrėžti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
     tip: 'Telefone trijų taškų nematote? Paspauskite ir palaikykite pokalbio pavadinimą, tada pasirinkite ištrynimą ir patvirtinkite. Taip ir „ChatGPT“ programėlėje. Ištrintą pokalbį „OpenAI“ per 30 dienų ištrina iš savo sistemų. Visi pokalbiai iš karto: **Nuostatos**, **Duomenų valdymas**, tada **Ištrinti viską** (atkurti jų nebus galima). Programėlėje ieškokite **Ištrinti visus pokalbius** arba mygtuko, kuris išvalo pokalbių istoriją.'
     warning: 'Mygtukas **Archyvuoti** pokalbį tik paslepia, bet neištrina.'
 ---

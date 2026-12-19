@@ -102,8 +102,8 @@ steps:
 
       Telefono programėlėje „Telefonas“ įveskite jį, bet neskambinkite. Išsaugokite jį kaip naują kontaktą „Mano bankas“.
     image:
-      src: media/shared/safety/call-back.svg
-      alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris renkamas.
+      src: media/shared/safety/save-number.svg
+      alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris įvestas. Po numeriu apibrėžtas naujo kontakto mygtukas (žmogaus ženklas su pliusu).
     tip: |
       „iPhone“ telefone paspauskite **Įtraukti numerį**, tada **Sukurti naują adresatą**. „Android“ telefone paspauskite **Kurti naują kontaktą**. Kai kuriuose telefonuose žodžiai šiek tiek kitokie.
 

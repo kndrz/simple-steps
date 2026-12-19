@@ -42,7 +42,7 @@
 # paragraph of the introduction to say so.
 id: 18-claude
 status: published
-translatedFrom: {lang: lt, source: c1763fa8a45c}
+translatedFrom: {lang: lt, source: 865ffb198f3a}
 countryChecked: [step 3 warning]
 unverified: the words on the sign-up buttons come from Anthropic's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 18
@@ -145,7 +145,7 @@ steps:
       Switch off **Help improve our AI models** (4).
     image:
       src: media/shared/claude/settings.svg
-      alt: The settings of Claude. 1 is your name at the bottom of the side menu. 2 is the line with a gear in the small menu. 3 is the section with a shield. 4 is the first switch, off and circled.
+      alt: The settings of Claude. 1 is your name at the bottom of the side menu. 2 is the line with a gear in the small menu. 3 is the section with a shield. 4 is the first switch, still on, circled.
     tip: While the switch is on, Anthropic may use your chats to train its AI. It may keep them for up to five years. When you switch it off, your chats stay as they are. On some screens the switch is called **Help improve Claude**.
     warning: If you press thumbs up or down under an answer, Anthropic keeps that chat for five years.
   - title: Use a temporary chat for private matters
@@ -178,7 +178,7 @@ steps:
       Next to the chat, press the three dots (**⋮**) (1), then **Delete** (2), and **Delete** again. On a computer, the dots appear when you move the mouse over the chat.
     image:
       src: media/shared/claude/delete.svg
-      alt: The list of chats in the side menu of Claude. The number 1 marks the three dots next to a chat. The number 2 marks the line with a bin in the small menu; it is circled.
+      alt: The list of chats in the side menu of Claude. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.
     tip: |
       In the Claude app: on an iPhone, press and hold the chat, then **Delete**. On Android, open the chat, press **⋮** at the top right, then **Delete**. Anthropic erases a deleted chat from its systems within 30 days.
 

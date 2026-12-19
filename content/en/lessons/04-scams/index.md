@@ -83,8 +83,8 @@ steps:
 
       In your phone's Phone app, type it in, but do not call. Save it as a new contact called “My bank”.
     image:
-      src: media/shared/safety/call-back.svg
-      alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone where this number is typed in.
+      src: media/shared/safety/save-number.svg
+      alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone with this number typed in. Under it, the button for a new contact (a person with a plus sign) is circled.
     tip: |
       On an iPhone, press **Add Number**, then **Create New Contact**. On an Android phone, press **Create new contact**. On some phones the words are a little different.
 
