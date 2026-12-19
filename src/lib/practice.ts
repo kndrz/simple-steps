@@ -89,6 +89,10 @@ export const SCREEN_STATES: Record<Screen, readonly string[]> = {
 
 const page = z.object({ title: text.optional(), lines: words.default([]) });
 
+// Items (links, results, apps, rows, answers) are .strict(): in a one-line YAML item a comma ends
+// the value, so `{ text: Yes, the card, right: true }` would quietly keep only "Yes". The extra
+// key it leaves ("the card") is refused instead.
+
 /** browser: a window with Back, the address bar, Reload and a menu; a page per state. */
 const browserWords = z.object({
   pages: z
@@ -100,7 +104,7 @@ const browserWords = z.object({
         title: text.optional(),
         lines: words.default([]),
         /** Links on the page, each a part a task can name. */
-        links: z.array(z.object({ id: slug, text })).default([]),
+        links: z.array(z.object({ id: slug, text }).strict()).default([]),
       }),
     )
     .min(1),
@@ -116,17 +120,19 @@ const searchWords = z.object({
   button: text,
   results: z
     .array(
-      z.object({
-        id: slug,
-        title: text,
-        /** The web address shown with a result. Use made-up ones (….example). */
-        address: text,
-        line: text.optional(),
-        /** An ad: the label it carries on the real page, e.g. "Sponsored". */
-        ad: text.optional(),
-        /** What opens when the result is pressed (state `page`). */
-        page: page.optional(),
-      }),
+      z
+        .object({
+          id: slug,
+          title: text,
+          /** The web address shown with a result. Use made-up ones (….example). */
+          address: text,
+          line: text.optional(),
+          /** An ad: the label it carries on the real page, e.g. "Sponsored". */
+          ad: text.optional(),
+          /** What opens when the result is pressed (state `page`). */
+          page: page.optional(),
+        })
+        .strict(),
     )
     .min(2),
 });
@@ -144,15 +150,17 @@ const appStoreWords = z.object({
   installing: text,
   apps: z
     .array(
-      z.object({
-        id: slug,
-        name: text,
-        maker: text,
-        line: text.optional(),
-        icon,
-        /** An ad among the results: the label it carries. */
-        ad: text.optional(),
-      }),
+      z
+        .object({
+          id: slug,
+          name: text,
+          maker: text,
+          line: text.optional(),
+          icon,
+          /** An ad among the results: the label it carries. */
+          ad: text.optional(),
+        })
+        .strict(),
     )
     .min(1),
 });
@@ -162,7 +170,7 @@ const phoneHomeWords = z.object({
   /** The clock in the top corner, e.g. "9:41". */
   time: z.string().default(''),
   apps: z
-    .array(z.object({ id: slug, name: text, icon }))
+    .array(z.object({ id: slug, name: text, icon }).strict())
     .min(2)
     .max(16),
 });
@@ -176,15 +184,17 @@ const settingsWords = z.object({
         title: text,
         rows: z
           .array(
-            z.object({
-              id: slug,
-              name: text,
-              icon: icon.optional(),
-              /** What the row shows on its right ("Medium", "On"). */
-              value: text.optional(),
-              /** A switch: on (true) or off (false). Pressing the row as the right answer flips it. */
-              switch: z.boolean().optional(),
-            }),
+            z
+              .object({
+                id: slug,
+                name: text,
+                icon: icon.optional(),
+                /** What the row shows on its right ("Medium", "On"). */
+                value: text.optional(),
+                /** A switch: on (true) or off (false). Pressing the row as the right answer flips it. */
+                switch: z.boolean().optional(),
+              })
+              .strict(),
           )
           .min(1),
       }),
@@ -234,7 +244,7 @@ export const taskSchema = z.discriminatedUnion('do', [
     do: z.literal('choose'),
     /** Two to four answers as keys under the screen; at least one right and one not. */
     options: z
-      .array(z.object({ text, right: z.boolean().default(false) }))
+      .array(z.object({ text, right: z.boolean().default(false) }).strict())
       .min(2)
       .max(4),
     ...taskBase,
@@ -393,7 +403,7 @@ export function screenStates(t: TryIt): string[] {
 }
 
 /** An answer of a "Check yourself" question; `why` unfolds under it when pressed. */
-const answer = z.object({ text, right: z.boolean().default(false), why: text.optional() });
+const answer = z.object({ text, right: z.boolean().default(false), why: text.optional() }).strict();
 
 export const questionSchema = z
   .object({

@@ -212,6 +212,26 @@ describe('practice.yaml schema', () => {
     ).toBe(false);
   });
 
+  it('a comma in a one-line item is refused, not quietly cut (YAML ends the value there)', () => {
+    const choose = (yaml: string) =>
+      practice({}, { tasks: [{ do: 'choose', options: parse(yaml), ask: 'Which?', feedback: { right: 'Y', again: 'N', hint: 'H' } }] });
+    expect(ok(choose("[{ text: 'Yes, the card.', right: true }, { text: No. }]"))).toBe(true);
+    expect(ok(choose('[{ text: Yes, the card., right: true }, { text: No. }]'))).toBe(false);
+    const linked = (yaml: string) =>
+      practice(
+        {},
+        {
+          screen: 'browser',
+          words: { pages: [{ id: 'p', links: parse(yaml) }] },
+          tasks: [{ do: 'tap', target: 'l', ask: 'A', feedback: { right: 'Y', again: 'N', hint: 'H' } }],
+          done: { text: 'Done.' },
+        },
+      );
+    expect(ok(linked("[{ id: l, text: 'Sign in, then Next' }]"))).toBe(true);
+    expect(ok(linked('[{ id: l, text: Sign in, then Next }]'))).toBe(false);
+    expect(ok(practice({ check: [{ question: 'Q?', answers: parse('[{ text: A, b, right: true }, { text: C }]') }] }))).toBe(false);
+  });
+
   it('icons come from the list; every screen has its parts, and the words of each screen', () => {
     const home = (icon: string) => ({
       try: {
