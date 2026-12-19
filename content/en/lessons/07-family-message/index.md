@@ -44,16 +44,19 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**, or open your AI app as in [the first question lesson](lesson:05-first-ai-question). Write in your own words who the message is for and what you want to say. For example:
+      Press **Open chatgpt.com**. In your own words, write who the message is for and what to say. For example:
 
       **Write a short, warm greeting for my sister Anna for her 50th birthday. She likes her garden.**
 
-      Press the arrow next to the text field.
+      Press the arrow.
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top, with the request typed in the text field. Enlarged on the right: the round send key with the arrow is circled.'
-    tip: 'The more you say, the more personal the message: who it is for, the occasion, what the person likes.'
-    warning: Do not tell AI other people's private matters, such as illness, debts or family trouble. General words are enough.
+    tip: |
+      The more you say, the more personal the message: who it is for, the occasion, what the person likes. About other people, general words are enough.
+
+      You can also open your own AI app, as in [the first question lesson](lesson:05-first-ai-question).
+    warning: 'Do not tell AI other people''s secrets: illness, debts, family trouble.'
   - title: Ask for changes
     kind: do
     text: |

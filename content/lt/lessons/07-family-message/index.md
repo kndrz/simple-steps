@@ -42,16 +42,19 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com** arba atidarykite savo DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). Parašykite savais žodžiais, kam žinutė ir ką norite pasakyti. Pavyzdžiui:
+      Paspauskite **Atidaryti chatgpt.com**. Parašykite savais žodžiais, kam žinutė ir ką norite pasakyti. Pavyzdžiui:
 
       **Parašyk trumpą, šiltą sveikinimą sesei Rasai 50-ojo gimtadienio proga. Ji mėgsta sodą.**
 
-      Paspauskite rodyklę šalia teksto laukelio.
+      Paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – parašytas prašymas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
-    tip: Kuo daugiau pasakysite – kam, kokia proga, ką tas žmogus mėgsta – tuo asmeniškesnė bus žinutė.
-    warning: Nerašykite DI kitų žmonių paslapčių – ligų, skolų, šeimos bėdų. Užtenka bendrų žodžių.
+    tip: |
+      Kuo daugiau pasakysite – kam, kokia proga, ką tas žmogus mėgsta – tuo asmeniškesnė bus žinutė. Apie kitus žmones užtenka bendrų žodžių.
+
+      Galite atidaryti ir savo DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question).
+    warning: Nerašykite DI kitų žmonių paslapčių – ligų, skolų, šeimos bėdų.
   - title: Paprašykite pataisyti
     kind: do
     text: |
