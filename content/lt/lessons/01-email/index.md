@@ -94,26 +94,27 @@ steps:
   - title: Sugalvokite slaptažodį
     kind: do
     text: |
-      Sugalvokite slaptažodį iš bent 12 ženklų. Rašykite be lietuviškų raidžių. Gerai tinka trys nesusiję žodžiai ir skaičius.
+      Sugalvokite slaptažodį iš bent 12 ženklų, be lietuviškų raidžių.
 
-      Tą patį slaptažodį įrašykite laukeliuose **Slaptažodis** (1) ir **Patvirtinti** (2). Pažymėkite **Rodyti slaptažodį** – matysite, ką rašote. Tada paspauskite **Kitas**.
+      Įrašykite jį laukeliuose **Slaptažodis** (1) ir **Patvirtinti** (2). Pažymėkite **Rodyti slaptažodį** – matysite, ką rašote. Paspauskite **Kitas**.
     image:
       src: third-party/lt/01-email/6.webp
       alt: „Google“ puslapis slaptažodžiui sukurti. Skaičius 1 žymi laukelį „Slaptažodis“, skaičius 2 – laukelį „Patvirtinti“. Apibrėžtas langelis „Rodyti slaptažodį“.
       credit: Gmail yra Google LLC prekių ženklas.
-    warning: Adresą ir slaptažodį dabar užsirašykite ant popieriaus. Lapą laikykite namuose, ne piniginėje.
+    tip: Gerai tinka toks slaptažodis – trys nesusiję žodžiai ir skaičius.
+    warning: Adresą ir slaptažodį užsirašykite ant popieriaus ir laikykite namuose, ne piniginėje.
   - title: Patvirtinkite telefonu
     kind: do
     away: notice
     text: |
-      „Google“ patikrina, ar paskyrą kuria žmogus. Įrašykite savo mobiliojo telefono numerį ir paspauskite **Kitas**.
+      Įrašykite mobiliojo telefono numerį ir paspauskite **Kitas**. Ateis SMS žinutė su 6 skaitmenų kodu (1).
 
-      Į telefoną ateis SMS žinutė su 6 skaitmenų kodu (1). Darote tame pačiame telefone? Tada kodą perskaitykite pranešime ekrano viršuje ir žinutės neatidarykite. Įrašykite kodą į laukelį puslapyje (2) ir vėl paspauskite **Kitas**.
+      Darote tame telefone? Kodą perskaitykite pranešime viršuje, žinutės neatidarę. Įrašykite kodą į laukelį (2) ir paspauskite **Kitas**.
     image:
       src: media/shared/email/phone-code.svg
       alt: Telefone – SMS žinutė su 6 skaitmenų kodu, pažymėta skaičiumi 1. Rodyklė rodo į puslapį, kuriame skaičiumi 2 pažymėtas laukelis kodui, o po juo – mygtukas.
-    tip: Pranešimas dingo? Perbraukite nuo viršutinio ekrano krašto žemyn. Darote kompiuteryje? Žinutę galite atidaryti telefone.
-    warning: Šį kodą rašykite tik šiame „Google“ puslapyje. Niekam jo nesakykite telefonu ir nepersiųskite.
+    tip: Taip „Google“ patikrina, ar paskyrą kuria žmogus. Pranešimas dingo? Perbraukite nuo viršutinio ekrano krašto žemyn. Darote kompiuteryje? Žinutę galite atidaryti telefone.
+    warning: Šio kodo niekam nesakykite ir nepersiųskite.
   - title: Sutikite su sąlygomis
     kind: do
     text: |

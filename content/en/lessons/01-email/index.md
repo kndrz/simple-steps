@@ -96,26 +96,27 @@ steps:
   - title: Choose a password
     kind: do
     text: |
-      Think of a password with 12 characters or more. Use plain letters without accents. Three words that do not belong together, plus a number, work well.
+      Think of a password with 12 characters or more, using plain letters without accents.
 
-      Type the same password in the fields **Password** (1) and **Confirm** (2). Tick **Show password** to see what you type. Then press **Next**.
+      Type it in the fields **Password** (1) and **Confirm** (2). Tick **Show password** to see what you type. Press **Next**.
     image:
       src: third-party/en/01-email/6.webp
       alt: Google's page for creating a password. The number 1 marks the field “Password”, the number 2 the field “Confirm”. The box “Show password” is circled.
       credit: Gmail is a trademark of Google LLC.
-    warning: Write the address and the password on paper now. Keep the paper at home, not in your wallet.
+    tip: A password that works well is three words that do not belong together, plus a number.
+    warning: Write the address and password on paper and keep it at home, not in your wallet.
   - title: Confirm with your phone
     kind: do
     away: notice
     text: |
-      Google checks that a person is making the account. Type your mobile phone number and press **Next**.
+      Type your mobile number and press **Next**. A text message with a 6-digit code arrives (1).
 
-      A text message with a 6-digit code arrives on your phone (1). Doing this on that same phone? Then read the code in the notification at the top of the screen, and do not open the message. Type the code in the field on the page (2) and press **Next** again.
+      Doing this on that phone? Read the code in the notification at the top; do not open the message. Type the code in the field (2) and press **Next**.
     image:
       src: media/shared/email/phone-code.svg
       alt: A phone with a text message that holds a 6-digit code, marked with the number 1. An arrow points to a page where the number 2 marks the field for the code, with a button under it.
-    tip: Notification gone? Swipe down from the top edge of the screen. Doing this on a computer? You can open the message on your phone.
-    warning: Type this code only on this Google page. Never tell it to anyone on the phone, and never forward it.
+    tip: This is how Google checks that a person is making the account. Notification gone? Swipe down from the top edge of the screen. Doing this on a computer? You can open the message on your phone.
+    warning: Never tell this code to anyone, and never forward it.
   - title: Agree to the terms
     kind: do
     text: |
