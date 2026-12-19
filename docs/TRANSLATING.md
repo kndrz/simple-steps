@@ -221,7 +221,8 @@ The reader may be 35 or 80, a mechanic, a plumber, a nurse or retired. They are 
 - A button that keeps another language's word on your screen (the app has no menus in your
   language): your words first, the screen word in bold in brackets after them, `nustatymai
   (**Settings**)`, never `**Settings** (nustatymai)`. `lessons:check` stops the second order in a
-  published lesson.
+  published lesson. So the English template never puts words in brackets right after a word in
+  bold (a unit test): your copy starts without that order.
 
 ## "Explain it simply"
 

@@ -7,7 +7,7 @@ import { templateContext } from '../../src/lib/i18n';
 import { groupsSchema, lessonSchema, levelsSchema, pageSchema, skillNamesSchema, skillsSchema } from '../../src/lib/schema';
 import { renderTemplate } from '../../src/lib/template';
 import { lessonFile, lessonIds, practiceFile } from '../../scripts/lib/lessons';
-import { isNationalHost, TEMPLATE_TEXT } from '../../src/lib/lesson-check';
+import { foreignFirst, isNationalHost, TEMPLATE_TEXT } from '../../src/lib/lesson-check';
 import { parseWords } from '../../src/lib/words';
 
 const config = parseConfig(readFileSync('site.config.yaml', 'utf8'));
@@ -258,6 +258,19 @@ describe('fork rules', () => {
       }
     }
     expect(problems).toEqual([]);
+  });
+
+  it('en lessons (the fork template) put no words in brackets right after a screen word in bold', () => {
+    // In another language "**Paste** (on a computer, …)" puts the English screen word first, an
+    // error of rule translation (foreignFirst): every fork's copy of the lesson would fail it.
+    const problems: string[] = [];
+    for (const id of lessonIds('en')) {
+      const { id: _id, country: _places, translatedFrom: _from, unverified: _why, ...learner } = read(lessonFile('en', id)).data;
+      const texts = strings(learner);
+      const bold = new Set(texts.flatMap((t) => [...t.matchAll(/\*\*(.+?)\*\*/g)].map((m) => m[1] ?? '')));
+      for (const t of texts) for (const { name, gloss } of foreignFirst(t, bold, 'ñ')) problems.push(`${id}: **${name}** (${gloss})`);
+    }
+    expect(problems, 'write it as two sentences, or the words first: three dots, **More** (1)').toEqual([]);
   });
 
   it('the privacy notice names data, legal basis, rights and the authority', () => {

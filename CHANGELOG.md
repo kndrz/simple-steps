@@ -39,9 +39,11 @@ forks should read **Changed** and **Removed** before pulling).
   pressing order, new `safety/save-number.svg` and `chatgpt/phone-plus-camera.svg`; lessons 0 and
   2 re-captured; a unit test now fails when one step picture has a different number of marks in
   two languages (`npm run marks` once took the site's amber step circle for a number). Changed EN
-  `lessons.offNote`. Forks: list the cookie keys your visitors see in
-  `meta.cookieWindows` (empty turns the rule off), set `textBudgetStrict` to `"true"` once your
-  steps fit, run `npm run lessons:check`. Board: `docs/review/clear-r2.webp`.
+  `lessons.offNote`. Forks: `new-locale` copies the source's `meta.cookieWindows` (the copied
+  lessons name those keys); list the keys your visitors see once you translate (empty turns the
+  rule off), set `textBudgetStrict` to `"true"` once your steps fit, run `npm run lessons:check`.
+  English lessons no longer put words in brackets right after a button in bold ("**Paste**. On a
+  computer, press Ctrl and V together."; a unit test): a fork's copy failed rule translation. Board: `docs/review/clear-r2.webp`.
 - **Try it on five more lessons.** A look-alike screen on the first step to do of lesson 1
   (Google's sign-in page: **Create account**, then **For my personal use**), lesson 3 (a password
   from words, then the capital letter and number a site asks for), lesson 4 (open Phone, then
