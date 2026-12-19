@@ -29,7 +29,7 @@ steps:
   - title: One step per screen
     kind: read
     text: |
-      Every lesson has a few short steps. One step per screen. At the top: the step number and the circles (1), then the title of the step (2). At the bottom: the keys to go on or back (3).
+      Every lesson has a few short steps. One step per screen. At the top: the step number and the circles (1), then the title of the step (2). At the bottom: the buttons to go on or back (3).
 
       Go at your own speed. Nothing here has a timer.
     image:
@@ -41,16 +41,16 @@ steps:
     text: |
       At the bottom of the screen there are always two big buttons.
 
-      Press **Next** to go to the next step. Press **Back** to read the step before again.
+      Press **Next** to go to the next step. Press **Back** to read the previous step again.
     image:
       src: media/en/00-how-to-use/2.webp
       alt: A screenshot of a lesson. An arrow points at the yellow “Next” button at the bottom of the screen. The “Back” button next to it is circled too.
   - title: Tick “I did it”
     kind: do
     text: |
-      When you have done a step, press the box **I did it**: a tick appears in it. Try it now: press the box under this text.
+      When you have done a step, press the **I did it** box: a tick appears in it. Try it now: press the box under this text.
 
-      At the bottom, **I did it, next** ticks the step and goes on. **Skip this step** goes on without a tick.
+      The **I did it, next** button at the bottom ticks the step and goes on: that one alone is enough. **Skip this step** goes on without a tick.
     image:
       src: media/en/00-how-to-use/3.webp
       alt: A screenshot of a lesson. An arrow points at the “I did it” box. It has a green tick.
@@ -58,18 +58,18 @@ steps:
   - title: Make the picture bigger
     kind: do
     text: |
-      If a picture is too small, press it. It opens on the whole screen.
+      If a picture is too small, press it, or the **Make the picture bigger** strip under it. It opens on the whole screen.
 
-      The buttons **Bigger** and **Smaller** change its size. Press **Close the picture** when you want to go back.
+      The **Bigger** and **Smaller** buttons change its size. Press **Close the picture** when you want to go back.
     image:
       src: media/en/00-how-to-use/4.webp
       alt: A screenshot of a lesson. An arrow points at the strip “Make the picture bigger” under the picture.
   - title: How to watch a video
     kind: do
     text: |
-      Some steps have a short video. Press the button **Play**.
+      Some steps have a short video. Press the **Play** button.
 
-      Captions are shown at the bottom. Press **Show me again** to see it from the start.
+      Captions (subtitles) are shown at the bottom. Press **Show me again** to see it from the start.
     video:
       mp4: media/en/00-how-to-use/5.mp4
       webm: media/en/00-how-to-use/5.webm
@@ -78,7 +78,7 @@ steps:
   - title: If you are stuck
     kind: read
     text: |
-      At the top of the screen there is a button **Stuck?**
+      At the top of the screen there is a **Stuck?** button.
 
       Press it to send the step to someone who can help, or to print the whole lesson.
     image:
@@ -88,20 +88,20 @@ steps:
   - title: Your progress is saved
     kind: read
     text: |
-      The website remembers which steps you have seen. You don't need to do anything.
+      On this phone or computer, the website remembers which steps you have seen. You don't need to do anything.
 
-      Next time, press **Continue where you stopped** on the home page.
+      Next time, on the home page, press **Continue where you stopped**.
     image:
       src: media/en/00-how-to-use/7.webp
       alt: A screenshot of the home page. An arrow points at the yellow button “Continue where you stopped”. Under it, the lesson and step where you stopped.
-    tip: Progress is saved only on this computer or phone. No account is needed.
+    tip: No account is needed. On another phone or computer, the website does not know these steps.
   - title: Switch between the lesson and the website
     kind: do
     only: [android]
     comeBack: true
     open: https://www.wikipedia.org
     text: |
-      The button **Open wikipedia.org** opens the website in a new tab, and this lesson stays open.
+      The **Open wikipedia.org** button opens the website in a new tab, and this lesson stays open.
 
       To come back, press the square with a number (1), then this lesson's tab (2). To go to the website, press its tab (3).
 
@@ -110,7 +110,7 @@ steps:
       src: media/shared/how-to-use/new-tab-android.svg
       alt: 'Three Android phones. 1: the square with the number of tabs ringed. 2 and 3: the open tabs, the lesson''s and the website''s, each ringed. 4: the list of apps.'
     tip: |
-      Many lessons have a button like this. The tabs bring you back however many pages you open on the website. In Samsung Internet, the tabs button is at the bottom.
+      Many lessons have a button like this. The tabs bring you back, even after you open many pages on the website. In Samsung Internet, the tabs button is at the bottom.
 
       Did an app open, not the browser? Swipe up from the bottom edge, hold, then press the browser (4). Three buttons along the bottom of the screen? The one with a square or three lines opens the list of apps.
   - title: Switch between the lesson and the website
@@ -119,7 +119,7 @@ steps:
     comeBack: true
     open: https://www.wikipedia.org
     text: |
-      The button **Open wikipedia.org** opens the website in a new tab, and this lesson stays open.
+      The **Open wikipedia.org** button opens the website in a new tab, and this lesson stays open.
 
       To come back, press **⋯** at the bottom right (1), **All Tabs** (2) and this lesson's tab (3). To go to the website, press its tab (4).
 
@@ -137,7 +137,7 @@ steps:
     comeBack: true
     open: https://www.wikipedia.org
     text: |
-      The button **Open wikipedia.org** opens the website in a new tab, next to this lesson's tab at the top.
+      The **Open wikipedia.org** button opens the website in a new tab, next to this lesson's tab at the top.
 
       To come back, press this lesson's tab (1). To go to the website, press its tab (2).
 

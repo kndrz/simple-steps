@@ -49,7 +49,7 @@ steps:
     text: |
       Kai atliksite žingsnį, paspauskite langelį **Padariau**: jame atsiras varnelė. Pabandykite dabar: paspauskite langelį po šiuo tekstu.
 
-      Apačioje **Padariau, toliau** pažymi žingsnį ir veda toliau. **Praleisti šį žingsnį** veda toliau be varnelės.
+      Apačioje **Padariau, toliau** pažymi žingsnį ir veda toliau: užtenka jo vieno. **Praleisti šį žingsnį** veda toliau be varnelės.
     image:
       src: media/lt/00-how-to-use/3.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į langelį „Padariau“. Jame žalia varnelė.
@@ -57,7 +57,7 @@ steps:
   - title: Padidinkite paveikslėlį
     kind: do
     text: |
-      Jei paveikslėlis per mažas, paspauskite jį. Jis atsivers per visą ekraną.
+      Jei paveikslėlis per mažas, paspauskite jį arba juostą **Padidinti paveikslėlį** po juo. Jis atsivers per visą ekraną.
 
       Mygtukai **Didesnis** ir **Mažesnis** keičia jo dydį. Kai norėsite grįžti, paspauskite **Užverti paveikslėlį**.
     image:
@@ -87,13 +87,13 @@ steps:
   - title: Jūsų pažanga išsaugoma
     kind: read
     text: |
-      Svetainė prisimena, kuriuos žingsnius jau matėte. Jums nieko nereikia daryti.
+      Šiame telefone ar kompiuteryje svetainė prisimena, kuriuos žingsnius jau matėte. Jums nieko nereikia daryti.
 
       Kitą kartą pradžios puslapyje paspauskite **Tęsti nuo ten, kur sustojote**.
     image:
       src: media/lt/00-how-to-use/7.webp
       alt: Pradžios puslapio nuotrauka. Rodyklė rodo į geltoną mygtuką „Tęsti nuo ten, kur sustojote“. Po juo parašyta, kurioje pamokoje ir žingsnyje sustojote.
-    tip: Pažanga saugoma tik šiame kompiuteryje ar telefone. Jokios paskyros nereikia.
+    tip: Jokios paskyros nereikia. Kitame telefone ar kompiuteryje svetainė šių žingsnių nežinos.
   - title: Pereikite tarp pamokos ir svetainės
     kind: do
     only: [android]
