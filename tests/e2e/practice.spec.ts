@@ -199,6 +199,46 @@ for (const path of tries) {
       await expect((await open.count()) ? open : page.getByRole('button', { name: t('practice.restart') })).toBeFocused();
     });
 
+    test('a finger at 360px: each wrong answer says its words, each right one moves on, to the end', async ({ page }, info) => {
+      test.skip(info.project.name !== 'phone', 'a phone, pressed with a finger');
+      await page.setViewportSize({ width: 360, height: 780 });
+      await page.goto(path);
+      await ready(page);
+      const tasks = await tasksOf(page);
+      const enter = page.locator('form[data-try-type] button[type="submit"]');
+      for (const [i, task] of tasks.entries()) {
+        const said = async (key: string) => expect.poll(() => feedbackText(page), `task ${i + 1}: ${key}`).toBe(await says(page, key));
+        if (task.do === 'tap') {
+          // Each part with words of its own (an ad, a look-alike), then one without: "where to look".
+          for (const id of task.wrong) {
+            await part(page, id).tap();
+            await said(`wrong-${i}-${id}`);
+          }
+          const plain = (await wrongParts(page, task)).find((id) => !task.wrong.includes(id));
+          if (plain) {
+            await part(page, plain).tap();
+            await said(`again-${i}`);
+          }
+          await part(page, task.target[0]!).tap();
+        } else if (task.do === 'choose') {
+          for (const option of await page.locator('[data-try-options]:visible [data-option]:not([data-right])').all()) {
+            await option.tap();
+            await said(`again-${i}`);
+          }
+          await page.locator('[data-try-options]:visible [data-right]').first().tap();
+        } else {
+          await input(page).fill('qqqq xxxx');
+          await enter.tap();
+          await said(`again-${i}`);
+          await input(page).fill(task.accept[0]!);
+          await enter.tap();
+        }
+        await expect(feedback(page), `task ${i + 1}: right`).toContainText(await says(page, `right-${i}`));
+        expect(await scrollsSideways(page), `task ${i + 1}`).toBe(false);
+      }
+      await expect(feedback(page)).toContainText(await says(page, 'done'));
+    });
+
     test('practising sends nothing and stores nothing', async ({ page }) => {
       await page.goto(path);
       await ready(page);
