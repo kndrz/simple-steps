@@ -75,6 +75,7 @@ export const UPSTREAM: Record<string, Tags> = {
     platforms: computer,
   },
   '22-find-a-recipe': { level: 'everyday', group: 'internet', teaches: ['web-search'] },
+  '23-voice-clone-call': { level: 'everyday', group: 'safe', teaches: ['family-code-word'], uses: ['spot-scam'] },
 };
 
 /** The old three levels → the new four (a fork's own lessons). */
