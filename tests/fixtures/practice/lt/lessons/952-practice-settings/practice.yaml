@@ -1,4 +1,5 @@
-# Bandomoji praktika: du nustatymų puslapiai, „Atgal“ ir jungiklis, kurį įjungia teisingas atsakymas.
+# Bandomoji praktika: du nustatymų puslapiai, „Atgal“, jungiklis, kurį įjungia teisingas atsakymas,
+# jungiklis, įjungtas nuo pradžios (jo neliečiama), varnelė, kurią nuima teisingas atsakymas, ir mygtukas sąraše.
 try:
   step: 1
   screen: settings
@@ -23,9 +24,18 @@ try:
           - id: dark
             name: Tamsus režimas
             switch: false
+          - id: bright
+            name: Automatinis ryškumas
+            switch: true
+          - id: clock
+            name: Rodyti laiką
+            tick: true
           - id: size
             name: Teksto dydis
             value: Vidutinis
+          - id: save
+            name: Išsaugoti
+            key: true
   tasks:
     - do: tap
       target: display
@@ -45,5 +55,21 @@ try:
         right: Tamsus režimas įjungtas.
         again: Paspauskite eilutę „Tamsus režimas“.
         hint: Tai pirmoji eilutė, su jungikliu.
+    - do: tap
+      target: clock
+      ask: Nuimkite varnelę nuo **Rodyti laiką**.
+      wrong:
+        bright: Šis jungiklis – ryškumui. Ieškokite varnelės.
+      feedback:
+        right: Laikas neberodomas.
+        again: Paspauskite eilutę „Rodyti laiką“.
+        hint: Tai eilutė su varnele.
+    - do: tap
+      target: save
+      ask: Paspauskite **Išsaugoti**.
+      feedback:
+        right: Išsaugota.
+        again: Paspauskite mygtuką „Išsaugoti“.
+        hint: Tai mygtukas sąrašo gale.
   done:
-    text: Įjungėte nustatymą.
+    text: Įjungėte nustatymą, nuėmėte varnelę ir išsaugojote.
