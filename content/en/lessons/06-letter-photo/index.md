@@ -1,9 +1,13 @@
 ---
 # Facts checked 2026-12-14 (not learner text):
-# - "On mobile web, you can also attach photos before signing in"; the + icon, then "Add photos & files"
+# - "On mobile web, you can also attach photos before signing in"
 #   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq, read 2026-12-15). The app and
 #   a computer may ask to log in; the photo is on the phone, so a computer reader does steps 3 to 6 there
-#   (end of step 2, step 3 tip).
+#   (end of step 2, in sight on step 3).
+# - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2):
+#   a cookie window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (step 3, rule
+#   first-visit). The + next to the text field opens a menu of three rows: "Camera", "Photos", "Files"
+#   (no paper clip: the paper clip line is the computer's menu). "Photos" attached a photo without an account.
 # - Steps 3 to 5 are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 #   the others wordless drawings (public/media/shared/ai/); real pictures are an option: capture/manual/06-letter-photo.md.
 # Translating: the tip of step 6 is a country fact (country: below): say where people in your country
@@ -66,14 +70,16 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**. Next to the text field, press the plus sign (**+**) (1). Then press **Add photos & files** (2), the line with a paper clip.
+      Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Your phone may ask where from: choose your photos, then the photo you have just taken.
+      Next to the text field, press the plus sign (**+**) (1), then **Photos** (2). Choose the photo you have just taken.
+
+      On a computer? Continue this lesson on your phone.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the line with a paper clip in its open menu.'
     tip: |
-      A computer does not have this photo, your phone does. In a phone's browser you can add it without an account.
+      In a phone's browser you can add a photo without an account. You have not taken the photo yet? Press **Camera** instead of **Photos**.
 
       You can also open your own AI app, as in [the first question lesson](lesson:05-first-ai-question). The ChatGPT app may ask you to log in. For that you need [an email address](lesson:01-email).
   - title: Ask what the letter wants
@@ -86,7 +92,7 @@ steps:
       Press the button with the arrow (2) and wait for the answer.
     image:
       src: media/shared/chatgpt/phone-photo-question.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send key with the arrow (2).'
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send button with the arrow (2).'
   - title: Keep asking until it is clear
     kind: do
     text: |

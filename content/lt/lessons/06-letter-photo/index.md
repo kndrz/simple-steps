@@ -6,12 +6,15 @@
 # - Where to report a scam in Lithuania: police, epolicija.lt or 112
 #   (https://policija.lrv.lt/lt/naujienos/pranesk-apie-sukciavima/, 2026-04-23); attempts: NKSC form
 #   https://www.nksc.lt/pranesti.html or short number 1843 (https://www.nksc.lt/kontaktai.html).
-# - "On mobile web, you can also attach photos before signing in"; the + icon, then "Add photos & files"
+# - "On mobile web, you can also attach photos before signing in"
 #   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq, read 2026-12-15). The app and
 #   a computer may ask to log in; the photo is on the phone, so a computer reader does steps 3 to 6 there
-#   (end of step 2, step 3 tip). The menu line's Lithuanian words, "Pridėti nuotraukų ir failų", are from
-#   the Lithuanian message catalog chatgpt.com loads (lt.*.json, id chatgptConversations.composer.addPhotosAndFiles,
-#   read 2026-12-19); step 3 also names it by its paper clip.
+#   (end of step 2, in sight on step 3).
+# - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2):
+#   a cookie window first, „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 3,
+#   rule first-visit). The + next to the text field opens a menu of three rows: "Kamera", "Nuotraukos",
+#   "Failai" (no paper clip; "Pridėti nuotraukų" with a paper clip is the computer's menu). "Nuotraukos"
+#   attached a photo without an account.
 # - Steps 3 to 5 are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 #   the others wordless drawings (public/media/shared/ai/); real pictures are an option: capture/manual/06-letter-photo.md.
 id: 06-letter-photo
@@ -70,14 +73,16 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com**. Šalia teksto laukelio paspauskite pliuso ženklą (**+**) (1), tada **Pridėti nuotraukų ir failų** (2) – eilutę su sąvaržėle.
+      Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Telefonas gali paklausti, iš kur: pasirinkite nuotraukas, tada ką tik padarytą nuotrauką.
+      Šalia teksto laukelio paspauskite pliuso ženklą (**+**) (1), tada **Nuotraukos** (2). Pasirinkite ką tik padarytą nuotrauką.
+
+      Kompiuteryje? Šią pamoką tęskite telefone.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – atidaryto meniu eilutė su sąvaržėle.'
     tip: |
-      Kompiuteryje šios nuotraukos nėra, ji telefone. Telefono naršyklėje ją galima pridėti ir be paskyros.
+      Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. Nuotraukos dar nepadarėte? Vietoj **Nuotraukos** paspauskite **Kamera**.
 
       Galite atidaryti ir savo DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). „ChatGPT“ programėlė gali paprašyti prisijungti. Tam reikia [el. pašto adreso](lesson:01-email).
   - title: Paklauskite, ko iš jūsų norima
