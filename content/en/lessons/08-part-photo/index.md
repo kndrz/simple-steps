@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: 0798efe6a807}
+translatedFrom: {lang: lt, source: c1cd00e62441}
 order: 8
 group: work
 title: "Photo of a broken part or an error code: ask AI what it is"
@@ -19,11 +19,16 @@ uses: [ask-ai]
 # - In a phone's browser photos can be added before signing in (https://help.openai.com/en/articles/8400551, read 2026-12-15).
 # Pictures of the AI app (steps 2-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
 # Real screenshots are an option: capture/manual/08-part-photo.md. Translating: write the button names of steps 2-3 in bold, as your screen shows them.
+# - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
+#   window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (step 2, rule first-visit).
+#   The + next to the text field opens a menu of three rows: "Camera", "Photos", "Files" (step 2). On a computer
+#   the + shows a line with a paper clip (step 3 tip). Step 3 is the phone's own camera: its shutter and its
+#   confirm button differ per phone ("Use Photo" on an iPhone), so the step names them by their look.
 short:
   - Open an AI app such as ChatGPT on your phone and press the camera or the plus sign.
   - Take a sharp photo of the part, its label or the error code on the display.
   - 'Ask: “What is this? What usually goes wrong with it, and what should I check first?”'
-  - Add what you know, such as the make, the model and the year. The answer gets more exact.
+  - Add what you know, such as the brand, the model and the year. The answer gets more exact.
   - AI can be wrong. Check the part number in the catalogue before you order. For gas or electricity, follow the maker's manual.
 explain:
   image: media/shared/explain/parts-counter.svg
@@ -31,7 +36,7 @@ explain:
   lines:
     - Like putting the part on a parts shop counter.
     - The clerk has seen thousands and usually knows yours at once.
-    - Say the make, model and year, and the answer gets sharper.
+    - Say the brand, model and year, and the answer gets sharper.
     - Look-alike parts still get mixed up. Compare the number before paying.
 steps:
   - title: Prepare the part for the photo
@@ -49,41 +54,43 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**.
+      Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Next to the text field, press the plus sign **+** (1). A menu opens above the field. Press its first line, **Add photos & files**, with a paper clip (2).
+      Next to the text field, press the plus sign **+** (1), then **Camera** (2). If your phone asks to use the camera, allow it.
+
+      On a computer? Continue this lesson on your phone.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the line with a paper clip in its open menu.'
     tip: |
-      You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
+      You already have a photo? Press **Photos** instead of **Camera**. In a phone's browser you can add a photo without an account, but only a few a day for free.
 
-      In a phone's browser you can add a photo even without an account. For free you can add only a few photos a day.
+      You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
   - title: Take the photo
     kind: do
     text: |
-      You pressed the line with a paper clip (1). Now your phone asks what to use: choose the camera (2). It may also ask if the camera may be used. Allow it.
+      Take a photo of the label, the part or the display: press the big round button (1).
 
-      Take a photo of the label, the part or the display, and confirm the photo.
+      Then confirm the photo (2): usually with a check mark (✓). On an iPhone, press **Use Photo** at the bottom right.
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: 'Two phones with ChatGPT at chatgpt.com. Left: the menu over the plus sign is open, and 1 marks its first line, with a paper clip. Right: the phone''s own menu, and 2 marks the line with a camera.'
     tip: |
-      You already have a photo? Then choose the photo gallery instead of the camera.
+      The photo is not sharp? Take it again until the letters are clear.
 
-      On a computer? Take the photo with your phone and do these steps on the phone. The photo is already on the computer? A file window opens: choose it there.
+      On a computer? Take the photo with your phone and do these steps on the phone. The photo is already on the computer? Press the plus sign, then the line with a paper clip: a file window opens, choose it there.
   - title: Write your question
     kind: do
     text: |
       Under the photo, in the same field, write your question (1): **What is this? What usually goes wrong with it, and what should I check first?**
 
-      Add what you know: the make, the model, the year. For example: **Washing machine from 2018, the display shows E21.**
+      Add what you know: the brand, the model, the year. For example: **Washing machine from 2018, the display shows E21.**
 
-      Press the send key with the arrow (2).
+      Press the send button with the arrow (2).
     image:
       src: media/shared/chatgpt/phone-photo-question.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send key with the arrow (2). The microphone sign is on its left.'
-    tip: Typing is awkward? Press the microphone sign and say your question aloud.
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the photo in the text field, the question under it (1) and the round send button with the arrow (2), the microphone sign on its left.'
+    tip: Typing is hard? Press the microphone sign and say your question aloud.
   - title: Ask more
     kind: do
     text: |

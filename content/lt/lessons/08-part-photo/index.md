@@ -20,9 +20,11 @@ uses: [ask-ai]
 # - In a phone's browser photos can be added before signing in (https://help.openai.com/en/articles/8400551, read 2026-12-15).
 # Pictures of the AI app (steps 2-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
 # Real screenshots are an option: capture/manual/08-part-photo.md.
-# - Step 2's menu line in Lithuanian, "Pridėti nuotraukų ir failų": the Lithuanian message catalog chatgpt.com loads
-#   (lt.*.json, id chatgptConversations.composer.addPhotosAndFiles, read 2026-12-19). Step 3's camera menu is the
-#   phone's own and differs per phone: it is named by its look.
+# - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
+#   window first, „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 2, rule first-visit).
+#   The + next to the text field opens a menu of three rows: "Kamera", "Nuotraukos", "Failai" (step 2). On a
+#   computer the + shows "Pridėti nuotraukų" with a paper clip (step 3 tip). Step 3 is the phone's own camera:
+#   its shutter and its confirm key differ per phone, so they are named by their look.
 short:
   - Telefone atsidarykite DI programėlę, pavyzdžiui, ChatGPT, ir paspauskite fotoaparato arba pliuso ženklą.
   - Ryškiai nufotografuokite detalę, jos etiketę arba klaidos kodą ekranėlyje.
@@ -53,29 +55,31 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com**.
+      Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Šalia teksto laukelio paspauskite pliuso ženklą **+** (1). Virš laukelio atsivers meniu. Paspauskite pirmąją jo eilutę, **Pridėti nuotraukų ir failų**, su sąvaržėle (2).
+      Šalia teksto laukelio paspauskite pliuso ženklą **+** (1), tada **Kamera** (2). Jei telefonas paklaus, ar leisti naudotis kamera, leiskite.
+
+      Kompiuteryje? Šią pamoką tęskite telefone.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – atidaryto meniu eilutė su sąvaržėle.'
     tip: |
-      Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
+      Nuotrauką jau turite? Vietoj **Kamera** paspauskite **Nuotraukos**. Telefono naršyklėje nuotrauką galima pridėti ir be paskyros, bet nemokamai – tik kelias per dieną.
 
-      Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
+      Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
   - title: Nufotografuokite
     kind: do
     text: |
-      Paspaudėte eilutę su sąvaržėle (1). Dabar telefonas klausia, kuo naudotis: pasirinkite fotoaparatą (2). Jis gali dar paklausti, ar leisti naudotis fotoaparatu. Leiskite.
+      Nufotografuokite lentelę, detalę arba ekranėlį: paspauskite didelį apvalų mygtuką (1).
 
-      Nufotografuokite lentelę, detalę arba ekranėlį ir patvirtinkite nuotrauką.
+      Tada patvirtinkite nuotrauką (2): dažniausiai tai varnelė (✓). „iPhone“ telefone – mygtukas apačioje dešinėje.
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: Du telefonai su „ChatGPT“ (chatgpt.com). Kairėje virš pliuso ženklo atsidaręs meniu, 1 žymi pirmąją jo eilutę su sąvaržėle. Dešinėje – paties telefono meniu, 2 žymi eilutę su fotoaparatu.
     tip: |
-      Nuotrauką jau turite? Tada vietoj fotoaparato pasirinkite nuotraukų galeriją.
+      Nuotrauka neryški? Nufotografuokite dar kartą, kol raidės bus aiškios.
 
-      Kompiuteryje? Nufotografuokite telefonu ir šiuos žingsnius darykite telefone. Nuotrauka jau kompiuteryje? Atsivers failų langas – pasirinkite ją jame.
+      Kompiuteryje? Nufotografuokite telefonu ir šiuos žingsnius darykite telefone. Nuotrauka jau kompiuteryje? Paspauskite pliuso ženklą, tada **Pridėti nuotraukų** su sąvaržėle: atsivers failų langas, pasirinkite ją jame.
   - title: Parašykite klausimą
     kind: do
     text: |
