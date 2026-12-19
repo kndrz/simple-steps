@@ -164,6 +164,7 @@ steps:
     tip: Agentus kuriančios įmonės sako, kad visiškai nuo to apsaugoti negali.
   - title: Išjunkite
     kind: do
+    away: browser
     text: |
       Paspauskite tris taškus (1), tada nustatymus su krumpliaračiu.
 

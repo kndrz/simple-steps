@@ -88,6 +88,12 @@ describe('which steps say how to switch to the site and back', () => {
     expect(unplacedSteps([open(), { kind: 'do', text: 'Write it down.', away: 'none' }])).toEqual([]);
   });
 
+  it("away: browser is the browser's own settings, from any tab: no line, and the site part ends there", () => {
+    const settings = site({ away: 'browser' }); // a drawing of a browser's settings page
+    expect(wayBackLines([open(), site(), settings, site()])).toEqual([undefined, tab, undefined, undefined]);
+    expect(unplacedSteps([open(), settings, { kind: 'do', text: 'Press it.' }])).toEqual([]);
+  });
+
   it("away: notice stays in the site's tab with a notice of another app: both lines (only the app's outside the site's part)", () => {
     expect(wayBackLines([open(), site(), site({ away: 'notice' }), site()])).toEqual([undefined, tab, { ...tab, app: true }, tab]);
     expect(wayBackLines([here({ away: 'notice' })])).toEqual([{ app: true }]);
@@ -223,6 +229,16 @@ describe('the real lessons', () => {
               ],
         );
       }
+    });
+
+    it(`${lang}: the browser's own settings (lesson 21, switch it off) are not sent to the tab of the site opened earlier`, () => {
+      // Review of ss-tryit-2: "Do this step in the Wikipedia tab" stood over the browser's settings.
+      const l = lessons.find((x) => x.id === '21-ai-in-browser');
+      if (!l) return; // a fork without it
+      const off = l.data.steps.findIndex((s) => s.away === 'browser');
+      expect(off).toBeGreaterThan(0);
+      expect(l.data.steps.slice(0, off).some((s) => s.open !== undefined)).toBe(true);
+      expect(wayBackLines(l.data.steps)[off]).toBeUndefined();
     });
   }
 });

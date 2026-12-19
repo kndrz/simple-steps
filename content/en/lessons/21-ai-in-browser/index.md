@@ -163,6 +163,7 @@ steps:
     tip: The companies that make agents say that they cannot stop this completely.
   - title: Switch it off
     kind: do
+    away: browser
     text: |
       Press the three dots (1) at the top right, then **Settings**.
 
