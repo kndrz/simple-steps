@@ -57,7 +57,7 @@ explain:
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   step 1 tip: 'which built-in AI works in Lithuania (sources: the Google and Microsoft lists above)'
-  step 2 warning: 'Chrome in Lithuania has no AI button yet, so the learner skips the step (source: the Google list above)'
+  step 2 warning: 'Chrome in Lithuania has no AI button yet, the step says so and names Skip this step (source: the Google list above)'
 steps:
   - title: Kur naršyklėje yra DI
     kind: read
