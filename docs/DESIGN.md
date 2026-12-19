@@ -980,6 +980,44 @@ the home lessons' links in blue or in ink with a grey underline
 page's paper or on a tinted band (`--sunken`; small print on it 5.3:1,
 [look-r1-taste-footer.png](review/look-r1-taste-footer.png)).
 
+**Look-and-feel round 2 (2026-12-19):** the same shots and scale as round 1 (before = round 1's
+after). Fixed what scored under 9 and was not a matter of taste, each with a check in
+`tests/e2e/look.spec.ts` or `fold.spec.ts`; the two taste calls of round 1 were settled by the
+maintainer: the footer on a tinted band (B), home's lesson links stay blue (A).
+
+| Page | Before | After | What changed |
+|---|---|---|---|
+| Home | 8 | 9 | the ways into the lessons in one row, the two links for some visitors with icons under a thin line (IR-44, IR-46); phone menu 172 → 137px; the giant key's words take two lines, not three |
+| "Where do I start?" | 8 | 9 | phone menu, footer band |
+| A level's page, the lists, the start question | 8.5 | 9 | phone menu, footer band; on a phone "I know this, skip" reads from the left, its arrow at the end |
+| A lesson's first page | 8.5 | 9 | the giant key two lines on a phone; topic and level above the title are 48px rows |
+| A step with the Open key | 8 | 8.5 | on a laptop the words' column is wider (1.1 : 1) and the lesson's name shares a row with "Step 3 of 8": steps whose text runs under Back / Next at 1280 × 800 from 67 to 32 of 161 (27 in English); still one in five |
+| A step in the opened tab | 8.5 | 9 | the same laptop layout |
+| Try it | 7.5 | 9 | on a laptop the name and the count on one row over the practice; on a phone the heading is 25px, under the step's title (it was bigger; IR-42) |
+| End of a lesson | 7.5 | 9 | on a laptop the result left, what comes next right (no empty half, IR-48); the next lesson's key says what it is about, its minutes and steps |
+| Check yourself | 7.5 | 9 | on a laptop each picture left, its question and answers right, a thin line between questions |
+| My progress, the card | 8 | 9 | the lessons not started on one plain sheet of rows, not twenty key-shaped cards (IR-43); "Continue" reads from the left on a phone |
+| Stuck? sheet, footer | 8 | 8.5 | a band of its own; the page links two by two on every screen, none broken at 768px (IR-39); on a laptop the contact lines up with the small print (IR-47); on a phone the small print is still about 20 lines (it must be there: docs/LEGAL-CHECKLIST.md) |
+| Legal pages | 7.5 | 9 | on a laptop the text two thirds, the site's four pages beside it (the current one marked) |
+| Not found | 8 | 9 | "See all lessons" and "Where do I start?" under the home key |
+
+<img src="review/look-r2-overview.webp" alt="Before with a grey frame, after with an amber one. Top row, three pairs of phone screens in Lithuanian: home, a lesson step and the end of a lesson, after each with a shorter menu at the top; the end of the lesson also has a smaller tick and the next lesson's key with what it is about. Then four pairs of laptop screens: Check yourself, before the picture above the answers, after the picture left and the answers right; the end of a lesson, before one narrow column, after the result left and the next lesson right; a legal page, after with the site's four pages listed beside the text; a step in English, after the words' column is wider and the lesson's name and Step 2 of 8 share a row." width="800">
+
+Per page group, phone and laptop, before and after: [home](review/look-r2-home.webp),
+[lists](review/look-r2-lists.webp), [a lesson's pages](review/look-r2-lesson.webp),
+[steps](review/look-r2-steps.webp), [progress](review/look-r2-progress.webp),
+[footer, legal, not found, Stuck?](review/look-r2-pages.webp).
+
+Taste calls decided in this round (sources): the end of a lesson in two columns, the result and
+what comes next ([GOV.UK confirmation pages](https://design-system.service.gov.uk/patterns/confirmation-pages),
+[NN/g peak-end rule](https://www.nngroup.com/articles/peak-end-rule/)); legal pages two thirds
+and one third ([GOV.UK layout](https://design-system.service.gov.uk/styles/layout),
+[Baymard line length](https://baymard.com/research-articles/line-length-readability)); a picture
+beside its question, the answers still one column ([Baymard](https://baymard.com/research-articles/avoid-multi-column-forms),
+[NN/g cognitive load](https://nngroup.com/articles/4-principles-reduce-cognitive-load)); "Step 3 of
+8" stays in the words' column beside the lesson's name ([W3C multi-page forms](https://w3.org/WAI/tutorials/forms/multi-page/),
+[Baymard progress indicators](https://baymard.com/blog/progress-indicator-ui-ux)).
+
 ## Library candidates (reusable patterns from this project)
 
 - **Atkinson Hyperlegible Next** (Braille Institute, OFL-1.1, `@fontsource-variable/atkinson-hyperlegible-next` 5.3.1,
