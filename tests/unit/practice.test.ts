@@ -527,6 +527,21 @@ describe('lesson checks of practice.yaml', () => {
     expect(errors(settings('Settings', 'Save it as **My bank**.'))).toEqual([]);
   });
 
+  it('in a stay-safe or app-tour lesson, a task does not press a key a later step teaches (adding an extension before reading its reviews)', () => {
+    const step = lesson(2, { recipe: 'stay-safe' });
+    step.steps[0] = { ...step.steps[0]!, text: 'Press the extension. Under its name you see who offers it.' };
+    step.steps[1] = { ...step.steps[1]!, text: 'Press **Add to Chrome**, then read the list.' };
+    const ask = (text: string) => parsed(practice({}, { tasks: practice().try.tasks.map((t, i) => (i === 2 ? { ...t, ask: text } : t)) }));
+    const errors = (p: Practice) => issues(p, step).filter((i) => i.level === 'error');
+    expect(errors(ask('Which one does Google offer? Press **Add to Chrome** next to it.'))).toMatchObject([
+      { where: 'practice › try › task 3 › ask', message: expect.stringMatching(/\*\*Add to Chrome\*\* belongs to a later step/) },
+    ]);
+    expect(errors(ask('Which one does Google offer? Press that extension.'))).toEqual([]);
+    // A how-to practises its one task from start to end: the later steps' keys are its own.
+    const howTo = issues(ask('Which one does Google offer? Press **Add to Chrome** next to it.'), { ...step, recipe: 'how-to' });
+    expect(howTo.filter((i) => i.level === 'error')).toEqual([]);
+  });
+
   it('the screen is on a step the lesson has', () => {
     const found = issues(parsed(practice({}, { step: 3 })));
     expect(found.some((i) => i.level === 'error' && /step: 3/.test(i.message))).toBe(true);

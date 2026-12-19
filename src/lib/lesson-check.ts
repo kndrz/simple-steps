@@ -1544,7 +1544,7 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
     }
     plain('practice › try › done', t.done.text, 'block');
     goesOut('practice › try › done', t.done.text);
-    if (host && host.kind === 'do') checkPracticeLabels(t, host, add);
+    if (host?.kind === 'do') checkPracticeLabels(t, lesson, add);
     // The end hands over to the real task: "Now do it for real: in your own browser, type **chatgpt.com**."
     const targets = webAddresses(host?.text);
     const named = webAddresses(t.done.text);
@@ -1596,11 +1596,19 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
 /**
  * A label the practice names in bold is one the step itself uses: the learner presses **Settings**
  * in the practice and then **Settings** on the real screen, not a translation the step never says.
- * Checked where it matters: the name of the part a task presses, bold in its ask, and every bold
- * name of the end text (it hands over to the real step).
+ * Checked where it matters: the name of the part a task presses, bold in its ask; every bold name
+ * of the end text (it hands over to the real step); and a key a later step teaches (**Add to
+ * Chrome**, after reading the reviews), which the practice must not press ahead of its step.
  */
-function checkPracticeLabels(t: NonNullable<Practice['try']>, host: Lesson['steps'][number], add: Add) {
-  const words = [host.text ?? '', host.tip ?? ''].join('\n');
+function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, add: Add) {
+  const steps = lesson.steps;
+  if (!steps[t.step - 1]) return;
+  // A how-to practises its one task from start to end, so the steps after it are its words too;
+  // in an app tour or a stay-safe lesson the practice is its own step's task only (decision 009).
+  const own = TASK_PER_STEP.includes(lesson.recipe ?? 'how-to') ? steps.slice(t.step - 1, t.step) : steps.slice(t.step - 1);
+  const texts = (list: Lesson['steps']) => list.flatMap((s) => (s.kind === 'do' ? [s.text ?? '', s.tip ?? ''] : []));
+  const words = texts(own).join('\n');
+  const later = new Set(boldNames(texts(steps.slice(t.step - 1 + own.length))));
   const names = new Map<string, string>();
   if (t.screen === 'settings') for (const r of t.words.pages.flatMap((p) => p.rows)) names.set(r.id, r.name);
   if (t.screen === 'browser') for (const l of t.words.pages.flatMap((p) => p.links)) names.set(l.id, l.text);
@@ -1609,11 +1617,24 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, host: Lesson['step
       'error',
       'practice',
       where,
-      `**${name}** is not in the words of step ${t.step}: the practice names what the step names, in the step's own words (docs/LESSONS.md#try-it)`,
+      `**${name}** is not in the words of step ${t.step}${own.length > 1 ? ' or the steps after it' : ''}: the practice names what the step names, in the step's own words (docs/LESSONS.md#try-it)`,
     );
   for (const [i, task] of t.tasks.entries()) {
-    const name = task.do === 'tap' ? names.get(task.target) : undefined;
-    if (name && task.ask.includes(`**${name}**`) && !words.includes(name)) odd(`practice › try › task ${i + 1} › ask`, name);
+    if (task.do !== 'tap') continue;
+    const at = `practice › try › task ${i + 1} › ask`;
+    const name = names.get(task.target);
+    for (const bold of boldNames([task.ask])) {
+      if (words.includes(bold)) continue;
+      if (bold === name) odd(at, bold);
+      else if (later.has(bold)) {
+        add(
+          'error',
+          'practice',
+          at,
+          `**${bold}** belongs to a later step, not to step ${t.step}: the practice does what its own step does, in its order (docs/LESSONS.md#try-it)`,
+        );
+      }
+    }
   }
   for (const name of boldNames([t.done.text])) if (!words.includes(name)) odd('practice › try › done', name);
 }

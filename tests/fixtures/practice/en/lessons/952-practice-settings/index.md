@@ -18,7 +18,7 @@ steps:
   - title: Turn on dark mode
     kind: do
     text: |
-      Open the settings and press **Display**. Turn on **Dark mode**, untick **Show the time** and press **Save**.
+      Open the settings and press **Display**.
     image:
       src: media/shared/how-to-use/bigger.svg
       alt: A list of settings with one line marked.
@@ -27,6 +27,7 @@ steps:
     kind: do
     text: |
       Turn on **Dark mode**.
+    tip: Then untick **Show the time** and press **Save**.
     image:
       src: media/shared/how-to-use/tick.svg
       alt: A setting with a tick next to it.
