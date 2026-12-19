@@ -1,0 +1,122 @@
+# „Išbandykite čia“ 16-ajai pamokai (docs/LESSONS.md, "Try it"): 6 žingsnis, DI mokymo jungiklis.
+# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Eilutės, kurias žingsnis
+# vadina (Nuostatos, Duomenų valdymas, Tobulinti modelį visiems), – tokie pat žodžiai kaip 6 žingsnyje.
+# Kitos eilutės – panašios į tikras, bet tikslių jų užrašų niekas nepatikrino.
+try:
+  step: 6
+  screen: settings
+  words:
+    pages:
+      - id: menu
+        title: Meniu
+        rows:
+          - id: new-chat
+            name: Naujas pokalbis
+            icon: message-circle
+          - id: find
+            name: Ieškoti pokalbių
+            icon: search
+          - id: chat-potatoes
+            name: Ką pagaminti iš bulvių?
+          - id: chat-plant
+            name: Koks čia augalas?
+          - id: name
+            name: Jūsų vardas
+            icon: user
+      - id: profile
+        title: Jūsų vardas
+        rows:
+          - id: profile-style
+            name: Suasmeninimas
+            icon: palette
+          - id: settings
+            name: Nuostatos
+            icon: settings
+          - id: help
+            name: Pagalba
+            icon: book-open
+          - id: log-out
+            name: Atsijungti
+            icon: log-out
+      - id: settings-page
+        title: Nuostatos
+        rows:
+          - id: general
+            name: Bendrosios
+            icon: settings
+          - id: notifications
+            name: Pranešimai
+            icon: bell
+          - id: style
+            name: Suasmeninimas
+            icon: palette
+          - id: data
+            name: Duomenų valdymas
+            icon: database
+          - id: security
+            name: Saugumas
+            icon: lock
+          - id: account
+            name: Paskyra
+            icon: user
+      - id: data-page
+        title: Duomenų valdymas
+        rows:
+          - id: improve
+            name: Tobulinti modelį visiems
+            switch: true
+          - id: links
+            name: Bendrinamos nuorodos
+          - id: archived
+            name: Archyvuoti pokalbiai
+          - id: archive-all
+            name: Archyvuoti visus pokalbius
+          - id: delete-all
+            name: Ištrinti visus pokalbius
+          - id: export
+            name: Eksportuoti duomenis
+  tasks:
+    - do: tap
+      target: name
+      show: menu
+      ask: Paspauskite savo vardą.
+      wrong:
+        new-chat: Taip pradedamas naujas pokalbis. Nustatymai – po jūsų vardu, paskutinėje eilutėje.
+      feedback:
+        right: Atsidaro mažas meniu.
+        again: Jūsų vardas – paskutinė meniu eilutė, su žmogaus ženklu.
+        hint: Paspauskite paskutinę eilutę, **Jūsų vardas**.
+    - do: tap
+      target: settings
+      show: profile
+      ask: Paspauskite **Nuostatos**.
+      wrong:
+        profile-style: Čia nustatoma, kaip jums atsakoma. Ieškokite eilutės su krumpliaračiu, **Nuostatos**.
+      feedback:
+        right: Atsidaro nuostatos.
+        again: Ieškokite eilutės su krumpliaračiu, **Nuostatos**.
+        hint: Tai antroji eilutė, su krumpliaračiu.
+    - do: tap
+      target: data
+      show: settings-page
+      ask: Paspauskite **Duomenų valdymas**.
+      wrong:
+        style: Čia nustatoma, kaip jums atsakoma. Mokymo jungiklis – skiltyje **Duomenų valdymas**.
+        security: Čia – slaptažodis ir prisijungimas. Mokymo jungiklis – skiltyje **Duomenų valdymas**.
+      feedback:
+        right: Atsidaro duomenų valdymas. Pirmoji eilutė – jungiklis.
+        again: Ieškokite eilutės su duomenų ženklu, **Duomenų valdymas**.
+        hint: Tai ketvirtoji eilutė.
+    - do: tap
+      target: improve
+      show: data-page
+      ask: Išjunkite **Tobulinti modelį visiems**.
+      wrong:
+        delete-all: Tai ištrintų visus jūsų pokalbius, o mokymas liktų įjungtas. Ieškokite eilutės su jungikliu.
+        archive-all: Archyvavimas pokalbius tik paslepia. Mokymą išjungia jungiklis pirmojoje eilutėje.
+      feedback:
+        right: Jungiklis išjungtas. Pokalbiai lieka, bet DI iš jų nebesimoko.
+        again: Mokymą išjungia jungiklis pirmojoje eilutėje.
+        hint: Paspauskite pirmąją eilutę, **Tobulinti modelį visiems**.
+  done:
+    text: 'Pratime mokymas išjungtas. Dabar tikrai, „ChatGPT“ skirtuke: paspauskite savo vardą, **Nuostatos**, **Duomenų valdymas**. Tada išjunkite **Tobulinti modelį visiems**.'
