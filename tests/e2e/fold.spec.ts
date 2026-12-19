@@ -97,6 +97,7 @@ async function measure(page: Page, path: string) {
       picture: box([...document.querySelectorAll('.player-media :is(img, video, .crop)')].find((el) => el.getClientRects().length) ?? null),
       zoom: box(document.querySelector('.player-media .zoom-hint')),
       text: firstLine(document.querySelector('.player-body .step-text')),
+      textBox: box(document.querySelector('.player-body .step-text')),
       task: tryBlock ? firstLine(tryBlock.querySelector('[data-try-ask]')) : null,
       screen: tryBlock ? box(tryBlock.querySelector('[data-try-screen]')) : null,
       tick: box(document.querySelector('[data-did-it]')),
@@ -198,7 +199,7 @@ for (const { iphone, ...size } of PHONES) {
  * A laptop (1280 × 800): the picture left, the words right, Back / Next at the foot of the words
  * (docs/DESIGN.md, "Wide screens"). The title and the first line of the step's text stand above
  * Back / Next on every step, in every language; with the come-back card, its title (then the text
- * once it is closed).
+ * once it is closed). And on most steps (at least 70%) the whole text stands above them.
  */
 for (const l of locales) {
   test(`laptop 1280x800, ${l}: the title and the first line of the text above Back / Next`, async ({ page }, info) => {
@@ -207,12 +208,14 @@ for (const l of locales) {
     test.setTimeout(timeFor(paths.length + paths.filter(hasCard).length));
     await page.setViewportSize({ width: 1280, height: 800 });
     const misses: string[] = [];
+    const runsUnder: string[] = [];
     for (const path of paths) {
       for (const closed of hasCard(path) ? [false, true] : [false]) {
         if (closed) await page.evaluate((key) => localStorage.setItem(key, 'closed'), cardKey);
         const m = await measure(page, path);
         const keys = m.nav.top;
         const where = `${path}${closed ? ' [card closed]' : ''}`;
+        if (!m.card && m.textBox && m.textBox.bottom > keys + 4) runsUnder.push(`${where} by ${m.textBox.bottom - keys}px`);
         if (m.h1.top < 0 || m.h1.bottom > keys) misses.push(`${where}: title at ${m.h1.top}-${m.h1.bottom} (keys at ${keys})`);
         const first = m.card ? m.cardTitle : m.text;
         const what = m.card ? "the come-back card's title" : 'the first line of the text';
@@ -221,6 +224,11 @@ for (const l of locales) {
       }
     }
     expect(misses).toEqual([]);
+    // The whole text above the keys on most steps (look round 2: 67 of 161 ran under them, then 32
+    // in Lithuanian, 27 in English). A long step may scroll; most must not.
+    expect(runsUnder.length, `steps whose text runs under Back / Next:\n${runsUnder.join('\n')}`).toBeLessThanOrEqual(
+      Math.ceil(paths.length * 0.3),
+    );
   });
 }
 

@@ -340,7 +340,10 @@ forks should read **Changed** and **Removed** before pulling).
   yourself" on a laptop: each question's picture left, its answers right. The legal and info
   pages on a laptop: the text left, the site's four pages beside it ("About this website", the
   current one marked). New string `footer.aboutSite` (also the footer list's name for screen
-  readers, which said "Who runs this site"); forks: translate it. New checks: `tests/e2e/look.spec.ts`. Scores
+  readers, which said "Who runs this site"); forks: translate it. A step on a laptop: the words'
+  column is wider (picture : words 1.1 : 1, was 1.3 : 1), the lesson's name and "Step 3 of 8"
+  share a row above the stones and the top keys sit closer, so at 1280 × 800 the whole text of 32
+  steps (was 67 of 161) runs under Back / Next, 27 in English; `fold.spec` keeps it under 30%. New checks: `tests/e2e/look.spec.ts`. Scores
   and before/after boards: `docs/DESIGN.md` › "Look-and-feel round 2".
 - **Look-and-feel round 1 (a normal, modern site for adults of about 40 to 60).** The footer on
   every page: the language and the page links left, the contact right, the small print last under

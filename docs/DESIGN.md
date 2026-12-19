@@ -349,11 +349,14 @@ word next to them is the name.
   plain section at the end of the page.
 - A step whose idea needs a comparison (`explain:` on the step) has a plain key under its text,
   "Explain it simply". It opens the same sheet as on the lesson's first page (below).
-- Wide screens: picture left, words and keys right, so a step fits without scrolling. A Try it step
-  has its title across the top, the practice screen under it on the left. The title beside the
-  picture is 36px, not a page title's 48px: on a 1280 × 800 laptop every step's title and the first
-  line of its text stand above Back / Next, in every language (`tests/e2e/fold.spec.ts`); tips and
-  the tick may follow under them.
+- Wide screens: picture left, words and keys right (1.1 : 1), so a step fits without scrolling. A
+  Try it step has its title across the top, the practice screen under it on the left. Beside a
+  picture the lesson's name and "Step 3 of 8" share one row (name left, count right) with the stones
+  under them across the column, like a stepper's head, and the two top keys sit closer to the step.
+  The title beside the picture is 36px, not a page title's 48px: on a 1280 × 800 laptop every
+  step's title and the first line of its text stand above Back / Next, in every language, and on at
+  least 70% of the steps the whole text does (`tests/e2e/fold.spec.ts`; round 2: 67 of 161 steps
+  ran under the keys, now 32 in Lithuanian, 27 in English); tips and the tick may follow under them.
 
 - The stones show what the learner did, not where they are: a tick only on a step they ticked, a
   full grey stone on one they read or skipped, an empty one on a step they never opened (lesson 0

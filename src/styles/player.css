@@ -1101,15 +1101,49 @@ html.has-bottom-keys {
     width: auto;
     min-width: 20rem;
   }
+  /* The two top keys closer to the step: the step's words get the room (tests/e2e/fold.spec.ts). */
+  .player-bar {
+    padding-top: calc(var(--s-2) + var(--safe-top));
+    padding-bottom: var(--s-1);
+  }
+  /* The words' column a little wider than before (1.3 : 1), so long steps run under Back / Next
+     less often: at 1280 × 800, 67 of 161 steps had text under the keys, now 32 (round 2). */
   .player.has-media {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     grid-template-areas:
       'media head'
       'media body'
       'media nav';
     max-width: none;
-    padding-top: var(--s-4);
+    padding-top: var(--s-2);
+  }
+  /* Beside a picture the lesson's name and "Step 3 of 8" share one row, the name left and the
+     count right, the stones under them across the column, like a stepper's head. "Step 3 of 8"
+     still stands above the stones. A Try it step keeps them stacked over its practice screen. */
+  .player.has-media:not(.has-try) .player-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--s-4);
+    align-items: baseline;
+  }
+  .player.has-media:not(.has-try) .player-head > * {
+    grid-column: 1 / -1;
+  }
+  .player.has-media:not(.has-try) .player-head > .lesson-name {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .player.has-media:not(.has-try) .step-progress {
+    display: contents;
+  }
+  .player.has-media:not(.has-try) .step-count {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .player.has-media:not(.has-try) .player-head .stones {
+    grid-column: 1 / -1;
+    margin: var(--s-2) 0 var(--s-3);
   }
   /* The title in the narrow column beside a picture: the phone's size, not the page title's, so a
      two-line title does not push the step's words under Back / Next on a laptop (tests/e2e/look.spec.ts). */
