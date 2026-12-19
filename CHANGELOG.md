@@ -328,6 +328,9 @@ forks should read **Changed** and **Removed** before pulling).
   (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
 ### Changed
+- **Look-and-feel round 2.** The footer stands on a band of its own (`--sunken`, under a thin
+  line), so the end of the page shows at a glance. New checks: `tests/e2e/look.spec.ts`. Scores
+  and before/after boards: `docs/DESIGN.md` › "Look-and-feel round 2".
 - **Look-and-feel round 1 (a normal, modern site for adults of about 40 to 60).** The footer on
   every page: the language and the page links left, the contact right, the small print last under
   a thin line, in two columns on a laptop; the page links two by two on a phone. Home lists each

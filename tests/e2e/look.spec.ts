@@ -19,12 +19,17 @@ async function box(page: Page, selector: string) {
   return b;
 }
 
-test('footer: on a wide screen the links left, the contact right, the small print in two columns; on a phone the page links two by two', async ({
+test('footer: a band of its own; on a wide screen the links left, the contact right, the small print in two columns; on a phone the page links two by two', async ({
   page,
 }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   await page.setViewportSize(LAPTOP);
   await page.goto('');
+  // A band of its own: the footer's fill is not the page's.
+  const fills = await page.evaluate(() =>
+    [document.body, document.querySelector('.site-footer')!].map((el) => getComputedStyle(el).backgroundColor),
+  );
+  expect(fills[1], 'the footer stands on a band of its own').not.toBe(fills[0]);
   const nav = await box(page, '.footer-nav');
   const contact = await box(page, '.footer-contact');
   expect(contact.x, 'the contact stands right of the links').toBeGreaterThanOrEqual(nav.x + nav.width);

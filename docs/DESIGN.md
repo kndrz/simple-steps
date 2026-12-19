@@ -68,7 +68,7 @@ Light is the first theme; dark follows `prefers-color-scheme` (no switch to find
 |---|---|---|---|
 | `--paper` | sand-2 | sand-1 | the page |
 | `--card` | sand-1 | sand-3 | keys, cards, dialogs |
-| `--sunken` | sand-3 | sand-2 | picture frame, hollow stones |
+| `--sunken` | sand-3 | sand-2 | picture frame, hollow stones, the footer's band |
 | `--ink` | sand-12 | sand-12 | all text |
 | `--ink-soft` | sand-11 | sand-11 | small secondary lines only (lesson name, minutes, hints) |
 | `--key-line` | sand-12 | sand-11 | outline + bottom edge of keys |
@@ -469,7 +469,9 @@ do is finished at its end). The lists and "Continue" still treat the end as the 
 at 360px. **Not found:** a wrong address answers in the language of the address (`/en/…` in
 English), its menu and footer too.
 
-**Footer** (every page but the player): the language and the four page links (privacy, terms,
+**Footer** (every page but the player): a band of its own in `--sunken` under a thin line, so the
+end of the page is seen at a glance, on a short page too (small print on it 5.3:1 light, 8.4:1
+dark). The language and the four page links (privacy, terms,
 accessibility, who runs the site) left, the contact with its Copy key right (from 768px); then,
 under a thin line, the small print: "not affiliated" and the trademarks, the licences and the
 link to the font, icon and colour licences, side by side from 992px. On a phone the page links
