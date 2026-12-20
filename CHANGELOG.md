@@ -751,6 +751,12 @@ forks should read **Changed** and **Removed** before pulling).
     Internet gets its own **Show me how** (the square at the bottom). New strings
     `wayBack.tab|site|app.iphoneOther`, `wayBack.how.iphoneOther`, `wayBack.how.androidSamsung`;
     forks: translate them. Real-phone checks for these browsers in docs/USER-TESTING.md.
+    Second review: lesson 0's iPhone step itself still taught Safari's ⋯, All Tabs and "press
+    Safari" under the right hint. A step can now carry a version for a browser (`browsers:`
+    with `iphoneOther` or `androidSamsung`: its own text, picture and tip, docs/LESSONS.md "One
+    lesson, several devices"), shown by the browser's name for itself; lesson 0's iPhone step has
+    one for Chrome, Firefox and Edge (the square with a number at the bottom, then the lesson's
+    tab; new drawing `media/shared/how-to-use/new-tab-iphone-other.svg`). Forks: translate it.
   - **AI lessons let private details through** (finding 2): lesson 6 asked for a whole bank or
     insurance letter with three numbers covered; lessons 10 and 12 pasted a message into the AI
     app and only then deleted names in its field. Now lessons 6 and 11 cover the name, address, ID

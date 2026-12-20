@@ -130,6 +130,23 @@ steps:
       Tokį mygtuką rasite daugelyje pamokų. Apačioje dešinėje vietoj **⋯** du kvadratėliai? Paspauskite juos, tada šios pamokos skirtuką. Telefoną laikote gulsčiai? Skirtukai yra eilutėje viršuje: paspauskite reikiamą.
 
       Atsivėrė programėlė, ne „Safari“? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite „Safari“ (5). Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
+    # „Chrome“, „Firefox“ ir „Edge“ „iPhone“ telefone (src/lib/open-link.ts › BROWSER_WAYS): skirtukų mygtukas,
+    # kvadratėlis su skaičiumi, yra apačioje.
+    browsers:
+      iphoneOther:
+        text: |
+          Mygtukas **Atidaryti lt.wikipedia.org** atveria svetainę naujame skirtuke, o ši pamoka lieka atverta.
+
+          Norėdami grįžti, paspauskite kvadratėlį su skaičiumi apačioje (1), tada šios pamokos skirtuką (2). Į svetainę pereisite paspaudę jos skirtuką (3).
+
+          Pabandykite: paspauskite mygtuką ir grįžkite čia.
+        image:
+          src: media/shared/how-to-use/new-tab-iphone-other.svg
+          alt: 'Trys „iPhone“ telefonai. 1: apibrėžtas kvadratėlis su skaičiumi apatinėje juostoje. 2 ir 3: atverti skirtukai, apibrėžti pamokos ir svetainės. 4: programėlių sąrašas.'
+        tip: |
+          Tokį mygtuką rasite daugelyje pamokų. Telefoną laikote gulsčiai? Kvadratėlis su skaičiumi yra juostoje viršuje.
+
+          Atsivėrė programėlė, ne naršyklė? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite savo naršyklę (4). Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
   - title: Pereikite tarp pamokos ir svetainės
     kind: do
     only: [windows, mac, chromebook]

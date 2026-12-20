@@ -341,6 +341,67 @@ test("Chrome, Firefox and Edge on an iPhone, Samsung Internet: each browser's ow
   }
 });
 
+test("a step written for a browser too (lesson 0's iPhone step): Chrome, Firefox and Edge read their own words, picture and tip, Safari its own", async ({
+  browser,
+}, info) => {
+  // Review 2026-12-20, second round: the hint showed Chrome's square with a number, but the step still
+  // taught Safari's ⋯, All Tabs and "press Safari".
+  test.skip(info.project.name !== 'phone', 'one run: each browser has its own context here');
+  const pages = builtPages().filter((p) => ownLanguage(p) && p.endsWith('/') && html(p).includes('data-step-way='));
+  expect(pages.length, 'a step with versions for a browser (lesson 0, iPhone)').toBeGreaterThan(0);
+  // "All Tabs" as the language writes it, in quotes: “All Tabs”, „Visi skirtukai“.
+  const allTabs = t('wayBack.how.iphone.2').match(/[„“"]([^„“”"]+)[“”"]/)?.[1] ?? '';
+  expect(allTabs).not.toBe('');
+  for (const path of pages) {
+    const family = html(path).match(/data-step-way="\w+" data-family="(\w+)"/)?.[1] as keyof typeof agents;
+    const own = (way: string) => html(path).includes(`data-step-way="${way}"`);
+    const cases: [string, string, string][] = [
+      [`${family}'s usual browser`, agents[family], family],
+      ...Object.entries(browserAgents)
+        .filter(([way]) => familyOfWay(way as BrowserWay) === family)
+        .flatMap(([way, named]) =>
+          Object.entries(named).map(([name, ua]): [string, string, string] => [name, ua, own(way) ? way : family]),
+        ),
+    ];
+    for (const [who, userAgent, way] of cases) {
+      const context = await browser.newContext({ userAgent, viewport: { width: 375, height: 667 } });
+      const page = await context.newPage();
+      await page.goto(path);
+      await openExtra(page);
+      // Every part with versions shows this browser's, and only it.
+      const shown = await page
+        .locator('[data-step-way]')
+        .evaluateAll((els) =>
+          els
+            .filter((el) => !(el as HTMLElement).hidden && [...el.children].some((c) => c.getClientRects().length))
+            .map((el) => (el as HTMLElement).dataset.stepWay),
+        );
+      expect(shown.length, `${who} on ${path}`).toBeGreaterThan(0);
+      expect(new Set(shown), `${who} on ${path}`).toEqual(new Set([way]));
+      const words = `${await page.locator('.step-text').innerText()}\n${await page.locator('[data-step-extra]').innerText()}`;
+      if (way !== family) {
+        // Chrome, Firefox or Edge: no ⋯, no All Tabs, no Safari; its own drawing.
+        for (const w of ['⋯', allTabs, 'Safari']) expect(words, `${who} on ${path}`).not.toContain(w);
+        await expect(page.locator('.player-media img:visible, .player-media svg.crop:visible').first(), who).toBeVisible();
+        expect(await page.locator('.player-media [data-step-way]:not([hidden]) a[data-zoom]').getAttribute('href'), who).toContain(
+          'new-tab-iphone-other',
+        );
+      } else expect(words, `${who} on ${path}`).toContain(allTabs);
+      await context.close();
+    }
+  }
+  // Without JavaScript (and on the print sheet): the step's own.
+  const context = await browser.newContext({ javaScriptEnabled: false, userAgent: browserAgents.iphoneOther!.Chrome });
+  const page = await context.newPage();
+  await page.goto(pages[0]!);
+  const family = html(pages[0]!).match(/data-step-way="\w+" data-family="(\w+)"/)?.[1];
+  const shown = await page
+    .locator('[data-step-way]')
+    .evaluateAll((els) => els.filter((el) => !(el as HTMLElement).hidden).map((el) => (el as HTMLElement).dataset.stepWay));
+  expect(new Set(shown)).toEqual(new Set([family]));
+  await context.close();
+});
+
 /** Finish the step's practice, the way a learner does. */
 async function finishPractice(page: Page) {
   await ready(page);

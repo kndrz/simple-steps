@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "1b221896265a"}
+translatedFrom: {lang: lt, source: "00feecf25090"}
 order: 0
 group: internet
 title: How this website works
@@ -131,6 +131,23 @@ steps:
       Many lessons have a button like this. Two squares at the bottom right instead of **⋯**? Press them, then this lesson's tab. Phone on its side? The tabs are in a row at the top: press the one you need.
 
       Did an app open, not Safari? Swipe up from the bottom edge, hold, then press Safari (5). A round button under the screen? Press it twice for the list of apps.
+    # Chrome, Firefox and Edge on an iPhone (src/lib/open-link.ts › BROWSER_WAYS): their tabs key, a square
+    # with a number, is at the bottom ("Switch tabs" in Chrome: https://support.google.com/chrome/answer/2391819?co=GENIE.Platform%3DiOS).
+    browsers:
+      iphoneOther:
+        text: |
+          The **Open wikipedia.org** button opens the website in a new tab, and this lesson stays open.
+
+          To come back, press the square with a number at the bottom (1), then this lesson's tab (2). To go to the website, press its tab (3).
+
+          Try it: press the button and come back here.
+        image:
+          src: media/shared/how-to-use/new-tab-iphone-other.svg
+          alt: 'Three iPhones. 1: the square with a number in the bar at the bottom ringed. 2 and 3: the open tabs, the lesson''s and the website''s, each ringed. 4: the list of apps.'
+        tip: |
+          Many lessons have a button like this. Phone on its side? The square with a number is in the bar at the top.
+
+          Did an app open, not your browser? Swipe up from the bottom edge, hold, then press your browser (4). A round button under the screen? Press it twice for the list of apps.
   - title: Switch between the lesson and the website
     kind: do
     only: [windows, mac, chromebook]
