@@ -8,6 +8,25 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **A fork's pictures of this website are its own (review 2026-12-20, finding 13).** The pictures
+  of this site (lesson 0's tour, lesson 2's login) never show its name or logo: the capture hides
+  the header's (`[data-brand]`), so the Spanish fork's tour no longer says "Simple Steps". Where a
+  picture must show the name (the login email), the capture keeps it in `capture/site-words.json`,
+  and the gate fails on a site with another name that shows that picture ("run npm run capture …").
+  The check of lesson 0's pictures (`capture-fresh.spec.ts`) now reads the language each page shows
+  its pictures in: a lesson not translated yet shows the English pictures, checked against the
+  English pages, not the copies `new-locale` left in `public/media/es/`. Its fingerprint of home
+  now covers the header's words and the featured lesson too, and leaves out the base path. The fork
+  test runs both checks on the Spanish fork. Forks: nothing to do; a fork that turns on saving
+  progress retakes lesson 2's pictures (`npm run capture -- --lesson 02-save-progress --lang <code>`).
+- **Any language, any alphabet (review 2026-12-20, finding 16).** One rule for language codes
+  (`src/lib/locale-code.ts`, BCP 47 in its standard form) in the config, the lesson stamps, setup and
+  every tool: `es-419`, `zh-Hant` and `sr-Latn` work, `pt-br` is refused with "written pt-BR". The
+  card's word code keeps words in any alphabet on both ends (Greek, Cyrillic, Korean, Hindi …; before,
+  a Greek code came out as nothing): a new backend migration lets the server keep such codes.
+  `content/<lang>/words.txt` may be in any alphabet (small letters; 1 to 10 characters in a script
+  without capitals). A unit test makes a Greek fork from the English template. Forks with a backend:
+  rebuild and restart it with the site.
 - **Both ways between the tabs (review round 6).** The learner reads a step here and does it on
   the site, so every step that goes on in the tab the Open key opened now starts with both ways,
   with the site's name: "**Switch to the Google tab:** press ⧉ and choose it. Come back the same
@@ -361,6 +380,22 @@ forks should read **Changed** and **Removed** before pulling).
   (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
 ### Changed
+- **The gate runs REUSE and zizmor, in the image (review 2026-12-20, finding 18).** They ran
+  beside it in CI through `pipx`, their dependencies unpinned. Now the Containerfile installs them
+  from `scripts/python/requirements.txt` (every package pinned with its hashes, wheels only), and
+  `npm run gate` runs `check:licenses` (`reuse lint`) and `check:workflows` (`zizmor`); on a bare
+  machine without them they say they skipped. Dependabot proposes their updates.
+- **The privacy notice says how long the host keeps its logs, or by which criteria (review
+  2026-12-20, finding 15).** GitHub Pages logs visitors' IP addresses for security and names no
+  period; the notice (lt, en) now gives its criteria (security, legal obligations, disputes, GDPR
+  Art. 13(2)(a)). `docs/LEGAL-CHECKLIST.md` and `docs/ROPA.md` name the host the site really has
+  (GitHub Pages, USA, EU-U.S. Data Privacy Framework) with GitHub's own words and links, instead of
+  an EU host with 90-day logs. Forks: with `logRetentionDays: 0`, check that your host's notice
+  gives such criteria; translate the new "How long" sentence.
+- **README and CURRICULUM say what the site has (review 2026-12-20, finding 17).** "23 lessons
+  written, 22 on the site" (lesson 2 needs `features.emailCodeLogin`), and practice (Try it, Check
+  yourself) is no longer "planned". `tests/unit/doc-numbers.test.ts` counts both with the site's
+  switches, and fails while CURRICULUM calls a part planned that lessons already have.
 - **Look-and-feel round 2.** The footer stands on a band of its own (`--sunken`, under a thin
   line), so the end of the page shows at a glance. Home: the ways into the lessons in one row ("See
   all lessons" with "Where do I start?" and "Lessons by level" beside it); the links for some
