@@ -66,7 +66,7 @@ level: confident
 ai-stage: ask
 teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
-reviewed: 2026-12-14
+reviewed: 2026-12-20
 short:
   - Copilot is an AI app from the company Microsoft. Asking by typing is free. Press **Open copilot.com** below. A strip about cookies? Press **Reject**.
   - It may answer without signing in, or ask you to sign in first. A free Microsoft account saves your chats and adds voice.
@@ -98,13 +98,14 @@ steps:
     kind: do
     away: notice
     text: |
-      Press **Sign in**. On a phone, **Sign in** may be the round button at the top right.
+      Press **Sign in**; on a phone it may be the round button at the top right. None there? You are signed in: go on to step 3.
 
-      On Microsoft's page **Sign in**, type the email address you use for Windows or Outlook, then press **Next**. Then your password, or a code from your mail. No account? Press **Create one!**
+      On Microsoft's page **Sign in**, type your Windows or Outlook email address, then press **Next**. Then your password, or a code from your mail. No account? Press **Create one!**
     image:
       src: third-party/en/19-copilot/2.webp
       alt: Microsoft's page Sign in. The field for an email address is circled. Under it, an arrow points at the link Create one!
       marked: [Create one!]
+      unmarked: {Sign in: earlier, Next: shown}
       credit: Microsoft is a trademark of the Microsoft group of companies.
     tip: 'Without signing in, Copilot can answer simple questions, but nothing is saved. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that offer.'
   - title: Ask your first question
@@ -129,6 +130,7 @@ steps:
       src: media/shared/copilot/voice.svg
       alt: The Copilot page. At the right end of the text field, the microphone button is circled.
       marked: [microphone]
+      unmarked: {X: later}
     tip: During the conversation, another microphone button mutes you until you press it again. A voice conversation has a time limit and can end by itself. Typing still works.
   - title: Ask about a photo
     kind: do
@@ -153,22 +155,23 @@ steps:
       src: media/shared/copilot/settings.svg
       alt: The settings of Copilot. The number 1 marks the section with a person sign. The number 2 marks two switches, still on and circled together.
       marked: [Personalization, Saved memories, Allow ads personalization]
+      unmarked: {Settings: earlier}
     tip: |
       **Saved memories** are the details Copilot keeps about you. **Allow ads personalization** lets ads use your chats. There is no training switch: Microsoft says chats in the new Copilot app do not train its AI models. **Settings** is the line with a gear.
 
       Want to delete what is already saved too? Press **Manage**, then **Delete all memories**. It cannot be undone.
 
       No **Personalization**? Then your Copilot is the older one: open **Privacy** in the profile menu. There, switch off **Training on conversation activity** and **Training on voice conversations**.
-  - title: For private matters, ask, then delete
+  - title: 'Practise: ask, then delete'
     kind: do
     text: |
-      Copilot has no temporary chat. Ask your private question as in step 3: write it and press the button with an arrow.
+      Copilot has no temporary chat. Ask a made-up question as in step 3. For example: “What can I cook with rice and two eggs?” Then press the button with an arrow.
 
       Once you have the answer, delete that chat: that is step 8.
     image:
       src: media/shared/copilot/send.svg
       alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
-    tip: Switched off **Saved memories** in step 6? Then Copilot keeps nothing about you from this chat.
+    tip: Copilot keeps your chats, so that you can come back to them, until you delete them.
   - title: Delete chats you no longer need
     kind: do
     text: |
@@ -179,7 +182,8 @@ steps:
       src: media/shared/copilot/delete.svg
       alt: The list of chats in the side menu of Copilot. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.
       marked: [More, Delete]
-    tip: 'All chats at once: open [account.microsoft.com/privacy](https://account.microsoft.com/privacy) and sign in. Find **Copilot**. Under **Copilot apps**, and again under **Copilot in Microsoft 365 apps**, press **Delete all activity history**, then **Clear**.'
+      unmarked: {Chats: earlier}
+    tip: 'All chats of this app at once: open [account.microsoft.com/privacy](https://account.microsoft.com/privacy) and sign in. Find **Copilot**. Under **Copilot apps**, press **Delete all activity history**, then **Clear**. Leave **Copilot in Microsoft 365 apps** alone: it holds what Copilot did in Word, Excel and other apps.'
 ---
 Copilot is one of several AI apps. This lesson takes you from opening it to deleting your chats.
 
