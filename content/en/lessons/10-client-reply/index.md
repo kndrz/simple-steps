@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "6c02390e0440"}
+translatedFrom: {lang: lt, source: "1e0cba4ce981"}
 order: 10
 group: work
 title: Reply to a client politely and fast

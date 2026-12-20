@@ -1,7 +1,7 @@
 ---
 id: 09-quote-invoice
 status: published
-translatedFrom: {lang: lt, source: "74f780b64d30"}
+translatedFrom: {lang: lt, source: "010141dbb4ce"}
 countryChecked: [short 5, step 7 tip]
 order: 9
 group: work
