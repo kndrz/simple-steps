@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: "773d59479211"}
+translatedFrom: {lang: lt, source: "ffaef64ffdb8"}
 order: 8
 group: work
 title: "Photo of a broken part or an error code: ask AI what it is"
@@ -66,15 +66,17 @@ steps:
       You already have a photo? Press **Photos** instead of **Camera**. In a phone's browser you can add a photo without an account, but only a few a day for free.
 
       You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
+
+      On a computer? To find your place on the phone, open this website there the way you opened it here. Press **Lessons**, open this lesson and go on to step 2.
   - title: Take the photo
     kind: do
     text: |
       Take a photo of the label, the part or the display: press the big round button (1).
 
-      Then confirm the photo (2): usually with a check mark (✓). On an iPhone, press **Use Photo** at the bottom right.
+      Then confirm the photo: usually with the check mark (✓) (2). On an iPhone, press **Use Photo** (3) at the bottom right.
     image:
       src: media/shared/chatgpt/phone-camera.svg
-      alt: 'Two phones. Left: the camera points at a label, 1 marks the big round button. Right: the photo just taken, 2 marks the check mark.'
+      alt: 'Three phones. Left: a camera aimed at a label, 1 marks the big round button. Middle: the photo taken, 2 marks the check mark. Right, set apart: an iPhone, 3 marks the button at the bottom right.'
     tip: |
       The photo is not sharp? Take it again until the letters are clear.
 

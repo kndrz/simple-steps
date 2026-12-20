@@ -67,15 +67,17 @@ steps:
       Nuotrauką jau turite? Vietoj **Kamera** paspauskite **Nuotraukos**. Telefono naršyklėje nuotrauką galima pridėti ir be paskyros, bet nemokamai – tik kelias per dieną.
 
       Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
+
+      Kompiuteryje? Savo vietą telefone rasite taip: atsidarykite šią svetainę taip pat, kaip čia. Paspauskite **Pamokos**, atverkite šią pamoką ir eikite į 2 žingsnį.
   - title: Nufotografuokite
     kind: do
     text: |
       Nufotografuokite lentelę, detalę arba ekranėlį: paspauskite didelį apvalų mygtuką (1).
 
-      Tada patvirtinkite nuotrauką (2): dažniausiai tai varnelė (✓). „iPhone“ telefone – mygtukas apačioje dešinėje.
+      Tada patvirtinkite nuotrauką: dažniausiai varnele (✓) (2). „iPhone“ telefone – mygtuku apačioje dešinėje (3).
     image:
       src: media/shared/chatgpt/phone-camera.svg
-      alt: Du telefonai. Kairėje – kamera nukreipta į lentelę, 1 žymi didelį apvalų mygtuką. Dešinėje – padaryta nuotrauka, 2 žymi varnelę.
+      alt: Trys telefonai. Kairėje – kamera prieš lentelę, 1 žymi didelį apvalų mygtuką. Viduryje – nuotrauka, 2 žymi varnelę. Dešinėje, atskirtas – „iPhone“, 3 žymi mygtuką apačioje dešinėje.
     tip: |
       Nuotrauka neryški? Nufotografuokite dar kartą, kol raidės bus aiškios.
 
