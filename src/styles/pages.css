@@ -357,6 +357,44 @@
 .where h1 {
   max-width: 30em;
 }
+/* Phones: the question and its first answer on the first screen, the first iPhone SE's (320 × 568)
+   included (look round 3; tests/e2e/look.spec.ts): the name and "Question 1 of 6" share a row, the
+   question has a step title's size, the answers are a little lower, and the first question's "a
+   few questions, nothing is saved" follows the answers, a note before "Skip the questions". */
+@media (max-width: 33.99em) {
+  .where {
+    display: flex;
+    flex-direction: column;
+  }
+  .where-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: var(--s-3);
+    margin-bottom: var(--s-2);
+  }
+  .where h1 {
+    font-size: clamp(1.45rem, 1.1rem + 1.6vw, 2.4rem);
+  }
+  .where .choices {
+    gap: var(--s-3);
+    margin: var(--s-4) 0;
+  }
+  .where .choice {
+    min-height: 5rem;
+    padding: var(--s-3) var(--s-4);
+  }
+  .where .lead {
+    order: 1;
+    margin: 0;
+    font-size: var(--t-body);
+  }
+  .where .start-skip {
+    order: 2;
+    margin-top: var(--s-5);
+  }
+}
 
 /* ---- The levels: the ladder, one card per level, then the AI ladder ---- */
 /* The everyday word for someone on this rung ("Complete beginner"): under the name, quieter than it. */
