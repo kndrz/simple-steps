@@ -9,9 +9,10 @@
  *      from the English template, npm run setup with Lucía's answers), and nothing else. Then the
  *      fork's own checks: lessons:check, i18n:status --strict, the unit tests and a public build, and
  *      that build: Spanish at the root, English under /en/, every lesson in English marked "not
- *      translated yet", Lithuanian kept in the tree but not built; and two of the gate's browser
- *      tests on it (text twice as big, the first screen on the smallest phone), since only a new fork
- *      shows that note on every lesson.
+ *      translated yet", Lithuanian kept in the tree but not built; and four of the gate's browser
+ *      tests on it (text twice as big, the first screen on the smallest phone, since only a new fork
+ *      shows that note on every lesson; and the pictures of this website: lesson 0's against the
+ *      pages in the language they show, none with upstream's name).
  *   2. on the same copy, the rest of the doc: every ```sh fork-option block (GitHub Pages without a
  *      domain, Lithuanian deleted), then the translator's work that "After the 10 minutes" describes
  *      in words (translate UI strings, publish every lesson and page but one of each, rewrite each
@@ -205,12 +206,14 @@ function build(name, extraEnv = {}) {
 
 /**
  * Screens only a new fork has: every lesson "not translated yet", a note in every list and on every
- * step, which upstream's own pages never show. Two checks of the gate's browser tests (tests/e2e),
- * on the fork's build: text twice as big cuts nothing off, and the first screen of every step on the
- * smallest phone keeps its title, picture and first line above Back / Next.
+ * step, which upstream's own pages never show. Four checks of the gate's browser tests (tests/e2e),
+ * on the fork's build: text twice as big cuts nothing off; the first screen of every step on the
+ * smallest phone keeps its title, picture and first line above Back / Next; and the pictures of
+ * this website: lesson 0's match the pages as the fork builds them (in the language each page
+ * actually shows), and none shows upstream's name (desktop only, they skip themselves on the phone).
  */
 function layout(when) {
-  const grep = `text twice as big: nothing is cut off|phone 320x568, ${lang}: `;
+  const grep = `text twice as big: nothing is cut off|phone 320x568, ${lang}: |lesson 0 pictures: taken from the pages as they are built now|pictures that show a site's name show this site's`;
   try {
     execFileSync(
       process.execPath,
@@ -220,7 +223,7 @@ function layout(when) {
   } catch (e) {
     fail(`layout (${when}) fails in the fork (browser tests "${grep}"; they need Playwright's browsers):\n${tail(e, 60)}`);
   }
-  console.log(`fork-test:   layout: text twice as big, first screen on a 320x568 phone (${when})  ok`);
+  console.log(`fork-test:   layout: text twice as big, first screen on a 320x568 phone, lesson 0's pictures (${when})  ok`);
 }
 
 const problems = [];

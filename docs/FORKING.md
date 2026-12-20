@@ -10,8 +10,9 @@ domain `pasosfaciles.es`. She keeps English as a second language.
 This page is a script too: `npm run fork-test` runs every command block of steps 2 and 3 below
 as written (and the optional ones), with Lucía's values, in a clean copy of the repository, and
 nothing else. Then it runs her site's checks (lessons, translations, unit tests, a public build,
-and in a browser: text twice as big and the smallest phone, with nothing translated yet) and fails if anything of the original deployment (Lithuanian text, our name, operator, domain)
-shows up in the Spanish site. It is part of the gate, so these steps are checked on every change.
+and in a browser: text twice as big, the smallest phone and the pictures of this website, with
+nothing translated yet) and fails if anything of the original deployment (Lithuanian text, our
+name, operator, domain) shows up in the Spanish site. It is part of the gate, so these steps are checked on every change.
 
 ## The 10 minutes
 
@@ -323,12 +324,12 @@ The privacy page switches on its account, card and cookie sections, and the CSP 
 
 `cp -r content/en/emails content/es/emails` (done already if you copied `content/en`) and translate `login-code.txt|html` and `inactive-warning.txt|html`. First line of each `.txt` is `Subject: …`. Keep `{CODE}`, `{CODE_SPACED}`, `{MINUTES}`, `{MONTHS}`, `{DAYS}`; `{{site.name}}` etc. are filled from your config. Also write `content/es/words.txt` (≥ 256 short everyday words in small letters, all different even without accents; any alphabet works, Greek or Cyrillic too) for the word codes.
 
-### Build the server files
 Lesson 2 (saving your progress) now shows its steps, and its pictures show this site's name: the
 login email, "the newest message from Simple Steps". Take them again on your site, for each of
 your languages (`npm run capture -- --lesson 02-save-progress --lang es`, [CAPTURE.md](CAPTURE.md)):
 the gate fails while a page shows a picture with another site's name or address.
 
+### Build the server files
 
 ```bash
 npm run build:server               # writes server/generated/site.json (emails + retention)

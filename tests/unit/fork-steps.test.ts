@@ -115,3 +115,16 @@ describe('README.md', () => {
     if (commands.some((c) => c.startsWith('npm run new-locale'))) expect(commands).toContain(asRead);
   });
 });
+
+describe("the fork test's browser run", () => {
+  // Review finding 13 (2026-12-20): the fork's own gate failed on lesson 0's pictures and nobody
+  // saw it, because the fork test did not run that check. It runs every test of capture-fresh.
+  it('runs every test of capture-fresh.spec.ts in the fork, by its exact title', () => {
+    const forkTest = readFileSync('scripts/fork-test.mjs', 'utf8');
+    const grep = forkTest.match(/const grep = `([^`]*)`/)?.[1] ?? '';
+    const parts = grep.split('|');
+    const titles = [...readFileSync('tests/e2e/capture-fresh.spec.ts', 'utf8').matchAll(/^test\((['"])(.+?)\1,/gm)].map((m) => m[2]);
+    expect(titles.length).toBeGreaterThan(0);
+    for (const title of titles) expect(parts, title).toContain(title);
+  });
+});
