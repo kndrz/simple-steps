@@ -6,7 +6,7 @@ import { BROWSER_WAYS, openProblems } from './open-link.ts';
 const publicPath = z.string().regex(/^(?!\/)(?!https?:)[\w./-]+$/, 'a path inside public/, no leading "/" and no web address');
 
 /** Why a control the text names is not marked in the step's picture (image › unmarked, rule mark-on). */
-export const UNMARKED_WHY = ['earlier', 'later', 'device'] as const;
+export const UNMARKED_WHY = ['earlier', 'later', 'device', 'shown'] as const;
 
 const image = z.object({
   src: publicPath,
@@ -27,7 +27,9 @@ const image = z.object({
    * `mark-on`): `earlier`, pressed before the screen the picture shows (the text names it before
    * every marked control); `later`, on a screen after it (named after every marked control);
    * `device`, the route of another device, whose paragraph says which ("On a computer: **Add
-   * photos**"). Every other control the text names is marked.
+   * photos**"); `shown`, on a screenshot without a ring (a field filled in as the text says, a
+   * choice already made), never on a drawing, which has no words. Every other control the text
+   * names is marked.
    */
   unmarked: z.record(z.string().min(1), z.enum(UNMARKED_WHY)).optional(),
 });

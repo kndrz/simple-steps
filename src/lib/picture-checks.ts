@@ -275,14 +275,16 @@ export function checkPicture({ step, at, drawing, marks, keyAddress, cookieKeys,
     const place = placeOf(step.text, control);
     const wrong =
       why === undefined
-        ? `the text names **${control}**, but the picture does not mark it: ring it and add it to marked:, or say why the picture cannot show it, unmarked: {${control}: earlier | later | device}`
+        ? `the text names **${control}**, but the picture does not mark it: ring it and add it to marked:, or say why, unmarked: {${control}: earlier | later | device | shown}`
         : why === 'earlier' && !(place < first)
           ? `unmarked: ${control} is "earlier", but the text names it after a marked control: a control pressed between two marked ones is on the picture, so mark it`
           : why === 'later' && !(place > last)
             ? `unmarked: ${control} is "later", but the text names it before a marked control: a control pressed between two marked ones is on the picture, so mark it`
             : why === 'device' && !saysAny(paragraphOf(step.text, control), deviceWords)
               ? `unmarked: ${control} is "device", but its paragraph names no device (meta.computerWords, meta.phoneWords, the device names of locales/<lang>.json › platforms): say whose route it is ("On a computer: …")`
-              : undefined;
+              : why === 'shown' && drawing !== undefined
+                ? `unmarked: ${control} is "shown", but public/${src} is a drawing, which has no words: a learner cannot find **${control}** on it, so mark it`
+                : undefined;
     if (wrong) add(why === undefined ? UNMARKED_LEVEL : 'error', 'mark-on', `${at} › image`, `${wrong} (docs/LESSONS.md#write)`);
   }
   for (const word of Object.keys(unmarked)) {

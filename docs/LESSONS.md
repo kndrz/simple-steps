@@ -189,8 +189,9 @@ steps:
   check holds the reason: `earlier` (pressed before the screen the picture shows: the text names it
   before every marked control), `later` (on a screen after it: named after every marked control),
   `device` (another device's route, in a paragraph that says which: "On a computer: **Add
-  photos**", `meta.computerWords`, `meta.phoneWords` or a device name). A control named between two
-  marked ones is on the picture, so it is marked. `unmarked: {Next: later, Add photos: device}`.
+  photos**", `meta.computerWords`, `meta.phoneWords` or a device name), `shown` (on a screenshot,
+  not ringed: a field filled in as the text says; never on a drawing, which has no words to find).
+  A control named between two marked ones is on the picture, so it is marked. `unmarked: {Next: later, Add photos: device}`.
   A screenshot that `capture/picture-marks.json` does not list at all (new or changed since `npm
   run marks`) fails too: run `npm run marks`, then look at what it found.
 - **A switch to switch off is drawn on** (rule `switch-state`): a step, to do or to read, whose

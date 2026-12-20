@@ -111,6 +111,11 @@ describe('rule mark-on: the picture of a step to do marks the control its text n
     expect(found(shot(['Sign in', 'For me'], { 'Create account': 'later' }))).toEqual([
       expect.stringMatching(/^error mark-on: unmarked: Create account is "later", but the text names it before a marked control/),
     ]);
+    // On a screenshot without a ring (a field filled in), never on a drawing: it has no words to find.
+    expect(found(shot(['Create account'], { 'Sign in': 'earlier', 'For me': 'shown' }))).toEqual([]);
+    expect(found(old17(en, ['+', 'Photos'], { 'Upload files': 'shown' }), { ...devices, drawing: '<svg/>' })).toEqual([
+      expect.stringMatching(/^error mark-on: unmarked: Upload files is "shown", but .* is a drawing/),
+    ]);
     expect(found(shot(['Create account'], { 'Sign in': 'earlier', 'For me': 'later', Nothing: 'later' }))).toEqual([
       expect.stringMatching(/^error mark-on: unmarked: "Nothing" is no control the text names in bold/),
     ]);
