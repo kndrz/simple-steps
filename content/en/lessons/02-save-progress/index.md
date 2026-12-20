@@ -7,7 +7,7 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
-translatedFrom: {lang: lt, source: "16198715ceea"}
+translatedFrom: {lang: lt, source: "0fbcff72e902"}
 order: 2
 group: internet
 title: How to continue on another phone or computer
@@ -21,8 +21,8 @@ needs: emailCodeLogin
 short:
   - Your progress is already saved on this device, by itself. You need no account for that.
   - "{{#if features.emailCodeLogin}}You only need to log in to continue on another phone or computer.{{else}}Logging in is not available on this website yet. For now, on the other phone or computer, open the lesson from **Lessons** and go on to your step.{{/if}}"
-  - There is no password. You type your email address and get a 6-digit code by email.
-  - Type the code only on this website. Never tell it to anyone, whoever asks.
+  - "{{#if features.emailCodeLogin}}There is no password. You type your email address and get a 6-digit code by email.{{else}}For now, your progress stays on this device only and is sent nowhere.{{/if}}"
+  - "{{#if features.emailCodeLogin}}Type the code only on this website. Never tell it to anyone, whoever asks.{{else}}Once logging in is available, this lesson shows how to do it.{{/if}}"
 explain:
   image: media/shared/explain/same-bookmark.svg
   alt: Two open books on two stands. Both have the same yellow bookmark in the same place, joined by a dotted line. Between them, a person holds an envelope.
@@ -43,12 +43,12 @@ steps:
   - title: Open “My progress”
     kind: do
     text: |
-      At the top of a lesson screen, press **Lessons**, the button with a book. The list of lessons opens.
+      Press [**My progress**](tab:progress). That page opens in a new tab, and this lesson stays open in its own tab.
 
-      At the very top of the page, next to **Home** and **Lessons**, press **My progress**.
+      Do the next steps in that tab. To come back here, switch tabs as [lesson 0 shows](lesson:00-how-to-use/8).
     image:
       src: media/en/02-save-progress/2.webp
-      alt: The top of the list of lessons. An arrow points at the link “My progress”, the third of three at the top.
+      alt: This step of the lesson. An arrow points at the link “My progress” in its text.
   - title: Choose saving with your email
     kind: do
     text: |

@@ -59,9 +59,9 @@ export default async function capture(cap: Capture) {
   const done = page.locator('.lesson-card [data-done]:visible').first();
   await cap.shot(page, '1', [{ target: done, arrow: 'right', fit: true, pad: 4 }]);
 
-  // 2. "My progress": the third of the three links at the top.
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await cap.shot(page, '2', [{ target: page.locator('header nav a').nth(2), arrow: 'bottom' }], { scroll: false });
+  // 2. "My progress" from the step's own text: a link that opens it in a new tab (tab:progress), the lesson stays.
+  await open(cap.pageUrl('lessons', '02-save-progress', '2'));
+  await cap.shot(page, '2', [{ target: page.locator('.player-body a[target="_blank"]').first(), arrow: 'bottom' }]);
 
   // 3. On "My progress": save with your email.
   await open(cap.pageUrl('progress'));

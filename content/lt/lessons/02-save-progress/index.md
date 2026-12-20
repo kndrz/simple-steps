@@ -19,8 +19,8 @@ needs: emailCodeLogin
 short:
   - Jūsų pažanga šiame įrenginyje išsaugoma savaime. Tam paskyros nereikia.
   - "{{#if features.emailCodeLogin}}Prisijungti reikia tik tada, kai norite tęsti kitame telefone ar kompiuteryje.{{else}}Prisijungimas šioje svetainėje dar neįjungtas. Kol kas kitame telefone ar kompiuteryje atsiverskite pamoką per **Pamokos** ir eikite iki savo žingsnio.{{/if}}"
-  - Slaptažodžio nėra. Įrašote savo el. pašto adresą ir el. paštu gaunate 6 skaitmenų kodą.
-  - Kodą įveskite tik šioje svetainėje. Niekam jo nesakykite, kad ir kas prašytų.
+  - "{{#if features.emailCodeLogin}}Slaptažodžio nėra. Įrašote savo el. pašto adresą ir el. paštu gaunate 6 skaitmenų kodą.{{else}}Kol kas pažanga lieka tik šiame įrenginyje ir niekur nesiunčiama.{{/if}}"
+  - "{{#if features.emailCodeLogin}}Kodą įveskite tik šioje svetainėje. Niekam jo nesakykite, kad ir kas prašytų.{{else}}Kai prisijungimas bus įjungtas, ši pamoka parodys, kaip tai padaryti.{{/if}}"
 explain:
   image: media/shared/explain/same-bookmark.svg
   alt: Dvi atverstos knygos ant dviejų stovų. Abiejose toje pačioje vietoje – toks pat geltonas skirtukas, juos jungia taškuota linija. Tarp jų žmogus laiko voką.
@@ -41,12 +41,12 @@ steps:
   - title: Atidarykite „Mano pažanga“
     kind: do
     text: |
-      Pamokos ekrano viršuje paspauskite **Pamokos** – mygtuką su knygele. Atsivers pamokų sąrašas.
+      Paspauskite [**Mano pažanga**](tab:progress). Tas puslapis atsivers naujame skirtuke, o ši pamoka liks atidaryta savo skirtuke.
 
-      Puslapio viršuje, šalia **Pradžia** ir **Pamokos**, paspauskite **Mano pažanga**.
+      Kitus žingsnius darykite tame skirtuke. Grįžti čia: perjunkite skirtuką, kaip [rodo 0 pamoka](lesson:00-how-to-use/8).
     image:
       src: media/lt/02-save-progress/2.webp
-      alt: Pamokų sąrašo viršus. Rodyklė rodo į nuorodą „Mano pažanga“ – trečią iš trijų viršuje.
+      alt: Šis pamokos žingsnis. Rodyklė rodo į nuorodą „Mano pažanga“ jo tekste.
   - title: Pasirinkite išsaugojimą su el. paštu
     kind: do
     text: |
