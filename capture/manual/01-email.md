@@ -21,7 +21,8 @@ The rules for every picture: [README.md](README.md). For this lesson also:
 
 | File (in `public/third-party/<lang>/01-email/`) | Screen | Mark | Cover |
 |---|---|---|---|
-| `7.webp` | "Enter the code" from the text message (after the page that asks for the phone number) | the code field (ring) and Next (arrow) | the code, the phone number |
+| `7.webp` | "Enter the code" from the text message (after the page that asks for the phone number) | the code field (number 2) and Next (ring), as the drawing has them | the code, the phone number |
+| `7-qr.webp` (optional) | the QR code page on a computer | the QR code (ring) | the phone number |
 | `8.webp` | "Privacy and Terms", scrolled to the end | the "I agree" button (arrow) | nothing |
 
 ## Words
@@ -32,6 +33,18 @@ screen yet: the button that skips the recovery email address (step 8, lt: **Pral
 you next make an account, compare. If Google shows other words or another order of pages (it
 sometimes asks to scan a square code with the phone instead of typing a number), change the text
 of steps 7 and 8 to what you saw.
+
+What Google's help says (answer 14107600, read 2026-12-20, en and lt): Google may ask for a phone
+number and text a code, show a QR code on a computer to scan with the phone (then maybe send a
+text from the phone, at the usual rate), or check the phone itself when the account is made on a
+phone ("QR code or device check verification: This option is available only for phones and
+tablets"; "Follow the instructions on your screen"). It names none of the buttons, so step 7 names
+only **Next** (lt: **Kitas**), the button of the pages before. Note per device which check Google
+showed and its words, and whether a QR code ever shows on the phone the account is made on.
+Also check: step 1's list of who the account is for (lt „Asmeniniams tikslams“ in help answer
+56256, „Asmeniniais tikslais“ in 27441; en "For my personal use" or "Personal use"), now in the
+step text; step 6 on an iPhone: does Safari offer its own password („Kitos parinktys“ ›
+„Rinktis savo slaptažodį“ / "Other Options" › "Choose My Own Password", Apple's guide).
 
 ## For each file
 

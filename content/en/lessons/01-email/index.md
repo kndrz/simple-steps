@@ -18,18 +18,26 @@
 #     https://support.google.com/accounts/answer/114129. Google said in 2025-02 that a QR code to
 #     scan would replace the texted code (https://9to5google.com/2025/02/24/gmail-sms-account-creation/);
 #     no Google help page shows that screen yet, so the tip names it without button words.
+#   - Step 7, read 2026-12-20 (clarity round 3): "QR code or device check verification: This option is
+#     available only for phones and tablets", "To complete your verification, you need a mobile device",
+#     SMS at the usual text rate, no button names ("Follow the instructions on your screen"):
+#     https://support.google.com/accounts/answer/14107600. So the text says in sight: a QR code
+#     (on a computer) is scanned with the phone; on the phone itself there is nothing to scan.
+#   - Step 6 tip, Safari's own password offer ("Other Options" › "Choose My Own Password"), Apple's
+#     guide, not read off Google's page on an iPhone: https://support.apple.com/en-us/guide/iphone/iphf9219d8c9/ios
 #   - Step 8: a choice of "express" (all on) or "manual" personalisation before the terms, reported in
 #     the EU in 2022 (https://www.beuc.eu/enforcement/fast-track-surveillance); not seen live, so no
 #     button words. The settings can be turned off at any time:
 #     https://support.google.com/accounts/answer/54068
 # Translators: write every bold button word as your language's Google pages show it
 # (npm run capture -- --lang <xx> --lesson 01-email makes the pictures to read them from).
-# Translating: the step 5 tip and step 6 say "plain letters, without accents": name your own
+# Translating: step 5 (text and tip) and step 6 say "plain letters, without accents": name your own
 #   language's letters there (for example ñ or ö).
 id: 01-email
 status: published
-translatedFrom: {lang: lt, source: "1a2316c02b12", practice: "4d32e086b92f"}
+translatedFrom: {lang: lt, source: "a9685ec5ee16", practice: "4d32e086b92f"}
 order: 1
+reviewed: 2026-12-20
 group: talk
 title: Create an email address
 summary: A free email address in about 20 minutes. You need it for bills, login codes and most apps, AI apps included.
@@ -55,15 +63,16 @@ steps:
     kind: do
     open: {url: https://gmail.com, name: Google}
     text: |
-      Press **Open gmail.com**: Google's sign-in page opens in a new tab. There, press **Create account** (1).
+      Press **Open gmail.com**: Google's sign-in page opens in a new tab. There, press **Create account** (1), then **For my personal use**.
 
       A mailbox opened instead? You already have an address. To see it, press the round picture at the top right.
     image:
       src: third-party/en/01-email/1.webp
       alt: Google's sign-in page in a new tab, its address accounts.google.com at the top. An arrow points at the link “Create account”, marked 1.
       credit: Gmail is a trademark of Google LLC.
+      marked: [Create account]
     tip: |
-      Gmail is free email from the company Google. If Google asks who the account is for, choose **For my personal use**.
+      Gmail is free email from the company Google. No list asking who the account is for? Go on.
 
       Already have an address and want a new one? Press the round picture at the top right, choose to add an account, then **Create account**. A list of accounts opened? Choose to use another account, then **Create account**.
   - title: Type your first and last name
@@ -76,6 +85,7 @@ steps:
       src: third-party/en/01-email/2.webp
       alt: Google's page “Enter your name”. The number 1 marks the field “First name”, the number 2 the field “Last name”. An arrow points at the button “Next”.
       credit: Gmail is a trademark of Google LLC.
+      marked: [First name, Last name, Next]
     tip: People you write to will see this name.
   - title: Give your birthday and gender
     kind: do
@@ -87,29 +97,32 @@ steps:
       src: third-party/en/01-email/3.webp
       alt: Google's page “Enter your birthday and gender” with the fields filled in. An arrow points at the button “Next”.
       credit: Gmail is a trademark of Google LLC.
+      marked: [Next]
     tip: Other people do not see your birthday. It helps you get the account back if you forget the password.
   - title: Say that you have no email address yet
     kind: do
     text: |
-      Google may ask for an email address or a phone number you already have. You do not have an email address yet: you are making it now.
+      Google may ask for an email address or a phone number you already have. Even if you have one, type nothing in the field: this way you get a new Gmail address.
 
-      Do not type anything in the field. Under it, press the link **Don't have an email address or phone number?**
+      Under the field, press the link **Don't have an email address or phone number?**
     image:
       src: third-party/en/01-email/4.webp
       alt: Google's page that asks for an email address or phone number. An arrow points at the link “Don't have an email address or phone number?” under the field.
       credit: Gmail is a trademark of Google LLC.
+      marked: ['Don''t have an email address or phone number?']
     tip: You do not see this page and Google offers addresses straight away? That is fine. Go to the next step.
   - title: Choose your address
     kind: do
     text: |
-      Google may offer a few addresses. If you like one, select it. If you want another one, select **Create your own Gmail address** and type your own.
+      Google may offer a few addresses. Like one? Select it. Want another? Select **Create your own Gmail address** and type yours in the field.
 
-      An address can have letters, numbers and dots, for example **firstname.lastname**. Then press **Next**.
+      An address can have letters, numbers and dots, for example **firstname.lastname**. Use plain letters, without accents. Then press **Next**.
     image:
       src: third-party/en/01-email/5.webp
       alt: Google's page “Create an email address”. The field with a made-up address is circled; the address ends in @gmail.com.
+      marked: [field]
       credit: Gmail is a trademark of Google LLC.
-    tip: Use the 26 plain letters only, without accents. If the address is taken, add a number.
+    tip: The 26 plain letters only, for example e instead of é. If the address is taken, add a number.
   - title: Choose a password
     kind: do
     text: |
@@ -120,25 +133,30 @@ steps:
       src: third-party/en/01-email/6.webp
       alt: Google's page for creating a password. The number 1 marks the field “Password”, the number 2 the field “Confirm”. The box “Show password” is circled.
       credit: Gmail is a trademark of Google LLC.
-    tip: A password that works well is three words that do not belong together, plus a number.
+      marked: [Password, Confirm, Show password]
+    tip: |
+      A password that works well is three words that do not belong together, plus a number.
+
+      Your iPhone offered a password of its own? Press **Other Options**, then **Choose My Own Password**, and make up yours.
     warning: Write the address and password on paper, and keep the paper at home, not in your wallet.
   - title: Confirm with your phone
     kind: do
     away: notice
     text: |
-      Type your mobile number and press **Next**. A text message with a 6-digit code arrives (1).
+      Asked for a phone number? Type it and press **Next**. A code arrives by text (1): you see it in the notification. Type it in the field (2), press **Next**.
 
-      Doing this on that phone? Read the code in the notification at the top; do not open the message. Type the code in the field (2) and press **Next**.
+      A QR code? Scan it with your phone. Making it on the phone? Nothing to scan: do what the screen shows.
     image:
       src: media/shared/email/phone-code.svg
-      alt: A phone with a text message that holds a 6-digit code, marked with the number 1. An arrow points to a page where the number 2 marks the field for the code, with a button under it.
+      alt: A phone with a text message that holds a 6-digit code, marked with the number 1. An arrow points to a page where the number 2 marks the field for the code. The button under it is circled.
+      marked: [Next]
     tip: |
-      This is how Google checks that a person is making the account. Not asked for a phone number? Go to the next step. Notification gone? Swipe down from the top edge of the screen. Doing this on a computer? You can open the message on your phone.
+      Scan a QR code on the computer with your phone's camera and do what the phone shows. You may have to send a text message: it usually costs the same as any other. On a phone, Google checks that phone itself or asks for its number.
 
-      A QR code instead of a field for the code? Scan it with your phone's camera and do what the phone shows. You may have to send a text message: it usually costs the same as any other.
+      The phone itself shows a QR code anyway? It cannot scan its own screen. Look on Google's page for another way, such as a text message. None? Make the account on a computer, with your phone beside you.
 
-      Making the account on that same phone? It cannot scan its own screen. Look on Google's page for another way, such as sending the text message from this phone. None? Make the account on a computer, with your phone beside you.
-    warning: Never tell this code to anyone, and never forward it.
+      This is how Google checks that a person is making the account. Nothing asked? Go to the next step. Read the code in the notification and do not open the message: the lesson stays in front. Notification gone? Swipe down from the top edge of the screen. Doing this on a computer? You can open the message on your phone.
+    warning: Never tell or forward this code to anyone.
   - title: Agree to the terms
     kind: do
     text: |
@@ -148,6 +166,7 @@ steps:
     image:
       src: media/shared/email/terms-agree.svg
       alt: 'Two pages with an arrow between them. First, a page with one empty field: 1 is the light button on the left. Then a long page of text, scrolled to its end: 2 is the dark button at the bottom.'
+      marked: [Skip, I agree]
     tip: |
       Two ways to set up personalisation? The quick one usually switches everything on; the manual one lets you choose. You can change these settings at any time at [myaccount.google.com](https://myaccount.google.com).
 
