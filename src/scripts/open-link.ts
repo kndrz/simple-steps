@@ -1,15 +1,17 @@
 /**
  * The way back (src/components/WayBack.astro, WayBackHow.astro, src/lib/come-back.ts): its words
- * differ by device. A page whose address has the device already says that device's way; on any
- * other page this shows the words for the browser's own device (from its name for itself) and
- * hides the others: the tabs key on Android, More then All Tabs on an iPhone, the lesson's tab on
- * a computer. Nothing is stored or sent. Without JavaScript the words for any device stay, and the
- * "Show me how" panel shows every device.
+ * differ by device, and on a phone by browser (src/lib/open-link.ts › BROWSER_WAYS). A page whose
+ * address has the device already says that device's way; on any other page this shows the words
+ * for the browser's own device (from its name for itself) and hides the others: the tabs key on
+ * Android, More then All Tabs in Safari on an iPhone, the lesson's tab on a computer. Then, on
+ * either page, a browser with its own words gets them: Chrome, Firefox or Edge on an iPhone (the
+ * tabs key at the bottom), Samsung Internet. Nothing is stored or sent. Without JavaScript the
+ * words for any device stay, and the "Show me how" panel shows every device and browser.
  *
  * On a step with the "Open …" key the key is the amber one until the learner presses it: then the
  * main key ("I did it, next") takes the amber back (docs/DESIGN.md, "The marker").
  */
-import type { BackFamily } from '../lib/open-link';
+import { type BackFamily, type BackWay, familyOfWay } from '../lib/open-link';
 
 /** The device a browser says it runs on: an iPad (tabs at the top, like a computer) counts as a computer. */
 export function familyOf(userAgent: string): BackFamily {
@@ -18,29 +20,59 @@ export function familyOf(userAgent: string): BackFamily {
   return 'computer';
 }
 
-/** Show the words of `family` in every way back that does not know its device yet. */
-export function showWayBack(root: ParentNode, family: BackFamily) {
-  for (const line of root.querySelectorAll<HTMLElement>('[data-way-back]:not([data-family])')) {
+/**
+ * The words for this browser (src/lib/open-link.ts › BROWSER_WAYS): Chrome (CriOS), Firefox (FxiOS)
+ * and Edge (EdgiOS) on an iPhone, Samsung Internet (SamsungBrowser) on Android have their own;
+ * any other browser gets its device's (Safari's on an iPhone, Chrome's on Android).
+ */
+export function wayOf(userAgent: string): BackWay {
+  const family = familyOf(userAgent);
+  if (family === 'iphone' && /\b(?:CriOS|FxiOS|EdgiOS)\//.test(userAgent)) return 'iphoneOther';
+  if (family === 'android' && /\bSamsungBrowser\//.test(userAgent)) return 'androidSamsung';
+  return family;
+}
+
+/**
+ * Of the ways in `items` (their `data-for`), the one to show for a browser with way `way`: its own
+ * when there is one for the device they are written for (`device`), else that device's usual one.
+ */
+function pick(items: HTMLElement[], device: BackFamily, way: BackWay): string {
+  const own = familyOfWay(way) === device && items.some((el) => el.dataset.for === way);
+  return own ? way : device;
+}
+
+/**
+ * Show the words of the browser's way (`way`, on a device `family`) in every way back: a line or a
+ * panel that does not know its device yet takes `family`'s; one written for a device (its page's
+ * address has it) keeps it. Either way, a browser with words of its own gets them.
+ */
+export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay = family) {
+  for (const line of root.querySelectorAll<HTMLElement>('[data-way-back]')) {
     // The short line under a step's title names the tab only: it has no device's words.
     if (line.hasAttribute('data-short')) continue;
-    for (const words of line.querySelectorAll<HTMLElement>(':scope > [data-for]')) words.hidden = words.dataset.for !== family;
+    const words = [...line.querySelectorAll<HTMLElement>(':scope > [data-for]')];
+    const device = (line.dataset.family as BackFamily | undefined) ?? family;
+    const shown = pick(words, device, way);
+    for (const w of words) w.hidden = w.dataset.for !== shown;
     // A line with nothing for this device stays out of sight.
     line.hidden = !line.querySelector(':scope > [data-for]:not([hidden])');
   }
   for (const panel of root.querySelectorAll<HTMLElement>('[data-way-back-panel]')) {
     const ways = [...panel.querySelectorAll<HTMLElement>('.way-back-device[data-for]')];
-    if (!ways.some((w) => w.dataset.for === family)) continue;
-    for (const way of ways) {
-      way.hidden = way.dataset.for !== family;
-      // One device left: its name as a heading over the only way says nothing new.
-      way.removeAttribute('aria-labelledby');
-      way.querySelector<HTMLElement>('.way-back-device-name')?.setAttribute('hidden', '');
+    const device = (panel.dataset.family as BackFamily | undefined) ?? family;
+    if (!ways.some((w) => w.dataset.for === device)) continue;
+    const shown = pick(ways, device, way);
+    for (const w of ways) {
+      w.hidden = w.dataset.for !== shown;
+      // One way left: its name as a heading over it says nothing new.
+      w.removeAttribute('aria-labelledby');
+      w.querySelector<HTMLElement>('.way-back-device-name')?.setAttribute('hidden', '');
     }
   }
 }
 
 export function initOpenLink(root: ParentNode = document, userAgent = navigator.userAgent) {
-  showWayBack(root, familyOf(userAgent));
+  showWayBack(root, familyOf(userAgent), wayOf(userAgent));
   // The Open key leads until it is pressed; then "I did it, next" is the key to press.
   const key = root.querySelector<HTMLElement>('[data-open]');
   const next = root.querySelector<HTMLElement>('.player-nav [data-open-first]');

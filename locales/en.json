@@ -179,6 +179,7 @@
       "any": "switch to its tab.",
       "android": "press {icon} and choose this lesson.",
       "iphone": "press {icon} at the bottom right, “All Tabs”, then choose this lesson.",
+      "iphoneOther": "press {icon} at the bottom, then choose this lesson.",
       "computer": "press its tab at the top of the window."
     },
     "site": {
@@ -186,6 +187,7 @@
       "any": "choose it among the browser's tabs. Come back the same way: choose this lesson.",
       "android": "press {icon} and choose it. Come back the same way: choose this lesson.",
       "iphone": "press {icon}, “All Tabs”, and choose it (phone sideways: its tab at the top). Come back the same way: choose this lesson.",
+      "iphoneOther": "press {icon} at the bottom (phone sideways: at the top) and choose it. Come back the same way: choose this lesson.",
       "computer": "press its tab at the top of the window. Come back the same way: press this lesson's tab.",
       "short": "Do this step in the {site} tab.",
       "reopen": "Tab gone? Open {site} again"
@@ -195,6 +197,7 @@
       "any": "open the browser again.",
       "android": "swipe up from the bottom edge, hold, then press the browser.",
       "iphone": "swipe up from the bottom edge, hold, then press Safari.",
+      "iphoneOther": "swipe up from the bottom edge, hold, then press the browser.",
       "computer": "press the browser in the bar at the bottom of the screen (on a Mac, in the Dock)."
     },
     "icon": {
@@ -213,6 +216,14 @@
         "note": "Samsung Internet, or the address bar at the bottom: the square with a number is at the bottom.",
         "app": "Did the site's own app open instead of the website? That's fine. Back to this lesson from it: swipe in from the left or right edge of the screen."
       },
+      "androidSamsung": {
+        "name": "Samsung Internet",
+        "1": "Press the square with a number at the bottom.",
+        "2": "Press this lesson's tab.",
+        "3": "To the site the same way: press its tab.",
+        "4": "In another app? Swipe up from the bottom edge, hold, then press Samsung Internet.",
+        "app": "Did the site's own app open instead of the website? That's fine. Back to this lesson from it: swipe in from the left or right edge of the screen."
+      },
       "iphone": {
         "1": "Press ⋯ at the bottom right (1).",
         "2": "Press “All Tabs” (2).",
@@ -221,6 +232,15 @@
         "5": "In another app? Swipe up from the bottom edge, hold, then press Safari (5).",
         "note": "Two squares at the bottom right instead of ⋯? Press them, then this lesson's tab. Phone sideways? The tabs are in a row at the top.",
         "app": "Did the site's own app open instead of the website? That's fine. Back to this lesson from it: press “◀ Safari” at the top left of the screen."
+      },
+      "iphoneOther": {
+        "name": "iPhone: Chrome, Firefox or Edge",
+        "1": "Press the square with a number at the bottom.",
+        "2": "Press this lesson's tab.",
+        "3": "To the site the same way: press its tab.",
+        "4": "In another app? Swipe up from the bottom edge, hold, then press the browser.",
+        "note": "Phone sideways? The square with a number is at the top.",
+        "app": "Did the site's own app open instead of the website? That's fine. Back to this lesson from it: press ◀ and the browser's name at the top left of the screen."
       },
       "computer": {
         "1": "Press this lesson's tab at the top of the window (1).",

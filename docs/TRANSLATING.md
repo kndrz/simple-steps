@@ -146,6 +146,13 @@ starts with its condition ("If you opened another app:", „Jei atidarėte kitą
 step has already said what to do, and this line is only for the learner who left. Write "this
 lesson" as the learner finds it among the tabs: its tab is named by `player.tabTitle` below.
 
+Some phone browsers have a way of their own: `iphoneOther` is Chrome, Firefox or Edge on an iPhone
+(the square with a number at the bottom, `{icon}` draws it; never Safari's ⋯ or "All Tabs"), and
+`wayBack.how.androidSamsung` is Samsung Internet's "Show me how" (the same square, at the bottom).
+Their `wayBack.how.<way>` has a `name` (the heading over it without JavaScript) and no numbers: no
+drawing goes with it. The line under the Open key (`wayBack.tab.iphoneOther`) may not be longer
+than the device's (`wayBack.tab.iphone`): it is on the first screen of the smallest phones.
+
 **Words that must line up with something else.**
 
 - `wayBack.how.<device>.<n>` ↔ lesson 0's drawings (`public/media/shared/how-to-use/new-tab-<device>.svg`)

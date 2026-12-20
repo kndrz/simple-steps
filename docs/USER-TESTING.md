@@ -62,12 +62,21 @@ Still open:
   tabs (the line under the step's title) should get them to the lesson. Is the tabs key where the
   line says (Samsung Internet keeps it at the bottom)? Put the answers in the table in
   [LESSONS.md](LESSONS.md#doing-it-on-the-same-device).
+- **Chrome, Firefox and Edge on an iPhone: the way back** (review 2026-12-20). In each of them on
+  an iPhone: lesson 1, **Open gmail.com**. The line under the key says "press ② at the bottom,
+  then choose this lesson" (the square with a number, not ⋯ or All Tabs). Does the tester find
+  that key at the bottom, the lesson's tab, and on step 2 the Google tab? **Help: tabs and tip** →
+  **Show me how to switch tabs**: are its lines right for that browser (no drawing there)? Turn the
+  phone sideways: is the key at the top? From another app: does "swipe up from the bottom edge,
+  hold, then press the browser" work, and does ◀ with the browser's name show at the top left
+  when the site's own app opened? Note the browser and its version.
 - **Samsung Internet: where is the tabs button?** On a Samsung phone, in Samsung Internet: lesson
   1, **Open gmail.com**, then back to the lesson and **I did it, next**. Step 2 says "Switch to the
   Google tab: press ② and choose it". Does the tester find the tabs button (Samsung Internet
   keeps it in the bar at the bottom, not at the top right as Chrome does), the Google tab in its
   list, and the lesson's tab on the way back? Note where the button is and what it looks like (a
-  square with a number, or two squares).
+  square with a number, or two squares). Since 2026-12-20 its **Show me how** says "the square with
+  a number at the bottom" (`wayBack.how.androidSamsung`): is that what the tester sees?
 - **How long does the text-message notice stay?** Lesson 1, step 7 (and lesson 18, step 2): the
   6-digit code arrives by text message, and the step says to read it in the notice at the top of
   the screen without opening it. On Android and on an iPhone: how many seconds does the notice

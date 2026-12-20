@@ -1,10 +1,11 @@
 ---
 /**
  * The key a way back names, drawn small inside the line's words, as the learner's screen shows it
- * (docs/DESIGN.md, "Lesson player"): Chrome's tabs key on Android, a square with the number of open
- * tabs, and Safari's More key on an iPhone, a round key with three dots (iOS 26: More, then All
- * Tabs). No words in it; its name for screen readers comes from the line's language
- * (locales › wayBack.icon.<device>).
+ * (docs/DESIGN.md, "Lesson player"): the tabs key of Chrome on Android, a square with the number of
+ * open tabs (Samsung Internet's and Chrome's, Firefox's or Edge's on an iPhone look the same), and
+ * Safari's More key on an iPhone, a round key with three dots (iOS 26: More, then All Tabs). No
+ * words in it; its name for screen readers comes from the line's language
+ * (locales › wayBack.icon.<android|iphone>).
  */
 interface Props {
   family: 'android' | 'iphone';

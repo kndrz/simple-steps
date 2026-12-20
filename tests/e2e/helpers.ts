@@ -134,6 +134,21 @@ export const agents = {
   computer: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
 };
 
+/** Phone browsers with a way between the tabs of their own (src/lib/open-link.ts › BROWSER_WAYS), by way and name. */
+export const browserAgents: Record<string, Record<string, string>> = {
+  iphoneOther: {
+    Chrome:
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/131.0.6778.73 Mobile/15E148 Safari/604.1',
+    Firefox:
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/133.0 Mobile/15E148 Safari/605.1.15',
+    Edge: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 EdgiOS/131.2903.68 Mobile/15E148 Safari/605.1.15',
+  },
+  androidSamsung: {
+    'Samsung Internet':
+      'Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36',
+  },
+};
+
 /**
  * The words of a way back the learner sees: the devices whose words show, and those words with the
  * key's drawing (src/components/TabsIcon.astro) read as its name.

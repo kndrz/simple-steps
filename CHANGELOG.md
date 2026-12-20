@@ -742,6 +742,13 @@ forks should read **Changed** and **Removed** before pulling).
     `tests/e2e/fold.spec.ts` presses every task of every Try it, on five phones, in every language
     and the 40%-longer one, checking first that the target is whole and on top (on the 568px phone
     the first task's target only has to start on the first screen).
+  - **iPhone Chrome got Safari's way back** (finding 9): the line under the Open key, both ways in
+    the "Help" fold, "If you opened another app" and **Show me how** now follow the browser (read
+    from its name for itself): Chrome, Firefox and Edge on an iPhone press the square with a number
+    at the bottom ("Switch tabs" in Chrome) and come back to "the browser", never Safari; Samsung
+    Internet gets its own **Show me how** (the square at the bottom). New strings
+    `wayBack.tab|site|app.iphoneOther`, `wayBack.how.iphoneOther`, `wayBack.how.androidSamsung`;
+    forks: translate them. Real-phone checks for these browsers in docs/USER-TESTING.md.
 
 ## [0.1.0] - 2026-12-14
 

@@ -314,7 +314,13 @@ word next to them is the name.
   (`src/components/TabsIcon.astro`): Chrome on Android the square with a number (no place: Samsung
   Internet has it at the bottom), Safari on an iPhone More (⋯) at the bottom right, then All Tabs,
   a computer the tabs at the top of the window; without JavaScript "choose it among the browser's
-  tabs". A lesson for computers only says the computer's words on every screen. A step that
+  tabs". On a phone the words also follow the browser, read from its name for itself
+  (`src/scripts/open-link.ts` › `wayOf`; review 2026-12-20: Chrome on an iPhone was told Safari's
+  way): Chrome, Firefox and Edge on an iPhone press the square with a number at the bottom ("Switch
+  tabs" in Chrome) and come back from an app by "the browser", never Safari; Samsung Internet gets
+  its own **Show me how** with the square at the bottom. Their "Show me how" has no drawing (lesson
+  0's show the device's usual browser) and no numbers. A lesson for computers only says the
+  computer's words on every screen. A step that
   involves another app says what to do first; in its "Help" fold, "**If you opened another app:**"
   the app switcher, then the browser. Which steps get a line is found from the steps' data
   (`src/lib/come-back.ts`, [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). Under the Open

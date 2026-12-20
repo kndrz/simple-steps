@@ -15,16 +15,18 @@
  * - `app`, after the text of a step that involves another app (`away:`): the step says what to do
  *   first, then "If you opened another app: swipe up …, then press the browser."
  *
- * The words differ by device (locales › wayBack.<kind>.<device>): a page whose address has the
- * device says that device's way only; any other page holds every device's words, shows the words
- * for any device and lets src/scripts/open-link.ts show the browser's own device instead. No HTML is
- * made in the browser: it only shows and hides these spans. The key's own drawing ({icon}) stands
- * in the words (src/components/TabsIcon.astro), the site's name for {site}.
+ * The words differ by device (locales › wayBack.<kind>.<device>), and on a phone by browser
+ * (wayBack.<kind>.iphoneOther: Chrome, Firefox or Edge on an iPhone; src/lib/open-link.ts ›
+ * BROWSER_WAYS): a page whose address has the device says that device's ways only; any other page
+ * holds every device's words, shows the words for any device and lets src/scripts/open-link.ts
+ * show the browser's own instead. No HTML is made in the browser: it only shows and hides these
+ * spans. The key's own drawing ({icon}) stands in the words (src/components/TabsIcon.astro), the
+ * site's name for {site}.
  */
 import ReopenLink from './ReopenLink.astro';
 import TabsIcon from './TabsIcon.astro';
 import { makeT } from '../lib/i18n';
-import { BACK_FAMILIES, type BackFamily } from '../lib/open-link';
+import { BACK_FAMILIES, type BackFamily, type BackWay, familyOfWay, waysOf } from '../lib/open-link';
 
 interface Props {
   kind: 'tab' | 'site' | 'app';
@@ -46,10 +48,22 @@ interface Props {
 }
 const { kind, lang, site = '', labelLang, family, reopen, lead, short = false, id, class: className } = Astro.props;
 const t = makeT(lang);
-const shown: ('any' | BackFamily)[] = short ? [] : family ? [family] : ['any', ...BACK_FAMILIES];
-const words = (f: 'any' | BackFamily) => {
-  const [before = '', ...after] = t(`wayBack.${kind}.${f}`, { site }).split('{icon}');
-  const icon = after.length > 0 && (f === 'android' || f === 'iphone') ? f : undefined;
+/** The words of a way, when it has its own for this kind of line (a browser's may not: the device's stand). */
+const own = (f: 'any' | BackWay) => {
+  try {
+    return t(`wayBack.${kind}.${f}`, { site });
+  } catch {
+    return undefined;
+  }
+};
+const ways = (family ? waysOf(family) : ['any' as const, ...BACK_FAMILIES.flatMap(waysOf)]).filter((f) => own(f) !== undefined);
+const shown: ('any' | BackWay)[] = short ? [] : ways;
+const words = (f: 'any' | BackWay) => {
+  const [before = '', ...after] = own(f)!.split('{icon}');
+  // The tabs key: Safari's ⋯ on an iPhone; a square with a number in every other phone browser.
+  const device = f === 'any' ? undefined : familyOfWay(f);
+  const icon: 'iphone' | 'android' | undefined =
+    after.length > 0 && device !== undefined && device !== 'computer' ? (f === 'iphone' ? 'iphone' : 'android') : undefined;
   return { before, icon, after: after.join('') };
 };
 ---
@@ -68,7 +82,7 @@ const words = (f: 'any' | BackFamily) => {
     shown.map((f) => {
       const w = words(f);
       return (
-        <span data-for={f} hidden={!family && f !== 'any'}>
+        <span data-for={f} hidden={f !== (family ?? 'any')}>
           {w.before}
           {w.icon && <TabsIcon family={w.icon} label={t(`wayBack.icon.${w.icon}`)} />}
           {w.after}

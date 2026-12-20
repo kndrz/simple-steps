@@ -179,6 +179,7 @@
       "any": "perjunkite į jos skirtuką.",
       "android": "paspauskite {icon} ir pasirinkite šią pamoką.",
       "iphone": "paspauskite {icon} apačioje dešinėje, „Visi skirtukai“ ir šią pamoką.",
+      "iphoneOther": "paspauskite {icon} apačioje ir pasirinkite šią pamoką.",
       "computer": "paspauskite jos skirtuką lango viršuje."
     },
     "site": {
@@ -186,6 +187,7 @@
       "any": "pasirinkite jį tarp naršyklės skirtukų. Grįžkite taip pat – pasirinkite šią pamoką.",
       "android": "paspauskite {icon} ir pasirinkite jį. Grįžkite taip pat – pasirinkite šią pamoką.",
       "iphone": "paspauskite {icon}, „Visi skirtukai“ ir jį (telefoną laikant gulsčiai – jo skirtuką viršuje). Grįžkite taip pat – į šią pamoką.",
+      "iphoneOther": "paspauskite {icon} apačioje (telefoną laikant gulsčiai – viršuje) ir jį. Grįžkite taip pat – į šią pamoką.",
       "computer": "paspauskite jį lango viršuje. Grįžkite taip pat – paspauskite šios pamokos skirtuką.",
       "short": "Šį žingsnį darykite „{site}“ skirtuke.",
       "reopen": "Skirtuko nebėra? Atidaryti „{site}“ dar kartą"
@@ -195,6 +197,7 @@
       "any": "vėl atidarykite naršyklę.",
       "android": "perbraukite nuo apatinio krašto aukštyn, palaikykite, paspauskite naršyklę.",
       "iphone": "perbraukite nuo apatinio krašto aukštyn, palaikykite, paspauskite „Safari“.",
+      "iphoneOther": "perbraukite nuo apatinio krašto aukštyn, palaikykite, paspauskite naršyklę.",
       "computer": "paspauskite naršyklę juostoje ekrano apačioje („Mac“ kompiuteryje – juostoje „Dock“)."
     },
     "icon": {
@@ -213,6 +216,14 @@
         "note": "„Samsung Internet“ arba adreso eilutė apačioje: kvadratėlis su skaičiumi yra apačioje.",
         "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Grįžti iš jos į pamoką: perbraukite nuo kairiojo arba dešiniojo ekrano krašto."
       },
+      "androidSamsung": {
+        "name": "„Samsung Internet“",
+        "1": "Paspauskite kvadratėlį su skaičiumi apačioje.",
+        "2": "Paspauskite šios pamokos skirtuką.",
+        "3": "Į svetainę – taip pat: paspauskite jos skirtuką.",
+        "4": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite „Samsung Internet“.",
+        "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Grįžti iš jos į pamoką: perbraukite nuo kairiojo arba dešiniojo ekrano krašto."
+      },
       "iphone": {
         "1": "Paspauskite ⋯ apačioje dešinėje (1).",
         "2": "Paspauskite „Visi skirtukai“ (2).",
@@ -221,6 +232,15 @@
         "5": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite „Safari“ (5).",
         "note": "Apačioje dešinėje vietoj ⋯ du kvadratėliai? Paspauskite juos, tada šios pamokos skirtuką. Telefoną laikote gulsčiai? Skirtukai yra eilutėje viršuje.",
         "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Grįžti iš jos į pamoką: paspauskite „◀ Safari“ ekrano viršuje kairėje."
+      },
+      "iphoneOther": {
+        "name": "iPhone: „Chrome“, „Firefox“ arba „Edge“",
+        "1": "Paspauskite kvadratėlį su skaičiumi apačioje.",
+        "2": "Paspauskite šios pamokos skirtuką.",
+        "3": "Į svetainę – taip pat: paspauskite jos skirtuką.",
+        "4": "Esate kitoje programėlėje? Perbraukite nuo apatinio krašto į viršų, palaikykite ir paspauskite naršyklę.",
+        "note": "Telefoną laikote gulsčiai? Kvadratėlis su skaičiumi yra viršuje.",
+        "app": "Atsidarė ne svetainė, o jos programėlė? Nieko tokio. Grįžti iš jos į pamoką: paspauskite ◀ ir naršyklės pavadinimą ekrano viršuje kairėje."
       },
       "computer": {
         "1": "Paspauskite šios pamokos skirtuką lango viršuje (1).",

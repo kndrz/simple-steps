@@ -88,6 +88,30 @@ export function openLabel(template: string, address: string): string {
 export const BACK_FAMILIES = ['android', 'iphone', 'computer'] as const;
 export type BackFamily = (typeof BACK_FAMILIES)[number];
 
+/**
+ * Browsers whose way between the tabs differs from their device's usual one (review 2026-12-20:
+ * Chrome on an iPhone was told Safari's way). Chrome, Firefox and Edge on an iPhone have their tabs
+ * key, a square with a number, at the bottom ("Switch tabs" in Chrome), not Safari's ⋯ then "All
+ * Tabs"; Samsung Internet has it at the bottom, not at the top right as Chrome on Android. Each has
+ * its own words (locales › wayBack.<kind>.<way>, wayBack.how.<way>); a kind of line without its
+ * own words for a browser says the device's (Samsung Internet's tab line is Android's).
+ * src/scripts/open-link.ts › wayOf picks the way from the browser's name for itself.
+ */
+export const BROWSER_WAYS = { iphoneOther: 'iphone', androidSamsung: 'android' } as const satisfies Record<string, BackFamily>;
+export type BrowserWay = keyof typeof BROWSER_WAYS;
+/** The words of a way back: a device's (its usual browser), or a browser's own (BROWSER_WAYS). */
+export type BackWay = BackFamily | BrowserWay;
+
+/** The ways of a device: its usual browser's first, then the browsers with their own. */
+export function waysOf(family: BackFamily): BackWay[] {
+  return [family, ...(Object.keys(BROWSER_WAYS) as BrowserWay[]).filter((way) => BROWSER_WAYS[way] === family)];
+}
+
+/** The device a way is for. */
+export function familyOfWay(way: BackWay): BackFamily {
+  return way in BROWSER_WAYS ? BROWSER_WAYS[way as BrowserWay] : (way as BackFamily);
+}
+
 /** The way back for a device id of a lesson (`android`, `iphone`, `windows` …). */
 export function backFamily(device: string | undefined): BackFamily | undefined {
   if (device === undefined) return undefined;

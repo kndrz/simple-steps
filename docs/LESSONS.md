@@ -330,6 +330,7 @@ learner's device, with the site's name:
 |---|---|
 | Android (Chrome) | press the square with a number and choose it; come back the same way: choose this lesson |
 | iPhone (Safari) | press More (⋯), "All Tabs", and choose it; come back the same way |
+| iPhone (Chrome, Firefox, Edge) | press the square with a number at the bottom (`wayBack.site.iphoneOther`) |
 | a computer | press its tab at the top of the window; come back: press this lesson's tab |
 | no JavaScript | choose it among the browser's tabs; come back the same way |
 
@@ -412,7 +413,11 @@ none (rule `structure`); the address on the key may differ (`lt.wikipedia.org`, 
 
 The tabs, the back key and the address bar are in another place on each device: a square with a
 number in Chrome on Android, More (⋯) then All Tabs in Safari on an iPhone (iOS 26's compact bar;
-two squares in its Bottom and Top layouts), a row of tabs on a computer. A
+two squares in its Bottom and Top layouts), a row of tabs on a computer. The site's own lines also
+follow the browser on a phone (`src/lib/open-link.ts` › `BROWSER_WAYS`): Chrome, Firefox and Edge
+on an iPhone have the square with a number at the bottom (Chrome calls it "Switch tabs", [Google's
+help](https://support.google.com/chrome/answer/2391819?co=GENIE.Platform%3DiOS)), Samsung
+Internet has it at the bottom too. A
 step that teaches one of them (`comeBack: true`, or `control: tabs`, `back` or `address-bar`) is
 written once per device, each with its own drawing ([several devices](#one-lesson-several-devices)),
 so the picture shows exactly the learner's screen (`lessons:check` rule `control`, an error in a

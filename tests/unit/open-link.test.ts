@@ -18,10 +18,20 @@ import {
   type CheckContext,
 } from '../../src/lib/lesson-check';
 import { localeFiles } from '../../src/lib/i18n';
-import { backFamily, hostOf, openLabel, openLink, openProblems, siteNameOf } from '../../src/lib/open-link';
+import {
+  BROWSER_WAYS,
+  backFamily,
+  familyOfWay,
+  hostOf,
+  openLabel,
+  openLink,
+  openProblems,
+  siteNameOf,
+  waysOf,
+} from '../../src/lib/open-link';
 import { practiceSchema } from '../../src/lib/practice';
 import { lessonSchema, type Lesson } from '../../src/lib/schema';
-import { familyOf } from '../../src/scripts/open-link';
+import { familyOf, wayOf } from '../../src/scripts/open-link';
 
 describe('the key', () => {
   it('shows the address as the address bar does: no https://, no www.', () => {
@@ -89,6 +99,36 @@ describe('the key', () => {
     // An iPad says it is a Mac, and has its tabs at the top like a computer.
     expect(familyOf('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.2 Safari/605.1.15')).toBe('computer');
     expect(familyOf('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36')).toBe('computer');
+  });
+
+  it("and on a phone the browser's own way: Chrome, Firefox or Edge on an iPhone, Samsung Internet (review 2026-12-20)", () => {
+    const iphone = (browser: string) =>
+      `Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ${browser}`;
+    const android = (browser: string) => `Mozilla/5.0 (Linux; Android 14; SM-S911B) AppleWebKit/537.36 (KHTML, like Gecko) ${browser}`;
+    // Safari: its ⋯, then All Tabs. Chrome, Firefox and Edge: the tabs key at the bottom.
+    expect(wayOf(iphone('Version/18.2 Mobile/15E148 Safari/604.1'))).toBe('iphone');
+    expect(wayOf(iphone('CriOS/131.0.6778.73 Mobile/15E148 Safari/604.1'))).toBe('iphoneOther');
+    expect(wayOf(iphone('FxiOS/133.0 Mobile/15E148 Safari/605.1.15'))).toBe('iphoneOther');
+    expect(wayOf(iphone('Version/18.0 EdgiOS/131.2903.68 Mobile/15E148 Safari/605.1.15'))).toBe('iphoneOther');
+    // Android: Chrome's words fit Chrome, Firefox and Edge; Samsung Internet has its key at the bottom.
+    expect(wayOf(android('Chrome/131.0.0.0 Mobile Safari/537.36'))).toBe('android');
+    expect(wayOf('Mozilla/5.0 (Android 14; Mobile; rv:133.0) Gecko/133.0 Firefox/133.0')).toBe('android');
+    expect(wayOf(android('Chrome/131.0.0.0 Mobile Safari/537.36 EdgA/131.0.2903.87'))).toBe('android');
+    expect(wayOf(android('SamsungBrowser/27.0 Chrome/125.0.0.0 Mobile Safari/537.36'))).toBe('androidSamsung');
+    // An iPad (it says it is a Mac) and a computer: the tabs at the top, whatever the browser.
+    expect(wayOf('Mozilla/5.0 (iPad; CPU OS 18_2 like Mac OS X) AppleWebKit/605.1.15 CriOS/131.0 Mobile/15E148 Safari/604.1')).toBe(
+      'computer',
+    );
+    expect(wayOf('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.2 Safari/605.1.15')).toBe('computer');
+    expect(wayOf('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36 Edg/131.0')).toBe('computer');
+  });
+
+  it('a browser with its own way belongs to one device, after its usual browser', () => {
+    expect(waysOf('iphone')).toEqual(['iphone', 'iphoneOther']);
+    expect(waysOf('android')).toEqual(['android', 'androidSamsung']);
+    expect(waysOf('computer')).toEqual(['computer']);
+    for (const way of Object.keys(BROWSER_WAYS) as (keyof typeof BROWSER_WAYS)[]) expect(familyOfWay(way)).toBe(BROWSER_WAYS[way]);
+    expect(familyOfWay('iphone')).toBe('iphone');
   });
 });
 

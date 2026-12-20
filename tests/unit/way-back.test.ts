@@ -12,7 +12,7 @@ import { type AwayStep, unplacedSteps, wayBackLines } from '../../src/lib/come-b
 import { loadConfig } from '../../src/lib/config';
 import { stepTabTitle } from '../../src/lib/i18n';
 import { type CheckContext, checkLesson, drawingNumbers, numberRefs } from '../../src/lib/lesson-check';
-import { backFamily, BACK_FAMILIES } from '../../src/lib/open-link';
+import { backFamily, BACK_FAMILIES, BROWSER_WAYS } from '../../src/lib/open-link';
 import { questionPlace, variantsOf } from '../../src/lib/progress/devices';
 import { type Lesson, lessonSchema } from '../../src/lib/schema';
 
@@ -290,6 +290,37 @@ describe('the words of the way back', () => {
         expect(at(t, `wayBack.icon.${f}`), f).toBeTruthy();
         // The site's own app may open instead of the website (docs/USER-TESTING.md): how to come back from it.
         expect(at(t, `wayBack.how.${f}.app`), f).toBeTruthy();
+      }
+    });
+
+    it(`${lang}: a browser with its own way has its own "Show me how" and never Safari's words; its line under the Open key is no longer than its device's`, () => {
+      // Review 2026-12-20: Chrome on an iPhone was told "All Tabs" and "press Safari".
+      const safari = [at(t, 'wayBack.how.iphone.2'), 'Safari'].map((w) => String(w).replace(/^\P{L}+|\P{L}+$/gu, ''));
+      for (const [way, family] of Object.entries(BROWSER_WAYS)) {
+        const how = at(t, `wayBack.how.${way}`) ?? {};
+        expect(how.name, `wayBack.how.${way}.name`).toBeTruthy();
+        expect(how['1'], `wayBack.how.${way}.1`).toBeTruthy();
+        expect(how.app, `wayBack.how.${way}.app`).toBeTruthy();
+        // No drawing for it (lesson 0's show the device's usual browser): no number to point at.
+        expect(numberRefs(Object.values(how).join('\n')).pointed, way).toEqual([]);
+        const lines: [string, string][] = Object.entries(how).map(([k, v]) => [`how.${k}`, String(v)]);
+        for (const kind of ['tab', 'site', 'app']) {
+          const own = at(t, `wayBack.${kind}.${way}`);
+          if (own === undefined) continue;
+          lines.push([kind, own]);
+          if (kind !== 'app') expect(own, `wayBack.${kind}.${way}`).toContain('{icon}');
+          // The line under the Open key is on the first screen: the fold test measures the device's
+          // words on the smallest phones (tests/e2e/fold.spec.ts), so a browser's may not be longer.
+          if (kind === 'tab') {
+            expect(own.length, `wayBack.tab.${way} is longer than wayBack.tab.${family}`).toBeLessThanOrEqual(
+              at(t, `wayBack.tab.${family}`).length,
+            );
+          }
+        }
+        if (family === 'iphone') {
+          for (const [key, words] of lines) for (const w of safari) expect(words, `wayBack.${way} ${key}`).not.toContain(w);
+          expect(at(t, `wayBack.tab.${way}`), 'iPhone browsers but Safari have their own line under the Open key').toBeTruthy();
+        }
       }
     });
 

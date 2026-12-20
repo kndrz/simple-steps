@@ -21,7 +21,8 @@ import { parse } from 'yaml';
 import { wayBackLines } from '../../src/lib/come-back';
 import type { Lesson } from '../../src/lib/schema';
 import { doFirst, ready, tasksOf } from './practice-helpers';
-import { agents, builtPages, config, openExtra, shownWays, standIn, t } from './helpers';
+import { BACK_FAMILIES, type BrowserWay, familyOfWay, waysOf } from '../../src/lib/open-link';
+import { agents, browserAgents, builtPages, config, openExtra, shownWays, standIn, t } from './helpers';
 
 const others = (config.locales as string[]).filter((l) => l !== config.defaultLocale);
 const ownLanguage = (p: string) => !others.some((o) => p.startsWith(`${o}/`));
@@ -268,10 +269,76 @@ test('without JavaScript, "Show me how" opens under its key with every device\'s
   await openExtra(page);
   await page.locator('details[data-way-back-how] > summary').click();
   const ways = page.locator('details[data-way-back-how] .way-back-device');
-  await expect(ways).toHaveCount(Object.keys(agents).length);
+  // Every device's, and every browser's with its own (Chrome, Firefox or Edge on an iPhone, Samsung Internet).
+  await expect(ways).toHaveCount(BACK_FAMILIES.flatMap(waysOf).length);
   for (const way of await ways.all()) await expect(way).toBeVisible();
   expect(page.url()).toBe(lesson);
   await context.close();
+});
+
+/** True when the locale has words of its own at `key` (a browser's way may use its device's). */
+const has = (key: string) => {
+  try {
+    return Boolean(t(key));
+  } catch {
+    return false;
+  }
+};
+
+test("Chrome, Firefox and Edge on an iPhone, Samsung Internet: each browser's own way between the tabs, never Safari's", async ({
+  browser,
+}, info) => {
+  // Review 2026-12-20: Chrome on an iPhone was told Safari's ⋯, "All Tabs" and "press Safari".
+  test.skip(info.project.name !== 'phone', 'one run: each browser has its own context here');
+  const found = openThenTab();
+  test.skip(!found, 'no step goes on in the tab its Open key opened');
+  const app = steps().find((p) => lineOf('app').test(html(p)));
+  const safari = [t('wayBack.how.iphone.2').replace(/^\P{L}+|\P{L}+$/gu, ''), 'Safari'];
+  for (const [way, named] of Object.entries(browserAgents)) {
+    const family = familyOfWay(way as BrowserWay);
+    /** The way a kind of line shows: the browser's own words, else its device's. */
+    const shown = (kind: string) => (has(`wayBack.${kind}.${way}`) ? way : family);
+    for (const [name, userAgent] of Object.entries(named)) {
+      const who = `${name} (${way})`;
+      const context = await browser.newContext({ userAgent, viewport: { width: 375, height: 667 } });
+      const page = await context.newPage();
+      // Under the Open key: back to this lesson, with this browser's tabs key (a square with a number but in Safari).
+      await page.goto(found!.open);
+      await expect(page.locator(`.player-head [data-way-back="tab"] [data-for="${shown('tab')}"]`), who).toBeVisible();
+      expect(await shownWays(page, '.player-head [data-way-back="tab"]'), who).toEqual([
+        { device: shown('tab'), words: written(`wayBack.tab.${shown('tab')}`, 'android') },
+      ]);
+      // The next step, in the site's tab: both ways in the fold, then "Show me how" with this browser's lines, no drawing.
+      await page.goto(found!.next);
+      await openExtra(page);
+      const site = (await page.locator('.player-head > h1 + [data-way-back="site"]').getAttribute('data-site'))!;
+      expect(await shownWays(page, '[data-step-extra] [data-way-back="site"]'), who).toEqual([
+        { device: shown('site'), words: written(`wayBack.site.${shown('site')}`, 'android', site) },
+      ]);
+      await page.getByRole('button', { name: t('wayBack.how.open') }).click();
+      const panel = page.getByRole('dialog', { name: t('wayBack.how.title') });
+      const section = panel.locator('.way-back-device:visible');
+      await expect(section, who).toHaveCount(1);
+      await expect(section, who).toHaveAttribute('data-for', way);
+      await expect(section.locator('img'), `${who}: lesson 0's drawing shows another browser`).toHaveCount(0);
+      const lines = await section.locator('.way-back-lines li').allInnerTexts();
+      expect(lines, who).toEqual(lines.map((_, i) => t(`wayBack.how.${way}.${i + 1}`)));
+      expect(lines.length, who).toBeGreaterThan(1);
+      if (family === 'iphone') for (const w of safari) expect(await panel.innerText(), who).not.toContain(w);
+      await page.keyboard.press('Escape');
+      // A step that involves another app: the way back from it, in this browser's words.
+      if (app) {
+        await page.goto(app);
+        await openExtra(page);
+        expect(await shownWays(page, '[data-step-extra] [data-way-back="app"]'), who).toEqual([
+          { device: shown('app'), words: written(`wayBack.app.${shown('app')}`, family) },
+        ]);
+        if (family === 'iphone')
+          expect((await shownWays(page, '[data-step-extra] [data-way-back="app"]'))[0]?.words, who).not.toContain('Safari');
+      }
+      await context.close();
+    }
+  }
 });
 
 /** Finish the step's practice, the way a learner does. */

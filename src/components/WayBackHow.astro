@@ -7,15 +7,20 @@
  * (locales › wayBack.how.<device>, numbered like the drawing; tests/unit/way-back.test.ts), and on
  * a phone what to do when the site's own app opened instead of the website (`.app`).
  *
+ * A browser with a way of its own (src/lib/open-link.ts › BROWSER_WAYS: Chrome, Firefox or Edge on
+ * an iPhone, Samsung Internet) has its own lines (locales › wayBack.how.<way>, with a `name`) and no
+ * drawing: lesson 0's show the device's usual browser, where its tabs key is elsewhere.
+ *
  * Without JavaScript it is a <details> that opens under its key, with every device's way (the page
- * cannot know the device unless its address has it). With JavaScript it is a dialog over the page
- * (src/scripts/explain.ts › initSheets) with the browser's own device only (src/scripts/open-link.ts).
+ * cannot know the device unless its address has it) and every browser's. With JavaScript it is a
+ * dialog over the page (src/scripts/explain.ts › initSheets) with the browser's own way only
+ * (src/scripts/open-link.ts).
  */
 import Undo2 from '@lucide/astro/icons/undo-2';
 import X from '@lucide/astro/icons/x';
 import type { WayBackPicture } from '../lib/content';
 import { deviceList, makeT } from '../lib/i18n';
-import { BACK_FAMILIES, type BackFamily } from '../lib/open-link';
+import { BACK_FAMILIES, type BackFamily, type BackWay, waysOf } from '../lib/open-link';
 import { asset } from '../lib/urls';
 
 interface Props {
@@ -35,24 +40,26 @@ const line = (key: string) => {
     return undefined;
   }
 };
-const families: BackFamily[] = family ? [family] : [...BACK_FAMILIES];
-const ways = families.map((f) => {
+const kinds: BackWay[] = (family ? waysOf(family) : BACK_FAMILIES.flatMap(waysOf)).filter((w) => line(`wayBack.how.${w}.1`) !== undefined);
+const ways = kinds.map((w) => {
   const lines: string[] = [];
-  for (let n = 1, l = line(`wayBack.how.${f}.1`); l !== undefined; n++, l = line(`wayBack.how.${f}.${n}`)) lines.push(l);
-  return { family: f, lines, note: line(`wayBack.how.${f}.note`), app: line(`wayBack.how.${f}.app`), picture: pictures[f] };
+  for (let n = 1, l = line(`wayBack.how.${w}.1`); l !== undefined; n++, l = line(`wayBack.how.${w}.${n}`)) lines.push(l);
+  const picture = (BACK_FAMILIES as readonly string[]).includes(w) ? pictures[w as BackFamily] : undefined;
+  return { way: w, lines, note: line(`wayBack.how.${w}.note`), app: line(`wayBack.how.${w}.app`), picture };
 });
-const name = (f: BackFamily) => (f === 'computer' ? deviceList(lang, ['windows', 'mac', 'chromebook']) : t(`platforms.${f}.name`));
+const name = (w: BackWay) =>
+  w === 'computer' ? deviceList(lang, ['windows', 'mac', 'chromebook']) : (line(`wayBack.how.${w}.name`) ?? t(`platforms.${w}.name`));
 ---
 <details class="way-back-how" data-way-back-how>
   <summary class="button button-secondary" lang={labelLang}><Undo2 class="icon" />{t('wayBack.how.open')}</summary>
-  <div class="way-back-panel" data-way-back-panel lang={labelLang}>
+  <div class="way-back-panel" data-way-back-panel data-family={family} lang={labelLang}>
     <h2 class="way-back-title" id="way-back-title" tabindex="-1">{t('wayBack.how.title')}</h2>
     {
       ways.map((w) => (
-        <section class="way-back-device" data-for={family ? undefined : w.family} aria-labelledby={families.length > 1 ? `way-back-${w.family}` : undefined}>
-          {families.length > 1 && (
-            <h3 class="way-back-device-name" id={`way-back-${w.family}`}>
-              {name(w.family)}
+        <section class="way-back-device" data-for={w.way} aria-labelledby={ways.length > 1 ? `way-back-${w.way}` : undefined}>
+          {ways.length > 1 && (
+            <h3 class="way-back-device-name" id={`way-back-${w.way}`}>
+              {name(w.way)}
             </h3>
           )}
           {w.picture && <img class="way-back-drawing" src={asset(w.picture.src)} alt={w.picture.alt} lang={w.picture.lang} loading="lazy" decoding="async" />}
