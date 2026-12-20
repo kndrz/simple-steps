@@ -90,6 +90,16 @@ async function measure(page: Page, path: string) {
       return null;
     };
     const tryBlock = document.querySelector('.player-media [data-try]:not([hidden])');
+    // What the first task asks to press: on the first iPhone SE it only starts above the keys (practiceWalk).
+    const first = JSON.parse(document.querySelector('[data-try-data]')?.textContent || '{}').tasks?.[0] as
+      | { do: string; target: string[] }
+      | undefined;
+    const firstTarget = (el: Element) =>
+      first?.do === 'tap'
+        ? !!el.closest('[data-try-screen]') && first.target.includes(el.getAttribute('data-part') ?? '')
+        : first?.do === 'choose'
+          ? !!el.closest('[data-try-options="0"]')
+          : !!el.closest('form[data-try-type]');
     const keysOf = (sel: string) => [...document.querySelectorAll<HTMLElement>(`${sel} > *`)].filter((el) => el.getClientRects().length);
     /** True when the keys of a row stand side by side (every key starts above the bottom of every other). */
     const oneRow = (sel: string) => {
@@ -97,6 +107,7 @@ async function measure(page: Page, path: string) {
       return Math.max(...boxes.map((b) => b.top)) < Math.min(...boxes.map((b) => b.bottom)) - 1;
     };
     return {
+      height: window.innerHeight,
       scrollY: window.scrollY,
       nav: box(document.querySelector('.player-nav'))!,
       h1: box(document.querySelector('.player-head h1'))!,
@@ -108,13 +119,20 @@ async function measure(page: Page, path: string) {
       screen: tryBlock ? box(tryBlock.querySelector('[data-try-screen]')) : null,
       tick: box(document.querySelector('[data-did-it]')),
       // What a learner presses after the step's text and in "Try it" (src/scripts/fit.ts moves them).
+      // A part of the practice screen that waits unseen under the keys as the step opens (is-out,
+      // src/scripts/try-it.ts) shows no half key: not counted.
       keys: [...document.querySelectorAll('.player-body > :not(.step-text), .player-try [data-try]:not([hidden]) > *')]
         .flatMap((block) =>
           block.matches('[data-did-it]')
             ? [block]
             : [...block.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])')],
         )
-        .map((el) => ({ name: `${el.tagName.toLowerCase()} "${(el.textContent ?? '').trim().slice(0, 30)}"`, box: box(el) }))
+        .filter((el) => el.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+        .map((el) => ({
+          name: `${el.tagName.toLowerCase()} "${(el.textContent ?? '').trim().slice(0, 30)}"`,
+          box: box(el),
+          firstTarget: firstTarget(el),
+        }))
         .filter((k) => k.box && k.box.height > 0),
       card: box(document.querySelector('[data-come-back]:not([hidden])')),
       open: box(document.querySelector('.player-head [data-open]')),
@@ -171,7 +189,9 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
     if (m.zoom && m.zoom.bottom > keys) wrong(`zoom key ends at ${m.zoom.bottom}`);
   }
   if (cut(m.tick, keys)) wrong(`tick cut in two at ${m.tick!.top}-${m.tick!.bottom}`);
-  for (const k of m.keys) if (cut(k.box, keys)) wrong(`${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}`);
+  // On a phone under 640px tall the first task's target only starts on the first screen (its top 48px).
+  const starts = (k: (typeof m.keys)[number]) => k.firstTarget && m.height < 640 && k.box!.top + Math.min(48, k.box!.height) <= keys;
+  for (const k of m.keys) if (cut(k.box, keys) && !starts(k)) wrong(`${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}`);
   return misses;
 }
 

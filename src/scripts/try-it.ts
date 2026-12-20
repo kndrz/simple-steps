@@ -176,7 +176,8 @@ function setUp(root: HTMLElement) {
    * none waits half under them, where a finger meant for it would press Next (axe, target-size).
    * Only their look: nothing moves, they can still be pressed and reached with Tab. They are back
    * as soon as the page scrolls or a key of the practice gets the focus, or with the next task.
-   * Never what the task asks to press (on the first iPhone SE it may only start above the keys).
+   * What the task asks to press stays when its top 48px show (on the first iPhone SE it may only
+   * start above the keys); a mere strip of it waits unseen too (the come-back card open above it).
    */
   function hideUnderKeys(target: HTMLElement | undefined) {
     const nav = document.querySelector<HTMLElement>('.player-nav');
@@ -184,7 +185,8 @@ function setUp(root: HTMLElement) {
     const keys = nav.getBoundingClientRect();
     const under = parts().filter((part) => {
       const r = part.getBoundingClientRect();
-      return part !== target && r.height > 0 && r.bottom > keys.top && r.top < keys.bottom;
+      const starts = part === target && r.top + Math.min(START, r.height) <= keys.top;
+      return !starts && r.height > 0 && r.bottom > keys.top && r.top < keys.bottom;
     });
     if (!under.length) return;
     for (const part of under) part.classList.add('is-out');
@@ -209,7 +211,7 @@ function setUp(root: HTMLElement) {
     hintKey!.parentElement!.before(...lists);
     const room = roomOnView();
     // A phone's one column (player.css: under 62em); a laptop keeps the screen first, whatever its height.
-    const phone = room.phone && window.matchMedia('(max-width: 61.99em)').matches;
+    const phone = room.phone && window.matchMedia(ONE_COLUMN).matches;
     const list = current?.do === 'choose' && phone ? targetOf(current) : undefined;
     if (!list) return;
     const end = list.getBoundingClientRect().bottom;
@@ -228,6 +230,12 @@ function setUp(root: HTMLElement) {
     const current = data!.tasks[task];
     const player = root.closest<HTMLElement>('.player');
     player?.classList.remove('is-tight');
+    // A phone's one column: the screen places its own parts (the target in view, the ones under the
+    // keys unseen), so src/scripts/fit.ts leaves it where it stands (is-placed) and the room it may
+    // have given it below goes back.
+    const placed = roomOnView().phone && window.matchMedia(ONE_COLUMN).matches;
+    screen!.classList.toggle('is-placed', placed);
+    if (placed) screen!.style.removeProperty('margin-top');
     uncut();
     arrange(current, true);
     const room = roomOnView();
@@ -427,6 +435,10 @@ function setUp(root: HTMLElement) {
 
 /** px kept between what is brought into view and the edges of the room (the keys, the top). */
 const AIR = 8;
+/** px of what the task asks to press that show above the keys for a finger to find it (tests/e2e/fold.spec.ts). */
+const START = 48;
+/** The phone's one column (player.css): the practice comes after the step's head, the keys at the foot. */
+const ONE_COLUMN = '(max-width: 61.99em)';
 
 /**
  * Where things can be seen now, in the window's coordinates: inside the visual viewport (a phone's

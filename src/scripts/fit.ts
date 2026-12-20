@@ -22,6 +22,8 @@
  *   each part of "Try it" (the task, the look-alike screen with its drawn keys, our panel): one that
  *   would peek out from under the keys moves down, whole, just below their top edge (the main key,
  *   "I did it, next", ticks too). Links inside the text stay where they are (the text reads on).
+ *   On a phone the look-alike screen places its own parts instead (src/scripts/try-it.ts, `is-placed`):
+ *   what the task asks to press in view, the parts under the keys unseen until the page moves.
  */
 import { type Crop, windowAround } from '../lib/crop';
 import { LAYOUT_CHANGED } from './come-back';
@@ -172,6 +174,7 @@ export function initFit() {
     unclear();
     // One by one, top to bottom: a block that moves takes the ones under it along.
     for (const block of blocks) {
+      if (block.matches('.is-placed')) continue;
       // A top margin that collapses with the one above it moves the block only past the larger of
       // the two: grow the room the block has now (the gap to the block above), not the margin.
       for (let tries = 0, by = cutBy(block); by > 0 && tries < 3; tries++, by = cutBy(block)) {
