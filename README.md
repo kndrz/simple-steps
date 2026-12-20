@@ -58,8 +58,8 @@ name.
 
 Today: 23 lessons written in Lithuanian and English, from "how this site works" and your first
 email address to passwords, scams, finding a recipe, using AI for work and choosing an AI app.
-22 lessons are on the site: lesson 2, saving your progress with an email code, appears where that
-is switched on (`features.emailCodeLogin` in `site.config.yaml`).
+22 lessons are on the site, 23 where saving progress is switched on: lesson 2, saving your progress
+with an email code, appears only there (`features.emailCodeLogin` in `site.config.yaml`).
 
 ## Contribute (no code needed)
 

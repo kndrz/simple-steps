@@ -1,9 +1,11 @@
 /**
  * The numbers the README gives (lessons, levels, topics) are the numbers the site shows. A level or
  * a topic without lessons is not shown (docs/CURRICULUM.md), and a lesson counts once whatever
- * languages it is in. Counted over the languages and switches of site.config.yaml, so a fork checks
- * its own: lessons written, and those on the site (a lesson whose switch, `needs:`, is off keeps its
- * page, but no list names it; finding 17 of the 2026-12-20 review: "23 lessons", 22 listed).
+ * languages it is in. Counted over the languages of site.config.yaml, so a fork checks its own:
+ * lessons written, and those on the site with every switch off and with every switch on (a lesson
+ * whose switch, `needs:`, is off keeps its page, but no list names it; finding 17 of the 2026-12-20
+ * review: "23 lessons", 22 listed). Both, whatever the config's switches: a site that turns saving
+ * progress on keeps the same README, and its gate must pass too.
  * The lesson lists of docs/FORKING.md (unverified:, screenshots, country places) too, and what
  * docs/CURRICULUM.md calls planned.
  */
@@ -46,12 +48,17 @@ function ids(file: string, key: string): string[] {
   return (data[key] ?? []).map((x) => x.id);
 }
 
-/** Lessons on the site: written, and their switch (`needs:`) on in site.config.yaml. */
-const switchedOn = (data: Record<string, unknown>) => typeof data.needs !== 'string' || Boolean(config.features?.[data.needs]);
+/** Lessons on a site with these switches: written, and their switch (`needs:`) on. */
+const onSite = (written: Record<string, unknown>[], features: Record<string, boolean>) =>
+  written.filter((data) => typeof data.needs !== 'string' || Boolean(features[data.needs]));
 
 describe('README numbers', () => {
   const written = writtenLessons();
-  const lessons = written.filter(switchedOn);
+  const switches = [...new Set(written.map((d) => d.needs).filter((n): n is string => typeof n === 'string'))];
+  /** Every switch off (the shipped config), and every switch on (saving progress with its login). */
+  const off = onSite(written, {});
+  const on = onSite(written, Object.fromEntries(switches.map((n) => [n, true])));
+  const lessons = onSite(written, config.features ?? {});
 
   it('reads numbers in words and digits', () => {
     expect(readmeNumber('Today: 23 lessons written in two languages', 'lessons written')).toBe(23);
@@ -59,19 +66,33 @@ describe('README numbers', () => {
     expect(readmeNumber('no count here', 'topics')).toBeUndefined();
   });
 
-  it('the lessons written, and the lessons on the site with its switches as they are', () => {
+  it('the lessons written, and the lessons on the site with saving progress off and on', () => {
     expect(readmeNumber(readme, 'lessons written'), 'README: "<n> lessons written"').toBe(written.length);
-    expect(readmeNumber(readme, 'lessons are on the site'), 'README: "<n> lessons are on the site"').toBe(lessons.length);
+    expect(readmeNumber(readme, 'lessons are on the site'), 'README: "<n> lessons are on the site" (every switch off)').toBe(off.length);
+    if (on.length !== off.length) {
+      const m = readme.match(/\b(\d+) where saving progress is switched on\b/);
+      expect(Number(m?.[1]), 'README: "<n> where saving progress is switched on" (every switch on)').toBe(on.length);
+    }
     // Each lesson left out is named with the switch that brings it.
-    for (const data of written.filter((d) => !switchedOn(d))) {
+    for (const data of written.filter((d) => !off.includes(d))) {
       expect(readme, `README: the switch of a lesson that is not on the site (features.${data.needs})`).toContain(`features.${data.needs}`);
+    }
+    // The site's own switches pick one of the two numbers.
+    expect([off.length, on.length]).toContain(lessons.length);
+  });
+
+  it('the numbers of levels and topics count only those with lessons (the site hides the others), either way', () => {
+    for (const shown of [off, on]) {
+      const used = (key: string, list: string[]) => list.filter((id) => shown.some((l) => l[key] === id)).length;
+      expect(readmeNumber(readme, 'levels'), 'README: "<n> levels"').toBe(used('level', ids('levels.yaml', 'levels')));
+      expect(readmeNumber(readme, 'topics'), 'README: "<n> topics"').toBe(used('group', ids('groups.yaml', 'groups')));
     }
   });
 
-  it('the numbers of levels and topics count only those with lessons (the site hides the others)', () => {
-    const used = (key: string, list: string[]) => list.filter((id) => lessons.some((l) => l[key] === id)).length;
-    expect(readmeNumber(readme, 'levels'), 'README: "<n> levels"').toBe(used('level', ids('levels.yaml', 'levels')));
-    expect(readmeNumber(readme, 'topics'), 'README: "<n> topics"').toBe(used('group', ids('groups.yaml', 'groups')));
+  it("a site with saving progress on passes too (the config's switches change no README number)", () => {
+    const shipped = onSite(written, config.features ?? {});
+    const withSaving = onSite(written, { ...config.features, progressSync: true, emailCodeLogin: true });
+    for (const list of [shipped, withSaving]) expect([off.length, on.length]).toContain(list.length);
   });
 });
 
