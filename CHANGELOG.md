@@ -406,6 +406,20 @@ forks should read **Changed** and **Removed** before pulling).
   yourself) is no longer "planned". `tests/unit/doc-numbers.test.ts` counts the lessons on the site
   with saving progress off and on (23 there), whatever the config's switches, so a site that turns
   it on passes too, and fails while CURRICULUM calls a part planned that lessons already have.
+- **Look-and-feel round 3.** Back / Next never cut a control in two, now also a link in the step's
+  text (the picture gives way, or the text waits whole under the keys), the come-back card's keys
+  on the first iPhone SE, the Open key, the way back and the zoom key (they move down whole). With
+  the text twice as big a laptop shows a step in one column, the top keys in one row (the step's
+  room in rem, not the screen's width), a ticked "I did it" no longer pushes the page sideways on a
+  phone, a key's words keep their room at 320px, and the step fits itself again when the text size
+  changes while it is open. "Where do I start?" on a phone: the answers right under the question,
+  the line about it after them, so the first answer is on a 320 × 568 phone's first screen. The
+  come-back card is tight on every screen (196 to 230px on a laptop, now 160px; across a page its
+  keys stand right of its words, 94px). Try it's drawn address bar takes a row of its own under
+  400px, so "accounts.google.com" no longer breaks in two at 390px. On the card, "Print this page"
+  reads from the left on a phone. New checks in `tests/e2e/look.spec.ts`, `fold.spec.ts` (step
+  text links and the come-back card at 320 × 568 to 1280 × 800) and `a11y.spec.ts` (text twice as
+  big on every kind of page). Scores and boards: `docs/DESIGN.md` › "Look-and-feel round 3".
 - **Look-and-feel round 2.** The footer stands on a band of its own (`--sunken`, under a thin
   line), so the end of the page shows at a glance. Home: the ways into the lessons in one row ("See
   all lessons" with "Where do I start?" and "Lessons by level" beside it); the links for some

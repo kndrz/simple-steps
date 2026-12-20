@@ -154,6 +154,8 @@ idea with nothing to press is the only exception.
 - **Targets:** keys at least 64px tall (`--target`), Back / Next 72px (64px on a phone, in a bar
   no taller than 80px), the home key 92px, menu and footer links 60px, the player's two top keys
   56px (48px on a phone), any link in a list at least 48px. Tests fail below 48px.
+- A key's sides are 1.4rem, never more than 8% of the screen: with the text twice as big on a 320px
+  phone wider sides left a key's words 80px and broke "Tęsti" in two.
 - Space scale `--s-1..8` (5 to 90px). Related things sit close, groups are far apart.
 
 ## Motion
@@ -216,7 +218,10 @@ word next to them is the name.
 **Player** (`/lessons/<id>/<n>/`), the core:
 - Top bar with only two keys: "Lessons" (leave) and "Stuck?" (help). No site menu here. On a
   laptop (from 992px) the stones stand between the two keys, like an app's progress bar, and the
-  words' column starts with the lesson's name and "Step 3 of 8" (`tests/e2e/look.spec.ts`).
+  words' column starts with the lesson's name and "Step 3 of 8" (`tests/e2e/look.spec.ts`). The
+  laptop layout follows the step's room in rem (45.6rem, a container query), not the screen's width:
+  with the text twice as big a laptop shows the step in one column as a tablet does, the top keys in
+  one row (round 3).
 - Lesson name, "Step 3 of 8" with the stones under it (one row: fourteen stones fit at 360px), the
   step title, then the picture or video, the text, the warning, the "Help" fold and the "I did it"
   tick. On a step with a
@@ -284,7 +289,8 @@ word next to them is the name.
   The browser's own controls stay as the fallback without JavaScript.
 - "I did it": a paper-list tick, remembered per learner, answered with one plain word ("Good.").
   It never blocks Next. Only a step of `kind: do` has it (the learner acts now); a step to read or
-  an example to spot has none ([step kinds](LESSONS.md#step-kinds)).
+  an example to spot has none ([step kinds](LESSONS.md#step-kinds)). With the text twice as big on
+  a phone "Good." takes a row of its own, so the page never scrolls sideways.
 - **"Open gmail.com".** A step that sends the learner to a real website (`open:` in the step,
   [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)) has a big key right under its title with
   the real address on it, "Open gmail.com" and the new-tab icon. It opens the site in a new tab
@@ -354,7 +360,9 @@ word next to them is the name.
   place of part of the picture: the picture shrinks as far as it may, and the card's title stands
   on the first screen at every phone size, in every language (`tests/e2e/fold.spec.ts`). Closed,
   the picture takes its room back and the focus goes to it. Never in lesson 0; hidden without
-  JavaScript (`tests/e2e/come-back.spec.ts`).
+  JavaScript (`tests/e2e/come-back.spec.ts`). Tight on every screen (round 3: 196 to 230px on a
+  laptop, 160px now beside a picture); where the step's head runs across the page (no picture, a
+  Try it step) on a laptop its keys stand right of its words, one band about 95px tall.
 - "Stuck?" opens a sheet over the step: send this step to a helper (the device's own share sheet,
   or the link is copied), print the whole lesson, go back to the step. Without JavaScript it is a
   plain section at the end of the page.
@@ -370,6 +378,12 @@ word next to them is the name.
   stand above Back / Next, in every language, and on at least 88% of the steps the whole text does
   (`tests/e2e/fold.spec.ts`; round 2: 67 of 161 steps ran under the keys, now 10 in Lithuanian, 2
   in English, the come-back card closed); tips and the tick may follow under them.
+- **Back / Next never cut a control in two** (WCAG 2.5.8): a link in the step's text, the come-back
+  card's keys, the Open key and the way back, the zoom key, help, the tick and each part of Try it.
+  The picture above the text gives way when it may; otherwise the block moves down whole, just below
+  the keys' top edge (`src/scripts/fit.ts`; `tests/e2e/fold.spec.ts` at 320 × 568, 768 × 1024 and
+  1280 × 800, `tests/e2e/a11y.spec.ts` with the text twice as big). The step fits itself again when
+  the text size changes while it is open.
 
 - The stones show what the learner did, not where they are: a tick only on a step they ticked, a
   full grey stone on one they read or skipped, an empty one on a step they never opened (lesson 0
@@ -489,7 +503,9 @@ last changed first), finished, and not started yet, short rows with the title on
 (`progressGroups` in `src/lib/progress/state.ts`). A started or finished lesson is a card like a
 key with its state, and the whole card is its link; the lessons not started yet stand on one plain
 sheet like home's (thin line, no edge), a row per lesson in two columns where they fit, each row
-its link (twenty key-shaped cards made the page loud; `tests/e2e/look.spec.ts`). Under the lists, "Print my progress card" is a plain key: "Continue" is the one
+its link (twenty key-shaped cards made the page loud; `tests/e2e/look.spec.ts`). On the card
+itself (`/card/`) "Print this page" reads from the left on a phone, as wide as the text, like
+"Continue" (round 3). Under the lists, "Print my progress card" is a plain key: "Continue" is the one
 amber key of the page (`tests/e2e/look.spec.ts` counts them on every kind of page). It says how far the learner is in ticks:
 "Tasks done: 2 of 5" counts the steps to do they ticked on their device (tasks, not steps: the
 player's "Step 4 of 7" counts every step, steps to read too; `countLine` in `src/lib/progress/state.ts`
@@ -570,7 +586,10 @@ start?".
 
 **"Where do I start?"** (`/where/`, then `/where/2/` …): one yes/no question per page, from the
 level questions in `levels.yaml`, in level order. Above the question the name of the walk and
-"Question 2 of 6"; the first page adds one line (a few questions, nothing is saved or sent). Two
+"Question 2 of 6"; the first page adds one line (a few questions, nothing is saved or sent). On a
+phone that line comes after the answers and the question is a little smaller, so every question's
+first answer is on a 320 × 568 phone's first screen, both answers on 360 × 740 (round 3,
+`tests/e2e/look.spec.ts`). Two
 big answer keys side by side on a wide screen, stacked on a phone, each saying where it leads:
 "Yes / On to the next question" (the last one: "Then this fits: Advanced") and "No, or not sure /
 Then start at: Start". "No" opens the level before the question's level, the last "Yes" the last
@@ -594,6 +613,9 @@ drawn like the app they stand for (thin outlines, pill-shaped fields, underlined
 titles, an ad marked by its own word), not like our keys: no bottom edge, no amber. That is the
 one place where a pressable thing does not look like our key, because it is a picture of another
 app that the learner may press; every part is still a real button with a name and at least 48px.
+The drawn browser's address bar takes a row of its own when the drawn screen is narrower than 20rem
+(400px), so an address like accounts.google.com shows whole on one line; one too long even for
+that row ends in "…", as in a browser (round 3: it broke in two at 390px; `tests/e2e/look.spec.ts`).
 Under the screen: the answer (green with a tick for right, grey for "not there yet", blue with a
 lightbulb for the hint), our own field with an **Enter** key for typing, two to four answer keys
 for a choice, and the plain key **Show me a hint**, which also rings the part with the marker
@@ -1066,6 +1088,53 @@ beside its question, the answers still one column ([Baymard](https://baymard.com
 [NN/g cognitive load](https://nngroup.com/articles/4-principles-reduce-cognitive-load)); "Step 3 of
 8" stays in the words' column beside the lesson's name ([W3C multi-page forms](https://w3.org/WAI/tutorials/forms/multi-page/),
 [Baymard progress indicators](https://baymard.com/blog/progress-indicator-ui-ux)).
+
+**Look-and-feel round 3 (2026-12-20):** an outside review of round 2 scored it lower than we did
+(Try it 7.5, My progress and the card 7.5, help and footer 7.5, legal pages 7) and looked the way a
+reader with big text does: `html { font-size: 200% }`, the first screen at 320 × 568 to 1280 × 800.
+Its seven fixes were confirmed on the built site first (shots and `a11y.spec`). Then every kind of
+page was shot again (360, 768, 1280, light and dark, Lithuanian and English, the text twice as
+big at 320, 768 and 1280, the first screen at 320 × 568 and 412 × 839) and scored; one control cut
+in two by Back / Next caps a page at 8. Each fix has a check that fails on the build before it.
+
+| Page | Outside, round 2 | Before | After | What changed |
+|---|---|---|---|---|
+| Home | 9 | 9 | 9 | nothing to fix (text twice as big checked at 320 to 1280px) |
+| "Where do I start?" | 8.5 | 8 | 9 | on a phone the answers right under the question, its one line after them, the question a little smaller: the first answer is on a 320 × 568 phone's first screen for every question (it was under the fold), both answers on 360 × 740 |
+| A level's page, the lists, the start question | 9 | 9 | 9 | nothing to fix |
+| A lesson's first page | 9 | 9 | 9 | nothing to fix; topic and level stay two 48px rows at 360px (below) |
+| A step with the Open key | 9 | 8 | 9 | with the text twice as big a laptop showed the step in two squeezed columns, the top keys on two rows and the way back cut by Back / Next: now one column, the top keys in one row, the way back waits whole under the keys while the Open key stays in sight; a ticked "I did it" made the page 445px wide at 320px ("Good." now takes a row of its own) |
+| A step in the opened tab, the come-back card | 8.5 | 8 | 9 | the card's key cut by Back / Next at 320 × 568 (6 steps) and a link in the text at 768 × 1024: now whole (the picture gives way, or they wait under the keys); the card is tight on every screen (196 to 230px on a laptop, 160px now; across a page its keys right of its words, 94px) |
+| Try it | 7.5 | 8 | 9 | the drawn address bar takes a row of its own under 400px: "accounts.google.com" on one line at 390 and 412px (it broke in two); with the text twice as big the zoom key never half under the keys |
+| Check yourself | 9 | 9 | 9 | nothing to fix |
+| End of a lesson | 9 | 9 | 9 | nothing to fix |
+| My progress, the card, saving with a code | 7.5 | 8 | 9 | on the card "Print this page" reads from the left on a phone (it was centred on two lines); a key's sides at most 8% of the screen, so "Tęsti" no longer breaks in two at 320px with the text twice as big; the save-code steps checked with sync on |
+| Stuck? sheet, footer | 7.5 | 9 | 9 | the outside review's fixes hold (768px with the text twice as big, two by two at 480px, the focus ring on a row) |
+| Legal pages | 7 | 9 | 9 | the outside review's fix holds (the side list stacks with the text twice as big) |
+| Not found | 9 | 9 | 9 | nothing to fix |
+
+<img src="review/look-r3-overview.webp" alt="Before with a grey frame, after with an amber one. Top row, phones in Lithuanian: Where do I start? at 320 by 568, before only the question shows, after the first answer Taip shows under it; a step with the come-back card, before its key Kaip grįžti čia is cut by Back and Next, after it waits whole under them; the drawn address bar at 412px, before accounts.google.com breaks in two, after it stands whole on a row of its own. Then a laptop step with the text twice as big: before two squeezed columns, the top keys on two rows and the way back cut by Back and Next; after one column, the top keys in one row and the Open key whole above Back and Next. Last, a laptop Try it step: before the come-back card's two keys run half the page each, after they stand right of its words in one short band." width="800">
+
+Per page group, before and after: [steps](review/look-r3-steps.webp) (the card at 320 × 568, a
+link at 768 × 1024, laptop steps with the text twice as big, the tick at 320px, the come-back card
+on a laptop), ["Where do I start?", Try it's address bar, the card's print key](review/look-r3-pages.webp).
+
+Decided in this round (taste calls, sources):
+- "Where do I start?" on a phone: the answers first, the line about the questions after them. A
+  question page is its question and its answers; a hint only when it helps
+  ([GOV.UK question pages](https://design-system.service.gov.uk/patterns/question-pages),
+  [DWP hint text](https://design-system.dwp.gov.uk/components/hint-text)).
+- Try it's address bar: a row of its own rather than a shortened address, so the site's name is
+  always whole, as browsers keep at least the registrable domain in sight
+  ([Chromium URL display guidelines](https://chromium.googlesource.com/chromium/src/+/main/docs/security/url_display_guidelines/url_display_guidelines.md));
+  one too long even for that row ends in "…".
+- A lesson's topic and level stay two rows at 360px, not collapsed to one: they are two facts, each
+  a 48px link, not a long trail ([GOV.UK breadcrumbs](https://design-system.service.gov.uk/components/breadcrumbs/)
+  collapse only long trails on a phone).
+- A short picture beside a long text on a laptop keeps its sticky column (empty under it while
+  the text scrolls): the picture stays in sight while the learner reads its steps.
+- A control Back / Next would cut waits whole under them (empty room above it on the first
+  screen) rather than being half shown: a key half under them is too small to press (WCAG 2.5.8).
 
 ## Library candidates (reusable patterns from this project)
 
