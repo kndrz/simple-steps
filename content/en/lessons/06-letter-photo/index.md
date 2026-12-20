@@ -14,7 +14,7 @@
 # report a scam (police, national cyber security centre) and the phone number.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "08f734d406f2", practice: "0da8a4183f87"}
+translatedFrom: {lang: lt, source: "658587df7703", practice: "0da8a4183f87"}
 countryChecked: [step 6 tip]
 order: 6
 group: life
@@ -66,6 +66,7 @@ steps:
     image:
       src: media/shared/ai/photo-document.svg
       alt: A phone held flat above a sheet of paper on a table. The whole sheet fits on the phone's screen. A sun shows that the place is bright.
+    tip: 'To find your place on the phone, open this website there the way you opened it here. Press **Lessons**, open this lesson and go on to step 3.'
   - title: Add the photo to your question
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}

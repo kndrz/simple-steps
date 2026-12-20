@@ -69,6 +69,7 @@ steps:
     image:
       src: media/shared/ai/photo-document.svg
       alt: Telefonas laikomas tiesiai virš lapo, gulinčio ant stalo. Jo ekrane telpa visas lapas. Saulė rodo, kad vieta šviesi.
+    tip: 'Savo vietą telefone rasite taip: atsidarykite šią svetainę taip pat, kaip čia. Paspauskite **Pamokos**, atverkite šią pamoką ir eikite į 3 žingsnį.'
   - title: Pridėkite nuotrauką prie klausimo
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
