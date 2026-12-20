@@ -46,7 +46,7 @@
 # button does and keep the English name next to it.
 id: 16-chatgpt
 status: published
-translatedFrom: {lang: lt, source: "bd16f741779e"}
+translatedFrom: {lang: lt, source: "ef5d9ece3e8e"}
 countryChecked: [step 3 warning]
 unverified: the sign-up buttons, what the sign-up asks for and the place of Temporary come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 16
@@ -117,28 +117,28 @@ steps:
   - title: Talk instead of typing
     kind: do
     text: |
-      Press the microphone (1) and say your question. Then press the square: your words appear in the text field. Check them and send. The first time, allow the use of the microphone.
+      Press the microphone (1) and say your question. Then press the square (2): your words appear in the text field. Check them and send.
 
-      The button with sound waves (2) starts a spoken conversation. The exit button (often a cross) ends it.
+      The first time, allow the use of the microphone.
     image:
       src: media/shared/chatgpt/voice.svg
-      alt: 'The ChatGPT page. At the right end of the text field, one ring around two buttons: 1 is the microphone, 2 is the round button with sound waves.'
+      alt: 'Two ChatGPT pages. Left: 1 marks the microphone in the text field. Right: while you speak, a wavy line fills the field; 2 marks the round button with a square at its end.'
     tip: |
       The cross next to the square throws the recording away. With the mouse on them, the microphone says **Dictate** and the sound waves **Start Voice**. A computer without a microphone? Skip this step.
 
-      In a spoken conversation ChatGPT answers aloud. On the free plan the spoken conversation has a daily limit. ChatGPT tells you when you reach it. Typing still works.
+      The round button with sound waves, beside the microphone, starts a spoken conversation instead. The exit button (often a cross) ends it. In a spoken conversation ChatGPT answers aloud. On the free plan the spoken conversation has a daily limit. ChatGPT tells you when you reach it. Typing still works.
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus sign (**+**) (1), then **Add photos & files** (2). Pick the photo.
+      Press the plus sign (**+**) (1), then **Photos** (2). Pick the photo.
 
       Write what you want to know, and press the button with the arrow. For example:
 
       **What is this plant, and how do I look after it?**
     image:
-      src: media/shared/chatgpt/plus.svg
-      alt: The ChatGPT page with the menu of the plus sign open under the text field. 1 is the plus sign. 2 is the first line of the menu, with a paper clip.
-    tip: 'ChatGPT can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
+      src: media/shared/chatgpt/phone-plus.svg
+      alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the second line of its menu, with a picture.'
+    tip: 'On a computer, that line is **Add photos & files**, with a paper clip. ChatGPT can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
     warning: Before you send it, cover names, addresses and document numbers in the photo.
   - title: Stop AI training on your chats
     kind: do

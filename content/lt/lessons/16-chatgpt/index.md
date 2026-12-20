@@ -125,28 +125,28 @@ steps:
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
-      Paspauskite mikrofoną (1) ir pasakykite klausimą. Tada paspauskite kvadratėlį: žodžiai atsiras teksto laukelyje. Patikrinkite juos ir išsiųskite. Pirmą kartą leiskite naudotis mikrofonu.
+      Paspauskite mikrofoną (1) ir pasakykite klausimą. Tada paspauskite kvadratėlį (2): žodžiai atsiras teksto laukelyje. Patikrinkite juos ir išsiųskite.
 
-      Mygtukas su garso bangomis (2) pradeda pokalbį balsu. Jį baigia išėjimo mygtukas (dažnai kryželis).
+      Pirmą kartą leiskite naudotis mikrofonu.
     image:
       src: media/shared/chatgpt/voice.svg
-      alt: '„ChatGPT“ puslapis. Teksto laukelio dešinėje vienu žiedu apibrėžti du mygtukai: 1 – mikrofonas, 2 – apvalus mygtukas su garso bangomis.'
+      alt: 'Du „ChatGPT“ puslapiai. Kairėje 1 žymi mikrofoną teksto laukelyje. Dešinėje, kol kalbate, laukelį užpildo banguota linija; 2 žymi apvalų mygtuką su kvadratėliu jo gale.'
     tip: |
       Kryželis šalia kvadratėlio įrašą išmeta. Užvedus pelę, mikrofonas rodo užrašą **Diktuoti**, garso bangos – **Pradėti pokalbį balsu**. Kompiuteris be mikrofono? Šį žingsnį praleiskite.
 
-      Pokalbyje balsu „ChatGPT“ atsako garsiai. Nemokamame plane pokalbis balsu turi dienos limitą. Kai jį pasieksite, „ChatGPT“ apie tai praneš. Rašyti galima toliau.
+      Apvalus mygtukas su garso bangomis šalia mikrofono pradeda pokalbį balsu. Jį baigia išėjimo mygtukas (dažnai kryželis). Pokalbyje balsu „ChatGPT“ atsako garsiai. Nemokamame plane pokalbis balsu turi dienos limitą. Kai jį pasieksite, „ChatGPT“ apie tai praneš. Rašyti galima toliau.
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliuso ženklą (**+**) (1), tada **Pridėti nuotraukų ir failų** (2). Pasirinkite nuotrauką.
+      Paspauskite pliuso ženklą (**+**) (1), tada **Nuotraukos** (2). Pasirinkite nuotrauką.
 
       Parašykite, ką norite sužinoti, ir paspauskite mygtuką su rodykle. Pavyzdžiui:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
-      src: media/shared/chatgpt/plus.svg
-      alt: „ChatGPT“ puslapis, po teksto laukeliu atidarytas pliuso ženklo meniu. 1 – pliuso ženklas. 2 – pirmoji meniu eilutė su sąvaržėle.
-    tip: '„ChatGPT“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
+      src: media/shared/chatgpt/phone-plus.svg
+      alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – antroji meniu eilutė su paveikslėliu.'
+    tip: 'Kompiuteryje ši eilutė vadinasi **Pridėti nuotraukų ir failų**, su sąvaržėle. „ChatGPT“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
     warning: Prieš siųsdami uždenkite nuotraukoje vardus, adresus ir dokumentų numerius.
   - title: Išjunkite DI mokymą iš savo pokalbių
     kind: do
