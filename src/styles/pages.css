@@ -348,6 +348,12 @@
     justify-content: space-between;
     text-align: start;
   }
+  /* "Print this page" on the card: its printer first, the words after it, from the left too. */
+  [data-print-row] .button {
+    width: 100%;
+    justify-content: flex-start;
+    text-align: start;
+  }
 }
 
 /* ---- "Where do I start?": one question per page, two equal answers ---- */
