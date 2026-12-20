@@ -170,6 +170,20 @@ forks should read **Changed** and **Removed** before pulling).
   (lesson 21's switch said "the Wikipedia tab"). Forks: translate the five new `practice.yaml`
   files and the two strings (or delete the files: the steps work without), then run
   `npm run i18n:status`.
+- **Clarity round 3, outside review fixed** (its fixes reached main with round 4). New field `unmarked:` beside `marked:`: a control
+  the text names in bold that the picture does not mark, with the reason (`earlier`, `later`,
+  `device`, `shown`), which `lessons:check` holds true; `mark-on` now fails on a bold control
+  neither marked nor listed, on a do step's picture missing from `capture/picture-marks.json`,
+  and `switch-state` reads steps to read too. New list `meta.phoneWords` (the word for a phone,
+  for `device`). Lessons: the request drawn before sending with the arrow to press (5, 7, 9, 10,
+  13), an iPhone's own photo menu (6, 8, 11, 16), one device and the computer route in sight for
+  copy and paste (9, 10, 11, 12), a signed-in route on every AI lesson (16-19), keep a chat's
+  files (16), work or school accounts (17), a made-up question and one practice chat (19), one
+  store route for Chrome and Edge (20), switching the AI off is two steps, Edge and Chrome (21,
+  a move row keeps finished steps; its Try it moves with Chrome to step 10). `wayBack.tab.iphone` and `wayBack.site.iphone` name the two
+  squares too. Lesson 20's screenshots need Google Chrome (`CHROME=`, docs/CAPTURE.md). Forks:
+  fill `meta.phoneWords`, translate the two `wayBack` lines, and add `unmarked:` where
+  `npm run lessons:check` asks.
 - **Try it on five more lessons.** A look-alike screen on the first step to do of lesson 1
   (Google's sign-in page: **Create account**, then **For my personal use**), lesson 3 (a password
   from words, then the capital letter and number a site asks for), lesson 4 (open Phone, then
