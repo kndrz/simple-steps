@@ -155,7 +155,9 @@ idea with nothing to press is the only exception.
   no taller than 80px), the home key 92px, menu and footer links 60px, the player's two top keys
   56px (48px on a phone), any link in a list at least 48px. Tests fail below 48px.
 - A key's sides are 1.4rem, never more than 8% of the screen: with the text twice as big on a 320px
-  phone wider sides left a key's words 80px and broke "Tęsti" in two.
+  phone wider sides left a key's words 80px and broke "Tęsti" in two. On "Save my progress" a
+  key's icon stands above its words when a step's room is under 10rem (a 320px phone, text twice
+  as big: "Tikrint" and "i" were on two lines; `tests/e2e-sync/a11y.spec.ts`).
 - Space scale `--s-1..8` (5 to 90px). Related things sit close, groups are far apart.
 
 ## Motion
@@ -371,7 +373,9 @@ word next to them is the name.
   the picture takes its room back and the focus goes to it. Never in lesson 0; hidden without
   JavaScript (`tests/e2e/come-back.spec.ts`). Tight on every screen (round 3: 196 to 230px on a
   laptop, 160px now beside a picture); where the step's head runs across the page (no picture, a
-  Try it step) on a laptop its keys stand right of its words, one band about 95px tall.
+  Try it step) on a laptop its keys stand right of its words, one band about 95px tall. Its keys are
+  64px like any key on a laptop, 56px in the phone's one column (like a small key, so the picture
+  keeps its room on the first screen).
 - "Stuck?" opens a sheet over the step: send this step to a helper (the device's own share sheet,
   or the link is copied), print the whole lesson, go back to the step. Without JavaScript it is a
   plain section at the end of the page.
@@ -393,7 +397,10 @@ word next to them is the name.
   the keys' top edge (with the text twice as big a 1280 × 800 laptop may show the Open key only
   after scrolling) (`src/scripts/fit.ts`; `tests/e2e/fold.spec.ts` at 320 × 568, 768 × 1024 and
   1280 × 800, `tests/e2e/a11y.spec.ts` with the text twice as big). The step fits itself again when
-  the text size changes while it is open.
+  the text size changes while it is open, and when the window changes: at once for a new width or
+  60px of height, and after a smaller change of height once it settles with the page at its top (a
+  phone's sliding address bar comes with a scrolled page, so nothing moves under the finger;
+  `tests/e2e/refit.spec.ts`).
 
 - The stones show what the learner did, not where they are: a tick only on a step they ticked, a
   full grey stone on one they read or skipped, an empty one on a step they never opened (lesson 0
@@ -665,9 +672,12 @@ drawn like the app they stand for (thin outlines, pill-shaped fields, underlined
 titles, an ad marked by its own word), not like our keys: no bottom edge, no amber. That is the
 one place where a pressable thing does not look like our key, because it is a picture of another
 app that the learner may press; every part is still a real button with a name and at least 48px.
-The drawn browser's address bar takes a row of its own when the drawn screen is narrower than 20rem
-(400px), so an address like accounts.google.com shows whole on one line; one too long even for
-that row ends in "…", as in a browser (round 3: it broke in two at 390px; `tests/e2e/look.spec.ts`).
+The drawn browser's address bar always shows the whole address: on one line when it fits, else it
+wraps after a dot or a slash (`accounts.` / `google.com`), never inside a piece that fits a line and
+never cut to "…"; a pill on one line, a rounded box on two. It stays beside the browser's keys down
+to a 16rem frame (a row of its own made the bar 127px tall at 412px and pushed the part to press
+under Back / Next; outside review of round 3), so at 412 × 839 what the first task asks to press is
+on the first screen (`tests/e2e/look.spec.ts`).
 Under the screen: the answer (green with a tick for right, grey for "not there yet", blue with a
 lightbulb for the hint), our own field with an **Enter** key for typing, two to four answer keys
 for a choice, and the plain key **Show me a hint**, which also rings the part with the marker

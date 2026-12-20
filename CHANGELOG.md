@@ -538,12 +538,17 @@ forks should read **Changed** and **Removed** before pulling).
   window). "Where do I start?" on a phone: the answers right under the question, the line about it
   after them, so the first answer is on a 320 × 568 phone's first screen. The
   come-back card is tight on every screen (196 to 230px on a laptop, now 160px; across a page its
-  keys stand right of its words, 94px). Try it's drawn address bar takes a row of its own under
-  400px, so "accounts.google.com" no longer breaks in two at 390px, and at its end "Start again"
-  never waits half under Back / Next on a phone (it moves down whole). On the card, "Print this page"
-  reads from the left on a phone. New checks in `tests/e2e/look.spec.ts`, `fold.spec.ts` (step
-  text links and the come-back card at 320 × 568 to 1280 × 800) and `a11y.spec.ts` (text twice as
-  big on every kind of page). Scores and boards: `docs/DESIGN.md` › "Look-and-feel round 3".
+  keys stand right of its words, about 100px; its keys 64px on a laptop). Try it's drawn address
+  bar shows the whole address: on one line when it fits, else it wraps after a dot or a slash
+  beside the browser's keys (never "…"), so the part to press stays on a 412 × 839 phone's first
+  screen; at its end "Start again" never waits half under Back / Next on a phone (it moves down
+  whole). The step fits itself again after a small change of the window's height too, once it
+  settles. On "Save my progress", with the text twice as big on a small phone a key's icon stands
+  above its words, so no word breaks in two. On the card, "Print this page" reads from the left on
+  a phone. New checks in `tests/e2e/look.spec.ts`, `refit.spec.ts`, `fold.spec.ts` (step text
+  links and the come-back card at 320 × 568 to 1280 × 800), `a11y.spec.ts` (text twice as big on
+  every kind of page, each kind of step its own example) and `tests/e2e-sync/a11y.spec.ts` (the
+  save page at 320 to 1280px). Scores and boards: `docs/DESIGN.md` › "Look-and-feel round 3".
 - **Look-and-feel round 2.** The footer stands on a band of its own (`--sunken`, under a thin
   line), so the end of the page shows at a glance. Home: the ways into the lessons in one row ("See
   all lessons" with "Where do I start?" and "Lessons by level" beside it); the links for some
