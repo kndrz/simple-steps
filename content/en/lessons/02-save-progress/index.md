@@ -7,7 +7,7 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
-translatedFrom: {lang: lt, source: "0fbcff72e902"}
+translatedFrom: {lang: lt, source: "cb000601e7ff"}
 order: 2
 group: internet
 title: How to continue on another phone or computer
@@ -20,8 +20,8 @@ uses: [email-address]
 needs: emailCodeLogin
 short:
   - Your progress is already saved on this device, by itself. You need no account for that.
-  - "{{#if features.emailCodeLogin}}You only need to log in to continue on another phone or computer.{{else}}Logging in is not available on this website yet. For now, on the other phone or computer, open the lesson from **Lessons** and go on to your step.{{/if}}"
-  - "{{#if features.emailCodeLogin}}There is no password. You type your email address and get a 6-digit code by email.{{else}}For now, your progress stays on this device only and is sent nowhere.{{/if}}"
+  - "{{#if features.emailCodeLogin}}You only need to log in to continue on another phone or computer.{{else}}Logging in is not available on this website yet. For now, print a progress card: [**My progress**](tab:progress) › **Print my progress card**. With it, you continue on another device.{{/if}}"
+  - "{{#if features.emailCodeLogin}}There is no password. You type your email address and get a 6-digit code by email.{{else}}For now, your progress is sent nowhere.{{/if}}"
   - "{{#if features.emailCodeLogin}}Type the code only on this website. Never tell it to anyone, whoever asks.{{else}}Once logging in is available, this lesson shows how to do it.{{/if}}"
 explain:
   image: media/shared/explain/same-bookmark.svg
@@ -29,7 +29,7 @@ explain:
   lines:
     - Your progress is a bookmark in the book you read here.
     - '{{#if features.emailCodeLogin}}Log in on another phone or computer: the same bookmark is there.{{else}}Once logging in is available, the same bookmark is on your other phone or computer too.{{/if}}'
-    - The website finds it by your email address. No password needed.
+    - "{{#if features.emailCodeLogin}}The website finds it by your email address. No password needed.{{else}}Then the website will find it by your email address, with no password.{{/if}}"
 steps:
   - title: Your progress is already saved on this device
     kind: read
@@ -45,10 +45,11 @@ steps:
     text: |
       Press [**My progress**](tab:progress). That page opens in a new tab, and this lesson stays open in its own tab.
 
-      Do the next steps in that tab. To come back here, switch tabs as [lesson 0 shows](lesson:00-how-to-use/8).
+      Do the next steps in that tab. To come back here, choose this lesson's tab, as in lesson 0.
     image:
       src: media/en/02-save-progress/2.webp
       alt: This step of the lesson. An arrow points at the link “My progress” in its text.
+      marked: [My progress]
   - title: Choose saving with your email
     kind: do
     text: |
@@ -58,6 +59,7 @@ steps:
     image:
       src: media/en/02-save-progress/3.webp
       alt: The part “Continue on another device” of the page “My progress”. An arrow points at the button “Save my progress with my email”.
+      marked: [Save my progress with my email]
   - title: Type your email address
     kind: do
     text: |
@@ -67,6 +69,7 @@ steps:
     image:
       src: media/en/02-save-progress/4.webp
       alt: The page “Save my progress”. An email address is typed in the field. An arrow points at the button “Send me the code”.
+      marked: [Your email address, Send me the code]
     tip: No email address yet? [Make one first](lesson:01-email).
   - title: Find the email with the code
     kind: do
@@ -91,25 +94,25 @@ steps:
         - 'The website drops it into your letter box: your email.'
         - Only you can open that box, so the ticket proves it is you.
         - It expires in minutes. Whoever holds it gets in as you.
-    warning: Never tell the code to anyone, not even on the phone. This website never calls you and never asks for the code.
+    warning: Never tell the code to anyone, not even on the phone. This website never calls you. Type the code only in its field.
   - title: Type the code
     kind: do
     text: |
-      Go back to this website. Type the 6 numbers from the message in the field (1), **The code from the email (6 numbers)**.
+      Go back to the tab where you asked for the code. Type the 6 numbers from the message in the field (1), **The code from the email (6 numbers)**.
 
       Press **Check the code**. You will see the words “Done. Your progress is saved.”
     image:
       src: media/en/02-save-progress/6.webp
       alt: The page “Type the code from the email”. 6 numbers are typed in the field. An arrow points at the button “Check the code”.
+      marked: [The code from the email (6 numbers), Check the code]
     tip: Still no email? Look in the “Spam” folder of your email, or press **Send a new code**.
   - title: Continue on another device
     kind: read
     text: |
       On another phone or computer, open this website and do these steps again with the same email address. Your finished lessons appear there too.
     image:
-      src: media/en/02-save-progress/7.webp
-      alt: The part “My account” of the page “Save my progress”. The button “Log out on this device” is circled.
-    tip: In the picture, the button **Log out on this device** is circled. You do not need to press it on your own phone or computer.
+      src: media/en/02-save-progress/3.webp
+      alt: The part “Continue on another device” of the page “My progress”. An arrow points at the button “Save my progress with my email”.
     warning: Not your own computer? When you finish, open **My progress**, press **My account**, then **Log out on this device**.
 ---
 Many websites log you in this way: you type your email address and get a short code. Here you can try it without any risk.
