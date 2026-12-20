@@ -183,13 +183,16 @@ test.describe('where to continue (with JavaScript)', () => {
     await expect(card(page).locator('[data-go]')).toHaveAttribute('href', `${config.basePath}${lesson}`);
   });
 
-  test('the end page marks the lesson finished: the lists tick it, the card says done', async ({ page }) => {
+  test('the end page alone is not "finished": every list leads back to the first task left; all ticked, done', async ({ page }) => {
     await visit(page, 'iphone', steps.iphone);
     await page.goto(`${lesson}iphone/done/`);
+    // Nothing ticked (one definition of done, src/lib/progress/state.ts): "Continue" to the iPhone's first task.
     await page.goto('lessons/');
-    await expect(card(page)).toHaveClass(/is-done/);
-    await expect(card(page).locator('[data-done]')).toBeVisible();
-    // Nothing ticked: My progress says the learner reached the end, not that it is finished.
+    await expect(card(page)).not.toHaveClass(/is-done/);
+    await expect(card(page).locator('[data-done]')).toBeHidden();
+    await expect(card(page).locator('[data-go]')).toHaveText(t('lessons.continue', { n: 1 }));
+    await expect(card(page).locator('[data-go]')).toHaveAttribute('href', `${config.basePath}${lesson}iphone/1/`);
+    // My progress says the learner reached the end, not that it is finished.
     await page.goto('progress/');
     await expect(card(page).locator('[data-state-text]')).toHaveText(t('progress.reachedEnd'));
     await expect(card(page).locator('[data-count-text]')).toHaveText(t('progress.ticked', { n: 0, total: 4 }));
@@ -201,6 +204,9 @@ test.describe('where to continue (with JavaScript)', () => {
     }
     await page.goto('progress/');
     await expect(card(page).locator('[data-state-text]')).toHaveText(t('progress.done'));
+    await page.goto('lessons/');
+    await expect(card(page)).toHaveClass(/is-done/);
+    await expect(card(page).locator('[data-done]')).toBeVisible();
     const stored = (await storedProgress(page)).lessons['900-device-test'];
     expect(stored.seenSteps).toEqual([1, 2, 3, 4, 6]);
     expect(stored.finishedAt).toBeTruthy();
@@ -216,7 +222,7 @@ test.describe('where to continue (with JavaScript)', () => {
     await expect(card(page).locator('[data-go]')).toHaveText(t('lessons.continue', { n: 4 }));
     // And the card made on this device carries the same step numbers.
     await page.goto('card/');
-    await expect(page.locator('[data-card]')).toHaveAttribute('data-restore', /#p=v2~900=1-4$/);
+    await expect(page.locator('[data-card]')).toHaveAttribute('data-restore', /#p=v3~900=1-4$/);
   });
 
   test('nothing about the device is stored: only the allow-listed keys, no cookie', async ({ page, context }) => {
