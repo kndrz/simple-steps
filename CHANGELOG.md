@@ -727,9 +727,11 @@ forks should read **Changed** and **Removed** before pulling).
 - **Learner safety (outside review 2026-12-20, findings 2, 5, 8, 9).**
   - **A look-alike address counted as right** (finding 5): lesson 5's practice took
     **chátgpt.com** for **chatgpt.com**, but it is another site (xn--chtgpt-qta.com). An accepted
-    answer that is a web address now counts only as the very same site, as the browser reads it
-    (its host in punycode, then the path): accents and typos are never forgiven there, a letter off
-    says "Almost". Capitals, `https://`, `www.` and an end slash still do not matter.
+    answer that is a web address now counts only as the very same host name, as the browser reads
+    it (punycode, small letters), and the same path: accents and typos are never forgiven there, a
+    letter off says "Almost", and so do `www.` and dots after it (another host name; a punycode
+    answer such as `example.xn--p1ai` is an address too). Capitals, `https://` and an end slash
+    still do not matter.
   - **Practice targets under Back / Next** (finding 8): at 360 × 740 lesson 1's **Create account**
     and the answers of lessons 3, 4 and 6 needed scrolling (a walk on five phones found more: later
     taps, the typing field's Enter key). Now what a task asks to press is whole above the keys

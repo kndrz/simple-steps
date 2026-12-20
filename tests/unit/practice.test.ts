@@ -18,7 +18,7 @@ import {
   taskStates,
   type Practice,
 } from '../../src/lib/practice';
-import { distance, judge, normalise, siteOf, typosAllowed } from '../../src/lib/practice-match';
+import { distance, isAddress, judge, normalise, siteOf, typosAllowed } from '../../src/lib/practice-match';
 import { lessonSchema, type Lesson } from '../../src/lib/schema';
 import { contentLangs, lessonIds, practiceFile, practiceText } from '../../scripts/lib/lessons';
 
@@ -73,11 +73,37 @@ describe('typed answers', () => {
       expect(judge('chatgpt.co', ['chatgpt.com'], { typos })).toBe('close');
       expect(judge('chat gpt.com', ['chatgpt.com'], { typos })).toBe('close');
       expect(judge('xn--chtgpt-qta.com', ['chatgpt.com'], { typos })).toBe('wrong');
-      // What the browser opens as chatgpt.com is right: case, https://, www., an end slash or dot.
-      for (const same of ['ChatGPT.com', 'https://www.chatgpt.com/', 'chatgpt.com.', ' chatgpt.com ']) {
+      // The very same host name is right: case, https://, an end slash, spaces around it.
+      for (const same of ['ChatGPT.com', 'https://chatgpt.com/', 'HTTP://CHATGPT.COM', ' chatgpt.com ']) {
         expect(judge(same, ['chatgpt.com'], { typos })).toBe('right');
       }
+      // Review 2026-12-20, second round: any other host name is not, however close (www., dots after it,
+      // a name before it, another port), and an address is never compared as words.
+      for (const other of [
+        'www.chatgpt.com',
+        'https://www.chatgpt.com/',
+        'chatgpt.com.',
+        'chatgpt.com...',
+        'chatgpt.com.evil.example',
+        'me@chatgpt.com',
+        'chatgpt.com:8080',
+      ]) {
+        expect(judge(other, ['chatgpt.com'], { typos }), other).not.toBe('right');
+      }
+      expect(judge('chatgpt.com...', ['chatgpt.com'], { typos })).toBe('close');
+      expect(judge('www.chatgpt.com', ['chatgpt.com'], { typos })).toBe('close');
     }
+    // An answer whose last part is punycode is an address too, compared by its host, never without accents.
+    expect(isAddress('example.xn--p1ai')).toBe(true);
+    expect(isAddress('xn--chtgpt-qta.com/path')).toBe(true);
+    expect(isAddress('soup recipe')).toBe(false);
+    expect(judge('example.рф', ['example.xn--p1ai'])).toBe('right');
+    expect(judge('EXAMPLE.xn--p1ai', ['example.xn--p1ai'])).toBe('right');
+    expect(judge('exámple.xn--p1ai', ['example.xn--p1ai'])).toBe('close');
+    expect(judge('example.xn--p1ai.', ['example.xn--p1ai'])).toBe('close');
+    expect(siteOf('www.chatgpt.com')).toBe('www.chatgpt.com');
+    expect(siteOf('chatgpt.com.')).toBe('chatgpt.com.');
+    expect(siteOf('me@chatgpt.com')).toBeNull();
     // An address with letters beyond a to z is its own site, and needs them.
     expect(judge('Žinios.lt', ['žinios.lt'], { lang: 'lt' })).toBe('right');
     expect(judge('zinios.lt', ['žinios.lt'], { lang: 'lt' })).toBe('close');

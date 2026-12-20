@@ -6,9 +6,10 @@
  *
  * A web address is different: one letter, or one accent, opens another site (chátgpt.com is
  * xn--chtgpt-qta.com, not chatgpt.com). An accepted answer that is a web address counts only when
- * the typed one opens the very same site, as the browser reads both (its host in punycode, then
- * the path); "https://", "www." and a slash at the end still do not matter. A letter or two off is
- * "close", never right, whatever `typos` says.
+ * the typed one names the very same host, as the browser reads both (punycode, small letters),
+ * and the same path: "https://" and a slash at the end do not matter, nothing else is forgiven
+ * ("www.", a dot at the end, a letter or an accent off). A near miss is "close", never right,
+ * whatever `typos` says.
  */
 
 /**
@@ -66,7 +67,7 @@ export function judge(typed: string, accept: readonly string[], options: { typos
   let best = Number.POSITIVE_INFINITY;
   let allowed = 0;
   for (const answer of accept) {
-    const site = siteOf(answer);
+    const site = isAddress(answer) ? siteOf(answer) : null;
     if (site !== null) {
       if (siteOf(typed) === site) return 'right';
       // Another site: how far off it is, accents kept (á is not a), so a look-alike is "close".
@@ -88,22 +89,33 @@ export function judge(typed: string, accept: readonly string[], options: { typos
   return best <= allowed + 2 ? 'close' : 'wrong';
 }
 
-/** A web address as people type it: a host with a dot and a last part of letters (gmail.com, žinios.lt), maybe a path. */
-const ADDRESS = /^(?:https?:\/\/)?(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+\p{L}{2,}(?:[/?#]\S*)?$/iu;
+/**
+ * An accepted answer that is a web address: a host of labels split by dots (letters of any
+ * language, digits, hyphens), its last label letters (gmail.com, žinios.lt) or punycode
+ * (example.xn--p1ai), maybe "https://" before and a path after. Anything else is words.
+ */
+const ADDRESS = /^(?:https?:\/{2})?(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+(?:\p{L}{2,}|xn--[a-z0-9-]+)(?:[/?#]\S*)?$/iu;
+
+/** True when an accepted answer is a web address (ADDRESS): the typed one must then open the very same site. */
+export function isAddress(answer: string): boolean {
+  return ADDRESS.test(answer.trim());
+}
 
 /**
- * The site a web address opens, as the browser reads it: the host in punycode (chátgpt.com →
- * xn--chtgpt-qta.com) without "www.", then the path without a slash at the end, in small letters.
- * null when the text is no web address (words, or an address with spaces in it).
+ * The site a typed web address opens, as the browser reads it: the host (and a port that is not
+ * the usual one) in small letters and punycode (chátgpt.com → xn--chtgpt-qta.com), exactly as
+ * typed otherwise ("www." and a dot at the end stay: www.chatgpt.com is another host name), then
+ * the path without a slash at the end. null when the text cannot be an address: spaces in it, no
+ * dot, a name and password before the host, or what the browser cannot read.
  */
 export function siteOf(text: string): string | null {
-  const s = text.trim().replace(/\.+$/u, '');
-  if (!ADDRESS.test(s)) return null;
+  const s = text.trim();
+  if (!s || /\s/u.test(s) || !s.includes('.')) return null;
   try {
     // \/{2}, not two escaped slashes: check-dist would read the built "//i.test" as an outside address.
     const url = new URL(/^https?:\/{2}/i.test(s) ? s : `https://${s}`);
-    const rest = `${url.pathname.replace(/\/+$/u, '')}${url.search}${url.hash}`.toLowerCase();
-    return `${url.hostname.replace(/^www\./, '')}${rest}`;
+    if (!/^https?:$/.test(url.protocol) || url.username || url.password || !url.hostname.includes('.')) return null;
+    return `${url.host}${url.pathname.replace(/\/+$/u, '')}${url.search}${url.hash}`;
   } catch {
     return null;
   }

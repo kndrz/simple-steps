@@ -6,7 +6,7 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { siteOf } from '../../src/lib/practice-match';
+import { isAddress } from '../../src/lib/practice-match';
 import { scrollsSideways, t } from './helpers';
 import {
   cutOff,
@@ -179,21 +179,24 @@ for (const path of tries) {
         expect(await feedbackText(page)).toBe(close);
       }
 
-      // A web address with one look-alike letter (chátgpt.com) opens another site: "Almost", and the task stays.
-      const address = siteOf(answer) !== null;
+      // A web address with one look-alike letter (chátgpt.com), "www." or dots after it names another
+      // host: "Almost", and the task stays (review 2026-12-20).
+      const address = isAddress(answer);
       if (address) {
         const at = Math.max(0, answer.search(/[aeiou]/i));
         const lookAlike = `${answer.slice(0, at + 1)}\u0301${answer.slice(at + 1)}`.normalize('NFC');
-        await input(page).fill(lookAlike);
-        await input(page).press('Enter');
-        const close = await says(page, `close-${i}`).catch(() => says(page, `again-${i}`));
-        expect(await feedbackText(page)).toBe(close);
-        await expect(page.locator('[data-try-count]')).toHaveText(t('practice.taskOf', { n: i + 1, total: tasks.length }));
+        for (const other of [lookAlike, `www.${answer}`, `${answer}...`]) {
+          await input(page).fill(other);
+          await input(page).press('Enter');
+          const close = await says(page, `close-${i}`).catch(() => says(page, `again-${i}`));
+          expect(await feedbackText(page), other).toBe(close);
+          await expect(page.locator('[data-try-count]')).toHaveText(t('practice.taskOf', { n: i + 1, total: tasks.length }));
+        }
       }
 
       // What is typed shows on the look-alike screen as it is typed. Words: without their accents
-      // (a keyboard without them); an address: as the browser takes it too (capitals, https://www.).
-      const typed = address ? `HTTPS://WWW.${answer.toUpperCase()}` : answer.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
+      // (a keyboard without them); an address: as the browser takes it too (capitals, https://).
+      const typed = address ? `HTTPS://${answer.toUpperCase()}` : answer.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
       await input(page).fill(`  ${typed}  `);
       await expect(page.locator(`[data-try-screen] [data-part="${task.target[0]}"]:visible`).first()).toContainText(typed);
       await input(page).press('Enter');
