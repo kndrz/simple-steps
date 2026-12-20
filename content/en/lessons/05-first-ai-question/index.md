@@ -15,7 +15,7 @@
 # say whether it needs an account, and keep the five steps.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: "757ede362c49", practice: "309929c8eb05"}
+translatedFrom: {lang: lt, source: "0ff3467bd7d0", practice: "309929c8eb05"}
 order: 5
 group: ai
 title: Your first question to AI
@@ -46,7 +46,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      First practise in the picture below: type **chatgpt.com** in its address bar. Then press **Open chatgpt.com**: the real ChatGPT opens in a new tab.
+      First finish the practice on this screen. Then press **Open chatgpt.com**: the real ChatGPT opens in a new tab.
 
       A window about cookies? Press **Reject non-essential**. No account is needed.
     image:

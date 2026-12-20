@@ -45,7 +45,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Pirma pasipraktikuokite paveikslėlyje žemiau: jo adreso eilutėje įrašykite **chatgpt.com**. Tada paspauskite **Atidaryti chatgpt.com** – tikrasis „ChatGPT“ atsivers naujame skirtuke.
+      Pirma užbaikite praktiką šiame ekrane. Tada paspauskite **Atidaryti chatgpt.com** – tikrasis „ChatGPT“ atsivers naujame skirtuke.
 
       Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Paskyros nereikia.
     image:
