@@ -43,7 +43,7 @@ import {
 } from '../src/lib/lesson-check.ts';
 import type { z } from 'astro/zod';
 import { type CurriculumLesson, curriculumIssues, type Ladder } from '../src/lib/curriculum.ts';
-import { offWordsOf } from '../src/lib/picture-checks.ts';
+import { offWordsOf, playerKeysOf } from '../src/lib/picture-checks.ts';
 import { pictureMarkCount, pictureNumbers } from '../src/lib/picture-numbers.ts';
 import { type Practice, practiceSchema } from '../src/lib/practice.ts';
 import { groupsSchema, type Lesson, lessonSchema, levelsSchema, skillNamesSchema, skillsSchema } from '../src/lib/schema.ts';
@@ -278,6 +278,7 @@ export function checkContent(
     hintWords: (lang) => hintWordsOf(localeMeta(root, lang)),
     textBudget: (lang) => textBudgetOf(localeMeta(root, lang)),
     offWords: (lang) => offWordsOf(localeMeta(root, lang)),
+    playerKeys: (lang) => playerKeysOf(localeFile(root, lang) as { player?: Record<string, unknown> }),
   };
   const budgetSeen = new Set<string>();
   for (const l of all) {

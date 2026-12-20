@@ -3,7 +3,15 @@
  * company's app without reviewed:. Each test fails on the content the rule was made for.
  */
 import { describe, expect, it } from 'vitest';
-import { aboutOtherApps, boldControls, checkPicture, offWordsOf, switchesIn, switchesOff } from '../../src/lib/picture-checks';
+import {
+  aboutOtherApps,
+  boldControls,
+  checkPicture,
+  offWordsOf,
+  playerKeysOf,
+  switchesIn,
+  switchesOff,
+} from '../../src/lib/picture-checks';
 import { type Step, stepSchema } from '../../src/lib/schema';
 
 const step = (patch: Record<string, unknown>): Step =>
@@ -52,6 +60,12 @@ describe('rule mark-on: the picture of a step to do marks the control its text n
     expect(found(s(['sound waves']))).toEqual([]);
     expect(found(s(['microphone']))).toEqual([expect.stringMatching(/^error mark-on: marked: "microphone"/)]);
     expect(found(s(['Stop', 'sound waves']))).toEqual([]);
+  });
+  it("leaves out the clip player's own keys, which sit under the clip, never in its poster (lesson 0, step 5)", () => {
+    expect(playerKeysOf({ player: { play: 'Play', replay: 'Show me again' } })).toEqual(['Play', 'Show me again']);
+    expect(
+      boldControls('Press **Play**. Press **Show me again**.', playerKeysOf({ player: { play: 'Play', replay: 'Show me again' } })),
+    ).toEqual([]);
   });
   it('fails on a screenshot without a mark in capture/picture-marks.json', () => {
     const s = step({ image: { src: 'media/en/01-x/1.webp', alt: 'A page.', marked: ['Next'] } });

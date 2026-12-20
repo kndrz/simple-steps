@@ -61,6 +61,8 @@ export interface CheckContext {
   pictureMarks?(publicPath: string): number | undefined;
   /** meta.offWords of `lang`, the words that switch something off (rule switch-state); left out: not checked. */
   offWords?(lang: string): string[];
+  /** The clip player's own keys of `lang` (player.play, player.replay): under a clip, never in its poster (rule mark-on). */
+  playerKeys?(lang: string): string[];
 }
 
 /**
@@ -843,7 +845,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
         drawing,
         marks: raster ? ctx.pictureMarks?.(raster) : undefined,
         keyAddress: openLink(step.open)?.address,
-        cookieKeys,
+        cookieKeys: step.video ? [...cookieKeys, ...(ctx.playerKeys?.(lang) ?? [])] : cookieKeys,
         offWords: ctx.offWords?.(lang) ?? [],
       },
       add,

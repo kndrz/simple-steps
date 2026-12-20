@@ -144,7 +144,7 @@ export interface PictureInput {
   marks?: number;
   /** The address on the step's Open key, if any. */
   keyAddress?: string;
-  /** Keys of cookie windows (meta.cookieWindows): no control of the picture. */
+  /** Keys of cookie windows (meta.cookieWindows), and on a clip the player's own keys: no control of the picture. */
   cookieKeys: readonly string[];
   /** meta.offWords of the language: "switch off", "išjunk*". */
   offWords: readonly string[];
@@ -209,6 +209,11 @@ export function offWordsOf(meta: Record<string, unknown> | undefined): string[] 
         .map((w) => w.trim().toLocaleLowerCase())
         .filter(Boolean)
     : [];
+}
+
+/** The clip player's own keys in a locale file (player.play, player.replay): a step with a clip names them, its poster never shows them. */
+export function playerKeysOf(locale: { player?: Record<string, unknown> } | undefined): string[] {
+  return [locale?.player?.play, locale?.player?.replay].filter((k): k is string => typeof k === 'string' && k.length > 0);
 }
 
 /** Folders of media/shared/ that draw one company's screen (docs/CAPTURE.md): a lesson with one is about that app. */
