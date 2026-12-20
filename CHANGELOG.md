@@ -81,6 +81,28 @@ forks should read **Changed** and **Removed** before pulling).
   drawn still on; lesson 19's sign-in picture re-captured through copilot.com's own key. Forks: add
   copilot.com's key to your `meta.cookieWindows` if your visitors see that strip, and run
   `npm run i18n:status -- --mark <lang>/<id>` once per translation to quote its stamp.
+- **Clarity round 3: a picture says what it marks, and the computer and the Mac are in sight.**
+  Five readers and a checker read every step of 23 lessons again on the built site (lt and en,
+  each device version) and against the vendors' own pages, signed out: 20 of the 25 outside MAJOR
+  findings of round 2 were fixed as found, the other 5 are now; 19 new MAJOR, 17 fixed (2 belong
+  to the learner-safety lane), 104 MINOR, 73 fixed. New field `marked:` beside a picture's `alt:`:
+  the bold words of the controls its marks are on (or the look the text gives an icon, "sound
+  waves"). New rules in `lessons:check`, each an error in a published lesson: `mark-on` (a step
+  that names a control in bold shows a picture with a mark and says in `marked:` what it marks,
+  in the text's words; a screenshot without a mark in `capture/picture-marks.json` fails),
+  `switch-state` (a step that switches something off, from the new optional list
+  `meta.offWords`, draws the ringed switch on), `mac-keys` (Ctrl in a lesson for Macs too names
+  Cmd beside it); rule `touch` counts only the text and warning (the tip waits folded); a hint
+  when a lesson about another company's app has no `reviewed:`. `meta.cookieWindows` takes a
+  window's other keys after `+` (`gemini.google.com = Reject all + Read more`) and lists
+  `claude.ai = Reject`. Lessons: the same-phone way past Google's QR code (1), changing a password
+  on Google's own page (3), ChatGPT's cookie window drawn for computer and phone (5), a computer
+  reader moves to the phone (6, 8, 11), copied text is pasted on the same device (7, 10, 12),
+  ChatGPT's no-account ways (16), Copilot asks to sign in (15, 19), no account for the browser's
+  AI (21). New drawings `chatgpt/cookies.svg`, `safety/password-page.svg`; `email/phone-code.svg`
+  rings Next. Forks: add `marked:` to your own lessons' pictures (`npm run lessons:check` names
+  each), fill `meta.offWords` (`new-locale` leaves it empty), and run `npm run lessons:check`.
+  Board: `docs/review/clear-r3.webp`.
 - **Try it on five more lessons.** A look-alike screen on the first step to do of lesson 1
   (Google's sign-in page: **Create account**, then **For my personal use**), lesson 3 (a password
   from words, then the capital letter and number a site asks for), lesson 4 (open Phone, then
