@@ -16,6 +16,13 @@ Fill the `‹…›` fields before launch; keep the values in line with `site.co
 | 5 | Backend technical logs | Run and debug the service | Art. 6(1)(f) | Users of the backend | Warnings and errors only (e.g. a mail that failed, a request PocketBase refused: too large, not logged in, unknown path): time, method, path, status, browser name (User-Agent). Ordinary requests are not logged. **No IP, no account id, no request body** | Host of the backend | None | 7 days (`LOG_MAX_DAYS`) | Admin dashboard answers 404 through the proxy (reachable only by SSH tunnel) |
 | 6 | Backups | Restore after a failure | Art. 6(1)(f) | Learners with an account | Copy of rows 2-4 | Backup storage ‹provider, EU› | None | ‹≤ 30 days› rotation, so deleted accounts are gone from backups within that time | Encrypted; settings (SMTP password) also encrypted with `PB_ENCRYPTION_KEY` |
 
+**Row 1 for this site:** the host is GitHub Pages (GitHub, Inc., USA). It logs each visitor's IP
+address for its own security purposes and names no retention period; its criteria (as needed for
+security, legal obligations and disputes) are in the privacy notice. Transfer: EU-U.S. Data
+Privacy Framework and EU standard contractual clauses, per GitHub's privacy statement. Sources and
+the open points: [LEGAL-CHECKLIST.md › Hosting](LEGAL-CHECKLIST.md#hosting-what-is-checked-and-what-is-not).
+A fork fills its own host here.
+
 **Not processed:** names, age, phone, health or disability data, analytics, advertising IDs, cookies.
 Profile labels ("Mum"), device progress and the closed "Doing it on this phone?" card stay in the browser (localStorage) and never reach the server.
 

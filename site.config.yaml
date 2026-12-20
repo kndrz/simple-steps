@@ -35,7 +35,7 @@ operator:
   forUrl: https://irasmoku.lt
 
 legal:
-  lastUpdated: 2026-12-14
+  lastUpdated: 2026-12-20
   # The data protection authority of the operator's country (privacy notice, right to complain).
   dataProtectionAuthority:
     name: Valstybinė duomenų apsaugos inspekcija (VDAI)
@@ -43,8 +43,11 @@ legal:
   # Who hosts the static files (they see IP addresses in their server logs). The privacy notice
   # builds its "outside the EEA" and "how long" sentences from these fields, so keep them true.
   #   outsideEEA: true needs a safeguard (e.g. "EU-US Data Privacy Framework",
-  #   "EU standard contractual clauses"). logRetentionDays: 0 = the host does not say; then
-  #   privacyUrl (its own notice) is linked instead.
+  #   "EU standard contractual clauses"). logRetentionDays: 0 = the host names no period; the
+  #   notice then gives the usual criteria (as long as it needs them for security, legal
+  #   obligations and disputes; GDPR Art. 13(2)(a)) and links privacyUrl, its own notice: check that
+  #   notice says so. GitHub Pages logs visitors' IP addresses for security and names no period
+  #   (docs/LEGAL-CHECKLIST.md › Hosting).
   hostingProvider:
     name: GitHub, Inc. (GitHub Pages)
     country: USA

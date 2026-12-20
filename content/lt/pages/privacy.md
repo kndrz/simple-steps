@@ -33,7 +33,7 @@ Kaip ir bet kurios svetainės, puslapius jums siunčiantis serveris (jį valdo {
 
 - **Kodėl:** kad svetainė veiktų ir būtų apsaugota nuo atakų.
 - **Teisinis pagrindas:** teisėtas interesas užtikrinti svetainės saugumą (BDAR 6 straipsnio 1 dalies f punktas).
-- **Kiek laiko:** {{#if legal.hostingProvider.logRetentionDays}}ne ilgiau kaip {{legal.hostingProvider.logRetentionDays}} d.{{else}}tiek, kiek {{legal.hostingProvider.name}} saugo savo serverio žurnalus{{#if legal.hostingProvider.privacyUrl}} (žr. [jos privatumo pranešimą]({{legal.hostingProvider.privacyUrl}})){{/if}}.{{/if}}
+- **Kiek laiko:** {{#if legal.hostingProvider.logRetentionDays}}ne ilgiau kaip {{legal.hostingProvider.logRetentionDays}} d.{{else}}{{legal.hostingProvider.name}} konkretaus termino nenurodo. Žurnalus ji saugo tiek, kiek jų reikia jos paslaugos saugumui užtikrinti, teisinėms prievolėms vykdyti ir ginčams spręsti{{#if legal.hostingProvider.privacyUrl}} (žr. [jos privatumo pranešimą]({{legal.hostingProvider.privacyUrl}})){{/if}}.{{/if}}
 
 ### 2. Pažanga jūsų įrenginyje
 
