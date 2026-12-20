@@ -85,7 +85,7 @@ forks should read **Changed** and **Removed** before pulling).
   Five readers and a checker read every step of 23 lessons again on the built site (lt and en,
   each device version) and against the vendors' own pages, signed out: 20 of the 25 outside MAJOR
   findings of round 2 were fixed as found, the other 5 are now; 19 new MAJOR, 17 fixed (2 belong
-  to the learner-safety lane), 104 MINOR, 73 fixed. New field `marked:` beside a picture's `alt:`:
+  to the learner-safety lane), 104 MINOR, 72 fixed. New field `marked:` beside a picture's `alt:`:
   the bold words of the controls its marks are on (or the look the text gives an icon, "sound
   waves"). New rules in `lessons:check`, each an error in a published lesson: `mark-on` (a step
   that names a control in bold shows a picture with a mark and says in `marked:` what it marks,
