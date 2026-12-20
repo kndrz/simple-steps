@@ -40,8 +40,12 @@ test('player: step x of n, Next, Back, finish, progress saved', async ({ page })
   const { lessons } = await storedProgress(page);
   expect(lessons[guide].seenSteps).toHaveLength(total);
 
+  // Every task skipped on the way: the list does not call it done, it offers "Continue" back to the
+  // first one (tests/e2e/progress.spec.ts follows that link; a ticked lesson: tests/e2e/levels.spec.ts).
   await page.getByRole('link', { name: t('player.backToLessons') }).click();
-  await expect(page.locator(`[data-lesson-id="${guide}"] [data-done]`)).toBeVisible();
+  const card = page.locator(`[data-lesson-id="${guide}"]`);
+  await expect(card.locator('[data-go]')).toBeVisible();
+  await expect(card.locator('[data-done]')).toBeHidden();
 });
 
 test('Back and Next stay at the same place on every step', async ({ page }) => {

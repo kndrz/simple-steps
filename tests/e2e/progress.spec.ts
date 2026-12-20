@@ -258,7 +258,9 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
   await expect(page.locator('[data-qr] svg[role="img"]')).toHaveAttribute('aria-label', t('card.qrLabel'));
   // Only the lessons started or finished, and one line for the rest (one sheet with any number of lessons).
   await expect(page.locator('[data-card-lessons] li')).toHaveCount(1);
-  await expect(page.locator('[data-card-lessons] li[data-done="true"]')).toHaveCount(1);
+  // Its end reached with no task ticked: "Reached the end" on the card too, not finished (src/lib/progress/state.ts).
+  await expect(page.locator('[data-card-lessons] li[data-state="end"]')).toHaveCount(1);
+  await expect(page.locator('[data-card-lessons] li[data-done="true"]')).toHaveCount(0);
   await expect(page.locator('[data-not-started]')).toHaveText(t('card.notStarted', { n: lessons - 1 }));
   await expect(page.locator('[data-empty]')).toBeHidden();
   await expect(page.locator('[data-left-out]')).toBeHidden(); // everything fits the code
