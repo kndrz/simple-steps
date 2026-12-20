@@ -148,7 +148,8 @@ steps:
       You see “Sign into Copilot”? Do not press “Download the app”: keep ChatGPT. Otherwise keep the app whose answer you understood at once.
     image:
       src: media/shared/ai-basics/two-answers.svg
-      alt: One question at the top, with arrows to two phones. Each shows a different answer. The phone with the shorter answer is circled and ticked.
+      alt: The same question, ringed at the top, with arrows to two phones. Each shows a different answer. Neither one is marked. You choose.
+      marked: [same question]
     tip: 'Copilot asks some visitors to sign in with a Microsoft account first: [the Copilot lesson](lesson:19-copilot) shows how.'
 ---
 Nobody pays to be named in this lesson, and this website earns nothing from your choice.

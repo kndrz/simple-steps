@@ -144,7 +144,8 @@ steps:
       Matote „Sign into Copilot“? Programėlės atsisiuntimo („Download the app“) nespauskite: pasilikite „ChatGPT“. Kitaip pasilikite tą, kurios atsakymą supratote iš karto.
     image:
       src: media/shared/ai-basics/two-answers.svg
-      alt: Viršuje – vienas klausimas, nuo jo rodyklės veda į du telefonus. Kiekviename – kitoks atsakymas. Telefonas su trumpesniu atsakymu apibrėžtas ir pažymėtas varnele.
+      alt: Viršuje apibrėžtas tas pats klausimas, nuo jo rodyklės veda į du telefonus. Kiekviename – kitoks atsakymas. Nė vienas nepažymėtas – renkatės jūs.
+      marked: [tą patį klausimą]
     tip: 'Kai kuriuos lankytojus „Copilot“ pirmiausia prašo prisijungti su „Microsoft“ paskyra: kaip tai padaryti, rodo [„Copilot“ pamoka](lesson:19-copilot).'
 ---
 Niekas nemoka už tai, kad būtų paminėtas šioje pamokoje, ir ši svetainė iš jūsų pasirinkimo nieko neuždirba.
