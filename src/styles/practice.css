@@ -167,13 +167,12 @@
 .is-typing .try-caret {
   display: inline-block;
 }
-/* The address on one line, as a browser shows it: one too long even for a row of its own ends
-   in "…". While the learner types it wraps, so the end of what they typed stays in sight. */
-.try-address:not(.is-typing) .try-mirror {
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+/* The whole address, always (look round 3 review: "account…" at 320px with the text twice as big,
+   ".com" lost at 441px): on one line when it fits, else it wraps after a dot or a slash (the <wbr>
+   of BrowserBar.astro and try-it.ts), a part longer than its line anywhere. */
+.try-address {
+  overflow-wrap: anywhere;
+  border-radius: 1.3rem; /* a pill on one line (half its 2.6rem), a rounded box on two */
 }
 
 /* ---- browser, search: the bar at the top of the window ---- */
@@ -190,10 +189,10 @@
     display: none;
   }
 }
-/* Narrower still (a phone, or text twice as big): the keys on one row, the address under them,
-   so an address like "accounts.google.com" shows whole (look round 3: under 400px it took two
-   lines beside the keys). */
-@container (max-width: 20rem) {
+/* Narrower still (a small phone, or text twice as big): the keys on one row, the address under
+   them. Not wider (look round 3 review): a row of its own made the bar 127px tall at 412px and
+   pushed the part to press under Back / Next; beside the keys a long address takes two lines. */
+@container (max-width: 16rem) {
   .try-bar {
     flex-wrap: wrap;
   }

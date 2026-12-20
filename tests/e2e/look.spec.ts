@@ -401,41 +401,124 @@ test('a step with the text twice as big on a laptop: one column, the top keys in
   expect(text.y, 'the words under the picture').toBeGreaterThanOrEqual(media.y + media.height - 1);
 });
 
-/**
- * Try it's drawn browser on a phone (look round 3; the outside review of round 2:
- * "accounts.google.com" took two lines at 390px): the longest address without a path stands on
- * one line, whole, as a browser shows it. Under 400px the address bar has a row of its own.
- */
-test('phone: the drawn address bar shows a whole address on one line (360 to 412px)', async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
-  let longest = { path: '', address: '' };
+/** Step pages with Try it's drawn browser: each address of their address bars (as built). */
+function drawnAddresses() {
+  const found: { path: string; address: string }[] = [];
   for (const file of readdirSync('dist', { recursive: true, encoding: 'utf8' })) {
     if (!/^(?:[^/]+\/)?lessons\/[^/]+\/\d+\/index\.html$/.test(file)) continue;
-    for (const match of readFileSync(`dist/${file}`, 'utf8').matchAll(/data-address-bar[^>]*>([^<]+)</g)) {
-      const address = match[1] ?? '';
-      if (!address.includes('/') && address.length > longest.address.length) longest = { path: file.replace(/index\.html$/, ''), address };
+    for (const match of readFileSync(`dist/${file}`, 'utf8').matchAll(/data-address-bar[^>]*>(.*?)<\/span>/g)) {
+      const address = (match[1] ?? '').replace(/<wbr\s*\/?>/g, '');
+      // An empty one fills with what the learner types.
+      if (address) found.push({ path: file.replace(/index\.html$/, ''), address });
     }
   }
-  test.skip(!longest.path, 'no drawn browser');
-  for (const size of [
-    { width: 360, height: 740 },
-    { width: 390, height: 844 },
-    { width: 412, height: 839 },
-  ]) {
-    await page.setViewportSize(size);
-    await page.goto(longest.path);
-    const bar = page.locator('[data-address-bar]').filter({ hasText: longest.address }).first();
-    await expect(bar).toBeVisible();
-    const { lines, whole } = await bar.evaluate((el) => {
-      const range = document.createRange();
-      range.selectNodeContents(el);
-      return {
-        lines: new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size,
-        whole: el.scrollWidth <= el.clientWidth + 1,
-      };
-    });
-    expect({ lines, whole }, `${longest.address} at ${size.width}px`).toEqual({ lines: 1, whole: true });
+  return found;
+}
+
+/**
+ * Try it's drawn browser (look round 3 and its outside review): the whole address always shows,
+ * never "account…" (320px, text twice as big) or without its ".com" (441px). One line when it fits,
+ * else it wraps after a dot or a slash, as a browser breaks it, never inside a piece that fits a line.
+ */
+test('Try it: the drawn address bar shows the whole address, wrapped only after a dot or a slash (320 to 1280px, text twice as big too)', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const all = drawnAddresses();
+  test.skip(!all.length, 'no drawn browser');
+  // One step per address and language (the longest first): lesson 1, the password and the recipe lessons.
+  const steps = [...new Map(all.map((a) => [`${a.path.split('lessons/')[0]}${a.address}`, a])).values()]
+    .sort((a, b) => b.address.length - a.address.length)
+    .slice(0, 8);
+  test.setTimeout(30_000 + steps.length * 8 * 4_000);
+  const wrong: string[] = [];
+  for (const [width, big] of [
+    [320, true],
+    [320, false],
+    [360, false],
+    [390, false],
+    [412, false],
+    [441, false],
+    [768, true],
+    [1280, true],
+  ] as const) {
+    await page.setViewportSize({ width, height: 839 });
+    for (const { path, address } of steps) {
+      await page.goto(path);
+      if (big) await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      const bar = page.locator('[data-address-bar]').filter({ hasText: address }).first();
+      await expect(bar).toBeVisible();
+      const miss = await bar.evaluate((el, address) => {
+        if (el.scrollWidth > el.clientWidth + 1 || el.textContent !== address) return 'not whole';
+        // Each line of it ends after a dot or a slash, or is a piece too long for any line.
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const room = el.closest('.try-field')!.getBoundingClientRect();
+        if ([...range.getClientRects()].some((r) => r.right > room.right + 1)) return 'runs past its field';
+        const lines: string[] = [];
+        let top = Number.NaN;
+        const text = el.textContent ?? '';
+        const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+          const letters = node.textContent ?? '';
+          for (let i = 0; i < letters.length; i++) {
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            const y = Math.round(range.getBoundingClientRect().top);
+            if (y !== top) lines.push(letters.charAt(i));
+            else lines.push(`${lines.pop() ?? ''}${letters.charAt(i)}`);
+            top = y;
+          }
+        }
+        const broken = lines.slice(0, -1).find((line) => !/[./]$/.test(line));
+        return broken === undefined ? '' : `broken inside a piece: ${lines.join(' | ')} (${text})`;
+      }, address);
+      if (miss) wrong.push(`/${path} at ${width}px${big ? ', text twice as big' : ''}: ${address} ${miss}`);
+    }
   }
+  expect(wrong).toEqual([]);
+});
+
+/**
+ * Try it with the drawn browser on a phone (outside review of look round 3, IR-42/IR-51: at 412 ×
+ * 839 the address bar had a row of its own and lesson 1's **Create account** waited under Back /
+ * Next, only the wrong answer in sight): what the first task asks to press is whole above the keys
+ * as the step opens, and a finger on its middle hits it. A long address takes two lines beside the
+ * keys instead.
+ */
+test('Try it with the drawn browser, 412 × 839: what the first task asks to press is above Back / Next', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const paths = [...new Set(drawnAddresses().map((a) => a.path))].filter((path) => {
+    const data = /<script[^>]*data-try-data[^>]*>(.*?)<\/script>/s.exec(readFileSync(`dist/${path}index.html`, 'utf8'))?.[1];
+    return data !== undefined && JSON.parse(data).tasks?.[0]?.do === 'tap';
+  });
+  test.skip(!paths.length, 'no drawn browser whose first task is a press on it');
+  await page.setViewportSize({ width: 412, height: 839 });
+  const wrong: string[] = [];
+  for (const path of paths) {
+    await page.goto(path);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    });
+    const miss = await page.evaluate(() => {
+      const task = JSON.parse(document.querySelector('[data-try-data]')!.textContent ?? '{}').tasks[0] as { target: string[] };
+      const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
+      const parts = task.target
+        .flatMap((id) => [...document.querySelectorAll<HTMLElement>(`[data-try-screen] [data-part="${CSS.escape(id)}"]`)])
+        .filter((el) => el.getClientRects().length && !el.closest('[hidden]'));
+      const found = parts.some((el) => {
+        const r = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return r.top >= 0 && r.bottom <= keys + 0.5 && !!hit && el.contains(hit);
+      });
+      return found
+        ? ''
+        : `${task.target.join(' or ')} at ${parts.map((el) => Math.round(el.getBoundingClientRect().top)).join(', ')} (keys at ${Math.round(keys)})`;
+    });
+    if (miss) wrong.push(`/${path}: ${miss}`);
+  }
+  expect(wrong).toEqual([]);
 });
 
 /**

@@ -31,6 +31,7 @@
  * asked, or the variant's own. "Practice finished." and the Open key come after it. Kept in memory
  * only: a reload starts the practice clean.
  */
+import { addressPieces } from '../lib/address-breaks';
 import { judge } from '../lib/practice-match';
 import { countNow, missTurn, passTurn, type Run, startRun, turnNow } from '../lib/practice-run';
 import { LAYOUT_CHANGED } from './come-back';
@@ -215,7 +216,10 @@ function setUp(root: HTMLElement) {
     for (const field of screen!.querySelectorAll<HTMLElement>('[data-mirror]')) field.textContent = typedIn(field.dataset.mirror) ?? '';
     // The address bar: what is typed into it, else the address of what is on view.
     const address = typing === 'address' ? (typed.get('address') ?? '') : addressOnView();
-    if (address !== undefined) for (const bar of screen!.querySelectorAll<HTMLElement>('[data-address-bar]')) bar.textContent = address;
+    // It may wrap after a dot or a slash (practice.css, .try-address): a <wbr> between the pieces.
+    if (address !== undefined)
+      for (const bar of screen!.querySelectorAll<HTMLElement>('[data-address-bar]'))
+        bar.replaceChildren(...addressPieces(address).flatMap((piece, i) => (i ? [document.createElement('wbr'), piece] : [piece])));
     for (const ph of screen!.querySelectorAll<HTMLElement>('[data-placeholder-of]')) ph.hidden = Boolean(typedIn(ph.dataset.placeholderOf));
     for (const p of parts()) {
       p.classList.toggle('is-typing', p.dataset.part === typing);
