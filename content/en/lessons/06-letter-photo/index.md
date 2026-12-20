@@ -18,6 +18,7 @@ translatedFrom: {lang: lt, source: "1a0c503b5403", practice: "a315dd52bf80"}
 countryChecked: [step 6 tip]
 order: 6
 group: life
+reviewed: 2026-12-19
 title: "Photo of a letter: ask AI"
 summary: Take a photo of a letter or a bill and ask AI to explain in plain words what it wants from you.
 minutes: 15
@@ -63,11 +64,11 @@ steps:
 
       The whole sheet must fit in the photo, and the letters must be sharp. Not sharp? Take the photo again.
 
-      Reading this on a computer? The photo is on your phone, so do the next steps on your phone.
+      On a computer? On your phone, open this website, then this lesson and step 3.
     image:
       src: media/shared/ai/photo-document.svg
       alt: A phone held flat above a sheet of paper on a table. The whole sheet fits on the phone's screen. A sun shows that the place is bright.
-    tip: 'To find your place on the phone, open this website there the way you opened it here. Press **Lessons**, open this lesson and go on to step 3.'
+    tip: 'The photo is on your phone, so do the next steps there. To find your place on the phone, open this website there the way you opened it here. Press **Lessons**, open this lesson and go on to step 3.'
   - title: Add the photo to your question
     kind: do
     shares: document
@@ -77,10 +78,11 @@ steps:
 
       Next to the text field, press the plus sign (**+**) (1), then **Photos** (2). Choose the photo you have just taken.
 
-      On a computer? Continue this lesson on your phone.
+      On a computer? On your phone, open this website, then this lesson and step 3.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the second line of its menu, with a picture.'
+      marked: [+, Photos]
     tip: |
       In a phone's browser you can add a photo without an account. You have not taken the photo yet? Press **Camera** instead of **Photos**.
 
@@ -113,7 +115,7 @@ steps:
     text: |
       AI can misread a number. Always compare the date, the amount and the bank account you must pay to with the paper itself.
 
-      Not sure? Call the office that sent the letter and ask.
+      Not sure? Call the office on the number from its official website, not from the letter.
     image:
       src: media/shared/ai/check-source.svg
       alt: On the left an answer from AI with one line highlighted. On the right the letter, where the same line is found with a magnifying glass.

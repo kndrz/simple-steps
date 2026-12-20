@@ -21,6 +21,7 @@ id: 06-letter-photo
 status: published
 order: 6
 group: life
+reviewed: 2026-12-19
 title: Laiško nuotrauka – paklauskite DI
 summary: Nufotografuokite laišką ar sąskaitą ir paprašykite DI paprastais žodžiais paaiškinti, ko iš jūsų norima.
 minutes: 15
@@ -66,11 +67,11 @@ steps:
 
       Į nuotrauką turi tilpti visas lapas, o raidės turi būti ryškios. Neryšku? Fotografuokite dar kartą.
 
-      Skaitote kompiuteryje? Nuotrauka yra telefone, todėl kitus žingsnius darykite telefone.
+      Skaitote kompiuteryje? Toliau – telefone: atsidarykite ten šią svetainę, šią pamoką ir 3 žingsnį.
     image:
       src: media/shared/ai/photo-document.svg
       alt: Telefonas laikomas tiesiai virš lapo, gulinčio ant stalo. Jo ekrane telpa visas lapas. Saulė rodo, kad vieta šviesi.
-    tip: 'Savo vietą telefone rasite taip: atsidarykite šią svetainę taip pat, kaip čia. Paspauskite **Pamokos**, atverkite šią pamoką ir eikite į 3 žingsnį.'
+    tip: 'Nuotrauka yra telefone, todėl kitus žingsnius darykite ten. Savo vietą telefone rasite taip: atsidarykite šią svetainę taip pat, kaip čia. Paspauskite **Pamokos**, atverkite šią pamoką ir eikite į 3 žingsnį.'
   - title: Pridėkite nuotrauką prie klausimo
     kind: do
     shares: document
@@ -80,10 +81,11 @@ steps:
 
       Šalia teksto laukelio paspauskite pliuso ženklą (**+**) (1), tada **Nuotraukos** (2). Pasirinkite ką tik padarytą nuotrauką.
 
-      Kompiuteryje? Šią pamoką tęskite telefone.
+      Kompiuteryje? Telefone atsidarykite šią svetainę, šią pamoką ir 3 žingsnį.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – antroji meniu eilutė su paveikslėliu.'
+      marked: [+, Nuotraukos]
     tip: |
       Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. Nuotraukos dar nepadarėte? Vietoj **Nuotraukos** paspauskite **Kamera**.
 
@@ -116,7 +118,7 @@ steps:
     text: |
       DI gali neteisingai perskaityti skaičių. Datą, sumą ir banko sąskaitą, į kurią reikia mokėti, visada palyginkite su pačiu lapu.
 
-      Abejojate? Paskambinkite laišką atsiuntusiai įstaigai ir paklauskite.
+      Abejojate? Paskambinkite įstaigai numeriu iš jos oficialios svetainės, ne iš laiško.
     image:
       src: media/shared/ai/check-source.svg
       alt: Kairėje – DI atsakymas su paryškinta eilute. Dešinėje – laiškas, kuriame ta pati eilutė surasta per didinamąjį stiklą.

@@ -17,7 +17,7 @@ try:
   tasks:
     - do: tap
       target: camera
-      ask: Open the **Camera** app, as for a photo of the letter.
+      ask: In the picture below, press **Camera**.
       wrong:
         photos: That one shows the photos you already have. For a new one, open **Camera**.
       feedback:
@@ -37,5 +37,5 @@ try:
         again: AI needs the dates and amounts, but not who you are. Cover your name, address, ID number and all your own numbers.
         hint: Cover everything that says who you are.
   done:
-    text: 'Now do it for real: lay a slip of paper over those lines of your letter.'
+    text: 'Now do it for real: lay a small piece of paper over those lines of your letter.'
     show: opened

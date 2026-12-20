@@ -17,7 +17,7 @@ try:
   tasks:
     - do: tap
       target: camera
-      ask: Atidarykite programėlę **Kamera**, lyg fotografuotumėte laišką.
+      ask: Paveikslėlyje žemiau paspauskite **Kamera**.
       wrong:
         photos: Ši rodo jau turimas nuotraukas. Naujai nuotraukai atidarykite programėlę **Kamera**.
       feedback:
