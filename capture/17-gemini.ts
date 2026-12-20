@@ -1,9 +1,10 @@
 /**
- * Lesson 17, "Start with Gemini": steps 1 to 5 are the real front page of gemini.google.com as a
+ * Lesson 17, "Start with Gemini": steps 1 to 4 are the real front page of gemini.google.com as a
  * visitor sees it without signing in, in the lesson's language. The script declines the cookie
  * window (as a visitor would), types the lesson's example question and stops: it never sends the
  * question, never signs in and never opens an account.
  *
+ * Step 5 (the menu under the plus sign, which differs per device) is a drawing too.
  * Steps 6 to 8 (the history setting, the temporary chat, deleting a chat) need an account. They
  * show drawings of Gemini's layout, shared by every language (public/media/shared/gemini/). A
  * person may replace them with real screenshots: capture/manual/ai-providers.md.
@@ -21,12 +22,11 @@ const gemini: ThirdParty = { owner: 'Google LLC', product: 'Gemini web page' };
 const ADDRESS = 'gemini.google.com';
 const TIMEOUT = 20_000;
 
-const reachable = ['1', '2', '3', '4', '5'] as const;
+const reachable = ['1', '2', '3', '4'] as const;
 
 export default async function capture(cap: Capture) {
   const page = await cap.page({ browserBar: true });
   const field = page.locator('[role="textbox"]').first();
-  const plus = page.locator('.simplified-input-menu-container button').first();
   const microphone = page.locator('speech-dictation-mic-button button').first();
   const send = page.locator('[data-test-id="send-button-container"] button').first();
   const signIn = page.locator('.signed-out-buttons button').first();
@@ -77,11 +77,6 @@ export default async function capture(cap: Capture) {
       await open(page);
       await microphone.waitFor({ timeout: TIMEOUT });
       await shot('4', [{ target: microphone, arrow: 'top' }]);
-    },
-    // 5. The plus sign at the left end of the field.
-    '5': async () => {
-      await plus.waitFor({ timeout: TIMEOUT });
-      await shot('5', [{ target: plus, arrow: 'top' }]);
     },
   };
 
