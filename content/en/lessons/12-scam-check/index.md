@@ -63,6 +63,7 @@ steps:
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small sheets is circled.'
+      marked: [Copy]
     tip: |
       In an email or the made-up message, a finger selects only one word. Drag the markers over all of the text.
 
@@ -97,6 +98,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
+      marked: [Paste]
     tip: |
       You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question). On a computer, press the text field, then Ctrl and V together. On a Mac, press Cmd instead of Ctrl.
     warning: Never write PINs or passwords.
@@ -105,7 +107,9 @@ steps:
     text: |
       Under the pasted text, write: **Is this a scam? What are the warning signs? What should I do?**
 
-      It was a call? Describe it in your own words: who called, what they wanted, how they tried to scare you.
+      On a computer, a new line: Shift and Enter.
+
+      A call? Describe it in your own words: who called, what they wanted, how they scared you.
 
       Then press the send button, the arrow next to the text field.
     image:
@@ -126,14 +130,14 @@ steps:
     text: |
       AI cannot see who really sent the message. It can be wrong: it can say that a real message is a scam, or that a scam is real.
 
-      If the message is about money, call the bank or the company yourself. Take the number from your card or from the official website, not from the message.
+      If it is about money, call the bank or the company yourself. Take the number from your card or from the official website, not from the message.
     image:
       src: media/shared/safety/call-back.svg
       alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone where this number is dialled.
   - title: If it is a scam
     kind: read
     text: |
-      Do not answer the message. Block the sender, but keep the message: the police may need it.
+      Do not answer the message and do not delete it: the police may need it.
 
       You already pressed the link, typed your details or paid? Act fast: call your bank (1), report it to the police (2) and change your passwords (3). More in [the lesson about scams](lesson:04-scams/8).
     image:

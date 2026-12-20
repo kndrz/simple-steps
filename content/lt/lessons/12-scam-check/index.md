@@ -65,6 +65,7 @@ steps:
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'Žinutė nuo nežinomo siuntėjo su mėlyna nuoroda. Pirštas laikomas ant žodžių, ne ant nuorodos. Dešinėje padidinta: atsiradusiame meniu apibrėžta eilutė su dviem lapeliais.'
+      marked: [Kopijuoti]
     tip: |
       El. laiške ar išgalvotai žinutei pirštu pažymimas tik vienas žodis: patempkite žymeklius per visą tekstą.
 
@@ -99,6 +100,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      marked: [Įklijuoti]
     tip: |
       Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question). Kompiuteryje paspauskite laukelį, tada „Ctrl“ ir „V“ kartu. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
     warning: PIN ir slaptažodžių nerašykite.
@@ -106,6 +108,8 @@ steps:
     kind: do
     text: |
       Po įklijuotu tekstu parašykite: **Ar tai sukčiai? Kokie įspėjamieji ženklai? Ką man daryti?**
+
+      Kompiuteryje nauja eilutė – „Shift“ ir „Enter“.
 
       Tai buvo skambutis? Aprašykite jį savais žodžiais: kas skambino, ko prašė, kuo gąsdino.
 
@@ -128,14 +132,14 @@ steps:
     text: |
       DI nemato, kas iš tikrųjų atsiuntė žinutę. Jis gali suklysti į abi puses: tikrą žinutę palaikyti apgavyste, o apgavystę – tikra.
 
-      Jei žinutėje kalbama apie pinigus, patys paskambinkite bankui ar įmonei. Numerį imkite iš kortelės arba oficialios svetainės, ne iš žinutės.
+      Jei kalbama apie pinigus, patys paskambinkite bankui ar įmonei. Numerį imkite iš kortelės arba oficialios svetainės, ne iš žinutės.
     image:
       src: media/shared/safety/call-back.svg
       alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriuo šis numeris renkamas.
   - title: Jei tai sukčiai
     kind: read
     text: |
-      Į žinutę neatsakykite. Siuntėją užblokuokite, bet žinutės netrinkite: ji pravers policijai.
+      Į žinutę neatsakykite ir jos netrinkite: ji pravers policijai.
 
       Jau paspaudėte nuorodą, įvedėte duomenis ar sumokėjote? Skubiai skambinkite bankui (1), praneškite policijai (2) ir pakeiskite slaptažodžius (3). Daugiau – [pamokoje apie sukčius](lesson:04-scams/8).
     image:
