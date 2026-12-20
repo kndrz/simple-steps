@@ -348,7 +348,7 @@ describe('i18n:status', () => {
       source: blob('content/en/lessons/22-find-a-recipe/index.md'),
       practice: blob('content/en/lessons/22-find-a-recipe/practice.yaml'),
     });
-    expect(readFileSync(file, 'utf8')).toContain(`translatedFrom: {lang: en, source: ${stamp.source}, practice: ${stamp.practice}}\n`);
+    expect(readFileSync(file, 'utf8')).toContain(`translatedFrom: {lang: en, source: "${stamp.source}", practice: "${stamp.practice}"}\n`);
     expect(lessonSchema.safeParse(readLesson('es', '22-find-a-recipe', root).data).success).toBe(true);
     // Only the language: --mark fills in the rest; nothing at all: it says what to add.
     writeFileSync(file, readFileSync(file, 'utf8').replace(/^translatedFrom:.*$/m, 'translatedFrom: {lang: en}'));
@@ -432,7 +432,7 @@ describe('i18n:status', () => {
     const file = join(root, 'content/es/lessons/01-email/index.md');
     const src = join(root, 'content/en/lessons/01-email/index.md');
     // Made up (or from another repository).
-    writeFileSync(file, readFileSync(file, 'utf8').replace(/source: [0-9a-f]+/, 'source: deadbeefdead'));
+    writeFileSync(file, readFileSync(file, 'utf8').replace(/source: "?[0-9a-f]+"?/, 'source: "deadbeefdead"'));
     writeFileSync(src, readFileSync(src, 'utf8').replace('status: published', 'status: review'));
     git('commit', '-qam', 'made-up stamp');
     expect(wholeHistory(root)).toBe(true);
@@ -608,7 +608,7 @@ describe('front matter helpers', () => {
     const text = '---\nid: 01-a # keep me\nstatus: published\ntitle: A\n---\nBody\n';
     const out = setFrontMatter(text, { status: 'draft', translatedFrom: { lang: 'en', rev: 'abc1234' } }, 'status');
     expect(out).toContain('id: 01-a # keep me');
-    expect(out).toMatch(/status: draft\ntranslatedFrom:\n {2}lang: en\n {2}rev: abc1234\ntitle: A/);
+    expect(out).toMatch(/status: draft\ntranslatedFrom:\n {2}lang: en\n {2}rev: "abc1234"\ntitle: A/);
     expect(out.endsWith('---\nBody\n')).toBe(true);
   });
 
@@ -626,10 +626,14 @@ describe('front matter helpers', () => {
   it('setFrontMatter: a value written on one line stays on one line (--mark keeps translatedFrom so)', () => {
     const text = '---\nid: 01-a\ntranslatedFrom: {lang: lt, rev: abc1234}\ntitle: A\n---\n';
     expect(setFrontMatter(text, { translatedFrom: { lang: 'lt', rev: 'def5678' } })).toBe(
-      '---\nid: 01-a\ntranslatedFrom: {lang: lt, rev: def5678}\ntitle: A\n---\n',
+      '---\nid: 01-a\ntranslatedFrom: {lang: lt, rev: "def5678"}\ntitle: A\n---\n',
     );
     const block = '---\nid: 01-a\ntranslatedFrom:\n  lang: lt\n  rev: abc1234\n---\n';
-    expect(setFrontMatter(block, { translatedFrom: { lang: 'lt', rev: 'def5678' } })).toBe(block.replace('abc1234', 'def5678'));
+    expect(setFrontMatter(block, { translatedFrom: { lang: 'lt', rev: 'def5678' } })).toBe(block.replace('abc1234', '"def5678"'));
+    // Ids always in quotes, even one of digits only that YAML would read as a number (review clear-r2).
+    expect(setFrontMatter(text, { translatedFrom: { lang: 'lt', source: '123456789012' } })).toContain(
+      'translatedFrom: {lang: lt, source: "123456789012"}\n',
+    );
   });
 
   it('translatableText ignores what translators do not translate', () => {
@@ -748,7 +752,7 @@ describe('migrate stamps', () => {
     expect(readFileSync(file('01-email'), 'utf8')).toBe(now.get('01-email'));
     expect(readFileSync(file('22-find-a-recipe'), 'utf8')).toBe(now.get('22-find-a-recipe'));
     expect(readFileSync(file('22-find-a-recipe'), 'utf8')).toMatch(
-      /^translatedFrom: \{lang: en, source: [0-9a-f]{12}, practice: [0-9a-f]{12}\}$/m,
+      /^translatedFrom: \{lang: en, source: "[0-9a-f]{12}", practice: "[0-9a-f]{12}"\}$/m,
     );
     const es = i18nStatus(root).find((r) => r.lang === 'es')!.lessons;
     expect(es.outdated.map((l) => l.id)).toEqual(['01-email']);

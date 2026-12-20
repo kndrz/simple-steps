@@ -336,7 +336,7 @@ Every translated lesson keeps a stamp of what it was translated from (`new-local
 write it, never type it by hand):
 
 ```yaml
-translatedFrom: {lang: en, source: 4b50b73d8057, practice: 39e656f52124}
+translatedFrom: {lang: en, source: "4b50b73d8057", practice: "39e656f52124"}
 ```
 
 `lang` is the original's language; `source` is the original `index.md` as it was then, by its git

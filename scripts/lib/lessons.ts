@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { isCollection, isMap, isScalar, parse, parseDocument } from 'yaml';
+import { isCollection, isMap, isScalar, parse, parseDocument, visit } from 'yaml';
 
 export const LOCALE_CODE = /^[a-z]{2,3}(-[A-Z]{2})?$/;
 
@@ -103,6 +103,18 @@ export function readLesson(lang: string, id: string, root = '.'): LessonFile {
   return { lang, id, path, text, data: (parse(parts.front) ?? {}) as Record<string, unknown>, body: parts.body };
 }
 
+/** A git id (blob or commit) as a string scalar. */
+const GIT_ID = /^[0-9a-f]{7,64}$/;
+
+/** Writes every git id under `node` in double quotes: `source: "757ede362c49"`. */
+function quoteIds(node: unknown) {
+  visit(node as Parameters<typeof visit>[0], {
+    Scalar(_, scalar) {
+      if (typeof scalar.value === 'string' && GIT_ID.test(scalar.value)) scalar.type = 'QUOTE_DOUBLE';
+    },
+  });
+}
+
 /**
  * Set top-level front matter fields, keeping comments, order and formatting of everything else (a
  * comment after a value that changes stays too). A new field goes right after `after` (e.g. status
@@ -126,6 +138,8 @@ export function setFrontMatter(
     const old = doc.get(key, true);
     // On one line when asked, or when it was on one line (`translatedFrom: {lang: lt, rev: …}` stays so).
     if ((options.flow?.includes(key) || (isCollection(old) && old.flow)) && isCollection(node)) node.flow = true;
+    // A translation stamp's ids always in quotes: YAML reads an id of digits (or 1e5…) as a number.
+    if (key === 'translatedFrom') quoteIds(node);
     if (isScalar(old) && isScalar(node)) old.value = node.value;
     else if (doc.has(key)) doc.set(key, node);
     else {
