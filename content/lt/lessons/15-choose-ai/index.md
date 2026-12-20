@@ -20,6 +20,11 @@
 #   checked 2026-12-19): „Naudojame slapukus“, keys „Atmesti nebūtinus“ / „Priimti visus“. Copilot is a
 #   link to copilot.com (copilot.microsoft.com redirects there; its cookie strip says "Accept" / "Reject"
 #   in English also for a Lithuanian browser, checked 2026-12-19, see lesson 19).
+# - Seen 2026-12-20 (clarity round 3, signed out, lt-LT, phone, iPhone and computer, from a data-centre address):
+#   after Reject, copilot.com shows no text field, only the English page "Sign into Copilot" with a black
+#   "Download the app" key on a phone ("Sign in" on a computer); a home connection may still get the chat.
+#   So step 4 says it may ask for an account first, and step 8 names that page in sight: press nothing
+#   there (in quotes, not bold), keep ChatGPT. Lesson 19 step 1 names the same page.
 # Country (also country: below): short line 2, step 2, step 4 and the step 7 tip say that ChatGPT works
 #   without an account: true in Lithuania; the English template says "in many countries".
 id: 15-choose-ai
@@ -33,7 +38,7 @@ recipe: understand
 level: confident
 ai-stage: understand
 teaches: [choose-ai-app]
-reviewed: 2026-12-14
+reviewed: 2026-12-20
 short:
   - Pradedančiajam keturios didžiosios DI programėlės daro beveik tą patį. Pasirinkite vieną ir pradėkite. Pakeisti galėsite bet kada.
   - 'Nenorite lyginti? [Pradėkite su „ChatGPT“](lesson:16-chatgpt). Jis žinomiausias, ir jį galima išbandyti be paskyros.'
@@ -95,7 +100,7 @@ steps:
 
       - „ChatGPT“: atsako ir be paskyros, bet tada niekas neišsaugoma.
       - „Gemini“: reikia „Google“ paskyros.
-      - „Copilot“: atsako ir be „Microsoft“ paskyros.
+      - „Copilot“: gali pirmiausia paprašyti „Microsoft“ paskyros.
       - „Claude“: reikia paskyros. Registruojantis kodas ateina į mobilųjį telefoną.
     image:
       src: media/shared/ai-basics/trade-off.svg
@@ -127,7 +132,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Sugalvokite tikrą, jums rūpimą klausimą. Paspauskite **Atidaryti chatgpt.com** ir jį užduokite. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
+      Sugalvokite tikrą, jums rūpimą klausimą. Paspauskite **Atidaryti chatgpt.com** ir jį užduokite. „ChatGPT“ adresas – chatgpt.com (pažymėta paveikslėlyje). Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
       Klausimą įsiminkite: kitame žingsnyje tą patį paklausite antros programėlės.
     image:
@@ -138,9 +143,9 @@ steps:
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |
-      Paspauskite **Atidaryti copilot.com** ir užduokite lygiai tą patį klausimą. Juosta apie slapukus? Paspauskite atmetimo mygtuką (**Reject**).
+      Paspauskite **Atidaryti copilot.com** ir užduokite tą patį klausimą. Juosta apie slapukus? Paspauskite atmetimo mygtuką (**Reject**).
 
-      Pirmiausia prašo prisijungti? Praleiskite šį žingsnį ir pasilikite „ChatGPT“. Kitaip: kurios programėlės atsakymą supratote iš karto? Tą ir pasilikite.
+      Matote „Sign into Copilot“? Programėlės atsisiuntimo („Download the app“) nespauskite: pasilikite „ChatGPT“. Kitaip pasilikite tą, kurios atsakymą supratote iš karto.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: Viršuje – vienas klausimas, nuo jo rodyklės veda į du telefonus. Kiekviename – kitoks atsakymas. Telefonas su trumpesniu atsakymu apibrėžtas ir pažymėtas varnele.

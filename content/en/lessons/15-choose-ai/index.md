@@ -21,12 +21,17 @@
 #   checked 2026-12-19): "We use cookies", buttons "Reject non-essential" / "Accept all". Copilot is a
 #   link to copilot.com (copilot.microsoft.com redirects there; its cookie strip says "Accept" /
 #   "Reject", checked 2026-12-19, see lesson 19).
+# - Seen 2026-12-20 (clarity round 3, signed out, lt-LT and en-GB, phone, iPhone and computer, from a
+#   data-centre address): after Reject, copilot.com shows no text field, only the page "Sign into Copilot"
+#   with a black "Download the app" key on a phone ("Sign in" on a computer); a home connection may still
+#   get the chat. So step 4 says it may ask for an account first, and step 8 names that page in sight:
+#   press nothing there (in quotes, not bold), keep ChatGPT. Lesson 19 step 1 names the same page.
 # Translating: the first sentence of the introduction ("Nobody pays to be named ..., and this website
 # earns nothing ...") must be true for your site. If it is not, remove it. The link texts
 # "Start with ..." are the titles of lessons 16 to 19.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, source: "c5ae83d3e46d"}
+translatedFrom: {lang: lt, source: "7ac56cce0da6"}
 countryChecked: [step 4 tip]
 order: 15
 group: ai
@@ -37,7 +42,7 @@ recipe: understand
 level: confident
 ai-stage: understand
 teaches: [choose-ai-app]
-reviewed: 2026-12-14
+reviewed: 2026-12-20
 short:
   - For a beginner the four big AI apps do much the same. Pick one and start. You can change at any time.
   - 'You do not want to compare? [Start with ChatGPT](lesson:16-chatgpt). It is the best known, and in many countries it works without an account.'
@@ -99,7 +104,7 @@ steps:
 
       - ChatGPT: in many countries it answers without an account, saving nothing.
       - Gemini: it needs a Google account.
-      - Copilot: it answers without a Microsoft account.
+      - Copilot: it may ask for a Microsoft account first.
       - Claude: it needs an account. Signing up sends a code to your mobile phone.
     image:
       src: media/shared/ai-basics/trade-off.svg
@@ -131,7 +136,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Think of a real question of your own. Press **Open chatgpt.com** and ask it. A window about cookies? Press **Reject non-essential**.
+      Think of a real question of your own. Press **Open chatgpt.com** and ask it. ChatGPT's address is chatgpt.com (marked in the picture). A window about cookies? Press **Reject non-essential**.
 
       Keep the question: in the next step you ask a second app the same.
     image:
@@ -144,7 +149,7 @@ steps:
     text: |
       Press **Open copilot.com** and ask exactly the same question. A strip about cookies? Press **Reject**.
 
-      It asks you to sign in first? Skip this step and keep ChatGPT. Otherwise: which answer did you understand at once? Keep that app.
+      You see “Sign into Copilot”? Do not press “Download the app”: keep ChatGPT. Otherwise keep the app whose answer you understood at once.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: One question at the top, with arrows to two phones. Each shows a different answer. The phone with the shorter answer is circled and ticked.
