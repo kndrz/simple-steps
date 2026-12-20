@@ -208,7 +208,9 @@ function setUp(root: HTMLElement) {
     if (screen!.nextElementSibling !== panel) screen!.after(panel!);
     hintKey!.parentElement!.before(...lists);
     const room = roomOnView();
-    const list = current?.do === 'choose' && room.phone ? targetOf(current) : undefined;
+    // A phone's one column (player.css: under 62em); a laptop keeps the screen first, whatever its height.
+    const phone = room.phone && window.matchMedia('(max-width: 61.99em)').matches;
+    const list = current?.do === 'choose' && phone ? targetOf(current) : undefined;
     if (!list) return;
     const end = list.getBoundingClientRect().bottom;
     if (opening ? end <= room.bottom : end - ask!.getBoundingClientRect().top <= room.bottom - room.top) return;
@@ -436,7 +438,10 @@ function roomOnView() {
   const top = (vv?.offsetTop ?? 0) + AIR;
   let bottom = (vv ? vv.offsetTop + vv.height : window.innerHeight) - AIR;
   const nav = document.querySelector<HTMLElement>('.player-nav');
-  const phone = !!nav && ['sticky', 'fixed'].includes(getComputedStyle(nav).position);
+  const style = nav ? getComputedStyle(nav) : undefined;
+  // Stuck: sticky with its bottom at 0. A screen under 24 lines (a phone's keyboard open) sets a
+  // far-away bottom instead (player.css): the keys wait at the end of the step, nothing is under them.
+  const phone = !!style && ['sticky', 'fixed'].includes(style.position) && Number.parseFloat(style.bottom) > -1;
   if (nav && phone) {
     const keys = nav.getBoundingClientRect();
     if (keys.top < bottom) bottom = keys.top - AIR;
