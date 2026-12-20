@@ -31,7 +31,7 @@
 # pages above exist in most languages (add ?hl=<code> to the address). This lesson has no country facts.
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: "8b057b632bf4", practice: "3adf09dad9d6"}
+translatedFrom: {lang: lt, source: "c21ce2a575cc", practice: "3adf09dad9d6"}
 order: 20
 group: internet
 reviewed: 2026-12-14
@@ -84,7 +84,7 @@ steps:
     text: |
       Press **Open chromewebstore.google.com**: the Chrome Web Store opens in a new tab. A window about cookies? Press **Reject all**.
 
-      You use Edge? Look for extensions in the Edge store: see the tip. Never add them from an advert or an email.
+      You use Edge? Look around this store too, but only read steps 6 to 8: their buttons are Chrome's. Never add extensions from an advert or an email.
     image:
       src: third-party/en/20-browser-extensions/3.webp
       alt: A browser bar with the address chromewebstore.google.com, circled. Under it is the front page of the Chrome Web Store.
@@ -119,9 +119,9 @@ steps:
   - title: Read what it asks for
     kind: do
     text: |
-      Press **Add to Chrome**. A small window lists what the extension will be able to do.
+      In Edge, only read this step. Press **Add to Chrome**. A small window lists what the extension will be able to do.
 
-      The widest permission is **Read and change all your data on all websites** (1): the extension sees everything. Too much, or not sure? Press **Cancel** (2), the light button: nothing is added.
+      The widest permission is **Read and change all your data on all websites** (1): the extension sees everything. Too much, or not sure? Press **Cancel** (2): nothing is added.
     image:
       src: media/shared/browser/extension-asks.svg
       alt: A small window with the name of the extension, two lines that each start with an eye, and two keys under them. 1 is the two lines, circled. 2 is the light key, circled.
@@ -139,7 +139,7 @@ steps:
   - title: Keep it where you can see it
     kind: do
     text: |
-      You added nothing? Just read this step and the next one.
+      You added nothing, or you use Edge? Just read this step and the next one.
 
       A new extension often hides behind the button with a puzzle piece at the top right. This button is called **Extensions**. Press it (1).
 

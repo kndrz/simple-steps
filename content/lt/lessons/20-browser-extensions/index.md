@@ -83,9 +83,9 @@ steps:
     kind: do
     open: {url: https://chromewebstore.google.com, name: Chrome internetinė parduotuvė}
     text: |
-      Paspauskite **Atidaryti chromewebstore.google.com**: naujame skirtuke atsivers „Chrome“ internetinė parduotuvė. Langas apie slapukus? Paspauskite **Atmesti viską**.
+      Paspauskite **Atidaryti chromewebstore.google.com**: „Chrome“ internetinė parduotuvė atsivers naujame skirtuke. Langas apie slapukus? Paspauskite **Atmesti viską**.
 
-      Naudojate „Edge“? Plėtinių ieškokite „Edge“ parduotuvėje: žr. patarimą. Niekada nediekite jų iš reklamos ar el. laiško.
+      Naudojate „Edge“? Apžiūrėkite ir ją, bet 6–8 žingsnius tik skaitykite: juose – „Chrome“ mygtukai. Nediekite plėtinių iš reklamų ar laiškų.
     image:
       src: third-party/lt/20-browser-extensions/3.webp
       alt: Naršyklės adreso eilutė su adresu chromewebstore.google.com, ji apibrėžta. Po ja – „Chrome“ internetinės parduotuvės pradžios puslapis.
@@ -120,9 +120,9 @@ steps:
   - title: Perskaitykite, ko jis prašo
     kind: do
     text: |
-      Paspauskite **Prid. į „Chrome“**. Mažame lange išvardyta, ką plėtinys galės daryti.
+      Naršyklėje „Edge“ tik perskaitykite. Paspauskite **Prid. į „Chrome“**. Mažame lange išvardyta, ką plėtinys galės daryti.
 
-      Plačiausias leidimas – **Skaityti ir keisti visus jūsų duomenis visose svetainėse** (1): plėtinys matys viską. Prašo per daug ar abejojate? Spauskite **Atšaukti** (2), šviesų mygtuką: niekas nebus įdiegta.
+      Plačiausias leidimas – **Skaityti ir keisti visus jūsų duomenis visose svetainėse** (1): plėtinys matys viską. Prašo per daug ar abejojate? Spauskite **Atšaukti** (2): niekas nebus įdiegta.
     image:
       src: media/shared/browser/extension-asks.svg
       alt: Mažas langas su plėtinio pavadinimu, dviem eilutėmis, kurių kiekviena prasideda akimi, ir dviem mygtukais po jomis. 1 – apibrėžtos abi eilutės. 2 – apibrėžtas šviesus mygtukas.
@@ -140,7 +140,7 @@ steps:
   - title: Laikykite jį matomoje vietoje
     kind: do
     text: |
-      Nieko neįdiegėte? Šį ir kitą žingsnį tik perskaitykite.
+      Nieko neįdiegėte ar naudojate „Edge“? Šį ir kitą žingsnį tik perskaitykite.
 
       Naujas plėtinys dažnai slepiasi už mygtuko su dėlionės detale viršuje dešinėje. Šis mygtukas vadinasi **Plėtiniai**. Paspauskite jį (1).
 
