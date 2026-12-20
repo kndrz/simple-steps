@@ -755,6 +755,7 @@ forks should read **Changed** and **Removed** before pulling).
   - **Done means done**: a lesson is finished only with every task ("I did it" step) of the
     learner's device ticked, on the lesson lists, the cover, home, My progress and the printed card
     alike. With a task skipped the lesson says "Reached the end" and "Continue" leads to that task.
+    The card's lines count the tasks done, in the words of My progress.
   - **The progress card keeps the ticks** (card v3: `5=1-7.2,4-7!`, steps seen, "." ticks, "!"
     end reached); older v2 and v1 cards still restore what they hold.
   - **"Download my data" holds only the learner who is learning**, not every learner of the
