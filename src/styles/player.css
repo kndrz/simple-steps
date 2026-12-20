@@ -585,6 +585,7 @@ html.has-bottom-keys {
 .tick {
   position: relative;
   display: flex;
+  flex-wrap: wrap; /* text twice as big on a phone: "Good." takes a row of its own, the page never scrolls sideways */
   align-items: center;
   gap: var(--s-3);
   min-height: var(--target);
@@ -1126,7 +1127,8 @@ html.has-bottom-keys {
   }
 }
 
-/* Wide screens: picture left, words and keys right. */
+/* Wide screens: picture left, words and keys right. The explanation and "Show me how" sheets
+   too: the drawing beside its lines. */
 @media (min-width: 62em) {
   /* The explanation too: the drawing next to its lines, so it fits a laptop screen without scrolling. */
   .explain-sheet {
@@ -1183,6 +1185,18 @@ html.has-bottom-keys {
     padding-top: calc(var(--s-2) + var(--safe-top));
     padding-bottom: var(--s-1);
   }
+}
+/* The step's columns follow the room in rem, not the screen's width (look round 3): container
+   queries on main and on the top bar, 45.6rem each, the room a 992px screen gives at the usual text
+   size. With the text twice as big a laptop shows the step in one column, as a tablet does: the
+   stones under "Step 3 of 8", the top keys in one row, nothing cut by Back / Next. */
+main:has(> .player) {
+  container: player-page / inline-size;
+}
+.player-bar {
+  container: player-bar / inline-size;
+}
+@container player-bar (min-width: 45.6rem) {
   /* The stones in the bar's empty middle, between "Lessons" and "Stuck?", like an app's progress
      bar: the words' column gets their row back. Under "Step 3 of 8" they are hidden here. */
   .player-bar-stones {
@@ -1193,6 +1207,8 @@ html.has-bottom-keys {
   .player-bar-stones .stones {
     justify-content: center;
   }
+}
+@container player-page (min-width: 45.6rem) {
   .player-head .stones {
     display: none;
   }
