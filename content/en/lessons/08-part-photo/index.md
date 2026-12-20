@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: 773d59479211}
+translatedFrom: {lang: lt, source: "773d59479211"}
 order: 8
 group: work
 title: "Photo of a broken part or an error code: ask AI what it is"

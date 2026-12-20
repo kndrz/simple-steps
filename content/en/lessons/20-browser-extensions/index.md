@@ -31,7 +31,7 @@
 # pages above exist in most languages (add ?hl=<code> to the address). This lesson has no country facts.
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: 8b057b632bf4, practice: 3adf09dad9d6}
+translatedFrom: {lang: lt, source: "8b057b632bf4", practice: "3adf09dad9d6"}
 order: 20
 group: internet
 reviewed: 2026-12-14

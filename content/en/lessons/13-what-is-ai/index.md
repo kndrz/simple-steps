@@ -13,7 +13,7 @@
 # Translating: the four app names in step 1 are examples. Keep the ones people in your country use.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: cf4c91201c8e}
+translatedFrom: {lang: lt, source: "cf4c91201c8e"}
 countryChecked: [step 9 tip]
 order: 13
 group: ai

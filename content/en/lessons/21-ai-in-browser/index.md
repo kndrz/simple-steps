@@ -24,7 +24,7 @@
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: fb3747b3d6dd}
+translatedFrom: {lang: lt, source: "fb3747b3d6dd"}
 countryChecked: [step 1 tip, step 2 warning]
 order: 21
 group: safe
