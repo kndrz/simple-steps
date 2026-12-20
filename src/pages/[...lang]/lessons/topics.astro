@@ -9,7 +9,7 @@ import Base from '../../../layouts/Base.astro';
 import GroupIcon from '../../../components/GroupIcon.astro';
 import LessonCard from '../../../components/LessonCard.astro';
 import LessonViews from '../../../components/LessonViews.astro';
-import { lessonGroupsFor, lessonsFor, levelsFor } from '../../../lib/content';
+import { lessonGroupsFor, levelsFor, walkFor } from '../../../lib/content';
 import { makeT } from '../../../lib/i18n';
 import { localePaths } from '../../../lib/paths';
 import { langOf } from '../../../lib/urls';
@@ -19,9 +19,8 @@ export const getStaticPaths = localePaths;
 const lang = langOf(Astro.params.lang);
 const t = makeT(lang);
 const groups = await lessonGroupsFor(lang);
-// The walking order of the whole site (lessons with steps), so "next for you" is the same lesson
-// in every list, and in none when it is not on this page (src/scripts/lessons.ts).
-const walk = JSON.stringify((await lessonsFor(lang)).filter((l) => !l.data.draft).map((l) => l.slug));
+// The walking order of the whole site, each lesson with its steps and tasks (src/scripts/lessons.ts).
+const walk = await walkFor(lang);
 const ladder = await levelsFor(lang);
 const levelOf = (id: string) => {
   const level = ladder.levels.find((x) => x.id === id);

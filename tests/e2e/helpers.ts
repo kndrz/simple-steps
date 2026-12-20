@@ -66,6 +66,35 @@ export function guideStepWith(marker: string): number {
 }
 
 /**
+ * The steps to do (with the "I did it" tick) of the guide lesson, by address, from the built pages.
+ * A step that asks for the device (lesson 0's new tab differs by device) counts as its first
+ * device's version: the device "My progress" counts while it does not know the learner's.
+ */
+export function guideStepsToDo(): string[] {
+  const list: string[] = [];
+  const page = (path: string) => readFileSync(`dist/${path}index.html`, 'utf8');
+  for (let n = 1; existsSync(`dist/${guideUrl}${n}/index.html`); n++) {
+    let path = `${guideUrl}${n}/`;
+    const asks = page(path).match(/data-device-question[\s\S]*?href="[^"]*?(lessons\/[^"]+\/)"/);
+    if (asks) path = asks[1]!;
+    if (page(path).includes('data-did-it') && !list.includes(path)) list.push(path);
+  }
+  return list;
+}
+
+/**
+ * The guide lesson finished as a learner finishes it: every task ticked "I did it", then its end
+ * page. Reaching the end alone is "Reached the end" (src/lib/progress/state.ts).
+ */
+export async function finishGuide(page: Page) {
+  for (const path of guideStepsToDo()) {
+    await page.goto(path);
+    await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+  }
+  await page.goto(`${guideUrl}done/`);
+}
+
+/**
  * Pages with an "Explain it simply" key (a lesson with `explain:` in its front matter), found in
  * the built pages: a lesson's first page with a drawn scene, a step (scene or diagram), and a page
  * whose explanation is a diagram of the kit. Null when this site has none.

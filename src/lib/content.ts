@@ -24,7 +24,9 @@ import { renderTemplate } from './template';
 import { backFamily, type BackFamily } from './open-link';
 import { localeHref } from './urls';
 import type { Practice } from './practice';
-import type { AiStage, Group, Lesson, Level } from './schema';
+import type { LessonFacts } from './progress/state';
+import { variantsOf } from './progress/devices';
+import { ticksOf, type AiStage, type Group, type Lesson, type Level } from './schema';
 
 interface Localized<T> {
   slug: string;
@@ -301,6 +303,21 @@ export async function lessonPagesFor(lang: string): Promise<LocalizedLesson[]> {
  */
 export async function lessonsFor(lang: string): Promise<LocalizedLesson[]> {
   return (await lessonPagesFor(lang)).filter((l) => !isSwitchedOff(l));
+}
+
+/** What the browser needs to tell how far a learner is in a lesson (src/lib/progress/state.ts › lessonView). */
+export function lessonFacts(lesson: LocalizedLesson): LessonFacts {
+  return { steps: variantsOf(lesson.data) ?? lesson.data.steps.length, ticks: ticksOf(lesson.data) };
+}
+
+/**
+ * The walking order of the whole site (lessons with steps) as the lesson lists hand it to their
+ * script, so "next for you" is the same lesson in every list, and in none when it is not on the
+ * page (src/scripts/lessons.ts): each lesson's id with its steps and tasks.
+ */
+export async function walkFor(lang: string): Promise<string> {
+  const lessons = (await lessonsFor(lang)).filter((l) => !l.data.draft);
+  return JSON.stringify(lessons.map((l) => ({ id: l.slug, ...lessonFacts(l) })));
 }
 
 /** A drawing of the way back on one device, as the lesson that teaches it shows it. */

@@ -11,6 +11,7 @@ import {
   config,
   draftLesson,
   explainPages,
+  finishGuide,
   guide,
   guideStepWith,
   guideUrl,
@@ -184,7 +185,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     });
 
     test('lessons list with a finished and a started lesson', async ({ page }) => {
-      await page.goto(`${guideUrl}done/`);
+      await finishGuide(page);
       await page.goto(`lessons/`);
       await expect(page.locator('.lesson-card.is-done')).toHaveCount(1);
       expect(await axe(page)).toEqual([]);

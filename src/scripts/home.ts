@@ -4,8 +4,8 @@
  */
 import { $, must, promoteHeading } from '../lib/client/ui';
 import { onProgressChange, progressStore } from '../lib/progress';
-import { type Variants, viewFor, viewHref } from '../lib/progress/devices';
-import { lessonToContinue } from '../lib/progress/state';
+import { type Variants, viewHref } from '../lib/progress/devices';
+import { lessonToContinue, lessonView } from '../lib/progress/state';
 import { nameOf, renderTiles, showPicture, wasAsked } from './learner';
 
 interface LessonInfo {
@@ -14,6 +14,8 @@ interface LessonInfo {
   steps: number;
   /** A lesson with steps per device: each device's steps (src/lib/progress/devices.ts). */
   variants?: Variants;
+  /** Its tasks: the steps with the tick (src/lib/progress/state.ts counts them). */
+  ticks: number[];
   /** Only the short version is written yet: there are no steps to start or to finish. */
   draft: boolean;
   url: string;
@@ -49,18 +51,22 @@ if (root) {
     const start = $<HTMLAnchorElement>('[data-start]', hero);
     const hint = $<HTMLElement>('[data-start-hint]', hero);
     const progress = store.get().lessons;
-    const open = lessonToContinue(lessons, progress);
-    const openProgress = open && progress[open.id];
-    if (open && openProgress) {
+    // One definition of done (src/lib/progress/state.ts): a lesson with a task skipped is not finished.
+    const shown = lessons.map((l) => ({ ...l, ...lessonView(progress[l.id], { steps: l.variants ?? l.steps, ticks: l.ticks }) }));
+    const open = lessonToContinue(
+      shown.map((l) => ({ ...l, state: l.status.state })),
+      progress,
+    );
+    if (open) {
       // Counted over the learner's device; not known from the steps seen: the lesson asks for it.
-      const view = viewFor(openProgress, open.variants ?? open.steps);
+      // Reached the end with a task skipped: it leads to that task.
       start.textContent = start.dataset.continue ?? '';
-      start.href = viewHref(open.url, view);
-      hint.textContent = fillText(start.dataset.continueHint, { title: open.title, n: view.position, total: view.total });
+      start.href = viewHref(open.url, open.view);
+      hint.textContent = fillText(start.dataset.continueHint, { title: open.title, n: open.view.position, total: open.view.total });
       return;
     }
-    if (!lessons.some((l) => progress[l.id]?.finishedAt)) return; // nothing started: "Start here" stays
-    const next = lessons.find((l) => !l.draft && !progress[l.id]?.finishedAt);
+    if (!shown.some((l) => l.status.state === 'finished')) return; // nothing started: "Start here" stays
+    const next = shown.find((l) => !l.draft && l.status.state !== 'finished');
     if (next) {
       start.textContent = start.dataset.next ?? '';
       start.href = next.url;

@@ -151,9 +151,15 @@ export interface View {
  * How far a learner is in a lesson: `steps` is the lesson's lists per device (a lesson that
  * differs by device) or its number of steps (one list for every device, 1 … n). For a lesson that
  * is the same everywhere `seen` and `allSeen` mean what "Steps seen" and `resumeStep` always meant.
+ * A ticked step counts as seen.
  */
-export function viewFor(progress: { seenSteps: readonly number[] } | undefined, steps: Variants | number, urlDevice?: string): View {
-  const seenSteps = progress?.seenSteps ?? [];
+export function viewFor(
+  progress: { seenSteps: readonly number[]; doneSteps?: readonly number[] } | undefined,
+  steps: Variants | number,
+  urlDevice?: string,
+): View {
+  // A ticked step was seen, even when only the tick came here (sync keeps visits on each device).
+  const seenSteps = [...(progress?.seenSteps ?? []), ...(progress?.doneSteps ?? [])];
   let device: string | null = null;
   let known = true;
   let list: number[];

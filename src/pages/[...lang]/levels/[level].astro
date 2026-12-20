@@ -10,7 +10,7 @@ import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-colum
 import Signpost from '@lucide/astro/icons/signpost';
 import Base from '../../../layouts/Base.astro';
 import LessonCard from '../../../components/LessonCard.astro';
-import { groupsFor, type LessonLevel, lessonsFor, whereFor } from '../../../lib/content';
+import { groupsFor, type LessonLevel, whereFor, walkFor } from '../../../lib/content';
 import { makeT } from '../../../lib/i18n';
 import { levelPaths } from '../../../lib/paths';
 import { langOf, localeHref } from '../../../lib/urls';
@@ -25,9 +25,8 @@ interface Props {
 const lang = langOf(Astro.params.lang);
 const { level, before, after } = Astro.props;
 const t = makeT(lang);
-// The walking order of the whole site (lessons with steps), so "next for you" is the same lesson
-// in every list, and in none when it is not on this page (src/scripts/lessons.ts).
-const walk = JSON.stringify((await lessonsFor(lang)).filter((l) => !l.data.draft).map((l) => l.slug));
+// The walking order of the whole site, each lesson with its steps and tasks (src/scripts/lessons.ts).
+const walk = await walkFor(lang);
 const tracks = await groupsFor(lang);
 const trackOf = (id: string) => {
   const g = tracks.groups.find((x) => x.id === id);

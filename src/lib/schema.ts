@@ -262,6 +262,10 @@ export type Recipe = (typeof RECIPES)[number];
 /** Does a step show the "I did it" tick? Only when the learner does something on it. */
 export const hasTick = (step: { kind: StepKind }): boolean => step.kind === 'do';
 
+/** The numbers of a lesson's steps with the tick, its tasks (src/lib/progress/state.ts counts them). */
+export const ticksOf = (lesson: { steps: readonly { kind: StepKind }[] }): number[] =>
+  lesson.steps.flatMap((step, i) => (hasTick(step) ? [i + 1] : []));
+
 const KIND_HELP = 'docs/LESSONS.md#step-kinds';
 
 /** `open:` of a step or of the short version: a web address, or `{url, label, name}` (src/lib/open-link.ts). */

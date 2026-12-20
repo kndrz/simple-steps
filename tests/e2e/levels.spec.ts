@@ -6,7 +6,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
-import { builtPages, guide, guideUrl, root, t } from './helpers';
+import { builtPages, finishGuide, guide, guideUrl, root, t } from './helpers';
 
 const pages = builtPages();
 /** Ids of the levels that have a page, in the order of the ladder (as /levels/ lists them). */
@@ -59,7 +59,7 @@ test('lists by level and by topic hold the same lessons; each card names what it
 });
 
 test('"next for you" is the same lesson in every list: the next one on the level path', async ({ page }) => {
-  await page.goto(`${guideUrl}done/`);
+  await finishGuide(page);
   await page.goto(`lessons/`);
   await expect(page.locator(`[data-lesson-id="${guide}"].is-done`)).toBeVisible();
   const next = await page.locator('.lesson-card.is-next').getAttribute('data-lesson-id');
@@ -101,7 +101,7 @@ test('"next for you" on a level page is the lesson the other lists mark, or none
   const later = levelIds.slice(1).find((id) => toOpen.get(id));
   test.skip(!later, 'this site has lessons with steps on one level only');
   // Finish the guide, then open a lesson of a later level: next is still the guide's neighbour on the path.
-  await page.goto(`${guideUrl}done/`);
+  await finishGuide(page);
   await page.goto(`lessons/${toOpen.get(later!)}/1/`);
   const next = path.find((id) => id !== guide)!;
   await page.goto(`lessons/`);

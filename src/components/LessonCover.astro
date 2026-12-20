@@ -34,6 +34,7 @@ import { fill, groupsFor, isSwitchedOff, learnFirstFor, levelsFor, renderMarkdow
 import { makeT } from '../lib/i18n';
 import { sharedStart, variantsOf } from '../lib/progress/devices';
 import { backFamily } from '../lib/open-link';
+import { ticksOf } from '../lib/schema';
 import { localeHref } from '../lib/urls';
 
 interface Props {
@@ -89,6 +90,7 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
     data-cover={lesson.slug}
     data-steps={steps.length}
     data-variants={variants ? JSON.stringify(variants) : undefined}
+    data-ticks={JSON.stringify(ticksOf(lesson.data))}
     data-device={device}
   >
     <ul class="cover-place">

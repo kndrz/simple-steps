@@ -22,6 +22,7 @@ import { fill, groupsFor, lessonLevelsFor, lessonsFor, whereFor } from '../../li
 import { makeT } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
 import { variantsOf } from '../../lib/progress/devices';
+import { ticksOf } from '../../lib/schema';
 import { jsonForScript } from '../../lib/safe-json';
 import { langOf, localeHref } from '../../lib/urls';
 
@@ -47,6 +48,7 @@ const data = jsonForScript(
     title: fill(l.data.title, l.lang, l.source),
     steps: l.data.steps.length,
     variants: variantsOf(l.data),
+    ticks: ticksOf(l.data),
     draft: l.data.draft,
     url: localeHref(lang, 'lessons', l.slug),
   })),

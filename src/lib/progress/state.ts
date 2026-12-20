@@ -1,5 +1,7 @@
 /**
  * How far a learner is with one lesson, in the words of "My progress" (docs/DESIGN.md, "Screens").
+ * The one definition of "done" (finding 7 of the 2026-12-20 review): the lesson lists, the cover,
+ * home, "My progress", the printed card and sync all ask lessonView / lessonStatus.
  * Steps to do (`kind: do`) have the "I did it" tick: "Tasks done: 2 of 5" counts those ticks. They are
  * called tasks, not steps, because the player counts every step ("Step 4 of 7"): the two numbers
  * differ whenever a lesson has steps to read. A lesson is
@@ -8,7 +10,7 @@
  *
  * Pure: "My progress" uses it in the browser with the lists the page hands it (`data-ticks`).
  */
-import type { View } from './devices';
+import { type Variants, type View, viewFor } from './devices';
 import type { LessonProgress } from './types';
 
 export type LessonState = 'new' | 'started' | 'end' | 'finished';
@@ -33,6 +35,37 @@ export function lessonStatus(progress: LessonProgress | undefined, view: View, t
   if (progress?.seenSteps.length || ticked > 0) return { state: 'started', ...count };
   return { state: 'new', ...count };
 }
+
+/** What a page knows about a lesson: its steps (each device's list, or how many) and its tasks (ticksOf). */
+export interface LessonFacts {
+  steps: Variants | number;
+  ticks: readonly number[];
+}
+
+/** A lesson as one learner sees it: their device's steps, its state, and where "Continue" leads. */
+export interface LessonView {
+  status: LessonStatus;
+  /**
+   * The device's view (devices.ts › viewFor). Its `resume` and `position` are where "Continue"
+   * leads: where the learner stopped, or, once they reached the end with tasks left, the first
+   * task they skipped.
+   */
+  view: View;
+}
+
+export function lessonView(progress: LessonProgress | undefined, lesson: LessonFacts, urlDevice?: string): LessonView {
+  const view = viewFor(progress, lesson.steps, urlDevice);
+  const status = lessonStatus(progress, view, lesson.ticks);
+  if (status.state === 'end') {
+    const done = new Set(progress?.doneSteps ?? []);
+    const missed = view.list.find((n) => lesson.ticks.includes(n) && !done.has(n));
+    if (missed !== undefined) return { status, view: { ...view, resume: missed, position: view.list.indexOf(missed) + 1 } };
+  }
+  return { status, view };
+}
+
+/** Started, reached the end or finished: anything a list shows as begun. */
+export const begun = (p: LessonProgress | undefined): boolean => !!p && (!!p.finishedAt || p.seenSteps.length > 0 || !!p.doneSteps?.length);
 
 /** The numbers in a page's `data-ticks` ("[2,4,5]"), or none when it is missing or not valid. */
 export function parseTicks(text: string | undefined): number[] {
@@ -60,19 +93,15 @@ export function countLine(
 }
 
 /**
- * The lesson to continue: of the lessons started and not finished, the one the learner changed
- * last. Home's giant key and the top of "My progress" both lead there.
+ * The lesson to continue: of the lessons under way (started, or reached the end with a task left),
+ * the one the learner changed last. Home's giant key and the top of "My progress" both lead there.
  */
-export function lessonToContinue<T extends { id: string }>(
+export function lessonToContinue<T extends { id: string; state: LessonState }>(
   lessons: readonly T[],
   progress: Readonly<Record<string, LessonProgress | undefined>>,
 ): T | undefined {
-  const open = (id: string) => {
-    const p = progress[id];
-    return !!p && !p.finishedAt && p.seenSteps.length > 0;
-  };
   const changed = (id: string) => progress[id]?.updatedAt ?? '';
-  return lessons.filter((l) => open(l.id)).sort((a, b) => changed(b.id).localeCompare(changed(a.id)))[0];
+  return lessons.filter((l) => l.state === 'started' || l.state === 'end').sort((a, b) => changed(b.id).localeCompare(changed(a.id)))[0];
 }
 
 /** The three lists of "My progress", top to bottom. */
