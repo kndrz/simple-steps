@@ -16,9 +16,9 @@ Rules, the words to check on a real screen and how to save a screenshot:
 | 3 | drawing `shared/copilot/send.svg` | the lesson's example question typed, not sent; the send key ringed |
 | 4 | drawing `shared/copilot/voice.svg` | the empty field; the microphone ringed |
 | 5 | drawing `shared/copilot/plus.svg` | the empty field; the plus sign ringed |
-| 6 | drawing `shared/copilot/settings.svg` | the settings: Personalization (1), the two switches turned off (2) |
-| 7 | drawing `shared/copilot/sign-out.svg` | the profile menu: your name (1), the line for signing out (2) |
+| 6 | drawing `shared/copilot/settings.svg` | the settings: Personalization (1), the two switches (2) still on, as the learner finds them |
+| 7 | drawing `shared/copilot/send.svg` (as step 3) | the private question typed, not sent; the send key ringed (signing out was dropped in clarity round 3: copilot.com shows only "Sign into Copilot" signed out) |
 | 8 | drawing `shared/copilot/delete.svg` | the list of chats with the small menu open: More (1), Delete (2) |
 
-**Check first:** steps 6 and 7. Where the settings and your name sit in the app renewed in 2026 is on
+**Check first:** step 6. Where the settings and your name sit in the app renewed in 2026 is on
 no help page; the drawings put them where the older app had them.

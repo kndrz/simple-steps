@@ -14,6 +14,10 @@
 #   Its FAQ says "Microsoft Copilot is free with a signed-in Microsoft account", while the help page above
 #   still says sign-in isn't required. Maybe an effect of a data-centre address: check on a real phone
 #   at home (capture/manual/ai-providers.md). Steps 1 and 2 name these buttons; nothing else relies on it.
+#   Seen again 2026-12-20 (clarity round 3, lt-LT and en-GB, phone, iPhone and computer): only "Sign into
+#   Copilot", and its "Go to Chat" also leads to login.microsoftonline.com. So step 7 no longer sends the
+#   learner to sign out to ask in private (they may find no chat at all and must sign in again): it asks
+#   signed in, then deletes that chat in step 8, a way that works either way.
 #   Its sign-in link opens login.microsoftonline.com ("Neturite paskyros? Susikurkite!", "Tolyn"); the step 2
 #   picture is that page, reached through copilot.com's own key (capture/19-copilot.ts, 2026-12-20).
 # - Cookie strip (step 1 text): copilot.com shows Microsoft's strip "Accept" / "Reject" / "Manage cookies",
@@ -28,11 +32,13 @@
 #   conversations": https://support.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-privacy-controls
 # - Signed out: no personalization, and no training on those chats (written for the older app):
 #   https://support.microsoft.com/en-us/topic/privacy-faq-for-microsoft-copilot-27b3a435-8dc9-4b55-9a4b-58eeb9647a7f
-# - Delete everything: the privacy dashboard (account.microsoft.com/privacy) > Copilot > Copilot apps >
-#   "Delete all activity history" > "Clear":
+# - Delete everything: the privacy dashboard (account.microsoft.com/privacy) > Copilot > "Your Copilot app
+#   activity history" > "Copilot apps" (copilot.microsoft.com) and "Copilot in Microsoft 365 apps" (it holds
+#   "Chat in the Microsoft Copilot app") > "Delete all activity history" > "Clear" (read 2026-12-20; which one
+#   holds copilot.com's chats in the renewed app is not said, so the step 8 tip names both):
 #   https://support.microsoft.com/en-us/privacy/manage-your-copilot-activity-history-in-the-privacy-dashboard
 # - Voice: "Select the Voice icon in the message composer", the Microphone icon mutes, the X icon ends,
-#   sessions have a time limit; Lithuanian is in the list of spoken languages for personal accounts:
+#   sessions have a time limit (read again 2026-12-20); Lithuanian is in the list of spoken languages for personal accounts:
 #   https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-voice-features-in-microsoft-365-copilot
 #   https://support.microsoft.com/en-us/microsoft-365-copilot/supported-languages-for-microsoft-365-copilot
 # - No temporary or private chat is described on any of these pages (step 7 says so).
@@ -41,7 +47,9 @@
 #   text says what each button does and gives Microsoft's English name in bold. Whoever sees the
 #   Lithuanian screen replaces them (capture/manual/ai-providers.md). "Parametrai" is the word
 #   Microsoft's Lithuanian programs use for Settings.
-# - Not on a help page: the words on the sign-in button, the menu of the plus sign, signing out.
+# - Not on a help page: the words on the sign-in button (read live instead), the plus sign and its menu
+#   (the consumer page "File upload in Microsoft Copilot" now opens a page on file formats, 2026-12-20).
+#   So reviewed: stays at 2026-12-14: **+** was not confirmed again in round 3.
 # - Pictures: step 2 is Microsoft's real sign-in page, made by capture/19-copilot.ts in each language.
 #   copilot.microsoft.com sends a script to a page for companies, and nobody signed up: the other
 #   pictures are drawings of Copilot's own layout without its words (public/media/shared/copilot/).
@@ -49,7 +57,7 @@
 #   real screen (capture/manual/ai-providers.md).
 id: 19-copilot
 status: published
-unverified: the sign-in button, the menu of the plus sign and where the settings sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
+unverified: copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-20); what follows Tolyn, the plus sign and its menu, and where your name and the settings sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
 group: ai
 title: Pradėkite su „Copilot“
@@ -66,14 +74,14 @@ short:
   - Jis gali atsakyti ir neprisijungus arba pirma paprašyti prisijungti. Nemokama „Microsoft“ paskyra išsaugo jūsų pokalbius ir prideda balsą.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (balso mygtukas) arba pridėkite nuotrauką (pliuso ženklas).
   - „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Vis tiek išjunkite išsaugotus prisiminimus (**Saved memories**) ir reklamos suasmeninimą (**Allow ads personalization**).
-  - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Laikino pokalbio „Copilot“ neturi. Asmeniško dalyko klauskite neprisijungę.
+  - 'Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Laikino pokalbio „Copilot“ neturi: paklausę asmeniško dalyko, tą pokalbį ištrinkite.'
 open: https://copilot.com
 explain:
   image: media/shared/explain/counter-fourth.svg
   alt: Salė su keturiais langeliais, už kiekvieno – pagalbininkas po ženklu su paprasta figūra. Ketvirtasis, po rombu, yra geltonas. Kiti trys – pilki. Žmogus žiūri į juos.
   lines:
     - „Copilot“ – vienas iš keturių langelių. Šis priklauso „Microsoft“.
-    - Į paprastus klausimus jis atsako neklausdamas, kas esate.
+    - Į paprastus klausimus jis gali atsakyti ir neklausdamas, kas esate.
     - Prisijungiate prie „Windows“ ar „Outlook“? Langelis jau saugo jūsų pokalbius.
     - Užrašai apie jus, reklama iš jūsų pokalbių – abu galima išjungti.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
@@ -84,22 +92,24 @@ steps:
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |
-      Paspauskite **Atidaryti copilot.com**: „Copilot“ atsivers naujame skirtuke. Langas apie slapukus? Paspauskite atmetimo mygtuką (**Reject**).
+      Paspauskite **Atidaryti copilot.com**: „Copilot“ atsivers naujame skirtuke. Langas apie slapukus? Paspauskite atmetimo mygtuką (**Reject**). Matote „Sign into Copilot“? Prisijungsite 2 žingsnyje.
 
-      Programėlės atsisiuntimo („Download the app“) ir mokamo plano („Upgrade Copilot“) nespauskite: jų nereikia.
+      Programėlės atsisiuntimo („Download the app“) ir mokamo plano („Upgrade Copilot“) nespauskite.
     image:
       src: media/shared/copilot/open.svg
       alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta copilot.com. Po ja – „Copilot“ puslapis su teksto laukeliu klausimui apačioje.
     tip: '„Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu. Ją galima įsidiegti ir „Windows“ kompiuteryje bei telefone: tada patikrinkite, ar kūrėjas – „Microsoft“.'
   - title: Prisijunkite su „Microsoft“ paskyra
     kind: do
+    away: notice
     text: |
-      Paspauskite prisijungimo mygtuką (**Sign in**). Telefone jis gali būti apvalus mygtukas viršuje dešinėje.
+      Paspauskite prisijungimo mygtuką (**Sign in**), telefone – apvalų viršuje dešinėje.
 
-      Atsidarys „Microsoft“ puslapis **Prisijungti**. Įrašykite el. pašto adresą, kuriuo prisijungiate prie „Windows“ ar „Outlook“, ir paspauskite **Tolyn**. Neturite paskyros? Paspauskite **Susikurkite!**
+      „Microsoft“ puslapyje **Prisijungti** įrašykite el. pašto adresą, kuriuo prisijungiate prie „Windows“ ar „Outlook“, ir paspauskite **Tolyn**. Tada – slaptažodis ar kodas iš pašto. Neturite paskyros? Spauskite **Susikurkite!**
     image:
       src: third-party/lt/19-copilot/2.webp
       alt: „Microsoft“ puslapis „Prisijungti“. Apibrėžtas laukelis el. pašto adresui. Po juo rodyklė rodo į nuorodą „Susikurkite!“.
+      marked: [Susikurkite!]
       credit: Microsoft yra „Microsoft“ įmonių grupės prekių ženklas.
     tip: 'Nemokama „Microsoft“ paskyra išsaugo pokalbius, prideda balsą ir ilgesnius pokalbius. Neprisijungus „Copilot“ gali atsakyti į paprastus klausimus, bet niekas neišsaugoma. Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.'
   - title: Užduokite pirmąjį klausimą
@@ -124,6 +134,7 @@ steps:
     image:
       src: media/shared/copilot/voice.svg
       alt: „Copilot“ puslapis. Teksto laukelio dešinėje apibrėžtas mikrofono mygtukas.
+      marked: [mikrofoną]
     tip: 'Pokalbio metu yra ir kitas mikrofono mygtukas: juo nutildote save, kol paspausite dar kartą. Pokalbis balsu turi laiko limitą ir gali baigtis pats. Rašyti galima toliau.'
   - title: Paklauskite apie nuotrauką
     kind: do
@@ -136,6 +147,7 @@ steps:
     image:
       src: media/shared/copilot/plus.svg
       alt: „Copilot“ puslapis. Teksto laukelio kairėje apibrėžtas pliuso ženklas.
+      marked: [+]
     tip: '„Copilot“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Prieš priimdamas nuotrauką jis gali paprašyti prisijungti. Nuotraukoms skirta visa pamoka: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
     warning: Prieš siųsdami uždenkite nuotraukoje vardus, adresus ir dokumentų numerius.
   - title: Išjunkite atmintį ir asmeninę reklamą
@@ -147,35 +159,35 @@ steps:
     image:
       src: media/shared/copilot/settings.svg
       alt: „Copilot“ nustatymai. Skaičiumi 1 pažymėtas skyrius su žmogaus ženklu. Skaičiumi 2 – du dar įjungti jungikliai, apibrėžti kartu.
+      marked: [Personalization, Saved memories, Allow ads personalization]
     tip: |
       Išsaugoti prisiminimai (**Saved memories**) – tai, ką „Copilot“ kaupia apie jus. Reklamos suasmeninimas (**Allow ads personalization**) – reklama pagal jūsų pokalbius. Mokymo jungiklio nėra: „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Nustatymai „Microsoft“ programose lietuviškai vadinasi „Parametrai“: eilutė su krumpliaračiu.
 
       Norite ištrinti ir tai, kas jau išsaugota? Tai jūsų pasirinkimas: spauskite **Manage**, tada **Delete all memories**. Atkurti nebus galima.
 
       Nerandate **Personalization**? Tada jūsų „Copilot“ senesnis: profilio meniu atidarykite privatumo skiltį (**Privacy**). Ten išjunkite **Training on conversation activity** ir **Training on voice conversations**.
-  - title: Asmeniškų dalykų klauskite neprisijungę
+  - title: Asmeniškiems dalykams – paklauskite ir ištrinkite
     kind: do
     text: |
-      Telefone pirma atverkite meniu viršuje kairėje. Paspauskite savo vardą (1), tada atsijungimo eilutę (2): rodyklę pro duris.
+      Laikino pokalbio „Copilot“ neturi. Asmeniško dalyko klauskite kaip 3 žingsnyje: parašykite klausimą ir paspauskite mygtuką su rodykle.
 
-      Tada klauskite: niekas neišsaugoma paskyroje. Prašo pirma prisijungti? Praleiskite šį žingsnį.
+      Gavę atsakymą, tą pokalbį ištrinkite: tai 8 žingsnis.
     image:
-      src: media/shared/copilot/sign-out.svg
-      alt: '„Copilot“ puslapis. Skaičiumi 1 pažymėtas jūsų vardas šoninio meniu apačioje. Skaičiumi 2 – apibrėžta atsijungimo eilutė mažame meniu: rodyklė, išeinanti pro duris.'
-    tip: Pokalbiai paskyroje lieka. Laikino pokalbio „Copilot“ neturi, todėl artimiausias dalykas – klausti neprisijungus. Tada „Copilot“ atsakymų jums ir nepritaiko. Po kelių klausimų jis gali paprašyti prisijungti. Galite tuo ir baigti. Arba prisijunkite, paklauskite ir po to pokalbį ištrinkite.
-    warning: 'Neprisijungus nereiškia slaptai: slaptažodžių ir kodų nerašykite ir čia.'
+      src: media/shared/copilot/send.svg
+      alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
+    tip: Atsijungus „Copilot“ gali ir neleisti klausti, tik prašyti vėl prisijungti. Todėl patikimiausia – klausti prisijungus ir po to pokalbį ištrinti. 6 žingsnyje išjungėte prisiminimus (**Saved memories**)? Tada iš šio pokalbio „Copilot“ apie jus nieko neįsimins.
+    warning: 'Ištrinsite ar ne, slaptažodžių ir kodų nerašykite ir čia.'
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
-      7 žingsnyje atsijungėte? Vėl prisijunkite, kaip 2 žingsnyje.
-
       Pokalbiai yra kairėje, sąraše (**Chats**). Telefone pirmiausia atidarykite meniu viršuje kairėje.
 
       Šalia nereikalingo pokalbio paspauskite tris taškus (**More**) (1), tada ištrynimą (**Delete**) (2). Kompiuteryje taškai atsiranda užvedus pelę.
     image:
       src: media/shared/copilot/delete.svg
       alt: „Copilot“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 – apibrėžti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
-    tip: 'Visi pokalbiai iš karto: atsidarykite [account.microsoft.com/privacy](https://account.microsoft.com/privacy) ir prisijunkite. Raskite **Copilot**, tada **Copilot apps**. Paspauskite **Delete all activity history**, tada **Clear**.'
+      marked: [More, Delete]
+    tip: 'Visi pokalbiai iš karto: atsidarykite [account.microsoft.com/privacy](https://account.microsoft.com/privacy) ir prisijunkite. Raskite **Copilot**. Ir skyriuje **Copilot apps**, ir skyriuje **Copilot in Microsoft 365 apps** paspauskite **Delete all activity history**, tada **Clear**.'
 ---
 „Copilot“ – viena iš kelių DI programėlių. Ši pamoka veda nuo jos atidarymo iki pokalbių ištrynimo.
 
