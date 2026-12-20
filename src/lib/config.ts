@@ -30,8 +30,14 @@ const provider = z.object({
   outsideEEA: z.boolean().default(false),
   /** The legal ground for the transfer, e.g. "EU-US Data Privacy Framework". Needed when outsideEEA. */
   safeguard: z.string().default(''),
-  /** How long it keeps its server logs, in days; 0 = it does not say (the notice then links privacyUrl). */
+  /** How long it keeps its server logs, in days; 0 = it names no period (then `logRetention` says by which criteria). */
   logRetentionDays: z.number().int().min(0).max(3650).default(0),
+  /**
+   * With logRetentionDays 0: how long it keeps them, as its own terms say, one sentence per language
+   * of the site (GDPR Art. 13(2)(a): the period, or the criteria that decide it). The privacy notice
+   * prints it; a public build stops while a language of the site has none (publicBuildProblem).
+   */
+  logRetention: z.record(z.string(), z.string()).default({}),
   /** Its own privacy notice (shown when it handles data for its own purposes or does not state a log retention). */
   privacyUrl: z.union([z.url(), z.literal('')]).default(''),
 });

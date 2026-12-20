@@ -31,6 +31,22 @@ export function templateValues(config: SiteConfig): string[] {
 }
 
 /**
+ * The languages of the site whose privacy notice cannot say how long the host keeps its server logs:
+ * the host names no period (logRetentionDays 0) and the config gives no sentence in that language
+ * (legal.hostingProvider.logRetention). Nobody else's criteria are put in its mouth.
+ */
+export function missingLogRetention(config: SiteConfig): string[] {
+  const host = config.legal.hostingProvider;
+  if (host.logRetentionDays) return [];
+  return config.locales.filter((lang) => !host.logRetention[lang]?.trim());
+}
+
+/** The host's log retention sentence in one language, without its full stop (the notice adds it), or ''. */
+export function logRetentionIn(config: SiteConfig, lang: string): string {
+  return (config.legal.hostingProvider.logRetention[lang] ?? '').trim().replace(/\.$/, '');
+}
+
+/**
  * The address whose operator these details are, when it is not this site's (operator.forUrl): a
  * config copied by hand to a new address that kept the original site's name and email.
  */
@@ -48,6 +64,16 @@ export function publicBuildProblem(config: SiteConfig, env: Record<string, strin
       `site.config.yaml still has template values in: ${left.join(', ')}.\n` +
       'Fill them in before the site goes public (docs/FORKING.md), or build a hidden test site that ' +
       'search engines skip: NOINDEX=true npm run build (npm run build:test)'
+    );
+  }
+  const noRetention = missingLogRetention(config);
+  if (noRetention.length) {
+    return (
+      `site.config.yaml: ${config.legal.hostingProvider.name} names no log period (logRetentionDays: 0), and the privacy ` +
+      `notice must still say how long it keeps visitors' IP addresses, or by which criteria (GDPR Art. 13(2)(a)). ` +
+      `Write it as the host's own terms say it, under legal.hostingProvider.logRetention: ${noRetention.join(', ')} ` +
+      '(npm run setup -- --host-log-retention "…"), or the number of days in logRetentionDays (--host-log-days). ' +
+      'A hidden test site builds without: NOINDEX=true npm run build'
     );
   }
   const other = otherSitesOperator(config);
@@ -84,6 +110,8 @@ export function siteContext(lang: string, config: SiteConfig) {
     operator: config.operator,
     legal: {
       ...config.legal,
+      /** logRetention as this language's sentence ('' on a test site that has none yet). */
+      hostingProvider: { ...hostingProvider, logRetention: logRetentionIn(config, lang) },
       /** Does any data leave the EEA in this deployment (hosting, or the email sender when saving is on)? */
       outsideEEA: hostingProvider.outsideEEA || (sync && emailProvider.outsideEEA),
     },

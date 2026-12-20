@@ -11,6 +11,9 @@
  * Address: --domain example.org | --url https://example.org/sub | --github-pages owner/repo
  * Other flags: --default <lang> (first of --langs), --id <siteId>, --name-<lang> "<name>",
  * --company-code, --operator-website, --authority <country code> | --authority-name + --authority-url,
+ * --host-outside-eea y|n, --host-safeguard, --host-log-days <n>, --host-privacy-url,
+ * --host-log-retention "<how long, as the host's terms say>" (when it names no period: in the main
+ * language; --host-log-retention-<lang> for the others),
  * --email-name/--email-country (sender of login emails, only with progress sync),
  * --config <file> (default: $SITE_CONFIG or site.config.yaml), --dry-run (print, don't write).
  * --list-authorities prints the built-in list.
@@ -20,6 +23,7 @@ import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 import { parseDocument, type Document } from 'yaml';
 import { parseConfig } from '../src/lib/config.ts';
+import { missingLogRetention } from '../src/lib/context.ts';
 import { LOCALE_PATTERN } from '../src/lib/locale-code.ts';
 import { answerHelp } from './lib/cli.ts';
 
@@ -61,6 +65,8 @@ export interface Provider {
   outsideEEA?: boolean;
   safeguard?: string;
   logRetentionDays?: number;
+  /** With logRetentionDays 0: how long it keeps its logs, as its terms say, per language of the site. */
+  logRetention?: Record<string, string>;
   privacyUrl?: string;
 }
 
@@ -71,6 +77,11 @@ export const GITHUB_PAGES_HOST: Provider = {
   outsideEEA: true,
   safeguard: 'EU-US Data Privacy Framework',
   logRetentionDays: 0,
+  // Its privacy statement, "Security and Retention" (read 2026-12-20, docs/LEGAL-CHECKLIST.md ›
+  // Hosting), in the template's language; a site writes its own languages' (site.config.yaml).
+  logRetention: {
+    en: 'GitHub names no fixed period. It keeps the logs as long as it needs them to keep its service secure, to meet its legal obligations and to settle disputes.',
+  },
   privacyUrl: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
 };
 
@@ -146,22 +157,29 @@ export function missingLanguageFiles(locales: string[], root = '.'): string[] {
 
 // ---------------------------------------------------------------- command line
 
-/** Pull "--name-<lang> value" / "--name-<lang>=value" out of the arguments (parseArgs can't know the languages). */
-export function takeLocalizedNames(argv: string[]): { names: Record<string, string>; rest: string[] } {
-  const names: Record<string, string> = {};
+/** Pull "--<flag>-<lang> value" / "--<flag>-<lang>=value" out of the arguments (parseArgs can't know the languages). */
+export function takeLocalized(argv: string[], flag: string): { values: Record<string, string>; rest: string[] } {
+  const values: Record<string, string> = {};
   const rest: string[] = [];
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i] ?? '';
-    const m = arg.match(new RegExp(`^--name-(${LOCALE_PATTERN})(?:=(.*))?$`));
+    const m = arg.match(new RegExp(`^--${flag}-(${LOCALE_PATTERN})(?:=(.*))?$`));
     if (!m?.[1]) rest.push(arg);
-    else names[m[1]] = m[2] ?? argv[++i] ?? '';
+    else values[m[1]] = m[2] ?? argv[++i] ?? '';
   }
+  return { values, rest };
+}
+
+/** "--name-<lang>": the site's name in another language. */
+export function takeLocalizedNames(argv: string[]): { names: Record<string, string>; rest: string[] } {
+  const { values: names, rest } = takeLocalized(argv, 'name');
   return { names, rest };
 }
 
 async function main() {
   answerHelp(import.meta.url);
-  const { names: localizedNames, rest: args } = takeLocalizedNames(process.argv.slice(2));
+  const { names: localizedNames, rest: afterNames } = takeLocalizedNames(process.argv.slice(2));
+  const { values: localizedRetention, rest: args } = takeLocalized(afterNames, 'host-log-retention');
   const { values: v } = parseArgs({
     args,
     options: {
@@ -189,6 +207,7 @@ async function main() {
       'host-outside-eea': { type: 'string' },
       'host-safeguard': { type: 'string' },
       'host-log-days': { type: 'string' },
+      'host-log-retention': { type: 'string' },
       'host-privacy-url': { type: 'string' },
       'email-name': { type: 'string' },
       'email-country': { type: 'string' },
@@ -298,6 +317,20 @@ async function main() {
       Number(
         await ask('How many days it keeps server logs (0 = it does not say)', str('host-log-days'), String(known.logRetentionDays ?? 0)),
       ) || 0;
+    if (!hosting.logRetentionDays) {
+      // No period: the criteria its own terms give, in each language of the site (nobody else's).
+      const retention: Record<string, string> = {};
+      for (const lang of langs) {
+        const given = lang === defaultLocale ? (localizedRetention[lang] ?? str('host-log-retention')) : localizedRetention[lang];
+        const text = await ask(
+          `How long it keeps them, as its own terms say (one sentence in "${lang}")`,
+          given,
+          known.logRetention?.[lang] ?? '',
+        );
+        if (text.trim()) retention[lang] = text.trim();
+      }
+      hosting.logRetention = retention;
+    }
     hosting.privacyUrl = await ask('Its privacy notice (web address, optional)', str('host-privacy-url'), known.privacyUrl ?? '');
     const emailProvider: Provider = {
       ...(legal.emailProvider ?? {}),
@@ -327,6 +360,12 @@ async function main() {
       console.log(`\nsetup: wrote ${file} (${answers.siteName[defaultLocale]}, ${answers.url}${answers.basePath}, ${langs.join(' + ')})`);
     }
     for (const line of missingLanguageFiles(langs)) console.log(`  next: ${line}`);
+    const noRetention = missingLogRetention(parseConfig(text, file));
+    if (noRetention.length) {
+      console.log(
+        `  next: how long ${hosting.name} keeps its server logs (${noRetention.join(', ')}): --host-log-days <n>, or --host-log-retention "…" as its terms say; a public build stops until then`,
+      );
+    }
     console.log('  next: check the legal pages for your country (docs/LEGAL-CHECKLIST.md), then npm run gate');
   } finally {
     rl?.close();

@@ -43,17 +43,21 @@ legal:
   # Who hosts the static files (they see IP addresses in their server logs). The privacy notice
   # builds its "outside the EEA" and "how long" sentences from these fields, so keep them true.
   #   outsideEEA: true needs a safeguard (e.g. "EU-US Data Privacy Framework",
-  #   "EU standard contractual clauses"). logRetentionDays: 0 = the host names no period; the
-  #   notice then gives the usual criteria (as long as it needs them for security, legal
-  #   obligations and disputes; GDPR Art. 13(2)(a)) and links privacyUrl, its own notice: check that
-  #   notice says so. GitHub Pages logs visitors' IP addresses for security and names no period
-  #   (docs/LEGAL-CHECKLIST.md › Hosting).
+  #   "EU standard contractual clauses"). logRetentionDays: how many days it keeps its server
+  #   logs. 0 = the host names no period: then logRetention says, per language of the site, by
+  #   which criteria it keeps them, as its own terms say (GDPR Art. 13(2)(a)), and the notice links
+  #   privacyUrl, its own notice. A public build stops while a language has neither. GitHub Pages
+  #   logs visitors' IP addresses for security and names no period (docs/LEGAL-CHECKLIST.md › Hosting).
   hostingProvider:
     name: GitHub, Inc. (GitHub Pages)
     country: USA
     outsideEEA: true
     safeguard: EU-US Data Privacy Framework
     logRetentionDays: 0
+    # Its own terms (privacy statement, "Security and Retention"), one sentence per language of the site.
+    logRetention:
+      lt: GitHub konkretaus termino nenurodo. Žurnalus jis saugo tiek, kiek jų reikia jo paslaugos saugumui užtikrinti, teisinėms prievolėms vykdyti ir ginčams spręsti.
+      en: GitHub names no fixed period. It keeps the logs as long as it needs them to keep its service secure, to meet its legal obligations and to settle disputes.
     privacyUrl: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
   # Only used when features.progressSync is on: who sends the 6-digit login emails.
   emailProvider:

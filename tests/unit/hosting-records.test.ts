@@ -8,6 +8,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { parseConfig, type SiteConfig } from '../../src/lib/config';
+import { missingLogRetention, publicBuildProblem } from '../../src/lib/context';
 import { templateContext } from '../../src/lib/i18n';
 import { renderTemplate } from '../../src/lib/template';
 import { UPSTREAM_SITE } from '../../scripts/lib/fork-steps.mjs';
@@ -25,6 +26,9 @@ const withHost = (host: Partial<SiteConfig['legal']['hostingProvider']>): SiteCo
   legal: { ...config.legal, hostingProvider: { ...config.legal.hostingProvider, ...host } },
 });
 
+/** The notice's "How long" line for the server logs: the last line of its section 1. */
+const howLong = (text: string) => (text.split(/^### 1\./m)[1]?.split(/^### 2\./m)[0] ?? '').trim().split('\n').at(-1) ?? '';
+
 /** The criteria, in the languages written here: the purpose (security), legal duties, disputes. */
 const CRITERIA: Record<string, RegExp[]> = {
   en: [/secure/, /legal obligations/, /disputes/],
@@ -32,15 +36,31 @@ const CRITERIA: Record<string, RegExp[]> = {
 };
 
 describe('the privacy notice says how long the host keeps its logs', () => {
-  it.each(langs)('%s: the days when the host names them', (lang) => {
-    expect(privacy(lang, withHost({ logRetentionDays: 30 }))).toMatch(/\b30\b/);
+  it.each(langs)('%s: the days when the host names them, and no criteria of another host', (lang) => {
+    const text = howLong(privacy(lang, withHost({ name: 'Hosting Ejemplo S.L.', logRetentionDays: 30, logRetention: {} })));
+    expect(text).toMatch(/\b30\b/);
+    for (const words of CRITERIA[lang] ?? []) expect(text, `${lang}: ${words}`).not.toMatch(words);
   });
 
-  it.each(langs)('%s: else its criteria, with a link to its own notice', (lang) => {
+  it.each(langs)("%s: else the host's own words from the config, with a link to its notice", (lang) => {
     const url = 'https://host.example/privacy';
-    const text = privacy(lang, withHost({ name: 'Host Example', logRetentionDays: 0, privacyUrl: url }));
+    const said = `Host Example keeps them for one week (${lang})`;
+    const text = howLong(
+      privacy(lang, withHost({ name: 'Host Example', logRetentionDays: 0, logRetention: { [lang]: `${said}.` }, privacyUrl: url })),
+    );
+    expect(text).toContain(`${said} (`);
     expect(text).toContain(`](${url})`);
-    for (const words of CRITERIA[lang] ?? []) expect(text, `${lang}: ${words}`).toMatch(words);
+    for (const words of CRITERIA[lang] ?? []) expect(text, `${lang}: ${words}`).not.toMatch(words);
+  });
+
+  it('no period and no words for a language of the site: a public build stops and names it; a test site says so', () => {
+    const silent = withHost({ name: 'Host Example', logRetentionDays: 0, logRetention: { en: 'One week.' } });
+    const site = { ...silent, locales: ['lt', 'en'], defaultLocale: 'lt' };
+    expect(missingLogRetention(site)).toEqual(['lt']);
+    expect(publicBuildProblem(site, {})).toMatch(/logRetention: lt/);
+    expect(publicBuildProblem(site, { NOINDEX: 'true' })).toBeNull();
+    if (langs.includes('lt')) expect(howLong(privacy('lt', site))).toMatch(/bandomoji svetainė/);
+    expect(missingLogRetention(withHost({ logRetentionDays: 14, logRetention: {} }))).toEqual([]);
   });
 });
 

@@ -19,7 +19,7 @@ operator: { name: Ana Real, address: Street 1, email: ana@site.example }
 legal:
   lastUpdated: 2026-12-14
   dataProtectionAuthority: { name: Authority, url: https://authority.example }
-  hostingProvider: { name: Host, country: USA, outsideEEA: true, safeguard: EU-US Data Privacy Framework }
+  hostingProvider: { name: Host, country: USA, outsideEEA: true, safeguard: EU-US Data Privacy Framework, logRetentionDays: 30 }
   emailProvider: { name: Your email provider, country: Your country, outsideEEA: false }
 features: { progressSync: false, emailCodeLogin: false }
 backend: { url: '' }

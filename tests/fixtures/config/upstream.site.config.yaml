@@ -47,14 +47,18 @@ legal:
   # Who hosts the static files (they see IP addresses in their server logs). The privacy notice
   # builds its "outside the EEA" and "how long" sentences from these fields, so keep them true.
   #   outsideEEA: true needs a safeguard (e.g. "EU-US Data Privacy Framework",
-  #   "EU standard contractual clauses"). logRetentionDays: 0 = the host does not say; then
-  #   privacyUrl (its own notice) is linked instead.
+  #   "EU standard contractual clauses"). logRetentionDays: 0 = the host names no period; then
+  #   logRetention gives its criteria per language, and privacyUrl (its own notice) is linked.
   hostingProvider:
     name: GitHub, Inc. (GitHub Pages)
     country: USA
     outsideEEA: true
     safeguard: EU-US Data Privacy Framework
     logRetentionDays: 0
+    # Its own terms (privacy statement, "Security and Retention"), one sentence per language of the site.
+    logRetention:
+      lt: GitHub konkretaus termino nenurodo. Žurnalus jis saugo tiek, kiek jų reikia jo paslaugos saugumui užtikrinti, teisinėms prievolėms vykdyti ir ginčams spręsti.
+      en: GitHub names no fixed period. It keeps the logs as long as it needs them to keep its service secure, to meet its legal obligations and to settle disputes.
     privacyUrl: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
   # Only used when features.progressSync is on: who sends the 6-digit login emails.
   emailProvider:

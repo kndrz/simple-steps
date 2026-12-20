@@ -28,7 +28,9 @@ From the research of 2026-12-13 (EU + Lithuania). Not legal advice.
   under [Hosting](#hosting-what-is-checked-and-what-is-not). Later, with saving on: an EU email
   sender with a DPA, in `legal.emailProvider`.
 - The privacy notice's "How long" for the server logs matches the host: `logRetentionDays` when it
-  names a period, else its criteria (GitHub names none).
+  names a period, else `logRetention`, one sentence per language with the criteria its own terms
+  give (GitHub names no period). A public build stops while a language of the site has neither, so
+  no host is given another host's criteria.
 - Fill `docs/ROPA.md` and keep `docs/BREACH-LOG.md` (templates in the repo).
 - With saving on: EU email sender with a DPA, backend behind HTTPS, encrypted EU backups ([FORKING.md › Optional: turn on saving progress](FORKING.md#optional-turn-on-saving-progress)).
 - No donations until a legal entity with support-recipient status exists.
@@ -46,8 +48,9 @@ Read on 2026-12-20 from GitHub's own documents (not legal advice):
   requirements, resolve disputes, and enforce agreements"; "the retention duration depends on the
   purpose of data collection and any legal obligations"
   ([Security and Retention](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement#security-and-retention)).
-  So `logRetentionDays: 0`, and the privacy notice states these criteria (Art. 13(2)(a)) with a
-  link to that statement.
+  So `logRetentionDays: 0`, and `logRetention` states these criteria in Lithuanian and English
+  (Art. 13(2)(a)); the privacy notice prints them with a link to that statement. `npm run setup
+  -- --github-pages` writes the English sentence; a fork writes its own language's.
 - **Transfer.** GitHub, Inc. is in the USA. Its statement says it is certified under the EU-U.S.
   Data Privacy Framework and generally relies on the EU standard contractual clauses
   ([Data Privacy Framework](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement#data-privacy-framework-dpf)):

@@ -294,6 +294,19 @@ function publicBuild(config) {
   must(read('imprint/index.html').includes(config.operator.name), "imprint does not show the fork's operator");
   must(read('privacy/index.html').includes(config.legal.dataProtectionAuthority.url), "privacy notice lacks the fork's authority");
   must(read('privacy/index.html').includes(config.legal.hostingProvider.name), "privacy notice lacks the fork's host");
+  // How long the fork's host keeps its logs: its days, or its own words (never another host's criteria).
+  const host = config.legal.hostingProvider;
+  const said = Object.values(host.logRetention ?? {}).map((t) => t.trim().replace(/\.$/, ''));
+  must(
+    host.logRetentionDays
+      ? new RegExp(`\\b${host.logRetentionDays}\\b`).test(read('privacy/index.html'))
+      : said.length > 0 && said.some((t) => read('privacy/index.html').includes(t)),
+    `privacy notice does not say how long ${host.name} keeps its logs as site.config.yaml says (logRetentionDays / logRetention)`,
+  );
+  must(
+    host.name.startsWith('GitHub') || !/settle disputes|ginčams spręsti/.test(read('privacy/index.html')),
+    `privacy notice gives GitHub's log criteria for ${host.name}`,
+  );
   must(read('index.html').includes(config.siteName[lang]), "home does not show the fork's site name");
   must(read('en/index.html').includes(config.siteName.en), "the English home does not show the fork's English site name");
   // A public build: sitemap with the fork's own addresses, robots.txt names it, no noindex, no test note.

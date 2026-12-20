@@ -70,16 +70,18 @@ name, operator, domain) shows up in the Spanish site. It is part of the gate, so
   | Domain | `pasosfaciles.es` (or GitHub Pages without a domain: `--github-pages lucia/simple-steps`) |
   | Who runs the site, address, email | Asociación Ejemplo, Calle Mayor 1, 28013 Madrid, hola@pasosfaciles.es |
   | Data protection authority | `ES` → AEPD, from the built-in EU/EEA list (`npm run setup -- --list-authorities`) |
-  | Hosting provider | where the files will be served (it sees visitors' IP addresses): its country, whether it is outside the EEA (then the legal safeguard, e.g. "EU-US Data Privacy Framework"), how long it keeps logs, its privacy notice. `--github-pages` fills in GitHub, Inc. (USA) |
+  | Hosting provider | where the files will be served (it sees visitors' IP addresses): its country, whether it is outside the EEA (then the legal safeguard, e.g. "EU-US Data Privacy Framework"), how many days it keeps its logs (its terms say; Lucía's host: 30), its privacy notice. A host that names no period: one sentence per language saying how long, as its terms put it (`--host-log-retention`). `--github-pages` fills in GitHub, Inc. (USA) and its English sentence |
 
   The same without questions (CI, scripts):
   ```sh fork-step
   npm run setup -- --yes --name "Pasos Fáciles" --domain pasosfaciles.es --langs es,en \
     --operator-name "Asociación Ejemplo" --operator-address "Calle Mayor 1, 28013 Madrid, España" \
-    --operator-email hola@pasosfaciles.es --authority ES --host-name "Hosting Ejemplo S.L." --host-country España
+    --operator-email hola@pasosfaciles.es --authority ES --host-name "Hosting Ejemplo S.L." --host-country España \
+    --host-log-days 30
   ```
   The privacy notice builds its "outside the EEA" and "how long" sentences from these answers, so
-  they are true for your host. Until the operator is filled in, `npm run build` (a public build)
+  they are true for your host. It never guesses: when the host names no period and a language of
+  the site has no sentence for it, a public build stops until you write what its terms say. Until the operator is filled in, `npm run build` (a public build)
   stops; `npm run build:test` (`NOINDEX=true`) makes a hidden test site whose legal pages say
   "test site" instead ([DEPLOY.md](DEPLOY.md#settings-repository--settings--secrets-and-variables--actions)).
   The other languages' names start from the main one (Pasos Fáciles in English too); give one of
@@ -97,10 +99,13 @@ name, operator, domain) shows up in the Spanish site. It is part of the gate, so
   No domain yet? Start on GitHub Pages; run `npm run setup` with `--domain` once you have one (the
   other answers stay):
   ```sh fork-option
-  npm run setup -- --yes --github-pages lucia/simple-steps
+  npm run setup -- --yes --github-pages lucia/simple-steps \
+    --host-log-retention "GitHub no fija un plazo. Guarda los registros mientras los necesita para su seguridad, sus obligaciones legales y las disputas."
   ```
   The site is then at `https://lucia.github.io/simple-steps/`, and its privacy notice names GitHub,
-  Inc. (USA) as the host.
+  Inc. (USA) as the host. GitHub names no period for its logs, only criteria
+  ([LEGAL-CHECKLIST.md › Hosting](LEGAL-CHECKLIST.md#hosting-what-is-checked-and-what-is-not)):
+  `--host-log-retention` says them in your main language (English is built in).
 
   Lithuanian stays in the tree but is not built (`lt` is not in `locales`), and `lessons:check` and
   `i18n:status` skip it with one line. Delete it if you like; the gate holds either way (the fork

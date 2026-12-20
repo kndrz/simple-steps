@@ -8,8 +8,17 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parseDocument } from 'yaml';
 import { parseConfig } from '../../src/lib/config';
-import { publicBuildProblem } from '../../src/lib/context';
-import { address, AUTHORITIES, applySetup, findAuthority, newSiteId, slugify, takeLocalizedNames } from '../../scripts/setup';
+import { missingLogRetention, publicBuildProblem } from '../../src/lib/context';
+import {
+  address,
+  AUTHORITIES,
+  applySetup,
+  findAuthority,
+  GITHUB_PAGES_HOST,
+  newSiteId,
+  slugify,
+  takeLocalizedNames,
+} from '../../scripts/setup';
 
 const shipped = readFileSync('tests/fixtures/config/upstream.site.config.yaml', 'utf8');
 const spain = {
@@ -21,7 +30,7 @@ const spain = {
   defaultLocale: 'es',
   operator: { name: 'Asociación Ejemplo', address: 'Calle Mayor 1, Madrid', email: 'hola@pasos.test', companyCode: '', website: '' },
   authority: { name: findAuthority('es')!.name, url: findAuthority('es')!.url },
-  hosting: { name: 'Hosting Ejemplo', country: 'España' },
+  hosting: { name: 'Hosting Ejemplo', country: 'España', logRetentionDays: 30 },
   emailProvider: { name: 'Correo Ejemplo', country: 'España' },
   lastUpdated: '2027-01-15',
 };
@@ -80,6 +89,66 @@ describe('setup', () => {
     expect(setup('--name', 'Upstream LT', '--id', 'simple-steps', '--langs', 'lt,en', ...answers).siteName.en).toBe('Upstream EN');
   });
 
+  it('a host that names no period: its own terms per language, or a public build stops', () => {
+    const run = (...args: string[]) =>
+      parseConfig(
+        execFileSync(
+          process.execPath,
+          [
+            'scripts/setup.ts',
+            '--yes',
+            '--dry-run',
+            '--config',
+            'tests/fixtures/config/upstream.site.config.yaml',
+            '--name',
+            'Pasos Fáciles',
+            '--langs',
+            'es,en',
+            '--operator-name',
+            'Asociación Ejemplo',
+            '--operator-address',
+            'Calle Mayor 1, Madrid',
+            '--operator-email',
+            'hola@pasos.test',
+            '--authority',
+            'ES',
+            ...args,
+          ],
+          { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+        ).replace(/\nsetup: [\s\S]*$|\n {2}next: [\s\S]*$/, '\n'),
+      );
+    // GitHub Pages: its English sentence is known; the Spanish one is the fork's to write.
+    const github = run('--github-pages', 'lucia/pasos');
+    expect(missingLogRetention(github)).toEqual(['es']);
+    expect(publicBuildProblem(github, {})).toMatch(/logRetention: es/);
+    const said = 'GitHub no fija un plazo: guarda los registros mientras los necesita para su seguridad.';
+    const withEs = run('--github-pages', 'lucia/pasos', '--host-log-retention', said);
+    expect(withEs.legal.hostingProvider.logRetention).toEqual({ es: said, en: GITHUB_PAGES_HOST.logRetention!.en });
+    expect(publicBuildProblem(withEs, {})).toBeNull();
+    // Another host: nothing of GitHub's carries over; its days, or its own words in each language.
+    const other = run('--domain', 'pasos.test', '--host-name', 'Hosting Ejemplo S.L.', '--host-country', 'España');
+    expect(other.legal.hostingProvider.logRetention).toEqual({});
+    expect(missingLogRetention(other)).toEqual(['es', 'en']);
+    expect(
+      missingLogRetention(
+        run('--domain', 'pasos.test', '--host-name', 'Hosting Ejemplo S.L.', '--host-country', 'España', '--host-log-days', '30'),
+      ),
+    ).toEqual([]);
+    const words = run(
+      '--domain',
+      'pasos.test',
+      '--host-name',
+      'H S.L.',
+      '--host-country',
+      'España',
+      '--host-log-retention',
+      'Siete días.',
+      '--host-log-retention-en',
+      'Seven days.',
+    );
+    expect(words.legal.hostingProvider.logRetention).toEqual({ es: 'Siete días.', en: 'Seven days.' });
+  });
+
   it.each([
     [{ domain: 'pasosfaciles.es' }, { url: 'https://pasosfaciles.es', basePath: '/' }],
     [{ url: 'https://example.org/pasos/' }, { url: 'https://example.org', basePath: '/pasos/' }],
@@ -127,6 +196,8 @@ describe('setup', () => {
         'Φιλοξενία Παράδειγμα',
         '--host-country',
         'Ελλάδα',
+        '--host-log-days',
+        '14',
       ],
       { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
     ).replace(/\nsetup: [\s\S]*$|\n {2}next: [\s\S]*$/, '\n');

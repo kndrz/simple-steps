@@ -42,7 +42,8 @@ any request to another origin (`tests/e2e/privacy.spec.ts` reads this table). `<
 
 **What a host still sees:** the web server logs IP addresses and pages requested. The privacy notice
 names the host from `legal.hostingProvider` and builds its transfer and retention sentences from
-`outsideEEA`, `safeguard`, `logRetentionDays` and `privacyUrl`, so it stays true per deployment.
+`outsideEEA`, `safeguard`, `logRetentionDays` (or the host's own words, `logRetention`) and
+`privacyUrl`, so it stays true per deployment.
 Ours today: GitHub Pages (GitHub, Inc., USA, EU-US Data Privacy Framework, GitHub's own log
 retention). Better: a host in the EU with a data processing agreement and short log retention.
 

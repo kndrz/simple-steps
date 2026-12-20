@@ -33,7 +33,7 @@ Like every website, the server that sends you the pages, run by {{legal.hostingP
 
 - **Why:** to keep the website running and protect it from attacks.
 - **Legal basis:** our legitimate interest in keeping the website secure (GDPR Article 6(1)(f)).
-- **How long:** {{#if legal.hostingProvider.logRetentionDays}}no longer than {{legal.hostingProvider.logRetentionDays}} days.{{else}}{{legal.hostingProvider.name}} names no fixed period. It keeps the logs as long as it needs them to keep its service secure, to meet its legal obligations and to settle disputes{{#if legal.hostingProvider.privacyUrl}} (see [its privacy notice]({{legal.hostingProvider.privacyUrl}})){{/if}}.{{/if}}
+- **How long:** {{#if legal.hostingProvider.logRetentionDays}}no longer than {{legal.hostingProvider.logRetentionDays}} days.{{else}}{{#if legal.hostingProvider.logRetention}}{{legal.hostingProvider.logRetention}}{{#if legal.hostingProvider.privacyUrl}} (see [its privacy notice]({{legal.hostingProvider.privacyUrl}})){{/if}}.{{else}}not stated yet (this is a test site).{{/if}}{{/if}}
 
 ### 2. Progress on your device
 
