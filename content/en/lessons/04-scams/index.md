@@ -2,7 +2,7 @@
 id: 04-scams
 status: published
 translatedFrom: {lang: lt, source: "1e343cd2a8ff", practice: "8097e176c009"}
-countryChecked: [title, summary, short 3, short 5, step 2 tip, step 7 tip, step 8 tip, step 8 warning]
+countryChecked: [title, summary, short 3, short 5, step 2 tip, step 7 tip, step 8 tip]
 order: 4
 group: safe
 title: Spotting scams
@@ -32,7 +32,6 @@ country:
   step 2 tip: the delivery companies and offices whose names scammers use
   step 7 tip: the app people sign in and confirm payments with, and its codes
   step 8 tip: 'where to report a scam: the police number and website, the office for fake messages'
-  step 8 warning: the PIN of a sign-in app told to someone
 steps:
   - title: Three signs of a scam
     kind: read
@@ -126,7 +125,7 @@ steps:
   - title: If you have already paid or said a code
     kind: read
     text: |
-      This happens to careful people too. Now speed matters most.
+      This happens to careful people too. Act fast now.
 
       1. Call your bank now (“My bank”).
       2. Report it to the police.
@@ -138,6 +137,6 @@ steps:
       alt: 'Three steps: 1, a call to the bank; 2, a call to the police; 3, an old key is replaced with a new one.'
     tip: |
       The bank can stop the payment and block the card. Report it to the police by phone or on the police website. Many countries also have an office that takes reports about fake messages and websites.
-    warning: Gave away the PIN of a sign-in app? Set that app up again.
+    warning: Gave away a sign-in app's PIN? Tell your bank and follow the app's own help.
 ---
 Scammers are not stupid, and anybody can be tricked. This lesson shows how they work and what to do then.

@@ -51,7 +51,6 @@ country:
   step 2 tip: the companies and offices whose names scammers use in Lithuania
   step 7 tip: Smart-ID and its PIN1 and PIN2 codes
   step 8 tip: 'where to report a scam in Lithuania: 112, epolicija.lt, the cyber security centre 1843'
-  step 8 warning: Smart-ID PINs told to someone
 steps:
   - title: Trys ženklai, kad tai sukčiai
     kind: read
@@ -145,7 +144,7 @@ steps:
   - title: Jei jau sumokėjote ar pasakėte kodą
     kind: read
     text: |
-      Taip nutinka ir atsargiems žmonėms. Dabar svarbiausia – greitis.
+      Taip nutinka ir atsargiems. Veikite greitai.
 
       1. Tuoj pat paskambinkite bankui („Mano bankas“).
       2. Praneškite policijai.
@@ -155,7 +154,10 @@ steps:
     image:
       src: media/shared/safety/act-fast.svg
       alt: 'Trys žingsniai: 1 – skambutis bankui, 2 – skambutis policijai, 3 – senas raktas pakeičiamas nauju.'
-    tip: Bankas gali sustabdyti mokėjimą ir užblokuoti kortelę. Lietuvoje policijai skambinkite 112 arba praneškite svetainėje [epolicija.lt](https://www.epolicija.lt). Apie netikras žinutes ir svetaines galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.
-    warning: Pasakėte „Smart-ID“ PIN? Ištrinkite tą paskyrą ir susikurkite naują.
+    tip: |
+      Bankas gali sustabdyti mokėjimą ir užblokuoti kortelę. Lietuvoje policijai skambinkite 112 arba praneškite svetainėje [epolicija.lt](https://www.epolicija.lt). Apie netikras žinutes ir svetaines galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.
+
+      „Smart-ID“ PIN kodų pakeisti negalima, todėl paskyrą reikia susikurti iš naujo.
+    warning: Pasakėte programėlės PIN? Praneškite bankui, darykite, ką sako jos pagalba.
 ---
 Sukčiai nėra kvaili, ir apgauti galima bet ką. Ši pamoka parodo, kaip jie veikia ir ką tada daryti.
