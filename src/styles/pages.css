@@ -626,8 +626,13 @@
 }
 /* Wide screens: the title across the top, the short version and the key left, the list of steps
    right, beside them, so a laptop's first screen holds the whole lesson at a glance and no half
-   of it stands empty (tests/e2e/look.spec.ts). */
-@media (min-width: 62em) {
+   of it stands empty (tests/e2e/look.spec.ts). The columns follow the room in rem (a container
+   query on main, 45.6rem: a 992px screen at the usual text size): with the text twice as big a
+   laptop shows one column, as a phone does, instead of a list of steps one letter wide. */
+main:has(> .cover) {
+  container-type: inline-size;
+}
+@container (min-width: 45.6rem) {
   .cover {
     display: grid;
     grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);

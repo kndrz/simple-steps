@@ -687,11 +687,17 @@ legend {
 /* Legal and info pages: on a laptop the text in its reading column and the site's other pages
    beside it, behind a thin line, staying in sight while the text scrolls (GOV.UK's two thirds and
    one third); the current page carries the "you are here" marker. On a phone the footer under the
-   text has the same links, so the list is not shown twice (tests/e2e/look.spec.ts). */
+   text has the same links, so the list is not shown twice (tests/e2e/look.spec.ts). The columns
+   follow the room in rem (a container query on main): with the text twice as big a laptop shows
+   the text alone, as a phone does, instead of a side column one letter wide. */
+main:has(> .info-page) {
+  container-type: inline-size;
+}
 .info-aside {
   display: none;
 }
-@media (min-width: 62em) {
+/* 45.6rem (rem = 20px): the page's room on a 992px screen at the usual text size. */
+@container (min-width: 45.6rem) {
   .info-page {
     display: grid;
     grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
