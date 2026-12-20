@@ -359,6 +359,13 @@ forks should read **Changed** and **Removed** before pulling).
   footer's small print has closer lines; at 768px
   no page link breaks its line, and on a laptop the contact lines up with the small print. New checks: `tests/e2e/look.spec.ts`. Scores
   and before/after boards: `docs/DESIGN.md` › "Look-and-feel round 2".
+  After the outside review: Back / Next never cut a key in two (a practice's drawn keys, "Skip
+  this step", help, as the tick already was): such a block moves down just enough for their top
+  edge to fall between two keys (`fold.spec`, and `practice.spec` runs axe on the first screen
+  again). With the text twice as big the footer's columns, the legal pages' side list and a
+  lesson's first page switch by their room in rem, not the screen's width, so they stack as on a
+  phone instead of overlapping links or a column one letter wide; on My progress and home a long
+  word breaks inside its row instead of being clipped (`a11y.spec` checks 320 to 1280px).
 - **Look-and-feel round 1 (a normal, modern site for adults of about 40 to 60).** The footer on
   every page: the language and the page links left, the contact right, the small print last under
   a thin line, in two columns on a laptop; the page links two by two on a phone. Home lists each

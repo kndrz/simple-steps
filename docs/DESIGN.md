@@ -259,8 +259,10 @@ word next to them is the name.
   hear "Goes on without ticking this step."). It is not called "Next": lessons ask to press an
   app's own **Next** right above it, and the learner pressed ours. A unit test compares every
   step's bold button names with the words of the keys that step shows (`tests/unit/nav-words.test.ts`).
-  Steps to read or to spot keep "Next". The keys never cut the tick in two: a tick that would peek
-  out from under them starts just below their top edge. Browser Back to a step shows its tick as
+  Steps to read or to spot keep "Next". The keys never cut a key in two (WCAG 2.5.8: half a key is
+  too small to press): the tick, "Skip this step", help after the text and each part of Try it
+  (the practice's drawn keys too). A block whose key would peek out from under them moves down just
+  enough for their top edge to fall between two keys (`src/scripts/fit.ts`, `tests/e2e/fold.spec.ts`). Browser Back to a step shows its tick as
   saved (the page is read again when the browser shows it from its memory).
 - Picture: the whole picture is a key with the words "Make the picture bigger". It opens full
   screen with Smaller / Bigger / Close keys (no pinching needed) and scrolls with one finger.
@@ -497,7 +499,8 @@ end of the page is seen at a glance, on a short page too (small print on it 5.3:
 dark). The language and the four page links (privacy, terms,
 accessibility, who runs the site) left, as wide as their words so none breaks its line, the
 contact with its Copy key right in the room left over (from 768px; from 992px two even halves, the
-contact starting where the small print's second half starts); then,
+contact starting where the small print's second half starts; these switch by the footer's room in
+rem, 35.3rem and 45.6rem, so with the text twice as big the footer stacks as on a phone); then,
 under a thin line, the small print: "not affiliated" and the trademarks, the licences and the
 link to the font, icon and colour licences, side by side from 992px. The page links stand two by
 two in even columns (one column with very big text), not a ragged run of rows or three and one
@@ -510,7 +513,9 @@ the text in its reading column. On a laptop (from 992px) the site's four pages s
 GOV.UK's two thirds and one third: "About this website" (`footer.aboutSite`, also the name of the
 footer's list for screen readers) behind a thin line, staying in sight while the text scrolls, the
 current page with the "you are here" marker. On a phone the footer right under the text has the
-same links, so the list is not shown twice (`tests/e2e/look.spec.ts`).
+same links, so the list is not shown twice (`tests/e2e/look.spec.ts`). The two columns switch by
+main's room in rem (45.6rem, a container query), not the screen's width: with the text twice as big
+a laptop shows the text alone, as a phone does (a lesson's first page the same way).
 
 **Start question:** "Do you have an email address?" with three ready answers (yes / no / not sure)
 as big keys; each says which lesson it opens. Under them "I know this, skip" goes straight to the
