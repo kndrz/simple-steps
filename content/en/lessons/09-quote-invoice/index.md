@@ -5,6 +5,7 @@ translatedFrom: {lang: lt, source: "010141dbb4ce"}
 countryChecked: [short 5, step 7 tip]
 order: 9
 group: work
+reviewed: 2026-12-19
 title: Write a price quote or invoice text for a client with AI
 summary: You know the job and the price. AI turns your notes into a clear text a client can read.
 minutes: 15
@@ -56,7 +57,7 @@ steps:
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Write your notes, for example: **Bathroom tiles, 12 square metres, 960, 4 days.**
+      Write your notes, for example: **Bathroom tiles, 12 square metres, for 960, 4 days.**
 
       Do not send it yet. On a computer, Shift and Enter together make a new line.
     image:
@@ -107,13 +108,14 @@ steps:
     kind: do
     away: true
     text: |
-      Under the answer, press the copy sign, two small sheets. Open your email or messages. Hold a finger in the text field and choose **Paste**. On a computer, press Ctrl and V together.
+      Under the answer, press the two sheets. Go to your email or message. Hold a finger in the field and choose **Paste** (computer: Ctrl and V; Mac: Cmd and V). Delete AI's lines before and after the text.
 
       Fill in the client's name and anything in [square brackets]. Read it once more and send it.
     image:
       src: media/shared/chatgpt/copy.svg
       alt: The ChatGPT page, chatgpt.com in the address bar. Under the text written by ChatGPT, a row of small signs. The first one, two sheets, is circled.
-    tip: On a Mac, press Cmd instead of Ctrl.
+      marked: [two sheets]
+    tip: 'AI''s lines: “Here is the quote” at the top, “If you like, I can…” at the bottom. The client does not need them.'
   - title: An invoice needs more than good text
     kind: read
     text: |

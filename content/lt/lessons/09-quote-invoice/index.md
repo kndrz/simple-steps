@@ -3,6 +3,7 @@ id: 09-quote-invoice
 status: published
 order: 9
 group: work
+reviewed: 2026-12-19
 title: Kainos pasiūlymas ar sąskaitos tekstas klientui su DI
 summary: Darbą ir kainą žinote. DI iš jūsų užrašų padarys aiškų tekstą, kurį klientas supras.
 minutes: 15
@@ -107,13 +108,14 @@ steps:
     kind: do
     away: true
     text: |
-      Po atsakymu paspauskite kopijavimo ženklą – du lapelius. Atsidarykite el. paštą ar žinutes. Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti** (kompiuteryje – „Ctrl“ ir „V“ kartu).
+      Po atsakymu paspauskite du lapelius. El. laiške ar žinutėje palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti** (kompiuteryje – „Ctrl“ ir „V“, „Mac“ – „Cmd“ ir „V“). Ištrinkite DI žodžius prieš tekstą ir po jo.
 
       Įrašykite kliento vardą ir viską, kas [laužtiniuose skliaustuose]. Perskaitykite ir siųskite.
     image:
       src: media/shared/chatgpt/copy.svg
       alt: „ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Po „ChatGPT“ parašytu tekstu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.
-    tip: „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
+      marked: [du lapelius]
+    tip: DI žodžiai – tai, pavyzdžiui, „Štai kainos pasiūlymas“ viršuje ar „Jei norite, galiu…“ apačioje. Klientui jų nereikia.
   - title: Sąskaitai neužtenka gražaus teksto
     kind: read
     text: |
