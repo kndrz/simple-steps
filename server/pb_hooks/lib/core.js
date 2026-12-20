@@ -57,8 +57,13 @@ const CARD_MAX = 1800;
 const MAX_LESSON_NUMBER = 9999;
 
 const LESSON_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
-/** What the site makes (src/lib/progress/card.ts makeWordCode): three folded words and 10-99. */
-const NEW_WORD_CODE = /^[a-z]{2,24}-[a-z]{2,24}-[a-z]{2,24}-[1-9][0-9]$/;
+/**
+ * What the site makes (src/lib/progress/card.ts makeWordCode): three folded words and 10-99. A word
+ * is 2 to 24 letters with their marks in any alphabet (μηλο, яблоко, 사과), or one letter of a
+ * script without small and capital letters (猫).
+ */
+const CODE_WORD = '(?:[\\p{L}\\p{M}]{2,24}|\\p{Lo})';
+const NEW_WORD_CODE = new RegExp(`^${CODE_WORD}-${CODE_WORD}-${CODE_WORD}-[1-9][0-9]$`, 'u');
 const ISO = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 
 /** Lower-case, trimmed email, or null when it does not look like one. */
@@ -77,14 +82,19 @@ function normalizeCode(input) {
   return digits.length === CODE_LENGTH ? digits : null;
 }
 
-/** Word codes: lower case, no accents (ą→a, ñ→n), words joined by single dashes. */
+/**
+ * Word codes: lower case, no accents (ą→a, ñ→n, ή→η, a Greek final ς as σ), words in any alphabet
+ * joined by single dashes. The same folding as the site (src/lib/progress/card.ts foldWord).
+ */
 function normalizeWordCode(input) {
   if (typeof input !== 'string') return null;
   const folded = input
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .normalize('NFC')
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/ς/g, 'σ')
+    .replace(/[^\p{L}\p{M}0-9]+/gu, '-')
     .replace(/^-+|-+$/g, '');
   if (folded.length < 5 || folded.length > 80) return null;
   if (folded.split('-').length < 2) return null;

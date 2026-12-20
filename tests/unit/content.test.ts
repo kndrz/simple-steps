@@ -9,6 +9,10 @@ import { renderTemplate } from '../../src/lib/template';
 import { lessonFile, lessonIds, practiceFile } from '../../scripts/lib/lessons';
 import { foreignFirst, isNationalHost, TEMPLATE_TEXT } from '../../src/lib/lesson-check';
 import { parseWords } from '../../src/lib/words';
+import { foldWord } from '../../src/lib/progress/card';
+
+/** A word of a card's word list: 3 to 10 small letters, or 1 to 10 letters of a script without capitals (猫, 사과). */
+const WORD_LIST_WORD = /^(?:[\p{Ll}\p{M}]{3,10}|[\p{Lo}\p{M}]{1,10})$/u;
 
 const config = parseConfig(readFileSync('site.config.yaml', 'utf8'));
 const withSync = { ...config, features: { ...config.features, progressSync: true, emailCodeLogin: true } };
@@ -314,16 +318,21 @@ describe('third-party screenshots', () => {
 });
 
 describe('progress card word lists', () => {
-  const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
   it.each(langs.filter((l) => existsSync(`content/${l}/words.txt`)))(
-    'content/%s/words.txt: ≥ 256 short words, unique without accents',
+    'content/%s/words.txt: ≥ 256 short words, unique as the word code folds them',
     (lang) => {
       const words = parseWords(readFileSync(`content/${lang}/words.txt`, 'utf8'));
       expect(words.length).toBeGreaterThanOrEqual(256);
-      expect(new Set(words.map(fold)).size).toBe(words.length);
-      for (const w of words) expect(w, w).toMatch(/^\p{Ll}{3,10}$/u);
+      // Two words that differ only by accents (or a Greek final ς) would make the same code.
+      expect(new Set(words.map(foldWord)).size).toBe(words.length);
+      for (const w of words) expect(w, w).toMatch(WORD_LIST_WORD);
     },
   );
+
+  it('a word of a list is small letters in any alphabet: 3 to 10, or 1 to 10 where there are no capitals', () => {
+    for (const w of ['obuolys', 'katė', 'μήλο', 'яблоко', 'ёлка', '사과', '해', '猫', 'सेब', 'תפוח']) expect(w, w).toMatch(WORD_LIST_WORD);
+    for (const w of ['Katė', 'ΜΗΛΟ', 'ab', 'ёж', 'x', 'obuolys1', 'two words', 'paštasirkatė']) expect(w, w).not.toMatch(WORD_LIST_WORD);
+  });
 
   it('the English list (fork template) has no accented letters', () => {
     for (const w of parseWords(readFileSync('content/en/words.txt', 'utf8'))) expect(w).toMatch(/^[a-z]+$/);

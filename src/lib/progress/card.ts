@@ -250,16 +250,23 @@ export function cardRows(lessons: readonly CardLesson[], progress: ProgressData)
   return { rows, notStarted: lessons.length - rows.length };
 }
 
-/** Same folding as the server (server/pb_hooks/lib/core.js normalizeWordCode). */
-const fold = (s: string) =>
+/**
+ * A word as a code keeps it, in any alphabet: small letters, no accents (katė → kate, μήλο → μηλο,
+ * ёж → еж), a Greek final ς as σ. The same folding as the server (server/pb_hooks/lib/core.js
+ * normalizeWordCode); tests/unit/word-code.test.ts runs both on the same words.
+ */
+export const foldWord = (s: string) =>
   s
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/ς/g, 'σ');
 
+/** A typed word code as it is kept: folded words (letters and their marks, any alphabet) and digits joined by "-". */
 export function normalizeWordCode(input: string): string | null {
-  const folded = fold(input)
-    .replace(/[^a-z0-9]+/g, '-')
+  const folded = foldWord(input)
+    .replace(/[^\p{L}\p{M}0-9]+/gu, '-')
     .replace(/^-+|-+$/g, '');
   if (folded.length < 5 || folded.length > 80 || folded.split('-').length < 2) return null;
   return folded;
@@ -285,7 +292,7 @@ function cryptoRandom(n: number): number {
 
 /** The word code as shown on the card, with the language's own letters ("obuolys katė saulė 42"). */
 export function displayWordCode(code: string, words: string[]): string {
-  const byFolded = new Map(words.map((w) => [fold(w), w]));
+  const byFolded = new Map(words.map((w) => [foldWord(w), w]));
   return code
     .split('-')
     .map((part) => byFolded.get(part) ?? part)

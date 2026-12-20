@@ -321,7 +321,7 @@ The privacy page switches on its account, card and cookie sections, and the CSP 
 
 ### Emails in your language
 
-`cp -r content/en/emails content/es/emails` (done already if you copied `content/en`) and translate `login-code.txt|html` and `inactive-warning.txt|html`. First line of each `.txt` is `Subject: …`. Keep `{CODE}`, `{CODE_SPACED}`, `{MINUTES}`, `{MONTHS}`, `{DAYS}`; `{{site.name}}` etc. are filled from your config. Also write `content/es/words.txt` (≥ 256 short everyday words, all different even without accents) for the word codes.
+`cp -r content/en/emails content/es/emails` (done already if you copied `content/en`) and translate `login-code.txt|html` and `inactive-warning.txt|html`. First line of each `.txt` is `Subject: …`. Keep `{CODE}`, `{CODE_SPACED}`, `{MINUTES}`, `{MONTHS}`, `{DAYS}`; `{{site.name}}` etc. are filled from your config. Also write `content/es/words.txt` (≥ 256 short everyday words in small letters, all different even without accents; any alphabet works, Greek or Cyrillic too) for the word codes.
 
 ### Build the server files
 
