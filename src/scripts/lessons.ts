@@ -11,7 +11,7 @@
  * Logged in with the optional backend: drawn again once progress from other devices arrives.
  */
 import { $ } from '../lib/client/ui';
-import { progressStore, syncInBackground, type ProgressData } from '../lib/progress';
+import { onProgressChange, progressStore, syncInBackground, type ProgressData } from '../lib/progress';
 import { parseVariants, viewFor, viewHref } from '../lib/progress/devices';
 
 const list = document.querySelector<HTMLElement>('[data-lesson-list]');
@@ -75,5 +75,6 @@ function render(data: ProgressData) {
 
 if (list) {
   render(progressStore().get());
+  onProgressChange(() => render(progressStore().get()));
   syncInBackground(render);
 }

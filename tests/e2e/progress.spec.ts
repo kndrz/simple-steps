@@ -146,6 +146,49 @@ test('delete my progress on this device asks once, then deletes', async ({ page 
   expect(await deviceProgress(page)).toEqual({});
 });
 
+/**
+ * Finding 1 of the 2026-12-20 review: a tab opened earlier kept a copy of the progress and wrote
+ * it back. A tick there erased what a newer tab saved, and after "Delete my progress" in another
+ * tab it brought the deleted history back (src/lib/progress/local.ts).
+ */
+test('two tabs: a tick in the older tab keeps what the newer tab saved', async ({ context, page }) => {
+  const [first, second] = stepsToDo();
+  test.skip(!second, 'the guide lesson has fewer than two steps to do');
+  await page.goto(first!); // the older tab, left open on a step to do
+  const newer = await context.newPage();
+  await newer.goto(`${lesson}${1}/`);
+  await newer.goto(second!);
+  await newer.getByRole('checkbox', { name: t('player.didIt') }).check();
+  await newer.goto(`${lesson}done/`);
+  await page.getByRole('checkbox', { name: t('player.didIt') }).check(); // in the older tab
+  const now = (await deviceProgress(page))['00-how-to-use'];
+  expect(now.finishedAt).toBeTruthy();
+  expect(now.seenSteps).toContain(1);
+  expect(now.doneSteps).toHaveLength(2);
+});
+
+test('two tabs: after "Delete my progress" in one, the other shows the truth and a tick there restores nothing', async ({ context, page }) => {
+  const [first] = stepsToDo();
+  test.skip(!first, 'the guide lesson has no step to do');
+  for (const n of [1, 2, 3]) await page.goto(`${lesson}${n}/`);
+  await page.goto(`${lesson}done/`);
+  await page.goto(first!); // the older tab, open on a step to do
+  await page.evaluate(() => Object.assign(window, { notReloaded: true }));
+  const other = await context.newPage();
+  await other.goto(`progress/`);
+  await other.getByRole('button', { name: t('progress.deleteDevice') }).click();
+  await other.getByRole('button', { name: t('progress.deleteDeviceYes') }).click();
+  await expect(other.getByRole('status')).toHaveText(t('progress.deletedDevice'));
+  // The older tab loads again by itself (the browser tells it about the change).
+  await expect.poll(() => page.evaluate(() => 'notReloaded' in window)).toBe(false);
+  await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+  const now = await deviceProgress(page);
+  expect(Object.keys(now)).toEqual(['00-how-to-use']);
+  expect(now['00-how-to-use'].finishedAt).toBeUndefined();
+  expect(now['00-how-to-use'].seenSteps).toHaveLength(1); // only the step open now
+  expect(now['00-how-to-use'].doneSteps).toHaveLength(1); // only the tick made now
+});
+
 test('progress card: lessons, QR code, and the QR link restores progress on another device', async ({ page, browser }) => {
   await page.goto(`${lesson}1/`);
   await page.goto(`${lesson}2/`);

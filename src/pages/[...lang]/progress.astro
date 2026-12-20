@@ -132,7 +132,7 @@ const lists = [
   <PageData id="page-strings" data={stringsFor(lang, ['progress', 'save'])} />
 </Base>
 <script>
-  import { clientSettings, progressStore, syncAdapter } from '../../lib/progress';
+  import { clientSettings, onProgressChange, progressStore, syncAdapter } from '../../lib/progress';
   import { parseVariants, viewFor, viewHref } from '../../lib/progress/devices';
   import { countLine, type LessonState, lessonStatus, lessonToContinue, parseTicks, progressGroups } from '../../lib/progress/state';
   import type { LessonProgress } from '../../lib/progress/types';
@@ -198,6 +198,7 @@ const lists = [
     offerContinue(progress.lessons);
   }
   render();
+  onProgressChange(render); // another tab ticked a step or finished a lesson
 
   const sync = syncAdapter();
   const saveLink = page.querySelector<HTMLAnchorElement>('[data-save-link]');

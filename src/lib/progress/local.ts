@@ -1,10 +1,16 @@
 import { DEFAULT_PICTURE, isOldEmoji, pictureName } from '../pictures';
-import { emptyProgress } from './merge';
+import { emptyProgress, mergeProgress } from './merge';
 import { applyMoves, pendingMoves, STEP_MOVES } from './moves';
-import type { KeyValueStorage, Profile, ProgressData, ProgressStore } from './types';
+import type { KeyValueStorage, LessonProgress, Profile, ProgressData, ProgressStore } from './types';
 
 interface DeviceState {
   version: 1;
+  /**
+   * Changes when a learner's history is deleted, a learner is removed or another learner is
+   * picked. A tab opened before such a change reloads instead of writing (see LocalProgressStore).
+   * Missing in progress saved before it existed: the next write adds one.
+   */
+  generation?: string;
   activeProfileId: string;
   profiles: Profile[];
   progress: Record<string, ProgressData>;
@@ -46,6 +52,9 @@ export function migratePictures(profiles: Profile[]): boolean {
   return changed;
 }
 
+/** The storage key of a site's progress (one per site, so two forks on one domain don't mix). */
+export const progressKey = (siteId: string) => `${siteId}:progress:v1`;
+
 /** Keep the device picker small and simple (decision: up to 4 learners per device). */
 export const MAX_PROFILES = 4;
 
@@ -57,10 +66,26 @@ const newId = () =>
 /**
  * Progress in localStorage, one key per site (siteId from the config), so two forks on the
  * same domain don't mix. If storage is blocked (private mode), it keeps working in memory.
+ *
+ * Several tabs of the site share the storage, and an old tab must never undo what a newer one
+ * did (finding 1 of the 2026-12-20 review: a tick in an old tab erased newer progress, and after
+ * "Delete my progress" in another tab it brought the deleted history back). So:
+ *  - every read and every change reads the storage again; a change applies only itself to what is
+ *    stored now (a tick adds one tick), never a copy kept from earlier;
+ *  - deleting progress, removing a learner and picking another learner give the device a new
+ *    `generation`. A tab that saw an older one changes nothing: it calls `onStale` (the site
+ *    reloads the page, src/lib/progress/index.ts, which also does so on the browser's storage
+ *    event), so it shows what is true now.
  */
 export class LocalProgressStore implements ProgressStore {
   private readonly key: string;
+  /** This tab's own copy: used when there is no storage, or after a write to it failed. */
   private memory: DeviceState | null = null;
+  /** The first learner, before anything is saved (nothing is written until there is progress). */
+  private draft: DeviceState | null = null;
+  /** The generation this tab last saw; undefined while it has seen no saved one. */
+  private known: string | undefined;
+  private started = false;
 
   constructor(
     siteId: string,
@@ -68,11 +93,14 @@ export class LocalProgressStore implements ProgressStore {
     // A learner nobody named yet: their picture's name stands for the name (src/lib/pictures.ts).
     private readonly defaultLabel: string = DEFAULT_PICTURE,
     private readonly now = () => new Date().toISOString(),
+    /** Called instead of a change when another tab deleted progress or changed the learner. */
+    private readonly onStale: () => void = () => {},
   ) {
-    this.key = `${siteId}:progress:v1`;
+    this.key = progressKey(siteId);
   }
 
-  private load(): DeviceState {
+  /** What is saved now (this tab's copy without storage), or null when nothing valid is. */
+  private read(): DeviceState | null {
     if (this.memory) return this.memory;
     let state: DeviceState | null = null;
     try {
@@ -81,28 +109,74 @@ export class LocalProgressStore implements ProgressStore {
     } catch {
       state = null;
     }
-    if (state?.version !== 1 || !Array.isArray(state.profiles) || state.profiles.length === 0) {
-      const first: Profile = { id: newId(), label: this.defaultLabel, createdAt: this.now() };
-      // Started on today's step numbers: no move is ever applied to them.
-      state = { version: 1, activeProfileId: first.id, profiles: [first], progress: {}, moves: STEP_MOVES.map((m) => m.id) };
-    }
-    this.memory = state;
-    const pictures = migratePictures(state.profiles);
-    if (migrateMoves(state) || pictures) this.save(state);
+    if (state?.version !== 1 || !Array.isArray(state.profiles) || state.profiles.length === 0) return null;
+    state.progress ??= {};
     return state;
   }
 
-  private save(state: DeviceState) {
-    this.memory = state;
+  private load(): DeviceState {
+    const saved = this.read();
+    if (saved) this.draft = null;
+    else if (!this.draft) {
+      const first: Profile = { id: newId(), label: this.defaultLabel, createdAt: this.now() };
+      // Started on today's step numbers: no move is ever applied to them.
+      this.draft = { version: 1, activeProfileId: first.id, profiles: [first], progress: {}, moves: STEP_MOVES.map((m) => m.id) };
+    }
+    const state = saved ?? (this.draft as DeviceState);
+    if (!this.started) {
+      this.started = true;
+      this.known = saved?.generation;
+    }
+    const pictures = migratePictures(state.profiles);
+    // Each read renumbers the stored copy afresh, so a stale tab that must not write never moves twice.
+    if ((migrateMoves(state) || pictures) && saved && !this.stale(saved)) this.write(state);
+    return state;
+  }
+
+  /** True when another tab deleted progress, removed a learner or picked another one since this tab looked. */
+  private stale(current: DeviceState | null): boolean {
+    if (this.memory || this.known === undefined) return false;
+    return current?.generation !== this.known;
+  }
+
+  /** Another tab changed the device's learner or deleted progress: this page shows an old state. */
+  isStale(): boolean {
+    if (!this.started) return false;
+    return this.stale(this.read());
+  }
+
+  private write(state: DeviceState) {
+    state.generation ??= newId();
+    this.known = state.generation;
+    if (this.memory || !this.storage) {
+      this.memory = state;
+      return;
+    }
     try {
-      this.storage?.setItem(this.key, JSON.stringify(state));
+      this.storage.setItem(this.key, JSON.stringify(state));
     } catch {
-      /* storage full or blocked: keep the in-memory copy */
+      this.memory = state; // storage full or blocked: this tab goes on with its own copy
     }
   }
 
-  private pid(profileId?: string) {
-    return profileId ?? this.activeProfile().id;
+  /**
+   * One change, applied to what is stored now. `renew`: the change deletes or switches learners,
+   * so other tabs must reload. Nothing is changed when this tab is stale (onStale is called).
+   */
+  private change<T>(apply: (state: DeviceState) => T, renew = false): T | undefined {
+    const state = this.load();
+    if (this.isStale()) {
+      this.onStale();
+      return undefined;
+    }
+    const result = apply(state);
+    if (renew) state.generation = newId();
+    this.write(state);
+    return result;
+  }
+
+  private pid(state: DeviceState, profileId?: string) {
+    return profileId ?? (state.profiles.find((p) => p.id === state.activeProfileId) ?? state.profiles[0])?.id ?? '';
   }
 
   listProfiles() {
@@ -110,36 +184,40 @@ export class LocalProgressStore implements ProgressStore {
   }
 
   createProfile(label: string, emoji?: string): Profile {
-    const state = this.load();
-    if (state.profiles.length >= MAX_PROFILES) throw new Error(`at most ${MAX_PROFILES} profiles per device`);
+    if (this.load().profiles.length >= MAX_PROFILES) throw new Error(`at most ${MAX_PROFILES} profiles per device`);
     const profile: Profile = { id: newId(), label: label.trim() || this.defaultLabel, createdAt: this.now() };
     if (emoji) profile.emoji = emoji;
-    state.profiles.push(profile);
-    this.save(state);
+    this.change((state) => {
+      state.profiles.push(profile);
+    });
     return structuredClone(profile);
   }
 
   renameProfile(id: string, label: string, emoji?: string) {
-    const state = this.load();
-    const p = state.profiles.find((x) => x.id === id);
-    if (!p) throw new Error('no such profile');
-    p.label = label.trim() || p.label;
-    if (emoji) p.emoji = emoji;
-    this.save(state);
+    if (!this.load().profiles.some((x) => x.id === id)) throw new Error('no such profile');
+    this.change((state) => {
+      const p = state.profiles.find((x) => x.id === id);
+      if (!p) return;
+      p.label = label.trim() || p.label;
+      if (emoji) p.emoji = emoji;
+    });
   }
 
   deleteProfile(id: string) {
-    const state = this.load();
-    state.profiles = state.profiles.filter((p) => p.id !== id);
-    delete state.progress[id];
-    if (state.profiles.length === 0) {
+    const last = this.change((state) => {
+      state.profiles = state.profiles.filter((p) => p.id !== id);
+      delete state.progress[id];
+      const first = state.profiles[0];
+      if (state.activeProfileId === id && first) state.activeProfileId = first.id;
+      return state.profiles.length === 0;
+    }, true);
+    if (last) {
+      // The last learner is gone: nothing of them stays in the storage.
       this.memory = null;
+      this.draft = null;
+      this.known = undefined;
       this.storage?.removeItem(this.key);
-      return;
     }
-    const first = state.profiles[0];
-    if (state.activeProfileId === id && first) state.activeProfileId = first.id;
-    this.save(state);
   }
 
   activeProfile(): Profile {
@@ -152,63 +230,67 @@ export class LocalProgressStore implements ProgressStore {
   setActiveProfile(id: string) {
     const state = this.load();
     if (!state.profiles.some((p) => p.id === id)) throw new Error('no such profile');
-    state.activeProfileId = id;
-    this.save(state);
+    if (state.activeProfileId === id) return;
+    this.change((s) => {
+      s.activeProfileId = id;
+    }, true);
   }
 
   get(profileId?: string): ProgressData {
-    return structuredClone(this.load().progress[this.pid(profileId)] ?? emptyProgress(this.now()));
+    const state = this.load();
+    return structuredClone(state.progress[this.pid(state, profileId)] ?? emptyProgress(this.now()));
   }
 
-  put(data: ProgressData, profileId?: string) {
-    const state = this.load();
-    state.progress[this.pid(profileId)] = structuredClone(data);
-    this.save(state);
+  mergeIn(data: ProgressData, profileId?: string) {
+    this.change((state) => {
+      const id = this.pid(state, profileId);
+      if (!state.profiles.some((p) => p.id === id)) return; // removed meanwhile: nothing to add to
+      const before = state.progress[id];
+      state.progress[id] = before ? mergeProgress(before, data) : structuredClone(data);
+    });
+  }
+
+  /** Change one lesson of one learner, as it is stored now. */
+  private lesson(lessonId: string, profileId: string | undefined, apply: (lesson: LessonProgress, now: string) => void) {
+    this.change((state) => {
+      const id = this.pid(state, profileId);
+      if (!state.profiles.some((p) => p.id === id)) return;
+      const now = this.now();
+      const data = state.progress[id] ?? emptyProgress(now);
+      const lesson = data.lessons[lessonId] ?? { seenSteps: [], updatedAt: now };
+      apply(lesson, now);
+      lesson.updatedAt = now;
+      data.lessons[lessonId] = lesson;
+      data.updatedAt = now;
+      state.progress[id] = data;
+    });
   }
 
   markStepSeen(lessonId: string, step: number, profileId?: string) {
-    const id = this.pid(profileId);
-    const data = this.get(id);
-    const now = this.now();
-    const lesson = data.lessons[lessonId] ?? { seenSteps: [], updatedAt: now };
-    if (!lesson.seenSteps.includes(step)) lesson.seenSteps = [...lesson.seenSteps, step].sort((a, b) => a - b);
-    lesson.updatedAt = now;
-    data.lessons[lessonId] = lesson;
-    data.updatedAt = now;
-    this.put(data, id);
+    this.lesson(lessonId, profileId, (lesson) => {
+      if (!lesson.seenSteps.includes(step)) lesson.seenSteps = [...lesson.seenSteps, step].sort((a, b) => a - b);
+    });
   }
 
   setStepDone(lessonId: string, step: number, done: boolean, profileId?: string) {
-    const id = this.pid(profileId);
-    const data = this.get(id);
-    const now = this.now();
-    const lesson = data.lessons[lessonId] ?? { seenSteps: [], updatedAt: now };
-    const ticked = new Set(lesson.doneSteps ?? []);
-    if (done) ticked.add(step);
-    else ticked.delete(step);
-    lesson.doneSteps = [...ticked].sort((a, b) => a - b);
-    lesson.updatedAt = now;
-    data.lessons[lessonId] = lesson;
-    data.updatedAt = now;
-    this.put(data, id);
+    this.lesson(lessonId, profileId, (lesson) => {
+      const ticked = new Set(lesson.doneSteps ?? []);
+      if (done) ticked.add(step);
+      else ticked.delete(step);
+      lesson.doneSteps = [...ticked].sort((a, b) => a - b);
+    });
   }
 
   markLessonFinished(lessonId: string, profileId?: string) {
-    const id = this.pid(profileId);
-    const data = this.get(id);
-    const now = this.now();
-    const lesson = data.lessons[lessonId] ?? { seenSteps: [], updatedAt: now };
-    lesson.finishedAt ??= now;
-    lesson.updatedAt = now;
-    data.lessons[lessonId] = lesson;
-    data.updatedAt = now;
-    this.put(data, id);
+    this.lesson(lessonId, profileId, (lesson, now) => {
+      lesson.finishedAt ??= now;
+    });
   }
 
   reset(profileId?: string) {
-    const state = this.load();
-    delete state.progress[this.pid(profileId)];
-    this.save(state);
+    this.change((state) => {
+      delete state.progress[this.pid(state, profileId)];
+    }, true);
   }
 
   exportAll() {

@@ -27,7 +27,7 @@ describe('local progress store', () => {
 
   it('keeps profiles apart and caps them', () => {
     const s = new LocalProgressStore('site', new MemoryStorage(), '🙂', clock);
-    const mum = s.createProfile('Mama', '🌷');
+    const mum = s.createProfile('Mama', 'flower');
     s.markStepSeen('00-how-to-use', 1);
     s.setActiveProfile(mum.id);
     expect(s.get().lessons).toEqual({});
@@ -68,16 +68,124 @@ describe('local progress store', () => {
   it('renames a profile and changes its picture', () => {
     const s = new LocalProgressStore('site', new MemoryStorage(), '🙂', clock);
     const first = s.activeProfile();
-    s.renameProfile(first.id, ' Ona ', '🌷');
-    expect(s.activeProfile()).toMatchObject({ label: 'Ona', emoji: '🌷' });
+    s.renameProfile(first.id, ' Ona ', 'flower');
+    expect(s.activeProfile()).toMatchObject({ label: 'Ona', emoji: 'flower' });
     s.renameProfile(first.id, 'Onute');
-    expect(s.activeProfile()).toMatchObject({ label: 'Onute', emoji: '🌷' });
+    expect(s.activeProfile()).toMatchObject({ label: 'Onute', emoji: 'flower' });
   });
 
   it('exports everything as JSON', () => {
     const s = new LocalProgressStore('site', new MemoryStorage(), '🙂', clock);
     s.markStepSeen('x', 3);
     expect(JSON.parse(s.exportAll()).version).toBe(1);
+  });
+});
+
+/**
+ * Finding 1 of the 2026-12-20 review: two tabs share the storage. An old tab must never write its
+ * old copy back over newer progress, nor bring back progress another tab deleted.
+ */
+describe('two tabs on one device', () => {
+  const tabs = () => {
+    const storage = new MemoryStorage();
+    const stale = { a: 0, b: 0 };
+    const a = new LocalProgressStore('site', storage, '🙂', clock, () => stale.a++);
+    a.markStepSeen('05-ai', 1); // tab A opens the lesson first
+    const b = new LocalProgressStore('site', storage, '🙂', clock, () => stale.b++);
+    return { storage, a, b, stale, again: () => new LocalProgressStore('site', storage, '🙂', clock) };
+  };
+
+  it('a tick in an old tab keeps what a newer tab saved', () => {
+    const { a, b, again } = tabs();
+    b.markStepSeen('01-email', 4);
+    b.setStepDone('01-email', 4, true);
+    b.markLessonFinished('02-search');
+    a.setStepDone('05-ai', 1, true); // the old tab never read those
+    const now = again().get().lessons;
+    expect(now['01-email']).toMatchObject({ seenSteps: [4], doneSteps: [4] });
+    expect(now['02-search']?.finishedAt).toBeTruthy();
+    expect(now['05-ai']).toMatchObject({ seenSteps: [1], doneSteps: [1] });
+  });
+
+  it('after "Delete my progress" in another tab, the old tab changes nothing and reloads', () => {
+    const { a, b, stale, again } = tabs();
+    a.markStepSeen('05-ai', 2);
+    a.setStepDone('05-ai', 2, true);
+    b.reset();
+    a.setStepDone('05-ai', 3, true);
+    a.markStepSeen('05-ai', 3);
+    a.markLessonFinished('05-ai');
+    expect(stale.a).toBe(3);
+    expect(a.isStale()).toBe(true);
+    expect(again().get().lessons).toEqual({});
+    // A tab opened after the deletion works as usual.
+    const fresh = again();
+    fresh.setStepDone('05-ai', 3, true);
+    expect(again().get().lessons['05-ai']?.doneSteps).toEqual([3]);
+    expect(stale.b).toBe(0);
+  });
+
+  it('removing a learner or picking another one makes the old tab reload too', () => {
+    const { a, b, stale, again } = tabs();
+    const ona = b.createProfile('Ona');
+    expect(a.isStale()).toBe(false); // a new learner changes nobody's progress
+    b.setActiveProfile(ona.id);
+    a.setStepDone('05-ai', 1, true); // would land on Ona's progress
+    expect(stale.a).toBe(1);
+    expect(again().get().lessons).toEqual({});
+    b.setActiveProfile(ona.id); // the same learner again: nothing changes
+    const c = again();
+    c.deleteProfile(ona.id);
+    expect(b.isStale()).toBe(true);
+  });
+
+  it('removing the last learner leaves nothing in storage, and an old tab does not write it back', () => {
+    const { storage, a, b, stale } = tabs();
+    b.deleteProfile(b.activeProfile().id);
+    expect(storage.map.size).toBe(0);
+    a.markStepSeen('05-ai', 2);
+    expect(stale.a).toBe(1);
+    expect(storage.map.size).toBe(0);
+    b.markStepSeen('01-email', 1); // the tab that removed it starts over
+    expect(storage.map.size).toBe(1);
+  });
+
+  it('adds a card or the account to what is stored now, never over it', () => {
+    const { a, b, again } = tabs();
+    b.setStepDone('01-email', 2, true);
+    const card = emptyProgress('2026-01-01T00:00:00Z');
+    card.lessons['03-pw'] = { seenSteps: [1, 2], updatedAt: '2026-01-01T00:00:00Z' };
+    a.mergeIn(card);
+    expect(Object.keys(again().get().lessons).sort()).toEqual(['01-email', '03-pw', '05-ai']);
+  });
+
+  it('progress saved before generations existed keeps working', () => {
+    const storage = new MemoryStorage();
+    const old = { version: 1, activeProfileId: 'p1', profiles: [{ id: 'p1', label: 'flower', createdAt: '' }], progress: {} };
+    storage.setItem('site:progress:v1', JSON.stringify(old));
+    let stale = 0;
+    const a = new LocalProgressStore('site', storage, '🙂', clock, () => stale++);
+    const b = new LocalProgressStore('site', storage, '🙂', clock);
+    a.markStepSeen('x', 1);
+    b.markStepSeen('x', 2);
+    expect(stale).toBe(0);
+    expect(b.get().lessons.x?.seenSteps).toEqual([1, 2]);
+    b.reset();
+    a.markStepSeen('x', 3);
+    expect(stale).toBe(1);
+  });
+
+  it('a tab whose storage write failed goes on with its own copy', () => {
+    const storage = new MemoryStorage();
+    const s = new LocalProgressStore('site', storage, '🙂', clock);
+    s.markStepSeen('x', 1);
+    storage.setItem = () => {
+      throw new Error('quota');
+    };
+    s.markStepSeen('x', 2);
+    s.markStepSeen('x', 3);
+    expect(s.get().lessons.x?.seenSteps).toEqual([1, 2, 3]);
+    expect(s.isStale()).toBe(false);
   });
 });
 

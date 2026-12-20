@@ -59,7 +59,7 @@ const known = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, l.
   <PageData id="known-lessons" data={known} />
 </Base>
 <script>
-  import { mergeProgress, progressStore, syncAdapter, syncInBackground, type ProgressData } from '../../lib/progress';
+  import { progressStore, syncAdapter, syncInBackground, type ProgressData } from '../../lib/progress';
   import { cardFromStore, decodeProgress, normalizeWordCode, onlyKnownLessons } from '../../lib/progress/card';
   import { $, busy, fieldError, fmt, pageData, say } from '../../lib/client/ui';
   import { nameOf, pictureOf } from '../../scripts/learner';
@@ -72,8 +72,7 @@ const known = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, l.
   const findKey = () => document.querySelector('[data-word-form] button');
 
   function add(card: ProgressData, text: string) {
-    const store = progressStore();
-    store.put(mergeProgress(store.get(), onlyKnownLessons(card, known)));
+    progressStore().mergeIn(onlyKnownLessons(card, known));
     syncInBackground();
     say(status, text, 'ok');
     doneLink.hidden = false;

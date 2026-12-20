@@ -3,7 +3,7 @@
  * and turn the giant key into "Continue where you stopped" once there is progress.
  */
 import { $, must, promoteHeading } from '../lib/client/ui';
-import { progressStore } from '../lib/progress';
+import { onProgressChange, progressStore } from '../lib/progress';
 import { type Variants, viewFor, viewHref } from '../lib/progress/devices';
 import { lessonToContinue } from '../lib/progress/state';
 import { nameOf, renderTiles, showPicture, wasAsked } from './learner';
@@ -73,6 +73,11 @@ if (root) {
       $<HTMLElement>('[data-all-row]', more).hidden = true;
     }
   };
+
+  // Another tab moved on: the giant key follows (a deletion there reloads this page instead).
+  onProgressChange(() => {
+    if (!hero.hidden) offerNext();
+  });
 
   const show = () => {
     hero.hidden = false;

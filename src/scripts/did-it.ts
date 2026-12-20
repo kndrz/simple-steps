@@ -3,9 +3,9 @@
  * On a step to do, the main key at the bottom says "I did it, next": it ticks the step, then the
  * link goes on as usual (without JavaScript it is a plain Next).
  * The browser's Back button may show the step from its memory (back/forward cache) as it was
- * before the tick: the box is read again from the saved progress whenever the page is shown.
+ * before the tick, and another tab may tick it: the box is read again from the saved progress then.
  */
-import type { ProgressStore } from '../lib/progress';
+import { onProgressChange, type ProgressStore } from '../lib/progress';
 
 /** `store` gives the progress store of the moment (src/lib/progress › progressStore). */
 export function initDidIt(store: () => ProgressStore, lesson: string, step: number) {
@@ -33,9 +33,6 @@ export function initDidIt(store: () => ProgressStore, lesson: string, step: numb
     box.checked = true;
     show();
   });
-  // Back from the next step: shown again from the browser's memory (src/lib/progress reads the
-  // storage again first, so a change made on another page counts).
-  window.addEventListener('pageshow', (event) => {
-    if (event.persisted) read();
-  });
+  // Back from the next step (shown again from the browser's memory), or ticked in another tab.
+  onProgressChange(read);
 }

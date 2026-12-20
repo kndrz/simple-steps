@@ -2,8 +2,7 @@
  * Entry point for pages. Reads the small JSON blob the layout writes into the page
  * (site id + feature flags), so the client bundle never contains config strings.
  */
-import { LocalProgressStore } from './local';
-import { mergeProgress } from './merge';
+import { LocalProgressStore, progressKey } from './local';
 import { PocketBaseSync } from './pocketbase';
 import { SessionStore } from './session';
 import type { ProgressData, ProgressStore, ProgressSyncAdapter } from './types';
@@ -38,18 +37,42 @@ function safeLocalStorage(): Storage | null {
 }
 
 let store: ProgressStore | null = null;
-// A page the browser shows again from its back/forward memory reads the progress again: another
-// page may have changed it meanwhile (an old copy would also write stale progress back).
+const repaints: (() => void)[] = [];
+
+/**
+ * Another tab deleted progress, removed a learner or picked another one: this page shows an old
+ * state, so it loads again (src/lib/progress/local.ts). Otherwise the page draws itself again
+ * with what is stored now (the pages that show progress register how, `onProgressChange`).
+ */
+function refresh() {
+  if (store?.isStale()) location.reload();
+  else for (const repaint of repaints) repaint();
+}
+
 if (typeof window !== 'undefined') {
+  // Another tab of this site changed the storage (the browser tells every other tab).
+  window.addEventListener('storage', (event) => {
+    if (event.key === null || event.key === progressKey(clientSettings().siteId)) refresh();
+  });
+  // A page the browser shows again from its back/forward memory: another page may have changed
+  // the progress meanwhile.
   window.addEventListener('pageshow', (event) => {
-    if (event.persisted) store = null;
+    if (event.persisted) refresh();
   });
 }
 
-/** The progress on this device (read from storage once per page view). */
+/** The progress on this device. Every read and change goes to the storage, so other tabs count. */
 export function progressStore(): ProgressStore {
-  store ??= new LocalProgressStore(clientSettings().siteId, safeLocalStorage());
+  store ??= new LocalProgressStore(clientSettings().siteId, safeLocalStorage(), undefined, undefined, () => location.reload());
   return store;
+}
+
+/**
+ * Draw again when the progress changed in another tab, or when the browser shows this page again
+ * from its back/forward memory.
+ */
+export function onProgressChange(repaint: () => void) {
+  repaints.push(repaint);
 }
 
 let adapter: ProgressSyncAdapter | null | undefined;
@@ -80,9 +103,9 @@ export async function syncNow(): Promise<ProgressData | null> {
   const store = progressStore();
   const profileId = store.activeProfile().id;
   const server = await sync.push(store.get(profileId));
-  const merged = mergeProgress(store.get(profileId), server);
-  store.put(merged, profileId);
-  return merged;
+  // Added to what is stored now (another tab may have changed it while the request ran).
+  store.mergeIn(server, profileId);
+  return store.get(profileId);
 }
 
 /** Fire-and-forget sync for lesson pages: never blocks or breaks the lesson. */

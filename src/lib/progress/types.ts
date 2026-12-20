@@ -39,8 +39,11 @@ export interface ProgressStore {
   activeProfile(): Profile;
   setActiveProfile(id: string): void;
   get(profileId?: string): ProgressData;
-  /** Replace a profile's progress (after a sync pull/merge). */
-  put(data: ProgressData, profileId?: string): void;
+  /**
+   * Add progress from elsewhere (the account after a sync, a progress card) to what is stored now:
+   * mergeProgress, so nothing already on the device is lost.
+   */
+  mergeIn(data: ProgressData, profileId?: string): void;
   markStepSeen(lessonId: string, step: number, profileId?: string): void;
   /** The "I did it" tick of one step (false takes the tick away). */
   setStepDone(lessonId: string, step: number, done: boolean, profileId?: string): void;
@@ -48,6 +51,8 @@ export interface ProgressStore {
   reset(profileId?: string): void;
   /** Whole device state as JSON (for "download my data" and the printable card later). */
   exportAll(): string;
+  /** Another tab deleted progress, removed a learner or picked another one: this page shows an old state. */
+  isStale(): boolean;
 }
 
 /**
