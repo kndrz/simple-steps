@@ -6,9 +6,14 @@
  * tests/e2e/capture-fresh.spec.ts compares it with the build: "run npm run capture …" when they differ.
  *
  * A fingerprint is a hash of what the page says and how it is built (the player's top bar and
- * <main>; on home, the part with the start key), read from the built HTML: scripts, styles, the
- * step's own picture, Astro's scoping marks and the hashed file names of _astro/ are left out, so a
- * rebuild alone changes nothing.
+ * <main>; on home, the site's header, the featured lesson and the part with the start key), read
+ * from the built HTML: scripts, styles, the step's own picture, the site's name and logo (no
+ * picture shows them, capture/lib/session.ts › withoutBrand), Astro's scoping marks, the hashed
+ * file names of _astro/ and the base path are left out, so a rebuild alone changes nothing, nor
+ * does a fork's own name or address.
+ *
+ * A page that shows a lesson not translated yet shows the pictures of the language it falls back
+ * to (picturesShownIn): those are checked against that language's own pages.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -61,15 +66,30 @@ export function normalize(part: string): string {
     .trim();
 }
 
-/** The fingerprint of one built page (its HTML), or undefined when the page lacks the parts. */
-export function pageFingerprint(html: string, page: string): string | undefined {
+/** The site's header as pictures show it: without its name and logo ([data-brand]). */
+function headerWithoutBrand(html: string): string | undefined {
+  const header = element(html, /<header\b[^>]*\bclass="site-header"/, 'header');
+  const brand = header && element(header, /<a\b[^>]*\sdata-brand\b/, 'a');
+  return header && brand ? header.replace(brand, '') : undefined;
+}
+
+/**
+ * The fingerprint of one built page (its HTML), or undefined when the page lacks the parts.
+ * `basePath`: the site's (site.config.yaml), left out of its addresses.
+ */
+export function pageFingerprint(html: string, page: string, basePath = '/'): string | undefined {
   const parts =
     page === 'home'
-      ? [element(html, /<div\b[^>]*\bdata-home-hero\b/, 'div')]
+      ? [
+          headerWithoutBrand(html),
+          element(html, /<p\b[^>]*\bdata-home-featured\b/, 'p') ?? '',
+          element(html, /<div\b[^>]*\bdata-home-hero\b/, 'div'),
+        ]
       : [element(html, /<header\b[^>]*\bclass="player-bar"/, 'header'), element(html, /<main\b/, 'main')];
   if (parts.some((p) => p === undefined)) return undefined;
+  const atRoot = (part: string) => (basePath === '/' ? part : part.split(`"${basePath}`).join('"/'));
   return createHash('sha256')
-    .update(parts.map((p) => normalize(p ?? '')).join('\n'))
+    .update(parts.map((p) => normalize(atRoot(p ?? ''))).join('\n'))
     .digest('hex')
     .slice(0, 16);
 }
@@ -84,16 +104,34 @@ export function builtFile(dist: string, lang: string, defaultLocale: string, pag
 }
 
 /** Every shown page of one language, from the build; undefined when the lesson has no step pages (a draft). */
-export function fingerprintsOf(dist: string, lang: string, defaultLocale: string): Record<string, string> | undefined {
+export function fingerprintsOf(dist: string, lang: string, defaultLocale: string, basePath = '/'): Record<string, string> | undefined {
   const out: Record<string, string> = {};
   for (const page of SHOWN_PAGES) {
     const file = builtFile(dist, lang, defaultLocale, page);
     if (!existsSync(file)) return undefined;
-    const print = pageFingerprint(readFileSync(file, 'utf8'), page);
+    const print = pageFingerprint(readFileSync(file, 'utf8'), page, basePath);
     if (print === undefined) return undefined;
     out[page] = print;
   }
   return out;
+}
+
+/**
+ * The language whose lesson-0 pictures a built language shows (media/<that>/00-how-to-use/): its
+ * own, or, while its lesson 0 is not translated yet, the language the lesson falls back to.
+ * Undefined when its lesson 0 shows no steps (only its short version).
+ */
+export function picturesShownIn(dist: string, lang: string, defaultLocale: string): string | undefined {
+  const shown = new Set<string>();
+  for (const page of SHOWN_PAGES.filter((p) => p !== 'home')) {
+    const file = builtFile(dist, lang, defaultLocale, page);
+    if (!existsSync(file)) return undefined;
+    for (const m of readFileSync(file, 'utf8').matchAll(new RegExp(`/media/([^/"\\s]+)/${SHOWN_LESSON}/\\d+(?:-poster)?\\.webp`, 'g'))) {
+      if (m[1]) shown.add(m[1]);
+    }
+  }
+  if (shown.size > 1) throw new Error(`lesson 0 in ${lang} shows the pictures of ${[...shown].join(' and ')} at once`);
+  return [...shown][0];
 }
 
 export function readFingerprints(root = '.'): FingerprintFile {
@@ -103,8 +141,8 @@ export function readFingerprints(root = '.'): FingerprintFile {
 }
 
 /** After a capture of lesson 0: keep what its pages looked like. */
-export function keepFingerprints(dist: string, lang: string, defaultLocale: string): void {
-  const prints = fingerprintsOf(dist, lang, defaultLocale);
+export function keepFingerprints(dist: string, lang: string, defaultLocale: string, basePath = '/'): void {
+  const prints = fingerprintsOf(dist, lang, defaultLocale, basePath);
   if (!prints) return;
   const file = readFingerprints();
   const languages = Object.fromEntries(Object.entries({ ...file.languages, [lang]: prints }).sort(([a], [b]) => a.localeCompare(b)));

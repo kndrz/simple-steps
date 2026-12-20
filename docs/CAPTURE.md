@@ -86,6 +86,17 @@ has a different number of marks in two languages: the site's own amber step circ
 pass for a number. Look at the sheet (`-- --sheet`) and delete the wrong box by hand (`--again`
 would find it again).
 
+**Pictures of this website** (lesson 0 shows its player and home, lesson 2 its login) travel to
+every fork, so they never show the site's name or logo: the capture hides the header's
+(`[data-brand]`), keeping its place. Where the name is part of what a picture shows (the login
+email, a sentence that names the site), the capture finds it on screen and keeps it in
+`capture/site-words.json`; a site with another name or address that shows such a picture fails the
+gate ("run npm run capture -- --lesson 02-save-progress --lang en") until it is taken again on
+that site. Lesson 0's pictures also go stale when the pages they show change: the capture keeps a
+fingerprint of those pages (`capture/ui-fingerprint.json`), and the gate compares it with the
+build, for the language each page shows its pictures in (a lesson not translated yet shows the
+English one, with the English pictures).
+
 **We never write words on a picture or a clip.** Marks are rings, arrows and numbers, so the same
 script makes the pictures of every language; what to press is said in the step text and the
 captions (the step text uses the same numbers: "press your name (1), then **Settings** (2)").

@@ -17,6 +17,7 @@ import { readLesson } from '../../scripts/lib/lessons.ts';
 import { PLACEHOLDER_MARK } from '../../src/lib/lesson-check.ts';
 import { localePath } from '../../src/lib/locale-path.ts';
 import { NUMBERS_FILE, readNumbers } from '../../src/lib/picture-numbers.ts';
+import { keepSiteWords } from './site-words.ts';
 import { lightColors, type Colors } from './tokens.ts';
 import { CLIP_MAX_SECONDS, encodeClip, ffmpegPath, Screencast } from './video.ts';
 
@@ -49,6 +50,8 @@ export interface BrowserBar {
 }
 
 const FAMILY = 'Capture Atkinson';
+/** The site's name and logo in its header (src/components/SiteHeader.astro): never in a picture. */
+export const BRAND = '[data-brand]';
 /** The room a page has under the browser bar: with the bar, a picture is as big as one without. */
 const UNDER_BAR = { width: VIEWPORT.width, height: VIEWPORT.height - BROWSER_BAR };
 const FONT = `'Atkinson Hyperlegible Next Variable', '${FAMILY}', system-ui, sans-serif`;
@@ -69,7 +72,14 @@ export class Capture {
   readonly lessonId: string;
   /** Address of the built site being served, ending in "/" (base path included). */
   readonly base: string;
-  readonly options: { video: boolean; today: string; defaultLocale: string; backend?: string };
+  readonly options: {
+    video: boolean;
+    today: string;
+    defaultLocale: string;
+    backend?: string;
+    /** The site's name and address (site-words.ts › siteWordsOf): kept per picture that shows them. */
+    siteWords?: string[];
+  };
 
   // (No constructor parameter properties: Node runs this file by stripping the types.)
   constructor(browser: Browser, lang: string, lessonId: string, base: string, options: Capture['options']) {
@@ -176,10 +186,30 @@ export class Capture {
    */
   async page({ motion = false, browserBar = false, zoom = 1 } = {}): Promise<Page> {
     const ctx = await this.browser.newContext(this.contextOptions(motion, browserBar, zoom));
+    await this.withoutBrand(ctx);
     this.contexts.push(ctx);
     const page = await ctx.newPage();
     this.zooms.set(page, zoom);
     return page;
+  }
+
+  /**
+   * Pictures of this website never show its name or logo (the header's [data-brand]): the template
+   * language's pictures go to every fork, which has a name and logo of its own (finding 13 of the
+   * 2026-12-20 review: the Spanish fork's tour said "Simple Steps"). On our own pages they are
+   * hidden, their place kept, so the rest of the header (Home, Lessons, My progress) stays where
+   * the learner sees it. Other companies' pages are left as they are.
+   */
+  private async withoutBrand(ctx: BrowserContext): Promise<void> {
+    await ctx.addInitScript(
+      ({ own, rule }) => {
+        if (location.origin !== own) return;
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(rule);
+        document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+      },
+      { own: new URL(this.base).origin, rule: `${BRAND} { visibility: hidden !important; }` },
+    );
   }
 
   /**
@@ -247,6 +277,7 @@ export class Capture {
   ): Promise<string> {
     const path = join(this.outDir(thirdParty), `${name}.webp`);
     for (const old of this.places(name)) {
+      keepSiteWords(old.replace(/^public\//, ''), []);
       rmSync(`${old}${PLACEHOLDER_MARK}`, { force: true });
       if (old !== path) for (const file of [old, `${old}.license`]) rmSync(file, { force: true });
     }
@@ -313,6 +344,7 @@ export class Capture {
     if (scroll === 'center' && marks[0]) await bringIntoView(marks[0].target);
     else if (scroll && scroll !== 'center') await bringIntoView(scroll.to, scroll.block);
     await page.evaluate(() => document.fonts.ready);
+    const siteWords = thirdParty ? [] : await this.siteWordsOnScreen(page);
     await drawMarks(page, marks, this.colors, FONT, zoom);
     let png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
     await clearMarks(page);
@@ -320,7 +352,36 @@ export class Capture {
     if (browser) png = await this.underBrowserBar(png, browser);
     const barMark = typeof browser?.mark === 'object' ? browser.mark.badge : undefined;
     const numbers = [...marks.map((m) => m.badge), barMark].filter((n): n is number => n !== undefined);
-    return this.savePicture(png, name, thirdParty, false, Boolean(browser), zoom, numbers);
+    const path = await this.savePicture(png, name, thirdParty, false, Boolean(browser), zoom, numbers);
+    keepSiteWords(path.replace(/^public\//, ''), siteWords);
+    return path;
+  }
+
+  /**
+   * The site's own name and address in the text on screen (not in the header: withoutBrand hides
+   * it). A picture that shows them is kept in capture/site-words.json: a site with another name
+   * must take it again (tests/e2e/capture-fresh.spec.ts).
+   */
+  private async siteWordsOnScreen(page: Page): Promise<string[]> {
+    const words = this.options.siteWords ?? [];
+    if (!words.length) return [];
+    return page.evaluate((words) => {
+      const seen = new Set<string>();
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent ?? '';
+        const hits = words.filter((w) => text.includes(w) && !seen.has(w));
+        const box = node.parentElement;
+        if (!hits.length || !box?.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const onScreen = [...range.getClientRects()].some(
+          (r) => r.width > 0 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth,
+        );
+        if (onScreen) for (const w of hits) seen.add(w);
+      }
+      return [...seen];
+    }, words);
   }
 
   /** The screenshot under a plain browser bar that shows the address (and, if asked, a mark on it). */
@@ -382,6 +443,7 @@ export class Capture {
     try {
       const size = { width: VIEWPORT.width * SCALE, height: VIEWPORT.height * SCALE };
       const ctx = await this.browser.newContext(this.contextOptions(true));
+      await this.withoutBrand(ctx);
       const page = await ctx.newPage();
       const cast = new Screencast(tmp);
       await cast.start(page, size);

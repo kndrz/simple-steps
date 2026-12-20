@@ -26,7 +26,8 @@ const atProgress = ['card', 'restore', 'save'].some((p) => here === localeHref(l
 const atLessons = here.startsWith(lessons) || ['levels', 'where'].some((p) => here.startsWith(localeHref(lang, p)));
 ---
 <header class="site-header">
-  <a class="brand" href={home}>
+  {/* data-brand: pictures of this site leave it out (capture/lib/session.ts › withoutBrand). */}
+  <a class="brand" href={home} data-brand>
     <img src={asset('favicon.svg')} alt="" width="44" height="44" />
     <span>{siteName}</span>
   </a>

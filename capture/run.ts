@@ -20,6 +20,7 @@ import { chromium } from '@playwright/test';
 import { parse, stringify } from 'yaml';
 import { keepFingerprints, SHOWN_LESSON } from './lib/fingerprint.ts';
 import { Capture } from './lib/session.ts';
+import { siteWordsOf } from './lib/site-words.ts';
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(`--${name}`);
@@ -31,6 +32,8 @@ const value = (name: string) => {
 };
 
 const config = parse(readFileSync(process.env.SITE_CONFIG || 'site.config.yaml', 'utf8')) as {
+  url: string;
+  siteName: Record<string, string>;
   defaultLocale: string;
   locales: string[];
   basePath: string;
@@ -124,11 +127,12 @@ try {
       today,
       defaultLocale: config.defaultLocale,
       backend: site.backend,
+      siteWords: siteWordsOf(config, lang),
     });
     try {
       await mod.default(cap);
       // Lesson 0 shows this site itself: keep what its pages looked like (tests/e2e/capture-fresh.spec.ts).
-      if (id === SHOWN_LESSON) keepFingerprints(site.env.ASTRO_OUT_DIR ?? 'dist', lang, config.defaultLocale);
+      if (id === SHOWN_LESSON) keepFingerprints(site.env.ASTRO_OUT_DIR ?? 'dist', lang, config.defaultLocale, config.basePath);
     } catch (err) {
       failed = true;
       console.error(`  FAILED: ${err instanceof Error ? err.message : err}`);

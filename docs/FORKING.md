@@ -324,6 +324,11 @@ The privacy page switches on its account, card and cookie sections, and the CSP 
 `cp -r content/en/emails content/es/emails` (done already if you copied `content/en`) and translate `login-code.txt|html` and `inactive-warning.txt|html`. First line of each `.txt` is `Subject: …`. Keep `{CODE}`, `{CODE_SPACED}`, `{MINUTES}`, `{MONTHS}`, `{DAYS}`; `{{site.name}}` etc. are filled from your config. Also write `content/es/words.txt` (≥ 256 short everyday words in small letters, all different even without accents; any alphabet works, Greek or Cyrillic too) for the word codes.
 
 ### Build the server files
+Lesson 2 (saving your progress) now shows its steps, and its pictures show this site's name: the
+login email, "the newest message from Simple Steps". Take them again on your site, for each of
+your languages (`npm run capture -- --lesson 02-save-progress --lang es`, [CAPTURE.md](CAPTURE.md)):
+the gate fails while a page shows a picture with another site's name or address.
+
 
 ```bash
 npm run build:server               # writes server/generated/site.json (emails + retention)
