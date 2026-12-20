@@ -142,11 +142,12 @@
 }
 /* Not started: one plain sheet like home's lists (thin line, no edge: read, not pressed), a row per
    lesson with a thin line between rows, two columns where they fit; the whole row is the link. The
-   list's heading says their state. Twenty key-shaped cards made the page loud (round 2). */
+   list's heading says their state. Twenty key-shaped cards made the page loud (round 2). Nothing
+   is clipped: a long name wraps inside its row (text twice as big at 320px), and the focus ring
+   of the last row shows whole over the sheet's edge. */
 .progress-list.progress-list-short {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
   gap: 0 var(--s-5);
-  overflow: hidden;
   padding: var(--s-1) var(--s-5) 0;
   border: var(--bw) solid var(--line);
   border-radius: var(--r-3);
@@ -154,7 +155,7 @@
 }
 .progress-list-short .progress-row {
   min-height: 3rem;
-  margin: 0 0 -0.0625rem; /* the last row's line goes under the sheet's edge */
+  margin: 0 0 -0.0625rem; /* the last row's line lies on the sheet's edge (the same colour) */
   padding: 0.6rem 0;
   border: 0;
   border-bottom: 0.0625rem solid var(--line);
@@ -212,6 +213,7 @@
   background: var(--sunken);
 }
 .progress-row a {
+  min-width: 0; /* a word longer than the row breaks instead of running out of it */
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
