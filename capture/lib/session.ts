@@ -9,7 +9,7 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { Browser, BrowserContext, Locator, Page } from '@playwright/test';
+import { type Browser, type BrowserContext, chromium, type Locator, type Page } from '@playwright/test';
 import { bringIntoView, clearMarks, drawMarks, type Mark } from './annotate.ts';
 import { BROWSER_BAR, browserBarHtml, placeholderPng, SCALE, toWebp, VIEWPORT, fontFace } from './encode.ts';
 import { exampleLine, plain, readingTime, sentences, sentenceWith, webvtt, type Cue } from './text.ts';
@@ -64,6 +64,8 @@ export class Capture {
   private fallback: Strings;
   private steps: Step[];
   private contexts: BrowserContext[] = [];
+  /** Profile folders of chromePage() tabs, deleted at close(). */
+  private profiles: string[] = [];
   /** How much each tab is zoomed (page({ zoom })), so marks are drawn at their usual size. */
   private zooms = new WeakMap<Page, number>();
 
@@ -210,6 +212,35 @@ export class Capture {
       },
       { own: new URL(this.base).origin, rule: `${BRAND} { visibility: hidden !important; }` },
     );
+  }
+
+  /**
+   * A tab of Google Chrome itself (not the Chromium every other capture uses), in a fresh profile
+   * of its own rather than a private window. For a page that looks different elsewhere: the Chrome
+   * Web Store shows "Switch to Chrome" and a greyed "Add to Chrome" in Chromium, and "not in a
+   * private window" in one, while a learner in Chrome sees the blue key. Needs Google Chrome
+   * installed (Playwright's channel "chrome": `npx playwright install chrome`) or
+   * CHROME=/path/to/chrome. Same options as page(); the profile is deleted at close().
+   */
+  async chromePage({ browserBar = false, zoom = 1 } = {}): Promise<Page> {
+    const dir = mkdtempSync(join(tmpdir(), 'capture-chrome-'));
+    this.profiles.push(dir);
+    const exe = process.env.CHROME;
+    const ctx = await chromium
+      .launchPersistentContext(dir, {
+        ...(exe ? { executablePath: exe } : { channel: 'chrome' }),
+        ...this.contextOptions(false, browserBar, zoom),
+      })
+      .catch((err: unknown) => {
+        throw new Error(
+          `capture: Google Chrome did not start (${String(err).split('\n')[0]}). Install it (npx playwright install chrome) or set CHROME=/path/to/chrome`,
+        );
+      });
+    await this.withoutBrand(ctx);
+    this.contexts.push(ctx);
+    const page = ctx.pages()[0] ?? (await ctx.newPage());
+    this.zooms.set(page, zoom);
+    return page;
   }
 
   /**
@@ -477,6 +508,7 @@ export class Capture {
 
   async close(): Promise<void> {
     for (const ctx of this.contexts) await ctx.close().catch(() => {});
+    for (const dir of this.profiles) rmSync(dir, { recursive: true, force: true });
   }
 }
 

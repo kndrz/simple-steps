@@ -53,6 +53,10 @@ Every step of every lesson on one sheet, to check that rule by eye:
 
 - Pictures: the project's container is enough (`scripts/in-container.sh npm run capture -- --lang es
   --no-video`). Without it: `npm ci` and `npx playwright install chromium` once.
+- Lesson 20 (the Chrome Web Store) also needs **Google Chrome** itself: in Chromium the store greys
+  out "Add to Chrome" and shows a "Switch to Chrome" banner. `npx playwright install chrome`, or
+  `CHROME=/path/to/chrome`; `cap.chromePage()` opens it in a fresh profile. Without it those steps
+  get "picture coming" cards, which never replace a real picture.
 - Clips also need **ffmpeg** with H.264 and VP9 (`apt install ffmpeg`, `brew install ffmpeg`,
   `winget install ffmpeg`), or `FFMPEG=/path/to/ffmpeg`. The container has none, so make clips on
   your own machine, or add `--no-video` for pictures alone.
