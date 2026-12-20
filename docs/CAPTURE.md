@@ -212,7 +212,7 @@ Rules for a new drawing (unit tests check the words and the mark; the rest is fo
   no (2)") sits by the row of both keys, not on one of them (review round clear-r2).
   `lessons:check` reads the switches of a drawing (rule `switch-state`): a pill about twice as wide
   as it is high, round at its ends, with a round knob inside; the knob in the right half is on. A
-  step that switches something off (`meta.offWords` of its language) beside a drawing whose ringed
+  step (to do or to read) that switches something off (`meta.offWords` of its language) beside a drawing whose ringed
   switch is off is an error. Draw switches that way (`toggle()` of the drawings generator) so the
   check can read them.
   The choice of two is not checked by a machine, on purpose: "**Skip** or **Not now**" may be two

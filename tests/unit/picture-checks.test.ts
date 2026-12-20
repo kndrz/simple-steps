@@ -2,12 +2,14 @@
  * Rules mark-on and switch-state (src/lib/picture-checks.ts), and the hint for a lesson about another
  * company's app without reviewed:. Each test fails on the content the rule was made for.
  */
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   aboutOtherApps,
   boldControls,
   checkPicture,
   offWordsOf,
+  platformNamesOf,
   playerKeysOf,
   switchesIn,
   switchesOff,
@@ -49,13 +51,16 @@ describe('rule mark-on: the picture of a step to do marks the control its text n
       text: 'Press **2-Step Verification**.',
       image: { src: 'media/shared/safety/two-step-page.svg', alt: 'A padlock and a phone.', marked: ['Password'] },
     });
-    expect(found(s)).toEqual([expect.stringMatching(/^error mark-on: marked: "Password" is no name the text/)]);
+    expect(found(s)).toEqual([
+      expect.stringMatching(/^error mark-on: marked: "Password" is no name the text/),
+      expect.stringMatching(/^(warning|error) mark-on: the text names \*\*2-Step Verification\*\*, but the picture does not mark it/),
+    ]);
   });
   it('takes the look the text gives an icon without a word, never a word the text lacks (lessons 18 and 19, step 4)', () => {
     const s = (marked: string[]) =>
       step({
         text: 'Press the button with sound waves and speak. To stop, press **Stop**.',
-        image: { src: 'media/shared/claude/voice.svg', alt: 'The page.', marked },
+        image: { src: 'media/shared/claude/voice.svg', alt: 'The page.', marked, unmarked: { Stop: 'later' } },
       });
     expect(found(s(['sound waves']))).toEqual([]);
     expect(found(s(['microphone']))).toEqual([expect.stringMatching(/^error mark-on: marked: "microphone"/)]);
@@ -71,6 +76,44 @@ describe('rule mark-on: the picture of a step to do marks the control its text n
     const s = step({ image: { src: 'media/en/01-x/1.webp', alt: 'A page.', marked: ['Next'] } });
     expect(found(s, { marks: 0 })).toEqual([expect.stringMatching(/^error mark-on: the text names \*\*Next\*\*, but public\/media/)]);
     expect(found(s, { marks: 2 })).toEqual([]);
+  });
+  it('fails on a screenshot that capture/picture-marks.json does not list at all (review of round 3: undefined passed)', () => {
+    const s = step({ image: { src: 'media/en/01-x/1.webp', alt: 'A page.', marked: ['Next'] } });
+    expect(found(s, { marks: null })).toEqual([expect.stringMatching(/^error mark-on: .* is not in capture\/picture-marks\.json/)]);
+    expect(found(s, { marks: undefined })).toEqual([]);
+  });
+  it('wants every control the text names marked, or a reason why not (review of round 3: lesson 17 step 5, both languages)', () => {
+    const devices = {
+      deviceWords: ['computer', 'phone', 'kompiuter*', 'telefon*', ...platformNamesOf({ platforms: { mac: { name: 'Mac' } } })],
+    };
+    // The old lesson 17 step 5: only the plus sign was marked; Photos and Upload files went unshown.
+    const old17 = (text: string, marked: string[], unmarked?: Record<string, string>) =>
+      step({ text, image: { src: 'media/shared/gemini/upload.svg', alt: 'Gemini.', marked, ...(unmarked ? { unmarked } : {}) } });
+    const en = 'Press the plus sign (**+**), then **Photos**. On a computer: **Upload files**. Pick the photo.';
+    const lt = 'Paspauskite pliuso ženklą (**+**), tada **Nuotraukos**. Kompiuteryje – **Failų įkėlimas**. Pasirinkite nuotrauką.';
+    expect(found(old17(en, ['+']), devices)).toEqual([
+      expect.stringMatching(/mark-on: the text names \*\*Photos\*\*, but the picture does not mark it/),
+      expect.stringMatching(/mark-on: the text names \*\*Upload files\*\*, but the picture does not mark it/),
+    ]);
+    expect(found(old17(lt, ['+']), devices)).toHaveLength(2);
+    expect(found(old17(en, ['+', 'Photos', 'Upload files']), devices)).toEqual([]);
+    // Another device's route, said in its own paragraph.
+    const two = 'Press **+**, then **Photos**.\n\nOn a computer: **Upload files**.';
+    expect(found(old17(two, ['+', 'Photos'], { 'Upload files': 'device' }), devices)).toEqual([]);
+    expect(
+      found(old17('Press **+**, then **Photos**.\n\nThen **Upload files**.', ['+', 'Photos'], { 'Upload files': 'device' }), devices),
+    ).toEqual([expect.stringMatching(/^error mark-on: unmarked: Upload files is "device", but its paragraph names no device/)]);
+    // Before or after the marked ones: on a screen the picture does not show; between them: it is on the picture.
+    const seq = 'Press **Sign in**, then **Create account** (1). Choose **For me**.';
+    const shot = (marked: string[], unmarked: Record<string, string>) =>
+      step({ text: seq, image: { src: 'media/en/01-x/1.webp', alt: 'A page.', marked, unmarked } });
+    expect(found(shot(['Create account'], { 'Sign in': 'earlier', 'For me': 'later' }))).toEqual([]);
+    expect(found(shot(['Sign in', 'For me'], { 'Create account': 'later' }))).toEqual([
+      expect.stringMatching(/^error mark-on: unmarked: Create account is "later", but the text names it before a marked control/),
+    ]);
+    expect(found(shot(['Create account'], { 'Sign in': 'earlier', 'For me': 'later', Nothing: 'later' }))).toEqual([
+      expect.stringMatching(/^error mark-on: unmarked: "Nothing" is no control the text names in bold/),
+    ]);
   });
   it("leaves out the Open key, a cookie window's key, words to type, steps to read and steps without a picture", () => {
     expect(boldControls('Press **Open gmail.com**, then **Reject all**. Type **What is AI?**', ['Reject all'])).toEqual(['Open gmail.com']);
@@ -96,6 +139,20 @@ describe('rule switch-state: a switch to switch off is drawn as the learner find
     ]);
     expect(found(s, { drawing: svg(ON, RING) })).toEqual([]);
     expect(found(step({ ...s, text: 'Look at **Improve the model for everyone**.' }), { drawing: svg(OFF, RING) })).toEqual([]);
+  });
+  it('reads steps to read too: the old lesson 15 step 6, a step to read, drew its switch off (review of round 3)', () => {
+    const drawing = readFileSync('tests/fixtures/pictures/training-off-round-2.svg', 'utf8');
+    const image = { src: 'media/shared/ai-basics/training-off.svg', alt: 'Settings.' };
+    const en =
+      "Do two things on the first day.\n\n1. In the settings, turn off the switches that let the app learn from your chats and remember them. Each app's lesson shows where.\n2. Remember what never goes into a chat: passwords, codes, bank card numbers, ID numbers.";
+    const lt =
+      'Pirmą dieną padarykite du dalykus.\n\n1. Nustatymuose išjunkite jungiklius, kurie leidžia programėlei mokytis iš pokalbių ir juos įsiminti. Kur jie, parodo kiekvienos programėlės pamoka.\n2. Įsiminkite, ko pokalbyje niekada nerašoma: slaptažodžių, kodų, banko kortelės numerių, asmens kodo.';
+    for (const text of [en, lt]) {
+      const old = step({ kind: 'read', text, image });
+      const offWords = ['turn off', 'switch off', 'išjunk*'];
+      expect(found(old, { drawing, offWords })).toEqual([expect.stringMatching(/^error switch-state: /)]);
+      expect(found(old, { drawing: readFileSync('public/media/shared/ai-basics/training-off.svg', 'utf8'), offWords })).toEqual([]);
+    }
   });
   it('finds the words that switch something off, stems too, never inside a button name', () => {
     expect(switchesOff('Nustatymuose išjunkite jungiklį.', offWordsOf({ offWords: 'išjunk*, nuimkite varnel*' }))).toBe(true);

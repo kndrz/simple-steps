@@ -58,8 +58,10 @@ export interface CheckContext {
   hintWords?(lang: string): HintWords;
   /** How many letters a step of `lang` shows in sight (meta.textBudget, meta.textBudgetStrict; textBudgetOf); left out: not checked. */
   textBudget?(lang: string): TextBudget | undefined;
-  /** How many marks a screenshot under public/ has (capture/picture-marks.json, pictureMarkCount); left out: not checked. */
-  pictureMarks?(publicPath: string): number | undefined;
+  /** How many marks a screenshot under public/ has (capture/picture-marks.json, pictureMarkCount; null: not listed); left out: not checked. */
+  pictureMarks?(publicPath: string): number | null | undefined;
+  /** The device names of `lang` (locales/<lang>.json › platforms › name): words that say whose route a paragraph gives (rule mark-on). */
+  platformNames?(lang: string): string[];
   /** meta.offWords of `lang`, the words that switch something off (rule switch-state); left out: not checked. */
   offWords?(lang: string): string[];
   /** The clip player's own keys of `lang` (player.play, player.replay): under a clip, never in its poster (rule mark-on). */
@@ -193,16 +195,20 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
  *   "www."; the key keeps its capitals. Keys pressed on the way to it in the same window follow after
  *   "+" ("gemini.google.com = Reject all + Read more"): rules label and mark-on skip them too, as no
  *   control of the step's picture.
+ * - `phone`: words that name a phone, "phone", "telefon*" (meta.phoneWords): a paragraph with one,
+ *   a computer word or a device name gives that device's route (rule `mark-on`, `unmarked: device`).
  * Same format as the other lists: comma-separated, small letters, a * ends a stem.
  */
 /** The keys of the optional lists in locales/<lang>.json › meta (HintWords): new-locale leaves them empty. */
-export const HINT_WORDS = ['touchWords', 'computerWords', 'hardWords', 'cookieWindows', 'offWords'] as const;
+export const HINT_WORDS = ['touchWords', 'computerWords', 'hardWords', 'cookieWindows', 'offWords', 'phoneWords'] as const;
 
 export interface HintWords {
   touch: string[];
   computer: string[];
   hard: { word: string; plain?: string }[];
   cookies: { host: string; key: string; more?: string[] }[];
+  /** Words that name a phone, "phone", "telefon*" (meta.phoneWords): rule mark-on reads a phone's route by them. */
+  phone?: string[];
 }
 
 export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWords {
@@ -221,6 +227,7 @@ export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWord
         const [key = '', ...more] = keys.split('+').map((k) => k.trim());
         return { host: host.toLowerCase().replace(/^www\./, ''), key, ...(more.length ? { more } : {}) };
       }),
+    phone: list(meta?.phoneWords),
   };
 }
 
@@ -847,6 +854,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
         keyAddress: openLink(step.open)?.address,
         cookieKeys: step.video ? [...cookieKeys, ...(ctx.playerKeys?.(lang) ?? [])] : cookieKeys,
         offWords: ctx.offWords?.(lang) ?? [],
+        deviceWords: [...(hints?.computer ?? []), ...(hints?.phone ?? []), ...(ctx.platformNames?.(lang) ?? [])],
       },
       add,
     );
