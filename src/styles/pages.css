@@ -84,6 +84,7 @@
 /* The three promises: a plain sheet (thin line, no edge), so it is read, not pressed. */
 .promises {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-3);
   max-width: 26rem;
   margin: 0;
@@ -96,6 +97,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--s-3);
+  overflow-wrap: anywhere; /* text twice as big at 320px: a word longer than the row breaks */
 }
 .promises .icon {
   width: 1.4em;
