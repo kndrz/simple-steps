@@ -453,7 +453,7 @@ never stored, so a shared link or a bookmark opens the same steps for anyone.
   0's new tab: step 8 on Android, 9 on an iPhone), else the nearest earlier one. Plain links: it works
   without JavaScript.
 - **Lists, home, "My progress", the progress card:** "Continue from step n", "n of total" and Done
-  count the learner's device. When the finished steps cannot tell which device (only common steps
+  count the learner's device. When the steps seen and ticked cannot tell which device (only common steps
   so far, or steps that two devices share), the link opens the question instead of guessing.
 
 **"Explain it simply"** (a lesson or a step with `explain:`): one plain key with the `shapes` icon,
@@ -512,7 +512,9 @@ amber key of the page (`tests/e2e/look.spec.ts` counts them on every kind of pag
 player's "Step 4 of 7" counts every step, steps to read too; `countLine` in `src/lib/progress/state.ts`
 picks the words, `tests/unit/progress-words.test.ts`). A lesson is "Finished" only when
 every one is ticked; pressing Finish before that is "Reached the end" (a lesson without steps to
-do is finished at its end). The lists and "Continue" still treat the end as the end. Every link and button is at least 44 × 44px
+do is finished at its end). Every screen says the same (`lessonView` in `src/lib/progress/state.ts`:
+the lists, the cover, home, My progress, the printed card): a lesson with a task skipped is not
+"Done" anywhere, and its "Continue" leads to the first task skipped. Every link and button is at least 44 × 44px
 (a link inside a sentence is the one exception); a test presses its way through every kind of page
 at 360px. **Not found:** a wrong address answers in the language of the address (`/en/…` in
 English), its menu and footer too; under the amber "Go to home" key the two ways into the lessons,
@@ -559,8 +561,8 @@ level. Each level is a heading that links to its page, with one line on who it i
 cards. Big cards, the whole card is a link, nothing is locked and nothing is numbered (a number
 says "do these in order"); on a laptop (from 992px) they stand two by two, row by row in the
 walking order, here, on a level's page and in the list by topic (the ladder of levels stays one column), every card says how long it takes, its topic (icon + word) and, when
-it is for some devices only, "For: …". Done = green tick + the word "Done"; started ones say
-"Continue from step n". A card is marked "next for you" with the amber key only after the learner
+it is for some devices only, "For: …". Done = green tick + the word "Done" (every task ticked);
+started ones, and ones whose end was reached with a task skipped, say "Continue from step n". A card is marked "next for you" with the amber key only after the learner
 has begun something: on a first visit nothing is pushed. It is the first open lesson of the
 walking order of the whole site, the same one in every list; a level's page that does not hold it
 marks none. A lesson with only its short version says "Half a minute. Only the short version, for

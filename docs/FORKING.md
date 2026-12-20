@@ -302,7 +302,7 @@ your own name: "Simple Steps" is the project, not a country site.
 
 Off by default: the site then stores nothing outside the learner's own browser, and the printable progress card still works (its QR code carries the progress itself). Turn it on and learners can also:
 
-- "Save my progress" with a **6-digit code sent by email** (no passwords, no magic links); progress then follows them to other devices (device + account are merged, nothing is lost);
+- "Save my progress" with a **6-digit code sent by email** (no passwords, no magic links); their ticks and finished lessons then follow them to other devices (device + account are merged; a tick taken away goes away everywhere; the steps only opened stay on each device);
 - download their data and delete their account themselves (deleted at once);
 - type a short **word code** from the printed card on a device without a camera.
 

@@ -35,7 +35,7 @@ flowchart LR
   M --> D
   P --> D[(dist/<br/>static HTML, CSS, JS)]
   D --> H[any static host<br/>GitHub Pages, Netlify,<br/>Cloudflare, nginx]
-  D -. "optional (features.progressSync)" .-> B[(PocketBase backend<br/>email + finished steps)]
+  D -. "optional (features.progressSync)" .-> B[(PocketBase backend<br/>email + ticks + finished lessons)]
 ```
 
 Around it: `npm run gate` on every pull request (typecheck, lint, unit tests, doc links, media
@@ -170,10 +170,19 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
   question of "Where do I start?".
 - **`src/lib/progress/`** keeps progress in `localStorage` under `<siteId>:`; `card.ts` writes and
   reads the printed card's QR code; `ProgressSyncAdapter` is the seam for the optional backend.
-  Steps are saved by number, so a step inserted into (or removed from) a live lesson needs a row in
-  **`moves.ts`**: the device store renumbers its saved steps once per row and notes the row's id
-  (a new device notes them all). The server and the card keep only seen steps in the old numbers,
-  so they can only move "Continue"; the ticks stay on the device.
+  - Every change reads the storage again and applies only itself (`local.ts`): an old tab never
+    writes an old copy back. Deleting progress, removing a learner or picking another one changes
+    the device's `generation`, and a tab that saw an older one reloads instead of writing.
+  - One definition of done (`state.ts` › `lessonView`): finished = the end reached with every task
+    ("I did it" step) of the learner's device ticked. Lesson lists, cover, home, My progress, the
+    printed card (v3 keeps the ticks) and sync all use it.
+  - Sync sends the ticks (with the time each changed, a tick taken away too) and finished lessons,
+    never the steps only seen (`merge.ts` › `syncPayload`); the later change of each tick wins on
+    both sides (`mergeProgress`, `server/pb_hooks/lib/core.js` › `planMerge`, one test table).
+  - Steps are saved by number, so a step inserted into (or removed from) a live lesson needs a row in
+    **`moves.ts`**: the device store renumbers its saved steps (seen, ticks and their times) once per
+    row and notes the row's id (a new device notes them all). The server and the printed card don't
+    know the rows; see `moves.ts` for what such a row also needs there.
 
 ## Addresses
 
@@ -295,13 +304,14 @@ How far the code goes as the site grows. Each number is checked by a test or was
   was 1.2 MB of HTML (26 KB compressed). The browser checks of the gate open every page, so the
   gate's time grows with every lesson.
 - **Progress card:** the QR code holds at least 600 finished lessons; when a learner's progress
-  does not fit, it keeps the finished lessons first (without their steps), then the started ones
+  does not fit, it keeps the lessons finished with every task done first (without their steps),
+  then the others
   touched last, never grows past what a QR code holds, and the card says in one line how many
   lessons did not fit (the word code holds the same text). The printed card lists only the lessons
   started or finished (about 25 fit one sheet, a longer list goes on to a second) and one line
   with how many are not started; the code is always on the first sheet.
-- **Saving with email (optional backend):** up to 1000 lessons and 12,000 finished steps per
-  learner, 500 steps per lesson ([SECURITY-MODEL.md](SECURITY-MODEL.md)).
+- **Saving with email (optional backend):** up to 1000 lessons and 12,000 rows (ticks and finished
+  lessons) per learner, 500 steps per lesson ([SECURITY-MODEL.md](SECURITY-MODEL.md)).
 - **Word code of the card (optional backend, off by default):** the server keeps the same short
   text as the card's QR code (at most 1,800 characters, `CARD_MAX` in `src/lib/progress/card.ts`
   and `server/pb_hooks/lib/core.js`), so the words hold what the square code holds, however many

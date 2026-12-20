@@ -747,6 +747,32 @@ forks should read **Changed** and **Removed** before pulling).
   with `npm run migrate -- stamps` ([docs/FORKING.md](docs/FORKING.md#upgrading-a-fork-from-before-blob-id-stamps)).
 
 ### Fixed
+- **Progress you can trust (outside review 2026-12-20, findings 1, 3, 4, 7, 12, 14).**
+  - **Two tabs** (BLOCKER): a tick in an older tab erased what a newer tab saved, and after "Delete
+    my progress" in another tab it brought the deleted history back. Every change now reads the
+    storage again and applies only itself; deleting progress, removing a learner or picking another
+    one makes other tabs reload (the browser's storage event, or at their next change).
+  - **Done means done**: a lesson is finished only with every task ("I did it" step) of the
+    learner's device ticked, on the lesson lists, the cover, home, My progress and the printed card
+    alike. With a task skipped the lesson says "Reached the end" and "Continue" leads to that task.
+  - **The progress card keeps the ticks** (card v3: `5=1-7.2,4-7!`, steps seen, "." ticks, "!"
+    end reached); older v2 and v1 cards still restore what they hold.
+  - **"Download my data" holds only the learner who is learning**, not every learner of the
+    device. Deleting progress or a learner also forgets that learner's word code and login on the
+    device (with sync on, the page says the account keeps its copy: `progress.deletedDeviceAccount`).
+  - **No email offer when saving with email is off**: My progress offered it with no way to do it.
+    `progress.otherDeviceText` is now the card sentence; the email one is `progress.otherDeviceEmail`.
+  - **Sync keeps visits on the device** (BLOCKER for turning sync on; it stays off here): the
+    account gets the "I did it" ticks (the later change of each wins, so a tick taken away goes away
+    on the other devices too; council 2026-12-20) and the finished lessons, never the steps only
+    opened. Privacy notice, ROPA and the export's explanation say so.
+  - Forks: translate `progress.otherDeviceEmail` and `progress.deletedDeviceAccount`, update
+    `progress.otherDeviceText`, `progress.exportAbout` and `save.privacy`, and your privacy page's
+    sync and card paragraphs as in `content/en/pages/privacy.md`. **With sync on**, the backend's
+    new migration `1766220000_ticks_not_visits.js` runs at the next start: it adds the `undone`
+    field and deletes the stored step rows (they were steps seen, which the notice never allowed and
+    which would now read as ticks); the finish rows stay, and each device sends its ticks with its
+    next sync. Deploy the site and the backend together.
 - **An iPhone held sideways: its tab at the top.** Safari sideways shows the tabs in a row at the
   top, not behind ⋯ → All Tabs (found on a real iPhone, iOS 26). The iPhone's line for both ways
   between the tabs (`wayBack.site.iphone`), its note in "Show me how to switch tabs" and lesson 0's
