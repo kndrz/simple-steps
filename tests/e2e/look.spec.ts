@@ -411,8 +411,10 @@ test('phone: the drawn address bar shows a whole address on one line (360 to 412
   let longest = { path: '', address: '' };
   for (const file of readdirSync('dist', { recursive: true, encoding: 'utf8' })) {
     if (!/^(?:[^/]+\/)?lessons\/[^/]+\/\d+\/index\.html$/.test(file)) continue;
-    for (const [, address] of readFileSync(`dist/${file}`, 'utf8').matchAll(/data-address-bar[^>]*>([^<]+)</g))
+    for (const match of readFileSync(`dist/${file}`, 'utf8').matchAll(/data-address-bar[^>]*>([^<]+)</g)) {
+      const address = match[1] ?? '';
       if (!address.includes('/') && address.length > longest.address.length) longest = { path: file.replace(/index\.html$/, ''), address };
+    }
   }
   test.skip(!longest.path, 'no drawn browser');
   for (const size of [
