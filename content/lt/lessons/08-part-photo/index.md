@@ -3,6 +3,7 @@ id: 08-part-photo
 status: published
 order: 8
 group: work
+reviewed: 2026-12-19
 title: Sugedusios detalės ar klaidos kodo nuotrauka – paklauskite DI, kas tai
 summary: Nežinote, kaip vadinasi detalė ar ką reiškia kodas ekranėlyje? Nufotografuokite ir paklauskite.
 minutes: 10
@@ -25,6 +26,9 @@ uses: [ask-ai]
 #   The + next to the text field opens a menu of three rows: "Kamera", "Nuotraukos", "Failai" (step 2). On a
 #   computer the + shows "Pridėti nuotraukų" with a paper clip (step 3 tip). Step 3 is the phone's own camera:
 #   its shutter and its confirm key differ per phone, so they are named by their look.
+# - The iPhone's confirm key after a website opens its camera: „Naudoti nuotrauką“ (iOS 26.7.1, CameraUI.framework,
+#   USE_PHOTO, read 2026-12-20 on applelocalization.com). ChatGPT's own words, page catalog lt.51d5826531.json read
+#   2026-12-20: composer.camera „Kamera“, composer.photos „Nuotraukos“, composer.addPhotos „Pridėti nuotraukų“.
 short:
   - Telefone atsidarykite DI programėlę, pavyzdžiui, ChatGPT, ir paspauskite fotoaparato arba pliuso ženklą.
   - Ryškiai nufotografuokite detalę, jos etiketę arba klaidos kodą ekranėlyje.
@@ -44,13 +48,15 @@ steps:
     kind: do
     away: none
     text: |
-      Ant detalės ar prietaiso susiraskite lentelę su užrašais ir numeriais. Ji pasako daugiau nei pati detalė.
+      Ant detalės ar prietaiso susiraskite lentelę su užrašais ir numeriais.
 
       Nuvalykite ją ir gerai apšvieskite. Klaidos kodą fotografuokite tiesiai iš priekio, kad ekranėlis neblizgėtų.
+
+      Skaitote kompiuteryje? Šią pamoką atsidarykite telefone ir darykite ten.
     image:
       src: media/shared/ai/sharp-photo.svg
       alt: Kairėje telefono ekrane – susiliejusi lentelės nuotrauka, taip nedarykite. Dešinėje – ryški nuotrauka, lentelė apšviesta ir visa telpa į kadrą.
-    tip: Skaitote kompiuteryje? Nufotografuokite telefonu ir šiuos žingsnius darykite telefone.
+    tip: Lentelė pasako daugiau nei pati detalė. Šią pamoką telefone rasite taip – atsidarykite šią svetainę taip pat, kaip čia, ir susiraskite ją pamokų sąraše.
   - title: DI programėlėje paspauskite pliusą
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -63,6 +69,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
       alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – pirmoji meniu eilutė su fotoaparatu.'
+      marked: [+, Kamera]
     tip: |
       Nuotrauką jau turite? Vietoj **Kamera** paspauskite **Nuotraukos**. Telefono naršyklėje nuotrauką galima pridėti ir be paskyros, bet nemokamai – tik kelias per dieną.
 
@@ -75,10 +82,11 @@ steps:
     text: |
       Nufotografuokite lentelę, detalę arba ekranėlį: paspauskite didelį apvalų mygtuką (1).
 
-      Tada patvirtinkite nuotrauką: dažniausiai varnele (✓) (2). „iPhone“ telefone – mygtuku apačioje dešinėje (3).
+      Tada patvirtinkite nuotrauką: dažniausiai varnele (✓) (2). „iPhone“ telefone paspauskite **Naudoti nuotrauką** (3) apačioje dešinėje.
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: Trys telefonai. Kairėje – kamera prieš lentelę, 1 žymi didelį apvalų mygtuką. Viduryje – nuotrauka, 2 žymi varnelę. Dešinėje, atskirtas – „iPhone“, 3 žymi mygtuką apačioje dešinėje.
+      marked: [Naudoti nuotrauką]
     tip: |
       Nuotrauka neryški? Nufotografuokite dar kartą, kol raidės bus aiškios.
 

@@ -4,6 +4,7 @@ status: published
 translatedFrom: {lang: lt, source: "22ecb4ee7055"}
 order: 8
 group: work
+reviewed: 2026-12-19
 title: "Photo of a broken part or an error code: ask AI what it is"
 summary: You do not know what the part is called, or what the code on the display means. Take a photo and ask.
 minutes: 10
@@ -24,6 +25,8 @@ uses: [ask-ai]
 #   The + next to the text field opens a menu of three rows: "Camera", "Photos", "Files" (step 2). On a computer
 #   the + shows a line with a paper clip (step 3 tip). Step 3 is the phone's own camera: its shutter and its
 #   confirm button differ per phone ("Use Photo" on an iPhone), so the step names them by their look.
+# - The iPhone's confirm button after a website opens its camera: "Use Photo" (iOS 26.7.1, CameraUI.framework,
+#   USE_PHOTO, read 2026-12-20 on applelocalization.com; other languages are listed there too).
 short:
   - Open an AI app such as ChatGPT on your phone and press the camera or the plus sign.
   - Take a sharp photo of the part, its label or the error code on the display.
@@ -43,13 +46,15 @@ steps:
     kind: do
     away: none
     text: |
-      On the part or the machine, find the label with words and numbers. It tells more than the part itself.
+      On the part or the machine, find the label with words and numbers.
 
       Clean it and put good light on it. Photograph an error code directly from the front, so that the display does not reflect the light.
+
+      Reading this on a computer? Open this lesson on your phone and do it there.
     image:
       src: media/shared/ai/sharp-photo.svg
       alt: On the left a phone shows a blurred photo of a label, which is the wrong way. On the right the photo is sharp, the label is lit and fits in the picture.
-    tip: Reading this on a computer? Take the photo with your phone and do these steps on the phone.
+    tip: The label tells more than the part itself. To find this lesson on your phone, open this website there the way you opened it here. Then look for it in the list of lessons.
   - title: Press the plus sign in the AI app
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -62,6 +67,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
       alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the first line of its menu, with a camera.'
+      marked: [+, Camera]
     tip: |
       You already have a photo? Press **Photos** instead of **Camera**. In a phone's browser you can add a photo without an account, but only a few a day for free.
 
@@ -78,6 +84,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: 'Three phones. Left: a camera aimed at a label, 1 marks the big round button. Middle: the photo taken, 2 marks the check mark. Right, set apart: an iPhone, 3 marks the button at the bottom right.'
+      marked: [Use Photo]
     tip: |
       The photo is not sharp? Take it again until the letters are clear.
 
