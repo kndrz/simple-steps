@@ -55,7 +55,7 @@ steps:
     text: |
       Paspauskite **Atidaryti gmail.com**: naujame skirtuke atsivers „Google“ prisijungimo puslapis. Jame paspauskite **Sukurti paskyrą** (1).
 
-      Atsivėrė pašto dėžutė ar „Gmail“ programėlė? Adresą jau turite. Kaip jį pamatyti ar sukurti naują, rasite paspaudę **Pagalba**.
+      Vietoj to atsivėrė pašto dėžutė? Adresą jau turite. Jį pamatysite paspaudę apvalų paveikslėlį viršuje dešinėje.
     image:
       src: third-party/lt/01-email/1.webp
       alt: „Google“ prisijungimo puslapis naujame skirtuke, viršuje jo adresas accounts.google.com. Rodyklė rodo į nuorodą „Sukurti paskyrą“, pažymėtą skaičiumi 1.
@@ -63,7 +63,7 @@ steps:
     tip: |
       „Gmail“ – nemokamas bendrovės „Google“ el. paštas. Jei „Google“ paklaus, kam skirta paskyra, pasirinkite **Asmeniniams tikslams**.
 
-      Jau prisijungta prie „Google“? Savo adresą pamatysite paspaudę apvalų paveikslėlį viršuje dešinėje. Norite naujo adreso? Tame meniu pasirinkite pridėti paskyrą, tada **Sukurti paskyrą**. Atsivėrė paskyrų sąrašas? Pasirinkite naudoti kitą paskyrą, tada **Sukurti paskyrą**.
+      Adresą jau turite, bet norite naujo? Paspauskite apvalų paveikslėlį viršuje dešinėje, pasirinkite pridėti paskyrą, tada **Sukurti paskyrą**. Atsivėrė paskyrų sąrašas? Pasirinkite naudoti kitą paskyrą, tada **Sukurti paskyrą**.
   - title: Įrašykite vardą ir pavardę
     kind: do
     text: |
@@ -134,6 +134,8 @@ steps:
       Taip „Google“ patikrina, ar paskyrą kuria žmogus. Telefono numerio neprašo? Eikite prie kito žingsnio. Pranešimas dingo? Perbraukite nuo viršutinio ekrano krašto žemyn. Darote kompiuteryje? Žinutę galite atidaryti telefone.
 
       Vietoj laukelio kodui rodomas QR kodas? Nuskenuokite jį telefono kamera ir darykite, ką rodo telefonas. Gali tekti išsiųsti SMS žinutę: paprastai ji kainuoja kaip įprasta.
+
+      Paskyrą kuriate tame pačiame telefone? Savo ekrano jis nenuskenuos. „Google“ puslapyje ieškokite kito būdo, pavyzdžiui, išsiųsti SMS žinutę iš šio telefono. Nėra? Paskyrą kurkite kompiuteryje, telefoną pasidėję šalia.
     warning: Šio kodo niekam nesakykite ir nepersiųskite.
   - title: Sutikite su sąlygomis
     kind: do

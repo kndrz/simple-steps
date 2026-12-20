@@ -28,7 +28,7 @@
 #   language's letters there (for example ñ or ö).
 id: 01-email
 status: published
-translatedFrom: {lang: lt, source: "6e7e2c3dd627", practice: "4d32e086b92f"}
+translatedFrom: {lang: lt, source: "1a2316c02b12", practice: "4d32e086b92f"}
 order: 1
 group: talk
 title: Create an email address
@@ -57,7 +57,7 @@ steps:
     text: |
       Press **Open gmail.com**: Google's sign-in page opens in a new tab. There, press **Create account** (1).
 
-      Did a mailbox or the Gmail app open? You already have an address. To see it, or to make a new one, press **Help**.
+      A mailbox opened instead? You already have an address. To see it, press the round picture at the top right.
     image:
       src: third-party/en/01-email/1.webp
       alt: Google's sign-in page in a new tab, its address accounts.google.com at the top. An arrow points at the link “Create account”, marked 1.
@@ -65,7 +65,7 @@ steps:
     tip: |
       Gmail is free email from the company Google. If Google asks who the account is for, choose **For my personal use**.
 
-      Already signed in to Google? To see your address, press the round picture at the top right. Want a new address? In that menu, choose to add an account, then **Create account**. A list of accounts opened? Choose to use another account, then **Create account**.
+      Already have an address and want a new one? Press the round picture at the top right, choose to add an account, then **Create account**. A list of accounts opened? Choose to use another account, then **Create account**.
   - title: Type your first and last name
     kind: do
     text: |
@@ -136,6 +136,8 @@ steps:
       This is how Google checks that a person is making the account. Not asked for a phone number? Go to the next step. Notification gone? Swipe down from the top edge of the screen. Doing this on a computer? You can open the message on your phone.
 
       A QR code instead of a field for the code? Scan it with your phone's camera and do what the phone shows. You may have to send a text message: it usually costs the same as any other.
+
+      Making the account on that same phone? It cannot scan its own screen. Look on Google's page for another way, such as sending the text message from this phone. None? Make the account on a computer, with your phone beside you.
     warning: Never tell this code to anyone, and never forward it.
   - title: Agree to the terms
     kind: do
