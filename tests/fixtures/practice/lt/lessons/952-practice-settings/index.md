@@ -22,6 +22,7 @@ steps:
     image:
       src: media/shared/how-to-use/bigger.svg
       alt: Nustatymų sąrašas, viena eilutė pažymėta.
+      marked: ['Ekranas']
   - title: Įjunkite jungiklį
     kind: do
     text: |
@@ -29,4 +30,5 @@ steps:
     image:
       src: media/shared/how-to-use/tick.svg
       alt: Nustatymas su varnele šalia.
+      marked: ['Tamsus režimas']
 ---

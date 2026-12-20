@@ -130,10 +130,10 @@ export function switchesOff(text: string, words: readonly string[]): boolean {
 }
 
 /**
- * A step to do without `marked:`: a hint while the lessons get theirs (clarity round 3), then an error
- * (a published lesson without it is not built).
+ * A step to do without `marked:`: an error since every lesson has it (clarity round 3, 2026-12-20); a
+ * published lesson without it is not built.
  */
-const MARKED_REQUIRED: Level = 'warning';
+const MARKED_REQUIRED: Level = 'error';
 
 export interface PictureInput {
   step: Step;

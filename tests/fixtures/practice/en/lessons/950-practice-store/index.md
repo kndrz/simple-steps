@@ -22,6 +22,7 @@ steps:
     image:
       src: media/shared/how-to-use/screen.svg
       alt: A phone screen with one icon marked.
+      marked: ['Install']
   - title: Open it
     kind: do
     text: |
@@ -29,4 +30,5 @@ steps:
     image:
       src: media/shared/how-to-use/tick.svg
       alt: A setting with a tick next to it.
+      marked: ['Open']
 ---

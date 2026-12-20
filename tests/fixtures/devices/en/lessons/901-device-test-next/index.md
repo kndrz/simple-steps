@@ -23,6 +23,7 @@ steps:
     image:
       src: media/shared/how-to-use/screen.svg
       alt: A phone screen with one icon marked.
+      marked: ['Settings']
   - title: Press Auto-Lock
     kind: do
     only: [iphone]
@@ -31,6 +32,7 @@ steps:
     image:
       src: media/shared/how-to-use/tick.svg
       alt: A setting with a tick next to it.
+      marked: ['Auto-Lock']
   - title: Press Screen timeout
     kind: do
     only: [android]
@@ -39,4 +41,5 @@ steps:
     image:
       src: media/shared/how-to-use/bigger.svg
       alt: A list of settings with one line marked.
+      marked: ['Screen timeout']
 ---

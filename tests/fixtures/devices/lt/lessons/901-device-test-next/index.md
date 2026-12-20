@@ -22,6 +22,7 @@ steps:
     image:
       src: media/shared/how-to-use/screen.svg
       alt: Telefono ekranas, jame pažymėta viena piktograma.
+      marked: ['Nustatymai']
   - title: Paspauskite Automatinis užraktas
     kind: do
     only: [iphone]
@@ -30,6 +31,7 @@ steps:
     image:
       src: media/shared/how-to-use/tick.svg
       alt: Nustatymas, šalia jo – varnelė.
+      marked: ['Automatinis užraktas']
   - title: Paspauskite Ekrano skirtasis laikas
     kind: do
     only: [android]
@@ -38,4 +40,5 @@ steps:
     image:
       src: media/shared/how-to-use/bigger.svg
       alt: Nustatymų sąrašas, jame pažymėta viena eilutė.
+      marked: ['Ekrano skirtasis laikas']
 ---

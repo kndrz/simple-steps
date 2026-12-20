@@ -210,6 +210,15 @@ Rules for a new drawing (unit tests check the words and the mark; the rest is fo
 - **A control is drawn as the learner finds it**: the box still ticked, the switch still on, the
   ring on it; how it looks afterwards is the text's job. A number for a choice of two ("yes or
   no (2)") sits by the row of both keys, not on one of them (review round clear-r2).
+  `lessons:check` reads the switches of a drawing (rule `switch-state`): a pill about twice as wide
+  as it is high, round at its ends, with a round knob inside; the knob in the right half is on. A
+  step that switches something off (`meta.offWords` of its language) beside a drawing whose ringed
+  switch is off is an error. Draw switches that way (`toggle()` of the drawings generator) so the
+  check can read them.
+  The choice of two is not checked by a machine, on purpose: "**Skip** or **Not now**" may be two
+  names of one key (the screen shows one of them, so one mark is right) or two keys side by side
+  (the mark goes by both); the words are the same, only a person who knows the screen can tell.
+  `marked:` ([LESSONS.md](LESSONS.md#2-write)) lists what the marks are on, so the reviewer sees it.
 - The site's light palette on its own background (`#e9e8e6`), so it reads the same in the light
   and the dark theme. Amber only for the marks ([DESIGN.md](DESIGN.md)).
 - 1200 × 750, SVG, a few KB. Describe it in `alt:` in every language: name the app and the address.

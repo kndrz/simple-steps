@@ -22,6 +22,7 @@ steps:
     image:
       src: media/shared/how-to-use/screen.svg
       alt: Telefono ekranas, jame pažymėta viena piktograma.
+      marked: ['Nustatymai']
   - title: Raskite ekrano nustatymus
     kind: do
     text: |
@@ -29,6 +30,7 @@ steps:
     image:
       src: media/shared/how-to-use/bigger.svg
       alt: Nustatymų sąrašas, jame pažymėta viena eilutė.
+      marked: ['Ekranas']
   - title: Pasirinkite teksto dydį
     kind: do
     text: |
@@ -36,6 +38,7 @@ steps:
     image:
       src: media/shared/how-to-use/tick.svg
       alt: Nustatymas, šalia jo – varnelė.
+      marked: ['Teksto dydis']
   - title: Patraukite slankiklį
     kind: do
     only: [iphone]

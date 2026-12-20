@@ -5,6 +5,7 @@
  */
 import { unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
 import { SITE_SCREENS } from './links.ts';
+import { checkMacKeys } from './in-sight.ts';
 import {
   BROWSER_WAYS,
   type BackWay,
@@ -902,6 +903,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkBrowsers(lesson, add);
   checkWayBack(lesson, practice?.try?.step, add);
   if (hints) checkTouch(lesson, hints, add);
+  checkMacKeys(lesson, add);
   if (hints) checkFirstVisit(lesson, hints, add);
   checkPrivate(lesson, hints?.cover ?? [], add);
   checkRecipe(lesson, add, practice?.try?.step);
@@ -1342,12 +1344,13 @@ function checkTouch(lesson: Lesson, words: HintWords, add: Add) {
     if (step.kind !== 'do' || (step.only && !step.only.some(computer))) continue;
     const sentence = sentencesOf(step.text).find((s) => touch.some((w) => w.test(s)));
     if (!sentence) continue;
-    if (computerWords.some((w) => w.test([step.text, step.tip, step.warning].filter(Boolean).join('\n')))) continue;
+    // In sight: the tip waits folded under "Help", and computer readers never opened it (clarity round 3).
+    if (computerWords.some((w) => w.test([step.text, step.warning].filter(Boolean).join('\n')))) continue;
     add(
       'error',
       'touch',
       `step ${i + 1}`,
-      `"${clip(sentence)}" can only be done on a phone (meta.touchWords), but the lesson is for computers too: say in the text or the tip what to do on a computer (meta.computerWords: "On a computer, select the text with the mouse, then press Ctrl and C"), or give the step a version for computers (only:) (docs/LESSONS.md#one-lesson-several-devices)`,
+      `"${clip(sentence)}" can only be done on a phone (meta.touchWords), but the lesson is for computers too: say in the text (in sight: the tip waits folded) what to do on a computer (meta.computerWords: "On a computer, select the text with the mouse, then press Ctrl and C"), or give the step a version for computers (only:) (docs/LESSONS.md#one-lesson-several-devices)`,
     );
   }
 }

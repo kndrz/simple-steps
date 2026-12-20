@@ -22,6 +22,7 @@ steps:
     image:
       src: media/shared/how-to-use/screen.svg
       alt: Telefono ekranas, viena piktograma pažymėta.
+      marked: ['Įdiegti']
   - title: Atidarykite ją
     kind: do
     text: |
@@ -29,4 +30,5 @@ steps:
     image:
       src: media/shared/how-to-use/tick.svg
       alt: Nustatymas su varnele šalia.
+      marked: ['Atidaryti']
 ---

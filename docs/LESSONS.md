@@ -37,7 +37,7 @@ And one line is for facts that go stale:
 | Line | Meaning |
 |---|---|
 | `unverified: the sign-up words come from a help page` | The words of the lesson are not yet read off the real screen (nobody could sign up, the buttons come from a help page). Its steps go live only where `site.config.yaml` has `allowUnverified:` set to the site's own url (or `true`); then its first page says "Not yet checked on a real screen". Elsewhere (a new site starts with `false`, and a config copied to another address counts as `false`) the site shows only its short version, and `lessons:check` lists it as a hint. Drop the line once somebody has checked every name in bold on the real screen. |
-| `reviewed: 2026-12-14` | The day somebody last checked the lesson against the real thing. For lessons about other companies' apps (their menus, free plans, age rules, privacy switches change every few months); leave it out elsewhere. Over 6 months old: `lessons:check` gives a hint ([Keeping facts fresh](#keeping-facts-fresh)). |
+| `reviewed: 2026-12-14` | The day somebody last checked the lesson against the real thing. For lessons about other companies' apps (their menus, free plans, age rules, privacy switches change every few months); leave it out elsewhere. Missing in such a lesson, or over 6 months old: `lessons:check` gives a hint ([Keeping facts fresh](#keeping-facts-fresh)). |
 
 ## The four layers
 
@@ -122,6 +122,7 @@ steps:
     image:
       src: media/en/13-send-a-photo/1.webp
       alt: The phone's home screen. The Photos app is circled in yellow.
+      marked: [Photos]                       # what the marks are on, in the text's bold words
     tip: You can't break anything.          # optional
     warning: Never send a photo of your ID.  # optional
 ```
@@ -168,6 +169,22 @@ steps:
   nobody went through) make the lesson `unverified:`. A drawing that shows several of the named
   controls numbers them, and the text puts each number after its name: "**Settings** (2)"
   (rubric point 1 and 4; `lessons:check` rule `label`, an error in a published lesson).
+- **The picture marks the control the text names, and says so** (rule `mark-on`, review
+  2026-12-20 finding 6: "press **2-Step Verification**" beside a drawing of a password and a
+  phone). A `do` step whose text names a control in bold has a picture with a mark (a screenshot:
+  its marks in `capture/picture-marks.json`; a drawing: the amber marker) and, beside `alt:`,
+  `marked:` with the bold words of the controls the marks are on: `marked: [Photos]`. Look at the
+  picture, not the text, to fill it in. Every word in `marked:` must be a bold name of the text, or
+  the words the text gives an icon without a word ("the button with sound waves": `marked: [sound
+  waves]`), so a picture that marks another control, or a text that renames it, fails the check.
+  Not counted: the step's own **Open …** key, a cookie window's keys (`meta.cookieWindows`), the
+  clip player's own keys on a step with a clip (**Play**), words to type (a sentence, or over five
+  words). A step with device versions (`only:`) says it on each version. An error in a published
+  lesson.
+- **A switch to switch off is drawn on** (rule `switch-state`): a step whose text switches
+  something off (`meta.offWords`: "switch off", "untick", "išjunk*") shows the switch as the
+  learner finds it, still on, with the ring on it. A drawing whose ringed switch is off fails
+  ([CAPTURE.md](CAPTURE.md#drawings-without-words)).
 
 ### Less to read
 
@@ -313,10 +330,15 @@ open with the Open button; addresses are practised in Try it.**
   shows no screen says so itself, `<svg … data-screen="none">` ([CAPTURE.md](CAPTURE.md#drawings-without-words)),
   and a step that shows one without `away: none` is an error (rule `come-back`).
 - **A step only a phone can do** ("hold a finger on the text", "choose the camera") in a lesson for
-  computers too says what to do on a computer, in its text or tip: "On a computer, select the text
-  with the mouse, then press Ctrl and C"; "On a computer? Take the photo with your phone and do
-  these steps there". Rule `touch`, an error in a published lesson (`meta.touchWords` and
-  `meta.computerWords` of the language, [TRANSLATING.md](TRANSLATING.md#the-sites-own-words)).
+  computers too says what to do on a computer, in its text or warning, in sight (the tip waits
+  folded, and a reader at a computer stops at the first line that does not fit): "On a computer,
+  select the text with the mouse, then press Ctrl and C"; "On a computer? Take the photo with your
+  phone and do these steps there". Rule `touch`, an error in a published lesson (`meta.touchWords`
+  and `meta.computerWords` of the language, [TRANSLATING.md](TRANSLATING.md#the-sites-own-words)).
+- **Ctrl on a Mac is Cmd.** A step that names Ctrl in a lesson for Macs too (no `platforms:`, or
+  one with `mac`) names Cmd (or ⌘) beside it, in sight: "press Ctrl and V (on a Mac, Cmd and V)".
+  A Mac copies and pastes with Cmd, not Ctrl. Rule `mac-keys`, an error in a published lesson; a step for
+  other devices only (`only:` without `mac`) is left alone.
 
 **Both ways between the tabs, on every step.** Back is never a way back. On a phone, Back on the
 first page of a tab a link opened closes that tab (table below): the lesson shows, but the next
@@ -927,7 +949,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | media outside `media/<lang>/`, `media/shared/`, `third-party/<lang>/` | a picture outside the lesson's own folder |
 | captions that are not WebVTT, a video without a poster | `order` differs between languages |
 | | a drawing of a `read` step that marks nothing: no ring, arrow, number, tick or cross, and no `data-mark="none"` ([CAPTURE.md](CAPTURE.md#drawings-without-words)) |
-| | `reviewed:` is over 6 months old, or a day that has not come yet |
+| | `reviewed:` is over 6 months old, or a day that has not come yet; a lesson that shows or presses another company's app (a screenshot with `credit:`, a drawing in `media/shared/<app>/`, a control of the site an Open key opens named in bold) without `reviewed:` ([keeping facts fresh](#keeping-facts-fresh)) |
 | a file over the size budget | |
 | a third-party screenshot without `credit:` | |
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
@@ -947,7 +969,10 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a web address in capital letters on a `do` step (the come-back card cannot read it); `away: true` on a step that is not `do`; a `do` step naming a text message, a notification or another app's code (`meta.appWords`) without `away: true` ([same device](#doing-it-on-the-same-device)) | |
 | a `do` step after an Open key whose place the data cannot tell: no picture of its own, no address, no `away: true` (rule `way-back`, [same device](#doing-it-on-the-same-device)) | |
 | a `do` step whose drawing shows no screen (`data-screen="none"`) without `away: none`; `away: none` on a step that is not `do`, or with `open:` or a web address (rule `come-back`) | a phrase beginners misread, from `meta.hardWords`, anywhere a learner reads (rule `plain`) |
-| a `do` step that only a phone can do (`meta.touchWords`: "hold a finger", "camera") in a lesson for computers too, saying nothing of a computer in its text or tip (`meta.computerWords`) (rule `touch`) | |
+| a `do` step that only a phone can do (`meta.touchWords`: "hold a finger", "camera") in a lesson for computers too, saying nothing of a computer in its text or warning (`meta.computerWords`; the folded tip does not count) (rule `touch`) | |
+| Ctrl in a step's text or warning without Cmd (or ⌘) beside it, in a lesson for Macs too (rule `mac-keys`) | |
+| a `do` step whose text names a control in bold, beside a screenshot with no mark in `capture/picture-marks.json`, without `marked:`, or with a `marked:` word that is neither a bold name of its text nor the look it gives an icon (rule `mark-on`, [write](#2-write)) | |
+| a step that switches something off (`meta.offWords`) beside a drawing whose ringed switch is drawn off (rule `switch-state`) | |
 | an Open key (a step's or the short version's) to a site that first shows a window about cookies (`meta.cookieWindows`), with no word in bold of the key to press there: in the step's text or warning (not only the folded tip), in a line of the short version (rule `first-visit`, [the first visit](#doing-it-on-the-same-device)) | |
 | an AI lesson whose skills give AI something to read with no step marked `shares:`; `shares: document` (a real letter or message) without a `covers: true` step before it, or a short version that does not say to cover names and numbers (`meta.coverWords`) (rule `private-data`, [private details](#private-details)) | |
 | a step to do that names a real web address without `open:`, or tells the learner to type into (or press) the address bar outside the Try it step; `open:` on a step that is not `do`, not a whole `https://` address, or a text that does not name the key, **Open gmail.com** (rule `open`, [same device](#doing-it-on-the-same-device)) | |
@@ -1035,6 +1060,10 @@ Once that day is over 6 months old, `npm run lessons:check` lists the lesson:
 ```
 warning  en/16-example  lesson: facts last checked on 2026-12-14, over 6 months ago: check them against the real apps and pages, then set reviewed: to that day [reviewed]
 ```
+
+A lesson that shows or presses another company's app and has no `reviewed:` at all is listed too
+(rule `reviewed`): it shows that app's screen (a screenshot with `credit:`, a drawing in one app's
+folder of `media/shared/`), or a step with an Open key names a control of that site in bold.
 
 It is a hint, never an error: the gate does not turn red because a day passed. To clear it, open
 the sources named in the lesson's front-matter comments (`# Facts checked …`), walk through the

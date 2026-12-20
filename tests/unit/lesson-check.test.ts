@@ -171,7 +171,11 @@ describe('lesson checks', () => {
     ['a step to read without picture or video', lesson({}, { kind: 'read', image: undefined }), 'step-media'],
     ['a long sentence', lesson({}, { text: `${'word '.repeat(25)}end.` }), 'readability'],
     ['a long step', lesson({}, { text: 'Short one. '.repeat(45) }), 'readability'],
-    ['a picture from another lesson folder', lesson({}, { image: { src: 'media/en/other/1.webp', alt: 'x' } }), 'media-folder'],
+    [
+      'a picture from another lesson folder',
+      lesson({}, { image: { src: 'media/en/other/1.webp', alt: 'x', marked: ['Photos'] } }),
+      'media-folder',
+    ],
     [
       'a drawing on a step to read that marks nothing',
       lesson({}, { kind: 'read', image: { src: 'media/shared/plain.svg', alt: 'x' } }),
@@ -700,10 +704,11 @@ describe('lesson checks', () => {
         .map((i) => `${i.level} ${i.where}`);
     expect(found(lesson({}, { text: 'Hold a finger on the text, then choose **Copy**.' }))).toEqual(['error step 1']);
     expect(found(lesson({}, { text: 'Your phone asks what to use: choose the camera.' }))).toEqual(['error step 1']);
-    // The computer's way in the text or the tip; a lesson or a step for phones only; a step to read.
+    // The computer's way in sight, in the text (clarity round 3: in the folded tip, computer readers never saw it);
+    // a lesson or a step for phones only; a step to read.
     expect(
       found(lesson({}, { text: 'Hold a finger on the text, then choose **Copy**.', tip: 'On a computer, press Ctrl and C.' })),
-    ).toEqual([]);
+    ).toEqual(['error step 1']);
     expect(found(lesson({}, { text: 'Hold a finger on the text. On a computer, select it with the mouse.' }))).toEqual([]);
     expect(found(lesson({ platforms: ['android', 'iphone'] }, { text: 'Hold a finger on the text.' }))).toEqual([]);
     expect(found(lesson({}, { kind: 'read', text: 'You can also swipe.' }))).toEqual([]);
@@ -714,6 +719,20 @@ describe('lesson checks', () => {
         { ...ctx, hintWords: () => hintWordsOf({}) },
       ).filter((i) => i.rule === 'touch'),
     ).toEqual([]);
+  });
+
+  it("mac-keys: a shortcut with Ctrl in sight names the Mac's Cmd in sight too (clarity round 3: lessons 7, 9, 10)", () => {
+    const found = (l: Lesson) =>
+      run(l)
+        .filter((i) => i.rule === 'mac-keys')
+        .map((i) => `${i.level} ${i.where}`);
+    expect(found(lesson({}, { text: 'On a computer, press Ctrl and V together.' }))).toEqual(['error step 1']);
+    expect(found(lesson({}, { text: 'Press „Ctrl“ and „V“.', tip: 'On a Mac, press Cmd instead.' }))).toEqual(['error step 1']);
+    expect(found(lesson({}, { text: 'Press Ctrl and V (on a Mac, Cmd and V).' }))).toEqual([]);
+    expect(found(lesson({}, { text: 'Press Ctrl and V.', warning: 'On a Mac: ⌘ and V.' }))).toEqual([]);
+    expect(found(lesson({ platforms: ['windows', 'chromebook'] }, { text: 'Press Ctrl and V.' }))).toEqual([]);
+    const all = ['android', 'iphone', 'windows', 'mac', 'chromebook'];
+    expect(found(lesson({ platforms: all }, { text: 'Press Ctrl and V.', only: ['windows'] }))).toEqual([]);
   });
 
   it('first-visit: an Open key to a site with a cookie window names the window key (meta.cookieWindows)', () => {

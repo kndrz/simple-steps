@@ -24,6 +24,7 @@ steps:
     image:
       src: media/shared/how-to-use/screen.svg
       alt: A phone screen with one icon marked.
+      marked: ['Settings']
   - title: Find the display settings
     kind: do
     text: |
@@ -31,6 +32,7 @@ steps:
     image:
       src: media/shared/how-to-use/bigger.svg
       alt: A list of settings with one line marked.
+      marked: ['Display']
   - title: Choose the text size
     kind: do
     text: |
@@ -38,6 +40,7 @@ steps:
     image:
       src: media/shared/how-to-use/tick.svg
       alt: A setting with a tick next to it.
+      marked: ['Text size']
   - title: Drag the slider
     kind: do
     only: [iphone]
