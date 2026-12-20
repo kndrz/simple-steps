@@ -41,10 +41,24 @@ phone ("QR code or device check verification: This option is available only for 
 tablets"; "Follow the instructions on your screen"). It names none of the buttons, so step 7 names
 only **Next** (lt: **Kitas**), the button of the pages before. Note per device which check Google
 showed and its words, and whether a QR code ever shows on the phone the account is made on.
-Also check: step 1's list of who the account is for (lt „Asmeniniams tikslams“ in help answer
+Step 1 names the way past a list of accounts and an open mailbox in sight (round 3 review): the
+account list's line in plain words ("choose to use another account"), the round picture's menu
+**Add account** as Google's help page says it. Also check: step 1's list of who the account is for (lt „Asmeniniams tikslams“ in help answer
 56256, „Asmeniniais tikslais“ in 27441; en "For my personal use" or "Personal use"), now in the
 step text; step 6 on an iPhone: does Safari offer its own password („Kitos parinktys“ ›
 „Rinktis savo slaptažodį“ / "Other Options" › "Choose My Own Password", Apple's guide).
+
+## Still to read off a real screen
+
+The lesson says so in `unverified:` until each of these is checked (review of clarity round 3,
+2026-12-20). Per language (lt, en) and per device:
+
+| Step | Device | Screen | Words to compare |
+|---|---|---|---|
+| 1 | computer and phone, signed in to a Google account already | the list of accounts Google shows, and the menu of the round picture in Gmail | the line that uses another account (not in bold: unchecked); **Add account** (lt **Pridėti paskyrą**, from help answer 1721977, machine translated) |
+| 7 | computer | the page after the phone number: the code field and its button; the QR code page and any link to another way | **Next** (lt **Kitas**); the other way's words (not in bold until read) |
+| 7 | Android phone, iPhone | what Google shows instead of a QR code when the account is made on that phone | whether a QR code ever shows there, and the words of its other way |
+| 8 | any | the recovery address page and the end of "Privacy and Terms" | **Skip** (lt **Praleisti**), **I agree** (lt **Sutinku**) |
 
 ## For each file
 

@@ -34,6 +34,7 @@
 #   (here: Lithuanian letters). Name your own language's letters there.
 id: 01-email
 status: published
+unverified: steps 1 to 6 were read off Google's real sign-up pages (capture/01-email.ts, 2026-12-20); step 1's Add account comes from Google's help page, and the words of steps 7 and 8 (Next on the code page, Skip, I agree) and the same-phone check from Google's help, because a script cannot reach those pages (capture/manual/01-email.md, Words)
 order: 1
 reviewed: 2026-12-20
 group: talk
@@ -60,18 +61,19 @@ steps:
     kind: do
     open: {url: https://gmail.com, name: Google}
     text: |
-      Paspauskite **Atidaryti gmail.com**: naujame skirtuke atsivers „Google“ prisijungimo puslapis. Jame paspauskite **Sukurti paskyrą** (1), tada **Asmeniniams tikslams**.
+      Paspauskite **Atidaryti gmail.com**, tada „Google“ puslapyje **Sukurti paskyrą** (1) ir **Asmeniniams tikslams**.
 
-      Vietoj to atsivėrė pašto dėžutė? Adresą jau turite. Jį pamatysite paspaudę apvalų paveikslėlį viršuje dešinėje.
+      Paskyrų sąrašas? Pasirinkite naudoti kitą paskyrą, tada **Sukurti paskyrą**. Pašto dėžutė? Adresą jau turite. Naujam: apvalus paveikslėlis viršuje dešinėje, **Pridėti paskyrą**, **Sukurti paskyrą**.
     image:
       src: third-party/lt/01-email/1.webp
       alt: „Google“ prisijungimo puslapis naujame skirtuke, viršuje jo adresas accounts.google.com. Rodyklė rodo į nuorodą „Sukurti paskyrą“, pažymėtą skaičiumi 1.
       credit: Gmail yra Google LLC prekių ženklas.
       marked: [Sukurti paskyrą]
+      unmarked: {Asmeniniams tikslams: later, Pridėti paskyrą: later}
     tip: |
       „Gmail“ – nemokamas bendrovės „Google“ el. paštas. Sąrašo, kam skirta paskyra, nėra? Eikite toliau.
 
-      Adresą jau turite, bet norite naujo? Paspauskite apvalų paveikslėlį viršuje dešinėje, pasirinkite pridėti paskyrą, tada **Sukurti paskyrą**. Atsivėrė paskyrų sąrašas? Pasirinkite naudoti kitą paskyrą, tada **Sukurti paskyrą**.
+      Apvalus paveikslėlis viršuje dešinėje parodo ir jau turimą adresą.
   - title: Įrašykite vardą ir pavardę
     kind: do
     text: |
@@ -95,6 +97,7 @@ steps:
       alt: „Google“ puslapis „Įveskite gimimo datą ir lytį“ su užpildytais laukeliais. Rodyklė rodo į mygtuką „Kitas“.
       credit: Gmail yra Google LLC prekių ženklas.
       marked: [Kitas]
+      unmarked: {Mėnuo: shown, Lytis: shown, Norėčiau nesakyti: shown}
     tip: Gimimo datos kiti žmonės nemato. Ji padeda atgauti paskyrą, jei pamiršite slaptažodį.
   - title: Pasakykite, kad el. pašto dar neturite
     kind: do
@@ -118,6 +121,7 @@ steps:
       src: third-party/lt/01-email/5.webp
       alt: „Google“ puslapis „El. pašto adreso kūrimas“. Apibrėžtas laukelis, kuriame įrašytas sugalvotas adresas, o jo gale – @gmail.com.
       marked: [laukelyje]
+      unmarked: {Sukurti savo „Gmail“ adresą: shown, vardas.pavarde: shown, Kitas: later}
       credit: Gmail yra Google LLC prekių ženklas.
     tip: Pavyzdžiui, a vietoj ą, s vietoj š. Jei adresas užimtas, pridėkite skaičių.
   - title: Sugalvokite slaptažodį
@@ -131,6 +135,7 @@ steps:
       alt: „Google“ puslapis slaptažodžiui sukurti. Skaičius 1 žymi laukelį „Slaptažodis“, skaičius 2 – laukelį „Patvirtinti“. Apibrėžtas langelis „Rodyti slaptažodį“.
       credit: Gmail yra Google LLC prekių ženklas.
       marked: [Slaptažodis, Patvirtinti, Rodyti slaptažodį]
+      unmarked: {Kitas: later}
     tip: |
       Gerai tinka toks slaptažodis – trys nesusiję žodžiai ir skaičius. Adresą ir slaptažodį galite užsirašyti ir laikyti namuose.
 
@@ -139,9 +144,9 @@ steps:
     kind: do
     away: notice
     text: |
-      Prašo telefono numerio? Įrašykite jį ir paspauskite **Kitas**. Ateis SMS kodas (1): matysite jį pranešime. Įrašykite jį į laukelį (2), paspauskite **Kitas**.
+      Prašo telefono numerio? Įrašykite jį, paspauskite **Kitas**. SMS kodą (1) įrašykite į laukelį (2), paspauskite **Kitas**.
 
-      Rodomas QR kodas? Nuskenuokite jį telefonu. Kuriate telefone? Skenuoti nereikės: darykite, ką rodo ekranas.
+      QR kodas kompiuteryje? Nuskenuokite jį telefonu. Pačiame telefone? Ieškokite kito būdo, pvz., SMS. Nėra? Paskyrą kurkite kompiuteryje.
     image:
       src: media/shared/email/phone-code.svg
       alt: Telefone – SMS žinutė su 6 skaitmenų kodu, pažymėta skaičiumi 1. Rodyklė rodo į puslapį, kuriame skaičiumi 2 pažymėtas laukelis kodui. Po juo esantis mygtukas apibrėžtas.
@@ -151,7 +156,7 @@ steps:
 
       Kompiuteryje rodomą QR kodą nuskenuokite telefono kamera ir darykite, ką rodo telefonas. Gali tekti išsiųsti SMS žinutę: paprastai ji kainuoja kaip įprasta.
 
-      Telefone vis tiek rodomas QR kodas? „Google“ puslapyje ieškokite kito būdo, pavyzdžiui, SMS žinutės. Nėra? Paskyrą kurkite kompiuteryje, telefoną pasidėję šalia.
+      Telefonas savo ekrano nenuskenuoja. Paskyrą kurdami kompiuteryje, telefoną pasidėkite šalia.
     warning: Kodo niekam nesakykite ir nepersiųskite.
   - title: Sutikite su sąlygomis
     kind: do
