@@ -108,7 +108,7 @@ steps:
     kind: do
     away: true
     text: |
-      Under the answer, press the two sheets. Go to your email or message. Hold a finger in the field and choose **Paste** (computer: Ctrl and V; Mac: Cmd and V). Delete AI's lines before and after the text.
+      Under the answer, press the two sheets. Go to your email or message. Hold a finger in the field and choose **Paste**. Computer: Ctrl and V (Mac: Cmd and V). Delete AI's lines before and after the text.
 
       Fill in the client's name and anything in [square brackets]. Read it once more and send it.
     image:

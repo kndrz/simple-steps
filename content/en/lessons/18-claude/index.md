@@ -20,7 +20,7 @@
 #   corner of the chat window and "Stop"; in the phone app the sound wave symbol next to the microphone;
 #   spoken language under Settings > Capabilities > Voice; the help page lists the voice languages:
 #   https://support.claude.com/en/articles/11101966-use-voice-mode
-#   Translating: if your language is not on that list (Lithuanian is not), say so first in step 4's text
+#   Translating: if your language is not on that list, say so first in step 4's text
 #   and promise no spoken answer in it; also in the short version's third line.
 # - Photos: "+" in the lower left corner of the chat box, "Add files or photos"; phone app: "+", then
 #   "Camera", "Photos" or "Files": https://support.claude.com/en/articles/8241126-upload-files-to-claude
