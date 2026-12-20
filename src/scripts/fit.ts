@@ -169,10 +169,10 @@ export function initFit() {
    */
   const cutBy = (block: HTMLElement) => {
     const edge = keysTop();
-    const controls = block.matches('[data-did-it]') ? [block] : [...block.querySelectorAll<HTMLElement>(CONTROLS)];
+    // The tick's row, or a block that is itself a key (the Open key), is measured whole.
+    const controls = block.matches(`[data-did-it], ${CONTROLS}`) ? [block] : [...block.querySelectorAll<HTMLElement>(CONTROLS)];
     const spans = controls
-      // A link over two lines, line by line: the edge may fall between its lines.
-      .flatMap((control) => [...control.getClientRects()])
+      .map((control) => control.getBoundingClientRect())
       .filter((box) => box.height > 0)
       .map((box) => [box.top + window.scrollY, box.bottom + window.scrollY] as const);
     // Half a pixel either way: a control that only touches the edge is not cut.
