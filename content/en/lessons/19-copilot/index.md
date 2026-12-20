@@ -14,8 +14,8 @@
 #   Its FAQ says "Microsoft Copilot is free with a signed-in Microsoft account", while the help page above
 #   still says sign-in isn't required. Maybe an effect of a data-centre address: check on a real phone
 #   at home (capture/manual/ai-providers.md). Steps 1 and 2 name these buttons; nothing else relies on it.
-#   Its sign-in link opens login.microsoftonline.com (lt-LT: "Neturite paskyros? Susikurkite!", "Tolyn"), not the
-#   login.live.com page of the step 2 picture.
+#   Its sign-in link opens login.microsoftonline.com ("No account? Create one!", "Next"); the step 2
+#   picture is that page, reached through copilot.com's own key (capture/19-copilot.ts, 2026-12-20).
 # - Cookie strip (step 1 text): copilot.com shows Microsoft's strip "Accept" / "Reject" / "Manage cookies"
 #   (Chromium without an account, en-GB and lt-LT, checked 2026-12-19).
 # - A new Copilot app for web, desktop and phones since 2026-08-18. Its controls: Settings >
@@ -46,7 +46,7 @@
 # see the screen, say what the button does and keep the English name next to it.
 id: 19-copilot
 status: published
-translatedFrom: {lang: lt, source: "a095e721790e"}
+translatedFrom: {lang: lt, source: "5d86e3085327"}
 countryChecked: [step 3 warning]
 unverified: the sign-in button, the menu of the plus sign and where the settings sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
@@ -61,8 +61,8 @@ teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
 reviewed: 2026-12-14
 short:
-  - Copilot is an AI app from the company Microsoft. Asking by typing is free. Press **Open copilot.com** below.
-  - It answers without signing in. A free Microsoft account saves your chats and adds voice.
+  - Copilot is an AI app from the company Microsoft. Asking by typing is free. Press **Open copilot.com** below. A strip about cookies? Press **Reject**.
+  - It may answer without signing in, or ask you to sign in first. A free Microsoft account saves your chats and adds voice.
   - Ask in plain words. Type, speak (the voice button) or add a photo (the plus sign).
   - Microsoft says that chats in the new Copilot app do not train its AI models. Even so, switch off **Saved memories** and **Allow ads personalization**.
   - Never type passwords, card numbers or ID numbers. Copilot has no temporary chat. For a private question, ask without signing in.
@@ -95,10 +95,10 @@ steps:
     text: |
       Press **Sign in**. On a phone, **Sign in** may be the round button at the top right.
 
-      Microsoft's sign-in page opens. Type the email address you use for Windows or Outlook. No account? Press **Create an account**.
+      Microsoft's page **Sign in** opens. Type the email address you use for Windows or Outlook, then press **Next**. No account? Press **Create one!**
     image:
       src: third-party/en/19-copilot/2.webp
-      alt: Microsoft's sign-in page. The field for an email address is circled. Under the Next button, an arrow points at the line Create an account.
+      alt: Microsoft's page Sign in. The field for an email address is circled. Under it, an arrow points at the link Create one!
       credit: Microsoft is a trademark of the Microsoft group of companies.
     tip: 'A free Microsoft account saves your chats and adds voice and longer conversations. Without signing in, Copilot can answer simple questions, but nothing is saved. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that offer.'
   - title: Ask your first question
@@ -149,18 +149,19 @@ steps:
     tip: |
       **Saved memories** are the details Copilot keeps about you. **Allow ads personalization** lets ads use your chats. There is no training switch: Microsoft says chats in the new Copilot app do not train its AI models. **Settings** is the line with a gear.
 
+      Want to delete what is already saved too? That is up to you: press **Manage**, then **Delete all memories**. It cannot be undone.
+
       No **Personalization**? Then your Copilot is the older one: open **Privacy** in the profile menu. There, switch off **Training on conversation activity** and **Training on voice conversations**.
-    warning: 'Switching off does not delete what is saved: press **Manage**, then **Delete all memories**.'
   - title: For private matters, ask without signing in
     kind: do
     text: |
-      On a phone, first open the menu at the top left. Press your name (1), then the line for signing out (2): an arrow leaving a door. Your chats stay in your account.
+      On a phone, first open the menu at the top left. Press your name (1), then the line for signing out (2): an arrow leaving a door.
 
-      Then ask: nothing is saved to an account.
+      Then ask: nothing is saved to an account. It wants you to sign in first? Skip this step.
     image:
       src: media/shared/copilot/sign-out.svg
       alt: The Copilot page. The number 1 marks your name at the bottom of the side menu. The number 2 marks the line for signing out in the small menu, an arrow leaving a door; it is circled.
-    tip: Copilot has no temporary chat, so the closest thing is to ask without signing in. Then Copilot does not adapt its answers to you either. It may ask you to sign in after a few questions. You can stop there. Or sign in, ask, and delete the chat afterwards.
+    tip: Your chats stay in your account. Copilot has no temporary chat, so the closest thing is to ask without signing in. Then Copilot does not adapt its answers to you either. It may ask you to sign in after a few questions. You can stop there. Or sign in, ask, and delete the chat afterwards.
     warning: Signed out is not secret. Do not type passwords or codes here either.
   - title: Delete chats you no longer need
     kind: do
