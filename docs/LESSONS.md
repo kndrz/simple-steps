@@ -797,9 +797,10 @@ country:
   word the source's text. A place that holds a fact of this country again goes under its own
   `country:` too; one made general does not.
 - **A feature this country does not have yet** (an AI button some browsers show only in some
-  countries): the first step that needs it says so in sight, in a `step <n> warning` listed under
-  `country:`, and names **Skip this step** (review round clear-r2). Said only in a tip, the
-  learner looks for a button that is not there.
+  countries): the first step that needs it says so in sight, in general words that hold in every
+  country, and names **Skip this step** ("No AI button yet? Press **Skip this step**."); which
+  country lacks it is a fact for the step's tip, listed under `country:` (review rounds clear-r2
+  and its outside review). Said only in a tip, the learner looks for a button that is not there.
 - **A link to a site of one country** (a national domain, a government site) stops a published
   lesson outside a place listed under `country:`.
 - The list is for people and tools: the fork test rewrites exactly these places of its Spanish

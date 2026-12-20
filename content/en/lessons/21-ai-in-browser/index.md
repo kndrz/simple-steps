@@ -24,8 +24,8 @@
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: "fb3747b3d6dd"}
-countryChecked: [step 1 tip, step 2 warning]
+translatedFrom: {lang: lt, source: "1c57dfaa1541"}
+countryChecked: [step 1 tip, step 2 tip]
 order: 21
 group: safe
 reviewed: 2026-12-14
@@ -55,7 +55,7 @@ explain:
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   step 1 tip: which built-in AI is offered in the country today, with its source
-  step 2 warning: what to do where the built-in AI is not offered yet (here in general words)
+  step 2 tip: where the built-in AI is not offered yet (here in general words)
 steps:
   - title: Where AI sits in a browser
     kind: read
@@ -73,14 +73,14 @@ steps:
     kind: do
     open: {url: https://en.wikipedia.org, name: Wikipedia}
     text: |
-      Press **Open en.wikipedia.org**: Wikipedia opens in a new tab. Open any article there and press the AI button.
+      Press **Open en.wikipedia.org**: Wikipedia opens in a new tab. Open an article and press the AI button.
 
       In the panel, write **What is this page about? Answer in five sentences.** Press the arrow.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: The browser with an article on the left and the AI panel on the right. A question is typed in the field at the bottom of the panel. The round button with an arrow is circled.
-    tip: 'Is your bank or email open in another tab? Close it first: Copilot can also see your other tabs. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it. AI is sometimes wrong, so when it matters, read the page yourself. The AI asks you to sign in and you have no account? Press **Skip this step**.'
-    warning: No AI button in your browser yet? Press **Skip this step**.
+    tip: 'Some countries do not have the AI button yet. Copilot can also see your other tabs. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it. AI is sometimes wrong, so when it matters, read the page yourself. The AI asks you to sign in and you have no account? Press **Skip this step**.'
+    warning: Bank or email open in another tab? Close it first. No AI button yet? Press **Skip this step**.
   - title: What it can see
     kind: read
     text: |
@@ -160,7 +160,7 @@ steps:
       - In Chrome, open **AI innovations** (2), then **Gemini in Chrome**. Switch off **Share current tab by default** (3).
     image:
       src: media/shared/browser/ai-off.svg
-      alt: The settings page of a browser. 1 is the three dots at the top right. 2 is the chosen line of the menu on the left. 3 is the first of three switches on the right, off and circled.
+      alt: The settings page of a browser. 1 is the three dots at the top right. 2 is the chosen line of the menu on the left. 3 is the first of three switches on the right, still on and circled.
     tip: With the switch off, Copilot no longer reads your pages. In Chrome you can also hide the button there. You can switch it all on again later. These names change often. Look for a line with the word AI, or with the name of the AI, in it. There is none? Then there is nothing to switch off.
   - title: AI extensions from other companies
     kind: read
