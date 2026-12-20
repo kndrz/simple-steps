@@ -22,9 +22,12 @@
  *   each part of "Try it" (the task, the look-alike screen with its drawn keys, our panel): one that
  *   would peek out from under the keys moves down, whole, just below their top edge (the main key,
  *   "I did it, next", ticks too). One wholly under the keys that runs out of the window moves down
- *   out of it, whole. Links inside the text stay where they are (the text reads on).
+ *   out of it, whole. A link inside the text that the keys would cut: the picture above the text
+ *   gives way when it may, else the text moves down until that line waits whole under them.
  *   On a phone the look-alike screen places its own parts instead (src/scripts/try-it.ts, `is-placed`):
  *   what the task asks to press in view, the parts under the keys unseen until the page moves.
+ * - Any screen: the step fits itself again when the window changes (a small change of height once
+ *   it settles, with the page at its top) and when the text size changes.
  */
 import { type Crop, windowAround } from '../lib/crop';
 import { LAYOUT_CHANGED } from './come-back';
@@ -287,11 +290,22 @@ export function initFit() {
   document.addEventListener(LAYOUT_CHANGED, refit);
   let width = window.innerWidth;
   let height = window.innerHeight;
-  window.addEventListener('resize', () => {
-    // Phones change the height while the address bar slides; refit only on a real change.
-    if (Math.abs(window.innerWidth - width) < 1 && Math.abs(window.innerHeight - height) < 60) return;
+  let settle = 0;
+  const again = () => {
     width = window.innerWidth;
     height = window.innerHeight;
     refit();
+  };
+  window.addEventListener('resize', () => {
+    window.clearTimeout(settle);
+    if (Math.abs(window.innerWidth - width) >= 1 || Math.abs(window.innerHeight - height) >= 60) return again();
+    if (Math.abs(window.innerHeight - height) < 1) return;
+    // A small change of height (a window made a little lower, a browser's bar shown or hidden; the
+    // outside review of look round 3: 800 → 844px left half the Open key under the keys): once it
+    // settles, with the page at its top. While a phone's address bar slides away the page is
+    // scrolled: nothing moves under the finger, and back at the top the bar is back too.
+    settle = window.setTimeout(() => {
+      if (window.scrollY < 1) again();
+    }, 150);
   });
 }
