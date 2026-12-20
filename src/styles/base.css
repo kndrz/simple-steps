@@ -382,7 +382,9 @@ main {
   max-width: 100%; /* never wider than its row: with very big text a long word breaks instead */
   overflow-wrap: anywhere;
   margin: 0 0 var(--edge);
-  padding: 0.55rem 1.4rem;
+  /* The sides never more than 8% of the screen: text twice as big on a 320px phone left a key's
+     words 80px and broke "Tęsti" in two (from 350px up at the usual text size: 1.4rem, as ever). */
+  padding: 0.55rem min(1.4rem, 8vw);
   border: var(--bw) solid var(--_line);
   border-radius: var(--r-2);
   box-shadow: 0 var(--edge) 0 var(--_line);
