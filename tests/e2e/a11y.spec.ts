@@ -424,6 +424,87 @@ test('text twice as big: nothing is cut off or scrolls sideways', async ({ page 
   }
 });
 
+/**
+ * The text size doubled (the browser's text size, not its zoom) on a phone, a tablet and a laptop:
+ * layouts with columns (footer, legal pages, a lesson's first page) give up their columns before
+ * the words lose room (review of look round 2: Privacy over Terms at 768px, the legal side column
+ * one letter wide at 1280px, a lesson name on Progress cut by its list's edge at 320px).
+ */
+test('text twice as big at 320 to 1280px: nothing cut off, nothing past the page, no two links over each other', async ({ page }, info) => {
+  test.skip(info.project.name === 'phone', 'the sizes are set here');
+  const at = (p: string) => (pages.includes(p) ? [p] : []);
+  const others = config.locales.filter((l: string) => l !== config.defaultLocale).map((l: string) => `${l}/`);
+  const paths = [
+    '',
+    ...others,
+    'progress/',
+    'card/',
+    'privacy/',
+    ...at('imprint/'),
+    guideUrl,
+    ...(learnFirst ? [learnFirst] : []),
+    `${guideUrl}done/`,
+  ];
+  test.setTimeout(60_000 + paths.length * 5 * 4_000);
+  const wrong: string[] = [];
+  for (const width of [320, 360, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of paths) {
+      await page.goto(path);
+      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      const found = await page.evaluate(() => {
+        const out: string[] = [];
+        const edge = document.documentElement.clientWidth + 1;
+        if (document.documentElement.scrollWidth > edge) out.push(`the page is ${document.documentElement.scrollWidth}px wide`);
+        const name = (el: Element) => `${el.tagName.toLowerCase()} "${(el.textContent ?? '').trim().slice(0, 24)}"`;
+        const shown = (el: Element) => el.getClientRects().length > 0;
+        for (const el of [...document.querySelectorAll<HTMLElement>('main :is(h1, h2, h3, p, li, a), footer :is(p, li, a)')].filter(
+          shown,
+        )) {
+          if (el.getBoundingClientRect().right > edge) out.push(`${name(el)} runs past the page`);
+          // A word longer than its line sticks out of its own box (a step more and a box clips it).
+          if (el.tagName !== 'A' && (el.clientWidth > 1 || el.clientHeight > 1) && el.scrollWidth > el.clientWidth + 1)
+            out.push(`${name(el)}: its words stick out of it`);
+          // Its words cut by a box around it that hides what sticks out.
+          let box: HTMLElement | null = el.parentElement;
+          while (
+            box &&
+            box !== document.body &&
+            getComputedStyle(box).overflowX === 'visible' &&
+            getComputedStyle(box).overflowY === 'visible'
+          )
+            box = box.parentElement;
+          if (!box || box === document.body) continue;
+          const room = box.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          if (
+            [...range.getClientRects()].some(
+              (r) => r.width > 0 && (r.right > room.right + 1 || r.left < room.left - 1 || r.bottom > room.bottom + 1),
+            )
+          )
+            out.push(`${name(el)} cut off by ${name(box)}`);
+        }
+        const links = [...document.querySelectorAll('main a, footer a')].filter(shown);
+        for (const [i, a] of links.entries())
+          for (const b of links.slice(i + 1)) {
+            if (a.contains(b) || b.contains(a)) continue;
+            const over = [...a.getClientRects()].some((x) =>
+              [...b.getClientRects()].some(
+                (y) =>
+                  Math.min(x.right, y.right) - Math.max(x.left, y.left) > 2 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 2,
+              ),
+            );
+            if (over) out.push(`${name(a)} over ${name(b)}`);
+          }
+        return [...new Set(out)];
+      });
+      wrong.push(...found.map((w) => `/${path} at ${width}px: ${w}`));
+    }
+  }
+  expect(wrong).toEqual([]);
+});
+
 test('text twice as big: the open explanation and "Show me how" are not cut off', async ({ page }, info) => {
   test.skip(!explain.cover && !wayBack, 'no lesson of this site has an explanation or a way back');
   const phone = info.project.name === 'phone';
