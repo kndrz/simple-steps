@@ -4,6 +4,7 @@
  * Pure functions: the caller says how to look at files, so tests need no disk.
  */
 import { unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
+import { SITE_SCREENS } from './links.ts';
 import { hostOf, openLabel, openLink, openProblems } from './open-link.ts';
 import type { Practice } from './practice';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
@@ -683,6 +684,13 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
       if (!ctx.lessonExists(lang, lessonId)) add('error', 'link', where, `${target}: there is no lesson "${lessonId}"`);
       return;
     }
+    const screen = target.match(/^tab:([a-z0-9-]+)$/)?.[1];
+    if (screen) {
+      if (!(SITE_SCREENS as readonly string[]).includes(screen)) {
+        add('error', 'link', where, `${target}: tab: opens one of the site's own screens in a new tab: ${SITE_SCREENS.join(', ')}`);
+      }
+      return;
+    }
     const pageSlug = target.match(/^page:([a-z0-9-]+)$/)?.[1];
     if (pageSlug) {
       if (!ctx.pageExists(lang, pageSlug)) add('error', 'link', where, `${target}: there is no page "${pageSlug}"`);
@@ -692,7 +700,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
       'error',
       'link',
       where,
-      `${target}: link to the site's own lessons as lesson:<id> (or lesson:<id>/<step>) and pages as page:<slug>, so the link works in every fork and language`,
+      `${target}: link to the site's own lessons as lesson:<id> (or lesson:<id>/<step>), pages as page:<slug> and its screens in a new tab as tab:<screen>, so the link works in every fork and language`,
     );
   };
 

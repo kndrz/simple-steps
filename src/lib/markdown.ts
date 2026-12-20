@@ -13,6 +13,7 @@
  */
 import { Marked, type Tokens } from 'marked';
 import { type EmailWords, emailCopyHtml, emailHintHtml, isEmailAddress } from './email-copy';
+import { NEW_TAB_TITLE } from './links';
 import { escapeHtml } from './template';
 
 /** A link that leaves this website: a whole web address. The site's own links are paths (/lt/…). */
@@ -46,10 +47,14 @@ export function createMarkdown(newTab: string, email: EmailWords): Marked {
         // The address is shown whole, whatever the link's words: it is what people copy.
         const address = token.href.replace(/^mailto:/i, '');
         if (address !== token.href && isEmailAddress(address)) return emailCopyHtml(address, email);
-        if (!OUTSIDE_LINK.test(token.href) || !URL.canParse(token.href)) return false;
         const text = token.tokens ? this.parser.parseInline(token.tokens) : escapeHtml(token.text);
-        const title = token.title ? ` title="${escapeHtml(token.title)}"` : '';
         const hint = `<span class="visually-hidden"> ${escapeHtml(newTab)}</span>`;
+        // One of the site's own screens in a new tab (`tab:progress`, src/lib/links.ts): the lesson keeps its tab.
+        if (token.title === NEW_TAB_TITLE && token.href.startsWith('/')) {
+          return `<a href="${escapeHtml(token.href)}" target="_blank" rel="noopener">${text}${NEW_TAB_ICON}${hint}</a>`;
+        }
+        if (!OUTSIDE_LINK.test(token.href) || !URL.canParse(token.href)) return false;
+        const title = token.title ? ` title="${escapeHtml(token.title)}"` : '';
         return `<a href="${escapeHtml(new URL(token.href).href)}"${title} target="_blank" rel="noopener">${text}${NEW_TAB_ICON}${hint}</a>`;
       },
       /**

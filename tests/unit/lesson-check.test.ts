@@ -131,6 +131,7 @@ describe('lesson checks', () => {
     ['TODO left in', lesson({ summary: 'TODO write this' }), 'todo'],
     ['link to a lesson that does not exist', lesson({}, { text: 'See [this](lesson:09-nope).' }), 'link'],
     ['link to a page that does not exist', lesson({}, { text: 'See [this](page:nope).' }), 'link'],
+    ['tab: link to a screen the site does not have', lesson({}, { text: 'Open [this](tab:nope).' }), 'link'],
     ['site-relative link (breaks in forks)', lesson({}, { text: 'See [this](/en/lessons/02-y/).' }), 'link'],
     ['relative link', lesson({}, { text: 'See [this](../02-y/).' }), 'link'],
     [
@@ -293,9 +294,9 @@ describe('lesson checks', () => {
     expect(() => lesson({ recipe: 'tutorial' })).toThrow(/recipe: one of how-to, stay-safe, understand, app-tour/);
   });
 
-  it('accepts web, mail, phone, lesson:, lesson:<id>/<step>, page: and placeholder links', () => {
+  it('accepts web, mail, phone, lesson:, lesson:<id>/<step>, page:, tab: and placeholder links', () => {
     const text =
-      '[a](https://x.org) [b](mailto:a@b.c) [c](tel:+1) [d](lesson:02-y) [e](lesson:02-y/3) [f](page:privacy) [g]({{site.url}}/x) [h](#top)';
+      '[a](https://x.org) [b](mailto:a@b.c) [c](tel:+1) [d](lesson:02-y) [e](lesson:02-y/3) [f](page:privacy) [g]({{site.url}}/x) [h](#top) [i](tab:progress)';
     expect(rules(lesson({}, { text }))).toEqual([]);
   });
 

@@ -148,7 +148,9 @@ steps:
 - **Videos** need `captions:` (WebVTT) and a `poster:`.
 - **Links to other lessons or pages:** `[the passwords lesson](lesson:03-passwords)`,
   `[step 3](lesson:03-passwords/3)`, `[privacy](page:privacy)`. Never `/lessons/…` or `/en/lessons/…`:
-  that breaks in forks and other languages.
+  that breaks in forks and other languages. A step that sends the learner to one of the site's own
+  screens while they still need the lesson opens it in a new tab: `[**My progress**](tab:progress)`
+  (`SITE_SCREENS` in src/lib/links.ts), so the lesson keeps its own tab, as with an Open key.
 - **Placeholders** from the config: `{{site.name}}`, `{{operator.email}}` … ([TRANSLATING.md](TRANSLATING.md#placeholders)).
 - **Plain language:** one action per step, sentences under ~20 words, the button word in **bold**
   exactly as on screen ([TRANSLATING.md](TRANSLATING.md#writing-for-beginners-of-any-age)).
