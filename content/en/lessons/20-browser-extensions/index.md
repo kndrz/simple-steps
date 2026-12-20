@@ -3,6 +3,9 @@
 # - Steps and button names (Add to Chrome, Add extension, Extensions, Remove from Chrome, Remove):
 #   https://support.google.com/chrome_webstore/answer/2664769 and https://support.google.com/chrome_webstore/answer/1050673
 # - Step 5: the sort words ("Sort by", "Lowest to highest rating") are from the live reviews page, 2026-12-18.
+# - Checked again 2026-12-20: "Add to Chrome", "… ratings", "Sort by", "Lowest to highest rating" and "Reject all" on the
+#   live pages; "Add extension" on the help page above; Edge's "Extensions" and "Get Extensions for Microsoft Edge"
+#   (step 3 tip) on Microsoft's help page above; the other names in Chromium's string files.
 # - Step 5: the help page calls the way to the reviews "Reviews", but on the store's own page it is the line
 #   under the stars, "… ratings" (seen on the real page 2026-12-15); the lesson uses the word on the screen.
 # - "Read and change all your data on all websites" is how Chrome itself words the widest permission
@@ -31,10 +34,10 @@
 # pages above exist in most languages (add ?hl=<code> to the address). This lesson has no country facts.
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: "c21ce2a575cc", practice: "3adf09dad9d6"}
+translatedFrom: {lang: lt, source: "e4441b8f9a49", practice: "3adf09dad9d6"}
 order: 20
 group: internet
-reviewed: 2026-12-14
+reviewed: 2026-12-20
 title: "Browser extensions: add one safely"
 summary: Small extra programs for your browser. What they can see, how to check one before you add it, and how to remove it.
 minutes: 15
@@ -84,7 +87,7 @@ steps:
     text: |
       Press **Open chromewebstore.google.com**: the Chrome Web Store opens in a new tab. A window about cookies? Press **Reject all**.
 
-      You use Edge? Look around this store too, but only read steps 6 to 8: their buttons are Chrome's. Never add extensions from an advert or an email.
+      You use Edge? Here you only look: do not press “Get”. Never add extensions from an advert or an email.
     image:
       src: third-party/en/20-browser-extensions/3.webp
       alt: A browser bar with the address chromewebstore.google.com, circled. Under it is the front page of the Chrome Web Store.
@@ -96,14 +99,14 @@ steps:
   - title: Look at who made it
     kind: do
     text: |
-      Press any extension, for example Google Translate. On its page, under the name, you see who offers it.
+      Press any extension. On its page, under the name, you see who offers it.
 
       The maker should be a company you know, not a name nobody knows. A tick badge next to the maker means that Google has checked who the maker is.
     image:
       src: third-party/en/20-browser-extensions/4.webp
       alt: The page of the extension Google Translate in the store. Under its name, an arrow points at the maker's name, Google, with a small tick badge. It is circled.
       credit: Chrome is a trademark of Google LLC.
-    tip: "The surest way to the real one: open the company's own website and follow its link to the store."
+    tip: "The picture shows Google Translate: to find it, search the store for **translate**. The surest way to the real one: open the company's own website and follow its link to the store."
   - title: Read what people write
     kind: do
     text: |
@@ -113,18 +116,20 @@ steps:
     image:
       src: third-party/en/20-browser-extensions/5.webp
       alt: The same page of the extension. The line with the stars, the number of users and the year of the latest update is circled. An arrow points at the link “ratings” under the stars.
+      marked: [ratings]
       credit: Chrome is a trademark of Google LLC.
     tip: The stars are only a start. The worst reviews show what people complain about. Be careful when all the reviews are short, alike and written within a few days. Reviews can be bought. One of the fake AI extensions had a badge from the store.
     warning: Many users and a badge are good signs, not proof.
   - title: Read what it asks for
     kind: do
     text: |
-      In Edge, only read this step. Press **Add to Chrome**. A small window lists what the extension will be able to do.
+      In Edge, only read this step. Press **Add to Chrome**. A window lists what the extension will be able to do.
 
-      The widest permission is **Read and change all your data on all websites** (1): the extension sees everything. Too much, or not sure? Press **Cancel** (2): nothing is added.
+      The widest permission is **Read and change all your data on all websites** (1): the extension sees everything. Too much, or not sure? Press **Cancel** (2), the light key: nothing is added.
     image:
       src: media/shared/browser/extension-asks.svg
       alt: A small window with the name of the extension, two lines that each start with an eye, and two keys under them. 1 is the two lines, circled. 2 is the light key, circled.
+      marked: [Read and change all your data on all websites, Cancel]
     explain:
       diagram: compare
       left: {parts: [someone, {show: key, look: amber}], mark: tick}
@@ -148,6 +153,7 @@ steps:
     image:
       src: media/shared/browser/extension-pin.svg
       alt: The puzzle button at the top right, marked 1. In the list under it, the pin next to the first extension is circled and marked 2.
+      marked: [Extensions]
     tip: Now the extension has its own button next to the address bar. Press it when you need the extension.
   - title: Remove an extension
     kind: do
@@ -160,6 +166,7 @@ steps:
     image:
       src: media/shared/browser/extension-remove.svg
       alt: The list of extensions. The three dots next to the first one are marked 1. In the menu that opened, the line with a bin is circled and marked 2.
+      marked: [Remove from Chrome]
     tip: Look through this list twice a year. Remove everything you do not use or do not remember adding.
   - title: Signs that something is wrong
     kind: spot

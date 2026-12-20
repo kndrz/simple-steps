@@ -7,7 +7,11 @@
 #   (gyvas puslapis 2026-12-18 ir 4–5 žingsnių paveikslėliai); pamokoje – ekrano žodis. 5 žingsnio rūšiavimo
 #   žodžiai („Rūšiuoti pagal“, „Nuo mažiausio iki didžiausio įvertinimo“) – iš gyvo atsiliepimų puslapio 2026-12-18.
 # - 5 žingsnis: pagalbos puslapis nuorodą į atsiliepimus vadina „Atsiliepimai“, bet pačiame parduotuvės puslapyje
-#   ji yra eilutė po žvaigždutėmis „… įvertinimai“ (matyta tikrame puslapyje 2026-12-15); pamokoje – ekrano žodis.
+#   ji yra eilutė po žvaigždutėmis „… įvertinimai“ (matyta tikrame puslapyje 2026-12-15). 2026-12-20 gyvas puslapis
+#   rodė „44,9 tūkst. įvertinimas“: žodžio forma keičiasi su skaičiumi, todėl pamokoje nuoroda aprašyta, ne paryškinta.
+# - Vėl patikrinta 2026-12-20: „Prid. į „Chrome““, „Rūšiuoti pagal“, „Nuo mažiausio iki didžiausio įvertinimo“,
+#   „Atmesti viską“ – gyvuose puslapiuose; „Pridėti plėtinį“, „Pašalinti iš „Chrome““ – pagalbos puslapyje aukščiau;
+#   „Edge“ mygtukas „Plėtiniai“ – „Microsoft“ lietuviškame (mašinos išverstame) pagalbos puslapyje; kiti – „Chromium“ kode.
 # - „Skaityti ir keisti visus jūsų duomenis visose svetainėse“, „Atšaukti“ – pačios „Chrome“ lietuviški žodžiai
 #   („Chromium“ kodas: chrome/app/resources/generated_resources_lt.xtb, ui/strings/translations/ui_strings_lt.xtb).
 # - Parduotuvės ženkleliai („Pripažintas leidėjas“ – tapatybė patvirtinta; „Redaktoriaus pasirinkimas“), kurių
@@ -35,7 +39,7 @@ id: 20-browser-extensions
 status: published
 order: 20
 group: internet
-reviewed: 2026-12-14
+reviewed: 2026-12-20
 title: "Naršyklės plėtiniai: kaip įsidiegti saugiai"
 summary: Mažos papildomos programos naršyklei. Ką jos mato, kaip plėtinį patikrinti prieš diegiant ir kaip jį pašalinti.
 minutes: 15
@@ -85,7 +89,7 @@ steps:
     text: |
       Paspauskite **Atidaryti chromewebstore.google.com**: „Chrome“ internetinė parduotuvė atsivers naujame skirtuke. Langas apie slapukus? Paspauskite **Atmesti viską**.
 
-      Naudojate „Edge“? Apžiūrėkite ir ją, bet 6–8 žingsnius tik skaitykite: juose – „Chrome“ mygtukai. Nediekite plėtinių iš reklamų ar laiškų.
+      Naudojate „Edge“? Čia tik žiūrėkite, diegimo mygtukų nespauskite. Nediekite plėtinių iš reklamų ar laiškų.
     image:
       src: third-party/lt/20-browser-extensions/3.webp
       alt: Naršyklės adreso eilutė su adresu chromewebstore.google.com, ji apibrėžta. Po ja – „Chrome“ internetinės parduotuvės pradžios puslapis.
@@ -97,35 +101,37 @@ steps:
   - title: Pažiūrėkite, kas jį sukūrė
     kind: do
     text: |
-      Paspauskite bet kurį plėtinį, pavyzdžiui, „Google“ vertėją. Jo puslapyje po pavadinimu parašyta, kas jį siūlo.
+      Paspauskite bet kurį plėtinį. Jo puslapyje po pavadinimu parašyta, kas jį siūlo.
 
       Kūrėjas turi būti įmonė, kurią žinote, o ne niekam nežinomas vardas. Ženklelis su varnele šalia kūrėjo reiškia, kad „Google“ patikrino jo tapatybę.
     image:
       src: third-party/lt/20-browser-extensions/4.webp
       alt: Plėtinio „„Google“ vertėjas“ puslapis parduotuvėje. Po pavadinimu rodyklė rodo į apibrėžtą kūrėjo vardą „Google“ su mažu ženkleliu su varnele.
       credit: Chrome yra Google LLC prekių ženklas.
-    tip: 'Patikimiausias kelias iki tikrojo plėtinio: atidarykite pačios įmonės svetainę ir spauskite jos nuorodą į parduotuvę.'
+    tip: 'Paveikslėlyje – „Google“ vertėjas: jį rasite parduotuvės paieškoje parašę **Google vertėjas**. Patikimiausias kelias iki tikrojo plėtinio: atidarykite pačios įmonės svetainę ir spauskite jos nuorodą į parduotuvę.'
   - title: Paskaitykite, ką rašo žmonės
     kind: do
     text: |
-      Pažiūrėkite į žvaigždutes ir naudotojų skaičių. Paspauskite eilutę, kuri baigiasi žodžiu **įvertinimai**.
+      Pažiūrėkite į žvaigždutes ir naudotojų skaičių. Po jomis paspauskite mėlyną įvertinimų skaičių.
 
       Prie **Rūšiuoti pagal** pasirinkite **Nuo mažiausio iki didžiausio įvertinimo**. Perskaitykite kelis blogiausius atsiliepimus.
     image:
       src: third-party/lt/20-browser-extensions/5.webp
       alt: Tas pats plėtinio puslapis. Apibrėžta eilutė su žvaigždutėmis, naudotojų skaičiumi ir paskutinio atnaujinimo metais. Rodyklė rodo į nuorodą „įvertinimai“ po žvaigždutėmis.
+      marked: [įvertinimų skaičių]
       credit: Chrome yra Google LLC prekių ženklas.
     tip: 'Žvaigždutės – tik pradžia: blogiausi atsiliepimai parodo, už ką plėtinį peikia. Būkite atsargūs, jei visi atsiliepimai trumpi, vienodi ir parašyti per kelias dienas. Atsiliepimus galima nupirkti. Vienas iš netikrų DI plėtinių turėjo parduotuvės ženklelį.'
     warning: Daug naudotojų ir ženklelis – geri požymiai, ne įrodymas.
   - title: Perskaitykite, ko jis prašo
     kind: do
     text: |
-      Naršyklėje „Edge“ tik perskaitykite. Paspauskite **Prid. į „Chrome“**. Mažame lange išvardyta, ką plėtinys galės daryti.
+      Naršyklėje „Edge“ tik perskaitykite. Paspauskite **Prid. į „Chrome“**. Lange išvardyta, ką plėtinys galės daryti.
 
-      Plačiausias leidimas – **Skaityti ir keisti visus jūsų duomenis visose svetainėse** (1): plėtinys matys viską. Prašo per daug ar abejojate? Spauskite **Atšaukti** (2): niekas nebus įdiegta.
+      Plačiausias leidimas – **Skaityti ir keisti visus jūsų duomenis visose svetainėse** (1): plėtinys matys viską. Per daug ar abejojate? Spauskite šviesų mygtuką **Atšaukti** (2): niekas nebus įdiegta.
     image:
       src: media/shared/browser/extension-asks.svg
       alt: Mažas langas su plėtinio pavadinimu, dviem eilutėmis, kurių kiekviena prasideda akimi, ir dviem mygtukais po jomis. 1 – apibrėžtos abi eilutės. 2 – apibrėžtas šviesus mygtukas.
+      marked: [Skaityti ir keisti visus jūsų duomenis visose svetainėse, Atšaukti]
     explain:
       diagram: compare
       left: {parts: [someone, {show: key, look: amber}], mark: tick}
@@ -148,6 +154,7 @@ steps:
     image:
       src: media/shared/browser/extension-pin.svg
       alt: Mygtukas su dėlionės detale viršuje dešinėje pažymėtas skaičiumi 1. Po juo atsidariusiame sąraše smeigtukas šalia pirmojo plėtinio apibrėžtas ir pažymėtas skaičiumi 2.
+      marked: [Plėtiniai]
     tip: Dabar plėtinio mygtukas lieka šalia adreso eilutės. Spauskite jį, kai plėtinio prireiks.
   - title: Pašalinkite plėtinį
     kind: do
@@ -160,6 +167,7 @@ steps:
     image:
       src: media/shared/browser/extension-remove.svg
       alt: Plėtinių sąrašas. Trys taškai šalia pirmojo plėtinio pažymėti skaičiumi 1. Atsidariusiame meniu eilutė su šiukšliadėže apibrėžta ir pažymėta skaičiumi 2.
+      marked: [Pašalinti iš „Chrome“]
     tip: Šį sąrašą peržiūrėkite du kartus per metus. Pašalinkite viską, ko nenaudojate arba neprisimenate įdiegę.
   - title: Ženklai, kad kažkas negerai
     kind: spot
