@@ -2,6 +2,7 @@
  * The dev/CI image (Containerfile) agrees with package.json and .nvmrc, and CI builds and checks
  * inside it. A Dependabot bump of only one side fails here instead of drifting quietly.
  */
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -63,11 +64,44 @@ describe('dev/CI image', () => {
     expect(build.some((s) => s.run === 'scripts/in-container.sh npm run build')).toBe(true);
   });
 
-  it('Dependabot proposes base image updates', () => {
-    const docker = parse(read('.github/dependabot.yml')).updates.find(
-      (u: { 'package-ecosystem': string }) => u['package-ecosystem'] === 'docker',
-    );
-    expect(docker.directories).toContain('/');
+  // Finding 18 of the 2026-12-20 review: REUSE and zizmor ran on the bare runner through pipx.
+  it('no check runs beside the image: no pip, pipx, uv or python step on the runner', () => {
+    for (const file of ['.github/workflows/ci.yml', '.github/workflows/deploy.yml']) {
+      for (const job of Object.values(parse(read(file)).jobs) as { steps?: Step[] }[]) {
+        for (const s of job.steps ?? []) expect(s.run ?? '', file).not.toMatch(/\b(pipx?|uvx?|python3?)\b/);
+      }
+    }
+  });
+
+  it('the Python tools of the gate are pinned with hashes and installed in the image', () => {
+    const requirements = read('scripts/python/requirements.txt');
+    const packages = [...requirements.matchAll(/^([a-z0-9][\w.-]*)==(\S+) \\$/gm)].map((m) => m[1]);
+    expect(packages).toEqual(expect.arrayContaining(['reuse', 'zizmor']));
+    // Every package line is pinned and has hashes (pip --require-hashes refuses anything else).
+    const blocks = requirements.split(/\n(?=[a-z0-9])/).filter((b) => /^[a-z0-9]/.test(b));
+    expect(blocks.length).toBe(packages.length);
+    for (const b of blocks) expect(b, b.split('\n')[0]).toMatch(/--hash=sha256:[0-9a-f]{64}/);
+    for (const name of ['reuse', 'zizmor']) {
+      expect(read('scripts/python/requirements.in')).toMatch(new RegExp(`^${name}==`, 'm'));
+    }
+    expect(containerfile).toMatch(/^COPY scripts\/python\/requirements\.txt /m);
+    expect(containerfile).toMatch(/pip install [^\n]*--require-hashes --only-binary=:all:/);
+    // A new lock builds a new image (its tag hashes the inputs).
+    expect(read('scripts/in-container.sh')).toMatch(/^\s*inputs=\(.*scripts\/python\/requirements\.txt.*\)$/m);
+    expect(pkg.scripts.gate).toMatch(/npm run check:licenses && npm run check:workflows/);
+    expect(pkg.scripts['check:licenses']).toBe('node scripts/python-tool.mjs reuse lint');
+    expect(pkg.scripts['check:workflows']).toMatch(/^node scripts\/python-tool\.mjs zizmor --offline /);
+  });
+
+  it('Dependabot proposes base image updates, and updates of the Python tools', () => {
+    const updates = parse(read('.github/dependabot.yml')).updates as {
+      'package-ecosystem': string;
+      directories?: string[];
+      directory?: string;
+    }[];
+    const docker = updates.find((u) => u['package-ecosystem'] === 'docker');
+    expect(docker?.directories).toContain('/');
+    expect(updates.find((u) => u['package-ecosystem'] === 'pip')?.directory).toBe('/scripts/python');
   });
 });
 
@@ -75,6 +109,15 @@ describe('dev/CI image', () => {
 describe.runIf(process.env.SIMPLE_STEPS_CONTAINER)('inside the image', () => {
   it('runs the Node major from .nvmrc', () => {
     expect(process.versions.node.split('.')[0]).toBe(nodeMajor);
+  });
+
+  it('has the Python tools of the gate at their pinned versions', () => {
+    const requirements = read('scripts/python/requirements.txt');
+    for (const tool of ['reuse', 'zizmor']) {
+      const pinned = requirements.match(new RegExp(`^${tool}==(\\S+)`, 'm'))?.[1];
+      const out = execFileSync(tool, ['--version'], { encoding: 'utf8' });
+      expect(out, tool).toContain(String(pinned));
+    }
   });
 
   it("uses the image's dependencies and has the browsers this Playwright expects", () => {

@@ -5,3 +5,4 @@
 !package-lock.json
 !.npmrc
 !scripts/container-link-deps.sh
+!scripts/python/requirements.txt

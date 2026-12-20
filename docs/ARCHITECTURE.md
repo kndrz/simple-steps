@@ -114,6 +114,7 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 | `check-dist.mjs` | `npm run check:dist` | The built site: no outside requests, CSP, no leaks, every email address with its Copy key, sitemap and robots |
 | `check-media.mjs` | `npm run check:media` | The size budget of pictures and clips |
 | `check-doc-links.mjs` | `npm run check:docs` | Relative links and anchors in every Markdown file; full addresses only in the pull request and issue templates |
+| `python-tool.mjs`, `python/` | `npm run check:licenses`, `npm run check:workflows` | The gate's two Python tools, installed in the image from `python/requirements.txt` (versions and hashes pinned): `reuse lint` (every file licensed, `REUSE.toml`) and `zizmor` (the workflows' security). On a bare machine without them they say they skipped |
 | `fork-test.mjs` | `npm run fork-test` | The fork test: runs the command blocks of [FORKING.md](FORKING.md) word for word in a fresh copy, then the fork's checks and builds (with and without Lithuanian, at a domain and under a path) and four browser tests of its untranslated screens (text twice as big, the smallest phone, lesson 0's pictures checked against the pages in the language they show, and no picture with another site's name) |
 | `devices-e2e.mjs` | `npm run devices-e2e` | Browser tests of steps per device and of Try it screens, on test lessons |
 | `sync-e2e.mjs` | `npm run sync-e2e` | Browser tests with the backend on (PocketBase and a fake mail server) |
@@ -279,7 +280,7 @@ routes (`lessons`, `levels`, `where`, `topics`, `start`, `who`) or language code
 | Every email address has its "Copy" key (no bare `mailto:` link, no address as plain text) | `check-dist`, browser tests (`email-copy.spec.ts`) |
 | Media within budget (pictures 120 KB, clips 2 MB / 30 s) | `check:media`, `lessons:check` |
 | Exact dependency versions, no install scripts in CI, `npm audit` | `package.json`, CI |
-| Licences machine-readable | `reuse lint` in CI |
+| Licences machine-readable | `reuse lint` in the gate (`check:licenses`, in the image) |
 | Every relative link and `#anchor` in the docs exists | `check:docs` in the gate |
 | Lessons ready for every language (same steps and pictures, no words of ours in a picture) | unit test ([LESSONS.md](LESSONS.md#translation-ready-checklist)) |
 

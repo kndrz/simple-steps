@@ -49,3 +49,15 @@ updates:
     groups:
       docker:
         patterns: ['*']
+  # The gate's Python tools (reuse, zizmor), installed in the image from scripts/python/requirements.txt
+  # (every package pinned with its hashes; requirements.in says how to write it again).
+  - package-ecosystem: pip
+    directory: /scripts/python
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      python-tools:
+        patterns: ['*']

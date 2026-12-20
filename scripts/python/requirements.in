@@ -1,0 +1,5 @@
+# Python tools the gate runs, inside the image (Containerfile): licences and workflow security.
+# Change a version here, then write requirements.txt again (every package pinned with its hashes):
+#   uv pip compile --generate-hashes --universal --python-version 3.12 scripts/python/requirements.in -o scripts/python/requirements.txt
+reuse==6.3.0
+zizmor==1.33.1

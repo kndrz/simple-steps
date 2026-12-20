@@ -1,6 +1,8 @@
 # The one image every build and check runs in: locally (scripts/in-container.sh), in CI
 # (.github/workflows/ci.yml, deploy.yml) and in VS Code / Codespaces (.devcontainer/).
 # Same browsers, same Node, same dependencies for everyone. Podman and Docker both read this file.
+# No check runs beside it on the bare runner: the Python tools of the gate (reuse for the licences,
+# zizmor for the workflows) are installed here too, from scripts/python/requirements.txt.
 #
 # Base: Microsoft's Playwright image (Ubuntu 24.04 "noble", browsers in /ms-playwright).
 # Its version MUST equal @playwright/test in package.json, and its Node major MUST equal .nvmrc
@@ -14,6 +16,7 @@ FROM mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795
 ARG NODE_MAJOR=26
 
 # unzip: sync-e2e unpacks the pinned PocketBase release (checksum-checked by the script itself).
+# python3, python3-venv, libmagic1: the gate's Python tools (below; reuse reads file types with libmagic).
 RUN set -eu; \
     have="$(node -p 'process.versions.node.split(".")[0]')"; \
     if [ "$have" != "$NODE_MAJOR" ]; then \
@@ -21,8 +24,16 @@ RUN set -eu; \
       exit 1; \
     fi; \
     apt-get update; \
-    apt-get install -y --no-install-recommends unzip; \
+    apt-get install -y --no-install-recommends unzip python3 python3-venv libmagic1; \
     rm -rf /var/lib/apt/lists/*
+
+# The gate's Python tools: every package at the version and hashes of the lock file, wheels only
+# (nothing is built or run while installing). Their own folder, on the PATH of every command.
+COPY scripts/python/requirements.txt /opt/python-tools/requirements.txt
+RUN python3 -m venv /opt/python-tools \
+    && /opt/python-tools/bin/pip install --no-cache-dir --disable-pip-version-check --require-hashes --only-binary=:all: \
+       -r /opt/python-tools/requirements.txt
+ENV PATH=/opt/python-tools/bin:$PATH
 
 ENV SIMPLE_STEPS_CONTAINER=1 \
     NPM_CONFIG_UPDATE_NOTIFIER=false \

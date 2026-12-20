@@ -8,7 +8,8 @@
 #
 # Works with podman (rootless) or docker; picks podman when both are there. Choose with
 # CONTAINER_ENGINE=docker. The image is built on first use and again whenever Containerfile,
-# package.json, package-lock.json or .npmrc change (its tag is a hash of them).
+# package.json, package-lock.json, .npmrc or scripts/python/requirements.txt change (its tag is a
+# hash of them).
 # SS_IMAGE=<tag>: use an image that is already built instead (skips the hash and the build).
 # Files the command writes (dist/, .cache/ …) belong to you on the host, not to root.
 set -euo pipefail
@@ -29,7 +30,7 @@ fi
 
 image="${SS_IMAGE:-}"
 if [ -z "$image" ]; then
-  inputs=(Containerfile .dockerignore package.json package-lock.json .npmrc scripts/container-link-deps.sh)
+  inputs=(Containerfile .dockerignore package.json package-lock.json .npmrc scripts/container-link-deps.sh scripts/python/requirements.txt)
   if command -v sha256sum >/dev/null 2>&1; then
     hash="$(cat "${inputs[@]}" | sha256sum)"
   else

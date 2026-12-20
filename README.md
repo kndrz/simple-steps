@@ -190,7 +190,7 @@ How we handle them: [SECURITY.md](.github/SECURITY.md). What we protect and how:
 - **Screenshots of other companies' apps** (`public/third-party/`) are **not** ours to license;
   they belong to their owners ([details](docs/LICENSE-CONTENT.md)).
 - Font, icons and colours by others: [CREDITS.md](docs/CREDITS.md). Machine-readable in `REUSE.toml`;
-  `reuse lint` runs in CI.
+  the gate runs `reuse lint` (in the container, like every other check).
 
 ## Thanks
 

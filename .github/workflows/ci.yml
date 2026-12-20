@@ -44,11 +44,6 @@ jobs:
         run: scripts/in-container.sh npm run gate
         env:
           CI: 'true'
-      - name: Licences (REUSE)
-        run: pipx run reuse==6.3.0 lint
-      # Workflow security lint (template injection, excessive permissions, unpinned actions …).
-      - name: Workflows (zizmor)
-        run: pipx run zizmor==1.33.1 --offline --min-severity medium .github/workflows/
 
   deploy:
     name: Deploy
