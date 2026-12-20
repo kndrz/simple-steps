@@ -13,7 +13,7 @@
 # Translating: the four app names in step 1 are examples. Keep the ones people in your country use.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "cf4c91201c8e"}
+translatedFrom: {lang: lt, source: "737f5dbebcdc"}
 countryChecked: [step 9 tip]
 order: 13
 group: ai
@@ -127,9 +127,9 @@ steps:
     kind: do
     open: https://chatgpt.com
     text: |
-      Press **Open chatgpt.com**. A window about cookies opens first? Press **Reject non-essential**. No account is needed.
+      Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**. No account is needed.
 
-      Ask about something you know well. For example: **How do I change a car tire?**
+      In the field, ask about something you know well. For example: **How do I change a car tire?** Then press the arrow.
 
       Read the answer slowly. What is right? What is missing? What is wrong?
     image:

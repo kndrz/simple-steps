@@ -126,11 +126,11 @@ steps:
     kind: do
     open: https://chatgpt.com
     text: |
-      Paspauskite **Atidaryti chatgpt.com**. Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Paskyros nereikia.
+      Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Paskyros nereikia.
 
-      Paklauskite apie tai, ką gerai išmanote. Pavyzdžiui: **Kaip pakeisti automobilio padangą?**
+      Laukelyje paklauskite apie tai, ką gerai išmanote. Pavyzdžiui: **Kaip pakeisti automobilio padangą?** Paspauskite rodyklę.
 
-      Atsakymą skaitykite lėtai. Kas teisinga? Ko trūksta? Kas klaidinga?
+      Skaitykite lėtai: kas teisinga, ko trūksta, kas klaidinga?
     image:
       src: media/shared/ai/chat-type.svg
       alt: DI programėlė, teksto laukelyje parašytos kelios eilutės. Visas laukelis apibrėžtas.
