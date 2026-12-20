@@ -3,6 +3,7 @@ id: 11-explain-document
 status: published
 order: 11
 group: work
+reviewed: 2026-12-20
 title: Dokumentas, sutartis ar sąskaita – DI paaiškins paprastais žodžiais
 summary: Keli puslapiai smulkaus šrifto. DI paprastai pasakys, kas ten parašyta, ką turite padaryti ir ko saugotis.
 minutes: 15
@@ -49,15 +50,16 @@ steps:
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Popierinis dokumentas? Paspauskite **+** (1), tada **Kamera** (2). Prie kompiuterio? Tęskite telefone.
+      Popierius? **+** (1), **Kamera** (2), „iPhone“ – **Fotografuoti** (3). Kompiuteryje imkite telefoną.
 
-      El. laiškas ar failas? Įklijuokite tekstą.
+      Laiškas? Nukopijuokite, laikykite pirštą laukelyje, **Įklijuoti**.
 
-      Siųskite tik reikalingas eilutes – be vardų, adresų ir sąskaitų numerių.
+      Siųskite tik tai, ko reikia – be vardų, adresų ir sąskaitų numerių.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
-      alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – pirmoji meniu eilutė su fotoaparatu.'
-      marked: ['+', Kamera]
+      alt: 'Du telefonai su „ChatGPT“, viršuje – chatgpt.com. Kairėje: 1 – pliusas prie teksto laukelio, 2 – pirmoji meniu eilutė su fotoaparatu. Dešinėje – „iPhone“ meniu: 3 – antroji eilutė su fotoaparatu.'
+      marked: ['+', Kamera, Fotografuoti]
+      unmarked: {Įklijuoti: later}
     tip: |
       Kiekvienam puslapiui – atskira nuotrauka: vėl paspauskite **+** ir **Kamera**. Fotografuokite iš viršaus, šviesioje vietoje. Jei telefonas paklaus, ar leisti naudotis kamera, leiskite. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
 

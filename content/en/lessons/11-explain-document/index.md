@@ -5,6 +5,7 @@ translatedFrom: {lang: lt, source: "23a46d856e52", practice: "61181ef9f78d"}
 countryChecked: [step 6 tip]
 order: 11
 group: work
+reviewed: 2026-12-20
 title: Ask AI to explain a document, a contract or a bill in simple words
 summary: Pages of small print. AI tells you in plain words what it says, what you must do and what to watch for.
 minutes: 15
@@ -50,15 +51,16 @@ steps:
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      A paper document? Press **+** (1), then **Camera** (2). At a computer? Continue this lesson on your phone.
+      Paper? Press **+** (1), **Camera** (2); iPhone: **Take Photo** (3). At a computer? Use your phone.
 
-      An email or a file? Paste its text.
+      An email? Copy its text, hold a finger in the field, **Paste**.
 
       Share only the lines you need, without names, addresses or account numbers.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
-      alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the first line of its menu, with a camera.'
-      marked: ['+', Camera]
+      alt: 'Two phones with ChatGPT, chatgpt.com at the top. Left: 1 is the plus sign by the text field, 2 the first line of its menu, a camera. Right, the iPhone menu: 3 is its second line, a camera.'
+      marked: ['+', Camera, Take Photo]
+      unmarked: {Paste: later}
     tip: |
       One photo for each page: press **+** and **Camera** again. Photograph from above, in good light. If your phone asks to use the camera, allow it. For free you can add only a few photos a day.
 
