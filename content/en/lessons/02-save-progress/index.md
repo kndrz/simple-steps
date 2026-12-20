@@ -7,7 +7,7 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
-translatedFrom: {lang: lt, source: "cb000601e7ff"}
+translatedFrom: {lang: lt, source: "182462e52969"}
 order: 2
 group: internet
 title: How to continue on another phone or computer
@@ -111,8 +111,9 @@ steps:
     text: |
       On another phone or computer, open this website and do these steps again with the same email address. Your finished lessons appear there too.
     image:
-      src: media/en/02-save-progress/3.webp
-      alt: The part “Continue on another device” of the page “My progress”. An arrow points at the button “Save my progress with my email”.
+      src: media/en/02-save-progress/7.webp
+      alt: The part “My account” of the page “Save my progress”. The button “Log out on this device” is circled.
+    tip: In the picture, the button **Log out on this device** is circled. You do not need to press it on your own phone or computer.
     warning: Not your own computer? When you finish, open **My progress**, press **My account**, then **Log out on this device**.
 ---
 Many websites log you in this way: you type your email address and get a short code. Here you can try it without any risk.
