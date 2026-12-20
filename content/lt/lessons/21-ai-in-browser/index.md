@@ -12,6 +12,13 @@
 #   https://support.google.com/chrome/answer/16283624?hl=lt
 #   Pagalbos puslapis skyrių vadina „DI inovacijos“, pati „Chrome“ – „DI naujovės“ („Chromium“ kodas:
 #   chrome/app/resources/generated_resources_lt.xtb). Pamokoje – naršyklės žodžiai.
+#   Neprisijungusiems „Chrome“ profiliams „Gemini“ neveikia (tas pats puslapis): 2 žingsnis tada liepia praleisti.
+# - 9 žingsnis, patikrinta 2026-12-20 „Chrome 159“ (stabili, šaka 8154) „Chromium“ lietuviškuose failuose
+#   (generated_resources_lt.xtb, google_chrome_strings_lt.xtb): „DI naujovės“, „„Gemini“ narš. „Chrome““ (taip
+#   sutrumpinta pačioje naršyklėje), „Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką“ (skiltyje
+#   „Permissions“, žemiau pirmųjų jungiklių). Artėjantis pokytis: nuo „Chrome 161“ (2026-12-20 – beta) meniu eilutė
+#   bus „DI naršyklėje „Chrome““ (IDS_SETTINGS_AI_PAGE_TITLE); pakeiskite žingsnį, kai 161 taps stabili
+#   (numatyta 2027-01-19, chromiumdash.appspot.com).
 # - Agentai. „Google“ automatinis naršymas (mokami planai, dvi šalys; agentas pasiekia visas svetaines, prie kurių
 #   esate prisijungę; jautrių žingsnių patvirtinimas, „Perimti užduotį“, „Sustabdyti“):
 #   https://support.google.com/gemini/answer/16821166
@@ -30,7 +37,7 @@ id: 21-ai-in-browser
 status: published
 order: 21
 group: safe
-reviewed: 2026-12-14
+reviewed: 2026-12-20
 title: "DI naršyklėje: ką jis mato ir kaip jį sustabdyti"
 summary: DI mygtukas naršyklėse „Chrome“ bei „Edge“ ir DI, kuris spaudo už jus. Ką jis skaito, kur jam ne vieta ir kaip jį išjungti.
 minutes: 20
@@ -75,14 +82,16 @@ steps:
     kind: do
     open: {url: https://lt.wikipedia.org, name: Vikipedija}
     text: |
-      Paspauskite **Atidaryti lt.wikipedia.org**: Vikipedija atsivers naujame skirtuke. Atverkite straipsnį, paspauskite DI mygtuką.
+      Bankas ar el. paštas kitame skirtuke? Uždarykite jį.
 
-      Parašykite **Apie ką šis puslapis? Atsakyk 5 sakiniais.** Išsiųskite.
+      Paspauskite **Atidaryti lt.wikipedia.org**: atsivers Vikipedija. Atverkite straipsnį, spauskite DI mygtuką.
+
+      Rašykite **Apie ką šis puslapis? Atsakyk 5 sakiniais.** Išsiųskite.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'Naršyklė: kairėje straipsnis, dešinėje DI skydelis. Laukelyje skydelio apačioje parašytas klausimas. Apvalus mygtukas su rodykle apibrėžtas.'
-    tip: 'Lietuvoje „Chrome“ DI mygtuko dar neturi. „Copilot“ gali matyti ir kitus skirtukus. Pirmą kartą langas parašys, ką DI skaitys, ir gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį. DI kartais klysta, todėl, kai svarbu, puslapį perskaitykite patys. DI prašo prisijungti, o paskyros neturite? Paspauskite **Praleisti šį žingsnį**.'
-    warning: 'Bankas ar el. paštas kitame skirtuke? Uždarykite jį. DI mygtuko nėra? Spauskite **Praleisti šį žingsnį**.'
+    tip: 'Lietuvoje „Chrome“ DI mygtuko dar neturi. „Copilot“ gali matyti ir kitus skirtukus. Pirmą kartą langas parašys, ką DI skaitys, ir gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį. DI kartais klysta, todėl, kai svarbu, puslapį perskaitykite patys. „Copilot“ veikia tik tada, kai „Edge“ prisijungta „Microsoft“ paskyra, o „Gemini“ – kai „Chrome“ prisijungta prie „Google“. Likusiai pamokai paskyros nereikia.'
+    warning: 'DI mygtuko nėra ar prašo prisijungti? Spauskite **Praleisti šį žingsnį**.'
   - title: Ką jis mato
     kind: read
     text: |
@@ -158,11 +167,14 @@ steps:
     text: |
       Paspauskite tris taškus (1), tada nustatymus su krumpliaračiu.
 
-      - „Edge“: atidarykite skyrių su žodžiu **Copilot** (2). Išjunkite konteksto užuominų jungiklį (3).
-      - „Chrome“: atidarykite **DI naujovės** (2), tada **„Gemini“ naršyklėje „Chrome“**. Išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (3).
+      - „Edge“: skyriuje su **Copilot** (2) išjunkite konteksto užuominų jungiklį (3).
+      - „Chrome“: atidarykite **DI naujovės** (2), tada **„Gemini“ narš. „Chrome“**. Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (3).
+
+      Nėra? Praleiskite.
     image:
       src: media/shared/browser/ai-off.svg
       alt: Naršyklės nustatymų puslapis. 1 – trys taškai viršuje dešinėje. 2 – pasirinkta kairiojo meniu eilutė. 3 – pirmasis iš trijų jungiklių dešinėje, dar įjungtas ir apibrėžtas.
+      marked: [Copilot, DI naujovės, Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką]
     tip: Trys taškai yra naršyklės viršuje dešinėje. Naršyklėje „Chrome“ nustatymų eilutė vadinasi **Nustatymai**. Išjungus jungiklį, „Copilot“ jūsų puslapių nebeskaito. Naršyklėje „Chrome“ ten pat galite paslėpti ir mygtuką. Visa tai vėliau galite vėl įjungti. Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba su DI pavadinimu. Tokios nėra? Vadinasi, nėra ko išjungti.
   - title: Kitų įmonių DI plėtiniai
     kind: read

@@ -9,6 +9,14 @@
 # - Gemini in Chrome: the button "Ask Gemini", opting in on first use, the current tab shared by default, the
 #   settings under Settings > AI innovations > Gemini in Chrome, and the list of countries where it is offered:
 #   https://support.google.com/chrome/answer/16283624
+#   It is not offered "for Chrome profiles that are not signed-in" (same page): step 2 says to skip when asked to sign in.
+# - Step 9, checked 2026-12-20 in Chromium's string files of Chrome 159 (stable, branch 8154): "AI innovations"
+#   (IDS_SETTINGS_AI_INNOVATIONS_PAGE_TITLE), "Gemini in Chrome", "Share current tab by default" (glic_strings.grdp,
+#   under "Permissions", below the first switches). Coming change: from Chrome 161 (beta on 2026-12-20) the menu line
+#   reads "AI in Chrome" (IDS_SETTINGS_AI_PAGE_TITLE); change the step when 161 is the stable version
+#   (planned for 2027-01-19, chromiumdash.appspot.com).
+#   Edge's "Settings > Copilot and AI > Allow Copilot to read context clues on the web" and its sign-in with a
+#   personal Microsoft account: both Microsoft pages above, read again 2026-12-20.
 # - Agents. Google's auto browse (paid plans, two countries, "has access to all the same sites that you do,
 #   including sites you're signed into", confirming sensitive steps, Take over task, Stop):
 #   https://support.google.com/gemini/answer/16821166
@@ -24,11 +32,11 @@
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: "1c57dfaa1541"}
+translatedFrom: {lang: lt, source: "2362c2da0c81"}
 countryChecked: [step 1 tip, step 2 tip]
 order: 21
 group: safe
-reviewed: 2026-12-14
+reviewed: 2026-12-20
 title: "AI in your browser: what it sees and how to stop it"
 summary: The AI button in Chrome and Edge, and AI that clicks for you. What it reads, where it has no place, and how to switch it off.
 minutes: 20
@@ -73,14 +81,16 @@ steps:
     kind: do
     open: {url: https://en.wikipedia.org, name: Wikipedia}
     text: |
-      Press **Open en.wikipedia.org**: Wikipedia opens in a new tab. Open an article and press the AI button.
+      Bank or email open in another tab? Close it first.
+
+      Press **Open en.wikipedia.org**, open a Wikipedia article and press the AI button.
 
       In the panel, write **What is this page about? Answer in five sentences.** Press the arrow.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: The browser with an article on the left and the AI panel on the right. A question is typed in the field at the bottom of the panel. The round button with an arrow is circled.
-    tip: 'Some countries do not have the AI button yet. Copilot can also see your other tabs. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it. AI is sometimes wrong, so when it matters, read the page yourself. The AI asks you to sign in and you have no account? Press **Skip this step**.'
-    warning: Bank or email open in another tab? Close it first. No AI button yet? Press **Skip this step**.
+    tip: 'Some countries do not have the AI button yet. Copilot can also see your other tabs. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it. AI is sometimes wrong, so when it matters, read the page yourself. Copilot works only in an Edge signed in to a Microsoft account. Gemini works only in a Chrome signed in to Google. You need no account for the rest of this lesson.'
+    warning: No AI button, or it asks you to sign in? Press **Skip this step**.
   - title: What it can see
     kind: read
     text: |
@@ -157,10 +167,13 @@ steps:
       Press the three dots (1) at the top right, then **Settings**.
 
       - In Edge, open **Copilot and AI** (2). Switch off **Allow Copilot to read context clues on the web** (3).
-      - In Chrome, open **AI innovations** (2), then **Gemini in Chrome**. Switch off **Share current tab by default** (3).
+      - In Chrome, open **AI innovations** (2), then **Gemini in Chrome**. Lower down, switch off **Share current tab by default** (3).
+
+      Not there? Skip this step.
     image:
       src: media/shared/browser/ai-off.svg
       alt: The settings page of a browser. 1 is the three dots at the top right. 2 is the chosen line of the menu on the left. 3 is the first of three switches on the right, still on and circled.
+      marked: [Copilot and AI, AI innovations, Allow Copilot to read context clues on the web, Share current tab by default]
     tip: With the switch off, Copilot no longer reads your pages. In Chrome you can also hide the button there. You can switch it all on again later. These names change often. Look for a line with the word AI, or with the name of the AI, in it. There is none? Then there is nothing to switch off.
   - title: AI extensions from other companies
     kind: read
