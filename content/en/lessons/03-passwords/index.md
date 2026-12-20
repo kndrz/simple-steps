@@ -1,9 +1,10 @@
 ---
 id: 03-passwords
 status: published
-translatedFrom: {lang: lt, source: "a8d77c6683d0", practice: "563e6f91201e"}
+translatedFrom: {lang: lt, source: "154e74cea523", practice: "563e6f91201e"}
 order: 3
 group: safe
+reviewed: 2026-12-20
 title: Safe passwords
 summary: How to make a password that is hard to guess and easy to remember, and where to keep it.
 minutes: 10
@@ -21,6 +22,10 @@ teaches: [strong-password]
 # - Read 2026-12-19: opening 2-Step Verification or Password "you might need to sign in"; the same
 #   2-Step Verification page turns it off and gives backup codes for a lost phone (step 5 tip):
 #   https://support.google.com/accounts/answer/1064203, https://support.google.com/accounts/answer/1187538
+# - Read 2026-12-20: 41078 "click Password … Enter your new password, then select Change Password"; its
+#   "Change your password" link falls back to https://myaccount.google.com/signinoptions/password (step 7's
+#   key: sign-in, then the password page). Signed out, myaccount.google.com/security shows "Security … sign in
+#   to your account" and the key "Sign in" (step 5).
 # Translating: the example password in step 2 is four everyday words (the picture shows a bucket,
 # a cloud, a wheel and a table). Write them in your language with plain letters.
 short:
@@ -54,9 +59,9 @@ steps:
     text: |
       Choose three or four words that are not related to each other. Join them with hyphens.
 
-      For example: **bucket-cloud-wheel-table**. Do not use this example: make your own. Write it down: step 4 shows where to keep it.
+      For example: “bucket-cloud-wheel-table”. Do not use this example: make your own. Write it down: step 4 shows where to keep it.
 
-      Use only the letters a to z.
+      Write the words in plain letters, without accents.
     image:
       src: media/shared/safety/password-words.svg
       alt: Four small drawings, a bucket, a cloud, a wheel and a table, joined with hyphens. An arrow points to a long password in four parts and a closed padlock.
@@ -92,12 +97,13 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      Do you use Gmail? Press **Open myaccount.google.com**, then the line **2-Step Verification** (1). If Google asks, type your Gmail password. Then follow the steps.
+      Do you use Gmail? Press **Open myaccount.google.com**. Asked to sign in? Press **Sign in**, then type your Gmail address and password.
 
-      From then on, signing in needs your password and a code from your phone.
+      Then press the line **2-Step Verification** (1) and do what Google asks.
     image:
       src: media/shared/safety/two-step-page.svg
       alt: 'A phone at myaccount.google.com, its security page: tabs at the top, then cards. The card about how you sign in is enlarged beside it: 1 marks its first line.'
+      marked: [2-Step Verification]
     explain:
       image: media/shared/explain/second-lock.svg
       alt: A door with two padlocks. Someone holds a copied key, and the first padlock is open. The second padlock stays closed, because its key is in the owner's phone.
@@ -106,7 +112,7 @@ steps:
         - Its key is new every time and comes only to your phone.
         - A thief with your password opens the first lock and stays outside.
     tip: |
-      The code is needed when you sign in from another phone or computer. Even with your password, a stranger cannot sign in without your phone. Start with your email, then your other important accounts.
+      From then on, signing in needs your password and a code from your phone. The code is needed when you sign in from another phone or computer. Even with your password, a stranger cannot sign in without your phone. Start with your email, then your other important accounts.
 
       You do not remember your Gmail password? The window that asks for it has a link for a forgotten password. The 2-Step Verification page also gives you backup codes, for when you lose your phone. Write them in your notebook. You can switch 2-Step Verification off on the same page.
 
@@ -124,17 +130,18 @@ steps:
       src: media/shared/safety/call-asks-code.svg
       alt: A phone with a call from an unknown number. The caller asks for a password and card details. The red key that ends the call is circled.
     tip: They never ask for it by phone, by message or by email. The [lesson about scams](lesson:04-scams) shows how to spot such calls and messages.
-  - title: If somebody has learned your password
-    kind: read
+  - title: Change your password
+    kind: do
+    open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      You told your password to someone, or typed it on a website you do not trust? Change it now. Change a short password, or one you use in several places, too.
+      Somebody learned your password? Is it short, or the same in several places? Change it now.
 
-      Start with the email password.
-
-      If it was a bank password or code, call your bank immediately.
+      Gmail: press **Open myaccount.google.com** and sign in. Type the new password from your notebook, then press **Change Password**.
     image:
-      src: media/shared/safety/password-change.svg
-      alt: An old key with a red cross. Next to it a new key with a green tick and a closed padlock.
-    tip: To change a Gmail password, go to [Google's security page](https://myaccount.google.com/security) and press **Password**. You may need to sign in again.
+      src: media/shared/safety/password-page.svg
+      alt: A phone at myaccount.google.com, its password page. Enlarged on the right, two fields for the new password, and under them the button is circled.
+      marked: [Change Password]
+    tip: Others learn your password when you tell it to someone or type it on a website you do not trust. To sign in, use your current password. Another email service? Change the password in its settings, in the part about security.
+    warning: A bank password or code? Call your bank now.
 ---
 After this lesson you will have two strong passwords and know where to keep them.

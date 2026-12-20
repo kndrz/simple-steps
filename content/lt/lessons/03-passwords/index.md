@@ -3,6 +3,7 @@ id: 03-passwords
 status: published
 order: 3
 group: safe
+reviewed: 2026-12-20
 title: Saugūs slaptažodžiai
 summary: Kaip sugalvoti slaptažodį, kurį sunku atspėti ir lengva prisiminti, ir kur jį laikyti.
 minutes: 10
@@ -23,6 +24,12 @@ teaches: [strong-password]
 # - Read 2026-12-19 (hl=en): opening 2-Step Verification or Password "you might need to sign in"; the same
 #   2-Step Verification page turns it off and gives backup codes for a lost phone (step 5 tip):
 #   https://support.google.com/accounts/answer/1064203, https://support.google.com/accounts/answer/1187538
+# - Read 2026-12-20 (hl=lt, hl=en): 185839 "Kaip prisijungiate prie „Google“" › patvirtinimas dviem veiksmais
+#   (en 2-Step Verification); 41078 "spustelėkite Slaptažodis … Įveskite naują slaptažodį, tada pasirinkite
+#   Keisti slaptažodį" (en Password, Change Password); its "Pakeiskite slaptažodį" link falls back to
+#   https://myaccount.google.com/signinoptions/password (step 7's key: sign-in, then the password page).
+#   Signed out, myaccount.google.com/security shows „Sauga … prisijunkite prie paskyros“ and the key
+#   „Prisijunkite“ (en Sign in) (step 5).
 short:
   - Ilgas geriau nei gudrus. Trys ar keturi nesusiję žodžiai iš eilės – jau stiprus slaptažodis.
   - El. paštui ir bankui – atskiri slaptažodžiai. To paties niekada nenaudokite dviejose vietose.
@@ -54,7 +61,7 @@ steps:
     text: |
       Pasirinkite tris ar keturis žodžius, kurie tarpusavyje niekaip nesusiję. Sujunkite juos brūkšneliais.
 
-      Pavyzdžiui: **kibiras-debesis-ratas-stalas**. Šio pavyzdžio nenaudokite – sugalvokite savo. Užsirašykite jį – kur laikyti, rodo 4 žingsnis.
+      Pavyzdžiui: „kibiras-debesis-ratas-stalas“. Šio pavyzdžio nenaudokite – sugalvokite savo. Užsirašykite jį – kur laikyti, rodo 4 žingsnis.
 
       Rašykite be lietuviškų raidžių (ą, č, ę, ė, į, š, ų, ū, ž).
     image:
@@ -92,12 +99,13 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      Turite „Gmail“? Paspauskite **Atidaryti myaccount.google.com**, tada eilutę **Patvirtinimas dviem veiksmais** (1). Jei „Google“ paprašys, įveskite „Gmail“ slaptažodį. Vykdykite nurodymus.
+      Turite „Gmail“? Paspauskite **Atidaryti myaccount.google.com**. Prašo prisijungti? Paspauskite **Prisijunkite**, įveskite „Gmail“ adresą ir slaptažodį.
 
-      Po to prisijungti reikės slaptažodžio ir kodo iš jūsų telefono.
+      Tada paspauskite eilutę **Patvirtinimas dviem veiksmais** (1) ir vykdykite „Google“ nurodymus.
     image:
       src: media/shared/safety/two-step-page.svg
       alt: 'Telefonas, jame myaccount.google.com saugos puslapis: viršuje skirtukai, žemiau kortelės. Šalia padidinta kortelė apie prisijungimą: 1 žymi pirmąją jos eilutę.'
+      marked: [Patvirtinimas dviem veiksmais]
     explain:
       image: media/shared/explain/second-lock.svg
       alt: Durys su dviem spynomis. Kažkas laiko nukopijuotą raktą, ir pirma spyna atrakinta. Antra spyna lieka užrakinta, nes jos raktas – savininko telefone.
@@ -106,7 +114,7 @@ steps:
         - Jo raktas kaskart naujas ir ateina tik į jūsų telefoną.
         - Vagis su jūsų slaptažodžiu atrakina pirmą užraktą – ir lieka už durų.
     tip: |
-      Kodo reikia, kai prisijungiate iš kito telefono ar kompiuterio. Net sužinojęs slaptažodį, svetimas žmogus be jūsų telefono neprisijungs. Pradėkite nuo el. pašto, paskui įjunkite ir kitoms svarbioms paskyroms.
+      Po to prisijungti reikės slaptažodžio ir kodo iš jūsų telefono. Kodo reikia, kai prisijungiate iš kito telefono ar kompiuterio. Net sužinojęs slaptažodį, svetimas žmogus be jūsų telefono neprisijungs. Pradėkite nuo el. pašto, paskui įjunkite ir kitoms svarbioms paskyroms.
 
       Neprisimenate „Gmail“ slaptažodžio? Lange, kuris jo prašo, yra nuoroda pamirštam slaptažodžiui atkurti. Puslapyje „Patvirtinimas dviem veiksmais“ rasite ir atsarginius kodus, jei pamestumėte telefoną. Užsirašykite juos į sąsiuvinį. Tame pačiame puslapyje patvirtinimą galima ir išjungti.
 
@@ -124,17 +132,18 @@ steps:
       src: media/shared/safety/call-asks-code.svg
       alt: Telefone – skambutis iš nepažįstamo numerio. Skambinantysis klausia slaptažodžio ir kortelės duomenų. Apibrėžtas raudonas mygtukas pokalbiui baigti.
     tip: Slaptažodžio neprašo nei telefonu, nei žinute, nei el. laišku. Kaip atpažinti tokius skambučius ir žinutes, rodo [pamoka apie sukčius](lesson:04-scams).
-  - title: Jei slaptažodį kas nors sužinojo
-    kind: read
+  - title: Pakeiskite slaptažodį
+    kind: do
+    open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      Pasakėte slaptažodį kitam žmogui ar įrašėte jį įtartinoje svetainėje? Pakeiskite jį tuoj pat. Taip pat pakeiskite trumpą slaptažodį ir tą, kurį naudojate keliose vietose.
+      Slaptažodį kas nors sužinojo? Trumpas ar tas pats keliose vietose? Pakeiskite jį dabar.
 
-      Pirmiausia – el. pašto slaptažodį.
-
-      Jei tai buvo banko slaptažodis ar kodas, iškart paskambinkite bankui.
+      „Gmail“: paspauskite **Atidaryti myaccount.google.com** ir prisijunkite. Įveskite naują slaptažodį iš sąsiuvinio ir paspauskite **Keisti slaptažodį**.
     image:
-      src: media/shared/safety/password-change.svg
-      alt: Senas raktas su raudonu kryželiu, šalia – naujas raktas su žalia varnele ir užrakinta spyna.
-    tip: „Gmail“ slaptažodį pakeisite [„Google“ saugos puslapyje](https://myaccount.google.com/security), paspaudę **Slaptažodis**. Gali tekti prisijungti dar kartą.
+      src: media/shared/safety/password-page.svg
+      alt: Telefonas, jame myaccount.google.com slaptažodžio puslapis. Dešinėje padidinta – du laukeliai naujam slaptažodžiui, po jais apibrėžtas mygtukas.
+      marked: [Keisti slaptažodį]
+    tip: Slaptažodį kiti sužino, kai jį pasakote žmogui ar įrašote įtartinoje svetainėje. Prisijungdami įveskite dabartinį slaptažodį. Kitas el. paštas? Slaptažodį pakeisite jo nustatymuose, skyriuje apie saugą.
+    warning: Banko slaptažodis ar kodas? Iškart skambinkite bankui.
 ---
 Po šios pamokos turėsite du stiprius slaptažodžius ir žinosite, kur juos laikyti.
