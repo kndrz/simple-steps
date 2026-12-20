@@ -99,14 +99,17 @@ function firstLineBottom(text: Element): number | null {
 
 export function initFit() {
   const nav = document.querySelector<HTMLElement>('.player-nav');
-  const text = document.querySelector('.player-body .step-text');
+  const text = document.querySelector<HTMLElement>('.player-body .step-text');
   const media = document.querySelector<HTMLElement>('[data-fit-media]');
   // The Open key or the one way back under the title: read first, before the text (see above).
   const openKey = document.querySelector('.player-head :is([data-open], [data-way-back])');
-  // What the keys must never cut in two, top to bottom (see above); a block moves whole.
+  // What the keys must never cut in two, top to bottom (see above); a block moves whole. The
+  // come-back card's keys too: on the first iPhone SE its text leaves them at the keys' edge. The
+  // Open key and the way back under it each on its own (text twice as big on a laptop, look round
+  // 3): the way back may wait under the keys while the Open key stays in sight.
   const blocks = [
     ...document.querySelectorAll<HTMLElement>(
-      '.player-body > :not(.step-text), .player-try [data-try]:not([hidden]) > :not(template, script)',
+      '.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), .player-body > :not(.step-text), .player-try [data-try]:not([hidden]) > :not(template, script)',
     ),
   ];
 
@@ -115,30 +118,45 @@ export function initFit() {
   // Where the top of the keys stands, in page coordinates, while the page is at its top.
   const keysTop = () => window.innerHeight - (nav?.getBoundingClientRect().height ?? 0);
 
+  /**
+   * The picture above the text in one column, its height and the smallest it may get; null when
+   * there is none, or it stands beside the text (wide screens: nothing to fit).
+   */
+  const pictureAbove = () => {
+    if (!media || !text) return null;
+    const crop = media.querySelector<SVGSVGElement>('svg.crop');
+    // The picture shown: the file, its window around the marks (a phone, src/lib/crop.ts), or a video.
+    const picture = [...media.querySelectorAll('img, video, .crop')].find((el) => el.getClientRects().length);
+    const oneColumn = media.getBoundingClientRect().bottom <= text.getBoundingClientRect().top + 1;
+    if (!picture || !oneColumn) return null;
+    const height = picture.getBoundingClientRect().height;
+    // A window around the marks takes any height (its shape follows the box), never one that makes its marks too small.
+    const floor = picture === crop ? windowFloor(crop, picture.getBoundingClientRect().width) : 0;
+    return { picture, crop: picture === crop ? crop : null, height, smallest: Math.max(Math.min(minPicture(picture), height), floor) };
+  };
+
   const fitPicture = () => {
     if (!media || !text) return;
     media.style.removeProperty('--fit');
     // The window shown: a step with a version for the learner's browser has one per version (Player.astro, data-step-way).
     const crop = [...media.querySelectorAll<SVGSVGElement>('svg.crop')].find((el) => !el.closest('[hidden]')) ?? null;
     if (crop) shapeWindow(crop, null);
-    // The picture shown: the file, its window around the marks (a phone, src/lib/crop.ts), or a video.
-    const picture = [...media.querySelectorAll('img, video, .crop')].find((el) => el.getClientRects().length);
-    // Side by side with the text (wide screens): nothing to fit.
-    const oneColumn = media.getBoundingClientRect().bottom <= text.getBoundingClientRect().top + 1;
-    if (!picture || !oneColumn) return;
-    const height = picture.getBoundingClientRect().height;
-    // A window around the marks takes any height (its shape follows the box), never one that makes its marks too small.
-    const floor = picture === crop ? windowFloor(crop, picture.getBoundingClientRect().width) : 0;
-    const smallest = Math.max(Math.min(minPicture(picture), height), floor);
+    const above = pictureAbove();
+    if (!above) return;
+    const { picture, height, smallest } = above;
     const line = firstLineBottom(text);
     const over = line === null ? 0 : line + window.scrollY - keysTop() + AIR;
     let fitted = over > 0 ? Math.max(smallest, Math.floor(height - over)) : Math.floor(height);
+    const top = picture.getBoundingClientRect().top + window.scrollY;
+    const below = media.getBoundingClientRect().bottom - picture.getBoundingClientRect().bottom; // the zoom key
+    const toKeys = Math.ceil(keysTop() - top);
     if (openKey && over > height - smallest) {
-      const top = picture.getBoundingClientRect().top + window.scrollY;
-      const below = media.getBoundingClientRect().bottom - picture.getBoundingClientRect().bottom; // the zoom key
       const whole = Math.floor(keysTop() - AIR - below - top);
-      const toKeys = Math.ceil(keysTop() - top);
       fitted = whole >= smallest ? Math.min(height, whole) : toKeys <= height || picture === crop ? Math.max(smallest, toKeys) : whole;
+    } else if (below > 0 && top + fitted < keysTop() && top + fitted + below > keysTop() + 0.5 && (toKeys <= height || picture === crop)) {
+      // The zoom key under the smallest picture would be cut in two (text twice as big, look
+      // round 3): the picture reaches down to the keys instead, its zoom key waits whole under them.
+      fitted = Math.max(smallest, toKeys);
     }
     if (over > 0 || fitted !== Math.floor(height)) media.style.setProperty('--fit', `${fitted}px`);
     if (picture === crop) shapeWindow(crop, fitted);
@@ -153,7 +171,8 @@ export function initFit() {
     const edge = keysTop();
     const controls = block.matches('[data-did-it]') ? [block] : [...block.querySelectorAll<HTMLElement>(CONTROLS)];
     const spans = controls
-      .map((control) => control.getBoundingClientRect())
+      // A link over two lines, line by line: the edge may fall between its lines.
+      .flatMap((control) => [...control.getClientRects()])
       .filter((box) => box.height > 0)
       .map((box) => [box.top + window.scrollY, box.bottom + window.scrollY] as const);
     // Half a pixel either way: a control that only touches the edge is not cut.
@@ -188,21 +207,73 @@ export function initFit() {
     }
   };
 
+  /**
+   * A link inside the step's text that the keys' top edge runs through, as page coordinates of
+   * its line (the first such line), or null. The text itself never moves a line alone.
+   */
+  const cutLink = () => {
+    const edge = keysTop();
+    for (const link of text?.querySelectorAll('a[href]') ?? [])
+      for (const line of link.getClientRects()) {
+        const top = line.top + window.scrollY;
+        const bottom = line.bottom + window.scrollY;
+        if (line.height > 0 && top < edge - 0.5 && bottom > edge + 0.5) return { top, bottom };
+      }
+    return null;
+  };
+  /**
+   * Links in the text are never cut in two by the keys either (look round 3, WCAG 2.5.8): the
+   * picture above the text gives way just enough for the link's line to stand whole above them,
+   * never below its smallest; when it cannot (or beside the text, or under an Open key, whose
+   * picture fitted itself), the text moves down just enough for that line to wait whole under them.
+   */
+  const clearLinks = () => {
+    if (!text) return;
+    text.style.removeProperty('padding-top');
+    for (let tries = 0, line = cutLink(); line && tries < 3; tries++, line = cutLink()) {
+      const above = openKey ? null : pictureAbove();
+      const lower = above ? Math.floor(above.height - (line.bottom - keysTop()) - AIR) : 0;
+      if (above && media && lower >= above.smallest) {
+        media.style.setProperty('--fit', `${lower}px`);
+        if (above.crop) shapeWindow(above.crop, lower);
+      } else {
+        const pad = Number.parseFloat(text.style.paddingTop) || 0;
+        text.style.setProperty('padding-top', `${pad + Math.ceil(keysTop() - line.top)}px`);
+      }
+    }
+  };
+
   const refit = () => {
     squeezeRows();
     if (!stuck()) {
       media?.style.removeProperty('--fit');
       const crop = [...(media?.querySelectorAll<SVGSVGElement>('svg.crop') ?? [])].find((el) => !el.closest('[hidden]'));
       if (crop) shapeWindow(crop, null);
+      text?.style.removeProperty('padding-top');
       unclear();
       return;
     }
     fitPicture();
+    clearLinks();
     clearCuts();
   };
 
   refit();
   void document.fonts?.ready.then(refit);
+  // The text made bigger or smaller while the step is open (the browser's text size, a reader's
+  // own style sheet): the step may change its columns, and no resize comes. A probe 1rem wide,
+  // unseen, says so.
+  const probe = document.createElement('span');
+  probe.setAttribute('aria-hidden', 'true');
+  Object.assign(probe.style, { position: 'absolute', top: '0', left: '0', width: '1rem', height: '0', visibility: 'hidden' });
+  document.body.append(probe);
+  let rem = probe.getBoundingClientRect().width;
+  new ResizeObserver(() => {
+    const now = probe.getBoundingClientRect().width;
+    if (Math.abs(now - rem) < 0.5) return;
+    rem = now;
+    refit();
+  }).observe(probe);
   // The come-back card above the picture closed: the picture takes its room back.
   document.addEventListener(LAYOUT_CHANGED, refit);
   let width = window.innerWidth;

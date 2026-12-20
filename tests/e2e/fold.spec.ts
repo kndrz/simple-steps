@@ -134,6 +134,20 @@ async function measure(page: Page, path: string) {
       navOneRow: oneRow('.player-nav'),
       // Every key whole: its words do not spill out of it.
       keysWhole: keysOf('.player-bar, .player-nav').every((k) => k.scrollWidth <= k.clientWidth + 1),
+      // Links inside the step's text, line by line, and the come-back card's keys (look round 3):
+      // the text reads on under Back / Next, its links never stand cut in two (src/scripts/fit.ts).
+      inText: [
+        ...[...document.querySelectorAll('.player-body .step-text a[href]')].flatMap((a) =>
+          [...a.getClientRects()].map((r) => ({
+            name: `link "${(a.textContent ?? '').trim().slice(0, 30)}"`,
+            box: { top: Math.round(r.top), bottom: Math.round(r.bottom), height: Math.round(r.height) },
+          })),
+        ),
+        ...[...document.querySelectorAll('[data-come-back]:not([hidden]) button')].map((b) => ({
+          name: `the come-back card's key "${(b.textContent ?? '').trim().slice(0, 30)}"`,
+          box: box(b),
+        })),
+      ],
     };
   });
 }
@@ -153,6 +167,7 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
   if (!m.navOneRow) wrong('Back and Next take two rows');
   if (m.nav.height > 80) wrong(`the bar with Back / Next is ${m.nav.height}px tall`);
   if (!m.keysWhole) wrong('the words of a key spill out of it');
+  for (const k of m.inText) if (cut(k.box, keys)) wrong(`${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}`);
   if (m.h1.top < 0 || m.h1.bottom > keys) wrong(`title at ${m.h1.top}-${m.h1.bottom}`);
   if (m.card) {
     // The come-back card: under the title, its own title line above the keys. It takes the place of
@@ -486,32 +501,36 @@ test('home: the featured lesson (site.config.yaml › featured:) is a short link
   await expect(page).toHaveURL(new RegExp(`lessons/${config.featured}/$`));
 });
 
-test('wide screen 1280x800: the keys never cut the tick or another key in two; at the end of the step the tick is in full view', async ({
-  page,
-}, info) => {
-  test.skip(info.project.name !== 'desktop', 'one wide screen size');
-  test.setTimeout(timeFor(locales.flatMap(stepsOf).length));
-  await page.setViewportSize({ width: 1280, height: 800 });
-  const misses: string[] = [];
-  for (const l of locales) {
-    for (const path of stepsOf(l)) {
-      const m = await measure(page, path);
-      if (m.h1.top < 0 || m.h1.bottom > m.nav.top) misses.push(`${path}: title at ${m.h1.top}-${m.h1.bottom}`);
-      for (const k of m.keys)
-        if (cut(k.box, m.nav.top)) misses.push(`${path}: ${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}, keys at ${m.nav.top}`);
-      if (!m.tick) continue;
-      if (cut(m.tick, m.nav.top)) misses.push(`${path}: tick cut in two at ${m.tick.top}-${m.tick.bottom}, keys at ${m.nav.top}`);
-      // Scrolled to the end, the tick stands whole above the keys.
-      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-      const end = await page.evaluate(() => ({
-        tick: document.querySelector('[data-did-it]')!.getBoundingClientRect().bottom,
-        keys: document.querySelector('.player-nav')!.getBoundingClientRect().top,
-      }));
-      if (end.tick > end.keys + 1) misses.push(`${path}: at the end the tick ends at ${end.tick}, keys at ${end.keys}`);
+for (const size of [
+  { width: 768, height: 1024 },
+  { width: 1280, height: 800 },
+])
+  test(`tablet and laptop ${size.width}x${size.height}: the keys never cut the tick, another key or a link in the text in two; at the end of the step the tick is in full view`, async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'desktop', 'one size per test');
+    test.setTimeout(timeFor(locales.flatMap(stepsOf).length));
+    await page.setViewportSize(size);
+    const misses: string[] = [];
+    for (const l of locales) {
+      for (const path of stepsOf(l)) {
+        const m = await measure(page, path);
+        if (m.h1.top < 0 || m.h1.bottom > m.nav.top) misses.push(`${path}: title at ${m.h1.top}-${m.h1.bottom}`);
+        for (const k of [...m.keys, ...m.inText])
+          if (cut(k.box, m.nav.top)) misses.push(`${path}: ${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}, keys at ${m.nav.top}`);
+        if (!m.tick) continue;
+        if (cut(m.tick, m.nav.top)) misses.push(`${path}: tick cut in two at ${m.tick.top}-${m.tick.bottom}, keys at ${m.nav.top}`);
+        // Scrolled to the end, the tick stands whole above the keys.
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        const end = await page.evaluate(() => ({
+          tick: document.querySelector('[data-did-it]')!.getBoundingClientRect().bottom,
+          keys: document.querySelector('.player-nav')!.getBoundingClientRect().top,
+        }));
+        if (end.tick > end.keys + 1) misses.push(`${path}: at the end the tick ends at ${end.tick}, keys at ${end.keys}`);
+      }
     }
-  }
-  expect(misses).toEqual([]);
-});
+    expect(misses).toEqual([]);
+  });
 
 test('"Step 3 of 8" stands above the stones, and the stones of every lesson keep one row (360px)', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'phone size');
