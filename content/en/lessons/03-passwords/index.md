@@ -103,6 +103,7 @@ steps:
       src: media/shared/safety/two-step-page.svg
       alt: 'A phone at myaccount.google.com, its security page: tabs at the top, then cards. The card about how you sign in is enlarged beside it: 1 marks its first line.'
       marked: [2-Step Verification]
+      unmarked: {Sign in: earlier}
     explain:
       image: media/shared/explain/second-lock.svg
       alt: A door with two padlocks. Someone holds a copied key, and the first padlock is open. The second padlock stays closed, because its key is in the owner's phone.
@@ -135,7 +136,7 @@ steps:
     text: |
       Somebody learned your password? Is it short, or the same in several places? Change it now.
 
-      Gmail: press **Open myaccount.google.com** and sign in. Type the new password from your notebook, then press **Change Password**.
+      Gmail: press **Open myaccount.google.com** and sign in. Type the new password from your notebook in both fields, then press **Change Password**.
     image:
       src: media/shared/safety/password-page.svg
       alt: A phone at myaccount.google.com, its password page. Enlarged on the right, two fields for the new password, and under them the button is circled.

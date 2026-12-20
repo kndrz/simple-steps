@@ -105,6 +105,7 @@ steps:
       src: media/shared/safety/two-step-page.svg
       alt: 'Telefonas, jame myaccount.google.com saugos puslapis: viršuje skirtukai, žemiau kortelės. Šalia padidinta kortelė apie prisijungimą: 1 žymi pirmąją jos eilutę.'
       marked: [Patvirtinimas dviem veiksmais]
+      unmarked: {Prisijunkite: earlier}
     explain:
       image: media/shared/explain/second-lock.svg
       alt: Durys su dviem spynomis. Kažkas laiko nukopijuotą raktą, ir pirma spyna atrakinta. Antra spyna lieka užrakinta, nes jos raktas – savininko telefone.
@@ -135,9 +136,9 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      Slaptažodį kas nors sužinojo? Trumpas ar tas pats keliose vietose? Pakeiskite jį dabar.
+      Slaptažodį kas nors sužinojo? Trumpas ar tas pats keliose vietose? Keiskite dabar.
 
-      „Gmail“: paspauskite **Atidaryti myaccount.google.com** ir prisijunkite. Įveskite naują slaptažodį iš sąsiuvinio ir paspauskite **Keisti slaptažodį**.
+      „Gmail“: paspauskite **Atidaryti myaccount.google.com** ir prisijunkite. Naują slaptažodį iš sąsiuvinio įveskite į abu laukelius, tada **Keisti slaptažodį**.
     image:
       src: media/shared/safety/password-page.svg
       alt: Telefonas, jame myaccount.google.com slaptažodžio puslapis. Dešinėje padidinta – du laukeliai naujam slaptažodžiui, po jais apibrėžtas mygtukas.
