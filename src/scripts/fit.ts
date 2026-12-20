@@ -21,7 +21,8 @@
  *   to press). What comes after the step's text (help, the "I did it" tick, "Skip this step") and
  *   each part of "Try it" (the task, the look-alike screen with its drawn keys, our panel): one that
  *   would peek out from under the keys moves down, whole, just below their top edge (the main key,
- *   "I did it, next", ticks too). Links inside the text stay where they are (the text reads on).
+ *   "I did it, next", ticks too). One wholly under the keys that runs out of the window moves down
+ *   out of it, whole. Links inside the text stay where they are (the text reads on).
  *   On a phone the look-alike screen places its own parts instead (src/scripts/try-it.ts, `is-placed`):
  *   what the task asks to press in view, the parts under the keys unseen until the page moves.
  */
@@ -164,8 +165,9 @@ export function initFit() {
 
   /**
    * px: how far the block must move down so that the keys' top edge (page top) runs through none of
-   * its controls; 0 when it runs through none already. The least move: the edge then falls between
-   * two controls (a column of links touching each other moves just enough for the cut one).
+   * its controls, nor the window's bottom edge through a block wholly under the keys; 0 when none
+   * does already. The least move: the edge then falls between two controls (a column of links
+   * touching each other moves just enough for the cut one).
    */
   const cutBy = (block: HTMLElement) => {
     const edge = keysTop();
@@ -177,7 +179,13 @@ export function initFit() {
       .map((box) => [box.top + window.scrollY, box.bottom + window.scrollY] as const);
     // Half a pixel either way: a control that only touches the edge is not cut.
     const cutAt = (line: number) => spans.some(([top, bottom]) => top < line - 0.5 && bottom > line + 0.5);
-    if (!cutAt(edge)) return 0;
+    if (!cutAt(edge)) {
+      // A block wholly under the keys that runs out of the window is half hidden too (axe
+      // target-size): it waits whole under the window's bottom edge instead.
+      const top = block.getBoundingClientRect().top + window.scrollY;
+      const out = spans.some(([, bottom]) => bottom > window.innerHeight + 0.5);
+      return top >= edge - 0.5 && out ? Math.max(0, window.innerHeight - top) : 0;
+    }
     // Where the edge may fall instead: on the top of a control above it (the block moves edge - top).
     const tops = spans
       .map(([top]) => top)

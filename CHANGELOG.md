@@ -831,6 +831,10 @@ forks should read **Changed** and **Removed** before pulling).
     field and deletes the stored step rows (they were steps seen, which the notice never allowed and
     which would now read as ticks); the finish rows stay, and each device sends its ticks with its
     next sync. Deploy the site and the backend together.
+- **A key under Back / Next that runs out of the window waits whole below it** (phone). A block that
+  starts under the sticky keys but reaches past the bottom of the window (the hint key of the Try
+  it on lessons 16 and 18 in English) was half hidden for axe (target-size); it now moves down out
+  of the window, like a block the keys would cut in two (`src/scripts/fit.ts`).
 - **An iPhone held sideways: its tab at the top.** Safari sideways shows the tabs in a row at the
   top, not behind ⋯ → All Tabs (found on a real iPhone, iOS 26). The iPhone's line for both ways
   between the tabs (`wayBack.site.iphone`), its note in "Show me how to switch tabs" and lesson 0's
