@@ -174,7 +174,8 @@ function setUp(root: HTMLElement) {
   /**
    * As the step opens on a phone, the parts of the screen under the Back / Next keys are hidden:
    * none waits half under them, where a finger meant for it would press Next (axe, target-size).
-   * Only their look: nothing moves. They are back as soon as the page scrolls, or with the next task.
+   * Only their look: nothing moves, they can still be pressed and reached with Tab. They are back
+   * as soon as the page scrolls or a key of the practice gets the focus, or with the next task.
    * Never what the task asks to press (on the first iPhone SE it may only start above the keys).
    */
   function hideUnderKeys(target: HTMLElement | undefined) {
@@ -187,13 +188,13 @@ function setUp(root: HTMLElement) {
     });
     if (!under.length) return;
     for (const part of under) part.classList.add('is-out');
-    window.addEventListener(
-      'scroll',
-      () => {
-        for (const part of under) part.classList.remove('is-out');
-      },
-      { once: true, passive: true },
-    );
+    const back = new AbortController();
+    const show = () => {
+      for (const part of under) part.classList.remove('is-out');
+      back.abort();
+    };
+    window.addEventListener('scroll', show, { passive: true, signal: back.signal });
+    root.addEventListener('focusin', show, { signal: back.signal });
   }
 
   /**

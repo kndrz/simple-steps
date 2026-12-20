@@ -738,7 +738,7 @@ forks should read **Changed** and **Removed** before pulling).
     answers of a question move right under it, above the screen, on a phone where they would
     be under the keys, each next task is scrolled into view with its target, a first task that
     still does not fit makes the step's head close up as on a short phone, and as the step opens
-    no part of the screen waits half under the keys (hidden until the page scrolls).
+    no part of the screen waits half under the keys (not shown until the page scrolls).
     `tests/e2e/fold.spec.ts` presses every task of every Try it, on five phones, in every language
     and the 40%-longer one, checking first that the target is whole and on top (on the 568px phone
     the first task's target only has to start on the first screen).

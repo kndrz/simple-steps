@@ -634,8 +634,8 @@
   overflow: hidden;
   border-top-style: dashed;
 }
-/* As the step opens on a phone, the parts under Back / Next are hidden until the page scrolls
-   (try-it.ts › hideUnderKeys): none waits half under the keys. */
+/* As the step opens, the parts under Back / Next are not shown until the page scrolls or the focus
+   comes (try-it.ts › hideUnderKeys): none waits half under the keys. Still pressable, still in Tab. */
 .try-screen [data-part].is-out {
-  visibility: hidden;
+  opacity: 0;
 }

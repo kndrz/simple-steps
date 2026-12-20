@@ -612,9 +612,10 @@ account** and lesson 4's answers were under the keys; `src/scripts/try-it.ts`, a
   phone where they would be under the keys there, they move right under the question, above the
   screen (the screen is what the question is about, not what is pressed), and the answer to the
   task before follows them.
-- **Nothing half under the keys**: as the step opens on a phone, the parts of the screen under
-  Back / Next are hidden (only their look; nothing moves) until the page scrolls, so a finger meant
-  for one never lands on Next. What the task asks to press is never hidden.
+- **Nothing half under the keys**: as the step opens, the parts of the screen under Back / Next
+  are not shown (only their look; nothing moves, they can still be pressed and reached with Tab)
+  until the page scrolls or the focus comes into the practice, so a finger meant for one never
+  lands on Next. What the task asks to press always shows.
 - **The first task, as the step opens**: still nothing scrolled. When it does not fit, the head
   gives way as on a short phone ("Step 2 of 7" left to the stones, a smaller title) and the
   question with its answers closes up. On a phone under 640px tall (the first iPhone SE) the first
