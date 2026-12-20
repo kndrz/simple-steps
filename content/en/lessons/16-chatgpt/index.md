@@ -69,7 +69,7 @@ level: confident
 ai-stage: ask
 teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
-reviewed: 2026-12-14
+reviewed: 2026-12-20
 short:
   - ChatGPT is an AI app from the company OpenAI. Asking by typing is free. Press **Open chatgpt.com** below. A window about cookies? Press **Reject non-essential**.
   - A free account saves your chats. Without one you can still ask, but nothing is kept.
@@ -99,14 +99,17 @@ steps:
     kind: do
     away: notice
     text: |
-      Press **Sign up for free** (1). A phone shows only **Log in**: press that, it works for a new account too.
+      Already signed in (no **Log in** at the top)? Go on to step 3.
 
-      In the window (2), type your email address or choose Google or Apple. It asks your name and date of birth, and maybe a code from your email.
+      Press **Sign up for free** (1), or **Log in** if you have an account. A phone shows only **Log in**: it works for a new account too.
+
+      In the window (2), type your email address or choose Google or Apple.
     image:
       src: media/shared/chatgpt/sign-up.svg
       alt: 'The ChatGPT page. The number 1 marks the button for signing up at the top right. The number 2 marks the window that opens: three ways to sign in, and a field for an email address.'
       marked: [Sign up for free]
-    tip: In many countries you can also ask without an account, but then nothing is saved. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that window.
+      unmarked: {Log in: earlier}
+    tip: It then asks your name and date of birth, and maybe a code from your email. In many countries you can also ask without an account, but then nothing is saved. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that window.
   - title: Ask your first question
     kind: do
     text: |
@@ -127,7 +130,8 @@ steps:
       The first time, allow the use of the microphone.
     image:
       src: media/shared/chatgpt/voice.svg
-      alt: 'Two ChatGPT pages. Left: 1 marks the microphone in the text field. Right: while you speak, a wavy line fills the field; 2 marks the round button with a square at its end.'
+      alt: Two ChatGPT pages. Left, 1 marks the microphone in the text field. Right, a wavy line fills the field as you speak; 2 marks the round button with a square, not the blue arrow beside it.
+      marked: [microphone, square]
     tip: |
       The blue arrow sends the words unchecked; the cross throws the recording away. With the mouse on them, the microphone says **Dictate** and the sound waves **Start Voice**. A computer without a microphone? Skip this step.
 
@@ -135,16 +139,17 @@ steps:
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus (**+**) (1), then **Photos** (2). An iPhone shows its own menu instead. On a computer: the first line, **Add photos**. Pick the photo.
+      Press the plus (**+**) (1), then **Photos** (2). iPhone: **Photo Library** (3). On a computer: **Add photos**. Pick the photo.
 
       Write your question and send it. For example:
 
       **What is this plant, and how do I look after it?**
     image:
       src: media/shared/chatgpt/phone-plus.svg
-      alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the second line of its menu, with a picture.'
-      marked: [+, Photos]
-    tip: 'On a computer, **Add photos** has a paper clip. Signed in, it may say **Add photos & files**. On an iPhone, choose the photo library in its menu. ChatGPT can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
+      alt: Two phones with ChatGPT, chatgpt.com at the top. Left, 1 is the plus sign by the text field, 2 the second line of its menu, with a picture. Right, an iPhone's own menu; 3 is its first line.
+      marked: [+, Photos, Photo Library]
+      unmarked: {Add photos: device}
+    tip: 'On a computer, **Add photos** has a paper clip. Signed in, it may say **Add photos & files**. ChatGPT can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
   - title: Stop AI training on your chats
     kind: do
     text: |
@@ -166,6 +171,7 @@ steps:
       src: media/shared/chatgpt/temporary.svg
       alt: The ChatGPT page with an empty new chat. 1 is the pencil for a new chat in the side menu, circled. 2 is a speech bubble drawn with a dashed line at the top right, circled.
       marked: [pencil, dashed speech bubble]
+      unmarked: {Temporary chat: later}
     explain:
       diagram: what-goes-where
       rows:
@@ -181,13 +187,14 @@ steps:
   - title: Delete chats you no longer need
     kind: do
     text: |
-      Your chats are in the side menu. On a phone, first open it: two lines at the top left. On a computer, point the mouse at the chat.
+      Phone: open the side menu (two lines, top left). Computer: point the mouse at the chat.
 
-      Press the three dots (1), **Delete** (2), then confirm with **Delete chat**. No account? There is no list: skip this.
+      Press the three dots (1), **Delete** (2). Keep its files? Untick **Also delete files uploaded or created in this chat**. Then **Delete chat**. No account? Skip.
     image:
       src: media/shared/chatgpt/delete.svg
       alt: The list of chats in the side menu of ChatGPT. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.
       marked: [three dots, Delete]
+      unmarked: {Delete chat: later}
     tip: |
       No three dots on a phone? Press and hold the name of the chat, then **Delete**, and confirm. The ChatGPT app works the same way. “Archive” only hides a chat. OpenAI erases a deleted chat from its systems within 30 days.
 
