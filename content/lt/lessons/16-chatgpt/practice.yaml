@@ -1,21 +1,21 @@
 # „Išbandykite čia“ 16-ajai pamokai (docs/LESSONS.md, "Try it"): 6 žingsnis, DI mokymo jungiklis.
-# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Ekrano užrašai angliški,
-# kaip 6 žingsnyje (Settings, Data controls, Improve the model for everyone): jūsų kalba juos rašykite
-# taip, kaip juos vadina jūsų pamoka. Jūsų vardas ir pokalbių pavadinimai – jūsų kalba. Kitos eilutės
-# panašios į tikras, bet tikslių jų užrašų niekas nepatikrino.
+# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Ekrano užrašai – kaip
+# 6 žingsnyje (Nuostatos, Duomenų valdymas, Tobulinti modelį visiems): jūsų kalba juos rašykite taip,
+# kaip juos rodo „ChatGPT“ ir vadina jūsų pamoka. Kitų eilučių užrašai paimti iš „ChatGPT“ lietuviško
+# vertimo katalogo (2026-12-20), bet ekrane jų niekas nepatikrino.
 try:
   step: 6
   screen: settings
   words:
     pages:
       - id: menu
-        title: Menu
+        title: Meniu
         rows:
           - id: new-chat
-            name: New chat
+            name: Naujas pokalbis
             icon: message-circle
           - id: find
-            name: Search chats
+            name: Ieškoti pokalbių
             icon: search
           - id: chat-potatoes
             name: Ką pagaminti iš bulvių?
@@ -28,54 +28,54 @@ try:
         title: Jūsų vardas
         rows:
           - id: profile-style
-            name: Personalization
+            name: Pritaikomumas
             icon: palette
           - id: settings
-            name: Settings
+            name: Nuostatos
             icon: settings
           - id: help
-            name: Help
+            name: Pagalba
             icon: book-open
           - id: log-out
-            name: Log out
+            name: Atsijungti
             icon: log-out
       - id: settings-page
-        title: Settings
+        title: Nuostatos
         rows:
           - id: general
-            name: General
+            name: Bendra
             icon: settings
           - id: notifications
-            name: Notifications
+            name: Pranešimai
             icon: bell
           - id: style
-            name: Personalization
+            name: Pritaikomumas
             icon: palette
           - id: data
-            name: Data controls
+            name: Duomenų valdymas
             icon: database
           - id: security
-            name: Security
+            name: Saugumas
             icon: lock
           - id: account
-            name: Account
+            name: Paskyra
             icon: user
       - id: data-page
-        title: Data controls
+        title: Duomenų valdymas
         rows:
           - id: improve
-            name: Improve the model for everyone
+            name: Tobulinti modelį visiems
             switch: true
           - id: links
-            name: Shared links
+            name: Bendrinamos nuorodos
           - id: archived
-            name: Archived chats
+            name: Archyvuoti pokalbiai
           - id: archive-all
-            name: Archive all chats
+            name: Archyvuoti visus pokalbius
           - id: delete-all
-            name: Delete all chats
+            name: Ištrinti visus pokalbius
           - id: export
-            name: Export data
+            name: Eksportuoti duomenis
   tasks:
     - do: tap
       target: name
@@ -90,34 +90,34 @@ try:
     - do: tap
       target: settings
       show: profile
-      ask: Paspauskite nustatymus (**Settings**).
+      ask: Paspauskite **Nuostatos**.
       wrong:
-        profile-style: Čia nustatoma, kaip jums atsakoma. Ieškokite eilutės su krumpliaračiu, **Settings**.
+        profile-style: Čia nustatoma, kaip jums atsakoma. Ieškokite eilutės su krumpliaračiu, **Nuostatos**.
       feedback:
         right: Atsidaro nustatymai.
-        again: Ieškokite eilutės su krumpliaračiu, **Settings**.
+        again: Ieškokite eilutės su krumpliaračiu, **Nuostatos**.
         hint: Tai antroji eilutė, su krumpliaračiu.
     - do: tap
       target: data
       show: settings-page
-      ask: Paspauskite duomenų valdymą (**Data controls**).
+      ask: Paspauskite **Duomenų valdymas**.
       wrong:
-        style: Čia nustatoma, kaip jums atsakoma. Mokymo jungiklis – skiltyje **Data controls**.
-        security: Čia – slaptažodis ir prisijungimas. Mokymo jungiklis – skiltyje **Data controls**.
+        style: Čia nustatoma, kaip jums atsakoma. Mokymo jungiklis – skiltyje **Duomenų valdymas**.
+        security: Čia – slaptažodis ir prisijungimas. Mokymo jungiklis – skiltyje **Duomenų valdymas**.
       feedback:
         right: Atsidaro duomenų valdymas. Pirmoji eilutė – jungiklis.
-        again: Ieškokite eilutės su duomenų ženklu, **Data controls**.
+        again: Ieškokite eilutės su duomenų ženklu, **Duomenų valdymas**.
         hint: Tai ketvirtoji eilutė.
     - do: tap
       target: improve
       show: data-page
-      ask: Išjunkite jungiklį, kuris leidžia tobulinti modelį visiems (**Improve the model for everyone**).
+      ask: Išjunkite **Tobulinti modelį visiems**.
       wrong:
         delete-all: Tai ištrintų visus jūsų pokalbius, o mokymas liktų įjungtas. Ieškokite eilutės su jungikliu.
         archive-all: Archyvavimas pokalbius tik paslepia. Mokymą išjungia jungiklis pirmojoje eilutėje.
       feedback:
         right: Jungiklis išjungtas. Pokalbiai lieka, bet DI iš jų nebesimoko.
         again: Mokymą išjungia jungiklis pirmojoje eilutėje.
-        hint: Paspauskite pirmąją eilutę, **Improve the model for everyone**.
+        hint: Paspauskite pirmąją eilutę, **Tobulinti modelį visiems**.
   done:
-    text: 'Pratime mokymas išjungtas. Dabar tikrai, „ChatGPT“ skirtuke: paspauskite savo vardą, nustatymus (**Settings**), duomenų valdymą (**Data controls**). Tada išjunkite **Improve the model for everyone**.'
+    text: 'Pratime mokymas išjungtas. Dabar tikrai, „ChatGPT“ skirtuke: paspauskite savo vardą, **Nuostatos**, **Duomenų valdymas**. Tada išjunkite **Tobulinti modelį visiems**.'
