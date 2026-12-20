@@ -1,4 +1,7 @@
 import { createHash } from 'node:crypto';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   cspProblems,
@@ -8,6 +11,7 @@ import {
   linksLeavingTheTab,
   mailtoWithoutCopyKey,
   plainEmailAddresses,
+  unlinkedMedia,
 } from '../../scripts/lib/scan.mjs';
 import { emailCopyHtml, emailWords } from '../../src/lib/email-copy';
 
@@ -154,5 +158,57 @@ describe('cspProblems', () => {
     ['javascript: link', csp(strict, '<a href="javascript:void(0)">a</a>'), /javascript:/],
   ])('rejects %s', (_, html, problem) => {
     expect(cspProblems(html).join('\n')).toMatch(problem);
+  });
+});
+
+describe('media no page shows (finding 13 of the 2026-12-20 review)', () => {
+  it('lists the pictures, clips and captions no built file names, with their .license sidecars', () => {
+    const dist = mkdtempSync(join(tmpdir(), 'unlinked-'));
+    const put = (path: string, text = '') => {
+      mkdirSync(dirname(join(dist, path)), { recursive: true });
+      writeFileSync(join(dist, path), text);
+    };
+    try {
+      put(
+        'lessons/00-how-to-use/1/index.html',
+        '<img src="/base/media/en/00-how-to-use/1.webp" alt=""><track src="/base/media/en/00-how-to-use/1.vtt">' +
+          '<img srcset="/base/third-party/en/17-gemini/1.webp 1x" alt=""><img src="/base/media/el/00-%CE%B1/1.webp" alt="">',
+      );
+      put('_astro/page.css', '.x{background:url(../media/shared/how-to-use/tick.svg)}');
+      put('lessons/09-x/index.html', '<script type="application/json" id="d">{"pictures":["media/shared/phone/a.svg"]}</script>');
+      for (const shown of [
+        'media/en/00-how-to-use/1.webp',
+        'media/en/00-how-to-use/1.vtt',
+        'third-party/en/17-gemini/1.webp',
+        'third-party/en/17-gemini/1.webp.license',
+        'media/el/00-α/1.webp',
+        'media/shared/how-to-use/tick.svg',
+        'media/shared/phone/a.svg',
+        'media/placeholder.svg',
+      ])
+        put(shown);
+      // Lesson 2 with saving off: its page names none of its pictures; a sidecar of a picture not shown.
+      for (const hidden of [
+        'media/en/02-save-progress/5.webp',
+        'media/es/02-save-progress/6.webp',
+        'third-party/en/17-gemini/2.webp',
+        'third-party/en/17-gemini/2.webp.license',
+      ])
+        put(hidden);
+      expect(unlinkedMedia(dist).sort()).toEqual([
+        'media/en/02-save-progress/5.webp',
+        'media/es/02-save-progress/6.webp',
+        'third-party/en/17-gemini/2.webp',
+        'third-party/en/17-gemini/2.webp.license',
+      ]);
+    } finally {
+      rmSync(dist, { recursive: true, force: true });
+    }
+  });
+
+  it('the build leaves them out and check-dist fails on one left in', () => {
+    const astro = readFileSync('astro.config.ts', 'utf8');
+    expect(astro).toMatch(/for \(const file of unlinkedMedia\(out\)\) rmSync\(join\(out, file\)\)/);
+    expect(readFileSync('scripts/check-dist.mjs', 'utf8')).toMatch(/\.\.\.unlinkedMedia\(dist\)\.map/);
   });
 });

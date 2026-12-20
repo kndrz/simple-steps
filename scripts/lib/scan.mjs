@@ -2,7 +2,7 @@
  * Checks on the built site (dist/), shared by check-dist.mjs, fork-test.mjs and unit tests.
  */
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const EXTERNAL = /^(https?:)?\/\//i;
@@ -16,6 +16,41 @@ export function walk(dir) {
     const full = join(dir, name);
     if (statSync(full).isDirectory()) out.push(...walk(full).map((f) => join(name, f)));
     else out.push(name);
+  }
+  return out;
+}
+
+/** Files of the built site that can name a picture, a clip or captions. */
+const NAMING_FILES = ['.html', '.css', '.js', '.mjs', '.json', '.webmanifest', '.xml', '.txt'];
+
+/**
+ * Pictures, clips and captions under media/<folder>/ and third-party/<folder>/ of a build that no
+ * built file names (finding 13 of the 2026-12-20 review): `public/` is copied whole, so the
+ * pictures of a lesson a site does not show (lesson 2 with saving off, a draft's steps) went live,
+ * showing another site's name. A `.license` sidecar goes with its picture. Paths relative to `dist`.
+ */
+export function unlinkedMedia(dist) {
+  const named = new Set();
+  const roots = ['media', 'third-party'];
+  for (const file of walk(dist)) {
+    if (!NAMING_FILES.some((e) => file.endsWith(e)) || roots.some((r) => file.startsWith(`${r}/`))) continue;
+    for (const [path] of readFileSync(join(dist, file), 'utf8').matchAll(/(?:media|third-party)\/[^"'\s()<>?#,\\]+/g)) {
+      named.add(path);
+      try {
+        named.add(decodeURI(path));
+      } catch {
+        // not URL-encoded: kept as it is
+      }
+    }
+  }
+  const out = [];
+  for (const root of roots.filter((r) => existsSync(join(dist, r)))) {
+    for (const dir of readdirSync(join(dist, root), { withFileTypes: true }).filter((d) => d.isDirectory())) {
+      for (const file of walk(join(dist, root, dir.name))) {
+        const path = `${root}/${dir.name}/${file.split('\\').join('/')}`;
+        if (!named.has(path.replace(/\.license$/, ''))) out.push(path);
+      }
+    }
   }
   return out;
 }

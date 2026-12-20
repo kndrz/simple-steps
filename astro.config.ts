@@ -1,10 +1,12 @@
-import { readdirSync, rmSync } from 'node:fs';
+import { existsSync, readdirSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import type { AstroIntegration } from 'astro';
 import { loadConfig } from './src/lib/config';
 import { publicBuildProblem } from './src/lib/context';
 import { isLocaleCode } from './src/lib/locale-code';
+import { unlinkedMedia } from './scripts/lib/scan.mjs';
 
 // Everything deployment-specific comes from site.config.yaml (or $SITE_CONFIG).
 const site = loadConfig();
@@ -25,7 +27,12 @@ const noFakeOperator: AstroIntegration = {
   },
 };
 
-/** public/ is copied whole; drop per-language media of languages this deployment doesn't publish. */
+/**
+ * public/ is copied whole; publish only the media the site shows: drop the folders of languages
+ * this deployment doesn't publish, then every picture, clip or caption no built page names (a
+ * lesson switched off or still a draft: its pictures may show another site's name, finding 13 of
+ * the 2026-12-20 review). check-dist fails if one is left (scripts/lib/scan.mjs › unlinkedMedia).
+ */
 const dropDisabledLocaleMedia: AstroIntegration = {
   name: 'drop-disabled-locale-media',
   hooks: {
@@ -38,9 +45,21 @@ const dropDisabledLocaleMedia: AstroIntegration = {
           }
         }
       }
+      for (const file of unlinkedMedia(out)) rmSync(join(out, file));
+      for (const folder of ['media', 'third-party']) removeEmptyDirs(join(out, folder));
     },
   },
 };
+
+/** Remove the folders left empty under `path` (not `path` itself). */
+function removeEmptyDirs(path: string): void {
+  if (!existsSync(path)) return;
+  for (const d of readdirSync(path, { withFileTypes: true }).filter((e) => e.isDirectory())) {
+    const sub = join(path, d.name);
+    removeEmptyDirs(sub);
+    if (!readdirSync(sub).length) rmSync(sub, { recursive: true });
+  }
+}
 
 function localeDirs(path: string): string[] {
   try {

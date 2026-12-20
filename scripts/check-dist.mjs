@@ -19,6 +19,7 @@ import {
   mailtoWithoutCopyKey,
   plainEmailAddresses,
   scanDist,
+  unlinkedMedia,
 } from './lib/scan.mjs';
 
 const dist = process.argv[2] ?? 'dist';
@@ -56,6 +57,8 @@ const problems = [
     return p;
   }),
   ...scanDist(dist, ['.js', '.css', '.mjs'], (text) => externalUrlsInAsset(text).map((u) => `external URL in asset ${u}`)),
+  // Only the media a page shows goes live (astro.config.ts › dropDisabledLocaleMedia).
+  ...unlinkedMedia(dist).map((f) => `${dist}/${f}: published, but no page shows it (it may show another site's name)`),
 ];
 
 if (problems.length) {
@@ -63,5 +66,5 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  'check-dist: OK (no third-party requests, strict CSP, outside links in a new tab, emails with a Copy key, placeholders filled, lang + alt present)',
+  'check-dist: OK (no third-party requests, strict CSP, outside links in a new tab, emails with a Copy key, placeholders filled, lang + alt present, only media a page shows)',
 );
