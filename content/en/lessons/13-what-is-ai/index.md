@@ -130,7 +130,7 @@ steps:
       Read the answer slowly. What is right? What is missing? What is wrong?
     image:
       src: media/shared/ai/chat-type.svg
-      alt: The AI app with several lines typed in the text field. The whole field is circled.
+      alt: The AI app with several lines typed in the text field. The round button with the arrow at its end is circled.
     tip: The topic can be your work, your town or your hobby. The answer shows how far to trust AI on things you do not know.
   - title: Where your words go
     kind: read
