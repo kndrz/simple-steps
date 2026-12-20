@@ -45,7 +45,7 @@ export const UPSTREAM: Record<string, { recipe: Recipe; kinds: string }> = {
   '12-scam-check': { recipe: 'stay-safe', kinds: 'read do do do do do read' },
   '13-what-is-ai': { recipe: 'understand', kinds: 'read read read read read read do read read' },
   '14-ai-agents': { recipe: 'understand', kinds: 'read read read read read read read read' },
-  '15-choose-ai': { recipe: 'understand', kinds: 'read read read read read read do' },
+  '15-choose-ai': { recipe: 'understand', kinds: 'read read read read read read do do' },
   '16-chatgpt': { recipe: 'app-tour', kinds: 'do do do do do do do do' },
   '17-gemini': { recipe: 'app-tour', kinds: 'do do do do do do do do' },
   '18-claude': { recipe: 'app-tour', kinds: 'do do do do do do do do' },

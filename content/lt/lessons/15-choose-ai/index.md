@@ -121,7 +121,7 @@ steps:
       2. Įsiminkite, ko pokalbyje niekada nerašoma: slaptažodžių, kodų, banko kortelės numerių, asmens kodo.
     image:
       src: media/shared/ai-basics/training-off.svg
-      alt: DI programėlės nustatymų sąrašas. Vidurinio nustatymo – apie mokymąsi iš jūsų pokalbių – jungiklis išjungtas ir apibrėžtas.
+      alt: DI programėlės nustatymų sąrašas. Vidurinio nustatymo – apie mokymąsi iš jūsų pokalbių – jungiklis dar įjungtas ir apibrėžtas.
     tip: Dauguma programėlių turi ir pokalbį, kuris nelieka jūsų pokalbių sąraše. Dažnai jis vadinamas laikinuoju arba inkognito. Įmonė jį vis tiek kurį laiką saugo, todėl slaptažodžių ir kodų nerašykite ir ten.
   - title: Vis dar abejojate? Paklauskite dviejų
     kind: do
@@ -129,11 +129,22 @@ steps:
     text: |
       Sugalvokite tikrą, jums rūpimą klausimą. Paspauskite **Atidaryti chatgpt.com** ir jį užduokite. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Lygiai tą patį paklauskite svetainėje [copilot.com](https://copilot.com). Kurios programėlės atsakymą supratote iš karto? Tą ir pasilikite.
+      Klausimą įsiminkite: kitame žingsnyje tą patį paklausite antros programėlės.
+    image:
+      src: media/shared/chatgpt/open.svg
+      alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta chatgpt.com. Po ja – „ChatGPT“ puslapis su teksto laukeliu klausimui.
+    tip: Daugelyje šalių „ChatGPT“ atsako be paskyros.
+  - title: Paklauskite to paties „Copilot“ ir palyginkite
+    kind: do
+    open: {url: https://copilot.com, name: Copilot}
+    text: |
+      Paspauskite **Atidaryti copilot.com** ir užduokite lygiai tą patį klausimą. Juosta apie slapukus? Paspauskite atmetimo mygtuką (**Reject**).
+
+      Pirmiausia prašo prisijungti? Praleiskite šį žingsnį ir pasilikite „ChatGPT“. Kitaip: kurios programėlės atsakymą supratote iš karto? Tą ir pasilikite.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: Viršuje – vienas klausimas, nuo jo rodyklės veda į du telefonus. Kiekviename – kitoks atsakymas. Telefonas su trumpesniu atsakymu apibrėžtas ir pažymėtas varnele.
-    tip: '„ChatGPT“ ir „Copilot“ atsako be paskyros. „Copilot“ juosta apie slapukus? Paspauskite atmetimo mygtuką (**Reject**). Tiks ir bet kurios kitos dvi iš keturių. Kiekviena turi savo pamoką: [„ChatGPT“](lesson:16-chatgpt), [„Gemini“](lesson:17-gemini), [„Claude“](lesson:18-claude), [„Copilot“](lesson:19-copilot). Geriausios visiems nėra. Geriausia ta, kurios atsakymus suprantate.'
+    tip: 'Kai kuriuos lankytojus „Copilot“ pirmiausia prašo prisijungti su „Microsoft“ paskyra: kaip tai padaryti, rodo [„Copilot“ pamoka](lesson:19-copilot). Tiks ir bet kurios kitos dvi iš keturių. Kiekviena turi savo pamoką: [„ChatGPT“](lesson:16-chatgpt), [„Gemini“](lesson:17-gemini), [„Claude“](lesson:18-claude). Geriausios visiems nėra. Geriausia ta, kurios atsakymus suprantate.'
 ---
 Niekas nemoka už tai, kad būtų paminėtas šioje pamokoje, ir ši svetainė iš jūsų pasirinkimo nieko neuždirba.
 

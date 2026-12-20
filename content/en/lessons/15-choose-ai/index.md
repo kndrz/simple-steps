@@ -26,7 +26,7 @@
 # "Start with ..." are the titles of lessons 16 to 19.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, source: "afaa368460b1"}
+translatedFrom: {lang: lt, source: "c5ae83d3e46d"}
 countryChecked: [step 4 tip]
 order: 15
 group: ai
@@ -125,7 +125,7 @@ steps:
       2. Remember what never goes into a chat: passwords, codes, bank card numbers, ID numbers.
     image:
       src: media/shared/ai-basics/training-off.svg
-      alt: A list of settings in an AI app. The middle one, about learning from your chats, has its switch turned off and circled.
+      alt: A list of settings in an AI app. The middle one, about learning from your chats, has its switch still on, and circled.
     tip: 'Most apps also have a chat that does not stay in your list, often called temporary or incognito. The company still keeps it for a while, so here too: no passwords, no codes.'
   - title: Still not sure? Ask two of them
     kind: do
@@ -133,11 +133,22 @@ steps:
     text: |
       Think of a real question of your own. Press **Open chatgpt.com** and ask it. A window about cookies? Press **Reject non-essential**.
 
-      Ask exactly the same question on [copilot.com](https://copilot.com). Which app's answer did you understand at once? Keep that app.
+      Keep the question: in the next step you ask a second app the same.
+    image:
+      src: media/shared/chatgpt/open.svg
+      alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.
+    tip: In many countries ChatGPT answers without an account.
+  - title: Ask Copilot the same, and compare
+    kind: do
+    open: {url: https://copilot.com, name: Copilot}
+    text: |
+      Press **Open copilot.com** and ask exactly the same question. A strip about cookies? Press **Reject**.
+
+      It asks you to sign in first? Skip this step and keep ChatGPT. Otherwise: which answer did you understand at once? Keep that app.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: One question at the top, with arrows to two phones. Each shows a different answer. The phone with the shorter answer is circled and ticked.
-    tip: 'In many countries ChatGPT and Copilot answer without an account. A strip about cookies on Copilot? Press **Reject**. Any other two of the four will do too. Each has its own lesson: [ChatGPT](lesson:16-chatgpt), [Gemini](lesson:17-gemini), [Claude](lesson:18-claude), [Copilot](lesson:19-copilot). There is no best one for everybody. The best one is the one whose answers you understand.'
+    tip: 'Copilot asks some visitors to sign in with a Microsoft account first: [the Copilot lesson](lesson:19-copilot) shows how. Any other two of the four will do too. Each has its own lesson: [ChatGPT](lesson:16-chatgpt), [Gemini](lesson:17-gemini), [Claude](lesson:18-claude). There is no best one for everybody. The best one is the one whose answers you understand.'
 ---
 Nobody pays to be named in this lesson, and this website earns nothing from your choice.
 
