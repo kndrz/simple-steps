@@ -45,13 +45,13 @@ steps:
   - title: Naršyklė
     kind: read
     text: |
-      Naršyklė – tai programėlė, kuria atidarote svetaines. Telefone ji gali vadintis „Chrome“, „Safari“ arba „Samsung Internet“. Kompiuteryje – „Chrome“, „Edge“ arba „Safari“.
+      Naršyklė – programėlė, kuria atidarote svetaines. Telefone ji gali būti „Chrome“, „Safari“ arba „Samsung Internet“. Kompiuteryje – „Chrome“, „Edge“ arba „Safari“.
 
-      Šią pamoką dabar skaitote naršyklėje. Naršyklę atidarote vieną kartą paspaudę jos piktogramą.
+      Šią pamoką dabar skaitote naršyklėje. Ją atidarote vieną kartą paspaudę jos piktogramą. Kompiuteryje ji dažnai – juostoje ekrano apačioje.
     image:
       src: media/shared/search/open-browser.svg
       alt: Telefono pradžios ekranas su programėlių piktogramų eilėmis. Apibrėžta naršyklės piktograma – gaublys.
-    tip: Kompiuteryje naršyklės piktograma dažnai būna juostoje ekrano apačioje.
+    tip: Kompiuterio darbalaukyje (ne juostoje) piktogramą paspauskite du kartus greitai.
   - title: Adreso eilutė
     kind: read
     text: |
@@ -66,7 +66,7 @@ steps:
     text: |
       Tai, ko ieškote, rašoma į adreso eilutę paprastais žodžiais. Pavyzdžiui: **sriubos receptas** (1).
 
-      Tada paspaudžiate klavišą „Enter“ (2). Telefone tai klavišas apačioje dešinėje: su rodykle, didinamuoju stiklu arba žodžiu.
+      Tada paspaudžiate klavišą „Enter“ (2). Telefone tai klavišas apačioje dešinėje: su rodykle, didinamuoju stiklu arba žodžiu. Tai darysite 7 žingsnyje.
     image:
       src: media/shared/search/type.svg
       alt: 'Naršyklės langas, po juo klaviatūra. 1 – adreso eilutėje įrašyti žodžiai. 2 – klavišas „Enter“ su lenkta rodykle.'
@@ -85,7 +85,7 @@ steps:
     text: |
       Paspaudus rezultato pavadinimą, atsidaro jo puslapis.
 
-      Ne tas? Grįžkite į sąrašą. Kompiuteryje paspauskite ← viršuje kairėje. „iPhone“ telefone paspauskite ‹ apačioje kairėje. „Android“ telefone perbraukite nuo kairiojo ar dešiniojo ekrano krašto į vidurį arba paspauskite mygtuką „Atgal“.
+      Ne tas? Grįžkite į sąrašą. „Android“ telefone perbraukite nuo kairiojo ar dešiniojo ekrano krašto į vidurį arba paspauskite mygtuką „Atgal“. „iPhone“ telefone paspauskite ‹ apačioje kairėje. Kompiuteryje paspauskite ← viršuje kairėje.
     image:
       src: media/shared/search/recipe.svg
       alt: Recepto puslapis su pavadinimu, puodo paveikslėliu ir trimis sunumeruotomis eilutėmis. Apibrėžta rodyklė „Atgal“ viršuje kairėje.
@@ -94,14 +94,15 @@ steps:
     kind: do
     open: https://www.google.com
     text: |
-      Paspauskite **Atidaryti google.com**: ji atsivers naujame skirtuke. Langas „Prieš pereinant į „Google““? Paspauskite **Atmesti viską**.
+      Paspauskite **Atidaryti google.com**. Langas „Prieš pereinant į „Google““? Paspauskite **Atmesti viską**.
 
       - Paspauskite adreso eilutę (1).
-      - Parašykite, ką norite išvirti, ir paspauskite „Enter“.
+      - Parašykite, ką norite išvirti, ir paspauskite „Enter“. „Edge“ gali ieškoti per „Bing“: tinka.
       - Praleiskite reklamas su užrašu **Remiama** arba **Reklama** (2).
       - Palyginkite du receptus.
     image:
       src: media/shared/search/for-real.svg
       alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – apibrėžta adreso eilutė. 2 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas.
-    tip: Paspaudus **Atmesti viską**, paieška veikia taip pat. Naršyklė „Edge“ gali ieškoti per „Bing“, ne per „Google“. Tai irgi tinka.
+      marked: [Remiama, Reklama]
+    tip: Paspaudus **Atmesti viską**, paieška veikia taip pat.
 ---

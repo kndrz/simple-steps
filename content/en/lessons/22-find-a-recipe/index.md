@@ -13,7 +13,7 @@
 # Chrome on an Android phone has none of its own: the phone's back (swipe in from an edge, or its Back key).
 id: 22-find-a-recipe
 status: published
-translatedFrom: {lang: lt, source: "02db0e128bf9", practice: "21d57e4ebb08"}
+translatedFrom: {lang: lt, source: "822378c103ca", practice: "21d57e4ebb08"}
 order: 22
 group: internet
 title: Find a recipe on the internet
@@ -47,19 +47,19 @@ steps:
   - title: The browser
     kind: read
     text: |
-      The browser is the app you open websites with. On a phone it may be called Chrome, Safari or Samsung Internet. On a computer, Chrome, Edge or Safari.
+      The browser is the app you open websites with. On a phone it may be Chrome, Safari or Samsung Internet. On a computer, Chrome, Edge or Safari.
 
-      You are reading this lesson in a browser right now. You open the browser by pressing its icon once.
+      You are reading this lesson in one now. You open it by pressing its icon once. On a computer the icon is often on the bar at the bottom.
     image:
       src: media/shared/search/open-browser.svg
       alt: A phone's home screen with rows of app icons. The icon of the browser, a globe, is circled.
-    tip: On a computer, the icon of the browser is often on the bar at the bottom of the screen.
+    tip: On a computer's desktop (not on the bar), press the icon twice quickly.
   - title: The address bar
     kind: read
     text: |
       The long field with the website's address is the address bar. On a phone it is at the top or at the bottom of the screen.
 
-      When you press it once, the address turns blue or a blinking line appears. Words typed then replace the address. You try it in step 7, in a new tab.
+      When you press it once, the address turns blue or a blinking line appears. Then the words you type replace the address. You try it in step 7, in a new tab.
     image:
       src: media/shared/search/address-bar.svg
       alt: A browser window with an empty page. The long field at the top, the address bar, is circled.
@@ -68,7 +68,7 @@ steps:
     text: |
       What you look for goes in the address bar, in plain words. For example: **soup recipe** (1).
 
-      Then you press the Enter key (2). On a phone it is the key at the bottom right: with an arrow, a magnifying glass or a word.
+      Then you press the Enter key (2). On a phone it is the key at the bottom right: with an arrow, a magnifying glass or a word. You do it in step 7.
     image:
       src: media/shared/search/type.svg
       alt: 'A browser window and a keyboard under it. Number 1: words typed in the address bar. Number 2: the Enter key with its bent arrow.'
@@ -87,7 +87,7 @@ steps:
     text: |
       When you press the title of a result, its page opens.
 
-      Not the one? Go back to the list. On a computer, press ← at the top left. On an iPhone, press ‹ at the bottom left. On an Android phone, swipe in from the left or right edge, or press the phone's Back button.
+      Not the one? Go back to the list. On an Android phone, swipe in from the left or right edge, or press the phone's Back button. On an iPhone, press ‹ at the bottom left. On a computer, press ← at the top left.
     image:
       src: media/shared/search/recipe.svg
       alt: A recipe page with a title, a picture of a pot and three numbered lines. The Back arrow at the top left is circled.
@@ -96,14 +96,15 @@ steps:
     kind: do
     open: https://www.google.com
     text: |
-      Press **Open google.com**: it opens in a new tab. A window “Before you continue to Google”? Press **Reject all**.
+      Press **Open google.com**. A window “Before you continue to Google”? Press **Reject all**.
 
       - Press the address bar (1).
-      - Type what you would like to cook, and press Enter.
+      - Type what you would like to cook, and press Enter. Edge may use Bing: that is fine.
       - Skip the results that say **Sponsored** or **Ad** (2).
       - Compare two recipes.
     image:
       src: media/shared/search/for-real.svg
       alt: A phone with a list of search results, its top part enlarged beside it. 1 is the address bar, circled. 2 is the dark label of the first result, which has a red cross.
-    tip: After **Reject all**, the search works the same. Edge may search with Bing, not Google. That is fine too.
+      marked: [Sponsored, Ad]
+    tip: After **Reject all**, the search works the same.
 ---
