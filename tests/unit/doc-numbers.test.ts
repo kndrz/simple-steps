@@ -1,15 +1,22 @@
 /**
  * The numbers the README gives (lessons, levels, topics) are the numbers the site shows. A level or
  * a topic without lessons is not shown (docs/CURRICULUM.md), and a lesson counts once whatever
- * languages it is in. Counted over the languages of site.config.yaml, so a fork checks its own.
- * The lesson lists of docs/FORKING.md (unverified:, screenshots, country places) too.
+ * languages it is in. Counted over the languages and switches of site.config.yaml, so a fork checks
+ * its own: lessons written, and those on the site (a lesson whose switch, `needs:`, is off keeps its
+ * page, but no list names it; finding 17 of the 2026-12-20 review: "23 lessons", 22 listed).
+ * The lesson lists of docs/FORKING.md (unverified:, screenshots, country places) too, and what
+ * docs/CURRICULUM.md calls planned.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { lessonIds, practiceFile, readLesson } from '../../scripts/lib/lessons';
 
-const config = parse(readFileSync('site.config.yaml', 'utf8')) as { defaultLocale: string; locales: string[] };
+const config = parse(readFileSync('site.config.yaml', 'utf8')) as {
+  defaultLocale: string;
+  locales: string[];
+  features?: Record<string, boolean>;
+};
 const readme = readFileSync('README.md', 'utf8');
 
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
@@ -20,8 +27,8 @@ function readmeNumber(text: string, noun: string): number | undefined {
   return /^\d+$/.test(m[1]) ? Number(m[1]) : WORDS.indexOf(m[1].toLowerCase());
 }
 
-/** Lessons learners can open: published in at least one language of the site. */
-function shownLessons() {
+/** Lessons written: published in at least one language of the site. */
+function writtenLessons() {
   const shown = new Map<string, Record<string, unknown>>();
   for (const lang of config.locales) {
     for (const id of lessonIds(lang)) {
@@ -39,17 +46,26 @@ function ids(file: string, key: string): string[] {
   return (data[key] ?? []).map((x) => x.id);
 }
 
+/** Lessons on the site: written, and their switch (`needs:`) on in site.config.yaml. */
+const switchedOn = (data: Record<string, unknown>) => typeof data.needs !== 'string' || Boolean(config.features?.[data.needs]);
+
 describe('README numbers', () => {
-  const lessons = shownLessons();
+  const written = writtenLessons();
+  const lessons = written.filter(switchedOn);
 
   it('reads numbers in words and digits', () => {
-    expect(readmeNumber('Today: 23 lessons in two languages', 'lessons')).toBe(23);
+    expect(readmeNumber('Today: 23 lessons written in two languages', 'lessons written')).toBe(23);
     expect(readmeNumber('Four levels and six topics', 'topics')).toBe(6);
     expect(readmeNumber('no count here', 'topics')).toBeUndefined();
   });
 
-  it('the number of lessons is the number the site shows', () => {
-    expect(readmeNumber(readme, 'lessons'), 'README: "<n> lessons"').toBe(lessons.length);
+  it('the lessons written, and the lessons on the site with its switches as they are', () => {
+    expect(readmeNumber(readme, 'lessons written'), 'README: "<n> lessons written"').toBe(written.length);
+    expect(readmeNumber(readme, 'lessons are on the site'), 'README: "<n> lessons are on the site"').toBe(lessons.length);
+    // Each lesson left out is named with the switch that brings it.
+    for (const data of written.filter((d) => !switchedOn(d))) {
+      expect(readme, `README: the switch of a lesson that is not on the site (features.${data.needs})`).toContain(`features.${data.needs}`);
+    }
   });
 
   it('the numbers of levels and topics count only those with lessons (the site hides the others)', () => {
@@ -111,5 +127,22 @@ describe('docs/FORKING.md lesson lists', () => {
 
   it.skipIf(!en.length)('the lessons with country places', () => {
     expect(listed('under \\*\\*`country:`\\*\\* \\(lessons LIST:')).toEqual(numbers((_, d) => Boolean(d.country)));
+  });
+});
+
+/**
+ * docs/CURRICULUM.md says which parts of a lesson are planned (dashed in its diagram, "Planned:" in
+ * its text). A part the lessons already have is not planned (finding 17: practice was still
+ * "planned" while seven lessons had Try it).
+ */
+describe('docs/CURRICULUM.md: planned is only what no lesson has yet', () => {
+  const curriculum = readFileSync('docs/CURRICULUM.md', 'utf8');
+  const dashed = curriculum.match(/^\s*class ([\w,]+) planned\s*$/m)?.[1]?.split(',') ?? [];
+  const practice = config.locales.some((lang) => lessonIds(lang).some((id) => existsSync(practiceFile(lang, id))));
+
+  it.skipIf(!practice)('practice (Try it, Check yourself) is built: not dashed, not "Planned"', () => {
+    expect(dashed, 'docs/CURRICULUM.md: class … planned').not.toContain('PRACTICE');
+    expect(curriculum, 'docs/CURRICULUM.md: "Planned: practice …"').not.toMatch(/planned:?\**:?\s*practice/i);
+    expect(curriculum).toMatch(/PRACTICE\[/);
   });
 });

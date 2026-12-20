@@ -45,7 +45,7 @@ flowchart TB
   end
   subgraph FLOW["Inside a lesson"]
     direction LR
-    SHORT["Short version<br/>+ Explain it simply"] --> STEPS["Steps, one per screen<br/>the spot marked"] --> PRACTICE["Practice on real screens<br/>try it, do it for real,<br/>check yourself"] --> END["End, print sheet,<br/>progress card"]
+    SHORT["Short version<br/>+ Explain it simply"] --> STEPS["Steps, one per screen<br/>the spot marked"] --> PRACTICE["Practice, where a lesson has it<br/>try it, do it for real,<br/>check yourself"] --> END["End, print sheet,<br/>progress card"]
   end
   subgraph PIC["Pictures: real first"]
     direction LR
@@ -58,11 +58,11 @@ flowchart TB
   LESSON --> FLOW
   FLOW --> PIC
   classDef planned stroke-dasharray: 6 4
-  class PRACTICE,P4 planned
+  class P4 planned
 ```
 
-Dashed boxes are planned, not built yet: practice tasks on real screens, and real photos or
-screenshots for every step.
+The dashed box is planned, not built yet: real photos or screenshots for every step. Practice is
+built, in the lessons that have it (a `practice.yaml` next to the lesson).
 
 ## Levels and topics: two separate fields
 
@@ -147,8 +147,10 @@ straight to the levels.
 1. **Short version** (3 to 5 lines) and **Explain it simply** (one everyday comparison with a
    wordless drawing).
 2. **Steps**, one per screen, each picture showing the real address and the spot to press.
-3. **Planned: practice on real screens.** Try it on a practice screen in the page, then do it for
-   real on your own phone or computer, then a few picture questions. No account, no score kept.
+3. **Practice, in the lessons that have it** (a `practice.yaml`,
+   [LESSONS.md](LESSONS.md#try-it-and-check-yourself)): **Try it** on a look-alike screen inside a
+   `do` step, then do it for real on your own phone or computer, then **Check yourself**, a few
+   picture questions. No account, no score kept.
 4. **The end**, with the next lesson, a print sheet of the steps and the progress card.
 
 Pictures come real first: screenshots made by script in each language where a visitor needs no
