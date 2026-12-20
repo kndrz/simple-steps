@@ -24,6 +24,7 @@ import {
   sentences,
   stepShape,
   textBudgetOf,
+  sameKey,
   unlabeledControls,
   unverifiedAllowed,
   wordCount,
@@ -992,6 +993,10 @@ describe('lesson checks', () => {
     expect(unlabeledControls('Write **What is this plant?** and press **Send**.', plain)).toEqual(['Send']);
     // A cookie window's key is no control of the drawing (meta.cookieWindows).
     expect(unlabeledControls('A cookie window? Press **Reject all**. Then press **Paste**.', plain, ['Reject all'])).toEqual(['Paste']);
+    // Any capitals, as rule first-visit reads the same key (review clear-r2: one rule passed **Reject All**, the other failed it).
+    expect(unlabeledControls('A cookie window? Press **Reject All**. Then press **Paste**.', plain, ['Reject all'])).toEqual(['Paste']);
+    expect(sameKey('Reject All', 'reject all')).toBe(true);
+    expect(sameKey('Reject all', 'Accept all')).toBe(false);
     const hint = (text: string, src: string) =>
       checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({}, { text, image: { src, alt: 'A screen' } }), body: '' }, ctx).filter(
         (i) => i.rule === 'label',

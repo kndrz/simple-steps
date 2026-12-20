@@ -1277,7 +1277,8 @@ function checkFirstVisit(lesson: Lesson, words: HintWords, add: Add) {
     const host = hostOf(link.url).toLowerCase();
     return words.cookies.find((c) => c.host === host);
   };
-  const names = (key: string, texts: (string | undefined)[]) => texts.some((t) => t?.toLowerCase().includes(`**${key.toLowerCase()}**`));
+  const names = (key: string, texts: (string | undefined)[]) =>
+    texts.some((t) => [...(t ?? '').matchAll(/\*\*(.+?)\*\*/g)].some((m) => sameKey(m[1] ?? '', key)));
   const short = (lesson as { short?: string[] }).short ?? [];
   const lessonWindow = windowOf(lesson.open);
   if (lessonWindow && !names(lessonWindow.key, short)) {
@@ -1299,6 +1300,13 @@ function checkFirstVisit(lesson: Lesson, words: HintWords, add: Add) {
     );
   }
 }
+
+/**
+ * One key's name, written twice: the same whatever the capitals (**Reject all** = **Reject All**).
+ * Rules first-visit and label both compare a cookie window's key (meta.cookieWindows) with this, so
+ * a name one rule accepts the other accepts too.
+ */
+export const sameKey = (a: string, b: string) => a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
 
 /** Words to compare a name with: small letters, no quotation marks („Chrome“ internetinė parduotuvė names Chrome internetinė parduotuvė). */
 const plainWords = (text: string) => text.replace(DOUBLE_QUOTES, '').toLowerCase();
@@ -1322,7 +1330,7 @@ export function unlabeledControls(text: string, drawing: string, skip: readonly 
   const names: string[] = [];
   for (const m of text.matchAll(/\*\*(.+?)\*\*/g)) {
     const name = m[1] ?? '';
-    if (/[.?!:]$/.test(name) || name.split(/\s+/).length > 5 || skip.includes(name)) continue;
+    if (/[.?!:]$/.test(name) || name.split(/\s+/).length > 5 || skip.some((k) => sameKey(k, name))) continue;
     // Its number: the first "(n)" after it, before the next name in bold or the end of the sentence.
     const after = text.slice((m.index ?? 0) + m[0].length).split(/\*\*|[.!?](?:\s|$)|\n/)[0] ?? '';
     const n = after.match(/\((\d+)\)/)?.[1];
