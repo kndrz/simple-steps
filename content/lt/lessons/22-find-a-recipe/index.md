@@ -7,6 +7,9 @@
 # Slapukų langas (trumpoji versija, 7 žingsnis): „Google“ jį rodo naršyklei, neprisijungusiai prie „Google“
 # (ES): „Prieš pereinant į „Google““, mygtukai „Atmesti viską“ / „Priimti viską“ (gyvas google.com, hl=lt, 2026-12-18;
 # vėl patikrinta 2026-12-19: tai matoma antraštė (h1); ekrano skaitytuvo pavadinimas – „Prieš pereidami į „Google“ paiešką“).
+# Peržiūrėta 2026-12-20: „Prieš pereinant į „Google““, „Atmesti viską“, „Priimti viską“ – gyvas google.com (hl=lt);
+# reklamos žodžių peržiūros kompiuteris pamatyti negalėjo („Google“ atsakė patikra, „Bing“ ir „DuckDuckGo“
+# reklamų nerodė): „Remiama“ ir „Reklama“ – kaip matyta 2026-12-15.
 # „Edge“ adreso eilutė ieško per „Bing“ (jo reklamos žymimos kitaip), todėl 7 žingsnyje – abu žodžiai.
 # Mygtukas atgal (6 žingsnis): kompiuteryje ← viršuje kairėje; „iPhone“ „Safari“ – ‹ apačioje kairėje;
 # „Chrome“ „Android“ telefone savo rodyklės neturi – telefono grįžimas (perbraukti nuo krašto arba „Atgal“).
@@ -14,6 +17,7 @@ id: 22-find-a-recipe
 status: published
 order: 22
 group: internet
+reviewed: 2026-12-20
 title: Raskite receptą internete
 summary: Ieškokite per adreso eilutę, praleiskite reklamas, atidarykite rezultatą. Pirmiausia pasipraktikuokite panašiame puslapyje.
 minutes: 10

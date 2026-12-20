@@ -7,6 +7,9 @@
 # The cookie window (short version, step 7): Google shows it to a browser not signed in to Google (in the
 # EU): "Before you continue to Google", buttons "Reject all" / "Accept all" (live google.com, hl=en, 2026-12-18;
 # checked again 2026-12-19: that is the heading on screen; the dialog's screen-reader name is "Before you continue to Google Search").
+# Reviewed 2026-12-20: "Before you continue to Google", "Reject all", "Accept all" on live google.com (hl=en);
+# the ad words could not be seen from the review machine (Google answered with a captcha, Bing and
+# DuckDuckGo showed no ads): "Sponsored" and "Ad" stand as seen on 2026-12-15.
 # Edge's address bar searches with Bing (it marks ads in its own way), so step 7 keeps both words.
 # Translating: use the words Google shows in your language, or drop the line where no such window shows.
 # The back button (step 6): on a computer ← at the top left; Safari on an iPhone ‹ at the bottom left;
@@ -16,6 +19,7 @@ status: published
 translatedFrom: {lang: lt, source: "a1dcc7f8e8b1", practice: "96f89766c73b"}
 order: 22
 group: internet
+reviewed: 2026-12-20
 title: Find a recipe on the internet
 summary: Search from the address bar, skip the ads, open a result. Practise first on a copy of a search page.
 minutes: 10
