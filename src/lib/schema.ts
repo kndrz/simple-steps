@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { isLocaleCode, LOCALE_EXAMPLES } from './locale-code.ts';
 import { BROWSER_WAYS, openProblems } from './open-link.ts';
 
 /** A file under public/, written without a leading slash, e.g. "media/lt/01-email/step-1.webp". */
@@ -416,7 +417,7 @@ const gitId = (max: number, what: string) => z.string({ error: QUOTE_ID }).regex
 /** A translation's source: its language and that text as git blob ids (see lessonSchema). */
 export const translatedFromSchema = z
   .object({
-    lang: z.string().regex(/^[a-z]{2,3}(-[A-Z]{2})?$/),
+    lang: z.string().refine(isLocaleCode, `a language code like ${LOCALE_EXAMPLES}`),
     source: gitId(64, 'a git blob id (npm run i18n:status -- --mark writes it)').optional(),
     practice: gitId(64, 'a git blob id (npm run i18n:status -- --mark writes it)').optional(),
     rev: gitId(40, 'a git commit hash').optional(),

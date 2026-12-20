@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import type { AstroIntegration } from 'astro';
 import { loadConfig } from './src/lib/config';
 import { publicBuildProblem } from './src/lib/context';
+import { isLocaleCode } from './src/lib/locale-code';
 
 // Everything deployment-specific comes from site.config.yaml (or $SITE_CONFIG).
 const site = loadConfig();
@@ -44,7 +45,7 @@ const dropDisabledLocaleMedia: AstroIntegration = {
 function localeDirs(path: string): string[] {
   try {
     return readdirSync(path, { withFileTypes: true })
-      .filter((d) => d.isDirectory() && /^[a-z]{2,3}(-[A-Z]{2})?$/.test(d.name))
+      .filter((d) => d.isDirectory() && isLocaleCode(d.name))
       .map((d) => d.name);
   } catch {
     return [];

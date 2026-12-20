@@ -20,6 +20,7 @@ import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 import { parseDocument, type Document } from 'yaml';
 import { parseConfig } from '../src/lib/config.ts';
+import { LOCALE_PATTERN } from '../src/lib/locale-code.ts';
 import { answerHelp } from './lib/cli.ts';
 
 export interface Authority {
@@ -141,7 +142,7 @@ export function takeLocalizedNames(argv: string[]): { names: Record<string, stri
   const rest: string[] = [];
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i] ?? '';
-    const m = arg.match(/^--name-([a-z]{2,3}(?:-[A-Z]{2})?)(?:=(.*))?$/);
+    const m = arg.match(new RegExp(`^--name-(${LOCALE_PATTERN})(?:=(.*))?$`));
     if (!m?.[1]) rest.push(arg);
     else names[m[1]] = m[2] ?? argv[++i] ?? '';
   }

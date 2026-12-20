@@ -177,7 +177,9 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 ## Addresses
 
 The default language (`defaultLocale` in `site.config.yaml`) lives at the root, every other
-language under its ISO code, all under `basePath`:
+language under its language code, all under `basePath`. A code is a BCP 47 tag written the
+standard way: `es`, `pt-BR`, `es-419`, `zh-Hant` (`src/lib/locale-code.ts`, the one rule the
+config, the folders, the lesson stamps and every tool use):
 
 | Page | Default language (`lt`) | Other language (`en`) |
 |---|---|---|

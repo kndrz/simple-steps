@@ -11,8 +11,9 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isCollection, isMap, isScalar, parse, parseDocument, visit } from 'yaml';
+import { isLocaleCode } from '../../src/lib/locale-code.ts';
 
-export const LOCALE_CODE = /^[a-z]{2,3}(-[A-Z]{2})?$/;
+export { isLocaleCode, localeCodeProblem } from '../../src/lib/locale-code.ts';
 
 export const lessonsDir = (lang: string, root = '.') => join(root, 'content', lang, 'lessons');
 export const lessonDir = (lang: string, id: string, root = '.') => join(lessonsDir(lang, root), id);
@@ -33,7 +34,7 @@ export function contentLangs(root = '.'): string[] {
   const dir = join(root, 'content');
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && LOCALE_CODE.test(d.name))
+    .filter((d) => d.isDirectory() && isLocaleCode(d.name))
     .map((d) => d.name)
     .sort();
 }

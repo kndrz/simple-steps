@@ -33,7 +33,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { HINT_WORDS, localeMetaProblems, META_WORDS, type MetaWordList, metaWordList, SAME_WORDS } from '../src/lib/lesson-check.ts';
-import { lessonIds, LOCALE_CODE, NAME_FILES, readLesson, setFrontMatter, stampOf } from './lib/lessons.ts';
+import { lessonIds, localeCodeProblem, NAME_FILES, readLesson, setFrontMatter, stampOf } from './lib/lessons.ts';
 import { answerHelp } from './lib/cli.ts';
 
 /** "Español", "Português (Brasil)", "Lietuvių": the language's name in itself, first letter big. */
@@ -97,7 +97,8 @@ export const WORD_FLAGS = Object.fromEntries(
 ) as Record<string, MetaWordList>;
 
 export function newLocale(lang: string, from = 'en', root = '.', meta: LocaleMeta = {}): NewLocaleResult {
-  if (!LOCALE_CODE.test(lang)) throw new Error(`"${lang}" is not a language code like "es" or "pt-BR"`);
+  const langProblem = localeCodeProblem(lang);
+  if (langProblem) throw new Error(langProblem);
   if (lang === from) throw new Error('the new language and --from are the same');
   // A value given must be right (the same rule as lessons:check); one left out stays empty.
   const flagOf = (key: string) => key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);

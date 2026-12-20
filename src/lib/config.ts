@@ -6,8 +6,13 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'astro/zod';
+import { localeCodeProblem } from './locale-code.ts';
 
-const localeCode = z.string().regex(/^[a-z]{2,3}(-[A-Z]{2})?$/, 'use a code like "lt", "es" or "pt-BR"');
+/** A language code (src/lib/locale-code.ts: "lt", "pt-BR", "es-419", "zh-Hant"). */
+const localeCode = z.string().superRefine((code, ctx) => {
+  const problem = localeCodeProblem(code);
+  if (problem) ctx.addIssue({ code: 'custom', message: problem });
+});
 
 const lessonId = z.string().regex(/^\d{2,4}-[a-z0-9-]+$/, 'a lesson id like "01-email" (the file name in content/<lang>/lessons/)');
 

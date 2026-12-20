@@ -39,7 +39,7 @@ import { flatKeys, type Strings } from '../src/lib/strings.ts';
 import {
   contentLangs,
   lessonIds,
-  LOCALE_CODE,
+  isLocaleCode,
   NAME_FILES,
   notInLocales,
   readLesson,
@@ -92,7 +92,7 @@ export function i18nStatus(root = '.', template = 'en'): LangStatus[] {
   // The site's languages (every one there is, when the config names none).
   const locales = readSiteConfig(root).locales;
   const shown = (l: string) => !Array.isArray(locales) || locales.includes(l);
-  const langs = [...new Set([...uiLangs, ...contentLangs(root)])].filter((l) => LOCALE_CODE.test(l) && shown(l)).sort();
+  const langs = [...new Set([...uiLangs, ...contentLangs(root)])].filter((l) => isLocaleCode(l) && shown(l)).sort();
   const allIds = new Set(siteLangs(root).langs.flatMap((l) => lessonIds(l, root)));
   let history: boolean | undefined;
   const whole = () => (history ??= wholeHistory(root));
@@ -182,7 +182,7 @@ function defaultLocale(root = '.'): string | undefined {
 /** The language forks copy from: templateLocale of site.config.yaml (en when it does not say). */
 function templateLocale(root = '.'): string {
   const value = readSiteConfig(root).templateLocale;
-  return typeof value === 'string' && LOCALE_CODE.test(value) ? value : 'en';
+  return typeof value === 'string' && isLocaleCode(value) ? value : 'en';
 }
 
 /** How to see what changed in the source since a stamp (a blob id can be compared with the committed source). */

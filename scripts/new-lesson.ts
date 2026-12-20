@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 import { LESSON_ID, lessonNumber, RECIPES, type Recipe, type StepKind } from '../src/lib/schema.ts';
-import { contentLangs, lessonFile, lessonIds, LOCALE_CODE, mediaFolder, readLesson } from './lib/lessons.ts';
+import { contentLangs, lessonFile, lessonIds, localeCodeProblem, mediaFolder, readLesson } from './lib/lessons.ts';
 import { parse } from 'yaml';
 import { loadConfigFile } from './lib/config.mjs';
 import { answerHelp } from './lib/cli.ts';
@@ -162,7 +162,8 @@ const isRecipe = (value: string | undefined): value is Recipe => (RECIPES as rea
 
 export function newLesson(o: { lang: string; slug: string; recipe: Recipe; id?: string; title?: string; steps?: number; root?: string }) {
   const root = o.root ?? '.';
-  if (!LOCALE_CODE.test(o.lang)) throw new Error(`"${o.lang}" is not a language code like "lt" or "pt-BR"`);
+  const langProblem = localeCodeProblem(o.lang);
+  if (langProblem) throw new Error(langProblem);
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(o.slug)) throw new Error('--slug: lowercase letters, numbers and "-", e.g. send-a-photo');
   if (!isRecipe(o.recipe)) throw new Error(`--recipe: one of ${RECIPES.join(', ')} (docs/LESSONS.md#recipes)`);
   const id = o.id ?? `${nextNumber(root)}-${o.slug}`;
