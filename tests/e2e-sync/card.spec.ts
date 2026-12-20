@@ -5,6 +5,9 @@
 import { expect, type Page, test } from '@playwright/test';
 import { backend, config, deviceLessons, t } from './helpers';
 
+/** Three words of any alphabet (as normalizeWordCode keeps them) and a number: "obuolys-kate-saule-42", "μηλο-γατα-ηλιοσ-42". */
+const WORD_CODE = /^[\p{L}\p{M}]+(-[\p{L}\p{M}]+){2}-\d{2}$/u;
+
 /** Add made-up lessons (numbers 100 and on, not on this site) to the learner's progress on this device. */
 async function addLessons(page: Page, count: number, steps: number) {
   await page.evaluate(
@@ -54,7 +57,7 @@ test('word code: print on one device, type the words (without accents) on anothe
   await expect(page.locator('[data-word-code]')).toBeHidden();
   await page.getByRole('button', { name: t('card.wordMake') }).click();
   const words = page.locator('[data-word-code]');
-  await expect(words).toHaveAttribute('data-code', /^[a-z]+(-[a-z]+){2}-\d{2}$/);
+  await expect(words).toHaveAttribute('data-code', WORD_CODE);
   const shown = await words.innerText();
   const code = (await words.getAttribute('data-code'))!;
 
@@ -80,6 +83,70 @@ test('word code: print on one device, type the words (without accents) on anothe
   await other.close();
 });
 
+test('word code in Greek letters: made, kept by the server and found again, typed in capitals without accents', async ({ browser }) => {
+  // A Greek fork's word list (content/el/words.txt), in place of this site's: the page's own data.
+  const greek = ['μήλο', 'γάτα', 'ήλιος', 'θάλασσα', 'βουνό', 'ψωμί', 'δέντρο', 'φεγγάρι'];
+  // Swapped in the page before its script reads it (a response made up by page.route would count
+  // as a public page, and Chrome then blocks its calls to the backend on 127.0.0.1). The site's
+  // Trusted Types rule refuses the swap itself, so this one device skips the page's CSP.
+  const maker = await browser.newContext({ bypassCSP: true });
+  const page = await maker.newPage();
+  await page.addInitScript((words) => {
+    new MutationObserver((_, observer) => {
+      const data = document.getElementById('card-data');
+      try {
+        data!.textContent = JSON.stringify({ ...JSON.parse(data!.textContent!), words });
+        observer.disconnect();
+      } catch {
+        // not there yet, or not all of it yet
+      }
+    }).observe(document, { childList: true, subtree: true, characterData: true });
+  }, greek);
+  await page.goto(`lessons/00-how-to-use/1/`);
+  await page.goto(`lessons/00-how-to-use/done/`);
+  await page.goto(`card/`);
+  await page.getByRole('button', { name: t('card.wordMake') }).click();
+  const words = page.locator('[data-word-code]');
+  await expect(words).toHaveAttribute('data-code', WORD_CODE);
+  const code = (await words.getAttribute('data-code'))!;
+  const folded = greek.map((w) =>
+    w
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/ς/g, 'σ'),
+  );
+  expect(
+    code
+      .split('-')
+      .slice(0, 3)
+      .every((w) => folded.includes(w)),
+    code,
+  ).toBe(true);
+  const shown = await words.innerText(); // with the language's own letters: "μήλο γάτα ήλιος 42"
+  expect(
+    shown
+      .split(' ')
+      .slice(0, 3)
+      .every((w) => greek.includes(w)),
+    shown,
+  ).toBe(true);
+
+  const other = await browser.newContext();
+  const b = await other.newPage();
+  await b.goto(`restore/`);
+  await typeWords(
+    b,
+    shown
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toUpperCase(),
+    1,
+  );
+  expect((await deviceLessons(b))['00-how-to-use']?.finishedAt).toBeTruthy();
+  await other.close();
+  await maker.close();
+});
+
 test('word code for a learner with many lessons: 70 lessons of 8 steps fit (the QR text, not a copy of everything)', async ({
   page,
   browser,
@@ -90,7 +157,7 @@ test('word code for a learner with many lessons: 70 lessons of 8 steps fit (the 
   await page.goto(`card/`);
   await page.getByRole('button', { name: t('card.wordMake') }).click();
   const words = page.locator('[data-word-code]');
-  await expect(words).toHaveAttribute('data-code', /^[a-z]+(-[a-z]+){2}-\d{2}$/);
+  await expect(words).toHaveAttribute('data-code', WORD_CODE);
   const shown = await words.innerText();
 
   const other = await browser.newContext();
