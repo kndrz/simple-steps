@@ -44,6 +44,18 @@ forks should read **Changed** and **Removed** before pulling).
   rule off), set `textBudgetStrict` to `"true"` once your steps fit, run `npm run lessons:check`.
   English lessons no longer put words in brackets right after a button in bold ("**Paste**. On a
   computer, press Ctrl and V together."; a unit test): a fork's copy failed rule translation. Board: `docs/review/clear-r2.webp`.
+  After an outside review (23 MAJOR, all fixed in LT and EN): a link `tab:<screen>` opens one of
+  the site's own screens in a new tab (lesson 2 sends the learner to **My progress** so, and the
+  lesson stays open); rule `open` also stops the text of a Try it step, or a step to read, that asks
+  for typing into the address bar (lessons 5 and 22); rules `first-visit` and `label` read a cookie
+  key whatever its capitals; `copilot.com = Reject` in `meta.cookieWindows`; translation stamps
+  write their ids in quotes (`--mark`, `new-locale`, `migrate`; a unit test fails on a bare one).
+  Lesson 15 has a step 8 (Copilot, with its cookie strip and a way on when it asks to sign in). New
+  drawing `safety/two-step-page.svg`; redrawn `chatgpt/voice.svg` (the stop square),
+  `chatgpt/phone-camera.svg` (the iPhone's **Use Photo**), `claude/sign-up.svg`, and two switches
+  drawn still on; lesson 19's sign-in picture re-captured through copilot.com's own key. Forks: add
+  copilot.com's key to your `meta.cookieWindows` if your visitors see that strip, and run
+  `npm run i18n:status -- --mark <lang>/<id>` once per translation to quote its stamp.
 - **Try it on five more lessons.** A look-alike screen on the first step to do of lesson 1
   (Google's sign-in page: **Create account**, then **For my personal use**), lesson 3 (a password
   from words, then the capital letter and number a site asks for), lesson 4 (open Phone, then
