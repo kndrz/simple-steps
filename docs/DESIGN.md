@@ -381,7 +381,8 @@ word next to them is the name.
 - **Back / Next never cut a control in two** (WCAG 2.5.8): a link in the step's text, the come-back
   card's keys, the Open key and the way back, the zoom key, help, the tick and each part of Try it.
   The picture above the text gives way when it may; otherwise the block moves down whole, just below
-  the keys' top edge (`src/scripts/fit.ts`; `tests/e2e/fold.spec.ts` at 320 × 568, 768 × 1024 and
+  the keys' top edge (with the text twice as big a 1280 × 800 laptop may show the Open key only
+  after scrolling) (`src/scripts/fit.ts`; `tests/e2e/fold.spec.ts` at 320 × 568, 768 × 1024 and
   1280 × 800, `tests/e2e/a11y.spec.ts` with the text twice as big). The step fits itself again when
   the text size changes while it is open.
 
@@ -1103,7 +1104,7 @@ in two by Back / Next caps a page at 8. Each fix has a check that fails on the b
 | "Where do I start?" | 8.5 | 8 | 9 | on a phone the answers right under the question, its one line after them, the question a little smaller: the first answer is on a 320 × 568 phone's first screen for every question (it was under the fold), both answers on 360 × 740 |
 | A level's page, the lists, the start question | 9 | 9 | 9 | nothing to fix |
 | A lesson's first page | 9 | 9 | 9 | nothing to fix; topic and level stay two 48px rows at 360px (below) |
-| A step with the Open key | 9 | 8 | 9 | with the text twice as big a laptop showed the step in two squeezed columns, the top keys on two rows and the way back cut by Back / Next: now one column, the top keys in one row, the way back waits whole under the keys while the Open key stays in sight; a ticked "I did it" made the page 445px wide at 320px ("Good." now takes a row of its own) |
+| A step with the Open key | 9 | 8 | 9 | with the text twice as big a laptop showed the step in two squeezed columns, the top keys on two rows and the way back cut by Back / Next: now one column, the top keys in one row; the Open key and the way back never cut in two, each waits whole under Back / Next when it does not fit above them; a ticked "I did it" made the page 445px wide at 320px ("Good." now takes a row of its own) |
 | A step in the opened tab, the come-back card | 8.5 | 8 | 9 | the card's key cut by Back / Next at 320 × 568 (6 steps) and a link in the text at 768 × 1024: now whole (the picture gives way, or they wait under the keys); the card is tight on every screen (196 to 230px on a laptop, 160px now; across a page its keys right of its words, 94px) |
 | Try it | 7.5 | 8 | 9 | the drawn address bar takes a row of its own under 400px: "accounts.google.com" on one line at 390 and 412px (it broke in two); with the text twice as big the zoom key never half under the keys |
 | Check yourself | 9 | 9 | 9 | nothing to fix |
@@ -1113,7 +1114,7 @@ in two by Back / Next caps a page at 8. Each fix has a check that fails on the b
 | Legal pages | 7 | 9 | 9 | the outside review's fix holds (the side list stacks with the text twice as big) |
 | Not found | 9 | 9 | 9 | nothing to fix |
 
-<img src="review/look-r3-overview.webp" alt="Before with a grey frame, after with an amber one. Top row, phones in Lithuanian: Where do I start? at 320 by 568, before only the question shows, after the first answer Taip shows under it; a step with the come-back card, before its key Kaip grįžti čia is cut by Back and Next, after it waits whole under them; the drawn address bar at 412px, before accounts.google.com breaks in two, after it stands whole on a row of its own. Then a laptop step with the text twice as big: before two squeezed columns, the top keys on two rows and the way back cut by Back and Next; after one column, the top keys in one row and the Open key whole above Back and Next. Last, a laptop Try it step: before the come-back card's two keys run half the page each, after they stand right of its words in one short band." width="800">
+<img src="review/look-r3-overview.webp" alt="Before with a grey frame, after with an amber one. Top row, phones in Lithuanian: Where do I start? at 320 by 568, before only the question shows, after the first answer Taip shows under it; a step with the come-back card, before its key Kaip grįžti čia is cut by Back and Next, after it waits whole under them; the drawn address bar at 412px, before accounts.google.com breaks in two, after it stands whole on a row of its own. Then a laptop step with the text twice as big: before two squeezed columns, the top keys on two rows and the line about the Google tab cut by Back and Next; after one column, the top keys in one row and that line whole above Back and Next. Last, a laptop Try it step: before the come-back card's two keys run half the page each, after they stand right of its words in one short band." width="800">
 
 Per page group, before and after: [steps](review/look-r3-steps.webp) (the card at 320 × 568, a
 link at 768 × 1024, laptop steps with the text twice as big, the tick at 320px, the come-back card
