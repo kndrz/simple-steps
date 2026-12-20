@@ -21,6 +21,17 @@
 #   "On mobile, select the message box if you don't see the option", and check the label before typing.
 #   Not on a help page: in a phone's browser the side menu is closed and opens with the button with
 #   two lines at the top left; the new chat key is a pencil.
+# - Read live 2026-12-20 (clarity round 3, signed out, en-GB and lt-LT, phone, iPhone and computer):
+#   a phone shows only "Log in" at the top right (it opens "Log in or sign up": Continue with Google, Apple,
+#   phone, an email field, Continue; no Microsoft); a computer shows "Log in" and "Sign up for free" (step 2).
+#   The dictation bar: a cross at the left, the wave line, the square "Stop recording", then a blue arrow
+#   "Submit dictation" that sends at once (step 4). The + menu: Android "Camera" / "Photos" / "Files"; on an
+#   iPhone the + opens the phone's own photo chooser at once; on a computer "Add photos" (paper clip, first
+#   line), "Web search", then greyed lines (step 5; signed in, the help page says "Add photos & files").
+#   Settings signed out: a phone's side menu has a gear without a word at its foot > Data controls > "Improve
+#   the model for everyone"; a computer's side menu has the line "Settings", whose page shows the switch under
+#   "Data controls". Signed out the switch was already off (aria-checked false), so step 6 says "already off?
+#   leave it". Signed out there is no temporary-chat button and no chat list (steps 7, 8 say: skip).
 # - Cookie window (short line 1, step 1): chatgpt.com on a phone, signed out, from the EU, checked
 #   2026-12-19: "We use cookies", buttons "Reject non-essential" / "Accept all".
 # - Dictation (step 4), read 2026-12-19 in chatgpt.com's shipped code (the message box's dictation bar,
@@ -46,9 +57,9 @@
 # button does and keep the English name next to it.
 id: 16-chatgpt
 status: published
-translatedFrom: {lang: lt, source: "ef5d9ece3e8e"}
+translatedFrom: {lang: lt, source: "e102c00a4d31"}
 countryChecked: [step 3 warning]
-unverified: the sign-up buttons, what the sign-up asks for and the place of Temporary come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
+unverified: the first page, the sign-up window, the photo menu and the settings were read live, signed out (2026-12-20); what the sign-up asks for, your name and the profile menu, the switch's name when signed in, the place of Temporary and the delete words come from OpenAI's help pages and its message catalog; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 16
 group: ai
 title: Start with ChatGPT
@@ -94,13 +105,14 @@ steps:
     kind: do
     away: notice
     text: |
-      A free account saves your chats. Press the sign-up button (**Sign up** or **Sign up for free**) (1).
+      A free account saves your chats. Press **Sign up for free** (1). A phone shows only **Log in**: press that, it works for a new account too.
 
-      In the window (2), type your email address, or choose a Google, Apple or Microsoft account you already have. Then do what the screens ask. You may need to type a code from your email.
+      In the window (2), type your email address or choose Google or Apple. It asks your name and date of birth, and maybe a code from your email.
     image:
       src: media/shared/chatgpt/sign-up.svg
-      alt: 'The ChatGPT page. The number 1 marks the button for signing up at the top right. The number 2 marks the window that opens: three accounts you may already have, and a field for an email address.'
-    tip: In many countries you can also ask without an account, but then nothing is saved. When you sign up, ChatGPT asks for your name and your date of birth. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that window.
+      alt: 'The ChatGPT page. The number 1 marks the button for signing up at the top right. The number 2 marks the window that opens: three ways to sign in, and a field for an email address.'
+      marked: [Sign up for free]
+    tip: In many countries you can also ask without an account, but then nothing is saved. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that window.
   - title: Ask your first question
     kind: do
     text: |
@@ -117,49 +129,52 @@ steps:
   - title: Talk instead of typing
     kind: do
     text: |
-      Press the microphone (1) and say your question. Then press the square (2): your words appear in the text field. Check them and send.
+      Press the microphone (1) and say your question. Then press the square (2), not the blue arrow: your words appear in the text field. Check them and send.
 
       The first time, allow the use of the microphone.
     image:
       src: media/shared/chatgpt/voice.svg
       alt: 'Two ChatGPT pages. Left: 1 marks the microphone in the text field. Right: while you speak, a wavy line fills the field; 2 marks the round button with a square at its end.'
     tip: |
-      The cross next to the square throws the recording away. With the mouse on them, the microphone says **Dictate** and the sound waves **Start Voice**. A computer without a microphone? Skip this step.
+      The blue arrow sends the words at once, unchecked. The cross throws the recording away. With the mouse on them, the microphone says **Dictate** and the sound waves **Start Voice**. A computer without a microphone? Skip this step.
 
       The round button with sound waves, beside the microphone, starts a spoken conversation instead. The exit button (often a cross) ends it. In a spoken conversation ChatGPT answers aloud. On the free plan the spoken conversation has a daily limit. ChatGPT tells you when you reach it. Typing still works.
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus sign (**+**) (1), then **Photos** (2). Pick the photo.
+      Press the plus (**+**) (1), then **Photos** (2). An iPhone shows its own menu instead. On a computer: the first line, **Add photos**. Pick the photo.
 
-      Write what you want to know, and press the button with the arrow. For example:
+      Write your question and send it. For example:
 
       **What is this plant, and how do I look after it?**
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the second line of its menu, with a picture.'
-    tip: 'On a computer, that line is **Add photos & files**, with a paper clip. ChatGPT can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
-    warning: Before you send it, cover names, addresses and document numbers in the photo.
+      marked: [+, Photos]
+    tip: 'On a computer, **Add photos** has a paper clip. Signed in, it may say **Add photos & files**. On an iPhone, choose the photo library in its menu. ChatGPT can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
+    warning: First cover names, addresses and document numbers.
   - title: Stop AI training on your chats
     kind: do
     text: |
       On a phone, first open the side menu: two lines at the top left.
 
-      Press your name (1), **Settings** (2), then **Data controls** (3). Switch off **Improve the model for everyone** (4).
+      Press your name (1) and **Settings** (2). No account? Press the gear. Then **Data controls** (3). Switch off **Improve the model for everyone** (4). Already off? Leave it.
     image:
       src: media/shared/chatgpt/settings.svg
       alt: The settings of ChatGPT. 1 is your name at the bottom of the side menu. 2 is the line with a gear in the small menu. 3 is the section with a database sign. 4 is the first switch, still on, circled.
-    tip: 'Without an account there is no name: open **Settings** and turn off the same switch. It then works only in that browser. With an account, the switch works on every device. If you change nothing, OpenAI may use your chats to train its AI. Switching it off keeps your chats and everything else as they are.'
-    warning: Pressing the thumb up or thumb down under an answer still lets OpenAI train on that whole chat.
+      marked: [Settings, Data controls, Improve the model for everyone]
+    tip: 'Without an account, the switch works only in that browser; with an account, on every device. On a phone, the gear without a word is at the foot of the side menu. On a computer, it is the line **Settings**. If you change nothing, OpenAI may use your chats to train its AI. Switching it off keeps your chats and everything else as they are.'
+    warning: A thumb up or down under an answer still lets OpenAI train on that chat.
   - title: Use a temporary chat for private matters
     kind: do
     text: |
-      For a new chat, press the pencil (1) in the side menu. On a phone, open that menu first: two lines at the top left.
+      On a phone, open the side menu: two lines at the top left. Press the pencil (1), then the dashed speech bubble (2). Not there? Press the text field.
 
-      Press the speech bubble with a dashed line (2). Ask only when the screen says **Temporary chat**.
+      Ask when the screen says **Temporary chat**. No account? It is not there: skip.
     image:
       src: media/shared/chatgpt/temporary.svg
       alt: The ChatGPT page with an empty new chat. 1 is the pencil for a new chat in the side menu, circled. 2 is a speech bubble drawn with a dashed line at the top right, circled.
+      marked: [pencil, dashed speech bubble]
     explain:
       diagram: what-goes-where
       rows:
@@ -171,19 +186,20 @@ steps:
         - A temporary chat is not filed. Leave, and it is gone from your list.
         - OpenAI may still keep its own copy for up to 30 days.
         - So nothing goes into your folder, but it is not a secret.
-    tip: 'Bubble not there? Press the text field. A temporary chat is not saved in your chat list or used for training. When you leave, it is gone from your screen. OpenAI may still keep a copy for up to 30 days, for safety reasons.'
+    tip: 'A temporary chat is not saved in your chat list or used for training. When you leave, it is gone from your screen. OpenAI may still keep a copy for up to 30 days, for safety reasons.'
     warning: 'Temporary does not mean secret: no passwords or codes here either.'
   - title: Delete chats you no longer need
     kind: do
     text: |
       Your chats are in the side menu. On a phone, first open it: two lines at the top left. On a computer, point the mouse at the chat.
 
-      Press the three dots next to it (1), **Delete** (2), then confirm with **Delete chat**.
+      Press the three dots (1), **Delete** (2), then confirm with **Delete chat**. No account? There is no list: skip this.
     image:
       src: media/shared/chatgpt/delete.svg
       alt: The list of chats in the side menu of ChatGPT. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.
+      marked: [three dots, Delete]
     tip: 'No three dots on a phone? Press and hold the name of the chat, then **Delete**, and confirm. The ChatGPT app works the same way. OpenAI erases a deleted chat from its systems within 30 days. All chats at once: **Settings**, **Data controls**, then **Delete all**. You cannot get them back. In the iPhone app the button is **Delete all chats**, in the Android app **Clear chat history**.'
-    warning: '**Archive** only hides a chat; it does not delete it.'
+    warning: '“Archive” only hides a chat; it does not delete it.'
 ---
 ChatGPT is one of several AI apps. This lesson takes you from opening it to deleting your chats.
 
