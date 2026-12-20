@@ -1359,8 +1359,12 @@ export const SHARING_SKILLS = ['ai-photo', 'ai-explain', 'ai-second-opinion', 'c
  * three numbers covered, and cleaned a client's message only after it was pasted):
  * - an AI lesson with a skill of SHARING_SKILLS marks the step that gives the AI app its material
  *   (`shares:`), so a new lesson cannot leave it unsaid;
+ * - `shares:` stands on the step where the material goes into the AI app: pasted into its field or
+ *   the photo added, not where it is sent (second review 2026-12-20: lessons pasted, then deleted
+ *   names in the AI app's field, then sent; text in that field may already be read);
  * - a real document (`shares: document`) is shared only after a step of its own (`covers: true`,
- *   a step to do) where names, addresses and numbers are covered or deleted;
+ *   a step to do) where names, addresses and numbers are covered or deleted, outside the AI app:
+ *   before the step that opens it (`open:`), never on it or after it;
  * - its short version says so too, with a word of meta.coverWords (silent while the language has none).
  * Errors: a published lesson with one is not built.
  */
@@ -1388,6 +1392,19 @@ function checkPrivate(lesson: Lesson, coverWords: string[], add: Add) {
   }
   const documentAt = lesson.steps.findIndex((step) => step.shares === 'document');
   if (documentAt < 0) return;
+  // Where the AI app opens on the way to it: covering there or later is in the app already.
+  const appAt = lesson.steps.findIndex((step, i) => i <= documentAt && step.open !== undefined);
+  for (const [i, step] of lesson.steps.entries()) {
+    if (!step.covers || (i < documentAt && (appAt < 0 || i < appAt))) continue;
+    add(
+      'error',
+      'private-data',
+      `step ${i + 1}`,
+      i >= documentAt
+        ? `covers: true after the step that gives the document to AI (step ${documentAt + 1}, shares: document) is too late: clean a copy first, then paste or add it (docs/LESSONS.md#private-details)`
+        : `covers: true in the AI app (it opens on step ${appAt + 1}) is too late: what is pasted there may already be read; clean a copy outside it, in a note or on paper, before the step that opens it (docs/LESSONS.md#private-details)`,
+    );
+  }
   if (!lesson.steps.slice(0, documentAt).some((step) => step.covers)) {
     add(
       'error',

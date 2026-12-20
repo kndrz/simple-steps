@@ -317,14 +317,15 @@ export const stepSchema = z.object({
    * client's or a stranger's message, as a photo or pasted text: an earlier step of its own
    * (`covers: true`) has the names and numbers in it covered or deleted first. `example`: a made-up
    * one the lesson gives. `nothing-private`: the learner's own words, or a photo of a thing (a
-   * part, a label), with nothing about anyone in it. The step where it leaves for the AI app: the
-   * photo added, or the pasted text sent.
+   * part, a label), with nothing about anyone in it. The step where it goes into the AI app: the
+   * photo added, or the text pasted into its field (not where it is sent: the app may read the
+   * field before), so the `covers: true` step comes before the AI app opens.
    */
   shares: z.enum(SHARES).optional(),
   /**
    * This step, on its own, has the learner cover or delete what says who someone is (names,
    * addresses, ID, account, card, customer and reference numbers) before a later step shares the
-   * document (`shares: document`).
+   * document (`shares: document`), outside the AI app: on paper, or in a copy in a note.
    */
   covers: z.literal(true).optional(),
   /**

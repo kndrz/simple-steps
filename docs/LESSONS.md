@@ -429,23 +429,27 @@ drawings are the ones **Show me how** shows.
 
 A lesson that gives AI something to read (a photo of a letter, a pasted message) keeps names and
 numbers out of it (review 2026-12-20, finding 2: lesson 6 asked for a whole bank letter with three
-numbers covered; lesson 10 cleaned the client's message only after pasting it):
-- **Its own step first.** Before the learner adds the photo or sends the text, one `do` step has
-  them cover or delete everything that says who someone is: names, addresses, ID, account, card,
-  customer and reference numbers. Mark it `covers: true`.
-- **Mark the step that gives it** with `shares:` (the photo added, or the pasted text sent):
-  `document` for something real the learner got or keeps (a letter, a contract, a client's or a
-  stranger's message), `example` for a made-up one the lesson gives, `nothing-private` for the
-  learner's own words or a photo of a thing (a part, a label).
+numbers covered; lessons 10 and 12 pasted a message into the AI app and deleted names there):
+- **Its own step first, outside the AI app.** Before the learner adds the photo or pastes the
+  text into the AI app, one `do` step has them cover or delete everything that says who someone
+  is: names, addresses, ID, account, card, customer and reference numbers. On paper (slips over
+  the lines) or in a copy in a notes app, which they copy again. Mark it `covers: true`.
+- **Mark the step that gives it** with `shares:`: where it goes into the AI app (the photo added,
+  the text pasted into its field), not where it is sent: `document` for something real the
+  learner got or keeps (a letter, a contract, a client's or a stranger's message), `example` for
+  a made-up one the lesson gives, `nothing-private` for the learner's own words or a photo of a
+  thing (a part, a label).
 - **Say it in the short version** too: "Cover your name, address and numbers first".
-- **A made-up example to practise on** when the real thing is private: a letter or message written
-  for the lesson, with invented names.
+- **A made-up example to practise on, in the steps** (not in a tip): a letter, contract or message
+  written for the lesson, with invented names, that the learner can photograph or copy.
 
 `lessons:check`, rule `private-data` (errors in a published lesson): an AI lesson (`ai-stage:`)
 with a skill that gives AI something to read (`ai-photo`, `ai-explain`, `ai-second-opinion`,
 `copy-paste`) and no step marked `shares:`; `shares: document` with no `covers: true` step before
-it; `covers: true` on a step that is not `do`; a lesson with `shares: document` whose short version
-has no word of `meta.coverWords` ([TRANSLATING.md](TRANSLATING.md#the-sites-own-words)).
+it; a `covers: true` step on or after the step that opens the AI app (`open:`) on the way to the
+share, or after the share; `covers: true` on a step that is not `do`; a lesson with
+`shares: document` whose short version has no word of `meta.coverWords`
+([TRANSLATING.md](TRANSLATING.md#the-sites-own-words)).
 
 ### Recipes
 
