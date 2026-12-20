@@ -220,6 +220,9 @@ describe('word codes keep the card text, the same as the QR code', () => {
       expect(core.cleanCardText(text), text.slice(0, 40)).toBe(text);
     }
     expect(core.cleanCardText('v2~f=0-21,30~5=1-3,7!~12=1-4~13=!')).toBe('v2~f=0-21,30~5=1-3,7!~12=1-4~13=!');
+    // Ticks after ".": a lesson only ticked (sync brings ticks, not visits) is on the card too.
+    const ticks = 'v3~f=0-21~5=1-3,7.2,7!~12=1-4.3~14=.2-3';
+    expect(core.cleanCardText(ticks)).toBe(ticks);
   });
 
   it('refuses anything else: other types, versions, characters, numbers out of range, too long', () => {
@@ -237,7 +240,15 @@ describe('word codes keep the card text, the same as the QR code', () => {
       'v2~1=1~',
       'V2~1=1',
       'v1~00-how-to-use=1-4!',
-      'v3~1=1',
+      'v4~1=1',
+      'v2~1=1.2',
+      'v3~1=1.',
+      'v3~1=.',
+      'v3~1=1.0',
+      'v3~1=1.501',
+      'v3~1=1.2.3',
+      'v3~1=1!.2',
+      'v3~f=1.2',
       ' v2~1=1',
       'v2~1=1 ',
       'v2~1=1\n',

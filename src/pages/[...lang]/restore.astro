@@ -10,6 +10,7 @@ import Base from '../../layouts/Base.astro';
 import PageData from '../../components/PageData.astro';
 import { loadConfig } from '../../lib/config';
 import { lessonsFor } from '../../lib/content';
+import { ticksOf } from '../../lib/schema';
 import { makeT, stringsFor } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
 import { langOf, localeHref } from '../../lib/urls';
@@ -22,6 +23,8 @@ const t = makeT(lang);
 const words = config.features.progressSync;
 // Lesson id → number of steps: a card may only add progress this site really has (audit IN-3).
 const known = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, l.data.steps.length]));
+// Each lesson's tasks: a long card lists the lessons finished with every task done (src/lib/progress/card.ts).
+const tasks = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, ticksOf(l.data)]));
 ---
 <Base lang={lang} title={t('restore.title')} description={t('restore.intro')}>
   <h1>{t('restore.title')}</h1>
@@ -57,6 +60,7 @@ const known = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, l.
   }
   <PageData id="page-strings" data={stringsFor(lang, ['restore', 'save', 'who'])} />
   <PageData id="known-lessons" data={known} />
+  <PageData id="lesson-tasks" data={tasks} />
 </Base>
 <script>
   import { progressStore, syncAdapter, syncInBackground, type ProgressData } from '../../lib/progress';
@@ -69,6 +73,7 @@ const known = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, l.
   const status = $('[data-status]');
   const doneLink = $('[data-done-link]');
   const known = pageData<Record<string, number>>('known-lessons');
+  const tasks = pageData<Record<string, number[]>>('lesson-tasks');
   const findKey = () => document.querySelector('[data-word-form] button');
 
   function add(card: ProgressData, text: string) {
@@ -113,11 +118,11 @@ const known = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, l.
     say(status, s.restore.askDeclined, 'info');
   });
 
-  // QR link: /restore/#p=v2~… (the fragment never reaches a server; lessons are named by number).
+  // QR link: /restore/#p=v3~… (the fragment never reaches a server; lessons are named by number).
   const hash = new URLSearchParams(location.hash.slice(1)).get('p');
   if (hash !== null) {
     history.replaceState(null, '', location.pathname);
-    const card = decodeProgress(hash, Object.keys(known));
+    const card = decodeProgress(hash, Object.keys(known), undefined, tasks);
     if (!card || lessonsOn(card) === 0) say(status, s.restore.badQr, 'error');
     else askFirst(card, s.restore.fromQr);
   }
@@ -140,7 +145,7 @@ const known = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, l.
       try {
         const stored = await busy($<HTMLButtonElement>('button', form), s.save.busy, () => sync.loadCard(code));
         // The same text as the square code (cards kept before that: their progress), read the same way.
-        const card = cardFromStore(stored, Object.keys(known));
+        const card = cardFromStore(stored, Object.keys(known), undefined, tasks);
         if (!card || lessonsOn(card) === 0) {
           fieldError(input, error, s.restore.notFound);
           input.focus();

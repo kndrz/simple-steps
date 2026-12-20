@@ -2,9 +2,8 @@
  * Static mode (no backend): My progress, the printable card and restoring from its QR link.
  * Runs on any fork's build (texts come from the default locale's strings).
  */
-import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { config, root, t } from './helpers';
+import { config, guideStepsToDo, root, t } from './helpers';
 
 const lesson = `lessons/00-how-to-use/`;
 const key = `${config.siteId}:progress:v1`;
@@ -14,22 +13,7 @@ async function deviceProgress(page: import('@playwright/test').Page) {
   return state ? (state.progress[state.activeProfileId]?.lessons ?? {}) : {};
 }
 
-/**
- * The steps to do (with the "I did it" tick) of the guide lesson, by address, from the built pages.
- * A step that asks for the device (lesson 0's new tab differs by device) counts as its first
- * device's version: the device "My progress" counts while it does not know the learner's.
- */
-function stepsToDo(): string[] {
-  const list: string[] = [];
-  const page = (path: string) => readFileSync(`dist/${path}index.html`, 'utf8');
-  for (let n = 1; existsSync(`dist/${lesson}${n}/index.html`); n++) {
-    let path = `${lesson}${n}/`;
-    const asks = page(path).match(/data-device-question[\s\S]*?href="[^"]*?(lessons\/[^"]+\/)"/);
-    if (asks) path = asks[1]!;
-    if (page(path).includes('data-did-it') && !list.includes(path)) list.push(path);
-  }
-  return list;
-}
+const stepsToDo = guideStepsToDo;
 
 test('My progress counts the ticked steps; a lesson is finished only when every step to do is ticked', async ({ page }) => {
   const toDo = stepsToDo();
@@ -65,6 +49,46 @@ test('My progress counts the ticked steps; a lesson is finished only when every 
   await expect(row.locator('[data-state-text]')).toHaveText(t('progress.done'));
   await expect(row.locator('[data-count-text]')).toBeHidden();
   await expect(page.locator('[data-summary]')).toHaveText(t('progress.summary', { done: 1, total: await lessons() }));
+});
+
+/**
+ * Finding 7 of the 2026-12-20 review: with the first task skipped, the lessons said "Done" and the
+ * card "Finished" while My progress said 4 of 5. Now every screen says the same, and "Continue"
+ * leads back to the task skipped (src/lib/progress/state.ts › lessonView).
+ */
+test('a skipped task: no screen says finished, and Continue leads back to it', async ({ page }) => {
+  const [skipped, ...rest] = stepsToDo();
+  test.skip(!skipped || rest.length === 0, 'the guide lesson has fewer than two steps to do');
+  await page.goto(skipped!);
+  await page.locator('[data-plain-next]').click(); // "Next" without the tick
+  for (const path of rest) {
+    await page.goto(path);
+    await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+  }
+  await page.goto(`${lesson}done/`);
+
+  await page.goto('progress/');
+  const row = page.locator('[data-lesson-id="00-how-to-use"]');
+  await expect(row).toHaveAttribute('data-state', 'end');
+  await expect(row.locator('[data-count-text]')).toHaveText(t('progress.ticked', { n: rest.length, total: rest.length + 1 }));
+
+  await page.goto('card/');
+  const line = page.locator('[data-card-lessons] li');
+  await expect(line).toHaveAttribute('data-done', 'false');
+  await expect(line).toContainText(t('progress.reachedEnd'));
+  await expect(line).not.toContainText(t('progress.done'));
+
+  await page.goto('lessons/');
+  const card = page.locator('[data-lesson-list] [data-lesson-id="00-how-to-use"]').first();
+  await expect(card.locator('[data-done]')).toBeHidden();
+  await card.locator('[data-go]').click();
+  const n = skipped!.match(/(\d+)\/$/)![1];
+  await expect(page).toHaveURL(new RegExp(`/${n}/$`));
+  const box = page.getByRole('checkbox', { name: t('player.didIt') });
+  await expect(box).not.toBeChecked();
+  await box.check(); // done now: finished everywhere
+  await page.goto('lessons/');
+  await expect(card.locator('[data-done]')).toBeVisible();
 });
 
 test('My progress: "Continue where you stopped" on the first screen of a phone, then the lessons under way, finished, not started', async ({
@@ -145,8 +169,8 @@ test('download my data holds only the learner who is learning, not the others on
   await page.goto(`who/`);
   await page.getByRole('button', { name: t('who.add') }).click();
   await page.getByLabel(t('who.nameLabel')).fill('Ona');
-  await page.getByRole('button', { name: t('who.save') }).click();
-  await page.waitForURL((url) => !url.pathname.endsWith('/who/'));
+  await page.getByRole('button', { name: t('who.save'), exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`${root}$`));
   await page.goto(`${lesson}2/`);
   const data = await downloadMyData(page);
   expect(data.device.learner.label).toBe('Ona');
@@ -188,7 +212,10 @@ test('two tabs: a tick in the older tab keeps what the newer tab saved', async (
   expect(now.doneSteps).toHaveLength(2);
 });
 
-test('two tabs: after "Delete my progress" in one, the other shows the truth and a tick there restores nothing', async ({ context, page }) => {
+test('two tabs: after "Delete my progress" in one, the other shows the truth and a tick there restores nothing', async ({
+  context,
+  page,
+}) => {
   const [first] = stepsToDo();
   test.skip(!first, 'the guide lesson has no step to do');
   for (const n of [1, 2, 3]) await page.goto(`${lesson}${n}/`);
@@ -226,7 +253,7 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
   await expect(page.locator('[data-empty]')).toBeHidden();
   await expect(page.locator('[data-left-out]')).toBeHidden(); // everything fits the code
   const link = await page.locator('[data-card]').getAttribute('data-restore');
-  expect(link).toMatch(new RegExp(`^${config.url}${config.basePath}restore/#p=v2~0=1-2!$`));
+  expect(link).toMatch(new RegExp(`^${config.url}${config.basePath}restore/#p=v3~0=1-2!$`));
   // Static site: no word code section.
   await expect(page.locator('[data-words]')).toHaveCount(config.features.progressSync ? 1 : 0);
 

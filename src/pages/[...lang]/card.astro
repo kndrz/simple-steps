@@ -13,6 +13,7 @@ import { fill, lessonsFor } from '../../lib/content';
 import { makeT, stringsFor } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
 import { variantsOf } from '../../lib/progress/devices';
+import { ticksOf } from '../../lib/schema';
 import { absolute, langOf, localeHref } from '../../lib/urls';
 import { wordsFor } from '../../lib/words';
 
@@ -85,6 +86,7 @@ const words = config.features.progressSync;
         title: fill(l.data.title, l.lang, l.source),
         steps: l.data.steps.length,
         variants: variantsOf(l.data),
+        ticks: ticksOf(l.data),
       })),
       words: words ? wordsFor(lang) : [],
     }}
@@ -101,6 +103,7 @@ const words = config.features.progressSync;
     normalizeWordCode,
     qrSvgElement,
   } from '../../lib/progress/card';
+  import { countLine } from '../../lib/progress/state';
   import { $, fmt, pageData } from '../../lib/client/ui';
   import { nameOf } from '../../scripts/learner';
 
@@ -114,9 +117,14 @@ const words = config.features.progressSync;
   const store = progressStore();
   const profile = store.activeProfile();
   const progress = store.get();
-  // The square code and the words hold the same text; past what a code holds, it says how many
-  // lessons are left out (their progress stays on this device).
-  const { text: payload, leftOut } = encodeCard(progress);
+  // Only the lessons begun, then one line for the rest: one sheet however many lessons the site
+  // has. A lesson with steps per device counts the learner's device's steps; "Finished" means
+  // every task done, as everywhere (src/lib/progress/state.ts).
+  const { rows, notStarted } = cardRows(data.lessons, progress);
+  // The square code and the words hold the same text, ticks included; past what a code holds, it
+  // says how many lessons are left out (their progress stays on this device).
+  const complete = new Set(rows.filter((r) => r.done).map((r) => r.id));
+  const { text: payload, leftOut } = encodeCard(progress, { complete: (id) => complete.has(id) });
   const restoreLink = `${data.restoreUrl}#p=${payload}`;
 
   const card = $('[data-card]');
@@ -135,14 +143,15 @@ const words = config.features.progressSync;
     date: new Date().toLocaleDateString(document.documentElement.lang, { year: 'numeric', month: 'long', day: 'numeric' }),
   });
 
-  // Only the lessons started or finished, then one line for the rest: one sheet however many
-  // lessons the site has. A lesson with steps per device counts the learner's device's steps.
   const list = $('[data-card-lessons]');
-  const { rows, notStarted } = cardRows(data.lessons, progress);
   for (const r of rows) {
     const li = document.createElement('li');
     li.dataset.done = String(r.done);
-    li.textContent = `${r.title}: ${r.done ? s.progress.done : fmt(s.progress.stepsSeen, { n: r.seen, total: r.total })}`;
+    li.dataset.state = r.state;
+    const line = countLine({ state: r.state, ticked: r.ticked, toDo: r.toDo }, { seen: r.seen, total: r.total });
+    const count = line ? fmt(line.key === 'progress.ticked' ? s.progress.ticked : s.progress.stepsSeen, line) : '';
+    const said = r.state === 'finished' ? s.progress.done : r.state === 'end' ? `${s.progress.reachedEnd}. ${count}` : count;
+    li.textContent = `${r.title}: ${said}`;
     list.append(li);
   }
   const any = rows.length > 0;

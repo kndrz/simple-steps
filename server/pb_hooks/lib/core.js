@@ -178,14 +178,16 @@ function validRanges(text, min, max) {
 
 /**
  * What a word code keeps: the card's QR text as the site makes it (src/lib/progress/card.ts
- * encodeProgress), "v2~f=0-21,30~5=1-3,7!~12=1-4": lesson numbers, step ranges, "!" = finished,
- * "f=" = finished lessons without their steps. No times, no names, no ids. Returns the text, or
- * null for anything else (another type or version, other characters, too long, a number out of
- * range): the server stores only what a real card holds.
+ * encodeProgress), "v3~f=0-21,30~5=1-3,7.2!~12=1-4": lesson numbers, step ranges seen, after "."
+ * the steps ticked "I did it", "!" = end reached, "f=" = lessons finished with every task done,
+ * without their steps. Cards made before ticks were kept ("v2~…", no ".") are taken too. No
+ * times, no names, no ids. Returns the text, or null for anything else (another type or version,
+ * other characters, too long, a number out of range): the server stores only what a real card holds.
  */
 function cleanCardText(input) {
   if (typeof input !== 'string' || input.length > CARD_MAX) return null;
-  if (!/^v2(~[0-9f=,!-]+)+$/.test(input)) return null;
+  if (!/^v[23](~[0-9f=,!.-]+)+$/.test(input)) return null;
+  const v3 = input.charAt(1) === '3';
   const parts = input.split('~');
   for (let i = 1; i < parts.length; i++) {
     const finished = /^f=([0-9,-]+)$/.exec(parts[i]);
@@ -193,10 +195,14 @@ function cleanCardText(input) {
       if (!validRanges(finished[1], 0, MAX_LESSON_NUMBER)) return null;
       continue;
     }
-    const lesson = /^(\d{1,4})=([0-9,-]*)(!?)$/.exec(parts[i]);
+    const lesson = (v3 ? /^(\d{1,4})=([0-9,-]*)(?:\.([0-9,-]+))?(!?)$/ : /^(\d{1,4})=([0-9,-]*)()(!?)$/).exec(parts[i]);
     if (!lesson) return null;
-    // A lesson is on a card when it has steps seen or is finished ("7=!").
-    if (lesson[2] === '' ? lesson[3] !== '!' : !validRanges(lesson[2], 1, MAX_STEP)) return null;
+    const seen = lesson[2];
+    const ticked = lesson[3];
+    if (seen !== '' && !validRanges(seen, 1, MAX_STEP)) return null;
+    if (ticked && !validRanges(ticked, 1, MAX_STEP)) return null;
+    // A lesson is on a card when it has steps seen or ticked, or its end was reached ("7=!").
+    if (seen === '' && !ticked && lesson[4] !== '!') return null;
   }
   return input;
 }

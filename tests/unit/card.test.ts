@@ -8,6 +8,7 @@ import {
   decodeProgress,
   displayWordCode,
   encodeCard,
+  encodeCard as encodeCardAs,
   encodeProgress,
   MAX_CARD_TEXT,
   makeWordCode,
@@ -15,6 +16,7 @@ import {
   onlyKnownLessons,
   qrPath,
 } from '../../src/lib/progress/card';
+import { lessonView } from '../../src/lib/progress/state';
 import type { ProgressData } from '../../src/lib/progress/types';
 
 const server = createRequire(import.meta.url)('../../server/pb_hooks/lib/core.js');
@@ -33,7 +35,7 @@ const ids = ['00-how-to-use', '01-email', '02-empty'];
 
 describe('progress card QR payload', () => {
   it('is short: lesson numbers, ranges, finished marker, no times or names', () => {
-    expect(encodeProgress(progress)).toBe('v2~0=1-4!~1=1-3,5,7-8');
+    expect(encodeProgress(progress)).toBe('v3~0=1-4!~1=1-3,5,7-8');
   });
 
   it('round-trips (times become "now")', () => {
@@ -53,7 +55,7 @@ describe('progress card QR payload', () => {
     expect(renamed.lessons['00-how-this-works']?.seenSteps).toEqual([1, 2]);
     // Progress kept under an old and a new name of one lesson is one entry on the card.
     const both = { ...progress, lessons: { '05-old': progress.lessons['01-email']!, '05-new': progress.lessons['00-how-to-use']! } };
-    expect(encodeProgress(both)).toBe('v2~5=1-5,7-8!');
+    expect(encodeProgress(both)).toBe('v3~5=1-5,7-8!');
     // Without the site's lessons there is nothing a number could mean.
     expect(decodeProgress('v2~0=1-2')!.lessons).toEqual({});
   });
@@ -128,6 +130,9 @@ describe('progress card QR payload', () => {
 
 describe('a site with hundreds of lessons', () => {
   const at = (minute: number) => `2026-12-13T10:${String(minute % 60).padStart(2, '0')}:00.000Z`;
+  // These lessons have no tasks: finished is reaching the end (the card page asks lessonView).
+  const encodeProgress = (p: ProgressData) => encodeCard(p).text;
+  const encodeCard = (p: ProgressData) => encodeCardAs(p, { complete: (id) => !!p.lessons[id]?.finishedAt });
   const site = Array.from({ length: 600 }, (_, n) => `${String(n).padStart(2, '0')}-lesson-${n}`);
   const all = (finished: (n: number) => boolean): ProgressData => ({
     version: 1,
@@ -139,7 +144,7 @@ describe('a site with hundreds of lessons', () => {
 
   it('600 finished lessons fit one QR code and all come back finished', () => {
     const text = encodeProgress(all(() => true));
-    expect(text).toBe('v2~f=0-599');
+    expect(text).toBe('v3~f=0-599');
     expect(() => qrPath(`https://example.org/en/restore/#p=${text}`)).not.toThrow();
     const back = decodeProgress(text, site)!;
     expect(Object.keys(back.lessons)).toHaveLength(600);
@@ -203,8 +208,8 @@ describe('a site with hundreds of lessons', () => {
     };
     const { rows, notStarted } = cardRows(lessons, some);
     expect(rows).toEqual([
-      { id: '03-lesson-3', title: 'Lesson 03-lesson-3', done: false, seen: 2, total: 8 },
-      { id: '120-lesson-120', title: 'Lesson 120-lesson-120', done: true, seen: 8, total: 8 },
+      { id: '03-lesson-3', title: 'Lesson 03-lesson-3', state: 'started', done: false, seen: 2, total: 8, ticked: 0, toDo: 0 },
+      { id: '120-lesson-120', title: 'Lesson 120-lesson-120', state: 'finished', done: true, seen: 8, total: 8, ticked: 0, toDo: 0 },
     ]);
     expect(notStarted).toBe(598);
     expect(cardRows(lessons, { ...some, lessons: {} })).toEqual({ rows: [], notStarted: 600 });
@@ -219,6 +224,111 @@ describe('a site with hundreds of lessons', () => {
       lessons: { '900-device-test': { seenSteps: [1, 2, 3, 4], updatedAt: at(1) } },
     };
     expect(cardRows([lesson], seen).rows[0]).toMatchObject({ seen: 4, total: 5, done: false });
+  });
+});
+
+/**
+ * Finding 3 of the 2026-12-20 review: a card of a lesson with all five tasks done restored as
+ * "Tasks done: 0 of 5". A v3 card keeps the ticks; v2 and v1 cards still restore what they hold.
+ */
+describe('cards keep the ticks (v3)', () => {
+  const at = '2026-12-20T10:00:00.000Z';
+  const now = '2027-01-01T00:00:00.000Z';
+  // A lesson of 7 steps with tasks on steps 2, 4, 5, 6 and 7 (as lesson 5), and one without tasks.
+  const site = ['05-first-ai-question', '06-letter-photo', '07-family-message'];
+  const tasks = { '05-first-ai-question': [2, 4, 5, 6, 7], '06-letter-photo': [3], '07-family-message': [] };
+  const facts = (id: string) => ({ steps: 7, ticks: tasks[id as keyof typeof tasks] });
+  const lesson = (doneSteps: number[], finished = true) => ({
+    seenSteps: [1, 2, 3, 4, 5, 6, 7],
+    ...(doneSteps.length ? { doneSteps } : {}),
+    ...(finished ? { finishedAt: at } : {}),
+    updatedAt: at,
+  });
+  const restore = (p: ProgressData, complete?: (id: string) => boolean) =>
+    decodeProgress(encodeCard(p, { complete }).text, site, now, tasks)!.lessons;
+  const state = (l: ProgressData['lessons'][string] | undefined, id: string) => lessonView(l, facts(id)).status;
+
+  it('a full card: every task done comes back finished', () => {
+    const p: ProgressData = { version: 1, updatedAt: at, lessons: { '05-first-ai-question': lesson([2, 4, 5, 6, 7]) } };
+    expect(encodeProgress(p)).toBe('v3~5=1-7.2,4-7!');
+    const back = restore(p);
+    expect(back['05-first-ai-question']).toEqual({
+      seenSteps: [1, 2, 3, 4, 5, 6, 7],
+      doneSteps: [2, 4, 5, 6, 7],
+      finishedAt: now,
+      updatedAt: now,
+    });
+    expect(state(back['05-first-ai-question'], '05-first-ai-question')).toEqual({ state: 'finished', ticked: 5, toDo: 5 });
+  });
+
+  it('a partial card: a task skipped stays skipped (end reached, 4 of 5), a lesson under way keeps its ticks', () => {
+    const p: ProgressData = {
+      version: 1,
+      updatedAt: at,
+      lessons: { '05-first-ai-question': lesson([4, 5, 6, 7]), '06-letter-photo': { seenSteps: [1, 2, 3], doneSteps: [3], updatedAt: at } },
+    };
+    expect(encodeProgress(p)).toBe('v3~5=1-7.4-7!~6=1-3.3');
+    const back = restore(p);
+    expect(state(back['05-first-ai-question'], '05-first-ai-question')).toEqual({ state: 'end', ticked: 4, toDo: 5 });
+    expect(back['06-letter-photo']).toMatchObject({ seenSteps: [1, 2, 3], doneSteps: [3] });
+    expect(back['06-letter-photo']?.finishedAt).toBeUndefined();
+  });
+
+  it('ticks without steps seen (what sync brings to a second device) are on the card too', () => {
+    const p: ProgressData = { version: 1, updatedAt: at, lessons: { '06-letter-photo': { seenSteps: [], doneSteps: [3], updatedAt: at } } };
+    expect(encodeProgress(p)).toBe('v3~6=.3');
+    expect(restore(p)['06-letter-photo']).toMatchObject({ seenSteps: [], doneSteps: [3] });
+  });
+
+  it('old cards still restore what they hold: v2 and v1 have steps and the end, no ticks', () => {
+    const v2 = decodeProgress('v2~5=1-7!~7=1-3!', site, now, tasks)!.lessons;
+    expect(v2['05-first-ai-question']).toEqual({ seenSteps: [1, 2, 3, 4, 5, 6, 7], finishedAt: now, updatedAt: now });
+    expect(state(v2['05-first-ai-question'], '05-first-ai-question').state).toBe('end'); // its ticks were never printed
+    expect(state(v2['07-family-message'], '07-family-message').state).toBe('finished'); // no tasks: the end is enough
+    // A long v2 card's "f=" meant "end reached": no ticks come from it.
+    expect(decodeProgress('v2~f=5-7', site, now, tasks)!.lessons['05-first-ai-question']).toEqual({
+      seenSteps: [],
+      finishedAt: now,
+      updatedAt: now,
+    });
+    const v1 = decodeProgress('v1~05-first-ai-question=1-2!', site, now, tasks)!.lessons;
+    expect(v1['05-first-ai-question']).toEqual({ seenSteps: [1, 2], finishedAt: now, updatedAt: now });
+  });
+
+  it('a long card lists only the lessons finished with every task done; they come back with their tasks ticked', () => {
+    const p: ProgressData = {
+      version: 1,
+      updatedAt: at,
+      lessons: { '05-first-ai-question': lesson([2, 4, 5, 6, 7]), '06-letter-photo': lesson([]), '07-family-message': lesson([]) },
+    };
+    const complete = (id: string) => state(p.lessons[id], id).state === 'finished';
+    const { text } = encodeCard(p, { complete, easy: 0 });
+    expect(text).toBe('v3~f=5,7~6=1-7!'); // lesson 6 reached its end with its task left: written out
+    const back = decodeProgress(text, site, now, tasks)!.lessons;
+    expect(state(back['05-first-ai-question'], '05-first-ai-question')).toEqual({ state: 'finished', ticked: 5, toDo: 5 });
+    expect(state(back['06-letter-photo'], '06-letter-photo')).toEqual({ state: 'end', ticked: 0, toDo: 1 });
+    expect(state(back['07-family-message'], '07-family-message').state).toBe('finished');
+    // Without being told, no lesson is put in the list (it would come back with every task ticked).
+    expect(encodeCard(p, { easy: 0 }).text).toBe('v3~5=1-7.2,4-7!~6=1-7!~7=1-7!');
+  });
+
+  it('the server takes every v3 card the site makes', () => {
+    for (const p of [
+      {
+        version: 1 as const,
+        updatedAt: at,
+        lessons: { '05-first-ai-question': lesson([2, 4]), '06-letter-photo': { seenSteps: [], doneSteps: [3], updatedAt: at } },
+      },
+    ]) {
+      const text = encodeProgress(p);
+      expect(server.cleanCardText(text)).toBe(text);
+    }
+  });
+
+  it('the printed card says "Finished" only with every task done (finding 7)', () => {
+    const p: ProgressData = { version: 1, updatedAt: at, lessons: { '05-first-ai-question': lesson([4, 5, 6, 7]) } };
+    const rows = cardRows([{ id: '05-first-ai-question', title: 'AI', steps: 7, ticks: tasks['05-first-ai-question'] }], p).rows;
+    expect(rows[0]).toMatchObject({ state: 'end', done: false, ticked: 4, toDo: 5 });
   });
 });
 
