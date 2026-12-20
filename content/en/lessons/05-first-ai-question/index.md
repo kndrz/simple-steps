@@ -82,11 +82,11 @@ steps:
     text: |
       AI remembers what you are talking about. You do not need to repeat the question.
 
-      In the same field, write a short request, such as **Shorter** or **Explain it in simple words** (1). Press the button with the arrow again. A new, shorter answer appears under your request (2).
+      In the same field, write a short request, such as **Shorter** or **Explain it in simple words** (1). Press the button with the arrow again (2). A new, shorter answer appears under your request.
     image:
       src: media/shared/chatgpt/shorter.svg
-      alt: The ChatGPT page with a long answer. Under it the number 1 marks a short request, and the number 2 marks the new, shorter answer.
-      marked: [Shorter]
+      alt: The ChatGPT page with a long answer. In the text field under it, 1 marks a short request typed in, not sent yet, and 2 the round button with the arrow.
+      marked: [Shorter, Explain it in simple words, arrow]
     tip: Spelling mistakes do not matter. AI still understands.
   - title: Ask your own question
     kind: do

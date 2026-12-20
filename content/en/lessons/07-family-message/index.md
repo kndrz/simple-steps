@@ -69,10 +69,10 @@ steps:
       - **Less formal.**
       - **Funnier.**
 
-      AI writes a new message (2). You can ask as many times as you like.
+      Press the arrow (2). AI writes a new message. You can ask as many times as you like.
     image:
       src: media/shared/chatgpt/phone-shorter.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first message, 1 marks a short request and 2 the new, shorter message.'
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first message, 1 marks a short request typed in the field, not sent yet, and 2 the round button with the arrow.'
   - title: Copy the message
     kind: do
     text: |

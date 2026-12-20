@@ -67,10 +67,10 @@ steps:
       - **Ne taip oficialiai.**
       - **Linksmiau.**
 
-      DI parašys naują žinutę (2). Prašyti galite tiek kartų, kiek norite.
+      Paspauskite rodyklę (2). DI parašys naują žinutę. Prašyti galite tiek kartų, kiek norite.
     image:
       src: media/shared/chatgpt/phone-shorter.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmąja žinute skaičius 1 žymi trumpą prašymą, 2 – naują, trumpesnę žinutę.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmąja žinute 1 žymi laukelyje įrašytą, dar neišsiųstą trumpą prašymą, 2 – apvalų mygtuką su rodykle.'
   - title: Nukopijuokite žinutę
     kind: do
     text: |
