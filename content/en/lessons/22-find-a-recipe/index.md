@@ -13,7 +13,7 @@
 # Chrome on an Android phone has none of its own: the phone's back (swipe in from an edge, or its Back key).
 id: 22-find-a-recipe
 status: published
-translatedFrom: {lang: lt, source: "9f8796ad8421", practice: "21d57e4ebb08"}
+translatedFrom: {lang: lt, source: "02db0e128bf9", practice: "21d57e4ebb08"}
 order: 22
 group: internet
 title: Find a recipe on the internet
@@ -41,7 +41,7 @@ steps:
   - title: Practise on a copy of a search page
     kind: do
     text: |
-      Try it right away: press the address bar, type, open a recipe.
+      Try it right away, on a copy of a search page.
 
       The next steps explain each part.
   - title: The browser
@@ -57,16 +57,16 @@ steps:
   - title: The address bar
     kind: read
     text: |
-      The browser window has a long field with the address of the website. That is the address bar. On a phone it is at the top or at the bottom of the screen.
+      The long field with the website's address is the address bar. On a phone it is at the top or at the bottom of the screen.
 
-      When you press it once, the address turns blue or a blinking line appears. Type at once: your words replace the address.
+      When you press it once, the address turns blue or a blinking line appears. Words typed then replace the address. You try it in step 7, in a new tab.
     image:
       src: media/shared/search/address-bar.svg
       alt: A browser window with an empty page. The long field at the top, the address bar, is circled.
   - title: What to type
     kind: read
     text: |
-      In the address bar you type what you look for, in plain words. For example: **soup recipe** (1).
+      What you look for goes in the address bar, in plain words. For example: **soup recipe** (1).
 
       Then you press the Enter key (2). On a phone it is the key at the bottom right: with an arrow, a magnifying glass or a word.
     image:

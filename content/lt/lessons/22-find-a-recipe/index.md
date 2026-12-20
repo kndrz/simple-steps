@@ -39,7 +39,7 @@ steps:
   - title: Pasipraktikuokite panašiame puslapyje
     kind: do
     text: |
-      Išbandykite iš karto: paspauskite adreso eilutę, parašykite, atidarykite receptą.
+      Išbandykite iš karto, paieškos puslapio kopijoje.
 
       Kiti žingsniai paaiškins kiekvieną dalį.
   - title: Naršyklė
@@ -55,16 +55,16 @@ steps:
   - title: Adreso eilutė
     kind: read
     text: |
-      Naršyklės lange yra ilgas laukelis su svetainės adresu. Tai adreso eilutė. Telefone ji būna ekrano viršuje arba apačioje.
+      Ilgas laukelis su svetainės adresu – tai adreso eilutė. Telefone ji būna ekrano viršuje arba apačioje.
 
-      Paspaudus ją vieną kartą, adresas nusidažo mėlynai arba atsiranda mirksintis brūkšnelis. Rašykite iš karto: jūsų žodžiai pakeis adresą.
+      Paspaudus ją vieną kartą, adresas nusidažo mėlynai arba atsiranda mirksintis brūkšnelis. Tada parašyti žodžiai pakeičia adresą. Tai išbandysite 7 žingsnyje, naujame skirtuke.
     image:
       src: media/shared/search/address-bar.svg
       alt: Naršyklės langas su tuščiu puslapiu. Apibrėžtas ilgas laukelis viršuje – adreso eilutė.
   - title: Ką įrašyti
     kind: read
     text: |
-      Į adreso eilutę parašote, ko ieškote, paprastais žodžiais. Pavyzdžiui: **sriubos receptas** (1).
+      Tai, ko ieškote, rašoma į adreso eilutę paprastais žodžiais. Pavyzdžiui: **sriubos receptas** (1).
 
       Tada paspaudžiate klavišą „Enter“ (2). Telefone tai klavišas apačioje dešinėje: su rodykle, didinamuoju stiklu arba žodžiu.
     image:
