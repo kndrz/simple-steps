@@ -1,5 +1,5 @@
 import { DEFAULT_PICTURE, isOldEmoji, pictureName } from '../pictures';
-import { emptyProgress, mergeProgress } from './merge';
+import { emptyProgress, mergeProgress, tickTime } from './merge';
 import { applyMoves, pendingMoves, STEP_MOVES } from './moves';
 import type { KeyValueStorage, LessonProgress, Profile, ProgressData, ProgressStore } from './types';
 
@@ -273,11 +273,14 @@ export class LocalProgressStore implements ProgressStore {
   }
 
   setStepDone(lessonId: string, step: number, done: boolean, profileId?: string) {
-    this.lesson(lessonId, profileId, (lesson) => {
+    this.lesson(lessonId, profileId, (lesson, now) => {
       const ticked = new Set(lesson.doneSteps ?? []);
+      if (ticked.has(step) === done) return;
       if (done) ticked.add(step);
       else ticked.delete(step);
       lesson.doneSteps = [...ticked].sort((a, b) => a - b);
+      // When it changed, so a sync keeps the later change of this tick (src/lib/progress/merge.ts).
+      lesson.tickedAt = { ...lesson.tickedAt, [step]: tickTime(now, lesson.tickedAt?.[step]) };
     });
   }
 

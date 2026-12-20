@@ -49,7 +49,9 @@ export async function message(id: string): Promise<{ Text: string; HTML: string;
   return (await fetch(`${mailpit}/api/v1/message/${id}`)).json();
 }
 
-export async function deviceLessons(page: Page): Promise<Record<string, { seenSteps: number[]; finishedAt?: string }>> {
+export async function deviceLessons(
+  page: Page,
+): Promise<Record<string, { seenSteps: number[]; doneSteps?: number[]; tickedAt?: Record<string, string>; finishedAt?: string }>> {
   const state = JSON.parse((await page.evaluate((k) => localStorage.getItem(k), `${config.siteId}:progress:v1`)) ?? 'null');
   return state ? (state.progress[state.activeProfileId]?.lessons ?? {}) : {};
 }
@@ -69,4 +71,32 @@ export async function logIn(page: Page, email: string, nth = 1) {
   await page.getByLabel(t('save.codeLabel')).fill(`${code.slice(0, 3)} ${code.slice(3)}`);
   await page.getByRole('button', { name: t('save.check') }).click();
   await expect(page.getByRole('heading', { name: t('save.doneTitle') })).toBeVisible();
+}
+
+/**
+ * The first steps of a lesson with the "I did it" tick (its tasks), by number, read from the pages
+ * without opening them (opening a step marks it seen).
+ */
+export async function tasksOf(page: Page, lesson: string, count = 2): Promise<number[]> {
+  const found: number[] = [];
+  for (let n = 1; found.length < count && n < 30; n++) {
+    const res = await page.request.get(`${lesson}${n}/`);
+    if (!res.ok()) break;
+    if ((await res.text()).includes('data-did-it')) found.push(n);
+  }
+  if (found.length < count) throw new Error(`${lesson} has fewer than ${count} tasks on its shared steps`);
+  return found;
+}
+
+/** Tick (or take away) the "I did it" of a step, as a learner does. */
+export async function tick(page: Page, path: string, done = true) {
+  await page.goto(path);
+  const box = page.getByRole('checkbox', { name: t('player.didIt') });
+  await box.setChecked(done);
+}
+
+/** What the account holds now (GET /api/ss/progress with the device's login key). */
+export async function accountLessons(page: Page) {
+  const r = await fetch(`${backend}/api/ss/progress`, { headers: { Authorization: (await token(page))! } });
+  return (await r.json()).lessons as Record<string, { seenSteps: number[]; doneSteps?: number[]; finishedAt?: string }>;
 }

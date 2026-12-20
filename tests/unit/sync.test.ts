@@ -72,11 +72,24 @@ describe('PocketBaseSync', () => {
     expect(t.sessions.get('p1')).toBeNull();
   });
 
-  it('push returns the server union; delete and sign out remove the login key', async () => {
-    const union = { version: 1, lessons: { x: { seenSteps: [1, 2], updatedAt: 'now' } }, updatedAt: 'now' };
-    const t = setup({ 'PUT /api/ss/progress': () => [200, union], 'DELETE /api/ss/account': () => [204, null] });
+  it('push sends ticks and finished lessons and returns the account; delete and sign out remove the login key', async () => {
+    const account = {
+      version: 1,
+      lessons: { x: { seenSteps: [], doneSteps: [2], tickedAt: { 2: 'now' }, updatedAt: 'now' } },
+      updatedAt: 'now',
+    };
+    let sent: unknown;
+    const t = setup({
+      'PUT /api/ss/progress': (b) => {
+        sent = b;
+        return [200, account];
+      },
+      'DELETE /api/ss/account': () => [204, null],
+    });
     t.sessions.set('p1', 'tok');
-    expect(await t.sync.push({ version: 1, lessons: {}, updatedAt: 'now' })).toEqual(union);
+    const payload = { version: 1 as const, lessons: { x: { doneSteps: [2], tickedAt: { 2: 'now' } } } };
+    expect(await t.sync.push(payload)).toEqual(account);
+    expect(sent).toEqual(payload);
     await t.sync.deleteAccount();
     expect(await t.sync.isSignedIn()).toBe(false);
     expect(t.storage.map.size).toBe(0);

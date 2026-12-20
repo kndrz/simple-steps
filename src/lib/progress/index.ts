@@ -4,6 +4,7 @@
  */
 import { CardCodeCache } from './card-cache';
 import { LocalProgressStore, progressKey } from './local';
+import { syncPayload } from './merge';
 import { PocketBaseSync } from './pocketbase';
 import { SessionStore } from './session';
 import type { ProgressData, ProgressStore, ProgressSyncAdapter } from './types';
@@ -136,13 +137,17 @@ export function syncAdapter(): ProgressSyncAdapter | null {
   return adapter;
 }
 
-/** Union of device and account progress, saved on both sides. */
+/**
+ * Sends the device's ticks and finished lessons; what the account has comes back and joins the
+ * device's progress (mergeProgress: each tick keeps its later change).
+ */
 export async function syncNow(): Promise<ProgressData | null> {
   const sync = syncAdapter();
   if (!sync || !(await sync.isSignedIn())) return null;
   const store = progressStore();
   const profileId = store.activeProfile().id;
-  const server = await sync.push(store.get(profileId));
+  // Ticks and finished lessons only: the steps only seen stay on this device.
+  const server = await sync.push(syncPayload(store.get(profileId)));
   // Added to what is stored now (another tab may have changed it while the request ran).
   store.mergeIn(server, profileId);
   return store.get(profileId);

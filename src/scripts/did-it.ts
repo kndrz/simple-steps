@@ -5,7 +5,7 @@
  * The browser's Back button may show the step from its memory (back/forward cache) as it was
  * before the tick, and another tab may tick it: the box is read again from the saved progress then.
  */
-import { onProgressChange, type ProgressStore } from '../lib/progress';
+import { onProgressChange, type ProgressStore, syncInBackground } from '../lib/progress';
 
 /** `store` gives the progress store of the moment (src/lib/progress › progressStore). */
 export function initDidIt(store: () => ProgressStore, lesson: string, step: number) {
@@ -25,6 +25,7 @@ export function initDidIt(store: () => ProgressStore, lesson: string, step: numb
   box.addEventListener('change', () => {
     store().setStepDone(lesson, step, box.checked);
     show();
+    syncInBackground(); // logged in with the optional backend: the tick (or its removal) goes at once
   });
   // Saved before the browser follows the link (localStorage writes at once); the box shows it too,
   // so the page kept in the browser's memory is right when the learner comes back.

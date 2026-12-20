@@ -8,7 +8,7 @@ Last updated: {{legal.lastUpdated}}
 
 - You can use every lesson **without an account**. We don't need your name, age or phone number.
 - No ads, no tracking, no analytics tools, no embeds from other companies (such as video players or web fonts).
-{{#if features.progressSync}}- If you choose to save your progress across devices, we keep only your **email address and the lesson steps you finished**.
+{{#if features.progressSync}}- If you choose to save your progress across devices, we keep only your **email address, the tasks you ticked "I did it" and the lessons you finished**. The steps you only opened stay on your device.
 {{else}}- Right now this website does not ask for your email address or any other personal data.
 {{/if}}- You can see or delete your data at any time.
 
@@ -47,7 +47,7 @@ In your browser's local storage (*localStorage*), the website remembers the lear
 If you choose "Save my progress", we process:
 
 - your **email address**, to send you a 6-digit login code;
-- the **lesson steps you finished** (lesson, step and date), so your progress follows you to another device;
+- the **tasks you ticked "I did it"** (lesson, step and when you ticked it) and the **lessons you finished** (lesson and date), so your progress follows you to another device. If you take a tick away, we keep that it was taken away and when, so your other devices take it away too. The steps you only opened are never sent: they stay on each device;
 - when your account was made and last used, so we can delete accounts nobody uses;
 - the login codes we sent you, stored scrambled (as a hash), for at most two days, to stop abuse (for example too many codes or wrong tries for one address).
 
@@ -59,9 +59,9 @@ If you choose "Save my progress", we process:
 {{/if}}
 ### {{#if features.progressSync}}4{{else}}3{{/if}}. Printable progress card (optional)
 
-When you print your progress card, its square code (QR code) contains the lesson steps you finished. It exists only on your paper and in the link it opens; nothing is sent to us. Opening such a link asks you before it adds anything.
+When you print your progress card, its square code (QR code) contains which lesson steps you opened, which tasks you ticked and which lessons you finished. It exists only on your paper and in the link it opens; nothing is sent to us. Opening such a link asks you before it adds anything.
 {{#if features.progressSync}}
-If you press "Make the words", the card also gets a short word code. Only then we store the list of finished steps under that code, with the day it was made, **without your email address, name or any other data about you**. It is not linked to an account, so deleting your account does not delete it; it is deleted when nobody has used it for {{legal.inactiveAccountMonths}} months.
+If you press "Make the words", the card also gets a short word code. Only then we store that same list (steps opened, tasks ticked, lessons finished) under that code, with the day it was made, **without your email address, name or any other data about you**. It is not linked to an account, so deleting your account does not delete it; it is deleted when nobody has used it for {{legal.inactiveAccountMonths}} months.
 {{/if}}
 ## Cookies
 

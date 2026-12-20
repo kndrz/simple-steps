@@ -1,13 +1,31 @@
 /** Save my progress: 6-digit email code, merge, export, delete, per-email limits. */
 import { expect, test } from '@playwright/test';
-import { backend, codeFor, config, deviceLessons, lang, logIn, message, newEmail, t, token } from './helpers';
+import {
+  accountLessons,
+  backend,
+  codeFor,
+  config,
+  deviceLessons,
+  lang,
+  logIn,
+  message,
+  newEmail,
+  t,
+  tasksOf,
+  tick,
+  token,
+} from './helpers';
 
 const lesson0 = `lessons/00-how-to-use/`;
 
-test('code login: device progress goes into the account; the email is plain and in the right language', async ({ page }) => {
+test('code login: device ticks go into the account, steps only seen do not; the email is plain and in the right language', async ({
+  page,
+}) => {
   const email = newEmail('login');
+  const [task] = await tasksOf(page, lesson0, 1);
   await page.goto(`${lesson0}1/`);
   await page.goto(`${lesson0}2/`);
+  await tick(page, `${lesson0}${task}/`);
   await page.goto(`progress/`);
   // Email saving on: the offer says so (off, it says nothing of email: tests/e2e/progress.spec.ts).
   await expect(page.locator('[data-other-device-text]')).toHaveText(`${t('progress.otherDeviceText')} ${t('progress.otherDeviceEmail')}`);
@@ -42,7 +60,8 @@ test('code login: device progress goes into the account; the email is plain and 
   // Asked without a language, the export speaks the site's default one (never a fixed language).
   expect(data.about).toBe(t('progress.exportAbout'));
   expect(data.account.verified).toBe(true);
-  expect(data.progress.filter((r: any) => r.lesson === '00-how-to-use').map((r: any) => r.step)).toEqual([1, 2]);
+  // Only the tick (finding 14 of the 2026-12-20 review): the steps only seen stay on the device.
+  expect(data.progress.filter((r: any) => r.lesson === '00-how-to-use').map((r: any) => [r.step, r.undone])).toEqual([[task, false]]);
   expect(Object.keys(data.account).sort()).toEqual(['created', 'email', 'inactivityWarningSent', 'lastActive', 'updated', 'verified']);
   // Login codes are in the export (Art. 15), the code itself never (only a hash is stored, left out).
   expect(data.loginCodes).toHaveLength(1);
@@ -57,45 +76,61 @@ test('code login: device progress goes into the account; the email is plain and 
   expect((await again.json()).reason).toBe('expired');
 });
 
-test('merge: two devices end up with the union of their progress', async ({ browser }) => {
-  // Only lesson 0 has written steps today (the others are drafts), so both devices use it.
+/**
+ * Finding 14 of the 2026-12-20 review: sync kept the steps seen and dropped the ticks. Now a
+ * second device gets the ticks and finished lessons (the same state everywhere, finding 7), the
+ * steps seen stay on each device, and a tick taken away goes away on the other device too
+ * (council 2026-12-20: the later change of each tick wins).
+ */
+test('a second device: ticks and finished lessons travel, steps only seen stay, a tick taken away goes away there too', async ({
+  browser,
+}) => {
   const email = newEmail('merge');
   const a = await (await browser.newContext()).newPage();
   const b = await (await browser.newContext()).newPage();
+  const [first, second] = await tasksOf(a, lesson0, 2);
   await a.goto(`${lesson0}1/`);
-  await a.goto(`${lesson0}2/`);
+  await tick(a, `${lesson0}${first}/`);
   await logIn(a, email, 1);
 
-  await b.goto(`${lesson0}4/`);
+  await b.goto(`${lesson0}${second}/`);
   await logIn(b, email, 2);
-  expect((await deviceLessons(b))['00-how-to-use']?.seenSteps).toEqual([1, 2, 4]);
+  const onB = (await deviceLessons(b))['00-how-to-use']!;
+  expect(onB.doneSteps).toEqual([first]);
+  expect(onB.seenSteps).toEqual([second]); // A's steps seen stayed on A
+  const server = (await accountLessons(b))['00-how-to-use']!;
+  expect(server.seenSteps).toEqual([]);
+  expect(server.doneSteps).toEqual([first]);
 
-  // Device A picks up B's step on its next visit to the lessons list, and redraws its keys.
-  await a.goto(`lessons/`);
-  await expect.poll(async () => (await deviceLessons(a))['00-how-to-use']?.seenSteps).toEqual([1, 2, 4]);
-  await expect(a.getByRole('link', { name: t('lessons.continue', { n: 4 }) })).toBeVisible();
+  // Taken away on A: B learns it on its next visit to the lessons list.
+  await tick(a, `${lesson0}${first}/`, false);
+  await expect.poll(async () => (await accountLessons(a))['00-how-to-use']?.doneSteps ?? []).toEqual([]);
+  await b.goto('lessons/');
+  await expect.poll(async () => (await deviceLessons(b))['00-how-to-use']?.doneSteps ?? []).toEqual([]);
 
-  // A new step on B reaches the account right away.
-  await b.goto(`${lesson0}5/`);
-  await expect
-    .poll(async () => {
-      const r = await fetch(`${backend}/api/ss/progress`, { headers: { Authorization: (await token(b))! } });
-      return (await r.json()).lessons['00-how-to-use']?.seenSteps;
-    })
-    .toEqual([1, 2, 4, 5]);
+  // Ticked again on B, later: A gets it back, and keeps it after its own next sync.
+  await tick(b, `${lesson0}${first}/`);
+  await expect.poll(async () => (await accountLessons(b))['00-how-to-use']?.doneSteps).toEqual([first]);
+  await a.goto('lessons/');
+  await expect.poll(async () => (await deviceLessons(a))['00-how-to-use']?.doneSteps).toEqual([first]);
+  await a.goto('progress/');
+  await expect.poll(async () => (await deviceLessons(a))['00-how-to-use']?.doneSteps).toEqual([first]);
+  expect((await deviceLessons(a))['00-how-to-use']?.seenSteps).toEqual([1, first]);
 });
 
 test('download my data includes the account; log out keeps the device progress', async ({ page }) => {
   const email = newEmail('export');
+  const [task] = await tasksOf(page, lesson0, 1);
   await page.goto(`${lesson0}1/`);
+  await tick(page, `${lesson0}${task}/`);
   await logIn(page, email);
   await page.goto(`save/`);
   await expect(page.getByText(t('save.signedIn'))).toBeVisible();
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: t('progress.download') }).click()]);
   const file = JSON.parse(Buffer.concat(await (await download.createReadStream()).toArray()).toString());
   expect(file.account.account.email).toBe(email);
-  expect(file.account.progress.length).toBeGreaterThan(0);
-  expect(Object.values(file.device.progress)[0]).toHaveProperty(['lessons', '00-how-to-use']);
+  expect(file.account.progress.map((r: { step: number }) => r.step)).toEqual([task]);
+  expect(file.device.progress.lessons).toHaveProperty('00-how-to-use');
 
   const old = (await token(page))!;
   await page.getByRole('button', { name: t('save.signOut') }).click();
@@ -103,7 +138,7 @@ test('download my data includes the account; log out keeps the device progress',
   expect(await token(page)).toBeNull();
   // Logging out ends the login key on the server too (audit BE-8).
   expect((await fetch(`${backend}/api/ss/export`, { headers: { Authorization: old } })).status).toBe(401);
-  expect((await deviceLessons(page))['00-how-to-use']?.seenSteps).toEqual([1]);
+  expect((await deviceLessons(page))['00-how-to-use']?.seenSteps).toEqual([1, task]);
 });
 
 test('delete my account: asks once, then the server forgets the email at once', async ({ page }) => {

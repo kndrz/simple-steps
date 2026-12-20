@@ -1,8 +1,9 @@
 /**
  * Progress model (docs/decisions, 001 option B): lessons are always open, progress is kept
- * on the device, with simple named profiles for shared devices. A backend can later sync it
- * through a ProgressSyncAdapter (6-digit email code). Nothing here may hold more than
- * a profile label and finished steps: no email on the device, no names sent anywhere.
+ * on the device, with simple named profiles for shared devices. A backend can sync the ticks and
+ * finished lessons through a ProgressSyncAdapter (6-digit email code). Nothing here may hold more
+ * than a profile label and the steps seen, ticked and finished: no email on the device, no names
+ * sent anywhere, the steps only seen never leave it.
  */
 
 export interface Profile {
@@ -18,6 +19,12 @@ export interface LessonProgress {
   seenSteps: number[];
   /** Steps the learner ticked "I did it" on. Optional: older saved progress has none. */
   doneSteps?: number[];
+  /**
+   * When each tick last changed (step → ISO time): a step here and not in doneSteps had its tick
+   * taken away then. A sync keeps the later change per step (mergeProgress; council 2026-12-20).
+   * Ticks saved before it existed have no time.
+   */
+  tickedAt?: Record<string, string>;
   /** ISO time the learner reached the end of the lesson. */
   finishedAt?: string;
   updatedAt: string;
@@ -27,6 +34,16 @@ export interface ProgressData {
   version: 1;
   lessons: Record<string, LessonProgress>;
   updatedAt: string;
+}
+
+/**
+ * What sync sends (finding 14 of the 2026-12-20 review): explicit completions only, the "I did it"
+ * ticks (with the time each changed, a tick taken away too) and the lessons whose end was reached.
+ * The steps only seen stay on the device.
+ */
+export interface SyncProgress {
+  version: 1;
+  lessons: Record<string, { doneSteps: number[]; tickedAt: Record<string, string>; finishedAt?: string }>;
 }
 
 /** What the pages use. The local store implements it; sync is layered on top. */
@@ -74,8 +91,11 @@ export interface ProgressSyncAdapter {
   /** Keep the session alive (called on visits). */
   refresh(): Promise<void>;
   pull(): Promise<ProgressData | null>;
-  /** Send device progress; the server keeps the union and returns it. */
-  push(data: ProgressData): Promise<ProgressData>;
+  /**
+   * Send the device's ticks and finished lessons (syncPayload: never the steps only seen); the
+   * server keeps the later change of each tick and returns the account's ticks and finished lessons.
+   */
+  push(data: SyncProgress): Promise<ProgressData>;
   signOut(): Promise<void>;
   /** GDPR: erase the account and its progress on the server. */
   deleteAccount(): Promise<void>;

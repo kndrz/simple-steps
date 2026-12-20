@@ -306,7 +306,7 @@ Off by default: the site then stores nothing outside the learner's own browser, 
 - download their data and delete their account themselves (deleted at once);
 - type a short **word code** from the printed card on a device without a camera.
 
-What the server keeps: email, finished steps, created/last-used dates. Nothing else (see [ROPA.md](ROPA.md)). The browser keeps a login key in localStorage; no cookies, so no banner.
+What the server keeps: email, the "I did it" ticks and finished lessons, created/last-used dates. Nothing else: the steps a learner only opened stay on each device (see [ROPA.md](ROPA.md)). The browser keeps a login key in localStorage; no cookies, so no banner.
 
 You need: a small Linux server in the EU with Docker, a second address for the backend with HTTPS (e.g. `api.pasosfaciles.es`), and an EU email sender (SMTP) whose data processing agreement you accept.
 

@@ -12,7 +12,7 @@ the server broken into, a stolen admin password).
 4. **Tell the learners** directly and in plain language if the risk to them is high (Art. 34), e.g. their email addresses were published.
 5. **Write it down below**, even if steps 3-4 were not needed, and fix the cause.
 
-What this site holds (see [ROPA.md](ROPA.md)): with saving on, email addresses + finished lesson steps. No passwords, no names, no payment data.
+What this site holds (see [ROPA.md](ROPA.md)): with saving on, email addresses + "I did it" ticks and finished lessons. No passwords, no names, no payment data.
 
 ## Log
 

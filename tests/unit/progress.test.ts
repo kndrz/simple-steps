@@ -65,6 +65,23 @@ describe('local progress store', () => {
     expect(s.get().lessons['01-email']?.doneSteps).toEqual([1]);
   });
 
+  it('notes when each tick changed, a tick taken away too, later than any time it knew for that step', () => {
+    let now = '2026-12-20T10:00:00.000Z';
+    const s = new LocalProgressStore('site', new MemoryStorage(), '🙂', () => now);
+    s.setStepDone('05-ai', 2, true);
+    expect(s.get().lessons['05-ai']).toMatchObject({ doneSteps: [2], tickedAt: { 2: now } });
+    now = '2026-12-20T11:00:00.000Z';
+    s.setStepDone('05-ai', 2, false);
+    expect(s.get().lessons['05-ai']).toMatchObject({ doneSteps: [], tickedAt: { 2: now } });
+    // Another device's change, synced in, is later than this device's clock (a flat clock battery).
+    const synced = emptyProgress(now);
+    synced.lessons['05-ai'] = { seenSteps: [], doneSteps: [2], tickedAt: { 2: '2026-12-21T09:00:00.000Z' }, updatedAt: now };
+    s.mergeIn(synced);
+    s.setStepDone('05-ai', 2, false); // taken away now: it must count as the later change
+    expect(s.get().lessons['05-ai']?.tickedAt?.[2]).toBe('2026-12-21T09:00:00.001Z');
+    expect(mergeProgress(s.get(), synced).lessons['05-ai']?.doneSteps ?? []).toEqual([]);
+  });
+
   it('renames a profile and changes its picture', () => {
     const s = new LocalProgressStore('site', new MemoryStorage(), '🙂', clock);
     const first = s.activeProfile();

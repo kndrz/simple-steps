@@ -3,7 +3,7 @@
  * Plain fetch, no SDK. The login key is kept per device profile (SessionStore).
  */
 import type { SessionStore } from './session';
-import { SyncError, type ProgressData, type ProgressSyncAdapter } from './types';
+import { SyncError, type ProgressData, type ProgressSyncAdapter, type SyncProgress } from './types';
 
 type Fetch = typeof fetch;
 
@@ -76,7 +76,7 @@ export class PocketBaseSync implements ProgressSyncAdapter {
     return this.call<ProgressData>('GET', '/api/ss/progress', undefined, true);
   }
 
-  async push(data: ProgressData) {
+  async push(data: SyncProgress) {
     // Renew the login key about once a week, so regular learners never get logged out.
     const savedAt = Date.parse(this.sessions.get(this.profileId())?.savedAt ?? '');
     if (Date.now() - savedAt > 7 * 24 * 3600 * 1000) await this.refresh().catch(() => {});

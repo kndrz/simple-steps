@@ -16,6 +16,7 @@ import {
   onlyKnownLessons,
   qrPath,
 } from '../../src/lib/progress/card';
+import { syncPayload } from '../../src/lib/progress/merge';
 import { lessonView } from '../../src/lib/progress/state';
 import type { ProgressData } from '../../src/lib/progress/types';
 
@@ -150,12 +151,7 @@ describe('a site with hundreds of lessons', () => {
     expect(Object.keys(back.lessons)).toHaveLength(600);
     expect(Object.values(back.lessons).every((l) => l.finishedAt)).toBe(true);
     // The server takes the same progress when the learner saves it with an email address.
-    expect(() =>
-      server.cleanProgress(
-        all(() => true),
-        Date.parse('2026-12-14T00:00:00Z'),
-      ),
-    ).not.toThrow();
+    expect(() => server.cleanProgress(syncPayload(all(() => true)), Date.parse('2026-12-14T00:00:00Z'))).not.toThrow();
   });
 
   it('a card is never longer than a QR code holds: finished lessons first, then the ones touched last', () => {

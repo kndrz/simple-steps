@@ -3,7 +3,7 @@
  * server keeps the card's QR text, so the words work however many lessons the learner has.
  */
 import { expect, type Page, test } from '@playwright/test';
-import { backend, config, deviceLessons, t } from './helpers';
+import { backend, config, deviceLessons, t, tasksOf, tick } from './helpers';
 
 /** Three words of any alphabet (as normalizeWordCode keeps them) and a number: "obuolys-kate-saule-42", "μηλο-γατα-ηλιοσ-42". */
 const WORD_CODE = /^[\p{L}\p{M}]+(-[\p{L}\p{M}]+){2}-\d{2}$/u;
@@ -37,8 +37,10 @@ async function typeWords(page: Page, words: string, lessons: number) {
   await expect(page.getByRole('status')).toHaveText(t('restore.found'));
 }
 
-test('word code: print on one device, type the words (without accents) on another', async ({ page, browser }) => {
+test('word code: print on one device, type the words (without accents) on another; the ticks come too', async ({ page, browser }) => {
+  const [task] = await tasksOf(page, 'lessons/00-how-to-use/', 1);
   await page.goto(`lessons/00-how-to-use/1/`);
+  await tick(page, `lessons/00-how-to-use/${task}/`);
   await page.goto(`lessons/00-how-to-use/done/`);
   // Opening the card page sends nothing: the words (a copy on the server) only on a press.
   const toBackend: string[] = [];
@@ -76,6 +78,7 @@ test('word code: print on one device, type the words (without accents) on anothe
   const typed = shown.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/ /g, '  ');
   await typeWords(b, typed, 1);
   expect((await deviceLessons(b))['00-how-to-use']?.finishedAt).toBeTruthy();
+  expect((await deviceLessons(b))['00-how-to-use']?.doneSteps).toEqual([task]); // the card keeps ticks (v3)
 
   await b.getByLabel(t('restore.wordLabel')).fill('nothing here at all 11');
   await b.getByRole('button', { name: t('restore.find') }).click();

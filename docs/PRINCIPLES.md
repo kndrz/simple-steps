@@ -10,7 +10,8 @@ Simple Steps or use our lessons' trust while breaking these.
    the apps they teach (Gmail, ChatGPT …), never because someone paid.
 3. **No tracking.** No analytics, pixels, fingerprinting, A/B tests, session recording or "anonymous"
    usage statistics. The site sets no cookies. Progress stays in the learner's own browser unless
-   they ask to save it, and then only an email address and finished steps are stored.
+   they ask to save it, and then only an email address, the ticked tasks and the finished lessons are
+   stored (the steps only opened stay on the device).
 4. **No monetization.** No selling, renting or sharing of any data. No donations or newsletters in
    v1 (see `docs/LEGAL-CHECKLIST.md`).
 5. **No dark patterns.** No nagging, countdowns, fake urgency, guilt, streak pressure, confirm-shaming,

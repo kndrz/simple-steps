@@ -8,8 +8,8 @@
  *   POST   /api/ss/verify     { email, code }  → { token, record } (PocketBase auth token)
  *   POST   /api/ss/refresh                     → new token (keeps the session alive)
  *   POST   /api/ss/logout                      → ends every login key of this account
- *   GET    /api/ss/progress                    → ProgressData
- *   PUT    /api/ss/progress   ProgressData     → union of server + sent progress
+ *   GET    /api/ss/progress                    → ProgressData: ticks and finished lessons (no steps seen)
+ *   PUT    /api/ss/progress   SyncProgress     → each tick keeps its later change; returns the above
  *   GET    /api/ss/export?lang=xx              → everything we hold about this learner
  *   DELETE /api/ss/account                     → erase account + progress at once
  *   POST   /api/ss/snapshot   { code, card }   → store a progress card's QR text (no account needed)
@@ -279,7 +279,13 @@ function logout(e) {
 function progressRows(app, userId) {
   return app
     .findRecordsByFilter('progress', 'user = {:user}', 'lesson,step', core.MAX_ROWS + 1, 0, { user: userId })
-    .map((r) => ({ id: r.id, lesson: r.getString('lesson'), step: r.getInt('step'), done_at: r.getString('done_at') }));
+    .map((r) => ({
+      id: r.id,
+      lesson: r.getString('lesson'),
+      step: r.getInt('step'),
+      done_at: r.getString('done_at'),
+      undone: r.getBool('undone'),
+    }));
 }
 
 function getProgress(e) {
@@ -307,11 +313,13 @@ function putProgress(e) {
         rec.set('lesson', r.lesson);
         rec.set('step', r.step);
         rec.set('done_at', core.pbDate(core.parseDate(r.done_at)));
+        rec.set('undone', !!r.undone);
         tx.save(rec);
       }
       for (const u of plan.update) {
         const rec = tx.findRecordById('progress', u.id);
         rec.set('done_at', core.pbDate(core.parseDate(u.done_at)));
+        rec.set('undone', !!u.undone);
         tx.save(rec);
       }
     });
@@ -336,7 +344,8 @@ function exportAccount(e) {
       lastActive: u.getString('active_at'),
       inactivityWarningSent: u.getString('warned_at'),
     },
-    progress: progressRows(e.app, u.id).map((r) => ({ lesson: r.lesson, step: r.step, done_at: r.done_at })),
+    // Step 0: the lesson's end reached; any other step: its "I did it" tick (undone: taken away then).
+    progress: progressRows(e.app, u.id).map((r) => ({ lesson: r.lesson, step: r.step, done_at: r.done_at, undone: r.undone })),
     // The codes themselves are never stored (only a hash, left out here).
     loginCodes: e.app
       .findRecordsByFilter('login_codes', 'user = {:user}', '-created', 500, 0, { user: u.id })

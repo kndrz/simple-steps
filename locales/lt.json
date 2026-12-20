@@ -414,7 +414,7 @@
     "yourData": "Jūsų duomenys",
     "download": "Atsisiųsti mano duomenis",
     "downloadHint": "Failas su viskuo, ką ši svetainė apie jus saugo.",
-    "exportAbout": "Viskas, ką ši svetainė apie jus saugo. 0 žingsnis reiškia „pamoka baigta“.",
+    "exportAbout": "Viskas, ką ši svetainė apie jus saugo. 0 žingsnis: pasiekėte pamokos pabaigą. Kiti žingsniai: užduotys, kurias pažymėjote „Padariau“ („undone“: tada pažymėjimą nuėmėte).",
     "deleteDevice": "Ištrinti mano pažangą šiame įrenginyje",
     "deleteDeviceAsk": "Ar tikrai? Šiame įrenginyje baigti žingsniai dings.",
     "deleteDeviceYes": "Taip, ištrinti",
@@ -450,7 +450,7 @@
     "deleteAsk": "Ištrinti paskyrą dabar? Iš karto ištrinsime jūsų el. pašto adresą ir išsaugotą pažangą. To atšaukti negalima. Pažanga šiame įrenginyje liks. Žodžiai ant atspausdintos kortelės nėra susieti su jūsų paskyra: jie nustoja veikti, jei {months} mėn. niekas jais nesinaudoja.",
     "deleteYes": "Taip, ištrinti mano paskyrą",
     "accountDeleted": "Jūsų paskyra ištrinta. Jūsų el. pašto adresą pašalinome iš savo serverio. Senos atsarginės kopijos išnyksta, kai atsarginės kopijos atnaujinamos: kada, parašyta privatumo puslapyje.",
-    "privacy": "Saugome tik jūsų el. pašto adresą ir baigtus žingsnius.",
+    "privacy": "Saugome tik jūsų el. pašto adresą, užduotis, pažymėtas „Padariau“, ir baigtas pamokas.",
     "privacyLink": "Kaip saugome jūsų duomenis",
     "busy": "Palaukite akimirką…",
     "err": {

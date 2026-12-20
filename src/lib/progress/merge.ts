@@ -1,4 +1,4 @@
-import type { LessonProgress, ProgressData } from './types';
+import type { LessonProgress, ProgressData, SyncProgress } from './types';
 
 export function emptyProgress(now = new Date().toISOString()): ProgressData {
   return { version: 1, lessons: {}, updatedAt: now };
@@ -7,7 +7,43 @@ export function emptyProgress(now = new Date().toISOString()): ProgressData {
 const later = (a?: string, b?: string) => (!a ? b : !b ? a : a > b ? a : b);
 const earlier = (a?: string, b?: string) => (!a ? b : !b ? a : a < b ? a : b);
 
-/** Combine device and server progress without losing anything: union of steps, first finish wins. */
+/** One step's tick on one side: ticked or taken away, and when (undefined: a tick saved before times were kept). */
+interface Tick {
+  done: boolean;
+  at?: string;
+}
+
+function ticksOf(l: LessonProgress): Map<number, Tick> {
+  const out = new Map<number, Tick>();
+  for (const [step, at] of Object.entries(l.tickedAt ?? {})) {
+    const n = Number(step);
+    if (Number.isInteger(n) && n > 0) out.set(n, { done: false, at });
+  }
+  for (const n of l.doneSteps ?? []) out.set(n, { done: true, at: l.tickedAt?.[n] });
+  return out;
+}
+
+/**
+ * The tick of one step when two sides differ (council 2026-12-20, option B): the later change
+ * wins; on the same time the tick wins. A tick without a time (saved before times were kept, or
+ * from a card) counts at its lesson's time, so it is never dropped just for having none. When
+ * both sides agree, the earlier time stays: a device whose clock runs ahead cannot make its
+ * tick outlast a later change on another device.
+ */
+function pick(a: Tick, aLesson: string, b: Tick, bLesson: string): Tick {
+  const ta = a.at ?? aLesson;
+  const tb = b.at ?? bLesson;
+  const known = a.at !== undefined || b.at !== undefined;
+  if (a.done === b.done) return { done: a.done, at: known ? earlier(a.at, b.at) : undefined };
+  const winner = ta === tb ? (a.done ? a : b) : ta > tb ? a : b;
+  return { done: winner.done, at: winner.at ?? (winner === a ? ta : tb) };
+}
+
+/**
+ * Combine two copies of a learner's progress (the device and the account, or a card) without
+ * losing anything: steps seen are a union, the first finish wins, and each tick keeps its later
+ * change (a tick taken away on one device goes away on the others too).
+ */
 export function mergeProgress(a: ProgressData, b: ProgressData): ProgressData {
   const lessons: Record<string, LessonProgress> = {};
   for (const id of new Set([...Object.keys(a.lessons), ...Object.keys(b.lessons)])) {
@@ -21,13 +57,51 @@ export function mergeProgress(a: ProgressData, b: ProgressData): ProgressData {
       seenSteps: [...new Set([...x.seenSteps, ...y.seenSteps])].sort((m, n) => m - n),
       updatedAt: later(x.updatedAt, y.updatedAt)!,
     };
-    const done = [...new Set([...(x.doneSteps ?? []), ...(y.doneSteps ?? [])])].sort((m, n) => m - n);
+    const tx = ticksOf(x);
+    const ty = ticksOf(y);
+    const done: number[] = [];
+    const times: Record<string, string> = {};
+    for (const n of [...new Set([...tx.keys(), ...ty.keys()])].sort((m, k) => m - k)) {
+      const p = tx.get(n);
+      const q = ty.get(n);
+      const tick = p && q ? pick(p, x.updatedAt, q, y.updatedAt) : (p ?? q)!;
+      if (tick.done) done.push(n);
+      if (tick.at) times[n] = tick.at;
+    }
     if (done.length) merged.doneSteps = done;
+    if (Object.keys(times).length) merged.tickedAt = times;
     const finishedAt = earlier(x.finishedAt, y.finishedAt);
     if (finishedAt) merged.finishedAt = finishedAt;
     lessons[id] = merged;
   }
   return { version: 1, lessons, updatedAt: later(a.updatedAt, b.updatedAt)! };
+}
+
+/**
+ * The time to note for a tick changed now: now, or just after the last change this device knows
+ * of for that step when its clock is behind (a computer with a flat clock battery), so the change
+ * the learner just made is the later one.
+ */
+export function tickTime(now: string, before: string | undefined): string {
+  if (!before || now > before) return now;
+  const ms = Date.parse(before);
+  return Number.isNaN(ms) ? now : new Date(ms + 1).toISOString();
+}
+
+/**
+ * What sync sends (finding 14 of the 2026-12-20 review): each lesson's ticks with their times (a
+ * tick taken away too) and its finish; the steps only seen stay here. A tick saved before times
+ * were kept is sent with its lesson's time. Lessons with nothing of that are left out.
+ */
+export function syncPayload(p: ProgressData): SyncProgress {
+  const lessons: SyncProgress['lessons'] = {};
+  for (const [id, l] of Object.entries(p.lessons)) {
+    const tickedAt: Record<string, string> = { ...(l.tickedAt ?? {}) };
+    for (const n of l.doneSteps ?? []) tickedAt[n] ??= l.updatedAt;
+    if (!Object.keys(tickedAt).length && !l.finishedAt) continue;
+    lessons[id] = { doneSteps: [...(l.doneSteps ?? [])], tickedAt, ...(l.finishedAt ? { finishedAt: l.finishedAt } : {}) };
+  }
+  return { version: 1, lessons };
 }
 
 /** First step not seen yet (1-based), or null when every step is seen. */

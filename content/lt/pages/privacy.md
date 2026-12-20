@@ -8,7 +8,7 @@ Atnaujinta: {{legal.lastUpdated}}
 
 - Visas pamokas galite naudoti **be paskyros**. Mums nereikia jūsų vardo, amžiaus ar telefono numerio.
 - Nėra reklamų, nėra sekimo, nėra analitikos įrankių, nėra kitų bendrovių įskiepių (pvz., „YouTube“ ar „Google“ šriftų).
-{{#if features.progressSync}}- Jei patys norite išsaugoti pažangą keliuose įrenginiuose, saugome tik jūsų **el. pašto adresą ir baigtus pamokų žingsnius**.
+{{#if features.progressSync}}- Jei patys norite išsaugoti pažangą keliuose įrenginiuose, saugome tik jūsų **el. pašto adresą, užduotis, pažymėtas „Padariau“, ir baigtas pamokas**. Žingsniai, kuriuos tik atsidarėte, lieka jūsų įrenginyje.
 {{else}}- Šiuo metu svetainė neprašo jūsų el. pašto ir jokių kitų asmens duomenų.
 {{/if}}- Savo duomenis galite bet kada peržiūrėti arba ištrinti.
 
@@ -47,7 +47,7 @@ Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, an
 Jei pasirenkate „Išsaugoti pažangą“, tvarkome:
 
 - jūsų **el. pašto adresą** – kad galėtume atsiųsti 6 skaitmenų prisijungimo kodą;
-- **baigtus pamokų žingsnius** (pamoka, žingsnis ir data) – kad pažanga jus lydėtų kitame įrenginyje;
+- **užduotis, pažymėtas „Padariau“** (pamoka, žingsnis ir kada pažymėjote) ir **baigtas pamokas** (pamoka ir data) – kad pažanga jus lydėtų kitame įrenginyje. Jei pažymėjimą nuimate, įsimename, kad jis nuimtas ir kada, kad jis būtų nuimtas ir kituose jūsų įrenginiuose. Žingsniai, kuriuos tik atsidarėte, niekur nesiunčiami: jie lieka kiekviename įrenginyje;
 - kada paskyra sukurta ir kada paskutinį kartą naudota – kad galėtume ištrinti nenaudojamas paskyras;
 - jums siųstus prisijungimo kodus, saugomus užšifruotus (maišos reikšme), ne ilgiau kaip dvi paras – kad apsisaugotume nuo piktnaudžiavimo (pvz., per daug kodų ar klaidingų bandymų vienam adresui).
 
@@ -59,9 +59,9 @@ Jei pasirenkate „Išsaugoti pažangą“, tvarkome:
 {{/if}}
 ### {{#if features.progressSync}}4{{else}}3{{/if}}. Spausdinama pažangos kortelė (neprivaloma)
 
-Kai atsispausdinate pažangos kortelę, jos kvadratiniame kode (QR kode) yra jūsų baigti pamokų žingsniai. Jis yra tik jūsų popieriuje ir jo atidaromoje nuorodoje; mums nieko nesiunčiama. Atidarius tokią nuorodą, prieš ką nors pridedant, jūsų paklausiama.
+Kai atsispausdinate pažangos kortelę, jos kvadratiniame kode (QR kode) yra, kuriuos pamokų žingsnius atsidarėte, kurias užduotis pažymėjote ir kurias pamokas baigėte. Jis yra tik jūsų popieriuje ir jo atidaromoje nuorodoje; mums nieko nesiunčiama. Atidarius tokią nuorodą, prieš ką nors pridedant, jūsų paklausiama.
 {{#if features.progressSync}}
-Jei paspaudžiate „Sukurti žodžius“, kortelėje atsiranda ir trumpas žodžių kodas. Tik tada po šiuo kodu saugome baigtų žingsnių sąrašą ir jo sukūrimo dieną, **be jūsų el. pašto adreso, vardo ar kitų duomenų apie jus**. Jis nesusietas su paskyra, todėl ištrynus paskyrą neištrinamas; jis ištrinamas, jei niekas juo nesinaudoja {{legal.inactiveAccountMonths}} mėn.
+Jei paspaudžiate „Sukurti žodžius“, kortelėje atsiranda ir trumpas žodžių kodas. Tik tada po šiuo kodu saugome tą patį sąrašą (atsidaryti žingsniai, pažymėtos užduotys, baigtos pamokos) ir jo sukūrimo dieną, **be jūsų el. pašto adreso, vardo ar kitų duomenų apie jus**. Jis nesusietas su paskyra, todėl ištrynus paskyrą neištrinamas; jis ištrinamas, jei niekas juo nesinaudoja {{legal.inactiveAccountMonths}} mėn.
 {{/if}}
 ## Slapukai
 

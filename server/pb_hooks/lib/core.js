@@ -118,9 +118,13 @@ function toIso(s) {
 }
 
 /**
- * Check what a browser sends as progress ({ version: 1, lessons: { id: { seenSteps, finishedAt? } } }).
- * Returns a clean copy or throws an Error with a short reason. Client clocks can be wrong:
- * times in the future become "now".
+ * Check what a browser sends to sync (src/lib/progress/merge.ts syncPayload):
+ * { version: 1, lessons: { id: { doneSteps: [n], tickedAt: { n: iso }, finishedAt? } } }.
+ * Only explicit completions are kept: the "I did it" ticks (a step in tickedAt and not in
+ * doneSteps had its tick taken away then) and the time a lesson's end was reached. Steps only
+ * seen (`seenSteps`, sent by sites from before) are dropped, never stored (finding 14 of the
+ * 2026-12-20 review). Returns { version, lessons: { id: { ticks: { n: { done, at } }, finishedAt? } } }
+ * or throws an Error with a short reason. Client clocks can be wrong: times in the future become "now".
  */
 function cleanProgress(data, nowMs) {
   if (!data || typeof data !== 'object' || data.version !== 1 || !data.lessons || typeof data.lessons !== 'object') {
@@ -133,33 +137,38 @@ function cleanProgress(data, nowMs) {
     const ms = parseDate(s);
     return new Date(isNaN(ms) || ms > nowMs ? nowMs : ms).toISOString();
   };
+  const step = (n) => {
+    if (typeof n !== 'number' || n % 1 !== 0 || n < 1 || n > MAX_STEP) throw new Error('bad step number');
+    return n;
+  };
   const lessons = {};
   let rows = 0;
   for (const id of ids) {
     if (!LESSON_ID.test(id)) throw new Error('bad lesson id');
     const l = data.lessons[id];
-    if (!l || typeof l !== 'object' || !Array.isArray(l.seenSteps)) throw new Error('bad lesson progress');
-    // Checked before the loop, and deduped with an object: work stays linear in the input size.
-    if (l.seenSteps.length > MAX_STEP) throw new Error('too many steps');
-    const seen = {};
-    const steps = [];
-    for (const n of l.seenSteps) {
-      if (typeof n !== 'number' || n % 1 !== 0 || n < 1 || n > MAX_STEP) throw new Error('bad step number');
-      if (!seen[n]) {
-        seen[n] = true;
-        steps.push(n);
-      }
+    if (!l || typeof l !== 'object') throw new Error('bad lesson progress');
+    const done = l.doneSteps === undefined ? [] : l.doneSteps;
+    const times = l.tickedAt === undefined ? {} : l.tickedAt;
+    if (!Array.isArray(done) || !times || typeof times !== 'object' || Array.isArray(times)) throw new Error('bad lesson progress');
+    // Checked before the loops: work stays linear in the input size.
+    const keys = Object.keys(times);
+    if (done.length > MAX_STEP || keys.length > MAX_STEP) throw new Error('too many steps');
+    const ticks = {};
+    for (const k of keys) {
+      if (!/^\d{1,3}$/.test(k)) throw new Error('bad step number');
+      ticks[step(Number(k))] = { done: false, at: clamp(times[k]) };
     }
-    steps.sort((a, b) => a - b);
-    rows += steps.length;
-    if (rows > MAX_ROWS) throw new Error('too much progress');
-    const out = { seenSteps: steps, updatedAt: clamp(l.updatedAt) };
+    for (const n of done) {
+      const old = ticks[step(n)];
+      ticks[n] = { done: true, at: old ? old.at : clamp(undefined) };
+    }
+    const out = { ticks: ticks };
     if (l.finishedAt !== undefined && l.finishedAt !== null) out.finishedAt = clamp(l.finishedAt);
-    if (out.finishedAt) rows += 1;
-    lessons[id] = out;
+    rows += Object.keys(ticks).length + (out.finishedAt ? 1 : 0);
+    if (rows > MAX_ROWS) throw new Error('too much progress');
+    if (Object.keys(ticks).length || out.finishedAt) lessons[id] = out;
   }
-  if (rows > MAX_ROWS) throw new Error('too much progress');
-  return { version: 1, lessons: lessons, updatedAt: clamp(data.updatedAt) };
+  return { version: 1, lessons: lessons };
 }
 
 /** "1-3,5": whole numbers from `min` to `max`, single or as a rising range, split by commas. */
@@ -227,19 +236,24 @@ function siteCodeCap(envValue) {
 
 
 /**
- * Server storage is one row per finished step: (lesson, step, done_at).
- * Step 0 is the lesson's "finished" marker.
+ * Server storage, one row per (lesson, step): step 0 = the lesson's end reached (done_at = when,
+ * the first time wins); any other step = its "I did it" tick, done_at = when it last changed,
+ * `undone` = the tick was taken away then (kept, so the learner's other devices learn it).
  */
 function progressToRows(progress) {
   const rows = [];
   for (const id of Object.keys(progress.lessons)) {
     const l = progress.lessons[id];
-    for (const n of l.seenSteps) rows.push({ lesson: id, step: n, done_at: l.updatedAt });
-    if (l.finishedAt) rows.push({ lesson: id, step: 0, done_at: l.finishedAt });
+    for (const n of Object.keys(l.ticks || {})) {
+      const t = l.ticks[n];
+      rows.push({ lesson: id, step: Number(n), done_at: t.at, undone: !t.done });
+    }
+    if (l.finishedAt) rows.push({ lesson: id, step: 0, done_at: l.finishedAt, undone: false });
   }
   return rows;
 }
 
+/** Stored rows → what the browser merges (ProgressData; no steps seen, the server keeps none). */
 function rowsToProgress(rows) {
   const lessons = {};
   let updated = '';
@@ -247,17 +261,23 @@ function rowsToProgress(rows) {
     const at = toIso(r.done_at);
     const l = lessons[r.lesson] || (lessons[r.lesson] = { seenSteps: [], updatedAt: at });
     if (r.step === 0) l.finishedAt = at;
-    else if (l.seenSteps.indexOf(r.step) === -1) l.seenSteps.push(r.step);
+    else {
+      l.tickedAt = l.tickedAt || {};
+      l.tickedAt[r.step] = at;
+      if (!r.undone) (l.doneSteps = l.doneSteps || []).push(r.step);
+    }
     if (at > l.updatedAt) l.updatedAt = at;
     if (at > updated) updated = at;
   }
-  for (const id of Object.keys(lessons)) lessons[id].seenSteps.sort((a, b) => a - b);
+  for (const id of Object.keys(lessons)) if (lessons[id].doneSteps) lessons[id].doneSteps.sort((a, b) => a - b);
   return { version: 1, lessons: lessons, updatedAt: updated || new Date(0).toISOString() };
 }
 
 /**
- * Union of stored rows and incoming rows: which rows to insert and which to update.
- * Nothing is ever removed by a sync; a finished marker keeps the earliest time.
+ * Stored rows and incoming rows → which rows to insert and which to update (council 2026-12-20,
+ * the same rule as src/lib/progress/merge.ts mergeProgress). Nothing is ever deleted by a sync.
+ * The end of a lesson keeps its earliest time. A tick: the later change wins, on the same time
+ * the tick; when both say the same, the earlier time stays.
  */
 function planMerge(existing, incoming) {
   const byKey = {};
@@ -270,8 +290,18 @@ function planMerge(existing, incoming) {
     if (!old) {
       byKey[key] = r;
       insert.push(r);
-    } else if (r.step === 0 && parseDate(r.done_at) < parseDate(old.done_at)) {
-      update.push({ id: old.id, done_at: r.done_at });
+      continue;
+    }
+    const at = parseDate(r.done_at);
+    const oldAt = parseDate(old.done_at);
+    const same = r.step === 0 || !r.undone === !old.undone;
+    let wins;
+    if (same) wins = at < oldAt;
+    else wins = at > oldAt || (at === oldAt && !r.undone);
+    if (wins) {
+      const next = { id: old.id, done_at: r.done_at, undone: r.step === 0 ? false : !!r.undone };
+      update.push(next);
+      byKey[key] = { lesson: r.lesson, step: r.step, id: old.id, done_at: next.done_at, undone: next.undone };
     }
   }
   return { insert: insert, update: update, total: Object.keys(byKey).length };

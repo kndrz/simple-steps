@@ -2,6 +2,7 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { CARD_MAX, encodeProgress } from '../../src/lib/progress/card';
+import { mergeProgress, syncPayload } from '../../src/lib/progress/merge';
 import type { ProgressData } from '../../src/lib/progress/types';
 
 const require = createRequire(import.meta.url);
@@ -32,20 +33,49 @@ describe('server input checks', () => {
   });
 });
 
-describe('progress on the server', () => {
+describe('progress on the server: ticks and finished lessons only (finding 14 of the 2026-12-20 review)', () => {
   const sample = {
     version: 1,
-    updatedAt: '2026-12-13T10:00:00.000Z',
     lessons: {
-      '00-how-to-use': { seenSteps: [3, 1, 2, 2], finishedAt: '2026-12-13T10:00:00.000Z', updatedAt: '2026-12-13T10:00:00.000Z' },
-      '01-email': { seenSteps: [1], updatedAt: '2099-01-01T00:00:00.000Z' },
+      '00-how-to-use': {
+        doneSteps: [3, 1],
+        tickedAt: { 1: '2026-12-13T09:00:00.000Z', 2: '2026-12-13T09:30:00.000Z', 3: '2099-01-01T00:00:00.000Z' },
+        finishedAt: '2026-12-13T10:00:00.000Z',
+      },
+      '01-email': { doneSteps: [2] }, // a tick without a time: now
     },
   };
 
-  it('cleans input: dedupes steps, clamps future times', () => {
+  it('cleans input: ticks with their times, a tick taken away, future times clamped', () => {
     const c = core.cleanProgress(sample, NOW);
-    expect(c.lessons['00-how-to-use'].seenSteps).toEqual([1, 2, 3]);
-    expect(c.lessons['01-email'].updatedAt).toBe(new Date(NOW).toISOString());
+    expect(c.lessons['00-how-to-use'].ticks).toEqual({
+      1: { done: true, at: '2026-12-13T09:00:00.000Z' },
+      2: { done: false, at: '2026-12-13T09:30:00.000Z' },
+      3: { done: true, at: new Date(NOW).toISOString() },
+    });
+    expect(c.lessons['00-how-to-use'].finishedAt).toBe('2026-12-13T10:00:00.000Z');
+    expect(c.lessons['01-email'].ticks).toEqual({ 2: { done: true, at: new Date(NOW).toISOString() } });
+  });
+
+  it('never keeps steps only seen: a site from before sends them, nothing of them is stored', () => {
+    const old = {
+      version: 1,
+      updatedAt: '2026-12-13T10:00:00.000Z',
+      lessons: {
+        '00-how-to-use': { seenSteps: [1, 2, 3], finishedAt: '2026-12-13T10:00:00.000Z', updatedAt: '2026-12-13T10:00:00.000Z' },
+        '01-email': { seenSteps: [1], updatedAt: '2026-12-13T10:00:00.000Z' },
+      },
+    };
+    const rows = core.progressToRows(core.cleanProgress(old, NOW));
+    expect(rows).toEqual([{ lesson: '00-how-to-use', step: 0, done_at: '2026-12-13T10:00:00.000Z', undone: false }]);
+    // What the site sends today has no steps seen at all.
+    const device: ProgressData = {
+      version: 1,
+      updatedAt: '',
+      lessons: { x: { seenSteps: [1, 2, 3], doneSteps: [2], updatedAt: '2026-12-13T10:00:00.000Z' } },
+    };
+    expect(JSON.stringify(syncPayload(device))).not.toContain('seenSteps');
+    expect(syncPayload(device).lessons.x).toEqual({ doneSteps: [2], tickedAt: { 2: '2026-12-13T10:00:00.000Z' } });
   });
 
   it('rejects bad shapes', () => {
@@ -53,41 +83,142 @@ describe('progress on the server', () => {
       null,
       {},
       { version: 2, lessons: {} },
-      { version: 1, lessons: { 'Bad Id': { seenSteps: [1] } } },
-      { version: 1, lessons: { x: { seenSteps: [0] } } },
-      { version: 1, lessons: { x: { seenSteps: [1.5] } } },
-      { version: 1, lessons: { x: { seenSteps: [9999] } } },
-      { version: 1, lessons: { x: { seenSteps: 'all' } } },
+      { version: 1, lessons: { 'Bad Id': { doneSteps: [1] } } },
+      { version: 1, lessons: { x: { doneSteps: [0] } } },
+      { version: 1, lessons: { x: { doneSteps: [1.5] } } },
+      { version: 1, lessons: { x: { doneSteps: [9999] } } },
+      { version: 1, lessons: { x: { doneSteps: 'all' } } },
+      { version: 1, lessons: { x: { tickedAt: [] } } },
+      { version: 1, lessons: { x: { tickedAt: { 0: '2026-12-13T10:00:00.000Z' } } } },
+      { version: 1, lessons: { x: { tickedAt: { a: '2026-12-13T10:00:00.000Z' } } } },
+      { version: 1, lessons: { x: { tickedAt: { 501: '2026-12-13T10:00:00.000Z' } } } },
+      { version: 1, lessons: { x: null } },
     ];
     for (const b of bad) expect(() => core.cleanProgress(b, NOW), JSON.stringify(b)).toThrow();
   });
 
-  it('round-trips through rows (step 0 = finished)', () => {
-    const c = core.cleanProgress(sample, NOW);
-    const rows = core.progressToRows(c);
+  it('round-trips through rows: step 0 = end reached, other steps = ticks, undone = taken away', () => {
+    const rows = core.progressToRows(core.cleanProgress(sample, NOW));
     expect(rows.filter((r: { step: number }) => r.step === 0)).toHaveLength(1);
     const back = core.rowsToProgress(rows);
-    expect(back.lessons['00-how-to-use'].seenSteps).toEqual([1, 2, 3]);
-    expect(back.lessons['00-how-to-use'].finishedAt).toBe('2026-12-13T10:00:00.000Z');
-    expect(back.lessons['01-email'].finishedAt).toBeUndefined();
+    expect(back.lessons['00-how-to-use']).toMatchObject({
+      seenSteps: [],
+      doneSteps: [1, 3],
+      tickedAt: { 1: '2026-12-13T09:00:00.000Z', 2: '2026-12-13T09:30:00.000Z' },
+      finishedAt: '2026-12-13T10:00:00.000Z',
+    });
   });
 
-  it('merge is a union: inserts new rows, keeps the earliest finish, never deletes', () => {
+  it('merge never deletes: the earliest end stays, a tick keeps its later change', () => {
     const existing = [
-      { id: 'a', lesson: 'x', step: 1, done_at: '2026-12-01 10:00:00.000Z' },
-      { id: 'b', lesson: 'x', step: 0, done_at: '2026-12-05 10:00:00.000Z' },
+      { id: 'a', lesson: 'x', step: 1, done_at: '2026-12-01 10:00:00.000Z', undone: false },
+      { id: 'b', lesson: 'x', step: 0, done_at: '2026-12-05 10:00:00.000Z', undone: false },
     ];
     const incoming = [
-      { lesson: 'x', step: 1, done_at: '2026-12-10T10:00:00.000Z' },
-      { lesson: 'x', step: 2, done_at: '2026-12-10T10:00:00.000Z' },
-      { lesson: 'x', step: 0, done_at: '2026-12-02T10:00:00.000Z' },
+      { lesson: 'x', step: 1, done_at: '2026-12-10T10:00:00.000Z', undone: true },
+      { lesson: 'x', step: 2, done_at: '2026-12-10T10:00:00.000Z', undone: false },
+      { lesson: 'x', step: 0, done_at: '2026-12-02T10:00:00.000Z', undone: false },
     ];
     const plan = core.planMerge(existing, incoming);
-    expect(plan.insert).toEqual([{ lesson: 'x', step: 2, done_at: '2026-12-10T10:00:00.000Z' }]);
-    expect(plan.update).toEqual([{ id: 'b', done_at: '2026-12-02T10:00:00.000Z' }]);
+    expect(plan.insert).toEqual([{ lesson: 'x', step: 2, done_at: '2026-12-10T10:00:00.000Z', undone: false }]);
+    expect(plan.update).toEqual([
+      { id: 'a', done_at: '2026-12-10T10:00:00.000Z', undone: true },
+      { id: 'b', done_at: '2026-12-02T10:00:00.000Z', undone: false },
+    ]);
     expect(plan.total).toBe(3);
     expect(core.planMerge(existing, []).insert).toEqual([]);
   });
+});
+
+/**
+ * One table of cases for both merges (council 2026-12-20: the browser's mergeProgress and the
+ * server's planMerge must not drift apart). Each case: one step's tick on the device and on the
+ * server (done, time; a tick without a time counts at its lesson's time), and what both keep.
+ */
+describe('the browser and the server keep the same tick', () => {
+  const at = (h: number) => `2026-12-10T${String(h).padStart(2, '0')}:00:00.000Z`;
+  type Side = { done: boolean; at?: string } | null;
+  const cases: { name: string; device: Side; server: Side; lessonAt?: string; keep: { done: boolean; at: string } }[] = [
+    { name: 'only on the device', device: { done: true, at: at(1) }, server: null, keep: { done: true, at: at(1) } },
+    { name: 'only on the server', device: null, server: { done: true, at: at(1) }, keep: { done: true, at: at(1) } },
+    {
+      name: 'ticked later than taken away',
+      device: { done: true, at: at(2) },
+      server: { done: false, at: at(1) },
+      keep: { done: true, at: at(2) },
+    },
+    {
+      name: 'taken away later than ticked',
+      device: { done: false, at: at(2) },
+      server: { done: true, at: at(1) },
+      keep: { done: false, at: at(2) },
+    },
+    {
+      name: 'taken away on the server later',
+      device: { done: true, at: at(1) },
+      server: { done: false, at: at(2) },
+      keep: { done: false, at: at(2) },
+    },
+    {
+      name: 'the same time: the tick wins',
+      device: { done: false, at: at(1) },
+      server: { done: true, at: at(1) },
+      keep: { done: true, at: at(1) },
+    },
+    {
+      name: 'both ticked: the earlier time stays (a clock ahead)',
+      device: { done: true, at: at(9) },
+      server: { done: true, at: at(1) },
+      keep: { done: true, at: at(1) },
+    },
+    {
+      name: 'both taken away: the earlier time stays',
+      device: { done: false, at: at(1) },
+      server: { done: false, at: at(3) },
+      keep: { done: false, at: at(1) },
+    },
+    {
+      name: 'a tick from before times were kept counts at its lesson time',
+      device: { done: true },
+      lessonAt: at(5),
+      server: { done: false, at: at(2) },
+      keep: { done: true, at: at(5) },
+    },
+  ];
+  const lessonAt = (c: (typeof cases)[number]) => c.lessonAt ?? at(10);
+  const deviceProgress = (c: (typeof cases)[number]): ProgressData => ({
+    version: 1,
+    updatedAt: lessonAt(c),
+    lessons: {
+      x: {
+        seenSteps: [1, 2, 3],
+        updatedAt: lessonAt(c),
+        ...(c.device?.done ? { doneSteps: [3] } : {}),
+        ...(c.device?.at ? { tickedAt: { 3: c.device.at } } : {}),
+      },
+    },
+  });
+  const serverRows = (c: (typeof cases)[number]) =>
+    c.server ? [{ id: 'r1', lesson: 'x', step: 3, done_at: c.server.at!.replace('T', ' '), undone: !c.server.done }] : [];
+
+  for (const c of cases) {
+    it(c.name, () => {
+      // The server: what the device sends joins the stored rows.
+      const existing = serverRows(c);
+      const plan = core.planMerge(existing, core.progressToRows(core.cleanProgress(syncPayload(deviceProgress(c)), NOW)));
+      const rows = [...existing.map((r) => ({ ...r })), ...plan.insert];
+      for (const u of plan.update) Object.assign(rows.find((r) => r.id === u.id)!, { done_at: u.done_at, undone: u.undone });
+      const kept = core.rowsToProgress(rows).lessons.x;
+      expect({ done: !!kept.doneSteps?.includes(3), at: kept.tickedAt[3] }, 'server').toEqual(c.keep);
+      // The browser: what the server had joins the device (before the push answer).
+      const fromServer = core.rowsToProgress(existing);
+      const merged = mergeProgress(deviceProgress(c), fromServer).lessons.x!;
+      expect({ done: !!merged.doneSteps?.includes(3), at: merged.tickedAt?.[3] ?? lessonAt(c) }, 'browser').toEqual(c.keep);
+      // And the device after the answer agrees with the server.
+      const after = mergeProgress(deviceProgress(c), core.rowsToProgress(rows)).lessons.x!;
+      expect({ done: !!after.doneSteps?.includes(3), at: after.tickedAt?.[3] }, 'after').toEqual(c.keep);
+    });
+  }
 });
 
 describe('emails and retention', () => {
@@ -128,17 +259,17 @@ describe('emails and retention', () => {
 
 describe('abuse limits (security audit BE-1 … BE-9)', () => {
   it('BE-1: oversized step lists are refused before any work, and checking stays fast', () => {
-    const many = { version: 1, lessons: { x: { seenSteps: Array.from({ length: 501 }, (_, i) => (i % 500) + 1) } } };
+    const many = { version: 1, lessons: { x: { doneSteps: Array.from({ length: 501 }, (_, i) => (i % 500) + 1) } } };
     expect(() => core.cleanProgress(many, NOW)).toThrow('too many steps');
-    // 200 lessons × 500 steps = 100 000 rows: refused (row cap), in well under a second.
-    const lessons: Record<string, { seenSteps: number[] }> = {};
-    for (let i = 0; i < 200; i++) lessons[`l${i}`] = { seenSteps: Array.from({ length: 500 }, (_, n) => n + 1) };
+    // 200 lessons × 500 ticks = 100 000 rows: refused (row cap), in well under a second.
+    const lessons: Record<string, { doneSteps: number[] }> = {};
+    for (let i = 0; i < 200; i++) lessons[`l${i}`] = { doneSteps: Array.from({ length: 500 }, (_, n) => n + 1) };
     const t0 = performance.now();
     expect(() => core.cleanProgress({ version: 1, lessons }, NOW)).toThrow('too much progress');
     expect(performance.now() - t0).toBeLessThan(500);
-    // Room for a big site (a thousand lessons of about ten steps), and not much more.
+    // Room for a big site (a thousand lessons of about ten tasks), and not much more.
     const site = (n: number) =>
-      Object.fromEntries(Array.from({ length: n }, (_, i) => [`l${i}`, { seenSteps: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] }]));
+      Object.fromEntries(Array.from({ length: n }, (_, i) => [`l${i}`, { doneSteps: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] }]));
     expect(() => core.cleanProgress({ version: 1, lessons: site(1000) }, NOW)).not.toThrow();
     expect(() => core.cleanProgress({ version: 1, lessons: site(1001) }, NOW)).toThrow('too many lessons');
     expect(core.MAX_ROWS).toBeLessThanOrEqual(12000);

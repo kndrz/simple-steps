@@ -31,7 +31,7 @@ A developer in Spain forks the project, adapts it to Spanish, buys a domain and 
 
 ## Privacy / legal red lines
 - No third-party requests: no CDNs, remote fonts, YouTube, analytics, pixels. `check-dist` + CSP + e2e enforce it.
-- No data beyond profile label + finished steps on the device; with sync: email + finished steps (+ created/last-used dates for the purge) only. Change the server data model → update `docs/ROPA.md` + privacy pages in the same commit.
+- No data beyond profile label + finished steps on the device; with sync: email + ticked tasks and finished lessons (+ created/last-used dates for the purge) only; steps only opened never leave the device. Change the server data model → update `docs/ROPA.md` + privacy pages in the same commit.
 - No comments/UGC, AI chat box, donations or newsletters in v1 (see `docs/LEGAL-CHECKLIST.md`).
 - Third-party screenshots only in `public/third-party/<lang>/`, each with a `.license` sidecar.
 
