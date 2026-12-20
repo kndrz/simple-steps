@@ -2,6 +2,7 @@
 id: 00-how-to-use
 status: published
 order: 0
+reviewed: 2026-12-20
 group: internet
 title: Kaip veikia ši svetainė
 summary: „Toliau“, „Atgal“, didesnis paveikslėlis ir ką daryti įstrigus. Po šios pamokos žinosite, kaip veikia visa svetainė.
@@ -53,6 +54,7 @@ steps:
     image:
       src: media/lt/00-how-to-use/3.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į langelį „Padariau“. Jame žalia varnelė.
+      marked: [Padariau]
     tip: Skrituliukai viršuje rodo kiekvieną žingsnį. Žalias su varnele – padaryta. Pilkas – praleista ar perskaityta. Tuščias – dar nematyta.
   - title: Padidinkite paveikslėlį
     kind: do
@@ -63,6 +65,7 @@ steps:
     image:
       src: media/lt/00-how-to-use/4.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į juostą „Padidinti paveikslėlį“ po paveikslėliu.
+      marked: [Padidinti paveikslėlį]
   - title: Kaip žiūrėti vaizdo įrašą
     kind: do
     text: |
@@ -118,14 +121,15 @@ steps:
     comeBack: true
     open: https://lt.wikipedia.org
     text: |
-      Mygtukas **Atidaryti lt.wikipedia.org** atveria svetainę naujame skirtuke, o ši pamoka lieka atverta.
+      **Atidaryti lt.wikipedia.org** atveria svetainę naujame skirtuke, o ši pamoka lieka atverta.
 
-      Norėdami grįžti, paspauskite **⋯** apačioje dešinėje (1), **Visi skirtukai** (2) ir šios pamokos skirtuką (3). Į svetainę pereisite paspaudę jos skirtuką (4).
+      Grįžti čia: paspauskite **⋯** (ar du kvadratėlius) apačioje dešinėje (1), **Visi skirtukai** (2) ir šios pamokos skirtuką (3). Į svetainę pereisite paspaudę jos skirtuką (4).
 
       Pabandykite: paspauskite mygtuką ir grįžkite čia.
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
       alt: 'Trys „iPhone“ telefonai. 1: apibrėžtas ⋯ apačioje, virš jo meniu. 2: eilutė su dviem kvadratėliais. 3 ir 4: atverti skirtukai, apibrėžti pamokos ir svetainės. 5: programėlių sąrašas.'
+      marked: [⋯, Visi skirtukai]
     tip: |
       Tokį mygtuką rasite daugelyje pamokų. Apačioje dešinėje vietoj **⋯** du kvadratėliai? Paspauskite juos, tada šios pamokos skirtuką. Telefoną laikote gulsčiai? Skirtukai yra eilutėje viršuje: paspauskite reikiamą.
 

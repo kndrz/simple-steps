@@ -3,6 +3,7 @@ id: 00-how-to-use
 status: published
 translatedFrom: {lang: lt, source: "00feecf25090"}
 order: 0
+reviewed: 2026-12-20
 group: internet
 title: How this website works
 summary: Next, Back, a bigger picture and what to do when you are stuck. After this you know the whole website.
@@ -54,6 +55,7 @@ steps:
     image:
       src: media/en/00-how-to-use/3.webp
       alt: A screenshot of a lesson. An arrow points at the “I did it” box. It has a green tick.
+      marked: [I did it]
     tip: 'The circles at the top show each step. Green with a tick: done. Grey: skipped or read. Empty: not seen yet.'
   - title: Make the picture bigger
     kind: do
@@ -64,6 +66,7 @@ steps:
     image:
       src: media/en/00-how-to-use/4.webp
       alt: A screenshot of a lesson. An arrow points at the strip “Make the picture bigger” under the picture.
+      marked: [Make the picture bigger]
   - title: How to watch a video
     kind: do
     text: |
@@ -121,12 +124,13 @@ steps:
     text: |
       The **Open wikipedia.org** button opens the website in a new tab, and this lesson stays open.
 
-      To come back, press **⋯** at the bottom right (1), **All Tabs** (2) and this lesson's tab (3). To go to the website, press its tab (4).
+      To come back, press **⋯** (or two squares) at the bottom right (1), **All Tabs** (2) and this lesson's tab (3). To go to the website, press its tab (4).
 
       Try it: press the button and come back here.
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
       alt: 'Three iPhones. 1: ⋯ at the bottom ringed, a menu above it. 2: the row with two squares ringed. 3 and 4: the open tabs, the lesson''s and the website''s, each ringed. 5: the list of apps.'
+      marked: [⋯, All Tabs]
     tip: |
       Many lessons have a button like this. Two squares at the bottom right instead of **⋯**? Press them, then this lesson's tab. Phone on its side? The tabs are in a row at the top: press the one you need.
 
