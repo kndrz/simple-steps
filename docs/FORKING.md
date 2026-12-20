@@ -332,7 +332,8 @@ The privacy page switches on its account, card and cookie sections, and the CSP 
 Lesson 2 (saving your progress) now shows its steps, and its pictures show this site's name: the
 login email, "the newest message from Simple Steps". Take them again on your site, for each of
 your languages (`npm run capture -- --lesson 02-save-progress --lang es`, [CAPTURE.md](CAPTURE.md)):
-the gate fails while a page shows a picture with another site's name or address.
+the gate fails while a page shows a picture with another site's name or address. (While saving
+is off, no page shows them and the build leaves them out.)
 
 ### Build the server files
 

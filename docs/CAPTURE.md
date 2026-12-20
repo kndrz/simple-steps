@@ -92,7 +92,9 @@ every fork, so they never show the site's name or logo: the capture hides the he
 email, a sentence that names the site), the capture finds it on screen and keeps it in
 `capture/site-words.json`; a site with another name or address that shows such a picture fails the
 gate ("run npm run capture -- --lesson 02-save-progress --lang en") until it is taken again on
-that site. Lesson 0's pictures also go stale when the pages they show change: the capture keeps a
+that site; the check finds copies by their bytes (the ones `new-locale` put in a new language's
+folder). A picture no page shows (lesson 2 while saving is off, the steps of a draft) is left out
+of the build, and `check-dist` fails if one is published. Lesson 0's pictures also go stale when the pages they show change: the capture keeps a
 fingerprint of those pages (`capture/ui-fingerprint.json`), and the gate compares it with the
 build, for the language each page shows its pictures in (a lesson not translated yet shows the
 English one, with the English pictures).
