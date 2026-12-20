@@ -186,7 +186,7 @@
       "label": "Back to this lesson:",
       "any": "switch to its tab.",
       "android": "press {icon} and choose this lesson.",
-      "iphone": "press {icon} at the bottom right, “All Tabs”, then choose this lesson.",
+      "iphone": "press {icon} or two squares at the bottom right, “All Tabs” if shown, then this lesson.",
       "iphoneOther": "press {icon} at the bottom, then choose this lesson.",
       "computer": "press its tab at the top of the window."
     },
@@ -194,7 +194,7 @@
       "label": "Switch to the {site} tab:",
       "any": "choose it among the browser's tabs. Come back the same way: choose this lesson.",
       "android": "press {icon} and choose it. Come back the same way: choose this lesson.",
-      "iphone": "press {icon}, “All Tabs”, and choose it (phone sideways: its tab at the top). Come back the same way: choose this lesson.",
+      "iphone": "press {icon} or two squares, “All Tabs” if shown, and choose it (phone sideways: its tab at the top). Come back the same way: choose this lesson.",
       "iphoneOther": "press {icon} at the bottom (phone sideways: at the top) and choose it. Come back the same way: choose this lesson.",
       "computer": "press its tab at the top of the window. Come back the same way: press this lesson's tab.",
       "short": "Do this step in the {site} tab.",
