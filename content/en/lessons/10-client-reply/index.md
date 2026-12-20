@@ -4,6 +4,7 @@ status: published
 translatedFrom: {lang: lt, source: "146d9bd7f2d8"}
 order: 10
 group: work
+reviewed: 2026-12-19
 title: Reply to a client politely and fast
 summary: An angry, vague or very long message from a client. AI drafts the answer, you send it.
 minutes: 10
@@ -47,6 +48,7 @@ steps:
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'A messaging app on a phone. A finger is held on the client''s message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
+      marked: [Copy]
     tip: |
       In an email or the made-up message, hold a finger on the text. Drag the markers over all of it and choose **Copy**.
 
@@ -77,6 +79,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
+      marked: [Paste]
     tip: You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
   - title: Say what you want to answer
     kind: do
@@ -118,9 +121,9 @@ steps:
     kind: do
     away: true
     text: |
-      The reply is sent in your name. Check the dates, prices and promises. AI may have added something you did not say.
+      The reply is sent in your name. Check the dates, prices and promises. AI may have added what you did not say.
 
-      Under the reply, press the copy sign, two small sheets. Paste it into your message to the client. Fill in the name and anything in [square brackets]. Then send it.
+      Under the reply, press the two sheets. Paste it in your message to the client and delete AI's lines around it. Fill in the name and anything in [square brackets]. Then send it.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the reply, a row of small signs. The first one, two sheets, is circled.'

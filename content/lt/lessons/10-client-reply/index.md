@@ -3,6 +3,7 @@ id: 10-client-reply
 status: published
 order: 10
 group: work
+reviewed: 2026-12-19
 title: Mandagus ir greitas atsakymas klientui
 summary: Pikta, neaiški ar labai ilga kliento žinutė. DI paruošia atsakymą, jūs jį išsiunčiate.
 minutes: 10
@@ -45,6 +46,7 @@ steps:
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant kliento žinutės, po ja atsirado meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
+      marked: [Kopijuoti]
     tip: |
       El. laiške ar išgalvotai žinutei palaikykite pirštą ant teksto, patempkite žymeklius per visą tekstą ir pasirinkite **Kopijuoti**.
 
@@ -75,6 +77,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      marked: [Įklijuoti]
     tip: Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
   - title: Parašykite, ką norite atsakyti
     kind: do
@@ -118,7 +121,7 @@ steps:
     text: |
       Atsakymas išeis jūsų vardu. Patikrinkite datas, kainas ir pažadus. DI galėjo pridėti to, ko nesakėte.
 
-      Po atsakymu paspauskite kopijavimo ženklą – du lapelius. Įklijuokite tekstą į žinutę klientui. Įrašykite vardą ir viską, kas [laužtiniuose skliaustuose]. Tada siųskite.
+      Po atsakymu paspauskite du lapelius. Įklijuokite tekstą į žinutę klientui ir ištrinkite DI žodžius prieš jį ir po jo. Įrašykite vardą ir viską, kas [laužtiniuose skliaustuose]. Tada siųskite.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
