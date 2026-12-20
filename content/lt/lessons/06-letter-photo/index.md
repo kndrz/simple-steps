@@ -30,7 +30,7 @@ ai-stage: ask
 teaches: [ai-photo, ai-explain]
 uses: [ask-ai]
 short:
-  - Uždenkite asmens kodą ir savo banko sąskaitos numerį, tada ryškiai nufotografuokite laišką.
+  - Uždenkite vardą, adresą, asmens kodą ir sąskaitų, sutarčių ar bylų numerius. Tada ryškiai nufotografuokite laišką.
   - 'Nusiųskite nuotrauką DI ir paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?“'
   - Klauskite tol, kol bus aišku. DI nuo klausimų nepavargsta.
   - Datas ir sumas pasitikrinkite pačiame lape. DI gali neteisingai perskaityti skaičių.
@@ -40,7 +40,7 @@ explain:
   lines:
     - Tai tarsi paduoti laišką žmogui prie langelio, kuris oficialius raštus skaito kasdien.
     - 'Atgal gaunate paprastais žodžiais: ko iš jūsų nori, kiek ir iki kada.'
-    - Asmens kodo jam tam nereikia, todėl pirma jį uždengiate.
+    - Kas jūs, jam žinoti nereikia, todėl vardą ir numerius pirma uždengiate.
     - Jis skaito greitai ir gali supainioti skaičių. Galioja tai, kas parašyta pačiame lape.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
@@ -48,14 +48,16 @@ country:
 steps:
   - title: Uždenkite asmens duomenis
     kind: do
+    covers: true
     away: none
     text: |
-      Prieš fotografuodami uždenkite tai, ko DI žinoti nereikia: asmens kodą, savo banko sąskaitos ir kortelės numerius.
+      Prieš fotografuodami uždenkite vardą, adresą, asmens kodą ir visus sąskaitų, kortelių, sutarčių ar bylų numerius.
 
-      Užtenka ant tų eilučių uždėti popieriaus lapelį.
+      Užtenka ant tų eilučių uždėti popieriaus lapelių.
     image:
       src: media/shared/ai/cover-data.svg
       alt: Laiškas, kuriame dvi eilutės uždengtos tamsiomis juostelėmis.
+    tip: 'Darote tai pirmą kartą? Išbandykite su reklaminiu laišku ar skrajute iš pašto dėžutės: juose nėra nieko apie jus.'
     warning: Asmens kodo ir kortelės numerio nesiųskite niekam, ko nepažįstate, – nei žmogui, nei programai.
   - title: Nufotografuokite laišką
     kind: do
@@ -72,6 +74,7 @@ steps:
     tip: 'Savo vietą telefone rasite taip: atsidarykite šią svetainę taip pat, kaip čia. Paspauskite **Pamokos**, atverkite šią pamoką ir eikite į 3 žingsnį.'
   - title: Pridėkite nuotrauką prie klausimo
     kind: do
+    shares: document
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.

@@ -27,7 +27,7 @@ uses: [ask-ai, ai-photo]
 # Real screenshots are an option: capture/manual/11-explain-document.md.
 # Translating: the tips of steps 1 and 7 are country facts (country: below): the personal number to cover; free legal advice.
 short:
-  - Take a photo of the document or copy its text. Cover or delete ID numbers and bank account numbers first.
+  - First cover or delete your name, address, ID number and any account or contract number. Then take a photo of the document or copy its text.
   - 'Ask: “Explain this in simple words. What do I have to do, by when, and what does it cost me?”'
   - 'Then ask: “What should I watch out for before I sign?”'
   - Check amounts and dates in the document itself.
@@ -47,11 +47,12 @@ country:
 steps:
   - title: Cover your personal details
     kind: do
+    covers: true
     away: none
     text: |
       AI does not need to know who you are. It only needs the text of the document.
 
-      Before you take the photo, lay a strip of paper over your ID number. Do the same with your name, your bank account number and your signature.
+      Before the photo, cover with paper strips: your ID number, name, address, signature and any account, contract or reference number.
 
       You are copying the text instead? Then delete these things.
     image:
@@ -60,6 +61,7 @@ steps:
     tip: 'Most important: cover your ID number, for example your national ID or social security number. It usually stands next to your name.'
   - title: Take a photo of the document
     kind: do
+    shares: document
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.

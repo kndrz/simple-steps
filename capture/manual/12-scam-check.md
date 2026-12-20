@@ -1,6 +1,6 @@
 # Lesson 12 (is this a scam?): real screenshots (optional)
 
-Steps 3 to 5 show drawings of ChatGPT in a phone's browser (chatgpt.com at the top,
+Steps 3 to 6 show drawings of ChatGPT in a phone's browser (chatgpt.com at the top,
 `public/media/shared/chatgpt/phone-*.svg`), step 2 a message on a phone (`public/media/shared/phone/`),
 the same in every language; the lesson is complete with them. **Real screenshot later (by a
 person)**: a person can replace a drawing with a real screenshot of the app. Rules and what to do
@@ -14,5 +14,6 @@ paste a real message with a working link.
 |---|---|---|---|---|
 | `2.webp` | 2 | The phone's messages: a finger held on the words of the fake message (not on its link), the menu open | **Copy** (the line with two small sheets) | the sender's number |
 | `3.webp` | 3 | A new chat, the menu over the message field after a long press | **Paste** | account name and picture |
-| `4.webp` | 4 | The message pasted, the question of step 4 typed under it | the send key (the arrow) | nothing |
-| `5.webp` | 5 | The answer that lists the warning signs | nothing (the answer itself) | nothing |
+| `4.webp` | 4 | The message pasted, a name or number of your own in it being deleted | that name or number | nothing (made up) |
+| `5.webp` | 5 | The message pasted, the question of step 5 typed under it | the send key (the arrow) | nothing |
+| `6.webp` | 6 | The answer that lists the warning signs | nothing (the answer itself) | nothing |

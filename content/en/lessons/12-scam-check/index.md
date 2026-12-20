@@ -2,7 +2,7 @@
 id: 12-scam-check
 status: published
 translatedFrom: {lang: lt, source: "b9105e25cb5e"}
-countryChecked: [short 4, step 7 tip]
+countryChecked: [short 4, step 8 tip]
 order: 12
 group: safe
 title: "Is this a scam? Check a message or a call with AI"
@@ -17,14 +17,14 @@ uses: [ask-ai, spot-scam]
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
 #   window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (step 3, rule first-visit).
-# Pictures of the AI app (steps 3-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
+# Pictures of the AI app (steps 3-6) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 # step 2 of a message on a phone (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/12-scam-check.md.
-# Translating: the step 7 tip is a country fact (country: below): where to report a scam. Write Copy
+# Translating: the step 8 tip is a country fact (country: below): where to report a scam. Write Copy
 # and Paste in bold as your phone shows them.
 short:
   - Do not press the link, do not call back and do not hurry. Scammers always rush you.
-  - 'Copy the message into AI, or describe the call, and ask: “Is this a scam? What are the warning signs?”'
+  - 'Copy the message into AI, or describe the call. Delete your name and numbers, then ask: “Is this a scam? What are the warning signs?”'
   - 'AI can be wrong: it may say that a real message is a scam, or that a scam is real. If it is about money, call the bank or the company yourself, on the number from their official website.'
   - Never give codes or passwords to anyone. Not to a caller, and not to AI either.
 explain:
@@ -37,7 +37,7 @@ explain:
     - So when it is about money, you still call the bank yourself.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  step 7 tip: where to report a fake message or website, and the police
+  step 8 tip: where to report a fake message or website, and the police
 steps:
   - title: First, press nothing
     kind: read
@@ -58,7 +58,7 @@ steps:
 
       On a computer, select the text with the mouse, then press Ctrl and C together.
 
-      It was a call? You describe it in step 4.
+      It was a call? You describe it in step 5.
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small sheets is circled.'
@@ -72,17 +72,29 @@ steps:
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Hold your finger in the text field and choose **Paste**.
+      Hold your finger in the text field and choose **Paste**. Do not send it yet.
 
-      It was a call? There is nothing to paste: go on to step 4.
+      It was a call? There is nothing to paste: go on to step 5.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
     tip: |
       You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question). On a computer, press the text field, then Ctrl and V together. On a Mac, press Cmd instead of Ctrl.
-    warning: Then delete ID, card and account numbers. Never write PINs or passwords.
+    warning: Never write PINs or passwords.
+  - title: Delete your own details
+    kind: do
+    covers: true
+    text: |
+      Before you send it, delete your name, address, ID number, card and account numbers from the pasted text. AI does not need them to spot a scam.
+
+      Nothing like that in it? Go on.
+    image:
+      src: media/shared/chatgpt/phone-delete-names.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. The pasted message is in the text field. Enlarged on the right: a name in the first line and a number in the fourth are struck out and circled.'
+    tip: Press just after the word, then press the delete key on the keyboard, the arrow with a cross. On a computer, press Backspace.
   - title: Ask if it is a scam
     kind: do
+    shares: document
     text: |
       Under the pasted text, write: **Is this a scam? What are the warning signs? What should I do?**
 

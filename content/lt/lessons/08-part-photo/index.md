@@ -71,6 +71,7 @@ steps:
       Kompiuteryje? Savo vietą telefone rasite taip: atsidarykite šią svetainę taip pat, kaip čia. Paspauskite **Pamokos**, atverkite šią pamoką ir eikite į 2 žingsnį.
   - title: Nufotografuokite
     kind: do
+    shares: nothing-private
     text: |
       Nufotografuokite lentelę, detalę arba ekranėlį: paspauskite didelį apvalų mygtuką (1).
 

@@ -26,7 +26,7 @@ uses: [ask-ai, ai-photo]
 # Pictures of the AI app (steps 2-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
 # Real screenshots are an option: capture/manual/11-explain-document.md.
 short:
-  - Nufotografuokite dokumentą arba nukopijuokite jo tekstą. Prieš tai uždenkite ar ištrinkite asmens kodus ir banko sąskaitų numerius.
+  - Pirma uždenkite ar ištrinkite vardą, adresą, asmens kodą, sąskaitų ir sutarčių numerius. Tada nufotografuokite dokumentą arba nukopijuokite jo tekstą.
   - 'Paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti, iki kada ir kiek man tai kainuos?“'
   - 'Tada paklauskite: „Į ką atkreipti dėmesį prieš pasirašant?“'
   - Sumas ir datas pasitikrinkite pačiame dokumente.
@@ -46,11 +46,12 @@ country:
 steps:
   - title: Uždenkite asmens duomenis
     kind: do
+    covers: true
     away: none
     text: |
       DI nereikia žinoti, kas jūs. Jam reikia tik dokumento teksto.
 
-      Prieš fotografuodami, popieriaus juostele uždenkite asmens kodą. Taip pat uždenkite vardą ir pavardę, banko sąskaitos numerį ir parašą.
+      Prieš fotografuodami, popieriaus juostele uždenkite asmens kodą. Taip pat uždenkite vardą ir pavardę, adresą, parašą, sąskaitų, sutarčių ar bylų numerius.
 
       Kopijuojate tekstą? Tada šiuos dalykus ištrinkite.
     image:
@@ -59,6 +60,7 @@ steps:
     tip: Lietuvoje svarbiausia uždengti asmens kodą – 11 skaitmenų, dažniausiai įrašytų šalia vardo ir pavardės.
   - title: Nufotografuokite dokumentą
     kind: do
+    shares: document
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.

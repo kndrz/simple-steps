@@ -27,7 +27,7 @@ ai-stage: ask
 teaches: [ai-photo, ai-explain]
 uses: [ask-ai]
 short:
-  - Cover your ID number and your own bank account number, then take a sharp photo of the letter.
+  - Cover your name, address, ID number and any account, contract or reference number. Then take a sharp photo of the letter.
   - 'Send the photo to AI and ask: “Explain this in simple words. What do I have to do, and by when?”'
   - Keep asking until it is clear. It never gets tired of questions.
   - Check dates and amounts on the paper itself. AI can misread a number.
@@ -37,7 +37,7 @@ explain:
   lines:
     - It is like a counter clerk who reads official letters all day.
     - 'You get plain words back: what they want, how much, by when.'
-    - The helper needs no ID number, so you cover it first.
+    - The clerk need not know who you are, so you cover your name and numbers first.
     - It reads fast and can misread a number. The paper itself counts.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
@@ -45,14 +45,16 @@ country:
 steps:
   - title: Cover your personal details
     kind: do
+    covers: true
     away: none
     text: |
-      Before you take the photo, cover what AI does not need to know. That is your ID number, your own bank account number and card number.
+      Before you take the photo, cover your name, address, ID number and any account, card, contract or reference number.
 
-      A slip of paper on those lines is enough.
+      Slips of paper on those lines are enough.
     image:
       src: media/shared/ai/cover-data.svg
       alt: A letter with two lines covered by dark strips.
+    tip: 'Doing this for the first time? Try it with an advert or a flyer from your letterbox: there is nothing about you in it.'
     warning: Never send your ID number or card number to anyone you do not know, neither a person nor a program.
   - title: Take a photo of the letter
     kind: do
@@ -69,6 +71,7 @@ steps:
     tip: 'To find your place on the phone, open this website there the way you opened it here. Press **Lessons**, open this lesson and go on to step 3.'
   - title: Add the photo to your question
     kind: do
+    shares: document
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.

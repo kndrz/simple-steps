@@ -51,6 +51,7 @@ steps:
       alt: 'Užrašų lapas su penkiomis eilutėmis: darbai, medžiagos, laikas, kaina ir data. Eilutės apibrėžtos.'
   - title: Parašykite tai DI savais žodžiais
     kind: do
+    shares: nothing-private
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.

@@ -254,6 +254,10 @@ const openField = z
     for (const message of openProblems(open)) ctx.addIssue({ code: 'custom', message });
   });
 
+/** What a step may give an AI app to read (`shares:` of a step). */
+export const SHARES = ['document', 'example', 'nothing-private'] as const;
+export type Shares = (typeof SHARES)[number];
+
 export const stepSchema = z.object({
   title: z.string().min(1),
   /** do, read or spot: what the step asks of the learner (STEP_KINDS). The same in every language. */
@@ -307,6 +311,22 @@ export const stepSchema = z.object({
    * device (lessons:check, rule `devices`). A `comeBack: true` step teaches the tabs too.
    */
   control: z.enum(CONTROLS).optional(),
+  /**
+   * What this step gives an AI app to read (docs/LESSONS.md, "Private details"; lessons:check, rule
+   * `private-data`). `document`: something real the learner got or keeps, a letter, a contract, a
+   * client's or a stranger's message, as a photo or pasted text: an earlier step of its own
+   * (`covers: true`) has the names and numbers in it covered or deleted first. `example`: a made-up
+   * one the lesson gives. `nothing-private`: the learner's own words, or a photo of a thing (a
+   * part, a label), with nothing about anyone in it. The step where it leaves for the AI app: the
+   * photo added, or the pasted text sent.
+   */
+  shares: z.enum(SHARES).optional(),
+  /**
+   * This step, on its own, has the learner cover or delete what says who someone is (names,
+   * addresses, ID, account, card, customer and reference numbers) before a later step shares the
+   * document (`shares: document`).
+   */
+  covers: z.literal(true).optional(),
   /**
    * The step is only for these devices (a subset of the lesson's `platforms:`). A step that
    * differs by device is written once per device, each as a step entry of its own with its own

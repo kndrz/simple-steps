@@ -28,14 +28,14 @@ try:
       show: opened
       ask: Before the photo, which lines of the letter do you cover?
       options:
-        - text: 'My ID number, my bank account number and my card number.'
+        - text: 'My name, address, ID number and my account numbers.'
           right: true
         - text: The date and the amount to pay.
         - text: None. AI keeps everything to itself.
       feedback:
         right: AI does not need to know who you are to explain the letter.
-        again: AI needs the dates and amounts, but not who you are. Cover your ID number and your own account and card numbers.
-        hint: Cover the numbers that belong to you alone.
+        again: AI needs the dates and amounts, but not who you are. Cover your name, address, ID number and all your own numbers.
+        hint: Cover everything that says who you are.
   done:
     text: 'Now do it for real: lay a slip of paper over those lines of your letter.'
     show: opened

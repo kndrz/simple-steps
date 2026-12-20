@@ -51,6 +51,7 @@ steps:
       alt: 'A notepad with five lines: the work, the materials, the time, the price and the date. The lines are circled.'
   - title: Tell it to AI in your own words
     kind: do
+    shares: nothing-private
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.

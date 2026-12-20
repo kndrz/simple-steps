@@ -18,12 +18,12 @@ uses: [ask-ai]
 #   https://help.openai.com/en/articles/7730893-data-controls-faq
 # - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
 #   window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (step 2, rule first-visit).
-#   On a computer Enter sends at once, Shift and Enter make a new line (step 3, in sight).
-# Pictures of the AI app (steps 2-6) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
+#   On a computer Enter sends at once, Shift and Enter make a new line (step 4, in sight).
+# Pictures of the AI app (steps 2-7) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 # step 1 of a messaging app (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/10-client-reply.md. Translating: write Copy and Paste in bold as your phone shows them.
 short:
-  - Copy the client's message into AI. Leave out names, phone numbers and addresses.
+  - Copy the client's message into AI. Before you send it, delete names, phone numbers, addresses and order numbers.
   - 'Say what you want to answer, in simple words: “Tell him I can come on Thursday, not sooner.”'
   - 'Ask: “Write a polite, short reply.” Not strict enough? Say “stricter”.'
   - Read it before you send it. It is sent in your name.
@@ -48,7 +48,10 @@ steps:
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'A messaging app on a phone. A finger is held on the client''s message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
-    tip: 'To select: press at the first word, hold the button and move the mouse to the last word. On a Mac, press Cmd instead of Ctrl.'
+    tip: |
+      No client message at hand? Practise on this made-up one: “Hello, the tap you fixed on Monday is dripping again. Can you come today? Rita, 12 Oak Street, phone 000 000 000”.
+
+      To select: press at the first word, hold the button and move the mouse to the last word. On a Mac, press Cmd instead of Ctrl.
   - title: Paste it into the AI app
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -59,8 +62,18 @@ steps:
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
-    tip: AI does not need names, numbers or addresses to write a reply. You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
-    warning: After pasting, delete names, phone numbers and addresses in the field.
+    tip: You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
+  - title: Delete names and numbers
+    kind: do
+    covers: true
+    text: |
+      Before you send anything, delete the names, phone numbers, addresses and order numbers from the pasted text. AI does not need them to write a reply.
+
+      Instead of a name, you can write “the client”. Do not send it yet.
+    image:
+      src: media/shared/chatgpt/phone-delete-names.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. The client''s message is in the text field. Enlarged on the right: a name in the first line and a phone number in the fourth are struck out and circled.'
+    tip: Press just after a name. Then press the keyboard's delete key, the arrow with a cross, until the name is gone. On a computer, press Backspace.
   - title: Say what you want to answer
     kind: do
     text: |
@@ -75,6 +88,7 @@ steps:
     tip: It does not have to sound nice. On a computer, Enter alone sends at once, so press Shift and Enter together for a new line.
   - title: Ask for a polite reply
     kind: do
+    shares: document
     text: |
       Under your words, add: **Write a polite, short reply to the client.**
 

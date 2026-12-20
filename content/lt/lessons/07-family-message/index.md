@@ -44,6 +44,7 @@ explain:
 steps:
   - title: Pasakykite, kam žinutė ir apie ką
     kind: do
+    shares: nothing-private
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.

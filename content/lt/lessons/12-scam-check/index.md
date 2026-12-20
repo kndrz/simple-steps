@@ -21,12 +21,12 @@ uses: [ask-ai, spot-scam]
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
 #   window first, „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 3, rule first-visit).
-# Pictures of the AI app (steps 3-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
+# Pictures of the AI app (steps 3-6) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 # step 2 of a message on a phone (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/12-scam-check.md.
 short:
   - Nespauskite nuorodos, neperskambinkite ir neskubėkite. Sukčiai visada skubina.
-  - 'Nukopijuokite žinutę į DI arba aprašykite skambutį ir paklauskite: „Ar tai sukčiai? Kokie įspėjamieji ženklai?“'
+  - 'Nukopijuokite žinutę į DI arba aprašykite skambutį. Ištrinkite savo vardą ir numerius, tada paklauskite: „Ar tai sukčiai? Kokie įspėjamieji ženklai?“'
   - 'DI gali suklysti: tikrą žinutę palaikyti apgavyste, o apgavystę – tikra. Jei reikalas susijęs su pinigais, patys paskambinkite bankui ar įmonei numeriu iš jų oficialios svetainės.'
   - Kodų, slaptažodžių ir Smart-ID PIN nesakykite niekam – nei skambinančiam žmogui, nei DI. Netikėtų Smart-ID užklausų netvirtinkite.
 explain:
@@ -40,7 +40,7 @@ explain:
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   short 4: Smart-ID, the Lithuanian e-ID app
-  step 7 tip: 'where to report a scam in Lithuania: the cyber security centre 1843, 112, epolicija.lt'
+  step 8 tip: 'where to report a scam in Lithuania: the cyber security centre 1843, 112, epolicija.lt'
 steps:
   - title: Pirmiausia nieko nespauskite
     kind: read
@@ -61,7 +61,7 @@ steps:
 
       Kompiuteryje pele pažymėkite tekstą, tada kartu paspauskite „Ctrl“ ir „C“.
 
-      Tai buvo skambutis? Jį aprašysite 4 žingsnyje.
+      Tai buvo skambutis? Jį aprašysite 5 žingsnyje.
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'Žinutė nuo nežinomo siuntėjo su mėlyna nuoroda. Pirštas laikomas ant žodžių, ne ant nuorodos. Dešinėje padidinta: atsiradusiame meniu apibrėžta eilutė su dviem lapeliais.'
@@ -75,17 +75,29 @@ steps:
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti**.
+      Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti**. Dar nesiųskite.
 
-      Skambutis? Nieko neįklijuokite: eikite į 4 žingsnį.
+      Skambutis? Nieko neįklijuokite: eikite į 5 žingsnį.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
     tip: |
       Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question). Kompiuteryje paspauskite laukelį, tada „Ctrl“ ir „V“ kartu. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
-    warning: Ištrinkite asmens kodą, kortelės ir sąskaitos numerius. PIN ir slaptažodžių nerašykite.
+    warning: PIN ir slaptažodžių nerašykite.
+  - title: Ištrinkite savo duomenis
+    kind: do
+    covers: true
+    text: |
+      Prieš siųsdami ištrinkite iš įklijuoto teksto savo vardą, adresą, asmens kodą, kortelės ir sąskaitos numerius. Kad atpažintų sukčius, DI jų nereikia.
+
+      Nieko tokio nėra? Eikite toliau.
+    image:
+      src: media/shared/chatgpt/phone-delete-names.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Teksto laukelyje – įklijuota žinutė. Dešinėje padidinta: pirmoje eilutėje vardas, ketvirtoje – numeris išbraukti ir apibrėžti.'
+    tip: Paspauskite iškart už žodžio ir spauskite klaviatūros trynimo mygtuką – rodyklę su kryželiu. Kompiuteryje spauskite „Backspace“.
   - title: Paklauskite, ar tai sukčiai
     kind: do
+    shares: document
     text: |
       Po įklijuotu tekstu parašykite: **Ar tai sukčiai? Kokie įspėjamieji ženklai? Ką man daryti?**
 

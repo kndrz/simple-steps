@@ -28,14 +28,14 @@ try:
       show: opened
       ask: Kurias laiško eilutes uždengiate prieš fotografuodami?
       options:
-        - text: 'Asmens kodą, savo banko sąskaitos ir kortelės numerius.'
+        - text: 'Vardą, adresą, asmens kodą ir savo sąskaitų numerius.'
           right: true
         - text: Datą ir mokėtiną sumą.
         - text: Jokių. DI viską pasilaiko sau.
       feedback:
         right: Kad paaiškintų laišką, DI nereikia žinoti, kas jūs.
-        again: DI reikia datų ir sumų, bet ne to, kas jūs. Uždenkite asmens kodą ir savo sąskaitos bei kortelės numerius.
-        hint: Uždenkite numerius, kurie priklauso tik jums.
+        again: DI reikia datų ir sumų, bet ne to, kas jūs. Uždenkite vardą, adresą, asmens kodą ir visus savo numerius.
+        hint: Uždenkite viską, kas rodo, kas jūs.
   done:
     text: 'Dabar tikrai: ant tų savo laiško eilučių uždėkite popieriaus lapelį.'
     show: opened

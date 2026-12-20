@@ -17,12 +17,12 @@ uses: [ask-ai]
 #   https://help.openai.com/en/articles/7730893-data-controls-faq
 # - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
 #   window first, „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 2, rule first-visit).
-#   On a computer Enter sends at once, Shift and Enter make a new line (step 3, in sight).
-# Pictures of the AI app (steps 2-6) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
+#   On a computer Enter sends at once, Shift and Enter make a new line (step 4, in sight).
+# Pictures of the AI app (steps 2-7) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 # step 1 of a messaging app (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/10-client-reply.md.
 short:
-  - Nukopijuokite kliento žinutę į DI. Vardus, telefono numerius ir adresus praleiskite.
+  - Nukopijuokite kliento žinutę į DI. Prieš siųsdami ištrinkite vardus, telefono numerius, adresus ir užsakymų numerius.
   - 'Parašykite, ką norite atsakyti, kad ir visai paprastai: „Pasakyk, kad galiu atvažiuoti ketvirtadienį, ne anksčiau.“'
   - 'Paprašykite: „Parašyk mandagų, trumpą atsakymą.“ Per švelnu? Parašykite „griežčiau“.'
   - Prieš siųsdami perskaitykite. Atsakymas išeina jūsų vardu.
@@ -47,7 +47,10 @@ steps:
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant kliento žinutės, po ja atsirado meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
-    tip: 'Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite pelę iki paskutinio žodžio. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.'
+    tip: |
+      Kliento žinutės po ranka neturite? Pasipraktikuokite su šia išgalvota: „Laba diena, pirmadienį taisytas čiaupas vėl laša. Ar galite atvažiuoti šiandien? Rita, Ąžuolų g. 12, tel. 000 00 000“.
+
+      Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite pelę iki paskutinio žodžio. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
   - title: Įklijuokite ją į DI programėlę
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -58,8 +61,18 @@ steps:
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
-    tip: Atsakymui parašyti DI vardų, numerių ir adresų nereikia. Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
-    warning: Įklijavę ištrinkite laukelyje vardus, telefono numerius ir adresus.
+    tip: Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
+  - title: Ištrinkite vardus ir numerius
+    kind: do
+    covers: true
+    text: |
+      Prieš siųsdami ištrinkite iš įklijuoto teksto vardus ir pavardes, telefono numerius, adresus ir užsakymų numerius. Atsakymui parašyti DI jų nereikia.
+
+      Vietoj vardo galite parašyti „klientas“. Dar nesiųskite.
+    image:
+      src: media/shared/chatgpt/phone-delete-names.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Teksto laukelyje – kliento žinutė. Dešinėje padidinta: pirmoje eilutėje vardas, ketvirtoje – telefono numeris išbraukti ir apibrėžti.'
+    tip: Paspauskite iškart už vardo. Tada spauskite klaviatūros trynimo mygtuką – rodyklę su kryželiu, kol vardo neliks. Kompiuteryje spauskite „Backspace“.
   - title: Parašykite, ką norite atsakyti
     kind: do
     text: |
@@ -74,6 +87,7 @@ steps:
     tip: Gražinti nereikia. Kompiuteryje vienas „Enter“ iškart išsiunčia, todėl naujai eilutei spauskite „Shift“ ir „Enter“ kartu.
   - title: Paprašykite mandagaus atsakymo
     kind: do
+    shares: document
     text: |
       Po savo žodžiais pridėkite: **Parašyk mandagų, trumpą atsakymą klientui.**
 
