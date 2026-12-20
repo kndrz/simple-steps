@@ -124,14 +124,35 @@ test('My progress: "Continue where you stopped" on the first screen of a phone, 
   await expect(page).toHaveURL(new RegExp(`lessons/${started.id}/2/$`));
 });
 
-test('download my data gives a JSON file with the device progress', async ({ page }) => {
-  await page.goto(`${lesson}1/`);
+/** The file "Download my data" gives. */
+async function downloadMyData(page: import('@playwright/test').Page) {
   await page.goto(`progress/`);
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: t('progress.download') }).click()]);
   expect(download.suggestedFilename()).toMatch(new RegExp(`^${config.siteId}-my-data-\\d{4}-\\d{2}-\\d{2}\\.json$`));
-  const data = JSON.parse(await (await download.createReadStream()).toArray().then((c) => Buffer.concat(c).toString()));
+  return JSON.parse(await (await download.createReadStream()).toArray().then((c) => Buffer.concat(c).toString()));
+}
+
+test('download my data gives a JSON file with the device progress', async ({ page }) => {
+  await page.goto(`${lesson}1/`);
+  const data = await downloadMyData(page);
   expect(data.account).toBeNull();
-  expect(Object.values(data.device.progress)[0]).toHaveProperty(['lessons', '00-how-to-use']);
+  expect(data.device.progress.lessons).toHaveProperty('00-how-to-use');
+});
+
+// Finding 4 of the 2026-12-20 review: the second learner's file held both learners.
+test('download my data holds only the learner who is learning, not the others on the device', async ({ page }) => {
+  await page.goto(`${lesson}1/`); // the first learner
+  await page.goto(`who/`);
+  await page.getByRole('button', { name: t('who.add') }).click();
+  await page.getByLabel(t('who.nameLabel')).fill('Ona');
+  await page.getByRole('button', { name: t('who.save') }).click();
+  await page.waitForURL((url) => !url.pathname.endsWith('/who/'));
+  await page.goto(`${lesson}2/`);
+  const data = await downloadMyData(page);
+  expect(data.device.learner.label).toBe('Ona');
+  expect(data.device.progress.lessons['00-how-to-use'].seenSteps).toEqual([2]);
+  expect(JSON.stringify(data)).not.toContain('"seenSteps":[1]');
+  expect(data.device).not.toHaveProperty('profiles');
 });
 
 test('delete my progress on this device asks once, then deletes', async ({ page }) => {

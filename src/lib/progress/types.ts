@@ -49,8 +49,11 @@ export interface ProgressStore {
   setStepDone(lessonId: string, step: number, done: boolean, profileId?: string): void;
   markLessonFinished(lessonId: string, profileId?: string): void;
   reset(profileId?: string): void;
-  /** Whole device state as JSON (for "download my data" and the printable card later). */
-  exportAll(): string;
+  /**
+   * "Download my data": one learner (their label, picture and progress), never the other learners
+   * of the device (finding 4 of the 2026-12-20 review).
+   */
+  exportProfile(profileId?: string): { learner: Profile | null; progress: ProgressData };
   /** Another tab deleted progress, removed a learner or picked another one: this page shows an old state. */
   isStale(): boolean;
 }

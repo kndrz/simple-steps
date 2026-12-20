@@ -74,10 +74,17 @@ describe('local progress store', () => {
     expect(s.activeProfile()).toMatchObject({ label: 'Onute', emoji: 'flower' });
   });
 
-  it('exports everything as JSON', () => {
+  it('exports only the active learner, never the others on the device', () => {
     const s = new LocalProgressStore('site', new MemoryStorage(), '🙂', clock);
     s.markStepSeen('x', 3);
-    expect(JSON.parse(s.exportAll()).version).toBe(1);
+    const ona = s.createProfile('Ona', 'flower');
+    s.setActiveProfile(ona.id);
+    s.setStepDone('y', 2, true);
+    const out = s.exportProfile();
+    expect(out.learner).toMatchObject({ id: ona.id, label: 'Ona' });
+    expect(Object.keys(out.progress.lessons)).toEqual(['y']);
+    expect(JSON.stringify(out)).not.toContain('🙂');
+    expect(Object.keys(s.exportProfile(s.listProfiles()[0]?.id).progress.lessons)).toEqual(['x']);
   });
 });
 

@@ -132,7 +132,7 @@ const lists = [
   <PageData id="page-strings" data={stringsFor(lang, ['progress', 'save'])} />
 </Base>
 <script>
-  import { clientSettings, onProgressChange, progressStore, syncAdapter } from '../../lib/progress';
+  import { clientSettings, deleteProgress, onProgressChange, progressStore, syncAdapter } from '../../lib/progress';
   import { parseVariants, viewFor, viewHref } from '../../lib/progress/devices';
   import { countLine, type LessonState, lessonStatus, lessonToContinue, parseTicks, progressGroups } from '../../lib/progress/state';
   import type { LessonProgress } from '../../lib/progress/types';
@@ -217,9 +217,14 @@ const lists = [
     }
   });
 
+  // The learner's progress, word code and login key on this device (src/lib/progress › deleteProgress).
   confirmButton($('[data-confirm-root="device"]'), () => {
-    progressStore().reset();
+    const wasLoggedIn = deleteProgress();
     render();
-    say(status, s.progress.deletedDevice, 'ok');
+    if (wasLoggedIn) {
+      $('[data-saved-as]').hidden = true;
+      if (saveLink) $('[data-save-text]', saveLink).textContent = s.progress.save;
+    }
+    say(status, wasLoggedIn ? `${s.progress.deletedDevice} ${s.progress.deletedDeviceAccount}` : s.progress.deletedDevice, 'ok');
   });
 </script>

@@ -3,7 +3,7 @@
  * change a name, or remove a learner with their progress (asked twice, it cannot be undone).
  */
 import { $ as find, must } from '../lib/client/ui';
-import { progressStore } from '../lib/progress';
+import { deleteLearner, progressStore } from '../lib/progress';
 import type { Profile } from '../lib/progress/types';
 import { markAsked, nameOf, pictureOf, renderTiles, showPicture } from './learner';
 
@@ -64,7 +64,7 @@ if (page) {
       remove.focus();
     });
     q('[data-yes]').addEventListener('click', () => {
-      store.deleteProfile(profile.id);
+      deleteLearner(profile.id);
       render();
       manage.querySelector<HTMLElement>('summary')?.focus();
     });

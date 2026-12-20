@@ -2,6 +2,7 @@
  * Entry point for pages. Reads the small JSON blob the layout writes into the page
  * (site id + feature flags), so the client bundle never contains config strings.
  */
+import { CardCodeCache } from './card-cache';
 import { LocalProgressStore, progressKey } from './local';
 import { PocketBaseSync } from './pocketbase';
 import { SessionStore } from './session';
@@ -75,6 +76,45 @@ export function onProgressChange(repaint: () => void) {
   repaints.push(repaint);
 }
 
+/** The last word code of each learner (the card page). */
+export function cardCodes(): CardCodeCache {
+  return new CardCodeCache(clientSettings().siteId, safeLocalStorage());
+}
+
+const sessions = () => new SessionStore(clientSettings().siteId, safeLocalStorage());
+
+/**
+ * What this device keeps about a learner besides their progress: their login key (sync) and their
+ * last word code. Both go when the learner's progress or the learner is deleted: a login left
+ * behind would bring the deleted progress back with the next sync.
+ */
+function forgetOnDevice(profileId: string) {
+  cardCodes().forget(profileId);
+  const sync = syncAdapter();
+  // Ends the login key on the server too, best effort (it reads the key before this returns).
+  if (sync && profileId === progressStore().activeProfile().id) void sync.signOut().catch(() => {});
+  sessions().clear(profileId);
+}
+
+/**
+ * "Delete my progress on this device" (My progress): the active learner's progress, login key and
+ * word code. True when they were logged in: the account keeps its copy (the page says so).
+ */
+export function deleteProgress(): boolean {
+  const store = progressStore();
+  const id = store.activeProfile().id;
+  const wasIn = syncAdapter() !== null && sessions().get(id) !== null;
+  store.reset(id);
+  forgetOnDevice(id);
+  return wasIn;
+}
+
+/** Remove a learner ("Who is learning?"): their name, picture, progress, login key and word code. */
+export function deleteLearner(profileId: string) {
+  forgetOnDevice(profileId);
+  progressStore().deleteProfile(profileId);
+}
+
 let adapter: ProgressSyncAdapter | null | undefined;
 
 /**
@@ -88,7 +128,7 @@ export function syncAdapter(): ProgressSyncAdapter | null {
     s.progressSync && s.backendUrl
       ? new PocketBaseSync(
           s.backendUrl,
-          new SessionStore(s.siteId, safeLocalStorage()),
+          sessions(),
           () => progressStore().activeProfile().id,
           document.documentElement.lang || s.defaultLocale,
         )

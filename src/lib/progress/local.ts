@@ -293,7 +293,10 @@ export class LocalProgressStore implements ProgressStore {
     }, true);
   }
 
-  exportAll() {
-    return JSON.stringify(this.load(), null, 2);
+  exportProfile(profileId?: string) {
+    const state = this.load();
+    const id = this.pid(state, profileId);
+    const learner = state.profiles.find((p) => p.id === id);
+    return structuredClone({ learner: learner ?? null, progress: state.progress[id] ?? emptyProgress(this.now()) });
   }
 }

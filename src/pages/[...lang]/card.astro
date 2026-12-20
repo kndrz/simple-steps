@@ -91,7 +91,7 @@ const words = config.features.progressSync;
   />
 </Base>
 <script>
-  import { progressStore, syncAdapter } from '../../lib/progress';
+  import { cardCodes, progressStore, syncAdapter } from '../../lib/progress';
   import {
     type CardLesson,
     cardRows,
@@ -102,7 +102,6 @@ const words = config.features.progressSync;
     qrSvgElement,
   } from '../../lib/progress/card';
   import { $, fmt, pageData } from '../../lib/client/ui';
-  import { cachedCardCode, rememberCardCode } from '../../lib/client/card-cache';
   import { nameOf } from '../../scripts/learner';
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -175,7 +174,7 @@ const words = config.features.progressSync;
       offer.hidden = true;
       section.classList.remove('no-print');
     };
-    const cached = cachedCardCode(profile.id, payload);
+    const cached = cardCodes().get(profile.id, payload);
     if (cached) show(cached);
     make.addEventListener('click', async () => {
       make.disabled = true;
@@ -185,7 +184,7 @@ const words = config.features.progressSync;
         const code = normalizeWordCode(makeWordCode(data.words))!; // stored and cached folded
         try {
           await sync.saveCard(code, payload);
-          rememberCardCode(profile.id, payload, code);
+          cardCodes().remember(profile.id, payload, code);
           show(code);
           return;
         } catch (err) {

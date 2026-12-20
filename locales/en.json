@@ -419,6 +419,7 @@
     "deleteDeviceYes": "Yes, delete it",
     "cancel": "No, keep it",
     "deletedDevice": "Done. Your progress on this device is deleted.",
+    "deletedDeviceAccount": "You are also logged out on this device. Your progress saved with your email stays until you delete your account on \"Save my progress\".",
     "needsJs": "This page needs JavaScript in your browser. The lessons work without it."
   },
   "save": {

@@ -419,6 +419,7 @@
     "deleteDeviceYes": "Taip, ištrinti",
     "cancel": "Ne, palikti",
     "deletedDevice": "Atlikta. Jūsų pažanga šiame įrenginyje ištrinta.",
+    "deletedDeviceAccount": "Šiame įrenginyje taip pat atsijungėte. Su el. paštu išsaugota pažanga lieka, kol ištrinsite paskyrą puslapyje „Išsaugoti mano pažangą“.",
     "needsJs": "Šiam puslapiui naršyklėje reikia „JavaScript“. Pamokos veikia ir be jo."
   },
   "save": {
