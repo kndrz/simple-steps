@@ -18,7 +18,8 @@ import { asShown, pickVersions, shownAs, switchedOff } from './lesson-versions';
 import { resolveContentLinks } from './links';
 import { emailWords } from './email-copy';
 import { createMarkdown } from './markdown';
-import { pictureNumbers } from './picture-numbers';
+import { offWordsOf } from './picture-checks';
+import { pictureMarkCount, pictureNumbers } from './picture-numbers';
 import { renderTemplate } from './template';
 import { backFamily, type BackFamily } from './open-link';
 import { localeHref } from './urls';
@@ -78,6 +79,7 @@ function validatePublishedLessons(): Promise<void> {
         return existsSync(x) && existsSync(y) && readFileSync(x).equals(readFileSync(y));
       },
       pictureNumbers: pictureNumbers(),
+      pictureMarks: pictureMarkCount(),
       quotes: (lang) => {
         const quotes = (localeFiles[lang]?.meta as Record<string, unknown> | undefined)?.quotes;
         return typeof quotes === 'string' ? quotes : undefined;
@@ -86,6 +88,7 @@ function validatePublishedLessons(): Promise<void> {
       textBudget: (lang) => textBudgetOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
       // The optional word lists: rule first-visit is an error, and rule label skips a cookie window's key.
       hintWords: (lang) => hintWordsOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
+      offWords: (lang) => offWordsOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
     };
     const problems = lessons
       .filter((l) => l.data.status === 'published')

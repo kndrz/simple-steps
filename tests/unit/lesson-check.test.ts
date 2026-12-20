@@ -86,7 +86,7 @@ function lesson(patch: Record<string, unknown> = {}, step: Record<string, unknow
         title: 'Open the app',
         kind: 'do',
         text: 'Press **Photos**.',
-        image: { src: 'media/en/01-x/1.webp', alt: 'The Photos app' },
+        image: { src: 'media/en/01-x/1.webp', alt: 'The Photos app', marked: ['Photos'] },
         ...step,
       },
       ...['Pick the photo', 'Press Share', 'Press Send'].map((title) => ({
@@ -201,7 +201,7 @@ describe('lesson checks', () => {
 
   it('step kinds: a do step shows where to act, a spot step marks its signs, a step to read stays short', () => {
     const found = (step: Record<string, unknown>) => run(lesson({}, step)).map((i) => `${i.level} ${i.rule} ${i.where}`);
-    const picture = (src: string) => ({ image: { src, alt: 'x' } });
+    const picture = (src: string) => ({ image: { src, alt: 'x', marked: ['Photos'] } });
     // do: a picture or clip whose drawing marks the spot; a screenshot is marked by the capture tool.
     expect(found({ kind: 'do', ...picture('media/shared/marked.svg') })).toEqual([]);
     expect(found({ kind: 'do', ...picture('media/en/01-x/1.webp') })).toEqual([]);
@@ -238,6 +238,15 @@ describe('lesson checks', () => {
     expect(found({ text: forty, tip: 'A long tip that does not count at all.' }, { textBudget: '40' })).toEqual([]);
     expect(found({ text: `${forty} A` }, { textBudget: '40', textBudgetStrict: 'true' })).toEqual(['error step 1']);
     expect(found({ text: `${forty} A` }, { textBudget: '40', textBudgetStrict: 'false' })).toEqual(['warning step 1']);
+    // Every device version of a step is a step of its own, with its own budget (review 2026-12-20, finding 11).
+    const versions = lesson({ platforms: ['android', 'iphone'] }, { text: forty, only: ['android'] });
+    versions.steps.splice(1, 0, { ...versions.steps[0]!, text: `${forty} A`, only: ['iphone'] });
+    const strict = budget({ textBudget: '40', textBudgetStrict: 'true' });
+    expect(
+      checkLesson({ lang: 'en', folder: '01-x', lesson: versions, body: '' }, strict)
+        .filter((i) => i.rule === 'text-budget')
+        .map((i) => `${i.level} ${i.where}`),
+    ).toEqual(['error step 2']);
     // No budget (or not a whole number): not checked.
     expect(found({ text: forty.repeat(20) }, {})).toEqual([]);
     expect(found({ text: forty.repeat(20) }, { textBudget: 'many' })).toEqual([]);
@@ -301,7 +310,12 @@ describe('lesson checks', () => {
   });
 
   it('a video with captions, poster and files is fine', () => {
-    const video = { mp4: 'media/en/01-x/clip.mp4', captions: 'media/en/01-x/clip.vtt', poster: 'media/en/01-x/poster.webp' };
+    const video = {
+      mp4: 'media/en/01-x/clip.mp4',
+      captions: 'media/en/01-x/clip.vtt',
+      poster: 'media/en/01-x/poster.webp',
+      marked: ['Photos'],
+    };
     expect(run(lesson({}, { image: undefined, video }))).toEqual([]);
   });
 

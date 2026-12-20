@@ -99,7 +99,7 @@ steps' text and warning letters and take the middle one ([LESSONS.md](LESSONS.md
 translate; once your published steps fit your own number, set it to `"true"` (English and
 Lithuanian did on 2026-12-19, after the second clarity round trimmed every step).
 
-**Five more lists are optional.** `new-locale` leaves all but `cookieWindows` empty too, and an
+**Six more lists are optional.** `new-locale` leaves all but `cookieWindows` empty too, and an
 empty list keeps its rule silent, so fill them when your lessons are written. It copies
 `cookieWindows`: the copied lessons name those keys until you translate them; then write the keys
 as the windows say them in your language (rule `first-visit` names any it misses):
@@ -111,6 +111,7 @@ as the windows say them in your language (rule `first-visit` names any it misses
 | `hardWords` | phrases beginners of your language misread, each with plainer words after `=` | by default = unless you change it, above all = most important … | jungiatės = prisijungiate |
 | `cookieWindows` | websites that show a stranger a window about cookies first, each with the key to press there after `=`, as the window says it in your language | google.com = Reject all, gemini.google.com = Reject all … | google.com = Atmesti viską … |
 | `coverWords` | what says to cover or leave out names and numbers | cover\*, delete\*, leave out … | uždenk\*, ištrink\*, nerašyk\* … |
+| `offWords` | what tells to switch something off or untick it | switch off, turn off, untick … | išjunk\*, nuimkite varnel\* … |
 
 Rule `touch` (an error in a published lesson): a step to do in a lesson for computers too that
 says something only a phone does ("hold a finger on the text") says in its text or tip what to do
@@ -126,6 +127,8 @@ only what you saw.
 Rule `private-data` (an error in a published lesson): a lesson that gives AI a real letter or
 message (`shares: document`) says in its short version, with a word of `coverWords`, to cover or
 leave out the names and numbers first ([LESSONS.md](LESSONS.md#private-details)).
+Rule `switch-state` (an error): a step with a word of `offWords` whose drawing rings a switch draws
+that switch on, as the learner finds it ([CAPTURE.md](CAPTURE.md#drawings-without-words)).
 
 **Between the lesson and a website: `open`, `wayBack`, `comeBack`.** A learner reads a step here
 and does it on a website in another tab ([LESSONS.md](LESSONS.md#doing-it-on-the-same-device)).

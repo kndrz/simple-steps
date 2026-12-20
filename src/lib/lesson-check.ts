@@ -16,6 +16,7 @@ import {
   openProblems,
   stepForWay,
 } from './open-link.ts';
+import { aboutOtherApps, checkPicture } from './picture-checks.ts';
 import type { Practice } from './practice';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
 
@@ -56,6 +57,10 @@ export interface CheckContext {
   hintWords?(lang: string): HintWords;
   /** How many letters a step of `lang` shows in sight (meta.textBudget, meta.textBudgetStrict; textBudgetOf); left out: not checked. */
   textBudget?(lang: string): TextBudget | undefined;
+  /** How many marks a screenshot under public/ has (capture/picture-marks.json, pictureMarkCount); left out: not checked. */
+  pictureMarks?(publicPath: string): number | undefined;
+  /** meta.offWords of `lang`, the words that switch something off (rule switch-state); left out: not checked. */
+  offWords?(lang: string): string[];
 }
 
 /**
@@ -189,7 +194,7 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
  * Same format as the other lists: comma-separated, small letters, a * ends a stem.
  */
 /** The keys of the optional lists in locales/<lang>.json › meta (HintWords): new-locale leaves them empty. */
-export const HINT_WORDS = ['touchWords', 'computerWords', 'hardWords', 'cookieWindows', 'coverWords'] as const;
+export const HINT_WORDS = ['touchWords', 'computerWords', 'hardWords', 'cookieWindows', 'coverWords', 'offWords'] as const;
 
 export interface HintWords {
   touch: string[];
@@ -609,6 +614,14 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   // A hint, never an error: a day passing must not break a build that was green the day before.
   const stale = reviewProblem(lesson.reviewed, ctx.today);
   if (stale) add('warning', 'reviewed', 'lesson', stale);
+  if (!lesson.reviewed && !lesson.draft && aboutOtherApps(lesson)) {
+    add(
+      'warning',
+      'reviewed',
+      'lesson',
+      "it shows or presses another company's app, which moves its buttons now and then: compare its words with the real app and its help pages, then say on which day, reviewed: <that day> (docs/LESSONS.md#keeping-facts-fresh)",
+    );
+  }
 
   // Media: present, in this language's folders, within the conventions, not a copy of the source's.
   const from = lesson.translatedFrom?.lang !== lang ? lesson.translatedFrom?.lang : undefined;
@@ -822,6 +835,19 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
       );
     }
     checkOpen(step, { at, tryHere, words: ctx.openWords?.(lang), lang }, add);
+    const raster = step.image && !step.image.src.endsWith('.svg') ? step.image.src : step.video?.poster;
+    checkPicture(
+      {
+        step,
+        at,
+        drawing,
+        marks: raster ? ctx.pictureMarks?.(raster) : undefined,
+        keyAddress: openLink(step.open)?.address,
+        cookieKeys,
+        offWords: ctx.offWords?.(lang) ?? [],
+      },
+      add,
+    );
     const picture = step.image?.src ?? step.video?.poster;
     const numbers =
       drawing !== undefined ? drawingNumbers(drawing) : picture && !picture.endsWith('.svg') ? ctx.pictureNumbers?.(picture) : undefined;

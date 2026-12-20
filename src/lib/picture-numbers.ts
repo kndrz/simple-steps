@@ -5,6 +5,7 @@
  * The lesson checks compare them with the "(1)" in the step text (docs/LESSONS.md, "Numbers in
  * pictures"). A picture that is not in the file has no numbers.
  */
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -30,4 +31,21 @@ export function readNumbers(root = '.'): NumbersFile {
 export function pictureNumbers(root = '.'): (publicPath: string) => number[] {
   const { pictures } = readNumbers(root);
   return (publicPath) => pictures[publicPath] ?? [];
+}
+
+/**
+ * A reader for the lesson checks (rule `mark-on`, src/lib/picture-checks.ts): how many marks a
+ * picture under public/ has in capture/picture-marks.json (src/lib/picture-marks.ts, found by the
+ * first 16 hex digits of its sha256); undefined when the file is missing or not listed there
+ * (tests/unit/picture-marks.test.ts reports that).
+ */
+export function pictureMarkCount(root = '.'): (publicPath: string) => number | undefined {
+  const file = join(root, 'capture/picture-marks.json');
+  const pictures: Record<string, { marks: unknown[] }> = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).pictures : {};
+  return (publicPath) => {
+    const path = join(root, 'public', publicPath);
+    if (!existsSync(path)) return undefined;
+    const id = createHash('sha256').update(readFileSync(path)).digest('hex').slice(0, 16);
+    return pictures[id]?.marks.length;
+  };
 }

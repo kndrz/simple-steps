@@ -43,7 +43,8 @@ import {
 } from '../src/lib/lesson-check.ts';
 import type { z } from 'astro/zod';
 import { type CurriculumLesson, curriculumIssues, type Ladder } from '../src/lib/curriculum.ts';
-import { pictureNumbers } from '../src/lib/picture-numbers.ts';
+import { offWordsOf } from '../src/lib/picture-checks.ts';
+import { pictureMarkCount, pictureNumbers } from '../src/lib/picture-numbers.ts';
 import { type Practice, practiceSchema } from '../src/lib/practice.ts';
 import { groupsSchema, type Lesson, lessonSchema, levelsSchema, skillNamesSchema, skillsSchema } from '../src/lib/schema.ts';
 import { lessonIds, notInLocales, practiceFile, readLesson, readSiteConfig, siteLangs } from './lib/lessons.ts';
@@ -271,10 +272,12 @@ export function checkContent(
     allowUnverified: unverifiedAllowed(siteConfig(root).allowUnverified, siteConfig(root).url),
     sameFile: (a, b) => existsSync(pub(a)) && existsSync(pub(b)) && readFileSync(pub(a)).equals(readFileSync(pub(b))),
     pictureNumbers: pictureNumbers(root),
+    pictureMarks: pictureMarkCount(root),
     positionWords: (lang) => positionWordsOf(localeMeta(root, lang)),
     openWords: (lang) => openWordsOf(localeFile(root, lang)),
     hintWords: (lang) => hintWordsOf(localeMeta(root, lang)),
     textBudget: (lang) => textBudgetOf(localeMeta(root, lang)),
+    offWords: (lang) => offWordsOf(localeMeta(root, lang)),
   };
   const budgetSeen = new Set<string>();
   for (const l of all) {

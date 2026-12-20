@@ -14,6 +14,11 @@ const image = z.object({
    * (public/third-party/): the trademark line, e.g. "Gmail is a trademark of Google LLC."
    */
   credit: z.string().min(1).optional(),
+  /**
+   * What the picture's marks are on, in the words the step's text gives in bold ("Create account"):
+   * rule `mark-on` of lessons:check compares them (docs/LESSONS.md#write).
+   */
+  marked: z.array(z.string().min(1)).min(1).optional(),
 });
 
 /** A step's own words for one browser (`browsers:` of a step). */
@@ -32,6 +37,8 @@ const video = z
     /** WebVTT captions in the lesson's language. Captions are on by default. */
     captions: publicPath.regex(/\.vtt$/, 'captions must be a .vtt file'),
     poster: publicPath.optional(),
+    /** What the marks of the clip's poster are on, in the words the step's text gives in bold (as image › marked). */
+    marked: z.array(z.string().min(1)).min(1).optional(),
   })
   .refine((v) => v.mp4 || v.webm, 'a video needs an mp4 or a webm file');
 
