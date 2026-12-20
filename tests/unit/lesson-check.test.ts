@@ -524,6 +524,49 @@ describe('lesson checks', () => {
     ]);
   });
 
+  it('open: the Try it step and a step to read never tell the learner to type into the address bar (review clear-r2, lessons 5 and 22)', () => {
+    const words = () =>
+      openWordsOf({ meta: { addressWords: 'address bar', typeWords: 'type, press' }, open: { button: 'Open {address}' } });
+    const practice = practiceSchema.parse({
+      try: {
+        step: 1,
+        screen: 'browser',
+        words: { pages: [{ id: 'home', title: 'Home' }] },
+        tasks: [{ do: 'tap', target: 'address', ask: 'Press the address bar.', feedback: { right: 'Yes.', again: 'No.', hint: 'There.' } }],
+        done: { text: 'Now do it for real.' },
+      },
+    });
+    const found = (
+      first: Record<string, unknown>,
+      second: Record<string, unknown> = { kind: 'read', text: 'The bar shows the address.' },
+    ) =>
+      checkLesson(
+        {
+          lang: 'en',
+          folder: '01-x',
+          lesson: lesson({
+            steps: [
+              { title: 'A', kind: 'do', text: 'x', ...first },
+              { title: 'B', image: { src: 'media/shared/marked.svg', alt: 'x' }, ...second },
+            ],
+          }),
+          body: '',
+          practice,
+        },
+        { ...ctx, openWords: words },
+      )
+        .filter((i) => i.rule === 'open')
+        .map((i) => `${i.level} ${i.where}`);
+    const key = { open: 'https://chatgpt.com', text: 'First type **chatgpt.com** in the address bar. Then press **Open chatgpt.com**.' };
+    expect(found(key)).toEqual(['error step 1']);
+    expect(found({ ...key, text: 'First finish the practice. Then press **Open chatgpt.com**.' })).toEqual([]);
+    expect(found({ text: 'Try it: press the address bar, type, open a recipe.' })).toEqual(['error step 1']);
+    expect(found({ text: 'Try it right away.' }, { kind: 'read', text: 'In the address bar you type what you look for.' })).toEqual([
+      'error step 2',
+    ]);
+    expect(found({ text: 'Try it right away.' }, { kind: 'read', text: 'What you look for goes in the address bar.' })).toEqual([]);
+  });
+
   it('a lesson with a Try it screen: look first, practise, then do it for real', () => {
     const steps = (kinds: string) =>
       kinds

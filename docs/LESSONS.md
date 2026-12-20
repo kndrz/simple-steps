@@ -282,7 +282,10 @@ open with the Open button; addresses are practised in Try it.**
   end text of the Try it hands over to the key ("Now do it for real: press **Open chatgpt.com**"):
   once the practice is finished the key moves into the "Practice finished" box, in sight above
   Back / Next, with the focus. A tip never sends the learner to type an address either: "next time,
-  press **Open gmail.com** in [step 1](lesson:01-email/1)", or a bookmark, or the app.
+  press **Open gmail.com** in [step 1](lesson:01-email/1)", or a bookmark, or the app. What to type
+  is asked by the practice on its screen, never by the Try it step's own text ("First finish the
+  practice", then the key), and a step to read describes the address bar without asking for typing
+  ("What you look for goes in the address bar"): rule `open` (review round clear-r2).
 - **The first visit.** A stranger to a site sees more than its regulars: Google, signed out in the
   EU, first covers its page with a window about cookies („Prieš pereinant į „Google““, "Before you
   continue to Google"). A step whose Open key goes to such a site names the window's key in bold

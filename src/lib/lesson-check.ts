@@ -1060,9 +1060,13 @@ function checkOpen(
         );
       }
     }
+    if (tryHere) typingOutsidePractice(step, at, words, add);
     return;
   }
-  if (step.kind !== 'do' || tryHere) return;
+  if (tryHere || step.kind !== 'do') {
+    typingOutsidePractice(step, at, words, add, tryHere);
+    return;
+  }
   // What the learner reads: a link's own address is not read (and is checked by the link rules).
   const named = webAddresses(step.text.replace(/\]\([^)]*\)/g, ']'));
   if (named.length) {
@@ -1080,6 +1084,26 @@ function checkOpen(
       'open',
       at,
       `"${clip(sentence)}" tells the learner to type into the address bar: in the lesson's own tab that takes the lesson away. Open the website with the step's key (open:) and practise typing on a Try it screen (${help})`,
+    );
+  }
+}
+
+/**
+ * Rule `open` on a Try it step and on a step to read (review clear-r2, lessons 5 and 22): what to type
+ * into the address bar is asked by the practice itself, on its screen, and an explanation describes
+ * the address bar without telling the learner to type into it. Told "type **chatgpt.com** in the
+ * address bar" in the step's text, or "Type at once" under a picture, beginners type into the
+ * lesson's own address bar, and the lesson is gone.
+ */
+function typingOutsidePractice(step: Step, at: string, words: OpenWords | undefined, add: Add, tryHere = true) {
+  for (const sentence of words ? typedAddresses(step.text, words) : []) {
+    add(
+      'error',
+      'open',
+      at,
+      tryHere
+        ? `"${clip(sentence)}" tells the learner to type into the address bar in the text of the Try it step: the practice asks for the typing on its own screen (practice.yaml, tasks); the text says only to finish the practice, then names the key (docs/LESSONS.md#doing-it-on-the-same-device)`
+        : `"${clip(sentence)}" tells the learner to type into the address bar on a step to ${step.kind}: they do it at once, in the lesson's own tab. Say what goes there without asking for it ("What you look for goes in the address bar"), and leave the typing to Try it or to the step with the key (docs/LESSONS.md#doing-it-on-the-same-device)`,
     );
   }
 }
