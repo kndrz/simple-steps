@@ -87,21 +87,22 @@ steps:
 
       **Parašyk paprasčiau, be oficialių žodžių.**
 
-      DI parašys naują, pataisytą tekstą (2).
+      Paspauskite rodyklę (2). DI parašys naują, pataisytą tekstą.
     image:
       src: media/shared/chatgpt/shorter.svg
-      alt: „ChatGPT“ puslapis su „ChatGPT“ parašytu tekstu. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis tekstas.
+      alt: „ChatGPT“ puslapis su „ChatGPT“ parašytu tekstu. Teksto laukelyje po juo 1 žymi įrašytą, dar neišsiųstą trumpą prašymą, 2 – apvalų mygtuką su rodykle.
   - title: Nukopijuokite ir išsiųskite savo vardu
     kind: do
     away: true
     text: |
-      Po atsakymu paspauskite du lapelius. El. laiške ar žinutėje palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti** (kompiuteryje – „Ctrl“ ir „V“, „Mac“ – „Cmd“ ir „V“). Ištrinkite DI žodžius prieš tekstą ir po jo.
+      Po atsakymu paspauskite du lapelius (1). El. laiške ar žinutėje spustelėkite teksto laukelį (2), tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Telefone palaikykite ten pirštą, **Įklijuoti**. Ištrinkite DI žodžius aplink tekstą.
 
       Įrašykite kliento vardą ir viską, kas [laužtiniuose skliaustuose]. Tada siųskite.
     image:
-      src: media/shared/chatgpt/copy.svg
-      alt: „ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Po „ChatGPT“ parašytu tekstu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.
-      marked: [du lapelius]
+      src: media/shared/chatgpt/copy-paste.svg
+      alt: Kairėje – chatgpt.com. Po „ChatGPT“ atsakymu apibrėžti du lapeliai (1). Rodyklė veda į dešinę, į naują laišką mail.google.com. Jo teksto laukelis apibrėžtas (2).
+      marked: [du lapelius, teksto laukelį]
+      unmarked: {Įklijuoti: device}
     tip: DI žodžiai – tai, pavyzdžiui, „Štai kainos pasiūlymas“ viršuje ar „Jei norite, galiu…“ apačioje. Klientui jų nereikia.
   - title: Sąskaitai neužtenka gražaus teksto
     kind: read

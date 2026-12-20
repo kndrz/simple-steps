@@ -87,21 +87,22 @@ steps:
 
       **Write it more simply, without official words.**
 
-      AI writes a new, changed text (2).
+      Press the arrow (2). AI writes a new, changed text.
     image:
       src: media/shared/chatgpt/shorter.svg
-      alt: The ChatGPT page with the text written by ChatGPT. Under it the number 1 marks a short request, and the number 2 marks the new, shorter text.
+      alt: The ChatGPT page with the text written by ChatGPT. In the text field under it, 1 marks a short request typed in, not sent yet, and 2 the round button with the arrow.
   - title: Copy it and send it in your own name
     kind: do
     away: true
     text: |
-      Under the answer, press the two sheets. Go to your email or message. Hold a finger in the field and choose **Paste**. Computer: Ctrl and V (Mac: Cmd and V). Delete AI's lines before and after the text.
+      Under the answer, press the two sheets (1). In your email or message, click in the text (2), then Ctrl and V (Mac: Cmd and V). On a phone: hold a finger there, **Paste**. Delete AI's lines around the text.
 
       Fill in the client's name and anything in [square brackets]. Then send it.
     image:
-      src: media/shared/chatgpt/copy.svg
-      alt: The ChatGPT page, chatgpt.com in the address bar. Under the text written by ChatGPT, a row of small signs. The first one, two sheets, is circled.
-      marked: [two sheets]
+      src: media/shared/chatgpt/copy-paste.svg
+      alt: Left, chatgpt.com. Under ChatGPT's answer the two sheets are ringed (1). An arrow leads right, to a new email at mail.google.com. Its text box is ringed (2).
+      marked: [two sheets, text]
+      unmarked: {Paste: device}
     tip: 'AI''s lines: “Here is the quote” at the top, “If you like, I can…” at the bottom. The client does not need them.'
   - title: An invoice needs more than good text
     kind: read
