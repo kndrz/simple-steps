@@ -119,28 +119,28 @@ steps:
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliuso ženklą (**Pridėti failų**), tada **Nuotraukos** ir pasirinkite nuotrauką.
+      Paspauskite pliuso ženklą (**Pridėti failų**), tada **Nuotraukos**. Kompiuteryje – **Įkelti failų**. Pasirinkite nuotrauką.
 
-      Parašykite klausimą ir paspauskite mygtuką su rodykle. Pavyzdžiui:
+      Parašykite klausimą ir išsiųskite. Pavyzdžiui:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
       src: third-party/lt/17-gemini/5.webp
       alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą pliuso ženklą teksto laukelio kairėje.
       credit: Gemini yra Google LLC prekių ženklas.
-    tip: 'Kompiuteryje vietoj **Nuotraukos** paspauskite **Įkelti failų**. „Gemini“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
-    warning: Prieš fotografuodami uždenkite vardus, adresus ir dokumentų numerius, kurių nereikia.
+    tip: '„Gemini“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
+    warning: Pirma uždenkite nereikalingus vardus, adresus ir dokumentų numerius.
   - title: Išjunkite DI mokymą iš savo pokalbių
     kind: do
     text: |
-      Telefone pirmiausia atverkite meniu viršuje kairėje. Paspauskite **Nustatymai** (1), tada **„Gemini“ istorija** (2).
+      Telefone pirma atverkite meniu viršuje kairėje. Paspauskite **Nustatymai** (1), tada **„Gemini“ istorija** (2). Telefone – **Istorija**.
 
-      Nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus** (3). Paspauskite **Išjungti** (4). Pokalbiai liks kaip buvę.
+      Nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus** (3). Paspauskite **Išjungti** (4).
     image:
       src: media/shared/gemini/history.svg
       alt: „Gemini“ puslapis. 1 – nustatymai su krumpliaračiu šoninio skydelio apačioje. 2 – eilutė su laikrodžiu mažame meniu. 3 – apibrėžtas pažymėtas žymimasis langelis. 4 – apibrėžtas tamsus mygtukas.
     tip: |
-      Jei nieko nekeičiate, „Google“ gali naudoti jūsų pokalbius savo DI mokyti. Telefone antroji eilutė vadinasi **Istorija**. Žmonių perskaitytas pokalbis saugomas iki trejų metų.
+      Jei nieko nekeičiate, „Google“ gali naudoti jūsų pokalbius savo DI mokyti. Pokalbiai liks kaip buvę. Žmonių perskaitytas pokalbis saugomas iki trejų metų.
 
       Nenorite jokio pokalbių sąrašo? Lange **„Gemini“ istorija** viršuje paspauskite mygtuką, rodantį, kad istorija įjungta, tada **Išjungti**. „Google“ pokalbius vis tiek laiko apie du mėnesius.
     warning: 'Net ir išjungus, dalį pokalbių skaito žmonės: nerašykite paslapčių.'

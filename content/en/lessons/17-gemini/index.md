@@ -35,7 +35,7 @@
 # Write each bold button name as your language's page shows it.
 id: 17-gemini
 status: published
-translatedFrom: {lang: lt, source: "b844dc0e3d0c"}
+translatedFrom: {lang: lt, source: "17d62827bc93"}
 countryChecked: [step 3 warning]
 order: 17
 group: ai
@@ -120,28 +120,28 @@ steps:
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus sign (**Add files**), then **Photos**, and pick the photo.
+      Press the plus sign (**Add files**), then **Photos**. On a computer: **Upload files**. Pick the photo.
 
-      Write your question and press the button with the arrow. For example:
+      Write your question and send it. For example:
 
       **What is this plant, and how do I look after it?**
     image:
       src: third-party/en/17-gemini/5.webp
       alt: The Gemini page. An arrow points at the plus sign at the left end of the text field, which is circled.
       credit: Gemini is a trademark of Google LLC.
-    tip: 'On a computer, press **Upload files** instead of **Photos**. Gemini can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
-    warning: Before you take the photo, cover names, addresses and document numbers that are not needed.
+    tip: 'Gemini can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
+    warning: First cover names, addresses and document numbers that are not needed.
   - title: Switch off training on your chats
     kind: do
     text: |
-      On a phone, first press **Menu** at the top left. Press **Settings** (1), then **Gemini History** (2).
+      On a phone, first press **Menu** at the top left. Press **Settings** (1), then **Gemini History** (2). On a phone that line is called **History**.
 
-      Remove the tick (✓) from **Chat content including text & uploads** (3). Press **Turn off** (4). Your chats stay as they are.
+      Remove the tick (✓) from **Chat content including text & uploads** (3). Press **Turn off** (4).
     image:
       src: media/shared/gemini/history.svg
       alt: The Gemini page. 1 is the settings, with a gear, at the bottom of the side panel. 2 is the line with a clock in the small menu. 3 is a ticked box, circled. 4 is the dark button, circled.
     tip: |
-      If you change nothing, Google may use your chats to train its AI. On a phone, the second line is called **History**. A chat that people have read is kept for up to three years.
+      If you change nothing, Google may use your chats to train its AI. Your chats stay as they are. A chat that people have read is kept for up to three years.
 
       Do you want no list of chats at all? In **Gemini History**, near the top, press the word **On**, then **Turn off**. Google still keeps chats for about two months.
     warning: 'Even with this off, people read some chats: do not write secrets.'
