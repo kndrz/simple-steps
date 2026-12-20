@@ -150,10 +150,13 @@ describe('rule open', () => {
     expect(typedAddresses('- Open your browser.\n- Press the address bar (1).', words)).toEqual(['Press the address bar (1).']);
   });
 
-  it('the Try it step practises typing: that is where it belongs', () => {
+  it('the Try it step practises typing: the practice asks for it, never the step text (review clear-r2)', () => {
     // Lesson 5's practice: typing chatgpt.com into a look-alike browser, on step 1.
     const practice = practiceSchema.parse(parse(readFileSync('content/en/lessons/05-first-ai-question/practice.yaml', 'utf8')));
-    expect(open(lesson({ text: 'Type **chatgpt.com** in the address bar above.', image: undefined }), practice)).toEqual([]);
+    expect(open(lesson({ text: 'First finish the practice on this screen.', image: undefined }), practice)).toEqual([]);
+    expect(open(lesson({ text: 'Type **chatgpt.com** in the address bar above.', image: undefined }), practice)).toEqual([
+      expect.objectContaining({ rule: 'open', where: 'step 1' }),
+    ]);
   });
 
   it('the key on a step to do only, with its name in the text', () => {

@@ -15,7 +15,8 @@ import { loadConfig } from '../../src/lib/config';
 /** `lesson:step:key` (or `lesson:*`) → why the same words are right there. */
 const KEPT: Record<string, string> = {
   '00-how-to-use:*': 'the lesson about this website: its bold words are the site’s own keys',
-  '02-save-progress:2:nav.lessons': 'names the site’s own Lessons key',
+  '06-letter-photo:2:nav.lessons': 'names the site’s own Lessons key: how to find this step on the phone',
+  '08-part-photo:2:nav.lessons': 'names the site’s own Lessons key: how to find this step on the phone',
   '22-find-a-recipe:6:player.back': 'the text says which Back it means: the browser’s arrow at the top left',
   '21-ai-in-browser:2:player.skip': 'names the site’s own Skip key: a browser without an AI button yet skips the step',
 };
