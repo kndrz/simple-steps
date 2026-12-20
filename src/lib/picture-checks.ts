@@ -149,9 +149,9 @@ const MARKED_REQUIRED: Level = 'error';
 
 /**
  * A control the text names that the picture neither marks nor lists in `unmarked:` (review of round
- * 3, 2026-12-20): a warning while the lessons get their missing marks, then an error.
+ * 3, 2026-12-20): an error, since every lesson has its marks.
  */
-const UNMARKED_LEVEL: Level = 'warning';
+const UNMARKED_LEVEL: Level = 'error';
 
 export interface PictureInput {
   step: Step;
