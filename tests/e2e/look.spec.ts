@@ -525,7 +525,7 @@ test('Try it with the drawn browser, 412 × 839: what the first task asks to pre
  * The come-back card on a laptop (look round 3; the outside review of round 2: 230px tall): tight,
  * and where the step's head runs across the page its keys stand right of its words, one band.
  */
-test('laptop: the come-back card across the page is one short band, its keys right of its words', async ({ page }, info) => {
+test('laptop: the come-back card across the page is one short band, its keys right of its words, 64px tall', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   const step = readdirSync('dist', { recursive: true, encoding: 'utf8' })
     .filter((file) => /^(?:[^/]+\/)?lessons\/[^/]+\/\d+\/index\.html$/.test(file))
@@ -544,4 +544,7 @@ test('laptop: the come-back card across the page is one short band, its keys rig
   const { height } = await box(page, '[data-come-back]');
   expect(keys.x, 'the keys right of the words').toBeGreaterThanOrEqual(words.x + words.width - 1);
   expect(height, 'one short band (it was 196px)').toBeLessThan(130);
+  // Its keys as tall as any key (outside review of look round 3: 56px here).
+  for (const key of await card.locator('.come-back-keys .button').all())
+    expect((await key.boundingBox())!.height, 'a key at least 64px tall').toBeGreaterThanOrEqual(63.5);
 });
