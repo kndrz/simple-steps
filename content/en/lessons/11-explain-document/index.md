@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "26fe9c155404"}
+translatedFrom: {lang: lt, source: "df20df922ff3"}
 countryChecked: [step 1 tip, step 7 tip]
 order: 11
 group: work
@@ -78,6 +78,8 @@ steps:
     kind: do
     text: |
       In the text field, under the photo, write your question (1): **Explain this in simple words. What do I have to do, by when, and what does it cost me?**
+
+      On a computer, write it after the pasted text: Shift and Enter make a new line.
 
       Press the send button (2), the arrow next to the text field.
     image:

@@ -78,6 +78,8 @@ steps:
     text: |
       Teksto laukelyje po nuotrauka parašykite klausimą (1): **Paaiškink paprastais žodžiais. Ką turiu padaryti, iki kada ir kiek man tai kainuos?**
 
+      Kompiuteryje rašykite po įklijuotu tekstu: „Shift“ ir „Enter“ – nauja eilutė.
+
       Paspauskite siuntimo mygtuką (2) – rodyklę šalia teksto laukelio.
     image:
       src: media/shared/chatgpt/phone-photo-question.svg
