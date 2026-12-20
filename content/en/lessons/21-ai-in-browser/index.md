@@ -37,6 +37,7 @@ countryChecked: [step 1 tip, step 2 tip]
 order: 21
 group: safe
 reviewed: 2026-12-20
+unverified: "steps 9 and 10 follow Microsoft's and Google's help pages and Chrome's string files (read 2026-12-20), not a real screen. Still to see: Edge's Copilot and AI section and its first switch, Chrome's AI innovations page and the Gemini in Chrome switch"
 title: "AI in your browser: what it sees and how to stop it"
 summary: The AI button in Chrome and Edge, and AI that clicks for you. What it reads, where it has no place, and how to switch it off.
 minutes: 20

@@ -38,6 +38,7 @@ status: published
 order: 21
 group: safe
 reviewed: 2026-12-20
+unverified: "9 ir 10 žingsniai remiasi „Microsoft“ ir „Google“ pagalbos puslapiais bei „Chrome“ eilučių failais (skaityta 2026-12-20), ne tikru ekranu. Lietuviškų „Edge“ žodžių neturime, todėl 9 žingsnis vietas aprašo. Dar pamatyti: „Edge“ skyrių su „Copilot“ ir jo pirmąjį jungiklį, „Chrome“ DI puslapį ir „Gemini in Chrome“ jungiklį"
 title: "DI naršyklėje: ką jis mato ir kaip jį sustabdyti"
 summary: DI mygtukas naršyklėse „Chrome“ bei „Edge“ ir DI, kuris spaudo už jus. Ką jis skaito, kur jam ne vieta ir kaip jį išjungti.
 minutes: 20
