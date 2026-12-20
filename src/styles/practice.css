@@ -167,6 +167,14 @@
 .is-typing .try-caret {
   display: inline-block;
 }
+/* The address on one line, as a browser shows it: one too long even for a row of its own ends
+   in "…". While the learner types it wraps, so the end of what they typed stays in sight. */
+.try-address:not(.is-typing) .try-mirror {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 
 /* ---- browser, search: the bar at the top of the window ---- */
 .try-bar {
@@ -182,8 +190,10 @@
     display: none;
   }
 }
-/* Narrower still (a small phone, or text twice as big): the keys on one row, the address under them. */
-@container (max-width: 16rem) {
+/* Narrower still (a phone, or text twice as big): the keys on one row, the address under them,
+   so an address like "accounts.google.com" shows whole (look round 3: under 400px it took two
+   lines beside the keys). */
+@container (max-width: 20rem) {
   .try-bar {
     flex-wrap: wrap;
   }
