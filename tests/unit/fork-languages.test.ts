@@ -22,10 +22,25 @@ import { newLocale } from '../../scripts/new-locale';
 import { takeLocalizedNames } from '../../scripts/setup';
 
 describe('language codes: one rule', () => {
-  it('takes a language with a script or a region, written the standard way', () => {
-    for (const code of ['lt', 'en', 'el', 'fil', 'pt-BR', 'es-419', 'zh-Hant', 'sr-Latn', 'zh-Hant-TW'])
-      expect(isLocaleCode(code), code).toBe(true);
-    for (const code of ['', 'e', 'english', 'en_GB', 'de-CH-1996', 'x-pirate']) expect(isLocaleCode(code), code).toBe(false);
+  it('takes a language with a script, a region or variants, written the standard way (RFC 5646)', () => {
+    const codes = [
+      'lt',
+      'en',
+      'el',
+      'fil',
+      'pt-BR',
+      'es-419',
+      'zh-Hant',
+      'sr-Latn',
+      'zh-Hant-TW',
+      'de-CH-1996',
+      'ca-ES-valencia',
+      'sl-rozaj',
+      'sl-biske-rozaj',
+    ];
+    for (const code of codes) expect(isLocaleCode(code), code).toBe(true);
+    for (const code of ['', 'e', 'english', 'en_GB', 'x-pirate', 'en-u-ca-gregory', 'de-CH-x-phonebk', 'de-CH-19'])
+      expect(isLocaleCode(code), code).toBe(false);
   });
 
   it('names the standard form of a code written another way', () => {
@@ -33,13 +48,21 @@ describe('language codes: one rule', () => {
     expect(localeCodeProblem('zh-hant')).toBe('"zh-hant" is written "zh-Hant"');
     expect(localeCodeProblem('iw')).toBe('"iw" is written "he"');
     expect(localeCodeProblem('es-419')).toBeUndefined();
+    expect(localeCodeProblem('de-ch-1996')).toBe('"de-ch-1996" is written "de-CH-1996"');
+    expect(localeCodeProblem('sl-rozaj-biske')).toBe('"sl-rozaj-biske" is written "sl-biske-rozaj"');
   });
 
   it('the config, the lesson stamps and setup use it', () => {
     const base = parse(readFileSync('site.config.yaml', 'utf8'));
     const withLocales = (locales: string[]) =>
       stringify({ ...base, defaultLocale: locales[0], locales, siteName: Object.fromEntries(locales.map((l) => [l, 'Site'])) });
-    expect(parseConfig(withLocales(['es-419', 'zh-Hant', 'el', 'en'])).locales).toEqual(['es-419', 'zh-Hant', 'el', 'en']);
+    expect(parseConfig(withLocales(['es-419', 'zh-Hant', 'el', 'de-CH-1996', 'en'])).locales).toEqual([
+      'es-419',
+      'zh-Hant',
+      'el',
+      'de-CH-1996',
+      'en',
+    ]);
     expect(() => parseConfig(withLocales(['pt-br', 'en']))).toThrow(/"pt-br" is written "pt-BR"/);
     expect(translatedFromSchema.safeParse({ lang: 'zh-Hant', source: 'abcdef1' }).success).toBe(true);
     expect(translatedFromSchema.safeParse({ lang: 'zh_TW', source: 'abcdef1' }).success).toBe(false);

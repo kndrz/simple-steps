@@ -6,7 +6,7 @@ A new language starts with one command (or ask a maintainer to run it):
 
 ```bash
 npm run new-locale -- es --from en     # copies locales/en.json and content/en/ to es; lessons start as drafts
-                                       # any BCP 47 code: pt-BR, es-419 (Latin America), zh-Hant, el
+                                       # any BCP 47 code: pt-BR, es-419 (Latin America), zh-Hant, el, de-CH-1996
 npm run i18n:status                    # per language: what is missing, draft or outdated
 ```
 
