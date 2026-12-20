@@ -749,6 +749,16 @@ forks should read **Changed** and **Removed** before pulling).
     Internet gets its own **Show me how** (the square at the bottom). New strings
     `wayBack.tab|site|app.iphoneOther`, `wayBack.how.iphoneOther`, `wayBack.how.androidSamsung`;
     forks: translate them. Real-phone checks for these browsers in docs/USER-TESTING.md.
+  - **AI lessons let private details through** (finding 2): lesson 6 asked for a whole bank or
+    insurance letter with three numbers covered; lesson 10 cleaned the client's message only in a
+    warning after pasting it. Now lessons 6 and 11 cover the name, address, ID number and every
+    account, card, contract or reference number first, lessons 10 and 12 have a step of their own
+    that deletes them from the pasted text before anything is sent (new drawing
+    `media/shared/chatgpt/phone-delete-names.svg`), each short version says so, lesson 6's practice
+    asks it, and lesson 10 offers a made-up client message to practise on. New `lessons:check`
+    rule `private-data` with step marks `shares:` (`document`, `example`, `nothing-private`) and
+    `covers: true` (docs/LESSONS.md#private-details) and the optional word list
+    `meta.coverWords`; forks: mark your own AI lessons the same way.
 
 ## [0.1.0] - 2026-12-14
 

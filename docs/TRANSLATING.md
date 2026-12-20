@@ -98,10 +98,10 @@ steps' text and warning letters and take the middle one ([LESSONS.md](LESSONS.md
 translate; once your published steps fit your own number, set it to `"true"` (English and
 Lithuanian did on 2026-12-19, after the second clarity round trimmed every step).
 
-**Four more lists are optional.** `new-locale` leaves the first three empty too, and an empty list
-keeps its rule silent, so fill them when your lessons are written. It copies `cookieWindows`: the
-copied lessons name those keys until you translate them; then write the keys as the windows say
-them in your language (rule `first-visit` names any it misses):
+**Five more lists are optional.** `new-locale` leaves all but `cookieWindows` empty too, and an
+empty list keeps its rule silent, so fill them when your lessons are written. It copies
+`cookieWindows`: the copied lessons name those keys until you translate them; then write the keys
+as the windows say them in your language (rule `first-visit` names any it misses):
 
 | Key | What to write | English | Lithuanian |
 |---|---|---|---|
@@ -109,6 +109,7 @@ them in your language (rule `first-visit` names any it misses):
 | `computerWords` | what says how to do it on a computer instead | computer, mouse, ctrl | kompiuter\*, pele, ctrl … |
 | `hardWords` | phrases beginners of your language misread, each with plainer words after `=` | by default = unless you change it, above all = most important … | jungiatės = prisijungiate |
 | `cookieWindows` | websites that show a stranger a window about cookies first, each with the key to press there after `=`, as the window says it in your language | google.com = Reject all, gemini.google.com = Reject all … | google.com = Atmesti viską … |
+| `coverWords` | what says to cover or leave out names and numbers | cover\*, delete\*, leave out … | uždenk\*, ištrink\*, nerašyk\* … |
 
 Rule `touch` (an error in a published lesson): a step to do in a lesson for computers too that
 says something only a phone does ("hold a finger on the text") says in its text or tip what to do
@@ -121,6 +122,9 @@ that names the window's key in bold in its text or warning (in sight: the folded
 and a short version with that key says it in one of its lines ("A window about cookies opens first? Press **Reject all**."). Whether a site
 shows the window depends on the country you serve: read the site signed out, from there, and list
 only what you saw.
+Rule `private-data` (an error in a published lesson): a lesson that gives AI a real letter or
+message (`shares: document`) says in its short version, with a word of `coverWords`, to cover or
+leave out the names and numbers first ([LESSONS.md](LESSONS.md#private-details)).
 
 **Between the lesson and a website: `open`, `wayBack`, `comeBack`.** A learner reads a step here
 and does it on a website in another tab ([LESSONS.md](LESSONS.md#doing-it-on-the-same-device)).

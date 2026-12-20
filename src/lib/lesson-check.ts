@@ -42,7 +42,7 @@ export interface CheckContext {
   positionWords?(lang: string): PositionWords | undefined;
   /** Words of `lang` for typing an address and the "Open …" key's words (meta.addressWords, meta.typeWords, open.button); left out: not checked. */
   openWords?(lang: string): OpenWords | undefined;
-  /** The optional word lists of `lang` (meta.touchWords, meta.computerWords, meta.hardWords); left out: not checked. */
+  /** The optional word lists of `lang` (meta.touchWords, meta.computerWords, meta.hardWords, meta.cookieWindows, meta.coverWords); left out: not checked. */
   hintWords?(lang: string): HintWords;
   /** How many letters a step of `lang` shows in sight (meta.textBudget, meta.textBudgetStrict; textBudgetOf); left out: not checked. */
   textBudget?(lang: string): TextBudget | undefined;
@@ -173,16 +173,21 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
  *   the key the learner presses there, as the window says it in this language after "=":
  *   "google.com = Reject all" (meta.cookieWindows, rule `first-visit`). The host is compared without
  *   "www."; the key keeps its capitals.
+ * - `cover`: the words that tell to cover or leave out names and numbers, "cover", "leave out"
+ *   (meta.coverWords): the short version of a lesson that shares a document with AI says it
+ *   (rule `private-data`).
  * Same format as the other lists: comma-separated, small letters, a * ends a stem.
  */
 /** The keys of the optional lists in locales/<lang>.json › meta (HintWords): new-locale leaves them empty. */
-export const HINT_WORDS = ['touchWords', 'computerWords', 'hardWords', 'cookieWindows'] as const;
+export const HINT_WORDS = ['touchWords', 'computerWords', 'hardWords', 'cookieWindows', 'coverWords'] as const;
 
 export interface HintWords {
   touch: string[];
   computer: string[];
   hard: { word: string; plain?: string }[];
   cookies: { host: string; key: string }[];
+  /** Left out: not checked (an older caller). */
+  cover?: string[];
 }
 
 export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWords {
@@ -198,6 +203,7 @@ export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWord
       .map((entry) => entry.split('=').map((w) => w.trim()))
       .filter(([host, key]) => host && key)
       .map(([host = '', key = '']) => ({ host: host.toLowerCase().replace(/^www\./, ''), key })),
+    cover: list(meta?.coverWords),
   };
 }
 
@@ -842,6 +848,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkWayBack(lesson, practice?.try?.step, add);
   if (hints) checkTouch(lesson, hints, add);
   if (hints) checkFirstVisit(lesson, hints, add);
+  checkPrivate(lesson, hints?.cover ?? [], add);
   checkRecipe(lesson, add, practice?.try?.step);
   const places = ctx.positionWords?.(lang);
   if (places) checkPositions(lesson, practice, places, add);
@@ -1340,6 +1347,66 @@ function checkFirstVisit(lesson: Lesson, words: HintWords, add: Add) {
  */
 export const sameKey = (a: string, b: string) => a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
 
+/**
+ * The skills (content/skills.yaml) of an AI lesson that give the AI app something to read: a photo,
+ * a text to explain, a message to check, a pasted text. Such a lesson says which step gives it and
+ * what (`shares:` of that step, docs/LESSONS.md#private-details).
+ */
+export const SHARING_SKILLS = ['ai-photo', 'ai-explain', 'ai-second-opinion', 'copy-paste'] as const;
+
+/**
+ * Rule `private-data` (review 2026-12-20, finding 2: lessons asked for a whole bank letter with
+ * three numbers covered, and cleaned a client's message only after it was pasted):
+ * - an AI lesson with a skill of SHARING_SKILLS marks the step that gives the AI app its material
+ *   (`shares:`), so a new lesson cannot leave it unsaid;
+ * - a real document (`shares: document`) is shared only after a step of its own (`covers: true`,
+ *   a step to do) where names, addresses and numbers are covered or deleted;
+ * - its short version says so too, with a word of meta.coverWords (silent while the language has none).
+ * Errors: a published lesson with one is not built.
+ */
+function checkPrivate(lesson: Lesson, coverWords: string[], add: Add) {
+  const skills = [...lesson.teaches, ...lesson.uses];
+  const sharing = lesson['ai-stage'] && SHARING_SKILLS.find((k) => skills.includes(k));
+  const shareAt = lesson.steps.findIndex((step) => step.shares);
+  if (sharing && shareAt < 0 && !lesson.draft) {
+    add(
+      'error',
+      'private-data',
+      'lesson',
+      `an AI lesson with the skill ${sharing} gives the AI app something to read: mark that step with shares: document (a real letter or message: an earlier step covers names and numbers), example (a made-up one from the lesson) or nothing-private (docs/LESSONS.md#private-details)`,
+    );
+  }
+  for (const [i, step] of lesson.steps.entries()) {
+    if (step.covers && step.kind !== 'do') {
+      add(
+        'error',
+        'private-data',
+        `step ${i + 1}`,
+        'covers: true is a step to do (kind: do): the learner covers or deletes names and numbers now',
+      );
+    }
+  }
+  const documentAt = lesson.steps.findIndex((step) => step.shares === 'document');
+  if (documentAt < 0) return;
+  if (!lesson.steps.slice(0, documentAt).some((step) => step.covers)) {
+    add(
+      'error',
+      'private-data',
+      `step ${documentAt + 1}`,
+      `shares: document gives a real letter or message to AI: first a step of its own (covers: true) where names, addresses, ID, account, card and reference numbers are covered or deleted, or practise on a made-up example (shares: example) (docs/LESSONS.md#private-details)`,
+    );
+  }
+  const cover = coverWords.map(wordPattern);
+  if (cover.length && !(lesson.short ?? []).some((line) => cover.some((w) => w.test(line)))) {
+    add(
+      'error',
+      'private-data',
+      'short',
+      `the lesson shares a document with AI: its short version says to cover or leave out names and numbers first (a word of meta.coverWords) (docs/LESSONS.md#private-details)`,
+    );
+  }
+}
+
 /** Words to compare a name with: small letters, no quotation marks („Chrome“ internetinė parduotuvė names Chrome internetinė parduotuvė). */
 const plainWords = (text: string) => text.replace(DOUBLE_QUOTES, '').toLowerCase();
 
@@ -1687,6 +1754,8 @@ export function stepShape(step: Step): { kind: string; media: string; notes: str
       step.open !== undefined ? 'open:' : '',
       step.comeBack ? 'comeBack: true' : '',
       step.control ? `control: ${step.control}` : '',
+      step.shares ? `shares: ${step.shares}` : '',
+      step.covers ? 'covers: true' : '',
     ]
       .filter(Boolean)
       .join(' + ') || 'no away:, open:, comeBack: or control:';

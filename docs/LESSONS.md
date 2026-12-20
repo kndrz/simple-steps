@@ -425,6 +425,28 @@ published lesson). Lesson 0's way back is three steps: `only: [android]`, `only:
 `only: [windows, mac, chromebook]`, each built around the tabs key, with the app switcher; their
 drawings are the ones **Show me how** shows.
 
+### Private details
+
+A lesson that gives AI something to read (a photo of a letter, a pasted message) keeps names and
+numbers out of it (review 2026-12-20, finding 2: lesson 6 asked for a whole bank letter with three
+numbers covered; lesson 10 cleaned the client's message only after pasting it):
+- **Its own step first.** Before the learner adds the photo or sends the text, one `do` step has
+  them cover or delete everything that says who someone is: names, addresses, ID, account, card,
+  customer and reference numbers. Mark it `covers: true`.
+- **Mark the step that gives it** with `shares:` (the photo added, or the pasted text sent):
+  `document` for something real the learner got or keeps (a letter, a contract, a client's or a
+  stranger's message), `example` for a made-up one the lesson gives, `nothing-private` for the
+  learner's own words or a photo of a thing (a part, a label).
+- **Say it in the short version** too: "Cover your name, address and numbers first".
+- **A made-up example to practise on** when the real thing is private: a letter or message written
+  for the lesson, with invented names.
+
+`lessons:check`, rule `private-data` (errors in a published lesson): an AI lesson (`ai-stage:`)
+with a skill that gives AI something to read (`ai-photo`, `ai-explain`, `ai-second-opinion`,
+`copy-paste`) and no step marked `shares:`; `shares: document` with no `covers: true` step before
+it; `covers: true` on a step that is not `do`; a lesson with `shares: document` whose short version
+has no word of `meta.coverWords` ([TRANSLATING.md](TRANSLATING.md#the-sites-own-words)).
+
 ### Recipes
 
 A new lesson starts from a proven shape. `recipe:` in the front matter names it; `npm run
@@ -892,7 +914,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | `translatedFrom` names a language that lacks the lesson | |
 | a language without its own `meta.quotes` (two marks), `meta.letters` (its alphabet) or word lists (`meta.positionWords`, `controlWords`, `addressWords`, `typeWords`, `appWords`, `goWords`; empty, one word only, or with a word of the template's same list that `meta.sameWords` does not name) in `locales/<lang>.json`: `new-locale` leaves them empty for the translator ([TRANSLATING.md](TRANSLATING.md#the-sites-own-words)) | |
 | another language's screen word before the language's own words, `**Settings** (nustatymai)`: the own words come first, `nustatymai (**Settings**)` (languages with letters beyond a to z) | |
-| other steps than the default language: another count or order, another kind, other media file names, a lost `needs:`, `away:`, `open:`, `comeBack:` or `control:` on other steps | a line of the short version with another language's screen word in bold, none of this language's own letters (`meta.letters` beyond a to z) and nothing in brackets next to it; a tip or warning the default language has (or lacks); a step over 25% longer or shorter than in the default language, measured against the lesson's other steps (letters counted, at least a sentence's worth, `country:` places left out): a sentence lost or added in one language |
+| other steps than the default language: another count or order, another kind, other media file names, a lost `needs:`, `away:`, `open:`, `comeBack:`, `control:`, `shares:` or `covers:` on other steps | a line of the short version with another language's screen word in bold, none of this language's own letters (`meta.letters` beyond a to z) and nothing in brackets next to it; a tip or warning the default language has (or lacks); a step over 25% longer or shorter than in the default language, measured against the lesson's other steps (letters counted, at least a sentence's worth, `country:` places left out): a sentence lost or added in one language |
 | a step without `kind:`, or with the old `confirm:` ([migrate](FORKING.md#upgrading-a-fork-from-before-step-kinds)) | a `read` step over 100 words with its tip and warning |
 | a `do` step without a picture or clip (or the Try it screen), or whose drawing marks nothing ([step kinds](#step-kinds)) | a lesson without a `do` step (except `recipe: understand`) |
 | a `spot` step without a picture, or whose drawing marks nothing | no `recipe:`, or steps that do not have its shape ([recipes](#recipes)) |
@@ -902,6 +924,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a `do` step whose drawing shows no screen (`data-screen="none"`) without `away: none`; `away: none` on a step that is not `do`, or with `open:` or a web address (rule `come-back`) | a phrase beginners misread, from `meta.hardWords`, anywhere a learner reads (rule `plain`) |
 | a `do` step that only a phone can do (`meta.touchWords`: "hold a finger", "camera") in a lesson for computers too, saying nothing of a computer in its text or tip (`meta.computerWords`) (rule `touch`) | |
 | an Open key (a step's or the short version's) to a site that first shows a window about cookies (`meta.cookieWindows`), with no word in bold of the key to press there: in the step's text or warning (not only the folded tip), in a line of the short version (rule `first-visit`, [the first visit](#doing-it-on-the-same-device)) | |
+| an AI lesson whose skills give AI something to read with no step marked `shares:`; `shares: document` (a real letter or message) without a `covers: true` step before it, or a short version that does not say to cover names and numbers (`meta.coverWords`) (rule `private-data`, [private details](#private-details)) | |
 | a step to do that names a real web address without `open:`, or tells the learner to type into (or press) the address bar outside the Try it step; `open:` on a step that is not `do`, not a whole `https://` address, or a text that does not name the key, **Open gmail.com** (rule `open`, [same device](#doing-it-on-the-same-device)) | |
 | a number on a step picture that the text never says as "(n)" (or as a numbered list), a "(n)" in the text that is on no mark of the picture, or a drawing's numbers with a gap (1 and 3, no 2) ([numbers in pictures](#numbers-in-pictures)) | |
 | a Try it screen on a step that is not a `do` step; a `do` step before it; `practiceFirst: true` without a Try it on step 1 ([recipes](#recipes)) | a place word ("at the top", "viršuje") next to the address bar, the tabs or **Back** in a step for every device, the short version or a Try it task (rule `position`) |

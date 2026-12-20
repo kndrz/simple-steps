@@ -16,6 +16,7 @@
     "computerWords": "computer, computers, mouse, ctrl",
     "hardWords": "above all = most important, by default = unless you change it, another name = a different name, carry on = continue, carrying on = continuing, answer for = be responsible for, send it on = forward it, tidy = clean up, your own case = your situation, dull = boring, odd = strange, neat = clear, in the notice = in the notification",
     "cookieWindows": "chatgpt.com = Reject non-essential, google.com = Reject all, gemini.google.com = Reject all, chromewebstore.google.com = Reject all, copilot.com = Reject",
+    "coverWords": "cover*, delete*, leave out, take out, remove*",
     "textBudget": "220",
     "textBudgetStrict": "true"
   },

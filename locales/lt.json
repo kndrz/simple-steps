@@ -16,6 +16,7 @@
     "computerWords": "kompiuter*, pele, pelės, ctrl",
     "hardWords": "jungiatės = prisijungiate, jungiasi = prisijungia",
     "cookieWindows": "chatgpt.com = Atmesti nebūtinus, google.com = Atmesti viską, gemini.google.com = Atmesti viską, chromewebstore.google.com = Atmesti viską, copilot.com = Reject",
+    "coverWords": "uždenk*, uždeng*, ištrink*, ištrin*, nerašyk*, praleisk*",
     "textBudget": "240",
     "textBudgetStrict": "true"
   },

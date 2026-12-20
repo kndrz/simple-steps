@@ -277,6 +277,15 @@ npm run i18n:status -- --strict    # nothing became outdated by this
 A commit it cannot find is named, and that lesson is left as it is: check it against its
 original, then `npm run i18n:status -- --mark es/<id>`.
 
+### Upgrading a fork from before private details
+
+Since December 2026 an AI lesson that gives AI a photo or a pasted text says which step gives it
+and what (`shares:`), and a real letter or message is shared only after a step of its own that
+covers names and numbers (`covers: true`; [LESSONS.md](LESSONS.md#private-details)). After `git pull
+upstream main`, `npm run lessons:check` names your own AI lessons that need it (rule
+`private-data`); this project's lessons have it. Translate `meta.coverWords` in
+`locales/<lang>.json` (words that say "cover", "delete") or leave it empty.
+
 ## The rules every fork keeps
 
 The licences let you do almost anything, but please keep the [principles](PRINCIPLES.md): free,
