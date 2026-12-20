@@ -15,9 +15,10 @@
 # say whether it needs an account, and keep the five steps.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: "0ff3467bd7d0", practice: "309929c8eb05"}
+translatedFrom: {lang: lt, source: "589f4a95d0bc", practice: "309929c8eb05"}
 order: 5
 group: ai
+reviewed: 2026-12-19
 title: Your first question to AI
 summary: What AI is and how to ask it something in plain words. No special commands, no right or wrong way.
 minutes: 15
@@ -50,8 +51,9 @@ steps:
 
       A window about cookies? Press **Reject non-essential**. No account is needed.
     image:
-      src: media/shared/chatgpt/open.svg
-      alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.
+      src: media/shared/chatgpt/cookies.svg
+      alt: 'A computer browser and a phone, both at chatgpt.com. At the bottom, a window about cookies with two keys: the light one, Reject non-essential, is circled; the dark one is Accept all.'
+      marked: [Reject non-essential]
     tip: 'ChatGPT is one of the AI apps. **Log in** at the top of the page (on a computer, also **Sign up for free**) is for an account. You do not need one: write your question in the field in the middle.'
   - title: Write a question
     kind: do
@@ -84,6 +86,7 @@ steps:
     image:
       src: media/shared/chatgpt/shorter.svg
       alt: The ChatGPT page with a long answer. Under it the number 1 marks a short request, and the number 2 marks the new, shorter answer.
+      marked: [Shorter]
     tip: Spelling mistakes do not matter. AI still understands.
   - title: Ask your own question
     kind: do

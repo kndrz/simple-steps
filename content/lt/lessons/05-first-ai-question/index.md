@@ -10,13 +10,15 @@
 #   "Registruotis nemokamai" at the top, the question field in the middle. On a phone only
 #   "Prisijungti" shows, at the top right (review round clear-r2, 2026-12-19).
 # - Cookie window: chatgpt.com, signed out, EU, phone, read 2026-12-19: „Naudojame slapukus“, keys
-#   **Atmesti nebūtinus** / **Priimti visus** (short version, step 1; rule first-visit).
+#   **Atmesti nebūtinus** / **Priimti visus** (short version, step 1; rule first-visit). Read again live
+#   2026-12-20 (phone, LT): the same keys. Step 1's picture is this window (cookies.svg), not the address bar.
 # Translating: the step 4 tip says AI also understands text typed without Lithuanian letters.
 #   Name your own language's letters, or drop that sentence.
 id: 05-first-ai-question
 status: published
 order: 5
 group: ai
+reviewed: 2026-12-19
 title: Pirmasis klausimas dirbtiniam intelektui
 summary: Kas yra dirbtinis intelektas (DI) ir kaip jo ko nors paklausti paprastais žodžiais. Jokių specialių komandų, jokio „teisingo“ būdo.
 minutes: 15
@@ -49,8 +51,9 @@ steps:
 
       Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Paskyros nereikia.
     image:
-      src: media/shared/chatgpt/open.svg
-      alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta chatgpt.com. Po ja – „ChatGPT“ puslapis su teksto laukeliu klausimui.
+      src: media/shared/chatgpt/cookies.svg
+      alt: 'Kompiuterio naršyklė ir telefonas, abiejuose – chatgpt.com. Apačioje langas apie slapukus su dviem mygtukais: apibrėžtas šviesus „Atmesti nebūtinus“, šalia tamsus „Priimti visus“.'
+      marked: [Atmesti nebūtinus]
     tip: '„ChatGPT“ – viena iš dirbtinio intelekto programėlių. **Prisijungti** puslapio viršuje (kompiuteryje ir **Registruotis nemokamai**) skirti paskyrai. Jos nereikia: klausimą rašykite laukelyje per vidurį.'
   - title: Parašykite klausimą
     kind: do
@@ -83,6 +86,7 @@ steps:
     image:
       src: media/shared/chatgpt/shorter.svg
       alt: „ChatGPT“ puslapis su ilgu atsakymu. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis atsakymas.
+      marked: [Trumpiau]
     tip: Rašybos klaidos netrukdo. DI supras ir be lietuviškų raidžių.
   - title: Užduokite savo klausimą
     kind: do
