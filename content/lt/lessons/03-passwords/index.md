@@ -92,12 +92,12 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      Turite „Gmail“? Paspauskite **Atidaryti myaccount.google.com**, tada **Patvirtinimas dviem veiksmais**. Jei „Google“ paprašys, įveskite „Gmail“ slaptažodį. Vykdykite nurodymus.
+      Turite „Gmail“? Paspauskite **Atidaryti myaccount.google.com**, tada eilutę **Patvirtinimas dviem veiksmais** (1). Jei „Google“ paprašys, įveskite „Gmail“ slaptažodį. Vykdykite nurodymus.
 
-      Po to prisijungti reikės slaptažodžio (1) ir kodo iš jūsų telefono (2).
+      Po to prisijungti reikės slaptažodžio ir kodo iš jūsų telefono.
     image:
-      src: media/shared/safety/two-step.svg
-      alt: Slaptažodis pažymėtas skaičiumi 1, telefonas su kodu – skaičiumi 2. Tik abu kartu atrakina spyną.
+      src: media/shared/safety/two-step-page.svg
+      alt: 'Telefonas, jame myaccount.google.com saugos puslapis: viršuje skirtukai, žemiau kortelės. Šalia padidinta kortelė apie prisijungimą: 1 žymi pirmąją jos eilutę.'
     explain:
       image: media/shared/explain/second-lock.svg
       alt: Durys su dviem spynomis. Kažkas laiko nukopijuotą raktą, ir pirma spyna atrakinta. Antra spyna lieka užrakinta, nes jos raktas – savininko telefone.

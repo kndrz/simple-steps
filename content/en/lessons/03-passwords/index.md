@@ -1,7 +1,7 @@
 ---
 id: 03-passwords
 status: published
-translatedFrom: {lang: lt, source: "7de540c9737a", practice: "563e6f91201e"}
+translatedFrom: {lang: lt, source: "a8d77c6683d0", practice: "563e6f91201e"}
 order: 3
 group: safe
 title: Safe passwords
@@ -92,12 +92,12 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      Do you use Gmail? Press **Open myaccount.google.com**, then **2-Step Verification**. If Google asks, type your Gmail password. Then follow the steps.
+      Do you use Gmail? Press **Open myaccount.google.com**, then the line **2-Step Verification** (1). If Google asks, type your Gmail password. Then follow the steps.
 
-      From then on, signing in needs your password (1) and a code from your phone (2).
+      From then on, signing in needs your password and a code from your phone.
     image:
-      src: media/shared/safety/two-step.svg
-      alt: A password marked with the number 1 and a phone with a code marked with the number 2. Only the two together open the padlock.
+      src: media/shared/safety/two-step-page.svg
+      alt: 'A phone at myaccount.google.com, its security page: tabs at the top, then cards. The card about how you sign in is enlarged beside it: 1 marks its first line.'
     explain:
       image: media/shared/explain/second-lock.svg
       alt: A door with two padlocks. Someone holds a copied key, and the first padlock is open. The second padlock stays closed, because its key is in the owner's phone.
