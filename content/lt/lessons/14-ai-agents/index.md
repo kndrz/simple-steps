@@ -97,11 +97,11 @@ steps:
   - title: '1 taisyklė: stebėkite ir žinokite, kur sustabdymo mygtukas'
     kind: read
     text: |
-      Kol agentas dirba, laikykite langą atvertą ir stebėkite. Nenueikite šalin.
+      Kol agentas dirba, laikykite langą atvertą ir stebėkite.
 
       Prieš pradėdami susiraskite sustabdymo mygtuką. Dažnai tai apvalus mygtukas su kvadratu. Jis būna ten, kur buvo siuntimo mygtukas.
 
-      Kas nors atrodo keistai? Spauskite kvadratą. Agentas sustos, ir niekas nesuges.
+      Kas nors atrodo keistai? Spauskite kvadratą. Agentas sustos, bet kas padaryta, liks: patikrinkite.
     image:
       src: media/shared/ai-basics/agent-stop.svg
       alt: DI programėlė, kurioje agentas atlieka žingsnius iš sąrašo. Jį stebi akis. Apačioje dešinėje apibrėžtas apvalus mygtukas su kvadratu.

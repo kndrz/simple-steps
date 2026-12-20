@@ -13,7 +13,7 @@
 # them; a station, a hotel and a drill may become other everyday things.
 id: 14-ai-agents
 status: published
-translatedFrom: {lang: lt, source: "70492a4af540"}
+translatedFrom: {lang: lt, source: "b3fcbd0619d9"}
 order: 14
 group: ai
 title: 'AI agents: AI that does tasks for you'
@@ -100,11 +100,11 @@ steps:
   - title: 'Rule 1: watch it, and know where the stop button is'
     kind: read
     text: |
-      Keep the window open and watch while the agent works. Do not walk away.
+      Keep the window open and watch while the agent works.
 
       Before you start, find the stop button. It is often a round button with a square on it, in the place of the send button.
 
-      Something looks strange? Press the square. The agent stops, and nothing breaks.
+      Something looks strange? Press the square. The agent stops, but what it has done stays done: check it.
     image:
       src: media/shared/ai-basics/agent-stop.svg
       alt: An AI app where the agent works through a list of steps. An eye watches it. At the bottom right, the round button with a square is circled.
