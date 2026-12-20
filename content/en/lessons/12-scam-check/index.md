@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "f767a1db52c0"}
+translatedFrom: {lang: lt, source: "b9105e25cb5e"}
 countryChecked: [short 4, step 7 tip]
 order: 12
 group: safe
@@ -72,15 +72,15 @@ steps:
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Hold your finger in the text field and choose **Paste**. On a computer, press Ctrl and V together.
+      Hold your finger in the text field and choose **Paste**.
+
+      It was a call? There is nothing to paste: go on to step 4.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
     tip: |
-      It was a call? Only open the AI: there is nothing to paste.
-
-      You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question). On a computer, press the text field before you paste. On a Mac, press Cmd instead of Ctrl.
-    warning: After pasting, delete your ID number, card number and account number. Never write PIN codes or passwords.
+      You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question). On a computer, press the text field, then Ctrl and V together. On a Mac, press Cmd instead of Ctrl.
+    warning: Then delete ID, card and account numbers. Never write PINs or passwords.
   - title: Ask if it is a scam
     kind: do
     text: |

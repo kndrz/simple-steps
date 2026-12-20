@@ -75,15 +75,15 @@ steps:
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti** (kompiuteryje – „Ctrl“ ir „V“ kartu).
+      Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti**.
+
+      Skambutis? Nieko neįklijuokite: eikite į 4 žingsnį.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
     tip: |
-      Tai buvo skambutis? Tik atidarykite DI – įklijuoti nieko nereikia.
-
-      Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question). Kompiuteryje prieš įklijuodami paspauskite laukelį. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
-    warning: Įklijavę ištrinkite asmens kodą, kortelės ir sąskaitos numerius. PIN kodų ir slaptažodžių nerašykite.
+      Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question). Kompiuteryje paspauskite laukelį, tada „Ctrl“ ir „V“ kartu. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
+    warning: Ištrinkite asmens kodą, kortelės ir sąskaitos numerius. PIN ir slaptažodžių nerašykite.
   - title: Paklauskite, ar tai sukčiai
     kind: do
     text: |
