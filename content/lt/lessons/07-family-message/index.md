@@ -15,6 +15,7 @@ id: 07-family-message
 status: published
 order: 7
 group: talk
+reviewed: 2026-12-19
 title: Žinutė artimiesiems ar draugams – padės DI
 summary: Sveikinimas, padėka ar nelengva žinutė. DI parašo pirmą variantą, o ką siųsti – sprendžiate jūs.
 minutes: 10
@@ -88,18 +89,21 @@ steps:
     kind: do
     away: true
     text: |
-      Atidarykite programėlę, kuria rašote žinutes, ir pokalbį su tuo žmogumi. Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti** (kompiuteryje – „Ctrl“ ir „V“ kartu).
+      Atidarykite pokalbį su tuo žmogumi. Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti**.
+
+      Kompiuteryje? Pokalbį atverkite jame, ne telefone. Spustelėkite laukelį, tada „Ctrl“ ir „V“ kartu („Mac“ – „Cmd“ ir „V“).
 
       Bent vieną sakinį pakeiskite savais žodžiais. Pabaigoje parašykite savo vardą.
     image:
       src: media/shared/phone/paste.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas tuščiame teksto laukelyje apačioje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
-    tip: „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
+      marked: [Įklijuoti]
+    tip: Kompiuteryje žinučių nerašote? Įklijuokite į el. laišką arba šią pamoką darykite telefone.
   - title: Perskaitykite ir išsiųskite
     kind: do
     away: true
     text: |
-      Prieš siųsdami perskaitykite žinutę dar kartą. Ar taip pasakytumėte patys?
+      Prieš siųsdami perskaitykite žinutę dar kartą. Ištrinkite DI žodžius prieš ją ir po jos („Štai…“). Ar taip pasakytumėte patys?
 
       Jei taip – siųskite.
     image:

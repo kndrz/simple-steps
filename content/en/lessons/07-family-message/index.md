@@ -17,6 +17,7 @@ status: published
 translatedFrom: {lang: lt, source: "3e87e9b1794b"}
 order: 7
 group: talk
+reviewed: 2026-12-19
 title: A message to family or friends with AI's help
 summary: A greeting, a thank-you or a hard message. AI writes the first version, you decide what gets sent.
 minutes: 10
@@ -90,18 +91,21 @@ steps:
     kind: do
     away: true
     text: |
-      Open the app you write messages in, and the chat with that person. Hold a finger in the text field and choose **Paste**. On a computer, press Ctrl and V together.
+      Open your chat with that person. Hold a finger in the field and choose **Paste**.
+
+      On a computer? Open the chat on it, not on your phone. Click in the field, press Ctrl and V together (Mac: Cmd and V).
 
       Change one sentence or more into your own words. Write your name at the end.
     image:
       src: media/shared/phone/paste.svg
       alt: 'A messaging app on a phone. A finger is held in the empty text field at the bottom. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
-    tip: On a Mac, press Cmd instead of Ctrl.
+      marked: [Paste]
+    tip: You do not write messages on this computer? Paste it into an email, or do this lesson on your phone.
   - title: Read it and send it
     kind: do
     away: true
     text: |
-      Before you send the message, read it once more. Would you say it this way yourself?
+      Before you send the message, read it once more. Delete AI's lines before and after it (“Here is…”). Would you say it this way yourself?
 
       If yes, send it.
     image:
