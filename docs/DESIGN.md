@@ -626,6 +626,10 @@ account** and lesson 4's answers were under the keys; `src/scripts/try-it.ts`, a
   3's answers on the first iPhone SE).
 - **Each next task**: the page scrolls as little as needed to show its words and what it asks to
   press (our field with its **Enter** key, for typing), the target first when both do not fit.
+- **A try that is not right** (a wrong answer, wrong words typed, another part of the screen): the
+  page scrolls as little as needed to show the answer to it whole above the keys (and a phone's
+  keyboard), with the answers, our field or the part pressed when both fit (review: at 360 × 740
+  it stood behind the keys, as if nothing happened).
 
 A field being typed into shows a still caret; nothing blinks or slides. On a narrow frame
 or with big text the address bar moves under the browser's keys. No amber key in the block: Next

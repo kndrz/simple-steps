@@ -89,10 +89,17 @@ function setUp(root: HTMLElement) {
     const node = clone(key);
     feedback.replaceChildren(...(node ? [node] : []));
   };
-  /** The answer to a press on the screen sits under it: bring it into view if the screen is tall (no animation). */
-  const sayUnder = (key: string) => {
+  /**
+   * The answer to a try that was not right, in view above the Back / Next keys (and a phone's
+   * keyboard), with `near` (what the learner may press next: the answers, our field, the part
+   * pressed) when both fit; else the answer whole. No animation.
+   */
+  const sayWhy = (key: string, near?: HTMLElement) => {
     say(key);
-    feedback.scrollIntoView({ block: 'nearest' });
+    const first = near && near.getBoundingClientRect().top < feedback.getBoundingClientRect().top;
+    if (!near) reveal(feedback, feedback);
+    else if (first) reveal(near, feedback, true);
+    else reveal(feedback, near);
   };
   const visible = (el: HTMLElement) => !el.closest('[hidden]');
 
@@ -367,11 +374,11 @@ function setUp(root: HTMLElement) {
     if (current.do === 'type') {
       // Pressing the field again: the typing happens in our own field under the screen.
       if (current.target.includes(id)) typeHere();
-      else sayUnder(`again-${task}`);
+      else sayWhy(`again-${task}`, form!);
       return;
     }
     if (current.do === 'choose') {
-      sayUnder(`again-${task}`);
+      sayWhy(`again-${task}`, targetOf(current));
       return;
     }
     if (current.target.includes(id)) {
@@ -382,7 +389,7 @@ function setUp(root: HTMLElement) {
       }
       right();
     } else {
-      sayUnder(current.wrong.includes(id) ? `wrong-${task}-${id}` : `again-${task}`);
+      sayWhy(current.wrong.includes(id) ? `wrong-${task}-${id}` : `again-${task}`, part);
     }
   });
 
@@ -399,14 +406,14 @@ function setUp(root: HTMLElement) {
     if (current?.do !== 'type') return;
     const verdict = judge(input!.value, current.accept, { typos: current.typos, lang: data!.lang });
     if (verdict === 'right') right();
-    else say(verdict === 'close' && clone(`close-${task}`) ? `close-${task}` : `again-${task}`);
+    else sayWhy(verdict === 'close' && clone(`close-${task}`) ? `close-${task}` : `again-${task}`, form!);
   });
 
   root.addEventListener('click', (event) => {
     const option = (event.target as Element).closest<HTMLElement>('[data-option]');
     if (!option) return;
     if (option.hasAttribute('data-right')) right();
-    else say(`again-${task}`);
+    else sayWhy(`again-${task}`, targetOf(data!.tasks[task]));
   });
 
   hintKey.addEventListener('click', () => {

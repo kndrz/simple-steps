@@ -17,7 +17,8 @@
  * the same as the key). A step that goes on in the opened tab has the first line of "Back to this
  * lesson: …" (src/components/WayBack.astro) under its title, then the top of the picture.
  * On a "Try it" step every task is done as a learner does it, without scrolling: before each press,
- * what the task asks to press is whole above Back / Next and nothing lies over it (src/scripts/try-it.ts).
+ * what the task asks to press is whole above Back / Next and nothing lies over it (src/scripts/try-it.ts),
+ * and a wrong try first gets its answer whole above them.
  */
 import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
@@ -189,7 +190,9 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
  * Back / Next, inside the screen, and is what a finger on its middle hits: the part of the screen
  * (one of them, when any is right), our field and its Enter key, every answer of a question. The
  * first task as the step opens (with the come-back card: once "Got it" closed it), the next ones
- * where the site brought them.
+ * where the site brought them. Each task is first answered wrong (a wrong answer of a question,
+ * wrong words typed, a part of the screen that is not the one): the answer to that is whole above
+ * the keys and on top (review: it stood behind them, as if nothing happened). Then right.
  */
 async function practiceWalk(page: Page, path: string, card: boolean): Promise<string[]> {
   await page.goto(path);
@@ -242,7 +245,45 @@ async function practiceWalk(page: Page, path: string, card: boolean): Promise<st
     const where = `${path}: task ${i + 1} (${task.do})`;
     const after = card ? ' [after Got it]' : '';
     if (miss) misses.push(`${where}: ${miss}${after}`);
-    // Press it, as the learner does.
+    // A wrong try first: a wrong answer of the question, words that are not it, or a part of the
+    // screen that is not the one (one on view and on top, where a finger finds it; none: no try).
+    let tried = true;
+    if (task.do === 'choose') await page.locator('[data-try-options]:not([hidden]) [data-option]:not([data-right])').first().click();
+    else if (task.do === 'type') {
+      await page.locator('#try-input').fill('qqqqqqqqqqqq');
+      await page.locator('#try-input').press('Enter');
+    } else {
+      const spot = await page.evaluate((target) => {
+        const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
+        for (const part of document.querySelectorAll<HTMLElement>('[data-try-screen] [data-part]')) {
+          if (target.includes(part.dataset.part ?? '') || part.closest('[hidden]')) continue;
+          const r = part.getBoundingClientRect();
+          const x = r.left + r.width / 2;
+          const y = r.top + r.height / 2;
+          if (!r.height || y < 0 || y > keys - 1) continue;
+          const hit = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-part]');
+          if (hit && !target.includes(hit.dataset.part ?? '')) return { x, y };
+        }
+        return null;
+      }, task.target);
+      if (spot) await page.mouse.click(spot.x, spot.y);
+      else tried = false;
+    }
+    await frame();
+    const said = tried
+      ? await page.evaluate(() => {
+          const box = document.querySelector<HTMLElement>('[data-try-feedback]')!;
+          const r = box.getBoundingClientRect();
+          const keys = Math.min(document.querySelector('.player-nav')!.getBoundingClientRect().top, window.innerHeight);
+          if (!r.height || !box.textContent?.trim()) return 'no answer to the wrong try';
+          if (r.top < -0.5 || r.bottom > keys + 0.5)
+            return `the answer to the wrong try at ${Math.round(r.top)}-${Math.round(r.bottom)} (keys at ${Math.round(keys)})`;
+          const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return hit && box.contains(hit) ? '' : `the answer to the wrong try is under ${hit?.className || hit?.tagName}`;
+        })
+      : '';
+    if (said) misses.push(`${where}: ${said}${after}`);
+    // Then right, as the learner does.
     if (task.do === 'tap') await page.locator(`[data-try-screen] [data-part="${task.target[0]}"]:visible`).first().click();
     else if (task.do === 'type') {
       await page.locator('#try-input').fill(task.accept[0]!);

@@ -781,6 +781,10 @@ forks should read **Changed** and **Removed** before pulling).
     before the step that opens the AI app (docs/LESSONS.md#private-details), and the optional word
     list `meta.coverWords`; forks: mark your own AI lessons the same way. Lesson 10's example
     says "Tell the client", not "Tell him".
+  - **A wrong try seemed to do nothing** (second review, finding 6): at 360 × 740 the answer to a
+    wrong answer, wrong words typed or another part of the screen pressed (lessons 3, 4 and 6)
+    stood behind Back / Next. The page now scrolls it into view above the keys, with the answers or
+    our field when both fit; `tests/e2e/fold.spec.ts` tries every task wrong first on five phones.
 
 ## [0.1.0] - 2026-12-14
 
