@@ -809,6 +809,18 @@ describe('lesson checks', () => {
     expect(stepShape(lesson(at(cover, add)).steps[0]!).marks).toBe('away: none + covers: true');
   });
 
+  it("first-visit: a window's other keys follow after + (Google's phone window hides Reject all behind Read more)", () => {
+    const words = hintWordsOf({ cookieWindows: 'gemini.google.com = Reject all + Read more' });
+    expect(words.cookies).toEqual([{ host: 'gemini.google.com', key: 'Reject all', more: ['Read more'] }]);
+    const step = {
+      open: 'https://gemini.google.com',
+      text: 'Press **Open gemini.google.com**. A window about cookies? Press **Reject all**. Not there? First press **Read more**.',
+    };
+    const issues = checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({}, step), body: '' }, { ...ctx, hintWords: () => words });
+    // The key it asks for is still the first; the others are no control of the picture (rule mark-on).
+    expect(issues.filter((i) => i.rule === 'first-visit' || i.rule === 'mark-on')).toEqual([]);
+  });
+
   it('plain: a phrase beginners misread (meta.hardWords) is a hint with its plainer words', () => {
     const words = hintWordsOf({ hardWords: 'by default = unless you change it, above all' });
     expect(words.hard).toEqual([{ word: 'by default', plain: 'unless you change it' }, { word: 'above all' }]);

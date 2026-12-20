@@ -109,12 +109,13 @@ as the windows say them in your language (rule `first-visit` names any it misses
 | `touchWords` | what only a phone has or does | hold a finger, swipe, camera … | palaikykite pirštą, pirštu, fotoaparat\* … |
 | `computerWords` | what says how to do it on a computer instead | computer, mouse, ctrl | kompiuter\*, pele, ctrl … |
 | `hardWords` | phrases beginners of your language misread, each with plainer words after `=` | by default = unless you change it, above all = most important … | jungiatės = prisijungiate |
-| `cookieWindows` | websites that show a stranger a window about cookies first, each with the key to press there after `=`, as the window says it in your language | google.com = Reject all, gemini.google.com = Reject all … | google.com = Atmesti viską … |
+| `cookieWindows` | websites that show a stranger a window about cookies first, each with the key to press there after `=`, as the window says it in your language; a key pressed on the way to it in the same window follows after `+` | google.com = Reject all, gemini.google.com = Reject all + Read more … | google.com = Atmesti viską … |
 | `coverWords` | what says to cover or leave out names and numbers | cover\*, delete\*, leave out … | uždenk\*, ištrink\*, nerašyk\* … |
 | `offWords` | what tells to switch something off or untick it | switch off, turn off, untick … | išjunk\*, nuimkite varnel\* … |
 
 Rule `touch` (an error in a published lesson): a step to do in a lesson for computers too that
-says something only a phone does ("hold a finger on the text") says in its text or tip what to do
+says something only a phone does ("hold a finger on the text") says in its text or warning (in
+sight, not only in the folded tip) what to do
 on a computer ("on a computer, select it with the mouse, then press Ctrl and C"). Rule `plain` (a
 hint): a phrase of `hardWords` anywhere a learner reads, with the plainer words to write instead.
 Add a phrase when a reader of your language stumbled on it (review round clear-r1 found the

@@ -189,7 +189,9 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
  * - `cookies`: websites that show a stranger a window about cookies before anything else, each with
  *   the key the learner presses there, as the window says it in this language after "=":
  *   "google.com = Reject all" (meta.cookieWindows, rule `first-visit`). The host is compared without
- *   "www."; the key keeps its capitals.
+ *   "www."; the key keeps its capitals. Keys pressed on the way to it in the same window follow after
+ *   "+" ("gemini.google.com = Reject all + Read more"): rules label and mark-on skip them too, as no
+ *   control of the step's picture.
  * - `cover`: the words that tell to cover or leave out names and numbers, "cover", "leave out"
  *   (meta.coverWords): the short version of a lesson that shares a document with AI says it
  *   (rule `private-data`).
@@ -202,7 +204,7 @@ export interface HintWords {
   touch: string[];
   computer: string[];
   hard: { word: string; plain?: string }[];
-  cookies: { host: string; key: string }[];
+  cookies: { host: string; key: string; more?: string[] }[];
   /** Left out: not checked (an older caller). */
   cover?: string[];
 }
@@ -219,7 +221,10 @@ export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWord
     cookies: (typeof meta?.cookieWindows === 'string' ? meta.cookieWindows.split(',') : [])
       .map((entry) => entry.split('=').map((w) => w.trim()))
       .filter(([host, key]) => host && key)
-      .map(([host = '', key = '']) => ({ host: host.toLowerCase().replace(/^www\./, ''), key })),
+      .map(([host = '', keys = '']) => {
+        const [key = '', ...more] = keys.split('+').map((k) => k.trim());
+        return { host: host.toLowerCase().replace(/^www\./, ''), key, ...(more.length ? { more } : {}) };
+      }),
     cover: list(meta?.coverWords),
   };
 }
@@ -655,7 +660,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   const quotes = ctx.quotes?.(lang);
   const hints = ctx.hintWords?.(lang);
   // A cookie window's keys (meta.cookieWindows) are no control of a step's drawing (rule label).
-  const cookieKeys = [...new Set((hints?.cookies ?? []).map((c) => c.key))];
+  const cookieKeys = [...new Set((hints?.cookies ?? []).flatMap((c) => [c.key, ...(c.more ?? [])]))];
   const text = (where: string, value: string | undefined, kind: 'block' | 'inline' = 'inline', place?: string) => {
     if (!value) return;
     if (/\bTODO\b/.test(value)) add('error', 'todo', where, 'still has a TODO');
