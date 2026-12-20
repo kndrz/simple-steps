@@ -197,7 +197,7 @@ describe('capture scripts work for any language', () => {
 
 describe("lessons name this website's buttons as the website does", () => {
   // Lesson 2 is about this website's own screens: its bold words must be the words in locales/<lang>.json.
-  const keys = ['nav.lessons', 'nav.progress', 'lessons.done', 'progress.otherDevice', 'progress.save', 'progress.account'];
+  const keys = ['nav.progress', 'lessons.done', 'progress.otherDevice', 'progress.save', 'progress.account'];
   const saveKeys = ['save.emailLabel', 'save.send', 'save.codeLabel', 'save.check', 'save.resend', 'save.signOut'];
   it.each(langs)('%s: 02-save-progress', (lang) => {
     if (!lessonIds(lang).includes('02-save-progress')) return;

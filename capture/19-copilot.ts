@@ -1,14 +1,15 @@
 /**
  * Lesson 19, "Start with Copilot": step 2 is Microsoft's real sign-in page, as anybody sees it
- * before signing in, in the lesson's language. The script only looks: it types nothing, never
- * signs in and never opens an account.
+ * before signing in, in the lesson's language, reached the learner's way: copilot.com, then its
+ * "Sign in" key (since 2026-12 that opens login.microsoftonline.com, not login.live.com; review
+ * clear-r2). The script only looks: it types nothing, never signs in and never opens an account.
  *
  * The other steps show drawings of Copilot's layout, shared by every language
  * (public/media/shared/copilot/). copilot.microsoft.com sends a script to a page for companies
  * instead of the app a visitor at home gets, and the settings and the list of chats need an
  * account. A person may replace the drawings with real screenshots: capture/manual/ai-providers.md.
  *
- * Any language: the browser and `mkt=` follow --lang; things are found by Microsoft's own element
+ * Any language: the browser follows --lang; things are found by Microsoft's own element
  * names, never by their words. If the page shows a check for robots, the script stops and leaves a
  * "picture coming" card: never work around a check.
  *
@@ -23,13 +24,17 @@ export default async function capture(cap: Capture) {
   // The page's words are small: shown enlarged, as with the browser's own zoom, so they can be read.
   const page = await cap.page({ zoom: 1.25 });
   try {
-    await page.goto(`https://login.live.com/?mkt=${encodeURIComponent(cap.lang)}`);
+    await page.goto(`https://copilot.com/?setlang=${encodeURIComponent(cap.lang)}`);
+    await page.waitForLoadState('load');
+    // Its "Sign in" key: the account button at the top (#meControl), a link to /login.
+    await page.locator('#meControl, a[href*="copilot.com/login"]').filter({ visible: true }).first().click({ timeout: TIMEOUT });
+    await page.waitForURL(/login\.(microsoftonline|live)\.com/, { timeout: TIMEOUT });
     const email = page.locator('input[type="email"]').first();
     await email.waitFor({ timeout: TIMEOUT });
     await page.waitForLoadState('load');
     await page.waitForTimeout(1000);
-    // The field for the email address (ring) and, under the button, the line for making a new account (arrow).
-    const create = page.locator('span[role="button"]').filter({ visible: true }).last();
+    // The field for the email address (ring) and, under it, the link for making a new account (arrow).
+    const create = page.locator('#signup, a[href*="signup"], span[role="button"]').filter({ visible: true }).first();
     await cap.shot(
       page,
       '2',
