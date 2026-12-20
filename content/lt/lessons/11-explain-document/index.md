@@ -63,22 +63,23 @@ steps:
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Paspauskite pliuso ženklą **+** (1), tada **Kamera** (2). Fotografuokite iš viršaus, šviesioje vietoje.
+      Popierinis dokumentas? Paspauskite **+** (1), tada **Kamera** (2). Prie kompiuterio? Pamoką tęskite telefone.
 
-      Kompiuteryje? Į laukelį įklijuokite užrašuose išvalytą tekstą. Popierių fotografuokite telefonu.
+      El. laiškas ar failas? Į laukelį įklijuokite užrašuose išvalytą tekstą.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
       alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – pirmoji meniu eilutė su fotoaparatu.'
+      marked: ['+', Kamera]
     tip: |
-      Kiekvienam puslapiui – atskira nuotrauka: vėl paspauskite **+** ir **Kamera**. Jei telefonas paklaus, ar leisti naudotis kamera, leiskite. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
+      Kiekvienam puslapiui – atskira nuotrauka: vėl paspauskite **+** ir **Kamera**. Fotografuokite iš viršaus, šviesioje vietoje. Jei telefonas paklaus, ar leisti naudotis kamera, leiskite. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
 
       Kompiuteryje: pele pažymėkite dokumento tekstą, paspauskite „Ctrl“ ir „C“. Įklijuokite jį į užrašų programą („Ctrl“ ir „V“) ir ištrinkite vardą bei numerius. Tada paspauskite „Ctrl“ ir „A“, po to „Ctrl“ ir „C“. Laukelyje paspauskite „Ctrl“ ir „V“. Popierinį dokumentą fotografuokite telefonu ir šią pamoką tęskite ten. Telefone dokumentą gavote el. paštu? Jo tekstą taip pat išvalykite užrašuose, tada įklijuokite į laukelį. Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
   - title: Paprašykite paaiškinti
     kind: do
     text: |
-      Teksto laukelyje po nuotrauka parašykite klausimą (1): **Paaiškink paprastais žodžiais. Ką turiu padaryti, iki kada ir kiek man tai kainuos?**
+      Teksto laukelyje po nuotrauka ar įklijuotu tekstu parašykite klausimą (1): **Paaiškink paprastais žodžiais. Ką turiu padaryti, iki kada ir kiek man tai kainuos?**
 
-      Kompiuteryje rašykite po įklijuotu tekstu: „Shift“ ir „Enter“ – nauja eilutė.
+      Kompiuteryje nauja eilutė – „Shift“ ir „Enter“.
 
       Paspauskite siuntimo mygtuką (2) – rodyklę šalia teksto laukelio.
     image:

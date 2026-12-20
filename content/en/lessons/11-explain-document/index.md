@@ -64,22 +64,23 @@ steps:
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Press the plus sign **+** (1), then **Camera** (2). Photograph from above, in good light.
+      A paper document? Press **+** (1), then **Camera** (2). At a computer? Continue this lesson on your phone.
 
-      On a computer? Paste the text you cleaned in a note into the field. Photograph a paper document with your phone.
+      In an email or a file? Paste the text you cleaned in a note into the field.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
       alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the first line of its menu, with a camera.'
+      marked: ['+', Camera]
     tip: |
-      One photo for each page: press **+** and **Camera** again. If your phone asks to use the camera, allow it. For free you can add only a few photos a day.
+      One photo for each page: press **+** and **Camera** again. Photograph from above, in good light. If your phone asks to use the camera, allow it. For free you can add only a few photos a day.
 
       On a computer: select the document's text with the mouse and press Ctrl and C. Paste it into Notepad (on a Mac, Notes) with Ctrl and V and delete your name and numbers. Then press Ctrl and A, and Ctrl and C. In the field, press Ctrl and V. Photograph a paper document with your phone and continue this lesson there. The document came by email on your phone? Clean its text in a note the same way, then paste it into the field. You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
   - title: Ask for an explanation
     kind: do
     text: |
-      In the text field, under the photo, write your question (1): **Explain this in simple words. What do I have to do, by when, and what does it cost me?**
+      In the text field, under the photo or the pasted text, write your question (1): **Explain this in simple words. What do I have to do, by when, and what does it cost me?**
 
-      On a computer, write it after the pasted text: Shift and Enter make a new line.
+      On a computer, Shift and Enter make a new line.
 
       Press the send button (2), the arrow next to the text field.
     image:
