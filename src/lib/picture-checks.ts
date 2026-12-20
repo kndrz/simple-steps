@@ -5,8 +5,9 @@
  * - rule `mark-on`: a step to do whose text names a control in **bold** shows a picture with a mark
  *   (a screenshot: its marks in capture/picture-marks.json; a drawing: the marker colour), and says
  *   what the marks are on, `marked:` beside the picture's `alt:`, in the words of the text. Every word
- *   there is a name the text gives in bold, so a text that renames the control, or a picture that
- *   marks another one, shows up as a difference a reviewer can see and a machine can count.
+ *   there is a name the text gives in bold (or the look it gives an icon without a word, "sound
+ *   waves"), so a text that renames the control, or a picture that marks another one, shows up as a
+ *   difference a reviewer can see and a machine can count.
  * - rule `switch-state`: a step that switches something off (meta.offWords) shows the switch as the
  *   learner finds it, still on (docs/CAPTURE.md: a control is drawn before the press). A drawing's
  *   switch is a pill with a round knob; the knob on the right is on.
@@ -40,6 +41,17 @@ export function boldControls(text: string, skip: readonly string[] = []): string
     if (!names.includes(name)) names.push(name);
   }
   return names;
+}
+
+/**
+ * Does the text name a control by its look, in these words, outside bold ("press the button with
+ * sound waves")? An icon with no word on it is named that way (docs/LESSONS.md#less-to-read), so
+ * `marked:` may give those words of the text instead of a bold name.
+ */
+export function saysLook(text: string, words: string): boolean {
+  const t = plain(text.replace(/\*\*[^*]+\*\*/g, ' '));
+  const body = escapeRegExp(plain(words)).replace(/ /g, '\\s+');
+  return body.length > 0 && new RegExp(`(^|[^\\p{L}])${body}([^\\p{L}]|$)`, 'u').test(t);
 }
 
 /** A step's text without the bold name of its Open key ("**Open gmail.com**"): `address` is the key's address. */
@@ -165,12 +177,12 @@ export function checkPicture({ step, at, drawing, marks, keyAddress, cookieKeys,
   const names = boldNames(step.text).map(plain);
   // Nothing in bold to compare with ("the microphone (1)"): the numbers say which mark is which (rule numbers).
   for (const word of controls.length ? (marked ?? []) : []) {
-    if (!names.includes(plain(word))) {
+    if (!names.includes(plain(word)) && !saysLook(step.text, word)) {
       add(
         'error',
         'mark-on',
         `${at} › image`,
-        `marked: "${word}" is no name the text gives in bold (${controls.map((c) => `**${c}**`).join(', ') || 'none'}): the picture marks another control than the text names, or one of them was renamed. Make them the same, as the screen shows it`,
+        `marked: "${word}" is no name the text gives in bold (${controls.map((c) => `**${c}**`).join(', ') || 'none'}), nor the look it gives an icon without a word: the picture marks another control than the text names, or one of them was renamed. Make them the same, as the screen shows it`,
       );
     }
   }

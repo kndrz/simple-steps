@@ -43,6 +43,16 @@ describe('rule mark-on: the picture of a step to do marks the control its text n
     });
     expect(found(s)).toEqual([expect.stringMatching(/^error mark-on: marked: "Password" is no name the text/)]);
   });
+  it('takes the look the text gives an icon without a word, never a word the text lacks (lessons 18 and 19, step 4)', () => {
+    const s = (marked: string[]) =>
+      step({
+        text: 'Press the button with sound waves and speak. To stop, press **Stop**.',
+        image: { src: 'media/shared/claude/voice.svg', alt: 'The page.', marked },
+      });
+    expect(found(s(['sound waves']))).toEqual([]);
+    expect(found(s(['microphone']))).toEqual([expect.stringMatching(/^error mark-on: marked: "microphone"/)]);
+    expect(found(s(['Stop', 'sound waves']))).toEqual([]);
+  });
   it('fails on a screenshot without a mark in capture/picture-marks.json', () => {
     const s = step({ image: { src: 'media/en/01-x/1.webp', alt: 'A page.', marked: ['Next'] } });
     expect(found(s, { marks: 0 })).toEqual([expect.stringMatching(/^error mark-on: the text names \*\*Next\*\*, but public\/media/)]);
