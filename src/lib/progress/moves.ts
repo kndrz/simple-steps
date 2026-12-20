@@ -1,0 +1,84 @@
+/**
+ * Step moves: saved progress names a step by its place in the lesson (1-based, devices.ts). When a
+ * published lesson gets a step inserted, every later step gets a new number, and a learner who had
+ * ticked old step 3 would see the new step 3 ticked. Each row below says where steps came in (or
+ * went out), so the device's saved numbers move along with their steps, once.
+ *
+ * When to add a row: a step is inserted into, removed from or moved within a lesson that is live
+ * (published on `main`). Add a row at the END with a new id (date + what + lesson). Never edit,
+ * reorder or reuse a row once it has shipped: devices remember the ids they applied, and a changed
+ * row would never run again on them, or run twice under a new id. A lesson that was never live
+ * needs no row. A move is a removal plus an insertion: the moved step's tick is lost, nothing is
+ * ticked wrongly. A fork that keeps its own version of such a lesson (without the change) deletes
+ * the row before its first deploy.
+ *
+ * Where it runs: the device store (local.ts) applies the rows a device has not applied yet when it
+ * reads the storage, and a device that starts today records every id at once (its numbers are
+ * already the new ones). Limits, on purpose: the sync server keeps only seen steps (server/pb_hooks,
+ * no ticks, no move ids) and a sync is a union, and the printed card (card.ts) carries seen steps
+ * too: an old-numbered "seen" can come back from either, which can only move where "Continue" goes
+ * in that lesson. The ticks ("I did it", finished) never leave the device, so they are always right.
+ *
+ * Pure: no storage, no clock.
+ */
+import type { LessonProgress, ProgressData } from './types';
+
+export interface StepMove {
+  /** Never changes once shipped: devices store it ("2026-12-safety-10"). */
+  id: string;
+  lesson: string;
+  /** Steps that went out, by their number BEFORE this move, ascending. */
+  removed?: readonly number[];
+  /** Steps that came in, by their number AFTER this move, ascending. */
+  inserted: readonly number[];
+}
+
+export const STEP_MOVES: readonly StepMove[] = [
+  // Names and numbers come out before a message goes to AI (review finding 2).
+  { id: '2026-12-safety-10', lesson: '10-client-reply', inserted: [2] },
+  { id: '2026-12-safety-12', lesson: '12-scam-check', inserted: [3] },
+];
+
+/** One step number after a move, or null when its step went out. */
+function moved(n: number, move: StepMove): number | null {
+  const removed = move.removed ?? [];
+  if (removed.includes(n)) return null;
+  let m = n - removed.filter((r) => r < n).length;
+  for (const p of move.inserted) if (m >= p) m++;
+  return m;
+}
+
+function movedAll(steps: readonly number[], move: StepMove): number[] {
+  const out = new Set<number>();
+  for (const n of steps) {
+    const m = moved(n, move);
+    if (m !== null) out.add(m);
+  }
+  return [...out].sort((a, b) => a - b);
+}
+
+/** One lesson's progress with its seen and ticked steps renumbered by `move`. */
+export function moveLesson(progress: LessonProgress, move: StepMove): LessonProgress {
+  const next: LessonProgress = { ...progress, seenSteps: movedAll(progress.seenSteps ?? [], move) };
+  if (progress.doneSteps) next.doneSteps = movedAll(progress.doneSteps, move);
+  return next;
+}
+
+/** The moves of `moves` whose id is not in `applied`, in table order. */
+export function pendingMoves(applied: readonly string[] | undefined, moves: readonly StepMove[] = STEP_MOVES): StepMove[] {
+  return moves.filter((m) => !applied?.includes(m.id));
+}
+
+/** `data` after every move of `moves` not in `applied` (a copy; lessons without a move stay as they were). */
+export function applyMoves(
+  data: ProgressData,
+  applied: readonly string[] | undefined,
+  moves: readonly StepMove[] = STEP_MOVES,
+): ProgressData {
+  const lessons = { ...data.lessons };
+  for (const move of pendingMoves(applied, moves)) {
+    const progress = lessons[move.lesson];
+    if (progress) lessons[move.lesson] = moveLesson(progress, move);
+  }
+  return { ...data, lessons };
+}

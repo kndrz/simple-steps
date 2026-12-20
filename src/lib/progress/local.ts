@@ -1,5 +1,6 @@
 import { DEFAULT_PICTURE, isOldEmoji, pictureName } from '../pictures';
 import { emptyProgress } from './merge';
+import { applyMoves, pendingMoves, STEP_MOVES } from './moves';
 import type { KeyValueStorage, Profile, ProgressData, ProgressStore } from './types';
 
 interface DeviceState {
@@ -7,6 +8,21 @@ interface DeviceState {
   activeProfileId: string;
   profiles: Profile[];
   progress: Record<string, ProgressData>;
+  /** Ids of the step moves (moves.ts) this device's numbers already follow. Older states have none. */
+  moves?: string[];
+}
+
+/**
+ * Renumber every learner's steps by the step moves this device has not applied yet (moves.ts), and
+ * note their ids, so a second read never moves them again. True when something changed.
+ */
+function migrateMoves(state: DeviceState): boolean {
+  const applied = Array.isArray(state.moves) ? state.moves : [];
+  const pending = pendingMoves(applied);
+  if (!pending.length) return false;
+  for (const [id, data] of Object.entries(state.progress ?? {})) state.progress[id] = applyMoves(data, applied);
+  state.moves = [...applied, ...pending.map((m) => m.id)];
+  return true;
 }
 
 /**
@@ -67,10 +83,12 @@ export class LocalProgressStore implements ProgressStore {
     }
     if (state?.version !== 1 || !Array.isArray(state.profiles) || state.profiles.length === 0) {
       const first: Profile = { id: newId(), label: this.defaultLabel, createdAt: this.now() };
-      state = { version: 1, activeProfileId: first.id, profiles: [first], progress: {} };
+      // Started on today's step numbers: no move is ever applied to them.
+      state = { version: 1, activeProfileId: first.id, profiles: [first], progress: {}, moves: STEP_MOVES.map((m) => m.id) };
     }
     this.memory = state;
-    if (migratePictures(state.profiles)) this.save(state);
+    const pictures = migratePictures(state.profiles);
+    if (migrateMoves(state) || pictures) this.save(state);
     return state;
   }
 
