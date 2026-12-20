@@ -8,7 +8,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
-import { guideUrl } from './helpers';
+import { guideStepWith, guideUrl } from './helpers';
 
 const LAPTOP = { width: 1280, height: 800 };
 const PHONE = { width: 360, height: 740 };
@@ -326,4 +326,137 @@ test('phone: the skip key under the start question reads from the left, its arro
   }));
   expect(align).toBe('start');
   expect(keyWidth, 'as wide as the text').toBeGreaterThan(rowWidth - 2);
+});
+
+test('phone: "Print this page" on the card reads from the left, as wide as the text', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  await page.setViewportSize(PHONE);
+  await page.goto('card/');
+  const key = page.locator('[data-print-row] .button');
+  await expect(key).toBeVisible();
+  const { justify, align, keyWidth, rowWidth } = await key.evaluate((b) => ({
+    justify: getComputedStyle(b).justifyContent,
+    align: getComputedStyle(b).textAlign,
+    keyWidth: b.getBoundingClientRect().width,
+    rowWidth: (b.parentElement as HTMLElement).getBoundingClientRect().width,
+  }));
+  // Chromium may give flex-start back as "flow-start".
+  expect(['flex-start', 'flow-start', 'start']).toContain(justify);
+  expect(align).toBe('start');
+  expect(keyWidth, 'as wide as the text').toBeGreaterThan(rowWidth - 2);
+});
+
+/**
+ * "Where do I start?" on a phone (look round 3; the outside review of round 2: the first phone
+ * screen barely showed the first answer): every question with its first answer whole on the first
+ * screen of the first iPhone SE (320 × 568), both answers on 360 × 740.
+ */
+test('phone: "Where do I start?", every question with its first answer on the first screen (both answers at 360 x 740)', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const questions = readdirSync('dist', { recursive: true, encoding: 'utf8' })
+    .map((f) => f.replace(/\\/g, '/'))
+    .filter((f) => /^(?:[^/]+\/)?where\/(?:\d+\/)?index\.html$/.test(f))
+    .map((f) => f.replace(/index\.html$/, ''))
+    .sort();
+  test.skip(questions.length === 0, 'no start questions');
+  test.setTimeout(60_000 + questions.length * 2 * 3_000);
+  const misses: string[] = [];
+  for (const [size, both] of [
+    [{ width: 320, height: 568 }, false],
+    [{ width: 360, height: 740 }, true],
+  ] as const) {
+    await page.setViewportSize(size);
+    for (const path of questions) {
+      await page.goto(path);
+      const ends = await page.locator('.where .choice').evaluateAll((keys) => keys.map((k) => k.getBoundingClientRect().bottom));
+      const shown = both ? ends : ends.slice(0, 1);
+      if (!ends.length || shown.some((end) => end > size.height))
+        misses.push(`/${path} at ${size.width}x${size.height}: answers end at ${ends.map(Math.round).join(', ')}`);
+    }
+  }
+  expect(misses).toEqual([]);
+});
+
+/**
+ * A step with the text twice as big on a laptop (look round 3; the outside review's way: the root
+ * font at 200%, which the screen's em queries do not see): the step in one column as on a tablet,
+ * the two top keys in one row with the stones under "Step 3 of 8", not squeezed between them.
+ */
+test('a step with the text twice as big on a laptop: one column, the top keys in one row, the stones under "Step 3 of 8"', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  await page.setViewportSize(LAPTOP);
+  await page.goto(`${guideUrl}${guideStepWith('data-zoom')}/`);
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+  await expect(page.locator('.player-bar .stones')).toBeHidden();
+  await expect(page.locator('.player-head .stones')).toBeVisible();
+  const keys = page.locator('.player-bar > .button');
+  const [first, last] = [(await keys.nth(0).boundingBox())!, (await keys.nth(1).boundingBox())!];
+  expect(Math.abs(first.y - last.y), 'one row').toBeLessThan(2);
+  const media = await box(page, '.player-media');
+  const text = await box(page, '.player-body');
+  expect(text.y, 'the words under the picture').toBeGreaterThanOrEqual(media.y + media.height - 1);
+});
+
+/**
+ * Try it's drawn browser on a phone (look round 3; the outside review of round 2:
+ * "accounts.google.com" took two lines at 390px): the longest address without a path stands on
+ * one line, whole, as a browser shows it. Under 400px the address bar has a row of its own.
+ */
+test('phone: the drawn address bar shows a whole address on one line (360 to 412px)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  let longest = { path: '', address: '' };
+  for (const file of readdirSync('dist', { recursive: true, encoding: 'utf8' })) {
+    if (!/^(?:[^/]+\/)?lessons\/[^/]+\/\d+\/index\.html$/.test(file)) continue;
+    for (const [, address] of readFileSync(`dist/${file}`, 'utf8').matchAll(/data-address-bar[^>]*>([^<]+)</g))
+      if (!address.includes('/') && address.length > longest.address.length) longest = { path: file.replace(/index\.html$/, ''), address };
+  }
+  test.skip(!longest.path, 'no drawn browser');
+  for (const size of [
+    { width: 360, height: 740 },
+    { width: 390, height: 844 },
+    { width: 412, height: 839 },
+  ]) {
+    await page.setViewportSize(size);
+    await page.goto(longest.path);
+    const bar = page.locator('[data-address-bar]').filter({ hasText: longest.address }).first();
+    await expect(bar).toBeVisible();
+    const { lines, whole } = await bar.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return {
+        lines: new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size,
+        whole: el.scrollWidth <= el.clientWidth + 1,
+      };
+    });
+    expect({ lines, whole }, `${longest.address} at ${size.width}px`).toEqual({ lines: 1, whole: true });
+  }
+});
+
+/**
+ * The come-back card on a laptop (look round 3; the outside review of round 2: 230px tall): tight,
+ * and where the step's head runs across the page its keys stand right of its words, one band.
+ */
+test('laptop: the come-back card across the page is one short band, its keys right of its words', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const step = readdirSync('dist', { recursive: true, encoding: 'utf8' })
+    .filter((file) => /^(?:[^/]+\/)?lessons\/[^/]+\/\d+\/index\.html$/.test(file))
+    .find((file) => {
+      const html = readFileSync(`dist/${file}`, 'utf8');
+      const player = /class="player((?: [^"]*)?)"/.exec(html)?.[1] ?? '';
+      return html.includes('data-come-back') && (!player.includes('has-media') || player.includes('has-try'));
+    });
+  test.skip(!step, 'no come-back card across the page');
+  await page.setViewportSize(LAPTOP);
+  await page.goto(step!.replace(/index\.html$/, ''));
+  const card = page.locator('[data-come-back]');
+  await expect(card).toBeVisible();
+  const words = await box(page, '[data-come-back] .come-back-title');
+  const keys = await box(page, '[data-come-back] .come-back-keys');
+  const { height } = await box(page, '[data-come-back]');
+  expect(keys.x, 'the keys right of the words').toBeGreaterThanOrEqual(words.x + words.width - 1);
+  expect(height, 'one short band (it was 196px)').toBeLessThan(130);
 });

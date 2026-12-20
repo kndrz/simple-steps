@@ -428,22 +428,45 @@ test('text twice as big: nothing is cut off or scrolls sideways', async ({ page 
  * The text size doubled (the browser's text size, not its zoom) on a phone, a tablet and a laptop:
  * layouts with columns (footer, legal pages, a lesson's first page) give up their columns before
  * the words lose room (review of look round 2: Privacy over Terms at 768px, the legal side column
- * one letter wide at 1280px, a lesson name on Progress cut by its list's edge at 320px).
+ * one letter wide at 1280px, a lesson name on Progress cut by its list's edge at 320px). Every kind
+ * of page (look round 3): a step in one column on a laptop too, the top keys in one row, a ticked
+ * "I did it" that does not push the page sideways, nothing cut in two by Back / Next.
  */
-test('text twice as big at 320 to 1280px: nothing cut off, nothing past the page, no two links over each other', async ({ page }, info) => {
+test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, nothing past the page, no two links over each other, nothing cut by Back / Next', async ({
+  page,
+}, info) => {
   test.skip(info.project.name === 'phone', 'the sizes are set here');
   const at = (p: string) => (pages.includes(p) ? [p] : []);
   const others = config.locales.filter((l: string) => l !== config.defaultLocale).map((l: string) => `${l}/`);
+  /** The first step page whose HTML has the marker (an Open key, a Try it, the come-back card). */
+  const stepWith = (marker: string) =>
+    pages.filter((p) => /^lessons\/[^/]+\/\d+\/$/.test(p)).find((p) => readFileSync(`dist/${p}index.html`, 'utf8').includes(marker));
   const paths = [
-    '',
-    ...others,
-    'progress/',
-    'card/',
-    'privacy/',
-    ...at('imprint/'),
-    guideUrl,
-    ...(learnFirst ? [learnFirst] : []),
-    `${guideUrl}done/`,
+    ...new Set([
+      '',
+      ...others,
+      ...at('start/'),
+      ...at('where/'),
+      'levels/',
+      ...(level ? [level] : []),
+      'lessons/',
+      'lessons/topics/',
+      'who/',
+      guideUrl,
+      ...(learnFirst ? [learnFirst] : []),
+      `${guideUrl}${guideStepWith('data-zoom')}/`,
+      ...[stepWith('data-open-first'), wayBack, stepWith('data-try-data'), stepWith('data-come-back')].filter((p) => p !== undefined),
+      `${guideUrl}done/`,
+      ...pages.filter((p) => /^lessons\/[^/]+\/check\/$/.test(p)).slice(0, 1),
+      `${guideUrl}print/`,
+      'progress/',
+      'card/',
+      'restore/',
+      'privacy/',
+      ...at('imprint/'),
+      ...at('accessibility/'),
+      'no-such-page-x404/',
+    ]),
   ];
   test.setTimeout(60_000 + paths.length * 5 * 4_000);
   const wrong: string[] = [];
@@ -451,7 +474,14 @@ test('text twice as big at 320 to 1280px: nothing cut off, nothing past the page
     await page.setViewportSize({ width, height: 800 });
     for (const path of paths) {
       await page.goto(path);
+      // A step ticked "I did it": its row says "Good." too.
+      const tick = page.locator('[data-did-it] input');
+      if ((await tick.count()) && !(await tick.isChecked())) await tick.check();
+      // The page at its top again (ticking scrolled to the tick): the first screen is checked.
+      await page.evaluate(() => window.scrollTo(0, 0));
       await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      // The step fits itself again to the new text size (src/scripts/fit.ts).
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
       const found = await page.evaluate(() => {
         const out: string[] = [];
         const edge = document.documentElement.clientWidth + 1;
@@ -485,7 +515,8 @@ test('text twice as big at 320 to 1280px: nothing cut off, nothing past the page
           )
             out.push(`${name(el)} cut off by ${name(box)}`);
         }
-        const links = [...document.querySelectorAll('main a, footer a')].filter(shown);
+        // Back / Next stay over the step while it scrolls: they are checked below, not as links over links.
+        const links = [...document.querySelectorAll('main a, footer a')].filter(shown).filter((a) => !a.closest('.player-nav'));
         for (const [i, a] of links.entries())
           for (const b of links.slice(i + 1)) {
             if (a.contains(b) || b.contains(a)) continue;
@@ -497,6 +528,20 @@ test('text twice as big at 320 to 1280px: nothing cut off, nothing past the page
             );
             if (over) out.push(`${name(a)} over ${name(b)}`);
           }
+        // A step, the page at its top: Back / Next stuck to the bottom never cut a control in two
+        // (a link of the text line by line, the tick, the zoom key; the picture itself may run under them).
+        const nav = document.querySelector('.player-nav');
+        const keys = nav?.getBoundingClientRect().top ?? 0;
+        if (nav && Math.abs(nav.getBoundingClientRect().bottom - window.innerHeight) < 2) {
+          const controls = [
+            ...document.querySelectorAll(
+              '.player :is(a[href], button, input, select, textarea, summary):not(.zoom-link, [data-did-it] input), .player :is(.zoom-hint, [data-did-it])',
+            ),
+          ].filter((el) => shown(el) && !el.closest('.player-nav, .player-bar, dialog, [hidden], template'));
+          for (const el of controls)
+            if ([...el.getClientRects()].some((r) => r.top < keys - 0.5 && r.bottom > keys + 0.5))
+              out.push(`${name(el)} cut in two by Back / Next`);
+        }
         return [...new Set(out)];
       });
       wrong.push(...found.map((w) => `/${path} at ${width}px: ${w}`));
