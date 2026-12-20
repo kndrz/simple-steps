@@ -532,7 +532,9 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
             getComputedStyle(box).overflowY === 'visible'
           )
             box = box.parentElement;
-          if (!box || box === document.body) continue;
+          // Try it's screen scrolled to the part to press on a phone shows a window of it on purpose
+          // (src/scripts/try-it.ts › showPart, .is-cut; tests/e2e/fold.spec.ts walks it).
+          if (!box || box === document.body || box.matches('.is-cut')) continue;
           const room = box.getBoundingClientRect();
           const range = document.createRange();
           range.selectNodeContents(el);
