@@ -5,6 +5,7 @@ translatedFrom: {lang: lt, source: "379de0b55332", practice: "8e625a3afee0"}
 countryChecked: [short 4, step 7 tip]
 order: 12
 group: safe
+reviewed: 2026-12-20
 title: "Is this a scam? Check a message or a call with AI"
 summary: A strange text message, email or call. Before you press or pay anything, get a second opinion in a minute.
 minutes: 10
@@ -54,9 +55,7 @@ steps:
     kind: do
     away: true
     text: |
-      Hold your finger on the text, not the link, until a menu appears. Choose **Copy** or the two small sheets.
-
-      On a computer: select it with the mouse, Ctrl and C (Mac: Cmd and C).
+      Do every step on the device with the message. Phone: hold your finger on the text, not the link, then **Copy**. Computer: select the text with the mouse, then Ctrl and C (Mac: Cmd and C).
 
       A call? See step 4.
     image:
@@ -73,7 +72,7 @@ steps:
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Hold your finger in the text field and choose **Paste**. On a computer: Ctrl and V (Mac: Cmd and V). Do not send it yet.
+      Hold your finger in the field, **Paste**. On a computer: click in the field, Ctrl and V (Mac: Cmd and V). Do not send yet.
 
       Share only the lines you need, without names, addresses or account numbers.
 

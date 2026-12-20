@@ -3,6 +3,7 @@ id: 12-scam-check
 status: published
 order: 12
 group: safe
+reviewed: 2026-12-20
 title: Ar tai sukčiai? Pasitikrinkite žinutę ar skambutį su DI
 summary: Keista SMS, el. laiškas ar skambutis. Prieš ką nors spausdami ar mokėdami per minutę gaukite antrą nuomonę.
 minutes: 10
@@ -57,7 +58,7 @@ steps:
     kind: do
     away: true
     text: |
-      Palaikykite pirštą ant teksto, ne ant nuorodos, ir pasirinkite **Kopijuoti** arba du lapelius.
+      Viską darykite įrenginyje, kuriame yra žinutė. Palaikykite pirštą ant teksto, ne ant nuorodos, ir pasirinkite **Kopijuoti** arba du lapelius.
 
       Kompiuteryje: pažymėkite pele, „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
 
@@ -76,9 +77,9 @@ steps:
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti**. Kompiuteryje – „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
+      Laikykite pirštą laukelyje, **Įklijuoti**. Kompiuteryje spustelėkite laukelį, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
 
-      Siųskite tik reikalingas eilutes – be vardų, adresų ir sąskaitų numerių.
+      Siųskite tik tai, ko reikia – be vardų, adresų ir sąskaitų numerių.
 
       Skambutis? – 4 žingsnis.
     image:
