@@ -50,6 +50,8 @@ export const STEP_MOVES: readonly StepMove[] = [
   { id: '2026-12-simple-12', lesson: '12-scam-check', removed: [3], inserted: [] },
   { id: '2026-12-simple-08', lesson: '08-part-photo', removed: [6], inserted: [] },
   { id: '2026-12-simple-09', lesson: '09-quote-invoice', removed: [1], inserted: [] },
+  // Lesson 21: switching the AI off gets a step per browser, Edge (9) and Chrome (10) (outside review, 21.9).
+  { id: '2026-12-clear-21', lesson: '21-ai-in-browser', inserted: [10] },
 ];
 
 /** One step number after a move, or null when its step went out. */

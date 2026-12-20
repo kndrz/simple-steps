@@ -1,10 +1,10 @@
-# „Išbandykite čia“ 21-ajai pamokai (docs/LESSONS.md, "Try it"): 9 žingsnis, DI naršyklėje išjungimas.
+# „Išbandykite čia“ 21-ajai pamokai (docs/LESSONS.md, "Try it"): 10 žingsnis, DI išjungimas naršyklėje „Chrome“.
 # Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Pratimas eina „Chrome“
-# keliu (žingsnis aprašo ir „Edge“; pabaigos tekstas – abu). Eilutės – „Chrome“ užrašai jūsų kalba:
+# keliu, kaip žingsnis, prie kurio jis stovi („Edge“ turi savo 9 žingsnį). Eilutės – „Chrome“ užrašai jūsų kalba:
 # tikslius žodžius rasite „Chromium“ vertimų failuose (chrome/app/resources/generated_resources_<kalba>.xtb,
 # components/strings/components_strings_<kalba>.xtb). Lietuviški patikrinti ten 2026-12-19.
 try:
-  step: 9
+  step: 10
   screen: settings
   words:
     pages:
@@ -97,7 +97,7 @@ try:
         again: Skirtuko bendrinimo jungiklis – pirmojoje eilutėje.
         hint: Paspauskite pirmąją eilutę, apie skirtuko bendrinimą.
   done:
-    text: 'Pratime išjungta. Dabar tikrai: savo naršyklėje paspauskite tris taškus, tada nustatymus. Naršyklėje „Chrome“ – kaip čia. Naršyklėje „Edge“ atidarykite skyrių su žodžiu **Copilot** ir išjunkite konteksto užuominų jungiklį.'
+    text: 'Pratime išjungta. Dabar tikrai, naršyklėje „Chrome“, kaip čia: paspauskite tris taškus, tada **Nustatymai**.'
 
 # „Pasitikrinkite“ (docs/LESSONS.md, „Try it and Check yourself“). Verčiant: atsakymų tvarka, right: ir
 # paveikslėliai lieka.

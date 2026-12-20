@@ -1,10 +1,10 @@
-# "Try it" for lesson 21 (docs/LESSONS.md, "Try it"): step 9, switching the browser's AI off.
+# "Try it" for lesson 21 (docs/LESSONS.md, "Try it"): step 10, switching Chrome's AI off.
 # Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The practice
-# follows Chrome (the step names Edge too; the end text says both). The rows are Chrome's own words
+# follows Chrome, the step it sits on (Edge has its own step 9). The rows are Chrome's own words
 # in your language: find them in Chromium's translation files
 # (chrome/app/resources/generated_resources_<lang>.xtb, components/strings/components_strings_<lang>.xtb).
 try:
-  step: 9
+  step: 10
   screen: settings
   words:
     pages:
@@ -97,7 +97,7 @@ try:
         again: The switch for sharing the tab is on the first line.
         hint: Press the first line, **Share current tab by default**.
   done:
-    text: 'It is off in the practice. Now do it for real: in your browser, press the three dots, then **Settings**. In Chrome, as here. In Edge, open **Copilot and AI** and switch off **Allow Copilot to read context clues on the web**.'
+    text: 'It is off in the practice. Now do it for real in Chrome, as here: press the three dots, then **Settings**.'
 
 # "Check yourself" (docs/LESSONS.md, "Try it and Check yourself"). Translating: keep the order of the
 # answers, right: and the pictures.
