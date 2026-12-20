@@ -186,7 +186,7 @@
       "label": "Grįžti į pamoką:",
       "any": "perjunkite į jos skirtuką.",
       "android": "paspauskite {icon} ir pasirinkite šią pamoką.",
-      "iphone": "paspauskite {icon} ar du kvadratėlius apačioje dešinėje, „Visi skirtukai“, jei yra, ir šią pamoką.",
+      "iphone": "paspauskite {icon} ir „Visi skirtukai“ ar du kvadratėlius, tada šią pamoką.",
       "iphoneOther": "paspauskite {icon} apačioje ir pasirinkite šią pamoką.",
       "computer": "paspauskite jos skirtuką lango viršuje."
     },

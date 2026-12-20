@@ -186,7 +186,7 @@
       "label": "Back to this lesson:",
       "any": "switch to its tab.",
       "android": "press {icon} and choose this lesson.",
-      "iphone": "press {icon} or two squares at the bottom right, “All Tabs” if shown, then this lesson.",
+      "iphone": "press {icon} and “All Tabs”, or two squares, then this lesson.",
       "iphoneOther": "press {icon} at the bottom, then choose this lesson.",
       "computer": "press its tab at the top of the window."
     },
