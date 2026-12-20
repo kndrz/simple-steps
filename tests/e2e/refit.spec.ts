@@ -58,3 +58,50 @@ for (const { path, width, height, big } of cases)
     }
     expect(wrong).toEqual([]);
   });
+
+/**
+ * Try it on a phone places its own screen (src/scripts/try-it.ts, `is-placed`): after a small
+ * change of the window's height it places it again once the change settles, so what the first
+ * task asks to press stays whole above Back / Next.
+ */
+const tryIt = steps.find((p) => p === 'lessons/01-email/1/') ?? stepWith('data-try-data');
+test(`Try it on a phone (${tryIt ? `/${tryIt}` : 'none'}), a little taller or lower: the first task's target still above Back / Next`, async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  test.skip(!tryIt, 'no Try it');
+  const wrong: string[] = [];
+  for (const [width, height] of [
+    [360, 740],
+    [412, 839],
+    [320, 568],
+  ] as const)
+    for (const by of [-44, -28, 28, 44]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(tryIt!);
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(300);
+      await page.setViewportSize({ width, height: height + by });
+      await page.waitForTimeout(500);
+      const miss = await page.evaluate(() => {
+        const task = JSON.parse(document.querySelector('[data-try-data]')!.textContent ?? '{}').tasks[0] as {
+          do: string;
+          target: string[];
+        };
+        if (task.do !== 'tap') return '';
+        const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
+        const parts = task.target
+          .flatMap((id) => [...document.querySelectorAll<HTMLElement>(`[data-try-screen] [data-part="${CSS.escape(id)}"]`)])
+          .filter((el) => el.getClientRects().length && !el.closest('[hidden]'));
+        const whole = parts.some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top >= 0 && r.bottom <= keys + 0.5 && el.checkVisibility({ opacityProperty: true });
+        });
+        return whole
+          ? ''
+          : `${task.target.join(' or ')} at ${parts.map((el) => Math.round(el.getBoundingClientRect().top)).join(', ')} (keys at ${Math.round(keys)})`;
+      });
+      if (miss) wrong.push(`${width} × ${height} → ${height + by}: ${miss}`);
+    }
+  expect(wrong).toEqual([]);
+});

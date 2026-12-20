@@ -662,12 +662,22 @@ function setUp(root: HTMLElement) {
   });
   let width = window.innerWidth;
   let height = window.innerHeight;
-  window.addEventListener('resize', () => {
-    // Phones change the height while the address bar slides (or the keyboard opens): only a real change.
-    if (Math.abs(window.innerWidth - width) < 1 && Math.abs(window.innerHeight - height) < 60) return;
+  let settle = 0;
+  const again = () => {
     width = window.innerWidth;
     height = window.innerHeight;
     if (window.scrollY === 0) fitTarget();
+  };
+  window.addEventListener('resize', () => {
+    window.clearTimeout(settle);
+    if (Math.abs(window.innerWidth - width) >= 1 || Math.abs(window.innerHeight - height) >= 60) return again();
+    if (Math.abs(window.innerHeight - height) < 1) return;
+    // A small change of height (a window a little lower, a browser's bar shown or hidden; outside
+    // review of look round 3, as src/scripts/fit.ts): once it settles, the page at its top. Not
+    // while the learner types (a phone's keyboard opening): nothing moves under their fingers.
+    settle = window.setTimeout(() => {
+      if (!document.activeElement?.matches('input, textarea')) again();
+    }, 150);
   });
 }
 
