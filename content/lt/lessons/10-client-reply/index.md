@@ -22,7 +22,7 @@ uses: [ask-ai]
 # step 1 of a messaging app (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/10-client-reply.md.
 short:
-  - Nukopijuokite kliento žinutę į DI. Prieš siųsdami ištrinkite vardus, telefono numerius, adresus ir užsakymų numerius.
+  - Pirmiausia nukopijuokite kliento žinutę į užrašus. Ten ištrinkite vardus, telefono numerius, adresus ir užsakymų numerius. Tada įklijuokite ją į DI.
   - 'Parašykite, ką norite atsakyti, kad ir visai paprastai: „Pasakyk, kad galiu atvažiuoti ketvirtadienį, ne anksčiau.“'
   - 'Paprašykite: „Parašyk mandagų, trumpą atsakymą.“ Per švelnu? Parašykite „griežčiau“.'
   - Prieš siųsdami perskaitykite. Atsakymas išeina jūsų vardu.
@@ -41,38 +41,41 @@ steps:
     text: |
       Palaikykite pirštą ant kliento žinutės, kol atsiras meniu. Pasirinkite **Kopijuoti** arba dviejų lapelių ženklą.
 
-      El. laiške palaikykite pirštą ant teksto, patempkite žymeklius per visą tekstą ir pasirinkite **Kopijuoti**.
-
-      Kompiuteryje pažymėkite tekstą pele, tada – „Ctrl“ ir „C“ kartu.
+      Kliento žinutės neturite? Nukopijuokite šią išgalvotą: „Laba diena, pirmadienį taisytas čiaupas vėl laša. Ar galite atvažiuoti šiandien? Rita Jonaitė, Ąžuolų g. 12, tel. 000 00 000“
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant kliento žinutės, po ja atsirado meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
     tip: |
-      Kliento žinutės po ranka neturite? Pasipraktikuokite su šia išgalvota: „Laba diena, pirmadienį taisytas čiaupas vėl laša. Ar galite atvažiuoti šiandien? Rita, Ąžuolų g. 12, tel. 000 00 000“.
+      El. laiške ar išgalvotai žinutei palaikykite pirštą ant teksto, patempkite žymeklius per visą tekstą ir pasirinkite **Kopijuoti**.
 
-      Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite pelę iki paskutinio žodžio. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
+      Kompiuteryje pažymėkite tekstą pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite iki paskutinio žodžio. Tada kartu paspauskite „Ctrl“ ir „C“. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
+  - title: Pirma ištrinkite vardus ir numerius
+    kind: do
+    covers: true
+    away: true
+    text: |
+      Išvalykite kopiją, kol DI jos nematė. Atsidarykite užrašus, naujame užraše palaikykite pirštą ir pasirinkite **Įklijuoti** (1).
+
+      Ištrinkite vardus, telefono numerius, adresus ir užsakymų numerius. Tada pažymėkite visą tekstą ir pasirinkite **Kopijuoti** (2).
+    image:
+      src: media/shared/phone/note-delete-names.svg
+      alt: 'Du telefonai su užrašais. 1: naujame užraše meniu virš piršto apibrėžta „įklijuoti“. 2: kliento žinutė, vardas ir numeris išbraukti ir apibrėžti, viskas pažymėta, apibrėžta „kopijuoti“.'
+    tip: |
+      Vietoj vardo galite parašyti „klientas“. Kad ištrintumėte, paspauskite iškart už vardo, tada klaviatūros trynimo mygtuką – rodyklę su kryželiu. Kad pažymėtumėte visą tekstą, palaikykite ant jo pirštą ir patempkite žymeklius.
+
+      Kompiuteryje įklijuokite tekstą į užrašų programą su „Ctrl“ ir „V“, trinkite su „Backspace“. Tada paspauskite „Ctrl“ ir „A“, po to „Ctrl“ ir „C“. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
   - title: Įklijuokite ją į DI programėlę
     kind: do
+    shares: document
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti** (kompiuteryje – „Ctrl“ ir „V“ kartu). Dar nesiųskite.
+      Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti** – kopiją be vardų (kompiuteryje – „Ctrl“ ir „V“ kartu). Dar nesiųskite.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
     tip: Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
-  - title: Ištrinkite vardus ir numerius
-    kind: do
-    covers: true
-    text: |
-      Prieš siųsdami ištrinkite iš įklijuoto teksto vardus ir pavardes, telefono numerius, adresus ir užsakymų numerius. Atsakymui parašyti DI jų nereikia.
-
-      Vietoj vardo galite parašyti „klientas“. Dar nesiųskite.
-    image:
-      src: media/shared/chatgpt/phone-delete-names.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Teksto laukelyje – kliento žinutė. Dešinėje padidinta: pirmoje eilutėje vardas, ketvirtoje – telefono numeris išbraukti ir apibrėžti.'
-    tip: Paspauskite iškart už vardo. Tada spauskite klaviatūros trynimo mygtuką – rodyklę su kryželiu, kol vardo neliks. Kompiuteryje spauskite „Backspace“.
   - title: Parašykite, ką norite atsakyti
     kind: do
     text: |
@@ -87,7 +90,6 @@ steps:
     tip: Gražinti nereikia. Kompiuteryje vienas „Enter“ iškart išsiunčia, todėl naujai eilutei spauskite „Shift“ ir „Enter“ kartu.
   - title: Paprašykite mandagaus atsakymo
     kind: do
-    shares: document
     text: |
       Po savo žodžiais pridėkite: **Parašyk mandagų, trumpą atsakymą klientui.**
 

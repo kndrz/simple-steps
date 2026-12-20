@@ -26,7 +26,7 @@ uses: [ask-ai, ai-photo]
 # Pictures of the AI app (steps 2-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
 # Real screenshots are an option: capture/manual/11-explain-document.md.
 short:
-  - Pirma uždenkite ar ištrinkite vardą, adresą, asmens kodą, sąskaitų ir sutarčių numerius. Tada nufotografuokite dokumentą arba nukopijuokite jo tekstą.
+  - Pirma uždenkite popieriuje vardą, adresą, asmens kodą, sąskaitų ir sutarčių numerius arba ištrinkite juos kopijoje užrašuose. Tada nufotografuokite dokumentą arba įklijuokite išvalytą tekstą į DI.
   - 'Paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti, iki kada ir kiek man tai kainuos?“'
   - 'Tada paklauskite: „Į ką atkreipti dėmesį prieš pasirašant?“'
   - Sumas ir datas pasitikrinkite pačiame dokumente.
@@ -49,11 +49,9 @@ steps:
     covers: true
     away: none
     text: |
-      DI nereikia žinoti, kas jūs. Jam reikia tik dokumento teksto.
+      Prieš fotografuodami uždenkite asmens kodą, vardą, adresą, parašą ir sąskaitų ar sutarčių numerius. Užtenka popieriaus juostelių.
 
-      Prieš fotografuodami, popieriaus juostele uždenkite asmens kodą. Taip pat uždenkite vardą ir pavardę, adresą, parašą, sąskaitų, sutarčių ar bylų numerius.
-
-      Kopijuojate tekstą? Tada šiuos dalykus ištrinkite.
+      Pirmas kartas? Pasipraktikuokite su išgalvota sutartimi. Užrašykite ant lapo: „Sporto klubas: 29 € per mėnesį. Pratęsiama savaime kasmet.“
     image:
       src: media/shared/ai/cover-data.svg
       alt: Dokumentas, kuriame dvi eilutės uždengtos tamsiomis juostelėmis.
@@ -67,14 +65,14 @@ steps:
 
       Paspauskite pliuso ženklą **+** (1), tada **Kamera** (2). Fotografuokite iš viršaus, šviesioje vietoje.
 
-      Kompiuteryje? Dokumento tekstą nukopijuokite į laukelį. Popierių fotografuokite telefonu.
+      Kompiuteryje? Į laukelį įklijuokite užrašuose išvalytą tekstą. Popierių fotografuokite telefonu.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
       alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – pirmoji meniu eilutė su fotoaparatu.'
     tip: |
       Kiekvienam puslapiui – atskira nuotrauka: vėl paspauskite **+** ir **Kamera**. Jei telefonas paklaus, ar leisti naudotis kamera, leiskite. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
 
-      Kompiuteryje: pele pažymėkite dokumento tekstą, paspauskite „Ctrl“ ir „C“, tada laukelyje – „Ctrl“ ir „V“. Popierinį dokumentą fotografuokite telefonu ir šią pamoką tęskite ten. Telefone dokumentą gavote el. paštu? Nukopijuokite jo tekstą ir įklijuokite į laukelį. Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
+      Kompiuteryje: pele pažymėkite dokumento tekstą, paspauskite „Ctrl“ ir „C“. Įklijuokite jį į užrašų programą („Ctrl“ ir „V“) ir ištrinkite vardą bei numerius. Tada paspauskite „Ctrl“ ir „A“, po to „Ctrl“ ir „C“. Laukelyje paspauskite „Ctrl“ ir „V“. Popierinį dokumentą fotografuokite telefonu ir šią pamoką tęskite ten. Telefone dokumentą gavote el. paštu? Jo tekstą taip pat išvalykite užrašuose, tada įklijuokite į laukelį. Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
   - title: Paprašykite paaiškinti
     kind: do
     text: |

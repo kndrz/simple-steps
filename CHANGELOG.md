@@ -752,15 +752,21 @@ forks should read **Changed** and **Removed** before pulling).
     `wayBack.tab|site|app.iphoneOther`, `wayBack.how.iphoneOther`, `wayBack.how.androidSamsung`;
     forks: translate them. Real-phone checks for these browsers in docs/USER-TESTING.md.
   - **AI lessons let private details through** (finding 2): lesson 6 asked for a whole bank or
-    insurance letter with three numbers covered; lesson 10 cleaned the client's message only in a
-    warning after pasting it. Now lessons 6 and 11 cover the name, address, ID number and every
-    account, card, contract or reference number first, lessons 10 and 12 have a step of their own
-    that deletes them from the pasted text before anything is sent (new drawing
-    `media/shared/chatgpt/phone-delete-names.svg`), each short version says so, lesson 6's practice
-    asks it, and lesson 10 offers a made-up client message to practise on. New `lessons:check`
-    rule `private-data` with step marks `shares:` (`document`, `example`, `nothing-private`) and
-    `covers: true` (docs/LESSONS.md#private-details) and the optional word list
-    `meta.coverWords`; forks: mark your own AI lessons the same way.
+    insurance letter with three numbers covered; lessons 10 and 12 pasted a message into the AI
+    app and only then deleted names in its field. Now lessons 6 and 11 cover the name, address, ID
+    number and every account, card, contract or reference number on the paper first; lessons 10
+    and 12 have a step of their own, before the AI app opens, that cleans a copy in a notes app
+    (paste, delete names and numbers, copy again; new drawing `media/shared/phone/note-delete-names.svg`)
+    and only then paste it into AI; a computer copies a document's text through a note the same
+    way (lesson 11). Each short version says so, and lesson 6's practice asks it. Every lesson
+    has a made-up example in its steps, not in a tip: a client's message (10), a parcel message
+    with a name in it (12), and a three-line bill (6) or contract (11) to write on a sheet and
+    photograph; lesson 6 no longer suggests a bank letter. New `lessons:check` rule
+    `private-data` with step marks `shares:` (`document`, `example`, `nothing-private`) on the step
+    where it goes into the AI app (pasted or added, not sent) and `covers: true`, which must come
+    before the step that opens the AI app (docs/LESSONS.md#private-details), and the optional word
+    list `meta.coverWords`; forks: mark your own AI lessons the same way. Lesson 10's example
+    says "Tell the client", not "Tell him".
 
 ## [0.1.0] - 2026-12-14
 

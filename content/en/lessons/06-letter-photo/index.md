@@ -14,7 +14,7 @@
 # report a scam (police, national cyber security centre) and the phone number.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "85f2e680e7b3", practice: "a315dd52bf80"}
+translatedFrom: {lang: lt, source: "1a0c503b5403", practice: "a315dd52bf80"}
 countryChecked: [step 6 tip]
 order: 6
 group: life
@@ -48,14 +48,13 @@ steps:
     covers: true
     away: none
     text: |
-      Before you take the photo, cover your name, address, ID number and any account, card, contract or reference number.
+      Before the photo, cover your name, address, ID number and every account, card, contract or reference number. Slips of paper are enough.
 
-      Slips of paper on those lines are enough.
+      First time? Write this made-up letter on a sheet and use it: “Water bill. Due: 23.40. Pay by 15 April.”
     image:
       src: media/shared/ai/cover-data.svg
       alt: A letter with two lines covered by dark strips.
-    tip: 'Doing this for the first time? Try it with an advert or a flyer from your letterbox: there is nothing about you in it.'
-    warning: Never send your ID number or card number to anyone you do not know, neither a person nor a program.
+    tip: 'An advert or a flyer from your letterbox works for practice too: there is nothing about you in it. Never send your ID number or card number to anyone you do not know, neither a person nor a program.'
   - title: Take a photo of the letter
     kind: do
     away: true
@@ -120,7 +119,7 @@ steps:
       alt: On the left an answer from AI with one line highlighted. On the right the letter, where the same line is found with a magnifying glass.
     tip: 'A letter that pushes you to pay fast, or asks for codes, can be a scam. Report it to the police, by phone or on the police website.'
 ---
-Any printed letter works: a bill, a notice from an office, a letter from an insurer or a bank.
+Practise first on the made-up letter of step 1. Then cover your details on any printed letter: a bill, an office's notice, an insurer's letter.
 
 The app in the pictures is ChatGPT in a phone's browser, drawn without its words. Other AI apps have the same buttons in much the same places.
 

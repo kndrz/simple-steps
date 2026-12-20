@@ -26,7 +26,7 @@ uses: [ask-ai, spot-scam]
 # Real screenshots are an option: capture/manual/12-scam-check.md.
 short:
   - Nespauskite nuorodos, neperskambinkite ir neskubėkite. Sukčiai visada skubina.
-  - 'Nukopijuokite žinutę į DI arba aprašykite skambutį. Ištrinkite savo vardą ir numerius, tada paklauskite: „Ar tai sukčiai? Kokie įspėjamieji ženklai?“'
+  - 'Nukopijuokite žinutę į užrašus ir ten ištrinkite savo vardą ir numerius. Tada įklijuokite ją į DI arba aprašykite skambutį ir paklauskite: „Ar tai sukčiai? Kokie įspėjamieji ženklai?“'
   - 'DI gali suklysti: tikrą žinutę palaikyti apgavyste, o apgavystę – tikra. Jei reikalas susijęs su pinigais, patys paskambinkite bankui ar įmonei numeriu iš jų oficialios svetainės.'
   - Kodų, slaptažodžių ir Smart-ID PIN nesakykite niekam – nei skambinančiam žmogui, nei DI. Netikėtų Smart-ID užklausų netvirtinkite.
 explain:
@@ -57,25 +57,43 @@ steps:
     kind: do
     away: true
     text: |
-      Telefone palaikykite pirštą ant žinutės teksto, ne ant nuorodos, kol atsiras meniu arba ženklų eilė. Pasirinkite **Kopijuoti** arba dviejų lapelių ženklą.
+      Palaikykite pirštą ant žinutės teksto, ne ant nuorodos, kol atsiras meniu. Pasirinkite **Kopijuoti** arba du lapelius.
 
-      Kompiuteryje pele pažymėkite tekstą, tada kartu paspauskite „Ctrl“ ir „C“.
+      Tokios žinutės neturite? Nukopijuokite šią išgalvotą: „Rita Jonaite, jūsų siuntinys sulaikytas. Sumokėkite 1,99 € per 24 valandas.“
 
       Tai buvo skambutis? Jį aprašysite 5 žingsnyje.
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'Žinutė nuo nežinomo siuntėjo su mėlyna nuoroda. Pirštas laikomas ant žodžių, ne ant nuorodos. Dešinėje padidinta: atsiradusiame meniu apibrėžta eilutė su dviem lapeliais.'
     tip: |
-      El. laiške pirštu pažymimas tik vienas žodis: patempkite žymeklius per visą tekstą.
+      El. laiške ar išgalvotai žinutei pirštu pažymimas tik vienas žodis: patempkite žymeklius per visą tekstą.
 
-      Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite pelę iki paskutinio žodžio. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
+      Kompiuteryje pažymėkite tekstą pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite iki paskutinio žodžio. Tada kartu paspauskite „Ctrl“ ir „C“. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
+  - title: Pirma ištrinkite savo duomenis
+    kind: do
+    covers: true
+    away: true
+    text: |
+      Išvalykite kopiją, kol DI jos nematė. Atsidarykite užrašus, naujame užraše palaikykite pirštą ir pasirinkite **Įklijuoti** (1).
+
+      Ištrinkite savo vardą, adresą, asmens kodą, kortelės ir sąskaitos numerius. Tada pažymėkite visą tekstą ir pasirinkite **Kopijuoti** (2).
+
+      Skambutis? Eikite į 5 žingsnį.
+    image:
+      src: media/shared/phone/note-delete-names.svg
+      alt: 'Du telefonai su užrašais. 1: naujame užraše meniu virš piršto apibrėžta „įklijuoti“. 2: žinutė, vardas ir numeris išbraukti ir apibrėžti, viskas pažymėta, apibrėžta „kopijuoti“.'
+    tip: |
+      Nieko tokio nėra? Kopijuokite, kaip yra. Kad ištrintumėte, paspauskite iškart už žodžio, tada klaviatūros trynimo mygtuką – rodyklę su kryželiu. Kad pažymėtumėte visą tekstą, palaikykite ant jo pirštą ir patempkite žymeklius.
+
+      Kompiuteryje įklijuokite tekstą į užrašų programą su „Ctrl“ ir „V“, trinkite su „Backspace“. Tada paspauskite „Ctrl“ ir „A“, po to „Ctrl“ ir „C“. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
   - title: Įklijuokite tekstą į DI programėlę
     kind: do
+    shares: document
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti**. Dar nesiųskite.
+      Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti** – kopiją be savo duomenų. Dar nesiųskite.
 
       Skambutis? Nieko neįklijuokite: eikite į 5 žingsnį.
     image:
@@ -84,20 +102,8 @@ steps:
     tip: |
       Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question). Kompiuteryje paspauskite laukelį, tada „Ctrl“ ir „V“ kartu. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
     warning: PIN ir slaptažodžių nerašykite.
-  - title: Ištrinkite savo duomenis
-    kind: do
-    covers: true
-    text: |
-      Prieš siųsdami ištrinkite iš įklijuoto teksto savo vardą, adresą, asmens kodą, kortelės ir sąskaitos numerius. Kad atpažintų sukčius, DI jų nereikia.
-
-      Nieko tokio nėra? Eikite toliau.
-    image:
-      src: media/shared/chatgpt/phone-delete-names.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Teksto laukelyje – įklijuota žinutė. Dešinėje padidinta: pirmoje eilutėje vardas, ketvirtoje – numeris išbraukti ir apibrėžti.'
-    tip: Paspauskite iškart už žodžio ir spauskite klaviatūros trynimo mygtuką – rodyklę su kryželiu. Kompiuteryje spauskite „Backspace“.
   - title: Paklauskite, ar tai sukčiai
     kind: do
-    shares: document
     text: |
       Po įklijuotu tekstu parašykite: **Ar tai sukčiai? Kokie įspėjamieji ženklai? Ką man daryti?**
 

@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "2a2d8a54db81"}
+translatedFrom: {lang: lt, source: "99d64b203597"}
 countryChecked: [step 1 tip, step 7 tip]
 order: 11
 group: work
@@ -27,7 +27,7 @@ uses: [ask-ai, ai-photo]
 # Real screenshots are an option: capture/manual/11-explain-document.md.
 # Translating: the tips of steps 1 and 7 are country facts (country: below): the personal number to cover; free legal advice.
 short:
-  - First cover or delete your name, address, ID number and any account or contract number. Then take a photo of the document or copy its text.
+  - First cover your name, address, ID number and any account or contract number on the paper. Copying the text? Delete them in a note first. Then take a photo, or paste the clean text into AI.
   - 'Ask: “Explain this in simple words. What do I have to do, by when, and what does it cost me?”'
   - 'Then ask: “What should I watch out for before I sign?”'
   - Check amounts and dates in the document itself.
@@ -50,11 +50,9 @@ steps:
     covers: true
     away: none
     text: |
-      AI does not need to know who you are. It only needs the text of the document.
+      Before the photo, cover your ID number, name, address, signature and every account or contract number. Paper strips are enough.
 
-      Before the photo, cover with paper strips: your ID number, name, address, signature and any account, contract or reference number.
-
-      You are copying the text instead? Then delete these things.
+      First time? Practise on this made-up contract, with nothing to cover. Write it on a sheet: “Gym: 29.00 a month. Renews by itself each year.”
     image:
       src: media/shared/ai/cover-data.svg
       alt: A document with two lines covered by dark strips.
@@ -68,14 +66,14 @@ steps:
 
       Press the plus sign **+** (1), then **Camera** (2). Photograph from above, in good light.
 
-      On a computer? Copy the document's text into the field. Photograph a paper document with your phone.
+      On a computer? Paste the text you cleaned in a note into the field. Photograph a paper document with your phone.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
       alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the first line of its menu, with a camera.'
     tip: |
       One photo for each page: press **+** and **Camera** again. If your phone asks to use the camera, allow it. For free you can add only a few photos a day.
 
-      On a computer: select the document's text with the mouse and press Ctrl and C. In the field, press Ctrl and V. Photograph a paper document with your phone and continue this lesson there. The document came by email on your phone? Copy its text and paste it into the field. You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
+      On a computer: select the document's text with the mouse and press Ctrl and C. Paste it into Notepad (on a Mac, Notes) with Ctrl and V and delete your name and numbers. Then press Ctrl and A, and Ctrl and C. In the field, press Ctrl and V. Photograph a paper document with your phone and continue this lesson there. The document came by email on your phone? Clean its text in a note the same way, then paste it into the field. You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
   - title: Ask for an explanation
     kind: do
     text: |

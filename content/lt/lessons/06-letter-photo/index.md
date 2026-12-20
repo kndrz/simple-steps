@@ -51,14 +51,13 @@ steps:
     covers: true
     away: none
     text: |
-      Prieš fotografuodami uždenkite vardą, adresą, asmens kodą ir visus sąskaitų, kortelių, sutarčių ar bylų numerius.
+      Prieš fotografuodami uždenkite vardą, adresą, asmens kodą ir visus sąskaitų, kortelių, sutarčių ar bylų numerius. Užtenka popieriaus lapelių.
 
-      Užtenka ant tų eilučių uždėti popieriaus lapelių.
+      Pirmas kartas? Užrašykite šį išgalvotą laišką ant lapo ir naudokite jį: „Sąskaita už vandenį. Mokėti 23,40 €. Iki balandžio 15 d.“
     image:
       src: media/shared/ai/cover-data.svg
       alt: Laiškas, kuriame dvi eilutės uždengtos tamsiomis juostelėmis.
-    tip: 'Darote tai pirmą kartą? Išbandykite su reklaminiu laišku ar skrajute iš pašto dėžutės: juose nėra nieko apie jus.'
-    warning: Asmens kodo ir kortelės numerio nesiųskite niekam, ko nepažįstate, – nei žmogui, nei programai.
+    tip: 'Praktikai tinka ir reklaminis laiškas ar skrajutė iš pašto dėžutės: juose nėra nieko apie jus. Asmens kodo ir kortelės numerio nesiųskite niekam, ko nepažįstate, – nei žmogui, nei programai.'
   - title: Nufotografuokite laišką
     kind: do
     away: true
@@ -123,7 +122,7 @@ steps:
       alt: Kairėje – DI atsakymas su paryškinta eilute. Dešinėje – laiškas, kuriame ta pati eilutė surasta per didinamąjį stiklą.
     tip: Laiškas ragina skubiai mokėti arba prašo kodų? Tai gali būti sukčiai. Praneškite policijai ([epolicija.lt](https://www.epolicija.lt) arba 112) arba Nacionaliniam kibernetinio saugumo centrui trumpuoju numeriu 1843.
 ---
-Tinka bet koks spausdintas laiškas: sąskaita, įstaigos pranešimas, draudimo ar banko laiškas.
+Pirmiausia pasipraktikuokite su išgalvotu 1 žingsnio laišku. Paskui tinka bet koks spausdintas laiškas, uždengus jūsų duomenis: sąskaita, įstaigos pranešimas, draudimo bendrovės laiškas.
 
 Paveikslėliuose – „ChatGPT“ telefono naršyklėje, nupieštas be užrašų. Kitų DI programėlių mygtukai tie patys ir beveik tose pačiose vietose.
 
