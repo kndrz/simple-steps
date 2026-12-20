@@ -93,6 +93,13 @@ describe("the site's words a picture shows (capture/site-words.json)", () => {
     expect(siteWordsOf(upstream, 'de')).toEqual(['Ir aš moku', 'irasmoku.lt']);
   });
 
+  it('a name of two characters counts too: a rename from 學習 to 入門 is seen', () => {
+    const before = { url: 'https://xuexi.example', defaultLocale: 'zh-Hant', siteName: { 'zh-Hant': '學習' } };
+    const after = { ...before, siteName: { 'zh-Hant': '入門' } };
+    expect(siteWordsOf(before, 'zh-Hant')).toEqual(['學習', 'xuexi.example']);
+    expect(foreignSiteWords(['學習'], siteWordsOf(after, 'zh-Hant'))).toEqual(['學習']);
+  });
+
   it("a picture taken on upstream's site has foreign words on a fork's, none on upstream's", () => {
     const shown = ['Simple Steps', 'irasmoku.lt'];
     expect(foreignSiteWords(shown, siteWordsOf(upstream, 'en'))).toEqual([]);
