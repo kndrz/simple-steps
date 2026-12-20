@@ -27,6 +27,7 @@ import {
   openLink,
   openProblems,
   siteNameOf,
+  stepForWay,
   waysOf,
 } from '../../src/lib/open-link';
 import { practiceSchema } from '../../src/lib/practice';
@@ -121,6 +122,15 @@ describe('the key', () => {
     );
     expect(wayOf('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.2 Safari/605.1.15')).toBe('computer');
     expect(wayOf('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36 Edg/131.0')).toBe('computer');
+  });
+
+  it("a step's version for a browser replaces its text, and its picture and tip when it has them", () => {
+    const step = { text: 'Safari', image: { src: 'a.svg', alt: 'a' }, tip: 'tip', browsers: { iphoneOther: { text: 'Chrome' } } };
+    expect(stepForWay(step, 'iphone')).toBe(step);
+    expect(stepForWay(step, 'androidSamsung')).toBe(step);
+    expect(stepForWay(step, 'iphoneOther')).toEqual({ ...step, text: 'Chrome' });
+    const own = { text: 'Chrome', image: { src: 'b.svg', alt: 'b' }, tip: 'other tip' };
+    expect(stepForWay({ ...step, browsers: { iphoneOther: own } }, 'iphoneOther')).toMatchObject(own);
   });
 
   it('a browser with its own way belongs to one device, after its usual browser', () => {

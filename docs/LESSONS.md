@@ -681,6 +681,27 @@ steps:
   the start play at `/lessons/<id>/<n>/` without a device (its first page starts them, it says no
   "For: …"), and the question comes on the first step that differs. Then the learner goes on on
   that device's addresses. For this, every device must have as many steps.
+- **One device, another browser** (`browsers:`): on a phone, a browser may have its own way where
+  the step's own text describes the usual one: Chrome, Firefox and Edge on an iPhone have their
+  tabs key at the bottom, not Safari's ⋯ and All Tabs. The step for that device then carries the
+  browser's text, and its own picture and tip where they differ (ids in `src/lib/open-link.ts` ›
+  `BROWSER_WAYS`: `iphoneOther`, `androidSamsung`). The page shows the one for the learner's
+  browser, read from the browser's name for itself; without JavaScript and on the print sheet, the
+  step's own. Each version is checked as a step of its own (numbers on its picture, letters in
+  sight); rule `devices`: only on a step whose `only:` names that browser's device. Translate it
+  with the step.
+
+  ```yaml
+  - title: Switch between the lesson and the website
+    only: [iphone]
+    text: … press **⋯** at the bottom right (1), **All Tabs** (2) …
+    image: { src: media/shared/how-to-use/new-tab-iphone.svg, alt: … }
+    browsers:
+      iphoneOther:                # Chrome, Firefox and Edge on an iPhone
+        text: … press the square with a number at the bottom (1) …
+        image: { src: media/shared/how-to-use/new-tab-iphone-other.svg, alt: … }
+        tip: …                    # left out: the step's own
+  ```
 
 ### Try it and Check yourself
 

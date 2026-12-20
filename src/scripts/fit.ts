@@ -118,7 +118,8 @@ export function initFit() {
   const fitPicture = () => {
     if (!media || !text) return;
     media.style.removeProperty('--fit');
-    const crop = media.querySelector<SVGSVGElement>('svg.crop');
+    // The window shown: a step with a version for the learner's browser has one per version (Player.astro, data-step-way).
+    const crop = [...media.querySelectorAll<SVGSVGElement>('svg.crop')].find((el) => !el.closest('[hidden]')) ?? null;
     if (crop) shapeWindow(crop, null);
     // The picture shown: the file, its window around the marks (a phone, src/lib/crop.ts), or a video.
     const picture = [...media.querySelectorAll('img, video, .crop')].find((el) => el.getClientRects().length);
@@ -191,7 +192,7 @@ export function initFit() {
     squeezeRows();
     if (!stuck()) {
       media?.style.removeProperty('--fit');
-      const crop = media?.querySelector<SVGSVGElement>('svg.crop');
+      const crop = [...(media?.querySelectorAll<SVGSVGElement>('svg.crop') ?? [])].find((el) => !el.closest('[hidden]'));
       if (crop) shapeWindow(crop, null);
       unclear();
       return;

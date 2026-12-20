@@ -27,7 +27,7 @@ import WayBack from './WayBack.astro';
 import WayBackHow from './WayBackHow.astro';
 import ZoomDialog from './ZoomDialog.astro';
 import { comeBackStep, wayBackLines } from '../lib/come-back';
-import { backFamily, openLink } from '../lib/open-link';
+import { BROWSER_WAYS, type BackWay, type BrowserWay, backFamily, openLink, stepForWay } from '../lib/open-link';
 import { fill, practiceFor, renderInline, renderMarkdown, type LocalizedLesson, wayBackPictures } from '../lib/content';
 import { makeT, stepTabTitle } from '../lib/i18n';
 import { hasTick } from '../lib/schema';
@@ -67,6 +67,20 @@ const practice = tryIt?.step === n ? tryIt : undefined;
  * it has one, follows its text.
  */
 const shown = Boolean(step.image || step.video);
+/**
+ * A step with versions for a browser (`browsers:`, lesson 0's iPhone step for Chrome, Firefox and
+ * Edge): each part that differs (text, picture, tip) is in the page once per version, the step's
+ * own shown and the others `hidden`; src/scripts/open-link.ts shows the learner's browser's
+ * (`data-step-way`, the device's usual browser is its family's name). Without JavaScript: the
+ * step's own. A step without them renders as it always did.
+ */
+const ways = Object.keys(step.browsers ?? {}) as BrowserWay[];
+const stepFamily = ways[0] ? BROWSER_WAYS[ways[0]] : undefined;
+const versionsOf = (part: 'text' | 'image' | 'tip'): { way?: BackWay; step: typeof step }[] =>
+  stepFamily && ways.some((w) => step.browsers?.[w]?.[part] !== undefined)
+    ? [{ way: stepFamily, step }, ...ways.map((w) => ({ way: w, step: stepForWay(step, w) }))]
+    : [{ step }];
+const wayAttrs = (way?: BackWay) => (way ? { 'data-step-way': way, 'data-family': stepFamily, hidden: way !== stepFamily } : {});
 const figureFirst = shown && !practice;
 /**
  * A step to do now has the "I did it" tick. Its main key says "I did it, next" and ticks on the
@@ -187,7 +201,15 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
       {
         figureFirst && (
           <div class="player-media" data-fit-media>
-            <StepMedia step={step} lesson={lesson} lang={lang} credit={false} />
+            {versionsOf('image').map((v) =>
+              v.way ? (
+                <div {...wayAttrs(v.way)}>
+                  <StepMedia step={v.step} lesson={lesson} lang={lang} credit={false} />
+                </div>
+              ) : (
+                <StepMedia step={v.step} lesson={lesson} lang={lang} credit={false} />
+              ),
+            )}
           </div>
         )
       }
@@ -201,7 +223,17 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
     </div>
 
     <div class="player-body">
-      <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
+      {
+        versionsOf('text').length > 1 ? (
+          <div class="step-text">
+            {versionsOf('text').map((v) => (
+              <div {...wayAttrs(v.way)} set:html={renderMarkdown(v.step.text, lesson.lang, src)} />
+            ))}
+          </div>
+        ) : (
+          <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
+        )
+      }
       {/* "Tab gone? Open … again" after the text: only on the shortest phones (player.css), where its row in the line under the title would shrink the picture's marks. */}
       {
         wayBack?.site !== undefined && wayBack.url && (
@@ -241,11 +273,20 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
             {/* The way back on this device, drawn: opens over the step, the lesson's address stays. */}
             {wayBackHow && <WayBackHow lang={lang} labelLang={labelLang} family={family} pictures={wayBackHow} />}
             {
-              step.tip && (
-                <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>
-                  <p set:html={renderInline(step.tip, lesson.lang, src)} />
-                </Note>
-              )
+              step.tip &&
+                versionsOf('tip').map((v) =>
+                  v.way ? (
+                    <div {...wayAttrs(v.way)}>
+                      <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>
+                        <p set:html={renderInline(v.step.tip ?? '', lesson.lang, src)} />
+                      </Note>
+                    </div>
+                  ) : (
+                    <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>
+                      <p set:html={renderInline(step.tip ?? '', lesson.lang, src)} />
+                    </Note>
+                  ),
+                )
             }
           </StepExtra>
         )

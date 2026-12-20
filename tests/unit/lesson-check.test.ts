@@ -524,6 +524,30 @@ describe('lesson checks', () => {
     ]);
   });
 
+  it("browsers: a step's version for Chrome, Firefox and Edge on an iPhone is checked as that browser reads it (review 2026-12-20)", () => {
+    const badges = { src: 'media/shared/badges.svg', alt: 'x' };
+    const version = { text: 'Press the square (1), then the tab (2).', image: badges };
+    const found = (s: Record<string, unknown>) =>
+      run(lesson({ platforms: ['android', 'iphone'] }, { only: ['iphone'], text: 'Press **A** (1), then **B** (2).', image: badges, ...s }))
+        .filter((i) => i.rule === 'numbers' || (i.rule === 'devices' && i.message.includes('browsers:')))
+        .map((i) => `${i.level} ${i.where}`);
+    expect(found({ browsers: { iphoneOther: version } })).toEqual([]);
+    // Its own words point at numbers of its own picture.
+    expect(found({ browsers: { iphoneOther: { ...version, text: 'Press the square (1), then the tab (3).' } } })).toEqual([
+      'error step 1 › browsers › iphoneOther › image',
+      'error step 1 › browsers › iphoneOther',
+    ]);
+    // Only on a step for that browser's device.
+    expect(found({ only: undefined, browsers: { iphoneOther: version } })).toEqual(['error step 1']);
+    expect(found({ browsers: { androidSamsung: version } })).toEqual(['error step 1']);
+    // Only the browsers the site tells apart (src/lib/open-link.ts › BROWSER_WAYS), with text, image and tip only.
+    expect(() => lesson({}, { browsers: { firefox: version } })).toThrow();
+    expect(() => lesson({}, { browsers: { iphoneOther: { ...version, warning: 'x' } } })).toThrow();
+    expect(
+      stepShape(lesson({ platforms: ['android', 'iphone'] }, { only: ['iphone'], browsers: { iphoneOther: version } }).steps[0]!).marks,
+    ).toBe('browsers: iphoneOther');
+  });
+
   it('open: the Try it step and a step to read never tell the learner to type into the address bar (review clear-r2, lessons 5 and 22)', () => {
     const words = () =>
       openWordsOf({ meta: { addressWords: 'address bar', typeWords: 'type, press' }, open: { button: 'Open {address}' } });

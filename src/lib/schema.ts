@@ -1,5 +1,5 @@
 import { z } from 'astro/zod';
-import { openProblems } from './open-link.ts';
+import { BROWSER_WAYS, openProblems } from './open-link.ts';
 
 /** A file under public/, written without a leading slash, e.g. "media/lt/01-email/step-1.webp". */
 const publicPath = z.string().regex(/^(?!\/)(?!https?:)[\w./-]+$/, 'a path inside public/, no leading "/" and no web address');
@@ -14,6 +14,15 @@ const image = z.object({
    */
   credit: z.string().min(1).optional(),
 });
+
+/** A step's own words for one browser (`browsers:` of a step). */
+const browserVersion = z
+  .object({
+    text: z.string().min(1),
+    image: image.optional(),
+    tip: z.string().optional(),
+  })
+  .strict();
 
 const video = z
   .object({
@@ -335,6 +344,23 @@ export const stepSchema = z.object({
    * (docs/LESSONS.md, "One lesson, several devices").
    */
   only: platformList.optional(),
+  /**
+   * The step as a browser with its own way between the tabs reads it (src/lib/open-link.ts ›
+   * BROWSER_WAYS; review 2026-12-20: Chrome on an iPhone was taught Safari's ⋯ and All Tabs):
+   * its own text, and its own picture and tip when they differ, in place of the step's. The page
+   * shows the one for the learner's browser (src/scripts/open-link.ts); without JavaScript, and on
+   * the print sheet, the step's own. Only on a step for that browser's device (`only:`,
+   * lessons:check rule `devices`). Translated like the rest of the step.
+   */
+  browsers: z
+    .object(
+      Object.fromEntries(Object.keys(BROWSER_WAYS).map((way) => [way, browserVersion.optional()])) as Record<
+        keyof typeof BROWSER_WAYS,
+        z.ZodOptional<typeof browserVersion>
+      >,
+    )
+    .strict()
+    .optional(),
 });
 
 /** Where a lesson is in its life (docs/LESSONS.md). Only "published" lessons are in a production build. */

@@ -5,7 +5,17 @@
  */
 import { unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
 import { SITE_SCREENS } from './links.ts';
-import { hostOf, openLabel, openLink, openProblems } from './open-link.ts';
+import {
+  BROWSER_WAYS,
+  type BackWay,
+  type BrowserWay,
+  backFamily,
+  hostOf,
+  openLabel,
+  openLink,
+  openProblems,
+  stepForWay,
+} from './open-link.ts';
 import type { Practice } from './practice';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
 
@@ -764,16 +774,27 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   }
 
   const budget = ctx.textBudget?.(lang);
-  for (const [i, step] of lesson.steps.entries()) {
-    const at = `step ${i + 1}`;
-    text(`${at} › title`, step.title);
+  // Every step, then each of its versions for a browser (`browsers:`): checked as the learner reads it.
+  const versions = lesson.steps.flatMap((step, i) => [
+    { step, i, at: `step ${i + 1}`, own: true },
+    ...(Object.keys(step.browsers ?? {}) as BackWay[]).map((way) => ({
+      step: stepForWay(step, way),
+      i,
+      at: `step ${i + 1} › browsers › ${way}`,
+      own: false,
+    })),
+  ]);
+  for (const { step, i, at, own } of versions) {
+    if (own) {
+      text(`${at} › title`, step.title);
+      text(`${at} › warning`, step.warning, 'block', `step ${i + 1} warning`);
+      explain(`${at} › explanation`, step.explain);
+      goesOut(`${at} › warning`, step.warning, step.open !== undefined);
+      for (const [n, line] of (step.explain?.lines ?? []).entries()) goesOut(`${at} › explanation, line ${n + 1}`, line);
+    }
     text(`${at} › text`, step.text, 'block');
     text(`${at} › tip`, step.tip, 'block', `step ${i + 1} tip`);
-    text(`${at} › warning`, step.warning, 'block', `step ${i + 1} warning`);
-    explain(`${at} › explanation`, step.explain);
     goesOut(`${at} › tip`, step.tip, step.open !== undefined);
-    goesOut(`${at} › warning`, step.warning, step.open !== undefined);
-    for (const [n, line] of (step.explain?.lines ?? []).entries()) goesOut(`${at} › explanation, line ${n + 1}`, line);
     const words = wordCount(step.text);
     if (words > READABILITY.stepWords) {
       add('warning', 'readability', at, `${words} words: split it into two steps (aim for ≤ ${READABILITY.stepWords})`);
@@ -845,6 +866,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     }
   }
   checkDevices(lesson, add);
+  checkBrowsers(lesson, add);
   checkWayBack(lesson, practice?.try?.step, add);
   if (hints) checkTouch(lesson, hints, add);
   if (hints) checkFirstVisit(lesson, hints, add);
@@ -1424,6 +1446,26 @@ function checkPrivate(lesson: Lesson, coverWords: string[], add: Add) {
   }
 }
 
+/**
+ * Rule `devices`, a step's versions for a browser (`browsers:`, src/lib/open-link.ts › BROWSER_WAYS):
+ * only on a step for that browser's device, written with `only:` (lesson 0's iPhone step has one for
+ * Chrome, Firefox and Edge on an iPhone). Each version is checked as a step of its own in checkLesson.
+ */
+function checkBrowsers(lesson: Lesson, add: Add) {
+  for (const [i, step] of lesson.steps.entries()) {
+    for (const way of Object.keys(step.browsers ?? {}) as BrowserWay[]) {
+      const family = BROWSER_WAYS[way];
+      if (step.only?.length && step.only.every((d) => backFamily(d) === family)) continue;
+      add(
+        'error',
+        'devices',
+        `step ${i + 1}`,
+        `browsers: ${way} is a browser on ${family === 'iphone' ? 'an iPhone' : 'Android'}: only on a step for those devices (only: [${family}]) (docs/LESSONS.md, "One lesson, several devices")`,
+      );
+    }
+  }
+}
+
 /** Words to compare a name with: small letters, no quotation marks („Chrome“ internetinė parduotuvė names Chrome internetinė parduotuvė). */
 const plainWords = (text: string) => text.replace(DOUBLE_QUOTES, '').toLowerCase();
 
@@ -1773,6 +1815,7 @@ export function stepShape(step: Step): { kind: string; media: string; notes: str
       step.control ? `control: ${step.control}` : '',
       step.shares ? `shares: ${step.shares}` : '',
       step.covers ? 'covers: true' : '',
+      step.browsers ? `browsers: ${Object.keys(step.browsers).join(', ')}` : '',
     ]
       .filter(Boolean)
       .join(' + ') || 'no away:, open:, comeBack: or control:';

@@ -102,6 +102,27 @@ export type BrowserWay = keyof typeof BROWSER_WAYS;
 /** The words of a way back: a device's (its usual browser), or a browser's own (BROWSER_WAYS). */
 export type BackWay = BackFamily | BrowserWay;
 
+/** A step's own words for a browser of BROWSER_WAYS (`browsers:` of a step, src/lib/schema.ts). */
+export interface BrowserVersion {
+  text: string;
+  image?: { src: string; alt: string; credit?: string };
+  tip?: string;
+}
+
+/**
+ * A step as the browser with way `way` reads it: its `browsers:` version's text, picture and tip
+ * in place of the step's own (a version without a picture or a tip keeps the step's). The step
+ * itself for any other way. Pure: the player renders each version, the checks check each.
+ */
+export function stepForWay<S extends BrowserVersion & { browsers?: Partial<Record<BrowserWay, BrowserVersion>> }>(
+  step: S,
+  way: BackWay,
+): S {
+  const own = way in BROWSER_WAYS ? step.browsers?.[way as BrowserWay] : undefined;
+  if (!own) return step;
+  return { ...step, text: own.text, image: own.image ?? step.image, tip: own.tip ?? step.tip };
+}
+
 /** The ways of a device: its usual browser's first, then the browsers with their own. */
 export function waysOf(family: BackFamily): BackWay[] {
   return [family, ...(Object.keys(BROWSER_WAYS) as BrowserWay[]).filter((way) => BROWSER_WAYS[way] === family)];

@@ -57,6 +57,14 @@ export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay =
     // A line with nothing for this device stays out of sight.
     line.hidden = !line.querySelector(':scope > [data-for]:not([hidden])');
   }
+  // A step written for a browser too (`browsers:`, src/components/Player.astro): its text, picture
+  // and tip for the browser shown, the step's own (its device's usual browser) for any other.
+  const versions = [...root.querySelectorAll<HTMLElement>('[data-step-way]')];
+  for (const device of new Set(versions.map((v) => v.dataset.family as BackFamily))) {
+    const mine = versions.filter((v) => v.dataset.family === device);
+    const own = familyOfWay(way) === device && mine.some((v) => v.dataset.stepWay === way);
+    for (const v of mine) v.hidden = v.dataset.stepWay !== (own ? way : device);
+  }
   for (const panel of root.querySelectorAll<HTMLElement>('[data-way-back-panel]')) {
     const ways = [...panel.querySelectorAll<HTMLElement>('.way-back-device[data-for]')];
     const device = (panel.dataset.family as BackFamily | undefined) ?? family;
