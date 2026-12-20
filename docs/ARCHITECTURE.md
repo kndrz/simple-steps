@@ -169,6 +169,10 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
   question of "Where do I start?".
 - **`src/lib/progress/`** keeps progress in `localStorage` under `<siteId>:`; `card.ts` writes and
   reads the printed card's QR code; `ProgressSyncAdapter` is the seam for the optional backend.
+  Steps are saved by number, so a step inserted into (or removed from) a live lesson needs a row in
+  **`moves.ts`**: the device store renumbers its saved steps once per row and notes the row's id
+  (a new device notes them all). The server and the card keep only seen steps in the old numbers,
+  so they can only move "Continue"; the ticks stay on the device.
 
 ## Addresses
 

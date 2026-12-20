@@ -1014,6 +1014,12 @@ request is merged, however long the rewrite takes. (Setting a live lesson back t
 takes it off the site; back to `review` leaves only its short version.) Translations of a changed lesson show up as outdated in
 `i18n:status`.
 
+Learners' devices save steps by number. A step inserted into, removed from or moved within a live
+lesson changes the numbers of the steps after it, so the same pull request adds a row at the end of
+`src/lib/progress/moves.ts` (a new id; never edit a row that has shipped). Without it, a learner who
+ticked the old step 3 sees the new step 3 ticked. Every language of a lesson keeps the same steps,
+so one row covers them all.
+
 ## Keeping facts fresh
 
 A lesson about another company's app is out of date sooner than any other: a menu is renamed, a

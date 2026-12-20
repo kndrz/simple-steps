@@ -670,6 +670,12 @@ forks should read **Changed** and **Removed** before pulling).
   iPhone step now say so ("phone sideways: its tab at the top"). The line under the Open key stays
   as it was: one more row there pushes the picture below the fold on a 320 × 568 phone. The Open
   key's new tab and the tab's name are confirmed on that iPhone (docs/USER-TESTING.md).
+- **Ticks stay on their step when a lesson gets a new one.** Progress is saved by step number, so
+  the new "take names and numbers out" step in lessons 10 (step 2) and 12 (step 3) would have shown
+  a learner's old tick on the wrong step. The device now renumbers saved steps once per row of
+  `src/lib/progress/moves.ts` and notes the row's id; a new device starts on today's numbers. Forks:
+  inserting or removing a step of a live lesson needs a row there (docs/LESSONS.md); a fork that
+  keeps its own version of lessons 10 and 12 deletes those two rows.
 - **Nothing under the iPhone clock, notch or home bar.** The page asks for the whole screen
   (`viewport-fit=cover`) but kept only the bottom keys out of the home bar. Now the side gutters
   make room for a notch held sideways, the footer's last line and every bar stuck to the bottom
