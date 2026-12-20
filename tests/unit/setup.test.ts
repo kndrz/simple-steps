@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { parseDocument } from 'yaml';
 import { parseConfig } from '../../src/lib/config';
 import { publicBuildProblem } from '../../src/lib/context';
-import { address, AUTHORITIES, applySetup, findAuthority, slugify, takeLocalizedNames } from '../../scripts/setup';
+import { address, AUTHORITIES, applySetup, findAuthority, newSiteId, slugify, takeLocalizedNames } from '../../scripts/setup';
 
 const shipped = readFileSync('tests/fixtures/config/upstream.site.config.yaml', 'utf8');
 const spain = {
@@ -92,6 +92,51 @@ describe('setup', () => {
   it('slugify makes a valid siteId', () => {
     expect(slugify('Pasos Fáciles!')).toBe('pasos-faciles');
     expect(slugify('Ir aš moku')).toBe('ir-as-moku');
+  });
+
+  it('a name in another alphabet gets a fresh siteId from the address, never the old one', () => {
+    expect(newSiteId('Απλά Βήματα', { url: 'https://aplavimata.gr', basePath: '/' })).toBe('aplavimata-gr');
+    expect(newSiteId('簡單步驟', { url: 'https://lucia.github.io', basePath: '/bu/' })).toBe('lucia-github-io-bu');
+    expect(newSiteId('Pasos Fáciles', { url: 'https://aplavimata.gr', basePath: '/' })).toBe('pasos-faciles');
+  });
+
+  it('a whole Greek setup: its own id and names, strict about unverified lessons', () => {
+    const text = execFileSync(
+      process.execPath,
+      [
+        'scripts/setup.ts',
+        '--yes',
+        '--dry-run',
+        '--config',
+        'tests/fixtures/config/upstream.site.config.yaml',
+        '--name',
+        'Απλά Βήματα',
+        '--langs',
+        'el,en',
+        '--domain',
+        'aplavimata.gr',
+        '--operator-name',
+        'Σύλλογος Παράδειγμα',
+        '--operator-address',
+        'Οδός Αθηνάς 1, 105 51 Αθήνα',
+        '--operator-email',
+        'geia@aplavimata.gr',
+        '--authority',
+        'GR',
+        '--host-name',
+        'Φιλοξενία Παράδειγμα',
+        '--host-country',
+        'Ελλάδα',
+      ],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
+    ).replace(/\nsetup: [\s\S]*$|\n {2}next: [\s\S]*$/, '\n');
+    const c = parseConfig(text);
+    expect(c.siteId).toBe('aplavimata-gr');
+    expect(c.siteName).toEqual({ el: 'Απλά Βήματα', en: 'Απλά Βήματα' }); // not upstream's English name
+    expect(c.allowUnverified).toBe(false);
+    expect(c.legal.dataProtectionAuthority.url).toBe(findAuthority('GR')!.url);
+    expect(text).not.toMatch(/Upstream|upstream\.test/);
+    expect(publicBuildProblem(c, {})).toBeNull();
   });
 
   it('--name-<lang> flags are taken out before the other flags are read', () => {

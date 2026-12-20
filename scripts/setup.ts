@@ -84,6 +84,16 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+/**
+ * The identifier of a new site: its name as small Latin letters ("Pasos Fáciles" → "pasos-faciles"),
+ * or, for a name with none (Greek, Cyrillic, Han: "Απλά Βήματα"), its own address
+ * ("https://aplavimata.gr" → "aplavimata-gr"). Never the old site's: a fork that kept it would keep
+ * the old site's names and its choice to publish unverified lessons (applySetup).
+ */
+export function newSiteId(name: string, where: { url: string; basePath: string }): string {
+  return slugify(name) || slugify(`${new URL(where.url).host}${where.basePath}`) || 'site';
+}
+
 /** Where the site lives: a domain, a full address, or GitHub Pages without a domain. */
 export function address(opts: { domain?: string; url?: string; githubPages?: string }): { url: string; basePath: string } {
   if (opts.githubPages) {
@@ -222,14 +232,6 @@ async function main() {
       .filter(Boolean);
     const defaultLocale = str('default') ?? langs[0];
     if (!defaultLocale) throw new Error('give at least one language (e.g. es,en)');
-    const siteId = str('id') ?? (slugify(name) || current.siteId);
-    // A new site keeps none of the old site's names: its other languages start from its own name.
-    const oldNames: Record<string, string> = siteId === current.siteId ? (current.siteName ?? {}) : {};
-    const siteName: Record<string, string> = {};
-    for (const lang of langs) {
-      siteName[lang] =
-        localizedNames[lang] ?? (lang === defaultLocale ? name : await ask(`Site name in "${lang}"`, undefined, oldNames[lang] ?? name));
-    }
     const where = str('github-pages')
       ? address({ githubPages: str('github-pages') })
       : address({
@@ -238,6 +240,14 @@ async function main() {
             ? undefined
             : await ask('Domain (e.g. pasosfaciles.es)', str('domain'), current.url ? new URL(current.url).host : ''),
         });
+    const siteId = str('id') ?? newSiteId(name, where);
+    // A new site keeps none of the old site's names: its other languages start from its own name.
+    const oldNames: Record<string, string> = siteId === current.siteId ? (current.siteName ?? {}) : {};
+    const siteName: Record<string, string> = {};
+    for (const lang of langs) {
+      siteName[lang] =
+        localizedNames[lang] ?? (lang === defaultLocale ? name : await ask(`Site name in "${lang}"`, undefined, oldNames[lang] ?? name));
+    }
 
     const op = current.operator ?? {};
     const operator = {
