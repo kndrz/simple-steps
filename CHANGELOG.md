@@ -730,6 +730,18 @@ forks should read **Changed** and **Removed** before pulling).
     answer that is a web address now counts only as the very same site, as the browser reads it
     (its host in punycode, then the path): accents and typos are never forgiven there, a letter off
     says "Almost". Capitals, `https://`, `www.` and an end slash still do not matter.
+  - **Practice targets under Back / Next** (finding 8): at 360 × 740 lesson 1's **Create account**
+    and the answers of lessons 3, 4 and 6 needed scrolling (a walk on five phones found more: later
+    taps, the typing field's Enter key). Now what a task asks to press is whole above the keys
+    before the learner presses it: the screen shows its page scrolled down to the part (a dashed
+    line says there is more above; on the first iPhone SE the screen is a window around it), the
+    answers of a question move right under it, above the screen, on a phone where they would
+    be under the keys, each next task is scrolled into view with its target, a first task that
+    still does not fit makes the step's head close up as on a short phone, and as the step opens
+    no part of the screen waits half under the keys (hidden until the page scrolls).
+    `tests/e2e/fold.spec.ts` presses every task of every Try it, on five phones, in every language
+    and the 40%-longer one, checking first that the target is whole and on top (on the 568px phone
+    the first task's target only has to start on the first screen).
 
 ## [0.1.0] - 2026-12-14
 

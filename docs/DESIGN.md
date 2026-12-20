@@ -235,8 +235,9 @@ word next to them is the name.
   to 95; all 164 steps: LT 85 → 72 on average, EN 113 → 95 (the step texts themselves are the
   Clarity loop's, held to a [budget in letters](LESSONS.md#less-to-read)).
 - **The first screen of a phone** (from the first iPhone SE, 320 × 568, up) shows, without
-  scrolling, the title, the picture (or the Try it task and the top of its screen) and the first
-  line of the text, all above Back / Next. When the text would fall under the keys, the picture
+  scrolling, the title, the picture (or the Try it task and what it asks to press, see "Try it")
+  and the first line of the text, all above Back / Next. When the text would fall under the keys,
+  the picture
   gets just that much smaller: never under 160px, on a short phone (under 700px) a window around
   marks 140px and a whole picture or clip 120px (`src/scripts/fit.ts`). A short phone also sets the
   parts above the picture closer, the title smaller, and leaves "Step 3 of 8" to the stones (screen
@@ -591,7 +592,31 @@ Under the screen: the answer (green with a tick for right, grey for "not there y
 lightbulb for the hint), our own field with an **Enter** key for typing, two to four answer keys
 for a choice, and the plain key **Show me a hint**, which also rings the part with the marker
 (amber with an ink line, as on the drawings). At the end: "Practice finished." and **Practise
-again**. A field being typed into shows a still caret; nothing blinks or slides. On a narrow frame
+again**.
+
+What a task asks to press is whole on a phone's screen, above Back / Next, before the learner
+presses it, with nothing scrolled by hand (review 2026-12-20: at 360 × 740 lesson 1's **Create
+account** and lesson 4's answers were under the keys; `src/scripts/try-it.ts`, a test in
+`tests/e2e/fold.spec.ts` presses every task of every Try it, on five phones, in every language):
+- **A part of the screen**: when it would be under the keys, the screen shows its page scrolled
+  down to it, as a phone does, under the browser's bar, with a dashed line at the top of the page
+  for "there is more above". On the first iPhone SE the bar goes too: the screen is a window around
+  the part, as a picture is around its marks.
+- **The answers of a question** stand under the screen, after the answer to the task before. On a
+  phone where they would be under the keys there, they move right under the question, above the
+  screen (the screen is what the question is about, not what is pressed), and the answer to the
+  task before follows them.
+- **Nothing half under the keys**: as the step opens on a phone, the parts of the screen under
+  Back / Next are hidden (only their look; nothing moves) until the page scrolls, so a finger meant
+  for one never lands on Next. What the task asks to press is never hidden.
+- **The first task, as the step opens**: still nothing scrolled. When it does not fit, the head
+  gives way as on a short phone ("Step 2 of 7" left to the stones, a smaller title) and the
+  question with its answers closes up. On a phone under 640px tall (the first iPhone SE) the first
+  task's target only starts on the first screen.
+- **Each next task**: the page scrolls as little as needed to show its words and what it asks to
+  press (our field with its **Enter** key, for typing), the target first when both do not fit.
+
+A field being typed into shows a still caret; nothing blinks or slides. On a narrow frame
 or with big text the address bar moves under the browser's keys. No amber key in the block: Next
 stays the one amber key of the step.
 

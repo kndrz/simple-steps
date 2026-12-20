@@ -16,6 +16,8 @@
  * screen, then the top of the picture; the text's first line follows when there is room (it says
  * the same as the key). A step that goes on in the opened tab has the first line of "Back to this
  * lesson: …" (src/components/WayBack.astro) under its title, then the top of the picture.
+ * On a "Try it" step every task is done as a learner does it, without scrolling: before each press,
+ * what the task asks to press is whole above Back / Next and nothing lies over it (src/scripts/try-it.ts).
  */
 import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
@@ -39,6 +41,8 @@ const stepsOf = (l: string) =>
     .filter((p) => /lessons\/[^/]+\/(?:[^/]+\/)?\d+\/$/.test(p))
     .filter(inLocale(l))
     .filter((p) => !readFileSync(html(p), 'utf8').includes('data-device-question'));
+/** True when the step's page has a "Try it" screen. */
+const hasTry = (p: string) => readFileSync(html(p), 'utf8').includes('data-try-data');
 /** True when the step's page has the come-back card (it shows until the learner closes it). */
 const hasCard = (p: string) => readFileSync(html(p), 'utf8').includes('data-come-back');
 /** localStorage: the come-back card was closed with "Got it" (src/scripts/come-back.ts). */
@@ -159,9 +163,8 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
     if (m.picture && m.picture.top + 48 > keys) wrong(`picture starts at ${m.picture.top}`);
     if (cut(m.zoom, keys)) wrong(`zoom key cut in two at ${m.zoom!.top}-${m.zoom!.bottom}`);
   } else if (m.screen || m.task) {
-    // "Try it": the task, then the top of the practice screen, right under the title.
+    // "Try it": the task right under the title; what it asks to press follows (practiceWalk).
     if (!m.task || m.task.bottom > keys) wrong(`task line ends at ${m.task?.bottom}`);
-    if (!m.screen || m.screen.top + 48 > keys) wrong(`practice screen starts at ${m.screen?.top}`);
   } else {
     if (m.picture && m.picture.bottom > keys) wrong(`picture ends at ${m.picture.bottom}`);
     if (m.text && m.text.bottom > keys) wrong(`first line of the text ends at ${m.text.bottom}`);
@@ -173,18 +176,99 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
 }
 
 /**
+ * A "Try it" step done as a learner does it, every task right, never scrolling by hand (review
+ * 2026-12-20: at 360 × 740 lesson 1's **Create account** and lesson 4's answers were under the
+ * keys). Before each press, what the task asks to press is whole above Back / Next, inside the
+ * screen, and is what a finger on its middle hits: the part of the screen (one of them, when any
+ * is right), our field and its Enter key, every answer of a question. The first task as the step
+ * opens (with the come-back card: once "Got it" closed it), the next ones where the site brought
+ * them. On a phone under 640px tall (the first iPhone SE) the first task's target only starts on
+ * the first screen, its top 48px above the keys: the title, the task and the screen's bar take
+ * the rest (docs/DESIGN.md, "Try it").
+ */
+async function practiceWalk(page: Page, path: string, card: boolean): Promise<string[]> {
+  await page.goto(path);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+  });
+  if (card) await page.locator('[data-come-back-close]').click();
+  const short = (page.viewportSize()?.height ?? 0) < 640;
+  const tasks = JSON.parse((await page.locator('[data-try-data]').textContent()) ?? '{}').tasks as {
+    do: 'tap' | 'type' | 'choose';
+    target: string[];
+    accept: string[];
+  }[];
+  const misses: string[] = [];
+  for (const [i, task] of tasks.entries()) {
+    const startOnly = short && i === 0;
+    const miss = await page.evaluate(
+      ({ task, startOnly }) => {
+        const shown = (el: Element) => el.getClientRects().length > 0 && !el.closest('[hidden]');
+        const nav = document.querySelector('.player-nav')!.getBoundingClientRect();
+        const keys = Math.min(nav.top, window.innerHeight);
+        const of = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].filter(shown);
+        const groups =
+          task.do === 'tap'
+            ? [task.target.flatMap((id) => of(`[data-try-screen] [data-part="${CSS.escape(id)}"]`))] // any one of them
+            : task.do === 'type'
+              ? of('form[data-try-type] :is(input, button)').map((el) => [el]) // each
+              : of('[data-try-options]:not([hidden]) button').map((el) => [el]);
+        /** What is wrong with one thing to press: under the keys, cut off by the screen, or covered. */
+        const problem = (el: HTMLElement) => {
+          const r = el.getBoundingClientRect();
+          const name = (el.dataset.part ?? el.textContent?.trim().slice(0, 24)) || el.tagName.toLowerCase();
+          const bottom = startOnly ? r.top + Math.min(48, r.height) : r.bottom;
+          const at = `${Math.round(r.top)}-${Math.round(r.bottom)} (keys at ${Math.round(keys)})`;
+          if (r.top < 0 || bottom > keys + 0.5) return `"${name}" at ${at}`;
+          // Inside the frame and the page that show it, when they are scrolled (a window around the part).
+          for (let box = el.parentElement; box && !box.matches('[data-try]'); box = box.parentElement) {
+            if (getComputedStyle(box).overflowY === 'visible') continue;
+            const c = box.getBoundingClientRect();
+            if (r.top < c.top + box.clientTop - 0.5 || r.bottom > c.bottom + 0.5) return `"${name}" is cut off by ${box.className}`;
+          }
+          const y = startOnly ? r.top + Math.min(24, r.height / 2) : r.top + r.height / 2;
+          const hit = document.elementFromPoint(r.left + r.width / 2, y);
+          return hit && el.contains(hit) ? '' : `"${name}" is under ${hit?.className || hit?.tagName}`;
+        };
+        if (!groups.length || groups.some((g) => !g.length)) return 'nothing to press on view';
+        // The first iPhone SE's first screen: the start of the first of them.
+        if (startOnly) return problem(groups[0]![0]!);
+        return groups
+          .map((g) => g.map(problem))
+          .filter((problems) => problems.every(Boolean))
+          .map((problems) => problems[0])
+          .join('; ');
+      },
+      { task, startOnly },
+    );
+    if (miss) misses.push(`${path}: task ${i + 1} (${task.do}): ${miss}${card ? ' [after Got it]' : ''}`);
+    // Press it, as the learner does.
+    if (task.do === 'tap') await page.locator(`[data-try-screen] [data-part="${task.target[0]}"]:visible`).first().click();
+    else if (task.do === 'type') {
+      await page.locator('#try-input').fill(task.accept[0]!);
+      await page.locator('#try-input').press('Enter');
+    } else await page.locator('[data-try-options]:not([hidden]) [data-right]').click();
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
+  }
+  return misses;
+}
+
+/**
  * Every step of a list on this phone. A step with the come-back card twice: as a learner sees it
- * first (the card on the first screen) and after "Got it" (the step's own first screen).
+ * first (the card on the first screen) and after "Got it" (the step's own first screen). A "Try
+ * it" step is then done task by task (practiceWalk), from either.
  */
 async function firstScreens(page: Page, paths: string[]): Promise<string[]> {
   const misses: string[] = [];
   for (const path of paths) {
     misses.push(...(await firstScreen(page, path)));
+    if (hasCard(path) && !(await page.locator('[data-come-back]').isVisible())) misses.push(`${path}: the come-back card does not show`);
+    if (hasTry(path)) misses.push(...(await practiceWalk(page, path, hasCard(path))));
     if (!hasCard(path)) continue;
-    const shown = await page.locator('[data-come-back]').isVisible();
-    if (!shown) misses.push(`${path}: the come-back card does not show`);
     await page.evaluate((key) => localStorage.setItem(key, 'closed'), cardKey);
     misses.push(...(await firstScreen(page, path)).map((m) => `${m} [card closed]`));
+    if (hasTry(path)) misses.push(...(await practiceWalk(page, path, false)).map((m) => `${m} [card closed]`));
     await page.evaluate((key) => localStorage.removeItem(key), cardKey);
   }
   return misses;
@@ -199,7 +283,7 @@ for (const { iphone, ...size } of PHONES) {
       }, info) => {
         test.skip(info.project.name !== 'phone', 'phone sizes');
         const paths = stepsOf(l);
-        test.setTimeout(timeFor(paths.length + paths.filter(hasCard).length));
+        test.setTimeout(timeFor(paths.length + paths.filter(hasCard).length + 3 * paths.filter(hasTry).length));
         await page.setViewportSize(size);
         expect(await firstScreens(page, paths)).toEqual([]);
       });

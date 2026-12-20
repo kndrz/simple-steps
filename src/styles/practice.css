@@ -621,3 +621,21 @@
   justify-content: flex-start; /* in line with the keys above it, not floating in the middle */
   gap: var(--s-2) var(--s-3);
 }
+
+/* A phone scrolled the screen's page down to the part to press (src/scripts/try-it.ts › showPart):
+   the page starts under the bar with a line that says there is more above, as a phone shows it. */
+.try-state.is-cut {
+  overflow: hidden;
+  border-top: 0.2rem dashed var(--line-strong);
+}
+/* The smallest phone: the frame scrolled past its bar too, a window around the part. */
+.try-window.is-cut,
+.try-phone.is-cut {
+  overflow: hidden;
+  border-top-style: dashed;
+}
+/* As the step opens on a phone, the parts under Back / Next are hidden until the page scrolls
+   (try-it.ts › hideUnderKeys): none waits half under the keys. */
+.try-screen [data-part].is-out {
+  visibility: hidden;
+}

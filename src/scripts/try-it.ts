@@ -11,8 +11,18 @@
  * The task the learner works on stays in sight: on each new task its words are scrolled into
  * view (the task above the screen, or for typing the same words as the label over our field), clear
  * of the Back / Next keys at the bottom and of a phone's keyboard (the visual viewport).
+ *
+ * And so does what the task asks to press (tests/e2e/fold.spec.ts presses it only once it is whole
+ * and on top, above Back / Next, with nothing scrolled by hand):
+ * - a part of the screen: on a phone, when it would be under the keys, the screen shows the part
+ *   of its page around it, as a phone shows a page scrolled down (the bar above it stays; a dashed
+ *   line at the top of the page says there is more above; on the smallest phone the bar goes too).
+ *   On a new task the page is scrolled as little as needed to show the task's words and the part,
+ *   the part first when both do not fit;
+ * - the answers of a question: on a phone they stand right under the question, above the screen.
  */
 import { judge } from '../lib/practice-match';
+import { LAYOUT_CHANGED } from './come-back';
 
 interface TaskData {
   do: 'tap' | 'type' | 'choose';
@@ -45,7 +55,8 @@ function setUp(root: HTMLElement) {
   const typeAsk = form?.querySelector<HTMLElement>('[data-try-type-ask]');
   const hintKey = root.querySelector<HTMLButtonElement>('[data-try-hint]');
   const restartKey = root.querySelector<HTMLButtonElement>('[data-try-restart]');
-  if (!data || !screen || !texts || !count || !feedback || !ask || !form || !input || !typeAsk || !hintKey || !restartKey) return;
+  const panel = root.querySelector<HTMLElement>('[data-try-panel]');
+  if (!data || !screen || !texts || !count || !feedback || !ask || !form || !input || !typeAsk || !hintKey || !restartKey || !panel) return;
   /**
    * The step's "Open chatgpt.com" key (src/components/OpenKey.astro) waits under the step's text.
    * When the practice is finished it moves under "Practice finished." (`[data-try-open]`), in sight
@@ -119,6 +130,131 @@ function setUp(root: HTMLElement) {
     }
   }
 
+  /** What the task asks to press, as it is on view now: a part of the screen, or the list of answers. */
+  function targetOf(current: TaskData | undefined): HTMLElement | undefined {
+    if (current?.do === 'tap') return parts().find((p) => current.target.includes(p.dataset.part ?? '') && visible(p));
+    if (current?.do === 'choose') return root.querySelector<HTMLElement>(`[data-try-options="${task}"]`) ?? undefined;
+    return undefined;
+  }
+
+  /**
+   * The page of the screen as a phone shows it, scrolled down just enough for `target` to end above
+   * `bottom`, never further than its own top: the part stays whole under the bar. On a phone too
+   * short for that (the first iPhone SE), the frame scrolls on past its bar too, so the screen is
+   * a window around the part, as a picture is around its marks. Nothing when `target` is no part
+   * of the screen, or already in place.
+   */
+  function showPart(target: HTMLElement | undefined, bottom: number, frameToo = true) {
+    uncut();
+    const page = target && screen!.contains(target) ? target.closest<HTMLElement>('[data-try-state]') : null;
+    if (!target || !page) return;
+    const frame = frameToo ? page.closest<HTMLElement>('.try-window, .try-phone') : null;
+    for (const box of frame ? [page, frame] : [page]) {
+      const part = target.getBoundingClientRect();
+      const edge = box.getBoundingClientRect();
+      const inner = edge.top + box.clientTop; // under its border
+      const by = Math.ceil(Math.min(part.bottom - bottom, part.top - inner - AIR));
+      if (by < 1) continue;
+      box.classList.add('is-cut');
+      box.style.setProperty('max-height', `${Math.floor(edge.height - by)}px`);
+      box.scrollTop = by;
+    }
+  }
+
+  /** The screen as it is drawn: its page not scrolled, every part shown. */
+  function uncut() {
+    for (const box of screen!.querySelectorAll<HTMLElement>('.is-cut')) {
+      box.classList.remove('is-cut');
+      box.style.removeProperty('max-height');
+      box.scrollTop = 0;
+    }
+    for (const part of screen!.querySelectorAll<HTMLElement>('.is-out')) part.classList.remove('is-out');
+  }
+
+  /**
+   * As the step opens on a phone, the parts of the screen under the Back / Next keys are hidden:
+   * none waits half under them, where a finger meant for it would press Next (axe, target-size).
+   * Only their look: nothing moves. They are back as soon as the page scrolls, or with the next task.
+   * Never what the task asks to press (on the first iPhone SE it may only start above the keys).
+   */
+  function hideUnderKeys(target: HTMLElement | undefined) {
+    const nav = document.querySelector<HTMLElement>('.player-nav');
+    if (!nav) return;
+    const keys = nav.getBoundingClientRect();
+    const under = parts().filter((part) => {
+      const r = part.getBoundingClientRect();
+      return part !== target && r.height > 0 && r.bottom > keys.top && r.top < keys.bottom;
+    });
+    if (!under.length) return;
+    for (const part of under) part.classList.add('is-out');
+    window.addEventListener(
+      'scroll',
+      () => {
+        for (const part of under) part.classList.remove('is-out');
+      },
+      { once: true, passive: true },
+    );
+  }
+
+  /**
+   * The answers of a question stand under the screen, after the answer to the task before. On a
+   * phone where they would not be on view there (under the Back / Next keys, `opening`: with
+   * nothing scrolled; else: not on view together with the question), they move right under the
+   * question, above the screen; the answer to the task before follows them.
+   */
+  function arrange(current: TaskData | undefined, opening: boolean) {
+    const lists = [...panel!.querySelectorAll<HTMLElement>('[data-try-options]')];
+    if (screen!.nextElementSibling !== panel) screen!.after(panel!);
+    hintKey!.parentElement!.before(...lists);
+    const room = roomOnView();
+    const list = current?.do === 'choose' && room.phone ? targetOf(current) : undefined;
+    if (!list) return;
+    const end = list.getBoundingClientRect().bottom;
+    if (opening ? end <= room.bottom : end - ask!.getBoundingClientRect().top <= room.bottom - room.top) return;
+    screen!.before(panel!);
+    panel!.prepend(...lists);
+  }
+
+  /**
+   * The page as it opened (or after a turn, or with the come-back card closed): the target whole
+   * above the keys, nothing scrolled. When it still does not fit, the step's head gives way as on
+   * a short phone (player.css, `.is-tight`): "Step 2 of 7" is left to the stones (screen readers
+   * still hear it), the title and the stones get smaller.
+   */
+  function fitTarget() {
+    const current = data!.tasks[task];
+    const player = root.closest<HTMLElement>('.player');
+    player?.classList.remove('is-tight');
+    uncut();
+    arrange(current, true);
+    const room = roomOnView();
+    const target = targetOf(current);
+    const fits = () => !target || target.getBoundingClientRect().bottom <= roomOnView().bottom;
+    // The page of the screen first, then the step's head, the frame's bar last.
+    showPart(target, room.phone ? room.bottom : Number.POSITIVE_INFINITY, false);
+    if (player && target && room.phone && !fits()) {
+      player.classList.add('is-tight');
+      showPart(target, roomOnView().bottom, false);
+      if (!fits()) showPart(target, roomOnView().bottom);
+    }
+    if (room.phone) hideUnderKeys(target);
+  }
+
+  /** After the learner acted: the task's words and what it asks to press on view, the target first. */
+  function bringIntoView(current: TaskData) {
+    const target = targetOf(current);
+    const room = roomOnView();
+    if (!target || !room.phone) {
+      reveal(ask!, ask!);
+      return;
+    }
+    // Room for both, as far as the screen's page may be scrolled: then the window scrolls the rest.
+    const span = target.getBoundingClientRect().bottom - ask!.getBoundingClientRect().top;
+    const over = span - (room.bottom - room.top);
+    showPart(target, over > 0 ? target.getBoundingClientRect().bottom - over : Number.POSITIVE_INFINITY);
+    reveal(ask!, target, true);
+  }
+
   function addressOnView(): string | undefined {
     const shown = [...screen!.querySelectorAll<HTMLElement>('[data-address]')].filter(visible);
     return shown.at(-1)?.dataset.address;
@@ -148,11 +284,16 @@ function setUp(root: HTMLElement) {
       ask!.replaceChildren();
     }
     draw();
-    if (!focus) return;
+    if (!focus) {
+      fitTarget();
+      return;
+    }
+    uncut();
+    arrange(current, false);
     if (current?.do === 'type') typeHere();
     else if (current) {
       ask!.focus({ preventScroll: true });
-      reveal(ask!, ask!);
+      bringIntoView(current);
     } else if (openSite && openSpot) {
       openSpot.append(openSite);
       openSpot.hidden = false;
@@ -162,10 +303,10 @@ function setUp(root: HTMLElement) {
     } else restartKey!.focus();
   }
 
-  /** Into our field, with the words to type over it in sight. */
+  /** Into our field, with the words to type over it and its Enter key in sight. */
   function typeHere() {
     input!.focus({ preventScroll: true });
-    reveal(typeAsk!, input!);
+    reveal(typeAsk!, form!);
   }
 
   function right() {
@@ -250,38 +391,70 @@ function setUp(root: HTMLElement) {
       leadOpen(false);
     }
     present(false);
-    ask!.focus();
+    ask!.focus({ preventScroll: true });
+    uncut();
+    arrange(data!.tasks[0], false);
+    bringIntoView(data!.tasks[0]!);
   });
 
   // A phone's keyboard opens over the page after the field takes the focus: keep the task over it.
   window.visualViewport?.addEventListener('resize', () => {
-    if (document.activeElement === input && !form.hidden) reveal(typeAsk, input);
+    if (document.activeElement === input && !form.hidden) reveal(typeAsk, form);
   });
 
   root.hidden = false;
   present(false);
+  // The rows above settle after this (src/scripts/fit.ts, the fonts), the come-back card may close,
+  // the phone may turn: the target finds its place again, nothing scrolled.
+  requestAnimationFrame(fitTarget);
+  void document.fonts?.ready.then(fitTarget);
+  document.addEventListener(LAYOUT_CHANGED, () => {
+    if (window.scrollY === 0) fitTarget();
+  });
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+  window.addEventListener('resize', () => {
+    // Phones change the height while the address bar slides (or the keyboard opens): only a real change.
+    if (Math.abs(window.innerWidth - width) < 1 && Math.abs(window.innerHeight - height) < 60) return;
+    width = window.innerWidth;
+    height = window.innerHeight;
+    if (window.scrollY === 0) fitTarget();
+  });
+}
+
+/** px kept between what is brought into view and the edges of the room (the keys, the top). */
+const AIR = 8;
+
+/**
+ * Where things can be seen now, in the window's coordinates: inside the visual viewport (a phone's
+ * keyboard makes it smaller) and above the Back / Next keys while they are stuck to the bottom of
+ * a phone's screen, over the page (`phone`).
+ */
+function roomOnView() {
+  const vv = window.visualViewport;
+  const top = (vv?.offsetTop ?? 0) + AIR;
+  let bottom = (vv ? vv.offsetTop + vv.height : window.innerHeight) - AIR;
+  const nav = document.querySelector<HTMLElement>('.player-nav');
+  const phone = !!nav && ['sticky', 'fixed'].includes(getComputedStyle(nav).position);
+  if (nav && phone) {
+    const keys = nav.getBoundingClientRect();
+    if (keys.top < bottom) bottom = keys.top - AIR;
+  }
+  return { top, bottom, phone };
 }
 
 /**
  * Scroll as little as needed so that everything from the top of `first` to the bottom of `last` is
- * on view: inside the visual viewport (a phone's keyboard makes it smaller) and above the Back /
- * Next keys stuck to the bottom of a phone's screen. When it is taller than the room, its top wins.
+ * on view (roomOnView). When it is taller than the room, its top wins, or its end with `lastWins`
+ * (what is to be pressed is whole; the words above it go as far up as they must).
  */
-function reveal(first: HTMLElement, last: HTMLElement) {
-  const vv = window.visualViewport;
-  const room = 8;
-  const top = (vv?.offsetTop ?? 0) + room;
-  let bottom = (vv ? vv.offsetTop + vv.height : window.innerHeight) - room;
-  const nav = document.querySelector<HTMLElement>('.player-nav');
-  // The keys count only where they are stuck to the bottom of the screen (a phone), over the page.
-  if (nav && ['sticky', 'fixed'].includes(getComputedStyle(nav).position)) {
-    const keys = nav.getBoundingClientRect();
-    if (keys.top < bottom) bottom = keys.top - room;
-  }
+function reveal(first: HTMLElement, last: HTMLElement, lastWins = false) {
+  const { top, bottom } = roomOnView();
   const from = first.getBoundingClientRect().top;
   const to = last.getBoundingClientRect().bottom;
   let by = 0;
-  if (to - from > bottom - top || from < top) by = from - top;
+  if (to - from > bottom - top) by = lastWins ? to - bottom : from - top;
+  else if (from < top) by = from - top;
   else if (to > bottom) by = to - bottom;
   if (Math.abs(by) >= 1) window.scrollBy({ top: by, behavior: 'instant' });
 }
