@@ -54,8 +54,9 @@ steps:
       The **I did it, next** button at the bottom ticks the step and goes on: that one alone is enough. **Skip this step** goes on without a tick.
     image:
       src: media/en/00-how-to-use/3.webp
-      alt: A screenshot of a lesson. An arrow points at the “I did it” box. It has a green tick.
+      alt: A screenshot of a lesson. An arrow points at the “I did it” box. It is still empty.
       marked: [I did it]
+      unmarked: {'I did it, next': later, Skip this step: later}
     tip: 'The circles at the top show each step. Green with a tick: done. Grey: skipped or read. Empty: not seen yet.'
   - title: Make the picture bigger
     kind: do
@@ -67,6 +68,7 @@ steps:
       src: media/en/00-how-to-use/4.webp
       alt: A screenshot of a lesson. An arrow points at the strip “Make the picture bigger” under the picture.
       marked: [Make the picture bigger]
+      unmarked: {Bigger: later, Smaller: later, Close the picture: later}
   - title: How to watch a video
     kind: do
     text: |
@@ -122,9 +124,11 @@ steps:
     comeBack: true
     open: https://www.wikipedia.org
     text: |
-      The **Open wikipedia.org** button opens the website in a new tab, and this lesson stays open.
+      **Open wikipedia.org** opens the website in a new tab.
 
-      To come back, press **⋯** (or two squares) at the bottom right (1), **All Tabs** (2) and this lesson's tab (3). To go to the website, press its tab (4).
+      To come back, press **⋯** at the bottom right (1), **All Tabs** (2) and this lesson's tab (3). To go to the website, press its tab (4).
+
+      Two squares there instead of **⋯**? Press them, then this lesson's tab.
 
       Try it: press the button and come back here.
     image:
@@ -132,7 +136,7 @@ steps:
       alt: 'Three iPhones. 1: ⋯ at the bottom ringed, a menu above it. 2: the row with two squares ringed. 3 and 4: the open tabs, the lesson''s and the website''s, each ringed. 5: the list of apps.'
       marked: [⋯, All Tabs]
     tip: |
-      Many lessons have a button like this. Two squares at the bottom right instead of **⋯**? Press them, then this lesson's tab. Phone on its side? The tabs are in a row at the top: press the one you need.
+      Many lessons have a button like this. Phone on its side? The tabs are in a row at the top: press the one you need.
 
       Did an app open, not Safari? Swipe up from the bottom edge, hold, then press Safari (5). A round button under the screen? Press it twice for the list of apps.
     # Chrome, Firefox and Edge on an iPhone (src/lib/open-link.ts › BROWSER_WAYS): their tabs key, a square
