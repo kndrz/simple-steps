@@ -41,7 +41,7 @@ steps:
     kind: do
     away: true
     text: |
-      Hold your finger on the message until a menu appears. Choose **Copy** or the two small sheets.
+      Do every step on the device with the client's message. Hold your finger on it until a menu appears. Choose **Copy** or the two small sheets.
 
       On a computer: select it with the mouse, Ctrl and C (Mac: Cmd and C).
     image:
@@ -58,7 +58,7 @@ steps:
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Hold your finger in the text field and choose **Paste**. On a computer, press Ctrl and V together (Mac: Cmd and V). Do not send it yet.
+      Hold your finger in the text field and choose **Paste**. On a computer, click in the field, then press Ctrl and V (Mac: Cmd and V). Do not send it yet.
 
       Share only the lines you need, without names, addresses or account numbers.
     image:
@@ -97,10 +97,10 @@ steps:
 
       **Simpler, the way I talk.**
 
-      AI writes a new reply (2).
+      Press the arrow (2). AI writes a new reply.
     image:
       src: media/shared/chatgpt/phone-shorter.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first reply, 1 marks a short request and 2 the new, shorter reply.'
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first reply, 1 marks a short request typed in the field, not sent yet, and 2 the round button with the arrow.'
   - title: Read it and send it yourself
     kind: do
     away: true

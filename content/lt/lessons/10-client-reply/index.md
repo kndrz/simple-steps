@@ -40,7 +40,7 @@ steps:
     kind: do
     away: true
     text: |
-      Palaikykite pirštą ant kliento žinutės ir pasirinkite **Kopijuoti** arba du lapelius.
+      Visus žingsnius darykite tame įrenginyje, kuriame yra kliento žinutė. Palaikykite ant jos pirštą ir pasirinkite **Kopijuoti** arba du lapelius.
 
       Kompiuteryje: pažymėkite pele, „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
     image:
@@ -57,7 +57,7 @@ steps:
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti** (kompiuteryje – „Ctrl“ ir „V“ kartu, „Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
+      Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti** (kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ kartu, „Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
 
       Siųskite tik reikalingas eilutes – be vardų, adresų ir sąskaitų numerių.
     image:
@@ -96,10 +96,10 @@ steps:
 
       **Paprasčiau, taip, kaip kalbu aš.**
 
-      DI parašys naują atsakymą (2).
+      Paspauskite rodyklę (2). DI parašys naują atsakymą.
     image:
       src: media/shared/chatgpt/phone-shorter.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmąja atsakymu skaičius 1 žymi trumpą prašymą, 2 – naują, trumpesnį atsakymą.'
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą trumpą prašymą, 2 – apvalų mygtuką su rodykle.'
   - title: Perskaitykite ir išsiųskite patys
     kind: do
     away: true
