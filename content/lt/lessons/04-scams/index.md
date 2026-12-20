@@ -50,7 +50,8 @@ country:
   short 5: who to call
   step 2 tip: the companies and offices whose names scammers use in Lithuania
   step 7 tip: Smart-ID and its PIN1 and PIN2 codes
-  step 8 tip: 'where to report a scam in Lithuania: 112, epolicija.lt, the cyber security centre 1843; Smart-ID PINs told to someone'
+  step 8 tip: 'where to report a scam in Lithuania: 112, epolicija.lt, the cyber security centre 1843'
+  step 8 warning: Smart-ID PINs told to someone
 steps:
   - title: Trys ženklai, kad tai sukčiai
     kind: read
@@ -93,19 +94,20 @@ steps:
       src: media/shared/safety/call-asks-code.svg
       alt: Telefone – skambutis iš nepažįstamo numerio. Skambinantysis klausia slaptažodžio ir kortelės duomenų. Apibrėžtas raudonas mygtukas pokalbiui baigti.
     tip: Padėti ragelį nėra nemandagu. Skambinantysis gali prisistatyti ir tyrėju arba sakyti, kad jūsų vardu imama paskola.
-    warning: Sukčiai moka ekrane parodyti net tikrą banko numerį.
+    warning: Sukčiai moka parodyti net tikrą banko numerį ar jūsų išsaugotą banko vardą.
   - title: Išsisaugokite tikrą banko numerį
     kind: do
     away: true
     text: |
-      Pasiruoškite dabar, kol niekas neskubina. Numerį imkite iš mokėjimo kortelės kitos pusės, sutarties ar oficialios banko svetainės.
+      Pasiruoškite dabar, kol niekas neskubina. Numerį imkite iš kortelės kitos pusės ar oficialios banko svetainės.
 
-      Telefono programėlėje „Telefonas“ įveskite jį, bet neskambinkite. Išsaugokite jį kaip naują kontaktą „Mano bankas“.
+      Programėlėje „Telefonas“ įveskite jį, bet neskambinkite. Paspauskite naujo kontakto mygtuką („iPhone“: **Įtraukti numerį**). Išsaugokite jį vardu „Mano bankas“.
     image:
       src: media/shared/safety/save-number.svg
       alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris įvestas. Po numeriu apibrėžtas naujo kontakto mygtukas (žmogaus ženklas su pliusu).
+      marked: [Įtraukti numerį]
     tip: |
-      „iPhone“ telefone paspauskite **Įtraukti numerį**, tada **Sukurti naują adresatą**. „Android“ telefone paspauskite **Kurti naują kontaktą**. Kai kuriuose telefonuose žodžiai šiek tiek kitokie.
+      „iPhone“ telefone paspauskite **Įtraukti numerį**, tada **Sukurti naują adresatą**. „Android“ telefone paspauskite **Kurti naują kontaktą**. Kai kuriuose telefonuose žodžiai šiek tiek kitokie. Numerį rasite ir banko sutartyje.
 
       Abejojate, ar skambino tikrai bankas? Padėję ragelį, paskambinkite jam patys šiuo numeriu. Neskambinkite numeriu, kurį padiktavo skambinęs žmogus arba kuris parašytas žinutėje.
   - title: „Mama, sugedo mano telefonas“
@@ -146,16 +148,17 @@ steps:
     text: |
       Taip nutinka ir atsargiems žmonėms. Dabar svarbiausia – greitis.
 
-      1. Tuoj pat paskambinkite bankui („Mano bankas“). Jis gali sustabdyti mokėjimą ir užblokuoti kortelę.
+      1. Tuoj pat paskambinkite bankui („Mano bankas“).
       2. Praneškite policijai.
       3. Pakeiskite slaptažodžius – pirmiausia banko ir el. pašto.
 
-      Žinučių netrinkite. Jos bus įrodymas.
+      Žinučių netrinkite – tai įrodymas.
     image:
       src: media/shared/safety/act-fast.svg
       alt: 'Trys žingsniai: 1 – skambutis bankui, 2 – skambutis policijai, 3 – senas raktas pakeičiamas nauju.'
-    tip: Lietuvoje policijai skambinkite 112 arba praneškite svetainėje [epolicija.lt](https://www.epolicija.lt). Apie netikras žinutes ir svetaines galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.
+    tip: Bankas gali sustabdyti mokėjimą ir užblokuoti kortelę. Lietuvoje policijai skambinkite 112 arba praneškite svetainėje [epolicija.lt](https://www.epolicija.lt). Apie netikras žinutes ir svetaines galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.
 
-      Pasakėte „Smart-ID“ PIN kodus? Jų pakeisti negalima. Ištrinkite „Smart-ID“ paskyrą ir susikurkite naują.
+      „Smart-ID“ PIN kodų pakeisti negalima, todėl paskyrą reikia susikurti iš naujo.
+    warning: Pasakėte „Smart-ID“ PIN? Ištrinkite tą paskyrą ir susikurkite naują.
 ---
 Sukčiai nėra kvaili, ir apgauti galima bet ką. Ši pamoka parodo, kaip jie veikia ir ką tada daryti.

@@ -1,8 +1,8 @@
 ---
 id: 04-scams
 status: published
-translatedFrom: {lang: lt, source: "e30629829752", practice: "1d7f58b25823"}
-countryChecked: [title, summary, short 3, short 5, step 2 tip, step 7 tip, step 8 tip]
+translatedFrom: {lang: lt, source: "a9a18d3f8bf6", practice: "1d7f58b25823"}
+countryChecked: [title, summary, short 3, short 5, step 2 tip, step 7 tip, step 8 tip, step 8 warning]
 order: 4
 group: safe
 title: Spotting scams
@@ -11,7 +11,7 @@ minutes: 15
 recipe: stay-safe
 level: start
 teaches: [spot-scam]
-# Translating: the tips of steps 2, 7 and 8 hold facts of one country (country: below). Rewrite each
+# Translating: the tips of steps 2, 7 and 8 and the warning of step 8 hold facts of one country (country: below). Rewrite each
 # with the facts of your country, check them with official sources and list the sources here.
 short:
   - The message hurries you, scares you or promises money? Stop. That is the main sign of a scam.
@@ -31,7 +31,8 @@ explain:
 country:
   step 2 tip: the delivery companies and offices whose names scammers use
   step 7 tip: the app people sign in and confirm payments with, and its codes
-  step 8 tip: 'where to report a scam: the police number and website, the office for fake messages; the PIN of a sign-in app told to someone'
+  step 8 tip: 'where to report a scam: the police number and website, the office for fake messages'
+  step 8 warning: the PIN of a sign-in app told to someone
 steps:
   - title: Three signs of a scam
     kind: read
@@ -65,28 +66,29 @@ steps:
   - title: A call “from the bank” or “from the police”
     kind: spot
     text: |
-      Somebody calls “from your bank” or “from the police”. Money is leaving your account, they say.
+      Someone calls “from your bank” or “from the police”. Money is leaving your account, they say.
 
-      They ask for codes, or tell you to move money to a “safe account” or install an app.
+      They ask for codes, or to move money to a “safe account” or install an app.
 
-      The real bank and police never do this. End the call.
+      Real banks and police never do this. End the call.
     image:
       src: media/shared/safety/call-asks-code.svg
       alt: A phone with a call from an unknown number. The caller asks for a password and card details. The red key that ends the call is circled.
     tip: Ending the call is not rude. The caller may also say they are an investigator, or that somebody is taking a loan in your name.
-    warning: Scammers can fake your bank's number on the screen.
+    warning: Scammers can fake your bank's number, even the name you saved for it.
   - title: Save your bank's real number
     kind: do
     away: true
     text: |
-      Get ready now, while nobody is hurrying you. Take the number from the back of your bank card, your contract or the bank's official website.
+      Get ready now, while nobody is hurrying you. Take the number from the back of your bank card or the bank's official website.
 
-      In your phone's Phone app, type it in, but do not call. Save it as a new contact called “My bank”.
+      In the Phone app, type it in, but do not call. Press the new contact button (iPhone: **Add Number**). Save it with the name “My bank”.
     image:
       src: media/shared/safety/save-number.svg
       alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone with this number typed in. Under it, the button for a new contact (a person with a plus sign) is circled.
+      marked: [Add Number]
     tip: |
-      On an iPhone, press **Add Number**, then **Create New Contact**. On an Android phone, press **Create new contact**. On some phones the words are a little different.
+      On an iPhone, press **Add Number**, then **Create New Contact**. On an Android phone, press **Create new contact**. On some phones the words are a little different. The number is in your contract with the bank too.
 
       You are not sure if the call really came from your bank? End the call, then call the bank yourself on this number. Do not call a number that the caller gave you, or a number written in the message.
   - title: “Mum, my phone is broken”
@@ -127,7 +129,7 @@ steps:
     text: |
       This happens to careful people too. Now speed matters most.
 
-      1. Call your bank now (“My bank”). It can stop the payment and block the card.
+      1. Call your bank now (“My bank”).
       2. Report it to the police.
       3. Change your passwords: first for your bank and your email.
 
@@ -136,8 +138,7 @@ steps:
       src: media/shared/safety/act-fast.svg
       alt: 'Three steps: 1, a call to the bank; 2, a call to the police; 3, an old key is replaced with a new one.'
     tip: |
-      Report it to the police by phone or on the police website. Many countries also have an office that takes reports about fake messages and websites.
-
-      Told somebody the PIN of a sign-in app? Check that app's help: you may need to set the app up again.
+      The bank can stop the payment and block the card. Report it to the police by phone or on the police website. Many countries also have an office that takes reports about fake messages and websites.
+    warning: Gave away the PIN of a sign-in app? Set that app up again.
 ---
 Scammers are not stupid, and anybody can be tricked. This lesson shows how they work and what to do then.
