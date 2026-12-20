@@ -18,7 +18,7 @@ import {
   taskStates,
   type Practice,
 } from '../../src/lib/practice';
-import { distance, judge, normalise, typosAllowed } from '../../src/lib/practice-match';
+import { distance, judge, normalise, siteOf, typosAllowed } from '../../src/lib/practice-match';
 import { lessonSchema, type Lesson } from '../../src/lib/schema';
 import { contentLangs, lessonIds, practiceFile, practiceText } from '../../scripts/lib/lessons';
 
@@ -61,6 +61,31 @@ describe('typed answers', () => {
     expect(judge('https://chatgpt.com', ['chatgpt.com'], { typos: false })).toBe('right');
     expect(judge('chatgtp.com', ['chatgpt.com'], { typos: false })).toBe('close');
     expect(judge('google.com', ['chatgpt.com'], { typos: false })).toBe('wrong');
+  });
+
+  it('a web address counts only when it opens the very same site: a look-alike letter is "close", never right', () => {
+    // Review 2026-12-20: chátgpt.com (xn--chtgpt-qta.com) was taken for chatgpt.com.
+    expect(siteOf('chátgpt.com')).toBe('xn--chtgpt-qta.com');
+    for (const typos of [false, true]) {
+      expect(judge('chátgpt.com', ['chatgpt.com'], { typos })).toBe('close');
+      expect(judge('chаtgpt.com', ['chatgpt.com'], { typos })).toBe('close'); // a Cyrillic а
+      expect(judge('chatgtp.com', ['chatgpt.com'], { typos })).toBe('close');
+      expect(judge('chatgpt.co', ['chatgpt.com'], { typos })).toBe('close');
+      expect(judge('chat gpt.com', ['chatgpt.com'], { typos })).toBe('close');
+      expect(judge('xn--chtgpt-qta.com', ['chatgpt.com'], { typos })).toBe('wrong');
+      // What the browser opens as chatgpt.com is right: case, https://, www., an end slash or dot.
+      for (const same of ['ChatGPT.com', 'https://www.chatgpt.com/', 'chatgpt.com.', ' chatgpt.com ']) {
+        expect(judge(same, ['chatgpt.com'], { typos })).toBe('right');
+      }
+    }
+    // An address with letters beyond a to z is its own site, and needs them.
+    expect(judge('Žinios.lt', ['žinios.lt'], { lang: 'lt' })).toBe('right');
+    expect(judge('zinios.lt', ['žinios.lt'], { lang: 'lt' })).toBe('close');
+    expect(judge('recipes.example/soup', ['recipes.example/soup'])).toBe('right');
+    expect(judge('recipes.example/soap', ['recipes.example/soup'])).toBe('close');
+    // Words are not addresses: their accents and small typos still do not matter.
+    expect(siteOf('soup recipe')).toBeNull();
+    expect(judge('vertejas', ['vertėjas'], { lang: 'lt' })).toBe('right');
   });
 });
 

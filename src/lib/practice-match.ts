@@ -2,8 +2,13 @@
  * How a "Try it" screen judges what the learner typed (docs/LESSONS.md, "Try it"). Pure and tiny:
  * the browser script and the checks share it. A typed answer counts when it matches one of the
  * accepted answers after both are normalised: case, spaces, accents and punctuation do not matter,
- * and small typos are forgiven unless the task says `typos: false` (a web address, where one wrong
- * letter opens another site).
+ * and small typos are forgiven unless the task says `typos: false`.
+ *
+ * A web address is different: one letter, or one accent, opens another site (chátgpt.com is
+ * xn--chtgpt-qta.com, not chatgpt.com). An accepted answer that is a web address counts only when
+ * the typed one opens the very same site, as the browser reads both (its host in punycode, then
+ * the path); "https://", "www." and a slash at the end still do not matter. A letter or two off is
+ * "close", never right, whatever `typos` says.
  */
 
 /**
@@ -51,8 +56,9 @@ export const typosAllowed = (answer: string) => (answer.length <= 4 ? 0 : answer
 export type Verdict = 'right' | 'close' | 'wrong';
 
 /**
- * right: one of `accept` after normalising (with small typos, unless `typos` is false).
- * close: not right, but a letter or two away (worth saying "almost"). wrong: anything else.
+ * right: one of `accept` after normalising (with small typos, unless `typos` is false); for an
+ * accepted web address, the very same site (siteOf). close: not right, but a letter or two away
+ * (worth saying "almost"). wrong: anything else.
  */
 export function judge(typed: string, accept: readonly string[], options: { typos?: boolean; lang?: string } = {}): Verdict {
   const text = normalise(typed, options.lang);
@@ -60,6 +66,17 @@ export function judge(typed: string, accept: readonly string[], options: { typos
   let best = Number.POSITIVE_INFINITY;
   let allowed = 0;
   for (const answer of accept) {
+    const site = siteOf(answer);
+    if (site !== null) {
+      if (siteOf(typed) === site) return 'right';
+      // Another site: how far off it is, accents kept (á is not a), so a look-alike is "close".
+      const d = Math.max(1, distance(asTyped(typed, options.lang), asTyped(answer, options.lang)));
+      if (d < best) {
+        best = d;
+        allowed = 0;
+      }
+      continue;
+    }
     const a = normalise(answer, options.lang);
     const d = distance(text, a);
     if (d < best) {
@@ -69,4 +86,40 @@ export function judge(typed: string, accept: readonly string[], options: { typos
   }
   if (best <= allowed) return 'right';
   return best <= allowed + 2 ? 'close' : 'wrong';
+}
+
+/** A web address as people type it: a host with a dot and a last part of letters (gmail.com, žinios.lt), maybe a path. */
+const ADDRESS = /^(?:https?:\/\/)?(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+\p{L}{2,}(?:[/?#]\S*)?$/iu;
+
+/**
+ * The site a web address opens, as the browser reads it: the host in punycode (chátgpt.com →
+ * xn--chtgpt-qta.com) without "www.", then the path without a slash at the end, in small letters.
+ * null when the text is no web address (words, or an address with spaces in it).
+ */
+export function siteOf(text: string): string | null {
+  const s = text.trim().replace(/\.+$/u, '');
+  if (!ADDRESS.test(s)) return null;
+  try {
+    // \/{2}, not two escaped slashes: check-dist would read the built "//i.test" as an outside address.
+    const url = new URL(/^https?:\/{2}/i.test(s) ? s : `https://${s}`);
+    const rest = `${url.pathname.replace(/\/+$/u, '')}${url.search}${url.hash}`.toLowerCase();
+    return `${url.hostname.replace(/^www\./, '')}${rest}`;
+  } catch {
+    return null;
+  }
+}
+
+/** Small letters, without "https://", "www." and end marks, but with every accent: for how far off an address is. */
+function asTyped(text: string, lang?: string): string {
+  let s = text.normalize('NFC');
+  try {
+    s = s.toLocaleLowerCase(lang);
+  } catch {
+    s = s.toLowerCase();
+  }
+  return s
+    .trim()
+    .replace(/^(https?:\/\/)?(www\.)?/, '')
+    .replace(/[\s.]+$/u, '')
+    .replace(/\/+$/u, '');
 }

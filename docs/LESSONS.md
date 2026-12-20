@@ -696,7 +696,7 @@ try:
     - do: type
       target: address           # a field: it shows what is typed
       accept: [soup recipe, recipe for soup]   # what counts; case, accents, spaces don't matter
-      typos: true               # false for a web address: one wrong letter opens another site
+      typos: true               # false: no typo forgiven; a web address never forgives a letter or accent
       ask: Type **soup recipe**, then press Enter.
       feedback: { right: The results appear., again: …, hint: …, close: … }  # close: a letter or two off
     - do: tap

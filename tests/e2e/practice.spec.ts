@@ -6,6 +6,7 @@
  */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { siteOf } from '../../src/lib/practice-match';
 import { scrollsSideways, t } from './helpers';
 import {
   cutOff,
@@ -152,7 +153,9 @@ for (const path of tries) {
       }
     });
 
-    test('typing: case, accents and extra spaces do not matter; other words say so', async ({ page }) => {
+    test('typing: case, accents and extra spaces do not matter (a web address: the very same site); other words say so', async ({
+      page,
+    }) => {
       await page.goto(path);
       await ready(page);
       const tasks = await tasksOf(page);
@@ -176,11 +179,23 @@ for (const path of tries) {
         expect(await feedbackText(page)).toBe(close);
       }
 
-      // What is typed shows on the look-alike screen as it is typed.
-      await input(page).fill(`  ${answer.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase()}  `);
-      await expect(page.locator(`[data-try-screen] [data-part="${task.target[0]}"]:visible`).first()).toContainText(
-        answer.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase(),
-      );
+      // A web address with one look-alike letter (chátgpt.com) opens another site: "Almost", and the task stays.
+      const address = siteOf(answer) !== null;
+      if (address) {
+        const at = Math.max(0, answer.search(/[aeiou]/i));
+        const lookAlike = `${answer.slice(0, at + 1)}\u0301${answer.slice(at + 1)}`.normalize('NFC');
+        await input(page).fill(lookAlike);
+        await input(page).press('Enter');
+        const close = await says(page, `close-${i}`).catch(() => says(page, `again-${i}`));
+        expect(await feedbackText(page)).toBe(close);
+        await expect(page.locator('[data-try-count]')).toHaveText(t('practice.taskOf', { n: i + 1, total: tasks.length }));
+      }
+
+      // What is typed shows on the look-alike screen as it is typed. Words: without their accents
+      // (a keyboard without them); an address: as the browser takes it too (capitals, https://www.).
+      const typed = address ? `HTTPS://WWW.${answer.toUpperCase()}` : answer.normalize('NFD').replace(/\p{M}/gu, '').toUpperCase();
+      await input(page).fill(`  ${typed}  `);
+      await expect(page.locator(`[data-try-screen] [data-part="${task.target[0]}"]:visible`).first()).toContainText(typed);
       await input(page).press('Enter');
       await expect(feedback(page)).toContainText(await says(page, `right-${i}`));
     });

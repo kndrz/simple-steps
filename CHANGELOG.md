@@ -724,6 +724,12 @@ forks should read **Changed** and **Removed** before pulling).
 - Learners saved as emoji are now stored as the name of their picture (read once and written back).
 - A step picture's link was named by its whole description; now by what it does ("Show the whole
   picture"), the description is read as its description.
+- **Learner safety (outside review 2026-12-20, findings 2, 5, 8, 9).**
+  - **A look-alike address counted as right** (finding 5): lesson 5's practice took
+    **chátgpt.com** for **chatgpt.com**, but it is another site (xn--chtgpt-qta.com). An accepted
+    answer that is a web address now counts only as the very same site, as the browser reads it
+    (its host in punycode, then the path): accents and typos are never forgiven there, a letter off
+    says "Almost". Capitals, `https://`, `www.` and an end slash still do not matter.
 
 ## [0.1.0] - 2026-12-14
 

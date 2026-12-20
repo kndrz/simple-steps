@@ -234,9 +234,12 @@ export const taskSchema = z.discriminatedUnion('do', [
     do: z.literal('type'),
     /** The field on the screen that shows what is typed (the address bar, the search box). */
     target: slug,
-    /** Answers that count; case, accents, spaces and small typos do not matter (src/lib/practice-match.ts). */
+    /**
+     * Answers that count; case, accents, spaces and small typos do not matter (src/lib/practice-match.ts).
+     * A web address counts only as the very same site: no accent or typo is forgiven there.
+     */
     accept: z.array(text).min(1),
-    /** false: no typo is forgiven (a web address: one wrong letter opens another site). */
+    /** false: no typo is forgiven in words either (a web address never forgives one). */
     typos: z.boolean().default(true),
     ...taskBase,
   }),

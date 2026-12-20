@@ -157,7 +157,8 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
 - **`src/lib/practice.ts`** is the model of `practice.yaml`: the look-alike screens (browser,
   search, app-store, phone-home, settings) with their parts, fields and states, the tasks (press,
   type, choose) and the "Check yourself" questions. **`src/lib/practice-match.ts`** (pure) judges a
-  typed answer: case, accents, spaces and small typos do not matter. `src/components/TryIt.astro`
+  typed answer: case, accents, spaces and small typos do not matter, except in a web address, which
+  counts only as the very same site (its host in punycode: chátgpt.com is not chatgpt.com). `src/components/TryIt.astro`
   and `src/components/practice/` build the screen with every state and every answer in the page;
   **`src/scripts/try-it.ts`** only shows and hides them (no HTML from strings, nothing stored).
 - **`src/lib/i18n.ts`** looks up UI strings with fallback; **`src/lib/template.ts`** is the tiny
