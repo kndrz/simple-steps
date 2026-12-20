@@ -58,15 +58,15 @@ steps:
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Next to the text field, press the plus sign (**+**) (1), then **Photos** (2). Choose the photo you have just taken.
+      Next to the text field, press the plus sign (**+**) (1), then **Photos** (2). On an iPhone: **Photo Library** (3). Choose the photo you have just taken.
 
       On a computer? On your phone, open this website, then this lesson and step 2.
     image:
       src: media/shared/chatgpt/phone-plus.svg
-      alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the second line of its menu, with a picture.'
-      marked: [+, Photos]
+      alt: 'Two phones with ChatGPT, chatgpt.com at the top. Left: 1 is the plus sign by the text field, 2 the second line of its menu, a picture. Right, the iPhone menu: 3 is its first line, a picture.'
+      marked: [+, Photos, Photo Library]
     tip: |
-      In a phone's browser you can add a photo without an account. You have not taken the photo yet? Press **Camera** instead of **Photos**.
+      In a phone's browser you can add a photo without an account. You have not taken the photo yet? Press **Camera** instead of **Photos** (iPhone: **Take Photo**).
 
       There is no need to send AI your passwords or card PINs.
   - title: Ask what the letter wants

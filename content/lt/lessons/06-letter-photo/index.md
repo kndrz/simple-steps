@@ -62,15 +62,15 @@ steps:
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Šalia teksto laukelio paspauskite pliuso ženklą (**+**) (1), tada **Nuotraukos** (2). Pasirinkite ką tik padarytą nuotrauką.
+      Paspauskite pliusą (**+**) (1), tada **Nuotraukos** (2). „iPhone“ telefone – **Nuotraukų biblioteka** (3). Pasirinkite ką tik padarytą nuotrauką.
 
       Kompiuteryje? Telefone atsidarykite šią svetainę, šią pamoką ir 2 žingsnį.
     image:
       src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – antroji meniu eilutė su paveikslėliu.'
-      marked: [+, Nuotraukos]
+      alt: 'Du telefonai su „ChatGPT“, viršuje – chatgpt.com. Kairėje: 1 – pliusas prie teksto laukelio, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje – „iPhone“ meniu: 3 – pirmoji eilutė su paveikslėliu.'
+      marked: [+, Nuotraukos, Nuotraukų biblioteka]
     tip: |
-      Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. Nuotraukos dar nepadarėte? Vietoj **Nuotraukos** paspauskite **Kamera**.
+      Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. Nuotraukos dar nepadarėte? Vietoj **Nuotraukos** paspauskite **Kamera** („iPhone“ – **Fotografuoti**).
 
       Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
   - title: Paklauskite, ko iš jūsų norima

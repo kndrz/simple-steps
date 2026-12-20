@@ -61,15 +61,15 @@ steps:
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Next to the text field, press the plus sign **+** (1), then **Camera** (2). If your phone asks to use the camera, allow it.
+      Next to the text field, press the plus sign **+** (1), then **Camera** (2). On an iPhone: **Take Photo** (3). If your phone asks to use the camera, allow it.
 
       On a computer? Continue this lesson on your phone.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
-      alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the first line of its menu, with a camera.'
-      marked: [+, Camera]
+      alt: 'Two phones with ChatGPT, chatgpt.com at the top. Left: 1 is the plus sign by the text field, 2 the first line of its menu, a camera. Right, the iPhone menu: 3 is its second line, a camera.'
+      marked: [+, Camera, Take Photo]
     tip: |
-      You already have a photo? Press **Photos** instead of **Camera**. In a phone's browser you can add a photo without an account, but only a few a day for free.
+      You already have a photo? Press **Photos** instead of **Camera** (iPhone: **Photo Library**). In a phone's browser you can add a photo without an account, but only a few a day for free.
 
       On a computer? To find your place on the phone, open this website there the way you opened it here. Press **Lessons**, open this lesson and go on to step 2.
   - title: Take the photo

@@ -63,15 +63,15 @@ steps:
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Šalia teksto laukelio paspauskite pliuso ženklą **+** (1), tada **Kamera** (2). Jei telefonas paklaus, ar leisti naudotis kamera, leiskite.
+      Šalia teksto laukelio paspauskite pliuso ženklą **+** (1), tada **Kamera** (2). „iPhone“ telefone – **Fotografuoti** (3). Jei telefonas paklaus, ar leisti naudotis kamera, leiskite.
 
       Kompiuteryje? Šią pamoką tęskite telefone.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
-      alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – pirmoji meniu eilutė su fotoaparatu.'
-      marked: [+, Kamera]
+      alt: 'Du telefonai su „ChatGPT“, viršuje – chatgpt.com. Kairėje: 1 – pliusas prie teksto laukelio, 2 – pirmoji meniu eilutė su fotoaparatu. Dešinėje – „iPhone“ meniu: 3 – antroji eilutė su fotoaparatu.'
+      marked: [+, Kamera, Fotografuoti]
     tip: |
-      Nuotrauką jau turite? Vietoj **Kamera** paspauskite **Nuotraukos**. Telefono naršyklėje nuotrauką galima pridėti ir be paskyros, bet nemokamai – tik kelias per dieną.
+      Nuotrauką jau turite? Vietoj **Kamera** paspauskite **Nuotraukos** („iPhone“ – **Nuotraukų biblioteka**). Telefono naršyklėje nuotrauką galima pridėti ir be paskyros, bet nemokamai – tik kelias per dieną.
 
       Kompiuteryje? Savo vietą telefone rasite taip: atsidarykite šią svetainę taip pat, kaip čia. Paspauskite **Pamokos**, atverkite šią pamoką ir eikite į 2 žingsnį.
   - title: Nufotografuokite
