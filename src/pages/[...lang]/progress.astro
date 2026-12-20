@@ -97,7 +97,8 @@ const lists = [
 
     <section class="panel" aria-labelledby="other-device">
       <h2 id="other-device"><MonitorSmartphone class="icon" />{t('progress.otherDevice')}</h2>
-      <p>{t('progress.otherDeviceText')}</p>
+      <!-- Email saving off: no word of it (finding 12 of the 2026-12-20 review; tests/e2e/progress.spec.ts, scripts/sync-e2e.mjs). -->
+      <p data-other-device-text>{t('progress.otherDeviceText')}{emailLogin && ` ${t('progress.otherDeviceEmail')}`}</p>
       <p data-saved-as hidden class="status" data-kind="ok">{t('progress.savedAs')}</p>
       <div class="button-stack">
         <a class="button button-secondary" href={localeHref(lang, 'card')}><Printer class="icon" />{t('progress.print')}</a>

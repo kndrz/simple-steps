@@ -148,6 +148,16 @@ test('My progress: "Continue where you stopped" on the first screen of a phone, 
   await expect(page).toHaveURL(new RegExp(`lessons/${started.id}/2/$`));
 });
 
+// Finding 12 of the 2026-12-20 review: My progress offered email saving on a site without it.
+test('email saving off: "Continue on another device" offers the card only, not a word of email', async ({ page }) => {
+  test.skip(config.features.progressSync && config.features.emailCodeLogin, 'this site saves progress with email (sync-e2e checks it)');
+  await page.goto('progress/');
+  await expect(page.locator('[data-other-device-text]')).toHaveText(t('progress.otherDeviceText'));
+  await expect(page.getByText(t('progress.otherDeviceEmail'))).toHaveCount(0);
+  await expect(page.locator('[data-save-link]')).toHaveCount(0);
+  await expect(page.locator('[data-saved-as]')).toBeHidden();
+});
+
 /** The file "Download my data" gives. */
 async function downloadMyData(page: import('@playwright/test').Page) {
   await page.goto(`progress/`);

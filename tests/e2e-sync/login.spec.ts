@@ -9,6 +9,8 @@ test('code login: device progress goes into the account; the email is plain and 
   await page.goto(`${lesson0}1/`);
   await page.goto(`${lesson0}2/`);
   await page.goto(`progress/`);
+  // Email saving on: the offer says so (off, it says nothing of email: tests/e2e/progress.spec.ts).
+  await expect(page.locator('[data-other-device-text]')).toHaveText(`${t('progress.otherDeviceText')} ${t('progress.otherDeviceEmail')}`);
   await page.getByRole('link', { name: t('progress.save') }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('save.title'));
 
