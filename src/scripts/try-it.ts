@@ -176,17 +176,16 @@ function setUp(root: HTMLElement) {
    * none waits half under them, where a finger meant for it would press Next (axe, target-size).
    * Only their look: nothing moves, they can still be pressed and reached with Tab. They are back
    * as soon as the page scrolls or a key of the practice gets the focus, or with the next task.
-   * What the task asks to press stays when its top 48px show (on the first iPhone SE it may only
-   * start above the keys); a mere strip of it waits unseen too (the come-back card open above it).
+   * What the task asks to press is whole above the keys (fitTarget); only while the come-back card
+   * is open above it may it wait unseen too, until the card is closed and it fits.
    */
-  function hideUnderKeys(target: HTMLElement | undefined) {
+  function hideUnderKeys() {
     const nav = document.querySelector<HTMLElement>('.player-nav');
     if (!nav) return;
     const keys = nav.getBoundingClientRect();
     const under = parts().filter((part) => {
       const r = part.getBoundingClientRect();
-      const starts = part === target && r.top + Math.min(START, r.height) <= keys.top;
-      return !starts && r.height > 0 && r.bottom > keys.top && r.top < keys.bottom;
+      return r.height > 0 && r.bottom > keys.top && r.top < keys.bottom;
     });
     if (!under.length) return;
     for (const part of under) part.classList.add('is-out');
@@ -207,6 +206,7 @@ function setUp(root: HTMLElement) {
    */
   function arrange(current: TaskData | undefined, opening: boolean) {
     const lists = [...panel!.querySelectorAll<HTMLElement>('[data-try-options]')];
+    hintKey!.parentElement!.style.removeProperty('padding-top');
     if (screen!.nextElementSibling !== panel) screen!.after(panel!);
     hintKey!.parentElement!.before(...lists);
     const room = roomOnView();
@@ -218,18 +218,23 @@ function setUp(root: HTMLElement) {
     if (opening ? end <= room.bottom : end - ask!.getBoundingClientRect().top <= room.bottom - room.top) return;
     screen!.before(panel!);
     panel!.prepend(...lists);
+    // Room src/scripts/fit.ts gave the panel under the screen (a key cut by Back / Next) is not
+    // needed here: the answers are placed here; fit.ts measures again after a change.
+    panel!.style.removeProperty('margin-top');
   }
 
   /**
    * The page as it opened (or after a turn, or with the come-back card closed): the target whole
    * above the keys, nothing scrolled. When it still does not fit, the step's head gives way as on
    * a short phone (player.css, `.is-tight`): "Step 2 of 7" is left to the stones (screen readers
-   * still hear it), the title and the stones get smaller.
+   * still hear it), the title and the stones get smaller. Then the frame's bar goes; last
+   * (`.is-tighter`, the first iPhone SE) the lesson's name and "Task 1 of 2" are left to screen
+   * readers too and the question with its answers takes the smallest text.
    */
   function fitTarget() {
     const current = data!.tasks[task];
     const player = root.closest<HTMLElement>('.player');
-    player?.classList.remove('is-tight');
+    player?.classList.remove('is-tight', 'is-tighter');
     // A phone's one column: the screen places its own parts (the target in view, the ones under the
     // keys unseen), so src/scripts/fit.ts leaves it where it stands (is-placed) and the room it may
     // have given it below goes back.
@@ -247,8 +252,30 @@ function setUp(root: HTMLElement) {
       player.classList.add('is-tight');
       showPart(target, roomOnView().bottom, false);
       if (!fits()) showPart(target, roomOnView().bottom);
+      if (!fits()) {
+        player.classList.add('is-tighter');
+        showPart(target, roomOnView().bottom);
+      }
     }
-    if (room.phone) hideUnderKeys(target);
+    if (room.phone) {
+      clearKeysRow();
+      hideUnderKeys();
+    }
+  }
+
+  /**
+   * The answers placed above the screen (arrange): **Show me a hint** under them never waits half
+   * under Back / Next. Cut by them, it moves down whole, just below their top edge, as
+   * src/scripts/fit.ts moves a block (padding: a margin would fold into the one above it).
+   */
+  function clearKeysRow() {
+    const nav = document.querySelector<HTMLElement>('.player-nav');
+    if (!nav || screen!.previousElementSibling !== panel) return;
+    const edge = nav.getBoundingClientRect().top;
+    const key = hintKey!.getBoundingClientRect();
+    if (key.height > 0 && key.top < edge - 0.5 && key.bottom > edge + 0.5) {
+      hintKey!.parentElement!.style.setProperty('padding-top', `${Math.ceil(edge - key.top)}px`);
+    }
   }
 
   /** After the learner acted: the task's words and what it asks to press on view, the target first. */
@@ -435,8 +462,6 @@ function setUp(root: HTMLElement) {
 
 /** px kept between what is brought into view and the edges of the room (the keys, the top). */
 const AIR = 8;
-/** px of what the task asks to press that show above the keys for a finger to find it (tests/e2e/fold.spec.ts). */
-const START = 48;
 /** The phone's one column (player.css): the practice comes after the step's head, the keys at the foot. */
 const ONE_COLUMN = '(max-width: 61.99em)';
 

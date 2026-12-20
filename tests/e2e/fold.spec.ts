@@ -90,16 +90,6 @@ async function measure(page: Page, path: string) {
       return null;
     };
     const tryBlock = document.querySelector('.player-media [data-try]:not([hidden])');
-    // What the first task asks to press: on the first iPhone SE it only starts above the keys (practiceWalk).
-    const first = JSON.parse(document.querySelector('[data-try-data]')?.textContent || '{}').tasks?.[0] as
-      | { do: string; target: string[] }
-      | undefined;
-    const firstTarget = (el: Element) =>
-      first?.do === 'tap'
-        ? !!el.closest('[data-try-screen]') && first.target.includes(el.getAttribute('data-part') ?? '')
-        : first?.do === 'choose'
-          ? !!el.closest('[data-try-options="0"]')
-          : !!el.closest('form[data-try-type]');
     const keysOf = (sel: string) => [...document.querySelectorAll<HTMLElement>(`${sel} > *`)].filter((el) => el.getClientRects().length);
     /** True when the keys of a row stand side by side (every key starts above the bottom of every other). */
     const oneRow = (sel: string) => {
@@ -131,7 +121,6 @@ async function measure(page: Page, path: string) {
         .map((el) => ({
           name: `${el.tagName.toLowerCase()} "${(el.textContent ?? '').trim().slice(0, 30)}"`,
           box: box(el),
-          firstTarget: firstTarget(el),
         }))
         .filter((k) => k.box && k.box.height > 0),
       card: box(document.querySelector('[data-come-back]:not([hidden])')),
@@ -189,22 +178,18 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
     if (m.zoom && m.zoom.bottom > keys) wrong(`zoom key ends at ${m.zoom.bottom}`);
   }
   if (cut(m.tick, keys)) wrong(`tick cut in two at ${m.tick!.top}-${m.tick!.bottom}`);
-  // On a phone under 640px tall the first task's target only starts on the first screen (its top 48px).
-  const starts = (k: (typeof m.keys)[number]) => k.firstTarget && m.height < 640 && k.box!.top + Math.min(48, k.box!.height) <= keys;
-  for (const k of m.keys) if (cut(k.box, keys) && !starts(k)) wrong(`${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}`);
+  for (const k of m.keys) if (cut(k.box, keys)) wrong(`${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}`);
   return misses;
 }
 
 /**
- * A "Try it" step done as a learner does it, every task right, never scrolling by hand (review
- * 2026-12-20: at 360 × 740 lesson 1's **Create account** and lesson 4's answers were under the
- * keys). Before each press, what the task asks to press is whole above Back / Next, inside the
- * screen, and is what a finger on its middle hits: the part of the screen (one of them, when any
- * is right), our field and its Enter key, every answer of a question. The first task as the step
- * opens (with the come-back card: once "Got it" closed it), the next ones where the site brought
- * them. On a phone under 640px tall (the first iPhone SE) the first task's target only starts on
- * the first screen, its top 48px above the keys: the title, the task and the screen's bar take
- * the rest (docs/DESIGN.md, "Try it").
+ * A "Try it" step done as a learner does it, never scrolling by hand (review 2026-12-20: at
+ * 360 × 740 lesson 1's **Create account** and lesson 4's answers were under the keys; at 320 × 568
+ * lesson 3's right answer was). Before each press, what the task asks to press is whole above
+ * Back / Next, inside the screen, and is what a finger on its middle hits: the part of the screen
+ * (one of them, when any is right), our field and its Enter key, every answer of a question. The
+ * first task as the step opens (with the come-back card: once "Got it" closed it), the next ones
+ * where the site brought them.
  */
 async function practiceWalk(page: Page, path: string, card: boolean): Promise<string[]> {
   await page.goto(path);
@@ -213,63 +198,57 @@ async function practiceWalk(page: Page, path: string, card: boolean): Promise<st
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
   });
   if (card) await page.locator('[data-come-back-close]').click();
-  const short = (page.viewportSize()?.height ?? 0) < 640;
   const tasks = JSON.parse((await page.locator('[data-try-data]').textContent()) ?? '{}').tasks as {
     do: 'tap' | 'type' | 'choose';
     target: string[];
     accept: string[];
   }[];
   const misses: string[] = [];
+  const frame = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
   for (const [i, task] of tasks.entries()) {
-    const startOnly = short && i === 0;
-    const miss = await page.evaluate(
-      ({ task, startOnly }) => {
-        const shown = (el: Element) => el.getClientRects().length > 0 && !el.closest('[hidden]');
-        const nav = document.querySelector('.player-nav')!.getBoundingClientRect();
-        const keys = Math.min(nav.top, window.innerHeight);
-        const of = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].filter(shown);
-        const groups =
-          task.do === 'tap'
-            ? [task.target.flatMap((id) => of(`[data-try-screen] [data-part="${CSS.escape(id)}"]`))] // any one of them
-            : task.do === 'type'
-              ? of('form[data-try-type] :is(input, button)').map((el) => [el]) // each
-              : of('[data-try-options]:not([hidden]) button').map((el) => [el]);
-        /** What is wrong with one thing to press: under the keys, cut off by the screen, or covered. */
-        const problem = (el: HTMLElement) => {
-          const r = el.getBoundingClientRect();
-          const name = (el.dataset.part ?? el.textContent?.trim().slice(0, 24)) || el.tagName.toLowerCase();
-          const bottom = startOnly ? r.top + Math.min(48, r.height) : r.bottom;
-          const at = `${Math.round(r.top)}-${Math.round(r.bottom)} (keys at ${Math.round(keys)})`;
-          if (r.top < 0 || bottom > keys + 0.5) return `"${name}" at ${at}`;
-          // Inside the frame and the page that show it, when they are scrolled (a window around the part).
-          for (let box = el.parentElement; box && !box.matches('[data-try]'); box = box.parentElement) {
-            if (getComputedStyle(box).overflowY === 'visible') continue;
-            const c = box.getBoundingClientRect();
-            if (r.top < c.top + box.clientTop - 0.5 || r.bottom > c.bottom + 0.5) return `"${name}" is cut off by ${box.className}`;
-          }
-          const y = startOnly ? r.top + Math.min(24, r.height / 2) : r.top + r.height / 2;
-          const hit = document.elementFromPoint(r.left + r.width / 2, y);
-          return hit && el.contains(hit) ? '' : `"${name}" is under ${hit?.className || hit?.tagName}`;
-        };
-        if (!groups.length || groups.some((g) => !g.length)) return 'nothing to press on view';
-        // The first iPhone SE's first screen: the start of the first of them.
-        if (startOnly) return problem(groups[0]![0]!);
-        return groups
-          .map((g) => g.map(problem))
-          .filter((problems) => problems.every(Boolean))
-          .map((problems) => problems[0])
-          .join('; ');
-      },
-      { task, startOnly },
-    );
-    if (miss) misses.push(`${path}: task ${i + 1} (${task.do}): ${miss}${card ? ' [after Got it]' : ''}`);
+    const miss = await page.evaluate((task) => {
+      const shown = (el: Element) => el.getClientRects().length > 0 && !el.closest('[hidden]');
+      const nav = document.querySelector('.player-nav')!.getBoundingClientRect();
+      const keys = Math.min(nav.top, window.innerHeight);
+      const of = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].filter(shown);
+      const groups =
+        task.do === 'tap'
+          ? [task.target.flatMap((id) => of(`[data-try-screen] [data-part="${CSS.escape(id)}"]`))] // any one of them
+          : task.do === 'type'
+            ? of('form[data-try-type] :is(input, button)').map((el) => [el]) // each
+            : of('[data-try-options]:not([hidden]) button').map((el) => [el]);
+      /** What is wrong with one thing to press: under the keys, cut off by the screen, or covered. */
+      const problem = (el: HTMLElement) => {
+        const r = el.getBoundingClientRect();
+        const name = (el.dataset.part ?? el.textContent?.trim().slice(0, 24)) || el.tagName.toLowerCase();
+        const at = `${Math.round(r.top)}-${Math.round(r.bottom)} (keys at ${Math.round(keys)})`;
+        if (r.top < 0 || r.bottom > keys + 0.5) return `"${name}" at ${at}`;
+        // Inside the frame and the page that show it, when they are scrolled (a window around the part).
+        for (let box = el.parentElement; box && !box.matches('[data-try]'); box = box.parentElement) {
+          if (getComputedStyle(box).overflowY === 'visible') continue;
+          const c = box.getBoundingClientRect();
+          if (r.top < c.top + box.clientTop - 0.5 || r.bottom > c.bottom + 0.5) return `"${name}" is cut off by ${box.className}`;
+        }
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return hit && el.contains(hit) ? '' : `"${name}" is under ${hit?.className || hit?.tagName}`;
+      };
+      if (!groups.length || groups.some((g) => !g.length)) return 'nothing to press on view';
+      return groups
+        .map((g) => g.map(problem))
+        .filter((problems) => problems.every(Boolean))
+        .map((problems) => problems[0])
+        .join('; ');
+    }, task);
+    const where = `${path}: task ${i + 1} (${task.do})`;
+    const after = card ? ' [after Got it]' : '';
+    if (miss) misses.push(`${where}: ${miss}${after}`);
     // Press it, as the learner does.
     if (task.do === 'tap') await page.locator(`[data-try-screen] [data-part="${task.target[0]}"]:visible`).first().click();
     else if (task.do === 'type') {
       await page.locator('#try-input').fill(task.accept[0]!);
       await page.locator('#try-input').press('Enter');
     } else await page.locator('[data-try-options]:not([hidden]) [data-right]').click();
-    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
+    await frame();
   }
   return misses;
 }

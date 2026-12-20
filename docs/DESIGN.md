@@ -615,11 +615,15 @@ account** and lesson 4's answers were under the keys; `src/scripts/try-it.ts`, a
 - **Nothing half under the keys**: as the step opens, the parts of the screen under Back / Next
   are not shown (only their look; nothing moves, they can still be pressed and reached with Tab)
   until the page scrolls or the focus comes into the practice, so a finger meant for one never
-  lands on Next. What the task asks to press always shows.
-- **The first task, as the step opens**: still nothing scrolled. When it does not fit, the head
-  gives way as on a short phone ("Step 2 of 7" left to the stones, a smaller title) and the
-  question with its answers closes up. On a phone under 640px tall (the first iPhone SE) the first
-  task's target only starts on the first screen.
+  lands on Next. What the task asks to press always shows whole above them (only with the
+  come-back card open over it may it wait unseen, until **Got it**). **Show me a hint** under
+  answers placed above the screen moves down whole, just below the keys.
+- **The first task, as the step opens**: still nothing scrolled, on every phone from the first
+  iPhone SE (320 × 568) up. When it does not fit, the head gives way as on a short phone ("Step 2
+  of 7" left to the stones, a smaller title) and the question with its answers closes up, then the
+  frame's bar goes; last, the lesson's name and "Task 1 of 2" are left to screen readers and the
+  question and its answers take the smallest text (20px), the answers as 56px keys (review: lesson
+  3's answers on the first iPhone SE).
 - **Each next task**: the page scrolls as little as needed to show its words and what it asks to
   press (our field with its **Enter** key, for typing), the target first when both do not fit.
 

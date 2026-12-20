@@ -748,8 +748,10 @@ forks should read **Changed** and **Removed** before pulling).
     still does not fit makes the step's head close up as on a short phone, and as the step opens
     no part of the screen waits half under the keys (not shown until the page scrolls).
     `tests/e2e/fold.spec.ts` presses every task of every Try it, on five phones, in every language
-    and the 40%-longer one, checking first that the target is whole and on top (on the 568px phone
-    the first task's target only has to start on the first screen).
+    and the 40%-longer one, checking first that the target is whole and on top. On the first
+    iPhone SE (second review, finding 5: lesson 3's right answer was behind the keys) the head
+    gives way further when the first task still does not fit: the lesson's name and "Task 1 of 2"
+    are left to screen readers, the question and its answers take the smallest text (20px).
   - **iPhone Chrome got Safari's way back** (finding 9): the line under the Open key, both ways in
     the "Help" fold, "If you opened another app" and **Show me how** now follow the browser (read
     from its name for itself): Chrome, Firefox and Edge on an iPhone press the square with a number
