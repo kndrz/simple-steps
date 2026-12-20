@@ -42,7 +42,7 @@
 # paragraph of the introduction to say so.
 id: 18-claude
 status: published
-translatedFrom: {lang: lt, source: "865ffb198f3a"}
+translatedFrom: {lang: lt, source: "6ee17d78f774"}
 countryChecked: [step 3 warning]
 unverified: the words on the sign-up buttons come from Anthropic's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 18
@@ -90,14 +90,14 @@ steps:
     kind: do
     away: notice
     text: |
-      Type your email address and press the dark button under it. In your mail, open the email with the login link and press the link.
+      Type your email address (1) and press **Continue with email** (2). In your mail, open the email with the login link and press the link.
 
       Then type your mobile number and the code that comes by text message. Press **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
-      alt: The Claude sign-in page. The button for an account you already have and, under it, the field for an email address are circled together.
+      alt: The Claude sign-in page. 1 marks the field for an email address, 2 the dark button under it. The Google button above them is not marked.
     tip: |
-      The dark button says **Continue with email**. The email's subject is “Secure link to log in to Claude.ai”. Have a Google account? You can press **Continue with Google** instead. Opened the email on another device? The link shows a code: type it where you are signing up.
+      The email's subject is “Secure link to log in to Claude.ai”. Have a Google account? You can press **Continue with Google** instead. Opened the email on another device? The link shows a code: type it where you are signing up.
 
       Text message code (six digits) on this phone? Read it in the notification at the top of the screen, without opening the message. The account is free, but you must be 18 or older. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it.
     warning: The number cannot be changed later, so use your own.

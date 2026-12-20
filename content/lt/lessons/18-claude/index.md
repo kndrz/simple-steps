@@ -85,14 +85,14 @@ steps:
     kind: do
     away: notice
     text: |
-      Įrašykite el. pašto adresą ir paspauskite tamsų mygtuką po juo. Pašte atidarykite laišką su prisijungimo nuoroda ir paspauskite ją.
+      Įrašykite el. pašto adresą (1) ir paspauskite **Continue with email** (2). Pašte atidarykite laišką su prisijungimo nuoroda ir paspauskite ją.
 
       Tada įrašykite mobiliojo telefono numerį ir SMS žinute gautą kodą. Paspauskite **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
-      alt: „Claude“ prisijungimo puslapis. Kartu apibrėžti mygtukas jau turimai paskyrai ir po juo esantis laukelis el. pašto adresui.
+      alt: „Claude“ prisijungimo puslapis. 1 žymi laukelį el. pašto adresui, 2 – tamsų mygtuką po juo. Mygtukas „Google“ paskyrai virš jų nepažymėtas.
     tip: |
-      Tamsus mygtukas vadinasi **Continue with email**, laiško tema – „Secure link to log in to Claude.ai“. Turite „Google“ paskyrą? Vietoj el. pašto galite paspausti **Continue with Google**. Laišką atidarėte kitame įrenginyje? Nuoroda parodys kodą: įrašykite jį ten, kur registruojatės.
+      Laiško tema – „Secure link to log in to Claude.ai“. Turite „Google“ paskyrą? Vietoj el. pašto galite paspausti **Continue with Google**. Laišką atidarėte kitame įrenginyje? Nuoroda parodys kodą: įrašykite jį ten, kur registruojatės.
 
       SMS kodas (šeši skaitmenys) atėjo į šį telefoną? Perskaitykite jį pranešime ekrano viršuje, žinutės neatidarę. Paskyra nemokama, bet turite būti bent 18 metų. Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia.
     warning: 'Numerio vėliau pakeisti negalima: nurodykite savo.'
