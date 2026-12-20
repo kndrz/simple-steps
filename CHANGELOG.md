@@ -17,15 +17,21 @@ forks should read **Changed** and **Removed** before pulling).
   its pictures in: a lesson not translated yet shows the English pictures, checked against the
   English pages, not the copies `new-locale` left in `public/media/es/`. Its fingerprint of home
   now covers the header's words and the featured lesson too, and leaves out the base path. The fork
-  test runs both checks on the Spanish fork. Forks: nothing to do; a fork that turns on saving
+  test runs both checks on the Spanish fork. The build publishes only the pictures a page shows
+  (lesson 2's stay out while saving is off; `check-dist` fails on one left in), and the check finds
+  the copies of a picture with the name by their bytes; a two-character site name (學習) counts too.
+  Forks: nothing to do; a fork that turns on saving
   progress retakes lesson 2's pictures (`npm run capture -- --lesson 02-save-progress --lang <code>`).
 - **Any language, any alphabet (review 2026-12-20, finding 16).** One rule for language codes
   (`src/lib/locale-code.ts`, BCP 47 in its standard form) in the config, the lesson stamps, setup and
-  every tool: `es-419`, `zh-Hant` and `sr-Latn` work, `pt-br` is refused with "written pt-BR". The
+  every tool: `es-419`, `zh-Hant`, `sr-Latn` and variants (`de-CH-1996`) work, `pt-br` is refused
+  with "written pt-BR". `npm run setup` gives a site name without Latin letters (Απλά Βήματα) an id
+  from its address, never upstream's (which kept upstream's names and `allowUnverified`). The
   card's word code keeps words in any alphabet on both ends (Greek, Cyrillic, Korean, Hindi …; before,
   a Greek code came out as nothing): a new backend migration lets the server keep such codes.
   `content/<lang>/words.txt` may be in any alphabet (small letters; 1 to 10 characters in a script
-  without capitals). A unit test makes a Greek fork from the English template. Forks with a backend:
+  without capitals). A unit test makes a Greek fork from the English template; a browser test saves
+  and restores a Greek word code through PocketBase. Forks with a backend:
   rebuild and restart it with the site.
 - **Both ways between the tabs (review round 6).** The learner reads a step here and does it on
   the site, so every step that goes on in the tab the Open key opened now starts with both ways,
@@ -388,14 +394,18 @@ forks should read **Changed** and **Removed** before pulling).
 - **The privacy notice says how long the host keeps its logs, or by which criteria (review
   2026-12-20, finding 15).** GitHub Pages logs visitors' IP addresses for security and names no
   period; the notice (lt, en) now gives its criteria (security, legal obligations, disputes, GDPR
-  Art. 13(2)(a)). `docs/LEGAL-CHECKLIST.md` and `docs/ROPA.md` name the host the site really has
-  (GitHub Pages, USA, EU-U.S. Data Privacy Framework) with GitHub's own words and links, instead of
-  an EU host with 90-day logs. Forks: with `logRetentionDays: 0`, check that your host's notice
-  gives such criteria; translate the new "How long" sentence.
+  Art. 13(2)(a)), from the new `legal.hostingProvider.logRetention` (the host's own words, one
+  sentence per language of the site), never another host's. `docs/LEGAL-CHECKLIST.md` and
+  `docs/ROPA.md` name the host the site really has (GitHub Pages, USA, EU-U.S. Data Privacy
+  Framework) with GitHub's own words and links, instead of an EU host with 90-day logs. Forks: with
+  `logRetentionDays: 0`, a public build stops until `logRetention` says, in each language of the
+  site, how long your host keeps its logs as its terms put it (`npm run setup --
+  --host-log-retention "…"`); `--github-pages` brings GitHub's English sentence.
 - **README and CURRICULUM say what the site has (review 2026-12-20, finding 17).** "23 lessons
   written, 22 on the site" (lesson 2 needs `features.emailCodeLogin`), and practice (Try it, Check
-  yourself) is no longer "planned". `tests/unit/doc-numbers.test.ts` counts both with the site's
-  switches, and fails while CURRICULUM calls a part planned that lessons already have.
+  yourself) is no longer "planned". `tests/unit/doc-numbers.test.ts` counts the lessons on the site
+  with saving progress off and on (23 there), whatever the config's switches, so a site that turns
+  it on passes too, and fails while CURRICULUM calls a part planned that lessons already have.
 - **Look-and-feel round 2.** The footer stands on a band of its own (`--sunken`, under a thin
   line), so the end of the page shows at a glance. Home: the ways into the lessons in one row ("See
   all lessons" with "Where do I start?" and "Lessons by level" beside it); the links for some
