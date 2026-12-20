@@ -57,6 +57,7 @@ steps:
       src: media/en/02-save-progress/3.webp
       alt: The part “Continue on another device” of the page “My progress”. An arrow points at the button “Save my progress with my email”.
       marked: [Save my progress with my email]
+      unmarked: {Continue on another device: shown}
   - title: Type your email address
     kind: do
     text: |

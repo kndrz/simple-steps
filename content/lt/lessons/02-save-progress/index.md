@@ -55,6 +55,7 @@ steps:
       src: media/lt/02-save-progress/3.webp
       alt: Puslapio „Mano pažanga“ dalis „Tęsti kitame įrenginyje“. Rodyklė rodo į mygtuką „Išsaugoti pažangą su el. paštu“.
       marked: [Išsaugoti pažangą su el. paštu]
+      unmarked: {Tęsti kitame įrenginyje: shown}
   - title: Įrašykite savo el. pašto adresą
     kind: do
     text: |
