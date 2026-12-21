@@ -33,6 +33,14 @@ forks should read **Changed** and **Removed** before pulling).
   the copies of a picture with the name by their bytes; a two-character site name (學習) counts too.
   Forks: nothing to do; a fork that turns on saving
   progress retakes lesson 2's pictures (`npm run capture -- --lesson 02-save-progress --lang <code>`).
+- **Simple first: at most one warning per lesson (owner 2026-12-21).** A lesson gets a good result
+  quickly; safety only where an action is truly risky, as one calm line, never a step of its own
+  outside the Stay-safe lessons; no busywork ([docs/LESSONS.md](docs/LESSONS.md#simple-first),
+  [docs/DESIGN.md](docs/DESIGN.md#words)). New `lessons:check` rule `one-warning` (an error): outside
+  the Stay-safe lessons (track `safe`, recipe `stay-safe`) a learner meets at most one `warning:` in
+  a lesson, counted per device. The rubric (point 12) and the review prompt ask "Does the learner
+  need this to get the result? Is anything here fussy, fearful or busywork?". Forks: a lesson of
+  yours with more warnings fails until you keep one.
 - **Any language, any alphabet (review 2026-12-20, finding 16).** One rule for language codes
   (`src/lib/locale-code.ts`, BCP 47 in its standard form) in the config, the lesson stamps, setup and
   every tool: `es-419`, `zh-Hant`, `sr-Latn` and variants (`de-CH-1996`) work, `pt-br` is refused
@@ -424,6 +432,17 @@ forks should read **Changed** and **Removed** before pulling).
   from `scripts/python/requirements.txt` (every package pinned with its hashes, wheels only), and
   `npm run gate` runs `check:licenses` (`reuse lint`) and `check:workflows` (`zizmor`); on a bare
   machine without them they say they skipped. Dependabot proposes their updates.
+- **Every lesson simpler (owner 2026-12-21).** Lessons 6, 10, 11 and 12 no longer ask learners to
+  cover their name and numbers with slips of paper, clean a copy in a note or write out a made-up
+  letter first: the photo or the pasted text goes straight to AI, with at most one calm line in a
+  tip ("There is no need to send AI your passwords or card PINs"). Lesson 6's Try it keeps the camera
+  task only. Every published lesson was read again for what a learner does not need: repeated
+  warnings, asides and checks "just in case" are out (lt, en). Lesson 8's last step (check before
+  you order) folds into step 5, lesson 9's first (write your notes on paper) into the step that
+  types them to AI. In all: 174 steps → 168, 47 warnings → 17, Lithuanian words 13,708 → 11,912.
+  Saved progress moves with the removed steps (`src/lib/progress/moves.ts`), and a sync server
+  migration moves the server's step rows the same way; forks with a backend: restart it with the
+  site.
 - **The privacy notice says how long the host keeps its logs, or by which criteria (review
   2026-12-20, finding 15).** GitHub Pages logs visitors' IP addresses for security and names no
   period; the notice (lt, en) now gives its criteria (security, legal obligations, disputes, GDPR
@@ -756,6 +775,12 @@ forks should read **Changed** and **Removed** before pulling).
 ### Deprecated
 - `translatedFrom.rev` (a commit id) is read until 0.3.0, with a hint, and then removed. Convert it
   with `npm run migrate -- stamps` ([docs/FORKING.md](docs/FORKING.md#upgrading-a-fork-from-before-blob-id-stamps)).
+
+### Removed
+- **Rule `private-data`, `meta.coverWords` and the step marks `shares:` and `covers:`** (added
+  2026-12-20). They forced a cover-up step into every lesson that gives AI a document, which made
+  easy lessons fussy and fearful. Forks: delete `coverWords` from `locales/<lang>.json` and any
+  `shares:`/`covers:` line in your lessons (the schema now refuses them).
 
 ### Fixed
 - **Progress you can trust (outside review 2026-12-20, findings 1, 3, 4, 7, 12, 14).**
