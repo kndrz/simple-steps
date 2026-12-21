@@ -804,6 +804,15 @@ forks should read **Changed** and **Removed** before pulling).
   `shares:`/`covers:` line in your lessons (the schema now refuses them).
 
 ### Fixed
+- **An old tab no longer brings deleted progress back or gives it to another learner (recheck
+  2026-12-21, blocker).** An end page or a step left open in one tab loaded again after "Delete my
+  progress", "Add a learner" or another learner picked in a second tab, and on loading marked its
+  lesson finished or its step seen again, for whoever was learning now. Each tab now keeps a
+  ticket in its own `sessionStorage` (`<siteId>:progress:tab`: the generation of the progress and
+  the learner it last worked for). A tab whose ticket is not what is stored now, because it loaded
+  again by itself or the browser brought it back after a restart, writes nothing by itself until
+  the learner presses something on the page (`src/lib/progress/local.ts` › held). The new key is
+  on the storage allow-list (docs/SECURITY-MODEL.md) and named in the privacy notice.
 - **Progress you can trust (outside review 2026-12-20, findings 1, 3, 4, 7, 12, 14).**
   - **Two tabs** (BLOCKER): a tick in an older tab erased what a newer tab saved, and after "Delete
     my progress" in another tab it brought the deleted history back. Every change now reads the

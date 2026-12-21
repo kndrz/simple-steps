@@ -73,6 +73,14 @@ export interface ProgressStore {
   exportProfile(profileId?: string): { learner: Profile | null; progress: ProgressData };
   /** Another tab deleted progress, removed a learner or picked another one: this page shows an old state. */
   isStale(): boolean;
+  /**
+   * This tab last worked for another learner or before progress was deleted (it loaded again by
+   * itself, or the browser brought it back): the page records nothing by itself until the learner
+   * acts on it (local.ts).
+   */
+  isHeld(): boolean;
+  /** The learner acted on the page (a press, a key): the tab works for the learner of now. */
+  adopt(): void;
 }
 
 /**

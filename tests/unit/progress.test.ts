@@ -174,6 +174,77 @@ describe('two tabs on one device', () => {
     expect(storage.map.size).toBe(1);
   });
 
+  /**
+   * The 2026-12-21 recheck: an end page left open loaded again after "Delete my progress" in another
+   * tab and marked its lesson finished again; after "Add a learner" it gave the lesson to the new
+   * learner. A page that loads again by itself is held: it writes nothing until the learner acts.
+   */
+  it('a page that loads again after a deletion or a new learner writes nothing by itself until the learner acts', () => {
+    const storage = new MemoryStorage();
+    const session = { a: new MemoryStorage(), b: new MemoryStorage() };
+    const tabA = () => new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
+    const tabB = () => new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.b);
+    const a = tabA();
+    a.markStepSeen('14-ai', 1);
+    a.markLessonFinished('14-ai'); // the end page, left open
+    expect(a.isHeld()).toBe(false);
+    const b = tabB();
+    b.reset(); // "Delete my progress" in the other tab
+    const reloaded = tabA(); // the old tab loads again by itself
+    expect(reloaded.isHeld()).toBe(true);
+    reloaded.markLessonFinished('14-ai');
+    reloaded.markStepSeen('14-ai', 3);
+    expect(tabB().get().lessons).toEqual({});
+    // A learner added and picked in the other tab: the old tab, loaded again, gives them nothing.
+    const ona = b.createProfile('Ona');
+    b.setActiveProfile(ona.id);
+    const again = tabA();
+    expect(again.isHeld()).toBe(true);
+    again.markLessonFinished('14-ai');
+    again.markStepSeen('14-ai', 2);
+    expect(tabB().activeProfile().label).toBe('Ona');
+    expect(tabB().exportProfile().progress.lessons).toEqual({});
+    for (const p of tabB().listProfiles()) expect(tabB().get(p.id).lessons).toEqual({});
+    // The learner acts on the page: from then on the tab records as usual.
+    again.adopt();
+    expect(again.isHeld()).toBe(false);
+    again.markStepSeen('14-ai', 2);
+    expect(tabB().get().lessons['14-ai']?.seenSteps).toEqual([2]);
+  });
+
+  it('a tick is the learner acting; a new tab and the tab that deleted record as usual', () => {
+    const storage = new MemoryStorage();
+    const session = { a: new MemoryStorage(), b: new MemoryStorage() };
+    const a = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
+    a.markStepSeen('05-ai', 1);
+    const b = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.b);
+    b.reset();
+    b.markStepSeen('05-ai', 4); // the tab that deleted goes on
+    const reloaded = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
+    reloaded.setStepDone('05-ai', 2, true); // ticked by the learner: written, and the tab records again
+    expect(reloaded.isHeld()).toBe(false);
+    reloaded.markStepSeen('05-ai', 2);
+    const fresh = new LocalProgressStore('site', storage, '🙂', clock, () => {}, new MemoryStorage()); // a new tab
+    expect(fresh.isHeld()).toBe(false);
+    fresh.markStepSeen('05-ai', 5);
+    expect(fresh.get().lessons['05-ai']).toMatchObject({ seenSteps: [2, 4, 5], doneSteps: [2] });
+  });
+
+  it('after the last learner is removed, an old tab loaded again writes nothing until the learner acts', () => {
+    const storage = new MemoryStorage();
+    const session = { a: new MemoryStorage(), b: new MemoryStorage() };
+    const a = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
+    a.markLessonFinished('14-ai');
+    const b = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.b);
+    b.deleteProfile(b.activeProfile().id);
+    const reloaded = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
+    reloaded.markLessonFinished('14-ai');
+    expect(storage.map.size).toBe(0);
+    reloaded.adopt();
+    reloaded.markStepSeen('14-ai', 1);
+    expect(storage.map.size).toBe(1);
+  });
+
   it('adds a card or the account to what is stored now, never over it', () => {
     const { a, b, again } = tabs();
     b.setStepDone('01-email', 2, true);

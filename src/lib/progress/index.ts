@@ -26,9 +26,9 @@ export function clientSettings(): ClientSettings {
   return JSON.parse(el?.textContent || '{}') as ClientSettings;
 }
 
-function safeLocalStorage(): Storage | null {
+function safeStorage(kind: 'localStorage' | 'sessionStorage'): Storage | null {
   try {
-    const s = window.localStorage;
+    const s = window[kind];
     const probe = '__probe__';
     s.setItem(probe, probe);
     s.removeItem(probe);
@@ -37,6 +37,7 @@ function safeLocalStorage(): Storage | null {
     return null;
   }
 }
+const safeLocalStorage = () => safeStorage('localStorage');
 
 let store: ProgressStore | null = null;
 const repaints: (() => void)[] = [];
@@ -61,11 +62,22 @@ if (typeof window !== 'undefined') {
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) refresh();
   });
+  // The learner acts on the page: a tab that loaded again by itself records from now on
+  // (local.ts › adopt; before it, the visit of a step and the end of a lesson are not written).
+  for (const type of ['pointerdown', 'keydown'] as const)
+    window.addEventListener(type, () => store?.adopt(), { capture: true, passive: true });
 }
 
 /** The progress on this device. Every read and change goes to the storage, so other tabs count. */
 export function progressStore(): ProgressStore {
-  store ??= new LocalProgressStore(clientSettings().siteId, safeLocalStorage(), undefined, undefined, () => location.reload());
+  store ??= new LocalProgressStore(
+    clientSettings().siteId,
+    safeLocalStorage(),
+    undefined,
+    undefined,
+    () => location.reload(),
+    safeStorage('sessionStorage'),
+  );
   return store;
 }
 

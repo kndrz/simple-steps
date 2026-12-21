@@ -3,7 +3,7 @@
  * Runs on any fork's build (texts come from the default locale's strings).
  */
 import { expect, test } from '@playwright/test';
-import { config, guideStepsToDo, root, t } from './helpers';
+import { config, finishGuide, guideStepsToDo, root, t } from './helpers';
 
 const lesson = `lessons/00-how-to-use/`;
 const key = `${config.siteId}:progress:v1`;
@@ -239,12 +239,64 @@ test('two tabs: after "Delete my progress" in one, the other shows the truth and
   await expect(other.getByRole('status')).toHaveText(t('progress.deletedDevice'));
   // The older tab loads again by itself (the browser tells it about the change).
   await expect.poll(() => page.evaluate(() => 'notReloaded' in window)).toBe(false);
+  await page.waitForLoadState('load');
+  expect(await deviceProgress(page)).toEqual({}); // loaded again by itself: it recorded nothing
   await page.getByRole('checkbox', { name: t('player.didIt') }).check();
   const now = await deviceProgress(page);
   expect(Object.keys(now)).toEqual(['00-how-to-use']);
   expect(now['00-how-to-use'].finishedAt).toBeUndefined();
-  expect(now['00-how-to-use'].seenSteps).toHaveLength(1); // only the step open now
+  expect(now['00-how-to-use'].seenSteps).toEqual([]); // not even the step open now: the learner did not open it again
   expect(now['00-how-to-use'].doneSteps).toHaveLength(1); // only the tick made now
+});
+
+/**
+ * The 2026-12-21 recheck: an end page left open loaded again after "Delete my progress" in another
+ * tab and marked its lesson finished again; after "Add a learner" the new learner had a finished
+ * lesson, and a step left open put its visit in their download. A page that loads again by itself
+ * writes nothing until the learner acts on it (src/lib/progress/local.ts › held).
+ */
+test('two tabs: an end page and a step left open bring nothing back after Delete, and give a new learner nothing', async ({
+  context,
+  page,
+}) => {
+  await finishGuide(page); // finished; its end page stays open
+  const step = await context.newPage();
+  await step.goto(`${lesson}2/`); // and a step, in another old tab
+  const old = [page, step];
+  /** Waits until every old tab has loaded again by itself (the browser tells it about the change) and run its scripts. */
+  const watch = async () => {
+    for (const p of old) await p.evaluate(() => Object.assign(window, { notReloaded: true }));
+    return async () => {
+      for (const p of old) {
+        await expect.poll(() => p.evaluate(() => 'notReloaded' in window).catch(() => true)).toBe(false);
+        await p.waitForLoadState('load');
+      }
+    };
+  };
+
+  const other = await context.newPage();
+  await other.goto('progress/');
+  const lessons = await other.locator('[data-lesson-id]').count();
+  let reloaded = await watch();
+  await other.getByRole('button', { name: t('progress.deleteDevice') }).click();
+  await other.getByRole('button', { name: t('progress.deleteDeviceYes') }).click();
+  await expect(other.getByRole('status')).toHaveText(t('progress.deletedDevice'));
+  await reloaded();
+  expect(await deviceProgress(other)).toEqual({});
+
+  reloaded = await watch();
+  await other.goto('who/');
+  await other.getByRole('button', { name: t('who.add') }).click();
+  await other.getByLabel(t('who.nameLabel')).fill('Ona');
+  await other.getByRole('button', { name: t('who.save'), exact: true }).click();
+  await expect(other).toHaveURL(new RegExp(`${root}$`));
+  await reloaded();
+  await other.goto('progress/');
+  await expect(other.locator('[data-summary]')).toHaveText(t('progress.summary', { done: 0, total: lessons }));
+  expect(await deviceProgress(other)).toEqual({});
+  const data = await downloadMyData(other);
+  expect(data.device.learner.label).toBe('Ona');
+  expect(data.device.progress.lessons).toEqual({});
 });
 
 test('progress card: lessons, QR code, and the QR link restores progress on another device', async ({ page, browser }) => {
