@@ -93,7 +93,7 @@ const words = config.features.progressSync;
   />
 </Base>
 <script>
-  import { cardCodes, progressStore, syncAdapter } from '../../lib/progress';
+  import { cardCodes, onProgressChange, progressStore, syncAdapter } from '../../lib/progress';
   import {
     type CardLesson,
     cardRows,
@@ -117,26 +117,10 @@ const words = config.features.progressSync;
   }>('card-data');
   const store = progressStore();
   const profile = store.activeProfile();
-  const progress = store.get();
-  // Only the lessons begun, then one line for the rest: one sheet however many lessons the site
-  // has. A lesson with steps per device counts the learner's device's steps; "Finished" means
-  // every task done, as everywhere (src/lib/progress/state.ts).
-  const { rows, notStarted } = cardRows(data.lessons, progress);
-  // The square code holds the progress, ticks included; past what a code holds, it says how many
-  // lessons are left out (their progress stays on this device).
-  const complete = new Set(rows.filter((r) => r.done).map((r) => r.id));
-  const { text: payload, leftOut } = encodeCard(progress, { complete: (id) => complete.has(id) });
-  // What the words keep on the server: the ticks and the lessons finished only, never the steps
-  // only opened (src/lib/progress/card.ts › forServer). Nothing of that yet: no words to offer.
-  const serverCopy = encodeCard(progress, { complete: (id) => complete.has(id), forServer: true }).text;
-  const keepable = serverCopy !== cardHead();
-  const restoreLink = `${data.restoreUrl}#p=${payload}`;
 
   const card = $('[data-card]');
   card.hidden = false;
-  card.dataset.restore = restoreLink;
   $('[data-print-row]').hidden = false;
-  $<HTMLButtonElement>('[data-print]').addEventListener('click', () => window.print());
 
   const name = nameOf(profile);
   if (name) {
@@ -148,58 +132,94 @@ const words = config.features.progressSync;
     date: new Date().toLocaleDateString(document.documentElement.lang, { year: 'numeric', month: 'long', day: 'numeric' }),
   });
 
-  const list = $('[data-card-lessons]');
-  for (const r of rows) {
-    const li = document.createElement('li');
-    li.dataset.done = String(r.done);
-    li.dataset.state = r.state;
-    const line = countLine({ state: r.state, ticked: r.ticked, toDo: r.toDo }, { seen: r.seen, total: r.total });
-    const count = line ? fmt(line.key === 'progress.ticked' ? s.progress.ticked : s.progress.stepsSeen, line) : '';
-    const said = r.state === 'finished' ? s.progress.done : r.state === 'end' ? `${s.progress.reachedEnd}. ${count}` : count;
-    li.textContent = `${r.title}: ${said}`;
-    list.append(li);
-  }
-  const any = rows.length > 0;
-  $('[data-empty]').hidden = any;
-  const rest = $('[data-not-started]');
-  rest.textContent = fmt(s.card.notStarted, { n: notStarted });
-  rest.hidden = !any || notStarted === 0;
+  /** What the words keep on the server now (see below); drawn with the rest. */
+  let serverCopy = '';
+  const wordsEl = document.querySelector<HTMLElement>('[data-word-code]');
+  const sync = syncAdapter();
+  const wordsOn = Boolean(wordsEl && sync && data.words.length);
 
-  $('[data-qr]').replaceChildren(qrSvgElement(restoreLink, s.card.qrLabel));
-  const left = $('[data-left-out]');
-  left.textContent = fmt(s.card.leftOut, { n: leftOut });
-  left.hidden = leftOut === 0;
+  /**
+   * The rows and the square code from the progress as it is now: drawn on opening, again after a
+   * tick in another tab, and once more right before printing (the 2026-12-21 recheck: a card left
+   * open printed 0 of 5 while 1 of 5 was done).
+   */
+  function draw() {
+    const progress = progressStore().get();
+    // Only the lessons begun, then one line for the rest: one sheet however many lessons the site
+    // has. A lesson with steps per device counts the learner's device's steps; "Finished" means
+    // every task done, as everywhere (src/lib/progress/state.ts).
+    const { rows, notStarted } = cardRows(data.lessons, progress);
+    // The square code holds the progress, ticks included; past what a code holds, it says how many
+    // lessons are left out (their progress stays on this device).
+    const complete = new Set(rows.filter((r) => r.done).map((r) => r.id));
+    const { text: payload, leftOut } = encodeCard(progress, { complete: (id) => complete.has(id) });
+    const restoreLink = `${data.restoreUrl}#p=${payload}`;
+    card.dataset.restore = restoreLink;
+
+    const list = $('[data-card-lessons]');
+    list.replaceChildren(
+      ...rows.map((r) => {
+        const li = document.createElement('li');
+        li.dataset.done = String(r.done);
+        li.dataset.state = r.state;
+        const line = countLine({ state: r.state, ticked: r.ticked, toDo: r.toDo }, { seen: r.seen, total: r.total });
+        const count = line ? fmt(line.key === 'progress.ticked' ? s.progress.ticked : s.progress.stepsSeen, line) : '';
+        const said = r.state === 'finished' ? s.progress.done : r.state === 'end' ? `${s.progress.reachedEnd}. ${count}` : count;
+        li.textContent = `${r.title}: ${said}`;
+        return li;
+      }),
+    );
+    const any = rows.length > 0;
+    $('[data-empty]').hidden = any;
+    const rest = $('[data-not-started]');
+    rest.textContent = fmt(s.card.notStarted, { n: notStarted });
+    rest.hidden = !any || notStarted === 0;
+
+    $('[data-qr]').replaceChildren(qrSvgElement(restoreLink, s.card.qrLabel));
+    const left = $('[data-left-out]');
+    left.textContent = fmt(s.card.leftOut, { n: leftOut });
+    left.hidden = leftOut === 0;
+
+    // What the words keep on the server: the ticks and the lessons finished only, never the steps
+    // only opened (src/lib/progress/card.ts › forServer). Nothing of that yet: no words to offer.
+    const copy = encodeCard(progress, { complete: (id) => complete.has(id), forServer: true }).text;
+    if (copy !== serverCopy) {
+      serverCopy = copy;
+      if (wordsOn) showWords(cardCodes().get(profile.id, serverCopy));
+    }
+    const words = document.querySelector<HTMLElement>('[data-words]');
+    if (words) words.hidden = !wordsOn || serverCopy === cardHead();
+  }
 
   // Word code (backend on): only on a press, because it keeps a copy of the progress on the
   // server: the short text of the square code without the steps only opened, so it fits however
-  // many lessons there are. The last code is reused while that copy is unchanged.
-  const wordsEl = document.querySelector<HTMLElement>('[data-word-code]');
-  const sync = syncAdapter();
-  if (wordsEl && (!keepable || !sync || !data.words.length)) $('[data-words]').hidden = true;
-  else if (wordsEl && sync) {
-    const section = $('[data-words]');
+  // many lessons there are. The last code is reused while that copy is unchanged; a copy changed
+  // meanwhile (a tick in another tab) offers new words.
+  function showWords(code: string | null) {
+    if (!wordsEl) return;
     const offer = $('[data-word-offer]');
+    wordsEl.textContent = code ? displayWordCode(code, data.words) : '';
+    if (code) wordsEl.dataset.code = code;
+    else delete wordsEl.dataset.code;
+    wordsEl.hidden = !code;
+    $('[data-word-hint]').hidden = !code;
+    offer.hidden = Boolean(code);
+    $('[data-words]').classList.toggle('no-print', !code);
+    $<HTMLButtonElement>('[data-word-make]').disabled = false;
+  }
+  if (wordsOn && wordsEl && sync) {
     const make = $<HTMLButtonElement>('[data-word-make]');
-    const show = (code: string) => {
-      wordsEl.textContent = displayWordCode(code, data.words);
-      wordsEl.dataset.code = code;
-      wordsEl.hidden = false;
-      $('[data-word-hint]').hidden = false;
-      offer.hidden = true;
-      section.classList.remove('no-print');
-    };
-    const cached = cardCodes().get(profile.id, serverCopy);
-    if (cached) show(cached);
     make.addEventListener('click', async () => {
       make.disabled = true;
       wordsEl.textContent = s.card.wordMaking;
       wordsEl.hidden = false;
+      const copy = serverCopy;
       for (let attempt = 0; attempt < 3; attempt++) {
         const code = normalizeWordCode(makeWordCode(data.words))!; // stored and cached folded
         try {
-          await sync.saveCard(code, serverCopy);
-          cardCodes().remember(profile.id, serverCopy, code);
-          show(code);
+          await sync.saveCard(code, copy);
+          cardCodes().remember(profile.id, copy, code);
+          if (copy === serverCopy) showWords(code);
           return;
         } catch (err) {
           if ((err as { reason?: string }).reason !== 'taken') break;
@@ -209,4 +229,11 @@ const words = config.features.progressSync;
       make.disabled = false;
     });
   }
+
+  draw();
+  onProgressChange(draw);
+  $<HTMLButtonElement>('[data-print]').addEventListener('click', () => {
+    draw();
+    window.print();
+  });
 </script>

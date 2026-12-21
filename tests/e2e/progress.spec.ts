@@ -342,6 +342,22 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
   await other.close();
 });
 
+// The 2026-12-21 recheck: a card left open in another tab printed 0 of 5 after a tick.
+test('a card left open draws itself again after a tick in another tab, its square code too', async ({ context, page }) => {
+  const toDo = stepsToDo();
+  test.skip(toDo.length === 0, 'the guide lesson has no step to do');
+  await page.goto(`${lesson}1/`);
+  const card = await context.newPage();
+  await card.goto('card/');
+  const line = card.locator('[data-card-lessons] li');
+  await expect(line).toContainText(t('progress.ticked', { n: 0, total: toDo.length }));
+  const before = (await card.locator('[data-card]').getAttribute('data-restore'))!;
+  await page.goto(toDo[0]!);
+  await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+  await expect(line).toContainText(t('progress.ticked', { n: 1, total: toDo.length }));
+  await expect(card.locator('[data-card]')).not.toHaveAttribute('data-restore', before);
+});
+
 test('progress that does not fit the code: the card says how many lessons are left out', async ({ page }) => {
   await page.goto(`${lesson}1/`);
   await page.goto(`progress/`);

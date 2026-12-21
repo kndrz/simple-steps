@@ -810,6 +810,10 @@ forks should read **Changed** and **Removed** before pulling).
   `shares:`/`covers:` line in your lessons (the schema now refuses them).
 
 ### Fixed
+- **A card left open prints what is true now (recheck 2026-12-21, minor).** The card page read
+  the progress once: after a tick in another tab it still printed 0 of 5 with the old square code.
+  It now draws its rows, square code and word offer again after a change in another tab and right
+  before printing.
 - **The live site is read back after each deploy (recheck 2026-12-21, findings 10 and 17).** The
   three new Start lessons (23 to 25) were on `main` but 404 online: the gate run on `main` at
   15:00 UTC failed, so nothing was published until the next green run (18:12 UTC); they are live
