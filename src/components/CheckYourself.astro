@@ -2,7 +2,8 @@
 /**
  * "Check yourself" (/lessons/<id>/check/): 2 or 3 questions about the lesson, most with a picture
  * (practice.yaml › check, docs/LESSONS.md). Every answer is a key that unfolds what it means:
- * "Right." or "Not this one." and why. The answers stand in a mixed order, the same in every
+ * "Right." or "Not this one." and why. Questions, answers and reasons take **bold** like a step's
+ * text (a button's name). The answers stand in a mixed order, the same in every
  * language (answerOrder). Plain <details>, so it works the same without JavaScript.
  * Nothing is counted, stored or sent; the learner may open every answer.
  */
@@ -41,7 +42,7 @@ const total = questions.length;
             <p class="check-count" lang={labelLang ?? lang}>
               {t('check.questionOf', { n: i + 1, total })}
             </p>
-            <h2>{f(q.question)}</h2>
+            <h2 set:html={md(q.question)} />
             {q.image && <Figure src={q.image.src} alt={f(q.image.alt)} lang={lang} credit={q.image.credit && f(q.image.credit)} contentLang={lesson.lang} />}
             <ul class="check-answers">
               {mixedAnswers(lesson.data.id, i + 1, q.answers).map((a) => (
@@ -49,7 +50,7 @@ const total = questions.length;
                   <details class="check-answer">
                     <summary class="button button-secondary">
                       {a.right ? <Check class="icon" /> : <X class="icon" />}
-                      {f(a.text)}
+                      <span set:html={md(a.text)} />
                     </summary>
                     <p class:list={['try-says', a.right ? 'is-right' : 'is-again']}>
                       <span>
