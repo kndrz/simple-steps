@@ -73,8 +73,6 @@ steps:
     tip: |
       Nuotrauką jau turite? Vietoj **Kamera** paspauskite **Nuotraukos**. Telefono naršyklėje nuotrauką galima pridėti ir be paskyros, bet nemokamai – tik kelias per dieną.
 
-      Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
-
       Kompiuteryje? Savo vietą telefone rasite taip: atsidarykite šią svetainę taip pat, kaip čia. Paspauskite **Pamokos**, atverkite šią pamoką ir eikite į 2 žingsnį.
   - title: Nufotografuokite
     kind: do
@@ -105,27 +103,18 @@ steps:
   - title: Klauskite toliau
     kind: do
     text: |
-      DI parašys, kas tai per detalė ir ką tikrinti. Klauskite toliau taip, kaip klaustumėte kolegos:
+      Klauskite toliau, kaip klaustumėte kolegos:
 
       **Kaip patikrinti, ar ji tikrai sugedusi?**
 
       **Kokio detalės numerio ieškoti?**
 
-      Atsakymas per sudėtingas? Parašykite: **Paaiškink paprasčiau.**
+      Prieš užsakydami detalę, numerį patikrinkite kataloge arba paklauskite pardavėjo.
     image:
       src: media/shared/chatgpt/phone-ask-more.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų nuotrauka ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'
-  - title: Pasitikrinkite prieš užsakydami
-    kind: do
-    away: none
-    text: |
-      DI gali suklysti: supainioti panašias detales arba parašyti numerį, kurio nėra.
-
-      Prieš užsakydami detalę, jos numerį patikrinkite gamintojo kataloge arba paklauskite pardavėjo.
-    image:
-      src: media/shared/ai/check-source.svg
-      alt: Kairėje – DI atsakymas su paryškinta eilute. Dešinėje – katalogo puslapis, kuriame ta pati eilutė surasta per didinamąjį stiklą.
-    warning: Dirbdami su dujomis, elektra ar stabdžiais vadovaukitės gamintojo instrukcija. DI atsakymas jos neatstoja.
+    tip: 'Atsakymas per sudėtingas? Parašykite: **Paaiškink paprasčiau.**'
+    warning: Dirbdami su dujomis, elektra ar stabdžiais vadovaukitės gamintojo instrukcija, ne DI.
 ---
 Nuotrauka pasako daugiau nei aprašymas. DI ją apžiūri ir atsako paprastais žodžiais.
 

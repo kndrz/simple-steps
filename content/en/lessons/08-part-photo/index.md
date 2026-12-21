@@ -71,8 +71,6 @@ steps:
     tip: |
       You already have a photo? Press **Photos** instead of **Camera**. In a phone's browser you can add a photo without an account, but only a few a day for free.
 
-      You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
-
       On a computer? To find your place on the phone, open this website there the way you opened it here. Press **Lessons**, open this lesson and go on to step 2.
   - title: Take the photo
     kind: do
@@ -103,27 +101,18 @@ steps:
   - title: Ask more
     kind: do
     text: |
-      AI will write what the part is and what to check. Ask more, the way you would ask a colleague:
+      Ask more, the way you would ask a colleague:
 
       **How can I test if it is really broken?**
 
       **Which part number should I look for?**
 
-      The answer is too complicated? Write: **Explain it more simply.**
+      Before you order a part, check its number in a catalogue or ask the seller.
     image:
       src: media/shared/chatgpt/phone-ask-more.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top: your photo and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
-  - title: Check before you order
-    kind: do
-    away: none
-    text: |
-      AI can be wrong: it can confuse similar parts or write a number that does not exist.
-
-      Before you order a part, check its number in the maker's catalogue or ask the seller.
-    image:
-      src: media/shared/ai/check-source.svg
-      alt: On the left an answer from AI with one line highlighted. On the right a catalogue page where the same line is found with a magnifying glass.
-    warning: For work with gas, electricity or brakes, follow the maker's manual. An answer from AI does not replace it.
+    tip: 'The answer is too complicated? Write: **Explain it more simply.**'
+    warning: For work with gas, electricity or brakes, follow the maker's manual, not AI.
 ---
 A photo says more than a description. AI looks at it and answers in plain words.
 
