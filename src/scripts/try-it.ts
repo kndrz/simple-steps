@@ -271,15 +271,16 @@ function setUp(root: HTMLElement) {
   }
 
   /**
-   * The answers placed above the screen (arrange): **Show me a hint** under them never waits half
-   * under Back / Next. Cut by them, it moves down whole, just below their top edge, as
-   * src/scripts/fit.ts moves a block (padding: a margin would fold into the one above it).
+   * The answers placed above the screen (arrange), or the practice finished: **Show me a hint** or
+   * **Start again** never waits half under Back / Next. Cut by them, its row moves down whole, just
+   * below their top edge, as src/scripts/fit.ts moves a block (padding: a margin would fold into the
+   * one above it).
    */
-  function clearKeysRow() {
+  function clearKeysRow(finished = false) {
     const nav = document.querySelector<HTMLElement>('.player-nav');
-    if (!nav || screen!.previousElementSibling !== panel) return;
+    if (!nav || (!finished && screen!.previousElementSibling !== panel)) return;
     const edge = nav.getBoundingClientRect().top;
-    const key = hintKey!.getBoundingClientRect();
+    const key = (hintKey!.hidden ? restartKey! : hintKey!).getBoundingClientRect();
     if (key.height > 0 && key.top < edge - 0.5 && key.bottom > edge + 0.5) {
       hintKey!.parentElement!.style.setProperty('padding-top', `${Math.ceil(edge - key.top)}px`);
     }
@@ -345,6 +346,8 @@ function setUp(root: HTMLElement) {
       leadOpen(true);
       openSite.querySelector<HTMLElement>('[data-open]')?.focus({ preventScroll: true });
       reveal(feedback!, openSpot);
+      // The Open key in view above Back / Next; Start again after it waits whole under them.
+      if (roomOnView().phone) clearKeysRow(true);
     } else restartKey!.focus();
   }
 
