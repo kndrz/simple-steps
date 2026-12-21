@@ -201,6 +201,32 @@ and Copilot) have no words of ours in them, only web addresses and product names
 them. You teach another AI
 app? Draw its screen by [the same rules](CAPTURE.md#drawings-without-words).
 
+### The start question
+
+**"Start here" opens a practice at once.** For a newcomer the big key on home opens step 1 of
+`start.first` in `site.config.yaml` (upstream: lesson 23, typing in the box of a drawn messages
+app), so a first right answer comes within a minute. It must be a lesson that opens with its Try it
+(`practiceFirst: true`) and is published in every language of your site (a Spanish draft shows the
+English it was translated from, which counts). Leave the line out and the first such lesson of your
+walking order is used; with none, "Start here" opens the question below, or your first lesson. The
+build stops with the reason when `start.first` cannot be opened that way.
+
+**"What do you want to do?"** (`/start/`, linked from home) offers the tasks of `start.choices`, at
+most four: each its words (a key under `start.choices` in every `locales/<lang>.json`, the task as
+your learners would say it) and the lesson it opens, named under it. Change them to what people in
+your country come for; a new task needs its words in every locales file:
+
+```yaml
+start:
+  first: 23-type-text
+  choices:
+    - { words: device, lesson: 23-type-text }
+    - { words: email, lesson: 01-email }
+    - { words: forms, lesson: 30-tax-form }    # locales/<lang>.json › start.choices.forms
+```
+
+Leave `choices` out for no question page; home then links "Where do I start?" in its place.
+
 ## Staying up to date
 
 Pull upstream now and then (`git pull upstream main`; `gh repo fork` added the `upstream` remote,
@@ -210,6 +236,14 @@ otherwise `git remote add upstream https://github.com/kndrz/simple-steps.git`), 
 `npm run i18n:status` then shows which of your translations are outdated because the English
 lesson changed. Your files (`site.config.yaml`, `content/es/`, `locales/es.json`) rarely conflict
 with ours.
+
+### Upgrading a fork from before the start question by task
+
+Until December 2026 the start question asked "Do you have an email address?" (`start.noEmail`,
+`start.hasEmail` in `site.config.yaml`). A build with those keys stops and says what to do: delete
+the two lines (`npm run setup` does it too, and says so), then list the new question's tasks under
+`start.choices` ([The start question](#the-start-question)). "Start here" needs nothing: it opens
+the first lesson that starts with its practice.
 
 ### Upgrading a fork from before levels
 
