@@ -62,7 +62,6 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
   - title: Parašykite, ką norite atsakyti
     kind: do
     text: |
@@ -74,7 +73,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-type.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Teksto laukelyje – ilgas tekstas: kliento žinutė, o po ja jūsų žodžiai. Dešinėje visas laukelis padidintas ir apibrėžtas.'
-    tip: Gražinti nereikia. Kompiuteryje vienas „Enter“ iškart išsiunčia.
+    tip: Gražinti nereikia.
   - title: Paprašykite mandagaus atsakymo
     kind: do
     text: |
@@ -109,7 +108,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
-    tip: Klientas labai piktas? Atsakymą paruoškite dabar, o išsiųskite po valandos, dar kartą perskaitę.
+    tip: Klientas labai piktas? Atsakymą paruoškite dabar, o išsiųskite po valandos.
 ---
 Ką atsakyti, nusprendžiate jūs. DI tik padeda tai pasakyti mandagiai ir trumpai.
 

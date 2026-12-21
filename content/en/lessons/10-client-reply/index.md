@@ -63,7 +63,6 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
       marked: [Paste]
-    tip: You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
   - title: Say what you want to answer
     kind: do
     text: |
@@ -75,7 +74,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-type.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. The text field holds a long text: the client''s message, then your own words. On the right the whole field is enlarged and circled.'
-    tip: It does not have to sound nice. On a computer, Enter alone sends at once.
+    tip: It does not have to sound nice.
   - title: Ask for a polite reply
     kind: do
     text: |
@@ -110,7 +109,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the reply, a row of small signs. The first one, two sheets, is circled.'
-    tip: The client is very angry? Prepare the reply now, and send it an hour later, after you read it once more.
+    tip: The client is very angry? Prepare the reply now, and send it an hour later.
 ---
 You decide what to answer. AI only helps you say it politely and briefly.
 
