@@ -68,8 +68,6 @@ steps:
     tip: |
       In a phone's browser you can add a photo without an account. You have not taken the photo yet? Press **Camera** instead of **Photos**.
 
-      You can also open your own AI app, as in [the first question lesson](lesson:05-first-ai-question). The ChatGPT app may ask you to log in. For that you need [an email address](lesson:01-email).
-
       There is no need to send AI your passwords or card PINs.
   - title: Ask what the letter wants
     kind: do
@@ -93,13 +91,12 @@ steps:
     image:
       src: media/shared/chatgpt/phone-ask-more.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top: your photo and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
-    tip: AI never gets tired of questions. Ask as many times as you need.
   - title: Check the dates and amounts
     kind: do
     text: |
       AI can misread a number. Compare the date, the amount and the account you must pay to with the paper itself.
 
-      Not sure? Call the office. Take the number from its website.
+      Not sure? Call the office.
     image:
       src: media/shared/ai/check-source.svg
       alt: On the left an answer from AI with one line highlighted. On the right the letter, where the same line is found with a magnifying glass.

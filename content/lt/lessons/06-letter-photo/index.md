@@ -72,8 +72,6 @@ steps:
     tip: |
       Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. Nuotraukos dar nepadarėte? Vietoj **Nuotraukos** paspauskite **Kamera**.
 
-      Galite atidaryti ir savo DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question). „ChatGPT“ programėlė gali paprašyti prisijungti. Tam reikia [el. pašto adreso](lesson:01-email).
-
       Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
   - title: Paklauskite, ko iš jūsų norima
     kind: do
@@ -97,13 +95,12 @@ steps:
     image:
       src: media/shared/chatgpt/phone-ask-more.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų nuotrauka ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'
-    tip: DI nuo klausimų nepavargsta. Klauskite tiek kartų, kiek reikia.
   - title: Pasitikrinkite datas ir sumas
     kind: do
     text: |
       DI gali neteisingai perskaityti skaičių. Datą, sumą ir sąskaitą, į kurią reikia mokėti, palyginkite su pačiu lapu.
 
-      Abejojate? Paskambinkite įstaigai. Numerį imkite iš jos svetainės.
+      Abejojate? Paskambinkite įstaigai.
     image:
       src: media/shared/ai/check-source.svg
       alt: Kairėje – DI atsakymas su paryškinta eilute. Dešinėje – laiškas, kuriame ta pati eilutė surasta per didinamąjį stiklą.
