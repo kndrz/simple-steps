@@ -27,8 +27,8 @@ uses: [copy-paste, ask-ai, spot-scam]
 short:
   - Nespauskite nuorodos, neperskambinkite ir neskubėkite. Sukčiai visada skubina.
   - 'Nukopijuokite žinutę į DI arba aprašykite skambutį ir paklauskite: „Ar tai sukčiai? Kokie įspėjamieji ženklai?“'
-  - 'DI gali suklysti: tikrą žinutę palaikyti apgavyste, o apgavystę – tikra. Jei reikalas susijęs su pinigais, patys paskambinkite bankui ar įmonei numeriu iš jų oficialios svetainės.'
-  - Kodų, slaptažodžių ir Smart-ID PIN nesakykite niekam – nei skambinančiam žmogui, nei DI. Netikėtų Smart-ID užklausų netvirtinkite.
+  - DI gali suklysti. Jei reikalas susijęs su pinigais, patys paskambinkite bankui ar įmonei numeriu iš jų oficialios svetainės.
+  - Kodų, slaptažodžių ir Smart-ID PIN nesakykite niekam – nei skambinančiam žmogui, nei DI.
 explain:
   image: media/shared/explain/second-opinion.svg
   alt: Už durų laukia nepažįstamasis su kepure – jis matyti pro durų langelį. Viduje žmogus su klausimu prieš atidarydamas rodo raštelį pagalbininkui.

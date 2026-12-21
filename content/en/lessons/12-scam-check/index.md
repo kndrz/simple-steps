@@ -25,7 +25,7 @@ uses: [copy-paste, ask-ai, spot-scam]
 short:
   - Do not press the link, do not call back and do not hurry. Scammers always rush you.
   - 'Copy the message into AI, or describe the call, and ask: “Is this a scam? What are the warning signs?”'
-  - 'AI can be wrong: it may say that a real message is a scam, or that a scam is real. If it is about money, call the bank or the company yourself, on the number from their official website.'
+  - AI can be wrong. If it is about money, call the bank or the company yourself, on the number from their official website.
   - Never give codes or passwords to anyone. Not to a caller, and not to AI either.
 explain:
   image: media/shared/explain/second-opinion.svg
