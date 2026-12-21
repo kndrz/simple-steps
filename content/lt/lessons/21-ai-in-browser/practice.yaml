@@ -98,3 +98,45 @@ try:
         hint: Paspauskite pirmąją eilutę, apie skirtuko bendrinimą.
   done:
     text: 'Pratime išjungta. Dabar tikrai: savo naršyklėje paspauskite tris taškus, tada nustatymus. Naršyklėje „Chrome“ – kaip čia. Naršyklėje „Edge“ atidarykite skyrių su žodžiu **Copilot** ir išjunkite konteksto užuominų jungiklį.'
+
+# „Pasitikrinkite“ (docs/LESSONS.md, „Try it and Check yourself“). Verčiant: atsakymų tvarka, right: ir
+# paveikslėliai lieka.
+check:
+  - question: Naršyklėje atidarytas jūsų banko puslapis. Norite ko nors paklausti naršyklės DI. Ką darote pirmiausia?
+    image:
+      src: media/shared/browser/ai-sees.svg
+      alt: 'Trys dalykai eilėje, tarp jų rodyklės: 1 – interneto puslapis, jo tekstas pažymėtas mėlynai; 2 – DI skydelis su akimi; 3 – debesis ir įmonės kompiuteriai.'
+    answers:
+      - text: Uždarau banko skirtuką. Tada klausiu viešame puslapyje.
+        right: true
+        why: DI skaito jūsų atidarytą puslapį. Jo įmonė gautų ir jūsų banko puslapį.
+      - text: Klausiu. DI skaito tik mano klausimą.
+        why: Jis skaito ir jūsų atidarytą puslapį, o tada siunčia jį savo įmonei.
+      - text: Klausiu, tik į skydelį nerašau slaptažodžio.
+        why: Į įmonę keliauja visas puslapis, kartu ir jūsų likutis. Pirma uždarykite banko skirtuką.
+  - question: Norite, kad agentas palygintų tris skalbykles. Ką darote, kol jis dar nepradėjo?
+    image:
+      src: media/shared/explain/errand.svg
+      alt: Parduotuvėje pagalbininkas palei lentynas neša pilną krepšį, prie kurio prisegtas pirkinių sąrašas. Žmogus stovi atokiau ir mokėjimo kortelę laiko savo rankoje.
+    answers:
+      - text: Uždarau banko ir el. pašto skirtukus.
+        right: true
+        why: Kur esate prisijungę jūs, ten prisijungęs ir agentas. Laikykite jį toliau nuo pinigų ir dokumentų.
+      - text: Prisijungiu prie banko, kad pabaigoje jis galėtų sumokėti.
+        why: Perkate patys. Banke agentui ne vieta.
+      - text: Duodu jam kortelės numerį, kad būtų greičiau.
+        why: Slaptažodžius, kodus ir kortelės numerius rašykite patys, kai ateis laikas.
+      - text: Nieko. Paleidžiu jį ir grįžtu vėliau.
+        why: Pirma uždarykite banko ir el. pašto skirtukus. Tada stebėkite, kol jis dirba.
+  - question: Norite, kad naršyklės DI nebeskaitytų jūsų puslapių. Ką darote?
+    image:
+      src: media/shared/browser/ai-panel.svg
+      alt: Naršyklės langas su straipsniu. Viršuje dešinėje apibrėžtas ir skaičiumi 1 pažymėtas mygtukas su pokalbio debesėliu. Straipsnio dešinėje – skydelis su pokalbiu, pažymėtas skaičiumi 2.
+    answers:
+      - text: Išjungiu jį naršyklės nustatymuose.
+        right: true
+        why: Trys taškai, tada nustatymai. Ieškokite eilutės su žodžiu DI arba su DI pavadinimu.
+      - text: Įsidiegiu plėtinį, kuris blokuoja DI.
+        why: Plėtinio nereikia, o netikrų „DI“ plėtinių daug. Jungiklis yra nustatymuose.
+      - text: Nieko. Jo išjungti neįmanoma.
+        why: 'Įmanoma. Naudoti to neprivalote: jungiklis nustatymuose jį išjungia.'
