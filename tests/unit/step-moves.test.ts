@@ -1,8 +1,9 @@
 /**
- * Step moves (src/lib/progress/moves.ts): a step inserted into a live lesson renumbers the later
- * ones, so the device's saved numbers move with their steps, once. Lesson 10 got a step at 2 and
- * lesson 12 one at 3 (names and numbers out before AI): a learner who ticked old step 3 must not
- * see the new step ticked.
+ * Step moves (src/lib/progress/moves.ts): a step inserted into or removed from a live lesson
+ * renumbers the later ones, so the device's saved numbers move with their steps, once. Lesson 10
+ * got a step at 2 and lesson 12 one at 3 (names and numbers out before AI, 2026-12-20); both went
+ * again on 2026-12-21, with lesson 6's and lesson 11's first step (no cover-up steps). A learner
+ * who ticked a step must keep that tick on that step, never on its neighbour.
  */
 import { describe, expect, it } from 'vitest';
 import { contentLangs, lessonIds, readLesson } from '../../scripts/lib/lessons';
@@ -26,14 +27,15 @@ const lesson = (seenSteps: number[], doneSteps?: number[]): LessonProgress => ({
 });
 const progress = (lessons: Record<string, LessonProgress>): ProgressData => ({ version: 1, lessons, updatedAt: at });
 
-/** A device saved before the moves: no `moves`, numbers as main had them. */
-function oldDevice(profiles: Record<string, Record<string, LessonProgress>>) {
+/** A device saved before the moves (no `moves`, numbers as main had them), or after the `moves` it names. */
+function oldDevice(profiles: Record<string, Record<string, LessonProgress>>, moves?: string[]) {
   const storage = new MemoryStorage();
   const ids = Object.keys(profiles);
   storage.setItem(
     KEY,
     JSON.stringify({
       version: 1,
+      ...(moves ? { moves } : {}),
       activeProfileId: ids[0],
       profiles: ids.map((id) => ({ id, label: id, emoji: 'cat', createdAt: at })),
       progress: Object.fromEntries(ids.map((id) => [id, progress(profiles[id]!)])),
@@ -43,25 +45,38 @@ function oldDevice(profiles: Record<string, Record<string, LessonProgress>>) {
 }
 
 const oldLessons = () => ({
+  '06-letter-photo': lesson([1, 2, 3], [1, 2]),
   '10-client-reply': lesson([1, 2, 3, 4], [1, 2, 3]),
+  '11-explain-document': lesson([1, 2], [2]),
   '12-scam-check': lesson([1, 2, 3, 4], [3, 4]),
   '01-email': lesson([1, 2, 3], [2, 3]),
 });
+/** The rows of 2026-12-20 that put the cover-up steps into lessons 10 and 12. */
+const SAFETY = ['2026-12-safety-10', '2026-12-safety-12'];
 
 describe('step moves on a device saved before them', () => {
-  it('move seen and ticked steps along with their steps; the new steps are not ticked', () => {
+  it('move seen and ticked steps along with their steps; a removed step takes its tick along', () => {
     const storage = oldDevice({ a: oldLessons() });
     const lessons = new LocalProgressStore('site', storage).get().lessons;
-    expect(lessons['10-client-reply']).toMatchObject({ seenSteps: [1, 3, 4, 5], doneSteps: [1, 3, 4] });
-    expect(lessons['12-scam-check']).toMatchObject({ seenSteps: [1, 2, 4, 5], doneSteps: [4, 5] });
-    expect(lessons['10-client-reply']?.doneSteps).not.toContain(2);
-    expect(lessons['12-scam-check']?.doneSteps).not.toContain(3);
+    // Lessons 6 and 11 lose step 1: the later steps move one down.
+    expect(lessons['06-letter-photo']).toMatchObject({ seenSteps: [1, 2], doneSteps: [1] });
+    expect(lessons['11-explain-document']).toMatchObject({ seenSteps: [1], doneSteps: [1] });
+    // Lessons 10 and 12 got a step and lost it again: back on the numbers the device had.
+    expect(lessons['10-client-reply']).toMatchObject({ seenSteps: [1, 2, 3, 4], doneSteps: [1, 2, 3] });
+    expect(lessons['12-scam-check']).toMatchObject({ seenSteps: [1, 2, 3, 4], doneSteps: [3, 4] });
     // Other lessons stay as they were.
     expect(lessons['01-email']).toEqual(lesson([1, 2, 3], [2, 3]));
     // Written back, with the moves noted.
     const saved = JSON.parse(storage.getItem(KEY)!);
     expect(saved.moves).toEqual(STEP_MOVES.map((m) => m.id));
-    expect(saved.progress.a.lessons['10-client-reply'].doneSteps).toEqual([1, 3, 4]);
+    expect(saved.progress.a.lessons['06-letter-photo'].doneSteps).toEqual([1]);
+  });
+
+  it('a device that had the cover-up steps loses their ticks, and the later steps move back', () => {
+    const storage = oldDevice({ a: { '10-client-reply': lesson([1, 2, 3, 5], [2, 3]), '12-scam-check': lesson([3, 4], [3, 4]) } }, SAFETY);
+    const lessons = new LocalProgressStore('site', storage).get().lessons;
+    expect(lessons['10-client-reply']).toMatchObject({ seenSteps: [1, 2, 4], doneSteps: [2] });
+    expect(lessons['12-scam-check']).toMatchObject({ seenSteps: [3], doneSteps: [3] });
   });
 
   it('never move twice: a second read changes nothing', () => {
@@ -70,8 +85,9 @@ describe('step moves on a device saved before them', () => {
     const once = storage.getItem(KEY);
     const lessons = new LocalProgressStore('site', storage).get().lessons;
     expect(storage.getItem(KEY)).toBe(once);
-    expect(lessons['10-client-reply']?.doneSteps).toEqual([1, 3, 4]);
-    expect(lessons['12-scam-check']?.doneSteps).toEqual([4, 5]);
+    expect(lessons['06-letter-photo']?.doneSteps).toEqual([1]);
+    expect(lessons['10-client-reply']?.doneSteps).toEqual([1, 2, 3]);
+    expect(lessons['12-scam-check']?.doneSteps).toEqual([3, 4]);
   });
 
   it('a device with tick times moves them too', () => {
@@ -84,19 +100,19 @@ describe('step moves on a device saved before them', () => {
   it('move every learner on the device', () => {
     const storage = oldDevice({
       a: oldLessons(),
-      b: { '10-client-reply': lesson([2, 6], [6]) },
-      c: { '12-scam-check': lesson([7], [2, 7]) },
+      b: { '06-letter-photo': lesson([2, 6], [6]) },
+      c: { '11-explain-document': lesson([1, 7], [1, 7]) },
     });
     const store = new LocalProgressStore('site', storage);
-    expect(store.get('a').lessons['10-client-reply']?.doneSteps).toEqual([1, 3, 4]);
-    expect(store.get('b').lessons['10-client-reply']).toMatchObject({ seenSteps: [3, 7], doneSteps: [7] });
-    expect(store.get('c').lessons['12-scam-check']).toMatchObject({ seenSteps: [8], doneSteps: [2, 8] });
+    expect(store.get('a').lessons['06-letter-photo']?.doneSteps).toEqual([1]);
+    expect(store.get('b').lessons['06-letter-photo']).toMatchObject({ seenSteps: [1, 5], doneSteps: [5] });
+    expect(store.get('c').lessons['11-explain-document']).toMatchObject({ seenSteps: [6], doneSteps: [6] });
   });
 
   it('keep a lesson without ticks without ticks, and its finish and dates', () => {
-    const storage = oldDevice({ a: { '10-client-reply': { seenSteps: [1, 2], finishedAt: at, updatedAt: at } } });
-    expect(new LocalProgressStore('site', storage).get().lessons['10-client-reply']).toEqual({
-      seenSteps: [1, 3],
+    const storage = oldDevice({ a: { '06-letter-photo': { seenSteps: [1, 2], finishedAt: at, updatedAt: at } } });
+    expect(new LocalProgressStore('site', storage).get().lessons['06-letter-photo']).toEqual({
+      seenSteps: [1],
       finishedAt: at,
       updatedAt: at,
     });
@@ -144,10 +160,22 @@ describe('moving numbers (pure)', () => {
   });
 
   it('applies only the moves not applied yet, and only to their lesson', () => {
-    const data = progress({ '10-client-reply': lesson([2]), '12-scam-check': lesson([3]), other: lesson([2]) });
+    const data = progress({
+      '06-letter-photo': lesson([2]),
+      '10-client-reply': lesson([2]),
+      '12-scam-check': lesson([3]),
+      other: lesson([2]),
+    });
     const all = applyMoves(data, []);
-    expect(all.lessons).toEqual({ '10-client-reply': lesson([3]), '12-scam-check': lesson([4]), other: lesson([2]) });
-    expect(applyMoves(data, ['2026-12-safety-10']).lessons['10-client-reply']).toEqual(lesson([2]));
+    expect(all.lessons).toEqual({
+      '06-letter-photo': lesson([1]),
+      '10-client-reply': lesson([2]),
+      '12-scam-check': lesson([3]),
+      other: lesson([2]),
+    });
+    // After the 2026-12-20 rows, step 2 of lesson 10 and step 3 of lesson 12 are the cover-up steps: they go.
+    expect(applyMoves(data, SAFETY).lessons).toMatchObject({ '10-client-reply': lesson([]), '12-scam-check': lesson([]) });
+    expect(applyMoves(data, ['2026-12-safety-10']).lessons['12-scam-check']).toEqual(lesson([3]));
     expect(
       applyMoves(
         data,

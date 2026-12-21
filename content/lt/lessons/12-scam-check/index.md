@@ -21,12 +21,12 @@ uses: [copy-paste, ask-ai, spot-scam]
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
 #   window first, „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 3, rule first-visit).
-# Pictures of the AI app (steps 3-6) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
+# Pictures of the AI app (steps 3-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
 # step 2 of a message on a phone (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/12-scam-check.md.
 short:
   - Nespauskite nuorodos, neperskambinkite ir neskubėkite. Sukčiai visada skubina.
-  - 'Nukopijuokite žinutę į užrašus ir ten ištrinkite savo vardą ir numerius. Tada įklijuokite ją į DI arba aprašykite skambutį ir paklauskite: „Ar tai sukčiai? Kokie įspėjamieji ženklai?“'
+  - 'Nukopijuokite žinutę į DI arba aprašykite skambutį ir paklauskite: „Ar tai sukčiai? Kokie įspėjamieji ženklai?“'
   - 'DI gali suklysti: tikrą žinutę palaikyti apgavyste, o apgavystę – tikra. Jei reikalas susijęs su pinigais, patys paskambinkite bankui ar įmonei numeriu iš jų oficialios svetainės.'
   - Kodų, slaptažodžių ir Smart-ID PIN nesakykite niekam – nei skambinančiam žmogui, nei DI. Netikėtų Smart-ID užklausų netvirtinkite.
 explain:
@@ -40,7 +40,7 @@ explain:
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   short 4: Smart-ID, the Lithuanian e-ID app
-  step 8 tip: 'where to report a scam in Lithuania: the cyber security centre 1843, 112, epolicija.lt'
+  step 7 tip: 'where to report a scam in Lithuania: the cyber security centre 1843, 112, epolicija.lt'
 steps:
   - title: Pirmiausia nieko nespauskite
     kind: read
@@ -61,54 +61,30 @@ steps:
 
       Kompiuteryje: pažymėkite pele, „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
 
-      Neturite? Nukopijuokite šią išgalvotą: „Rita Jonaite, jūsų siuntinys sulaikytas. Sumokėkite 1,99 € per 24 valandas.“
-
-      Skambutis? Jį aprašysite 5 žingsnyje.
+      Skambutis? Jį aprašysite 4 žingsnyje.
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'Žinutė nuo nežinomo siuntėjo su mėlyna nuoroda. Pirštas laikomas ant žodžių, ne ant nuorodos. Dešinėje padidinta: atsiradusiame meniu apibrėžta eilutė su dviem lapeliais.'
       marked: [Kopijuoti]
     tip: |
-      El. laiške ar išgalvotai žinutei pirštu pažymimas tik vienas žodis: patempkite žymeklius per visą tekstą.
+      El. laiške pirštu pažymimas tik vienas žodis: patempkite žymeklius per visą tekstą.
 
       Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite iki paskutinio žodžio.
-  - title: Pirma ištrinkite savo duomenis
-    kind: do
-    covers: true
-    away: true
-    text: |
-      Atsidarykite užrašus, naujame užraše palaikykite pirštą ir pasirinkite **Įklijuoti** (1).
-
-      Ištrinkite savo vardą, adresą, asmens kodą, kortelės ir sąskaitos numerius. Tada pažymėkite visą tekstą ir pasirinkite **Kopijuoti** (2).
-
-      Kompiuteryje – tas pats užrašų programoje.
-
-      Skambutis? Eikite į 5 žingsnį.
-    image:
-      src: media/shared/phone/note-delete-names.svg
-      alt: 'Du telefonai su užrašais. 1: naujame užraše meniu virš piršto apibrėžta „įklijuoti“. 2: žinutė, vardas ir numeris išbraukti ir apibrėžti, viskas pažymėta, apibrėžta „kopijuoti“.'
-      marked: [Įklijuoti, Kopijuoti]
-    tip: |
-      Nieko tokio nėra? Kopijuokite, kaip yra. Kad ištrintumėte, paspauskite iškart už žodžio, tada klaviatūros trynimo mygtuką – rodyklę su kryželiu. Kad pažymėtumėte visą tekstą, palaikykite ant jo pirštą ir patempkite žymeklius.
-
-      Kompiuteryje įklijuokite tekstą į užrašų programą su „Ctrl“ ir „V“, trinkite su „Backspace“. Tada paspauskite „Ctrl“ ir „A“, po to „Ctrl“ ir „C“. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
   - title: Įklijuokite tekstą į DI programėlę
     kind: do
-    shares: document
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti** – kopiją be savo duomenų. Kompiuteryje – „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
+      Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti**. Kompiuteryje – „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
 
-      Skambutis? Eikite į 5 žingsnį.
+      Skambutis? Eikite į 4 žingsnį.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: |
       Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
-    warning: PIN ir slaptažodžių nerašykite.
   - title: Paklauskite, ar tai sukčiai
     kind: do
     text: |

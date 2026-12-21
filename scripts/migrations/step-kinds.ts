@@ -42,7 +42,7 @@ export const UPSTREAM: Record<string, { recipe: Recipe; kinds: string }> = {
   '09-quote-invoice': { recipe: 'how-to', kinds: 'do do do do do do read' },
   '10-client-reply': { recipe: 'how-to', kinds: 'do do do do do do' },
   '11-explain-document': { recipe: 'how-to', kinds: 'do do do do do read' },
-  '12-scam-check': { recipe: 'stay-safe', kinds: 'read do do do do do do read' },
+  '12-scam-check': { recipe: 'stay-safe', kinds: 'read do do do do do read' },
   '13-what-is-ai': { recipe: 'understand', kinds: 'read read read read read read do read read' },
   '14-ai-agents': { recipe: 'understand', kinds: 'read read read read read read read read' },
   '15-choose-ai': { recipe: 'understand', kinds: 'read read read read read read do do' },

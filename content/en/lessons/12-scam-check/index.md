@@ -2,7 +2,7 @@
 id: 12-scam-check
 status: published
 translatedFrom: {lang: lt, source: "9e3813d474a0"}
-countryChecked: [short 4, step 8 tip]
+countryChecked: [short 4, step 7 tip]
 order: 12
 group: safe
 title: "Is this a scam? Check a message or a call with AI"
@@ -16,16 +16,15 @@ uses: [copy-paste, ask-ai, spot-scam]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
-#   window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (step 4, rule first-visit).
-# Pictures of the AI app (steps 4-6) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
-# step 2 of a message on a phone, step 3 of a notes app (public/media/shared/phone/).
-# The message of step 2 is made up, like lesson 4's parcel message, with a name to take out in step 3.
+#   window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (step 3, rule first-visit).
+# Pictures of the AI app (steps 3-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg),
+# step 2 of a message on a phone (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/12-scam-check.md.
-# Translating: the step 8 tip is a country fact (country: below): where to report a scam. Write Copy
+# Translating: the step 7 tip is a country fact (country: below): where to report a scam. Write Copy
 # and Paste in bold as your phone shows them.
 short:
   - Do not press the link, do not call back and do not hurry. Scammers always rush you.
-  - 'Copy the message into a note and delete your name and numbers there. Then paste it into AI, or describe the call, and ask: “Is this a scam? What are the warning signs?”'
+  - 'Copy the message into AI, or describe the call, and ask: “Is this a scam? What are the warning signs?”'
   - 'AI can be wrong: it may say that a real message is a scam, or that a scam is real. If it is about money, call the bank or the company yourself, on the number from their official website.'
   - Never give codes or passwords to anyone. Not to a caller, and not to AI either.
 explain:
@@ -38,7 +37,7 @@ explain:
     - So when it is about money, you still call the bank yourself.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  step 8 tip: where to report a fake message or website, and the police
+  step 7 tip: where to report a fake message or website, and the police
 steps:
   - title: First, press nothing
     kind: read
@@ -59,54 +58,30 @@ steps:
 
       On a computer: select it with the mouse, Ctrl and C (Mac: Cmd and C).
 
-      None at hand? Copy this made-up one: “Dear Rita Jones, your parcel has been stopped. Pay 1.99 within 24 hours.”
-
-      A call? See step 5.
+      A call? See step 4.
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small sheets is circled.'
       marked: [Copy]
     tip: |
-      In an email or the made-up message, a finger selects only one word. Drag the markers over all of the text.
+      In an email, a finger selects only one word. Drag the markers over all of the text.
 
       To select with the mouse, press at the first word, hold the button and move to the last word.
-  - title: Take out your own details first
-    kind: do
-    covers: true
-    away: true
-    text: |
-      Open your notes app, hold your finger in a new note and choose **Paste** (1).
-
-      Delete your name, address and any ID, card or account number. Then drag the markers over all of the text and choose **Copy** (2).
-
-      On a computer, do the same in Notepad (Mac: Notes).
-
-      A call? Go on to step 5.
-    image:
-      src: media/shared/phone/note-delete-names.svg
-      alt: 'Two phones with a notes app. 1: in a new note, Paste is circled in the menu above the finger. 2: the message, a name and a number struck out and circled, all selected, Copy circled.'
-      marked: [Paste, Copy]
-    tip: |
-      Nothing like that in it? Copy it as it is. To delete, press just after the word, then the keyboard's delete key, the arrow with a cross.
-
-      On a computer, paste it into Notepad (on a Mac, Notes) with Ctrl and V and delete with Backspace. Then press Ctrl and A, and Ctrl and C. On a Mac, press Cmd instead of Ctrl.
   - title: Paste the text into the AI app
     kind: do
-    shares: document
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Hold your finger in the text field and choose **Paste**: the copy without your details. On a computer: Ctrl and V (Mac: Cmd and V). Do not send it yet.
+      Hold your finger in the text field and choose **Paste**. On a computer: Ctrl and V (Mac: Cmd and V). Do not send it yet.
 
-      A call? Go on to step 5.
+      A call? Go on to step 4.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
       marked: [Paste]
     tip: |
       You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
-    warning: Never write PINs or passwords.
   - title: Ask if it is a scam
     kind: do
     text: |
