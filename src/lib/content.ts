@@ -16,6 +16,7 @@ import { curriculumIssues, learnFirst, levelPath, type WhereQuestion, whereWalk 
 import { checkLesson, formatIssue, hintWordsOf, openWordsOf, textBudgetOf, type CheckContext, unverifiedAllowed } from './lesson-check';
 import { asShown, pickVersions, shownAs, switchedOff } from './lesson-versions';
 import { resolveContentLinks } from './links';
+import type { StartLesson } from './start';
 import { emailWords } from './email-copy';
 import { createMarkdown } from './markdown';
 import { offWordsOf, playerKeysOf } from './picture-checks';
@@ -303,6 +304,21 @@ export async function lessonPagesFor(lang: string): Promise<LocalizedLesson[]> {
  */
 export async function lessonsFor(lang: string): Promise<LocalizedLesson[]> {
   return (await lessonPagesFor(lang)).filter((l) => !isSwitchedOff(l));
+}
+
+/**
+ * Every lesson with a page in one language, in the walking order, as starting needs to know it
+ * (src/lib/start.ts: the lesson "Start here" opens, the tasks of the start question).
+ */
+export async function startLessonsFor(lang: string): Promise<(StartLesson & { localized: LocalizedLesson })[]> {
+  return (await lessonPagesFor(lang)).map((l) => ({
+    slug: l.slug,
+    shortOnly: Boolean(l.data.draft) || l.data.steps.length === 0,
+    practiceFirst: l.data.practiceFirst === true,
+    perDevice: variantsOf(l.data) !== undefined,
+    switchedOff: isSwitchedOff(l),
+    localized: l,
+  }));
 }
 
 /** What the browser needs to tell how far a learner is in a lesson (src/lib/progress/state.ts › lessonView). */
