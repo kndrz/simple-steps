@@ -604,6 +604,7 @@
 }
 .try-camera-keys {
   display: flex;
+  flex-wrap: wrap; /* text twice as big: the keys take two rows rather than run past the phone */
   align-items: center;
   justify-content: space-between;
   gap: var(--s-2);
