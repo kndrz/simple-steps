@@ -22,7 +22,6 @@ short:
   - Your progress is already saved on this device, by itself. You need no account for that.
   - "{{#if features.emailCodeLogin}}You only need to log in to continue on another phone or computer.{{else}}Logging in is not available on this website yet. For now, print a progress card: [**My progress**](tab:progress) › **Print my progress card**. With it, you continue on another device.{{/if}}"
   - "{{#if features.emailCodeLogin}}There is no password. You type your email address and get a 6-digit code by email.{{else}}For now, your progress is sent nowhere.{{/if}}"
-  - "{{#if features.emailCodeLogin}}Type the code only on this website. Never tell it to anyone, whoever asks.{{else}}Once logging in is available, this lesson shows how to do it.{{/if}}"
 explain:
   image: media/shared/explain/same-bookmark.svg
   alt: Two open books on two stands. Both have the same yellow bookmark in the same place, joined by a dotted line. Between them, a person holds an envelope.
@@ -35,8 +34,6 @@ steps:
     kind: read
     text: |
       The website remembers by itself which lessons you finished. A finished lesson is marked **Done** in the list.
-
-      You only log in when you want to continue on another phone or computer.
     image:
       src: media/en/02-save-progress/1.webp
       alt: The list of lessons. The first lesson has a green tick and the word “Done”. An arrow points at that word.
@@ -65,7 +62,7 @@ steps:
     text: |
       In the field **Your email address** (1), type your address. Check every letter.
 
-      Press **Send me the code**. You need no password here.
+      Press **Send me the code**.
     image:
       src: media/en/02-save-progress/4.webp
       alt: The page “Save my progress”. An email address is typed in the field. An arrow points at the button “Send me the code”.
@@ -94,7 +91,7 @@ steps:
         - 'The website drops it into your letter box: your email.'
         - Only you can open that box, so the ticket proves it is you.
         - It expires in minutes. Whoever holds it gets in as you.
-    warning: Never tell the code to anyone, not even on the phone. This website never calls you. Type the code only in its field.
+    warning: Type the code only on this website, and never tell it to anyone.
   - title: Type the code
     kind: do
     text: |
@@ -110,10 +107,10 @@ steps:
     kind: read
     text: |
       On another phone or computer, open this website and do these steps again with the same email address. Your finished lessons appear there too.
+
+      Not your own computer? When you finish, open **My progress**, press **My account**, then **Log out on this device**.
     image:
       src: media/en/02-save-progress/7.webp
       alt: The part “My account” of the page “Save my progress”. The button “Log out on this device” is circled.
-    tip: In the picture, the button **Log out on this device** is circled. You do not need to press it on your own phone or computer.
-    warning: Not your own computer? When you finish, open **My progress**, press **My account**, then **Log out on this device**.
 ---
-Many websites log you in this way: you type your email address and get a short code. Here you can try it without any risk.
+Many websites log you in this way: you type your email address and get a short code.

@@ -20,7 +20,6 @@ short:
   - Jūsų pažanga šiame įrenginyje išsaugoma savaime. Tam paskyros nereikia.
   - "{{#if features.emailCodeLogin}}Prisijungti reikia tik tada, kai norite tęsti kitame telefone ar kompiuteryje.{{else}}Prisijungimas šioje svetainėje dar neįjungtas. Kol kas atsispausdinkite pažangos kortelę: [**Mano pažanga**](tab:progress) › **Spausdinti pažangos kortelę**. Su ja tęsite kitame įrenginyje.{{/if}}"
   - "{{#if features.emailCodeLogin}}Slaptažodžio nėra. Įrašote savo el. pašto adresą ir el. paštu gaunate 6 skaitmenų kodą.{{else}}Kol kas pažanga niekur nesiunčiama.{{/if}}"
-  - "{{#if features.emailCodeLogin}}Kodą įveskite tik šioje svetainėje. Niekam jo nesakykite, kad ir kas prašytų.{{else}}Kai prisijungimas bus įjungtas, ši pamoka parodys, kaip tai padaryti.{{/if}}"
 explain:
   image: media/shared/explain/same-bookmark.svg
   alt: Dvi atverstos knygos ant dviejų stovų. Abiejose toje pačioje vietoje – toks pat geltonas skirtukas, juos jungia taškuota linija. Tarp jų žmogus laiko voką.
@@ -33,8 +32,6 @@ steps:
     kind: read
     text: |
       Svetainė pati įsimena, kurias pamokas baigėte. Baigta pamoka sąraše pažymėta žodžiu **Baigta**.
-
-      Prisijungti reikia tik tada, kai norite tęsti kitame telefone ar kompiuteryje.
     image:
       src: media/lt/02-save-progress/1.webp
       alt: Pamokų sąrašas. Pirmoji pamoka pažymėta žalia varnele ir žodžiu „Baigta“. Rodyklė rodo į šį žodį.
@@ -63,7 +60,7 @@ steps:
     text: |
       Laukelyje **Jūsų el. pašto adresas** (1) įrašykite savo adresą. Patikrinkite kiekvieną raidę.
 
-      Paspauskite **Atsiųsti man kodą**. Slaptažodžio čia nereikia.
+      Paspauskite **Atsiųsti man kodą**.
     image:
       src: media/lt/02-save-progress/4.webp
       alt: Puslapis „Išsaugoti mano pažangą“. Laukelyje įrašytas el. pašto adresas. Rodyklė rodo į mygtuką „Atsiųsti man kodą“.
@@ -92,7 +89,7 @@ steps:
         - Svetainė įmeta jį į jūsų pašto dėžutę – el. paštą.
         - Atrakinti ją galite tik jūs, todėl bilietas įrodo, kad tai jūs.
         - Jis galioja kelias minutes. Kas jį turi, tas įeina jūsų vardu.
-    warning: Kodo niekam nesakykite, net telefonu. Ši svetainė niekada neskambina. Kodą įrašykite tik jos laukelyje.
+    warning: Kodą įrašykite tik šioje svetainėje ir niekam jo nesakykite.
   - title: Įveskite kodą
     kind: do
     text: |
@@ -108,10 +105,10 @@ steps:
     kind: read
     text: |
       Kitame telefone ar kompiuteryje atsidarykite šią svetainę ir pakartokite šiuos žingsnius su tuo pačiu el. pašto adresu. Baigtos pamokos atsiras ir ten.
+
+      Kompiuteris ne jūsų? Baigę atidarykite **Mano pažanga**, paspauskite **Mano paskyra**, tada **Atsijungti šiame įrenginyje**.
     image:
       src: media/lt/02-save-progress/7.webp
       alt: Puslapio „Išsaugoti mano pažangą“ dalis „Mano paskyra“. Apibrėžtas mygtukas „Atsijungti šiame įrenginyje“.
-    tip: Paveikslėlyje apibrėžtas mygtukas **Atsijungti šiame įrenginyje**. Savo telefone ar kompiuteryje jo spausti nereikia.
-    warning: Kompiuteris ne jūsų? Baigę atidarykite **Mano pažanga**, paspauskite **Mano paskyra**, tada **Atsijungti šiame įrenginyje**.
 ---
-Taip prisijungiama daugelyje svetainių: įrašote el. pašto adresą ir gaunate trumpą kodą. Čia galite tai išbandyti ramiai.
+Taip prisijungiama daugelyje svetainių: įrašote el. pašto adresą ir gaunate trumpą kodą.
