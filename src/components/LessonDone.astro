@@ -59,7 +59,7 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
 <Base
   lang={lang}
   title={t('player.lessonDone')}
-  mainAttrs={{ 'data-finished': lesson.slug, 'data-device': device, 'data-lesson-href': localeHref(lang, 'lessons', lesson.slug) }}
+  mainAttrs={{ 'data-finished': lesson.slug, ...(device ? { 'data-device': device } : {}), 'data-lesson-href': localeHref(lang, 'lessons', lesson.slug) }}
   status={lesson.data.status}
 >
   <!-- On a laptop the result left, what comes next right (docs/DESIGN.md › End of lesson); on a
