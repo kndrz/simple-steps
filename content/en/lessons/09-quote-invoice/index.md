@@ -12,8 +12,8 @@ minutes: 15
 recipe: how-to
 level: advanced
 ai-stage: create
-teaches: [ai-draft, copy-paste]
-uses: [ask-ai]
+teaches: [ai-draft]
+uses: [copy-paste, ask-ai]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - chatgpt.com, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie window first,

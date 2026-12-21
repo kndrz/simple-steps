@@ -27,6 +27,7 @@ practiceFirst: true
 level: confident
 ai-stage: ask
 teaches: [ask-ai]
+uses: [type-text]
 short:
   - Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais, raštu arba balsu.
   - Žemiau paspauskite **Atidaryti chatgpt.com** (paskyros nereikia). Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti nebūtinus**.

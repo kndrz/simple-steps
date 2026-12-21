@@ -22,8 +22,8 @@ minutes: 10
 recipe: how-to
 level: advanced
 ai-stage: create
-teaches: [ai-draft, copy-paste]
-uses: [ask-ai]
+teaches: [ai-draft]
+uses: [copy-paste, ask-ai]
 short:
   - Savais žodžiais pasakykite DI, kam skirta žinutė ir ką norite pasakyti.
   - 'Paprašykite: „Parašyk trumpą, šiltą žinutę.“'

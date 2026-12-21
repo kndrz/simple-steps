@@ -12,7 +12,7 @@ recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-photo]
-uses: [ask-ai]
+uses: [take-photo, ask-ai]
 # Facts checked 2026-12-14:
 # - Photos are added with the "+" next to the message field; free accounts have a daily limit on uploads:
 #   OpenAI Help, https://help.openai.com/en/articles/8555545-file-uploads-faq

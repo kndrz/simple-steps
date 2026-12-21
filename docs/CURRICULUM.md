@@ -25,7 +25,7 @@ flowchart TB
     end
     subgraph TP["Topics: what about · groups.yaml · group:"]
       direction LR
-      T1[Your device] ~~~ T2[The internet] ~~~ T3[Stay in touch] ~~~ T4[Get to know AI]
+      T1[The internet] ~~~ T2[Your device] ~~~ T3[Stay in touch] ~~~ T4[Get to know AI]
       T5[Everyday life] ~~~ T6[Use AI for work] ~~~ T7["Services and<br/>paperwork"] ~~~ T8["Stay safe<br/>in every level"]
     end
     LV ~~~ AI ~~~ TP
@@ -83,12 +83,45 @@ test or grade anyone.
 
 Each level in `content/<lang>/levels.yaml` has a title, a one-line summary, a "you can already …"
 line, its everyday word and the questions of "Where do I start?". The **topics** are the tracks in
-`content/<lang>/groups.yaml` (the field keeps its old name, `group:`): Your device, The internet,
+`content/<lang>/groups.yaml` (the field keeps its old name, `group:`): The internet, Your device,
 Stay in touch, Get to know AI, Everyday life, Use AI for work, Services and paperwork, Stay safe. A
 topic with no lessons is not shown. Safety is not a last chapter: every level has its own lesson in
 Stay safe, and `lessons:check` gives a hint when one is missing.
 
 <img src="screenshots/levels-phone-light.png" alt="The page Lessons by level on a phone: one sentence that nothing is locked, a link Where do I start?, then a card per level with its name, its everyday word, who it is for and the number of lessons." width="260">
+
+## First steps on the device
+
+Every later lesson assumes a few things the hands already know: type into a box, take a photo,
+copy a text and paste it somewhere else. The AI lessons need all three (a question typed, a photo
+of a letter, an answer copied out). So the **Start** level teaches them in the topic **Your
+device**, before any lesson uses them, each with a practice screen first (decision 008,
+`practiceFirst`): try within ten seconds on a copy of a messages app, then do it for real.
+
+| Lesson | Teaches | Its practice (`screen: messages`) | Then for real |
+|---|---|---|---|
+| 23 Type in a box | `type-text` | press the box, type, fix a swapped letter, send | the notes app: a short list, a word fixed |
+| 24 Take a photo and send it | `take-photo` | the camera key, the round button, keep it, send | the camera app, zoom in with two fingers, send from a chat |
+| 25 Copy and paste | `copy-paste` | hold a message, Copy, hold the box, Paste | a message into a note, then only a part of it |
+
+- **The order:** typing first, everything else needs it; the photo next, it needs only a press;
+  copy and paste last, it needs a press and hold and a drag, the gestures beginners find hardest.
+  An eye-tracking study saw people unable to tell a short press from a long one
+  ([arXiv 2101.00792](https://arxiv.org/pdf/2101.00792)); 100 people aged 61 to 92 differed most on
+  long press and drag ([Springer](https://link.springer.com/chapter/10.1007/978-3-319-48746-5_43)).
+  So the practice answers a short tap on a part to hold with "keep your finger on it a little
+  longer" (`hold: true`).
+- **No lesson of its own for scrolling and zooming.** Courses teach the gestures together and while
+  doing something else (Good Things Foundation, [Using a touchscreen](https://goodthingsfoundation.org/dam/jcr:bb774270-9b6d-47e6-9a20-b4d728fd3f97/Learning%20guide%20Using%20a%20touchscreen.pdf);
+  GCFGlobal, [Using iOS](https://edu.gcfglobal.org/en/iphonebasics/using-ios/1)). Zooming comes
+  in the photo lesson, where it has a reason: is the photo sharp?
+- **Choosing a photo** is one step of lesson 24 (the photo sign by the box opens the newest photos
+  first, as Android's [photo picker](https://developer.android.com/training/data-storage/shared/photo-picker)
+  does). The words on the buttons are read from the systems' own translations (iOS 26 through
+  applelocalization.com, Android's `frameworks/base` strings), not from help pages.
+- **Linked from the AI lessons:** lessons 5, 7, 9, 10 and 12 use `type-text` or `copy-paste`,
+  lessons 6 and 8 `take-photo`; their first page says "Good to know first" with a link to the basic
+  ([the skills map](#the-skills-map)). Nothing is locked.
 
 ## The AI ladder
 

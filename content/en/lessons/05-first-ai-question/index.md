@@ -27,6 +27,7 @@ practiceFirst: true
 level: confident
 ai-stage: ask
 teaches: [ask-ai]
+uses: [type-text]
 short:
   - AI (artificial intelligence) is a program you talk to in plain words, typed or spoken.
   - Press **Open chatgpt.com** below (no account needed). A window about cookies opens first? Press **Reject non-essential**.

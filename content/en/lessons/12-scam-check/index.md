@@ -11,8 +11,8 @@ minutes: 10
 recipe: stay-safe
 level: confident
 ai-stage: check
-teaches: [ai-second-opinion, copy-paste]
-uses: [ask-ai, spot-scam]
+teaches: [ai-second-opinion]
+uses: [copy-paste, ask-ai, spot-scam]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie

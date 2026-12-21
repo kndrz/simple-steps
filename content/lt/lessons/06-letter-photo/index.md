@@ -29,7 +29,7 @@ recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-photo, ai-explain]
-uses: [ask-ai]
+uses: [take-photo, ask-ai]
 short:
   - Uždenkite vardą, adresą, asmens kodą ir sąskaitų, sutarčių ar bylų numerius. Tada ryškiai nufotografuokite laišką.
   - 'Nusiųskite nuotrauką DI ir paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?“'

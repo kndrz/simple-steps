@@ -9,8 +9,8 @@ minutes: 10
 recipe: stay-safe
 level: confident
 ai-stage: check
-teaches: [ai-second-opinion, copy-paste]
-uses: [ask-ai, spot-scam]
+teaches: [ai-second-opinion]
+uses: [copy-paste, ask-ai, spot-scam]
 # Facts checked 2026-12-14 (Lithuania):
 # - Hang up, call the bank yourself on its official number, 112 for fraud: Lietuvos bankas and police,
 #   https://www.lb.lt/lt/naujienos/pradedama-kampanija-padek-rageli-raginama-nesuteikti-sukciams-progos

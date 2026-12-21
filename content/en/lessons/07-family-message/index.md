@@ -24,8 +24,8 @@ minutes: 10
 recipe: how-to
 level: advanced
 ai-stage: create
-teaches: [ai-draft, copy-paste]
-uses: [ask-ai]
+teaches: [ai-draft]
+uses: [copy-paste, ask-ai]
 short:
   - Tell AI who the message is for and what you want to say, in your own words.
   - 'Ask: “Write a short, warm message.”'

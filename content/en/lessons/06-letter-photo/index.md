@@ -26,7 +26,7 @@ recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-photo, ai-explain]
-uses: [ask-ai]
+uses: [take-photo, ask-ai]
 short:
   - Cover your name, address, ID number and any account, contract or reference number. Then take a sharp photo of the letter.
   - 'Send the photo to AI and ask: “Explain this in simple words. What do I have to do, and by when?”'

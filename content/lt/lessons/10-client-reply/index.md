@@ -10,8 +10,8 @@ minutes: 10
 recipe: how-to
 level: advanced
 ai-stage: create
-teaches: [ai-draft, copy-paste]
-uses: [ask-ai]
+teaches: [ai-draft]
+uses: [copy-paste, ask-ai]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - Chats may be used to improve the model unless the setting is switched off, so personal details stay out:
