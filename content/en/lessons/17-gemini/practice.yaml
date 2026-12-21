@@ -87,3 +87,47 @@ try:
         hint: It is the first of the two keys, **Turn off**.
   done:
     text: 'Training is off in the practice. Now do it for real in the Gemini tab: press **Settings**, **Gemini History**. Remove the tick and press **Turn off**.'
+
+# "Check yourself" (docs/LESSONS.md, "Try it and Check yourself"). Translating: keep the order of the
+# answers, right: and the pictures; bold names are the steps' own words.
+check:
+  - question: You use Gmail. What do you need to sign in to Gemini?
+    image:
+      src: third-party/en/17-gemini/2.webp
+      alt: The Gemini page. An arrow points at the Sign in button at the top right, which is circled.
+      credit: Gemini is a trademark of Google LLC.
+    answers:
+      - text: Your Gmail account.
+        right: true
+        why: Gmail is a Google account. Choose it, or type its address.
+      - text: A new account, just for Gemini.
+        why: No need. Your Gmail account works for Gemini too.
+      - text: A paid plan.
+        why: Gemini is free with a Google account. Close any offer to pay.
+  - question: On the Gemini website, you press the circled microphone and speak. What happens?
+    image:
+      src: third-party/en/17-gemini/4.webp
+      alt: The Gemini page. An arrow points at the microphone at the right end of the text field, which is circled.
+      credit: Gemini is a trademark of Google LLC.
+    answers:
+      - text: Your words appear as text, and you send them as usual.
+        right: true
+        why: The microphone writes for you. Check the words, then press the arrow.
+      - text: Gemini answers aloud.
+        why: That is **Live**, in the phone app. On the website the microphone writes for you.
+      - text: Nothing. The microphone works only in the app.
+        why: It works on the website too. The first time, allow the use of the microphone.
+  - question: What is the circled speech bubble with a dashed line for?
+    image:
+      src: media/shared/gemini/temporary.svg
+      alt: The side panel of Gemini. 1 is the menu sign at the top. 2 is the line for a new chat, with a pen. 3 is the speech bubble drawn with a dashed line next to it, circled.
+    answers:
+      - text: A temporary chat, kept out of your list of chats.
+        right: true
+        why: It is not used for training either. Google still keeps it for about two months.
+      - text: A new chat, saved as usual.
+        why: That is **New chat**, the line next to it (2).
+      - text: It deletes the chat you are in.
+        why: Deleting is in the three dots next to a chat.
+      - text: It turns off training on all your chats.
+        why: That is the tick in **Gemini History**. The dashed bubble is for one chat.
