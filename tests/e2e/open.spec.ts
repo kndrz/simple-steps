@@ -226,6 +226,11 @@ test("an outside link in a lesson's text opens in a new tab, says so, and the le
   await standIn(context);
   await page.goto(linked!);
   const link = page.locator('main a[href^="https://"]:not([data-open])').first();
+  // A link in a folded tip: open the fold first, as a learner does (a closed fold hides its words).
+  await link.evaluate((a) => {
+    const fold = a.closest('details');
+    if (fold) fold.open = true;
+  });
   await expect(link).toHaveAttribute('target', '_blank');
   await expect(link).toHaveAttribute('rel', 'noopener');
   await expect(link.locator('.visually-hidden')).toHaveText(say(config.defaultLocale, 'open.newTab'));
