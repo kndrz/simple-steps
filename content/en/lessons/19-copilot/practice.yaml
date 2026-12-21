@@ -88,3 +88,45 @@ try:
         hint: Press the second line, **Allow ads personalization**.
   done:
     text: 'Both switches are off in the practice. Now do it for real in the Copilot tab: press your name, **Settings**, **Personalization**. Then switch off both.'
+
+# "Check yourself" (docs/LESSONS.md, "Try it and Check yourself"): ideas, not the exact labels, which
+# nobody checked on a signed-in screen. Translating: keep the order of the answers, right: and the pictures.
+check:
+  - question: You are not signed in to Copilot, and you want to talk to it by voice. What do you do first?
+    image:
+      src: media/shared/copilot/voice.svg
+      alt: The Copilot page. At the right end of the text field, the microphone button is circled.
+    answers:
+      - text: Sign in with a free Microsoft account.
+        right: true
+        why: Voice works only when you are signed in. The account is free.
+      - text: Pay for a bigger plan.
+        why: No need. Voice comes with the free account.
+      - text: Download the app.
+        why: No need. Once you are signed in, the website talks too.
+  - question: You told Copilot about your knee operation. You would rather it did not keep such details about you. What do you do?
+    image:
+      src: media/shared/copilot/settings.svg
+      alt: The settings of Copilot. The number 1 marks the section with a person sign. The number 2 marks two switches, still on and circled together.
+    answers:
+      - text: Switch off its memory in the settings.
+        right: true
+        why: Memory is what Copilot keeps about you. You can also delete what it has already saved.
+      - text: Switch off personalised ads.
+        why: That switch is about ads from your chats. Memory is the other one.
+      - text: Look for the training switch.
+        why: 'The new Copilot has none: Microsoft says its chats do not train its AI. Memory is the switch you want.'
+      - text: Sign out of Copilot.
+        why: The details stay with your account. Switch off the memory instead.
+  - question: Copilot has no temporary chat. You asked it a private question and have your answer. What now?
+    image:
+      src: media/shared/copilot/send.svg
+      alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
+    answers:
+      - text: Delete that chat.
+        right: true
+        why: Then it is gone from your list. That is the way Copilot offers for private matters.
+      - text: Nothing. Copilot forgets it by itself.
+        why: The chat stays in your list until you delete it.
+      - text: Start a new chat, so the old one is hidden.
+        why: The old one stays in your list. Delete it instead.
