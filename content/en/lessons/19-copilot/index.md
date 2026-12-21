@@ -55,7 +55,6 @@
 id: 19-copilot
 status: published
 translatedFrom: {lang: lt, source: "fa8460ac0787"}
-countryChecked: [step 3 warning]
 unverified: copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-20); what follows Next, the plus sign and its menu, and where your name and the settings sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
 group: ai
@@ -73,7 +72,7 @@ short:
   - It may answer without signing in, or ask you to sign in first. A free Microsoft account saves your chats and adds voice.
   - Ask in plain words. Type, speak (the voice button) or add a photo (the plus sign).
   - Microsoft says that chats in the new Copilot app do not train its AI models. Even so, switch off **Saved memories** and **Allow ads personalization**.
-  - 'Never type passwords, card numbers or ID numbers. Copilot has no temporary chat: after a private question, delete that chat.'
+  - 'There is no need to send AI your passwords or card PINs. Copilot has no temporary chat: after a private question, delete that chat.'
 open: https://copilot.com
 explain:
   image: media/shared/explain/counter-fourth.svg
@@ -83,9 +82,6 @@ explain:
     - It may answer simple questions without asking who you are.
     - Signed in to Windows or Outlook? It already keeps your talks.
     - 'Notes about you, ads from your talks: you can switch both off.'
-# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
-country:
-  step 3 warning: '"codes from your bank": a fork may name its national e-ID or bank code app'
 steps:
   - title: Open Copilot
     kind: do
@@ -97,7 +93,7 @@ steps:
     image:
       src: media/shared/copilot/open.svg
       alt: A browser window. The address bar at the top shows copilot.com and is circled. Under it is the Copilot page with a text field for a question at the bottom.
-    tip: 'Copilot is an AI app from the company Microsoft. You ask in plain words, and it answers in writing or aloud. You can also install it on Windows and on phones: then check that the maker is Microsoft.'
+    tip: 'You can also install the app on Windows and on phones: then check that the maker is Microsoft.'
   - title: Sign in with a Microsoft account
     kind: do
     away: notice
@@ -110,7 +106,7 @@ steps:
       alt: Microsoft's page Sign in. The field for an email address is circled. Under it, an arrow points at the link Create one!
       marked: [Create one!]
       credit: Microsoft is a trademark of the Microsoft group of companies.
-    tip: 'A free Microsoft account saves your chats and adds voice and longer conversations. Without signing in, Copilot can answer simple questions, but nothing is saved. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that offer.'
+    tip: 'Without signing in, Copilot can answer simple questions, but nothing is saved. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that offer.'
   - title: Ask your first question
     kind: do
     text: |
@@ -123,7 +119,6 @@ steps:
       src: media/shared/copilot/send.svg
       alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
     tip: The answer appears after a few seconds. Too long? Write **Shorter.** More about asking is in the lesson [Your first question to AI](lesson:05-first-ai-question).
-    warning: Never type passwords, your bank card number, your ID number or codes from your bank.
   - title: Talk instead of typing
     kind: do
     text: |
@@ -148,7 +143,6 @@ steps:
       alt: The Copilot page. The plus sign at the left end of the text field is circled.
       marked: [+]
     tip: 'Copilot can look at a plant, a broken part, a letter or an error on a screen. It may ask you to sign in before it takes a photo. A whole lesson on photos: [Photo of a letter: ask AI](lesson:06-letter-photo).'
-    warning: Before you send the photo, cover names, addresses and document numbers on it.
   - title: Switch off memory and personalised ads
     kind: do
     text: |
@@ -162,7 +156,7 @@ steps:
     tip: |
       **Saved memories** are the details Copilot keeps about you. **Allow ads personalization** lets ads use your chats. There is no training switch: Microsoft says chats in the new Copilot app do not train its AI models. **Settings** is the line with a gear.
 
-      Want to delete what is already saved too? That is up to you: press **Manage**, then **Delete all memories**. It cannot be undone.
+      Want to delete what is already saved too? Press **Manage**, then **Delete all memories**. It cannot be undone.
 
       No **Personalization**? Then your Copilot is the older one: open **Privacy** in the profile menu. There, switch off **Training on conversation activity** and **Training on voice conversations**.
   - title: For private matters, ask, then delete
@@ -174,8 +168,7 @@ steps:
     image:
       src: media/shared/copilot/send.svg
       alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
-    tip: Signed out, Copilot may not let you ask at all, only ask you to sign in again. So the surest way is to ask signed in and delete the chat afterwards. Switched off **Saved memories** in step 6? Then Copilot keeps nothing about you from this chat.
-    warning: Deleted or not, do not type passwords or codes here either.
+    tip: Switched off **Saved memories** in step 6? Then Copilot keeps nothing about you from this chat.
   - title: Delete chats you no longer need
     kind: do
     text: |

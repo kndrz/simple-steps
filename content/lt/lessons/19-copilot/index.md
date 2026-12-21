@@ -74,7 +74,7 @@ short:
   - Jis gali atsakyti ir neprisijungus arba pirma paprašyti prisijungti. Nemokama „Microsoft“ paskyra išsaugo jūsų pokalbius ir prideda balsą.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite (balso mygtukas) arba pridėkite nuotrauką (pliuso ženklas).
   - „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Vis tiek išjunkite išsaugotus prisiminimus (**Saved memories**) ir reklamos suasmeninimą (**Allow ads personalization**).
-  - 'Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Laikino pokalbio „Copilot“ neturi: paklausę asmeniško dalyko, tą pokalbį ištrinkite.'
+  - 'Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia. Laikino pokalbio „Copilot“ neturi: paklausę asmeniško dalyko, tą pokalbį ištrinkite.'
 open: https://copilot.com
 explain:
   image: media/shared/explain/counter-fourth.svg
@@ -84,9 +84,6 @@ explain:
     - Į paprastus klausimus jis gali atsakyti ir neklausdamas, kas esate.
     - Prisijungiate prie „Windows“ ar „Outlook“? Langelis jau saugo jūsų pokalbius.
     - Užrašai apie jus, reklama iš jūsų pokalbių – abu galima išjungti.
-# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
-country:
-  step 3 warning: the national e-ID codes, "Smart-ID"
 steps:
   - title: Atsidarykite „Copilot“
     kind: do
@@ -98,7 +95,7 @@ steps:
     image:
       src: media/shared/copilot/open.svg
       alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta copilot.com. Po ja – „Copilot“ puslapis su teksto laukeliu klausimui apačioje.
-    tip: '„Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu. Ją galima įsidiegti ir „Windows“ kompiuteryje bei telefone: tada patikrinkite, ar kūrėjas – „Microsoft“.'
+    tip: 'Programėlę galima įsidiegti ir „Windows“ kompiuteryje bei telefone: tada patikrinkite, ar kūrėjas – „Microsoft“.'
   - title: Prisijunkite su „Microsoft“ paskyra
     kind: do
     away: notice
@@ -111,7 +108,7 @@ steps:
       alt: „Microsoft“ puslapis „Prisijungti“. Apibrėžtas laukelis el. pašto adresui. Po juo rodyklė rodo į nuorodą „Susikurkite!“.
       marked: [Susikurkite!]
       credit: Microsoft yra „Microsoft“ įmonių grupės prekių ženklas.
-    tip: 'Nemokama „Microsoft“ paskyra išsaugo pokalbius, prideda balsą ir ilgesnius pokalbius. Neprisijungus „Copilot“ gali atsakyti į paprastus klausimus, bet niekas neišsaugoma. Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.'
+    tip: 'Neprisijungus „Copilot“ gali atsakyti į paprastus klausimus, bet niekas neišsaugoma. Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.'
   - title: Užduokite pirmąjį klausimą
     kind: do
     text: |
@@ -124,7 +121,6 @@ steps:
       src: media/shared/copilot/send.svg
       alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
     tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
-    warning: Niekada nerašykite slaptažodžių, banko kortelės numerio, asmens kodo ar „Smart-ID“ PIN kodų.
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
@@ -149,7 +145,6 @@ steps:
       alt: „Copilot“ puslapis. Teksto laukelio kairėje apibrėžtas pliuso ženklas.
       marked: [+]
     tip: '„Copilot“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Prieš priimdamas nuotrauką jis gali paprašyti prisijungti. Nuotraukoms skirta visa pamoka: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
-    warning: Prieš siųsdami uždenkite nuotraukoje vardus, adresus ir dokumentų numerius.
   - title: Išjunkite atmintį ir asmeninę reklamą
     kind: do
     text: |
@@ -163,7 +158,7 @@ steps:
     tip: |
       Išsaugoti prisiminimai (**Saved memories**) – tai, ką „Copilot“ kaupia apie jus. Reklamos suasmeninimas (**Allow ads personalization**) – reklama pagal jūsų pokalbius. Mokymo jungiklio nėra: „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Nustatymai „Microsoft“ programose lietuviškai vadinasi „Parametrai“: eilutė su krumpliaračiu.
 
-      Norite ištrinti ir tai, kas jau išsaugota? Tai jūsų pasirinkimas: spauskite **Manage**, tada **Delete all memories**. Atkurti nebus galima.
+      Norite ištrinti ir tai, kas jau išsaugota? Spauskite **Manage**, tada **Delete all memories**. Atkurti nebus galima.
 
       Nerandate **Personalization**? Tada jūsų „Copilot“ senesnis: profilio meniu atidarykite privatumo skiltį (**Privacy**). Ten išjunkite **Training on conversation activity** ir **Training on voice conversations**.
   - title: Asmeniškiems dalykams – paklauskite ir ištrinkite
@@ -175,8 +170,7 @@ steps:
     image:
       src: media/shared/copilot/send.svg
       alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
-    tip: Atsijungus „Copilot“ gali ir neleisti klausti, tik prašyti vėl prisijungti. Todėl patikimiausia – klausti prisijungus ir po to pokalbį ištrinti. 6 žingsnyje išjungėte prisiminimus (**Saved memories**)? Tada iš šio pokalbio „Copilot“ apie jus nieko neįsimins.
-    warning: 'Ištrinsite ar ne, slaptažodžių ir kodų nerašykite ir čia.'
+    tip: 6 žingsnyje išjungėte prisiminimus (**Saved memories**)? Tada iš šio pokalbio „Copilot“ apie jus nieko neįsimins.
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
@@ -195,6 +189,6 @@ Viskas, kas čia aprašyta, nemokama. „Microsoft“ turi ir mokamų planų. Mo
 
 Antrojo žingsnio paveikslėlis – tikras „Microsoft“ prisijungimo puslapis. Kiti – „Copilot“ ekrano piešiniai be užrašų. Pažymėta vieta – ta, kurią reikia spausti.
 
-Kiekvieną mygtuką vadiname lietuviškai, o skliaustuose rašome jo užrašą anglų kalba, kaip jį vadina „Microsoft“: pokalbiai (**Chats**). Jūsų „Copilot“ lietuviškas? Ieškokite mygtuko, kuris daro tą patį. Nustatymai „Microsoft“ programose vadinasi „Parametrai“.
+Kiekvieną mygtuką vadiname lietuviškai, o skliaustuose rašome jo užrašą anglų kalba, kaip jį vadina „Microsoft“: pokalbiai (**Chats**). Jūsų „Copilot“ lietuviškas? Ieškokite mygtuko, kuris daro tą patį.
 
 2026 m. „Microsoft“ atnaujino „Copilot“ programėlę. Ši pamoka aprašo naująją. Programėlės dažnai keičiasi.
