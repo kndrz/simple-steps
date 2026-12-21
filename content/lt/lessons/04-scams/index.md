@@ -78,7 +78,7 @@ steps:
       src: media/shared/safety/scam-message.svg
       alt: Telefone – žinutė. Skaičiumi 1 pažymėtas nepažįstamas siuntėjas, 2 – eilutė su laikrodžiu, 3 – mėlyna nuoroda su raudonu kryželiu šalia.
     tip: |
-      Tai dažniausia apgavystė. Netikra svetainė paprašys kortelės duomenų. Tokia pati žinutė gali ateiti ir banko ar elektros tiekėjo vardu. Taisyklė ta pati.
+      Netikra svetainė paprašys kortelės duomenų. Tokia pati žinutė gali ateiti ir banko ar elektros tiekėjo vardu. Taisyklė ta pati.
 
       Lietuvoje sukčiai dažnai rašo „Lietuvos pašto“, DPD, „Sodros“ ar VMI vardu. Nė viena iš jų žinute neprašo kortelės duomenų ar kodų.
     warning: Nuorodos nespauskite – ji veda į netikrą svetainę.
@@ -99,7 +99,7 @@ steps:
     kind: do
     away: true
     text: |
-      Pasiruoškite dabar, kol niekas neskubina. Numerį imkite iš kortelės kitos pusės ar oficialios banko svetainės.
+      Numerį imkite iš mokėjimo kortelės kitos pusės ar oficialios banko svetainės.
 
       Programėlėje „Telefonas“ įveskite jį, bet neskambinkite. Paspauskite naujo kontakto mygtuką („iPhone“: **Įtraukti numerį**). Išsaugokite jį vardu „Mano bankas“.
     image:
@@ -109,7 +109,7 @@ steps:
     tip: |
       „iPhone“ telefone paspauskite **Įtraukti numerį**, tada **Sukurti naują adresatą**. „Android“ telefone paspauskite **Kurti naują kontaktą**. Kai kuriuose telefonuose žodžiai šiek tiek kitokie. Numerį rasite ir banko sutartyje.
 
-      Abejojate, ar skambino tikrai bankas? Padėję ragelį, paskambinkite jam patys šiuo numeriu. Neskambinkite numeriu, kurį padiktavo skambinęs žmogus arba kuris parašytas žinutėje.
+      Abejojate, ar skambino tikrai bankas? Padėję ragelį, paskambinkite jam patys šiuo numeriu.
   - title: „Mama, sugedo mano telefonas“
     kind: spot
     text: |
@@ -121,7 +121,7 @@ steps:
     image:
       src: media/shared/safety/scam-relative.svg
       alt: Kairėje nepažįstamas siuntėjas žinute prašo pinigų – taip nedarykite. Dešinėje – skambutis artimajam jo tikruoju numeriu.
-    tip: Dažniausiai artimasis atsilieps ir nieko apie tai nežinos. Šeimoje galite susitarti dėl slapto žodžio. Kas jo nežino, tas ne jūsų artimasis.
+    tip: Dažniausiai artimasis atsilieps ir nieko apie tai nežinos.
   - title: Pasiūlymas, kuris per geras
     kind: spot
     text: |
@@ -131,7 +131,6 @@ steps:
     image:
       src: media/shared/safety/scam-offer.svg
       alt: Žvejybos kabliukas su monetomis vietoj masalo. Šalia – dovanų dėžė ir raudonas kryželis.
-    tip: Kortelės kodų ir slaptažodžių pinigams gauti niekada nereikia.
   - title: Prašymas patvirtinti, kurio nelaukėte
     kind: spot
     text: |
@@ -157,8 +156,6 @@ steps:
       src: media/shared/safety/act-fast.svg
       alt: 'Trys žingsniai: 1 – skambutis bankui, 2 – skambutis policijai, 3 – senas raktas pakeičiamas nauju.'
     tip: Bankas gali sustabdyti mokėjimą ir užblokuoti kortelę. Lietuvoje policijai skambinkite 112 arba praneškite svetainėje [epolicija.lt](https://www.epolicija.lt). Apie netikras žinutes ir svetaines galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.
-
-      „Smart-ID“ PIN kodų pakeisti negalima, todėl paskyrą reikia susikurti iš naujo.
     warning: Pasakėte „Smart-ID“ PIN? Ištrinkite tą paskyrą ir susikurkite naują.
 ---
 Sukčiai nėra kvaili, ir apgauti galima bet ką. Ši pamoka parodo, kaip jie veikia ir ką tada daryti.

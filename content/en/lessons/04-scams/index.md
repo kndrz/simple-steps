@@ -59,7 +59,7 @@ steps:
       src: media/shared/safety/scam-message.svg
       alt: A message on a phone. The number 1 marks an unknown sender, 2 marks a line with a clock, 3 marks a blue link with a red cross next to it.
     tip: |
-      This is the most common scam. The fake website asks for your card details. The same kind of message can come in the name of a bank or an electricity company. The rule is the same.
+      The fake website asks for your card details. The same kind of message can come in the name of a bank or an electricity company. The rule is the same.
 
       Scammers often use the names of the post office, delivery companies and the tax office. None of them asks for card details or codes in a message.
     warning: Do not press the link. It opens a fake website.
@@ -80,7 +80,7 @@ steps:
     kind: do
     away: true
     text: |
-      Get ready now, while nobody is hurrying you. Take the number from the back of your bank card or the bank's official website.
+      Take the number from the back of your bank card or the bank's official website.
 
       In the Phone app, type it in, but do not call. Press the new contact button (iPhone: **Add Number**). Save it with the name “My bank”.
     image:
@@ -90,7 +90,7 @@ steps:
     tip: |
       On an iPhone, press **Add Number**, then **Create New Contact**. On an Android phone, press **Create new contact**. On some phones the words are a little different. The number is in your contract with the bank too.
 
-      You are not sure if the call really came from your bank? End the call, then call the bank yourself on this number. Do not call a number that the caller gave you, or a number written in the message.
+      You are not sure if the call really came from your bank? End the call, then call the bank yourself on this number.
   - title: “Mum, my phone is broken”
     kind: spot
     text: |
@@ -102,7 +102,7 @@ steps:
     image:
       src: media/shared/safety/scam-relative.svg
       alt: On the left an unknown sender asks for money in a message, which you should not answer. On the right a call to the relative on their real number.
-    tip: Most often your relative answers and knows nothing about it. Your family can agree on a secret word. Anyone who does not know it is not your relative.
+    tip: Most often your relative answers and knows nothing about it.
   - title: An offer that is too good
     kind: spot
     text: |
@@ -112,7 +112,6 @@ steps:
     image:
       src: media/shared/safety/scam-offer.svg
       alt: A fishing hook with coins on it as bait. Next to it a gift box and a red cross.
-    tip: Card codes and passwords are never needed to receive money.
   - title: A request to confirm that you did not expect
     kind: spot
     text: |
