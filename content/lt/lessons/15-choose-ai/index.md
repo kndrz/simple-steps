@@ -25,7 +25,7 @@
 #   "Download the app" key on a phone ("Sign in" on a computer); a home connection may still get the chat.
 #   So step 4 says it may ask for an account first, and step 8 names that page in sight: press nothing
 #   there (in quotes, not bold), keep ChatGPT. Lesson 19 step 1 names the same page.
-# Country (also country: below): short line 2, step 2, step 4 and the step 7 tip say that ChatGPT works
+# Country (also country: below): short line 2, step 2 and step 4 say that ChatGPT works
 #   without an account: true in Lithuania; the English template says "in many countries".
 id: 15-choose-ai
 status: published
@@ -44,7 +44,7 @@ short:
   - 'Nenorite lyginti? [Pradėkite su „ChatGPT“](lesson:16-chatgpt). Jis žinomiausias, ir jį galima išbandyti be paskyros.'
   - Turite „Google“ paskyrą („Android“ telefoną, „Gmail“)? Rinkitės [„Gemini“](lesson:17-gemini). Prisijungiate prie „Windows“ ar „Outlook“? Rinkitės [„Copilot“](lesson:19-copilot).
   - Nemokamos versijos užtenka. Kiekvieną pasiūlymą mokėti uždarykite.
-  - Bet kurioje iš jų nustatymuose išjunkite, kad ji mokytųsi iš jūsų pokalbių ir juos įsimintų. Niekada nerašykite slaptažodžių ar banko duomenų.
+  - Bet kurioje iš jų nustatymuose išjunkite, kad ji mokytųsi iš jūsų pokalbių ir juos įsimintų.
 explain:
   image: media/shared/explain/four-counters.svg
   alt: 'Salė su keturiais langeliais greta. Už kiekvieno – toks pat pagalbininkas, virš jo – ženklas su paprasta figūra: apskritimu, kvadratu, trikampiu, rombu. Žmogus žiūri į juos.'
@@ -87,12 +87,11 @@ steps:
       2. Prisijungiate prie savo „Windows“ ar „Outlook“: [„Copilot“](lesson:19-copilot).
       3. Neturite nė vienos ar nežinote: [„ChatGPT“](lesson:16-chatgpt).
 
-      Tinka keli? Bet kuri tiks.
+      Tinka keli? Bet kuri tiks. Atsidarykite ją mygtuku jos pamokoje.
     image:
       src: media/shared/ai-basics/choose-have.svg
       alt: 'Trys atvejai, nuo kiekvieno rodyklė veda žemyn į programėlės pavadinimą. 1: telefonas su voku – Gemini. 2: stalinis kompiuteris – Copilot. 3: naršyklės langas – ChatGPT.'
     tip: 'Su jau turima paskyra registruotis nereikia. Prisijungimas prie „Windows“ ar „Outlook“ dažniausiai yra „Microsoft“ paskyra. Darbo paskyra priklauso darbdaviui: asmeniškiems klausimams jos nenaudokite.'
-    warning: 'Programėlę atsidarykite mygtuku jos pamokoje: parduotuvėse būna kopijų.'
   - title: Ko kiekviena prašo iš jūsų
     kind: read
     text: |
@@ -120,25 +119,22 @@ steps:
   - title: Jungikliai ir viena taisyklė
     kind: read
     text: |
-      Pirmą dieną padarykite du dalykus.
+      Nustatymuose išjunkite jungiklius, kurie leidžia programėlei mokytis iš pokalbių ir juos įsiminti. Kur jie, parodo kiekvienos programėlės pamoka.
 
-      1. Nustatymuose išjunkite jungiklius, kurie leidžia programėlei mokytis iš pokalbių ir juos įsiminti. Kur jie, parodo kiekvienos programėlės pamoka.
-      2. Įsiminkite, ko pokalbyje niekada nerašoma: slaptažodžių, kodų, banko kortelės numerių, asmens kodo.
+      Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
     image:
       src: media/shared/ai-basics/training-off.svg
       alt: DI programėlės nustatymų sąrašas. Vidurinio nustatymo – apie mokymąsi iš jūsų pokalbių – jungiklis dar įjungtas ir apibrėžtas.
-    tip: Dauguma programėlių turi ir pokalbį, kuris nelieka jūsų pokalbių sąraše. Dažnai jis vadinamas laikinuoju arba inkognito. Įmonė jį vis tiek kurį laiką saugo, todėl slaptažodžių ir kodų nerašykite ir ten.
   - title: Vis dar abejojate? Paklauskite dviejų
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Sugalvokite tikrą, jums rūpimą klausimą. Paspauskite **Atidaryti chatgpt.com** ir jį užduokite. „ChatGPT“ adresas – chatgpt.com (pažymėta paveikslėlyje). Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
+      Sugalvokite tikrą, jums rūpimą klausimą. Paspauskite **Atidaryti chatgpt.com**: jo adresas chatgpt.com pažymėtas paveikslėlyje. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Tada užduokite klausimą.
 
       Klausimą įsiminkite: kitame žingsnyje tą patį paklausite antros programėlės.
     image:
       src: media/shared/chatgpt/open.svg
       alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta chatgpt.com. Po ja – „ChatGPT“ puslapis su teksto laukeliu klausimui.
-    tip: Daugelyje šalių „ChatGPT“ atsako be paskyros.
   - title: Paklauskite to paties „Copilot“ ir palyginkite
     kind: do
     open: {url: https://copilot.com, name: Copilot}
@@ -149,14 +145,8 @@ steps:
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: Viršuje – vienas klausimas, nuo jo rodyklės veda į du telefonus. Kiekviename – kitoks atsakymas. Telefonas su trumpesniu atsakymu apibrėžtas ir pažymėtas varnele.
-    tip: 'Kai kuriuos lankytojus „Copilot“ pirmiausia prašo prisijungti su „Microsoft“ paskyra: kaip tai padaryti, rodo [„Copilot“ pamoka](lesson:19-copilot). Tiks ir bet kurios kitos dvi iš keturių. Kiekviena turi savo pamoką: [„ChatGPT“](lesson:16-chatgpt), [„Gemini“](lesson:17-gemini), [„Claude“](lesson:18-claude). Geriausios visiems nėra. Geriausia ta, kurios atsakymus suprantate.'
+    tip: 'Kai kuriuos lankytojus „Copilot“ pirmiausia prašo prisijungti su „Microsoft“ paskyra: kaip tai padaryti, rodo [„Copilot“ pamoka](lesson:19-copilot).'
 ---
 Niekas nemoka už tai, kad būtų paminėtas šioje pamokoje, ir ši svetainė iš jūsų pasirinkimo nieko neuždirba.
-
-Raskite savo atvejį:
-
-- Jei nenorite lyginti, pradėkite nuo [„ChatGPT“](lesson:16-chatgpt).
-- Jei turite „Google“ paskyrą („Android“ telefoną, „Gmail“), pradėkite nuo [„Gemini“](lesson:17-gemini).
-- Jei prisijungiate prie „Windows“ ar „Outlook“, pradėkite nuo [„Copilot“](lesson:19-copilot).
 
 Kiekviena iš keturių turi savo pamoką: [„ChatGPT“](lesson:16-chatgpt), [„Gemini“](lesson:17-gemini), [„Claude“](lesson:18-claude), [„Copilot“](lesson:19-copilot). Visos keturios pradžiai nemokamos.

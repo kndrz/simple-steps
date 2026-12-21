@@ -48,7 +48,7 @@ short:
   - 'You do not want to compare? [Start with ChatGPT](lesson:16-chatgpt). It is the best known, and in many countries it works without an account.'
   - You have a Google account (an Android phone, Gmail)? Choose [Gemini](lesson:17-gemini). You sign in to Windows or Outlook? Choose [Copilot](lesson:19-copilot).
   - The free version is enough. Close every offer to pay.
-  - In any of them, switch off the settings that let the app learn from your chats. Never type passwords or bank details.
+  - In any of them, switch off the settings that let the app learn from your chats.
 explain:
   image: media/shared/explain/four-counters.svg
   alt: 'A hall with four counters side by side. Behind each stands the same kind of helper, under a sign with a plain shape: a circle, a square, a triangle, a diamond. A person looks at them.'
@@ -91,12 +91,11 @@ steps:
       2. You sign in to your own Windows or Outlook: [Copilot](lesson:19-copilot).
       3. You have neither, or are not sure: [ChatGPT](lesson:16-chatgpt).
 
-      Several fit? Any one will do.
+      Several fit? Any one will do. Open it with the button in its lesson.
     image:
       src: media/shared/ai-basics/choose-have.svg
       alt: 'Three cases, each with an arrow down to the name of an app. 1: a phone with an envelope, Gemini. 2: a desktop computer, Copilot. 3: a browser window, ChatGPT.'
     tip: 'With an account you already have, you do not need to sign up. Signing in to Windows or Outlook usually means a Microsoft account. A work account belongs to your employer: do not use it for private questions.'
-    warning: 'Use the button in the app''s lesson: stores have fake apps.'
   - title: What each one asks of you
     kind: read
     text: |
@@ -124,25 +123,22 @@ steps:
   - title: The switches and one rule
     kind: read
     text: |
-      Do two things on the first day.
+      In the settings, turn off the switches that let the app learn from your chats and remember them. Each app's lesson shows where.
 
-      1. In the settings, turn off the switches that let the app learn from your chats and remember them. Each app's lesson shows where.
-      2. Remember what never goes into a chat: passwords, codes, bank card numbers, ID numbers.
+      There is no need to send AI your passwords or card PINs.
     image:
       src: media/shared/ai-basics/training-off.svg
       alt: A list of settings in an AI app. The middle one, about learning from your chats, has its switch still on, and circled.
-    tip: 'Most apps also have a chat that does not stay in your list, often called temporary or incognito. The company still keeps it for a while, so here too: no passwords, no codes.'
   - title: Still not sure? Ask two of them
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Think of a real question of your own. Press **Open chatgpt.com** and ask it. ChatGPT's address is chatgpt.com (marked in the picture). A window about cookies? Press **Reject non-essential**.
+      Think of a real question of your own. Press **Open chatgpt.com**: its address, chatgpt.com, is marked in the picture. A window about cookies? Press **Reject non-essential**. Then ask your question.
 
       Keep the question: in the next step you ask a second app the same.
     image:
       src: media/shared/chatgpt/open.svg
       alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.
-    tip: In many countries ChatGPT answers without an account.
   - title: Ask Copilot the same, and compare
     kind: do
     open: {url: https://copilot.com, name: Copilot}
@@ -153,14 +149,8 @@ steps:
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: One question at the top, with arrows to two phones. Each shows a different answer. The phone with the shorter answer is circled and ticked.
-    tip: 'Copilot asks some visitors to sign in with a Microsoft account first: [the Copilot lesson](lesson:19-copilot) shows how. Any other two of the four will do too. Each has its own lesson: [ChatGPT](lesson:16-chatgpt), [Gemini](lesson:17-gemini), [Claude](lesson:18-claude). There is no best one for everybody. The best one is the one whose answers you understand.'
+    tip: 'Copilot asks some visitors to sign in with a Microsoft account first: [the Copilot lesson](lesson:19-copilot) shows how.'
 ---
 Nobody pays to be named in this lesson, and this website earns nothing from your choice.
-
-Find your case:
-
-- If you do not want to compare, start with [ChatGPT](lesson:16-chatgpt).
-- If you have a Google account (an Android phone, Gmail), start with [Gemini](lesson:17-gemini).
-- If you sign in to Windows or Outlook, start with [Copilot](lesson:19-copilot).
 
 Each of the four has its own lesson: [ChatGPT](lesson:16-chatgpt), [Gemini](lesson:17-gemini), [Claude](lesson:18-claude), [Copilot](lesson:19-copilot). All four are free to start with.
