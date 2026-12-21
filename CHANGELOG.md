@@ -417,7 +417,8 @@ forks should read **Changed** and **Removed** before pulling).
   after them, so the first answer is on a 320 × 568 phone's first screen. The
   come-back card is tight on every screen (196 to 230px on a laptop, now 160px; across a page its
   keys stand right of its words, 94px). Try it's drawn address bar takes a row of its own under
-  400px, so "accounts.google.com" no longer breaks in two at 390px. On the card, "Print this page"
+  400px, so "accounts.google.com" no longer breaks in two at 390px, and at its end "Start again"
+  never waits half under Back / Next on a phone (it moves down whole). On the card, "Print this page"
   reads from the left on a phone. New checks in `tests/e2e/look.spec.ts`, `fold.spec.ts` (step
   text links and the come-back card at 320 × 568 to 1280 × 800) and `a11y.spec.ts` (text twice as
   big on every kind of page). Scores and boards: `docs/DESIGN.md` › "Look-and-feel round 3".
