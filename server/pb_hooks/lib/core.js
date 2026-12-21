@@ -187,18 +187,20 @@ function validRanges(text, min, max) {
 
 /**
  * What a word code keeps: the card's QR text as the site makes it (src/lib/progress/card.ts
- * encodeProgress), "v3~f=0-21,30~5=1-3,7.2!~12=1-4": lesson numbers, step ranges seen, after "."
- * the steps ticked "I did it", "!" = end reached, "f=" = lessons finished with every task done,
- * without their steps. Cards made before ticks were kept ("v2~…", no ".") are taken too. No
- * times, no names, no ids. Returns the text, or null for anything else (another type or version,
- * other characters, too long, a number out of range): the server stores only what a real card holds.
+ * encodeProgress), "v4~m8~f=0-21,30~5=1-3,7.2!~12=1-4": the card's revision ("m8", the step moves
+ * its numbers follow), lesson numbers, step ranges seen, after "." the steps ticked "I did it",
+ * "!" = end reached, "f=" = lessons finished with every task done, without their steps. Older
+ * cards ("v3~…" with ticks, "v2~…" without) are taken too. No times, no names, no ids. Returns
+ * the text, or null for anything else (another type or version, other characters, too long, a
+ * number out of range): the server stores only what a real card holds.
  */
 function cleanCardText(input) {
   if (typeof input !== 'string' || input.length > CARD_MAX) return null;
-  if (!/^v[23](~[0-9f=,!.-]+)+$/.test(input)) return null;
-  const v3 = input.charAt(1) === '3';
+  if (!/^(v[23]|v4~m\d{1,4})(~[0-9f=,!.-]+)+$/.test(input)) return null;
+  const v3 = input.charAt(1) !== '2'; // v3 and v4 carry ticks
   const parts = input.split('~');
-  for (let i = 1; i < parts.length; i++) {
+  // A v4 card's second part is its revision ("m8": the step moves it follows, src/lib/progress/moves.ts).
+  for (let i = input.charAt(1) === '4' ? 2 : 1; i < parts.length; i++) {
     const finished = /^f=([0-9,-]+)$/.exec(parts[i]);
     if (finished) {
       if (!validRanges(finished[1], 0, MAX_LESSON_NUMBER)) return null;

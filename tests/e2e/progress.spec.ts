@@ -321,7 +321,8 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
   await expect(page.locator('[data-empty]')).toBeHidden();
   await expect(page.locator('[data-left-out]')).toBeHidden(); // everything fits the code
   const link = await page.locator('[data-card]').getAttribute('data-restore');
-  expect(link).toMatch(new RegExp(`^${config.url}${config.basePath}restore/#p=v3~0=1-2!$`));
+  // The card's revision (m + how many step moves it follows, src/lib/progress/card.ts), then the lesson.
+  expect(link).toMatch(new RegExp(`^${config.url}${config.basePath}restore/#p=v4~m\\d+~0=1-2!$`));
   // Static site: no word code section.
   await expect(page.locator('[data-words]')).toHaveCount(config.features.progressSync ? 1 : 0);
 
@@ -366,7 +367,7 @@ test('progress that does not fit the code: the card says how many lessons are le
   await expect(left).toHaveText(t('card.leftOut', { n }));
   // The code holds the others: every lesson with progress is in it or counted in that line.
   const link = (await page.locator('[data-card]').getAttribute('data-restore'))!;
-  expect(link.split('#p=')[1]!.split('~').length - 1 + n).toBe(ids.length + 1);
+  expect(link.split('#p=')[1]!.split('~').length - 2 + n).toBe(ids.length + 1); // less "v4" and its revision
   // Printed too, next to the code.
   await page.emulateMedia({ media: 'print' });
   await expect(left).toBeVisible();

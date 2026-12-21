@@ -1,21 +1,44 @@
 /**
  * The printable progress card (works without any backend):
  *  - the QR code holds the progress itself in the URL fragment (#p=…), which browsers never
- *    send to a server: /restore/#p=v3~0=1-4.2,4!~1=1-3,5 (other languages: /en/restore/#p=…).
- *    A lesson is named by the number its id starts with ("01-email" → 1), then the steps seen as
- *    ranges, after a "." the steps ticked "I did it" (its tasks done), "!" = end reached. A long
- *    card writes the lessons finished with every task done as one list, "f=0-21,30", so the
- *    progress of many hundred lessons still fits a QR code;
- *  - older cards still restore: "v2~0=1-4!" (no ticks: a card printed then lost them, finding 3 of
- *    the 2026-12-20 review; its "f=" list means "end reached") and "v1~00-how-to-use=1-4!"
- *    (lesson ids, before lesson numbers were used);
+ *    send to a server: /restore/#p=v4~m8~0=1-4.2,4!~1=1-3,5 (other languages: /en/restore/#p=…).
+ *    "m8" is the card's revision: its step numbers are those after the first 8 step moves of
+ *    moves.ts. A card printed today keeps meaning the same steps after a later release: restoring
+ *    it applies the moves that came after it (the 2026-12-21 recheck: a card ticked on lesson 10's
+ *    step 2 came back with another task ticked once that step had gone). Then each lesson, named
+ *    by the number its id starts with ("01-email" → 1), the steps seen as ranges, after a "." the
+ *    steps ticked "I did it" (its tasks done), "!" = end reached. A long card writes the lessons
+ *    finished with every task done as one list, "f=0-21,30" (no step numbers, so nothing to move),
+ *    so the progress of many hundred lessons still fits a QR code;
+ *  - older cards still restore, with the moves the site had when it printed them
+ *    (LEGACY_APPLIED): "v3~0=1-4.2!" (ticks; the two safety moves), "v2~0=1-4!" (no ticks: a card
+ *    printed then lost them, finding 3 of the 2026-12-20 review; its "f=" list means "end
+ *    reached") and "v1~00-how-to-use=1-4!" (lesson ids, before lesson numbers were used);
  *  - with the backend on, a word code ("apple-river-cloud-42") points to a stored copy of the
  *    same text (cardFromStore), for typing on a device without a camera.
  */
 import { encode } from 'uqr';
 import type { Variants } from './devices';
+import { applyMoves, STEP_MOVES, type StepMove } from './moves';
 import { begun, type LessonState, lessonView } from './state';
 import type { LessonProgress, ProgressData } from './types';
+
+/**
+ * The step moves (moves.ts, by id) the cards of an older version follow: what the live site had
+ * applied while it printed them. v1 and v2 (most printed before the first move shipped on
+ * 2026-12-20): none. v3 (live from 2026-12-21 13:57 to 18:12 UTC, before the moves that took the
+ * cover-up steps out shipped): the two safety moves. A v3 card printed after 18:12 that day and
+ * before v4 shipped follows all eight; it restores a tick on lessons 6 and 8 to 12 one step off
+ * (print it again).
+ */
+const LEGACY_APPLIED: Record<'v1' | 'v2' | 'v3', readonly string[]> = {
+  v1: [],
+  v2: [],
+  v3: ['2026-12-safety-10', '2026-12-safety-12'],
+};
+
+/** The start of a card made today: its version and its revision (how many step moves it follows). */
+export const cardHead = (moves: readonly StepMove[] = STEP_MOVES) => `v4~m${moves.length}`;
 
 const LESSON_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const MAX_STEP = 500;
@@ -76,6 +99,8 @@ export interface CardOptions {
   complete?: (id: string) => boolean;
   easy?: number;
   max?: number;
+  /** The site's step moves (moves.ts): their number is the card's revision. */
+  moves?: readonly StepMove[];
 }
 
 /** Progress → compact text for the QR code and the word code (encodeCard without the count). */
@@ -89,8 +114,12 @@ export function encodeProgress(p: ProgressData, options: CardOptions = {}): stri
  * lessons as fit, the ones touched last first. `leftOut` counts the lessons that did not fit, so
  * the card can say so.
  */
-export function encodeCard(p: ProgressData, { complete, easy = CARD_EASY, max = CARD_MAX }: CardOptions = {}): CardText {
+export function encodeCard(
+  p: ProgressData,
+  { complete, easy = CARD_EASY, max = CARD_MAX, moves = STEP_MOVES }: CardOptions = {},
+): CardText {
   const isComplete = complete ?? (() => false);
+  const head = cardHead(moves);
   // By lesson number: two ids with one number (a lesson whose name changed) are one lesson.
   type Entry = { steps: Set<number>; ticks: Set<number>; finished: boolean; complete: boolean; updatedAt: string };
   const byNumber = new Map<number, Entry>();
@@ -110,7 +139,7 @@ export function encodeCard(p: ProgressData, { complete, easy = CARD_EASY, max = 
     const l = byNumber.get(n);
     return l ? `${n}=${ranges(l.steps)}${l.ticks.size ? `.${ranges(l.ticks)}` : ''}${l.finished ? '!' : ''}` : '';
   };
-  const full = ['v3', ...numbers.map(part)].join('~');
+  const full = [head, ...numbers.map(part)].join('~');
   if (full.length <= easy) return { text: full, leftOut: 0 };
 
   const done = (n: number) => !!byNumber.get(n)?.complete;
@@ -118,11 +147,11 @@ export function encodeCard(p: ProgressData, { complete, easy = CARD_EASY, max = 
   let list = '';
   for (const n of numbers.filter(done)) {
     const next = ranges([...kept, n]);
-    if (next.length > max - 5) break; // "v3~f=" comes before it
+    if (next.length > max - head.length - 3) break; // "v4~m8~f=" comes before it
     kept.push(n);
     list = next;
   }
-  let length = 2 + (list ? 3 + list.length : 0);
+  let length = head.length + (list ? 3 + list.length : 0);
   const others = numbers
     .filter((n) => !done(n))
     .sort((a, b) => (byNumber.get(b)?.updatedAt ?? '').localeCompare(byNumber.get(a)?.updatedAt ?? ''))
@@ -134,7 +163,7 @@ export function encodeCard(p: ProgressData, { complete, easy = CARD_EASY, max = 
     })
     .sort((a, b) => a - b);
   return {
-    text: ['v3', ...(list ? [`f=${list}`] : []), ...others.map(part)].join('~'),
+    text: [head, ...(list ? [`f=${list}`] : []), ...others.map(part)].join('~'),
     leftOut: numbers.length - kept.length - others.length,
   };
 }
@@ -149,13 +178,16 @@ const MAX_CARD_PARTS = 1024;
  * `ids` are the lessons of this site: a card names lessons by number, so only they can be
  * restored (a card from before lesson numbers, "v1~…", carries the ids itself). `tasks`: each
  * lesson's steps with the tick (src/lib/schema.ts › ticksOf), for the lessons a long card lists
- * as finished with every task done ("f=" of a v3 card).
+ * as finished with every task done ("f=" of a v3 or v4 card). `moves`: the site's step moves; the
+ * ones that came after the card are applied to its step numbers (seen and ticked), so each tick
+ * lands on the task it was made on; lessons without a move keep theirs as they are.
  */
 export function decodeProgress(
   text: string,
   ids: readonly string[] = [],
   now = new Date().toISOString(),
   tasks: Readonly<Record<string, readonly number[]>> = {},
+  moves: readonly StepMove[] = STEP_MOVES,
 ): ProgressData | null {
   if (text.length > MAX_CARD_TEXT * 3) return null; // before decoding: %XX triples the length
   let plain: string;
@@ -167,14 +199,25 @@ export function decodeProgress(
   if (plain.length > MAX_CARD_TEXT) return null;
   const parts = plain.split('~');
   const version = parts[0];
-  if ((version !== 'v1' && version !== 'v2' && version !== 'v3') || parts.length > MAX_CARD_PARTS) return null;
+  if ((version !== 'v1' && version !== 'v2' && version !== 'v3' && version !== 'v4') || parts.length > MAX_CARD_PARTS) return null;
+  // The moves the card's numbers already follow: a v4 card says how many ("m8"), older ones by version.
+  let applied: readonly string[];
+  if (version === 'v4') {
+    const revision = parts[1]?.match(/^m(\d{1,4})$/)?.[1];
+    if (revision === undefined) return null;
+    // A card from a newer release than this site (more moves than it knows): its numbers are taken as they are.
+    applied = moves.slice(0, Number(revision)).map((m) => m.id);
+    parts.splice(1, 1);
+  } else applied = LEGACY_APPLIED[version];
   const byNumber = new Map<number, string>();
   for (const id of ids) {
     const n = numberOf(id);
     if (n !== null && !byNumber.has(n)) byNumber.set(n, id);
   }
-  const lessons: ProgressData['lessons'] = {};
-  const add = (id: string, steps: number[], ticks: readonly number[], finished: boolean) => {
+  // The lessons written out with their steps (moved below), and those of the "f=" list (no numbers to move).
+  const numbered: ProgressData['lessons'] = {};
+  const listed: ProgressData['lessons'] = {};
+  const add = (lessons: ProgressData['lessons'], id: string, steps: readonly number[], ticks: readonly number[], finished: boolean) => {
     const before = lessons[id];
     const lesson: LessonProgress = {
       seenSteps: [...new Set([...(before?.seenSteps ?? []), ...steps])].sort((x, y) => x - y),
@@ -186,34 +229,39 @@ export function decodeProgress(
     lessons[id] = lesson;
   };
   const expand = (spans: [number, number][]) => spans.flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i));
+  const ticksKept = version === 'v3' || version === 'v4';
   const lessonPart = {
     v1: /^([a-z0-9][a-z0-9-]*)=([0-9,-]*)(!?)$/,
     v2: /^(\d{1,4})=([0-9,-]*)(!?)$/,
     v3: /^(\d{1,4})=([0-9,-]*)(?:\.([0-9,-]+))?(!?)$/,
+    v4: /^(\d{1,4})=([0-9,-]*)(?:\.([0-9,-]+))?(!?)$/,
   }[version];
   for (const part of parts.slice(1)) {
-    // A long card: "f=0-21,30" lists lessons by number, without their steps: in a v3 card the ones
-    // finished with every task done, in a v2 card the ones whose end was reached.
+    // A long card: "f=0-21,30" lists lessons by number, without their steps: in a v3 or v4 card
+    // the ones finished with every task done (today's tasks), in a v2 card the ones whose end was reached.
     const list = version !== 'v1' ? part.match(/^f=([0-9,-]*)$/)?.[1] : undefined;
     if (list !== undefined) {
       const finished = parseRanges(list, 0, MAX_LESSON_NUMBER);
       if (!finished) return null;
       for (const [n, id] of byNumber) {
-        if (finished.some(([a, b]) => n >= a && n <= b)) add(id, [], version === 'v3' ? (tasks[id] ?? []) : [], true);
+        if (finished.some(([a, b]) => n >= a && n <= b)) add(listed, id, [], ticksKept ? (tasks[id] ?? []) : [], true);
       }
       continue;
     }
     const m = part.match(lessonPart);
     const name = m?.[1];
     if (!m || name === undefined || (version === 'v1' && !LESSON_ID.test(name))) return null;
-    const ticked = version === 'v3' ? m[3] : undefined;
+    const ticked = ticksKept ? m[3] : undefined;
     const spans = parseRanges(m[2] ?? '', 1, MAX_STEP);
     const tickSpans = ticked === undefined ? [] : parseRanges(ticked, 1, MAX_STEP);
     if (!spans || !tickSpans) return null;
     const id = version === 'v1' ? name : byNumber.get(Number(name));
     if (id === undefined) continue; // a lesson this site does not have
-    add(id, expand(spans), expand(tickSpans), Boolean(version === 'v3' ? m[4] : m[3]));
+    add(numbered, id, expand(spans), expand(tickSpans), Boolean(ticksKept ? m[4] : m[3]));
   }
+  // Each step number as it is today: the moves that came after the card (a step that went out loses its tick).
+  const lessons = applyMoves({ version: 1, lessons: numbered, updatedAt: now }, applied, moves).lessons;
+  for (const [id, l] of Object.entries(listed)) add(lessons, id, l.seenSteps, l.doneSteps ?? [], true);
   return { version: 1, lessons, updatedAt: now };
 }
 

@@ -4,6 +4,7 @@ import {
   CARD_EASY,
   CARD_MAX,
   cardFromStore,
+  cardHead,
   cardRows,
   decodeProgress,
   displayWordCode,
@@ -17,10 +18,13 @@ import {
   qrPath,
 } from '../../src/lib/progress/card';
 import { syncPayload } from '../../src/lib/progress/merge';
+import { STEP_MOVES, type StepMove } from '../../src/lib/progress/moves';
 import { lessonView } from '../../src/lib/progress/state';
 import type { ProgressData } from '../../src/lib/progress/types';
 
 const server = createRequire(import.meta.url)('../../server/pb_hooks/lib/core.js');
+/** How a card made today starts: its version and how many step moves it follows ("v4~m8"). */
+const HEAD = cardHead();
 
 const progress: ProgressData = {
   version: 1,
@@ -36,7 +40,7 @@ const ids = ['00-how-to-use', '01-email', '02-empty'];
 
 describe('progress card QR payload', () => {
   it('is short: lesson numbers, ranges, finished marker, no times or names', () => {
-    expect(encodeProgress(progress)).toBe('v3~0=1-4!~1=1-3,5,7-8');
+    expect(encodeProgress(progress)).toBe(`${HEAD}~0=1-4!~1=1-3,5,7-8`);
   });
 
   it('round-trips (times become "now")', () => {
@@ -56,7 +60,7 @@ describe('progress card QR payload', () => {
     expect(renamed.lessons['00-how-this-works']?.seenSteps).toEqual([1, 2]);
     // Progress kept under an old and a new name of one lesson is one entry on the card.
     const both = { ...progress, lessons: { '05-old': progress.lessons['01-email']!, '05-new': progress.lessons['00-how-to-use']! } };
-    expect(encodeProgress(both)).toBe('v3~5=1-5,7-8!');
+    expect(encodeProgress(both)).toBe(`${HEAD}~5=1-5,7-8!`);
     // Without the site's lessons there is nothing a number could mean.
     expect(decodeProgress('v2~0=1-2')!.lessons).toEqual({});
   });
@@ -145,7 +149,7 @@ describe('a site with hundreds of lessons', () => {
 
   it('600 finished lessons fit one QR code and all come back finished', () => {
     const text = encodeProgress(all(() => true));
-    expect(text).toBe('v3~f=0-599');
+    expect(text).toBe(`${HEAD}~f=0-599`);
     expect(() => qrPath(`https://example.org/en/restore/#p=${text}`)).not.toThrow();
     const back = decodeProgress(text, site)!;
     expect(Object.keys(back.lessons)).toHaveLength(600);
@@ -246,7 +250,7 @@ describe('cards keep the ticks (v3)', () => {
 
   it('a full card: every task done comes back finished', () => {
     const p: ProgressData = { version: 1, updatedAt: at, lessons: { '05-first-ai-question': lesson([2, 4, 5, 6, 7]) } };
-    expect(encodeProgress(p)).toBe('v3~5=1-7.2,4-7!');
+    expect(encodeProgress(p)).toBe(`${HEAD}~5=1-7.2,4-7!`);
     const back = restore(p);
     expect(back['05-first-ai-question']).toEqual({
       seenSteps: [1, 2, 3, 4, 5, 6, 7],
@@ -263,7 +267,7 @@ describe('cards keep the ticks (v3)', () => {
       updatedAt: at,
       lessons: { '05-first-ai-question': lesson([4, 5, 6, 7]), '06-letter-photo': { seenSteps: [1, 2, 3], doneSteps: [3], updatedAt: at } },
     };
-    expect(encodeProgress(p)).toBe('v3~5=1-7.4-7!~6=1-3.3');
+    expect(encodeProgress(p)).toBe(`${HEAD}~5=1-7.4-7!~6=1-3.3`);
     const back = restore(p);
     expect(state(back['05-first-ai-question'], '05-first-ai-question')).toEqual({ state: 'end', ticked: 4, toDo: 5 });
     expect(back['06-letter-photo']).toMatchObject({ seenSteps: [1, 2, 3], doneSteps: [3] });
@@ -272,7 +276,7 @@ describe('cards keep the ticks (v3)', () => {
 
   it('ticks without steps seen (what sync brings to a second device) are on the card too', () => {
     const p: ProgressData = { version: 1, updatedAt: at, lessons: { '06-letter-photo': { seenSteps: [], doneSteps: [3], updatedAt: at } } };
-    expect(encodeProgress(p)).toBe('v3~6=.3');
+    expect(encodeProgress(p)).toBe(`${HEAD}~6=.3`);
     expect(restore(p)['06-letter-photo']).toMatchObject({ seenSteps: [], doneSteps: [3] });
   });
 
@@ -299,13 +303,13 @@ describe('cards keep the ticks (v3)', () => {
     };
     const complete = (id: string) => state(p.lessons[id], id).state === 'finished';
     const { text } = encodeCard(p, { complete, easy: 0 });
-    expect(text).toBe('v3~f=5,7~6=1-7!'); // lesson 6 reached its end with its task left: written out
+    expect(text).toBe(`${HEAD}~f=5,7~6=1-7!`); // lesson 6 reached its end with its task left: written out
     const back = decodeProgress(text, site, now, tasks)!.lessons;
     expect(state(back['05-first-ai-question'], '05-first-ai-question')).toEqual({ state: 'finished', ticked: 5, toDo: 5 });
     expect(state(back['06-letter-photo'], '06-letter-photo')).toEqual({ state: 'end', ticked: 0, toDo: 1 });
     expect(state(back['07-family-message'], '07-family-message').state).toBe('finished');
     // Without being told, no lesson is put in the list (it would come back with every task ticked).
-    expect(encodeCard(p, { easy: 0 }).text).toBe('v3~5=1-7.2,4-7!~6=1-7!~7=1-7!');
+    expect(encodeCard(p, { easy: 0 }).text).toBe(`${HEAD}~5=1-7.2,4-7!~6=1-7!~7=1-7!`);
   });
 
   it('the server takes every v3 card the site makes', () => {
@@ -363,5 +367,83 @@ describe('QR code', () => {
     const { size, d } = qrPath('https://example.org/en/restore/#p=v2~0=1-2');
     expect(size).toBeGreaterThanOrEqual(21);
     expect(d).toMatch(/^(M\d+ \d+h1v1h-1z)+$/);
+  });
+});
+
+/**
+ * The 2026-12-21 recheck: a card ticked on lesson 10's step 2 (taking names out, a step that later
+ * went) came back with "paste it into the AI app" ticked. A card names its revision (the step
+ * moves it follows), and restoring it applies the moves that came after it.
+ */
+describe('a card keeps meaning the same tasks after a later release', () => {
+  const site = ['05-first-ai-question', '06-letter-photo', '10-client-reply'];
+  const now = '2027-01-01T00:00:00.000Z';
+  const at = '2026-12-21T10:00:00.000Z';
+
+  it('a card made today names how many step moves it follows', () => {
+    expect(HEAD).toBe(`v4~m${STEP_MOVES.length}`);
+    const p: ProgressData = {
+      version: 1,
+      updatedAt: at,
+      lessons: { '05-first-ai-question': { seenSteps: [1, 2], doneSteps: [2], updatedAt: at } },
+    };
+    expect(encodeProgress(p)).toBe(`${HEAD}~5=1-2.2`);
+    expect(decodeProgress(encodeProgress(p), site, now)!.lessons['05-first-ai-question']).toMatchObject({
+      seenSteps: [1, 2],
+      doneSteps: [2],
+    });
+  });
+
+  it("the recheck's v3 card: lesson 10's step 2 went out, its tick with it; no other task is ticked", () => {
+    const back = decodeProgress('v3~10=2.2', site, now)!.lessons['10-client-reply'];
+    expect(back?.doneSteps ?? []).toEqual([]);
+    expect(back?.seenSteps).toEqual([]);
+    // The steps after it move one back with their ticks.
+    expect(decodeProgress('v3~10=1-4.3-4!', site, now)!.lessons['10-client-reply']).toEqual({
+      seenSteps: [1, 2, 3],
+      doneSteps: [2, 3],
+      finishedAt: now,
+      updatedAt: now,
+    });
+  });
+
+  it('a card printed today, restored after a later move: renumbered; lessons without a move keep their ticks', () => {
+    const p: ProgressData = {
+      version: 1,
+      updatedAt: at,
+      lessons: {
+        '05-first-ai-question': { seenSteps: [1, 2, 3], doneSteps: [2, 3], updatedAt: at },
+        '06-letter-photo': { seenSteps: [1], doneSteps: [1], updatedAt: at },
+      },
+    };
+    const card = encodeProgress(p);
+    const later: StepMove[] = [...STEP_MOVES, { id: 'test-later-05', lesson: '05-first-ai-question', inserted: [2] }];
+    const back = decodeProgress(card, site, now, {}, later)!.lessons;
+    expect(back['05-first-ai-question']).toMatchObject({ seenSteps: [1, 3, 4], doneSteps: [3, 4] });
+    expect(back['06-letter-photo']).toMatchObject({ seenSteps: [1], doneSteps: [1] });
+    // A card made after that move follows it: nothing moves twice.
+    const after = encodeCard({ version: 1, updatedAt: now, lessons: back }, { moves: later }).text;
+    expect(after.startsWith(`v4~m${later.length}~`)).toBe(true);
+    expect(decodeProgress(`v4~m${later.length}~5=1,3-4.3-4`, site, now, {}, later)!.lessons['05-first-ai-question']).toMatchObject({
+      seenSteps: [1, 3, 4],
+      doneSteps: [3, 4],
+    });
+  });
+
+  it('the "f=" list names no steps: its lessons come back with the tasks of today, not moved', () => {
+    const later: StepMove[] = [...STEP_MOVES, { id: 'test-later-05', lesson: '05-first-ai-question', inserted: [2] }];
+    const back = decodeProgress(`${HEAD}~f=5`, site, now, { '05-first-ai-question': [3, 5] }, later)!.lessons;
+    expect(back['05-first-ai-question']).toMatchObject({ doneSteps: [3, 5], finishedAt: now });
+  });
+
+  it('a v4 card without its revision is no card; one from a newer release keeps its numbers', () => {
+    for (const bad of ['v4~5=1', 'v4~m~5=1', 'v4~mx~5=1', 'v4~m12345~5=1', 'v4']) expect(decodeProgress(bad, site, now), bad).toBeNull();
+    expect(decodeProgress('v4~m999~10=1-2.2', site, now)!.lessons['10-client-reply']).toMatchObject({ seenSteps: [1, 2], doneSteps: [2] });
+  });
+
+  it('the server keeps a v4 card as the site makes it', () => {
+    expect(server.cleanCardText(`${HEAD}~f=0-3~5=1-2.2!`)).toBe(`${HEAD}~f=0-3~5=1-2.2!`);
+    for (const bad of ['v4~5=1', 'v4~m8', 'v4~m8~', 'v4~m~5=1', 'v4~m12345~5=1', 'v5~m8~5=1'])
+      expect(server.cleanCardText(bad), bad).toBeNull();
   });
 });
