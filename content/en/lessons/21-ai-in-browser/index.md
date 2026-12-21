@@ -89,7 +89,7 @@ steps:
     image:
       src: media/shared/browser/ai-ask.svg
       alt: The browser with an article on the left and the AI panel on the right. A question is typed in the field at the bottom of the panel. The round button with an arrow is circled.
-    tip: 'Some countries do not have the AI button yet. Copilot can also see your other tabs. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it. AI is sometimes wrong, so when it matters, read the page yourself. Copilot works only in an Edge signed in to a Microsoft account. Gemini works only in a Chrome signed in to Google. You need no account for the rest of this lesson.'
+    tip: 'Some countries do not have the AI button yet. Copilot works only in an Edge signed in to a Microsoft account. Gemini works only in a Chrome signed in to Google. You need no account for the rest of this lesson. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it.'
     warning: No AI button, or it asks you to sign in? Press **Skip this step**.
   - title: What it can see
     kind: read
@@ -102,7 +102,7 @@ steps:
     image:
       src: media/shared/browser/ai-sees.svg
       alt: 'Three things in a row, with arrows from one to the next: 1, a web page with its text marked in blue; 2, the AI panel with an eye; 3, a cloud and the computers of the company.'
-    tip: The answer is made on that company's computers, not on yours. Your chats follow the rules of that company's AI app. Its account settings may let you stop the AI from learning from your chats.
+    tip: Your chats follow the rules of that company's AI app. Its account settings may let you stop the AI from learning from your chats.
   - title: Keep it away from private pages
     kind: read
     text: |
@@ -114,8 +114,8 @@ steps:
     image:
       src: media/shared/browser/ai-private.svg
       alt: Two browser windows, each with the AI panel open. On the left a bank page with a card and a password, marked with a red cross. On the right an article, marked with a green tick.
-    tip: The cross at the top of the panel closes it. No AI needs your passwords or codes.
-    warning: Never type passwords, card numbers, ID numbers or PIN codes into the panel.
+    tip: The cross at the top of the panel closes it.
+    warning: There is no need to type passwords, card numbers or PIN codes into the panel.
   - title: 'AI that clicks for you: an agent'
     kind: read
     text: |
@@ -125,13 +125,13 @@ steps:
     image:
       src: media/shared/browser/agent.svg
       alt: 'A web page with a form. The mouse pointer, with a small speech bubble next to it, presses the button under the form by itself. The panel on the right lists steps: two ticked, one in progress.'
-    tip: 'Today most agents need a paid plan, and some are offered in a few countries only. That will change, so learn the rules now. Other names for an agent: agent mode, auto browse, “browse for you”, actions. They all mean the same thing.'
+    tip: 'Today most agents need a paid plan, and some are offered in a few countries only. Other names for an agent: agent mode, auto browse, “browse for you”, actions. They all mean the same thing.'
   - title: Three rules for an agent
     kind: read
     text: |
       1. Never let it near your money or documents: the bank, government services, health records, your email. Close those tabs before the agent starts.
 
-      2. Watch it while it works. Do not walk away.
+      2. Watch it while it works.
 
       3. Type passwords, codes and card numbers yourself.
     image:
@@ -147,7 +147,7 @@ steps:
     image:
       src: media/shared/browser/agent-stop.svg
       alt: The browser while an agent works. The mouse pointer is on the page and the panel shows a list of steps. At the bottom of the panel, a round button with a square is circled.
-    tip: The stop button is usually a square. Find it before you give the agent a task. While an agent works, its panel shows what it is doing, step by step.
+    tip: The stop button is usually a square. While an agent works, its panel shows what it is doing, step by step.
     warning: The agent asks for permission? Read every question. Do not switch on a setting that approves everything by itself.
   - title: A page can give orders to the AI
     kind: read
@@ -174,7 +174,7 @@ steps:
       src: media/shared/browser/ai-off.svg
       alt: The settings page of a browser. 1 is the three dots at the top right. 2 is the chosen line of the menu on the left. 3 is the first of three switches on the right, still on and circled.
       marked: [Copilot and AI, AI innovations, Allow Copilot to read context clues on the web, Share current tab by default]
-    tip: With the switch off, Copilot no longer reads your pages. In Chrome you can also hide the button there. You can switch it all on again later. These names change often. Look for a line with the word AI, or with the name of the AI, in it. There is none? Then there is nothing to switch off.
+    tip: With the switch off, Copilot no longer reads your pages. In Chrome you can also hide the button there. These names change often. Look for a line with the word AI, or with the name of the AI, in it.
   - title: AI extensions from other companies
     kind: read
     text: |
@@ -186,7 +186,7 @@ steps:
     image:
       src: media/shared/browser/store-maker.svg
       alt: The page of one extension in the store. Under its name, the line with the maker and a small tick badge is circled.
-    tip: Check an extension as in [the lesson about extensions](lesson:20-browser-extensions). Start from the website of the company and read what it asks for. Some AI companies make a whole browser too. You have stopped using an AI extension? Remove it. [Step 8 of the extensions lesson](lesson:20-browser-extensions/8) shows how.
+    tip: Check an extension as in [the lesson about extensions](lesson:20-browser-extensions). Start from the website of the company and read what it asks for. You have stopped using an AI extension? Remove it. [Step 8 of the extensions lesson](lesson:20-browser-extensions/8) shows how.
 ---
 Chrome, Edge and other browsers now come with AI. It can explain the page you are reading. Some of it can even click for you.
 

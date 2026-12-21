@@ -90,7 +90,7 @@ steps:
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'Naršyklė: kairėje straipsnis, dešinėje DI skydelis. Laukelyje skydelio apačioje parašytas klausimas. Apvalus mygtukas su rodykle apibrėžtas.'
-    tip: 'Lietuvoje „Chrome“ DI mygtuko dar neturi. „Copilot“ gali matyti ir kitus skirtukus. Pirmą kartą langas parašys, ką DI skaitys, ir gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį. DI kartais klysta, todėl, kai svarbu, puslapį perskaitykite patys. „Copilot“ veikia tik tada, kai „Edge“ prisijungta „Microsoft“ paskyra, o „Gemini“ – kai „Chrome“ prisijungta prie „Google“. Likusiai pamokai paskyros nereikia.'
+    tip: 'Lietuvoje „Chrome“ DI mygtuko dar neturi. „Copilot“ veikia tik tada, kai „Edge“ prisijungta „Microsoft“ paskyra, o „Gemini“ – kai „Chrome“ prisijungta prie „Google“. Likusiai pamokai paskyros nereikia. Pirmą kartą langas parašys, ką DI skaitys, ir gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį.'
     warning: 'DI mygtuko nėra ar prašo prisijungti? Spauskite **Praleisti šį žingsnį**.'
   - title: Ką jis mato
     kind: read
@@ -103,7 +103,7 @@ steps:
     image:
       src: media/shared/browser/ai-sees.svg
       alt: 'Trys dalykai eilėje, tarp jų rodyklės: 1 – interneto puslapis, jo tekstas pažymėtas mėlynai; 2 – DI skydelis su akimi; 3 – debesis ir įmonės kompiuteriai.'
-    tip: Atsakymas sukuriamas tos įmonės kompiuteriuose, ne jūsų kompiuteryje. Jūsų pokalbiams galioja tos pačios taisyklės kaip tos įmonės DI programėlėje. Jos paskyros nustatymuose galbūt galėsite uždrausti DI mokytis iš jūsų pokalbių.
+    tip: Jūsų pokalbiams galioja tos pačios taisyklės kaip tos įmonės DI programėlėje. Jos paskyros nustatymuose galbūt galėsite uždrausti DI mokytis iš jūsų pokalbių.
   - title: Privačiuose puslapiuose jo neatidarykite
     kind: read
     text: |
@@ -115,8 +115,8 @@ steps:
     image:
       src: media/shared/browser/ai-private.svg
       alt: Du naršyklės langai, abiejuose atidarytas DI skydelis. Kairėje – banko puslapis su kortele ir slaptažodžiu, pažymėtas raudonu kryžiuku. Dešinėje – straipsnis, pažymėtas žalia varnele.
-    tip: Skydelį uždaro kryžiukas jo viršuje. Jokiam DI nereikia jūsų slaptažodžių ar kodų.
-    warning: Į skydelį nerašykite slaptažodžių, kortelės numerių, asmens kodo ar PIN kodų.
+    tip: Skydelį uždaro kryžiukas jo viršuje.
+    warning: Slaptažodžių, kortelės numerių ir PIN kodų į skydelį rašyti nereikia.
   - title: 'DI, kuris spaudo už jus: agentas'
     kind: read
     text: |
@@ -126,13 +126,13 @@ steps:
     image:
       src: media/shared/browser/agent.svg
       alt: 'Interneto puslapis su forma. Pelės žymeklis, šalia kurio mažas pokalbio debesėlis, pats spaudžia mygtuką po forma. Skydelyje dešinėje – žingsnių sąrašas: du pažymėti varnele, vienas dar vykdomas.'
-    tip: 'Šiandien daugumai agentų reikia mokamo plano, o kai kurie veikia tik keliose šalyse. Tai keisis, todėl taisykles išmokite dabar. Kiti agento pavadinimai: agento režimas, automatinis naršymas, „naršyti už jus“, veiksmai. Visi reiškia tą patį.'
+    tip: 'Šiandien daugumai agentų reikia mokamo plano, o kai kurie veikia tik keliose šalyse. Kiti agento pavadinimai: agento režimas, automatinis naršymas, „naršyti už jus“, veiksmai. Visi reiškia tą patį.'
   - title: Trys taisyklės agentui
     kind: read
     text: |
       1. Niekada ten, kur jūsų pinigai ar dokumentai: bankas, valstybės paslaugos, sveikata, el. paštas. Prieš agentui pradedant, tuos skirtukus uždarykite.
 
-      2. Stebėkite, kol jis dirba. Nenueikite nuo kompiuterio.
+      2. Stebėkite, kol jis dirba.
 
       3. Slaptažodžius, kodus ir kortelės numerius rašykite patys.
     image:
@@ -148,7 +148,7 @@ steps:
     image:
       src: media/shared/browser/agent-stop.svg
       alt: Naršyklė, kol dirba agentas. Pelės žymeklis yra puslapyje, skydelyje – žingsnių sąrašas. Skydelio apačioje apibrėžtas apvalus mygtukas su kvadratėliu.
-    tip: Sustabdymo mygtukas dažniausiai yra kvadratėlis. Susiraskite jį prieš duodami agentui užduotį. Kol agentas dirba, skydelyje matyti, ką jis daro, žingsnis po žingsnio.
+    tip: Sustabdymo mygtukas dažniausiai yra kvadratėlis. Kol agentas dirba, skydelyje matyti, ką jis daro, žingsnis po žingsnio.
     warning: Agentas prašo leidimo? Skaitykite kiekvieną klausimą. Neįjunkite nustatymo, kuris viską patvirtina pats.
   - title: Puslapis gali duoti DI nurodymų
     kind: read
@@ -175,7 +175,7 @@ steps:
       src: media/shared/browser/ai-off.svg
       alt: Naršyklės nustatymų puslapis. 1 – trys taškai viršuje dešinėje. 2 – pasirinkta kairiojo meniu eilutė. 3 – pirmasis iš trijų jungiklių dešinėje, dar įjungtas ir apibrėžtas.
       marked: [Copilot, DI naujovės, Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką]
-    tip: Trys taškai yra naršyklės viršuje dešinėje. Naršyklėje „Chrome“ nustatymų eilutė vadinasi **Nustatymai**. Išjungus jungiklį, „Copilot“ jūsų puslapių nebeskaito. Naršyklėje „Chrome“ ten pat galite paslėpti ir mygtuką. Visa tai vėliau galite vėl įjungti. Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba su DI pavadinimu. Tokios nėra? Vadinasi, nėra ko išjungti.
+    tip: Trys taškai yra naršyklės viršuje dešinėje. Naršyklėje „Chrome“ nustatymų eilutė vadinasi **Nustatymai**. Išjungus jungiklį, „Copilot“ jūsų puslapių nebeskaito. Naršyklėje „Chrome“ ten pat galite paslėpti ir mygtuką. Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba su DI pavadinimu.
   - title: Kitų įmonių DI plėtiniai
     kind: read
     text: |
@@ -187,7 +187,7 @@ steps:
     image:
       src: media/shared/browser/store-maker.svg
       alt: Vieno plėtinio puslapis parduotuvėje. Po pavadinimu apibrėžta eilutė su kūrėju ir mažu ženkleliu su varnele.
-    tip: Plėtinį tikrinkite kaip [pamokoje apie plėtinius](lesson:20-browser-extensions). Pradėkite nuo įmonės svetainės ir perskaitykite, ko plėtinys prašo. Kai kurios DI įmonės kuria ir visą naršyklę. Nebenaudojate DI plėtinio? Pašalinkite jį. Kaip tai padaryti, parodo [plėtinių pamokos 8 žingsnis](lesson:20-browser-extensions/8).
+    tip: Plėtinį tikrinkite kaip [pamokoje apie plėtinius](lesson:20-browser-extensions). Pradėkite nuo įmonės svetainės ir perskaitykite, ko plėtinys prašo. Nebenaudojate DI plėtinio? Pašalinkite jį. Kaip tai padaryti, parodo [plėtinių pamokos 8 žingsnis](lesson:20-browser-extensions/8).
 ---
 Naršyklėse „Chrome“, „Edge“ ir kitose dabar yra DI. Jis gali paaiškinti puslapį, kurį skaitote. Kai kurie netgi gali spausti mygtukus už jus.
 
