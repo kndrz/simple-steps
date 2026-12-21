@@ -38,8 +38,8 @@ export interface ProgressData {
 
 /**
  * What sync sends (finding 14 of the 2026-12-20 review): explicit completions only, the "I did it"
- * ticks (with the time each changed, a tick taken away too) and the lessons whose end was reached.
- * The steps only seen stay on the device.
+ * ticks (with the time each changed, a tick taken away too) and the lessons finished (every task
+ * done, state.ts). The steps only seen and the end of a lesson with a task skipped stay on the device.
  */
 export interface SyncProgress {
   version: 1;

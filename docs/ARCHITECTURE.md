@@ -176,9 +176,15 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
   - One definition of done (`state.ts` › `lessonView`): finished = the end reached with every task
     ("I did it" step) of the learner's device ticked. Lesson lists, cover, home, My progress, the
     printed card (v3 and v4 keep the ticks) and sync all use it.
-  - Sync sends the ticks (with the time each changed, a tick taken away too) and finished lessons,
-    never the steps only seen (`merge.ts` › `syncPayload`); the later change of each tick wins on
-    both sides (`mergeProgress`, `server/pb_hooks/lib/core.js` › `planMerge`, one test table).
+  - Sync sends the ticks (with the time each changed, a tick taken away too) and the lessons
+    finished by that rule, never the steps only seen nor the end of a lesson with a task skipped
+    (`merge.ts` › `syncPayload`, with the site's lessons from `site-settings`); the later change of
+    each tick wins on both sides (`mergeProgress`, `server/pb_hooks/lib/core.js` › `planMerge`, one
+    test table). A word code keeps the same of the card (`card.ts` › `forServer`, the server's
+    `cardWithoutVisits`).
+  - A tab keeps a ticket in `sessionStorage` (the generation and learner it last worked for). A tab
+    whose ticket is not what is stored now (it loaded again by itself, or came back after a browser
+    restart) writes nothing by itself until the learner presses something (`local.ts` › held).
   - Steps are saved by number, so a step inserted into (or removed from) a live lesson needs a row in
     **`moves.ts`**: the device store renumbers its saved steps (seen, ticks and their times) once per
     row and notes the row's id (a new device notes them all). A printed card names its revision (how

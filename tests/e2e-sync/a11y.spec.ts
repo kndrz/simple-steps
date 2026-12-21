@@ -1,7 +1,7 @@
 /** axe + the site's own size rules on the pages that only exist with the backend on, in each of their states. */
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { codeFor, newEmail, t } from './helpers';
+import { codeFor, newEmail, t, tickFirstTask } from './helpers';
 
 async function axe(page: Page) {
   const result = await new AxeBuilder({ page })
@@ -80,7 +80,7 @@ test('save page: email step, error, code step, account', async ({ page }) => {
 });
 
 test('card with word code and restore with word form', async ({ page }) => {
-  await page.goto(`lessons/00-how-to-use/1/`);
+  await tickFirstTask(page, 'lessons/00-how-to-use/'); // a word code keeps ticks, never steps only opened
   await page.goto(`card/`);
   await axe(page); // before: the offer with its key
   await page.getByRole('button', { name: t('card.wordMake') }).click();

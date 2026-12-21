@@ -97,6 +97,7 @@ const words = config.features.progressSync;
   import {
     type CardLesson,
     cardRows,
+    cardHead,
     displayWordCode,
     encodeCard,
     makeWordCode,
@@ -121,10 +122,14 @@ const words = config.features.progressSync;
   // has. A lesson with steps per device counts the learner's device's steps; "Finished" means
   // every task done, as everywhere (src/lib/progress/state.ts).
   const { rows, notStarted } = cardRows(data.lessons, progress);
-  // The square code and the words hold the same text, ticks included; past what a code holds, it
-  // says how many lessons are left out (their progress stays on this device).
+  // The square code holds the progress, ticks included; past what a code holds, it says how many
+  // lessons are left out (their progress stays on this device).
   const complete = new Set(rows.filter((r) => r.done).map((r) => r.id));
   const { text: payload, leftOut } = encodeCard(progress, { complete: (id) => complete.has(id) });
+  // What the words keep on the server: the ticks and the lessons finished only, never the steps
+  // only opened (src/lib/progress/card.ts › forServer). Nothing of that yet: no words to offer.
+  const serverCopy = encodeCard(progress, { complete: (id) => complete.has(id), forServer: true }).text;
+  const keepable = serverCopy !== cardHead();
   const restoreLink = `${data.restoreUrl}#p=${payload}`;
 
   const card = $('[data-card]');
@@ -166,11 +171,11 @@ const words = config.features.progressSync;
   left.hidden = leftOut === 0;
 
   // Word code (backend on): only on a press, because it keeps a copy of the progress on the
-  // server: the same short text as the square code, so it fits however many lessons there are.
-  // The last code is reused while the progress is unchanged.
+  // server: the short text of the square code without the steps only opened, so it fits however
+  // many lessons there are. The last code is reused while that copy is unchanged.
   const wordsEl = document.querySelector<HTMLElement>('[data-word-code]');
   const sync = syncAdapter();
-  if (wordsEl && (!any || !sync || !data.words.length)) $('[data-words]').hidden = true;
+  if (wordsEl && (!keepable || !sync || !data.words.length)) $('[data-words]').hidden = true;
   else if (wordsEl && sync) {
     const section = $('[data-words]');
     const offer = $('[data-word-offer]');
@@ -183,7 +188,7 @@ const words = config.features.progressSync;
       offer.hidden = true;
       section.classList.remove('no-print');
     };
-    const cached = cardCodes().get(profile.id, payload);
+    const cached = cardCodes().get(profile.id, serverCopy);
     if (cached) show(cached);
     make.addEventListener('click', async () => {
       make.disabled = true;
@@ -192,8 +197,8 @@ const words = config.features.progressSync;
       for (let attempt = 0; attempt < 3; attempt++) {
         const code = normalizeWordCode(makeWordCode(data.words))!; // stored and cached folded
         try {
-          await sync.saveCard(code, payload);
-          cardCodes().remember(profile.id, payload, code);
+          await sync.saveCard(code, serverCopy);
+          cardCodes().remember(profile.id, serverCopy, code);
           show(code);
           return;
         } catch (err) {

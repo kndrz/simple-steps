@@ -804,6 +804,16 @@ forks should read **Changed** and **Removed** before pulling).
   `shares:`/`covers:` line in your lessons (the schema now refuses them).
 
 ### Fixed
+- **Saving by email and word codes keep only ticks and finished lessons (recheck 2026-12-21,
+  finding 14).** With every task of lesson 5 skipped, its end still reached the server as a
+  finished lesson (a step 0 row) while My progress said 0 of 5. Sync now sends a lesson's end only
+  when it is finished by the one rule of done (`syncPayload` asks `state.ts`; with
+  `features.progressSync` every page hands it the site's lessons in `site-settings`). The copy a
+  word code keeps on the server has no steps only opened and no end with a task left
+  (`card.ts` › `forServer`; the server drops the steps opened of an older page's copy too,
+  `cardWithoutVisits`), so the card offers words only once a task is ticked; the square code still
+  holds everything. Privacy notice (lt, en) and docs/ROPA.md say so. Rows a server kept under the
+  old rule stay as they are.
 - **A printed card keeps meaning the same tasks after later releases (recheck 2026-12-21, finding
   3).** A card ticked on lesson 10's step 2 (a step that later went) came back with another task
   ticked. Cards are now `v4~m8~…`: "m8" is the card's revision, the number of step moves

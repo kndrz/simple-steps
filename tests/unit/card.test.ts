@@ -155,7 +155,15 @@ describe('a site with hundreds of lessons', () => {
     expect(Object.keys(back.lessons)).toHaveLength(600);
     expect(Object.values(back.lessons).every((l) => l.finishedAt)).toBe(true);
     // The server takes the same progress when the learner saves it with an email address.
-    expect(() => server.cleanProgress(syncPayload(all(() => true)), Date.parse('2026-12-14T00:00:00Z'))).not.toThrow();
+    expect(() =>
+      server.cleanProgress(
+        syncPayload(
+          all(() => true),
+          () => true,
+        ),
+        Date.parse('2026-12-14T00:00:00Z'),
+      ),
+    ).not.toThrow();
   });
 
   it('a card is never longer than a QR code holds: finished lessons first, then the ones touched last', () => {
@@ -445,5 +453,40 @@ describe('a card keeps meaning the same tasks after a later release', () => {
     expect(server.cleanCardText(`${HEAD}~f=0-3~5=1-2.2!`)).toBe(`${HEAD}~f=0-3~5=1-2.2!`);
     for (const bad of ['v4~5=1', 'v4~m8', 'v4~m8~', 'v4~m~5=1', 'v4~m12345~5=1', 'v5~m8~5=1'])
       expect(server.cleanCardText(bad), bad).toBeNull();
+  });
+});
+
+/**
+ * Finding 14 of the 2026-12-20 review, the 2026-12-21 recheck: the word code kept the card's whole
+ * text on the server, the steps only opened too. Its copy holds what sync may hold: ticks and
+ * lessons finished. The square code keeps everything (its text never reaches a server).
+ */
+describe('the copy a word code keeps on the server', () => {
+  const at = '2026-12-21T10:00:00.000Z';
+  const p: ProgressData = {
+    version: 1,
+    updatedAt: at,
+    lessons: {
+      '05-first-ai-question': { seenSteps: [1, 2, 3], doneSteps: [2], finishedAt: at, updatedAt: at }, // end reached, 1 of 5
+      '07-family-message': { seenSteps: [1, 2, 3, 4], finishedAt: at, updatedAt: at }, // no task: finished
+      '13-what-is-ai': { seenSteps: [1, 2], updatedAt: at }, // only opened
+    },
+  };
+  const complete = (id: string) => id === '07-family-message';
+
+  it('has the ticks and the lessons finished, no step opened and no end with a task skipped', () => {
+    expect(encodeCard(p, { complete }).text).toBe(`${HEAD}~5=1-3.2!~7=1-4!~13=1-2`);
+    const copy = encodeCard(p, { complete, forServer: true }).text;
+    expect(copy).toBe(`${HEAD}~5=.2~7=!`);
+    expect(server.cardWithoutVisits(server.cleanCardText(copy))).toBe(copy); // the server keeps it as it is
+    const back = decodeProgress(copy, ['05-first-ai-question', '07-family-message', '13-what-is-ai'], at)!.lessons;
+    expect(back['05-first-ai-question']).toEqual({ seenSteps: [], doneSteps: [2], updatedAt: at });
+    expect(back['07-family-message']).toEqual({ seenSteps: [], finishedAt: at, updatedAt: at });
+    expect(back['13-what-is-ai']).toBeUndefined();
+  });
+
+  it('only steps opened: nothing to keep (the card offers no words then)', () => {
+    const opened: ProgressData = { version: 1, updatedAt: at, lessons: { '13-what-is-ai': { seenSteps: [1, 2], updatedAt: at } } };
+    expect(encodeCard(opened, { forServer: true }).text).toBe(HEAD);
   });
 });

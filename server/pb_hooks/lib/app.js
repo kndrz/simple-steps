@@ -364,8 +364,9 @@ function createSnapshot(e) {
   const b = body(e);
   const code = core.normalizeWordCode(b.code);
   if (!code || !core.isNewWordCode(code)) return e.json(400, { reason: 'code' });
-  // The same text as the card's QR code (at most core.CARD_MAX characters), never anything else.
-  const card = core.cleanCardText(b.card);
+  // The text of the card's QR code (at most core.CARD_MAX characters), never anything else, and
+  // of it only the ticks and finished lessons: the steps only opened are not kept.
+  const card = core.cardWithoutVisits(core.cleanCardText(b.card));
   if (card === null) return e.json(400, { reason: 'progress' });
   try {
     app.findFirstRecordByFilter('snapshots', 'code = {:code}', { code: code });

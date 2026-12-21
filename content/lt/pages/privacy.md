@@ -47,7 +47,7 @@ Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, an
 Jei pasirenkate „Išsaugoti pažangą“, tvarkome:
 
 - jūsų **el. pašto adresą** – kad galėtume atsiųsti 6 skaitmenų prisijungimo kodą;
-- **užduotis, pažymėtas „Padariau“** (pamoka, žingsnis ir kada pažymėjote) ir **baigtas pamokas** (pamoka ir data) – kad pažanga jus lydėtų kitame įrenginyje. Jei pažymėjimą nuimate, įsimename, kad jis nuimtas ir kada, kad jis būtų nuimtas ir kituose jūsų įrenginiuose. Žingsniai, kuriuos tik atsidarėte, niekur nesiunčiami: jie lieka kiekviename įrenginyje;
+- **užduotis, pažymėtas „Padariau“** (pamoka, žingsnis ir kada pažymėjote) ir **baigtas pamokas** (pamoka ir data; pamoka baigta, kai pažymėtos visos jos užduotys, todėl vien pasiekta pabaiga nesiunčiama) – kad pažanga jus lydėtų kitame įrenginyje. Jei pažymėjimą nuimate, įsimename, kad jis nuimtas ir kada, kad jis būtų nuimtas ir kituose jūsų įrenginiuose. Žingsniai, kuriuos tik atsidarėte, niekur nesiunčiami: jie lieka kiekviename įrenginyje;
 - kada paskyra sukurta ir kada paskutinį kartą naudota – kad galėtume ištrinti nenaudojamas paskyras;
 - jums siųstus prisijungimo kodus, saugomus užšifruotus (maišos reikšme), ne ilgiau kaip dvi paras – kad apsisaugotume nuo piktnaudžiavimo (pvz., per daug kodų ar klaidingų bandymų vienam adresui).
 
@@ -61,7 +61,7 @@ Jei pasirenkate „Išsaugoti pažangą“, tvarkome:
 
 Kai atsispausdinate pažangos kortelę, jos kvadratiniame kode (QR kode) yra, kuriuos pamokų žingsnius atsidarėte, kurias užduotis pažymėjote ir kurias pamokas baigėte. Jis yra tik jūsų popieriuje ir jo atidaromoje nuorodoje; mums nieko nesiunčiama. Atidarius tokią nuorodą, prieš ką nors pridedant, jūsų paklausiama.
 {{#if features.progressSync}}
-Jei paspaudžiate „Sukurti žodžius“, kortelėje atsiranda ir trumpas žodžių kodas. Tik tada po šiuo kodu saugome tą patį sąrašą (atsidaryti žingsniai, pažymėtos užduotys, baigtos pamokos) ir jo sukūrimo dieną, **be jūsų el. pašto adreso, vardo ar kitų duomenų apie jus**. Jis nesusietas su paskyra, todėl ištrynus paskyrą neištrinamas; jis ištrinamas, jei niekas juo nesinaudoja {{legal.inactiveAccountMonths}} mėn.
+Jei paspaudžiate „Sukurti žodžius“, kortelėje atsiranda ir trumpas žodžių kodas. Tik tada po šiuo kodu saugome pažymėtas užduotis ir baigtas pamokas (ne žingsnius, kuriuos tik atsidarėte) ir jo sukūrimo dieną, **be jūsų el. pašto adreso, vardo ar kitų duomenų apie jus**. Jis nesusietas su paskyra, todėl ištrynus paskyrą neištrinamas; jis ištrinamas, jei niekas juo nesinaudoja {{legal.inactiveAccountMonths}} mėn.
 {{/if}}
 ## Slapukai
 

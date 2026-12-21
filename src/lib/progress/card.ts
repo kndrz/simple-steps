@@ -101,6 +101,13 @@ export interface CardOptions {
   max?: number;
   /** The site's step moves (moves.ts): their number is the card's revision. */
   moves?: readonly StepMove[];
+  /**
+   * The copy the server keeps for a word code: what sync may keep too, the ticks and the lessons
+   * finished (`complete`), never the steps only opened nor the end of a lesson with a task
+   * skipped (finding 14 of the 2026-12-20 review, the 2026-12-21 recheck). A lesson with nothing
+   * of that is left out. The square code keeps everything: its text never reaches a server.
+   */
+  forServer?: boolean;
 }
 
 /** Progress → compact text for the QR code and the word code (encodeCard without the count). */
@@ -116,7 +123,7 @@ export function encodeProgress(p: ProgressData, options: CardOptions = {}): stri
  */
 export function encodeCard(
   p: ProgressData,
-  { complete, easy = CARD_EASY, max = CARD_MAX, moves = STEP_MOVES }: CardOptions = {},
+  { complete, easy = CARD_EASY, max = CARD_MAX, moves = STEP_MOVES, forServer = false }: CardOptions = {},
 ): CardText {
   const isComplete = complete ?? (() => false);
   const head = cardHead(moves);
@@ -133,6 +140,14 @@ export function encodeCard(
     entry.complete &&= isComplete(id);
     if (l.updatedAt > entry.updatedAt) entry.updatedAt = l.updatedAt;
     byNumber.set(n, entry);
+  }
+  if (forServer) {
+    // Only ticks and finished lessons: no steps only opened, no end with a task skipped.
+    for (const [n, l] of byNumber) {
+      l.steps.clear();
+      l.finished &&= l.complete;
+      if (!l.ticks.size && !l.finished) byNumber.delete(n);
+    }
   }
   const numbers = [...byNumber.keys()].sort((a, b) => a - b);
   const part = (n: number) => {

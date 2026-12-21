@@ -90,16 +90,23 @@ export function tickTime(now: string, before: string | undefined): string {
 
 /**
  * What sync sends (finding 14 of the 2026-12-20 review): each lesson's ticks with their times (a
- * tick taken away too) and its finish; the steps only seen stay here. A tick saved before times
- * were kept is sent with its lesson's time. Lessons with nothing of that are left out.
+ * tick taken away too) and, for a lesson finished, its finish; the steps only seen stay here. A
+ * tick saved before times were kept is sent with its lesson's time. Lessons with nothing of that
+ * are left out.
+ *
+ * `finished` is the one rule of done (state.ts › lessonView, index.ts asks it with the site's
+ * lessons): the end of a lesson with a task skipped is not a finished lesson and stays on the
+ * device, like the steps only seen (the 2026-12-21 recheck: an ending with all five tasks skipped
+ * reached the server as a finished lesson).
  */
-export function syncPayload(p: ProgressData): SyncProgress {
+export function syncPayload(p: ProgressData, finished: (id: string, lesson: LessonProgress) => boolean): SyncProgress {
   const lessons: SyncProgress['lessons'] = {};
   for (const [id, l] of Object.entries(p.lessons)) {
     const tickedAt: Record<string, string> = { ...(l.tickedAt ?? {}) };
     for (const n of l.doneSteps ?? []) tickedAt[n] ??= l.updatedAt;
-    if (!Object.keys(tickedAt).length && !l.finishedAt) continue;
-    lessons[id] = { doneSteps: [...(l.doneSteps ?? [])], tickedAt, ...(l.finishedAt ? { finishedAt: l.finishedAt } : {}) };
+    const finishedAt = l.finishedAt && finished(id, l) ? l.finishedAt : undefined;
+    if (!Object.keys(tickedAt).length && !finishedAt) continue;
+    lessons[id] = { doneSteps: [...(l.doneSteps ?? [])], tickedAt, ...(finishedAt ? { finishedAt } : {}) };
   }
   return { version: 1, lessons };
 }

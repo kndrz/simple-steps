@@ -218,6 +218,30 @@ function cleanCardText(input) {
   return input;
 }
 
+/**
+ * A sound card text (cleanCardText) as a word code keeps it: the ticks, the end marker and the
+ * "f=" list, never the steps only opened (finding 14 of the 2026-12-20 review, the 2026-12-21
+ * recheck: the word code kept the visits the QR code carries). "v4~m8~5=1-3.2!~7=1-4" →
+ * "v4~m8~5=.2!" (lesson 7 had only steps opened). Null when nothing is left, or for null. The site
+ * sends it so already (src/lib/progress/card.ts › forServer); this keeps an older page's copy the same.
+ */
+function cardWithoutVisits(card) {
+  if (card === null) return null;
+  const parts = card.split('~');
+  const head = card.charAt(1) === '4' ? 2 : 1;
+  const kept = parts.slice(0, head);
+  for (let i = head; i < parts.length; i++) {
+    if (parts[i].indexOf('f=') === 0) {
+      kept.push(parts[i]);
+      continue;
+    }
+    const lesson = /^(\d{1,4})=[0-9,-]*(?:\.([0-9,-]+))?(!?)$/.exec(parts[i]);
+    if (!lesson || (!lesson[2] && !lesson[3])) continue; // only steps opened: not kept
+    kept.push(lesson[1] + '=' + (lesson[2] ? '.' + lesson[2] : '') + lesson[3]);
+  }
+  return kept.length > head ? kept.join('~') : null;
+}
+
 /** A new card code must look like the ones the site makes (lookups stay lenient). */
 function isNewWordCode(code) {
   return typeof code === 'string' && NEW_WORD_CODE.test(code);
@@ -238,9 +262,11 @@ function siteCodeCap(envValue) {
 
 
 /**
- * Server storage, one row per (lesson, step): step 0 = the lesson's end reached (done_at = when,
- * the first time wins); any other step = its "I did it" tick, done_at = when it last changed,
- * `undone` = the tick was taken away then (kept, so the learner's other devices learn it).
+ * Server storage, one row per (lesson, step): step 0 = the lesson finished (done_at = when, the
+ * first time wins; the site sends it only for a lesson finished by its one rule of done, every task
+ * ticked: src/lib/progress/merge.ts › syncPayload, so an end with a task skipped never gets
+ * here); any other step = its "I did it" tick, done_at = when it last changed, `undone` = the tick
+ * was taken away then (kept, so the learner's other devices learn it).
  */
 function progressToRows(progress) {
   const rows = [];
@@ -406,6 +432,7 @@ module.exports = {
   purgeCutoffs,
   pickLang,
   cleanCardText,
+  cardWithoutVisits,
   isNewWordCode,
   failedTriesBlock,
   siteCodeCap,

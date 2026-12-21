@@ -7,6 +7,7 @@ import { LocalProgressStore, progressKey } from './local';
 import { syncPayload } from './merge';
 import { PocketBaseSync } from './pocketbase';
 import { SessionStore } from './session';
+import { factsById, isFinished } from './state';
 import type { ProgressData, ProgressStore, ProgressSyncAdapter } from './types';
 
 export type { ProgressData, ProgressStore, ProgressSyncAdapter } from './types';
@@ -19,6 +20,8 @@ export interface ClientSettings {
   defaultLocale: string;
   progressSync: boolean;
   backendUrl: string;
+  /** With progressSync: the site's lessons with their steps and tasks (content.ts › walkFor, a JSON text). */
+  lessons?: string;
 }
 
 export function clientSettings(): ClientSettings {
@@ -158,8 +161,10 @@ export async function syncNow(): Promise<ProgressData | null> {
   if (!sync || !(await sync.isSignedIn())) return null;
   const store = progressStore();
   const profileId = store.activeProfile().id;
-  // Ticks and finished lessons only: the steps only seen stay on this device.
-  const server = await sync.push(syncPayload(store.get(profileId)));
+  // Ticks and finished lessons only (finished by the one rule, state.ts): the steps only seen and
+  // the end of a lesson with a task skipped stay on this device.
+  const facts = factsById(clientSettings().lessons);
+  const server = await sync.push(syncPayload(store.get(profileId), (id, lesson) => isFinished(facts, id, lesson)));
   // Added to what is stored now (another tab may have changed it while the request ran).
   store.mergeIn(server, profileId);
   return store.get(profileId);

@@ -47,7 +47,7 @@ In your browser's local storage (*localStorage*), the website remembers the lear
 If you choose "Save my progress", we process:
 
 - your **email address**, to send you a 6-digit login code;
-- the **tasks you ticked "I did it"** (lesson, step and when you ticked it) and the **lessons you finished** (lesson and date), so your progress follows you to another device. If you take a tick away, we keep that it was taken away and when, so your other devices take it away too. The steps you only opened are never sent: they stay on each device;
+- the **tasks you ticked "I did it"** (lesson, step and when you ticked it) and the **lessons you finished** (lesson and date; a lesson is finished when every task in it is ticked, so just reaching its end is not sent), so your progress follows you to another device. If you take a tick away, we keep that it was taken away and when, so your other devices take it away too. The steps you only opened are never sent: they stay on each device;
 - when your account was made and last used, so we can delete accounts nobody uses;
 - the login codes we sent you, stored scrambled (as a hash), for at most two days, to stop abuse (for example too many codes or wrong tries for one address).
 
@@ -61,7 +61,7 @@ If you choose "Save my progress", we process:
 
 When you print your progress card, its square code (QR code) contains which lesson steps you opened, which tasks you ticked and which lessons you finished. It exists only on your paper and in the link it opens; nothing is sent to us. Opening such a link asks you before it adds anything.
 {{#if features.progressSync}}
-If you press "Make the words", the card also gets a short word code. Only then we store that same list (steps opened, tasks ticked, lessons finished) under that code, with the day it was made, **without your email address, name or any other data about you**. It is not linked to an account, so deleting your account does not delete it; it is deleted when nobody has used it for {{legal.inactiveAccountMonths}} months.
+If you press "Make the words", the card also gets a short word code. Only then we store, under that code, the tasks you ticked and the lessons you finished (not the steps you only opened), with the day it was made, **without your email address, name or any other data about you**. It is not linked to an account, so deleting your account does not delete it; it is deleted when nobody has used it for {{legal.inactiveAccountMonths}} months.
 {{/if}}
 ## Cookies
 
