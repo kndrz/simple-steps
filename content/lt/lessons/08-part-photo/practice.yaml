@@ -1,0 +1,38 @@
+# „Pasitikrinkite“ 8 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
+# Verčiant: verskite žodžius; palikite atsakymų tvarką, right: ir paveikslėlių failus.
+check:
+  - question: Jūsų lentelės nuotrauka atrodo kaip ta, kairėje. Ką darote?
+    image:
+      src: media/shared/ai/blur-or-sharp.svg
+      alt: Du telefonai su lentelės nuotrauka. Kairėje nuotrauka susiliejusi. Dešinėje – ryški, lentelė apšviesta ir visa telpa į kadrą.
+    answers:
+      - text: Apšviečiu lentelę ir fotografuoju dar kartą, kol raidės bus aiškios.
+        right: true
+        why: DI skaito lentelę. Jei jos neįskaitote jūs, neįskaitys ir DI.
+      - text: Siunčiu. DI kaip nors supras.
+        why: Jis gali spėti, o spėjimas gali būti ne ta detalė. Fotografuokite dar kartą.
+      - text: Padidinu nuotrauką ir siunčiu.
+        why: Padidinus neryškumas tik padidėja. Apšvieskite lentelę ir fotografuokite dar kartą.
+  - question: DI sako, kad tai gali būti viena iš kelių detalių. Kaip gauti tikslesnį atsakymą?
+    answers:
+      - text: Parašau, ką žinau, pavyzdžiui, markę, modelį ir metus.
+        right: true
+        why: 'Pavyzdžiui: **Skalbyklė, 2018 metų, ekranėlyje rodo E21.** Atsakymas bus tikslesnis.'
+      - text: Užduodu tą patį klausimą dar kartą.
+        why: Į tą patį klausimą gausite panašų atsakymą. Pridėkite markę, modelį ir metus.
+      - text: Vietoj lentelės nufotografuoju visą prietaisą.
+        why: Lentelė pasako daugiau nei pati detalė. Palikite lentelę ir pridėkite, ką žinote.
+      - text: Išsirenku detalę, kuri skamba labiausiai tikėtinai.
+        why: Netinkama detalė kainuoja pinigus. Pirma pridėkite markę, modelį ir metus.
+  - question: DI nurodė detalės numerį. Ką darote prieš užsakydami?
+    image:
+      src: media/shared/chatgpt/phone-ask-more.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų nuotrauka ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'
+    answers:
+      - text: Numerį patikrinu kataloge arba paklausiu pardavėjo.
+        right: true
+        why: Panašios detalės dažnai supainiojamos. Prieš mokėdami palyginkite numerį.
+      - text: Užsakau iš karto. DI perskaitė lentelę.
+        why: DI gali klysti. Pirma patikrinkite numerį kataloge.
+      - text: Užsakau pigiausią, kuri atrodo taip pat.
+        why: Atrodyti taip pat – dar ne būti ta pačia. Vadovaukitės numeriu kataloge.
