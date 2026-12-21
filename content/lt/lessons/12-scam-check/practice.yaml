@@ -1,0 +1,41 @@
+# „Pasitikrinkite“ 12 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
+# Verčiant: verskite žodžius; palikite atsakymų tvarką, right: ir paveikslėlių failus.
+check:
+  - question: SMS žinutė sako, kad jūsų banko sąskaita užblokuota. Ji prašo šiandien paspausti nuorodą. Ką darote pirmiausia?
+    image:
+      src: media/shared/safety/scam-signs.svg
+      alt: 'Trys ženklai: 1 – laikrodis (skubina), 2 – įspėjamasis trikampis (gąsdina arba vilioja), 3 – kortelė ir slaptažodis (prašo duomenų).'
+    answers:
+      - text: Nieko nespaudžiu. Nukopijuoju tekstą į DI ir klausiu, ar tai sukčiai.
+        right: true
+        why: Pasitikrinti užtruks minutę. Sukčiai kaip tik tikisi, kad skubėsite.
+      - text: Paspaudžiu nuorodą, kad pamatyčiau, kas ten.
+        why: Nuoroda ir yra spąstai. Kopijuokite žinutės tekstą, ne nuorodą.
+      - text: Perskambinu žinutėje nurodytu numeriu.
+        why: Tas numeris gali vesti tiesiai pas sukčius. Neperskambinkite.
+      - text: Atsakau ir klausiu, ar tikrai rašo bankas.
+        why: Atsakymas jiems parodo, kad jūsų numeris veikia. Neatsakykite.
+  - question: Paklausėte DI. Jis sako, kad žinutė atrodo tikra. Žinutė prašo sumokėti. Ką darote?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
+    answers:
+      - text: Skambinu bankui ar įmonei numeriu iš jų oficialios svetainės.
+        right: true
+        why: DI nemato, kas iš tikrųjų atsiuntė žinutę, ir gali suklysti. Kai kalba apie pinigus, tikrinkite patys.
+      - text: Sumoku. DI sakė, kad žinutė atrodo tikra.
+        why: DI gali apgavystę palaikyti tikra žinute. Pirmiausia patys paskambinkite įmonei.
+      - text: Paskambinu žinutėje nurodytu numeriu ir pasitikrinu.
+        why: Tas numeris gali vesti pas sukčius. Numerį imkite iš kortelės arba oficialios svetainės.
+  - question: Kažkas paskambino „iš jūsų banko“ ir paprašė kodo. Padėjote ragelį. Kaip pasitikrinti skambutį su DI?
+    image:
+      src: media/shared/chatgpt/phone-send.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje parašytos kelios eilutės. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
+    answers:
+      - text: 'Aprašau jį savais žodžiais: kas skambino, ko norėjo, kuo gąsdino.'
+        right: true
+        why: DI patikrina ir aprašytą skambutį, ne tik žinutę. Patį kodą pasilikite sau.
+      - text: Įrašau kodą į DI, kad jis patikrintų.
+        why: Kodų ir slaptažodžių DI siųsti nereikia. Geriau aprašykite skambutį.
+      - text: Niekaip. DI tikrina tik parašytas žinutes.
+        why: DI patikrina ir skambutį. Aprašykite jį savais žodžiais.

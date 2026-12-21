@@ -1,0 +1,41 @@
+# "Check yourself" for lesson 12 (docs/LESSONS.md, "Try it and Check yourself").
+# Translating: translate the words; keep the order of the answers, right: and the picture files.
+check:
+  - question: A text message says your bank account is blocked. It asks you to press a link today. What do you do first?
+    image:
+      src: media/shared/safety/scam-signs.svg
+      alt: 'Three signs: 1, a clock (they hurry you); 2, a warning triangle (they scare or tempt you); 3, a card and a password (they ask for your details).'
+    answers:
+      - text: Press nothing. Copy the text into AI and ask if it is a scam.
+        right: true
+        why: Checking takes a minute. Scammers want you to hurry.
+      - text: Press the link to see what it says.
+        why: The link is the trap. Copy the text of the message, not the link.
+      - text: Call back the number in the message.
+        why: That number can lead straight to the scammers. Do not call back.
+      - text: Reply and ask if it is really the bank.
+        why: A reply tells them that your number works. Do not answer.
+  - question: You asked AI. It says the message looks real. The message asks you to pay. What do you do?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
+    answers:
+      - text: Call the bank or the company yourself, on the number from its official website.
+        right: true
+        why: AI cannot see who really sent the message, and it can be wrong. When it is about money, check yourself.
+      - text: Pay. AI said it looks real.
+        why: AI can take a scam for a real message. Call the company yourself first.
+      - text: Call the number in the message to check.
+        why: That number may lead to the scammers. Take it from your card or the official website.
+  - question: Someone called from “your bank” and asked for a code. You hung up. How do you check the call with AI?
+    image:
+      src: media/shared/chatgpt/phone-send.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top, with a few lines typed in the text field. Enlarged on the right: the round send button with the arrow is circled.'
+    answers:
+      - text: 'Describe it in your own words: who called, what they wanted, how they scared you.'
+        right: true
+        why: AI checks a call you describe as well as a message. The code itself stays with you.
+      - text: Type the code into AI, so it can check it.
+        why: There is no need to give AI codes or passwords. Describe the call instead.
+      - text: You cannot. AI checks only written messages.
+        why: It checks a call too. Describe it in your own words.
