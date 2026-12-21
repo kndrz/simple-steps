@@ -45,13 +45,13 @@ try:
         title: DI naujovės
         rows:
           - id: gemini
-            name: „Gemini“ naršyklėje „Chrome“
+            name: „Gemini“ narš. „Chrome“
           - id: help-write
             name: Padėkite man rašyti
           - id: search-history
             name: Ieškoti istorijoje
       - id: gemini-page
-        title: „Gemini“ naršyklėje „Chrome“
+        title: „Gemini“ narš. „Chrome“
         rows:
           - id: share-tab
             name: Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką
@@ -81,10 +81,10 @@ try:
     - do: tap
       target: gemini
       show: ai-page
-      ask: Atidarykite **„Gemini“ naršyklėje „Chrome“**.
+      ask: Atidarykite **„Gemini“ narš. „Chrome“**.
       feedback:
         right: Atsidaro „Gemini“ nustatymai. Juose – du jungikliai.
-        again: Ieškokite eilutės su DI pavadinimu, **„Gemini“ naršyklėje „Chrome“**.
+        again: Ieškokite eilutės su DI pavadinimu, **„Gemini“ narš. „Chrome“**.
         hint: Tai pirmoji eilutė.
     - do: tap
       target: share-tab

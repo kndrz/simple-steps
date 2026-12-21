@@ -1,6 +1,6 @@
 # „Išbandykite čia“ 16-ajai pamokai (docs/LESSONS.md, "Try it"): 6 žingsnis, DI mokymo jungiklis.
 # Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Ekrano užrašai – kaip
-# 6 žingsnyje (Nuostatos, Duomenų valdymas, Tobulinti modelį visiems): jūsų kalba juos rašykite taip,
+# 6 žingsnyje (Nuostatos, Duomenų valdymas, Patobulinti modelį visiems): jūsų kalba juos rašykite taip,
 # kaip juos rodo „ChatGPT“ ir vadina jūsų pamoka. Kitų eilučių užrašai paimti iš „ChatGPT“ lietuviško
 # vertimo katalogo (2026-12-20), bet ekrane jų niekas nepatikrino.
 try:
@@ -64,7 +64,7 @@ try:
         title: Duomenų valdymas
         rows:
           - id: improve
-            name: Tobulinti modelį visiems
+            name: Patobulinti modelį visiems
             switch: true
           - id: links
             name: Bendrinamos nuorodos
@@ -111,13 +111,13 @@ try:
     - do: tap
       target: improve
       show: data-page
-      ask: Išjunkite **Tobulinti modelį visiems**.
+      ask: Išjunkite **Patobulinti modelį visiems**.
       wrong:
         delete-all: Tai ištrintų visus jūsų pokalbius, o mokymas liktų įjungtas. Ieškokite eilutės su jungikliu.
         archive-all: Archyvavimas pokalbius tik paslepia. Mokymą išjungia jungiklis pirmojoje eilutėje.
       feedback:
         right: Jungiklis išjungtas. Pokalbiai lieka, bet DI iš jų nebesimoko.
         again: Mokymą išjungia jungiklis pirmojoje eilutėje.
-        hint: Paspauskite pirmąją eilutę, **Tobulinti modelį visiems**.
+        hint: Paspauskite pirmąją eilutę, **Patobulinti modelį visiems**.
   done:
-    text: 'Pratime mokymas išjungtas. Dabar tikrai, „ChatGPT“ skirtuke: paspauskite savo vardą, **Nuostatos**, **Duomenų valdymas**. Tada išjunkite **Tobulinti modelį visiems**.'
+    text: 'Pratime mokymas išjungtas. Dabar tikrai, „ChatGPT“ skirtuke: paspauskite savo vardą, **Nuostatos**, **Duomenų valdymas**. Tada išjunkite **Patobulinti modelį visiems**.'
