@@ -506,13 +506,24 @@ const groups = parse(readFileSync(join(work, `content/${lang}/groups.yaml`), 'ut
 const base = forked.basePath;
 must(/class="short-list"/.test(read('lessons/00-how-to-use/index.html')), 'a lesson does not start with its short version');
 must(existsSync(join(dist, 'lessons/00-how-to-use/print/index.html')), 'no printable lesson page');
-must(read('index.html').includes(`href="${base}start/"`), 'the big home button does not lead to the start question');
+// "Start here" opens the first try at its step 1, a practice (site.config.yaml › start.first); home
+// links the start question, whose tasks open the lessons the config names, with a way to the list.
 must(
-  read('start/index.html').includes(`href="${base}lessons/${forked.start.noEmail}/"`) &&
-    read('start/index.html').includes(`href="${base}lessons/${forked.start.hasEmail}/"`),
-  'start question does not lead to the two lessons named in the config',
+  new RegExp(`href="${base}lessons/${forked.start.first}/1/"[^>]*\\sdata-start\\b`).test(read('index.html')),
+  `the big home button does not open the practice of ${forked.start.first} (start.first) at step 1`,
 );
-must(read('start/index.html').includes(`href="${base}lessons/" data-skip`), 'the start question cannot be skipped');
+must(
+  read(`lessons/${forked.start.first}/1/index.html`).includes('data-try-data'),
+  `step 1 of ${forked.start.first} has no practice to try`,
+);
+must(read('index.html').includes(`href="${base}start/" data-start-question`), 'home does not link the start question');
+for (const choice of forked.start.choices) {
+  must(
+    read('start/index.html').includes(`href="${base}lessons/${choice.lesson}/" data-choice`),
+    `the start question does not lead to ${choice.lesson} (start.choices)`,
+  );
+}
+must(read('start/index.html').includes(`href="${base}lessons/" data-all-link`), 'the start question has no way to the list of lessons');
 must(existsSync(join(dist, 'who/index.html')), 'no "who is learning" page');
 // Levels, tracks and short versions come from content/es/ (copied from the English template). The
 // lessons list and home go level by level, the list by topic track by track; a level or a track
