@@ -76,12 +76,21 @@ features:
   # 6-digit email code login (only with progressSync).
   emailCodeLogin: false
 
-# The question after "Start here": "Do you have an email address?" Each answer opens a lesson
-# (its id = the file name in content/<lang>/lessons/) and shows that lesson's title. The question
-# can always be skipped. Leave the block out and "Start here" opens the first lesson.
+# How a newcomer starts. Lessons are named by id (the folder name in content/<lang>/lessons/).
 start:
-  noEmail: 01-email
-  hasEmail: 05-first-ai-question
+  # "Start here" on home opens this lesson at step 1, a practice to try at once: a first right answer
+  # within a minute. It must be published and open with its practice (practiceFirst: true). Leave the
+  # line out for the first such lesson of the walking order; with none at all, "Start here" opens
+  # the question below, or the first lesson.
+  first: 23-type-text
+  # The question "What do you want to do?" (/start/, linked from home): up to 4 tasks, each the key
+  # of its words in every locales/<lang>.json (start.choices.<words>) and the lesson it opens. Under
+  # them: "Not sure? Answer a few questions" and "See all lessons". Leave it out for no question.
+  choices:
+    - { words: device, lesson: 23-type-text }
+    - { words: email, lesson: 01-email }
+    - { words: scams, lesson: 04-scams }
+    - { words: ai, lesson: 05-first-ai-question }
 
 # Lessons marked unverified: (their button names are not yet read off the real screen) may be
 # published, each page with a short note saying so: false, true, or the url of the site this was

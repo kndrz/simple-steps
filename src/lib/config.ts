@@ -16,6 +16,26 @@ const localeCode = z.string().superRefine((code, ctx) => {
 
 const lessonId = z.string().regex(/^\d{2,4}-[a-z0-9-]+$/, 'a lesson id like "01-email" (the file name in content/<lang>/lessons/)');
 
+/** The start question offers at most this many tasks (docs/DESIGN.md, "Start question"). */
+export const MAX_CHOICES = 4;
+
+/**
+ * The keys of the start question an older site.config.yaml still holds ("Do you have an email
+ * address?", until 2026-12). Read with a clear error, not dropped in silence: the question page is
+ * another one now, so the site's owner picks its tasks (docs/FORKING.md, "The start question").
+ */
+export const GONE_START_KEYS = ['noEmail', 'hasEmail'] as const;
+const GONE_START =
+  'the start question no longer asks "Do you have an email address?". Delete start.noEmail and start.hasEmail (npm run setup does it for you) and, for the question "What do you want to do?", list up to 4 tasks under start.choices, each with its words and its lesson (docs/FORKING.md, "The start question")';
+
+/** Problems with keys that are gone, read from the YAML as written (zod would drop them unseen). */
+function goneKeys(raw: unknown): string[] {
+  const start = raw && typeof raw === 'object' ? (raw as Record<string, unknown>).start : undefined;
+  if (!start || typeof start !== 'object') return [];
+  const found = GONE_START_KEYS.filter((key) => key in start);
+  return found.length ? [`  - start.${found.join(', start.')}: ${GONE_START}`] : [];
+}
+
 /** https in production; plain http only for local tests (localhost / 127.0.0.1). */
 const BACKEND_URL = /^(https:\/\/[a-z0-9.-]+(:\d+)?|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?)(\/[\w.-]+)*$/i;
 
@@ -95,8 +115,28 @@ const configSchema = z
      * lesson-check.ts: a config copied to another address then counts as false).
      */
     allowUnverified: z.union([z.boolean(), z.url()]).default(false),
-    /** "Start here" asks "Do you have an email?"; each answer opens a lesson. Left out = first lesson. */
-    start: z.object({ noEmail: lessonId, hasEmail: lessonId }).optional(),
+    /**
+     * How a newcomer starts (src/lib/start.ts). `first`: the lesson "Start here" opens at its first
+     * step, a practice to try at once (it needs `practiceFirst: true`); left out = the first such
+     * lesson of the walking order. `choices`: the start question "What do you want to do?", up to
+     * four tasks, each the key of its words in locales/<lang>.json (`start.choices.<words>`) and the
+     * lesson it opens; left out = no question page.
+     */
+    start: z
+      .object({
+        first: lessonId.optional(),
+        choices: z
+          .array(
+            z.object({
+              words: z.string().regex(/^[a-zA-Z][a-zA-Z0-9]*$/, 'a key of start.choices in locales/<lang>.json, like "email"'),
+              lesson: lessonId,
+            }),
+          )
+          .min(1)
+          .max(MAX_CHOICES, `at most ${MAX_CHOICES} tasks: more is a list, not a question`)
+          .optional(),
+      })
+      .optional(),
     /** One lesson offered on home above the title, for those who came for it (lesson 5, a first AI question). Left out = none. */
     featured: lessonId.optional(),
   })
@@ -109,6 +149,13 @@ const configSchema = z
     }
     for (const l of c.locales) {
       if (!c.siteName[l]) ctx.addIssue({ code: 'custom', path: ['siteName', l], message: 'missing name' });
+    }
+    const choices = c.start?.choices ?? [];
+    for (const key of ['words', 'lesson'] as const) {
+      const twice = choices.map((choice) => choice[key]).filter((v, i, all) => all.indexOf(v) !== i);
+      for (const v of new Set(twice)) {
+        ctx.addIssue({ code: 'custom', path: ['start', 'choices'], message: `${key} "${v}" is listed twice: each task once` });
+      }
     }
     if (c.features.emailCodeLogin && !c.features.progressSync) {
       ctx.addIssue({ code: 'custom', path: ['features', 'emailCodeLogin'], message: 'needs progressSync' });
@@ -135,9 +182,11 @@ const configSchema = z
 export type SiteConfig = z.infer<typeof configSchema>;
 
 export function parseConfig(text: string, source = 'site.config.yaml'): SiteConfig {
-  const result = configSchema.safeParse(parse(text));
-  if (!result.success) {
-    const lines = result.error.issues.map((i) => `  - ${i.path.join('.') || '(root)'}: ${i.message}`);
+  const raw: unknown = parse(text);
+  const result = configSchema.safeParse(raw);
+  const gone = goneKeys(raw);
+  if (!result.success || gone.length) {
+    const lines = [...(result.success ? [] : result.error.issues.map((i) => `  - ${i.path.join('.') || '(root)'}: ${i.message}`)), ...gone];
     throw new Error(`${source} is not valid:\n${lines.join('\n')}`);
   }
   return result.data;

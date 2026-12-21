@@ -23,7 +23,9 @@ legal:
   emailProvider: { name: Your email provider, country: Your country, outsideEEA: false }
 features: { progressSync: false, emailCodeLogin: false }
 backend: { url: '' }
-start: { noEmail: 01-email, hasEmail: 05-first-ai-question }
+start:
+  first: 23-type-text
+  choices: [{ words: device, lesson: 23-type-text }, { words: email, lesson: 01-email }]
 `);
 const variant = (patch: (c: any) => void) => {
   const c = structuredClone(base);
@@ -72,18 +74,39 @@ describe('site config', () => {
     ['duplicate locale', (c: any) => (c.locales = ['lt', 'lt'])],
     ['host outside the EEA without a safeguard', (c: any) => (c.legal.hostingProvider = { name: 'H', country: 'US', outsideEEA: true })],
     ['analytics switched on (principles: never)', (c: any) => (c.features.analytics = true)],
-    ['start question with one answer only', (c: any) => (c.start = { noEmail: '01-email' })],
-    ['start question pointing at something that is not a lesson id', (c: any) => (c.start.hasEmail = '../privacy')],
+    ['start.first that is not a lesson id', (c: any) => (c.start.first = '../privacy')],
+    ['a start task pointing at something that is not a lesson id', (c: any) => (c.start.choices[1].lesson = '../privacy')],
+    ['a start task without its words', (c: any) => delete c.start.choices[0].words],
+    ['a start task whose words are not a locales key', (c: any) => (c.start.choices[0].words = 'Use my phone')],
+    ['the start question with no task', (c: any) => (c.start.choices = [])],
+    [
+      'the start question with five tasks (a list, not a question)',
+      (c: any) => (c.start.choices = ['a', 'b', 'c', 'd', 'e'].map((w, i) => ({ words: w, lesson: `0${i}-x` }))),
+    ],
+    ['the same lesson twice in the start question', (c: any) => (c.start.choices[1].lesson = '23-type-text')],
+    ['the same words twice in the start question', (c: any) => (c.start.choices[1].words = 'device')],
   ])('rejects: %s', (_, patch) => {
     expect(() => parseConfig(variant(patch))).toThrow(/not valid/);
   });
 
-  it('the start question is optional and names two lessons that exist in every language', () => {
+  it('the start block is optional, each part of it too, and names lessons that exist in every language', () => {
     const c = parseConfig(readFileSync('site.config.yaml', 'utf8'));
-    for (const id of Object.values(c.start!)) {
+    const ids = [c.start?.first, ...(c.start?.choices ?? []).map((choice) => choice.lesson)].filter((id) => id !== undefined);
+    for (const id of ids) {
       for (const lang of c.locales) expect(existsSync(`content/${lang}/lessons/${id}/index.md`), `${lang}: ${id}`).toBe(true);
     }
     expect(parseConfig(variant((c) => delete c.start)).start).toBeUndefined();
+    expect(parseConfig(variant((c) => delete c.start.first)).start).toEqual({ choices: base.start.choices });
+    expect(parseConfig(variant((c) => delete c.start.choices)).start).toEqual({ first: '23-type-text' });
+  });
+
+  it('an older config with the email question (start.noEmail / hasEmail) stops with what to do, not in silence', () => {
+    const old = variant((c) => (c.start = { noEmail: '01-email', hasEmail: '05-first-ai-question' }));
+    expect(() => parseConfig(old)).toThrow(
+      'site.config.yaml is not valid:\n  - start.noEmail, start.hasEmail: the start question no longer asks "Do you have an email address?". Delete start.noEmail and start.hasEmail (npm run setup does it for you)',
+    );
+    // One of them left beside the new keys is named too.
+    expect(() => parseConfig(variant((c) => (c.start.hasEmail = '05-first-ai-question')))).toThrow(/start\.hasEmail: the start question/);
   });
 
   it('accepts sync with an https backend', () => {
