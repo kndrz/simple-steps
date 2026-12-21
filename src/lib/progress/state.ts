@@ -56,12 +56,19 @@ export interface LessonView {
 export function lessonView(progress: LessonProgress | undefined, lesson: LessonFacts, urlDevice?: string): LessonView {
   const view = viewFor(progress, lesson.steps, urlDevice);
   const status = lessonStatus(progress, view, lesson.ticks);
-  if (status.state === 'end') {
-    const done = new Set(progress?.doneSteps ?? []);
-    const missed = view.list.find((n) => lesson.ticks.includes(n) && !done.has(n));
-    if (missed !== undefined) return { status, view: { ...view, resume: missed, position: view.list.indexOf(missed) + 1 } };
-  }
+  if (status.state === 'end') return { status, view: missedTask(progress, lesson, view) ?? view };
   return { status, view };
+}
+
+/**
+ * The device's view with "Continue" on the first task of its steps not ticked yet, or undefined
+ * when every task is ticked (or the lesson has none). The end page leads there when the lesson is
+ * not finished (src/components/LessonDone.astro).
+ */
+export function missedTask(progress: LessonProgress | undefined, lesson: LessonFacts, view: View): View | undefined {
+  const done = new Set(progress?.doneSteps ?? []);
+  const missed = view.list.find((n) => lesson.ticks.includes(n) && !done.has(n));
+  return missed === undefined ? undefined : { ...view, resume: missed, position: view.list.indexOf(missed) + 1 };
 }
 
 /** Started, reached the end or finished: anything a list shows as begun. */

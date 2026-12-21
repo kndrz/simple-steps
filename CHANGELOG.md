@@ -804,6 +804,12 @@ forks should read **Changed** and **Removed** before pulling).
   `shares:`/`covers:` line in your lessons (the schema now refuses them).
 
 ### Fixed
+- **The end page says "Lesson finished" only when it is (recheck 2026-12-21, finding 7).** It said
+  "That's it. Lesson finished." even with all five tasks skipped. Now it asks the one rule of
+  `src/lib/progress/state.ts`: finished (every task of the learner's device ticked) gets the tick
+  and "You can now:" as before; otherwise "You reached the end of the lesson." (`player.lessonEnd`,
+  new key in every locale), "Tasks done: 0 of 5" and a plain key back to the first task skipped
+  ("Continue from step 2"). It draws itself again after a tick in another tab or a sync.
 - **An old tab no longer brings deleted progress back or gives it to another learner (recheck
   2026-12-21, blocker).** An end page or a step left open in one tab loaded again after "Delete my
   progress", "Add a learner" or another learner picked in a second tab, and on loading marked its

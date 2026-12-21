@@ -66,6 +66,10 @@ test('a skipped task: no screen says finished, and Continue leads back to it', a
     await page.getByRole('checkbox', { name: t('player.didIt') }).check();
   }
   await page.goto(`${lesson}done/`);
+  // The end page too: the end reached, not finished, and the way back to the task skipped (recheck 2026-12-21).
+  await expect(page.locator('h1')).toHaveText(t('player.lessonEnd'));
+  await expect(page.locator('[data-done-count]')).toHaveText(t('progress.ticked', { n: rest.length, total: rest.length + 1 }));
+  await expect(page.locator('[data-done-continue]')).toHaveAttribute('href', new RegExp(`${skipped}$`));
 
   await page.goto('progress/');
   const row = page.locator('[data-lesson-id="00-how-to-use"]');
