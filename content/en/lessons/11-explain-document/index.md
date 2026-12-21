@@ -2,7 +2,7 @@
 id: 11-explain-document
 status: published
 translatedFrom: {lang: lt, source: "e64c98405d91"}
-countryChecked: [step 1 tip, step 7 tip]
+countryChecked: [step 6 tip]
 order: 11
 group: work
 title: Ask AI to explain a document, a contract or a bill in simple words
@@ -19,15 +19,15 @@ uses: [ask-ai, ai-photo]
 # - In a phone's browser photos can be added before signing in:
 #   https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq (read 2026-12-15).
 # - chatgpt.com, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie window first,
-#   "We use cookies", buttons "Reject non-essential" / "Accept all" (step 2, rule first-visit). In a phone's
-#   browser the + opens a menu of three rows: "Camera", "Photos", "Files" (step 2). On a computer, signed out,
+#   "We use cookies", buttons "Reject non-essential" / "Accept all" (step 1, rule first-visit). In a phone's
+#   browser the + opens a menu of three rows: "Camera", "Photos", "Files" (step 1). On a computer, signed out,
 #   attaching files is greyed out until you log in: a PDF cannot be attached, so a computer reader copies the
-#   document's text (step 2, in sight).
-# Pictures of the AI app (steps 2-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
+#   document's text (step 1, in sight).
+# Pictures of the AI app (steps 1-4) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
 # Real screenshots are an option: capture/manual/11-explain-document.md.
-# Translating: the tips of steps 1 and 7 are country facts (country: below): the personal number to cover; free legal advice.
+# Translating: the tip of step 6 is a country fact (country: below): free legal advice.
 short:
-  - First cover your name, address, ID number and any account or contract number on the paper. Copying the text? Delete them in a note first. Then take a photo, or paste the clean text into AI.
+  - Take a photo of the document, or paste its text into AI.
   - 'Ask: “Explain this in simple words. What do I have to do, by when, and what does it cost me?”'
   - 'Then ask: “What should I watch out for before I sign?”'
   - Check amounts and dates in the document itself.
@@ -42,31 +42,17 @@ explain:
     - The pen stays yours. For a loan or a home, bring a lawyer.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  step 1 tip: the personal number to cover, and where it stands on a document
-  step 7 tip: where people get free or low-cost legal advice
+  step 6 tip: where people get free or low-cost legal advice
 steps:
-  - title: Cover your personal details
-    kind: do
-    covers: true
-    away: none
-    text: |
-      Before the photo, cover your ID number, name, address, signature and every account or contract number. Paper strips are enough.
-
-      First time? Practise on this made-up contract, with nothing to cover. Write it on a sheet: “Gym: 29.00 a month. Renews by itself each year.”
-    image:
-      src: media/shared/ai/cover-data.svg
-      alt: A document with two lines covered by dark strips.
-    tip: 'Most important: cover your ID number, for example your national ID or social security number. It usually stands next to your name.'
   - title: Take a photo of the document
     kind: do
-    shares: document
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
       A paper document? Press **+** (1), then **Camera** (2). At a computer? Continue this lesson on your phone.
 
-      In an email or a file? Paste the text you cleaned in a note into the field.
+      In an email or a file? Paste its text into the field.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
       alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the first line of its menu, with a camera.'
@@ -74,7 +60,9 @@ steps:
     tip: |
       One photo for each page: press **+** and **Camera** again. Photograph from above, in good light. If your phone asks to use the camera, allow it. For free you can add only a few photos a day.
 
-      On a computer: select the document's text with the mouse and press Ctrl and C. Paste it into Notepad (on a Mac, Notes) with Ctrl and V and delete your name and numbers. Then press Ctrl and A, and Ctrl and C. In the field, press Ctrl and V. Photograph a paper document with your phone and continue this lesson there. The document came by email on your phone? Clean its text in a note the same way, then paste it into the field. You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
+      On a computer: select the text with the mouse and press Ctrl and C. In the field, press Ctrl and V (Mac: Cmd). You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
+
+      There is no need to send AI your passwords or card PINs.
   - title: Ask for an explanation
     kind: do
     text: |
@@ -111,7 +99,7 @@ steps:
     text: |
       AI can be wrong, or miss something. Ask: **In which points are these amounts and dates?**
 
-      Then find those points in the document itself. Every amount and date in the document must be the same as in the AI's answer.
+      Then find those points in the document itself and compare.
     image:
       src: media/shared/ai/check-source.svg
       alt: On the left an answer from AI with one line highlighted. On the right the document, where the same line is found with a magnifying glass.

@@ -43,6 +43,7 @@ export const STEP_MOVES: readonly StepMove[] = [
   // The cover-up steps go again: lessons stay simple (owner 2026-12-21).
   { id: '2026-12-simple-06', lesson: '06-letter-photo', removed: [1], inserted: [] },
   { id: '2026-12-simple-10', lesson: '10-client-reply', removed: [2], inserted: [] },
+  { id: '2026-12-simple-11', lesson: '11-explain-document', removed: [1], inserted: [] },
 ];
 
 /** One step number after a move, or null when its step went out. */

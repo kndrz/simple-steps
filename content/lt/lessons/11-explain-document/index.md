@@ -19,14 +19,14 @@ uses: [ask-ai, ai-photo]
 # - In a phone's browser photos can be added before signing in:
 #   https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq (read 2026-12-15).
 # - chatgpt.com, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie window first,
-#   „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 2, rule first-visit). In a phone's
-#   browser the + opens a menu of three rows: "Kamera", "Nuotraukos", "Failai" (step 2). On a computer, signed
+#   „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 1, rule first-visit). In a phone's
+#   browser the + opens a menu of three rows: "Kamera", "Nuotraukos", "Failai" (step 1). On a computer, signed
 #   out, the + offers "Pridėti nuotraukų" but "Pridėti failų" is greyed out until you log in: a PDF cannot be
-#   attached, so a computer reader copies the document's text (step 2, in sight).
-# Pictures of the AI app (steps 2-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
+#   attached, so a computer reader copies the document's text (step 1, in sight).
+# Pictures of the AI app (steps 1-4) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
 # Real screenshots are an option: capture/manual/11-explain-document.md.
 short:
-  - Pirma uždenkite popieriuje vardą, adresą, asmens kodą, sąskaitų ir sutarčių numerius arba ištrinkite juos kopijoje užrašuose. Tada nufotografuokite dokumentą arba įklijuokite išvalytą tekstą į DI.
+  - Nufotografuokite dokumentą arba įklijuokite jo tekstą į DI.
   - 'Paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti, iki kada ir kiek man tai kainuos?“'
   - 'Tada paklauskite: „Į ką atkreipti dėmesį prieš pasirašant?“'
   - Sumas ir datas pasitikrinkite pačiame dokumente.
@@ -41,31 +41,17 @@ explain:
     - Rašiklis – jūsų rankoje. Dėl paskolos ar būsto pasiimkite kartu ir teisininką.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  step 1 tip: the personal code (asmens kodas), 11 digits next to the name
-  step 7 tip: free legal advice from the municipality
+  step 6 tip: free legal advice from the municipality
 steps:
-  - title: Uždenkite asmens duomenis
-    kind: do
-    covers: true
-    away: none
-    text: |
-      Prieš fotografuodami uždenkite asmens kodą, vardą, adresą, parašą ir sąskaitų ar sutarčių numerius. Užtenka popieriaus juostelių.
-
-      Pirmas kartas? Pasipraktikuokite su išgalvota sutartimi. Užrašykite ant lapo: „Sporto klubas: 29 € per mėnesį. Pratęsiama savaime kasmet.“
-    image:
-      src: media/shared/ai/cover-data.svg
-      alt: Dokumentas, kuriame dvi eilutės uždengtos tamsiomis juostelėmis.
-    tip: Lietuvoje svarbiausia uždengti asmens kodą – 11 skaitmenų, dažniausiai įrašytų šalia vardo ir pavardės.
   - title: Nufotografuokite dokumentą
     kind: do
-    shares: document
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
       Popierinis dokumentas? Paspauskite **+** (1), tada **Kamera** (2). Prie kompiuterio? Pamoką tęskite telefone.
 
-      El. laiškas ar failas? Į laukelį įklijuokite užrašuose išvalytą tekstą.
+      El. laiškas ar failas? Į laukelį įklijuokite jo tekstą.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
       alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – pirmoji meniu eilutė su fotoaparatu.'
@@ -73,7 +59,9 @@ steps:
     tip: |
       Kiekvienam puslapiui – atskira nuotrauka: vėl paspauskite **+** ir **Kamera**. Fotografuokite iš viršaus, šviesioje vietoje. Jei telefonas paklaus, ar leisti naudotis kamera, leiskite. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
 
-      Kompiuteryje: pele pažymėkite dokumento tekstą, paspauskite „Ctrl“ ir „C“. Įklijuokite jį į užrašų programą („Ctrl“ ir „V“) ir ištrinkite vardą bei numerius. Tada paspauskite „Ctrl“ ir „A“, po to „Ctrl“ ir „C“. Laukelyje paspauskite „Ctrl“ ir „V“. Popierinį dokumentą fotografuokite telefonu ir šią pamoką tęskite ten. Telefone dokumentą gavote el. paštu? Jo tekstą taip pat išvalykite užrašuose, tada įklijuokite į laukelį. Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
+      Kompiuteryje: pele pažymėkite tekstą ir paspauskite „Ctrl“ ir „C“. Laukelyje paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“). Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
+
+      Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
   - title: Paprašykite paaiškinti
     kind: do
     text: |
@@ -110,7 +98,7 @@ steps:
     text: |
       DI gali suklysti arba ką nors praleisti. Paklauskite: **Kuriuose punktuose parašytos šios sumos ir datos?**
 
-      Tada tuos punktus susiraskite pačiame dokumente. Kiekviena suma ir data dokumente turi būti tokia pati kaip DI atsakyme.
+      Tada tuos punktus susiraskite pačiame dokumente ir palyginkite.
     image:
       src: media/shared/ai/check-source.svg
       alt: Kairėje – DI atsakymas su paryškinta eilute. Dešinėje – dokumentas, kuriame ta pati eilutė surasta per didinamąjį stiklą.
