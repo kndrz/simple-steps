@@ -23,21 +23,21 @@ try:
         hint: Paspauskite lauką su pilku žodžiu Žinutė.
     - do: type
       target: box
-      ask: Parašykite **Taip, atvažiuosiu** ir paspauskite „Enter“.
-      accept: [taip atvažiuosiu, taip atvažiuosim, taip atvažiuosime]
+      ask: Parašykite **Atvažiuosiu** ir paspauskite „Enter“.
+      accept: [atvažiuosiu, atvažiuosim, atvažiuosime, taip atvažiuosiu]
       feedback:
         right: Jūsų žodžiai laukelyje.
-        again: Laukelyje po ekranu parašykite žodžius **Taip, atvažiuosiu**, tada paspauskite „Enter“.
-        hint: Parašykite Taip, atvažiuosiu. Maža rašybos klaida netrukdo.
+        again: Laukelyje po ekranu parašykite žodį **Atvažiuosiu**, tada paspauskite „Enter“.
+        hint: Parašykite Atvažiuosiu. Maža rašybos klaida netrukdo.
     - do: type
       target: box
-      start: Taip, atvažiuosui
+      start: Atvažiuosui
       typos: false
       ask: 'Žodžio gale sukeistos dvi raidės: **atvažiuosui**. Ištrinkite jas rodykle su kryželiu ir parašykite **iu**.'
-      accept: [taip atvažiuosiu]
+      accept: [atvažiuosiu]
       feedback:
         right: Ištaisyta. Rodyklė su kryželiu ištrina, tada rašote iš naujo.
-        again: Laukelyje po ekranu turi likti **Taip, atvažiuosiu**. Ištrinkite paskutines raides ir parašykite jas iš naujo.
+        again: Laukelyje po ekranu turi likti **Atvažiuosiu**. Ištrinkite paskutines raides ir parašykite jas iš naujo.
         close: Dar viena raidė ne vietoje. Ištrinkite žodžio galą ir parašykite **iu**.
         hint: Du kartus paspauskite rodyklę su kryželiu, tada parašykite i ir u.
     - do: tap

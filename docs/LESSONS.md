@@ -807,7 +807,7 @@ Two more keys of a task, for the first basics ([curriculum](CURRICULUM.md#first-
 `hold: true` on a `tap` asks for a finger that stays on the part, as copying on a phone does; a
 short tap there says "keep your finger on it a little longer", and a mouse click or Enter counts
 as it is. `start:` on a `type` task puts words in our field as the task begins, with a mistake to
-fix (`Yes, I am comign`).
+fix (`I am comign`).
 
 - **Practise what the step just taught, in its words.** The same buttons, the same order. One
   screen per lesson, on the step that says "practise here"; then a step "do it for real". It is

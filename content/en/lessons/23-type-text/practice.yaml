@@ -23,21 +23,21 @@ try:
         hint: Press the field with the grey word Message.
     - do: type
       target: box
-      ask: Type **Yes, I am coming**, then press Enter.
-      accept: [yes I am coming, yes I'm coming, yes I will come]
+      ask: Type **I am coming**, then press Enter.
+      accept: [I am coming, I'm coming, I will come, yes I am coming]
       feedback:
         right: Your words are in the box.
-        again: In the field under the screen, type the words **Yes, I am coming**, then press Enter.
-        hint: Type Yes, I am coming. A small typing mistake is fine.
+        again: In the field under the screen, type the words **I am coming**, then press Enter.
+        hint: Type I am coming. A small typing mistake is fine.
     - do: type
       target: box
-      start: Yes, I am comign
+      start: I am comign
       typos: false
       ask: 'The last two letters are swapped: **comign**. Delete them with the arrow with a cross, then type **ng**.'
-      accept: [yes I am coming]
+      accept: [I am coming]
       feedback:
         right: Fixed. The arrow with a cross deletes, then you type again.
-        again: The field under the screen should say **Yes, I am coming**. Delete the last letters and type them again.
+        again: The field under the screen should say **I am coming**. Delete the last letters and type them again.
         close: One letter is still out of place. Delete the end of the word and type **ng**.
         hint: Press the arrow with a cross twice, then type n and g.
     - do: tap
