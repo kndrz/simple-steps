@@ -489,11 +489,27 @@ someone who came for one answer is one press away from it. Each level is a plain
 no edge: read, not pressed) with a thin line between its lessons, and the whole row is the
 lesson's link; two sheets side by side from 768px (`tests/e2e/look.spec.ts`). Then the ways into
 the lessons in one row: a plain "See all lessons" key and, beside it on its middle, two links with
-their icons, "Where do I start?" and "Lessons by level". Under a thin line, the links for some
+their icons, "What do you want to do?" (`list-checks`, the start question below) and "Lessons by
+level". The question stands where "Where do I start?" stood: it links that walk itself ("Not
+sure? Answer a few questions"), and two links that both ask where to begin read as one; a site
+without the question keeps "Where do I start?" there. Under a thin line, the links for some
 visitors only, each with its icon too and one per row (side by side the second one broke its
-line on a laptop): "First time here? See how this website works" (`info`) and
-"Do several people learn on this device? Choose who is learning" (`users`). No pictures: the lessons
-are the content. Without a start question "Start here" opens the first lesson of the level path.
+line on a laptop): "First time here? See how this website works" (`info`, when "Start here" opens
+another lesson than the first) and "Do several people learn on this device? Choose who is
+learning" (`users`). No pictures: the lessons are the content.
+
+**"Start here: try it"** ([decision 010](decisions/DECISIONS.md)). For a newcomer the giant key
+opens step 1 of a lesson that opens with its practice (`practiceFirst:`; `start.first` in
+`site.config.yaml`, else the first such lesson of the walking order, `src/lib/start.ts`): the Try
+it is right under the step's title, so the first thing a visitor does is press the box of a drawn
+messages app and see "Right.", not read a question or a lesson's first page. Duolingo's onboarding
+does the same: succeed first, ask afterwards. Under the key one line names it, "Your first task:
+Type in a box." It is a plain link (no JavaScript needed). Measured on every build
+(`tests/e2e/first-win.spec.ts`): from home, "Right." after at most two presses on the site's own
+keys plus the task, the task's words and what it asks to press on the first screen with nothing
+scrolled, under a minute, at 320 × 568, 360 × 740 and 390 × 844, in every language; with the text
+twice as big the page may scroll, but the task is never under Back / Next. A site without such a
+lesson keeps the key "Start here", to the start question or the first lesson of the level path.
 Above the headline, one lesson may wait as a short link with its track's icon, "Jump straight in:
 Your first question to AI" (`featured:` in `site.config.yaml`, so a fork picks its own): for the
 visitor who came for that one thing, on the first screen of a phone (a test at 375 × 667). It is a
@@ -559,11 +575,20 @@ same links, so the list is not shown twice (`tests/e2e/look.spec.ts`). The two c
 main's room in rem (45.6rem, a container query), not the screen's width: with the text twice as big
 a laptop shows the text alone, as a phone does (a lesson's first page the same way).
 
-**Start question:** "Do you have an email address?" with three ready answers (yes / no / not sure)
-as big keys; each says which lesson it opens. Under them "I know this, skip" goes straight to the
-lessons list. Nothing is typed, nothing is stored. Where each answer leads: `site.config.yaml > start`.
-On a phone that key (and "Continue where you stopped" on My progress) is as wide as the text and
-reads from the left, its arrow at the end: centred, its two or three lines looked like a sign.
+**Start question** (`/start/`, linked from home): "What do you want to do?" with at most four
+tasks in the learner's words, each a big plain key with the lesson it opens under it ("Spot a scam"
+/ "Lesson: Spotting scams"): use my phone or computer, start using email, spot a scam, ask AI a
+question (`site.config.yaml > start.choices`; the words in `locales/<lang>.json > start.choices`).
+Two by two on a wide screen, one under the other on a phone. Under them two plain links: "Not
+sure? Answer a few questions" ("Where do I start?") and "See all lessons". No amber key: the
+learner picks. Nothing is typed, nothing is stored. Until 2026-12 it asked "Do you have an email
+address?" before anything else; a visitor came to learn something, not to be sorted, and asking
+for a task lets them say it in their own words (Duolingo study, [decision 010](decisions/DECISIONS.md)).
+Four at most: more is a list, and home already has the list. An old config with the email
+question's keys (`start.noEmail`, `start.hasEmail`) stops the build with what to write instead;
+`npm run setup` takes them out. On a phone "Skip the questions" on "Where do I start?" (and
+"Continue where you stopped" on My progress) is as wide as the text and reads from the left, its
+arrow at the end: centred, its two or three lines looked like a sign.
 
 **Walking order.** Every list goes the same way: level by level (`content/<lang>/levels.yaml`),
 and inside a level in its suggested order (a lesson after the ones that teach what it uses). Home,

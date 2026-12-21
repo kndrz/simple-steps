@@ -105,6 +105,9 @@ device**, before any lesson uses them, each with a practice screen first (decisi
 | 24 Take a photo and send it | `take-photo` | the camera key, the round button, keep it, send | the camera app, zoom in with two fingers, send from a chat |
 | 25 Copy and paste | `copy-paste` | hold a message, Copy, hold the box, Paste | a message into a note, then only a part of it |
 
+- **Where "Start here" begins.** Lesson 23's practice is the first thing a newcomer does: the big
+  key on home opens its step 1 (`start.first` in `site.config.yaml`), a first right answer within a
+  minute, before reading anything ([DESIGN.md](DESIGN.md#screens), "Start here: try it").
 - **The order:** typing first, everything else needs it; the photo next, it needs only a press;
   copy and paste last, it needs a press and hold and a drag, the gestures beginners find hardest.
   An eye-tracking study saw people unable to tell a short press from a long one

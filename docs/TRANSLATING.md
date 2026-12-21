@@ -187,7 +187,7 @@ than the device's (`wayBack.tab.iphone`): it is on the first screen of the small
 |---|---|
 | `meta` | the language itself (above) |
 | `nav`, `footer` | the menu and the foot of every page |
-| `home`, `start` | the home page and the start question ("Do you have an email address?") |
+| `home`, `start` | the home page and the start question ("What do you want to do?", its tasks under `start.choices`) |
 | `lessons`, `levels`, `where` | the list of lessons, the levels page and "Where do I start?" |
 | `platforms`, `devices` | device names, and the question "Which device?" on a step |
 | `player` | a step: its keys, "Step 3 of 8", the tab's name, the lesson's end |
