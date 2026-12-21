@@ -59,7 +59,7 @@ steps:
     tip: |
       Kiekvienam puslapiui – atskira nuotrauka: vėl paspauskite **+** ir **Kamera**. Fotografuokite iš viršaus, šviesioje vietoje. Jei telefonas paklaus, ar leisti naudotis kamera, leiskite. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
 
-      Kompiuteryje: pele pažymėkite tekstą ir paspauskite „Ctrl“ ir „C“. Laukelyje paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“). Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
+      Kompiuteryje: pele pažymėkite tekstą ir paspauskite „Ctrl“ ir „C“. Laukelyje paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“).
 
       Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
   - title: Paprašykite paaiškinti
@@ -105,7 +105,7 @@ steps:
   - title: Dėl didelių pinigų tarkitės su teisininku
     kind: read
     text: |
-      DI padeda suprasti dokumentą ir pasiruošti klausimus. Už savo klaidas jis neatsako. Pasirašote jūs.
+      DI padeda suprasti dokumentą ir pasiruošti klausimus. Pasirašote jūs.
 
       Prieš pasirašydami paskolos, būsto ar darbo sutartį, parodykite ją teisininkui.
     image:

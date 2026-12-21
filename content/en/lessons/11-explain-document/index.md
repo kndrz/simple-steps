@@ -60,7 +60,7 @@ steps:
     tip: |
       One photo for each page: press **+** and **Camera** again. Photograph from above, in good light. If your phone asks to use the camera, allow it. For free you can add only a few photos a day.
 
-      On a computer: select the text with the mouse and press Ctrl and C. In the field, press Ctrl and V (Mac: Cmd). You can also use another AI app ([how to open it](lesson:05-first-ai-question)).
+      On a computer: select the text with the mouse and press Ctrl and C. In the field, press Ctrl and V (Mac: Cmd).
 
       There is no need to send AI your passwords or card PINs.
   - title: Ask for an explanation
@@ -106,7 +106,7 @@ steps:
   - title: For large sums, talk to a lawyer
     kind: read
     text: |
-      AI helps you understand a document and prepare your questions. It is not responsible for its mistakes. You are the one who signs.
+      AI helps you understand a document and prepare your questions. You are the one who signs.
 
       Before you sign a loan, a housing contract or a work contract, show it to a lawyer.
     image:
