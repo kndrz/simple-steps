@@ -71,8 +71,8 @@ try:
 check:
   - question: Why skip the first result in this picture?
     image:
-      src: media/shared/search/results.svg
-      alt: A list of search results. 1 is the dark label of the first result, which has a red cross. 2 is the second result, circled, with a green tick.
+      src: media/shared/search/results-plain.svg
+      alt: A list of search results. 1 is the dark label of the first result.
     answers:
       - text: It is an ad. Someone paid to put it first.
         right: true
