@@ -71,7 +71,7 @@ steps:
     image:
       src: media/shared/browser/extension.svg
       alt: Naršyklės langas. Puslapyje – didelė dėlionės detalė. Rodyklė nuo jos veda į mygtuką su dėlionės detale viršuje dešinėje, jis apibrėžtas.
-    tip: Plėtiniai skirti kompiuterio naršyklei, todėl ši pamoka – kompiuteriui. Internetui, el. paštui ar DI naudoti plėtinių nereikia. Neturėti nė vieno – saugus pasirinkimas.
+    tip: Plėtiniai skirti kompiuterio naršyklei, todėl ši pamoka – kompiuteriui. Neturėti nė vieno – saugus pasirinkimas.
   - title: Ką plėtinys mato
     kind: read
     text: |
@@ -81,7 +81,6 @@ steps:
     image:
       src: media/shared/browser/extension-sees.svg
       alt: Interneto puslapis su banko kortele ir slaptažodžio laukeliu. Šalia – didelė dėlionės detalė su akimi. Punktyrinės linijos nuo akies veda į kortelę ir į slaptažodį.
-    tip: Sąžiningą plėtinį gali nupirkti naujas, nesąžiningas savininkas.
     warning: 2026 m. šimtai tūkstančių žmonių įsidiegė netikrus DI plėtinius. Šie kopijavo jų pokalbius ir el. laiškus.
   - title: Parduotuvę atidarykite patys
     kind: do
@@ -89,7 +88,7 @@ steps:
     text: |
       Paspauskite **Atidaryti chromewebstore.google.com**: „Chrome“ internetinė parduotuvė atsivers naujame skirtuke. Langas apie slapukus? Paspauskite **Atmesti viską**.
 
-      Naudojate „Edge“? Čia tik žiūrėkite, diegimo mygtukų nespauskite. Nediekite plėtinių iš reklamų ar laiškų.
+      Naudojate „Edge“? Čia tik žiūrėkite, diegimo mygtukų nespauskite.
     image:
       src: third-party/lt/20-browser-extensions/3.webp
       alt: Naršyklės adreso eilutė su adresu chromewebstore.google.com, ji apibrėžta. Po ja – „Chrome“ internetinės parduotuvės pradžios puslapis.
@@ -120,8 +119,7 @@ steps:
       alt: Tas pats plėtinio puslapis. Apibrėžta eilutė su žvaigždutėmis, naudotojų skaičiumi ir paskutinio atnaujinimo metais. Rodyklė rodo į nuorodą „įvertinimai“ po žvaigždutėmis.
       marked: [įvertinimų skaičių]
       credit: Chrome yra Google LLC prekių ženklas.
-    tip: 'Žvaigždutės – tik pradžia: blogiausi atsiliepimai parodo, už ką plėtinį peikia. Būkite atsargūs, jei visi atsiliepimai trumpi, vienodi ir parašyti per kelias dienas. Atsiliepimus galima nupirkti. Vienas iš netikrų DI plėtinių turėjo parduotuvės ženklelį.'
-    warning: Daug naudotojų ir ženklelis – geri požymiai, ne įrodymas.
+    tip: 'Žvaigždutės – tik pradžia. Blogiausi atsiliepimai parodo, už ką plėtinį peikia. Daug naudotojų ir ženklelis – geri požymiai, ne įrodymas: vienas netikras DI plėtinys turėjo parduotuvės ženklelį.'
   - title: Perskaitykite, ko jis prašo
     kind: do
     text: |
@@ -148,9 +146,7 @@ steps:
     text: |
       Nieko neįdiegėte ar naudojate „Edge“? Šį ir kitą žingsnį tik perskaitykite.
 
-      Naujas plėtinys dažnai slepiasi už mygtuko su dėlionės detale viršuje dešinėje. Šis mygtukas vadinasi **Plėtiniai**. Paspauskite jį (1).
-
-      Sąraše šalia plėtinio pavadinimo paspauskite smeigtuką (2).
+      Viršuje dešinėje paspauskite mygtuką su dėlionės detale, **Plėtiniai** (1). Sąraše šalia plėtinio pavadinimo paspauskite smeigtuką (2).
     image:
       src: media/shared/browser/extension-pin.svg
       alt: Mygtukas su dėlionės detale viršuje dešinėje pažymėtas skaičiumi 1. Po juo atsidariusiame sąraše smeigtukas šalia pirmojo plėtinio apibrėžtas ir pažymėtas skaičiumi 2.
@@ -163,12 +159,12 @@ steps:
 
       Meniu pasirinkite **Pašalinti iš „Chrome“** (2). Tada patvirtinkite mygtuku **Pašalinti**.
 
-      Plėtinio iškart nebelieka. Vėliau galėsite jį vėl įsidiegti iš parduotuvės.
+      Vėliau jį galėsite vėl įsidiegti iš parduotuvės.
     image:
       src: media/shared/browser/extension-remove.svg
       alt: Plėtinių sąrašas. Trys taškai šalia pirmojo plėtinio pažymėti skaičiumi 1. Atsidariusiame meniu eilutė su šiukšliadėže apibrėžta ir pažymėta skaičiumi 2.
       marked: [Pašalinti iš „Chrome“]
-    tip: Šį sąrašą peržiūrėkite du kartus per metus. Pašalinkite viską, ko nenaudojate arba neprisimenate įdiegę.
+    tip: Pašalinkite viską, ko nenaudojate arba neprisimenate įdiegę.
   - title: Ženklai, kad kažkas negerai
     kind: spot
     text: |
@@ -187,5 +183,3 @@ steps:
 Plėtinys naršyklei ką nors prideda: blokuoja reklamas, tikrina rašybą, verčia. Blogas plėtinys gali skaityti viską, ką darote internete. Ši pamoka parodo, kaip juos atskirti.
 
 Reikės kompiuterio su naršykle „Chrome“. Žingsnius galima atlikti nieko neįdiegus: pažiūrėkite ir paspauskite **Atšaukti**.
-
-Trečio, ketvirto ir penkto žingsnių paveikslėliai – tikra „Chrome“ internetinė parduotuvė. Kiti – paprasti piešiniai: tikrame ekrane žodžių daugiau, bet viskas yra tose pačiose vietose.

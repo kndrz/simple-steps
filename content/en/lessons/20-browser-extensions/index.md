@@ -69,7 +69,7 @@ steps:
     image:
       src: media/shared/browser/extension.svg
       alt: A browser window. On the page there is a large puzzle piece. An arrow points from it to the puzzle button at the top right, which is circled.
-    tip: Extensions are made for the browser on a computer, so this lesson is for a computer. You need no extension to use the internet, email or AI. Having none at all is a safe choice.
+    tip: Extensions are made for the browser on a computer, so this lesson is for a computer. Having none at all is a safe choice.
   - title: What an extension can see
     kind: read
     text: |
@@ -79,7 +79,6 @@ steps:
     image:
       src: media/shared/browser/extension-sees.svg
       alt: A web page with a bank card and a password field. Next to them a large puzzle piece with an eye. Dotted lines go from the eye to the card and to the password.
-    tip: An honest extension can be sold to a new owner who is not honest.
     warning: In 2026, hundreds of thousands of people added fake AI extensions. These copied their chats and emails.
   - title: Open the store yourself
     kind: do
@@ -87,7 +86,7 @@ steps:
     text: |
       Press **Open chromewebstore.google.com**: the Chrome Web Store opens in a new tab. A window about cookies? Press **Reject all**.
 
-      You use Edge? Here you only look: do not press “Get”. Never add extensions from an advert or an email.
+      You use Edge? Here you only look: do not press “Get”.
     image:
       src: third-party/en/20-browser-extensions/3.webp
       alt: A browser bar with the address chromewebstore.google.com, circled. Under it is the front page of the Chrome Web Store.
@@ -118,8 +117,7 @@ steps:
       alt: The same page of the extension. The line with the stars, the number of users and the year of the latest update is circled. An arrow points at the link “ratings” under the stars.
       marked: [ratings]
       credit: Chrome is a trademark of Google LLC.
-    tip: The stars are only a start. The worst reviews show what people complain about. Be careful when all the reviews are short, alike and written within a few days. Reviews can be bought. One of the fake AI extensions had a badge from the store.
-    warning: Many users and a badge are good signs, not proof.
+    tip: 'The stars are only a start. The worst reviews show what people complain about. Many users and a badge are good signs, not proof: one fake AI extension had a badge from the store.'
   - title: Read what it asks for
     kind: do
     text: |
@@ -146,10 +144,7 @@ steps:
     text: |
       You added nothing, or you use Edge? Just read this step and the next one.
 
-      A new extension often hides behind the button with a puzzle piece at the top right. This button is called **Extensions**. Press it (1).
-
-      In the list, press the pin next to the extension's name (2).
-
+      At the top right, press the button with a puzzle piece, **Extensions** (1). In the list, press the pin next to the extension's name (2).
     image:
       src: media/shared/browser/extension-pin.svg
       alt: The puzzle button at the top right, marked 1. In the list under it, the pin next to the first extension is circled and marked 2.
@@ -162,12 +157,12 @@ steps:
 
       In the menu, choose **Remove from Chrome** (2). Then confirm with **Remove**.
 
-      The extension is gone at once. You can add it again later from the store.
+      You can add it again later from the store.
     image:
       src: media/shared/browser/extension-remove.svg
       alt: The list of extensions. The three dots next to the first one are marked 1. In the menu that opened, the line with a bin is circled and marked 2.
       marked: [Remove from Chrome]
-    tip: Look through this list twice a year. Remove everything you do not use or do not remember adding.
+    tip: Remove everything you do not use or do not remember adding.
   - title: Signs that something is wrong
     kind: spot
     text: |
@@ -186,5 +181,3 @@ steps:
 An extension adds something to your browser: it blocks adverts, checks spelling, translates. A bad one can read everything you do on the internet. This lesson shows how to tell them apart.
 
 You need the Chrome browser on a computer. To follow the steps you do not have to add anything: you can look, and then press **Cancel**.
-
-The pictures of steps 3, 4 and 5 show the real Chrome Web Store. The others are simple drawings: the real screen has more words on it, but everything is in the same place.
