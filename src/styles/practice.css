@@ -584,15 +584,15 @@
 .try-photo {
   display: inline-grid;
   place-items: center;
-  width: 7rem;
-  height: 7rem;
+  width: min(7rem, 100%); /* text twice as big: never wider than the phone */
+  aspect-ratio: 1;
   border-radius: var(--r-1);
   background: var(--card);
   color: var(--ink);
 }
 .try-photo .icon {
-  width: 4rem;
-  height: 4rem;
+  width: 57%;
+  height: 57%;
 }
 .try-photo.is-small {
   width: 2.6rem;
