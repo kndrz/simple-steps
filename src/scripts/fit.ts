@@ -262,7 +262,8 @@ export function initFit() {
   void document.fonts?.ready.then(refit);
   // The text made bigger or smaller while the step is open (the browser's text size, a reader's
   // own style sheet): the step may change its columns, and no resize comes. A probe 1rem wide,
-  // unseen, says so.
+  // unseen, says so. Told as a change of the layout: Try it places its screen again too (its page
+  // scrolled for the old text size would hide what the task asks to press), then the step fits.
   const probe = document.createElement('span');
   probe.setAttribute('aria-hidden', 'true');
   Object.assign(probe.style, { position: 'absolute', top: '0', left: '0', width: '1rem', height: '0', visibility: 'hidden' });
@@ -272,7 +273,7 @@ export function initFit() {
     const now = probe.getBoundingClientRect().width;
     if (Math.abs(now - rem) < 0.5) return;
     rem = now;
-    refit();
+    document.dispatchEvent(new Event(LAYOUT_CHANGED));
   }).observe(probe);
   // The come-back card above the picture closed: the picture takes its room back.
   document.addEventListener(LAYOUT_CHANGED, refit);

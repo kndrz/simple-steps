@@ -7,7 +7,7 @@
  */
 import { clientSettings } from '../lib/progress';
 
-/** Sent on the document when a part above the picture comes or goes: the picture is fitted again. */
+/** Sent on the document when a part above the picture comes or goes, or the text size changes: the step is fitted again. */
 export const LAYOUT_CHANGED = 'player:layout';
 
 /** What follows the card, in reading order: the first of these on the page takes the focus. */
