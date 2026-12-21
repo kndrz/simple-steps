@@ -33,7 +33,9 @@
     "lead": "Nemokamos pamokos visiems, kurie tik pradeda. Amžius ir darbas nesvarbu – visi kada nors pradeda nuo nulio.",
     "start": "Pradėti čia",
     "featured": "Iškart: {title}",
-    "startHint": "Pirmiausia – vienas trumpas klausimas. Galite jį praleisti.",
+    "startHint": "Pirmiausia pasirinkite, ko norite išmokti.",
+    "startTry": "Pradėti čia: išbandyti",
+    "tryHint": "Pirmoji užduotis: {title}.",
     "allLessons": "Visos pamokos",
     "noAccount": "Be paskyros ir be slaptažodžio.",
     "private": "Jūsų pažanga niekur nesiunčiama – ji lieka šiame įrenginyje.",
@@ -48,15 +50,16 @@
     "howItWorks": "Čia pirmą kartą? Pažiūrėkite, kaip veikia ši svetainė"
   },
   "start": {
-    "title": "Ar turite elektroninio pašto adresą?",
-    "hint": "Elektroninio pašto adreso viduryje visada yra ženklas @, pavyzdžiui, vardas@example.org. Tinka bet kuris atsakymas.",
-    "yes": "Taip, turiu",
-    "no": "Ne, dar neturiu",
-    "unsure": "Nežinau",
-    "unsureHint": "Nieko tokio. Pradėsime nuo pat pradžios.",
-    "next": "Toliau: {title}",
-    "skip": "Tai žinau, praleisti",
-    "skipHint": "Iškart atsidarys visų pamokų sąrašas."
+    "title": "Ko norite išmokti?",
+    "hint": "Pasirinkite, nuo ko pradėti. Visos pamokos lieka atviros.",
+    "choices": {
+      "device": "Naudotis telefonu ar kompiuteriu",
+      "email": "Pradėti naudotis el. paštu",
+      "scams": "Atpažinti sukčius",
+      "ai": "Paklausti dirbtinio intelekto"
+    },
+    "lesson": "Pamoka: {title}",
+    "where": "Nežinote? Atsakykite į kelis klausimus"
   },
   "lessons": {
     "title": "Pamokos",

@@ -33,7 +33,9 @@
     "lead": "Free lessons for anyone who is just starting. Age and job don't matter: everyone starts somewhere.",
     "start": "Start here",
     "featured": "Jump straight in: {title}",
-    "startHint": "One quick question first. You can skip it.",
+    "startHint": "First, choose what you want to do.",
+    "startTry": "Start here: try it",
+    "tryHint": "Your first task: {title}.",
     "allLessons": "See all lessons",
     "noAccount": "No account and no password.",
     "private": "Your progress is not sent anywhere: it stays on this device.",
@@ -48,15 +50,16 @@
     "howItWorks": "First time here? See how this website works"
   },
   "start": {
-    "title": "Do you have an email address?",
-    "hint": "An email address has the sign @ in the middle, like name@example.org. Either answer is fine.",
-    "yes": "Yes, I have one",
-    "no": "No, not yet",
-    "unsure": "I am not sure",
-    "unsureHint": "No problem. We start from the beginning.",
-    "next": "Next: {title}",
-    "skip": "I know this, skip",
-    "skipHint": "Goes straight to the list of all lessons."
+    "title": "What do you want to do?",
+    "hint": "Pick one to start with. Every lesson stays open.",
+    "choices": {
+      "device": "Use my phone or computer",
+      "email": "Start using email",
+      "scams": "Spot a scam",
+      "ai": "Ask AI a question"
+    },
+    "lesson": "Lesson: {title}",
+    "where": "Not sure? Answer a few questions"
   },
   "lessons": {
     "title": "Lessons",

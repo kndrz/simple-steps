@@ -83,7 +83,7 @@ async function checkOpen(page) {
  */
 const shots = [
   ['home', '', null, true, 'both'],
-  ...(start ? [['start', 'start/', null, true, 'both']] : []),
+  ...(start?.choices?.length ? [['start', 'start/', null, true, 'both']] : []),
   ['lesson-short', lesson, null, true, 'both'],
   ...(workLesson ? [['lesson-short-work', workLesson, null, true, 'light']] : []),
   ...(explainLesson ? [['explain-panel', explainLesson, async (page) => page.locator('[data-explain-open]').click(), false, 'both']] : []),

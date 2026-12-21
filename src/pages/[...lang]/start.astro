@@ -1,68 +1,78 @@
 ---
 /**
- * The one question after "Start here": "Do you have an email address?"
- * Each answer is a plain link to a lesson (site.config.yaml > start) and names that lesson.
- * Tapping a ready answer is the easiest input there is; nothing is stored. Whoever knows all
- * this skips the question and goes to the list of lessons.
+ * The start question, "What do you want to do?" (docs/DESIGN.md, "Start question"): up to four
+ * tasks in the learner's words, each a big plain link to the lesson it opens, named under it
+ * (site.config.yaml › start.choices, src/lib/start.ts). Under them two plain links: "Not sure?
+ * Answer a few questions" ("Where do I start?") and "See all lessons". No amber key: the learner
+ * picks. Nothing is typed, nothing is stored. Home links it; "Start here" itself opens a practice.
  */
-import ArrowRight from '@lucide/astro/icons/arrow-right';
+import BookOpen from '@lucide/astro/icons/book-open';
+import Signpost from '@lucide/astro/icons/signpost';
 import Base from '../../layouts/Base.astro';
 import { loadConfig } from '../../lib/config';
-import { fill, lessonPagesFor } from '../../lib/content';
+import { fill, startLessonsFor, whereFor } from '../../lib/content';
 import { makeT } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
+import { hasStartQuestion, startChoices } from '../../lib/start';
 import { langOf, localeHref } from '../../lib/urls';
 
 export function getStaticPaths() {
-  return loadConfig().start ? localePaths() : [];
+  return hasStartQuestion(loadConfig().start) ? localePaths() : [];
 }
 
 const lang = langOf(Astro.params.lang);
 const config = loadConfig();
 const t = makeT(lang);
-const start = config.start!;
-const lessons = new Map((await lessonPagesFor(lang)).map((l) => [l.slug, l]));
-for (const [answer, id] of Object.entries(start)) {
-  if (!lessons.has(id)) throw new Error(`site.config.yaml: start.${answer} is "${id}", but there is no such lesson in content/`);
-}
-const yes = localeHref(lang, 'lessons', start.hasEmail);
-const no = localeHref(lang, 'lessons', start.noEmail);
-// "Next: <lesson title>", with the title marked when it is in another language (fallback).
-const [before, after] = t('start.next', { title: '\u0000' }).split('\u0000');
-const opens = (id: string) => {
-  const l = lessons.get(id)!;
-  return { title: fill(l.data.title, l.lang, l.source), lang: l.fallback ? l.lang : undefined };
+const where = (await whereFor(lang)).questions.length > 0;
+/** A task's words (locales › start.choices.<words>); a key missing everywhere stops the build with where to add it. */
+const wordsOf = (words: string) => {
+  try {
+    return t(`start.choices.${words}`);
+  } catch (e) {
+    throw new Error(`site.config.yaml: start.choices has "words: ${words}": ${(e as Error).message}. Add it to every locales/<lang>.json under start.choices.`);
+  }
 };
-const yesOpens = opens(start.hasEmail);
-const noOpens = opens(start.noEmail);
+// "Lesson: <title>", with the title marked when it is in another language (a lesson not translated yet).
+const [before, after] = t('start.lesson', { title: '\u0000' }).split('\u0000');
+const choices = startChoices(config.start, await startLessonsFor(lang), lang).map(({ words, lesson: { localized: l } }) => ({
+  words: wordsOf(words),
+  href: localeHref(lang, 'lessons', l.slug),
+  title: fill(l.data.title, l.lang, l.source),
+  titleLang: l.fallback ? l.lang : undefined,
+  id: l.slug,
+}));
 ---
 <Base lang={lang} title={t('start.title')} description={t('start.hint')}>
   <h1>{t('start.title')}</h1>
   <p class="lead measure">{t('start.hint')}</p>
-  <ul class="choices">
+  <ul class="choices start-choices">
+    {
+      choices.map((c) => (
+        <li>
+          <a class="choice" href={c.href} data-choice={c.id}>
+            <span class="choice-title">{c.words}</span>
+            <span>{before}<span lang={c.titleLang}>{c.title}</span>{after}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <ul class="link-list start-other">
+    {
+      where && (
+        <li>
+          <a class="icon-link" href={localeHref(lang, 'where')} data-where-link>
+            <Signpost class="icon" />
+            {t('start.where')}
+          </a>
+        </li>
+      )
+    }
     <li>
-      <a class="choice" href={yes} data-answer="yes">
-        <span class="choice-title">{t('start.yes')}</span>
-        <span>{before}<span lang={yesOpens.lang}>{yesOpens.title}</span>{after}</span>
-      </a>
-    </li>
-    <li>
-      <a class="choice" href={no} data-answer="no">
-        <span class="choice-title">{t('start.no')}</span>
-        <span>{before}<span lang={noOpens.lang}>{noOpens.title}</span>{after}</span>
-      </a>
-    </li>
-    <li>
-      <a class="choice choice-quiet" href={no} data-answer="unsure">
-        <span class="choice-title">{t('start.unsure')}</span>
-        <span>{t('start.unsureHint')}</span>
+      <a class="icon-link" href={localeHref(lang, 'lessons')} data-all-link>
+        <BookOpen class="icon" />
+        {t('home.allLessons')}
       </a>
     </li>
   </ul>
-  <p class="start-skip">
-    <a class="button button-secondary" href={localeHref(lang, 'lessons')} data-skip aria-describedby="skip-hint">
-      {t('start.skip')}<ArrowRight class="icon icon-dir" />
-    </a>
-  </p>
-  <p class="hint measure" id="skip-hint">{t('start.skipHint')}</p>
 </Base>

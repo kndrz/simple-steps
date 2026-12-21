@@ -313,11 +313,11 @@ test('one amber key per page: the one thing to press next', async ({ page }, inf
   expect(counts).toEqual([]);
 });
 
-test('phone: the skip key under the start question reads from the left, its arrow at the end', async ({ page }, info) => {
+test('phone: the skip key under "Where do I start?" reads from the left, its arrow at the end', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
-  test.skip(!existsSync('dist/start/index.html'), 'no start question');
+  test.skip(!existsSync('dist/where/index.html'), 'no "Where do I start?"');
   await page.setViewportSize(PHONE);
-  await page.goto('start/');
+  await page.goto('where/');
   const key = page.locator('.start-skip .button');
   const { align, keyWidth, rowWidth } = await key.evaluate((a) => ({
     align: getComputedStyle(a).textAlign,

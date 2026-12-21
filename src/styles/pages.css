@@ -233,7 +233,7 @@
   }
 }
 
-/* ---- Start question: two equal keys, either answer is fine ---- */
+/* ---- Answers as big plain keys: the start question, "Where do I start?", the device question ---- */
 .choices {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -297,6 +297,33 @@
   .choices-pair li:last-child {
     grid-column: auto;
   }
+}
+/* "What do you want to do?": up to four tasks, two by two on a wide screen (four is never three and
+   one alone), the task in a key's words and the lesson it opens under it. On a phone one under the
+   other, closer, so the first two stand on the first screen. */
+.start-choices .choice {
+  min-height: 5rem;
+}
+.start-choices .choice-title {
+  font-size: var(--t-button);
+}
+@media (min-width: 40em) {
+  .start-choices li:nth-child(even):last-child {
+    grid-column: auto;
+  }
+}
+@media (max-width: 33.99em) {
+  .start-choices {
+    gap: var(--s-3);
+    margin: var(--s-4) 0;
+  }
+  .start-choices .choice {
+    padding: var(--s-3) var(--s-4);
+  }
+}
+/* "Not sure? Answer a few questions" and "See all lessons": plain links under the tasks. */
+.start-other {
+  margin-top: var(--s-5);
 }
 /* "Which device do you have?": one key per device, one under the other, the long name in words. */
 .device-choices {
