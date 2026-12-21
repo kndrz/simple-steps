@@ -68,7 +68,7 @@ steps:
     text: |
       What you look for goes in the address bar, in plain words. For example: **soup recipe** (1).
 
-      Then you press the Enter key (2). On a phone it is the key at the bottom right: with an arrow, a magnifying glass or a word. You do it in step 7.
+      Then you press the Enter key (2). On a phone it is the key at the bottom right: with an arrow, a magnifying glass or a word.
     image:
       src: media/shared/search/type.svg
       alt: 'A browser window and a keyboard under it. Number 1: words typed in the address bar. Number 2: the Enter key with its bent arrow.'

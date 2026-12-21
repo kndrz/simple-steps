@@ -66,7 +66,7 @@ steps:
     text: |
       Tai, ko ieškote, rašoma į adreso eilutę paprastais žodžiais. Pavyzdžiui: **sriubos receptas** (1).
 
-      Tada paspaudžiate klavišą „Enter“ (2). Telefone tai klavišas apačioje dešinėje: su rodykle, didinamuoju stiklu arba žodžiu. Tai darysite 7 žingsnyje.
+      Tada paspaudžiate klavišą „Enter“ (2). Telefone tai klavišas apačioje dešinėje: su rodykle, didinamuoju stiklu arba žodžiu.
     image:
       src: media/shared/search/type.svg
       alt: 'Naršyklės langas, po juo klaviatūra. 1 – adreso eilutėje įrašyti žodžiai. 2 – klavišas „Enter“ su lenkta rodykle.'
