@@ -15,7 +15,7 @@
 # say whether it needs an account, and keep the five steps.
 id: 05-first-ai-question
 status: published
-translatedFrom: {lang: lt, source: "589f4a95d0bc", practice: "309929c8eb05"}
+translatedFrom: {lang: lt, source: "12c4e0c7a36c", practice: "25af5f9531d9"}
 order: 5
 group: ai
 reviewed: 2026-12-19

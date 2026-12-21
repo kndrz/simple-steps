@@ -35,7 +35,7 @@
 #   language's letters there (for example ñ or ö).
 id: 01-email
 status: published
-translatedFrom: {lang: lt, source: "a9685ec5ee16", practice: "4d32e086b92f"}
+translatedFrom: {lang: lt, source: "0aa57f5c9069", practice: "4d32e086b92f"}
 order: 1
 reviewed: 2026-12-20
 group: talk

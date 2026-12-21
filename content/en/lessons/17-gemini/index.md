@@ -43,7 +43,7 @@
 # Write each bold button name as your language's page shows it.
 id: 17-gemini
 status: published
-translatedFrom: {lang: lt, source: "7da64f9b6816"}
+translatedFrom: {lang: lt, source: "9b2e2e5881f2"}
 order: 17
 group: ai
 title: Start with Gemini

@@ -7,7 +7,7 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
-translatedFrom: {lang: lt, source: "182462e52969"}
+translatedFrom: {lang: lt, source: "b32b89574562"}
 order: 2
 group: internet
 title: How to continue on another phone or computer

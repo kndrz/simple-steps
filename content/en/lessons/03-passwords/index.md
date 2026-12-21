@@ -1,7 +1,7 @@
 ---
 id: 03-passwords
 status: published
-translatedFrom: {lang: lt, source: "154e74cea523", practice: "563e6f91201e"}
+translatedFrom: {lang: lt, source: "cf231705ea1a", practice: "a404bba7f2f9"}
 order: 3
 group: safe
 reviewed: 2026-12-20

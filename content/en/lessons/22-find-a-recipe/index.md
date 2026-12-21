@@ -13,7 +13,7 @@
 # Chrome on an Android phone has none of its own: the phone's back (swipe in from an edge, or its Back key).
 id: 22-find-a-recipe
 status: published
-translatedFrom: {lang: lt, source: "822378c103ca", practice: "21d57e4ebb08"}
+translatedFrom: {lang: lt, source: "a1dcc7f8e8b1", practice: "21d57e4ebb08"}
 order: 22
 group: internet
 title: Find a recipe on the internet
