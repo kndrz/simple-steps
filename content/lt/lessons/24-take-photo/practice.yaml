@@ -1,0 +1,72 @@
+# „Išbandykite“ ir „Pasitikrinkite“ 24 pamokai (docs/LESSONS.md, „Try it“).
+# Verčiant: verskite žodžius, palikite id (id:, target:, show:, screen:, step:) ir icon:. Vardas „Ana“ išgalvotas.
+try:
+  step: 1
+  screen: messages
+  words:
+    title: Ana
+    placeholder: Žinutė
+    messages:
+      - id: ask
+        text: Ar jau pražydo gėlės? Atsiųskite nuotrauką!
+    photo:
+      icon: flower-2
+      name: Gėlė vazone
+  tasks:
+    - do: tap
+      target: camera
+      show: chat
+      ask: Paspauskite kameros ženklą šalia laukelio.
+      feedback:
+        right: Kamera atsivėrė.
+        again: Kameros ženklas yra šalia laukelio, prieš apvalią rodyklę.
+        hint: Paspauskite mažą kamerą tarp laukelio ir siuntimo rodyklės.
+    - do: tap
+      target: shutter
+      show: camera
+      ask: Nufotografuokite. Paspauskite didelį apvalų mygtuką.
+      feedback:
+        right: Nufotografuota. Telefonas klausia, ar nuotrauką palikti.
+        again: Didelis apvalus mygtukas yra po vaizdu, per vidurį.
+        hint: Paspauskite baltą apskritimą po gėle.
+    - do: tap
+      target: use
+      show: check
+      ask: Palikite nuotrauką. Paspauskite varnelę.
+      feedback:
+        right: Nuotrauka laukelyje, paruošta siųsti.
+        again: Varnelė – baltas apskritimas per vidurį. Kryželis nuotrauką išmestų.
+        hint: Paspauskite baltą apskritimą su varnele.
+    - do: tap
+      target: send
+      show: chosen
+      ask: Nusiųskite. Paspauskite apvalią rodyklę šalia nuotraukos.
+      feedback:
+        right: Išsiųsta. Ana mato jūsų nuotrauką.
+        again: Apvali rodyklė yra iškart šalia nuotraukos.
+        hint: Paspauskite tamsų apskritimą su rodykle.
+  done:
+    text: Nufotografavote ir nusiuntėte nuotrauką. Toliau – tas pats jūsų telefone.
+    show: sent
+
+check:
+  - question: Kuris mygtukas fotografuoja?
+    image:
+      src: media/shared/basics/camera-shutter.svg
+      alt: Kameros programėlė telefone, ekrane – gėlė vazone. Apibrėžtas didelis apvalus mygtukas apačioje.
+    answers:
+      - text: Didelis apvalus mygtukas.
+        right: true
+        why: Paspauskite jį vieną kartą, telefoną laikydami ramiai.
+      - text: Mažas paveikslėlis šalia jo.
+        why: Jis atveria jau padarytas nuotraukas.
+  - question: Kurią nuotrauką verta siųsti?
+    image:
+      src: media/shared/ai/sharp-photo.svg
+      alt: Kairėje telefono ekrane – susiliejusi lentelės nuotrauka, taip nedarykite. Dešinėje – ryški nuotrauka, lentelė apšviesta ir visa telpa į kadrą.
+    answers:
+      - text: Dešiniąją – ryškią.
+        right: true
+        why: Joje matyti kiekviena raidė ir skaičius.
+      - text: Kairiąją – neryškią.
+        why: Neryškios niekas neperskaitys. Nufotografuokite dar kartą, laikydami telefoną ramiai.

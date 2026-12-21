@@ -1,0 +1,76 @@
+# „Išbandykite“ ir „Pasitikrinkite“ 23 pamokai (docs/LESSONS.md, „Try it“).
+# Verčiant: verskite žodžius, palikite id (id:, target:, show:, screen:, step:). Vardas „Ana“ išgalvotas.
+# accept: kas laikoma teisingai parašytu. start: ką laukelis jau rodo – su klaida, kurią reikia ištaisyti.
+try:
+  step: 1
+  screen: messages
+  words:
+    title: Ana
+    placeholder: Žinutė
+    messages:
+      - id: question
+        text: Labas! Ar atvažiuosite šeštadienį?
+  tasks:
+    - do: tap
+      target: box
+      show: chat
+      ask: Paspauskite laukelį po Anos žinute.
+      wrong:
+        question: Tai Anos žinutė. Jūsų žodžiai rašomi laukelyje po ja.
+      feedback:
+        right: Laukelis paruoštas. Brūkšnelis rodo, kur atsiras raidės.
+        again: Laukelis – ilgas baltas laukas po žinutėmis.
+        hint: Paspauskite lauką su pilku žodžiu Žinutė.
+    - do: type
+      target: box
+      ask: Parašykite **Taip, atvažiuosiu** ir paspauskite „Enter“.
+      accept: [taip atvažiuosiu, taip atvažiuosim, taip atvažiuosime]
+      feedback:
+        right: Jūsų žodžiai laukelyje.
+        again: Laukelyje po ekranu parašykite žodžius **Taip, atvažiuosiu**, tada paspauskite „Enter“.
+        hint: Parašykite Taip, atvažiuosiu. Maža rašybos klaida netrukdo.
+    - do: type
+      target: box
+      start: Taip, atvažiuosui
+      typos: false
+      ask: 'Žodžio gale sukeistos dvi raidės: **atvažiuosui**. Ištrinkite jas rodykle su kryželiu ir parašykite **iu**.'
+      accept: [taip atvažiuosiu]
+      feedback:
+        right: Ištaisyta. Rodyklė su kryželiu ištrina, tada rašote iš naujo.
+        again: Laukelyje po ekranu turi likti **Taip, atvažiuosiu**. Ištrinkite paskutines raides ir parašykite jas iš naujo.
+        close: Dar viena raidė ne vietoje. Ištrinkite žodžio galą ir parašykite **iu**.
+        hint: Du kartus paspauskite rodyklę su kryželiu, tada parašykite i ir u.
+    - do: tap
+      target: send
+      ask: Nusiųskite žinutę. Paspauskite apvalią rodyklę šalia laukelio.
+      feedback:
+        right: Išsiųsta. Ana mato jūsų atsakymą.
+        again: Siuntimo mygtukas – tamsus apskritimas su rodykle šalia laukelio.
+        hint: Paspauskite tamsų apskritimą dešinėje nuo laukelio.
+  done:
+    text: Parašėte, ištaisėte klaidą ir nusiuntėte. Toliau – kiekviena dalis atskirai, tada tikrai savo telefone.
+    show: sent
+
+check:
+  - question: Paspaudėte laukelį. Kur atsiras raidės?
+    image:
+      src: media/shared/basics/type-box.svg
+      alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsivėrusi klaviatūra.
+    answers:
+      - text: Ten, kur mirksi brūkšnelis.
+        right: true
+        why: Kita raidė visada atsiranda ties brūkšneliu.
+      - text: Bet kur ekrane.
+        why: Raidės atsiranda ten, kur mirksi brūkšnelis, ne kitur.
+  - question: Parašėte ne tą raidę. Kuris klavišas ją ištrina?
+    image:
+      src: media/shared/basics/keyboard-keys.svg
+      alt: 'Telefono klaviatūra, jos apačia padidinta. 1 – rodyklė aukštyn, 2 – ilgasis tarpo klavišas, 3 – rodyklė su kryželiu.'
+    answers:
+      - text: Rodyklė su kryželiu.
+        right: true
+        why: Ji ištrina raidę prieš brūkšnelį. Kompiuteryje – „Backspace“.
+      - text: Rodyklė aukštyn.
+        why: Ji kitą raidę paverčia didžiąja.
+      - text: Ilgiausias klavišas.
+        why: Jis padaro tarpą tarp žodžių.

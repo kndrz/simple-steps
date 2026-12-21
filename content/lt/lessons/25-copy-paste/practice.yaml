@@ -1,0 +1,82 @@
+# „Išbandykite“ ir „Pasitikrinkite“ 25 pamokai (docs/LESSONS.md, „Try it“).
+# Verčiant: verskite žodžius, palikite id (id:, target:, show:, screen:, step:). Vardas „Ana“ ir adresas išgalvoti.
+# copy: ir paste: – žodžiai, kuriuos jūsų kalba rodo telefonas, palaikius pirštą ant teksto.
+# hold: true – telefone reikia palaikyti pirštą; pele užtenka paspausti.
+try:
+  step: 1
+  screen: messages
+  words:
+    title: Ana
+    placeholder: Žinutė
+    messages:
+      - id: address
+        text: Naujas poliklinikos adresas – Liepų g. 12, antras aukštas.
+      - id: thanks
+        mine: true
+        text: Ačiū!
+    copy: Kopijuoti
+    paste: Įklijuoti
+  tasks:
+    - do: tap
+      hold: true
+      target: address
+      show: chat
+      ask: Palaikykite pirštą ant Anos žinutės su adresu, kol atsiras meniu.
+      wrong:
+        thanks: Tai jūsų žinutė. Palaikykite pirštą ant Anos žinutės su adresu.
+      feedback:
+        right: Žinutė pažymėta, atsivėrė meniu.
+        again: Anos žinutė su adresu yra kairėje.
+        hint: Palaikykite pirštą ant žinutės, kuri prasideda žodžiais Naujas poliklinikos adresas.
+    - do: tap
+      target: copy
+      show: menu
+      ask: Paspauskite **Kopijuoti**.
+      feedback:
+        right: Nukopijuota. Telefonas tekstą laiko, kol jį įklijuosite.
+        again: Kopijuoti yra meniu po žinute.
+        hint: Paspauskite eilutę su žodžiu Kopijuoti ir dviem lapeliais.
+    - do: tap
+      hold: true
+      target: box
+      show: chat
+      ask: Palaikykite pirštą laukelyje po žinutėmis, kol atsiras burbulas.
+      wrong:
+        address: Tai žinutė, kurią jau nukopijavote. Dabar palaikykite pirštą laukelyje po žinutėmis.
+      feedback:
+        right: Atsirado burbulas su žodžiu Įklijuoti.
+        again: Laukelis – ilgas baltas laukas po žinutėmis.
+        hint: Palaikykite pirštą ant lauko su pilku žodžiu Žinutė.
+    - do: tap
+      target: paste
+      show: paste
+      ask: Paspauskite **Įklijuoti**.
+      feedback:
+        right: Adresas laukelyje. Galite jį nusiųsti ar dar pataisyti.
+        again: Įklijuoti yra tamsiame burbule virš laukelio.
+        hint: Paspauskite tamsų burbulą su žodžiu Įklijuoti.
+  done:
+    text: Nukopijavote žinutę ir įklijavote ją į laukelį. Toliau – tas pats tikrai.
+    show: pasted
+
+check:
+  - question: Kaip telefone atverti meniu su „Kopijuoti“?
+    image:
+      src: media/shared/phone/copy-message.svg
+      alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsivėrė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
+    answers:
+      - text: Palaikyti pirštą ant teksto.
+        right: true
+        why: Palaikykite, kol atsiras meniu – maždaug sekundę.
+      - text: Greitai bakstelėti vieną kartą.
+        why: Trumpas paspaudimas atveria nuorodą arba nieko nedaro. Palaikykite pirštą.
+  - question: Nukopijavote žinutę. Kas nutiko pačiai žinutei?
+    image:
+      src: media/shared/basics/note-paste.svg
+      alt: 'Naujas tuščias užrašas telefone. Pirštas laikomas užraše, virš jo – tamsus burbulas. Dešinėje padidinta: apibrėžta pirmoji burbulo dalis – įklijuoti.'
+    answers:
+      - text: Ji liko savo vietoje, o telefonas turi jos kopiją.
+        right: true
+        why: Kopiją padėsite ten, kur palaikysite pirštą ir pasirinksite Įklijuoti.
+      - text: Ji dingo iš pokalbio.
+        why: Kopijuojant niekas neišnyksta. Žinutė lieka, kur buvo.

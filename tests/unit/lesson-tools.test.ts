@@ -63,7 +63,7 @@ describe('new-lesson', () => {
     const { id, file } = newLesson({ lang: 'en', slug: 'send-a-photo', recipe: 'how-to', title: 'Send a photo', steps: 5, root });
     expect(id).toBe(`${before}-send-a-photo`);
     const lesson = lessonSchema.parse(readLesson('en', id, root).data);
-    expect(lesson).toMatchObject({ status: 'draft', title: 'Send a photo', group: 'device', level: 'start', teaches: [], uses: [] });
+    expect(lesson).toMatchObject({ status: 'draft', title: 'Send a photo', group: 'internet', level: 'start', teaches: [], uses: [] });
     expect(lesson.steps.map((s) => s.kind)).toEqual(['read', 'do', 'do', 'do', 'do']);
     expect(lesson.recipe).toBe('how-to');
     expect(existsSync(join(root, 'public/media/en', id))).toBe(true);
@@ -719,7 +719,9 @@ describe('migrate curriculum', () => {
     const { migrateCurriculum } = await import('../../scripts/migrations/curriculum');
     writeFileSync(file('en', '00-how-to-use'), old(readFileSync(file('en', '00-how-to-use'), 'utf8')));
     writeFileSync(join(root, 'content/en/groups.yaml'), 'groups:\n  - id: start\n    title: First steps\n    summary: x\n');
-    expect(migrateCurriculum(root).missingTracks).toEqual([{ lang: 'en', tracks: ['ai', 'internet', 'life', 'safe', 'talk', 'work'] }]);
+    expect(migrateCurriculum(root).missingTracks).toEqual([
+      { lang: 'en', tracks: ['ai', 'device', 'internet', 'life', 'safe', 'talk', 'work'] },
+    ]);
   });
 });
 

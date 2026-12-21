@@ -4,14 +4,14 @@
 # monitor-smartphone, globe, message-circle, lightbulb, house, wrench, landmark, shield-check,
 # door-open, book-open.
 groups:
-  - id: device
-    title: Jūsų įrenginys
-    summary: Įjungti, susigaudyti, įsidiegti programėlę.
-    icon: monitor-smartphone
   - id: internet
     title: Internetas
     summary: Svetainės, paieška ir pati ši svetainė.
     icon: globe
+  - id: device
+    title: Jūsų įrenginys
+    summary: 'Tai, ko reikia kiekvienai pamokai: rašyti, fotografuoti, kopijuoti ir įklijuoti.'
+    icon: monitor-smartphone
   - id: talk
     title: Bendravimas
     summary: El. paštas ir žinutės pažįstamiems žmonėms.

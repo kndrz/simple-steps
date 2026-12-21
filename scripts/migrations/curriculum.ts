@@ -75,6 +75,9 @@ export const UPSTREAM: Record<string, Tags> = {
     platforms: computer,
   },
   '22-find-a-recipe': { level: 'everyday', group: 'internet', teaches: ['web-search'] },
+  '23-type-text': { level: 'start', group: 'device', teaches: ['type-text'] },
+  '24-take-photo': { level: 'start', group: 'device', teaches: ['take-photo'], platforms: ['android', 'iphone'] },
+  '25-copy-paste': { level: 'start', group: 'device', teaches: ['copy-paste'] },
 };
 
 /** The old three levels → the new four (a fork's own lessons). */

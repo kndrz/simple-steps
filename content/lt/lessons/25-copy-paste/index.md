@@ -1,0 +1,73 @@
+---
+# Pirmųjų žingsnių pamoka (review 2026-12-20, finding 10): kopijuoti ir įklijuoti, kol dar nereikia DI
+# (7, 9, 10 ir 12 pamokos). Ne mokinio tekstas. „Kopijuoti“ ir „Įklijuoti“ – žodžiai, kuriuos lietuviškai rodo
+# ir „iOS“ 26 (UIKitCore.framework, applelocalization.com), ir „Android“ (frameworks/base, values-lt: copy, paste),
+# kai palaikote pirštą ant teksto. Kai kurios programėlės vietoj žodžio rodo du lapelius.
+# Kompiuteryje: pažymėti pele, „Ctrl“ ir „C“, „Ctrl“ ir „V“; „Mac“ – „Cmd“.
+# Visi paveikslėliai – piešiniai, bendri visoms kalboms (media/shared/phone/, media/shared/basics/), be žodžių.
+id: 25-copy-paste
+status: published
+order: 25
+group: device
+title: Nukopijuokite ir įklijuokite
+summary: Palaikykite pirštą ant teksto, pasirinkite „Kopijuoti“, tada „Įklijuoti“ kitur. Pirmiausia pasipraktikuokite žinučių programėlės kopijoje.
+minutes: 5
+recipe: how-to
+practiceFirst: true
+level: start
+teaches: [copy-paste]
+short:
+  - Palaikykite pirštą ant žinutės, kol atsiras meniu. Pasirinkite **Kopijuoti**.
+  - Palaikykite pirštą laukelyje, kur tekstas turi atsirasti. Pasirinkite **Įklijuoti**.
+  - Kompiuteryje pažymėkite tekstą pele ir paspauskite „Ctrl“ ir „C“, tada „Ctrl“ ir „V“. „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
+explain:
+  diagram: flow
+  parts: [message-square, {show: files, look: amber}, sticky-note]
+  alt: 'Iš kairės į dešinę: žinutė, geltona lapų kopija ir užrašų lapelis.'
+  lines:
+    - Kopijuoti – tarsi padaryti kopiją kopijavimo aparatu.
+    - Žinutė lieka savo vietoje, o telefonas pasilieka jos kopiją.
+    - Įklijuoti – padėti tą kopiją ten, kur palaikėte pirštą.
+    - Telefonas laiko vieną kopiją. Nukopijavus ką nors nauja, senoji dingsta.
+steps:
+  - title: Pasipraktikuokite žinučių programėlės kopijoje
+    kind: do
+    text: |
+      Išbandykite iš karto, žinučių programėlės kopijoje.
+
+      Kiti žingsniai – tas pats tikrai.
+  - title: Nukopijuokite žinutę
+    kind: do
+    away: true
+    text: |
+      Dabar tikrai. Atidarykite žinutę, kurią jums kas nors atsiuntė. Palaikykite ant jos pirštą, kol atsiras meniu, ir pasirinkite **Kopijuoti**.
+
+      Kompiuteryje pažymėkite tekstą pele ir paspauskite „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
+    image:
+      src: media/shared/phone/copy-message.svg
+      alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsivėrė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
+    tip: Kai kurios programėlės vietoj žodžio rodo du lapelius. Kompiuteryje pažymėti tekstą – paspausti ties pirmuoju žodžiu, laikyti mygtuką ir vesti iki paskutinio.
+  - title: Įklijuokite į užrašą
+    kind: do
+    away: true
+    text: |
+      Atsidarykite užrašų programėlę ir pradėkite naują užrašą. Palaikykite jame pirštą, kol atsiras burbulas, ir pasirinkite **Įklijuoti**.
+
+      Kompiuteryje – „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).
+    image:
+      src: media/shared/basics/note-paste.svg
+      alt: 'Naujas tuščias užrašas telefone. Pirštas laikomas užraše, virš jo – tamsus burbulas. Dešinėje padidinta: apibrėžta pirmoji burbulo dalis – įklijuoti.'
+    tip: Užrašų programėlė „iPhone“ vadinasi „Užrašai“, „Android“ telefone – „Keep“ arba „Samsung Notes“.
+  - title: Nukopijuokite tik dalį
+    kind: do
+    away: true
+    text: |
+      Užraše palaikykite pirštą ant žodžio. Patempkite du žymeklius (1) per žodžius, kurių reikia. Pasirinkite **Kopijuoti** (2).
+
+      Kompiuteryje pažymėkite tuos žodžius pele.
+    image:
+      src: media/shared/basics/select-markers.svg
+      alt: 'Užrašas telefone. 1 – du mėlyni žymekliai, tarp jų pažymėti du žodžiai. 2 – virš jų tamsus meniu, apibrėžta pirmoji jo dalis – kopijuoti.'
+    tip: Nukopijuotą tekstą įklijuokite ten, kur reikia, kaip ir 3 žingsnyje. Telefonas laiko vieną kopiją, kol nukopijuosite ką nors kita.
+---
+Šito prireiks DI pamokose: ten tekstą kopijuosite į DI programėlę ir atgal.

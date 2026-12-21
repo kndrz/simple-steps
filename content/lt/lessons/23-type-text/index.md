@@ -1,0 +1,91 @@
+---
+# Pirmųjų žingsnių pamoka (review 2026-12-20, finding 10): rašyti laukelyje, kol dar nereikia DI.
+# Ne mokinio tekstas. Klaviatūra (3 žingsnis): didžiosios raidės klavišas – rodyklė aukštyn (⇧), tarpas –
+# ilgiausias klavišas, trynimo klavišas – rodyklė su kryželiu (⌫), kaip „Android“ ir „iPhone“ klaviatūrose.
+# Kompiuteryje: „Shift“, tarpo klavišas, „Backspace“ (virš „Enter“). Užrašų programėlė (4 žingsnis):
+# „iPhone“ – „Užrašai“ (iOS 26, applelocalization.com, MobileNotes.app), „Android“ – „Keep“ arba „Samsung Notes“.
+# Visi paveikslėliai – piešiniai, bendri visoms kalboms (media/shared/basics/), be žodžių.
+id: 23-type-text
+status: published
+order: 23
+group: device
+title: Rašykite laukelyje
+summary: Paspauskite laukelį, parašykite kelis žodžius, ištaisykite klaidą. Pirmiausia pasipraktikuokite žinučių programėlės kopijoje.
+minutes: 5
+recipe: how-to
+practiceFirst: true
+level: start
+teaches: [type-text]
+short:
+  - Vieną kartą paspauskite laukelį. Jame ima mirksėti brūkšnelis – ten atsiras raidės. Telefonas atveria klaviatūrą.
+  - Rašykite žodžius. Tarpas – ilgiausias klavišas.
+  - Suklydote? Rodyklė su kryželiu ištrina raidę prieš brūkšnelį. Kompiuteryje tai „Backspace“.
+  - Parašę paspauskite siuntimo mygtuką – rodyklę šalia laukelio.
+explain:
+  diagram: flow
+  parts: [you, {show: pen-line, look: amber}, file-pen-line]
+  alt: 'Iš kairės į dešinę: jūs, geltonas rašiklis ir pildoma forma.'
+  lines:
+    - Rašyti laukelyje – tarsi pildyti popierinę formą.
+    - Pirmiausia rašiklį dedate ant reikiamos eilutės – paspaudžiate laukelį.
+    - Mirksintis brūkšnelis – rašiklio galiukas. Raidės atsiranda ten.
+    - Klaidingą raidę ištrina trynimo klavišas, tarsi trintukas.
+steps:
+  - title: Pasipraktikuokite žinučių programėlės kopijoje
+    kind: do
+    text: |
+      Išbandykite iš karto, žinučių programėlės kopijoje.
+
+      Kiti žingsniai paaiškins kiekvieną dalį.
+  - title: Laukelis ir mirksintis brūkšnelis
+    kind: read
+    text: |
+      Laukelis, kuriame galima rašyti, yra baltas. Jame dažnai būna pilki žodžiai, kurie sako, ką rašyti.
+
+      Paspaudus jį vieną kartą, jame ima mirksėti brūkšnelis: raidės atsiras ten. Telefonas atveria klaviatūrą.
+    image:
+      src: media/shared/basics/type-box.svg
+      alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsivėrusi klaviatūra.
+  - title: Trys klavišai, kurių prireiks
+    kind: read
+    text: |
+      1. Didžioji raidė: pirmiausia paspauskite rodyklę aukštyn, tada raidę.
+      2. Tarpas: ilgiausias klavišas.
+      3. Klaida: rodyklė su kryželiu ištrina raidę prieš brūkšnelį.
+    image:
+      src: media/shared/basics/keyboard-keys.svg
+      alt: 'Telefono klaviatūra, jos apačia padidinta. 1 – rodyklė aukštyn, 2 – ilgasis tarpo klavišas, 3 – rodyklė su kryželiu.'
+    tip: Kompiuteryje rodyklė aukštyn vadinasi „Shift“. Laikykite ją nuspaudę ir paspauskite raidę. Trynimo klavišas – „Backspace“, virš „Enter“.
+  - title: Atsidarykite užrašų programėlę
+    kind: do
+    away: true
+    text: |
+      Dabar tikrai. Telefone raskite užrašų programėlę – jos piktograma panaši į bloknotą. Paspauskite ją.
+    image:
+      src: media/shared/basics/home-notes.svg
+      alt: Telefono pradžios ekranas su programėlių piktogramomis. Apibrėžta užrašų programėlė, panaši į bloknotą.
+    tip: „iPhone“ ji vadinasi „Užrašai“, „Android“ telefone – „Keep“ arba „Samsung Notes“. Kompiuteryje tiks bet kuri užrašų ar teksto programa. Užrašų programėlės nėra? Parašykite žinutę pažįstamam.
+  - title: Parašykite trumpą sąrašą
+    kind: do
+    away: true
+    text: |
+      Pradėkite naują užrašą: paspauskite pliuso ženklą **+** (1).
+
+      Parašykite trumpą sąrašą (2), pavyzdžiui: duona, pienas, obuoliai.
+    image:
+      src: media/shared/basics/note-type.svg
+      alt: 'Du telefonai su užrašų programėle. 1 – apibrėžtas apvalus pliuso ženklas užrašų sąraše. 2 – naujas užrašas su trimis parašytomis eilutėmis, jos apibrėžtos.'
+    tip: Kai kuriose programėlėse vietoj pliuso ženklo yra pieštukas. Parašyti užrašai išsisaugo patys.
+  - title: Ištaisykite žodį
+    kind: do
+    away: true
+    text: |
+      Paspauskite iškart už žodžio, kad brūkšnelis mirksėtų ten (1).
+
+      Spauskite rodyklę su kryželiu (2), kol žodis išnyks. Tada parašykite jį iš naujo.
+    image:
+      src: media/shared/basics/note-fix.svg
+      alt: 'Užrašas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'
+    tip: Kompiuteryje trynimo klavišas – „Backspace“. Brūkšnelį į kitą vietą galima nukelti ir rodyklių klavišais.
+---
+Ko išmokote čia, prireiks beveik kiekvienoje kitoje pamokoje: el. laiške, paieškoje ir rašant DI.

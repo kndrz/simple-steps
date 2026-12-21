@@ -4,14 +4,14 @@
 # monitor-smartphone, globe, message-circle, lightbulb, house, wrench, landmark, shield-check,
 # door-open, book-open.
 groups:
-  - id: device
-    title: Your device
-    summary: Switch it on, find your way around, install an app.
-    icon: monitor-smartphone
   - id: internet
     title: The internet
     summary: Websites, searching, and this website itself.
     icon: globe
+  - id: device
+    title: Your device
+    summary: 'The basics every lesson needs: type, take a photo, copy and paste.'
+    icon: monitor-smartphone
   - id: talk
     title: Stay in touch
     summary: Email and messages to the people you know.

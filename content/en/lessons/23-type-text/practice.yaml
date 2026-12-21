@@ -1,0 +1,76 @@
+# "Try it" and "Check yourself" for lesson 23 (docs/LESSONS.md, "Try it").
+# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The name Ana is made up.
+# accept: what counts as typed right. start: what the box already shows, with a mistake to fix.
+try:
+  step: 1
+  screen: messages
+  words:
+    title: Ana
+    placeholder: Message
+    messages:
+      - id: question
+        text: Hi! Are you coming on Saturday?
+  tasks:
+    - do: tap
+      target: box
+      show: chat
+      ask: Press the box under Ana's message.
+      wrong:
+        question: That is Ana's message. Your words go in the box under it.
+      feedback:
+        right: The box is ready. The line shows where the letters will go.
+        again: The box is the long white field under the messages.
+        hint: Press the field with the grey word Message.
+    - do: type
+      target: box
+      ask: Type **Yes, I am coming**, then press Enter.
+      accept: [yes I am coming, yes I'm coming, yes I will come]
+      feedback:
+        right: Your words are in the box.
+        again: In the field under the screen, type the words **Yes, I am coming**, then press Enter.
+        hint: Type Yes, I am coming. A small typing mistake is fine.
+    - do: type
+      target: box
+      start: Yes, I am comign
+      typos: false
+      ask: 'The last two letters are swapped: **comign**. Delete them with the arrow with a cross, then type **ng**.'
+      accept: [yes I am coming]
+      feedback:
+        right: Fixed. The arrow with a cross deletes, then you type again.
+        again: The field under the screen should say **Yes, I am coming**. Delete the last letters and type them again.
+        close: One letter is still out of place. Delete the end of the word and type **ng**.
+        hint: Press the arrow with a cross twice, then type n and g.
+    - do: tap
+      target: send
+      ask: Send the message. Press the round arrow next to the box.
+      feedback:
+        right: Sent. Ana can see your answer.
+        again: The send key is the dark circle with an arrow, next to the box.
+        hint: Press the dark circle to the right of the box.
+  done:
+    text: You typed, fixed a mistake and sent it. Next, each part on its own, then for real on your own phone.
+    show: sent
+
+check:
+  - question: You pressed the box. Where will the letters appear?
+    image:
+      src: media/shared/basics/type-box.svg
+      alt: A messages app on a phone. The box under the messages, with a blinking line in it, is circled. Under it, the keyboard is open.
+    answers:
+      - text: Where the line is blinking.
+        right: true
+        why: The next letter always appears at the blinking line.
+      - text: Anywhere on the screen.
+        why: Letters appear where the line blinks, nowhere else.
+  - question: You typed a wrong letter. Which key deletes it?
+    image:
+      src: media/shared/basics/keyboard-keys.svg
+      alt: 'A phone keyboard, its lower part enlarged. 1 is the arrow pointing up, 2 the long space key, 3 the arrow with a cross.'
+    answers:
+      - text: The arrow with a cross.
+        right: true
+        why: It deletes the letter before the line. On a computer it is Backspace.
+      - text: The arrow pointing up.
+        why: It makes the next letter a capital.
+      - text: The longest key.
+        why: It makes a space between words.

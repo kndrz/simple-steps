@@ -388,7 +388,7 @@ describe('the lessons of this project', () => {
     const { levels } = ladderOf(lang);
     const order = Object.fromEntries(levels.map((l) => [l.id, short(suggestedOrder(l.id, lessons, levels))]));
     expect(order).toEqual({
-      start: ['00', '04'],
+      start: ['00', '04', '23', '24', '25'],
       everyday: ['01', '02', '03', '22'],
       confident: ['05', '12', '13', '15', '16', '17', '18', '19', '20'],
       advanced: ['06', '07', '08', '09', '10', '11', '14', '21'],
@@ -397,8 +397,8 @@ describe('the lessons of this project', () => {
 
   it.each(contentLangs())('%s: the walking order of the site (the level path)', (lang) => {
     const { levels } = ladderOf(lang);
-    // start: 00, 04 · everyday: 01, 02, 03, 22 · confident: 05, 12, 13, 15 … 20 · advanced: 06 … 11, 14, 21
-    const path = ['00', '04', '01', '02', '03', '22', '05', '12', '13', '15', '16', '17', '18', '19', '20'];
+    // start: 00, 04, 23, 24, 25 · everyday: 01, 02, 03, 22 · confident: 05, 12, 13, 15 … 20 · advanced: 06 … 11, 14, 21
+    const path = ['00', '04', '23', '24', '25', '01', '02', '03', '22', '05', '12', '13', '15', '16', '17', '18', '19', '20'];
     expect(short(levelPath(lessonsOf(lang), levels))).toEqual([...path, '06', '07', '08', '09', '10', '11', '14', '21']);
   });
 
