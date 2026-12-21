@@ -63,6 +63,10 @@ GitHub applies to the account that publishes the site, or GitHub acts as a contr
 for these logs (then the notice could say so); and that GitHub Pages, outside the EEA, is the
 host to keep (the plan of 2026-12-13 was an EU host keeping logs at most 90 days).
 
+**Decided 2026-12-21 (maintainer):** keep GitHub Pages (USA) for now, named honestly in the privacy
+notice; revisit an EU host later (e.g. an EU-only CDN zone, about EUR 1 a month; only the deploy step
+changes, the code stays on GitHub).
+
 ## Avoid in v1
 
 Comments/forum (DSA duties), AI chat box (AI Act Art 50 + new purpose), donations, newsletters, Google Analytics/Meta pixel, YouTube embeds, age or health data, logos as branding, editing third-party UIs in screenshots, data outside the EEA beyond the host's server logs (with the safeguard the privacy notice names).
