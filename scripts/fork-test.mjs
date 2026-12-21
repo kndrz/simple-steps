@@ -575,9 +575,11 @@ for (let n = 1; n <= questions; n++) {
   must(read(where).includes(yes), `${where}: "Yes" does not lead on (${yes})`);
 }
 must(!existsSync(join(dist, `where/${questions + 1}`)), 'a "Where do I start?" page beyond the last question');
+// Home links it itself, or through the start question ("Not sure? Answer a few questions").
 must(
-  read('lessons/index.html').includes(`href="${base}where/"`) && read('index.html').includes(`href="${base}where/"`),
-  'the lessons list or home does not link to "Where do I start?"',
+  read('lessons/index.html').includes(`href="${base}where/"`) &&
+    (read('index.html').includes(`href="${base}where/"`) || read('start/index.html').includes(`href="${base}where/"`)),
+  'the lessons list, or home and its start question, do not link to "Where do I start?"',
 );
 must(
   existsSync(join(dist, 'en/levels/index.html')) && existsSync(join(dist, 'en/where/index.html')),
