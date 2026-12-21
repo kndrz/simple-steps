@@ -442,7 +442,7 @@ forks should read **Changed** and **Removed** before pulling).
   types them to AI. In all: 174 steps → 168, 47 warnings → 17, Lithuanian words 13,708 → 11,912.
   Saved progress moves with the removed steps (`src/lib/progress/moves.ts`), and a sync server
   migration moves the server's step rows the same way; forks with a backend: restart it with the
-  site.
+  site. Board: `docs/review/simple-again-2026-12-21.webp`.
 - **The privacy notice says how long the host keeps its logs, or by which criteria (review
   2026-12-20, finding 15).** GitHub Pages logs visitors' IP addresses for security and names no
   period; the notice (lt, en) now gives its criteria (security, legal obligations, disputes, GDPR
