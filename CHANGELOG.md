@@ -804,6 +804,13 @@ forks should read **Changed** and **Removed** before pulling).
   `shares:`/`covers:` line in your lessons (the schema now refuses them).
 
 ### Fixed
+- **The live site is read back after each deploy (recheck 2026-12-21, findings 10 and 17).** The
+  three new Start lessons (23 to 25) were on `main` but 404 online: the gate run on `main` at
+  15:00 UTC failed, so nothing was published until the next green run (18:12 UTC); they are live
+  now. `deploy.yml` has a last job that compares the live catalog with the built one and asks each
+  lesson's page (variable `LIVE_CHECK=false` skips it), and `tests/e2e/levels.spec.ts` checks the
+  README's count against the built catalog. docs/DEPLOY.md says a red gate keeps the last green
+  site online.
 - **Saving by email and word codes keep only ticks and finished lessons (recheck 2026-12-21,
   finding 14).** With every task of lesson 5 skipped, its end still reached the server as a
   finished lesson (a step 0 row) while My progress said 0 of 5. Sync now sends a lesson's end only

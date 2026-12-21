@@ -41,6 +41,21 @@ test('lessons list: level by level, the guide first, each level leads to its own
   }
 });
 
+/**
+ * Finding 17 of the 2026-12-20 review and the 2026-12-21 recheck: the README counted lessons the
+ * live catalog did not list. The built catalog lists as many lessons as the README says (with the
+ * switches this build has); deploy.yml then checks that the live catalog lists the same lessons as
+ * the build, each page answering.
+ */
+test('the catalog lists as many lessons as the README says', async ({ page }) => {
+  const readme = readFileSync('README.md', 'utf8');
+  const said = [...readme.matchAll(/\b(\d+) (?:lessons are on the site|where saving progress is switched on)\b/g)].map((m) => Number(m[1]));
+  test.skip(said.length === 0, 'this README gives no count');
+  await page.goto('lessons/');
+  const listed = new Set(await cardIds(page));
+  expect(said, `the README says ${said.join(' or ')}, the catalog lists ${listed.size}`).toContain(listed.size);
+});
+
 test('lists by level and by topic hold the same lessons; each card names what its list does not', async ({ page }) => {
   await page.goto(`lessons/`);
   const byLevel = await cardIds(page);

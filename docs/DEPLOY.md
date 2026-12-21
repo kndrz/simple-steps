@@ -18,6 +18,14 @@ Files: `.github/workflows/ci.yml` (gate, then calls deploy), `.github/workflows/
 build both run inside the project's pinned image (`Containerfile`, via `scripts/in-container.sh`),
 built fresh in each job; the publish jobs run no project code. The live site itself is plain files.
 
+After publishing, the last job (**The live site lists this build's lessons**) reads the site back:
+the lesson catalog at the canonical address of the built `lessons/` page must list the same lessons
+as the build, and each lesson's page must answer 200 (it waits up to 10 minutes for Pages). Only a
+green gate publishes: while the gate on `main` is red, the live site stays on the last green commit.
+On 2026-12-21 three new lessons were on `main` but 404 online for that reason, until the next green
+run; the README counted them (`tests/e2e/levels.spec.ts` checks the README against the built
+catalog, this job the built catalog against the live one).
+
 ## Settings (repository → Settings → Secrets and variables → Actions)
 
 | Name | Kind | Value | Effect |
@@ -26,6 +34,7 @@ built fresh in each job; the publish jobs run no project code. The live site its
 | `PAGES_DEPLOY_KEY` | **environment** secret of `pages` | private SSH key | Mode (b): write access to `PAGES_REPO` only |
 | `NOINDEX` | variable | `true` | Hidden test site, both modes: robots meta on every page, no sitemap, legal pages say "test site" while the operator is not filled in |
 | `DEPLOY` | variable | `false` | Publish nothing (a fork used only for pull requests) |
+| `LIVE_CHECK` | variable | `false` | Skip reading the published site back (a site behind a login, or served from elsewhere) |
 
 **A public build needs a real operator.** Without `NOINDEX=true` the build stops while
 `site.config.yaml` still has a template value (`Your Name`, `…@example.org`, `Your hosting
