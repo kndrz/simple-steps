@@ -33,6 +33,27 @@ Say each task in one sentence, then stay quiet. Do not point, do not explain, do
 
 At the end ask two questions only: "What was hardest?" and "What would you tell a friend about it?"
 
+## Two things to watch
+
+The site counts nobody and never will, so these two are noted by you, by hand, like everything
+else here (no name with them). They are the only honest measure of whether trying first works
+([decision 010](decisions/DECISIONS.md)).
+
+1. **Time to a first right answer.** Before task 1, on a phone that has never opened the site (or
+   after My progress › delete), open the home page, hand it over and say only "Have a go." Start a
+   watch when the home page is on the screen; stop it when the practice says "Right." for the first
+   time. Note the seconds and what held them up: read the page first, pressed something else,
+   scrolled, asked. Aim: under a minute. A scripted visitor does it on every build
+   (`tests/e2e/first-win.spec.ts`); only a person shows whether it holds.
+2. **A return visit, 3 to 7 days later.** At the end of the session ask whether they would show
+   you one thing again in a few days; the tester picks the day (keep no contact details in the
+   notes). Then ask them to do one task from the first session for real, on their own device, with
+   the site closed: "Write a short shopping list in your notes app" (lesson 23), "Ask an AI app one
+   question" (lesson 5). Note one of three, and where it stopped:
+   - **Did it alone.**
+   - **Did it with the lesson open** (they opened the site to look).
+   - **Did not do it.**
+
 ## What only a real phone can answer
 
 Some questions no test machine and no source settles. When a tester happens to have the phone,
