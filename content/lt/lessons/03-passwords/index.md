@@ -22,7 +22,7 @@ teaches: [strong-password]
 #   Password (lt Slaptažodis): https://support.google.com/accounts/answer/185839,
 #   https://support.google.com/accounts/answer/41078. Steps 5 and 7 name them.
 # - Read 2026-12-19 (hl=en): opening 2-Step Verification or Password "you might need to sign in"; the same
-#   2-Step Verification page turns it off and gives backup codes for a lost phone (step 5 tip):
+#   2-Step Verification page turns it off (step 5 tip) and gives backup codes for a lost phone:
 #   https://support.google.com/accounts/answer/1064203, https://support.google.com/accounts/answer/1187538
 # - Read 2026-12-20 (hl=lt, hl=en): 185839 "Kaip prisijungiate prie „Google“" › patvirtinimas dviem veiksmais
 #   (en 2-Step Verification); 41078 "spustelėkite Slaptažodis … Įveskite naują slaptažodį, tada pasirinkite
@@ -61,14 +61,14 @@ steps:
     text: |
       Pasirinkite tris ar keturis žodžius, kurie tarpusavyje niekaip nesusiję. Sujunkite juos brūkšneliais.
 
-      Pavyzdžiui: „kibiras-debesis-ratas-stalas“. Šio pavyzdžio nenaudokite – sugalvokite savo. Užsirašykite jį – kur laikyti, rodo 4 žingsnis.
+      Pavyzdžiui: „kibiras-debesis-ratas-stalas“. Šio pavyzdžio nenaudokite – sugalvokite savo.
 
       Rašykite be lietuviškų raidžių (ą, č, ę, ė, į, š, ų, ū, ž).
     image:
       src: media/shared/safety/password-words.svg
       alt: Keturi piešinėliai – kibiras, debesis, ratas ir stalas – sujungti brūkšneliais. Rodyklė rodo į ilgą slaptažodį iš keturių dalių ir užrakintą spyną.
     tip: |
-      Pavyzdį mato visi, todėl jis nesaugus. Lietuviškų raidžių ne visur pavyksta įvesti. Užrašyto slaptažodžio prireiks, kai keisite tikrą slaptažodį ([7 žingsnis](lesson:03-passwords/7)).
+      Lietuviškų raidžių ne visur pavyksta įvesti.
 
       Svetainė prašo didžiosios raidės ir skaičiaus? Pirmą raidę parašykite didžiąją, o gale pridėkite skaičių.
   - title: Kiekvienai paskyrai – atskiras slaptažodis
@@ -89,12 +89,11 @@ steps:
     text: |
       Užsirašykite slaptažodžius ranka į sąsiuvinį. Šalia pažymėkite, kuriai paskyrai kuris skirtas.
 
-      Sąsiuvinį laikykite namuose, toliau nuo kompiuterio. Nesinešiokite jo kartu su telefonu ar pinigine.
+      Sąsiuvinį laikykite namuose, toliau nuo kompiuterio.
     image:
       src: media/shared/safety/password-notebook.svg
       alt: Kairėje lapelis su slaptažodžiu priklijuotas prie ekrano – taip nedarykite. Dešinėje sąsiuvinis su slaptažodžiais laikomas namuose.
-    tip: Visų slaptažodžių prisiminti nereikia. Telefonas gali pasiūlyti slaptažodį įsiminti. Savo telefone, kurį užrakinate kodu ar piršto atspaudu, galite sutikti. Svetimame įrenginyje – niekada.
-    warning: Slaptažodžių nefotografuokite ir nesiųskite sau žinute ar el. laišku.
+    tip: Telefonas gali pasiūlyti slaptažodį įsiminti. Savo telefone, kurį užrakinate kodu ar piršto atspaudu, galite sutikti. Svetimame įrenginyje – niekada. Slaptažodžių nefotografuokite ir nesiųskite sau žinute ar el. laišku.
   - title: Įjunkite antrą užraktą
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
@@ -114,11 +113,11 @@ steps:
         - Jo raktas kaskart naujas ir ateina tik į jūsų telefoną.
         - Vagis su jūsų slaptažodžiu atrakina pirmą užraktą – ir lieka už durų.
     tip: |
-      Po to prisijungti reikės slaptažodžio ir kodo iš jūsų telefono. Kodo reikia, kai prisijungiate iš kito telefono ar kompiuterio. Net sužinojęs slaptažodį, svetimas žmogus be jūsų telefono neprisijungs. Pradėkite nuo el. pašto, paskui įjunkite ir kitoms svarbioms paskyroms.
+      Po to, jungiantis iš kito telefono ar kompiuterio, reikės ir kodo iš jūsų telefono. Pradėkite nuo el. pašto, paskui įjunkite ir kitoms svarbioms paskyroms.
 
-      Neprisimenate „Gmail“ slaptažodžio? Lange, kuris jo prašo, yra nuoroda pamirštam slaptažodžiui atkurti. Puslapyje „Patvirtinimas dviem veiksmais“ rasite ir atsarginius kodus, jei pamestumėte telefoną. Užsirašykite juos į sąsiuvinį. Tame pačiame puslapyje patvirtinimą galima ir išjungti.
+      Neprisimenate „Gmail“ slaptažodžio? Lange, kuris jo prašo, yra nuoroda pamirštam slaptažodžiui atkurti. Puslapyje „Patvirtinimas dviem veiksmais“ šį patvirtinimą galima ir išjungti.
 
-      Kitas el. paštas? Jo nustatymuose atsidarykite skyrių apie saugą. Ten tai gali vadintis „patvirtinimas dviem veiksmais“ arba „dviejų veiksnių autentifikavimas“. Tai tas pats.
+      Kitas el. paštas? Jo nustatymuose, skyriuje apie saugą, tai gali vadintis „patvirtinimas dviem veiksmais“ arba „dviejų veiksnių autentifikavimas“.
     warning: Kodą įrašote tik patys – niekam jo nesakykite.
   - title: Slaptažodžio niekas neturi prašyti
     kind: read
@@ -131,7 +130,7 @@ steps:
     image:
       src: media/shared/safety/call-asks-code.svg
       alt: Telefone – skambutis iš nepažįstamo numerio. Skambinantysis klausia slaptažodžio ir kortelės duomenų. Apibrėžtas raudonas mygtukas pokalbiui baigti.
-    tip: Slaptažodžio neprašo nei telefonu, nei žinute, nei el. laišku. Kaip atpažinti tokius skambučius ir žinutes, rodo [pamoka apie sukčius](lesson:04-scams).
+    tip: Kaip atpažinti tokius skambučius ir žinutes, rodo [pamoka apie sukčius](lesson:04-scams).
   - title: Pakeiskite slaptažodį
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
@@ -143,7 +142,7 @@ steps:
       src: media/shared/safety/password-page.svg
       alt: Telefonas, jame myaccount.google.com slaptažodžio puslapis. Dešinėje padidinta – du laukeliai naujam slaptažodžiui, po jais apibrėžtas mygtukas.
       marked: [Keisti slaptažodį]
-    tip: Slaptažodį kiti sužino, kai jį pasakote žmogui ar įrašote įtartinoje svetainėje. Prisijungdami įveskite dabartinį slaptažodį. Kitas el. paštas? Slaptažodį pakeisite jo nustatymuose, skyriuje apie saugą.
+    tip: Prisijungdami įveskite dabartinį slaptažodį. Kitas el. paštas? Slaptažodį pakeisite jo nustatymuose, skyriuje apie saugą.
     warning: Banko slaptažodis ar kodas? Iškart skambinkite bankui.
 ---
 Po šios pamokos turėsite du stiprius slaptažodžius ir žinosite, kur juos laikyti.

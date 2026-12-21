@@ -35,5 +35,5 @@ try:
         again: Pirmą raidę parašykite didžiąją, o gale pridėkite skaičių. Rašykite be lietuviškų raidžių (ą, č, ė, š, ž).
         hint: Ieškokite didžiosios L pradžioje, 7 gale ir jokių lietuviškų raidžių (ą, č, ė, š, ž).
   done:
-    text: 'Dabar tikrai: sugalvokite tris ar keturis nesusijusius žodžius ir sujunkite juos brūkšneliais. Slaptažodį užrašykite ant popieriaus.'
+    text: 'Dabar tikrai: sugalvokite tris ar keturis nesusijusius žodžius ir sujunkite juos brūkšneliais.'
     show: new-password

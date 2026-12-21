@@ -35,5 +35,5 @@ try:
         again: Make the first letter a capital and add a number at the end. Use plain letters from a to z, without accents.
         hint: Look for a capital L at the start, a 7 at the end and no letter with an accent.
   done:
-    text: 'Now do it for real: think of three or four unrelated words and join them with hyphens. Write the password on paper.'
+    text: 'Now do it for real: think of three or four unrelated words and join them with hyphens.'
     show: new-password
