@@ -57,3 +57,42 @@ try:
   done:
     text: 'Atidarėte tikrąjį ir pamatėte jo kūrėją. Niekas neįdiegta – tai buvo pratimas. Dabar tikrai: parduotuvėje paspauskite „Google“ vertėją. Jo puslapyje po pavadinimu pažiūrėkite, kas jį siūlo.'
     show: details
+
+# „Pasitikrinkite“ (docs/LESSONS.md, „Try it and Check yourself“). Verčiant: atsakymų tvarka, right: ir
+# paveikslėlis lieka; paryškinti mygtukai – pamokos žodžiai.
+check:
+  - question: Svetainės langas sako, kad vaizdo įrašui pažiūrėti turite įsidiegti plėtinį. Ką darote?
+    image:
+      src: media/shared/explain/toolbox.svg
+      alt: Ant grindų stovi mėlyna įrankių dėžė su plaktuku ir atsuktuvu. Iš vienos pusės stovi žmogus. Iš kitos kitas žmogus tiesia dar vieną įrankį – geltoną veržliaraktį.
+    answers:
+      - text: Uždarau jį. Plėtinius imu tik iš pačios naršyklės parduotuvės.
+        right: true
+        why: Langas, kuris skubina ką nors įsidiegti, yra įspėjamasis ženklas. Plėtiniams yra parduotuvė.
+      - text: Įsidiegiu. Vaizdo įrašui jo reikia.
+        why: Tai vienas iš blogo plėtinio ženklų. Uždarykite langą.
+      - text: Įsidiegiu, o po vaizdo įrašo pašalinu.
+        why: Kol jis įdiegtas, gali skaityti kiekvieną jūsų atidarytą puslapį. Nediekite jo visai.
+  - question: Paspaudžiate **Prid. į „Chrome“**. Lange parašyta **Skaityti ir keisti visus jūsų duomenis visose svetainėse**. Nesuprantate, kam plėtiniui to reikia. Ką darote?
+    image:
+      src: media/shared/browser/extension-sees.svg
+      alt: Interneto puslapis su banko kortele ir slaptažodžio laukeliu. Šalia – didelė dėlionės detalė su akimi. Punktyrinės linijos nuo akies veda į kortelę ir į slaptažodį.
+    answers:
+      - text: Spaudžiu **Atšaukti**. Niekas neįdiegiama.
+        right: true
+        why: Su tokiu leidimu plėtinys mato viską. Kai kuriems sąžiningiems įrankiams jo reikia, bet jūs nesuprantate, kam šiam.
+      - text: Spaudžiu **Pridėti plėtinį**. Visi to prašo.
+        why: Ne visi. Skaičiuotuvui tokio leidimo nereikia. Nesuprantate, kam? Spauskite **Atšaukti**.
+      - text: Įdiegiu dabar, atsiliepimus paskaitysiu vėliau.
+        why: 'Pirma patikrinkite: kas jį sukūrė, ką rašo žmonės ir ko jis prašo.'
+  - question: Įdiegus plėtinį, visur atsirado reklamų ir pasikeitė paieškos puslapis. Ką darote?
+    answers:
+      - text: 'Pašalinu jį: mygtukas su dėlionės detale, trys taškai, tada **Pašalinti iš „Chrome“**.'
+        right: true
+        why: Tai blogo plėtinio ženklai. Jei per tą laiką rašėte slaptažodį, jį irgi pakeiskite.
+      - text: Įsidiegiu plėtinį, kuris blokuoja reklamas.
+        why: Antras plėtinys pirmojo nesutvarkys. Pašalinkite blogąjį.
+      - text: Uždarau reklamas po vieną.
+        why: Kol plėtinys yra, jos vis atsiras. Pašalinkite jį.
+      - text: Paleidžiu kompiuterį iš naujo. Praeis.
+        why: Paleidus iš naujo, plėtinys niekur nedingsta. Pašalinkite jį iš sąrašo.
