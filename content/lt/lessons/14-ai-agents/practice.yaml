@@ -1,0 +1,41 @@
+# „Pasitikrinkite“ 14 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
+# Verčiant: verskite žodžius; palikite atsakymų tvarką, right: ir paveikslėlių failus.
+check:
+  - question: Norite išbandyti DI agentą. Kokią užduotį jam duodate pirmiausia?
+    image:
+      src: media/shared/ai-basics/agent-acts.svg
+      alt: 'Du paveikslėliai. 1 – DI programėlė su klausimu ir parašytu atsakymu. 2 – tinklalapis, kuriame žymeklis su maža žvaigždute pats spaudžia mygtuką.'
+    answers:
+      - text: Palyginti gręžtuvo kainą trijose parduotuvėse ir nieko nepirkti.
+        right: true
+        why: Jis tik žiūri, todėl klaida nieko nekainuoja. Gera pradžia.
+      - text: Sumokėti už elektrą banko svetainėje.
+        why: Banko puslapiuose agentui ne vieta. Mokate patys.
+      - text: Užsakyti naują telefoną su jūsų banko kortele.
+        why: Kortelės numerį įvedate ir sumokate patys.
+      - text: Atsakyti už jus į visus naujus el. laiškus.
+        why: Kiekvieną žinutę perskaitykite patys, prieš ją išsiunčiant.
+  - question: 'Agentas klausia: „Ar siųsti šią formą?“ Galite rinktis „visada“ arba „tik šį kartą“. Ką darote?'
+    image:
+      src: media/shared/ai-basics/agent-allow.svg
+      alt: 'Langas su agento klausimu ir dviem mygtukais: vienas su kryželiu, kitas su varnele. 1 žymi klausimo tekstą, 2 – mygtukus.'
+    answers:
+      - text: Perskaitau visą klausimą ir renkuosi „tik šį kartą“.
+        right: true
+        why: Kitą kartą jis vėl paklaus, ir kiekvienas žingsnis liks jūsų sprendimas.
+      - text: Renkuosi „visada“, kad daugiau neklaustų.
+        why: Tada jis veiks jūsų neklausęs. Rinkitės „tik šį kartą“.
+      - text: Greitai spaudžiu „taip“, kad agentas dirbtų toliau.
+        why: Pirma perskaitykite visą klausimą. Tik tada atsakykite taip arba ne.
+  - question: Agentas atidaro puslapį, kurio neprašėte. Ką darote?
+    image:
+      src: media/shared/ai-basics/agent-trick.svg
+      alt: Tinklalapis, kuriame viena paslėpta eilutė pažymėta raudonai. Nuo jos punktyrinė raudona rodyklė veda į agento žymeklį. Šalia – įspėjamasis trikampis.
+    answers:
+      - text: Spaudžiu sustabdymo mygtuką – kvadratą. Tada patikrinu, ką jis padarė.
+        right: true
+        why: Kas jau padaryta, liks. Todėl pirma sustabdykite, tada žiūrėkite.
+      - text: Leidžiu baigti. Jis žino kelią.
+        why: Tinklalapis gali agentą apgauti. Kai kas nors atrodo keistai, sustabdykite.
+      - text: Leidžiu baigti, o paskui atšaukiu, ką jis padarė.
+        why: Pirkinį ar išsiųstą formą atšaukti gali būti nelengva. Spauskite kvadratą dabar.

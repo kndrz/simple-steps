@@ -1,0 +1,41 @@
+# "Check yourself" for lesson 14 (docs/LESSONS.md, "Try it and Check yourself").
+# Translating: translate the words; keep the order of the answers, right: and the picture files.
+check:
+  - question: You want to try an AI agent. Which job do you give it first?
+    image:
+      src: media/shared/ai-basics/agent-acts.svg
+      alt: 'Two pictures. 1: an AI app with a question and a written answer. 2: a web page where a pointer with a small star presses a button by itself.'
+    answers:
+      - text: Compare the price of a drill in three shops, without buying anything.
+        right: true
+        why: It only looks, so a mistake costs nothing. A good way to start.
+      - text: Pay your electricity bill on the bank's website.
+        why: Keep an agent away from bank pages. You make payments yourself.
+      - text: Order a new phone with your bank card.
+        why: You type your card number and pay yourself.
+      - text: Answer all your new emails for you.
+        why: Read every message yourself before it goes out.
+  - question: 'The agent asks: “Shall I send this form?” It offers “always” or “only this time”. What do you do?'
+    image:
+      src: media/shared/ai-basics/agent-allow.svg
+      alt: A window with a question from the agent and two buttons, one with a cross and one with a tick. 1 marks the text of the question, 2 marks the buttons.
+    answers:
+      - text: Read the whole question, then choose “only this time”.
+        right: true
+        why: Then it asks again next time, and each step stays your choice.
+      - text: Choose “always”, so it stops asking.
+        why: Then it acts without asking you. Choose “only this time”.
+      - text: Press yes quickly, so the agent can go on.
+        why: Read the whole question first. Only then answer yes or no.
+  - question: The agent opens a page you did not ask for. What do you do?
+    image:
+      src: media/shared/ai-basics/agent-trick.svg
+      alt: A web page with one hidden line marked in red. A dotted red arrow leads from it to the agent's pointer. Next to it is a warning triangle.
+    answers:
+      - text: Press the stop button, the square. Then check what it has done.
+        right: true
+        why: What it has done stays done. So stop it first, then look.
+      - text: Let it finish. It knows the way.
+        why: A web page can trick an agent. Stop it when something looks strange.
+      - text: Let it finish, then undo what it did.
+        why: A purchase or a sent form may not be easy to undo. Press the square now.
