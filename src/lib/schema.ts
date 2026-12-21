@@ -275,7 +275,6 @@ const openField = z
     for (const message of openProblems(open)) ctx.addIssue({ code: 'custom', message });
   });
 
-
 export const stepSchema = z.object({
   title: z.string().min(1),
   /** do, read or spot: what the step asks of the learner (STEP_KINDS). The same in every language. */
