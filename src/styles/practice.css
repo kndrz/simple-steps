@@ -442,6 +442,7 @@
 /* ---- messages: a chat with its box at the foot, the menu of a message held, the camera ---- */
 .try-chat-head {
   display: flex;
+  flex-wrap: wrap; /* text twice as big: the name goes under Back and the picture, never squeezed */
   align-items: center;
   gap: var(--s-2);
   padding: 0 0 var(--s-2);
@@ -531,6 +532,8 @@
 }
 .try-compose {
   display: flex;
+  flex-wrap: wrap; /* text twice as big: the keys go under the box, on the right */
+  justify-content: flex-end;
   align-items: center;
   gap: var(--s-1);
   padding: var(--s-2) 0 0;
