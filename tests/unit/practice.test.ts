@@ -9,6 +9,8 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { checkAcrossLanguages, checkLesson, practiceShape, type CheckContext } from '../../src/lib/lesson-check';
 import {
+  answerOrder,
+  mixedAnswers,
   PRACTICE_ICONS,
   partsInState,
   SCREEN_PARTS,
@@ -20,7 +22,7 @@ import {
 } from '../../src/lib/practice';
 import { distance, isAddress, judge, normalise, siteOf, typosAllowed } from '../../src/lib/practice-match';
 import { lessonSchema, type Lesson } from '../../src/lib/schema';
-import { contentLangs, lessonIds, practiceFile, practiceText } from '../../scripts/lib/lessons';
+import { contentLangs, lessonIds, practiceFile, practiceText, readLesson } from '../../scripts/lib/lessons';
 
 describe('typed answers', () => {
   it('case, accents, spaces, a web address prefix and end punctuation do not matter', () => {
@@ -158,8 +160,20 @@ function practice(patch: Record<string, unknown> = {}, tryPatch: Record<string, 
       ...tryPatch,
     },
     check: [
-      { question: 'Why skip it?', answers: [{ text: 'An ad.', right: true }, { text: 'Best.' }] },
-      { question: 'What next?', answers: [{ text: 'Enter.', right: true }, { text: 'Wait.' }] },
+      {
+        question: 'Why skip it?',
+        answers: [
+          { text: 'An ad.', right: true, why: 'It says Sponsored.' },
+          { text: 'Best.', why: 'Its place is bought.' },
+        ],
+      },
+      {
+        question: 'What next?',
+        answers: [
+          { text: 'Enter.', right: true, why: 'Enter starts the search.' },
+          { text: 'Wait.', why: 'Nothing comes by itself.' },
+        ],
+      },
     ],
     ...patch,
   };
@@ -580,6 +594,61 @@ describe('lesson checks of practice.yaml', () => {
     expect(across(en, lt)).toEqual([]);
     expect(across(en, more).length).toBe(1);
     expect(across(en, undefined).length).toBe(1);
+  });
+});
+
+describe('"Check yourself": the answers in a mixed order', () => {
+  /** Every published lesson's questions, per language: lesson id, question number, answers as written. */
+  const published = (lang: string) =>
+    lessonIds(lang)
+      .filter((id) => existsSync(practiceFile(lang, id)) && readLesson(lang, id).data.status === 'published')
+      .flatMap((id) =>
+        ((parsed(parse(readFileSync(practiceFile(lang, id), 'utf8'))).check ?? []) as Practice['check'] & object).map((q, i) => ({
+          id,
+          n: i + 1,
+          answers: q.answers,
+        })),
+      );
+  const langs = contentLangs();
+
+  it('is worked out from the lesson id and the question number: the same in every language', () => {
+    const [first, ...others] = langs;
+    const where = (lang: string) =>
+      published(lang).map(
+        (q) =>
+          `${q.id} ${q.n}: ${mixedAnswers(q.id, q.n, q.answers)
+            .map((a) => (a.right ? 'right' : 'other'))
+            .join(' ')}`,
+      );
+    for (const lang of others) expect(where(lang), lang).toEqual(where(first!));
+    // A page in another language shows the same keys in the same places, whatever their words.
+    expect(mixedAnswers('05-first-ai-question', 2, ['a', 'b', 'c'])).toEqual(
+      mixedAnswers('05-first-ai-question', 2, ['A', 'B', 'C']).map((x) => x.toLowerCase()),
+    );
+  });
+
+  it('is the same on every run and build: no chance in it', () => {
+    for (const q of published('en')) expect(answerOrder(q.id, q.n, q.answers.length)).toEqual(answerOrder(q.id, q.n, q.answers.length));
+    // Pinned: a change to the function changes every page, so it shows here first.
+    expect(answerOrder('23-type-text', 2, 3)).toEqual([1, 2, 0]);
+    for (const count of [2, 3, 4]) expect([...answerOrder('01-email', 1, count)].sort()).toEqual([...Array(count).keys()]);
+  });
+
+  it('over every published question the right answer is first at most 6 times in 10, and every place has one', () => {
+    for (const lang of langs) {
+      const places = published(lang).map((q) => mixedAnswers(q.id, q.n, q.answers).findIndex((a) => a.right));
+      expect(places.length, lang).toBeGreaterThan(0);
+      expect(places.filter((p) => p === 0).length / places.length, lang).toBeLessThanOrEqual(0.6);
+      const most = Math.max(...published(lang).map((q) => q.answers.length));
+      for (let place = 0; place < most; place++) expect(places, `${lang}: place ${place + 1}`).toContain(place);
+    }
+  });
+
+  it('a question with two answers mixes too: across questions, either may come first', () => {
+    const orders = new Set(Array.from({ length: 12 }, (_, i) => answerOrder(`${String(i).padStart(2, '0')}-x`, 1, 2).join()));
+    expect(orders).toEqual(new Set(['0,1', '1,0']));
+    const two = published('en').filter((q) => q.answers.length === 2);
+    expect(new Set(two.map((q) => answerOrder(q.id, q.n, 2).join())).size).toBe(2);
   });
 });
 
