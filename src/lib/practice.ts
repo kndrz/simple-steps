@@ -2,7 +2,7 @@
  * "Try it" and "Check yourself": content/<lang>/lessons/<id>/practice.yaml (docs/LESSONS.md).
  *
  *   try:    a look-alike screen of our own (a browser, a search page, an app store, a phone's home
- *           screen, its settings) on one step of the lesson, with a few tasks the learner does on
+ *           screen, its settings, a messages app) on one step of the lesson, with a few tasks the learner does on
  *           it: press a part of the screen (tap), type into our own field under it (type), or pick
  *           one of a few answers (choose). Every word on the screen and in the feedback is here,
  *           so a translator translates this file and nothing else.
@@ -32,9 +32,11 @@ export const PRACTICE_ICONS = [
   'camera',
   'clock',
   'cloud-sun',
+  'coffee',
   'cooking-pot',
   'eye',
   'file-text',
+  'flower-2',
   'globe',
   'headphones',
   'heart',
@@ -63,7 +65,7 @@ export const PRACTICE_ICONS = [
 const icon = z.enum(PRACTICE_ICONS);
 
 /** The look-alike screens, their parts a task can name and the states a task can show. */
-export const SCREENS = ['browser', 'search', 'app-store', 'phone-home', 'settings'] as const;
+export const SCREENS = ['browser', 'search', 'app-store', 'phone-home', 'settings', 'messages'] as const;
 export type Screen = (typeof SCREENS)[number];
 
 /**
@@ -76,6 +78,7 @@ export const SCREEN_PARTS: Record<Screen, { parts: readonly string[]; fields: re
   'app-store': { parts: ['search-box', 'open'], fields: ['search-box'] },
   'phone-home': { parts: [], fields: [] },
   settings: { parts: ['back'], fields: [] },
+  messages: { parts: ['box', 'send', 'copy', 'paste', 'camera', 'shutter', 'use'], fields: ['box'] },
 };
 
 /** States with fixed names (the others are page ids written in `words:`). */
@@ -85,6 +88,9 @@ export const SCREEN_STATES: Record<Screen, readonly string[]> = {
   'app-store': ['home', 'results', 'installing', 'installed', 'opened'],
   'phone-home': ['home', 'opened'],
   settings: [],
+  // messages: the states its words make possible (screenStates): menu needs `copy:`, paste and
+  // pasted need `paste:`, camera, check and chosen need `photo:`.
+  messages: ['chat', 'menu', 'paste', 'pasted', 'camera', 'check', 'chosen', 'sent'],
 };
 
 const page = z.object({ title: text.optional(), lines: words.default([]) });
@@ -202,6 +208,42 @@ const settingsWords = z.object({
     .min(1),
 });
 
+/**
+ * messages: a chat in a messages app, the basics every later lesson needs (docs/CURRICULUM.md):
+ * the box at the foot and its send key (type, fix a mistake, send), a message held down and its
+ * menu (copy), the box held down (paste), and the camera key beside the box (take a photo, keep it,
+ * send it). States: `chat`; `menu` (the message held, its first choice `copy`); `paste` (the bubble
+ * over the box) and `pasted` (the copied message in the box); `camera` (the round key `shutter`),
+ * `check` (the photo and its check mark `use`) and `chosen` (the photo over the box); `sent` (what
+ * was typed, pasted or photographed, sent as the last message).
+ */
+const messagesWords = z.object({
+  /** Who the chat is with, at the top: a made-up name. */
+  title: text,
+  /** Grey words in the empty box ("Message"). */
+  placeholder: text,
+  /** The messages, oldest first; each is a part a task can name (hold it to copy it). */
+  messages: z
+    .array(
+      z
+        .object({
+          id: slug,
+          text,
+          /** Sent by the learner (on the right); left out: by the other person (on the left). */
+          mine: z.boolean().optional(),
+        })
+        .strict(),
+    )
+    .min(1)
+    .max(4),
+  /** The first choice of the menu over a message held down ("Copy"): states `menu`. */
+  copy: text.optional(),
+  /** The bubble over the box held down ("Paste"): states `paste`, `pasted`. */
+  paste: text.optional(),
+  /** What the camera sees and takes, drawn as an icon; `name` says what it is for a screen reader: states `camera`, `check`, `chosen`. */
+  photo: z.object({ icon, name: text }).strict().optional(),
+});
+
 const feedback = z.object({
   /** After the right answer: what it did, in one or two sentences. */
   right: text,
@@ -228,6 +270,12 @@ export const taskSchema = z.discriminatedUnion('do', [
     target: z.union([slug, z.array(slug).min(1)]),
     /** Feedback for a wrong part that needs its own words (an ad, a look-alike key): part id → words. */
     wrong: z.record(slug, text).optional(),
+    /**
+     * Press and hold (a message to copy, the box to paste into): on a touch screen a short tap
+     * is not enough, the finger stays on the part until the menu opens (HOLD_MS in
+     * src/scripts/try-it.ts). A mouse click or a key counts as it is.
+     */
+    hold: z.boolean().optional(),
     ...taskBase,
   }),
   z.object({
@@ -241,6 +289,8 @@ export const taskSchema = z.discriminatedUnion('do', [
     accept: z.array(text).min(1),
     /** false: no typo is forgiven in words either (a web address never forgives one). */
     typos: z.boolean().default(true),
+    /** What the field already holds as the task starts: words with a mistake to delete and type again. */
+    start: z.string().optional(),
     ...taskBase,
   }),
   z.object({
@@ -270,6 +320,7 @@ const tryItShape = z.discriminatedUnion('screen', [
   z.object({ screen: z.literal('app-store'), words: appStoreWords, ...tryCommon }),
   z.object({ screen: z.literal('phone-home'), words: phoneHomeWords, ...tryCommon }),
   z.object({ screen: z.literal('settings'), words: settingsWords, ...tryCommon }),
+  z.object({ screen: z.literal('messages'), words: messagesWords, ...tryCommon }),
 ]);
 export type TryIt = z.infer<typeof tryItShape>;
 
@@ -363,6 +414,8 @@ export function screenItems(t: TryIt): string[] {
       return t.words.apps.map((a) => a.id);
     case 'settings':
       return t.words.pages.flatMap((p) => p.rows.map((r) => r.id));
+    case 'messages':
+      return t.words.messages.map((m) => m.id);
   }
 }
 
@@ -390,6 +443,19 @@ export function partsInState(t: TryIt, state: string): string[] {
       return state === 'home' ? t.words.apps.map((a) => a.id) : [];
     case 'settings':
       return ['back', ...(t.words.pages.find((p) => p.id === state)?.rows.map((r) => r.id) ?? [])];
+    case 'messages': {
+      const chat = [...t.words.messages.map((m) => m.id), 'box', 'send', ...(t.words.photo ? ['camera'] : [])];
+      const shown: Record<string, string[]> = {
+        chat,
+        menu: ['copy'],
+        paste: ['paste'],
+        pasted: ['box', 'send'],
+        camera: ['shutter'],
+        check: ['use'],
+        chosen: ['send'],
+      };
+      return shown[state] ?? [];
+    }
   }
 }
 
@@ -402,6 +468,15 @@ export function taskStates(t: TryIt): string[] {
 /** The states a task can show: the fixed ones, or the pages written in `words:`. The first is where the screen starts. */
 export function screenStates(t: TryIt): string[] {
   if (t.screen === 'browser' || t.screen === 'settings') return t.words.pages.map((p) => p.id);
+  if (t.screen === 'messages') {
+    const w = t.words;
+    const off = new Set([
+      ...(w.copy ? [] : ['menu']),
+      ...(w.paste ? [] : ['paste', 'pasted']),
+      ...(w.photo ? [] : ['camera', 'check', 'chosen']),
+    ]);
+    return SCREEN_STATES.messages.filter((s) => !off.has(s));
+  }
   return [...SCREEN_STATES[t.screen]];
 }
 

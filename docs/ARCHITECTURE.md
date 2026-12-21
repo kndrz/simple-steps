@@ -156,8 +156,8 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
   continue, finished). Pages hand the lists to the browser scripts as `data-variants`; nothing about
   the device is stored.
 - **`src/lib/practice.ts`** is the model of `practice.yaml`: the look-alike screens (browser,
-  search, app-store, phone-home, settings) with their parts, fields and states, the tasks (press,
-  type, choose) and the "Check yourself" questions. **`src/lib/practice-match.ts`** (pure) judges a
+  search, app-store, phone-home, settings, messages) with their parts, fields and states, the tasks
+  (press or hold, type, choose) and the "Check yourself" questions. **`src/lib/practice-match.ts`** (pure) judges a
   typed answer: case, accents, spaces and small typos do not matter, except in a web address, which
   counts only as the very same host name and path (punycode: chátgpt.com is not chatgpt.com, nor is www.chatgpt.com). `src/components/TryIt.astro`
   and `src/components/practice/` build the screen with every state and every answer in the page;

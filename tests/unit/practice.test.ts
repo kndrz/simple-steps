@@ -283,6 +283,72 @@ describe('practice.yaml schema', () => {
     expect(ok(practice({ check: [{ question: 'Q?', answers: parse('[{ text: A, b, right: true }, { text: C }]') }] }))).toBe(false);
   });
 
+  it('messages: the states its words allow, what each shows, hold and a mistake to fix', () => {
+    const task = { ask: 'A', feedback: { right: 'Y', again: 'N', hint: 'H' } };
+    const chat = (words: object, tasks: object[], done: object = { text: 'D' }) => ({
+      try: {
+        step: 1,
+        screen: 'messages',
+        words: {
+          title: 'Ana',
+          placeholder: 'Message',
+          messages: [
+            { id: 'hi', text: 'Hi!' },
+            { id: 'me', text: 'Yes.', mine: true },
+          ],
+          ...words,
+        },
+        tasks,
+        done,
+      },
+    });
+    // Typing: the box takes it; a mistake to fix starts in it; the send key; then the last message.
+    const typing = chat(
+      {},
+      [
+        { do: 'tap', target: 'box', show: 'chat', ...task },
+        { do: 'type', target: 'box', accept: ['yes'], start: 'yse', typos: false, ...task },
+        { do: 'tap', target: 'send', ...task },
+      ],
+      { text: 'D', show: 'sent' },
+    );
+    expect(problems(typing)).toEqual([]);
+    const typed = practiceSchema.parse(typing).try!;
+    expect(screenStates(typed)).toEqual(['chat', 'sent']);
+    expect(partsInState(typed, 'chat')).toEqual(['hi', 'me', 'box', 'send']);
+    expect(partsInState(typed, 'sent')).toEqual([]);
+    expect(practiceShape(practiceSchema.parse(typing))).toContain('task 2: type box no typos +start');
+    // Copy and paste need their words: hold a message, Copy, hold the box, Paste.
+    const copying = [
+      { do: 'tap', hold: true, target: 'hi', show: 'chat', ...task },
+      { do: 'tap', target: 'copy', show: 'menu', ...task },
+      { do: 'tap', hold: true, target: 'box', show: 'chat', ...task },
+      { do: 'tap', target: 'paste', show: 'paste', ...task },
+    ];
+    expect(problems(chat({ copy: 'Copy', paste: 'Paste' }, copying, { text: 'D', show: 'pasted' }))).toEqual([]);
+    expect(ok(chat({ paste: 'Paste' }, copying))).toBe(false); // no Copy: no menu
+    const copied = practiceSchema.parse(chat({ copy: 'Copy', paste: 'Paste' }, copying)).try!;
+    expect(screenStates(copied)).toEqual(['chat', 'menu', 'paste', 'pasted', 'sent']);
+    expect(partsInState(copied, 'menu')).toEqual(['copy']);
+    expect(practiceShape(practiceSchema.parse(chat({ copy: 'Copy', paste: 'Paste' }, copying)))).toContain('task 1: tap hi hold on chat');
+    // The camera needs its photo: the camera key, the round key, the check mark, send.
+    const photo = { photo: { icon: 'flower-2', name: 'A flower' } };
+    const shooting = [
+      { do: 'tap', target: 'camera', show: 'chat', ...task },
+      { do: 'tap', target: 'shutter', show: 'camera', ...task },
+      { do: 'tap', target: 'use', show: 'check', ...task },
+      { do: 'tap', target: 'send', show: 'chosen', ...task },
+    ];
+    expect(problems(chat(photo, shooting, { text: 'D', show: 'sent' }))).toEqual([]);
+    expect(ok(chat({}, shooting))).toBe(false); // no photo: no camera key, no camera
+    const shot = practiceSchema.parse(chat(photo, shooting)).try!;
+    expect(partsInState(shot, 'chat')).toEqual(['hi', 'me', 'box', 'send', 'camera']);
+    expect(partsInState(shot, 'check')).toEqual(['use']);
+    // A message id is never the name of a part; the box takes typing, the send key does not.
+    expect(ok(chat({ messages: [{ id: 'send', text: 'Hi' }] }, [{ do: 'tap', target: 'box', ...task }]))).toBe(false);
+    expect(ok(chat({}, [{ do: 'type', target: 'send', accept: ['x'], ...task }]))).toBe(false);
+  });
+
   it('icons come from the list; every screen has its parts, and the words of each screen', () => {
     const home = (icon: string) => ({
       try: {

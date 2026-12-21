@@ -439,6 +439,220 @@
   background: var(--on-done);
 }
 
+/* ---- messages: a chat with its box at the foot, the menu of a message held, the camera ---- */
+.try-chat-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 0 0 var(--s-2);
+  border-bottom: var(--bw) solid var(--line);
+}
+.try-chat-face {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--r-full);
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 var(--bw) var(--line-strong);
+}
+.try-screen .try-chat-name {
+  min-width: 0;
+  margin: 0;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.try-bubbles {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: var(--s-3) 0;
+  list-style: none;
+}
+.try-bubble-row {
+  display: flex;
+  justify-content: flex-start;
+  min-width: 0;
+}
+.try-bubble-row.is-mine {
+  justify-content: flex-end;
+}
+.try-bubble {
+  display: block;
+  max-width: 88%;
+  min-width: 0;
+  padding: 0.45rem 0.8rem;
+  border: var(--bw) solid var(--line-strong);
+  border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
+  background: var(--card);
+  overflow-wrap: anywhere;
+}
+.try-screen p.try-bubble {
+  margin: 0;
+}
+.is-mine > .try-bubble,
+.is-mine.try-held > .try-bubble {
+  border-radius: 1.1rem 1.1rem 0.3rem;
+  background: var(--sunken);
+}
+.try-bubble[hidden] {
+  display: none;
+}
+/* A message held: lifted out of the chat, as a phone shows it, with its menu under it. */
+.try-held {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-2);
+  padding: var(--s-4) 0;
+}
+.try-held.is-mine {
+  justify-items: end;
+}
+.try-held[hidden] {
+  display: none;
+}
+.try-bubble.is-selected {
+  border-color: var(--focus);
+  background: var(--info-soft);
+  color: var(--info-ink);
+}
+.try-menu {
+  min-width: min(12rem, 100%);
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: var(--bw) solid var(--ink);
+  border-radius: var(--r-2);
+  background: var(--card);
+  list-style: none;
+}
+.try-menu-row {
+  justify-content: space-between;
+  width: 100%;
+}
+.try-compose {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: var(--s-2) 0 0;
+  border-top: var(--bw) solid var(--line);
+}
+.try-box {
+  flex: 1 1 6rem;
+  flex-wrap: wrap;
+  border-radius: 1.3rem;
+}
+.try-box.is-photo {
+  padding: 0.25rem;
+}
+.try-icon-key.try-send {
+  background: var(--ink);
+  color: var(--card);
+}
+.try-paste-row {
+  display: flex;
+  margin: 0;
+  padding: 0 0 var(--s-1);
+}
+.try-part.try-paste {
+  padding-inline: 1rem;
+  background: var(--ink);
+  color: var(--card);
+  font-weight: 650;
+}
+/* The camera: dark in light and dark mode alike, as a phone's camera is. */
+.try-camera {
+  margin: calc(-1 * var(--s-1)) calc(-1 * var(--s-2)) 0;
+  padding: var(--s-2);
+  border-radius: var(--r-2);
+  background: var(--video-bg);
+  color: var(--on-video);
+}
+.try-camera[hidden] {
+  display: none;
+}
+.try-viewfinder {
+  display: grid;
+  place-items: center;
+  min-height: 11rem;
+  border-radius: var(--r-1);
+  background: var(--sunken);
+  color: var(--ink);
+}
+.try-photo {
+  display: inline-grid;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+  border-radius: var(--r-1);
+  background: var(--card);
+  color: var(--ink);
+}
+.try-photo .icon {
+  width: 4rem;
+  height: 4rem;
+}
+.try-photo.is-small {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+.try-photo.is-small .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.try-camera-keys {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-2) var(--s-1);
+}
+.try-camera .try-icon-key {
+  color: var(--on-video);
+}
+.try-thumb {
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: var(--bw) solid var(--on-video);
+  border-radius: var(--r-1);
+}
+.try-part.try-shutter,
+.try-part.try-use {
+  justify-content: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  padding: 0.25rem;
+  border: 0.25rem solid var(--on-video);
+  border-radius: var(--r-full);
+}
+.try-shutter span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-full);
+  background: var(--on-video);
+}
+.try-part.try-use {
+  background: var(--on-video);
+  color: var(--video-bg);
+}
+.try-use .icon {
+  width: 2rem;
+  height: 2rem;
+}
+/* A part to hold: the phone's own menu for held text stays shut; a finger on it darkens it. */
+.try-screen-messages .try-part {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.try-part.is-pressed {
+  background: var(--sunken);
+}
+.try-bubble.try-part.is-pressed {
+  background: var(--info-soft);
+}
+
 /* ---- The task above the screen, our panel under it ---- */
 .try-task {
   margin: 0 0 var(--s-3);

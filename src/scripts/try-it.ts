@@ -8,6 +8,10 @@
  * Every word is already in the page (a <template>); this only clones, shows and hides, so it
  * needs no HTML from strings (Trusted Types stay happy).
  *
+ * A part to press and hold (`hold: true`, the messages screen: a message to copy, the box to paste
+ * into) wants a finger that stays on it, as a phone does: on a touch screen a short tap says to hold
+ * it longer. A mouse click and Enter count as they are (a keyboard cannot hold).
+ *
  * The task the learner works on stays in sight: on each new task its words are scrolled into
  * view (the task above the screen, or for typing the same words as the label over our field), clear
  * of the Back / Next keys at the bottom and of a phone's keyboard (the visual viewport).
@@ -31,6 +35,10 @@ interface TaskData {
   accept: string[];
   typos: boolean;
   wrong: string[];
+  /** Press and hold: a touch must stay HOLD_MS on the part. */
+  hold?: boolean;
+  /** What the field holds as the task starts (words with a mistake to fix). */
+  start?: string;
 }
 interface TryData {
   lang: string;
@@ -83,6 +91,13 @@ function setUp(root: HTMLElement) {
   let state = data.states[0] ?? '';
   let picked: string | undefined;
   const typed = new Map<string, string>();
+  /** A finger on a part to hold (`hold: true`): the part and the timer that makes it count. */
+  let held: { part: HTMLElement; timer: number } | undefined;
+  /** A finger came down on a part to hold and is still there; when the last such finger came up. */
+  let fingerDown = false;
+  let liftedAt = 0;
+  /** The click a browser may send after that finger (none after a long press): answered already. */
+  let swallowClick = false;
 
   const clone = (key: string) => texts.querySelector(`[data-text="${CSS.escape(key)}"]`)?.cloneNode(true) as HTMLElement | undefined;
   const say = (key: string) => {
@@ -319,6 +334,7 @@ function setUp(root: HTMLElement) {
       const words = clone(`ask-${task}`);
       ask!.replaceChildren(...(words ? [words] : []));
       if (current.do === 'type') {
+        if (current.start !== undefined) typed.set(current.target[0] ?? '', current.start);
         input!.value = typed.get(current.target[0] ?? '') ?? '';
         // The label over our field: the task's words again (phrasing only: the <p>'s children).
         typeAsk!.replaceChildren(...[...(clone(`ask-${task}`)?.childNodes ?? [])]);
@@ -354,6 +370,8 @@ function setUp(root: HTMLElement) {
   /** Into our field, with the words to type over it and its Enter key in sight. */
   function typeHere() {
     input!.focus({ preventScroll: true });
+    // The line where letters go stands after the words already there (a mistake at the end to fix).
+    input!.setSelectionRange(input!.value.length, input!.value.length);
     reveal(typeAsk!, form!);
   }
 
@@ -371,6 +389,15 @@ function setUp(root: HTMLElement) {
   screen.addEventListener('click', (event) => {
     const part = (event.target as Element).closest<HTMLElement>('[data-part]');
     if (!part) return;
+    // A finger on a part to hold was answered by the pointer events below; the click a browser may
+    // send after it (a phone sends none after a long press) lands on what the next state shows.
+    const answered = fingerDown || (swallowClick && Date.now() - liftedAt < TOUCH_CLICK_MS);
+    swallowClick = false;
+    if (!answered) pressPart(part);
+  });
+
+  /** The learner pressed (or held) this part: right, or where to look. */
+  function pressPart(part: HTMLElement) {
     const current = data!.tasks[task];
     if (!current) return; // finished: the screen just sits there
     const id = part.dataset.part ?? '';
@@ -385,7 +412,10 @@ function setUp(root: HTMLElement) {
       return;
     }
     if (current.target.includes(id)) {
-      if (screen!.querySelector(`[data-try-item="${CSS.escape(id)}"]`)) picked = id;
+      // What the part brings up next: the part itself (a result, an app, a message), or what it
+      // names (the check mark keeps the photo: data-picks="photo").
+      const pick = part.dataset.picks ?? id;
+      if (screen!.querySelector(`[data-try-item="${CSS.escape(pick)}"]`)) picked = pick;
       if (switches.get(part) !== undefined) {
         const flipped = switches.get(part) === 'true' ? 'false' : 'true';
         for (const p of parts()) if (p.dataset.part === id) switches.set(p, flipped);
@@ -394,6 +424,51 @@ function setUp(root: HTMLElement) {
     } else {
       sayWhy(current.wrong.includes(id) ? `wrong-${task}-${id}` : `again-${task}`, part);
     }
+  }
+
+  /**
+   * Press and hold with a finger: the part counts once the finger has stayed on it HOLD_MS (the
+   * menu of a phone opens then too); a finger lifted sooner from the part to hold says to hold it
+   * longer, from another part says where to look, as a press does. A finger that moves away (the
+   * page scrolls) is no press at all. The phone's own menu for a held button stays shut.
+   */
+  const letGo = () => {
+    if (!held) return;
+    window.clearTimeout(held.timer);
+    held.part.classList.remove('is-pressed');
+    const part = held.part;
+    held = undefined;
+    return part;
+  };
+  screen.addEventListener('pointerdown', (event) => {
+    swallowClick = false; // a new press: its click is its own
+    const part = (event.target as Element).closest<HTMLElement>('[data-part]');
+    if (event.pointerType === 'mouse' || !part || !data!.tasks[task]?.hold) return;
+    letGo();
+    fingerDown = true;
+    part.classList.add('is-pressed');
+    const timer = window.setTimeout(() => {
+      if (letGo()) pressPart(part);
+    }, HOLD_MS);
+    held = { part, timer };
+  });
+  screen.addEventListener('pointerup', () => {
+    if (!fingerDown) return;
+    fingerDown = false;
+    liftedAt = Date.now();
+    swallowClick = true;
+    const part = letGo();
+    if (!part) return; // it counted already, while the finger was on it
+    const current = data!.tasks[task];
+    if (current?.do === 'tap' && current.target.includes(part.dataset.part ?? '')) sayWhy(`hold-${task}`, part);
+    else pressPart(part);
+  });
+  screen.addEventListener('pointercancel', () => {
+    fingerDown = false;
+    letGo();
+  });
+  screen.addEventListener('contextmenu', (event) => {
+    if (data!.tasks[task]?.hold && (event.target as Element).closest('[data-part]')) event.preventDefault();
   });
 
   input.addEventListener('input', () => {
@@ -472,6 +547,10 @@ function setUp(root: HTMLElement) {
 
 /** px kept between what is brought into view and the edges of the room (the keys, the top). */
 const AIR = 8;
+/** How long a finger stays on a part to hold before it counts (a phone opens its menu after about as long). */
+const HOLD_MS = 500;
+/** A click this soon after a finger on a part to hold is that finger's, already answered. */
+const TOUCH_CLICK_MS = 1000;
 /** The phone's one column (player.css): the practice comes after the step's head, the keys at the foot. */
 const ONE_COLUMN = '(max-width: 61.99em)';
 

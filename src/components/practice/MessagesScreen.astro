@@ -1,0 +1,277 @@
+---
+/**
+ * Look-alike screen "messages": a chat in a messages app (src/lib/practice.ts › messagesWords), for
+ * the first basics (docs/CURRICULUM.md): type into the box and send, hold a message to copy it,
+ * hold the box to paste, take a photo with the camera key beside the box and send it. Every word
+ * comes from practice.yaml; the keys without words (send, camera, the round key, the check mark)
+ * have their names from locales/<lang>.json, as the browser's keys do.
+ *
+ * States: chat, menu (the message held and its menu), paste (the bubble over the box held),
+ * pasted (the copied message in the box), camera, check (the photo and its check mark), chosen
+ * (the photo over the box), sent (the last message: what was typed, pasted or photographed).
+ * The one shown of several items (`data-try-item`) is the part pressed last (src/scripts/try-it.ts).
+ */
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import Camera from '@lucide/astro/icons/camera';
+import Check from '@lucide/astro/icons/check';
+import Copy from '@lucide/astro/icons/copy';
+import RefreshCw from '@lucide/astro/icons/refresh-cw';
+import SendHorizontal from '@lucide/astro/icons/send-horizontal';
+import X from '@lucide/astro/icons/x';
+import PhoneFrame from './PhoneFrame.astro';
+import PracticeIcon from './PracticeIcon.astro';
+import type { makeT } from '../../lib/i18n';
+import type { TryIt } from '../../lib/practice';
+
+interface Props {
+  tryIt: Extract<TryIt, { screen: 'messages' }>;
+  t: ReturnType<typeof makeT>;
+  w: (text: string) => string;
+  labelLang?: string;
+}
+const { tryIt, t, w, labelLang } = Astro.props;
+const words = tryIt.words;
+const photo = words.photo;
+---
+{/* Each state is drawn whole (the top of the chat: Back drawn only, a round picture, the name); only what a task can press is a button. */}
+<PhoneFrame>
+  <div class="try-state try-chat" data-try-state="chat">
+    <div class="try-chat-head">
+      <span class="try-icon-key"><ArrowLeft class="icon icon-dir" /></span>
+      <span class="try-chat-face" aria-hidden="true"></span>
+      <p class="try-chat-name">{w(words.title)}</p>
+    </div>
+    <ul class="try-bubbles">
+      {
+        words.messages.map((m) => (
+          <li class:list={['try-bubble-row', { 'is-mine': m.mine }]}>
+            <button type="button" class="try-part try-bubble" data-part={m.id}>
+              {w(m.text)}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="try-compose">
+      <button type="button" class="try-part try-field try-box" data-part="box">
+        <span class="visually-hidden" lang={labelLang}>{t('practice.parts.box')}: </span>
+        <span class="try-placeholder" data-placeholder-of="box">{w(words.placeholder)}</span>
+        <span class="try-mirror" data-mirror="box"></span><span class="try-caret" aria-hidden="true"></span>
+      </button>
+      {
+        photo && (
+          <button type="button" class="try-part try-icon-key" data-part="camera" aria-label={t('practice.parts.camera')} lang={labelLang}>
+            <Camera class="icon" />
+          </button>
+        )
+      }
+      <button type="button" class="try-part try-icon-key try-send" data-part="send" aria-label={t('practice.parts.send')} lang={labelLang}>
+        <SendHorizontal class="icon icon-dir" />
+      </button>
+    </div>
+  </div>
+
+  {
+    words.copy && (
+      <div class="try-state try-chat is-held" data-try-state="menu" hidden>
+        {words.messages.map((m, i) => (
+          <div class:list={['try-item', 'try-held', { 'is-mine': m.mine }]} data-try-item={m.id} hidden={i > 0}>
+            <p class="try-bubble is-selected">{w(m.text)}</p>
+            <ul class="try-menu">
+              <li>
+                <button type="button" class="try-part try-menu-row" data-part="copy">
+                  <span class="try-row-name">{w(words.copy!)}</span>
+                  <Copy class="icon" />
+                </button>
+              </li>
+            </ul>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    words.paste && (
+      <div class="try-state try-chat" data-try-state="paste" hidden>
+        <div class="try-chat-head">
+          <span class="try-icon-key">
+            <ArrowLeft class="icon icon-dir" />
+          </span>
+          <span class="try-chat-face" aria-hidden="true" />
+          <p class="try-chat-name">{w(words.title)}</p>
+        </div>
+        <ul class="try-bubbles">
+          {words.messages.map((m) => (
+            <li class:list={['try-bubble-row', { 'is-mine': m.mine }]}>
+              <p class="try-bubble">{w(m.text)}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="try-paste-row">
+          <button type="button" class="try-part try-paste" data-part="paste">
+            {w(words.paste)}
+          </button>
+        </p>
+        <div class="try-compose">
+          <span class="try-field try-box is-typing">
+            <span class="try-caret" aria-hidden="true" />
+          </span>
+          <span class="try-icon-key try-send">
+            <SendHorizontal class="icon icon-dir" />
+          </span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    words.paste && (
+      <div class="try-state try-chat" data-try-state="pasted" hidden>
+        <div class="try-chat-head">
+          <span class="try-icon-key">
+            <ArrowLeft class="icon icon-dir" />
+          </span>
+          <span class="try-chat-face" aria-hidden="true" />
+          <p class="try-chat-name">{w(words.title)}</p>
+        </div>
+        <ul class="try-bubbles">
+          {words.messages.map((m) => (
+            <li class:list={['try-bubble-row', { 'is-mine': m.mine }]}>
+              <p class="try-bubble">{w(m.text)}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="try-compose">
+          <button type="button" class="try-part try-field try-box" data-part="box">
+            <span class="visually-hidden" lang={labelLang}>
+              {t('practice.parts.box')}:{' '}
+            </span>
+            {words.messages.map((m, i) => (
+              <span class="try-item" data-try-item={m.id} hidden={i > 0}>
+                {w(m.text)}
+              </span>
+            ))}
+          </button>
+          <button type="button" class="try-part try-icon-key try-send" data-part="send" aria-label={t('practice.parts.send')} lang={labelLang}>
+            <SendHorizontal class="icon icon-dir" />
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    photo && (
+      <div class="try-state try-camera" data-try-state="camera" hidden>
+        <div class="try-viewfinder">
+          <span class="try-photo" role="img" aria-label={w(photo.name)}>
+            <PracticeIcon name={photo.icon} />
+          </span>
+        </div>
+        <div class="try-camera-keys">
+          <span class="try-thumb" aria-hidden="true" />
+          <button type="button" class="try-part try-shutter" data-part="shutter" aria-label={t('practice.parts.shutter')} lang={labelLang}>
+            <span aria-hidden="true" />
+          </button>
+          <span class="try-icon-key">
+            <RefreshCw class="icon" />
+          </span>
+        </div>
+      </div>
+    )
+  }
+
+  {
+    photo && (
+      <div class="try-state try-camera" data-try-state="check" hidden>
+        <div class="try-viewfinder">
+          <span class="try-photo" role="img" aria-label={w(photo.name)}>
+            <PracticeIcon name={photo.icon} />
+          </span>
+        </div>
+        <div class="try-camera-keys">
+          <span class="try-icon-key">
+            <X class="icon" />
+          </span>
+          <button type="button" class="try-part try-use" data-part="use" data-picks="photo" aria-label={t('practice.parts.use')} lang={labelLang}>
+            <Check class="icon" />
+          </button>
+          <span class="try-icon-key" />
+        </div>
+      </div>
+    )
+  }
+
+  {
+    photo && (
+      <div class="try-state try-chat" data-try-state="chosen" hidden>
+        <div class="try-chat-head">
+          <span class="try-icon-key">
+            <ArrowLeft class="icon icon-dir" />
+          </span>
+          <span class="try-chat-face" aria-hidden="true" />
+          <p class="try-chat-name">{w(words.title)}</p>
+        </div>
+        <ul class="try-bubbles">
+          {words.messages.map((m) => (
+            <li class:list={['try-bubble-row', { 'is-mine': m.mine }]}>
+              <p class="try-bubble">{w(m.text)}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="try-compose">
+          <span class="try-field try-box is-photo">
+            <span class="try-photo is-small" role="img" aria-label={w(photo.name)}>
+              <PracticeIcon name={photo.icon} />
+            </span>
+          </span>
+          <button type="button" class="try-part try-icon-key try-send" data-part="send" aria-label={t('practice.parts.send')} lang={labelLang}>
+            <SendHorizontal class="icon icon-dir" />
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  <div class="try-state try-chat" data-try-state="sent" hidden>
+    <div class="try-chat-head">
+      <span class="try-icon-key"><ArrowLeft class="icon icon-dir" /></span>
+      <span class="try-chat-face" aria-hidden="true"></span>
+      <p class="try-chat-name">{w(words.title)}</p>
+    </div>
+    <ul class="try-bubbles">
+      {
+        words.messages.map((m) => (
+          <li class:list={['try-bubble-row', { 'is-mine': m.mine }]}>
+            <p class="try-bubble">{w(m.text)}</p>
+          </li>
+        ))
+      }
+      <li class="try-bubble-row is-mine">
+        {/* What was sent: the words typed (no part pressed to pick something), a copied message, or the photo. */}
+        <p class="try-item try-bubble is-new" data-try-item=""><span class="try-mirror" data-mirror="box"></span></p>
+        {
+          words.messages.map((m) => (
+            <p class="try-item try-bubble is-new" data-try-item={m.id} hidden>
+              {w(m.text)}
+            </p>
+          ))
+        }
+        {
+          photo && (
+            <p class="try-item try-bubble is-new is-photo" data-try-item="photo" hidden>
+              <span class="try-photo" role="img" aria-label={w(photo.name)}>
+                <PracticeIcon name={photo.icon} />
+              </span>
+            </p>
+          )
+        }
+      </li>
+    </ul>
+    <div class="try-compose">
+      <span class="try-field try-box"><span class="try-placeholder">{w(words.placeholder)}</span></span>
+      <span class="try-icon-key try-send"><SendHorizontal class="icon icon-dir" /></span>
+    </div>
+  </div>
+</PhoneFrame>

@@ -277,7 +277,8 @@
       "search": "paieškos puslapis",
       "app-store": "programėlių parduotuvė",
       "phone-home": "telefono pradžios ekranas",
-      "settings": "nustatymai"
+      "settings": "nustatymai",
+      "messages": "žinučių programėlė"
     },
     "parts": {
       "back": "Atgal",
@@ -286,7 +287,12 @@
       "address": "Adreso eilutė",
       "searchBox": "Paieškos laukelis",
       "on": "Įjungta",
-      "off": "Išjungta"
+      "off": "Išjungta",
+      "box": "Žinutės laukelis",
+      "send": "Siųsti",
+      "camera": "Kamera",
+      "shutter": "Fotografuoti",
+      "use": "Naudoti nuotrauką"
     },
     "taskOf": "Užduotis\u00a0{n} iš\u00a0{total}",
     "typeHere": "Rašykite čia",
@@ -295,6 +301,7 @@
     "right": "Teisingai.",
     "again": "Dar ne čia.",
     "close": "Beveik.",
+    "holdLonger": "Palaikykite pirštą šiek tiek ilgiau, kol atsiras meniu.",
     "hintLabel": "Užuomina:",
     "done": "Praktika baigta.",
     "restart": "Praktikuotis dar kartą",

@@ -277,7 +277,8 @@
       "search": "a search page",
       "app-store": "an app store",
       "phone-home": "a phone's home screen",
-      "settings": "settings"
+      "settings": "settings",
+      "messages": "a messages app"
     },
     "parts": {
       "back": "Back",
@@ -286,7 +287,12 @@
       "address": "Address bar",
       "searchBox": "Search box",
       "on": "On",
-      "off": "Off"
+      "off": "Off",
+      "box": "Message box",
+      "send": "Send",
+      "camera": "Camera",
+      "shutter": "Take the photo",
+      "use": "Use photo"
     },
     "taskOf": "Task\u00a0{n} of\u00a0{total}",
     "typeHere": "Type here",
@@ -295,6 +301,7 @@
     "right": "Right.",
     "again": "Not there yet.",
     "close": "Almost.",
+    "holdLonger": "Keep your finger on it a little longer, until a menu opens.",
     "hintLabel": "Hint:",
     "done": "Practice finished.",
     "restart": "Practise again",

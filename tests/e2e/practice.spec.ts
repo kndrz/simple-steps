@@ -14,6 +14,7 @@ import {
   doRight,
   feedback,
   feedbackText,
+  holdFinger,
   input,
   offView,
   part,
@@ -211,6 +212,8 @@ for (const path of tries) {
       for (const [i, task] of tasks.entries()) {
         if (task.do === 'type') {
           await expect(input(page)).toBeFocused();
+          // Words already in the field (a mistake to fix): deleted letter by letter, as a learner does.
+          for (const _ of task.start ?? '') await page.keyboard.press('Backspace');
           await page.keyboard.type(task.accept[0]!);
           await page.keyboard.press('Enter');
         } else {
@@ -250,7 +253,12 @@ for (const path of tries) {
             await part(page, plain).tap();
             await said(`again-${i}`);
           }
-          await part(page, task.target[0]!).tap();
+          if (task.hold) {
+            // A part to press and hold: a short tap says to hold it longer; held, it counts.
+            await part(page, task.target[0]!).tap();
+            await said(`hold-${i}`);
+            await holdFinger(page, part(page, task.target[0]!));
+          } else await part(page, task.target[0]!).tap();
         } else if (task.do === 'choose') {
           for (const option of await page.locator('[data-try-options]:visible [data-option]:not([data-right])').all()) {
             await option.tap();

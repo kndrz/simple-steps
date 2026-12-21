@@ -1579,6 +1579,7 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
       for (const key of ['right', 'again', 'hint', 'close'] as const) plain(`${at} › ${key}`, task.feedback[key], 'block');
       if (task.do === 'tap') for (const [id, words] of Object.entries(task.wrong ?? {})) plain(`${at} › wrong › ${id}`, words, 'block');
       if (task.do === 'type') for (const a of task.accept) plain(`${at} › accept`, a);
+      if (task.do === 'type') plain(`${at} › start`, task.start || undefined);
       if (task.do === 'choose') for (const o of task.options) plain(`${at} › options`, o.text);
     }
     plain('practice › try › done', t.done.text, 'block');
@@ -1667,6 +1668,11 @@ function screenWords(t: NonNullable<Practice['try']>): [string, string | undefin
         for (const r of p.rows) out.push([`${p.id} › ${r.id}`, r.name], [`${p.id} › ${r.id} › value`, r.value]);
       }
       break;
+    case 'messages':
+      out.push(['title', t.words.title], ['placeholder', t.words.placeholder], ['copy', t.words.copy], ['paste', t.words.paste]);
+      out.push(['photo › name', t.words.photo?.name]);
+      for (const m of t.words.messages) out.push([`${m.id} › text`, m.text]);
+      break;
   }
   return out;
 }
@@ -1690,14 +1696,21 @@ export function practiceShape(practice: Practice | undefined): string {
             )
           : t.screen === 'search'
             ? t.words.results.map((r) => `${r.id}${r.ad ? ':ad' : ''}${r.page ? ':page' : ''}`)
-            : t.words.apps.map((a) => `${a.id}:${a.icon}${'ad' in a && a.ad ? ':ad' : ''}`);
+            : t.screen === 'messages'
+              ? [
+                  ...t.words.messages.map((m) => `${m.id}${m.mine ? ':mine' : ''}`),
+                  ...(t.words.copy ? ['copy'] : []),
+                  ...(t.words.paste ? ['paste'] : []),
+                  ...(t.words.photo ? [`photo:${t.words.photo.icon}`] : []),
+                ]
+              : t.words.apps.map((a) => `${a.id}:${a.icon}${'ad' in a && a.ad ? ':ad' : ''}`);
     parts.push(`try: step ${t.step}, screen ${t.screen} [${items.join(', ')}]`);
     for (const [i, task] of t.tasks.entries()) {
       const what =
         task.do === 'tap'
-          ? `${[task.target].flat().join('|')}${task.wrong ? ` wrong:${Object.keys(task.wrong).sort().join('|')}` : ''}`
+          ? `${[task.target].flat().join('|')}${task.wrong ? ` wrong:${Object.keys(task.wrong).sort().join('|')}` : ''}${task.hold ? ' hold' : ''}`
           : task.do === 'type'
-            ? `${task.target}${task.typos ? '' : ' no typos'}`
+            ? `${task.target}${task.typos ? '' : ' no typos'}${task.start === undefined ? '' : ' +start'}`
             : `${task.options.map((o) => (o.right ? 'right' : 'other')).join(' ')}`;
       parts.push(`task ${i + 1}: ${task.do} ${what}${task.show ? ` on ${task.show}` : ''}${task.feedback.close ? ' +close' : ''}`);
     }

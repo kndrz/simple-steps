@@ -745,7 +745,7 @@ before, so write the step text as if the screen were not there (and never "below
 ```yaml
 try:
   step: 6                       # the step whose page shows the screen
-  screen: search                # browser, search, app-store, phone-home or settings
+  screen: search                # browser, search, app-store, phone-home, settings or messages
   words:                        # every word on the screen (the screen's own list, below)
     address: search.example     # made-up addresses: <something>.example
     placeholder: Search
@@ -798,9 +798,16 @@ The screens, their parts (what a task may name besides the ids in `words:`) and 
 | `app-store` | search-box, open, app ids (their Install key) | search-box | home, results, installing, installed, opened | store, placeholder, install, open, installing, apps (icon, maker, `ad:`) |
 | `phone-home` | app ids | none | home, opened | time, apps (2 to 16, each with an icon) |
 | `settings` | back, row ids (a row with `switch:` flips when it is the right answer) | none | the page ids | `pages:` id, title, rows (icon, value, switch) |
+| `messages` | box, send, message ids; copy, paste (with their words); camera, shutter, use (with `photo:`) | box | chat, menu, paste, pasted, camera, check, chosen, sent | title, placeholder, messages (1 to 4: id, text, `mine:`), copy, paste, photo (icon, name) |
 
 Icons are names from `src/lib/practice.ts` (`PRACTICE_ICONS`): plain shapes, never an app's logo.
 A screen shows the state of the item pressed last (the recipe opened, the app installed).
+
+Two more keys of a task, for the first basics ([curriculum](CURRICULUM.md#first-steps-on-the-device)):
+`hold: true` on a `tap` asks for a finger that stays on the part, as copying on a phone does; a
+short tap there says "keep your finger on it a little longer", and a mouse click or Enter counts
+as it is. `start:` on a `type` task puts words in our field as the task begins, with a mistake to
+fix (`Yes, I am comign`).
 
 - **Practise what the step just taught, in its words.** The same buttons, the same order. One
   screen per lesson, on the step that says "practise here"; then a step "do it for real". It is

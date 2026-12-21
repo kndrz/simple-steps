@@ -19,6 +19,7 @@ import Pointer from '@lucide/astro/icons/pointer';
 import RotateCcw from '@lucide/astro/icons/rotate-ccw';
 import AppStoreScreen from './practice/AppStoreScreen.astro';
 import BrowserScreen from './practice/BrowserScreen.astro';
+import MessagesScreen from './practice/MessagesScreen.astro';
 import PhoneHomeScreen from './practice/PhoneHomeScreen.astro';
 import SearchScreen from './practice/SearchScreen.astro';
 import SettingsScreen from './practice/SettingsScreen.astro';
@@ -50,6 +51,8 @@ const data = {
     accept: task.do === 'type' ? task.accept.map(w) : [],
     typos: task.do === 'type' ? task.typos : true,
     wrong: task.do === 'tap' ? Object.keys(task.wrong ?? {}) : [],
+    hold: task.do === 'tap' && task.hold === true,
+    start: task.do === 'type' && task.start !== undefined ? w(task.start) : undefined,
   })),
   done: { show: tryIt.done.show },
 };
@@ -78,6 +81,7 @@ const data = {
     {tryIt.screen === 'app-store' && <AppStoreScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
     {tryIt.screen === 'phone-home' && <PhoneHomeScreen tryIt={tryIt} w={w} />}
     {tryIt.screen === 'settings' && <SettingsScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
+    {tryIt.screen === 'messages' && <MessagesScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
   </div>
 
   <div class="try-panel" data-try-panel>
@@ -147,6 +151,13 @@ const data = {
               <strong lang={labelLang}>{t('practice.hintLabel')}</strong> <span lang={lesson.lang} set:html={md(task.feedback.hint)} />
             </span>
           </p>
+          {task.do === 'tap' && task.hold && (
+            <p class="try-says is-again" data-text={`hold-${i}`}>
+              <span>
+                <strong lang={labelLang}>{t('practice.again')}</strong> <span lang={labelLang}>{t('practice.holdLonger')}</span>
+              </span>
+            </p>
+          )}
           {task.feedback.close && (
             <p class="try-says is-again" data-text={`close-${i}`}>
               <span>

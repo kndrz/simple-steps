@@ -14,6 +14,10 @@ export interface TaskData {
   accept: string[];
   typos: boolean;
   wrong: string[];
+  /** Press and hold: a finger must stay on the part (a mouse click and Enter count as they are). */
+  hold?: boolean;
+  /** What our field holds as the task starts (words with a mistake to fix). */
+  start?: string;
 }
 
 /** Step pages of this site with a "Try it" screen, and lesson pages with "Check yourself" questions. */
@@ -61,6 +65,22 @@ export async function wrongParts(page: Page, task: TaskData): Promise<string[]> 
     .locator('[data-try-screen] [data-part]:visible')
     .evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.part ?? ''));
   return [...new Set(ids)].filter((id) => !task.target.includes(id));
+}
+
+/**
+ * A finger held on a part (a real touch, the way a phone gets it: touch and pointer events, no
+ * mouse), for `ms` before it lifts; a press and hold, or a short tap with a small `ms`.
+ */
+export async function holdFinger(page: Page, where: Locator, ms = 800) {
+  await where.scrollIntoViewIfNeeded();
+  const box = await where.boundingBox();
+  if (!box) throw new Error('the part to hold is not on view');
+  const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+  await page.waitForTimeout(ms);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await cdp.detach();
 }
 
 /** Do the task right, with the mouse (or a finger). */
