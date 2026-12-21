@@ -61,7 +61,7 @@ check:
       - text: Atveria jau padarytas nuotraukas.
         why: Tai daro mažas paveikslėlis šalia jo.
       - text: Apsuka kamerą į jus.
-        why: Tai daro apvalios rodyklės dešinėje.
+        why: Tai daro rodyklės ratu dešinėje.
   - question: Kurią nuotrauką verta siųsti?
     image:
       src: media/shared/ai/blur-or-sharp.svg
