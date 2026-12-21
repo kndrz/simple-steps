@@ -1,0 +1,35 @@
+# „Pasitikrinkite“ 9 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
+# Verčiant: verskite žodžius; palikite atsakymų tvarką, right: ir paveikslėlių failus.
+check:
+  - question: Užrašuose – 960 eurų. DI parašytame pasiūlyme – 690 eurų. Ką darote?
+    image:
+      src: media/shared/chatgpt/answer.svg
+      alt: „ChatGPT“ puslapis. Viršuje dešinėje – jūsų užrašai, po jais – DI parašytas tekstas. Tekstas apibrėžtas.
+    answers:
+      - text: 'Parašau, ką pataisyti, pavyzdžiui: „Kaina – 960 eurų.“'
+        right: true
+        why: DI parašys naują tekstą. Prieš siųsdami dar kartą patikrinkite kiekvieną skaičių.
+      - text: Siunčiu. Jei kas negerai, klientas pasakys.
+        why: Klientas gali mielai sumokėti 690. Pataisykite prieš siųsdami.
+      - text: Palieku 690. DI gerai skaičiuoja.
+        why: DI gali suklysti sudėdamas, be to, jūsų kainų jis nežino. Galioja jūsų užrašai.
+      - text: Pataisysiu vėliau, sąskaitoje.
+        why: Pasiūlymas – jūsų žodis klientui. Skaičių pataisykite prieš siųsdami.
+  - question: Tekste parašyta [kliento vardas]. Ką darote prieš siųsdami?
+    answers:
+      - text: Į tą vietą įrašau kliento vardą.
+        right: true
+        why: DI vardo nežino, todėl palieka tarpą laužtiniuose skliaustuose. Užpildykite kiekvieną.
+      - text: Siunčiu. Klientas savo vardą žino.
+        why: Žino, bet tarpas skliaustuose atrodo nerūpestingai. Pirma įrašykite vardą.
+      - text: Paprašau DI surasti kliento vardą.
+        why: Jis negali jo žinoti. Vardą ir visa kita, kas [laužtiniuose skliaustuose], įrašykite patys.
+  - question: Klientas prašo sąskaitos. DI gali parašyti jos tekstą. Kas pasakys, kas joje privaloma?
+    answers:
+      - text: Buhalteris arba mokesčių inspekcija.
+        right: true
+        why: Sąskaitoje yra privalomų dalykų. Jie priklauso nuo to, kaip įforminta jūsų veikla.
+      - text: DI. Jis žino visas taisykles.
+        why: Žodžius jis parašo gerai, bet taisyklės priklauso nuo jūsų veiklos. Klauskite buhalterio arba mokesčių inspekcijos.
+      - text: Klientas, kuris jos prašo.
+        why: Klientas žino, ką užsakė, bet ne sąskaitų taisykles. Klauskite buhalterio arba mokesčių inspekcijos.
