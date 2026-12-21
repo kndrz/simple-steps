@@ -636,6 +636,25 @@ describe('lesson checks of practice.yaml', () => {
     expect(issues(store({ copy: 'Look at its maker.' })).filter((i) => i.level === 'error')).toEqual([]);
   });
 
+  it('a question picture never shows the verdict: a green tick or a red cross badge is an error', () => {
+    const withImage = (svg: string) => {
+      const q = practice().check[0]!;
+      const p = parsed(practice({ check: [{ ...q, image: { src: 'media/shared/q.svg', alt: 'A list' } }, practice().check[1]] }));
+      return checkLesson(
+        { lang: 'en', folder: '01-x', lesson: lesson(), body: '', practice: p },
+        { ...ctx, read: (path) => (path === 'media/shared/q.svg' ? svg : ctx.read(path)) },
+      ).filter((i) => i.rule === 'practice' && i.level === 'error');
+    };
+    const tick = '<circle cx="9" cy="9" r="30" fill="#218358" stroke="#21201c"/><path d="M1 2l3 3" stroke="#fdfdfc"/>';
+    const cross = '<circle cx="9" cy="9" r="30" class="f-red" fill="#ce2c31"/>\n<path d="M1 2l3 3" class="s-mark" stroke="#fdfdfc"/>';
+    expect(withImage(`<svg>${tick}</svg>`)).toMatchObject([{ where: 'practice › check › question 1 › image' }]);
+    expect(withImage(`<svg>${cross}</svg>`)).toMatchObject([{ where: 'practice › check › question 1 › image' }]);
+    // Numbers, rings, and a green dot without a sign (a stone, a call key) are fine.
+    const fine =
+      '<circle cx="9" cy="9" r="30" fill="#ffc53d"/><text>1</text><circle r="14" fill="#218358"/><circle r="46" fill="#ce2c31"/><g><path stroke="#fdfdfc"/></g>';
+    expect(withImage(`<svg>${fine}</svg>`)).toEqual([]);
+  });
+
   it('every lesson has questions: none is a warning that names the lesson, a reminder in a draft', () => {
     const none = parsed({ try: practice().try });
     const warn = (p: Practice | undefined, l = lesson()) =>

@@ -17,7 +17,7 @@ import {
   openProblems,
   stepForWay,
 } from './open-link.ts';
-import { aboutOtherApps, checkPicture } from './picture-checks.ts';
+import { aboutOtherApps, checkPicture, verdictMarks } from './picture-checks.ts';
 import { type Practice, traps } from './practice.ts';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
 
@@ -903,7 +903,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkOneWarning(lesson, add);
   const places = ctx.positionWords?.(lang);
   if (places) checkPositions(lesson, practice, places, add);
-  if (practice) checkPractice(lesson, practice, { media, text, add, goesOut });
+  if (practice) checkPractice(lesson, practice, { media, text, add, goesOut, read: ctx.read });
   // Every lesson ends with a few questions (decision 010): retrieval practice is what makes it stay.
   if (!practice?.check?.length) {
     add(
@@ -1512,6 +1512,8 @@ interface Checks {
   text(where: string, value: string | undefined, kind?: 'block' | 'inline'): void;
   /** Rule open on a text beyond a step's own (checkOpenText). */
   goesOut(where: string, value: string | undefined): void;
+  /** Text of a file under public/ (CheckContext.read). */
+  read(publicPath: string): string | undefined;
   add: Add;
 }
 
@@ -1524,7 +1526,7 @@ export const CHECK_QUESTIONS = { min: 2, max: 3 };
  * it, the words are as plain as the lesson's (and hold no links: a practice screen never leads
  * anywhere), and the pictures of the questions follow the rules of step pictures.
  */
-function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOut, add }: Checks) {
+function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOut, read, add }: Checks) {
   const t = practice.try;
   if (t) {
     const host = lesson.steps[t.step - 1];
@@ -1612,6 +1614,16 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
       continue;
     }
     media(`${at} › image`, q.image.src);
+    // A tick or a cross on the picture answers the question before the learner does.
+    const marks = q.image.src.endsWith('.svg') ? verdictMarks(read(q.image.src) ?? '') : 0;
+    if (marks) {
+      add(
+        'error',
+        'practice',
+        `${at} › image`,
+        `public/${q.image.src} shows ${marks === 1 ? 'a green tick or a red cross' : `${marks} green ticks or red crosses`}: on a question it gives the answer away. Use a picture without them (numbers and rings are fine), or none (docs/LESSONS.md#try-it-and-check-yourself)`,
+      );
+    }
     text(`${at} › image alt`, q.image.alt);
     if (q.image.alt.length > READABILITY.altChars) {
       add('warning', 'alt', `${at} › image`, `alt text has ${q.image.alt.length} characters (aim for ≤ ${READABILITY.altChars})`);
