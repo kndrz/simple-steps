@@ -39,3 +39,39 @@ try:
   done:
     text: 'Now do it for real: turn your bank card over and type the bank''s phone number in **Phone**. Save it as **My bank**.'
     show: opened
+
+# "Check yourself" (same page of docs/LESSONS.md). Translating: keep the order of the answers, right:
+# and the picture file. The sum of question 1 is the one in step 2 of your lesson.
+check:
+  - question: A message you did not expect says your parcel is stopped. It asks you to pay 1.99 within 24 hours, by a link. What do you do?
+    image:
+      src: media/shared/safety/scam-signs.svg
+      alt: 'Three signs: 1, a clock (they hurry you); 2, a warning triangle (they scare or tempt you); 3, a card and a password (they ask for your details).'
+    answers:
+      - text: Leave the link. Check in the delivery company's own app or website.
+        right: true
+        why: It hurries you and asks you to press a link. Those are two of the three signs.
+      - text: Press the link and pay. It is only 1.99.
+        why: The small sum is bait. The fake website wants your card details.
+      - text: Press the link, only to look.
+        why: The link opens a fake website made to look real. Leave it.
+  - question: Someone calls “from your bank”. Money is leaving your account, they say, and they need a code to stop it. What do you do?
+    answers:
+      - text: End the call. Then call the number saved as “My bank”.
+        right: true
+        why: Real banks never ask for codes. The number you saved really is your bank's.
+      - text: Tell them the code. The money is at stake.
+        why: The code lets them take the money. A bank never asks for it.
+      - text: Look at the number on the screen. If it is the bank's, go on.
+        why: Scammers can fake your bank's number, even the name you saved for it. End the call.
+      - text: Move the money to the “safe account” they give.
+        why: There is no safe account. It belongs to the scammers. End the call.
+  - question: An unknown number writes “Mum, my phone is broken, I need money fast”. What do you do first?
+    answers:
+      - text: Call my child on the number I have always used.
+        right: true
+        why: Most often your child answers and knows nothing about it.
+      - text: Send the money. It is urgent.
+        why: Hurry is the main sign of a scam. Call your child first.
+      - text: Reply and ask what happened.
+        why: The scammer has an answer ready. Call the number you know instead.
