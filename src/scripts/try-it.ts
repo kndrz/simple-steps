@@ -172,12 +172,17 @@ function setUp(root: HTMLElement) {
     if (!target || !page) return;
     const frame = frameToo ? page.closest<HTMLElement>('.try-window, .try-phone') : null;
     for (const box of frame ? [page, frame] : [page]) {
+      // Measured as cut: the dashed line on top (practice.css) pushes the parts down; measured
+      // before it, the part would end that much under the page's bottom edge.
+      box.classList.add('is-cut');
       const part = target.getBoundingClientRect();
       const edge = box.getBoundingClientRect();
       const inner = edge.top + box.clientTop; // under its border
       const by = Math.ceil(Math.min(part.bottom - bottom, part.top - inner - AIR));
-      if (by < 1) continue;
-      box.classList.add('is-cut');
+      if (by < 1) {
+        box.classList.remove('is-cut');
+        continue;
+      }
       box.style.setProperty('max-height', `${Math.floor(edge.height - by)}px`);
       box.scrollTop = by;
     }
