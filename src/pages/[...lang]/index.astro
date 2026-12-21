@@ -1,8 +1,11 @@
 ---
 /**
  * Home: one giant key, what stays private, and every lesson one press away, level by level in the
- * walking order of the site. New visitors get "Start here"; someone who already began gets
- * "Continue where you stopped" (filled in the browser from the progress on the device).
+ * walking order of the site. New visitors get "Start here: try it", straight into a practice task
+ * (step 1 of the lesson site.config.yaml › start.first names, src/lib/start.ts): a first right
+ * answer within a minute, before any reading. Someone who already began gets "Continue where you
+ * stopped" (filled in the browser from the progress on the device). The start question, "What do
+ * you want to do?", is a plain link among the ways into the lessons.
  * Above the title, a short link to the lesson `featured:` in site.config.yaml names, for visitors
  * who came for it (lesson 5, a first question to AI): on the first screen of every phone.
  */
@@ -11,6 +14,7 @@ import BookOpen from '@lucide/astro/icons/book-open';
 import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
 import Check from '@lucide/astro/icons/check';
 import Info from '@lucide/astro/icons/info';
+import ListChecks from '@lucide/astro/icons/list-checks';
 import Signpost from '@lucide/astro/icons/signpost';
 import Users from '@lucide/astro/icons/users';
 import Base from '../../layouts/Base.astro';
@@ -18,12 +22,13 @@ import GroupIcon from '../../components/GroupIcon.astro';
 import LearnerPictures from '../../components/LearnerPictures.astro';
 import WhoTiles from '../../components/WhoTiles.astro';
 import { loadConfig } from '../../lib/config';
-import { fill, groupsFor, lessonLevelsFor, lessonsFor, whereFor } from '../../lib/content';
+import { fill, groupsFor, lessonLevelsFor, lessonsFor, startLessonsFor, whereFor } from '../../lib/content';
 import { makeT } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
 import { variantsOf } from '../../lib/progress/devices';
 import { ticksOf } from '../../lib/schema';
 import { jsonForScript } from '../../lib/safe-json';
+import { firstTry, hasStartQuestion } from '../../lib/start';
 import { langOf, localeHref } from '../../lib/urls';
 
 export const getStaticPaths = localePaths;
@@ -40,8 +45,15 @@ const where = (await whereFor(lang)).questions.length > 0;
 const featured = config.featured ? lessons.find((l) => l.slug === config.featured) : undefined;
 const featuredIcon = featured && (await groupsFor(lang)).groups.find((g) => g.id === featured.data.group)?.icon;
 const lessonsHref = localeHref(lang, 'lessons');
-// With a start question configured, "Start here" asks it; otherwise it opens the first lesson.
-const startHref = config.start ? localeHref(lang, 'start') : first ? localeHref(lang, 'lessons', first.slug) : lessonsHref;
+// "Start here" opens a practice at once (step 1 of the first try); without one, the start question
+// when there is one, else the first lesson.
+const question = hasStartQuestion(config.start);
+const tryFirst = firstTry(config.start, await startLessonsFor(lang), lang)?.localized;
+const firstHref = first ? localeHref(lang, 'lessons', first.slug) : lessonsHref;
+const startHref = tryFirst ? localeHref(lang, 'lessons', tryFirst.slug, 1) : question ? localeHref(lang, 'start') : firstHref;
+// The hint under the key says what it opens: "Your first task: <title>", the lesson's title marked
+// when it is in another language (a lesson not translated yet).
+const [tryBefore, tryAfter] = t('home.tryHint', { title: '\u0000' }).split('\u0000');
 const data = jsonForScript(
   lessons.map((l) => ({
     id: l.slug,
@@ -96,10 +108,22 @@ const data = jsonForScript(
           data-next={t('home.nextLesson')}
           data-all={t('home.allLessons')}
           data-all-hint={t('player.allDone')}
-          data-more-hint={t('home.moreSoon')}>{t('home.start')}</a
+          data-more-hint={t('home.moreSoon')}>{tryFirst ? t('home.startTry') : t('home.start')}</a
         >
       </p>
-      <p class="hint" data-start-hint>{config.start ? t('home.startHint') : first ? fill(first.data.title, first.lang, first.source) : ''}</p>
+      <p class="hint" data-start-hint>
+        {
+          tryFirst ? (
+            <>{tryBefore}<span lang={tryFirst.fallback ? tryFirst.lang : undefined}>{fill(tryFirst.data.title, tryFirst.lang, tryFirst.source)}</span>{tryAfter}</>
+          ) : question ? (
+            t('home.startHint')
+          ) : first ? (
+            fill(first.data.title, first.lang, first.source)
+          ) : (
+            ''
+          )
+        }
+      </p>
     </div>
 
     <!-- What stays private: said once, here, next to the first thing to press. -->
@@ -133,20 +157,31 @@ const data = jsonForScript(
           }
         </div>
         <!-- The ways into the lessons in one row: the key to the whole list, then the two other
-             ways to choose (tests/e2e/look.spec.ts). -->
+             ways to choose (tests/e2e/look.spec.ts). The start question "What do you want to do?"
+             stands where "Where do I start?" would: it links that walk for anyone not sure, and
+             two links that both ask where to begin read as one too many. -->
         <div class="home-ways">
           <p class="home-all" data-all-row>
             <a class="button button-secondary" href={lessonsHref}><BookOpen class="icon" />{t('home.allLessons')}</a>
           </p>
           <ul class="link-list">
             {
-              where && (
+              question ? (
                 <li>
-                  <a class="icon-link" href={localeHref(lang, 'where')} data-where-link>
-                    <Signpost class="icon" />
-                    {t('where.title')}
+                  <a class="icon-link" href={localeHref(lang, 'start')} data-start-question>
+                    <ListChecks class="icon" />
+                    {t('start.title')}
                   </a>
                 </li>
+              ) : (
+                where && (
+                  <li>
+                    <a class="icon-link" href={localeHref(lang, 'where')} data-where-link>
+                      <Signpost class="icon" />
+                      {t('where.title')}
+                    </a>
+                  </li>
+                )
               )
             }
             <li>
@@ -161,7 +196,7 @@ const data = jsonForScript(
       <!-- For some visitors only: each with its icon, like the links above, apart from the lessons. -->
       <ul class="link-list home-also">
         {
-          first && config.start && (
+          first && startHref !== firstHref && (
             <li>
               <a class="icon-link" href={localeHref(lang, 'lessons', first.slug)}>
                 <Info class="icon" />

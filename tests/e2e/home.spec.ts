@@ -1,12 +1,19 @@
 /** Home, the start question, the lessons list, a lesson's short version and "Who is learning?". Levels and topics: levels.spec.ts. */
 import { expect, test } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { builtPages, config, draftLesson, guide, guideUrl, lang, root, storedProgress, switchedOffLessons, t } from './helpers';
+
+const homeHtml = () => readFileSync('dist/index.html', 'utf8');
+/** The lesson "Start here" opens at step 1, a practice to try at once (src/lib/start.ts), if any. */
+const firstTry = () => homeHtml().match(/href="[^"]*\/lessons\/([^/"]+)\/1\/"[^>]*\sdata-start\b/)?.[1];
+/** The words of "Start here" for a newcomer: "Start here: try it" when it opens a practice. */
+const startWords = () => (firstTry() ? t('home.startTry') : t('home.start'));
+const question = existsSync('dist/start/index.html');
 
 test('home: one big "Start here" key, seen without scrolling', async ({ page }) => {
   await page.goto(``);
   await expect(page.locator('html')).toHaveAttribute('lang', lang);
-  const start = page.getByRole('link', { name: t('home.start'), exact: true });
+  const start = page.getByRole('link', { name: startWords(), exact: true });
   await expect(start).toBeInViewport({ ratio: 1 });
   await expect(page.locator('.button-giant')).toHaveCount(1);
   expect((await start.boundingBox())!.height).toBeGreaterThanOrEqual(80);
@@ -36,33 +43,67 @@ test('home: says what stays private, and every lesson is one press away', async 
   await expect(page).toHaveURL(new RegExp(`${root}lessons/$`));
 });
 
-test('start: "Do you have an email?" sends each answer to its lesson', async ({ page }) => {
-  await page.goto(``);
-  await page.getByRole('link', { name: t('home.start'), exact: true }).click();
-  if (!config.start) {
-    // A site without the start question goes straight to its first lesson.
-    await expect(page).toHaveURL(/\/lessons\/[^/]+\/$/);
-    return;
-  }
-  await expect(page).toHaveURL(new RegExp(`${root}start/$`));
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('start.title'));
-  await expect(page.locator('.choice')).toHaveCount(3);
-  await expect(page.locator('input, textarea, select')).toHaveCount(0); // answers are pressed, never typed
+test.describe('"Start here" without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
 
-  await page.locator('[data-answer="no"]').click();
-  await expect(page).toHaveURL(new RegExp(`/lessons/${config.start.noEmail}/$`));
-  await page.goBack();
-  await page.locator('[data-answer="yes"]').click();
-  await expect(page).toHaveURL(new RegExp(`/lessons/${config.start.hasEmail}/$`));
-  await page.goBack();
-  await page.locator('[data-answer="unsure"]').click();
-  await expect(page).toHaveURL(new RegExp(`/lessons/${config.start.noEmail}/$`));
+  test('opens a practice at once: a plain link to step 1 of a lesson that opens with its Try it, the hint names it', async ({ page }) => {
+    const id = firstTry();
+    test.skip(!id, 'no lesson opens with its practice here: "Start here" opens the question or the first lesson');
+    if (config.start?.first) expect(id).toBe(config.start.first);
+    await page.goto(``);
+    const title = (await page.locator(`[data-home-lesson][href="${config.basePath}lessons/${id}/"]`).textContent())?.trim() ?? '';
+    await expect(page.locator('[data-start-hint]')).toHaveText(t('home.tryHint', { title }));
+    await page.getByRole('link', { name: t('home.startTry'), exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${root}lessons/${id}/1/$`));
+    await expect(page.locator('main [data-try]')).toHaveCount(1);
+  });
 });
 
-test('start: the question can be skipped ("I know this, skip")', async ({ page }) => {
-  test.skip(!config.start, 'this site has no start question');
+test('home: the start question is a plain link among the ways into the lessons, in the place of "Where do I start?"', async ({ page }) => {
+  await page.goto(``);
+  const ways = page.locator('.home-ways');
+  if (!question) {
+    await expect(ways.locator('[data-start-question]')).toHaveCount(0);
+    return;
+  }
+  // One link that asks where to begin: the question links "Where do I start?" for anyone not sure.
+  await expect(ways.locator('[data-where-link]')).toHaveCount(0);
+  await ways.getByRole('link', { name: t('start.title'), exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`${root}start/$`));
+});
+
+test('start: "What do you want to do?": up to four tasks, each a plain key to its lesson, named under it', async ({ page }) => {
+  test.skip(!question, 'this site has no start question');
+  const choices = config.start!.choices!;
   await page.goto(`start/`);
-  await page.getByRole('link', { name: t('start.skip'), exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('start.title'));
+  const keys = page.locator('main .choice');
+  await expect(keys).toHaveCount(choices.length);
+  expect(choices.length).toBeLessThanOrEqual(4);
+  await expect(page.locator('main .button:not(.button-secondary), main .button-giant')).toHaveCount(0); // no amber key: the learner picks
+  await expect(page.locator('input, textarea, select, form')).toHaveCount(0); // pressed, never typed
+  for (const [i, choice] of choices.entries()) {
+    const key = keys.nth(i);
+    await expect(key.locator('.choice-title')).toHaveText(t(`start.choices.${choice.words}`));
+    const title = (await page.request.get(`lessons/${choice.lesson}/`).then((r) => r.text())).match(/<h1[^>]*>([^<]+)</)?.[1]?.trim() ?? '';
+    await expect(key).toContainText(t('start.lesson', { title }));
+    await expect(key).toHaveAttribute('href', `${config.basePath}lessons/${choice.lesson}/`);
+  }
+  // Nothing is stored by asking.
+  expect(await page.evaluate(() => [Object.keys(localStorage), document.cookie])).toEqual([[], '']);
+  await keys.first().click();
+  await expect(page).toHaveURL(new RegExp(`${root}lessons/${choices[0]!.lesson}/$`));
+});
+
+test('start: under the tasks, "Not sure? Answer a few questions" and "See all lessons"', async ({ page }) => {
+  test.skip(!question, 'this site has no start question');
+  await page.goto(`start/`);
+  if (existsSync('dist/where/index.html')) {
+    await page.getByRole('link', { name: t('start.where'), exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${root}where/$`));
+    await page.goBack();
+  }
+  await page.getByRole('link', { name: t('home.allLessons'), exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`${root}lessons/$`));
 });
 
@@ -224,7 +265,7 @@ test('who is learning: add a learner by picture and name, switch, each has own p
   await page.getByRole('button', { name: t('who.save'), exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`${root}$`));
   await expect(page.locator('[data-greeting]')).toContainText('Ona');
-  await expect(page.locator('.button-giant')).toHaveText(t('home.start')); // Ona has not started anything
+  await expect(page.locator('.button-giant')).toHaveText(startWords()); // Ona has not started anything
 
   const { state, lessons } = await storedProgress(page);
   expect(state.profiles).toHaveLength(2);
