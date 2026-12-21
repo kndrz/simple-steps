@@ -181,7 +181,12 @@ idea with nothing to press is the only exception.
 - No shame: home says once that nobody keeps score and that progress stays on the device. It is
   not repeated on every screen; repeating it would sound like there is something to be ashamed of.
 - The short version of a lesson is 3 to 5 lines that are useful on their own: what to do, the
-  exact words to say to AI, and the one thing to be careful about.
+  exact words to say to AI, and the one thing to be careful about, if there is one.
+- **Simple first** (owner, 2026-12-21: "easy lessons, not hyper paranoid doomsday scenario
+  conspiracy theorist hand workshop ... they need to be simple, quick, good easy results"). A lesson
+  gets a good result quickly. Safety only where an action is truly risky, as one calm line, never a
+  step of its own outside the Stay-safe lessons. No busywork: no paper slips, no clean copies, no
+  made-up letters, no checks "just in case" ([LESSONS.md](LESSONS.md#simple-first)).
 - The key to the everyday comparison is called "Explain it simply": what the learner asks for, in
   their own words. Never "for beginners", "for dummies" or "like I'm five". Its lines compare, they
   do not repeat the short version in smaller words.

@@ -900,6 +900,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkMacKeys(lesson, add);
   if (hints) checkFirstVisit(lesson, hints, add);
   checkRecipe(lesson, add, practice?.try?.step);
+  checkOneWarning(lesson, add);
   const places = ctx.positionWords?.(lang);
   if (places) checkPositions(lesson, practice, places, add);
   if (practice) checkPractice(lesson, practice, { media, text, add, goesOut });
@@ -1397,6 +1398,33 @@ function checkFirstVisit(lesson: Lesson, words: HintWords, add: Add) {
  * a name one rule accepts the other accepts too.
  */
 export const sameKey = (a: string, b: string) => a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
+
+/** The Stay-safe lessons' track: the same id as SAFETY_TRACK in curriculum.ts (no value imports here). */
+const STAY_SAFE_TRACK = 'safe';
+
+/**
+ * Rule `one-warning` (owner 2026-12-21: "easy lessons, not a hyper paranoid doomsday scenario"):
+ * outside the Stay-safe lessons (track `safe`, or recipe `stay-safe`) a learner meets at most one
+ * `warning:` in a lesson, counted per device (a step for one device, `only:`, counts on that one).
+ * Safety where an action is truly risky is one calm line; anything else goes into the text, a tip,
+ * or out (docs/LESSONS.md#simple-first). An error in a published lesson.
+ */
+function checkOneWarning(lesson: Lesson, add: Add) {
+  if (lesson.group === STAY_SAFE_TRACK || lesson.recipe === 'stay-safe') return;
+  for (const device of lesson.platforms?.length ? lesson.platforms : [undefined]) {
+    const warned = lesson.steps.flatMap((step, i) =>
+      step.warning && (!device || !step.only || step.only.includes(device)) ? [i + 1] : [],
+    );
+    if (warned.length < 2) continue;
+    add(
+      'error',
+      'one-warning',
+      `step ${warned[1]}`,
+      `${warned.length} warnings (steps ${warned.join(', ')}): a lesson outside the Stay-safe lessons keeps at most one, for what is truly risky; say the rest in the text or a tip, or leave it out (docs/LESSONS.md#simple-first)`,
+    );
+    return;
+  }
+}
 
 /**
  * Rule `devices`, a step's versions for a browser (`browsers:`, src/lib/open-link.ts › BROWSER_WAYS):

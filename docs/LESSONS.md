@@ -186,6 +186,27 @@ steps:
   learner finds it, still on, with the ring on it. A drawing whose ringed switch is off fails
   ([CAPTURE.md](CAPTURE.md#drawings-without-words)).
 
+### Simple first
+
+The owner, 2026-12-21, on a step that had learners cover their name and numbers with slips of
+paper before a photo: "Its like easy lessons, not hyper paranoid doomsday scenario conspiracy
+theorist hand workshop. Re-review all information for lessons, they need to be simple, quick, good
+easy results." So every lesson:
+
+- **Gets a good result quickly.** Every step, sentence, tip and warning earns its place: the
+  learner needs it to get the result. Read it as a 45 to 55-year-old who wants it done; what they
+  would skip goes.
+- **Safety only where an action is truly risky**, as one calm line (never tell anyone the SMS code;
+  "There is no need to send AI your passwords or card PINs"). Never a step of its own, never a ritual
+  repeated on every screen. Scams, codes and passwords are taught in the Stay-safe lessons (track
+  `safe`, recipe `stay-safe`).
+- **No busywork.** No paper to cut or write on, no copies to clean, no made-up letters to
+  prepare, no checks "just in case". If a step only makes the learner feel watched, it goes.
+
+`lessons:check` rule `one-warning` (an error): outside the Stay-safe lessons a learner meets at most
+one `warning:` per lesson (counted per device). The reviewers' rubric asks the same question for
+everything else ([LESSON-RUBRIC.md](review/LESSON-RUBRIC.md), point 12).
+
 ### Less to read
 
 A step shows one action. In sight on the page: its title, its picture, its text, its Open key, its
@@ -929,6 +950,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a translation's picture, clip or captions file that is byte for byte its source language's (a stand-in `new-locale` copied: capture it again) | |
 | media outside `media/<lang>/`, `media/shared/`, `third-party/<lang>/` | a picture outside the lesson's own folder |
 | captions that are not WebVTT, a video without a poster | `order` differs between languages |
+| more than one `warning:` a learner meets in a lesson outside the Stay-safe lessons (rule `one-warning`, [simple first](#simple-first)) | |
 | | a drawing of a `read` step that marks nothing: no ring, arrow, number, tick or cross, and no `data-mark="none"` ([CAPTURE.md](CAPTURE.md#drawings-without-words)) |
 | | `reviewed:` is over 6 months old, or a day that has not come yet; a lesson that shows or presses another company's app (a screenshot with `credit:`, a drawing in `media/shared/<app>/`, a control of the site an Open key opens named in bold) without `reviewed:` ([keeping facts fresh](#keeping-facts-fresh)) |
 | a file over the size budget | |

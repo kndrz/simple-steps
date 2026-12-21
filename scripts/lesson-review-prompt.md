@@ -45,6 +45,9 @@ Each step has a kind:
      needs;
    - a word a beginner would not know, a sentence over about 20 words;
    - a talking-down tone: "easy", "don't worry", praise for children, anything about age;
+   - anything I do not need to get the result: ask "Do I need this to get the result? Is anything
+     here fussy, fearful or busywork?" (a step of paper slips or clean copies, a warning I already
+     read, a check "just in case");
    - an idiom or joke that would not survive translation.
 
 ## Answer in this form

@@ -768,6 +768,40 @@ describe('lesson checks', () => {
     ).toEqual([]);
   });
 
+  it('one-warning: outside the Stay-safe lessons a learner meets at most one warning (owner 2026-12-21: simple first)', () => {
+    const found = (l: Lesson) =>
+      run(l)
+        .filter((i) => i.rule === 'one-warning')
+        .map((i) => `${i.level} ${i.where}`);
+    const warned = (patch: Record<string, unknown> = {}, ...on: number[]) => {
+      const base = lesson(patch);
+      return lessonSchema.parse({
+        ...base,
+        steps: base.steps.map((s, i) => (on.includes(i + 1) ? { ...s, warning: 'Never tell anyone the code.' } : s)),
+      });
+    };
+    expect(found(warned({}, 2))).toEqual([]);
+    // Two warnings: the second one is named.
+    expect(found(warned({}, 2, 4))).toEqual(['error step 4']);
+    // The Stay-safe lessons teach dangers: their track or their recipe lets them warn more.
+    expect(found(warned({ group: 'safe' }, 2, 3, 4))).toEqual([]);
+    expect(found(warned({ recipe: 'stay-safe' }, 2, 3))).toEqual([]);
+    // Counted per device: one warning on the Android step and one on the iPhone step is one each.
+    const devices = lessonSchema.parse({
+      ...lesson({ platforms: ['android', 'iphone'] }),
+      steps: [
+        ...lesson().steps.slice(0, 2),
+        { ...lesson().steps[2]!, only: ['android'], warning: 'Careful.' },
+        { ...lesson().steps[2]!, only: ['iphone'], warning: 'Careful.', image: { src: 'media/shared/a.svg', alt: 'x' } },
+        lesson().steps[3]!,
+      ],
+    });
+    expect(found(devices)).toEqual([]);
+    expect(
+      found(lessonSchema.parse({ ...devices, steps: devices.steps.map((s, i) => (i === 0 ? { ...s, warning: 'Also.' } : s)) })),
+    ).toEqual(['error step 3']);
+  });
+
   it("first-visit: a window's other keys follow after + (Google's phone window hides Reject all behind Read more)", () => {
     const words = hintWordsOf({ cookieWindows: 'gemini.google.com = Reject all + Read more' });
     expect(words.cookies).toEqual([{ host: 'gemini.google.com', key: 'Reject all', more: ['Read more'] }]);
