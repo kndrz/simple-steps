@@ -51,3 +51,41 @@ try:
   done:
     text: 'Taip pradedama. Dabar tikrai: paspauskite **Atidaryti gmail.com**, tada **Sukurti paskyrą**.'
     show: name
+
+# „Pasitikrinkite“ (tas pats docs/LESSONS.md skyrius). Verčiant: atsakymų tvarka, right: ir paveikslėlio
+# failas lieka. 2 klausimo varde yra jūsų kalbos raidė, kurios nėra tarp a–z; atsakymuose jis parašytas
+# paprastomis raidėmis, su tarpu ir su brūkšneliu.
+check:
+  - question: „Google“ prašo jau turimo el. pašto adreso ar telefono numerio. Norite naujo „Gmail“ adreso. Ką darote?
+    answers:
+      - text: Nieko nerašau. Po laukeliu paspaudžiu **Neturite el. pašto adreso ar telefono numerio?**
+        right: true
+        why: Taip gausite naują „Gmail“ adresą.
+      - text: Įrašau jau turimą el. pašto adresą.
+        why: Taip naujo „Gmail“ adreso negausite. Laukelį palikite tuščią ir spauskite nuorodą po juo.
+      - text: Įrašau savo telefono numerį.
+        why: Ir taip naujo „Gmail“ adreso negausite. Spauskite nuorodą po laukeliu.
+  - question: Jūsų vardas – Rūta Žemaitė. Apibrėžtame laukelyje sugalvojate savo adresą. Kuris tinka?
+    image:
+      src: third-party/lt/01-email/5.webp
+      alt: „Google“ puslapis „El. pašto adreso kūrimas“. Apibrėžtas laukelis, kuriame įrašytas sugalvotas adresas, į jį rodo rodyklė.
+      credit: Gmail yra Google LLC prekių ženklas.
+    answers:
+      - text: ruta.zemaite
+        right: true
+        why: Paprastos raidės ir taškas tinka. Jei adresas užimtas, pridėkite skaičių.
+      - text: rūta.žemaitė
+        why: Rašykite be lietuviškų raidžių – u vietoj ū, z vietoj ž.
+      - text: ruta zemaite
+        why: Tarpų adrese nebūna. Tarp vardo ir pavardės dėkite tašką.
+      - text: ruta-zemaite
+        why: Tinka tik raidės, skaičiai ir taškai. Vietoj brūkšnelio dėkite tašką.
+  - question: „Google“ atsiuntė jums SMS kodą. Ką su juo darote?
+    answers:
+      - text: Įrašau jį į laukelį „Google“ puslapyje ir paspaudžiu **Kitas**.
+        right: true
+        why: Kodas patikrina, kad tai jūs. Jis įrašomas tik „Google“ puslapyje.
+      - text: Atsakau į SMS žinutę ir joje parašau kodą.
+        why: Kodas įrašomas „Google“ puslapio laukelyje, o ne siunčiamas atgal žinute.
+      - text: Persiunčiu jį draugui, kuris man padeda.
+        why: Kodo niekam nesakykite ir nepersiųskite. Įrašykite jį patys.
