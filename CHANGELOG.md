@@ -8,6 +8,17 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **First steps on the device before any AI (review 2026-12-20, finding 10).** Three new lessons
+  on the Start level, in the topic Your device: 23 Type in a box, 24 Take a photo and send it,
+  25 Copy and paste (Lithuanian and English). Each opens with practice on a copy of a messages app
+  (new `screen: messages`: type and send, hold a message to copy it, hold the box to paste, the
+  camera key), then does the same for real with wordless drawings shared by every language
+  (`media/shared/basics/`). A practice task can ask to press and hold (`hold: true`: a short tap
+  says to hold longer) or start with words to fix (`start:`). The AI lessons that need a basic
+  (5 to 10, 12) name it under "Good to know first"; copying is now taught by lesson 25, not by
+  the AI lessons. The topic Your device now comes after The internet, so "How this website works"
+  stays the first lesson of the first topic. The plan: docs/CURRICULUM.md, "First steps on the
+  device".
 - **A fork's pictures of this website are its own (review 2026-12-20, finding 13).** The pictures
   of this site (lesson 0's tour, lesson 2's login) never show its name or logo: the capture hides
   the header's (`[data-brand]`), so the Spanish fork's tour no longer says "Simple Steps". Where a
