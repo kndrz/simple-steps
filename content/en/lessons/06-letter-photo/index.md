@@ -14,7 +14,7 @@
 # report a scam (police, national cyber security centre) and the phone number.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "1a0c503b5403", practice: "a315dd52bf80"}
+translatedFrom: {lang: lt, source: "c1183efb5c27", practice: "4716c3d892c9"}
 countryChecked: [step 6 tip]
 order: 6
 group: life
