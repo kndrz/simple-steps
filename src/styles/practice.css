@@ -789,6 +789,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  /* Text twice as big on a 360px phone leaves an open key about 160px for a word beside its icon:
+     a longer word (Perskambinu) breaks instead of pushing the page sideways. At normal sizes every
+     word fits its line, so nothing changes there (tests/e2e/check.spec.ts). */
+  overflow-wrap: anywhere;
 }
 /* Laptops: each question like a step, its picture left, the question and its answers right, a thin
    line between questions; half the screen no longer stands empty (tests/e2e/look.spec.ts). Without
