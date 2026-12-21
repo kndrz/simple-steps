@@ -75,6 +75,7 @@ steps:
     image:
       src: media/shared/basics/note-type.svg
       alt: 'Du telefonai su užrašų programėle. 1 – apibrėžtas apvalus pliuso ženklas užrašų sąraše. 2 – naujas užrašas su trimis parašytomis eilutėmis, jos apibrėžtos.'
+      marked: [+]
     tip: Kai kuriose programėlėse vietoj pliuso ženklo yra pieštukas. Parašyti užrašai išsisaugo patys.
   - title: Ištaisykite žodį
     kind: do

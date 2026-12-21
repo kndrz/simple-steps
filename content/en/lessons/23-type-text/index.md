@@ -8,7 +8,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "ab8ed5ef5120", practice: "75aafe4a39f3"}
+translatedFrom: {lang: lt, source: "b23cba3a6519", practice: "75aafe4a39f3"}
 order: 23
 group: device
 title: Type in a box
@@ -77,6 +77,7 @@ steps:
     image:
       src: media/shared/basics/note-type.svg
       alt: 'Two phones with a notes app. 1: the round plus sign in the list of notes, circled. 2: a new note with three typed lines, circled.'
+      marked: [+]
     tip: Some apps show a pencil instead of the plus sign. A note keeps itself; there is nothing to save.
   - title: Fix a word
     kind: do

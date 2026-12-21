@@ -46,6 +46,7 @@ steps:
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsivėrė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
+      marked: [Kopijuoti]
     tip: Kai kurios programėlės vietoj žodžio rodo du lapelius. Kompiuteryje pažymėti tekstą – paspausti ties pirmuoju žodžiu, laikyti mygtuką ir vesti iki paskutinio.
   - title: Įklijuokite į užrašą
     kind: do
@@ -57,6 +58,7 @@ steps:
     image:
       src: media/shared/basics/note-paste.svg
       alt: 'Naujas tuščias užrašas telefone. Pirštas laikomas užraše, virš jo – tamsus burbulas. Dešinėje padidinta: apibrėžta pirmoji burbulo dalis – įklijuoti.'
+      marked: [Įklijuoti]
     tip: Užrašų programėlė „iPhone“ vadinasi „Užrašai“, „Android“ telefone – „Keep“ arba „Samsung Notes“.
   - title: Nukopijuokite tik dalį
     kind: do
@@ -68,6 +70,7 @@ steps:
     image:
       src: media/shared/basics/select-markers.svg
       alt: 'Užrašas telefone. 1 – du mėlyni žymekliai, tarp jų pažymėti du žodžiai. 2 – virš jų tamsus meniu, apibrėžta pirmoji jo dalis – kopijuoti.'
+      marked: [Kopijuoti]
     tip: Nukopijuotą tekstą įklijuokite ten, kur reikia, kaip ir 3 žingsnyje. Telefonas laiko vieną kopiją, kol nukopijuosite ką nors kita.
 ---
 Šito prireiks DI pamokose: ten tekstą kopijuosite į DI programėlę ir atgal.

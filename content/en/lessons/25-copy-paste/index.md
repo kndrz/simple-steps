@@ -7,7 +7,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "4354407998f2", practice: "1a53c45ad725"}
+translatedFrom: {lang: lt, source: "690f4eb23a3c", practice: "1a53c45ad725"}
 order: 25
 group: device
 title: Copy and paste
@@ -47,6 +47,7 @@ steps:
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'A messaging app on a phone. A finger is held on a message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
+      marked: [Copy]
     tip: Some apps show two small sheets instead of the word. To select a text on a computer, press at its first word. Hold the button and move to the last word.
   - title: Paste it into a note
     kind: do
@@ -58,6 +59,7 @@ steps:
     image:
       src: media/shared/basics/note-paste.svg
       alt: 'A new, empty note on a phone. A finger is held in the note, a dark bubble above it. Enlarged on the right: the first part of the bubble, to paste, is circled.'
+      marked: [Paste]
     tip: The notes app is called Notes on an iPhone; on an Android phone, Keep or Samsung Notes.
   - title: Copy only a part
     kind: do
@@ -69,6 +71,7 @@ steps:
     image:
       src: media/shared/basics/select-markers.svg
       alt: 'A note on a phone. 1: two blue markers with two words selected between them. 2: a dark menu above them, its first part, to copy, circled.'
+      marked: [Copy]
     tip: Paste the words where you need them, as in step 3. The phone keeps one copy until you copy something else.
 ---
 The AI lessons need this. There you copy a text into the AI app, and its answer back out.
