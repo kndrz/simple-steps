@@ -5,7 +5,7 @@
  * Every lesson with questions offers them on its end page. tests/e2e/practice.spec.ts covers the
  * first page's look (axe, 48px keys) and that nothing is stored.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
 import { builtPages, config } from './helpers';
 
@@ -100,6 +100,21 @@ for (const { path, lang } of pages) {
     expect(await cutOff(page)).toEqual([]);
   });
 }
+
+test('every built lesson whose practice.yaml has questions has its check page', () => {
+  const built = new Set(builtPages());
+  const missing = builtPages()
+    .filter((p) => /(^|\/)lessons\/[^/]+\/done\/$/.test(p))
+    .filter((done) => {
+      const prefix = done.split('/')[0] ?? '';
+      const lang = config.locales.includes(prefix) ? prefix : (config.defaultLocale as string);
+      const id = /lessons\/([^/]+)\/done\/$/.exec(done)?.[1] ?? '';
+      const file = `content/${lang}/lessons/${id}/practice.yaml`;
+      return existsSync(file) && /^check:/m.test(readFileSync(file, 'utf8'));
+    })
+    .filter((done) => !built.has(done.replace(/done\/$/, 'check/')));
+  expect(missing).toEqual([]);
+});
 
 test("every language shows a lesson's answers in the same order (right and not, place by place)", () => {
   const order = (path: string) =>
