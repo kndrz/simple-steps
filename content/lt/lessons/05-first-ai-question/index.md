@@ -33,7 +33,7 @@ short:
   - Žemiau paspauskite **Atidaryti chatgpt.com** (paskyros nereikia). Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
   - Parašykite klausimą taip, kaip klaustumėte žmogaus. Atsakymas per ilgas ar per sudėtingas? Parašykite „trumpiau“ arba „paaiškink paprastai“.
   - DI kartais klysta, nors kalba užtikrintai. Svarbius dalykus pasitikrinkite.
-  - Niekada nerašykite jam slaptažodžių, kortelės numerių ar asmens kodo.
+  - Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/ai-helper.svg
@@ -55,7 +55,7 @@ steps:
       src: media/shared/chatgpt/cookies.svg
       alt: 'Kompiuterio naršyklė ir telefonas, abiejuose – chatgpt.com. Apačioje langas apie slapukus su dviem mygtukais: apibrėžtas šviesus „Atmesti nebūtinus“, šalia tamsus „Priimti visus“.'
       marked: [Atmesti nebūtinus]
-    tip: '„ChatGPT“ – viena iš dirbtinio intelekto programėlių. **Prisijungti** puslapio viršuje (kompiuteryje ir **Registruotis nemokamai**) skirti paskyrai. Jos nereikia: klausimą rašykite laukelyje per vidurį.'
+    tip: '**Prisijungti** puslapio viršuje (kompiuteryje ir **Registruotis nemokamai**) skirti paskyrai. Jos nereikia: klausimą rašykite laukelyje per vidurį.'
   - title: Parašykite klausimą
     kind: do
     text: |
@@ -67,7 +67,6 @@ steps:
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
-    warning: Niekada nerašykite slaptažodžių, banko kortelės numerio ar asmens kodo.
   - title: Perskaitykite atsakymą
     kind: do
     text: |
@@ -77,7 +76,7 @@ steps:
     image:
       src: media/shared/chatgpt/answer.svg
       alt: „ChatGPT“ puslapis. Viršuje dešinėje – klausimas, po juo – atsakymas. Atsakymas apibrėžtas.
-    warning: DI kartais klysta, nors rašo užtikrintai. Kai tai svarbu – sveikata, pinigai, dokumentai – pasitikrinkite kitur.
+    tip: Kai tai svarbu – sveikata, pinigai, dokumentai – atsakymą pasitikrinkite kitur.
   - title: Paprašykite trumpiau arba paprasčiau
     kind: do
     text: |

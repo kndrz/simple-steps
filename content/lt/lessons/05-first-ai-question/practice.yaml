@@ -54,15 +54,15 @@ check:
         why: DI kartais klysta, nors kalba užtikrintai.
       - text: Darau, ką jis sako. Skamba užtikrintai.
         why: Užtikrintas tonas dar nereiškia, kad atsakymas teisingas.
-  - question: Ką iš šių niekada negalima jam rašyti?
+  - question: Ką iš šių geriau pasilikti sau?
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
     answers:
-      - text: Banko kortelės numerio.
+      - text: Banko kortelės PIN kodą.
         right: true
-        why: Slaptažodžiai, kortelių numeriai ir asmens kodai į pokalbį niekada nerašomi.
-      - text: Klausimo apie kalkes virdulyje.
+        why: Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
+      - text: Klausimą apie kalkes virdulyje.
         why: Kasdieniai klausimai – kaip tik tam jis ir skirtas.
-      - text: Klausimo su rašybos klaidomis.
+      - text: Klausimą su rašybos klaidomis.
         why: Klaidos nesvarbu. DI vis tiek supranta.

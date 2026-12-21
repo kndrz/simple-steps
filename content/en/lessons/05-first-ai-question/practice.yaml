@@ -54,14 +54,14 @@ check:
         why: AI is sometimes wrong and still sounds sure.
       - text: Do what it says. It sounds sure.
         why: Sounding sure is not the same as being right.
-  - question: Which of these must you never type into it?
+  - question: Which of these do you keep to yourself?
     image:
       src: media/shared/chatgpt/send.svg
       alt: The ChatGPT page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
     answers:
-      - text: Your bank card number.
+      - text: Your bank card PIN.
         right: true
-        why: Passwords, card numbers and ID numbers never go into a chat.
+        why: There is no need to send AI your passwords or card PINs.
       - text: A question about limescale in a kettle.
         why: Everyday questions are what it is for.
       - text: A question with spelling mistakes.

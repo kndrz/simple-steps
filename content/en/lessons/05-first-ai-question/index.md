@@ -33,7 +33,7 @@ short:
   - Press **Open chatgpt.com** below (no account needed). A window about cookies opens first? Press **Reject non-essential**.
   - Write your question the way you would ask a person. Answer too long or too complicated? Write “shorter” or “explain it simply”.
   - AI is sometimes wrong and still sounds sure. Check anything that matters.
-  - Never type passwords, card numbers or ID numbers into it.
+  - There is no need to send AI your passwords or card PINs.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/ai-helper.svg
@@ -55,7 +55,7 @@ steps:
       src: media/shared/chatgpt/cookies.svg
       alt: 'A computer browser and a phone, both at chatgpt.com. At the bottom, a window about cookies with two keys: the light one, Reject non-essential, is circled; the dark one is Accept all.'
       marked: [Reject non-essential]
-    tip: 'ChatGPT is one of the AI apps. **Log in** at the top of the page (on a computer, also **Sign up for free**) is for an account. You do not need one: write your question in the field in the middle.'
+    tip: '**Log in** at the top of the page (on a computer, also **Sign up for free**) is for an account. You do not need one: write your question in the field in the middle.'
   - title: Write a question
     kind: do
     text: |
@@ -67,7 +67,6 @@ steps:
     image:
       src: media/shared/chatgpt/send.svg
       alt: The ChatGPT page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
-    warning: Never type passwords, your bank card number or your ID number.
   - title: Read the answer
     kind: do
     text: |
@@ -77,7 +76,7 @@ steps:
     image:
       src: media/shared/chatgpt/answer.svg
       alt: The ChatGPT page. The question is at the top right and, under it, the answer. The answer is circled.
-    warning: AI is sometimes wrong and still writes as if it were sure. When it matters (health, money, documents), check somewhere else.
+    tip: When it matters (health, money, documents), check the answer somewhere else.
   - title: Ask for a shorter or simpler answer
     kind: do
     text: |
