@@ -59,11 +59,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top, with the request typed in the text field. Enlarged on the right: the round send button with the arrow is circled.'
-    tip: |
-      Say who it is for, the occasion and what the person likes (“She likes her garden.”). The more you say, the more personal the message. Secrets are things like illness, debts or family trouble: about other people, general words are enough.
-
-      You can also open your own AI app, as in [the first question lesson](lesson:05-first-ai-question).
-    warning: Do not tell AI other people's secrets.
+    tip: Say who it is for, the occasion and what the person likes (“She likes her garden.”). The more you say, the more personal the message.
   - title: Ask for changes
     kind: do
     text: |
@@ -94,7 +90,7 @@ steps:
 
       On a computer? Open the chat on it, not on your phone. Click in the field, press Ctrl and V together (Mac: Cmd and V).
 
-      Change one sentence or more into your own words. Write your name at the end.
+      Change what you like into your own words. Write your name at the end.
     image:
       src: media/shared/phone/paste.svg
       alt: 'A messaging app on a phone. A finger is held in the empty text field at the bottom. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
@@ -104,7 +100,7 @@ steps:
     kind: do
     away: true
     text: |
-      Before you send the message, read it once more. Delete AI's lines before and after it (“Here is…”). Would you say it this way yourself?
+      Delete AI's lines before and after the message (“Here is…”). Would you say it this way yourself?
 
       If yes, send it.
     image:

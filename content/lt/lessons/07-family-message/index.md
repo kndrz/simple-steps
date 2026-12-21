@@ -57,11 +57,7 @@ steps:
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – parašytas prašymas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
-    tip: |
-      Kuo daugiau pasakysite – kam, kokia proga, ką tas žmogus mėgsta („Ji mėgsta sodą.“) – tuo asmeniškesnė bus žinutė. Paslaptys – tai ligos, skolos, šeimos bėdos: apie kitus žmones užtenka bendrų žodžių.
-
-      Galite atidaryti ir savo DI programėlę, kaip [pirmojo klausimo pamokoje](lesson:05-first-ai-question).
-    warning: Nerašykite DI kitų žmonių paslapčių.
+    tip: Kuo daugiau pasakysite – kam, kokia proga, ką tas žmogus mėgsta („Ji mėgsta sodą.“) – tuo asmeniškesnė bus žinutė.
   - title: Paprašykite pataisyti
     kind: do
     text: |
@@ -92,7 +88,7 @@ steps:
 
       Kompiuteryje? Pokalbį atverkite jame, ne telefone. Spustelėkite laukelį, tada „Ctrl“ ir „V“ kartu („Mac“ – „Cmd“ ir „V“).
 
-      Bent vieną sakinį pakeiskite savais žodžiais. Pabaigoje parašykite savo vardą.
+      Pakeiskite, ką norite, savais žodžiais. Pabaigoje parašykite savo vardą.
     image:
       src: media/shared/phone/paste.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas tuščiame teksto laukelyje apačioje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -102,7 +98,7 @@ steps:
     kind: do
     away: true
     text: |
-      Prieš siųsdami perskaitykite žinutę dar kartą. Ištrinkite DI žodžius prieš ją ir po jos („Štai…“). Ar taip pasakytumėte patys?
+      Ištrinkite DI žodžius prieš žinutę ir po jos („Štai…“). Ar taip pasakytumėte patys?
 
       Jei taip – siųskite.
     image:
