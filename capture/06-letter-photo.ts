@@ -1,6 +1,6 @@
 /**
  * Lesson 6, "Photo of a letter: ask AI": every picture is a drawing shared by all languages: a
- * covered letter, a phone above a sheet (public/media/shared/ai/) and ChatGPT in a phone's browser
+ * phone above a sheet (public/media/shared/ai/) and ChatGPT in a phone's browser
  * (public/media/shared/chatgpt/phone-*.svg; chatgpt.com answers a script with a check for robots).
  * So there is nothing to capture per language. A person may replace a drawing with a real picture:
  * capture/manual/06-letter-photo.md. The script exists so that

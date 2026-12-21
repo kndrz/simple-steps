@@ -40,6 +40,8 @@ export const STEP_MOVES: readonly StepMove[] = [
   // Names and numbers come out before a message goes to AI (review finding 2).
   { id: '2026-12-safety-10', lesson: '10-client-reply', inserted: [2] },
   { id: '2026-12-safety-12', lesson: '12-scam-check', inserted: [3] },
+  // The cover-up steps go again: lessons stay simple (owner 2026-12-21).
+  { id: '2026-12-simple-06', lesson: '06-letter-photo', removed: [1], inserted: [] },
 ];
 
 /** One step number after a move, or null when its step went out. */

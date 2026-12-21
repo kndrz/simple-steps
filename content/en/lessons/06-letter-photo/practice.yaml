@@ -21,21 +21,9 @@ try:
       wrong:
         photos: That one shows the photos you already have. For a new one, open **Camera**.
       feedback:
-        right: The camera opens. Do not take the photo yet.
+        right: The camera opens.
         again: Look for the app with a camera. Its name is **Camera**.
         hint: It is the first app, at the top left.
-    - do: choose
-      show: opened
-      ask: Before the photo, which lines of the letter do you cover?
-      options:
-        - text: 'My name, address, ID number and my account numbers.'
-          right: true
-        - text: The date and the amount to pay.
-        - text: None. AI keeps everything to itself.
-      feedback:
-        right: AI does not need to know who you are to explain the letter.
-        again: AI needs the dates and amounts, but not who you are. Cover your name, address, ID number and all your own numbers.
-        hint: Cover everything that says who you are.
   done:
-    text: 'Now do it for real: lay a small piece of paper over those lines of your letter.'
+    text: 'Now do it for real: take a photo of your letter.'
     show: opened

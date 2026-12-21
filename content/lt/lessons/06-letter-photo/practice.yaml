@@ -21,21 +21,9 @@ try:
       wrong:
         photos: Ši rodo jau turimas nuotraukas. Naujai nuotraukai atidarykite programėlę **Kamera**.
       feedback:
-        right: Atsidaro kamera. Kol kas nefotografuokite.
+        right: Atsidaro kamera.
         again: Ieškokite programėlės su fotoaparato ženklu. Jos pavadinimas – **Kamera**.
         hint: Tai pirmoji programėlė, viršuje kairėje.
-    - do: choose
-      show: opened
-      ask: Kurias laiško eilutes uždengiate prieš fotografuodami?
-      options:
-        - text: 'Vardą, adresą, asmens kodą ir savo sąskaitų numerius.'
-          right: true
-        - text: Datą ir mokėtiną sumą.
-        - text: Jokių. DI viską pasilaiko sau.
-      feedback:
-        right: Kad paaiškintų laišką, DI nereikia žinoti, kas jūs.
-        again: DI reikia datų ir sumų, bet ne to, kas jūs. Uždenkite vardą, adresą, asmens kodą ir visus savo numerius.
-        hint: Uždenkite viską, kas rodo, kas jūs.
   done:
-    text: 'Dabar tikrai: ant tų savo laiško eilučių uždėkite popieriaus lapelį.'
+    text: 'Dabar tikrai: nufotografuokite savo laišką.'
     show: opened
