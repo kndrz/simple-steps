@@ -530,6 +530,7 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
           }
         // A step, the page at its top: Back / Next stuck to the bottom never cut a control in two
         // (a link of the text line by line, the tick, the zoom key; the picture itself may run under them).
+        // A part of a Try it screen under them waits unseen until the page scrolls (try-it.ts › hideUnderKeys).
         const nav = document.querySelector('.player-nav');
         const keys = nav?.getBoundingClientRect().top ?? 0;
         if (nav && Math.abs(nav.getBoundingClientRect().bottom - window.innerHeight) < 2) {
@@ -537,7 +538,7 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
             ...document.querySelectorAll(
               '.player :is(a[href], button, input, select, textarea, summary):not(.zoom-link, [data-did-it] input), .player :is(.zoom-hint, [data-did-it])',
             ),
-          ].filter((el) => shown(el) && !el.closest('.player-nav, .player-bar, dialog, [hidden], template'));
+          ].filter((el) => shown(el) && !el.closest('.player-nav, .player-bar, dialog, [hidden], template, .is-out'));
           for (const el of controls)
             if ([...el.getClientRects()].some((r) => r.top < keys - 0.5 && r.bottom > keys + 0.5))
               out.push(`${name(el)} cut in two by Back / Next`);
