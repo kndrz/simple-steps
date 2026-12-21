@@ -18,7 +18,7 @@ countryChecked: [step 9 tip]
 order: 13
 group: ai
 title: What AI is and how far to trust it
-summary: What a chat AI is, what it does well, where it goes wrong and what never to type into it.
+summary: What a chat AI is, what it does well, where it goes wrong and what it does not need from you.
 minutes: 15
 recipe: understand
 level: confident
@@ -30,8 +30,7 @@ short:
   - A chat AI is a program that answers in plain words. It is not a person, and it does not know you.
   - 'It is good with words: it explains, writes, translates, shortens a long text and gives ideas.'
   - It can be wrong and still sound sure. Check anything about health, money, law and dates somewhere else.
-  - What you type is sent to the company that makes the app, and it is kept there.
-  - Never type passwords, card numbers or ID numbers into an AI chat.
+  - What you type is sent to the company that makes the app, and it is kept there. There is no need to send AI your passwords or card PINs.
 explain:
   image: media/shared/explain/well-read-stranger.svg
   alt: A person and a helper at a table. Beside the helper, a pile of books. Of its three lines, two have a green tick, one a red cross. At the next table, someone takes notes.
@@ -39,7 +38,7 @@ explain:
     - AI is a stranger at your table who has read almost everything.
     - 'Good company for words: explaining, writing, translating, ideas.'
     - It never says “I do not know”. Wrong answers sound just as sure.
-    - Someone at the next table takes notes. So no passwords or card numbers.
+    - Someone at the next table writes down what you say.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   step 9 tip: the codes people sign in and confirm payments with (the bank app, the national e-ID)
@@ -86,7 +85,7 @@ steps:
     image:
       src: media/shared/ai-basics/good-at.svg
       alt: 'Three things with a green tick: a long text made short, a sheet with a pencil, a light bulb.'
-    tip: AI also translates a text and explains a difficult word. Did not understand the answer? Ask again. You can ask as many times as you like.
+    tip: AI also translates a text and explains a difficult word. Did not understand the answer? Ask again.
   - title: What AI is bad at
     kind: read
     text: |
@@ -119,10 +118,7 @@ steps:
     image:
       src: media/shared/ai/ask-expert.svg
       alt: A document with a question mark. An arrow points to a person at a desk who answers the question.
-    tip: |
-      Everyday things need less checking: a greeting, a shopping list, an idea for the weekend.
-
-      A quick test: ask the same question again in a new chat. You start one from the menu of the app. If the facts differ, at least one answer is wrong. The same answer twice still does not prove it is right.
+    tip: 'Everyday things need less checking: a greeting, a shopping list, an idea for the weekend.'
   - title: Test AI on something you know well
     kind: do
     open: https://chatgpt.com
@@ -135,18 +131,13 @@ steps:
     image:
       src: media/shared/ai/chat-type.svg
       alt: The AI app with several lines typed in the text field. The whole field is circled.
-    tip: |
-      The topic can be your work, your town or your hobby, but leave out names and clients' details. The answer shows how far to trust AI on things you do not know.
-
-      You can also open another AI app. The lesson [Your first question to AI](lesson:05-first-ai-question) shows how.
+    tip: The topic can be your work, your town or your hobby. The answer shows how far to trust AI on things you do not know.
   - title: Where your words go
     kind: read
     text: |
       What you type does not stay on your device. It is sent to the company that makes the app, and it is kept there.
 
       People at the company may read some chats.
-
-      A good rule: type only what you would show to a stranger.
     image:
       src: media/shared/ai-basics/stored.svg
       alt: A phone with a message. An arrow points to the company's computers, where the same message is kept. An eye looks at it.
@@ -162,23 +153,19 @@ steps:
         - What you type is an open letter, not a sealed one.
         - It travels to the company, and people there can read it.
         - Then it is filed, and it stays in the drawer.
-        - So write only what you would let a stranger read.
     tip: Many apps also use your chats to teach their AI. You can switch that off in the settings. The lesson [Which AI to choose](lesson:15-choose-ai) shows how to do it in each app.
-  - title: What never to type
+  - title: What AI does not need
     kind: read
     text: |
-      Never type into AI:
+      To answer you, AI needs none of these:
 
-      - Passwords, PINs and codes from your bank or an app.
+      - Your passwords, PINs and codes from your bank or an app.
       - Your bank card number.
       - Your ID number, or a photo of your ID.
-
-      Asking about a letter? First cover names, addresses and numbers.
     image:
       src: media/shared/ai-basics/never-type.svg
       alt: 'Three things with a red cross: a key with a password, a bank card with its code, an identity document with its number.'
-    tip: Most important are the codes from your bank's app or your electronic ID, for signing in and confirming payments. They never belong in a chat with AI.
-    warning: Do not type the private details of a client, a neighbour or a relative either.
+    tip: Most important are the codes you sign in and confirm payments with. They come from your bank's app or your electronic ID.
 ---
 A chat AI answers almost any question in a few seconds. This lesson explains in plain words what it is, when to trust it and when not.
 
