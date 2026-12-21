@@ -3,8 +3,9 @@
  * Steps out again (owner 2026-12-21, "simple first"; src/lib/progress/moves.ts, the rows
  * 2026-12-simple-*): lessons 6 and 11 lost their first step, lessons 10 and 12 the cover-up steps
  * they got on 2026-12-20, lesson 8 its last step and lesson 9 its first (notes on paper). Each
- * device moves its own numbers once; the server's rows of those lessons move the same way here:
- * the removed step's row goes, every later step moves one down.
+ * device moves its own numbers once; the server's rows of those lessons (ticks and taken-away
+ * ticks since 1766220000_ticks_not_visits) move the same way here: the removed step's row goes,
+ * every later step moves one down.
  * Step 0 (the lesson finished) stays. A card printed before keeps its old numbers (moves.ts, the
  * limits). (Nothing at the top level: migration files may share one script engine.)
  */

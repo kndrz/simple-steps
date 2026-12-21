@@ -91,10 +91,12 @@ describe('step moves on a device saved before them', () => {
   });
 
   it('a device with tick times moves them too', () => {
-    const storage = oldDevice({ a: { '10-client-reply': { ...lesson([1, 2], [2]), tickedAt: { 1: at, 2: at } } } });
+    const later = '2026-12-02T10:00:00.000Z';
+    // Saved with the cover-up step 2 of lesson 10: its time goes with it, step 3's moves to 2.
+    const storage = oldDevice({ a: { '10-client-reply': { ...lesson([1, 2, 3], [2, 3]), tickedAt: { 1: at, 2: at, 3: later } } } }, SAFETY);
     const ten = new LocalProgressStore('site', storage).get().lessons['10-client-reply'];
-    expect(ten).toMatchObject({ seenSteps: [1, 3], doneSteps: [3], tickedAt: { 1: at, 3: at } });
-    expect(ten?.tickedAt).not.toHaveProperty('2');
+    expect(ten).toMatchObject({ seenSteps: [1, 2], doneSteps: [2], tickedAt: { 1: at, 2: later } });
+    expect(ten?.tickedAt).not.toHaveProperty('3');
   });
 
   it('move every learner on the device', () => {

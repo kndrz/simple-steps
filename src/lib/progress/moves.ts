@@ -15,12 +15,13 @@
  * Where it runs: the device store (local.ts) applies the rows a device has not applied yet when it
  * reads the storage (steps seen, ticks and the times of the ticks), and a device that starts today
  * records every id at once (its numbers are already the new ones). The sync server and the printed
- * card don't know the rows. The two rows below are safe there: the server kept no ticks before
+ * card don't know the rows. The two safety rows are safe there: the server kept no ticks before
  * them (migration 1766220000_ticks_not_visits dropped its old step rows) and the v3 card that
  * carries ticks came after them, so every tick they hold already has today's numbers. A LATER row
  * for a lesson learners can tick needs more in the same pull request: a server migration that
  * renumbers that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old
  * number; a card printed before the row still restores its old numbers (a limit: print it again).
+ * The simple rows have theirs: 1766300000_simple_steps_out.
  *
  * Pure: no storage, no clock.
  */
