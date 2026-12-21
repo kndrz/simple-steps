@@ -76,7 +76,6 @@ steps:
       On a computer? To find your place on the phone, open this website there the way you opened it here. Press **Lessons**, open this lesson and go on to step 2.
   - title: Take the photo
     kind: do
-    shares: nothing-private
     text: |
       Take a photo of the label, the part or the display: press the big round button (1).
 

@@ -47,7 +47,6 @@ explain:
 steps:
   - title: Say who the message is for and what it is about
     kind: do
-    shares: nothing-private
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.

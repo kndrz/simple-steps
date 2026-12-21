@@ -275,9 +275,6 @@ const openField = z
     for (const message of openProblems(open)) ctx.addIssue({ code: 'custom', message });
   });
 
-/** What a step may give an AI app to read (`shares:` of a step). */
-export const SHARES = ['document', 'example', 'nothing-private'] as const;
-export type Shares = (typeof SHARES)[number];
 
 export const stepSchema = z.object({
   title: z.string().min(1),
@@ -308,7 +305,7 @@ export const stepSchema = z.object({
    * arrives in a notice of another app (a text message), read without opening it; the step also
    * says how to switch to the site's tab. Both count for the come-back card, like a step whose text
    * or picture is not of this website. `none`: the step is done away from any screen, on paper or
-   * by hand (write a password down, cover a line of a letter, clean a label): the learner stays with
+   * by hand (write a password down, clean a label): the learner stays with
    * the lesson, so no card and no line about tabs or apps, whatever its drawing shows.
    */
   away: z.union([z.literal(true), z.literal('notice'), z.literal('none')]).optional(),
@@ -332,23 +329,6 @@ export const stepSchema = z.object({
    * device (lessons:check, rule `devices`). A `comeBack: true` step teaches the tabs too.
    */
   control: z.enum(CONTROLS).optional(),
-  /**
-   * What this step gives an AI app to read (docs/LESSONS.md, "Private details"; lessons:check, rule
-   * `private-data`). `document`: something real the learner got or keeps, a letter, a contract, a
-   * client's or a stranger's message, as a photo or pasted text: an earlier step of its own
-   * (`covers: true`) has the names and numbers in it covered or deleted first. `example`: a made-up
-   * one the lesson gives. `nothing-private`: the learner's own words, or a photo of a thing (a
-   * part, a label), with nothing about anyone in it. The step where it goes into the AI app: the
-   * photo added, or the text pasted into its field (not where it is sent: the app may read the
-   * field before), so the `covers: true` step comes before the AI app opens.
-   */
-  shares: z.enum(SHARES).optional(),
-  /**
-   * This step, on its own, has the learner cover or delete what says who someone is (names,
-   * addresses, ID, account, card, customer and reference numbers) before a later step shares the
-   * document (`shares: document`), outside the AI app: on paper, or in a copy in a note.
-   */
-  covers: z.literal(true).optional(),
   /**
    * The step is only for these devices (a subset of the lesson's `platforms:`). A step that
    * differs by device is written once per device, each as a step entry of its own with its own
