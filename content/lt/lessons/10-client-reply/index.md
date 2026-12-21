@@ -40,9 +40,11 @@ steps:
     kind: do
     away: true
     text: |
-      Palaikykite pirštą ant kliento žinutės, kol atsiras meniu. Pasirinkite **Kopijuoti** arba dviejų lapelių ženklą.
+      Palaikykite pirštą ant kliento žinutės ir pasirinkite **Kopijuoti** arba du lapelius.
 
-      Kliento žinutės neturite? Nukopijuokite šią išgalvotą: „Laba diena, pirmadienį taisytas čiaupas vėl laša. Ar galite atvažiuoti šiandien? Rita Jonaitė, Ąžuolų g. 12, tel. 000 00 000“
+      Kompiuteryje: pažymėkite pele, „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
+
+      Neturite? Nukopijuokite šią išgalvotą: „Laba diena, pirmadienį taisytas čiaupas vėl laša. Ar galite atvažiuoti šiandien? Rita Jonaitė, Ąžuolų g. 12, tel. 000 00 000“
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant kliento žinutės, po ja atsirado meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
@@ -50,7 +52,7 @@ steps:
     tip: |
       El. laiške ar išgalvotai žinutei palaikykite pirštą ant teksto, patempkite žymeklius per visą tekstą ir pasirinkite **Kopijuoti**.
 
-      Kompiuteryje pažymėkite tekstą pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite iki paskutinio žodžio. Tada kartu paspauskite „Ctrl“ ir „C“. „Mac“ kompiuteryje vietoj „Ctrl“ spauskite „Cmd“.
+      Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite iki paskutinio žodžio.
   - title: Pirma ištrinkite vardus ir numerius
     kind: do
     covers: true
@@ -59,9 +61,12 @@ steps:
       Išvalykite kopiją, kol DI jos nematė. Atsidarykite užrašus, naujame užraše palaikykite pirštą ir pasirinkite **Įklijuoti** (1).
 
       Ištrinkite vardus, telefono numerius, adresus ir užsakymų numerius. Tada pažymėkite visą tekstą ir pasirinkite **Kopijuoti** (2).
+
+      Kompiuteryje – tas pats užrašų programoje.
     image:
       src: media/shared/phone/note-delete-names.svg
       alt: 'Du telefonai su užrašais. 1: naujame užraše meniu virš piršto apibrėžta „įklijuoti“. 2: kliento žinutė, vardas ir numeris išbraukti ir apibrėžti, viskas pažymėta, apibrėžta „kopijuoti“.'
+      marked: [Įklijuoti, Kopijuoti]
     tip: |
       Vietoj vardo galite parašyti „klientas“. Kad ištrintumėte, paspauskite iškart už vardo, tada klaviatūros trynimo mygtuką – rodyklę su kryželiu. Kad pažymėtumėte visą tekstą, palaikykite ant jo pirštą ir patempkite žymeklius.
 
@@ -73,7 +78,7 @@ steps:
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti** – kopiją be vardų (kompiuteryje – „Ctrl“ ir „V“ kartu). Dar nesiųskite.
+      Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti** – kopiją be vardų (kompiuteryje – „Ctrl“ ir „V“ kartu, „Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'

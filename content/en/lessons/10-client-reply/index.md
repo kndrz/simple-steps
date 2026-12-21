@@ -42,9 +42,11 @@ steps:
     kind: do
     away: true
     text: |
-      Hold your finger on the client's message until a menu appears. Choose **Copy** or the sign with two small sheets.
+      Hold your finger on the message until a menu appears. Choose **Copy** or the two small sheets.
 
-      No client message at hand? Copy this made-up one: “Hello, the tap you fixed on Monday drips again. Can you come today? Rita Jones, 12 Oak Street, 000 000 000”
+      On a computer: select it with the mouse, Ctrl and C (Mac: Cmd and C).
+
+      None at hand? Copy this made-up one: “Hello, the tap you fixed on Monday drips again. Can you come today? Rita Jones, 12 Oak Street, 000 000 000”
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'A messaging app on a phone. A finger is held on the client''s message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
@@ -52,18 +54,21 @@ steps:
     tip: |
       In an email or the made-up message, hold a finger on the text. Drag the markers over all of it and choose **Copy**.
 
-      On a computer, select the text with the mouse. Press at the first word, hold the button and move to the last word. Then press Ctrl and C together. On a Mac, press Cmd instead of Ctrl.
+      To select with the mouse, press at the first word, hold the button and move to the last word.
   - title: Take out names and numbers first
     kind: do
     covers: true
     away: true
     text: |
-      Clean a copy before AI sees it. In your notes app, start a new note, hold your finger in it and choose **Paste** (1).
+      Clean a copy before AI sees it. Open your notes app, hold your finger in a new note and choose **Paste** (1).
 
       Delete names, phone numbers, addresses and order numbers. Then drag the markers over all of the text and choose **Copy** (2).
+
+      On a computer, do the same in Notepad (Mac: Notes).
     image:
       src: media/shared/phone/note-delete-names.svg
       alt: 'Two phones with a notes app. 1: in a new note, Paste is circled in the menu above the finger. 2: the client''s message, a name and a number struck out and circled, all selected, Copy circled.'
+      marked: [Paste, Copy]
     tip: |
       Instead of a name, you can write “the client”. To delete, press just after a name, then the keyboard's delete key, the arrow with a cross.
 
@@ -75,7 +80,7 @@ steps:
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Hold your finger in the text field and choose **Paste**: the copy without names. On a computer, press Ctrl and V together. Do not send it yet.
+      Hold your finger in the text field and choose **Paste**: the copy without names. On a computer, press Ctrl and V together (Mac: Cmd and V). Do not send it yet.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'

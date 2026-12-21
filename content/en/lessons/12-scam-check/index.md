@@ -57,9 +57,11 @@ steps:
     text: |
       Hold your finger on the text, not the link, until a menu appears. Choose **Copy** or the two small sheets.
 
-      No such message at hand? Copy this made-up one: “Dear Rita Jones, your parcel has been stopped. Pay 1.99 within 24 hours.”
+      On a computer: select it with the mouse, Ctrl and C (Mac: Cmd and C).
 
-      It was a call? You describe it in step 5.
+      None at hand? Copy this made-up one: “Dear Rita Jones, your parcel has been stopped. Pay 1.99 within 24 hours.”
+
+      A call? See step 5.
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small sheets is circled.'
@@ -67,20 +69,23 @@ steps:
     tip: |
       In an email or the made-up message, a finger selects only one word. Drag the markers over all of the text.
 
-      On a computer, select the text with the mouse. Press at the first word, hold the button and move to the last word. Then press Ctrl and C together. On a Mac, press Cmd instead of Ctrl.
+      To select with the mouse, press at the first word, hold the button and move to the last word.
   - title: Take out your own details first
     kind: do
     covers: true
     away: true
     text: |
-      Clean a copy before AI sees it. In your notes app, start a new note, hold your finger in it and choose **Paste** (1).
+      Open your notes app, hold your finger in a new note and choose **Paste** (1).
 
       Delete your name, address and any ID, card or account number. Then drag the markers over all of the text and choose **Copy** (2).
+
+      On a computer, do the same in Notepad (Mac: Notes).
 
       A call? Go on to step 5.
     image:
       src: media/shared/phone/note-delete-names.svg
       alt: 'Two phones with a notes app. 1: in a new note, Paste is circled in the menu above the finger. 2: the message, a name and a number struck out and circled, all selected, Copy circled.'
+      marked: [Paste, Copy]
     tip: |
       Nothing like that in it? Copy it as it is. To delete, press just after the word, then the keyboard's delete key, the arrow with a cross.
 
@@ -92,15 +97,15 @@ steps:
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Hold your finger in the text field and choose **Paste**: the copy without your details. Do not send it yet.
+      Hold your finger in the text field and choose **Paste**: the copy without your details. On a computer: Ctrl and V (Mac: Cmd and V). Do not send it yet.
 
-      It was a call? There is nothing to paste: go on to step 5.
+      A call? Go on to step 5.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
       marked: [Paste]
     tip: |
-      You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question). On a computer, press the text field, then Ctrl and V together. On a Mac, press Cmd instead of Ctrl.
+      You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
     warning: Never write PINs or passwords.
   - title: Ask if it is a scam
     kind: do
