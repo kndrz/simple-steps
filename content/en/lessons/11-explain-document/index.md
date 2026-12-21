@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "03d969533f0b"}
+translatedFrom: {lang: lt, source: "23a46d856e52"}
 countryChecked: [step 6 tip]
 order: 11
 group: work
@@ -52,7 +52,9 @@ steps:
 
       A paper document? Press **+** (1), then **Camera** (2). At a computer? Continue this lesson on your phone.
 
-      In an email or a file? Paste its text into the field.
+      An email or a file? Paste its text.
+
+      Share only the lines you need, without names, addresses or account numbers.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
       alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the first line of its menu, with a camera.'

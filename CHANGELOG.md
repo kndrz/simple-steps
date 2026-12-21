@@ -448,6 +448,12 @@ forks should read **Changed** and **Removed** before pulling).
   (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
 ### Changed
+- **One calm sentence where a whole letter, document or message goes to AI (recheck 2026-12-21,
+  finding 2).** Lessons 6, 10 and 11 (lt, en) say it in the step that sends it, in sight: "Share
+  only the lines you need, without names, addresses or account numbers." (lesson 6: "Photograph
+  only the lines you need, without your name, address or account number."). No extra step, no
+  paper. The other words of those steps got a little shorter to stay in the letter budget.
+  docs/LESSONS.md, "Simple first", names the rule.
 - **The gate runs REUSE and zizmor, in the image (review 2026-12-20, finding 18).** They ran
   beside it in CI through `pipx`, their dependencies unpinned. Now the Containerfile installs them
   from `scripts/python/requirements.txt` (every package pinned with its hashes, wheels only), and

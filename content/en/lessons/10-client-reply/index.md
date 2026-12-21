@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "47dad9ede525"}
+translatedFrom: {lang: lt, source: "5a0d3ff0a409"}
 order: 10
 group: work
 reviewed: 2026-12-19
@@ -59,6 +59,8 @@ steps:
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
       Hold your finger in the text field and choose **Paste**. On a computer, press Ctrl and V together (Mac: Cmd and V). Do not send it yet.
+
+      Share only the lines you need, without names, addresses or account numbers.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'

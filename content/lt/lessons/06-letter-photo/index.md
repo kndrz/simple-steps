@@ -47,14 +47,14 @@ steps:
     kind: do
     away: true
     text: |
-      Padėkite lapą ant stalo, šviesioje vietoje. Telefoną laikykite tiesiai virš lapo.
+      Padėkite lapą šviesioje vietoje. Telefoną laikykite tiesiai virš lapo.
 
-      Į nuotrauką turi tilpti visas lapas, o raidės turi būti ryškios. Neryšku? Fotografuokite dar kartą.
+      Fotografuokite tik reikalingas eilutes – be savo vardo, adreso ir sąskaitos numerio. Neryšku? Fotografuokite dar kartą.
 
       Skaitote kompiuteryje? Toliau – telefone: atsidarykite ten šią svetainę, šią pamoką ir 2 žingsnį.
     image:
       src: media/shared/ai/photo-document.svg
-      alt: Telefonas laikomas tiesiai virš lapo, gulinčio ant stalo. Jo ekrane telpa visas lapas. Saulė rodo, kad vieta šviesi.
+      alt: Telefonas laikomas tiesiai virš lapo, gulinčio ant stalo. Jo ekrane – lapo tekstas. Saulė rodo, kad vieta šviesi.
     tip: 'Savo vietą telefone rasite taip: atsidarykite šią svetainę taip pat, kaip čia. Paspauskite **Pamokos**, atverkite šią pamoką ir eikite į 2 žingsnį.'
   - title: Pridėkite nuotrauką prie klausimo
     kind: do
