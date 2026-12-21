@@ -111,3 +111,43 @@ try:
         hint: Press the first line, **Help improve our AI models**.
   done:
     text: 'Training is off in the practice. Now do it for real in the Claude tab: press your name, **Settings**, **Privacy**. Then switch off **Help improve our AI models**.'
+
+# "Check yourself" (docs/LESSONS.md, "Try it and Check yourself"): ideas, not the exact labels, which
+# nobody checked on a signed-in screen. Translating: keep the order of the answers, right: and the pictures.
+check:
+  - question: Claude asks for a mobile number when you sign up. Whose number do you type?
+    image:
+      src: media/shared/claude/sign-up.svg
+      alt: The Claude sign-in page. 1 marks the field for an email address, 2 the dark button under it. The Google button above them is not marked.
+    answers:
+      - text: Your own.
+        right: true
+        why: The code comes to it by text message. The number cannot be changed later.
+      - text: A family member's.
+        why: The number stays with your account for good. Use your own.
+      - text: Any number. It is only a form.
+        why: A code comes to that number, and you need it to finish.
+  - question: You talk to Claude with the circled button, but it keeps mishearing you. What do you do?
+    image:
+      src: media/shared/claude/voice.svg
+      alt: The Claude page. In the lower right corner of the text field, the button with sound waves is circled.
+    answers:
+      - text: Type the question instead.
+        right: true
+        why: Voice does not work equally well in every language yet. Typing does.
+      - text: Say it again, louder.
+        why: Louder does not help it understand. Type instead.
+      - text: Close Claude. It cannot understand you.
+        why: In writing it understands you well. Type the question.
+  - question: You want to ask Claude about a private money matter, and not keep it in your list of chats. What do you use?
+    image:
+      src: media/shared/claude/send.svg
+      alt: The Claude page with a question typed in the text field. In the lower right corner of the field, the button with an arrow is circled.
+    answers:
+      - text: An incognito chat.
+        right: true
+        why: It is not saved in your list or used for training. Anthropic still keeps it for 30 days.
+      - text: A normal chat, with training switched off.
+        why: That chat would still be in your list. An incognito chat is not.
+      - text: Claude, without signing in.
+        why: Claude works only with an account. Use an incognito chat.
