@@ -18,6 +18,7 @@ import {
   practiceSchema,
   screenStates,
   taskStates,
+  traps,
   type Practice,
 } from '../../src/lib/practice';
 import { distance, isAddress, judge, normalise, siteOf, typosAllowed } from '../../src/lib/practice-match';
@@ -578,6 +579,68 @@ describe('lesson checks of practice.yaml', () => {
     const one = parsed(practice({ check: [practice().check[0]] }));
     expect(issues(one).some((i) => i.level === 'warning' && i.where === 'practice › check')).toBe(true);
     expect(issues(parsed(practice())).some((i) => i.where === 'practice › check')).toBe(false);
+  });
+
+  it('every answer of a question says why, the right ones too (decision 010)', () => {
+    const q = practice().check[0]!;
+    const without = (right: boolean) =>
+      parsed(practice({ check: [{ ...q, answers: q.answers.map((a) => (Boolean(a.right) === right ? { text: a.text, right: a.right } : a)) }, q] }));
+    for (const right of [true, false]) {
+      const found = issues(without(right)).filter((i) => i.level === 'error');
+      expect(found.map((i) => i.where)).toEqual([`practice › check › question 1 › answer ${right ? 1 : 2}`]);
+      expect(found[0]!.message).toMatch(right ? /why it is right/ : /why it is not/);
+    }
+    expect(issues(parsed(practice())).filter((i) => i.level === 'error')).toEqual([]);
+  });
+
+  it('an ad or a look-alike of the target on view needs wrong: words of its own; found by structure', () => {
+    const tasks = practice().try.tasks;
+    const noWrong = parsed(practice({}, { tasks: [tasks[0], tasks[1], { ...tasks[2], wrong: undefined }] }));
+    expect(traps(noWrong.try!, 2)).toEqual([{ id: 'ad', why: 'ad' }]);
+    expect(issues(noWrong).filter((i) => i.level === 'error')).toMatchObject([{ where: 'practice › try › task 3 › wrong' }]);
+    // An ad that is not on view (the home page shows no results) asks for nothing.
+    expect(traps(noWrong.try!, 0)).toEqual([]);
+    // A look-alike: an app with the target's icon. Another icon, or the target itself, is no trap.
+    const store = (wrong?: Record<string, string>) =>
+      parsed({
+        try: {
+          step: 1,
+          screen: 'phone-home',
+          words: {
+            apps: [
+              { id: 'real', name: 'Translate', icon: 'languages' },
+              { id: 'copy', name: 'Translator Pro', icon: 'languages' },
+              { id: 'cam', name: 'Camera', icon: 'camera' },
+            ],
+          },
+          tasks: [
+            {
+              do: 'tap',
+              target: 'real',
+              show: 'home',
+              ...(wrong ? { wrong } : {}),
+              ask: 'Open it.',
+              feedback: { right: 'Y', again: 'N', hint: 'H' },
+            },
+          ],
+          done: { text: 'Done.' },
+        },
+        check: practice().check,
+      });
+    expect(traps(store().try!, 0)).toEqual([{ id: 'copy', why: 'look-alike' }]);
+    expect(
+      issues(store())
+        .filter((i) => i.level === 'error')
+        .map((i) => i.message),
+    ).toEqual([expect.stringMatching(/"copy" is on view and looks like the target/)]);
+    expect(issues(store({ copy: 'Look at its maker.' })).filter((i) => i.level === 'error')).toEqual([]);
+  });
+
+  it('questions without a Try it: valid, checked and shown like any', () => {
+    const only = { check: practice().check };
+    expect(ok(only)).toBe(true);
+    expect(issues(parsed(only)).filter((i) => i.level === 'error')).toEqual([]);
+    expect(practiceShape(parsed(only))).toBe('question 1: no picture, right other; question 2: no picture, right other');
   });
 
   it('every language has the same screen, ids, tasks and answers; only the words differ', () => {

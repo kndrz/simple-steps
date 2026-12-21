@@ -18,7 +18,7 @@ import {
   stepForWay,
 } from './open-link.ts';
 import { aboutOtherApps, checkPicture } from './picture-checks.ts';
-import type { Practice } from './practice';
+import { type Practice, traps } from './practice.ts';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
 
 export type Level = 'error' | 'warning';
@@ -1539,6 +1539,15 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
       plain(`${at} › ask`, task.ask, 'block');
       for (const key of ['right', 'again', 'hint', 'close'] as const) plain(`${at} › ${key}`, task.feedback[key], 'block');
       if (task.do === 'tap') for (const [id, words] of Object.entries(task.wrong ?? {})) plain(`${at} › wrong › ${id}`, words, 'block');
+      // An ad or a look-alike of the target on view: the mistake a beginner makes, so it says what gave it away.
+      for (const trap of traps(t, i).filter((x) => task.do === 'tap' && !task.wrong?.[x.id])) {
+        add(
+          'error',
+          'practice',
+          `${at} › wrong`,
+          `"${trap.id}" is on view and ${trap.why === 'ad' ? 'marked as an ad' : 'looks like the target (the same icon)'}: a beginner presses it, so it needs words of its own, wrong: { ${trap.id}: … } (what gives it away and where to look instead; docs/LESSONS.md#try-it-and-check-yourself)`,
+        );
+      }
       if (task.do === 'type') for (const a of task.accept) plain(`${at} › accept`, a);
       if (task.do === 'type') plain(`${at} › start`, task.start || undefined);
       if (task.do === 'choose') for (const o of task.options) plain(`${at} › options`, o.text);
@@ -1573,7 +1582,15 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
     const at = `practice › check › question ${i + 1}`;
     text(`${at} › question`, q.question, 'block');
     goesOut(`${at} › question`, q.question);
-    for (const a of q.answers) {
+    for (const [n, a] of q.answers.entries()) {
+      if (!a.why) {
+        add(
+          'error',
+          'practice',
+          `${at} › answer ${n + 1}`,
+          `no why: every answer says why it is ${a.right ? 'right' : 'not'}, in one line (the right ones too: the learner may have guessed; docs/LESSONS.md#try-it-and-check-yourself)`,
+        );
+      }
       text(`${at} › answer`, a.text);
       text(`${at} › why`, a.why, 'block');
       goesOut(`${at} › answer`, a.text);
