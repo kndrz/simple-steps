@@ -1,0 +1,39 @@
+# "Check yourself" for lesson 15 (docs/LESSONS.md, "Try it and Check yourself"): how to choose, never
+# which company is best. Translating: translate the words; keep the order of the answers, right: and
+# the picture files.
+check:
+  - question: You want to start with AI, but you do not know which app to choose. What do you do?
+    image:
+      src: media/shared/ai-basics/choose-alike.svg
+      alt: 'Four phones side by side. Each shows the same kind of AI app; only the name at the top differs: ChatGPT, Gemini, Claude, Copilot.'
+    answers:
+      - text: Pick one and start. You can change at any time.
+        right: true
+        why: For a beginner they do the same job. If you change, you lose only your old chats.
+      - text: Read about all four for a week first.
+        why: No need. They are more alike than different. Pick one, or ask two of them the same question.
+      - text: Pay for the plan of the best one.
+        why: The free version is enough to learn and for everyday questions.
+      - text: Wait until one of them is clearly the best.
+        why: You can start today. Any of them will do, and you can change later.
+  - question: An AI app offers a paid plan and asks for your bank card. You only want to learn. What do you do?
+    answers:
+      - text: Close the offer with the small cross or “Not now”.
+        right: true
+        why: The free version is enough to learn. It never needs your bank card.
+      - text: Type in your card. You can cancel later.
+        why: No need to give it. The free version never needs your card.
+      - text: Pay for one month to get better answers.
+        why: For learning and everyday questions, the free version is enough.
+  - question: You already have a Google account for Gmail. Why can Gemini be an easy start for you?
+    image:
+      src: media/shared/ai-basics/choose-have.svg
+      alt: 'Three cases, each with an arrow down to the name of an app. 1: a phone with an envelope, Gemini. 2: a desktop computer, Copilot. 3: a browser window, ChatGPT.'
+    answers:
+      - text: You sign in with the account you have, with no new sign-up.
+        right: true
+        why: That is the only reason. With an account you already have, you do not need to sign up.
+      - text: It is the only free one.
+        why: All four are free to start with.
+      - text: Its answers are always the best.
+        why: For a beginner the four do much the same job.
