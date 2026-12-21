@@ -460,6 +460,22 @@ forks should read **Changed** and **Removed** before pulling).
 - `node scripts/steps-overview.mjs`: the picture of every step of every lesson on one sheet
   (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
+- **A first right answer within a minute of "Start here" (Duolingo study, decision 010).** For a
+  newcomer the big key on home, now "Start here: try it", opens step 1 of a lesson that opens with
+  its practice (new `start.first` in `site.config.yaml`, upstream lesson 23; left out, the first
+  such lesson of the walking order; the build stops when it names a lesson that is not published or
+  does not open with its practice): the first thing to do is press the box of a drawn messages app
+  and see "Right.", not answer a question or read a lesson's first page. Its hint names the task;
+  it is a plain link (no JavaScript needed); with progress it stays "Continue". A browser test
+  holds it on every build (`tests/e2e/first-win.spec.ts`): "Right." after at most two presses on
+  the site's keys plus the task, the task on the first screen with nothing scrolled, under a
+  minute, at 320 × 568, 360 × 740 and 390 × 844, in every language; with the text twice as big the
+  task never hides under Back / Next. With saving progress on, no offer to save by email comes
+  before a first lesson's end page (`tests/e2e-sync/ask-after.spec.ts`). docs/USER-TESTING.md has
+  two things to watch by hand, without tracking anyone: the seconds to a first right answer, and a
+  return visit 3 to 7 days later with one task done alone. Board:
+  `docs/review/duo-first-win-2026-12-20.webp`.
+
 ### Changed
 - **One calm sentence where a whole letter, document or message goes to AI (recheck 2026-12-21,
   finding 2).** Lessons 6, 10, 11 and 12 (lt, en) say it in the step that sends it, in sight: "Share
@@ -821,6 +837,18 @@ forks should read **Changed** and **Removed** before pulling).
   2026-12-20). They forced a cover-up step into every lesson that gives AI a document, which made
   easy lessons fussy and fearful. Forks: delete `coverWords` from `locales/<lang>.json` and any
   `shares:`/`covers:` line in your lessons (the schema now refuses them).
+- **The start question "Do you have an email address?"** became "What do you want to do?" (Duolingo
+  study, decision 010): at most four tasks in the learner's words, each a big plain key with the
+  lesson it opens under it (use my phone or computer, start using email, spot a scam, ask AI a
+  question), then "Not sure? Answer a few questions" and "See all lessons". It is no longer on the
+  way to the lessons: home links it where "Where do I start?" stood (the question links that walk).
+  **Forks:** `start.noEmail` and `start.hasEmail` are gone; a build that still has them stops and
+  says so. Delete them (`npm run setup` does it too) and list your tasks under `start.choices`,
+  each `words:` (a key under `start.choices` in every `locales/<lang>.json`) and `lesson:`
+  ([docs/FORKING.md](docs/FORKING.md#the-start-question)). The locale keys `start.yes`, `no`,
+  `unsure`, `unsureHint`, `next`, `skip` and `skipHint` are gone; `start.title`, `start.hint` and
+  `home.startHint` have new words; new are `home.startTry`, `home.tryHint`, `start.choices.*`,
+  `start.lesson` and `start.where`.
 
 ### Fixed
 - **A card left open prints what is true now (recheck 2026-12-21, minor).** The card page read

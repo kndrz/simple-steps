@@ -32,6 +32,7 @@ tracks anyone, and anyone can copy it for their own country and language.
 
 | Feature | What it means for the learner |
 |---|---|
+| **A first right answer within a minute** | "Start here: try it" opens a practice task at once: press the box of a drawn messages app and see "Right." before reading anything (tested on every build at three phone sizes). "What do you want to do?" offers four tasks in plain words (use my phone or computer, start using email, spot a scam, ask AI a question), each opening its lesson. |
 | **Start at once, read little** | A lesson's first screen has its Start key, with a half-minute short version right under it. Each step shows one action; tips and the way between tabs wait under one "Help" key. The end says what you can do now: "You can now: have an email address of your own". |
 | **Pictures that show where to press** | The real web address, the real page, the exact spot marked. Real screenshots in each language where no account is needed ([every step on one sheet](docs/screenshots/steps-overview.png)). |
 | **Try it before you do it** | Look-alike practice screens of our own: type, copy and paste or send a photo in a messages app, skip the ad among the search results, add the real extension and not its look-alike, choose which number to save for your bank, find the switch that stops an AI from training on your chats. A hint is one press away; nothing is scored or stored. |
