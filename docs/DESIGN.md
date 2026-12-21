@@ -489,7 +489,7 @@ someone who came for one answer is one press away from it. Each level is a plain
 no edge: read, not pressed) with a thin line between its lessons, and the whole row is the
 lesson's link; two sheets side by side from 768px (`tests/e2e/look.spec.ts`). Then the ways into
 the lessons in one row: a plain "See all lessons" key and, beside it on its middle, two links with
-their icons, "What do you want to do?" (`list-checks`, the start question below) and "Lessons by
+their icons, "What do you want to do?" (`compass`, the start question below) and "Lessons by
 level". The question stands where "Where do I start?" stood: it links that walk itself ("Not
 sure? Answer a few questions"), and two links that both ask where to begin read as one; a site
 without the question keeps "Where do I start?" there. Under a thin line, the links for some

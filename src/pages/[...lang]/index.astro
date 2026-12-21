@@ -13,8 +13,8 @@ import ArrowRight from '@lucide/astro/icons/arrow-right';
 import BookOpen from '@lucide/astro/icons/book-open';
 import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
 import Check from '@lucide/astro/icons/check';
+import Compass from '@lucide/astro/icons/compass';
 import Info from '@lucide/astro/icons/info';
-import ListChecks from '@lucide/astro/icons/list-checks';
 import Signpost from '@lucide/astro/icons/signpost';
 import Users from '@lucide/astro/icons/users';
 import Base from '../../layouts/Base.astro';
@@ -169,7 +169,7 @@ const data = jsonForScript(
               question ? (
                 <li>
                   <a class="icon-link" href={localeHref(lang, 'start')} data-start-question>
-                    <ListChecks class="icon" />
+                    <Compass class="icon" />
                     {t('start.title')}
                   </a>
                 </li>
