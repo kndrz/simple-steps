@@ -63,7 +63,7 @@ short:
   - Registracijai reikia el. pašto adreso ir mobiliojo telefono kodui gauti. Turite būti bent 18 metų.
   - Klauskite paprastais žodžiais. Rašykite, pridėkite nuotrauką (pliuso ženklas) arba kalbėkite angliškai (mygtukas su garso bangomis).
   - 'Išjunkite DI mokymą iš savo pokalbių: nustatymai (**Settings**), privatumas (**Privacy**), DI mokymo jungiklis (**Help improve our AI models**).'
-  - Niekada nerašykite slaptažodžių, kortelės numerių ar asmens kodo. Asmeniškam klausimui rinkitės inkognito pokalbį (vaiduoklio ženklas).
+  - Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia. Asmeniškam klausimui rinkitės inkognito pokalbį (vaiduoklio ženklas).
 open: https://claude.ai
 explain:
   image: media/shared/explain/counter-third.svg
@@ -73,16 +73,11 @@ explain:
     - Čia aptarnaujami tik užsiregistravusieji – su el. pašto adresu ir mobiliuoju telefonu.
     - Langelis jūsų pokalbius deda į aplanką, kad vėliau galėtumėte tęsti.
     - Ar jis iš to aplanko mokosi, lemia jungiklis. Patikrinkite jį pirmą dieną.
-# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
-country:
-  step 3 warning: the national e-ID codes, "Smart-ID"
 steps:
   - title: Atsidarykite „Claude“
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      „Claude“ – bendrovės „Anthropic“ DI programėlė. Klausiate paprastais žodžiais, o ji atsako raštu arba balsu.
-
       Paspauskite **Atidaryti claude.ai**: „Claude“ atsivers naujame skirtuke. Langas apie slapukus? Paspauskite atmetimo mygtuką (**Reject**). Programėlės atsisiuntimo („Download“) nespauskite.
     image:
       src: media/shared/claude/open.svg
@@ -94,7 +89,7 @@ steps:
     text: |
       Įrašykite el. pašto adresą (1) ir paspauskite **Continue with email** (2). Pašte atidarykite laišką, paspauskite nuorodą ir tęskite atsivėrusiame puslapyje.
 
-      Tada įrašykite mobiliojo telefono numerį ir gautą SMS kodą. Paspauskite **Verify code**.
+      Tada įrašykite savo mobiliojo telefono numerį (vėliau jo pakeisti negalima) ir gautą SMS kodą. Paspauskite **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
       alt: „Claude“ prisijungimo puslapis. 1 žymi laukelį el. pašto adresui, 2 – tamsų mygtuką po juo. Mygtukas „Google“ paskyrai virš jų nepažymėtas.
@@ -102,8 +97,7 @@ steps:
     tip: |
       Laiško tema – „Secure link to log in to Claude.ai“. Turite „Google“ paskyrą? Vietoj el. pašto galite paspausti **Continue with Google**. Laišką atidarėte kitame įrenginyje? Nuoroda parodys kodą: įrašykite jį ten, kur registruojatės.
 
-      SMS kodas (šeši skaitmenys) atėjo į šį telefoną? Perskaitykite jį pranešime ekrano viršuje, žinutės neatidarę. Paskyra nemokama, bet turite būti bent 18 metų. Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia.
-    warning: 'Numerio vėliau pakeisti negalima: nurodykite savo.'
+      SMS kodas (šeši skaitmenys) atėjo į šį telefoną? Perskaitykite jį pranešime ekrano viršuje, žinutės neatidarę. Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia.
   - title: Užduokite pirmąjį klausimą
     kind: do
     text: |
@@ -116,7 +110,6 @@ steps:
       src: media/shared/claude/send.svg
       alt: „Claude“ puslapis, teksto laukelyje parašytas klausimas. Laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su rodykle.
     tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
-    warning: Niekada nerašykite slaptažodžių, banko kortelės numerio, asmens kodo ar „Smart-ID“ PIN kodų.
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
@@ -127,7 +120,7 @@ steps:
       src: media/shared/claude/voice.svg
       alt: „Claude“ puslapis. Teksto laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su garso bangomis.
       marked: [garso bangomis]
-    tip: 'Telefono programėlėje šis mygtukas yra šalia mikrofono. Lietuvių kalbos „Anthropic“ balso kalbų sąraše dar nėra. „Claude“ jus girdi klaidingai? Tada rašykite. Kalbėjimo kalba nustatoma čia: nustatymai (**Settings**), galimybės (**Capabilities**), balsas (**Voice**).'
+    tip: 'Telefono programėlėje šis mygtukas yra šalia mikrofono. „Claude“ jus girdi klaidingai? Tada rašykite. Kalbėjimo kalba nustatoma čia: nustatymai (**Settings**), galimybės (**Capabilities**), balsas (**Voice**).'
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
@@ -141,7 +134,6 @@ steps:
       alt: „Claude“ puslapis, po teksto laukeliu atidarytas pliuso ženklo meniu. 1 – pliuso ženklas laukelio apatiniame kairiajame kampe. 2 – pirmoji meniu eilutė su sąvaržėle.
       marked: [+, Add files or photos]
     tip: '„Claude“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Telefono programėlėje po pliuso ženklo pasirinkite kamerą (**Camera**) arba nuotraukas (**Photos**). Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
-    warning: Prieš fotografuodami uždenkite vardus, adresus ir dokumentų numerius, kurių nereikia.
   - title: Išjunkite DI mokymą iš savo pokalbių
     kind: do
     text: |
@@ -152,8 +144,7 @@ steps:
       src: media/shared/claude/settings.svg
       alt: „Claude“ nustatymai. 1 – jūsų vardas šoninio meniu apačioje. 2 – eilutė su krumpliaračiu mažame meniu. 3 – skyrius su skydo ženklu. 4 – pirmasis jungiklis, dar įjungtas, apibrėžtas.
       marked: [Settings, Privacy, Help improve our AI models]
-    tip: Kol jungiklis įjungtas, „Anthropic“ gali naudoti jūsų pokalbius savo DI mokyti ir laikyti juos iki penkerių metų. Išjungus pokalbiai lieka kaip buvę.
-    warning: Paspaudus nykštį po atsakymu, „Anthropic“ tą pokalbį saugo penkerius metus.
+    tip: Kol jungiklis įjungtas, „Anthropic“ gali naudoti jūsų pokalbius savo DI mokyti ir laikyti juos iki penkerių metų. Išjungus pokalbiai lieka kaip buvę. Paspaudus nykštį po atsakymu, „Anthropic“ tą pokalbį saugo penkerius metus.
   - title: Asmeniškiems dalykams – laikinas pokalbis
     kind: do
     text: |
@@ -176,7 +167,6 @@ steps:
         - „Anthropic“ savo kopiją vis tiek laiko 30 dienų.
         - Taigi į jūsų aplanką nepatenka nieko, bet paslaptis tai nėra.
     tip: Laikiną pokalbį „Claude“ vadina inkognito pokalbiu. Jis neišsaugomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti. „Anthropic“ jį vis tiek laiko 30 dienų.
-    warning: 'Inkognito nereiškia slaptas: slaptažodžių ir kodų čia irgi nerašykite.'
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
@@ -188,10 +178,9 @@ steps:
       alt: „Claude“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 – apibrėžti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
       marked: [⋮, Delete]
     tip: |
-      „Claude“ programėlėje: „iPhone“ telefone paspauskite ir palaikykite pokalbį, tada **Delete**. „Android“ telefone atidarykite pokalbį, viršuje dešinėje paspauskite **⋮**, tada **Delete**. „Anthropic“ ištrintą pokalbį iš savo sistemų ištrina per 30 dienų.
+      „Claude“ programėlėje: „iPhone“ telefone paspauskite ir palaikykite pokalbį, tada **Delete**. „Android“ telefone atidarykite pokalbį, viršuje dešinėje paspauskite **⋮**, tada **Delete**. Ištrinto pokalbio susigrąžinti negalima. „Anthropic“ jį iš savo sistemų ištrina per 30 dienų.
 
       Keli iš karto, kompiuteryje: atsidarykite [claude.ai/recents](https://claude.ai/recents). Šalia pokalbio paspauskite **⋮**, tada **Select**, **Select all** ir **Delete**.
-    warning: Ištrinto pokalbio susigrąžinti negalima.
 ---
 „Claude“ – viena iš kelių DI programėlių. Ši pamoka veda nuo jos atidarymo iki pokalbių ištrynimo.
 
