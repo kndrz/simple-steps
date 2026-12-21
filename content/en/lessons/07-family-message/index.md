@@ -14,7 +14,7 @@
 # write them as your phone shows them. Use a first name that is common in your country.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: "5470371fed7b"}
+translatedFrom: {lang: lt, source: "5470371fed7b", practice: "549cd1b5d1c2"}
 order: 7
 group: talk
 reviewed: 2026-12-19
