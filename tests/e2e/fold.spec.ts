@@ -400,7 +400,7 @@ function stretched(text: string): string {
 
 /**
  * The page's HTML with every text of a locale file stretched: a text between tags (spaces around it
- * kept) or a whole attribute value (aria-label, data-* texts) that is one of the file's texts.
+ * kept) or a whole attribute value (aria-label, data-* texts, not ids) that is one of the file's texts.
  * Texts with {placeholders} match with any number in their place.
  */
 function stretcher(file: string): (html: string) => string {
@@ -434,7 +434,11 @@ function stretcher(file: string): (html: string) => string {
   return (html) =>
     html
       .replace(/>(\s*)([^<]+?)(\s*)</g, (_, a: string, text: string, b: string) => `>${a}${swap(text)}${b}<`)
-      .replace(/="([^"]+)"/g, (_, value: string) => `="${swap(value)}"`);
+      // Not a name the page and its scripts find things by: a practice part or page may be called
+      // like a text ("settings" is also the name of the settings screen).
+      .replace(/([\w:-]+)="([^"]+)"/g, (all, name: string, value: string) =>
+        /^(id|class|for|href|src|dir|data-part|data-try-state|data-switch|data-tick)$/.test(name) ? all : `${name}="${swap(value)}"`,
+      );
 }
 
 test('a language with 40% longer words (360x740): the same first screen, the keys still in one row each, the come-back card in it', async ({
