@@ -74,6 +74,13 @@ describe('step moves on a device saved before them', () => {
     expect(lessons['12-scam-check']?.doneSteps).toEqual([4, 5]);
   });
 
+  it('a device with tick times moves them too', () => {
+    const storage = oldDevice({ a: { '10-client-reply': { ...lesson([1, 2], [2]), tickedAt: { 1: at, 2: at } } } });
+    const ten = new LocalProgressStore('site', storage).get().lessons['10-client-reply'];
+    expect(ten).toMatchObject({ seenSteps: [1, 3], doneSteps: [3], tickedAt: { 1: at, 3: at } });
+    expect(ten?.tickedAt).not.toHaveProperty('2');
+  });
+
   it('move every learner on the device', () => {
     const storage = oldDevice({
       a: oldLessons(),
@@ -127,6 +134,13 @@ describe('moving numbers (pure)', () => {
     expect(moveLesson(lesson([1, 2, 3, 4], [2, 3]), move([], [2]))).toEqual(lesson([1, 2, 3], [2]));
     // Step 4 moved to 2 = removed 4, inserted 2: its own tick is lost, nothing else is wrong.
     expect(moveLesson(lesson([1, 2, 3, 4], [4]), move([2], [4]))).toEqual(lesson([1, 3, 4], []));
+  });
+
+  it('moves the time of each tick (a tick taken away too) with its step', () => {
+    const later = '2026-12-02T10:00:00.000Z';
+    const before: LessonProgress = { ...lesson([1, 2, 3, 4], [3]), tickedAt: { 2: later, 3: at, 4: later } };
+    expect(moveLesson(before, move([2], [4])).tickedAt).toEqual({ 3: later, 4: at });
+    expect(moveLesson(lesson([1]), move([1])).tickedAt, 'no times stay no times').toBeUndefined();
   });
 
   it('applies only the moves not applied yet, and only to their lesson', () => {
