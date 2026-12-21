@@ -110,7 +110,6 @@ as the windows say them in your language (rule `first-visit` names any it misses
 | `computerWords` | what says how to do it on a computer instead | computer, mouse, ctrl | kompiuter\*, pele, ctrl … |
 | `hardWords` | phrases beginners of your language misread, each with plainer words after `=` | by default = unless you change it, above all = most important … | jungiatės = prisijungiate |
 | `cookieWindows` | websites that show a stranger a window about cookies first, each with the key to press there after `=`, as the window says it in your language; a key pressed on the way to it in the same window follows after `+` | google.com = Reject all, gemini.google.com = Reject all + Read more … | google.com = Atmesti viską … |
-| `coverWords` | what says to cover or leave out names and numbers | cover\*, delete\*, leave out … | uždenk\*, ištrink\*, nerašyk\* … |
 | `offWords` | what tells to switch something off or untick it | switch off, turn off, untick … | išjunk\*, nuimkite varnel\* … |
 
 Rule `touch` (an error in a published lesson): a step to do in a lesson for computers too that
@@ -125,9 +124,6 @@ that names the window's key in bold in its text or warning (in sight: the folded
 and a short version with that key says it in one of its lines ("A window about cookies opens first? Press **Reject all**."). Whether a site
 shows the window depends on the country you serve: read the site signed out, from there, and list
 only what you saw.
-Rule `private-data` (an error in a published lesson): a lesson that gives AI a real letter or
-message (`shares: document`) says in its short version, with a word of `coverWords`, to cover or
-leave out the names and numbers first ([LESSONS.md](LESSONS.md#private-details)).
 Rule `switch-state` (an error): a step with a word of `offWords` whose drawing rings a switch draws
 that switch on, as the learner finds it ([CAPTURE.md](CAPTURE.md#drawings-without-words)).
 

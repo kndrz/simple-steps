@@ -768,66 +768,6 @@ describe('lesson checks', () => {
     ).toEqual([]);
   });
 
-  it('private-data: a real letter or message goes to AI only after a step that covers names and numbers (review 2026-12-20)', () => {
-    const words = hintWordsOf({ coverWords: 'cover*, leave out' });
-    const found = (l: Lesson, hintWords = () => words) =>
-      checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '' }, { ...ctx, hintWords })
-        .filter((i) => i.rule === 'private-data')
-        .map((i) => `${i.level} ${i.where}`);
-    const ai = { 'ai-stage': 'ask', teaches: ['ai-photo'], short: ['Cover your name and numbers.', 'Take a photo.', 'Ask AI.'] };
-    const cover = {
-      title: 'Cover your details',
-      kind: 'do',
-      text: 'Cover it.',
-      covers: true,
-      away: 'none',
-      image: { src: 'media/shared/paper.svg', alt: 'x' },
-    };
-    const add = {
-      title: 'Add the photo',
-      kind: 'do',
-      text: 'Press it.',
-      shares: 'document',
-      image: { src: 'media/shared/marked.svg', alt: 'x' },
-    };
-    const at = (...steps: Record<string, unknown>[]) => ({ ...ai, steps });
-    // The review's case: the photo goes to AI with nothing covered first.
-    expect(found(lesson(at(add, cover)))).toEqual(['error step 2', 'error step 1']);
-    expect(found(lesson(at(cover, add)))).toEqual([]);
-    // Covered in the same step is not a step of its own; a step to read cannot cover.
-    expect(found(lesson(at({ ...add, covers: true })))).toEqual(['error step 1', 'error step 1']);
-    expect(found(lesson(at({ ...cover, kind: 'read' }, add)))).toEqual(['error step 1']);
-    // A made-up example, or nothing private (own words, a photo of a part): no covering needed.
-    expect(found(lesson(at({ ...add, shares: 'example' })))).toEqual([]);
-    expect(found(lesson(at({ ...add, shares: 'nothing-private' })))).toEqual([]);
-    // An AI lesson with a skill that gives AI something to read says what it gives.
-    expect(found(lesson({ ...ai }))).toEqual(['error lesson']);
-    expect(found(lesson({ ...ai, teaches: ['ai-draft'], uses: ['copy-paste'] }))).toEqual(['error lesson']);
-    expect(found(lesson({ ...ai, teaches: ['ai-draft'] }))).toEqual([]);
-    expect(found(lesson({ ...ai, 'ai-stage': undefined, teaches: ['copy-paste'] }))).toEqual([]);
-    // The short version says to cover them too (meta.coverWords); silent in a language without the list.
-    const unsaid = { ...at(cover, add), short: ['Take a photo.', 'Ask AI.', 'Check the dates.'] };
-    expect(found(lesson(unsaid))).toEqual(['error short']);
-    expect(found(lesson({ ...unsaid, short: ['Leave out names and numbers.', 'Take a photo.', 'Ask AI.'] }))).toEqual([]);
-    expect(found(lesson(unsaid), () => hintWordsOf({}))).toEqual([]);
-    // Second review 2026-12-20: paste into the AI app, delete names there, then send. However the
-    // steps are marked, cleaning in the app or after the share is refused.
-    const open = { url: 'https://chat.example', name: 'Chat' };
-    const paste = { ...add, title: 'Paste it into the AI app', shares: undefined, open };
-    const clean = { ...cover, title: 'Delete names and numbers', away: undefined };
-    const send = { ...add, title: 'Send it' };
-    expect(found(lesson(at(paste, clean, send)))).toEqual(['error step 2']);
-    expect(found(lesson(at({ ...paste, shares: 'document' }, clean, { ...send, shares: undefined })))).toEqual([
-      'error step 2',
-      'error step 1',
-    ]);
-    expect(found(lesson(at({ ...clean, open }, send)))).toEqual(['error step 1']);
-    // The safe order: a copy cleaned outside the app, then pasted (the step that shares it).
-    expect(found(lesson(at(clean, { ...paste, shares: 'document' }, { ...send, shares: undefined })))).toEqual([]);
-    expect(stepShape(lesson(at(cover, add)).steps[1]!).marks).toBe('shares: document');
-    expect(stepShape(lesson(at(cover, add)).steps[0]!).marks).toBe('away: none + covers: true');
-  });
-
   it("first-visit: a window's other keys follow after + (Google's phone window hides Reject all behind Read more)", () => {
     const words = hintWordsOf({ cookieWindows: 'gemini.google.com = Reject all + Read more' });
     expect(words.cookies).toEqual([{ host: 'gemini.google.com', key: 'Reject all', more: ['Read more'] }]);
