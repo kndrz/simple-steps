@@ -870,7 +870,7 @@ fix (`I am comign`).
 - **A picture never shows the verdict.** A step picture with a green tick or a red cross ("do this,
   not that") answers the question before the learner does: use one without them, or none. A ring
   or a number may set the scene ("the circled button"), but not single out the right answer among
-  the choices. A question may have no picture (a hint).
+  the choices. A question may have no picture; a lesson whose questions all have none is a hint.
 - **Rules** (`lessons:check` rule `practice` and the build refuse the rest): the step exists and is a `do` step, a task
   names parts and states the screen has, what it names (its target, its `wrong:` parts) is on view
   in the state it is asked in (its `show:`, or the one of the task before: a result is on view in
@@ -878,7 +878,8 @@ fix (`I am comign`).
   answer; an item on view that is an ad (`ad:`) or looks like the target (the same icon) has its
   own `wrong:` words (found by the screen's structure). A question has a right and a wrong answer,
   every answer has `why:`, and an SVG picture holds no green tick or red cross badge; a lesson
-  without `check:`, or with fewer or more than 2 to 3 questions, is a hint. Every language has the same `practice.yaml`
+  without `check:`, with fewer or more than 2 to 3 questions, or with no picture on any of them, is
+  a hint. Every language has the same `practice.yaml`
   apart from the words (rule `structure`). An item (a link, a result, an app, a row, an answer)
   takes only its own keys: in a one-line item a comma ends the text, so
   `{ text: Yes, the card, right: true }` is refused; quote the text or write the item over several
@@ -1005,7 +1006,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
 | `{{country}}` (or "Adapt for your country") left anywhere; a link to a site of one country (a national domain, a government site) outside a place listed under `country:`; a translation that has not checked a `country:` place of its source (`countryChecked:`), or keeps it word for word ([country facts](#country-facts)) | |
 | a `TODO` left anywhere | |
-| a Check yourself answer without `why:`; an SVG question picture with a green tick or a red cross badge; a Try it item on view that is an ad or looks like the target with no `wrong:` words (rule `practice`, [Try it and Check yourself](#try-it-and-check-yourself)) | a lesson without Check yourself questions, or with fewer or more than 2 to 3 |
+| a Check yourself answer without `why:`; an SVG question picture with a green tick or a red cross badge; a Try it item on view that is an ad or looks like the target with no `wrong:` words (rule `practice`, [Try it and Check yourself](#try-it-and-check-yourself)) | a lesson without Check yourself questions, with fewer or more than 2 to 3, or none with a picture |
 | | the lessons with `unverified:`: with their steps and a note where `site.config.yaml` allows them (`allowUnverified`), only their short version elsewhere |
 | a straight `"` or another language's quotation mark in what learners read, or a quote never closed (each language's marks: `meta.quotes` in `locales/<lang>.json`) | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |

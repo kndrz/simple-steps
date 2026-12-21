@@ -1591,6 +1591,14 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
   }
   if (practice.check && lesson.draft)
     add('warning', 'practice', 'practice › check', 'the lesson has draft: true, so the questions are not shown yet');
+  if (questions.length && questions.every((q) => !q.image)) {
+    add(
+      'warning',
+      'practice',
+      'practice › check › pictures',
+      'no question has a picture: one of the screen or the situation is easier to answer (never one that shows the answer)',
+    );
+  }
   for (const [i, q] of questions.entries()) {
     const at = `practice › check › question ${i + 1}`;
     text(`${at} › question`, q.question, 'block');
@@ -1609,10 +1617,9 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
       goesOut(`${at} › answer`, a.text);
       goesOut(`${at} › why`, a.why);
     }
-    if (!q.image) {
-      add('warning', 'practice', at, 'no picture: a question about a picture of the screen is easier to answer');
-      continue;
-    }
+    // A question may go without a picture (none fits, or every one would answer it); a lesson
+    // whose questions all do is a hint, once.
+    if (!q.image) continue;
     media(`${at} › image`, q.image.src);
     // A tick or a cross on the picture answers the question before the learner does.
     const marks = q.image.src.endsWith('.svg') ? verdictMarks(read(q.image.src) ?? '') : 0;

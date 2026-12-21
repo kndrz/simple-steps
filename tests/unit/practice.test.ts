@@ -584,7 +584,11 @@ describe('lesson checks of practice.yaml', () => {
   it('every answer of a question says why, the right ones too (decision 010)', () => {
     const q = practice().check[0]!;
     const without = (right: boolean) =>
-      parsed(practice({ check: [{ ...q, answers: q.answers.map((a) => (Boolean(a.right) === right ? { text: a.text, right: a.right } : a)) }, q] }));
+      parsed(
+        practice({
+          check: [{ ...q, answers: q.answers.map((a) => (Boolean(a.right) === right ? { text: a.text, right: a.right } : a)) }, q],
+        }),
+      );
     for (const right of [true, false]) {
       const found = issues(without(right)).filter((i) => i.level === 'error');
       expect(found.map((i) => i.where)).toEqual([`practice › check › question 1 › answer ${right ? 1 : 2}`]);
@@ -667,6 +671,13 @@ describe('lesson checks of practice.yaml', () => {
       { level: 'warning', message: expect.stringMatching(/before draft: true goes/) },
     ]);
     expect(warn(parsed(practice()))).toEqual([]);
+  });
+
+  it('a question may go without a picture; a lesson whose questions all do is one hint', () => {
+    const hints = (p: Practice) => issues(p).filter((i) => i.level === 'warning' && /no question has a picture/.test(i.message));
+    expect(hints(parsed(practice()))).toHaveLength(1);
+    const q = practice().check;
+    expect(hints(parsed(practice({ check: [{ ...q[0], image: { src: 'media/shared/q.svg', alt: 'A list' } }, q[1]] })))).toEqual([]);
   });
 
   it('questions without a Try it: valid, checked and shown like any', () => {
