@@ -412,8 +412,9 @@ forks should read **Changed** and **Removed** before pulling).
   the text twice as big a laptop shows a step in one column, the top keys in one row (the step's
   room in rem, not the screen's width), a ticked "I did it" no longer pushes the page sideways on a
   phone, a key's words keep their room at 320px, and the step fits itself again when the text size
-  changes while it is open. "Where do I start?" on a phone: the answers right under the question,
-  the line about it after them, so the first answer is on a 320 × 568 phone's first screen. The
+  changes while it is open (Try it's drawn screen too, so what a task asks to press stays in its
+  window). "Where do I start?" on a phone: the answers right under the question, the line about it
+  after them, so the first answer is on a 320 × 568 phone's first screen. The
   come-back card is tight on every screen (196 to 230px on a laptop, now 160px; across a page its
   keys stand right of its words, 94px). Try it's drawn address bar takes a row of its own under
   400px, so "accounts.google.com" no longer breaks in two at 390px. On the card, "Print this page"
