@@ -49,7 +49,6 @@ short:
   - An email address is your address on the internet. Bills, login codes and messages arrive there.
   - It is free. You pick a name and a password, and it is yours.
   - Keep your phone next to you. Most email services send a code by text message to check it is you.
-  - Write the address and the password on paper, and keep the paper at home.
 explain:
   image: media/shared/explain/letter-box.svg
   alt: A wall of letter boxes. One is yellow, has a blue name plate and a letter in its slot. A person stands beside it with a key. Someone else brings another letter.
@@ -110,7 +109,7 @@ steps:
       alt: Google's page that asks for an email address or phone number. An arrow points at the link “Don't have an email address or phone number?” under the field.
       credit: Gmail is a trademark of Google LLC.
       marked: ['Don''t have an email address or phone number?']
-    tip: You do not see this page and Google offers addresses straight away? That is fine. Go to the next step.
+    tip: You do not see this page and Google offers addresses straight away? Go to the next step.
   - title: Choose your address
     kind: do
     text: |
@@ -135,10 +134,9 @@ steps:
       credit: Gmail is a trademark of Google LLC.
       marked: [Password, Confirm, Show password]
     tip: |
-      A password that works well is three words that do not belong together, plus a number.
+      A password that works well is three words that do not belong together, plus a number. You can write the address and password down and keep them at home.
 
       Your iPhone offered a password of its own? Press **Other Options**, then **Choose My Own Password**, and make up yours.
-    warning: Write the address and password on paper, and keep the paper at home, not in your wallet.
   - title: Confirm with your phone
     kind: do
     away: notice
@@ -151,11 +149,11 @@ steps:
       alt: A phone with a text message that holds a 6-digit code, marked with the number 1. An arrow points to a page where the number 2 marks the field for the code. The button under it is circled.
       marked: [Next]
     tip: |
-      Scan a QR code on the computer with your phone's camera and do what the phone shows. You may have to send a text message: it usually costs the same as any other. On a phone, Google checks that phone itself or asks for its number.
+      Nothing asked? Go to the next step. Read the code in the notification and do not open the message: the lesson stays in front. Notification gone? Swipe down from the top edge of the screen.
 
-      The phone itself shows a QR code anyway? It cannot scan its own screen. Look on Google's page for another way, such as a text message. None? Make the account on a computer, with your phone beside you.
+      Scan a QR code on the computer with your phone's camera and do what the phone shows. You may have to send a text message: it usually costs the same as any other.
 
-      This is how Google checks that a person is making the account. Nothing asked? Go to the next step. Read the code in the notification and do not open the message: the lesson stays in front. Notification gone? Swipe down from the top edge of the screen. Doing this on a computer? You can open the message on your phone.
+      The phone itself shows a QR code anyway? Look on Google's page for another way, such as a text message. None? Make the account on a computer, with your phone beside you.
     warning: Never tell or forward this code to anyone.
   - title: Agree to the terms
     kind: do
@@ -168,12 +166,10 @@ steps:
       alt: 'Two pages with an arrow between them. First, a page with one empty field: 1 is the light button on the left. Then a long page of text, scrolled to its end: 2 is the dark button at the bottom.'
       marked: [Skip, I agree]
     tip: |
-      Two ways to set up personalisation? The quick one usually switches everything on; the manual one lets you choose. You can change these settings at any time at [myaccount.google.com](https://myaccount.google.com).
+      Two ways to set up personalisation? The quick one usually switches everything on; the manual one lets you choose.
 
       Next time, press **Open gmail.com** in [step 1](lesson:01-email/1), or use the Gmail app (Android phones already have it). In the app, add this account: press the round picture at the top right, then choose to add another account. From then on, you only need the address and the password.
 ---
-Keep your phone, a sheet of paper and a pen next to you.
-
 Have an Android phone? Then you most likely have a Gmail address already. To see it, open the Gmail app and press the round picture at the top right.
 
 It is easiest to read the lesson on one device and make the email address on another. Only have a phone? That works too: the lesson and Google will be in separate tabs.

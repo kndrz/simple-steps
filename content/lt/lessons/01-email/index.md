@@ -47,7 +47,6 @@ short:
   - El. pašto adresas – tai jūsų adresas internete. Į jį ateina sąskaitos, prisijungimo kodai ir laiškai.
   - Jis nemokamas. Sugalvojate vardą ir slaptažodį – ir adresas jūsų.
   - Telefoną laikykite šalia. Dauguma el. pašto tarnybų atsiunčia kodą SMS žinute – taip patikrina, kad tai jūs.
-  - Adresą ir slaptažodį užsirašykite ant popieriaus ir laikykite namuose.
 explain:
   image: media/shared/explain/letter-box.svg
   alt: Pašto dėžučių siena. Viena dėžutė geltona, su mėlyna vardo lentele ir laišku plyšyje. Šalia stovi žmogus su raktu. Kitas žmogus atneša dar vieną laišką.
@@ -108,7 +107,7 @@ steps:
       alt: „Google“ puslapis, prašantis el. pašto adreso arba telefono numerio. Rodyklė rodo į nuorodą „Neturite el. pašto adreso ar telefono numerio?“ po laukeliu.
       credit: Gmail yra Google LLC prekių ženklas.
       marked: ['Neturite el. pašto adreso ar telefono numerio?']
-    tip: Tokio puslapio nematote, o iš karto siūlomi adresai? Viskas gerai – eikite prie kito žingsnio.
+    tip: Tokio puslapio nematote, o iš karto siūlomi adresai? Eikite prie kito žingsnio.
   - title: Sugalvokite savo adresą
     kind: do
     text: |
@@ -133,10 +132,9 @@ steps:
       credit: Gmail yra Google LLC prekių ženklas.
       marked: [Slaptažodis, Patvirtinti, Rodyti slaptažodį]
     tip: |
-      Gerai tinka toks slaptažodis – trys nesusiję žodžiai ir skaičius.
+      Gerai tinka toks slaptažodis – trys nesusiję žodžiai ir skaičius. Adresą ir slaptažodį galite užsirašyti ir laikyti namuose.
 
       „iPhone“ pats pasiūlė slaptažodį? Paspauskite **Kitos parinktys**, tada **Rinktis savo slaptažodį** ir sugalvokite savo.
-    warning: Adresą ir slaptažodį užsirašykite ant popieriaus ir laikykite namuose, ne piniginėje.
   - title: Patvirtinkite telefonu
     kind: do
     away: notice
@@ -149,11 +147,11 @@ steps:
       alt: Telefone – SMS žinutė su 6 skaitmenų kodu, pažymėta skaičiumi 1. Rodyklė rodo į puslapį, kuriame skaičiumi 2 pažymėtas laukelis kodui. Po juo esantis mygtukas apibrėžtas.
       marked: [Kitas]
     tip: |
-      Kompiuteryje rodomą QR kodą nuskenuokite telefono kamera ir darykite, ką rodo telefonas. Gali tekti išsiųsti SMS žinutę: paprastai ji kainuoja kaip įprasta. Telefone „Google“ patikrina patį telefoną arba prašo jo numerio.
+      Nieko neprašo? Eikite prie kito žingsnio. Kodą skaitykite pranešime, žinutės neatidarę: pamoka liks priekyje. Pranešimas dingo? Perbraukite nuo viršutinio ekrano krašto žemyn.
 
-      Telefone vis tiek rodomas QR kodas? Savo ekrano jis nenuskenuos. „Google“ puslapyje ieškokite kito būdo, pavyzdžiui, SMS žinutės. Nėra? Paskyrą kurkite kompiuteryje, telefoną pasidėję šalia.
+      Kompiuteryje rodomą QR kodą nuskenuokite telefono kamera ir darykite, ką rodo telefonas. Gali tekti išsiųsti SMS žinutę: paprastai ji kainuoja kaip įprasta.
 
-      Taip „Google“ patikrina, ar paskyrą kuria žmogus. Nieko neprašo? Eikite prie kito žingsnio. Kodą skaitykite pranešime, žinutės neatidarę: pamoka liks priekyje. Pranešimas dingo? Perbraukite nuo viršutinio ekrano krašto žemyn. Darote kompiuteryje? Žinutę galite atidaryti telefone.
+      Telefone vis tiek rodomas QR kodas? „Google“ puslapyje ieškokite kito būdo, pavyzdžiui, SMS žinutės. Nėra? Paskyrą kurkite kompiuteryje, telefoną pasidėję šalia.
     warning: Kodo niekam nesakykite ir nepersiųskite.
   - title: Sutikite su sąlygomis
     kind: do
@@ -166,12 +164,10 @@ steps:
       alt: 'Du puslapiai, tarp jų rodyklė. Pirmajame – vienas tuščias laukelis: 1 – šviesus mygtukas kairėje. Antrasis – ilgas teksto puslapis, paslinktas iki galo: 2 – tamsus mygtukas apačioje.'
       marked: [Praleisti, Sutinku]
     tip: |
-      Siūlomi du suasmeninimo būdai? Greitasis paprastai viską įjungia, rankinis leidžia pasirinkti. Šiuos nustatymus bet kada pakeisite svetainėje [myaccount.google.com](https://myaccount.google.com).
+      Siūlomi du suasmeninimo būdai? Greitasis paprastai viską įjungia, rankinis leidžia pasirinkti.
 
       Kitą kartą paspauskite **Atidaryti gmail.com** [1 žingsnyje](lesson:01-email/1) arba naudokitės programėle „Gmail“ („Android“ telefonuose ji jau yra). Į ją šią paskyrą pridėsite paspaudę apvalų paveikslėlį viršuje dešinėje ir pasirinkę pridėti kitą paskyrą. Tada reikės tik adreso ir slaptažodžio.
 ---
-Pasidėkite šalia telefoną, lapą ir rašiklį.
-
 Turite „Android“ telefoną? Tada „Gmail“ adresą greičiausiai jau turite. Jį pamatysite programėlėje „Gmail“, paspaudę apvalų paveikslėlį viršuje dešinėje.
 
 Patogiausia pamoką skaityti viename įrenginyje, o el. paštą kurti kitame. Turite tik telefoną? Tiks ir jis: pamoka ir „Google“ bus skirtinguose skirtukuose.
