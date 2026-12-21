@@ -96,7 +96,7 @@ steps:
     image:
       src: media/lt/00-how-to-use/7.webp
       alt: Pradžios puslapio nuotrauka. Rodyklė rodo į geltoną mygtuką „Tęsti nuo ten, kur sustojote“. Po juo parašyta, kurioje pamokoje ir žingsnyje sustojote.
-    tip: Jokios paskyros nereikia. Kitame telefone ar kompiuteryje svetainė šių žingsnių nežinos.
+    tip: Kitame telefone ar kompiuteryje svetainė šių žingsnių nežinos.
   - title: Pereikite tarp pamokos ir svetainės
     kind: do
     only: [android]
@@ -165,6 +165,6 @@ steps:
     image:
       src: media/shared/how-to-use/new-tab-computer.svg
       alt: 'Du naršyklės langai. 1: svetainė naujame skirtuke, apibrėžtas pamokos skirtukas šalia jo. Rodyklė veda į antrą langą: vėl matoma pamoka. 2: apibrėžtas svetainės skirtukas šalia jos.'
-    tip: Tokį mygtuką rasite daugelyje pamokų. Užduotį darote kitoje programoje, ne naršyklėje? Paspauskite naršyklės ženkliuką ekrano apačioje („Mac“ kompiuteryje – juostoje „Dock“). Pamoką taip pat galite atsispausdinti (**Įstrigote?**) arba skaityti kitame įrenginyje.
+    tip: Tokį mygtuką rasite daugelyje pamokų. Užduotį darote kitoje programoje, ne naršyklėje? Paspauskite naršyklės ženkliuką ekrano apačioje („Mac“ kompiuteryje – juostoje „Dock“).
 ---
 Ši pamoka trumpa. Visos kitos pamokos veikia taip pat.

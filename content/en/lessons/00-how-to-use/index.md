@@ -97,7 +97,7 @@ steps:
     image:
       src: media/en/00-how-to-use/7.webp
       alt: A screenshot of the home page. An arrow points at the yellow button “Continue where you stopped”. Under it, the lesson and step where you stopped.
-    tip: No account is needed. On another phone or computer, the website does not know these steps.
+    tip: On another phone or computer, the website does not know these steps.
   - title: Switch between the lesson and the website
     kind: do
     only: [android]
@@ -166,6 +166,6 @@ steps:
     image:
       src: media/shared/how-to-use/new-tab-computer.svg
       alt: 'Two browser windows. 1: a website in a new tab, the lesson''s tab next to it ringed. An arrow leads to the second window: the lesson again. 2: the website''s tab next to it ringed.'
-    tip: Many lessons have a button like this. Doing the task in another program, not the browser? Press the browser's icon at the bottom of the screen (on a Mac, in the Dock). You can also print the lesson (**Stuck?**) or read it on a second device.
+    tip: Many lessons have a button like this. Doing the task in another program, not the browser? Press the browser's icon at the bottom of the screen (on a Mac, in the Dock).
 ---
 This lesson is short. Every other lesson works the same way.
