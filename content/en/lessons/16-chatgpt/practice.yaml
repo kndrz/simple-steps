@@ -120,3 +120,45 @@ try:
         hint: Press the first line, **Improve the model for everyone**.
   done:
     text: 'Training is off in the practice. Now do it for real in the ChatGPT tab: press your name, **Settings**, **Data controls**. Then switch off **Improve the model for everyone**.'
+
+# "Check yourself" (docs/LESSONS.md, "Try it and Check yourself"): ideas, not the exact labels, which
+# nobody checked on a signed-in screen. Translating: keep the order of the answers, right: and the pictures.
+check:
+  - question: You want to find your ChatGPT chats again next week. What do you need?
+    image:
+      src: media/shared/chatgpt/send.svg
+      alt: The ChatGPT page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
+    answers:
+      - text: A free account.
+        right: true
+        why: It saves your chats, so you can go on later.
+      - text: A paid plan.
+        why: No need to pay. A free account saves your chats too.
+      - text: Nothing. ChatGPT keeps every chat anyway.
+        why: Without an account nothing is saved. Sign up for free first.
+  - question: You said your question into the microphone. Your words are now in the text field. What do you do?
+    image:
+      src: media/shared/chatgpt/voice.svg
+      alt: 'Two ChatGPT pages. Left: 1 marks the microphone in the text field. Right: while you speak, a wavy line fills the field; 2 marks the round button with a square at its end.'
+    answers:
+      - text: Read them, fix a wrong word, then send.
+        right: true
+        why: The microphone sometimes mishears a word, a name most of all. A quick look saves a strange answer.
+      - text: Send them at once. It never mishears.
+        why: It does, now and then. That is why the words wait in the field for you.
+      - text: Delete them and type the question instead.
+        why: No need. Fix the one wrong word and send.
+  - question: In ChatGPT's settings, you switch off the circled switch, the one for AI training. What changes?
+    image:
+      src: media/shared/chatgpt/settings.svg
+      alt: The settings of ChatGPT. 1 is your name at the bottom of the side menu. 2 is the line with a gear in the small menu. 3 is the section with a database sign. 4 is the first switch, still on, circled.
+    answers:
+      - text: Your chats are no longer used for AI training.
+        right: true
+        why: That is all it does. Your chats and the answers stay as they were.
+      - text: Your old chats are deleted.
+        why: Nothing is deleted. You delete a chat yourself, in the list of chats.
+      - text: The answers get worse.
+        why: The answers stay the same. The switch is only about training.
+      - text: New chats are no longer saved.
+        why: They are saved as before. For a chat that is not kept, use a temporary chat.
