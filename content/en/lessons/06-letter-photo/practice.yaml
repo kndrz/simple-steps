@@ -1,4 +1,4 @@
-# "Try it" for lesson 6 (docs/LESSONS.md, "Try it").
+# "Try it" and "Check yourself" for lesson 6 (docs/LESSONS.md, "Try it").
 # Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The apps'
 # names are the usual names of these apps on a phone in your language.
 try:
@@ -27,3 +27,40 @@ try:
   done:
     text: 'Now do it for real: take a photo of your letter.'
     show: opened
+
+check:
+  - question: Your photo of the letter cuts off the bottom of the sheet. What do you do?
+    answers:
+      - text: Take the photo again, with the whole sheet in it.
+        right: true
+        why: The amount and the date are often at the bottom. AI can only read what is in the photo.
+      - text: Send it. The top part is enough.
+        why: What matters may be at the bottom, such as the amount or the date. Take the photo again.
+      - text: Send it. AI will guess the rest.
+        why: AI cannot read what is not in the photo, and a guess is not your letter. Take it again.
+  - question: The answer says you have “arrears”. You do not know the word. What do you do?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
+    answers:
+      - text: Ask AI what “arrears” means.
+        right: true
+        why: Something you did not understand? Ask again. It never gets tired of questions.
+      - text: Skip it. The rest of the answer is clear.
+        why: That one word may be the point of the letter. Ask what it means.
+      - text: Guess it from the rest of the sentence.
+        why: A guess can be wrong, and the word may be the point. Asking takes a second.
+      - text: Take a new photo and start again.
+        why: No need. Ask in the text field under the answer.
+  - question: The answer says to pay by 15 March. The letter says 5 March. Which date counts?
+    image:
+      src: media/shared/explain/plain-words.svg
+      alt: At a counter, a person hands over a long letter. A helper hands back a short yellow note with three clear lines.
+    answers:
+      - text: 5 March, the date on the letter.
+        right: true
+        why: AI can misread a number. The paper itself counts.
+      - text: 15 March, the date AI gave.
+        why: AI reads fast and can misread a number. Go by the letter.
+      - text: Ask AI which date is right.
+        why: It may just agree with you. The letter counts. Not sure? Call the office.
