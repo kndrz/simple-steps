@@ -1043,7 +1043,9 @@ Learners' devices save steps by number. A step inserted into, removed from or mo
 lesson changes the numbers of the steps after it, so the same pull request adds a row at the end of
 `src/lib/progress/moves.ts` (a new id; never edit a row that has shipped). Without it, a learner who
 ticked the old step 3 sees the new step 3 ticked. Every language of a lesson keeps the same steps,
-so one row covers them all.
+so one row covers them all. With saving by email on (`features.progressSync`), the server keeps the
+ticks by number too: the same pull request adds a server migration that renumbers that lesson's
+rows (see the note at the top of `moves.ts`).
 
 ## Keeping facts fresh
 
