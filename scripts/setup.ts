@@ -21,8 +21,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
-import { parseDocument, type Document } from 'yaml';
-import { parseConfig } from '../src/lib/config.ts';
+import { isMap, parseDocument, type Document } from 'yaml';
+import { GONE_START_KEYS, parseConfig } from '../src/lib/config.ts';
 import { missingLogRetention } from '../src/lib/context.ts';
 import { LOCALE_PATTERN } from '../src/lib/locale-code.ts';
 import { answerHelp } from './lib/cli.ts';
@@ -141,7 +141,22 @@ export function applySetup(doc: Document, a: SetupAnswers): Document {
   doc.setIn(['legal', 'dataProtectionAuthority'], doc.createNode(a.authority));
   doc.setIn(['legal', 'hostingProvider'], doc.createNode(a.hosting));
   doc.setIn(['legal', 'emailProvider'], doc.createNode(a.emailProvider));
+  dropGoneStartKeys(doc);
   return doc;
+}
+
+/**
+ * An older config's start question ("Do you have an email address?", start.noEmail and
+ * start.hasEmail) is gone: its keys go, the rest of `start` stays (a block left empty goes too).
+ * Returns the keys it took out, for setup to say so. Nothing is guessed in their place: the new
+ * question's tasks are the site's own choice (docs/FORKING.md, "The start question").
+ */
+export function dropGoneStartKeys(doc: Document): string[] {
+  const gone = GONE_START_KEYS.filter((key) => doc.hasIn(['start', key]));
+  for (const key of gone) doc.deleteIn(['start', key]);
+  const start = doc.get('start');
+  if (gone.length && (!start || (isMap(start) && start.items.length === 0))) doc.delete('start');
+  return gone;
 }
 
 /** Things a fork still has to do for the languages it picked (files that don't exist yet). */
@@ -350,6 +365,7 @@ async function main() {
       emailProvider,
       lastUpdated: new Date().toISOString().slice(0, 10),
     };
+    const oldStart = GONE_START_KEYS.filter((key) => doc.hasIn(['start', key]));
     const text = applySetup(doc, answers).toString({ flowCollectionPadding: false });
     parseConfig(text, file); // same checks as the build; throws with a list of problems
 
@@ -358,6 +374,11 @@ async function main() {
     } else {
       writeFileSync(file, text);
       console.log(`\nsetup: wrote ${file} (${answers.siteName[defaultLocale]}, ${answers.url}${answers.basePath}, ${langs.join(' + ')})`);
+    }
+    if (oldStart.length) {
+      console.log(
+        `  note: took out start.${oldStart.join(' and start.')} (the old question "Do you have an email address?"). For the question "What do you want to do?", list its tasks under start.choices (docs/FORKING.md, "The start question")`,
+      );
     }
     for (const line of missingLanguageFiles(langs)) console.log(`  next: ${line}`);
     const noRetention = missingLogRetention(parseConfig(text, file));

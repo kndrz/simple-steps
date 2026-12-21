@@ -13,6 +13,7 @@ import {
   address,
   AUTHORITIES,
   applySetup,
+  dropGoneStartKeys,
   findAuthority,
   GITHUB_PAGES_HOST,
   newSiteId,
@@ -49,6 +50,21 @@ describe('setup', () => {
     // The operator details are this site's: they name its address, so a public build goes on.
     expect(c.operator.forUrl).toBe('https://pasos.test');
     expect(publicBuildProblem(c, {})).toBeNull();
+  });
+
+  it('an older config: the email question (start.noEmail / hasEmail) goes, nothing is guessed in its place', () => {
+    // The block as upstream shipped it until 2026-12: the build stops on it (tests/unit/config.test.ts).
+    const old = shipped.replace(/^start:\n(?:(?: {2}.*)?\n)*/m, 'start:\n  noEmail: 01-email\n  hasEmail: 05-first-ai-question\n\n');
+    expect(old).toContain('noEmail');
+    expect(() => parseConfig(old)).toThrow(/start\.noEmail, start\.hasEmail: the start question no longer asks/);
+    const c = parseConfig(applySetup(parseDocument(old), spain).toString());
+    expect(c.start).toBeUndefined();
+    expect(c.features).toEqual(parseConfig(shipped).features); // the rest stays
+    // Beside the new keys, only the old ones go, and setup is told which.
+    const both = parseDocument(shipped.replace(/^start:\n/m, 'start:\n  hasEmail: 05-first-ai-question\n'));
+    expect(dropGoneStartKeys(both)).toEqual(['hasEmail']);
+    expect(parseConfig(both.toString()).start).toEqual(parseConfig(shipped).start);
+    expect(dropGoneStartKeys(parseDocument(shipped))).toEqual([]);
   });
 
   it('a new site starts strict: no lesson marked unverified: goes live (allowUnverified: false)', () => {
