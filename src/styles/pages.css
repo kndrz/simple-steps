@@ -300,7 +300,7 @@
 }
 /* "What do you want to do?": up to four tasks, two by two on a wide screen (four is never three and
    one alone), the task in a key's words and the lesson it opens under it. On a phone one under the
-   other, closer, so the first two stand on the first screen. */
+   other and closer: the first task on the first screen of a 320 × 568 phone, three on a 390 × 844 one. */
 .start-choices .choice {
   min-height: 5rem;
 }
