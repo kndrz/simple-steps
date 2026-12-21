@@ -46,6 +46,7 @@ export const STEP_MOVES: readonly StepMove[] = [
   { id: '2026-12-simple-11', lesson: '11-explain-document', removed: [1], inserted: [] },
   { id: '2026-12-simple-12', lesson: '12-scam-check', removed: [3], inserted: [] },
   { id: '2026-12-simple-08', lesson: '08-part-photo', removed: [6], inserted: [] },
+  { id: '2026-12-simple-09', lesson: '09-quote-invoice', removed: [1], inserted: [] },
 ];
 
 /** One step number after a move, or null when its step went out. */

@@ -17,9 +17,9 @@ uses: [copy-paste, ask-ai]
 # - Lithuania: the tax office (VMI) answers tax questions by phone 1882:
 #   https://www.vmi.lt/cms/mokesciu-informacijos-centro-kontaktai
 # - chatgpt.com, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie window first,
-#   „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 2, rule first-visit). On a computer
-#   Enter sends at once, Shift and Enter make a new line (step 2, in sight: the notes are typed line by line).
-# Pictures of the AI app (steps 2, 3, 5, 6) are drawings of ChatGPT on a computer (public/media/shared/chatgpt/).
+#   „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 1, rule first-visit). On a computer
+#   Enter sends at once, Shift and Enter make a new line (step 1, in sight: the notes are typed line by line).
+# Pictures of the AI app (steps 1, 2, 4, 5) are drawings of ChatGPT on a computer (public/media/shared/chatgpt/).
 # Real screenshots are an option: capture/manual/09-quote-invoice.md.
 short:
   - 'Savais žodžiais parašykite DI, koks darbas: ką darysite, kokios medžiagos, kiek valandų, kokia kaina.'
@@ -38,35 +38,24 @@ explain:
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   short 5: VMI, the Lithuanian tax office
-  step 7 tip: VMI and its phone number 1882
+  step 6 tip: VMI and its phone number 1882
 steps:
-  - title: Susirašykite, ką žinote
-    kind: do
-    away: none
-    text: |
-      DI nežino nei jūsų darbo, nei kainų. Viską turite pasakyti patys.
-
-      Pirmiausia pasižymėkite: kokie darbai, kokios medžiagos, kiek laiko užtruks, kokia kaina ir kada galite pradėti. Rašykite popieriuje ar telefone.
-    image:
-      src: media/shared/ai/notes.svg
-      alt: 'Užrašų lapas su penkiomis eilutėmis: darbai, medžiagos, laikas, kaina ir data. Eilutės apibrėžtos.'
-  - title: Parašykite tai DI savais žodžiais
+  - title: Parašykite DI, koks darbas
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Parašykite užrašus, pavyzdžiui: **Vonios plytelės, 12 kvadratinių metrų, 960 eurų, 4 dienos.**
+      Parašykite užrašus: darbai, medžiagos, laikas, kaina ir kada pradėsite. Pavyzdžiui: **Vonios plytelės, 12 kvadratinių metrų, 960 eurų, 4 dienos.**
 
       Dar nesiųskite. Kompiuteryje naujai eilutei – „Shift“ ir „Enter“ kartu.
     image:
       src: media/shared/chatgpt/type.svg
       alt: „ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Padidėjusiame teksto laukelyje – kelios užrašų eilutės, laukelis apibrėžtas. Mikrofono ženklas – apačioje dešinėje, šalia apvalaus siuntimo mygtuko.
     tip: |
-      Gražiai rašyti nebūtina. Ilgesnis pavyzdys: „Vonios remontas: nuimti senas plyteles, išklijuoti 12 kvadratinių metrų naujų. Darbas – 960 eurų, 4 dienos. Plyteles perka klientas. Pradėsiu kovo 3 dieną.“ Kliento duomenis įrašysite patys, kai tekstas bus paruoštas. Kompiuteryje vienas „Enter“ iškart išsiunčia.
+      Gražiai rašyti nebūtina. Ilgesnis pavyzdys: „Vonios remontas: nuimti senas plyteles, išklijuoti 12 kvadratinių metrų naujų. Darbas – 960 eurų, 4 dienos. Plyteles perka klientas. Pradėsiu kovo 3 dieną.“
 
-      Rašyti nepatogu? Paspauskite mikrofono ženklą ir viską pasakykite balsu. Galite naudoti ir kitą DI programėlę ([kaip ją atidaryti](lesson:05-first-ai-question)).
-    warning: Kliento vardo, adreso ir telefono nerašykite.
+      Rašyti nepatogu? Paspauskite mikrofono ženklą ir viską pasakykite balsu.
   - title: Paprašykite kainos pasiūlymo
     kind: do
     text: |
@@ -76,7 +65,6 @@ steps:
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas tekstas. Laukelio dešinėje apibrėžtas apvalus siuntimo mygtukas su rodykle.
-    tip: Kompiuteryje klavišas „Enter“ iškart išsiunčia. Naujai eilutei kartu nuspauskite „Shift“ ir „Enter“.
   - title: Patikrinkite kiekvieną skaičių
     kind: do
     text: |
@@ -109,7 +97,7 @@ steps:
     text: |
       Po atsakymu paspauskite du lapelius. El. laiške ar žinutėje palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti** (kompiuteryje – „Ctrl“ ir „V“, „Mac“ – „Cmd“ ir „V“). Ištrinkite DI žodžius prieš tekstą ir po jo.
 
-      Įrašykite kliento vardą ir viską, kas [laužtiniuose skliaustuose]. Perskaitykite ir siųskite.
+      Įrašykite kliento vardą ir viską, kas [laužtiniuose skliaustuose]. Tada siųskite.
     image:
       src: media/shared/chatgpt/copy.svg
       alt: „ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Po „ChatGPT“ parašytu tekstu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.
@@ -120,7 +108,7 @@ steps:
     text: |
       DI galite paprašyti parašyti ir sąskaitos tekstą. Bet sąskaitoje yra privalomų dalykų, ir jie priklauso nuo to, kaip įforminta jūsų veikla.
 
-      Ko būtinai reikia jūsų sąskaitoje, klauskite buhalterio arba mokesčių inspekcijos. DI čia gali suklysti.
+      Ko būtinai reikia jūsų sąskaitoje, klauskite buhalterio arba mokesčių inspekcijos.
     image:
       src: media/shared/ai/ask-expert.svg
       alt: Dokumentas su klaustuku. Rodyklė rodo į žmogų prie stalo, kuris į klausimą atsako.
