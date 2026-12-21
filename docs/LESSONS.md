@@ -65,6 +65,8 @@ A lesson moves to `status: published` when:
   place on it.
 - [ ] A reader went through [the rubric](review/LESSON-RUBRIC.md) (a person, or an AI assistant
   with the review prompt); its FAIL lines are fixed or answered in the pull request.
+- [ ] It ends with two or three Check yourself questions, a reason on every answer
+  ([Try it and Check yourself](#try-it-and-check-yourself), rubric point 13).
 - [ ] A native speaker read it aloud ([review](#4-review-pull-request)), and the
   [translation-ready checklist](#translation-ready-checklist) holds.
 - [ ] A lesson about another company's app has `reviewed:` and its sources.
@@ -737,9 +739,11 @@ steps:
 
 ### Try it and Check yourself
 
-A lesson can let the learner practise on a screen of our own before they do it for real, and ask
-two or three questions at the end. Both live in an optional file next to the lesson,
-`content/<lang>/lessons/<id>/practice.yaml`; the lesson's own file does not change.
+A lesson can let the learner practise on a screen of our own before they do it for real, and
+every lesson asks two or three questions at the end ([decision 010](decisions/DECISIONS.md#010-the-teaching-loop-not-the-retention-game)).
+Both live in a file next to the lesson, `content/<lang>/lessons/<id>/practice.yaml` (a lesson
+may have `check:` without `try:`); the lesson's own file does not change. `npm run new-lesson`
+writes the file with two questions to fill in.
 
 <img src="screenshots/try-it-phone-light.png" alt="A phone with a look-alike search page under a step: results, the first one labelled as an ad; under the screen the answer after pressing the ad: Not there yet, this one is marked as paid for, pick a result below." width="260"> <img src="screenshots/try-it-check-phone-light.png" alt="A phone with Check yourself: a question with a drawing of search results, the right answer open with Right and why, and a wrong one." width="260">
 
@@ -793,10 +797,15 @@ try:
 
 check:                          # "Check yourself": 2 or 3 questions
   - question: Why skip the first result in this picture?
-    image: { src: media/shared/search/results.svg, alt: … }
-    answers:                    # 2 to 4; at least one right and one not
-      - { text: It is an ad. Someone paid to put it first., right: true, why: … }
-      - { text: It is the best recipe., why: The first place of an ad is bought, not earned. }
+    image:                      # optional; never a tick or a cross on an answer
+      src: media/shared/search/results-plain.svg
+      alt: A list of search results. 1 is the dark label of the first result.
+    answers:                    # 2 to 4; one right, the others real mistakes; any order
+      - text: It is an ad. Someone paid to put it first.
+        right: true
+        why: Ads say **Sponsored** or **Ad**. They want to sell you something.   # every answer has one
+      - text: It is the best recipe.
+        why: The first place of an ad is bought, not earned.
 ```
 
 The screens, their parts (what a task may name besides the ids in `words:`) and their states:
@@ -845,14 +854,31 @@ fix (`I am comign`).
   words of its own under `wrong:`. The site puts "Right." before `right:` and "Not there yet."
   before `again:`, so neither starts with those words.
 - **No links** in a practice text (it never leads anywhere), plain short sentences like the steps.
-- **Check yourself** questions are about the lesson's main point, with a picture where it helps.
-  They open as a page from the lesson's end (`/lessons/<id>/check/`); each answer unfolds "Right."
-  or "Not this one." and `why:`. No score.
+- **Check yourself on every lesson.** Two or three questions on the lesson's main point (its
+  `teaches:` skills), in the steps' own words; at least one is a situation ("A message says your
+  parcel waits and asks for your card. What do you do?"), not the recall of a word. Two to four
+  answers: one right, the others mistakes a beginner really makes; no trick questions. They open
+  as a page from the lesson's end (`/lessons/<id>/check/`); each answer unfolds "Right." or "Not
+  this one." and its `why:`. No score, nothing stored.
+- **A reason on every answer**, the right ones too (the learner may have guessed): one or two
+  short sentences, within a step's letter budget, never starting with "Right" or "Wrong" (the site
+  says that).
+- **The order is mixed by the site.** Write the right answer first if you like: the page shows the
+  answers in an order worked out from the lesson's id and the question's number (`answerOrder` in
+  `src/lib/practice.ts`), the same in every language and on every build, without JavaScript. So
+  every language keeps the answers in the same order in its file.
+- **A picture never shows the verdict.** A step picture with a green tick or a red cross ("do this,
+  not that") answers the question before the learner does: use one without them, or none. A ring
+  or a number may set the scene ("the circled button"), but not single out the right answer among
+  the choices. A question may have no picture (a hint).
 - **Rules** (`lessons:check` rule `practice` and the build refuse the rest): the step exists and is a `do` step, a task
   names parts and states the screen has, what it names (its target, its `wrong:` parts) is on view
   in the state it is asked in (its `show:`, or the one of the task before: a result is on view in
   `results`, not on `home`), typing goes into a field, a choice has a right and a wrong
-  answer; fewer or more than 2 to 3 questions is a hint. Every language has the same `practice.yaml`
+  answer; an item on view that is an ad (`ad:`) or looks like the target (the same icon) has its
+  own `wrong:` words (found by the screen's structure). A question has a right and a wrong answer,
+  every answer has `why:`, and an SVG picture holds no green tick or red cross badge; a lesson
+  without `check:`, or with fewer or more than 2 to 3 questions, is a hint. Every language has the same `practice.yaml`
   apart from the words (rule `structure`). An item (a link, a result, an app, a row, an answer)
   takes only its own keys: in a one-line item a comma ends the text, so
   `{ text: Yes, the card, right: true }` is refused; quote the text or write the item over several
@@ -979,6 +1005,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
 | `{{country}}` (or "Adapt for your country") left anywhere; a link to a site of one country (a national domain, a government site) outside a place listed under `country:`; a translation that has not checked a `country:` place of its source (`countryChecked:`), or keeps it word for word ([country facts](#country-facts)) | |
 | a `TODO` left anywhere | |
+| a Check yourself answer without `why:`; an SVG question picture with a green tick or a red cross badge; a Try it item on view that is an ad or looks like the target with no `wrong:` words (rule `practice`, [Try it and Check yourself](#try-it-and-check-yourself)) | a lesson without Check yourself questions, or with fewer or more than 2 to 3 |
 | | the lessons with `unverified:`: with their steps and a note where `site.config.yaml` allows them (`allowUnverified`), only their short version elsewhere |
 | a straight `"` or another language's quotation mark in what learners read, or a quote never closed (each language's marks: `meta.quotes` in `locales/<lang>.json`) | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |

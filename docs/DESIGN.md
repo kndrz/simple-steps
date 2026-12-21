@@ -669,10 +669,12 @@ A field being typed into shows a still caret; nothing blinks or slides. On a nar
 or with big text the address bar moves under the browser's keys. No amber key in the block: Next
 stays the one amber key of the step.
 
-**Check yourself** (`/lessons/<id>/check/`, a plain key on the lesson's end page): two or three
-questions, each with "Question 1 of 3", a picture, and the answers as full-width plain keys. A key
+**Check yourself** (`/lessons/<id>/check/`, a plain key on every lesson's end page): two or three
+questions, each with "Question 1 of 3", most with a picture, and the answers as full-width plain
+keys in a mixed order (the same in every language, so the right one is not always first). A key
 opens its verdict under it: a tick and "Right." in green, or a cross and "Not this one." in grey,
-with one line why. The learner may open every answer; no score, nothing remembered. The amber key
+with one line why. The tick or the cross shows only once the key is open, and the picture never
+carries one. The learner may open every answer; no score, nothing remembered. The amber key
 is the next lesson. On a laptop (from 992px) each question stands like a step, its picture left,
 the question and its answers right, with a thin line between questions (without `:has()`, in old
 browsers, one column; `tests/e2e/look.spec.ts`).
