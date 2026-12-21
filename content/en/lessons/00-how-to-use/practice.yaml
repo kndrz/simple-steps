@@ -1,0 +1,34 @@
+# "Check yourself" for lesson 0 (docs/LESSONS.md, "Try it and Check yourself").
+# Translating: translate the words; keep the order of the answers, right: and the picture file. The bold
+# words are this website's own: write them as the steps of your lesson do (from locales/<lang>.json).
+check:
+  - question: You did what a step asks. What do you press?
+    answers:
+      - text: '**I did it, next** at the bottom.'
+        right: true
+        why: It ticks the step and goes on. That one alone is enough.
+      - text: '**Skip this step**.'
+        why: It goes on without a tick. Keep it for a step you leave out.
+      - text: The **I did it** box, then wait.
+        why: The box only ticks the step. Nothing here moves by itself, so press **I did it, next**.
+  - question: A step is not clear, and you are stuck. What do you do?
+    image:
+      src: media/shared/how-to-use/screen.svg
+      alt: A drawing of a lesson screen. A button at each top corner, then the circles of the steps, a picture and text. At the bottom, the Back and Next buttons.
+    answers:
+      - text: Press **Stuck?** at the top.
+        right: true
+        why: You can send the step to someone who can help, or print the whole lesson.
+      - text: Close the website. Something must be broken.
+        why: Nothing here can break. **Stuck?** at the top gets you help.
+      - text: Wait. Help pops up after a while.
+        why: Nothing here pops up by itself, and nothing has a timer. Press **Stuck?** at the top.
+  - question: Yesterday you stopped halfway. Today you open the website on the same phone. How do you go on?
+    answers:
+      - text: On the home page, press **Continue where you stopped**.
+        right: true
+        why: On this phone the website remembers which steps you have seen. You don't need to do anything.
+      - text: Make an account first.
+        why: No account needed. On this phone the website remembers by itself.
+      - text: Start the lesson again. The website forgot.
+        why: It did not forget. On this phone it remembers which steps you have seen.
