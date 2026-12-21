@@ -69,6 +69,8 @@ for (const { path, lang } of pages) {
   test(`/${path}: by keyboard and by touch every answer says right or not and why; text twice as big fits`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await page.goto(path);
+    // A button's name in a question or an answer shows bold, never its asterisks.
+    expect(await page.locator('main').textContent(), 'asterisks of **bold** in sight').not.toContain('**');
     const all = await answers(page);
     expect(all.length, 'answers').toBeGreaterThanOrEqual(4);
     for (const [i, answer] of all.entries()) {
