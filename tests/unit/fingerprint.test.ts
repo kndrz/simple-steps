@@ -68,7 +68,8 @@ describe('pictures of this website never show its name or logo', () => {
   const session = readFileSync('capture/lib/session.ts', 'utf8');
 
   it('every browser the capture opens hides the brand on our own pages', () => {
-    const opened = session.match(/await this\.browser\.newContext\(this\.contextOptions\(/g) ?? [];
+    // New tabs of the usual Chromium, and of Google Chrome itself (chromePage: lesson 20's store).
+    const opened = session.match(/await this\.browser\.newContext\(this\.contextOptions\(|\.launchPersistentContext\(/g) ?? [];
     const hidden = session.match(/await this\.withoutBrand\(ctx\);/g) ?? [];
     expect(opened.length).toBeGreaterThan(0);
     expect(hidden.length).toBe(opened.length);
