@@ -37,3 +37,39 @@ try:
   done:
     text: 'Now do it for real: think of three or four unrelated words and join them with hyphens.'
     show: new-password
+
+# "Check yourself" (same page of docs/LESSONS.md). Translating: keep the order of the answers, right:
+# and the picture file. The made-up password of question 1 is a dog's name and a year in your language.
+check:
+  - question: Your email needs a new password. You think of Rex2020, your dog's name and a year. Is it a good one?
+    image:
+      src: media/shared/safety/password-page.svg
+      alt: A phone at myaccount.google.com, its password page. Enlarged on the right, two fields for the new password, and under them the button is circled.
+    answers:
+      - text: No. Three or four unrelated words in a row are better.
+        right: true
+        why: A program finds a short password fast, a long one it does not. Rex2020 is short.
+      - text: Yes. Nobody knows my dog's name.
+        why: Programs try names and years first, millions a second. They do not need to know your dog.
+      - text: Yes, if I add ! at the end.
+        why: It stays short, and a short one is found fast. Length matters most.
+  - question: Your email has a strong password now. Your bank wants one too. Which do you use?
+    answers:
+      - text: A new one, made of other words.
+        right: true
+        why: Each account gets its own password. A thief with one copy then opens one door only.
+      - text: The email one. It is strong already.
+        why: Then one stolen copy opens both. Build a new one from other words.
+      - text: The email one with a 2 at the end.
+        why: That is nearly the same key. Build a new one from other words.
+  - question: You made two new passwords. Where do you keep them?
+    answers:
+      - text: In a notebook at home, away from the computer.
+        right: true
+        why: Thieves online cannot reach paper in your home. Note which account each one is for.
+      - text: On a note stuck to the screen.
+        why: Anyone who walks past can read it. Keep a notebook at home instead.
+      - text: In a photo on my phone.
+        why: Whoever sees your photos sees the passwords too. Write them in the notebook.
+      - text: In an email to myself.
+        why: Whoever gets into your email finds the list right there. Use the notebook.
