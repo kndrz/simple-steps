@@ -719,15 +719,27 @@ describe('"Check yourself": the answers in a mixed order', () => {
   const langs = contentLangs();
 
   it('is worked out from the lesson id and the question number: the same in every language', () => {
-    const [first, ...others] = langs;
     const where = (lang: string) =>
-      published(lang).map(
-        (q) =>
-          `${q.id} ${q.n}: ${mixedAnswers(q.id, q.n, q.answers)
+      new Map(
+        published(lang).map((q) => [
+          `${q.id} ${q.n}`,
+          mixedAnswers(q.id, q.n, q.answers)
             .map((a) => (a.right ? 'right' : 'other'))
-            .join(' ')}`,
+            .join(' '),
+        ]),
       );
-    for (const lang of others) expect(where(lang), lang).toEqual(where(first!));
+    // Each question that two languages publish (a fork's copied lessons stay drafts until translated).
+    const [first, ...others] = langs.filter((lang) => published(lang).length);
+    const base = where(first ?? '');
+    let compared = 0;
+    for (const lang of others) {
+      for (const [q, order] of where(lang)) {
+        if (!base.has(q)) continue;
+        expect(order, `${lang} ${q}`).toBe(base.get(q));
+        compared++;
+      }
+    }
+    if (others.length) expect(compared).toBeGreaterThan(0);
     // A page in another language shows the same keys in the same places, whatever their words.
     expect(mixedAnswers('05-first-ai-question', 2, ['a', 'b', 'c'])).toEqual(
       mixedAnswers('05-first-ai-question', 2, ['A', 'B', 'C']).map((x) => x.toLowerCase()),
@@ -742,9 +754,12 @@ describe('"Check yourself": the answers in a mixed order', () => {
   });
 
   it('over every published question the right answer is first at most 6 times in 10, and every place has one', () => {
-    for (const lang of langs) {
+    // A language with enough questions to count (this site's have 75; a fork's copied lessons are
+    // drafts until translated, and three questions say nothing about a spread).
+    const counted = langs.filter((lang) => published(lang).length >= 20);
+    expect(counted.length).toBeGreaterThan(0);
+    for (const lang of counted) {
       const places = published(lang).map((q) => mixedAnswers(q.id, q.n, q.answers).findIndex((a) => a.right));
-      expect(places.length, lang).toBeGreaterThan(0);
       expect(places.filter((p) => p === 0).length / places.length, lang).toBeLessThanOrEqual(0.6);
       const most = Math.max(...published(lang).map((q) => q.answers.length));
       for (let place = 0; place < most; place++) expect(places, `${lang}: place ${place + 1}`).toContain(place);
@@ -754,8 +769,9 @@ describe('"Check yourself": the answers in a mixed order', () => {
   it('a question with two answers mixes too: across questions, either may come first', () => {
     const orders = new Set(Array.from({ length: 12 }, (_, i) => answerOrder(`${String(i).padStart(2, '0')}-x`, 1, 2).join()));
     expect(orders).toEqual(new Set(['0,1', '1,0']));
-    const two = published('en').filter((q) => q.answers.length === 2);
-    expect(new Set(two.map((q) => answerOrder(q.id, q.n, 2).join())).size).toBe(2);
+    // And on this site's own two-answer questions (each language publishes the same ones).
+    const two = langs.flatMap(published).filter((q) => q.answers.length === 2);
+    if (two.length >= 6) expect(new Set(two.map((q) => answerOrder(q.id, q.n, 2).join())).size).toBe(2);
   });
 });
 
