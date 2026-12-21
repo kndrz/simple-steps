@@ -62,7 +62,8 @@ flowchart TB
 ```
 
 The dashed box is planned, not built yet: real photos or screenshots for every step. Practice is
-built, in the lessons that have it (a `practice.yaml` next to the lesson).
+built: Check yourself in every lesson, Try it in the lessons that have it (a `practice.yaml` next to
+the lesson).
 
 ## Levels and topics: two separate fields
 
@@ -180,10 +181,10 @@ straight to the levels.
 1. **Short version** (3 to 5 lines) and **Explain it simply** (one everyday comparison with a
    wordless drawing).
 2. **Steps**, one per screen, each picture showing the real address and the spot to press.
-3. **Practice, in the lessons that have it** (a `practice.yaml`,
-   [LESSONS.md](LESSONS.md#try-it-and-check-yourself)): **Try it** on a look-alike screen inside a
-   `do` step, then do it for real on your own phone or computer, then **Check yourself**, a few
-   picture questions. No account, no score kept.
+3. **Practice** (a `practice.yaml`, [LESSONS.md](LESSONS.md#try-it-and-check-yourself)): in the
+   lessons that have it, **Try it** on a look-alike screen inside a `do` step, then do it for real
+   on your own phone or computer; in every lesson, **Check yourself**, two or three questions on
+   what it taught, a reason on every answer. No account, no score kept.
 4. **The end**, with the next lesson, a print sheet of the steps and the progress card.
 
 Pictures come real first: screenshots made by script in each language where a visitor needs no
