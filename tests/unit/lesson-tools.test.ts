@@ -4,6 +4,8 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } 
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
+import { practiceSchema } from '../../src/lib/practice';
 import { lessonSchema, RECIPES } from '../../src/lib/schema';
 import {
   badStamps,
@@ -60,7 +62,7 @@ afterAll(() => rmSync(template, { recursive: true, force: true }));
 describe('new-lesson', () => {
   it('scaffolds a draft with the next free number that passes the schema', () => {
     const before = nextNumber(root);
-    const { id, file } = newLesson({ lang: 'en', slug: 'send-a-photo', recipe: 'how-to', title: 'Send a photo', steps: 5, root });
+    const { id, file, practice } = newLesson({ lang: 'en', slug: 'send-a-photo', recipe: 'how-to', title: 'Send a photo', steps: 5, root });
     expect(id).toBe(`${before}-send-a-photo`);
     const lesson = lessonSchema.parse(readLesson('en', id, root).data);
     expect(lesson).toMatchObject({ status: 'draft', title: 'Send a photo', group: 'internet', level: 'start', teaches: [], uses: [] });
@@ -68,6 +70,10 @@ describe('new-lesson', () => {
     expect(lesson.recipe).toBe('how-to');
     expect(existsSync(join(root, 'public/media/en', id))).toBe(true);
     expect(readFileSync(file, 'utf8')).toContain(`media/en/${id}/`);
+    // A "Check yourself" stub to write (decision 010): valid, two questions, a reason on every answer.
+    const questions = practiceSchema.parse(parse(readFileSync(practice, 'utf8'))).check ?? [];
+    expect(questions).toHaveLength(2);
+    expect(questions.flatMap((q) => q.answers).every((a) => a.why)).toBe(true);
     // A draft full of TODOs is fine; the same lesson published is not.
     const draft = checkAll(root, { lesson: id })[0]!;
     expect(draft.issues.filter((i) => i.level === 'error')).toEqual([]);

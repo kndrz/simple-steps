@@ -904,6 +904,17 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   const places = ctx.positionWords?.(lang);
   if (places) checkPositions(lesson, practice, places, add);
   if (practice) checkPractice(lesson, practice, { media, text, add, goesOut });
+  // Every lesson ends with a few questions (decision 010): retrieval practice is what makes it stay.
+  if (!practice?.check?.length) {
+    add(
+      'warning',
+      'practice',
+      'practice › check',
+      lesson.draft
+        ? `${id} has no Check yourself questions yet: write 2 or 3 in practice.yaml › check before draft: true goes (docs/LESSONS.md#try-it-and-check-yourself)`
+        : `${id} has no Check yourself questions: add 2 or 3 to practice.yaml › check, at least one a situation from the lesson (docs/LESSONS.md#try-it-and-check-yourself)`,
+    );
+  }
   return issues;
 }
 

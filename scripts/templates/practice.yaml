@@ -1,0 +1,21 @@
+# "Check yourself" for this lesson (docs/LESSONS.md#try-it-and-check-yourself): 2 or 3 questions on
+# what the lesson teaches (teaches:), at least one a situation ("A message says … What do you do?").
+# 2 to 4 answers each; the wrong ones are mistakes a beginner really makes. Every answer says why.
+# Write the right answer first if you like: the site mixes the order, the same in every language.
+# A picture (image: src, alt) helps; never one with a tick or a cross on an answer.
+# A Try it screen on a step goes in this file too (try:, same page of the docs).
+check:
+  - question: TODO A situation from the lesson, e.g. "A message says your parcel waits and asks for your card. What do you do?"
+    answers:
+      - text: TODO The right answer, in the lesson's words
+        right: true
+        why: TODO Why it is right, in one line
+      - text: TODO A mistake a beginner really makes
+        why: TODO Why not, and what to do instead
+  - question: TODO A second question on the lesson's main point
+    answers:
+      - text: TODO The right answer
+        right: true
+        why: TODO Why it is right
+      - text: TODO Another real mistake
+        why: TODO Why not

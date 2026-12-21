@@ -636,6 +636,20 @@ describe('lesson checks of practice.yaml', () => {
     expect(issues(store({ copy: 'Look at its maker.' })).filter((i) => i.level === 'error')).toEqual([]);
   });
 
+  it('every lesson has questions: none is a warning that names the lesson, a reminder in a draft', () => {
+    const none = parsed({ try: practice().try });
+    const warn = (p: Practice | undefined, l = lesson()) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '', practice: p }, ctx).filter(
+        (i) => i.rule === 'practice' && i.where === 'practice › check',
+      );
+    expect(warn(none)).toMatchObject([{ level: 'warning', message: expect.stringMatching(/^01-x has no Check yourself questions:/) }]);
+    expect(warn(undefined)).toMatchObject([{ level: 'warning' }]);
+    expect(warn(none, lesson(2, { draft: true }))).toMatchObject([
+      { level: 'warning', message: expect.stringMatching(/before draft: true goes/) },
+    ]);
+    expect(warn(parsed(practice()))).toEqual([]);
+  });
+
   it('questions without a Try it: valid, checked and shown like any', () => {
     const only = { check: practice().check };
     expect(ok(only)).toBe(true);
