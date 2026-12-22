@@ -11,9 +11,9 @@ try:
     placeholder: Message
     messages:
       - id: message
-        text: Your parcel is waiting at the depot. Pay a small fee today, or it goes back to the sender.
+        text: Your parcel is waiting. Pay a fee today, or it goes back.
       - id: link
-        text: parcel-depot.example/pay
+        text: parcel-pay.example
     copy: Copy
   tasks:
     - do: tap

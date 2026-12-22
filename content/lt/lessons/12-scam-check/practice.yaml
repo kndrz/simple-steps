@@ -11,9 +11,9 @@ try:
     placeholder: Žinutė
     messages:
       - id: message
-        text: Jūsų siuntinys laukia sandėlyje. Šiandien sumokėkite nedidelį mokestį, kitaip jis grįš siuntėjui.
+        text: Jūsų siuntinys laukia. Sumokėkite mokestį šiandien, kitaip jis grįš.
       - id: link
-        text: siuntu-sandelis.example/moketi
+        text: siuntos-lt.example
     copy: Kopijuoti
   tasks:
     - do: tap

@@ -14,7 +14,7 @@ try:
         mine: true
         text: All done. The heating works again.
       - id: client
-        text: The heating stopped again. Can you come tomorrow? And will it cost extra?
+        text: The heating stopped again. Can you come tomorrow?
     copy: Copy
   tasks:
     - do: tap
