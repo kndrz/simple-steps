@@ -581,14 +581,15 @@ test('Try it on a laptop: the practice screen right under its task, no room made
 });
 /**
  * A step's careful line on a laptop (look round 4, the outside review of round 3): it follows the
- * step's words at once, before "Explain it simply" and the Help fold, so it is on the first screen
- * and never stands half under Back / Next (lessons 3 and 21 had it cut there).
+ * step's words at once, before "Explain it simply" and the Help fold, so it starts on the first
+ * screen: its label ("Careful") whole above Back / Next (on 03-passwords/5 at 1366 × 768 the keys
+ * ran through it). A long step's warning may go on under them, as its text does.
  */
-test("a laptop: a step's warning whole above Back / Next", async ({ page }, info) => {
+test("a laptop: a step's warning starts above Back / Next, its label whole", async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   const steps = builtPages()
     .filter((p) => /lessons\/[^/]+\/(?:[^/]+\/)?\d+\/$/.test(p))
-    .filter((p) => readFileSync(`dist/${p}index.html`, 'utf8').includes('note-warning"'));
+    .filter((p) => readFileSync(`dist/${p}index.html`, 'utf8').includes('<aside class="note note-warning"'));
   test.skip(!steps.length, 'no step with a warning');
   test.setTimeout(60_000 + steps.length * 2 * 3_000);
   const wrong: string[] = [];
@@ -601,9 +602,11 @@ test("a laptop: a step's warning whole above Back / Next", async ({ page }, info
         await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
       });
       const where = await page.evaluate(() => {
-        const note = document.querySelector('.player-body > .note-warning')!.getBoundingClientRect();
+        const label = document.querySelector('.player-body > .note-warning .note-label')!.getBoundingClientRect();
         const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
-        return note.bottom <= keys + 0.5 ? '' : `at ${Math.round(note.top)}-${Math.round(note.bottom)} (keys at ${Math.round(keys)})`;
+        return label.bottom <= keys + 0.5
+          ? ''
+          : `its label at ${Math.round(label.top)}-${Math.round(label.bottom)} (keys at ${Math.round(keys)})`;
       });
       if (where) wrong.push(`/${path} at ${size.width} × ${size.height}: ${where}`);
     }
