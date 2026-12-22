@@ -1007,6 +1007,51 @@ describe('lesson checks', () => {
     ).toEqual([]);
   });
 
+  it('may-lack: a task a computer sees says in sight what to do without a microphone (clarity round 6: lessons 17 to 19, step 4)', () => {
+    for (const [lang, fails, passes] of [
+      [
+        'en',
+        // Lesson 17 step 4 as it was, and a way on that is no tick.
+        [
+          'Press the microphone in the text field and speak. The first time, your browser or phone asks to use the microphone. Allow it.',
+          'Press the microphone and speak. No microphone? Skip it.',
+        ],
+        ['Press the microphone and speak. No microphone? Press **I did it, next**.'],
+      ],
+      [
+        'lt',
+        ['Teksto laukelyje paspauskite mikrofoną ir kalbėkite. Leiskite.'],
+        [
+          'Paspauskite mikrofoną ir kalbėkite. Mikrofono nėra? Spauskite **Padariau, toliau**.',
+          'Nekalbate angliškai ar nėra mikrofono? Spauskite **Padariau, toliau**.',
+        ],
+      ],
+    ] as const) {
+      if (!existsSync(`locales/${lang}.json`)) continue;
+      const locale = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8'));
+      const withWords: CheckContext = { ...ctx, hintWords: () => hintWordsOf(locale.meta), stepKeys: () => stepKeysOf(locale) };
+      const found = (l: Lesson) =>
+        checkLesson({ lang, folder: '01-x', lesson: l, body: '' }, withWords)
+          .filter((i) => i.rule === 'may-lack')
+          .map((i) => `${i.level} ${i.where}`);
+      for (const text of fails) expect(found(lesson({}, { text: `Press **Photos**. ${text}` })), text).toEqual(['error step 1']);
+      for (const text of passes) expect(found(lesson({}, { text: `Press **Photos**. ${text}` })), text).toEqual([]);
+      // A step only phones see, and a step to read: nothing to say.
+      const every = { platforms: ['android', 'iphone', 'windows', 'mac', 'chromebook'] };
+      const phones = lesson(every, { only: ['android', 'iphone'], text: fails[0] });
+      phones.steps.splice(1, 0, { ...phones.steps[0]!, only: ['windows', 'mac', 'chromebook'], text: 'Press **Photos**.' });
+      expect(found(phones)).toEqual([]);
+      expect(found(lesson({}, { kind: 'read', text: fails[0], image: undefined }))).toEqual([]);
+    }
+    // A language without the list: silent.
+    expect(
+      checkLesson(
+        { lang: 'en', folder: '01-x', lesson: lesson({}, { text: 'Press the microphone and speak.' }), body: '' },
+        { ...ctx, hintWords: () => hintWordsOf({}), stepKeys: () => ({ tick: ['I did it, next'] }) },
+      ).filter((i) => i.rule === 'may-lack'),
+    ).toEqual([]);
+  });
+
   it('link-mid-task: once the learner was sent out, another lesson is named in words, not linked (outside review of round 5: lessons 2, 12)', () => {
     const found = (l: Lesson) =>
       run(l)

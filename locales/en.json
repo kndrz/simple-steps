@@ -19,6 +19,7 @@
     "offWords": "switch off, switch it off, switch them off, turn off, turn it off, turn them off, untick",
     "phoneWords": "phone, phones",
     "skipWords": "skip this step, skip, go to the next step, go on to the next step, go to step, go on to step, just read",
+    "lackWords": "microphone",
     "textBudget": "220",
     "textBudgetStrict": "true"
   },
