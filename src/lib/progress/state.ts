@@ -54,7 +54,7 @@ export interface LessonView {
 }
 
 export function lessonView(progress: LessonProgress | undefined, lesson: LessonFacts, urlDevice?: string): LessonView {
-  const view = viewFor(progress, lesson.steps, urlDevice);
+  const view = viewFor(progress, lesson.steps, urlDevice, lesson.ticks);
   const status = lessonStatus(progress, view, lesson.ticks);
   if (status.state === 'end') return { status, view: missedTask(progress, lesson, view) ?? view };
   return { status, view };
