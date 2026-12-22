@@ -127,7 +127,7 @@ steps:
     text: |
       Press **Add to Chrome** (in Edge: **Get**, then **Allow** if asked). A window lists what the extension can do.
 
-      The widest is **Read and change all your data on all websites** (1): it sees everything. Too much, or not sure? Press **Cancel** (2): nothing is added. Fine with it? Press **Add extension** (3).
+      The biggest is **Read and change all your data on all websites** (1): it sees everything. Too much, or not sure? Press **Cancel** (2): nothing is added. Fine with it? Press **Add extension** (3).
     image:
       src: media/shared/browser/extension-asks.svg
       alt: A small window with the name of the extension, two lines that each start with an eye, and two keys under them. 1 is the two lines, circled. 2 is the light key, circled. 3 is the dark key, circled.
@@ -149,7 +149,7 @@ steps:
     text: |
       You added nothing? Press **I did it, next**.
 
-      At the top right, press the button with a puzzle piece, **Extensions** (1). In the list, press the pin next to the extension's name (2).
+      At the top right, press the button with a puzzle piece, **Extensions** (1). In the list, press the pin next to the extension's name (2). In Edge the sign may look different.
     image:
       src: media/shared/browser/extension-pin.svg
       alt: The puzzle button at the top right, marked 1. In the list under it, the pin next to the first extension is circled and marked 2.
