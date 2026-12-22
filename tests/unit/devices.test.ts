@@ -25,6 +25,7 @@ import {
   viewHref,
 } from '../../src/lib/progress/devices';
 import { LocalProgressStore } from '../../src/lib/progress/local';
+import { lessonView } from '../../src/lib/progress/state';
 import { resumeStep } from '../../src/lib/progress/merge';
 import type { KeyValueStorage } from '../../src/lib/progress/types';
 import { lessonSchema, PLATFORMS } from '../../src/lib/schema';
@@ -346,5 +347,38 @@ describe('the test lessons with steps per device', () => {
           expect(existsSync(join('content', site, 'lessons', id)), `content/${site}/lessons/${id}`).toBe(false);
       }
     }
+  });
+});
+
+describe('a finished lesson stays finished on another device’s page', () => {
+  // Lesson 10's shape: steps 1-6 for every device, 7 for phones, 8 for computers; every step a task.
+  const facts = {
+    steps: {
+      android: [1, 2, 3, 4, 5, 6, 7],
+      iphone: [1, 2, 3, 4, 5, 6, 7],
+      windows: [1, 2, 3, 4, 5, 6, 8],
+      mac: [1, 2, 3, 4, 5, 6, 8],
+      chromebook: [1, 2, 3, 4, 5, 6, 8],
+    },
+    ticks: [1, 2, 3, 4, 5, 6, 7, 8],
+  };
+  const ids = Array.from({ length: 11 }, (_, i) => (i === 10 ? '10-client-reply' : `0${i}-x`));
+  // The card from the live site (22 Dec 2026): finished on a computer, every task ticked.
+  const restored = decodeProgress('v4~m13~10=1-6,8.1-6,8!', ids)!.lessons['10-client-reply']!;
+
+  it('finished on Windows, then only the phone’s last task opened: still 7 of 7', () => {
+    expect(lessonView(restored, facts).status).toEqual({ state: 'finished', ticked: 7, toDo: 7 });
+    const opened = { ...restored, seenSteps: [...restored.seenSteps, 7] };
+    const { status, view } = lessonView(opened, facts);
+    expect(status).toEqual({ state: 'finished', ticked: 7, toDo: 7 });
+    expect(view.device).toBe('windows');
+    // The phone's own pages still count the phone's steps: its last task is not ticked.
+    expect(lessonView(opened, facts, 'android').status).toEqual({ state: 'end', ticked: 6, toDo: 7 });
+  });
+
+  it('not finished: the old rule (most steps seen, then the first device)', () => {
+    const under = { seenSteps: [1, 2, 3, 4, 5, 6, 7, 8], doneSteps: [1, 2, 3, 4, 5, 6, 8], updatedAt: '2026-12-22T00:00:00.000Z' };
+    expect(lessonView(under, facts).view.device).toBe('android');
+    expect(deviceFor([1, 2, 3, 4, 5, 6, 7, 8], facts.steps, undefined, ['mac', 'windows'])).toEqual({ device: 'windows', known: false });
   });
 });

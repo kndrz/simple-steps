@@ -1034,6 +1034,9 @@ forks should read **Changed** and **Removed** before pulling).
   `start.lesson` and `start.where`.
 
 ### Fixed
+- **A finished lesson stays finished after a look at another device's page.** Lesson 10 finished
+  on a computer, then the phone's last task only opened: My progress and the card said 6 of 7.
+  Without a device in the address, a device whose tasks are all ticked now wins the guess.
 - **Translation stamps are checked as a squash merge leaves them.** A pull request now fails when a
   `translatedFrom` names a version only its branch had (`i18n:status -- --strict --history`).
 - **A card left open prints what is true now (recheck 2026-12-21, minor).** The card page read
