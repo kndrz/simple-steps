@@ -8,7 +8,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
-import { guideStepWith, guideUrl } from './helpers';
+import { builtPages, guideStepWith, guideUrl } from './helpers';
 
 const LAPTOP = { width: 1280, height: 800 };
 const PHONE = { width: 360, height: 740 };
@@ -547,4 +547,35 @@ test('laptop: the come-back card across the page is one short band, its keys rig
   // Its keys as tall as any key (outside review of look round 3: 56px here).
   for (const key of await card.locator('.come-back-keys .button').all())
     expect((await key.boundingBox())!.height, 'a key at least 64px tall').toBeGreaterThanOrEqual(63.5);
+});
+
+/** Every published Try it step (each language), the page's path. */
+const tryItSteps = () =>
+  builtPages()
+    .filter((p) => /lessons\/[^/]+\/(?:[^/]+\/)?\d+\/$/.test(p))
+    .filter((p) => readFileSync(`dist/${p}index.html`, 'utf8').includes('data-try-data'));
+
+/**
+ * Try it on a laptop (look round 4): its phone or browser stands beside the step's words, Back /
+ * Next under the words only, so nothing moves the screen down to make room for them (an empty band
+ * of 100px stood between lesson 4's task and its phone).
+ */
+test('Try it on a laptop: the practice screen right under its task, no room made for keys that stand beside it', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const wrong: string[] = [];
+  for (const size of [LAPTOP, { width: 1366, height: 768 }]) {
+    await page.setViewportSize(size);
+    for (const path of tryItSteps()) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const gap = await page.evaluate(() => {
+        const task = document.querySelector('[data-try] .try-task')!.getBoundingClientRect();
+        const screen = document.querySelector('[data-try-screen]')!.getBoundingClientRect();
+        return Math.round(screen.top - task.bottom);
+      });
+      // The usual space between them is a line of text at most.
+      if (gap > 32) wrong.push(`/${path} at ${size.width} × ${size.height}: ${gap}px between the task and the screen`);
+    }
+  }
+  expect(wrong).toEqual([]);
 });

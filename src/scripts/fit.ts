@@ -24,6 +24,8 @@
  *   "I did it, next", ticks too). One wholly under the keys that runs out of the window moves down
  *   out of it, whole. A link inside the text that the keys would cut: the picture above the text
  *   gives way when it may, else the text moves down until that line waits whole under them.
+ *   Only what stands under the keys counts: on a laptop they are under the words' column, and Try
+ *   it's screen beside them never moves for them.
  *   On a phone the look-alike screen places its own parts instead (src/scripts/try-it.ts, `is-placed`):
  *   what the task asks to press in view, the parts under the keys unseen until the page moves.
  * - Any screen: the step fits itself again when the window changes (a small change of height once
@@ -176,9 +178,14 @@ export function initFit() {
     const edge = keysTop();
     // The tick's row, or a block that is itself a key (the Open key), is measured whole.
     const controls = block.matches(`[data-did-it], ${CONTROLS}`) ? [block] : [...block.querySelectorAll<HTMLElement>(CONTROLS)];
+    // Only what stands under the keys: on a laptop they stand under the words' column, and the
+    // practice screen beside them is never under them (look round 4: Try it's phone moved down
+    // for nothing, an empty band under its task).
+    const keys = nav?.getBoundingClientRect();
+    const under = (box: DOMRect) => !keys || (box.right > keys.left + 0.5 && box.left < keys.right - 0.5);
     const spans = controls
       .map((control) => control.getBoundingClientRect())
-      .filter((box) => box.height > 0)
+      .filter((box) => box.height > 0 && under(box))
       .map((box) => [box.top + window.scrollY, box.bottom + window.scrollY] as const);
     // Half a pixel either way: a control that only touches the edge is not cut.
     const cutAt = (line: number) => spans.some(([top, bottom]) => top < line - 0.5 && bottom > line + 0.5);
