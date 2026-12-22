@@ -58,11 +58,11 @@ steps:
     kind: do
     away: true
     text: |
+      Skambutis ar žinutės nėra? Eikite į kitą žingsnį.
+
       Viską darykite įrenginyje, kuriame yra žinutė. Palaikykite pirštą ant teksto, ne ant nuorodos, ir pasirinkite **Kopijuoti** arba du lapelius. El. laiške pirma patempkite žymeklius per tekstą.
 
       Kompiuteryje: pažymėkite pele, „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
-
-      Skambutis ar žinutės nėra? – 4 žingsnis.
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'Žinutė nuo nežinomo siuntėjo su mėlyna nuoroda. Pirštas laikomas ant žodžių, ne ant nuorodos. Dešinėje padidinta: atsiradusiame meniu apibrėžta eilutė su dviem lapeliais.'
@@ -73,11 +73,13 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
+      Spauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**.
 
-      Laikykite pirštą laukelyje, **Įklijuoti**. Kompiuteryje spustelėkite laukelį, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
+      Skambutis ar žinutės nėra? Eikite į kitą žingsnį.
 
-      Skambutis ar žinutės nėra? Nieko neįklijuokite, eikite į 4 žingsnį.
+      Palaikykite laukelį, **Įklijuoti**. Kompiuteryje spustelėkite jį, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
+
+      Siųskite tik reikalingas eilutes – be vardų, adresų, sąskaitų numerių.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -87,13 +89,11 @@ steps:
   - title: Paklauskite, ar tai sukčiai
     kind: do
     text: |
-      Po įklijuotu tekstu parašykite: **Ar tai sukčiai? Kokie įspėjamieji ženklai? Ką man daryti?**
+      Skambutis ar žinutės nėra? Pirma aprašykite savais žodžiais: kas rašė ar skambino, ko prašė, kuo gąsdino.
 
-      Kompiuteryje nauja eilutė – „Shift“ ir „Enter“.
+      Po įklijuotu tekstu ar aprašymu parašykite: **Ar tai sukčiai? Kokie įspėjamieji ženklai? Ką man daryti?**
 
-      Skambutis ar žinutės nėra? Aprašykite savais žodžiais: kas rašė ar skambino, ko prašė, kuo gąsdino.
-
-      Tada paspauskite rodyklę šalia laukelio.
+      Kompiuteryje nauja eilutė – „Shift“ ir „Enter“. Tada paspauskite rodyklę šalia laukelio.
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – įklijuotas tekstas ir klausimas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
