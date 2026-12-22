@@ -52,6 +52,8 @@ export interface BrowserBar {
 const FAMILY = 'Capture Atkinson';
 /** The site's name and logo in its header (src/components/SiteHeader.astro): never in a picture. */
 export const BRAND = '[data-brand]';
+/** The footer's contact: the operator's own email, which a fork's pictures must not show (withoutBrand). */
+export const OPERATOR = '.footer-contact';
 /** The room a page has under the browser bar: with the bar, a picture is as big as one without. */
 const UNDER_BAR = { width: VIEWPORT.width, height: VIEWPORT.height - BROWSER_BAR };
 const FONT = `'Atkinson Hyperlegible Next Variable', '${FAMILY}', system-ui, sans-serif`;
@@ -200,7 +202,9 @@ export class Capture {
    * language's pictures go to every fork, which has a name and logo of its own (finding 13 of the
    * 2026-12-20 review: the Spanish fork's tour said "Simple Steps"). On our own pages they are
    * hidden, their place kept, so the rest of the header (Home, Lessons, My progress) stays where
-   * the learner sees it. Other companies' pages are left as they are.
+   * the learner sees it. The footer's contact (the operator's email) goes the same way: a step
+   * scrolled to its end showed it (outside review of clarity round 4, lesson 0 step 3). Other
+   * companies' pages are left as they are.
    */
   private async withoutBrand(ctx: BrowserContext): Promise<void> {
     await ctx.addInitScript(
@@ -210,7 +214,7 @@ export class Capture {
         sheet.replaceSync(rule);
         document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
       },
-      { own: new URL(this.base).origin, rule: `${BRAND} { visibility: hidden !important; }` },
+      { own: new URL(this.base).origin, rule: `${BRAND}, ${OPERATOR} { visibility: hidden !important; }` },
     );
   }
 

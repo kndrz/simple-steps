@@ -24,13 +24,18 @@ const ABOUT =
   "The site's own name and address that a picture shows (capture/lib/site-words.ts). Written by npm run capture; tests/e2e/capture-fresh.spec.ts fails when a site with another name shows such a picture.";
 
 /**
- * The words of a site a picture may show: its name in that language, and its address without
- * https://. A name of any length: in Chinese or Japanese a site's name is often two characters
+ * The words of a site a picture may show: its name in that language, its address without
+ * https:// and its operator's email. A name of any length: in Chinese or Japanese a site's name is often two characters
  * (學習, 入門), and a rename from one to the other must be seen.
  */
-export function siteWordsOf(config: { url: string; siteName: Record<string, string>; defaultLocale: string }, lang: string): string[] {
+export function siteWordsOf(
+  config: { url: string; siteName: Record<string, string>; defaultLocale: string; operator?: { email?: string } },
+  lang: string,
+): string[] {
   const name = (config.siteName[lang] ?? config.siteName[config.defaultLocale] ?? '').trim();
-  return [name, new URL(config.url).host].filter((w) => w.length > 0);
+  // The operator's email too (the footer's contact, hidden in pictures: session.ts › OPERATOR): a
+  // picture that still shows it must be taken again on a fork.
+  return [name, new URL(config.url).host, config.operator?.email?.trim() ?? ''].filter((w) => w.length > 0);
 }
 
 export function readSiteWords(root = '.'): SiteWordsFile {

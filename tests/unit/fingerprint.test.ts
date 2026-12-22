@@ -94,6 +94,14 @@ describe("the site's words a picture shows (capture/site-words.json)", () => {
     expect(siteWordsOf(upstream, 'de')).toEqual(['Ir aš moku', 'irasmoku.lt']);
   });
 
+  it("the operator's email counts too: a fork's pictures must not show upstream's contact (outside review of clarity round 4, lesson 0 step 3)", () => {
+    const withOperator = { ...upstream, operator: { email: 'someone@example.org' } };
+    expect(siteWordsOf(withOperator, 'en')).toEqual(['Simple Steps', 'irasmoku.lt', 'someone@example.org']);
+    expect(foreignSiteWords(['someone@example.org'], siteWordsOf({ ...fork, operator: { email: 'otro@example.org' } }, 'en'))).toEqual([
+      'someone@example.org',
+    ]);
+  });
+
   it('a name of two characters counts too: a rename from 學習 to 入門 is seen', () => {
     const before = { url: 'https://xuexi.example', defaultLocale: 'zh-Hant', siteName: { 'zh-Hant': '學習' } };
     const after = { ...before, siteName: { 'zh-Hant': '入門' } };
