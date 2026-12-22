@@ -25,7 +25,7 @@ teaches: [spot-scam]
 #   request you did not start: https://www.smart-id.com/help/faq/pin-codes/smart-id-asks-for-a-pin-code-without-you-initiating-the-authorisation/
 # - Smart-ID PINs cannot be changed; if someone else may know them, delete the Smart-ID account and make a new
 #   one (read 2026-12-19): https://www.smart-id.com/help/faq/pin-codes/pin-codes-are-permanent-and-can-t-be-changed/
-# - Phone app words (read 2026-12-19, step 4 tip): iPhone keypad „Įtraukti numerį“ › „Sukurti naują adresatą“
+# - Phone app words (read 2026-12-19, again 2026-12-22 on iOS 26.7.1; iPhone words in step 4 text): iPhone keypad „Įtraukti numerį“ › „Sukurti naują adresatą“
 #   (iOS 27 CallsDialer ADD_NUMBER, ADD_TO_NEW, via applelocalization.com); Android (AOSP Dialer, Google Phone)
 #   „Kurti naują kontaktą“ (search_shortcut_create_new_contact, values-lt). Samsung's own Phone app not checked.
 short:
@@ -100,13 +100,14 @@ steps:
     text: |
       Numerį imkite iš mokėjimo kortelės kitos pusės ar oficialios banko svetainės.
 
-      Telefone, programėlėje „Telefonas“, įveskite jį, bet neskambinkite. Paspauskite naujo kontakto mygtuką („iPhone“: **Įtraukti numerį**). Išsaugokite jį vardu „Mano bankas“.
+      Telefone, programėlėje „Telefonas“, įveskite jį, bet neskambinkite. Paspauskite naujo kontakto mygtuką (1). „iPhone“: **Įtraukti numerį** (1), tada **Sukurti naują adresatą**. Išsaugokite jį vardu „Mano bankas“.
     image:
       src: media/shared/safety/save-number.svg
-      alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris įvestas. Po numeriu apibrėžtas naujo kontakto mygtukas (žmogaus ženklas su pliusu).
+      alt: Kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris įvestas. Po numeriu apibrėžtas naujo kontakto mygtukas (žmogus su pliusu), pažymėtas 1.
       marked: [Įtraukti numerį]
+      unmarked: {Sukurti naują adresatą: later}
     tip: |
-      „iPhone“ telefone paspauskite **Įtraukti numerį**, tada **Sukurti naują adresatą**. „Android“ telefone paspauskite **Kurti naują kontaktą**. Kai kuriuose telefonuose žodžiai šiek tiek kitokie. Numerį rasite ir banko sutartyje.
+      „Android“ telefone mygtukas gali vadintis **Kurti naują kontaktą**. Kai kuriuose telefonuose žodžiai šiek tiek kitokie. Numerį rasite ir banko sutartyje.
 
       Abejojate, ar skambino tikrai bankas? Padėję ragelį, paskambinkite jam patys šiuo numeriu.
   - title: „Mama, sugedo mano telefonas“

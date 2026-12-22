@@ -81,13 +81,14 @@ steps:
     text: |
       Take the number from the back of your bank card or the bank's official website.
 
-      On your phone, in the Phone app, type it in, but do not call. Press the new contact button (iPhone: **Add Number**). Save it with the name “My bank”.
+      On your phone, in the Phone app, type it in, but do not call. Press the new contact button (1). iPhone: **Add Number** (1), then **Create New Contact**. Save it with the name “My bank”.
     image:
       src: media/shared/safety/save-number.svg
-      alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone with this number typed in. Under it, the button for a new contact (a person with a plus sign) is circled.
+      alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone with this number typed in. Under it, the new contact button (a person with a plus) is circled, marked 1.
       marked: [Add Number]
+      unmarked: {Create New Contact: later}
     tip: |
-      On an iPhone, press **Add Number**, then **Create New Contact**. On an Android phone, press **Create new contact**. On some phones the words are a little different. The number is in your contract with the bank too.
+      On an Android phone, the button may say **Create new contact**. On some phones the words are a little different. The number is in your contract with the bank too.
 
       You are not sure if the call really came from your bank? End the call, then call the bank yourself on this number.
   - title: “Mum, my phone is broken”
