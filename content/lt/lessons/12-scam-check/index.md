@@ -58,9 +58,9 @@ steps:
     kind: do
     away: true
     text: |
-      Skambutis ar žinutės nėra? Eikite į kitą žingsnį.
+      Skambutis ar žinutės nėra? Spauskite **Padariau, toliau**.
 
-      Viską darykite įrenginyje, kuriame yra žinutė. Palaikykite pirštą ant teksto, ne ant nuorodos, ir pasirinkite **Kopijuoti** arba du lapelius. El. laiške pirma patempkite žymeklius per tekstą.
+      Žinutė kitame įrenginyje? Atverkite šią pamoką jame. Palaikykite pirštą ant teksto, ne ant nuorodos, tada **Kopijuoti**. El. laiške patempkite žymeklius per reikalingas eilutes.
 
       Kompiuteryje: pažymėkite pele, „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
     image:
@@ -75,11 +75,11 @@ steps:
     text: |
       Spauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**.
 
-      Skambutis ar žinutės nėra? Eikite į kitą žingsnį.
+      Skambutis ar žinutės nėra? Spauskite **Padariau, toliau**.
 
-      Palaikykite laukelį, **Įklijuoti**. Kompiuteryje spustelėkite jį, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
+      Palaikykite laukelį, **Įklijuoti**. Kompiuteryje: spustelėkite, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
 
-      Siųskite tik reikalingas eilutes – be vardų, adresų, sąskaitų numerių.
+      Įklijuokite tik reikalingas eilutes – be vardų ir sąskaitų numerių.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
