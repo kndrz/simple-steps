@@ -103,11 +103,11 @@ steps:
     kind: do
     away: notice
     text: |
-      Signed in (no **Log in** at the top)? Go to step 3.
+      Signed in (no **Log in** at the top)? Press **I did it, next**.
 
       Press **Sign up for free** (1), or **Log in** if you have an account. A phone shows only **Log in**: it works for a new account too.
 
-      In the window (2), choose Google or Apple, or type your email address and press **Continue** (3). Type the code from the email you get.
+      In the window (2), choose Google or Apple, or type your email address and press **Continue** (3). Type the code from the email.
     image:
       src: media/shared/chatgpt/sign-up.svg
       alt: 'The ChatGPT page. 1 marks the sign-up button at the top right. 2 marks the window that opens: three ways to sign in and an email field. 3 marks the dark button under it.'
@@ -131,7 +131,7 @@ steps:
     text: |
       Press the microphone (1) and say your question. Then press the square (2), not the blue arrow: your words appear in the text field. Check them and send.
 
-      The first time, allow the use of the microphone. No microphone? Skip this step.
+      The first time, allow the use of the microphone. No microphone? Press **I did it, next**.
     image:
       src: media/shared/chatgpt/voice.svg
       alt: Two ChatGPT pages. Left, 1 marks the microphone in the text field. Right, a wavy line fills the field as you speak; 2 marks the round button with a square, not the blue arrow beside it.
@@ -167,9 +167,9 @@ steps:
   - title: Use a temporary chat for private matters
     kind: do
     text: |
-      No account? Skip this step: it is not there.
+      No account? It is not there: press **I did it, next**.
 
-      On a phone, open the side menu: two lines at the top left. Press the pencil (1), then the dashed speech bubble (2). Not there? Press the text field.
+      On a phone, open the side menu: two lines at the top left. Press the pencil (1), then the dashed speech bubble (2). Not there? Press the text field, then the bubble.
 
       Ask when the screen says **Temporary chat**.
     image:
@@ -192,16 +192,16 @@ steps:
   - title: Delete chats you no longer need
     kind: do
     text: |
-      No account? Skip. Phone: open the side menu (two lines, top left). Computer: point the mouse at the chat.
+      No account? Press **I did it, finish**. Phone: open the side menu (two lines, top left). Computer: point the mouse at the chat.
 
-      Press the three dots (1), **Delete** (2). No dots on a phone? Hold your finger on the chat's name. Keep its files? Untick the box about files. Then **Delete chat**: it cannot be undone.
+      Press the three dots (1), **Delete** (2). No dots on a phone? Hold your finger on the chat's name. Then **Delete chat**: it cannot be undone.
     image:
       src: media/shared/chatgpt/delete.svg
       alt: The list of chats in the side menu of ChatGPT. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.
       marked: [three dots, Delete]
       unmarked: {Delete chat: later}
     tip: |
-      The box about files says **Also delete files uploaded or created in this chat**. The ChatGPT app works the same way. “Archive” only hides a chat. OpenAI erases a deleted chat from its systems within 30 days.
+      Keep its files? Untick the box about files: it says **Also delete files uploaded or created in this chat**. The ChatGPT app works the same way. “Archive” only hides a chat. OpenAI erases a deleted chat from its systems within 30 days.
 
       All chats at once: **Settings**, **Data controls**, then **Delete all**. You cannot get them back. In the iPhone app the button is **Delete all chats**, in the Android app **Clear chat history**.
 ---
