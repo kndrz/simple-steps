@@ -1,7 +1,8 @@
 # „Išbandykite čia“ 17-ajai pamokai (docs/LESSONS.md, "Try it"): 6 žingsnis, DI mokymas iš pokalbių.
 # Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Eilutės, kurias žingsnis
-# vadina (Nustatymai, „Gemini“ istorija, Pokalbio turinys…, Išjungti), – tokie pat žodžiai kaip 6
-# žingsnyje. Kitos eilutės – panašios į tikras, bet tikslių jų užrašų niekas nepatikrino.
+# vadina (Nustatymai, Istorija, Pokalbio turinys…, Išjungti), – tokie pat žodžiai kaip 6 žingsnyje:
+# pratimas – telefonas, kuriame eilutė vadinasi Istorija. Kitos eilutės – panašios į tikras, bet
+# tikslių jų užrašų niekas nepatikrino.
 try:
   step: 6
   screen: settings
@@ -24,7 +25,7 @@ try:
         title: Nustatymai
         rows:
           - id: history
-            name: „Gemini“ istorija
+            name: Istorija
             icon: clock
           - id: saved-info
             name: Išsaugota informacija
@@ -36,7 +37,7 @@ try:
             name: Pagalba
             icon: book-open
       - id: history-page
-        title: „Gemini“ istorija
+        title: Istorija
         rows:
           - id: chat-content
             name: Pokalbio turinys, įskaitant tekstą ir įkėlimus
@@ -61,12 +62,12 @@ try:
     - do: tap
       target: history
       show: settings-menu
-      ask: Paspauskite **„Gemini“ istorija**.
+      ask: Paspauskite **Istorija**.
       wrong:
-        saved-info: Čia – tai, ką paprašėte apie jus atsiminti. Mokymą valdo **„Gemini“ istorija**.
+        saved-info: Čia – tai, ką paprašėte apie jus atsiminti. Mokymą valdo **Istorija**.
       feedback:
-        right: Atsidaro „Gemini“ istorija.
-        again: Ieškokite eilutės su laikrodžiu, **„Gemini“ istorija**.
+        right: Atsidaro istorija.
+        again: Ieškokite eilutės su laikrodžiu, **Istorija**.
         hint: Tai pirmoji eilutė, su laikrodžiu.
     - do: tap
       target: chat-content
@@ -86,7 +87,7 @@ try:
         again: Paspauskite mygtuką **Išjungti**, po eilute su tuščiu langeliu.
         hint: Tai pirmasis iš dviejų mygtukų, **Išjungti**.
   done:
-    text: 'Pratime mokymas išjungtas. Dabar tikrai, „Gemini“ skirtuke: paspauskite **Nustatymai**, **„Gemini“ istorija**. Nuimkite varnelę ir paspauskite **Išjungti**.'
+    text: 'Pratime mokymas išjungtas. Dabar tikrai, „Gemini“ skirtuke: paspauskite **Nustatymai**, **Istorija**. Kompiuteryje ši eilutė vadinasi **„Gemini“ istorija**. Nuimkite varnelę ir paspauskite **Išjungti**.'
 
 # „Pasitikrinkite“ (docs/LESSONS.md, "Try it and Check yourself"). Verčiant: atsakymų tvarka, right: ir
 # paveikslėliai lieka; paryškinti pavadinimai – tie patys žodžiai kaip žingsniuose.
