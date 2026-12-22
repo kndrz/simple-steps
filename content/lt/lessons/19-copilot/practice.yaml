@@ -87,3 +87,45 @@ try:
         hint: Paspauskite antrąją eilutę, **Allow ads personalization**.
   done:
     text: 'Pratime abu jungikliai išjungti. Dabar tikrai, „Copilot“ skirtuke: paspauskite savo vardą, nustatymus (**Settings**), suasmeninimą (**Personalization**). Tada išjunkite abu jungiklius.'
+
+# „Pasitikrinkite“ (docs/LESSONS.md, "Try it and Check yourself"): apie mintis, ne apie tikslius užrašus,
+# kurių prisijungus niekas nepatikrino. Verčiant: atsakymų tvarka, right: ir paveikslėliai lieka.
+check:
+  - question: Neprisijungę prie „Copilot“ norite su juo kalbėtis balsu. Ką darote pirmiausia?
+    image:
+      src: media/shared/copilot/voice.svg
+      alt: „Copilot“ puslapis. Teksto laukelio dešinėje apibrėžtas mikrofono mygtukas.
+    answers:
+      - text: Prisijungiu su nemokama „Microsoft“ paskyra.
+        right: true
+        why: Balsas veikia tik prisijungus. Paskyra nemokama.
+      - text: Sumoku už didesnį planą.
+        why: Nereikia. Balsas yra ir su nemokama paskyra.
+      - text: Atsisiunčiu programėlę.
+        why: Nereikia. Prisijungus balsu galima kalbėtis ir svetainėje.
+  - question: Papasakojote „Copilot“ apie savo kelio operaciją. Nenorite, kad jis tokius dalykus apie jus kauptų. Ką darote?
+    image:
+      src: media/shared/copilot/settings.svg
+      alt: „Copilot“ nustatymai. Skaičiumi 1 pažymėtas skyrius su žmogaus ženklu. Skaičiumi 2 – du dar įjungti jungikliai, apibrėžti kartu.
+    answers:
+      - text: Nustatymuose išjungiu jo atmintį.
+        right: true
+        why: Atmintis – tai, ką „Copilot“ kaupia apie jus. Galite ištrinti ir tai, kas jau išsaugota.
+      - text: Išjungiu asmeninę reklamą.
+        why: Tas jungiklis skirtas reklamai pagal jūsų pokalbius. Atmintis – kitas jungiklis.
+      - text: Ieškau DI mokymo jungiklio.
+        why: 'Naujasis „Copilot“ jo neturi: „Microsoft“ teigia, kad pokalbiai DI mokyti nenaudojami. Jums reikia atminties jungiklio.'
+      - text: Atsijungiu nuo „Copilot“.
+        why: Tai, kas išsaugota, lieka su jūsų paskyra. Geriau išjunkite atmintį.
+  - question: Laikino pokalbio „Copilot“ neturi. Paklausėte asmeniško dalyko ir gavote atsakymą. Ką toliau?
+    image:
+      src: media/shared/copilot/send.svg
+      alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
+    answers:
+      - text: Ištrinu tą pokalbį.
+        right: true
+        why: Tada jo nebelieka jūsų sąraše. Tai „Copilot“ būdas asmeniškiems dalykams.
+      - text: Nieko. „Copilot“ jį pamirš pats.
+        why: Pokalbis lieka sąraše, kol jo neištrinate.
+      - text: Pradedu naują pokalbį, kad senasis pasislėptų.
+        why: Senasis lieka sąraše. Geriau jį ištrinkite.

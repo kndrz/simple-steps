@@ -70,8 +70,8 @@ try:
 check:
   - question: Kodėl šiame paveikslėlyje pirmąjį rezultatą reikia praleisti?
     image:
-      src: media/shared/search/results.svg
-      alt: Paieškos rezultatų sąrašas. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
+      src: media/shared/search/results-plain.svg
+      alt: Paieškos rezultatų sąrašas. 1 – tamsi pirmojo rezultato žyma.
     answers:
       - text: Tai reklama. Kažkas sumokėjo, kad ji būtų pirma.
         right: true

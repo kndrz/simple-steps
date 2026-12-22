@@ -51,3 +51,41 @@ try:
   done:
     text: 'That is how it starts. Now do it for real: press **Open gmail.com**, then **Create account**.'
     show: name
+
+# "Check yourself" (same page of docs/LESSONS.md). Translating: keep the order of the answers, right:
+# and the picture file. The name in question 2 has a letter of your language beyond a to z; the answers
+# write it with plain letters, with a space and with a hyphen.
+check:
+  - question: Google asks for an email address or phone number you already have. You want a new Gmail address. What do you do?
+    answers:
+      - text: Type nothing. Under the field, press **Don't have an email address or phone number?**
+        right: true
+        why: That way you get a new Gmail address.
+      - text: Type the email address I already have.
+        why: Then you get no new Gmail address. Leave the field empty and press the link under it.
+      - text: Type my phone number.
+        why: That gets you no new Gmail address either. Press the link under the field.
+  - question: Your name is Renée Martin. You make up your own address in the circled field. Which one works?
+    image:
+      src: third-party/en/01-email/5.webp
+      alt: Google's page “Create an email address”. The field with a made-up address is circled, and an arrow points at it.
+      credit: Gmail is a trademark of Google LLC.
+    answers:
+      - text: renee.martin
+        right: true
+        why: Plain letters and a dot work. If the address is taken, add a number.
+      - text: renée.martin
+        why: Use plain letters, without accents. Write e instead of é.
+      - text: renee martin
+        why: An address has no spaces. Put a dot between the names.
+      - text: renee-martin
+        why: Letters, numbers and dots only. Put a dot instead of the hyphen.
+  - question: Google sends you a code by text message. What do you do with it?
+    answers:
+      - text: Type it in the field on Google's page, then press **Next**.
+        right: true
+        why: The code checks that it is you. You type it on Google's page and nowhere else.
+      - text: Reply to the text message with the code.
+        why: The code goes into the field on Google's page, not back by text.
+      - text: Forward it to the friend who helps me.
+        why: Never tell or forward this code to anyone. Type it in yourself.

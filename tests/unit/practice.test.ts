@@ -9,6 +9,8 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { checkAcrossLanguages, checkLesson, practiceShape, type CheckContext } from '../../src/lib/lesson-check';
 import {
+  answerOrder,
+  mixedAnswers,
   PRACTICE_ICONS,
   partsInState,
   SCREEN_PARTS,
@@ -16,11 +18,12 @@ import {
   practiceSchema,
   screenStates,
   taskStates,
+  traps,
   type Practice,
 } from '../../src/lib/practice';
 import { distance, isAddress, judge, normalise, siteOf, typosAllowed } from '../../src/lib/practice-match';
 import { lessonSchema, type Lesson } from '../../src/lib/schema';
-import { contentLangs, lessonIds, practiceFile, practiceText } from '../../scripts/lib/lessons';
+import { contentLangs, lessonIds, practiceFile, practiceText, readLesson } from '../../scripts/lib/lessons';
 
 describe('typed answers', () => {
   it('case, accents, spaces, a web address prefix and end punctuation do not matter', () => {
@@ -158,8 +161,20 @@ function practice(patch: Record<string, unknown> = {}, tryPatch: Record<string, 
       ...tryPatch,
     },
     check: [
-      { question: 'Why skip it?', answers: [{ text: 'An ad.', right: true }, { text: 'Best.' }] },
-      { question: 'What next?', answers: [{ text: 'Enter.', right: true }, { text: 'Wait.' }] },
+      {
+        question: 'Why skip it?',
+        answers: [
+          { text: 'An ad.', right: true, why: 'It says Sponsored.' },
+          { text: 'Best.', why: 'Its place is bought.' },
+        ],
+      },
+      {
+        question: 'What next?',
+        answers: [
+          { text: 'Enter.', right: true, why: 'Enter starts the search.' },
+          { text: 'Wait.', why: 'Nothing comes by itself.' },
+        ],
+      },
     ],
     ...patch,
   };
@@ -566,6 +581,112 @@ describe('lesson checks of practice.yaml', () => {
     expect(issues(parsed(practice())).some((i) => i.where === 'practice › check')).toBe(false);
   });
 
+  it('every answer of a question says why, the right ones too (decision 010)', () => {
+    const q = practice().check[0]!;
+    const without = (right: boolean) =>
+      parsed(
+        practice({
+          check: [{ ...q, answers: q.answers.map((a) => (Boolean(a.right) === right ? { text: a.text, right: a.right } : a)) }, q],
+        }),
+      );
+    for (const right of [true, false]) {
+      const found = issues(without(right)).filter((i) => i.level === 'error');
+      expect(found.map((i) => i.where)).toEqual([`practice › check › question 1 › answer ${right ? 1 : 2}`]);
+      expect(found[0]!.message).toMatch(right ? /why it is right/ : /why it is not/);
+    }
+    expect(issues(parsed(practice())).filter((i) => i.level === 'error')).toEqual([]);
+  });
+
+  it('an ad or a look-alike of the target on view needs wrong: words of its own; found by structure', () => {
+    const tasks = practice().try.tasks;
+    const noWrong = parsed(practice({}, { tasks: [tasks[0], tasks[1], { ...tasks[2], wrong: undefined }] }));
+    expect(traps(noWrong.try!, 2)).toEqual([{ id: 'ad', why: 'ad' }]);
+    expect(issues(noWrong).filter((i) => i.level === 'error')).toMatchObject([{ where: 'practice › try › task 3 › wrong' }]);
+    // An ad that is not on view (the home page shows no results) asks for nothing.
+    expect(traps(noWrong.try!, 0)).toEqual([]);
+    // A look-alike: an app with the target's icon. Another icon, or the target itself, is no trap.
+    const store = (wrong?: Record<string, string>) =>
+      parsed({
+        try: {
+          step: 1,
+          screen: 'phone-home',
+          words: {
+            apps: [
+              { id: 'real', name: 'Translate', icon: 'languages' },
+              { id: 'copy', name: 'Translator Pro', icon: 'languages' },
+              { id: 'cam', name: 'Camera', icon: 'camera' },
+            ],
+          },
+          tasks: [
+            {
+              do: 'tap',
+              target: 'real',
+              show: 'home',
+              ...(wrong ? { wrong } : {}),
+              ask: 'Open it.',
+              feedback: { right: 'Y', again: 'N', hint: 'H' },
+            },
+          ],
+          done: { text: 'Done.' },
+        },
+        check: practice().check,
+      });
+    expect(traps(store().try!, 0)).toEqual([{ id: 'copy', why: 'look-alike' }]);
+    expect(
+      issues(store())
+        .filter((i) => i.level === 'error')
+        .map((i) => i.message),
+    ).toEqual([expect.stringMatching(/"copy" is on view and looks like the target/)]);
+    expect(issues(store({ copy: 'Look at its maker.' })).filter((i) => i.level === 'error')).toEqual([]);
+  });
+
+  it('a question picture never shows the verdict: a green tick or a red cross badge is an error', () => {
+    const withImage = (svg: string) => {
+      const q = practice().check[0]!;
+      const p = parsed(practice({ check: [{ ...q, image: { src: 'media/shared/q.svg', alt: 'A list' } }, practice().check[1]] }));
+      return checkLesson(
+        { lang: 'en', folder: '01-x', lesson: lesson(), body: '', practice: p },
+        { ...ctx, read: (path) => (path === 'media/shared/q.svg' ? svg : ctx.read(path)) },
+      ).filter((i) => i.rule === 'practice' && i.level === 'error');
+    };
+    const tick = '<circle cx="9" cy="9" r="30" fill="#218358" stroke="#21201c"/><path d="M1 2l3 3" stroke="#fdfdfc"/>';
+    const cross = '<circle cx="9" cy="9" r="30" class="f-red" fill="#ce2c31"/>\n<path d="M1 2l3 3" class="s-mark" stroke="#fdfdfc"/>';
+    expect(withImage(`<svg>${tick}</svg>`)).toMatchObject([{ where: 'practice › check › question 1 › image' }]);
+    expect(withImage(`<svg>${cross}</svg>`)).toMatchObject([{ where: 'practice › check › question 1 › image' }]);
+    // Numbers, rings, and a green dot without a sign (a stone, a call key) are fine.
+    const fine =
+      '<circle cx="9" cy="9" r="30" fill="#ffc53d"/><text>1</text><circle r="14" fill="#218358"/><circle r="46" fill="#ce2c31"/><g><path stroke="#fdfdfc"/></g>';
+    expect(withImage(`<svg>${fine}</svg>`)).toEqual([]);
+  });
+
+  it('every lesson has questions: none is a warning that names the lesson, a reminder in a draft', () => {
+    const none = parsed({ try: practice().try });
+    const warn = (p: Practice | undefined, l = lesson()) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '', practice: p }, ctx).filter(
+        (i) => i.rule === 'practice' && i.where === 'practice › check',
+      );
+    expect(warn(none)).toMatchObject([{ level: 'warning', message: expect.stringMatching(/^01-x has no Check yourself questions:/) }]);
+    expect(warn(undefined)).toMatchObject([{ level: 'warning' }]);
+    expect(warn(none, lesson(2, { draft: true }))).toMatchObject([
+      { level: 'warning', message: expect.stringMatching(/before draft: true goes/) },
+    ]);
+    expect(warn(parsed(practice()))).toEqual([]);
+  });
+
+  it('a question may go without a picture; a lesson whose questions all do is one hint', () => {
+    const hints = (p: Practice) => issues(p).filter((i) => i.level === 'warning' && /no question has a picture/.test(i.message));
+    expect(hints(parsed(practice()))).toHaveLength(1);
+    const q = practice().check;
+    expect(hints(parsed(practice({ check: [{ ...q[0], image: { src: 'media/shared/q.svg', alt: 'A list' } }, q[1]] })))).toEqual([]);
+  });
+
+  it('questions without a Try it: valid, checked and shown like any', () => {
+    const only = { check: practice().check };
+    expect(ok(only)).toBe(true);
+    expect(issues(parsed(only)).filter((i) => i.level === 'error')).toEqual([]);
+    expect(practiceShape(parsed(only))).toBe('question 1: no picture, right other; question 2: no picture, right other');
+  });
+
   it('every language has the same screen, ids, tasks and answers; only the words differ', () => {
     const en = parsed(practice());
     const lt = parsed(practice({}, { done: { text: 'Atlikta.', show: 'page' } }));
@@ -580,6 +701,77 @@ describe('lesson checks of practice.yaml', () => {
     expect(across(en, lt)).toEqual([]);
     expect(across(en, more).length).toBe(1);
     expect(across(en, undefined).length).toBe(1);
+  });
+});
+
+describe('"Check yourself": the answers in a mixed order', () => {
+  /** Every published lesson's questions, per language: lesson id, question number, answers as written. */
+  const published = (lang: string) =>
+    lessonIds(lang)
+      .filter((id) => existsSync(practiceFile(lang, id)) && readLesson(lang, id).data.status === 'published')
+      .flatMap((id) =>
+        ((parsed(parse(readFileSync(practiceFile(lang, id), 'utf8'))).check ?? []) as Practice['check'] & object).map((q, i) => ({
+          id,
+          n: i + 1,
+          answers: q.answers,
+        })),
+      );
+  const langs = contentLangs();
+
+  it('is worked out from the lesson id and the question number: the same in every language', () => {
+    const where = (lang: string) =>
+      new Map(
+        published(lang).map((q) => [
+          `${q.id} ${q.n}`,
+          mixedAnswers(q.id, q.n, q.answers)
+            .map((a) => (a.right ? 'right' : 'other'))
+            .join(' '),
+        ]),
+      );
+    // Each question that two languages publish (a fork's copied lessons stay drafts until translated).
+    const [first, ...others] = langs.filter((lang) => published(lang).length);
+    const base = where(first ?? '');
+    let compared = 0;
+    for (const lang of others) {
+      for (const [q, order] of where(lang)) {
+        if (!base.has(q)) continue;
+        expect(order, `${lang} ${q}`).toBe(base.get(q));
+        compared++;
+      }
+    }
+    if (others.length) expect(compared).toBeGreaterThan(0);
+    // A page in another language shows the same keys in the same places, whatever their words.
+    expect(mixedAnswers('05-first-ai-question', 2, ['a', 'b', 'c'])).toEqual(
+      mixedAnswers('05-first-ai-question', 2, ['A', 'B', 'C']).map((x) => x.toLowerCase()),
+    );
+  });
+
+  it('is the same on every run and build: no chance in it', () => {
+    for (const q of published('en')) expect(answerOrder(q.id, q.n, q.answers.length)).toEqual(answerOrder(q.id, q.n, q.answers.length));
+    // Pinned: a change to the function changes every page, so it shows here first.
+    expect(answerOrder('23-type-text', 2, 3)).toEqual([1, 2, 0]);
+    for (const count of [2, 3, 4]) expect([...answerOrder('01-email', 1, count)].sort()).toEqual([...Array(count).keys()]);
+  });
+
+  it('over every published question the right answer is first at most 6 times in 10, and every place has one', () => {
+    // A language with enough questions to count (this site's have 75; a fork's copied lessons are
+    // drafts until translated, and three questions say nothing about a spread).
+    const counted = langs.filter((lang) => published(lang).length >= 20);
+    expect(counted.length).toBeGreaterThan(0);
+    for (const lang of counted) {
+      const places = published(lang).map((q) => mixedAnswers(q.id, q.n, q.answers).findIndex((a) => a.right));
+      expect(places.filter((p) => p === 0).length / places.length, lang).toBeLessThanOrEqual(0.6);
+      const most = Math.max(...published(lang).map((q) => q.answers.length));
+      for (let place = 0; place < most; place++) expect(places, `${lang}: place ${place + 1}`).toContain(place);
+    }
+  });
+
+  it('a question with two answers mixes too: across questions, either may come first', () => {
+    const orders = new Set(Array.from({ length: 12 }, (_, i) => answerOrder(`${String(i).padStart(2, '0')}-x`, 1, 2).join()));
+    expect(orders).toEqual(new Set(['0,1', '1,0']));
+    // And on this site's own two-answer questions (each language publishes the same ones).
+    const two = langs.flatMap(published).filter((q) => q.answers.length === 2);
+    if (two.length >= 6) expect(new Set(two.map((q) => answerOrder(q.id, q.n, 2).join())).size).toBe(2);
   });
 });
 

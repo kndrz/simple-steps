@@ -14,6 +14,7 @@ under the table) and how hard it is to undo. The maintainers can revisit any of 
 | 007 | 2026-12-16 | The Lithuanian site's own address | **`irasmoku.lt`** replaces `irasmoku.denaskinderis.lt` (still GitHub Pages, still hidden from search engines until launch). | Maintainer | Low: point `url` and the Pages domain back |
 | 008 | 2026-12-18 | Too much to read; a hook of trying and a sense of getting somewhere | **C: less reading first, Try it first where it is cheap**: one action in sight per step, the rest in one "Help" fold; a budget in letters per language; the Start key first on a lesson's page; "You can now: …" at the end, from `teaches:`; `practiceFirst:` piloted on lessons 5 and 22. [Below](#008-less-reading-a-clear-win). | Review council of three independent reviewers, 3 of 3 for option C | Low: the fold, the order and the flag are markup and one front-matter line; the budget is a hint |
 | 009 | 2026-12-19 | Where a Try it may sit when a lesson's steps to do are separate tasks | **A Try it on the step it practises**: in a `how-to` (one task) it stays before every step to do; in an `app-tour` or a `stay-safe` lesson (each step to do a task of its own) it may sit on any step to do and practises that step. [Below](#009-a-try-it-on-the-step-it-practises). | Maintainer (the review council was not available; reversible) | Low: one condition in `lessons:check`; the practices can move or go |
+| 010 | 2026-12-20 | What to take from Duolingo, and what to leave | **The teaching loop, not the retention game**: Check yourself on every lesson, with answers in a mixed order and a reason on each; a missed practice task comes back once; one task "on your own" at a lesson's end; a first right answer within a minute of "Start here"; a Practise page with a quick look back after 1, 7 and 30 days. No streak, weekly count, points, lives, reminders or mascot. [Below](#010-the-teaching-loop-not-the-retention-game). | Maintainer, from two independent studies compared side by side (the review council was not available; reversible) | Low: each part is a page, a key in `practice.yaml` or one local field; the look back can be switched off without losing progress |
 
 ## 004: levels, topics and devices
 
@@ -208,3 +209,74 @@ that task.
 
 **Undo.** Low. One condition in `lessons:check` (`TASK_PER_STEP` in `src/lib/lesson-check.ts`); a
 practice that relies on it can move or go, and nothing is stored.
+
+## 010: the teaching loop, not the retention game
+
+Decided on 2026-12-20 by the maintainer, from two independent studies of Duolingo's published
+research, product posts and criticism, compared side by side. How to write questions with it:
+[LESSONS.md](../LESSONS.md#try-it-and-check-yourself).
+
+**The question.** Duolingo is the best-known app for learning in small steps. What of it helps an
+adult of 40 to 60 who is not at ease with technology, on a static site without accounts, ads or
+tracking?
+
+**What was picked.** Its way of teaching: try, hear at once why an answer is right or not, try
+again, recall it after a gap, then do it alone.
+
+- **Check yourself on every lesson.** Two or three questions; the answers stand in a mixed order
+  that is the same in every language; every answer says why; a picture never shows the verdict.
+- **A missed task comes back once.** A Try it task that needed the hint or a second try returns at
+  the end of the practice. Remembered only while the page is open.
+- **One task on your own.** A lesson's end page may name one more task of the same kind, with
+  another example, to do without the steps (`own:`). No tick, nothing stored.
+- **A first right answer within a minute.** "Start here" opens a practice task at once. The start
+  question asks what the visitor wants to do (at most four tasks) and no longer about email.
+  "Where do I start?" stays.
+- **A Practise page and a quick look back.** Every practice and every Check yourself on one page.
+  When a learner comes back a day, a week and a month after finishing a lesson, one plain link
+  offers that lesson's questions again. It is offered only when they are already here, one lesson
+  at a time, with no count of what waits. The site remembers on the device when a look back was
+  opened; that is never sent anywhere.
+
+**What was left out, and why.**
+
+- **Daily streaks, freezes and a weekly count.** Studies outside Duolingo find that a broken
+  streak makes people stop, and that being reminded of it makes it worse. The numbers in favour
+  are Duolingo's own engagement figures, from people who chose a daily app; none are about adults
+  who are unsure with technology. A weekly "1 of 2" still shows a shortfall. Decision
+  [008](#008-less-reading-a-clear-win) stands: no streak, points or badge.
+- **Points, leagues, lives or energy.** They reward how much, not how well, and they punish the
+  learner who needs the most practice.
+- **Reminders, a mascot, sound and confetti.** Reminders need a server and another company's
+  service; the rest does not fit the adult voice.
+- **Testing out of a lesson.** Nothing is locked, so there is nothing to test out of.
+- **A second suggested route** (bundles of lessons). The walking order is the one route.
+- **Counting visitors to compare versions.** The site tracks nobody. Changes are tried with a few
+  consenting beginners ([USER-TESTING.md](../USER-TESTING.md)), including one task done alone some
+  days later.
+
+**Later, not now.** A calendar reminder the learner sets themselves (first as a line on the printed
+card, after a test with beginners); one row of stones across a level; a page at the end of a
+level; earlier skills woven into later lessons' practices.
+
+**Changes to earlier decisions.** None to 008. Decision 005 said nothing of a practice is stored;
+that still holds for answers and mistakes. The one new stored value is when a look back was
+opened, per lesson, on the device only ([SECURITY-MODEL.md](../SECURITY-MODEL.md)).
+
+**The sources that carried it.**
+[Spaced testing helped older adults as well as younger ones](https://pmc.ncbi.nlm.nih.gov/articles/PMC4480221);
+[retrieval practice helps on new problems, 122 experiments](https://pubmed.ncbi.nlm.nih.gov/29733621/);
+[a broken streak ends the habit](https://www.colorado.edu/business/news/2023/04/20/research-streaks-marketing-tech-barasch);
+[learners on streak stress and point farming](https://ar5iv.labs.arxiv.org/html/2203.16175);
+[Duolingo on feedback that explains](https://blog.duolingo.com/explain-my-answer-now-free/) and on
+[why lives hurt beginners](https://blog.duolingo.com/duolingo-energy/) (company posts, no method
+published). Nothing was found on these mechanics for adults who are new to technology, so the
+return-visit task in user testing is the real check.
+
+**Watch.** Whether the look back reads as an exam (then: reword or switch it off); whether learners
+find the Practise page; whether the first practice is too easy for a visitor who came for AI (the
+"Jump straight in" link and the list stay on home).
+
+**Undo.** Low. The mixed order is one function (`answerOrder` in `src/lib/practice.ts`); `own:`
+and `variant:` are optional keys; the Practise page is one page; the look back is one local field
+that can be ignored.

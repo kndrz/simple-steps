@@ -50,20 +50,22 @@ try:
     show: sent
 
 check:
-  - question: Which button takes the photo?
+  - question: What does the circled button do?
     image:
       src: media/shared/basics/camera-shutter.svg
       alt: A camera app on a phone, showing a flower in a pot. The big round button at the foot is circled.
     answers:
-      - text: The big round button.
+      - text: It takes the photo.
         right: true
         why: Press it once, holding the phone still.
-      - text: The small picture next to it.
-        why: It opens the photos you have taken.
+      - text: It opens the photos you have taken.
+        why: That is the small picture next to it.
+      - text: It turns the camera to face you.
+        why: That is the round arrows on the right.
   - question: Which photo is worth sending?
     image:
-      src: media/shared/ai/sharp-photo.svg
-      alt: On the left a phone shows a blurred photo of a label, which is the wrong way. On the right the photo is sharp, the label is lit and fits in the picture.
+      src: media/shared/ai/blur-or-sharp.svg
+      alt: Two phones with a photo of a label. On the left the photo is blurred. On the right it is sharp, the label is lit and fits in the picture.
     answers:
       - text: The one on the right, the sharp one.
         right: true

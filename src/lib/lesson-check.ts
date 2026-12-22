@@ -17,8 +17,8 @@ import {
   openProblems,
   stepForWay,
 } from './open-link.ts';
-import { aboutOtherApps, checkPicture } from './picture-checks.ts';
-import type { Practice } from './practice';
+import { aboutOtherApps, checkPicture, verdictMarks } from './picture-checks.ts';
+import { type Practice, traps } from './practice.ts';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
 
 export type Level = 'error' | 'warning';
@@ -903,7 +903,18 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkOneWarning(lesson, add);
   const places = ctx.positionWords?.(lang);
   if (places) checkPositions(lesson, practice, places, add);
-  if (practice) checkPractice(lesson, practice, { media, text, add, goesOut });
+  if (practice) checkPractice(lesson, practice, { media, text, add, goesOut, read: ctx.read });
+  // Every lesson ends with a few questions (decision 010): retrieval practice is what makes it stay.
+  if (!practice?.check?.length) {
+    add(
+      'warning',
+      'practice',
+      'practice › check',
+      lesson.draft
+        ? `${id} has no Check yourself questions yet: write 2 or 3 in practice.yaml › check before draft: true goes (docs/LESSONS.md#try-it-and-check-yourself)`
+        : `${id} has no Check yourself questions: add 2 or 3 to practice.yaml › check, at least one a situation from the lesson (docs/LESSONS.md#try-it-and-check-yourself)`,
+    );
+  }
   return issues;
 }
 
@@ -1501,6 +1512,8 @@ interface Checks {
   text(where: string, value: string | undefined, kind?: 'block' | 'inline'): void;
   /** Rule open on a text beyond a step's own (checkOpenText). */
   goesOut(where: string, value: string | undefined): void;
+  /** Text of a file under public/ (CheckContext.read). */
+  read(publicPath: string): string | undefined;
   add: Add;
 }
 
@@ -1513,7 +1526,7 @@ export const CHECK_QUESTIONS = { min: 2, max: 3 };
  * it, the words are as plain as the lesson's (and hold no links: a practice screen never leads
  * anywhere), and the pictures of the questions follow the rules of step pictures.
  */
-function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOut, add }: Checks) {
+function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOut, read, add }: Checks) {
   const t = practice.try;
   if (t) {
     const host = lesson.steps[t.step - 1];
@@ -1539,6 +1552,15 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
       plain(`${at} › ask`, task.ask, 'block');
       for (const key of ['right', 'again', 'hint', 'close'] as const) plain(`${at} › ${key}`, task.feedback[key], 'block');
       if (task.do === 'tap') for (const [id, words] of Object.entries(task.wrong ?? {})) plain(`${at} › wrong › ${id}`, words, 'block');
+      // An ad or a look-alike of the target on view: the mistake a beginner makes, so it says what gave it away.
+      for (const trap of traps(t, i).filter((x) => task.do === 'tap' && !task.wrong?.[x.id])) {
+        add(
+          'error',
+          'practice',
+          `${at} › wrong`,
+          `"${trap.id}" is on view and ${trap.why === 'ad' ? 'marked as an ad' : 'looks like the target (the same icon)'}: a beginner presses it, so it needs words of its own, wrong: { ${trap.id}: … } (what gives it away and where to look instead; docs/LESSONS.md#try-it-and-check-yourself)`,
+        );
+      }
       if (task.do === 'type') for (const a of task.accept) plain(`${at} › accept`, a);
       if (task.do === 'type') plain(`${at} › start`, task.start || undefined);
       if (task.do === 'choose') for (const o of task.options) plain(`${at} › options`, o.text);
@@ -1569,21 +1591,46 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
   }
   if (practice.check && lesson.draft)
     add('warning', 'practice', 'practice › check', 'the lesson has draft: true, so the questions are not shown yet');
+  if (questions.length && questions.every((q) => !q.image)) {
+    add(
+      'warning',
+      'practice',
+      'practice › check › pictures',
+      'no question has a picture: one of the screen or the situation is easier to answer (never one that shows the answer)',
+    );
+  }
   for (const [i, q] of questions.entries()) {
     const at = `practice › check › question ${i + 1}`;
     text(`${at} › question`, q.question, 'block');
     goesOut(`${at} › question`, q.question);
-    for (const a of q.answers) {
+    for (const [n, a] of q.answers.entries()) {
+      if (!a.why) {
+        add(
+          'error',
+          'practice',
+          `${at} › answer ${n + 1}`,
+          `no why: every answer says why it is ${a.right ? 'right' : 'not'}, in one line (the right ones too: the learner may have guessed; docs/LESSONS.md#try-it-and-check-yourself)`,
+        );
+      }
       text(`${at} › answer`, a.text);
       text(`${at} › why`, a.why, 'block');
       goesOut(`${at} › answer`, a.text);
       goesOut(`${at} › why`, a.why);
     }
-    if (!q.image) {
-      add('warning', 'practice', at, 'no picture: a question about a picture of the screen is easier to answer');
-      continue;
-    }
+    // A question may go without a picture (none fits, or every one would answer it); a lesson
+    // whose questions all do is a hint, once.
+    if (!q.image) continue;
     media(`${at} › image`, q.image.src);
+    // A tick or a cross on the picture answers the question before the learner does.
+    const marks = q.image.src.endsWith('.svg') ? verdictMarks(read(q.image.src) ?? '') : 0;
+    if (marks) {
+      add(
+        'error',
+        'practice',
+        `${at} › image`,
+        `public/${q.image.src} shows ${marks === 1 ? 'a green tick or a red cross' : `${marks} green ticks or red crosses`}: on a question it gives the answer away. Use a picture without them (numbers and rings are fine), or none (docs/LESSONS.md#try-it-and-check-yourself)`,
+      );
+    }
     text(`${at} › image alt`, q.image.alt);
     if (q.image.alt.length > READABILITY.altChars) {
       add('warning', 'alt', `${at} › image`, `alt text has ${q.image.alt.length} characters (aim for ≤ ${READABILITY.altChars})`);

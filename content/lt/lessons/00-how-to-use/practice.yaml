@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 0-ajai pamokai (docs/LESSONS.md, "Try it and Check yourself").
+# Verčiant: verčiami žodžiai; atsakymų tvarka, right: ir paveikslėlio failas lieka. Paryškinti žodžiai –
+# šios svetainės mygtukai: rašykite juos taip, kaip jūsų pamokos žingsniai (iš locales/<lang>.json).
+check:
+  - question: Atlikote, ko prašo žingsnis. Ką spaudžiate?
+    answers:
+      - text: '**Padariau, toliau** apačioje.'
+        right: true
+        why: Jis pažymi žingsnį ir veda toliau. Užtenka jo vieno.
+      - text: '**Praleisti šį žingsnį**.'
+        why: Jis veda toliau be varnelės. Jis skirtas žingsniui, kurį praleidžiate.
+      - text: Langelį **Padariau** – ir laukiu.
+        why: Langelis tik pažymi žingsnį. Čia niekas nejuda savaime, todėl spauskite **Padariau, toliau**.
+  - question: Žingsnis neaiškus, ir jūs įstrigote. Ką darote?
+    image:
+      src: media/shared/how-to-use/screen.svg
+      alt: Pamokos ekrano piešinys. Abiejuose viršutiniuose kampuose – po mygtuką, žemiau skrituliukai, paveikslėlis ir tekstas. Apačioje – mygtukai „Atgal“ ir „Toliau“.
+    answers:
+      - text: Viršuje paspaudžiu **Įstrigote?**
+        right: true
+        why: Galėsite nusiųsti žingsnį žmogui, kuris gali padėti, arba atsispausdinti visą pamoką.
+      - text: Uždarau svetainę. Turbūt kažkas sugedo.
+        why: Čia nieko nesugadinsite. Pagalbą rasite viršuje, paspaudę **Įstrigote?**
+      - text: Laukiu. Pagalba po kurio laiko pasirodys pati.
+        why: Čia niekas neiššoka savaime ir niekas neskaičiuoja laiko. Viršuje spauskite **Įstrigote?**
+  - question: Vakar sustojote pusiaukelėje. Šiandien tame pačiame telefone atsidarote svetainę. Kaip tęsiate?
+    answers:
+      - text: Pradžios puslapyje paspaudžiu **Tęsti nuo ten, kur sustojote**.
+        right: true
+        why: Šiame telefone svetainė prisimena, kuriuos žingsnius jau matėte. Jums nieko nereikia daryti.
+      - text: Pirmiausia susikuriu paskyrą.
+        why: Paskyros nereikia. Šiame telefone svetainė prisimena pati.
+      - text: Pradedu pamoką iš naujo. Svetainė pamiršo.
+        why: Nepamiršo. Šiame telefone ji prisimena, kuriuos žingsnius jau matėte.

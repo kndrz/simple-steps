@@ -1,0 +1,38 @@
+# „Pasitikrinkite“ 15 pamokai (docs/LESSONS.md, „Try it and Check yourself“): kaip rinktis, niekada –
+# kuri įmonė geriausia. Verčiant: verskite žodžius; palikite atsakymų tvarką, right: ir paveikslėlių failus.
+check:
+  - question: Norite pradėti naudotis DI, bet nežinote, kurią programėlę rinktis. Ką darote?
+    image:
+      src: media/shared/ai-basics/choose-alike.svg
+      alt: 'Keturi telefonai greta. Kiekviename – tokia pati DI programėlė, skiriasi tik pavadinimas viršuje: ChatGPT, Gemini, Claude, Copilot.'
+    answers:
+      - text: Pasirenku vieną ir pradedu. Pakeisti galėsiu bet kada.
+        right: true
+        why: Pradedančiajam jos daro tą patį. Pakeitę prarasite tik senus pokalbius.
+      - text: Pirmiausia savaitę skaitau apie visas keturias.
+        why: Nereikia. Jos labiau panašios nei skirtingos. Pasirinkite vieną arba paklauskite dviejų to paties.
+      - text: Moku už geriausios programėlės planą.
+        why: Mokytis ir kasdien klausti užtenka nemokamos versijos.
+      - text: Laukiu, kol viena taps aiškiai geriausia.
+        why: Pradėti galite šiandien. Tiks bet kuri, o pakeisti galėsite vėliau.
+  - question: DI programėlė siūlo mokamą planą ir prašo banko kortelės. Norite tik mokytis. Ką darote?
+    answers:
+      - text: Uždarau pasiūlymą mažu kryželiu arba „Ne dabar“.
+        right: true
+        why: Mokytis užtenka nemokamos versijos. Jai banko kortelės niekada nereikia.
+      - text: Įvedu kortelę. Atšaukti galėsiu vėliau.
+        why: Nėra reikalo jos duoti. Nemokamai versijai kortelės niekada nereikia.
+      - text: Sumoku už mėnesį, kad atsakymai būtų geresni.
+        why: Mokytis ir kasdien klausti užtenka nemokamos versijos.
+  - question: Jau turite „Google“ paskyrą „Gmail“ paštui. Kodėl „Gemini“ jums gali būti patogi pradžia?
+    image:
+      src: media/shared/ai-basics/choose-have.svg
+      alt: 'Trys atvejai, nuo kiekvieno rodyklė veda žemyn į programėlės pavadinimą. 1: telefonas su voku – Gemini. 2: stalinis kompiuteris – Copilot. 3: naršyklės langas – ChatGPT.'
+    answers:
+      - text: Prisijungsiu su turima paskyra, registruotis iš naujo nereikės.
+        right: true
+        why: Tik dėl to. Su jau turima paskyra registruotis nereikia.
+      - text: Tik ji nemokama.
+        why: Visos keturios pradžiai nemokamos.
+      - text: Jos atsakymai visada geriausi.
+        why: Pradedančiajam visos keturios daro beveik tą patį.

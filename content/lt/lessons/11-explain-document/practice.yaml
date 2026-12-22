@@ -1,0 +1,39 @@
+# „Pasitikrinkite“ 11 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
+# Verčiant: verskite žodžius; palikite atsakymų tvarką, right: ir paveikslėlių failus.
+check:
+  - question: DI paaiškino sutartį. Ko klausiate toliau, prieš pasirašydami?
+    image:
+      src: media/shared/chatgpt/phone-ask-more.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų nuotrauka ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'
+    answers:
+      - text: „Į ką atkreipti dėmesį prieš pasirašant?“
+        right: true
+        why: DI nurodys baudas, papildomus mokesčius ir automatinį pratęsimą.
+      - text: „Ar man pasirašyti?“
+        why: Pasirašote jūs. Paklauskite, į ką atkreipti dėmesį, ir spręskite patys.
+      - text: Nieko. Paaiškinimo užtenka.
+        why: Baudos ir papildomi mokesčiai slepiasi smulkiame šrifte. Paklauskite, į ką atkreipti dėmesį.
+  - question: DI sako, kad už pavėluotą mokėjimą bus bauda. Sutartis – 12 puslapių. Kaip tai patikrinti?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
+    answers:
+      - text: Paklausiu DI, kuriame punkte tai parašyta, ir tą punktą susirandu sutartyje.
+        right: true
+        why: DI gali suklysti arba ką nors praleisti. Žinodami punktą, jį rasite per minutę.
+      - text: Patikiu. DI perskaitė visus puslapius.
+        why: DI gali suklysti arba ką nors praleisti. Susiraskite punktą sutartyje ir palyginkite.
+      - text: Paklausiu kitos DI programėlės, kad būtų tikra.
+        why: Abu atsakymai gali turėti tą pačią klaidą. Galioja pats dokumentas.
+  - question: Ruošiatės pasirašyti paskolos sutartį. DI joje nieko blogo nerado. Ką darote?
+    image:
+      src: media/shared/explain/small-print.svg
+      alt: Tarp žmogaus ir pagalbininko – ilgas lapas smulkaus teksto. Pagalbininkas laiko padidinamąjį stiklą virš dviejų eilučių. Žmogus laiko rašiklį ir dar nepasirašė.
+    answers:
+      - text: Prieš pasirašant parodau ją teisininkui.
+        right: true
+        why: Dėl paskolos, būsto ar darbo sutarties DI teisininko neatstoja. Jis padeda pasiruošti klausimus.
+      - text: Pasirašau. Jei DI nieko nerado, nieko ir nėra.
+        why: DI gali praleisti eilutę. Dėl paskolos pirma parodykite sutartį teisininkui.
+      - text: Pasirašau dabar, o atidžiai perskaitysiu vėliau.
+        why: Pasirašius atsisakyti jau vėlu. Pirma parodykite sutartį teisininkui.

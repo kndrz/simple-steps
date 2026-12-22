@@ -37,3 +37,39 @@ try:
   done:
     text: 'Dabar tikrai: sugalvokite tris ar keturis nesusijusius žodžius ir sujunkite juos brūkšneliais.'
     show: new-password
+
+# „Pasitikrinkite“ (tas pats docs/LESSONS.md skyrius). Verčiant: atsakymų tvarka, right: ir paveikslėlio
+# failas lieka. 1 klausimo išgalvotas slaptažodis – šuns vardas ir metai jūsų kalba.
+check:
+  - question: El. paštui reikia naujo slaptažodžio. Sugalvojate Margis2020 – šuns vardą ir metus. Ar jis geras?
+    image:
+      src: media/shared/safety/password-page.svg
+      alt: Telefonas, jame myaccount.google.com slaptažodžio puslapis. Dešinėje padidinta – du laukeliai naujam slaptažodžiui, po jais apibrėžtas mygtukas.
+    answers:
+      - text: Ne. Geriau trys ar keturi nesusiję žodžiai iš eilės.
+        right: true
+        why: Trumpą slaptažodį programa atspėja greitai, ilgo – ne. Margis2020 – trumpas.
+      - text: Taip. Mano šuns vardo niekas nežino.
+        why: Programos pirmiausia bando vardus ir metus – milijonus per sekundę. Pažinti jūsų šuns joms nereikia.
+      - text: Taip, jei gale pridėsiu šauktuką.
+        why: Jis lieka trumpas, o trumpą atspėja greitai. Svarbiausia – ilgis.
+  - question: El. paštas jau turi stiprų slaptažodį. Bankas irgi prašo slaptažodžio. Kurį naudojate?
+    answers:
+      - text: Naują, iš kitų žodžių.
+        right: true
+        why: Kiekvienai paskyrai – atskiras slaptažodis. Vagis su viena kopija atidarys tik vienas duris.
+      - text: El. pašto. Jis juk stiprus.
+        why: Tada viena pavogta kopija atrakins abu. Sudėkite naują iš kitų žodžių.
+      - text: El. pašto, tik su 2 gale.
+        why: Tai beveik tas pats raktas. Sudėkite naują iš kitų žodžių.
+  - question: Sugalvojote du naujus slaptažodžius. Kur juos laikote?
+    answers:
+      - text: Sąsiuvinyje namuose, toliau nuo kompiuterio.
+        right: true
+        why: Popieriaus jūsų namuose vagys internete nepasieks. Šalia pažymėkite, kuriai paskyrai kuris skirtas.
+      - text: Ant lapelio, priklijuoto prie ekrano.
+        why: Jį perskaitys kiekvienas praeinantis. Sąsiuvinį laikykite namuose.
+      - text: Nuotraukoje telefone.
+        why: Kas mato jūsų nuotraukas, pamatys ir slaptažodžius. Užsirašykite juos į sąsiuvinį.
+      - text: El. laiške sau.
+        why: Kas pateks į jūsų el. paštą, ras sąrašą čia pat. Geriau sąsiuvinis.

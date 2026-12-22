@@ -86,6 +86,18 @@ export function ringsIn(svg: string): Box[] {
 }
 
 /**
+ * The verdict badges of a drawing (docs/DESIGN.md, colour roles): a round badge in the green of
+ * "right, safe" or the red of "wrong, lost" with its tick or cross drawn right on it in the mark
+ * colour. A green or red dot without a sign (a stone, a phone's call key) is not one. On a step
+ * they say "do this, not that"; on a "Check yourself" picture they give the answer away.
+ */
+export function verdictMarks(svg: string): number {
+  const badge =
+    /<circle\b[^>]*(?:fill="#(?:218358|3dd68c|ce2c31|ec5d5e)"|class="[^"]*\bf-(?:green|red)\b)[^>]*>\s*<path\b[^>]*(?:stroke="#fdfdfc"|class="[^"]*\bs-mark\b)/gi;
+  return [...svg.matchAll(badge)].length;
+}
+
+/**
  * The switches of a drawing: a pill (a rectangle as round at its ends as it is high, about twice as
  * wide) with a round knob inside it, as the drawings of shared/ draw them. `on`: the knob sits in
  * the right half. `marked`: a ring is around it.

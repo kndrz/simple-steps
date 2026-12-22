@@ -157,7 +157,8 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
   the device is stored.
 - **`src/lib/practice.ts`** is the model of `practice.yaml`: the look-alike screens (browser,
   search, app-store, phone-home, settings, messages) with their parts, fields and states, the tasks
-  (press or hold, type, choose) and the "Check yourself" questions. **`src/lib/practice-match.ts`** (pure) judges a
+  (press or hold, type, choose) and the "Check yourself" questions, whose answers it mixes by the
+  lesson's id and the question's number (`answerOrder`, the same in every language). **`src/lib/practice-match.ts`** (pure) judges a
   typed answer: case, accents, spaces and small typos do not matter, except in a web address, which
   counts only as the very same host name and path (punycode: chátgpt.com is not chatgpt.com, nor is www.chatgpt.com). `src/components/TryIt.astro`
   and `src/components/practice/` build the screen with every state and every answer in the page;
@@ -236,7 +237,7 @@ Every route is in `src/pages/[...lang]/`; addresses below are for the default la
 | `/lessons/topics/` | `lessons/topics.astro` | Lessons by topic (`LessonCard`, `LessonViews`) |
 | `/lessons/<id>/` | `lessons/[lesson]/index.astro` | A lesson's first page (`LessonCover`: short version, `LearnFirst`, and `DevicePicker` for a lesson with steps per device) |
 | `/lessons/<id>/<n>/`, `…/done/`, `…/print/` | `lessons/[lesson]/[step].astro`, `done.astro`, `print.astro` | Player, end, print sheet (`Player`, `LessonDone`, `PrintSheet`). For a lesson with steps per device, a step and the print sheet ask for the device (`DeviceQuestion`). The step named in `practice.yaml` shows "Try it" (`TryIt`) |
-| `/lessons/<id>/check/` | `lessons/[lesson]/check.astro` | "Check yourself" (`CheckYourself`): only lessons with questions in `practice.yaml` |
+| `/lessons/<id>/check/` | `lessons/[lesson]/check.astro` | "Check yourself" (`CheckYourself`): every lesson with questions in `practice.yaml` (a lesson without is a `lessons:check` hint) |
 | `/lessons/<id>/<device>/…` | `lessons/[lesson]/[device]/` | The same four screens over one device's steps; only lessons with steps per device have them |
 | `/levels/`, `/levels/<id>/` | `levels/index.astro`, `levels/[level].astro` | The ladder with the AI ladder; one level (`LessonCard`) |
 | `/where/`, `/where/<n>/` | `where/index.astro`, `where/[n].astro` | "Where do I start?": one question per page (`WhereQuestion`) |

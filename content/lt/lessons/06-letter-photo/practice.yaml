@@ -1,4 +1,4 @@
-# „Išbandykite čia“ 6-ajai pamokai (docs/LESSONS.md, "Try it").
+# „Išbandykite čia“ ir „Pasitikrinkite“ 6-ajai pamokai (docs/LESSONS.md, "Try it").
 # Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Programėlių
 # pavadinimai – įprasti tų programėlių pavadinimai telefone jūsų kalba.
 try:
@@ -27,3 +27,40 @@ try:
   done:
     text: 'Dabar tikrai: nufotografuokite savo laišką.'
     show: opened
+
+check:
+  - question: Jūsų laiško nuotraukoje netilpo lapo apačia. Ką darote?
+    answers:
+      - text: Fotografuoju dar kartą, kad tilptų visas lapas.
+        right: true
+        why: Suma ir data dažnai būna apačioje. DI perskaito tik tai, kas yra nuotraukoje.
+      - text: Siunčiu. Užtenka viršutinės dalies.
+        why: Svarbiausia gali būti apačioje, pavyzdžiui, suma ar data. Fotografuokite dar kartą.
+      - text: Siunčiu. Likusią dalį DI atspės.
+        why: DI neperskaitys to, ko nėra nuotraukoje, o spėjimas – ne jūsų laiškas. Fotografuokite dar kartą.
+  - question: Atsakyme parašyta, kad turite „delspinigių“. Šio žodžio nežinote. Ką darote?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
+    answers:
+      - text: Paklausiu DI, ką reiškia „delspinigiai“.
+        right: true
+        why: Ko nors nesupratote? Klauskite toliau. DI nuo klausimų nepavargsta.
+      - text: Praleidžiu. Visa kita aišku.
+        why: Būtent šis žodis gali būti laiško esmė. Paklauskite, ką jis reiškia.
+      - text: Atspėju iš sakinio.
+        why: Spėjimas gali būti klaidingas, o žodis – svarbiausias. Paklausti užtrunka akimirką.
+      - text: Fotografuoju iš naujo ir pradedu iš pradžių.
+        why: Nereikia. Klauskite teksto laukelyje po atsakymu.
+  - question: 'DI atsakyme parašyta: sumokėti iki kovo 15-osios. Laiške – iki kovo 5-osios. Kuri data galioja?'
+    image:
+      src: media/shared/explain/plain-words.svg
+      alt: Prie langelio žmogus paduoda ilgą laišką. Pagalbininkas grąžina trumpą geltoną raštelį su trimis aiškiomis eilutėmis.
+    answers:
+      - text: Kovo 5-oji, parašyta laiške.
+        right: true
+        why: DI gali neteisingai perskaityti skaičių. Galioja tai, kas parašyta pačiame lape.
+      - text: Kovo 15-oji, kurią nurodė DI.
+        why: DI skaito greitai ir gali supainioti skaičių. Vadovaukitės laišku.
+      - text: Paklausiu DI, kuri data teisinga.
+        why: Jis gali tiesiog su jumis sutikti. Galioja laiškas. Abejojate? Paskambinkite įstaigai.

@@ -19,6 +19,19 @@ forks should read **Changed** and **Removed** before pulling).
   the AI lessons. The topic Your device now comes after The internet, so "How this website works"
   stays the first lesson of the first topic. The plan: docs/CURRICULUM.md, "First steps on the
   device". Board: `docs/review/start-basics-2026-12-21.webp`.
+- **Check yourself on every lesson, honest answers, a reason on each (decision 010).** Every
+  published lesson now ends with two or three questions, 75 in all (Lithuanian and English), at
+  least one a situation, the wrong answers mistakes a beginner really makes. The answers stand in
+  a mixed order worked out at build time from the lesson's id and the question's number
+  (`answerOrder` in `src/lib/practice.ts`): the same in every language and on every build, without
+  JavaScript, so a learner can no longer pass by always pressing the first key (it was the right
+  one in all 12 questions; now in 30 of 75, and every place holds a right answer somewhere).
+  `lessons:check` (rule `practice`): every answer needs `why:`, the right ones too; a question's
+  SVG picture may not show a green tick or a red cross (lessons 22 and 24 got copies without
+  them); a Try it item on view that is an ad or has the target's icon needs its own `wrong:` words;
+  a lesson without questions is a hint that names it. A lesson may have `check:` without `try:`.
+  `npm run new-lesson` writes a `practice.yaml` with two questions to fill in. Rubric point 13.
+  Board: `docs/review/duo-check-2026-12-20.webp`.
 - **A fork's pictures of this website are its own (review 2026-12-20, finding 13).** The pictures
   of this site (lesson 0's tour, lesson 2's login) never show its name or logo: the capture hides
   the header's (`[data-brand]`), so the Spanish fork's tour no longer says "Simple Steps". Where a

@@ -489,6 +489,35 @@ export function taskStates(t: TryIt): string[] {
   return t.tasks.map((task) => (state = task.show ?? state));
 }
 
+/**
+ * Items on view while a `tap` task is asked that a beginner presses by mistake, found by the
+ * screen's structure alone (never by a list of words): one marked as an ad (`ad:`), and one that
+ * looks like the target (the same icon). Not the targets themselves. Each needs `wrong:` words of
+ * its own (lessons:check, rule practice): "Not there yet." alone does not say what gave it away.
+ */
+export function traps(t: TryIt, task: number): { id: string; why: 'ad' | 'look-alike' }[] {
+  const asked = t.tasks[task];
+  if (asked?.do !== 'tap') return [];
+  const targets = [asked.target].flat();
+  const seen = new Set(partsInState(t, taskStates(t)[task] ?? ''));
+  const items: { id: string; ad?: string; icon?: string }[] =
+    t.screen === 'search'
+      ? t.words.results
+      : t.screen === 'app-store' || t.screen === 'phone-home'
+        ? t.words.apps
+        : t.screen === 'settings'
+          ? t.words.pages.flatMap((p) => p.rows)
+          : [];
+  const icons = new Set(items.filter((it) => targets.includes(it.id) && it.icon).map((it) => it.icon));
+  const out: { id: string; why: 'ad' | 'look-alike' }[] = [];
+  for (const it of items) {
+    if (targets.includes(it.id) || !seen.has(it.id) || out.some((o) => o.id === it.id)) continue;
+    if (it.ad) out.push({ id: it.id, why: 'ad' });
+    else if (it.icon && icons.has(it.icon)) out.push({ id: it.id, why: 'look-alike' });
+  }
+  return out;
+}
+
 /** The states a task can show: the fixed ones, or the pages written in `words:`. The first is where the screen starts. */
 export function screenStates(t: TryIt): string[] {
   if (t.screen === 'browser' || t.screen === 'settings') return t.words.pages.map((p) => p.id);
@@ -505,8 +534,52 @@ export function screenStates(t: TryIt): string[] {
   return [...SCREEN_STATES[t.screen]];
 }
 
-/** An answer of a "Check yourself" question; `why` unfolds under it when pressed. */
+/**
+ * An answer of a "Check yourself" question; `why` unfolds under it when pressed. Every answer needs
+ * one, the right ones too (lessons:check, rule practice); the schema lets a draft build without.
+ */
 const answer = z.object({ text, right: z.boolean().default(false), why: text.optional() }).strict();
+
+/** FNV-1a: a string to a 32-bit number, the same on every machine. */
+function hash(s: string): number {
+  let h = 0x811c9dc5;
+  for (const ch of s) h = Math.imul(h ^ (ch.codePointAt(0) ?? 0), 0x01000193) >>> 0;
+  return h;
+}
+
+/** mulberry32: numbers in [0, 1) that follow from the seed alone. */
+function seeded(seed: number): () => number {
+  let a = seed;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * The order a "Check yourself" question shows its answers in: indexes into `answers` as written,
+ * mixed by the lesson's id and the question's number (1, 2, …). Authors may write the right answer
+ * first; the learner cannot pass by always pressing the same key. Worked out at build time, so it
+ * is the same in every language (they share ids and answers, rule structure), on every build and
+ * without JavaScript.
+ */
+export function answerOrder(lessonId: string, question: number, count: number): number[] {
+  const next = seeded(hash(`${lessonId}#${question}`));
+  const order = Array.from({ length: count }, (_, i) => i);
+  for (let i = count - 1; i > 0; i--) {
+    const j = Math.floor(next() * (i + 1));
+    [order[i], order[j]] = [order[j] as number, order[i] as number];
+  }
+  return order;
+}
+
+/** A question's answers in the order the page shows them (answerOrder). */
+export function mixedAnswers<A>(lessonId: string, question: number, answers: readonly A[]): A[] {
+  return answerOrder(lessonId, question, answers.length).map((i) => answers[i] as A);
+}
 
 export const questionSchema = z
   .object({

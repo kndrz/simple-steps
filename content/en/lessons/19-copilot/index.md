@@ -54,7 +54,7 @@
 # see the screen, say what the button does and keep the English name next to it.
 id: 19-copilot
 status: published
-translatedFrom: {lang: lt, source: "0a3194826a75", practice: "651ca14efbf3"}
+translatedFrom: {lang: lt, source: "0a3194826a75", practice: "2feb8ae575d2"}
 unverified: copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-20); what follows Next, the plus sign and its menu, and where your name and the settings sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
 group: ai

@@ -1,0 +1,36 @@
+# „Pasitikrinkite“ 10 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
+# Verčiant: verskite žodžius; palikite atsakymų tvarką, right: ir paveikslėlių failus.
+check:
+  - question: Klientas atsiuntė ilgą, piktą žinutę. Ką duodate DI?
+    image:
+      src: media/shared/phone/copy-message.svg
+      alt: 'Žinučių programėlė telefone. Pirštas laikomas ant kliento žinutės, po ja atsirado meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
+    answers:
+      - text: Kliento žinutę, o po ja – ką noriu atsakyti.
+        right: true
+        why: DI reikia abiejų. Ką atsakyti, sakote jūs, o DI tai pasako mandagiai.
+      - text: Tik kliento žinutę.
+        why: Tada atsakymą sugalvos DI ir gali pažadėti, ko negalite. Pridėkite savo žodžius.
+      - text: Tik „Parašyk mandagų atsakymą.“
+        why: DI nežino, į ką atsakyti. Įklijuokite kliento žinutę ir parašykite, ką norite atsakyti.
+  - question: DI parašėte „ketvirtadienį, ne anksčiau“. Atsakyme – antradienis. Ką darote?
+    answers:
+      - text: Parašau „Ketvirtadienį, ne antradienį.“ ir gaunu naują atsakymą.
+        right: true
+        why: Atsakymas išeis jūsų vardu. Prieš siųsdami patikrinkite datas, kainas ir pažadus.
+      - text: Siunčiu. Susitarsiu telefonu.
+        why: Klientas lauks jūsų antradienį. Pataisykite prieš siųsdami.
+      - text: Siunčiu. DI turbūt žino, ką daro.
+        why: Kada galite atvažiuoti, žinote tik jūs. DI gali pridėti to, ko nesakėte.
+  - question: Klientas labai piktas, jūs irgi. Kada siunčiate atsakymą?
+    image:
+      src: media/shared/explain/interpreter.svg
+      alt: Trys žmonės iš eilės. Pirmasis kalba dygliuotu kalbos burbulu. Pagalbininkas viduryje perduoda tą patį trečiajam lygiu burbulu su tvarkingomis eilutėmis.
+    answers:
+      - text: Paruošiu dabar, o išsiųsiu po valandos.
+        right: true
+        why: Po valandos perskaitysite ramia galva. Dar galėsite pakeisti žodį.
+      - text: Iš karto, kol karšta.
+        why: Greitai – gerai, piktai – ne. Paruoškite dabar, išsiųskite po valandos.
+      - text: Niekada. Piktų klientų geriau nekalbinti.
+        why: Tyla padėtį tik pablogina. Trumpas, mandagus atsakymas po valandos veikia geriau.

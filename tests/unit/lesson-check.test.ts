@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   bareForeignNames,
   checkAcrossLanguages,
-  checkLesson,
+  checkLesson as checkLessonOf,
   externalHosts,
   foreignFirst,
   forStatus,
@@ -29,6 +29,7 @@ import {
   unverifiedAllowed,
   wordCount,
   type CheckContext,
+  type LessonInput,
 } from '../../src/lib/lesson-check';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -99,6 +100,31 @@ function lesson(patch: Record<string, unknown> = {}, step: Record<string, unknow
     ...patch,
   });
 }
+/**
+ * Every lesson ends with Check yourself questions (decision 010), so the test lesson has two: a test
+ * without a practice.yaml of its own gets them, one with only a Try it gets them beside it.
+ * tests/unit/practice.test.ts checks the questions and a lesson without them.
+ */
+const quiz = practiceSchema.parse({
+  check: [
+    {
+      question: 'You picked the photo. What do you press?',
+      image: { src: 'media/shared/plain.svg', alt: 'The photo, picked' },
+      answers: [
+        { text: 'Send.', right: true, why: 'It sends the photo.' },
+        { text: 'Back.', why: 'It goes back. The photo stays here.' },
+      ],
+    },
+    {
+      question: 'The photo did not go. What do you do?',
+      answers: [
+        { text: 'Press Send again.', right: true, why: 'Then it goes.' },
+        { text: 'Close the app.', why: 'Then the photo stays here.' },
+      ],
+    },
+  ],
+});
+const checkLesson = (input: LessonInput, c: CheckContext) => checkLessonOf({ ...input, practice: { ...quiz, ...input.practice } }, c);
 const run = (l: Lesson, folder = '01-x', body = '') => checkLesson({ lang: 'en', folder, lesson: l, body }, ctx);
 const rules = (l: Lesson, level: 'error' | 'warning' = 'error', folder?: string, body?: string) =>
   run(l, folder, body)
@@ -1432,7 +1458,7 @@ describe('the test lessons of npm run devices-e2e', () => {
     const data = lessonSchema.parse(parseYaml(front));
     const practiceFile = join(folder, 'practice.yaml');
     const practice = existsSync(practiceFile) ? practiceSchema.parse(parseYaml(readFileSync(practiceFile, 'utf8'))) : undefined;
-    const errors = checkLesson({ lang, folder: id, lesson: data, body, practice }, real).filter((i) => i.level === 'error');
+    const errors = checkLessonOf({ lang, folder: id, lesson: data, body, practice }, real).filter((i) => i.level === 'error');
     expect(errors.map((i) => `${i.where}: ${i.message} [${i.rule}]`)).toEqual([]);
   });
 });

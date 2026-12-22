@@ -50,20 +50,22 @@ try:
     show: sent
 
 check:
-  - question: Kuris mygtukas fotografuoja?
+  - question: Ką daro apibrėžtas mygtukas?
     image:
       src: media/shared/basics/camera-shutter.svg
       alt: Kameros programėlė telefone, ekrane – gėlė vazone. Apibrėžtas didelis apvalus mygtukas apačioje.
     answers:
-      - text: Didelis apvalus mygtukas.
+      - text: Nufotografuoja.
         right: true
         why: Paspauskite jį vieną kartą, telefoną laikydami ramiai.
-      - text: Mažas paveikslėlis šalia jo.
-        why: Jis atveria jau padarytas nuotraukas.
+      - text: Atveria jau padarytas nuotraukas.
+        why: Tai daro mažas paveikslėlis šalia jo.
+      - text: Apsuka kamerą į jus.
+        why: Tai daro rodyklės ratu dešinėje.
   - question: Kurią nuotrauką verta siųsti?
     image:
-      src: media/shared/ai/sharp-photo.svg
-      alt: Kairėje telefono ekrane – susiliejusi lentelės nuotrauka, taip nedarykite. Dešinėje – ryški nuotrauka, lentelė apšviesta ir visa telpa į kadrą.
+      src: media/shared/ai/blur-or-sharp.svg
+      alt: Du telefonai su lentelės nuotrauka. Kairėje nuotrauka susiliejusi. Dešinėje – ryški, lentelė apšviesta ir visa telpa į kadrą.
     answers:
       - text: Dešiniąją – ryškią.
         right: true

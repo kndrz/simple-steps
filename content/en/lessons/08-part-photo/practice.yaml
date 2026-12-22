@@ -1,0 +1,38 @@
+# "Check yourself" for lesson 8 (docs/LESSONS.md, "Try it and Check yourself").
+# Translating: translate the words; keep the order of the answers, right: and the picture files.
+check:
+  - question: Your photo of the label looks like the one on the left. What do you do?
+    image:
+      src: media/shared/ai/blur-or-sharp.svg
+      alt: Two phones with a photo of a label. On the left the photo is blurred. On the right it is sharp, the label is lit and fits in the picture.
+    answers:
+      - text: Take it again, in good light, until the letters are clear.
+        right: true
+        why: AI reads the label. If you cannot read it, AI cannot either.
+      - text: Send it. AI will work it out.
+        why: It may guess, and a guess can be the wrong part. Take the photo again.
+      - text: Zoom in on the photo, then send it.
+        why: Zooming makes the blur bigger, not sharper. Put light on the label and take it again.
+  - question: AI says it could be one of several parts. How do you get a more exact answer?
+    answers:
+      - text: Add what you know, such as the brand, the model and the year.
+        right: true
+        why: 'For example: **Washing machine from 2018, the display shows E21.** The answer gets more exact.'
+      - text: Ask the same question again.
+        why: The same question gets much the same answer. Add the brand, the model and the year.
+      - text: Take a photo of the whole machine instead of the label.
+        why: The label tells more than the part itself. Keep the label and add what you know.
+      - text: Pick the part that sounds most likely.
+        why: A wrong part costs money. Add the brand, the model and the year first.
+  - question: AI gives you a part number. What do you do before you order?
+    image:
+      src: media/shared/chatgpt/phone-ask-more.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top: your photo and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
+    answers:
+      - text: Check the number in a catalogue or ask the seller.
+        right: true
+        why: Look-alike parts get mixed up. Compare the number before you pay.
+      - text: Order it at once. AI read the label.
+        why: AI can be wrong. Check the number in a catalogue first.
+      - text: Order the cheapest part that looks the same.
+        why: Looking the same is not being the same. Go by the number in the catalogue.

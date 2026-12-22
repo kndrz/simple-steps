@@ -121,3 +121,45 @@ try:
         hint: Paspauskite pirmąją eilutę, **Patobulinti modelį visiems**.
   done:
     text: 'Pratime mokymas išjungtas. Dabar tikrai, „ChatGPT“ skirtuke: paspauskite savo vardą, **Nuostatos**, **Duomenų valdymas**. Tada išjunkite **Patobulinti modelį visiems**.'
+
+# „Pasitikrinkite“ (docs/LESSONS.md, "Try it and Check yourself"): apie mintis, ne apie tikslius užrašus,
+# kurių prisijungus niekas nepatikrino. Verčiant: atsakymų tvarka, right: ir paveikslėliai lieka.
+check:
+  - question: Kitą savaitę norite vėl rasti savo pokalbius su „ChatGPT“. Ko reikia?
+    image:
+      src: media/shared/chatgpt/send.svg
+      alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
+    answers:
+      - text: Nemokamos paskyros.
+        right: true
+        why: Ji išsaugo jūsų pokalbius, kad vėliau galėtumėte tęsti.
+      - text: Mokamo plano.
+        why: Mokėti nereikia. Pokalbius išsaugo ir nemokama paskyra.
+      - text: Nieko. „ChatGPT“ ir taip saugo visus pokalbius.
+        why: Be paskyros niekas neišsaugoma. Pirma užsiregistruokite nemokamai.
+  - question: Pasakėte klausimą į mikrofoną. Jūsų žodžiai dabar teksto laukelyje. Ką darote?
+    image:
+      src: media/shared/chatgpt/voice.svg
+      alt: 'Du „ChatGPT“ puslapiai. Kairėje 1 žymi mikrofoną teksto laukelyje. Dešinėje, kol kalbate, laukelį užpildo banguota linija; 2 žymi apvalų mygtuką su kvadratėliu jo gale.'
+    answers:
+      - text: Perskaitau, pataisau klaidingą žodį ir išsiunčiu.
+        right: true
+        why: Mikrofonas kartais žodį išgirsta klaidingai, ypač vardą. Greitas žvilgsnis apsaugo nuo keisto atsakymo.
+      - text: Iškart išsiunčiu. Jis niekada neklysta.
+        why: Kartais suklysta. Todėl žodžiai ir laukia laukelyje, kol juos patikrinsite.
+      - text: Ištrinu juos ir klausimą parašau.
+        why: Nereikia. Pataisykite tą vieną žodį ir išsiųskite.
+  - question: „ChatGPT“ nuostatose išjungiate apibrėžtą DI mokymo jungiklį. Kas pasikeičia?
+    image:
+      src: media/shared/chatgpt/settings.svg
+      alt: „ChatGPT“ nuostatos. 1 – jūsų vardas šoninio meniu apačioje. 2 – eilutė su krumpliaračiu mažame meniu. 3 – skyrius su duomenų ženklu. 4 – pirmasis jungiklis, dar įjungtas, apibrėžtas.
+    answers:
+      - text: Jūsų pokalbiai nebenaudojami DI mokyti.
+        right: true
+        why: Tik tiek. Pokalbiai ir atsakymai lieka kaip buvę.
+      - text: Seni pokalbiai ištrinami.
+        why: Niekas neištrinama. Pokalbį ištrinate patys, pokalbių sąraše.
+      - text: Atsakymai pablogėja.
+        why: Atsakymai lieka tokie patys. Jungiklis skirtas tik mokymui.
+      - text: Nauji pokalbiai nebeišsaugomi.
+        why: Išsaugomi kaip anksčiau. Kad pokalbis neliktų sąraše, rinkitės laikiną pokalbį.

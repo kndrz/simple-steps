@@ -39,3 +39,39 @@ try:
   done:
     text: 'Dabar tikrai: apverskite mokėjimo kortelę ir įveskite banko telefono numerį programėlėje **Telefonas**. Išsisaugokite jį pavadinimu **Mano bankas**.'
     show: opened
+
+# „Pasitikrinkite“ (tas pats docs/LESSONS.md skyrius). Verčiant: atsakymų tvarka, right: ir paveikslėlio
+# failas lieka. 1 klausimo suma – ta pati, kaip jūsų pamokos 2 žingsnyje.
+check:
+  - question: Gaunate netikėtą žinutę, kad jūsų siuntinys sulaikytas. Prašo per 24 valandas sumokėti 1,99 € paspaudus nuorodą. Ką darote?
+    image:
+      src: media/shared/safety/scam-signs.svg
+      alt: 'Trys ženklai: 1 – laikrodis (skubina), 2 – įspėjamasis trikampis (gąsdina arba vilioja), 3 – kortelė ir slaptažodis (prašo duomenų).'
+    answers:
+      - text: Nuorodos nespaudžiu. Patikrinu pačio kurjerio programėlėje ar svetainėje.
+        right: true
+        why: Žinutė skubina ir prašo paspausti nuorodą. Tai du iš trijų ženklų.
+      - text: Paspaudžiu ir sumoku. Tai tik 1,99 €.
+        why: Maža suma – tik masalas. Netikra svetainė nori jūsų kortelės duomenų.
+      - text: Paspaudžiu, tik pažiūrėti.
+        why: Nuoroda veda į netikrą svetainę, panašią į tikrą. Jos nespauskite.
+  - question: Skambina „iš banko“. Esą iš jūsų sąskaitos dingsta pinigai, o tam sustabdyti reikia jūsų kodo. Ką darote?
+    answers:
+      - text: Padedu ragelį. Tada skambinu numeriu, išsaugotu kaip „Mano bankas“.
+        right: true
+        why: Tikras bankas kodų neprašo. Jūsų išsaugotas numeris tikrai yra banko.
+      - text: Pasakau kodą – juk pinigai pavojuje.
+        why: Su kodu jie ir paims pinigus. Bankas jo niekada neprašo.
+      - text: Pasižiūriu numerį ekrane. Jei banko – kalbu toliau.
+        why: Sukčiai moka parodyti net tikrą banko numerį ar jūsų išsaugotą banko vardą. Padėkite ragelį.
+      - text: Perkeliu pinigus į jų nurodytą „saugią sąskaitą“.
+        why: Saugios sąskaitos nėra. Ji priklauso sukčiams. Padėkite ragelį.
+  - question: Žinutė iš nepažįstamo numerio – „Mama, sugedo mano telefonas, skubiai reikia pinigų“. Ką darote pirmiausia?
+    answers:
+      - text: Skambinu vaikui senuoju jo numeriu.
+        right: true
+        why: Dažniausiai vaikas atsilieps ir nieko apie tai nežinos.
+      - text: Pervedu pinigus – reikia skubiai.
+        why: Skubinimas – pagrindinis sukčių ženklas. Pirmiausia paskambinkite vaikui.
+      - text: Atrašau ir klausiu, kas nutiko.
+        why: Sukčius turi paruoštą atsakymą. Skambinkite senuoju numeriu.

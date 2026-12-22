@@ -1,0 +1,41 @@
+# "Check yourself" for lesson 13 (docs/LESSONS.md, "Try it and Check yourself").
+# Translating: translate the words; keep the order of the answers, right: and the picture files.
+check:
+  - question: AI gives you a phone number for your bank. What do you do?
+    image:
+      src: media/shared/ai/chat-answer.svg
+      alt: The question at the top right and, under it, the answer from AI. The answer is circled.
+    answers:
+      - text: Take the number from your bank card or the bank's official website.
+        right: true
+        why: AI may invent a phone number. An invented one looks as real as a true one.
+      - text: Call it. The answer sounds sure.
+        why: A wrong answer sounds just as sure as a right one.
+      - text: Ask AI “Are you sure?”, and call if it says yes.
+        why: AI agrees too quickly. Take the number from your card instead.
+  - question: You have four jobs in mind. Which one is AI good at?
+    image:
+      src: media/shared/ai/chat-type.svg
+      alt: The AI app with several lines typed in the text field. The whole field is circled.
+    answers:
+      - text: Explain a long letter in simple words.
+        right: true
+        why: Explaining, shortening and writing are what AI does best.
+      - text: Tell you today's opening hours of a shop in your town.
+        why: What it learned may be months old. Check the shop's own website.
+      - text: Tell you how much of a medicine to take.
+        why: A dose must be exact. Ask a doctor or a pharmacist.
+      - text: Tell you when your phone contract ends.
+        why: It does not know your contract. Read the contract or ask the company.
+  - question: You ask AI why a card payment did not go through. What do you leave out of your question?
+    image:
+      src: media/shared/ai-basics/stored.svg
+      alt: A phone with a message. An arrow points to the company's computers, where the same message is kept. An eye looks at it.
+    answers:
+      - text: The code from your bank's app.
+        right: true
+        why: AI needs no passwords, PINs or codes to answer. Describe the problem in words.
+      - text: The name of the shop.
+        why: That is fine to write. It helps AI understand the question.
+      - text: The amount you tried to pay.
+        why: That is fine too. Only codes, passwords and card numbers stay with you.

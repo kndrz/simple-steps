@@ -1,0 +1,39 @@
+# "Check yourself" for lesson 11 (docs/LESSONS.md, "Try it and Check yourself").
+# Translating: translate the words; keep the order of the answers, right: and the picture files.
+check:
+  - question: AI has explained the contract. What do you ask next, before you sign?
+    image:
+      src: media/shared/chatgpt/phone-ask-more.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top: your photo and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
+    answers:
+      - text: “What should I watch out for before I sign?”
+        right: true
+        why: AI points out fines, extra fees and a contract that renews by itself.
+      - text: “Should I sign it?”
+        why: You are the one who signs. Ask what to watch out for, then decide yourself.
+      - text: Nothing more. The explanation was enough.
+        why: Fines and extra fees hide in the small print. Ask what to watch out for.
+  - question: AI says there is a fine for paying late. The contract has 12 pages. How do you check it?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
+    answers:
+      - text: Ask AI in which point it is, then find that point in the contract.
+        right: true
+        why: AI can be wrong or miss something. With the point number you find it in a minute.
+      - text: Trust it. AI read every page.
+        why: AI can be wrong or miss something. Find the point in the contract and compare.
+      - text: Ask another AI app, to be sure.
+        why: Two answers can share one mistake. The document itself counts.
+  - question: You are about to sign a loan. AI found nothing wrong in the contract. What do you do?
+    image:
+      src: media/shared/explain/small-print.svg
+      alt: A long page of small print stands between a person and a helper. The helper holds a magnifying glass over two lines. The person holds a pen and has not signed yet.
+    answers:
+      - text: Show it to a lawyer before you sign.
+        right: true
+        why: For a loan, a home or a job, AI does not replace a lawyer. It helps you prepare your questions.
+      - text: Sign it. If AI found nothing, there is nothing.
+        why: AI can miss a line. For a loan, show the contract to a lawyer first.
+      - text: Sign it now and read it properly later.
+        why: Once you have signed, it is too late to say no. Show it to a lawyer first.

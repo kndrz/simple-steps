@@ -87,3 +87,47 @@ try:
         hint: Tai pirmasis iš dviejų mygtukų, **Išjungti**.
   done:
     text: 'Pratime mokymas išjungtas. Dabar tikrai, „Gemini“ skirtuke: paspauskite **Nustatymai**, **„Gemini“ istorija**. Nuimkite varnelę ir paspauskite **Išjungti**.'
+
+# „Pasitikrinkite“ (docs/LESSONS.md, "Try it and Check yourself"). Verčiant: atsakymų tvarka, right: ir
+# paveikslėliai lieka; paryškinti pavadinimai – tie patys žodžiai kaip žingsniuose.
+check:
+  - question: Naudojatės „Gmail“. Ko reikia norint prisijungti prie „Gemini“?
+    image:
+      src: third-party/lt/17-gemini/2.webp
+      alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mygtuką „Prisijungti“ viršuje dešinėje.
+      credit: Gemini yra Google LLC prekių ženklas.
+    answers:
+      - text: Mano „Gmail“ paskyros.
+        right: true
+        why: „Gmail“ – tai „Google“ paskyra. Pasirinkite ją arba įrašykite jos adresą.
+      - text: Naujos paskyros, skirtos tik „Gemini“.
+        why: Nereikia. Jūsų „Gmail“ paskyra tinka ir „Gemini“.
+      - text: Mokamo plano.
+        why: Su „Google“ paskyra „Gemini“ nemokamas. Pasiūlymą mokėti uždarykite.
+  - question: „Gemini“ svetainėje paspaudžiate apibrėžtą mikrofoną ir kalbate. Kas nutinka?
+    image:
+      src: third-party/lt/17-gemini/4.webp
+      alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mikrofoną teksto laukelio dešinėje.
+      credit: Gemini yra Google LLC prekių ženklas.
+    answers:
+      - text: Žodžiai virsta tekstu, kurį išsiunčiu kaip įprastai.
+        right: true
+        why: Mikrofonas rašo už jus. Patikrinkite žodžius ir paspauskite rodyklę.
+      - text: „Gemini“ atsako balsu.
+        why: Tai **Live**, telefono programėlėje. Svetainėje mikrofonas rašo už jus.
+      - text: Nieko. Mikrofonas veikia tik programėlėje.
+        why: Veikia ir svetainėje. Pirmą kartą leiskite naudoti mikrofoną.
+  - question: Kam skirtas apibrėžtas punktyru nupieštas kalbos burbulas?
+    image:
+      src: media/shared/gemini/temporary.svg
+      alt: „Gemini“ šoninis skydelis. 1 – meniu ženklas viršuje. 2 – naujo pokalbio eilutė su pieštuku. 3 – šalia jos apibrėžtas punktyru nupieštas pokalbio burbulas.
+    answers:
+      - text: Laikinam pokalbiui, kuris nerodomas jūsų sąraše.
+        right: true
+        why: Jis ir nenaudojamas DI mokyti. „Google“ jį vis tiek laiko apie du mėnesius.
+      - text: Naujam pokalbiui, išsaugomam kaip įprastai.
+        why: Tai **Naujas pokalbis** – eilutė šalia (2).
+      - text: Ištrinti pokalbį, kuriame esate.
+        why: Ištrinama per tris taškus šalia pokalbio.
+      - text: Išjungti mokymą iš visų jūsų pokalbių.
+        why: Tai varnelė lange **„Gemini“ istorija**. Burbulas skirtas vienam pokalbiui.

@@ -110,3 +110,43 @@ try:
         hint: Paspauskite pirmąją eilutę, **Help improve our AI models**.
   done:
     text: 'Pratime mokymas išjungtas. Dabar tikrai, „Claude“ skirtuke: paspauskite savo vardą, nustatymus (**Settings**), privatumą (**Privacy**). Tada išjunkite **Help improve our AI models**.'
+
+# „Pasitikrinkite“ (docs/LESSONS.md, "Try it and Check yourself"): apie mintis, ne apie tikslius užrašus,
+# kurių prisijungus niekas nepatikrino. Verčiant: atsakymų tvarka, right: ir paveikslėliai lieka.
+check:
+  - question: Registruojantis „Claude“ prašo mobiliojo telefono numerio. Kieno numerį įrašote?
+    image:
+      src: media/shared/claude/sign-up.svg
+      alt: „Claude“ prisijungimo puslapis. 1 žymi laukelį el. pašto adresui, 2 – tamsų mygtuką po juo. Mygtukas „Google“ paskyrai virš jų nepažymėtas.
+    answers:
+      - text: Savo.
+        right: true
+        why: Į jį ateis SMS kodas. Vėliau numerio pakeisti negalima.
+      - text: Šeimos nario.
+        why: Numeris lieka su jūsų paskyra visam laikui. Įrašykite savo.
+      - text: Bet kokį. Tai tik forma.
+        why: Į tą numerį ateis kodas, o be jo registracijos nebaigsite.
+  - question: Kalbate su „Claude“ apibrėžtu mygtuku, bet jis jus vis girdi klaidingai. Ką darote?
+    image:
+      src: media/shared/claude/voice.svg
+      alt: „Claude“ puslapis. Teksto laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su garso bangomis.
+    answers:
+      - text: Klausimą parašau.
+        right: true
+        why: Lietuviškai balsu „Claude“ dar nekalba. Raštu jus supranta gerai.
+      - text: Pakartoju garsiau.
+        why: Garsiau kalbėti nepadeda. Geriau parašykite.
+      - text: 'Uždarau „Claude“: jis manęs nesupranta.'
+        why: Raštu jis jus supranta gerai. Parašykite klausimą.
+  - question: Norite „Claude“ paklausti asmeniško dalyko apie pinigus. Pokalbis neturi likti jūsų sąraše. Ką renkatės?
+    image:
+      src: media/shared/claude/send.svg
+      alt: „Claude“ puslapis, teksto laukelyje parašytas klausimas. Laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su rodykle.
+    answers:
+      - text: Inkognito pokalbį.
+        right: true
+        why: Jis neišsaugomas jūsų sąraše ir nenaudojamas DI mokyti. „Anthropic“ jį vis tiek laiko 30 dienų.
+      - text: Įprastą pokalbį su išjungtu DI mokymu.
+        why: Toks pokalbis vis tiek liktų sąraše. Inkognito pokalbis – ne.
+      - text: „Claude“ be prisijungimo.
+        why: „Claude“ veikia tik su paskyra. Rinkitės inkognito pokalbį.

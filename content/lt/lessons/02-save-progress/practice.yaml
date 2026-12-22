@@ -1,0 +1,34 @@
+# „Pasitikrinkite“ 2-ajai pamokai (docs/LESSONS.md, "Try it and Check yourself").
+# Verčiant: verčiami žodžiai; atsakymų tvarka, right: ir paveikslėlio failas lieka. Paryškinti žodžiai –
+# šios svetainės mygtukai: rašykite juos taip, kaip jūsų pamokos žingsniai (iš locales/<lang>.json).
+check:
+  - question: Kažkas skambina. Sako, kad yra iš šios svetainės, ir prašo 6 skaitmenų kodo iš jūsų laiško. Ką darote?
+    answers:
+      - text: Kodo nesakau. Padedu ragelį.
+        right: true
+        why: Kas turi kodą, tas įeina jūsų vardu. Ši svetainė jo niekada neprašo.
+      - text: Padiktuoju 6 skaičius. Juk skambina iš svetainės.
+        why: Kodą įrašykite tik šioje svetainėje ir niekam jo nesakykite.
+      - text: Nusiunčiu jį el. laišku.
+        why: Telefonu ar laišku – kodas skirtas tik jums. Įrašykite jį šioje svetainėje patys.
+  - question: Pažangą išsaugojote su el. paštu. Dabar prisijungiate naujame telefone. Kurį el. pašto adresą įrašote?
+    image:
+      src: media/shared/explain/same-bookmark.svg
+      alt: Dvi atverstos knygos ant dviejų stovų. Abiejose toje pačioje vietoje – toks pat geltonas skirtukas, juos jungia taškuota linija. Tarp jų žmogus laiko voką.
+    answers:
+      - text: Tą patį, kaip anksčiau.
+        right: true
+        why: Svetainė suranda jūsų pažangą pagal el. pašto adresą. Baigtos pamokos atsiras ir ten.
+      - text: Naują – juk telefonas naujas.
+        why: Naujas adresas prasideda tuščias. Įrašykite tą patį.
+      - text: Bet kurį. Svetainė mane žino.
+        why: Naujame telefone ji jūsų dar nežino. Pamokas atneš tik tas pats adresas.
+  - question: Paspaudėte **Atsiųsti man kodą**, bet laiško nėra. Ką darote?
+    answers:
+      - text: Pažiūriu aplanke „Šlamštas“ arba paspaudžiu **Atsiųsti naują kodą**.
+        right: true
+        why: Toks laiškas kartais patenka į šlamštą. Jei ne, naujas kodas – vienu paspaudimu.
+      - text: Įrašau kodą iš senesnio laiško.
+        why: Kodas galioja tik kelias minutes ir tik vieną kartą. Paprašykite naujo.
+      - text: Susikuriu naują el. pašto adresą.
+        why: Nereikia. Pirmiausia pažiūrėkite aplanke „Šlamštas“ arba paspauskite **Atsiųsti naują kodą**.

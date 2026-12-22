@@ -6,8 +6,8 @@
  *
  * Makes content/<lang>/lessons/<NN>-<slug>/index.md (NN = the next free number, shared by every
  * language; three digits from the hundredth lesson on) with the steps of its recipe (each with its
- * kind and TODO placeholders), in the first track and on the first level, and the empty media
- * folder public/media/<lang>/<NN>-<slug>/. Without --recipe it asks which one. `npm run dev` shows
+ * kind and TODO placeholders), in the first track and on the first level, a practice.yaml beside it
+ * with two "Check yourself" questions to write, and the empty media folder public/media/<lang>/<NN>-<slug>/. Without --recipe it asks which one. `npm run dev` shows
  * it at once with a "Not published yet" band. Next steps: docs/LESSONS.md.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -184,9 +184,12 @@ export function newLesson(o: { lang: string; slug: string; recipe: Recipe; id?: 
       steps: o.steps,
     }),
   );
+  // Every lesson ends with a few questions (decision 010): the stub to write them in.
+  const practice = join(root, 'content', o.lang, 'lessons', id, 'practice.yaml');
+  writeFileSync(practice, template('practice.yaml'));
   const media = join(root, 'public', mediaFolder(o.lang, id));
   mkdirSync(media, { recursive: true });
-  return { id, file, media };
+  return { id, file, practice, media };
 }
 
 /** Ask which recipe, in a terminal; elsewhere (a script, CI) --recipe is required. */
@@ -226,13 +229,14 @@ async function main() {
   const { defaultLocale } = loadConfigFile();
   const lang = values.lang ?? defaultLocale;
   const steps = values.steps === undefined ? undefined : Number(values.steps);
-  const { id, file, media } = newLesson({ lang, slug: values.slug, recipe, id: values.id, title: values.title, steps });
+  const { id, file, practice, media } = newLesson({ lang, slug: values.slug, recipe, id: values.id, title: values.title, steps });
   console.log(`new-lesson: ${file} (status: draft, recipe: ${recipe})
   1. npm run dev → http://localhost:4321/${lang === defaultLocale ? '' : `${lang}/`}lessons/${id}/  (shown with a "Not published yet" band)
   2. Write the steps: each has its kind (do, read, spot) and TODO placeholders.
      Pictures and clips go in ${media} (npm run capture can make them).
      Set its track (group:), level and skills (teaches:, uses:) in the front matter.
-     A Try it (practice.yaml) goes on the step it practises: in a how-to the first step to do,
+     Write 2 or 3 "Check yourself" questions in ${practice}.
+     A Try it (try: in the same file) goes on the step it practises: in a how-to the first step to do,
      in an app tour or a stay-safe lesson any of its steps to do. A lesson for the first level
      can open with it: try: on step 1 and practiceFirst: true (docs/LESSONS.md#recipes).
   3. npm run lessons:check -- --lesson ${id}   until no errors are left
