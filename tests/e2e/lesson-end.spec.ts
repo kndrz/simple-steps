@@ -200,7 +200,7 @@ test('the printed lesson ends with the task on your own, when it has one', () =>
   const pages = builtPages();
   const prints = pages
     .map((p) => ({ p, m: p.match(/^((?:[a-z-]+\/)?lessons\/([^/]+)\/)(?:[a-z]+\/)?print\/$/) }))
-    .filter(({ p, m }) => m && !(p === `${m[1]}print/` && pages.some((q) => q !== p && q.startsWith(m[1]) && q.endsWith('/print/'))))
+    .filter(({ p, m }) => m && !(p === `${m[1]}print/` && pages.some((q) => q !== p && q.startsWith(m[1] ?? '') && q.endsWith('/print/'))))
     .map(({ p, m }) => ({ p, id: m![2]! }));
   const misses: string[] = [];
   for (const { p, id } of prints) {
