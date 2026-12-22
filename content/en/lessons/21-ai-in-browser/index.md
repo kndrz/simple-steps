@@ -88,7 +88,7 @@ steps:
 
       In the field (2), write **What is this page about? Answer in five sentences.** Press the arrow (3).
 
-      No AI button, or it asks you to sign in? Press **I did it, next**.
+      No AI button, or it asks to sign in or agree? Press **I did it, next**.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'The browser with an article and the AI panel. 1: the star button at the top right, circled. 2: the field at the bottom of the panel, with a question. 3: the round arrow button next to it, circled.'

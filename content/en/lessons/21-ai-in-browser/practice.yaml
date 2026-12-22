@@ -83,7 +83,7 @@ try:
       show: ai-page
       ask: Open **Gemini in Chrome**.
       feedback:
-        right: The Gemini settings open. They have two switches.
+        right: The Gemini settings open.
         again: Look for the line with the name of the AI, **Gemini in Chrome**.
         hint: It is the first line.
     - do: tap
@@ -95,9 +95,9 @@ try:
       feedback:
         right: It is off. When you open Gemini, your tab is no longer sent on its own.
         again: The switch for sharing the tab is lower down.
-        hint: Press the second line, **Share current tab by default**.
+        hint: Press the line **Share current tab by default**.
   done:
-    text: 'It is off in the practice. Now do it for real in Chrome, as here: press the three dots, then **Settings**.'
+    text: 'It is off in the practice. Now do it for real: in Chrome as here, in Edge as step 9 shows.'
 
 # "Check yourself" (docs/LESSONS.md, "Try it and Check yourself"). Translating: keep the order of the
 # answers, right: and the pictures.
