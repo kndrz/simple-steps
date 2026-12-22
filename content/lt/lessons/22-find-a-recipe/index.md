@@ -92,7 +92,7 @@ steps:
       Ne tas? Grįžkite į sąrašą. „Android“ telefone perbraukite nuo kairiojo ar dešiniojo ekrano krašto į vidurį arba paspauskite mygtuką „Atgal“. „iPhone“ telefone paspauskite ‹ apačioje kairėje. Kompiuteryje paspauskite ← viršuje kairėje.
     image:
       src: media/shared/search/recipe.svg
-      alt: Recepto puslapis su pavadinimu, puodo paveikslėliu ir trimis sunumeruotomis eilutėmis. Apibrėžta rodyklė „Atgal“ viršuje kairėje.
+      alt: 'Recepto puslapis kompiuteryje, „Android“ telefone ir „iPhone“. Apibrėžta: rodyklė atgal kompiuterio viršuje kairėje, perbraukimas nuo kairiojo „Android“ ekrano krašto ir ‹ „iPhone“ apačioje kairėje.'
     tip: Rezultatų sąrašas vis dar ten, tad galite išbandyti kitą.
   - title: Dabar tikrai
     kind: do

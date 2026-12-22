@@ -94,7 +94,7 @@ steps:
       Not the one? Go back to the list. On an Android phone, swipe in from the left or right edge, or press the phone's Back button. On an iPhone, press ‹ at the bottom left. On a computer, press ← at the top left.
     image:
       src: media/shared/search/recipe.svg
-      alt: A recipe page with a title, a picture of a pot and three numbered lines. The Back arrow at the top left is circled.
+      alt: 'A recipe page on a computer, an Android phone and an iPhone. Circled: the Back arrow at the computer''s top left, a swipe in from the Android phone''s left edge, ‹ at the iPhone''s bottom left.'
     tip: The list of results is still there, so you can try the next one.
   - title: Do it for real
     kind: do
