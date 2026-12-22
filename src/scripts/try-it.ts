@@ -527,6 +527,7 @@ function setUp(root: HTMLElement) {
     // The line where letters go stands after the words already there (a mistake at the end to fix).
     input!.setSelectionRange(input!.value.length, input!.value.length);
     reveal(typeAsk!, form!);
+    clearAfterPress();
   }
 
   function right() {
