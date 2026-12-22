@@ -85,6 +85,15 @@ describe('dueLookBack: when a look back is due', () => {
     expect(dueLookBack({ '01-email': { lookBack: 7 } as unknown as LessonProgress }, T0, lessons)).toBeUndefined();
   });
 
+  it('after a look back, a broken or future end of the lesson still gives nothing', () => {
+    const old = { count: 1, at: iso(T0) };
+    const later = T0 + 60 * DAY;
+    expect(dueLookBack({ '01-email': { ...finished(T0, old), finishedAt: 'yesterday' } }, later, lessons)).toBeUndefined();
+    expect(dueLookBack({ '01-email': { ...finished(T0, old), finishedAt: iso(later + DAY) } }, later, lessons)).toBeUndefined();
+    // The same look back with a sound end is due (the second, a week after the first).
+    expect(dueLookBack({ '01-email': finished(T0 - DAY, old) }, later, lessons)).toEqual({ id: '01-email', count: 2 });
+  });
+
   it('one lesson only: a Stay-safe lesson first, then the one that has waited longest', () => {
     const now = T0 + 20 * DAY;
     // Both due: 01 since day 1, 24 since day 6: 01 has waited longest.

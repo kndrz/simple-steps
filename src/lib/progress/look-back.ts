@@ -59,13 +59,15 @@ export function validLookBack(value: unknown): LookBack | undefined {
  * broken or later than `now` (a clock set back, a date from a device whose clock ran ahead).
  */
 function nextLookBack(progress: LessonProgress | undefined, now: number): { at: number; count: number } | undefined {
-  if (!progress?.finishedAt) return undefined;
+  // The end of the lesson must make sense even after a look back: a broken or later date gives nothing.
+  const end = ms(progress?.finishedAt);
+  if (!progress || Number.isNaN(end) || end > now) return undefined;
   const stored = progress.lookBack;
   const done = stored === undefined ? undefined : validLookBack(stored);
   if (stored !== undefined && !done) return undefined; // a broken value: nothing, never an error
   const count = done?.count ?? 0;
   if (count >= LOOK_BACK_DAYS.length) return undefined;
-  const since = ms(done ? done.at : progress.finishedAt);
+  const since = done ? ms(done.at) : end;
   if (Number.isNaN(since) || since > now) return undefined;
   const days = LOOK_BACK_DAYS[count] ?? Number.POSITIVE_INFINITY;
   return { at: since + days * DAY, count: count + 1 };

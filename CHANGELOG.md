@@ -19,8 +19,10 @@ forks should read **Changed** and **Removed** before pulling).
   The device keeps one new value per lesson, `lookBack: { count, at }` inside the existing progress
   key: never synced, printed or under a word code, in "Download my data", gone with "Delete my
   progress" (privacy notice, SECURITY-MODEL, ROPA updated). A fork switches it off with
-  `features.lookBack: false` in `site.config.yaml` (default on). New locale groups `practicePage`
-  and `lookBack`.
+  `features.lookBack: false` in `site.config.yaml` (default on; values a browser kept before stay
+  until "Delete my progress", and the privacy notice still names them). The link names the page it
+  stood on in the address's fragment (`#from=`), never sent to the host; a look back counts once
+  its questions have opened. New locale groups `practicePage` and `lookBack`.
 - **A missed practice task comes back once; one task on your own at the end (decision 010).** In a
   Try it, a task answered wrong or done with the hint returns once after the last one, in the
   order missed, under "Once more: 1 of 2" and one plain line why, on the screen as it was when it

@@ -1,7 +1,8 @@
 /**
  * The quick look back (src/lib/progress/look-back.ts, src/components/LookBack.astro), with the
  * browser's clock: a day after a lesson's end one plain link on home, My progress and the Practise
- * page; opening it ends it until a week later, then a month later, then never again. Two tabs never
+ * page; opening it (once its questions are there) ends it until a week later, then a month later,
+ * then never again; where it stood stays in the fragment, never sent to the host. Two tabs never
  * count it twice or bring it back. In every language of the build, 360px wide, by keyboard on a
  * computer and by touch on a phone. Switched off (features.lookBack: false): tests/e2e-sync/look-back.spec.ts
  * and the fork test.
@@ -45,6 +46,9 @@ test('a day, a week and a month after a lesson: one plain link on home, My progr
 }, info) => {
   test.setTimeout(240_000);
   const phone = info.project.name === 'phone';
+  // Where the link stood stays in the address's fragment: no request to the host ever names it.
+  const asked: string[] = [];
+  page.on('request', (r) => asked.push(r.url()));
   await page.setViewportSize({ width: 360, height: 740 });
   await page.clock.install({ time: T0 });
   await finishGuide(page);
@@ -62,7 +66,7 @@ test('a day, a week and a month after a lesson: one plain link on home, My progr
       await page.goto(at(code, path));
       await expect(box(page)).toBeVisible();
       await expect(box(page).locator('a')).toHaveCount(1);
-      await expect(link(page)).toHaveAttribute('href', new RegExp(`lessons/${guide}/check/\\?from=${from}$`));
+      await expect(link(page)).toHaveAttribute('href', new RegExp(`lessons/${guide}/check/#from=${from}$`));
       const title = (await page.locator('[data-look-back-title]').textContent()) ?? '';
       expect(title.length).toBeGreaterThan(0);
       await expect(link(page)).toHaveText(t('lookBack.offer', { title }));
@@ -76,7 +80,7 @@ test('a day, a week and a month after a lesson: one plain link on home, My progr
   await page.goto(offerPages.home);
   const title = await page.locator('[data-look-back-title]').textContent();
   await open(page, phone);
-  await expect(page).toHaveURL(new RegExp(`lessons/${guide}/check/\\?from=home$`));
+  await expect(page).toHaveURL(new RegExp(`lessons/${guide}/check/#from=home$`));
   await expect(page.locator('.lesson-name')).toHaveText(title ?? '');
   const way = page.locator('[data-look-back-way]:visible');
   await expect(way).toHaveCount(1);
@@ -93,7 +97,7 @@ test('a day, a week and a month after a lesson: one plain link on home, My progr
   await page.goto(offerPages.progress);
   await expect(box(page)).toBeVisible();
   await open(page, phone);
-  await expect(page).toHaveURL(/check\/\?from=progress$/);
+  await expect(page).toHaveURL(/check\/#from=progress$/);
   await expect(page.locator('[data-look-back-way]:visible')).toHaveAttribute('data-look-back-way', 'progress');
   expect((await storedProgress(page)).lessons[guide]?.lookBack?.count).toBe(2);
   // The third a month after the second, then never again.
@@ -102,10 +106,48 @@ test('a day, a week and a month after a lesson: one plain link on home, My progr
   await page.clock.setSystemTime(T0 + 25 * HOUR + 8 * DAY + 31 * DAY);
   await page.goto(offerPages.practice);
   await open(page, phone);
-  await expect(page).toHaveURL(/check\/\?from=practice$/);
-  expect((await storedProgress(page)).lessons[guide]?.lookBack?.count).toBe(3);
+  await expect(page).toHaveURL(/check\/#from=practice$/);
+  await expect.poll(async () => (await storedProgress(page)).lessons[guide]?.lookBack?.count).toBe(3);
   await page.clock.setSystemTime(T0 + 400 * DAY);
   for (const code of locales) await nothingOffered(page, code);
+  expect(asked.filter((url) => url.includes('from='))).toEqual([]);
+});
+
+test('the questions did not load: the look back is not used up; it counts once they are here', async ({ page }) => {
+  await page.clock.install({ time: T0 });
+  await finishGuide(page);
+  await page.clock.setSystemTime(T0 + 2 * DAY);
+  const questions = (url: URL) => url.pathname.endsWith(`/lessons/${guide}/check/`);
+  await page.route(questions, (route) => route.abort('internetdisconnected'));
+  await page.goto(offerPages.progress);
+  await link(page)
+    .click()
+    .catch(() => {});
+  await page.unroute(questions);
+  await page.goto(offerPages.progress);
+  expect((await storedProgress(page)).lessons[guide]?.lookBack).toBeUndefined();
+  await expect(box(page)).toBeVisible();
+  // Opened another way (a new tab from the link's menu, or its address pasted): counted on arrival.
+  const href = (await link(page).getAttribute('href')) ?? '';
+  await page.goto(href);
+  await expect(page.locator('[data-look-back-way]:visible')).toHaveAttribute('data-look-back-way', 'progress');
+  await expect.poll(async () => (await storedProgress(page)).lessons[guide]?.lookBack?.count).toBe(1);
+  // Loaded again: still one.
+  await page.reload();
+  expect((await storedProgress(page)).lessons[guide]?.lookBack?.count).toBe(1);
+});
+
+test('"Delete my progress" on My progress takes the look back away at once', async ({ page }) => {
+  const t = tIn(config.defaultLocale);
+  await page.clock.install({ time: T0 });
+  await finishGuide(page);
+  await page.clock.setSystemTime(T0 + 2 * DAY);
+  await page.goto(offerPages.progress);
+  await expect(box(page)).toBeVisible();
+  await page.getByRole('button', { name: t('progress.deleteDevice') }).click();
+  await page.getByRole('button', { name: t('progress.deleteDeviceYes') }).click();
+  await expect(page.locator('[data-status]')).toHaveText(t('progress.deletedDevice'));
+  await expect(box(page)).toBeHidden();
 });
 
 test('two tabs: opening the look back in one takes it away in the other, and nothing there brings it back', async ({ context, page }) => {
@@ -120,7 +162,7 @@ test('two tabs: opening the look back in one takes it away in the other, and not
   await expect(box(other)).toBeVisible();
 
   await link(page).click();
-  await expect(page).toHaveURL(/check\/\?from=progress$/);
+  await expect(page).toHaveURL(/check\/#from=progress$/);
   // The other tab hears of it and takes its link away; loaded again, it stays away.
   await expect(box(other)).toBeHidden();
   await other.reload();

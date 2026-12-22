@@ -7,7 +7,7 @@
  * It waits hidden in the page with the lessons that have questions; src/scripts/look-back.ts shows
  * it only when one is due for this tab's learner. So without JavaScript, on a first visit and with
  * nothing due, nothing shows (no empty box). Never amber, never a count of what waits, never a date.
- * The link names where it was (`?from=`), so the check page offers the way back there
+ * The link names where it was (`#from=`, a fragment the browser never sends), so the check page offers the way back there
  * (src/components/CheckYourself.astro). Nothing at all while features.lookBack is off.
  */
 import RotateCcwClock from '@lucide/astro/icons/rotate-ccw-clock';

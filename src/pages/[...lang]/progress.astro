@@ -220,7 +220,7 @@ const lists = [
   }
   render();
   onProgressChange(render); // another tab ticked a step or finished a lesson
-  showLookBacks();
+  const drawLookBacks = showLookBacks();
 
   const sync = syncAdapter();
   const saveLink = page.querySelector<HTMLAnchorElement>('[data-save-link]');
@@ -243,6 +243,7 @@ const lists = [
   confirmButton($('[data-confirm-root="device"]'), () => {
     const wasLoggedIn = deleteProgress();
     render();
+    drawLookBacks(); // the deleted learner's look back goes with the rest
     if (wasLoggedIn) {
       $('[data-saved-as]').hidden = true;
       if (saveLink) $('[data-save-text]', saveLink).textContent = s.progress.save;

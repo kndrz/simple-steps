@@ -25,7 +25,7 @@ test('features.lookBack: false: no link a day, a week or a month after a lesson,
     }
   }
   // The check page has no way back to a look back either, whatever its address says.
-  await page.goto(`${lesson0}check/?from=home`);
+  await page.goto(`${lesson0}check/#from=home`);
   await expect(page.locator('[data-look-back-way]')).toHaveCount(0);
   expect(JSON.stringify(await deviceLessons(page))).not.toContain('lookBack');
 });

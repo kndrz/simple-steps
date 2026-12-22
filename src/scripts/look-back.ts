@@ -1,12 +1,14 @@
 /**
  * The quick look back in the browser (src/components/LookBack.astro, src/lib/progress/look-back.ts):
  * the one link shows when a lesson is due for this tab's learner, with that lesson's name, and goes
- * when nothing is. Opening it notes the look back on the device (the store's markLookBack: one change
- * applied to what is stored now, so another tab that still shows the link cannot count it twice and
- * a change in another tab cannot bring it back). Another tab's change draws it again.
+ * when nothing is. The link names the page it stands on in its fragment (`#from=home`), which the
+ * browser never sends to the server. The look back counts once the check page has opened
+ * (noteLookBack, the store's markLookBack: one change applied to what is stored now, so another tab
+ * that still shows the link cannot count it twice and a change in another tab cannot bring it back);
+ * a page that never loads counts nothing. Another tab's change draws the link again.
  */
 import { onProgressChange, progressStore } from '../lib/progress';
-import { type DueLookBack, dueLookBack, parseLookBackLessons } from '../lib/progress/look-back';
+import { dueLookBack, parseLookBackLessons } from '../lib/progress/look-back';
 
 /** What the link needs of a lesson besides its facts (src/lib/practice-page.ts › LookBackEntry). */
 interface Shown {
@@ -39,33 +41,40 @@ export function initLookBack(box: HTMLElement, allowed: () => boolean = () => tr
   const text = box.querySelector('script[data-look-back-lessons]')?.textContent ?? undefined;
   const lessons = parseLookBackLessons(text);
   const shown = shownOf(text);
-  let due: DueLookBack | undefined;
 
   const render = () => {
-    due = link && title && allowed() ? dueLookBack(progressStore().get(), Date.now(), lessons) : undefined;
+    const due = link && title && allowed() ? dueLookBack(progressStore().get(), Date.now(), lessons) : undefined;
     const lesson = due && shown.get(due.id);
     box.hidden = !lesson;
     if (!lesson || !link || !title) return;
     // The check page offers the way back to this page (src/components/CheckYourself.astro).
-    link.href = `${lesson.href}?from=${encodeURIComponent(box.dataset.lookBack ?? '')}`;
+    link.href = `${lesson.href}#from=${encodeURIComponent(box.dataset.lookBack ?? '')}`;
     title.textContent = lesson.title;
     if (lesson.lang) title.lang = lesson.lang;
     else title.removeAttribute('lang');
   };
-  // Opened: by a press, a key or a touch (all click), or into a new tab by the middle button.
-  const opened = (event: MouseEvent) => {
-    if (event.type === 'auxclick' && event.button !== 1) return;
-    if (!due) return;
-    progressStore().markLookBack(due.id, due.count);
-    setTimeout(render); // opened in another tab: this one no longer offers it
-  };
-  link?.addEventListener('click', opened);
-  link?.addEventListener('auxclick', opened);
   onProgressChange(render);
   return render;
 }
 
-/** Every look-back box of the page, drawn at once (My progress, the Practise page). */
-export function showLookBacks() {
-  for (const box of document.querySelectorAll<HTMLElement>('[data-look-back]')) initLookBack(box)();
+/** Every look-back box of the page, drawn at once (My progress, the Practise page); returns what draws them all again. */
+export function showLookBacks(): () => void {
+  const renders = [...document.querySelectorAll<HTMLElement>('[data-look-back]')].map((box) => initLookBack(box));
+  const all = () => {
+    for (const render of renders) render();
+  };
+  all();
+  return all;
+}
+
+/**
+ * The check page opened from a look back (src/components/CheckYourself.astro): count it when this
+ * lesson is due now (the page's lesson, a JSON text as LookBack.astro hands it), else nothing. Loaded
+ * again, or a look back not due yet, writes nothing.
+ */
+export function noteLookBack(text: string | undefined) {
+  const lessons = parseLookBackLessons(text);
+  if (lessons.length !== 1) return;
+  const due = dueLookBack(progressStore().get(), Date.now(), lessons);
+  if (due) progressStore().markLookBack(due.id, due.count);
 }

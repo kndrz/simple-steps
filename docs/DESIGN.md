@@ -759,7 +759,8 @@ Opened, it goes until the next one; after the third, never again. **What it neve
 (Continue stays the one amber key), a number of lessons waiting, "overdue" or "missed", a date, an
 empty box; nothing on a first visit, without JavaScript or inside the player
 (`tests/e2e/look-back.spec.ts`, with the browser's clock). `features.lookBack: false` in
-`site.config.yaml` switches it off: no link, nothing kept. What the device keeps:
+`site.config.yaml` switches it off: no link, nothing new written (what a browser kept before stays
+until "Delete my progress"). What the device keeps:
 [SECURITY-MODEL.md](SECURITY-MODEL.md#what-the-browser-stores-allow-list).
 
 ## Explain-simply illustrations
