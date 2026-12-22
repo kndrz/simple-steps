@@ -68,7 +68,8 @@ describe('pictures of this website never show its name or logo', () => {
   const session = readFileSync('capture/lib/session.ts', 'utf8');
 
   it('every browser the capture opens hides the brand on our own pages', () => {
-    const opened = session.match(/await this\.browser\.newContext\(this\.contextOptions\(/g) ?? [];
+    // New tabs of the usual Chromium, and of Google Chrome itself (chromePage: lesson 20's store).
+    const opened = session.match(/await this\.browser\.newContext\(this\.contextOptions\(|\.launchPersistentContext\(/g) ?? [];
     const hidden = session.match(/await this\.withoutBrand\(ctx\);/g) ?? [];
     expect(opened.length).toBeGreaterThan(0);
     expect(hidden.length).toBe(opened.length);
@@ -91,6 +92,14 @@ describe("the site's words a picture shows (capture/site-words.json)", () => {
   it("are the site's name in the language and its address", () => {
     expect(siteWordsOf(upstream, 'en')).toEqual(['Simple Steps', 'irasmoku.lt']);
     expect(siteWordsOf(upstream, 'de')).toEqual(['Ir aš moku', 'irasmoku.lt']);
+  });
+
+  it("the operator's email counts too: a fork's pictures must not show upstream's contact (outside review of clarity round 4, lesson 0 step 3)", () => {
+    const withOperator = { ...upstream, operator: { email: 'someone@example.org' } };
+    expect(siteWordsOf(withOperator, 'en')).toEqual(['Simple Steps', 'irasmoku.lt', 'someone@example.org']);
+    expect(foreignSiteWords(['someone@example.org'], siteWordsOf({ ...fork, operator: { email: 'otro@example.org' } }, 'en'))).toEqual([
+      'someone@example.org',
+    ]);
   });
 
   it('a name of two characters counts too: a rename from 學習 to 入門 is seen', () => {

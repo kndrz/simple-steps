@@ -1,8 +1,8 @@
 ---
 id: 04-scams
 status: published
-translatedFrom: {lang: lt, source: "1e343cd2a8ff", practice: "8097e176c009"}
-countryChecked: [title, summary, short 3, short 5, step 2 tip, step 7 tip, step 8 tip, step 8 warning]
+translatedFrom: {lang: lt, source: "bdd5f6de33bd", practice: "8097e176c009"}
+countryChecked: [title, summary, short 3, short 5, step 2 tip, step 7 tip, step 8 tip]
 order: 4
 group: safe
 title: Spotting scams
@@ -32,7 +32,6 @@ country:
   step 2 tip: the delivery companies and offices whose names scammers use
   step 7 tip: the app people sign in and confirm payments with, and its codes
   step 8 tip: 'where to report a scam: the police number and website, the office for fake messages'
-  step 8 warning: the PIN of a sign-in app told to someone
 steps:
   - title: Three signs of a scam
     kind: read
@@ -82,13 +81,14 @@ steps:
     text: |
       Take the number from the back of your bank card or the bank's official website.
 
-      In the Phone app, type it in, but do not call. Press the new contact button (iPhone: **Add Number**). Save it with the name “My bank”.
+      On your phone, in the Phone app, type it in, but do not call. Press the new contact button (1). iPhone: **Add Number** (1), then **Create New Contact**. Save it with the name “My bank”.
     image:
       src: media/shared/safety/save-number.svg
-      alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone with this number typed in. Under it, the button for a new contact (a person with a plus sign) is circled.
+      alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone with this number typed in. Under it, the new contact button (a person with a plus) is circled, marked 1.
       marked: [Add Number]
+      unmarked: {Create New Contact: later}
     tip: |
-      On an iPhone, press **Add Number**, then **Create New Contact**. On an Android phone, press **Create new contact**. On some phones the words are a little different. The number is in your contract with the bank too.
+      On an Android phone, the button may say **Create new contact**. On some phones the words are a little different. The number is in your contract with the bank too.
 
       You are not sure if the call really came from your bank? End the call, then call the bank yourself on this number.
   - title: “Mum, my phone is broken”
@@ -126,7 +126,7 @@ steps:
   - title: If you have already paid or said a code
     kind: read
     text: |
-      This happens to careful people too. Now speed matters most.
+      This happens to careful people too. Act fast.
 
       1. Call your bank now (“My bank”).
       2. Report it to the police.
@@ -138,6 +138,6 @@ steps:
       alt: 'Three steps: 1, a call to the bank; 2, a call to the police; 3, an old key is replaced with a new one.'
     tip: |
       The bank can stop the payment and block the card. Report it to the police by phone or on the police website. Many countries also have an office that takes reports about fake messages and websites.
-    warning: Gave away the PIN of a sign-in app? Set that app up again.
+    warning: Gave away the PIN of your sign-in app? Tell your bank and the app's support.
 ---
 Scammers are not stupid, and anybody can be tricked. This lesson shows how they work and what to do then.

@@ -44,6 +44,12 @@ try:
           - id: memories
             name: Saved memories
             switch: true
+          - id: shared
+            name: One shared experience
+            switch: true
+          - id: web
+            name: Web search
+            switch: true
           - id: ads
             name: Allow ads personalization
             switch: true
@@ -65,7 +71,7 @@ try:
       wrong:
         account: Čia – jūsų paskyra ir prisijungimas. Ieškokite eilutės su žmogaus ženklu, **Personalization**.
       feedback:
-        right: Atsidaro suasmeninimas. Jame – du jungikliai.
+        right: Atsidaro suasmeninimas. Išjungsite pirmąjį ir paskutinį jungiklį.
         again: Ieškokite eilutės su žmogaus ženklu, **Personalization**.
         hint: Tai antroji eilutė, su žmogaus ženklu.
     - do: tap
@@ -74,6 +80,8 @@ try:
       ask: Išjunkite prisiminimus (**Saved memories**).
       wrong:
         ads: Šis jungiklis – apie reklamą. Jį išjungsite po to. Pirmiausia – **Saved memories**.
+        shared: Šį palikite įjungtą. Pirmiausia – **Saved memories**, pirmoji eilutė.
+        web: Šį palikite įjungtą. Pirmiausia – **Saved memories**, pirmoji eilutė.
       feedback:
         right: Išjungta. „Copilot“ nebekaups žinių apie jus.
         again: Prisiminimų jungiklis – pirmojoje eilutėje.
@@ -81,12 +89,15 @@ try:
     - do: tap
       target: ads
       ask: Išjunkite reklamos suasmeninimą (**Allow ads personalization**).
+      wrong:
+        shared: Šį palikite įjungtą. **Allow ads personalization** – paskutinė eilutė.
+        web: Šį palikite įjungtą. **Allow ads personalization** – paskutinė eilutė.
       feedback:
         right: Išjungta. Reklama nebesirems jūsų pokalbiais.
-        again: Reklamos jungiklis – antrojoje eilutėje.
-        hint: Paspauskite antrąją eilutę, **Allow ads personalization**.
+        again: Reklamos jungiklis – paskutinėje eilutėje.
+        hint: Paspauskite paskutinę eilutę, **Allow ads personalization**.
   done:
-    text: 'Pratime abu jungikliai išjungti. Dabar tikrai, „Copilot“ skirtuke: paspauskite savo vardą, nustatymus (**Settings**), suasmeninimą (**Personalization**). Tada išjunkite abu jungiklius.'
+    text: 'Pratime abu jungikliai išjungti. Dabar tikrai, „Copilot“ skirtuke: paspauskite savo vardą, nustatymus (**Settings**), suasmeninimą (**Personalization**). Tada išjunkite pirmąjį ir paskutinį jungiklį.'
 
 # „Pasitikrinkite“ (docs/LESSONS.md, "Try it and Check yourself"): apie mintis, ne apie tikslius užrašus,
 # kurių prisijungus niekas nepatikrino. Verčiant: atsakymų tvarka, right: ir paveikslėliai lieka.

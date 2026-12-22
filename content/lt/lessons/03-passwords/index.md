@@ -1,6 +1,7 @@
 ---
 id: 03-passwords
 status: published
+unverified: "5 ir 7 žingsniai remiasi „Google“ pagalbos puslapiais (atsakymai 185839 ir 41078, skaityta 2026-12-22), ne tikru ekranu prisijungus. Dar pamatyti: saugos puslapio eilutę „Patvirtinimas dviem veiksmais“ (pagalbos puslapis dabar sako „Įjungti patvirtinimą dviem veiksmais“) ir slaptažodžio puslapio mygtuką „Keisti slaptažodį“"
 order: 3
 group: safe
 reviewed: 2026-12-20
@@ -98,13 +99,14 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      Turite „Gmail“? Paspauskite **Atidaryti myaccount.google.com**. Prašo prisijungti? Paspauskite **Prisijunkite**, įveskite „Gmail“ adresą ir slaptažodį.
+      „Gmail“? Paspauskite **Atidaryti myaccount.google.com**, tada **Prisijunkite**, jei yra. Kitas paštas? Praleiskite.
 
-      Tada paspauskite eilutę **Patvirtinimas dviem veiksmais** (1) ir vykdykite „Google“ nurodymus.
+      Paspauskite **Patvirtinimas dviem veiksmais** (1) ir vykdykite „Google“ nurodymus.
     image:
       src: media/shared/safety/two-step-page.svg
       alt: 'Telefonas, jame myaccount.google.com saugos puslapis: viršuje skirtukai, žemiau kortelės. Šalia padidinta kortelė apie prisijungimą: 1 žymi pirmąją jos eilutę.'
       marked: [Patvirtinimas dviem veiksmais]
+      unmarked: {Prisijunkite: earlier}
     explain:
       image: media/shared/explain/second-lock.svg
       alt: Durys su dviem spynomis. Kažkas laiko nukopijuotą raktą, ir pirma spyna atrakinta. Antra spyna lieka užrakinta, nes jos raktas – savininko telefone.
@@ -135,9 +137,9 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      Slaptažodį kas nors sužinojo? Trumpas ar tas pats keliose vietose? Pakeiskite jį dabar.
+      Slaptažodį kas nors sužinojo? Trumpas ar tas pats keliose vietose? Keiskite dabar.
 
-      „Gmail“: paspauskite **Atidaryti myaccount.google.com** ir prisijunkite. Įveskite naują slaptažodį iš sąsiuvinio ir paspauskite **Keisti slaptažodį**.
+      „Gmail“: paspauskite **Atidaryti myaccount.google.com** ir prisijunkite senu slaptažodžiu. Naują įveskite į abu laukelius, tada **Keisti slaptažodį**.
     image:
       src: media/shared/safety/password-page.svg
       alt: Telefonas, jame myaccount.google.com slaptažodžio puslapis. Dešinėje padidinta – du laukeliai naujam slaptažodžiui, po jais apibrėžtas mygtukas.

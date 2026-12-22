@@ -45,6 +45,12 @@ try:
           - id: memories
             name: Saved memories
             switch: true
+          - id: shared
+            name: One shared experience
+            switch: true
+          - id: web
+            name: Web search
+            switch: true
           - id: ads
             name: Allow ads personalization
             switch: true
@@ -66,7 +72,7 @@ try:
       wrong:
         account: This is your account and signing in. Look for the line with a person sign, **Personalization**.
       feedback:
-        right: Personalization opens. It has two switches.
+        right: Personalization opens. You switch off the first and the last switch.
         again: Look for the line with a person sign, **Personalization**.
         hint: It is the second line, with a person sign.
     - do: tap
@@ -75,6 +81,8 @@ try:
       ask: Switch off **Saved memories**.
       wrong:
         ads: This switch is about ads. You switch it off next. First, **Saved memories**.
+        shared: Leave this one on. First, **Saved memories**, the first line.
+        web: Leave this one on. First, **Saved memories**, the first line.
       feedback:
         right: It is off. Copilot stops keeping details about you.
         again: The switch for memories is on the first line.
@@ -82,12 +90,15 @@ try:
     - do: tap
       target: ads
       ask: Switch off **Allow ads personalization**.
+      wrong:
+        shared: Leave this one on. **Allow ads personalization** is the last line.
+        web: Leave this one on. **Allow ads personalization** is the last line.
       feedback:
         right: It is off. Ads stop using your chats.
-        again: The switch for ads is on the second line.
-        hint: Press the second line, **Allow ads personalization**.
+        again: The switch for ads is on the last line.
+        hint: Press the last line, **Allow ads personalization**.
   done:
-    text: 'Both switches are off in the practice. Now do it for real in the Copilot tab: press your name, **Settings**, **Personalization**. Then switch off both.'
+    text: 'Both switches are off in the practice. Now do it for real in the Copilot tab: press your name, **Settings**, **Personalization**. Then switch off the first and the last switch.'
 
 # "Check yourself" (docs/LESSONS.md, "Try it and Check yourself"): ideas, not the exact labels, which
 # nobody checked on a signed-in screen. Translating: keep the order of the answers, right: and the pictures.

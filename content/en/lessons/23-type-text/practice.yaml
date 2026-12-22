@@ -33,7 +33,7 @@ try:
       target: box
       start: I am comign
       typos: false
-      ask: 'The last two letters are swapped: **comign**. Delete them with the arrow with a cross, then type **ng**.'
+      ask: 'The last two letters are swapped: **comign**. Delete them with the arrow with a cross (on a computer: Backspace), then type **ng**.'
       accept: [I am coming]
       feedback:
         right: Fixed. The arrow with a cross deletes, then you type again.

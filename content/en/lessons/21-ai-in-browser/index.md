@@ -10,7 +10,7 @@
 #   settings under Settings > AI innovations > Gemini in Chrome, and the list of countries where it is offered:
 #   https://support.google.com/chrome/answer/16283624
 #   It is not offered "for Chrome profiles that are not signed-in" (same page): step 2 says to skip when asked to sign in.
-# - Step 9, checked 2026-12-20 in Chromium's string files of Chrome 159 (stable, branch 8154): "AI innovations"
+# - Steps 9 (Edge) and 10 (Chrome), checked 2026-12-20 in Chromium's string files of Chrome 159 (stable, branch 8154): "AI innovations"
 #   (IDS_SETTINGS_AI_INNOVATIONS_PAGE_TITLE), "Gemini in Chrome", "Share current tab by default" (glic_strings.grdp,
 #   under "Permissions", below the first switches). Coming change: from Chrome 161 (beta on 2026-12-20) the menu line
 #   reads "AI in Chrome" (IDS_SETTINGS_AI_PAGE_TITLE); change the step when 161 is the stable version
@@ -25,18 +25,19 @@
 #   https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely
 #   OpenAI: such attacks are "unlikely to ever be fully solved":
 #   https://openai.com/index/hardening-atlas-against-prompt-injection/
-# - Fake AI extensions (step 10): see the sources in lesson 20.
+# - Fake AI extensions (step 11): see the sources in lesson 20.
 # Pictures: wordless drawings of a generic browser with a generic AI panel (public/media/shared/browser/),
 # no company's screen. No account was made or used to write this lesson.
-# Translating: write the names in step 9 in bold as the browser shows them in your language. If you cannot
+# Translating: write the names in steps 9 and 10 in bold as the browser shows them in your language. If you cannot
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: "9c4c68d46fcd", practice: "f21b8adb6e68"}
+translatedFrom: {lang: lt, source: "b2c427294128", practice: "e3a697b956fd"}
 countryChecked: [step 1 tip, step 2 tip]
 order: 21
 group: safe
 reviewed: 2026-12-20
+unverified: "steps 9 and 10 follow Microsoft's and Google's help pages and Chrome's string files (read 2026-12-20), not a real screen. Still to see: Edge's Copilot and AI section and its first switch, Chrome's AI innovations page and the Gemini in Chrome switch"
 title: "AI in your browser: what it sees and how to stop it"
 summary: The AI button in Chrome and Edge, and AI that clicks for you. What it reads, where it has no place, and how to switch it off.
 minutes: 20
@@ -75,7 +76,7 @@ steps:
       One thing is new: this AI can read the page you have open.
     image:
       src: media/shared/browser/ai-panel.svg
-      alt: A browser window with an article. At the top right, a button with a speech bubble is circled and marked 1. On the right of the article there is a panel with a chat, marked 2.
+      alt: A browser window with an article. At the top right, a button with a coloured star is circled and marked 1. On the right of the article there is a panel with a chat, marked 2.
     tip: "You talk to it as in [the lesson about your first question](lesson:05-first-ai-question). No such button? It is not offered in your country or for your account yet. The other browser's AI may work for you."
   - title: Open it and ask about the page
     kind: do
@@ -83,12 +84,12 @@ steps:
     text: |
       Bank or email open in another tab? Close it first.
 
-      Press **Open en.wikipedia.org**, open a Wikipedia article and press the AI button.
+      Press **Open en.wikipedia.org**, open a Wikipedia article and press the AI button (1).
 
-      In the panel, write **What is this page about? Answer in five sentences.** Press the arrow.
+      In the field (2), write **What is this page about? Answer in five sentences.** Press the arrow (3).
     image:
       src: media/shared/browser/ai-ask.svg
-      alt: The browser with an article on the left and the AI panel on the right. A question is typed in the field at the bottom of the panel. The round button with an arrow is circled.
+      alt: 'The browser with an article and the AI panel. 1: the star button at the top right, circled. 2: the field at the bottom of the panel, with a question. 3: the round arrow button next to it, circled.'
     tip: 'Some countries do not have the AI button yet. Copilot works only in an Edge signed in to a Microsoft account. Gemini works only in a Chrome signed in to Google. You need no account for the rest of this lesson. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it.'
     warning: No AI button, or it asks you to sign in? Press **Skip this step**.
   - title: What it can see
@@ -161,21 +162,31 @@ steps:
       src: media/shared/browser/hidden-text.svg
       alt: A web page with normal lines of text and, in a red dashed frame, faint lines that a person cannot see, with a warning sign. A red arrow goes from them to the AI, drawn with an eye and a mouse pointer.
     tip: The companies that make agents say that they cannot stop this completely.
+  - title: Where Edge's switch is
+    kind: read
+    text: |
+      In Edge, press the three dots at the top right (1), then **Settings** (2). Open **Copilot and AI** (3). The switch is **Allow Copilot to read context clues on the web** (4).
+
+      You switch it off in the next step.
+    image:
+      src: media/shared/browser/ai-off-edge.svg
+      alt: 'Browser settings. 1: the three dots at the top right. 2: the line with a cog in their menu. 3: the line with a speech bubble on the left. 4: the first switch, still on.'
+      marked: [three dots, Settings, Copilot and AI, Allow Copilot to read context clues on the web]
+    tip: With the switch off, Copilot no longer reads your pages. These names change often. Look for a line with the word AI or Copilot in it.
   - title: Switch it off
     kind: do
     away: browser
     text: |
-      Press the three dots (1) at the top right, then **Settings**.
+      In Edge, switch it off as step 9 shows.
 
-      - In Edge, open **Copilot and AI** (2). Switch off **Allow Copilot to read context clues on the web** (3).
-      - In Chrome, open **AI innovations** (2), then **Gemini in Chrome**. Lower down, switch off **Share current tab by default** (3).
+      In Chrome, press the three dots (1), then **Settings** (2). Open **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5).
 
       Not there? Skip this step.
     image:
-      src: media/shared/browser/ai-off.svg
-      alt: The settings page of a browser. 1 is the three dots at the top right. 2 is the chosen line of the menu on the left. 3 is the first of three switches on the right, still on and circled.
-      marked: [Copilot and AI, AI innovations, Allow Copilot to read context clues on the web, Share current tab by default]
-    tip: With the switch off, Copilot no longer reads your pages. In Chrome you can also hide the button there. These names change often. Look for a line with the word AI, or with the name of the AI, in it.
+      src: media/shared/browser/ai-off-chrome.svg
+      alt: 'Browser settings. 1: the three dots at the top right. 2: the line with a cog in their menu. 3: the line with a star on the left. 4: a line with an arrow ›. 5: the third switch of its page, still on.'
+      marked: [three dots, Settings, AI innovations, Gemini in Chrome, Share current tab by default]
+    tip: With the switch off, Gemini no longer gets the page you are on by itself. You can also hide its button there. These names change often. Look for a line with the word AI or Gemini in it.
   - title: AI extensions from other companies
     kind: read
     text: |
@@ -191,6 +202,6 @@ steps:
 ---
 Chrome, Edge and other browsers now come with AI. It can explain the page you are reading. Some of it can even click for you.
 
-This lesson shows what that AI sees, where it has no place and how to switch it off. Most of it is reading. Only steps 2 and 9 ask you to do something on a computer.
+This lesson shows what that AI sees, where it has no place and how to switch it off. Most of it is reading. Only steps 2 and 10 ask you to do something on a computer.
 
 The pictures are simple drawings. The real screen has more words on it, but everything is in the same place.

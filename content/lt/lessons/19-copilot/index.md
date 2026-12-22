@@ -57,7 +57,7 @@
 #   real screen (capture/manual/ai-providers.md).
 id: 19-copilot
 status: published
-unverified: copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-20); what follows Tolyn, the plus sign and its menu, and where your name and the settings sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
+unverified: copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-20); what follows Tolyn, the plus sign and its menu, and where your name, the settings and the new-chat pencil (step 7) sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
 group: ai
 title: Pradėkite su „Copilot“
@@ -68,7 +68,7 @@ level: confident
 ai-stage: ask
 teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
-reviewed: 2026-12-14
+reviewed: 2026-12-20
 short:
   - „Copilot“ – bendrovės „Microsoft“ DI programėlė. Klausti raštu nemokama. Žemiau paspauskite **Atidaryti copilot.com**. Juosta apie slapukus? Paspauskite atmetimo mygtuką (**Reject**).
   - Jis gali atsakyti ir neprisijungus arba pirma paprašyti prisijungti. Nemokama „Microsoft“ paskyra išsaugo jūsų pokalbius ir prideda balsą.
@@ -100,15 +100,16 @@ steps:
     kind: do
     away: notice
     text: |
-      Paspauskite prisijungimo mygtuką (**Sign in**), telefone – apvalų viršuje dešinėje.
+      Paspauskite prisijungimo mygtuką (**Sign in**), telefone – apvalų viršuje dešinėje. Nėra? Jūs prisijungę: eikite į 3 žingsnį.
 
-      „Microsoft“ puslapyje **Prisijungti** įrašykite el. pašto adresą, kuriuo prisijungiate prie „Windows“ ar „Outlook“, ir paspauskite **Tolyn**. Tada – slaptažodis ar kodas iš pašto. Neturite paskyros? Spauskite **Susikurkite!**
+      „Microsoft“ puslapyje **Prisijungti**: nėra paskyros? **Susikurkite!** Turite „Gmail“? Žemiau spauskite **Tęsti naudojant Google**. Kitaip įrašykite savo el. paštą ir paspauskite **Tolyn**.
     image:
       src: third-party/lt/19-copilot/2.webp
-      alt: „Microsoft“ puslapis „Prisijungti“. Apibrėžtas laukelis el. pašto adresui. Po juo rodyklė rodo į nuorodą „Susikurkite!“.
-      marked: [Susikurkite!]
+      alt: „Microsoft“ puslapis „Prisijungti“. Apibrėžtas laukelis el. pašto adresui, po juo rodyklė rodo į nuorodą „Susikurkite!“. Apačioje apibrėžtas mygtukas „Tęsti naudojant Google“.
+      marked: [Susikurkite!, Tęsti naudojant Google]
+      unmarked: {Sign in: earlier, Prisijungti: shown, Tolyn: shown}
       credit: Microsoft yra „Microsoft“ įmonių grupės prekių ženklas.
-    tip: 'Neprisijungus „Copilot“ gali atsakyti į paprastus klausimus, bet niekas neišsaugoma. Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.'
+    tip: 'Neprisijungus „Copilot“ gali atsakyti į paprastus klausimus, bet niekas neišsaugoma. Dar neturite el. pašto adreso? Jį susikursite pamokoje „Susikurkite el. pašto dėžutę“, tada grįžkite čia. Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.'
   - title: Užduokite pirmąjį klausimą
     kind: do
     text: |
@@ -120,7 +121,7 @@ steps:
     image:
       src: media/shared/copilot/send.svg
       alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
-    tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
+    tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje „Pirmasis klausimas dirbtiniam intelektui“.
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
@@ -131,46 +132,49 @@ steps:
       src: media/shared/copilot/voice.svg
       alt: „Copilot“ puslapis. Teksto laukelio dešinėje apibrėžtas mikrofono mygtukas.
       marked: [mikrofoną]
+      unmarked: {X: later}
     tip: 'Pokalbio metu yra ir kitas mikrofono mygtukas: juo nutildote save, kol paspausite dar kartą. Pokalbis balsu turi laiko limitą ir gali baigtis pats. Rašyti galima toliau.'
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliuso ženklą (**+**). Pasirinkite eilutę nuotraukai ar failui pridėti, tada nuotrauką.
+      Paspauskite pliuso ženklą (**+**) (1). Pasirinkite eilutę nuotraukai ar failui pridėti (2), tada nuotrauką.
 
       Parašykite klausimą ir paspauskite mygtuką su rodykle. Pavyzdžiui:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
       src: media/shared/copilot/plus.svg
-      alt: „Copilot“ puslapis. Teksto laukelio kairėje apibrėžtas pliuso ženklas.
+      alt: '„Copilot“ puslapis. 1 – pliuso ženklas teksto laukelio kairėje. Virš jo atvertas meniu: 2 – pirmoji jo eilutė su paveikslėliu.'
       marked: [+]
-    tip: '„Copilot“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Prieš priimdamas nuotrauką jis gali paprašyti prisijungti. Nuotraukoms skirta visa pamoka: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
+    tip: '„Copilot“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Prieš priimdamas nuotrauką jis gali paprašyti prisijungti. Nuotraukoms skirta visa pamoka: „Laiško nuotrauka – paklauskite DI“.'
   - title: Išjunkite atmintį ir asmeninę reklamą
     kind: do
     text: |
       Telefone pirma atverkite meniu viršuje kairėje. Paspauskite savo vardą, nustatymus (**Settings**), suasmeninimą (**Personalization**) (1).
 
-      Išjunkite prisiminimus (**Saved memories**) ir reklamos suasmeninimą (**Allow ads personalization**) (2).
+      Išjunkite prisiminimus (**Saved memories**) (2) ir, žemiau, reklamos suasmeninimą (**Allow ads personalization**) (3). Nėra **Personalization**? Praleiskite.
     image:
       src: media/shared/copilot/settings.svg
-      alt: „Copilot“ nustatymai. Skaičiumi 1 pažymėtas skyrius su žmogaus ženklu. Skaičiumi 2 – du dar įjungti jungikliai, apibrėžti kartu.
+      alt: '„Copilot“ nustatymai. 1 – skyrius su žmogaus ženklu. Jame keturi jungikliai, visi įjungti: 2 – pirmasis, 3 – paskutinis.'
       marked: [Personalization, Saved memories, Allow ads personalization]
+      unmarked: {Settings: earlier}
     tip: |
       Išsaugoti prisiminimai (**Saved memories**) – tai, ką „Copilot“ kaupia apie jus. Reklamos suasmeninimas (**Allow ads personalization**) – reklama pagal jūsų pokalbius. Mokymo jungiklio nėra: „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Nustatymai „Microsoft“ programose lietuviškai vadinasi „Parametrai“: eilutė su krumpliaračiu.
 
       Norite ištrinti ir tai, kas jau išsaugota? Spauskite **Manage**, tada **Delete all memories**. Atkurti nebus galima.
 
       Nerandate **Personalization**? Tada jūsų „Copilot“ senesnis: profilio meniu atidarykite privatumo skiltį (**Privacy**). Ten išjunkite **Training on conversation activity** ir **Training on voice conversations**.
-  - title: Asmeniškiems dalykams – paklauskite ir ištrinkite
+  - title: 'Pabandykite: paklauskite ir ištrinkite'
     kind: do
     text: |
-      Laikino pokalbio „Copilot“ neturi. Asmeniško dalyko klauskite kaip 3 žingsnyje: parašykite klausimą ir paspauskite mygtuką su rodykle.
+      Laikino pokalbio „Copilot“ neturi. Pradėkite naują pokalbį: paspauskite pieštuką (1) meniu viršuje. Telefone pirma atidarykite meniu. Paklauskite išgalvoto dalyko, pavyzdžiui: „Ką išvirti iš ryžių ir dviejų kiaušinių?“ Paspauskite rodyklę (2).
 
-      Gavę atsakymą, tą pokalbį ištrinkite: tai 8 žingsnis.
+      Gavę atsakymą, šį pokalbį ištrinkite: tai 8 žingsnis.
     image:
-      src: media/shared/copilot/send.svg
-      alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
-    tip: 6 žingsnyje išjungėte prisiminimus (**Saved memories**)? Tada iš šio pokalbio „Copilot“ apie jus nieko neįsimins.
+      src: media/shared/copilot/new-chat.svg
+      alt: „Copilot“ puslapis. 1 – apibrėžta eilutė su pieštuku šoninio meniu viršuje. 2 – apibrėžtas apvalus mygtukas su rodykle laukelio dešinėje; laukelyje parašytas klausimas.
+      marked: [pieštuką, rodyklę]
+    tip: „Copilot“ pokalbius laiko, kad galėtumėte prie jų grįžti, kol jų neištrinsite.
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
@@ -181,7 +185,8 @@ steps:
       src: media/shared/copilot/delete.svg
       alt: „Copilot“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 – apibrėžti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
       marked: [More, Delete]
-    tip: 'Visi pokalbiai iš karto: atsidarykite [account.microsoft.com/privacy](https://account.microsoft.com/privacy) ir prisijunkite. Raskite **Copilot**. Ir skyriuje **Copilot apps**, ir skyriuje **Copilot in Microsoft 365 apps** paspauskite **Delete all activity history**, tada **Clear**.'
+      unmarked: {Chats: earlier}
+    tip: 'Visi šios programėlės pokalbiai iš karto: atsidarykite [account.microsoft.com/privacy](https://account.microsoft.com/privacy) ir prisijunkite. Raskite **Copilot**. Skyriuje **Copilot apps** paspauskite **Delete all activity history**, tada **Clear**. Skyriaus **Copilot in Microsoft 365 apps** nelieskite: ten – tai, ką „Copilot“ darė „Word“, „Excel“ ir kitose programose.'
 ---
 „Copilot“ – viena iš kelių DI programėlių. Ši pamoka veda nuo jos atidarymo iki pokalbių ištrynimo.
 

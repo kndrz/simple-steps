@@ -79,6 +79,34 @@ describe('step moves on a device saved before them', () => {
     expect(lessons['12-scam-check']).toMatchObject({ seenSteps: [3], doneSteps: [3] });
   });
 
+  it('lesson 21: the tick of the one task "Switch it off" (old 9) moves with it to 10, after Edge\'s new step to read (outside review of clarity round 4)', () => {
+    const storage = oldDevice({ a: { '21-ai-in-browser': lesson([1, 2, 9, 10], [2, 9]) } });
+    const twentyOne = new LocalProgressStore('site', storage).get().lessons['21-ai-in-browser'];
+    // Edge's step to read (9) is new: nothing on it; the old step 10 (extensions) is 11.
+    expect(twentyOne).toMatchObject({ seenSteps: [1, 2, 10, 11], doneSteps: [2, 10] });
+  });
+
+  it('lessons 9, 10, 11 and 22: a phone and a computer version of a step; the old step keeps its number and tick, the new entries come in (outside review of clarity round 4)', () => {
+    const storage = oldDevice(
+      {
+        a: {
+          '09-quote-invoice': lesson([1, 5, 6], [1, 5]),
+          '10-client-reply': lesson([1, 6], [1, 6]),
+          '11-explain-document': lesson([1, 2, 6], [1, 2]),
+          '22-find-a-recipe': lesson([1, 5, 6, 7], [1, 7]),
+        },
+      },
+      STEP_MOVES.filter((m) => !m.id.startsWith('2026-12-clear')).map((m) => m.id),
+    );
+    // (A device with every earlier row applied: the numbers main had before these rows.)
+    const lessons = new LocalProgressStore('site', storage).get().lessons;
+    // 9: copy (5) is new, old 5 is the phone's paste (6), the computer's (7) is new, old 6 is 8.
+    expect(lessons['09-quote-invoice']).toMatchObject({ seenSteps: [1, 6, 8], doneSteps: [1, 6] });
+    expect(lessons['10-client-reply']).toMatchObject({ seenSteps: [1, 7], doneSteps: [1, 7] });
+    expect(lessons['11-explain-document']).toMatchObject({ seenSteps: [1, 3, 7], doneSteps: [1, 3] });
+    expect(lessons['22-find-a-recipe']).toMatchObject({ seenSteps: [1, 5, 7, 8], doneSteps: [1, 8] });
+  });
+
   it('never move twice: a second read changes nothing', () => {
     const storage = oldDevice({ a: oldLessons() });
     new LocalProgressStore('site', storage).get();
@@ -108,7 +136,8 @@ describe('step moves on a device saved before them', () => {
     const store = new LocalProgressStore('site', storage);
     expect(store.get('a').lessons['06-letter-photo']?.doneSteps).toEqual([1]);
     expect(store.get('b').lessons['06-letter-photo']).toMatchObject({ seenSteps: [1, 5], doneSteps: [5] });
-    expect(store.get('c').lessons['11-explain-document']).toMatchObject({ seenSteps: [6], doneSteps: [6] });
+    // Lesson 11 lost its step 1 (simple-11), then got a computer's step 2 (clear-11): 7 → 6 → 7.
+    expect(store.get('c').lessons['11-explain-document']).toMatchObject({ seenSteps: [7], doneSteps: [7] });
   });
 
   it('keep a lesson without ticks without ticks, and its finish and dates', () => {

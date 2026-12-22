@@ -38,9 +38,9 @@ steps:
   - title: Atidarykite „Mano pažanga“
     kind: do
     text: |
-      Paspauskite [**Mano pažanga**](tab:progress). Tas puslapis atsivers naujame skirtuke, o ši pamoka liks atidaryta savo skirtuke.
+      Paspauskite [**Mano pažanga**](tab:progress). Ji atsivers naujame skirtuke, o ši pamoka liks savo skirtuke.
 
-      Kitus žingsnius darykite tame skirtuke. Grįžti čia: pasirinkite šios pamokos skirtuką, kaip 0 pamokoje.
+      Grįžti čia: pasirinkite šios pamokos skirtuką. Telefone pirma paspauskite kvadratėlį su skaičiumi („iPhone“ – du kvadratėlius arba ⋯ ir „Visi skirtukai“).
     image:
       src: media/lt/02-save-progress/2.webp
       alt: Šis pamokos žingsnis. Rodyklė rodo į nuorodą „Mano pažanga“ jo tekste.
@@ -55,8 +55,10 @@ steps:
       src: media/lt/02-save-progress/3.webp
       alt: Puslapio „Mano pažanga“ dalis „Tęsti kitame įrenginyje“. Rodyklė rodo į mygtuką „Išsaugoti pažangą su el. paštu“.
       marked: [Išsaugoti pažangą su el. paštu]
+      unmarked: {Tęsti kitame įrenginyje: shown}
   - title: Įrašykite savo el. pašto adresą
     kind: do
+    inTab: Išsaugoti mano pažangą
     text: |
       Laukelyje **Jūsų el. pašto adresas** (1) įrašykite savo adresą. Patikrinkite kiekvieną raidę.
 
@@ -104,11 +106,11 @@ steps:
   - title: Tęskite kitame įrenginyje
     kind: read
     text: |
-      Kitame telefone ar kompiuteryje atsidarykite šią svetainę ir pakartokite šiuos žingsnius su tuo pačiu el. pašto adresu. Baigtos pamokos atsiras ir ten.
+      Kitame įrenginyje atidarykite laišką nuo „{{site.name}}“ ir paspauskite nuorodą jo pabaigoje. Ten pakartokite 4–6 žingsnius su tuo pačiu adresu. Baigtos pamokos atsiras ir ten.
 
       Kompiuteris ne jūsų? Baigę atidarykite **Mano pažanga**, paspauskite **Mano paskyra**, tada **Atsijungti šiame įrenginyje**.
     image:
       src: media/lt/02-save-progress/7.webp
-      alt: Puslapio „Išsaugoti mano pažangą“ dalis „Mano paskyra“. Apibrėžtas mygtukas „Atsijungti šiame įrenginyje“.
+      alt: Puslapis „Mano pažanga“. Baigta pamoka pažymėta žodžiu „Baigta“, į jį rodo rodyklė.
 ---
 Taip prisijungiama daugelyje svetainių: įrašote el. pašto adresą ir gaunate trumpą kodą.

@@ -7,7 +7,7 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
-translatedFrom: {lang: lt, source: "b32b89574562", practice: "f8d5f33cbcb8"}
+translatedFrom: {lang: lt, source: "bf81b24e2a0d", practice: "f8d5f33cbcb8"}
 order: 2
 group: internet
 title: How to continue on another phone or computer
@@ -40,9 +40,9 @@ steps:
   - title: Open “My progress”
     kind: do
     text: |
-      Press [**My progress**](tab:progress). That page opens in a new tab, and this lesson stays open in its own tab.
+      Press [**My progress**](tab:progress). It opens in a new tab, and this lesson stays in its own tab.
 
-      Do the next steps in that tab. To come back here, choose this lesson's tab, as in lesson 0.
+      To come back here, choose this lesson's tab. On a phone, first press the square with a number (iPhone: two squares, or ⋯ and “All Tabs”).
     image:
       src: media/en/02-save-progress/2.webp
       alt: This step of the lesson. An arrow points at the link “My progress” in its text.
@@ -57,8 +57,10 @@ steps:
       src: media/en/02-save-progress/3.webp
       alt: The part “Continue on another device” of the page “My progress”. An arrow points at the button “Save my progress with my email”.
       marked: [Save my progress with my email]
+      unmarked: {Continue on another device: shown}
   - title: Type your email address
     kind: do
+    inTab: Save my progress
     text: |
       In the field **Your email address** (1), type your address. Check every letter.
 
@@ -106,11 +108,11 @@ steps:
   - title: Continue on another device
     kind: read
     text: |
-      On another phone or computer, open this website and do these steps again with the same email address. Your finished lessons appear there too.
+      On another phone or computer, open the email from “{{site.name}}” and press the link at its end. Do steps 4 to 6 there with the same address. Your finished lessons appear there too.
 
       Not your own computer? When you finish, open **My progress**, press **My account**, then **Log out on this device**.
     image:
       src: media/en/02-save-progress/7.webp
-      alt: The part “My account” of the page “Save my progress”. The button “Log out on this device” is circled.
+      alt: The page “My progress”. A lesson you finished says “Finished”, and an arrow points at it.
 ---
 Many websites log you in this way: you type your email address and get a short code.

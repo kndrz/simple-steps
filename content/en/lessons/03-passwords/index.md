@@ -1,7 +1,8 @@
 ---
 id: 03-passwords
 status: published
-translatedFrom: {lang: lt, source: "cf231705ea1a", practice: "1abc194bb72c"}
+unverified: "steps 5 and 7 follow Google's help pages (answers 185839 and 41078, read 2026-12-22), not a signed-in screen. Still to see, signed in: the 2-Step Verification line of the security page (the help page now says Turn on 2-Step Verification) and the Change Password button of the password page"
+translatedFrom: {lang: lt, source: "115abf2c9cc8", practice: "1abc194bb72c"}
 order: 3
 group: safe
 reviewed: 2026-12-20
@@ -96,13 +97,14 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      Do you use Gmail? Press **Open myaccount.google.com**. Asked to sign in? Press **Sign in**, then type your Gmail address and password.
+      Gmail? Press **Open myaccount.google.com**, then **Sign in** if it is there. Another email? Skip this step.
 
-      Then press the line **2-Step Verification** (1) and do what Google asks.
+      Press **2-Step Verification** (1) and do what Google asks.
     image:
       src: media/shared/safety/two-step-page.svg
       alt: 'A phone at myaccount.google.com, its security page: tabs at the top, then cards. The card about how you sign in is enlarged beside it: 1 marks its first line.'
       marked: [2-Step Verification]
+      unmarked: {Sign in: earlier}
     explain:
       image: media/shared/explain/second-lock.svg
       alt: A door with two padlocks. Someone holds a copied key, and the first padlock is open. The second padlock stays closed, because its key is in the owner's phone.
@@ -135,7 +137,7 @@ steps:
     text: |
       Somebody learned your password? Is it short, or the same in several places? Change it now.
 
-      Gmail: press **Open myaccount.google.com** and sign in. Type the new password from your notebook, then press **Change Password**.
+      Gmail: press **Open myaccount.google.com** and sign in with your old password. Type the new one in both fields, then press **Change Password**.
     image:
       src: media/shared/safety/password-page.svg
       alt: A phone at myaccount.google.com, its password page. Enlarged on the right, two fields for the new password, and under them the button is circled.

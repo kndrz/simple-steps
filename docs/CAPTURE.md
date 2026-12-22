@@ -53,6 +53,10 @@ Every step of every lesson on one sheet, to check that rule by eye:
 
 - Pictures: the project's container is enough (`scripts/in-container.sh npm run capture -- --lang es
   --no-video`). Without it: `npm ci` and `npx playwright install chromium` once.
+- Lesson 20 (the Chrome Web Store) also needs **Google Chrome** itself: in Chromium the store greys
+  out "Add to Chrome" and shows a "Switch to Chrome" banner. `npx playwright install chrome`, or
+  `CHROME=/path/to/chrome`; `cap.chromePage()` opens it in a fresh profile. Without it those steps
+  get "picture coming" cards, which never replace a real picture.
 - Clips also need **ffmpeg** with H.264 and VP9 (`apt install ffmpeg`, `brew install ffmpeg`,
   `winget install ffmpeg`), or `FFMPEG=/path/to/ffmpeg`. The container has none, so make clips on
   your own machine, or add `--no-video` for pictures alone.
@@ -87,9 +91,10 @@ pass for a number. Look at the sheet (`-- --sheet`) and delete the wrong box by 
 would find it again).
 
 **Pictures of this website** (lesson 0 shows its player and home, lesson 2 its login) travel to
-every fork, so they never show the site's name or logo: the capture hides the header's
-(`[data-brand]`), keeping its place. Where the name is part of what a picture shows (the login
-email, a sentence that names the site), the capture finds it on screen and keeps it in
+every fork, so they never show the site's name, logo or contact: the capture hides the header's
+(`[data-brand]`) and the footer's contact (`.footer-contact`, the operator's email), keeping their
+place. Where the name is part of what a picture shows (the login email, a sentence that names the
+site), the capture finds it (and the operator's email) on screen and keeps it in
 `capture/site-words.json`; a site with another name or address that shows such a picture fails the
 gate ("run npm run capture -- --lesson 02-save-progress --lang en") until it is taken again on
 that site; the check finds copies by their bytes (the ones `new-locale` put in a new language's
@@ -212,7 +217,7 @@ Rules for a new drawing (unit tests check the words and the mark; the rest is fo
   no (2)") sits by the row of both keys, not on one of them (review round clear-r2).
   `lessons:check` reads the switches of a drawing (rule `switch-state`): a pill about twice as wide
   as it is high, round at its ends, with a round knob inside; the knob in the right half is on. A
-  step that switches something off (`meta.offWords` of its language) beside a drawing whose ringed
+  step (to do or to read) that switches something off (`meta.offWords` of its language) beside a drawing whose ringed
   switch is off is an error. Draw switches that way (`toggle()` of the drawings generator) so the
   check can read them.
   The choice of two is not checked by a machine, on purpose: "**Skip** or **Not now**" may be two

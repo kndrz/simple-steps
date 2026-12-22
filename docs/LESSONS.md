@@ -154,6 +154,10 @@ steps:
   that breaks in forks and other languages. A step that sends the learner to one of the site's own
   screens while they still need the lesson opens it in a new tab: `[**My progress**](tab:progress)`
   (`SITE_SCREENS` in src/lib/links.ts), so the lesson keeps its own tab, as with an Open key.
+  When a key there opens another of the site's pages in that tab, the step after it says the
+  tab's new title, `inTab: Save my progress`, so the way-back lines name the tab the learner sees
+  (lesson 2 step 4). Don't link to another lesson (`lesson:`) in the middle of a task: the link
+  replaces the lesson's tab; name the lesson in words instead.
 - **Placeholders** from the config: `{{site.name}}`, `{{operator.email}}` … ([TRANSLATING.md](TRANSLATING.md#placeholders)).
 - **Plain language:** one action per step, sentences under ~20 words, the button word in **bold**
   exactly as on screen ([TRANSLATING.md](TRANSLATING.md#writing-for-beginners-of-any-age)).
@@ -183,8 +187,19 @@ steps:
   clip player's own keys on a step with a clip (**Play**), words to type (a sentence, or over five
   words). A step with device versions (`only:`) says it on each version. An error in a published
   lesson.
-- **A switch to switch off is drawn on** (rule `switch-state`): a step whose text switches
-  something off (`meta.offWords`: "switch off", "untick", "išjunk*") shows the switch as the
+- **Every control the text names is marked, or says why not** (rule `mark-on`, review of round 3:
+  lesson 17 step 5 marked only the plus sign, and **Photos** and **Upload files** went unshown).
+  A control the picture cannot show goes in `unmarked:` beside `marked:`, with the reason, and the
+  check holds the reason: `earlier` (pressed before the screen the picture shows: the text names it
+  before every marked control), `later` (on a screen after it: named after every marked control),
+  `device` (another device's route, in a paragraph that says which: "On a computer: **Add
+  photos**", `meta.computerWords`, `meta.phoneWords` or a device name), `shown` (on a screenshot,
+  not ringed: a field filled in as the text says; never on a drawing, which has no words to find).
+  A control named between two marked ones is on the picture, so it is marked. `unmarked: {Next: later, Add photos: device}`.
+  A screenshot that `capture/picture-marks.json` does not list at all (new or changed since `npm
+  run marks`) fails too: run `npm run marks`, then look at what it found.
+- **A switch to switch off is drawn on** (rule `switch-state`): a step, to do or to read, whose
+  text switches something off (`meta.offWords`: "switch off", "untick", "išjunk*") shows the switch as the
   learner finds it, still on, with the ring on it. A drawing whose ringed switch is off fails
   ([CAPTURE.md](CAPTURE.md#drawings-without-words)).
 
@@ -1067,8 +1082,9 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a `do` step whose drawing shows no screen (`data-screen="none"`) without `away: none`; `away: none` or `away: browser` on a step that is not `do`, or with `open:` or a web address (rule `come-back`) | a phrase beginners misread, from `meta.hardWords`, anywhere a learner reads (rule `plain`) |
 | a `do` step that only a phone can do (`meta.touchWords`: "hold a finger", "camera") in a lesson for computers too, saying nothing of a computer in its text or warning (`meta.computerWords`; the folded tip does not count) (rule `touch`) | |
 | Ctrl in a step's text or warning without Cmd (or ⌘) beside it, in a lesson for Macs too (rule `mac-keys`) | |
-| a `do` step whose text names a control in bold, beside a screenshot with no mark in `capture/picture-marks.json`, without `marked:`, or with a `marked:` word that is neither a bold name of its text nor the look it gives an icon (rule `mark-on`, [write](#2-write)) | |
-| a step that switches something off (`meta.offWords`) beside a drawing whose ringed switch is drawn off (rule `switch-state`) | |
+| a tip that, after a question, sends the learner past the step (`meta.skipWords`: "Nothing asked? Go to the next step."): that way on goes in the text, in sight (rule `skip-in-tip`) | |
+| a `do` step whose text names a control in bold, beside a screenshot with no mark in `capture/picture-marks.json` or not listed there, without `marked:`, with a `marked:` word that is neither a bold name of its text nor the look it gives an icon, or with a bold control neither in `marked:` nor in `unmarked:` with a reason that holds (rule `mark-on`, [write](#2-write)) | |
+| a step (to do or to read) that switches something off (`meta.offWords`) beside a drawing whose ringed switch is drawn off (rule `switch-state`) | |
 | an Open key (a step's or the short version's) to a site that first shows a window about cookies (`meta.cookieWindows`), with no word in bold of the key to press there: in the step's text or warning (not only the folded tip), in a line of the short version (rule `first-visit`, [the first visit](#doing-it-on-the-same-device)) | |
 | a step to do that names a real web address without `open:`, or tells the learner to type into (or press) the address bar outside the Try it step; `open:` on a step that is not `do`, not a whole `https://` address, or a text that does not name the key, **Open gmail.com** (rule `open`, [same device](#doing-it-on-the-same-device)) | |
 | a number on a step picture that the text never says as "(n)" (or as a numbered list), a "(n)" in the text that is on no mark of the picture, or a drawing's numbers with a gap (1 and 3, no 2) ([numbers in pictures](#numbers-in-pictures)) | |
@@ -1168,4 +1184,4 @@ It is a hint, never an error: the gate does not turn red because a day passed. T
 the sources named in the lesson's front-matter comments (`# Facts checked …`), walk through the
 steps in the real app, fix what changed in **every language**, and set `reviewed:` to that day in
 each language you checked. A translation keeps its own `reviewed:` day (a fork checks its own
-country's facts). Lessons without the line are never listed.
+country's facts).

@@ -31,7 +31,7 @@ try:
 check:
   - question: Jūsų laiško nuotraukoje netilpo lapo apačia. Ką darote?
     answers:
-      - text: Fotografuoju dar kartą, kad tilptų visas lapas.
+      - text: Fotografuoju dar kartą, kad tilptų suma ir data.
         right: true
         why: Suma ir data dažnai būna apačioje. DI perskaito tik tai, kas yra nuotraukoje.
       - text: Siunčiu. Užtenka viršutinės dalies.

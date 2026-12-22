@@ -142,6 +142,40 @@ forks should read **Changed** and **Removed** before pulling).
   drawn still on; lesson 19's sign-in picture re-captured through copilot.com's own key. Forks: add
   copilot.com's key to your `meta.cookieWindows` if your visitors see that strip, and run
   `npm run i18n:status -- --mark <lang>/<id>` once per translation to quote its stamp.
+- **Clarity round 4: "skip this step" in sight, each phone its own picture, the way back from a
+  tab of this website.** Five readers and a checker read every published lesson again on the built
+  site (lt and en, each device version): of the outside review's MAJOR findings of round 3, all but
+  one are fixed (lesson 22's results list is still drawn for a computer); 34 new MAJOR, 30 fixed,
+  the other 4 are the way back on a phone (lessons 18-21, a layout change). New rule in
+  `lessons:check`, an error in a published lesson: `skip-in-tip` (a tip that says "… ? Skip this
+  step" or "Go to the next step" for a case the learner meets: say it in sight; new optional list
+  `meta.skipWords`). A step with a link to one of this website's own screens that opens in a new
+  tab (`tab:`) starts its part like an Open key: the next steps say "Do this step in the … tab"
+  (lesson 2). Lessons: "already there / nothing asked? go to step …" in sight (1, 3, 16, 19), an
+  iPhone's own password, + and photo menu and Back key drawn as Safari shows them (1, 6, 8, 11,
+  16, 22), the computer's way in sight (7, 8, 11, 23, 25), a photo of only the lines you need and
+  its Check yourself answer (6), a call or no message to paste (12), the AI button and the order
+  of presses in Chrome's AI panel (21), Copilot's four switches and its Gmail key (19), Edge's
+  Lithuanian button names (20), Cut and Copy in the order phones show them (25). `meta.touchWords`
+  (lt) knows the camera. Forks: fill `meta.skipWords` (optional) and run `npm run lessons:check`.
+  Board: `docs/review/clear-r4.webp`.
+- **Clarity round 4, the outside review fixed.** A fork's unit tests no longer read
+  `locales/lt.json`. Lesson 21 has one task to switch the AI off (step 10, Edge as step 9 shows, or
+  Chrome), so following either browser's way finishes the lesson; Chrome's drawing rings the line to
+  press. Lessons 9 and 10 copy AI's text in a step of its own before pasting and sending it, with a
+  phone's and a computer's picture; lessons 11 (step 1) and 22 (step 5) have a phone's and a
+  computer's own version. Saved progress follows (`src/lib/progress/moves.ts` rows `2026-12-clear-*`,
+  server migrations `1766400000`, `1766400100`). New step field `inTab:`: the title a site tab shows
+  after a key opened another page in it (lesson 2: Save my progress). The code email links to the
+  save page in the learner's language (new placeholder `{{site.home}}`; the inactive-account email
+  no longer adds the default language's code). Pictures of this site hide the footer's contact, and
+  the capture records a picture that shows the operator's email. `lessons:check` mark-on: every
+  screenshot needs its `picture-marks.json` record, on any step; `later` is refused for a control on
+  a route of its own the picture does not show. Lessons: the one line to share only the lines you
+  need is back (10, 11, 12), every required press in sight (1, 4, 16, 20), no `lesson:` link in the
+  middle of a task (16, 17, 19), a new practice chat before deleting one (19), `unverified:` for
+  help-page labels (3, 19, 20). Forks: delete the `2026-12-clear-*` rows only if you keep your own
+  versions of those lessons; use `{{site.home}}` in your emails.
 - **Clarity round 3: a picture says what it marks, and the computer and the Mac are in sight.**
   Five readers and a checker read every step of 23 lessons again on the built site (lt and en,
   each device version) and against the vendors' own pages, signed out: 20 of the 25 outside MAJOR
@@ -185,6 +219,20 @@ forks should read **Changed** and **Removed** before pulling).
   (lesson 21's switch said "the Wikipedia tab"). Forks: translate the five new `practice.yaml`
   files and the two strings (or delete the files: the steps work without), then run
   `npm run i18n:status`.
+- **Clarity round 3, outside review fixed** (its fixes reached main with round 4). New field `unmarked:` beside `marked:`: a control
+  the text names in bold that the picture does not mark, with the reason (`earlier`, `later`,
+  `device`, `shown`), which `lessons:check` holds true; `mark-on` now fails on a bold control
+  neither marked nor listed, on a do step's picture missing from `capture/picture-marks.json`,
+  and `switch-state` reads steps to read too. New list `meta.phoneWords` (the word for a phone,
+  for `device`). Lessons: the request drawn before sending with the arrow to press (5, 7, 9, 10,
+  13), an iPhone's own photo menu (6, 8, 11, 16), one device and the computer route in sight for
+  copy and paste (9, 10, 11, 12), a signed-in route on every AI lesson (16-19), keep a chat's
+  files (16), work or school accounts (17), a made-up question and one practice chat (19), one
+  store route for Chrome and Edge (20), switching the AI off is two steps, Edge and Chrome (21,
+  a move row keeps finished steps; its Try it moves with Chrome to step 10). `wayBack.tab.iphone` and `wayBack.site.iphone` name the two
+  squares too. Lesson 20's screenshots need Google Chrome (`CHROME=`, docs/CAPTURE.md). Forks:
+  fill `meta.phoneWords`, translate the two `wayBack` lines, and add `unmarked:` where
+  `npm run lessons:check` asks.
 - **Try it on five more lessons.** A look-alike screen on the first step to do of lesson 1
   (Google's sign-in page: **Create account**, then **For my personal use**), lesson 3 (a password
   from words, then the capital letter and number a site asks for), lesson 4 (open Phone, then

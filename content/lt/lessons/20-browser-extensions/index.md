@@ -27,7 +27,10 @@
 # - „Edge“ (3 žingsnis): plėtinių mygtukas į dešinę nuo adreso eilutės (arba trys taškai, tada „Plėtiniai“),
 #   ten nuoroda į „Edge“ parduotuvę („Get Extensions for Microsoft Edge“), plėtinys diegiamas mygtuku „Get“.
 #   „Chrome“ parduotuvėje „Edge“ rodo „Get“ ir prašo „Allow extensions from other stores“ > „Allow“
-#   (angliškas puslapis aukščiau, patikrinta 2026-12-19). Pamokoje – tik „Edge“ parduotuvė.
+#   (angliškas puslapis aukščiau, patikrinta 2026-12-19, vėl 2026-12-20). Nuo 2026-12-20 (išorinė peržiūra) – vienas kelias:
+#   „Edge“ naudotojai irgi eina į „Chrome“ internetinę parduotuvę. Lietuviškas „Microsoft“ puslapis (išverstas mašinos)
+#   rašo „Gauti“, „Leisti“, „Pašalinti iš „Microsoft Edge““ (perskaityta vėl 2026-12-22). Nuo aiškumo 4 rato 6 ir 8
+#   žingsniai juos cituoja, kaip angliškieji (aprašytas mygtukas „Edge“ naudotoją sustabdydavo); ekrane dar nematyta.
 # - Slapukų langas (3 žingsnio tekstas): neprisijungusiai prie „Google“ naršyklei (ES) chromewebstore.google.com
 #   nukreipia į consent.google.com: „Prieš pereinant į „Google““, mygtukai „Atmesti viską“ / „Priimti viską“
 #   (gyvas puslapis, „Chromium“ be paskyros, lt-LT, patikrinta 2026-12-19). Eilutė ta pati kaip 22 pamokoje.
@@ -37,6 +40,7 @@
 # Šalies faktų šioje pamokoje nėra.
 id: 20-browser-extensions
 status: published
+unverified: "„Edge“ žodžiai (Gauti, Leisti, Pridėti plėtinį, Plėtiniai, Daugiau veiksmų, Pašalinti iš „Microsoft Edge“, Pašalinti) paimti iš „Microsoft“ pagalbos puslapio (skaityta 2026-12-22), ne iš tikro „Edge“ ekrano; „Chrome“ žodžiai perskaityti gyvoje parduotuvėje, „Google“ pagalbos puslapiuose ir „Chromium“ eilučių failuose"
 order: 20
 group: internet
 reviewed: 2026-12-20
@@ -88,15 +92,15 @@ steps:
     text: |
       Paspauskite **Atidaryti chromewebstore.google.com**: „Chrome“ internetinė parduotuvė atsivers naujame skirtuke. Langas apie slapukus? Paspauskite **Atmesti viską**.
 
-      Naudojate „Edge“? Čia tik žiūrėkite, diegimo mygtukų nespauskite.
+      „Edge“ naudoja tą pačią parduotuvę. Nediekite plėtinių iš reklamų ar laiškų.
     image:
       src: third-party/lt/20-browser-extensions/3.webp
       alt: Naršyklės adreso eilutė su adresu chromewebstore.google.com, ji apibrėžta. Po ja – „Chrome“ internetinės parduotuvės pradžios puslapis.
       credit: Chrome yra Google LLC prekių ženklas.
     tip: |
-      „Chrome“ internetinę parduotuvę valdo „Google“. Iš jos imkite plėtinius „Chrome“ naršyklei, ne iš lango, kuris sako, kad privalote ką nors įsidiegti.
+      „Chrome“ internetinę parduotuvę valdo „Google“. Iš jos imkite plėtinius naršyklėms „Chrome“ ir „Edge“, ne iš lango, kuris sako, kad privalote ką nors įsidiegti.
 
-      „Edge“ parduotuvė: šalia adreso eilutės paspauskite mygtuką su dėlionės detale (**Plėtiniai**). Nėra jo? Viršuje dešinėje paspauskite tris taškus, tada **Plėtiniai**. Ten rasite nuorodą į „Edge“ parduotuvę. Tikrinkite taip pat: kas sukūrė, ką rašo žmonės ir ko plėtinys prašo.
+      „Edge“ turi ir savo parduotuvę. Ja naudodamiesi tikrinkite tą patį: kas sukūrė, ką rašo žmonės ir ko plėtinys prašo.
   - title: Pažiūrėkite, kas jį sukūrė
     kind: do
     text: |
@@ -118,18 +122,20 @@ steps:
       src: third-party/lt/20-browser-extensions/5.webp
       alt: Tas pats plėtinio puslapis. Apibrėžta eilutė su žvaigždutėmis, naudotojų skaičiumi ir paskutinio atnaujinimo metais. Rodyklė rodo į nuorodą „įvertinimai“ po žvaigždutėmis.
       marked: [įvertinimų skaičių]
+      unmarked: {Rūšiuoti pagal: later, Nuo mažiausio iki didžiausio įvertinimo: later}
       credit: Chrome yra Google LLC prekių ženklas.
     tip: 'Žvaigždutės – tik pradžia. Blogiausi atsiliepimai parodo, už ką plėtinį peikia. Daug naudotojų ir ženklelis – geri požymiai, ne įrodymas: vienas netikras DI plėtinys turėjo parduotuvės ženklelį.'
   - title: Perskaitykite, ko jis prašo
     kind: do
     text: |
-      Naršyklėje „Edge“ tik perskaitykite. Paspauskite **Prid. į „Chrome“**. Lange išvardyta, ką plėtinys galės daryti.
+      Paspauskite **Prid. į „Chrome“** („Edge“ – **Gauti**, paklaus – **Leisti**). Lange išvardyta, ką plėtinys galės daryti.
 
-      Plačiausias leidimas – **Skaityti ir keisti visus jūsų duomenis visose svetainėse** (1): plėtinys matys viską. Per daug ar abejojate? Spauskite šviesų mygtuką **Atšaukti** (2): niekas nebus įdiegta.
+      Plačiausias – **Skaityti ir keisti visus jūsų duomenis visose svetainėse** (1): jis matys viską. Per daug ar abejojate? Spauskite **Atšaukti** (2): niekas nebus įdiegta. Sutinkate? Spauskite **Pridėti plėtinį** (3).
     image:
       src: media/shared/browser/extension-asks.svg
-      alt: Mažas langas su plėtinio pavadinimu, dviem eilutėmis, kurių kiekviena prasideda akimi, ir dviem mygtukais po jomis. 1 – apibrėžtos abi eilutės. 2 – apibrėžtas šviesus mygtukas.
-      marked: [Skaityti ir keisti visus jūsų duomenis visose svetainėse, Atšaukti]
+      alt: Mažas langas su plėtinio pavadinimu, dviem eilutėmis su akimi ir dviem mygtukais po jomis. 1 – apibrėžtos abi eilutės. 2 – apibrėžtas šviesus mygtukas. 3 – apibrėžtas tamsus mygtukas.
+      marked: [Skaityti ir keisti visus jūsų duomenis visose svetainėse, Atšaukti, Pridėti plėtinį]
+      unmarked: {Prid. į „Chrome“: earlier, Gauti: earlier, Leisti: earlier}
     explain:
       diagram: compare
       left: {parts: [someone, {show: key, look: amber}], mark: tick}
@@ -140,30 +146,31 @@ steps:
         - Santechnikui reikia vonios rakto, o ne visų kambarių raktų.
         - '**Skaityti ir keisti visus jūsų duomenis visose svetainėse** – tai visas raktų ryšulys.'
         - Kai kuriems sąžiningiems įrankiams jo tikrai reikia. Nesuprantate, kam? Spauskite **Atšaukti**.
-    tip: Rašybos tikrinimui tokio leidimo reikia, skaičiuotuvui – ne. Sutinkate su sąrašu? Spauskite **Pridėti plėtinį**. Norėjote tik pažiūrėti? Taip pat spauskite **Atšaukti**.
+    tip: „Edge“ klausia, ar leisti plėtinius iš kitų parduotuvių? Leiskite, tada pamatysite sąrašą. Rašybos tikrinimui tokio leidimo reikia, skaičiuotuvui – ne. Norėjote tik pažiūrėti? Taip pat spauskite **Atšaukti**.
   - title: Laikykite jį matomoje vietoje
     kind: do
     text: |
-      Nieko neįdiegėte ar naudojate „Edge“? Šį ir kitą žingsnį tik perskaitykite.
+      Nieko neįdiegėte? Šį ir kitą žingsnį tik perskaitykite.
 
       Viršuje dešinėje paspauskite mygtuką su dėlionės detale, **Plėtiniai** (1). Sąraše šalia plėtinio pavadinimo paspauskite smeigtuką (2).
     image:
       src: media/shared/browser/extension-pin.svg
       alt: Mygtukas su dėlionės detale viršuje dešinėje pažymėtas skaičiumi 1. Po juo atsidariusiame sąraše smeigtukas šalia pirmojo plėtinio apibrėžtas ir pažymėtas skaičiumi 2.
       marked: [Plėtiniai]
-    tip: Dabar plėtinio mygtukas lieka šalia adreso eilutės. Spauskite jį, kai plėtinio prireiks.
+    tip: Dabar plėtinio mygtukas lieka šalia adreso eilutės. Spauskite jį, kai plėtinio prireiks. Naršyklėje „Edge“ ženklas šalia pavadinimo gali atrodyti kitaip, bet veikia taip pat.
   - title: Pašalinkite plėtinį
     kind: do
     text: |
       Vėl paspauskite mygtuką su dėlionės detale. Šalia plėtinio, kurį norite pašalinti, paspauskite tris taškus (1).
 
-      Meniu pasirinkite **Pašalinti iš „Chrome“** (2). Tada patvirtinkite mygtuku **Pašalinti**.
+      Meniu pasirinkite **Pašalinti iš „Chrome“** (2), „Edge“ – **Pašalinti iš „Microsoft Edge“**. Tada patvirtinkite mygtuku **Pašalinti**.
 
       Vėliau jį galėsite vėl įsidiegti iš parduotuvės.
     image:
       src: media/shared/browser/extension-remove.svg
       alt: Plėtinių sąrašas. Trys taškai šalia pirmojo plėtinio pažymėti skaičiumi 1. Atsidariusiame meniu eilutė su šiukšliadėže apibrėžta ir pažymėta skaičiumi 2.
-      marked: [Pašalinti iš „Chrome“]
+      marked: [Pašalinti iš „Chrome“, Pašalinti iš „Microsoft Edge“]
+      unmarked: {Pašalinti: later}
     tip: Pašalinkite viską, ko nenaudojate arba neprisimenate įdiegę.
   - title: Ženklai, kad kažkas negerai
     kind: spot
@@ -182,4 +189,4 @@ steps:
 ---
 Plėtinys naršyklei ką nors prideda: blokuoja reklamas, tikrina rašybą, verčia. Blogas plėtinys gali skaityti viską, ką darote internete. Ši pamoka parodo, kaip juos atskirti.
 
-Reikės kompiuterio su naršykle „Chrome“. Žingsnius galima atlikti nieko neįdiegus: pažiūrėkite ir paspauskite **Atšaukti**.
+Reikės kompiuterio su naršykle „Chrome“ arba „Edge“. Žingsnius galima atlikti nieko neįdiegus: pažiūrėkite ir paspauskite **Atšaukti**.

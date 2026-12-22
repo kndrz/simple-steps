@@ -13,7 +13,7 @@
 # Translating: the four app names in step 1 are examples. Keep the ones people in your country use.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "04602832c310", practice: "25e8ce363a75"}
+translatedFrom: {lang: lt, source: "44664679a3ec", practice: "25e8ce363a75"}
 countryChecked: [step 9 tip]
 order: 13
 group: ai
@@ -130,7 +130,7 @@ steps:
       Read the answer slowly. What is right? What is missing? What is wrong?
     image:
       src: media/shared/ai/chat-type.svg
-      alt: The AI app with several lines typed in the text field. The whole field is circled.
+      alt: The AI app with several lines typed in the text field. The round button with the arrow at its end is circled.
     tip: The topic can be your work, your town or your hobby. The answer shows how far to trust AI on things you do not know.
   - title: Where your words go
     kind: read
@@ -153,7 +153,7 @@ steps:
         - What you type is an open letter, not a sealed one.
         - It travels to the company, and people there can read it.
         - Then it is filed, and it stays in the drawer.
-    tip: Many apps also use your chats to teach their AI. You can switch that off in the settings. The lesson [Which AI to choose](lesson:15-choose-ai) shows how to do it in each app.
+    tip: Many apps also use your chats to teach their AI. You can switch that off in the settings. Each app's own lesson shows how, for example [Start with ChatGPT](lesson:16-chatgpt).
   - title: What AI does not need
     kind: read
     text: |

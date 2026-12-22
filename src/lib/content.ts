@@ -19,7 +19,7 @@ import { resolveContentLinks } from './links';
 import type { StartLesson } from './start';
 import { emailWords } from './email-copy';
 import { createMarkdown } from './markdown';
-import { offWordsOf, playerKeysOf } from './picture-checks';
+import { offWordsOf, platformNamesOf, playerKeysOf } from './picture-checks';
 import { pictureMarkCount, pictureNumbers } from './picture-numbers';
 import { renderTemplate } from './template';
 import { backFamily, type BackFamily } from './open-link';
@@ -93,6 +93,7 @@ function validatePublishedLessons(): Promise<void> {
       hintWords: (lang) => hintWordsOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
       offWords: (lang) => offWordsOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
       playerKeys: (lang) => playerKeysOf(localeFiles[lang] as { player?: Record<string, unknown> } | undefined),
+      platformNames: (lang) => platformNamesOf(localeFiles[lang] as { platforms?: Record<string, unknown> } | undefined),
     };
     const problems = lessons
       .filter((l) => l.data.status === 'published')

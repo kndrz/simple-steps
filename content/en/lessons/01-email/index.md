@@ -35,7 +35,8 @@
 #   language's letters there (for example ñ or ö).
 id: 01-email
 status: published
-translatedFrom: {lang: lt, source: "0aa57f5c9069", practice: "96bd1f175226"}
+unverified: steps 1 to 6 were read off Google's real sign-up pages (capture/01-email.ts, 2026-12-20); step 1's Add account comes from Google's help page, and the words of steps 7 and 8 (Next on the code page, Skip, I agree) and the same-phone check from Google's help, because a script cannot reach those pages (capture/manual/01-email.md, Words)
+translatedFrom: {lang: lt, source: "0064b6652f49", practice: "96bd1f175226"}
 order: 1
 reviewed: 2026-12-20
 group: talk
@@ -62,18 +63,19 @@ steps:
     kind: do
     open: {url: https://gmail.com, name: Google}
     text: |
-      Press **Open gmail.com**: Google's sign-in page opens in a new tab. There, press **Create account** (1), then **For my personal use**.
+      Press **Open gmail.com**, then on Google's page **Create account** (1) and **For my personal use**.
 
-      A mailbox opened instead? You already have an address. To see it, press the round picture at the top right.
+      A list of accounts? Choose to use another account, then **Create account**. Your mailbox opened? You have an address. For a new one: the round picture at the top right, **Add account**, **Create account**.
     image:
       src: third-party/en/01-email/1.webp
       alt: Google's sign-in page in a new tab, its address accounts.google.com at the top. An arrow points at the link “Create account”, marked 1.
       credit: Gmail is a trademark of Google LLC.
       marked: [Create account]
+      unmarked: {For my personal use: later, Add account: later}
     tip: |
       Gmail is free email from the company Google. No list asking who the account is for? Go on.
 
-      Already have an address and want a new one? Press the round picture at the top right, choose to add an account, then **Create account**. A list of accounts opened? Choose to use another account, then **Create account**.
+      The round picture at the top right also shows the address you already have.
   - title: Type your first and last name
     kind: do
     text: |
@@ -97,29 +99,30 @@ steps:
       alt: Google's page “Enter your birthday and gender” with the fields filled in. An arrow points at the button “Next”.
       credit: Gmail is a trademark of Google LLC.
       marked: [Next]
+      unmarked: {Month: shown, Gender: shown, Rather not say: shown}
     tip: Other people do not see your birthday. It helps you get the account back if you forget the password.
   - title: Say that you have no email address yet
     kind: do
     text: |
       Google may ask for an email address or a phone number you already have. Even if you have one, type nothing in the field: this way you get a new Gmail address.
 
-      Under the field, press the link **Don't have an email address or phone number?**
+      Under the field, press the link **Don't have an email address or phone number?** Addresses offered at once? Go to step 5.
     image:
       src: third-party/en/01-email/4.webp
       alt: Google's page that asks for an email address or phone number. An arrow points at the link “Don't have an email address or phone number?” under the field.
       credit: Gmail is a trademark of Google LLC.
       marked: ['Don''t have an email address or phone number?']
-    tip: You do not see this page and Google offers addresses straight away? Go to the next step.
   - title: Choose your address
     kind: do
     text: |
       Google may offer a few addresses. Like one? Select it. Want another? Select **Create your own Gmail address** and type yours in the field.
 
-      An address can have letters, numbers and dots, for example **firstname.lastname**. Use plain letters, without accents. Then press **Next**.
+      An address can have letters, numbers and dots, for example “firstname.lastname”. Use plain letters, without accents. Then press **Next**.
     image:
       src: third-party/en/01-email/5.webp
-      alt: Google's page “Create an email address”. The field with a made-up address is circled; the address ends in @gmail.com.
+      alt: Google's page “Create an email address”. “Create your own Gmail address” is chosen, and the empty field for the address under it is circled.
       marked: [field]
+      unmarked: {Create your own Gmail address: shown, Next: later}
       credit: Gmail is a trademark of Google LLC.
     tip: The 26 plain letters only, for example e instead of é. If the address is taken, add a number.
   - title: Choose a password
@@ -127,34 +130,34 @@ steps:
     text: |
       Think of a password with 12 characters or more, using plain letters without accents.
 
-      Type it in the fields **Password** (1) and **Confirm** (2). Tick **Show password** to see what you type. Press **Next**.
+      Tick **Show password** to see what you type. Type it in the fields **Password** (1) and **Confirm** (2). Press **Next**.
+
+      Your iPhone offered its own password? Press **Other Options**, then **Choose My Own Password**.
     image:
       src: third-party/en/01-email/6.webp
       alt: Google's page for creating a password. The number 1 marks the field “Password”, the number 2 the field “Confirm”. The box “Show password” is circled.
       credit: Gmail is a trademark of Google LLC.
       marked: [Password, Confirm, Show password]
-    tip: |
-      A password that works well is three words that do not belong together, plus a number. You can write the address and password down and keep them at home.
-
-      Your iPhone offered a password of its own? Press **Other Options**, then **Choose My Own Password**, and make up yours.
+      unmarked: {Next: later, Other Options: device, Choose My Own Password: device}
+    tip: A password that works well is three words that do not belong together, plus a number. You can write the address and password down and keep them at home.
   - title: Confirm with your phone
     kind: do
     away: notice
     text: |
-      Asked for a phone number? Type it and press **Next**. A code arrives by text (1): you see it in the notification. Type it in the field (2), press **Next**.
+      Nothing asked? Go to step 8. Type your phone number, press **Next**. Type the SMS code (1) in the field (2), press **Next**.
 
-      A QR code? Scan it with your phone. Making it on the phone? Nothing to scan: do what the screen shows.
+      A QR code on a computer (3)? Point your phone's camera at it and do what it shows. On this phone? Choose another way, like SMS. None? Use a computer.
     image:
       src: media/shared/email/phone-code.svg
-      alt: A phone with a text message that holds a 6-digit code, marked with the number 1. An arrow points to a page where the number 2 marks the field for the code. The button under it is circled.
+      alt: 'Two ways. A text message with a 6-digit code (1), then a page with the code field (2) and its button, circled. Beside them, a QR code on a computer screen (3) and a phone camera aimed at it.'
       marked: [Next]
     tip: |
-      Nothing asked? Go to the next step. Read the code in the notification and do not open the message: the lesson stays in front. Notification gone? Swipe down from the top edge of the screen.
+      Read the code in the notification and do not open the message: the Google page stays in front. Notification gone? Swipe down from the top edge of the screen.
 
-      Scan a QR code on the computer with your phone's camera and do what the phone shows. You may have to send a text message: it usually costs the same as any other.
+      After the QR code, you may have to send a text message from the phone. It usually costs the same as any other.
 
-      The phone itself shows a QR code anyway? Look on Google's page for another way, such as a text message. None? Make the account on a computer, with your phone beside you.
-    warning: Never tell or forward this code to anyone.
+      A phone cannot scan its own screen. Making the account on a computer, keep your phone beside you.
+    warning: Never tell this code to anyone.
   - title: Agree to the terms
     kind: do
     text: |

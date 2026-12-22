@@ -25,7 +25,7 @@ teaches: [spot-scam]
 #   request you did not start: https://www.smart-id.com/help/faq/pin-codes/smart-id-asks-for-a-pin-code-without-you-initiating-the-authorisation/
 # - Smart-ID PINs cannot be changed; if someone else may know them, delete the Smart-ID account and make a new
 #   one (read 2026-12-19): https://www.smart-id.com/help/faq/pin-codes/pin-codes-are-permanent-and-can-t-be-changed/
-# - Phone app words (read 2026-12-19, step 4 tip): iPhone keypad „Įtraukti numerį“ › „Sukurti naują adresatą“
+# - Phone app words (read 2026-12-19, again 2026-12-22 on iOS 26.7.1; iPhone words in step 4 text): iPhone keypad „Įtraukti numerį“ › „Sukurti naują adresatą“
 #   (iOS 27 CallsDialer ADD_NUMBER, ADD_TO_NEW, via applelocalization.com); Android (AOSP Dialer, Google Phone)
 #   „Kurti naują kontaktą“ (search_shortcut_create_new_contact, values-lt). Samsung's own Phone app not checked.
 short:
@@ -51,7 +51,6 @@ country:
   step 2 tip: the companies and offices whose names scammers use in Lithuania
   step 7 tip: Smart-ID and its PIN1 and PIN2 codes
   step 8 tip: 'where to report a scam in Lithuania: 112, epolicija.lt, the cyber security centre 1843'
-  step 8 warning: Smart-ID PINs told to someone
 steps:
   - title: Trys ženklai, kad tai sukčiai
     kind: read
@@ -101,13 +100,14 @@ steps:
     text: |
       Numerį imkite iš mokėjimo kortelės kitos pusės ar oficialios banko svetainės.
 
-      Programėlėje „Telefonas“ įveskite jį, bet neskambinkite. Paspauskite naujo kontakto mygtuką („iPhone“: **Įtraukti numerį**). Išsaugokite jį vardu „Mano bankas“.
+      Telefone, programėlėje „Telefonas“, įveskite jį, bet neskambinkite. Paspauskite naujo kontakto mygtuką (1). „iPhone“: **Įtraukti numerį** (1), tada **Sukurti naują adresatą**. Išsaugokite jį vardu „Mano bankas“.
     image:
       src: media/shared/safety/save-number.svg
-      alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris įvestas. Po numeriu apibrėžtas naujo kontakto mygtukas (žmogaus ženklas su pliusu).
+      alt: Kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris įvestas. Po numeriu apibrėžtas naujo kontakto mygtukas (žmogus su pliusu), pažymėtas 1.
       marked: [Įtraukti numerį]
+      unmarked: {Sukurti naują adresatą: later}
     tip: |
-      „iPhone“ telefone paspauskite **Įtraukti numerį**, tada **Sukurti naują adresatą**. „Android“ telefone paspauskite **Kurti naują kontaktą**. Kai kuriuose telefonuose žodžiai šiek tiek kitokie. Numerį rasite ir banko sutartyje.
+      „Android“ telefone mygtukas gali vadintis **Kurti naują kontaktą**. Kai kuriuose telefonuose žodžiai šiek tiek kitokie. Numerį rasite ir banko sutartyje.
 
       Abejojate, ar skambino tikrai bankas? Padėję ragelį, paskambinkite jam patys šiuo numeriu.
   - title: „Mama, sugedo mano telefonas“
@@ -145,7 +145,7 @@ steps:
   - title: Jei jau sumokėjote ar pasakėte kodą
     kind: read
     text: |
-      Taip nutinka ir atsargiems žmonėms. Dabar svarbiausia – greitis.
+      Taip nutinka ir atsargiems. Veikite greitai.
 
       1. Tuoj pat paskambinkite bankui („Mano bankas“).
       2. Praneškite policijai.
@@ -155,7 +155,10 @@ steps:
     image:
       src: media/shared/safety/act-fast.svg
       alt: 'Trys žingsniai: 1 – skambutis bankui, 2 – skambutis policijai, 3 – senas raktas pakeičiamas nauju.'
-    tip: Bankas gali sustabdyti mokėjimą ir užblokuoti kortelę. Lietuvoje policijai skambinkite 112 arba praneškite svetainėje [epolicija.lt](https://www.epolicija.lt). Apie netikras žinutes ir svetaines galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.
-    warning: Pasakėte „Smart-ID“ PIN? Ištrinkite tą paskyrą ir susikurkite naują.
+    tip: |
+      Bankas gali sustabdyti mokėjimą ir užblokuoti kortelę. Lietuvoje policijai skambinkite 112 arba praneškite svetainėje [epolicija.lt](https://www.epolicija.lt). Apie netikras žinutes ir svetaines galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.
+
+      „Smart-ID“ PIN kodų pakeisti negalima, todėl paskyrą reikia susikurti iš naujo.
+    warning: Pasakėte programėlės PIN? Praneškite bankui ir programėlės pagalbos tarnybai.
 ---
 Sukčiai nėra kvaili, ir apgauti galima bet ką. Ši pamoka parodo, kaip jie veikia ir ką tada daryti.
