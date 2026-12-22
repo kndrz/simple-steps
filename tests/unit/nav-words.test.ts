@@ -19,7 +19,6 @@ const KEPT: Record<string, string> = {
   '08-part-photo:2:nav.lessons': 'names the site’s own Lessons key: how to find this step on the phone',
   '10-client-reply:1:nav.lessons': 'names the site’s own Lessons key: how to find this step on the device with the message',
   '22-find-a-recipe:7:player.back': 'the text says which Back it means: the browser’s arrow at the top left',
-  '21-ai-in-browser:2:player.skip': 'names the site’s own Skip key: a browser without an AI button yet skips the step',
 };
 
 interface Step {
