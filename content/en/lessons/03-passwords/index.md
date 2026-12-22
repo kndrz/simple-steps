@@ -97,12 +97,12 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      Gmail? Press **Open myaccount.google.com**, then **Sign in** if it is there. Another email? Skip this step.
+      Gmail? Press **Open myaccount.google.com**, then **Sign in** if it is there. Another email? Press **I did it, next**.
 
       Press **2-Step Verification** (1) and do what Google asks.
     image:
       src: media/shared/safety/two-step-page.svg
-      alt: 'A phone at myaccount.google.com, its security page: tabs at the top, then cards. The card about how you sign in is enlarged beside it: 1 marks its first line.'
+      alt: 'A computer and a phone at myaccount.google.com, its security page: a menu on the left on the computer, tabs on the phone. On both, 1 marks the first line of the card about how you sign in.'
       marked: [2-Step Verification]
       unmarked: {Sign in: earlier}
     explain:
@@ -140,7 +140,7 @@ steps:
       Gmail: press **Open myaccount.google.com** and sign in with your old password. Type the new one in both fields, then press **Change Password**.
     image:
       src: media/shared/safety/password-page.svg
-      alt: A phone at myaccount.google.com, its password page. Enlarged on the right, two fields for the new password, and under them the button is circled.
+      alt: 'A computer and a phone at myaccount.google.com, its password page: two fields for the new password, and under them the button, circled on both.'
       marked: [Change Password]
     tip: To sign in, use your current password. Another email service? Change the password in its settings, in the part about security.
     warning: A bank password or code? Call your bank now.
