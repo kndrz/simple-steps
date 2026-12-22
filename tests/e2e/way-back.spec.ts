@@ -202,17 +202,22 @@ test('open, two pages further in the new tab, back to the lesson: its next step 
   }
 });
 
-test('a step that involves another app says what to do first, then, in sight after its words, "If you opened another app: …"', async ({
-  browser,
-}, info) => {
-  test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
-  // Which steps involve another app, from the lessons as written (not from the pages: a line lost
-  // from every page would leave nothing to check; look round 5, the outside review).
-  const want = steps().filter((p) => {
+/**
+ * The steps that involve another app, from the lessons as written (not from the pages: a line lost
+ * from every page would leave nothing to check; look round 5, the outside review).
+ */
+const appSteps = () =>
+  steps().filter((p) => {
     const lesson = lessonOf(p);
     // Lesson 0 teaches the way itself (its step per device), as above.
     return lesson && !lesson.some((s) => s.only || s.comeBack) && wayBackLines(lesson)[Number(p.match(/(\d+)\/$/)![1]) - 1]?.app;
   });
+
+test('a step that involves another app says what to do first, then, in sight after its words, "If you opened another app: …"', async ({
+  browser,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
+  const want = appSteps();
   const all = steps().filter((p) => lineOf('app').test(html(p)));
   expect(all, 'the steps with the line are the steps that involve another app').toEqual(expect.arrayContaining(want));
   test.skip(all.length === 0, 'no step involves another app');
@@ -306,6 +311,8 @@ test("Chrome, Firefox and Edge on an iPhone, Samsung Internet: each browser's ow
   const found = openThenTab();
   test.skip(!found, 'no step goes on in the tab its Open key opened');
   const app = steps().find((p) => lineOf('app').test(html(p)));
+  // Lost from every page, the line would leave its part below unchecked (look round 6).
+  expect(!!app, 'a step with "If you opened another app: …"').toBe(appSteps().length > 0);
   const safari = [t('wayBack.how.iphone.2').replace(/^\P{L}+|\P{L}+$/gu, ''), 'Safari'];
   for (const [way, named] of Object.entries(browserAgents)) {
     const family = familyOfWay(way as BrowserWay);
