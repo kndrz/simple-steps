@@ -201,6 +201,75 @@
     flex-basis: 100%;
   }
 }
+/* Text twice as big on a phone (look round 4): the drawn screen is under 12rem wide (240px at the
+   default size, so on no phone then), and its words broke inside ("Nauj|as" in a settings row). The
+   frame gives the words its room: a thin edge and narrow margins, a title a little smaller and the
+   settings title on a row of its own under Back, a row without its drawn icon (its name says it),
+   a smaller arrow, a switch under its name. A word still breaks inside where it is longer than the
+   room it has. */
+@container (max-width: 12rem) {
+  .try-screen :is(.try-window, .try-phone) {
+    border-width: 0.2rem;
+    border-radius: 1rem;
+  }
+  .try-screen .try-phone {
+    padding-inline: var(--s-1);
+  }
+  .try-screen .try-settings-head {
+    flex-wrap: wrap;
+  }
+  .try-screen .try-settings-head .try-page-title {
+    flex-basis: 100%;
+    padding-inline: var(--s-1);
+  }
+  .try-screen .try-row {
+    gap: 0.25em;
+    padding-inline: var(--s-1);
+  }
+  .try-screen .try-row-icon {
+    display: none;
+  }
+  .try-screen .try-row > .icon {
+    width: 0.9em;
+    height: 0.9em;
+  }
+  .try-screen .try-camera {
+    margin-inline: calc(-1 * var(--s-1));
+  }
+  .try-screen :is(.try-store-name, .try-page-title) {
+    font-size: 1.1em;
+  }
+  .try-screen .try-store-name {
+    padding-inline: var(--s-1);
+  }
+  .try-screen :is(.try-searchbar, .try-results) {
+    padding-inline: 0;
+  }
+  .try-screen .try-page {
+    padding: var(--s-2) var(--s-1);
+  }
+  .try-screen .try-result {
+    padding-inline: var(--s-1);
+  }
+  .try-screen .try-field {
+    padding-inline: 0.5rem;
+  }
+  /* A switch or a tick box goes under its row's name, at the end. */
+  .try-screen .try-row:has(> .try-switch, > .try-tick) {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .try-screen .try-row:has(> .try-switch, > .try-tick) > .try-row-name {
+    flex-basis: 100%;
+  }
+  .try-screen .try-pill {
+    padding-inline: 0.6rem;
+  }
+  .try-screen .try-bubble {
+    max-width: 100%;
+    padding-inline: 0.5rem;
+  }
+}
 .try-page {
   padding: var(--s-4);
 }

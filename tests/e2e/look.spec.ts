@@ -730,3 +730,58 @@ test('Try it on phones from 320 to 412px, every language: what the first task as
   }
   expect(wrong).toEqual([]);
 });
+
+/**
+ * Text twice as big on a phone (look round 4): a drawn screen gives its words the room (a thin
+ * frame, a row without its drawn icon, a switch under its name, src/styles/practice.css). A word
+ * breaks inside only when it is long, wider than 60% of the screen: before, "Nauj|as pokal|bis".
+ * Every state of every published Try it, at 320, 360 and 412px.
+ */
+test('Try it with the text twice as big on a phone: no short word of a drawn screen broken in two', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const paths = tryItSteps();
+  test.setTimeout(60_000 + paths.length * 3 * 3_000);
+  const wrong: string[] = [];
+  for (const size of [
+    { width: 320, height: 568 },
+    { width: 360, height: 740 },
+    { width: 412, height: 839 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const path of paths) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      await page.waitForTimeout(200);
+      const found = await page.evaluate(() => {
+        const out: string[] = [];
+        const screen = document.querySelector<HTMLElement>('[data-try-screen]')!;
+        const frame = screen.querySelector<HTMLElement>('.try-phone, .try-window')!;
+        const style = getComputedStyle(frame);
+        const room = frame.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight);
+        const states = [...screen.querySelectorAll<HTMLElement>('[data-try-state]')];
+        // Each state as the walk shows it: alone, with all its parts (one item of a list of items).
+        for (const state of states) {
+          for (const other of states) other.hidden = other !== state;
+          for (const el of state.querySelectorAll<HTMLElement>('[hidden]:not([data-try-item], [data-tick])')) el.hidden = false;
+          const walk = document.createTreeWalker(state, NodeFilter.SHOW_TEXT);
+          for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+            if (!node.parentElement?.checkVisibility() || node.parentElement.closest('.visually-hidden')) continue;
+            for (const word of (node.textContent ?? '').matchAll(/[\p{L}\p{N}]+/gu)) {
+              const range = document.createRange();
+              range.setStart(node, word.index ?? 0);
+              range.setEnd(node, (word.index ?? 0) + word[0].length);
+              const parts = [...range.getClientRects()].filter((r) => r.width > 0);
+              const width = parts.reduce((sum, r) => sum + r.width, 0);
+              if (new Set(parts.map((r) => Math.round(r.top))).size > 1 && width < room * 0.6)
+                out.push(`"${word[0]}" (${Math.round(width)}px of ${Math.round(room)}px) in "${state.dataset.tryState}"`);
+            }
+          }
+        }
+        return out;
+      });
+      wrong.push(...found.map((w) => `/${path} at ${size.width}px: ${w}`));
+    }
+  }
+  expect(wrong).toEqual([]);
+});
