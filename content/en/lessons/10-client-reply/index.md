@@ -88,7 +88,7 @@ steps:
   - title: Change the tone
     kind: do
     text: |
-      The reply is not what you wanted? Say so in one word or one sentence (1):
+      Try another tone, in one word or one sentence (1):
 
       **Stricter.**
 
