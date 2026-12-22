@@ -8,6 +8,9 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **Try it, lesson 24 (take a photo): the end says what comes next, not "the same".** The practice
+  takes the photo with the camera key inside a chat; the steps after it use the phone's camera, then
+  a chat. The end now says "Next, for real on your own phone: first the camera, then a chat."
 - **Try it, lesson 19 (Copilot): it starts with your name, as step 6 does.** The practice opens on
   the side menu and asks to press your name first, then Settings and Personalization, like lessons
   16 and 18; before, it opened on the menu behind your name and skipped that press.
