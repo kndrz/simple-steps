@@ -1,6 +1,7 @@
 ---
 id: 03-passwords
 status: published
+unverified: "steps 5 and 7 follow Google's help pages (answers 185839 and 41078, read 2026-12-22), not a signed-in screen. Still to see, signed in: the 2-Step Verification line of the security page (the help page now says Turn on 2-Step Verification) and the Change Password button of the password page"
 translatedFrom: {lang: lt, source: "115abf2c9cc8", practice: "1abc194bb72c"}
 order: 3
 group: safe

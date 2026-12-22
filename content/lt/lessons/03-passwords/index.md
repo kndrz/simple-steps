@@ -1,6 +1,7 @@
 ---
 id: 03-passwords
 status: published
+unverified: "5 ir 7 žingsniai remiasi „Google“ pagalbos puslapiais (atsakymai 185839 ir 41078, skaityta 2026-12-22), ne tikru ekranu prisijungus. Dar pamatyti: saugos puslapio eilutę „Patvirtinimas dviem veiksmais“ (pagalbos puslapis dabar sako „Įjungti patvirtinimą dviem veiksmais“) ir slaptažodžio puslapio mygtuką „Keisti slaptažodį“"
 order: 3
 group: safe
 reviewed: 2026-12-20
