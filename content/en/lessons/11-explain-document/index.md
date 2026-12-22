@@ -51,11 +51,9 @@ steps:
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Paper? Press **+** (1), **Camera** (2); iPhone: **Take Photo** (3). At a computer? Use your phone.
+      Paper? Press **+** (1), **Camera** (2); iPhone: **Take Photo** (3). At a computer? Open this lesson on your phone.
 
-      An email? Copy its text, hold a finger in the field, **Paste**.
-
-      Share only the lines you need, without names, addresses or account numbers.
+      Text on a screen? Copy it. Phone: hold a finger in the field, **Paste**. Computer: click in the field, Ctrl and V (Mac: Cmd and V).
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
       alt: 'Two phones with ChatGPT, chatgpt.com at the top. Left: 1 is the plus sign by the text field, 2 the first line of its menu, a camera. Right, the iPhone menu: 3 is its second line, a camera.'
@@ -64,7 +62,7 @@ steps:
     tip: |
       One photo for each page: press **+** and **Camera** again. Photograph from above, in good light. If your phone asks to use the camera, allow it. For free you can add only a few photos a day.
 
-      On a computer: select the text with the mouse and press Ctrl and C. In the field, press Ctrl and V (Mac: Cmd).
+      On a computer: select the text with the mouse and press Ctrl and C. On a Mac: Cmd instead of Ctrl.
 
       There is no need to send AI your passwords or card PINs.
   - title: Ask for an explanation

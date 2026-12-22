@@ -50,11 +50,9 @@ steps:
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Popierius? **+** (1), **Kamera** (2), „iPhone“ – **Fotografuoti** (3). Kompiuteryje imkite telefoną.
+      Popierius? **+** (1), **Kamera** (2), „iPhone“ – **Fotografuoti** (3). Kompiuteryje? Pamoką atverkite telefone.
 
-      Laiškas? Nukopijuokite, laikykite pirštą laukelyje, **Įklijuoti**.
-
-      Siųskite tik tai, ko reikia – be vardų, adresų ir sąskaitų numerių.
+      Tekstas ekrane? Nukopijuokite. Telefone laikykite pirštą laukelyje, **Įklijuoti**. Kompiuteryje – „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
       alt: 'Du telefonai su „ChatGPT“, viršuje – chatgpt.com. Kairėje: 1 – pliusas prie teksto laukelio, 2 – pirmoji meniu eilutė su fotoaparatu. Dešinėje – „iPhone“ meniu: 3 – antroji eilutė su fotoaparatu.'
@@ -63,7 +61,7 @@ steps:
     tip: |
       Kiekvienam puslapiui – atskira nuotrauka: vėl paspauskite **+** ir **Kamera**. Fotografuokite iš viršaus, šviesioje vietoje. Jei telefonas paklaus, ar leisti naudotis kamera, leiskite. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
 
-      Kompiuteryje: pele pažymėkite tekstą ir paspauskite „Ctrl“ ir „C“. Laukelyje paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“).
+      Kompiuteryje: pele pažymėkite tekstą ir paspauskite „Ctrl“ ir „C“. „Mac“ – „Cmd“ vietoj „Ctrl“.
 
       Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
   - title: Paprašykite paaiškinti
