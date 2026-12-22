@@ -158,6 +158,32 @@ const practiceCuts = (page: Page) =>
     return out;
   });
 
+/**
+ * A key, a field or a part of the practice that is not seen (opacity 0, hidden from sight) but would
+ * take a finger: a tap on it where it stands on view lands on it (look round 5, the outside review:
+ * a part waiting unseen under Back / Next took a tap with its top above them).
+ */
+const unseenTaps = (page: Page) =>
+  page.evaluate(() => {
+    const out: string[] = [];
+    for (const el of document.querySelectorAll<HTMLElement>(
+      '.player-try [data-try]:not([hidden]) :is(button, a[href], input, summary, label, [data-part])',
+    )) {
+      if (!el.getClientRects().length || el.closest('[hidden]')) continue;
+      if (el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+      const r = el.getBoundingClientRect();
+      const x = (r.left + r.right) / 2;
+      const hit = [r.top + 2, (r.top + r.bottom) / 2, r.bottom - 2]
+        .filter((y) => y >= 0 && y < window.innerHeight)
+        .some((y) => {
+          const at = document.elementFromPoint(x, y);
+          return !!at && (at === el || el.contains(at));
+        });
+      if (hit) out.push(`"${(el.dataset.part ?? el.textContent ?? '').trim().slice(0, 24)}"`);
+    }
+    return out;
+  });
+
 for (const [width, height] of [...PHONES, ...LAPTOPS])
   test(`Try it at ${width} × ${height}, every one: the first task's target above Back / Next as it opens and 24 or 44px taller or lower`, async ({
     page,
@@ -234,19 +260,21 @@ for (const [width, height] of PHONES)
   });
 
 /**
- * Try it on a phone, the first task done: the step has scrolled to the next one (bringIntoView). Then
- * the window gets 24 or 44px lower (a browser's bar shown): once it settles, what that task asks to
- * press is whole above Back / Next again, and nothing of the practice is cut in two by them (look
- * round 5, the outside review: the refit only ran with the page at its top). The parts under the
- * keys wait unseen and take no finger there.
+ * Try it, the first task done: on a phone the step has scrolled to the next one (bringIntoView). Then
+ * the window gets 24 or 44px lower (a browser's bar shown), then back as it was (the bar hidden):
+ * each time, once it settles, what that task asks to press is whole above Back / Next again, and
+ * nothing of the practice is cut in two by them (look round 5, the outside review: the refit only
+ * ran with the page at its top; look round 6: back at the old height while the field had the
+ * focus, **Show me a hint** stood half under the keys). The small laptops too (round 5's review).
+ * What waits unseen under the keys takes no finger there.
  */
-for (const [width, height] of PHONES)
-  test(`Try it at ${width} × ${height}, every one: after a press, 24 or 44px lower, the next target above Back / Next`, async ({
+for (const [width, height] of [...PHONES, ...LAPTOPS])
+  test(`Try it at ${width} × ${height}, every one: after a press, 24 or 44px lower and back, the next target above Back / Next`, async ({
     page,
   }, info) => {
     test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
     test.skip(!tries.length, 'no Try it');
-    test.setTimeout(60_000 + tries.length * 2 * 3_000);
+    test.setTimeout(60_000 + tries.length * 2 * 4_000);
     await page.addInitScript((k) => localStorage.setItem(k, 'closed'), cardKey);
     const wrong: string[] = [];
     let scrolled = 0;
@@ -271,21 +299,24 @@ for (const [width, height] of PHONES)
         } else await page.locator('[data-try-options]:not([hidden]) [data-right]').click();
         await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
         if ((await page.evaluate(() => window.scrollY)) > 0) scrolled++;
-        await page.setViewportSize({ width, height: height + by });
-        await page.waitForTimeout(500);
-        const at = `/${path} after task 1, ${height} → ${height + by}`;
-        wrong.push(...(await practiceCuts(page)).map((cut) => `${at}: ${cut} cut in two`));
-        const miss = await targetMiss(page);
-        if (miss) wrong.push(`${at}: the next one, ${miss}`);
-        const pressable = await page.evaluate(
-          () =>
-            [...document.querySelectorAll('.try-screen [data-part].is-out')].filter((el) => getComputedStyle(el).pointerEvents !== 'none')
-              .length,
-        );
-        if (pressable) wrong.push(`${at}: ${pressable} unseen part(s) under the keys still take a finger`);
+        for (const to of [height + by, height]) {
+          await page.setViewportSize({ width, height: to });
+          await page.waitForTimeout(500);
+          const at = `/${path} after task 1, ${to === height ? `${height + by} → ${height}` : `${height} → ${to}`}`;
+          wrong.push(...(await practiceCuts(page)).map((cut) => `${at}: ${cut} cut in two`));
+          const miss = await targetMiss(page);
+          if (miss) wrong.push(`${at}: the next one, ${miss}`);
+          wrong.push(...(await unseenTaps(page)).map((part) => `${at}: ${part}, unseen, takes a finger`));
+          const pressable = await page.evaluate(
+            () =>
+              [...document.querySelectorAll('.try-screen [data-part].is-out')].filter((el) => getComputedStyle(el).pointerEvents !== 'none')
+                .length,
+          );
+          if (pressable) wrong.push(`${at}: ${pressable} unseen part(s) under the keys still take a finger`);
+        }
       }
     expect(wrong).toEqual([]);
-    expect(scrolled, 'some first presses scroll the step (else this checks nothing new)').toBeGreaterThan(0);
+    if (width < 700) expect(scrolled, 'some first presses scroll the step (else this checks nothing new)').toBeGreaterThan(0);
   });
 
 /**
