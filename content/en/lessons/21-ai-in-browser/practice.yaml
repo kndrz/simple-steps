@@ -53,11 +53,11 @@ try:
       - id: gemini-page
         title: Gemini in Chrome
         rows:
-          - id: share-tab
-            name: Share current tab by default
-            switch: true
           - id: show-button
             name: Show Gemini at the top of the browser
+            switch: true
+          - id: share-tab
+            name: Share current tab by default
             switch: true
   tasks:
     - do: tap
@@ -91,11 +91,11 @@ try:
       show: gemini-page
       ask: Switch off **Share current tab by default**.
       wrong:
-        show-button: This switch only hides the button. Switch off the first one, about sharing the tab.
+        show-button: This switch only hides the button. Switch off the one below it, about sharing the tab.
       feedback:
         right: It is off. When you open Gemini, your tab is no longer sent on its own.
-        again: The switch for sharing the tab is on the first line.
-        hint: Press the first line, **Share current tab by default**.
+        again: The switch for sharing the tab is lower down.
+        hint: Press the second line, **Share current tab by default**.
   done:
     text: 'It is off in the practice. Now do it for real in Chrome, as here: press the three dots, then **Settings**.'
 

@@ -23,7 +23,7 @@
  * before them (migration 1766220000_ticks_not_visits dropped its old step rows). A LATER row for a
  * lesson learners can tick needs more in the same pull request: a server migration that renumbers
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
- * The simple rows have theirs: 1766300000_simple_steps_out.
+ * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read.
  *
  * Pure: no storage, no clock.
  */
@@ -50,8 +50,10 @@ export const STEP_MOVES: readonly StepMove[] = [
   { id: '2026-12-simple-12', lesson: '12-scam-check', removed: [3], inserted: [] },
   { id: '2026-12-simple-08', lesson: '08-part-photo', removed: [6], inserted: [] },
   { id: '2026-12-simple-09', lesson: '09-quote-invoice', removed: [1], inserted: [] },
-  // Lesson 21: switching the AI off gets a step per browser, Edge (9) and Chrome (10) (outside review, 21.9).
-  { id: '2026-12-clear-21', lesson: '21-ai-in-browser', inserted: [10] },
+  // Lesson 21: Edge's switch gets a step to read of its own (9) before the one task "Switch it off"
+  // (10, the old 9, in any browser: its tick moves with it). Two tasks, one per browser, could never
+  // both be ticked (outside review of clarity round 4, 21.9).
+  { id: '2026-12-clear-21', lesson: '21-ai-in-browser', inserted: [9] },
 ];
 
 /** One step number after a move, or null when its step went out. */

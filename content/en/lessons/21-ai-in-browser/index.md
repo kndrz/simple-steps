@@ -162,32 +162,29 @@ steps:
       src: media/shared/browser/hidden-text.svg
       alt: A web page with normal lines of text and, in a red dashed frame, faint lines that a person cannot see, with a warning sign. A red arrow goes from them to the AI, drawn with an eye and a mouse pointer.
     tip: The companies that make agents say that they cannot stop this completely.
-  - title: Switch it off in Edge
-    kind: do
-    away: browser
+  - title: Where Edge's switch is
+    kind: read
     text: |
-      You use Chrome? Go on to the next step.
+      In Edge, press the three dots at the top right (1), then **Settings** (2). Open **Copilot and AI** (3). The switch is **Allow Copilot to read context clues on the web** (4).
 
-      Press the three dots at the top right (1), then **Settings** (2). Open **Copilot and AI** (3). Switch off **Allow Copilot to read context clues on the web** (4).
-
-      Not there? Skip this step.
+      You switch it off in the next step.
     image:
       src: media/shared/browser/ai-off-edge.svg
       alt: 'Browser settings. 1: the three dots at the top right. 2: the line with a cog in their menu. 3: the line with a speech bubble on the left. 4: the first switch, still on.'
       marked: [three dots, Settings, Copilot and AI, Allow Copilot to read context clues on the web]
     tip: With the switch off, Copilot no longer reads your pages. These names change often. Look for a line with the word AI or Copilot in it.
-  - title: Switch it off in Chrome
+  - title: Switch it off
     kind: do
     away: browser
     text: |
-      You use Edge? Skip this step.
+      In Edge, switch it off as step 9 shows.
 
-      Press the three dots at the top right (1), then **Settings** (2). Open **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5).
+      In Chrome, press the three dots (1), then **Settings** (2). Open **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5).
 
       Not there? Skip this step.
     image:
       src: media/shared/browser/ai-off-chrome.svg
-      alt: 'Browser settings. 1: the three dots at the top right. 2: the line with a cog in their menu. 3: the line with a star on the left. 4: the title of the page that opened. 5: the third switch, still on.'
+      alt: 'Browser settings. 1: the three dots at the top right. 2: the line with a cog in their menu. 3: the line with a star on the left. 4: a line with an arrow ›. 5: the third switch of its page, still on.'
       marked: [three dots, Settings, AI innovations, Gemini in Chrome, Share current tab by default]
     tip: With the switch off, Gemini no longer gets the page you are on by itself. You can also hide its button there. These names change often. Look for a line with the word AI or Gemini in it.
   - title: AI extensions from other companies
@@ -205,6 +202,6 @@ steps:
 ---
 Chrome, Edge and other browsers now come with AI. It can explain the page you are reading. Some of it can even click for you.
 
-This lesson shows what that AI sees, where it has no place and how to switch it off. Most of it is reading. Only step 2 and the step for your browser (9 or 10) ask you to do something on a computer.
+This lesson shows what that AI sees, where it has no place and how to switch it off. Most of it is reading. Only steps 2 and 10 ask you to do something on a computer.
 
 The pictures are simple drawings. The real screen has more words on it, but everything is in the same place.

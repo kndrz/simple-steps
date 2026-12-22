@@ -53,11 +53,11 @@ try:
       - id: gemini-page
         title: „Gemini“ narš. „Chrome“
         rows:
-          - id: share-tab
-            name: Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką
-            switch: true
           - id: show-button
             name: Rodyti „Gemini“ naršyklės viršuje
+            switch: true
+          - id: share-tab
+            name: Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką
             switch: true
   tasks:
     - do: tap
@@ -91,11 +91,11 @@ try:
       show: gemini-page
       ask: Išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką**.
       wrong:
-        show-button: Šis jungiklis tik paslepia mygtuką. Išjunkite pirmąjį, apie skirtuko bendrinimą.
+        show-button: Šis jungiklis tik paslepia mygtuką. Išjunkite esantį po juo, apie skirtuko bendrinimą.
       feedback:
         right: Išjungta. Atidarius „Gemini“, jūsų skirtukas nebesiunčiamas pats.
-        again: Skirtuko bendrinimo jungiklis – pirmojoje eilutėje.
-        hint: Paspauskite pirmąją eilutę, apie skirtuko bendrinimą.
+        again: Skirtuko bendrinimo jungiklis – žemiau.
+        hint: Paspauskite antrąją eilutę, apie skirtuko bendrinimą.
   done:
     text: 'Pratime išjungta. Dabar tikrai, naršyklėje „Chrome“, kaip čia: paspauskite tris taškus, tada **Nustatymai**.'
 

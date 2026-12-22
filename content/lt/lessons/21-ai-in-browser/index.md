@@ -163,32 +163,29 @@ steps:
       src: media/shared/browser/hidden-text.svg
       alt: Interneto puslapis su įprastu tekstu ir raudonu punktyriniu rėmeliu, kuriame – blankios, žmogui nematomos eilutės ir įspėjimo ženklas. Raudona rodyklė nuo jų veda į DI su akimi ir pelės žymekliu.
     tip: Agentus kuriančios įmonės sako, kad visiškai nuo to apsaugoti negali.
-  - title: Išjunkite naršyklėje „Edge“
-    kind: do
-    away: browser
+  - title: Kur jungiklis naršyklėje „Edge“
+    kind: read
     text: |
-      Naudojate „Chrome“? Eikite į kitą žingsnį.
+      Naršyklėje „Edge“ viršuje dešinėje paspauskite tris taškus (1), tada nustatymus su krumpliaračiu (2). Atidarykite skyrių su **Copilot** (3). Jame pirmasis – konteksto užuominų jungiklis (4).
 
-      Viršuje dešinėje paspauskite tris taškus (1), tada nustatymus su krumpliaračiu (2). Atidarykite skyrių su **Copilot** (3) ir išjunkite konteksto užuominų jungiklį (4).
-
-      Nėra? Praleiskite.
+      Jį išjungsite kitame žingsnyje.
     image:
       src: media/shared/browser/ai-off-edge.svg
       alt: 'Naršyklės nustatymų puslapis. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – kairiojo meniu eilutė su kalbos debesėliu. 4 – pirmasis jungiklis dešinėje, dar įjungtas.'
       marked: [tris taškus, nustatymus su krumpliaračiu, Copilot, konteksto užuominų jungiklį]
     tip: Išjungus jungiklį, „Copilot“ jūsų puslapių nebeskaito. Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba „Copilot“.
-  - title: Išjunkite naršyklėje „Chrome“
+  - title: Išjunkite
     kind: do
     away: browser
     text: |
-      Naudojate „Edge“? Šį žingsnį praleiskite.
+      Naršyklėje „Edge“ išjunkite taip, kaip rodo 9 žingsnis.
 
-      Paspauskite tris taškus (1), tada **Nustatymai** (2). Atidarykite **DI naujovės** (3), tada **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5).
+      Naršyklėje „Chrome“ paspauskite tris taškus (1), tada **Nustatymai** (2). Atidarykite **DI naujovės** (3), tada **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5).
 
       Nėra? Praleiskite.
     image:
       src: media/shared/browser/ai-off-chrome.svg
-      alt: 'Naršyklės nustatymai. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – eilutė su žvaigžde kairėje. 4 – atsidariusio puslapio pavadinimas. 5 – trečiasis jungiklis, įjungtas.'
+      alt: 'Naršyklės nustatymai. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – eilutė su žvaigžde kairėje. 4 – eilutė su rodykle ›. 5 – jos puslapio trečiasis jungiklis, įjungtas.'
       marked: [tris taškus, Nustatymai, DI naujovės, „Gemini“ narš. „Chrome“, Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką]
     tip: Išjungus jungiklį, „Gemini“ nebegauna puslapio, kuriame esate, pats. Ten pat galite paslėpti jo mygtuką. Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba „Gemini“.
   - title: Kitų įmonių DI plėtiniai
@@ -206,6 +203,6 @@ steps:
 ---
 Naršyklėse „Chrome“, „Edge“ ir kitose dabar yra DI. Jis gali paaiškinti puslapį, kurį skaitote. Kai kurie netgi gali spausti mygtukus už jus.
 
-Ši pamoka parodo, ką tas DI mato, kur jam ne vieta ir kaip jį išjungti. Daugiausia čia skaitymo. Tik 2 žingsnyje ir jūsų naršyklės žingsnyje (9 arba 10) reikia ką nors padaryti kompiuteryje.
+Ši pamoka parodo, ką tas DI mato, kur jam ne vieta ir kaip jį išjungti. Daugiausia čia skaitymo. Tik 2 ir 10 žingsniuose reikia ką nors padaryti kompiuteryje.
 
 Paveikslėliai – paprasti piešiniai. Tikrame ekrane žodžių daugiau, bet viskas yra tose pačiose vietose.

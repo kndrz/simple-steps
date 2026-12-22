@@ -259,10 +259,11 @@ describe('the real lessons', () => {
       // Review of ss-tryit-2: "Do this step in the Wikipedia tab" stood over the browser's settings.
       const l = lessons.find((x) => x.id === '21-ai-in-browser');
       if (!l) return; // a fork without it
-      const off = l.data.steps.findIndex((s) => s.away === 'browser');
-      expect(off).toBeGreaterThan(0);
-      expect(l.data.steps.slice(0, off).some((s) => s.open !== undefined)).toBe(true);
-      expect(wayBackLines(l.data.steps)[off]).toBeUndefined();
+      // Steps to read since the outside review of clarity round 4 (one per browser, Edge and Chrome): found by their drawings.
+      const offs = l.data.steps.flatMap((s, i) => (s.image?.src.includes('/ai-off') ? [i] : []));
+      expect(offs.length).toBeGreaterThan(0);
+      expect(l.data.steps.slice(0, offs[0]).some((s) => s.open !== undefined)).toBe(true);
+      for (const off of offs) expect(wayBackLines(l.data.steps)[off], `step ${off + 1}`).toBeUndefined();
     });
   }
 });

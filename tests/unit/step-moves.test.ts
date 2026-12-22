@@ -79,6 +79,13 @@ describe('step moves on a device saved before them', () => {
     expect(lessons['12-scam-check']).toMatchObject({ seenSteps: [3], doneSteps: [3] });
   });
 
+  it('lesson 21: the tick of the one task "Switch it off" (old 9) moves with it to 10, after Edge\'s new step to read (outside review of clarity round 4)', () => {
+    const storage = oldDevice({ a: { '21-ai-in-browser': lesson([1, 2, 9, 10], [2, 9]) } });
+    const twentyOne = new LocalProgressStore('site', storage).get().lessons['21-ai-in-browser'];
+    // Edge's step to read (9) is new: nothing on it; the old step 10 (extensions) is 11.
+    expect(twentyOne).toMatchObject({ seenSteps: [1, 2, 10, 11], doneSteps: [2, 10] });
+  });
+
   it('never move twice: a second read changes nothing', () => {
     const storage = oldDevice({ a: oldLessons() });
     new LocalProgressStore('site', storage).get();
