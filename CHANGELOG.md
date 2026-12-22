@@ -449,7 +449,7 @@ forks should read **Changed** and **Removed** before pulling).
 
 ### Changed
 - **One calm sentence where a whole letter, document or message goes to AI (recheck 2026-12-21,
-  finding 2).** Lessons 6, 10 and 11 (lt, en) say it in the step that sends it, in sight: "Share
+  finding 2).** Lessons 6, 10, 11 and 12 (lt, en) say it in the step that sends it, in sight: "Share
   only the lines you need, without names, addresses or account numbers." (lesson 6: "Photograph
   only the lines you need, without your name, address or account number."). No extra step, no
   paper. The other words of those steps got a little shorter to stay in the letter budget.
