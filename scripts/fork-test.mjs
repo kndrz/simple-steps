@@ -318,6 +318,13 @@ function publicBuild(config) {
     must(sitemap.includes(`<loc>${site}${path}</loc>`), `sitemap lacks ${base}${path}`);
   must(!sitemap.includes(`${base}where/2/`), 'sitemap lists a question after the first of "Where do I start?"');
   must(!sitemap.includes('/progress/'), 'sitemap lists a device-only page');
+  // The Practise page: in the sitemap, linked from the lists and My progress.
+  must(sitemap.includes(`<loc>${site}practice/</loc>`), `sitemap lacks ${base}practice/`);
+  must(
+    read('lessons/index.html').includes(`href="${base}practice/" data-practice-link`),
+    'the lessons list does not link the Practise page',
+  );
+  must(read('progress/index.html').includes(`href="${base}practice/" data-practice-link`), 'My progress does not link the Practise page');
   for (const id of switchedOff(config)) must(!sitemap.includes(`/${id}/`), `sitemap lists ${id}, whose switch is off`);
   must(read('robots.txt').includes(`Sitemap: ${site}sitemap.xml`), 'robots.txt does not name the sitemap');
   must(!read('index.html').includes('name="robots"'), 'a public build tells search engines to skip it');

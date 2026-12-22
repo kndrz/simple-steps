@@ -327,6 +327,14 @@
     "wrong": "Ne šis.",
     "back": "Grįžti į pamokos pabaigą"
   },
+  "practicePage": {
+    "title": "Praktika",
+    "intro": "Visos praktikos vienoje vietoje. Dar kartą išbandykite ekraną arba atsakykite į pamokos klausimus.",
+    "tryIt": "Išbandykite",
+    "check": "Pasitikrinkite",
+    "link": "Praktika",
+    "fromProgress": "Pakartoti, ką išmokote"
+  },
   "print": {
     "title": "{title}: visi žingsniai",
     "intro": "Atsispausdinkite šį puslapį ir pasidėkite šalia savęs.",

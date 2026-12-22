@@ -327,6 +327,14 @@
     "wrong": "Not this one.",
     "back": "Back to the end of the lesson"
   },
+  "practicePage": {
+    "title": "Practise",
+    "intro": "Every practice in one place. Try a screen again, or answer a lesson's questions.",
+    "tryIt": "Try it",
+    "check": "Check yourself",
+    "link": "Practise",
+    "fromProgress": "Practise what you learned"
+  },
   "print": {
     "title": "{title}: all the steps",
     "intro": "Print this page and keep it next to you.",

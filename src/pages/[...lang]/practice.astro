@@ -1,0 +1,66 @@
+---
+/**
+ * "Practise" (/practice/): every lesson that has a Try it or a Check yourself, level by level in the
+ * walking order, as plain rows: the lesson's name, then "Try it" (the step that holds it; a lesson
+ * with steps per device asks for the device there) and "Check yourself" (its page). Nothing is
+ * locked, numbered or marked done: it is a door to each practice. A static page that works without
+ * JavaScript.
+ * Linked from the row on top of the lists of lessons and from My progress, not a tab of the menu.
+ * Every word from locales/<lang>.json › practicePage. A site without any practice has no such page.
+ */
+import ListChecks from '@lucide/astro/icons/list-checks';
+import Pointer from '@lucide/astro/icons/pointer';
+import Base from '../../layouts/Base.astro';
+import { makeT } from '../../lib/i18n';
+import { practicePaths } from '../../lib/paths';
+import type { PracticeLevel } from '../../lib/practice-page';
+import { langOf } from '../../lib/urls';
+
+export const getStaticPaths = practicePaths;
+
+interface Props {
+  levels: PracticeLevel[];
+}
+const lang = langOf(Astro.params.lang);
+const { levels } = Astro.props;
+const t = makeT(lang);
+const otherLang = (l: string) => (l !== lang ? l : undefined);
+---
+<Base lang={lang} title={t('practicePage.title')} description={t('practicePage.intro')}>
+  <h1>{t('practicePage.title')}</h1>
+  <p class="lead measure">{t('practicePage.intro')}</p>
+  {
+    levels.map((level) => (
+      <section class="panel" aria-labelledby={`level-${level.id}`} data-practice-level={level.id}>
+        <h2 id={`level-${level.id}`} lang={otherLang(level.lang)}>
+          {level.title}
+        </h2>
+        <ul class="progress-list">
+          {level.rows.map((row) => (
+            <li data-practice-row={row.lesson.slug}>
+              <h3 lang={row.lesson.fallback ? row.lesson.lang : undefined}>{row.title}</h3>
+              <ul class="nav-list">
+                {row.tryHref && (
+                  <li>
+                    <a href={row.tryHref} data-practice-try>
+                      <Pointer class="icon" />
+                      {t('practicePage.tryIt')}
+                    </a>
+                  </li>
+                )}
+                {row.checkHref && (
+                  <li>
+                    <a href={row.checkHref} data-practice-check>
+                      <ListChecks class="icon" />
+                      {t('practicePage.check')}
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>
