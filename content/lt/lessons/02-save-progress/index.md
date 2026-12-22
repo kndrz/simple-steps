@@ -77,7 +77,7 @@ steps:
       Laiške yra 6 skaičiai – tai jūsų kodas. Jis galioja tik kelias minutes ir tik vieną kartą.
     image:
       src: media/lt/02-save-progress/5.webp
-      alt: El. laiškas nuo šios svetainės. Apibrėžti 6 dideli skaičiai laiško viduryje – prisijungimo kodas.
+      alt: El. laiškas nuo šios svetainės. Apibrėžti 6 dideli skaičiai laiško viduryje – prisijungimo kodas. Pabaigoje – nuoroda kitam telefonui ar kompiuteriui.
     explain:
       diagram: flow
       parts:

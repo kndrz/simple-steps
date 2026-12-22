@@ -79,7 +79,7 @@ steps:
       The message has 6 numbers: that is your code. It works for a few minutes only, and only once.
     image:
       src: media/en/02-save-progress/5.webp
-      alt: An email from this website. The 6 big numbers in the middle of the message, the login code, are circled.
+      alt: An email from this website. The 6 big numbers in the middle of the message, the login code, are circled. At its end, the link for another phone or computer.
     explain:
       diagram: flow
       parts:
