@@ -54,6 +54,10 @@ else here (no name with them). They are the only honest measure of whether tryin
    - **Did it with the lesson open** (they opened the site to look).
    - **Did not do it.**
 
+   If the home page offered "A 1-minute look back" (the site shows it a day after a lesson), ask
+   once, after the task: "Did that feel like help, or like an exam?" Note their words. Two testers
+   who say "exam" are reason enough to reword it or switch it off (`features.lookBack`).
+
 ## What only a real phone can answer
 
 Some questions no test machine and no source settles. When a tester happens to have the phone,

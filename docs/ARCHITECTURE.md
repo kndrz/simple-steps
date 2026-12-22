@@ -198,6 +198,10 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
     open tab (`local.ts` › learnerOf); a new tab starts with the learner picked last.
   - The server keeps a lesson finished only while no tick of it is taken away (`planMerge`): a tick
     taken away marks the lesson's end `undone`, the site's next end makes it hold again.
+  - The quick look back (`look-back.ts`, pure): `dueLookBack` picks the one lesson whose questions
+    to offer (1, 7 and 30 days, fixed); the store keeps `lookBack: { count, at }` per lesson on the
+    device only (never in `syncPayload` or on a card). The pages hand it the lessons with questions
+    (`src/lib/practice-page.ts`, `src/components/LookBack.astro`, `src/scripts/look-back.ts`).
   - Steps are saved by number, so a step inserted into (or removed from) a live lesson needs a row in
     **`moves.ts`**: the device store renumbers its saved steps (seen, ticks and their times) once per
     row and notes the row's id (a new device notes them all). A printed card names its revision (how
@@ -249,6 +253,7 @@ Every route is in `src/pages/[...lang]/`; addresses below are for the default la
 | `/lessons/<id>/<device>/…` | `lessons/[lesson]/[device]/` | The same four screens over one device's steps; only lessons with steps per device have them |
 | `/levels/`, `/levels/<id>/` | `levels/index.astro`, `levels/[level].astro` | The ladder with the AI ladder; one level (`LessonCard`) |
 | `/where/`, `/where/<n>/` | `where/index.astro`, `where/[n].astro` | "Where do I start?": one question per page (`WhereQuestion`) |
+| `/practice/` | `practice.astro` | "Practise": every lesson with a Try it or questions, level by level (`src/lib/practice-page.ts`), and the quick look back (`LookBack`) |
 | `/start/`, `/who/`, `/progress/`, `/card/`, `/restore/`, `/save/` | `start.astro` … | The start question ("What do you want to do?"), who is learning, my progress, the progress card, restoring from it, saving with email |
 | `/<page>/` | `[page].astro` | Privacy, terms, accessibility, imprint |
 
