@@ -121,7 +121,9 @@ One family, weights 400 / 600 / 750 / 800. Sizes are in `rem`, and `1rem` is 20p
 With the text twice as big on a phone (a column under 12rem) titles come close to the text's own
 size, as an app's titles do at its largest text sizes: a page's title takes `--t-h3`, a section's
 or a card's `--t-read`, an intro line `--t-body`; under 9rem (a 320px phone) the title `--t-read`
-and a section's or a card's name the text's size in bold (a step's head keeps its own fitting). At 768 to 1024px the lists of
+and a section's or a card's name the text's size in bold. A step's title follows the same sizes
+there, the come-back card's title takes its icon into its line, and the path of stones keeps one
+row at about its usual size (look round 6: "Nukopijuokit|e" and seven stones on two rows at 320px). At 768 to 1024px the lists of
 lessons and home's levels stand in one column there (a container query on `main`, 34rem): in two,
 "Kompiuter|is,", "Pažengusi|ems" and "Nufotografuo|kite" broke inside (look round 5,
 `tests/e2e/look.spec.ts`). Cards and sheets keep a slim edge then (`--s-2` at the sides).

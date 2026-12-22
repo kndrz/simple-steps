@@ -1322,6 +1322,47 @@ main:has(> .player) {
   }
 }
 
+/* A narrow room (a small phone with the text twice as big, as in base.css): the step's title comes
+   close to the text's size, so a word of it fits its line, and the path of stones keeps one row at
+   about the size it has with the usual text (look round 6: "Nukopijuokit|e" broke and 7 stones
+   took two rows at 320px). Stronger than the short phone's rules above (`.is-tight`). Only text
+   twice as big gets here: a 320px phone at the usual size has 14rem. */
+@container (max-width: 12rem) {
+  .player:is(.player, .is-tight, .is-snug) .player-head h1 {
+    font-size: var(--t-h3);
+  }
+  .stones-s,
+  .player:is(.player, .is-tight, .is-snug) .player-head .stones-s {
+    --stone: 0.85rem;
+  }
+  .stones-m {
+    --stone: 0.55rem;
+  }
+  .stones .path {
+    min-width: 0.15rem;
+  }
+  /* The come-back card: its icon in the title's line and slim sides, so a word of the title fits
+     ("kompiuter|yje?" beside the icon). */
+  .come-back {
+    padding-inline: var(--s-2);
+  }
+  .come-back-title {
+    display: block;
+  }
+  .come-back-title .icon {
+    display: inline-block;
+    width: 1.2em;
+    height: 1.2em;
+    margin: 0 0.3em 0 0;
+    vertical-align: -0.25em;
+  }
+}
+@container (max-width: 9rem) {
+  .player:is(.player, .is-tight, .is-snug) .player-head h1 {
+    font-size: var(--t-read);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sheet[open],
   .zoom[open] {
