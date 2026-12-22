@@ -41,11 +41,11 @@ steps:
     kind: do
     away: true
     text: |
-      Dabar tikrai. Telefono pradžios ekrane paspauskite kameros piktogramą.
+      Dabar tikrai. Telefono pradžios ekrane paspauskite kameros piktogramą. Nėra pirmame ekrane? Perbraukite į kitą ekraną.
     image:
       src: media/shared/basics/home-camera.svg
       alt: Telefono pradžios ekranas su programėlių piktogramomis. Apibrėžta kameros piktograma.
-    tip: Pirmame ekrane jos nėra? Perbraukite į kitą ekraną arba ieškokite visų programėlių sąraše. „iPhone“ ji vadinasi „Kamera“.
+    tip: Galite ieškoti ir visų programėlių sąraše. „iPhone“ ji vadinasi „Kamera“.
   - title: Nufotografuokite
     kind: do
     away: true
@@ -72,7 +72,7 @@ steps:
     text: |
       Programėlėje, kuria rašote žinutes, atidarykite pokalbį su pažįstamu žmogumi.
 
-      Paspauskite nuotraukos ženklą prie laukelio (1). Jo nėra? Pirma paspauskite pliuso ženklą prie laukelio. Paspauskite savo nuotrauką (2), tada siuntimo mygtuką.
+      Paspauskite nuotraukos ženklą prie laukelio (1). Jo nėra? Pirma paspauskite pliuso ženklą ar sąvaržėlę prie laukelio. Paspauskite savo nuotrauką (2), tada siuntimo mygtuką.
     image:
       src: media/shared/basics/photo-send.svg
       alt: 'Du telefonai. 1 – žinučių programėlėje apibrėžtas nuotraukos ženklas laukelio gale. 2 – nuotraukų sąraše apibrėžta pirmoji nuotrauka.'

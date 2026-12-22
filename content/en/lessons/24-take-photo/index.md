@@ -42,11 +42,11 @@ steps:
     kind: do
     away: true
     text: |
-      Now for real. On your phone's home screen, press the camera icon.
+      Now for real. On your phone's home screen, press the camera icon. Not on the first screen? Swipe to the next one.
     image:
       src: media/shared/basics/home-camera.svg
       alt: A phone's home screen with app icons. The camera icon is circled.
-    tip: Not on the first screen? Swipe to the next screen or look in the list of all apps. On an iPhone it is called Camera.
+    tip: You can also look in the list of all apps. On an iPhone it is called Camera.
   - title: Take a photo
     kind: do
     away: true
@@ -73,7 +73,7 @@ steps:
     text: |
       In the app you write messages with, open a chat with someone you know.
 
-      Press the photo sign by the box (1). Not there? First press the plus sign next to the box. Press your photo (2), then the send key.
+      Press the photo sign by the box (1). Not there? First press the plus sign or the paperclip next to the box. Press your photo (2), then the send key.
     image:
       src: media/shared/basics/photo-send.svg
       alt: 'Two phones. 1: in a messages app, the photo sign at the end of the box, circled. 2: in the list of photos, the first photo, circled.'
