@@ -91,9 +91,10 @@ pass for a number. Look at the sheet (`-- --sheet`) and delete the wrong box by 
 would find it again).
 
 **Pictures of this website** (lesson 0 shows its player and home, lesson 2 its login) travel to
-every fork, so they never show the site's name or logo: the capture hides the header's
-(`[data-brand]`), keeping its place. Where the name is part of what a picture shows (the login
-email, a sentence that names the site), the capture finds it on screen and keeps it in
+every fork, so they never show the site's name, logo or contact: the capture hides the header's
+(`[data-brand]`) and the footer's contact (`.footer-contact`, the operator's email), keeping their
+place. Where the name is part of what a picture shows (the login email, a sentence that names the
+site), the capture finds it (and the operator's email) on screen and keeps it in
 `capture/site-words.json`; a site with another name or address that shows such a picture fails the
 gate ("run npm run capture -- --lesson 02-save-progress --lang en") until it is taken again on
 that site; the check finds copies by their bytes (the ones `new-locale` put in a new language's
