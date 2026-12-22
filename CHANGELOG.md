@@ -8,6 +8,20 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **A missed practice task comes back once; one task on your own at the end (decision 010).** In a
+  Try it, a task answered wrong or done with the hint returns once after the last one, in the
+  order missed, under "Once more: 1 of 2" and one plain line why, on the screen as it was when it
+  was first asked; "Practice finished." and the Open key come after it. A task right the first time
+  never returns, and none returns a third time. Kept in memory only (`src/lib/practice-run.ts`): a
+  reload starts clean, Next never waits. A task may carry a `variant:`, another example of the same
+  skill asked when it comes back, with the screen's words it changes (`words:`); lessons 22 (the ad
+  second in the list) and 4 (where else to find the bank's number) have one. A new `own:` in
+  `practice.yaml`: one task of the same kind to do without the steps, shown under "Try it on your
+  own" after the next lesson's key on the end page and at the end of the printed lesson (lessons 1,
+  4, 5 and 22); no tick, nothing stored. `lessons:check` (rule `practice`): a variant is checked
+  like a task on its own screen, `own:` is one or two sentences inside a step's letter budget
+  without links, every language has the same ones, and a Try it whose first task asks to type is a
+  hint (recognise or press first). Board: `docs/review/duo-retry-2026-12-20.webp`.
 - **First steps on the device before any AI (review 2026-12-20, finding 10).** Three new lessons
   on the Start level, in the topic Your device: 23 Type in a box, 24 Take a photo and send it,
   25 Copy and paste (Lithuanian and English). Each opens with practice on a copy of a messages app
