@@ -32,7 +32,7 @@ try:
       show: menu
       ask: Pasirinkite **Kopijuoti**.
       feedback:
-        right: Nukopijuota. Kitame žingsnyje ją įklijuosite į DI programėlę ir paklausite.
+        right: Tai Kopijuoti. Čia tik bandymas, todėl nieko nenukopijuota.
         again: Kopijuoti yra meniu po žinute.
         hint: Paspauskite eilutę su žodžiu Kopijuoti ir dviem lapeliais.
   done:

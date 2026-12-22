@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "5a0d3ff0a409", practice: "de2ac0b3ef32"}
+translatedFrom: {lang: lt, source: "5a0d3ff0a409", practice: "5fd626092239"}
 order: 10
 group: work
 reviewed: 2026-12-19

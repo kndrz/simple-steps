@@ -33,7 +33,7 @@ try:
       show: menu
       ask: Choose **Copy**.
       feedback:
-        right: Copied. In the next step, you paste it into the AI app.
+        right: That is Copy. This is only practice, so nothing was copied.
         again: Copy is in the menu under the message.
         hint: Press the line with the word Copy and two small sheets.
   done:
