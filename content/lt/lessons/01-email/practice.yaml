@@ -68,7 +68,7 @@ check:
   - question: Jūsų vardas – Rūta Žemaitė. Apibrėžtame laukelyje sugalvojate savo adresą. Kuris tinka?
     image:
       src: third-party/lt/01-email/5.webp
-      alt: „Google“ puslapis „El. pašto adreso kūrimas“. Apibrėžtas laukelis, kuriame įrašytas sugalvotas adresas, į jį rodo rodyklė.
+      alt: „Google“ puslapis „El. pašto adreso kūrimas“. Apibrėžtas tuščias laukelis adresui, į jį rodo rodyklė.
       credit: Gmail yra Google LLC prekių ženklas.
     answers:
       - text: ruta.zemaite
