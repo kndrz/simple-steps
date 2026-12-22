@@ -613,6 +613,9 @@ forks should read **Changed** and **Removed** before pulling).
   `docs/review/duo-first-win-2026-12-20.webp`.
 
 ### Changed
+- **The checks on GitHub run side by side.** Four jobs share the browser tests and one runs the rest
+  (`npm run gate:rest`), so a pull request waits about 15 minutes, not 40. The same checks as
+  `npm run gate`, and the same **Gate** check at the end. Forks: nothing to do.
 - **Look and feel, round 6.** Round 5's outside review was checked again on the built site: Try it
   after a scroll with the window a little lower, a computer's lesson read on a phone (20.3, 21.2),
   home's first screen at 1024 × 768, 320 × 612 and 1366 × 768, the app-return tests and a hidden

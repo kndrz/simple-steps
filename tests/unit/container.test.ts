@@ -54,13 +54,22 @@ describe('dev/CI image', () => {
   });
 
   it('CI runs the gate and the deploy build in the image, not on the bare runner', () => {
-    const gate = steps('.github/workflows/ci.yml', 'gate');
+    const ci = parse(read('.github/workflows/ci.yml'));
     const build = steps('.github/workflows/deploy.yml', 'build');
-    for (const job of [gate, build]) {
+    for (const job of [steps('.github/workflows/ci.yml', 'rest'), steps('.github/workflows/ci.yml', 'browser'), build]) {
       expect(job.some((s) => s.uses?.startsWith('actions/setup-node'))).toBe(false);
       for (const s of job.filter((s) => s.run?.match(/\b(npm|npx|node)\b/))) expect(s.run).toMatch(/^scripts\/in-container\.sh /);
     }
-    expect(gate.some((s) => s.run === 'scripts/in-container.sh npm run gate')).toBe(true);
+    expect(ci.jobs.rest.steps.some((s: Step) => s.run === 'scripts/in-container.sh npm run gate:rest')).toBe(true);
+    // Every part of the browser tests has a job, and the check a pull request needs waits for all jobs.
+    const { browser, gate } = ci.jobs;
+    const { part } = browser.strategy.matrix;
+    const run = browser.steps.find((s: Step) => s.run?.includes('npm run a11y'))?.run;
+    expect(run).toBe(`scripts/in-container.sh npm run a11y -- "--shard=$PART/${part.length}"`);
+    expect(part).toEqual(part.map((_: number, i: number) => i + 1));
+    expect(gate.needs).toEqual(['rest', 'browser']);
+    expect(gate.if).toBe('always()');
+    expect(ci.jobs.deploy.needs).toBe('gate');
     expect(build.some((s) => s.run === 'scripts/in-container.sh npm run build')).toBe(true);
   });
 
@@ -89,6 +98,8 @@ describe('dev/CI image', () => {
     // A new lock builds a new image (its tag hashes the inputs).
     expect(read('scripts/in-container.sh')).toMatch(/^\s*inputs=\(.*scripts\/python\/requirements\.txt.*\)$/m);
     expect(pkg.scripts.gate).toMatch(/npm run check:licenses && npm run check:workflows/);
+    // CI runs the browser tests in jobs of their own (ci.yml): together they are the same gate.
+    expect(pkg.scripts['gate:rest']).toBe(pkg.scripts.gate.replace(' && npm run a11y', ''));
     expect(pkg.scripts['check:licenses']).toBe('node scripts/python-tool.mjs reuse lint');
     expect(pkg.scripts['check:workflows']).toMatch(/^node scripts\/python-tool\.mjs zizmor --offline /);
   });
