@@ -50,9 +50,10 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
-/* A short phone (the first iPhone SE): the title and "Start here" keep the first screen; the link
-   follows them, before the promises (tests/e2e/fold.spec.ts). */
-@media (max-height: 37.5em) {
+/* A short phone (the first iPhone SE, and with a browser's bar hidden, 612px; look round 5, the
+   outside review: the giant key stood half off the first screen): the title and "Start here" keep
+   the first screen; the link follows them, before the promises (tests/e2e/fold.spec.ts). */
+@media (max-height: 40em) {
   .home-featured {
     order: 1;
   }
@@ -231,6 +232,15 @@
   .home-more {
     grid-column: 1 / -1;
   }
+  /* The title in three lines in its column, from a small laptop up (look round 5, the outside
+     review: at 1024 x 768 five lines pushed the giant key half off the first screen). By the
+     column's width; never under 2rem, so it grows with the text size. */
+  [data-home-hero] {
+    container-type: inline-size;
+  }
+  .home h1 {
+    font-size: clamp(2rem, 8.4cqi, 3.3rem);
+  }
   /* The quick look back (src/components/LookBack.astro), when one is due: under the giant key, in
      its column; the promises stay beside the title and the key (look round 5: it stood beside them
      and pushed the promises to a row of their own). `dense`: the promises take the rows beside. */
@@ -245,6 +255,21 @@
   .home:has(> [data-look-back]:not([hidden])) > .promises {
     grid-column: 2;
     grid-row: span 2;
+  }
+}
+/* A laptop's short screen (1280 x 800, 1366 x 768, a browser's bar more or less): the key, its line
+   and the quick look back whole on the first screen (look round 5, the outside review: the look
+   back stood half under the window's foot). */
+@media (min-width: 62em) and (max-height: 52em) {
+  .home {
+    padding-top: 0;
+    row-gap: var(--s-4);
+  }
+  .home h1 {
+    margin-bottom: var(--s-3);
+  }
+  .home-start {
+    margin-top: var(--s-4);
   }
 }
 

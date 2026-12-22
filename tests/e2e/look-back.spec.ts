@@ -238,3 +238,54 @@ test('home on a laptop: the link under the giant key, in its column; the promise
     expect(promises.y, `${at}: the promises beside the title, not under the link`).toBeLessThan(title.y + title.height);
   }
 });
+
+/**
+ * Home's first screen, without scrolling (look round 5, the outside review: the giant key stood half
+ * off it at 1024 × 768 and 320 × 612, the look back's link at 1366 × 768): at the review's sizes and
+ * each 24 or 44px taller or lower after it opened, in every language, the giant key is whole on it;
+ * on a laptop the look back's link too, under it.
+ */
+test("home's first screen: the giant key whole at every size, a laptop's look back too", async ({ browser }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  test.setTimeout(180_000);
+  const wrong: string[] = [];
+  const sizes = [
+    [320, 568],
+    [360, 740],
+    [412, 839],
+    [768, 1024],
+    [1024, 768],
+    [1280, 800],
+    [1366, 768],
+  ] as const;
+  for (const due of [false, true]) {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.clock.install({ time: T0 });
+    if (due) {
+      await finishGuide(page);
+      await page.clock.setSystemTime(T0 + 2 * DAY);
+    }
+    for (const [width, height] of sizes)
+      for (const code of locales)
+        for (const by of [0, -44, -24, 24, 44]) {
+          await page.setViewportSize({ width, height });
+          await page.goto(at(code, offerPages.home));
+          await page.evaluate(() => document.fonts.ready);
+          if (by) await page.setViewportSize({ width, height: height + by });
+          await page.waitForTimeout(100);
+          const h = height + by;
+          const where = `${code} ${width} × ${h}${due ? ', a look back due' : ''}`;
+          const key = (await page.locator('[data-start]').boundingBox())!;
+          if (key.y + key.height > h + 0.5) wrong.push(`${where}: the giant key at ${Math.round(key.y)}-${Math.round(key.y + key.height)}`);
+          if (due && width >= 1024) {
+            await expect(link(page)).toBeVisible();
+            const offer = (await link(page).boundingBox())!;
+            if (offer.y + offer.height > h + 0.5)
+              wrong.push(`${where}: the look back's link at ${Math.round(offer.y)}-${Math.round(offer.y + offer.height)}`);
+          }
+        }
+    await context.close();
+  }
+  expect(wrong).toEqual([]);
+});
