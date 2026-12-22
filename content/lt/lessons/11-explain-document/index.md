@@ -63,6 +63,8 @@ steps:
 
       Kompiuteryje: pele pažymėkite tekstą ir paspauskite „Ctrl“ ir „C“. „Mac“ – „Cmd“ vietoj „Ctrl“.
 
+      PDF failas? Atsidarykite jį, pažymėkite ir nukopijuokite tekstą arba nufotografuokite ekraną telefonu.
+
       Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
   - title: Paprašykite paaiškinti
     kind: do
@@ -109,7 +111,7 @@ steps:
     text: |
       DI padeda suprasti dokumentą ir pasiruošti klausimus. Pasirašote jūs.
 
-      Prieš pasirašydami paskolos, būsto ar darbo sutartį, parodykite ją teisininkui.
+      Prieš pasirašydami paskolos ar būsto sutartį, parodykite ją teisininkui.
     image:
       src: media/shared/ai/ask-expert.svg
       alt: Dokumentas su klaustuku. Rodyklė rodo į žmogų prie stalo, kuris į klausimą atsako.

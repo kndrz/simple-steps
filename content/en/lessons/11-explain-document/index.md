@@ -64,6 +64,8 @@ steps:
 
       On a computer: select the text with the mouse and press Ctrl and C. On a Mac: Cmd instead of Ctrl.
 
+      A PDF? Open it, select its text and copy it, or take a photo of the screen with your phone.
+
       There is no need to send AI your passwords or card PINs.
   - title: Ask for an explanation
     kind: do
@@ -110,7 +112,7 @@ steps:
     text: |
       AI helps you understand a document and prepare your questions. You are the one who signs.
 
-      Before you sign a loan, a housing contract or a work contract, show it to a lawyer.
+      Before you sign a loan or a housing contract, show it to a lawyer.
     image:
       src: media/shared/ai/ask-expert.svg
       alt: A document with a question mark. An arrow points to a person at a desk who answers the question.

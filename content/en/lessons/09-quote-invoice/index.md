@@ -68,11 +68,11 @@ steps:
   - title: Check every number
     kind: do
     text: |
-      Compare the text with your notes. Are the amounts, quantities and dates the same?
+      Compare the text with your notes. Are the amounts and dates the same?
 
       AI can make mistakes in sums. It can also add things you did not say: a guarantee, a discount or a deadline.
 
-      Found a mistake? Write what to fix, for example: **I did not promise a guarantee, remove it.**
+      Found a mistake? Write the fix and send it, for example: **I did not promise a guarantee, remove it.**
     image:
       src: media/shared/ai/check-source.svg
       alt: On the left the text written by AI with one line highlighted. On the right your notes, where the same line is checked with a magnifying glass.
@@ -95,7 +95,7 @@ steps:
     kind: do
     away: true
     text: |
-      Under the answer, press the two sheets (1). In your email or message, click in the text (2), then Ctrl and V (Mac: Cmd and V). On a phone: hold a finger there, **Paste**. Delete AI's lines around the text.
+      Under the answer, press the two sheets (1). In your email or message, click in the text box (2), then Ctrl and V (Mac: Cmd and V). On a phone: hold a finger there, **Paste**. Delete AI's lines around it, like “Here is…”.
 
       Fill in the client's name and anything in [square brackets]. Then send it.
     image:

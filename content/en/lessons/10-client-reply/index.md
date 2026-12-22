@@ -103,7 +103,7 @@ steps:
     text: |
       The reply is sent in your name. Check the dates, prices and promises. AI may have added what you did not say.
 
-      Under the reply, press the two sheets. Paste it in your message to the client and delete AI's lines around it. Fill in anything in [square brackets]. Then send it.
+      Under the reply, press the two sheets. Paste it in your message to the client, then delete AI's lines (“Here is…”). Fill in anything in [square brackets]. Then send it.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the reply, a row of small signs. The first one, two sheets, is circled.'

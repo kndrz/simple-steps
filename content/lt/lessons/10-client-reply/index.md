@@ -102,7 +102,7 @@ steps:
     text: |
       Atsakymas išeis jūsų vardu. Patikrinkite datas, kainas ir pažadus. DI galėjo pridėti to, ko nesakėte.
 
-      Po atsakymu paspauskite du lapelius. Įklijuokite tekstą į žinutę klientui ir ištrinkite DI žodžius prieš jį ir po jo. Įrašykite tai, kas [laužtiniuose skliaustuose]. Tada siųskite.
+      Po atsakymu paspauskite du lapelius. Įklijuokite tekstą į žinutę klientui ir ištrinkite DI žodžius („Štai…“). Įrašykite tai, kas [laužtiniuose skliaustuose]. Tada siųskite.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'

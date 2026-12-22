@@ -72,7 +72,7 @@ steps:
 
       DI gali blogai sudėti. Gali ir pridėti to, ko nesakėte: garantiją, nuolaidą ar terminą.
 
-      Radote klaidą? Parašykite, ką pataisyti, pavyzdžiui: **Garantijos nežadėjau, išbrauk.**
+      Radote klaidą? Parašykite, ką pataisyti, ir išsiųskite, pavyzdžiui: **Garantijos nežadėjau, išbrauk.**
     image:
       src: media/shared/ai/check-source.svg
       alt: Kairėje – DI parašytas tekstas su paryškinta eilute. Dešinėje – jūsų užrašai, kuriuose ta pati eilutė tikrinama per didinamąjį stiklą.
@@ -95,7 +95,7 @@ steps:
     kind: do
     away: true
     text: |
-      Po atsakymu paspauskite du lapelius (1). El. laiške ar žinutėje spustelėkite teksto laukelį (2), tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Telefone palaikykite ten pirštą, **Įklijuoti**. Ištrinkite DI žodžius aplink tekstą.
+      Po atsakymu paspauskite du lapelius (1). El. laiške ar žinutėje spustelėkite teksto laukelį (2), tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Telefone palaikykite ten pirštą, **Įklijuoti**. Ištrinkite DI žodžius aplink tekstą, pvz. „Štai…“.
 
       Įrašykite kliento vardą ir viską, kas [laužtiniuose skliaustuose]. Tada siųskite.
     image:
