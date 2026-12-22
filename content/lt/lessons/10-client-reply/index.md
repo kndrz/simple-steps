@@ -12,6 +12,7 @@ level: advanced
 ai-stage: create
 teaches: [ai-draft]
 uses: [copy-paste, ask-ai]
+platforms: [android, iphone, windows, mac, chromebook]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - Chats may be used to improve the model unless the setting is switched off, so personal details stay out:
@@ -40,9 +41,9 @@ steps:
     kind: do
     away: true
     text: |
-      Visus žingsnius darykite tame įrenginyje, kuriame yra kliento žinutė. Palaikykite ant jos pirštą ir pasirinkite **Kopijuoti** arba du lapelius. El. laiške pirma patempkite žymeklius per visą tekstą.
+      Visus žingsnius darykite įrenginyje su žinute. Palaikykite ant jos pirštą, tada **Kopijuoti** arba du lapelius. El. laiške pirma patempkite žymeklius per reikalingas eilutes – be vardų, adresų ir sąskaitų numerių.
 
-      Kompiuteryje: pažymėkite pele, „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
+      Kompiuteryje: pažymėkite jas pele, „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant kliento žinutės, po ja atsirado meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
@@ -96,16 +97,35 @@ steps:
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą trumpą prašymą, 2 – apvalų mygtuką su rodykle.'
-  - title: Perskaitykite ir išsiųskite patys
+  - title: Patikrinkite ir nukopijuokite
     kind: do
-    away: true
     text: |
       Atsakymas išeis jūsų vardu. Patikrinkite datas, kainas ir pažadus. DI galėjo pridėti to, ko nesakėte.
 
-      Po atsakymu paspauskite du lapelius. Įklijuokite tekstą į žinutę klientui ir ištrinkite DI žodžius („Štai…“). Įrašykite tai, kas [laužtiniuose skliaustuose]. Tada siųskite.
+      Po atsakymu paspauskite du lapelius. Atsakymas nukopijuotas.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
+  - title: Įklijuokite ir išsiųskite patys
+    kind: do
+    away: true
+    only: [android, iphone]
+    text: |
+      Žinutėje klientui palaikykite pirštą teksto laukelyje, tada **Įklijuoti**. Ištrinkite DI žodžius („Štai…“) ir įrašykite tai, kas [laužtiniuose skliaustuose]. Tada siųskite.
+    image:
+      src: media/shared/phone/paste.svg
+      alt: 'Žinučių programėlė telefone. Pirštas laikomas tuščiame teksto laukelyje apačioje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      marked: [Įklijuoti]
+    tip: Klientas labai piktas? Atsakymą paruoškite dabar, o išsiųskite po valandos.
+  - title: Įklijuokite ir išsiųskite patys
+    kind: do
+    away: true
+    only: [windows, mac, chromebook]
+    text: |
+      Atsakymą nukopijavote dviem lapeliais (1). Žinutėje klientui spustelėkite teksto laukelį (2), tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Ištrinkite DI žodžius („Štai…“) ir įrašykite tai, kas [laužtiniuose skliaustuose]. Tada siųskite.
+    image:
+      src: media/shared/chatgpt/copy-paste.svg
+      alt: Kairėje – chatgpt.com. Po „ChatGPT“ atsakymu apibrėžti du lapeliai (1). Rodyklė veda į dešinę, į naują laišką mail.google.com. Jo teksto laukelis apibrėžtas (2).
     tip: Klientas labai piktas? Atsakymą paruoškite dabar, o išsiųskite po valandos.
 ---
 Ką atsakyti, nusprendžiate jūs. DI tik padeda tai pasakyti mandagiai ir trumpai.
