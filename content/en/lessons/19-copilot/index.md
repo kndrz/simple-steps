@@ -100,7 +100,7 @@ steps:
     text: |
       Press **Sign in**; on a phone it may be the round button at the top right. None there? You are signed in: press **I did it, next**.
 
-      On Microsoft's page **Sign in**: use Gmail? Lower down, press **Continue with Google**. No account? Press **Create one!** Else type your personal email address and press **Next**.
+      On Microsoft's page **Sign in**: use Gmail? Lower down, press **Continue with Google**. No account? Press **Create one!** Or type your personal email address and press **Next**.
     image:
       src: third-party/en/19-copilot/2.webp
       alt: Microsoft's page Sign in. The field for an email address is circled; under it, an arrow points at the link Create one! At the bottom, the button Continue with Google is circled.
@@ -123,7 +123,7 @@ steps:
   - title: Talk instead of typing
     kind: do
     text: |
-      For voice, you must be signed in. Press the voice button on the right of the text field: a microphone or sound waves. The first time, your browser asks to use the microphone: allow it.
+      For voice, you must be signed in. Press the voice button on the right of the text field: a microphone or sound waves. Your browser asks to use the microphone: allow it. No microphone? Press **I did it, next**.
 
       Copilot greets you. Speak, and it answers aloud. To end, press the **X**.
     image:
@@ -135,7 +135,7 @@ steps:
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus sign (**+**) (1). Choose the line for adding a photo or a file (2), then the photo.
+      Press the plus sign (**+**) (1). Choose the line for adding a photo or a file (2), then the photo. No photo on this device? Press **I did it, next**.
 
       Write your question and press the button with the arrow. For example:
 
@@ -150,7 +150,7 @@ steps:
     text: |
       On a phone, first open the menu at the top left. Press your name, then **Settings** and **Personalization** (1).
 
-      Switch off **Saved memories** (2) and, lower down, **Allow ads personalization** (3). No **Personalization**? In the profile menu, **Privacy**: switch off both training switches.
+      Switch off **Saved memories** (2) and, lower down, **Allow ads personalization** (3). No **Personalization**? Press your name, then **Privacy**: switch off both training switches.
     image:
       src: media/shared/copilot/settings.svg
       alt: 'The settings of Copilot. 1 marks the section with a person sign. It has four switches, all on: 2 is the first one, 3 the last one.'
@@ -165,9 +165,9 @@ steps:
   - title: 'Practise: ask, then delete'
     kind: do
     text: |
-      Copilot has no temporary chat. Start a new chat: press the pencil (1) at the top of the menu. On a phone, open the menu first. Ask any question, such as “What can I cook with rice and two eggs?” Press the arrow (2).
+      Copilot has no temporary chat. Start a new chat. On a phone, open the menu first. Then press the pencil (1) at the top of the menu. Ask any question, such as “What can I cook with rice and two eggs?” Press the arrow (2).
 
-      Once you have the answer, delete this chat: that is step 8.
+      You delete this chat in step 8.
     image:
       src: media/shared/copilot/new-chat.svg
       alt: The Copilot page. 1 is the line with a pencil at the top of the side menu, circled. 2 is the round button with an arrow at the right end of the text field, circled; a question is typed in the field.

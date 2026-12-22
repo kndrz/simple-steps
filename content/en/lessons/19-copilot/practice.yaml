@@ -141,7 +141,7 @@ check:
   - question: You told Copilot about your knee operation. You would rather it did not keep such details about you. What do you do?
     image:
       src: media/shared/copilot/settings.svg
-      alt: The settings of Copilot. The number 1 marks the section with a person sign. The number 2 marks two switches, still on and circled together.
+      alt: 'The settings of Copilot. 1 marks the section with a person sign. It has four switches, all on: 2 is the first one, 3 the last one.'
     answers:
       - text: Switch off its memory in the settings.
         right: true

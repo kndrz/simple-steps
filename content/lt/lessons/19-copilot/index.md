@@ -125,7 +125,7 @@ steps:
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
-      Balsui reikia būti prisijungus. Teksto laukelio dešinėje paspauskite balso mygtuką: mikrofoną arba garso bangas. Pirmą kartą naršyklė paklaus, ar leisti naudoti mikrofoną: leiskite.
+      Balsui reikia būti prisijungus. Teksto laukelio dešinėje paspauskite balso mygtuką: mikrofoną arba garso bangas. Naršyklė paklaus apie mikrofoną: leiskite. Mikrofono nėra? Spauskite **Padariau, toliau**.
 
       „Copilot“ pasisveikins. Kalbėkite, jis atsakys balsu. Norėdami baigti, paspauskite **X**.
     image:
@@ -137,7 +137,7 @@ steps:
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliuso ženklą (**+**) (1). Pasirinkite eilutę nuotraukai ar failui pridėti (2), tada nuotrauką.
+      Paspauskite pliuso ženklą (**+**) (1). Pasirinkite eilutę nuotraukai ar failui pridėti (2), tada nuotrauką. Įrenginyje nuotraukų nėra? Spauskite **Padariau, toliau**.
 
       Parašykite klausimą ir paspauskite mygtuką su rodykle. Pavyzdžiui:
 
@@ -152,7 +152,7 @@ steps:
     text: |
       Telefone pirma atverkite meniu viršuje kairėje. Paspauskite savo vardą, **Settings**, **Personalization** (1).
 
-      Išjunkite prisiminimus (**Saved memories**) (2) ir, žemiau, reklamos suasmeninimą (**Allow ads personalization**) (3). Nėra **Personalization**? Profilio meniu – **Privacy**: išjunkite abu mokymo jungiklius.
+      Išjunkite prisiminimus (**Saved memories**) (2) ir, žemiau, reklamos suasmeninimą (**Allow ads personalization**) (3). Nėra **Personalization**? Paspaudę vardą – **Privacy**: išjunkite abu mokymo jungiklius.
     image:
       src: media/shared/copilot/settings.svg
       alt: '„Copilot“ nustatymai. 1 – skyrius su žmogaus ženklu. Jame keturi jungikliai, visi įjungti: 2 – pirmasis, 3 – paskutinis.'
@@ -167,9 +167,9 @@ steps:
   - title: 'Pabandykite: paklauskite ir ištrinkite'
     kind: do
     text: |
-      Laikino pokalbio „Copilot“ neturi. Pradėkite naują pokalbį: paspauskite pieštuką (1) meniu viršuje. Telefone pirma atidarykite meniu. Paklauskite bet ko, pavyzdžiui: „Ką išvirti iš ryžių ir dviejų kiaušinių?“ Paspauskite rodyklę (2).
+      Laikino pokalbio „Copilot“ neturi. Pradėkite naują pokalbį: telefone pirma atidarykite meniu, tada paspauskite pieštuką (1) meniu viršuje. Paklauskite bet ko, pavyzdžiui: „Ką išvirti iš ryžių ir dviejų kiaušinių?“ Paspauskite rodyklę (2).
 
-      Gavę atsakymą, šį pokalbį ištrinkite: tai 8 žingsnis.
+      Šį pokalbį ištrinsite 8 žingsnyje.
     image:
       src: media/shared/copilot/new-chat.svg
       alt: „Copilot“ puslapis. 1 – apibrėžta eilutė su pieštuku šoninio meniu viršuje. 2 – apibrėžtas apvalus mygtukas su rodykle laukelio dešinėje; laukelyje parašytas klausimas.
