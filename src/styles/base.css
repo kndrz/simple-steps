@@ -503,6 +503,30 @@ main {
   main :is(.lesson-card, .topic, .short, .practice-level, .panel, .progress-list-short) {
     padding-inline: var(--s-2);
   }
+  /* Titles come close to the text's own size, as an app's titles do at its largest text sizes, so
+     a word of the title fits its line (look round 5: "Kompiuter|is," on home, "Pažengusi|ems" on a
+     level's page at 320px). A word longer than any line still breaks. A step's head keeps its own
+     fitting (player.css). */
+  main h1:not(.player *) {
+    font-size: var(--t-h3);
+  }
+  main :is(h2, h3):not(.player *) {
+    font-size: var(--t-read);
+  }
+  /* An intro line under a title stays under it in size too. */
+  main .lead:not(.player *) {
+    font-size: var(--t-body);
+  }
+}
+/* Narrower still (a 320px phone, text twice as big): a title a little above the text, a section's
+   or a card's name the text's size in bold, as an app's headline at its largest sizes. */
+@container (max-width: 9rem) {
+  main h1:not(.player *) {
+    font-size: var(--t-read);
+  }
+  main :is(h2, h3):not(.player *) {
+    font-size: var(--t-body);
+  }
 }
 
 /* ---- Email addresses (src/lib/email-copy.ts): the address, its Copy key, the line under it ---- */

@@ -885,3 +885,48 @@ test('text twice as big on a tablet or a small laptop: the menu is one row of th
     expect(spill, `${size.width} × ${size.height}: no tab's words spill out`).toBe(0);
   }
 });
+
+/** Words of these elements on view that stand on two lines (a word broken inside), as "tag: word". */
+async function brokenWords(page: Page, selector: string): Promise<string[]> {
+  return page.evaluate((sel) => {
+    const out: string[] = [];
+    for (const el of document.querySelectorAll<HTMLElement>(sel)) {
+      if (!el.checkVisibility()) continue;
+      const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let node = walk.nextNode(); node; node = walk.nextNode())
+        for (const word of (node.textContent ?? '').matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(node, word.index ?? 0);
+          range.setEnd(node, (word.index ?? 0) + word[0].length);
+          const tops = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)));
+          if (tops.size > 1) out.push(`${el.tagName.toLowerCase()}: "${word[0]}"`);
+        }
+    }
+    return [...new Set(out)];
+  }, selector);
+}
+
+test("text twice as big: a page's title keeps its words whole on a phone; at 768 to 1024px the names of lessons and levels too", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  // Look round 5: "Kompiuter|is," in home's title at 320px; "Pažengusi|ems", "Nufotografuo|kite"
+  // in two columns at 768 and 1024px. A word longer than any line may still break.
+  const paths = builtPages().filter((p) => /^(?:[a-z]{2}(?:-[a-z]+)?\/)?(?:lessons\/(?:topics\/)?|levels\/(?:[^/]+\/)?)?$/.test(p));
+  const sizes = [
+    { width: 320, height: 568, what: 'main h1' },
+    { width: 360, height: 740, what: 'main h1' },
+    { width: 768, height: 1024, what: 'main :is(h1, h2, h3, .link-list a, .lesson-card a)' },
+    { width: 1024, height: 768, what: 'main :is(h1, h2, h3, .link-list a, .lesson-card a)' },
+  ];
+  const wrong: string[] = [];
+  for (const { what, ...size } of sizes) {
+    await page.setViewportSize(size);
+    for (const path of paths) {
+      await page.goto(path);
+      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      for (const w of await brokenWords(page, what)) wrong.push(`/${path} at ${size.width}px: ${w}`);
+    }
+  }
+  expect(wrong).toEqual([]);
+});

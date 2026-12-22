@@ -543,6 +543,16 @@
     max-width: none;
   }
 }
+/* The columns follow the room in rem (a container query on main): with the text twice as big at
+   768 to 1024px the cards and home's levels stand in one column, as on a phone; two cut a name
+   inside its words ("Nufotografuo|kite", "Pažengusi|ems", look round 5). The usual text size never
+   gets here: two columns start at 35.3rem (a 768px screen). */
+@container (max-width: 34rem) {
+  .lesson-list:not(.level-list),
+  .topics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .lesson-card {
   position: relative;
   margin-bottom: var(--edge);
