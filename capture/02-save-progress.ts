@@ -51,8 +51,19 @@ export default async function capture(cap: Capture) {
     await page.waitForLoadState('networkidle');
   };
 
-  // Some progress first: lesson 0 opened and finished.
-  for (const step of ['1', '2', '3', 'done']) await open(cap.pageUrl('lessons', '00-how-to-use', step));
+  // Some progress first: lesson 0 finished as a learner finishes it, every task ticked "I did it" (a step
+  // that asks for the device: its first answer), then its end page. Reaching the end alone is not Done.
+  for (let n = 1; n < 40; n++) {
+    const res = await page.goto(cap.pageUrl('lessons', '00-how-to-use', String(n)));
+    if (!res || res.status() === 404) break;
+    await page.waitForLoadState('networkidle');
+    const device = page.locator('[data-device-choices] a:visible').first();
+    const href = (await device.count()) ? await device.getAttribute('href') : null;
+    if (href) await open(new URL(href, page.url()).href);
+    const tick = page.locator('#did-it');
+    if (await tick.count()) await tick.check();
+  }
+  await open(cap.pageUrl('lessons', '00-how-to-use', 'done'));
 
   // 1. Progress is kept on this device: the lesson you finished says Done.
   await open(cap.pageUrl('lessons'));
@@ -61,6 +72,10 @@ export default async function capture(cap: Capture) {
 
   // 2. "My progress" from the step's own text: a link that opens it in a new tab (tab:progress), the lesson stays.
   await open(cap.pageUrl('lessons', '02-save-progress', '2'));
+  // Without the step's own picture: a shot of it would show the previous shot of itself, old words and all.
+  await page.locator('.step-figure').evaluateAll((figures) => {
+    for (const figure of figures) figure.remove();
+  });
   await cap.shot(page, '2', [{ target: page.locator('.player-body a[target="_blank"]').first(), arrow: 'bottom' }]);
 
   // 3. On "My progress": save with your email.
