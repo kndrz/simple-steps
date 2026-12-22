@@ -243,7 +243,8 @@ test('two tabs: after "Delete my progress" in one, the other shows the truth and
   await other.getByRole('button', { name: t('progress.deleteDeviceYes') }).click();
   await expect(other.getByRole('status')).toHaveText(t('progress.deletedDevice'));
   // The older tab loads again by itself (the browser tells it about the change).
-  await expect.poll(() => page.evaluate(() => 'notReloaded' in window)).toBe(false);
+  // A check that runs while the page loads again throws (its old page is gone): poll again.
+  await expect.poll(() => page.evaluate(() => 'notReloaded' in window).catch(() => true)).toBe(false);
   await page.waitForLoadState('load');
   expect(await deviceProgress(page)).toEqual({}); // loaded again by itself: it recorded nothing
   await page.getByRole('checkbox', { name: t('player.didIt') }).check();
