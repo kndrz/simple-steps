@@ -21,7 +21,9 @@
  * holds every device's words, shows the words for any device and lets src/scripts/open-link.ts
  * show the browser's own instead. No HTML is made in the browser: it only shows and hides these
  * spans. The key's own drawing ({icon}) stands in the words (src/components/TabsIcon.astro), the
- * site's name for {site}.
+ * site's name for {site}. A computer's words read on a phone or tablet (a lesson for computers
+ * only) start "on the computer," (outside review of clarity round 4: lessons 20 and 21 told a phone
+ * to press a tab at the top of the window).
  */
 import ReopenLink from './ReopenLink.astro';
 import TabsIcon from './TabsIcon.astro';
@@ -78,6 +80,8 @@ const words = (f: 'any' | BackWay) => {
 >
   {lead && <span class="way-back-lead">{lead} </span>}
   <strong>{t(`wayBack.${kind}.${short ? 'short' : 'label'}`, { site })}</strong>{' '}
+  {/* A computer's words read on a phone (a lesson for computers only): "on the computer," first, shown by src/scripts/open-link.ts. */}
+  {family === 'computer' && !short && <span data-way-elsewhere hidden>{t('wayBack.onComputer')} </span>}
   {
     shown.map((f) => {
       const w = words(f);
