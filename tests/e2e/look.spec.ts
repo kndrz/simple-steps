@@ -671,3 +671,62 @@ test('Try it: a key row of a drawn settings list is outlined, not filled', async
     expect(k.edge, 'its own edge').toBeGreaterThanOrEqual(2);
   }
 });
+
+/**
+ * Try it on phones in every language (look round 4, the outside review of round 3): as the step
+ * opens (the come-back card closed), what the first task asks to press is whole above Back / Next:
+ * the part of the screen (one of them), our field and its Enter key, or the right answer. Beside
+ * the five phones of tests/e2e/fold.spec.ts, the sizes reviewers use.
+ */
+test('Try it on phones from 320 to 412px, every language: what the first task asks to press is above Back / Next', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const paths = tryItSteps();
+  test.setTimeout(60_000 + paths.length * 4 * 3_000);
+  await page.addInitScript(() => {
+    for (const key of Object.keys(localStorage)) if (key.endsWith(':come-back:v1')) localStorage.removeItem(key);
+  });
+  const wrong: string[] = [];
+  for (const size of [
+    { width: 320, height: 568 },
+    { width: 360, height: 740 },
+    { width: 390, height: 844 },
+    { width: 412, height: 839 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const path of paths) {
+      await page.goto(path);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      });
+      const close = page.locator('[data-come-back-close]');
+      if (await close.isVisible()) await close.click();
+      const miss = await page.evaluate(() => {
+        type Task = { do: string; target: string | string[] };
+        const task = (JSON.parse(document.querySelector('[data-try-data]')!.textContent ?? '{}').tasks as Task[])[0]!;
+        const keys = Math.min(document.querySelector('.player-nav')!.getBoundingClientRect().top, window.innerHeight);
+        const shown = (el: Element) =>
+          el.getClientRects().length > 0 && !el.closest('[hidden]') && el.checkVisibility({ opacityProperty: true });
+        const of = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].filter(shown);
+        const parts =
+          task.do === 'tap'
+            ? [task.target].flat().flatMap((id) => of(`[data-try-screen] [data-part="${CSS.escape(id)}"]`))
+            : task.do === 'type'
+              ? of('form[data-try-type] :is(input, button)')
+              : of('[data-try-options]:not([hidden]) [data-right]');
+        const whole = (el: HTMLElement) => {
+          const r = el.getBoundingClientRect();
+          return r.top >= -0.5 && r.bottom <= keys + 0.5;
+        };
+        const ok = task.do === 'type' ? parts.length > 0 && parts.every(whole) : parts.some(whole);
+        return ok
+          ? ''
+          : `${task.do} ${[task.target].flat().join(' or ')} at ${parts.map((el) => Math.round(el.getBoundingClientRect().top)).join(', ') || 'nowhere'} (keys at ${Math.round(keys)})`;
+      });
+      if (miss) wrong.push(`/${path} at ${size.width} × ${size.height}: ${miss}`);
+    }
+  }
+  expect(wrong).toEqual([]);
+});
