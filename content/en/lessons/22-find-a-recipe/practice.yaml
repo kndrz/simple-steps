@@ -64,6 +64,31 @@ try:
         right: The recipe opens.
         again: Press the title of a recipe in the list of results.
         hint: The first result says Sponsored. Press one of the two below it.
+      # Asked instead when this task comes back after a miss: the same skill, the ad in another place.
+      variant:
+        target: [chicken, vegetable]
+        ask: Open a recipe. Skip the ad.
+        wrong:
+          bowls: That one says **Sponsored**. An ad can stand anywhere in the list, not only first. Pick a recipe.
+        feedback:
+          right: The recipe opens.
+          again: Press the title of a recipe in the list of results.
+          hint: The second result says Sponsored. Press the first or the last one.
+        words:
+          results:
+            - id: chicken
+              title: Chicken soup for a cold day
+              address: kitchen.example/chicken-soup
+              line: Ready in 1 hour, 8 steps.
+            - id: bowls
+              ad: Sponsored
+              title: Soup bowls, 3 for the price of 2
+              address: shop.example
+              line: Order today, at your door tomorrow.
+            - id: vegetable
+              title: Easy vegetable soup
+              address: recipes.example/vegetable-soup
+              line: Ready in 30 minutes, 6 steps.
   done:
     text: 'You found a recipe and skipped the ad. Next, each part on its own, then a real search.'
     show: page
@@ -101,3 +126,7 @@ check:
         why: The list of results is still there. On a computer, press ←; on an iPhone, ‹ at the bottom left. On an Android phone, swipe in from the left or right edge.
       - text: Close the browser.
         why: No need. Going back one page is enough.
+
+# "Try it on your own" (docs/LESSONS.md, "Try it"): the same kind of task with another example, done
+# without the steps. Shown on the end page and the printed lesson; no tick, nothing stored.
+own: Find the opening hours of a shop near you. Skip the ads on the way.

@@ -682,6 +682,11 @@
 .try-ask p {
   margin: 0;
 }
+/* Over a task that comes back (try-it.ts): why it is here, quieter than the task, as the count is. */
+.try-ask .try-back {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
 .try-type {
   display: flex;
   flex-wrap: wrap;

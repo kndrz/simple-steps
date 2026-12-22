@@ -3,7 +3,8 @@
  * The whole lesson on one page, for paper: a helper can print it, and the learner ticks the
  * boxes with a pen. Reached from "Stuck?" in the player. Kept out of search engines.
  * For one device of a lesson with steps per device: that device's steps, numbered 1, 2, 3 … as
- * the player counts them.
+ * the player counts them. A lesson with a task on your own (practice.yaml › own:) ends with it, as
+ * its end page does: no box to tick.
  */
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
@@ -12,7 +13,7 @@ import Base from '../layouts/Base.astro';
 import ExplainBlock from './ExplainBlock.astro';
 import Note from './Note.astro';
 import ShortVersion from './ShortVersion.astro';
-import { fill, renderInline, renderMarkdown, type LocalizedLesson } from '../lib/content';
+import { fill, practiceFor, renderInline, renderMarkdown, type LocalizedLesson } from '../lib/content';
 import { imageSize } from '../lib/image-size';
 import { makeT } from '../lib/i18n';
 import { absolute, asset, localeHref } from '../lib/urls';
@@ -31,6 +32,8 @@ const src = lesson.source;
 const f = (s: string) => fill(s, lesson.lang, src);
 const labelLang = lesson.fallback ? lang : undefined;
 const lessonHref = localeHref(lang, 'lessons', lesson.slug, ...(device ? [device] : []));
+/** "Try it on your own" (decision 010): the same kind of task with another example. */
+const own = (await practiceFor(lesson))?.own;
 const steps = list.flatMap((n) => {
   const step = lesson.data.steps[n - 1];
   return step ? [step] : [];
@@ -110,6 +113,14 @@ const steps = list.flatMap((n) => {
       ))
     }
   </ol>
+  {
+    own && (
+      <section class="print-own" aria-labelledby="own-title" data-own>
+        <h2 id="own-title" lang={labelLang}>{t('player.ownTitle')}</h2>
+        <p class="measure" set:html={renderInline(own, lesson.lang, src)} />
+      </section>
+    )
+  }
 </Base>
 <script>
   const button = document.querySelector<HTMLButtonElement>('[data-print]');

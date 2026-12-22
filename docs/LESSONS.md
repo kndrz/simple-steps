@@ -744,7 +744,8 @@ steps:
 A lesson can let the learner practise on a screen of our own before they do it for real, and
 every lesson asks two or three questions at the end ([decision 010](decisions/DECISIONS.md#010-the-teaching-loop-not-the-retention-game)).
 Both live in a file next to the lesson, `content/<lang>/lessons/<id>/practice.yaml` (a lesson
-may have `check:` without `try:`); the lesson's own file does not change. `npm run new-lesson`
+may have `check:` without `try:`), with one optional task to do on your own after the lesson
+(`own:`); the lesson's own file does not change. `npm run new-lesson`
 writes the file with two questions to fill in.
 
 <img src="screenshots/try-it-phone-light.png" alt="A phone with a look-alike search page under a step: results, the first one labelled as an ad; under the screen the answer after pressing the ad: Not there yet, this one is marked as paid for, pick a result below." width="260"> <img src="screenshots/try-it-check-phone-light.png" alt="A phone with Check yourself: a question with a drawing of search results, the right answer open with Right and why, and a wrong one." width="260">
@@ -795,6 +796,15 @@ try:
       ask: Open a recipe. Skip the ad.
       wrong: { pots: That one says **Sponsored**. Pick a result below it. }
       feedback: { right: …, again: …, hint: … }
+      variant:                  # optional: asked instead when this task comes back after a miss
+        target: [vegetable]     # the same kind of task (no do:), its own target, ask and feedback
+        ask: Open a recipe. Skip the ad.
+        wrong: { bowls: That one says **Sponsored**. An ad can stand anywhere in the list. }
+        feedback: { right: …, again: …, hint: … }
+        words:                  # optional: the screen's words it changes (each key replaces the screen's own)
+          results:
+            - { id: vegetable, title: Easy vegetable soup, address: recipes.example/vegetable-soup }
+            - { id: bowls, ad: Sponsored, title: Soup bowls at half price, address: shop.example }
   done: { text: 'You found a recipe and skipped the ad. Now do it for real: in your own browser, find a recipe you would like to cook.', show: page }
 
 check:                          # "Check yourself": 2 or 3 questions
@@ -808,6 +818,8 @@ check:                          # "Check yourself": 2 or 3 questions
         why: Ads say **Sponsored** or **Ad**. They want to sell you something.   # every answer has one
       - text: It is the best recipe.
         why: The first place of an ad is bought, not earned.
+
+own: Find the opening hours of a shop near you. Skip the ads on the way.   # optional: on the end page
 ```
 
 The screens, their parts (what a task may name besides the ids in `words:`) and their states:
@@ -855,6 +867,24 @@ fix (`I am comign`).
   `hint:` nearly gives the answer. A part that is a typical mistake (an ad, a look-alike key) gets
   words of its own under `wrong:`. The site puts "Right." before `right:` and "Not there yet."
   before `again:`, so neither starts with those words.
+- **A missed task comes back once** ([decision 010](decisions/DECISIONS.md#010-the-teaching-loop-not-the-retention-game)).
+  A task the learner answered wrong, asked the hint for, or let go of too soon (`hold: true`), returns once after the last task, in
+  the order missed, on the screen as it was when it was first asked (`src/lib/practice-run.ts`).
+  Over it, "Once more: 1 of 2" instead of "Task 3 of 3", and one plain line why ("This task comes
+  back once, so it sticks."), never how many were missed. Missed again, it does not come back a
+  third time. "Practice finished." and the Open key come after it; a task right the first time
+  never returns. Remembered only while the page is open: a reload starts the practice clean, and
+  Next never waits for it.
+- **A variant: the same skill on another example** (`variant:`, optional). Asked instead of the
+  task when it comes back: retrieval on a new example is what carries over to the learner's own
+  screen. The same kind of task as its own (no `do:`), with its own `ask`, `target` (or `accept`,
+  or `options`), `show`, `wrong` and `feedback`, checked by the same rules; `words:` changes words
+  of the screen while it is asked (the ad in another place: `results:`), each key given replacing
+  the screen's own. Every language has the same variants with the same ids. Not required anywhere:
+  it doubles the words to translate. Lessons 4 and 22 have one.
+- **Recognise or press first, type later.** The first task of a practice is not typing (a hint):
+  pressing the field or picking an answer is the easier first win. After that the real screen's
+  order wins (lesson 22: press, type, press).
 - **No links** in a practice text (it never leads anywhere), plain short sentences like the steps.
 - **Check yourself on every lesson.** Two or three questions on the lesson's main point (its
   `teaches:` skills), in the steps' own words; at least one is a situation ("A message says your
@@ -885,7 +915,16 @@ fix (`I am comign`).
   apart from the words (rule `structure`). An item (a link, a result, an app, a row, an answer)
   takes only its own keys: in a one-line item a comma ends the text, so
   `{ text: Yes, the card, right: true }` is refused; quote the text or write the item over several
-  lines.
+  lines. A `variant:` is checked like a task on its own screen (its words with the screen's), and
+  every language has the same variants and `own:` (rule `structure`).
+- **One task on your own** (`own:`, optional; [decision 010](decisions/DECISIONS.md#010-the-teaching-loop-not-the-retention-game)):
+  the same kind of task with another example, done without the steps ("Find the opening hours of
+  a shop near you."). One or two short sentences, inside a step's letter budget, no links, never
+  "type the address" (rule `open`); something safe to do alone (lesson 4: look at a message you
+  already have and find its signs, never "reply to it"). The end page shows it after the next
+  lesson's key under "Try it on your own", and the printed lesson ends with it. No tick, no key,
+  nothing stored. A lesson may have `own:` without `try:`; every language has it, or none does.
+  Lessons 1, 4, 5 and 22 have one.
 - **Not in v1:** a mock AI chat box and pressable spots over other companies' screenshots
   ([decisions](decisions/DECISIONS.md)).
 
@@ -1031,7 +1070,8 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a step to do that names a real web address without `open:`, or tells the learner to type into (or press) the address bar outside the Try it step; `open:` on a step that is not `do`, not a whole `https://` address, or a text that does not name the key, **Open gmail.com** (rule `open`, [same device](#doing-it-on-the-same-device)) | |
 | a number on a step picture that the text never says as "(n)" (or as a numbered list), a "(n)" in the text that is on no mark of the picture, or a drawing's numbers with a gap (1 and 3, no 2) ([numbers in pictures](#numbers-in-pictures)) | |
 | a Try it screen on a step that is not a `do` step; a `do` step before it in a `how-to` (or `understand`, or no recipe; an `app-tour` or `stay-safe` lesson may practise any of its `do` steps); `practiceFirst: true` without a Try it on step 1 ([recipes](#recipes)) | a place word ("at the top", "viršuje") next to the address bar, the tabs or **Back** in a step for every device, the short version or a Try it task (rule `position`) |
-| the end text of a Try it (`done:`) that does not name the web address its step names ([hand over](#try-it-and-check-yourself)) | |
+| the end text of a Try it (`done:`) that does not name the web address its step names ([hand over](#try-it-and-check-yourself)) | a Try it whose first task asks to type (recognise or press first, [Try it](#try-it-and-check-yourself)) |
+| a `variant:` that breaks the rules of a task (a part the screen lacks, not on view where it is asked, an ad on view without `wrong:` words, a link), or whose `words:` are not the screen's own; `own:` with a link, or over a step's letter budget with `meta.textBudgetStrict: "true"` (rule `practice`, `text-budget`) | `own:` of more than two sentences, or over a step's letter budget (while the budget is a hint) |
 | a Try it that names in bold, in a task it presses or in its end text, a label its step does not say (a how-to: its step or the steps after it); in an `app-tour` or `stay-safe` lesson, a task that presses a key in bold that a later step teaches (**Add to Chrome** before the reviews) ([practise what the step taught](#try-it-and-check-yourself)) | |
 | `explain:` without `alt`, with fewer than 2 or more than 4 `lines`, or with a picture that is not an SVG in `media/shared/` | a line of an explanation over 20 words, its alt text over 200 characters |
 | `explain:` that the default language has and a translation lacks (or the other way round), or with another drawing | |

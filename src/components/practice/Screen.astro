@@ -1,0 +1,29 @@
+---
+/**
+ * One look-alike screen of a "Try it", by its kind (src/components/TryIt.astro): the screen of the
+ * practice, and the screen of a task's variant that changes some of its words (`variant: words:`,
+ * drawn apart and shown only while that variant is asked).
+ */
+import AppStoreScreen from './AppStoreScreen.astro';
+import BrowserScreen from './BrowserScreen.astro';
+import MessagesScreen from './MessagesScreen.astro';
+import PhoneHomeScreen from './PhoneHomeScreen.astro';
+import SearchScreen from './SearchScreen.astro';
+import SettingsScreen from './SettingsScreen.astro';
+import type { makeT } from '../../lib/i18n';
+import type { TryIt } from '../../lib/practice';
+
+interface Props {
+  tryIt: TryIt;
+  t: ReturnType<typeof makeT>;
+  w: (text: string) => string;
+  labelLang?: string;
+}
+const { tryIt, t, w, labelLang } = Astro.props;
+---
+{tryIt.screen === 'browser' && <BrowserScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
+{tryIt.screen === 'search' && <SearchScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
+{tryIt.screen === 'app-store' && <AppStoreScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
+{tryIt.screen === 'phone-home' && <PhoneHomeScreen tryIt={tryIt} w={w} />}
+{tryIt.screen === 'settings' && <SettingsScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
+{tryIt.screen === 'messages' && <MessagesScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}

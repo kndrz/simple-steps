@@ -897,6 +897,11 @@ main[data-state="end"] .done-badge {
   margin-top: 0.2em;
   color: var(--done);
 }
+/* "Try it on your own" under it: the same heading, one plain line (no tick: nothing to tick off). */
+.done .own-task {
+  margin: 0;
+  font-size: var(--t-read);
+}
 .done .card-link {
   margin: 0 0 var(--s-4);
 }

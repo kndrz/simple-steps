@@ -4,6 +4,7 @@
  * nothing is stored, counted or sent, and without JavaScript the steps stay as they are.
  * The screens of the real lessons; tests/e2e-devices/practice.spec.ts covers the other screens.
  */
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { isAddress } from '../../src/lib/practice-match';
@@ -11,6 +12,7 @@ import { langOf, scrollsSideways, t as tDefault, tIn } from './helpers';
 import {
   cutOff,
   doFirst,
+  doReturns,
   doRight,
   feedback,
   feedbackText,
@@ -25,9 +27,11 @@ import {
   taskOffView,
   smallTargets,
   storage,
+  taskNow,
   tasksOf,
   tryBlock,
   wrongParts,
+  type TaskData,
 } from './practice-helpers';
 
 const { tries, checks } = practicePages();
@@ -56,6 +60,12 @@ async function axe(page: Page) {
 async function axeInView(page: Page) {
   await tryBlock(page).evaluate((el) => el.scrollIntoView({ block: 'start' }));
   return axe(page);
+}
+
+/** Per task of the screen on this page: its variant (data-try-data › variants), or null. */
+async function variantsOf(page: Page): Promise<(TaskData | null)[]> {
+  const raw = await page.locator('[data-try-data]').textContent();
+  return (JSON.parse(raw ?? '{}').variants ?? []) as (TaskData | null)[];
 }
 
 /** UI strings of the default language: the tests outside the walk of every Try it page. */
@@ -247,8 +257,11 @@ for (const path of tries) {
       await ready(page);
       const tasks = await tasksOf(page);
       const enter = page.locator('form[data-try-type] button[type="submit"]');
+      /** Tasks answered wrong first: each comes back once after the last one, in this order. */
+      const missed: number[] = [];
       for (const [i, task] of tasks.entries()) {
         const said = async (key: string) => expect.poll(() => feedbackText(page), `task ${i + 1}: ${key}`).toBe(await says(page, key));
+        if (task.do !== 'tap' || task.hold || task.wrong.length || (await wrongParts(page, task)).length) missed.push(i);
         if (task.do === 'tap') {
           // Each part with words of its own (an ad, a look-alike), then one without: "where to look".
           for (const id of task.wrong) {
@@ -282,6 +295,15 @@ for (const path of tries) {
         await expect(feedback(page), `task ${i + 1}: right`).toContainText(await says(page, `right-${i}`));
         expect(await scrollsSideways(page), `task ${i + 1}`).toBe(false);
       }
+      // Each task answered wrong comes back once, in that order, "Once more: 1 of 2"; then the end.
+      const variants = await variantsOf(page);
+      for (const [n, i] of missed.entries()) {
+        const now = await taskNow(page);
+        expect(now?.key, `coming back ${n + 1}`).toBe(variants[i] ? `v${i}` : `${i}`);
+        await expect(page.locator('[data-try-count]')).toHaveText(t('practice.onceMore', { n: n + 1, total: missed.length }));
+        await doRight(page, now!.task);
+        expect(await scrollsSideways(page), `task ${i + 1} coming back`).toBe(false);
+      }
       await expect(feedback(page)).toContainText(await says(page, 'done'));
     });
 
@@ -300,6 +322,7 @@ for (const path of tries) {
         await page.getByRole('button', { name: t('practice.hint') }).click();
       }
       await doFirst(page, tasks.slice(Math.max(tap, 0)), tasks.length);
+      await doReturns(page);
       await page.getByRole('button', { name: t('practice.restart') }).click();
       expect(requests).toEqual([]);
       expect(await storage(page)).toEqual(before);
@@ -327,6 +350,7 @@ for (const path of tries) {
           expect(await axe(page), 'after the hint, where the page stands').toEqual([]);
         }
         await doFirst(page, tasks.slice(Math.max(tap, 0)), tasks.length);
+        await doReturns(page);
         await expect(page.getByRole('button', { name: t('practice.restart') })).toBeVisible();
         // Where the script leaves the page: the key in focus scrolled clear of Back / Next.
         expect(await axe(page), 'at the end, where the page stands').toEqual([]);
@@ -377,6 +401,159 @@ for (const path of tries) {
   });
 }
 
+/**
+ * A missed task comes back once (decision 010; src/lib/practice-run.ts): on the pages whose screen
+ * has a task with a `variant:` (lessons 4 and 22), in every language. The walk of every page above
+ * already sees each task answered wrong come back once, in order.
+ */
+const withVariant = tries.filter((p) => {
+  const json = readFileSync(`dist/${p}index.html`, 'utf8').match(
+    /<script type="application\/json" data-try-data>([\s\S]*?)<\/script>/,
+  )?.[1];
+  return ((json ? JSON.parse(json).variants : []) as unknown[]).some(Boolean);
+});
+
+/** Move the focus with Tab (then Shift+Tab) until `target` has it, as a keyboard user does. */
+async function tabTo(page: Page, target: ReturnType<Page['locator']>, what: string) {
+  for (const key of ['Tab', 'Shift+Tab']) {
+    for (let n = 0; n < 60; n++) {
+      if (await target.evaluate((el) => el === document.activeElement)) return;
+      await page.keyboard.press(key);
+    }
+  }
+  expect(await target.evaluate((el) => el === document.activeElement), `${what}: reached by Tab`).toBe(true);
+}
+
+/** Do the task asked now right with the keyboard only: Tab to the part or the answer and Enter, or type and Enter. */
+async function byKeyboard(page: Page, task: TaskData, key: string) {
+  if (task.do === 'type') {
+    await tabTo(page, input(page), `task ${key}`);
+    for (const _ of task.start ?? '') await page.keyboard.press('Backspace');
+    await page.keyboard.type(task.accept[0]!);
+  } else {
+    const wanted = task.do === 'tap' ? part(page, task.target[0]!) : page.locator('[data-try-options]:visible [data-right]').first();
+    await tabTo(page, wanted, `task ${key}`);
+  }
+  await page.keyboard.press('Enter');
+  await expect(feedback(page)).toContainText(await says(page, `right-${key}`));
+}
+
+/** With a finger: a wrong part or answer (one with words of its own first), then the words that say where to look. */
+async function tapWrong(page: Page, task: TaskData, key: string) {
+  if (task.do === 'choose') {
+    await page.locator('[data-try-options]:visible [data-option]:not([data-right])').first().tap();
+    return expect.poll(() => feedbackText(page)).toBe(await says(page, `again-${key}`));
+  }
+  const id = task.wrong[0] ?? (await wrongParts(page, task))[0]!;
+  await part(page, id).tap();
+  await expect.poll(() => feedbackText(page)).toBe(await says(page, task.wrong.includes(id) ? `wrong-${key}-${id}` : `again-${key}`));
+}
+
+/** With a finger: the right part or answer (typing: the words, then the Enter key under the screen). */
+async function tapRight(page: Page, task: TaskData) {
+  if (task.do === 'tap') await part(page, task.target[0]!).tap();
+  else if (task.do === 'choose') await page.locator('[data-try-options]:visible [data-right]').first().tap();
+  else {
+    await input(page).fill(task.accept[0]!);
+    await page.locator('form[data-try-type] button[type="submit"]').tap();
+  }
+}
+
+for (const path of withVariant) {
+  const t = tIn(langOf(path));
+  test.describe(`/${path}: a missed task comes back once`, () => {
+    test('keyboard only: the hint, then right; after the last task it comes back as its variant, under one line, then "Practice finished."', async ({
+      page,
+    }, info) => {
+      if (info.project.name === 'phone') await page.setViewportSize({ width: 360, height: 780 });
+      await page.goto(path);
+      await ready(page);
+      const tasks = await tasksOf(page);
+      const i = (await variantsOf(page)).findIndex(Boolean);
+      await page.locator('[data-try-ask]').focus();
+      for (const [n, task] of tasks.entries()) {
+        if (n === i) {
+          await tabTo(page, page.getByRole('button', { name: t('practice.hint') }), 'the hint');
+          await page.keyboard.press('Enter');
+          expect(await feedbackText(page)).toBe(await says(page, `hint-${n}`));
+        }
+        await byKeyboard(page, task, `${n}`);
+      }
+      // Not finished: the task comes back, as its variant, with its own count and one line why.
+      await expect(feedback(page)).not.toContainText(await says(page, 'done'));
+      const now = await taskNow(page);
+      expect(now?.key).toBe(`v${i}`);
+      await expect(page.locator('[data-try-count]')).toHaveText(t('practice.onceMore', { n: 1, total: 1 }));
+      await expect(page.locator('[data-try-ask] .try-back')).toHaveText(t('practice.comesBackOther'));
+      await expect(page.locator('[data-try-ask]')).toContainText(await says(page, `ask-v${i}`));
+      // The hint is one press away and rings nothing by itself; the Open key waits for the end.
+      await expect(page.getByRole('button', { name: t('practice.hint') })).toBeVisible();
+      await expect(page.locator('[data-try-screen] .is-hinted')).toHaveCount(0);
+      await expect(page.locator('[data-try-open]')).toBeHidden();
+      expect(await axe(page), 'a task coming back').toEqual([]);
+      await byKeyboard(page, now!.task, `v${i}`);
+      await expect(feedback(page)).toContainText(await says(page, 'done'));
+      const open = page.locator('[data-try-open] [data-open]');
+      await expect((await open.count()) ? open : page.getByRole('button', { name: t('practice.restart') })).toBeFocused();
+    });
+
+    test('a finger at 360px: a wrong answer, then right: it comes back after the last task; wrong again, never a third time', async ({
+      page,
+    }, info) => {
+      test.skip(info.project.name !== 'phone', 'a phone, pressed with a finger');
+      await page.setViewportSize({ width: 360, height: 780 });
+      await page.goto(path);
+      await ready(page);
+      const tasks = await tasksOf(page);
+      const variants = await variantsOf(page);
+      const i = variants.findIndex(Boolean);
+      for (const [n, task] of tasks.entries()) {
+        if (n === i) await tapWrong(page, task, `${n}`);
+        await tapRight(page, task);
+        await expect(feedback(page), `task ${n + 1}: right`).toContainText(await says(page, `right-${n}`));
+      }
+      const now = await taskNow(page);
+      expect(now?.key).toBe(`v${i}`);
+      await expect(page.locator('[data-try-count]')).toHaveText(t('practice.onceMore', { n: 1, total: 1 }));
+      // A variant that changes the screen's words has a screen of its own: the first one is hidden.
+      if ((variants[i] as TaskData & { screen?: boolean }).screen) {
+        await expect(page.locator(`[data-try-variant="${i}"]`)).toBeVisible();
+        await expect(page.locator('[data-try-screen] > :not([data-try-variant])')).toBeHidden();
+      }
+      expect(await scrollsSideways(page)).toBe(false);
+      await tapWrong(page, now!.task, `v${i}`);
+      // Another right part than the first go's (another recipe): the end shows that one, not the first pick.
+      const other = now!.task.do === 'tap' ? now!.task.target.find((id) => id !== tasks[i]!.target[0]) : undefined;
+      if (other) await part(page, other).tap();
+      else await tapRight(page, now!.task);
+      await expect(feedback(page)).toContainText(await says(page, 'done'));
+      expect(await taskNow(page)).toBeUndefined();
+      await expect(page.locator('[data-try-screen] > :not([data-try-variant])')).toBeVisible();
+      const opened = page.locator(`[data-try-screen] > :not([data-try-variant]) [data-try-item="${other}"]`);
+      if (other && (await opened.count())) {
+        await expect(opened.first(), 'the recipe opened the second time').toBeVisible();
+        await expect(
+          page.locator(`[data-try-screen] > :not([data-try-variant]) [data-try-item="${tasks[i]!.target[0]}"]`).first(),
+        ).toBeHidden();
+      }
+    });
+
+    test('all right: "Practice finished." at once; a reload forgets the hint pressed before it', async ({ page }) => {
+      await page.goto(path);
+      await ready(page);
+      const tasks = await tasksOf(page);
+      await page.getByRole('button', { name: t('practice.hint') }).click();
+      await page.reload();
+      await ready(page);
+      await expect(page.locator('[data-try-count]')).toHaveText(t('practice.taskOf', { n: 1, total: tasks.length }));
+      await doFirst(page, tasks, tasks.length);
+      await expect(feedback(page)).toContainText(await says(page, 'done'));
+      expect(await taskNow(page)).toBeUndefined();
+      await expect(page.locator('[data-try-ask] .try-back')).toHaveCount(0);
+    });
+  });
+}
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
@@ -386,6 +563,14 @@ test.describe('without JavaScript', () => {
     const note = page.locator('.try-noscript');
     await expect(note).toBeVisible();
     await expect(note).toHaveText(t('practice.noScript'));
+    await expect(page.locator('.player-nav a[rel="next"]')).toBeVisible();
+  });
+
+  test('a screen with a task that comes back as its variant: hidden too, the step works as before', async ({ page }) => {
+    test.skip(!withVariant.length, 'no screen here has a variant');
+    await page.goto(withVariant[0]!);
+    await expect(tryBlock(page)).toBeHidden();
+    await expect(page.locator('.try-noscript')).toBeVisible();
     await expect(page.locator('.player-nav a[rel="next"]')).toBeVisible();
   });
 

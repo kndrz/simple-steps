@@ -420,6 +420,14 @@ page is built that way (the browser's title too) and says "Lesson finished" once
 the ticks, so without JavaScript it never claims a finish. The last lesson says "This is the last
 lesson, for now.", never that every lesson is finished.
 
+**Try it on your own** (a lesson with `own:` in its practice.yaml, decision 010): one task of the
+same kind with another example, to do without the steps ("Find the opening hours of a shop near
+you."), under its own small heading in the look of "You can now:" and in reading size. It stands
+right after the next lesson's minutes and steps: above them it pushed the amber key under the fold
+of a 390 px phone (it took about 150px), and the next lesson stays the one thing to press. A plain
+line: no tick, no key, nothing stored. On a laptop it is in the right column, with what comes
+next. The printed lesson ends with it.
+
 **Lesson, first page** (`/lessons/<id>/`): the answer first. Above the title one small row says
 where it sits: its topic (a link to it in the list by topic) and "Level: Everyday" (a link to the
 level's page). Then **Start first**: one giant amber key, "Show me step by step" (or "Continue from
@@ -665,6 +673,17 @@ lightbulb for the hint), our own field with an **Enter** key for typing, two to 
 for a choice, and the plain key **Show me a hint**, which also rings the part with the marker
 (amber with an ink line, as on the drawings). At the end: "Practice finished." and **Practise
 again**.
+
+**A missed task comes back once** (decision 010): a task answered wrong, whose hint was opened, or
+whose part to hold was let go too soon, returns after the last one, in the order missed, before "Practice finished." and before the Open
+key moves under it. The count over it reads "Once more: 1 of 2" (lt "Dar kartą: 1 iš 2"), counting
+only the tasks that come back, and the task's words follow one plain line in the soft ink of the
+count: "This task comes back once, so it sticks." (with a `variant:`, "This task comes back once,
+with another example."). No blame and no number of mistakes. The screen is as it was when the task
+was first asked (the switch off again, the search box empty), or the variant's own screen when it
+changes the screen's words (lesson 22: the ad second in the list); the hint is one press away and
+rings nothing by itself. Missed again, it does not come back a third time. What the task done again
+changed stays at the end (the recipe opened the second time). Kept in memory only.
 
 What a task asks to press is whole on a phone's screen, above Back / Next, before the learner
 presses it, with nothing scrolled by hand (review 2026-12-20: at 360 × 740 lesson 1's **Create

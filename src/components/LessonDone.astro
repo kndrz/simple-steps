@@ -16,6 +16,10 @@
  * 2026-12-21 recheck: without JavaScript, and in the title, the page said finished at 0 of 5).
  * The last lesson says it is the last one for now, not that every lesson is finished.
  *
+ * A lesson with a task on your own (practice.yaml › own:) names it right after the next lesson's
+ * key: the same kind of task with another example, to do without the steps; a plain line under a
+ * small heading, no tick, nothing stored, shown whether or not the lesson is finished.
+ *
  * On a device's own end page (/lessons/<id>/<device>/done/) the stones are that device's steps,
  * and "Next lesson" keeps the device when the next lesson has steps of its own for it
  * (src/lib/progress/devices.ts › deviceForNext). The end page without a device stays for every
@@ -31,7 +35,7 @@ import RotateCcw from '@lucide/astro/icons/rotate-ccw';
 import Base from '../layouts/Base.astro';
 import Stones from './Stones.astro';
 import PageData from './PageData.astro';
-import { fill, lessonFacts, practiceFor, skillNamesFor, type LocalizedLesson } from '../lib/content';
+import { fill, lessonFacts, practiceFor, renderInline, skillNamesFor, type LocalizedLesson } from '../lib/content';
 import { makeT } from '../lib/i18n';
 import { deviceForNext, variantsOf } from '../lib/progress/devices';
 import { localeHref } from '../lib/urls';
@@ -54,7 +58,10 @@ const nextVariants = next ? variantsOf(next.data) : undefined;
 const nextCounts = nextDevice && nextVariants?.[nextDevice] ? [nextVariants[nextDevice].length] : [...new Set(Object.values(nextVariants ?? {}).map((l) => l.length))];
 const nextSteps = !next ? undefined : nextVariants ? (nextCounts.length === 1 ? nextCounts[0] : undefined) : next.data.steps.length;
 /** "Check yourself": a few questions on a page of their own, when practice.yaml has them. */
-const questions = (await practiceFor(lesson))?.check ?? [];
+const practice = await practiceFor(lesson);
+const questions = practice?.check ?? [];
+/** "Try it on your own": one more task of the same kind, done without the steps (decision 010). */
+const own = practice?.own;
 /** What the learner can do now: the names of the skills the lesson teaches (lessons:check wants at least one). */
 const skills = await skillNamesFor(lang);
 const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : []));
@@ -128,6 +135,16 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
           </div>
         ) : (
           <p>{t('player.lastLesson')}</p>
+        )
+      }
+      {
+        /* "Try it on your own": after the next lesson's key, which keeps its place on a phone's
+           first screen (above it, the task pushed the key under the fold of a 390px phone). */
+        own && (
+          <section class="can-now" aria-labelledby="own-title" data-own>
+            <h2 id="own-title">{t('player.ownTitle')}</h2>
+            <p class="own-task" lang={lesson.lang} set:html={renderInline(own, lesson.lang, lesson.source)} />
+          </section>
         )
       }
       <p class="lead">{t('player.lessonDoneText')}</p>

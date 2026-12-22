@@ -9,6 +9,7 @@ import { axe, scrollsSideways, t } from './helpers';
 import {
   cutOff,
   doFirst,
+  doReturns,
   doRight,
   feedback,
   feedbackText,
@@ -18,6 +19,7 @@ import {
   says,
   sharedNames,
   smallTargets,
+  taskNow,
   tasksOf,
 } from '../e2e/practice-helpers';
 
@@ -53,6 +55,8 @@ test('app-store: search, results with an ad, installing, Open, the app opened', 
 
   await expect(state(page, 'installed')).toBeVisible();
   await doRight(page, tasks[4]!);
+  // The two tasks answered wrong first come back once (src/lib/practice-run.ts), then the end.
+  expect(await doReturns(page)).toBe(2);
   await expect(state(page, 'opened')).toBeVisible();
   await expect(state(page, 'opened').locator('[data-try-item]:visible')).toHaveAttribute('data-try-item', 'weather');
   await expect(feedback(page)).toContainText(await says(page, 'done'));
@@ -69,6 +73,9 @@ test('phone-home: a grid of apps with their names; the one pressed opens', async
   await page.getByRole('button', { name: t('practice.hint') }).click();
   await expect(part(page, 'camera')).toHaveClass(/is-hinted/);
   await doRight(page, (await tasksOf(page))[0]!);
+  // Missed first (a wrong app, then the hint): the task comes back once on the grid, then the end.
+  await expect(state(page, 'home')).toBeVisible();
+  expect(await doReturns(page)).toBe(1);
   await expect(state(page, 'opened')).toBeVisible();
   await expect(state(page, 'opened').locator('[data-try-item]:visible')).toHaveAttribute('data-try-item', 'camera');
 });
@@ -114,7 +121,21 @@ test('settings: a page per state, Back, switches, a tick box and a key; Practise
   await expect(save).toHaveClass(/try-pill/);
   await expect(save.locator('svg')).toHaveCount(0);
   await doRight(page, tasks[3]!);
+
+  // The three tasks answered wrong first come back once, each on the screen as it was when it was
+  // first asked: the switch is off again for its own task, on once it is pressed.
+  expect((await taskNow(page))?.key).toBe('0');
+  await expect(state(page, 'main')).toBeVisible();
+  await doRight(page, tasks[0]!);
+  expect((await taskNow(page))?.key).toBe('1');
+  await expect(part(page, 'dark')).toHaveAttribute('data-switch', 'false');
+  await doRight(page, tasks[1]!);
+  await expect(part(page, 'dark')).toHaveAttribute('data-switch', 'true');
+  expect(await doReturns(page)).toBe(1);
   await expect(feedback(page)).toContainText(await says(page, 'done'));
+  // The end as the first go left it.
+  await expect(part(page, 'dark')).toHaveAttribute('data-switch', 'true');
+  await expect(part(page, 'clock')).toHaveAttribute('data-switch', 'false');
 
   await page.getByRole('button', { name: t('practice.restart') }).click();
   await expect(state(page, 'main')).toBeVisible();

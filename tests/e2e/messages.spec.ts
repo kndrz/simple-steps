@@ -1,14 +1,14 @@
 /**
  * The "messages" practice screen (src/components/practice/MessagesScreen.astro), in every language of
  * the site: a finger at 360px (a press and hold to copy and paste, a short tap that says to hold
- * longer, the press right after a hold), the keyboard alone (a mistake already in the box to fix),
+ * longer and brings the task back once, the press right after a hold), the keyboard alone (a mistake already in the box to fix),
  * and what the screen shows as it goes (typed words, the pasted message, the photo sent).
  * Found in the built pages, so a fork's own lessons with this screen are tested too.
  */
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { builtPages, scrollsSideways } from './helpers';
-import { cutOff, feedback, feedbackText, holdFinger, input, part, ready, says, type TaskData, tasksOf } from './practice-helpers';
+import { cutOff, feedback, feedbackText, holdFinger, input, part, ready, says, type TaskData, taskNow, tasksOf } from './practice-helpers';
 
 const pages = builtPages().filter(
   (p) => /(^|\/)lessons\/[^/]+\/\d+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('try-screen-messages'),
@@ -53,6 +53,14 @@ for (const path of pages) {
         await expect(feedback(page), `task ${i + 1}: right`).toContainText(await says(page, `right-${i}`));
         expect(await scrollsSideways(page), `task ${i + 1}`).toBe(false);
         expect(await cutOff(page), `task ${i + 1}`).toEqual([]);
+      }
+      // A short tap is a miss (holding is the skill): each such task comes back once, held this time.
+      for (const i of tasks.flatMap((task, i) => (task.do === 'tap' && task.hold ? [i] : []))) {
+        await expect(feedback(page)).not.toContainText(await says(page, 'done'));
+        const now = await taskNow(page);
+        expect(now?.key, `task ${i + 1} comes back`).toMatch(new RegExp(`^v?${i}$`));
+        await holdFinger(page, part(page, now!.task.target[0]!));
+        await expect(feedback(page), `task ${i + 1} again: right`).toContainText(await says(page, `right-${now!.key}`));
       }
       await expect(feedback(page)).toContainText(await says(page, 'done'));
       // A message copied and pasted: the box (or the message sent) holds its words.

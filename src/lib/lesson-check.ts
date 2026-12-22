@@ -18,7 +18,7 @@ import {
   stepForWay,
 } from './open-link.ts';
 import { aboutOtherApps, checkPicture, verdictMarks } from './picture-checks.ts';
-import { type Practice, traps } from './practice.ts';
+import { type Practice, type Task, traps, variantTry } from './practice.ts';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
 
 export type Level = 'error' | 'warning';
@@ -903,7 +903,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkOneWarning(lesson, add);
   const places = ctx.positionWords?.(lang);
   if (places) checkPositions(lesson, practice, places, add);
-  if (practice) checkPractice(lesson, practice, { media, text, add, goesOut, read: ctx.read });
+  if (practice) checkPractice(lesson, practice, { media, text, add, goesOut, read: ctx.read, budget });
   // Every lesson ends with a few questions (decision 010): retrieval practice is what makes it stay.
   if (!practice?.check?.length) {
     add(
@@ -1514,6 +1514,8 @@ interface Checks {
   goesOut(where: string, value: string | undefined): void;
   /** Text of a file under public/ (CheckContext.read). */
   read(publicPath: string): string | undefined;
+  /** The letters a step of this language shows in sight (rule text-budget), when the language sets it. */
+  budget?: TextBudget;
   add: Add;
 }
 
@@ -1526,7 +1528,7 @@ export const CHECK_QUESTIONS = { min: 2, max: 3 };
  * it, the words are as plain as the lesson's (and hold no links: a practice screen never leads
  * anywhere), and the pictures of the questions follow the rules of step pictures.
  */
-function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOut, read, add }: Checks) {
+function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOut, read, budget, add }: Checks) {
   const t = practice.try;
   if (t) {
     const host = lesson.steps[t.step - 1];
@@ -1546,14 +1548,17 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
       text(where, value, kind);
     };
     plain('practice › try › intro', t.intro, 'block');
-    for (const [where, value] of screenWords(t)) plain(`practice › try › words › ${where}`, value);
-    for (const [i, task] of t.tasks.entries()) {
-      const at = `practice › try › task ${i + 1}`;
+    const shown = screenWords(t);
+    for (const [where, value] of shown) plain(`practice › try › words › ${where}`, value);
+    const known = new Set(shown.map(([where, value]) => `${where}\n${value}`));
+    /** The words of a task (or of its variant) and the traps on view while it is asked. */
+    const taskWords = (task: Task | NonNullable<Task['variant']>, at: string, screen: NonNullable<Practice['try']>, n: number) => {
       plain(`${at} › ask`, task.ask, 'block');
       for (const key of ['right', 'again', 'hint', 'close'] as const) plain(`${at} › ${key}`, task.feedback[key], 'block');
-      if (task.do === 'tap') for (const [id, words] of Object.entries(task.wrong ?? {})) plain(`${at} › wrong › ${id}`, words, 'block');
+      const wrong = 'wrong' in task ? task.wrong : undefined;
+      for (const [id, words] of Object.entries(wrong ?? {})) plain(`${at} › wrong › ${id}`, words, 'block');
       // An ad or a look-alike of the target on view: the mistake a beginner makes, so it says what gave it away.
-      for (const trap of traps(t, i).filter((x) => task.do === 'tap' && !task.wrong?.[x.id])) {
+      for (const trap of traps(screen, n).filter((x) => !wrong?.[x.id])) {
         add(
           'error',
           'practice',
@@ -1561,9 +1566,31 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
           `"${trap.id}" is on view and ${trap.why === 'ad' ? 'marked as an ad' : 'looks like the target (the same icon)'}: a beginner presses it, so it needs words of its own, wrong: { ${trap.id}: … } (what gives it away and where to look instead; docs/LESSONS.md#try-it-and-check-yourself)`,
         );
       }
-      if (task.do === 'type') for (const a of task.accept) plain(`${at} › accept`, a);
-      if (task.do === 'type') plain(`${at} › start`, task.start || undefined);
-      if (task.do === 'choose') for (const o of task.options) plain(`${at} › options`, o.text);
+      if ('accept' in task) for (const a of task.accept) plain(`${at} › accept`, a);
+      if ('accept' in task) plain(`${at} › start`, task.start || undefined);
+      if ('options' in task) for (const o of task.options) plain(`${at} › options`, o.text);
+    };
+    for (const [i, task] of t.tasks.entries()) {
+      const at = `practice › try › task ${i + 1}`;
+      taskWords(task, at, t, i);
+      // A second example, asked when the task comes back (decision 010): checked as a task, on its
+      // own screen (the screen's words with the ones it changes).
+      const other = variantTry(t, i);
+      if (!task.variant || !other) continue;
+      taskWords(task.variant, `${at} › variant`, other, 0);
+      for (const [where, value] of screenWords(other)) {
+        if (!known.has(`${where}\n${value}`)) plain(`${at} › variant › words › ${where}`, value);
+      }
+    }
+    // Recognise or press first, type later (decision 010): typing is the hardest part for a
+    // beginner, so the first task of a practice is not typing. After it the real screen's order wins.
+    if (t.tasks[0]?.do === 'type') {
+      add(
+        'warning',
+        'practice',
+        'practice › try › task 1',
+        'the first task asks to type: let the learner recognise or press something first (press the field, pick an answer), then type (docs/LESSONS.md#try-it-and-check-yourself)',
+      );
     }
     plain('practice › try › done', t.done.text, 'block');
     goesOut('practice › try › done', t.done.text);
@@ -1639,6 +1666,35 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
       add('error', 'credit', `${at} › image`, "another company's screenshot needs a credit: line (trademark owner)");
     }
   }
+  if (practice.own) checkOwn(practice.own, { text, goesOut, budget, add });
+}
+
+/** Sentences a task on your own (`own:`) may have. */
+export const OWN_SENTENCES = 2;
+
+/**
+ * "Try it on your own" (`own:`, decision 010): one task of the same kind with another example,
+ * done without the steps. As short as a step's text (its letter budget), one or two sentences, no
+ * links (the learner does it on their own, from memory), and never "type the address" (rule open).
+ */
+function checkOwn(own: string, { text, goesOut, budget, add }: Pick<Checks, 'text' | 'goesOut' | 'budget' | 'add'>) {
+  const where = 'practice › own';
+  text(where, own, 'block');
+  goesOut(where, own);
+  if (linkTargets(own).length)
+    add('error', 'practice', where, 'no links in a task on your own: the learner finds the way without the lesson');
+  const n = sentences(own).length;
+  if (n > OWN_SENTENCES)
+    add('warning', 'practice', where, `${n} sentences: say the task in one or two (docs/LESSONS.md#try-it-and-check-yourself)`);
+  const letters = countLetters(own);
+  if (budget && letters > budget.letters) {
+    add(
+      budget.strict ? 'error' : 'warning',
+      'text-budget',
+      where,
+      `${letters} letters, over the ${budget.letters} a step of this language shows (meta.textBudget): one task, said in one or two short sentences (docs/LESSONS.md#less-to-read)`,
+    );
+  }
 }
 
 /**
@@ -1657,9 +1713,13 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
   const texts = (list: Lesson['steps']) => list.flatMap((s) => (s.kind === 'do' ? [s.text ?? '', s.tip ?? ''] : []));
   const words = texts(own).join('\n');
   const later = new Set(boldNames(texts(steps.slice(t.step - 1 + own.length))));
-  const names = new Map<string, string>();
-  if (t.screen === 'settings') for (const r of t.words.pages.flatMap((p) => p.rows)) names.set(r.id, r.name);
-  if (t.screen === 'browser') for (const l of t.words.pages.flatMap((p) => p.links)) names.set(l.id, l.text);
+  /** What a screen calls its rows and links, by id: the names a task presses. */
+  const namesOf = (screen: NonNullable<Practice['try']>) => {
+    const names = new Map<string, string>();
+    if (screen.screen === 'settings') for (const r of screen.words.pages.flatMap((p) => p.rows)) names.set(r.id, r.name);
+    if (screen.screen === 'browser') for (const l of screen.words.pages.flatMap((p) => p.links)) names.set(l.id, l.text);
+    return names;
+  };
   const odd = (where: string, name: string) =>
     add(
       'error',
@@ -1667,9 +1727,17 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
       where,
       `**${name}** is not in the words of step ${t.step}${own.length > 1 ? ' or the steps after it' : ''}: the practice names what the step names, in the step's own words (docs/LESSONS.md#try-it)`,
     );
-  for (const [i, task] of t.tasks.entries()) {
+  // Each task, and its variant on its own screen (the names of the variant's words).
+  const asks = t.tasks.flatMap((task, i) => {
+    const at = `practice › try › task ${i + 1}`;
+    const other = variantTry(t, i);
+    return [
+      { task, at: `${at} › ask`, names: namesOf(t) },
+      ...(other?.tasks[0] ? [{ task: other.tasks[0], at: `${at} › variant › ask`, names: namesOf(other) }] : []),
+    ];
+  });
+  for (const { task, at, names } of asks) {
     if (task.do !== 'tap') continue;
-    const at = `practice › try › task ${i + 1} › ask`;
     const pressed = [task.target].flat().map((id) => names.get(id));
     for (const bold of boldNames([task.ask])) {
       if (words.includes(bold)) continue;
@@ -1742,33 +1810,16 @@ export function practiceShape(practice: Practice | undefined): string {
   const parts: string[] = [];
   const t = practice.try;
   if (t) {
-    const items =
-      t.screen === 'browser'
-        ? t.words.pages.map((p) => `${p.id}(${p.links.map((l) => l.id).join(' ')})`)
-        : t.screen === 'settings'
-          ? t.words.pages.map(
-              (p) => `${p.id}(${p.rows.map((r) => `${r.id}${r.switch === undefined ? '' : r.switch ? ':on' : ':off'}`).join(' ')})`,
-            )
-          : t.screen === 'search'
-            ? t.words.results.map((r) => `${r.id}${r.ad ? ':ad' : ''}${r.page ? ':page' : ''}`)
-            : t.screen === 'messages'
-              ? [
-                  ...t.words.messages.map((m) => `${m.id}${m.mine ? ':mine' : ''}`),
-                  ...(t.words.copy ? ['copy'] : []),
-                  ...(t.words.paste ? ['paste'] : []),
-                  ...(t.words.photo ? [`photo:${t.words.photo.icon}`] : []),
-                ]
-              : t.words.apps.map((a) => `${a.id}:${a.icon}${'ad' in a && a.ad ? ':ad' : ''}`);
     const details = t.screen === 'app-store' && t.words.details ? ' details' : '';
-    parts.push(`try: step ${t.step}, screen ${t.screen}${details} [${items.join(', ')}]`);
+    parts.push(`try: step ${t.step}, screen ${t.screen}${details} [${screenShape(t).join(', ')}]`);
     for (const [i, task] of t.tasks.entries()) {
-      const what =
-        task.do === 'tap'
-          ? `${[task.target].flat().join('|')}${task.wrong ? ` wrong:${Object.keys(task.wrong).sort().join('|')}` : ''}${task.hold ? ' hold' : ''}`
-          : task.do === 'type'
-            ? `${task.target}${task.typos ? '' : ' no typos'}${task.start === undefined ? '' : ' +start'}`
-            : `${task.options.map((o) => (o.right ? 'right' : 'other')).join(' ')}`;
-      parts.push(`task ${i + 1}: ${task.do} ${what}${task.show ? ` on ${task.show}` : ''}${task.feedback.close ? ' +close' : ''}`);
+      // A variant: its kind is the task's; its words, when it changes some, by their ids.
+      const other = task.variant && variantTry(t, i)?.tasks[0];
+      const words = task.variant?.words
+        ? ` [${Object.keys(task.variant.words).sort().join(' ')}: ${screenShape(variantTry(t, i) ?? t).join(', ')}]`
+        : '';
+      const variant = other ? `; variant: ${taskShape(other)}${task.variant?.show ? ` on ${task.variant.show}` : ''}${words}` : '';
+      parts.push(`task ${i + 1}: ${task.do} ${taskShape(task)}${task.show ? ` on ${task.show}` : ''}${variant}`);
     }
     parts.push(`done${t.done.show ? ` on ${t.done.show}` : ''}`);
   }
@@ -1777,7 +1828,48 @@ export function practiceShape(practice: Practice | undefined): string {
       `question ${i + 1}: ${q.image ? `picture ${fileName(q.image.src)}` : 'no picture'}, ${q.answers.map((a) => (a.right ? 'right' : 'other')).join(' ')}`,
     );
   }
+  if (practice.own) parts.push('own');
   return parts.join('; ');
+}
+
+/** The items of a screen's words by id, with what is not words about them (an ad, a switch, a tick box, a key, an icon). */
+function screenShape(t: NonNullable<Practice['try']>): string[] {
+  switch (t.screen) {
+    case 'browser':
+      return t.words.pages.map((p) => `${p.id}(${p.links.map((l) => l.id).join(' ')})`);
+    case 'settings':
+      return t.words.pages.map(
+        (p) =>
+          `${p.id}(${p.rows
+            .map(
+              (r) =>
+                `${r.id}${r.icon ? `:${r.icon}` : ''}${r.switch === undefined ? '' : r.switch ? ':on' : ':off'}${r.tick === undefined ? '' : r.tick ? ':ticked' : ':unticked'}${r.key ? ':key' : ''}`,
+            )
+            .join(' ')})`,
+      );
+    case 'search':
+      return t.words.results.map((r) => `${r.id}${r.ad ? ':ad' : ''}${r.page ? ':page' : ''}`);
+    case 'messages':
+      return [
+        ...t.words.messages.map((m) => `${m.id}${m.mine ? ':mine' : ''}`),
+        ...(t.words.copy ? ['copy'] : []),
+        ...(t.words.paste ? ['paste'] : []),
+        ...(t.words.photo ? [`photo:${t.words.photo.icon}`] : []),
+      ];
+    case 'app-store':
+      return t.words.apps.map((a) => `${a.id}:${a.icon}${a.ad ? ':ad' : ''}`);
+    case 'phone-home':
+      return t.words.apps.map((a) => `${a.id}:${a.icon}`);
+  }
+}
+
+/** A task apart from its words: what it presses (and its wrong parts), the field it types into, or which answers are right. */
+function taskShape(task: Task): string {
+  const close = task.feedback.close ? ' +close' : '';
+  if (task.do === 'tap')
+    return `${[task.target].flat().join('|')}${task.wrong ? ` wrong:${Object.keys(task.wrong).sort().join('|')}` : ''}${task.hold ? ' hold' : ''}${close}`;
+  if (task.do === 'type') return `${task.target}${task.typos ? '' : ' no typos'}${task.start === undefined ? '' : ' +start'}${close}`;
+  return `${task.options.map((o) => (o.right ? 'right' : 'other')).join(' ')}${close}`;
 }
 
 /**

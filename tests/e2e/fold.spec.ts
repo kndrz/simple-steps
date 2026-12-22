@@ -207,7 +207,9 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
  * first task as the step opens (with the come-back card: once "Got it" closed it), the next ones
  * where the site brought them. Each task is first answered wrong (a wrong answer of a question,
  * wrong words typed, a part of the screen that is not the one): the answer to that is whole above
- * the keys and on top (review: it stood behind them, as if nothing happened). Then right.
+ * the keys and on top (review: it stood behind them, as if nothing happened). Then right. So each
+ * task missed comes back once after the last one (src/lib/practice-run.ts), its variant's screen
+ * when it has one: each of those is checked the same way before it is pressed, then done right.
  */
 async function practiceWalk(page: Page, path: string, card: boolean): Promise<string[]> {
   await page.goto(path);
@@ -216,14 +218,16 @@ async function practiceWalk(page: Page, path: string, card: boolean): Promise<st
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
   });
   if (card) await page.locator('[data-come-back-close]').click();
-  const tasks = JSON.parse((await page.locator('[data-try-data]').textContent()) ?? '{}').tasks as {
-    do: 'tap' | 'type' | 'choose';
-    target: string[];
-    accept: string[];
-  }[];
+  type Task = { do: 'tap' | 'type' | 'choose'; target: string[]; accept: string[] };
+  const data = JSON.parse((await page.locator('[data-try-data]').textContent()) ?? '{}') as { tasks: Task[]; variants?: (Task | null)[] };
   const misses: string[] = [];
   const frame = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
-  for (const [i, task] of tasks.entries()) {
+  // The task asked now, as the script asks it: `2`, or `v2` for task 3's variant coming back; '' at the end.
+  const turn = () => page.locator('[data-try]').evaluate((root: HTMLElement) => root.dataset.tryTurn ?? '');
+  for (let key = await turn(), n = 0; key && n < 2 * data.tasks.length; key = await turn(), n++) {
+    const i = Number(key.replace(/^v/, ''));
+    const task = (key.startsWith('v') ? data.variants?.[i] : data.tasks[i]) ?? data.tasks[i]!;
+    const back = n >= data.tasks.length;
     const miss = await page.evaluate((task) => {
       const shown = (el: Element) => el.getClientRects().length > 0 && !el.closest('[hidden]');
       const nav = document.querySelector('.player-nav')!.getBoundingClientRect();
@@ -257,13 +261,15 @@ async function practiceWalk(page: Page, path: string, card: boolean): Promise<st
         .map((problems) => problems[0])
         .join('; ');
     }, task);
-    const where = `${path}: task ${i + 1} (${task.do})`;
+    const where = `${path}: task ${i + 1}${back ? ' coming back' : ''} (${task.do})`;
     const after = card ? ' [after Got it]' : '';
     if (miss) misses.push(`${where}: ${miss}${after}`);
     // A wrong try first: a wrong answer of the question, words that are not it, or a part of the
     // screen that is not the one (one on view and on top, where a finger finds it; none: no try).
-    let tried = true;
-    if (task.do === 'choose') await page.locator('[data-try-options]:not([hidden]) [data-option]:not([data-right])').first().click();
+    // A task coming back is pressed right at once: the answer to a wrong try stands as on its first go.
+    let tried = !back;
+    if (back) tried = false;
+    else if (task.do === 'choose') await page.locator('[data-try-options]:not([hidden]) [data-option]:not([data-right])').first().click();
     else if (task.do === 'type') {
       await page.locator('#try-input').fill('qqqqqqqqqqqq');
       await page.locator('#try-input').press('Enter');
@@ -338,7 +344,7 @@ for (const { iphone, ...size } of PHONES) {
       }, info) => {
         test.skip(info.project.name !== 'phone', 'phone sizes');
         const paths = stepsOf(l);
-        test.setTimeout(timeFor(paths.length + paths.filter(hasCard).length + 3 * paths.filter(hasTry).length));
+        test.setTimeout(timeFor(paths.length + paths.filter(hasCard).length + 5 * paths.filter(hasTry).length));
         await page.setViewportSize(size);
         expect(await firstScreens(page, paths)).toEqual([]);
       });
@@ -446,7 +452,7 @@ test('a language with 40% longer words (360x740): the same first screen, the key
 }, info) => {
   test.skip(info.project.name !== 'phone', 'phone size');
   test.skip(!locales.includes('en'), 'the made-up language is made from English');
-  test.setTimeout(timeFor(stepsOf('en').length + stepsOf('en').filter(hasCard).length));
+  test.setTimeout(timeFor(stepsOf('en').length + stepsOf('en').filter(hasCard).length + 2 * stepsOf('en').filter(hasTry).length));
   const stretch = stretcher('locales/en.json');
   await page.route('**/*', async (route) => {
     if (route.request().resourceType() !== 'document') return route.continue();

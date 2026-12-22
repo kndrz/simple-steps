@@ -66,3 +66,7 @@ check:
         why: Kasdieniai klausimai – kaip tik tam jis ir skirtas.
       - text: Klausimą su rašybos klaidomis.
         why: Klaidos nesvarbu. DI vis tiek supranta.
+
+# „Pabandykite patys“ (docs/LESSONS.md, „Try it“): tokia pati užduotis su kitu pavyzdžiu, be žingsnių.
+# Rodoma pamokos pabaigoje ir spausdintoje pamokoje; nieko nepažymima ir neišsaugoma.
+own: Paprašykite DI pirkinių sąrašo vakarienei keturiems. Tada paprašykite sąrašą sutrumpinti.

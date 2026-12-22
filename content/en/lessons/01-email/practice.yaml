@@ -89,3 +89,7 @@ check:
         why: The code goes into the field on Google's page, not back by text.
       - text: Forward it to the friend who helps me.
         why: Never tell or forward this code to anyone. Type it in yourself.
+
+# "Try it on your own" (docs/LESSONS.md, "Try it"): the same kind of task with another example, done
+# without the steps. Shown on the end page and the printed lesson; no tick, nothing stored.
+own: 'Sign in to your new email on another device: your phone, a tablet or a computer.'
