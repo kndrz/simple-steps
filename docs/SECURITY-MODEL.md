@@ -36,6 +36,7 @@ any request to another origin (`tests/e2e/privacy.spec.ts` reads this table). `<
 |---|---|---|---|
 | `localStorage` | `<siteId>:progress:v1` | Learners on this device (id, label they typed, picture, created date) and per learner: steps seen, "I did it" ticks, finished and last-changed dates; the ids of the step renumberings already applied (`moves.ts`) | always |
 | `sessionStorage` | `<siteId>:who-asked` | "Who is learning?" was answered in this visit (`1`); gone when the tab closes | always |
+| `sessionStorage` | `<siteId>:progress:tab` | This tab's ticket: two random ids, the generation of the progress and the learner the tab last worked for, so a tab that loads again after "Delete my progress" or a learner change writes nothing by itself (`local.ts`); gone when the tab closes | always |
 | `localStorage` | `<siteId>:come-back:v1` | The card "Doing it on this phone or computer?" was closed with "Got it" (`closed`), so it does not come back | always |
 | `localStorage` | `<siteId>:sessions:v1` | The login key per learner while logged in | sync |
 | `localStorage` | `<siteId>:card:v1` | The last word code made for a learner's card, so the same progress gets the same code | sync |

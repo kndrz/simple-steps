@@ -10,7 +10,7 @@
  *
  * Pure: "My progress" uses it in the browser with the lists the page hands it (`data-ticks`).
  */
-import { type Variants, type View, viewFor } from './devices';
+import { parseVariants, type Variants, type View, viewFor } from './devices';
 import type { LessonProgress } from './types';
 
 export type LessonState = 'new' | 'started' | 'end' | 'finished';
@@ -56,12 +56,47 @@ export interface LessonView {
 export function lessonView(progress: LessonProgress | undefined, lesson: LessonFacts, urlDevice?: string): LessonView {
   const view = viewFor(progress, lesson.steps, urlDevice);
   const status = lessonStatus(progress, view, lesson.ticks);
-  if (status.state === 'end') {
-    const done = new Set(progress?.doneSteps ?? []);
-    const missed = view.list.find((n) => lesson.ticks.includes(n) && !done.has(n));
-    if (missed !== undefined) return { status, view: { ...view, resume: missed, position: view.list.indexOf(missed) + 1 } };
-  }
+  if (status.state === 'end') return { status, view: missedTask(progress, lesson, view) ?? view };
   return { status, view };
+}
+
+/**
+ * The device's view with "Continue" on the first task of its steps not ticked yet, or undefined
+ * when every task is ticked (or the lesson has none). The end page leads there when the lesson is
+ * not finished (src/components/LessonDone.astro).
+ */
+export function missedTask(progress: LessonProgress | undefined, lesson: LessonFacts, view: View): View | undefined {
+  const done = new Set(progress?.doneSteps ?? []);
+  const missed = view.list.find((n) => lesson.ticks.includes(n) && !done.has(n));
+  return missed === undefined ? undefined : { ...view, resume: missed, position: view.list.indexOf(missed) + 1 };
+}
+
+/**
+ * The site's lessons with their steps and tasks, as a page hands them to its script (content.ts ›
+ * walkFor: `[{ id, steps, ticks }]`, steps a number or each device's list), by id. Anything not
+ * valid is left out.
+ */
+export function factsById(text: string | undefined): Map<string, LessonFacts> {
+  const out = new Map<string, LessonFacts>();
+  try {
+    const lessons: unknown = JSON.parse(text ?? '[]');
+    if (!Array.isArray(lessons)) return out;
+    for (const l of lessons) {
+      if (!l || typeof l.id !== 'string') continue;
+      const steps = typeof l.steps === 'number' ? l.steps : parseVariants(JSON.stringify(l.steps));
+      const ticks = Array.isArray(l.ticks) ? l.ticks.filter((n: unknown): n is number => Number.isInteger(n)) : [];
+      if (steps !== undefined) out.set(l.id, { steps, ticks });
+    }
+  } catch {
+    /* not valid: no lessons */
+  }
+  return out;
+}
+
+/** Finished by the one rule (lessonView), for a lesson in `facts`; a lesson the site does not have is not. */
+export function isFinished(facts: ReadonlyMap<string, LessonFacts>, id: string, progress: LessonProgress | undefined): boolean {
+  const f = facts.get(id);
+  return !!f && lessonView(progress, f).status.state === 'finished';
 }
 
 /** Started, reached the end or finished: anything a list shows as begun. */

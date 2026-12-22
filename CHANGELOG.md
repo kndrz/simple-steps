@@ -461,6 +461,12 @@ forks should read **Changed** and **Removed** before pulling).
   (`docs/screenshots/steps-overview.png`), to check by eye that each one shows what to do.
 
 ### Changed
+- **One calm sentence where a whole letter, document or message goes to AI (recheck 2026-12-21,
+  finding 2).** Lessons 6, 10, 11 and 12 (lt, en) say it in the step that sends it, in sight: "Share
+  only the lines you need, without names, addresses or account numbers." (lesson 6: "Photograph
+  only the lines you need, without your name, address or account number."). No extra step, no
+  paper. The other words of those steps got a little shorter to stay in the letter budget.
+  docs/LESSONS.md, "Simple first", names the rule.
 - **The gate runs REUSE and zizmor, in the image (review 2026-12-20, finding 18).** They ran
   beside it in CI through `pipx`, their dependencies unpinned. Now the Containerfile installs them
   from `scripts/python/requirements.txt` (every package pinned with its hashes, wheels only), and
@@ -817,6 +823,74 @@ forks should read **Changed** and **Removed** before pulling).
   `shares:`/`covers:` line in your lessons (the schema now refuses them).
 
 ### Fixed
+- **A card left open prints what is true now (recheck 2026-12-21, minor).** The card page read
+  the progress once: after a tick in another tab it still printed 0 of 5 with the old square code.
+  It now draws its rows, square code and word offer again after a change in another tab and right
+  before printing.
+- **The live site is read back after each deploy (recheck 2026-12-21, findings 10 and 17).** The
+  three new Start lessons (23 to 25) were on `main` but 404 online: the gate run on `main` at
+  15:00 UTC failed, so nothing was published until the next green run (18:12 UTC); they are live
+  now. `deploy.yml` has a last job that compares the live catalog with the built one and asks each
+  lesson's page (variable `LIVE_CHECK=false` skips it), and `tests/e2e/levels.spec.ts` checks the
+  README's count against the built catalog. docs/DEPLOY.md says a red gate keeps the last green
+  site online.
+- **Saving by email and word codes keep only ticks and finished lessons (recheck 2026-12-21,
+  finding 14).** With every task of lesson 5 skipped, its end still reached the server as a
+  finished lesson (a step 0 row) while My progress said 0 of 5. Sync now sends a lesson's end only
+  when it is finished by the one rule of done (`syncPayload` asks `state.ts`; with
+  `features.progressSync` every page hands it the site's lessons in `site-settings`). The copy a
+  word code keeps on the server has no steps only opened and no end with a task left
+  (`card.ts` › `forServer`; the server drops the steps opened of an older page's copy too,
+  `cardWithoutVisits`), so the card offers words only once a task is ticked; the square code still
+  holds everything. Privacy notice (lt, en) and docs/ROPA.md say so. Rows a server kept under the
+  old rule stay as they are.
+- **A printed card keeps meaning the same tasks after later releases (recheck 2026-12-21, finding
+  3).** A card ticked on lesson 10's step 2 (a step that later went) came back with another task
+  ticked. Cards are now `v4~m8~…`: "m8" is the card's revision, the number of step moves
+  (`src/lib/progress/moves.ts`) its numbers follow, and restoring it applies the moves that came
+  after it, so each tick lands on the task it was made on and other lessons keep theirs. Older
+  cards restore with the moves the site had while it printed them (v2, v1: none). A v3 card does not
+  say whether it was printed with two moves or all eight, so it brings back only what lands on the
+  same step either way: a tick on lessons 6 and 8 to 12 after the step that went out is lost, never
+  put on another task. A long card's "f=" list (lessons finished, without their steps) ticks only
+  the tasks the lesson had at the card's revision, never one added later (`card.ts` › `tasksThen`).
+  A step that becomes a task in a live lesson gets a row in `moves.ts` that takes it out and puts it
+  back in (`removed: [n], inserted: [n]`), so no card's tick lands on it. The server keeps v4 word
+  codes (`cleanCardText`); deploy `server/` with the site.
+- **The end page says "Lesson finished" only when it is (recheck 2026-12-21, finding 7).** It said
+  "That's it. Lesson finished." even with all five tasks skipped. Now it asks the one rule of
+  `src/lib/progress/state.ts`: finished (every task of the learner's device ticked) gets the tick
+  and "You can now:" as before; otherwise "You reached the end of the lesson." (`player.lessonEnd`,
+  new key in every locale), "Tasks done: 0 of 5" and a plain key back to the first task skipped
+  ("Continue from step 2"). It draws itself again after a tick in another tab or a sync. The page
+  is built saying the end is reached (heading, browser title, no tick), so without JavaScript and
+  in the tab's title it never says finished at 0 of 5; the script says "Lesson finished" when it
+  is. The last lesson no longer says every lesson is finished: "This is the last lesson, for now."
+  (`player.lastLesson`, new key in every locale; the same under its Check yourself).
+- **An old tab no longer brings deleted progress back or gives it to another learner (recheck
+  2026-12-21, blocker).** An end page or a step left open in one tab loaded again after "Delete my
+  progress", "Add a learner" or another learner picked in a second tab, and on loading marked its
+  lesson finished or its step seen again, for whoever was learning now. Each tab now keeps a
+  ticket in its own `sessionStorage` (`<siteId>:progress:tab`: the generation of the progress and
+  the learner it last worked for). A tab whose ticket is not what is stored now, because it loaded
+  again by itself or the browser brought it back after a restart, writes nothing by itself until
+  the learner presses something on the page (`src/lib/progress/local.ts` › held). The new key is
+  on the storage allow-list (docs/SECURITY-MODEL.md) and named in the privacy notice. Each tab
+  also keeps its own learner: a learner added or picked in another tab never takes over an open
+  tab, so a press and a tick there stay with that tab's learner (before, the first press made it
+  work for the new one). A tab opened after the pick starts with the learner picked last. "Download
+  my data" reads the device's part before it asks the account, and makes the file only when the tab
+  still works for the same learner.
+- **The account's finished lessons agree with the ticks (second recheck 2026-12-21).** The server
+  kept a lesson finished after its ticks were taken away, and took an end sent with a tick taken
+  away. Now a tick taken away withdraws the lesson's end (its row is marked `undone`, so the
+  download says so), an end that comes while a tick of it is taken away is not stored, and the
+  site's next end, once every task is ticked again, makes it hold again (`planMerge`). Deploy
+  `server/` with the site; rows kept before stay until the next sync of their lesson.
+- **The live catalog check counts lessons only.** `deploy.yml` counted the topic list
+  (`/lessons/topics/`) as a lesson, and the README test took either count; now the check reads only
+  lesson addresses (an id starts with its number) and the test wants the count of this build
+  (the larger one with `features.emailCodeLogin`).
 - **Progress you can trust (outside review 2026-12-20, findings 1, 3, 4, 7, 12, 14).**
   - **Two tabs** (BLOCKER): a tick in an older tab erased what a newer tab saved, and after "Delete
     my progress" in another tab it brought the deleted history back. Every change now reads the

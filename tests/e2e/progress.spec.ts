@@ -3,7 +3,7 @@
  * Runs on any fork's build (texts come from the default locale's strings).
  */
 import { expect, test } from '@playwright/test';
-import { config, guideStepsToDo, root, t } from './helpers';
+import { config, finishGuide, guideStepsToDo, root, t } from './helpers';
 
 const lesson = `lessons/00-how-to-use/`;
 const key = `${config.siteId}:progress:v1`;
@@ -66,6 +66,12 @@ test('a skipped task: no screen says finished, and Continue leads back to it', a
     await page.getByRole('checkbox', { name: t('player.didIt') }).check();
   }
   await page.goto(`${lesson}done/`);
+  // The end page too: the end reached, not finished, and the way back to the task skipped (recheck 2026-12-21).
+  await expect(page.locator('h1')).toHaveText(t('player.lessonEnd'));
+  await expect(page.locator('[data-done-count]')).toHaveText(t('progress.ticked', { n: rest.length, total: rest.length + 1 }));
+  // The learner's device version of that step when the lesson has one (…/android/3/), like the lessons list.
+  const n = skipped!.match(/(\d+)\/$/)![1];
+  await expect(page.locator('[data-done-continue]')).toHaveAttribute('href', new RegExp(`/${n}/$`));
 
   await page.goto('progress/');
   const row = page.locator('[data-lesson-id="00-how-to-use"]');
@@ -82,7 +88,6 @@ test('a skipped task: no screen says finished, and Continue leads back to it', a
   const card = page.locator('[data-lesson-list] [data-lesson-id="00-how-to-use"]').first();
   await expect(card.locator('[data-done]')).toBeHidden();
   await card.locator('[data-go]').click();
-  const n = skipped!.match(/(\d+)\/$/)![1];
   await expect(page).toHaveURL(new RegExp(`/${n}/$`));
   const box = page.getByRole('checkbox', { name: t('player.didIt') });
   await expect(box).not.toBeChecked();
@@ -239,12 +244,107 @@ test('two tabs: after "Delete my progress" in one, the other shows the truth and
   await expect(other.getByRole('status')).toHaveText(t('progress.deletedDevice'));
   // The older tab loads again by itself (the browser tells it about the change).
   await expect.poll(() => page.evaluate(() => 'notReloaded' in window)).toBe(false);
+  await page.waitForLoadState('load');
+  expect(await deviceProgress(page)).toEqual({}); // loaded again by itself: it recorded nothing
   await page.getByRole('checkbox', { name: t('player.didIt') }).check();
   const now = await deviceProgress(page);
   expect(Object.keys(now)).toEqual(['00-how-to-use']);
   expect(now['00-how-to-use'].finishedAt).toBeUndefined();
-  expect(now['00-how-to-use'].seenSteps).toHaveLength(1); // only the step open now
+  expect(now['00-how-to-use'].seenSteps).toEqual([]); // not even the step open now: the learner did not open it again
   expect(now['00-how-to-use'].doneSteps).toHaveLength(1); // only the tick made now
+});
+
+/**
+ * The 2026-12-21 recheck: an end page left open loaded again after "Delete my progress" in another
+ * tab and marked its lesson finished again; after "Add a learner" the new learner had a finished
+ * lesson, and a step left open put its visit in their download. A page that loads again by itself
+ * writes nothing until the learner acts on it (src/lib/progress/local.ts › held).
+ */
+test('two tabs: an end page and a step left open bring nothing back after Delete, and give a new learner nothing', async ({
+  context,
+  page,
+}) => {
+  await finishGuide(page); // finished; its end page stays open
+  const step = await context.newPage();
+  await step.goto(`${lesson}2/`); // and a step, in another old tab
+  const old = [page, step];
+  /** Waits until every old tab has loaded again by itself (the browser tells it about the change) and run its scripts. */
+  const watch = async () => {
+    for (const p of old) await p.evaluate(() => Object.assign(window, { notReloaded: true }));
+    return async () => {
+      for (const p of old) {
+        await expect.poll(() => p.evaluate(() => 'notReloaded' in window).catch(() => true)).toBe(false);
+        await p.waitForLoadState('load');
+      }
+    };
+  };
+
+  const other = await context.newPage();
+  await other.goto('progress/');
+  const lessons = await other.locator('[data-lesson-id]').count();
+  let reloaded = await watch();
+  await other.getByRole('button', { name: t('progress.deleteDevice') }).click();
+  await other.getByRole('button', { name: t('progress.deleteDeviceYes') }).click();
+  await expect(other.getByRole('status')).toHaveText(t('progress.deletedDevice'));
+  await reloaded();
+  expect(await deviceProgress(other)).toEqual({});
+
+  reloaded = await watch();
+  await other.goto('who/');
+  await other.getByRole('button', { name: t('who.add') }).click();
+  await other.getByLabel(t('who.nameLabel')).fill('Ona');
+  await other.getByRole('button', { name: t('who.save'), exact: true }).click();
+  await expect(other).toHaveURL(new RegExp(`${root}$`));
+  await reloaded();
+  await other.goto('progress/');
+  await expect(other.locator('[data-summary]')).toHaveText(t('progress.summary', { done: 0, total: lessons }));
+  expect(await deviceProgress(other)).toEqual({});
+  const data = await downloadMyData(other);
+  expect(data.device.learner.label).toBe('Ona');
+  expect(data.device.progress.lessons).toEqual({});
+});
+
+/**
+ * The second 2026-12-21 recheck: after a learner was added (and so picked) in another tab, the old
+ * tab loaded again and its next press made it work for the new learner: a tick there went into
+ * their progress. Each tab keeps its own learner (src/lib/progress/local.ts › learnerOf).
+ */
+test('two tabs: a learner added in another tab never takes over an open step; its tick and download stay with its learner', async ({
+  context,
+  page,
+}) => {
+  const [first] = stepsToDo();
+  test.skip(!first, 'the guide lesson has no step to do');
+  await page.goto(first!);
+  await page.evaluate(() => Object.assign(window, { notReloaded: true }));
+  const other = await context.newPage();
+  await other.goto('who/');
+  await other.getByRole('button', { name: t('who.add') }).click();
+  await other.getByLabel(t('who.nameLabel')).fill('Ona');
+  await other.getByRole('button', { name: t('who.save'), exact: true }).click();
+  await expect(other).toHaveURL(new RegExp(`${root}$`));
+  // The old tab loads again by itself, then the learner ticks there.
+  await expect.poll(() => page.evaluate(() => 'notReloaded' in window).catch(() => true)).toBe(false);
+  await page.waitForLoadState('load');
+  await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+  type Saved = {
+    activeProfileId: string;
+    profiles: { id: string; label: string }[];
+    progress: Record<string, { lessons: Record<string, { doneSteps?: number[] }> }>;
+  };
+  const saved = JSON.parse((await page.evaluate((k) => localStorage.getItem(k), key)) ?? 'null') as Saved;
+  const ona = saved.profiles.find((p) => p.label === 'Ona')!;
+  const mine = saved.profiles.find((p) => p.id !== ona.id)!;
+  expect(saved.activeProfileId).toBe(ona.id); // picked last: a new tab starts with Ona
+  expect(saved.progress[ona.id]?.lessons ?? {}).toEqual({});
+  expect(saved.progress[mine.id]?.lessons['00-how-to-use']?.doneSteps).toHaveLength(1);
+  // "Download my data" in each tab: that tab's learner, never the other's.
+  const theirs = await downloadMyData(other);
+  expect(theirs.device.learner.id).toBe(ona.id);
+  expect(theirs.device.progress.lessons).toEqual({});
+  const ours = await downloadMyData(page);
+  expect(ours.device.learner.id).toBe(mine.id);
+  expect(ours.device.progress.lessons['00-how-to-use'].doneSteps).toHaveLength(1);
 });
 
 test('progress card: lessons, QR code, and the QR link restores progress on another device', async ({ page, browser }) => {
@@ -265,7 +365,8 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
   await expect(page.locator('[data-empty]')).toBeHidden();
   await expect(page.locator('[data-left-out]')).toBeHidden(); // everything fits the code
   const link = await page.locator('[data-card]').getAttribute('data-restore');
-  expect(link).toMatch(new RegExp(`^${config.url}${config.basePath}restore/#p=v3~0=1-2!$`));
+  // The card's revision (m + how many step moves it follows, src/lib/progress/card.ts), then the lesson.
+  expect(link).toMatch(new RegExp(`^${config.url}${config.basePath}restore/#p=v4~m\\d+~0=1-2!$`));
   // Static site: no word code section.
   await expect(page.locator('[data-words]')).toHaveCount(config.features.progressSync ? 1 : 0);
 
@@ -283,6 +384,22 @@ test('progress card: lessons, QR code, and the QR link restores progress on anot
   expect(restored['00-how-to-use'].seenSteps).toEqual([1, 2]);
   expect(restored['00-how-to-use'].finishedAt).toBeTruthy();
   await other.close();
+});
+
+// The 2026-12-21 recheck: a card left open in another tab printed 0 of 5 after a tick.
+test('a card left open draws itself again after a tick in another tab, its square code too', async ({ context, page }) => {
+  const toDo = stepsToDo();
+  test.skip(toDo.length === 0, 'the guide lesson has no step to do');
+  await page.goto(`${lesson}1/`);
+  const card = await context.newPage();
+  await card.goto('card/');
+  const line = card.locator('[data-card-lessons] li');
+  await expect(line).toContainText(t('progress.ticked', { n: 0, total: toDo.length }));
+  const before = (await card.locator('[data-card]').getAttribute('data-restore'))!;
+  await page.goto(toDo[0]!);
+  await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+  await expect(line).toContainText(t('progress.ticked', { n: 1, total: toDo.length }));
+  await expect(card.locator('[data-card]')).not.toHaveAttribute('data-restore', before);
 });
 
 test('progress that does not fit the code: the card says how many lessons are left out', async ({ page }) => {
@@ -310,7 +427,7 @@ test('progress that does not fit the code: the card says how many lessons are le
   await expect(left).toHaveText(t('card.leftOut', { n }));
   // The code holds the others: every lesson with progress is in it or counted in that line.
   const link = (await page.locator('[data-card]').getAttribute('data-restore'))!;
-  expect(link.split('#p=')[1]!.split('~').length - 1 + n).toBe(ids.length + 1);
+  expect(link.split('#p=')[1]!.split('~').length - 2 + n).toBe(ids.length + 1); // less "v4" and its revision
   // Printed too, next to the code.
   await page.emulateMedia({ media: 'print' });
   await expect(left).toBeVisible();

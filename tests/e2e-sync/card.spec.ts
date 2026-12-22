@@ -1,9 +1,10 @@
 /**
  * Printable card with the backend on: a word code typed on another device restores progress. The
- * server keeps the card's QR text, so the words work however many lessons the learner has.
+ * server keeps the card's QR text without the steps only opened (the ticks and finished lessons),
+ * so the words work however many lessons the learner has.
  */
 import { expect, type Page, test } from '@playwright/test';
-import { backend, config, deviceLessons, t, tasksOf, tick } from './helpers';
+import { backend, config, deviceLessons, t, tasksOf, tick, tickFirstTask } from './helpers';
 
 /** Three words of any alphabet (as normalizeWordCode keeps them) and a number: "obuolys-kate-saule-42", "μηλο-γατα-ηλιοσ-42". */
 const WORD_CODE = /^[\p{L}\p{M}]+(-[\p{L}\p{M}]+){2}-\d{2}$/u;
@@ -15,10 +16,9 @@ async function addLessons(page: Page, count: number, steps: number) {
       const state = JSON.parse(localStorage.getItem(key) ?? 'null');
       const lessons = state.progress[state.activeProfileId].lessons;
       for (let i = 0; i < count; i++) {
-        lessons[`${100 + i}-made-up-lesson`] = {
-          seenSteps: Array.from({ length: steps }, (_, n) => n + 1),
-          updatedAt: new Date().toISOString(),
-        };
+        // Every step seen and ticked: a word code keeps the ticks (never the steps only opened).
+        const all = Array.from({ length: steps }, (_, n) => n + 1);
+        lessons[`${100 + i}-made-up-lesson`] = { seenSteps: all, doneSteps: all, updatedAt: new Date().toISOString() };
       }
       localStorage.setItem(key, JSON.stringify(state));
     },
@@ -44,8 +44,11 @@ test('word code: print on one device, type the words (without accents) on anothe
   await page.goto(`lessons/00-how-to-use/done/`);
   // Opening the card page sends nothing: the words (a copy on the server) only on a press.
   const toBackend: string[] = [];
+  const sent: string[] = [];
   page.on('request', (r) => {
-    if (r.url().startsWith(backend)) toBackend.push(`${r.method()} ${r.url()}`);
+    if (!r.url().startsWith(backend)) return;
+    toBackend.push(`${r.method()} ${r.url()}`);
+    if (r.method() === 'POST') sent.push(r.postDataJSON()?.card);
   });
   await page.goto(`card/`);
   await expect(page.locator('[data-qr] svg')).toBeVisible();
@@ -64,6 +67,10 @@ test('word code: print on one device, type the words (without accents) on anothe
   const code = (await words.getAttribute('data-code'))!;
 
   expect(toBackend).toEqual([`POST ${backend}/api/ss/snapshot`]);
+  // Only the tick goes to the server: not the steps opened, not the end reached with tasks left
+  // (finding 14 of the 2026-12-20 review, the 2026-12-21 recheck). The square code keeps them.
+  expect(sent).toEqual([expect.stringMatching(new RegExp(`^v4~m\\d+~0=\\.${task}$`))]);
+  expect(await page.locator('[data-card]').getAttribute('data-restore')).toMatch(new RegExp(`~0=1(-\\d+)?(,\\d+)*\\.${task}!$`));
 
   // Reload: same progress → same words, shown at once (no new copy on the server).
   await page.reload();
@@ -77,8 +84,9 @@ test('word code: print on one device, type the words (without accents) on anothe
   // Typed loosely: capitals, no accents, extra spaces.
   const typed = shown.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/ /g, '  ');
   await typeWords(b, typed, 1);
-  expect((await deviceLessons(b))['00-how-to-use']?.finishedAt).toBeTruthy();
-  expect((await deviceLessons(b))['00-how-to-use']?.doneSteps).toEqual([task]); // the card keeps ticks (v3)
+  // The tick comes; the end with tasks left and the steps opened stayed on the first device.
+  expect((await deviceLessons(b))['00-how-to-use']).toMatchObject({ seenSteps: [], doneSteps: [task] });
+  expect((await deviceLessons(b))['00-how-to-use']?.finishedAt).toBeUndefined();
 
   await b.getByLabel(t('restore.wordLabel')).fill('nothing here at all 11');
   await b.getByRole('button', { name: t('restore.find') }).click();
@@ -105,8 +113,7 @@ test('word code in Greek letters: made, kept by the server and found again, type
       }
     }).observe(document, { childList: true, subtree: true, characterData: true });
   }, greek);
-  await page.goto(`lessons/00-how-to-use/1/`);
-  await page.goto(`lessons/00-how-to-use/done/`);
+  const task = await tickFirstTask(page, 'lessons/00-how-to-use/');
   await page.goto(`card/`);
   await page.getByRole('button', { name: t('card.wordMake') }).click();
   const words = page.locator('[data-word-code]');
@@ -145,7 +152,7 @@ test('word code in Greek letters: made, kept by the server and found again, type
       .toUpperCase(),
     1,
   );
-  expect((await deviceLessons(b))['00-how-to-use']?.finishedAt).toBeTruthy();
+  expect((await deviceLessons(b))['00-how-to-use']?.doneSteps).toEqual([task]);
   await other.close();
   await maker.close();
 });
@@ -154,8 +161,8 @@ test('word code for a learner with many lessons: 70 lessons of 8 steps fit (the 
   page,
   browser,
 }) => {
-  await page.goto(`lessons/00-how-to-use/done/`);
-  await page.goto(`lessons/01-email/1/`);
+  const first = await tickFirstTask(page, 'lessons/00-how-to-use/');
+  const second = await tickFirstTask(page, 'lessons/01-email/');
   await addLessons(page, 70, 8); // as JSON about 9 KB: more than a word code once held
   await page.goto(`card/`);
   await page.getByRole('button', { name: t('card.wordMake') }).click();
@@ -168,8 +175,8 @@ test('word code for a learner with many lessons: 70 lessons of 8 steps fit (the 
   await b.goto(`restore/`);
   await typeWords(b, shown, 2); // the lessons of this site on the card
   const lessons = await deviceLessons(b);
-  expect(lessons['00-how-to-use']?.finishedAt).toBeTruthy();
-  expect(lessons['01-email']?.seenSteps).toEqual([1]);
+  expect(lessons['00-how-to-use']?.doneSteps).toEqual([first]);
+  expect(lessons['01-email']?.doneSteps).toEqual([second]);
   await other.close();
 });
 
@@ -196,7 +203,7 @@ test('words kept before the server kept the card text still restore', async ({ b
 });
 
 test('a backend from before the card text: the words fail with the plain message, the square code stays', async ({ page }) => {
-  await page.goto(`lessons/00-how-to-use/done/`);
+  await tickFirstTask(page, 'lessons/00-how-to-use/');
   // An older backend answers a card text with 400 "progress" (it wants the progress itself).
   await page.route(`${backend}/api/ss/snapshot`, async (route) => {
     if (route.request().method() !== 'POST') return route.continue();

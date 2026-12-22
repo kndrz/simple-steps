@@ -411,7 +411,14 @@ the result stands left and what comes next right beside it behind a thin line, l
 first page, so no half of the screen stands empty (`tests/e2e/look.spec.ts`). A result
 to keep, never a score, a streak, points, a badge or a percentage, and no "You did X" line after
 each step (it reads as praise; the tick, the stones and "Good." are the step's answer)
-(`tests/e2e/lesson-end.spec.ts`). No confetti, no sound.
+(`tests/e2e/lesson-end.spec.ts`). No confetti, no sound. All of that only when the lesson is
+finished by the one rule (every task of the learner's device ticked, `src/lib/progress/state.ts`):
+with a task skipped the page says "You reached the end of the lesson.", without the tick, and where
+"You can now:" stands it says how many tasks are done ("Tasks done: 0 of 5") with a plain key back
+to the first task skipped ("Continue from step 2"); the next lesson stays the one amber key. The
+page is built that way (the browser's title too) and says "Lesson finished" once its script knows
+the ticks, so without JavaScript it never claims a finish. The last lesson says "This is the last
+lesson, for now.", never that every lesson is finished.
 
 **Lesson, first page** (`/lessons/<id>/`): the answer first. Above the title one small row says
 where it sits: its topic (a link to it in the list by topic) and "Level: Everyday" (a link to the

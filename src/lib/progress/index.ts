@@ -7,6 +7,7 @@ import { LocalProgressStore, progressKey } from './local';
 import { syncPayload } from './merge';
 import { PocketBaseSync } from './pocketbase';
 import { SessionStore } from './session';
+import { factsById, isFinished } from './state';
 import type { ProgressData, ProgressStore, ProgressSyncAdapter } from './types';
 
 export type { ProgressData, ProgressStore, ProgressSyncAdapter } from './types';
@@ -19,6 +20,8 @@ export interface ClientSettings {
   defaultLocale: string;
   progressSync: boolean;
   backendUrl: string;
+  /** With progressSync: the site's lessons with their steps and tasks (content.ts › walkFor, a JSON text). */
+  lessons?: string;
 }
 
 export function clientSettings(): ClientSettings {
@@ -26,9 +29,9 @@ export function clientSettings(): ClientSettings {
   return JSON.parse(el?.textContent || '{}') as ClientSettings;
 }
 
-function safeLocalStorage(): Storage | null {
+function safeStorage(kind: 'localStorage' | 'sessionStorage'): Storage | null {
   try {
-    const s = window.localStorage;
+    const s = window[kind];
     const probe = '__probe__';
     s.setItem(probe, probe);
     s.removeItem(probe);
@@ -37,6 +40,7 @@ function safeLocalStorage(): Storage | null {
     return null;
   }
 }
+const safeLocalStorage = () => safeStorage('localStorage');
 
 let store: ProgressStore | null = null;
 const repaints: (() => void)[] = [];
@@ -61,11 +65,23 @@ if (typeof window !== 'undefined') {
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) refresh();
   });
+  // The learner acts on the page: a tab that loaded again by itself records from now on, for its
+  // own learner (local.ts › adopt; before it, the visit of a step and the end of a lesson are not
+  // written; a learner picked in another tab never takes over this one, local.ts › learnerOf).
+  for (const type of ['pointerdown', 'keydown'] as const)
+    window.addEventListener(type, () => store?.adopt(), { capture: true, passive: true });
 }
 
 /** The progress on this device. Every read and change goes to the storage, so other tabs count. */
 export function progressStore(): ProgressStore {
-  store ??= new LocalProgressStore(clientSettings().siteId, safeLocalStorage(), undefined, undefined, () => location.reload());
+  store ??= new LocalProgressStore(
+    clientSettings().siteId,
+    safeLocalStorage(),
+    undefined,
+    undefined,
+    () => location.reload(),
+    safeStorage('sessionStorage'),
+  );
   return store;
 }
 
@@ -146,8 +162,10 @@ export async function syncNow(): Promise<ProgressData | null> {
   if (!sync || !(await sync.isSignedIn())) return null;
   const store = progressStore();
   const profileId = store.activeProfile().id;
-  // Ticks and finished lessons only: the steps only seen stay on this device.
-  const server = await sync.push(syncPayload(store.get(profileId)));
+  // Ticks and finished lessons only (finished by the one rule, state.ts): the steps only seen and
+  // the end of a lesson with a task skipped stay on this device.
+  const facts = factsById(clientSettings().lessons);
+  const server = await sync.push(syncPayload(store.get(profileId), (id, lesson) => isFinished(facts, id, lesson)));
   // Added to what is stored now (another tab may have changed it while the request ran).
   store.mergeIn(server, profileId);
   return store.get(profileId);

@@ -95,6 +95,16 @@ export async function tick(page: Page, path: string, done = true) {
   await box.setChecked(done);
 }
 
+/**
+ * Tick the first task of a lesson: what a word code keeps (ticks and finished lessons, never the
+ * steps only opened: src/lib/progress/card.ts › forServer). Returns its step number.
+ */
+export async function tickFirstTask(page: Page, lesson: string): Promise<number> {
+  const [task] = await tasksOf(page, lesson, 1);
+  await tick(page, `${lesson}${task}/`);
+  return task!;
+}
+
 /** What the account holds now (GET /api/ss/progress with the device's login key). */
 export async function accountLessons(page: Page) {
   const r = await fetch(`${backend}/api/ss/progress`, { headers: { Authorization: (await token(page))! } });

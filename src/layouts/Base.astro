@@ -16,6 +16,7 @@ import { loadConfig } from '../lib/config';
 import { makeT, localeFiles } from '../lib/i18n';
 import { splitLocalePath } from '../lib/locale-path';
 import { jsonForScript } from '../lib/safe-json';
+import { walkFor } from '../lib/content';
 import { isNoindexBuild } from '../lib/context';
 import { absolute, asset, localeHref } from '../lib/urls';
 import Footer from '../components/Footer.astro';
@@ -84,6 +85,9 @@ const settings = jsonForScript({
   defaultLocale: config.defaultLocale,
   progressSync: config.features.progressSync,
   backendUrl: config.features.progressSync ? config.backend.url : '',
+  // With saving by email on: the lessons' steps and tasks, so sync sends a lesson's end only when it
+  // is finished by the one rule (src/lib/progress/index.ts › syncNow). A JSON text, as the lists have it.
+  ...(config.features.progressSync ? { lessons: await walkFor(lang) } : {}),
 });
 ---
 <!doctype html>

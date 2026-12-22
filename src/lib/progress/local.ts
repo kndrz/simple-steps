@@ -55,6 +55,32 @@ export function migratePictures(profiles: Profile[]): boolean {
 /** The storage key of a site's progress (one per site, so two forks on one domain don't mix). */
 export const progressKey = (siteId: string) => `${siteId}:progress:v1`;
 
+/**
+ * The key of a tab's ticket in its own session storage (one per tab, kept when the page loads
+ * again and when the browser brings the tab back after a restart): the generation and the learner
+ * this tab last worked for.
+ */
+export const tabKey = (siteId: string) => `${siteId}:progress:tab`;
+
+/** A tab's ticket: the device's generation it last saw and the learner it works for. */
+interface Ticket {
+  generation: string;
+  learner: string;
+}
+const ticketText = (t: Ticket) => `${t.generation} ${t.learner}`;
+function parseTicket(text: string | null): Ticket | null {
+  const m = text?.match(/^(\S*) (\S+)$/);
+  return m ? { generation: m[1] ?? '', learner: m[2] ?? '' } : null;
+}
+
+/**
+ * What a change is. `passive`: written by the page itself when it opens (the visit of a step, the end
+ * of a lesson), so dropped while the tab is held. `action`: the learner did it (a tick, a learner
+ * picked, progress deleted), so the tab works for what is stored now. `merge`: progress from
+ * elsewhere (the account, a card), added to what is stored now.
+ */
+type ChangeKind = 'passive' | 'action' | 'merge';
+
 /** Keep the device picker small and simple (decision: up to 4 learners per device). */
 export const MAX_PROFILES = 4;
 
@@ -75,10 +101,22 @@ const newId = () =>
  *  - deleting progress, removing a learner and picking another learner give the device a new
  *    `generation`. A tab that saw an older one changes nothing: it calls `onStale` (the site
  *    reloads the page, src/lib/progress/index.ts, which also does so on the browser's storage
- *    event), so it shows what is true now.
+ *    event), so it shows what is true now;
+ *  - a page that loads again that way records nothing by itself (the 2026-12-21 recheck: the end
+ *    page of an old tab, loaded again after "Delete my progress", marked the lesson finished again,
+ *    and after "Add a learner" gave it to the new learner). Each tab keeps a ticket in its own
+ *    session storage: the generation and the learner it last worked for. A tab whose ticket is not
+ *    what is stored now is `held`: the visit of a step and the end of a lesson are not written until
+ *    the learner acts on the page (`adopt`, on a press or a key, index.ts; a tick does it too). A
+ *    browser that brings back an old tab after a restart is held the same way;
+ *  - each tab works for its own learner, the one its ticket names (learnerOf): a learner picked in
+ *    another tab never takes over an open tab, so nothing it writes, a press included, goes to
+ *    another learner (the second 2026-12-21 recheck). A new tab starts with the device's learner,
+ *    the one picked last; a tab whose learner was removed goes on with it too.
  */
 export class LocalProgressStore implements ProgressStore {
   private readonly key: string;
+  private readonly tabKey: string;
   /** This tab's own copy: used when there is no storage, or after a write to it failed. */
   private memory: DeviceState | null = null;
   /** The first learner, before anything is saved (nothing is written until there is progress). */
@@ -95,8 +133,65 @@ export class LocalProgressStore implements ProgressStore {
     private readonly now = () => new Date().toISOString(),
     /** Called instead of a change when another tab deleted progress or changed the learner. */
     private readonly onStale: () => void = () => {},
+    /** This tab's own storage (sessionStorage) for its ticket; without it no tab is ever held. */
+    private readonly tab: KeyValueStorage | null = null,
   ) {
     this.key = progressKey(siteId);
+    this.tabKey = tabKey(siteId);
+  }
+
+  /** This tab's ticket, or null when it has none yet (a new tab) or no session storage. */
+  private ticket(): Ticket | null {
+    if (this.memory) return null;
+    try {
+      return parseTicket(this.tab?.getItem(this.tabKey) ?? null);
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * The tab now works for `learner` with the progress of `state` as it is stored now (null:
+   * nothing is stored, the tab starts afresh).
+   */
+  private keepTicket(state: DeviceState | null, learner?: string) {
+    try {
+      if (state) this.tab?.setItem(this.tabKey, ticketText({ generation: state.generation ?? '', learner: learner ?? this.pid(state) }));
+      else this.tab?.removeItem(this.tabKey);
+    } catch {
+      /* no session storage: the tab is never held and follows the device's learner */
+    }
+  }
+
+  /**
+   * The learner this tab works for: the one its ticket names while that learner is on the device,
+   * else the device's learner (a new tab, or the tab's learner was removed). A learner picked in
+   * another tab never takes over this one (the 2026-12-21 recheck: after "Who is learning?" in
+   * another tab, a tick in the old tab went to the other learner): picking is for the tab it is
+   * done in, and for the tabs opened after it.
+   */
+  private learnerOf(state: DeviceState): string {
+    const mine = this.ticket()?.learner;
+    if (mine && state.profiles.some((p) => p.id === mine)) return mine;
+    return (state.profiles.find((p) => p.id === state.activeProfileId) ?? state.profiles[0])?.id ?? '';
+  }
+
+  /**
+   * Held: this tab worked with progress that has since been deleted, or a learner list that has
+   * changed (its ticket's generation is not what is stored now). The page loaded without the
+   * learner asking for it; it writes nothing by itself until the learner acts (adopt).
+   */
+  isHeld(): boolean {
+    if (this.memory || !this.tab) return false;
+    const mine = this.ticket();
+    if (mine === null) return false;
+    const saved = this.read();
+    return !saved || (saved.generation ?? '') !== mine.generation;
+  }
+
+  /** The learner acted on this page: from now on the tab works with the progress stored now, for its own learner. */
+  adopt() {
+    if (this.isHeld()) this.keepTicket(this.read());
   }
 
   /** What is saved now (this tab's copy without storage), or null when nothing valid is. */
@@ -161,22 +256,30 @@ export class LocalProgressStore implements ProgressStore {
 
   /**
    * One change, applied to what is stored now. `renew`: the change deletes or switches learners,
-   * so other tabs must reload. Nothing is changed when this tab is stale (onStale is called).
+   * so other tabs must reload. Nothing is changed when this tab is stale (onStale is called), and
+   * nothing the page writes by itself while the tab is held (ChangeKind).
    */
-  private change<T>(apply: (state: DeviceState) => T, renew = false): T | undefined {
+  private change<T>(apply: (state: DeviceState) => T, kind: ChangeKind, renew = false, learner?: string): T | undefined {
     const state = this.load();
     if (this.isStale()) {
       this.onStale();
       return undefined;
     }
+    const held = this.isHeld();
+    if (held && kind === 'passive') return undefined;
+    // The tab's learner before the change (a learner it removes is not on the list after it).
+    const mine = learner ?? this.learnerOf(state);
     const result = apply(state);
     if (renew) state.generation = newId();
     this.write(state);
+    // The tab works for what it just wrote; a held tab only once the learner acts.
+    if (!held || kind === 'action') this.keepTicket(state, state.profiles.some((p) => p.id === mine) ? mine : undefined);
     return result;
   }
 
+  /** The learner a change or a read is for: the one named, else this tab's learner (learnerOf). */
   private pid(state: DeviceState, profileId?: string) {
-    return profileId ?? (state.profiles.find((p) => p.id === state.activeProfileId) ?? state.profiles[0])?.id ?? '';
+    return profileId ?? this.learnerOf(state);
   }
 
   listProfiles() {
@@ -189,7 +292,7 @@ export class LocalProgressStore implements ProgressStore {
     if (emoji) profile.emoji = emoji;
     this.change((state) => {
       state.profiles.push(profile);
-    });
+    }, 'action');
     return structuredClone(profile);
   }
 
@@ -200,40 +303,53 @@ export class LocalProgressStore implements ProgressStore {
       if (!p) return;
       p.label = label.trim() || p.label;
       if (emoji) p.emoji = emoji;
-    });
+    }, 'action');
   }
 
   deleteProfile(id: string) {
-    const last = this.change((state) => {
-      state.profiles = state.profiles.filter((p) => p.id !== id);
-      delete state.progress[id];
-      const first = state.profiles[0];
-      if (state.activeProfileId === id && first) state.activeProfileId = first.id;
-      return state.profiles.length === 0;
-    }, true);
+    const last = this.change(
+      (state) => {
+        state.profiles = state.profiles.filter((p) => p.id !== id);
+        delete state.progress[id];
+        const first = state.profiles[0];
+        if (state.activeProfileId === id && first) state.activeProfileId = first.id;
+        return state.profiles.length === 0;
+      },
+      'action',
+      true,
+    );
     if (last) {
       // The last learner is gone: nothing of them stays in the storage.
       this.memory = null;
       this.draft = null;
       this.known = undefined;
       this.storage?.removeItem(this.key);
+      this.keepTicket(null);
     }
   }
 
+  /** The learner of this tab (learnerOf): the device's learner, unless this tab works for another one. */
   activeProfile(): Profile {
     const state = this.load();
-    const active = state.profiles.find((p) => p.id === state.activeProfileId) ?? state.profiles[0];
+    const id = this.learnerOf(state);
+    const active = state.profiles.find((p) => p.id === id) ?? state.profiles[0];
     if (!active) throw new Error('no learner on this device'); // load() always makes one
     return structuredClone(active);
   }
 
+  /** This tab works for `id` from now on, and so does every tab opened after it. */
   setActiveProfile(id: string) {
     const state = this.load();
     if (!state.profiles.some((p) => p.id === id)) throw new Error('no such profile');
-    if (state.activeProfileId === id) return;
-    this.change((s) => {
-      s.activeProfileId = id;
-    }, true);
+    if (state.activeProfileId === id && this.learnerOf(state) === id) return;
+    this.change(
+      (s) => {
+        s.activeProfileId = id;
+      },
+      'action',
+      state.activeProfileId !== id,
+      id,
+    );
   }
 
   get(profileId?: string): ProgressData {
@@ -247,11 +363,11 @@ export class LocalProgressStore implements ProgressStore {
       if (!state.profiles.some((p) => p.id === id)) return; // removed meanwhile: nothing to add to
       const before = state.progress[id];
       state.progress[id] = before ? mergeProgress(before, data) : structuredClone(data);
-    });
+    }, 'merge');
   }
 
   /** Change one lesson of one learner, as it is stored now. */
-  private lesson(lessonId: string, profileId: string | undefined, apply: (lesson: LessonProgress, now: string) => void) {
+  private lesson(lessonId: string, profileId: string | undefined, kind: ChangeKind, apply: (lesson: LessonProgress, now: string) => void) {
     this.change((state) => {
       const id = this.pid(state, profileId);
       if (!state.profiles.some((p) => p.id === id)) return;
@@ -263,17 +379,17 @@ export class LocalProgressStore implements ProgressStore {
       data.lessons[lessonId] = lesson;
       data.updatedAt = now;
       state.progress[id] = data;
-    });
+    }, kind);
   }
 
   markStepSeen(lessonId: string, step: number, profileId?: string) {
-    this.lesson(lessonId, profileId, (lesson) => {
+    this.lesson(lessonId, profileId, 'passive', (lesson) => {
       if (!lesson.seenSteps.includes(step)) lesson.seenSteps = [...lesson.seenSteps, step].sort((a, b) => a - b);
     });
   }
 
   setStepDone(lessonId: string, step: number, done: boolean, profileId?: string) {
-    this.lesson(lessonId, profileId, (lesson, now) => {
+    this.lesson(lessonId, profileId, 'action', (lesson, now) => {
       const ticked = new Set(lesson.doneSteps ?? []);
       if (ticked.has(step) === done) return;
       if (done) ticked.add(step);
@@ -285,15 +401,19 @@ export class LocalProgressStore implements ProgressStore {
   }
 
   markLessonFinished(lessonId: string, profileId?: string) {
-    this.lesson(lessonId, profileId, (lesson, now) => {
+    this.lesson(lessonId, profileId, 'passive', (lesson, now) => {
       lesson.finishedAt ??= now;
     });
   }
 
   reset(profileId?: string) {
-    this.change((state) => {
-      delete state.progress[this.pid(state, profileId)];
-    }, true);
+    this.change(
+      (state) => {
+        delete state.progress[this.pid(state, profileId)];
+      },
+      'action',
+      true,
+    );
   }
 
   exportProfile(profileId?: string) {
