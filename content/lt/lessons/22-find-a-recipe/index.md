@@ -25,6 +25,7 @@ recipe: how-to
 practiceFirst: true
 level: everyday
 teaches: [web-search]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti google.com**. Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti viską**.
   - Paspauskite naujo skirtuko adreso eilutę. Įrašykite, ko ieškote, pavyzdžiui, **sriubos receptas**, ir paspauskite „Enter“.
@@ -77,6 +78,7 @@ steps:
     tip: Rašybos klaidos nesvarbu. Paieška dažniausiai supranta.
   - title: Praleiskite reklamas
     kind: spot
+    only: [windows, mac, chromebook]
     text: |
       Atsiras rezultatų sąrašas. Kiekvienas rezultatas turi pavadinimą ir svetainės adresą.
 
@@ -84,6 +86,16 @@ steps:
     image:
       src: media/shared/search/results.svg
       alt: Paieškos rezultatų sąrašas. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
+  - title: Praleiskite reklamas
+    kind: spot
+    only: [android, iphone]
+    text: |
+      Atsiras rezultatų sąrašas. Kiekvienas rezultatas turi pavadinimą ir svetainės adresą.
+
+      Pirmieji rezultatai gali turėti užrašą **Remiama** arba **Reklama** (1). Už jų vietą sumokėta. Praleiskite juos ir žiūrėkite žemiau (2).
+    image:
+      src: media/shared/search/results-phone.svg
+      alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
   - title: Rezultatas ir kelias atgal
     kind: read
     text: |

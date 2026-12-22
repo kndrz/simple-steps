@@ -27,6 +27,7 @@ recipe: how-to
 practiceFirst: true
 level: everyday
 teaches: [web-search]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Press **Open google.com** below. A window about cookies opens first? Press **Reject all**.
   - Press the address bar of the new tab. Type what you want, for example **soup recipe**, and press Enter.
@@ -79,6 +80,7 @@ steps:
     tip: Spelling mistakes are fine. The search usually understands.
   - title: Skip the ads
     kind: spot
+    only: [windows, mac, chromebook]
     text: |
       A list of results appears. Each one has a title and the address of its website.
 
@@ -86,6 +88,16 @@ steps:
     image:
       src: media/shared/search/results.svg
       alt: A list of search results. 1 is the dark label of the first result, which has a red cross. 2 is the second result, circled, with a green tick.
+  - title: Skip the ads
+    kind: spot
+    only: [android, iphone]
+    text: |
+      A list of results appears. Each one has a title and the address of its website.
+
+      The first results may say **Sponsored** or **Ad** (1). Someone paid to be there. Skip them and look below (2).
+    image:
+      src: media/shared/search/results-phone.svg
+      alt: A phone with a list of search results, its top part enlarged beside it. 1 is the dark label of the first result, which has a red cross. 2 is the second result, circled, with a green tick.
   - title: A result, and the way back
     kind: read
     text: |
