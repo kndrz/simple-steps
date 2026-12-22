@@ -88,7 +88,7 @@ steps:
     text: |
       Gemini needs a Google account. Gmail or an Android phone? Then you have one. None? The lesson “Create an email address” makes one; then come back here.
 
-      Press **Sign in** and choose your account, or type its email address. No **Sign in** at the top right? You are signed in: go on to step 3.
+      Press **Sign in** and sign in as you do for Gmail. No **Sign in** at the top right? You are signed in: press **I did it, next**.
     image:
       src: third-party/en/17-gemini/2.webp
       alt: The Gemini page. An arrow points at the Sign in button at the top right, which is circled.
@@ -136,16 +136,16 @@ steps:
   - title: Switch off training on your chats
     kind: do
     text: |
-      Phone: first the three lines, top left. Press **Settings** (1), **Gemini History** (2) (phone: **History**).
+      Phone: first press the three lines, top left. Press **Settings** (1), **Gemini History** (2) (phone: **History**).
 
-      Remove the tick (✓) from **Chat content including text & uploads** (3), then **Turn off** (4). Missing? A work or school account: skip.
+      Remove the tick (✓) from **Chat content including text & uploads** (3), then **Turn off** (4). Not there? Press **I did it, next**.
     image:
       src: media/shared/gemini/history.svg
       alt: The Gemini page. 1 is the settings, with a gear, at the bottom of the side panel. 2 is the line with a clock in the small menu. 3 is a ticked box, circled. 4 is the dark button, circled.
       marked: [Settings, Gemini History, Chat content including text & uploads, Turn off]
       unmarked: {History: device}
     tip: |
-      If you change nothing, Google may use your chats to train its AI. Your chats stay as they are.
+      If you change nothing, Google may use your chats to train its AI. Your chats stay as they are. A work or school account may not have this setting.
 
       Do you want no list of chats at all? In **Gemini History**, near the top, press the word **On**, then **Turn off**. Google still keeps chats for about two months.
     warning: 'Even with this off, people read some chats: do not write secrets.'
@@ -154,7 +154,7 @@ steps:
     text: |
       Menu closed? Open it: the three lines (1). Next to **New chat** (2), press **Temporary chat** (3): the speech bubble drawn with a dashed line.
 
-      Ask as usual. None? A work or school account lacks it: skip.
+      Ask as usual. Not there? Press **I did it, next**.
     image:
       src: media/shared/gemini/temporary.svg
       alt: The side panel of Gemini. 1 is the menu sign at the top. 2 is the line for a new chat, with a pen. 3 is the speech bubble drawn with a dashed line next to it, circled.
@@ -170,7 +170,7 @@ steps:
         - A temporary chat is not filed. Once you leave, you cannot reopen it.
         - Google still keeps its own copy for about two months.
         - So nothing goes into your folder, but it is not a secret.
-    tip: Once you leave the chat, you cannot open it again. A temporary chat does not appear in your list of chats, and it is not used for training. Google still keeps it for about two months.
+    tip: A work or school account may not have it. Once you leave the chat, you cannot open it again. A temporary chat does not appear in your list of chats, and it is not used for training. Google still keeps it for about two months.
   - title: Delete chats you no longer need
     kind: do
     text: |
