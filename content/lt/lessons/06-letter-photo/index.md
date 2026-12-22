@@ -70,7 +70,7 @@ steps:
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
     tip: |
-      Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. Nuotraukos dar nepadarėte? Vietoj **Nuotraukos** paspauskite **Kamera** („iPhone“ – **Fotografuoti**).
+      Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. Nuotraukos dar nepadarėte? Vietoj **Nuotraukos** paspauskite **Kamera** („iPhone“ – **Fotografuoti**), nufotografuokite ir patvirtinkite: ✓ („iPhone“ – **Naudoti nuotrauką**).
 
       Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
   - title: Paklauskite, ko iš jūsų norima
