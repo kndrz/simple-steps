@@ -565,10 +565,13 @@ test('Try it on a laptop: the practice screen right under its task, no room made
   page,
 }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  // Every Try it step at two sizes (54 pages since lessons 10 and 12 start with a practice).
+  const steps = tryItSteps();
+  test.setTimeout(60_000 + steps.length * 2 * 3_000);
   const wrong: string[] = [];
   for (const size of [LAPTOP, { width: 1366, height: 768 }]) {
     await page.setViewportSize(size);
-    for (const path of tryItSteps()) {
+    for (const path of steps) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
       const gap = await page.evaluate(() => {
