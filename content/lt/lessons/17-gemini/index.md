@@ -59,7 +59,7 @@ teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
 reviewed: 2026-12-20
 short:
-  - „Gemini“ – bendrovės „Google“ DI programėlė, su „Google“ paskyra nemokama. Žemiau paspauskite **Atidaryti gemini.google.com**. Langas apie slapukus? Paspauskite **Atmesti viską** (nėra jo – pirma **Skaityti daugiau**).
+  - „Gemini“ – bendrovės „Google“ DI programėlė, su „Google“ paskyra nemokama. Žemiau paspauskite **Atidaryti gemini.google.com**. Langas apie slapukus? Paspauskite **Atmesti viską** (tokio mygtuko nėra? Pirma **Skaityti daugiau**).
   - Turite „Gmail“ arba „Android“ telefoną? Vadinasi, „Google“ paskyrą jau turite.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite į mikrofoną arba pridėkite nuotrauką (pliuso ženklas).
   - 'Išjunkite DI mokymą iš savo pokalbių: **Nustatymai**, **„Gemini“ istorija**, nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus**. Tada paspauskite **Išjungti**.'
@@ -78,7 +78,7 @@ steps:
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}
     text: |
-      Paspauskite **Atidaryti gemini.google.com**: „Gemini“ atsivers naujame skirtuke. Langas apie slapukus? Paspauskite **Atmesti viską**. Nėra jo? Pirma paspauskite **Skaityti daugiau**.
+      Paspauskite **Atidaryti gemini.google.com**: „Gemini“ atsivers naujame skirtuke. Langas apie slapukus? Paspauskite **Atmesti viską**. Tokio mygtuko nėra? Pirma paspauskite **Skaityti daugiau**.
     image:
       src: third-party/lt/17-gemini/1.webp
       alt: 'Naršyklės adreso eilutė su adresu gemini.google.com, ji apibrėžta. Po ja – „Gemini“ puslapis: viršuje dešinėje mygtukas „Prisijungti“, apačioje teksto laukelis klausimui.'
@@ -114,7 +114,7 @@ steps:
     text: |
       Teksto laukelyje paspauskite mikrofoną ir kalbėkite. Žodžiai virsta tekstu. Išsiųskite jį kaip įprastai.
 
-      Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite.
+      Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite. Mikrofono nėra? Spauskite **Padariau, toliau**.
     image:
       src: third-party/lt/17-gemini/4.webp
       alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mikrofoną teksto laukelio dešinėje.
@@ -123,7 +123,7 @@ steps:
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliuso ženklą (**+**) (1), tada **Failų įkėlimas** (2). Telefone – **Nuotraukos** (2). Pasirinkite nuotrauką.
+      Paspauskite pliuso ženklą (**+**) (1), tada **Failų įkėlimas** (2). Telefone – **Nuotraukos** (2). Pasirinkite nuotrauką. Įrenginyje nuotraukų nėra? Spauskite **Padariau, toliau**.
 
       Parašykite klausimą ir išsiųskite. Pavyzdžiui:
 
@@ -177,7 +177,7 @@ steps:
     text: |
       Kompiuteryje užveskite pelę ant pokalbio ir paspauskite **Daugiau** (trys taškai) (1), tada **Ištrinti** (2).
 
-      Telefone atverkite meniu, tada pokalbį. Viršuje paspauskite **Daugiau** (3), **Ištrinti** (4). Klausia dar kartą? Vėl **Ištrinti**.
+      Telefone atverkite meniu, tada pokalbį. Viršuje paspauskite tris taškus (3), **Ištrinti** (4). Klausia dar kartą? Vėl **Ištrinti**.
     image:
       src: media/shared/gemini/delete.svg
       alt: 'Kairėje kompiuteris: 1 – trys taškai šalia pokalbio „Gemini“ skydelyje, 2 – eilutė su šiukšliadėže. Dešinėje telefonas su atvertu pokalbiu: 3 – trys taškai viršuje, 4 – eilutė su šiukšliadėže.'
