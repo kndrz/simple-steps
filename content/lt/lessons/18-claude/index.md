@@ -116,9 +116,9 @@ steps:
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
-      Lietuviškai balsu „Claude“ dar nekalba: kalbėkite angliškai arba spauskite **Padariau, toliau**. Teksto laukelyje paspauskite mygtuką su garso bangomis ir kalbėkite. Baigti naršyklėje – **Stop**.
+      Lietuviškai balsu „Claude“ dar nekalba: kalbėkite angliškai. Laukelyje paspauskite mygtuką su garso bangomis ir kalbėkite. Baigti naršyklėje – **Stop**.
 
-      Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite.
+      Pirmą kartą naršyklė arba telefonas paklaus apie mikrofoną: leiskite. Nekalbate angliškai ar nėra mikrofono? Spauskite **Padariau, toliau**.
     image:
       src: media/shared/claude/voice.svg
       alt: „Claude“ puslapis. Teksto laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su garso bangomis.
