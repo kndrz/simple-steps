@@ -76,5 +76,8 @@ loop ends after two rounds in a row with no MAJOR finding. Round 1 (2026-12-18):
 fixed or turned into rules; its board is [clear-r1.webp](clear-r1.webp). Round 2 (2026-12-19) first trimmed
 every step to its letter budget, then read again: 41 MAJOR, all fixed (most were a phone's real
 menu, the computer way in sight, and a first visit: a cookie window, a device already signed in),
-new rule `first-visit`; its board is [clear-r2.webp](clear-r2.webp). Round 3 is still due.
+new rule `first-visit`; its board is [clear-r2.webp](clear-r2.webp). Round 3 (2026-12-20): 19 MAJOR, new rules
+`mark-on`, `switch-state`, `mac-keys`; [clear-r3.webp](clear-r3.webp). Round 4 (2026-12-22) first checked the outside
+review of round 3 on the built site, then read again: 34 MAJOR, 30 fixed (the other 4 need a layout
+change: the way back on a phone), new rule `skip-in-tip`; [clear-r4.webp](clear-r4.webp).
 

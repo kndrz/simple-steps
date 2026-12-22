@@ -127,6 +127,23 @@ forks should read **Changed** and **Removed** before pulling).
   drawn still on; lesson 19's sign-in picture re-captured through copilot.com's own key. Forks: add
   copilot.com's key to your `meta.cookieWindows` if your visitors see that strip, and run
   `npm run i18n:status -- --mark <lang>/<id>` once per translation to quote its stamp.
+- **Clarity round 4: "skip this step" in sight, each phone its own picture, the way back from a
+  tab of this website.** Five readers and a checker read every published lesson again on the built
+  site (lt and en, each device version): of the outside review's MAJOR findings of round 3, all but
+  one are fixed (lesson 22's results list is still drawn for a computer); 34 new MAJOR, 30 fixed,
+  the other 4 are the way back on a phone (lessons 18-21, a layout change). New rule in
+  `lessons:check`, an error in a published lesson: `skip-in-tip` (a tip that says "… ? Skip this
+  step" or "Go to the next step" for a case the learner meets: say it in sight; new optional list
+  `meta.skipWords`). A step with a link to one of this website's own screens that opens in a new
+  tab (`tab:`) starts its part like an Open key: the next steps say "Do this step in the … tab"
+  (lesson 2). Lessons: "already there / nothing asked? go to step …" in sight (1, 3, 16, 19), an
+  iPhone's own password, + and photo menu and Back key drawn as Safari shows them (1, 6, 8, 11,
+  16, 22), the computer's way in sight (7, 8, 11, 23, 25), a photo of only the lines you need and
+  its Check yourself answer (6), a call or no message to paste (12), the AI button and the order
+  of presses in Chrome's AI panel (21), Copilot's four switches and its Gmail key (19), Edge's
+  Lithuanian button names (20), Cut and Copy in the order phones show them (25). `meta.touchWords`
+  (lt) knows the camera. Forks: fill `meta.skipWords` (optional) and run `npm run lessons:check`.
+  Board: `docs/review/clear-r4.webp`.
 - **Clarity round 3: a picture says what it marks, and the computer and the Mac are in sight.**
   Five readers and a checker read every step of 23 lessons again on the built site (lt and en,
   each device version) and against the vendors' own pages, signed out: 20 of the 25 outside MAJOR
