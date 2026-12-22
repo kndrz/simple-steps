@@ -89,7 +89,7 @@ steps:
     text: |
       „Gemini“ reikia „Google“ paskyros. Turite „Gmail“ ar „Android“ telefoną? Vadinasi, ją turite. Neturite? Susikurkite ją pamokoje „Susikurkite el. pašto dėžutę“ ir grįžkite.
 
-      Paspauskite **Prisijungti** ir pasirinkite paskyrą ar įrašykite el. paštą. **Prisijungti** nėra? Jūs prisijungę: eikite į 3 žingsnį.
+      Paspauskite **Prisijungti** ir prisijunkite taip pat, kaip prie „Gmail“. **Prisijungti** nėra? Jūs prisijungę: spauskite **Padariau, toliau**.
     image:
       src: third-party/lt/17-gemini/2.webp
       alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mygtuką „Prisijungti“ viršuje dešinėje.
@@ -137,16 +137,16 @@ steps:
   - title: Išjunkite DI mokymą iš savo pokalbių
     kind: do
     text: |
-      Telefone atverkite meniu. Paspauskite **Nustatymai** (1), **„Gemini“ istorija** (2) (telefone **Istorija**).
+      Telefone atverkite meniu viršuje kairėje. Paspauskite **Nustatymai** (1), **„Gemini“ istorija** (2) (telefone **Istorija**).
 
-      Nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus** (3), **Išjungti** (4). Nėra? Darbo ar mokyklos paskyra: praleiskite.
+      Nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus** (3), **Išjungti** (4). Nėra? Spauskite **Padariau, toliau**.
     image:
       src: media/shared/gemini/history.svg
       alt: „Gemini“ puslapis. 1 – nustatymai su krumpliaračiu šoninio skydelio apačioje. 2 – eilutė su laikrodžiu mažame meniu. 3 – apibrėžtas pažymėtas žymimasis langelis. 4 – apibrėžtas tamsus mygtukas.
       marked: [Nustatymai, „Gemini“ istorija, 'Pokalbio turinys, įskaitant tekstą ir įkėlimus', Išjungti]
       unmarked: {Istorija: device}
     tip: |
-      Jei nieko nekeičiate, „Google“ gali naudoti jūsų pokalbius savo DI mokyti. Pokalbiai liks kaip buvę.
+      Jei nieko nekeičiate, „Google“ gali naudoti jūsų pokalbius savo DI mokyti. Pokalbiai liks kaip buvę. Darbo ar mokyklos paskyroje šio nustatymo gali nebūti.
 
       Nenorite jokio pokalbių sąrašo? Lange **„Gemini“ istorija** viršuje paspauskite mygtuką, rodantį, kad istorija įjungta, tada **Išjungti**. „Google“ pokalbius vis tiek laiko apie du mėnesius.
     warning: 'Net ir išjungus, dalį pokalbių skaito žmonės: nerašykite paslapčių.'
@@ -155,7 +155,7 @@ steps:
     text: |
       Meniu uždarytas? Atverkite jį (1). Šalia **Naujas pokalbis** (2) paspauskite **Laikinas pokalbis** (3): punktyru nupieštą kalbos burbulą.
 
-      Klauskite. Nėra? Darbo ar mokyklos paskyroje jo nebūna: praleiskite.
+      Klauskite. Nėra? Spauskite **Padariau, toliau**.
     image:
       src: media/shared/gemini/temporary.svg
       alt: „Gemini“ šoninis skydelis. 1 – meniu ženklas viršuje. 2 – naujo pokalbio eilutė su pieštuku. 3 – šalia jos apibrėžtas punktyru nupieštas pokalbio burbulas.
@@ -171,7 +171,7 @@ steps:
         - Laikinas pokalbis į aplanką neįsegamas. Kai išeinate, jo nebegalima atidaryti.
         - „Google“ savo kopiją vis tiek laiko apie du mėnesius.
         - Taigi į jūsų aplanką nepatenka nieko, bet paslaptis tai nėra.
-    tip: Išėjus iš pokalbio, jo nebegalima atidaryti. Laikinas pokalbis nerodomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti. „Google“ jį vis tiek laiko apie du mėnesius.
+    tip: Darbo ar mokyklos paskyroje jo gali nebūti. Išėjus iš pokalbio, jo nebegalima atidaryti. Laikinas pokalbis nerodomas jūsų pokalbių sąraše ir nenaudojamas DI mokyti. „Google“ jį vis tiek laiko apie du mėnesius.
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |

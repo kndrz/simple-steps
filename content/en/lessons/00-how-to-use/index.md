@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "850aad031819", practice: "834b28dfb606"}
+translatedFrom: {lang: lt, source: "2601b0f8dc9e", practice: "834b28dfb606"}
 order: 0
 reviewed: 2026-12-20
 group: internet
@@ -56,7 +56,6 @@ steps:
       src: media/en/00-how-to-use/3.webp
       alt: A screenshot of a lesson. An arrow points at the “I did it” box. It is still empty.
       marked: [I did it]
-      unmarked: {'I did it, next': later, Skip this step: later}
     tip: 'The circles at the top show each step. Green with a tick: done. Grey: skipped or read. Empty: not seen yet.'
   - title: Make the picture bigger
     kind: do
@@ -74,7 +73,7 @@ steps:
     text: |
       Some steps have a short video. Press the **Play** button.
 
-      Captions (subtitles) are shown at the bottom. Press **Show me again** to see it from the start.
+      Captions (subtitles) are shown at the bottom. To see it from the start, press the round arrow, **Show me again**.
     video:
       mp4: media/en/00-how-to-use/5.mp4
       webm: media/en/00-how-to-use/5.webm

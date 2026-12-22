@@ -7,7 +7,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 24-take-photo
 status: published
-translatedFrom: {lang: lt, source: "5346d98dae19", practice: "b4536f6e945e"}
+translatedFrom: {lang: lt, source: "a2cef2360aa4", practice: "b4536f6e945e"}
 order: 24
 group: device
 title: Take a photo and send it
@@ -62,11 +62,11 @@ steps:
     text: |
       Press the small picture next to the round button (1). Your photo opens.
 
-      Put two fingers on it and spread them apart (2). Are the small details sharp?
+      Put two fingers on it and spread them apart (2). Are the small details sharp? Blurry? Take it again in more light, holding the phone still.
     image:
       src: media/shared/basics/photo-zoom.svg
       alt: 'Two phones. 1: in the camera, the small picture next to the round button, circled. 2: the photo open, and two fingers moving apart.'
-    tip: Pinch your fingers together and the photo gets small again. Blurry? Take it again in more light, holding the phone still.
+    tip: Pinch your fingers together and the photo gets small again.
   - title: Send the photo
     kind: do
     away: true

@@ -101,14 +101,9 @@ export default async function capture(cap: Capture) {
     { target: check, arrow: 'right' },
   ]);
 
-  // 7. Logged in: "My progress" lists the finished lesson as Done, as the other device will (clarity
-  // round 4: the picture marked "Log out on this device", a side remark, not the step's point).
+  // The code is right: the site logs in (the real flow; step 7's picture is the email's link, below).
   await check.click();
   await page.locator('[data-step="done"]').waitFor();
-  await open(cap.pageUrl('progress'));
-  const finished = page.locator('.progress-row[data-state="done"]:visible').first();
-  await finished.waitFor();
-  await cap.shot(page, '7', [{ target: finished.locator('.progress-state'), arrow: 'right', fit: true, pad: 4 }]);
 
   // 5. The email with the code: the site's own template, filled the way the server fills it.
   const config = parseConfig(readFileSync(process.env.SITE_CONFIG || 'site.config.yaml', 'utf8'));
@@ -132,4 +127,14 @@ export default async function capture(cap: Capture) {
   await cap.shot(mail, '5', [{ target: mail.getByText(core.spacedCode(CODE), { exact: true }), fit: true, pad: 14, arrow: 'right' }], {
     scroll: false,
   });
+
+  // 7. On the other device: the same email, its link at the end is what the learner presses there
+  // (outside review of round 5: the picture marked the "Finished" state, not the link).
+  const link = mail.locator('a[href]').last();
+  // A little room above the link, so its ring leaves the line before it readable.
+  await link.evaluate((a) => {
+    a.style.display = 'inline-block';
+    a.style.marginTop = '20px';
+  });
+  await cap.shot(mail, '7', [{ target: link, fit: true, pad: 6, arrow: 'right' }]);
 }

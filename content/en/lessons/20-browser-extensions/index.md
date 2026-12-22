@@ -36,7 +36,7 @@
 # pages above exist in most languages (add ?hl=<code> to the address). This lesson has no country facts.
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: "9026780553c8", practice: "3b70305bd840"}
+translatedFrom: {lang: lt, source: "1aac517910f0", practice: "3b70305bd840"}
 unverified: "Edge's words (Get, Allow, Add extension, Extensions, More actions, Remove from Microsoft Edge, Remove) come from Microsoft's help page (read 2026-12-22), not a real Edge screen; Chrome's words were read on the live store, Google's help pages and Chromium's string files"
 order: 20
 group: internet
@@ -66,13 +66,13 @@ steps:
   - title: What an extension is
     kind: read
     text: |
-      A browser is the program you open websites with, such as Chrome or Edge. An extension is a small extra program you add to it. One blocks adverts. Another checks spelling or translates pages.
+      A browser is the program you open websites with, such as Chrome or Edge. An extension is a small extra program you add to it. This lesson is for a computer.
 
       Added extensions are behind the button with a puzzle piece at the top right.
     image:
       src: media/shared/browser/extension.svg
       alt: A browser window. On the page there is a large puzzle piece. An arrow points from it to the puzzle button at the top right, which is circled.
-    tip: Extensions are made for the browser on a computer, so this lesson is for a computer. Having none at all is a safe choice.
+    tip: Extensions are made for the browser on a computer. One blocks adverts, another checks spelling or translates pages. Having none at all is a safe choice.
   - title: What an extension can see
     kind: read
     text: |
@@ -101,7 +101,7 @@ steps:
   - title: Look at who made it
     kind: do
     text: |
-      Press any extension. On its page, under the name, you see who offers it.
+      Search the store for “translate” and press Google Translate. On its page, under the name, you see who offers it.
 
       The maker should be a company you know, not a name nobody knows. A tick badge next to the maker means that Google has checked who the maker is.
     image:
@@ -147,7 +147,7 @@ steps:
   - title: Keep it where you can see it
     kind: do
     text: |
-      You added nothing? Just read this step and the next one.
+      You added nothing? Press **I did it, next**.
 
       At the top right, press the button with a puzzle piece, **Extensions** (1). In the list, press the pin next to the extension's name (2).
     image:
@@ -158,17 +158,17 @@ steps:
   - title: Remove an extension
     kind: do
     text: |
+      You added nothing? Press **I did it, next**.
+
       Press the button with a puzzle piece again. Next to the extension you want to remove, press the three dots (1).
 
       In the menu, choose **Remove from Chrome** (2), in Edge **Remove from Microsoft Edge**. Then confirm with **Remove**.
-
-      You can add it again later from the store.
     image:
       src: media/shared/browser/extension-remove.svg
       alt: The list of extensions. The three dots next to the first one are marked 1. In the menu that opened, the line with a bin is circled and marked 2.
       marked: [Remove from Chrome, Remove from Microsoft Edge]
       unmarked: {Remove: later}
-    tip: Remove everything you do not use or do not remember adding.
+    tip: Remove everything you do not use or do not remember adding. You can add it again later from the store.
   - title: Signs that something is wrong
     kind: spot
     text: |

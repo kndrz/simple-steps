@@ -32,7 +32,7 @@
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: "b2c427294128", practice: "e3a697b956fd"}
+translatedFrom: {lang: lt, source: "a1a763db5398", practice: "e3a697b956fd"}
 countryChecked: [step 1 tip, step 2 tip]
 order: 21
 group: safe
@@ -87,11 +87,12 @@ steps:
       Press **Open en.wikipedia.org**, open a Wikipedia article and press the AI button (1).
 
       In the field (2), write **What is this page about? Answer in five sentences.** Press the arrow (3).
+
+      No AI button, or it asks you to sign in? Press **I did it, next**.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'The browser with an article and the AI panel. 1: the star button at the top right, circled. 2: the field at the bottom of the panel, with a question. 3: the round arrow button next to it, circled.'
     tip: 'Some countries do not have the AI button yet. Copilot works only in an Edge signed in to a Microsoft account. Gemini works only in a Chrome signed in to Google. You need no account for the rest of this lesson. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it.'
-    warning: No AI button, or it asks you to sign in? Press **Skip this step**.
   - title: What it can see
     kind: read
     text: |
@@ -181,7 +182,7 @@ steps:
 
       In Chrome, press the three dots (1), then **Settings** (2). Open **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5).
 
-      Not there? Skip this step.
+      Not there? Nothing to switch off: press **I did it, next**.
     image:
       src: media/shared/browser/ai-off-chrome.svg
       alt: 'Browser settings. 1: the three dots at the top right. 2: the line with a cog in their menu. 3: the line with a star on the left. 4: a line with an arrow ›. 5: the third switch of its page, still on.'
@@ -194,7 +195,7 @@ steps:
 
       Many fake “AI” extensions copy famous names. You do not need one: the website of the AI does the same work.
 
-      Still want an extension? First look at its maker.
+      Still want an extension? First check who made it.
     image:
       src: media/shared/browser/store-maker.svg
       alt: The page of one extension in the store. Under its name, the line with the maker and a small tick badge is circled.

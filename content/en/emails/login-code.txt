@@ -16,4 +16,3 @@ Another phone or computer? Open this email there and press this link, then type 
 {{site.home}}save/
 
 {{site.name}}
-{{site.url}}

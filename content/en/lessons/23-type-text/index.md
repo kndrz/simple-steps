@@ -8,7 +8,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "e8eb4792e209", practice: "495e2572599c"}
+translatedFrom: {lang: lt, source: "354fd5c5ee55", practice: "495e2572599c"}
 order: 23
 group: device
 title: Type in a box
@@ -66,9 +66,9 @@ steps:
     text: |
       Now for real. Find the notes app on your phone: its icon looks like a notepad. Press it.
 
-      No notes app? Open your messages app and any chat. Press the box at the bottom where you type.
+      No notes app? Open any chat in your messages. Press the box at the bottom where you type.
 
-      On a computer, any notes or text program will do.
+      On a computer: Start button, type Notepad, Enter. Mac: open Notes. Chromebook: start a new email.
     image:
       src: media/shared/basics/home-notes.svg
       alt: A phone's home screen with app icons. The notes app, which looks like a notepad, is circled.
@@ -77,9 +77,9 @@ steps:
     kind: do
     away: true
     text: |
-      In the notes app, start a new note: press the plus sign **+** or the pencil (1). In a chat, skip this: you type in its box.
+      In the notes app, start a new note: press the plus sign **+** or the pencil (1). In a chat or an email, skip this: you type in its box.
 
-      Type a short list (2), for example: bread, milk, apples. In a chat, do not send it.
+      Type a short list (2), for example: bread, milk, apples. In a chat or an email, do not send it.
     image:
       src: media/shared/basics/note-type.svg
       alt: 'Two phones with a notes app. 1: the round plus sign in the list of notes, circled. 2: a new note with three typed lines, circled.'

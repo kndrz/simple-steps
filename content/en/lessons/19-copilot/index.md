@@ -54,7 +54,7 @@
 # see the screen, say what the button does and keep the English name next to it.
 id: 19-copilot
 status: published
-translatedFrom: {lang: lt, source: "100f1ad9032b", practice: "06ff4192bb14"}
+translatedFrom: {lang: lt, source: "10f939c981c4", practice: "06ff4192bb14"}
 unverified: copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-20); what follows Next, the plus sign and its menu, and where your name, the settings and the new-chat pencil (step 7) sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
 group: ai
@@ -98,9 +98,9 @@ steps:
     kind: do
     away: notice
     text: |
-      Press **Sign in**; on a phone it may be the round button at the top right. None there? You are signed in: go on to step 3.
+      Press **Sign in**; on a phone it may be the round button at the top right. None there? You are signed in: press **I did it, next**.
 
-      On Microsoft's page **Sign in**: no account? Press **Create one!** Use Gmail? Lower down, press **Continue with Google**. Else type your personal email address and press **Next**.
+      On Microsoft's page **Sign in**: use Gmail? Lower down, press **Continue with Google**. No account? Press **Create one!** Else type your personal email address and press **Next**.
     image:
       src: third-party/en/19-copilot/2.webp
       alt: Microsoft's page Sign in. The field for an email address is circled; under it, an arrow points at the link Create one! At the bottom, the button Continue with Google is circled.
@@ -150,22 +150,22 @@ steps:
     text: |
       On a phone, first open the menu at the top left. Press your name, then **Settings** and **Personalization** (1).
 
-      Switch off **Saved memories** (2) and, lower down, **Allow ads personalization** (3). No **Personalization**? Skip this step.
+      Switch off **Saved memories** (2) and, lower down, **Allow ads personalization** (3). No **Personalization**? In the profile menu, **Privacy**: switch off both training switches.
     image:
       src: media/shared/copilot/settings.svg
       alt: 'The settings of Copilot. 1 marks the section with a person sign. It has four switches, all on: 2 is the first one, 3 the last one.'
       marked: [Personalization, Saved memories, Allow ads personalization]
-      unmarked: {Settings: earlier}
+      unmarked: {Settings: earlier, Privacy: later}
     tip: |
       **Saved memories** are the details Copilot keeps about you. **Allow ads personalization** lets ads use your chats. There is no training switch: Microsoft says chats in the new Copilot app do not train its AI models. **Settings** is the line with a gear.
 
       Want to delete what is already saved too? Press **Manage**, then **Delete all memories**. It cannot be undone.
 
-      No **Personalization**? Then your Copilot is the older one: open **Privacy** in the profile menu. There, switch off **Training on conversation activity** and **Training on voice conversations**.
+      No **Personalization**? Then your Copilot is the older one. The two switches in **Privacy** are **Training on conversation activity** and **Training on voice conversations**.
   - title: 'Practise: ask, then delete'
     kind: do
     text: |
-      Copilot has no temporary chat. Start a new chat: press the pencil (1) at the top of the menu. On a phone, open the menu first. Ask a made-up question, such as “What can I cook with rice and two eggs?” Press the arrow (2).
+      Copilot has no temporary chat. Start a new chat: press the pencil (1) at the top of the menu. On a phone, open the menu first. Ask any question, such as “What can I cook with rice and two eggs?” Press the arrow (2).
 
       Once you have the answer, delete this chat: that is step 8.
     image:

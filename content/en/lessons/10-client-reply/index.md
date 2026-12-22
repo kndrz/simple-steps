@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "0511d8b8f9bb", practice: "bcb618595855"}
+translatedFrom: {lang: lt, source: "3b48b3326da5", practice: "bcb618595855"}
 order: 10
 group: work
 reviewed: 2026-12-19
@@ -42,15 +42,17 @@ steps:
     kind: do
     away: true
     text: |
-      Do every step on the device with the message. Hold a finger on it, then **Copy** or the two sheets. In an email, first drag the markers over the lines you need, without names, addresses or account numbers.
+      Message on another device? Open this lesson there. Hold a finger on the message. In an email, drag the markers over the lines you need, without names, addresses or account numbers. Then **Copy** or the two sheets.
 
-      On a computer: select them with the mouse, Ctrl and C (Mac: Cmd and C).
+      On a computer: select the lines with the mouse, Ctrl and C (Mac: Cmd and C).
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'A messaging app on a phone. A finger is held on the client''s message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
       marked: [Copy]
     tip: |
       To select with the mouse, press at the first word, hold the button and move to the last word.
+
+      To find your place on the other device, open this website there the way you opened it here. Press **Lessons**, then open this lesson.
   - title: Paste it into the AI app
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -101,7 +103,7 @@ steps:
   - title: Check it and copy it
     kind: do
     text: |
-      The reply is sent in your name. Check the dates, prices and promises. AI may have added what you did not say.
+      The reply goes out in your name. Check the dates, prices and promises. AI may have added what you did not say.
 
       Under the reply, press the two sheets. The reply is now copied.
     image:

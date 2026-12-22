@@ -69,13 +69,13 @@ steps:
   - title: Kas yra plėtinys
     kind: read
     text: |
-      Naršyklė – programa, kuria atidarote svetaines, pavyzdžiui, „Chrome“ ar „Edge“. Plėtinys – maža papildoma programa, kurią prie jos pridedate. Vienas blokuoja reklamas, kitas tikrina rašybą ar verčia puslapius.
+      Naršyklė – programa, kuria atidarote svetaines, pavyzdžiui, „Chrome“ ar „Edge“. Plėtinys – maža papildoma programa, kurią prie jos pridedate. Ši pamoka – kompiuteriui.
 
       Įdiegti plėtiniai slepiasi už mygtuko su dėlionės detale viršuje dešinėje.
     image:
       src: media/shared/browser/extension.svg
       alt: Naršyklės langas. Puslapyje – didelė dėlionės detalė. Rodyklė nuo jos veda į mygtuką su dėlionės detale viršuje dešinėje, jis apibrėžtas.
-    tip: Plėtiniai skirti kompiuterio naršyklei, todėl ši pamoka – kompiuteriui. Neturėti nė vieno – saugus pasirinkimas.
+    tip: Plėtiniai skirti kompiuterio naršyklei. Vienas blokuoja reklamas, kitas tikrina rašybą ar verčia puslapius. Neturėti nė vieno – saugus pasirinkimas.
   - title: Ką plėtinys mato
     kind: read
     text: |
@@ -104,7 +104,7 @@ steps:
   - title: Pažiūrėkite, kas jį sukūrė
     kind: do
     text: |
-      Paspauskite bet kurį plėtinį. Jo puslapyje po pavadinimu parašyta, kas jį siūlo.
+      Parduotuvės paieškoje parašykite „Google vertėjas“ ir jį paspauskite. Jo puslapyje po pavadinimu parašyta, kas jį siūlo.
 
       Kūrėjas turi būti įmonė, kurią žinote, o ne niekam nežinomas vardas. Ženklelis su varnele šalia kūrėjo reiškia, kad „Google“ patikrino jo tapatybę.
     image:
@@ -150,7 +150,7 @@ steps:
   - title: Laikykite jį matomoje vietoje
     kind: do
     text: |
-      Nieko neįdiegėte? Šį ir kitą žingsnį tik perskaitykite.
+      Nieko neįdiegėte? Spauskite **Padariau, toliau**.
 
       Viršuje dešinėje paspauskite mygtuką su dėlionės detale, **Plėtiniai** (1). Sąraše šalia plėtinio pavadinimo paspauskite smeigtuką (2).
     image:
@@ -161,17 +161,17 @@ steps:
   - title: Pašalinkite plėtinį
     kind: do
     text: |
+      Nieko neįdiegėte? Spauskite **Padariau, toliau**.
+
       Vėl paspauskite mygtuką su dėlionės detale. Šalia plėtinio, kurį norite pašalinti, paspauskite tris taškus (1).
 
       Meniu pasirinkite **Pašalinti iš „Chrome“** (2), „Edge“ – **Pašalinti iš „Microsoft Edge“**. Tada patvirtinkite mygtuku **Pašalinti**.
-
-      Vėliau jį galėsite vėl įsidiegti iš parduotuvės.
     image:
       src: media/shared/browser/extension-remove.svg
       alt: Plėtinių sąrašas. Trys taškai šalia pirmojo plėtinio pažymėti skaičiumi 1. Atsidariusiame meniu eilutė su šiukšliadėže apibrėžta ir pažymėta skaičiumi 2.
       marked: [Pašalinti iš „Chrome“, Pašalinti iš „Microsoft Edge“]
       unmarked: {Pašalinti: later}
-    tip: Pašalinkite viską, ko nenaudojate arba neprisimenate įdiegę.
+    tip: Pašalinkite viską, ko nenaudojate arba neprisimenate įdiegę. Pašalintą plėtinį vėliau galėsite vėl įsidiegti iš parduotuvės.
   - title: Ženklai, kad kažkas negerai
     kind: spot
     text: |

@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: "9c2081caf99d", practice: "e04458bb8831"}
+translatedFrom: {lang: lt, source: "b838acb95473", practice: "e04458bb8831"}
 order: 8
 group: work
 reviewed: 2026-12-19
@@ -71,7 +71,7 @@ steps:
     tip: |
       You already have a photo? Press **Photos** instead of **Camera** (iPhone: **Photo Library**). In a phone's browser you can add a photo without an account, but only a few a day for free.
 
-      On a computer? To find your place on the phone, open this website there the way you opened it here. Press **Lessons**, open this lesson and go on to step 2.
+      On a computer? To find your place on the phone, open this website there the way you opened it here. Press **Lessons** and open this lesson: start at step 1 there.
   - title: Take the photo
     kind: do
     text: |
