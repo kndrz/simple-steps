@@ -52,6 +52,10 @@
 #   there is no temporary-chat button and no chat list (steps 7, 8 say: skip). The signed-in words (your
 #   name, the profile menu's line, whether the switch then says „Tobulinti“ as in the catalog, „Laikinas
 #   pokalbis“, „Ištrinti“, „Ištrinti pokalbį“, „Archyvuoti“) are still the catalog's: unverified: stays.
+# - Step 2, the key under the email field: "Continue" (read live 2026-12-20, en); lt „Tęsti“ is
+#   browser.auth.login.continue in the page catalog (lt.c4fba349e0.json, read 2026-12-22), beside
+#   browser.auth.login.title „Prisijungti arba registruotis“. The emailed code: browserAuth.verificationCodeHeading.
+# - Step 5, a computer: drawing plus-devices.svg = phone-plus.svg + plus.svg side by side (outside review 2026-12-22).
 # - Cookie window (short line 1, step 1): chatgpt.com on a phone, signed out, from the EU, checked
 #   2026-12-19: „Naudojame slapukus“, keys „Atmesti nebūtinus“ / „Priimti visus“.
 # - Dictation (step 4), read 2026-12-19 in chatgpt.com's shipped code (the message box's dictation bar,
@@ -84,7 +88,7 @@ level: confident
 ai-stage: ask
 teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
-reviewed: 2026-12-14
+reviewed: 2026-12-20
 short:
   - „ChatGPT“ – bendrovės „OpenAI“ DI programėlė. Klausti raštu nemokama. Žemiau paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
   - Nemokama paskyra išsaugo jūsų pokalbius. Be jos klausti irgi galima, bet niekas neišsaugoma.
@@ -114,14 +118,17 @@ steps:
     kind: do
     away: notice
     text: |
-      Paspauskite **Registruotis nemokamai** (1). Telefone jo nėra: spauskite **Prisijungti**, tinka ir naujai paskyrai.
+      Prisijungę (viršuje nėra **Prisijungti**)? Eikite į 3 žingsnį.
 
-      Lange (2) įrašykite el. pašto adresą arba rinkitės „Google“ ar „Apple“. Ekranas paklaus vardo ir gimimo datos. Gali tekti įrašyti kodą iš el. pašto.
+      Paspauskite **Registruotis nemokamai** (1) arba, turint paskyrą, **Prisijungti**. Telefone yra tik **Prisijungti**: tinka ir naujai paskyrai.
+
+      Lange (2) rinkitės „Google“ ar „Apple“ arba įrašykite el. paštą ir spauskite **Tęsti** (3). Įrašykite kodą iš gauto laiško.
     image:
       src: media/shared/chatgpt/sign-up.svg
-      alt: „ChatGPT“ puslapis. Skaičiumi 1 pažymėtas registracijos mygtukas viršuje dešinėje. Skaičiumi 2 – atsidaręs langas su trimis prisijungimo būdais ir laukeliu el. pašto adresui.
-      marked: [Registruotis nemokamai]
-    tip: Klausti galima ir be paskyros, bet tada niekas neišsaugoma. Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
+      alt: „ChatGPT“ puslapis. 1 – registracijos mygtukas viršuje dešinėje. 2 – atsidaręs langas su trimis prisijungimo būdais ir el. pašto laukeliu. 3 – tamsus mygtukas po juo.
+      marked: [Registruotis nemokamai, Tęsti]
+      unmarked: {Prisijungti: earlier}
+    tip: Tada ekranas paklaus vardo ir gimimo datos. Klausti galima ir be paskyros, bet tada niekas neišsaugoma. Dar neturite el. pašto adreso? Jį susikursite pamokoje „Susikurkite el. pašto dėžutę“, tada grįžkite čia. Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
   - title: Užduokite pirmąjį klausimą
     kind: do
     text: |
@@ -133,33 +140,34 @@ steps:
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
-    tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
+    tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje „Pirmasis klausimas dirbtiniam intelektui“.
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
       Paspauskite mikrofoną (1) ir pasakykite klausimą. Tada paspauskite kvadratėlį (2), ne mėlyną rodyklę: žodžiai atsiras teksto laukelyje. Patikrinkite juos ir išsiųskite.
 
-      Pirmą kartą leiskite naudotis mikrofonu.
+      Pirmą kartą leiskite naudotis mikrofonu. Mikrofono nėra? Šį žingsnį praleiskite.
     image:
       src: media/shared/chatgpt/voice.svg
-      alt: 'Du „ChatGPT“ puslapiai. Kairėje 1 žymi mikrofoną teksto laukelyje. Dešinėje, kol kalbate, laukelį užpildo banguota linija; 2 žymi apvalų mygtuką su kvadratėliu jo gale.'
+      alt: Du „ChatGPT“ puslapiai. Kairėje 1 žymi mikrofoną teksto laukelyje. Dešinėje, kol kalbate, laukelyje banguota linija; 2 žymi apvalų mygtuką su kvadratėliu, ne mėlyną rodyklę šalia.
+      marked: [mikrofoną, kvadratėlį]
     tip: |
-      Mėlyna rodyklė žodžius išsiunčia nepatikrintus, kryželis įrašą išmeta. Užvedus pelę, mikrofonas rodo užrašą **Diktuoti**, garso bangos – **Pradėti pokalbį balsu**. Kompiuteris be mikrofono? Šį žingsnį praleiskite.
+      Mėlyna rodyklė žodžius išsiunčia nepatikrintus, kryželis įrašą išmeta. Užvedus pelę, mikrofonas rodo užrašą **Diktuoti**, garso bangos – **Pradėti pokalbį balsu**.
 
       Garso bangos šalia mikrofono pradeda pokalbį balsu: „ChatGPT“ atsako garsiai. Jį baigia išėjimo mygtukas. Nemokamame plane jis turi dienos limitą. Rašyti galima ir po jo.
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliusą (**+**) (1), tada **Nuotraukos** (2). „iPhone“ vietoj to rodo savo meniu. Kompiuteryje – pirma eilutė, **Pridėti nuotraukų**. Pasirinkite nuotrauką.
+      Paspauskite pliusą (**+**) (1), tada **Nuotraukos** (2). „iPhone“ – **Nuotraukų biblioteka** (3). Kompiuteryje – **Pridėti nuotraukų** (4). Pasirinkite nuotrauką.
 
       Parašykite klausimą ir išsiųskite, pavyzdžiui:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
-      src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – antroji meniu eilutė su paveikslėliu.'
-      marked: [+, Nuotraukos]
-    tip: 'Kompiuterio meniu eilutė **Pridėti nuotraukų** turi sąvaržėlę. Prisijungus ji gali vadintis **Pridėti nuotraukų ir failų**. „iPhone“ meniu rinkitės nuotraukų biblioteką. „ChatGPT“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
+      src: media/shared/chatgpt/plus-devices.svg
+      alt: '„ChatGPT“ „Android“, „iPhone“ ir kompiuteryje. 1 – pliusas visuose. „Android“: 2 – antroji eilutė su paveikslu. „iPhone“: 3 – pirmoji eilutė su paveikslu. Kompiuteris: 4 – pirmoji eilutė su sąvaržėle.'
+      marked: [+, Nuotraukos, Nuotraukų biblioteka, Pridėti nuotraukų]
+    tip: 'Kompiuterio meniu eilutė **Pridėti nuotraukų** turi sąvaržėlę. Prisijungus ji gali vadintis **Pridėti nuotraukų ir failų**. „ChatGPT“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Tam skirta visa pamoka, kurios pavyzdys – laiškas: „Laiško nuotrauka – paklauskite DI“.'
   - title: Išjunkite DI mokymą iš savo pokalbių
     kind: do
     text: |
@@ -174,13 +182,16 @@ steps:
   - title: Asmeniškiems dalykams – laikinas pokalbis
     kind: do
     text: |
+      Be paskyros šio žingsnio nėra: praleiskite.
+
       Telefone atverkite šoninį meniu: du brūkšniai viršuje kairėje. Paspauskite pieštuką (1), tada punktyrinį debesėlį (2). Nėra? Spauskite teksto laukelį.
 
-      Klauskite, kai parašyta **Laikinas pokalbis**. Be paskyros jo nėra: praleiskite.
+      Klauskite, kai parašyta **Laikinas pokalbis**.
     image:
       src: media/shared/chatgpt/temporary.svg
       alt: „ChatGPT“ puslapis su tuščiu nauju pokalbiu. 1 – apibrėžtas pieštukas naujam pokalbiui šoniniame meniu. 2 – viršuje dešinėje apibrėžtas punktyru nupieštas pokalbio burbulas.
       marked: [pieštuką, punktyrinį debesėlį]
+      unmarked: {Laikinas pokalbis: later}
     explain:
       diagram: what-goes-where
       rows:
@@ -196,15 +207,16 @@ steps:
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
-      Pokalbiai – šoniniame meniu. Telefone pirma atverkite jį: du brūkšniai viršuje kairėje. Kompiuteryje užveskite pelę ant pokalbio.
+      Be paskyros praleiskite. Telefone atverkite šoninį meniu (du brūkšniai kairėje). Kompiuteryje – pelę ant pokalbio.
 
-      Paspauskite tris taškus (1), **Ištrinti** (2) ir patvirtinkite: **Ištrinti pokalbį**. Be paskyros sąrašo nėra: praleiskite.
+      Paspauskite tris taškus (1), **Ištrinti** (2). Telefone taškų nėra? Palaikykite pirštą ant pokalbio. Failus pasilikti? Nuimkite jų varnelę. Tada **Ištrinti pokalbį**: atkurti nebus galima.
     image:
       src: media/shared/chatgpt/delete.svg
       alt: „ChatGPT“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 – apibrėžti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
       marked: [tris taškus, Ištrinti]
+      unmarked: {Ištrinti pokalbį: later}
     tip: |
-      Telefone trijų taškų nematote? Paspauskite ir palaikykite pokalbio pavadinimą, tada pasirinkite ištrynimą ir patvirtinkite. Taip ir „ChatGPT“ programėlėje. „Archyvuoti“ pokalbį tik paslepia. Ištrintą pokalbį „OpenAI“ per 30 dienų ištrina iš savo sistemų.
+      Varnelė prie failų – **Taip pat ištrinti šiame pokalbyje įkeltus arba sukurtus failus**. Taip ir „ChatGPT“ programėlėje. „Archyvuoti“ pokalbį tik paslepia. Ištrintą pokalbį „OpenAI“ per 30 dienų ištrina iš savo sistemų.
 
       Visi pokalbiai iš karto: **Nuostatos**, **Duomenų valdymas**, tada **Ištrinti viską** (atkurti jų nebus galima). Programėlėje ieškokite **Ištrinti visus pokalbius** arba mygtuko, kuris išvalo pokalbių istoriją.
 ---

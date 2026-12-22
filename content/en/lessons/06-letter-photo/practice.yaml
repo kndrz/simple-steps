@@ -31,7 +31,7 @@ try:
 check:
   - question: Your photo of the letter cuts off the bottom of the sheet. What do you do?
     answers:
-      - text: Take the photo again, with the whole sheet in it.
+      - text: Take the photo again, with the amount and the date in it.
         right: true
         why: The amount and the date are often at the bottom. AI can only read what is in the photo.
       - text: Send it. The top part is enough.

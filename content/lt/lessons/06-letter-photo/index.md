@@ -49,9 +49,9 @@ steps:
     text: |
       Padėkite lapą šviesioje vietoje. Telefoną laikykite tiesiai virš lapo.
 
-      Fotografuokite tik reikalingas eilutes – be savo vardo, adreso ir sąskaitos numerio. Neryšku? Fotografuokite dar kartą.
+      Fotografuokite tik reikalingas eilutes – be savo vardo, adreso ir asmens kodo. Neryšku? Fotografuokite dar kartą.
 
-      Skaitote kompiuteryje? Toliau – telefone: atsidarykite ten šią svetainę, šią pamoką ir 2 žingsnį.
+      Kompiuteryje? Toliau – telefone: atsidarykite ten „{{site.name}}“ taip pat, kaip čia, šią pamoką ir 2 žingsnį.
     image:
       src: media/shared/ai/photo-document.svg
       alt: Telefonas laikomas tiesiai virš lapo, gulinčio ant stalo. Jo ekrane – lapo tekstas. Saulė rodo, kad vieta šviesi.
@@ -62,15 +62,15 @@ steps:
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Šalia teksto laukelio paspauskite pliuso ženklą (**+**) (1), tada **Nuotraukos** (2). Pasirinkite ką tik padarytą nuotrauką.
+      Paspauskite pliusą (**+**) (1), tada **Nuotraukos** (2). „iPhone“ telefone – **Nuotraukų biblioteka** (3). Pasirinkite ką tik padarytą nuotrauką.
 
       Kompiuteryje? Telefone atsidarykite šią svetainę, šią pamoką ir 2 žingsnį.
     image:
       src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – antroji meniu eilutė su paveikslėliu.'
-      marked: [+, Nuotraukos]
+      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
+      marked: [+, Nuotraukos, Nuotraukų biblioteka]
     tip: |
-      Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. Nuotraukos dar nepadarėte? Vietoj **Nuotraukos** paspauskite **Kamera**.
+      Telefono naršyklėje nuotrauką galima pridėti ir be paskyros. Nuotraukos dar nepadarėte? Vietoj **Nuotraukos** paspauskite **Kamera** („iPhone“ – **Fotografuoti**).
 
       Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
   - title: Paklauskite, ko iš jūsų norima

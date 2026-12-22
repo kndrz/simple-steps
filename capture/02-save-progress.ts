@@ -51,8 +51,19 @@ export default async function capture(cap: Capture) {
     await page.waitForLoadState('networkidle');
   };
 
-  // Some progress first: lesson 0 opened and finished.
-  for (const step of ['1', '2', '3', 'done']) await open(cap.pageUrl('lessons', '00-how-to-use', step));
+  // Some progress first: lesson 0 finished as a learner finishes it, every task ticked "I did it" (a step
+  // that asks for the device: its first answer), then its end page. Reaching the end alone is not Done.
+  for (let n = 1; n < 40; n++) {
+    const res = await page.goto(cap.pageUrl('lessons', '00-how-to-use', String(n)));
+    if (!res || res.status() === 404) break;
+    await page.waitForLoadState('networkidle');
+    const device = page.locator('[data-device-choices] a:visible').first();
+    const href = (await device.count()) ? await device.getAttribute('href') : null;
+    if (href) await open(new URL(href, page.url()).href);
+    const tick = page.locator('#did-it');
+    if (await tick.count()) await tick.check();
+  }
+  await open(cap.pageUrl('lessons', '00-how-to-use', 'done'));
 
   // 1. Progress is kept on this device: the lesson you finished says Done.
   await open(cap.pageUrl('lessons'));
@@ -61,6 +72,10 @@ export default async function capture(cap: Capture) {
 
   // 2. "My progress" from the step's own text: a link that opens it in a new tab (tab:progress), the lesson stays.
   await open(cap.pageUrl('lessons', '02-save-progress', '2'));
+  // Without the step's own picture: a shot of it would show the previous shot of itself, old words and all.
+  await page.locator('.step-figure').evaluateAll((figures) => {
+    for (const figure of figures) figure.remove();
+  });
   await cap.shot(page, '2', [{ target: page.locator('.player-body a[target="_blank"]').first(), arrow: 'bottom' }]);
 
   // 3. On "My progress": save with your email.
@@ -86,12 +101,14 @@ export default async function capture(cap: Capture) {
     { target: check, arrow: 'right' },
   ]);
 
-  // 7. Logged in. Later, on a computer that is not yours: "Log out on this device".
+  // 7. Logged in: "My progress" lists the finished lesson as Done, as the other device will (clarity
+  // round 4: the picture marked "Log out on this device", a side remark, not the step's point).
   await check.click();
   await page.locator('[data-step="done"]').waitFor();
-  await open(cap.pageUrl('save'));
-  await page.locator('[data-step="account"]').waitFor();
-  await cap.shot(page, '7', [{ target: page.locator('[data-sign-out]'), arrow: 'right' }]);
+  await open(cap.pageUrl('progress'));
+  const finished = page.locator('.progress-row[data-state="done"]:visible').first();
+  await finished.waitFor();
+  await cap.shot(page, '7', [{ target: finished.locator('.progress-state'), arrow: 'right', fit: true, pad: 4 }]);
 
   // 5. The email with the code: the site's own template, filled the way the server fills it.
   const config = parseConfig(readFileSync(process.env.SITE_CONFIG || 'site.config.yaml', 'utf8'));

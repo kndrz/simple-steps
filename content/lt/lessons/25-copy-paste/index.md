@@ -40,21 +40,21 @@ steps:
     kind: do
     away: true
     text: |
-      Dabar tikrai. Atidarykite žinutę, kurią jums kas nors atsiuntė. Palaikykite ant jos pirštą, kol atsiras meniu, ir pasirinkite **Kopijuoti**.
+      Dabar tikrai, viską viename įrenginyje. Atidarykite žinutę, kurią jums kas nors atsiuntė. Palaikykite ant jos pirštą, kol atsiras meniu, ir pasirinkite **Kopijuoti** arba du lapelius.
 
       Kompiuteryje pažymėkite tekstą pele ir paspauskite „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsivėrė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
       marked: [Kopijuoti]
-    tip: Kai kurios programėlės vietoj žodžio rodo du lapelius. Kompiuteryje pažymėti tekstą – paspausti ties pirmuoju žodžiu, laikyti mygtuką ir vesti iki paskutinio.
+    tip: Kompiuteryje pažymėti tekstą – paspausti ties pirmuoju žodžiu, laikyti mygtuką ir vesti iki paskutinio.
   - title: Įklijuokite į užrašą
     kind: do
     away: true
     text: |
-      Atsidarykite užrašų programėlę ir pradėkite naują užrašą. Palaikykite jame pirštą, kol atsiras burbulas, ir pasirinkite **Įklijuoti**.
+      Atsidarykite užrašų programėlę ir pradėkite naują užrašą. Palaikykite jame pirštą ir atleiskite: atsiras burbulas. Pasirinkite **Įklijuoti**.
 
-      Kompiuteryje – „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).
+      Kompiuteryje spustelėkite naujame laiške ar dokumente, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).
     image:
       src: media/shared/basics/note-paste.svg
       alt: 'Naujas tuščias užrašas telefone. Pirštas laikomas užraše, virš jo – tamsus burbulas. Dešinėje padidinta: apibrėžta pirmoji burbulo dalis – įklijuoti.'
@@ -64,12 +64,12 @@ steps:
     kind: do
     away: true
     text: |
-      Užraše palaikykite pirštą ant žodžio. Patempkite du žymeklius (1) per žodžius, kurių reikia. Pasirinkite **Kopijuoti** (2).
+      Užraše dukart bakstelėkite žodį. Patempkite du žymeklius (1) per žodžius, kurių reikia. Pasirinkite **Kopijuoti** (2).
 
-      Kompiuteryje pažymėkite tuos žodžius pele.
+      Kompiuteryje pažymėkite tuos žodžius pele ir paspauskite „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
     image:
       src: media/shared/basics/select-markers.svg
-      alt: 'Užrašas telefone. 1 – du mėlyni žymekliai, tarp jų pažymėti du žodžiai. 2 – virš jų tamsus meniu, apibrėžta pirmoji jo dalis – kopijuoti.'
+      alt: 'Užrašas telefone, pažymėti du žodžiai. 1 – apibrėžti du mėlyni žymekliai jų galuose. 2 – tamsus meniu virš jų, apibrėžta antroji jo dalis – kopijuoti.'
       marked: [Kopijuoti]
     tip: Nukopijuotą tekstą įklijuokite ten, kur reikia, kaip ir 3 žingsnyje. Telefonas laiko vieną kopiją, kol nukopijuosite ką nors kita.
 ---

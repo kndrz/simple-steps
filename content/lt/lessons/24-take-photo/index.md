@@ -72,10 +72,10 @@ steps:
     text: |
       Programėlėje, kuria rašote žinutes, atidarykite pokalbį su pažįstamu žmogumi.
 
-      Paspauskite nuotraukos ženklą prie laukelio (1). Paspauskite savo nuotrauką (2), tada siuntimo mygtuką.
+      Paspauskite nuotraukos ženklą prie laukelio (1). Jo nėra? Pirma paspauskite pliuso ženklą prie laukelio. Paspauskite savo nuotrauką (2), tada siuntimo mygtuką.
     image:
       src: media/shared/basics/photo-send.svg
       alt: 'Du telefonai. 1 – žinučių programėlėje apibrėžtas nuotraukos ženklas laukelio gale. 2 – nuotraukų sąraše apibrėžta pirmoji nuotrauka.'
-    tip: Kai kuriose programėlėse nuotraukos ženklas paslėptas po pliuso ženklu +. Taip pat nuotraukas pridėsite ir DI pamokose.
+    tip: Taip pat nuotraukas pridėsite ir DI pamokose.
 ---
 Nuotraukos lieka jūsų telefone, kol jų niekam nenusiunčiate.

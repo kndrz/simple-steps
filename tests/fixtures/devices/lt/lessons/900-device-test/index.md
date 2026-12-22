@@ -53,7 +53,7 @@ steps:
     text: |
       Spauskite pliuso ženklą, kol tekstas bus pakankamai didelis.
     image:
-      src: media/shared/browser/ai-ask.svg
+      src: media/shared/browser/agent-stop.svg
       alt: Ekrane pažymėtas pliuso ženklas.
   - title: Patikrinkite puslapį
     kind: read

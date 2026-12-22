@@ -51,10 +51,10 @@ export default async function capture(cap: Capture) {
     { scroll: false },
   );
 
-  // 3. "I did it", ticked.
+  // 3. "I did it", as the learner finds it: the box still empty. Then ticked, so home offers "Continue" (7).
   await open(3);
-  await page.locator('[data-did-it] input').check({ force: true });
   await cap.shot(page, '3', [{ target: page.locator('[data-did-it]'), arrow: 'top' }]);
+  await page.locator('[data-did-it] input').check({ force: true });
 
   // 4. Press the picture to make it bigger.
   await open(4);

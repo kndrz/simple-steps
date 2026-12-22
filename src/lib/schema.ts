@@ -5,6 +5,9 @@ import { BROWSER_WAYS, openProblems } from './open-link.ts';
 /** A file under public/, written without a leading slash, e.g. "media/lt/01-email/step-1.webp". */
 const publicPath = z.string().regex(/^(?!\/)(?!https?:)[\w./-]+$/, 'a path inside public/, no leading "/" and no web address');
 
+/** Why a control the text names is not marked in the step's picture (image › unmarked, rule mark-on). */
+export const UNMARKED_WHY = ['earlier', 'later', 'device', 'shown'] as const;
+
 const image = z.object({
   src: publicPath,
   /** Describe what the picture shows, in the lesson's language. */
@@ -19,6 +22,16 @@ const image = z.object({
    * rule `mark-on` of lessons:check compares them (docs/LESSONS.md#write).
    */
   marked: z.array(z.string().min(1)).min(1).optional(),
+  /**
+   * Controls the step's text names in bold that the picture does not mark, each with why (rule
+   * `mark-on`): `earlier`, pressed before the screen the picture shows (the text names it before
+   * every marked control); `later`, on a screen after it (named after every marked control);
+   * `device`, the route of another device, whose paragraph says which ("On a computer: **Add
+   * photos**"); `shown`, on a screenshot without a ring (a field filled in as the text says, a
+   * choice already made), never on a drawing, which has no words. Every other control the text
+   * names is marked.
+   */
+  unmarked: z.record(z.string().min(1), z.enum(UNMARKED_WHY)).optional(),
 });
 
 /** A step's own words for one browser (`browsers:` of a step). */
@@ -39,6 +52,8 @@ const video = z
     poster: publicPath.optional(),
     /** What the marks of the clip's poster are on, in the words the step's text gives in bold (as image › marked). */
     marked: z.array(z.string().min(1)).min(1).optional(),
+    /** Controls the text names that the poster does not mark, with why (as image › unmarked). */
+    unmarked: z.record(z.string().min(1), z.enum(UNMARKED_WHY)).optional(),
   })
   .refine((v) => v.mp4 || v.webm, 'a video needs an mp4 or a webm file');
 
@@ -320,6 +335,13 @@ export const stepSchema = z.object({
    * lesson's address bar: typing addresses is practised on a Try it screen.
    */
   open: openField.optional(),
+  /**
+   * In the tab a `tab:` link opened (one of this website's own screens), an earlier key opened
+   * another of the site's pages, so the tab shows another title from this step on: that title, as
+   * the browser shows it ("Save my progress"). The way-back lines name the tab by it
+   * (src/lib/come-back.ts › wayBackLines; outside review of clarity round 4, lesson 2 steps 4-6).
+   */
+  inTab: z.string().min(1).optional(),
   /**
    * This step teaches how to do a lesson's task on the same phone or computer and come back (lesson
    * 0): the come-back card links here. One step of one lesson per language.

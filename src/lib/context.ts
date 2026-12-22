@@ -103,6 +103,9 @@ export function siteContext(lang: string, config: SiteConfig) {
       id: config.siteId,
       name: config.siteName[lang] ?? config.siteName[config.defaultLocale],
       url: config.url + config.basePath.replace(/\/$/, ''),
+      /** The site's home in this language, with a trailing slash ("https://…/en/"): emails link to its pages from here. */
+      // (src/lib/locale-path.ts's rule, written out: setup.ts runs this file under Node's type stripping.)
+      home: `${config.url}${config.basePath}${lang === config.defaultLocale ? '' : `${lang}/`}`,
       domain: new URL(config.url).host,
       /** {{#if site.testSite}}: a hidden test build without the operator's details (see isTestSite). */
       testSite: isTestSite(config),

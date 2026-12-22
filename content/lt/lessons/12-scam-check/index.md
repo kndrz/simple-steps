@@ -3,6 +3,7 @@ id: 12-scam-check
 status: published
 order: 12
 group: safe
+reviewed: 2026-12-20
 title: Ar tai sukčiai? Pasitikrinkite žinutę ar skambutį su DI
 summary: Keista SMS, el. laiškas ar skambutis. Prieš ką nors spausdami ar mokėdami per minutę gaukite antrą nuomonę.
 minutes: 10
@@ -57,30 +58,28 @@ steps:
     kind: do
     away: true
     text: |
-      Palaikykite pirštą ant teksto, ne ant nuorodos, ir pasirinkite **Kopijuoti** arba du lapelius.
+      Skambutis ar žinutės nėra? Eikite į kitą žingsnį.
+
+      Viską darykite įrenginyje, kuriame yra žinutė. Palaikykite pirštą ant teksto, ne ant nuorodos, ir pasirinkite **Kopijuoti** arba du lapelius. El. laiške pirma patempkite žymeklius per tekstą.
 
       Kompiuteryje: pažymėkite pele, „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
-
-      Skambutis? Jį aprašysite 4 žingsnyje.
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'Žinutė nuo nežinomo siuntėjo su mėlyna nuoroda. Pirštas laikomas ant žodžių, ne ant nuorodos. Dešinėje padidinta: atsiradusiame meniu apibrėžta eilutė su dviem lapeliais.'
       marked: [Kopijuoti]
     tip: |
-      El. laiške pirštu pažymimas tik vienas žodis: patempkite žymeklius per visą tekstą.
-
       Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite iki paskutinio žodžio.
   - title: Įklijuokite tekstą į DI programėlę
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
+      Spauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**.
 
-      Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti**. Kompiuteryje – „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
+      Skambutis ar žinutės nėra? Eikite į kitą žingsnį.
 
-      Siųskite tik reikalingas eilutes – be vardų, adresų ir sąskaitų numerių.
+      Palaikykite laukelį, **Įklijuoti**. Kompiuteryje spustelėkite jį, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
 
-      Skambutis? – 4 žingsnis.
+      Siųskite tik reikalingas eilutes – be vardų, adresų, sąskaitų numerių.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -90,13 +89,11 @@ steps:
   - title: Paklauskite, ar tai sukčiai
     kind: do
     text: |
-      Po įklijuotu tekstu parašykite: **Ar tai sukčiai? Kokie įspėjamieji ženklai? Ką man daryti?**
+      Skambutis ar žinutės nėra? Pirma aprašykite savais žodžiais: kas rašė ar skambino, ko prašė, kuo gąsdino.
 
-      Kompiuteryje nauja eilutė – „Shift“ ir „Enter“.
+      Po įklijuotu tekstu ar aprašymu parašykite: **Ar tai sukčiai? Kokie įspėjamieji ženklai? Ką man daryti?**
 
-      Tai buvo skambutis? Aprašykite jį savais žodžiais: kas skambino, ko prašė, kuo gąsdino.
-
-      Tada paspauskite siuntimo mygtuką – rodyklę šalia teksto laukelio.
+      Kompiuteryje nauja eilutė – „Shift“ ir „Enter“. Tada paspauskite rodyklę šalia laukelio.
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – įklijuotas tekstas ir klausimas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'

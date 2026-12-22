@@ -7,7 +7,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "690f4eb23a3c", practice: "1a53c45ad725"}
+translatedFrom: {lang: lt, source: "36355173d336", practice: "1a53c45ad725"}
 order: 25
 group: device
 title: Copy and paste
@@ -41,21 +41,21 @@ steps:
     kind: do
     away: true
     text: |
-      Now for real. Open a message someone sent you. Hold your finger on it until a menu opens, then choose **Copy**.
+      Now for real, all on one device. Open a message someone sent you. Hold your finger on it until a menu opens, then choose **Copy**, or the two small sheets.
 
       On a computer, select the text with the mouse and press Ctrl and C (Mac: Cmd and C).
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'A messaging app on a phone. A finger is held on a message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
       marked: [Copy]
-    tip: Some apps show two small sheets instead of the word. To select a text on a computer, press at its first word. Hold the button and move to the last word.
+    tip: To select a text on a computer, press at its first word. Hold the button and move to the last word.
   - title: Paste it into a note
     kind: do
     away: true
     text: |
-      Open your notes app and start a new note. Hold your finger in it until a bubble appears, then choose **Paste**.
+      Open your notes app and start a new note. Hold your finger in it, then let go: a bubble appears. Choose **Paste**.
 
-      On a computer, press Ctrl and V (Mac: Cmd and V).
+      On a computer, click in a new email or document, then press Ctrl and V (Mac: Cmd and V).
     image:
       src: media/shared/basics/note-paste.svg
       alt: 'A new, empty note on a phone. A finger is held in the note, a dark bubble above it. Enlarged on the right: the first part of the bubble, to paste, is circled.'
@@ -65,12 +65,12 @@ steps:
     kind: do
     away: true
     text: |
-      In your note, hold your finger on a word. Drag the two markers (1) over the words you need. Choose **Copy** (2).
+      In your note, double-tap a word. Drag the two markers (1) over the words you need. Choose **Copy** (2).
 
-      On a computer, select those words with the mouse.
+      On a computer, select those words with the mouse and press Ctrl and C (Mac: Cmd and C).
     image:
       src: media/shared/basics/select-markers.svg
-      alt: 'A note on a phone. 1: two blue markers with two words selected between them. 2: a dark menu above them, its first part, to copy, circled.'
+      alt: 'A note on a phone, two words selected. 1: the two blue markers at their ends, circled. 2: a dark menu above them, its second part, to copy, circled.'
       marked: [Copy]
     tip: Paste the words where you need them, as in step 3. The phone keeps one copy until you copy something else.
 ---

@@ -13,7 +13,7 @@
 #   Pagalbos puslapis skyrių vadina „DI inovacijos“, pati „Chrome“ – „DI naujovės“ („Chromium“ kodas:
 #   chrome/app/resources/generated_resources_lt.xtb). Pamokoje – naršyklės žodžiai.
 #   Neprisijungusiems „Chrome“ profiliams „Gemini“ neveikia (tas pats puslapis): 2 žingsnis tada liepia praleisti.
-# - 9 žingsnis, patikrinta 2026-12-20 „Chrome 159“ (stabili, šaka 8154) „Chromium“ lietuviškuose failuose
+# - 9 („Edge“) ir 10 („Chrome“) žingsniai, patikrinta 2026-12-20 „Chrome 159“ (stabili, šaka 8154) „Chromium“ lietuviškuose failuose
 #   (generated_resources_lt.xtb, google_chrome_strings_lt.xtb): „DI naujovės“, „„Gemini“ narš. „Chrome““ (taip
 #   sutrumpinta pačioje naršyklėje), „Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką“ (skiltyje
 #   „Permissions“, žemiau pirmųjų jungiklių). Artėjantis pokytis: nuo „Chrome 161“ (2026-12-20 – beta) meniu eilutė
@@ -27,10 +27,10 @@
 #   https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely
 #   „OpenAI“: tokių atakų „greičiausiai niekada nepavyks visiškai išspręsti“:
 #   https://openai.com/index/hardening-atlas-against-prompt-injection/
-# - Netikri DI plėtiniai (10 žingsnis): šaltiniai – 20 pamokoje.
+# - Netikri DI plėtiniai (11 žingsnis): šaltiniai – 20 pamokoje.
 # Paveikslėliai – bežodžiai bendros naršyklės su bendru DI skydeliu piešiniai (public/media/shared/browser/),
 # ne kurios nors įmonės ekranas. Rašant pamoką nesukurta ir nenaudota jokia paskyra.
-# Translating: 9 žingsnyje „Edge“ eilutės aprašytos pagal vietą, ne pavadinimu: lietuviškų „Edge“ žodžių ekrane
+# Translating: 9 žingsnyje („Edge“) eilutės aprašytos pagal vietą, ne pavadinimu: lietuviškų „Edge“ žodžių ekrane
 #   pamatyti nepavyko, o „Microsoft“ lietuviškas pagalbos puslapis išverstas mašinos ir tą pačią eilutę vadina
 #   dviem skirtingais vardais. Kas mato tikrą ekraną, tegu įrašo jo žodžius paryškintai.
 id: 21-ai-in-browser
@@ -38,6 +38,7 @@ status: published
 order: 21
 group: safe
 reviewed: 2026-12-20
+unverified: "9 ir 10 žingsniai remiasi „Microsoft“ ir „Google“ pagalbos puslapiais bei „Chrome“ eilučių failais (skaityta 2026-12-20), ne tikru ekranu. Lietuviškų „Edge“ žodžių neturime, todėl 9 žingsnis vietas aprašo. Dar pamatyti: „Edge“ skyrių su „Copilot“ ir jo pirmąjį jungiklį, „Chrome“ DI puslapį ir „Gemini in Chrome“ jungiklį"
 title: "DI naršyklėje: ką jis mato ir kaip jį sustabdyti"
 summary: DI mygtukas naršyklėse „Chrome“ bei „Edge“ ir DI, kuris spaudo už jus. Ką jis skaito, kur jam ne vieta ir kaip jį išjungti.
 minutes: 20
@@ -76,7 +77,7 @@ steps:
       Nauja tik viena: šis DI gali skaityti jūsų atidarytą puslapį.
     image:
       src: media/shared/browser/ai-panel.svg
-      alt: Naršyklės langas su straipsniu. Viršuje dešinėje apibrėžtas ir skaičiumi 1 pažymėtas mygtukas su pokalbio debesėliu. Straipsnio dešinėje – skydelis su pokalbiu, pažymėtas skaičiumi 2.
+      alt: Naršyklės langas su straipsniu. Viršuje dešinėje apibrėžtas ir skaičiumi 1 pažymėtas mygtukas su spalvota žvaigždute. Straipsnio dešinėje – skydelis su pokalbiu, pažymėtas skaičiumi 2.
     tip: Su juo kalbate taip pat, kaip [pamokoje apie pirmąjį klausimą](lesson:05-first-ai-question). Tokio mygtuko nėra? Vadinasi, jūsų šalyje ar jūsų paskyrai jis dar neveikia. Lietuvoje 2026 m. gruodį „Copilot“ naršyklėje „Edge“ veikia, o „Gemini“ naršyklėje „Chrome“ – dar ne.
   - title: Atidarykite ir paklauskite apie puslapį
     kind: do
@@ -84,12 +85,12 @@ steps:
     text: |
       Bankas ar el. paštas kitame skirtuke? Uždarykite jį.
 
-      Paspauskite **Atidaryti lt.wikipedia.org**: atsivers Vikipedija. Atverkite straipsnį, spauskite DI mygtuką.
+      Paspauskite **Atidaryti lt.wikipedia.org**, atverkite straipsnį, spauskite DI mygtuką (1).
 
-      Rašykite **Apie ką šis puslapis? Atsakyk 5 sakiniais.** Išsiųskite.
+      Laukelyje (2) rašykite **Apie ką šis puslapis? Atsakyk 5 sakiniais.** Spauskite rodyklę (3).
     image:
       src: media/shared/browser/ai-ask.svg
-      alt: 'Naršyklė: kairėje straipsnis, dešinėje DI skydelis. Laukelyje skydelio apačioje parašytas klausimas. Apvalus mygtukas su rodykle apibrėžtas.'
+      alt: 'Naršyklė su straipsniu ir DI skydeliu. 1 – apibrėžtas žvaigždutės mygtukas viršuje dešinėje. 2 – laukelis skydelio apačioje su klausimu. 3 – apibrėžtas apvalus mygtukas su rodykle.'
     tip: 'Lietuvoje „Chrome“ DI mygtuko dar neturi. „Copilot“ veikia tik tada, kai „Edge“ prisijungta „Microsoft“ paskyra, o „Gemini“ – kai „Chrome“ prisijungta prie „Google“. Likusiai pamokai paskyros nereikia. Pirmą kartą langas parašys, ką DI skaitys, ir gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį.'
     warning: 'DI mygtuko nėra ar prašo prisijungti? Spauskite **Praleisti šį žingsnį**.'
   - title: Ką jis mato
@@ -162,21 +163,31 @@ steps:
       src: media/shared/browser/hidden-text.svg
       alt: Interneto puslapis su įprastu tekstu ir raudonu punktyriniu rėmeliu, kuriame – blankios, žmogui nematomos eilutės ir įspėjimo ženklas. Raudona rodyklė nuo jų veda į DI su akimi ir pelės žymekliu.
     tip: Agentus kuriančios įmonės sako, kad visiškai nuo to apsaugoti negali.
+  - title: Kur jungiklis naršyklėje „Edge“
+    kind: read
+    text: |
+      Naršyklėje „Edge“ viršuje dešinėje paspauskite tris taškus (1), tada nustatymus su krumpliaračiu (2). Atidarykite skyrių su **Copilot** (3). Jame pirmasis – konteksto užuominų jungiklis (4).
+
+      Jį išjungsite kitame žingsnyje.
+    image:
+      src: media/shared/browser/ai-off-edge.svg
+      alt: 'Naršyklės nustatymų puslapis. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – kairiojo meniu eilutė su kalbos debesėliu. 4 – pirmasis jungiklis dešinėje, dar įjungtas.'
+      marked: [tris taškus, nustatymus su krumpliaračiu, Copilot, konteksto užuominų jungiklį]
+    tip: Išjungus jungiklį, „Copilot“ jūsų puslapių nebeskaito. Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba „Copilot“.
   - title: Išjunkite
     kind: do
     away: browser
     text: |
-      Paspauskite tris taškus (1), tada nustatymus su krumpliaračiu.
+      Naršyklėje „Edge“ išjunkite taip, kaip rodo 9 žingsnis.
 
-      - „Edge“: skyriuje su **Copilot** (2) išjunkite konteksto užuominų jungiklį (3).
-      - „Chrome“: atidarykite **DI naujovės** (2), tada **„Gemini“ narš. „Chrome“**. Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (3).
+      Naršyklėje „Chrome“ paspauskite tris taškus (1), tada **Nustatymai** (2). Atidarykite **DI naujovės** (3), tada **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5).
 
       Nėra? Praleiskite.
     image:
-      src: media/shared/browser/ai-off.svg
-      alt: Naršyklės nustatymų puslapis. 1 – trys taškai viršuje dešinėje. 2 – pasirinkta kairiojo meniu eilutė. 3 – pirmasis iš trijų jungiklių dešinėje, dar įjungtas ir apibrėžtas.
-      marked: [Copilot, DI naujovės, Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką]
-    tip: Trys taškai yra naršyklės viršuje dešinėje. Naršyklėje „Chrome“ nustatymų eilutė vadinasi **Nustatymai**. Išjungus jungiklį, „Copilot“ jūsų puslapių nebeskaito. Naršyklėje „Chrome“ ten pat galite paslėpti ir mygtuką. Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba su DI pavadinimu.
+      src: media/shared/browser/ai-off-chrome.svg
+      alt: 'Naršyklės nustatymai. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – eilutė su žvaigžde kairėje. 4 – eilutė su rodykle ›. 5 – jos puslapio trečiasis jungiklis, įjungtas.'
+      marked: [tris taškus, Nustatymai, DI naujovės, „Gemini“ narš. „Chrome“, Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką]
+    tip: Išjungus jungiklį, „Gemini“ nebegauna puslapio, kuriame esate, pats. Ten pat galite paslėpti jo mygtuką. Šie pavadinimai dažnai keičiasi. Ieškokite eilutės su žodžiu DI arba „Gemini“.
   - title: Kitų įmonių DI plėtiniai
     kind: read
     text: |
@@ -192,6 +203,6 @@ steps:
 ---
 Naršyklėse „Chrome“, „Edge“ ir kitose dabar yra DI. Jis gali paaiškinti puslapį, kurį skaitote. Kai kurie netgi gali spausti mygtukus už jus.
 
-Ši pamoka parodo, ką tas DI mato, kur jam ne vieta ir kaip jį išjungti. Daugiausia čia skaitymo. Tik 2 ir 9 žingsniuose reikia ką nors padaryti kompiuteryje.
+Ši pamoka parodo, ką tas DI mato, kur jam ne vieta ir kaip jį išjungti. Daugiausia čia skaitymo. Tik 2 ir 10 žingsniuose reikia ką nors padaryti kompiuteryje.
 
 Paveikslėliai – paprasti piešiniai. Tikrame ekrane žodžių daugiau, bet viskas yra tose pačiose vietose.

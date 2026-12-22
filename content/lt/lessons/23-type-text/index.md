@@ -52,6 +52,8 @@ steps:
       1. Didžioji raidė: pirmiausia paspauskite rodyklę aukštyn, tada raidę.
       2. Tarpas: ilgiausias klavišas.
       3. Klaida: rodyklė su kryželiu ištrina raidę prieš brūkšnelį.
+
+      Kompiuteryje: didžiajai raidei – „Shift“, klaidai – „Backspace“.
     image:
       src: media/shared/basics/keyboard-keys.svg
       alt: 'Telefono klaviatūra, jos apačia padidinta. 1 – rodyklė aukštyn, 2 – ilgasis tarpo klavišas, 3 – rodyklė su kryželiu.'
@@ -61,29 +63,33 @@ steps:
     away: true
     text: |
       Dabar tikrai. Telefone raskite užrašų programėlę – jos piktograma panaši į bloknotą. Paspauskite ją.
+
+      Jos nėra? Atsidarykite žinučių programėlę ir bet kurį pokalbį. Paspauskite laukelį apačioje, kur rašoma.
+
+      Kompiuteryje tiks bet kuri užrašų ar teksto programa.
     image:
       src: media/shared/basics/home-notes.svg
       alt: Telefono pradžios ekranas su programėlių piktogramomis. Apibrėžta užrašų programėlė, panaši į bloknotą.
-    tip: „iPhone“ ji vadinasi „Užrašai“, „Android“ telefone – „Keep“ arba „Samsung Notes“. Kompiuteryje tiks bet kuri užrašų ar teksto programa. Užrašų programėlės nėra? Parašykite žinutę pažįstamam.
+    tip: „iPhone“ ji vadinasi „Užrašai“, „Android“ telefone – „Keep“ arba „Samsung Notes“.
   - title: Parašykite trumpą sąrašą
     kind: do
     away: true
     text: |
-      Pradėkite naują užrašą: paspauskite pliuso ženklą **+** (1).
+      Užrašų programėlėje pradėkite naują užrašą: paspauskite pliuso ženklą **+** arba pieštuką (1). Pokalbyje to nereikia: rašote jo laukelyje.
 
-      Parašykite trumpą sąrašą (2), pavyzdžiui: duona, pienas, obuoliai.
+      Parašykite trumpą sąrašą (2), pavyzdžiui: duona, pienas, obuoliai. Pokalbyje jo nesiųskite.
     image:
       src: media/shared/basics/note-type.svg
       alt: 'Du telefonai su užrašų programėle. 1 – apibrėžtas apvalus pliuso ženklas užrašų sąraše. 2 – naujas užrašas su trimis parašytomis eilutėmis, jos apibrėžtos.'
       marked: [+]
-    tip: Kai kuriose programėlėse vietoj pliuso ženklo yra pieštukas. Parašyti užrašai išsisaugo patys.
+    tip: Parašyti užrašai išsisaugo patys.
   - title: Ištaisykite žodį
     kind: do
     away: true
     text: |
       Paspauskite iškart už žodžio, kad brūkšnelis mirksėtų ten (1).
 
-      Spauskite rodyklę su kryželiu (2), kol žodis išnyks. Tada parašykite jį iš naujo.
+      Spauskite rodyklę su kryželiu (2), kol žodis išnyks. Tada parašykite jį iš naujo. Kompiuteryje – „Backspace“.
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'Užrašas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'

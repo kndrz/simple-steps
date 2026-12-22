@@ -12,6 +12,7 @@ level: advanced
 ai-stage: create
 teaches: [ai-draft]
 uses: [copy-paste, ask-ai]
+platforms: [android, iphone, windows, mac, chromebook]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - Lithuania: the tax office (VMI) answers tax questions by phone 1882:
@@ -38,7 +39,7 @@ explain:
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   short 5: VMI, the Lithuanian tax office
-  step 6 tip: VMI and its phone number 1882
+  step 8 tip: VMI and its phone number 1882
 steps:
   - title: Parašykite DI, koks darbas
     kind: do
@@ -72,7 +73,7 @@ steps:
 
       DI gali blogai sudėti. Gali ir pridėti to, ko nesakėte: garantiją, nuolaidą ar terminą.
 
-      Radote klaidą? Parašykite, ką pataisyti, pavyzdžiui: **Garantijos nežadėjau, išbrauk.**
+      Radote klaidą? Parašykite, ką pataisyti, ir išsiųskite, pavyzdžiui: **Garantijos nežadėjau, išbrauk.**
     image:
       src: media/shared/ai/check-source.svg
       alt: Kairėje – DI parašytas tekstas su paryškinta eilute. Dešinėje – jūsų užrašai, kuriuose ta pati eilutė tikrinama per didinamąjį stiklą.
@@ -87,21 +88,41 @@ steps:
 
       **Parašyk paprasčiau, be oficialių žodžių.**
 
-      DI parašys naują, pataisytą tekstą (2).
+      Paspauskite rodyklę (2). DI parašys naują, pataisytą tekstą.
     image:
       src: media/shared/chatgpt/shorter.svg
-      alt: „ChatGPT“ puslapis su „ChatGPT“ parašytu tekstu. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis tekstas.
-  - title: Nukopijuokite ir išsiųskite savo vardu
+      alt: „ChatGPT“ puslapis su „ChatGPT“ parašytu tekstu. Teksto laukelyje po juo 1 žymi įrašytą, dar neišsiųstą trumpą prašymą, 2 – apvalų mygtuką su rodykle.
+  - title: Nukopijuokite tekstą
+    kind: do
+    text: |
+      Tekstas tinka? Po DI atsakymu paspauskite du lapelius. Tekstas nukopijuotas.
+    image:
+      src: media/shared/chatgpt/copy.svg
+      alt: „ChatGPT“ svetainėje chatgpt.com. Po „ChatGPT“ atsakymu apibrėžtas pirmasis mažas ženklas – du lapeliai.
+  - title: Įklijuokite ir išsiųskite savo vardu
     kind: do
     away: true
+    only: [android, iphone]
     text: |
-      Po atsakymu paspauskite du lapelius. El. laiške ar žinutėje palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti** (kompiuteryje – „Ctrl“ ir „V“, „Mac“ – „Cmd“ ir „V“). Ištrinkite DI žodžius prieš tekstą ir po jo.
+      El. laiške ar žinutėje palaikykite pirštą teksto laukelyje, tada **Įklijuoti**. Ištrinkite DI žodžius aplink tekstą, pvz. „Štai…“.
 
       Įrašykite kliento vardą ir viską, kas [laužtiniuose skliaustuose]. Tada siųskite.
     image:
-      src: media/shared/chatgpt/copy.svg
-      alt: „ChatGPT“ puslapis, adreso juostoje – chatgpt.com. Po „ChatGPT“ parašytu tekstu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.
-      marked: [du lapelius]
+      src: media/shared/phone/paste.svg
+      alt: 'Žinučių programėlė telefone. Pirštas laikomas tuščiame teksto laukelyje apačioje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      marked: [Įklijuoti]
+    tip: DI žodžiai – tai, pavyzdžiui, „Štai kainos pasiūlymas“ viršuje ar „Jei norite, galiu…“ apačioje. Klientui jų nereikia.
+  - title: Įklijuokite ir išsiųskite savo vardu
+    kind: do
+    away: true
+    only: [windows, mac, chromebook]
+    text: |
+      Tekstą nukopijavote dviem lapeliais (1). El. laiške ar žinutėje spustelėkite teksto laukelį (2), tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Ištrinkite DI žodžius aplink tekstą, pvz. „Štai…“.
+
+      Įrašykite kliento vardą ir viską, kas [laužtiniuose skliaustuose]. Tada siųskite.
+    image:
+      src: media/shared/chatgpt/copy-paste.svg
+      alt: Kairėje – chatgpt.com. Po „ChatGPT“ atsakymu apibrėžti du lapeliai (1). Rodyklė veda į dešinę, į naują laišką mail.google.com. Jo teksto laukelis apibrėžtas (2).
     tip: DI žodžiai – tai, pavyzdžiui, „Štai kainos pasiūlymas“ viršuje ar „Jei norite, galiu…“ apačioje. Klientui jų nereikia.
   - title: Sąskaitai neužtenka gražaus teksto
     kind: read

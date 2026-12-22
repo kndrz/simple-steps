@@ -1,7 +1,7 @@
 ---
 id: 08-part-photo
 status: published
-translatedFrom: {lang: lt, source: "6d17b7a20745", practice: "e04458bb8831"}
+translatedFrom: {lang: lt, source: "9c2081caf99d", practice: "e04458bb8831"}
 order: 8
 group: work
 reviewed: 2026-12-19
@@ -55,33 +55,38 @@ steps:
       src: media/shared/ai/sharp-photo.svg
       alt: On the left a phone shows a blurred photo of a label, which is the wrong way. On the right the photo is sharp, the label is lit and fits in the picture.
     tip: The label tells more than the part itself. To find this lesson on your phone, open this website there the way you opened it here. Then look for it in the list of lessons.
-  - title: Press the plus sign in the AI app
+  - title: Press the plus sign in ChatGPT
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Next to the text field, press the plus sign **+** (1), then **Camera** (2). If your phone asks to use the camera, allow it.
+      Next to the text field, press the plus sign **+** (1), then **Camera** (2). On an iPhone: **Take Photo** (3). If your phone asks to use the camera, allow it.
 
       On a computer? Continue this lesson on your phone.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
-      alt: 'A phone with ChatGPT in its browser, chatgpt.com at the top. On the right, the bottom of the screen enlarged: 1 is the plus sign by the text field, 2 is the first line of its menu, with a camera.'
-      marked: [+, Camera]
+      alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the first menu line, a camera. iPhone, right: 1 its plus sign, 3 the second line of its own menu, a camera.'
+      marked: [+, Camera, Take Photo]
     tip: |
-      You already have a photo? Press **Photos** instead of **Camera**. In a phone's browser you can add a photo without an account, but only a few a day for free.
+      You already have a photo? Press **Photos** instead of **Camera** (iPhone: **Photo Library**). In a phone's browser you can add a photo without an account, but only a few a day for free.
 
       On a computer? To find your place on the phone, open this website there the way you opened it here. Press **Lessons**, open this lesson and go on to step 2.
   - title: Take the photo
     kind: do
     text: |
+      Camera closed? Press **+** and **Camera** again (iPhone: **Take Photo**).
+
       Take a photo of the label, the part or the display: press the big round button (1).
 
       Then confirm the photo: usually with the check mark (✓) (2). On an iPhone, press **Use Photo** (3) at the bottom right.
+
+      On a computer? Use your phone.
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: 'Three phones. Left: a camera aimed at a label, 1 marks the big round button. Middle: the photo taken, 2 marks the check mark. Right, set apart: an iPhone, 3 marks the button at the bottom right.'
       marked: [Use Photo]
+      unmarked: {+: earlier, Camera: earlier, Take Photo: earlier}
     tip: |
       The photo is not sharp? Take it again until the letters are clear.
 

@@ -57,33 +57,38 @@ steps:
       src: media/shared/ai/sharp-photo.svg
       alt: Kairėje telefono ekrane – susiliejusi lentelės nuotrauka, taip nedarykite. Dešinėje – ryški nuotrauka, lentelė apšviesta ir visa telpa į kadrą.
     tip: Lentelė pasako daugiau nei pati detalė. Šią pamoką telefone rasite taip – atsidarykite šią svetainę taip pat, kaip čia, ir susiraskite ją pamokų sąraše.
-  - title: DI programėlėje paspauskite pliusą
+  - title: „ChatGPT“ paspauskite pliusą
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Šalia teksto laukelio paspauskite pliuso ženklą **+** (1), tada **Kamera** (2). Jei telefonas paklaus, ar leisti naudotis kamera, leiskite.
+      Šalia teksto laukelio paspauskite pliuso ženklą **+** (1), tada **Kamera** (2). „iPhone“ telefone – **Fotografuoti** (3). Jei telefonas paklaus, ar leisti naudotis kamera, leiskite.
 
       Kompiuteryje? Šią pamoką tęskite telefone.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
-      alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – pirmoji meniu eilutė su fotoaparatu.'
-      marked: [+, Kamera]
+      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – pirmoji meniu eilutė su fotoaparatu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – antroji jo meniu eilutė su fotoaparatu.'
+      marked: [+, Kamera, Fotografuoti]
     tip: |
-      Nuotrauką jau turite? Vietoj **Kamera** paspauskite **Nuotraukos**. Telefono naršyklėje nuotrauką galima pridėti ir be paskyros, bet nemokamai – tik kelias per dieną.
+      Nuotrauką jau turite? Vietoj **Kamera** paspauskite **Nuotraukos** („iPhone“ – **Nuotraukų biblioteka**). Telefono naršyklėje nuotrauką galima pridėti ir be paskyros, bet nemokamai – tik kelias per dieną.
 
       Kompiuteryje? Savo vietą telefone rasite taip: atsidarykite šią svetainę taip pat, kaip čia. Paspauskite **Pamokos**, atverkite šią pamoką ir eikite į 2 žingsnį.
   - title: Nufotografuokite
     kind: do
     text: |
-      Nufotografuokite lentelę, detalę arba ekranėlį: paspauskite didelį apvalų mygtuką (1).
+      Kamera užsidarė? Vėl **+** ir **Kamera** („iPhone“ – **Fotografuoti**).
+
+      Nufotografuokite lentelę, detalę ar ekranėlį: spauskite didelį apvalų mygtuką (1).
 
       Tada patvirtinkite nuotrauką: dažniausiai varnele (✓) (2). „iPhone“ telefone paspauskite **Naudoti nuotrauką** (3) apačioje dešinėje.
+
+      Kompiuteryje? Imkite telefoną.
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: Trys telefonai. Kairėje – kamera prieš lentelę, 1 žymi didelį apvalų mygtuką. Viduryje – nuotrauka, 2 žymi varnelę. Dešinėje, atskirtas – „iPhone“, 3 žymi mygtuką apačioje dešinėje.
       marked: [Naudoti nuotrauką]
+      unmarked: {+: earlier, Kamera: earlier, Fotografuoti: earlier}
     tip: |
       Nuotrauka neryški? Nufotografuokite dar kartą, kol raidės bus aiškios.
 

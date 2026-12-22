@@ -7,6 +7,9 @@
 # Slapukų langas (trumpoji versija, 7 žingsnis): „Google“ jį rodo naršyklei, neprisijungusiai prie „Google“
 # (ES): „Prieš pereinant į „Google““, mygtukai „Atmesti viską“ / „Priimti viską“ (gyvas google.com, hl=lt, 2026-12-18;
 # vėl patikrinta 2026-12-19: tai matoma antraštė (h1); ekrano skaitytuvo pavadinimas – „Prieš pereidami į „Google“ paiešką“).
+# Peržiūrėta 2026-12-20: „Prieš pereinant į „Google““, „Atmesti viską“, „Priimti viską“ – gyvas google.com (hl=lt);
+# reklamos žodžių peržiūros kompiuteris pamatyti negalėjo („Google“ atsakė patikra, „Bing“ ir „DuckDuckGo“
+# reklamų nerodė): „Remiama“ ir „Reklama“ – kaip matyta 2026-12-15.
 # „Edge“ adreso eilutė ieško per „Bing“ (jo reklamos žymimos kitaip), todėl 7 žingsnyje – abu žodžiai.
 # Mygtukas atgal (6 žingsnis): kompiuteryje ← viršuje kairėje; „iPhone“ „Safari“ – ‹ apačioje kairėje;
 # „Chrome“ „Android“ telefone savo rodyklės neturi – telefono grįžimas (perbraukti nuo krašto arba „Atgal“).
@@ -14,6 +17,7 @@ id: 22-find-a-recipe
 status: published
 order: 22
 group: internet
+reviewed: 2026-12-20
 title: Raskite receptą internete
 summary: Ieškokite per adreso eilutę, praleiskite reklamas, atidarykite rezultatą. Pirmiausia pasipraktikuokite panašiame puslapyje.
 minutes: 10
@@ -21,6 +25,7 @@ recipe: how-to
 practiceFirst: true
 level: everyday
 teaches: [web-search]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Žemiau paspauskite **Atidaryti google.com**. Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti viską**.
   - Paspauskite naujo skirtuko adreso eilutę. Įrašykite, ko ieškote, pavyzdžiui, **sriubos receptas**, ir paspauskite „Enter“.
@@ -73,6 +78,7 @@ steps:
     tip: Rašybos klaidos nesvarbu. Paieška dažniausiai supranta.
   - title: Praleiskite reklamas
     kind: spot
+    only: [windows, mac, chromebook]
     text: |
       Atsiras rezultatų sąrašas. Kiekvienas rezultatas turi pavadinimą ir svetainės adresą.
 
@@ -80,6 +86,16 @@ steps:
     image:
       src: media/shared/search/results.svg
       alt: Paieškos rezultatų sąrašas. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
+  - title: Praleiskite reklamas
+    kind: spot
+    only: [android, iphone]
+    text: |
+      Atsiras rezultatų sąrašas. Kiekvienas rezultatas turi pavadinimą ir svetainės adresą.
+
+      Pirmieji rezultatai gali turėti užrašą **Remiama** arba **Reklama** (1). Už jų vietą sumokėta. Praleiskite juos ir žiūrėkite žemiau (2).
+    image:
+      src: media/shared/search/results-phone.svg
+      alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
   - title: Rezultatas ir kelias atgal
     kind: read
     text: |
@@ -88,7 +104,7 @@ steps:
       Ne tas? Grįžkite į sąrašą. „Android“ telefone perbraukite nuo kairiojo ar dešiniojo ekrano krašto į vidurį arba paspauskite mygtuką „Atgal“. „iPhone“ telefone paspauskite ‹ apačioje kairėje. Kompiuteryje paspauskite ← viršuje kairėje.
     image:
       src: media/shared/search/recipe.svg
-      alt: Recepto puslapis su pavadinimu, puodo paveikslėliu ir trimis sunumeruotomis eilutėmis. Apibrėžta rodyklė „Atgal“ viršuje kairėje.
+      alt: 'Recepto puslapis kompiuteryje, „Android“ telefone ir „iPhone“. Apibrėžta: rodyklė atgal kompiuterio viršuje kairėje, perbraukimas nuo kairiojo „Android“ ekrano krašto ir ‹ „iPhone“ apačioje kairėje.'
     tip: Rezultatų sąrašas vis dar ten, tad galite išbandyti kitą.
   - title: Dabar tikrai
     kind: do

@@ -82,11 +82,11 @@ steps:
     text: |
       DI prisimena, apie ką kalbate. Klausimo kartoti nereikia.
 
-      Tame pačiame laukelyje parašykite trumpą prašymą, pavyzdžiui, **Trumpiau** arba **Paaiškink paprastais žodžiais** (1). Vėl paspauskite mygtuką su rodykle. Po jūsų prašymu atsiras naujas, trumpesnis atsakymas (2).
+      Tame pačiame laukelyje parašykite trumpą prašymą, pavyzdžiui, **Trumpiau** arba **Paaiškink paprastais žodžiais** (1). Vėl paspauskite mygtuką su rodykle (2). Po jūsų prašymu atsiras naujas, trumpesnis atsakymas.
     image:
       src: media/shared/chatgpt/shorter.svg
-      alt: „ChatGPT“ puslapis su ilgu atsakymu. Po juo skaičiumi 1 pažymėtas trumpas prašymas, skaičiumi 2 – naujas, trumpesnis atsakymas.
-      marked: [Trumpiau]
+      alt: „ChatGPT“ puslapis su ilgu atsakymu. Teksto laukelyje po juo 1 žymi įrašytą, dar neišsiųstą trumpą prašymą, 2 – apvalų mygtuką su rodykle.
+      marked: [Trumpiau, Paaiškink paprastais žodžiais, rodykle]
     tip: Rašybos klaidos netrukdo. DI supras ir be lietuviškų raidžių.
   - title: Užduokite savo klausimą
     kind: do

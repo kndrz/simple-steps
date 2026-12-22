@@ -5,6 +5,11 @@
  * cookie page (as a visitor would) and only looks: it never presses "Add to Chrome" and installs
  * nothing.
  *
+ * The pictures are taken in Google Chrome itself (cap.chromePage(): Google Chrome installed, or
+ * CHROME=/path/to/chrome), as the learner sees the store: in Chromium it shows a "Switch to Chrome"
+ * banner and a greyed "Add to Chrome". Without Chrome the steps get "picture coming" cards, which
+ * never replace a real picture.
+ *
  * The other steps show drawings shared by every language (public/media/shared/browser/): ideas,
  * and the browser's own windows and menus (the list of extensions, the window that says what an
  * extension may see), which are no web pages and out of a script's reach.
@@ -27,7 +32,15 @@ const TIMEOUT = 20_000;
 const reachable = ['3', '4', '5'] as const;
 
 export default async function capture(cap: Capture) {
-  const page = await cap.page({ browserBar: true });
+  let blocked = '';
+  const page = await cap.chromePage({ browserBar: true }).catch((err: unknown) => {
+    blocked = String(err instanceof Error ? err.message : err);
+    return undefined;
+  });
+  if (!page) {
+    for (const name of reachable) await cap.placeholder(name, blocked);
+    return;
+  }
   const hl = encodeURIComponent(cap.lang);
   // "chromewebstore.google.com = Reject all": the words on Google's cookie page in this language.
   const decline = cap
@@ -84,7 +97,6 @@ export default async function capture(cap: Capture) {
     },
   };
 
-  let blocked = '';
   for (const name of reachable) {
     if (!blocked) {
       try {

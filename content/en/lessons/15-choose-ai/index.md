@@ -31,7 +31,7 @@
 # "Start with ..." are the titles of lessons 16 to 19.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, source: "049f2a6cbef9", practice: "60a48f408d7b"}
+translatedFrom: {lang: lt, source: "02db9ae4294b", practice: "60a48f408d7b"}
 countryChecked: [step 4 tip]
 order: 15
 group: ai
@@ -135,7 +135,7 @@ steps:
     text: |
       Think of a real question of your own. Press **Open chatgpt.com**: its address, chatgpt.com, is marked in the picture. A window about cookies? Press **Reject non-essential**. Then ask your question.
 
-      Keep the question: in the next step you ask a second app the same.
+      Remember the question: in the next step you ask a second app the same.
     image:
       src: media/shared/chatgpt/open.svg
       alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.
@@ -145,10 +145,11 @@ steps:
     text: |
       Press **Open copilot.com** and ask exactly the same question. A strip about cookies? Press **Reject**.
 
-      You see “Sign into Copilot”? Do not press “Download the app”: keep ChatGPT. Otherwise keep the app whose answer you understood at once.
+      You see “Sign into Copilot”? Press nothing there: keep ChatGPT. Otherwise keep the app whose answer you understood at once.
     image:
       src: media/shared/ai-basics/two-answers.svg
-      alt: One question at the top, with arrows to two phones. Each shows a different answer. The phone with the shorter answer is circled and ticked.
+      alt: The same question, ringed at the top, with arrows to two phones. Each shows a different answer. Neither one is marked. You choose.
+      marked: [same question]
     tip: 'Copilot asks some visitors to sign in with a Microsoft account first: [the Copilot lesson](lesson:19-copilot) shows how.'
 ---
 Nobody pays to be named in this lesson, and this website earns nothing from your choice.

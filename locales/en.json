@@ -17,6 +17,8 @@
     "hardWords": "above all = most important, by default = unless you change it, another name = a different name, carry on = continue, carrying on = continuing, answer for = be responsible for, send it on = forward it, tidy = clean up, your own case = your situation, dull = boring, odd = strange, neat = clear, in the notice = in the notification",
     "cookieWindows": "chatgpt.com = Reject non-essential, google.com = Reject all, gemini.google.com = Reject all + Read more, chromewebstore.google.com = Reject all, copilot.com = Reject, claude.ai = Reject",
     "offWords": "switch off, switch it off, switch them off, turn off, turn it off, turn them off, untick",
+    "phoneWords": "phone, phones",
+    "skipWords": "skip this step, skip, go to the next step, go on to the next step, go to step, go on to step",
     "textBudget": "220",
     "textBudgetStrict": "true"
   },
@@ -186,7 +188,7 @@
       "label": "Back to this lesson:",
       "any": "switch to its tab.",
       "android": "press {icon} and choose this lesson.",
-      "iphone": "press {icon} at the bottom right, “All Tabs”, then choose this lesson.",
+      "iphone": "press {icon} and “All Tabs”, or two squares, then this lesson.",
       "iphoneOther": "press {icon} at the bottom, then choose this lesson.",
       "computer": "press its tab at the top of the window."
     },
@@ -194,7 +196,7 @@
       "label": "Switch to the {site} tab:",
       "any": "choose it among the browser's tabs. Come back the same way: choose this lesson.",
       "android": "press {icon} and choose it. Come back the same way: choose this lesson.",
-      "iphone": "press {icon}, “All Tabs”, and choose it (phone sideways: its tab at the top). Come back the same way: choose this lesson.",
+      "iphone": "press {icon} or two squares, “All Tabs” if shown, and choose it (phone sideways: its tab at the top). Come back the same way: choose this lesson.",
       "iphoneOther": "press {icon} at the bottom (phone sideways: at the top) and choose it. Come back the same way: choose this lesson.",
       "computer": "press its tab at the top of the window. Come back the same way: press this lesson's tab.",
       "short": "Do this step in the {site} tab.",
