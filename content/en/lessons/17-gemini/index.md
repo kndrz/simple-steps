@@ -122,16 +122,15 @@ steps:
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus sign (**+**) (1), then **Upload files** (2). On a phone: **Photos**. Pick the photo.
+      Press the plus sign (**+**) (1), then **Upload files** (2). On a phone: **Photos** (2). Pick the photo.
 
       Write your question and send it. For example:
 
       **What is this plant, and how do I look after it?**
     image:
       src: media/shared/gemini/upload.svg
-      alt: Gemini on a computer, gemini.google.com at the top. 1 is the plus sign at the left end of the text field. 2 is the first line of the small menu above it, with an arrow pointing up.
-      marked: [+, Upload files]
-      unmarked: {Photos: device}
+      alt: 'Gemini on a computer (left) and a phone (right). On both, 1 is the plus sign and 2 a menu line above it: the computer''s first, with an arrow up; the phone''s second, with a picture.'
+      marked: [+, Upload files, Photos]
       credit: Gemini is a trademark of Google LLC.
     tip: 'Gemini can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
   - title: Switch off training on your chats

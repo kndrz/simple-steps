@@ -123,16 +123,15 @@ steps:
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliuso ženklą (**+**) (1), tada **Failų įkėlimas** (2). Telefone – **Nuotraukos**. Pasirinkite nuotrauką.
+      Paspauskite pliuso ženklą (**+**) (1), tada **Failų įkėlimas** (2). Telefone – **Nuotraukos** (2). Pasirinkite nuotrauką.
 
       Parašykite klausimą ir išsiųskite. Pavyzdžiui:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
       src: media/shared/gemini/upload.svg
-      alt: „Gemini“ kompiuteryje, viršuje – gemini.google.com. 1 – pliuso ženklas teksto laukelio kairėje. 2 – pirmoji mažo meniu virš jo eilutė su rodykle į viršų.
-      marked: [+, Failų įkėlimas]
-      unmarked: {Nuotraukos: device}
+      alt: '„Gemini“ kompiuteryje (kairėje) ir telefone (dešinėje). Abiejuose 1 – pliusas, 2 – meniu eilutė virš jo: kompiuteryje pirmoji, su rodykle; telefone antroji, su paveikslėliu.'
+      marked: [+, Failų įkėlimas, Nuotraukos]
       credit: Gemini yra Google LLC prekių ženklas.
     tip: '„Gemini“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
   - title: Išjunkite DI mokymą iš savo pokalbių
