@@ -225,6 +225,22 @@ test.describe('where to continue (with JavaScript)', () => {
     await expect(page.locator('[data-card]')).toHaveAttribute('data-restore', /#p=v4~m\d+~900=1-4$/);
   });
 
+  test('finished on the iPhone, then the Android task only opened: every list still says finished', async ({ page }) => {
+    // Every iPhone task ticked and Finish pressed (a card), then Android's own task opened, not ticked:
+    // both devices now have 5 steps seen, and Android, first in platforms:, used to win the tie.
+    await page.goto('restore/#p=v3~900=1-4,6.1-4!');
+    await page.getByRole('button', { name: t('restore.askYes') }).click();
+    await expect(page.getByRole('status')).toHaveText(t('restore.fromQr'));
+    await visit(page, 'android', [5]);
+    await page.goto('progress/');
+    await expect(card(page).locator('[data-state-text]')).toHaveText(t('progress.done'));
+    await page.goto('lessons/');
+    await expect(card(page)).toHaveClass(/is-done/);
+    await page.goto('card/');
+    await expect(page.locator('[data-card-lessons] li[data-done="true"]')).toHaveCount(1);
+    await expect(page.locator('[data-card-lessons] li[data-state="end"]')).toHaveCount(0);
+  });
+
   test('nothing about the device is stored: only the allow-listed keys, no cookie', async ({ page, context }) => {
     await visit(page, 'iphone', [1, 2, 3, 4]);
     await page.goto(lesson);
