@@ -53,7 +53,7 @@ steps:
     text: |
       Spauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**.
 
-      Tekstas ekrane? Nukopijuokite, palaikykite laukelį, **Įklijuoti** (1).
+      Tekstas ekrane? Laikykite jį, **Kopijuoti**, tada laukelį, **Įklijuoti** (1).
 
       Popierius? **+** (2), **Kamera** (3), „iPhone“ – **Fotografuoti** (4). Fotografuokite, tada ✓ („iPhone“ – **Naudoti nuotrauką**).
 
@@ -62,11 +62,9 @@ steps:
       src: media/shared/chatgpt/phone-plus-camera-paste.svg
       alt: 'Trys telefonai su „ChatGPT“. Pirmas: pirštas laukelyje, 1 – meniu punktas įklijuoti. „Android“: 2 – pliusas, 3 – eilutė su fotoaparatu. „iPhone“: 2 – pliusas, 4 – jo eilutė su fotoaparatu.'
       marked: [Įklijuoti, '+', Kamera, Fotografuoti]
-      unmarked: {Naudoti nuotrauką: later}
+      unmarked: {Kopijuoti: earlier, Naudoti nuotrauką: later}
     tip: |
       Kiekvienam puslapiui – atskira nuotrauka: vėl paspauskite **+** ir **Kamera**. Fotografuokite iš viršaus, šviesioje vietoje. Jei telefonas paklaus, ar leisti naudotis kamera, leiskite. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
-
-      Kaip nukopijuoti telefone: laikykite pirštą ant teksto ir pasirinkite **Kopijuoti**.
 
       Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
   - title: Parodykite dokumentą „ChatGPT“
@@ -78,7 +76,7 @@ steps:
 
       Pažymėkite tekstą pele (1), „Ctrl“ ir „C“. Spustelėkite laukelį (2), „Ctrl“ ir „V“ („Mac“ – „Cmd“, ne „Ctrl“).
 
-      Popierius? Imkite telefoną.
+      Popierius? Atsidarykite šią pamoką telefone.
 
       Siųskite tik reikalingas eilutes – be vardų, adresų, sąskaitų numerių.
     image:
