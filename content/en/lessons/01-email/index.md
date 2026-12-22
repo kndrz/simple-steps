@@ -106,13 +106,12 @@ steps:
     text: |
       Google may ask for an email address or a phone number you already have. Even if you have one, type nothing in the field: this way you get a new Gmail address.
 
-      Under the field, press the link **Don't have an email address or phone number?**
+      Under the field, press the link **Don't have an email address or phone number?** Addresses offered at once? Go to step 5.
     image:
       src: third-party/en/01-email/4.webp
       alt: Google's page that asks for an email address or phone number. An arrow points at the link “Don't have an email address or phone number?” under the field.
       credit: Gmail is a trademark of Google LLC.
       marked: ['Don''t have an email address or phone number?']
-    tip: You do not see this page and Google offers addresses straight away? Go to the next step.
   - title: Choose your address
     kind: do
     text: |
@@ -131,30 +130,29 @@ steps:
     text: |
       Think of a password with 12 characters or more, using plain letters without accents.
 
-      Type it in the fields **Password** (1) and **Confirm** (2). Tick **Show password** to see what you type. Press **Next**.
+      Tick **Show password** to see what you type. Type it in the fields **Password** (1) and **Confirm** (2). Press **Next**.
+
+      Your iPhone offered its own password? Press **Other Options**, then **Choose My Own Password**.
     image:
       src: third-party/en/01-email/6.webp
       alt: Google's page for creating a password. The number 1 marks the field “Password”, the number 2 the field “Confirm”. The box “Show password” is circled.
       credit: Gmail is a trademark of Google LLC.
       marked: [Password, Confirm, Show password]
-      unmarked: {Next: later}
-    tip: |
-      A password that works well is three words that do not belong together, plus a number. You can write the address and password down and keep them at home.
-
-      Your iPhone offered a password of its own? Press **Other Options**, then **Choose My Own Password**, and make up yours.
+      unmarked: {Next: later, Other Options: device, Choose My Own Password: device}
+    tip: A password that works well is three words that do not belong together, plus a number. You can write the address and password down and keep them at home.
   - title: Confirm with your phone
     kind: do
     away: notice
     text: |
       Asked for a phone number? Type it, press **Next**. Type the code from the text (1) in the field (2), press **Next**.
 
-      A QR code on a computer? Scan it with your phone. On the phone itself? Look for another way, such as a text. None? Make the account on a computer.
+      A QR code on a computer? Scan it with your phone. On this phone? Look for another way, such as a text. None? Make the account on a computer.
     image:
       src: media/shared/email/phone-code.svg
       alt: A phone with a text message that holds a 6-digit code, marked with the number 1. An arrow points to a page where the number 2 marks the field for the code. The button under it is circled.
       marked: [Next]
     tip: |
-      Nothing asked? Go to the next step. Read the code in the notification and do not open the message: the lesson stays in front. Notification gone? Swipe down from the top edge of the screen.
+      Nothing asked? Go to the next step. Read the code in the notification and do not open the message: the Google page stays in front. Notification gone? Swipe down from the top edge of the screen.
 
       Scan a QR code on the computer with your phone's camera and do what the phone shows. You may have to send a text message: it usually costs the same as any other.
 

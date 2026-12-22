@@ -104,13 +104,12 @@ steps:
     text: |
       „Google“ gali paprašyti jau turimo el. pašto adreso arba telefono numerio. Net jei juos turite, į laukelį nieko nerašykite: taip gausite naują „Gmail“ adresą.
 
-      Po laukeliu paspauskite nuorodą **Neturite el. pašto adreso ar telefono numerio?**
+      Po laukeliu paspauskite nuorodą **Neturite el. pašto adreso ar telefono numerio?** Iš karto siūlomi adresai? Eikite prie 5 žingsnio.
     image:
       src: third-party/lt/01-email/4.webp
       alt: „Google“ puslapis, prašantis el. pašto adreso arba telefono numerio. Rodyklė rodo į nuorodą „Neturite el. pašto adreso ar telefono numerio?“ po laukeliu.
       credit: Gmail yra Google LLC prekių ženklas.
       marked: ['Neturite el. pašto adreso ar telefono numerio?']
-    tip: Tokio puslapio nematote, o iš karto siūlomi adresai? Eikite prie kito žingsnio.
   - title: Sugalvokite savo adresą
     kind: do
     text: |
@@ -129,30 +128,29 @@ steps:
     text: |
       Sugalvokite slaptažodį iš bent 12 ženklų, be lietuviškų raidžių.
 
-      Įrašykite jį laukeliuose **Slaptažodis** (1) ir **Patvirtinti** (2). Pažymėkite **Rodyti slaptažodį** – matysite, ką rašote. Paspauskite **Kitas**.
+      Pažymėkite **Rodyti slaptažodį** – matysite, ką rašote. Įrašykite jį laukeliuose **Slaptažodis** (1) ir **Patvirtinti** (2). Paspauskite **Kitas**.
+
+      „iPhone“ pats pasiūlė slaptažodį? Paspauskite **Kitos parinktys**, tada **Rinktis savo slaptažodį**.
     image:
       src: third-party/lt/01-email/6.webp
       alt: „Google“ puslapis slaptažodžiui sukurti. Skaičius 1 žymi laukelį „Slaptažodis“, skaičius 2 – laukelį „Patvirtinti“. Apibrėžtas langelis „Rodyti slaptažodį“.
       credit: Gmail yra Google LLC prekių ženklas.
       marked: [Slaptažodis, Patvirtinti, Rodyti slaptažodį]
-      unmarked: {Kitas: later}
-    tip: |
-      Gerai tinka toks slaptažodis – trys nesusiję žodžiai ir skaičius. Adresą ir slaptažodį galite užsirašyti ir laikyti namuose.
-
-      „iPhone“ pats pasiūlė slaptažodį? Paspauskite **Kitos parinktys**, tada **Rinktis savo slaptažodį** ir sugalvokite savo.
+      unmarked: {Kitas: later, Kitos parinktys: device, Rinktis savo slaptažodį: device}
+    tip: Gerai tinka toks slaptažodis – trys nesusiję žodžiai ir skaičius. Adresą ir slaptažodį galite užsirašyti ir laikyti namuose.
   - title: Patvirtinkite telefonu
     kind: do
     away: notice
     text: |
       Prašo telefono numerio? Įrašykite jį, paspauskite **Kitas**. SMS kodą (1) įrašykite į laukelį (2), paspauskite **Kitas**.
 
-      QR kodas kompiuteryje? Nuskenuokite jį telefonu. Pačiame telefone? Ieškokite kito būdo, pvz., SMS. Nėra? Paskyrą kurkite kompiuteryje.
+      QR kodas kompiuteryje? Nuskenuokite jį telefonu. Šiame telefone? Ieškokite kito būdo, pvz., SMS. Nėra? Paskyrą kurkite kompiuteryje.
     image:
       src: media/shared/email/phone-code.svg
       alt: Telefone – SMS žinutė su 6 skaitmenų kodu, pažymėta skaičiumi 1. Rodyklė rodo į puslapį, kuriame skaičiumi 2 pažymėtas laukelis kodui. Po juo esantis mygtukas apibrėžtas.
       marked: [Kitas]
     tip: |
-      Nieko neprašo? Eikite prie kito žingsnio. Kodą skaitykite pranešime, žinutės neatidarę: pamoka liks priekyje. Pranešimas dingo? Perbraukite nuo viršutinio ekrano krašto žemyn.
+      Nieko neprašo? Eikite prie kito žingsnio. Kodą skaitykite pranešime, žinutės neatidarę: „Google“ puslapis liks priekyje. Pranešimas dingo? Perbraukite nuo viršutinio ekrano krašto žemyn.
 
       Kompiuteryje rodomą QR kodą nuskenuokite telefono kamera ir darykite, ką rodo telefonas. Gali tekti išsiųsti SMS žinutę: paprastai ji kainuoja kaip įprasta.
 
