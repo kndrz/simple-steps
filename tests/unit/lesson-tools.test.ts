@@ -463,6 +463,27 @@ describe('i18n:status', () => {
     expect(i18nStatus(root).find((r) => r.lang === 'es')!.lessons.unknown).toMatchObject([{ id: '01-email', why: 'wrong' }]);
   });
 
+  it('--history: a version only the branch had fails before the squash merge drops it', () => {
+    // 2026-12-22: the pull request passed, then main went red and the site stopped publishing.
+    const main = gitOut('branch', '--show-current');
+    newLocale('es', 'en', root);
+    git('add', '-A');
+    git('commit', '-qm', 'es');
+    git('checkout', '-qb', 'work');
+    const src = join(root, 'content/en/lessons/01-email/index.md');
+    writeFileSync(src, readFileSync(src, 'utf8').replace(/^title: (.*)$/m, 'title: $1, new'));
+    git('commit', '-qam', 'new words');
+    markTranslated('es', '01-email', root);
+    git('commit', '-qam', 'marked');
+    writeFileSync(src, readFileSync(src, 'utf8').replace('status: published', '# A note.\nstatus: published'));
+    git('commit', '-qam', 'a comment after the stamp');
+    const unknown = (tip?: string) => i18nStatus(root, 'en', tip).find((r) => r.lang === 'es')!.lessons.unknown;
+    expect(unknown()).toEqual([]);
+    expect(unknown(main)).toMatchObject([{ id: '01-email', why: 'wrong' }]);
+    markTranslated('es', '01-email', root);
+    expect(unknown(main)).toEqual([]);
+  });
+
   it('--strict without the whole history: a stamp that needs none passes; one that does fails unless --allow-shallow', () => {
     newLocale('es', 'en', root);
     git('add', '-A');
