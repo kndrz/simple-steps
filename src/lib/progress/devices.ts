@@ -111,19 +111,29 @@ export interface DeviceGuess {
  * steps of two devices were seen (the learner changed device). The best guess is then the device
  * with the most seen steps in its list, on a tie the first in the lesson's `platforms:`; its list
  * may be counted, but links ask for the device.
+ * `finished` (viewFor): the devices on which the lesson counts as finished. When some are given,
+ * the guess is one of them: a lesson finished on a computer stays finished after the learner only
+ * opened the phone's last step (lesson 10), on My progress, the card and the lists alike.
  */
-export function deviceFor(seenSteps: readonly number[], variants: Variants, urlDevice?: string): DeviceGuess {
+export function deviceFor(
+  seenSteps: readonly number[],
+  variants: Variants,
+  urlDevice?: string,
+  finished: readonly string[] = [],
+): DeviceGuess {
   const devices = Object.keys(variants);
   if (urlDevice && devices.includes(urlDevice)) return { device: urlDevice, known: true };
   // Only steps the lesson has count (an old record may hold numbers of a lesson that was longer).
   const any = new Set(Object.values(variants).flat());
   const seen = [...new Set(seenSteps)].filter((n) => any.has(n));
   const fits = devices.filter((d) => seen.every((n) => variants[d]?.includes(n)));
+  const pool = devices.filter((d) => finished.includes(d));
+  const from = pool.length ? pool : devices;
   const only = fits.length === 1 ? fits[0] : undefined;
-  if (only !== undefined) return { device: only, known: true };
-  let best = devices[0] ?? '';
+  if (only !== undefined && from.includes(only)) return { device: only, known: true };
+  let best = from[0] ?? '';
   let most = -1;
-  for (const d of devices) {
+  for (const d of from) {
     const count = seen.filter((n) => variants[d]?.includes(n)).length;
     if (count > most) {
       best = d;
@@ -163,12 +173,14 @@ export interface View {
  * How far a learner is in a lesson: `steps` is the lesson's lists per device (a lesson that
  * differs by device) or its number of steps (one list for every device, 1 … n). For a lesson that
  * is the same everywhere `seen` and `allSeen` mean what "Steps seen" and `resumeStep` always meant.
- * A ticked step counts as seen.
+ * A ticked step counts as seen. `ticks` (the lesson's tasks): a lesson finished on one device
+ * keeps that device when no address names one (deviceFor › `finished`).
  */
 export function viewFor(
-  progress: { seenSteps: readonly number[]; doneSteps?: readonly number[] } | undefined,
+  progress: { seenSteps: readonly number[]; doneSteps?: readonly number[]; finishedAt?: string } | undefined,
   steps: Variants | number,
   urlDevice?: string,
+  ticks?: readonly number[],
 ): View {
   // A ticked step was seen, even when only the tick came here (sync keeps visits on each device).
   const seenSteps = [...(progress?.seenSteps ?? []), ...(progress?.doneSteps ?? [])];
@@ -178,7 +190,13 @@ export function viewFor(
   if (typeof steps === 'number') {
     list = Array.from({ length: Math.max(0, steps) }, (_, i) => i + 1);
   } else {
-    ({ device, known } = deviceFor(seenSteps, steps, urlDevice));
+    // Finished (state.ts › lessonStatus): the end reached and every task of the device ticked.
+    const done = new Set(progress?.doneSteps ?? []);
+    const finished =
+      progress?.finishedAt && ticks
+        ? Object.keys(steps).filter((d) => (steps[d] ?? []).every((n) => !ticks.includes(n) || done.has(n)))
+        : [];
+    ({ device, known } = deviceFor(seenSteps, steps, urlDevice, finished));
     list = steps[device] ?? [];
   }
   const seen = new Set(seenSteps);
