@@ -127,26 +127,26 @@ steps:
     text: |
       Press the microphone (1) and say your question. Then press the square (2), not the blue arrow: your words appear in the text field. Check them and send.
 
-      The first time, allow the use of the microphone.
+      The first time, allow the use of the microphone. No microphone? Skip this step.
     image:
       src: media/shared/chatgpt/voice.svg
       alt: Two ChatGPT pages. Left, 1 marks the microphone in the text field. Right, a wavy line fills the field as you speak; 2 marks the round button with a square, not the blue arrow beside it.
       marked: [microphone, square]
     tip: |
-      The blue arrow sends the words unchecked; the cross throws the recording away. With the mouse on them, the microphone says **Dictate** and the sound waves **Start Voice**. A computer without a microphone? Skip this step.
+      The blue arrow sends the words unchecked; the cross throws the recording away. With the mouse on them, the microphone says **Dictate** and the sound waves **Start Voice**.
 
       The sound waves beside the microphone start a spoken conversation: ChatGPT answers aloud. The exit button ends it. On the free plan it has a daily limit. Typing still works after that.
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus (**+**) (1), then **Photos** (2). iPhone: **Photo Library** (3). On a computer: **Add photos**. Pick the photo.
+      Press the plus (**+**) (1), then **Photos** (2). On an iPhone, **Photo Library** (3) instead. On a computer: **Add photos**, the first line. Pick the photo.
 
       Write your question and send it. For example:
 
       **What is this plant, and how do I look after it?**
     image:
       src: media/shared/chatgpt/phone-plus.svg
-      alt: Two phones with ChatGPT, chatgpt.com at the top. Left, 1 is the plus sign by the text field, 2 the second line of its menu, with a picture. Right, an iPhone's own menu; 3 is its first line.
+      alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
       marked: [+, Photos, Photo Library]
       unmarked: {Add photos: device}
     tip: 'On a computer, **Add photos** has a paper clip. Signed in, it may say **Add photos & files**. ChatGPT can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
@@ -164,9 +164,11 @@ steps:
   - title: Use a temporary chat for private matters
     kind: do
     text: |
+      No account? Skip this step: it is not there.
+
       On a phone, open the side menu: two lines at the top left. Press the pencil (1), then the dashed speech bubble (2). Not there? Press the text field.
 
-      Ask when the screen says **Temporary chat**. No account? It is not there: skip.
+      Ask when the screen says **Temporary chat**.
     image:
       src: media/shared/chatgpt/temporary.svg
       alt: The ChatGPT page with an empty new chat. 1 is the pencil for a new chat in the side menu, circled. 2 is a speech bubble drawn with a dashed line at the top right, circled.
@@ -187,16 +189,16 @@ steps:
   - title: Delete chats you no longer need
     kind: do
     text: |
-      Phone: open the side menu (two lines, top left). Computer: point the mouse at the chat.
+      No account? Skip. Phone: open the side menu (two lines, top left). Computer: point the mouse at the chat.
 
-      Press the three dots (1), **Delete** (2). Keep its files? Untick **Also delete files uploaded or created in this chat**. Then **Delete chat**. No account? Skip.
+      Press the three dots (1), **Delete** (2). No dots on a phone? Hold your finger on the chat's name. Keep its files? Untick the box about files. Then **Delete chat**: it cannot be undone.
     image:
       src: media/shared/chatgpt/delete.svg
       alt: The list of chats in the side menu of ChatGPT. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.
       marked: [three dots, Delete]
       unmarked: {Delete chat: later}
     tip: |
-      No three dots on a phone? Press and hold the name of the chat, then **Delete**, and confirm. The ChatGPT app works the same way. “Archive” only hides a chat. OpenAI erases a deleted chat from its systems within 30 days.
+      The box about files says **Also delete files uploaded or created in this chat**. The ChatGPT app works the same way. “Archive” only hides a chat. OpenAI erases a deleted chat from its systems within 30 days.
 
       All chats at once: **Settings**, **Data controls**, then **Delete all**. You cannot get them back. In the iPhone app the button is **Delete all chats**, in the Android app **Clear chat history**.
 ---

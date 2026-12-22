@@ -142,26 +142,26 @@ steps:
     text: |
       Paspauskite mikrofoną (1) ir pasakykite klausimą. Tada paspauskite kvadratėlį (2), ne mėlyną rodyklę: žodžiai atsiras teksto laukelyje. Patikrinkite juos ir išsiųskite.
 
-      Pirmą kartą leiskite naudotis mikrofonu.
+      Pirmą kartą leiskite naudotis mikrofonu. Mikrofono nėra? Šį žingsnį praleiskite.
     image:
       src: media/shared/chatgpt/voice.svg
       alt: Du „ChatGPT“ puslapiai. Kairėje 1 žymi mikrofoną teksto laukelyje. Dešinėje, kol kalbate, laukelyje banguota linija; 2 žymi apvalų mygtuką su kvadratėliu, ne mėlyną rodyklę šalia.
       marked: [mikrofoną, kvadratėlį]
     tip: |
-      Mėlyna rodyklė žodžius išsiunčia nepatikrintus, kryželis įrašą išmeta. Užvedus pelę, mikrofonas rodo užrašą **Diktuoti**, garso bangos – **Pradėti pokalbį balsu**. Kompiuteris be mikrofono? Šį žingsnį praleiskite.
+      Mėlyna rodyklė žodžius išsiunčia nepatikrintus, kryželis įrašą išmeta. Užvedus pelę, mikrofonas rodo užrašą **Diktuoti**, garso bangos – **Pradėti pokalbį balsu**.
 
       Garso bangos šalia mikrofono pradeda pokalbį balsu: „ChatGPT“ atsako garsiai. Jį baigia išėjimo mygtukas. Nemokamame plane jis turi dienos limitą. Rašyti galima ir po jo.
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliusą (**+**) (1), tada **Nuotraukos** (2). „iPhone“: **Nuotraukų biblioteka** (3). Kompiuteryje – **Pridėti nuotraukų**. Pasirinkite nuotrauką.
+      Paspauskite pliusą (**+**) (1), tada **Nuotraukos** (2). „iPhone“ – vietoj jos **Nuotraukų biblioteka** (3). Kompiuteryje – **Pridėti nuotraukų**, pirma eilutė. Pasirinkite nuotrauką.
 
       Parašykite klausimą ir išsiųskite, pavyzdžiui:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
       src: media/shared/chatgpt/phone-plus.svg
-      alt: Du telefonai su „ChatGPT“, viršuje – chatgpt.com. Kairėje 1 – pliuso ženklas prie teksto laukelio, 2 – antroji jo meniu eilutė su paveikslėliu. Dešinėje „iPhone“ meniu; 3 – pirmoji jo eilutė.
+      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
       unmarked: {Pridėti nuotraukų: device}
     tip: 'Kompiuterio meniu eilutė **Pridėti nuotraukų** turi sąvaržėlę. Prisijungus ji gali vadintis **Pridėti nuotraukų ir failų**. „ChatGPT“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
@@ -179,9 +179,11 @@ steps:
   - title: Asmeniškiems dalykams – laikinas pokalbis
     kind: do
     text: |
+      Be paskyros šio žingsnio nėra: praleiskite.
+
       Telefone atverkite šoninį meniu: du brūkšniai viršuje kairėje. Paspauskite pieštuką (1), tada punktyrinį debesėlį (2). Nėra? Spauskite teksto laukelį.
 
-      Klauskite, kai parašyta **Laikinas pokalbis**. Be paskyros jo nėra: praleiskite.
+      Klauskite, kai parašyta **Laikinas pokalbis**.
     image:
       src: media/shared/chatgpt/temporary.svg
       alt: „ChatGPT“ puslapis su tuščiu nauju pokalbiu. 1 – apibrėžtas pieštukas naujam pokalbiui šoniniame meniu. 2 – viršuje dešinėje apibrėžtas punktyru nupieštas pokalbio burbulas.
@@ -202,16 +204,16 @@ steps:
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
-      Telefone atverkite šoninį meniu (du brūkšniai kairėje). Kompiuteryje užveskite pelę ant pokalbio.
+      Be paskyros praleiskite. Telefone atverkite šoninį meniu (du brūkšniai kairėje). Kompiuteryje – pelę ant pokalbio.
 
-      Paspauskite tris taškus (1), **Ištrinti** (2). Failus pasilikti? Nuimkite varnelę **Taip pat ištrinti šiame pokalbyje įkeltus arba sukurtus failus**. Tada **Ištrinti pokalbį**. Be paskyros praleiskite.
+      Paspauskite tris taškus (1), **Ištrinti** (2). Telefone taškų nėra? Palaikykite pirštą ant pokalbio. Failus pasilikti? Nuimkite jų varnelę. Tada **Ištrinti pokalbį**: atkurti nebus galima.
     image:
       src: media/shared/chatgpt/delete.svg
       alt: „ChatGPT“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 – apibrėžti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
       marked: [tris taškus, Ištrinti]
       unmarked: {Ištrinti pokalbį: later}
     tip: |
-      Telefone trijų taškų nematote? Paspauskite ir palaikykite pokalbio pavadinimą, tada pasirinkite ištrynimą ir patvirtinkite. Taip ir „ChatGPT“ programėlėje. „Archyvuoti“ pokalbį tik paslepia. Ištrintą pokalbį „OpenAI“ per 30 dienų ištrina iš savo sistemų.
+      Varnelė prie failų – **Taip pat ištrinti šiame pokalbyje įkeltus arba sukurtus failus**. Taip ir „ChatGPT“ programėlėje. „Archyvuoti“ pokalbį tik paslepia. Ištrintą pokalbį „OpenAI“ per 30 dienų ištrina iš savo sistemų.
 
       Visi pokalbiai iš karto: **Nuostatos**, **Duomenų valdymas**, tada **Ištrinti viską** (atkurti jų nebus galima). Programėlėje ieškokite **Ištrinti visus pokalbius** arba mygtuko, kuris išvalo pokalbių istoriją.
 ---

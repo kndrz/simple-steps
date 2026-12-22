@@ -68,7 +68,7 @@ steps:
       Kompiuteryje? Šią pamoką tęskite telefone.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
-      alt: 'Du telefonai su „ChatGPT“, viršuje – chatgpt.com. Kairėje: 1 – pliusas prie teksto laukelio, 2 – pirmoji meniu eilutė su fotoaparatu. Dešinėje – „iPhone“ meniu: 3 – antroji eilutė su fotoaparatu.'
+      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – pirmoji meniu eilutė su fotoaparatu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – antroji jo meniu eilutė su fotoaparatu.'
       marked: [+, Kamera, Fotografuoti]
     tip: |
       Nuotrauką jau turite? Vietoj **Kamera** paspauskite **Nuotraukos** („iPhone“ – **Nuotraukų biblioteka**). Telefono naršyklėje nuotrauką galima pridėti ir be paskyros, bet nemokamai – tik kelias per dieną.

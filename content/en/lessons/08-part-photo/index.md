@@ -66,7 +66,7 @@ steps:
       On a computer? Continue this lesson on your phone.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
-      alt: 'Two phones with ChatGPT, chatgpt.com at the top. Left: 1 is the plus sign by the text field, 2 the first line of its menu, a camera. Right, the iPhone menu: 3 is its second line, a camera.'
+      alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the first menu line, a camera. iPhone, right: 1 its plus sign, 3 the second line of its own menu, a camera.'
       marked: [+, Camera, Take Photo]
     tip: |
       You already have a photo? Press **Photos** instead of **Camera** (iPhone: **Photo Library**). In a phone's browser you can add a photo without an account, but only a few a day for free.

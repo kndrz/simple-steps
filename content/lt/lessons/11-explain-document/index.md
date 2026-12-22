@@ -55,7 +55,7 @@ steps:
       Tekstas ekrane? Nukopijuokite. Telefone laikykite pirštą laukelyje, **Įklijuoti**. Kompiuteryje – „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
-      alt: 'Du telefonai su „ChatGPT“, viršuje – chatgpt.com. Kairėje: 1 – pliusas prie teksto laukelio, 2 – pirmoji meniu eilutė su fotoaparatu. Dešinėje – „iPhone“ meniu: 3 – antroji eilutė su fotoaparatu.'
+      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – pirmoji meniu eilutė su fotoaparatu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – antroji jo meniu eilutė su fotoaparatu.'
       marked: ['+', Kamera, Fotografuoti]
       unmarked: {Įklijuoti: later}
     tip: |
