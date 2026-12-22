@@ -157,6 +157,18 @@ forks should read **Changed** and **Removed** before pulling).
   (lesson 2 step 7 said "the link at its end"; the footer's bare site address came last). Lesson
   0's clip no longer shows the footer's contact address. Forks: run `npm run lessons:check`; lt
   `meta.skipWords` now has "eikite prie". Board: `docs/review/clear-r5.webp`.
+- **Clarity round 5, the outside review fixed.** A device's last step finishes the lesson even with
+  another device's version after it in the file (lesson 10's phone step 7): `forwardKeys` in
+  src/lib/progress/devices.ts, used by rule `skip-unfinished` and the nav-words test. New rule
+  `link-mid-task` (an error): once a step has sent the learner out, another lesson is named in
+  words, not linked (the link replaced the tab they come back to: lessons 2, 3, 12, 13, 18).
+  `meta.skipWords` gains "just read" (lt „tik perskaitykite“): lesson 20 steps 7-8 now tick for
+  a learner who added nothing. Lessons: no SMS on the same phone, use a computer, in sight (1.7);
+  select the lines first, then **Copy** (10.1, 11.1, 12.2); "no account wanted" ticks (16.2) and
+  keeping a chat's files back in sight (16.8); Copilot's older **Privacy** route in sight (19.6);
+  a Chromebook writes in a new email (23.4-5, 25.3-4, and the next step names the chat or email);
+  a computer reader starts lessons 6 and 8 from step 1 on the phone, so step 1's tick is there too.
+  Lesson 2 step 7's picture is the code email's link (capture), not the "Finished" state.
 - **Clarity round 4: "skip this step" in sight, each phone its own picture, the way back from a
   tab of this website.** Five readers and a checker read every published lesson again on the built
   site (lt and en, each device version): of the outside review's MAJOR findings of round 3, all but
