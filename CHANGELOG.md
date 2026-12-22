@@ -30,6 +30,13 @@ forks should read **Changed** and **Removed** before pulling).
   **vertėjas** where the step searches **Google vertėjas**; it now types that), and one whose tasks
   press the parts in another order than the step's text names them. A web address stays exempt:
   the practice types **chatgpt.com**, the step's key says **Open chatgpt.com**.
+- **Try it skips no press of its step.** `lessons:check` now also fails a practice that starts on a
+  page its step presses its way into (lesson 19 started on the menu behind your name, the step says
+  "Press your name, then **Settings**"), or leaves out a row the step names in bold between two
+  presses. Lessons 10 and 12 no longer say "Copied" (the practice copies nothing: it says so);
+  lesson 17 practises the phone's **History**, and its end names the computer's **Gemini History**
+  too; lesson 24's first step no longer says the next steps do the same (they use the camera app,
+  then a chat).
 - **A Practise page and a quick look back (decision 010).** `/practice/` lists every lesson with a
   Try it or questions, level by level in the walking order: its name, "Try it" (the step that holds
   it) and "Check yourself". Static, in the sitemap, linked from the row on top of the lists and from

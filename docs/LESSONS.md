@@ -853,7 +853,13 @@ fix (`I am comign`).
   A label in bold is the step's own word: where a step keeps the English screen label (**Settings**),
   the practice's rows and asks use it too, whole (the step searches **Google vertėjas**: the practice
   types that, not **vertėjas**), and the tasks press the parts in the order the step's text names
-  them (`lessons:check`). On such a later step the line
+  them, skipping none: the screen does not start on a page the step presses its way into ("Press
+  your name, then **Settings**" starts one page earlier, where your name is a row), and a row the
+  step names in bold between two presses is pressed too (`lessons:check`). Where the step gives the
+  phone's word apart ("On a phone that line is called **History**"), the practice, on a phone-sized
+  screen, uses the phone's word; its end text names both. The practice copies nothing for real: a
+  **Copy** task says so ("This is only practice, so nothing was copied"), unless the practice pastes
+  it itself. On such a later step the line
   "Do this step in the … tab" follows the practice ([DESIGN.md](DESIGN.md#screens)).
 - **The end text hands over to the real task, as an order:** "Now do it for real: press
   **Open chatgpt.com**." Never as if it had happened already ("On your device the page now
