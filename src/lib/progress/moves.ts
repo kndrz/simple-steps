@@ -9,7 +9,9 @@
  * reorder or reuse a row once it has shipped: devices remember the ids they applied, and a changed
  * row would never run again on them, or run twice under a new id. A lesson that was never live
  * needs no row. A move is a removal plus an insertion: the moved step's tick is lost, nothing is
- * ticked wrongly. A fork that keeps its own version of such a lesson (without the change) deletes
+ * ticked wrongly. A step that becomes a task (its kind turns `do`) or stops being one is taken out
+ * and put back in by its row (`removed: [n], inserted: [n]`): a tick made before on that number is
+ * lost, and a card printed before it does not count it among the tasks done (card.ts › tasksThen). A fork that keeps its own version of such a lesson (without the change) deletes
  * the row before its first deploy.
  *
  * Where it runs: the device store (local.ts) applies the rows a device has not applied yet when it

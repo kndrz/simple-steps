@@ -191,8 +191,10 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
     **`moves.ts`**: the device store renumbers its saved steps (seen, ticks and their times) once per
     row and notes the row's id (a new device notes them all). A printed card names its revision (how
     many rows it follows, `v4~m8~…`) and restoring it applies the rows that came after it, so a card
-    printed today keeps meaning the same tasks. The server doesn't know the rows; see `moves.ts` for
-    what such a row also needs there.
+    printed today keeps meaning the same tasks; its "f=" list ticks only the tasks the lesson had then
+    (`card.ts` › `tasksThen`), and a v3 card keeps what both of its possible histories agree on. A
+    step that becomes a task gets a row that takes it out and back in. The server doesn't know the
+    rows; see `moves.ts` for what such a row also needs there.
 
 ## Addresses
 

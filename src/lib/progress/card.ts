@@ -10,8 +10,9 @@
  *    steps ticked "I did it" (its tasks done), "!" = end reached. A long card writes the lessons
  *    finished with every task done as one list, "f=0-21,30" (no step numbers, so nothing to move),
  *    so the progress of many hundred lessons still fits a QR code;
+ *    A lesson of the "f=" list comes back with the tasks it had at the card's revision (tasksThen);
  *  - older cards still restore, with the moves the site had when it printed them
- *    (LEGACY_APPLIED): "v3~0=1-4.2!" (ticks; the two safety moves), "v2~0=1-4!" (no ticks: a card
+ *    (LEGACY_APPLIED): "v3~0=1-4.2!" (ticks; what both of its histories agree on), "v2~0=1-4!" (no ticks: a card
  *    printed then lost them, finding 3 of the 2026-12-20 review; its "f=" list means "end
  *    reached") and "v1~00-how-to-use=1-4!" (lesson ids, before lesson numbers were used);
  *  - with the backend on, a word code ("apple-river-cloud-42") points to a stored copy of the
@@ -24,18 +25,73 @@ import { begun, type LessonState, lessonView } from './state';
 import type { LessonProgress, ProgressData } from './types';
 
 /**
- * The step moves (moves.ts, by id) the cards of an older version follow: what the live site had
+ * The step moves (moves.ts, by id) the cards of an older version may follow: what the live site had
  * applied while it printed them. v1 and v2 (most printed before the first move shipped on
- * 2026-12-20): none. v3 (live from 2026-12-21 13:57 to 18:12 UTC, before the moves that took the
- * cover-up steps out shipped): the two safety moves. A v3 card printed after 18:12 that day and
- * before v4 shipped follows all eight; it restores a tick on lessons 6 and 8 to 12 one step off
- * (print it again).
+ * 2026-12-20): none. v3 has two histories, and a card does not say which: live from 2026-12-21
+ * 13:57 to 18:12 UTC with the two safety moves, then with all eight until v4 shipped. Restoring it
+ * keeps only what lands on the same step either way (decodeProgress): a tick on lessons 6 and 8 to
+ * 12 after the step that went out is lost, never put on another task (the second 2026-12-21 recheck).
  */
-const LEGACY_APPLIED: Record<'v1' | 'v2' | 'v3', readonly string[]> = {
-  v1: [],
-  v2: [],
-  v3: ['2026-12-safety-10', '2026-12-safety-12'],
+const LEGACY_APPLIED: Record<'v1' | 'v2' | 'v3', readonly (readonly string[])[]> = {
+  v1: [[]],
+  v2: [[]],
+  v3: [
+    ['2026-12-safety-10', '2026-12-safety-12'],
+    [
+      '2026-12-safety-10',
+      '2026-12-safety-12',
+      '2026-12-simple-06',
+      '2026-12-simple-10',
+      '2026-12-simple-11',
+      '2026-12-simple-12',
+      '2026-12-simple-08',
+      '2026-12-simple-09',
+    ],
+  ],
 };
+
+/**
+ * The tasks of today (`tasks`, step numbers of lesson `id`) that the lesson already had when a card
+ * following the moves `applied` was printed: a step that came in later (moves.ts, a row that puts it
+ * in) was not done then. A long card's "f=" list ticks only these (the second 2026-12-21 recheck: it
+ * ticked every task of today, one added after printing too).
+ */
+export function tasksThen(
+  id: string,
+  tasks: readonly number[],
+  applied: readonly string[],
+  moves: readonly StepMove[] = STEP_MOVES,
+): number[] {
+  const later = moves.filter((m) => m.lesson === id && !applied.includes(m.id));
+  if (!later.length || !tasks.length) return [...tasks];
+  // Every step of the lesson then, moved to its number today: those are the steps it already had.
+  const most = Math.max(...tasks) + later.reduce((sum, m) => sum + (m.removed?.length ?? 0), 0);
+  const then = Array.from({ length: most }, (_, i) => i + 1);
+  const now = applyMoves({ version: 1, lessons: { [id]: { seenSteps: then, updatedAt: '' } }, updatedAt: '' }, applied, moves);
+  const had = new Set(now.lessons[id]?.seenSteps ?? []);
+  return tasks.filter((n) => had.has(n));
+}
+
+/** What every reading of a card agrees on: the steps and ticks each one restores, the end if each has it. */
+function agreed(readings: readonly ProgressData['lessons'][], now: string): ProgressData['lessons'] {
+  const [first, ...rest] = readings;
+  if (!first) return {};
+  const out: ProgressData['lessons'] = {};
+  const ids = new Set(readings.flatMap((r) => Object.keys(r)));
+  const common = (lists: (readonly number[] | undefined)[]) => {
+    const [a = [], ...others] = lists.map((l) => l ?? []);
+    return a.filter((n) => others.every((o) => o.includes(n)));
+  };
+  for (const id of ids) {
+    const all = readings.map((r) => r[id]);
+    const seenSteps = common(all.map((l) => l?.seenSteps));
+    const doneSteps = common(all.map((l) => l?.doneSteps));
+    const finished = all.every((l) => l?.finishedAt);
+    if (!seenSteps.length && !doneSteps.length && !finished) continue;
+    out[id] = { seenSteps, updatedAt: now, ...(doneSteps.length ? { doneSteps } : {}), ...(finished ? { finishedAt: now } : {}) };
+  }
+  return rest.length ? out : first;
+}
 
 /** The start of a card made today: its version and its revision (how many step moves it follows). */
 export const cardHead = (moves: readonly StepMove[] = STEP_MOVES) => `v4~m${moves.length}`;
@@ -216,14 +272,14 @@ export function decodeProgress(
   const version = parts[0];
   if ((version !== 'v1' && version !== 'v2' && version !== 'v3' && version !== 'v4') || parts.length > MAX_CARD_PARTS) return null;
   // The moves the card's numbers already follow: a v4 card says how many ("m8"), older ones by version.
-  let applied: readonly string[];
+  let histories: readonly (readonly string[])[];
   if (version === 'v4') {
     const revision = parts[1]?.match(/^m(\d{1,4})$/)?.[1];
     if (revision === undefined) return null;
     // A card from a newer release than this site (more moves than it knows): its numbers are taken as they are.
-    applied = moves.slice(0, Number(revision)).map((m) => m.id);
+    histories = [moves.slice(0, Number(revision)).map((m) => m.id)];
     parts.splice(1, 1);
-  } else applied = LEGACY_APPLIED[version];
+  } else histories = LEGACY_APPLIED[version];
   const byNumber = new Map<number, string>();
   for (const id of ids) {
     const n = numberOf(id);
@@ -231,7 +287,7 @@ export function decodeProgress(
   }
   // The lessons written out with their steps (moved below), and those of the "f=" list (no numbers to move).
   const numbered: ProgressData['lessons'] = {};
-  const listed: ProgressData['lessons'] = {};
+  const listed = new Set<string>();
   const add = (lessons: ProgressData['lessons'], id: string, steps: readonly number[], ticks: readonly number[], finished: boolean) => {
     const before = lessons[id];
     const lesson: LessonProgress = {
@@ -258,9 +314,7 @@ export function decodeProgress(
     if (list !== undefined) {
       const finished = parseRanges(list, 0, MAX_LESSON_NUMBER);
       if (!finished) return null;
-      for (const [n, id] of byNumber) {
-        if (finished.some(([a, b]) => n >= a && n <= b)) add(listed, id, [], ticksKept ? (tasks[id] ?? []) : [], true);
-      }
+      for (const [n, id] of byNumber) if (finished.some(([a, b]) => n >= a && n <= b)) listed.add(id);
       continue;
     }
     const m = part.match(lessonPart);
@@ -274,10 +328,15 @@ export function decodeProgress(
     if (id === undefined) continue; // a lesson this site does not have
     add(numbered, id, expand(spans), expand(tickSpans), Boolean(ticksKept ? m[4] : m[3]));
   }
-  // Each step number as it is today: the moves that came after the card (a step that went out loses its tick).
-  const lessons = applyMoves({ version: 1, lessons: numbered, updatedAt: now }, applied, moves).lessons;
-  for (const [id, l] of Object.entries(listed)) add(lessons, id, l.seenSteps, l.doneSteps ?? [], true);
-  return { version: 1, lessons, updatedAt: now };
+  // Each step number as it is today: the moves that came after the card (a step that went out loses
+  // its tick); a lesson of the "f=" list gets the tasks it had then. A card that may follow either of
+  // two histories (v3) keeps what both readings agree on.
+  const readings = histories.map((applied) => {
+    const lessons = applyMoves({ version: 1, lessons: numbered, updatedAt: now }, applied, moves).lessons;
+    for (const id of listed) add(lessons, id, [], ticksKept ? tasksThen(id, tasks[id] ?? [], applied, moves) : [], true);
+    return lessons;
+  });
+  return { version: 1, lessons: agreed(readings, now), updatedAt: now };
 }
 
 /**

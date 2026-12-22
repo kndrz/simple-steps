@@ -16,6 +16,7 @@ import {
   normalizeWordCode,
   onlyKnownLessons,
   qrPath,
+  tasksThen,
 } from '../../src/lib/progress/card';
 import { syncPayload } from '../../src/lib/progress/merge';
 import { STEP_MOVES, type StepMove } from '../../src/lib/progress/moves';
@@ -402,16 +403,32 @@ describe('a card keeps meaning the same tasks after a later release', () => {
     });
   });
 
-  it("the recheck's v3 card: lesson 10's step 2 went out, its tick with it; no other task is ticked", () => {
-    const back = decodeProgress('v3~10=2.2', site, now)!.lessons['10-client-reply'];
-    expect(back?.doneSteps ?? []).toEqual([]);
-    expect(back?.seenSteps).toEqual([]);
-    // The steps after it move one back with their ticks.
+  /**
+   * A v3 card was printed with two safety moves (2026-12-21 13:57 to 18:12 UTC) or with all eight
+   * (after that, until v4): it does not say which. What lands on the same step either way comes back;
+   * a tick that would land on one task or another is lost, never put on the wrong one (the second
+   * 2026-12-21 recheck).
+   */
+  it('a v3 card: only what both of its histories agree on comes back', () => {
+    // Step 2 of lesson 10: gone (printed with two moves) or today's step 2 (with all eight). Not kept.
+    expect(decodeProgress('v3~10=2.2', site, now)!.lessons['10-client-reply']).toBeUndefined();
+    // Steps 1 to 4 seen, 3 and 4 ticked: either old 3-4 → 2-3, or 3-4 as they are. Both put a tick on 3.
     expect(decodeProgress('v3~10=1-4.3-4!', site, now)!.lessons['10-client-reply']).toEqual({
       seenSteps: [1, 2, 3],
-      doneSteps: [2, 3],
+      doneSteps: [3],
       finishedAt: now,
       updatedAt: now,
+    });
+    // A lesson no move touched keeps everything.
+    expect(decodeProgress('v3~5=1-4.2-4!', site, now)!.lessons['05-first-ai-question']).toMatchObject({
+      seenSteps: [1, 2, 3, 4],
+      doneSteps: [2, 3, 4],
+      finishedAt: now,
+    });
+    // Its "f=" list: the tasks of today (no task came in after either history).
+    expect(decodeProgress('v3~f=10', site, now, { '10-client-reply': [1, 2, 3] })!.lessons['10-client-reply']).toMatchObject({
+      doneSteps: [1, 2, 3],
+      finishedAt: now,
     });
   });
 
@@ -438,10 +455,33 @@ describe('a card keeps meaning the same tasks after a later release', () => {
     });
   });
 
-  it('the "f=" list names no steps: its lessons come back with the tasks of today, not moved', () => {
+  /**
+   * The second 2026-12-21 recheck: a long card's "f=" list ticked every task of today, one added
+   * after printing too. It ticks the tasks the lesson had at the card's revision (tasksThen).
+   */
+  it('the "f=" list ticks the tasks the lesson had when the card was printed, never one added later', () => {
     const later: StepMove[] = [...STEP_MOVES, { id: 'test-later-05', lesson: '05-first-ai-question', inserted: [2] }];
-    const back = decodeProgress(`${HEAD}~f=5`, site, now, { '05-first-ai-question': [3, 5] }, later)!.lessons;
+    // Today step 2 is new (a task), and old steps 2 and 4 are 3 and 5.
+    const back = decodeProgress(`${HEAD}~f=5`, site, now, { '05-first-ai-question': [2, 3, 5] }, later)!.lessons;
     expect(back['05-first-ai-question']).toMatchObject({ doneSteps: [3, 5], finishedAt: now });
+    // A card printed after that move: every task of today.
+    const after = decodeProgress(`v4~m${later.length}~f=5`, site, now, { '05-first-ai-question': [2, 3, 5] }, later)!.lessons;
+    expect(after['05-first-ai-question']).toMatchObject({ doneSteps: [2, 3, 5], finishedAt: now });
+    // A step that became a task: its row takes it out and puts it back in (moves.ts). The card's
+    // tick on it, made when it was something else, and its "f=" list leave it unticked.
+    const turned: StepMove[] = [...STEP_MOVES, { id: 'test-task-05', lesson: '05-first-ai-question', removed: [4], inserted: [4] }];
+    expect(
+      tasksThen(
+        '05-first-ai-question',
+        [2, 4, 5],
+        STEP_MOVES.map((m) => m.id),
+        turned,
+      ),
+    ).toEqual([2, 5]);
+    expect(decodeProgress(`${HEAD}~5=1-5.4-5`, site, now, {}, turned)!.lessons['05-first-ai-question']).toMatchObject({
+      seenSteps: [1, 2, 3, 5],
+      doneSteps: [5],
+    });
   });
 
   it('a v4 card without its revision is no card; one from a newer release keeps its numbers', () => {

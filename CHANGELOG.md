@@ -836,10 +836,14 @@ forks should read **Changed** and **Removed** before pulling).
   ticked. Cards are now `v4~m8~…`: "m8" is the card's revision, the number of step moves
   (`src/lib/progress/moves.ts`) its numbers follow, and restoring it applies the moves that came
   after it, so each tick lands on the task it was made on and other lessons keep theirs. Older
-  cards restore with the moves the site had while it printed them (v3: the two safety moves; v2,
-  v1: none). A v3 card printed on 2026-12-21 after 18:12 UTC restores a tick on lessons 6 and 8 to
-  12 one step off: print it again. The server keeps v4 word codes (`cleanCardText`); deploy
-  `server/` with the site.
+  cards restore with the moves the site had while it printed them (v2, v1: none). A v3 card does not
+  say whether it was printed with two moves or all eight, so it brings back only what lands on the
+  same step either way: a tick on lessons 6 and 8 to 12 after the step that went out is lost, never
+  put on another task. A long card's "f=" list (lessons finished, without their steps) ticks only
+  the tasks the lesson had at the card's revision, never one added later (`card.ts` › `tasksThen`).
+  A step that becomes a task in a live lesson gets a row in `moves.ts` that takes it out and puts it
+  back in (`removed: [n], inserted: [n]`), so no card's tick lands on it. The server keeps v4 word
+  codes (`cleanCardText`); deploy `server/` with the site.
 - **The end page says "Lesson finished" only when it is (recheck 2026-12-21, finding 7).** It said
   "That's it. Lesson finished." even with all five tasks skipped. Now it asks the one rule of
   `src/lib/progress/state.ts`: finished (every task of the learner's device ticked) gets the tick
