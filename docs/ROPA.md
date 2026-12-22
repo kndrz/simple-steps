@@ -24,7 +24,7 @@ the open points: [LEGAL-CHECKLIST.md › Hosting](LEGAL-CHECKLIST.md#hosting-wha
 A fork fills its own host here.
 
 **Not processed:** names, age, phone, health or disability data, analytics, advertising IDs, cookies.
-Profile labels ("Mum"), the steps a learner only opened, the end of a lesson reached with a task skipped, and the closed "Doing it on this phone?" card stay in the browser (localStorage) and never reach the server (sync sends the ticks and the lessons finished by the one rule of done only, src/lib/progress/merge.ts › syncPayload; a word code keeps the same, src/lib/progress/card.ts › forServer).
+Profile labels ("Mum"), the steps a learner only opened, the end of a lesson reached with a task skipped, when a lesson's quick look back was last opened and how many times (at most three; `src/lib/progress/look-back.ts`), and the closed "Doing it on this phone?" card stay in the browser (localStorage) and never reach the server (sync sends the ticks and the lessons finished by the one rule of done only, src/lib/progress/merge.ts › syncPayload; a word code keeps the same, src/lib/progress/card.ts › forServer).
 
 **DPIA:** not required. No special-category data, no large-scale systematic monitoring, no profiling or automated decisions (Art. 35). Learners are beginners of any age, so texts stay plain and every step is optional.
 

@@ -1,0 +1,45 @@
+---
+/**
+ * The quick look back (decision 010, src/lib/progress/look-back.ts): one plain link, "A 1-minute
+ * look back: Send an email", to that lesson's Check yourself, when a look back is due. On home under
+ * the giant key, on My progress under "Continue where you stopped", on top of the Practise page.
+ *
+ * It waits hidden in the page with the lessons that have questions; src/scripts/look-back.ts shows
+ * it only when one is due for this tab's learner. So without JavaScript, on a first visit and with
+ * nothing due, nothing shows (no empty box). Never amber, never a count of what waits, never a date.
+ * The link names where it was (`#from=`, a fragment the browser never sends), so the check page offers the way back there
+ * (src/components/CheckYourself.astro). Nothing at all while features.lookBack is off.
+ */
+import RotateCcwClock from '@lucide/astro/icons/rotate-ccw-clock';
+import { loadConfig } from '../lib/config';
+import { makeT } from '../lib/i18n';
+import { lookBackLessonsFor } from '../lib/practice-page';
+import { jsonForScript } from '../lib/safe-json';
+import { localeHref } from '../lib/urls';
+
+interface Props {
+  lang: string;
+  /** The page it stands on: the check page's way back leads there. */
+  from: 'home' | 'progress' | 'practice';
+}
+const { lang, from } = Astro.props;
+const t = makeT(lang);
+const lessons = loadConfig().features.lookBack ? await lookBackLessonsFor(lang) : [];
+// The lesson's name goes where {title} stands, in its own language when it is not translated yet.
+const [before, after] = t('lookBack.offer', { title: '\u0000' }).split('\u0000');
+---
+{
+  lessons.length > 0 && (
+    <div data-look-back={from} hidden>
+      <ul class="link-list">
+        <li>
+          <a class="icon-link" href={localeHref(lang, 'lessons')} data-look-back-link>
+            <RotateCcwClock class="icon" />
+            {before}<span data-look-back-title />{after}
+          </a>
+        </li>
+      </ul>
+      <script type="application/json" data-look-back-lessons is:inline set:html={jsonForScript(lessons)} />
+    </div>
+  )
+}

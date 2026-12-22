@@ -25,6 +25,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { PAD } from '../../src/lib/crop';
 import { allMarks, pictureId } from '../../src/lib/picture-marks';
 import { agents, builtPages, config } from './helpers';
+import { stretched, stretcher } from './long-words';
 
 const locales = config.locales as string[];
 const others = locales.filter((l) => l !== config.defaultLocale);
@@ -76,7 +77,13 @@ async function measure(page: Page, path: string) {
     const box = (el: Element | null) => {
       if (!el?.getClientRects().length) return null; // not shown
       const r = el.getBoundingClientRect();
-      return { top: Math.round(r.top), bottom: Math.round(r.bottom), height: Math.round(r.height) };
+      return {
+        top: Math.round(r.top),
+        bottom: Math.round(r.bottom),
+        height: Math.round(r.height),
+        left: Math.round(r.left),
+        right: Math.round(r.right),
+      };
     };
     const firstLine = (el: Element | null) => {
       if (!el) return null;
@@ -86,7 +93,14 @@ async function measure(page: Page, path: string) {
         const range = document.createRange();
         range.selectNodeContents(n);
         const line = range.getClientRects()[0];
-        if (line) return { top: Math.round(line.top), bottom: Math.round(line.bottom), height: Math.round(line.height) };
+        if (line)
+          return {
+            top: Math.round(line.top),
+            bottom: Math.round(line.bottom),
+            height: Math.round(line.height),
+            left: Math.round(line.left),
+            right: Math.round(line.right),
+          };
       }
       return null;
     };
@@ -140,7 +154,13 @@ async function measure(page: Page, path: string) {
         ...[...document.querySelectorAll('.player-body .step-text a[href]')].flatMap((a) =>
           [...a.getClientRects()].map((r) => ({
             name: `link "${(a.textContent ?? '').trim().slice(0, 30)}"`,
-            box: { top: Math.round(r.top), bottom: Math.round(r.bottom), height: Math.round(r.height) },
+            box: {
+              top: Math.round(r.top),
+              bottom: Math.round(r.bottom),
+              height: Math.round(r.height),
+              left: Math.round(r.left),
+              right: Math.round(r.right),
+            },
           })),
         ),
         ...[...document.querySelectorAll('[data-come-back]:not([hidden]) button')].map((b) => ({
@@ -152,9 +172,11 @@ async function measure(page: Page, path: string) {
   });
 }
 
-type Box = { top: number; bottom: number; height: number } | null;
+type Box = { top: number; bottom: number; height: number; left: number; right: number } | null;
 /** True when the keys' top edge runs through the box (part of it shows, part is under the keys). */
 const cut = (b: Box, keysTop: number) => b !== null && b.top < keysTop && b.bottom > keysTop + 1;
+/** On a laptop Back / Next stand under the words' column: what stands beside them is not under them (src/scripts/fit.ts). */
+const under = (b: Box, keys: NonNullable<Box>) => b !== null && b.right > keys.left && b.left < keys.right;
 
 /** What is wrong with the first screen of a step on a phone (nothing: an empty list). */
 async function firstScreen(page: Page, path: string): Promise<string[]> {
@@ -389,64 +411,6 @@ for (const l of locales) {
   });
 }
 
-/**
- * A made-up language for the layout: every word of the site's own texts (locales/en.json) 40%
- * longer, at least one letter, the {placeholders} kept. Lesson texts stay as they are.
- */
-function stretched(text: string): string {
-  return text
-    .split(/(\{\w+\})/)
-    .map((part) =>
-      part.startsWith('{')
-        ? part
-        : part.replace(/\p{L}+/gu, (word) => word + word.repeat(2).slice(0, Math.max(1, Math.ceil(word.length * 0.4)))),
-    )
-    .join('');
-}
-
-/**
- * The page's HTML with every text of a locale file stretched: a text between tags (spaces around it
- * kept) or a whole attribute value (aria-label, data-* texts, not ids) that is one of the file's texts.
- * Texts with {placeholders} match with any number in their place.
- */
-function stretcher(file: string): (html: string) => string {
-  const leaves: string[] = [];
-  const walk = (o: unknown) => {
-    if (typeof o === 'string') leaves.push(o);
-    else if (o && typeof o === 'object') for (const v of Object.values(o)) walk(v);
-  };
-  walk(JSON.parse(readFileSync(file, 'utf8')));
-  const esc = (t: string) =>
-    t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  const literal = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const texts = [...new Set(leaves)].filter((t) => /\p{L}/u.test(t) && t.length > 1);
-  // One lookup for plain texts, a short list of patterns for texts with numbers in them.
-  const plain = new Map(texts.filter((t) => !/\{\w+\}/.test(t)).map((t) => [esc(t), esc(stretched(t))]));
-  const numbered = texts
-    .filter((t) => /\{\w+\}/.test(t))
-    .map((t) => ({
-      pattern: new RegExp(`^${literal(esc(t)).replace(/\\\{\w+\\\}/g, '(\\d+)')}$`),
-      long: esc(stretched(t)).split(/\{\w+\}/),
-    }));
-  const swap = (text: string): string => {
-    const found = plain.get(text);
-    if (found !== undefined) return found;
-    for (const { pattern, long } of numbered) {
-      const m = text.match(pattern);
-      if (m) return long.map((piece, i) => piece + (i < long.length - 1 ? (m[i + 1] ?? '') : '')).join('');
-    }
-    return text;
-  };
-  return (html) =>
-    html
-      .replace(/>(\s*)([^<]+?)(\s*)</g, (_, a: string, text: string, b: string) => `>${a}${swap(text)}${b}<`)
-      // Not a name the page and its scripts find things by: a practice part or page may be called
-      // like a text ("settings" is also the name of the settings screen).
-      .replace(/([\w:-]+)="([^"]+)"/g, (all, name: string, value: string) =>
-        /^(id|class|for|href|src|dir|data-part|data-try-state|data-switch|data-tick)$/.test(name) ? all : `${name}="${swap(value)}"`,
-      );
-}
-
 test('a language with 40% longer words (360x740): the same first screen, the keys still in one row each, the come-back card in it', async ({
   page,
 }, info) => {
@@ -527,7 +491,8 @@ for (const size of [
         const m = await measure(page, path);
         if (m.h1.top < 0 || m.h1.bottom > m.nav.top) misses.push(`${path}: title at ${m.h1.top}-${m.h1.bottom}`);
         for (const k of [...m.keys, ...m.inText])
-          if (cut(k.box, m.nav.top)) misses.push(`${path}: ${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}, keys at ${m.nav.top}`);
+          if (cut(k.box, m.nav.top) && under(k.box, m.nav))
+            misses.push(`${path}: ${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}, keys at ${m.nav.top}`);
         if (!m.tick) continue;
         if (cut(m.tick, m.nav.top)) misses.push(`${path}: tick cut in two at ${m.tick.top}-${m.tick.bottom}, keys at ${m.nav.top}`);
         // Scrolled to the end, the tick stands whole above the keys.

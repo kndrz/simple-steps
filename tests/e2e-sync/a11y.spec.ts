@@ -24,20 +24,50 @@ async function bigTargets(page: Page) {
   }
 }
 
-test('save page and code step with text twice as big, 320px wide: nothing scrolls sideways', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 700 });
-  const sideways = () =>
-    page.evaluate(() => {
-      document.documentElement.style.fontSize = '200%';
-      return document.documentElement.scrollWidth > document.documentElement.clientWidth + 1;
-    });
+/**
+ * The page's state with the text twice as big: what is wrong (sideways scroll, a key's word broken
+ * in two: the outside review of look round 3 saw "Tikrint" and "i" on two lines at 320px).
+ */
+const bigTextProblems = (page: Page) =>
+  page.evaluate(() => {
+    document.documentElement.style.fontSize = '200%';
+    const out: string[] = [];
+    if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) out.push('the page scrolls sideways');
+    for (const key of document.querySelectorAll<HTMLElement>('main .button')) {
+      if (!key.getClientRects().length) continue;
+      const walk = document.createTreeWalker(key, NodeFilter.SHOW_TEXT);
+      for (let node = walk.nextNode(); node; node = walk.nextNode())
+        for (const word of (node.textContent ?? '').matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(node, word.index);
+          range.setEnd(node, word.index + word[0].length);
+          const lines = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)));
+          if (lines.size > 1) out.push(`"${word[0]}" broken in two in a key`);
+        }
+    }
+    return out;
+  });
+
+test('save page and code step with text twice as big, 320 to 1280px: nothing scrolls sideways, no word of a key broken in two', async ({
+  page,
+}) => {
+  const wrong: string[] = [];
+  const widths = [320, 360, 768, 1280];
+  // One code sent (the backend limits codes per IP): each width on the same page, one step after the other.
+  const every = async (step: string) => {
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 700 });
+      wrong.push(...(await bigTextProblems(page)).map((w) => `${width}px, ${step}: ${w}`));
+    }
+  };
   await page.goto(`save/`);
   await expect(page.getByLabel(t('save.emailLabel'))).toBeVisible();
-  expect(await sideways()).toBe(false);
+  await every('email');
   await page.getByLabel(t('save.emailLabel')).fill(newEmail('big'));
   await page.getByRole('button', { name: t('save.send') }).click();
   await expect(page.getByLabel(t('save.codeLabel'))).toBeVisible();
-  expect(await sideways()).toBe(false);
+  await every('code');
+  expect(wrong).toEqual([]);
 });
 
 test.describe('dark theme', () => {

@@ -1,5 +1,6 @@
 import { loadConfig } from './config';
 import { isSwitchedOff, lessonLevelsFor, lessonPagesFor, pagesFor, whereFor } from './content';
+import { practiceLevelsFor } from './practice-page';
 import { variantsOf } from './progress/devices';
 import { langParam } from './urls';
 
@@ -77,6 +78,19 @@ export async function wherePaths(first = false) {
       const params = first ? { lang: langParam(lang) } : { lang: langParam(lang), n: String(question.n) };
       out.push({ params, props: { question, total: where.questions.length, textLang: where.lang } });
     }
+  }
+  return out;
+}
+
+/**
+ * The Practise page (/practice/) of each language with a lesson that has a Try it or questions
+ * (src/lib/practice-page.ts); a site without any practice has none.
+ */
+export async function practicePaths() {
+  const out = [];
+  for (const lang of loadConfig().locales) {
+    const levels = await practiceLevelsFor(lang);
+    if (levels.length) out.push({ params: { lang: langParam(lang) }, props: { levels } });
   }
   return out;
 }

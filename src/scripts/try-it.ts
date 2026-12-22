@@ -31,6 +31,7 @@
  * asked, or the variant's own. "Practice finished." and the Open key come after it. Kept in memory
  * only: a reload starts the practice clean.
  */
+import { addressPieces } from '../lib/address-breaks';
 import { judge } from '../lib/practice-match';
 import { countNow, missTurn, passTurn, type Run, startRun, turnNow } from '../lib/practice-run';
 import { LAYOUT_CHANGED } from './come-back';
@@ -215,7 +216,10 @@ function setUp(root: HTMLElement) {
     for (const field of screen!.querySelectorAll<HTMLElement>('[data-mirror]')) field.textContent = typedIn(field.dataset.mirror) ?? '';
     // The address bar: what is typed into it, else the address of what is on view.
     const address = typing === 'address' ? (typed.get('address') ?? '') : addressOnView();
-    if (address !== undefined) for (const bar of screen!.querySelectorAll<HTMLElement>('[data-address-bar]')) bar.textContent = address;
+    // It may wrap after a dot or a slash (practice.css, .try-address): a <wbr> between the pieces.
+    if (address !== undefined)
+      for (const bar of screen!.querySelectorAll<HTMLElement>('[data-address-bar]'))
+        bar.replaceChildren(...addressPieces(address).flatMap((piece, i) => (i ? [document.createElement('wbr'), piece] : [piece])));
     for (const ph of screen!.querySelectorAll<HTMLElement>('[data-placeholder-of]')) ph.hidden = Boolean(typedIn(ph.dataset.placeholderOf));
     for (const p of parts()) {
       p.classList.toggle('is-typing', p.dataset.part === typing);
@@ -257,7 +261,7 @@ function setUp(root: HTMLElement) {
       const part = target.getBoundingClientRect();
       const edge = box.getBoundingClientRect();
       const inner = edge.top + box.clientTop; // under its border
-      const by = Math.ceil(Math.min(part.bottom - bottom, part.top - inner - AIR));
+      const by = betweenRows(box, inner, Math.ceil(Math.min(part.bottom - bottom, part.top - inner - AIR)), part, bottom);
       if (by < 1) {
         box.classList.remove('is-cut');
         continue;
@@ -265,6 +269,37 @@ function setUp(root: HTMLElement) {
       box.style.setProperty('max-height', `${Math.floor(edge.height - by)}px`);
       box.scrollTop = by;
     }
+  }
+
+  /**
+   * Where a cut page starts: between two of its rows, never through one (look round 4: half a
+   * row's words peeked over the dashed line). The rows the line would cut go out whole while the
+   * part to press keeps its air under the line (or at least stays whole); else they stay whole
+   * while that part still ends above `bottom`; else the cut stays where it was.
+   */
+  function betweenRows(box: HTMLElement, inner: number, by: number, part: DOMRect, bottom: number) {
+    const rows = [...box.querySelectorAll<HTMLElement>('li, p, [data-part], .try-settings-head, .try-statusbar, .try-bar')];
+    let at = by;
+    for (let round = 0; round < 3; round++) {
+      const line = inner + at;
+      const cut = rows
+        .filter((row) => {
+          // A row its own page already scrolled out of sight (the frame is cut after its page).
+          const page = row.parentElement?.closest<HTMLElement>('.is-cut');
+          const top = page && page !== box ? page.getBoundingClientRect().top + page.clientTop : Number.NEGATIVE_INFINITY;
+          const r = row.getBoundingClientRect();
+          return r.height > 0 && r.top < line - 0.5 && r.bottom > line + 0.5 && r.bottom > top + 0.5;
+        })
+        .map((row) => row.getBoundingClientRect());
+      if (!cut.length) return at;
+      const top = Math.min(...cut.map((r) => r.top));
+      const end = Math.max(...cut.map((r) => r.bottom));
+      if (end <= part.top - AIR) at = Math.ceil(end - inner);
+      else if (part.bottom - (top - inner) <= bottom) at = Math.floor(top - inner);
+      else if (end <= part.top) at = Math.ceil(end - inner);
+      else return by;
+    }
+    return at;
   }
 
   /** The screen as it is drawn: its page not scrolled, every part shown. */
@@ -289,9 +324,10 @@ function setUp(root: HTMLElement) {
     const nav = document.querySelector<HTMLElement>('.player-nav');
     if (!nav) return;
     const keys = nav.getBoundingClientRect();
+    // Only what stands under them: on a laptop they stand beside the screen (look round 4).
     const under = parts().filter((part) => {
       const r = part.getBoundingClientRect();
-      return r.height > 0 && r.bottom > keys.top && r.top < keys.bottom;
+      return r.height > 0 && r.bottom > keys.top && r.top < keys.bottom && r.right > keys.left && r.left < keys.right;
     });
     if (!under.length) return;
     for (const part of under) part.classList.add('is-out');
@@ -316,8 +352,8 @@ function setUp(root: HTMLElement) {
     if (screen!.nextElementSibling !== panel) screen!.after(panel!);
     hintKey!.parentElement!.before(...lists);
     const room = roomOnView();
-    // A phone's one column (player.css: under 62em); a laptop keeps the screen first, whatever its height.
-    const phone = room.phone && window.matchMedia(ONE_COLUMN).matches;
+    // One column (a phone, a tablet, a laptop with very big text); two columns keep the screen first, whatever the height.
+    const phone = room.phone && oneColumn(root);
     const list = current?.do === 'choose' && phone ? targetOf(current) : undefined;
     if (!list) return;
     const end = list.getBoundingClientRect().bottom;
@@ -341,10 +377,10 @@ function setUp(root: HTMLElement) {
     const current = now();
     const player = root.closest<HTMLElement>('.player');
     player?.classList.remove('is-tight', 'is-tighter');
-    // A phone's one column: the screen places its own parts (the target in view, the ones under the
+    // One column: the screen places its own parts (the target in view, the ones under the
     // keys unseen), so src/scripts/fit.ts leaves it where it stands (is-placed) and the room it may
     // have given it below goes back.
-    const placed = roomOnView().phone && window.matchMedia(ONE_COLUMN).matches;
+    const placed = roomOnView().phone && oneColumn(root);
     screen!.classList.toggle('is-placed', placed);
     if (placed) screen!.style.removeProperty('margin-top');
     uncut();
@@ -658,12 +694,22 @@ function setUp(root: HTMLElement) {
   });
   let width = window.innerWidth;
   let height = window.innerHeight;
-  window.addEventListener('resize', () => {
-    // Phones change the height while the address bar slides (or the keyboard opens): only a real change.
-    if (Math.abs(window.innerWidth - width) < 1 && Math.abs(window.innerHeight - height) < 60) return;
+  let settle = 0;
+  const again = () => {
     width = window.innerWidth;
     height = window.innerHeight;
     if (window.scrollY === 0) fitTarget();
+  };
+  window.addEventListener('resize', () => {
+    window.clearTimeout(settle);
+    if (Math.abs(window.innerWidth - width) >= 1 || Math.abs(window.innerHeight - height) >= 60) return again();
+    if (Math.abs(window.innerHeight - height) < 1) return;
+    // A small change of height (a window a little lower, a browser's bar shown or hidden; outside
+    // review of look round 3, as src/scripts/fit.ts): once it settles, the page at its top. Not
+    // while the learner types (a phone's keyboard opening): nothing moves under their fingers.
+    settle = window.setTimeout(() => {
+      if (!document.activeElement?.matches('input, textarea')) again();
+    }, 150);
   });
 }
 
@@ -673,8 +719,17 @@ const AIR = 8;
 const HOLD_MS = 500;
 /** A click this soon after a finger on a part to hold is that finger's, already answered. */
 const TOUCH_CLICK_MS = 1000;
-/** The phone's one column (player.css): the practice comes after the step's head, the keys at the foot. */
-const ONE_COLUMN = '(max-width: 61.99em)';
+/**
+ * The step in one column, the practice above the step's words and the keys at the foot: a phone, a
+ * tablet, or a laptop with the text twice as big (player.css decides by the step's room in rem, so
+ * a media query in em, blind to the text size, would miss that laptop: look round 4, its task half
+ * under Back / Next and what it asks to press under them).
+ */
+function oneColumn(root: HTMLElement) {
+  const practice = root.closest('.player-try')?.getBoundingClientRect();
+  const body = document.querySelector('.player-body')?.getBoundingClientRect();
+  return !!practice && !!body && body.left < practice.right - 1 && body.right > practice.left + 1;
+}
 
 /**
  * Where things can be seen now, in the window's coordinates: inside the visual viewport (a phone's

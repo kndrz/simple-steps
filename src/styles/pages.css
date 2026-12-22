@@ -824,8 +824,10 @@ main:has(> .cover) {
   }
 }
 /* Laptops: the result left, what comes next right beside it behind a thin line (like a lesson's
-   first page), so no half of the screen stands empty (tests/e2e/look.spec.ts). */
-@media (min-width: 62em) {
+   first page), so no half of the screen stands empty (tests/e2e/look.spec.ts). By the room in rem,
+   as the first page (look round 4: with the text twice as big at 1024px, the keys of two columns
+   11rem wide broke "Pasitikrinkite" in two). */
+@container (min-width: 45.6rem) {
   .done {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

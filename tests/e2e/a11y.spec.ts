@@ -31,10 +31,14 @@ const learnFirst = pages.find(
   (p) => /^lessons\/[^/]+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('data-learn-first'),
 );
 const level = pages.find((p) => /^levels\/[^/]+\/$/.test(p));
-/** A step that goes on in the tab an Open key opened: "Back to this lesson: …" under its title, "Show me how" under its text. */
+/**
+ * A step that goes on in the tab an Open key opened (src/components/WayBack.astro, `site`): "Do this
+ * step in the Google tab." under its title, "Show me how to switch tabs" in its Help fold. (It looked
+ * for the `tab` line under an Open key with a class that changed: no page matched, and the tests
+ * that use it skipped; outside review of look round 3.)
+ */
 const wayBack = pages.find(
-  (p) =>
-    /^lessons\/[^/]+\/\d+\/$/.test(p) && /<p class="way-back" [^>]*data-way-back="tab"/.test(readFileSync(`dist/${p}index.html`, 'utf8')),
+  (p) => /^lessons\/[^/]+\/\d+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('data-way-back="site"'),
 );
 
 /**
@@ -433,15 +437,36 @@ test('text twice as big: nothing is cut off or scrolls sideways', async ({ page 
  * of page (look round 3): a step in one column on a laptop too, the top keys in one row, a ticked
  * "I did it" that does not push the page sideways, nothing cut in two by Back / Next.
  */
-test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, nothing past the page, no two links over each other, nothing cut by Back / Next', async ({
+test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, nothing past the page, no two links over each other, no word of a key broken in two, nothing cut by Back / Next', async ({
   page,
 }, info) => {
   test.skip(info.project.name === 'phone', 'the sizes are set here');
   const at = (p: string) => (pages.includes(p) ? [p] : []);
   const others = config.locales.filter((l: string) => l !== config.defaultLocale).map((l: string) => `${l}/`);
-  /** The first step page whose HTML has the marker (an Open key, a Try it, the come-back card). */
-  const stepWith = (marker: string) =>
-    pages.filter((p) => /^lessons\/[^/]+\/\d+\/$/.test(p)).find((p) => readFileSync(`dist/${p}index.html`, 'utf8').includes(marker));
+  /**
+   * The first step page whose HTML has the first marker and none of the others, so each kind of step
+   * is a page of its own (outside review of look round 3: the Open key and Try it both picked lesson
+   * 1's first step, which has both).
+   */
+  const stepWith = (marker: string, ...not: string[]) =>
+    pages
+      .filter((p) => /^lessons\/[^/]+\/\d+\/$/.test(p))
+      .find((p) => {
+        const html = readFileSync(`dist/${p}index.html`, 'utf8');
+        return html.includes(marker) && !not.some((other) => html.includes(other));
+      });
+  const steps = {
+    'an Open key': stepWith('data-open-site', 'data-try-data', 'data-come-back'),
+    'a step after the Open key': wayBack,
+    'Try it': stepWith('data-try-data', 'data-open-site', 'data-come-back'),
+    'the come-back card': stepWith('data-come-back', 'data-open-site'),
+  };
+  // Each kind of step has its example in this build, each a page of its own.
+  expect(
+    Object.entries(steps).filter(([, path]) => !path),
+    'a kind of step without an example',
+  ).toEqual([]);
+  expect(new Set(Object.values(steps)).size, 'each kind of step on a page of its own').toBe(Object.keys(steps).length);
   const paths = [
     ...new Set([
       '',
@@ -456,7 +481,7 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
       guideUrl,
       ...(learnFirst ? [learnFirst] : []),
       `${guideUrl}${guideStepWith('data-zoom')}/`,
-      ...[stepWith('data-open-first'), wayBack, stepWith('data-try-data'), stepWith('data-come-back')].filter((p) => p !== undefined),
+      ...Object.values(steps).filter((p) => p !== undefined),
       `${guideUrl}done/`,
       ...pages.filter((p) => /^lessons\/[^/]+\/check\/$/.test(p)).slice(0, 1),
       `${guideUrl}print/`,
@@ -488,7 +513,9 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
         const edge = document.documentElement.clientWidth + 1;
         if (document.documentElement.scrollWidth > edge) out.push(`the page is ${document.documentElement.scrollWidth}px wide`);
         const name = (el: Element) => `${el.tagName.toLowerCase()} "${(el.textContent ?? '').trim().slice(0, 24)}"`;
-        const shown = (el: Element) => el.getClientRects().length > 0;
+        // Shown: not inside a closed fold either (Chromium still gives boxes to what a closed
+        // <details> hides: a link in a step's Help sat "over" the keys under it).
+        const shown = (el: Element) => el.getClientRects().length > 0 && el.checkVisibility();
         for (const el of [...document.querySelectorAll<HTMLElement>('main :is(h1, h2, h3, p, li, a), footer :is(p, li, a)')].filter(
           shown,
         )) {
@@ -505,7 +532,9 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
             getComputedStyle(box).overflowY === 'visible'
           )
             box = box.parentElement;
-          if (!box || box === document.body) continue;
+          // Try it's screen scrolled to the part to press on a phone shows a window of it on purpose
+          // (src/scripts/try-it.ts › showPart, .is-cut; tests/e2e/fold.spec.ts walks it).
+          if (!box || box === document.body || box.matches('.is-cut')) continue;
           const room = box.getBoundingClientRect();
           const range = document.createRange();
           range.selectNodeContents(el);
@@ -529,6 +558,23 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
             );
             if (over) out.push(`${name(a)} over ${name(b)}`);
           }
+        // A key's words: one that fits a line of the key never breaks in two (look round 4: beside an
+        // icon "Atidaryt" and "i", "Pagalb" and "a" stood on two lines). A word longer than the line may.
+        for (const key of [...document.querySelectorAll<HTMLElement>('main :is(.button, .choice, .featured-link)')].filter(shown)) {
+          const style = getComputedStyle(key);
+          const room = key.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight);
+          const walk = document.createTreeWalker(key, NodeFilter.SHOW_TEXT);
+          for (let node = walk.nextNode(); node; node = walk.nextNode())
+            for (const word of (node.textContent ?? '').matchAll(/\S+/g)) {
+              const range = document.createRange();
+              range.setStart(node, word.index ?? 0);
+              range.setEnd(node, (word.index ?? 0) + word[0].length);
+              const parts = [...range.getClientRects()].filter((r) => r.width > 0);
+              const width = parts.reduce((sum, r) => sum + r.width, 0);
+              if (new Set(parts.map((r) => Math.round(r.top))).size > 1 && width < room - 1)
+                out.push(`${name(key)}: "${word[0]}" broken in two`);
+            }
+        }
         // A step, the page at its top: Back / Next stuck to the bottom never cut a control in two
         // (a link of the text line by line, the tick, the zoom key; the picture itself may run under them).
         // A part of a Try it screen under them waits unseen until the page scrolls (try-it.ts › hideUnderKeys).

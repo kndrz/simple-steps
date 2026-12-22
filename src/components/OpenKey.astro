@@ -17,6 +17,7 @@
  */
 import ExternalLink from '@lucide/astro/icons/external-link';
 import WayBack from './WayBack.astro';
+import { addressPieces } from '../lib/address-breaks';
 import { makeT } from '../lib/i18n';
 import { type BackFamily, type OpenLink, openLabel } from '../lib/open-link';
 
@@ -34,6 +35,12 @@ interface Props {
 }
 const { open, lang, labelLang, family, first = false, afterPractice = false } = Astro.props;
 const t = makeT(lang);
+/**
+ * The key's words, the address in pieces that may end a line after a dot or a slash (look round 4:
+ * with the text twice as big on a small phone "chatgpt.co" and "m" stood on two lines).
+ */
+const [lead, ...rest] = openLabel(t('open.button'), '\u0000').split('\u0000');
+const pieces = addressPieces(open.address);
 ---
 <div class="open-site" lang={labelLang} data-open-site>
   <a
@@ -45,7 +52,7 @@ const t = makeT(lang);
     data-open
     data-after-practice={afterPractice ? '' : undefined}
   >
-    <span>{openLabel(t('open.button'), open.address)}</span>
+    <span>{rest.length ? [lead, pieces.map((piece, i) => (i ? [<wbr />, piece] : piece)), rest.join(open.address)] : lead}</span>
     <ExternalLink class="icon" />
   </a>
   <WayBack kind="tab" lang={lang} family={family} lead={first ? undefined : t('open.opens')} id="open-back" class="open-back" />

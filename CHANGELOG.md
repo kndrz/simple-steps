@@ -8,6 +8,21 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **A Practise page and a quick look back (decision 010).** `/practice/` lists every lesson with a
+  Try it or questions, level by level in the walking order: its name, "Try it" (the step that holds
+  it) and "Check yourself". Static, in the sitemap, linked from the row on top of the lists and from
+  My progress; not a menu tab. A day after a lesson's end, a week after the first look back and a
+  month after the second, one plain link, "A 1-minute look back: <lesson>", offers its questions
+  again on home, My progress and the Practise page (`dueLookBack` in
+  `src/lib/progress/look-back.ts`: Stay-safe lessons first, then the one waiting longest; never
+  amber, never a count or a date). The check page then shows the way back to where it was offered.
+  The device keeps one new value per lesson, `lookBack: { count, at }` inside the existing progress
+  key: never synced, printed or under a word code, in "Download my data", gone with "Delete my
+  progress" (privacy notice, SECURITY-MODEL, ROPA updated). A fork switches it off with
+  `features.lookBack: false` in `site.config.yaml` (default on; values a browser kept before stay
+  until "Delete my progress", and the privacy notice still names them). The link names the page it
+  stood on in the address's fragment (`#from=`), never sent to the host; a look back counts once
+  its questions have opened. New locale groups `practicePage` and `lookBack`.
 - **A missed practice task comes back once; one task on your own at the end (decision 010).** In a
   Try it, a task answered wrong or done with the hint returns once after the last one, in the
   order missed, under "Once more: 1 of 2" and one plain line why, on the screen as it was when it
@@ -576,6 +591,28 @@ forks should read **Changed** and **Removed** before pulling).
   yourself) is no longer "planned". `tests/unit/doc-numbers.test.ts` counts the lessons on the site
   with saving progress off and on (23 there), whatever the config's switches, so a site that turns
   it on passes too, and fails while CURRICULUM calls a part planned that lessons already have.
+- **Look-and-feel round 4.** Round 3's fixes for the drawn address bar, the come-back card's keys
+  and the refit after a small change of the window's height had not reached the site; they are
+  back. On a laptop Back / Next make room only for what stands under them: Try it's screen stands
+  right under its task (about 60px of empty room went) and no part of it waits unseen beside them
+  (a row of apps was blank), and a step's warning
+  comes right after its words, before "Explain it simply", so its label is on the first screen
+  (03-passwords/5 at 1366 × 768). With the text twice as big on a laptop, the step's head gives way
+  (`is-snug`) so the Open key, the way back and Try it's first target are on the first screen. A
+  key's words break between words, never inside one (beside an icon, "Praleis-ti" stood on two
+  lines at 320px); an address in the Open key or the email copy key breaks after a dot or an @.
+  Try it: a drawn tick box is a box with its own edge, filled when ticked; "Turn off" and "Delete"
+  under a setting are outlined, not filled like the site's own keys; with the text twice as big on a
+  phone the drawn screen gives its words the room (thin frame, the settings title on its own row, a
+  switch under its name: words broken inside went from about 300 to 10); a screen cut to show the
+  part to press starts between two rows, never through one. A lesson's end page takes two columns
+  by the room in rem, as its first page (with the text twice as big at 1024px its keys broke words).
+  New checks in `tests/e2e/look.spec.ts`
+  (laptop Try it gap, the warning's label, every Try it's first target at 320 to 412px in every
+  language, tick box, key rows, words in drawn screens, the cut line), `refit.spec.ts` (text twice
+  as big on a laptop), `fold.spec.ts` (on a laptop only what the keys stand over counts as cut)
+  and `a11y.spec.ts` (no word of a key broken in two). Scores and boards:
+  `docs/DESIGN.md` › "Look-and-feel round 4".
 - **Look-and-feel round 3.** Back / Next never cut a control in two, now also a link in the step's
   text (the picture gives way, or the text waits whole under the keys), the come-back card's keys
   on the first iPhone SE, the Open key, the way back and the zoom key (they move down whole). With
@@ -586,12 +623,17 @@ forks should read **Changed** and **Removed** before pulling).
   window). "Where do I start?" on a phone: the answers right under the question, the line about it
   after them, so the first answer is on a 320 × 568 phone's first screen. The
   come-back card is tight on every screen (196 to 230px on a laptop, now 160px; across a page its
-  keys stand right of its words, 94px). Try it's drawn address bar takes a row of its own under
-  400px, so "accounts.google.com" no longer breaks in two at 390px, and at its end "Start again"
-  never waits half under Back / Next on a phone (it moves down whole). On the card, "Print this page"
-  reads from the left on a phone. New checks in `tests/e2e/look.spec.ts`, `fold.spec.ts` (step
-  text links and the come-back card at 320 × 568 to 1280 × 800) and `a11y.spec.ts` (text twice as
-  big on every kind of page). Scores and boards: `docs/DESIGN.md` › "Look-and-feel round 3".
+  keys stand right of its words, about 100px; its keys 64px on a laptop). Try it's drawn address
+  bar shows the whole address: on one line when it fits, else it wraps after a dot or a slash
+  beside the browser's keys (never "…"), so the part to press stays on a 412 × 839 phone's first
+  screen; at its end "Start again" never waits half under Back / Next on a phone (it moves down
+  whole). The step fits itself again after a small change of the window's height too, once it
+  settles. On "Save my progress", with the text twice as big on a small phone a key's icon stands
+  above its words, so no word breaks in two. On the card, "Print this page" reads from the left on
+  a phone. New checks in `tests/e2e/look.spec.ts`, `refit.spec.ts`, `fold.spec.ts` (step text
+  links and the come-back card at 320 × 568 to 1280 × 800), `a11y.spec.ts` (text twice as big on
+  every kind of page, each kind of step its own example) and `tests/e2e-sync/a11y.spec.ts` (the
+  save page at 320 to 1280px). Scores and boards: `docs/DESIGN.md` › "Look-and-feel round 3".
 - **Look-and-feel round 2.** The footer stands on a band of its own (`--sunken`, under a thin
   line), so the end of the page shows at a glance. Home: the ways into the lessons in one row ("See
   all lessons" with "Where do I start?" and "Lessons by level" beside it); the links for some

@@ -22,9 +22,17 @@
  *   each part of "Try it" (the task, the look-alike screen with its drawn keys, our panel): one that
  *   would peek out from under the keys moves down, whole, just below their top edge (the main key,
  *   "I did it, next", ticks too). One wholly under the keys that runs out of the window moves down
- *   out of it, whole. Links inside the text stay where they are (the text reads on).
+ *   out of it, whole. A link inside the text that the keys would cut: the picture above the text
+ *   gives way when it may, else the text moves down until that line waits whole under them.
+ *   Only what stands under the keys counts: on a laptop they are under the words' column, and Try
+ *   it's screen beside them never moves for them.
  *   On a phone the look-alike screen places its own parts instead (src/scripts/try-it.ts, `is-placed`):
  *   what the task asks to press in view, the parts under the keys unseen until the page moves.
+ * - When the Open key or the come-back card's keys would still wait under the keys (text twice as
+ *   big on a laptop), the step's head gives way as on a short phone (`is-snug`, player.css: "Step 2
+ *   of 7" left to the stones, a smaller title; one column only) and the step fits again.
+ * - Any screen: the step fits itself again when the window changes (a small change of height once
+ *   it settles, with the page at its top) and when the text size changes.
  */
 import { type Crop, windowAround } from '../lib/crop';
 import { LAYOUT_CHANGED } from './come-back';
@@ -84,6 +92,24 @@ function windowFloor(crop: SVGSVGElement, width: number): number {
     if ((width / view.width) * mark >= MARK) return height;
   }
   return 0;
+}
+
+/**
+ * The lines of words of the way back under the title (read, not pressed): the keys' edge falls
+ * between two of them, never through one (look round 4: with the text twice as big on a laptop a
+ * line stood half under Back / Next). Other blocks: none (their controls count).
+ */
+function linesOf(block: Element): DOMRect[] {
+  if (!block.matches('.way-back')) return [];
+  const lines: DOMRect[] = [];
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!node.textContent?.trim()) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    lines.push(...range.getClientRects());
+  }
+  return lines;
 }
 
 function firstLineBottom(text: Element): number | null {
@@ -173,9 +199,13 @@ export function initFit() {
     const edge = keysTop();
     // The tick's row, or a block that is itself a key (the Open key), is measured whole.
     const controls = block.matches(`[data-did-it], ${CONTROLS}`) ? [block] : [...block.querySelectorAll<HTMLElement>(CONTROLS)];
-    const spans = controls
-      .map((control) => control.getBoundingClientRect())
-      .filter((box) => box.height > 0)
+    // Only what stands under the keys: on a laptop they stand under the words' column, and the
+    // practice screen beside them is never under them (look round 4: Try it's phone moved down
+    // for nothing, an empty band under its task).
+    const keys = nav?.getBoundingClientRect();
+    const under = (box: DOMRect) => !keys || (box.right > keys.left + 0.5 && box.left < keys.right - 0.5);
+    const spans = [...controls.map((control) => control.getBoundingClientRect()), ...linesOf(block)]
+      .filter((box) => box.height > 0 && under(box))
       .map((box) => [box.top + window.scrollY, box.bottom + window.scrollY] as const);
     // Half a pixel either way: a control that only touches the edge is not cut.
     const cutAt = (line: number) => spans.some(([top, bottom]) => top < line - 0.5 && bottom > line + 0.5);
@@ -251,7 +281,18 @@ export function initFit() {
     }
   };
 
+  const player = document.querySelector<HTMLElement>('.player');
+  // The Open key or the come-back card's keys under the title, moved to wait under the keys.
+  const headWaits = () =>
+    blocks.some((block) => block.matches('.player-head :is(.come-back-keys, [data-open])') && block.style.marginTop !== '');
+  const fitAll = () => {
+    fitPicture();
+    clearLinks();
+    clearCuts();
+  };
+
   const refit = () => {
+    player?.classList.remove('is-snug');
     squeezeRows();
     if (!stuck()) {
       media?.style.removeProperty('--fit');
@@ -261,9 +302,14 @@ export function initFit() {
       unclear();
       return;
     }
-    fitPicture();
-    clearLinks();
-    clearCuts();
+    fitAll();
+    // Still waiting under the keys: the step's head gives way as on a short phone ("Step 2 of 7"
+    // left to the stones, a smaller title; player.css, one column only), then the step fits again
+    // (look round 4: with the text twice as big a laptop showed the title and Back / Next only).
+    if (player && headWaits()) {
+      player.classList.add('is-snug');
+      fitAll();
+    }
   };
 
   refit();
@@ -287,11 +333,22 @@ export function initFit() {
   document.addEventListener(LAYOUT_CHANGED, refit);
   let width = window.innerWidth;
   let height = window.innerHeight;
-  window.addEventListener('resize', () => {
-    // Phones change the height while the address bar slides; refit only on a real change.
-    if (Math.abs(window.innerWidth - width) < 1 && Math.abs(window.innerHeight - height) < 60) return;
+  let settle = 0;
+  const again = () => {
     width = window.innerWidth;
     height = window.innerHeight;
     refit();
+  };
+  window.addEventListener('resize', () => {
+    window.clearTimeout(settle);
+    if (Math.abs(window.innerWidth - width) >= 1 || Math.abs(window.innerHeight - height) >= 60) return again();
+    if (Math.abs(window.innerHeight - height) < 1) return;
+    // A small change of height (a window made a little lower, a browser's bar shown or hidden; the
+    // outside review of look round 3: 800 → 844px left half the Open key under the keys): once it
+    // settles, with the page at its top. While a phone's address bar slides away the page is
+    // scrolled: nothing moves under the finger, and back at the top the bar is back too.
+    settle = window.setTimeout(() => {
+      if (window.scrollY < 1) again();
+    }, 150);
   });
 }

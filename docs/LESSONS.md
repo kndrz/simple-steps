@@ -907,6 +907,9 @@ fix (`I am comign`).
   answers: one right, the others mistakes a beginner really makes; no trick questions. They open
   as a page from the lesson's end (`/lessons/<id>/check/`); each answer unfolds "Right." or "Not
   this one." and its `why:`. No score, nothing stored.
+- **They come back a day, a week and a month later** (the quick look back, decision 010): write
+  each question so it makes sense to someone who has not seen the lesson for a month, with the
+  situation in the question itself, never "the button from step 3" or "as above".
 - **A reason on every answer**, the right ones too (the learner may have guessed): one or two
   short sentences, within a step's letter budget, never starting with "Right" or "Wrong" (the site
   says that).

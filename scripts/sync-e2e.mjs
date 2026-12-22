@@ -128,7 +128,8 @@ const original = parse(readFileSync(join(root, process.env.SITE_CONFIG || 'site.
 const siteOrigin = `http://127.0.0.1:${ports.site}`;
 const syncConfig = {
   ...original,
-  features: { ...original.features, progressSync: true, emailCodeLogin: true },
+  // The quick look back switched off: the other way of features.lookBack (tests/e2e-sync/look-back.spec.ts).
+  features: { ...original.features, progressSync: true, emailCodeLogin: true, lookBack: false },
   backend: { url: `http://127.0.0.1:${ports.backend}` },
 };
 const configFile = join(work, 'site.config.yaml');

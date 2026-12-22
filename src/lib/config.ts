@@ -105,6 +105,12 @@ const configSchema = z
     features: z.object({
       progressSync: z.boolean().default(false),
       emailCodeLogin: z.boolean().default(false),
+      /**
+       * The quick look back (src/lib/progress/look-back.ts): a day, a week and a month after a lesson's
+       * end, one plain link offers its questions again, and the device keeps when a look back was
+       * opened. Off: no link and nothing written; the Practise page stays.
+       */
+      lookBack: z.boolean().default(true),
       /** Gone for good (docs/PRINCIPLES.md: no tracking). Still accepted as `false` so older configs load. */
       analytics: z.literal(false, { error: 'Simple Steps has no analytics and never will (docs/PRINCIPLES.md)' }).optional(),
     }),

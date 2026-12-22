@@ -16,16 +16,19 @@ import Download from '@lucide/astro/icons/download';
 import Footprints from '@lucide/astro/icons/footprints';
 import Mail from '@lucide/astro/icons/mail';
 import MonitorSmartphone from '@lucide/astro/icons/monitor-smartphone';
+import Pointer from '@lucide/astro/icons/pointer';
 import Printer from '@lucide/astro/icons/printer';
 import QrCode from '@lucide/astro/icons/qr-code';
 import ShieldCheck from '@lucide/astro/icons/shield-check';
 import Base from '../../layouts/Base.astro';
 import ConfirmDelete from '../../components/ConfirmDelete.astro';
+import LookBack from '../../components/LookBack.astro';
 import PageData from '../../components/PageData.astro';
 import { loadConfig } from '../../lib/config';
 import { fill, lessonsFor } from '../../lib/content';
 import { makeT, stringsFor } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
+import { practiceLevelsFor } from '../../lib/practice-page';
 import { variantsOf } from '../../lib/progress/devices';
 import { ticksOf } from '../../lib/schema';
 import { langOf, localeHref } from '../../lib/urls';
@@ -37,6 +40,8 @@ const config = loadConfig();
 const t = makeT(lang);
 const lessons = (await lessonsFor(lang)).filter((l) => !l.data.draft);
 const emailLogin = config.features.progressSync && config.features.emailCodeLogin;
+// "Practise what you learned": the Practise page, when this site has one (src/lib/paths.ts › practicePaths).
+const practise = (await practiceLevelsFor(lang)).length > 0;
 /** The three lists, top to bottom; every lesson starts in the last one, the script moves it. */
 const lists = [
   { group: 'started', title: t('progress.listStarted') },
@@ -55,6 +60,8 @@ const lists = [
     </p>
     <p class="hint" id="continue-hint" data-continue-hint data-text={t('home.continueHint', { title: '{title}', n: '{n}', total: '{total}' })}></p>
   </div>
+  <!-- The quick look back, when one is due: under "Continue", a plain link (src/components/LookBack.astro). -->
+  <LookBack lang={lang} from="progress" />
   <p class="lead measure">{t('progress.intro')}</p>
   <noscript><p class="note">{t('progress.needsJs')}</p></noscript>
 
@@ -92,6 +99,16 @@ const lists = [
           </ul>
         </section>
       ))
+    }
+    {
+      practise && (
+        <p>
+          <a class="button button-secondary" href={localeHref(lang, 'practice')} data-practice-link>
+            <Pointer class="icon" />
+            {t('practicePage.fromProgress')}
+          </a>
+        </p>
+      )
     }
     <p class="measure">{t('progress.onDevice')}</p>
 
@@ -139,6 +156,7 @@ const lists = [
   import type { LessonProgress } from '../../lib/progress/types';
   import { $, confirmButton, downloadJson, fmt, must, pageData, say } from '../../lib/client/ui';
   import { exportMyData } from '../../lib/client/data';
+  import { showLookBacks } from '../../scripts/look-back';
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const s = pageData<Record<string, any>>('page-strings');
@@ -202,6 +220,7 @@ const lists = [
   }
   render();
   onProgressChange(render); // another tab ticked a step or finished a lesson
+  const drawLookBacks = showLookBacks();
 
   const sync = syncAdapter();
   const saveLink = page.querySelector<HTMLAnchorElement>('[data-save-link]');
@@ -224,6 +243,7 @@ const lists = [
   confirmButton($('[data-confirm-root="device"]'), () => {
     const wasLoggedIn = deleteProgress();
     render();
+    drawLookBacks(); // the deleted learner's look back goes with the rest
     if (wasLoggedIn) {
       $('[data-saved-as]').hidden = true;
       if (saveLink) $('[data-save-text]', saveLink).textContent = s.progress.save;

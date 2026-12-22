@@ -227,6 +227,21 @@ start:
 
 Leave `choices` out for no question page; home then links "Where do I start?" in its place.
 
+### The quick look back
+
+A day, a week and a month after a learner reaches the end of a lesson, one plain link on home, My
+progress and the Practise page offers that lesson's questions again ("A 1-minute look back"). The
+browser keeps, per lesson, how many were opened and when the last one was; it is never sent, and
+switching it off does not erase what a browser already keeps (it goes with "Delete my progress")
+([SECURITY-MODEL.md](SECURITY-MODEL.md#what-the-browser-stores-allow-list)), and your privacy
+notice says so (switched off, it still says that a browser may keep them from before). Don't want
+it? One line in `site.config.yaml`:
+
+```yaml
+features:
+  lookBack: false    # no link, nothing new written; the Practise page stays
+```
+
 ## Staying up to date
 
 Pull upstream now and then (`git pull upstream main`; `gh repo fork` added the `upstream` remote,
