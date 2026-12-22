@@ -341,6 +341,7 @@ and blocks: `{{#if features.progressSync}} … {{else}} … {{/if}}`. A typo sto
 
 ```bash
 npm run i18n:status              # missing UI keys, lessons missing / draft / outdated / untracked
+npm run i18n:status -- --strict --history origin/main  # what CI also checks on a pull request: a squash merge drops the versions a branch had in between, so run --mark last
 npm run i18n:status -- --strict  # the gate: every published translation has translatedFrom, every stamp names a real version of its original, the template is up to date
 npm run lessons:check -- --lang es   # pictures, captions, links, TODOs left, long sentences
 npm run test                     # missing/extra keys, schema, placeholders
