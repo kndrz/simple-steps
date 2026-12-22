@@ -52,6 +52,10 @@
 #   there is no temporary-chat button and no chat list (steps 7, 8 say: skip). The signed-in words (your
 #   name, the profile menu's line, whether the switch then says „Tobulinti“ as in the catalog, „Laikinas
 #   pokalbis“, „Ištrinti“, „Ištrinti pokalbį“, „Archyvuoti“) are still the catalog's: unverified: stays.
+# - Step 2, the key under the email field: "Continue" (read live 2026-12-20, en); lt „Tęsti“ is
+#   browser.auth.login.continue in the page catalog (lt.c4fba349e0.json, read 2026-12-22), beside
+#   browser.auth.login.title „Prisijungti arba registruotis“. The emailed code: browserAuth.verificationCodeHeading.
+# - Step 5, a computer: drawing plus-devices.svg = phone-plus.svg + plus.svg side by side (outside review 2026-12-22).
 # - Cookie window (short line 1, step 1): chatgpt.com on a phone, signed out, from the EU, checked
 #   2026-12-19: „Naudojame slapukus“, keys „Atmesti nebūtinus“ / „Priimti visus“.
 # - Dictation (step 4), read 2026-12-19 in chatgpt.com's shipped code (the message box's dictation bar,
@@ -114,17 +118,17 @@ steps:
     kind: do
     away: notice
     text: |
-      Jau prisijungę (viršuje nėra **Prisijungti**)? Eikite į 3 žingsnį.
+      Prisijungę (viršuje nėra **Prisijungti**)? Eikite į 3 žingsnį.
 
       Paspauskite **Registruotis nemokamai** (1) arba, turint paskyrą, **Prisijungti**. Telefone yra tik **Prisijungti**: tinka ir naujai paskyrai.
 
-      Lange (2) įrašykite el. pašto adresą arba rinkitės „Google“ ar „Apple“.
+      Lange (2) rinkitės „Google“ ar „Apple“ arba įrašykite el. paštą ir spauskite **Tęsti** (3). Įrašykite kodą iš gauto laiško.
     image:
       src: media/shared/chatgpt/sign-up.svg
-      alt: „ChatGPT“ puslapis. Skaičiumi 1 pažymėtas registracijos mygtukas viršuje dešinėje. Skaičiumi 2 – atsidaręs langas su trimis prisijungimo būdais ir laukeliu el. pašto adresui.
-      marked: [Registruotis nemokamai]
+      alt: „ChatGPT“ puslapis. 1 – registracijos mygtukas viršuje dešinėje. 2 – atsidaręs langas su trimis prisijungimo būdais ir el. pašto laukeliu. 3 – tamsus mygtukas po juo.
+      marked: [Registruotis nemokamai, Tęsti]
       unmarked: {Prisijungti: earlier}
-    tip: Tada ekranas paklaus vardo ir gimimo datos, gal ir kodo iš el. pašto. Klausti galima ir be paskyros, bet tada niekas neišsaugoma. Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
+    tip: Tada ekranas paklaus vardo ir gimimo datos. Klausti galima ir be paskyros, bet tada niekas neišsaugoma. Dar neturite el. pašto adreso? Jį susikursite pamokoje „Susikurkite el. pašto dėžutę“, tada grįžkite čia. Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
   - title: Užduokite pirmąjį klausimą
     kind: do
     text: |
@@ -136,7 +140,7 @@ steps:
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
-    tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
+    tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje „Pirmasis klausimas dirbtiniam intelektui“.
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
@@ -154,17 +158,16 @@ steps:
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliusą (**+**) (1), tada **Nuotraukos** (2). „iPhone“ – vietoj jos **Nuotraukų biblioteka** (3). Kompiuteryje – **Pridėti nuotraukų**, pirma eilutė. Pasirinkite nuotrauką.
+      Paspauskite pliusą (**+**) (1), tada **Nuotraukos** (2). „iPhone“ – **Nuotraukų biblioteka** (3). Kompiuteryje – **Pridėti nuotraukų** (4). Pasirinkite nuotrauką.
 
       Parašykite klausimą ir išsiųskite, pavyzdžiui:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
-      src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
-      marked: [+, Nuotraukos, Nuotraukų biblioteka]
-      unmarked: {Pridėti nuotraukų: device}
-    tip: 'Kompiuterio meniu eilutė **Pridėti nuotraukų** turi sąvaržėlę. Prisijungus ji gali vadintis **Pridėti nuotraukų ir failų**. „ChatGPT“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
+      src: media/shared/chatgpt/plus-devices.svg
+      alt: '„ChatGPT“ „Android“, „iPhone“ ir kompiuteryje. 1 – pliusas visuose. „Android“: 2 – antroji eilutė su paveikslu. „iPhone“: 3 – pirmoji eilutė su paveikslu. Kompiuteris: 4 – pirmoji eilutė su sąvaržėle.'
+      marked: [+, Nuotraukos, Nuotraukų biblioteka, Pridėti nuotraukų]
+    tip: 'Kompiuterio meniu eilutė **Pridėti nuotraukų** turi sąvaržėlę. Prisijungus ji gali vadintis **Pridėti nuotraukų ir failų**. „ChatGPT“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Tam skirta visa pamoka, kurios pavyzdys – laiškas: „Laiško nuotrauka – paklauskite DI“.'
   - title: Išjunkite DI mokymą iš savo pokalbių
     kind: do
     text: |

@@ -32,6 +32,10 @@
 #   the model for everyone"; a computer's side menu has the line "Settings", whose page shows the switch under
 #   "Data controls". Signed out the switch was already off (aria-checked false), so step 6 says "already off?
 #   leave it". Signed out there is no temporary-chat button and no chat list (steps 7, 8 say: skip).
+# - Step 2, the key under the email field: "Continue" (read live 2026-12-20); message id
+#   browser.auth.login.continue in the page catalog (read 2026-12-22), beside browser.auth.login.title
+#   "Log in or sign up". The emailed code: browserAuth.verificationCodeHeading.
+# - Step 5, a computer: drawing plus-devices.svg = phone-plus.svg + plus.svg side by side (outside review 2026-12-22).
 # - Cookie window (short line 1, step 1): chatgpt.com on a phone, signed out, from the EU, checked
 #   2026-12-19: "We use cookies", buttons "Reject non-essential" / "Accept all".
 # - Dictation (step 4), read 2026-12-19 in chatgpt.com's shipped code (the message box's dictation bar,
@@ -99,17 +103,17 @@ steps:
     kind: do
     away: notice
     text: |
-      Already signed in (no **Log in** at the top)? Go on to step 3.
+      Signed in (no **Log in** at the top)? Go to step 3.
 
       Press **Sign up for free** (1), or **Log in** if you have an account. A phone shows only **Log in**: it works for a new account too.
 
-      In the window (2), type your email address or choose Google or Apple.
+      In the window (2), choose Google or Apple, or type your email address and press **Continue** (3). Type the code from the email you get.
     image:
       src: media/shared/chatgpt/sign-up.svg
-      alt: 'The ChatGPT page. The number 1 marks the button for signing up at the top right. The number 2 marks the window that opens: three ways to sign in, and a field for an email address.'
-      marked: [Sign up for free]
+      alt: 'The ChatGPT page. 1 marks the sign-up button at the top right. 2 marks the window that opens: three ways to sign in and an email field. 3 marks the dark button under it.'
+      marked: [Sign up for free, Continue]
       unmarked: {Log in: earlier}
-    tip: It then asks your name and date of birth, and maybe a code from your email. In many countries you can also ask without an account, but then nothing is saved. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that window.
+    tip: It then asks your name and date of birth. In many countries you can also ask without an account, but then nothing is saved. No email address yet? The lesson “Create an email address” makes one; then come back here. An offer to pay for a bigger plan? You do not need it. Close that window.
   - title: Ask your first question
     kind: do
     text: |
@@ -121,7 +125,7 @@ steps:
     image:
       src: media/shared/chatgpt/send.svg
       alt: The ChatGPT page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
-    tip: 'The answer appears after a few seconds. Too long? Write **Shorter.** More about asking: the lesson [Your first question to AI](lesson:05-first-ai-question).'
+    tip: 'The answer appears after a few seconds. Too long? Write **Shorter.** More about asking: the lesson “Your first question to AI”.'
   - title: Talk instead of typing
     kind: do
     text: |
@@ -139,17 +143,16 @@ steps:
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus (**+**) (1), then **Photos** (2). On an iPhone, **Photo Library** (3) instead. On a computer: **Add photos**, the first line. Pick the photo.
+      Press the plus (**+**) (1), then **Photos** (2). On an iPhone: **Photo Library** (3). On a computer: **Add photos** (4). Pick the photo.
 
       Write your question and send it. For example:
 
       **What is this plant, and how do I look after it?**
     image:
-      src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
-      marked: [+, Photos, Photo Library]
-      unmarked: {Add photos: device}
-    tip: 'On a computer, **Add photos** has a paper clip. Signed in, it may say **Add photos & files**. ChatGPT can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
+      src: media/shared/chatgpt/plus-devices.svg
+      alt: 'ChatGPT on Android, an iPhone and a computer. 1 is the plus sign on each. Android: 2 the second menu line, a picture. iPhone: 3 its first line, a picture. Computer: 4 the first line, a paper clip.'
+      marked: [+, Photos, Photo Library, Add photos]
+    tip: 'On a computer, **Add photos** has a paper clip. Signed in, it may say **Add photos & files**. ChatGPT can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: “Photo of a letter: ask AI”.'
   - title: Stop AI training on your chats
     kind: do
     text: |
