@@ -143,7 +143,7 @@ steps:
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus (**+**) (1), then **Photos** (2). On an iPhone: **Photo Library** (3). On a computer: **Add photos** (4). Pick the photo.
+      Press the plus (**+**) (1), then **Photos** (2). On an iPhone: **Photo Library** (3). On a computer: **Add photos** (4). Pick the photo. No photo on this device? Press **I did it, next**.
 
       Write your question and send it. For example:
 
