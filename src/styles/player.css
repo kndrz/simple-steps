@@ -1013,9 +1013,12 @@ html.has-bottom-keys {
   }
 }
 /* A Try it step whose first task would not fit above Back / Next (the answers of a question in a
-   long language, src/scripts/try-it.ts › fitTarget): the head gives way as on a short phone. */
-@media (max-width: 61.99em) {
-  .player.is-tight .step-count {
+   long language, src/scripts/try-it.ts › fitTarget), or a step whose Open key or come-back card's
+   keys would wait under them (src/scripts/fit.ts, `.is-snug`; look round 4: with the text twice as
+   big a laptop showed only the head and Back / Next): the head gives way as on a short phone. Only
+   in one column (the step's room under 45.6rem, as below), where the head stands above them. */
+@container player-page (max-width: 45.59rem) {
+  .player:is(.is-tight, .is-snug) .step-count {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1023,13 +1026,13 @@ html.has-bottom-keys {
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .player.is-tight .step-progress {
+  .player:is(.is-tight, .is-snug) .step-progress {
     margin-top: var(--s-1);
   }
-  .player.is-tight .stones-s {
+  .player:is(.is-tight, .is-snug) .stones-s {
     --stone: 1.1rem;
   }
-  .player.is-tight .player-head h1 {
+  .player:is(.is-tight, .is-snug) .player-head h1 {
     margin-bottom: var(--s-2);
     font-size: 1.3rem;
   }

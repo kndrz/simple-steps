@@ -105,3 +105,70 @@ test(`Try it on a phone (${tryIt ? `/${tryIt}` : 'none'}), a little taller or lo
     }
   expect(wrong).toEqual([]);
 });
+
+/**
+ * Text twice as big on a laptop (look round 4, the outside review of round 3): the step is one
+ * column, as on a tablet. As it opens, the Open key is whole above Back / Next (the step's head
+ * gives way when it must, src/scripts/fit.ts › `is-snug`), no line of the way back stands half
+ * under them, and on a Try it step the task and what it asks to press are above them too
+ * (src/scripts/try-it.ts places its screen in one column; it took the laptop for two columns).
+ */
+test("text twice as big on a laptop: the Open key, the way back and Try it's first target above Back / Next", async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const all = steps.filter((p) => /data-open-site|data-try-data|data-way-back/.test(readFileSync(`dist/${p}index.html`, 'utf8')));
+  test.setTimeout(60_000 + all.length * 2 * 3_000);
+  const wrong: string[] = [];
+  for (const size of [
+    { width: 1280, height: 800, tryIt: true },
+    { width: 1366, height: 768, tryIt: false },
+  ]) {
+    await page.setViewportSize(size);
+    for (const path of all) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      // The come-back card closed: what is under it is checked (the card has its own tests).
+      const close = page.locator('[data-come-back-close]');
+      if (await close.isVisible()) await close.click();
+      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      await page.waitForTimeout(300);
+      const found = await page.evaluate((tryIt) => {
+        const out: string[] = [];
+        const nav = document.querySelector('.player-nav')!.getBoundingClientRect();
+        if (Math.abs(nav.bottom - window.innerHeight) > 2) return out; // the keys wait at the end
+        const keys = nav.top;
+        const open = document.querySelector('.player-head [data-open]')?.getBoundingClientRect();
+        if (open && open.bottom > keys + 0.5) out.push(`the Open key at ${Math.round(open.top)}-${Math.round(open.bottom)}`);
+        for (const line of document.querySelectorAll('.player-head .way-back')) {
+          const range = document.createRange();
+          range.selectNodeContents(line);
+          const cut = [...range.getClientRects()].find((r) => r.height > 0 && r.top < keys - 0.5 && r.bottom > keys + 0.5);
+          if (cut) out.push(`a line of the way back at ${Math.round(cut.top)}-${Math.round(cut.bottom)}`);
+        }
+        const data = document.querySelector('[data-try-data]');
+        if (tryIt && data) {
+          type Task = { do: string; target: string | string[] };
+          const task = (JSON.parse(data.textContent ?? '{}').tasks as Task[])[0]!;
+          const shown = (el: Element) =>
+            el.getClientRects().length > 0 && !el.closest('[hidden]') && el.checkVisibility({ opacityProperty: true });
+          const parts = (
+            task.do === 'tap'
+              ? [task.target].flat().flatMap((id) => [...document.querySelectorAll(`[data-try-screen] [data-part="${CSS.escape(id)}"]`)])
+              : task.do === 'type'
+                ? [...document.querySelectorAll('form[data-try-type] input')]
+                : [...document.querySelectorAll('[data-try-options]:not([hidden]) [data-right]')]
+          ).filter(shown);
+          const whole = parts.some((el) => {
+            const r = el.getBoundingClientRect();
+            return r.top >= -0.5 && r.bottom <= keys + 0.5;
+          });
+          if (!whole) out.push(`Try it: what the first task asks to press is not above them (${parts.length} shown)`);
+          const ask = document.querySelector('[data-try-ask]')!.getBoundingClientRect();
+          if (ask.bottom > keys + 0.5) out.push(`Try it: the task at ${Math.round(ask.top)}-${Math.round(ask.bottom)}`);
+        }
+        return out.map((w) => `${w} (keys at ${Math.round(keys)})`);
+      }, size.tryIt);
+      wrong.push(...found.map((w) => `/${path} at ${size.width} × ${size.height}: ${w}`));
+    }
+  }
+  expect(wrong).toEqual([]);
+});

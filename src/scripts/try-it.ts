@@ -320,8 +320,8 @@ function setUp(root: HTMLElement) {
     if (screen!.nextElementSibling !== panel) screen!.after(panel!);
     hintKey!.parentElement!.before(...lists);
     const room = roomOnView();
-    // A phone's one column (player.css: under 62em); a laptop keeps the screen first, whatever its height.
-    const phone = room.phone && window.matchMedia(ONE_COLUMN).matches;
+    // One column (a phone, a tablet, a laptop with very big text); two columns keep the screen first, whatever the height.
+    const phone = room.phone && oneColumn(root);
     const list = current?.do === 'choose' && phone ? targetOf(current) : undefined;
     if (!list) return;
     const end = list.getBoundingClientRect().bottom;
@@ -345,10 +345,10 @@ function setUp(root: HTMLElement) {
     const current = now();
     const player = root.closest<HTMLElement>('.player');
     player?.classList.remove('is-tight', 'is-tighter');
-    // A phone's one column: the screen places its own parts (the target in view, the ones under the
+    // One column: the screen places its own parts (the target in view, the ones under the
     // keys unseen), so src/scripts/fit.ts leaves it where it stands (is-placed) and the room it may
     // have given it below goes back.
-    const placed = roomOnView().phone && window.matchMedia(ONE_COLUMN).matches;
+    const placed = roomOnView().phone && oneColumn(root);
     screen!.classList.toggle('is-placed', placed);
     if (placed) screen!.style.removeProperty('margin-top');
     uncut();
@@ -687,8 +687,17 @@ const AIR = 8;
 const HOLD_MS = 500;
 /** A click this soon after a finger on a part to hold is that finger's, already answered. */
 const TOUCH_CLICK_MS = 1000;
-/** The phone's one column (player.css): the practice comes after the step's head, the keys at the foot. */
-const ONE_COLUMN = '(max-width: 61.99em)';
+/**
+ * The step in one column, the practice above the step's words and the keys at the foot: a phone, a
+ * tablet, or a laptop with the text twice as big (player.css decides by the step's room in rem, so
+ * a media query in em, blind to the text size, would miss that laptop: look round 4, its task half
+ * under Back / Next and what it asks to press under them).
+ */
+function oneColumn(root: HTMLElement) {
+  const practice = root.closest('.player-try')?.getBoundingClientRect();
+  const body = document.querySelector('.player-body')?.getBoundingClientRect();
+  return !!practice && !!body && body.left < practice.right - 1 && body.right > practice.left + 1;
+}
 
 /**
  * Where things can be seen now, in the window's coordinates: inside the visual viewport (a phone's
