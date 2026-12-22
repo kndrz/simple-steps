@@ -42,7 +42,7 @@ steps:
     text: |
       Dabar tikrai, viską viename įrenginyje. Atidarykite žinutę, kurią jums kas nors atsiuntė. Palaikykite ant jos pirštą, kol atsiras meniu, ir pasirinkite **Kopijuoti** arba du lapelius.
 
-      Kompiuteryje pažymėkite tekstą pele ir paspauskite „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
+      Kompiuteryje laikydami pelės mygtuką veskite per tekstą, tada paspauskite „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsivėrė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
@@ -52,9 +52,9 @@ steps:
     kind: do
     away: true
     text: |
-      Atsidarykite užrašų programėlę ir pradėkite naują užrašą. Palaikykite jame pirštą ir atleiskite: atsiras burbulas. Pasirinkite **Įklijuoti**.
+      Atsidarykite užrašų programėlę ir pradėkite naują užrašą (nėra – pokalbio laukelis, tik nesiųskite). Palaikykite jame pirštą ir atleiskite: atsiras burbulas. Pasirinkite **Įklijuoti**.
 
-      Kompiuteryje spustelėkite naujame laiške ar dokumente, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).
+      Kompiuteryje atsidarykite programą „Užrašinė“ („Mac“ – „Užrašai“), spustelėkite joje, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).
     image:
       src: media/shared/basics/note-paste.svg
       alt: 'Naujas tuščias užrašas telefone. Pirštas laikomas užraše, virš jo – tamsus burbulas. Dešinėje padidinta: apibrėžta pirmoji burbulo dalis – įklijuoti.'

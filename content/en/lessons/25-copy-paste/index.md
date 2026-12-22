@@ -43,7 +43,7 @@ steps:
     text: |
       Now for real, all on one device. Open a message someone sent you. Hold your finger on it until a menu opens, then choose **Copy**, or the two small sheets.
 
-      On a computer, select the text with the mouse and press Ctrl and C (Mac: Cmd and C).
+      On a computer, hold the mouse button and drag over the text. Then press Ctrl and C (Mac: Cmd and C).
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'A messaging app on a phone. A finger is held on a message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
@@ -53,9 +53,9 @@ steps:
     kind: do
     away: true
     text: |
-      Open your notes app and start a new note. Hold your finger in it, then let go: a bubble appears. Choose **Paste**.
+      Open your notes app and start a new note (no notes app: a chat's box, but do not send). Hold your finger in it, then let go: a bubble appears. Choose **Paste**.
 
-      On a computer, click in a new email or document, then press Ctrl and V (Mac: Cmd and V).
+      On a computer, open Notepad (Mac: Notes) and click in it. Then press Ctrl and V (Mac: Cmd and V).
     image:
       src: media/shared/basics/note-paste.svg
       alt: 'A new, empty note on a phone. A finger is held in the note, a dark bubble above it. Enlarged on the right: the first part of the bubble, to paste, is circled.'
