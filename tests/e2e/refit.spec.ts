@@ -38,6 +38,12 @@ const cases = [
   { path: steps.find((p) => p === 'lessons/06-letter-photo/2/') ?? stepWith('data-way-back="site"'), width: 320, height: 568, big: false },
   // A tablet (15-choose-ai/2 at 768 × 1024 → 1000).
   { path: steps.find((p) => p === 'lessons/15-choose-ai/2/') ?? stepWith('data-open-first'), width: 768, height: 1024, big: false },
+  // A small laptop and the most common one, with the text as it is and twice as big (look round 5:
+  // the brief's sizes, the outside review found them missing).
+  { path: steps.find((p) => p === 'lessons/15-choose-ai/7/') ?? stepWith('data-open-first'), width: 1024, height: 768, big: false },
+  { path: steps.find((p) => p === 'lessons/15-choose-ai/7/') ?? stepWith('data-open-first'), width: 1024, height: 768, big: true },
+  { path: steps.find((p) => p === 'lessons/06-letter-photo/2/') ?? stepWith('data-way-back="site"'), width: 1366, height: 768, big: false },
+  { path: steps.find((p) => p === 'lessons/06-letter-photo/2/') ?? stepWith('data-way-back="site"'), width: 1366, height: 768, big: true },
 ].filter((c): c is typeof c & { path: string } => c.path !== undefined);
 
 for (const { path, width, height, big } of cases)
@@ -73,6 +79,11 @@ const PHONES = [
   [360, 740],
   [412, 839],
 ] as const;
+/** A small laptop and the most common one: Try it stands beside the step's words there. */
+const LAPTOPS = [
+  [1024, 768],
+  [1366, 768],
+] as const;
 const cardKey = `${config.siteId}:come-back:v1`;
 
 /** The task asked now: what it asks to press is whole above the keys, on view (one of them for parts). */
@@ -88,7 +99,10 @@ const targetMiss = (page: Page) =>
     };
     const i = Number(key.replace(/^v/, ''));
     const task = (key.startsWith('v') ? data.variants?.[i] : data.tasks[i]) ?? data.tasks[i]!;
-    const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
+    const nav = document.querySelector('.player-nav')!.getBoundingClientRect();
+    const keys = nav.top;
+    /** Where it must end: above the keys, or the window's foot beside them (a laptop). */
+    const floor = (r: DOMRect) => (r.right <= nav.left || r.left >= nav.right ? window.innerHeight : keys);
     const shown = (el: Element) =>
       el.getClientRects().length > 0 && !el.closest('[hidden]') && el.checkVisibility({ opacityProperty: true });
     const parts = (
@@ -100,7 +114,7 @@ const targetMiss = (page: Page) =>
     ).filter(shown);
     const whole = parts.some((el) => {
       const r = el.getBoundingClientRect();
-      if (r.top < -0.5 || r.bottom > keys + 0.5) return false;
+      if (r.top < -0.5 || r.bottom > floor(r) + 0.5) return false;
       // Inside the screen's page and frame when they are cut (a window around the part).
       for (let box = el.parentElement; box && box !== root; box = box.parentElement) {
         if (getComputedStyle(box).overflowY === 'visible') continue;
@@ -144,7 +158,7 @@ const practiceCuts = (page: Page) =>
     return out;
   });
 
-for (const [width, height] of PHONES)
+for (const [width, height] of [...PHONES, ...LAPTOPS])
   test(`Try it at ${width} × ${height}, every one: the first task's target above Back / Next as it opens and 24 or 44px taller or lower`, async ({
     page,
   }, info) => {
@@ -217,6 +231,61 @@ for (const [width, height] of PHONES)
       }
     }
     expect(wrong).toEqual([]);
+  });
+
+/**
+ * Try it on a phone, the first task done: the step has scrolled to the next one (bringIntoView). Then
+ * the window gets 24 or 44px lower (a browser's bar shown): once it settles, what that task asks to
+ * press is whole above Back / Next again, and nothing of the practice is cut in two by them (look
+ * round 5, the outside review: the refit only ran with the page at its top). The parts under the
+ * keys wait unseen and take no finger there.
+ */
+for (const [width, height] of PHONES)
+  test(`Try it at ${width} × ${height}, every one: after a press, 24 or 44px lower, the next target above Back / Next`, async ({
+    page,
+  }, info) => {
+    test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+    test.skip(!tries.length, 'no Try it');
+    test.setTimeout(60_000 + tries.length * 2 * 3_000);
+    await page.addInitScript((k) => localStorage.setItem(k, 'closed'), cardKey);
+    const wrong: string[] = [];
+    let scrolled = 0;
+    for (const path of tries)
+      for (const by of [-24, -44]) {
+        await page.setViewportSize({ width, height });
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(200);
+        type Task = { do: string; target: string | string[]; accept: string[] };
+        const task = (JSON.parse((await page.locator('[data-try-data]').textContent()) ?? '{}') as { tasks: Task[] }).tasks[0]!;
+        if (task.do === 'tap')
+          await page
+            .locator(`[data-try-screen] [data-part="${[task.target].flat()[0]}"]:visible`)
+            .first()
+            .click();
+        else if (task.do === 'type') {
+          await page.locator('#try-input').fill(task.accept[0]!);
+          await page.locator('#try-input').press('Enter');
+          // The field lets the focus go, as a finger on the step would (the refit waits while one types).
+          await page.locator('#try-input').blur();
+        } else await page.locator('[data-try-options]:not([hidden]) [data-right]').click();
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+        if ((await page.evaluate(() => window.scrollY)) > 0) scrolled++;
+        await page.setViewportSize({ width, height: height + by });
+        await page.waitForTimeout(500);
+        const at = `/${path} after task 1, ${height} → ${height + by}`;
+        wrong.push(...(await practiceCuts(page)).map((cut) => `${at}: ${cut} cut in two`));
+        const miss = await targetMiss(page);
+        if (miss) wrong.push(`${at}: the next one, ${miss}`);
+        const pressable = await page.evaluate(
+          () =>
+            [...document.querySelectorAll('.try-screen [data-part].is-out')].filter((el) => getComputedStyle(el).pointerEvents !== 'none')
+              .length,
+        );
+        if (pressable) wrong.push(`${at}: ${pressable} unseen part(s) under the keys still take a finger`);
+      }
+    expect(wrong).toEqual([]);
+    expect(scrolled, 'some first presses scroll the step (else this checks nothing new)').toBeGreaterThan(0);
   });
 
 /**
