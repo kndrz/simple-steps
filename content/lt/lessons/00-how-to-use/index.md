@@ -72,7 +72,7 @@ steps:
     text: |
       Kai kuriuose žingsniuose yra trumpas vaizdo įrašas. Paspauskite mygtuką **Paleisti**.
 
-      Apačioje rodomi subtitrai. Jei norite pažiūrėti iš naujo, paspauskite **Parodyti dar kartą**.
+      Apačioje rodomi subtitrai. Jei norite pažiūrėti iš naujo, paspauskite rodyklę ratu – **Parodyti dar kartą**.
     video:
       mp4: media/lt/00-how-to-use/5.mp4
       webm: media/lt/00-how-to-use/5.webm
