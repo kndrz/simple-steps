@@ -103,7 +103,7 @@ steps:
 
       The stop button is often round, with a square on it. It sits where the send button was.
 
-      Something looks strange? Press the square. What it has done stays done: check it.
+      Something looks strange? Press the square. Then check what the agent has already done.
     image:
       src: media/shared/ai-basics/agent-stop.svg
       alt: An AI app where the agent works through a list of steps. An eye watches it. At the bottom right, the round button with a square is circled.
