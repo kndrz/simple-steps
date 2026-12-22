@@ -160,8 +160,12 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
   (press or hold, type, choose) and the "Check yourself" questions, whose answers it mixes by the
   lesson's id and the question's number (`answerOrder`, the same in every language). **`src/lib/practice-match.ts`** (pure) judges a
   typed answer: case, accents, spaces and small typos do not matter, except in a web address, which
-  counts only as the very same host name and path (punycode: chátgpt.com is not chatgpt.com, nor is www.chatgpt.com). `src/components/TryIt.astro`
-  and `src/components/practice/` build the screen with every state and every answer in the page;
+  counts only as the very same host name and path (punycode: chátgpt.com is not chatgpt.com, nor is www.chatgpt.com).
+  **`src/lib/practice-run.ts`** (pure) is the order a practice asks its tasks in: each once, then
+  the ones missed on their first go once more, in the order missed, as their `variant:` when they
+  have one. `src/components/TryIt.astro`
+  and `src/components/practice/` build the screen with every state and every answer in the page (a
+  variant that changes the screen's words, `variantTry`, on a screen of its own);
   **`src/scripts/try-it.ts`** only shows and hides them (no HTML from strings, nothing stored).
 - **`src/lib/i18n.ts`** looks up UI strings with fallback; **`src/lib/template.ts`** is the tiny
   `{{placeholder}}` / `{{#if}}` language (an unknown placeholder fails the build).
