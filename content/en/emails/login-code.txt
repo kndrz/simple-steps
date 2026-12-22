@@ -12,5 +12,8 @@ Did you not ask for this code? Then just ignore this email. Nobody can log in wi
 
 Never tell this code to anyone, not even on the phone. We will never call you and ask for it.
 
+Another phone or computer? Open this email there and press this link, then type your email address:
+{{site.home}}save/
+
 {{site.name}}
 {{site.url}}

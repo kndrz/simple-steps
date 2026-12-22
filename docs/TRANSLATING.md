@@ -333,7 +333,7 @@ check:
 ## Placeholders
 
 In content files you can use values from `site.config.yaml`:
-`{{site.name}}`, `{{site.domain}}`, `{{site.url}}`, `{{operator.name}}`, `{{operator.email}}`, `{{operator.address}}`, `{{legal.lastUpdated}}`, `{{legal.dataProtectionAuthority.name}}` …
+`{{site.name}}`, `{{site.domain}}`, `{{site.url}}`, `{{site.home}}` (this language's home page, ending in `/`), `{{operator.name}}`, `{{operator.email}}`, `{{operator.address}}`, `{{legal.lastUpdated}}`, `{{legal.dataProtectionAuthority.name}}` …
 and blocks: `{{#if features.progressSync}} … {{else}} … {{/if}}`. A typo stops the build with the file name.
 
 ## Check

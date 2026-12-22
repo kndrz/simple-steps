@@ -3,6 +3,7 @@
  * Node scripts (scripts/build-server.mjs) can load it too.
  */
 import type { SiteConfig } from './config';
+import { localePath } from './locale-path';
 
 /** A test build that search engines must skip: `NOINDEX=true npm run build` (the deploy sets it from vars.NOINDEX). */
 export const isNoindexBuild = (env: Record<string, string | undefined> = process.env) => env.NOINDEX === 'true';
@@ -103,6 +104,8 @@ export function siteContext(lang: string, config: SiteConfig) {
       id: config.siteId,
       name: config.siteName[lang] ?? config.siteName[config.defaultLocale],
       url: config.url + config.basePath.replace(/\/$/, ''),
+      /** The site's home in this language, with a trailing slash ("https://…/en/"): emails link to its pages from here. */
+      home: config.url + localePath(config, lang),
       domain: new URL(config.url).host,
       /** {{#if site.testSite}}: a hidden test build without the operator's details (see isTestSite). */
       testSite: isTestSite(config),

@@ -7,7 +7,7 @@ Sveiki,
 Kad apsaugotume jūsų privatumą, po {DAYS} dienų ištrinsime jūsų paskyrą: el. pašto adresą ir baigtų pamokų žingsnių sąrašą.
 
 Norite ją išlaikyti? Tiesiog vieną kartą prisijunkite:
-{{site.url}}/{{lang}}/save/
+{{site.home}}save/
 
 Galima ištrinti? Tada nieko nedarykite. Pamokos ir toliau lieka nemokamos ir atviros visiems, be paskyros.
 
