@@ -239,6 +239,8 @@
   }
   .home > [data-look-back] {
     grid-column: 1;
+    /* Close under the key's line, as a line of the key's own (whole on a 1280 x 800 first screen). */
+    margin-top: calc(var(--s-1) - var(--s-5));
   }
   .home:has(> [data-look-back]:not([hidden])) > .promises {
     grid-column: 2;

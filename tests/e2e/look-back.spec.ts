@@ -232,6 +232,8 @@ test('home on a laptop: the link under the giant key, in its column; the promise
     const at = `${size.width} × ${size.height}`;
     expect(offer.y, `${at}: the link under the giant key`).toBeGreaterThanOrEqual(key.y + key.height);
     expect(Math.abs(offer.x - key.x), `${at}: the link starts where the key does`).toBeLessThan(2);
+    const hero = (await page.locator('[data-home-hero]').boundingBox())!;
+    expect(offer.y - (hero.y + hero.height), `${at}: the link close under the key's line`).toBeLessThan(10);
     expect(promises.x, `${at}: the promises right of the key`).toBeGreaterThan(key.x + key.width);
     expect(promises.y, `${at}: the promises beside the title, not under the link`).toBeLessThan(title.y + title.height);
   }
