@@ -87,9 +87,9 @@ export function dueLookBack(
 ): DueLookBack | undefined {
   const time = ms(now);
   if (Number.isNaN(time)) return undefined;
-  const byId =
+  const byId: Readonly<Record<string, LessonProgress | undefined>> =
     'version' in progress && typeof progress.lessons === 'object'
-      ? progress.lessons
+      ? (progress as ProgressData).lessons
       : (progress as Record<string, LessonProgress | undefined>);
   let best: { id: string; count: number; at: number; staySafe: boolean } | undefined;
   for (const lesson of lessons) {
