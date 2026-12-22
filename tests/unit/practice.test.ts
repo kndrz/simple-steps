@@ -19,6 +19,7 @@ import {
   screenStates,
   taskStates,
   traps,
+  variantTry,
   type Practice,
 } from '../../src/lib/practice';
 import { distance, isAddress, judge, normalise, siteOf, typosAllowed } from '../../src/lib/practice-match';
@@ -192,6 +193,69 @@ describe('practice.yaml schema', () => {
     expect(ok({ check: practice().check })).toBe(true);
     expect(ok({})).toBe(false);
     expect(ok({ ...practice(), extra: 1 })).toBe(false);
+  });
+
+  it('own: alone is enough too (a task on your own, decision 010); it is words, not empty', () => {
+    expect(ok({ own: 'Find the opening hours of a shop near you.' })).toBe(true);
+    expect(ok(practice({ own: 'Find another recipe.' }))).toBe(true);
+    expect(ok({ own: '' })).toBe(false);
+  });
+
+  it('variant: a second example of the same task, asked in its own state or the one the task was asked in', () => {
+    const variant = {
+      target: 'veg',
+      ask: 'Open the recipe again.',
+      feedback: { right: 'Yes.', again: 'Below.', hint: 'Last.' },
+      wrong: { ad: 'An ad.' },
+    };
+    const tasks = practice().try.tasks.map((t, i) => (i === 2 ? { ...t, variant } : t));
+    const t = practiceSchema.parse(practice({}, { tasks })).try!;
+    expect(variantTry(t, 0)).toBeUndefined();
+    const other = variantTry(t, 2)!;
+    expect(other.tasks).toEqual([{ do: 'tap', ...variant, show: 'results' }]);
+    expect(other.words).toEqual(t.words);
+    // The same kind as its task: no do: of its own, and no variant of the variant.
+    const with_ = (v: unknown) => practice({}, { tasks: practice().try.tasks.map((x, i) => (i === 2 ? { ...x, variant: v } : x)) });
+    expect(ok(with_({ ...variant, do: 'tap' }))).toBe(false);
+    expect(ok(with_({ ...variant, variant }))).toBe(false);
+    // The rules of a task: a part the screen has, on view where it is asked, a field to type into.
+    expect(problems(with_({ ...variant, target: 'nothing' })).join()).toMatch(/"nothing" is not a part of the search screen/);
+    expect(problems(with_({ ...variant, show: 'home' })).join()).toMatch(/"veg" is not on view while this task is asked/);
+    const typing = practice().try.tasks.map((x, i) =>
+      i === 1 ? { ...x, variant: { target: 'search-button', accept: ['x'], ask: 'A', feedback: variant.feedback } } : x,
+    );
+    expect(problems(practice({}, { tasks: typing })).join()).toMatch(/takes no typing/);
+    // Where the problem is: in the variant.
+    const r = practiceSchema.safeParse(with_({ ...variant, target: 'nothing' }));
+    expect(r.success ? [] : r.error.issues.map((i) => i.path.join('.'))).toEqual(['try.tasks.2.variant.target']);
+  });
+
+  it("variant: words: the screen's words it changes (the ad in another place), checked as the screen's own", () => {
+    const words = practice().try.words;
+    const results = [words.results[1], words.results[0], { id: 'veg2', title: 'Stew', address: 'stew.example' }];
+    const variant = {
+      target: ['veg', 'veg2'],
+      wrong: { ad: 'An ad.' },
+      ask: 'Open a recipe.',
+      feedback: { right: 'Y', again: 'N', hint: 'H' },
+      words: { results },
+    };
+    const with_ = (v: unknown) => practice({}, { tasks: practice().try.tasks.map((x, i) => (i === 2 ? { ...x, variant: v } : x)) });
+    const t = practiceSchema.parse(with_(variant)).try!;
+    const other = variantTry(t, 2)!;
+    expect(other.screen === 'search' && other.words.results.map((x) => x.id)).toEqual(['veg', 'ad', 'veg2']);
+    expect(other.screen === 'search' && other.words.address).toBe('search.example');
+    // The page a variant's result opens, its traps: as on any screen.
+    expect(partsInState(other, 'results')).toEqual(['back', 'address', 'search-box', 'search-button', 'veg', 'ad', 'veg2']);
+    expect(traps({ ...other, tasks: [{ ...other.tasks[0]!, wrong: undefined } as never] }, 0)).toEqual([{ id: 'ad', why: 'ad' }]);
+    // Only words the screen has; whole and valid once put together; ids still unique.
+    expect(problems(with_({ ...variant, words: { pages: [] } })).join()).toMatch(/pages: not words of the search screen/);
+    expect(problems(with_({ ...variant, target: 'veg', words: { results: [words.results[1]] } })).join()).toMatch(/2/);
+    expect(problems(with_({ ...variant, target: 'veg', words: { results: [words.results[1], words.results[1]] } })).join()).toMatch(
+      /used twice/,
+    );
+    // A target only the variant's words have is no part of the task's own screen, and the other way round.
+    expect(ok(with_({ ...variant, words: undefined }))).toBe(false);
   });
 
   it('a task presses a part the screen has, or an item of its words', () => {

@@ -8,6 +8,7 @@
  *           so a translator translates this file and nothing else.
  *   check:  2 or 3 questions with a picture on a page after the lesson. Answers unfold their
  *           feedback; nothing is counted or stored.
+ *   own:    one task to do on your own after the lesson, with another example (the end page).
  *
  * Ids (screens, parts, states, items) are the same in every language; words are translated.
  */
@@ -286,45 +287,70 @@ const taskBase = {
   feedback,
 };
 
+/** A task to press a part of the screen (`do: tap`), apart from its kind. */
+const tapFields = {
+  /** The part to press, or a list of parts that are all right. */
+  target: z.union([slug, z.array(slug).min(1)]),
+  /** Feedback for a wrong part that needs its own words (an ad, a look-alike key): part id → words. */
+  wrong: z.record(slug, text).optional(),
+  /**
+   * Press and hold (a message to copy, the box to paste into): on a touch screen a short tap
+   * is not enough, the finger stays on the part until the menu opens (HOLD_MS in
+   * src/scripts/try-it.ts). A mouse click or a key counts as it is.
+   */
+  hold: z.boolean().optional(),
+  ...taskBase,
+};
+
+/** A task to type into a field (`do: type`), apart from its kind. */
+const typeFields = {
+  /** The field on the screen that shows what is typed (the address bar, the search box). */
+  target: slug,
+  /**
+   * Answers that count; case, accents, spaces and small typos do not matter (src/lib/practice-match.ts).
+   * A web address counts only as the very same site: no accent or typo is forgiven there.
+   */
+  accept: z.array(text).min(1),
+  /** false: no typo is forgiven in words either (a web address never forgives one). */
+  typos: z.boolean().default(true),
+  /** What the field already holds as the task starts: words with a mistake to delete and type again. */
+  start: z.string().optional(),
+  ...taskBase,
+};
+
+/** A task to pick an answer (`do: choose`), apart from its kind. */
+const chooseFields = {
+  /** Two to four answers as keys under the screen; at least one right and one not. */
+  options: z
+    .array(z.object({ text, right: z.boolean().default(false) }).strict())
+    .min(2)
+    .max(4),
+  ...taskBase,
+};
+
+/**
+ * The screen's words a variant changes (`results:` with the ad in another place): each key given
+ * replaces the screen's own while the variant is asked. Checked against the screen's words in
+ * tryItSchema, so it is any object here.
+ */
+const variantWords = z.record(z.string(), z.unknown()).optional();
+
+/**
+ * `variant:` (optional, decision 010): a second example of the same skill, asked instead of the
+ * task when it comes back after a miss (src/lib/practice-run.ts). The same kind as its task (no
+ * `do:`), with its own ask, target or answers, state, wrong parts and feedback, and the words the
+ * screen needs for it. Never a variant of its own.
+ */
+const variantOf = <T extends z.ZodRawShape>(fields: T) =>
+  z
+    .object({ ...fields, words: variantWords })
+    .strict()
+    .optional();
+
 export const taskSchema = z.discriminatedUnion('do', [
-  z.object({
-    do: z.literal('tap'),
-    /** The part to press, or a list of parts that are all right. */
-    target: z.union([slug, z.array(slug).min(1)]),
-    /** Feedback for a wrong part that needs its own words (an ad, a look-alike key): part id → words. */
-    wrong: z.record(slug, text).optional(),
-    /**
-     * Press and hold (a message to copy, the box to paste into): on a touch screen a short tap
-     * is not enough, the finger stays on the part until the menu opens (HOLD_MS in
-     * src/scripts/try-it.ts). A mouse click or a key counts as it is.
-     */
-    hold: z.boolean().optional(),
-    ...taskBase,
-  }),
-  z.object({
-    do: z.literal('type'),
-    /** The field on the screen that shows what is typed (the address bar, the search box). */
-    target: slug,
-    /**
-     * Answers that count; case, accents, spaces and small typos do not matter (src/lib/practice-match.ts).
-     * A web address counts only as the very same site: no accent or typo is forgiven there.
-     */
-    accept: z.array(text).min(1),
-    /** false: no typo is forgiven in words either (a web address never forgives one). */
-    typos: z.boolean().default(true),
-    /** What the field already holds as the task starts: words with a mistake to delete and type again. */
-    start: z.string().optional(),
-    ...taskBase,
-  }),
-  z.object({
-    do: z.literal('choose'),
-    /** Two to four answers as keys under the screen; at least one right and one not. */
-    options: z
-      .array(z.object({ text, right: z.boolean().default(false) }).strict())
-      .min(2)
-      .max(4),
-    ...taskBase,
-  }),
+  z.object({ do: z.literal('tap'), ...tapFields, variant: variantOf(tapFields) }),
+  z.object({ do: z.literal('type'), ...typeFields, variant: variantOf(typeFields) }),
+  z.object({ do: z.literal('choose'), ...chooseFields, variant: variantOf(chooseFields) }),
 ]);
 
 const tryCommon = {
@@ -347,32 +373,81 @@ const tryItShape = z.discriminatedUnion('screen', [
 ]);
 export type TryIt = z.infer<typeof tryItShape>;
 
+/** The words of each screen (a variant's `words:` are checked against these). */
+const SCREEN_WORDS = {
+  browser: browserWords,
+  search: searchWords,
+  'app-store': appStoreWords,
+  'phone-home': phoneHomeWords,
+  settings: settingsWords,
+  messages: messagesWords,
+} as const satisfies Record<Screen, z.ZodObject>;
+
 export const tryItSchema = tryItShape.superRefine((t, ctx) => {
+  checkTasks(t, ctx, (i) => ['tasks', i], ['words']);
+  state(t, ctx, ['done', 'show'], t.done.show);
+  for (const [i, task] of t.tasks.entries()) {
+    const v = task.variant;
+    if (!v) continue;
+    const at = ['tasks', i, 'variant'];
+    if (v.words) {
+      const known = Object.keys(SCREEN_WORDS[t.screen].shape);
+      const odd = Object.keys(v.words).filter((key) => !known.includes(key));
+      if (odd.length) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [...at, 'words'],
+          message: `${odd.join(', ')}: not words of the ${t.screen} screen (${known.join(', ')})`,
+        });
+        continue;
+      }
+      const merged = SCREEN_WORDS[t.screen].safeParse({ ...t.words, ...v.words });
+      if (!merged.success) {
+        for (const issue of merged.error.issues)
+          ctx.addIssue({ code: 'custom', path: [...at, 'words', ...issue.path], message: issue.message });
+        continue;
+      }
+    }
+    const other = variantTry(t, i);
+    if (other) checkTasks(other, ctx, () => at, v.words ? [...at, 'words'] : undefined);
+  }
+});
+
+/** A state a task (or the end) shows is one the screen has. */
+function state(t: TryIt, ctx: z.RefinementCtx, path: (string | number)[], s: string | undefined) {
+  const states = screenStates(t);
+  if (s && !states.includes(s)) {
+    ctx.addIssue({ code: 'custom', path, message: `"${s}" is not a state of the ${t.screen} screen (${states.join(', ')})` });
+  }
+}
+
+/**
+ * The tasks of a screen: unique ids, parts and states it has, typing into a field, a right and a
+ * wrong answer to a choice, and what a task names on view while it is asked. `at(i)`: where task i
+ * is in the file (a variant is checked as a screen of its own words with one task); `wordsAt`:
+ * where its words are (left out: they were checked already).
+ */
+function checkTasks(t: TryIt, ctx: z.RefinementCtx, at: (i: number) => (string | number)[], wordsAt?: (string | number)[]) {
   const items = screenItems(t);
   const parts = new Set([...SCREEN_PARTS[t.screen].parts, ...items]);
   const states = new Set(screenStates(t));
   const twice = items.filter((id, i) => items.indexOf(id) !== i || SCREEN_PARTS[t.screen].parts.includes(id));
-  if (twice.length) {
+  if (wordsAt && twice.length) {
     ctx.addIssue({
       code: 'custom',
-      path: ['words'],
+      path: wordsAt,
       message: `an id is used twice or is the name of a part of the screen: ${twice.join(', ')}`,
     });
   }
-  const state = (path: (string | number)[], s: string | undefined) => {
-    if (s && !states.has(s)) {
-      ctx.addIssue({ code: 'custom', path, message: `"${s}" is not a state of the ${t.screen} screen (${[...states].join(', ')})` });
-    }
-  };
   for (const [i, task] of t.tasks.entries()) {
-    state(['tasks', i, 'show'], task.show);
+    state(t, ctx, [...at(i), 'show'], task.show);
     if (task.do === 'tap') {
       const targets = typeof task.target === 'string' ? [task.target] : task.target;
       for (const target of targets) {
         if (!parts.has(target)) {
           ctx.addIssue({
             code: 'custom',
-            path: ['tasks', i, 'target'],
+            path: [...at(i), 'target'],
             message: `"${target}" is not a part of the ${t.screen} screen (${[...parts].join(', ')})`,
           });
         }
@@ -381,7 +456,7 @@ export const tryItSchema = tryItShape.superRefine((t, ctx) => {
         if (!parts.has(id) || targets.includes(id)) {
           ctx.addIssue({
             code: 'custom',
-            path: ['tasks', i, 'wrong', id],
+            path: [...at(i), 'wrong', id],
             message: `"${id}" is not a wrong part of the ${t.screen} screen`,
           });
         }
@@ -390,7 +465,7 @@ export const tryItSchema = tryItShape.superRefine((t, ctx) => {
     if (task.do === 'type' && !SCREEN_PARTS[t.screen].fields.includes(task.target)) {
       ctx.addIssue({
         code: 'custom',
-        path: ['tasks', i, 'target'],
+        path: [...at(i), 'target'],
         message: `"${task.target}" takes no typing; on the ${t.screen} screen: ${SCREEN_PARTS[t.screen].fields.join(', ') || 'none'}`,
       });
     }
@@ -399,13 +474,12 @@ export const tryItSchema = tryItShape.superRefine((t, ctx) => {
       if (right === 0 || right === task.options.length) {
         ctx.addIssue({
           code: 'custom',
-          path: ['tasks', i, 'options'],
+          path: [...at(i), 'options'],
           message: 'at least one answer has right: true, and at least one does not',
         });
       }
     }
   }
-  state(['done', 'show'], t.done.show);
   // What a task asks for is on view while it is asked (in the state it shows, or the one before):
   // a target or a wrong part that a state hides cannot be pressed.
   const asked = taskStates(t);
@@ -418,12 +492,28 @@ export const tryItSchema = tryItShape.superRefine((t, ctx) => {
       const there = [...states].find((s) => partsInState(t, s).includes(id));
       ctx.addIssue({
         code: 'custom',
-        path: ['tasks', i, 'show'],
+        path: [...at(i), 'show'],
         message: `"${id}" is not on view while this task is asked: the ${t.screen} screen shows "${now}" (${seen.join(', ') || 'nothing to press'})${there ? `; add show: ${there}` : ''}`,
       });
     }
   }
-});
+}
+
+/**
+ * Task i's `variant:` as a screen of its own: the screen's words with the ones the variant changes,
+ * and one task, the variant, asked in its own state or in the one task i was asked in (taskStates).
+ * Undefined when task i has no variant. The page draws this screen apart when the variant changes
+ * words (TryIt.astro); lessons:check and the schema check it like any screen.
+ */
+export function variantTry(t: TryIt, i: number): TryIt | undefined {
+  const task = t.tasks[i];
+  if (!task?.variant) return undefined;
+  const { words, ...fields } = task.variant;
+  const own = words ? SCREEN_WORDS[t.screen].safeParse({ ...t.words, ...words }) : undefined;
+  if (own && !own.success) return undefined;
+  const asked = { do: task.do, ...fields, show: fields.show ?? taskStates(t)[i] } as Task;
+  return { ...t, words: own ? own.data : t.words, tasks: [asked] } as TryIt;
+}
 
 /** Ids written in `words:` that are parts a task can name: links, results, apps, settings rows. */
 export function screenItems(t: TryIt): string[] {
@@ -597,9 +687,15 @@ export const practiceSchema = z
   .object({
     try: tryItSchema.optional(),
     check: z.array(questionSchema).min(1).max(5).optional(),
+    /**
+     * "Try it on your own" (decision 010): one task of the same kind with another example, done
+     * without the steps ("Find the opening hours of a shop near you."). One or two short sentences,
+     * no links; the end page and the printed lesson show it. No tick, nothing stored.
+     */
+    own: text.optional(),
   })
   .strict()
-  .refine((p) => p.try || p.check, 'practice.yaml has neither try: nor check:');
+  .refine((p) => p.try || p.check || p.own, 'practice.yaml has none of try:, check: or own:');
 
 export type Practice = z.infer<typeof practiceSchema>;
 export type Task = z.infer<typeof taskSchema>;
