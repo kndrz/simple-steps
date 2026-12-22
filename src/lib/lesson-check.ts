@@ -1703,6 +1703,8 @@ function checkOwn(own: string, { text, goesOut, budget, add }: Pick<Checks, 'tex
  * Checked where it matters: the name of the part a task presses, bold in its ask; every bold name
  * of the end text (it hands over to the real step); and a key a later step teaches (**Add to
  * Chrome**, after reading the reviews), which the practice must not press ahead of its step.
+ * A bold name is the step's whole name: **vertėjas** where the step says **Google vertėjas** is
+ * another search; and the tasks press the parts in the order the step's text names them.
  */
 function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, add: Add) {
   const steps = lesson.steps;
@@ -1713,13 +1715,40 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
   const texts = (list: Lesson['steps']) => list.flatMap((s) => (s.kind === 'do' ? [s.text ?? '', s.tip ?? ''] : []));
   const words = texts(own).join('\n');
   const later = new Set(boldNames(texts(steps.slice(t.step - 1 + own.length))));
-  /** What a screen calls its rows and links, by id: the names a task presses. */
+  /** What a screen calls the parts a task presses, by id: rows, links, apps, the copy and paste words. */
   const namesOf = (screen: NonNullable<Practice['try']>) => {
     const names = new Map<string, string>();
     if (screen.screen === 'settings') for (const r of screen.words.pages.flatMap((p) => p.rows)) names.set(r.id, r.name);
     if (screen.screen === 'browser') for (const l of screen.words.pages.flatMap((p) => p.links)) names.set(l.id, l.text);
+    if (screen.screen === 'app-store' || screen.screen === 'phone-home') for (const a of screen.words.apps) names.set(a.id, a.name);
+    if (screen.screen === 'messages') {
+      if (screen.words.copy) names.set('copy', screen.words.copy);
+      if (screen.words.paste) names.set('paste', screen.words.paste);
+    }
     return names;
   };
+  /** The step's own names in bold, by their lower-case form. */
+  const stepBolds = new Map(boldNames(texts(own)).map((b) => [b.toLowerCase(), b]));
+  /** `part` stands in `whole` as whole words. */
+  const within = (whole: string, part: string) =>
+    new RegExp(`(?<![\\p{L}\\p{N}])${part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(whole);
+  /**
+   * A bold name that is a piece of one of the step's bold names, or holds one, without being it:
+   * **vertėjas** for the step's **Google vertėjas**. A web address is left out: the practice types
+   * **chatgpt.com**, the step's key says **Open chatgpt.com**.
+   */
+  const partOf = (name: string) => {
+    const key = name.toLowerCase();
+    if (stepBolds.has(key) || webAddresses(name).length || !/\p{L}/u.test(key)) return undefined;
+    return [...stepBolds].find(([k]) => /\p{L}/u.test(k) && (within(k, key) || within(key, k)))?.[1];
+  };
+  const notWhole = (where: string, name: string, theirs: string) =>
+    add(
+      'error',
+      'practice',
+      where,
+      `**${name}** is not what step ${t.step} names, **${theirs}**: the practice names it as the step does, word for word (docs/LESSONS.md#try-it)`,
+    );
   const odd = (where: string, name: string) =>
     add(
       'error',
@@ -1737,6 +1766,10 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
     ];
   });
   for (const { task, at, names } of asks) {
+    for (const bold of boldNames([task.ask])) {
+      const theirs = partOf(bold);
+      if (theirs) notWhole(at, bold, theirs);
+    }
     if (task.do !== 'tap') continue;
     const pressed = [task.target].flat().map((id) => names.get(id));
     for (const bold of boldNames([task.ask])) {
@@ -1752,7 +1785,39 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
       }
     }
   }
-  for (const name of boldNames([t.done.text])) if (!words.includes(name)) odd('practice › try › done', name);
+  for (const name of boldNames([t.done.text])) {
+    const theirs = partOf(name);
+    if (theirs) notWhole('practice › try › done', name, theirs);
+    else if (!words.includes(name)) odd('practice › try › done', name);
+  }
+  // The same order as the step: a part a task presses, found by its name in the step's text (not
+  // the tip: other cases, in their own order), comes after the parts the tasks before it pressed.
+  const said = own
+    .map((s) => (s.kind === 'do' ? s.text : ''))
+    .join('\n')
+    .toLowerCase();
+  const names = namesOf(t);
+  let before: { at: number; name: string } | undefined;
+  for (const [i, task] of t.tasks.entries()) {
+    if (task.do !== 'tap') continue;
+    const found = [task.target]
+      .flat()
+      .map((id) => names.get(id))
+      .filter((name): name is string => Boolean(name))
+      .map((name) => ({ name, at: said.indexOf(name.toLowerCase()) }))
+      .find((x) => x.at >= 0);
+    if (!found) continue;
+    if (before && found.at < before.at) {
+      add(
+        'error',
+        'practice',
+        `practice › try › task ${i + 1} › ask`,
+        `the practice presses **${found.name}** after **${before.name}**, but step ${t.step} names **${found.name}** first: the tasks follow the step's order (docs/LESSONS.md#try-it)`,
+      );
+      continue;
+    }
+    before = found;
+  }
 }
 
 /** Every word written on a look-alike screen, with where it is. */

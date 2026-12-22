@@ -851,7 +851,9 @@ fix (`I am comign`).
   off); lesson 20 practises its step 4, who made the extension (open it from the list, read its
   maker: the store's `details: true`), and never presses **Add to Chrome**, which step 6 teaches.
   A label in bold is the step's own word: where a step keeps the English screen label (**Settings**),
-  the practice's rows and asks use it too (`lessons:check`). On such a later step the line
+  the practice's rows and asks use it too, whole (the step searches **Google vertėjas**: the practice
+  types that, not **vertėjas**), and the tasks press the parts in the order the step's text names
+  them (`lessons:check`). On such a later step the line
   "Do this step in the … tab" follows the practice ([DESIGN.md](DESIGN.md#screens)).
 - **The end text hands over to the real task, as an order:** "Now do it for real: press
   **Open chatgpt.com**." Never as if it had happened already ("On your device the page now

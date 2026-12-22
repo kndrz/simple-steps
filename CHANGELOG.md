@@ -8,6 +8,11 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **Try it: a bold name is the step's whole name, in the step's order.** `lessons:check` now fails a
+  practice that names in bold a piece of what its step names (lesson 20 in Lithuanian typed
+  **vertėjas** where the step searches **Google vertėjas**; it now types that), and one whose tasks
+  press the parts in another order than the step's text names them. A web address stays exempt:
+  the practice types **chatgpt.com**, the step's key says **Open chatgpt.com**.
 - **A Practise page and a quick look back (decision 010).** `/practice/` lists every lesson with a
   Try it or questions, level by level in the walking order: its name, "Try it" (the step that holds
   it) and "Check yourself". Static, in the sitemap, linked from the row on top of the lists and from

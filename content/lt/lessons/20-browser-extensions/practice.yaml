@@ -37,12 +37,12 @@ try:
         hint: Tai laukelis su didinamuoju stiklu.
     - do: type
       target: search-box
-      ask: Parašykite **vertėjas**, tada paspauskite „Enter“.
-      accept: [vertėjas, vertimas, vertėjai, google vertėjas, translate]
+      ask: Parašykite **Google vertėjas**, tada paspauskite „Enter“.
+      accept: [google vertėjas, vertėjas, vertimas, vertėjai, translate]
       feedback:
         right: Atsiranda trys vertėjai. Jie panašūs.
-        again: Laukelyje po ekranu parašykite žodį **vertėjas**, tada paspauskite „Enter“.
-        hint: Parašykite vertėjas. Smulkios rašybos klaidos nesvarbu.
+        again: Laukelyje po ekranu parašykite **Google vertėjas**, tada paspauskite „Enter“.
+        hint: Parašykite Google vertėjas. Smulkios rašybos klaidos nesvarbu.
     - do: tap
       target: real
       show: results
