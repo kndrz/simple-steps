@@ -613,6 +613,9 @@ forks should read **Changed** and **Removed** before pulling).
   `docs/review/duo-first-win-2026-12-20.webp`.
 
 ### Changed
+- **The checks on GitHub run side by side.** Four jobs share the browser tests and one runs the rest
+  (`npm run gate:rest`), so a pull request waits about 15 minutes, not 40. The same checks as
+  `npm run gate`, and the same **Gate** check at the end. Forks: nothing to do.
 - **Look and feel, round 5.** On a laptop the quick look back stands under the giant key on home,
   the promises beside the title (it pushed them to a row of their own). The Practise page shows each
   level as a plain sheet like home's, a thin line between lessons and the two links side by side,
