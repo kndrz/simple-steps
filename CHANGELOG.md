@@ -874,6 +874,10 @@ forks should read **Changed** and **Removed** before pulling).
   download says so), an end that comes while a tick of it is taken away is not stored, and the
   site's next end, once every task is ticked again, makes it hold again (`planMerge`). Deploy
   `server/` with the site; rows kept before stay until the next sync of their lesson.
+- **The live catalog check counts lessons only.** `deploy.yml` counted the topic list
+  (`/lessons/topics/`) as a lesson, and the README test took either count; now the check reads only
+  lesson addresses (an id starts with its number) and the test wants the count of this build
+  (the larger one with `features.emailCodeLogin`).
 - **Progress you can trust (outside review 2026-12-20, findings 1, 3, 4, 7, 12, 14).**
   - **Two tabs** (BLOCKER): a tick in an older tab erased what a newer tab saved, and after "Delete
     my progress" in another tab it brought the deleted history back. Every change now reads the

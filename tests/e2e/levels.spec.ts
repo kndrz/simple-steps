@@ -6,7 +6,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
-import { builtPages, finishGuide, guide, guideUrl, root, t } from './helpers';
+import { builtPages, config, finishGuide, guide, guideUrl, root, t } from './helpers';
 
 const pages = builtPages();
 /** Ids of the levels that have a page, in the order of the ladder (as /levels/ lists them). */
@@ -47,13 +47,17 @@ test('lessons list: level by level, the guide first, each level leads to its own
  * switches this build has); deploy.yml then checks that the live catalog lists the same lessons as
  * the build, each page answering.
  */
-test('the catalog lists as many lessons as the README says', async ({ page }) => {
+test('the catalog lists as many lessons as the README says for this build', async ({ page }) => {
   const readme = readFileSync('README.md', 'utf8');
-  const said = [...readme.matchAll(/\b(\d+) (?:lessons are on the site|where saving progress is switched on)\b/g)].map((m) => Number(m[1]));
-  test.skip(said.length === 0, 'this README gives no count');
+  // "25 lessons are on the site, 26 where saving progress is switched on": the second count with the
+  // email code login (the switch the lesson about saving progress needs), the first without it.
+  const plain = readme.match(/\b(\d+) lessons are on the site\b/)?.[1];
+  const withLogin = readme.match(/\b(\d+) where saving progress is switched on\b/)?.[1];
+  test.skip(plain === undefined, 'this README gives no count');
+  const said = Number(config.features.emailCodeLogin ? (withLogin ?? plain) : plain);
   await page.goto('lessons/');
   const listed = new Set(await cardIds(page));
-  expect(said, `the README says ${said.join(' or ')}, the catalog lists ${listed.size}`).toContain(listed.size);
+  expect(listed.size, `the README says ${said}, the catalog lists ${listed.size}`).toBe(said);
 });
 
 test('lists by level and by topic hold the same lessons; each card names what its list does not', async ({ page }) => {

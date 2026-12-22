@@ -152,7 +152,9 @@ jobs:
           page=site/lessons/index.html
           canonical=$(grep -o '<link rel="canonical" href="[^"]*"' "$page" | head -n 1 | sed 's/.*href="//; s/"$//')
           origin=$(printf '%s' "$canonical" | sed -E 's#^(https?://[^/]+).*#\1#')
-          lessons() { grep -o 'href="[^"]*/lessons/[a-z0-9-]*/"' | sed 's/^href="//; s/"$//' | sort -u; }
+          # A lesson's address: its id starts with its number (src/lib/schema.ts), so the topic list
+          # (/lessons/topics/) and other pages under /lessons/ are not counted.
+          lessons() { grep -o 'href="[^"]*/lessons/[0-9][a-z0-9-]*/"' | sed 's/^href="//; s/"$//' | sort -u; }
           built=$(lessons < "$page")
           live=""
           for try in $(seq 1 20); do
