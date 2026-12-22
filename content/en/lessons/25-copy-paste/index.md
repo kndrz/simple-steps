@@ -41,7 +41,7 @@ steps:
     kind: do
     away: true
     text: |
-      Now for real, all on one device. Open a message someone sent you. Hold your finger on it until a menu opens, then choose **Copy** (or the two small sheets).
+      Now for real, all on one device. Open a message someone sent you. Hold your finger on it until a menu opens, then choose **Copy**, or the two small sheets.
 
       On a computer, select the text with the mouse and press Ctrl and C (Mac: Cmd and C).
     image:

@@ -40,7 +40,7 @@ steps:
     kind: do
     away: true
     text: |
-      Dabar tikrai, viską viename įrenginyje. Atidarykite žinutę, kurią jums kas nors atsiuntė. Palaikykite ant jos pirštą, kol atsiras meniu, ir pasirinkite **Kopijuoti** (ar du lapelius).
+      Dabar tikrai, viską viename įrenginyje. Atidarykite žinutę, kurią jums kas nors atsiuntė. Palaikykite ant jos pirštą, kol atsiras meniu, ir pasirinkite **Kopijuoti** arba du lapelius.
 
       Kompiuteryje pažymėkite tekstą pele ir paspauskite „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
     image:
