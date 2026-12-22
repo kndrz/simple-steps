@@ -35,12 +35,16 @@ export default async function capture(cap: Capture) {
     await page.waitForTimeout(1000);
     // The field for the email address (ring) and, under it, the link for making a new account (arrow).
     const create = page.locator('#signup, a[href*="signup"], span[role="button"]').filter({ visible: true }).first();
+    // The other way in on the same page, Continue with Google, ringed too, so the phone's crop keeps
+    // it (outside review of clarity round 4: the crop cut it off while the text named it).
+    const google = page.getByRole('button', { name: /Google/ }).filter({ visible: true }).first();
     await cap.shot(
       page,
       '2',
       [
         { target: email, pad: 10 },
         { target: create, ring: false, arrow: 'right', pad: 0, fit: true },
+        ...((await google.count()) ? [{ target: google, pad: 6 }] : []),
       ],
       { thirdParty: microsoft, scroll: false },
     );

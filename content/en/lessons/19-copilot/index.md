@@ -103,9 +103,9 @@ steps:
       On Microsoft's page **Sign in**: no account? Press **Create one!** Use Gmail? Lower down, press **Continue with Google**. Else type your personal email address and press **Next**.
     image:
       src: third-party/en/19-copilot/2.webp
-      alt: Microsoft's page Sign in. The field for an email address is circled. Under it, an arrow points at the link Create one!
-      marked: [Create one!]
-      unmarked: {Sign in: earlier, Next: shown, Continue with Google: shown}
+      alt: Microsoft's page Sign in. The field for an email address is circled; under it, an arrow points at the link Create one! At the bottom, the button Continue with Google is circled.
+      marked: [Create one!, Continue with Google]
+      unmarked: {Sign in: earlier, Next: shown}
       credit: Microsoft is a trademark of the Microsoft group of companies.
     tip: 'Without signing in, Copilot can answer simple questions, but nothing is saved. No email address yet? The lesson “Create an email address” makes one; then come back here. An offer to pay for a bigger plan? You do not need it. Close that offer.'
   - title: Ask your first question

@@ -105,9 +105,9 @@ steps:
       „Microsoft“ puslapyje **Prisijungti**: nėra paskyros? **Susikurkite!** Turite „Gmail“? Žemiau spauskite **Tęsti naudojant Google**. Kitaip įrašykite savo el. paštą ir paspauskite **Tolyn**.
     image:
       src: third-party/lt/19-copilot/2.webp
-      alt: „Microsoft“ puslapis „Prisijungti“. Apibrėžtas laukelis el. pašto adresui. Po juo rodyklė rodo į nuorodą „Susikurkite!“.
-      marked: [Susikurkite!]
-      unmarked: {Sign in: earlier, Prisijungti: shown, Tolyn: shown, Tęsti naudojant Google: shown}
+      alt: „Microsoft“ puslapis „Prisijungti“. Apibrėžtas laukelis el. pašto adresui, po juo rodyklė rodo į nuorodą „Susikurkite!“. Apačioje apibrėžtas mygtukas „Tęsti naudojant Google“.
+      marked: [Susikurkite!, Tęsti naudojant Google]
+      unmarked: {Sign in: earlier, Prisijungti: shown, Tolyn: shown}
       credit: Microsoft yra „Microsoft“ įmonių grupės prekių ženklas.
     tip: 'Neprisijungus „Copilot“ gali atsakyti į paprastus klausimus, bet niekas neišsaugoma. Dar neturite el. pašto adreso? Jį susikursite pamokoje „Susikurkite el. pašto dėžutę“, tada grįžkite čia. Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.'
   - title: Užduokite pirmąjį klausimą
