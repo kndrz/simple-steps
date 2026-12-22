@@ -1,5 +1,7 @@
 # Runs the gate on pull requests and on main; on main it then publishes the site (deploy.yml). Keep minutes low
-# (one job, newer runs cancel older ones on the same branch).
+# (newer runs cancel older ones on the same branch).
+# The browser tests take most of the time (39 of 44 minutes on 2026-12-22), so four jobs share them, and
+# one job runs the rest. The last one, Gate, is the check a pull request needs: green only when all are.
 # Every npm/node command runs inside the project's pinned image (Containerfile, through scripts/in-container.sh),
 # the same one contributors use, so CI and a laptop test with the same Node, browsers and dependencies.
 # Actions are pinned to full commit SHAs (tag in the comment).
@@ -19,12 +21,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  gate:
-    name: Gate (typecheck, tests, build, a11y, fork test, backend)
+  rest:
+    name: Everything but the browser tests
     runs-on: ubuntu-latest
-    # The a11y step walks every built page; steps per device (lessons 9, 10, 22) took the site from about
-    # 1070 to 1675 pages and the gate past 25 min. A cap still stops a hung run.
-    timeout-minutes: 45
+    timeout-minutes: 20 # a cap for a hung run; it takes about 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,10 +47,50 @@ jobs:
       - name: Translation stamps after a squash merge
         if: github.event_name == 'pull_request'
         run: scripts/in-container.sh npm run i18n:status -- --strict --history HEAD^1
-      - name: npm run gate (in the dev image)
-        run: scripts/in-container.sh npm run gate
+      - name: npm run gate:rest (in the dev image)
+        run: scripts/in-container.sh npm run gate:rest
         env:
           CI: 'true'
+
+  browser:
+    name: Browser tests ${{ matrix.part }} of 4
+    runs-on: ubuntu-latest
+    timeout-minutes: 30 # a cap for a hung run; a slow runner takes about 15
+    strategy:
+      fail-fast: false # one run names every failing test
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The same image as above: base pinned by digest; dependencies from package-lock.json without install scripts (supply chain).
+      # Built fresh each run: no shared layer cache, so nothing from another branch can leak into it.
+      - name: Build the dev image (Containerfile)
+        run: scripts/in-container.sh node --version
+      - name: Build the site
+        run: scripts/in-container.sh npm run build:test
+        env:
+          CI: 'true'
+      - name: Browser tests (npm run a11y, this job's part)
+        run: scripts/in-container.sh npm run a11y -- "--shard=$PART/4"
+        env:
+          CI: 'true'
+          PART: ${{ matrix.part }}
+
+  gate:
+    name: Gate (typecheck, tests, build, a11y, fork test, backend)
+    needs: [rest, browser]
+    # always(): a skipped job would count as a pass for the branch rule.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job above is green
+        run: test "$REST" = success && test "$BROWSER" = success
+        env:
+          REST: ${{ needs.rest.result }}
+          BROWSER: ${{ needs.browser.result }}
 
   deploy:
     name: Deploy
