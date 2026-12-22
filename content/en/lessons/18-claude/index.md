@@ -91,11 +91,11 @@ steps:
     kind: do
     away: notice
     text: |
-      A field to ask in, not this page? Press **I did it, next**.
+      A chat box, not this page? Press **I did it, next**.
 
       Type your email (1), press **Continue with email** (2). Open your email and press the link in Claude's message. Opened on another device? The link shows a code: type it here.
 
-      Then your own mobile number, the code sent by text, and **Verify code**.
+      Then your own mobile number, the SMS code, and **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
       alt: The Claude sign-in page. 1 marks the field for an email address, 2 the dark button under it. The Google button above them is not marked.
@@ -122,7 +122,7 @@ steps:
     text: |
       In the text field, press the button with sound waves and speak. Claude answers aloud. To stop in the browser, press **Stop**.
 
-      The first time, your browser or phone asks to use the microphone. Allow it.
+      The first time, your browser or phone asks to use the microphone. Allow it. No microphone? Press **I did it, next**.
     image:
       src: media/shared/claude/voice.svg
       alt: The Claude page. In the lower right corner of the text field, the button with sound waves is circled.
@@ -132,7 +132,7 @@ steps:
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus sign (**+**) (1), then **Add files or photos** (2). Pick the photo.
+      Press the plus sign (**+**) (1), then **Add files or photos** (2). Pick the photo. No photo on this device? Press **I did it, next**.
 
       Write your question and press the button with the arrow. For example:
 
@@ -156,7 +156,7 @@ steps:
   - title: Use a temporary chat for private matters
     kind: do
     text: |
-      Press the plus sign at the top of the menu (1); on a phone, open the menu first. Then press the ghost sign (2) at the top right. A black border and **Incognito chat** (3) appear.
+      On a phone, open the menu first. Press the plus sign at the top of the menu (1). Then press the ghost sign (2) at the top right. A black border and **Incognito chat** (3) appear. Ask as usual.
 
       To finish, press the **x** (4): the chat is gone.
     image:

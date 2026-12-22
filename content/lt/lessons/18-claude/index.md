@@ -128,7 +128,7 @@ steps:
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliuso ženklą (**+**) (1), tada failų pridėjimą (**Add files or photos**) (2). Pasirinkite nuotrauką.
+      Paspauskite pliuso ženklą (**+**) (1), tada failų pridėjimą (**Add files or photos**) (2). Pasirinkite nuotrauką. Įrenginyje nuotraukų nėra? Spauskite **Padariau, toliau**.
 
       Parašykite klausimą ir paspauskite mygtuką su rodykle. Pavyzdžiui:
 
@@ -152,7 +152,7 @@ steps:
   - title: Asmeniškiems dalykams – laikinas pokalbis
     kind: do
     text: |
-      Meniu viršuje paspauskite pliuso ženklą (1); telefone meniu pirma atverkite. Tada viršuje dešinėje paspauskite vaiduoklio ženklą (2): atsiras juodas rėmelis ir užrašas **Incognito chat** (3).
+      Telefone pirma atverkite meniu. Meniu viršuje paspauskite pliuso ženklą (1). Tada viršuje dešinėje paspauskite vaiduoklio ženklą (2): atsiras juodas rėmelis ir užrašas **Incognito chat** (3). Klauskite kaip įprastai.
 
       Baigę paspauskite **x** (4): pokalbis dings.
     image:
