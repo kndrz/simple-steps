@@ -7,7 +7,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 24-take-photo
 status: published
-translatedFrom: {lang: lt, source: "27eb683f2d68", practice: "663ba7cb0f9b"}
+translatedFrom: {lang: lt, source: "89ba99db72fe", practice: "663ba7cb0f9b"}
 order: 24
 group: device
 title: Take a photo and send it
@@ -37,7 +37,7 @@ steps:
     text: |
       Try it right away, on a copy of a messages app.
 
-      The next steps do the same on your own phone.
+      Then the next steps, on your own phone: first the camera, then a chat.
   - title: Open the camera
     kind: do
     away: true

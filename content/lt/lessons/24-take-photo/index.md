@@ -36,7 +36,7 @@ steps:
     text: |
       Išbandykite iš karto, žinučių programėlės kopijoje.
 
-      Kiti žingsniai – tas pats jūsų telefone.
+      Toliau – kiti žingsniai jūsų telefone: pirma kamera, tada pokalbis.
   - title: Atsidarykite kamerą
     kind: do
     away: true
