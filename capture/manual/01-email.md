@@ -9,6 +9,11 @@ drawings, the same in every language: `public/media/shared/email/phone-code.svg`
 **Optional:** a person can replace a drawing with a real screenshot, once per language. The list
 below says what each one must show. Even without screenshots, do the check under "Words".
 
+**Still to redo: step 5's picture.** `capture/01-email.ts` takes it after typing the address, so it
+rings a field already filled in. It should show the page before that, with the ring on **Create your
+own Gmail address** (lt **Sukurti savo „Gmail“ adresą**): take the shot before `fill`, run `npm run
+capture` and `npm run marks`, then set step 5's `marked:`/`unmarked:` to match (round 4 outside review).
+
 ## Rules
 
 The rules for every picture: [README.md](README.md). For this lesson also:
@@ -22,7 +27,7 @@ The rules for every picture: [README.md](README.md). For this lesson also:
 | File (in `public/third-party/<lang>/01-email/`) | Screen | Mark | Cover |
 |---|---|---|---|
 | `7.webp` | "Enter the code" from the text message (after the page that asks for the phone number) | the code field (number 2) and Next (ring), as the drawing has them | the code, the phone number |
-| `7-qr.webp` (optional) | the QR code page on a computer | the QR code (ring) | the phone number |
+| `7-qr.webp` (optional) | the QR code page on a computer (the drawing shows it beside the code, number 3) | the QR code (number 3) | the phone number |
 | `8.webp` | "Privacy and Terms", scrolled to the end | the "I agree" button (arrow) | nothing |
 
 ## Words
@@ -39,7 +44,8 @@ number and text a code, show a QR code on a computer to scan with the phone (the
 text from the phone, at the usual rate), or check the phone itself when the account is made on a
 phone ("QR code or device check verification: This option is available only for phones and
 tablets"; "Follow the instructions on your screen"). It names none of the buttons, so step 7 names
-only **Next** (lt: **Kitas**), the button of the pages before. Note per device which check Google
+only **Next** (lt: **Kitas**), the button of the pages before. Step 7 says in sight that the code comes by SMS and that the
+QR code is scanned by pointing the phone's camera at it (round 4 outside review). Note per device which check Google
 showed and its words, and whether a QR code ever shows on the phone the account is made on.
 Step 1 names the way past a list of accounts and an open mailbox in sight (round 3 review): the
 account list's line in plain words ("choose to use another account"), the round picture's menu
