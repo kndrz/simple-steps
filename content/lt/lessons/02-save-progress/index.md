@@ -72,7 +72,7 @@ steps:
     kind: do
     away: true
     text: |
-      Atsidarykite savo el. paštą. Raskite naujausią laišką nuo „{{site.name}}“.
+      Atsidarykite savo el. paštą. Raskite naujausią laišką nuo „{{site.name}}“. Nėra? Pažiūrėkite aplanke „Šlamštas“.
 
       Laiške yra 6 skaičiai – tai jūsų kodas. Jis galioja tik kelias minutes ir tik vieną kartą.
     image:
@@ -102,7 +102,7 @@ steps:
       src: media/lt/02-save-progress/6.webp
       alt: Puslapis „Įveskite kodą iš laiško“. Laukelyje įrašyti 6 skaičiai. Rodyklė rodo į mygtuką „Tikrinti kodą“.
       marked: [Kodas iš laiško (6 skaičiai), Tikrinti kodą]
-    tip: Laiško vis nėra? Pažiūrėkite el. pašto aplanke „Šlamštas“ arba paspauskite **Atsiųsti naują kodą**.
+    tip: Laiško vis nėra? Paspauskite **Atsiųsti naują kodą**.
   - title: Tęskite kitame įrenginyje
     kind: read
     text: |

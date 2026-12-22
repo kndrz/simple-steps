@@ -74,7 +74,7 @@ steps:
     kind: do
     away: true
     text: |
-      Open your email. Find the newest message from “{{site.name}}”.
+      Open your email. Find the newest message from “{{site.name}}”. Not there? Look in the “Spam” folder.
 
       The message has 6 numbers: that is your code. It works for a few minutes only, and only once.
     image:
@@ -104,7 +104,7 @@ steps:
       src: media/en/02-save-progress/6.webp
       alt: The page “Type the code from the email”. 6 numbers are typed in the field. An arrow points at the button “Check the code”.
       marked: [The code from the email (6 numbers), Check the code]
-    tip: Still no email? Look in the “Spam” folder of your email, or press **Send a new code**.
+    tip: Still no email? Press **Send a new code**.
   - title: Continue on another device
     kind: read
     text: |
