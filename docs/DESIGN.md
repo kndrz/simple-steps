@@ -118,6 +118,14 @@ One family, weights 400 / 600 / 750 / 800. Sizes are in `rem`, and `1rem` is 20p
 | `--t-h1` | 34 to 48px | page and step titles (a step's title beside its picture on a wide screen: 36px) |
 | `--t-hero` | 40 to 66px | home headline |
 
+With the text twice as big on a phone (a column under 12rem) titles come close to the text's own
+size, as an app's titles do at its largest text sizes: a page's title takes `--t-h3`, a section's
+or a card's `--t-read`, an intro line `--t-body`; under 9rem (a 320px phone) the title `--t-read`
+and a section's or a card's name the text's size in bold (a step's head keeps its own fitting). At 768 to 1024px the lists of
+lessons and home's levels stand in one column there (a container query on `main`, 34rem): in two,
+"Kompiuter|is,", "Pažengusi|ems" and "Nufotografuo|kite" broke inside (look round 5,
+`tests/e2e/look.spec.ts`). Cards and sheets keep a slim edge then (`--s-2` at the sides).
+
 Line height 1.55 for text, 1.15 for titles; lesson text is at most about 60 characters wide
 (`--measure`). No capitals-only labels, no italics for meaning, no words of ours written into a
 picture (lesson pictures are screenshots per language, made by `npm run capture`, or drawings that
@@ -250,7 +258,9 @@ word next to them is the name.
   after the text and the warning, closed on every visit: a plain key with a lifebuoy and a small
   arrow that names what is inside, "Help: tabs and tip" (`player.extra.*`, the parts joined the
   language's own way), and stays down while open. Inside: both ways between the tabs in full,
-  "If you opened another app: …", "Show me how to switch tabs" and the tip. One level only: "Show
+  "Show me how to switch tabs" and the tip. "If you opened another app: …" stands in sight after
+  the step's words and its warning (look round 5, the outside review of clarity round 4: folded, a
+  learner already in the mail app had no way back on view; decision 008's "watch" item). One level only: "Show
   me how" opens a sheet over the step, never a second fold. It opens without JavaScript and by
   keyboard, and nothing leaves the page (`tests/e2e/step-extra.spec.ts`). About half of a step's
   words were lines the site adds: lesson 1 step 7 on a 390px phone went from 115 visible words
@@ -343,9 +353,11 @@ word next to them is the name.
   tabs" in Chrome) and come back from an app by "the browser", never Safari; Samsung Internet gets
   its own **Show me how** with the square at the bottom. Their "Show me how" has no drawing (lesson
   0's show the device's usual browser) and no numbers. A lesson for computers only says the
-  computer's words on every screen. A step that
-  involves another app says what to do first; in its "Help" fold, "**If you opened another app:**"
-  the app switcher, then the browser. Which steps get a line is found from the steps' data
+  computer's words on every screen; read on a phone they start "on the computer," ("**Back to
+  this lesson:** on the computer, press its tab at the top of the window.", `wayBack.onComputer`,
+  shown by `src/scripts/open-link.ts`; look round 5). A step that
+  involves another app says what to do first, then, after its words and in sight, "**If you opened
+  another app:**" the app switcher, then the browser. Which steps get a line is found from the steps' data
   (`src/lib/come-back.ts`, [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). Under the Open
   key the line is one way, "**Back to this lesson:** …". The site's line ends with a plain link
   (the Open key's arrow out of a box), "Tab gone? Open Google again", running on after its words
@@ -556,7 +568,10 @@ it is for: "Start here" is on the first screen at every phone size in every lang
 My progress. On a phone they share one row under the name, icon above the word, so the header
 takes two rows at 360px in every language (a test), compact like an app's top bar: the name's row
 48px, the tabs right under it, the page 20px under them, at most 140px in all (172px before
-round 2; `tests/e2e/look.spec.ts`). **My progress** (`/progress/`): right under the title, the
+round 2; `tests/e2e/look.spec.ts`). The tabs follow the header's room in rem (a container query,
+25rem), not the screen's width: with the text twice as big on a tablet or a small laptop (768 to
+1024px) they are the phone's row of three too; the menu broke two and one there (look round 5).
+**My progress** (`/progress/`): right under the title, the
 key "Continue where you stopped" and under it the lesson and the step, as on home (the lesson changed
 last; on the first screen of every phone, a test). Under them, when one is due, the quick look back's
 one plain link (below, after "Check yourself"). Then the lessons in three lists: started (the
@@ -735,7 +750,11 @@ account** and lesson 4's answers were under the keys; `src/scripts/try-it.ts`, a
   until the page scrolls or the focus comes into the practice, so a finger meant for one never
   lands on Next. What the task asks to press always shows whole above them (only with the
   come-back card open over it may it wait unseen, until **Got it**). **Show me a hint** under
-  answers placed above the screen moves down whole, just below the keys.
+  answers placed above the screen moves down whole, just below the keys. The same after every
+  press (look round 5: once a press grew the screen, a drawn row or **Show me a hint** stood half
+  under the keys): the hint key's row moves down whole and the parts under the keys wait unseen
+  until the page scrolls (`tests/e2e/refit.spec.ts`, every Try it task by task at 320, 360 and
+  412px).
 - **The first task, as the step opens**: still nothing scrolled, on every phone from the first
   iPhone SE (320 × 568) up. When it does not fit, the head gives way as on a short phone ("Step 2
   of 7" left to the stones, a smaller title) and the question with its answers closes up, then the
@@ -766,9 +785,11 @@ browsers, one column; `tests/e2e/look.spec.ts`).
 **Practise** (`/practice/`, [decision 010](decisions/DECISIONS.md#010-the-teaching-loop-not-the-retention-game)):
 every lesson that has a Try it or questions, level by level in the walking order, right under the
 title (no intro line: `practicePage.intro` is only the page's description). Each level is a
-plain sheet with the lesson's name and two plain links under it, "Try it" (`pointer`, the step that
+plain sheet like home's (thin line, no edge), a row per lesson with a thin line between rows: the
+lesson's name, and right under it two plain links side by side, "Try it" (`pointer`, the step that
 holds it; a lesson with steps per device asks for the device there) and "Check yourself"
-(`list-checks`). Nothing is locked, numbered or marked done, and there is no amber key: it is a door
+(`list-checks`). Two sheets stand side by side where 24rem each fits (a laptop; look round 5: one
+long column left half the screen empty, `tests/e2e/look.spec.ts`). Nothing is locked, numbered or marked done, and there is no amber key: it is a door
 to each practice, not a list to finish. A static page that works without JavaScript, in the
 sitemap; a lesson whose switch is off is left out, as in the lists. Reached from the row on top of
 the lists ("Practise") and from My progress ("Practise what you learned", a plain key under the
@@ -781,7 +802,10 @@ one Duolingo idea with evidence for older adults too, without a streak. A day af
 reached the end of a lesson, a week after the first look back and a month after the second, one
 plain link with one line offers that lesson's questions again: "A 1-minute look back: Send an
 email" (`rotate-ccw-clock`). It shows only while the learner is here anyway: on home under the
-giant key's line, on My progress under "Continue where you stopped", on top of the Practise page.
+giant key's line (on a laptop in the key's column, close under the key's line, whole on a 1280 ×
+800 first screen, the promises beside the title: look round 5, it stood beside the key and pushed
+them to a row of their own), on My progress under "Continue
+where you stopped", on top of the Practise page.
 One lesson at a time: a Stay-safe lesson first, then the one that has waited longest. It opens the
 lesson's Check yourself as it always is (no score, the answers in their mixed order), with the way
 back first under the questions ("Back to home", "Back to My progress", "Back to Practise").
@@ -1314,6 +1338,61 @@ Decided in this round (taste calls, sources):
   The words keep the size the reader chose.
 - With the text twice as big a step's head may drop "Step 3 of 8" and shrink its stones and title
   so the one thing to press (the Open key) is on the first screen; the stones still say where you are.
+
+**Look-and-feel round 5 (2026-12-22):** round 4 had no outside review yet, so its 9s were
+not carried over. Its fixes were checked on the built site of `main` first (the warning above Back /
+Next at 1366 × 768, Try it on a laptop with no empty band, the Open key with the text twice as big
+on a laptop, the cut line between two rows: all held). Then the same shots as round 4, plus the new
+Practise page, the quick look back and the start question, were scored the way an outside reviewer
+would: one control half hidden caps a page at 8. Each fix has a check that fails on the build before it.
+
+| Page | Outside, round 3 | Before | After | What changed |
+|---|---|---|---|---|
+| Home | 9 | 8.5 | 9 | on a laptop with a look back due, its link stood beside the giant key and pushed the promises to a row of their own: it stands under the key, in its column; with the text twice as big on a phone "Kompiuter\|is," broke in the title: titles come close to the text's size there |
+| "Where do I start?" | 9 | 9 | 9 | nothing to fix |
+| The start question (new) | – | 9 | 9 | nothing to fix |
+| A level's page, the lists | 9 | 8.5 | 9 | with the text twice as big at 320px a card's own sides took 96 of 280px ("Pradėkit\|e"): slim sides; at 768 to 1024px two columns broke "Nufotografuo\|kite", "Pažengusi\|ems" and the menu stood two and one: one column, the phone's row of three tabs |
+| A lesson's first page | 9 | 9 | 9 | nothing to fix |
+| A step with the Open key | 8 | 8.5 | 9 | a lesson for computers read on a phone (20.3, 21.2) said "press its tab at the top of the window" as if to the phone: "on the computer," leads it |
+| A step in the opened tab, the come-back card | 8 | 8.5 | 9 | "If you opened another app" (18.2, 19.2) waited in the Help fold, out of sight for a learner already in the mail app: it stands in sight after the step's words |
+| Try it | 7 | 8 | 9 | on a phone a press grew the screen and a drawn row or **Show me a hint** stood half under Back / Next (9 of 18 pages and sizes sampled): the key's row moves down whole and the parts under the keys wait unseen until the page scrolls; checked for every Try it in every language, task by task at 320, 360 and 412px, and its first target with the window 24 or 44px taller or lower |
+| Check yourself | 9 | 9 | 9 | nothing to fix |
+| End of a lesson | 9 | 9 | 9 | nothing to fix |
+| My progress, the card, saving with a code | 8.5 | 9 | 9 | nothing to fix (the look back's link under "Continue where you stopped" checked) |
+| Practise (new) | – | 7 | 9 | one 42rem column of panels left half a laptop empty and a lesson's links stood as far from its name as from the next one: each level a sheet like home's, a row per lesson with a thin line, its links right under its name, two sheets side by side on a laptop |
+| Stuck? sheet, footer | 9 | 9 | 9 | nothing to fix |
+| Legal pages | 9 | 9 | 9 | nothing to fix |
+| Not found | 9 | 9 | 9 | nothing to fix |
+
+<img src="review/look-r5-overview.webp" alt="Before with a grey frame, after with an amber one. Home on a laptop with a look back due: before the link stands beside the giant key and the three promises drop below, after the link is under the key and the promises stand beside the title. The Practise page on a laptop: before one long column with the right half empty, after two sheets side by side with a thin line between lessons. A Try it on a 412 pixel phone after a press: before Show me a hint is cut in two by Back and Next, after it waits whole under them. A step for computers read on a phone: after its way back starts with kompiuteryje, on the computer. Home's title with the text twice as big at 320 pixels: before Kompiuter and is stand on two lines, after every word is whole. The menu with the text twice as big at 768 pixels: before two tabs and one under them, after the phone's row of three." width="800">
+
+Per page group, before and after: [home and Practise](review/look-r5-home-practise.webp) (the look
+back on a laptop, the Practise sheets), [steps and Try it](review/look-r5-steps.webp) (a press
+in Try it on a phone, the app line in sight, "on the computer,"), [text twice as big](review/look-r5-big-text.webp)
+(the lists' slim sides and titles at 320px, one column and the menu at 768px).
+
+Decided in this round (taste calls, sources):
+- "If you opened another app" in sight after the step's words, not in the Help fold (decision
+  008's "watch" item): a fold is for what only some readers need, not for the way back a reader
+  already in another app needs to finish the step ([GOV.UK details](https://design-system.service.gov.uk/components/details),
+  [NN/g progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/): what the
+  first display shows tells the reader it matters).
+- A lesson for computers read on a phone keeps the computer's words, led by "on the computer,":
+  the steps are written for one device, and the line names it rather than giving a phone's way
+  that the lesson does not teach ([Microsoft Style Guide, procedures](https://learn.microsoft.com/style-guide/checklists/procedures-and-instructions-checklist):
+  write for the primary input, the other in a sentence of its own).
+- Practise: rows in a sheet per level, not a card per lesson: a list is quicker to scan for one
+  lesson, the sheet groups a level ([NN/g cards](https://www.nngroup.com/articles/cards-component/),
+  [NN/g card view vs list view](https://www.nngroup.com/videos/card-view-vs-list-view/)).
+- The quick look back under the giant key, as a plain link: one main action, the second one with
+  it but quieter ([GOV.UK button](https://design-system.service.gov.uk/components/button/),
+  [Scottish Government button groups](https://designsystem.gov.scot/components/button)).
+- With the text twice as big on a phone titles come close to the text's size rather than breaking
+  their words, as an app's titles do at its largest sizes
+  ([Apple HIG Typography](https://developer.apple.com/design/human-interface-guidelines/typography)).
+  Nothing of Try it half under Back / Next is no taste call: a key half hidden under a bar that
+  stays put is what [WCAG 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)
+  and [F110](https://www.w3.org/WAI/WCAG22/Techniques/failures/F110.html) are about.
 
 ## Library candidates (reusable patterns from this project)
 
