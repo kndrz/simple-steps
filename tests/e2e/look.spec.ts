@@ -579,3 +579,34 @@ test('Try it on a laptop: the practice screen right under its task, no room made
   }
   expect(wrong).toEqual([]);
 });
+/**
+ * A step's careful line on a laptop (look round 4, the outside review of round 3): it follows the
+ * step's words at once, before "Explain it simply" and the Help fold, so it is on the first screen
+ * and never stands half under Back / Next (lessons 3 and 21 had it cut there).
+ */
+test("a laptop: a step's warning whole above Back / Next", async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const steps = builtPages()
+    .filter((p) => /lessons\/[^/]+\/(?:[^/]+\/)?\d+\/$/.test(p))
+    .filter((p) => readFileSync(`dist/${p}index.html`, 'utf8').includes('note-warning"'));
+  test.skip(!steps.length, 'no step with a warning');
+  test.setTimeout(60_000 + steps.length * 2 * 3_000);
+  const wrong: string[] = [];
+  for (const size of [LAPTOP, { width: 1366, height: 768 }]) {
+    await page.setViewportSize(size);
+    for (const path of steps) {
+      await page.goto(path);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      });
+      const where = await page.evaluate(() => {
+        const note = document.querySelector('.player-body > .note-warning')!.getBoundingClientRect();
+        const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
+        return note.bottom <= keys + 0.5 ? '' : `at ${Math.round(note.top)}-${Math.round(note.bottom)} (keys at ${Math.round(keys)})`;
+      });
+      if (where) wrong.push(`/${path} at ${size.width} × ${size.height}: ${where}`);
+    }
+  }
+  expect(wrong).toEqual([]);
+});
