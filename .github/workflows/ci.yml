@@ -42,6 +42,11 @@ jobs:
         with:
           path: .cache/bin
           key: sync-tools-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('server/binaries.json') }}
+      # main keeps one squashed commit per pull request, so a translation stamp may only name a version main
+      # has, or the text as it is now. HEAD^1 of the checked-out merge commit is main.
+      - name: Translation stamps after a squash merge
+        if: github.event_name == 'pull_request'
+        run: scripts/in-container.sh npm run i18n:status -- --strict --history HEAD^1
       - name: npm run gate (in the dev image)
         run: scripts/in-container.sh npm run gate
         env:

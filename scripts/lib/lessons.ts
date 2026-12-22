@@ -272,12 +272,12 @@ export const stampLabel = (s: Stamp): string => (s.source ? `source ${s.source}`
  * dropped is still in the local store, but not on a fresh clone. (Its path first, as that is fast;
  * then anywhere, for a lesson whose folder was renamed.)
  */
-function versionText(blob: string, path: string, root: string, whole: boolean): string | undefined {
+function versionText(blob: string, path: string, root: string, whole: boolean, tip: string): string | undefined {
   if (!/^[0-9a-f]{7,64}$/.test(blob)) return undefined;
   if (whole) {
     const seen =
-      git(['log', '-1', '--format=%h', `--find-object=${blob}`, 'HEAD', '--', path], root) ||
-      git(['log', '-1', '--format=%h', `--find-object=${blob}`, 'HEAD'], root);
+      git(['log', '-1', '--format=%h', `--find-object=${blob}`, tip, '--', path], root) ||
+      git(['log', '-1', '--format=%h', `--find-object=${blob}`, tip], root);
     if (!seen) return undefined;
   }
   return git(['cat-file', 'blob', blob], root);
@@ -298,8 +298,16 @@ export type Unchecked = 'gone' | 'history' | 'wrong';
  * blob id, or at `rev` for an old stamp) is compared with the text now: a change of status, tags,
  * comments or formatting keeps it current.
  * `whole`: is the whole history here (asked of git when needed and not given).
+ * `tip`: the commit whose history counts. On a pull request that is the main branch, as a squash
+ * merge keeps the files as they are now and drops every version the branch had in between.
  */
-export function translationFreshness(stamp: Stamp, id: string, root = '.', whole?: () => boolean): { state: Freshness; why?: Unchecked } {
+export function translationFreshness(
+  stamp: Stamp,
+  id: string,
+  root = '.',
+  whole?: () => boolean,
+  tip = 'HEAD',
+): { state: Freshness; why?: Unchecked } {
   const path = lessonFile(stamp.lang, id);
   if (!existsSync(join(root, path))) return { state: 'unknown', why: 'gone' };
   const practice = practiceFile(stamp.lang, id);
@@ -317,14 +325,14 @@ export function translationFreshness(stamp: Stamp, id: string, root = '.', whole
     const sameText = same(stamp.source, path);
     const samePractice = !hasPractice || same(stamp.practice, practice);
     if (sameText && samePractice) return { state: 'current' };
-    thenText = sameText ? nowText : versionText(stamp.source, path, root, history());
+    thenText = sameText ? nowText : versionText(stamp.source, path, root, history(), tip);
     // No practice in the stamp: the source had none when it was translated.
     if (hasPractice)
-      thenPractice = samePractice ? nowPractice : stamp.practice ? versionText(stamp.practice, practice, root, history()) : '';
+      thenPractice = samePractice ? nowPractice : stamp.practice ? versionText(stamp.practice, practice, root, history(), tip) : '';
   } else if (stamp.rev) {
     // The commit must be in this branch's history, not only somewhere in the local object store: a
     // rebase leaves the old commits behind locally, so a stale rev passed here and failed on a fresh clone.
-    if (git(['merge-base', '--is-ancestor', stamp.rev, 'HEAD'], root) === undefined) return unchecked();
+    if (git(['merge-base', '--is-ancestor', stamp.rev, tip], root) === undefined) return unchecked();
     thenText = fileAt(stamp.rev, path, root);
     if (hasPractice) thenPractice = fileAt(stamp.rev, practice, root) ?? '';
   }
