@@ -48,7 +48,7 @@ try:
         again: Siuntimo mygtukas – tamsus apskritimas su rodykle šalia laukelio.
         hint: Paspauskite tamsų apskritimą dešinėje nuo laukelio.
   done:
-    text: Parašėte, ištaisėte klaidą ir nusiuntėte. Toliau – kiekviena dalis atskirai, tada tikrai savo telefone.
+    text: Parašėte, ištaisėte klaidą ir nusiuntėte. Toliau – kiekviena dalis atskirai, tada tikrai, telefone ar kompiuteryje.
     show: sent
 
 check:
