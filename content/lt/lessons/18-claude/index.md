@@ -89,9 +89,9 @@ steps:
     text: |
       Vietoj šio puslapio – laukelis klausimui? Spauskite **Padariau, toliau**.
 
-      Įrašykite el. paštą (1), paspauskite **Continue with email** (2), tada nuorodą laiške. Atvėrėte kitame įrenginyje? Ji parodys kodą: įrašykite čia.
+      Įrašykite el. paštą (1), paspauskite **Continue with email** (2). Atverkite el. paštą ir laiške paspauskite nuorodą. Atvėrėte kitame įrenginyje? Ji parodys kodą: įrašykite čia.
 
-      Tada savo mobiliojo numerį (vėliau jo pakeisti negalima), SMS kodą ir **Verify code**.
+      Tada savo mobiliojo numerį, SMS kodą ir **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
       alt: „Claude“ prisijungimo puslapis. 1 žymi laukelį el. pašto adresui, 2 – tamsų mygtuką po juo. Mygtukas „Google“ paskyrai virš jų nepažymėtas.
@@ -100,7 +100,7 @@ steps:
     tip: |
       Laiško tema – „Secure link to log in to Claude.ai“. Turite „Google“ paskyrą? Vietoj el. pašto galite paspausti **Continue with Google**.
 
-      SMS kodas (šeši skaitmenys) atėjo į šį telefoną? Perskaitykite jį pranešime ekrano viršuje, žinutės neatidarę. Dar neturite el. pašto adreso? Jį susikursite pamokoje „Susikurkite el. pašto dėžutę“, tada grįžkite čia. Siūlo mokamą planą? Jo nereikia.
+      Mobiliojo numerio vėliau pakeisti negalima. SMS kodas (šeši skaitmenys) atėjo į šį telefoną? Perskaitykite jį pranešime ekrano viršuje, žinutės neatidarę. Dar neturite el. pašto adreso? Jį susikursite pamokoje „Susikurkite el. pašto dėžutę“, tada grįžkite čia. Siūlo mokamą planą? Jo nereikia.
   - title: Užduokite pirmąjį klausimą
     kind: do
     text: |
