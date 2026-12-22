@@ -77,7 +77,7 @@ steps:
       Nauja tik viena: šis DI gali skaityti jūsų atidarytą puslapį.
     image:
       src: media/shared/browser/ai-panel.svg
-      alt: Naršyklės langas su straipsniu. Viršuje dešinėje apibrėžtas ir skaičiumi 1 pažymėtas mygtukas su pokalbio debesėliu. Straipsnio dešinėje – skydelis su pokalbiu, pažymėtas skaičiumi 2.
+      alt: Naršyklės langas su straipsniu. Viršuje dešinėje apibrėžtas ir skaičiumi 1 pažymėtas mygtukas su spalvota žvaigždute. Straipsnio dešinėje – skydelis su pokalbiu, pažymėtas skaičiumi 2.
     tip: Su juo kalbate taip pat, kaip [pamokoje apie pirmąjį klausimą](lesson:05-first-ai-question). Tokio mygtuko nėra? Vadinasi, jūsų šalyje ar jūsų paskyrai jis dar neveikia. Lietuvoje 2026 m. gruodį „Copilot“ naršyklėje „Edge“ veikia, o „Gemini“ naršyklėje „Chrome“ – dar ne.
   - title: Atidarykite ir paklauskite apie puslapį
     kind: do
@@ -85,12 +85,12 @@ steps:
     text: |
       Bankas ar el. paštas kitame skirtuke? Uždarykite jį.
 
-      Paspauskite **Atidaryti lt.wikipedia.org**: atsivers Vikipedija. Atverkite straipsnį, spauskite DI mygtuką.
+      Paspauskite **Atidaryti lt.wikipedia.org**, atverkite straipsnį, spauskite DI mygtuką (1).
 
-      Rašykite **Apie ką šis puslapis? Atsakyk 5 sakiniais.** Išsiųskite.
+      Laukelyje (2) rašykite **Apie ką šis puslapis? Atsakyk 5 sakiniais.** Spauskite rodyklę (3).
     image:
       src: media/shared/browser/ai-ask.svg
-      alt: 'Naršyklė: kairėje straipsnis, dešinėje DI skydelis. Laukelyje skydelio apačioje parašytas klausimas. Apvalus mygtukas su rodykle apibrėžtas.'
+      alt: 'Naršyklė su straipsniu ir DI skydeliu. 1 – apibrėžtas žvaigždutės mygtukas viršuje dešinėje. 2 – laukelis skydelio apačioje su klausimu. 3 – apibrėžtas apvalus mygtukas su rodykle.'
     tip: 'Lietuvoje „Chrome“ DI mygtuko dar neturi. „Copilot“ veikia tik tada, kai „Edge“ prisijungta „Microsoft“ paskyra, o „Gemini“ – kai „Chrome“ prisijungta prie „Google“. Likusiai pamokai paskyros nereikia. Pirmą kartą langas parašys, ką DI skaitys, ir gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį.'
     warning: 'DI mygtuko nėra ar prašo prisijungti? Spauskite **Praleisti šį žingsnį**.'
   - title: Ką jis mato
