@@ -344,7 +344,7 @@ function exportAccount(e) {
       lastActive: u.getString('active_at'),
       inactivityWarningSent: u.getString('warned_at'),
     },
-    // Step 0: the lesson's end reached; any other step: its "I did it" tick (undone: taken away then).
+    // Step 0: the lesson finished (undone: withdrawn, a task taken away since); any other step: its "I did it" tick (undone: taken away then).
     progress: progressRows(e.app, u.id).map((r) => ({ lesson: r.lesson, step: r.step, done_at: r.done_at, undone: r.undone })),
     // The codes themselves are never stored (only a hash, left out here).
     loginCodes: e.app

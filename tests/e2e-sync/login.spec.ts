@@ -150,6 +150,17 @@ test('an end with every task skipped stays on the device; with every task ticked
   await expect(page.locator('h1')).toHaveText(t('player.lessonDone'));
   await expect.poll(async () => (await accountLessons(page))[skipped!.id]?.finishedAt).toBeTruthy();
   expect((await accountLessons(page))[skipped!.id]?.doneSteps).toEqual(skipped!.ticks);
+
+  // A task taken away: not finished any more, in the account too (the second 2026-12-21 recheck).
+  await tick(page, `lessons/${skipped!.id}/${skipped!.ticks[0]}/`, false);
+  await expect.poll(async () => (await accountLessons(page))[skipped!.id]?.finishedAt).toBeUndefined();
+  await page.goto(`lessons/${skipped!.id}/done/`);
+  await expect(page.locator('h1')).toHaveText(t('player.lessonEnd'));
+  // Ticked again: finished again, in both places.
+  await tick(page, `lessons/${skipped!.id}/${skipped!.ticks[0]}/`);
+  await page.goto(`lessons/${skipped!.id}/done/`);
+  await expect(page.locator('h1')).toHaveText(t('player.lessonDone'));
+  await expect.poll(async () => (await accountLessons(page))[skipped!.id]?.finishedAt).toBeTruthy();
 });
 
 test('download my data includes the account; log out keeps the device progress', async ({ page }) => {

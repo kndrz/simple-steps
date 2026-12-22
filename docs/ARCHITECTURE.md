@@ -187,6 +187,8 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
     after a browser restart) writes nothing by itself until the learner presses something
     (`local.ts` › held). Each tab keeps its learner: one picked in another tab never takes over an
     open tab (`local.ts` › learnerOf); a new tab starts with the learner picked last.
+  - The server keeps a lesson finished only while no tick of it is taken away (`planMerge`): a tick
+    taken away marks the lesson's end `undone`, the site's next end makes it hold again.
   - Steps are saved by number, so a step inserted into (or removed from) a live lesson needs a row in
     **`moves.ts`**: the device store renumbers its saved steps (seen, ticks and their times) once per
     row and notes the row's id (a new device notes them all). A printed card names its revision (how

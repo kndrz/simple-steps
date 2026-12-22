@@ -864,6 +864,12 @@ forks should read **Changed** and **Removed** before pulling).
   work for the new one). A tab opened after the pick starts with the learner picked last. "Download
   my data" reads the device's part before it asks the account, and makes the file only when the tab
   still works for the same learner.
+- **The account's finished lessons agree with the ticks (second recheck 2026-12-21).** The server
+  kept a lesson finished after its ticks were taken away, and took an end sent with a tick taken
+  away. Now a tick taken away withdraws the lesson's end (its row is marked `undone`, so the
+  download says so), an end that comes while a tick of it is taken away is not stored, and the
+  site's next end, once every task is ticked again, makes it hold again (`planMerge`). Deploy
+  `server/` with the site; rows kept before stay until the next sync of their lesson.
 - **Progress you can trust (outside review 2026-12-20, findings 1, 3, 4, 7, 12, 14).**
   - **Two tabs** (BLOCKER): a tick in an older tab erased what a newer tab saved, and after "Delete
     my progress" in another tab it brought the deleted history back. Every change now reads the

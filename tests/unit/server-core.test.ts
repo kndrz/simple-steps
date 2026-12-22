@@ -155,20 +155,77 @@ describe('progress on the server: ticks and finished lessons only (finding 14 of
     const existing = [
       { id: 'a', lesson: 'x', step: 1, done_at: '2026-12-01 10:00:00.000Z', undone: false },
       { id: 'b', lesson: 'x', step: 0, done_at: '2026-12-05 10:00:00.000Z', undone: false },
+      { id: 'c', lesson: 'y', step: 1, done_at: '2026-12-01 10:00:00.000Z', undone: false },
     ];
     const incoming = [
-      { lesson: 'x', step: 1, done_at: '2026-12-10T10:00:00.000Z', undone: true },
+      { lesson: 'y', step: 1, done_at: '2026-12-10T10:00:00.000Z', undone: true },
       { lesson: 'x', step: 2, done_at: '2026-12-10T10:00:00.000Z', undone: false },
       { lesson: 'x', step: 0, done_at: '2026-12-02T10:00:00.000Z', undone: false },
     ];
     const plan = core.planMerge(existing, incoming);
     expect(plan.insert).toEqual([{ lesson: 'x', step: 2, done_at: '2026-12-10T10:00:00.000Z', undone: false }]);
     expect(plan.update).toEqual([
-      { id: 'a', done_at: '2026-12-10T10:00:00.000Z', undone: true },
+      { id: 'c', done_at: '2026-12-10T10:00:00.000Z', undone: true },
       { id: 'b', done_at: '2026-12-02T10:00:00.000Z', undone: false },
     ]);
-    expect(plan.total).toBe(3);
+    expect(plan.total).toBe(4);
     expect(core.planMerge(existing, []).insert).toEqual([]);
+  });
+
+  /**
+   * The second 2026-12-21 recheck: the server kept a lesson finished after its ticks were taken
+   * away, and took an end that came with a tick taken away. The end holds only while no tick of the
+   * lesson is taken away; the site sends it again once every task is ticked.
+   */
+  it('a tick taken away withdraws the lesson finished; an end with a tick taken away is not stored; finished again holds', () => {
+    const at = (d: string) => `2026-12-${d}T10:00:00.000Z`;
+    const existing = [
+      { id: 't1', lesson: 'x', step: 1, done_at: at('01'), undone: false },
+      { id: 't2', lesson: 'x', step: 2, done_at: at('01'), undone: false },
+      { id: 'end', lesson: 'x', step: 0, done_at: at('02'), undone: false },
+    ];
+    // Every tick taken away on another device (it sends no end: the lesson is not finished there).
+    const away = core.planMerge(existing, [
+      { lesson: 'x', step: 1, done_at: at('05'), undone: true },
+      { lesson: 'x', step: 2, done_at: at('06'), undone: true },
+    ]);
+    expect(away.update).toContainEqual({ id: 'end', done_at: at('06'), undone: true });
+    const stored = [
+      { id: 't1', lesson: 'x', step: 1, done_at: at('05'), undone: true },
+      { id: 't2', lesson: 'x', step: 2, done_at: at('06'), undone: true },
+      { id: 'end', lesson: 'x', step: 0, done_at: at('06'), undone: true },
+    ];
+    expect(core.rowsToProgress(stored).lessons.x.finishedAt).toBeUndefined();
+    // An old device still sends the end with its ticks older than the removal: it does not come back.
+    const old = core.planMerge(stored, [
+      { lesson: 'x', step: 1, done_at: at('01'), undone: false },
+      { lesson: 'x', step: 0, done_at: at('02'), undone: false },
+    ]);
+    expect(old.update).toEqual([]);
+    expect(old.insert).toEqual([]);
+    // A new lesson's end that comes with a tick taken away: not stored.
+    const fresh = core.planMerge(
+      [],
+      [
+        { lesson: 'y', step: 1, done_at: at('03'), undone: true },
+        { lesson: 'y', step: 0, done_at: at('03'), undone: false },
+      ],
+    );
+    expect(fresh.insert).toEqual([{ lesson: 'y', step: 1, done_at: at('03'), undone: true }]);
+    // Every task ticked again, and the site sends the end: it holds again, with that time.
+    const again = core.planMerge(stored, [
+      { lesson: 'x', step: 1, done_at: at('08'), undone: false },
+      { lesson: 'x', step: 2, done_at: at('08'), undone: false },
+      { lesson: 'x', step: 0, done_at: at('08'), undone: false },
+    ]);
+    expect(again.update).toContainEqual({ id: 'end', done_at: at('08'), undone: false });
+    // The server's answer, merged on the device, agrees with the device's one rule.
+    const after = [
+      { id: 't1', lesson: 'x', step: 1, done_at: at('08'), undone: false },
+      { id: 't2', lesson: 'x', step: 2, done_at: at('08'), undone: false },
+      { id: 'end', lesson: 'x', step: 0, done_at: at('08'), undone: false },
+    ];
+    expect(core.rowsToProgress(after).lessons.x).toMatchObject({ doneSteps: [1, 2], finishedAt: at('08') });
   });
 });
 

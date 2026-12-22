@@ -286,6 +286,8 @@ function rowsToProgress(rows) {
   const lessons = {};
   let updated = '';
   for (const r of rows) {
+    // A lesson's end withdrawn (a task of it taken away since, planMerge) says nothing.
+    if (r.step === 0 && r.undone) continue;
     const at = toIso(r.done_at);
     const l = lessons[r.lesson] || (lessons[r.lesson] = { seenSteps: [], updatedAt: at });
     if (r.step === 0) l.finishedAt = at;
@@ -304,15 +306,27 @@ function rowsToProgress(rows) {
 /**
  * Stored rows and incoming rows → which rows to insert and which to update (council 2026-12-20,
  * the same rule as src/lib/progress/merge.ts mergeProgress). Nothing is ever deleted by a sync.
- * The end of a lesson keeps its earliest time. A tick: the later change wins, on the same time
- * the tick; when both say the same, the earlier time stays.
+ * A tick: the later change wins, on the same time the tick; when both say the same, the earlier
+ * time stays.
+ *
+ * The lesson finished (step 0) agrees with its ticks (the second 2026-12-21 recheck): it holds
+ * only while no tick of the lesson is taken away. A tick taken away withdraws it (`undone`, kept
+ * so the account says so), and a lesson's end that comes in while a tick of it is taken away is
+ * not stored. The site sends the end again once every task is ticked (merge.ts › syncPayload); it
+ * then holds again, with that time. Otherwise the end keeps its earliest time. The server does not
+ * know the lessons' tasks: a lesson with a task never ticked is the site's to leave out.
  */
 function planMerge(existing, incoming) {
   const byKey = {};
   for (const r of existing) byKey[r.lesson + ':' + r.step] = r;
   const insert = [];
   const update = [];
+  const ends = [];
   for (const r of incoming) {
+    if (r.step === 0) {
+      ends.push(r);
+      continue;
+    }
     const key = r.lesson + ':' + r.step;
     const old = byKey[key];
     if (!old) {
@@ -322,14 +336,50 @@ function planMerge(existing, incoming) {
     }
     const at = parseDate(r.done_at);
     const oldAt = parseDate(old.done_at);
-    const same = r.step === 0 || !r.undone === !old.undone;
     let wins;
-    if (same) wins = at < oldAt;
+    if (!r.undone === !old.undone) wins = at < oldAt;
     else wins = at > oldAt || (at === oldAt && !r.undone);
     if (wins) {
-      const next = { id: old.id, done_at: r.done_at, undone: r.step === 0 ? false : !!r.undone };
+      const next = { id: old.id, done_at: r.done_at, undone: !!r.undone };
       update.push(next);
       byKey[key] = { lesson: r.lesson, step: r.step, id: old.id, done_at: next.done_at, undone: next.undone };
+    }
+  }
+  // After the ticks: which lessons have a tick taken away now, and since when.
+  const takenAway = {};
+  for (const key of Object.keys(byKey)) {
+    const r = byKey[key];
+    if (r.step === 0 || !r.undone) continue;
+    const at = parseDate(r.done_at);
+    if (!(r.lesson in takenAway) || at > takenAway[r.lesson].at) takenAway[r.lesson] = { at: at, done_at: r.done_at };
+  }
+  const incomingEnd = {};
+  for (const r of ends) incomingEnd[r.lesson] = r;
+  const lessonsWithEnd = {};
+  for (const key of Object.keys(byKey)) if (byKey[key].step === 0) lessonsWithEnd[byKey[key].lesson] = true;
+  for (const lesson of Object.keys(incomingEnd)) lessonsWithEnd[lesson] = true;
+  for (const lesson of Object.keys(lessonsWithEnd)) {
+    const key = lesson + ':0';
+    const old = byKey[key];
+    const r = incomingEnd[lesson];
+    const away = takenAway[lesson];
+    if (away) {
+      // Not finished: a stored end is withdrawn, an incoming one is not stored.
+      if (old && !old.undone) {
+        update.push({ id: old.id, done_at: away.done_at, undone: true });
+        byKey[key] = { lesson: lesson, step: 0, id: old.id, done_at: away.done_at, undone: true };
+      }
+      continue;
+    }
+    if (!r) continue;
+    if (!old) {
+      const row = { lesson: lesson, step: 0, done_at: r.done_at, undone: false };
+      byKey[key] = row;
+      insert.push(row);
+    } else if (old.undone || parseDate(r.done_at) < parseDate(old.done_at)) {
+      // Finished again (every task ticked once more), or an earlier time for the same end.
+      update.push({ id: old.id, done_at: r.done_at, undone: false });
+      byKey[key] = { lesson: lesson, step: 0, id: old.id, done_at: r.done_at, undone: false };
     }
   }
   return { insert: insert, update: update, total: Object.keys(byKey).length };
