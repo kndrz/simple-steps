@@ -37,6 +37,7 @@
 id: 20-browser-extensions
 status: published
 translatedFrom: {lang: lt, source: "b98544f87e2a", practice: "3b70305bd840"}
+unverified: "Edge's words (Get, Allow, Add extension, Extensions, More actions, Remove from Microsoft Edge, Remove) come from Microsoft's help page (read 2026-12-22), not a real Edge screen; Chrome's words were read on the live store, Google's help pages and Chromium's string files"
 order: 20
 group: internet
 reviewed: 2026-12-20
@@ -124,13 +125,13 @@ steps:
   - title: Read what it asks for
     kind: do
     text: |
-      Press **Add to Chrome** (in Edge: **Get**, then **Allow** if it asks). A window lists what the extension will be able to do.
+      Press **Add to Chrome** (in Edge: **Get**, then **Allow** if asked). A window lists what the extension can do.
 
-      The widest permission is **Read and change all your data on all websites** (1): the extension sees everything. Too much, or not sure? Press **Cancel** (2), the light key: nothing is added.
+      The widest is **Read and change all your data on all websites** (1): it sees everything. Too much, or not sure? Press **Cancel** (2): nothing is added. Fine with it? Press **Add extension** (3).
     image:
       src: media/shared/browser/extension-asks.svg
-      alt: A small window with the name of the extension, two lines that each start with an eye, and two keys under them. 1 is the two lines, circled. 2 is the light key, circled.
-      marked: [Read and change all your data on all websites, Cancel]
+      alt: A small window with the name of the extension, two lines that each start with an eye, and two keys under them. 1 is the two lines, circled. 2 is the light key, circled. 3 is the dark key, circled.
+      marked: [Read and change all your data on all websites, Cancel, Add extension]
       unmarked: {Add to Chrome: earlier, Get: earlier, Allow: earlier}
     explain:
       diagram: compare
@@ -142,7 +143,7 @@ steps:
         - A plumber needs the bathroom key, not the key to every room.
         - '**Read and change all your data on all websites** is the whole key ring.'
         - Some honest tools do need it. You cannot see why? Press **Cancel**.
-    tip: A spelling checker needs that permission. A calculator does not. You agree with the list? Press **Add extension**. You only wanted to look? Press **Cancel** too.
+    tip: A spelling checker needs that permission. A calculator does not. You only wanted to look? Press **Cancel** too.
   - title: Keep it where you can see it
     kind: do
     text: |

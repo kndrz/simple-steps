@@ -40,6 +40,7 @@
 # Šalies faktų šioje pamokoje nėra.
 id: 20-browser-extensions
 status: published
+unverified: "„Edge“ žodžiai (Gauti, Leisti, Pridėti plėtinį, Plėtiniai, Daugiau veiksmų, Pašalinti iš „Microsoft Edge“, Pašalinti) paimti iš „Microsoft“ pagalbos puslapio (skaityta 2026-12-22), ne iš tikro „Edge“ ekrano; „Chrome“ žodžiai perskaityti gyvoje parduotuvėje, „Google“ pagalbos puslapiuose ir „Chromium“ eilučių failuose"
 order: 20
 group: internet
 reviewed: 2026-12-20
@@ -129,11 +130,11 @@ steps:
     text: |
       Paspauskite **Prid. į „Chrome“** („Edge“ – **Gauti**, paklaus – **Leisti**). Lange išvardyta, ką plėtinys galės daryti.
 
-      Plačiausias leidimas – **Skaityti ir keisti visus jūsų duomenis visose svetainėse** (1): plėtinys matys viską. Per daug ar abejojate? Spauskite šviesų mygtuką **Atšaukti** (2): niekas nebus įdiegta.
+      Plačiausias – **Skaityti ir keisti visus jūsų duomenis visose svetainėse** (1): jis matys viską. Per daug ar abejojate? Spauskite **Atšaukti** (2): niekas nebus įdiegta. Sutinkate? Spauskite **Pridėti plėtinį** (3).
     image:
       src: media/shared/browser/extension-asks.svg
-      alt: Mažas langas su plėtinio pavadinimu, dviem eilutėmis, kurių kiekviena prasideda akimi, ir dviem mygtukais po jomis. 1 – apibrėžtos abi eilutės. 2 – apibrėžtas šviesus mygtukas.
-      marked: [Skaityti ir keisti visus jūsų duomenis visose svetainėse, Atšaukti]
+      alt: Mažas langas su plėtinio pavadinimu, dviem eilutėmis su akimi ir dviem mygtukais po jomis. 1 – apibrėžtos abi eilutės. 2 – apibrėžtas šviesus mygtukas. 3 – apibrėžtas tamsus mygtukas.
+      marked: [Skaityti ir keisti visus jūsų duomenis visose svetainėse, Atšaukti, Pridėti plėtinį]
       unmarked: {Prid. į „Chrome“: earlier, Gauti: earlier, Leisti: earlier}
     explain:
       diagram: compare
@@ -145,7 +146,7 @@ steps:
         - Santechnikui reikia vonios rakto, o ne visų kambarių raktų.
         - '**Skaityti ir keisti visus jūsų duomenis visose svetainėse** – tai visas raktų ryšulys.'
         - Kai kuriems sąžiningiems įrankiams jo tikrai reikia. Nesuprantate, kam? Spauskite **Atšaukti**.
-    tip: „Edge“ klausia, ar leisti plėtinius iš kitų parduotuvių? Leiskite, tada pamatysite sąrašą. Rašybos tikrinimui tokio leidimo reikia, skaičiuotuvui – ne. Sutinkate su sąrašu? Spauskite **Pridėti plėtinį**. Norėjote tik pažiūrėti? Taip pat spauskite **Atšaukti**.
+    tip: „Edge“ klausia, ar leisti plėtinius iš kitų parduotuvių? Leiskite, tada pamatysite sąrašą. Rašybos tikrinimui tokio leidimo reikia, skaičiuotuvui – ne. Norėjote tik pažiūrėti? Taip pat spauskite **Atšaukti**.
   - title: Laikykite jį matomoje vietoje
     kind: do
     text: |
