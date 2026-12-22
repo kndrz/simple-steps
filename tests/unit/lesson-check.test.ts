@@ -333,6 +333,38 @@ describe('lesson checks', () => {
     expect(() => lesson({ recipe: 'tutorial' })).toThrow(/recipe: one of how-to, stay-safe, understand, app-tour/);
   });
 
+  it('a lesson without a Try it whose step one could take is done in another app: a warning (lessons 10 and 12 had none)', () => {
+    const away = (n: number) => ({ title: `Step ${n}`, kind: 'do', text: 'Press **Copy**.', away: true });
+    const look = { title: 'Look', kind: 'read', text: 'This is it.' };
+    const lessonWith = (recipe: string, steps: Record<string, unknown>[]) =>
+      lesson({ recipe, steps: [...steps, ...lesson().steps.slice(1)] });
+    const warned = (l: Lesson, practice?: ReturnType<typeof practiceSchema.parse>) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '', practice }, ctx)
+        .filter((i) => i.rule === 'practice' && /another app/.test(i.message))
+        .map((i) => `${i.where}: ${i.message}`);
+    // A how-to whose first do step is in another app (lesson 10's shape), and a stay-safe one whose
+    // second step is (lesson 12's): each gets the warning on that step.
+    expect(warned(lessonWith('how-to', [away(1)]))).toEqual([
+      "step 1: step 1 is done in another app (away: true) and the lesson has no Try it: practise it first on a look-alike screen (browser, search, app-store, phone-home, settings or messages), or say in practice.yaml's first lines why none fits (docs/LESSONS.md#try-it-and-check-yourself)",
+    ]);
+    expect(warned(lessonWith('stay-safe', [look, away(2)]))[0]).toMatch(/^step 2: step 2 is done in another app/);
+    // A how-to practises its first do step only: a later one in another app is not its to practise.
+    expect(warned(lessonWith('how-to', [look, ...lesson().steps.slice(0, 1), away(3)]))).toEqual([]);
+    // With a Try it, a draft, or a step done on paper (away: none): nothing.
+    const tryOn1 = practiceSchema.parse({
+      try: {
+        step: 1,
+        screen: 'browser',
+        words: { pages: [{ id: 'home', title: 'Home' }] },
+        tasks: [{ do: 'tap', target: 'address', ask: 'Press the address bar.', feedback: { right: 'Yes.', again: 'No.', hint: 'There.' } }],
+        done: { text: 'Now do it for real.' },
+      },
+    });
+    expect(warned(lessonWith('how-to', [away(1)]), tryOn1)).toEqual([]);
+    expect(warned(lesson({ draft: true, steps: [away(1), ...lesson().steps.slice(1)] }))).toEqual([]);
+    expect(warned(lessonWith('how-to', [{ ...away(1), away: 'none' }]))).toEqual([]);
+  });
+
   it('accepts web, mail, phone, lesson:, lesson:<id>/<step>, page:, tab: and placeholder links', () => {
     const text =
       '[a](https://x.org) [b](mailto:a@b.c) [c](tel:+1) [d](lesson:02-y) [e](lesson:02-y/3) [f](page:privacy) [g]({{site.url}}/x) [h](#top) [i](tab:progress)';

@@ -1000,6 +1000,21 @@ function checkRecipe(lesson: Lesson, add: Add, tryStep?: number) {
     );
   }
   if (lesson.draft || lesson.steps.length === 0) return;
+  // No Try it, but the step one would stand on is done in another app: the learner does it there for
+  // the first time, with nothing to practise it on (the step a Try it may take, as above).
+  if (!tryStep) {
+    const dos = lesson.steps.flatMap((s, i) => (s.kind === 'do' ? [i + 1] : []));
+    const room = lesson.recipe && TASK_PER_STEP.includes(lesson.recipe) ? dos : dos.slice(0, 1);
+    const elsewhere = room.find((n) => lesson.steps[n - 1]!.away === true);
+    if (elsewhere) {
+      add(
+        'warning',
+        'practice',
+        `step ${elsewhere}`,
+        `step ${elsewhere} is done in another app (away: true) and the lesson has no Try it: practise it first on a look-alike screen (browser, search, app-store, phone-home, settings or messages), or say in practice.yaml's first lines why none fits (docs/LESSONS.md#try-it-and-check-yourself)`,
+      );
+    }
+  }
   const count: Record<StepKind, number> = { do: 0, read: 0, spot: 0 };
   for (const step of lesson.steps) count[step.kind]++;
   if (count.do === 0 && lesson.recipe !== 'understand') {
@@ -1603,7 +1618,7 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
         'error',
         'practice',
         'practice › try › done',
-        `the end text hands over to the real task, so it names where to go: ${targets.map((a) => `**${a}**`).join(' or ')} (docs/LESSONS.md#try-it)`,
+        `the end text hands over to the real task, so it names where to go: ${targets.map((a) => `**${a}**`).join(' or ')} (docs/LESSONS.md#try-it-and-check-yourself)`,
       );
     }
   }
@@ -1747,14 +1762,14 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
       'error',
       'practice',
       where,
-      `**${name}** is not what step ${t.step} names, **${theirs}**: the practice names it as the step does, word for word (docs/LESSONS.md#try-it)`,
+      `**${name}** is not what step ${t.step} names, **${theirs}**: the practice names it as the step does, word for word (docs/LESSONS.md#try-it-and-check-yourself)`,
     );
   const odd = (where: string, name: string) =>
     add(
       'error',
       'practice',
       where,
-      `**${name}** is not in the words of step ${t.step}${own.length > 1 ? ' or the steps after it' : ''}: the practice names what the step names, in the step's own words (docs/LESSONS.md#try-it)`,
+      `**${name}** is not in the words of step ${t.step}${own.length > 1 ? ' or the steps after it' : ''}: the practice names what the step names, in the step's own words (docs/LESSONS.md#try-it-and-check-yourself)`,
     );
   // Each task, and its variant on its own screen (the names of the variant's words).
   const asks = t.tasks.flatMap((task, i) => {
@@ -1780,7 +1795,7 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
           'error',
           'practice',
           at,
-          `**${bold}** belongs to a later step, not to step ${t.step}: the practice does what its own step does, in its order (docs/LESSONS.md#try-it)`,
+          `**${bold}** belongs to a later step, not to step ${t.step}: the practice does what its own step does, in its order (docs/LESSONS.md#try-it-and-check-yourself)`,
         );
       }
     }
@@ -1812,7 +1827,7 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
         'error',
         'practice',
         `practice › try › task ${i + 1} › ask`,
-        `the practice presses **${found.name}** after **${before.name}**, but step ${t.step} names **${found.name}** first: the tasks follow the step's order (docs/LESSONS.md#try-it)`,
+        `the practice presses **${found.name}** after **${before.name}**, but step ${t.step} names **${found.name}** first: the tasks follow the step's order (docs/LESSONS.md#try-it-and-check-yourself)`,
       );
       continue;
     }
