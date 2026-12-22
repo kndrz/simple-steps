@@ -22,7 +22,8 @@ jobs:
   gate:
     name: Gate (typecheck, tests, build, a11y, fork test, backend)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # A gate takes 20-25 min on a GitHub runner; 45 leaves room for a busy runner, still stops a hung one.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

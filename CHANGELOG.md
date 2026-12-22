@@ -506,6 +506,8 @@ forks should read **Changed** and **Removed** before pulling).
   `docs/review/duo-first-win-2026-12-20.webp`.
 
 ### Changed
+- CI: the Gate job may run 45 minutes (was 25). A gate takes 20-25 minutes on a GitHub runner, so a
+  busy runner cut pull requests off for no real reason.
 - **One calm sentence where a whole letter, document or message goes to AI (recheck 2026-12-21,
   finding 2).** Lessons 6, 10, 11 and 12 (lt, en) say it in the step that sends it, in sight: "Share
   only the lines you need, without names, addresses or account numbers." (lesson 6: "Photograph
