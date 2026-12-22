@@ -845,3 +845,25 @@ test('Try it on a phone: a cut screen starts between two rows, none cut through 
   }
   expect(wrong).toEqual([]);
 });
+
+test('Practise on a laptop: the levels two sheets side by side; each lesson a row with its links under its name', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  test.skip(!existsSync('dist/practice/index.html'), 'no Practise page');
+  await page.setViewportSize(LAPTOP);
+  await page.goto('practice/');
+  const levels = page.locator('[data-practice-level]');
+  test.skip((await levels.count()) < 2, 'one level only');
+  // Look round 5: one long column, the right half of the screen empty.
+  const [a, b] = [(await levels.nth(0).boundingBox())!, (await levels.nth(1).boundingBox())!];
+  expect(Math.abs(a.y - b.y), 'the first two levels side by side').toBeLessThan(2);
+  expect(b.x).toBeGreaterThan(a.x + a.width);
+  // A thin line between a level's lessons; a lesson's links right under its name, nearer to it than to the next name.
+  const rows = page.locator('[data-practice-row]');
+  expect(await rows.nth(1).evaluate((li) => getComputedStyle(li).borderTopStyle)).toBe('solid');
+  const name = (await rows.nth(1).locator('h3').boundingBox())!;
+  const link = (await rows.nth(1).locator('.nav-list a').first().boundingBox())!;
+  const next = (await rows.nth(2).locator('h3').boundingBox())!;
+  expect(link.y - (name.y + name.height)).toBeLessThan(next.y - (link.y + link.height));
+});
