@@ -785,3 +785,50 @@ test('Try it with the text twice as big on a phone: no short word of a drawn scr
   }
   expect(wrong).toEqual([]);
 });
+
+/**
+ * Try it on a phone cuts its drawn screen to bring the part to press above Back / Next
+ * (src/scripts/try-it.ts › showPart), with a dashed line where the cut page starts. The line runs
+ * between two rows (look round 4: half of "New chat" peeked over it at 360 × 740).
+ */
+test('Try it on a phone: a cut screen starts between two rows, none cut through by its dashed line', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const paths = tryItSteps();
+  test.setTimeout(60_000 + paths.length * 4 * 3_000);
+  const wrong: string[] = [];
+  for (const size of [
+    { width: 320, height: 568 },
+    { width: 360, height: 740 },
+    { width: 390, height: 844 },
+    { width: 412, height: 839 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const path of paths) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      // The come-back card closed: the screen is cut for the room left under it once it is gone.
+      const close = page.locator('[data-come-back-close]');
+      if (await close.isVisible()) await close.click();
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      const found = await page.evaluate(() => {
+        const out: string[] = [];
+        for (const box of document.querySelectorAll<HTMLElement>('[data-try-screen] .is-cut')) {
+          const line = box.getBoundingClientRect().top + box.clientTop;
+          for (const row of box.querySelectorAll<HTMLElement>('li, p, [data-part]')) {
+            const r = row.getBoundingClientRect();
+            // A row of a page cut inside this frame, scrolled out of that page's sight, is not seen.
+            const page = row.parentElement?.closest<HTMLElement>('.is-cut');
+            if (page && page !== box && r.bottom <= page.getBoundingClientRect().top + page.clientTop + 1) continue;
+            if (r.height && r.top < line - 1 && r.bottom > line + 1)
+              out.push(
+                `"${(row.textContent ?? '').trim().slice(0, 30)}" cut at ${Math.round(line)} (${Math.round(r.top)}-${Math.round(r.bottom)})`,
+              );
+          }
+        }
+        return out;
+      });
+      wrong.push(...found.map((w) => `/${path} at ${size.width} × ${size.height}: ${w}`));
+    }
+  }
+  expect(wrong).toEqual([]);
+});

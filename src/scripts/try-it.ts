@@ -261,7 +261,7 @@ function setUp(root: HTMLElement) {
       const part = target.getBoundingClientRect();
       const edge = box.getBoundingClientRect();
       const inner = edge.top + box.clientTop; // under its border
-      const by = Math.ceil(Math.min(part.bottom - bottom, part.top - inner - AIR));
+      const by = betweenRows(box, inner, Math.ceil(Math.min(part.bottom - bottom, part.top - inner - AIR)), part, bottom);
       if (by < 1) {
         box.classList.remove('is-cut');
         continue;
@@ -269,6 +269,37 @@ function setUp(root: HTMLElement) {
       box.style.setProperty('max-height', `${Math.floor(edge.height - by)}px`);
       box.scrollTop = by;
     }
+  }
+
+  /**
+   * Where a cut page starts: between two of its rows, never through one (look round 4: half a
+   * row's words peeked over the dashed line). The rows the line would cut go out whole while the
+   * part to press keeps its air under the line (or at least stays whole); else they stay whole
+   * while that part still ends above `bottom`; else the cut stays where it was.
+   */
+  function betweenRows(box: HTMLElement, inner: number, by: number, part: DOMRect, bottom: number) {
+    const rows = [...box.querySelectorAll<HTMLElement>('li, p, [data-part], .try-settings-head, .try-statusbar, .try-bar')];
+    let at = by;
+    for (let round = 0; round < 3; round++) {
+      const line = inner + at;
+      const cut = rows
+        .filter((row) => {
+          // A row its own page already scrolled out of sight (the frame is cut after its page).
+          const page = row.parentElement?.closest<HTMLElement>('.is-cut');
+          const top = page && page !== box ? page.getBoundingClientRect().top + page.clientTop : Number.NEGATIVE_INFINITY;
+          const r = row.getBoundingClientRect();
+          return r.height > 0 && r.top < line - 0.5 && r.bottom > line + 0.5 && r.bottom > top + 0.5;
+        })
+        .map((row) => row.getBoundingClientRect());
+      if (!cut.length) return at;
+      const top = Math.min(...cut.map((r) => r.top));
+      const end = Math.max(...cut.map((r) => r.bottom));
+      if (end <= part.top - AIR) at = Math.ceil(end - inner);
+      else if (part.bottom - (top - inner) <= bottom) at = Math.floor(top - inner);
+      else if (end <= part.top) at = Math.ceil(end - inner);
+      else return by;
+    }
+    return at;
   }
 
   /** The screen as it is drawn: its page not scrolled, every part shown. */
