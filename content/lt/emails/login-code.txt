@@ -16,4 +16,3 @@ Kitas telefonas ar kompiuteris? Atidarykite šį laišką ten, paspauskite šią
 {{site.home}}save/
 
 {{site.name}}
-{{site.url}}
