@@ -38,8 +38,8 @@ export interface ProgressData {
 
 /**
  * What sync sends (finding 14 of the 2026-12-20 review): explicit completions only, the "I did it"
- * ticks (with the time each changed, a tick taken away too) and the lessons whose end was reached.
- * The steps only seen stay on the device.
+ * ticks (with the time each changed, a tick taken away too) and the lessons finished (every task
+ * done, state.ts). The steps only seen and the end of a lesson with a task skipped stay on the device.
  */
 export interface SyncProgress {
   version: 1;
@@ -73,6 +73,14 @@ export interface ProgressStore {
   exportProfile(profileId?: string): { learner: Profile | null; progress: ProgressData };
   /** Another tab deleted progress, removed a learner or picked another one: this page shows an old state. */
   isStale(): boolean;
+  /**
+   * This tab last worked for another learner or before progress was deleted (it loaded again by
+   * itself, or the browser brought it back): the page records nothing by itself until the learner
+   * acts on it (local.ts).
+   */
+  isHeld(): boolean;
+  /** The learner acted on the page (a press, a key): the tab works for the learner of now. */
+  adopt(): void;
 }
 
 /**

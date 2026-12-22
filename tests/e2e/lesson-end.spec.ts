@@ -9,9 +9,11 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
-import { builtPages, config, storedProgress, t, tIn } from './helpers';
+import { builtPages, config, finishGuide, guideStepsToDo, guideUrl, storedProgress, t, tIn } from './helpers';
 
 const html = (p: string) => readFileSync(`dist/${p}index.html`, 'utf8');
+/** A page title that starts with `text`. */
+const titled = (text: string) => new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
 const others = (config.locales as string[]).filter((l) => l !== config.defaultLocale);
 const langOf = (p: string) => others.find((o) => p.startsWith(`${o}/`)) ?? config.defaultLocale;
 /** Every end page: /lessons/<id>/done/ and /lessons/<id>/<device>/done/, in every language. */
@@ -96,13 +98,15 @@ test('every end page says "You can now:" with the skills of its lesson, and link
 });
 
 test('on a phone: the win, then the next lesson in sight, then the card', async ({ browser }, info) => {
-  const end = ends.find(({ p }) => langOf(p) === config.defaultLocale && html(p).includes('data-next-lesson'));
+  const end = ends.find(({ p }) => p === `${guideUrl}done/` && html(p).includes('data-next-lesson'));
   test.skip(!end, 'no end page with a next lesson');
   test.skip(info.project.name !== 'phone', "a phone's first screen");
   // A small phone: the next lesson's key starts on its first screen, under the win.
   const context = await browser.newContext({ ...info.project.use, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  await page.goto(end!.p);
+  await finishGuide(page); // the win is for a lesson finished: every task done
+  await expect(page.locator('h1')).toHaveText(t('player.lessonDone'));
+  await expect(page.locator('.done-badge')).toBeVisible();
   const win = page.locator('[data-can-now]');
   await expect(win.getByRole('heading', { name: t('player.canNow') })).toBeVisible();
   await expect(win.locator('li').first()).toBeVisible();
@@ -174,7 +178,7 @@ test('a phone (390 x 844), every lesson with a task on your own: the next lesson
     const next = page.locator('[data-next-lesson]');
     const card = page.locator('[data-card-link]');
     const [win, task, print] = await Promise.all(
-      [page.locator('[data-can-now]').first(), own, card].map(async (l) => (await l.boundingBox())!),
+      [page.locator('h1'), own, card].map(async (l) => (await l.boundingBox())!),
     );
     if (await next.count()) {
       const key = (await next.boundingBox())!;
@@ -207,4 +211,57 @@ test('the printed lesson ends with the task on your own, when it has one', () =>
       misses.push(`${p}: the task on your own before the last step`);
   }
   expect(misses).toEqual([]);
+});
+
+/**
+ * The 2026-12-21 recheck: the end page said "Lesson finished" at 0 of 5. Only a lesson finished by
+ * the one rule (src/lib/progress/state.ts) gets the win; otherwise the page says how many tasks are
+ * done and leads back to the first one skipped.
+ */
+test('every task skipped: "You reached the end", 0 of n done, Continue to the first task; all ticked: the win', async ({ page }) => {
+  const toDo = guideStepsToDo();
+  test.skip(toDo.length === 0, 'the guide lesson has no task');
+  await page.goto(`${guideUrl}1/`);
+  await page.goto(`${guideUrl}done/`);
+  await expect(page.locator('main')).toHaveAttribute('data-state', 'end');
+  await expect(page.locator('h1')).toHaveText(t('player.lessonEnd'));
+  await expect(page).toHaveTitle(titled(t('player.lessonEnd')));
+  await expect(page.locator('.done-badge')).toBeHidden();
+  await expect(page.locator('[data-can-now]')).toBeHidden();
+  await expect(page.locator('[data-done-count]')).toHaveText(t('progress.ticked', { n: 0, total: toDo.length }));
+  const go = page.locator('[data-done-continue]');
+  await expect(go).toHaveClass(/button-secondary/); // the amber key stays "Next lesson"
+  await expect(page.locator('main .button:not(.button-secondary)')).toHaveCount(await page.locator('[data-next-lesson]').count());
+  await go.click();
+  await expect(page).toHaveURL(new RegExp(`${toDo[0]}$`));
+
+  await finishGuide(page);
+  await expect(page.locator('main')).toHaveAttribute('data-state', 'finished');
+  await expect(page.locator('h1')).toHaveText(t('player.lessonDone'));
+  await expect(page).toHaveTitle(titled(t('player.lessonDone')));
+  await expect(page.locator('[data-can-now]')).toBeVisible();
+  await expect(page.locator('[data-done-left]')).toBeHidden();
+});
+
+/**
+ * The second 2026-12-21 recheck: without JavaScript (nothing saved, no ticks known) the heading, the
+ * tick and the browser's title said "Lesson finished"; the last lesson said every lesson was
+ * finished. The page is built saying the end is reached; the last lesson says it is the last one.
+ */
+test('without JavaScript the end page says the end is reached, with no tick; the last lesson says it is the last', async ({
+  browser,
+}, info) => {
+  const context = await browser.newContext({ ...info.project.use, javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(`${guideUrl}done/`);
+  await expect(page.locator('h1')).toHaveText(t('player.lessonEnd'));
+  await expect(page).toHaveTitle(titled(t('player.lessonEnd')));
+  await expect(page.locator('.done-badge')).toBeHidden();
+  await context.close();
+  const last = ends.filter(({ p }) => !html(p).includes('data-next-lesson'));
+  for (const { p } of last) {
+    const words = JSON.parse(readFileSync(`locales/${langOf(p)}.json`, 'utf8')).player;
+    expect(html(p), p).toContain(words.lastLesson);
+    expect(html(p), p).not.toContain(words.allDone);
+  }
 });

@@ -5,10 +5,20 @@
  * `teaches:`, content/<lang>/skills.yaml: each name says what a person can do, starting with a
  * verb); the next lesson's amber key comes right under it, still on a phone's first screen, then
  * "Print my progress card": a result to keep, never a score, a streak, points or a badge
- * (docs/DESIGN.md, "End of lesson"). A lesson with a task on your own (practice.yaml › own:)
- * names it right after the next lesson's key: the same kind of task with another example, to do
- * without the steps; a plain line under a small heading, no tick, nothing stored. The page marks the lesson finished (finishing is
- * reaching this page, on any device).
+ * (docs/DESIGN.md, "End of lesson"). The page notes that the learner reached the end.
+ *
+ * "Lesson finished" only when the lesson is finished by the one rule of src/lib/progress/state.ts
+ * (every task of the learner's device ticked; the 2026-12-21 recheck found it at 0 of 5). Otherwise
+ * the page says the end is reached, how many tasks are done ("Tasks done: 0 of 5") and leads back
+ * to the first task skipped ("Continue from step 2"); the tick and "You can now:" wait for the
+ * finish. The page is built saying the end is reached (its heading, the browser's title, no tick):
+ * the script, which knows the learner's ticks, says "Lesson finished" when it is (the second
+ * 2026-12-21 recheck: without JavaScript, and in the title, the page said finished at 0 of 5).
+ * The last lesson says it is the last one for now, not that every lesson is finished.
+ *
+ * A lesson with a task on your own (practice.yaml › own:) names it right after the next lesson's
+ * key: the same kind of task with another example, to do without the steps; a plain line under a
+ * small heading, no tick, nothing stored, shown whether or not the lesson is finished.
  *
  * On a device's own end page (/lessons/<id>/<device>/done/) the stones are that device's steps,
  * and "Next lesson" keeps the device when the next lesson has steps of its own for it
@@ -24,7 +34,8 @@ import Printer from '@lucide/astro/icons/printer';
 import RotateCcw from '@lucide/astro/icons/rotate-ccw';
 import Base from '../layouts/Base.astro';
 import Stones from './Stones.astro';
-import { fill, practiceFor, renderInline, skillNamesFor, type LocalizedLesson } from '../lib/content';
+import PageData from './PageData.astro';
+import { fill, lessonFacts, practiceFor, renderInline, skillNamesFor, type LocalizedLesson } from '../lib/content';
 import { makeT } from '../lib/i18n';
 import { deviceForNext, variantsOf } from '../lib/progress/devices';
 import { localeHref } from '../lib/urls';
@@ -55,7 +66,17 @@ const own = practice?.own;
 const skills = await skillNamesFor(lang);
 const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : []));
 ---
-<Base lang={lang} title={t('player.lessonDone')} mainAttrs={{ 'data-finished': lesson.slug }} status={lesson.data.status}>
+<Base
+  lang={lang}
+  title={t('player.lessonEnd')}
+  mainAttrs={{
+    'data-finished': lesson.slug,
+    'data-state': 'end',
+    ...(device ? { 'data-device': device } : {}),
+    'data-lesson-href': localeHref(lang, 'lessons', lesson.slug),
+  }}
+  status={lesson.data.status}
+>
   <!-- On a laptop the result left, what comes next right (docs/DESIGN.md › End of lesson); on a
        phone one column in this order: the win, then the next lesson's key on the first screen. -->
   <div class="done">
@@ -65,8 +86,15 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
         <path d="M29 50l13 13 26-28" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
       </svg>
       <p class="lesson-name" lang={lesson.lang}>{fill(lesson.data.title, lesson.lang, lesson.source)}</p>
-      <h1>{t('player.lessonDone')}</h1>
+      <h1 data-done-title data-done={t('player.lessonDone')} data-end={t('player.lessonEnd')}>{t('player.lessonEnd')}</h1>
       {stoneSteps !== undefined && <Stones total={stoneSteps.length} steps={stoneSteps} />}
+      {/* Not finished yet (src/lib/progress/state.ts): how many tasks are done, and the way back to the first one skipped. */}
+      <div class="done-left" data-done-left hidden>
+        <p class="done-count" data-done-count data-text={t('progress.ticked', { n: '{n}', total: '{total}' })}></p>
+        <p>
+          <a class="button button-secondary" href={localeHref(lang, 'lessons', lesson.slug)} data-done-continue data-text={t('lessons.continue', { n: '{n}' })}></a>
+        </p>
+      </div>
       {
         canNow.length > 0 && (
           <section class="can-now" aria-labelledby="can-now-title" data-can-now>
@@ -106,7 +134,7 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
             </ul>
           </div>
         ) : (
-          <p>{t('player.allDone')}</p>
+          <p>{t('player.lastLesson')}</p>
         )
       }
       {
@@ -149,17 +177,50 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
       </ul>
     </div>
   </div>
+  <PageData id="lesson-facts" data={lessonFacts(lesson)} />
 </Base>
 <script>
-  import { must } from '../lib/client/ui';
-  import { progressStore, syncInBackground } from '../lib/progress';
+  import { $, fmt, must, pageData } from '../lib/client/ui';
+  import { onProgressChange, progressStore, syncInBackground } from '../lib/progress';
+  import { viewHref } from '../lib/progress/devices';
+  import { type LessonFacts, lessonView, missedTask } from '../lib/progress/state';
   import { paintStones } from '../scripts/stones';
 
   const main = document.querySelector<HTMLElement>('main[data-finished]');
   if (main) {
     const lesson = must(main.dataset.finished, 'data-finished');
+    const facts = pageData<LessonFacts>('lesson-facts');
+    // The end reached: noted, except in a tab that loaded again by itself (src/lib/progress/local.ts › held).
     progressStore().markLessonFinished(lesson);
-    paintStones(progressStore().get().lessons[lesson]);
-    syncInBackground();
+    const title = $('[data-done-title]');
+    const left = $('[data-done-left]');
+    const count = $('[data-done-count]');
+    const go = $<HTMLAnchorElement>('[data-done-continue]');
+    const paint = () => {
+      const p = progressStore().get().lessons[lesson];
+      paintStones(p);
+      const { status, view } = lessonView(p, facts, main.dataset.device);
+      const finished = status.state === 'finished';
+      main.dataset.state = finished ? 'finished' : 'end';
+      const said = title.textContent ?? '';
+      title.textContent = (finished ? title.dataset.done : title.dataset.end) ?? '';
+      // The browser's title (its tab, the history) says the same as the heading.
+      if (said && said !== title.textContent) document.title = document.title.replace(said, title.textContent);
+      const can = document.querySelector<HTMLElement>('[data-can-now]');
+      if (can) can.hidden = !finished;
+      left.hidden = finished;
+      count.hidden = status.toDo === 0;
+      count.textContent = fmt(count.dataset.text ?? '', { n: status.ticked, total: status.toDo });
+      const missed = finished ? undefined : missedTask(p, facts, view);
+      go.hidden = !missed;
+      if (missed) {
+        go.href = viewHref(`${main.dataset.lessonHref ?? ''}`, missed);
+        go.textContent = fmt(go.dataset.text ?? '', { n: missed.position });
+      }
+    };
+    paint();
+    // A tick in another tab, or the page shown again from the browser's memory.
+    onProgressChange(paint);
+    syncInBackground(paint);
   }
 </script>

@@ -222,7 +222,7 @@ test.describe('where to continue (with JavaScript)', () => {
     await expect(card(page).locator('[data-go]')).toHaveText(t('lessons.continue', { n: 4 }));
     // And the card made on this device carries the same step numbers.
     await page.goto('card/');
-    await expect(page.locator('[data-card]')).toHaveAttribute('data-restore', /#p=v3~900=1-4$/);
+    await expect(page.locator('[data-card]')).toHaveAttribute('data-restore', /#p=v4~m\d+~900=1-4$/);
   });
 
   test('nothing about the device is stored: only the allow-listed keys, no cookie', async ({ page, context }) => {

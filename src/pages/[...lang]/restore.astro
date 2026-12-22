@@ -118,7 +118,7 @@ const tasks = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, ti
     say(status, s.restore.askDeclined, 'info');
   });
 
-  // QR link: /restore/#p=v3~… (the fragment never reaches a server; lessons are named by number).
+  // QR link: /restore/#p=v4~m8~… (the fragment never reaches a server; lessons are named by number).
   const hash = new URLSearchParams(location.hash.slice(1)).get('p');
   if (hash !== null) {
     history.replaceState(null, '', location.pathname);

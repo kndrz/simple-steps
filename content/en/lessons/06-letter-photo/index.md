@@ -14,7 +14,7 @@
 # report a scam (police, national cyber security centre) and the phone number.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "47f9441c825e", practice: "df2fc2891060"}
+translatedFrom: {lang: lt, source: "ceddb7d96a15", practice: "df2fc2891060"}
 order: 6
 group: life
 reviewed: 2026-12-19
@@ -45,12 +45,12 @@ steps:
     text: |
       Put the sheet on a table, in a bright place. Hold the phone straight above the sheet.
 
-      The whole sheet must fit in the photo, and the letters must be sharp. Not sharp? Take the photo again.
+      Photograph only the lines you need, without your name, address or account number. Blurry? Take the photo again.
 
       On a computer? On your phone, open this website, then this lesson and step 2.
     image:
       src: media/shared/ai/photo-document.svg
-      alt: A phone held flat above a sheet of paper on a table. The whole sheet fits on the phone's screen. A sun shows that the place is bright.
+      alt: A phone held flat above a sheet of paper on a table. The phone's screen shows the text of the sheet. A sun shows that the place is bright.
     tip: 'To find your place on the phone, open this website there the way you opened it here. Press **Lessons**, open this lesson and go on to step 2.'
   - title: Add the photo to your question
     kind: do

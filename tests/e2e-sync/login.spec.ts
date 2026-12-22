@@ -118,6 +118,51 @@ test('a second device: ticks and finished lessons travel, steps only seen stay, 
   expect((await deviceLessons(a))['00-how-to-use']?.seenSteps).toEqual([1, first]);
 });
 
+/**
+ * The 2026-12-21 recheck: lesson 5 with all five tasks skipped reached the server as finished (a
+ * step 0 row) while My progress said 0 of 5. Site and server use the one rule of done
+ * (src/lib/progress/state.ts): an end with a task skipped stays on the device.
+ */
+test('an end with every task skipped stays on the device; with every task ticked the lesson is finished in the account', async ({
+  page,
+}) => {
+  const email = newEmail('ending');
+  await page.goto('lessons/');
+  // The site's lessons with their steps and tasks, as the page hands them to sync.
+  const lessons: { id: string; steps: unknown; ticks: number[] }[] = JSON.parse(
+    await page.evaluate(() => JSON.parse(document.getElementById('site-settings')!.textContent!).lessons),
+  );
+  const [skipped, other] = lessons.filter((l) => typeof l.steps === 'number' && l.ticks.length > 0 && l.id !== '00-how-to-use');
+  test.skip(!skipped || !other, 'fewer than two lessons with tasks and one list of steps');
+  // Every task of one lesson skipped, its end reached (0 of n); one task of another ticked.
+  await page.goto(`lessons/${skipped!.id}/1/`);
+  await page.goto(`lessons/${skipped!.id}/done/`);
+  await expect(page.locator('h1')).toHaveText(t('player.lessonEnd'));
+  await tick(page, `lessons/${other!.id}/${other!.ticks[0]}/`);
+  await logIn(page, email);
+  await expect.poll(async () => (await accountLessons(page))[other!.id]?.doneSteps).toEqual([other!.ticks[0]]);
+  expect((await accountLessons(page))[skipped!.id]).toBeUndefined();
+  expect((await deviceLessons(page))[skipped!.id]?.finishedAt).toBeTruthy(); // the device keeps its end
+
+  // Every task ticked, then the end: finished, so the account has it too.
+  for (const n of skipped!.ticks) await tick(page, `lessons/${skipped!.id}/${n}/`);
+  await page.goto(`lessons/${skipped!.id}/done/`);
+  await expect(page.locator('h1')).toHaveText(t('player.lessonDone'));
+  await expect.poll(async () => (await accountLessons(page))[skipped!.id]?.finishedAt).toBeTruthy();
+  expect((await accountLessons(page))[skipped!.id]?.doneSteps).toEqual(skipped!.ticks);
+
+  // A task taken away: not finished any more, in the account too (the second 2026-12-21 recheck).
+  await tick(page, `lessons/${skipped!.id}/${skipped!.ticks[0]}/`, false);
+  await expect.poll(async () => (await accountLessons(page))[skipped!.id]?.finishedAt).toBeUndefined();
+  await page.goto(`lessons/${skipped!.id}/done/`);
+  await expect(page.locator('h1')).toHaveText(t('player.lessonEnd'));
+  // Ticked again: finished again, in both places.
+  await tick(page, `lessons/${skipped!.id}/${skipped!.ticks[0]}/`);
+  await page.goto(`lessons/${skipped!.id}/done/`);
+  await expect(page.locator('h1')).toHaveText(t('player.lessonDone'));
+  await expect.poll(async () => (await accountLessons(page))[skipped!.id]?.finishedAt).toBeTruthy();
+});
+
 test('download my data includes the account; log out keeps the device progress', async ({ page }) => {
   const email = newEmail('export');
   const [task] = await tasksOf(page, lesson0, 1);

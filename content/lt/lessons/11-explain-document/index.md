@@ -49,9 +49,11 @@ steps:
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Popierinis dokumentas? Paspauskite **+** (1), tada **Kamera** (2). Prie kompiuterio? Pamoką tęskite telefone.
+      Popierinis dokumentas? Paspauskite **+** (1), tada **Kamera** (2). Prie kompiuterio? Tęskite telefone.
 
-      El. laiškas ar failas? Į laukelį įklijuokite jo tekstą.
+      El. laiškas ar failas? Įklijuokite tekstą.
+
+      Siųskite tik reikalingas eilutes – be vardų, adresų ir sąskaitų numerių.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
       alt: 'Telefonas, jo naršyklėje – „ChatGPT“, viršuje – chatgpt.com. Dešinėje padidinta ekrano apačia: 1 – pliuso ženklas prie teksto laukelio, 2 – pirmoji meniu eilutė su fotoaparatu.'

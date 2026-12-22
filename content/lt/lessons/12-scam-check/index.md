@@ -78,7 +78,9 @@ steps:
 
       Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti**. Kompiuteryje – „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
 
-      Skambutis? Eikite į 4 žingsnį.
+      Siųskite tik reikalingas eilutes – be vardų, adresų ir sąskaitų numerių.
+
+      Skambutis? – 4 žingsnis.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'

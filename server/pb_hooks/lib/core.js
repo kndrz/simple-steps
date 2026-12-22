@@ -187,18 +187,20 @@ function validRanges(text, min, max) {
 
 /**
  * What a word code keeps: the card's QR text as the site makes it (src/lib/progress/card.ts
- * encodeProgress), "v3~f=0-21,30~5=1-3,7.2!~12=1-4": lesson numbers, step ranges seen, after "."
- * the steps ticked "I did it", "!" = end reached, "f=" = lessons finished with every task done,
- * without their steps. Cards made before ticks were kept ("v2~…", no ".") are taken too. No
- * times, no names, no ids. Returns the text, or null for anything else (another type or version,
- * other characters, too long, a number out of range): the server stores only what a real card holds.
+ * encodeProgress), "v4~m8~f=0-21,30~5=1-3,7.2!~12=1-4": the card's revision ("m8", the step moves
+ * its numbers follow), lesson numbers, step ranges seen, after "." the steps ticked "I did it",
+ * "!" = end reached, "f=" = lessons finished with every task done, without their steps. Older
+ * cards ("v3~…" with ticks, "v2~…" without) are taken too. No times, no names, no ids. Returns
+ * the text, or null for anything else (another type or version, other characters, too long, a
+ * number out of range): the server stores only what a real card holds.
  */
 function cleanCardText(input) {
   if (typeof input !== 'string' || input.length > CARD_MAX) return null;
-  if (!/^v[23](~[0-9f=,!.-]+)+$/.test(input)) return null;
-  const v3 = input.charAt(1) === '3';
+  if (!/^(v[23]|v4~m\d{1,4})(~[0-9f=,!.-]+)+$/.test(input)) return null;
+  const v3 = input.charAt(1) !== '2'; // v3 and v4 carry ticks
   const parts = input.split('~');
-  for (let i = 1; i < parts.length; i++) {
+  // A v4 card's second part is its revision ("m8": the step moves it follows, src/lib/progress/moves.ts).
+  for (let i = input.charAt(1) === '4' ? 2 : 1; i < parts.length; i++) {
     const finished = /^f=([0-9,-]+)$/.exec(parts[i]);
     if (finished) {
       if (!validRanges(finished[1], 0, MAX_LESSON_NUMBER)) return null;
@@ -214,6 +216,30 @@ function cleanCardText(input) {
     if (seen === '' && !ticked && lesson[4] !== '!') return null;
   }
   return input;
+}
+
+/**
+ * A sound card text (cleanCardText) as a word code keeps it: the ticks, the end marker and the
+ * "f=" list, never the steps only opened (finding 14 of the 2026-12-20 review, the 2026-12-21
+ * recheck: the word code kept the visits the QR code carries). "v4~m8~5=1-3.2!~7=1-4" →
+ * "v4~m8~5=.2!" (lesson 7 had only steps opened). Null when nothing is left, or for null. The site
+ * sends it so already (src/lib/progress/card.ts › forServer); this keeps an older page's copy the same.
+ */
+function cardWithoutVisits(card) {
+  if (card === null) return null;
+  const parts = card.split('~');
+  const head = card.charAt(1) === '4' ? 2 : 1;
+  const kept = parts.slice(0, head);
+  for (let i = head; i < parts.length; i++) {
+    if (parts[i].indexOf('f=') === 0) {
+      kept.push(parts[i]);
+      continue;
+    }
+    const lesson = /^(\d{1,4})=[0-9,-]*(?:\.([0-9,-]+))?(!?)$/.exec(parts[i]);
+    if (!lesson || (!lesson[2] && !lesson[3])) continue; // only steps opened: not kept
+    kept.push(lesson[1] + '=' + (lesson[2] ? '.' + lesson[2] : '') + lesson[3]);
+  }
+  return kept.length > head ? kept.join('~') : null;
 }
 
 /** A new card code must look like the ones the site makes (lookups stay lenient). */
@@ -236,9 +262,11 @@ function siteCodeCap(envValue) {
 
 
 /**
- * Server storage, one row per (lesson, step): step 0 = the lesson's end reached (done_at = when,
- * the first time wins); any other step = its "I did it" tick, done_at = when it last changed,
- * `undone` = the tick was taken away then (kept, so the learner's other devices learn it).
+ * Server storage, one row per (lesson, step): step 0 = the lesson finished (done_at = when, the
+ * first time wins; the site sends it only for a lesson finished by its one rule of done, every task
+ * ticked: src/lib/progress/merge.ts › syncPayload, so an end with a task skipped never gets
+ * here); any other step = its "I did it" tick, done_at = when it last changed, `undone` = the tick
+ * was taken away then (kept, so the learner's other devices learn it).
  */
 function progressToRows(progress) {
   const rows = [];
@@ -258,6 +286,8 @@ function rowsToProgress(rows) {
   const lessons = {};
   let updated = '';
   for (const r of rows) {
+    // A lesson's end withdrawn (a task of it taken away since, planMerge) says nothing.
+    if (r.step === 0 && r.undone) continue;
     const at = toIso(r.done_at);
     const l = lessons[r.lesson] || (lessons[r.lesson] = { seenSteps: [], updatedAt: at });
     if (r.step === 0) l.finishedAt = at;
@@ -276,15 +306,27 @@ function rowsToProgress(rows) {
 /**
  * Stored rows and incoming rows → which rows to insert and which to update (council 2026-12-20,
  * the same rule as src/lib/progress/merge.ts mergeProgress). Nothing is ever deleted by a sync.
- * The end of a lesson keeps its earliest time. A tick: the later change wins, on the same time
- * the tick; when both say the same, the earlier time stays.
+ * A tick: the later change wins, on the same time the tick; when both say the same, the earlier
+ * time stays.
+ *
+ * The lesson finished (step 0) agrees with its ticks (the second 2026-12-21 recheck): it holds
+ * only while no tick of the lesson is taken away. A tick taken away withdraws it (`undone`, kept
+ * so the account says so), and a lesson's end that comes in while a tick of it is taken away is
+ * not stored. The site sends the end again once every task is ticked (merge.ts › syncPayload); it
+ * then holds again, with that time. Otherwise the end keeps its earliest time. The server does not
+ * know the lessons' tasks: a lesson with a task never ticked is the site's to leave out.
  */
 function planMerge(existing, incoming) {
   const byKey = {};
   for (const r of existing) byKey[r.lesson + ':' + r.step] = r;
   const insert = [];
   const update = [];
+  const ends = [];
   for (const r of incoming) {
+    if (r.step === 0) {
+      ends.push(r);
+      continue;
+    }
     const key = r.lesson + ':' + r.step;
     const old = byKey[key];
     if (!old) {
@@ -294,14 +336,50 @@ function planMerge(existing, incoming) {
     }
     const at = parseDate(r.done_at);
     const oldAt = parseDate(old.done_at);
-    const same = r.step === 0 || !r.undone === !old.undone;
     let wins;
-    if (same) wins = at < oldAt;
+    if (!r.undone === !old.undone) wins = at < oldAt;
     else wins = at > oldAt || (at === oldAt && !r.undone);
     if (wins) {
-      const next = { id: old.id, done_at: r.done_at, undone: r.step === 0 ? false : !!r.undone };
+      const next = { id: old.id, done_at: r.done_at, undone: !!r.undone };
       update.push(next);
       byKey[key] = { lesson: r.lesson, step: r.step, id: old.id, done_at: next.done_at, undone: next.undone };
+    }
+  }
+  // After the ticks: which lessons have a tick taken away now, and since when.
+  const takenAway = {};
+  for (const key of Object.keys(byKey)) {
+    const r = byKey[key];
+    if (r.step === 0 || !r.undone) continue;
+    const at = parseDate(r.done_at);
+    if (!(r.lesson in takenAway) || at > takenAway[r.lesson].at) takenAway[r.lesson] = { at: at, done_at: r.done_at };
+  }
+  const incomingEnd = {};
+  for (const r of ends) incomingEnd[r.lesson] = r;
+  const lessonsWithEnd = {};
+  for (const key of Object.keys(byKey)) if (byKey[key].step === 0) lessonsWithEnd[byKey[key].lesson] = true;
+  for (const lesson of Object.keys(incomingEnd)) lessonsWithEnd[lesson] = true;
+  for (const lesson of Object.keys(lessonsWithEnd)) {
+    const key = lesson + ':0';
+    const old = byKey[key];
+    const r = incomingEnd[lesson];
+    const away = takenAway[lesson];
+    if (away) {
+      // Not finished: a stored end is withdrawn, an incoming one is not stored.
+      if (old && !old.undone) {
+        update.push({ id: old.id, done_at: away.done_at, undone: true });
+        byKey[key] = { lesson: lesson, step: 0, id: old.id, done_at: away.done_at, undone: true };
+      }
+      continue;
+    }
+    if (!r) continue;
+    if (!old) {
+      const row = { lesson: lesson, step: 0, done_at: r.done_at, undone: false };
+      byKey[key] = row;
+      insert.push(row);
+    } else if (old.undone || parseDate(r.done_at) < parseDate(old.done_at)) {
+      // Finished again (every task ticked once more), or an earlier time for the same end.
+      update.push({ id: old.id, done_at: r.done_at, undone: false });
+      byKey[key] = { lesson: lesson, step: 0, id: old.id, done_at: r.done_at, undone: false };
     }
   }
   return { insert: insert, update: update, total: Object.keys(byKey).length };
@@ -404,6 +482,7 @@ module.exports = {
   purgeCutoffs,
   pickLang,
   cleanCardText,
+  cardWithoutVisits,
   isNewWordCode,
   failedTriesBlock,
   siteCodeCap,

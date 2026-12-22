@@ -4,7 +4,7 @@
  *   SYNC_SHOTS=docs/screenshots npm run sync-e2e -- tests/e2e-sync/shots.spec.ts
  */
 import { devices, expect, test, type Browser, type Page } from '@playwright/test';
-import { codeFor, newEmail, t } from './helpers';
+import { codeFor, newEmail, t, tickFirstTask } from './helpers';
 
 const out = process.env.SYNC_SHOTS;
 test.skip(!out, 'screenshots only on request (SYNC_SHOTS=<dir>)');
@@ -24,6 +24,7 @@ async function run(browser: Browser, device: keyof typeof variants) {
   const page = await ctx.newPage();
   const email = newEmail(`shots-${device}`);
   await page.goto(`lessons/00-how-to-use/1/`);
+  await tickFirstTask(page, 'lessons/00-how-to-use/'); // a word code keeps ticks, never steps only opened
   await page.goto(`lessons/00-how-to-use/done/`);
 
   await page.goto(`save/`);

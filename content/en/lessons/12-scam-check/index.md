@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "69688dad2df3", practice: "8e625a3afee0"}
+translatedFrom: {lang: lt, source: "379de0b55332", practice: "8e625a3afee0"}
 countryChecked: [short 4, step 7 tip]
 order: 12
 group: safe
@@ -75,7 +75,9 @@ steps:
 
       Hold your finger in the text field and choose **Paste**. On a computer: Ctrl and V (Mac: Cmd and V). Do not send it yet.
 
-      A call? Go on to step 4.
+      Share only the lines you need, without names, addresses or account numbers.
+
+      A call? See step 4.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'

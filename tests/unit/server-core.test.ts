@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { CARD_MAX, encodeProgress } from '../../src/lib/progress/card';
 import { mergeProgress, syncPayload } from '../../src/lib/progress/merge';
+import { factsById, isFinished } from '../../src/lib/progress/state';
 import type { ProgressData } from '../../src/lib/progress/types';
 
 const require = createRequire(import.meta.url);
@@ -74,8 +75,49 @@ describe('progress on the server: ticks and finished lessons only (finding 14 of
       updatedAt: '',
       lessons: { x: { seenSteps: [1, 2, 3], doneSteps: [2], updatedAt: '2026-12-13T10:00:00.000Z' } },
     };
-    expect(JSON.stringify(syncPayload(device))).not.toContain('seenSteps');
-    expect(syncPayload(device).lessons.x).toEqual({ doneSteps: [2], tickedAt: { 2: '2026-12-13T10:00:00.000Z' } });
+    expect(JSON.stringify(syncPayload(device, () => false))).not.toContain('seenSteps');
+    expect(syncPayload(device, () => false).lessons.x).toEqual({ doneSteps: [2], tickedAt: { 2: '2026-12-13T10:00:00.000Z' } });
+  });
+
+  /**
+   * The 2026-12-21 recheck: lesson 5 with all five tasks skipped reached the server as finished
+   * (a step 0 row) while My progress said 0 of 5. Sync asks the one rule of done (state.ts).
+   */
+  it('an end with every task skipped is not sent as finished; an end with every task done is', () => {
+    const at = '2026-12-13T10:00:00.000Z';
+    const facts = factsById(
+      JSON.stringify([
+        { id: '05-first-ai-question', steps: 7, ticks: [2, 4, 5, 6, 7] },
+        { id: '13-what-is-ai', steps: 4, ticks: [] },
+      ]),
+    );
+    const device: ProgressData = {
+      version: 1,
+      updatedAt: at,
+      lessons: {
+        '05-first-ai-question': { seenSteps: [1, 2, 3, 4, 5, 6, 7], finishedAt: at, updatedAt: at }, // 0 of 5
+        '13-what-is-ai': { seenSteps: [1, 2, 3, 4], finishedAt: at, updatedAt: at }, // no task: the end is enough
+        '99-gone': { seenSteps: [1], doneSteps: [1], finishedAt: at, updatedAt: at }, // not on this site
+      },
+    };
+    const rule = (id: string, l: ProgressData['lessons'][string]) => isFinished(facts, id, l);
+    const sent = syncPayload(device, rule);
+    expect(sent.lessons['05-first-ai-question']).toBeUndefined();
+    expect(sent.lessons['13-what-is-ai']).toEqual({ doneSteps: [], tickedAt: {}, finishedAt: at });
+    expect(sent.lessons['99-gone']).toEqual({ doneSteps: [1], tickedAt: { 1: at } });
+    // The server keeps what it gets: no step 0 row for the lesson with its tasks skipped.
+    const rows = core.progressToRows(core.cleanProgress(sent, NOW));
+    expect(rows.filter((r: { lesson: string }) => r.lesson === '05-first-ai-question')).toEqual([]);
+    // Every task ticked: finished, its end goes too.
+    device.lessons['05-first-ai-question']!.doneSteps = [2, 4, 5, 6, 7];
+    const done = syncPayload(device, rule).lessons['05-first-ai-question'];
+    expect(done?.finishedAt).toBe(at);
+    expect(core.progressToRows(core.cleanProgress(syncPayload(device, rule), NOW))).toContainEqual({
+      lesson: '05-first-ai-question',
+      step: 0,
+      done_at: at,
+      undone: false,
+    });
   });
 
   it('rejects bad shapes', () => {
@@ -113,20 +155,77 @@ describe('progress on the server: ticks and finished lessons only (finding 14 of
     const existing = [
       { id: 'a', lesson: 'x', step: 1, done_at: '2026-12-01 10:00:00.000Z', undone: false },
       { id: 'b', lesson: 'x', step: 0, done_at: '2026-12-05 10:00:00.000Z', undone: false },
+      { id: 'c', lesson: 'y', step: 1, done_at: '2026-12-01 10:00:00.000Z', undone: false },
     ];
     const incoming = [
-      { lesson: 'x', step: 1, done_at: '2026-12-10T10:00:00.000Z', undone: true },
+      { lesson: 'y', step: 1, done_at: '2026-12-10T10:00:00.000Z', undone: true },
       { lesson: 'x', step: 2, done_at: '2026-12-10T10:00:00.000Z', undone: false },
       { lesson: 'x', step: 0, done_at: '2026-12-02T10:00:00.000Z', undone: false },
     ];
     const plan = core.planMerge(existing, incoming);
     expect(plan.insert).toEqual([{ lesson: 'x', step: 2, done_at: '2026-12-10T10:00:00.000Z', undone: false }]);
     expect(plan.update).toEqual([
-      { id: 'a', done_at: '2026-12-10T10:00:00.000Z', undone: true },
+      { id: 'c', done_at: '2026-12-10T10:00:00.000Z', undone: true },
       { id: 'b', done_at: '2026-12-02T10:00:00.000Z', undone: false },
     ]);
-    expect(plan.total).toBe(3);
+    expect(plan.total).toBe(4);
     expect(core.planMerge(existing, []).insert).toEqual([]);
+  });
+
+  /**
+   * The second 2026-12-21 recheck: the server kept a lesson finished after its ticks were taken
+   * away, and took an end that came with a tick taken away. The end holds only while no tick of the
+   * lesson is taken away; the site sends it again once every task is ticked.
+   */
+  it('a tick taken away withdraws the lesson finished; an end with a tick taken away is not stored; finished again holds', () => {
+    const at = (d: string) => `2026-12-${d}T10:00:00.000Z`;
+    const existing = [
+      { id: 't1', lesson: 'x', step: 1, done_at: at('01'), undone: false },
+      { id: 't2', lesson: 'x', step: 2, done_at: at('01'), undone: false },
+      { id: 'end', lesson: 'x', step: 0, done_at: at('02'), undone: false },
+    ];
+    // Every tick taken away on another device (it sends no end: the lesson is not finished there).
+    const away = core.planMerge(existing, [
+      { lesson: 'x', step: 1, done_at: at('05'), undone: true },
+      { lesson: 'x', step: 2, done_at: at('06'), undone: true },
+    ]);
+    expect(away.update).toContainEqual({ id: 'end', done_at: at('06'), undone: true });
+    const stored = [
+      { id: 't1', lesson: 'x', step: 1, done_at: at('05'), undone: true },
+      { id: 't2', lesson: 'x', step: 2, done_at: at('06'), undone: true },
+      { id: 'end', lesson: 'x', step: 0, done_at: at('06'), undone: true },
+    ];
+    expect(core.rowsToProgress(stored).lessons.x.finishedAt).toBeUndefined();
+    // An old device still sends the end with its ticks older than the removal: it does not come back.
+    const old = core.planMerge(stored, [
+      { lesson: 'x', step: 1, done_at: at('01'), undone: false },
+      { lesson: 'x', step: 0, done_at: at('02'), undone: false },
+    ]);
+    expect(old.update).toEqual([]);
+    expect(old.insert).toEqual([]);
+    // A new lesson's end that comes with a tick taken away: not stored.
+    const fresh = core.planMerge(
+      [],
+      [
+        { lesson: 'y', step: 1, done_at: at('03'), undone: true },
+        { lesson: 'y', step: 0, done_at: at('03'), undone: false },
+      ],
+    );
+    expect(fresh.insert).toEqual([{ lesson: 'y', step: 1, done_at: at('03'), undone: true }]);
+    // Every task ticked again, and the site sends the end: it holds again, with that time.
+    const again = core.planMerge(stored, [
+      { lesson: 'x', step: 1, done_at: at('08'), undone: false },
+      { lesson: 'x', step: 2, done_at: at('08'), undone: false },
+      { lesson: 'x', step: 0, done_at: at('08'), undone: false },
+    ]);
+    expect(again.update).toContainEqual({ id: 'end', done_at: at('08'), undone: false });
+    // The server's answer, merged on the device, agrees with the device's one rule.
+    const after = [
+      { id: 't1', lesson: 'x', step: 1, done_at: at('08'), undone: false },
+      { id: 't2', lesson: 'x', step: 2, done_at: at('08'), undone: false },
+      { id: 'end', lesson: 'x', step: 0, done_at: at('08'), undone: false },
+    ];
+    expect(core.rowsToProgress(after).lessons.x).toMatchObject({ doneSteps: [1, 2], finishedAt: at('08') });
   });
 });
 
@@ -205,7 +304,15 @@ describe('the browser and the server keep the same tick', () => {
     it(c.name, () => {
       // The server: what the device sends joins the stored rows.
       const existing = serverRows(c);
-      const plan = core.planMerge(existing, core.progressToRows(core.cleanProgress(syncPayload(deviceProgress(c)), NOW)));
+      const plan = core.planMerge(
+        existing,
+        core.progressToRows(
+          core.cleanProgress(
+            syncPayload(deviceProgress(c), () => true),
+            NOW,
+          ),
+        ),
+      );
       const rows = [...existing.map((r) => ({ ...r })), ...plan.insert];
       for (const u of plan.update) Object.assign(rows.find((r) => r.id === u.id)!, { done_at: u.done_at, undone: u.undone });
       const kept = core.rowsToProgress(rows).lessons.x;
@@ -413,6 +520,15 @@ describe('word codes keep the card text, the same as the QR code', () => {
     expect(longest.length).toBe(CARD_MAX);
     expect(core.cleanCardText(longest)).toBe(longest);
     expect(core.cleanCardText(longest.replace('v2~1=1', 'v2~1=11'))).toBeNull();
+  });
+
+  it('keeps the ticks and finished lessons of a card, never the steps only opened', () => {
+    expect(core.cardWithoutVisits(core.cleanCardText('v4~m8~5=1-3.2!~7=1-4~9=!'))).toBe('v4~m8~5=.2!~9=!');
+    expect(core.cardWithoutVisits(core.cleanCardText('v3~f=0-3~5=1.2~6=1-2'))).toBe('v3~f=0-3~5=.2');
+    expect(core.cardWithoutVisits(core.cleanCardText('v2~5=1-3!~7=1'))).toBe('v2~5=!');
+    // Only steps opened: nothing to keep.
+    for (const t of ['v2~1=1', 'v4~m8~1=1-4~2=3']) expect(core.cardWithoutVisits(core.cleanCardText(t)), t).toBeNull();
+    expect(core.cardWithoutVisits(null)).toBeNull();
   });
 
   it('checks a long hostile text quickly', () => {

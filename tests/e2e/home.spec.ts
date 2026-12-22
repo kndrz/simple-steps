@@ -193,7 +193,12 @@ test('home: "Continue where you stopped" leads to the step the learner was on, a
     .goto(`${guideUrl}1/`)
     .then(() => page.locator('.step-count').innerText())
     .then((s) => Number(s.match(/(\d+)\D*$/)![1]));
-  await page.evaluate((key) => localStorage.removeItem(key), `${config.siteId}:progress:v1`);
+  // A new learner on a fresh device: no progress, and no tab that worked for someone before
+  // (a tab whose progress went away under it waits for the learner to act, src/lib/progress/local.ts).
+  await page.evaluate((key) => {
+    localStorage.removeItem(key);
+    sessionStorage.clear();
+  }, `${config.siteId}:progress:v1`);
   const n = total - 1;
   await page.goto(`${guideUrl}${n}/`);
   await page.goto('');

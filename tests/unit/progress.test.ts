@@ -174,6 +174,117 @@ describe('two tabs on one device', () => {
     expect(storage.map.size).toBe(1);
   });
 
+  /**
+   * The 2026-12-21 recheck: an end page left open loaded again after "Delete my progress" in another
+   * tab and marked its lesson finished again; after "Add a learner" it gave the lesson to the new
+   * learner. A page that loads again by itself is held: it writes nothing until the learner acts.
+   */
+  it('a page that loads again after a deletion or a new learner writes nothing by itself until the learner acts', () => {
+    const storage = new MemoryStorage();
+    const session = { a: new MemoryStorage(), b: new MemoryStorage() };
+    const tabA = () => new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
+    const tabB = () => new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.b);
+    const a = tabA();
+    a.markStepSeen('14-ai', 1);
+    a.markLessonFinished('14-ai'); // the end page, left open
+    expect(a.isHeld()).toBe(false);
+    const b = tabB();
+    b.reset(); // "Delete my progress" in the other tab
+    const reloaded = tabA(); // the old tab loads again by itself
+    expect(reloaded.isHeld()).toBe(true);
+    reloaded.markLessonFinished('14-ai');
+    reloaded.markStepSeen('14-ai', 3);
+    expect(tabB().get().lessons).toEqual({});
+    // A learner added and picked in the other tab: the old tab, loaded again, gives them nothing.
+    const ona = b.createProfile('Ona');
+    b.setActiveProfile(ona.id);
+    const again = tabA();
+    expect(again.isHeld()).toBe(true);
+    again.markLessonFinished('14-ai');
+    again.markStepSeen('14-ai', 2);
+    expect(tabB().activeProfile().label).toBe('Ona');
+    expect(tabB().exportProfile().progress.lessons).toEqual({});
+    for (const p of tabB().listProfiles()) expect(tabB().get(p.id).lessons).toEqual({});
+    // The learner acts on the page: from then on the tab records as usual, for its own learner.
+    again.adopt();
+    expect(again.isHeld()).toBe(false);
+    again.markStepSeen('14-ai', 2);
+    expect(again.activeProfile().id).not.toBe(ona.id);
+    expect(tabB().get(again.activeProfile().id).lessons['14-ai']?.seenSteps).toEqual([2]);
+    expect(tabB().get(ona.id).lessons).toEqual({});
+  });
+
+  /**
+   * The second 2026-12-21 recheck: after "Who is learning?" in another tab, any press on the old
+   * tab made it work for the other learner, and its next tick went into their progress. A tab
+   * keeps its own learner; picking one is for the tab it is done in and for the tabs opened after.
+   */
+  it('a learner picked in another tab never takes over an open tab: its presses and ticks stay with its learner', () => {
+    const storage = new MemoryStorage();
+    const session = { a: new MemoryStorage(), b: new MemoryStorage() };
+    const tabA = () => new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
+    const tabB = () => new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.b);
+    const a = tabA();
+    a.markStepSeen('05-ai', 1);
+    const ana = a.activeProfile();
+    const b = tabB();
+    const ben = b.createProfile('Ben');
+    b.setActiveProfile(ben.id);
+    expect(a.isStale()).toBe(true);
+    const reloaded = tabA(); // the old tab loads again
+    expect(reloaded.activeProfile().id).toBe(ana.id);
+    expect(reloaded.get().lessons['05-ai']?.seenSteps).toEqual([1]); // it shows its learner's progress
+    reloaded.adopt(); // a press on the page
+    reloaded.setStepDone('05-ai', 1, true);
+    expect(tabB().get(ben.id).lessons).toEqual({});
+    expect(tabB().get(ana.id).lessons['05-ai']?.doneSteps).toEqual([1]);
+    expect(tabB().activeProfile().id).toBe(ben.id); // the other tab keeps Ben
+    // A tab opened now starts with the learner picked last; picking in the old tab switches only it and new tabs.
+    const fresh = new LocalProgressStore('site', storage, '🙂', clock, () => {}, new MemoryStorage());
+    expect(fresh.activeProfile().id).toBe(ben.id);
+    reloaded.setActiveProfile(ben.id);
+    expect(reloaded.activeProfile().id).toBe(ben.id);
+    // A tab whose learner was removed goes on with the device's learner, writing nothing by itself.
+    tabB().setActiveProfile(ana.id);
+    tabA().deleteProfile(ana.id);
+    const orphan = tabB();
+    expect(orphan.activeProfile().id).toBe(ben.id);
+    expect(orphan.isHeld()).toBe(true);
+  });
+
+  it('a tick is the learner acting; a new tab and the tab that deleted record as usual', () => {
+    const storage = new MemoryStorage();
+    const session = { a: new MemoryStorage(), b: new MemoryStorage() };
+    const a = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
+    a.markStepSeen('05-ai', 1);
+    const b = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.b);
+    b.reset();
+    b.markStepSeen('05-ai', 4); // the tab that deleted goes on
+    const reloaded = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
+    reloaded.setStepDone('05-ai', 2, true); // ticked by the learner: written, and the tab records again
+    expect(reloaded.isHeld()).toBe(false);
+    reloaded.markStepSeen('05-ai', 2);
+    const fresh = new LocalProgressStore('site', storage, '🙂', clock, () => {}, new MemoryStorage()); // a new tab
+    expect(fresh.isHeld()).toBe(false);
+    fresh.markStepSeen('05-ai', 5);
+    expect(fresh.get().lessons['05-ai']).toMatchObject({ seenSteps: [2, 4, 5], doneSteps: [2] });
+  });
+
+  it('after the last learner is removed, an old tab loaded again writes nothing until the learner acts', () => {
+    const storage = new MemoryStorage();
+    const session = { a: new MemoryStorage(), b: new MemoryStorage() };
+    const a = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
+    a.markLessonFinished('14-ai');
+    const b = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.b);
+    b.deleteProfile(b.activeProfile().id);
+    const reloaded = new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
+    reloaded.markLessonFinished('14-ai');
+    expect(storage.map.size).toBe(0);
+    reloaded.adopt();
+    reloaded.markStepSeen('14-ai', 1);
+    expect(storage.map.size).toBe(1);
+  });
+
   it('adds a card or the account to what is stored now, never over it', () => {
     const { a, b, again } = tabs();
     b.setStepDone('01-email', 2, true);

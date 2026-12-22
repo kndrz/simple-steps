@@ -14,24 +14,13 @@
 import { $ } from '../lib/client/ui';
 import { onProgressChange, progressStore, syncInBackground, type ProgressData } from '../lib/progress';
 import { parseVariants, viewHref } from '../lib/progress/devices';
-import { begun, type LessonFacts, lessonView } from '../lib/progress/state';
+import { begun, type LessonFacts, factsById, lessonView } from '../lib/progress/state';
 
 const list = document.querySelector<HTMLElement>('[data-lesson-list]');
 
 /** The site's lessons with steps, in the walking order, with their steps and tasks (data-walk on the list). */
 function walkingOrder(text: string | undefined): (LessonFacts & { id: string })[] {
-  try {
-    const lessons: unknown = JSON.parse(text ?? '[]');
-    if (!Array.isArray(lessons)) return [];
-    return lessons.flatMap((l) => {
-      if (!l || typeof l.id !== 'string') return [];
-      const steps = typeof l.steps === 'number' ? l.steps : parseVariants(JSON.stringify(l.steps));
-      const ticks = Array.isArray(l.ticks) ? l.ticks.filter((n: unknown): n is number => Number.isInteger(n)) : [];
-      return steps === undefined ? [] : [{ id: l.id, steps, ticks }];
-    });
-  } catch {
-    return [];
-  }
+  return [...factsById(text)].map(([id, facts]) => ({ id, ...facts }));
 }
 
 function render(data: ProgressData) {

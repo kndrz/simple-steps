@@ -826,6 +826,18 @@ main:has(> .cover) {
 .done .stones {
   margin: 0 0 var(--s-5);
 }
+/* Not finished yet (src/lib/progress/state.ts): "Tasks done: 2 of 5" and the way back to the first
+   task skipped, where "You can now:" stands once every task is done. No tick: green means finished. */
+main[data-state="end"] .done-badge {
+  display: none;
+}
+.done-left {
+  margin: 0 0 var(--s-4);
+}
+.done-count {
+  margin: 0 0 var(--s-3);
+  font-size: var(--t-read);
+}
 /* "You can now:" the skills of the lesson, each with a green tick (the colour of done, never amber:
    the next lesson is the key to press). No sheet around it: the next lesson's key comes right under
    it and stays on a phone's first screen; "Print my progress card" waits under that key. */

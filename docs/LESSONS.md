@@ -199,9 +199,11 @@ easy results." So every lesson:
   learner needs it to get the result. Read it as a 45 to 55-year-old who wants it done; what they
   would skip goes.
 - **Safety only where an action is truly risky**, as one calm line (never tell anyone the SMS code;
-  "There is no need to send AI your passwords or card PINs"). Never a step of its own, never a ritual
-  repeated on every screen. Scams, codes and passwords are taught in the Stay-safe lessons (track
-  `safe`, recipe `stay-safe`).
+  "There is no need to send AI your passwords or card PINs"). Where a whole letter, document or
+  message goes to AI, one calm sentence in sight in that step's text says to send only what is
+  needed ("Share only the lines you need, without names, addresses or account numbers.": lessons 6,
+  10 and 11). Never a step of its own, never a ritual repeated on every screen. Scams, codes and
+  passwords are taught in the Stay-safe lessons (track `safe`, recipe `stay-safe`).
 - **No busywork.** No paper to cut or write on, no copies to clean, no made-up letters to
   prepare, no checks "just in case". If a step only makes the learner feel watched, it goes.
 
