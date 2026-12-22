@@ -121,6 +121,8 @@ test('on a phone: the win, then the next lesson in sight, then the card', async 
 
 test('"Try it on your own" on the end page of a lesson whose practice.yaml has own:, never elsewhere: a plain line, nothing to press', () => {
   test.skip(test.info().project.name !== 'phone', 'reads the built pages once');
+  // A fork's copied lessons are drafts at first: no end page of theirs, nothing to show yet.
+  test.skip(!ends.some(({ p, id }) => ownTask(langOf(p), id)), 'no lesson of this site has a task on your own');
   const misses: string[] = [];
   let shown = 0;
   for (const { p, id } of ends) {
