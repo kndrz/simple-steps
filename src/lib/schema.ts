@@ -336,6 +336,13 @@ export const stepSchema = z.object({
    */
   open: openField.optional(),
   /**
+   * In the tab a `tab:` link opened (one of this website's own screens), an earlier key opened
+   * another of the site's pages, so the tab shows another title from this step on: that title, as
+   * the browser shows it ("Save my progress"). The way-back lines name the tab by it
+   * (src/lib/come-back.ts › wayBackLines; outside review of clarity round 4, lesson 2 steps 4-6).
+   */
+  inTab: z.string().min(1).optional(),
+  /**
    * This step teaches how to do a lesson's task on the same phone or computer and come back (lesson
    * 0): the come-back card links here. One step of one lesson per language.
    */

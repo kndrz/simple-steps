@@ -42,7 +42,7 @@ steps:
     text: |
       Press [**My progress**](tab:progress). It opens in a new tab, and this lesson stays in its own tab.
 
-      To come back here, choose this lesson's tab. On a phone, first press the square with a number (iPhone: ⋯, then “All Tabs”).
+      To come back here, choose this lesson's tab. On a phone, first press the square with a number (iPhone: two squares, or ⋯ and “All Tabs”).
     image:
       src: media/en/02-save-progress/2.webp
       alt: This step of the lesson. An arrow points at the link “My progress” in its text.
@@ -60,6 +60,7 @@ steps:
       unmarked: {Continue on another device: shown}
   - title: Type your email address
     kind: do
+    inTab: Save my progress
     text: |
       In the field **Your email address** (1), type your address. Check every letter.
 
@@ -107,7 +108,7 @@ steps:
   - title: Continue on another device
     kind: read
     text: |
-      On another phone or computer, open the email from “{{site.name}}” and press the link at its end. Do steps 2 to 6 there with the same address. Your finished lessons appear there too.
+      On another phone or computer, open the email from “{{site.name}}” and press the link at its end. Do steps 4 to 6 there with the same address. Your finished lessons appear there too.
 
       Not your own computer? When you finish, open **My progress**, press **My account**, then **Log out on this device**.
     image:

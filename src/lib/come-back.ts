@@ -72,6 +72,8 @@ export interface AwayStep {
   open?: unknown;
   image?: { src: string };
   video?: { mp4?: string; webm?: string; poster?: string };
+  /** The title the tab of one of this website's own screens shows from this step on (src/lib/schema.ts › inTab). */
+  inTab?: string;
 }
 
 /** Is this picture or clip one of this website's own (a capture of it, or its own drawing)? */
@@ -141,7 +143,8 @@ export interface StepWayBack {
  *   [**My progress**](tab:progress)) starts that screen's part like a key, named by the link's
  *   words: the steps to do after it on this website (its own pictures) go on in that tab, until the
  *   next key; another app's step (`away: true`) leaves it, as above (clarity round 4: lesson 2's
- *   steps 3, 4 and 6 had no way between the tabs);
+ *   steps 3, 4 and 6 had no way between the tabs). A step with `inTab:` names that tab by the
+ *   title it shows from then on (lesson 2: My progress → Save my progress after step 3);
  * - steps to read or to spot are read here, in the lesson: no line, and the site's part goes on; so
  *   is a step done away from any screen (`away: none`: on paper, by hand);
  * - the lesson that teaches the way back (`isHome`, lesson 0) has no line at all.
@@ -174,6 +177,8 @@ export function wayBackLines(steps: readonly AwayStep[], isHome = false): (StepW
     if (s.away === true) return { app: true };
     if (s.away === 'notice') return site === undefined ? { app: true } : siteLine({ app: true });
     if (own) {
+      // A key of the screen opened another of the site's pages in that tab: its tab has a new title.
+      if (s.inTab) site = s.inTab;
       if (s.away !== 'browser' && !goesAway(s)) return siteLine();
       own = false;
       site = undefined;
