@@ -1012,6 +1012,23 @@ describe('practice.yaml files', () => {
     for (const f of files) expect(problems(parse(readFileSync(f.path, 'utf8'))), f.path).toEqual([]);
   });
 
+  it('a reply never says a person got what was sent: the screen is a copy (lessons 23 and 24 said "Ana can see it")', () => {
+    // What the site says under every practice: nothing done there leaves the page. A reply may say
+    // what would happen in a real chat, never that it happened.
+    const real: Record<string, { says: RegExp; would: RegExp }> = {
+      en: { says: /\b(?:can see|sees|saw|got|gets|received|has read)\b/i, would: /\b(?:real|would)\b/i },
+      lt: { says: /(?<!\p{L})(?:mato|matė|gavo|gauna|perskaitė)(?!\p{L})/iu, would: /tikr|\p{L}+tų(?!\p{L})/iu },
+    };
+    for (const f of files.filter((g) => real[g.lang])) {
+      const { says, would } = real[f.lang]!;
+      type Task = { feedback?: { right?: string }; variant?: Task };
+      const practice = parse(readFileSync(f.path, 'utf8')) as { try?: { tasks?: Task[]; done?: { text?: string } } };
+      const tasks = (practice.try?.tasks ?? []).flatMap((t) => [t, ...(t.variant ? [t.variant] : [])]);
+      const replies = [...tasks.map((t) => t.feedback?.right ?? ''), practice.try?.done?.text ?? ''];
+      for (const reply of replies) if (says.test(reply)) expect(reply, f.path).toMatch(would);
+    }
+  });
+
   it('every language has the same lessons with practice', () => {
     const by = (lang: string) => files.filter((f) => f.lang === lang).map((f) => f.id);
     for (const lang of contentLangs()) expect(by(lang), lang).toEqual(by('en'));

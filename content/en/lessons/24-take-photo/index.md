@@ -7,7 +7,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 24-take-photo
 status: published
-translatedFrom: {lang: lt, source: "27eb683f2d68", practice: "ee6d82cb7340"}
+translatedFrom: {lang: lt, source: "27eb683f2d68", practice: "663ba7cb0f9b"}
 order: 24
 group: device
 title: Take a photo and send it

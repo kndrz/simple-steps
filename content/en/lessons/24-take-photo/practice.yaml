@@ -42,7 +42,7 @@ try:
       show: chosen
       ask: Send it. Press the round arrow next to the photo.
       feedback:
-        right: Sent. Ana can see your photo.
+        right: Sent. In a real chat, Ana would see your photo now.
         again: The round arrow is right next to the photo.
         hint: Press the dark circle with the arrow.
   done:

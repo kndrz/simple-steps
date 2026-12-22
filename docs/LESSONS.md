@@ -868,7 +868,9 @@ fix (`I am comign`).
 - **Feedback says where to look.** `again:` points at the place ("the long bar at the very top"),
   `hint:` nearly gives the answer. A part that is a typical mistake (an ad, a look-alike key) gets
   words of its own under `wrong:`. The site puts "Right." before `right:` and "Not there yet."
-  before `again:`, so neither starts with those words.
+  before `again:`, so neither starts with those words. Nothing done there leaves the page, so a reply
+  says what would happen in a real chat, never that it did ("In a real chat, Ana would see your
+  answer now", not "Ana can see your answer"; a unit test reads the replies).
 - **A missed task comes back once** ([decision 010](decisions/DECISIONS.md#010-the-teaching-loop-not-the-retention-game)).
   A task the learner answered wrong, asked the hint for, or let go of too soon (`hold: true`), returns once after the last task, in
   the order missed, on the screen as it was when it was first asked (`src/lib/practice-run.ts`).
