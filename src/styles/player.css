@@ -469,6 +469,7 @@ html.has-bottom-keys {
   max-width: var(--measure);
 }
 .player-head > .way-back,
+.player-body > .way-back,
 .step-extra-body > .way-back {
   padding-inline-start: var(--s-3);
   border-inline-start: 0.3rem solid var(--line-strong);

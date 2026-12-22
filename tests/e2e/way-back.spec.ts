@@ -7,7 +7,8 @@
  * ways by the tabs in full, with the site's name ("Switch to the Google tab: press ⧉ and choose it.
  * Come back the same way: choose this lesson."), wait in the step's "Help" fold after its text
  * (src/components/WayBack.astro, StepExtra.astro, src/lib/come-back.ts › wayBackLines). A step that
- * involves another app says first what to do, then, in that fold, "If you opened another app: …".
+ * involves another app says first what to do, then, in sight after its words, "If you opened another
+ * app: …".
  * "Show me how to switch tabs" (in the fold too) opens the drawing of the way over the step: the
  * lesson's address stays.
  * On a "Try it" step the Open key comes once the practice is finished, in sight under "Practice
@@ -27,8 +28,12 @@ import { agents, browserAgents, builtPages, config, openExtra, shownWays, standI
 const others = (config.locales as string[]).filter((l) => l !== config.defaultLocale);
 const ownLanguage = (p: string) => !others.some((o) => p.startsWith(`${o}/`));
 const html = (p: string) => readFileSync(`dist/${p}index.html`, 'utf8');
-/** A line with the ways in full, in a step's "Help" fold (not the one under the Open key, which has the class open-back too, nor the short one under the title). */
-const lineOf = (kind: string) => new RegExp(`<p class="way-back" [^>]*data-way-back="${kind}"`);
+/**
+ * A line with the ways in full: the site's in a step's "Help" fold (not the one under the Open key,
+ * which has the class open-back too, nor the short one under the title), the app's after the step's
+ * words (its own class too, way-back-app).
+ */
+const lineOf = (kind: string) => new RegExp(`<p class="way-back(?: way-back-${kind})?" [^>]*data-way-back="${kind}"`);
 /** The step's "Help" fold, as built: the last part of the step's body before the tick (or Back / Next). */
 const foldOf = (page: string) => page.split('<details class="step-extra"')[1]?.split(/<div class="tick"|<nav class="player-nav"/)[0];
 const steps = () => builtPages().filter((p) => ownLanguage(p) && /^lessons\/[^/]+\/\d+\/$/.test(p));
@@ -114,8 +119,8 @@ test("every step after an Open key that goes on in the site's tab names that tab
     if (decode(full[1]!) !== want.site || !words.startsWith(t('wayBack.site.label', { site: want.site }))) {
       misses.push(`${p}: the fold's line names "${full[1]}", not the site of its Open key, "${want.site}"`);
     }
-    // Both ways for every device (the page shows the reader's; a lesson for computers only, the
-    // computer's): to the site's tab, then back to this lesson, in the locale's words
+    // Both ways for every device (the page shows the reader's, a lesson for computers only too):
+    // to the site's tab, then back to this lesson, in the locale's words
     // (way-back.test.ts holds them to name the lesson).
     for (const f of full[2] ? [full[2]] : ['any', ...Object.keys(agents)]) {
       if (!words.includes(plain(t(`wayBack.site.${f}`, { site: want.site })))) misses.push(`${p}: no ${f} way in "${words}"`);
@@ -197,19 +202,29 @@ test('open, two pages further in the new tab, back to the lesson: its next step 
   }
 });
 
-test('a step that involves another app says what to do first, then, in its "Help" fold, "If you opened another app: …"', async ({
+test('a step that involves another app says what to do first, then, in sight after its words, "If you opened another app: …"', async ({
   browser,
 }, info) => {
   test.skip(info.project.name !== 'phone', 'one run: each device has its own browser here');
+  // Which steps involve another app, from the lessons as written (not from the pages: a line lost
+  // from every page would leave nothing to check; look round 5, the outside review).
+  const want = steps().filter((p) => {
+    const lesson = lessonOf(p);
+    // Lesson 0 teaches the way itself (its step per device), as above.
+    return lesson && !lesson.some((s) => s.only || s.comeBack) && wayBackLines(lesson)[Number(p.match(/(\d+)\/$/)![1]) - 1]?.app;
+  });
   const all = steps().filter((p) => lineOf('app').test(html(p)));
+  expect(all, 'the steps with the line are the steps that involve another app').toEqual(expect.arrayContaining(want));
   test.skip(all.length === 0, 'no step involves another app');
-  // On every such step: in the fold after the step's text, never above it; its first words are the condition.
+  // On every such step: after the step's text, before the fold, never in the head; its first words are the condition.
   for (const p of all) {
     const body = html(p).split('class="player-body"')[1] ?? '';
-    expect(body.split('<details class="step-extra"')[0], p).not.toMatch(lineOf('app'));
-    expect(foldOf(body), p).toMatch(
-      new RegExp(`<p class="way-back" [^>]*data-way-back="app"[^>]*>\\s*<strong>${t('wayBack.app.label')}</strong>`),
+    const before = body.split('<details class="step-extra"')[0] ?? '';
+    expect(foldOf(body) ?? '', p).not.toMatch(lineOf('app'));
+    expect(before, p).toMatch(
+      new RegExp(`<p class="way-back way-back-app" [^>]*data-way-back="app"[^>]*>\\s*<strong>${t('wayBack.app.label')}</strong>`),
     );
+    expect(before.search(lineOf('app')), `${p}: after the step's words`).toBeGreaterThan(before.indexOf('class="step-text"'));
     expect(html(p).split('class="player-body"')[0], p).not.toMatch(lineOf('app'));
   }
   // Lesson 1's text message is read in its notice on the site's page: both lines there.
@@ -218,12 +233,10 @@ test('a step that involves another app says what to do first, then, in its "Help
     const context = await browser.newContext({ userAgent });
     const page = await context.newPage();
     await page.goto(notice ?? all[0]!);
-    const line = page.locator('[data-step-extra] [data-way-back="app"]');
-    await expect(line, family).toBeHidden();
-    await openExtra(page);
+    const line = page.locator('.player-body .way-back-app');
     await expect(line.locator('strong'), family).toHaveText(t('wayBack.app.label'));
     await expect(line.locator(`[data-for="${family}"]`), family).toBeVisible();
-    expect(await shownWays(page, '[data-step-extra] [data-way-back="app"]'), family).toEqual([
+    expect(await shownWays(page, '.player-body .way-back-app'), family).toEqual([
       { device: family, words: written(`wayBack.app.${family}`, family) },
     ]);
     if (notice) await expect(page.locator('.player-head > h1 + [data-way-back="site"]'), family).toBeVisible();
@@ -329,12 +342,10 @@ test("Chrome, Firefox and Edge on an iPhone, Samsung Internet: each browser's ow
       // A step that involves another app: the way back from it, in this browser's words.
       if (app) {
         await page.goto(app);
-        await openExtra(page);
-        expect(await shownWays(page, '[data-step-extra] [data-way-back="app"]'), who).toEqual([
+        expect(await shownWays(page, '.player-body .way-back-app'), who).toEqual([
           { device: shown('app'), words: written(`wayBack.app.${shown('app')}`, family) },
         ]);
-        if (family === 'iphone')
-          expect((await shownWays(page, '[data-step-extra] [data-way-back="app"]'))[0]?.words, who).not.toContain('Safari');
+        if (family === 'iphone') expect((await shownWays(page, '.player-body .way-back-app'))[0]?.words, who).not.toContain('Safari');
       }
       await context.close();
     }

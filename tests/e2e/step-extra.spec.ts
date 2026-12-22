@@ -1,8 +1,10 @@
 /**
  * One action on top (docs/DESIGN.md, "Lesson player"): a step shows its title, picture, text, Open
- * key, warning and "I did it, next". What else it says waits in one fold after its text, "Help: tabs
- * and tip" (src/components/StepExtra.astro): both ways between the tabs in full, "If you opened
- * another app: …", "Show me how to switch tabs" and the tip. The fold is closed on every visit, its
+ * key, warning and "I did it, next", and on a step that involves another app "If you opened another
+ * app: …" after its words (look round 5: folded, the learner in the mail app had no way back in
+ * sight). What else it says waits in one fold after its text, "Help: tabs and tip"
+ * (src/components/StepExtra.astro): both ways between the tabs in full, "Show me how to switch
+ * tabs" and the tip. The fold is closed on every visit, its
  * key names what is inside, it opens by keyboard and without JavaScript, and nothing is lost: every
  * tip and every way back is still in the page.
  */
@@ -59,13 +61,31 @@ test('every step: the tip and the ways back wait in one closed fold after the te
     // Out of sight, never out of the page: the tip, the ways back in full, "Show me how".
     const kinds = {
       tip: /class="note note-tip"/,
-      app: /data-way-back="app"/,
       site: /<p class="way-back" [^>]*data-way-back="site"/,
       how: /data-way-back-how/,
     };
     for (const [kind, pattern] of Object.entries(kinds)) {
       if (pattern.test(before ?? '')) misses.push(`${p}: ${kind} stands outside the fold`);
     }
+    // Another app: its way back in sight, right after the step's words (and its warning), never folded.
+    const app = /data-way-back="app"/;
+    if (app.test(inFold)) misses.push(`${p}: "If you opened another app" waits in the fold`);
+    const at = (before ?? '').search(app);
+    if (app.test(page) && at >= 0) {
+      // After the words and the warning, before anything else (the picture, Explain it simply, an Open key).
+      const text = (before ?? '').indexOf('class="step-text"');
+      const warning = (before ?? '').indexOf('class="note note-warning"');
+      const later = ['class="player-figure"', 'data-explain', 'data-open-site']
+        .map((m) => (before ?? '').indexOf(m))
+        .filter((i) => i > text);
+      if (at < text || at < warning || later.some((i) => i < at))
+        misses.push(`${p}: "If you opened another app" is not right after the step's words`);
+    } else if (app.test(page)) misses.push(`${p}: "If you opened another app" is not in sight`);
+    // A step in another app (`away: true` or `notice`, src/lib/come-back.ts) has the line: a line lost
+    // from every page fails here too (look round 5, the outside review). The lesson that teaches the
+    // way back (a come-back step, lesson 0) has no line.
+    else if ((step?.away === true || step?.away === 'notice') && !lessonOf(lang, id)?.steps?.some((s) => s.comeBack))
+      misses.push(`${p}: a step in another app without "If you opened another app"`);
     if (step?.tip && !kinds.tip.test(inFold)) misses.push(`${p}: the step's tip is not in the page`);
     if (!parts.length) {
       if (step?.tip) misses.push(`${p}: a tip and no fold`);
@@ -74,11 +94,7 @@ test('every step: the tip and the ways back wait in one closed fold after the te
     folds++;
     if (/<details class="step-extra"[^>]*\sopen/.test(page)) misses.push(`${p}: the fold is open in the page`);
     const said = page.match(/data-step-extra="([^"]*)"/)![1]!.split(' ');
-    const has = [
-      ...(kinds.site.test(inFold) || kinds.how.test(inFold) ? ['tabs'] : []),
-      ...(kinds.app.test(inFold) ? ['app'] : []),
-      ...(kinds.tip.test(inFold) ? ['tip'] : []),
-    ];
+    const has = [...(kinds.site.test(inFold) || kinds.how.test(inFold) ? ['tabs'] : []), ...(kinds.tip.test(inFold) ? ['tip'] : [])];
     if (said.join(' ') !== has.join(' ')) misses.push(`${p}: the key says ${said.join(', ')}, the fold holds ${has.join(', ')}`);
     const summary = inFold
       .match(/<summary[^>]*>([\s\S]*?)<\/summary>/)?.[1]

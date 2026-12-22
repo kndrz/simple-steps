@@ -6,7 +6,9 @@
  * locked, numbered or marked done: it is a door to each practice. A static page that works without
  * JavaScript; with it, the quick look back may stand on top (src/components/LookBack.astro). No intro
  * line under the title (practicePage.intro is the description only): the first lesson stays on the
- * first screen of the smallest phone.
+ * first screen of the smallest phone. Each level a plain sheet like home's, a thin line between its
+ * lessons, the two links side by side; on a laptop two sheets side by side (pages.css; look round 5:
+ * one long column, half the screen empty).
  * Linked from the row on top of the lists of lessons and from My progress, not a tab of the menu.
  * Every word from locales/<lang>.json › practicePage. A site without any practice has no such page.
  */
@@ -32,13 +34,14 @@ const otherLang = (l: string) => (l !== lang ? l : undefined);
 <Base lang={lang} title={t('practicePage.title')} description={t('practicePage.intro')}>
   <h1>{t('practicePage.title')}</h1>
   <LookBack lang={lang} from="practice" />
+  <div class="practice-levels">
   {
     levels.map((level) => (
-      <section class="panel" aria-labelledby={`level-${level.id}`} data-practice-level={level.id}>
+      <section class="practice-level" aria-labelledby={`level-${level.id}`} data-practice-level={level.id}>
         <h2 id={`level-${level.id}`} lang={otherLang(level.lang)}>
           {level.title}
         </h2>
-        <ul class="progress-list">
+        <ul class="practice-rows">
           {level.rows.map((row) => (
             <li data-practice-row={row.lesson.slug}>
               <h3 lang={row.lesson.fallback ? row.lesson.lang : undefined}>{row.title}</h3>
@@ -66,6 +69,7 @@ const otherLang = (l: string) => (l !== lang ? l : undefined);
       </section>
     ))
   }
+  </div>
 </Base>
 <script>
   import { showLookBacks } from '../../scripts/look-back';
