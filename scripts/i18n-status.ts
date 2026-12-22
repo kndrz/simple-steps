@@ -14,6 +14,9 @@
  *                                             --allow-shallow lets that pass), or when a published
  *                                             lesson of the template language (templateLocale, the
  *                                             one forks copy) is outdated
+ *   npm run i18n:status -- --strict --history HEAD^1   only versions in that commit's history count
+ *                                             (CI on a pull request: a squash merge drops the
+ *                                             versions a branch had in between)
  *
  * UI keys are compared with locales/<templateLocale>.json (site.config.yaml, default en). A lesson is "missing" in a language
  * when another language has it; "outdated" when its source text changed since the version its stamp
@@ -80,7 +83,7 @@ export interface LangStatus {
   files: { missing: string[]; untranslated: string[] };
 }
 
-export function i18nStatus(root = '.', template = 'en'): LangStatus[] {
+export function i18nStatus(root = '.', template = 'en', tip = 'HEAD'): LangStatus[] {
   const localeDir = join(root, 'locales');
   const uiLangs = existsSync(localeDir)
     ? readdirSync(localeDir)
@@ -135,7 +138,7 @@ export function i18nStatus(root = '.', template = 'en'): LangStatus[] {
         continue;
       }
       if (!stamp.source) status.lessons.oldStamps.push(id);
-      const fresh = translationFreshness(stamp, id, root, whole);
+      const fresh = translationFreshness(stamp, id, root, whole, tip);
       const row = { id, from: stamp.lang, stamp: stampLabel(stamp) };
       if (fresh.state === 'outdated') status.lessons.outdated.push(row);
       if (fresh.state === 'unknown') status.lessons.unknown.push({ ...row, why: fresh.why ?? 'wrong' });
@@ -161,7 +164,7 @@ export function badStamps(rows: LangStatus[]): string[] {
       .map((l) =>
         l.stamp.startsWith('rev ')
           ? `content/${r.lang}/lessons/${l.id}: translatedFrom.rev ${l.stamp.slice(4)} is not a commit of this branch that has content/${l.from}/lessons/${l.id}/index.md (a rebase rewrites commit ids). Check the translation against its source, then npm run i18n:status -- --mark ${r.lang}/${l.id}`
-          : `content/${r.lang}/lessons/${l.id}: translatedFrom ${l.stamp} is no version of content/${l.from}/lessons/${l.id}/ in this branch's history (made up, from another repository, or a text that was never committed). Check the translation against its source, then npm run i18n:status -- --mark ${r.lang}/${l.id}`,
+          : `content/${r.lang}/lessons/${l.id}: translatedFrom ${l.stamp} is no version of content/${l.from}/lessons/${l.id}/ in this branch's history (made up, from another repository, a text that was never committed, or a version only a pull request had: a squash merge drops it). Check the translation against its source, then npm run i18n:status -- --mark ${r.lang}/${l.id}`,
       ),
   );
 }
@@ -269,6 +272,7 @@ function main() {
       json: { type: 'boolean', default: false },
       mark: { type: 'string' },
       strict: { type: 'boolean', default: false },
+      history: { type: 'string', default: 'HEAD' },
       'allow-shallow': { type: 'boolean', default: false },
     },
   });
@@ -280,7 +284,7 @@ function main() {
     return;
   }
   const template = templateLocale();
-  const rows = i18nStatus('.', template).filter((r) => !values.lang || r.lang === values.lang);
+  const rows = i18nStatus('.', template, values.history).filter((r) => !values.lang || r.lang === values.lang);
   if (!values.json && !values.lang) for (const lang of siteLangs().others) console.log(`skipped: ${notInLocales(lang)}`);
   const old = rows.flatMap((r) => r.lessons.oldStamps.map((id) => `${r.lang}/${id}`));
   if (old.length && !values.json) {

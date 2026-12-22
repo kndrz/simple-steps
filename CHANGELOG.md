@@ -955,6 +955,8 @@ forks should read **Changed** and **Removed** before pulling).
   `start.lesson` and `start.where`.
 
 ### Fixed
+- **Translation stamps are checked as a squash merge leaves them.** A pull request now fails when a
+  `translatedFrom` names a version only its branch had (`i18n:status -- --strict --history`).
 - **A card left open prints what is true now (recheck 2026-12-21, minor).** The card page read
   the progress once: after a tick in another tab it still printed 0 of 5 with the old square code.
   It now draws its rows, square code and word offer again after a change in another tab and right
