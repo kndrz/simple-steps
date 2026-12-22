@@ -61,7 +61,7 @@ short:
   - Gemini is an AI app from the company Google, free with a Google account. Press **Open gemini.google.com** below. A window about cookies? Press **Reject all** (if it is not there, first **Read more**).
   - Do you have Gmail or an Android phone? Then you already have a Google account.
   - Ask in plain words. Type, speak into the microphone or add a photo (the plus sign).
-  - 'Switch off AI training on your chats: **Settings**, **Gemini History**, remove the tick from **Chat content including text & uploads**.'
+  - 'Switch off AI training on your chats: **Settings**, **Gemini History**, remove the tick from **Chat content including text & uploads**. Then press **Turn off**.'
   - There is no need to send AI your passwords or card PINs. For a private question, use **Temporary chat**.
 open: https://gemini.google.com
 explain:
@@ -86,7 +86,7 @@ steps:
   - title: Sign in with your Google account
     kind: do
     text: |
-      Gemini needs a Google account. Gmail or an Android phone? Then you have one. None? [Make one first](lesson:01-email).
+      Gemini needs a Google account. Gmail or an Android phone? Then you have one. None? The lesson “Create an email address” makes one; then come back here.
 
       Press **Sign in** and choose your account, or type its email address. No **Sign in** at the top right? You are signed in: go on to step 3.
     image:
@@ -94,7 +94,7 @@ steps:
       alt: The Gemini page. An arrow points at the Sign in button at the top right, which is circled.
       marked: [Sign in]
       credit: Gemini is a trademark of Google LLC.
-    tip: No Google account yet? [Create an email address](lesson:01-email). In that lesson you make one. An offer to pay for a bigger plan? You do not need it. Close that offer.
+    tip: An offer to pay for a bigger plan? You do not need it. Close that offer.
   - title: Ask your first question
     kind: do
     text: |
@@ -107,7 +107,7 @@ steps:
       src: third-party/en/17-gemini/3.webp
       alt: The Gemini page with the question typed in the field at the bottom. An arrow points at the round button with an arrow at the right end of the field, which is circled.
       credit: Gemini is a trademark of Google LLC.
-    tip: The answer appears after a few seconds. Too long? Write **Shorter.** More about asking is in the lesson [Your first question to AI](lesson:05-first-ai-question). The pictures show the page before signing in. On your screen, your account picture is where Sign in was.
+    tip: The answer appears after a few seconds. Too long? Write **Shorter.** More about asking is in the lesson “Your first question to AI”. The pictures show the page before signing in. On your screen, your account picture is where Sign in was.
   - title: Talk instead of typing
     kind: do
     text: |
@@ -132,7 +132,7 @@ steps:
       alt: 'Gemini on a computer (left) and a phone (right). On both, 1 is the plus sign and 2 a menu line above it: the computer''s first, with an arrow up; the phone''s second, with a picture.'
       marked: [+, Upload files, Photos]
       credit: Gemini is a trademark of Google LLC.
-    tip: 'Gemini can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
+    tip: 'Gemini can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: “Photo of a letter: ask AI”.'
   - title: Switch off training on your chats
     kind: do
     text: |

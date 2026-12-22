@@ -62,7 +62,7 @@ short:
   - „Gemini“ – bendrovės „Google“ DI programėlė, su „Google“ paskyra nemokama. Žemiau paspauskite **Atidaryti gemini.google.com**. Langas apie slapukus? Paspauskite **Atmesti viską** (nėra jo – pirma **Skaityti daugiau**).
   - Turite „Gmail“ arba „Android“ telefoną? Vadinasi, „Google“ paskyrą jau turite.
   - Klauskite paprastais žodžiais. Rašykite, kalbėkite į mikrofoną arba pridėkite nuotrauką (pliuso ženklas).
-  - 'Išjunkite DI mokymą iš savo pokalbių: **Nustatymai**, **„Gemini“ istorija**, nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus**.'
+  - 'Išjunkite DI mokymą iš savo pokalbių: **Nustatymai**, **„Gemini“ istorija**, nuimkite varnelę nuo **Pokalbio turinys, įskaitant tekstą ir įkėlimus**. Tada paspauskite **Išjungti**.'
   - Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia. Asmeniškam klausimui rinkitės **Laikinas pokalbis**.
 open: https://gemini.google.com
 explain:
@@ -87,15 +87,15 @@ steps:
   - title: Prisijunkite su „Google“ paskyra
     kind: do
     text: |
-      „Gemini“ reikia „Google“ paskyros. Turite „Gmail“ ar „Android“ telefoną? Vadinasi, ją turite. Neturite? [Susikurkite](lesson:01-email).
+      „Gemini“ reikia „Google“ paskyros. Turite „Gmail“ ar „Android“ telefoną? Vadinasi, ją turite. Neturite? Susikurkite ją pamokoje „Susikurkite el. pašto dėžutę“ ir grįžkite.
 
-      Paspauskite **Prisijungti** ir pasirinkite paskyrą ar įrašykite el. pašto adresą. **Prisijungti** nėra? Jūs prisijungę: eikite į 3 žingsnį.
+      Paspauskite **Prisijungti** ir pasirinkite paskyrą ar įrašykite el. paštą. **Prisijungti** nėra? Jūs prisijungę: eikite į 3 žingsnį.
     image:
       src: third-party/lt/17-gemini/2.webp
       alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mygtuką „Prisijungti“ viršuje dešinėje.
       marked: [Prisijungti]
       credit: Gemini yra Google LLC prekių ženklas.
-    tip: Dar neturite „Google“ paskyros? [Susikurkite el. pašto dėžutę](lesson:01-email). Toje pamokoje ją ir susikursite. Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.
+    tip: Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.
   - title: Užduokite pirmąjį klausimą
     kind: do
     text: |
@@ -108,7 +108,7 @@ steps:
       src: third-party/lt/17-gemini/3.webp
       alt: „Gemini“ puslapis, apačioje esančiame laukelyje parašytas klausimas. Rodyklė rodo į apibrėžtą apvalų mygtuką su rodykle laukelio dešinėje.
       credit: Gemini yra Google LLC prekių ženklas.
-    tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question). Paveikslėliuose – puslapis prieš prisijungiant. Jūsų ekrane vietoje „Prisijungti“ bus jūsų paskyros ženklelis.
+    tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje „Pirmasis klausimas dirbtiniam intelektui“. Paveikslėliuose – puslapis prieš prisijungiant. Jūsų ekrane vietoje „Prisijungti“ bus jūsų paskyros ženklelis.
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
@@ -133,7 +133,7 @@ steps:
       alt: '„Gemini“ kompiuteryje (kairėje) ir telefone (dešinėje). Abiejuose 1 – pliusas, 2 – meniu eilutė virš jo: kompiuteryje pirmoji, su rodykle; telefone antroji, su paveikslėliu.'
       marked: [+, Failų įkėlimas, Nuotraukos]
       credit: Gemini yra Google LLC prekių ženklas.
-    tip: '„Gemini“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
+    tip: '„Gemini“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Tam skirta visa pamoka, kurios pavyzdys – laiškas: „Laiško nuotrauka – paklauskite DI“.'
   - title: Išjunkite DI mokymą iš savo pokalbių
     kind: do
     text: |
