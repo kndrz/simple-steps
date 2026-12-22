@@ -490,6 +490,11 @@ main {
   main .choice {
     padding-inline: 0.4rem;
   }
+  /* Sheets and cards keep a slim edge, so a word of a lesson's name fits its line (look round 5:
+     a card's own sides took 96 of 280px and "Pradėkit|e", "internet|e" broke at 320px). */
+  main :is(.lesson-card, .topic, .short, .practice-level, .panel, .progress-list-short) {
+    padding-inline: var(--s-2);
+  }
 }
 
 /* ---- Email addresses (src/lib/email-copy.ts): the address, its Copy key, the line under it ---- */
