@@ -77,6 +77,11 @@ export interface ProgressStore {
   /** The "I did it" tick of one step (false takes the tick away). */
   setStepDone(lessonId: string, step: number, done: boolean, profileId?: string): void;
   markLessonFinished(lessonId: string, profileId?: string): void;
+  /**
+   * The learner opened look back number `count` (1 to 3) of a lesson they reached the end of: kept
+   * with the time now, unless that one or a later one is stored already (another tab, a second press).
+   */
+  markLookBack(lessonId: string, count: number, profileId?: string): void;
   reset(profileId?: string): void;
   /**
    * "Download my data": one learner (their label, picture and progress), never the other learners
