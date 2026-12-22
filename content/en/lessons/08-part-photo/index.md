@@ -55,7 +55,7 @@ steps:
       src: media/shared/ai/sharp-photo.svg
       alt: On the left a phone shows a blurred photo of a label, which is the wrong way. On the right the photo is sharp, the label is lit and fits in the picture.
     tip: The label tells more than the part itself. To find this lesson on your phone, open this website there the way you opened it here. Then look for it in the list of lessons.
-  - title: Press the plus sign in the AI app
+  - title: Press the plus sign in ChatGPT
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -75,13 +75,18 @@ steps:
   - title: Take the photo
     kind: do
     text: |
+      Camera closed? Press **+** and **Camera** again (iPhone: **Take Photo**).
+
       Take a photo of the label, the part or the display: press the big round button (1).
 
       Then confirm the photo: usually with the check mark (✓) (2). On an iPhone, press **Use Photo** (3) at the bottom right.
+
+      On a computer? Use your phone.
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: 'Three phones. Left: a camera aimed at a label, 1 marks the big round button. Middle: the photo taken, 2 marks the check mark. Right, set apart: an iPhone, 3 marks the button at the bottom right.'
       marked: [Use Photo]
+      unmarked: {+: earlier, Camera: earlier, Take Photo: earlier}
     tip: |
       The photo is not sharp? Take it again until the letters are clear.
 

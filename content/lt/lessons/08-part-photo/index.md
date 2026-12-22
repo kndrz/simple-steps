@@ -57,7 +57,7 @@ steps:
       src: media/shared/ai/sharp-photo.svg
       alt: Kairėje telefono ekrane – susiliejusi lentelės nuotrauka, taip nedarykite. Dešinėje – ryški nuotrauka, lentelė apšviesta ir visa telpa į kadrą.
     tip: Lentelė pasako daugiau nei pati detalė. Šią pamoką telefone rasite taip – atsidarykite šią svetainę taip pat, kaip čia, ir susiraskite ją pamokų sąraše.
-  - title: DI programėlėje paspauskite pliusą
+  - title: „ChatGPT“ paspauskite pliusą
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
@@ -77,13 +77,18 @@ steps:
   - title: Nufotografuokite
     kind: do
     text: |
-      Nufotografuokite lentelę, detalę arba ekranėlį: paspauskite didelį apvalų mygtuką (1).
+      Kamera užsidarė? Vėl **+** ir **Kamera** („iPhone“ – **Fotografuoti**).
+
+      Nufotografuokite lentelę, detalę ar ekranėlį: spauskite didelį apvalų mygtuką (1).
 
       Tada patvirtinkite nuotrauką: dažniausiai varnele (✓) (2). „iPhone“ telefone paspauskite **Naudoti nuotrauką** (3) apačioje dešinėje.
+
+      Kompiuteryje? Imkite telefoną.
     image:
       src: media/shared/chatgpt/phone-camera.svg
       alt: Trys telefonai. Kairėje – kamera prieš lentelę, 1 žymi didelį apvalų mygtuką. Viduryje – nuotrauka, 2 žymi varnelę. Dešinėje, atskirtas – „iPhone“, 3 žymi mygtuką apačioje dešinėje.
       marked: [Naudoti nuotrauką]
+      unmarked: {+: earlier, Kamera: earlier, Fotografuoti: earlier}
     tip: |
       Nuotrauka neryški? Nufotografuokite dar kartą, kol raidės bus aiškios.
 
