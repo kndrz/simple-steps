@@ -142,20 +142,20 @@ steps:
     kind: do
     away: notice
     text: |
-      Prašo telefono numerio? Įrašykite jį, paspauskite **Kitas**. SMS kodą (1) įrašykite į laukelį (2), paspauskite **Kitas**.
+      Nieko neprašo? Eikite į 8 žingsnį. Prašo telefono numerio? Įrašykite jį, paspauskite **Kitas**. SMS kodą (1) įrašykite į laukelį (2), paspauskite **Kitas**.
 
-      QR kodas kompiuteryje? Nuskenuokite jį telefonu. Šiame telefone? Ieškokite kito būdo, pvz., SMS. Nėra? Paskyrą kurkite kompiuteryje.
+      QR kodas kompiuteryje? Nuskenuokite jį telefonu. Šiame telefone? Rinkitės kitą būdą, pvz., SMS. Nėra? Paskyrą kurkite kompiuteryje.
     image:
       src: media/shared/email/phone-code.svg
       alt: Telefone – SMS žinutė su 6 skaitmenų kodu, pažymėta skaičiumi 1. Rodyklė rodo į puslapį, kuriame skaičiumi 2 pažymėtas laukelis kodui. Po juo esantis mygtukas apibrėžtas.
       marked: [Kitas]
     tip: |
-      Nieko neprašo? Eikite prie kito žingsnio. Kodą skaitykite pranešime, žinutės neatidarę: „Google“ puslapis liks priekyje. Pranešimas dingo? Perbraukite nuo viršutinio ekrano krašto žemyn.
+      Kodą skaitykite pranešime, žinutės neatidarę: „Google“ puslapis liks priekyje. Pranešimas dingo? Perbraukite nuo viršutinio ekrano krašto žemyn.
 
       Kompiuteryje rodomą QR kodą nuskenuokite telefono kamera ir darykite, ką rodo telefonas. Gali tekti išsiųsti SMS žinutę: paprastai ji kainuoja kaip įprasta.
 
       Telefonas savo ekrano nenuskenuoja. Paskyrą kurdami kompiuteryje, telefoną pasidėkite šalia.
-    warning: Kodo niekam nesakykite ir nepersiųskite.
+    warning: Kodo niekam nesakykite.
   - title: Sutikite su sąlygomis
     kind: do
     text: |

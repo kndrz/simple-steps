@@ -144,7 +144,7 @@ steps:
     kind: do
     away: notice
     text: |
-      Asked for a phone number? Type it, press **Next**. Type the code from the text (1) in the field (2), press **Next**.
+      Nothing asked? Go to step 8. Asked for a phone number? Type it, press **Next**. Type the code (1) in the field (2), press **Next**.
 
       A QR code on a computer? Scan it with your phone. On this phone? Look for another way, such as a text. None? Make the account on a computer.
     image:
@@ -152,12 +152,12 @@ steps:
       alt: A phone with a text message that holds a 6-digit code, marked with the number 1. An arrow points to a page where the number 2 marks the field for the code. The button under it is circled.
       marked: [Next]
     tip: |
-      Nothing asked? Go to the next step. Read the code in the notification and do not open the message: the Google page stays in front. Notification gone? Swipe down from the top edge of the screen.
+      Read the code in the notification and do not open the message: the Google page stays in front. Notification gone? Swipe down from the top edge of the screen.
 
       Scan a QR code on the computer with your phone's camera and do what the phone shows. You may have to send a text message: it usually costs the same as any other.
 
       A phone cannot scan its own screen. Making the account on a computer, keep your phone beside you.
-    warning: Never tell or forward this code to anyone.
+    warning: Never tell this code to anyone.
   - title: Agree to the terms
     kind: do
     text: |
