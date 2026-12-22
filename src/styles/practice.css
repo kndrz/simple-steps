@@ -416,6 +416,33 @@
   flex: none;
   color: var(--ink-soft);
 }
+/* A tick box drawn like an app's own (look round 4: it was a thin grey icon, not a box): a square
+   with a firm edge, filled with the look-alike's "on" colour and a white tick when ticked, as the
+   switch beside it. The icon gives only the tick; the box is drawn here. */
+.try-tick {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0.15rem solid var(--ink-soft);
+  border-radius: 0.3rem;
+  color: var(--on-done);
+}
+.try-tick > span {
+  display: contents;
+}
+.try-tick .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke-width: 3;
+}
+.try-tick .icon rect {
+  display: none;
+}
+[data-switch='true'] .try-tick {
+  border-color: var(--done);
+  background: var(--done);
+}
 .try-switch {
   position: relative;
   flex: none;

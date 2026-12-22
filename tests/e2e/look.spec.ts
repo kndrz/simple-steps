@@ -613,3 +613,38 @@ test("a laptop: a step's warning starts above Back / Next, its label whole", asy
   }
   expect(wrong).toEqual([]);
 });
+
+/**
+ * The tick box of a drawn settings screen looks like a tick box (look round 4: a thin grey icon):
+ * a square with its own edge, 24px or more, filled once ticked.
+ */
+test('Try it: the drawn tick box is a box with its own edge, filled when ticked', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const path = tryItSteps().find((p) => readFileSync(`dist/${p}index.html`, 'utf8').includes('try-tick'));
+  test.skip(!path, 'no drawn tick box');
+  await page.setViewportSize(PHONE);
+  await page.goto(path!);
+  // The page of the screen with the tick box, shown as the walk would show it.
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll<HTMLElement>('[data-try-screen] [hidden]'))
+      if (el.querySelector('.try-tick')) el.hidden = false;
+  });
+  const boxes = await page.locator('.try-tick').evaluateAll((all) =>
+    all.map((el) => {
+      const s = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      return {
+        edge: Number.parseFloat(s.borderTopWidth),
+        size: Math.round(Math.min(r.width, r.height)),
+        on: el.closest('[data-switch]')?.getAttribute('data-switch'),
+        fill: s.backgroundColor,
+      };
+    }),
+  );
+  expect(boxes.length).toBeGreaterThan(0);
+  for (const b of boxes) {
+    expect(b.edge, 'its own edge').toBeGreaterThanOrEqual(2);
+    expect(b.size, '24px or more').toBeGreaterThanOrEqual(24);
+    if (b.on === 'true') expect(b.fill, 'filled when ticked').not.toBe('rgba(0, 0, 0, 0)');
+  }
+});
