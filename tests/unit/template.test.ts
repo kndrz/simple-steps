@@ -93,8 +93,9 @@ describe('Markdown: every outside link opens in a new tab', () => {
 
 describe('Markdown: every email address comes with its Copy key and the line on how to use it', () => {
   const html = (md: string) => markdown.parse(md, { async: false });
+  // The address whole, a line free to end after its @ or a dot (<wbr>, look round 4).
   const key = (address: string) =>
-    `<span class="email-copy" data-email-copy><a class="email-address" href="mailto:${address}">${address}</a> <button type="button"`;
+    `<span class="email-copy" data-email-copy><a class="email-address" href="mailto:${address}">${address.replace(/([@.])(?=.)/g, '$1<wbr>')}</a> <button type="button"`;
 
   it('a mailto: link and a bare address show the whole address, a mailto: link and the key', () => {
     for (const md of [

@@ -132,7 +132,8 @@ export function mailtoWithoutCopyKey(html) {
   for (const m of html.matchAll(/<a\b[^>]*\shref\s*=\s*["']?mailto:([^"'\s>]*)[^>]*>/gi)) {
     const address = m[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const wrapped = html.slice(0, m.index).endsWith('<span class="email-copy" data-email-copy>');
-    const keyed = new RegExp(`^<a\\b[^>]*>[^<]*</a>\\s*<button\\b[^>]*\\sdata-copy-email="${address}"`).test(html.slice(m.index));
+    // The link's words: the address, a line free to end after its @ or a dot (<wbr>).
+    const keyed = new RegExp(`^<a\\b[^>]*>(?:[^<]|<wbr>)*</a>\\s*<button\\b[^>]*\\sdata-copy-email="${address}"`).test(html.slice(m.index));
     if (!wrapped || !keyed) found.push(m[0]);
   }
   return found;
@@ -152,7 +153,7 @@ export function plainEmailAddresses(html) {
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     // The address of the copy markup: its link, right after the wrapper (mailtoWithoutCopyKey checks the rest).
-    .replace(/<span class="email-copy" data-email-copy><a\b[^>]*>[^<]*<\/a>/g, ' ')
+    .replace(/<span class="email-copy" data-email-copy><a\b[^>]*>(?:[^<]|<wbr>)*<\/a>/g, ' ')
     .replace(/<[^>]*>/g, ' ')
     .replace(/&#0*64;|&#x0*40;|&commat;/gi, '@');
   const found = shown.match(/[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,}/gu) ?? [];
