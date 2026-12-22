@@ -14,6 +14,7 @@ import {
   deviceSteps,
   EVERY_DEVICE,
   forEveryDevice,
+  forwardKeys,
   isSplit,
   nearestStep,
   sharedStart,
@@ -51,6 +52,24 @@ describe('the steps of each device', () => {
     expect(deviceSteps(lesson, 'iphone')).toEqual([1, 2, 3, 4, 6]);
     expect(variantsOf(lesson)).toEqual(variants);
     expect(Object.keys(variantsOf(lesson)!), 'in the order of platforms:').toEqual(['android', 'iphone']);
+  });
+
+  it('a device’s last step finishes, even with another device’s step after it in the file (lesson 10 step 7)', () => {
+    expect(forwardKeys(lesson, 2)).toEqual({ next: true, finish: false });
+    expect(forwardKeys(lesson, 5)).toEqual({ next: false, finish: true });
+    const ends = {
+      platforms: ['android', 'iphone', 'windows', 'mac', 'chromebook'],
+      steps: [step('Copy'), step('Paste', ['android', 'iphone']), step('Paste', ['windows', 'mac', 'chromebook'])],
+    };
+    expect(forwardKeys(ends, 1), 'the phones’ last step').toEqual({ next: false, finish: true });
+    expect(forwardKeys(ends, 2)).toEqual({ next: false, finish: true });
+    expect(forwardKeys(ends, 0)).toEqual({ next: true, finish: false });
+    // The last step of one device and not of another: either key.
+    const mixed = {
+      platforms: ['android', 'windows'],
+      steps: [step('Open'), step('Done', ['android']), step('Close'), step('Last', ['windows'])],
+    };
+    expect(forwardKeys(mixed, 2)).toEqual({ next: true, finish: true });
   });
 
   it('a lesson is split only when a step says only:; platforms: alone keeps one list and today’s addresses', () => {

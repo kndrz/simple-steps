@@ -18,7 +18,7 @@
     "cookieWindows": "chatgpt.com = Atmesti nebūtinus, google.com = Atmesti viską, gemini.google.com = Atmesti viską + Skaityti daugiau, chromewebstore.google.com = Atmesti viską, copilot.com = Reject, claude.ai = Reject",
     "offWords": "išjunk*, nuimkite varnel*, atžymėk*",
     "phoneWords": "telefon*",
-    "skipWords": "praleiskite, šį žingsnį praleiskite, eikite prie, eikite į, pereikite prie",
+    "skipWords": "praleiskite, šį žingsnį praleiskite, eikite prie, eikite į, pereikite prie, tik perskaitykite, šį ir kitą žingsnį tik perskaitykite",
     "textBudget": "240",
     "textBudgetStrict": "true"
   },

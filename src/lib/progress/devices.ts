@@ -49,6 +49,18 @@ export function deviceSteps(lesson: DeviceLesson, platform: string): number[] {
 }
 
 /**
+ * The keys that go on from step `i` (from 0), over the devices that see it: `next` when some device
+ * has a step after it, `finish` when it is the last step of some device. A step for some devices
+ * only can be the last of theirs before the lesson's last entry: lesson 10's phone step 7 shows
+ * "I did it, finish", its computer step 8 comes after it in the file (src/components/Player.astro).
+ */
+export function forwardKeys(lesson: DeviceLesson, i: number): { next: boolean; finish: boolean } {
+  const devices = lesson.steps[i]?.only ?? lesson.platforms ?? EVERY_DEVICE;
+  const later = devices.map((d) => lesson.steps.slice(i + 1).some((s) => !s.only || s.only.includes(d)));
+  return { next: later.some(Boolean), finish: later.some((l) => !l) };
+}
+
+/**
  * Every device's steps, in the order of `platforms:`; undefined for a lesson that is the same on
  * every device, and for one that shows only its short version.
  */

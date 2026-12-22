@@ -3,8 +3,9 @@
  * `npm run lessons:check` (every lesson, with hints) and the build (published lessons: errors stop it).
  * Pure functions: the caller says how to look at files, so tests need no disk.
  */
-import { unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
+import { goesAway, ownTabName, unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
 import { SITE_SCREENS } from './links.ts';
+import { forwardKeys } from './progress/devices.ts';
 import { checkMacKeys } from './in-sight.ts';
 import {
   BROWSER_WAYS,
@@ -918,6 +919,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   if (hints) checkTouch(lesson, hints, add);
   if (hints) checkSkipInTip(lesson, hints, add);
   if (hints) checkSkipUnfinished(lesson, hints, stepKeys, add);
+  checkLinkMidTask(lesson, add);
   checkMacKeys(lesson, add);
   if (hints) checkFirstVisit(lesson, hints, add);
   checkRecipe(lesson, add, practice?.try?.step);
@@ -1441,8 +1443,11 @@ function checkSkipUnfinished(lesson: Lesson, words: HintWords, keys: { tick: str
   const key = keys?.skip ? wordPattern(keys.skip) : undefined;
   for (const [i, step] of lesson.steps.entries()) {
     if (step.kind !== 'do') continue;
-    // The key under the last step finishes the lesson (stepKeysOf: next, finish).
-    const tick = (i === lesson.steps.length - 1 ? keys?.tick[1] : undefined) ?? keys?.tick[0];
+    // The key under a device's last step finishes the lesson (stepKeysOf: next, finish): lesson 10's
+    // phone step 7 is the phone's last, its computer step 8 comes after it (forwardKeys). A step that is
+    // the last on one device and not on another shows either: no one key to name.
+    const on = forwardKeys(lesson, i);
+    const tick = on.next && on.finish ? undefined : on.finish ? (keys?.tick[1] ?? keys?.tick[0]) : keys?.tick[0];
     for (const [field, value] of [
       ['', step.text],
       [' › warning', step.warning],
@@ -1460,6 +1465,37 @@ function checkSkipUnfinished(lesson: Lesson, words: HintWords, keys: { tick: str
         `step ${i + 1}${field}`,
         `"${clip(found.trim())}" sends a learner past this task without its tick${keys?.skip ? ` (**${keys.skip}** gives none)` : ''}: the lesson stays unfinished for them, and its end sends them back here. When the step has nothing to do for them, say ${tick ? `"Press **${tick}**."` : 'the key that ticks it'} (meta.skipWords) (docs/LESSONS.md#step-kinds)`,
       );
+    }
+  }
+}
+
+/**
+ * A link to another lesson (`lesson:`) opens it in the lesson's own tab. Once a step has sent the
+ * learner to another site, app or tab (an Open key, `away:`, `inTab:`, a `tab:` link), that tab is
+ * where they come back to: the link there replaces it, and the way back leads to another lesson
+ * (outside review of clarity round 5: lesson 2 step 4, "Make one first"; lesson 12 step 3). So from
+ * then on, up to the last step of each device, a step names another lesson in words, "the lesson
+ * “Create an email address”" (docs/LESSONS.md#2-write). Rule `link-mid-task`, an error.
+ */
+function checkLinkMidTask(lesson: Lesson, add: Add) {
+  let out = false;
+  for (const [i, step] of lesson.steps.entries()) {
+    out ||= Boolean(step.open || step.inTab || goesAway(step) || ownTabName(step.text));
+    if (!out || !forwardKeys(lesson, i).next) continue;
+    for (const [field, value] of [
+      ['', step.text],
+      [' › tip', step.tip],
+      [' › warning', step.warning],
+    ] as const) {
+      for (const m of (value ?? '').matchAll(/\[([^\]]*)\]\(\s*lesson:([a-z0-9-]+)[^)]*\)/g)) {
+        if (m[2] === lesson.id) continue;
+        add(
+          'error',
+          'link-mid-task',
+          `step ${i + 1}${field}`,
+          `"${m[0]}" opens another lesson in this lesson's tab, in the middle of a task the learner comes back to: name the lesson in words instead (its title in quotes) (docs/LESSONS.md#2-write)`,
+        );
+      }
     }
   }
 }
