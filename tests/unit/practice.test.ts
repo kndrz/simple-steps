@@ -562,6 +562,8 @@ function lesson(steps = 2, patch: Record<string, unknown> = {}): Lesson {
 const parsed = (data: unknown) => practiceSchema.parse(data) as Practice;
 const issues = (p: Practice, l = lesson()) =>
   checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '', practice: p }, ctx).filter((i) => i.rule === 'practice');
+/** Only what is said about the Try it screen. */
+const onTry = (p: Practice) => issues(p).filter((i) => i.where.startsWith('practice › try'));
 
 describe('lesson checks of practice.yaml', () => {
   it('a valid file gives no error', () => {
@@ -751,6 +753,75 @@ describe('lesson checks of practice.yaml', () => {
     expect(practiceShape(parsed(only))).toBe('question 1: no picture, right other; question 2: no picture, right other');
   });
 
+  it('a variant is checked like a task: plain words, no links, its own words for an ad on view', () => {
+    const variant = (patch: Record<string, unknown>) =>
+      parsed(
+        practice(
+          {},
+          {
+            tasks: practice().try.tasks.map((x, i) =>
+              i === 2
+                ? {
+                    ...x,
+                    variant: {
+                      target: 'veg',
+                      wrong: { ad: 'An ad.' },
+                      ask: 'Open it.',
+                      feedback: { right: 'Y.', again: 'N.', hint: 'H.' },
+                      ...patch,
+                    },
+                  }
+                : x,
+            ),
+          },
+        ),
+      );
+    expect(onTry(variant({})).filter((i) => i.level === 'error')).toEqual([]);
+    expect(onTry(variant({ ask: 'Open [it](https://example.com).' }))).toMatchObject([
+      { level: 'error', where: 'practice › try › task 3 › variant › ask', message: expect.stringMatching(/no links/) },
+    ]);
+    expect(onTry(variant({ wrong: undefined }))).toMatchObject([
+      {
+        level: 'error',
+        where: 'practice › try › task 3 › variant › wrong',
+        message: expect.stringMatching(/"ad" is on view and marked as an ad/),
+      },
+    ]);
+    // Its own words: the ones it changes are checked, where they are.
+    const results = [
+      { id: 'veg', title: 'Soup', address: 'recipes.example' },
+      { id: 'ad', title: 'See [pots](https://example.com)', address: 'shop.example', ad: 'Sponsored' },
+    ];
+    expect(onTry(variant({ words: { results } }))).toMatchObject([
+      { level: 'error', where: 'practice › try › task 3 › variant › words › ad › title', message: expect.stringMatching(/no links/) },
+    ]);
+  });
+
+  it('the first task is not typing (recognise or press first, type later): a hint, never an error', () => {
+    const [press, type, open] = practice().try.tasks;
+    const first = onTry(parsed(practice({}, { tasks: [{ ...type, show: 'home' }, press, open] })));
+    expect(first).toMatchObject([
+      { level: 'warning', where: 'practice › try › task 1', message: expect.stringMatching(/first task asks to type/) },
+    ]);
+    expect(onTry(parsed(practice())).filter((i) => /first task/.test(i.message))).toEqual([]);
+  });
+
+  it('own: one or two short sentences, no links, inside the letter budget of a step', () => {
+    const own = (text: string, budget?: number) =>
+      checkLesson(
+        { lang: 'en', folder: '01-x', lesson: lesson(), body: '', practice: parsed(practice({ own: text })) },
+        { ...ctx, textBudget: () => (budget ? { letters: budget, strict: true } : undefined) },
+      ).filter((i) => i.where === 'practice › own');
+    expect(own('Find a recipe for a dish you like. Skip the ads.', 220)).toEqual([]);
+    expect(own('Find [a recipe](https://example.com).')).toMatchObject([{ level: 'error', message: expect.stringMatching(/no links/) }]);
+    expect(own('Find a recipe. Skip the ads. Then cook it. Then eat it.')).toMatchObject([
+      { level: 'warning', message: expect.stringMatching(/4 sentences/) },
+    ]);
+    expect(own('Find a recipe for a dish you like and skip every ad on the way.', 30)).toMatchObject([
+      { level: 'error', rule: 'text-budget', message: expect.stringMatching(/over the 30/) },
+    ]);
+  });
+
   it('every language has the same screen, ids, tasks and answers; only the words differ', () => {
     const en = parsed(practice());
     const lt = parsed(practice({}, { done: { text: 'Atlikta.', show: 'page' } }));
@@ -765,6 +836,22 @@ describe('lesson checks of practice.yaml', () => {
     expect(across(en, lt)).toEqual([]);
     expect(across(en, more).length).toBe(1);
     expect(across(en, undefined).length).toBe(1);
+    // own: and variant: are the same in every language too: there or not, and the same ids.
+    expect(across(en, parsed(practice({ own: 'Find another recipe.' }))).length).toBe(1);
+    expect(across(parsed(practice({ own: 'Find one.' })), parsed(practice({ own: 'Raskite kitą.' })))).toEqual([]);
+    const withVariant = (target: string, ask: string) =>
+      parsed(
+        practice(
+          {},
+          {
+            tasks: practice().try.tasks.map((x, i) =>
+              i === 2 ? { ...x, variant: { target, wrong: { ad: 'An ad.' }, ask, feedback: { right: 'Y.', again: 'N.', hint: 'H.' } } } : x,
+            ),
+          },
+        ),
+      );
+    expect(across(withVariant('veg', 'Open it.'), withVariant('veg', 'Atidarykite.'))).toEqual([]);
+    expect(across(en, withVariant('veg', 'Open it.')).length).toBe(1);
   });
 });
 
