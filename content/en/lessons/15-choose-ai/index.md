@@ -135,7 +135,7 @@ steps:
     text: |
       Think of a real question of your own. Press **Open chatgpt.com**: its address, chatgpt.com, is marked in the picture. A window about cookies? Press **Reject non-essential**. Then ask your question.
 
-      Keep the question: in the next step you ask a second app the same.
+      Remember the question: in the next step you ask a second app the same.
     image:
       src: media/shared/chatgpt/open.svg
       alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.
@@ -145,7 +145,7 @@ steps:
     text: |
       Press **Open copilot.com** and ask exactly the same question. A strip about cookies? Press **Reject**.
 
-      You see “Sign into Copilot”? Do not press “Download the app”: keep ChatGPT. Otherwise keep the app whose answer you understood at once.
+      You see “Sign into Copilot”? Press nothing there: keep ChatGPT. Otherwise keep the app whose answer you understood at once.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: The same question, ringed at the top, with arrows to two phones. Each shows a different answer. Neither one is marked. You choose.

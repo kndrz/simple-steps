@@ -98,7 +98,7 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      „Gmail“? Paspauskite **Atidaryti myaccount.google.com**, tada **Prisijunkite**, jei yra.
+      „Gmail“? Paspauskite **Atidaryti myaccount.google.com**, tada **Prisijunkite**, jei yra. Kitas paštas? Praleiskite.
 
       Paspauskite **Patvirtinimas dviem veiksmais** (1) ir vykdykite „Google“ nurodymus.
     image:
@@ -138,7 +138,7 @@ steps:
     text: |
       Slaptažodį kas nors sužinojo? Trumpas ar tas pats keliose vietose? Keiskite dabar.
 
-      „Gmail“: paspauskite **Atidaryti myaccount.google.com** ir prisijunkite. Naują slaptažodį iš sąsiuvinio įveskite į abu laukelius, tada **Keisti slaptažodį**.
+      „Gmail“: paspauskite **Atidaryti myaccount.google.com** ir prisijunkite senu slaptažodžiu. Naują įveskite į abu laukelius, tada **Keisti slaptažodį**.
     image:
       src: media/shared/safety/password-page.svg
       alt: Telefonas, jame myaccount.google.com slaptažodžio puslapis. Dešinėje padidinta – du laukeliai naujam slaptažodžiui, po jais apibrėžtas mygtukas.

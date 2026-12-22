@@ -100,7 +100,7 @@ steps:
     text: |
       Numerį imkite iš mokėjimo kortelės kitos pusės ar oficialios banko svetainės.
 
-      Programėlėje „Telefonas“ įveskite jį, bet neskambinkite. Paspauskite naujo kontakto mygtuką („iPhone“: **Įtraukti numerį**). Išsaugokite jį vardu „Mano bankas“.
+      Telefone, programėlėje „Telefonas“, įveskite jį, bet neskambinkite. Paspauskite naujo kontakto mygtuką („iPhone“: **Įtraukti numerį**). Išsaugokite jį vardu „Mano bankas“.
     image:
       src: media/shared/safety/save-number.svg
       alt: Mokėjimo kortelės kita pusė, joje apibrėžtas banko telefono numeris. Rodyklė rodo į telefoną, kuriame šis numeris įvestas. Po numeriu apibrėžtas naujo kontakto mygtukas (žmogaus ženklas su pliusu).
@@ -158,6 +158,6 @@ steps:
       Bankas gali sustabdyti mokėjimą ir užblokuoti kortelę. Lietuvoje policijai skambinkite 112 arba praneškite svetainėje [epolicija.lt](https://www.epolicija.lt). Apie netikras žinutes ir svetaines galima pranešti Nacionaliniam kibernetinio saugumo centrui telefonu 1843.
 
       „Smart-ID“ PIN kodų pakeisti negalima, todėl paskyrą reikia susikurti iš naujo.
-    warning: Pasakėte programėlės PIN? Praneškite bankui, darykite, ką sako jos pagalba.
+    warning: Pasakėte programėlės PIN? Praneškite bankui ir programėlės pagalbos tarnybai.
 ---
 Sukčiai nėra kvaili, ir apgauti galima bet ką. Ši pamoka parodo, kaip jie veikia ir ką tada daryti.

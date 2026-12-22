@@ -153,7 +153,7 @@ steps:
         - What you type is an open letter, not a sealed one.
         - It travels to the company, and people there can read it.
         - Then it is filed, and it stays in the drawer.
-    tip: Many apps also use your chats to teach their AI. You can switch that off in the settings. The lesson [Which AI to choose](lesson:15-choose-ai) shows how to do it in each app.
+    tip: Many apps also use your chats to teach their AI. You can switch that off in the settings. Each app's own lesson shows how, for example [Start with ChatGPT](lesson:16-chatgpt).
   - title: What AI does not need
     kind: read
     text: |

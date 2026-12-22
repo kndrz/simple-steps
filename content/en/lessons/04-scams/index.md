@@ -81,7 +81,7 @@ steps:
     text: |
       Take the number from the back of your bank card or the bank's official website.
 
-      In the Phone app, type it in, but do not call. Press the new contact button (iPhone: **Add Number**). Save it with the name “My bank”.
+      On your phone, in the Phone app, type it in, but do not call. Press the new contact button (iPhone: **Add Number**). Save it with the name “My bank”.
     image:
       src: media/shared/safety/save-number.svg
       alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone with this number typed in. Under it, the button for a new contact (a person with a plus sign) is circled.
@@ -125,7 +125,7 @@ steps:
   - title: If you have already paid or said a code
     kind: read
     text: |
-      This happens to careful people too. Act fast now.
+      This happens to careful people too. Act fast.
 
       1. Call your bank now (“My bank”).
       2. Report it to the police.
@@ -137,6 +137,6 @@ steps:
       alt: 'Three steps: 1, a call to the bank; 2, a call to the police; 3, an old key is replaced with a new one.'
     tip: |
       The bank can stop the payment and block the card. Report it to the police by phone or on the police website. Many countries also have an office that takes reports about fake messages and websites.
-    warning: Gave away a sign-in app's PIN? Tell your bank and follow the app's own help.
+    warning: Gave away the PIN of your sign-in app? Tell your bank and the app's support.
 ---
 Scammers are not stupid, and anybody can be tricked. This lesson shows how they work and what to do then.

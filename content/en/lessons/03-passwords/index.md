@@ -96,7 +96,7 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      Gmail? Press **Open myaccount.google.com**, then **Sign in** if it is there.
+      Gmail? Press **Open myaccount.google.com**, then **Sign in** if it is there. Another email? Skip this step.
 
       Press **2-Step Verification** (1) and do what Google asks.
     image:
@@ -136,7 +136,7 @@ steps:
     text: |
       Somebody learned your password? Is it short, or the same in several places? Change it now.
 
-      Gmail: press **Open myaccount.google.com** and sign in. Type the new password from your notebook in both fields, then press **Change Password**.
+      Gmail: press **Open myaccount.google.com** and sign in with your old password. Type the new one in both fields, then press **Change Password**.
     image:
       src: media/shared/safety/password-page.svg
       alt: A phone at myaccount.google.com, its password page. Enlarged on the right, two fields for the new password, and under them the button is circled.
