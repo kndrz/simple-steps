@@ -195,9 +195,13 @@ test('a phone (390 x 844), every lesson with a task on your own: the next lesson
 
 test('the printed lesson ends with the task on your own, when it has one', () => {
   test.skip(test.info().project.name !== 'phone', 'reads the built pages once');
-  const prints = builtPages()
-    .map((p) => ({ p, id: p.match(/^(?:[a-z-]+\/)?lessons\/([^/]+)\/print\/$/)?.[1] }))
-    .filter((x): x is { p: string; id: string } => x.id !== undefined);
+  // A lesson with steps per device has a sheet per device (lessons/<id>/<device>/print/); its
+  // lessons/<id>/print/ only asks "Which device do you have?".
+  const pages = builtPages();
+  const prints = pages
+    .map((p) => ({ p, m: p.match(/^((?:[a-z-]+\/)?lessons\/([^/]+)\/)(?:[a-z]+\/)?print\/$/) }))
+    .filter(({ p, m }) => m && !(p === `${m[1]}print/` && pages.some((q) => q !== p && q.startsWith(m[1]) && q.endsWith('/print/'))))
+    .map(({ p, m }) => ({ p, id: m![2]! }));
   const misses: string[] = [];
   for (const { p, id } of prints) {
     const own = ownTask(langOf(p), id);
