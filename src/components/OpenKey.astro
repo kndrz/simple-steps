@@ -28,12 +28,14 @@ interface Props {
   labelLang?: string;
   /** The device of the page's address, when it has one. */
   family?: BackFamily;
+  /** The device whose way back shows before the reader's is known (WayBack.astro). */
+  usual?: BackFamily;
   /** The amber key, the next thing to press (a step), or a plain one (the short version). */
   first?: boolean;
   /** On a Try it step: plain until the practice is finished, then amber (src/scripts/try-it.ts). */
   afterPractice?: boolean;
 }
-const { open, lang, labelLang, family, first = false, afterPractice = false } = Astro.props;
+const { open, lang, labelLang, family, usual, first = false, afterPractice = false } = Astro.props;
 const t = makeT(lang);
 /**
  * The key's words, the address in pieces that may end a line after a dot or a slash (look round 4:
@@ -55,5 +57,5 @@ const pieces = addressPieces(open.address);
     <span>{rest.length ? [lead, pieces.map((piece, i) => (i ? [<wbr />, piece] : piece)), rest.join(open.address)] : lead}</span>
     <ExternalLink class="icon" />
   </a>
-  <WayBack kind="tab" lang={lang} family={family} lead={first ? undefined : t('open.opens')} id="open-back" class="open-back" />
+  <WayBack kind="tab" lang={lang} family={family} usual={usual} lead={first ? undefined : t('open.opens')} id="open-back" class="open-back" />
 </div>

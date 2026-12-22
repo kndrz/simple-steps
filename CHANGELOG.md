@@ -554,6 +554,23 @@ forks should read **Changed** and **Removed** before pulling).
   `docs/review/duo-first-win-2026-12-20.webp`.
 
 ### Changed
+- **Look and feel, round 5.** On a laptop the quick look back stands under the giant key on home,
+  the promises beside the title (it pushed them to a row of their own). The Practise page shows each
+  level as a plain sheet like home's, a thin line between lessons and the two links side by side,
+  two sheets side by side on a laptop. In a Try it on a phone nothing of the practice stands half
+  under Back / Next after a press (a drawn row or "Show me a hint" did once the screen grew).
+  "If you opened another app: …" stands in sight after the step's words instead of in the Help
+  fold, whose key now says "Help: tabs and tip" on those steps. A lesson for computers only read on
+  a phone gives that phone's way back (its Open key opens a tab on that phone), not the computer's. With the text twice as big on a small phone, cards and sheets keep slim
+  sides and titles come close to the text's size, so a title's words stay whole; at 768 to 1024px
+  the lists of lessons and home's levels stand in one column and the menu is the phone's row of
+  three tabs (the menu broke two and one). Tests: every Try it in every language at 320, 360
+  and 412px, as it opens, 24 or 44px taller or lower and task by task (`tests/e2e/refit.spec.ts`).
+  After the outside review: home's giant key is whole on the first screen at every size from 320 ×
+  524 to 1366 × 812 (on a laptop the headline takes three lines, the look back's link fits too); in
+  a Try it the window a little lower after a press brings the next target back above Back / Next,
+  and the parts hidden under them take no tap; "If you opened another app" is checked on every step
+  that involves one.
 - **One calm sentence where a whole letter, document or message goes to AI (recheck 2026-12-21,
   finding 2).** Lessons 6, 10, 11 and 12 (lt, en) say it in the step that sends it, in sight: "Share
   only the lines you need, without names, addresses or account numbers." (lesson 6: "Photograph

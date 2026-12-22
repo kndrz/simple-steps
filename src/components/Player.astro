@@ -109,24 +109,31 @@ const comeBack = comeBackStep(learnerSteps, isHome) === position;
  * key opened says under its title which tab ("Do this step in the Google tab."), read here before
  * the learner goes there. Back is never named as a way back: on a phone it closes the tab the key
  * opened (docs/LESSONS.md, "Doing it on the same device"), so that line ends with "Tab gone? Open
- * Google again", the key's address in a new tab. The rest waits in the step's "Help" fold, after
- * its text (src/components/StepExtra.astro): both ways between the tabs in full ("Switch to the
- * Google tab: …"), "If you opened another app: …" on a step that involves one, "Show me how to
- * switch tabs" (the drawing of the way on this device, over the step: the learner stays on the
- * lesson's page) and the tip. One action on top: the step's title, picture, text, Open key and
+ * Google again", the key's address in a new tab. A step that involves another app says after its
+ * words "If you opened another app: …", in sight: the learner reads it before leaving the browser.
+ * The rest waits in the step's "Help" fold, after its text (src/components/StepExtra.astro): both
+ * ways between the tabs in full ("Switch to the Google tab: …"), "Show me how to switch tabs" (the
+ * drawing of the way on this device, over the step: the learner stays on the lesson's page) and
+ * the tip. One action on top: the step's title, picture, text, Open key and
  * warning stay in sight (docs/DESIGN.md, "Lesson player").
  */
 const open = openLink(step.open);
-/** The device of the address, else the computer for a lesson for computers only (its words fit every screen it is read on). */
-const family = backFamily(device) ?? (lesson.data.platforms?.length && lesson.data.platforms.every((p) => backFamily(p) === 'computer') ? 'computer' : undefined);
+/** The device of the address: its ways only. */
+const family = backFamily(device);
+/**
+ * The way back shown before src/scripts/open-link.ts picks the reader's: the computer's for a
+ * lesson for computers only. Its words for every device stay in the page: read on a phone, the
+ * Open key opens a tab on that phone, and the phone's way back is the one that helps (look round
+ * 5, the outside review: lessons 20 and 21 told a phone to press a tab at the top of the window).
+ */
+const usual = family ?? (lesson.data.platforms?.length && lesson.data.platforms.every((p) => backFamily(p) === 'computer') ? 'computer' : undefined);
 const wayBack = wayBackLines(learnerSteps, isHome)[position - 1];
 const wayBackHow = !isHome && (open || wayBack || comeBack) ? await wayBackPictures(lang) : undefined;
 /** The tab's name, so the lesson's tab is found in a list of tabs: "Simple Steps · 3/8 Create an email address". */
 const tabTitle = stepTabTitle(lang, { n: position, total }, f(lesson.data.title));
 /** What the "Help" fold holds, named on its key: "Help: tabs and tip". */
-const extra: ('tabs' | 'app' | 'tip')[] = [
+const extra: ('tabs' | 'tip')[] = [
   ...(wayBack?.site !== undefined || wayBackHow ? (['tabs'] as const) : []),
-  ...(wayBack?.app ? (['app'] as const) : []),
   ...(step.tip ? (['tip'] as const) : []),
 ];
 ---
@@ -166,7 +173,7 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
           <Stones total={total} current={position} steps={list} />
         </div>
         <h1>{f(step.title)}</h1>
-        {open && !practice && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} first />}
+        {open && !practice && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first />}
         {/* Right under the title, before the picture and the text: read before the step says "type
              gmail.com in the address bar", so nobody types it into this lesson's own address bar. */}
         {
@@ -242,6 +249,8 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
           </Note>
         )
       }
+      {/* Another app (the email app, a texted code): the way back from it right after the step's words, in sight (look round 5, the outside review of clarity round 4: folded, a learner in the mail app had no way back on view). */}
+      {wayBack?.app && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} usual={usual} class="way-back-app" />}
       {/* "Tab gone? Open … again" after the text: only on the shortest phones (player.css), where its row in the line under the title would shrink the picture's marks. */}
       {
         wayBack?.site !== undefined && wayBack.url && (
@@ -251,7 +260,7 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
         )
       }
       {/* A Try it step practises first (the screen under the title), then opens the real site: the key turns amber when the practice is finished. */}
-      {open && practice && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} first afterPractice />}
+      {open && practice && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first afterPractice />}
       {/* After the text, not above it: on a small phone its first line stays above Back / Next. */}
       {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
       {figureFirst && step.image?.credit && <p class="figure-credit" lang={lesson.lang}>{f(step.image.credit)}</p>}
@@ -268,9 +277,7 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
         extra.length > 0 && (
           <StepExtra lang={lang} labelLang={labelLang} parts={extra}>
             {/* Both ways between the tabs, for the steps that go on in the site's tab. */}
-            {wayBack?.site !== undefined && <WayBack kind="site" site={wayBack.site} lang={lang} labelLang={labelLang} family={family} />}
-            {/* Another app: the step's text says what to do there (or to read a notice without opening it). */}
-            {wayBack?.app && <WayBack kind="app" lang={lang} labelLang={labelLang} family={family} />}
+            {wayBack?.site !== undefined && <WayBack kind="site" site={wayBack.site} lang={lang} labelLang={labelLang} family={family} usual={usual} />}
             {/* The way back on this device, drawn: opens over the step, the lesson's address stays. */}
             {wayBackHow && <WayBackHow lang={lang} labelLang={labelLang} family={family} pictures={wayBackHow} />}
             {
