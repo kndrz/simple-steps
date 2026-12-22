@@ -8,7 +8,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "354fd5c5ee55", practice: "495e2572599c"}
+translatedFrom: {lang: lt, source: "f0c5c22dcc94", practice: "13001865f404"}
 order: 23
 group: device
 title: Type in a box

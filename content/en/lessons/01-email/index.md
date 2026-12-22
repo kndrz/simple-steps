@@ -36,7 +36,7 @@
 id: 01-email
 status: published
 unverified: steps 1 to 6 were read off Google's real sign-up pages (capture/01-email.ts, 2026-12-20); step 1's Add account comes from Google's help page, and the words of steps 7 and 8 (Next on the code page, Skip, I agree) and the same-phone check from Google's help, because a script cannot reach those pages (capture/manual/01-email.md, Words)
-translatedFrom: {lang: lt, source: "f9a33f48649e", practice: "96bd1f175226"}
+translatedFrom: {lang: lt, source: "e0ebec3c4ff3", practice: "e7ead8db4c46"}
 order: 1
 reviewed: 2026-12-20
 group: talk
