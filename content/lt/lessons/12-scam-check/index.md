@@ -89,7 +89,7 @@ steps:
   - title: Paklauskite, ar tai sukčiai
     kind: do
     text: |
-      Skambutis? Aprašykite: kas skambino, ko prašė. Žinutės nėra? Parašykite: **Gavau SMS: sumokėkite už siuntinį šiandien.**
+      Skambutis? Aprašykite: kas skambino, ko prašė. Žinutės nėra? Parašykite: **Gavau žinutę: sumokėkite už siuntinį šiandien.**
 
       Po įklijuotu tekstu ar aprašymu parašykite: **Ar tai sukčiai? Kokie įspėjamieji ženklai? Ką man daryti?**
 
