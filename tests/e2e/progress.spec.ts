@@ -69,7 +69,9 @@ test('a skipped task: no screen says finished, and Continue leads back to it', a
   // The end page too: the end reached, not finished, and the way back to the task skipped (recheck 2026-12-21).
   await expect(page.locator('h1')).toHaveText(t('player.lessonEnd'));
   await expect(page.locator('[data-done-count]')).toHaveText(t('progress.ticked', { n: rest.length, total: rest.length + 1 }));
-  await expect(page.locator('[data-done-continue]')).toHaveAttribute('href', new RegExp(`${skipped}$`));
+  // The learner's device version of that step when the lesson has one (…/android/3/), like the lessons list.
+  const n = skipped!.match(/(\d+)\/$/)![1];
+  await expect(page.locator('[data-done-continue]')).toHaveAttribute('href', new RegExp(`/${n}/$`));
 
   await page.goto('progress/');
   const row = page.locator('[data-lesson-id="00-how-to-use"]');
@@ -86,7 +88,6 @@ test('a skipped task: no screen says finished, and Continue leads back to it', a
   const card = page.locator('[data-lesson-list] [data-lesson-id="00-how-to-use"]').first();
   await expect(card.locator('[data-done]')).toBeHidden();
   await card.locator('[data-go]').click();
-  const n = skipped!.match(/(\d+)\/$/)![1];
   await expect(page).toHaveURL(new RegExp(`/${n}/$`));
   const box = page.getByRole('checkbox', { name: t('player.didIt') });
   await expect(box).not.toBeChecked();

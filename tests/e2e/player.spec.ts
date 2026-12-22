@@ -33,7 +33,8 @@ test('player: step x of n, Next, Back, finish, progress saved', async ({ page })
   await expect(page.locator('.step-count')).toHaveText(t('player.stepOf', { n: 1, total }));
 
   for (let n = 1; n <= total; n++) await goOn(page);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('player.lessonDone'));
+  // Every task skipped: the end of the lesson, not the win (tests/e2e/lesson-end.spec.ts).
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('player.lessonEnd'));
 
   // The heading is static HTML; the page script saves "finished" right after, so wait for it.
   await expect.poll(async () => (await storedProgress(page)).lessons[guide]?.finishedAt).toBeTruthy();
