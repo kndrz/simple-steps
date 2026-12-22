@@ -94,7 +94,7 @@ steps:
   - title: Check the dates and amounts
     kind: do
     text: |
-      AI can misread a number. Compare the date, the amount and the account you must pay to with the paper itself.
+      AI can misread a number. Check the date, the amount and the account number on the paper itself.
 
       Not sure? Call the office.
     image:

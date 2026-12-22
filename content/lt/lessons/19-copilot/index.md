@@ -167,7 +167,7 @@ steps:
   - title: 'Pabandykite: paklauskite ir ištrinkite'
     kind: do
     text: |
-      Laikino pokalbio „Copilot“ neturi. Pradėkite naują pokalbį: paspauskite pieštuką (1) meniu viršuje. Telefone pirma atidarykite meniu. Paklauskite išgalvoto dalyko, pavyzdžiui: „Ką išvirti iš ryžių ir dviejų kiaušinių?“ Paspauskite rodyklę (2).
+      Laikino pokalbio „Copilot“ neturi. Pradėkite naują pokalbį: paspauskite pieštuką (1) meniu viršuje. Telefone pirma atidarykite meniu. Paklauskite bet ko, pavyzdžiui: „Ką išvirti iš ryžių ir dviejų kiaušinių?“ Paspauskite rodyklę (2).
 
       Gavę atsakymą, šį pokalbį ištrinkite: tai 8 žingsnis.
     image:

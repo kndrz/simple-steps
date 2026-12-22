@@ -195,7 +195,7 @@ steps:
 
       Many fake “AI” extensions copy famous names. You do not need one: the website of the AI does the same work.
 
-      Still want an extension? First look at its maker.
+      Still want an extension? First check who made it.
     image:
       src: media/shared/browser/store-maker.svg
       alt: The page of one extension in the store. Under its name, the line with the maker and a small tick badge is circled.

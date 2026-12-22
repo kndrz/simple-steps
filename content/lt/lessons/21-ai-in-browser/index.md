@@ -196,7 +196,7 @@ steps:
 
       Daug netikrų „DI“ plėtinių kopijuoja žinomus pavadinimus. Plėtinio jums nereikia: DI svetainė atlieka tą patį.
 
-      Vis tiek renkatės plėtinį? Pirmiausia pažiūrėkite į jo kūrėją.
+      Vis tiek renkatės plėtinį? Pirmiausia patikrinkite, kas jį sukūrė.
     image:
       src: media/shared/browser/store-maker.svg
       alt: Vieno plėtinio puslapis parduotuvėje. Po pavadinimu apibrėžta eilutė su kūrėju ir mažu ženkleliu su varnele.

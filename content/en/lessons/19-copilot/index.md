@@ -165,7 +165,7 @@ steps:
   - title: 'Practise: ask, then delete'
     kind: do
     text: |
-      Copilot has no temporary chat. Start a new chat: press the pencil (1) at the top of the menu. On a phone, open the menu first. Ask a made-up question, such as “What can I cook with rice and two eggs?” Press the arrow (2).
+      Copilot has no temporary chat. Start a new chat: press the pencil (1) at the top of the menu. On a phone, open the menu first. Ask any question, such as “What can I cook with rice and two eggs?” Press the arrow (2).
 
       Once you have the answer, delete this chat: that is step 8.
     image:

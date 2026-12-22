@@ -103,7 +103,7 @@ steps:
   - title: Check it and copy it
     kind: do
     text: |
-      The reply is sent in your name. Check the dates, prices and promises. AI may have added what you did not say.
+      The reply goes out in your name. Check the dates, prices and promises. AI may have added what you did not say.
 
       Under the reply, press the two sheets. The reply is now copied.
     image:

@@ -62,11 +62,11 @@ steps:
     text: |
       Press the small picture next to the round button (1). Your photo opens.
 
-      Put two fingers on it and spread them apart (2). Are the small details sharp?
+      Put two fingers on it and spread them apart (2). Are the small details sharp? Blurry? Take it again in more light, holding the phone still.
     image:
       src: media/shared/basics/photo-zoom.svg
       alt: 'Two phones. 1: in the camera, the small picture next to the round button, circled. 2: the photo open, and two fingers moving apart.'
-    tip: Pinch your fingers together and the photo gets small again. Blurry? Take it again in more light, holding the phone still.
+    tip: Pinch your fingers together and the photo gets small again.
   - title: Send the photo
     kind: do
     away: true
