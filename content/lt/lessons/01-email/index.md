@@ -104,7 +104,7 @@ steps:
     text: |
       „Google“ gali paprašyti jau turimo el. pašto adreso arba telefono numerio. Net jei juos turite, į laukelį nieko nerašykite: taip gausite naują „Gmail“ adresą.
 
-      Po laukeliu paspauskite nuorodą **Neturite el. pašto adreso ar telefono numerio?** Iš karto siūlomi adresai? Eikite prie 5 žingsnio.
+      Po laukeliu paspauskite nuorodą **Neturite el. pašto adreso ar telefono numerio?** Iš karto siūlomi adresai? Spauskite **Padariau, toliau**.
     image:
       src: third-party/lt/01-email/4.webp
       alt: „Google“ puslapis, prašantis el. pašto adreso arba telefono numerio. Rodyklė rodo į nuorodą „Neturite el. pašto adreso ar telefono numerio?“ po laukeliu.
@@ -142,9 +142,9 @@ steps:
     kind: do
     away: notice
     text: |
-      Nieko neprašo? Eikite į 8 žingsnį. Įveskite telefono numerį, spauskite **Kitas**. SMS kodą (1) įrašykite į laukelį (2), spauskite **Kitas**.
+      Nieko neprašo? Spauskite **Padariau, toliau**. Įveskite telefono numerį, spauskite **Kitas**. SMS kodą (1) įrašykite į laukelį (2), spauskite **Kitas**.
 
-      QR kodas kompiuteryje (3)? Nukreipkite į jį telefono kamerą ir darykite, ką rodo. Šiame telefone? Rinkitės SMS ar kitą būdą. Nėra? Naudokite kompiuterį.
+      QR kodas kompiuteryje (3)? Nukreipkite į jį kamerą. Siūlo išsiųsti SMS? Išsiųskite, tęskite kompiuteryje. Šiame telefone? Rinkitės SMS.
     image:
       src: media/shared/email/phone-code.svg
       alt: 'Du būdai. SMS žinutė su 6 skaitmenų kodu (1), tada puslapis su laukeliu kodui (2) ir apibrėžtu mygtuku. Šalia – QR kodas kompiuterio ekrane (3) ir į jį nukreipta telefono kamera.'
@@ -152,7 +152,7 @@ steps:
     tip: |
       Kodą skaitykite pranešime, žinutės neatidarę: „Google“ puslapis liks priekyje. Pranešimas dingo? Perbraukite nuo viršutinio ekrano krašto žemyn.
 
-      Po QR kodo gali tekti iš telefono išsiųsti SMS žinutę: paprastai ji kainuoja kaip įprasta.
+      SMS žinutė po QR kodo paprastai kainuoja kaip įprasta. QR kodas šiame telefone, o SMS būdo nėra? Paskyrą kurkite kompiuteryje.
 
       Telefonas savo ekrano nenuskenuoja. Paskyrą kurdami kompiuteryje, telefoną pasidėkite šalia.
     warning: Kodo niekam nesakykite.

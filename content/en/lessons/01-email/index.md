@@ -106,7 +106,7 @@ steps:
     text: |
       Google may ask for an email address or a phone number you already have. Even if you have one, type nothing in the field: this way you get a new Gmail address.
 
-      Under the field, press the link **Don't have an email address or phone number?** Addresses offered at once? Go to step 5.
+      Under the field, press the link **Don't have an email address or phone number?** Addresses offered at once? Press **I did it, next**.
     image:
       src: third-party/en/01-email/4.webp
       alt: Google's page that asks for an email address or phone number. An arrow points at the link “Don't have an email address or phone number?” under the field.
@@ -144,9 +144,9 @@ steps:
     kind: do
     away: notice
     text: |
-      Nothing asked? Go to step 8. Type your phone number, press **Next**. Type the SMS code (1) in the field (2), press **Next**.
+      Nothing asked? Press **I did it, next**. Type your phone number, press **Next**. Type the SMS code (1) in the field (2), press **Next**.
 
-      A QR code on a computer (3)? Point your phone's camera at it and do what it shows. On this phone? Choose another way, like SMS. None? Use a computer.
+      A QR code on a computer (3)? Point the phone's camera at it. A text message to send? Send it, then go on at the computer. On this phone? Choose SMS.
     image:
       src: media/shared/email/phone-code.svg
       alt: 'Two ways. A text message with a 6-digit code (1), then a page with the code field (2) and its button, circled. Beside them, a QR code on a computer screen (3) and a phone camera aimed at it.'
@@ -154,7 +154,7 @@ steps:
     tip: |
       Read the code in the notification and do not open the message: the Google page stays in front. Notification gone? Swipe down from the top edge of the screen.
 
-      After the QR code, you may have to send a text message from the phone. It usually costs the same as any other.
+      The text message after the QR code usually costs the same as any other. A QR code on this phone and no SMS way? Make the account on a computer.
 
       A phone cannot scan its own screen. Making the account on a computer, keep your phone beside you.
     warning: Never tell this code to anyone.
