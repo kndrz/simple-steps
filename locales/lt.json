@@ -296,6 +296,9 @@
       "unticked": "Nepažymėta"
     },
     "taskOf": "Užduotis\u00a0{n} iš\u00a0{total}",
+    "onceMore": "Dar kartą:\u00a0{n} iš\u00a0{total}",
+    "comesBack": "Ši užduotis grįžta vieną kartą, kad įsimintų.",
+    "comesBackOther": "Ši užduotis grįžta vieną kartą, su kitu pavyzdžiu.",
     "typeHere": "Rašykite čia",
     "enter": "Enter",
     "hint": "Parodykite užuominą",

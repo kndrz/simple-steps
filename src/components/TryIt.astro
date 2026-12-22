@@ -17,15 +17,10 @@ import CircleCheck from '@lucide/astro/icons/circle-check';
 import Lightbulb from '@lucide/astro/icons/lightbulb';
 import Pointer from '@lucide/astro/icons/pointer';
 import RotateCcw from '@lucide/astro/icons/rotate-ccw';
-import AppStoreScreen from './practice/AppStoreScreen.astro';
-import BrowserScreen from './practice/BrowserScreen.astro';
-import MessagesScreen from './practice/MessagesScreen.astro';
-import PhoneHomeScreen from './practice/PhoneHomeScreen.astro';
-import SearchScreen from './practice/SearchScreen.astro';
-import SettingsScreen from './practice/SettingsScreen.astro';
+import Screen from './practice/Screen.astro';
 import { fill, renderInline, type LocalizedLesson } from '../lib/content';
 import { makeT } from '../lib/i18n';
-import { screenStates, type TryIt } from '../lib/practice';
+import { screenStates, type Task, type TryIt, variantTry } from '../lib/practice';
 import { jsonForScript } from '../lib/safe-json';
 
 interface Props {
@@ -40,20 +35,36 @@ const w = (s: string) => fill(s, lesson.lang, lesson.source);
 const md = (s: string) => renderInline(s, lesson.lang, lesson.source);
 const total = tryIt.tasks.length;
 
-/** What the script needs besides the words: per task its kind, right parts or answers, and the state to show. */
+/** What the script needs of a task besides its words: its kind, right parts or answers, and the state to show. */
+const dataOf = (task: Task) => ({
+  do: task.do,
+  show: task.show,
+  target: task.do === 'choose' ? [] : [task.target].flat(),
+  accept: task.do === 'type' ? task.accept.map(w) : [],
+  typos: task.do === 'type' ? task.typos : true,
+  wrong: task.do === 'tap' ? Object.keys(task.wrong ?? {}) : [],
+  hold: task.do === 'tap' && task.hold === true,
+  start: task.do === 'type' && task.start !== undefined ? w(task.start) : undefined,
+});
+/** Each task's variant as a screen of its own (its words, one task), when it has one. */
+const others = tryIt.tasks.map((_, i) => variantTry(tryIt, i));
+/**
+ * Every task as it can be asked, with the key of its words in the <template>: `2` for task 3, `v2`
+ * for its variant.
+ */
+const asked = [
+  ...tryIt.tasks.map((task, i) => ({ key: `${i}`, task })),
+  ...others.flatMap((other, i) => (other?.tasks[0] ? [{ key: `v${i}`, task: other.tasks[0] }] : [])),
+];
 const data = {
   lang: lesson.lang,
   states: screenStates(tryIt),
-  tasks: tryIt.tasks.map((task) => ({
-    do: task.do,
-    show: task.show,
-    target: task.do === 'choose' ? [] : [task.target].flat(),
-    accept: task.do === 'type' ? task.accept.map(w) : [],
-    typos: task.do === 'type' ? task.typos : true,
-    wrong: task.do === 'tap' ? Object.keys(task.wrong ?? {}) : [],
-    hold: task.do === 'tap' && task.hold === true,
-    start: task.do === 'type' && task.start !== undefined ? w(task.start) : undefined,
-  })),
+  tasks: tryIt.tasks.map(dataOf),
+  /** Per task: its variant (`screen`: it has a screen of its own, data-try-variant), or null. */
+  variants: tryIt.tasks.map((task, i) => {
+    const other = others[i]?.tasks[0];
+    return other ? { ...dataOf(other), screen: Boolean(task.variant?.words) } : null;
+  }),
   done: { show: tryIt.done.show },
 };
 ---
@@ -61,7 +72,13 @@ const data = {
   <!-- Right under the step's title: what this is and the one task to do now, then the screen. -->
   <div class="try-head">
     <h2 class="try-title" id="try-title" lang={labelLang}><Pointer class="icon" />{t('practice.title')}</h2>
-    <p class="try-count" lang={labelLang} data-try-count data-template={t('practice.taskOf', { n: '{n}', total: '{total}' })}>
+    <p
+      class="try-count"
+      lang={labelLang}
+      data-try-count
+      data-template={t('practice.taskOf', { n: '{n}', total: '{total}' })}
+      data-back-template={t('practice.onceMore', { n: '{n}', total: '{total}' })}
+    >
       {t('practice.taskOf', { n: 1, total })}
     </p>
   </div>
@@ -76,12 +93,19 @@ const data = {
     data-try-screen
     lang={lesson.lang}
   >
-    {tryIt.screen === 'browser' && <BrowserScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
-    {tryIt.screen === 'search' && <SearchScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
-    {tryIt.screen === 'app-store' && <AppStoreScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
-    {tryIt.screen === 'phone-home' && <PhoneHomeScreen tryIt={tryIt} w={w} />}
-    {tryIt.screen === 'settings' && <SettingsScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
-    {tryIt.screen === 'messages' && <MessagesScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
+    <Screen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />
+    {
+      /* A variant that changes the screen's words (the ad in another place): its own screen, shown
+         instead of the first one while it is asked. */
+      tryIt.tasks.map((task, i) => {
+        const other = others[i];
+        return task.variant?.words && other ? (
+          <div class="try-variant" data-try-variant={i} hidden>
+            <Screen tryIt={other} t={t} w={w} labelLang={labelLang} />
+          </div>
+        ) : null;
+      })
+    }
   </div>
 
   <div class="try-panel" data-try-panel>
@@ -104,9 +128,9 @@ const data = {
       <button type="submit" class="button button-secondary" lang={labelLang}>{t('practice.enter')}</button>
     </form>
     {
-      tryIt.tasks.map((task, i) =>
+      asked.map(({ key, task }) =>
         task.do === 'choose' ? (
-          <ul class="try-options" data-try-options={i} hidden lang={lesson.lang}>
+          <ul class="try-options" data-try-options={key} hidden lang={lesson.lang}>
             {task.options.map((o, j) => (
               <li>
                 <button type="button" class="button button-secondary try-option" data-option={j} data-right={o.right ? '' : undefined}>
@@ -130,8 +154,11 @@ const data = {
   {tryIt.intro ? <p class="try-intro" lang={lesson.lang} set:html={md(tryIt.intro)} /> : <p class="try-intro" lang={labelLang}>{t('practice.intro')}</p>}
 
   <template data-try-texts>
+    {/* Over a task that comes back (src/lib/practice-run.ts): why it is here again, never how often it was missed. */}
+    <p class="try-back" data-text="back" lang={labelLang}>{t('practice.comesBack')}</p>
+    <p class="try-back" data-text="back-other" lang={labelLang}>{t('practice.comesBackOther')}</p>
     {
-      tryIt.tasks.map((task, i) => (
+      asked.map(({ key: i, task }) => (
         <>
           <p data-text={`ask-${i}`} lang={lesson.lang} set:html={md(task.ask)} />
           <p class="try-says is-right" data-text={`right-${i}`}>

@@ -24,8 +24,15 @@
  *   On a new task the page is scrolled as little as needed to show the task's words and the part,
  *   the part first when both do not fit;
  * - the answers of a question: on a phone they stand right under the question, above the screen.
+ *
+ * A task missed on its first go (a wrong answer, or the hint) comes back once after the last one
+ * (src/lib/practice-run.ts), under a line that says why ("This task comes back once, so it
+ * sticks.") and with "Once more: 1 of 2" over it; the screen is as it was when the task was first
+ * asked, or the variant's own. "Practice finished." and the Open key come after it. Kept in memory
+ * only: a reload starts the practice clean.
  */
 import { judge } from '../lib/practice-match';
+import { countNow, missTurn, passTurn, type Run, startRun, turnNow } from '../lib/practice-run';
 import { LAYOUT_CHANGED } from './come-back';
 
 interface TaskData {
@@ -44,7 +51,16 @@ interface TryData {
   lang: string;
   states: string[];
   tasks: TaskData[];
+  /** Per task: its variant (`screen`: drawn on a screen of its own, data-try-variant), or null. */
+  variants: ((TaskData & { screen: boolean }) | null)[];
   done: { show?: string };
+}
+/** The screen as it is at a moment: what a task coming back starts from. */
+interface Scene {
+  state: string;
+  picked?: string;
+  typed: Map<string, string>;
+  switches: Map<HTMLElement, string | undefined>;
 }
 
 export function initTryIt() {
@@ -102,7 +118,27 @@ function setUp(root: HTMLElement) {
   /** Switch and tick box rows (settings): on or off now, and as practice.yaml set them. */
   const switches = new Map(parts().map((p) => [p, p.dataset.switch]));
   const initial = new Map(switches);
-  let task = 0;
+  /** The tasks in the order they are asked: the first go, then the ones coming back (practice-run.ts). */
+  let run: Run = startRun(data.tasks.length);
+  const hasVariant = (i: number) => Boolean(data.variants?.[i]);
+  /** The task asked now (its variant's data when it comes back as its variant), or undefined at the end. */
+  const now = (): TaskData | undefined => {
+    const turn = turnNow(run);
+    if (!turn) return undefined;
+    return (turn.variant ? data.variants[turn.task] : undefined) ?? data.tasks[turn.task];
+  };
+  /** Where the words of the task asked now are in the <template>: `2` (task 3), `v2` (its variant). */
+  const key = () => {
+    const turn = turnNow(run);
+    return turn ? `${turn.variant ? 'v' : ''}${turn.task}` : '';
+  };
+  /** A wrong answer or the hint: the task comes back once, after the last (a first go only). */
+  const missed = () => {
+    run = missTurn(run);
+  };
+  /** The screen as each task's first go began, and as the first go ended. */
+  const scenes = new Map<number, Scene>();
+  let ended: Scene | undefined;
   let state = data.states[0] ?? '';
   let picked: string | undefined;
   const typed = new Map<string, string>();
@@ -114,9 +150,9 @@ function setUp(root: HTMLElement) {
   /** The click a browser may send after that finger (none after a long press): answered already. */
   let swallowClick = false;
 
-  const clone = (key: string) => texts.querySelector(`[data-text="${CSS.escape(key)}"]`)?.cloneNode(true) as HTMLElement | undefined;
-  const say = (key: string) => {
-    const node = clone(key);
+  const clone = (name: string) => texts.querySelector(`[data-text="${CSS.escape(name)}"]`)?.cloneNode(true) as HTMLElement | undefined;
+  const say = (name: string) => {
+    const node = clone(name);
     feedback.replaceChildren(...(node ? [node] : []));
   };
   /**
@@ -124,8 +160,8 @@ function setUp(root: HTMLElement) {
    * keyboard), with `near` (what the learner may press next: the answers, our field, the part
    * pressed) when both fit; else the answer whole. No animation.
    */
-  const sayWhy = (key: string, near?: HTMLElement) => {
-    say(key);
+  const sayWhy = (name: string, near?: HTMLElement) => {
+    say(name);
     const first = near && near.getBoundingClientRect().top < feedback.getBoundingClientRect().top;
     if (!near) reveal(feedback, feedback);
     else if (first) reveal(near, feedback, true);
@@ -133,9 +169,27 @@ function setUp(root: HTMLElement) {
   };
   const visible = (el: HTMLElement) => !el.closest('[hidden]');
 
+  const keep = (): Scene => ({ state, picked, typed: new Map(typed), switches: new Map(switches) });
+  const restore = (scene: Scene) => {
+    state = scene.state;
+    picked = scene.picked;
+    typed.clear();
+    for (const [field, words] of scene.typed) typed.set(field, words);
+    for (const [part, on] of scene.switches) switches.set(part, on);
+  };
+  /**
+   * The screen on view: the practice's own, or the one of a variant that changes its words
+   * (`data-try-variant`, task by task); the others hidden.
+   */
+  function showScreen() {
+    const turn = turnNow(run);
+    const own = turn?.variant && data!.variants[turn.task]?.screen ? String(turn.task) : '';
+    for (const el of screen!.children) if (el instanceof HTMLElement) el.hidden = (el.dataset.tryVariant ?? '') !== own;
+  }
+
   /** The parts of the screen as they are now: the state on view, the item picked, typed words, switches. */
   function draw() {
-    const current = data!.tasks[task];
+    const current = now();
     for (const el of screen!.querySelectorAll<HTMLElement>('[data-try-state]')) el.hidden = el.dataset.tryState !== state;
     for (const el of screen!.querySelectorAll<HTMLElement>('[data-try-item]')) {
       const items = [...(el.parentElement?.querySelectorAll<HTMLElement>(':scope > [data-try-item]') ?? [])];
@@ -172,7 +226,7 @@ function setUp(root: HTMLElement) {
   /** What the task asks to press, as it is on view now: a part of the screen, or the list of answers. */
   function targetOf(current: TaskData | undefined): HTMLElement | undefined {
     if (current?.do === 'tap') return parts().find((p) => current.target.includes(p.dataset.part ?? '') && visible(p));
-    if (current?.do === 'choose') return root.querySelector<HTMLElement>(`[data-try-options="${task}"]`) ?? undefined;
+    if (current?.do === 'choose') return root.querySelector<HTMLElement>(`[data-try-options="${key()}"]`) ?? undefined;
     return undefined;
   }
 
@@ -276,7 +330,7 @@ function setUp(root: HTMLElement) {
    * readers too and the question with its answers takes the smallest text.
    */
   function fitTarget() {
-    const current = data!.tasks[task];
+    const current = now();
     const player = root.closest<HTMLElement>('.player');
     player?.classList.remove('is-tight', 'is-tighter');
     // A phone's one column: the screen places its own parts (the target in view, the ones under the
@@ -343,23 +397,38 @@ function setUp(root: HTMLElement) {
     return shown.at(-1)?.dataset.address;
   }
 
-  /** Ask task n (or say it is finished), and put focus where the learner acts next. */
+  /** Ask the task now (or say it is finished), and put focus where the learner acts next. */
   function present(focus: boolean) {
-    const current = data!.tasks[task];
-    for (const list of root.querySelectorAll<HTMLElement>('[data-try-options]')) list.hidden = list.dataset.tryOptions !== String(task);
+    const turn = turnNow(run);
+    const current = now();
+    // A first go starts from the screen as it is; a task coming back from the screen as its first
+    // go began (the first go's end kept for "Practice finished."); the end from the first go's end.
+    if (turn && !turn.back) scenes.set(turn.task, keep());
+    else if (turn) {
+      ended ??= keep();
+      const scene = scenes.get(turn.task);
+      if (scene) restore(scene);
+    } else if (ended) restore(ended);
+    showScreen();
+    root.dataset.tryTurn = key();
+    for (const list of root.querySelectorAll<HTMLElement>('[data-try-options]')) list.hidden = list.dataset.tryOptions !== key();
     form!.hidden = current?.do !== 'type';
     hintKey!.hidden = !current;
     restartKey!.hidden = Boolean(current);
-    if (current) {
+    const n = countNow(run);
+    if (current && n) {
       if (current.show) state = current.show;
-      count!.textContent = (count!.dataset.template ?? '').replace('{n}', String(task + 1)).replace('{total}', String(data!.tasks.length));
-      const words = clone(`ask-${task}`);
-      ask!.replaceChildren(...(words ? [words] : []));
+      const template = (n.back ? count!.dataset.backTemplate : count!.dataset.template) ?? '';
+      count!.textContent = template.replace('{n}', String(n.n)).replace('{total}', String(n.total));
+      const words = clone(`ask-${key()}`);
+      // Over a task coming back, one line why it is here (never how often it was missed).
+      const why = turn?.back ? clone(turn.variant ? 'back-other' : 'back') : undefined;
+      ask!.replaceChildren(...[why, words].filter((x): x is HTMLElement => Boolean(x)));
       if (current.do === 'type') {
         if (current.start !== undefined) typed.set(current.target[0] ?? '', current.start);
         input!.value = typed.get(current.target[0] ?? '') ?? '';
         // The label over our field: the task's words again (phrasing only: the <p>'s children).
-        typeAsk!.replaceChildren(...[...(clone(`ask-${task}`)?.childNodes ?? [])]);
+        typeAsk!.replaceChildren(...[...(clone(`ask-${key()}`)?.childNodes ?? [])]);
         typeAsk!.lang = data!.lang;
       }
     } else {
@@ -398,9 +467,9 @@ function setUp(root: HTMLElement) {
   }
 
   function right() {
-    const done = task;
-    task++;
-    const finished = task === data!.tasks.length;
+    const done = key();
+    run = passTurn(run, hasVariant);
+    const finished = !turnNow(run);
     // The answer first: it stands over our field, so the next task is brought into view after it.
     feedback!.replaceChildren(
       ...[clone(`right-${done}`), finished ? clone('done') : undefined].filter((x): x is HTMLElement => Boolean(x)),
@@ -420,17 +489,21 @@ function setUp(root: HTMLElement) {
 
   /** The learner pressed (or held) this part: right, or where to look. */
   function pressPart(part: HTMLElement) {
-    const current = data!.tasks[task];
+    const current = now();
     if (!current) return; // finished: the screen just sits there
     const id = part.dataset.part ?? '';
     if (current.do === 'type') {
       // Pressing the field again: the typing happens in our own field under the screen.
       if (current.target.includes(id)) typeHere();
-      else sayWhy(`again-${task}`, form!);
+      else {
+        missed();
+        sayWhy(`again-${key()}`, form!);
+      }
       return;
     }
     if (current.do === 'choose') {
-      sayWhy(`again-${task}`, targetOf(current));
+      missed();
+      sayWhy(`again-${key()}`, targetOf(current));
       return;
     }
     if (current.target.includes(id)) {
@@ -444,7 +517,8 @@ function setUp(root: HTMLElement) {
       }
       right();
     } else {
-      sayWhy(current.wrong.includes(id) ? `wrong-${task}-${id}` : `again-${task}`, part);
+      missed();
+      sayWhy(current.wrong.includes(id) ? `wrong-${key()}-${id}` : `again-${key()}`, part);
     }
   }
 
@@ -465,7 +539,7 @@ function setUp(root: HTMLElement) {
   screen.addEventListener('pointerdown', (event) => {
     swallowClick = false; // a new press: its click is its own
     const part = (event.target as Element).closest<HTMLElement>('[data-part]');
-    if (event.pointerType === 'mouse' || !part || !data!.tasks[task]?.hold) return;
+    if (event.pointerType === 'mouse' || !part || !now()?.hold) return;
     letGo();
     fingerDown = true;
     part.classList.add('is-pressed');
@@ -481,8 +555,9 @@ function setUp(root: HTMLElement) {
     swallowClick = true;
     const part = letGo();
     if (!part) return; // it counted already, while the finger was on it
-    const current = data!.tasks[task];
-    if (current?.do === 'tap' && current.target.includes(part.dataset.part ?? '')) sayWhy(`hold-${task}`, part);
+    const current = now();
+    // The right part, let go too soon: how to press it, not a mistake about where (it does not come back for this).
+    if (current?.do === 'tap' && current.target.includes(part.dataset.part ?? '')) sayWhy(`hold-${key()}`, part);
     else pressPart(part);
   });
   screen.addEventListener('pointercancel', () => {
@@ -490,11 +565,11 @@ function setUp(root: HTMLElement) {
     letGo();
   });
   screen.addEventListener('contextmenu', (event) => {
-    if (data!.tasks[task]?.hold && (event.target as Element).closest('[data-part]')) event.preventDefault();
+    if (now()?.hold && (event.target as Element).closest('[data-part]')) event.preventDefault();
   });
 
   input.addEventListener('input', () => {
-    const current = data!.tasks[task];
+    const current = now();
     if (current?.do !== 'type') return;
     typed.set(current.target[0] ?? '', input!.value);
     draw();
@@ -502,29 +577,38 @@ function setUp(root: HTMLElement) {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    const current = data!.tasks[task];
+    const current = now();
     if (current?.do !== 'type') return;
     const verdict = judge(input!.value, current.accept, { typos: current.typos, lang: data!.lang });
     if (verdict === 'right') right();
-    else sayWhy(verdict === 'close' && clone(`close-${task}`) ? `close-${task}` : `again-${task}`, form!);
+    else {
+      missed();
+      sayWhy(verdict === 'close' && clone(`close-${key()}`) ? `close-${key()}` : `again-${key()}`, form!);
+    }
   });
 
   root.addEventListener('click', (event) => {
     const option = (event.target as Element).closest<HTMLElement>('[data-option]');
     if (!option) return;
     if (option.hasAttribute('data-right')) right();
-    else sayWhy(`again-${task}`, targetOf(data!.tasks[task]));
+    else {
+      missed();
+      sayWhy(`again-${key()}`, targetOf(now()));
+    }
   });
 
   hintKey.addEventListener('click', () => {
-    const current = data!.tasks[task];
+    const current = now();
     if (!current) return;
-    say(`hint-${task}`);
+    missed();
+    say(`hint-${key()}`);
     for (const p of parts()) if (current.target.includes(p.dataset.part ?? '') && visible(p)) p.classList.add('is-hinted');
   });
 
   restartKey.addEventListener('click', () => {
-    task = 0;
+    run = startRun(data!.tasks.length);
+    scenes.clear();
+    ended = undefined;
     state = data!.states[0] ?? '';
     picked = undefined;
     typed.clear();

@@ -296,6 +296,9 @@
       "unticked": "Not ticked"
     },
     "taskOf": "Task\u00a0{n} of\u00a0{total}",
+    "onceMore": "Once more:\u00a0{n} of\u00a0{total}",
+    "comesBack": "This task comes back once, so it sticks.",
+    "comesBackOther": "This task comes back once, with another example.",
     "typeHere": "Type here",
     "enter": "Enter",
     "hint": "Show me a hint",
