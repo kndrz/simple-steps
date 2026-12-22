@@ -42,15 +42,17 @@ steps:
     kind: do
     away: true
     text: |
-      Do every step on the device with the message. Hold a finger on it, then **Copy** or the two sheets. In an email, first drag the markers over the lines you need, without names, addresses or account numbers.
+      Message on another device? Open this lesson there. Hold a finger on the message, then **Copy** or the two sheets. In an email, drag the markers over the lines you need, without names, addresses or account numbers.
 
-      On a computer: select them with the mouse, Ctrl and C (Mac: Cmd and C).
+      On a computer: select the lines with the mouse, Ctrl and C (Mac: Cmd and C).
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'A messaging app on a phone. A finger is held on the client''s message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
       marked: [Copy]
     tip: |
       To select with the mouse, press at the first word, hold the button and move to the last word.
+
+      To find your place on the other device, open this website there the way you opened it here. Press **Lessons**, then open this lesson.
   - title: Paste it into the AI app
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
