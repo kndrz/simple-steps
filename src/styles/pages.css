@@ -1172,3 +1172,50 @@ main[data-state="end"] .done-badge {
     color: var(--ink);
   }
 }
+
+/* ---- Practise (/practice/): each level a plain sheet like home's (thin line, no edge: read, not
+   pressed), a thin line between its lessons, each lesson's name with its two links side by side
+   under it; two sheets side by side where they fit (look round 5: one long column on a laptop,
+   half the screen empty; on a phone a name and its links stood as far apart as the next name). */
+.practice-levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  align-items: start;
+  gap: var(--s-4);
+  margin-top: var(--s-5);
+}
+.practice-level {
+  min-width: 0;
+  padding: var(--s-3) var(--s-5) var(--s-2);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r-3);
+  background: var(--card);
+  overflow-wrap: break-word; /* one long word with text twice as big must not push the page sideways */
+}
+.practice-level > h2 {
+  margin: 0 0 var(--s-2);
+}
+.practice-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.practice-rows > li {
+  padding-block: var(--s-3) var(--s-2);
+  border-top: 0.0625rem solid var(--line);
+}
+.practice-rows h3 {
+  margin: 0;
+  font-size: var(--t-body);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.practice-rows .nav-list {
+  gap: 0 var(--s-4);
+  margin-inline-start: calc(-1 * var(--s-2)); /* the link's own padding: its icon lines up with the name */
+}
+@media (max-width: 33.99em) {
+  .practice-level {
+    padding-inline: var(--s-4);
+  }
+}
