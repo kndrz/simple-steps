@@ -22,6 +22,7 @@ import QrCode from '@lucide/astro/icons/qr-code';
 import ShieldCheck from '@lucide/astro/icons/shield-check';
 import Base from '../../layouts/Base.astro';
 import ConfirmDelete from '../../components/ConfirmDelete.astro';
+import LookBack from '../../components/LookBack.astro';
 import PageData from '../../components/PageData.astro';
 import { loadConfig } from '../../lib/config';
 import { fill, lessonsFor } from '../../lib/content';
@@ -59,6 +60,8 @@ const lists = [
     </p>
     <p class="hint" id="continue-hint" data-continue-hint data-text={t('home.continueHint', { title: '{title}', n: '{n}', total: '{total}' })}></p>
   </div>
+  <!-- The quick look back, when one is due: under "Continue", a plain link (src/components/LookBack.astro). -->
+  <LookBack lang={lang} from="progress" />
   <p class="lead measure">{t('progress.intro')}</p>
   <noscript><p class="note">{t('progress.needsJs')}</p></noscript>
 
@@ -153,6 +156,7 @@ const lists = [
   import type { LessonProgress } from '../../lib/progress/types';
   import { $, confirmButton, downloadJson, fmt, must, pageData, say } from '../../lib/client/ui';
   import { exportMyData } from '../../lib/client/data';
+  import { showLookBacks } from '../../scripts/look-back';
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const s = pageData<Record<string, any>>('page-strings');
@@ -216,6 +220,7 @@ const lists = [
   }
   render();
   onProgressChange(render); // another tab ticked a step or finished a lesson
+  showLookBacks();
 
   const sync = syncAdapter();
   const saveLink = page.querySelector<HTMLAnchorElement>('[data-save-link]');

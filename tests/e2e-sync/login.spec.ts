@@ -139,6 +139,19 @@ test('an end with every task skipped stays on the device; with every task ticked
   await page.goto(`lessons/${skipped!.id}/done/`);
   await expect(page.locator('h1')).toHaveText(t('player.lessonEnd'));
   await tick(page, `lessons/${other!.id}/${other!.ticks[0]}/`);
+  // A quick look back kept on the device (src/lib/progress/look-back.ts): it never goes to the account.
+  await page.evaluate(
+    ({ key, id }) => {
+      const state = JSON.parse(localStorage.getItem(key)!);
+      state.progress[state.activeProfileId].lessons[id].lookBack = { count: 1, at: new Date().toISOString() };
+      localStorage.setItem(key, JSON.stringify(state));
+    },
+    { key: `${config.siteId}:progress:v1`, id: skipped!.id },
+  );
+  const sent: string[] = [];
+  page.on('request', (r) => {
+    if (r.method() === 'PUT' && r.url().endsWith('/api/ss/progress')) sent.push(r.postData() ?? '');
+  });
   await logIn(page, email);
   await expect.poll(async () => (await accountLessons(page))[other!.id]?.doneSteps).toEqual([other!.ticks[0]]);
   expect((await accountLessons(page))[skipped!.id]).toBeUndefined();
@@ -161,6 +174,11 @@ test('an end with every task skipped stays on the device; with every task ticked
   await page.goto(`lessons/${skipped!.id}/done/`);
   await expect(page.locator('h1')).toHaveText(t('player.lessonDone'));
   await expect.poll(async () => (await accountLessons(page))[skipped!.id]?.finishedAt).toBeTruthy();
+  // The look back stayed on the device: in no request, not in the account.
+  expect(sent.length).toBeGreaterThan(0);
+  expect(sent.filter((body) => body.includes('lookBack'))).toEqual([]);
+  expect(JSON.stringify(await accountLessons(page))).not.toContain('lookBack');
+  expect(((await deviceLessons(page))[skipped!.id] as { lookBack?: { count: number } }).lookBack?.count).toBe(1);
 });
 
 test('download my data includes the account; log out keeps the device progress', async ({ page }) => {

@@ -335,6 +335,14 @@
     "link": "Praktika",
     "fromProgress": "Pakartoti, ką išmokote"
   },
+  "lookBack": {
+    "offer": "Prisiminkite per minutę: {title}",
+    "back": {
+      "home": "Grįžti į pradžią",
+      "progress": "Grįžti į „Mano pažangą“",
+      "practice": "Grįžti į praktiką"
+    }
+  },
   "print": {
     "title": "{title}: visi žingsniai",
     "intro": "Atsispausdinkite šį puslapį ir pasidėkite šalia savęs.",

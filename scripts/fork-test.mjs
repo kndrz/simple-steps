@@ -318,13 +318,21 @@ function publicBuild(config) {
     must(sitemap.includes(`<loc>${site}${path}</loc>`), `sitemap lacks ${base}${path}`);
   must(!sitemap.includes(`${base}where/2/`), 'sitemap lists a question after the first of "Where do I start?"');
   must(!sitemap.includes('/progress/'), 'sitemap lists a device-only page');
-  // The Practise page: in the sitemap, linked from the lists and My progress.
+  // The Practise page: in the sitemap, linked from the lists and My progress; the quick look back
+  // waits in home, My progress and the Practise page (features.lookBack, on unless switched off).
   must(sitemap.includes(`<loc>${site}practice/</loc>`), `sitemap lacks ${base}practice/`);
   must(
     read('lessons/index.html').includes(`href="${base}practice/" data-practice-link`),
     'the lessons list does not link the Practise page',
   );
   must(read('progress/index.html').includes(`href="${base}practice/" data-practice-link`), 'My progress does not link the Practise page');
+  if (config.features?.lookBack !== false)
+    for (const [page, from] of [
+      ['index.html', 'home'],
+      ['progress/index.html', 'progress'],
+      ['practice/index.html', 'practice'],
+    ])
+      must(read(page).includes(`data-look-back="${from}"`), `${page} has no quick look back (features.lookBack is on)`);
   for (const id of switchedOff(config)) must(!sitemap.includes(`/${id}/`), `sitemap lists ${id}, whose switch is off`);
   must(read('robots.txt').includes(`Sitemap: ${site}sitemap.xml`), 'robots.txt does not name the sitemap');
   must(!read('index.html').includes('name="robots"'), 'a public build tells search engines to skip it');
@@ -643,8 +651,28 @@ must(
 );
 
 // The preview build reviewers use (SHOW_DRAFTS=true, docs/LESSONS.md): the draft lesson is shown from
-// its own draft text, with the band, and search engines are told to skip it.
-build('preview build (drafts shown)', { SHOW_DRAFTS: 'true', NOINDEX: 'true', ASTRO_OUT_DIR: 'dist-preview' });
+// its own draft text, with the band, and search engines are told to skip it. It also tries a fork
+// that switched the quick look back off (features.lookBack: false): no link and no way back on any page.
+const lookBackOff = parseDocument(readFileSync(join(work, 'site.config.yaml'), 'utf8'));
+lookBackOff.setIn(['features', 'lookBack'], false);
+const lookBackOffFile = join(work, '.cache/look-back-off.site.config.yaml');
+mkdirSync(join(work, '.cache'), { recursive: true });
+writeFileSync(lookBackOffFile, lookBackOff.toString());
+build('preview build (drafts shown, look back off)', {
+  SHOW_DRAFTS: 'true',
+  NOINDEX: 'true',
+  ASTRO_OUT_DIR: 'dist-preview',
+  SITE_CONFIG: lookBackOffFile,
+});
+must(
+  existsSync(join(work, 'dist-preview/practice/index.html')),
+  'preview build (look back off): the Practise page is gone with the look back',
+);
+problems.push(
+  ...scanDist(join(work, 'dist-preview'), ['.html'], (html) =>
+    /data-look-back(?:-way)?[=\s>]/.test(html) ? ['a quick look back while features.lookBack is false'] : [],
+  ),
+);
 const previewPage = join(work, 'dist-preview', `lessons/${stillDraft}/index.html`);
 const preview = existsSync(previewPage) ? readFileSync(previewPage, 'utf8') : '';
 must(preview.includes(draftMark), 'preview build: the draft lesson is not shown from its draft');

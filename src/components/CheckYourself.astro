@@ -6,12 +6,15 @@
  * text (a button's name). The answers stand in a mixed order, the same in every
  * language (answerOrder). Plain <details>, so it works the same without JavaScript.
  * Nothing is counted, stored or sent; the learner may open every answer.
+ * Opened from the quick look back (src/components/LookBack.astro, `?from=home|progress|practice`),
+ * the first link under the questions leads back to that page; the rest of the page is the same.
  */
 import Check from '@lucide/astro/icons/check';
 import X from '@lucide/astro/icons/x';
 import Base from '../layouts/Base.astro';
 import Figure from './Figure.astro';
 import ZoomDialog from './ZoomDialog.astro';
+import { loadConfig } from '../lib/config';
 import { fill, renderInline, type LocalizedLesson } from '../lib/content';
 import { makeT } from '../lib/i18n';
 import { mixedAnswers, type Question } from '../lib/practice';
@@ -29,6 +32,14 @@ const labelLang = lesson.fallback ? lang : undefined;
 const f = (s: string) => fill(s, lesson.lang, lesson.source);
 const md = (s: string) => renderInline(s, lesson.lang, lesson.source);
 const total = questions.length;
+// The way back from the quick look back: one link per page that offers it, shown by `?from=` (the script below).
+const wayBack = loadConfig().features.lookBack
+  ? [
+      { from: 'home', href: localeHref(lang) },
+      { from: 'progress', href: localeHref(lang, 'progress') },
+      { from: 'practice', href: localeHref(lang, 'practice') },
+    ]
+  : [];
 ---
 <Base lang={lang} title={`${t('check.title')}: ${f(lesson.data.title)}`} contentLang={lesson.lang} status={lesson.data.status}>
   <div class="column check">
@@ -81,6 +92,13 @@ const total = questions.length;
       )
     }
     <ul class="link-list">
+      {
+        wayBack.map((w) => (
+          <li data-look-back-way={w.from} hidden>
+            <a href={w.href}>{t(`lookBack.back.${w.from}`)}</a>
+          </li>
+        ))
+      }
       <li><a href={localeHref(lang, 'lessons', lesson.slug, 'done')}>{t('check.back')}</a></li>
       <li><a href={localeHref(lang, 'lessons')}>{t('player.backToLessons')}</a></li>
     </ul>
@@ -91,4 +109,7 @@ const total = questions.length;
   import { initZoom } from '../scripts/zoom';
 
   initZoom();
+  // Opened from the quick look back: the way back to the page it was offered on (only the names above).
+  const from = new URLSearchParams(location.search).get('from');
+  for (const li of document.querySelectorAll<HTMLElement>('[data-look-back-way]')) li.hidden = li.dataset.lookBackWay !== from;
 </script>

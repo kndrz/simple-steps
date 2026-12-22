@@ -335,6 +335,14 @@
     "link": "Practise",
     "fromProgress": "Practise what you learned"
   },
+  "lookBack": {
+    "offer": "A 1-minute look back: {title}",
+    "back": {
+      "home": "Back to home",
+      "progress": "Back to My progress",
+      "practice": "Back to Practise"
+    }
+  },
   "print": {
     "title": "{title}: all the steps",
     "intro": "Print this page and keep it next to you.",
