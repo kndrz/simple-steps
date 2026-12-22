@@ -145,7 +145,7 @@ steps:
     text: |
       Press **Open copilot.com** and ask exactly the same question. A strip about cookies? Press **Reject**.
 
-      You see “Sign into Copilot”? Press nothing there: keep ChatGPT. Otherwise keep the app whose answer you understood at once.
+      You see “Sign into Copilot”? Press nothing there: stay with ChatGPT. Otherwise choose the app whose answer you understood at once.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: The same question, ringed at the top, with arrows to two phones. Each shows a different answer. Neither one is marked. You choose.
