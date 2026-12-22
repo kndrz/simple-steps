@@ -144,6 +144,23 @@ forks should read **Changed** and **Removed** before pulling).
   Lithuanian button names (20), Cut and Copy in the order phones show them (25). `meta.touchWords`
   (lt) knows the camera. Forks: fill `meta.skipWords` (optional) and run `npm run lessons:check`.
   Board: `docs/review/clear-r4.webp`.
+- **Clarity round 4, the outside review fixed.** A fork's unit tests no longer read
+  `locales/lt.json`. Lesson 21 has one task to switch the AI off (step 10, Edge as step 9 shows, or
+  Chrome), so following either browser's way finishes the lesson; Chrome's drawing rings the line to
+  press. Lessons 9 and 10 copy AI's text in a step of its own before pasting and sending it, with a
+  phone's and a computer's picture; lessons 11 (step 1) and 22 (step 5) have a phone's and a
+  computer's own version. Saved progress follows (`src/lib/progress/moves.ts` rows `2026-12-clear-*`,
+  server migrations `1766400000`, `1766400100`). New step field `inTab:`: the title a site tab shows
+  after a key opened another page in it (lesson 2: Save my progress). The code email links to the
+  save page in the learner's language (new placeholder `{{site.home}}`; the inactive-account email
+  no longer adds the default language's code). Pictures of this site hide the footer's contact, and
+  the capture records a picture that shows the operator's email. `lessons:check` mark-on: every
+  screenshot needs its `picture-marks.json` record, on any step; `later` is refused for a control on
+  a route of its own the picture does not show. Lessons: the one line to share only the lines you
+  need is back (10, 11, 12), every required press in sight (1, 4, 16, 20), no `lesson:` link in the
+  middle of a task (16, 17, 19), a new practice chat before deleting one (19), `unverified:` for
+  help-page labels (3, 19, 20). Forks: delete the `2026-12-clear-*` rows only if you keep your own
+  versions of those lessons; use `{{site.home}}` in your emails.
 - **Clarity round 3: a picture says what it marks, and the computer and the Mac are in sight.**
   Five readers and a checker read every step of 23 lessons again on the built site (lt and en,
   each device version) and against the vendors' own pages, signed out: 20 of the 25 outside MAJOR
