@@ -8,6 +8,9 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **Try it, lesson 19 (Copilot): it starts with your name, as step 6 does.** The practice opens on
+  the side menu and asks to press your name first, then Settings and Personalization, like lessons
+  16 and 18; before, it opened on the menu behind your name and skipped that press.
 - **Try it: a bold name is the step's whole name, in the step's order.** `lessons:check` now fails a
   practice that names in bold a piece of what its step names (lesson 20 in Lithuanian typed
   **vertėjas** where the step searches **Google vertėjas**; it now types that), and one whose tasks
