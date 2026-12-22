@@ -74,6 +74,10 @@ features:
   progressSync: false
   # 6-digit email code login (only with progressSync).
   emailCodeLogin: false
+  # A quick look back a day, a week and a month after a lesson: one link offers its questions
+  # again, only while the learner is on the site. The device keeps when one was opened (never sent).
+  # false = no link and nothing kept.
+  lookBack: true
 
 # How a newcomer starts. Lessons are named by id (the folder name in content/<lang>/lessons/).
 start:
