@@ -32,7 +32,7 @@
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: "b2c427294128", practice: "e3a697b956fd"}
+translatedFrom: {lang: lt, source: "a1a763db5398", practice: "e3a697b956fd"}
 countryChecked: [step 1 tip, step 2 tip]
 order: 21
 group: safe

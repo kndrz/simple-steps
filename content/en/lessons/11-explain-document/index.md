@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "ce60b05f95ed", practice: "61181ef9f78d"}
+translatedFrom: {lang: lt, source: "a890e63dcc81", practice: "61181ef9f78d"}
 countryChecked: [step 7 tip]
 order: 11
 group: work
