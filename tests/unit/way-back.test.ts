@@ -99,6 +99,26 @@ describe('which steps say how to switch to the site and back', () => {
     expect(wayBackLines([here({ away: 'notice' })])).toEqual([{ app: true }]);
   });
 
+  it("a tab: link to one of this website's screens starts its part like a key: lesson 2's old steps 3, 4 and 6 had no line (clarity round 4)", () => {
+    // Lesson 2 as it was: step 2 opens My progress in a new tab, steps 3, 4 and 6 are done there (the
+    // site's own pictures), step 5 in the email app, step 7 is read here.
+    const tabStep: AwayStep = { kind: 'do', text: 'Press [**My progress**](tab:progress). It opens in a new tab.', image: { src: 'media/en/02-save-progress/2.webp' } };
+    const progress = { site: 'My progress' };
+    expect(wayBackLines([read(), tabStep, here(), here(), here({ away: true }), here(), read()])).toEqual([
+      undefined,
+      undefined,
+      progress,
+      progress,
+      { app: true },
+      progress,
+      undefined,
+    ]);
+    // Another site's step leaves the screen's tab; the next key starts its own part.
+    expect(wayBackLines([tabStep, here(), site()])).toEqual([undefined, progress, undefined]);
+    expect(wayBackLines([tabStep, here(), open(), site()])).toEqual([undefined, progress, undefined, tab]);
+    // A lesson link is no new tab: no part starts.
+    expect(wayBackLines([{ ...tabStep, text: 'See [lesson 0](lesson:00-how-to-use).' }, here()])).toEqual([undefined, undefined]);
+  });
   it('the lesson that teaches the way back shows no line', () => {
     expect(wayBackLines([open(), site(), here({ away: true })], true)).toEqual([undefined, undefined, undefined]);
   });

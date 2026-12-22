@@ -31,6 +31,15 @@ function openedUrl(open: unknown): string | undefined {
   return typeof url === 'string' && URL.canParse(url) ? url : undefined;
 }
 
+/**
+ * The site's own screen a step's text opens in a new tab, `[**My progress**](tab:progress)`
+ * (src/lib/links.ts): the link's words, as the screen's tab is called. Undefined without one.
+ */
+export function ownTabName(text: string | undefined): string | undefined {
+  const m = text?.match(/\[([^\]]+)\]\(\s*tab:[a-z0-9-]+\s*\)/);
+  return m ? m[1]!.replace(/[*_]/g, '').trim() : undefined;
+}
+
 /** Made-up and reserved names (RFC 2606, 6761): practice screens use them; nobody can be sent there. */
 const NOT_REAL = /\.(example|test|invalid|localhost)$/;
 
@@ -128,6 +137,11 @@ export interface StepWayBack {
  * - a step with `away: true` is in another app: `app` only, wherever it stands (the site's part goes
  *   on after it); with `away: notice` it is in the site's tab with a notice of another app: `site`
  *   (inside the site's part) and `app`;
+ * - a step whose text opens one of this website's own screens in a new tab (`tab:` link, lesson 2's
+ *   [**My progress**](tab:progress)) starts that screen's part like a key, named by the link's
+ *   words: the steps to do after it on this website (its own pictures) go on in that tab, until the
+ *   next key; another app's step (`away: true`) leaves it, as above (clarity round 4: lesson 2's
+ *   steps 3, 4 and 6 had no way between the tabs);
  * - steps to read or to spot are read here, in the lesson: no line, and the site's part goes on; so
  *   is a step done away from any screen (`away: none`: on paper, by hand);
  * - the lesson that teaches the way back (`isHome`, lesson 0) has no line at all.
@@ -137,6 +151,8 @@ export interface StepWayBack {
 export function wayBackLines(steps: readonly AwayStep[], isHome = false): (StepWayBack | undefined)[] {
   let site: string | undefined;
   let url: string | undefined;
+  /** In the tab of one of this website's own screens (a `tab:` link), not another site's. */
+  let own = false;
   /** The site's line: its name, and the key's address when there is one. */
   const siteLine = (more: { app?: true } = {}): StepWayBack => ({ site, ...(url ? { url } : {}), ...more });
   return steps.map((s) => {
@@ -144,11 +160,25 @@ export function wayBackLines(steps: readonly AwayStep[], isHome = false): (StepW
     if (s.open !== undefined) {
       site = siteNameOf(s.open) ?? '';
       url = openedUrl(s.open);
+      own = false;
+      return undefined;
+    }
+    const screen = s.kind === 'do' ? ownTabName(s.text) : undefined;
+    if (screen !== undefined) {
+      site = screen;
+      url = undefined;
+      own = true;
       return undefined;
     }
     if (s.kind !== 'do' || s.away === 'none') return undefined;
     if (s.away === true) return { app: true };
     if (s.away === 'notice') return site === undefined ? { app: true } : siteLine({ app: true });
+    if (own) {
+      if (s.away !== 'browser' && !goesAway(s)) return siteLine();
+      own = false;
+      site = undefined;
+      url = undefined;
+    }
     if (!goesAway(s)) {
       site = undefined;
       url = undefined;
