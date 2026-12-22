@@ -573,6 +573,9 @@ takes two rows at 360px in every language (a test), compact like an app's top ba
 round 2; `tests/e2e/look.spec.ts`). The tabs follow the header's room in rem (a container query,
 25rem), not the screen's width: with the text twice as big on a tablet or a small laptop (768 to
 1024px) they are the phone's row of three too; the menu broke two and one there (look round 5).
+On a phone with the text twice as big (the header under 13rem) the logo is smaller and the name
+takes the text's size, so the name keeps one line, and the tabs stand two and one: the header is
+280px of a 320 × 568 screen, not 415 (name on two lines, one tab per row; look round 6).
 **My progress** (`/progress/`): right under the title, the
 key "Continue where you stopped" and under it the lesson and the step, as on home (the lesson changed
 last; on the first screen of every phone, a test). Under them, when one is due, the quick look back's
@@ -1067,7 +1070,9 @@ page and the picture link opens the file. `min()` and `dvh` have plain fallbacks
   app gets the clock's height above the header, the player's top row, the bigger picture, a
   tall help sheet, a sticky picture (wide screens) and the skip link.
 - **Sides:** gutters are `max(gutter, inset)` (`--gutter-left`, `--gutter-right`): held sideways,
-  no words sit under the notch.
+  no words sit under the notch. `--gutter` is `clamp(min(1rem, 20px), 4vw, 2rem)`: at least 20px,
+  not a whole 1rem, so the text twice as big on a 320px phone keeps 280px of its width, not 256
+  (look round 6).
 - **Bottom:** Back / Next, the Close keys of the sheets, the bigger picture's keys and the footer
   add `--safe-bottom`, so the last words clear the home bar and the iOS 26 floating address bar
   over it; the scroll padding under the sticky keys too.

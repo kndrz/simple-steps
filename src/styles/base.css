@@ -257,6 +257,19 @@ main {
     text-align: center;
   }
 }
+/* A very narrow header (a phone of 320 to 412px with the text twice as big): a smaller logo and the
+   name at the text's size, so the site's name keeps one line beside it (look round 6: "Ir aš /
+   moku" and "Simple / Steps" took two). */
+@container site-header (max-width: 13rem) {
+  .site-header .brand {
+    gap: 0.4rem;
+    font-size: 1rem;
+  }
+  .site-header .brand img {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+}
 /* "You are here": the marker under the current page or language. */
 .nav-list a[aria-current] {
   text-decoration: none;
