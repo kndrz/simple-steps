@@ -99,7 +99,7 @@ steps:
     text: |
       Gmail? Press **Open myaccount.google.com**, then **Sign in** if it is there. Another email? Press **I did it, next**.
 
-      Press **2-Step Verification** (1) and do what Google asks.
+      Press **2-Step Verification** (1) and do what Google asks. Forgot the password? Its window has a link to reset it.
     image:
       src: media/shared/safety/two-step-page.svg
       alt: 'A computer and a phone at myaccount.google.com, its security page: a menu on the left on the computer, tabs on the phone. On both, 1 marks the first line of the card about how you sign in.'
@@ -115,7 +115,7 @@ steps:
     tip: |
       From then on, signing in from another phone or computer also needs a code from your phone. Start with your email, then your other important accounts.
 
-      You do not remember your Gmail password? The window that asks for it has a link for a forgotten password. You can switch 2-Step Verification off again on its page.
+      You can switch 2-Step Verification off again on its page.
 
       Another email service? In its settings, in the part about security, it may be called “2-step verification” or “two-factor authentication”.
     warning: Only you type the code. Never tell it to anyone.
@@ -135,14 +135,14 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      Somebody learned your password? Is it short, or the same in several places? Change it now.
+      Short, used elsewhere, or known to someone? Change it. Fine, or not Gmail? Press **I did it, finish**.
 
-      Gmail: press **Open myaccount.google.com** and sign in with your old password. Type the new one in both fields, then press **Change Password**.
+      Gmail: press **Open myaccount.google.com** and sign in with your old password. Type the new one twice, then **Change Password**.
     image:
       src: media/shared/safety/password-page.svg
       alt: 'A computer and a phone at myaccount.google.com, its password page: two fields for the new password, and under them the button, circled on both.'
       marked: [Change Password]
     tip: To sign in, use your current password. Another email service? Change the password in its settings, in the part about security.
-    warning: A bank password or code? Call your bank now.
+    warning: Someone knows your bank password or code? Call your bank.
 ---
 After this lesson you will have two strong passwords and know where to keep them.
