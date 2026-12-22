@@ -65,8 +65,9 @@ if (typeof window !== 'undefined') {
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) refresh();
   });
-  // The learner acts on the page: a tab that loaded again by itself records from now on
-  // (local.ts › adopt; before it, the visit of a step and the end of a lesson are not written).
+  // The learner acts on the page: a tab that loaded again by itself records from now on, for its
+  // own learner (local.ts › adopt; before it, the visit of a step and the end of a lesson are not
+  // written; a learner picked in another tab never takes over this one, local.ts › learnerOf).
   for (const type of ['pointerdown', 'keydown'] as const)
     window.addEventListener(type, () => store?.adopt(), { capture: true, passive: true });
 }

@@ -182,9 +182,11 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
     each tick wins on both sides (`mergeProgress`, `server/pb_hooks/lib/core.js` › `planMerge`, one
     test table). A word code keeps the same of the card (`card.ts` › `forServer`, the server's
     `cardWithoutVisits`).
-  - A tab keeps a ticket in `sessionStorage` (the generation and learner it last worked for). A tab
-    whose ticket is not what is stored now (it loaded again by itself, or came back after a browser
-    restart) writes nothing by itself until the learner presses something (`local.ts` › held).
+  - A tab keeps a ticket in `sessionStorage` (the generation it last saw and the learner it works
+    for). A tab whose generation is not what is stored now (it loaded again by itself, or came back
+    after a browser restart) writes nothing by itself until the learner presses something
+    (`local.ts` › held). Each tab keeps its learner: one picked in another tab never takes over an
+    open tab (`local.ts` › learnerOf); a new tab starts with the learner picked last.
   - Steps are saved by number, so a step inserted into (or removed from) a live lesson needs a row in
     **`moves.ts`**: the device store renumbers its saved steps (seen, ticks and their times) once per
     row and notes the row's id (a new device notes them all). A printed card names its revision (how

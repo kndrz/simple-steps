@@ -854,7 +854,12 @@ forks should read **Changed** and **Removed** before pulling).
   the learner it last worked for). A tab whose ticket is not what is stored now, because it loaded
   again by itself or the browser brought it back after a restart, writes nothing by itself until
   the learner presses something on the page (`src/lib/progress/local.ts` › held). The new key is
-  on the storage allow-list (docs/SECURITY-MODEL.md) and named in the privacy notice.
+  on the storage allow-list (docs/SECURITY-MODEL.md) and named in the privacy notice. Each tab
+  also keeps its own learner: a learner added or picked in another tab never takes over an open
+  tab, so a press and a tick there stay with that tab's learner (before, the first press made it
+  work for the new one). A tab opened after the pick starts with the learner picked last. "Download
+  my data" reads the device's part before it asks the account, and makes the file only when the tab
+  still works for the same learner.
 - **Progress you can trust (outside review 2026-12-20, findings 1, 3, 4, 7, 12, 14).**
   - **Two tabs** (BLOCKER): a tick in an older tab erased what a newer tab saved, and after "Delete
     my progress" in another tab it brought the deleted history back. Every change now reads the

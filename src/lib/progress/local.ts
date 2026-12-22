@@ -62,8 +62,16 @@ export const progressKey = (siteId: string) => `${siteId}:progress:v1`;
  */
 export const tabKey = (siteId: string) => `${siteId}:progress:tab`;
 
-/** What a write of a tab carries: the device's generation and its learner. */
-const ticketOf = (state: DeviceState) => `${state.generation ?? ''} ${state.activeProfileId}`;
+/** A tab's ticket: the device's generation it last saw and the learner it works for. */
+interface Ticket {
+  generation: string;
+  learner: string;
+}
+const ticketText = (t: Ticket) => `${t.generation} ${t.learner}`;
+function parseTicket(text: string | null): Ticket | null {
+  const m = text?.match(/^(\S*) (\S+)$/);
+  return m ? { generation: m[1] ?? '', learner: m[2] ?? '' } : null;
+}
 
 /**
  * What a change is. `passive`: written by the page itself when it opens (the visit of a step, the end
@@ -100,7 +108,11 @@ const newId = () =>
  *    session storage: the generation and the learner it last worked for. A tab whose ticket is not
  *    what is stored now is `held`: the visit of a step and the end of a lesson are not written until
  *    the learner acts on the page (`adopt`, on a press or a key, index.ts; a tick does it too). A
- *    browser that brings back an old tab after a restart is held the same way.
+ *    browser that brings back an old tab after a restart is held the same way;
+ *  - each tab works for its own learner, the one its ticket names (learnerOf): a learner picked in
+ *    another tab never takes over an open tab, so nothing it writes, a press included, goes to
+ *    another learner (the second 2026-12-21 recheck). A new tab starts with the device's learner,
+ *    the one picked last; a tab whose learner was removed goes on with it too.
  */
 export class LocalProgressStore implements ProgressStore {
   private readonly key: string;
@@ -129,38 +141,55 @@ export class LocalProgressStore implements ProgressStore {
   }
 
   /** This tab's ticket, or null when it has none yet (a new tab) or no session storage. */
-  private ticket(): string | null {
+  private ticket(): Ticket | null {
+    if (this.memory) return null;
     try {
-      return this.tab?.getItem(this.tabKey) ?? null;
+      return parseTicket(this.tab?.getItem(this.tabKey) ?? null);
     } catch {
       return null;
     }
   }
 
-  /** The tab now works for `state` (null: nothing is stored, the tab starts afresh). */
-  private keepTicket(state: DeviceState | null) {
+  /**
+   * The tab now works for `learner` with the progress of `state` as it is stored now (null:
+   * nothing is stored, the tab starts afresh).
+   */
+  private keepTicket(state: DeviceState | null, learner?: string) {
     try {
-      if (state) this.tab?.setItem(this.tabKey, ticketOf(state));
+      if (state) this.tab?.setItem(this.tabKey, ticketText({ generation: state.generation ?? '', learner: learner ?? this.pid(state) }));
       else this.tab?.removeItem(this.tabKey);
     } catch {
-      /* no session storage: the tab is never held */
+      /* no session storage: the tab is never held and follows the device's learner */
     }
   }
 
   /**
-   * Held: this tab last worked for another learner, or before progress was deleted (its ticket is
-   * not what is stored now). The page loaded without the learner asking for it; it writes nothing
-   * by itself until the learner acts (adopt).
+   * The learner this tab works for: the one its ticket names while that learner is on the device,
+   * else the device's learner (a new tab, or the tab's learner was removed). A learner picked in
+   * another tab never takes over this one (the 2026-12-21 recheck: after "Who is learning?" in
+   * another tab, a tick in the old tab went to the other learner): picking is for the tab it is
+   * done in, and for the tabs opened after it.
+   */
+  private learnerOf(state: DeviceState): string {
+    const mine = this.ticket()?.learner;
+    if (mine && state.profiles.some((p) => p.id === mine)) return mine;
+    return (state.profiles.find((p) => p.id === state.activeProfileId) ?? state.profiles[0])?.id ?? '';
+  }
+
+  /**
+   * Held: this tab worked with progress that has since been deleted, or a learner list that has
+   * changed (its ticket's generation is not what is stored now). The page loaded without the
+   * learner asking for it; it writes nothing by itself until the learner acts (adopt).
    */
   isHeld(): boolean {
     if (this.memory || !this.tab) return false;
     const mine = this.ticket();
     if (mine === null) return false;
     const saved = this.read();
-    return !saved || ticketOf(saved) !== mine;
+    return !saved || (saved.generation ?? '') !== mine.generation;
   }
 
-  /** The learner acted on this page: from now on the tab works for the learner and progress stored now. */
+  /** The learner acted on this page: from now on the tab works with the progress stored now, for its own learner. */
   adopt() {
     if (this.isHeld()) this.keepTicket(this.read());
   }
@@ -230,7 +259,7 @@ export class LocalProgressStore implements ProgressStore {
    * so other tabs must reload. Nothing is changed when this tab is stale (onStale is called), and
    * nothing the page writes by itself while the tab is held (ChangeKind).
    */
-  private change<T>(apply: (state: DeviceState) => T, kind: ChangeKind, renew = false): T | undefined {
+  private change<T>(apply: (state: DeviceState) => T, kind: ChangeKind, renew = false, learner?: string): T | undefined {
     const state = this.load();
     if (this.isStale()) {
       this.onStale();
@@ -238,16 +267,19 @@ export class LocalProgressStore implements ProgressStore {
     }
     const held = this.isHeld();
     if (held && kind === 'passive') return undefined;
+    // The tab's learner before the change (a learner it removes is not on the list after it).
+    const mine = learner ?? this.learnerOf(state);
     const result = apply(state);
     if (renew) state.generation = newId();
     this.write(state);
     // The tab works for what it just wrote; a held tab only once the learner acts.
-    if (!held || kind === 'action') this.keepTicket(state);
+    if (!held || kind === 'action') this.keepTicket(state, state.profiles.some((p) => p.id === mine) ? mine : undefined);
     return result;
   }
 
+  /** The learner a change or a read is for: the one named, else this tab's learner (learnerOf). */
   private pid(state: DeviceState, profileId?: string) {
-    return profileId ?? (state.profiles.find((p) => p.id === state.activeProfileId) ?? state.profiles[0])?.id ?? '';
+    return profileId ?? this.learnerOf(state);
   }
 
   listProfiles() {
@@ -296,23 +328,27 @@ export class LocalProgressStore implements ProgressStore {
     }
   }
 
+  /** The learner of this tab (learnerOf): the device's learner, unless this tab works for another one. */
   activeProfile(): Profile {
     const state = this.load();
-    const active = state.profiles.find((p) => p.id === state.activeProfileId) ?? state.profiles[0];
+    const id = this.learnerOf(state);
+    const active = state.profiles.find((p) => p.id === id) ?? state.profiles[0];
     if (!active) throw new Error('no learner on this device'); // load() always makes one
     return structuredClone(active);
   }
 
+  /** This tab works for `id` from now on, and so does every tab opened after it. */
   setActiveProfile(id: string) {
     const state = this.load();
     if (!state.profiles.some((p) => p.id === id)) throw new Error('no such profile');
-    if (state.activeProfileId === id) return;
+    if (state.activeProfileId === id && this.learnerOf(state) === id) return;
     this.change(
       (s) => {
         s.activeProfileId = id;
       },
       'action',
-      true,
+      state.activeProfileId !== id,
+      id,
     );
   }
 

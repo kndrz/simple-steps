@@ -304,6 +304,49 @@ test('two tabs: an end page and a step left open bring nothing back after Delete
   expect(data.device.progress.lessons).toEqual({});
 });
 
+/**
+ * The second 2026-12-21 recheck: after a learner was added (and so picked) in another tab, the old
+ * tab loaded again and its next press made it work for the new learner: a tick there went into
+ * their progress. Each tab keeps its own learner (src/lib/progress/local.ts › learnerOf).
+ */
+test('two tabs: a learner added in another tab never takes over an open step; its tick and download stay with its learner', async ({
+  context,
+  page,
+}) => {
+  const [first] = stepsToDo();
+  test.skip(!first, 'the guide lesson has no step to do');
+  await page.goto(first!);
+  await page.evaluate(() => Object.assign(window, { notReloaded: true }));
+  const other = await context.newPage();
+  await other.goto('who/');
+  await other.getByRole('button', { name: t('who.add') }).click();
+  await other.getByLabel(t('who.nameLabel')).fill('Ona');
+  await other.getByRole('button', { name: t('who.save'), exact: true }).click();
+  await expect(other).toHaveURL(new RegExp(`${root}$`));
+  // The old tab loads again by itself, then the learner ticks there.
+  await expect.poll(() => page.evaluate(() => 'notReloaded' in window).catch(() => true)).toBe(false);
+  await page.waitForLoadState('load');
+  await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+  type Saved = {
+    activeProfileId: string;
+    profiles: { id: string; label: string }[];
+    progress: Record<string, { lessons: Record<string, { doneSteps?: number[] }> }>;
+  };
+  const saved = JSON.parse((await page.evaluate((k) => localStorage.getItem(k), key)) ?? 'null') as Saved;
+  const ona = saved.profiles.find((p) => p.label === 'Ona')!;
+  const mine = saved.profiles.find((p) => p.id !== ona.id)!;
+  expect(saved.activeProfileId).toBe(ona.id); // picked last: a new tab starts with Ona
+  expect(saved.progress[ona.id]?.lessons ?? {}).toEqual({});
+  expect(saved.progress[mine.id]?.lessons['00-how-to-use']?.doneSteps).toHaveLength(1);
+  // "Download my data" in each tab: that tab's learner, never the other's.
+  const theirs = await downloadMyData(other);
+  expect(theirs.device.learner.id).toBe(ona.id);
+  expect(theirs.device.progress.lessons).toEqual({});
+  const ours = await downloadMyData(page);
+  expect(ours.device.learner.id).toBe(mine.id);
+  expect(ours.device.progress.lessons['00-how-to-use'].doneSteps).toHaveLength(1);
+});
+
 test('progress card: lessons, QR code, and the QR link restores progress on another device', async ({ page, browser }) => {
   await page.goto(`${lesson}1/`);
   await page.goto(`${lesson}2/`);

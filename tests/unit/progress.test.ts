@@ -205,11 +205,51 @@ describe('two tabs on one device', () => {
     expect(tabB().activeProfile().label).toBe('Ona');
     expect(tabB().exportProfile().progress.lessons).toEqual({});
     for (const p of tabB().listProfiles()) expect(tabB().get(p.id).lessons).toEqual({});
-    // The learner acts on the page: from then on the tab records as usual.
+    // The learner acts on the page: from then on the tab records as usual, for its own learner.
     again.adopt();
     expect(again.isHeld()).toBe(false);
     again.markStepSeen('14-ai', 2);
-    expect(tabB().get().lessons['14-ai']?.seenSteps).toEqual([2]);
+    expect(again.activeProfile().id).not.toBe(ona.id);
+    expect(tabB().get(again.activeProfile().id).lessons['14-ai']?.seenSteps).toEqual([2]);
+    expect(tabB().get(ona.id).lessons).toEqual({});
+  });
+
+  /**
+   * The second 2026-12-21 recheck: after "Who is learning?" in another tab, any press on the old
+   * tab made it work for the other learner, and its next tick went into their progress. A tab
+   * keeps its own learner; picking one is for the tab it is done in and for the tabs opened after.
+   */
+  it('a learner picked in another tab never takes over an open tab: its presses and ticks stay with its learner', () => {
+    const storage = new MemoryStorage();
+    const session = { a: new MemoryStorage(), b: new MemoryStorage() };
+    const tabA = () => new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.a);
+    const tabB = () => new LocalProgressStore('site', storage, '🙂', clock, () => {}, session.b);
+    const a = tabA();
+    a.markStepSeen('05-ai', 1);
+    const ana = a.activeProfile();
+    const b = tabB();
+    const ben = b.createProfile('Ben');
+    b.setActiveProfile(ben.id);
+    expect(a.isStale()).toBe(true);
+    const reloaded = tabA(); // the old tab loads again
+    expect(reloaded.activeProfile().id).toBe(ana.id);
+    expect(reloaded.get().lessons['05-ai']?.seenSteps).toEqual([1]); // it shows its learner's progress
+    reloaded.adopt(); // a press on the page
+    reloaded.setStepDone('05-ai', 1, true);
+    expect(tabB().get(ben.id).lessons).toEqual({});
+    expect(tabB().get(ana.id).lessons['05-ai']?.doneSteps).toEqual([1]);
+    expect(tabB().activeProfile().id).toBe(ben.id); // the other tab keeps Ben
+    // A tab opened now starts with the learner picked last; picking in the old tab switches only it and new tabs.
+    const fresh = new LocalProgressStore('site', storage, '🙂', clock, () => {}, new MemoryStorage());
+    expect(fresh.activeProfile().id).toBe(ben.id);
+    reloaded.setActiveProfile(ben.id);
+    expect(reloaded.activeProfile().id).toBe(ben.id);
+    // A tab whose learner was removed goes on with the device's learner, writing nothing by itself.
+    tabB().setActiveProfile(ana.id);
+    tabA().deleteProfile(ana.id);
+    const orphan = tabB();
+    expect(orphan.activeProfile().id).toBe(ben.id);
+    expect(orphan.isHeld()).toBe(true);
   });
 
   it('a tick is the learner acting; a new tab and the tab that deleted record as usual', () => {
