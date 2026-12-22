@@ -88,19 +88,19 @@ steps:
     text: |
       Open your chat with that person. Hold a finger in the field and choose **Paste**.
 
-      On a computer? Open the chat on it, not on your phone. Click in the field, press Ctrl and V together (Mac: Cmd and V).
+      On a computer? Paste it into a chat or an email there. Click in the field, press Ctrl and V together (Mac: Cmd and V).
 
-      Change what you like into your own words. Write your name at the end.
+      Change what you like into your own words.
     image:
       src: media/shared/phone/paste.svg
       alt: 'A messaging app on a phone. A finger is held in the empty text field at the bottom. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
       marked: [Paste]
-    tip: You do not write messages on this computer? Paste it into an email, or do this lesson on your phone.
+    tip: No chat and no email on this computer? Do this lesson on your phone.
   - title: Read it and send it
     kind: do
     away: true
     text: |
-      Delete AI's lines before and after the message (“Here is…”). Would you say it this way yourself?
+      Delete AI's lines before and after the message (“Here is…”). Write your name at the end. Would you say it this way yourself?
 
       If yes, send it.
     image:

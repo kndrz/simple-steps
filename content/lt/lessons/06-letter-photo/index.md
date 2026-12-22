@@ -49,9 +49,9 @@ steps:
     text: |
       Padėkite lapą šviesioje vietoje. Telefoną laikykite tiesiai virš lapo.
 
-      Fotografuokite tik reikalingas eilutes – be savo vardo, adreso ir sąskaitos numerio. Neryšku? Fotografuokite dar kartą.
+      Fotografuokite tik reikalingas eilutes – be savo vardo, adreso ir asmens kodo. Neryšku? Fotografuokite dar kartą.
 
-      Skaitote kompiuteryje? Toliau – telefone: atsidarykite ten šią svetainę, šią pamoką ir 2 žingsnį.
+      Kompiuteryje? Toliau – telefone: atsidarykite ten „{{site.name}}“ taip pat, kaip čia, šią pamoką ir 2 žingsnį.
     image:
       src: media/shared/ai/photo-document.svg
       alt: Telefonas laikomas tiesiai virš lapo, gulinčio ant stalo. Jo ekrane – lapo tekstas. Saulė rodo, kad vieta šviesi.

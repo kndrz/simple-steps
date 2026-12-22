@@ -86,19 +86,19 @@ steps:
     text: |
       Atidarykite pokalbį su tuo žmogumi. Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti**.
 
-      Kompiuteryje? Pokalbį atverkite jame, ne telefone. Spustelėkite laukelį, tada „Ctrl“ ir „V“ kartu („Mac“ – „Cmd“ ir „V“).
+      Kompiuteryje? Įklijuokite į pokalbį ar el. laišką jame: spustelėkite laukelį, tada „Ctrl“ ir „V“ kartu („Mac“ – „Cmd“ ir „V“).
 
-      Pakeiskite, ką norite, savais žodžiais. Pabaigoje parašykite savo vardą.
+      Pakeiskite, ką norite, savais žodžiais.
     image:
       src: media/shared/phone/paste.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas tuščiame teksto laukelyje apačioje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Kompiuteryje žinučių nerašote? Įklijuokite į el. laišką arba šią pamoką darykite telefone.
+    tip: Kompiuteryje nėra nei pokalbių, nei el. pašto? Šią pamoką darykite telefone.
   - title: Perskaitykite ir išsiųskite
     kind: do
     away: true
     text: |
-      Ištrinkite DI žodžius prieš žinutę ir po jos („Štai…“). Ar taip pasakytumėte patys?
+      Ištrinkite DI žodžius prieš žinutę ir po jos („Štai…“). Pabaigoje parašykite savo vardą. Ar taip pasakytumėte patys?
 
       Jei taip – siųskite.
     image:
