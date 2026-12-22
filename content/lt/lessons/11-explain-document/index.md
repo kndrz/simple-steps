@@ -12,6 +12,7 @@ level: advanced
 ai-stage: ask
 teaches: [ai-explain]
 uses: [ask-ai, ai-photo]
+platforms: [android, iphone, windows, mac, chromebook]
 # Facts checked 2026-12-14:
 # - Photos are added with the "+" next to the message field: https://help.openai.com/lt-lt/articles/8400551-chatgpt-image-inputs-faq
 # - "Output may not always be accurate"; do not rely on it as the only source: https://openai.com/policies/eu-terms-of-use/
@@ -20,11 +21,12 @@ uses: [ask-ai, ai-photo]
 # - In a phone's browser photos can be added before signing in:
 #   https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq (read 2026-12-15).
 # - chatgpt.com, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie window first,
-#   „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 1, rule first-visit). In a phone's
+#   „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (steps 1-2, rule first-visit). In a phone's
 #   browser the + opens a menu of three rows: "Kamera", "Nuotraukos", "Failai" (step 1). On a computer, signed
 #   out, the + offers "Pridėti nuotraukų" but "Pridėti failų" is greyed out until you log in: a PDF cannot be
-#   attached, so a computer reader copies the document's text (step 1, in sight).
-# Pictures of the AI app (steps 1-4) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
+#   attached, so a computer reader copies the document's text (step 2, in sight).
+# Pictures of the AI app (steps 1, 3-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg);
+# step 2 (computers) a document and chatgpt.com on a computer (public/media/shared/chatgpt/copy-document.svg).
 # Real screenshots are an option: capture/manual/11-explain-document.md.
 short:
   - Nufotografuokite dokumentą arba įklijuokite jo tekstą į DI.
@@ -42,28 +44,52 @@ explain:
     - Rašiklis – jūsų rankoje. Dėl paskolos ar būsto pasiimkite kartu ir teisininką.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  step 6 tip: free legal advice from the municipality
+  step 7 tip: free legal advice from the municipality
 steps:
-  - title: Nufotografuokite dokumentą
+  - title: Parodykite dokumentą „ChatGPT“
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
+      Spauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**.
 
-      Popierius? **+** (1), **Kamera** (2), „iPhone“ – **Fotografuoti** (3). Kompiuteryje? Pamoką atverkite telefone.
+      Tekstas ekrane? Nukopijuokite, palaikykite laukelį, **Įklijuoti** (1).
 
-      Tekstas ekrane? Nukopijuokite. Telefone laikykite pirštą laukelyje, **Įklijuoti**. Kompiuteryje – „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).
+      Popierius? **+** (2), **Kamera** (3), „iPhone“ – **Fotografuoti** (4). Fotografuokite, tada ✓ („iPhone“ – **Naudoti nuotrauką**).
+
+      Siųskite tik reikalingas eilutes – be vardų, adresų, sąskaitų numerių.
     image:
-      src: media/shared/chatgpt/phone-plus-camera.svg
-      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – pirmoji meniu eilutė su fotoaparatu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – antroji jo meniu eilutė su fotoaparatu.'
-      marked: ['+', Kamera, Fotografuoti]
-      unmarked: {Įklijuoti: later}
+      src: media/shared/chatgpt/phone-plus-camera-paste.svg
+      alt: 'Trys telefonai su „ChatGPT“. Pirmas: pirštas laukelyje, 1 – meniu punktas įklijuoti. „Android“: 2 – pliusas, 3 – eilutė su fotoaparatu. „iPhone“: 2 – pliusas, 4 – jo eilutė su fotoaparatu.'
+      marked: [Įklijuoti, '+', Kamera, Fotografuoti]
+      unmarked: {Naudoti nuotrauką: later}
     tip: |
       Kiekvienam puslapiui – atskira nuotrauka: vėl paspauskite **+** ir **Kamera**. Fotografuokite iš viršaus, šviesioje vietoje. Jei telefonas paklaus, ar leisti naudotis kamera, leiskite. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
 
-      Kompiuteryje: pele pažymėkite tekstą ir paspauskite „Ctrl“ ir „C“. „Mac“ – „Cmd“ vietoj „Ctrl“.
+      Kaip nukopijuoti telefone: laikykite pirštą ant teksto ir pasirinkite **Kopijuoti**.
 
-      PDF failas? Atsidarykite jį, pažymėkite ir nukopijuokite tekstą arba nufotografuokite ekraną telefonu.
+      Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
+  - title: Parodykite dokumentą „ChatGPT“
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Spauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**.
+
+      Pažymėkite tekstą pele (1), „Ctrl“ ir „C“. Spustelėkite laukelį (2), „Ctrl“ ir „V“ („Mac“ – „Cmd“, ne „Ctrl“).
+
+      Popierius? Imkite telefoną.
+
+      Siųskite tik reikalingas eilutes – be vardų, adresų, sąskaitų numerių.
+    image:
+      src: media/shared/chatgpt/copy-document.svg
+      alt: 'Kairėje – dokumentas kompiuterio lange, trys jo eilutės pažymėtos mėlynai, prie jų pelės žymeklis (1). Rodyklė veda į dešinę, į chatgpt.com: apibrėžtas tuščias teksto laukelis (2).'
+    tip: |
+      Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite iki paskutinio žodžio.
+
+      PDF failas? Atsidarykite jį ir pažymėkite tekstą taip pat.
+
+      Popierių fotografuosite telefone. Atsidarykite ten šią svetainę taip pat, kaip čia, ir šią pamoką.
 
       Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
   - title: Paprašykite paaiškinti

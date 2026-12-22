@@ -2,7 +2,7 @@
 id: 11-explain-document
 status: published
 translatedFrom: {lang: lt, source: "08c9d7246c37", practice: "61181ef9f78d"}
-countryChecked: [step 6 tip]
+countryChecked: [step 7 tip]
 order: 11
 group: work
 reviewed: 2026-12-20
@@ -14,19 +14,21 @@ level: advanced
 ai-stage: ask
 teaches: [ai-explain]
 uses: [ask-ai, ai-photo]
+platforms: [android, iphone, windows, mac, chromebook]
 # Facts checked 2026-12-14:
 # - Photos are added with the "+" next to the message field: https://help.openai.com/en/articles/8555545-file-uploads-faq
 # - "Output may not always be accurate"; do not rely on it as the only source: https://openai.com/policies/eu-terms-of-use/
 # - In a phone's browser photos can be added before signing in:
 #   https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq (read 2026-12-15).
 # - chatgpt.com, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie window first,
-#   "We use cookies", buttons "Reject non-essential" / "Accept all" (step 1, rule first-visit). In a phone's
+#   "We use cookies", buttons "Reject non-essential" / "Accept all" (steps 1-2, rule first-visit). In a phone's
 #   browser the + opens a menu of three rows: "Camera", "Photos", "Files" (step 1). On a computer, signed out,
 #   attaching files is greyed out until you log in: a PDF cannot be attached, so a computer reader copies the
-#   document's text (step 1, in sight).
-# Pictures of the AI app (steps 1-4) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg).
+#   document's text (step 2, in sight).
+# Pictures of the AI app (steps 1, 3-5) are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/phone-*.svg);
+# step 2 (computers) a document and chatgpt.com on a computer (public/media/shared/chatgpt/copy-document.svg).
 # Real screenshots are an option: capture/manual/11-explain-document.md.
-# Translating: the tip of step 6 is a country fact (country: below): free legal advice.
+# Translating: the tip of step 7 is a country fact (country: below): free legal advice.
 short:
   - Take a photo of the document, or paste its text into AI.
   - 'Ask: “Explain this in simple words. What do I have to do, by when, and what does it cost me?”'
@@ -43,28 +45,52 @@ explain:
     - The pen stays yours. For a loan or a home, bring a lawyer.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  step 6 tip: where people get free or low-cost legal advice
+  step 7 tip: where people get free or low-cost legal advice
 steps:
-  - title: Take a photo of the document
+  - title: Show the document to ChatGPT
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
+      Press **Open chatgpt.com**. A window about cookies? **Reject non-essential**.
 
-      Paper? Press **+** (1), **Camera** (2); iPhone: **Take Photo** (3). At a computer? Open this lesson on your phone.
+      Text on a screen? Copy it, hold a finger in the field, **Paste** (1).
 
-      Text on a screen? Copy it. Phone: hold a finger in the field, **Paste**. Computer: click in the field, Ctrl and V (Mac: Cmd and V).
+      Paper? **+** (2), **Camera** (3); iPhone: **Take Photo** (4). Take the photo, then ✓ (iPhone: **Use Photo**).
+
+      Share only the lines you need, without names, addresses or account numbers.
     image:
-      src: media/shared/chatgpt/phone-plus-camera.svg
-      alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the first menu line, a camera. iPhone, right: 1 its plus sign, 3 the second line of its own menu, a camera.'
-      marked: ['+', Camera, Take Photo]
-      unmarked: {Paste: later}
+      src: media/shared/chatgpt/phone-plus-camera-paste.svg
+      alt: 'Three phones with ChatGPT. First: a finger held in the field, 1 the menu choice to paste. Android: 2 the plus sign, 3 the line with a camera. iPhone: 2 its plus sign, 4 its line with a camera.'
+      marked: [Paste, '+', Camera, Take Photo]
+      unmarked: {Use Photo: later}
     tip: |
       One photo for each page: press **+** and **Camera** again. Photograph from above, in good light. If your phone asks to use the camera, allow it. For free you can add only a few photos a day.
 
-      On a computer: select the text with the mouse and press Ctrl and C. On a Mac: Cmd instead of Ctrl.
+      To copy on a phone: hold a finger on the text and choose **Copy**.
 
-      A PDF? Open it, select its text and copy it, or take a photo of the screen with your phone.
+      There is no need to send AI your passwords or card PINs.
+  - title: Show the document to ChatGPT
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Press **Open chatgpt.com**. A window about cookies? **Reject non-essential**.
+
+      Select the text with the mouse (1), Ctrl and C. Click in the field (2), Ctrl and V (Mac: Cmd, not Ctrl).
+
+      Paper? Use your phone.
+
+      Share only the lines you need, without names, addresses or account numbers.
+    image:
+      src: media/shared/chatgpt/copy-document.svg
+      alt: 'Left, a document in a window on a computer: three of its lines selected in blue, the mouse pointer next to them (1). An arrow leads right, to chatgpt.com: the empty text field is circled (2).'
+    tip: |
+      To select with the mouse, press at the first word, hold the button and move to the last word.
+
+      A PDF? Open it and select its text the same way.
+
+      Paper is for the phone. Open this website there the way you opened it here, then this lesson.
 
       There is no need to send AI your passwords or card PINs.
   - title: Ask for an explanation
