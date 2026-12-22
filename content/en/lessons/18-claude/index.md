@@ -49,7 +49,7 @@
 # paragraph of the introduction to say so.
 id: 18-claude
 status: published
-translatedFrom: {lang: lt, source: "d5070668a35f", practice: "7e3565300566"}
+translatedFrom: {lang: lt, source: "42cff61bdf5b", practice: "7e3565300566"}
 unverified: the sign-in page and its cookie window were read live, signed out (2026-12-20); everything after the login link (the phone number, Verify code) and every signed-in screen come from Anthropic's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 18
 group: ai
@@ -116,7 +116,7 @@ steps:
     image:
       src: media/shared/claude/send.svg
       alt: The Claude page with a question typed in the text field. In the lower right corner of the field, the button with an arrow is circled.
-    tip: The answer appears after a few seconds. Too long? Write **Shorter.** More about asking is in the lesson [Your first question to AI](lesson:05-first-ai-question).
+    tip: The answer appears after a few seconds. Too long? Write **Shorter.** More about asking is in the lesson “Your first question to AI”.
   - title: Talk instead of typing
     kind: do
     text: |
@@ -141,7 +141,7 @@ steps:
       src: media/shared/claude/plus.svg
       alt: The Claude page with the menu of the plus sign open under the text field. 1 is the plus sign in its lower left corner. 2 is the first line of the menu, with a paper clip.
       marked: [+, Add files or photos]
-    tip: 'Claude can look at a plant, a broken part, a letter or an error on a screen. In the phone app, press the plus sign, then **Camera** or **Photos**. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
+    tip: 'Claude can look at a plant, a broken part, a letter or an error on a screen. In the phone app, press the plus sign, then **Camera** or **Photos**. A whole lesson on this, with a letter as the example: “Photo of a letter: ask AI”.'
   - title: Switch off training on your chats
     kind: do
     text: |

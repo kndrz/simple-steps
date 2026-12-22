@@ -54,7 +54,7 @@
 # see the screen, say what the button does and keep the English name next to it.
 id: 19-copilot
 status: published
-translatedFrom: {lang: lt, source: "793198c3890a", practice: "06ff4192bb14"}
+translatedFrom: {lang: lt, source: "10f939c981c4", practice: "06ff4192bb14"}
 unverified: copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-20); what follows Next, the plus sign and its menu, and where your name, the settings and the new-chat pencil (step 7) sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
 group: ai
@@ -150,18 +150,18 @@ steps:
     text: |
       On a phone, first open the menu at the top left. Press your name, then **Settings** and **Personalization** (1).
 
-      Switch off **Saved memories** (2) and, lower down, **Allow ads personalization** (3). No **Personalization**? Press **I did it, next**.
+      Switch off **Saved memories** (2) and, lower down, **Allow ads personalization** (3). No **Personalization**? In the profile menu, **Privacy**: switch off both training switches.
     image:
       src: media/shared/copilot/settings.svg
       alt: 'The settings of Copilot. 1 marks the section with a person sign. It has four switches, all on: 2 is the first one, 3 the last one.'
       marked: [Personalization, Saved memories, Allow ads personalization]
-      unmarked: {Settings: earlier}
+      unmarked: {Settings: earlier, Privacy: later}
     tip: |
       **Saved memories** are the details Copilot keeps about you. **Allow ads personalization** lets ads use your chats. There is no training switch: Microsoft says chats in the new Copilot app do not train its AI models. **Settings** is the line with a gear.
 
       Want to delete what is already saved too? Press **Manage**, then **Delete all memories**. It cannot be undone.
 
-      No **Personalization**? Then your Copilot is the older one: open **Privacy** in the profile menu. There, switch off **Training on conversation activity** and **Training on voice conversations**.
+      No **Personalization**? Then your Copilot is the older one. The two switches in **Privacy** are **Training on conversation activity** and **Training on voice conversations**.
   - title: 'Practise: ask, then delete'
     kind: do
     text: |

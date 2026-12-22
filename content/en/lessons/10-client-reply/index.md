@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "8c7574804ce8", practice: "bcb618595855"}
+translatedFrom: {lang: lt, source: "3b48b3326da5", practice: "bcb618595855"}
 order: 10
 group: work
 reviewed: 2026-12-19
@@ -42,7 +42,7 @@ steps:
     kind: do
     away: true
     text: |
-      Message on another device? Open this lesson there. Hold a finger on the message, then **Copy** or the two sheets. In an email, drag the markers over the lines you need, without names, addresses or account numbers.
+      Message on another device? Open this lesson there. Hold a finger on the message. In an email, drag the markers over the lines you need, without names, addresses or account numbers. Then **Copy** or the two sheets.
 
       On a computer: select the lines with the mouse, Ctrl and C (Mac: Cmd and C).
     image:

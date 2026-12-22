@@ -7,7 +7,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "3313394f04b7", practice: "1a53c45ad725"}
+translatedFrom: {lang: lt, source: "5b14b2d362cf", practice: "1a53c45ad725"}
 order: 25
 group: device
 title: Copy and paste
@@ -55,7 +55,7 @@ steps:
     text: |
       Open your notes app and start a new note (no notes app: a chat's box, but do not send). Hold your finger in it, then let go: a bubble appears. Choose **Paste**.
 
-      On a computer, open Notepad (Mac: Notes) and click in it. Then press Ctrl and V (Mac: Cmd and V).
+      On a computer, open Notepad (Mac: Notes; Chromebook: a new email) and click in it. Then press Ctrl and V (Mac: Cmd and V).
     image:
       src: media/shared/basics/note-paste.svg
       alt: 'A new, empty note on a phone. A finger is held in the note, a dark bubble above it. Enlarged on the right: the first part of the bubble, to paste, is circled.'
@@ -65,7 +65,7 @@ steps:
     kind: do
     away: true
     text: |
-      In your note, double-tap a word. Drag the two markers (1) over the words you need. Choose **Copy** (2).
+      In the note, chat or email, double-tap a word. Drag the two markers (1) over the words you need. Choose **Copy** (2).
 
       On a computer, select those words with the mouse and press Ctrl and C (Mac: Cmd and C).
     image:

@@ -8,8 +8,8 @@
 #   https://www.nksc.lt/pranesti.html or short number 1843 (https://www.nksc.lt/kontaktai.html).
 # - "On mobile web, you can also attach photos before signing in"
 #   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq, read 2026-12-15). The app and
-#   a computer may ask to log in; the photo is on the phone, so a computer reader does steps 2 to 5 there
-#   (end of step 1, in sight on step 2).
+#   a computer may ask to log in; the photo is on the phone, so a computer reader does the lesson there from
+#   its start, step 1 ticked on the phone too (end of step 1, in sight on step 2).
 # - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2):
 #   a cookie window first, „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (step 2,
 #   rule first-visit). The + next to the text field opens a menu of three rows: "Kamera", "Nuotraukos",
@@ -51,11 +51,11 @@ steps:
 
       Fotografuokite tik reikalingas eilutes – be savo vardo, adreso ir asmens kodo. Neryšku? Fotografuokite dar kartą.
 
-      Kompiuteryje? Toliau – telefone: atsidarykite ten „{{site.name}}“ taip pat, kaip čia, šią pamoką ir 2 žingsnį.
+      Kompiuteryje? Toliau – telefone: atsidarykite ten „{{site.name}}“ taip pat, kaip čia, ir šią pamoką nuo pradžios.
     image:
       src: media/shared/ai/photo-document.svg
       alt: Telefonas laikomas tiesiai virš lapo, gulinčio ant stalo. Jo ekrane – lapo tekstas. Saulė rodo, kad vieta šviesi.
-    tip: 'Savo vietą telefone rasite taip: atsidarykite šią svetainę taip pat, kaip čia. Paspauskite **Pamokos**, atverkite šią pamoką ir eikite į 2 žingsnį.'
+    tip: 'Savo vietą telefone rasite taip: atsidarykite šią svetainę taip pat, kaip čia. Paspauskite **Pamokos** ir atverkite šią pamoką.'
   - title: Pridėkite nuotrauką prie klausimo
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -64,7 +64,7 @@ steps:
 
       Paspauskite pliusą (**+**) (1), tada **Nuotraukos** (2). „iPhone“ telefone – **Nuotraukų biblioteka** (3). Pasirinkite ką tik padarytą nuotrauką.
 
-      Kompiuteryje? Telefone atsidarykite šią svetainę, šią pamoką ir 2 žingsnį.
+      Kompiuteryje? Telefone atsidarykite šią svetainę ir šią pamoką nuo pradžios.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'

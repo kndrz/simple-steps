@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "1fdc36e22c9e", practice: "8e625a3afee0"}
+translatedFrom: {lang: lt, source: "309f7f6d3c3b", practice: "8e625a3afee0"}
 countryChecked: [short 4, step 7 tip]
 order: 12
 group: safe
@@ -80,7 +80,7 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
       marked: [Paste]
     tip: |
-      You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
+      You can also open another AI app. You have not used AI yet? Later, read the lesson “Your first question to AI”.
   - title: Ask if it is a scam
     kind: do
     text: |

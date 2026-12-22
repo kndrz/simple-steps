@@ -150,7 +150,7 @@ steps:
   - title: Laikykite jį matomoje vietoje
     kind: do
     text: |
-      Nieko neįdiegėte? Šį ir kitą žingsnį tik perskaitykite.
+      Nieko neįdiegėte? Spauskite **Padariau, toliau**.
 
       Viršuje dešinėje paspauskite mygtuką su dėlionės detale, **Plėtiniai** (1). Sąraše šalia plėtinio pavadinimo paspauskite smeigtuką (2).
     image:
@@ -161,17 +161,17 @@ steps:
   - title: Pašalinkite plėtinį
     kind: do
     text: |
+      Nieko neįdiegėte? Spauskite **Padariau, toliau**.
+
       Vėl paspauskite mygtuką su dėlionės detale. Šalia plėtinio, kurį norite pašalinti, paspauskite tris taškus (1).
 
       Meniu pasirinkite **Pašalinti iš „Chrome“** (2), „Edge“ – **Pašalinti iš „Microsoft Edge“**. Tada patvirtinkite mygtuku **Pašalinti**.
-
-      Vėliau jį galėsite vėl įsidiegti iš parduotuvės.
     image:
       src: media/shared/browser/extension-remove.svg
       alt: Plėtinių sąrašas. Trys taškai šalia pirmojo plėtinio pažymėti skaičiumi 1. Atsidariusiame meniu eilutė su šiukšliadėže apibrėžta ir pažymėta skaičiumi 2.
       marked: [Pašalinti iš „Chrome“, Pašalinti iš „Microsoft Edge“]
       unmarked: {Pašalinti: later}
-    tip: Pašalinkite viską, ko nenaudojate arba neprisimenate įdiegę.
+    tip: Pašalinkite viską, ko nenaudojate arba neprisimenate įdiegę. Pašalintą plėtinį vėliau galėsite vėl įsidiegti iš parduotuvės.
   - title: Ženklai, kad kažkas negerai
     kind: spot
     text: |

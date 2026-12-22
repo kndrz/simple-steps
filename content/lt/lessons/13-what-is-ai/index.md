@@ -152,7 +152,7 @@ steps:
         - Tai, ką parašote, yra atviras laiškas, o ne užklijuotas.
         - Jis nukeliauja į įmonę, ir ten dirbantys žmonės gali jį perskaityti.
         - Paskui jis įdedamas į stalčių ir ten lieka.
-    tip: Daugelis programėlių iš jūsų pokalbių dar ir moko savo DI. Tai galima išjungti nustatymuose. Kaip, rodo kiekvienos programėlės pamoka, pavyzdžiui, [Pradėkite su „ChatGPT“](lesson:16-chatgpt).
+    tip: Daugelis programėlių iš jūsų pokalbių dar ir moko savo DI. Tai galima išjungti nustatymuose. Kaip, rodo kiekvienos programėlės pamoka, pavyzdžiui, apie „ChatGPT“.
   - title: Ko DI siųsti nereikia
     kind: read
     text: |

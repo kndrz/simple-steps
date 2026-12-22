@@ -2,7 +2,7 @@
 id: 03-passwords
 status: published
 unverified: "steps 5 and 7 follow Google's help pages (answers 185839 and 41078, read 2026-12-22), not a signed-in screen. Still to see, signed in: the 2-Step Verification line of the security page (the help page now says Turn on 2-Step Verification) and the Change Password button of the password page"
-translatedFrom: {lang: lt, source: "c7b51b69d201", practice: "1abc194bb72c"}
+translatedFrom: {lang: lt, source: "97515310e654", practice: "1abc194bb72c"}
 order: 3
 group: safe
 reviewed: 2026-12-20
@@ -130,7 +130,7 @@ steps:
     image:
       src: media/shared/safety/call-asks-code.svg
       alt: A phone with a call from an unknown number. The caller asks for a password and card details. The red key that ends the call is circled.
-    tip: The [lesson about scams](lesson:04-scams) shows how to spot such calls and messages.
+    tip: The lesson about scams shows how to spot such calls and messages.
   - title: Change your password
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}

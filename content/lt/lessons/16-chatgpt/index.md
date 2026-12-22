@@ -118,7 +118,7 @@ steps:
     kind: do
     away: notice
     text: |
-      Prisijungę (viršuje nėra **Prisijungti**)? Spauskite **Padariau, toliau**.
+      Prisijungę ar paskyros nenorite? Spauskite **Padariau, toliau**.
 
       Paspauskite **Registruotis nemokamai** (1) arba, turint paskyrą, **Prisijungti**. Telefone – tik **Prisijungti**: tinka ir naujai paskyrai.
 
@@ -127,7 +127,7 @@ steps:
       src: media/shared/chatgpt/sign-up.svg
       alt: „ChatGPT“ puslapis. 1 – registracijos mygtukas viršuje dešinėje. 2 – atsidaręs langas su trimis prisijungimo būdais ir el. pašto laukeliu. 3 – tamsus mygtukas po juo.
       marked: [Registruotis nemokamai, Tęsti]
-      unmarked: {Prisijungti: earlier}
+      unmarked: {Prisijungti: device}
     tip: Tada ekranas paklaus vardo ir gimimo datos. Klausti galima ir be paskyros, bet tada niekas neišsaugoma. Dar neturite el. pašto adreso? Jį susikursite pamokoje „Susikurkite el. pašto dėžutę“, tada grįžkite čia. Siūlo mokamą planą? Jo nereikia. Uždarykite tą langą.
   - title: Užduokite pirmąjį klausimą
     kind: do
@@ -207,16 +207,16 @@ steps:
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
-      Be paskyros spauskite **Padariau, baigti**. Telefone atverkite šoninį meniu (du brūkšniai kairėje). Kompiuteryje užveskite pelę ant pokalbio.
+      Be paskyros spauskite **Padariau, baigti**. Telefone atverkite šoninį meniu (du brūkšniai kairėje). Kompiuteryje – pelę ant pokalbio.
 
-      Paspauskite tris taškus (1), **Ištrinti** (2). Telefone taškų nėra? Palaikykite pirštą ant pokalbio. Tada **Ištrinti pokalbį**: atkurti nebus galima.
+      Trys taškai (1), **Ištrinti** (2). Telefone taškų nėra? Laikykite pirštą ant pokalbio. Failus pasilikti? Nuimkite jų varnelę. Tada **Ištrinti pokalbį**: atkurti nebus galima.
     image:
       src: media/shared/chatgpt/delete.svg
       alt: „ChatGPT“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 – apibrėžti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
-      marked: [tris taškus, Ištrinti]
+      marked: [trys taškai, Ištrinti]
       unmarked: {Ištrinti pokalbį: later}
     tip: |
-      Failus pasilikti? Nuimkite varnelę prie **Taip pat ištrinti šiame pokalbyje įkeltus arba sukurtus failus**. Taip ir „ChatGPT“ programėlėje. „Archyvuoti“ pokalbį tik paslepia. Ištrintą pokalbį „OpenAI“ per 30 dienų ištrina iš savo sistemų.
+      Varnelė prie failų – **Taip pat ištrinti šiame pokalbyje įkeltus arba sukurtus failus**. Taip ir „ChatGPT“ programėlėje. „Archyvuoti“ pokalbį tik paslepia. Ištrintą pokalbį „OpenAI“ per 30 dienų ištrina iš savo sistemų.
 
       Visi pokalbiai iš karto: **Nuostatos**, **Duomenų valdymas**, tada **Ištrinti viską** (atkurti jų nebus galima). Programėlėje ieškokite **Ištrinti visus pokalbius** arba mygtuko, kuris išvalo pokalbių istoriją.
 ---

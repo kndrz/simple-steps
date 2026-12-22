@@ -13,7 +13,7 @@
 # Translating: the four app names in step 1 are examples. Keep the ones people in your country use.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "44664679a3ec", practice: "25e8ce363a75"}
+translatedFrom: {lang: lt, source: "878a628aaa0f", practice: "25e8ce363a75"}
 countryChecked: [step 9 tip]
 order: 13
 group: ai
@@ -153,7 +153,7 @@ steps:
         - What you type is an open letter, not a sealed one.
         - It travels to the company, and people there can read it.
         - Then it is filed, and it stays in the drawer.
-    tip: Many apps also use your chats to teach their AI. You can switch that off in the settings. Each app's own lesson shows how, for example [Start with ChatGPT](lesson:16-chatgpt).
+    tip: Many apps also use your chats to teach their AI. You can switch that off in the settings. Each app's own lesson shows how, for example “Start with ChatGPT”.
   - title: What AI does not need
     kind: read
     text: |

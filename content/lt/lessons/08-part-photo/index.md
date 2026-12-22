@@ -73,7 +73,7 @@ steps:
     tip: |
       Nuotrauką jau turite? Vietoj **Kamera** paspauskite **Nuotraukos** („iPhone“ – **Nuotraukų biblioteka**). Telefono naršyklėje nuotrauką galima pridėti ir be paskyros, bet nemokamai – tik kelias per dieną.
 
-      Kompiuteryje? Savo vietą telefone rasite taip: atsidarykite šią svetainę taip pat, kaip čia. Paspauskite **Pamokos**, atverkite šią pamoką ir eikite į 2 žingsnį.
+      Kompiuteryje? Savo vietą telefone rasite taip: atsidarykite šią svetainę taip pat, kaip čia. Paspauskite **Pamokos** ir atverkite šią pamoką: ten pradėkite nuo 1 žingsnio.
   - title: Nufotografuokite
     kind: do
     text: |

@@ -41,7 +41,7 @@ steps:
     kind: do
     away: true
     text: |
-      Žinutė kitame įrenginyje? Atsidarykite šią pamoką jame. Palaikykite ant žinutės pirštą, tada **Kopijuoti** arba du lapelius. El. laiške pirma patempkite žymeklius per reikalingas eilutes – be vardų, adresų ir sąskaitų numerių.
+      Žinutė kitame įrenginyje? Atsidarykite šią pamoką jame. Palaikykite ant žinutės pirštą. El. laiške patempkite žymeklius per reikalingas eilutes – be vardų, adresų ir sąskaitų numerių. Tada **Kopijuoti** arba du lapelius.
 
       Kompiuteryje: pažymėkite jas pele, „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
     image:

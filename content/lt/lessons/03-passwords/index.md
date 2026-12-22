@@ -132,7 +132,7 @@ steps:
     image:
       src: media/shared/safety/call-asks-code.svg
       alt: Telefone – skambutis iš nepažįstamo numerio. Skambinantysis klausia slaptažodžio ir kortelės duomenų. Apibrėžtas raudonas mygtukas pokalbiui baigti.
-    tip: Kaip atpažinti tokius skambučius ir žinutes, rodo [pamoka apie sukčius](lesson:04-scams).
+    tip: Kaip atpažinti tokius skambučius ir žinutes, rodo pamoka apie sukčius.
   - title: Pakeiskite slaptažodį
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}

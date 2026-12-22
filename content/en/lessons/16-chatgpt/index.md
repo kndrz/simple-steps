@@ -61,7 +61,7 @@
 # button does and keep the English name next to it.
 id: 16-chatgpt
 status: published
-translatedFrom: {lang: lt, source: "58d91eeef046", practice: "23a9534d26c3"}
+translatedFrom: {lang: lt, source: "a0dba74db72c", practice: "23a9534d26c3"}
 unverified: the first page, the sign-up window, the photo menu and the settings were read live, signed out (2026-12-20); what the sign-up asks for, your name and the profile menu, the switch's name when signed in, the place of Temporary and the delete words come from OpenAI's help pages and its message catalog; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 16
 group: ai
@@ -103,7 +103,7 @@ steps:
     kind: do
     away: notice
     text: |
-      Signed in (no **Log in** at the top)? Press **I did it, next**.
+      Signed in, or no account wanted? Press **I did it, next**.
 
       Press **Sign up for free** (1), or **Log in** if you have an account. A phone shows only **Log in**: it works for a new account too.
 
@@ -112,7 +112,7 @@ steps:
       src: media/shared/chatgpt/sign-up.svg
       alt: 'The ChatGPT page. 1 marks the sign-up button at the top right. 2 marks the window that opens: three ways to sign in and an email field. 3 marks the dark button under it.'
       marked: [Sign up for free, Continue]
-      unmarked: {Log in: earlier}
+      unmarked: {Log in: device}
     tip: It then asks your name and date of birth. In many countries you can also ask without an account, but then nothing is saved. No email address yet? The lesson “Create an email address” makes one; then come back here. An offer to pay for a bigger plan? You do not need it. Close that window.
   - title: Ask your first question
     kind: do
@@ -194,14 +194,14 @@ steps:
     text: |
       No account? Press **I did it, finish**. Phone: open the side menu (two lines, top left). Computer: point the mouse at the chat.
 
-      Press the three dots (1), **Delete** (2). No dots on a phone? Hold your finger on the chat's name. Then **Delete chat**: it cannot be undone.
+      Press the three dots (1), **Delete** (2). No dots on a phone? Hold your finger on the chat's name. Keep its files? Untick the box about files. Then **Delete chat**: it cannot be undone.
     image:
       src: media/shared/chatgpt/delete.svg
       alt: The list of chats in the side menu of ChatGPT. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.
       marked: [three dots, Delete]
       unmarked: {Delete chat: later}
     tip: |
-      Keep its files? Untick the box about files: it says **Also delete files uploaded or created in this chat**. The ChatGPT app works the same way. “Archive” only hides a chat. OpenAI erases a deleted chat from its systems within 30 days.
+      The box about files says **Also delete files uploaded or created in this chat**. The ChatGPT app works the same way. “Archive” only hides a chat. OpenAI erases a deleted chat from its systems within 30 days.
 
       All chats at once: **Settings**, **Data controls**, then **Delete all**. You cannot get them back. In the iPhone app the button is **Delete all chats**, in the Android app **Clear chat history**.
 ---

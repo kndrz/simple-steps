@@ -150,20 +150,20 @@ steps:
   - title: Išjunkite atmintį ir asmeninę reklamą
     kind: do
     text: |
-      Telefone pirma atverkite meniu viršuje kairėje. Paspauskite savo vardą, nustatymus (**Settings**), suasmeninimą (**Personalization**) (1).
+      Telefone pirma atverkite meniu viršuje kairėje. Paspauskite savo vardą, **Settings**, **Personalization** (1).
 
-      Išjunkite prisiminimus (**Saved memories**) (2) ir, žemiau, reklamos suasmeninimą (**Allow ads personalization**) (3). Nėra **Personalization**? Spauskite **Padariau, toliau**.
+      Išjunkite prisiminimus (**Saved memories**) (2) ir, žemiau, reklamos suasmeninimą (**Allow ads personalization**) (3). Nėra **Personalization**? Profilio meniu – **Privacy**: išjunkite abu mokymo jungiklius.
     image:
       src: media/shared/copilot/settings.svg
       alt: '„Copilot“ nustatymai. 1 – skyrius su žmogaus ženklu. Jame keturi jungikliai, visi įjungti: 2 – pirmasis, 3 – paskutinis.'
       marked: [Personalization, Saved memories, Allow ads personalization]
-      unmarked: {Settings: earlier}
+      unmarked: {Settings: earlier, Privacy: later}
     tip: |
       Išsaugoti prisiminimai (**Saved memories**) – tai, ką „Copilot“ kaupia apie jus. Reklamos suasmeninimas (**Allow ads personalization**) – reklama pagal jūsų pokalbius. Mokymo jungiklio nėra: „Microsoft“ teigia, kad pokalbiai naujojoje „Copilot“ programėlėje jos DI modeliams mokyti nenaudojami. Nustatymai „Microsoft“ programose lietuviškai vadinasi „Parametrai“: eilutė su krumpliaračiu.
 
       Norite ištrinti ir tai, kas jau išsaugota? Spauskite **Manage**, tada **Delete all memories**. Atkurti nebus galima.
 
-      Nerandate **Personalization**? Tada jūsų „Copilot“ senesnis: profilio meniu atidarykite privatumo skiltį (**Privacy**). Ten išjunkite **Training on conversation activity** ir **Training on voice conversations**.
+      Nerandate **Personalization**? Tada jūsų „Copilot“ senesnis. Du jungikliai privatumo skiltyje (**Privacy**): **Training on conversation activity** ir **Training on voice conversations**.
   - title: 'Pabandykite: paklauskite ir ištrinkite'
     kind: do
     text: |

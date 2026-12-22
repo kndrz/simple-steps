@@ -53,11 +53,11 @@ steps:
     text: |
       Spauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**.
 
-      Tekstas ekrane? Laikykite jį, **Kopijuoti**, tada laukelį, **Įklijuoti** (1).
+      Tekstas ekrane? Laikykite jį, patempkite žymeklius per eilutes, **Kopijuoti**. Laukelyje – **Įklijuoti** (1).
 
       Popierius? **+** (2), **Kamera** (3), „iPhone“ – **Fotografuoti** (4). Fotografuokite, tada ✓ („iPhone“ – **Naudoti nuotrauką**).
 
-      Siųskite tik reikalingas eilutes – be vardų, adresų, sąskaitų numerių.
+      Be vardų ir sąskaitų numerių.
     image:
       src: media/shared/chatgpt/phone-plus-camera-paste.svg
       alt: 'Trys telefonai su „ChatGPT“. Pirmas: pirštas laukelyje, 1 – meniu punktas įklijuoti. „Android“: 2 – pliusas, 3 – eilutė su fotoaparatu. „iPhone“: 2 – pliusas, 4 – jo eilutė su fotoaparatu.'

@@ -60,7 +60,7 @@ steps:
     text: |
       Skambutis ar žinutės nėra? Spauskite **Padariau, toliau**.
 
-      Žinutė kitame įrenginyje? Atverkite šią pamoką jame. Palaikykite pirštą ant teksto, ne ant nuorodos, tada **Kopijuoti**. El. laiške patempkite žymeklius per reikalingas eilutes.
+      Žinutė kitame įrenginyje? Atverkite šią pamoką jame. Palaikykite pirštą ant teksto, ne ant nuorodos. El. laiške patempkite žymeklius per reikalingas eilutes. Tada **Kopijuoti**.
 
       Kompiuteryje: pažymėkite pele, „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
     image:
@@ -85,7 +85,7 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: |
-      Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Pirmiausia peržiūrėkite [pirmojo klausimo pamoką](lesson:05-first-ai-question).
+      Galite atsidaryti ir kitą DI programėlę. Dar nenaudojote DI? Vėliau peržiūrėkite pamoką „Pirmasis klausimas dirbtiniam intelektui“.
   - title: Paklauskite, ar tai sukčiai
     kind: do
     text: |

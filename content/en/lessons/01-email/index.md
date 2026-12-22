@@ -36,7 +36,7 @@
 id: 01-email
 status: published
 unverified: steps 1 to 6 were read off Google's real sign-up pages (capture/01-email.ts, 2026-12-20); step 1's Add account comes from Google's help page, and the words of steps 7 and 8 (Next on the code page, Skip, I agree) and the same-phone check from Google's help, because a script cannot reach those pages (capture/manual/01-email.md, Words)
-translatedFrom: {lang: lt, source: "18f3246f36b3", practice: "96bd1f175226"}
+translatedFrom: {lang: lt, source: "f9a33f48649e", practice: "96bd1f175226"}
 order: 1
 reviewed: 2026-12-20
 group: talk
@@ -146,7 +146,7 @@ steps:
     text: |
       Nothing asked? Press **I did it, next**. Type your phone number, press **Next**. Type the SMS code (1) in the field (2), press **Next**.
 
-      A QR code on a computer (3)? Point the phone's camera at it. A text message to send? Send it, then go on at the computer. On this phone? Choose SMS.
+      A QR code on a computer (3)? Point the phone's camera at it. A text to send? Send it. On this phone? Choose SMS. None? Use a computer.
     image:
       src: media/shared/email/phone-code.svg
       alt: 'Two ways. A text message with a 6-digit code (1), then a page with the code field (2) and its button, circled. Beside them, a QR code on a computer screen (3) and a phone camera aimed at it.'
@@ -154,7 +154,7 @@ steps:
     tip: |
       Read the code in the notification and do not open the message: the Google page stays in front. Notification gone? Swipe down from the top edge of the screen.
 
-      The text message after the QR code usually costs the same as any other. A QR code on this phone and no SMS way? Make the account on a computer.
+      The text message after the QR code usually costs the same as any other.
 
       A phone cannot scan its own screen. Making the account on a computer, keep your phone beside you.
     warning: Never tell this code to anyone.

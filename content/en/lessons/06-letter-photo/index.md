@@ -2,8 +2,8 @@
 # Facts checked 2026-12-14 (not learner text):
 # - "On mobile web, you can also attach photos before signing in"
 #   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq, read 2026-12-15). The app and
-#   a computer may ask to log in; the photo is on the phone, so a computer reader does steps 2 to 5 there
-#   (end of step 1, in sight on step 2).
+#   a computer may ask to log in; the photo is on the phone, so a computer reader does the lesson there from
+#   its start, step 1 ticked on the phone too (end of step 1, in sight on step 2).
 # - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2):
 #   a cookie window first, "We use cookies", buttons "Reject non-essential" / "Accept all" (step 2, rule
 #   first-visit). The + next to the text field opens a menu of three rows: "Camera", "Photos", "Files"
@@ -14,7 +14,7 @@
 # report a scam (police, national cyber security centre) and the phone number.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "4a9b873f3d54", practice: "acc2b8f4b8a6"}
+translatedFrom: {lang: lt, source: "6528ab48ac6f", practice: "acc2b8f4b8a6"}
 order: 6
 group: life
 reviewed: 2026-12-19
@@ -47,11 +47,11 @@ steps:
 
       Photograph only the lines you need, without your name, address or ID number. Blurry? Take the photo again.
 
-      On a computer? Open {{site.name}} on your phone as you did here, then this lesson and step 2.
+      On a computer? Open {{site.name}} on your phone as you did here, then this lesson.
     image:
       src: media/shared/ai/photo-document.svg
       alt: A phone held flat above a sheet of paper on a table. The phone's screen shows the text of the sheet. A sun shows that the place is bright.
-    tip: 'To find your place on the phone, open this website there the way you opened it here. Press **Lessons**, open this lesson and go on to step 2.'
+    tip: 'To find your place on the phone, open this website there the way you opened it here. Press **Lessons** and open this lesson.'
   - title: Add the photo to your question
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
@@ -60,7 +60,7 @@ steps:
 
       Next to the text field, press the plus sign (**+**) (1), then **Photos** (2). On an iPhone: **Photo Library** (3). Choose the photo you have just taken.
 
-      On a computer? On your phone, open this website, then this lesson and step 2.
+      On a computer? On your phone, open this website, then this lesson.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'

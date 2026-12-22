@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "a890e63dcc81", practice: "61181ef9f78d"}
+translatedFrom: {lang: lt, source: "7f40541c520b", practice: "61181ef9f78d"}
 countryChecked: [step 7 tip]
 order: 11
 group: work
@@ -54,11 +54,11 @@ steps:
     text: |
       Press **Open chatgpt.com**. Cookie window? **Reject non-essential**.
 
-      Text on a screen? Hold a finger on it, **Copy**; then in the field, **Paste** (1).
+      Text on a screen? Hold a finger on it, drag the markers over the lines, **Copy**. In the field, **Paste** (1).
 
       Paper? **+** (2), **Camera** (3); iPhone: **Take Photo** (4). Take the photo, then ✓ (iPhone: **Use Photo**).
 
-      Share only the lines you need, without names, addresses or account numbers.
+      No names or account numbers.
     image:
       src: media/shared/chatgpt/phone-plus-camera-paste.svg
       alt: 'Three phones with ChatGPT. First: a finger held in the field, 1 the menu choice to paste. Android: 2 the plus sign, 3 the line with a camera. iPhone: 2 its plus sign, 4 its line with a camera.'
