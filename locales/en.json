@@ -142,6 +142,7 @@
     "backToLessons": "Back to all lessons",
     "lessonStart": "Back to the start of the lesson",
     "allDone": "You have finished every lesson. That is all we have, for now.",
+    "lastLesson": "This is the last lesson, for now.",
     "play": "Play",
     "pause": "Pause",
     "videoError": "The video did not load. The text below tells you the same thing.",

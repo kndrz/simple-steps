@@ -11,7 +11,10 @@
  * (every task of the learner's device ticked; the 2026-12-21 recheck found it at 0 of 5). Otherwise
  * the page says the end is reached, how many tasks are done ("Tasks done: 0 of 5") and leads back
  * to the first task skipped ("Continue from step 2"); the tick and "You can now:" wait for the
- * finish. Without JavaScript nothing is saved and the page shows the win, as it always did.
+ * finish. The page is built saying the end is reached (its heading, the browser's title, no tick):
+ * the script, which knows the learner's ticks, says "Lesson finished" when it is (the second
+ * 2026-12-21 recheck: without JavaScript, and in the title, the page said finished at 0 of 5).
+ * The last lesson says it is the last one for now, not that every lesson is finished.
  *
  * On a device's own end page (/lessons/<id>/<device>/done/) the stones are that device's steps,
  * and "Next lesson" keeps the device when the next lesson has steps of its own for it
@@ -58,8 +61,13 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
 ---
 <Base
   lang={lang}
-  title={t('player.lessonDone')}
-  mainAttrs={{ 'data-finished': lesson.slug, ...(device ? { 'data-device': device } : {}), 'data-lesson-href': localeHref(lang, 'lessons', lesson.slug) }}
+  title={t('player.lessonEnd')}
+  mainAttrs={{
+    'data-finished': lesson.slug,
+    'data-state': 'end',
+    ...(device ? { 'data-device': device } : {}),
+    'data-lesson-href': localeHref(lang, 'lessons', lesson.slug),
+  }}
   status={lesson.data.status}
 >
   <!-- On a laptop the result left, what comes next right (docs/DESIGN.md › End of lesson); on a
@@ -71,7 +79,7 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
         <path d="M29 50l13 13 26-28" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path>
       </svg>
       <p class="lesson-name" lang={lesson.lang}>{fill(lesson.data.title, lesson.lang, lesson.source)}</p>
-      <h1 data-done-title data-done={t('player.lessonDone')} data-end={t('player.lessonEnd')}>{t('player.lessonDone')}</h1>
+      <h1 data-done-title data-done={t('player.lessonDone')} data-end={t('player.lessonEnd')}>{t('player.lessonEnd')}</h1>
       {stoneSteps !== undefined && <Stones total={stoneSteps.length} steps={stoneSteps} />}
       {/* Not finished yet (src/lib/progress/state.ts): how many tasks are done, and the way back to the first one skipped. */}
       <div class="done-left" data-done-left hidden>
@@ -119,7 +127,7 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
             </ul>
           </div>
         ) : (
-          <p>{t('player.allDone')}</p>
+          <p>{t('player.lastLesson')}</p>
         )
       }
       <p class="lead">{t('player.lessonDoneText')}</p>
@@ -177,7 +185,10 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
       const { status, view } = lessonView(p, facts, main.dataset.device);
       const finished = status.state === 'finished';
       main.dataset.state = finished ? 'finished' : 'end';
+      const said = title.textContent ?? '';
       title.textContent = (finished ? title.dataset.done : title.dataset.end) ?? '';
+      // The browser's title (its tab, the history) says the same as the heading.
+      if (said && said !== title.textContent) document.title = document.title.replace(said, title.textContent);
       const can = document.querySelector<HTMLElement>('[data-can-now]');
       if (can) can.hidden = !finished;
       left.hidden = finished;

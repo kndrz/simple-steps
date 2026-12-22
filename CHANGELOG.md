@@ -849,7 +849,11 @@ forks should read **Changed** and **Removed** before pulling).
   `src/lib/progress/state.ts`: finished (every task of the learner's device ticked) gets the tick
   and "You can now:" as before; otherwise "You reached the end of the lesson." (`player.lessonEnd`,
   new key in every locale), "Tasks done: 0 of 5" and a plain key back to the first task skipped
-  ("Continue from step 2"). It draws itself again after a tick in another tab or a sync.
+  ("Continue from step 2"). It draws itself again after a tick in another tab or a sync. The page
+  is built saying the end is reached (heading, browser title, no tick), so without JavaScript and
+  in the tab's title it never says finished at 0 of 5; the script says "Lesson finished" when it
+  is. The last lesson no longer says every lesson is finished: "This is the last lesson, for now."
+  (`player.lastLesson`, new key in every locale; the same under its Check yourself).
 - **An old tab no longer brings deleted progress back or gives it to another learner (recheck
   2026-12-21, blocker).** An end page or a step left open in one tab loaded again after "Delete my
   progress", "Add a learner" or another learner picked in a second tab, and on loading marked its

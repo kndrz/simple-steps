@@ -10,6 +10,8 @@ import { parse } from 'yaml';
 import { builtPages, config, finishGuide, guideStepsToDo, guideUrl, t } from './helpers';
 
 const html = (p: string) => readFileSync(`dist/${p}index.html`, 'utf8');
+/** A page title that starts with `text`. */
+const titled = (text: string) => new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
 const others = (config.locales as string[]).filter((l) => l !== config.defaultLocale);
 const langOf = (p: string) => others.find((o) => p.startsWith(`${o}/`)) ?? config.defaultLocale;
 /** Every end page: /lessons/<id>/done/ and /lessons/<id>/<device>/done/, in every language. */
@@ -113,6 +115,7 @@ test('every task skipped: "You reached the end", 0 of n done, Continue to the fi
   await page.goto(`${guideUrl}done/`);
   await expect(page.locator('main')).toHaveAttribute('data-state', 'end');
   await expect(page.locator('h1')).toHaveText(t('player.lessonEnd'));
+  await expect(page).toHaveTitle(titled(t('player.lessonEnd')));
   await expect(page.locator('.done-badge')).toBeHidden();
   await expect(page.locator('[data-can-now]')).toBeHidden();
   await expect(page.locator('[data-done-count]')).toHaveText(t('progress.ticked', { n: 0, total: toDo.length }));
@@ -125,6 +128,30 @@ test('every task skipped: "You reached the end", 0 of n done, Continue to the fi
   await finishGuide(page);
   await expect(page.locator('main')).toHaveAttribute('data-state', 'finished');
   await expect(page.locator('h1')).toHaveText(t('player.lessonDone'));
+  await expect(page).toHaveTitle(titled(t('player.lessonDone')));
   await expect(page.locator('[data-can-now]')).toBeVisible();
   await expect(page.locator('[data-done-left]')).toBeHidden();
+});
+
+/**
+ * The second 2026-12-21 recheck: without JavaScript (nothing saved, no ticks known) the heading, the
+ * tick and the browser's title said "Lesson finished"; the last lesson said every lesson was
+ * finished. The page is built saying the end is reached; the last lesson says it is the last one.
+ */
+test('without JavaScript the end page says the end is reached, with no tick; the last lesson says it is the last', async ({
+  browser,
+}, info) => {
+  const context = await browser.newContext({ ...info.project.use, javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(`${guideUrl}done/`);
+  await expect(page.locator('h1')).toHaveText(t('player.lessonEnd'));
+  await expect(page).toHaveTitle(titled(t('player.lessonEnd')));
+  await expect(page.locator('.done-badge')).toBeHidden();
+  await context.close();
+  const last = ends.filter(({ p }) => !html(p).includes('data-next-lesson'));
+  for (const { p } of last) {
+    const words = JSON.parse(readFileSync(`locales/${langOf(p)}.json`, 'utf8')).player;
+    expect(html(p), p).toContain(words.lastLesson);
+    expect(html(p), p).not.toContain(words.allDone);
+  }
 });
