@@ -47,7 +47,7 @@ steps:
 
       Photograph only the lines you need, without your name, address or ID number. Blurry? Take the photo again.
 
-      On a computer? Open {{site.name}} on your phone as you did here, then this lesson.
+      On a computer? Open {{site.name}} on your phone as you did here, then this lesson from step 1.
     image:
       src: media/shared/ai/photo-document.svg
       alt: A phone held flat above a sheet of paper on a table. The phone's screen shows the text of the sheet. A sun shows that the place is bright.
