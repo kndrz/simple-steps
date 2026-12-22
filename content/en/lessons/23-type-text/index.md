@@ -68,7 +68,7 @@ steps:
 
       No notes app? Open your messages app and any chat. Press the box at the bottom where you type.
 
-      On a computer, any notes or text program will do.
+      On a computer: press the Start button, type Notepad and press Enter (Mac: open Notes).
     image:
       src: media/shared/basics/home-notes.svg
       alt: A phone's home screen with app icons. The notes app, which looks like a notepad, is circled.

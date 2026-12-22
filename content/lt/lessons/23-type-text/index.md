@@ -64,9 +64,9 @@ steps:
     text: |
       Dabar tikrai. Telefone raskite užrašų programėlę – jos piktograma panaši į bloknotą. Paspauskite ją.
 
-      Jos nėra? Atsidarykite žinučių programėlę ir bet kurį pokalbį. Paspauskite laukelį apačioje, kur rašoma.
+      Jos nėra? Atsidarykite žinučių programėlę ir bet kurį pokalbį. Paspauskite rašymo laukelį apačioje.
 
-      Kompiuteryje tiks bet kuri užrašų ar teksto programa.
+      Kompiuteryje spauskite pradžios mygtuką, įrašykite „Užrašinė“ ir „Enter“ („Mac“ – „Užrašai“).
     image:
       src: media/shared/basics/home-notes.svg
       alt: Telefono pradžios ekranas su programėlių piktogramomis. Apibrėžta užrašų programėlė, panaši į bloknotą.
