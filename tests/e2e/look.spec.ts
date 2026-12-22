@@ -648,3 +648,26 @@ test('Try it: the drawn tick box is a box with its own edge, filled when ticked'
     if (b.on === 'true') expect(b.fill, 'filled when ticked').not.toBe('rgba(0, 0, 0, 0)');
   }
 });
+
+/**
+ * A key of its own in a drawn settings list ("Turn off", "Delete") is outlined, as the apps draw
+ * it under a setting (look round 4: filled, two of them read as the site's own keys).
+ */
+test('Try it: a key row of a drawn settings list is outlined, not filled', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const path = tryItSteps().find((p) => readFileSync(`dist/${p}index.html`, 'utf8').includes('try-row-key'));
+  test.skip(!path, 'no key row in a drawn settings list');
+  await page.setViewportSize(PHONE);
+  await page.goto(path!);
+  const keys = await page.locator('.try-row-key > button').evaluateAll((all) =>
+    all.map((el) => {
+      const s = getComputedStyle(el);
+      return { fill: s.backgroundColor, edge: Number.parseFloat(s.borderTopWidth) };
+    }),
+  );
+  expect(keys.length).toBeGreaterThan(0);
+  for (const k of keys) {
+    expect(k.fill, 'not filled').toBe('rgba(0, 0, 0, 0)');
+    expect(k.edge, 'its own edge').toBeGreaterThanOrEqual(2);
+  }
+});
