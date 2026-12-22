@@ -2,12 +2,14 @@
  * The end of a lesson (docs/DESIGN.md, "End of lesson"): a clear win, never a score. "You can now:"
  * lists the names of the skills the lesson teaches (`teaches:`, content/<lang>/skills.yaml), the
  * next lesson as the one amber key right under it (on a phone's first screen), then "Print my
- * progress card". No points, no streak, no badge, no percentage.
+ * progress card". No points, no streak, no badge, no percentage, no praise. A lesson whose
+ * practice.yaml has `own:` names that task on your own after the next lesson's key: a plain line,
+ * nothing to press or tick, nothing stored; its printed lesson ends with it too.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
-import { builtPages, config, t } from './helpers';
+import { builtPages, config, storedProgress, t, tIn } from './helpers';
 
 const html = (p: string) => readFileSync(`dist/${p}index.html`, 'utf8');
 const others = (config.locales as string[]).filter((l) => l !== config.defaultLocale);
@@ -29,6 +31,24 @@ function teaches(lang: string, id: string): string[] {
   }
   return [];
 }
+/** A lesson's task on your own (practice.yaml › own:), in a language's own file, else the default language's. */
+function ownTask(lang: string, id: string): string | undefined {
+  const l = existsSync(`content/${lang}/lessons/${id}/index.md`) ? lang : config.defaultLocale;
+  const file = `content/${l}/lessons/${id}/practice.yaml`;
+  return existsSync(file) ? parse(readFileSync(file, 'utf8'))?.own : undefined;
+}
+/** Words of some HTML without its tags, as one line. */
+const textOf = (fragment: string) =>
+  fragment
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+/** Words of a page's <main>. */
+const mainText = (page: string) => textOf(page.split('<main')[1]?.split('</main>')[0] ?? '');
+
 /** The name of a skill in a language, else in the default one (src/lib/content.ts › skillNamesFor). */
 function skillName(lang: string, id: string): string | undefined {
   for (const l of [lang, config.defaultLocale]) {
@@ -97,4 +117,92 @@ test('on a phone: the win, then the next lesson in sight, then the card', async 
   await card.click();
   await expect(page).toHaveURL(/\/card\/$/);
   await context.close();
+});
+
+test('"Try it on your own" on the end page of a lesson whose practice.yaml has own:, never elsewhere: a plain line, nothing to press', () => {
+  test.skip(test.info().project.name !== 'phone', 'reads the built pages once');
+  const misses: string[] = [];
+  let shown = 0;
+  for (const { p, id } of ends) {
+    const lang = langOf(p);
+    const own = ownTask(lang, id);
+    const block = html(p).match(/<section class="can-now"[^>]*data-own[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    if (!own) {
+      if (block !== undefined) misses.push(`${p}: a task on your own, but practice.yaml has no own:`);
+      continue;
+    }
+    if (block === undefined) {
+      misses.push(`${p}: practice.yaml has own:, the end page does not show it`);
+      continue;
+    }
+    shown++;
+    const text = textOf(block);
+    if (!text.startsWith(tIn(lang)('player.ownTitle'))) misses.push(`${p}: the heading is not "${tIn(lang)('player.ownTitle')}": ${text}`);
+    if (!text.includes(own.replace(/\*\*/g, ''))) misses.push(`${p}: says "${text}", practice.yaml says "${own}"`);
+    // No tick, no key: nothing to do on the page about it.
+    if (/<(a|button|input)\b|<svg/.test(block)) misses.push(`${p}: the task on your own has a key, a link, a field or an icon`);
+  }
+  expect(misses).toEqual([]);
+  expect(shown, 'end pages with a task on your own').toBeGreaterThan(0);
+});
+
+test('no score, streak, points or praise on any end page', () => {
+  test.skip(test.info().project.name !== 'phone', 'reads the built pages once');
+  // The words of the two languages here; a fork's own are checked by tests/unit/content.test.ts.
+  const counted = /\b(score|streak|points?|xp|well done|good job|great job|bravo|perfect)\b|tašk(ai|ų)|serij|šaunuol|valio|puiku/i;
+  const misses = ends.flatMap(({ p }) => {
+    const found = mainText(html(p)).match(counted)?.[0];
+    return found ? [`${p}: "${found}"`] : [];
+  });
+  expect(misses).toEqual([]);
+});
+
+test('a phone (390 x 844), every lesson with a task on your own: the next lesson whole on the first screen, the task after it, then the card; nothing stored', async ({
+  browser,
+}, info) => {
+  test.skip(info.project.name !== 'phone', "a phone's first screen");
+  const withOwn = ends.filter(({ p, id }) => ownTask(langOf(p), id));
+  test.skip(!withOwn.length, 'no lesson of this site has a task on your own');
+  const context = await browser.newContext({ ...info.project.use, viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  for (const { p } of withOwn) {
+    await page.goto(p);
+    const own = page.locator('[data-own]');
+    await expect(own.getByRole('heading', { name: tIn(langOf(p))('player.ownTitle') })).toBeVisible();
+    const next = page.locator('[data-next-lesson]');
+    const card = page.locator('[data-card-link]');
+    const [win, task, print] = await Promise.all(
+      [page.locator('[data-can-now]').first(), own, card].map(async (l) => (await l.boundingBox())!),
+    );
+    if (await next.count()) {
+      const key = (await next.boundingBox())!;
+      expect(key.y + key.height, `${p}: the next lesson's key whole on the first screen`).toBeLessThanOrEqual(844);
+      expect(key.y, p).toBeGreaterThan(win!.y);
+      expect(task!.y, `${p}: the task on your own after the next lesson's key`).toBeGreaterThan(key.y);
+    }
+    expect(print!.y, `${p}: the card after the task`).toBeGreaterThan(task!.y);
+    await expect(page.locator('main .button:not(.button-secondary)')).toHaveCount((await next.count()) ? 1 : 0);
+    // Reaching the end marks the lesson finished; the task on your own adds nothing to it.
+    const stored = await storedProgress(page);
+    expect(JSON.stringify(stored), p).not.toMatch(/own/i);
+  }
+  await context.close();
+});
+
+test('the printed lesson ends with the task on your own, when it has one', () => {
+  test.skip(test.info().project.name !== 'phone', 'reads the built pages once');
+  const prints = builtPages()
+    .map((p) => ({ p, id: p.match(/^(?:[a-z-]+\/)?lessons\/([^/]+)\/print\/$/)?.[1] }))
+    .filter((x): x is { p: string; id: string } => x.id !== undefined);
+  const misses: string[] = [];
+  for (const { p, id } of prints) {
+    const own = ownTask(langOf(p), id);
+    const page = html(p);
+    const block = page.match(/<section class="print-own"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    if (Boolean(own) !== (block !== undefined)) misses.push(`${p}: own: ${own ? 'yes' : 'no'}, on the sheet: ${block ? 'yes' : 'no'}`);
+    else if (own && block && !textOf(block).includes(own.replace(/\*\*/g, ''))) misses.push(`${p}: "${textOf(block)}"`);
+    if (block && page.indexOf('class="print-own"') < page.lastIndexOf('class="print-step"'))
+      misses.push(`${p}: the task on your own before the last step`);
+  }
+  expect(misses).toEqual([]);
 });

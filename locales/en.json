@@ -137,6 +137,7 @@
     "lessonDone": "That's it. Lesson finished.",
     "lessonDoneText": "Your progress is saved on this device. Carry on whenever you like.",
     "canNow": "You can now:",
+    "ownTitle": "Try it on your own",
     "nextLesson": "Next lesson: {title}",
     "backToLessons": "Back to all lessons",
     "lessonStart": "Back to the start of the lesson",
