@@ -125,23 +125,23 @@ steps:
     image:
       src: media/shared/ai-basics/training-off.svg
       alt: DI programėlės nustatymų sąrašas. Vidurinio nustatymo – apie mokymąsi iš jūsų pokalbių – jungiklis dar įjungtas ir apibrėžtas.
-  - title: Vis dar abejojate? Paklauskite dviejų
+  - title: Paklauskite dviejų
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Sugalvokite tikrą, jums rūpimą klausimą. Paspauskite **Atidaryti chatgpt.com**: jo adresas chatgpt.com pažymėtas paveikslėlyje. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Tada užduokite klausimą.
+      Sugalvokite tikrą, jums rūpimą klausimą. Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Parašykite klausimą laukelyje ir paspauskite rodyklę.
 
       Klausimą įsiminkite: kitame žingsnyje tą patį paklausite antros programėlės.
     image:
-      src: media/shared/chatgpt/open.svg
-      alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta chatgpt.com. Po ja – „ChatGPT“ puslapis su teksto laukeliu klausimui.
+      src: media/shared/chatgpt/send.svg
+      alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
   - title: Paklauskite to paties „Copilot“ ir palyginkite
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |
       Paspauskite **Atidaryti copilot.com** ir užduokite tą patį klausimą. Juosta apie slapukus? Paspauskite atmetimo mygtuką (**Reject**).
 
-      Matote „Sign into Copilot“? Nieko ten nespauskite: pasilikite „ChatGPT“. Kitaip pasilikite tą, kurios atsakymą supratote iš karto.
+      Matote „Sign into Copilot“? Nieko ten nespauskite: pasilikite „ChatGPT“ ir spauskite **Padariau, baigti**. Kitaip pasilikite tą, kurios atsakymą supratote iš karto.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: Viršuje apibrėžtas tas pats klausimas, nuo jo rodyklės veda į du telefonus. Kiekviename – kitoks atsakymas. Nė vienas nepažymėtas – renkatės jūs.
