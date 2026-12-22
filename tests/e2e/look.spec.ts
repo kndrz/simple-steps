@@ -867,3 +867,21 @@ test('Practise on a laptop: the levels two sheets side by side; each lesson a ro
   const next = (await rows.nth(2).locator('h3').boundingBox())!;
   expect(link.y - (name.y + name.height)).toBeLessThan(next.y - (link.y + link.height));
 });
+
+test('text twice as big on a tablet or a small laptop: the menu is one row of three tabs, as on a phone', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  // Look round 5: at 768 to 1024px with the text twice as big the menu broke two and one.
+  for (const size of [
+    { width: 768, height: 1024 },
+    { width: 1024, height: 768 },
+  ]) {
+    await page.setViewportSize(size);
+    await page.goto('lessons/');
+    await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+    const tabs = page.locator('.site-header .nav-list li');
+    const tops = await tabs.evaluateAll((items) => items.map((li) => Math.round(li.getBoundingClientRect().top)));
+    expect(new Set(tops).size, `${size.width} × ${size.height}: the tabs in one row (${tops.join(', ')})`).toBe(1);
+    const spill = await tabs.evaluateAll((items) => items.filter((li) => li.scrollWidth > li.clientWidth + 1).length);
+    expect(spill, `${size.width} × ${size.height}: no tab's words spill out`).toBe(0);
+  }
+});
