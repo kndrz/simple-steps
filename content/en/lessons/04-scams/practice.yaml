@@ -36,6 +36,18 @@ try:
         right: That number really belongs to your bank.
         again: A message or a caller can give you a scammer's number. Take the real number from your card, your contract or the bank's website.
         hint: Turn your bank card over. The number is on the back.
+      # Asked instead when this task comes back after a miss: the same skill, another place to look.
+      variant:
+        ask: Where else do you find your bank's real number?
+        options:
+          - text: In an email that says my card will be closed today.
+          - text: On the bank's official website, which I open in my own browser.
+            right: true
+          - text: In a message from an unknown sender, with a link.
+        feedback:
+          right: You opened that website yourself, so its number really belongs to your bank.
+          again: An email or a message can come from a scammer. Take the number from your card, your contract or the bank's website.
+          hint: Look for a place you open yourself. An email or a message comes to you.
   done:
     text: 'Now do it for real: turn your bank card over and type the bank''s phone number in **Phone**. Save it as **My bank**.'
     show: opened
@@ -75,3 +87,7 @@ check:
         why: Hurry is the main sign of a scam. Call your child first.
       - text: Reply and ask what happened.
         why: The scammer has an answer ready. Call the number you know instead.
+
+# "Try it on your own" (docs/LESSONS.md, "Try it"): the same kind of task with another example, done
+# without the steps. Shown on the end page and the printed lesson; no tick, nothing stored.
+own: Look at one message or email you got this week. Does it hurry you, scare or tempt you, or ask for money, details or a code?

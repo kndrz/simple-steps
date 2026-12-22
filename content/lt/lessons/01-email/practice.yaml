@@ -89,3 +89,7 @@ check:
         why: Kodas įrašomas „Google“ puslapio laukelyje, o ne siunčiamas atgal žinute.
       - text: Persiunčiu jį draugui, kuris man padeda.
         why: Kodo niekam nesakykite ir nepersiųskite. Įrašykite jį patys.
+
+# „Pabandykite patys“ (docs/LESSONS.md, „Try it“): tokia pati užduotis su kitu pavyzdžiu, be žingsnių.
+# Rodoma pamokos pabaigoje ir spausdintoje pamokoje; nieko nepažymima ir neišsaugoma.
+own: 'Prisijunkite prie naujojo el. pašto kitame įrenginyje: telefone, planšetėje ar kompiuteryje.'

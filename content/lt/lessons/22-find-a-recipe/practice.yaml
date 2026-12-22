@@ -63,6 +63,31 @@ try:
         right: Receptas atsidaro.
         again: Paspauskite recepto pavadinimą rezultatų sąraše.
         hint: Pirmasis rezultatas pažymėtas Remiama. Paspauskite vieną iš dviejų žemiau.
+      # Klausiama vietoj šios užduoties, kai ji grįžta po klaidos: tas pats įgūdis, reklama kitoje vietoje.
+      variant:
+        target: [chicken, vegetable]
+        ask: Atidarykite receptą. Reklamą praleiskite.
+        wrong:
+          bowls: Šis rezultatas pažymėtas **Remiama**. Reklama gali būti bet kurioje sąrašo vietoje, ne tik pirma. Pasirinkite receptą.
+        feedback:
+          right: Receptas atsidaro.
+          again: Paspauskite recepto pavadinimą rezultatų sąraše.
+          hint: Antrasis rezultatas pažymėtas Remiama. Paspauskite pirmąjį arba paskutinį.
+        words:
+          results:
+            - id: chicken
+              title: Vištienos sultinys šaltai dienai
+              address: kitchen.example/vistienos-sultinys
+              line: Paruošiamas per valandą, 8 žingsniai.
+            - id: bowls
+              ad: Remiama
+              title: Sriubos dubenėliai – trys už dviejų kainą
+              address: shop.example
+              line: Užsakykite šiandien, atvešime rytoj.
+            - id: vegetable
+              title: Paprasta daržovių sriuba
+              address: recipes.example/darzoviu-sriuba
+              line: Paruošiama per 30 minučių, 6 žingsniai.
   done:
     text: 'Radote receptą ir praleidote reklamą. Toliau – kiekviena dalis atskirai, tada tikra paieška.'
     show: page
@@ -100,3 +125,7 @@ check:
         why: Rezultatų sąrašas vis dar ten. Kompiuteryje paspauskite ←, „iPhone“ telefone – ‹ apačioje kairėje. „Android“ telefone perbraukite nuo kairiojo ar dešiniojo krašto.
       - text: Uždarau naršyklę.
         why: Nereikia. Užtenka grįžti vienu puslapiu atgal.
+
+# „Pabandykite patys“ (docs/LESSONS.md, „Try it“): tokia pati užduotis su kitu pavyzdžiu, be žingsnių.
+# Rodoma pamokos pabaigoje ir spausdintoje pamokoje; nieko nepažymima ir neišsaugoma.
+own: Suraskite netoliese esančios parduotuvės darbo laiką. Pakeliui praleiskite reklamas.
