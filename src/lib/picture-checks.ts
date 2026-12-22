@@ -195,6 +195,20 @@ function placeOf(text: string, word: string): number {
   return found ? found.index : -1;
 }
 
+/**
+ * A paragraph that opens a route of its own: its first sentence is a case ("Paper?", "Text on a
+ * screen?") and none of the picture's marked controls is in it. "Later" says a control is pressed
+ * after the screen pictured, on its route; a case after the marked route is another route, which
+ * the picture does not show at all (outside review of clarity round 4: lesson 11 step 1, Paste
+ * "later", the camera pictured). "Earlier" in a case is fine: "Camera closed? Press **+** again"
+ * comes before the screen pictured (lessons 3.5, 8.3).
+ */
+function ownRoute(paragraph: string, marked: readonly string[]): boolean {
+  const opener = /^\s*[^.!?\n]+\?(\s|$)/u.test(paragraph);
+  const names = boldNames(paragraph).map(plain);
+  return opener && !marked.some((m) => names.includes(plain(m)) || saysLook(paragraph, m));
+}
+
 /** The paragraph of the text (between blank lines) where it first names `word` in bold. */
 function paragraphOf(text: string, word: string): string {
   return text.split(/\n\s*\n/).find((p) => boldNames(p).some((b) => plain(b) === plain(word))) ?? '';
@@ -221,19 +235,21 @@ export function checkPicture({ step, at, drawing, marks, keyAddress, cookieKeys,
       );
     }
   }
+  // Every screenshot has its record, whatever the step asks and whether its text names a control in
+  // bold (outside review of clarity round 4: lessons 2.7, 17.3-4 and 20.4 had none and passed).
+  if (marks === null) {
+    add(
+      'error',
+      'mark-on',
+      `${at} › image`,
+      `public/${src} is not in capture/picture-marks.json (a new or changed picture): run npm run marks, then look at the marks it found (docs/CAPTURE.md)`,
+    );
+  }
   if (step.kind !== 'do') return;
 
   const controls = boldControls(withoutKey(step.text, keyAddress), cookieKeys);
   const { marked, unmarked = {} } = picture as { marked?: string[]; unmarked?: Record<string, string> };
 
-  if (controls.length && marks === null) {
-    add(
-      'error',
-      'mark-on',
-      `${at} › image`,
-      `the text names ${controls.map((c) => `**${c}**`).join(', ')}, but public/${src} is not in capture/picture-marks.json (a new or changed picture): run npm run marks, then look at the marks it found (docs/CAPTURE.md)`,
-    );
-  }
   if (controls.length && marks === 0) {
     add(
       'error',
@@ -280,6 +296,8 @@ export function checkPicture({ step, at, drawing, marks, keyAddress, cookieKeys,
           ? `unmarked: ${control} is "earlier", but the text names it after a marked control: a control pressed between two marked ones is on the picture, so mark it`
           : why === 'later' && !(place > last)
             ? `unmarked: ${control} is "later", but the text names it before a marked control: a control pressed between two marked ones is on the picture, so mark it`
+            : why === 'later' && ownRoute(paragraphOf(step.text, control), marked)
+              ? `unmarked: ${control} is "later", but its paragraph is a route of its own ("…?"), with nothing of the picture marked in it: the picture does not show that way. Picture it (mark it), or give that route its own step`
             : why === 'device' && !saysAny(paragraphOf(step.text, control), deviceWords)
               ? `unmarked: ${control} is "device", but its paragraph names no device (meta.computerWords, meta.phoneWords, the device names of locales/<lang>.json › platforms): say whose route it is ("On a computer: …")`
               : why === 'shown' && drawing !== undefined

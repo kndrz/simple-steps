@@ -82,6 +82,42 @@ describe('rule mark-on: the picture of a step to do marks the control its text n
     expect(found(s, { marks: null })).toEqual([expect.stringMatching(/^error mark-on: .* is not in capture\/picture-marks\.json/)]);
     expect(found(s, { marks: undefined })).toEqual([]);
   });
+  it('fails on an unlisted screenshot of a step to read, or of a step that names no control in bold (outside review of round 4: lessons 2.7, 17.3-4, 20.4)', () => {
+    // Lesson 2 step 7 as it was: a step to read, its new screenshot never counted.
+    const read = step({ kind: 'read', text: 'The finished lesson has a tick in My progress.' });
+    expect(found(read, { marks: null })).toEqual([expect.stringMatching(/^error mark-on: .* is not in capture\/picture-marks\.json/)]);
+    // Lesson 20 step 4 as it was: a step to do whose text names the button without bold.
+    const plain = step({ text: 'Press the blue button at the top right.' });
+    expect(found(plain, { marks: null })).toEqual([expect.stringMatching(/^error mark-on: .* is not in capture\/picture-marks\.json/)]);
+    expect(found(read, { marks: 0 })).toEqual([]);
+  });
+  it('takes no "later" for a control on another route, a paragraph of its own that opens with a case (outside review of round 4: lesson 11 step 1)', () => {
+    const old11 = (text: string, unmarked: Record<string, string>) =>
+      step({
+        text,
+        image: { src: 'media/shared/chatgpt/phone-plus-camera.svg', alt: 'Two phones.', marked: ['+', 'Camera'], unmarked },
+      });
+    const en =
+      'Press **Open chatgpt.com**.\n\nPaper? Press **+** (1), **Camera** (2).\n\nText on a screen? Copy it. Phone: hold a finger in the field, **Paste**.';
+    const lt = 'Paspauskite **Atidaryti chatgpt.com**.\n\nPopierius? Paspauskite **+** (1), **Kamera** (2).\n\nTekstas ekrane? Nukopijuokite. Telefone: palaikykite pirštą lauke, **Įklijuoti**.';
+    expect(found(old11(en, { Paste: 'later' }), { keyAddress: 'chatgpt.com' })).toEqual([
+      expect.stringMatching(/^error mark-on: unmarked: Paste is "later", but its paragraph is a route of its own/),
+    ]);
+    const ltStep = step({
+      text: lt,
+      image: { src: 'media/shared/chatgpt/phone-plus-camera.svg', alt: 'Du telefonai.', marked: ['+', 'Kamera'], unmarked: { Įklijuoti: 'later' } },
+    });
+    expect(found(ltStep, { keyAddress: 'chatgpt.com' })).toHaveLength(1);
+    // "Earlier" in a case is the way to the screen pictured (lesson 8 step 3): it holds.
+    const closed = step({
+      text: 'Camera closed? Press **+** again.\n\nTake the photo. Press **Use Photo** (1).',
+      image: { src: 'media/shared/chatgpt/phone-camera.svg', alt: 'A camera.', marked: ['Use Photo'], unmarked: { '+': 'earlier' } },
+    });
+    expect(found(closed)).toEqual([]);
+    // The same route, a press after the screen pictured: "later" holds.
+    const same = 'Paper? Press **+** (1), **Camera** (2).\n\nTake the photo, then press **Use Photo**.';
+    expect(found(old11(same, { 'Use Photo': 'later' }))).toEqual([]);
+  });
   it('wants every control the text names marked, or a reason why not (review of round 3: lesson 17 step 5, both languages)', () => {
     const devices = {
       deviceWords: ['computer', 'phone', 'kompiuter*', 'telefon*', ...platformNamesOf({ platforms: { mac: { name: 'Mac' } } })],
