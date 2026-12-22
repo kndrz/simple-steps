@@ -1,5 +1,44 @@
-# „Pasitikrinkite“ 12 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
-# Verčiant: verskite žodžius; palikite atsakymų tvarką, right: ir paveikslėlių failus.
+# „Išbandykite“ ir „Pasitikrinkite“ 12 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
+# Verčiant: verskite žodžius, palikite id (id:, target:, show:, screen:, step:), atsakymų tvarką,
+# right: ir paveikslėlių failus. Siuntėjas, žinutė ir adresas išgalvoti (.example lieka). copy: – žodis,
+# kurį jūsų kalba rodo telefonas, palaikius pirštą ant žinutės. hold: true prašo palaikyti pirštą;
+# pelei užtenka spustelėti.
+try:
+  step: 2
+  screen: messages
+  words:
+    title: Siuntų tarnyba
+    placeholder: Žinutė
+    messages:
+      - id: message
+        text: Jūsų siuntinys laukia. Sumokėkite mokestį šiandien, kitaip jis grįš.
+      - id: link
+        text: siuntos-lt.example
+    copy: Kopijuoti
+  tasks:
+    - do: tap
+      hold: true
+      target: message
+      show: chat
+      ask: Palaikykite pirštą ant teksto, ne ant nuorodos, kol atsiras meniu.
+      wrong:
+        link: Tai nuoroda – jos nelieskite. Palaikykite pirštą ant teksto virš jos.
+      feedback:
+        right: Tekstas pažymėtas, atsivėrė meniu.
+        again: Tekstas – žinutė su žodžiais. Adresas po ja – nuoroda.
+        hint: Palaikykite pirštą ant žinutės, kuri prasideda žodžiais Jūsų siuntinys.
+    - do: tap
+      target: copy
+      show: menu
+      ask: Pasirinkite **Kopijuoti**.
+      feedback:
+        right: Tai Kopijuoti. Čia tik bandymas, todėl nieko nenukopijuota.
+        again: Kopijuoti yra meniu po žinute.
+        hint: Paspauskite eilutę su žodžiu Kopijuoti ir dviem lapeliais.
+  done:
+    text: 'Dabar tikrai, įrenginyje su žinute: palaikykite pirštą ant jos teksto, ne ant nuorodos. Tada pasirinkite **Kopijuoti**.'
+    show: chat
+
 check:
   - question: SMS žinutė sako, kad jūsų banko sąskaita užblokuota. Ji prašo šiandien paspausti nuorodą. Ką darote pirmiausia?
     image:

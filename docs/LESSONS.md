@@ -871,7 +871,15 @@ fix (`I am comign`).
   off); lesson 20 practises its step 4, who made the extension (open it from the list, read its
   maker: the store's `details: true`), and never presses **Add to Chrome**, which step 6 teaches.
   A label in bold is the step's own word: where a step keeps the English screen label (**Settings**),
-  the practice's rows and asks use it too (`lessons:check`). On such a later step the line
+  the practice's rows and asks use it too, whole (the step searches **Google vertėjas**: the practice
+  types that, not **vertėjas**), and the tasks press the parts in the order the step's text names
+  them, skipping none: the screen does not start on a page the step presses its way into ("Press
+  your name, then **Settings**" starts one page earlier, where your name is a row), and a row the
+  step names in bold between two presses is pressed too (`lessons:check`). Where the step gives the
+  phone's word apart ("On a phone that line is called **History**"), the practice, on a phone-sized
+  screen, uses the phone's word; its end text names both. The practice copies nothing for real: a
+  **Copy** task says so ("This is only practice, so nothing was copied"), unless the practice pastes
+  it itself. On such a later step the line
   "Do this step in the … tab" follows the practice ([DESIGN.md](DESIGN.md#screens)).
 - **The end text hands over to the real task, as an order:** "Now do it for real: press
   **Open chatgpt.com**." Never as if it had happened already ("On your device the page now
@@ -886,7 +894,9 @@ fix (`I am comign`).
 - **Feedback says where to look.** `again:` points at the place ("the long bar at the very top"),
   `hint:` nearly gives the answer. A part that is a typical mistake (an ad, a look-alike key) gets
   words of its own under `wrong:`. The site puts "Right." before `right:` and "Not there yet."
-  before `again:`, so neither starts with those words.
+  before `again:`, so neither starts with those words. Nothing done there leaves the page, so a reply
+  says what would happen in a real chat, never that it did ("In a real chat, Ana would see your
+  answer now", not "Ana can see your answer"; a unit test reads the replies).
 - **A missed task comes back once** ([decision 010](decisions/DECISIONS.md#010-the-teaching-loop-not-the-retention-game)).
   A task the learner answered wrong, asked the hint for, or let go of too soon (`hold: true`), returns once after the last task, in
   the order missed, on the screen as it was when it was first asked (`src/lib/practice-run.ts`).
@@ -1070,7 +1080,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
 | `{{country}}` (or "Adapt for your country") left anywhere; a link to a site of one country (a national domain, a government site) outside a place listed under `country:`; a translation that has not checked a `country:` place of its source (`countryChecked:`), or keeps it word for word ([country facts](#country-facts)) | |
 | a `TODO` left anywhere | |
-| a Check yourself answer without `why:`; an SVG question picture with a green tick or a red cross badge; a Try it item on view that is an ad or looks like the target with no `wrong:` words (rule `practice`, [Try it and Check yourself](#try-it-and-check-yourself)) | a lesson without Check yourself questions, with fewer or more than 2 to 3, or none with a picture |
+| a Check yourself answer without `why:`; an SVG question picture with a green tick or a red cross badge; a Try it item on view that is an ad or looks like the target with no `wrong:` words (rule `practice`, [Try it and Check yourself](#try-it-and-check-yourself)) | a lesson without Check yourself questions, with fewer or more than 2 to 3, or none with a picture; a lesson without a Try it whose step one could take (the first `do` step; any in an `app-tour` or `stay-safe`) is done in another app (`away: true`): practise it on a look-alike, or say why none fits in `practice.yaml`'s first lines |
 | | the lessons with `unverified:`: with their steps and a note where `site.config.yaml` allows them (`allowUnverified`), only their short version elsewhere |
 | a straight `"` or another language's quotation mark in what learners read, or a quote never closed (each language's marks: `meta.quotes` in `locales/<lang>.json`) | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |

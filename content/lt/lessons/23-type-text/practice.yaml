@@ -44,7 +44,7 @@ try:
       target: send
       ask: Nusiųskite žinutę. Paspauskite apvalią rodyklę šalia laukelio.
       feedback:
-        right: Išsiųsta. Ana mato jūsų atsakymą.
+        right: Išsiųsta. Tikrame pokalbyje Ana jau matytų jūsų atsakymą.
         again: Siuntimo mygtukas – tamsus apskritimas su rodykle šalia laukelio.
         hint: Paspauskite tamsų apskritimą dešinėje nuo laukelio.
   done:

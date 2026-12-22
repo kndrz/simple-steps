@@ -42,11 +42,11 @@ try:
       show: chosen
       ask: Send it. Press the round arrow next to the photo.
       feedback:
-        right: Sent. Ana can see your photo.
+        right: Sent. In a real chat, Ana would see your photo now.
         again: The round arrow is right next to the photo.
         hint: Press the dark circle with the arrow.
   done:
-    text: You took a photo and sent it. Next, the same on your own phone.
+    text: 'You took a photo and sent it. Next, for real on your own phone: first the camera, then a chat.'
     show: sent
 
 check:

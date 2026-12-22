@@ -1,13 +1,27 @@
 # „Išbandykite čia“ 19-ajai pamokai (docs/LESSONS.md, "Try it"): 6 žingsnis, atmintis ir reklama.
 # Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Ekrano užrašai angliški,
 # kaip 6 žingsnyje (Settings, Personalization, Saved memories, Allow ads personalization): jūsų kalba
-# juos rašykite taip, kaip juos vadina jūsų pamoka. Ekranas prasideda meniu, kuris atsiveria paspaudus
-# jūsų vardą. Kitos eilutės panašios į tikras, bet tikslių jų užrašų niekas nepatikrino.
+# juos rašykite taip, kaip juos vadina jūsų pamoka. Ekranas prasideda šoniniu meniu, jūsų vardas
+# paskutinėje jo eilutėje. Jūsų vardas ir pokalbių pavadinimai – jūsų kalba. Kitos eilutės panašios į
+# tikras, bet tikslių jų užrašų niekas nepatikrino.
 try:
   step: 6
   screen: settings
   words:
     pages:
+      - id: menu
+        title: Menu
+        rows:
+          - id: new-chat
+            name: New chat
+            icon: message-circle
+          - id: chat-potatoes
+            name: Ką pagaminti iš bulvių?
+          - id: chat-plant
+            name: Koks čia augalas?
+          - id: name
+            name: Jūsų vardas
+            icon: user
       - id: profile
         title: Jūsų vardas
         rows:
@@ -54,6 +68,16 @@ try:
             name: Allow ads personalization
             switch: true
   tasks:
+    - do: tap
+      target: name
+      show: menu
+      ask: Paspauskite savo vardą.
+      wrong:
+        new-chat: Taip pradedamas naujas pokalbis. Nustatymai – po jūsų vardu, paskutinėje eilutėje.
+      feedback:
+        right: Atsidaro mažas meniu.
+        again: Jūsų vardas – paskutinė meniu eilutė, su žmogaus ženklu.
+        hint: Paspauskite paskutinę eilutę, **Jūsų vardas**.
     - do: tap
       target: settings
       show: profile

@@ -42,11 +42,11 @@ try:
       show: chosen
       ask: Nusiųskite. Paspauskite apvalią rodyklę šalia nuotraukos.
       feedback:
-        right: Išsiųsta. Ana mato jūsų nuotrauką.
+        right: Išsiųsta. Tikrame pokalbyje Ana jau matytų jūsų nuotrauką.
         again: Apvali rodyklė yra iškart šalia nuotraukos.
         hint: Paspauskite tamsų apskritimą su rodykle.
   done:
-    text: Nufotografavote ir nusiuntėte nuotrauką. Toliau – tas pats jūsų telefone.
+    text: 'Nufotografavote ir nusiuntėte nuotrauką. Toliau – tikrai, jūsų telefone: pirma kamera, tada pokalbis.'
     show: sent
 
 check:

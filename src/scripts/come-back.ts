@@ -10,8 +10,13 @@ import { clientSettings } from '../lib/progress';
 /** Sent on the document when a part above the picture comes or goes, or the text size changes: the step is fitted again. */
 export const LAYOUT_CHANGED = 'player:layout';
 
-/** What follows the card, in reading order: the first of these on the page takes the focus. */
+/**
+ * What follows the card, in reading order: the first of these on the page takes the focus. On a
+ * "Try it" step that is its task (it stands above the screen), not a part of the screen: a part
+ * the screen's page has scrolled out of sight would scroll that page and cut off the one to press.
+ */
 const AFTER_CARD = [
+  '.player-try [data-try]:not([hidden]) [data-try-ask]',
   '.player-media a[href]',
   '.player-media button',
   '.player-media input',

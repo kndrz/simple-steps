@@ -617,6 +617,130 @@ describe('lesson checks of practice.yaml', () => {
     expect(errors(settings('Settings', 'Save it as **My bank**.'))).toEqual([]);
   });
 
+  it("a bold name is the step's whole name: not a piece of it (lesson 20 in Lithuanian typed **vertėjas**, the step searches **Google vertėjas**)", () => {
+    const step = lesson(2);
+    step.steps[0] = { ...step.steps[0]!, text: 'Search the store.', tip: 'To find it, search for **Google vertėjas**.' };
+    const typed = (ask: string, done = 'Now for real: search the store.') =>
+      parsed(
+        practice({}, { tasks: practice().try.tasks.map((t, i) => (i === 1 ? { ...t, ask } : t)), done: { text: done, show: 'page' } }),
+      );
+    const errors = (p: Practice) => issues(p, step).filter((i) => i.level === 'error');
+    expect(errors(typed('Type **vertėjas**, then press Enter.'))).toMatchObject([
+      {
+        where: 'practice › try › task 2 › ask',
+        message: expect.stringMatching(/\*\*vertėjas\*\* is not what step 1 names, \*\*Google vertėjas\*\*/),
+      },
+    ]);
+    expect(errors(typed('Type **Google vertėjas**, then press Enter.'))).toEqual([]);
+    // The end text too: it hands over to the real step.
+    expect(errors(typed('Type **Google vertėjas**.', 'Now for real: search for **vertėjas**.'))).toMatchObject([
+      { where: 'practice › try › done' },
+    ]);
+    // A web address is typed whole: the step's key names it, **Open chatgpt.com**.
+    step.steps[0] = { ...lesson(2).steps[0]!, text: 'Press **Open chatgpt.com**.' };
+    expect(errors(typed('Type **chatgpt.com**, then press Enter.', 'Now for real: press **Open chatgpt.com**.'))).toEqual([]);
+  });
+
+  it("the tasks press the parts in the order the step's text names them", () => {
+    const step = lesson(2, { recipe: 'app-tour' });
+    step.steps[0] = {
+      ...step.steps[0]!,
+      text: 'Press **Settings**. Switch off **Help improve**.',
+      tip: 'Under **Help improve** is **Location**.',
+    };
+    const rows = [
+      { id: 'settings', name: 'Settings', icon: 'settings' },
+      { id: 'improve', name: 'Help improve', switch: true },
+      { id: 'location', name: 'Location', switch: true },
+    ];
+    const pressing = (...targets: string[]) =>
+      parsed({
+        try: {
+          step: 1,
+          screen: 'settings',
+          words: { pages: [{ id: 'main', title: 'Menu', rows }] },
+          tasks: targets.map((target) => ({ do: 'tap', target, ask: 'Press it.', feedback: { right: 'Y', again: 'N', hint: 'H' } })),
+          done: { text: 'Now for real: press **Settings**.' },
+        },
+      });
+    const errors = (p: Practice) => issues(p, step).filter((i) => i.level === 'error');
+    expect(errors(pressing('settings', 'improve'))).toEqual([]);
+    expect(errors(pressing('improve', 'settings'))).toMatchObject([
+      { where: 'practice › try › task 2 › ask', message: expect.stringMatching(/presses \*\*Settings\*\* after \*\*Help improve\*\*/) },
+    ]);
+    // A part only the tip names (another case, in its own order) is not counted.
+    expect(errors(pressing('settings', 'location', 'improve'))).toEqual([]);
+  });
+
+  it('the practice skips no press its step names (lesson 19 started on the menu behind your name and never pressed it)', () => {
+    const step = lesson(2, { recipe: 'app-tour' });
+    step.steps[0] = { ...step.steps[0]!, text: 'Press your name, then **Settings** and **Privacy**. Switch off **Help improve**.' };
+    const settings = { id: 'settings', name: 'Settings', icon: 'settings' };
+    const settingsPage = {
+      id: 'settings-page',
+      title: 'Settings',
+      rows: [
+        { id: 'privacy', name: 'Privacy', icon: 'lock' },
+        { id: 'help', name: 'Help', icon: 'book-open' },
+      ],
+    };
+    const privacyPage = { id: 'privacy-page', title: 'Privacy', rows: [{ id: 'improve', name: 'Help improve', switch: true }] };
+    type Page = { id: string; title: string; rows: { id: string }[] };
+    const pressing = (pages: Page[], ...targets: string[]) =>
+      parsed({
+        try: {
+          step: 1,
+          screen: 'settings',
+          words: { pages },
+          tasks: targets.map((target) => ({
+            do: 'tap',
+            target,
+            show: pages.find((p) => p.rows.some((r) => r.id === target))?.id,
+            ask: 'Press it.',
+            feedback: { right: 'Y', again: 'N', hint: 'H' },
+          })),
+          done: { text: 'Now for real: press **Settings**.' },
+        },
+      });
+    const errors = (p: Practice) => issues(p, step).filter((i) => i.level === 'error');
+    // The old lesson 19: the screen opens on the page your name leads to, so that press is gone.
+    const behindName = [{ id: 'profile', title: 'Your name', rows: [settings] }, settingsPage, privacyPage];
+    expect(errors(pressing(behindName, 'settings', 'privacy', 'improve'))).toMatchObject([
+      { where: 'practice › try › task 1 › ask', message: expect.stringMatching(/presses \*\*Your name\*\* before \*\*Settings\*\*/) },
+    ]);
+    // Fixed as lesson 19 is now: it starts on the menu and presses your name first.
+    const menu = {
+      id: 'menu',
+      title: 'Menu',
+      rows: [
+        { id: 'new-chat', name: 'New chat' },
+        { id: 'name', name: 'Your name', icon: 'user' },
+      ],
+    };
+    const fromMenu = [menu, { id: 'profile', title: 'Your name', rows: [settings] }, settingsPage, privacyPage];
+    expect(errors(pressing(fromMenu, 'name', 'settings', 'privacy', 'improve'))).toEqual([]);
+    // A row the step presses in between, on the screen but never pressed: **Privacy** is skipped.
+    expect(errors(pressing(fromMenu, 'name', 'settings', 'improve'))).toMatchObject([
+      { where: 'practice › try', message: expect.stringMatching(/presses \*\*Privacy\*\* before \*\*Help improve\*\*/) },
+    ]);
+    // A row's name as a plain word of the step's text is no press ("Need help?").
+    step.steps[0] = {
+      ...step.steps[0]!,
+      text: 'Press your name, then **Settings**. Need help? Then **Privacy**. Switch off **Help improve**.',
+    };
+    expect(errors(pressing(fromMenu, 'name', 'settings', 'privacy', 'improve'))).toEqual([]);
+    // A screen that starts on the page the step opens (meta.goWords) skips no press: "Open the settings".
+    step.steps[0] = { ...step.steps[0]!, text: 'Open the settings and press **Privacy**. Switch off **Help improve**.' };
+    const words = { address: ['address bar'], type: ['type'], go: ['open'], app: [], button: 'Open {address}' };
+    const opened = pressing([settingsPage, privacyPage], 'privacy', 'improve');
+    const found = checkLesson({ lang: 'en', folder: '01-x', lesson: step, body: '', practice: opened }, { ...ctx, openWords: () => words });
+    expect(found.filter((i) => i.level === 'error' && /no task of the practice presses it/.test(i.message))).toEqual([]);
+    // Without its go words, the same sentence reads as a press the practice skips.
+    expect(errors(opened).filter((i) => /no task of the practice presses it/.test(i.message))).toMatchObject([
+      { message: expect.stringMatching(/presses \*\*Settings\*\* before \*\*Privacy\*\*/) },
+    ]);
+  });
+
   it('in a stay-safe or app-tour lesson, a task does not press a key a later step teaches (adding an extension before reading its reviews)', () => {
     const step = lesson(2, { recipe: 'stay-safe' });
     step.steps[0] = { ...step.steps[0]!, text: 'Press the extension. Under its name you see who offers it.' };
@@ -955,6 +1079,23 @@ describe('practice.yaml files', () => {
   it('there is at least one, and each is valid', () => {
     expect(files.length).toBeGreaterThan(0);
     for (const f of files) expect(problems(parse(readFileSync(f.path, 'utf8'))), f.path).toEqual([]);
+  });
+
+  it('a reply never says a person got what was sent: the screen is a copy (lessons 23 and 24 said "Ana can see it")', () => {
+    // What the site says under every practice: nothing done there leaves the page. A reply may say
+    // what would happen in a real chat, never that it happened.
+    const real: Record<string, { says: RegExp; would: RegExp }> = {
+      en: { says: /\b(?:can see|sees|saw|got|gets|received|has read)\b/i, would: /\b(?:real|would)\b/i },
+      lt: { says: /(?<!\p{L})(?:mato|matė|gavo|gauna|perskaitė)(?!\p{L})/iu, would: /tikr|\p{L}+tų(?!\p{L})/iu },
+    };
+    for (const f of files.filter((g) => real[g.lang])) {
+      const { says, would } = real[f.lang]!;
+      type Task = { feedback?: { right?: string }; variant?: Task };
+      const practice = parse(readFileSync(f.path, 'utf8')) as { try?: { tasks?: Task[]; done?: { text?: string } } };
+      const tasks = (practice.try?.tasks ?? []).flatMap((t) => [t, ...(t.variant ? [t.variant] : [])]);
+      const replies = [...tasks.map((t) => t.feedback?.right ?? ''), practice.try?.done?.text ?? ''];
+      for (const reply of replies) if (says.test(reply)) expect(reply, f.path).toMatch(would);
+    }
   });
 
   it('every language has the same lessons with practice', () => {

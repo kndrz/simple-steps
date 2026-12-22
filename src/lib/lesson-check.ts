@@ -926,7 +926,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkOneWarning(lesson, add);
   const places = ctx.positionWords?.(lang);
   if (places) checkPositions(lesson, practice, places, add);
-  if (practice) checkPractice(lesson, practice, { media, text, add, goesOut, read: ctx.read, budget });
+  if (practice) checkPractice(lesson, practice, { media, text, add, goesOut, read: ctx.read, budget, go: ctx.openWords?.(lang)?.go });
   // Every lesson ends with a few questions (decision 010): retrieval practice is what makes it stay.
   if (!practice?.check?.length) {
     add(
@@ -1023,6 +1023,21 @@ function checkRecipe(lesson: Lesson, add: Add, tryStep?: number) {
     );
   }
   if (lesson.draft || lesson.steps.length === 0) return;
+  // No Try it, but the step one would stand on is done in another app: the learner does it there for
+  // the first time, with nothing to practise it on (the step a Try it may take, as above).
+  if (!tryStep) {
+    const dos = lesson.steps.flatMap((s, i) => (s.kind === 'do' ? [i + 1] : []));
+    const room = lesson.recipe && TASK_PER_STEP.includes(lesson.recipe) ? dos : dos.slice(0, 1);
+    const elsewhere = room.find((n) => lesson.steps[n - 1]!.away === true);
+    if (elsewhere) {
+      add(
+        'warning',
+        'practice',
+        `step ${elsewhere}`,
+        `step ${elsewhere} is done in another app (away: true) and the lesson has no Try it: practise it first on a look-alike screen (browser, search, app-store, phone-home, settings or messages), or say in practice.yaml's first lines why none fits (docs/LESSONS.md#try-it-and-check-yourself)`,
+      );
+    }
+  }
   const count: Record<StepKind, number> = { do: 0, read: 0, spot: 0 };
   for (const step of lesson.steps) count[step.kind]++;
   if (count.do === 0 && lesson.recipe !== 'understand') {
@@ -1639,6 +1654,8 @@ interface Checks {
   read(publicPath: string): string | undefined;
   /** The letters a step of this language shows in sight (rule text-budget), when the language sets it. */
   budget?: TextBudget;
+  /** Words that send the learner to a place, "open" (meta.goWords): opening a screen is no skipped press. */
+  go?: string[];
   add: Add;
 }
 
@@ -1651,7 +1668,7 @@ export const CHECK_QUESTIONS = { min: 2, max: 3 };
  * it, the words are as plain as the lesson's (and hold no links: a practice screen never leads
  * anywhere), and the pictures of the questions follow the rules of step pictures.
  */
-function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOut, read, budget, add }: Checks) {
+function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOut, read, budget, go, add }: Checks) {
   const t = practice.try;
   if (t) {
     const host = lesson.steps[t.step - 1];
@@ -1717,7 +1734,7 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
     }
     plain('practice › try › done', t.done.text, 'block');
     goesOut('practice › try › done', t.done.text);
-    if (host?.kind === 'do') checkPracticeLabels(t, lesson, add);
+    if (host?.kind === 'do') checkPracticeLabels(t, lesson, add, go ?? []);
     // The end hands over to the real task: "Now do it for real: in your own browser, type **chatgpt.com**."
     const targets = webAddresses(host?.text);
     const named = webAddresses(t.done.text);
@@ -1726,7 +1743,7 @@ function checkPractice(lesson: Lesson, practice: Practice, { media, text, goesOu
         'error',
         'practice',
         'practice › try › done',
-        `the end text hands over to the real task, so it names where to go: ${targets.map((a) => `**${a}**`).join(' or ')} (docs/LESSONS.md#try-it)`,
+        `the end text hands over to the real task, so it names where to go: ${targets.map((a) => `**${a}**`).join(' or ')} (docs/LESSONS.md#try-it-and-check-yourself)`,
       );
     }
   }
@@ -1826,8 +1843,10 @@ function checkOwn(own: string, { text, goesOut, budget, add }: Pick<Checks, 'tex
  * Checked where it matters: the name of the part a task presses, bold in its ask; every bold name
  * of the end text (it hands over to the real step); and a key a later step teaches (**Add to
  * Chrome**, after reading the reviews), which the practice must not press ahead of its step.
+ * A bold name is the step's whole name: **vertėjas** where the step says **Google vertėjas** is
+ * another search; and the tasks press the parts in the order the step's text names them.
  */
-function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, add: Add) {
+function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, add: Add, go: string[]) {
   const steps = lesson.steps;
   if (!steps[t.step - 1]) return;
   // A how-to practises its one task from start to end, so the steps after it are its words too;
@@ -1836,19 +1855,46 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
   const texts = (list: Lesson['steps']) => list.flatMap((s) => (s.kind === 'do' ? [s.text ?? '', s.tip ?? ''] : []));
   const words = texts(own).join('\n');
   const later = new Set(boldNames(texts(steps.slice(t.step - 1 + own.length))));
-  /** What a screen calls its rows and links, by id: the names a task presses. */
+  /** What a screen calls the parts a task presses, by id: rows, links, apps, the copy and paste words. */
   const namesOf = (screen: NonNullable<Practice['try']>) => {
     const names = new Map<string, string>();
     if (screen.screen === 'settings') for (const r of screen.words.pages.flatMap((p) => p.rows)) names.set(r.id, r.name);
     if (screen.screen === 'browser') for (const l of screen.words.pages.flatMap((p) => p.links)) names.set(l.id, l.text);
+    if (screen.screen === 'app-store' || screen.screen === 'phone-home') for (const a of screen.words.apps) names.set(a.id, a.name);
+    if (screen.screen === 'messages') {
+      if (screen.words.copy) names.set('copy', screen.words.copy);
+      if (screen.words.paste) names.set('paste', screen.words.paste);
+    }
     return names;
   };
+  /** The step's own names in bold, by their lower-case form. */
+  const stepBolds = new Map(boldNames(texts(own)).map((b) => [b.toLowerCase(), b]));
+  /** `part` stands in `whole` as whole words. */
+  const within = (whole: string, part: string) =>
+    new RegExp(`(?<![\\p{L}\\p{N}])${part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(whole);
+  /**
+   * A bold name that is a piece of one of the step's bold names, or holds one, without being it:
+   * **vertėjas** for the step's **Google vertėjas**. A web address is left out: the practice types
+   * **chatgpt.com**, the step's key says **Open chatgpt.com**.
+   */
+  const partOf = (name: string) => {
+    const key = name.toLowerCase();
+    if (stepBolds.has(key) || webAddresses(name).length || !/\p{L}/u.test(key)) return undefined;
+    return [...stepBolds].find(([k]) => /\p{L}/u.test(k) && (within(k, key) || within(key, k)))?.[1];
+  };
+  const notWhole = (where: string, name: string, theirs: string) =>
+    add(
+      'error',
+      'practice',
+      where,
+      `**${name}** is not what step ${t.step} names, **${theirs}**: the practice names it as the step does, word for word (docs/LESSONS.md#try-it-and-check-yourself)`,
+    );
   const odd = (where: string, name: string) =>
     add(
       'error',
       'practice',
       where,
-      `**${name}** is not in the words of step ${t.step}${own.length > 1 ? ' or the steps after it' : ''}: the practice names what the step names, in the step's own words (docs/LESSONS.md#try-it)`,
+      `**${name}** is not in the words of step ${t.step}${own.length > 1 ? ' or the steps after it' : ''}: the practice names what the step names, in the step's own words (docs/LESSONS.md#try-it-and-check-yourself)`,
     );
   // Each task, and its variant on its own screen (the names of the variant's words).
   const asks = t.tasks.flatMap((task, i) => {
@@ -1860,6 +1906,10 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
     ];
   });
   for (const { task, at, names } of asks) {
+    for (const bold of boldNames([task.ask])) {
+      const theirs = partOf(bold);
+      if (theirs) notWhole(at, bold, theirs);
+    }
     if (task.do !== 'tap') continue;
     const pressed = [task.target].flat().map((id) => names.get(id));
     for (const bold of boldNames([task.ask])) {
@@ -1870,12 +1920,100 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
           'error',
           'practice',
           at,
-          `**${bold}** belongs to a later step, not to step ${t.step}: the practice does what its own step does, in its order (docs/LESSONS.md#try-it)`,
+          `**${bold}** belongs to a later step, not to step ${t.step}: the practice does what its own step does, in its order (docs/LESSONS.md#try-it-and-check-yourself)`,
         );
       }
     }
   }
-  for (const name of boldNames([t.done.text])) if (!words.includes(name)) odd('practice › try › done', name);
+  for (const name of boldNames([t.done.text])) {
+    const theirs = partOf(name);
+    if (theirs) notWhole('practice › try › done', name, theirs);
+    else if (!words.includes(name)) odd('practice › try › done', name);
+  }
+  // The same order as the step: a part a task presses, found by its name in the step's text (not
+  // the tip: other cases, in their own order), comes after the parts the tasks before it pressed.
+  const said = own
+    .map((s) => (s.kind === 'do' ? s.text : ''))
+    .join('\n')
+    .toLowerCase();
+  const names = namesOf(t);
+  let before: { at: number; name: string } | undefined;
+  for (const [i, task] of t.tasks.entries()) {
+    if (task.do !== 'tap') continue;
+    const found = [task.target]
+      .flat()
+      .map((id) => names.get(id))
+      .filter((name): name is string => Boolean(name))
+      .map((name) => ({ name, at: said.indexOf(name.toLowerCase()) }))
+      .find((x) => x.at >= 0);
+    if (!found) continue;
+    if (before && found.at < before.at) {
+      add(
+        'error',
+        'practice',
+        `practice › try › task ${i + 1} › ask`,
+        `the practice presses **${found.name}** after **${before.name}**, but step ${t.step} names **${found.name}** first: the tasks follow the step's order (docs/LESSONS.md#try-it-and-check-yourself)`,
+      );
+      continue;
+    }
+    before = found;
+  }
+  checkSkippedPresses(t, { said, names, go }, add);
+}
+
+/**
+ * The practice skips no press its step names. Two ways a press goes missing while the order still
+ * holds: the screen starts on a page the step's own sentence presses its way into (lesson 19 began
+ * on the menu behind your name, the step says "Press your name, then **Settings**"; "Open the
+ * settings and press **Display**" opens that page, meta.goWords), or a row the
+ * step names in bold between two presses is on the screen, but no task presses it.
+ */
+function checkSkippedPresses(
+  t: NonNullable<Practice['try']>,
+  { said, names, go }: { said: string; names: Map<string, string>; go: string[] },
+  add: Add,
+) {
+  /** Where `name` first stands in the step's text as whole words, or -1. */
+  const at = (name: string) => {
+    if (!/\p{L}/u.test(name)) return -1;
+    const m = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(name.toLowerCase())}(?![\\p{L}\\p{N}])`, 'u').exec(said);
+    return m ? m.index : -1;
+  };
+  const pressedIds = new Set(t.tasks.flatMap((task) => (task.do === 'tap' ? [task.target].flat() : [])));
+  const pressedNames = new Set([...pressedIds].map((id) => names.get(id)?.toLowerCase()).filter(Boolean));
+  const spots = [...pressedIds]
+    .map((id) => names.get(id))
+    .filter((name): name is string => Boolean(name))
+    .map((name) => ({ name, at: at(name) }))
+    .filter((x) => x.at >= 0)
+    .sort((a, b) => a.at - b.at);
+  const first = spots[0];
+  const last = spots.at(-1);
+  if (!first || !last) return;
+  const skipped = (where: string, name: string, next: string) =>
+    add(
+      'error',
+      'practice',
+      where,
+      `step ${t.step} presses **${name}** before **${next}**, but no task of the practice presses it: the practice does every press of its step (docs/LESSONS.md#try-it-and-check-yourself)`,
+    );
+  // The page the screen starts on, entered by a press the same sentence names before the first one.
+  const start = t.screen === 'settings' ? t.words.pages[0]?.title : undefined;
+  if (start && !pressedNames.has(start.toLowerCase())) {
+    const p = at(start);
+    const sentence = Math.max(said.lastIndexOf('\n', first.at), ...['. ', '! ', '? ', ': '].map((end) => said.lastIndexOf(end, first.at)));
+    const opens = go.some((word) => wordPattern(word).test(said.slice(sentence + 1, p)));
+    if (p >= 0 && p < first.at && p > sentence && !opens) skipped('practice › try › task 1 › ask', start, first.name);
+  }
+  // A row on the screen the step names in bold between two presses, not pressed (a word of its prose,
+  // "No account?", is no press).
+  for (const name of new Set(names.values())) {
+    if (pressedNames.has(name.toLowerCase())) continue;
+    const p = said.indexOf(`**${name.toLowerCase()}**`);
+    if (p <= first.at || p >= last.at) continue;
+    const next = spots.find((x) => x.at > p);
+    if (next) skipped('practice › try', name, next.name);
+  }
 }
 
 /** Every word written on a look-alike screen, with where it is. */

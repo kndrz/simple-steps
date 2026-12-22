@@ -1,5 +1,44 @@
-# "Check yourself" for lesson 12 (docs/LESSONS.md, "Try it and Check yourself").
-# Translating: translate the words; keep the order of the answers, right: and the picture files.
+# "Try it" and "Check yourself" for lesson 12 (docs/LESSONS.md, "Try it and Check yourself").
+# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:), the order of
+# the answers, right: and the picture files. The sender, the message and the address are made up
+# (keep .example). copy: is the word your language's phones show when you hold a finger on a
+# message. hold: true asks a finger to stay on the part; a mouse click is enough.
+try:
+  step: 2
+  screen: messages
+  words:
+    title: Parcel service
+    placeholder: Message
+    messages:
+      - id: message
+        text: Your parcel is waiting. Pay a fee today, or it goes back.
+      - id: link
+        text: parcel-pay.example
+    copy: Copy
+  tasks:
+    - do: tap
+      hold: true
+      target: message
+      show: chat
+      ask: Hold your finger on the text, not the link, until a menu appears.
+      wrong:
+        link: 'That is the link: leave it. Hold your finger on the text above it.'
+      feedback:
+        right: The text is selected, and a menu appeared.
+        again: The text is the message with words. The address under it is the link.
+        hint: Hold your finger on the message that starts with Your parcel.
+    - do: tap
+      target: copy
+      show: menu
+      ask: Choose **Copy**.
+      feedback:
+        right: That is Copy. This is only practice, so nothing was copied.
+        again: Copy is in the menu under the message.
+        hint: Press the line with the word Copy and two small sheets.
+  done:
+    text: 'Now do it for real, on the device with the message: hold your finger on its text, not the link. Then choose **Copy**.'
+    show: chat
+
 check:
   - question: A text message says your bank account is blocked. It asks you to press a link today. What do you do first?
     image:

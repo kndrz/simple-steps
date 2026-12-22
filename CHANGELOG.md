@@ -8,6 +8,38 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **Try it on lessons 10 and 12: copy the message first.** Both start by copying a message on
+  the phone, which the messages look-alike already draws (lesson 25), so they no longer wait for a
+  mock AI chat. Lesson 10 (reply to a client), step 1: hold a finger on the client's message, then
+  **Copy**. Lesson 12 (is it a scam?), step 2: hold a finger on the text, not the link (a second
+  bubble with a made-up `.example` address says "leave it"), then **Copy**. Forks: translate the two
+  `try:` blocks (or delete them: the steps work without), then run `npm run i18n:status`.
+  `lessons:check` now warns about a lesson without a Try it whose step one could take is done in
+  another app (`away: true`), as these two were: practise it on a look-alike or say why none fits.
+- **Try it, lessons 23 and 24: "sent" no longer says Ana got it.** The note under every practice
+  says nothing leaves the page, so the reply now says "In a real chat, Ana would see your answer
+  now" (a unit test reads every reply in en and lt).
+- **Try it, lesson 24 (take a photo): the end says what comes next, not "the same".** The practice
+  takes the photo with the camera key inside a chat; the steps after it use the phone's camera, then
+  a chat. The end now says "Next, for real on your own phone: first the camera, then a chat."
+- **Try it, lesson 19 (Copilot): it starts with your name, as step 6 does.** The practice opens on
+  the side menu and asks to press your name first, then Settings and Personalization, like lessons
+  16 and 18; before, it opened on the menu behind your name and skipped that press.
+- **Try it: a bold name is the step's whole name, in the step's order.** `lessons:check` now fails a
+  practice that names in bold a piece of what its step names (lesson 20 in Lithuanian typed
+  **vertėjas** where the step searches **Google vertėjas**; it now types that), and one whose tasks
+  press the parts in another order than the step's text names them. A web address stays exempt:
+  the practice types **chatgpt.com**, the step's key says **Open chatgpt.com**.
+- **Try it skips no press of its step.** `lessons:check` now also fails a practice that starts on a
+  page its step presses its way into (lesson 19 started on the menu behind your name, the step says
+  "Press your name, then **Settings**"), or leaves out a row the step names in bold between two
+  presses. Lessons 10 and 12 no longer say "Copied" (the practice copies nothing: it says so);
+  lesson 17 practises the phone's **History**, and its end names the computer's **Gemini History**
+  too; lesson 24's first step no longer says the next steps do the same (they use the camera app,
+  then a chat).
+- **"Got it" on a Try it step leaves the focus on the practice's task.** It went to the first part
+  of the screen: on a small phone (lesson 10, 320 px) that part stood scrolled out of the cut chat,
+  so the chat scrolled to it and cut off the message to press.
 - **A Practise page and a quick look back (decision 010).** `/practice/` lists every lesson with a
   Try it or questions, level by level in the walking order: its name, "Try it" (the step that holds
   it) and "Check yourself". Static, in the sitemap, linked from the row on top of the lists and from

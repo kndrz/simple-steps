@@ -1,5 +1,44 @@
-# „Pasitikrinkite“ 10 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
-# Verčiant: verskite žodžius; palikite atsakymų tvarką, right: ir paveikslėlių failus.
+# „Išbandykite“ ir „Pasitikrinkite“ 10 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
+# Verčiant: verskite žodžius, palikite id (id:, target:, show:, screen:, step:), atsakymų tvarką,
+# right: ir paveikslėlių failus. Kliento vardas ir darbas išgalvoti. copy: – žodis, kurį jūsų kalba
+# rodo telefonas, palaikius pirštą ant žinutės. hold: true prašo palaikyti pirštą; pelei užtenka spustelėti.
+try:
+  step: 1
+  screen: messages
+  words:
+    title: Marius
+    placeholder: Žinutė
+    messages:
+      - id: mine
+        mine: true
+        text: Viskas atlikta, šildymas veikia.
+      - id: client
+        text: Šildymas vėl neveikia. Atvažiuosite rytoj?
+    copy: Kopijuoti
+  tasks:
+    - do: tap
+      hold: true
+      target: client
+      show: chat
+      ask: Palaikykite pirštą ant kliento žinutės, kol atsiras meniu.
+      wrong:
+        mine: Tai jūsų žinutė. Palaikykite pirštą ant kliento žinutės kairėje.
+      feedback:
+        right: Žinutė pažymėta, atsivėrė meniu.
+        again: Kliento žinutė yra kairėje.
+        hint: Palaikykite pirštą ant žinutės, kuri prasideda žodžiais Šildymas vėl neveikia.
+    - do: tap
+      target: copy
+      show: menu
+      ask: Pasirinkite **Kopijuoti**.
+      feedback:
+        right: Tai Kopijuoti. Čia tik bandymas, todėl nieko nenukopijuota.
+        again: Kopijuoti yra meniu po žinute.
+        hint: Paspauskite eilutę su žodžiu Kopijuoti ir dviem lapeliais.
+  done:
+    text: 'Dabar tikrai: palaikykite pirštą ant savo kliento žinutės ir pasirinkite **Kopijuoti**.'
+    show: chat
+
 check:
   - question: Klientas atsiuntė ilgą, piktą žinutę. Ką duodate DI?
     image:

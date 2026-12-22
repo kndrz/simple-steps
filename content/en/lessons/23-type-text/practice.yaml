@@ -44,7 +44,7 @@ try:
       target: send
       ask: Send the message. Press the round arrow next to the box.
       feedback:
-        right: Sent. Ana can see your answer.
+        right: Sent. In a real chat, Ana would see your answer now.
         again: The send key is the dark circle with an arrow, next to the box.
         hint: Press the dark circle to the right of the box.
   done:

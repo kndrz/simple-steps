@@ -1,7 +1,8 @@
 # "Try it" for lesson 17 (docs/LESSONS.md, "Try it"): step 6, AI training on your chats.
 # Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The rows the
-# step names (Settings, Gemini History, Chat content…, Turn off) use the same words as step 6. The
-# other rows look like real ones, but nobody checked their exact labels.
+# step names (Settings, History, Chat content…, Turn off) use the same words as step 6: the practice
+# is the phone, where the line is History. The other rows look like real ones, but nobody checked
+# their exact labels.
 try:
   step: 6
   screen: settings
@@ -24,7 +25,7 @@ try:
         title: Settings
         rows:
           - id: history
-            name: Gemini History
+            name: History
             icon: clock
           - id: saved-info
             name: Saved info
@@ -36,7 +37,7 @@ try:
             name: Help
             icon: book-open
       - id: history-page
-        title: Gemini History
+        title: History
         rows:
           - id: chat-content
             name: Chat content including text & uploads
@@ -61,12 +62,12 @@ try:
     - do: tap
       target: history
       show: settings-menu
-      ask: Press **Gemini History**.
+      ask: Press **History**.
       wrong:
-        saved-info: This is what you asked it to remember about you. **Gemini History** controls the training.
+        saved-info: This is what you asked it to remember about you. **History** controls the training.
       feedback:
-        right: Gemini History opens.
-        again: Look for the line with a clock, **Gemini History**.
+        right: History opens.
+        again: Look for the line with a clock, **History**.
         hint: It is the first line, with a clock.
     - do: tap
       target: chat-content
@@ -86,7 +87,7 @@ try:
         again: Press the key **Turn off**, under the line with the empty box.
         hint: It is the first of the two keys, **Turn off**.
   done:
-    text: 'Training is off in the practice. Now do it for real in the Gemini tab: press **Settings**, **Gemini History**. Remove the tick and press **Turn off**.'
+    text: 'Training is off in the practice. Now do it for real in the Gemini tab: press **Settings**, **History**. On a computer that line is called **Gemini History**. Remove the tick and press **Turn off**.'
 
 # "Check yourself" (docs/LESSONS.md, "Try it and Check yourself"). Translating: keep the order of the
 # answers, right: and the pictures; bold names are the steps' own words.
