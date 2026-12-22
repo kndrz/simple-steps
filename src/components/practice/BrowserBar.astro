@@ -8,6 +8,7 @@
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import EllipsisVertical from '@lucide/astro/icons/ellipsis-vertical';
 import RotateCw from '@lucide/astro/icons/rotate-cw';
+import { addressPieces } from '../../lib/address-breaks';
 import type { makeT } from '../../lib/i18n';
 
 interface Props {
@@ -20,6 +21,8 @@ interface Props {
 }
 const { t, parts, address, labelLang } = Astro.props;
 const can = (part: string) => parts.includes(part);
+// The address may wrap after a dot or a slash (practice.css, .try-address): a <wbr> between the pieces.
+const pieces = addressPieces(address);
 ---
 <div class="try-bar">
   {
@@ -35,12 +38,12 @@ const can = (part: string) => parts.includes(part);
     can('address') ? (
       <button type="button" class="try-part try-field try-address" data-part="address">
         <span class="visually-hidden" lang={labelLang}>{t('practice.parts.address')}: </span>
-        <span class="try-mirror" data-mirror="address" data-address-bar>{address}</span><span class="try-caret" aria-hidden="true" />
+        <span class="try-mirror" data-mirror="address" data-address-bar>{pieces.map((piece, i) => (i ? [<wbr />, piece] : piece))}</span><span class="try-caret" aria-hidden="true" />
       </button>
     ) : (
       <span class="try-field try-address">
         <span class="visually-hidden" lang={labelLang}>{t('practice.parts.address')}: </span>
-        <span class="try-mirror" data-address-bar>{address}</span>
+        <span class="try-mirror" data-address-bar>{pieces.map((piece, i) => (i ? [<wbr />, piece] : piece))}</span>
       </span>
     )
   }

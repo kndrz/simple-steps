@@ -167,13 +167,12 @@
 .is-typing .try-caret {
   display: inline-block;
 }
-/* The address on one line, as a browser shows it: one too long even for a row of its own ends
-   in "…". While the learner types it wraps, so the end of what they typed stays in sight. */
-.try-address:not(.is-typing) .try-mirror {
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+/* The whole address, always (look round 3 review: "account…" at 320px with the text twice as big,
+   ".com" lost at 441px): on one line when it fits, else it wraps after a dot or a slash (the <wbr>
+   of BrowserBar.astro and try-it.ts), a part longer than its line anywhere. */
+.try-address {
+  overflow-wrap: anywhere;
+  border-radius: 1.3rem; /* a pill on one line (half its 2.6rem), a rounded box on two */
 }
 
 /* ---- browser, search: the bar at the top of the window ---- */
@@ -190,16 +189,85 @@
     display: none;
   }
 }
-/* Narrower still (a phone, or text twice as big): the keys on one row, the address under them,
-   so an address like "accounts.google.com" shows whole (look round 3: under 400px it took two
-   lines beside the keys). */
-@container (max-width: 20rem) {
+/* Narrower still (a small phone, or text twice as big): the keys on one row, the address under
+   them. Not wider (look round 3 review): a row of its own made the bar 127px tall at 412px and
+   pushed the part to press under Back / Next; beside the keys a long address takes two lines. */
+@container (max-width: 16rem) {
   .try-bar {
     flex-wrap: wrap;
   }
   .try-bar .try-field {
     order: 1;
     flex-basis: 100%;
+  }
+}
+/* Text twice as big on a phone (look round 4): the drawn screen is under 12rem wide (240px at the
+   default size, so on no phone then), and its words broke inside ("Nauj|as" in a settings row). The
+   frame gives the words its room: a thin edge and narrow margins, a title a little smaller and the
+   settings title on a row of its own under Back, a row without its drawn icon (its name says it),
+   a smaller arrow, a switch under its name. A word still breaks inside where it is longer than the
+   room it has. */
+@container (max-width: 12rem) {
+  .try-screen :is(.try-window, .try-phone) {
+    border-width: 0.2rem;
+    border-radius: 1rem;
+  }
+  .try-screen .try-phone {
+    padding-inline: var(--s-1);
+  }
+  .try-screen .try-settings-head {
+    flex-wrap: wrap;
+  }
+  .try-screen .try-settings-head .try-page-title {
+    flex-basis: 100%;
+    padding-inline: var(--s-1);
+  }
+  .try-screen .try-row {
+    gap: 0.25em;
+    padding-inline: var(--s-1);
+  }
+  .try-screen .try-row-icon {
+    display: none;
+  }
+  .try-screen .try-row > .icon {
+    width: 0.9em;
+    height: 0.9em;
+  }
+  .try-screen .try-camera {
+    margin-inline: calc(-1 * var(--s-1));
+  }
+  .try-screen :is(.try-store-name, .try-page-title) {
+    font-size: 1.1em;
+  }
+  .try-screen .try-store-name {
+    padding-inline: var(--s-1);
+  }
+  .try-screen :is(.try-searchbar, .try-results) {
+    padding-inline: 0;
+  }
+  .try-screen .try-page {
+    padding: var(--s-2) var(--s-1);
+  }
+  .try-screen .try-result {
+    padding-inline: var(--s-1);
+  }
+  .try-screen .try-field {
+    padding-inline: 0.5rem;
+  }
+  /* A switch or a tick box goes under its row's name, at the end. */
+  .try-screen .try-row:has(> .try-switch, > .try-tick) {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .try-screen .try-row:has(> .try-switch, > .try-tick) > .try-row-name {
+    flex-basis: 100%;
+  }
+  .try-screen .try-pill {
+    padding-inline: 0.6rem;
+  }
+  .try-screen .try-bubble {
+    max-width: 100%;
+    padding-inline: 0.5rem;
   }
 }
 .try-page {
@@ -416,6 +484,33 @@
 .try-row-more {
   flex: none;
   color: var(--ink-soft);
+}
+/* A tick box drawn like an app's own (look round 4: it was a thin grey icon, not a box): a square
+   with a firm edge, filled with the look-alike's "on" colour and a white tick when ticked, as the
+   switch beside it. The icon gives only the tick; the box is drawn here. */
+.try-tick {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0.15rem solid var(--ink-soft);
+  border-radius: 0.3rem;
+  color: var(--on-done);
+}
+.try-tick > span {
+  display: contents;
+}
+.try-tick .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke-width: 3;
+}
+.try-tick .icon rect {
+  display: none;
+}
+[data-switch='true'] .try-tick {
+  border-color: var(--done);
+  background: var(--done);
 }
 .try-switch {
   position: relative;

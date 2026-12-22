@@ -8,6 +8,7 @@
  */
 import BrowserBar from './BrowserBar.astro';
 import SearchBox from './SearchBox.astro';
+import { addressPieces } from '../../lib/address-breaks';
 import type { makeT } from '../../lib/i18n';
 import type { TryIt } from '../../lib/practice';
 
@@ -40,7 +41,8 @@ const address = w(words.address);
           <li>
             <button type="button" class:list={['try-part', 'try-result', { 'is-ad': r.ad }]} data-part={r.id}>
               {r.ad && <span class="try-ad">{w(r.ad)}</span>}
-              <span class="try-result-address">{w(r.address)}</span>
+              {/* A narrow screen breaks a result's address after a dot or a slash, never inside a word. */}
+              <span class="try-result-address">{addressPieces(w(r.address)).map((piece, i) => (i ? [<wbr />, piece] : piece))}</span>
               <span class="try-result-title">{w(r.title)}</span>
               {r.line && <span class="try-result-line">{w(r.line)}</span>}
             </button>

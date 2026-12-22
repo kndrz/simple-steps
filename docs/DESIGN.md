@@ -155,7 +155,14 @@ idea with nothing to press is the only exception.
   no taller than 80px), the home key 92px, menu and footer links 60px, the player's two top keys
   56px (48px on a phone), any link in a list at least 48px. Tests fail below 48px.
 - A key's sides are 1.4rem, never more than 8% of the screen: with the text twice as big on a 320px
-  phone wider sides left a key's words 80px and broke "Tęsti" in two.
+  phone wider sides left a key's words 80px and broke "Tęsti" in two. On "Save my progress" a
+  key's icon stands above its words when a step's room is under 10rem (a 320px phone, text twice
+  as big: "Tikrint" and "i" were on two lines; `tests/e2e-sync/a11y.spec.ts`).
+- A key's words break between words, never inside one (round 4). In a column under 12rem (text
+  twice as big on a phone) a key is a block of text with its icon in its first line, so its words
+  wrap as a sentence does (beside an icon in a row, "Praleis" and "ti" stood on two lines); an
+  address in a key or a copy key breaks after a dot, a slash or the @. Only a word longer than the
+  key's line may break (`tests/e2e/a11y.spec.ts`).
 - Space scale `--s-1..8` (5 to 90px). Related things sit close, groups are far apart.
 
 ## Motion
@@ -226,10 +233,15 @@ word next to them is the name.
   words' column starts with the lesson's name and "Step 3 of 8" (`tests/e2e/look.spec.ts`). The
   laptop layout follows the step's room in rem (45.6rem, a container query), not the screen's width:
   with the text twice as big a laptop shows the step in one column as a tablet does, the top keys in
-  one row (round 3).
+  one row (round 3). Back / Next make room only for what stands under them: on a laptop they are
+  under the words' column, and Try it's screen beside them stays right under its task (round 4: 60px
+  of empty room was kept for them). With the text twice as big, when the Open key or the come-back
+  card's keys would wait under Back / Next, the step's head gets compact (`is-snug`: no "Step 3 of
+  8", smaller stones and title) so they stay on the first screen (`tests/e2e/refit.spec.ts`).
 - Lesson name, "Step 3 of 8" with the stones under it (one row: fourteen stones fit at 360px), the
   step title, then the picture or video, the text, the warning, the "Help" fold and the "I did it"
-  tick. On a step with a
+  tick. The warning comes right after the text, before "Explain it simply": on a laptop its label
+  is on the first screen (round 4: at 1366 × 768 Back / Next ran through it). On a step with a
   Try it screen the screen takes the picture's place, right under the title, and the step's own
   picture (if any) follows the text: on a phone the thing to act on is on the first screen.
 - **One action on top, the rest in one fold** (council 2026-12-18, [decision 008](decisions/DECISIONS.md#008-less-reading-a-clear-win)).
@@ -371,7 +383,9 @@ word next to them is the name.
   the picture takes its room back and the focus goes to it. Never in lesson 0; hidden without
   JavaScript (`tests/e2e/come-back.spec.ts`). Tight on every screen (round 3: 196 to 230px on a
   laptop, 160px now beside a picture); where the step's head runs across the page (no picture, a
-  Try it step) on a laptop its keys stand right of its words, one band about 95px tall.
+  Try it step) on a laptop its keys stand right of its words, one band about 95px tall. Its keys are
+  64px like any key on a laptop, 56px in the phone's one column (like a small key, so the picture
+  keeps its room on the first screen).
 - "Stuck?" opens a sheet over the step: send this step to a helper (the device's own share sheet,
   or the link is copied), print the whole lesson, go back to the step. Without JavaScript it is a
   plain section at the end of the page.
@@ -393,7 +407,10 @@ word next to them is the name.
   the keys' top edge (with the text twice as big a 1280 × 800 laptop may show the Open key only
   after scrolling) (`src/scripts/fit.ts`; `tests/e2e/fold.spec.ts` at 320 × 568, 768 × 1024 and
   1280 × 800, `tests/e2e/a11y.spec.ts` with the text twice as big). The step fits itself again when
-  the text size changes while it is open.
+  the text size changes while it is open, and when the window changes: at once for a new width or
+  60px of height, and after a smaller change of height once it settles with the page at its top (a
+  phone's sliding address bar comes with a scrolled page, so nothing moves under the finger;
+  `tests/e2e/refit.spec.ts`).
 
 - The stones show what the learner did, not where they are: a tick only on a step they ticked, a
   full grey stone on one they read or skipped, an empty one on a step they never opened (lesson 0
@@ -406,9 +423,10 @@ the skills the lesson teaches (`teaches:`, `content/<lang>/skills.yaml`, each a 
 after a small green tick. Right under it the one amber key to the next lesson, still on a 390 px
 phone's first screen, with what that lesson is about (the line of its card) and its minutes and
 steps close under it, so going on costs nothing to decide; then one plain sentence and "Print my
-progress card" as a plain key, and the two ways back, each with its icon. On a laptop (from 992px)
-the result stands left and what comes next right beside it behind a thin line, like a lesson's
-first page, so no half of the screen stands empty (`tests/e2e/look.spec.ts`). A result
+progress card" as a plain key, and the two ways back, each with its icon. On a laptop (a 45.6rem
+room: 992px at the usual text size, one column with the text twice as big, round 4) the result
+stands left and what comes next right beside it behind a thin line, like a lesson's first page, so
+no half of the screen stands empty (`tests/e2e/look.spec.ts`). A result
 to keep, never a score, a streak, points, a badge or a percentage, and no "You did X" line after
 each step (it reads as praise; the tick, the stones and "Good." are the step's answer)
 (`tests/e2e/lesson-end.spec.ts`). No confetti, no sound. All of that only when the lesson is
@@ -668,9 +686,20 @@ drawn like the app they stand for (thin outlines, pill-shaped fields, underlined
 titles, an ad marked by its own word), not like our keys: no bottom edge, no amber. That is the
 one place where a pressable thing does not look like our key, because it is a picture of another
 app that the learner may press; every part is still a real button with a name and at least 48px.
-The drawn browser's address bar takes a row of its own when the drawn screen is narrower than 20rem
-(400px), so an address like accounts.google.com shows whole on one line; one too long even for
-that row ends in "…", as in a browser (round 3: it broke in two at 390px; `tests/e2e/look.spec.ts`).
+The drawn browser's address bar always shows the whole address: on one line when it fits, else it
+wraps after a dot or a slash (`accounts.` / `google.com`), never inside a piece that fits a line and
+never cut to "…"; a pill on one line, a rounded box on two. It stays beside the browser's keys down
+to a 16rem frame (a row of its own made the bar 127px tall at 412px and pushed the part to press
+under Back / Next; outside review of round 3), so at 412 × 839 what the first task asks to press is
+on the first screen (`tests/e2e/look.spec.ts`).
+A drawn tick box is a 24px square with a firm edge, filled with the switch's "on" colour and a white
+tick when ticked; a key of its own under a setting ("Turn off", "Delete") is outlined, as the apps
+draw it, never filled like our keys (round 4). With the text twice as big on a phone (the screen
+under 12rem) the drawn screen gives its words the room: a thin frame and narrow margins, titles a
+little smaller, the settings title on a row of its own under Back, a row without its drawn icon (its
+name says it), a switch under its name, a result's address broken after a dot or a slash. A word
+breaks inside only where it is longer than most of the line (about 300 words broke at 320 to 412px,
+10 now; `tests/e2e/look.spec.ts`).
 Under the screen: the answer (green with a tick for right, grey for "not there yet", blue with a
 lightbulb for the hint), our own field with an **Enter** key for typing, two to four answer keys
 for a choice, and the plain key **Show me a hint**, which also rings the part with the marker
@@ -694,7 +723,8 @@ account** and lesson 4's answers were under the keys; `src/scripts/try-it.ts`, a
 `tests/e2e/fold.spec.ts` presses every task of every Try it, on five phones, in every language):
 - **A part of the screen**: when it would be under the keys, the screen shows its page scrolled
   down to it, as a phone does, under the browser's bar, with a dashed line at the top of the page
-  for "there is more above". On the first iPhone SE the bar goes too: the screen is a window around
+  for "there is more above". The line runs between two rows, never through one (round 4: half of
+  "New chat" peeked over it). On the first iPhone SE the bar goes too: the screen is a window around
   the part, as a picture is around its marks.
 - **The answers of a question** stand under the screen, after the answer to the task before. On a
   phone where they would be under the keys there, they move right under the question, above the
@@ -1233,6 +1263,57 @@ Decided in this round (taste calls, sources):
   the text scrolls): the picture stays in sight while the learner reads its steps.
 - A control Back / Next would cut waits whole under them (empty room above it on the first
   screen) rather than being half shown: a key half under them is too small to press (WCAG 2.5.8).
+
+**Look-and-feel round 4 (2026-12-22):** the outside review of round 3 scored Try it 7, steps 8 and
+My progress 8.5. Its fixes were checked on the built site first: the practice target on the first
+phone screen held (every Try it, lt and en, 7 phones, 0 misses), but the fixes for the enlarged
+address, the come-back keys and the refit after a small height change had not reached `main`; they
+came back first. Then the same shots as round 3 (360, 768, 1280, 1366 × 768, light and dark, the
+text twice as big at 320, 768 and 1280, the first screen at 320 × 568 and 412 × 839, each window
+24 to 44px taller and lower) were scored the same way. Each fix has a check that fails on the build
+before it.
+
+| Page | Outside, round 3 | Before | After | What changed |
+|---|---|---|---|---|
+| Home | 9 | 8.5 | 9 | with the text twice as big on a phone, every word of the featured link broke in two: a key's words now break between words |
+| "Where do I start?" | 9 | 9 | 9 | nothing to fix |
+| A level's page, the lists, the start question | 9 | 9 | 9 | nothing to fix |
+| A lesson's first page | 9 | 9 | 9 | nothing to fix |
+| A step with the Open key | 8 | 8 | 9 | with the text twice as big on a laptop the Open key and a line of the way back stood under Back / Next: the step's head gives way (`is-snug`); "Atidaryt\|i", "Pagalb\|a" broke in keys; the warning came after "Explain it simply", under the keys at 1366 × 768 (03-passwords/5): now right after the step's words |
+| A step in the opened tab, the come-back card | 8 | 8 | 9 | round 3's fixes back (keys 64px, refit after a small height change); the come-back keys on the first screen with the text twice as big on a laptop |
+| Try it | 7 | 7 | 9 | on a laptop no empty band under the task and no part hidden beside Back / Next; with the text twice as big on a laptop the first target on the first screen (one column); a cut screen starts between two rows (28 pages had half a row over the dashed line); on a phone with the text twice as big the drawn screen gives its words the room (about 300 words broke inside, 10 now); a real tick box; "Turn off" outlined; the whole address in the drawn bar (round 3, back) |
+| Check yourself | 9 | 9 | 9 | nothing to fix |
+| End of a lesson | 9 | 8.5 | 9 | with the text twice as big at 1024px two columns 11rem wide broke "Pasitikrinkite" in its key: the columns follow the room in rem |
+| My progress, the card, saving with a code | 8.5 | 8 | 9 | "Spausdin\|ti" in its key; the save page's keys with the text twice as big (round 3, back) |
+| Stuck? sheet, footer | 9 | 9 | 9 | nothing to fix (an email address breaks after its @ or a dot) |
+| Legal pages | 9 | 9 | 9 | nothing to fix |
+| Not found | 9 | 9 | 9 | nothing to fix |
+
+<img src="review/look-r4-overview.webp" alt="Before with a grey frame, after with an amber one. A laptop step at 1366 by 768: before the warning is under Back and Next, after its red box with Atsargiai stands whole above them. A laptop Try it: before the phone starts 100 pixels under its task and runs off the screen, after it stands right under the task, whole. A settings practice at 360 pixels: before half of the first row peeks over the dashed line, after the line runs between two rows. The same practice with the text twice as big at 320 pixels: before the row names break letter by letter, Nauj as pokal bis, after each name is whole on its row. A step with the text twice as big on a laptop: before the Open key stands under Back and Next, after it is on the first screen with the way back under it." width="800">
+
+Per page group, before and after: [steps and keys](review/look-r4-steps.webp) (the warning, the
+Open key with the text twice as big on a laptop, keys whose words broke on home and at a lesson's end),
+[Try it](review/look-r4-try.webp) (the laptop band and hidden parts, the cut line, the drawn screen
+with the text twice as big, the tick box and "Turn off").
+
+Decided in this round (taste calls, sources):
+- A step's warning right after its words, before "Explain it simply": a warning goes with the
+  instruction it is about, read with it, not after the optional help
+  ([GOV.UK warning text](https://design-system.service.gov.uk/components/warning-text),
+  [DWP warning text](https://design-system.dwp.gov.uk/design-for/instruction/examples/warning-text)).
+  The note itself keeps its look; a step's long warning may go on under Back / Next as its text does.
+- Try it's tick box drawn as a box (an edge when empty, filled with a tick when ticked), as the
+  apps draw one ([Material checkbox](https://material.io/components/checkboxes)); "Turn off" and
+  "Delete" under a setting outlined, the medium-emphasis key of an app
+  ([Android buttons](https://developer.android.com/develop/ui/compose/components/button)), so they
+  never look like our own filled keys.
+- With the text twice as big on a phone the drawn screen stacks rather than shrinks its words: a
+  switch under its row's name, a row without its drawn icon, as apps stack side-by-side parts at the
+  largest text sizes ([Apple, Get started with Dynamic Type, WWDC24](https://developer.apple.com/videos/play/wwdc2024/10074/),
+  [Apple HIG Typography](https://developer.apple.com/design/human-interface-guidelines/typography)).
+  The words keep the size the reader chose.
+- With the text twice as big a step's head may drop "Step 3 of 8" and shrink its stones and title
+  so the one thing to press (the Open key) is on the first screen; the stones still say where you are.
 
 ## Library candidates (reusable patterns from this project)
 

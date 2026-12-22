@@ -8,7 +8,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
-import { guideStepWith, guideUrl } from './helpers';
+import { builtPages, guideStepWith, guideUrl } from './helpers';
 
 const LAPTOP = { width: 1280, height: 800 };
 const PHONE = { width: 360, height: 740 };
@@ -401,48 +401,131 @@ test('a step with the text twice as big on a laptop: one column, the top keys in
   expect(text.y, 'the words under the picture').toBeGreaterThanOrEqual(media.y + media.height - 1);
 });
 
-/**
- * Try it's drawn browser on a phone (look round 3; the outside review of round 2:
- * "accounts.google.com" took two lines at 390px): the longest address without a path stands on
- * one line, whole, as a browser shows it. Under 400px the address bar has a row of its own.
- */
-test('phone: the drawn address bar shows a whole address on one line (360 to 412px)', async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
-  let longest = { path: '', address: '' };
+/** Step pages with Try it's drawn browser: each address of their address bars (as built). */
+function drawnAddresses() {
+  const found: { path: string; address: string }[] = [];
   for (const file of readdirSync('dist', { recursive: true, encoding: 'utf8' })) {
     if (!/^(?:[^/]+\/)?lessons\/[^/]+\/\d+\/index\.html$/.test(file)) continue;
-    for (const match of readFileSync(`dist/${file}`, 'utf8').matchAll(/data-address-bar[^>]*>([^<]+)</g)) {
-      const address = match[1] ?? '';
-      if (!address.includes('/') && address.length > longest.address.length) longest = { path: file.replace(/index\.html$/, ''), address };
+    for (const match of readFileSync(`dist/${file}`, 'utf8').matchAll(/data-address-bar[^>]*>(.*?)<\/span>/g)) {
+      const address = (match[1] ?? '').replace(/<wbr\s*\/?>/g, '');
+      // An empty one fills with what the learner types.
+      if (address) found.push({ path: file.replace(/index\.html$/, ''), address });
     }
   }
-  test.skip(!longest.path, 'no drawn browser');
-  for (const size of [
-    { width: 360, height: 740 },
-    { width: 390, height: 844 },
-    { width: 412, height: 839 },
-  ]) {
-    await page.setViewportSize(size);
-    await page.goto(longest.path);
-    const bar = page.locator('[data-address-bar]').filter({ hasText: longest.address }).first();
-    await expect(bar).toBeVisible();
-    const { lines, whole } = await bar.evaluate((el) => {
-      const range = document.createRange();
-      range.selectNodeContents(el);
-      return {
-        lines: new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))).size,
-        whole: el.scrollWidth <= el.clientWidth + 1,
-      };
-    });
-    expect({ lines, whole }, `${longest.address} at ${size.width}px`).toEqual({ lines: 1, whole: true });
+  return found;
+}
+
+/**
+ * Try it's drawn browser (look round 3 and its outside review): the whole address always shows,
+ * never "account…" (320px, text twice as big) or without its ".com" (441px). One line when it fits,
+ * else it wraps after a dot or a slash, as a browser breaks it, never inside a piece that fits a line.
+ */
+test('Try it: the drawn address bar shows the whole address, wrapped only after a dot or a slash (320 to 1280px, text twice as big too)', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const all = drawnAddresses();
+  test.skip(!all.length, 'no drawn browser');
+  // One step per address and language (the longest first): lesson 1, the password and the recipe lessons.
+  const steps = [...new Map(all.map((a) => [`${a.path.split('lessons/')[0]}${a.address}`, a])).values()]
+    .sort((a, b) => b.address.length - a.address.length)
+    .slice(0, 8);
+  test.setTimeout(30_000 + steps.length * 8 * 4_000);
+  const wrong: string[] = [];
+  for (const [width, big] of [
+    [320, true],
+    [320, false],
+    [360, false],
+    [390, false],
+    [412, false],
+    [441, false],
+    [768, true],
+    [1280, true],
+  ] as const) {
+    await page.setViewportSize({ width, height: 839 });
+    for (const { path, address } of steps) {
+      await page.goto(path);
+      if (big) await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      const bar = page.locator('[data-address-bar]').filter({ hasText: address }).first();
+      await expect(bar).toBeVisible();
+      const miss = await bar.evaluate((el, address) => {
+        if (el.scrollWidth > el.clientWidth + 1 || el.textContent !== address) return 'not whole';
+        // Each line of it ends after a dot or a slash, or is a piece too long for any line.
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const room = el.closest('.try-field')!.getBoundingClientRect();
+        if ([...range.getClientRects()].some((r) => r.right > room.right + 1)) return 'runs past its field';
+        const lines: string[] = [];
+        let top = Number.NaN;
+        const text = el.textContent ?? '';
+        const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+          const letters = node.textContent ?? '';
+          for (let i = 0; i < letters.length; i++) {
+            range.setStart(node, i);
+            range.setEnd(node, i + 1);
+            const y = Math.round(range.getBoundingClientRect().top);
+            if (y !== top) lines.push(letters.charAt(i));
+            else lines.push(`${lines.pop() ?? ''}${letters.charAt(i)}`);
+            top = y;
+          }
+        }
+        const broken = lines.slice(0, -1).find((line) => !/[./]$/.test(line));
+        return broken === undefined ? '' : `broken inside a piece: ${lines.join(' | ')} (${text})`;
+      }, address);
+      if (miss) wrong.push(`/${path} at ${width}px${big ? ', text twice as big' : ''}: ${address} ${miss}`);
+    }
   }
+  expect(wrong).toEqual([]);
+});
+
+/**
+ * Try it with the drawn browser on a phone (outside review of look round 3, IR-42/IR-51: at 412 ×
+ * 839 the address bar had a row of its own and lesson 1's **Create account** waited under Back /
+ * Next, only the wrong answer in sight): what the first task asks to press is whole above the keys
+ * as the step opens, and a finger on its middle hits it. A long address takes two lines beside the
+ * keys instead.
+ */
+test('Try it with the drawn browser, 412 × 839: what the first task asks to press is above Back / Next', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const paths = [...new Set(drawnAddresses().map((a) => a.path))].filter((path) => {
+    const data = /<script[^>]*data-try-data[^>]*>(.*?)<\/script>/s.exec(readFileSync(`dist/${path}index.html`, 'utf8'))?.[1];
+    return data !== undefined && JSON.parse(data).tasks?.[0]?.do === 'tap';
+  });
+  test.skip(!paths.length, 'no drawn browser whose first task is a press on it');
+  await page.setViewportSize({ width: 412, height: 839 });
+  const wrong: string[] = [];
+  for (const path of paths) {
+    await page.goto(path);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    });
+    const miss = await page.evaluate(() => {
+      const task = JSON.parse(document.querySelector('[data-try-data]')!.textContent ?? '{}').tasks[0] as { target: string[] };
+      const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
+      const parts = task.target
+        .flatMap((id) => [...document.querySelectorAll<HTMLElement>(`[data-try-screen] [data-part="${CSS.escape(id)}"]`)])
+        .filter((el) => el.getClientRects().length && !el.closest('[hidden]'));
+      const found = parts.some((el) => {
+        const r = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return r.top >= 0 && r.bottom <= keys + 0.5 && !!hit && el.contains(hit);
+      });
+      return found
+        ? ''
+        : `${task.target.join(' or ')} at ${parts.map((el) => Math.round(el.getBoundingClientRect().top)).join(', ')} (keys at ${Math.round(keys)})`;
+    });
+    if (miss) wrong.push(`/${path}: ${miss}`);
+  }
+  expect(wrong).toEqual([]);
 });
 
 /**
  * The come-back card on a laptop (look round 3; the outside review of round 2: 230px tall): tight,
  * and where the step's head runs across the page its keys stand right of its words, one band.
  */
-test('laptop: the come-back card across the page is one short band, its keys right of its words', async ({ page }, info) => {
+test('laptop: the come-back card across the page is one short band, its keys right of its words, 64px tall', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   const step = readdirSync('dist', { recursive: true, encoding: 'utf8' })
     .filter((file) => /^(?:[^/]+\/)?lessons\/[^/]+\/\d+\/index\.html$/.test(file))
@@ -461,4 +544,304 @@ test('laptop: the come-back card across the page is one short band, its keys rig
   const { height } = await box(page, '[data-come-back]');
   expect(keys.x, 'the keys right of the words').toBeGreaterThanOrEqual(words.x + words.width - 1);
   expect(height, 'one short band (it was 196px)').toBeLessThan(130);
+  // Its keys as tall as any key (outside review of look round 3: 56px here).
+  for (const key of await card.locator('.come-back-keys .button').all())
+    expect((await key.boundingBox())!.height, 'a key at least 64px tall').toBeGreaterThanOrEqual(63.5);
+});
+
+/** Every published Try it step (each language), the page's path. */
+const tryItSteps = () =>
+  builtPages()
+    .filter((p) => /lessons\/[^/]+\/(?:[^/]+\/)?\d+\/$/.test(p))
+    .filter((p) => readFileSync(`dist/${p}index.html`, 'utf8').includes('data-try-data'));
+
+/**
+ * Try it on a laptop (look round 4): its phone or browser stands beside the step's words, Back /
+ * Next under the words only, so nothing moves the screen down to make room for them (an empty band
+ * of 100px stood between lesson 4's task and its phone), and no part of it waits unseen for them
+ * (its third row of apps was blank beside them).
+ */
+test('Try it on a laptop: the practice screen right under its task, no room made and no part hidden for keys that stand beside it', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const wrong: string[] = [];
+  for (const size of [LAPTOP, { width: 1366, height: 768 }]) {
+    await page.setViewportSize(size);
+    for (const path of tryItSteps()) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const gap = await page.evaluate(() => {
+        const task = document.querySelector('[data-try] .try-task')!.getBoundingClientRect();
+        const screen = document.querySelector('[data-try-screen]')!.getBoundingClientRect();
+        return Math.round(screen.top - task.bottom);
+      });
+      // The usual space between them is a line of text at most.
+      if (gap > 32) wrong.push(`/${path} at ${size.width} × ${size.height}: ${gap}px between the task and the screen`);
+      const hidden = await page.evaluate(() => {
+        const keys = document.querySelector('.player-nav')!.getBoundingClientRect();
+        return [...document.querySelectorAll('[data-try-screen] [data-part].is-out')]
+          .filter((part) => {
+            const r = part.getBoundingClientRect();
+            return r.right <= keys.left || r.left >= keys.right;
+          })
+          .map((part) => (part as HTMLElement).dataset.part);
+      });
+      if (hidden.length) wrong.push(`/${path} at ${size.width} × ${size.height}: ${hidden.join(', ')} hidden beside the keys`);
+    }
+  }
+  expect(wrong).toEqual([]);
+});
+/**
+ * A step's careful line on a laptop (look round 4, the outside review of round 3): it follows the
+ * step's words at once, before "Explain it simply" and the Help fold, so it starts on the first
+ * screen: its label ("Careful") whole above Back / Next (on 03-passwords/5 at 1366 × 768 the keys
+ * ran through it). A long step's warning may go on under them, as its text does.
+ */
+test("a laptop: a step's warning starts above Back / Next, its label whole", async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const steps = builtPages()
+    .filter((p) => /lessons\/[^/]+\/(?:[^/]+\/)?\d+\/$/.test(p))
+    .filter((p) => readFileSync(`dist/${p}index.html`, 'utf8').includes('<aside class="note note-warning"'));
+  test.skip(!steps.length, 'no step with a warning');
+  test.setTimeout(60_000 + steps.length * 2 * 3_000);
+  const wrong: string[] = [];
+  for (const size of [LAPTOP, { width: 1366, height: 768 }]) {
+    await page.setViewportSize(size);
+    for (const path of steps) {
+      await page.goto(path);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      });
+      const where = await page.evaluate(() => {
+        const label = document.querySelector('.player-body > .note-warning .note-label')!.getBoundingClientRect();
+        const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
+        return label.bottom <= keys + 0.5
+          ? ''
+          : `its label at ${Math.round(label.top)}-${Math.round(label.bottom)} (keys at ${Math.round(keys)})`;
+      });
+      if (where) wrong.push(`/${path} at ${size.width} × ${size.height}: ${where}`);
+    }
+  }
+  expect(wrong).toEqual([]);
+});
+
+/**
+ * The tick box of a drawn settings screen looks like a tick box (look round 4: a thin grey icon):
+ * a square with its own edge, 24px or more, filled once ticked.
+ */
+test('Try it: the drawn tick box is a box with its own edge, filled when ticked', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const path = tryItSteps().find((p) => readFileSync(`dist/${p}index.html`, 'utf8').includes('try-tick'));
+  test.skip(!path, 'no drawn tick box');
+  await page.setViewportSize(PHONE);
+  await page.goto(path!);
+  // The page of the screen with the tick box, shown as the walk would show it.
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll<HTMLElement>('[data-try-screen] [hidden]'))
+      if (el.querySelector('.try-tick')) el.hidden = false;
+  });
+  const boxes = await page.locator('.try-tick').evaluateAll((all) =>
+    all.map((el) => {
+      const s = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      return {
+        edge: Number.parseFloat(s.borderTopWidth),
+        size: Math.round(Math.min(r.width, r.height)),
+        on: el.closest('[data-switch]')?.getAttribute('data-switch'),
+        fill: s.backgroundColor,
+      };
+    }),
+  );
+  expect(boxes.length).toBeGreaterThan(0);
+  for (const b of boxes) {
+    expect(b.edge, 'its own edge').toBeGreaterThanOrEqual(2);
+    expect(b.size, '24px or more').toBeGreaterThanOrEqual(24);
+    if (b.on === 'true') expect(b.fill, 'filled when ticked').not.toBe('rgba(0, 0, 0, 0)');
+  }
+});
+
+/**
+ * A key of its own in a drawn settings list ("Turn off", "Delete") is outlined, as the apps draw
+ * it under a setting (look round 4: filled, two of them read as the site's own keys).
+ */
+test('Try it: a key row of a drawn settings list is outlined, not filled', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const path = tryItSteps().find((p) => readFileSync(`dist/${p}index.html`, 'utf8').includes('try-row-key'));
+  test.skip(!path, 'no key row in a drawn settings list');
+  await page.setViewportSize(PHONE);
+  await page.goto(path!);
+  const keys = await page.locator('.try-row-key > button').evaluateAll((all) =>
+    all.map((el) => {
+      const s = getComputedStyle(el);
+      return { fill: s.backgroundColor, edge: Number.parseFloat(s.borderTopWidth) };
+    }),
+  );
+  expect(keys.length).toBeGreaterThan(0);
+  for (const k of keys) {
+    expect(k.fill, 'not filled').toBe('rgba(0, 0, 0, 0)');
+    expect(k.edge, 'its own edge').toBeGreaterThanOrEqual(2);
+  }
+});
+
+/**
+ * Try it on phones in every language (look round 4, the outside review of round 3): as the step
+ * opens (the come-back card closed), what the first task asks to press is whole above Back / Next:
+ * the part of the screen (one of them), our field and its Enter key, or the right answer. Beside
+ * the five phones of tests/e2e/fold.spec.ts, the sizes reviewers use.
+ */
+test('Try it on phones from 320 to 412px, every language: what the first task asks to press is above Back / Next', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const paths = tryItSteps();
+  test.setTimeout(60_000 + paths.length * 4 * 3_000);
+  await page.addInitScript(() => {
+    for (const key of Object.keys(localStorage)) if (key.endsWith(':come-back:v1')) localStorage.removeItem(key);
+  });
+  const wrong: string[] = [];
+  for (const size of [
+    { width: 320, height: 568 },
+    { width: 360, height: 740 },
+    { width: 390, height: 844 },
+    { width: 412, height: 839 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const path of paths) {
+      await page.goto(path);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      });
+      const close = page.locator('[data-come-back-close]');
+      if (await close.isVisible()) await close.click();
+      const miss = await page.evaluate(() => {
+        type Task = { do: string; target: string | string[] };
+        const task = (JSON.parse(document.querySelector('[data-try-data]')!.textContent ?? '{}').tasks as Task[])[0]!;
+        const keys = Math.min(document.querySelector('.player-nav')!.getBoundingClientRect().top, window.innerHeight);
+        const shown = (el: Element) =>
+          el.getClientRects().length > 0 && !el.closest('[hidden]') && el.checkVisibility({ opacityProperty: true });
+        const of = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].filter(shown);
+        const parts =
+          task.do === 'tap'
+            ? [task.target].flat().flatMap((id) => of(`[data-try-screen] [data-part="${CSS.escape(id)}"]`))
+            : task.do === 'type'
+              ? of('form[data-try-type] :is(input, button)')
+              : of('[data-try-options]:not([hidden]) [data-right]');
+        const whole = (el: HTMLElement) => {
+          const r = el.getBoundingClientRect();
+          return r.top >= -0.5 && r.bottom <= keys + 0.5;
+        };
+        const ok = task.do === 'type' ? parts.length > 0 && parts.every(whole) : parts.some(whole);
+        return ok
+          ? ''
+          : `${task.do} ${[task.target].flat().join(' or ')} at ${parts.map((el) => Math.round(el.getBoundingClientRect().top)).join(', ') || 'nowhere'} (keys at ${Math.round(keys)})`;
+      });
+      if (miss) wrong.push(`/${path} at ${size.width} × ${size.height}: ${miss}`);
+    }
+  }
+  expect(wrong).toEqual([]);
+});
+
+/**
+ * Text twice as big on a phone (look round 4): a drawn screen gives its words the room (a thin
+ * frame, a row without its drawn icon, a switch under its name, src/styles/practice.css). A word
+ * breaks inside only when it is long, wider than 60% of the screen: before, "Nauj|as pokal|bis".
+ * Every state of every published Try it, at 320, 360 and 412px.
+ */
+test('Try it with the text twice as big on a phone: no short word of a drawn screen broken in two', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const paths = tryItSteps();
+  test.setTimeout(60_000 + paths.length * 3 * 3_000);
+  const wrong: string[] = [];
+  for (const size of [
+    { width: 320, height: 568 },
+    { width: 360, height: 740 },
+    { width: 412, height: 839 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const path of paths) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      await page.waitForTimeout(200);
+      const found = await page.evaluate(() => {
+        const out: string[] = [];
+        const screen = document.querySelector<HTMLElement>('[data-try-screen]')!;
+        const frame = screen.querySelector<HTMLElement>('.try-phone, .try-window')!;
+        const style = getComputedStyle(frame);
+        const room = frame.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight);
+        const states = [...screen.querySelectorAll<HTMLElement>('[data-try-state]')];
+        // Each state as the walk shows it: alone, with all its parts (one item of a list of items).
+        for (const state of states) {
+          for (const other of states) other.hidden = other !== state;
+          for (const el of state.querySelectorAll<HTMLElement>('[hidden]:not([data-try-item], [data-tick])')) el.hidden = false;
+          const walk = document.createTreeWalker(state, NodeFilter.SHOW_TEXT);
+          for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+            if (!node.parentElement?.checkVisibility() || node.parentElement.closest('.visually-hidden')) continue;
+            for (const word of (node.textContent ?? '').matchAll(/[\p{L}\p{N}]+/gu)) {
+              const range = document.createRange();
+              range.setStart(node, word.index ?? 0);
+              range.setEnd(node, (word.index ?? 0) + word[0].length);
+              const parts = [...range.getClientRects()].filter((r) => r.width > 0);
+              const width = parts.reduce((sum, r) => sum + r.width, 0);
+              if (new Set(parts.map((r) => Math.round(r.top))).size > 1 && width < room * 0.6)
+                out.push(`"${word[0]}" (${Math.round(width)}px of ${Math.round(room)}px) in "${state.dataset.tryState}"`);
+            }
+          }
+        }
+        return out;
+      });
+      wrong.push(...found.map((w) => `/${path} at ${size.width}px: ${w}`));
+    }
+  }
+  expect(wrong).toEqual([]);
+});
+
+/**
+ * Try it on a phone cuts its drawn screen to bring the part to press above Back / Next
+ * (src/scripts/try-it.ts › showPart), with a dashed line where the cut page starts. The line runs
+ * between two rows (look round 4: half of "New chat" peeked over it at 360 × 740).
+ */
+test('Try it on a phone: a cut screen starts between two rows, none cut through by its dashed line', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const paths = tryItSteps();
+  test.setTimeout(60_000 + paths.length * 4 * 3_000);
+  const wrong: string[] = [];
+  for (const size of [
+    { width: 320, height: 568 },
+    { width: 360, height: 740 },
+    { width: 390, height: 844 },
+    { width: 412, height: 839 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const path of paths) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      // The come-back card closed: the screen is cut for the room left under it once it is gone.
+      const close = page.locator('[data-come-back-close]');
+      if (await close.isVisible()) await close.click();
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      const found = await page.evaluate(() => {
+        const out: string[] = [];
+        for (const box of document.querySelectorAll<HTMLElement>('[data-try-screen] .is-cut')) {
+          const line = box.getBoundingClientRect().top + box.clientTop;
+          for (const row of box.querySelectorAll<HTMLElement>('li, p, [data-part]')) {
+            const r = row.getBoundingClientRect();
+            // A row of a page cut inside this frame, scrolled out of that page's sight, is not seen.
+            const page = row.parentElement?.closest<HTMLElement>('.is-cut');
+            if (page && page !== box && r.bottom <= page.getBoundingClientRect().top + page.clientTop + 1) continue;
+            if (r.height && r.top < line - 1 && r.bottom > line + 1)
+              out.push(
+                `"${(row.textContent ?? '').trim().slice(0, 30)}" cut at ${Math.round(line)} (${Math.round(r.top)}-${Math.round(r.bottom)})`,
+              );
+          }
+        }
+        return out;
+      });
+      wrong.push(...found.map((w) => `/${path} at ${size.width} × ${size.height}: ${w}`));
+    }
+  }
+  expect(wrong).toEqual([]);
 });

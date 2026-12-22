@@ -77,7 +77,13 @@ async function measure(page: Page, path: string) {
     const box = (el: Element | null) => {
       if (!el?.getClientRects().length) return null; // not shown
       const r = el.getBoundingClientRect();
-      return { top: Math.round(r.top), bottom: Math.round(r.bottom), height: Math.round(r.height) };
+      return {
+        top: Math.round(r.top),
+        bottom: Math.round(r.bottom),
+        height: Math.round(r.height),
+        left: Math.round(r.left),
+        right: Math.round(r.right),
+      };
     };
     const firstLine = (el: Element | null) => {
       if (!el) return null;
@@ -87,7 +93,14 @@ async function measure(page: Page, path: string) {
         const range = document.createRange();
         range.selectNodeContents(n);
         const line = range.getClientRects()[0];
-        if (line) return { top: Math.round(line.top), bottom: Math.round(line.bottom), height: Math.round(line.height) };
+        if (line)
+          return {
+            top: Math.round(line.top),
+            bottom: Math.round(line.bottom),
+            height: Math.round(line.height),
+            left: Math.round(line.left),
+            right: Math.round(line.right),
+          };
       }
       return null;
     };
@@ -141,7 +154,13 @@ async function measure(page: Page, path: string) {
         ...[...document.querySelectorAll('.player-body .step-text a[href]')].flatMap((a) =>
           [...a.getClientRects()].map((r) => ({
             name: `link "${(a.textContent ?? '').trim().slice(0, 30)}"`,
-            box: { top: Math.round(r.top), bottom: Math.round(r.bottom), height: Math.round(r.height) },
+            box: {
+              top: Math.round(r.top),
+              bottom: Math.round(r.bottom),
+              height: Math.round(r.height),
+              left: Math.round(r.left),
+              right: Math.round(r.right),
+            },
           })),
         ),
         ...[...document.querySelectorAll('[data-come-back]:not([hidden]) button')].map((b) => ({
@@ -153,9 +172,11 @@ async function measure(page: Page, path: string) {
   });
 }
 
-type Box = { top: number; bottom: number; height: number } | null;
+type Box = { top: number; bottom: number; height: number; left: number; right: number } | null;
 /** True when the keys' top edge runs through the box (part of it shows, part is under the keys). */
 const cut = (b: Box, keysTop: number) => b !== null && b.top < keysTop && b.bottom > keysTop + 1;
+/** On a laptop Back / Next stand under the words' column: what stands beside them is not under them (src/scripts/fit.ts). */
+const under = (b: Box, keys: NonNullable<Box>) => b !== null && b.right > keys.left && b.left < keys.right;
 
 /** What is wrong with the first screen of a step on a phone (nothing: an empty list). */
 async function firstScreen(page: Page, path: string): Promise<string[]> {
@@ -470,7 +491,8 @@ for (const size of [
         const m = await measure(page, path);
         if (m.h1.top < 0 || m.h1.bottom > m.nav.top) misses.push(`${path}: title at ${m.h1.top}-${m.h1.bottom}`);
         for (const k of [...m.keys, ...m.inText])
-          if (cut(k.box, m.nav.top)) misses.push(`${path}: ${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}, keys at ${m.nav.top}`);
+          if (cut(k.box, m.nav.top) && under(k.box, m.nav))
+            misses.push(`${path}: ${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}, keys at ${m.nav.top}`);
         if (!m.tick) continue;
         if (cut(m.tick, m.nav.top)) misses.push(`${path}: tick cut in two at ${m.tick.top}-${m.tick.bottom}, keys at ${m.nav.top}`);
         // Scrolled to the end, the tick stands whole above the keys.

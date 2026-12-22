@@ -462,6 +462,35 @@ main {
   gap: var(--s-3);
   margin-bottom: var(--s-4);
 }
+/* A narrow room (a small phone with the text twice as big: about 12 letters a line, the page's
+   room in rem, `main` below): a key reads as a line of text, its icons in the line, so its words
+   break only between words or after a dot of an address, never inside one (look round 4: beside an
+   icon "Pagalb" and "a", "Atidaryt" and "i" stood on two lines). The keys at the top and the foot
+   of a step keep their own fitting (src/scripts/squeeze.ts). A word longer than the whole line
+   still breaks: nothing runs out of the key. */
+main {
+  container-type: inline-size;
+}
+@container (max-width: 12rem) {
+  :is(.button, .featured-link):not(:is(.player-bar, .player-nav) *) {
+    display: block;
+    padding-inline: 0.4rem;
+  }
+  :is(.button, .featured-link):not(:is(.player-bar, .player-nav) *) > .icon {
+    display: inline-block;
+    vertical-align: -0.2em;
+  }
+  :is(.button, .featured-link):not(:is(.player-bar, .player-nav) *) > .icon:first-child {
+    margin-inline-end: 0.35em;
+  }
+  :is(.button, .featured-link):not(:is(.player-bar, .player-nav) *) > :not(.icon) ~ .icon {
+    margin-inline-start: 0.35em;
+  }
+  /* The answers of a question: words, no icons; their sides give the words the room. */
+  main .choice {
+    padding-inline: 0.4rem;
+  }
+}
 
 /* ---- Email addresses (src/lib/email-copy.ts): the address, its Copy key, the line under it ---- */
 .email-address {

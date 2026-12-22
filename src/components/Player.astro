@@ -234,6 +234,14 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
           <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
         )
       }
+      {/* The step's one careful line right after its words, read with them: on a laptop it is on the first screen (look round 4: after "Explain it simply" it stood under Back / Next). */}
+      {
+        step.warning && (
+          <Note kind="warning" label={t('player.warning')} labelLang={labelLang}>
+            <p set:html={renderInline(step.warning, lesson.lang, src)} />
+          </Note>
+        )
+      }
       {/* "Tab gone? Open … again" after the text: only on the shortest phones (player.css), where its row in the line under the title would shrink the picture's marks. */}
       {
         wayBack?.site !== undefined && wayBack.url && (
@@ -255,13 +263,6 @@ const extra: ('tabs' | 'app' | 'tip')[] = [
         )
       }
       {step.explain && <ExplainSimply explain={step.explain} lesson={lesson} lang={lang} />}
-      {
-        step.warning && (
-          <Note kind="warning" label={t('player.warning')} labelLang={labelLang}>
-            <p set:html={renderInline(step.warning, lesson.lang, src)} />
-          </Note>
-        )
-      }
       {/* Everything else the step says, under one key that names it ("Help: tabs and tip"), closed until opened. */}
       {
         extra.length > 0 && (

@@ -124,6 +124,26 @@
   vertical-align: -0.15em;
 }
 
+/* "Save my progress" with the text twice as big on a small phone (outside review of look round 3:
+   "Tikrint" and "i" on two lines): a key's icon stands above its words, so the words get the
+   key's whole width. The steps' width in rem decides (10rem: a 320px phone at double size). */
+[data-step] {
+  container: save-step / inline-size;
+}
+@container save-step (max-width: 10rem) {
+  .button {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15em;
+    padding-inline: 0.5rem;
+    text-align: center;
+  }
+  .button-stack .button {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
 /* ---- My progress ---- */
 /* "Continue where you stopped" right under the title, as on home: on the first screen of a phone. */
 .progress-continue p {
