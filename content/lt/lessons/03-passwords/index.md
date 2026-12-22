@@ -98,9 +98,9 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      Turite „Gmail“? Paspauskite **Atidaryti myaccount.google.com**. Prašo prisijungti? Paspauskite **Prisijunkite**, įveskite „Gmail“ adresą ir slaptažodį.
+      „Gmail“? Paspauskite **Atidaryti myaccount.google.com**, tada **Prisijunkite**, jei yra.
 
-      Tada paspauskite eilutę **Patvirtinimas dviem veiksmais** (1) ir vykdykite „Google“ nurodymus.
+      Paspauskite **Patvirtinimas dviem veiksmais** (1) ir vykdykite „Google“ nurodymus.
     image:
       src: media/shared/safety/two-step-page.svg
       alt: 'Telefonas, jame myaccount.google.com saugos puslapis: viršuje skirtukai, žemiau kortelės. Šalia padidinta kortelė apie prisijungimą: 1 žymi pirmąją jos eilutę.'

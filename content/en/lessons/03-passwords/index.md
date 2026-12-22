@@ -96,9 +96,9 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      Do you use Gmail? Press **Open myaccount.google.com**. Asked to sign in? Press **Sign in**, then type your Gmail address and password.
+      Gmail? Press **Open myaccount.google.com**, then **Sign in** if it is there.
 
-      Then press the line **2-Step Verification** (1) and do what Google asks.
+      Press **2-Step Verification** (1) and do what Google asks.
     image:
       src: media/shared/safety/two-step-page.svg
       alt: 'A phone at myaccount.google.com, its security page: tabs at the top, then cards. The card about how you sign in is enlarged beside it: 1 marks its first line.'
