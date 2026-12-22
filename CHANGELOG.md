@@ -174,6 +174,19 @@ forks should read **Changed** and **Removed** before pulling).
   drawn still on; lesson 19's sign-in picture re-captured through copilot.com's own key. Forks: add
   copilot.com's key to your `meta.cookieWindows` if your visitors see that strip, and run
   `npm run i18n:status -- --mark <lang>/<id>` once per translation to quote its stamp.
+- **Clarity round 6: who has nothing to do here still ticks.** The outside review of round 5 was
+  checked on the built site (15 of 15 fixed), then five readers and a checker read every published
+  lesson again: 23 MAJOR, 19 fixed. Most were a task some learners cannot do: a computer without a
+  microphone or a photo (lessons 16-19), no message to check (12), a client with no quote yet (9),
+  another email service than Gmail (3), the code email in Spam (2), the Copilot sign-in wall (15).
+  Those steps now say "No microphone? Press **I did it, next**." and the like. New rule `may-lack`
+  in `lessons:check` (an error in a published lesson): a computer task that names a word of the new
+  list `meta.lackWords` (en "microphone") must say in the text what to do without one. Lessons:
+  lesson 8 has its own Open key (chatgpt.com) in the short version; the paper route of lesson 11
+  names each phone's key; lesson 21's practice ends for Edge too; lessons 23-25 say what a computer
+  does (Notepad, a click, double-tap where you pasted). Forks: add `meta.lackWords` to your locale
+  (a word your lessons use for a part many computers lack) and run `npm run lessons:check`. Board:
+  `docs/review/clear-r6.webp`.
 - **Clarity round 5: a task with nothing to do ticks, so every learner can finish.** Five readers
   and a checker read every published lesson again on the built site (lt and en, each device
   version). A lesson is finished when every task is ticked, and **Skip this step** gives no tick:
