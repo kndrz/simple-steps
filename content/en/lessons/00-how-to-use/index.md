@@ -56,7 +56,6 @@ steps:
       src: media/en/00-how-to-use/3.webp
       alt: A screenshot of a lesson. An arrow points at the “I did it” box. It is still empty.
       marked: [I did it]
-      unmarked: {'I did it, next': later, Skip this step: later}
     tip: 'The circles at the top show each step. Green with a tick: done. Grey: skipped or read. Empty: not seen yet.'
   - title: Make the picture bigger
     kind: do

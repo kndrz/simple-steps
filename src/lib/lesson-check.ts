@@ -66,6 +66,8 @@ export interface CheckContext {
   offWords?(lang: string): string[];
   /** The clip player's own keys of `lang` (player.play, player.replay): under a clip, never in its poster (rule mark-on). */
   playerKeys?(lang: string): string[];
+  /** The step page's own keys of `lang` (stepKeysOf: the ticking keys, the skip key): rules mark-on, label. */
+  stepKeys?(lang: string): { tick: string[]; skip?: string };
 }
 
 /**
@@ -669,6 +671,9 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   const hints = ctx.hintWords?.(lang);
   // A cookie window's keys (meta.cookieWindows) are no control of a step's drawing (rule label).
   const cookieKeys = [...new Set((hints?.cookies ?? []).flatMap((c) => [c.key, ...(c.more ?? [])]))];
+  // Nor are this website's own keys under the step ("Signed in? Press **I did it, next**.").
+  const stepKeys = ctx.stepKeys?.(lang);
+  const siteKeys = [...(stepKeys?.tick ?? []), ...(stepKeys?.skip ? [stepKeys.skip] : [])];
   const text = (where: string, value: string | undefined, kind: 'block' | 'inline' = 'inline', place?: string) => {
     if (!value) return;
     if (/\bTODO\b/.test(value)) add('error', 'todo', where, 'still has a TODO');
@@ -839,7 +844,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
 
     const tryHere = practice?.try?.step === i + 1;
     const drawing = step.image?.src.endsWith('.svg') ? ctx.read(step.image.src) : undefined;
-    checkKind(step, { at, tryHere, drawing, cookieKeys }, add);
+    checkKind(step, { at, tryHere, drawing, cookieKeys: [...cookieKeys, ...siteKeys] }, add);
     checkAway(step, at, ctx.openWords?.(lang), add);
     if (step.kind === 'do' && drawing !== undefined && NO_SCREEN.test(drawing) && step.away !== 'none') {
       add(
@@ -858,7 +863,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
         drawing,
         marks: raster ? ctx.pictureMarks?.(raster) : undefined,
         keyAddress: openLink(step.open)?.address,
-        cookieKeys: step.video ? [...cookieKeys, ...(ctx.playerKeys?.(lang) ?? [])] : cookieKeys,
+        cookieKeys: [...cookieKeys, ...siteKeys, ...(step.video ? (ctx.playerKeys?.(lang) ?? []) : [])],
         offWords: ctx.offWords?.(lang) ?? [],
         deviceWords: [...(hints?.computer ?? []), ...(hints?.phone ?? []), ...(ctx.platformNames?.(lang) ?? [])],
       },

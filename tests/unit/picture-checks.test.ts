@@ -11,6 +11,7 @@ import {
   offWordsOf,
   platformNamesOf,
   playerKeysOf,
+  stepKeysOf,
   switchesIn,
   switchesOff,
 } from '../../src/lib/picture-checks';
@@ -71,6 +72,15 @@ describe('rule mark-on: the picture of a step to do marks the control its text n
     expect(
       boldControls('Press **Play**. Press **Show me again**.', playerKeysOf({ player: { play: 'Play', replay: 'Show me again' } })),
     ).toEqual([]);
+  });
+  it('leaves out the step\'s own keys, which sit under the step, never in its picture (clarity round 5: "Signed in? Press **I did it, next**.")', () => {
+    const player = { didIt: 'I did it', didItNext: 'I did it, next', didItFinish: 'I did it, finish', skip: 'Skip this step' };
+    expect(stepKeysOf({ player })).toEqual({ tick: ['I did it, next', 'I did it, finish', 'I did it'], skip: 'Skip this step' });
+    expect(stepKeysOf(undefined)).toEqual({ tick: [] });
+    const keys = [...stepKeysOf({ player }).tick];
+    expect(boldControls('Signed in? Press **I did it, next**. No account? Press **I did it, finish**.', keys)).toEqual([]);
+    // Without the step keys, the same text names a control its picture should mark.
+    expect(boldControls('Signed in? Press **I did it, next**.', [])).toEqual(['I did it, next']);
   });
   it('fails on a screenshot without a mark in capture/picture-marks.json', () => {
     const s = step({ image: { src: 'media/en/01-x/1.webp', alt: 'A page.', marked: ['Next'] } });

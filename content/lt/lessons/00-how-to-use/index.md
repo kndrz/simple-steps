@@ -55,7 +55,6 @@ steps:
       src: media/lt/00-how-to-use/3.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į langelį „Padariau“. Jis dar tuščias.
       marked: [Padariau]
-      unmarked: {'Padariau, toliau': later, Praleisti šį žingsnį: later}
     tip: Skrituliukai viršuje rodo kiekvieną žingsnį. Žalias su varnele – padaryta. Pilkas – praleista ar perskaityta. Tuščias – dar nematyta.
   - title: Padidinkite paveikslėlį
     kind: do

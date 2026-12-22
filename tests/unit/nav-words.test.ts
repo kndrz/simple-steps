@@ -60,9 +60,17 @@ describe('the site’s keys and the app buttons a step names', () => {
         steps.forEach((step, i) => {
           const words = new Map(keysOf(step, i === steps.length - 1).map((key) => [plain(say(key)), key]));
           const text = [step.text, step.tip, step.warning].filter(Boolean).join('\n');
+          const last = i === steps.length - 1;
+          // A task with nothing to do for some learners names the key that ticks it, "Signed in? Press
+          // **I did it, next**." (rule skip-unfinished): the words of that very key, on no app's button.
+          // The other tick key is not on this page: on the last step it is "I did it, finish".
+          const own = last ? 'player.didItFinish' : 'player.didItNext';
+          const other = plain(say(last ? 'player.didItNext' : 'player.didItFinish'));
           for (const [, bold] of text.matchAll(/\*\*([^*]+)\*\*/g)) {
+            if (step.kind === 'do' && plain(bold ?? '') === other && !KEPT[`${id}:*`])
+              found.push(`${id}:${i + 1}: **${bold}** is not on this step`);
             const key = words.get(plain(bold ?? ''));
-            if (!key) continue;
+            if (!key || (step.kind === 'do' && key === own)) continue;
             const where = `${id}:${i + 1}:${key}`;
             if (!KEPT[where] && !KEPT[`${id}:*`]) found.push(`${where} (**${bold}**)`);
           }
