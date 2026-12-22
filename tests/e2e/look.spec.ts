@@ -930,3 +930,87 @@ test("text twice as big: a page's title keeps its words whole on a phone; at 768
   }
   expect(wrong).toEqual([]);
 });
+
+/**
+ * Text twice as big on a phone of 320 to 412px (look round 6): the header takes two rows, the site's
+ * name one line beside the logo and the menu two rows at most (at 320px the name took two lines and
+ * the menu three, the whole first screen); on every step, the path of stones keeps one row and no
+ * word of the step's title or the come-back card's title breaks inside while it would fit its line
+ * ("Nukopijuokit|e", "kompiuter|yje?"). A word longer than any line may still break.
+ */
+test("text twice as big on a phone: the header in two rows; on a step the stones in one row and the titles' words whole", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const steps = builtPages().filter((p) => /^(?:[a-z]{2}(?:-[a-z]+)?\/)?lessons\/[^/]+\/\d+\/$/.test(p));
+  test.setTimeout(60_000 + steps.length * 1_000);
+  const big = () => page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+  const wrong: string[] = [];
+  for (const size of [
+    { width: 320, height: 568 },
+    { width: 360, height: 740 },
+    { width: 412, height: 839 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const path of ['', 'lessons/', 'progress/']) {
+      await page.goto(path);
+      await big();
+      const header = await page.evaluate(() => {
+        const name = document.querySelector('.site-header .brand span')!;
+        const lines =
+          name.getClientRects().length > 1 ||
+          name.getBoundingClientRect().height > 1.6 * Number.parseFloat(getComputedStyle(name).lineHeight || '0');
+        const rows = new Set(
+          [...document.querySelectorAll('.site-header .nav-list li')].map((li) => Math.round(li.getBoundingClientRect().top)),
+        );
+        return { lines, rows: rows.size };
+      });
+      if (header.lines) wrong.push(`/${path} at ${size.width}px: the site's name on two lines`);
+      if (header.rows > 2) wrong.push(`/${path} at ${size.width}px: the menu in ${header.rows} rows`);
+    }
+  }
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const path of steps) {
+    await page.goto(path);
+    await big();
+    const found = await page.evaluate(() => {
+      const out: string[] = [];
+      const stones = [...document.querySelectorAll('.player-head .stones .stone')].filter((s) => s.checkVisibility());
+      const rows = new Set(
+        stones.map((s) => {
+          const r = s.getBoundingClientRect();
+          return Math.round((r.top + r.bottom) / 2);
+        }),
+      );
+      if (rows.size > 1) out.push(`the stones in ${rows.size} rows`);
+      const ctx = document.createElement('canvas').getContext('2d')!;
+      for (const el of document.querySelectorAll<HTMLElement>('.player-head h1, .come-back-title')) {
+        if (!el.checkVisibility()) continue;
+        const style = getComputedStyle(el);
+        // A word is measured at the size of the step's text (a title above it may come down to it),
+        // or the title's own when that is smaller.
+        const text = document.querySelector('.step-text');
+        const size = Math.min(
+          Number.parseFloat(style.fontSize),
+          Number.parseFloat(text ? getComputedStyle(text).fontSize : style.fontSize),
+        );
+        ctx.font = `${style.fontWeight} ${size}px ${style.fontFamily}`;
+        const room = el.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight);
+        const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let node = walk.nextNode(); node; node = walk.nextNode())
+          for (const word of (node.textContent ?? '').matchAll(/\S+/g)) {
+            const range = document.createRange();
+            range.setStart(node, word.index ?? 0);
+            range.setEnd(node, (word.index ?? 0) + word[0].length);
+            const tops = new Set([...range.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)));
+            // Broken while it would fit the line at the text's size (a word longer than that may break).
+            if (tops.size > 1 && ctx.measureText(word[0]).width <= room - 2)
+              out.push(`"${word[0]}" broken in ${el.className || el.tagName.toLowerCase()}`);
+          }
+      }
+      return out;
+    });
+    wrong.push(...found.map((w) => `/${path} at 320px: ${w}`));
+  }
+  expect(wrong).toEqual([]);
+});
