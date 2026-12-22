@@ -123,8 +123,10 @@ export default async function capture(cap: Capture) {
       const own = field('usernameRadio');
       if (await own.count()) await own.last().check({ force: true });
       await field('Username').waitFor({ timeout: TIMEOUT });
-      await field('Username').fill(addressName(person) + String(person.birthYear).slice(2));
+      // The field as the learner finds it, still empty (outside review of clarity round 4: the ring
+      // stood on an address already typed). Then filled, for step 6.
       await shot('5', [{ target: await boxOf(field('Username'), 30), arrow: 'left', pad: 6 }]);
+      await field('Username').fill(addressName(person) + String(person.birthYear).slice(2));
     },
     // 6. Create a password. The script stops here: Next is never pressed, so no account is made.
     '6': async () => {

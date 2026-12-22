@@ -9,10 +9,7 @@ drawings, the same in every language: `public/media/shared/email/phone-code.svg`
 **Optional:** a person can replace a drawing with a real screenshot, once per language. The list
 below says what each one must show. Even without screenshots, do the check under "Words".
 
-**Still to redo: step 5's picture.** `capture/01-email.ts` takes it after typing the address, so it
-rings a field already filled in. It should show the page before that, with the ring on **Create your
-own Gmail address** (lt **Sukurti savo „Gmail“ adresą**): take the shot before `fill`, run `npm run
-capture` and `npm run marks`, then set step 5's `marked:`/`unmarked:` to match (round 4 outside review).
+Step 5's picture is taken before the address is typed: the empty field is ringed (round 4 outside review).
 
 ## Rules
 

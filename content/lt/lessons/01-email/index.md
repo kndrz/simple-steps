@@ -115,12 +115,12 @@ steps:
     text: |
       „Google“ pasiūlys kelis adresus. Tinka – pažymėkite vieną iš jų. Norite kitokio – pažymėkite **Sukurti savo „Gmail“ adresą** ir laukelyje įrašykite savo sugalvotą.
 
-      Adrese gali būti raidės, skaičiai ir taškai, pavyzdžiui, **vardas.pavarde**. Rašykite be lietuviškų raidžių. Tada paspauskite **Kitas**.
+      Adrese gali būti raidės, skaičiai ir taškai, pavyzdžiui, „vardas.pavarde“. Rašykite be lietuviškų raidžių. Tada paspauskite **Kitas**.
     image:
       src: third-party/lt/01-email/5.webp
-      alt: „Google“ puslapis „El. pašto adreso kūrimas“. Apibrėžtas laukelis, kuriame įrašytas sugalvotas adresas, o jo gale – @gmail.com.
+      alt: „Google“ puslapis „El. pašto adreso kūrimas“. Pažymėta „Sukurti savo „Gmail“ adresą“, o po ja apibrėžtas tuščias laukelis adresui.
       marked: [laukelyje]
-      unmarked: {Sukurti savo „Gmail“ adresą: shown, vardas.pavarde: shown, Kitas: later}
+      unmarked: {Sukurti savo „Gmail“ adresą: shown, Kitas: later}
       credit: Gmail yra Google LLC prekių ženklas.
     tip: Pavyzdžiui, a vietoj ą, s vietoj š. Jei adresas užimtas, pridėkite skaičių.
   - title: Sugalvokite slaptažodį

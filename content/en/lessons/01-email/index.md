@@ -117,12 +117,12 @@ steps:
     text: |
       Google may offer a few addresses. Like one? Select it. Want another? Select **Create your own Gmail address** and type yours in the field.
 
-      An address can have letters, numbers and dots, for example **firstname.lastname**. Use plain letters, without accents. Then press **Next**.
+      An address can have letters, numbers and dots, for example “firstname.lastname”. Use plain letters, without accents. Then press **Next**.
     image:
       src: third-party/en/01-email/5.webp
-      alt: Google's page “Create an email address”. The field with a made-up address is circled; the address ends in @gmail.com.
+      alt: Google's page “Create an email address”. “Create your own Gmail address” is chosen, and the empty field for the address under it is circled.
       marked: [field]
-      unmarked: {Create your own Gmail address: shown, firstname.lastname: shown, Next: later}
+      unmarked: {Create your own Gmail address: shown, Next: later}
       credit: Gmail is a trademark of Google LLC.
     tip: The 26 plain letters only, for example e instead of é. If the address is taken, add a number.
   - title: Choose a password
