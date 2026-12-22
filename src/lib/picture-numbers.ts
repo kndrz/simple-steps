@@ -36,16 +36,16 @@ export function pictureNumbers(root = '.'): (publicPath: string) => number[] {
 /**
  * A reader for the lesson checks (rule `mark-on`, src/lib/picture-checks.ts): how many marks a
  * picture under public/ has in capture/picture-marks.json (src/lib/picture-marks.ts, found by the
- * first 16 hex digits of its sha256); undefined when the file is missing or not listed there
- * (tests/unit/picture-marks.test.ts reports that).
+ * first 16 hex digits of its sha256); null when it is not listed there (a new or changed picture:
+ * npm run marks), undefined when the file is missing (rule media reports that).
  */
-export function pictureMarkCount(root = '.'): (publicPath: string) => number | undefined {
+export function pictureMarkCount(root = '.'): (publicPath: string) => number | null | undefined {
   const file = join(root, 'capture/picture-marks.json');
   const pictures: Record<string, { marks: unknown[] }> = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).pictures : {};
   return (publicPath) => {
     const path = join(root, 'public', publicPath);
     if (!existsSync(path)) return undefined;
     const id = createHash('sha256').update(readFileSync(path)).digest('hex').slice(0, 16);
-    return pictures[id]?.marks.length;
+    return pictures[id]?.marks.length ?? null;
   };
 }

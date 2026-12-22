@@ -7,15 +7,19 @@
 # The cookie window (short version, step 7): Google shows it to a browser not signed in to Google (in the
 # EU): "Before you continue to Google", buttons "Reject all" / "Accept all" (live google.com, hl=en, 2026-12-18;
 # checked again 2026-12-19: that is the heading on screen; the dialog's screen-reader name is "Before you continue to Google Search").
+# Reviewed 2026-12-20: "Before you continue to Google", "Reject all", "Accept all" on live google.com (hl=en);
+# the ad words could not be seen from the review machine (Google answered with a captcha, Bing and
+# DuckDuckGo showed no ads): "Sponsored" and "Ad" stand as seen on 2026-12-15.
 # Edge's address bar searches with Bing (it marks ads in its own way), so step 7 keeps both words.
 # Translating: use the words Google shows in your language, or drop the line where no such window shows.
 # The back button (step 6): on a computer ← at the top left; Safari on an iPhone ‹ at the bottom left;
 # Chrome on an Android phone has none of its own: the phone's back (swipe in from an edge, or its Back key).
 id: 22-find-a-recipe
 status: published
-translatedFrom: {lang: lt, source: "a1dcc7f8e8b1", practice: "96f89766c73b"}
+translatedFrom: {lang: lt, source: "9956b9605505", practice: "96f89766c73b"}
 order: 22
 group: internet
+reviewed: 2026-12-20
 title: Find a recipe on the internet
 summary: Search from the address bar, skip the ads, open a result. Practise first on a copy of a search page.
 minutes: 10
@@ -23,6 +27,7 @@ recipe: how-to
 practiceFirst: true
 level: everyday
 teaches: [web-search]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Press **Open google.com** below. A window about cookies opens first? Press **Reject all**.
   - Press the address bar of the new tab. Type what you want, for example **soup recipe**, and press Enter.
@@ -75,6 +80,7 @@ steps:
     tip: Spelling mistakes are fine. The search usually understands.
   - title: Skip the ads
     kind: spot
+    only: [windows, mac, chromebook]
     text: |
       A list of results appears. Each one has a title and the address of its website.
 
@@ -82,6 +88,16 @@ steps:
     image:
       src: media/shared/search/results.svg
       alt: A list of search results. 1 is the dark label of the first result, which has a red cross. 2 is the second result, circled, with a green tick.
+  - title: Skip the ads
+    kind: spot
+    only: [android, iphone]
+    text: |
+      A list of results appears. Each one has a title and the address of its website.
+
+      The first results may say **Sponsored** or **Ad** (1). Someone paid to be there. Skip them and look below (2).
+    image:
+      src: media/shared/search/results-phone.svg
+      alt: A phone with a list of search results, its top part enlarged beside it. 1 is the dark label of the first result, which has a red cross. 2 is the second result, circled, with a green tick.
   - title: A result, and the way back
     kind: read
     text: |
@@ -90,7 +106,7 @@ steps:
       Not the one? Go back to the list. On an Android phone, swipe in from the left or right edge, or press the phone's Back button. On an iPhone, press ‹ at the bottom left. On a computer, press ← at the top left.
     image:
       src: media/shared/search/recipe.svg
-      alt: A recipe page with a title, a picture of a pot and three numbered lines. The Back arrow at the top left is circled.
+      alt: 'A recipe page on a computer, an Android phone and an iPhone. Circled: the Back arrow at the computer''s top left, a swipe in from the Android phone''s left edge, ‹ at the iPhone''s bottom left.'
     tip: The list of results is still there, so you can try the next one.
   - title: Do it for real
     kind: do

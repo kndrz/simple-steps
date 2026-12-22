@@ -840,6 +840,64 @@ describe('lesson checks', () => {
     ).toEqual([]);
   });
 
+  it("touch: each language's own list knows the camera as the AI app names it (clarity round 4: lt missed „Kamera“)", () => {
+    for (const [lang, text] of [
+      ['en', 'Press **+**, then **Camera**.'],
+      ['lt', 'Paspauskite **+**, tada **Kamera**.'],
+    ] as const) {
+      // A fork deletes the upstream language's file (docs/FORKING.md): check the lists it still has.
+      if (!existsSync(`locales/${lang}.json`)) continue;
+      const meta = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8')).meta;
+      const withWords: CheckContext = { ...ctx, hintWords: () => hintWordsOf(meta) };
+      const found = checkLesson({ lang, folder: '01-x', lesson: lesson({}, { text }), body: '' }, withWords).filter(
+        (i) => i.rule === 'touch',
+      );
+      expect(found.map((i) => `${i.level} ${i.where}`)).toEqual(['error step 1']);
+    }
+  });
+
+  it('skip-in-tip: "skip this step" for a case the learner meets sits in sight, not in the folded tip (clarity round 4: lessons 1, 16)', () => {
+    for (const [lang, skips, stays] of [
+      [
+        'en',
+        [
+          'You do not see this page and Google offers addresses straight away? Go to the next step.',
+          'The blue arrow sends the words unchecked. A computer without a microphone? Skip this step.',
+          'Nothing asked? Go to the next step. Read the code in the notification.',
+        ],
+        ['No dots? Hold your finger on the chat.', 'Want to skip ahead? The menu shows all steps.'],
+      ],
+      [
+        'lt',
+        [
+          'Tokio puslapio nematote, o iš karto siūlomi adresai? Eikite prie kito žingsnio.',
+          'Mėlyna rodyklė žodžius išsiunčia nepatikrintus. Kompiuteris be mikrofono? Šį žingsnį praleiskite.',
+          'Nieko neprašo? Eikite prie kito žingsnio. Kodą skaitykite pranešime.',
+        ],
+        ['Nėra taškų? Palaikykite pirštą ant pokalbio.'],
+      ],
+    ] as const) {
+      if (!existsSync(`locales/${lang}.json`)) continue;
+      const meta = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8')).meta;
+      const withWords: CheckContext = { ...ctx, hintWords: () => hintWordsOf(meta) };
+      const found = (l: Lesson) =>
+        checkLesson({ lang, folder: '01-x', lesson: l, body: '' }, withWords)
+          .filter((i) => i.rule === 'skip-in-tip')
+          .map((i) => `${i.level} ${i.where}`);
+      for (const tip of skips) expect(found(lesson({}, { text: 'Press **Next**.', tip })), tip).toEqual(['error step 1 › tip']);
+      for (const tip of stays) expect(found(lesson({}, { text: 'Press **Next**.', tip })), tip).toEqual([]);
+      // In sight, the same words are the right place.
+      expect(found(lesson({}, { text: `Press **Next**. ${skips[1]}` }))).toEqual([]);
+    }
+    // A language without the list: silent.
+    expect(
+      checkLesson(
+        { lang: 'en', folder: '01-x', lesson: lesson({}, { text: 'Press **Next**.', tip: 'No microphone? Skip this step.' }), body: '' },
+        { ...ctx, hintWords: () => hintWordsOf({}) },
+      ).filter((i) => i.rule === 'skip-in-tip'),
+    ).toEqual([]);
+  });
+
   it("mac-keys: a shortcut with Ctrl in sight names the Mac's Cmd in sight too (clarity round 3: lessons 7, 9, 10)", () => {
     const found = (l: Lesson) =>
       run(l)

@@ -12,5 +12,8 @@ Kodo neprašėte? Tada tiesiog nekreipkite dėmesio į šį laišką. Be kodo ni
 
 Niekam nesakykite šio kodo, net telefonu. Mes niekada neskambinsime ir jo neklausime.
 
+Kitas telefonas ar kompiuteris? Atidarykite šį laišką ten, paspauskite šią nuorodą ir įveskite savo el. pašto adresą:
+{{site.home}}save/
+
 {{site.name}}
 {{site.url}}

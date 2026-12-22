@@ -34,7 +34,7 @@ interface Tags {
 const assistant = { level: 'confident', group: 'ai', 'ai-stage': 'ask' };
 const appSkills = ['ai-account', 'ai-voice', 'ai-privacy-settings'];
 const computer = ['windows', 'mac', 'chromebook'];
-/** Lesson 0: one step per device (where the tabs are), the rest the same everywhere. */
+/** Lesson 0 (where the tabs are) and lessons with a step per device (9, 10, 11, 22): the rest the same everywhere. */
 const everyDevice = ['android', 'iphone', ...computer];
 
 /** The lessons of this project: their place in the curriculum (the same in every language). */
@@ -54,9 +54,30 @@ export const UPSTREAM: Record<string, Tags> = {
   },
   '07-family-message': { level: 'advanced', group: 'talk', 'ai-stage': 'create', teaches: ['ai-draft'], uses: ['copy-paste', 'ask-ai'] },
   '08-part-photo': { level: 'advanced', group: 'work', 'ai-stage': 'ask', teaches: ['ai-photo'], uses: ['take-photo', 'ask-ai'] },
-  '09-quote-invoice': { level: 'advanced', group: 'work', 'ai-stage': 'create', teaches: ['ai-draft'], uses: ['copy-paste', 'ask-ai'] },
-  '10-client-reply': { level: 'advanced', group: 'work', 'ai-stage': 'create', teaches: ['ai-draft'], uses: ['copy-paste', 'ask-ai'] },
-  '11-explain-document': { level: 'advanced', group: 'work', 'ai-stage': 'ask', teaches: ['ai-explain'], uses: ['ask-ai', 'ai-photo'] },
+  '09-quote-invoice': {
+    level: 'advanced',
+    group: 'work',
+    'ai-stage': 'create',
+    teaches: ['ai-draft'],
+    uses: ['copy-paste', 'ask-ai'],
+    platforms: everyDevice,
+  },
+  '10-client-reply': {
+    level: 'advanced',
+    group: 'work',
+    'ai-stage': 'create',
+    teaches: ['ai-draft'],
+    uses: ['copy-paste', 'ask-ai'],
+    platforms: everyDevice,
+  },
+  '11-explain-document': {
+    level: 'advanced',
+    group: 'work',
+    'ai-stage': 'ask',
+    teaches: ['ai-explain'],
+    uses: ['ask-ai', 'ai-photo'],
+    platforms: everyDevice,
+  },
   '12-scam-check': {
     level: 'confident',
     group: 'safe',
@@ -80,7 +101,7 @@ export const UPSTREAM: Record<string, Tags> = {
     uses: ['ask-ai', 'ai-agent', 'browser-extension'],
     platforms: computer,
   },
-  '22-find-a-recipe': { level: 'everyday', group: 'internet', teaches: ['web-search'] },
+  '22-find-a-recipe': { level: 'everyday', group: 'internet', teaches: ['web-search'], platforms: everyDevice },
   '23-type-text': { level: 'start', group: 'device', teaches: ['type-text'] },
   '24-take-photo': { level: 'start', group: 'device', teaches: ['take-photo'], platforms: ['android', 'iphone'] },
   '25-copy-paste': { level: 'start', group: 'device', teaches: ['copy-paste'] },

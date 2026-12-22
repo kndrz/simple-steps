@@ -87,15 +87,18 @@ steps:
     kind: do
     away: notice
     text: |
-      Įrašykite el. pašto adresą (1) ir paspauskite **Continue with email** (2). Pašte atidarykite laišką, paspauskite nuorodą ir tęskite atsivėrusiame puslapyje.
+      Vietoj šio puslapio – laukelis klausimui? Eikite į 3 žingsnį.
 
-      Tada įrašykite savo mobiliojo telefono numerį (vėliau jo pakeisti negalima) ir gautą SMS kodą. Paspauskite **Verify code**.
+      Įrašykite el. paštą (1), paspauskite **Continue with email** (2), tada nuorodą laiške. Atvėrėte kitame įrenginyje? Ji parodys kodą: įrašykite čia.
+
+      Tada savo mobiliojo numerį (vėliau jo pakeisti negalima), SMS kodą ir **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
       alt: „Claude“ prisijungimo puslapis. 1 žymi laukelį el. pašto adresui, 2 – tamsų mygtuką po juo. Mygtukas „Google“ paskyrai virš jų nepažymėtas.
       marked: [Continue with email]
+      unmarked: {Verify code: later}
     tip: |
-      Laiško tema – „Secure link to log in to Claude.ai“. Turite „Google“ paskyrą? Vietoj el. pašto galite paspausti **Continue with Google**. Laišką atidarėte kitame įrenginyje? Nuoroda parodys kodą: įrašykite jį ten, kur registruojatės.
+      Laiško tema – „Secure link to log in to Claude.ai“. Turite „Google“ paskyrą? Vietoj el. pašto galite paspausti **Continue with Google**.
 
       SMS kodas (šeši skaitmenys) atėjo į šį telefoną? Perskaitykite jį pranešime ekrano viršuje, žinutės neatidarę. Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia.
   - title: Užduokite pirmąjį klausimą
@@ -120,6 +123,7 @@ steps:
       src: media/shared/claude/voice.svg
       alt: „Claude“ puslapis. Teksto laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su garso bangomis.
       marked: [garso bangomis]
+      unmarked: {Stop: later}
     tip: 'Telefono programėlėje šis mygtukas yra šalia mikrofono. „Claude“ jus girdi klaidingai? Tada rašykite. Kalbėjimo kalba nustatoma čia: nustatymai (**Settings**), galimybės (**Capabilities**), balsas (**Voice**).'
   - title: Paklauskite apie nuotrauką
     kind: do
@@ -148,13 +152,13 @@ steps:
   - title: Asmeniškiems dalykams – laikinas pokalbis
     kind: do
     text: |
-      Meniu viršuje paspauskite pliuso ženklą (telefone meniu pirma atverkite). Tada viršuje dešinėje paspauskite vaiduoklio ženklą (1): atsiras juodas rėmelis ir užrašas **Incognito chat** (2).
+      Meniu viršuje paspauskite pliuso ženklą (1); telefone meniu pirma atverkite. Tada viršuje dešinėje paspauskite vaiduoklio ženklą (2): atsiras juodas rėmelis ir užrašas **Incognito chat** (3).
 
-      Baigę paspauskite **x** (3): pokalbis dings.
+      Baigę paspauskite **x** (4): pokalbis dings.
     image:
       src: media/shared/claude/temporary.svg
-      alt: 'Du „Claude“ puslapiai, tarp jų rodyklė. Pirmajame 1 – apibrėžtas vaiduoklio ženklas viršuje dešinėje. Antrajame pokalbis apvestas juodu rėmeliu: 2 – užrašas viršuje kairėje, 3 – x viršuje dešinėje.'
-      marked: [Incognito chat, x]
+      alt: 'Du „Claude“ puslapiai. Pirmajame 1 – pliuso ženklas meniu viršuje, 2 – vaiduoklio ženklas viršuje dešinėje. Antrajame juodas rėmelis: 3 – užrašas viršuje kairėje, 4 – x viršuje dešinėje.'
+      marked: [pliuso ženklą, vaiduoklio ženklą, Incognito chat, x]
     explain:
       diagram: what-goes-where
       rows:

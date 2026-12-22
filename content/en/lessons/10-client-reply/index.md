@@ -1,7 +1,7 @@
 ---
 id: 10-client-reply
 status: published
-translatedFrom: {lang: lt, source: "5a0d3ff0a409", practice: "5fd626092239"}
+translatedFrom: {lang: lt, source: "0511d8b8f9bb", practice: "bcb618595855"}
 order: 10
 group: work
 reviewed: 2026-12-19
@@ -13,6 +13,7 @@ level: advanced
 ai-stage: create
 teaches: [ai-draft]
 uses: [copy-paste, ask-ai]
+platforms: [android, iphone, windows, mac, chromebook]
 # Facts checked 2026-12-14:
 # - "Output may not always be accurate": https://openai.com/policies/eu-terms-of-use/
 # - Chats may be used to improve the model unless the setting is switched off, so personal details stay out:
@@ -41,16 +42,14 @@ steps:
     kind: do
     away: true
     text: |
-      Hold your finger on the message until a menu appears. Choose **Copy** or the two small sheets.
+      Do every step on the device with the message. Hold a finger on it, then **Copy** or the two sheets. In an email, first drag the markers over the lines you need, without names, addresses or account numbers.
 
-      On a computer: select it with the mouse, Ctrl and C (Mac: Cmd and C).
+      On a computer: select them with the mouse, Ctrl and C (Mac: Cmd and C).
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'A messaging app on a phone. A finger is held on the client''s message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
       marked: [Copy]
     tip: |
-      In an email, hold a finger on the text. Drag the markers over all of it and choose **Copy**.
-
       To select with the mouse, press at the first word, hold the button and move to the last word.
   - title: Paste it into the AI app
     kind: do
@@ -58,9 +57,7 @@ steps:
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Hold your finger in the text field and choose **Paste**. On a computer, press Ctrl and V together (Mac: Cmd and V). Do not send it yet.
-
-      Share only the lines you need, without names, addresses or account numbers.
+      Hold your finger in the field, **Paste**. On a computer: click in the field, Ctrl and V (Mac: Cmd and V). Do not send yet.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
@@ -97,20 +94,39 @@ steps:
 
       **Simpler, the way I talk.**
 
-      AI writes a new reply (2).
+      Press the arrow (2). AI writes a new reply.
     image:
       src: media/shared/chatgpt/phone-shorter.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first reply, 1 marks a short request and 2 the new, shorter reply.'
-  - title: Read it and send it yourself
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first reply, 1 marks a short request typed in the field, not sent yet, and 2 the round button with the arrow.'
+  - title: Check it and copy it
     kind: do
-    away: true
     text: |
       The reply is sent in your name. Check the dates, prices and promises. AI may have added what you did not say.
 
-      Under the reply, press the two sheets. Paste it in your message to the client and delete AI's lines around it. Fill in anything in [square brackets]. Then send it.
+      Under the reply, press the two sheets. The reply is now copied.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the reply, a row of small signs. The first one, two sheets, is circled.'
+  - title: Paste it and send it yourself
+    kind: do
+    away: true
+    only: [android, iphone]
+    text: |
+      In your message to the client, hold a finger in the text box, then **Paste**. Delete AI's lines (“Here is…”) and fill in anything in [square brackets]. Then send it.
+    image:
+      src: media/shared/phone/paste.svg
+      alt: 'A messaging app on a phone. A finger is held in the empty text field at the bottom. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
+      marked: [Paste]
+    tip: The client is very angry? Prepare the reply now, and send it an hour later.
+  - title: Paste it and send it yourself
+    kind: do
+    away: true
+    only: [windows, mac, chromebook]
+    text: |
+      You copied it with the two sheets (1). In your message to the client, click in the text box (2), then Ctrl and V (Mac: Cmd and V). Delete AI's lines (“Here is…”) and fill in anything in [square brackets]. Then send it.
+    image:
+      src: media/shared/chatgpt/copy-paste.svg
+      alt: Left, chatgpt.com. Under ChatGPT's answer the two sheets are ringed (1). An arrow leads right, to a new email at mail.google.com. Its text box is ringed (2).
     tip: The client is very angry? Prepare the reply now, and send it an hour later.
 ---
 You decide what to answer. AI only helps you say it politely and briefly.

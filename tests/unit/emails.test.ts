@@ -29,6 +29,17 @@ describe('build-server emails', () => {
     }
   });
 
+  it("links to the save page of the learner's language, as a link (outside review of clarity round 4: lesson 2 step 7 said to press a link the email did not have)", () => {
+    const out: any = buildEmails(config);
+    for (const lang of config.locales) {
+      const save = `${config.url}${config.basePath}${lang === config.defaultLocale ? '' : `${lang}/`}save/`;
+      for (const name of EMAILS) {
+        expect(out.locales[lang][name].html, `${lang} ${name}`).toContain(`<a href="${save}"`);
+        expect(out.locales[lang][name].text, `${lang} ${name}`).toContain(save);
+      }
+    }
+  });
+
   it('escapes site values in HTML and falls back to the default language', () => {
     const fork = {
       ...config,

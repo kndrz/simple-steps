@@ -1,10 +1,11 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "379de0b55332", practice: "ba66cce38cec"}
+translatedFrom: {lang: lt, source: "ae85c6067589", practice: "8e625a3afee0"}
 countryChecked: [short 4, step 7 tip]
 order: 12
 group: safe
+reviewed: 2026-12-20
 title: "Is this a scam? Check a message or a call with AI"
 summary: A strange text message, email or call. Before you press or pay anything, get a second opinion in a minute.
 minutes: 10
@@ -54,30 +55,26 @@ steps:
     kind: do
     away: true
     text: |
-      Hold your finger on the text, not the link, until a menu appears. Choose **Copy** or the two small sheets.
+      A call, or no message at hand? Go to the next step.
 
-      On a computer: select it with the mouse, Ctrl and C (Mac: Cmd and C).
-
-      A call? See step 4.
+      Do every step on the device with the message. Phone: hold your finger on the text, not the link. In an email, drag the markers over all of it. Then **Copy**. Computer: select the text with the mouse, then Ctrl and C (Mac: Cmd and C).
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small sheets is circled.'
       marked: [Copy]
     tip: |
-      In an email, a finger selects only one word. Drag the markers over all of the text.
-
       To select with the mouse, press at the first word, hold the button and move to the last word.
   - title: Paste the text into the AI app
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
+      Press **Open chatgpt.com**. A window about cookies? **Reject non-essential**.
 
-      Hold your finger in the text field and choose **Paste**. On a computer: Ctrl and V (Mac: Cmd and V). Do not send it yet.
+      A call, or no message? Go to the next step.
+
+      Hold a finger in the field, **Paste**. Computer: click in it, Ctrl and V (Mac: Cmd and V). Don't send yet.
 
       Share only the lines you need, without names, addresses or account numbers.
-
-      A call? See step 4.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
@@ -87,13 +84,11 @@ steps:
   - title: Ask if it is a scam
     kind: do
     text: |
-      Under the pasted text, write: **Is this a scam? What are the warning signs? What should I do?**
+      A call, or no message? First describe it: who wrote or called, what they wanted, how they scared you.
 
-      On a computer, a new line: Shift and Enter.
+      Under the pasted text or your words, write: **Is this a scam? What are the warning signs? What should I do?**
 
-      A call? Describe it in your own words: who called, what they wanted, how they scared you.
-
-      Then press the send button, the arrow next to the text field.
+      On a computer, a new line: Shift and Enter. Then press the arrow next to the field.
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top, with the pasted text and the question in the text field. Enlarged on the right: the round send button with the arrow is circled.'

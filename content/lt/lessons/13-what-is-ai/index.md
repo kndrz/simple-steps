@@ -129,7 +129,7 @@ steps:
       Skaitykite lėtai: kas teisinga, ko trūksta, kas klaidinga?
     image:
       src: media/shared/ai/chat-type.svg
-      alt: DI programėlė, teksto laukelyje parašytos kelios eilutės. Visas laukelis apibrėžtas.
+      alt: DI programėlė, teksto laukelyje parašytos kelios eilutės. Apibrėžtas apvalus mygtukas su rodykle jo gale.
     tip: Tema gali būti jūsų darbas, miestas ar pomėgis. Atsakymas parodys, kiek DI pasitikėti, kai klausiate apie tai, ko patys neišmanote.
   - title: Kur keliauja jūsų žodžiai
     kind: read
@@ -152,7 +152,7 @@ steps:
         - Tai, ką parašote, yra atviras laiškas, o ne užklijuotas.
         - Jis nukeliauja į įmonę, ir ten dirbantys žmonės gali jį perskaityti.
         - Paskui jis įdedamas į stalčių ir ten lieka.
-    tip: Daugelis programėlių iš jūsų pokalbių dar ir moko savo DI. Tai galima išjungti nustatymuose. Kaip tai padaryti kiekvienoje programėlėje, rodo pamoka [Kurį DI pasirinkti](lesson:15-choose-ai).
+    tip: Daugelis programėlių iš jūsų pokalbių dar ir moko savo DI. Tai galima išjungti nustatymuose. Kaip, rodo kiekvienos programėlės pamoka, pavyzdžiui, [Pradėkite su „ChatGPT“](lesson:16-chatgpt).
   - title: Ko DI siųsti nereikia
     kind: read
     text: |

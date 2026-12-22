@@ -55,7 +55,7 @@ steps:
     text: |
       Press the plus sign until the text is big enough.
     image:
-      src: media/shared/browser/ai-ask.svg
+      src: media/shared/browser/agent-stop.svg
       alt: A plus sign marked on the screen.
   - title: Check a page
     kind: read

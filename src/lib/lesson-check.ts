@@ -58,8 +58,10 @@ export interface CheckContext {
   hintWords?(lang: string): HintWords;
   /** How many letters a step of `lang` shows in sight (meta.textBudget, meta.textBudgetStrict; textBudgetOf); left out: not checked. */
   textBudget?(lang: string): TextBudget | undefined;
-  /** How many marks a screenshot under public/ has (capture/picture-marks.json, pictureMarkCount); left out: not checked. */
-  pictureMarks?(publicPath: string): number | undefined;
+  /** How many marks a screenshot under public/ has (capture/picture-marks.json, pictureMarkCount; null: not listed); left out: not checked. */
+  pictureMarks?(publicPath: string): number | null | undefined;
+  /** The device names of `lang` (locales/<lang>.json › platforms › name): words that say whose route a paragraph gives (rule mark-on). */
+  platformNames?(lang: string): string[];
   /** meta.offWords of `lang`, the words that switch something off (rule switch-state); left out: not checked. */
   offWords?(lang: string): string[];
   /** The clip player's own keys of `lang` (player.play, player.replay): under a clip, never in its poster (rule mark-on). */
@@ -193,16 +195,25 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
  *   "www."; the key keeps its capitals. Keys pressed on the way to it in the same window follow after
  *   "+" ("gemini.google.com = Reject all + Read more"): rules label and mark-on skip them too, as no
  *   control of the step's picture.
+ * - `phone`: words that name a phone, "phone", "telefon*" (meta.phoneWords): a paragraph with one,
+ *   a computer word or a device name gives that device's route (rule `mark-on`, `unmarked: device`).
+ * - `skip`: words that send the learner past a step, "skip this step", "go to the next step"
+ *   (meta.skipWords): after a question in a folded tip ("Nothing asked? Go to the next step.") they
+ *   hide the way on of a learner who does not meet the step (rule `skip-in-tip`).
  * Same format as the other lists: comma-separated, small letters, a * ends a stem.
  */
 /** The keys of the optional lists in locales/<lang>.json › meta (HintWords): new-locale leaves them empty. */
-export const HINT_WORDS = ['touchWords', 'computerWords', 'hardWords', 'cookieWindows', 'offWords'] as const;
+export const HINT_WORDS = ['touchWords', 'computerWords', 'hardWords', 'cookieWindows', 'offWords', 'phoneWords', 'skipWords'] as const;
 
 export interface HintWords {
   touch: string[];
   computer: string[];
   hard: { word: string; plain?: string }[];
   cookies: { host: string; key: string; more?: string[] }[];
+  /** Words that name a phone, "phone", "telefon*" (meta.phoneWords): rule mark-on reads a phone's route by them. */
+  phone?: string[];
+  /** Words that send the learner past a step, "skip this step", "go to step" (meta.skipWords): rule skip-in-tip. */
+  skip?: string[];
 }
 
 export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWords {
@@ -221,6 +232,8 @@ export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWord
         const [key = '', ...more] = keys.split('+').map((k) => k.trim());
         return { host: host.toLowerCase().replace(/^www\./, ''), key, ...(more.length ? { more } : {}) };
       }),
+    phone: list(meta?.phoneWords),
+    skip: list(meta?.skipWords),
   };
 }
 
@@ -847,6 +860,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
         keyAddress: openLink(step.open)?.address,
         cookieKeys: step.video ? [...cookieKeys, ...(ctx.playerKeys?.(lang) ?? [])] : cookieKeys,
         offWords: ctx.offWords?.(lang) ?? [],
+        deviceWords: [...(hints?.computer ?? []), ...(hints?.phone ?? []), ...(ctx.platformNames?.(lang) ?? [])],
       },
       add,
     );
@@ -897,6 +911,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkBrowsers(lesson, add);
   checkWayBack(lesson, practice?.try?.step, add);
   if (hints) checkTouch(lesson, hints, add);
+  if (hints) checkSkipInTip(lesson, hints, add);
   checkMacKeys(lesson, add);
   if (hints) checkFirstVisit(lesson, hints, add);
   checkRecipe(lesson, add, practice?.try?.step);
@@ -1388,6 +1403,32 @@ function checkTouch(lesson: Lesson, words: HintWords, add: Add) {
       'touch',
       `step ${i + 1}`,
       `"${clip(sentence)}" can only be done on a phone (meta.touchWords), but the lesson is for computers too: say in the text (in sight: the tip waits folded) what to do on a computer (meta.computerWords: "On a computer, select the text with the mouse, then press Ctrl and C"), or give the step a version for computers (only:) (docs/LESSONS.md#one-lesson-several-devices)`,
+    );
+  }
+}
+
+/**
+ * "Nothing asked? Go to the next step." in a folded tip: the learner who does not meet the step's
+ * page, button or question is the one who never opens Help, and stops (clarity round 4: lesson 1
+ * step 4, "Google offers addresses straight away? Go to the next step."; lesson 16 step 4, "A
+ * computer without a microphone? Skip this step."). The case and its way on stand in sight, in the
+ * step's text. Rule `skip-in-tip`, an error: a sentence of the tip that follows a question and
+ * starts with a word of meta.skipWords; silent while a language has none.
+ */
+function checkSkipInTip(lesson: Lesson, words: HintWords, add: Add) {
+  const skip = (words.skip ?? []).map(wordPattern);
+  if (!skip.length) return;
+  for (const [i, step] of lesson.steps.entries()) {
+    const found = (step.tip ?? '').match(/[^.!?…\n]*\?\s+[^.!?…\n]*[.!…]?/g)?.find((s) => {
+      const after = s.slice(s.indexOf('?') + 1).trim();
+      return skip.some((w) => w.test(after) && after.search(w) === 0);
+    });
+    if (!found) continue;
+    add(
+      'error',
+      'skip-in-tip',
+      `step ${i + 1} › tip`,
+      `"${clip(found.trim())}" is a way on, folded under "Help", that the learner who needs it never opens: say it in the step's text, in sight (meta.skipWords) (docs/LESSONS.md#less-to-read)`,
     );
   }
 }

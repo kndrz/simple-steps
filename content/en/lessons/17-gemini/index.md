@@ -35,15 +35,17 @@
 # - Not on a help page: the microphone in the text field of the website and the look of the
 #   "Add files" button (steps 4 and 5 name them by their signs).
 #   Nobody signed in to write this lesson. Check the words on a real screen: capture/manual/ai-providers.md.
-# - Pictures: steps 1 to 5 are the real page of gemini.google.com before signing in, made by
-#   capture/17-gemini.ts in each language. Steps 6 to 8 need an account: they are drawings of
+# - Pictures: steps 1 to 4 are the real page of gemini.google.com before signing in, made by
+#   capture/17-gemini.ts in each language. Step 5 is a drawing, so that the menu behind the plus
+#   sign shows (review of round 3). Steps 6 to 8 need an account: they are drawings of
 #   Gemini's own layout without its words (public/media/shared/gemini/). A person may replace them
 #   with real screenshots: capture/manual/ai-providers.md.
 # Translators: Google's help pages exist in most languages (add ?hl=<code> to the addresses above).
 # Write each bold button name as your language's page shows it.
 id: 17-gemini
 status: published
-translatedFrom: {lang: lt, source: "9b2e2e5881f2", practice: "48437d1aa1dc"}
+unverified: "steps 6 to 8 need an account: their words and drawings follow Google's help pages (read 2026-12-20), not a signed-in screen. Still to see: the settings path and the tick's words, Temporary chat next to New chat, More at the top of an open chat on a phone, and what a work or school account shows instead"
+translatedFrom: {lang: lt, source: "234274a62a8e", practice: "de224c0a6cc1"}
 order: 17
 group: ai
 title: Start with Gemini
@@ -59,7 +61,7 @@ short:
   - Gemini is an AI app from the company Google, free with a Google account. Press **Open gemini.google.com** below. A window about cookies? Press **Reject all** (if it is not there, first **Read more**).
   - Do you have Gmail or an Android phone? Then you already have a Google account.
   - Ask in plain words. Type, speak into the microphone or add a photo (the plus sign).
-  - 'Switch off AI training on your chats: **Settings**, **Gemini History**, remove the tick from **Chat content including text & uploads**.'
+  - 'Switch off AI training on your chats: **Settings**, **Gemini History**, remove the tick from **Chat content including text & uploads**. Then press **Turn off**.'
   - There is no need to send AI your passwords or card PINs. For a private question, use **Temporary chat**.
 open: https://gemini.google.com
 explain:
@@ -84,15 +86,15 @@ steps:
   - title: Sign in with your Google account
     kind: do
     text: |
-      Gemini needs a Google account for almost everything. Do you have Gmail or an Android phone? Then you already have one.
+      Gemini needs a Google account. Gmail or an Android phone? Then you have one. None? The lesson “Create an email address” makes one; then come back here.
 
-      Press **Sign in** and choose your account, or type its email address.
+      Press **Sign in** and choose your account, or type its email address. No **Sign in** at the top right? You are signed in: go on to step 3.
     image:
       src: third-party/en/17-gemini/2.webp
       alt: The Gemini page. An arrow points at the Sign in button at the top right, which is circled.
       marked: [Sign in]
       credit: Gemini is a trademark of Google LLC.
-    tip: No Google account yet? [Create an email address](lesson:01-email). In that lesson you make one. An offer to pay for a bigger plan? You do not need it. Close that offer.
+    tip: An offer to pay for a bigger plan? You do not need it. Close that offer.
   - title: Ask your first question
     kind: do
     text: |
@@ -105,7 +107,7 @@ steps:
       src: third-party/en/17-gemini/3.webp
       alt: The Gemini page with the question typed in the field at the bottom. An arrow points at the round button with an arrow at the right end of the field, which is circled.
       credit: Gemini is a trademark of Google LLC.
-    tip: The answer appears after a few seconds. Too long? Write **Shorter.** More about asking is in the lesson [Your first question to AI](lesson:05-first-ai-question). The pictures show the page before signing in. On your screen, your account picture is where Sign in was.
+    tip: The answer appears after a few seconds. Too long? Write **Shorter.** More about asking is in the lesson “Your first question to AI”. The pictures show the page before signing in. On your screen, your account picture is where Sign in was.
   - title: Talk instead of typing
     kind: do
     text: |
@@ -120,27 +122,28 @@ steps:
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus sign (**+**), then **Photos**. On a computer: **Upload files**. Pick the photo.
+      Press the plus sign (**+**) (1), then **Upload files** (2). On a phone: **Photos** (2). Pick the photo.
 
       Write your question and send it. For example:
 
       **What is this plant, and how do I look after it?**
     image:
-      src: third-party/en/17-gemini/5.webp
-      alt: The Gemini page. An arrow points at the plus sign at the left end of the text field, which is circled.
-      marked: [+]
+      src: media/shared/gemini/upload.svg
+      alt: 'Gemini on a computer (left) and a phone (right). On both, 1 is the plus sign and 2 a menu line above it: the computer''s first, with an arrow up; the phone''s second, with a picture.'
+      marked: [+, Upload files, Photos]
       credit: Gemini is a trademark of Google LLC.
-    tip: 'Gemini can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
+    tip: 'Gemini can look at a plant, a broken part, a letter or an error on a screen. A whole lesson on this, with a letter as the example: “Photo of a letter: ask AI”.'
   - title: Switch off training on your chats
     kind: do
     text: |
-      On a phone, first press the three lines at the top left. Press **Settings** (1), then **Gemini History** (2). On a phone that line is called **History**.
+      Phone: first the three lines, top left. Press **Settings** (1), **Gemini History** (2) (phone: **History**).
 
-      Remove the tick (✓) from **Chat content including text & uploads** (3). Press **Turn off** (4).
+      Remove the tick (✓) from **Chat content including text & uploads** (3), then **Turn off** (4). Missing? A work or school account: skip.
     image:
       src: media/shared/gemini/history.svg
       alt: The Gemini page. 1 is the settings, with a gear, at the bottom of the side panel. 2 is the line with a clock in the small menu. 3 is a ticked box, circled. 4 is the dark button, circled.
       marked: [Settings, Gemini History, Chat content including text & uploads, Turn off]
+      unmarked: {History: device}
     tip: |
       If you change nothing, Google may use your chats to train its AI. Your chats stay as they are.
 
@@ -151,7 +154,7 @@ steps:
     text: |
       Menu closed? Open it: the three lines (1). Next to **New chat** (2), press **Temporary chat** (3): the speech bubble drawn with a dashed line.
 
-      Ask as usual. Once you leave the chat, you cannot open it again.
+      Ask as usual. None? A work or school account lacks it: skip.
     image:
       src: media/shared/gemini/temporary.svg
       alt: The side panel of Gemini. 1 is the menu sign at the top. 2 is the line for a new chat, with a pen. 3 is the speech bubble drawn with a dashed line next to it, circled.
@@ -167,16 +170,16 @@ steps:
         - A temporary chat is not filed. Once you leave, you cannot reopen it.
         - Google still keeps its own copy for about two months.
         - So nothing goes into your folder, but it is not a secret.
-    tip: A temporary chat does not appear in your list of chats, and it is not used for training. Google still keeps it for about two months.
+    tip: Once you leave the chat, you cannot open it again. A temporary chat does not appear in your list of chats, and it is not used for training. Google still keeps it for about two months.
   - title: Delete chats you no longer need
     kind: do
     text: |
-      On a phone, first press the three lines at the top left.
+      On a computer, press the three dots next to the chat, **More** (1), then **Delete** (2). The dots show when the mouse is on the chat.
 
-      Next to the chat, press the three dots, **More** (1), then **Delete** (2). If it asks again, press **Delete** again. On a computer, the dots appear when you move the mouse over the chat.
+      On a phone, open the menu at the top left, then the chat. At the top, press **More** (3), then **Delete** (4). Asked again? **Delete** once more.
     image:
       src: media/shared/gemini/delete.svg
-      alt: The list of chats in the side panel of Gemini. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.
+      alt: 'Left, a computer: 1 is the three dots next to a chat in Gemini''s side panel, 2 the line with a bin in its menu. Right, a phone with a chat open: 3 is the three dots at the top, 4 the line with a bin.'
       marked: [More, Delete]
     tip: 'In the phone app: press and hold the chat, then **Delete**. All chats at once: open **Gemini History**, press **Delete** above the list, then **All time**. A deleted chat cannot be brought back. Chats that people have already read are kept for up to three years, even after you delete them.'
 ---

@@ -49,7 +49,7 @@
 # paragraph of the introduction to say so.
 id: 18-claude
 status: published
-translatedFrom: {lang: lt, source: "aa390ac80126", practice: "7e3565300566"}
+translatedFrom: {lang: lt, source: "7982ef8d6cd6", practice: "7e3565300566"}
 unverified: the sign-in page and its cookie window were read live, signed out (2026-12-20); everything after the login link (the phone number, Verify code) and every signed-in screen come from Anthropic's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 18
 group: ai
@@ -91,15 +91,18 @@ steps:
     kind: do
     away: notice
     text: |
-      Type your email address (1) and press **Continue with email** (2). In your mail, open the email, press its link and go on in the page it opens.
+      A field to ask in, not this page? Go on to step 3.
 
-      Then type your own mobile number (it cannot be changed later) and the code that comes by text message. Press **Verify code**.
+      Type your email (1), press **Continue with email** (2), then the email's link. On another device? It shows a code: type it here.
+
+      Then your own mobile number (it cannot be changed later), the code sent by text, and **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
       alt: The Claude sign-in page. 1 marks the field for an email address, 2 the dark button under it. The Google button above them is not marked.
       marked: [Continue with email]
+      unmarked: {Verify code: later}
     tip: |
-      The email's subject is “Secure link to log in to Claude.ai”. Have a Google account? You can press **Continue with Google** instead. Opened the email on another device? The link shows a code: type it where you are signing up.
+      The email's subject is “Secure link to log in to Claude.ai”. Have a Google account? You can press **Continue with Google** instead.
 
       Text message code (six digits) on this phone? Read it in the notification at the top of the screen, without opening the message. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it.
   - title: Ask your first question
@@ -124,6 +127,7 @@ steps:
       src: media/shared/claude/voice.svg
       alt: The Claude page. In the lower right corner of the text field, the button with sound waves is circled.
       marked: [sound waves]
+      unmarked: {Stop: later}
     tip: In the phone app, this button is next to the microphone. Voice does not work equally well in every language yet. Does Claude mishear you? Type instead. The spoken language is set in **Settings**, **Capabilities**, **Voice**.
   - title: Ask about a photo
     kind: do
@@ -152,13 +156,13 @@ steps:
   - title: Use a temporary chat for private matters
     kind: do
     text: |
-      Press the plus sign at the top of the menu (on a phone, open the menu first). Then press the ghost sign (1) at the top right. A black border and **Incognito chat** (2) appear.
+      Press the plus sign at the top of the menu (1); on a phone, open the menu first. Then press the ghost sign (2) at the top right. A black border and **Incognito chat** (3) appear.
 
-      To finish, press the **x** (3): the chat is gone.
+      To finish, press the **x** (4): the chat is gone.
     image:
       src: media/shared/claude/temporary.svg
-      alt: 'Two Claude pages with an arrow between them. First, 1 is the ghost sign at the top right, circled. Then the chat has a black border: 2 is a label at the top left, 3 is the x at the top right.'
-      marked: [Incognito chat, x]
+      alt: 'Two Claude pages. First, 1 is the plus sign at the top of the menu, 2 the ghost sign at the top right. Then a black border: 3 is a label at the top left, 4 the x at the top right.'
+      marked: [plus sign, ghost sign, Incognito chat, x]
     explain:
       diagram: what-goes-where
       rows:

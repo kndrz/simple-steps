@@ -14,7 +14,7 @@
 # write them as your phone shows them. Use a first name that is common in your country.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: "5470371fed7b", practice: "549cd1b5d1c2"}
+translatedFrom: {lang: lt, source: "436051408477", practice: "549cd1b5d1c2"}
 order: 7
 group: talk
 reviewed: 2026-12-19
@@ -69,10 +69,10 @@ steps:
       - **Less formal.**
       - **Funnier.**
 
-      AI writes a new message (2). You can ask as many times as you like.
+      Press the arrow (2). AI writes a new message. You can ask as many times as you like.
     image:
       src: media/shared/chatgpt/phone-shorter.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first message, 1 marks a short request and 2 the new, shorter message.'
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first message, 1 marks a short request typed in the field, not sent yet, and 2 the round button with the arrow.'
   - title: Copy the message
     kind: do
     text: |
@@ -88,19 +88,19 @@ steps:
     text: |
       Open your chat with that person. Hold a finger in the field and choose **Paste**.
 
-      On a computer? Open the chat on it, not on your phone. Click in the field, press Ctrl and V together (Mac: Cmd and V).
+      On a computer? Paste it into a chat or an email there. Click in the field, press Ctrl and V together (Mac: Cmd and V).
 
-      Change what you like into your own words. Write your name at the end.
+      Change what you like into your own words.
     image:
       src: media/shared/phone/paste.svg
       alt: 'A messaging app on a phone. A finger is held in the empty text field at the bottom. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
       marked: [Paste]
-    tip: You do not write messages on this computer? Paste it into an email, or do this lesson on your phone.
+    tip: No chat and no email on this computer? Do this lesson on your phone.
   - title: Read it and send it
     kind: do
     away: true
     text: |
-      Delete AI's lines before and after the message (“Here is…”). Would you say it this way yourself?
+      Delete AI's lines before and after the message (“Here is…”). Write your name at the end. Would you say it this way yourself?
 
       If yes, send it.
     image:

@@ -21,8 +21,10 @@
 #   (February 2026): https://www.theregister.com/2026/02/12/30_chrome_extensions_ai/
 # - Edge (step 3): the Extensions button to the right of the address bar (or Settings and more > Extensions),
 #   then "Get Extensions for Microsoft Edge", then "Get". In the Chrome Web Store, Edge shows "Get" and may ask
-#   "Allow extensions from other stores" > "Allow" (the Edge help page above, checked 2026-12-19). The lesson
-#   sends Edge users to the Edge store only.
+#   "Allow extensions from other stores" > "Allow" (the Edge help page above, checked 2026-12-19, again
+#   2026-12-20). One route since 2026-12-20 (outside review): Edge users use the Chrome Web Store too; step 6
+#   names Edge's "Get" and "Allow", step 8 its "Remove from Microsoft Edge" (same page: Extensions > More
+#   actions > Remove from Microsoft Edge > Remove).
 # - Cookie window (step 3 text): for a browser not signed in to Google (in the EU), chromewebstore.google.com
 #   redirects to consent.google.com: "Before you continue to Google", buttons "Reject all" / "Accept all"
 #   (live page, Chromium without an account, en-GB, checked 2026-12-19). Same line as lesson 22.
@@ -34,7 +36,8 @@
 # pages above exist in most languages (add ?hl=<code> to the address). This lesson has no country facts.
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: "4367a99419ce", practice: "b0bdc83f71a2"}
+translatedFrom: {lang: lt, source: "9026780553c8", practice: "3b70305bd840"}
+unverified: "Edge's words (Get, Allow, Add extension, Extensions, More actions, Remove from Microsoft Edge, Remove) come from Microsoft's help page (read 2026-12-22), not a real Edge screen; Chrome's words were read on the live store, Google's help pages and Chromium's string files"
 order: 20
 group: internet
 reviewed: 2026-12-20
@@ -86,15 +89,15 @@ steps:
     text: |
       Press **Open chromewebstore.google.com**: the Chrome Web Store opens in a new tab. A window about cookies? Press **Reject all**.
 
-      You use Edge? Here you only look: do not press “Get”.
+      Edge uses this store too. Never add extensions from an advert or an email.
     image:
       src: third-party/en/20-browser-extensions/3.webp
       alt: A browser bar with the address chromewebstore.google.com, circled. Under it is the front page of the Chrome Web Store.
       credit: Chrome is a trademark of Google LLC.
     tip: |
-      The Chrome Web Store belongs to Google. Take extensions for the Chrome browser from there, never from a window that says you must install something.
+      The Chrome Web Store belongs to Google. Take extensions for Chrome or Edge from there, never from a window that says you must install something.
 
-      The Edge store: press the button with a puzzle piece to the right of the address bar (**Extensions**). Not there? Press the three dots at the top right, then **Extensions**. Then press **Get Extensions for Microsoft Edge**. Check the same things: who made it, what people write and what it asks for.
+      Edge also has a store of its own. If you use it, check the same things: who made it, what people write and what it asks for.
   - title: Look at who made it
     kind: do
     text: |
@@ -116,18 +119,20 @@ steps:
       src: third-party/en/20-browser-extensions/5.webp
       alt: The same page of the extension. The line with the stars, the number of users and the year of the latest update is circled. An arrow points at the link “ratings” under the stars.
       marked: [ratings]
+      unmarked: {Sort by: later, Lowest to highest rating: later}
       credit: Chrome is a trademark of Google LLC.
     tip: 'The stars are only a start. The worst reviews show what people complain about. Many users and a badge are good signs, not proof: one fake AI extension had a badge from the store.'
   - title: Read what it asks for
     kind: do
     text: |
-      In Edge, only read this step. Press **Add to Chrome**. A window lists what the extension will be able to do.
+      Press **Add to Chrome** (in Edge: **Get**, then **Allow** if asked). A window lists what the extension can do.
 
-      The widest permission is **Read and change all your data on all websites** (1): the extension sees everything. Too much, or not sure? Press **Cancel** (2), the light key: nothing is added.
+      The widest is **Read and change all your data on all websites** (1): it sees everything. Too much, or not sure? Press **Cancel** (2): nothing is added. Fine with it? Press **Add extension** (3).
     image:
       src: media/shared/browser/extension-asks.svg
-      alt: A small window with the name of the extension, two lines that each start with an eye, and two keys under them. 1 is the two lines, circled. 2 is the light key, circled.
-      marked: [Read and change all your data on all websites, Cancel]
+      alt: A small window with the name of the extension, two lines that each start with an eye, and two keys under them. 1 is the two lines, circled. 2 is the light key, circled. 3 is the dark key, circled.
+      marked: [Read and change all your data on all websites, Cancel, Add extension]
+      unmarked: {Add to Chrome: earlier, Get: earlier, Allow: earlier}
     explain:
       diagram: compare
       left: {parts: [someone, {show: key, look: amber}], mark: tick}
@@ -138,30 +143,31 @@ steps:
         - A plumber needs the bathroom key, not the key to every room.
         - '**Read and change all your data on all websites** is the whole key ring.'
         - Some honest tools do need it. You cannot see why? Press **Cancel**.
-    tip: A spelling checker needs that permission. A calculator does not. You agree with the list? Press **Add extension**. You only wanted to look? Press **Cancel** too.
+    tip: A spelling checker needs that permission. A calculator does not. You only wanted to look? Press **Cancel** too.
   - title: Keep it where you can see it
     kind: do
     text: |
-      You added nothing, or you use Edge? Just read this step and the next one.
+      You added nothing? Just read this step and the next one.
 
       At the top right, press the button with a puzzle piece, **Extensions** (1). In the list, press the pin next to the extension's name (2).
     image:
       src: media/shared/browser/extension-pin.svg
       alt: The puzzle button at the top right, marked 1. In the list under it, the pin next to the first extension is circled and marked 2.
       marked: [Extensions]
-    tip: Now the extension has its own button next to the address bar. Press it when you need the extension.
+    tip: Now the extension has its own button next to the address bar. Press it when you need the extension. In Edge the sign next to the name may look different. It does the same.
   - title: Remove an extension
     kind: do
     text: |
       Press the button with a puzzle piece again. Next to the extension you want to remove, press the three dots (1).
 
-      In the menu, choose **Remove from Chrome** (2). Then confirm with **Remove**.
+      In the menu, choose **Remove from Chrome** (2), in Edge **Remove from Microsoft Edge**. Then confirm with **Remove**.
 
       You can add it again later from the store.
     image:
       src: media/shared/browser/extension-remove.svg
       alt: The list of extensions. The three dots next to the first one are marked 1. In the menu that opened, the line with a bin is circled and marked 2.
-      marked: [Remove from Chrome]
+      marked: [Remove from Chrome, Remove from Microsoft Edge]
+      unmarked: {Remove: later}
     tip: Remove everything you do not use or do not remember adding.
   - title: Signs that something is wrong
     kind: spot
@@ -180,4 +186,4 @@ steps:
 ---
 An extension adds something to your browser: it blocks adverts, checks spelling, translates. A bad one can read everything you do on the internet. This lesson shows how to tell them apart.
 
-You need the Chrome browser on a computer. To follow the steps you do not have to add anything: you can look, and then press **Cancel**.
+You need Chrome or Edge on a computer. To follow the steps you do not have to add anything: you can look, and then press **Cancel**.

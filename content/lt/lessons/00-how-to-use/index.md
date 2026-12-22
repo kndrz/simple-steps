@@ -53,8 +53,9 @@ steps:
       Apačioje **Padariau, toliau** pažymi žingsnį ir veda toliau: užtenka jo vieno. **Praleisti šį žingsnį** veda toliau be varnelės.
     image:
       src: media/lt/00-how-to-use/3.webp
-      alt: Pamokos ekrano nuotrauka. Rodyklė rodo į langelį „Padariau“. Jame žalia varnelė.
+      alt: Pamokos ekrano nuotrauka. Rodyklė rodo į langelį „Padariau“. Jis dar tuščias.
       marked: [Padariau]
+      unmarked: {'Padariau, toliau': later, Praleisti šį žingsnį: later}
     tip: Skrituliukai viršuje rodo kiekvieną žingsnį. Žalias su varnele – padaryta. Pilkas – praleista ar perskaityta. Tuščias – dar nematyta.
   - title: Padidinkite paveikslėlį
     kind: do
@@ -66,6 +67,7 @@ steps:
       src: media/lt/00-how-to-use/4.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į juostą „Padidinti paveikslėlį“ po paveikslėliu.
       marked: [Padidinti paveikslėlį]
+      unmarked: {Didesnis: later, Mažesnis: later, Užverti paveikslėlį: later}
   - title: Kaip žiūrėti vaizdo įrašą
     kind: do
     text: |
@@ -121,9 +123,11 @@ steps:
     comeBack: true
     open: https://lt.wikipedia.org
     text: |
-      **Atidaryti lt.wikipedia.org** atveria svetainę naujame skirtuke, o ši pamoka lieka atverta.
+      **Atidaryti lt.wikipedia.org** atveria svetainę naujame skirtuke.
 
-      Grįžti čia: paspauskite **⋯** (ar du kvadratėlius) apačioje dešinėje (1), **Visi skirtukai** (2) ir šios pamokos skirtuką (3). Į svetainę pereisite paspaudę jos skirtuką (4).
+      Grįžti čia: paspauskite **⋯** apačioje dešinėje (1), **Visi skirtukai** (2) ir šios pamokos skirtuką (3). Į svetainę – jos skirtuką (4).
+
+      Vietoj **⋯** du kvadratėliai? Paspauskite juos ir pamokos skirtuką.
 
       Pabandykite: paspauskite mygtuką ir grįžkite čia.
     image:
@@ -131,7 +135,7 @@ steps:
       alt: 'Trys „iPhone“ telefonai. 1: apibrėžtas ⋯ apačioje, virš jo meniu. 2: eilutė su dviem kvadratėliais. 3 ir 4: atverti skirtukai, apibrėžti pamokos ir svetainės. 5: programėlių sąrašas.'
       marked: [⋯, Visi skirtukai]
     tip: |
-      Tokį mygtuką rasite daugelyje pamokų. Apačioje dešinėje vietoj **⋯** du kvadratėliai? Paspauskite juos, tada šios pamokos skirtuką. Telefoną laikote gulsčiai? Skirtukai yra eilutėje viršuje: paspauskite reikiamą.
+      Tokį mygtuką rasite daugelyje pamokų. Telefoną laikote gulsčiai? Skirtukai yra eilutėje viršuje: paspauskite reikiamą.
 
       Atsivėrė programėlė, ne „Safari“? Perbraukite nuo apatinio ekrano krašto į viršų, palaikykite ir paspauskite „Safari“ (5). Po ekranu apvalus mygtukas? Paspauskite jį du kartus – atsivers programėlių sąrašas.
     # „Chrome“, „Firefox“ ir „Edge“ „iPhone“ telefone (src/lib/open-link.ts › BROWSER_WAYS): skirtukų mygtukas,

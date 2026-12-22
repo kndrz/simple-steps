@@ -99,7 +99,7 @@ steps' text and warning letters and take the middle one ([LESSONS.md](LESSONS.md
 translate; once your published steps fit your own number, set it to `"true"` (English and
 Lithuanian did on 2026-12-19, after the second clarity round trimmed every step).
 
-**Six more lists are optional.** `new-locale` leaves all but `cookieWindows` empty too, and an
+**Seven more lists are optional.** `new-locale` leaves all but `cookieWindows` empty too, and an
 empty list keeps its rule silent, so fill them when your lessons are written. It copies
 `cookieWindows`: the copied lessons name those keys until you translate them; then write the keys
 as the windows say them in your language (rule `first-visit` names any it misses):
@@ -111,6 +111,8 @@ as the windows say them in your language (rule `first-visit` names any it misses
 | `hardWords` | phrases beginners of your language misread, each with plainer words after `=` | by default = unless you change it, above all = most important … | jungiatės = prisijungiate |
 | `cookieWindows` | websites that show a stranger a window about cookies first, each with the key to press there after `=`, as the window says it in your language; a key pressed on the way to it in the same window follows after `+` | google.com = Reject all, gemini.google.com = Reject all + Read more … | google.com = Atmesti viską … |
 | `offWords` | what tells to switch something off or untick it | switch off, turn off, untick … | išjunk\*, nuimkite varnel\* … |
+| `phoneWords` | what names a phone, so a paragraph that gives a phone's own route reads as one (rule `mark-on`, `unmarked: device`; computer words and the device names count too) | phone, phones … | telefon\* |
+| `skipWords` | what sends the learner past a step, so a folded tip cannot hide that way on (rule `skip-in-tip`) | skip this step, go to the next step, go to step … | praleiskite, eikite prie kito žingsnio, eikite į … |
 
 Rule `touch` (an error in a published lesson): a step to do in a lesson for computers too that
 says something only a phone does ("hold a finger on the text") says in its text or warning (in
@@ -332,7 +334,7 @@ check:
 ## Placeholders
 
 In content files you can use values from `site.config.yaml`:
-`{{site.name}}`, `{{site.domain}}`, `{{site.url}}`, `{{operator.name}}`, `{{operator.email}}`, `{{operator.address}}`, `{{legal.lastUpdated}}`, `{{legal.dataProtectionAuthority.name}}` …
+`{{site.name}}`, `{{site.domain}}`, `{{site.url}}`, `{{site.home}}` (this language's home page, ending in `/`), `{{operator.name}}`, `{{operator.email}}`, `{{operator.address}}`, `{{legal.lastUpdated}}`, `{{legal.dataProtectionAuthority.name}}` …
 and blocks: `{{#if features.progressSync}} … {{else}} … {{/if}}`. A typo stops the build with the file name.
 
 ## Check

@@ -8,7 +8,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "b23cba3a6519", practice: "8b2ef37da83a"}
+translatedFrom: {lang: lt, source: "e8eb4792e209", practice: "495e2572599c"}
 order: 23
 group: device
 title: Type in a box
@@ -54,6 +54,8 @@ steps:
       1. A capital letter: first press the arrow pointing up, then the letter.
       2. A space: the longest key.
       3. A mistake: the arrow with a cross deletes the letter before the line.
+
+      On a computer: Shift for a capital letter, Backspace for a mistake.
     image:
       src: media/shared/basics/keyboard-keys.svg
       alt: 'A phone keyboard, its lower part enlarged. 1 is the arrow pointing up, 2 the long space key, 3 the arrow with a cross.'
@@ -63,29 +65,33 @@ steps:
     away: true
     text: |
       Now for real. Find the notes app on your phone: its icon looks like a notepad. Press it.
+
+      No notes app? Open your messages app and any chat. Press the box at the bottom where you type.
+
+      On a computer, any notes or text program will do.
     image:
       src: media/shared/basics/home-notes.svg
       alt: A phone's home screen with app icons. The notes app, which looks like a notepad, is circled.
-    tip: On an iPhone it is called Notes; on an Android phone, Keep or Samsung Notes. On a computer, any notes or text app will do. No notes app? Write a message to someone you know.
+    tip: On an iPhone it is called Notes; on an Android phone, Keep or Samsung Notes.
   - title: Type a short list
     kind: do
     away: true
     text: |
-      Start a new note: press the plus sign **+** (1).
+      In the notes app, start a new note: press the plus sign **+** or the pencil (1). In a chat, skip this: you type in its box.
 
-      Type a short list (2), for example: bread, milk, apples.
+      Type a short list (2), for example: bread, milk, apples. In a chat, do not send it.
     image:
       src: media/shared/basics/note-type.svg
       alt: 'Two phones with a notes app. 1: the round plus sign in the list of notes, circled. 2: a new note with three typed lines, circled.'
       marked: [+]
-    tip: Some apps show a pencil instead of the plus sign. A note keeps itself; there is nothing to save.
+    tip: A note keeps itself; there is nothing to save.
   - title: Fix a word
     kind: do
     away: true
     text: |
       Press right after a word, so the line blinks there (1).
 
-      Press the arrow with a cross (2) until the word is gone. Then type it again.
+      Press the arrow with a cross (2) until the word is gone. Then type it again. On a computer: Backspace.
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'A note and the keyboard on a phone. 1: the blinking line right after an underlined word. 2: the arrow with a cross, circled.'

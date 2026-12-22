@@ -23,7 +23,7 @@
  * before them (migration 1766220000_ticks_not_visits dropped its old step rows). A LATER row for a
  * lesson learners can tick needs more in the same pull request: a server migration that renumbers
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
- * The simple rows have theirs: 1766300000_simple_steps_out.
+ * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps.
  *
  * Pure: no storage, no clock.
  */
@@ -50,6 +50,19 @@ export const STEP_MOVES: readonly StepMove[] = [
   { id: '2026-12-simple-12', lesson: '12-scam-check', removed: [3], inserted: [] },
   { id: '2026-12-simple-08', lesson: '08-part-photo', removed: [6], inserted: [] },
   { id: '2026-12-simple-09', lesson: '09-quote-invoice', removed: [1], inserted: [] },
+  // Lesson 21: Edge's switch gets a step to read of its own (9) before the one task "Switch it off"
+  // (10, the old 9, in any browser: its tick moves with it). Two tasks, one per browser, could never
+  // both be ticked (outside review of clarity round 4, 21.9).
+  { id: '2026-12-clear-21', lesson: '21-ai-in-browser', inserted: [9] },
+  // Lessons 9 and 10: copying AI's text is a step of its own (in the AI's tab), before pasting and
+  // sending it (in the email or messaging app), written once for phones (the old step's place: it
+  // keeps its tick) and once for computers (outside review of clarity round 4, 9.5 and 10.6).
+  { id: '2026-12-clear-09', lesson: '09-quote-invoice', inserted: [5, 7] },
+  { id: '2026-12-clear-10', lesson: '10-client-reply', inserted: [6, 8] },
+  // Lesson 11 step 1 and lesson 22 step 5 get a computer's and a phone's own version: the new entry
+  // comes after the old one, which keeps its number (outside review of clarity round 4, 11.1, 22.5).
+  { id: '2026-12-clear-11', lesson: '11-explain-document', inserted: [2] },
+  { id: '2026-12-clear-22', lesson: '22-find-a-recipe', inserted: [6] },
 ];
 
 /** One step number after a move, or null when its step went out. */
