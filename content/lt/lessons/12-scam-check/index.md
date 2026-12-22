@@ -58,18 +58,16 @@ steps:
     kind: do
     away: true
     text: |
-      Viską darykite įrenginyje, kuriame yra žinutė. Palaikykite pirštą ant teksto, ne ant nuorodos, ir pasirinkite **Kopijuoti** arba du lapelius.
+      Viską darykite įrenginyje, kuriame yra žinutė. Palaikykite pirštą ant teksto, ne ant nuorodos, ir pasirinkite **Kopijuoti** arba du lapelius. El. laiške pirma patempkite žymeklius per tekstą.
 
       Kompiuteryje: pažymėkite pele, „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
 
-      Skambutis? Jį aprašysite 4 žingsnyje.
+      Skambutis ar žinutės nėra? – 4 žingsnis.
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'Žinutė nuo nežinomo siuntėjo su mėlyna nuoroda. Pirštas laikomas ant žodžių, ne ant nuorodos. Dešinėje padidinta: atsiradusiame meniu apibrėžta eilutė su dviem lapeliais.'
       marked: [Kopijuoti]
     tip: |
-      El. laiške pirštu pažymimas tik vienas žodis: patempkite žymeklius per visą tekstą.
-
       Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite iki paskutinio žodžio.
   - title: Įklijuokite tekstą į DI programėlę
     kind: do
@@ -79,9 +77,7 @@ steps:
 
       Laikykite pirštą laukelyje, **Įklijuoti**. Kompiuteryje spustelėkite laukelį, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
 
-      Siųskite tik tai, ko reikia – be vardų, adresų ir sąskaitų numerių.
-
-      Skambutis? – 4 žingsnis.
+      Skambutis ar žinutės nėra? Nieko neįklijuokite, eikite į 4 žingsnį.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -95,9 +91,9 @@ steps:
 
       Kompiuteryje nauja eilutė – „Shift“ ir „Enter“.
 
-      Tai buvo skambutis? Aprašykite jį savais žodžiais: kas skambino, ko prašė, kuo gąsdino.
+      Skambutis ar žinutės nėra? Aprašykite savais žodžiais: kas rašė ar skambino, ko prašė, kuo gąsdino.
 
-      Tada paspauskite siuntimo mygtuką – rodyklę šalia teksto laukelio.
+      Tada paspauskite rodyklę šalia laukelio.
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – įklijuotas tekstas ir klausimas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'

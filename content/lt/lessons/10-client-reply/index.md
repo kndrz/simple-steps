@@ -40,7 +40,7 @@ steps:
     kind: do
     away: true
     text: |
-      Visus žingsnius darykite tame įrenginyje, kuriame yra kliento žinutė. Palaikykite ant jos pirštą ir pasirinkite **Kopijuoti** arba du lapelius.
+      Visus žingsnius darykite tame įrenginyje, kuriame yra kliento žinutė. Palaikykite ant jos pirštą ir pasirinkite **Kopijuoti** arba du lapelius. El. laiške pirma patempkite žymeklius per visą tekstą.
 
       Kompiuteryje: pažymėkite pele, „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
     image:
@@ -48,8 +48,6 @@ steps:
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant kliento žinutės, po ja atsirado meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
       marked: [Kopijuoti]
     tip: |
-      El. laiške palaikykite pirštą ant teksto, patempkite žymeklius per visą tekstą ir pasirinkite **Kopijuoti**.
-
       Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite iki paskutinio žodžio.
   - title: Įklijuokite ją į DI programėlę
     kind: do
@@ -58,8 +56,6 @@ steps:
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
       Laikykite pirštą laukelyje, **Įklijuoti**. Kompiuteryje spustelėkite laukelį, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
-
-      Siųskite tik tai, ko reikia – be vardų, adresų ir sąskaitų numerių.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'

@@ -41,7 +41,7 @@ steps:
     kind: do
     away: true
     text: |
-      Do every step on the device with the client's message. Hold your finger on it until a menu appears. Choose **Copy** or the two small sheets.
+      Do every step on the device with the client's message. Hold your finger on it until a menu appears. Choose **Copy** or the two small sheets. In an email, first drag the markers over all the text.
 
       On a computer: select it with the mouse, Ctrl and C (Mac: Cmd and C).
     image:
@@ -49,8 +49,6 @@ steps:
       alt: 'A messaging app on a phone. A finger is held on the client''s message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
       marked: [Copy]
     tip: |
-      In an email, hold a finger on the text. Drag the markers over all of it and choose **Copy**.
-
       To select with the mouse, press at the first word, hold the button and move to the last word.
   - title: Paste it into the AI app
     kind: do
@@ -59,8 +57,6 @@ steps:
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
       Hold your finger in the field, **Paste**. On a computer: click in the field, Ctrl and V (Mac: Cmd and V). Do not send yet.
-
-      Share only the lines you need, without names, addresses or account numbers.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'

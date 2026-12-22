@@ -55,16 +55,14 @@ steps:
     kind: do
     away: true
     text: |
-      Do every step on the device with the message. Phone: hold your finger on the text, not the link, then **Copy**. Computer: select the text with the mouse, then Ctrl and C (Mac: Cmd and C).
+      Do every step on the device with the message. Phone: hold your finger on the text, not the link. In an email, drag the markers over all of it. Then **Copy**. Computer: select the text with the mouse, then Ctrl and C (Mac: Cmd and C).
 
-      A call? See step 4.
+      A call, or no message at hand? You describe it in step 4.
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small sheets is circled.'
       marked: [Copy]
     tip: |
-      In an email, a finger selects only one word. Drag the markers over all of the text.
-
       To select with the mouse, press at the first word, hold the button and move to the last word.
   - title: Paste the text into the AI app
     kind: do
@@ -74,9 +72,7 @@ steps:
 
       Hold your finger in the field, **Paste**. On a computer: click in the field, Ctrl and V (Mac: Cmd and V). Do not send yet.
 
-      Share only the lines you need, without names, addresses or account numbers.
-
-      A call? See step 4.
+      A call, or no message? Nothing to paste: go on to step 4.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
@@ -90,9 +86,9 @@ steps:
 
       On a computer, a new line: Shift and Enter.
 
-      A call? Describe it in your own words: who called, what they wanted, how they scared you.
+      A call, or no message? Describe it: who wrote or called, what they wanted, how they scared you.
 
-      Then press the send button, the arrow next to the text field.
+      Then press the arrow next to the field.
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top, with the pasted text and the question in the text field. Enlarged on the right: the round send button with the arrow is circled.'
