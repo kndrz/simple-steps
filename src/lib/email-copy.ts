@@ -64,10 +64,16 @@ export function isEmailAddress(text: string): boolean {
  */
 export function emailCopyHtml(address: string, words: EmailWords): string {
   const a = escapeHtml(address);
+  // A line may end after the @ or a dot, never inside a piece (look round 4: with the text twice as
+  // big "gmail.co" and "m" stood on two lines).
+  const shown = address
+    .split(/(?<=[@.])(?=.)/u)
+    .map(escapeHtml)
+    .join('<wbr>');
   const name = escapeHtml(words.copyName.replace('{address}', address));
   return (
     `<span class="email-copy" data-email-copy>` +
-    `<a class="email-address" href="mailto:${a}">${a}</a> ` +
+    `<a class="email-address" href="mailto:${a}">${shown}</a> ` +
     `<button type="button" class="button button-secondary button-small email-copy-button" data-copy-email="${a}" aria-label="${name}" data-copy="${escapeHtml(words.copy)}" data-copied="${escapeHtml(words.copied)}" data-copied-say="${escapeHtml(words.copiedSay)}" data-failed="${escapeHtml(words.failed)}" hidden>` +
     `${COPY_ICON}${DONE_ICON}<span class="email-copy-label">${escapeHtml(words.copy)}</span></button>` +
     `<span class="email-copy-status" aria-live="polite" data-email-status></span>` +

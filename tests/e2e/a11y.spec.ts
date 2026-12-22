@@ -437,7 +437,7 @@ test('text twice as big: nothing is cut off or scrolls sideways', async ({ page 
  * of page (look round 3): a step in one column on a laptop too, the top keys in one row, a ticked
  * "I did it" that does not push the page sideways, nothing cut in two by Back / Next.
  */
-test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, nothing past the page, no two links over each other, nothing cut by Back / Next', async ({
+test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, nothing past the page, no two links over each other, no word of a key broken in two, nothing cut by Back / Next', async ({
   page,
 }, info) => {
   test.skip(info.project.name === 'phone', 'the sizes are set here');
@@ -558,6 +558,23 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
             );
             if (over) out.push(`${name(a)} over ${name(b)}`);
           }
+        // A key's words: one that fits a line of the key never breaks in two (look round 4: beside an
+        // icon "Atidaryt" and "i", "Pagalb" and "a" stood on two lines). A word longer than the line may.
+        for (const key of [...document.querySelectorAll<HTMLElement>('main :is(.button, .choice, .featured-link)')].filter(shown)) {
+          const style = getComputedStyle(key);
+          const room = key.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight);
+          const walk = document.createTreeWalker(key, NodeFilter.SHOW_TEXT);
+          for (let node = walk.nextNode(); node; node = walk.nextNode())
+            for (const word of (node.textContent ?? '').matchAll(/\S+/g)) {
+              const range = document.createRange();
+              range.setStart(node, word.index ?? 0);
+              range.setEnd(node, (word.index ?? 0) + word[0].length);
+              const parts = [...range.getClientRects()].filter((r) => r.width > 0);
+              const width = parts.reduce((sum, r) => sum + r.width, 0);
+              if (new Set(parts.map((r) => Math.round(r.top))).size > 1 && width < room - 1)
+                out.push(`${name(key)}: "${word[0]}" broken in two`);
+            }
+        }
         // A step, the page at its top: Back / Next stuck to the bottom never cut a control in two
         // (a link of the text line by line, the tick, the zoom key; the picture itself may run under them).
         // A part of a Try it screen under them waits unseen until the page scrolls (try-it.ts › hideUnderKeys).
