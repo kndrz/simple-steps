@@ -125,11 +125,21 @@ describe('which steps say how to switch to the site and back', () => {
   });
 
   it('a step with inTab: names the tab by the title it shows from then on (outside review of clarity round 4: lesson 2 steps 4 and 6 said My progress on the Save my progress page)', () => {
-    const tabStep: AwayStep = { kind: 'do', text: 'Press [**My progress**](tab:progress).', image: { src: 'media/en/02-save-progress/2.webp' } };
+    const tabStep: AwayStep = {
+      kind: 'do',
+      text: 'Press [**My progress**](tab:progress).',
+      image: { src: 'media/en/02-save-progress/2.webp' },
+    };
     const save = { site: 'Save my progress' };
-    expect(
-      wayBackLines([read(), tabStep, here(), here({ inTab: 'Save my progress' }), here({ away: true }), here(), read()]),
-    ).toEqual([undefined, undefined, { site: 'My progress' }, save, { app: true }, save, undefined]);
+    expect(wayBackLines([read(), tabStep, here(), here({ inTab: 'Save my progress' }), here({ away: true }), here(), read()])).toEqual([
+      undefined,
+      undefined,
+      { site: 'My progress' },
+      save,
+      { app: true },
+      save,
+      undefined,
+    ]);
   });
   it('the lesson that teaches the way back shows no line', () => {
     expect(wayBackLines([open(), site(), here({ away: true })], true)).toEqual([undefined, undefined, undefined]);

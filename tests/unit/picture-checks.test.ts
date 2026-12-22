@@ -99,13 +99,19 @@ describe('rule mark-on: the picture of a step to do marks the control its text n
       });
     const en =
       'Press **Open chatgpt.com**.\n\nPaper? Press **+** (1), **Camera** (2).\n\nText on a screen? Copy it. Phone: hold a finger in the field, **Paste**.';
-    const lt = 'Paspauskite **Atidaryti chatgpt.com**.\n\nPopierius? Paspauskite **+** (1), **Kamera** (2).\n\nTekstas ekrane? Nukopijuokite. Telefone: palaikykite pirštą lauke, **Įklijuoti**.';
+    const lt =
+      'Paspauskite **Atidaryti chatgpt.com**.\n\nPopierius? Paspauskite **+** (1), **Kamera** (2).\n\nTekstas ekrane? Nukopijuokite. Telefone: palaikykite pirštą lauke, **Įklijuoti**.';
     expect(found(old11(en, { Paste: 'later' }), { keyAddress: 'chatgpt.com' })).toEqual([
       expect.stringMatching(/^error mark-on: unmarked: Paste is "later", but its paragraph is a route of its own/),
     ]);
     const ltStep = step({
       text: lt,
-      image: { src: 'media/shared/chatgpt/phone-plus-camera.svg', alt: 'Du telefonai.', marked: ['+', 'Kamera'], unmarked: { Įklijuoti: 'later' } },
+      image: {
+        src: 'media/shared/chatgpt/phone-plus-camera.svg',
+        alt: 'Du telefonai.',
+        marked: ['+', 'Kamera'],
+        unmarked: { Įklijuoti: 'later' },
+      },
     });
     expect(found(ltStep, { keyAddress: 'chatgpt.com' })).toHaveLength(1);
     // "Earlier" in a case is the way to the screen pictured (lesson 8 step 3): it holds.

@@ -298,11 +298,11 @@ export function checkPicture({ step, at, drawing, marks, keyAddress, cookieKeys,
             ? `unmarked: ${control} is "later", but the text names it before a marked control: a control pressed between two marked ones is on the picture, so mark it`
             : why === 'later' && ownRoute(paragraphOf(step.text, control), marked)
               ? `unmarked: ${control} is "later", but its paragraph is a route of its own ("…?"), with nothing of the picture marked in it: the picture does not show that way. Picture it (mark it), or give that route its own step`
-            : why === 'device' && !saysAny(paragraphOf(step.text, control), deviceWords)
-              ? `unmarked: ${control} is "device", but its paragraph names no device (meta.computerWords, meta.phoneWords, the device names of locales/<lang>.json › platforms): say whose route it is ("On a computer: …")`
-              : why === 'shown' && drawing !== undefined
-                ? `unmarked: ${control} is "shown", but public/${src} is a drawing, which has no words: a learner cannot find **${control}** on it, so mark it`
-                : undefined;
+              : why === 'device' && !saysAny(paragraphOf(step.text, control), deviceWords)
+                ? `unmarked: ${control} is "device", but its paragraph names no device (meta.computerWords, meta.phoneWords, the device names of locales/<lang>.json › platforms): say whose route it is ("On a computer: …")`
+                : why === 'shown' && drawing !== undefined
+                  ? `unmarked: ${control} is "shown", but public/${src} is a drawing, which has no words: a learner cannot find **${control}** on it, so mark it`
+                  : undefined;
     if (wrong) add(why === undefined ? UNMARKED_LEVEL : 'error', 'mark-on', `${at} › image`, `${wrong} (docs/LESSONS.md#write)`);
   }
   for (const word of Object.keys(unmarked)) {
