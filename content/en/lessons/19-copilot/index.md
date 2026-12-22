@@ -98,9 +98,9 @@ steps:
     kind: do
     away: notice
     text: |
-      Press **Sign in**; on a phone it may be the round button at the top right. None there? You are signed in: go on to step 3.
+      Press **Sign in**; on a phone it may be the round button at the top right. None there? You are signed in: press **I did it, next**.
 
-      On Microsoft's page **Sign in**: no account? Press **Create one!** Use Gmail? Lower down, press **Continue with Google**. Else type your personal email address and press **Next**.
+      On Microsoft's page **Sign in**: use Gmail? Lower down, press **Continue with Google**. No account? Press **Create one!** Else type your personal email address and press **Next**.
     image:
       src: third-party/en/19-copilot/2.webp
       alt: Microsoft's page Sign in. The field for an email address is circled; under it, an arrow points at the link Create one! At the bottom, the button Continue with Google is circled.
@@ -150,7 +150,7 @@ steps:
     text: |
       On a phone, first open the menu at the top left. Press your name, then **Settings** and **Personalization** (1).
 
-      Switch off **Saved memories** (2) and, lower down, **Allow ads personalization** (3). No **Personalization**? Skip this step.
+      Switch off **Saved memories** (2) and, lower down, **Allow ads personalization** (3). No **Personalization**? Press **I did it, next**.
     image:
       src: media/shared/copilot/settings.svg
       alt: 'The settings of Copilot. 1 marks the section with a person sign. It has four switches, all on: 2 is the first one, 3 the last one.'

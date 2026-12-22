@@ -100,9 +100,9 @@ steps:
     kind: do
     away: notice
     text: |
-      Paspauskite prisijungimo mygtuką (**Sign in**), telefone – apvalų viršuje dešinėje. Nėra? Jūs prisijungę: eikite į 3 žingsnį.
+      Paspauskite prisijungimo mygtuką (**Sign in**), telefone – apvalų viršuje dešinėje. Nėra? Jūs prisijungę: spauskite **Padariau, toliau**.
 
-      „Microsoft“ puslapyje **Prisijungti**: nėra paskyros? **Susikurkite!** Turite „Gmail“? Žemiau spauskite **Tęsti naudojant Google**. Kitaip įrašykite savo el. paštą ir paspauskite **Tolyn**.
+      „Microsoft“ puslapyje **Prisijungti**: turite „Gmail“? Žemiau spauskite **Tęsti naudojant Google**. Nėra paskyros? **Susikurkite!** Kitaip įrašykite asmeninį el. paštą, **Tolyn**.
     image:
       src: third-party/lt/19-copilot/2.webp
       alt: „Microsoft“ puslapis „Prisijungti“. Apibrėžtas laukelis el. pašto adresui, po juo rodyklė rodo į nuorodą „Susikurkite!“. Apačioje apibrėžtas mygtukas „Tęsti naudojant Google“.
@@ -152,7 +152,7 @@ steps:
     text: |
       Telefone pirma atverkite meniu viršuje kairėje. Paspauskite savo vardą, nustatymus (**Settings**), suasmeninimą (**Personalization**) (1).
 
-      Išjunkite prisiminimus (**Saved memories**) (2) ir, žemiau, reklamos suasmeninimą (**Allow ads personalization**) (3). Nėra **Personalization**? Praleiskite.
+      Išjunkite prisiminimus (**Saved memories**) (2) ir, žemiau, reklamos suasmeninimą (**Allow ads personalization**) (3). Nėra **Personalization**? Spauskite **Padariau, toliau**.
     image:
       src: media/shared/copilot/settings.svg
       alt: '„Copilot“ nustatymai. 1 – skyrius su žmogaus ženklu. Jame keturi jungikliai, visi įjungti: 2 – pirmasis, 3 – paskutinis.'
