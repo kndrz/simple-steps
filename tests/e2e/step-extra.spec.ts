@@ -81,6 +81,11 @@ test('every step: the tip and the ways back wait in one closed fold after the te
       if (at < text || at < warning || later.some((i) => i < at))
         misses.push(`${p}: "If you opened another app" is not right after the step's words`);
     } else if (app.test(page)) misses.push(`${p}: "If you opened another app" is not in sight`);
+    // A step in another app (`away: true` or `notice`, src/lib/come-back.ts) has the line: a line lost
+    // from every page fails here too (look round 5, the outside review). The lesson that teaches the
+    // way back (a come-back step, lesson 0) has no line.
+    else if ((step?.away === true || step?.away === 'notice') && !lessonOf(lang, id)?.steps?.some((s) => s.comeBack))
+      misses.push(`${p}: a step in another app without "If you opened another app"`);
     if (step?.tip && !kinds.tip.test(inFold)) misses.push(`${p}: the step's tip is not in the page`);
     if (!parts.length) {
       if (step?.tip) misses.push(`${p}: a tip and no fold`);

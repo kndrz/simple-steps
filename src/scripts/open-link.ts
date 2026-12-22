@@ -52,9 +52,6 @@ export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay =
     if (line.hasAttribute('data-short')) continue;
     const words = [...line.querySelectorAll<HTMLElement>(':scope > [data-for]')];
     const device = (line.dataset.family as BackFamily | undefined) ?? family;
-    // A computer's words (a lesson for computers only) read on a phone: "on the computer," first.
-    const elsewhere = line.querySelector<HTMLElement>(':scope > [data-way-elsewhere]');
-    if (elsewhere) elsewhere.hidden = device === family;
     const shown = pick(words, device, way);
     for (const w of words) w.hidden = w.dataset.for !== shown;
     // A line with nothing for this device stays out of sight.
