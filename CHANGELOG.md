@@ -15,7 +15,7 @@ forks should read **Changed** and **Removed** before pulling).
   never returns, and none returns a third time. Kept in memory only (`src/lib/practice-run.ts`): a
   reload starts clean, Next never waits. A task may carry a `variant:`, another example of the same
   skill asked when it comes back, with the screen's words it changes (`words:`); lessons 22 (the ad
-  second in the list) and 4 (where else to find the bank's number) have one. A new `own:` in
+  second in the list) and 4 (a message that hurries you and gives a number: call the one on your card) have one. A new `own:` in
   `practice.yaml`: one task of the same kind to do without the steps, shown under "Try it on your
   own" after the next lesson's key on the end page and at the end of the printed lesson (lessons 1,
   4, 5 and 22); no tick, nothing stored. `lessons:check` (rule `practice`): a variant is checked

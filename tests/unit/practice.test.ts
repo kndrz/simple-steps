@@ -531,6 +531,15 @@ describe('practice.yaml schema', () => {
       expect.stringMatching(/a key \(key: true\) holds no value/),
     ]);
     expect(ok(settings([rows[1]!, { id: 'turn-off', name: 'Turn off', key: false }]))).toBe(false);
+    // A translation that ticks the box at the start, turns a key into a plain row or changes an
+    // icon is another screen: the structure differs, so lessons:check fails it across languages.
+    const shape = (r: Record<string, unknown>[]) => practiceShape(practiceSchema.parse(settings(r)));
+    const same = shape(rows);
+    expect(shape([rows[0]!, { ...rows[1]!, tick: false }, rows[2]!, rows[3]!])).not.toBe(same);
+    expect(shape([rows[0]!, { id: 'chats', name: 'Chat content', switch: true }, rows[2]!, rows[3]!])).not.toBe(same);
+    expect(shape([rows[0]!, rows[1]!, { id: 'turn-off', name: 'Turn off' }, rows[3]!])).not.toBe(same);
+    expect(shape([{ ...rows[0]!, icon: 'clock' }, rows[1]!, rows[2]!, rows[3]!])).not.toBe(same);
+    expect(shape(rows.map((r) => ({ ...r, name: `${r.name} (es)` })))).toBe(same); // words alone: the same
   });
 });
 

@@ -868,7 +868,7 @@ fix (`I am comign`).
   words of its own under `wrong:`. The site puts "Right." before `right:` and "Not there yet."
   before `again:`, so neither starts with those words.
 - **A missed task comes back once** ([decision 010](decisions/DECISIONS.md#010-the-teaching-loop-not-the-retention-game)).
-  A task the learner answered wrong, or asked the hint for, returns once after the last task, in
+  A task the learner answered wrong, asked the hint for, or let go of too soon (`hold: true`), returns once after the last task, in
   the order missed, on the screen as it was when it was first asked (`src/lib/practice-run.ts`).
   Over it, "Once more: 1 of 2" instead of "Task 3 of 3", and one plain line why ("This task comes
   back once, so it sticks."), never how many were missed. Missed again, it does not come back a

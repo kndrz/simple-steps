@@ -177,6 +177,14 @@ function setUp(root: HTMLElement) {
     for (const [field, words] of scene.typed) typed.set(field, words);
     for (const [part, on] of scene.switches) switches.set(part, on);
   };
+  /** `base` with what changed from `from` to `to`: the item picked, words typed, switches. */
+  const carried = (base: Scene, from: Scene, to: Scene): Scene => {
+    const typedNow = new Map(base.typed);
+    for (const [field, words] of to.typed) if (from.typed.get(field) !== words) typedNow.set(field, words);
+    const switchesNow = new Map(base.switches);
+    for (const [part, on] of to.switches) if (from.switches.get(part) !== on) switchesNow.set(part, on);
+    return { state: base.state, picked: to.picked !== from.picked ? to.picked : base.picked, typed: typedNow, switches: switchesNow };
+  };
   /**
    * The screen on view: the practice's own, or the one of a variant that changes its words
    * (`data-try-variant`, task by task); the others hidden.
@@ -468,6 +476,11 @@ function setUp(root: HTMLElement) {
 
   function right() {
     const done = key();
+    // A task coming back, done right: what it changed (the recipe opened, words typed, a switch)
+    // stays for the end, which otherwise shows the first go's end (the recipe picked the first time).
+    const turn = turnNow(run);
+    const start = turn?.back ? scenes.get(turn.task) : undefined;
+    if (ended && start) ended = carried(ended, start, keep());
     run = passTurn(run, hasVariant);
     const finished = !turnNow(run);
     // The answer first: it stands over our field, so the next task is brought into view after it.
@@ -526,7 +539,7 @@ function setUp(root: HTMLElement) {
    * Press and hold with a finger: the part counts once the finger has stayed on it HOLD_MS (the
    * menu of a phone opens then too); a finger lifted sooner from the part to hold says to hold it
    * longer, from another part says where to look, as a press does. A finger that moves away (the
-   * page scrolls) is no press at all. The phone's own menu for a held button stays shut.
+   * page scrolls) is no press at all. A finger lifted too soon is a miss: the task comes back once. The phone's own menu for a held button stays shut.
    */
   const letGo = () => {
     if (!held) return;
@@ -556,9 +569,12 @@ function setUp(root: HTMLElement) {
     const part = letGo();
     if (!part) return; // it counted already, while the finger was on it
     const current = now();
-    // The right part, let go too soon: how to press it, not a mistake about where (it does not come back for this).
-    if (current?.do === 'tap' && current.target.includes(part.dataset.part ?? '')) sayWhy(`hold-${key()}`, part);
-    else pressPart(part);
+    // The right part, let go too soon: how to press it. Holding is the skill taught, so the task
+    // comes back once, as after any other miss (decision 010).
+    if (current?.do === 'tap' && current.target.includes(part.dataset.part ?? '')) {
+      missed();
+      sayWhy(`hold-${key()}`, part);
+    } else pressPart(part);
   });
   screen.addEventListener('pointercancel', () => {
     fingerDown = false;

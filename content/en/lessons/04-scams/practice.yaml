@@ -36,18 +36,19 @@ try:
         right: That number really belongs to your bank.
         again: A message or a caller can give you a scammer's number. Take the real number from your card, your contract or the bank's website.
         hint: Turn your bank card over. The number is on the back.
-      # Asked instead when this task comes back after a miss: the same skill, another place to look.
+      # Asked instead when this task comes back after a miss: the same skill, another example (a
+      # message with the signs of a scam: it hurries you and gives you a number).
       variant:
-        ask: Where else do you find your bank's real number?
+        ask: A message says your card is blocked and asks you to call a number now. Which number do you call?
         options:
-          - text: In an email that says my card will be closed today.
-          - text: On the bank's official website, which I open in my own browser.
+          - text: The number in that message.
+          - text: The number on the back of my bank card.
             right: true
-          - text: In a message from an unknown sender, with a link.
+          - text: I reply to the message and ask for another number.
         feedback:
-          right: You opened that website yourself, so its number really belongs to your bank.
-          again: An email or a message can come from a scammer. Take the number from your card, your contract or the bank's website.
-          hint: Look for a place you open yourself. An email or a message comes to you.
+          right: Your card comes from the bank itself, so its number is the real one. A message that hurries you is a sign of a scam.
+          again: A scammer writes such a message and puts their own number in it. Take the number from your card or your contract.
+          hint: Use nothing the message gives you. Turn your bank card over.
   done:
     text: 'Now do it for real: turn your bank card over and type the bank''s phone number in **Phone**. Save it as **My bank**.'
     show: opened

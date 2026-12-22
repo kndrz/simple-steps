@@ -36,18 +36,19 @@ try:
         right: Tas numeris tikrai yra jūsų banko.
         again: Žinutė ar skambinantis žmogus gali duoti sukčiaus numerį. Tikrą numerį imkite iš kortelės, sutarties arba banko svetainės.
         hint: Apverskite mokėjimo kortelę. Numeris – kitoje pusėje.
-      # Klausiama vietoj šios užduoties, kai ji grįžta po klaidos: tas pats įgūdis, kita vieta numeriui rasti.
+      # Klausiama vietoj šios užduoties, kai ji grįžta po klaidos: tas pats įgūdis, kitas pavyzdys
+      # (žinutė su sukčių ženklais: skubina ir duoda numerį).
       variant:
-        ask: Kur dar rasite tikrą savo banko numerį?
+        ask: Žinutėje rašoma, kad jūsų kortelė užblokuota, ir prašoma tuoj pat paskambinti numeriu. Kuriuo numeriu skambinate?
         options:
-          - text: 'Laiške, kuriame rašoma, kad šiandien mano kortelė bus uždaryta.'
-          - text: 'Oficialioje banko svetainėje, kurią atsidarau savo naršyklėje.'
+          - text: 'Tuo, kuris yra toje žinutėje.'
+          - text: 'Tuo, kuris yra kitoje mano mokėjimo kortelės pusėje.'
             right: true
-          - text: 'Žinutėje nuo nežinomo siuntėjo, su nuoroda.'
+          - text: 'Atsakau į žinutę ir paprašau kito numerio.'
         feedback:
-          right: Tą svetainę atsidarėte patys, todėl joje esantis numeris tikrai yra jūsų banko.
-          again: Laišką ar žinutę gali atsiųsti sukčius. Numerį imkite iš kortelės, sutarties arba banko svetainės.
-          hint: Ieškokite vietos, kurią atsidarote patys. Laiškas ar žinutė ateina pas jus.
+          right: Kortelę jums davė pats bankas, todėl jos numeris tikras. Žinutė, kuri skubina, yra sukčių ženklas.
+          again: Tokią žinutę rašo sukčius ir įrašo savo numerį. Numerį imkite iš kortelės arba sutarties.
+          hint: Nenaudokite nieko, ką duoda žinutė. Apverskite mokėjimo kortelę.
   done:
     text: 'Dabar tikrai: apverskite mokėjimo kortelę ir įveskite banko telefono numerį programėlėje **Telefonas**. Išsisaugokite jį pavadinimu **Mano bankas**.'
     show: opened

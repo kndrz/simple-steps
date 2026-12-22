@@ -177,9 +177,7 @@ test('a phone (390 x 844), every lesson with a task on your own: the next lesson
     await expect(own.getByRole('heading', { name: tIn(langOf(p))('player.ownTitle') })).toBeVisible();
     const next = page.locator('[data-next-lesson]');
     const card = page.locator('[data-card-link]');
-    const [win, task, print] = await Promise.all(
-      [page.locator('h1'), own, card].map(async (l) => (await l.boundingBox())!),
-    );
+    const [win, task, print] = await Promise.all([page.locator('h1'), own, card].map(async (l) => (await l.boundingBox())!));
     if (await next.count()) {
       const key = (await next.boundingBox())!;
       expect(key.y + key.height, `${p}: the next lesson's key whole on the first screen`).toBeLessThanOrEqual(844);

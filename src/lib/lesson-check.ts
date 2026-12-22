@@ -1832,14 +1832,20 @@ export function practiceShape(practice: Practice | undefined): string {
   return parts.join('; ');
 }
 
-/** The items of a screen's words by id, with what is not words about them (an ad, a switch, an icon). */
+/** The items of a screen's words by id, with what is not words about them (an ad, a switch, a tick box, a key, an icon). */
 function screenShape(t: NonNullable<Practice['try']>): string[] {
   switch (t.screen) {
     case 'browser':
       return t.words.pages.map((p) => `${p.id}(${p.links.map((l) => l.id).join(' ')})`);
     case 'settings':
       return t.words.pages.map(
-        (p) => `${p.id}(${p.rows.map((r) => `${r.id}${r.switch === undefined ? '' : r.switch ? ':on' : ':off'}`).join(' ')})`,
+        (p) =>
+          `${p.id}(${p.rows
+            .map(
+              (r) =>
+                `${r.id}${r.icon ? `:${r.icon}` : ''}${r.switch === undefined ? '' : r.switch ? ':on' : ':off'}${r.tick === undefined ? '' : r.tick ? ':ticked' : ':unticked'}${r.key ? ':key' : ''}`,
+            )
+            .join(' ')})`,
       );
     case 'search':
       return t.words.results.map((r) => `${r.id}${r.ad ? ':ad' : ''}${r.page ? ':page' : ''}`);

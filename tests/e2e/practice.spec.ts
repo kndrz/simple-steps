@@ -261,7 +261,7 @@ for (const path of tries) {
       const missed: number[] = [];
       for (const [i, task] of tasks.entries()) {
         const said = async (key: string) => expect.poll(() => feedbackText(page), `task ${i + 1}: ${key}`).toBe(await says(page, key));
-        if (task.do !== 'tap' || task.wrong.length || (await wrongParts(page, task)).length) missed.push(i);
+        if (task.do !== 'tap' || task.hold || task.wrong.length || (await wrongParts(page, task)).length) missed.push(i);
         if (task.do === 'tap') {
           // Each part with words of its own (an ad, a look-alike), then one without: "where to look".
           for (const id of task.wrong) {
@@ -522,10 +522,20 @@ for (const path of withVariant) {
       }
       expect(await scrollsSideways(page)).toBe(false);
       await tapWrong(page, now!.task, `v${i}`);
-      await tapRight(page, now!.task);
+      // Another right part than the first go's (another recipe): the end shows that one, not the first pick.
+      const other = now!.task.do === 'tap' ? now!.task.target.find((id) => id !== tasks[i]!.target[0]) : undefined;
+      if (other) await part(page, other).tap();
+      else await tapRight(page, now!.task);
       await expect(feedback(page)).toContainText(await says(page, 'done'));
       expect(await taskNow(page)).toBeUndefined();
       await expect(page.locator('[data-try-screen] > :not([data-try-variant])')).toBeVisible();
+      const opened = page.locator(`[data-try-screen] > :not([data-try-variant]) [data-try-item="${other}"]`);
+      if (other && (await opened.count())) {
+        await expect(opened.first(), 'the recipe opened the second time').toBeVisible();
+        await expect(
+          page.locator(`[data-try-screen] > :not([data-try-variant]) [data-try-item="${tasks[i]!.target[0]}"]`).first(),
+        ).toBeHidden();
+      }
     });
 
     test('all right: "Practice finished." at once; a reload forgets the hint pressed before it', async ({ page }) => {

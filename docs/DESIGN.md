@@ -649,15 +649,16 @@ for a choice, and the plain key **Show me a hint**, which also rings the part wi
 (amber with an ink line, as on the drawings). At the end: "Practice finished." and **Practise
 again**.
 
-**A missed task comes back once** (decision 010): a task answered wrong, or whose hint was opened,
-returns after the last one, in the order missed, before "Practice finished." and before the Open
+**A missed task comes back once** (decision 010): a task answered wrong, whose hint was opened, or
+whose part to hold was let go too soon, returns after the last one, in the order missed, before "Practice finished." and before the Open
 key moves under it. The count over it reads "Once more: 1 of 2" (lt "Dar kartą: 1 iš 2"), counting
 only the tasks that come back, and the task's words follow one plain line in the soft ink of the
 count: "This task comes back once, so it sticks." (with a `variant:`, "This task comes back once,
 with another example."). No blame and no number of mistakes. The screen is as it was when the task
 was first asked (the switch off again, the search box empty), or the variant's own screen when it
 changes the screen's words (lesson 22: the ad second in the list); the hint is one press away and
-rings nothing by itself. Missed again, it does not come back a third time. Kept in memory only.
+rings nothing by itself. Missed again, it does not come back a third time. What the task done again
+changed stays at the end (the recipe opened the second time). Kept in memory only.
 
 What a task asks to press is whole on a phone's screen, above Back / Next, before the learner
 presses it, with nothing scrolled by hand (review 2026-12-20: at 360 × 740 lesson 1's **Create
