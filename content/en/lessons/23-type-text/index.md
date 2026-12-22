@@ -64,7 +64,9 @@ steps:
     kind: do
     away: true
     text: |
-      Now for real. Find the notes app on your phone: its icon looks like a notepad. Press it. No notes app? Type in a message box instead.
+      Now for real. Find the notes app on your phone: its icon looks like a notepad. Press it.
+
+      No notes app? Open your messages app and any chat. Press the box at the bottom where you type.
 
       On a computer, any notes or text program will do.
     image:
@@ -75,9 +77,9 @@ steps:
     kind: do
     away: true
     text: |
-      Start a new note: press the plus sign **+** or the pencil (1).
+      In the notes app, start a new note: press the plus sign **+** or the pencil (1). In a chat, skip this: you type in its box.
 
-      Type a short list (2), for example: bread, milk, apples.
+      Type a short list (2), for example: bread, milk, apples. In a chat, do not send it.
     image:
       src: media/shared/basics/note-type.svg
       alt: 'Two phones with a notes app. 1: the round plus sign in the list of notes, circled. 2: a new note with three typed lines, circled.'

@@ -62,7 +62,9 @@ steps:
     kind: do
     away: true
     text: |
-      Dabar tikrai. Telefone raskite užrašų programėlę – jos piktograma panaši į bloknotą. Paspauskite ją. Jos nėra? Rašykite žinutės laukelyje.
+      Dabar tikrai. Telefone raskite užrašų programėlę – jos piktograma panaši į bloknotą. Paspauskite ją.
+
+      Jos nėra? Atsidarykite žinučių programėlę ir bet kurį pokalbį. Paspauskite laukelį apačioje, kur rašoma.
 
       Kompiuteryje tiks bet kuri užrašų ar teksto programa.
     image:
@@ -73,9 +75,9 @@ steps:
     kind: do
     away: true
     text: |
-      Pradėkite naują užrašą: paspauskite pliuso ženklą **+** arba pieštuką (1).
+      Užrašų programėlėje pradėkite naują užrašą: paspauskite pliuso ženklą **+** arba pieštuką (1). Pokalbyje to nereikia: rašote jo laukelyje.
 
-      Parašykite trumpą sąrašą (2), pavyzdžiui: duona, pienas, obuoliai.
+      Parašykite trumpą sąrašą (2), pavyzdžiui: duona, pienas, obuoliai. Pokalbyje jo nesiųskite.
     image:
       src: media/shared/basics/note-type.svg
       alt: 'Du telefonai su užrašų programėle. 1 – apibrėžtas apvalus pliuso ženklas užrašų sąraše. 2 – naujas užrašas su trimis parašytomis eilutėmis, jos apibrėžtos.'
