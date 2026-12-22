@@ -1,3 +1,4 @@
+import { mergeLookBack } from './look-back';
 import type { LessonProgress, ProgressData, SyncProgress } from './types';
 
 export function emptyProgress(now = new Date().toISOString()): ProgressData {
@@ -41,8 +42,9 @@ function pick(a: Tick, aLesson: string, b: Tick, bLesson: string): Tick {
 
 /**
  * Combine two copies of a learner's progress (the device and the account, or a card) without
- * losing anything: steps seen are a union, the first finish wins, and each tick keeps its later
- * change (a tick taken away on one device goes away on the others too).
+ * losing anything: steps seen are a union, the first finish wins, each tick keeps its later
+ * change (a tick taken away on one device goes away on the others too), and the look backs keep
+ * the higher count (only the device has them: the account and a card never hold any).
  */
 export function mergeProgress(a: ProgressData, b: ProgressData): ProgressData {
   const lessons: Record<string, LessonProgress> = {};
@@ -72,6 +74,8 @@ export function mergeProgress(a: ProgressData, b: ProgressData): ProgressData {
     if (Object.keys(times).length) merged.tickedAt = times;
     const finishedAt = earlier(x.finishedAt, y.finishedAt);
     if (finishedAt) merged.finishedAt = finishedAt;
+    const lookBack = mergeLookBack(x.lookBack, y.lookBack);
+    if (lookBack) merged.lookBack = lookBack;
     lessons[id] = merged;
   }
   return { version: 1, lessons, updatedAt: later(a.updatedAt, b.updatedAt)! };
@@ -90,7 +94,8 @@ export function tickTime(now: string, before: string | undefined): string {
 
 /**
  * What sync sends (finding 14 of the 2026-12-20 review): each lesson's ticks with their times (a
- * tick taken away too) and, for a lesson finished, its finish; the steps only seen stay here. A
+ * tick taken away too) and, for a lesson finished, its finish; the steps only seen and the look
+ * backs (look-back.ts) stay here. A
  * tick saved before times were kept is sent with its lesson's time. Lessons with nothing of that
  * are left out.
  *

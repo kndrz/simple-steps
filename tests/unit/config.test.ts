@@ -41,6 +41,12 @@ describe('site config', () => {
     expect(c.features.analytics).toBeUndefined();
   });
 
+  it('the look back is on unless a site switches it off (features.lookBack)', () => {
+    expect(parseConfig(stringify(base)).features.lookBack).toBe(true);
+    expect(parseConfig(variant((c) => (c.features.lookBack = false))).features.lookBack).toBe(false);
+    expect(() => parseConfig(variant((c) => (c.features.lookBack = 'yes')))).toThrow();
+  });
+
   it('the deployment config has a real operator (no template values left)', () => {
     expect(templateValues(parseConfig(readFileSync('site.config.yaml', 'utf8')))).toEqual([]);
   });

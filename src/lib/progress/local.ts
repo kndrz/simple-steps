@@ -1,4 +1,5 @@
 import { DEFAULT_PICTURE, isOldEmoji, pictureName } from '../pictures';
+import { LOOK_BACK_DAYS } from './look-back';
 import { emptyProgress, mergeProgress, tickTime } from './merge';
 import { applyMoves, pendingMoves, STEP_MOVES } from './moves';
 import type { KeyValueStorage, LessonProgress, Profile, ProgressData, ProgressStore } from './types';
@@ -404,6 +405,21 @@ export class LocalProgressStore implements ProgressStore {
     this.lesson(lessonId, profileId, 'passive', (lesson, now) => {
       lesson.finishedAt ??= now;
     });
+  }
+
+  /**
+   * Look back `count` at a lesson was opened (look-back.ts). The learner pressed the link, so it is
+   * written in a held tab too. Only a higher count than the one stored is kept: a second press, or an
+   * old tab that still showed the link, changes nothing. `updatedAt` stays: a look back is no change to
+   * the lesson (it must not become the lesson to continue, nor give an old tick a newer time in sync).
+   */
+  markLookBack(lessonId: string, count: number, profileId?: string) {
+    if (!Number.isInteger(count) || count < 1 || count > LOOK_BACK_DAYS.length) return;
+    this.change((state) => {
+      const lesson = state.progress[this.pid(state, profileId)]?.lessons[lessonId];
+      if (!lesson?.finishedAt || (lesson.lookBack?.count ?? 0) >= count) return;
+      lesson.lookBack = { count, at: this.now() };
+    }, 'action');
   }
 
   reset(profileId?: string) {

@@ -260,8 +260,9 @@ card, after a test with beginners); one row of stones across a level; a page at 
 level; earlier skills woven into later lessons' practices.
 
 **Changes to earlier decisions.** None to 008. Decision 005 said nothing of a practice is stored;
-that still holds for answers and mistakes. The one new stored value is when a look back was
-opened, per lesson, on the device only ([SECURITY-MODEL.md](../SECURITY-MODEL.md)).
+that still holds for answers and mistakes. The one new stored value is, per lesson, how many look
+backs were opened (at most three) and when the last one was, on the device only
+([SECURITY-MODEL.md](../SECURITY-MODEL.md)).
 
 **The sources that carried it.**
 [Spaced testing helped older adults as well as younger ones](https://pmc.ncbi.nlm.nih.gov/articles/PMC4480221);

@@ -1,13 +1,16 @@
 ---
 /**
- * The row on top of the lists of lessons: by level, by topic, and "Where do I start?". Plain
- * links; the list on screen is marked like the menu marks its page ("you are here").
+ * The row on top of the lists of lessons: by level, by topic, "Where do I start?" and "Practise"
+ * (src/pages/[...lang]/practice.astro). Plain links; the list on screen is marked like the menu
+ * marks its page ("you are here").
  */
 import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
 import LayoutGrid from '@lucide/astro/icons/layout-grid';
+import Pointer from '@lucide/astro/icons/pointer';
 import Signpost from '@lucide/astro/icons/signpost';
 import { whereFor } from '../lib/content';
 import { makeT } from '../lib/i18n';
+import { practiceLevelsFor } from '../lib/practice-page';
 import { localeHref } from '../lib/urls';
 
 interface Props {
@@ -17,6 +20,8 @@ interface Props {
 const { lang, current } = Astro.props;
 const t = makeT(lang);
 const where = (await whereFor(lang)).questions.length > 0;
+// The Practise page, when this site has one (src/lib/paths.ts › practicePaths).
+const practise = (await practiceLevelsFor(lang)).length > 0;
 ---
 <nav class="lesson-views" aria-label={t('lessons.views')}>
   <ul class="nav-list">
@@ -36,6 +41,16 @@ const where = (await whereFor(lang)).questions.length > 0;
           <a href={localeHref(lang, 'where')} data-where-link>
             <Signpost class="icon" />
             {t('where.title')}
+          </a>
+        </li>
+      )
+    }
+    {
+      practise && (
+        <li>
+          <a href={localeHref(lang, 'practice')} data-practice-link>
+            <Pointer class="icon" />
+            {t('practicePage.link')}
           </a>
         </li>
       )

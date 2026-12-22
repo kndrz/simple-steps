@@ -8,6 +8,21 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **A Practise page and a quick look back (decision 010).** `/practice/` lists every lesson with a
+  Try it or questions, level by level in the walking order: its name, "Try it" (the step that holds
+  it) and "Check yourself". Static, in the sitemap, linked from the row on top of the lists and from
+  My progress; not a menu tab. A day after a lesson's end, a week after the first look back and a
+  month after the second, one plain link, "A 1-minute look back: <lesson>", offers its questions
+  again on home, My progress and the Practise page (`dueLookBack` in
+  `src/lib/progress/look-back.ts`: Stay-safe lessons first, then the one waiting longest; never
+  amber, never a count or a date). The check page then shows the way back to where it was offered.
+  The device keeps one new value per lesson, `lookBack: { count, at }` inside the existing progress
+  key: never synced, printed or under a word code, in "Download my data", gone with "Delete my
+  progress" (privacy notice, SECURITY-MODEL, ROPA updated). A fork switches it off with
+  `features.lookBack: false` in `site.config.yaml` (default on; values a browser kept before stay
+  until "Delete my progress", and the privacy notice still names them). The link names the page it
+  stood on in the address's fragment (`#from=`), never sent to the host; a look back counts once
+  its questions have opened. New locale groups `practicePage` and `lookBack`.
 - **A missed practice task comes back once; one task on your own at the end (decision 010).** In a
   Try it, a task answered wrong or done with the hint returns once after the last one, in the
   order missed, under "Once more: 1 of 2" and one plain line why, on the screen as it was when it

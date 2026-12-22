@@ -7,6 +7,7 @@ import { onProgressChange, progressStore } from '../lib/progress';
 import { type Variants, viewHref } from '../lib/progress/devices';
 import { lessonToContinue, lessonView } from '../lib/progress/state';
 import { nameOf, renderTiles, showPicture, wasAsked } from './learner';
+import { initLookBack } from './look-back';
 
 interface LessonInfo {
   id: string;
@@ -84,6 +85,9 @@ if (root) {
   onProgressChange(() => {
     if (!hero.hidden) offerNext();
   });
+  // The quick look back under the giant key, when one is due; not while "Who is learning?" asks.
+  const lookBackBox = root.querySelector<HTMLElement>('[data-look-back]');
+  const lookBack = lookBackBox ? initLookBack(lookBackBox, () => !hero.hidden) : undefined;
 
   const show = () => {
     hero.hidden = false;
@@ -92,6 +96,7 @@ if (root) {
     if (featured) featured.hidden = false;
     greet();
     offerNext();
+    lookBack?.();
   };
 
   if (store.listProfiles().length > 1 && !wasAsked()) {

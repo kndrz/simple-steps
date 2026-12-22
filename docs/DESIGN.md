@@ -523,7 +523,8 @@ Your first question to AI" (`featured:` in `site.config.yaml`, so a fork picks i
 visitor who came for that one thing, on the first screen of a phone (a test at 375 × 667). It is a
 plain bordered link, not a second amber key; on a short phone (the first iPhone SE) it follows
 "Start here", which keeps the first screen.
-With progress, the giant key becomes "Continue" and says which lesson and step: the step where the
+Under the key's line, when one is due, the quick look back: one plain link, never a second amber
+key (below, after "Check yourself"). With progress, the giant key becomes "Continue" and says which lesson and step: the step where the
 learner stopped ("You stopped at step 6 of 7"), the furthest one they opened, also when they came
 straight to it by a link and ticked nothing; "Continue from step n" on the lists and the lesson's
 first page leads to the same step (`viewFor` in `src/lib/progress/devices.ts`). On a shared device
@@ -539,14 +540,15 @@ takes two rows at 360px in every language (a test), compact like an app's top ba
 48px, the tabs right under it, the page 20px under them, at most 140px in all (172px before
 round 2; `tests/e2e/look.spec.ts`). **My progress** (`/progress/`): right under the title, the
 key "Continue where you stopped" and under it the lesson and the step, as on home (the lesson changed
-last; on the first screen of every phone, a test). Then the lessons in three lists: started (the
+last; on the first screen of every phone, a test). Under them, when one is due, the quick look back's
+one plain link (below, after "Check yourself"). Then the lessons in three lists: started (the
 last changed first), finished, and not started yet, short rows with the title only
 (`progressGroups` in `src/lib/progress/state.ts`). A started or finished lesson is a card like a
 key with its state, and the whole card is its link; the lessons not started yet stand on one plain
 sheet like home's (thin line, no edge), a row per lesson in two columns where they fit, each row
 its link (twenty key-shaped cards made the page loud; `tests/e2e/look.spec.ts`). On the card
 itself (`/card/`) "Print this page" reads from the left on a phone, as wide as the text, like
-"Continue" (round 3). Under the lists, "Print my progress card" is a plain key: "Continue" is the one
+"Continue" (round 3). Under the lists, "Practise what you learned" (the Practise page) and "Print my progress card" are plain keys: "Continue" is the one
 amber key of the page (`tests/e2e/look.spec.ts` counts them on every kind of page). It says how far the learner is in ticks:
 "Tasks done: 2 of 5" counts the steps to do they ticked on their device (tasks, not steps: the
 player's "Step 4 of 7" counts every step, steps to read too; `countLine` in `src/lib/progress/state.ts`
@@ -605,7 +607,8 @@ follow it, so the site never points two ways at once. Only the list by topic gro
 and inside each topic it keeps the same order.
 
 **Lessons list** (`/lessons/`): by level. Under the title one row of plain links, "By level" (this
-one, marked as current) · "By topic" · "Where do I start?" (`signpost`). Small keys jump to a
+one, marked as current) · "By topic" · "Where do I start?" (`signpost`) · "Practise" (`pointer`, the
+Practise page below). Small keys jump to a
 level. Each level is a heading that links to its page, with one line on who it is for, then its
 cards. Big cards, the whole card is a link, nothing is locked and nothing is numbered (a number
 says "do these in order"); on a laptop (from 992px) they stand two by two, row by row in the
@@ -729,6 +732,36 @@ carries one. The learner may open every answer; no score, nothing remembered. Th
 is the next lesson. On a laptop (from 992px) each question stands like a step, its picture left,
 the question and its answers right, with a thin line between questions (without `:has()`, in old
 browsers, one column; `tests/e2e/look.spec.ts`).
+
+**Practise** (`/practice/`, [decision 010](decisions/DECISIONS.md#010-the-teaching-loop-not-the-retention-game)):
+every lesson that has a Try it or questions, level by level in the walking order, right under the
+title (no intro line: `practicePage.intro` is only the page's description). Each level is a
+plain sheet with the lesson's name and two plain links under it, "Try it" (`pointer`, the step that
+holds it; a lesson with steps per device asks for the device there) and "Check yourself"
+(`list-checks`). Nothing is locked, numbered or marked done, and there is no amber key: it is a door
+to each practice, not a list to finish. A static page that works without JavaScript, in the
+sitemap; a lesson whose switch is off is left out, as in the lists. Reached from the row on top of
+the lists ("Practise") and from My progress ("Practise what you learned", a plain key under the
+lists), never a fourth tab of the menu. On the first iPhone SE (320 × 568) its title, the first
+lesson and that lesson's first link are on the first screen, also in the made-up language whose
+words are 40% longer (`tests/e2e/practice-page.spec.ts`).
+
+**The quick look back** (decision 010, `src/lib/progress/look-back.ts`): recall after a gap, the
+one Duolingo idea with evidence for older adults too, without a streak. A day after a learner
+reached the end of a lesson, a week after the first look back and a month after the second, one
+plain link with one line offers that lesson's questions again: "A 1-minute look back: Send an
+email" (`rotate-ccw-clock`). It shows only while the learner is here anyway: on home under the
+giant key's line, on My progress under "Continue where you stopped", on top of the Practise page.
+One lesson at a time: a Stay-safe lesson first, then the one that has waited longest. It opens the
+lesson's Check yourself as it always is (no score, the answers in their mixed order), with the way
+back first under the questions ("Back to home", "Back to My progress", "Back to Practise").
+Opened, it goes until the next one; after the third, never again. **What it never shows:** amber
+(Continue stays the one amber key), a number of lessons waiting, "overdue" or "missed", a date, an
+empty box; nothing on a first visit, without JavaScript or inside the player
+(`tests/e2e/look-back.spec.ts`, with the browser's clock). `features.lookBack: false` in
+`site.config.yaml` switches it off: no link, nothing new written (what a browser kept before stays
+until "Delete my progress"). What the device keeps:
+[SECURITY-MODEL.md](SECURITY-MODEL.md#what-the-browser-stores-allow-list).
 
 ## Explain-simply illustrations
 

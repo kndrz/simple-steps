@@ -194,6 +194,7 @@ than the device's (`wayBack.tab.iphone`): it is on the first screen of the small
 | `open`, `wayBack`, `comeBack` | between the lesson and a website (above) |
 | `help`, `explain`, `print` | "Stuck?", "Explain it simply", the printed lesson |
 | `practice`, `check` | Try it and Check yourself |
+| `practicePage`, `lookBack` | The Practise page (`/practice/`) and the quick look back: "A 1-minute look back: {title}" (the lesson's name goes where `{title}` stands) and the way back from its questions |
 | `who`, `progress`, `card`, `restore`, `save` | who is learning, my progress, the progress card, and "Save my progress" (when the site has it) |
 | `email` | the Copy key next to an email address in a lesson |
 | `capture` | a step whose picture is not made yet |

@@ -20,6 +20,7 @@ import Users from '@lucide/astro/icons/users';
 import Base from '../../layouts/Base.astro';
 import GroupIcon from '../../components/GroupIcon.astro';
 import LearnerPictures from '../../components/LearnerPictures.astro';
+import LookBack from '../../components/LookBack.astro';
 import WhoTiles from '../../components/WhoTiles.astro';
 import { loadConfig } from '../../lib/config';
 import { fill, groupsFor, lessonLevelsFor, lessonsFor, startLessonsFor, whereFor } from '../../lib/content';
@@ -125,6 +126,8 @@ const data = jsonForScript(
         }
       </p>
     </div>
+    {/* The quick look back, when one is due: under the giant key, outside the hero (lesson 0's pictures show the hero). */}
+    <LookBack lang={lang} from="home" />
 
     <!-- What stays private: said once, here, next to the first thing to press. -->
     <ul class="promises" data-home-promises>
