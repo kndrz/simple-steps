@@ -91,9 +91,9 @@ steps:
     kind: do
     away: notice
     text: |
-      A field to ask in, not this page? Go on to step 3.
+      A field to ask in, not this page? Press **I did it, next**.
 
-      Type your email (1), press **Continue with email** (2), then the email's link. On another device? It shows a code: type it here.
+      Type your email (1), press **Continue with email** (2), then the link in Claude's email. Opened on another device? It shows a code: type it here.
 
       Then your own mobile number (it cannot be changed later), the code sent by text, and **Verify code**.
     image:
@@ -104,7 +104,7 @@ steps:
     tip: |
       The email's subject is “Secure link to log in to Claude.ai”. Have a Google account? You can press **Continue with Google** instead.
 
-      Text message code (six digits) on this phone? Read it in the notification at the top of the screen, without opening the message. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it.
+      Text message code (six digits) on this phone? Read it in the notification at the top of the screen, without opening the message. No email address yet? The lesson “Create an email address” makes one; then come back here. An offer to pay for a bigger plan? You do not need it.
   - title: Ask your first question
     kind: do
     text: |

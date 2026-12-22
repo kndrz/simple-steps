@@ -87,7 +87,7 @@ steps:
     kind: do
     away: notice
     text: |
-      Vietoj šio puslapio – laukelis klausimui? Eikite į 3 žingsnį.
+      Vietoj šio puslapio – laukelis klausimui? Spauskite **Padariau, toliau**.
 
       Įrašykite el. paštą (1), paspauskite **Continue with email** (2), tada nuorodą laiške. Atvėrėte kitame įrenginyje? Ji parodys kodą: įrašykite čia.
 
@@ -100,7 +100,7 @@ steps:
     tip: |
       Laiško tema – „Secure link to log in to Claude.ai“. Turite „Google“ paskyrą? Vietoj el. pašto galite paspausti **Continue with Google**.
 
-      SMS kodas (šeši skaitmenys) atėjo į šį telefoną? Perskaitykite jį pranešime ekrano viršuje, žinutės neatidarę. Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia.
+      SMS kodas (šeši skaitmenys) atėjo į šį telefoną? Perskaitykite jį pranešime ekrano viršuje, žinutės neatidarę. Dar neturite el. pašto adreso? Jį susikursite pamokoje „Susikurkite el. pašto dėžutę“, tada grįžkite čia. Siūlo mokamą planą? Jo nereikia.
   - title: Užduokite pirmąjį klausimą
     kind: do
     text: |
@@ -116,7 +116,7 @@ steps:
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
-      Lietuviškai balsu „Claude“ dar nekalba: kalbėkite angliškai arba praleiskite šį žingsnį. Teksto laukelyje paspauskite mygtuką su garso bangomis ir kalbėkite. Baigti naršyklėje – **Stop**.
+      Lietuviškai balsu „Claude“ dar nekalba: kalbėkite angliškai arba spauskite **Padariau, toliau**. Teksto laukelyje paspauskite mygtuką su garso bangomis ir kalbėkite. Baigti naršyklėje – **Stop**.
 
       Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite.
     image:
