@@ -28,11 +28,12 @@ uses: [take-photo, ask-ai]
 # - The iPhone's confirm button after a website opens its camera: "Use Photo" (iOS 26.7.1, CameraUI.framework,
 #   USE_PHOTO, read 2026-12-20 on applelocalization.com; other languages are listed there too).
 short:
-  - Open an AI app such as ChatGPT on your phone and press the camera or the plus sign.
+  - On your phone, press **Open chatgpt.com** below. A window about cookies? Press **Reject non-essential**. Then press the plus sign and the camera.
   - Take a sharp photo of the part, its label or the error code on the display.
   - 'Ask: “What is this? What usually goes wrong with it, and what should I check first?”'
   - Add what you know, such as the brand, the model and the year. The answer gets more exact.
   - AI can be wrong. Check the part number in the catalogue before you order. For gas or electricity, follow the maker's manual.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/parts-counter.svg
   alt: A person has put a worn gear wheel on a shop counter and asks what it is. A helper in front of shelves full of parts shows two parts that look alike. One has a green tick, the other a red cross.
@@ -63,7 +64,7 @@ steps:
 
       Next to the text field, press the plus sign **+** (1), then **Camera** (2). On an iPhone: **Take Photo** (3). If your phone asks to use the camera, allow it.
 
-      On a computer? Continue this lesson on your phone.
+      On a computer? On your phone, open this lesson from step 1.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the first menu line, a camera. iPhone, right: 1 its plus sign, 3 the second line of its own menu, a camera.'
