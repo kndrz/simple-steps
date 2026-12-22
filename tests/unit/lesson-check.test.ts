@@ -813,6 +813,8 @@ describe('lesson checks', () => {
       ['en', 'Press **+**, then **Camera**.'],
       ['lt', 'Paspauskite **+**, tada **Kamera**.'],
     ] as const) {
+      // A fork deletes the upstream language's file (docs/FORKING.md): check the lists it still has.
+      if (!existsSync(`locales/${lang}.json`)) continue;
       const meta = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8')).meta;
       const withWords: CheckContext = { ...ctx, hintWords: () => hintWordsOf(meta) };
       const found = checkLesson({ lang, folder: '01-x', lesson: lesson({}, { text }), body: '' }, withWords).filter(
@@ -843,6 +845,7 @@ describe('lesson checks', () => {
         ['Nėra taškų? Palaikykite pirštą ant pokalbio.'],
       ],
     ] as const) {
+      if (!existsSync(`locales/${lang}.json`)) continue;
       const meta = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8')).meta;
       const withWords: CheckContext = { ...ctx, hintWords: () => hintWordsOf(meta) };
       const found = (l: Lesson) =>
