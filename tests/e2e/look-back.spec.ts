@@ -210,3 +210,29 @@ test('with the link in sight, home and My progress pass axe (light and dark)', a
     }
   }
 });
+
+test('home on a laptop: the link under the giant key, in its column; the promises stay beside the title', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  await page.clock.install({ time: T0 });
+  await finishGuide(page);
+  await page.clock.setSystemTime(T0 + 2 * DAY);
+  // Look round 5: the link stood beside the giant key and pushed the promises to a row of their own.
+  for (const size of [
+    { width: 1280, height: 800 },
+    { width: 1366, height: 768 },
+    { width: 1024, height: 768 },
+  ]) {
+    await page.setViewportSize(size);
+    await page.goto(offerPages.home);
+    await expect(box(page)).toBeVisible();
+    const key = (await page.locator('[data-start]').boundingBox())!;
+    const title = (await page.locator('[data-home-hero] h1').boundingBox())!;
+    const offer = (await box(page).boundingBox())!;
+    const promises = (await page.locator('[data-home-promises]').boundingBox())!;
+    const at = `${size.width} × ${size.height}`;
+    expect(offer.y, `${at}: the link under the giant key`).toBeGreaterThanOrEqual(key.y + key.height);
+    expect(Math.abs(offer.x - key.x), `${at}: the link starts where the key does`).toBeLessThan(2);
+    expect(promises.x, `${at}: the promises right of the key`).toBeGreaterThan(key.x + key.width);
+    expect(promises.y, `${at}: the promises beside the title, not under the link`).toBeLessThan(title.y + title.height);
+  }
+});

@@ -231,6 +231,19 @@
   .home-more {
     grid-column: 1 / -1;
   }
+  /* The quick look back (src/components/LookBack.astro), when one is due: under the giant key, in
+     its column; the promises stay beside the title and the key (look round 5: it stood beside them
+     and pushed the promises to a row of their own). `dense`: the promises take the rows beside. */
+  .home:has(> [data-look-back]:not([hidden])) {
+    grid-auto-flow: row dense;
+  }
+  .home > [data-look-back] {
+    grid-column: 1;
+  }
+  .home:has(> [data-look-back]:not([hidden])) > .promises {
+    grid-column: 2;
+    grid-row: span 2;
+  }
 }
 
 /* ---- Answers as big plain keys: the start question, "Where do I start?", the device question ---- */
