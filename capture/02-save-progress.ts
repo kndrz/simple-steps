@@ -86,12 +86,14 @@ export default async function capture(cap: Capture) {
     { target: check, arrow: 'right' },
   ]);
 
-  // 7. Logged in. Later, on a computer that is not yours: "Log out on this device".
+  // 7. Logged in: "My progress" lists the finished lesson as Done, as the other device will (clarity
+  // round 4: the picture marked "Log out on this device", a side remark, not the step's point).
   await check.click();
   await page.locator('[data-step="done"]').waitFor();
-  await open(cap.pageUrl('save'));
-  await page.locator('[data-step="account"]').waitFor();
-  await cap.shot(page, '7', [{ target: page.locator('[data-sign-out]'), arrow: 'right' }]);
+  await open(cap.pageUrl('progress'));
+  const finished = page.locator('.progress-row[data-state="done"]:visible').first();
+  await finished.waitFor();
+  await cap.shot(page, '7', [{ target: finished.locator('.progress-state'), arrow: 'right', fit: true, pad: 4 }]);
 
   // 5. The email with the code: the site's own template, filled the way the server fills it.
   const config = parseConfig(readFileSync(process.env.SITE_CONFIG || 'site.config.yaml', 'utf8'));
