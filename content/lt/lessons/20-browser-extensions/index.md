@@ -69,13 +69,13 @@ steps:
   - title: Kas yra plėtinys
     kind: read
     text: |
-      Naršyklė – programa, kuria atidarote svetaines, pavyzdžiui, „Chrome“ ar „Edge“. Plėtinys – maža papildoma programa, kurią prie jos pridedate. Vienas blokuoja reklamas, kitas tikrina rašybą ar verčia puslapius.
+      Naršyklė – programa, kuria atidarote svetaines, pavyzdžiui, „Chrome“ ar „Edge“. Plėtinys – maža papildoma programa, kurią prie jos pridedate. Ši pamoka – kompiuteriui.
 
       Įdiegti plėtiniai slepiasi už mygtuko su dėlionės detale viršuje dešinėje.
     image:
       src: media/shared/browser/extension.svg
       alt: Naršyklės langas. Puslapyje – didelė dėlionės detalė. Rodyklė nuo jos veda į mygtuką su dėlionės detale viršuje dešinėje, jis apibrėžtas.
-    tip: Plėtiniai skirti kompiuterio naršyklei, todėl ši pamoka – kompiuteriui. Neturėti nė vieno – saugus pasirinkimas.
+    tip: Plėtiniai skirti kompiuterio naršyklei. Vienas blokuoja reklamas, kitas tikrina rašybą ar verčia puslapius. Neturėti nė vieno – saugus pasirinkimas.
   - title: Ką plėtinys mato
     kind: read
     text: |

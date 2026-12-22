@@ -66,13 +66,13 @@ steps:
   - title: What an extension is
     kind: read
     text: |
-      A browser is the program you open websites with, such as Chrome or Edge. An extension is a small extra program you add to it. One blocks adverts. Another checks spelling or translates pages.
+      A browser is the program you open websites with, such as Chrome or Edge. An extension is a small extra program you add to it. This lesson is for a computer.
 
       Added extensions are behind the button with a puzzle piece at the top right.
     image:
       src: media/shared/browser/extension.svg
       alt: A browser window. On the page there is a large puzzle piece. An arrow points from it to the puzzle button at the top right, which is circled.
-    tip: Extensions are made for the browser on a computer, so this lesson is for a computer. Having none at all is a safe choice.
+    tip: Extensions are made for the browser on a computer. One blocks adverts, another checks spelling or translates pages. Having none at all is a safe choice.
   - title: What an extension can see
     kind: read
     text: |
