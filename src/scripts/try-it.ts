@@ -324,9 +324,10 @@ function setUp(root: HTMLElement) {
     const nav = document.querySelector<HTMLElement>('.player-nav');
     if (!nav) return;
     const keys = nav.getBoundingClientRect();
+    // Only what stands under them: on a laptop they stand beside the screen (look round 4).
     const under = parts().filter((part) => {
       const r = part.getBoundingClientRect();
-      return r.height > 0 && r.bottom > keys.top && r.top < keys.bottom;
+      return r.height > 0 && r.bottom > keys.top && r.top < keys.bottom && r.right > keys.left && r.left < keys.right;
     });
     if (!under.length) return;
     for (const part of under) part.classList.add('is-out');

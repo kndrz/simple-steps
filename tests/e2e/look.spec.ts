@@ -558,9 +558,12 @@ const tryItSteps = () =>
 /**
  * Try it on a laptop (look round 4): its phone or browser stands beside the step's words, Back /
  * Next under the words only, so nothing moves the screen down to make room for them (an empty band
- * of 100px stood between lesson 4's task and its phone).
+ * of 100px stood between lesson 4's task and its phone), and no part of it waits unseen for them
+ * (its third row of apps was blank beside them).
  */
-test('Try it on a laptop: the practice screen right under its task, no room made for keys that stand beside it', async ({ page }, info) => {
+test('Try it on a laptop: the practice screen right under its task, no room made and no part hidden for keys that stand beside it', async ({
+  page,
+}, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   const wrong: string[] = [];
   for (const size of [LAPTOP, { width: 1366, height: 768 }]) {
@@ -575,6 +578,16 @@ test('Try it on a laptop: the practice screen right under its task, no room made
       });
       // The usual space between them is a line of text at most.
       if (gap > 32) wrong.push(`/${path} at ${size.width} × ${size.height}: ${gap}px between the task and the screen`);
+      const hidden = await page.evaluate(() => {
+        const keys = document.querySelector('.player-nav')!.getBoundingClientRect();
+        return [...document.querySelectorAll('[data-try-screen] [data-part].is-out')]
+          .filter((part) => {
+            const r = part.getBoundingClientRect();
+            return r.right <= keys.left || r.left >= keys.right;
+          })
+          .map((part) => (part as HTMLElement).dataset.part);
+      });
+      if (hidden.length) wrong.push(`/${path} at ${size.width} × ${size.height}: ${hidden.join(', ')} hidden beside the keys`);
     }
   }
   expect(wrong).toEqual([]);
