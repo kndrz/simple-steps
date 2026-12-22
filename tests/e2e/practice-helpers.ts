@@ -88,6 +88,35 @@ export async function holdFinger(page: Page, where: Locator, ms = 800) {
   await cdp.detach();
 }
 
+/**
+ * The task asked now, as the script asks it (src/scripts/try-it.ts, src/lib/practice-run.ts): the
+ * key of its words (`2` for task 3, `v2` for its variant), whether it is one coming back, and its
+ * data; undefined once the practice is finished.
+ */
+export async function taskNow(page: Page): Promise<{ key: string; back: boolean; task: TaskData } | undefined> {
+  return page.locator('[data-try]').evaluate((root: HTMLElement) => {
+    const key = root.dataset.tryTurn ?? '';
+    if (!key) return undefined;
+    const data = JSON.parse(root.querySelector('[data-try-data]')?.textContent ?? '{}');
+    const n = Number(key.replace(/^v/, ''));
+    const task = key.startsWith('v') ? data.variants[n] : data.tasks[n];
+    // A task coming back carries the line why (src/components/TryIt.astro, data-text="back").
+    const back = Boolean(root.querySelector('[data-try-ask] .try-back'));
+    return { key, back, task };
+  });
+}
+
+/** The tasks that come back after a miss, each done right, to "Practice finished.". How many there were. */
+export async function doReturns(page: Page): Promise<number> {
+  let n = 0;
+  for (let now = await taskNow(page); now; now = await taskNow(page)) {
+    expect(now.back, `task ${now.key} is one coming back`).toBe(true);
+    await doRight(page, now.task);
+    n++;
+  }
+  return n;
+}
+
 /** Do the task right, with the mouse (or a finger). */
 export async function doRight(page: Page, task: TaskData) {
   if (task.do === 'tap') await part(page, task.target[0]!).click();
