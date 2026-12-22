@@ -27,7 +27,19 @@ export interface LessonProgress {
   tickedAt?: Record<string, string>;
   /** ISO time the learner reached the end of the lesson. */
   finishedAt?: string;
+  /**
+   * The quick look backs at this lesson's questions (look-back.ts › dueLookBack): how many were
+   * opened (1 to 3) and when the last one was. On this device only: never in the sync payload, on a
+   * printed card or under a word code; it does not change `updatedAt`. Older saved progress has none.
+   */
+  lookBack?: LookBack;
   updatedAt: string;
+}
+
+/** How many look backs a lesson had (1 to 3) and when the last one was opened (ISO time). */
+export interface LookBack {
+  count: number;
+  at: string;
 }
 
 export interface ProgressData {
