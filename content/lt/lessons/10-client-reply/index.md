@@ -57,9 +57,9 @@ steps:
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Palaikykite pirštą teksto laukelyje ir pasirinkite **Įklijuoti** (kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ kartu, „Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
+      Laikykite pirštą laukelyje, **Įklijuoti**. Kompiuteryje spustelėkite laukelį, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Dar nesiųskite.
 
-      Siųskite tik reikalingas eilutes – be vardų, adresų ir sąskaitų numerių.
+      Siųskite tik tai, ko reikia – be vardų, adresų ir sąskaitų numerių.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'

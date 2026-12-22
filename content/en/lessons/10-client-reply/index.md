@@ -58,7 +58,7 @@ steps:
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Hold your finger in the text field and choose **Paste**. On a computer, click in the field, then press Ctrl and V (Mac: Cmd and V). Do not send it yet.
+      Hold your finger in the field, **Paste**. On a computer: click in the field, Ctrl and V (Mac: Cmd and V). Do not send yet.
 
       Share only the lines you need, without names, addresses or account numbers.
     image:
