@@ -167,6 +167,7 @@ function setUp(root: HTMLElement) {
     if (!near) reveal(feedback, feedback);
     else if (first) reveal(near, feedback, true);
     else reveal(feedback, near);
+    clearAfterPress();
   };
   const visible = (el: HTMLElement) => !el.closest('[hidden]');
 
@@ -421,6 +422,20 @@ function setUp(root: HTMLElement) {
     }
   }
 
+  /**
+   * After a press on a phone the step has moved (bringIntoView) and the screen may have grown:
+   * nothing of the practice waits half under Back / Next (look round 5: a row of the screen, or
+   * **Show me a hint**, cut in two by them). The key's row moves down whole (clearKeysRow); the
+   * parts of the screen under the keys wait unseen until the page scrolls, as when the step opened
+   * (hideUnderKeys, once the move's own scroll has been told).
+   */
+  function clearAfterPress() {
+    if (!roomOnView().phone) return;
+    hintKey!.parentElement!.style.removeProperty('padding-top');
+    clearKeysRow(true);
+    requestAnimationFrame(() => hideUnderKeys());
+  }
+
   /** After the learner acted: the task's words and what it asks to press on view, the target first. */
   function bringIntoView(current: TaskData) {
     const target = targetOf(current);
@@ -491,6 +506,7 @@ function setUp(root: HTMLElement) {
     else if (current) {
       ask!.focus({ preventScroll: true });
       bringIntoView(current);
+      clearAfterPress();
     } else if (openSite && openSpot) {
       openSpot.append(openSite);
       openSpot.hidden = false;
@@ -499,7 +515,10 @@ function setUp(root: HTMLElement) {
       reveal(feedback!, openSpot);
       // The Open key in view above Back / Next; Start again after it waits whole under them.
       if (roomOnView().phone) clearKeysRow(true);
-    } else restartKey!.focus();
+    } else {
+      restartKey!.focus();
+      clearAfterPress();
+    }
   }
 
   /** Into our field, with the words to type over it and its Enter key in sight. */
