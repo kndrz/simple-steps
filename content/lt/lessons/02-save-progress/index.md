@@ -67,7 +67,7 @@ steps:
       src: media/lt/02-save-progress/4.webp
       alt: Puslapis „Išsaugoti mano pažangą“. Laukelyje įrašytas el. pašto adresas. Rodyklė rodo į mygtuką „Atsiųsti man kodą“.
       marked: [Jūsų el. pašto adresas, Atsiųsti man kodą]
-    tip: Dar neturite el. pašto adreso? Pirmiausia [susikurkite jį](lesson:01-email).
+    tip: Dar neturite el. pašto adreso? Jį sukurti padės pamoka „Susikurkite el. pašto dėžutę“; tada grįžkite čia.
   - title: Raskite laišką su kodu
     kind: do
     away: true
@@ -77,7 +77,7 @@ steps:
       Laiške yra 6 skaičiai – tai jūsų kodas. Jis galioja tik kelias minutes ir tik vieną kartą.
     image:
       src: media/lt/02-save-progress/5.webp
-      alt: El. laiškas nuo šios svetainės. Apibrėžti 6 dideli skaičiai laiško viduryje – prisijungimo kodas.
+      alt: El. laiškas nuo šios svetainės. Apibrėžti 6 dideli skaičiai laiško viduryje – prisijungimo kodas. Pabaigoje – nuoroda kitam telefonui ar kompiuteriui.
     explain:
       diagram: flow
       parts:
@@ -111,6 +111,6 @@ steps:
       Kompiuteris ne jūsų? Baigę atidarykite **Mano pažanga**, paspauskite **Mano paskyra**, tada **Atsijungti šiame įrenginyje**.
     image:
       src: media/lt/02-save-progress/7.webp
-      alt: Puslapis „Mano pažanga“. Baigta pamoka pažymėta žodžiu „Baigta“, į jį rodo rodyklė.
+      alt: Šios svetainės laiškas, jo pabaiga. Rodyklė rodo į nuorodą kitam telefonui ar kompiuteriui.
 ---
 Taip prisijungiama daugelyje svetainių: įrašote el. pašto adresą ir gaunate trumpą kodą.

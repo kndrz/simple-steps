@@ -88,11 +88,12 @@ steps:
       Paspauskite **Atidaryti lt.wikipedia.org**, atverkite straipsnį, spauskite DI mygtuką (1).
 
       Laukelyje (2) rašykite **Apie ką šis puslapis? Atsakyk 5 sakiniais.** Spauskite rodyklę (3).
+
+      DI mygtuko nėra ar prašo prisijungti? Spauskite **Padariau, toliau**.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'Naršyklė su straipsniu ir DI skydeliu. 1 – apibrėžtas žvaigždutės mygtukas viršuje dešinėje. 2 – laukelis skydelio apačioje su klausimu. 3 – apibrėžtas apvalus mygtukas su rodykle.'
     tip: 'Lietuvoje „Chrome“ DI mygtuko dar neturi. „Copilot“ veikia tik tada, kai „Edge“ prisijungta „Microsoft“ paskyra, o „Gemini“ – kai „Chrome“ prisijungta prie „Google“. Likusiai pamokai paskyros nereikia. Pirmą kartą langas parašys, ką DI skaitys, ir gali paprašyti sutikimo. Nesutinkate? Uždarykite skydelį.'
-    warning: 'DI mygtuko nėra ar prašo prisijungti? Spauskite **Praleisti šį žingsnį**.'
   - title: Ką jis mato
     kind: read
     text: |
@@ -182,7 +183,7 @@ steps:
 
       Naršyklėje „Chrome“ paspauskite tris taškus (1), tada **Nustatymai** (2). Atidarykite **DI naujovės** (3), tada **„Gemini“ narš. „Chrome“** (4). Žemiau išjunkite **Pagal numatytuosius nustatymus bendrinti dabartinį skirtuką** (5).
 
-      Nėra? Praleiskite.
+      Nėra? Spauskite **Padariau, toliau**.
     image:
       src: media/shared/browser/ai-off-chrome.svg
       alt: 'Naršyklės nustatymai. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – eilutė su žvaigžde kairėje. 4 – eilutė su rodykle ›. 5 – jos puslapio trečiasis jungiklis, įjungtas.'
@@ -195,7 +196,7 @@ steps:
 
       Daug netikrų „DI“ plėtinių kopijuoja žinomus pavadinimus. Plėtinio jums nereikia: DI svetainė atlieka tą patį.
 
-      Vis tiek renkatės plėtinį? Pirmiausia pažiūrėkite į jo kūrėją.
+      Vis tiek renkatės plėtinį? Pirmiausia patikrinkite, kas jį sukūrė.
     image:
       src: media/shared/browser/store-maker.svg
       alt: Vieno plėtinio puslapis parduotuvėje. Po pavadinimu apibrėžta eilutė su kūrėju ir mažu ženkleliu su varnele.

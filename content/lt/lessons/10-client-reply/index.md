@@ -41,7 +41,7 @@ steps:
     kind: do
     away: true
     text: |
-      Visus žingsnius darykite įrenginyje su žinute. Palaikykite ant jos pirštą, tada **Kopijuoti** arba du lapelius. El. laiške pirma patempkite žymeklius per reikalingas eilutes – be vardų, adresų ir sąskaitų numerių.
+      Žinutė kitame įrenginyje? Atsidarykite šią pamoką jame. Palaikykite ant žinutės pirštą. El. laiške patempkite žymeklius per reikalingas eilutes – be vardų, adresų ir sąskaitų numerių. Tada **Kopijuoti** arba du lapelius.
 
       Kompiuteryje: pažymėkite jas pele, „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
     image:
@@ -50,6 +50,8 @@ steps:
       marked: [Kopijuoti]
     tip: |
       Kaip pažymėti pele: paspauskite ties pirmuoju žodžiu, laikykite mygtuką ir veskite iki paskutinio žodžio.
+
+      Savo vietą kitame įrenginyje rasite taip: atsidarykite ten šią svetainę taip pat, kaip čia. Paspauskite **Pamokos** ir atverkite šią pamoką.
   - title: Įklijuokite ją į DI programėlę
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}

@@ -61,7 +61,7 @@
 # button does and keep the English name next to it.
 id: 16-chatgpt
 status: published
-translatedFrom: {lang: lt, source: "63946a26d352", practice: "23a9534d26c3"}
+translatedFrom: {lang: lt, source: "a0dba74db72c", practice: "23a9534d26c3"}
 unverified: the first page, the sign-up window, the photo menu and the settings were read live, signed out (2026-12-20); what the sign-up asks for, your name and the profile menu, the switch's name when signed in, the place of Temporary and the delete words come from OpenAI's help pages and its message catalog; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 16
 group: ai
@@ -103,16 +103,16 @@ steps:
     kind: do
     away: notice
     text: |
-      Signed in (no **Log in** at the top)? Go to step 3.
+      Signed in, or no account wanted? Press **I did it, next**.
 
-      Press **Sign up for free** (1), or **Log in** if you have an account. A phone shows only **Log in**: it works for a new account too.
+      Press **Sign up for free** (1), or **Log in** if you have an account. iPhone, Android: only **Log in**. It works for new accounts too.
 
-      In the window (2), choose Google or Apple, or type your email address and press **Continue** (3). Type the code from the email you get.
+      In the window (2), choose Google or Apple, or type your email address and press **Continue** (3). Type the code from the email.
     image:
       src: media/shared/chatgpt/sign-up.svg
       alt: 'The ChatGPT page. 1 marks the sign-up button at the top right. 2 marks the window that opens: three ways to sign in and an email field. 3 marks the dark button under it.'
       marked: [Sign up for free, Continue]
-      unmarked: {Log in: earlier}
+      unmarked: {Log in: device}
     tip: It then asks your name and date of birth. In many countries you can also ask without an account, but then nothing is saved. No email address yet? The lesson “Create an email address” makes one; then come back here. An offer to pay for a bigger plan? You do not need it. Close that window.
   - title: Ask your first question
     kind: do
@@ -131,7 +131,7 @@ steps:
     text: |
       Press the microphone (1) and say your question. Then press the square (2), not the blue arrow: your words appear in the text field. Check them and send.
 
-      The first time, allow the use of the microphone. No microphone? Skip this step.
+      The first time, allow the use of the microphone. No microphone? Press **I did it, next**.
     image:
       src: media/shared/chatgpt/voice.svg
       alt: Two ChatGPT pages. Left, 1 marks the microphone in the text field. Right, a wavy line fills the field as you speak; 2 marks the round button with a square, not the blue arrow beside it.
@@ -167,9 +167,9 @@ steps:
   - title: Use a temporary chat for private matters
     kind: do
     text: |
-      No account? Skip this step: it is not there.
+      No account? It is not there: press **I did it, next**.
 
-      On a phone, open the side menu: two lines at the top left. Press the pencil (1), then the dashed speech bubble (2). Not there? Press the text field.
+      On a phone, open the side menu: two lines at the top left. Press the pencil (1), then the dashed speech bubble (2). Not there? Press the text field, then the bubble.
 
       Ask when the screen says **Temporary chat**.
     image:
@@ -192,7 +192,7 @@ steps:
   - title: Delete chats you no longer need
     kind: do
     text: |
-      No account? Skip. Phone: open the side menu (two lines, top left). Computer: point the mouse at the chat.
+      No account? Press **I did it, finish**. Phone: open the side menu (two lines, top left). Computer: point the mouse at the chat.
 
       Press the three dots (1), **Delete** (2). No dots on a phone? Hold your finger on the chat's name. Keep its files? Untick the box about files. Then **Delete chat**: it cannot be undone.
     image:

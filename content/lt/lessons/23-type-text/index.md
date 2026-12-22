@@ -64,9 +64,9 @@ steps:
     text: |
       Dabar tikrai. Telefone raskite užrašų programėlę – jos piktograma panaši į bloknotą. Paspauskite ją.
 
-      Jos nėra? Atsidarykite žinučių programėlę ir bet kurį pokalbį. Paspauskite laukelį apačioje, kur rašoma.
+      Jos nėra? Atverkite bet kurį žinučių pokalbį. Paspauskite rašymo laukelį apačioje.
 
-      Kompiuteryje tiks bet kuri užrašų ar teksto programa.
+      Kompiuteryje: pradžios mygtukas, įrašykite „Užrašinė“, „Enter“. „Mac“ – „Užrašai“, „Chromebook“ – naujas el. laiškas.
     image:
       src: media/shared/basics/home-notes.svg
       alt: Telefono pradžios ekranas su programėlių piktogramomis. Apibrėžta užrašų programėlė, panaši į bloknotą.
@@ -75,9 +75,9 @@ steps:
     kind: do
     away: true
     text: |
-      Užrašų programėlėje pradėkite naują užrašą: paspauskite pliuso ženklą **+** arba pieštuką (1). Pokalbyje to nereikia: rašote jo laukelyje.
+      Užrašų programėlėje pradėkite naują užrašą: paspauskite pliuso ženklą **+** arba pieštuką (1). Pokalbyje ar laiške to nereikia: rašote jo laukelyje.
 
-      Parašykite trumpą sąrašą (2), pavyzdžiui: duona, pienas, obuoliai. Pokalbyje jo nesiųskite.
+      Parašykite trumpą sąrašą (2), pavyzdžiui: duona, pienas, obuoliai. Pokalbio ar laiško nesiųskite.
     image:
       src: media/shared/basics/note-type.svg
       alt: 'Du telefonai su užrašų programėle. 1 – apibrėžtas apvalus pliuso ženklas užrašų sąraše. 2 – naujas užrašas su trimis parašytomis eilutėmis, jos apibrėžtos.'

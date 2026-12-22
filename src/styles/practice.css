@@ -973,7 +973,10 @@
   border-top-style: dashed;
 }
 /* As the step opens, the parts under Back / Next are not shown until the page scrolls or the focus
-   comes (try-it.ts › hideUnderKeys): none waits half under the keys. Still pressable, still in Tab. */
+   comes (try-it.ts › hideUnderKeys): none waits half under the keys. Unseen, so no finger presses
+   it either (look round 5, the outside review: its unseen top above the keys took a tap); still in
+   Tab, and the focus shows it. */
 .try-screen [data-part].is-out {
   opacity: 0;
+  pointer-events: none;
 }

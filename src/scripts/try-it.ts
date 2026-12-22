@@ -167,6 +167,7 @@ function setUp(root: HTMLElement) {
     if (!near) reveal(feedback, feedback);
     else if (first) reveal(near, feedback, true);
     else reveal(feedback, near);
+    clearAfterPress();
   };
   const visible = (el: HTMLElement) => !el.closest('[hidden]');
 
@@ -315,7 +316,7 @@ function setUp(root: HTMLElement) {
   /**
    * As the step opens on a phone, the parts of the screen under the Back / Next keys are hidden:
    * none waits half under them, where a finger meant for it would press Next (axe, target-size).
-   * Only their look: nothing moves, they can still be pressed and reached with Tab. They are back
+   * Nothing moves; unseen, they take no finger (practice.css), and Tab still reaches them. They are back
    * as soon as the page scrolls or a key of the practice gets the focus, or with the next task.
    * What the task asks to press is whole above the keys (fitTarget); only while the come-back card
    * is open above it may it wait unseen too, until the card is closed and it fits.
@@ -421,6 +422,20 @@ function setUp(root: HTMLElement) {
     }
   }
 
+  /**
+   * After a press on a phone the step has moved (bringIntoView) and the screen may have grown:
+   * nothing of the practice waits half under Back / Next (look round 5: a row of the screen, or
+   * **Show me a hint**, cut in two by them). The key's row moves down whole (clearKeysRow); the
+   * parts of the screen under the keys wait unseen until the page scrolls, as when the step opened
+   * (hideUnderKeys, once the move's own scroll has been told).
+   */
+  function clearAfterPress() {
+    if (!roomOnView().phone) return;
+    hintKey!.parentElement!.style.removeProperty('padding-top');
+    clearKeysRow(true);
+    requestAnimationFrame(() => hideUnderKeys());
+  }
+
   /** After the learner acted: the task's words and what it asks to press on view, the target first. */
   function bringIntoView(current: TaskData) {
     const target = targetOf(current);
@@ -491,6 +506,7 @@ function setUp(root: HTMLElement) {
     else if (current) {
       ask!.focus({ preventScroll: true });
       bringIntoView(current);
+      clearAfterPress();
     } else if (openSite && openSpot) {
       openSpot.append(openSite);
       openSpot.hidden = false;
@@ -499,7 +515,10 @@ function setUp(root: HTMLElement) {
       reveal(feedback!, openSpot);
       // The Open key in view above Back / Next; Start again after it waits whole under them.
       if (roomOnView().phone) clearKeysRow(true);
-    } else restartKey!.focus();
+    } else {
+      restartKey!.focus();
+      clearAfterPress();
+    }
   }
 
   /** Into our field, with the words to type over it and its Enter key in sight. */
@@ -508,6 +527,7 @@ function setUp(root: HTMLElement) {
     // The line where letters go stands after the words already there (a mistake at the end to fix).
     input!.setSelectionRange(input!.value.length, input!.value.length);
     reveal(typeAsk!, form!);
+    clearAfterPress();
   }
 
   function right() {
@@ -692,6 +712,25 @@ function setUp(root: HTMLElement) {
   document.addEventListener(LAYOUT_CHANGED, () => {
     if (window.scrollY === 0) fitTarget();
   });
+  /**
+   * The page scrolled (a task brought into view, bringIntoView), then the window got lower (a
+   * browser's bar shown, a window made smaller): what the task asks to press, now cut by Back / Next,
+   * comes whole into view again (look round 5, the outside review: it stayed half under them). One
+   * the learner scrolled out of sight themselves, or still whole, stays where it is. Then, as after
+   * a press, nothing else of the practice waits half under the keys (clearAfterPress).
+   */
+  function keepInView() {
+    const current = now();
+    const target = current && (targetOf(current) ?? (current.do === 'type' && !form!.hidden ? form! : undefined));
+    const room = roomOnView();
+    const edge = room.bottom + AIR;
+    const r = target?.getBoundingClientRect();
+    if (current && r && r.height > 0 && r.bottom > edge + 0.5 && r.top < edge - 0.5) {
+      if (target === form) reveal(typeAsk!, form!, true);
+      else bringIntoView(current);
+    }
+    clearAfterPress();
+  }
   let width = window.innerWidth;
   let height = window.innerHeight;
   let settle = 0;
@@ -699,6 +738,7 @@ function setUp(root: HTMLElement) {
     width = window.innerWidth;
     height = window.innerHeight;
     if (window.scrollY === 0) fitTarget();
+    else keepInView();
   };
   window.addEventListener('resize', () => {
     window.clearTimeout(settle);
@@ -706,9 +746,11 @@ function setUp(root: HTMLElement) {
     if (Math.abs(window.innerHeight - height) < 1) return;
     // A small change of height (a window a little lower, a browser's bar shown or hidden; outside
     // review of look round 3, as src/scripts/fit.ts): once it settles, the page at its top. Not
-    // while the learner types (a phone's keyboard opening): nothing moves under their fingers.
+    // while the learner types (a phone's keyboard opening): nothing moves under their fingers; only
+    // **Show me a hint** under the field moves down whole if the keys cut it (look round 5).
     settle = window.setTimeout(() => {
       if (!document.activeElement?.matches('input, textarea')) again();
+      else clearAfterPress();
     }, 150);
   });
 }

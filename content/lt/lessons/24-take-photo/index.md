@@ -61,11 +61,11 @@ steps:
     text: |
       Paspauskite mažą paveikslėlį šalia apvalaus mygtuko (1) – atsivers nuotrauka.
 
-      Uždėkite ant jos du pirštus ir praskleiskite juos (2). Ar smulkios detalės ryškios?
+      Uždėkite ant jos du pirštus ir praskleiskite juos (2). Ar smulkios detalės ryškios? Neryški? Nufotografuokite dar kartą, šviesesnėje vietoje, telefoną laikydami ramiai.
     image:
       src: media/shared/basics/photo-zoom.svg
       alt: 'Du telefonai. 1 – kameroje apibrėžtas mažas paveikslėlis šalia apvalaus mygtuko. 2 – atverta nuotrauka ir du pirštai, kurie skleidžiasi į šonus.'
-    tip: Suglauskite pirštus – nuotrauka vėl sumažės. Neryški? Nufotografuokite dar kartą, šviesesnėje vietoje, telefoną laikydami ramiai.
+    tip: Suglauskite pirštus – nuotrauka vėl sumažės.
   - title: Nusiųskite nuotrauką
     kind: do
     away: true

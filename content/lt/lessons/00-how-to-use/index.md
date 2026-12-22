@@ -55,7 +55,6 @@ steps:
       src: media/lt/00-how-to-use/3.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į langelį „Padariau“. Jis dar tuščias.
       marked: [Padariau]
-      unmarked: {'Padariau, toliau': later, Praleisti šį žingsnį: later}
     tip: Skrituliukai viršuje rodo kiekvieną žingsnį. Žalias su varnele – padaryta. Pilkas – praleista ar perskaityta. Tuščias – dar nematyta.
   - title: Padidinkite paveikslėlį
     kind: do
@@ -73,7 +72,7 @@ steps:
     text: |
       Kai kuriuose žingsniuose yra trumpas vaizdo įrašas. Paspauskite mygtuką **Paleisti**.
 
-      Apačioje rodomi subtitrai. Jei norite pažiūrėti iš naujo, paspauskite **Parodyti dar kartą**.
+      Apačioje rodomi subtitrai. Jei norite pažiūrėti iš naujo, paspauskite rodyklę ratu – **Parodyti dar kartą**.
     video:
       mp4: media/lt/00-how-to-use/5.mp4
       webm: media/lt/00-how-to-use/5.webm

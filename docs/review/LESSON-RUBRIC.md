@@ -79,5 +79,9 @@ menu, the computer way in sight, and a first visit: a cookie window, a device al
 new rule `first-visit`; its board is [clear-r2.webp](clear-r2.webp). Round 3 (2026-12-20): 19 MAJOR, new rules
 `mark-on`, `switch-state`, `mac-keys`; [clear-r3.webp](clear-r3.webp). Round 4 (2026-12-22) first checked the outside
 review of round 3 on the built site, then read again: 34 MAJOR, 30 fixed (the other 4 need a layout
-change: the way back on a phone), new rule `skip-in-tip`; [clear-r4.webp](clear-r4.webp).
+change: the way back on a phone), new rule `skip-in-tip`; [clear-r4.webp](clear-r4.webp). Round 5
+(2026-12-22) checked the outside review of round 4 the same way, then read again with a fifth
+reader, a checker: 25 MAJOR, 24 fixed (the other is the way back from another app, a layout
+change); most were a task that sent the learner past its tick, so the lesson could never be
+finished: new rule `skip-unfinished`; [clear-r5.webp](clear-r5.webp).
 

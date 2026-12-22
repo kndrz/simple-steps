@@ -157,7 +157,8 @@ steps:
   When a key there opens another of the site's pages in that tab, the step after it says the
   tab's new title, `inTab: Save my progress`, so the way-back lines name the tab the learner sees
   (lesson 2 step 4). Don't link to another lesson (`lesson:`) in the middle of a task: the link
-  replaces the lesson's tab; name the lesson in words instead.
+  replaces the lesson's tab; name the lesson in words instead, “Create an email address” (rule
+  `link-mid-task`: from the first step that sends the learner out to each device's last step).
 - **Placeholders** from the config: `{{site.name}}`, `{{operator.email}}` … ([TRANSLATING.md](TRANSLATING.md#placeholders)).
 - **Plain language:** one action per step, sentences under ~20 words, the button word in **bold**
   exactly as on screen ([TRANSLATING.md](TRANSLATING.md#writing-for-beginners-of-any-age)).
@@ -279,6 +280,10 @@ what `lessons:check` demands, so nobody has to remember a rule per step.
   call" is advice for later: `read`. "This message is fake, see the three signs" is `spot`.
 - **The tick follows the kind.** There is no other switch: a `read` or `spot` step never has a
   tick, a `do` step always has one. On a `do` step the amber key says **I did it, next** and ticks.
+- **A task some learners have nothing to do in ticks too.** A lesson is finished when every `do`
+  step is ticked, and **Skip this step** goes on without a tick. So "Signed in? Go to step 3." or
+  "Not there? Skip this step." leaves the lesson unfinished for that learner for good. Write the
+  key that ticks: "Signed in? Press **I did it, next**." (rule `skip-unfinished`, an error).
 - **A phone's first screen** holds the title, the top of the picture and the first line of the
   text (the picture shrinks to make room, [DESIGN.md](DESIGN.md#screens)): a long title or a long
   first sentence costs picture, so keep both short.
@@ -1093,6 +1098,8 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a `do` step that only a phone can do (`meta.touchWords`: "hold a finger", "camera") in a lesson for computers too, saying nothing of a computer in its text or warning (`meta.computerWords`; the folded tip does not count) (rule `touch`) | |
 | Ctrl in a step's text or warning without Cmd (or ⌘) beside it, in a lesson for Macs too (rule `mac-keys`) | |
 | a tip that, after a question, sends the learner past the step (`meta.skipWords`: "Nothing asked? Go to the next step."): that way on goes in the text, in sight (rule `skip-in-tip`) | |
+| a `do` step whose text or warning answers a question with a way past the task without its tick (`meta.skipWords` or the **Skip this step** key: "Signed in? Go to step 3."): press **I did it, next** instead, or **I did it, finish** on a device's last step, even with another device's version after it in the file ([step kinds](#step-kinds), rule `skip-unfinished`) | |
+| a link to another lesson (`lesson:`) once a step has sent the learner to another site, app or tab (an Open key, `away:`, `inTab:`, a `tab:` link), before each device's last step: it replaces the tab they come back to; name the lesson in words (rule `link-mid-task`, [write](#2-write)) | |
 | a `do` step whose text names a control in bold, beside a screenshot with no mark in `capture/picture-marks.json` or not listed there, without `marked:`, with a `marked:` word that is neither a bold name of its text nor the look it gives an icon, or with a bold control neither in `marked:` nor in `unmarked:` with a reason that holds (rule `mark-on`, [write](#2-write)) | |
 | a step (to do or to read) that switches something off (`meta.offWords`) beside a drawing whose ringed switch is drawn off (rule `switch-state`) | |
 | an Open key (a step's or the short version's) to a site that first shows a window about cookies (`meta.cookieWindows`), with no word in bold of the key to press there: in the step's text or warning (not only the folded tip), in a line of the short version (rule `first-visit`, [the first visit](#doing-it-on-the-same-device)) | |

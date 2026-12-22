@@ -11,14 +11,15 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { loadConfig } from '../../src/lib/config';
+import { forwardKeys } from '../../src/lib/progress/devices';
 
 /** `lesson:step:key` (or `lesson:*`) → why the same words are right there. */
 const KEPT: Record<string, string> = {
   '00-how-to-use:*': 'the lesson about this website: its bold words are the site’s own keys',
   '06-letter-photo:1:nav.lessons': 'names the site’s own Lessons key: how to find this step on the phone',
   '08-part-photo:2:nav.lessons': 'names the site’s own Lessons key: how to find this step on the phone',
+  '10-client-reply:1:nav.lessons': 'names the site’s own Lessons key: how to find this step on the device with the message',
   '22-find-a-recipe:7:player.back': 'the text says which Back it means: the browser’s arrow at the top left',
-  '21-ai-in-browser:2:player.skip': 'names the site’s own Skip key: a browser without an AI button yet skips the step',
 };
 
 interface Step {
@@ -28,15 +29,21 @@ interface Step {
   warning?: string;
   image?: unknown;
   video?: unknown;
+  only?: string[];
 }
 
-/** The keys a step shows besides the lesson text (src/components/Player.astro). */
-function keysOf(step: Step, last: boolean): string[] {
+/**
+ * The keys a step shows besides the lesson text (src/components/Player.astro). `on`: which keys go
+ * on from it over the devices that see it (forwardKeys): a step for phones only can be the phones'
+ * last while a computer step follows it in the file.
+ */
+function keysOf(step: Step, on: { next: boolean; finish: boolean }): string[] {
   const keys = ['player.back', 'nav.lessons', 'help.open'];
   if (step.image) keys.push('player.zoom', 'player.zoomWhole');
   if (step.video) keys.push('player.play', 'player.pause', 'player.replay');
-  if (step.kind === 'do') keys.push('player.didIt', last ? 'player.didItFinish' : 'player.didItNext', 'player.skip');
-  else keys.push(last ? 'player.finish' : 'player.next');
+  if (step.kind === 'do') keys.push('player.didIt', 'player.skip');
+  if (on.next) keys.push(step.kind === 'do' ? 'player.didItNext' : 'player.next');
+  if (on.finish) keys.push(step.kind === 'do' ? 'player.didItFinish' : 'player.finish');
   return keys;
 }
 
@@ -56,13 +63,23 @@ describe('the site’s keys and the app buttons a step names', () => {
         const file = `${dir}/${id}/index.md`;
         if (!existsSync(file)) continue;
         const front = readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1];
-        const steps: Step[] = (front && parse(front)?.steps) || [];
+        const data = (front && parse(front)) || {};
+        const steps: Step[] = data.steps || [];
         steps.forEach((step, i) => {
-          const words = new Map(keysOf(step, i === steps.length - 1).map((key) => [plain(say(key)), key]));
+          const on = forwardKeys({ platforms: data.platforms, steps }, i);
+          const words = new Map(keysOf(step, on).map((key) => [plain(say(key)), key]));
           const text = [step.text, step.tip, step.warning].filter(Boolean).join('\n');
+          // A task with nothing to do for some learners names the key that ticks it, "Signed in? Press
+          // **I did it, next**." (rule skip-unfinished): the words of that very key, on no app's button.
+          // The other tick key is not on this page: on a device's last step it is "I did it, finish".
+          // A step that is one device's last and not another's shows either: both are its own.
+          const own = [on.next && 'player.didItNext', on.finish && 'player.didItFinish'].filter(Boolean);
+          const others = [!on.next && 'player.didItNext', !on.finish && 'player.didItFinish'].filter(Boolean) as string[];
           for (const [, bold] of text.matchAll(/\*\*([^*]+)\*\*/g)) {
+            if (step.kind === 'do' && others.some((k) => plain(bold ?? '') === plain(say(k))) && !KEPT[`${id}:*`])
+              found.push(`${id}:${i + 1}: **${bold}** is not on this step`);
             const key = words.get(plain(bold ?? ''));
-            if (!key) continue;
+            if (!key || (step.kind === 'do' && own.includes(key))) continue;
             const where = `${id}:${i + 1}:${key}`;
             if (!KEPT[where] && !KEPT[`${id}:*`]) found.push(`${where} (**${bold}**)`);
           }

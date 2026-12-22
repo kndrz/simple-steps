@@ -99,12 +99,12 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      „Gmail“? Paspauskite **Atidaryti myaccount.google.com**, tada **Prisijunkite**, jei yra. Kitas paštas? Praleiskite.
+      „Gmail“? Paspauskite **Atidaryti myaccount.google.com**, tada **Prisijunkite**, jei yra. Kitas paštas? Spauskite **Padariau, toliau**.
 
       Paspauskite **Patvirtinimas dviem veiksmais** (1) ir vykdykite „Google“ nurodymus.
     image:
       src: media/shared/safety/two-step-page.svg
-      alt: 'Telefonas, jame myaccount.google.com saugos puslapis: viršuje skirtukai, žemiau kortelės. Šalia padidinta kortelė apie prisijungimą: 1 žymi pirmąją jos eilutę.'
+      alt: 'Kompiuteris ir telefonas, juose myaccount.google.com saugos puslapis: kompiuteryje meniu kairėje, telefone viršuje skirtukai. Abiejuose 1 žymi apibrėžtą pirmąją kortelės apie prisijungimą eilutę.'
       marked: [Patvirtinimas dviem veiksmais]
       unmarked: {Prisijunkite: earlier}
     explain:
@@ -132,7 +132,7 @@ steps:
     image:
       src: media/shared/safety/call-asks-code.svg
       alt: Telefone – skambutis iš nepažįstamo numerio. Skambinantysis klausia slaptažodžio ir kortelės duomenų. Apibrėžtas raudonas mygtukas pokalbiui baigti.
-    tip: Kaip atpažinti tokius skambučius ir žinutes, rodo [pamoka apie sukčius](lesson:04-scams).
+    tip: Kaip atpažinti tokius skambučius ir žinutes, rodo pamoka apie sukčius.
   - title: Pakeiskite slaptažodį
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
@@ -142,7 +142,7 @@ steps:
       „Gmail“: paspauskite **Atidaryti myaccount.google.com** ir prisijunkite senu slaptažodžiu. Naują įveskite į abu laukelius, tada **Keisti slaptažodį**.
     image:
       src: media/shared/safety/password-page.svg
-      alt: Telefonas, jame myaccount.google.com slaptažodžio puslapis. Dešinėje padidinta – du laukeliai naujam slaptažodžiui, po jais apibrėžtas mygtukas.
+      alt: 'Kompiuteris ir telefonas, juose myaccount.google.com slaptažodžio puslapis: du laukeliai naujam slaptažodžiui, po jais abiejuose apibrėžtas mygtukas.'
       marked: [Keisti slaptažodį]
     tip: Prisijungdami įveskite dabartinį slaptažodį. Kitas el. paštas? Slaptažodį pakeisite jo nustatymuose, skyriuje apie saugą.
     warning: Banko slaptažodis ar kodas? Iškart skambinkite bankui.

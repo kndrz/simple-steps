@@ -49,7 +49,7 @@
 # paragraph of the introduction to say so.
 id: 18-claude
 status: published
-translatedFrom: {lang: lt, source: "7982ef8d6cd6", practice: "7e3565300566"}
+translatedFrom: {lang: lt, source: "42cff61bdf5b", practice: "7e3565300566"}
 unverified: the sign-in page and its cookie window were read live, signed out (2026-12-20); everything after the login link (the phone number, Verify code) and every signed-in screen come from Anthropic's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 18
 group: ai
@@ -91,11 +91,11 @@ steps:
     kind: do
     away: notice
     text: |
-      A field to ask in, not this page? Go on to step 3.
+      A field to ask in, not this page? Press **I did it, next**.
 
-      Type your email (1), press **Continue with email** (2), then the email's link. On another device? It shows a code: type it here.
+      Type your email (1), press **Continue with email** (2). Open your email and press the link in Claude's message. Opened on another device? The link shows a code: type it here.
 
-      Then your own mobile number (it cannot be changed later), the code sent by text, and **Verify code**.
+      Then your own mobile number, the code sent by text, and **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
       alt: The Claude sign-in page. 1 marks the field for an email address, 2 the dark button under it. The Google button above them is not marked.
@@ -104,7 +104,7 @@ steps:
     tip: |
       The email's subject is “Secure link to log in to Claude.ai”. Have a Google account? You can press **Continue with Google** instead.
 
-      Text message code (six digits) on this phone? Read it in the notification at the top of the screen, without opening the message. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it.
+      The mobile number cannot be changed later. Text message code (six digits) on this phone? Read it in the notification at the top of the screen, without opening the message. No email address yet? The lesson “Create an email address” makes one; then come back here. An offer to pay for a bigger plan? You do not need it.
   - title: Ask your first question
     kind: do
     text: |
@@ -116,7 +116,7 @@ steps:
     image:
       src: media/shared/claude/send.svg
       alt: The Claude page with a question typed in the text field. In the lower right corner of the field, the button with an arrow is circled.
-    tip: The answer appears after a few seconds. Too long? Write **Shorter.** More about asking is in the lesson [Your first question to AI](lesson:05-first-ai-question).
+    tip: The answer appears after a few seconds. Too long? Write **Shorter.** More about asking is in the lesson “Your first question to AI”.
   - title: Talk instead of typing
     kind: do
     text: |
@@ -141,7 +141,7 @@ steps:
       src: media/shared/claude/plus.svg
       alt: The Claude page with the menu of the plus sign open under the text field. 1 is the plus sign in its lower left corner. 2 is the first line of the menu, with a paper clip.
       marked: [+, Add files or photos]
-    tip: 'Claude can look at a plant, a broken part, a letter or an error on a screen. In the phone app, press the plus sign, then **Camera** or **Photos**. A whole lesson on this, with a letter as the example: [Photo of a letter: ask AI](lesson:06-letter-photo).'
+    tip: 'Claude can look at a plant, a broken part, a letter or an error on a screen. In the phone app, press the plus sign, then **Camera** or **Photos**. A whole lesson on this, with a letter as the example: “Photo of a letter: ask AI”.'
   - title: Switch off training on your chats
     kind: do
     text: |

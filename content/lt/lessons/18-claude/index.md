@@ -87,11 +87,11 @@ steps:
     kind: do
     away: notice
     text: |
-      Vietoj šio puslapio – laukelis klausimui? Eikite į 3 žingsnį.
+      Vietoj šio puslapio – laukelis klausimui? Spauskite **Padariau, toliau**.
 
-      Įrašykite el. paštą (1), paspauskite **Continue with email** (2), tada nuorodą laiške. Atvėrėte kitame įrenginyje? Ji parodys kodą: įrašykite čia.
+      Įrašykite el. paštą (1), paspauskite **Continue with email** (2). Atverkite el. paštą ir laiške paspauskite nuorodą. Atvėrėte kitame įrenginyje? Ji parodys kodą: įrašykite čia.
 
-      Tada savo mobiliojo numerį (vėliau jo pakeisti negalima), SMS kodą ir **Verify code**.
+      Tada savo mobiliojo numerį, SMS kodą ir **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
       alt: „Claude“ prisijungimo puslapis. 1 žymi laukelį el. pašto adresui, 2 – tamsų mygtuką po juo. Mygtukas „Google“ paskyrai virš jų nepažymėtas.
@@ -100,7 +100,7 @@ steps:
     tip: |
       Laiško tema – „Secure link to log in to Claude.ai“. Turite „Google“ paskyrą? Vietoj el. pašto galite paspausti **Continue with Google**.
 
-      SMS kodas (šeši skaitmenys) atėjo į šį telefoną? Perskaitykite jį pranešime ekrano viršuje, žinutės neatidarę. Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia.
+      Mobiliojo numerio vėliau pakeisti negalima. SMS kodas (šeši skaitmenys) atėjo į šį telefoną? Perskaitykite jį pranešime ekrano viršuje, žinutės neatidarę. Dar neturite el. pašto adreso? Jį susikursite pamokoje „Susikurkite el. pašto dėžutę“, tada grįžkite čia. Siūlo mokamą planą? Jo nereikia.
   - title: Užduokite pirmąjį klausimą
     kind: do
     text: |
@@ -112,11 +112,11 @@ steps:
     image:
       src: media/shared/claude/send.svg
       alt: „Claude“ puslapis, teksto laukelyje parašytas klausimas. Laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su rodykle.
-    tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
+    tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje „Pirmasis klausimas dirbtiniam intelektui“.
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
-      Lietuviškai balsu „Claude“ dar nekalba: kalbėkite angliškai arba praleiskite šį žingsnį. Teksto laukelyje paspauskite mygtuką su garso bangomis ir kalbėkite. Baigti naršyklėje – **Stop**.
+      Lietuviškai balsu „Claude“ dar nekalba: kalbėkite angliškai arba spauskite **Padariau, toliau**. Teksto laukelyje paspauskite mygtuką su garso bangomis ir kalbėkite. Baigti naršyklėje – **Stop**.
 
       Pirmą kartą naršyklė arba telefonas paklaus, ar leisti naudoti mikrofoną. Leiskite.
     image:
@@ -137,7 +137,7 @@ steps:
       src: media/shared/claude/plus.svg
       alt: „Claude“ puslapis, po teksto laukeliu atidarytas pliuso ženklo meniu. 1 – pliuso ženklas laukelio apatiniame kairiajame kampe. 2 – pirmoji meniu eilutė su sąvaržėle.
       marked: [+, Add files or photos]
-    tip: '„Claude“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Telefono programėlėje po pliuso ženklo pasirinkite kamerą (**Camera**) arba nuotraukas (**Photos**). Tam skirta visa pamoka, kurios pavyzdys – laiškas: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
+    tip: '„Claude“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Telefono programėlėje po pliuso ženklo pasirinkite kamerą (**Camera**) arba nuotraukas (**Photos**). Tam skirta visa pamoka, kurios pavyzdys – laiškas: „Laiško nuotrauka – paklauskite DI“.'
   - title: Išjunkite DI mokymą iš savo pokalbių
     kind: do
     text: |

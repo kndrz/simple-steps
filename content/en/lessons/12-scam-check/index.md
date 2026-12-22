@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "ae85c6067589", practice: "edd38c7bc8b8"}
+translatedFrom: {lang: lt, source: "309f7f6d3c3b", practice: "edd38c7bc8b8"}
 countryChecked: [short 4, step 7 tip]
 order: 12
 group: safe
@@ -55,9 +55,9 @@ steps:
     kind: do
     away: true
     text: |
-      A call, or no message at hand? Go to the next step.
+      A call, or no message? Press **I did it, next**.
 
-      Do every step on the device with the message. Phone: hold your finger on the text, not the link. In an email, drag the markers over all of it. Then **Copy**. Computer: select the text with the mouse, then Ctrl and C (Mac: Cmd and C).
+      Message on another device? Open this lesson there. Phone: hold your finger on the text, not the link. In an email, drag the markers over the lines you need. Then **Copy**. Computer: select them with the mouse, Ctrl and C (Mac: Cmd and C).
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small sheets is circled.'
@@ -70,9 +70,9 @@ steps:
     text: |
       Press **Open chatgpt.com**. A window about cookies? **Reject non-essential**.
 
-      A call, or no message? Go to the next step.
+      A call, or no message? Press **I did it, next**.
 
-      Hold a finger in the field, **Paste**. Computer: click in it, Ctrl and V (Mac: Cmd and V). Don't send yet.
+      Hold a finger in the field, **Paste**. Computer: click it, Ctrl and V (Mac: Cmd and V). Don't send yet.
 
       Share only the lines you need, without names, addresses or account numbers.
     image:
@@ -80,7 +80,7 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger is held in the text field. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
       marked: [Paste]
     tip: |
-      You can also open another AI app. You have not used AI yet? First read [the lesson about your first question](lesson:05-first-ai-question).
+      You can also open another AI app. You have not used AI yet? Later, read the lesson “Your first question to AI”.
   - title: Ask if it is a scam
     kind: do
     text: |

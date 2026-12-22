@@ -333,6 +333,18 @@ export function playerKeysOf(locale: { player?: Record<string, unknown> } | unde
   return [locale?.player?.play, locale?.player?.replay].filter((k): k is string => typeof k === 'string' && k.length > 0);
 }
 
+/**
+ * The step page's own keys in a locale file: `tick` the keys that tick a task (player.didItNext,
+ * didItFinish, didIt), `skip` the one that goes on without a tick (player.skip). They are this
+ * website's, never a control of the app a picture shows (rules mark-on, label), and a step may
+ * name them: "Signed in? Press **I did it, next**." (rule skip-unfinished).
+ */
+export function stepKeysOf(locale: { player?: Record<string, unknown> } | undefined): { tick: string[]; skip?: string } {
+  const p = locale?.player;
+  const words = (v: unknown): v is string => typeof v === 'string' && v.length > 0;
+  return { tick: [p?.didItNext, p?.didItFinish, p?.didIt].filter(words), ...(words(p?.skip) ? { skip: p.skip } : {}) };
+}
+
 /** The device names of a locale file (platforms › name, "Android", "Mac"): a paragraph with one gives that device's route. */
 export function platformNamesOf(locale: { platforms?: Record<string, unknown> } | undefined): string[] {
   return Object.values(locale?.platforms ?? {})

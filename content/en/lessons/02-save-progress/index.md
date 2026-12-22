@@ -7,7 +7,7 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
-translatedFrom: {lang: lt, source: "bf81b24e2a0d", practice: "f8d5f33cbcb8"}
+translatedFrom: {lang: lt, source: "6ae3d9625160", practice: "f8d5f33cbcb8"}
 order: 2
 group: internet
 title: How to continue on another phone or computer
@@ -69,7 +69,7 @@ steps:
       src: media/en/02-save-progress/4.webp
       alt: The page “Save my progress”. An email address is typed in the field. An arrow points at the button “Send me the code”.
       marked: [Your email address, Send me the code]
-    tip: No email address yet? [Make one first](lesson:01-email).
+    tip: No email address yet? The lesson “Create an email address” makes one; then come back here.
   - title: Find the email with the code
     kind: do
     away: true
@@ -79,7 +79,7 @@ steps:
       The message has 6 numbers: that is your code. It works for a few minutes only, and only once.
     image:
       src: media/en/02-save-progress/5.webp
-      alt: An email from this website. The 6 big numbers in the middle of the message, the login code, are circled.
+      alt: An email from this website. The 6 big numbers in the middle of the message, the login code, are circled. At its end, the link for another phone or computer.
     explain:
       diagram: flow
       parts:
@@ -113,6 +113,6 @@ steps:
       Not your own computer? When you finish, open **My progress**, press **My account**, then **Log out on this device**.
     image:
       src: media/en/02-save-progress/7.webp
-      alt: The page “My progress”. A lesson you finished says “Finished”, and an arrow points at it.
+      alt: The email from this website, at its end. An arrow points at the link for another phone or computer.
 ---
 Many websites log you in this way: you type your email address and get a short code.

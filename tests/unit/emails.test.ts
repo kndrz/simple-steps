@@ -40,6 +40,16 @@ describe('build-server emails', () => {
     }
   });
 
+  it('ends the code email with that link: lesson 2 step 7 says "press the link at its end" (clarity round 5: the footer\'s bare site address came last)', () => {
+    const out: any = buildEmails(config);
+    for (const lang of config.locales) {
+      const save = `${config.url}${config.basePath}${lang === config.defaultLocale ? '' : `${lang}/`}save/`;
+      const email = out.locales[lang]['login-code'];
+      expect(email.text.match(/https?:\/\/\S+/g)?.at(-1), lang).toBe(save);
+      expect(email.html.match(/https?:\/\/[^\s"<]+/g)?.at(-1), lang).toBe(save);
+    }
+  });
+
   it('escapes site values in HTML and falls back to the default language', () => {
     const fork = {
       ...config,
