@@ -102,12 +102,12 @@ steps:
     text: |
       Paspauskite prisijungimo mygtuką (**Sign in**), telefone – apvalų viršuje dešinėje. Nėra? Jūs prisijungę: eikite į 3 žingsnį.
 
-      „Microsoft“ puslapyje **Prisijungti** įrašykite „Windows“ ar „Outlook“ el. pašto adresą ir paspauskite **Tolyn**. Tada – slaptažodis ar kodas iš pašto. Nėra paskyros? **Susikurkite!**
+      „Microsoft“ puslapyje **Prisijungti** įrašykite asmeninį el. pašto adresą ir paspauskite **Tolyn**. Turite „Gmail“? Spauskite **Tęsti naudojant Google**. Nėra paskyros? **Susikurkite!**
     image:
       src: third-party/lt/19-copilot/2.webp
       alt: „Microsoft“ puslapis „Prisijungti“. Apibrėžtas laukelis el. pašto adresui. Po juo rodyklė rodo į nuorodą „Susikurkite!“.
       marked: [Susikurkite!]
-      unmarked: {Sign in: earlier, Prisijungti: shown, Tolyn: shown}
+      unmarked: {Sign in: earlier, Prisijungti: shown, Tolyn: shown, Tęsti naudojant Google: shown}
       credit: Microsoft yra „Microsoft“ įmonių grupės prekių ženklas.
     tip: 'Neprisijungus „Copilot“ gali atsakyti į paprastus klausimus, bet niekas neišsaugoma. Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.'
   - title: Užduokite pirmąjį klausimą
@@ -137,14 +137,14 @@ steps:
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliuso ženklą (**+**). Pasirinkite eilutę nuotraukai ar failui pridėti, tada nuotrauką.
+      Paspauskite pliuso ženklą (**+**) (1). Pasirinkite eilutę nuotraukai ar failui pridėti (2), tada nuotrauką.
 
       Parašykite klausimą ir paspauskite mygtuką su rodykle. Pavyzdžiui:
 
       **Koks čia augalas ir kaip jį prižiūrėti?**
     image:
       src: media/shared/copilot/plus.svg
-      alt: „Copilot“ puslapis. Teksto laukelio kairėje apibrėžtas pliuso ženklas.
+      alt: '„Copilot“ puslapis. 1 – pliuso ženklas teksto laukelio kairėje. Virš jo atvertas meniu: 2 – pirmoji jo eilutė su paveikslėliu.'
       marked: [+]
     tip: '„Copilot“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Prieš priimdamas nuotrauką jis gali paprašyti prisijungti. Nuotraukoms skirta visa pamoka: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
   - title: Išjunkite atmintį ir asmeninę reklamą
@@ -152,10 +152,10 @@ steps:
     text: |
       Telefone pirma atverkite meniu viršuje kairėje. Paspauskite savo vardą, nustatymus (**Settings**), suasmeninimą (**Personalization**) (1).
 
-      Išjunkite prisiminimus (**Saved memories**) ir reklamos suasmeninimą (**Allow ads personalization**) (2).
+      Išjunkite prisiminimus (**Saved memories**) (2) ir, žemiau, reklamos suasmeninimą (**Allow ads personalization**) (3). Nėra **Personalization**? Praleiskite.
     image:
       src: media/shared/copilot/settings.svg
-      alt: „Copilot“ nustatymai. Skaičiumi 1 pažymėtas skyrius su žmogaus ženklu. Skaičiumi 2 – du dar įjungti jungikliai, apibrėžti kartu.
+      alt: '„Copilot“ nustatymai. 1 – skyrius su žmogaus ženklu. Jame keturi jungikliai, visi įjungti: 2 – pirmasis, 3 – paskutinis.'
       marked: [Personalization, Saved memories, Allow ads personalization]
       unmarked: {Settings: earlier}
     tip: |

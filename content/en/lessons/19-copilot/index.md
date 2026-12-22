@@ -100,12 +100,12 @@ steps:
     text: |
       Press **Sign in**; on a phone it may be the round button at the top right. None there? You are signed in: go on to step 3.
 
-      On Microsoft's page **Sign in**, type your Windows or Outlook email address, then press **Next**. Then your password, or a code from your mail. No account? Press **Create one!**
+      On Microsoft's page **Sign in**, type your personal email address and press **Next**. Use Gmail? Press **Continue with Google**. No account? Press **Create one!**
     image:
       src: third-party/en/19-copilot/2.webp
       alt: Microsoft's page Sign in. The field for an email address is circled. Under it, an arrow points at the link Create one!
       marked: [Create one!]
-      unmarked: {Sign in: earlier, Next: shown}
+      unmarked: {Sign in: earlier, Next: shown, Continue with Google: shown}
       credit: Microsoft is a trademark of the Microsoft group of companies.
     tip: 'Without signing in, Copilot can answer simple questions, but nothing is saved. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that offer.'
   - title: Ask your first question
@@ -135,14 +135,14 @@ steps:
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus sign (**+**). Choose the line for adding a photo or a file, then the photo.
+      Press the plus sign (**+**) (1). Choose the line for adding a photo or a file (2), then the photo.
 
       Write your question and press the button with the arrow. For example:
 
       **What is this plant, and how do I look after it?**
     image:
       src: media/shared/copilot/plus.svg
-      alt: The Copilot page. The plus sign at the left end of the text field is circled.
+      alt: 'The Copilot page. 1 is the plus sign at the left end of the text field. Its menu is open above it: 2 is its first line, with a picture.'
       marked: [+]
     tip: 'Copilot can look at a plant, a broken part, a letter or an error on a screen. It may ask you to sign in before it takes a photo. A whole lesson on photos: [Photo of a letter: ask AI](lesson:06-letter-photo).'
   - title: Switch off memory and personalised ads
@@ -150,10 +150,10 @@ steps:
     text: |
       On a phone, first open the menu at the top left. Press your name, then **Settings** and **Personalization** (1).
 
-      Switch off both (2): **Saved memories** and **Allow ads personalization**.
+      Switch off **Saved memories** (2) and, lower down, **Allow ads personalization** (3). No **Personalization**? Skip this step.
     image:
       src: media/shared/copilot/settings.svg
-      alt: The settings of Copilot. The number 1 marks the section with a person sign. The number 2 marks two switches, still on and circled together.
+      alt: 'The settings of Copilot. 1 marks the section with a person sign. It has four switches, all on: 2 is the first one, 3 the last one.'
       marked: [Personalization, Saved memories, Allow ads personalization]
       unmarked: {Settings: earlier}
     tip: |
