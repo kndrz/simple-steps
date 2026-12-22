@@ -37,7 +37,10 @@ export default async function capture(cap: Capture) {
     const create = page.locator('#signup, a[href*="signup"], span[role="button"]').filter({ visible: true }).first();
     // The other way in on the same page, Continue with Google, ringed too, so the phone's crop keeps
     // it (outside review of clarity round 4: the crop cut it off while the text named it).
-    const google = page.getByRole('button', { name: /Google/ }).filter({ visible: true }).first();
+    const google = page
+      .getByRole('button', { name: /Google/ })
+      .filter({ visible: true })
+      .first();
     await cap.shot(
       page,
       '2',
