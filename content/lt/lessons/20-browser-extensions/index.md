@@ -29,8 +29,8 @@
 #   „Chrome“ parduotuvėje „Edge“ rodo „Get“ ir prašo „Allow extensions from other stores“ > „Allow“
 #   (angliškas puslapis aukščiau, patikrinta 2026-12-19, vėl 2026-12-20). Nuo 2026-12-20 (išorinė peržiūra) – vienas kelias:
 #   „Edge“ naudotojai irgi eina į „Chrome“ internetinę parduotuvę. Lietuviškas „Microsoft“ puslapis (išverstas mašinos)
-#   rašo „Gauti“, „Leisti“, „Pašalinti iš „Microsoft Edge““; ekrane nematyta, todėl 6 ir 8 žingsniai „Edge“ žodžius
-#   aprašo, o ne cituoja.
+#   rašo „Gauti“, „Leisti“, „Pašalinti iš „Microsoft Edge““ (perskaityta vėl 2026-12-22). Nuo aiškumo 4 rato 6 ir 8
+#   žingsniai juos cituoja, kaip angliškieji (aprašytas mygtukas „Edge“ naudotoją sustabdydavo); ekrane dar nematyta.
 # - Slapukų langas (3 žingsnio tekstas): neprisijungusiai prie „Google“ naršyklei (ES) chromewebstore.google.com
 #   nukreipia į consent.google.com: „Prieš pereinant į „Google““, mygtukai „Atmesti viską“ / „Priimti viską“
 #   (gyvas puslapis, „Chromium“ be paskyros, lt-LT, patikrinta 2026-12-19). Eilutė ta pati kaip 22 pamokoje.
@@ -127,14 +127,14 @@ steps:
   - title: Perskaitykite, ko jis prašo
     kind: do
     text: |
-      Paspauskite **Prid. į „Chrome“** („Edge“ šis mygtukas vadinasi kitaip). Lange išvardyta, ką plėtinys galės daryti.
+      Paspauskite **Prid. į „Chrome“** („Edge“ – **Gauti**, paklaus – **Leisti**). Lange išvardyta, ką plėtinys galės daryti.
 
       Plačiausias leidimas – **Skaityti ir keisti visus jūsų duomenis visose svetainėse** (1): plėtinys matys viską. Per daug ar abejojate? Spauskite šviesų mygtuką **Atšaukti** (2): niekas nebus įdiegta.
     image:
       src: media/shared/browser/extension-asks.svg
       alt: Mažas langas su plėtinio pavadinimu, dviem eilutėmis, kurių kiekviena prasideda akimi, ir dviem mygtukais po jomis. 1 – apibrėžtos abi eilutės. 2 – apibrėžtas šviesus mygtukas.
       marked: [Skaityti ir keisti visus jūsų duomenis visose svetainėse, Atšaukti]
-      unmarked: {Prid. į „Chrome“: earlier}
+      unmarked: {Prid. į „Chrome“: earlier, Gauti: earlier, Leisti: earlier}
     explain:
       diagram: compare
       left: {parts: [someone, {show: key, look: amber}], mark: tick}
@@ -162,13 +162,13 @@ steps:
     text: |
       Vėl paspauskite mygtuką su dėlionės detale. Šalia plėtinio, kurį norite pašalinti, paspauskite tris taškus (1).
 
-      Meniu pasirinkite **Pašalinti iš „Chrome“** (2), „Edge“ – eilutę toje pačioje vietoje. Tada patvirtinkite mygtuku **Pašalinti**.
+      Meniu pasirinkite **Pašalinti iš „Chrome“** (2), „Edge“ – **Pašalinti iš „Microsoft Edge“**. Tada patvirtinkite mygtuku **Pašalinti**.
 
       Vėliau jį galėsite vėl įsidiegti iš parduotuvės.
     image:
       src: media/shared/browser/extension-remove.svg
       alt: Plėtinių sąrašas. Trys taškai šalia pirmojo plėtinio pažymėti skaičiumi 1. Atsidariusiame meniu eilutė su šiukšliadėže apibrėžta ir pažymėta skaičiumi 2.
-      marked: [Pašalinti iš „Chrome“]
+      marked: [Pašalinti iš „Chrome“, Pašalinti iš „Microsoft Edge“]
       unmarked: {Pašalinti: later}
     tip: Pašalinkite viską, ko nenaudojate arba neprisimenate įdiegę.
   - title: Ženklai, kad kažkas negerai
