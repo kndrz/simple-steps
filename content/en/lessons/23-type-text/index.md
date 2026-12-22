@@ -54,6 +54,8 @@ steps:
       1. A capital letter: first press the arrow pointing up, then the letter.
       2. A space: the longest key.
       3. A mistake: the arrow with a cross deletes the letter before the line.
+
+      On a computer: Shift for a capital letter, Backspace for a mistake.
     image:
       src: media/shared/basics/keyboard-keys.svg
       alt: 'A phone keyboard, its lower part enlarged. 1 is the arrow pointing up, 2 the long space key, 3 the arrow with a cross.'
@@ -62,30 +64,32 @@ steps:
     kind: do
     away: true
     text: |
-      Now for real. Find the notes app on your phone: its icon looks like a notepad. Press it.
+      Now for real. Find the notes app on your phone: its icon looks like a notepad. Press it. No notes app? Type in a message box instead.
+
+      On a computer, any notes or text program will do.
     image:
       src: media/shared/basics/home-notes.svg
       alt: A phone's home screen with app icons. The notes app, which looks like a notepad, is circled.
-    tip: On an iPhone it is called Notes; on an Android phone, Keep or Samsung Notes. On a computer, any notes or text app will do. No notes app? Write a message to someone you know.
+    tip: On an iPhone it is called Notes; on an Android phone, Keep or Samsung Notes.
   - title: Type a short list
     kind: do
     away: true
     text: |
-      Start a new note: press the plus sign **+** (1).
+      Start a new note: press the plus sign **+** or the pencil (1).
 
       Type a short list (2), for example: bread, milk, apples.
     image:
       src: media/shared/basics/note-type.svg
       alt: 'Two phones with a notes app. 1: the round plus sign in the list of notes, circled. 2: a new note with three typed lines, circled.'
       marked: [+]
-    tip: Some apps show a pencil instead of the plus sign. A note keeps itself; there is nothing to save.
+    tip: A note keeps itself; there is nothing to save.
   - title: Fix a word
     kind: do
     away: true
     text: |
       Press right after a word, so the line blinks there (1).
 
-      Press the arrow with a cross (2) until the word is gone. Then type it again.
+      Press the arrow with a cross (2) until the word is gone. Then type it again. On a computer: Backspace.
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'A note and the keyboard on a phone. 1: the blinking line right after an underlined word. 2: the arrow with a cross, circled.'

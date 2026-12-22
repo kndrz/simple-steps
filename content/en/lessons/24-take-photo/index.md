@@ -73,10 +73,10 @@ steps:
     text: |
       In the app you write messages with, open a chat with someone you know.
 
-      Press the photo sign by the box (1). Press your photo (2), then the send key.
+      Press the photo sign by the box (1). Not there? First press the plus sign next to the box. Press your photo (2), then the send key.
     image:
       src: media/shared/basics/photo-send.svg
       alt: 'Two phones. 1: in a messages app, the photo sign at the end of the box, circled. 2: in the list of photos, the first photo, circled.'
-    tip: In some apps the photo sign is behind a plus sign +. You add photos the same way in the AI lessons.
+    tip: You add photos the same way in the AI lessons.
 ---
 Your photos stay on your phone until you send them to someone.

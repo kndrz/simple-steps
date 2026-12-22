@@ -33,7 +33,7 @@ try:
       target: box
       start: Atvažiuosui
       typos: false
-      ask: 'Žodžio gale sukeistos dvi raidės: **atvažiuosui**. Ištrinkite jas rodykle su kryželiu ir parašykite **iu**.'
+      ask: 'Žodžio gale sukeistos dvi raidės: **atvažiuosui**. Ištrinkite jas rodykle su kryželiu (kompiuteryje – „Backspace“) ir parašykite **iu**.'
       accept: [atvažiuosiu]
       feedback:
         right: Ištaisyta. Rodyklė su kryželiu ištrina, tada rašote iš naujo.
