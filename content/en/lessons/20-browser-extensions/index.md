@@ -101,7 +101,7 @@ steps:
   - title: Look at who made it
     kind: do
     text: |
-      Press any extension. On its page, under the name, you see who offers it.
+      Search the store for “translate” and press Google Translate. On its page, under the name, you see who offers it.
 
       The maker should be a company you know, not a name nobody knows. A tick badge next to the maker means that Google has checked who the maker is.
     image:

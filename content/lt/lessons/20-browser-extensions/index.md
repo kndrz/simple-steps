@@ -104,7 +104,7 @@ steps:
   - title: Pažiūrėkite, kas jį sukūrė
     kind: do
     text: |
-      Paspauskite bet kurį plėtinį. Jo puslapyje po pavadinimu parašyta, kas jį siūlo.
+      Parduotuvės paieškoje parašykite „Google vertėjas“ ir jį paspauskite. Jo puslapyje po pavadinimu parašyta, kas jį siūlo.
 
       Kūrėjas turi būti įmonė, kurią žinote, o ne niekam nežinomas vardas. Ženklelis su varnele šalia kūrėjo reiškia, kad „Google“ patikrino jo tapatybę.
     image:
