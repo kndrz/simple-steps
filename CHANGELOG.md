@@ -8,6 +8,12 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **Try it on lessons 10 and 12: copy the message first.** Both start by copying a message on
+  the phone, which the messages look-alike already draws (lesson 25), so they no longer wait for a
+  mock AI chat. Lesson 10 (reply to a client), step 1: hold a finger on the client's message, then
+  **Copy**. Lesson 12 (is it a scam?), step 2: hold a finger on the text, not the link (a second
+  bubble with a made-up `.example` address says "leave it"), then **Copy**. Forks: translate the two
+  `try:` blocks (or delete them: the steps work without), then run `npm run i18n:status`.
 - **Try it, lesson 24 (take a photo): the end says what comes next, not "the same".** The practice
   takes the photo with the camera key inside a chat; the steps after it use the phone's camera, then
   a chat. The end now says "Next, for real on your own phone: first the camera, then a chat."
