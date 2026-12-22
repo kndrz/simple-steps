@@ -39,6 +39,7 @@ import { localeFiles } from '../../src/lib/i18n';
 import { practiceSchema } from '../../src/lib/practice';
 import { lessonSchema, type Lesson } from '../../src/lib/schema';
 import { splitFrontMatter } from '../../scripts/lib/lessons';
+import { stepKeysOf } from '../../src/lib/picture-checks';
 
 const files: Record<string, string> = {
   'media/en/01-x/1.webp': '',
@@ -863,6 +864,93 @@ describe('lesson checks', () => {
         { lang: 'en', folder: '01-x', lesson: lesson({}, { text: 'Press **Next**.', tip: 'No microphone? Skip this step.' }), body: '' },
         { ...ctx, hintWords: () => hintWordsOf({}) },
       ).filter((i) => i.rule === 'skip-in-tip'),
+    ).toEqual([]);
+  });
+
+  it('skip-unfinished: a task the learner has nothing to do in ticks, never skips (clarity round 5: lessons 1, 3, 12, 16, 17, 18, 19, 21)', () => {
+    for (const [lang, skips, stays] of [
+      [
+        'en',
+        [
+          'Signed in (no **Log in** at the top)? Go to step 3.',
+          'No **Sign in** at the top right? You are signed in: go on to step 3.',
+          'Missing? A work or school account: skip.',
+          'No microphone? Skip this step.',
+          'A call, or no message? Go to the next step.',
+        ],
+        [
+          'Signed in? Press **I did it, next**.',
+          'Not there? Press the text field, then the bubble.',
+          'Already off? Leave it.',
+          'Press **Photos** and skip the ads.',
+        ],
+      ],
+      [
+        'lt',
+        [
+          'Iš karto siūlomi adresai? Eikite prie 5 žingsnio.',
+          'Nėra? Jūs prisijungę: eikite į 3 žingsnį.',
+          'Kitas paštas? Praleiskite.',
+          'Mikrofono nėra? Šį žingsnį praleiskite.',
+        ],
+        ['Prisijungę? Spauskite **Padariau, toliau**.', 'Praleiskite reklamas ir žiūrėkite žemiau.'],
+      ],
+    ] as const) {
+      if (!existsSync(`locales/${lang}.json`)) continue;
+      const locale = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8'));
+      const withWords: CheckContext = { ...ctx, hintWords: () => hintWordsOf(locale.meta), stepKeys: () => stepKeysOf(locale) };
+      const found = (l: Lesson) =>
+        checkLesson({ lang, folder: '01-x', lesson: l, body: '' }, withWords)
+          .filter((i) => i.rule === 'skip-unfinished')
+          .map((i) => `${i.level} ${i.where}`);
+      for (const text of skips) expect(found(lesson({}, { text: `Press **Photos**. ${text}` })), text).toEqual(['error step 1']);
+      for (const text of stays) expect(found(lesson({}, { text: `Press **Photos**. ${text}` })), text).toEqual([]);
+      // In the warning too; a step to read sends nobody past a tick.
+      expect(found(lesson({}, { warning: skips[0] }))).toEqual(['error step 1 › warning']);
+      expect(found(lesson({}, { kind: 'read', text: skips[0], image: undefined }))).toEqual([]);
+    }
+    // The skip key by its name, anywhere in the answer (lesson 21 step 2's warning as it was).
+    const en: CheckContext = {
+      ...ctx,
+      hintWords: () => hintWordsOf({ skipWords: 'go to step' }),
+      stepKeys: () => ({ tick: ['I did it, next'], skip: 'Skip this step' }),
+    };
+    const issues = checkLesson(
+      {
+        lang: 'en',
+        folder: '01-x',
+        lesson: lesson({}, { warning: 'No AI button, or it asks you to sign in? Then press **Skip this step**.' }),
+        body: '',
+      },
+      en,
+    ).filter((i) => i.rule === 'skip-unfinished');
+    expect(issues.map((i) => i.where)).toEqual(['step 1 › warning']);
+    expect(issues[0]?.message).toContain('"Press **I did it, next**."');
+    // On the last step, the key that ticks it finishes the lesson.
+    const lastStep = lesson({}, {});
+    lastStep.steps.at(-1)!.text = 'Press **Send**. Signed in? Go to step 3.';
+    const last = checkLesson(
+      { lang: 'en', folder: '01-x', lesson: lastStep, body: '' },
+      { ...en, stepKeys: () => ({ tick: ['I did it, next', 'I did it, finish'] }) },
+    );
+    expect(last.filter((i) => i.rule === 'skip-unfinished').map((i) => i.message)).toEqual([
+      expect.stringContaining('"Press **I did it, finish**."'),
+    ]);
+    // The step's own keys are no controls of the picture: rule mark-on says nothing of them.
+    expect(
+      checkLesson(
+        { lang: 'en', folder: '01-x', lesson: lesson({}, { text: 'Press **Photos**. Signed in? Press **I did it, next**.' }), body: '' },
+        en,
+      )
+        .filter((i) => i.rule === 'mark-on' || i.rule === 'label')
+        .map((i) => i.message),
+    ).toEqual([]);
+    // A language without the list: silent.
+    expect(
+      checkLesson(
+        { lang: 'en', folder: '01-x', lesson: lesson({}, { text: 'Press **Photos**. Signed in? Go to step 3.' }), body: '' },
+        { ...ctx, hintWords: () => hintWordsOf({}) },
+      ).filter((i) => i.rule === 'skip-unfinished'),
     ).toEqual([]);
   });
 

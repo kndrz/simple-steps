@@ -66,7 +66,7 @@ export interface CheckContext {
   offWords?(lang: string): string[];
   /** The clip player's own keys of `lang` (player.play, player.replay): under a clip, never in its poster (rule mark-on). */
   playerKeys?(lang: string): string[];
-  /** The step page's own keys of `lang` (stepKeysOf: the ticking keys, the skip key): rules mark-on, label. */
+  /** The step page's own keys of `lang` (stepKeysOf: the ticking keys, the skip key): rules mark-on, label, skip-unfinished. */
   stepKeys?(lang: string): { tick: string[]; skip?: string };
 }
 
@@ -917,6 +917,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkWayBack(lesson, practice?.try?.step, add);
   if (hints) checkTouch(lesson, hints, add);
   if (hints) checkSkipInTip(lesson, hints, add);
+  if (hints) checkSkipUnfinished(lesson, hints, stepKeys, add);
   checkMacKeys(lesson, add);
   if (hints) checkFirstVisit(lesson, hints, add);
   checkRecipe(lesson, add, practice?.try?.step);
@@ -1418,8 +1419,48 @@ function checkSkipInTip(lesson: Lesson, words: HintWords, add: Add) {
       'error',
       'skip-in-tip',
       `step ${i + 1} › tip`,
-      `"${clip(found.trim())}" is a way on, folded under "Help", that the learner who needs it never opens: say it in the step's text, in sight (meta.skipWords) (docs/LESSONS.md#less-to-read)`,
+      `"${clip(found.trim())}" is a way on, folded under "Help", that the learner who needs it never opens: say it in the step's text, in sight (meta.skipWords; in a task, as the key that ticks it: rule skip-unfinished) (docs/LESSONS.md#less-to-read)`,
     );
+  }
+}
+
+/**
+ * A lesson is finished when every task (a `do` step) is ticked (src/lib/progress/state.ts ›
+ * lessonView), and **Skip this step** goes on without a tick. So a task that sends the learner it
+ * does not fit past itself ("Signed in? Go to step 3.", "Not there? Skip this step.") leaves the
+ * lesson unfinished for them for good: the end page sends them back to this very step (clarity
+ * round 5: lessons 1, 3, 12, 16, 17, 18, 19 and 21; the outside review of round 4, lesson 21). The way
+ * on for a case with nothing to do is the key that ticks: "Signed in? Press **I did it, next**."
+ * Rule `skip-unfinished`, an error: in a `do` step's text or warning (the tip: rule skip-in-tip), the
+ * answer after a question names the skip key, or it (or a clause of it after a colon) starts with a
+ * word of meta.skipWords; silent while a language has no meta.skipWords.
+ */
+function checkSkipUnfinished(lesson: Lesson, words: HintWords, keys: { tick: string[]; skip?: string } | undefined, add: Add) {
+  if (!words.skip?.length) return;
+  const skip = words.skip.map(wordPattern);
+  const key = keys?.skip ? wordPattern(keys.skip) : undefined;
+  for (const [i, step] of lesson.steps.entries()) {
+    if (step.kind !== 'do') continue;
+    // The key under the last step finishes the lesson (stepKeysOf: next, finish).
+    const tick = (i === lesson.steps.length - 1 ? keys?.tick[1] : undefined) ?? keys?.tick[0];
+    for (const [field, value] of [
+      ['', step.text],
+      [' › warning', step.warning],
+    ] as const) {
+      const found = (value ?? '').match(/[^.!?…\n]*\?\s+[^.!?…\n]*[.!…]?/g)?.find((s) => {
+        const after = s.slice(s.indexOf('?') + 1).replace(/\*\*/g, '');
+        // The answer, or a clause of it after a colon ("You are signed in: go on to step 3."), starts with the way past.
+        const starts = after.split(':').map((part) => part.trim());
+        return key?.test(after) || starts.some((part) => skip.some((w) => part.search(w) === 0));
+      });
+      if (!found) continue;
+      add(
+        'error',
+        'skip-unfinished',
+        `step ${i + 1}${field}`,
+        `"${clip(found.trim())}" sends a learner past this task without its tick${keys?.skip ? ` (**${keys.skip}** gives none)` : ''}: the lesson stays unfinished for them, and its end sends them back here. When the step has nothing to do for them, say ${tick ? `"Press **${tick}**."` : 'the key that ticks it'} (meta.skipWords) (docs/LESSONS.md#step-kinds)`,
+      );
+    }
   }
 }
 
