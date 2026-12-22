@@ -734,7 +734,8 @@ the question and its answers right, with a thin line between questions (without 
 browsers, one column; `tests/e2e/look.spec.ts`).
 
 **Practise** (`/practice/`, [decision 010](decisions/DECISIONS.md#010-the-teaching-loop-not-the-retention-game)):
-every lesson that has a Try it or questions, level by level in the walking order. Each level is a
+every lesson that has a Try it or questions, level by level in the walking order, right under the
+title (no intro line: `practicePage.intro` is only the page's description). Each level is a
 plain sheet with the lesson's name and two plain links under it, "Try it" (`pointer`, the step that
 holds it; a lesson with steps per device asks for the device there) and "Check yourself"
 (`list-checks`). Nothing is locked, numbered or marked done, and there is no amber key: it is a door

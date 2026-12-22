@@ -4,7 +4,9 @@
  * walking order, as plain rows: the lesson's name, then "Try it" (the step that holds it; a lesson
  * with steps per device asks for the device there) and "Check yourself" (its page). Nothing is
  * locked, numbered or marked done: it is a door to each practice. A static page that works without
- * JavaScript; with it, the quick look back may stand on top (src/components/LookBack.astro).
+ * JavaScript; with it, the quick look back may stand on top (src/components/LookBack.astro). No intro
+ * line under the title (practicePage.intro is the description only): the first lesson stays on the
+ * first screen of the smallest phone.
  * Linked from the row on top of the lists of lessons and from My progress, not a tab of the menu.
  * Every word from locales/<lang>.json › practicePage. A site without any practice has no such page.
  */
@@ -30,7 +32,6 @@ const otherLang = (l: string) => (l !== lang ? l : undefined);
 <Base lang={lang} title={t('practicePage.title')} description={t('practicePage.intro')}>
   <h1>{t('practicePage.title')}</h1>
   <LookBack lang={lang} from="practice" />
-  <p class="lead measure">{t('practicePage.intro')}</p>
   {
     levels.map((level) => (
       <section class="panel" aria-labelledby={`level-${level.id}`} data-practice-level={level.id}>
