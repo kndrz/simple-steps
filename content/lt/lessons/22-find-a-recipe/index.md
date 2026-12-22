@@ -118,7 +118,7 @@ steps:
       - Palyginkite du receptus.
     image:
       src: media/shared/search/for-real.svg
-      alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – apibrėžta adreso eilutė. 2 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas.
+      alt: 'Paieškos rezultatai kompiuteryje, „Android“ telefone ir „iPhone“. 1 – adreso eilutė: viršuje, „iPhone“ – apačioje. 2 – tamsi pirmojo rezultato žyma, prie jo raudonas kryžiukas.'
       marked: [Remiama, Reklama]
     tip: Paspaudus **Atmesti viską**, paieška veikia taip pat.
 ---

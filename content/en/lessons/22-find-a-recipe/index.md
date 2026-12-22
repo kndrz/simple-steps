@@ -120,7 +120,7 @@ steps:
       - Compare two recipes.
     image:
       src: media/shared/search/for-real.svg
-      alt: A phone with a list of search results, its top part enlarged beside it. 1 is the address bar, circled. 2 is the dark label of the first result, which has a red cross.
+      alt: 'Search results on a computer, an Android phone and an iPhone. 1 is the address bar: at the top, on the iPhone at the bottom. 2 is the dark label of the first result, which has a red cross.'
       marked: [Sponsored, Ad]
     tip: After **Reject all**, the search works the same.
 ---
