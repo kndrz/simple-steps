@@ -154,6 +154,10 @@ steps:
   that breaks in forks and other languages. A step that sends the learner to one of the site's own
   screens while they still need the lesson opens it in a new tab: `[**My progress**](tab:progress)`
   (`SITE_SCREENS` in src/lib/links.ts), so the lesson keeps its own tab, as with an Open key.
+  When a key there opens another of the site's pages in that tab, the step after it says the
+  tab's new title, `inTab: Save my progress`, so the way-back lines name the tab the learner sees
+  (lesson 2 step 4). Don't link to another lesson (`lesson:`) in the middle of a task: the link
+  replaces the lesson's tab; name the lesson in words instead.
 - **Placeholders** from the config: `{{site.name}}`, `{{operator.email}}` … ([TRANSLATING.md](TRANSLATING.md#placeholders)).
 - **Plain language:** one action per step, sentences under ~20 words, the button word in **bold**
   exactly as on screen ([TRANSLATING.md](TRANSLATING.md#writing-for-beginners-of-any-age)).
