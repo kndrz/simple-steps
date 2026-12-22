@@ -116,7 +116,7 @@ One family, weights 400 / 600 / 750 / 800. Sizes are in `rem`, and `1rem` is 20p
 | `--t-read` | 23px | lesson text |
 | `--t-lead`, `--t-button` | 25px, 24px | intro lines, key labels |
 | `--t-h1` | 34 to 48px | page and step titles (a step's title beside its picture on a wide screen: 36px) |
-| `--t-hero` | 40 to 66px | home headline |
+| `--t-hero` | 40 to 66px | home headline (on a laptop sized by its column, three lines) |
 
 With the text twice as big on a phone (a column under 12rem) titles come close to the text's own
 size, as an app's titles do at its largest text sizes: a page's title takes `--t-h3`, a section's
@@ -352,10 +352,9 @@ word next to them is the name.
   way): Chrome, Firefox and Edge on an iPhone press the square with a number at the bottom ("Switch
   tabs" in Chrome) and come back from an app by "the browser", never Safari; Samsung Internet gets
   its own **Show me how** with the square at the bottom. Their "Show me how" has no drawing (lesson
-  0's show the device's usual browser) and no numbers. A lesson for computers only says the
-  computer's words on every screen; read on a phone they start "on the computer," ("**Back to
-  this lesson:** on the computer, press its tab at the top of the window.", `wayBack.onComputer`,
-  shown by `src/scripts/open-link.ts`; look round 5). A step that
+  0's show the device's usual browser) and no numbers. A lesson for computers only shows the
+  computer's words without JavaScript and keeps every device's: read on a phone, its Open key
+  opens a tab on that phone, so the line and **Show me how** show that phone's way (look round 5). A step that
   involves another app says what to do first, then, after its words and in sight, "**If you opened
   another app:**" the app switcher, then the browser. Which steps get a line is found from the steps' data
   (`src/lib/come-back.ts`, [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). Under the Open
@@ -551,8 +550,11 @@ lesson keeps the key "Start here", to the start question or the first lesson of 
 Above the headline, one lesson may wait as a short link with its track's icon, "Jump straight in:
 Your first question to AI" (`featured:` in `site.config.yaml`, so a fork picks its own): for the
 visitor who came for that one thing, on the first screen of a phone (a test at 375 × 667). It is a
-plain bordered link, not a second amber key; on a short phone (the first iPhone SE) it follows
-"Start here", which keeps the first screen.
+plain bordered link, not a second amber key; on a short phone (up to 640px high: the first
+iPhone SE, a 320 × 612 one) it follows "Start here", which keeps the first screen. On a laptop
+the headline takes three lines in its column (sized by the column, never under 2rem), and on a
+short one (up to 832px high) the hero's rows close up a little, so the giant key, its line and
+the quick look back are whole on the first screen (`tests/e2e/look-back.spec.ts`).
 Under the key's line, when one is due, the quick look back: one plain link, never a second amber
 key (below, after "Check yourself"). With progress, the giant key becomes "Continue" and says which lesson and step: the step where the
 learner stopped ("You stopped at step 6 of 7"), the furthest one they opened, also when they came
@@ -746,7 +748,7 @@ account** and lesson 4's answers were under the keys; `src/scripts/try-it.ts`, a
   screen (the screen is what the question is about, not what is pressed), and the answer to the
   task before follows them.
 - **Nothing half under the keys**: as the step opens, the parts of the screen under Back / Next
-  are not shown (only their look; nothing moves, they can still be pressed and reached with Tab)
+  are not shown (nothing moves; unseen, they take no finger, but Tab still reaches them)
   until the page scrolls or the focus comes into the practice, so a finger meant for one never
   lands on Next. What the task asks to press always shows whole above them (only with the
   come-back card open over it may it wait unseen, until **Got it**). **Show me a hint** under
@@ -754,7 +756,8 @@ account** and lesson 4's answers were under the keys; `src/scripts/try-it.ts`, a
   press (look round 5: once a press grew the screen, a drawn row or **Show me a hint** stood half
   under the keys): the hint key's row moves down whole and the parts under the keys wait unseen
   until the page scrolls (`tests/e2e/refit.spec.ts`, every Try it task by task at 320, 360 and
-  412px).
+  412px). The window a little lower after a press (a browser's bar shown), what the task asks to
+  press is brought whole above the keys again once it settles; one the learner scrolled away stays.
 - **The first task, as the step opens**: still nothing scrolled, on every phone from the first
   iPhone SE (320 × 568) up. When it does not fit, the head gives way as on a short phone ("Step 2
   of 7" left to the stones, a smaller title) and the question with its answers closes up, then the
@@ -1348,14 +1351,14 @@ would: one control half hidden caps a page at 8. Each fix has a check that fails
 
 | Page | Outside, round 3 | Before | After | What changed |
 |---|---|---|---|---|
-| Home | 9 | 8.5 | 9 | on a laptop with a look back due, its link stood beside the giant key and pushed the promises to a row of their own: it stands under the key, in its column; with the text twice as big on a phone "Kompiuter\|is," broke in the title: titles come close to the text's size there |
+| Home | 9 | 8.5 | 9 | on a laptop with a look back due, its link stood beside the giant key and pushed the promises to a row of their own: it stands under the key, in its column; with the text twice as big on a phone "Kompiuter\|is," broke in the title: titles come close to the text's size there; after the outside review, the first screen: at 1024 × 768 the title took five lines and the giant key stood half off it (the title now takes three, sized by its column), at 320 × 612 the featured link pushed the key down (it follows the hero up to 640px high), on a short laptop the look back's link ended under the window's foot (tighter rows up to 832px high) |
 | "Where do I start?" | 9 | 9 | 9 | nothing to fix |
 | The start question (new) | – | 9 | 9 | nothing to fix |
 | A level's page, the lists | 9 | 8.5 | 9 | with the text twice as big at 320px a card's own sides took 96 of 280px ("Pradėkit\|e"): slim sides; at 768 to 1024px two columns broke "Nufotografuo\|kite", "Pažengusi\|ems" and the menu stood two and one: one column, the phone's row of three tabs |
 | A lesson's first page | 9 | 9 | 9 | nothing to fix |
-| A step with the Open key | 8 | 8.5 | 9 | a lesson for computers read on a phone (20.3, 21.2) said "press its tab at the top of the window" as if to the phone: "on the computer," leads it |
+| A step with the Open key | 8 | 8.5 | 9 | a lesson for computers read on a phone (20.3, 21.2) said "press its tab at the top of the window" as if to the phone, while its Open key opened a tab on that phone: the line and **Show me how** give that phone's way |
 | A step in the opened tab, the come-back card | 8 | 8.5 | 9 | "If you opened another app" (18.2, 19.2) waited in the Help fold, out of sight for a learner already in the mail app: it stands in sight after the step's words |
-| Try it | 7 | 8 | 9 | on a phone a press grew the screen and a drawn row or **Show me a hint** stood half under Back / Next (9 of 18 pages and sizes sampled): the key's row moves down whole and the parts under the keys wait unseen until the page scrolls; checked for every Try it in every language, task by task at 320, 360 and 412px, and its first target with the window 24 or 44px taller or lower |
+| Try it | 7 | 8 | 9 | on a phone a press grew the screen and a drawn row or **Show me a hint** stood half under Back / Next (9 of 18 pages and sizes sampled): the key's row moves down whole and the parts under the keys wait unseen until the page scrolls; checked for every Try it in every language, task by task at 320, 360 and 412px, and its first target with the window 24 or 44px taller or lower; after the outside review: a window 24 or 44px lower after a press (the page scrolled) brings the next target whole above the keys again, and the parts waiting unseen under the keys take no finger |
 | Check yourself | 9 | 9 | 9 | nothing to fix |
 | End of a lesson | 9 | 9 | 9 | nothing to fix |
 | My progress, the card, saving with a code | 8.5 | 9 | 9 | nothing to fix (the look back's link under "Continue where you stopped" checked) |
@@ -1364,11 +1367,11 @@ would: one control half hidden caps a page at 8. Each fix has a check that fails
 | Legal pages | 9 | 9 | 9 | nothing to fix |
 | Not found | 9 | 9 | 9 | nothing to fix |
 
-<img src="review/look-r5-overview.webp" alt="Before with a grey frame, after with an amber one. Home on a laptop with a look back due: before the link stands beside the giant key and the three promises drop below, after the link is under the key and the promises stand beside the title. The Practise page on a laptop: before one long column with the right half empty, after two sheets side by side with a thin line between lessons. A Try it on a 412 pixel phone after a press: before Show me a hint is cut in two by Back and Next, after it waits whole under them. A step for computers read on a phone: after its way back starts with kompiuteryje, on the computer. Home's title with the text twice as big at 320 pixels: before Kompiuter and is stand on two lines, after every word is whole. The menu with the text twice as big at 768 pixels: before two tabs and one under them, after the phone's row of three." width="800">
+<img src="review/look-r5-overview.webp" alt="Before with a grey frame, after with an amber one. Home on a laptop with a look back due: before the link stands beside the giant key and the three promises drop below, after the link is under the key and the promises stand beside the title. The Practise page on a laptop: before one long column with the right half empty, after two sheets side by side with a thin line between lessons. A Try it on a 412 pixel phone after a press: before Show me a hint is cut in two by Back and Next, after it waits whole under them. A step for computers read on a phone: after, its way back started with kompiuteryje, on the computer (replaced after the outside review by the phone's own way). Home's title with the text twice as big at 320 pixels: before Kompiuter and is stand on two lines, after every word is whole. The menu with the text twice as big at 768 pixels: before two tabs and one under them, after the phone's row of three." width="800">
 
 Per page group, before and after: [home and Practise](review/look-r5-home-practise.webp) (the look
 back on a laptop, the Practise sheets), [steps and Try it](review/look-r5-steps.webp) (a press
-in Try it on a phone, the app line in sight, "on the computer,"), [text twice as big](review/look-r5-big-text.webp)
+in Try it on a phone, the app line in sight; the board's "on the computer," was replaced after the outside review by the phone's own way), [text twice as big](review/look-r5-big-text.webp)
 (the lists' slim sides and titles at 320px, one column and the menu at 768px).
 
 Decided in this round (taste calls, sources):
@@ -1377,10 +1380,11 @@ Decided in this round (taste calls, sources):
   already in another app needs to finish the step ([GOV.UK details](https://design-system.service.gov.uk/components/details),
   [NN/g progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/): what the
   first display shows tells the reader it matters).
-- A lesson for computers read on a phone keeps the computer's words, led by "on the computer,":
-  the steps are written for one device, and the line names it rather than giving a phone's way
-  that the lesson does not teach ([Microsoft Style Guide, procedures](https://learn.microsoft.com/style-guide/checklists/procedures-and-instructions-checklist):
-  write for the primary input, the other in a sentence of its own).
+- A lesson for computers read on a phone gives the phone's way back, not the computer's (first
+  "on the computer," led the computer's words; the outside review found it no help): the Open key
+  opens its tab on the device in hand, so the way back is that device's, as every other lesson
+  already does ([Microsoft Style Guide, procedures](https://learn.microsoft.com/style-guide/checklists/procedures-and-instructions-checklist):
+  instructions for the input the reader really uses).
 - Practise: rows in a sheet per level, not a card per lesson: a list is quicker to scan for one
   lesson, the sheet groups a level ([NN/g cards](https://www.nngroup.com/articles/cards-component/),
   [NN/g card view vs list view](https://www.nngroup.com/videos/card-view-vs-list-view/)).
