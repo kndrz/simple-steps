@@ -57,7 +57,7 @@
 #   real screen (capture/manual/ai-providers.md).
 id: 19-copilot
 status: published
-unverified: copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-20); what follows Tolyn, the plus sign and its menu, and where your name and the settings sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
+unverified: copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-20); what follows Tolyn, the plus sign and its menu, and where your name, the settings and the new-chat pencil (step 7) sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
 group: ai
 title: Pradėkite su „Copilot“
@@ -102,14 +102,14 @@ steps:
     text: |
       Paspauskite prisijungimo mygtuką (**Sign in**), telefone – apvalų viršuje dešinėje. Nėra? Jūs prisijungę: eikite į 3 žingsnį.
 
-      „Microsoft“ puslapyje **Prisijungti** įrašykite asmeninį el. pašto adresą ir paspauskite **Tolyn**. Turite „Gmail“? Spauskite **Tęsti naudojant Google**. Nėra paskyros? **Susikurkite!**
+      „Microsoft“ puslapyje **Prisijungti**: nėra paskyros? **Susikurkite!** Turite „Gmail“? Žemiau spauskite **Tęsti naudojant Google**. Kitaip įrašykite savo el. paštą ir paspauskite **Tolyn**.
     image:
       src: third-party/lt/19-copilot/2.webp
       alt: „Microsoft“ puslapis „Prisijungti“. Apibrėžtas laukelis el. pašto adresui. Po juo rodyklė rodo į nuorodą „Susikurkite!“.
       marked: [Susikurkite!]
       unmarked: {Sign in: earlier, Prisijungti: shown, Tolyn: shown, Tęsti naudojant Google: shown}
       credit: Microsoft yra „Microsoft“ įmonių grupės prekių ženklas.
-    tip: 'Neprisijungus „Copilot“ gali atsakyti į paprastus klausimus, bet niekas neišsaugoma. Dar neturite el. pašto adreso? [Pirmiausia susikurkite](lesson:01-email). Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.'
+    tip: 'Neprisijungus „Copilot“ gali atsakyti į paprastus klausimus, bet niekas neišsaugoma. Dar neturite el. pašto adreso? Jį susikursite pamokoje „Susikurkite el. pašto dėžutę“, tada grįžkite čia. Siūlo mokamą planą? Jo nereikia. Uždarykite tą pasiūlymą.'
   - title: Užduokite pirmąjį klausimą
     kind: do
     text: |
@@ -121,7 +121,7 @@ steps:
     image:
       src: media/shared/copilot/send.svg
       alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
-    tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje [Pirmasis klausimas dirbtiniam intelektui](lesson:05-first-ai-question).
+    tip: Atsakymas atsiras po kelių sekundžių. Per ilgas? Parašykite **Trumpiau.** Daugiau apie klausimus – pamokoje „Pirmasis klausimas dirbtiniam intelektui“.
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
@@ -146,7 +146,7 @@ steps:
       src: media/shared/copilot/plus.svg
       alt: '„Copilot“ puslapis. 1 – pliuso ženklas teksto laukelio kairėje. Virš jo atvertas meniu: 2 – pirmoji jo eilutė su paveikslėliu.'
       marked: [+]
-    tip: '„Copilot“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Prieš priimdamas nuotrauką jis gali paprašyti prisijungti. Nuotraukoms skirta visa pamoka: [Laiško nuotrauka – paklauskite DI](lesson:06-letter-photo).'
+    tip: '„Copilot“ gali pažiūrėti į augalą, sugedusią detalę, laišką ar klaidą ekrane. Prieš priimdamas nuotrauką jis gali paprašyti prisijungti. Nuotraukoms skirta visa pamoka: „Laiško nuotrauka – paklauskite DI“.'
   - title: Išjunkite atmintį ir asmeninę reklamą
     kind: do
     text: |
@@ -167,12 +167,13 @@ steps:
   - title: 'Pabandykite: paklauskite ir ištrinkite'
     kind: do
     text: |
-      Laikino pokalbio „Copilot“ neturi. Paklauskite išgalvoto dalyko kaip 3 žingsnyje, pavyzdžiui: „Ką išvirti iš ryžių ir dviejų kiaušinių?“ Paspauskite mygtuką su rodykle.
+      Laikino pokalbio „Copilot“ neturi. Pradėkite naują pokalbį: paspauskite pieštuką (1) meniu viršuje. Telefone pirma atidarykite meniu. Paklauskite išgalvoto dalyko, pavyzdžiui: „Ką išvirti iš ryžių ir dviejų kiaušinių?“ Paspauskite rodyklę (2).
 
-      Gavę atsakymą, tą pokalbį ištrinkite: tai 8 žingsnis.
+      Gavę atsakymą, šį pokalbį ištrinkite: tai 8 žingsnis.
     image:
-      src: media/shared/copilot/send.svg
-      alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
+      src: media/shared/copilot/new-chat.svg
+      alt: „Copilot“ puslapis. 1 – apibrėžta eilutė su pieštuku šoninio meniu viršuje. 2 – apibrėžtas apvalus mygtukas su rodykle laukelio dešinėje; laukelyje parašytas klausimas.
+      marked: [pieštuką, rodyklę]
     tip: „Copilot“ pokalbius laiko, kad galėtumėte prie jų grįžti, kol jų neištrinsite.
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do

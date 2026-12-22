@@ -55,7 +55,7 @@
 id: 19-copilot
 status: published
 translatedFrom: {lang: lt, source: "925ea41e99c6", practice: "06ff4192bb14"}
-unverified: copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-20); what follows Next, the plus sign and its menu, and where your name and the settings sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
+unverified: copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-20); what follows Next, the plus sign and its menu, and where your name, the settings and the new-chat pencil (step 7) sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
 group: ai
 title: Start with Copilot
@@ -100,14 +100,14 @@ steps:
     text: |
       Press **Sign in**; on a phone it may be the round button at the top right. None there? You are signed in: go on to step 3.
 
-      On Microsoft's page **Sign in**, type your personal email address and press **Next**. Use Gmail? Press **Continue with Google**. No account? Press **Create one!**
+      On Microsoft's page **Sign in**: no account? Press **Create one!** Use Gmail? Lower down, press **Continue with Google**. Else type your personal email address and press **Next**.
     image:
       src: third-party/en/19-copilot/2.webp
       alt: Microsoft's page Sign in. The field for an email address is circled. Under it, an arrow points at the link Create one!
       marked: [Create one!]
       unmarked: {Sign in: earlier, Next: shown, Continue with Google: shown}
       credit: Microsoft is a trademark of the Microsoft group of companies.
-    tip: 'Without signing in, Copilot can answer simple questions, but nothing is saved. No email address yet? [Create one first](lesson:01-email). An offer to pay for a bigger plan? You do not need it. Close that offer.'
+    tip: 'Without signing in, Copilot can answer simple questions, but nothing is saved. No email address yet? The lesson “Create an email address” makes one; then come back here. An offer to pay for a bigger plan? You do not need it. Close that offer.'
   - title: Ask your first question
     kind: do
     text: |
@@ -119,7 +119,7 @@ steps:
     image:
       src: media/shared/copilot/send.svg
       alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
-    tip: The answer appears after a few seconds. Too long? Write **Shorter.** More about asking is in the lesson [Your first question to AI](lesson:05-first-ai-question).
+    tip: The answer appears after a few seconds. Too long? Write **Shorter.** More about asking is in the lesson “Your first question to AI”.
   - title: Talk instead of typing
     kind: do
     text: |
@@ -144,7 +144,7 @@ steps:
       src: media/shared/copilot/plus.svg
       alt: 'The Copilot page. 1 is the plus sign at the left end of the text field. Its menu is open above it: 2 is its first line, with a picture.'
       marked: [+]
-    tip: 'Copilot can look at a plant, a broken part, a letter or an error on a screen. It may ask you to sign in before it takes a photo. A whole lesson on photos: [Photo of a letter: ask AI](lesson:06-letter-photo).'
+    tip: 'Copilot can look at a plant, a broken part, a letter or an error on a screen. It may ask you to sign in before it takes a photo. A whole lesson on photos: “Photo of a letter: ask AI”.'
   - title: Switch off memory and personalised ads
     kind: do
     text: |
@@ -165,12 +165,13 @@ steps:
   - title: 'Practise: ask, then delete'
     kind: do
     text: |
-      Copilot has no temporary chat. Ask a made-up question as in step 3. For example: “What can I cook with rice and two eggs?” Then press the button with an arrow.
+      Copilot has no temporary chat. Start a new chat: press the pencil (1) at the top of the menu. On a phone, open the menu first. Ask a made-up question, such as “What can I cook with rice and two eggs?” Press the arrow (2).
 
-      Once you have the answer, delete that chat: that is step 8.
+      Once you have the answer, delete this chat: that is step 8.
     image:
-      src: media/shared/copilot/send.svg
-      alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
+      src: media/shared/copilot/new-chat.svg
+      alt: The Copilot page. 1 is the line with a pencil at the top of the side menu, circled. 2 is the round button with an arrow at the right end of the text field, circled; a question is typed in the field.
+      marked: [pencil, arrow]
     tip: Copilot keeps your chats, so that you can come back to them, until you delete them.
   - title: Delete chats you no longer need
     kind: do
