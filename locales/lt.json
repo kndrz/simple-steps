@@ -12,7 +12,7 @@
     "appWords": "sms, pranešim*",
     "goWords": "atidaryk*, atsidaryk*, atverk*, atsiverk*, eik*, nueik*, užeik*, apsilank*",
     "sameWords": "sms",
-    "touchWords": "palaikykite pirštą, palaikyti pirštą, pirštu, perbrauk*, fotoaparat*",
+    "touchWords": "palaikykite pirštą, palaikyti pirštą, pirštu, perbrauk*, fotoaparat*, kamer*",
     "computerWords": "kompiuter*, pele, pelės, ctrl",
     "hardWords": "jungiatės = prisijungiate, jungiasi = prisijungia",
     "cookieWindows": "chatgpt.com = Atmesti nebūtinus, google.com = Atmesti viską, gemini.google.com = Atmesti viską + Skaityti daugiau, chromewebstore.google.com = Atmesti viską, copilot.com = Reject, claude.ai = Reject",

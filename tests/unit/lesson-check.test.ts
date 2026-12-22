@@ -808,6 +808,20 @@ describe('lesson checks', () => {
     ).toEqual([]);
   });
 
+  it("touch: each language's own list knows the camera as the AI app names it (clarity round 4: lt missed „Kamera“)", () => {
+    for (const [lang, text] of [
+      ['en', 'Press **+**, then **Camera**.'],
+      ['lt', 'Paspauskite **+**, tada **Kamera**.'],
+    ] as const) {
+      const meta = JSON.parse(readFileSync(`locales/${lang}.json`, 'utf8')).meta;
+      const withWords: CheckContext = { ...ctx, hintWords: () => hintWordsOf(meta) };
+      const found = checkLesson({ lang, folder: '01-x', lesson: lesson({}, { text }), body: '' }, withWords).filter(
+        (i) => i.rule === 'touch',
+      );
+      expect(found.map((i) => `${i.level} ${i.where}`)).toEqual(['error step 1']);
+    }
+  });
+
   it("mac-keys: a shortcut with Ctrl in sight names the Mac's Cmd in sight too (clarity round 3: lessons 7, 9, 10)", () => {
     const found = (l: Lesson) =>
       run(l)
