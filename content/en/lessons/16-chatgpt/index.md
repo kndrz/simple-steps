@@ -105,7 +105,7 @@ steps:
     text: |
       Signed in, or no account wanted? Press **I did it, next**.
 
-      Phone: press **Log in**. It works for new accounts too. Computer: **Sign up for free** (1), or **Log in** if you have an account.
+      Android, iPhone: press **Log in**, also for a new account. Computer: **Sign up for free** (1), or **Log in** if you have an account.
 
       In the window (2), choose Google or Apple, or type your email address and press **Continue** (3). Type the code from the email.
     image:
