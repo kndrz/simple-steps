@@ -61,7 +61,7 @@
 # button does and keep the English name next to it.
 id: 16-chatgpt
 status: published
-translatedFrom: {lang: lt, source: "ddb150842cf3", practice: "23a9534d26c3"}
+translatedFrom: {lang: lt, source: "a6f97d823be7", practice: "23a9534d26c3"}
 unverified: the first page, the sign-up window, the photo menu and the settings were read live, signed out (2026-12-20); what the sign-up asks for, your name and the profile menu, the switch's name when signed in, the place of Temporary and the delete words come from OpenAI's help pages and its message catalog; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 16
 group: ai

@@ -10,7 +10,7 @@
 # Translators: step 4's tip names the usual cinema websites of your country.
 id: 26-buy-cinema-ticket
 status: published
-translatedFrom: {lang: lt, source: "24693d8daa52", practice: "d68c51895e4e"}
+translatedFrom: {lang: lt, source: "5749c30216d0", practice: "d68c51895e4e"}
 order: 26
 group: life
 reviewed: 2026-12-23
