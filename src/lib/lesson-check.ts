@@ -5,7 +5,7 @@
  */
 import { goesAway, ownTabName, unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
 import { SITE_SCREENS } from './links.ts';
-import { EVERY_DEVICE, forwardKeys } from './progress/devices.ts';
+import { COMPUTERS, EVERY_DEVICE, forwardKeys, PHONES } from './progress/devices.ts';
 import { checkMacKeys } from './in-sight.ts';
 import {
   BROWSER_WAYS,
@@ -1413,7 +1413,7 @@ function checkWayBack(lesson: Lesson, tryStep: number | undefined, add: Add) {
  */
 function checkTouch(lesson: Lesson, words: HintWords, add: Add) {
   if (!words.touch.length || !words.computer.length) return;
-  const computer = (p: string) => !PHONE_PLATFORMS.includes(p);
+  const computer = (p: string) => !PHONES.includes(p);
   if (lesson.platforms && !lesson.platforms.some(computer)) return;
   const touch = words.touch.map(wordPattern);
   const computerWords = words.computer.map(wordPattern);
@@ -1500,9 +1500,6 @@ function checkSkipUnfinished(lesson: Lesson, words: HintWords, keys: { tick: str
     }
   }
 }
-
-/** The devices that are computers (src/lib/progress/devices.ts › EVERY_DEVICE). */
-const COMPUTERS: readonly string[] = ['windows', 'mac', 'chromebook'];
 
 /**
  * A task a computer sees that needs something many computers do not have (meta.lackWords: a desktop
@@ -2253,7 +2250,7 @@ function checkDevices(lesson: Lesson, add: Add) {
  */
 function checkPositions(lesson: Lesson, practice: Practice | undefined, words: PositionWords, add: Add) {
   // A lesson for computers only: their browsers keep the address bar, the tabs and Back at the top.
-  if (lesson.platforms && !lesson.platforms.some((p) => PHONE_PLATFORMS.includes(p))) return;
+  if (lesson.platforms && !lesson.platforms.some((p) => PHONES.includes(p))) return;
   const hint = (where: string, value: string | undefined) => {
     for (const s of value ? placedControls(value, words) : []) {
       add(
@@ -2272,9 +2269,6 @@ function checkPositions(lesson: Lesson, practice: Practice | undefined, words: P
   }
   for (const [i, task] of (practice?.try?.tasks ?? []).entries()) hint(`practice › try › task ${i + 1} › ask`, task.ask);
 }
-
-/** The devices whose browsers put their controls in different places (the address bar at the top or the bottom). */
-const PHONE_PLATFORMS: readonly string[] = ['android', 'iphone'];
 
 /** What a step teaches that sits in another place on each device: its `control:`; a `comeBack:` step teaches the tabs. */
 const taughtControl = (step: Step): string | undefined => step.control ?? (step.comeBack ? 'tabs' : undefined);

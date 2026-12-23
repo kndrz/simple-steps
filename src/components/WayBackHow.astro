@@ -21,6 +21,7 @@ import X from '@lucide/astro/icons/x';
 import type { WayBackPicture } from '../lib/content';
 import { deviceList, makeT } from '../lib/i18n';
 import { BACK_FAMILIES, type BackFamily, type BackWay, waysOf } from '../lib/open-link';
+import { COMPUTERS } from '../lib/progress/devices';
 import { asset } from '../lib/urls';
 
 interface Props {
@@ -48,7 +49,7 @@ const ways = kinds.map((w) => {
   return { way: w, lines, note: line(`wayBack.how.${w}.note`), app: line(`wayBack.how.${w}.app`), picture };
 });
 const name = (w: BackWay) =>
-  w === 'computer' ? deviceList(lang, ['windows', 'mac', 'chromebook']) : (line(`wayBack.how.${w}.name`) ?? t(`platforms.${w}.name`));
+  w === 'computer' ? deviceList(lang, COMPUTERS) : (line(`wayBack.how.${w}.name`) ?? t(`platforms.${w}.name`));
 ---
 <details class="way-back-how" data-way-back-how>
   <summary class="button button-secondary" lang={labelLang}><Undo2 class="icon" />{t('wayBack.how.open')}</summary>
