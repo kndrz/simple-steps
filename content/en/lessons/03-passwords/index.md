@@ -97,9 +97,9 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      Gmail? Press **Open myaccount.google.com**, then **Sign in** if it is there. Another email? Press **I did it, next**.
+      Gmail? Press **Open myaccount.google.com**, then **Sign in** if it is there. Another email? Switch it on in its settings, under security.
 
-      Press **2-Step Verification** (1) and do what Google asks. Forgot the password? Its window has a link to reset it.
+      Press **2-Step Verification** (1) and do what Google asks. Already on? Press **I did it, next**.
     image:
       src: media/shared/safety/two-step-page.svg
       alt: 'A computer and a phone at myaccount.google.com, its security page: a menu on the left on the computer, tabs on the phone. On both, 1 marks the first line of the card about how you sign in.'
@@ -115,7 +115,7 @@ steps:
     tip: |
       From then on, signing in from another phone or computer also needs a code from your phone. Start with your email, then your other important accounts.
 
-      You can switch 2-Step Verification off again on its page.
+      You can switch 2-Step Verification off again on its page. Forgot the password? The sign-in page has a link to reset it.
 
       Another email service? In its settings, in the part about security, it may be called “2-step verification” or “two-factor authentication”.
     warning: Only you type the code. Never tell it to anyone.
