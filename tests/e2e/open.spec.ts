@@ -126,14 +126,16 @@ test("the way back under the key follows the device: the address's device, else 
     const page = await context.newPage();
     await page.goto(shared!.path);
     await expect(page.locator('.open-back strong'), family).toHaveText(say(l, 'wayBack.tab.label'));
-    expect(await shownWays(page, '.open-back'), family).toEqual([{ device: family, words: written(l, `wayBack.tab.${family}`, family) }]);
+    await expect
+      .poll(() => shownWays(page, '.open-back'), { message: family })
+      .toEqual([{ device: family, words: written(l, `wayBack.tab.${family}`, family) }]);
     await context.close();
   }
   // Without JavaScript: the words for any device.
   const plain = await browser.newContext({ javaScriptEnabled: false });
   const page = await plain.newPage();
   await page.goto(shared!.path);
-  expect(await shownWays(page, '.open-back')).toEqual([{ device: 'any', words: written(l, 'wayBack.tab.any', 'any') }]);
+  await expect.poll(() => shownWays(page, '.open-back')).toEqual([{ device: 'any', words: written(l, 'wayBack.tab.any', 'any') }]);
   await plain.close();
   // A step written for one device (lesson 0) says that device's way, whatever the browser.
   const own = steps.find((s) => /\/android\/\d+\/$/.test(s.path));
@@ -141,7 +143,9 @@ test("the way back under the key follows the device: the address's device, else 
     const context = await browser.newContext({ userAgent: agents.computer });
     const p = await context.newPage();
     await p.goto(own.path);
-    expect(await shownWays(p, '.open-back')).toEqual([{ device: 'android', words: written(l, 'wayBack.tab.android', 'android') }]);
+    await expect
+      .poll(() => shownWays(p, '.open-back'))
+      .toEqual([{ device: 'android', words: written(l, 'wayBack.tab.android', 'android') }]);
     await context.close();
   }
 });
