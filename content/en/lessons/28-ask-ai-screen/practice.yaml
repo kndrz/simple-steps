@@ -10,8 +10,8 @@ check:
         why: AI sees the same screen as you, so it can name the exact button.
       - text: Only the question “How do I buy a ticket?”
         why: Without seeing your screen, AI answers in general. With the picture it names the button.
-      - text: The name of the website and your password.
-        why: AI has no need for your password. A picture of the screen and a question are enough.
+      - text: Only the website's address.
+        why: From the address, AI cannot see where you are stuck. The picture of the screen shows it.
   - question: AI tells you to press a button that is not on your screen. What do you do?
     image:
       src: media/shared/chatgpt/phone-answer.svg
@@ -24,14 +24,14 @@ check:
         why: That can take you somewhere else. It is quicker to tell AI the button is missing and show the screen.
       - text: Keep looking. If AI wrote it, the button must be there.
         why: AI can name a button that is not there. Tell it so and send a new picture.
-  - question: The screen you are stuck on shows your bank card number. What do you do?
+  - question: You pressed the button AI named. A new page opened, and again you do not know what to press. What do you do?
     answers:
-      - text: Do not send this screen. Describe the question to AI in words.
+      - text: Take a new picture of this screen. Send it in the same chat and ask what to press now.
         right: true
-        why: AI has no need for your card number. It is enough to write what you see and what you want.
-      - text: Send a picture of the screen as always.
-        why: Your card number and your password stay with you. This time, describe the screen in words.
-      - text: Send AI the card number in a separate message.
-        why: AI has no need for your card number, in a picture or in a message.
+        why: AI sees only the pictures you send. The new one shows the page you are on now.
+      - text: Ask again without a picture. AI already knows the website.
+        why: AI saw the old page only. It cannot tell that the screen changed.
+      - text: Start again from the website's first page.
+        why: No need. A new picture of the page you are on is enough.
 
 own: Next time a website or an app leaves you stuck, take a picture of that screen. Ask AI what to press.
