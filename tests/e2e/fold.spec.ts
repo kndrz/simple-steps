@@ -46,6 +46,12 @@ const stepsOf = (l: string) =>
     .filter((p) => !readFileSync(html(p), 'utf8').includes('data-device-question'));
 /** True when the step's page has a "Try it" screen. */
 const hasTry = (p: string) => readFileSync(html(p), 'utf8').includes('data-try-data');
+/** True when the step's lesson is for phones too (its `platforms:` names one, or it names none). */
+const forPhones = (p: string) => {
+  const [, lang = config.defaultLocale, id] = p.match(/^(?:([^/]+)\/)?lessons\/([^/]+)\//) ?? [];
+  const platforms = readFileSync(`content/${lang}/lessons/${id}/index.md`, 'utf8').match(/^platforms:\s*\[([^\]]*)\]/m)?.[1];
+  return platforms === undefined || /\b(android|iphone)\b/.test(platforms);
+};
 /** True when the step's page has the come-back card (it shows until the learner closes it). */
 const hasCard = (p: string) => readFileSync(html(p), 'utf8').includes('data-come-back');
 /** localStorage: the come-back card was closed with "Got it" (src/scripts/come-back.ts). */
@@ -223,8 +229,10 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
     // "Back to this lesson: …" under the title, its first line above the keys; then the top of the picture.
     if (m.line.top < m.h1.bottom || m.line.bottom > keys) wrong(`the way back's first line at ${m.line.top}-${m.line.bottom}`);
     // The tab line names the tab and the phone's key in three rows on the smallest phone, or it
-    // pushes the picture down (review of clarity round 7: four or five rows at 320px).
-    if (m.tabRows > 3 && page.viewportSize()?.width === 320) wrong(`the tab line under the title takes ${m.tabRows} rows (3 at most)`);
+    // pushes the picture down (review of clarity round 7: four or five rows at 320px). Not in a lesson
+    // for computers only (lesson 20's long store name): a phone reads it but does not do it.
+    if (m.tabRows > 3 && page.viewportSize()?.width === 320 && forPhones(path))
+      wrong(`the tab line under the title takes ${m.tabRows} rows (3 at most)`);
     if (m.picture && m.picture.top + 48 > keys) wrong(`picture starts at ${m.picture.top}`);
     if (cut(m.zoom, keys)) wrong(`zoom key cut in two at ${m.zoom!.top}-${m.zoom!.bottom}`);
   } else if (m.screen || m.task) {
