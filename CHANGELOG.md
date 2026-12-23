@@ -616,6 +616,21 @@ forks should read **Changed** and **Removed** before pulling).
 - **The checks on GitHub run side by side.** Four jobs share the browser tests and one runs the rest
   (`npm run gate:rest`), so a pull request waits about 15 minutes, not 40. The same checks as
   `npm run gate`, and the same **Gate** check at the end. Forks: nothing to do.
+- **Look and feel, round 6.** Round 5's outside review was checked again on the built site: Try it
+  after a scroll with the window a little lower, a computer's lesson read on a phone (20.3, 21.2),
+  home's first screen at 1024 × 768, 320 × 612 and 1366 × 768, the app-return tests and a hidden
+  practice key taking a tap. One case was still open: on a phone, with the field of a typing task
+  in use, the window 24 or 44px lower and then back as it was left **Show me a hint** half under
+  Back / Next; it now moves down whole. `tests/e2e/refit.spec.ts` checks the window lower and back
+  after a press at 320 to 412px and on the 1024 and 1366 laptops, and that nothing unseen in a
+  practice takes a tap; the per-browser way-back test fails when "If you opened another app" is
+  gone from every page instead of skipping it. With the text twice as big on a phone of 320 to
+  412px: the header takes two rows (the site's name on one line beside a smaller logo, the tabs two
+  and one; at 320px it took 415 of 568px), the sides keep at least 20px instead of a whole `1rem`
+  (`--gutter`), a step's title comes close to the text's size so its words stay whole, the path of
+  stones keeps one row and the come-back card's icon goes into its title's line
+  (`tests/e2e/look.spec.ts`). Nothing changes at the usual text size. Board:
+  `docs/review/look-r6-overview.webp`.
 - **Look and feel, round 5.** On a laptop the quick look back stands under the giant key on home,
   the promises beside the title (it pushed them to a row of their own). The Practise page shows each
   level as a plain sheet like home's, a thin line between lessons and the two links side by side,

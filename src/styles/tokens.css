@@ -70,7 +70,9 @@
   --s-6: 2rem;
   --s-7: 3rem;
   --s-8: 4.5rem;
-  --gutter: clamp(1rem, 4vw, 2rem);
+  /* At least 20px a side, not 1rem: with the text twice as big a 320px phone lost 64px of its
+     width to the sides (look round 6: the menu and a step's path of stones broke onto more rows). */
+  --gutter: clamp(min(1rem, 20px), 4vw, 2rem);
   /* The edges of an iPhone screen under the clock, a sideways notch and the home bar (viewport-fit=cover
      in Base.astro; docs/DESIGN.md › Safe areas). 0 everywhere else, and at the top of a Safari tab.
      Used through these names, never env() directly: tests/e2e/safe-area.spec.ts sets them to fake a notch. */

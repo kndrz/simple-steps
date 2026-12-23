@@ -121,7 +121,9 @@ One family, weights 400 / 600 / 750 / 800. Sizes are in `rem`, and `1rem` is 20p
 With the text twice as big on a phone (a column under 12rem) titles come close to the text's own
 size, as an app's titles do at its largest text sizes: a page's title takes `--t-h3`, a section's
 or a card's `--t-read`, an intro line `--t-body`; under 9rem (a 320px phone) the title `--t-read`
-and a section's or a card's name the text's size in bold (a step's head keeps its own fitting). At 768 to 1024px the lists of
+and a section's or a card's name the text's size in bold. A step's title follows the same sizes
+there, the come-back card's title takes its icon into its line, and the path of stones keeps one
+row at about its usual size (look round 6: "Nukopijuokit|e" and seven stones on two rows at 320px). At 768 to 1024px the lists of
 lessons and home's levels stand in one column there (a container query on `main`, 34rem): in two,
 "Kompiuter|is,", "Pažengusi|ems" and "Nufotografuo|kite" broke inside (look round 5,
 `tests/e2e/look.spec.ts`). Cards and sheets keep a slim edge then (`--s-2` at the sides).
@@ -573,6 +575,9 @@ takes two rows at 360px in every language (a test), compact like an app's top ba
 round 2; `tests/e2e/look.spec.ts`). The tabs follow the header's room in rem (a container query,
 25rem), not the screen's width: with the text twice as big on a tablet or a small laptop (768 to
 1024px) they are the phone's row of three too; the menu broke two and one there (look round 5).
+On a phone with the text twice as big (the header under 13rem) the logo is smaller and the name
+takes the text's size, so the name keeps one line, and the tabs stand two and one: the header is
+280px of a 320 × 568 screen, not 415 (name on two lines, one tab per row; look round 6).
 **My progress** (`/progress/`): right under the title, the
 key "Continue where you stopped" and under it the lesson and the step, as on home (the lesson changed
 last; on the first screen of every phone, a test). Under them, when one is due, the quick look back's
@@ -758,6 +763,9 @@ account** and lesson 4's answers were under the keys; `src/scripts/try-it.ts`, a
   until the page scrolls (`tests/e2e/refit.spec.ts`, every Try it task by task at 320, 360 and
   412px). The window a little lower after a press (a browser's bar shown), what the task asks to
   press is brought whole above the keys again once it settles; one the learner scrolled away stays.
+  Back at its old height (the bar hidden again) it is the same, also while the learner types:
+  **Show me a hint** moves down whole (look round 6: it stood half under the keys; checked at 320
+  to 412px and on the 1024 and 1366 laptops).
 - **The first task, as the step opens**: still nothing scrolled, on every phone from the first
   iPhone SE (320 × 568) up. When it does not fit, the head gives way as on a short phone ("Step 2
   of 7" left to the stones, a smaller title) and the question with its answers closes up, then the
@@ -1067,7 +1075,9 @@ page and the picture link opens the file. `min()` and `dvh` have plain fallbacks
   app gets the clock's height above the header, the player's top row, the bigger picture, a
   tall help sheet, a sticky picture (wide screens) and the skip link.
 - **Sides:** gutters are `max(gutter, inset)` (`--gutter-left`, `--gutter-right`): held sideways,
-  no words sit under the notch.
+  no words sit under the notch. `--gutter` is `clamp(min(1rem, 20px), 4vw, 2rem)`: at least 20px,
+  not a whole 1rem, so the text twice as big on a 320px phone keeps 280px of its width, not 256
+  (look round 6).
 - **Bottom:** Back / Next, the Close keys of the sheets, the bigger picture's keys and the footer
   add `--safe-bottom`, so the last words clear the home bar and the iOS 26 floating address bar
   over it; the scroll padding under the sticky keys too.
@@ -1397,6 +1407,63 @@ Decided in this round (taste calls, sources):
   Nothing of Try it half under Back / Next is no taste call: a key half hidden under a bar that
   stays put is what [WCAG 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)
   and [F110](https://www.w3.org/WAI/WCAG22/Techniques/failures/F110.html) are about.
+
+**Look-and-feel round 6 (2026-12-22):** round 5's outside review did not pass it (five findings,
+no scores per page); the findings were fixed after it, but nobody outside looked again. So first
+each finding was checked on the built site of `main`: Try it pressed task by task with the window
+24 or 44px lower and back, at 320 to 412px, 768, 1024 and 1366 (2 × 2076 checks, every Try it in
+both languages); lessons 20.3 and 21.2 read on Android, iPhone Safari and Chrome on an iPhone; home's
+first screen at 1024 × 768, 320 × 612 and 1366 × 768; the app-return tests run on the build and on
+one with the app lines taken out; and a tap on every hidden practice part. Four of five held; one
+case of the first was still open (below), and one test still skipped instead of failing. Then every
+page type was scored again from the same shots as round 5, the new practices of lessons 10 and 12
+included. Each fix has a check that fails on the build before it.
+
+| Page | Outside, round 5 | Before | After | What changed |
+|---|---|---|---|---|
+| Home | finding 3 (held) | 8.5 | 9 | with the text twice as big at 320 × 568 the header took 415px: the site's name on two lines, the three tabs one a row, the title from 447px down; now the name keeps one line beside a smaller logo, the tabs stand two and one and the sides keep 20px, not 32: 280px, the title on the first screen |
+| "Where do I start?", the start question | – | 8.5 | 9 | the same header |
+| A level's page, the lists | – | 8.5 | 9 | the same header |
+| A lesson's first page | – | 8.5 | 9 | the same header |
+| A step with the Open key | finding 2 (held) | 8.5 | 9 | text twice as big at 320px: seven stones on two rows pushed the Open key to the screen's foot: the stones keep one row at about their usual size, the title comes close to the text's size |
+| A step in the opened tab, the come-back card | finding 4 (one test still skipped) | 8.5 | 9 | the per-browser way-back test skipped its "If you opened another app" part when no page had the line: it fails now; at 320px with the text twice as big the card's title stood a word a line beside its icon ("kompiuter\|yje?"): the icon goes into the line |
+| Try it | findings 1 and 5 (1 not quite) | 8 | 9 | while the learner types, the window lower and then back as it was left **Show me a hint** half under Back / Next (40 of 2076 checks at 320 to 412px; laptops none): it moves down whole; the check runs at 320 to 412px and on the 1024 and 1366 laptops; no hidden part took a tap anywhere; with the text twice as big at 320px the step's title broke words inside ("Nukopijuokit\|e", "Išsisaugokit\|e"): it comes close to the text's size |
+| Check yourself | – | 9 | 9 | nothing to fix |
+| End of a lesson | – | 8.5 | 9 | the same header |
+| My progress, the card, saving with a code | – | 8.5 | 9 | the same header |
+| Practise | – | 8.5 | 9 | the same header |
+| Stuck? sheet, footer | – | 9 | 9 | nothing to fix |
+| Legal pages | – | 8.5 | 9 | the same header |
+| Not found | – | 8.5 | 9 | the same header |
+
+<img src="review/look-r6-overview.webp" alt="Before with a grey frame, after with an amber one. A Try it at 412 by 839 pixels after a press, the window lower and back while typing: before Show me a hint is cut in two by Back and Next, after it waits whole under them. With the text twice as big at 320 by 568: home, before the site's name on two lines and the three tabs one under another fill the screen, after the name on one line, two tabs and one, and the title on the first screen; a step with the Open key, before seven stones on two rows, after one row and the key whole; Try it under the come-back card in lesson 10, before Nukopijuokit and e on two lines and the card's title a word a line, after the title's words whole; My progress, before only the header and the title, after the header in two rows and the Continue key on the first screen." width="800">
+
+Per page group, before and after: [the site's pages](review/look-r6-site.webp) (the header with the
+text twice as big at 320 × 568), [steps and Try it](review/look-r6-steps.webp) (the hint key at 320
+and 412px, the stones, titles and the come-back card with the text twice as big).
+
+Decided in this round (taste calls, sources):
+- The header on a small phone with the text twice as big keeps its three tabs in sight, two and
+  one, rather than behind a "Menu" key: hidden navigation is found and used less
+  ([NN/g, hidden navigation](https://www.nngroup.com/articles/find-navigation-mobile-even-hamburger/)).
+- The sides keep at least 20px, not a whole `1rem`: margins hold the content off the edge and do not
+  need to grow with the text, as an app's layout margins stay put at any text size
+  ([Apple HIG Layout](https://developer.apple.com/design/human-interface-guidelines/layout),
+  [WCAG 1.4.10 Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html): the room goes to
+  the words).
+- The path of stones keeps one row at about its usual size rather than growing onto two rows: it
+  is a picture of the path ("Step 3 of 8" says it in words), and on two rows it read as two paths;
+  titles come close to the text's size, as in round 5
+  ([Apple HIG Typography](https://developer.apple.com/design/human-interface-guidelines/typography)).
+
+Next round should look at: on a phone, a Try it step with the come-back card (lessons 4, 6, 10 and
+12) shows the card first and only the empty dashed top of the practice's frame above Back / Next
+until **Got it** (decided earlier, see Try it above; the card after the practice would put the
+practice first, as "Start here" does); with the text twice as big on a 1280 × 800 laptop an after-Open step's picture
+shrinks to a strip about 40px tall above the keys; with the text twice as big on the 1024 and 1366
+laptops the first target of 03.2, 04.4 and 06.1 waits whole under the keys (decided); the card's
+title at 320px with the text twice as big takes four lines; "Pasipraktikuokite" is longer than any
+line there and still breaks (as "Nufotografuokite", accepted in round 5).
 
 ## Library candidates (reusable patterns from this project)
 

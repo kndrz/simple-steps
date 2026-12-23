@@ -747,10 +747,13 @@ function setUp(root: HTMLElement) {
     // A small change of height (a window a little lower, a browser's bar shown or hidden; outside
     // review of look round 3, as src/scripts/fit.ts): once it settles, the page at its top. Not
     // while the learner types (a phone's keyboard opening): nothing moves under their fingers; only
-    // **Show me a hint** under the field moves down whole if the keys cut it (look round 5).
+    // **Show me a hint** under the field moves down whole if the keys cut it (look round 5). The new
+    // height counts there too: the window back at the old one is a change again (look round 6: a
+    // bar hidden, then shown, left the hint half under the keys).
     settle = window.setTimeout(() => {
-      if (!document.activeElement?.matches('input, textarea')) again();
-      else clearAfterPress();
+      if (!document.activeElement?.matches('input, textarea')) return again();
+      height = window.innerHeight;
+      clearAfterPress();
     }, 150);
   });
 }
