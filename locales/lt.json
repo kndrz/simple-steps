@@ -15,7 +15,7 @@
     "touchWords": "palaikykite pirštą, palaikyti pirštą, pirštu, perbrauk*, fotoaparat*, kamer*",
     "computerWords": "kompiuter*, pele, pelės, ctrl",
     "hardWords": "jungiatės = prisijungiate, jungiasi = prisijungia",
-    "cookieWindows": "chatgpt.com = Atmesti nebūtinus, google.com = Atmesti viską, gemini.google.com = Atmesti viską + Skaityti daugiau, chromewebstore.google.com = Atmesti viską, copilot.com = Reject, claude.ai = Reject",
+    "cookieWindows": "chatgpt.com = Atmesti nebūtinus, forumcinemas.lt = Atmesti, google.com = Atmesti viską, gemini.google.com = Atmesti viską + Skaityti daugiau, chromewebstore.google.com = Atmesti viską, copilot.com = Reject, claude.ai = Reject",
     "offWords": "išjunk*, nuimkite varnel*, atžymėk*",
     "phoneWords": "telefon*",
     "skipWords": "praleiskite, šį žingsnį praleiskite, eikite prie, eikite į, pereikite prie, tik perskaitykite, šį ir kitą žingsnį tik perskaitykite",

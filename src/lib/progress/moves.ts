@@ -29,7 +29,7 @@
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
  * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps; the
  * `copied` rows' 1766600000_twin_ticks (it adds the copied tick rows); lesson 28's row (both at once)
- * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12.
+ * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26.
  *
  * Pure: no storage, no clock.
  */
@@ -113,6 +113,8 @@ export const STEP_MOVES: readonly StepMove[] = [
   // 8 to 10, now 1 to 3) and gets "Stuck?" as step 4; lesson 12 is a new lesson, every old step out.
   { id: '2026-12-pattern-00', lesson: '00-how-to-use', removed: [1, 2, 3, 4, 5, 6, 7], inserted: [4] },
   { id: '2026-12-pattern-12', lesson: '12-scam-check', removed: [1, 2, 3, 4, 5, 6, 7], inserted: [1, 2, 3, 4] },
+  // Lesson 26 in the same pattern: see it, practise, the real site, ask AI, do what it says (every old step goes).
+  { id: '2026-12-pattern-26', lesson: '26-buy-cinema-ticket', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3, 4, 5] },
 ];
 
 /** One step number after a move, or null when its step went out. */

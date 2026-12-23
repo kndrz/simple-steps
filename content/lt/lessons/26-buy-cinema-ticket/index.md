@@ -1,34 +1,36 @@
 ---
 # Faktai patikrinti 2026-12-23 (ne mokinio tekstas):
-# - Eiga (diena, filmas, seanso laikas, salės planas, pirkimo mygtukas) – gyvos forumcinemas.lt ir apollokinas.lt
+# - forumcinemas.lt telefone, gyvai, neprisijungus (2026-12-23): pirmas langas apie slapukus „Vertiname jūsų
+#   privatumą“, mygtukai „Priimti viską“, „Pasirinkti“, „Atmesti“ (meta.cookieWindows); viršuje miestas
+#   („Vilnius (Vingis)“), dienų juosta, „Pagal filmą“ / „Pagal laiką“, filmai su seansų laikais.
+# - Eiga (diena, filmas, laikas, salės planas, pirkimo mygtukas) – gyvos forumcinemas.lt ir apollokinas.lt
 #   svetainės telefone; iki vietų pasirinkimo, bilietas nepirktas.
-# - Laiškas su bilietu ir brukalo aplankas: https://forumcinemas.lt/lt/puslapio-taisykles/. Pinigai nuskaityti,
-#   o bilieto nėra; bilietai nekeičiami ir negrąžinami: https://www.apollokinas.lt/info/duk.
-# - Nuolaidą patvirtinančio dokumento gali paprašyti prieš įleidžiant: https://forumcinemas.lt/lt/kino-teatro-taisykles/.
-# - Apmokėjimo puslapis gyvai nematytas (jam reikia tikro pirkimo), todėl jo mygtukai aprašyti, o ne pavadinti.
-# - chatgpt.com ir google.com slapukų langai: kaip 6 ir 22 pamokose.
-# Kino svetainės skiriasi, todėl 5–8 žingsnių paveikslėliai – bendri piešiniai (media/shared/tickets/).
+# - Laiškas su bilietu ir brukalo aplankas: https://forumcinemas.lt/lt/puslapio-taisykles/.
+# - Apmokėjimo puslapis gyvai nematytas (jam reikia tikro pirkimo), todėl jo mygtukai nepavadinti.
+# - „ChatGPT“: paveikslėliai priimami ir nemokamame plane, telefono naršyklėje ir be paskyros
+#   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq); pliuso meniu – kaip 12 pamokoje.
+# - 1 žingsnio pokalbis – pavyzdys, parašytas iš anksto: taip atsakytų DI (docs/DECISIONS.md 005).
+# Kino svetainės skiriasi, todėl paveikslėliai – bendri piešiniai (media/shared/tickets/).
 id: 26-buy-cinema-ticket
 status: published
 order: 26
 group: life
 reviewed: 2026-12-23
 title: Nusipirkite kino bilietą internetu
-summary: Filmas, laikas, vieta, apmokėjimas. Kur neaišku, DI pasako, ką spausti.
-minutes: 15
+summary: Ekrano kopija, klausimas DI, paspaudžiate, ką jis sako. Taip žingsnis po žingsnio iki bilieto.
+minutes: 10
 recipe: how-to
-practiceFirst: true
 level: confident
 ai-stage: ask
 teaches: [buy-ticket]
-uses: [web-search, email-address, ask-ai]
+uses: [screenshot, ask-ai]
 country:
-  step 4 tip: didžiausių šalies kino tinklų svetainės
+  step 3 open: didžiausio šalies kino tinklo svetainė
 short:
-  - 'Žemiau paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Parašykite: „Padėk man internetu nusipirkti kino bilietą.“'
-  - Kitame skirtuke susiraskite savo kino teatro svetainę. Pasirinkite dieną, filmą, laiką ir vietas.
-  - Neaišku, ką spausti? Parašykite DI, ką matote ekrane.
-  - Įrašykite savo el. paštą ir sumokėkite. Kortelės numerio ir banko kodų DI nerašykite.
+  - Atsidarykite kino svetainę. Neaišku, ką spausti? Padarykite ekrano kopiją.
+  - 'Atidarykite „ChatGPT“, pridėkite kopiją ir paklauskite: „Ką spausti toliau? Sakyk po vieną žingsnį.“'
+  - Paspauskite tai, ką DI įvardijo. Vėl neaišku? Nauja kopija, tas pats klausimas.
+  - Puslapio su kortelės numeriu ar banko kodais DI nesiųskite.
   - Bilietas ateina el. paštu. Kine parodykite jį telefone.
 open: https://chatgpt.com
 explain:
@@ -44,94 +46,60 @@ explain:
     - Jūs sakote, ką matote. Jis sako, ką daryti toliau.
     - Filmą renkatės ir mokate jūs.
 steps:
+  - title: Pažiūrėkite, kaip DI padeda
+    kind: read
+    text: Įstrigote kino svetainėje? Ekrano kopija, klausimas, ir DI pasako, ką spausti.
+    example:
+      app: ChatGPT
+      turns:
+        - me: '(ekrano kopija: filmai ir seansų laikai) Noriu nusipirkti bilietą į kiną. Ką spausti toliau? Sakyk po vieną žingsnį.'
+        - ai: |
+            Matau filmų sąrašą. Prie norimo filmo paspauskite seanso laiką, pavyzdžiui, **18:30**.
+
+            Kai atsivers naujas puslapis, atsiųskite naują ekrano kopiją.
   - title: Pasipraktikuokite išgalvotame kine
     kind: do
     text: |
-      Nusipirkite bilietą išgalvotame kine. Neaišku, ką spausti? Klauskite DI. Čia nieko nemokate.
-
-      Toliau tą patį darysite tikroje svetainėje.
-  - title: Visur klausia to paties
-    kind: read
-    text: |
-      Kino svetainės atrodo skirtingai, bet eiga beveik visada ta pati:
-
-      1. Filmas.
-      2. Laikas.
-      3. Vieta salėje.
-      4. Jūsų el. paštas.
-      5. Apmokėjimas.
-    image:
-      src: media/shared/tickets/order.svg
-      alt: 'Penkios kortelės su ženklais: 1 – kino juosta, 2 – laikrodis, 3 – kėdė, 4 – vokas, 5 – banko kortelė.'
-  - title: Pasikvieskite DI į pagalbą
+      Ekrano kopija, klausimas DI, tada paspauskite, ką jis sako. Čia nieko nemokate.
+  - title: Atsidarykite kino svetainę
     kind: do
-    open: {url: https://chatgpt.com, name: ChatGPT}
+    open: {url: https://forumcinemas.lt/lt/, name: Forum Cinemas}
     text: |
-      Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
+      „Forum Cinemas“ svetainėje pasirinkite miestą. Matysite dienas (1), filmus (2) ir seansų laikus (3).
 
-      Teksto laukelyje parašykite ir išsiųskite:
-
-      **Padėk man internetu nusipirkti kino bilietą. Sakyk po vieną žingsnį.**
-    image:
-      src: media/shared/chatgpt/phone-type.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidintas ir apibrėžtas teksto laukelis su parašytu tekstu ir apvaliu siuntimo mygtuku su rodykle.'
-    tip: Šio skirtuko neuždarykite. Prie jo grįšite, kai bus neaišku, ką spausti.
-  - title: Susiraskite savo kino teatrą
-    kind: do
-    open: {url: https://www.google.com, name: Google}
-    text: |
-      Paspauskite **Atidaryti google.com**. Langas apie slapukus? Paspauskite **Atmesti viską**.
-
-      Ieškokite žodžių „kino bilietai“ ir savo miesto. Reklamą (1) praleiskite. Atidarykite savo kino teatro svetainę (2).
-    image:
-      src: media/shared/search/results-phone.svg
-      alt: Telefonas su paieškos rezultatų sąrašu, šalia padidinta jo viršutinė dalis. 1 – tamsi reklamos žyma, prie jos raudonas kryžiukas. 2 – antrasis rezultatas, apibrėžtas, su žalia varnele.
-    tip: 'Didžiausi kino tinklai Lietuvoje: [forumcinemas.lt](https://forumcinemas.lt/lt/), [apollokinas.lt](https://www.apollokinas.lt/) ir [vuekinas.lt](https://vuekinas.lt/).'
-  - title: Pasirinkite filmą ir laiką
-    kind: do
-    text: |
-      Paspauskite dieną (1). Susiraskite filmą (2) ir paspauskite seanso laiką (3).
-
-      Neaišku, ką spausti? „ChatGPT“ skirtuke parašykite, ką matote: „Matau filmus ir laikus. Ką spausti?“
+      Neaišku, ką spausti? Padarykite ekrano kopiją.
     image:
       src: media/shared/tickets/film-time.svg
       alt: 'Kino svetainė telefone, dešinėje padidinta. 1 – diena dienų juostoje, 2 – filmo plakatas, 3 – seanso laikas 18:30.'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
-  - title: Išsirinkite vietas
+    tip: Kitas kino teatras? Tinka bet kurio svetainė, eiga ta pati.
+  - title: Paklauskite DI, ką spausti
     kind: do
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Salės plane paspauskite laisvą vietą (1), po vieną kiekvienam žmogui. Užimtos būna kitos spalvos. Tada paspauskite pirkimo mygtuką (2).
+      Pridėkite ekrano kopiją ir nusiųskite šį klausimą.
+    prompt: Noriu nusipirkti bilietą į kiną. Nuotraukoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite kopiją, įklijuokite klausimą, tada rodyklę.
+    image:
+      src: media/shared/chatgpt/phone-plus.svg
+      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
+      marked: [+, Nuotraukos, Nuotraukų biblioteka]
+    tip: 'Kompiuteryje pirma įklijuokite kopiją: spustelėkite laukelį, Ctrl ir V („Mac“ – Cmd ir V). Tik tada kopijuokite klausimą.'
+  - title: Darykite, ką sako DI
+    kind: do
+    tabOf: 3
+    text: |
+      Kino skirtuke paspauskite tai, ką įvardijo DI. Pavyzdžiui, laisvą vietą (1), tada pirkimo mygtuką (2).
 
-      Neaišku, kur sėsti? Paklauskite DI: „Salėje 8 eilės. Kurioje geriausia sėdėti?“
+      Naujas puslapis, vėl neaišku? Nauja kopija, tas pats klausimas. Pirkti šiandien nebūtina.
     image:
       src: media/shared/tickets/seats.svg
       alt: 'Salės planas telefone, dešinėje padidintas. Viršuje – ekranas, po juo – vietų eilės, užimtos pilkos. 1 – dvi laisvos vietos greta, 2 – tamsus pirkimo mygtukas.'
-    tip: Klausia bilieto rūšies? Rinkitės suaugusiojo arba vaiko. Perkate su nuolaida? Į kiną pasiimkite pažymėjimą.
-  - title: Patikrinkite ir sumokėkite
-    kind: do
-    text: |
-      Patikrinkite filmą, dieną ir laiką (1). Įrašykite savo el. paštą (2). Pasirinkite banką arba kortelę (3) ir sumokėkite.
-
-      Šiandien nepirksite? Paspauskite **Toliau**.
-    image:
-      src: media/shared/tickets/pay.svg
-      alt: 'Užsakymas telefone, dešinėje padidintas. 1 – filmas, diena ir laikas, 2 – laukelis su voku el. paštui, 3 – apmokėjimo būdai: du bankai ir kortelė.'
-    tip: Pirkto bilieto dažnai nebegalima grąžinti, todėl filmą ir laiką patikrinkite prieš mokėdami.
-    warning: Kortelės numerio, PIN ir banko kodų DI nerašykite.
-  - title: Susiraskite bilietą
-    kind: do
-    away: true
-    text: |
-      Atidarykite savo el. paštą. Bilietas – laiške iš kino teatro. Kine parodykite jį telefone.
-
-      Laiško nėra? Pažiūrėkite brukalo aplanke. Bilieto nepirkote? Paspauskite **Baigti**.
-    image:
-      src: media/shared/tickets/ticket.svg
-      alt: El. laiškas su bilietu telefone, dešinėje padidintas. Apibrėžtas kvadratinis bilieto kodas.
-    tip: Pinigai nuskaityti, o bilieto nėra? Parašykite kino teatrui ir pridėkite banko patvirtinimą.
+    warning: Puslapio su kortelės numeriu ar banko kodais DI nesiųskite. Ten klauskite žodžiais.
+    tip: Nusipirkote? Bilietas ateina el. paštu, kine parodykite jį telefone. Laiško nėra? Pažiūrėkite brukalo aplanke.
 ---
 Taip pat perkami koncerto, teatro ir autobuso bilietai.
 
-Paveikslėliuose – bendri piešiniai be užrašų. Jūsų kino teatro svetainė atrodys kiek kitaip, o eiga bus panaši.
+Paveikslėliuose – bendri piešiniai be užrašų. Tikra svetainė atrodys kiek kitaip, o eiga bus panaši.
 
 DI pataria, ką spausti. Ką pirkti ir ar mokėti, sprendžiate jūs.

@@ -3,7 +3,7 @@
 # Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:, icon:). The cinema, the
 # films and the address (….example) are made up; the address stays. The answers were written in advance (note:).
 try:
-  step: 1
+  step: 2
   screen: ask-ai
   words:
     site: Star Cinema
@@ -118,37 +118,34 @@ try:
     show: ticket
 
 check:
-  - question: You are buying a cinema ticket and do not know what to press on the page. What do you do?
-    image:
-      src: media/shared/tickets/film-time.svg
-      alt: 'A cinema website on a phone, enlarged on the right. 1 is a day, 2 a film poster, 3 a time.'
+  - question: You are buying a bus ticket online and do not know what to press next. What do you do?
     answers:
-      - text: I tell AI what I see on the screen and ask what to press.
+      - text: I take a screenshot, send it to AI and ask what to press.
         right: true
-        why: The more exactly you say what you see, the better the advice.
+        why: AI sees the same screen as you and names one button.
+      - text: I press every button in turn.
+        why: That can take you the wrong way, or even pay. Better ask AI with a screenshot.
       - text: I close the page. It must be too hard for me.
-        why: Cinema websites really can be confusing. Asking about one spot is enough.
-      - text: I ask AI “Why does it not work?” and write nothing else.
-        why: AI does not see your screen. Write which words and keys you see.
-  - question: You are paying for a ticket online and get stuck. You ask AI. What do you leave out?
+        why: Websites are confusing for everybody. A screenshot and one question are enough.
+  - question: The payment page opened, and it shows your card number. You do not know what to press. What do you do?
     image:
       src: media/shared/tickets/pay.svg
-      alt: 'An order on a phone, enlarged on the right. 1 is the film, day and time, 2 the field for the email address, 3 the ways to pay.'
+      alt: 'An order on a phone, enlarged on the right. 1 the film, the day and the time, 2 a field for the email address, 3 the ways to pay.'
     answers:
-      - text: My card number and bank codes.
+      - text: I ask AI in words, without a screenshot.
         right: true
-        why: AI does not need them to help. You type them only when you pay.
-      - text: What the keys on the page say.
-        why: That is worth writing. AI gives its advice from the keys you see.
-      - text: Which film I am choosing.
-        why: You can write the film. Keep your card number and codes to yourself.
-  - question: You paid for a cinema ticket, but you see no email with it. What do you do first?
+        why: AI does not need your card number. Write which buttons you see.
+      - text: I send a screenshot, as before.
+        why: The screenshot would show your card number. Here, ask in words.
+      - text: I give AI my card number so it can help faster.
+        why: Never write your card number or bank codes to AI.
+  - question: You paid for a cinema ticket, but you see no email with the ticket. What do you do first?
     answers:
       - text: I look in the spam folder.
         right: true
         why: The email with the ticket sometimes lands there. Not there either? Write to the cinema.
       - text: I buy it again.
-        why: You could pay twice. Look in the spam folder first.
+        why: You could pay twice. First look in the spam folder.
       - text: I wait until the film starts.
         why: Look now, while there is time to write to the cinema.
 
