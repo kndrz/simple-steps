@@ -176,9 +176,10 @@ test('open, two pages further in the new tab, back to the lesson: its next step 
     await expect(line.locator('strong')).toHaveText(t('wayBack.site.short', { site: name }));
     // On a phone it says the key to that tab too (outside review of clarity round 6: only "Help" said
     // it); a computer's tabs stand in a row in sight, so its line names the tab only.
-    expect(await shownWays(page, '.player-head > h1 + [data-way-back="site"]'), family).toEqual(
-      family === 'computer' ? [] : [{ device: family, words: written(`wayBack.site.go.${family}`, family, name) }],
-    );
+    // Asked until it is so: the page's script puts the device's words in just after the line shows.
+    await expect
+      .poll(() => shownWays(page, '.player-head > h1 + [data-way-back="site"]'), { message: family })
+      .toEqual(family === 'computer' ? [] : [{ device: family, words: written(`wayBack.site.go.${family}`, family, name) }]);
     // Above the picture and the text: read before the learner goes to the other tab.
     const box = (await line.boundingBox())!;
     expect(box.y + box.height, family).toBeLessThanOrEqual((await page.locator('.step-text').boundingBox())!.y + 1);
@@ -188,9 +189,9 @@ test('open, two pages further in the new tab, back to the lesson: its next step 
     await openExtra(page);
     await expect(both.locator(`[data-for="${family}"]`), family).toBeVisible();
     await expect(both.locator('strong')).toHaveText(t('wayBack.site.label', { site: name }));
-    expect(await shownWays(page, '[data-step-extra] [data-way-back="site"]'), family).toEqual([
-      { device: family, words: written(`wayBack.site.${family}`, family, name) },
-    ]);
+    await expect
+      .poll(() => shownWays(page, '[data-step-extra] [data-way-back="site"]'), { message: family })
+      .toEqual([{ device: family, words: written(`wayBack.site.${family}`, family, name) }]);
     // Back on the site's first page closed its tab (a phone does): "Tab gone? Open … again" opens it once more.
     await site.close();
     const again = line.getByRole('link', { name: t('wayBack.site.reopen', { site: name }) });
@@ -246,9 +247,9 @@ test('a step that involves another app says what to do first, then, in sight aft
     const line = page.locator('.player-body .way-back-app');
     await expect(line.locator('strong'), family).toHaveText(t('wayBack.app.label'));
     await expect(line.locator(`[data-for="${family}"]`), family).toBeVisible();
-    expect(await shownWays(page, '.player-body .way-back-app'), family).toEqual([
-      { device: family, words: written(`wayBack.app.${family}`, family) },
-    ]);
+    await expect
+      .poll(() => shownWays(page, '.player-body .way-back-app'), { message: family })
+      .toEqual([{ device: family, words: written(`wayBack.app.${family}`, family) }]);
     if (notice) await expect(page.locator('.player-head > h1 + [data-way-back="site"]'), family).toBeVisible();
     await context.close();
   }
@@ -330,16 +331,16 @@ test("Chrome, Firefox and Edge on an iPhone, Samsung Internet: each browser's ow
       // Under the Open key: back to this lesson, with this browser's tabs key (a square with a number but in Safari).
       await page.goto(found!.open);
       await expect(page.locator(`.player-head [data-way-back="tab"] [data-for="${shown('tab')}"]`), who).toBeVisible();
-      expect(await shownWays(page, '.player-head [data-way-back="tab"]'), who).toEqual([
-        { device: shown('tab'), words: written(`wayBack.tab.${shown('tab')}`, 'android') },
-      ]);
+      await expect
+        .poll(() => shownWays(page, '.player-head [data-way-back="tab"]'), { message: who })
+        .toEqual([{ device: shown('tab'), words: written(`wayBack.tab.${shown('tab')}`, 'android') }]);
       // The next step, in the site's tab: both ways in the fold, then "Show me how" with this browser's lines, no drawing.
       await page.goto(found!.next);
       await openExtra(page);
       const site = (await page.locator('.player-head > h1 + [data-way-back="site"]').getAttribute('data-site'))!;
-      expect(await shownWays(page, '[data-step-extra] [data-way-back="site"]'), who).toEqual([
-        { device: shown('site'), words: written(`wayBack.site.${shown('site')}`, 'android', site) },
-      ]);
+      await expect
+        .poll(() => shownWays(page, '[data-step-extra] [data-way-back="site"]'), { message: who })
+        .toEqual([{ device: shown('site'), words: written(`wayBack.site.${shown('site')}`, 'android', site) }]);
       await page.getByRole('button', { name: t('wayBack.how.open') }).click();
       const panel = page.getByRole('dialog', { name: t('wayBack.how.title') });
       const section = panel.locator('.way-back-device:visible');
@@ -354,9 +355,9 @@ test("Chrome, Firefox and Edge on an iPhone, Samsung Internet: each browser's ow
       // A step that involves another app: the way back from it, in this browser's words.
       if (app) {
         await page.goto(app);
-        expect(await shownWays(page, '.player-body .way-back-app'), who).toEqual([
-          { device: shown('app'), words: written(`wayBack.app.${shown('app')}`, family) },
-        ]);
+        await expect
+          .poll(() => shownWays(page, '.player-body .way-back-app'), { message: who })
+          .toEqual([{ device: shown('app'), words: written(`wayBack.app.${shown('app')}`, family) }]);
         if (family === 'iphone') expect((await shownWays(page, '.player-body .way-back-app'))[0]?.words, who).not.toContain('Safari');
       }
       await context.close();
