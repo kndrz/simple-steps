@@ -79,7 +79,7 @@ steps:
     text: |
       Dabar tikrai. Paspauskite pradžios mygtuką ekrano apačioje (1). Įrašykite „Užrašinė“ arba „Notepad“ (2), tada paspauskite „Enter“.
 
-      „Mac“ – paspauskite „Cmd“ ir tarpą, įrašykite „Notes“, tada „Enter“. „Cmd“ ir „N“ – naujas užrašas. „Chromebook“ – pradėkite naują el. laišką.
+      „Mac“ – paspauskite „Cmd“ ir tarpą, įrašykite „Notes“, tada „Enter“. „Cmd“ ir „N“ – naujas užrašas. „Chromebook“ – el. pašte pradėkite naują laišką.
     image:
       src: media/shared/basics/computer-start.svg
       alt: 'Kompiuterio ekranas. 1 – apibrėžtas pradžios mygtukas apačioje. Virš jo atvertas pradžios meniu; 2 – apibrėžtas jo paieškos laukelis viršuje.'

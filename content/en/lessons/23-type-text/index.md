@@ -82,7 +82,7 @@ steps:
     text: |
       Now for real. Press the Start button at the bottom of the screen (1). Type Notepad (2), then press Enter.
 
-      Mac: press Cmd and space, type Notes, then Enter. Cmd and N starts a new note. Chromebook: start a new email.
+      Mac: press Cmd and space, type Notes, then Enter. Cmd and N starts a new note. Chromebook: in your email, start a new message.
     image:
       src: media/shared/basics/computer-start.svg
       alt: 'A computer screen. 1: the Start button at the bottom, circled. Above it the Start menu is open; 2: its search box at the top, circled.'
