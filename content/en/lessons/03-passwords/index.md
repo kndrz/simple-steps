@@ -97,7 +97,7 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      Gmail? Press **Open myaccount.google.com**, then **Sign in** if it is there. Another email? Switch it on in its settings, under security.
+      Gmail? Press **Open myaccount.google.com**, then **Sign in** if it is there. Another email? Switch on its second lock in its security settings.
 
       Press **2-Step Verification** (1) and do what Google asks. Already on? Press **I did it, next**.
     image:
