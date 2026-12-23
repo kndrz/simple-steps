@@ -20,7 +20,7 @@
 # that cancels as your app shows them, check them on the app maker's own pages and list those pages here.
 id: 29-confirm-on-phone
 status: published
-translatedFrom: {lang: lt, source: "5c184f016537", practice: "206d6a45b65b"}
+translatedFrom: {lang: lt, source: "6f30567a53a7", practice: "206d6a45b65b"}
 countryChecked: [summary, short 1, short 4, step 1 tip, step 3 tip, step 4 tip, step 5 tip]
 order: 29
 group: services
@@ -80,7 +80,7 @@ steps:
       A square QR code instead? Scan it with the app on your phone.
     image:
       src: media/shared/services/login-choose.svg
-      alt: Two pages of a bank. Left, three ways to log in; the middle one, with a phone, is circled and marked 1. Right, the code 4827 is circled and marked 2, with a square QR code beside it.
+      alt: Two pages of a bank. Left, three ways to log in; the middle one, with a phone, is circled and marked 1. Right, the code 4827 is circled and marked 2.
     tip: The bank may first ask for your user name. For a QR code, use the scanner inside the app.
   - title: Read what the phone shows
     kind: do
