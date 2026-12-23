@@ -1098,6 +1098,13 @@ forks should read **Changed** and **Removed** before pulling).
   `start.lesson` and `start.where`.
 
 ### Fixed
+- **Lessons finished on a computer before it had its own steps stay finished there.** Lessons 9,
+  10, 11, 23 and 25 gave a computer its own version of a task after the phone's; the old tick
+  stayed on the phone's version, so a computer's pages said "Reached the end". New step moves
+  (`2026-12-twins-*`, a row field `copied`) give the computer's version the same tick, and server
+  migration `1766600000_twin_ticks` does the same for saved ticks. A unit test asks for such a row
+  whenever a task gets another device's version after it. Forks that kept their own lessons 9-11,
+  23 or 25 delete those rows (and the migration's lines) before their first deploy.
 - **A finished lesson stays finished after a look at another device's page.** Lesson 10 finished
   on a computer, then the phone's last task only opened: My progress and the card said 6 of 7.
   Without a device in the address, a device whose tasks are all ticked now wins the guess.
