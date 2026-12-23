@@ -37,7 +37,8 @@ test('come-back card: once on the step that sends the learner away, closed for g
   expect(box.y + box.height).toBeLessThanOrEqual((await page.locator('.step-text').boundingBox())!.y);
   // One column (a phone): the picture comes after it. Wide screens have the picture beside it. A
   // Try it step has its practice first, the card after it (the next test).
-  const media = await page.locator('.player-media:not(.player-try)').first().boundingBox();
+  const pictures = page.locator('.player-media:not(.player-try)');
+  const media = (await pictures.count()) ? await pictures.first().boundingBox() : null;
   if (media && media.x < box.x + box.width && box.x < media.x + media.width) expect(box.y + box.height).toBeLessThanOrEqual(media.y);
 
   const close = card.getByRole('button', { name: t('comeBack.close') });
