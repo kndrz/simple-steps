@@ -1,0 +1,46 @@
+---
+/**
+ * "Can't yet? Learn it first" (`detour:` on a step, docs/LESSONS.md, "A skill the step needs"): a
+ * key under the step's words to the short lesson that teaches the skill the step needs. Pressed, it
+ * notes in this tab where the learner was (src/scripts/detour.ts), and that lesson then has a key
+ * back to this very step on each of its pages (DetourBack.astro). It opens the lesson for the
+ * learner's own device, so there is no question on the way. Without JavaScript: a plain link to
+ * the lesson, and the browser's own Back.
+ */
+import GraduationCap from '@lucide/astro/icons/graduation-cap';
+import { fill, lessonsFor, type LocalizedLesson } from '../lib/content';
+import { variantsOf } from '../lib/progress/devices';
+import { localeHref } from '../lib/urls';
+
+interface Props {
+  detour: { lesson: string; label: string };
+  /** The lesson the key stands in, and the step's place in it ("Step 4 of 9"). */
+  from: LocalizedLesson;
+  position: number;
+  lang: string;
+}
+const { detour, from, position, lang } = Astro.props;
+const target = (await lessonsFor(lang)).find((l) => l.slug === detour.lesson);
+const variants = target ? variantsOf(target.data) : undefined;
+const hrefs = Object.fromEntries(
+  Object.entries(variants ?? {}).map(([d, steps]) => [d, localeHref(lang, 'lessons', detour.lesson, d, steps[0] ?? 1)]),
+);
+const f = (s: string) => fill(s, from.lang, from.source);
+---
+{
+  target && (
+    <p class="detour">
+      <a
+        class="button button-secondary"
+        href={localeHref(lang, 'lessons', detour.lesson)}
+        data-detour={detour.lesson}
+        data-detour-title={f(from.data.title)}
+        data-detour-step={position}
+        data-detour-hrefs={JSON.stringify(hrefs)}
+      >
+        <GraduationCap class="icon" />
+        <span>{f(detour.label)}</span>
+      </a>
+    </p>
+  )
+}

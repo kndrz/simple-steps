@@ -980,3 +980,190 @@
   opacity: 0;
   pointer-events: none;
 }
+
+/* ---- ask-ai: a made-up cinema's site and an AI chat beside it (AskAiScreen.astro) ---- */
+/* The site is dark in light and dark mode alike, as cinemas' own sites are; its keys are the only
+   bright things on it, and none is smaller than a finger (48px). */
+.try-screen .try-site-address {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0 0 var(--s-1);
+  padding: 0.15rem 0.8rem;
+  border-radius: var(--r-full);
+  background: var(--sunken);
+  overflow-wrap: anywhere;
+}
+.try-site-address .icon {
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+}
+.try-site {
+  padding: var(--s-3);
+  border-radius: var(--r-2);
+  background: var(--video-bg);
+  color: var(--on-video);
+  overflow-wrap: anywhere;
+}
+.try-site-name,
+.try-ai-name {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-weight: 750;
+}
+.try-screen .try-site-title {
+  margin-bottom: var(--s-2);
+  font-size: 1.1em;
+}
+.try-films {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.try-film {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.try-poster {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4rem;
+  min-height: 6rem;
+  border-radius: var(--r-1);
+  background: var(--info-soft);
+  color: var(--info-ink);
+}
+.try-poster .icon {
+  width: 2.4rem;
+  height: 2.4rem;
+}
+.try-film-text {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+.try-screen .try-film-title {
+  margin: 0;
+  font-weight: 750;
+}
+.try-screen .try-film-line {
+  margin: 0;
+}
+.try-times,
+.try-seats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: var(--s-2);
+}
+.try-part.try-time,
+.try-part.try-seat {
+  justify-content: center;
+  min-height: 3rem;
+  background: var(--marker);
+  color: var(--on-marker);
+  font-weight: 750;
+}
+.try-part.try-time {
+  min-width: 4.6rem;
+  font-size: 1.15em;
+}
+.try-screen .try-hall-front {
+  margin: 0 0 var(--s-2);
+  border-top: 0.3rem solid var(--on-video);
+  border-radius: 50% 50% 0 0 / 0.8rem 0.8rem 0 0;
+  text-align: center;
+}
+.try-hall-row {
+  margin-bottom: var(--s-2);
+}
+.try-screen .try-hall-name {
+  margin: 0;
+}
+.try-hall .try-seats {
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  margin: 0;
+}
+.try-seat {
+  display: inline-grid;
+  place-items: center;
+  flex: 1 1 0;
+  min-width: 2.75rem;
+  max-width: 5rem;
+  min-height: 3rem;
+  padding: 0;
+  border-radius: 0.8rem 0.8rem 0.3rem 0.3rem;
+}
+.try-seat.is-taken {
+  border: var(--bw) dashed currentColor;
+  text-decoration: line-through;
+}
+.try-part.try-shot-key,
+.try-part.try-ai-send {
+  justify-content: center;
+  min-height: 3.2rem;
+  border-radius: var(--r-full);
+  background: var(--ink);
+  color: var(--card);
+  font-weight: 750;
+}
+.try-part.try-shot-key {
+  width: 100%;
+  margin: 0 0 var(--s-3);
+}
+.try-ai-answer + .try-shot-key {
+  margin: var(--s-3) 0 0;
+}
+.try-part.try-ai-send {
+  margin-inline-start: auto;
+  padding-inline: 1.4rem;
+}
+.try-screen .try-ai-name {
+  margin: 0;
+}
+.try-ai-note {
+  color: var(--ink-soft);
+}
+.try-ai-box {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border: var(--bw) solid var(--line-strong);
+  border-radius: 1.3rem;
+}
+.try-screen :is(.try-ai-box, .try-ai-sent) p {
+  margin: 0;
+}
+.try-screen .try-ai-answer {
+  margin: var(--s-3) 0 0;
+  font-weight: 650;
+}
+.try-shot {
+  display: block;
+  width: 3.8rem;
+  height: auto;
+}
+.try-shot-page {
+  fill: var(--video-bg);
+  stroke: var(--line-strong);
+}
+.try-shot-line {
+  fill: var(--on-video);
+}
+.try-shot-poster {
+  fill: var(--sand-9);
+}
+.try-shot-key {
+  fill: var(--marker);
+}
+.try-shot-front {
+  fill: none;
+  stroke: var(--on-video);
+  stroke-width: 2.5;
+}

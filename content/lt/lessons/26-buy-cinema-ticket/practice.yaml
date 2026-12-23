@@ -1,86 +1,120 @@
 # „Išbandykite čia“ ir „Pasitikrinkite“ 26-ajai pamokai (docs/LESSONS.md, "Try it").
-# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Kinas, filmai ir
-# adresas (….example) išgalvoti; adresas lieka toks pats.
+# Praktika – visa pamokos eiga: ekrano kopija, klausimas DI, atsakymas, paspaudimas. Du kartus.
+# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:, icon:). Kinas, filmai ir
+# adresas (….example) išgalvoti; adresas lieka toks pats. DI atsakymai parašyti iš anksto (note:).
 try:
   step: 1
-  screen: browser
+  screen: ask-ai
   words:
+    site: Kinas „Žvaigždė“
+    address: cinema.example
+    shot: Ekrano kopija
+    back: Grįžti į kiną
+    chat: Pokalbis su DI
+    note: Pavyzdys. Atsakymas parašytas iš anksto.
     pages:
       - id: films
-        address: cinema.example
-        title: Kinas „Žvaigždė“
-        lines: [Šiandien rodome]
-        links:
-          - { id: sea, text: Jūros paslaptis }
-          - { id: bear, text: Meškiukas ir medus }
-      - id: times
-        address: cinema.example/laikas
-        title: Jūros paslaptis
-        lines: [Pasirinkite laiką]
-        links:
-          - { id: afternoon, text: '15:00' }
-          - { id: evening, text: '18:30' }
+        title: Šiandien rodome
+        films:
+          - title: Jūros paslaptis
+            line: 2 val. 5 min.
+            icon: sailboat
+            times: [{ id: sea-day, text: '15:00' }, { id: sea-evening, text: '18:30' }]
+          - title: Meškiukas ir medus
+            line: 1 val. 20 min.
+            icon: paw-print
+            times: [{ id: bear, text: '16:00' }]
+        ask: Noriu vakare pamatyti „Jūros paslaptį“. Ką spausti?
+        answer: Prie filmo „Jūros paslaptis“ paspauskite 18:30.
       - id: seats
-        address: cinema.example/vietos
-        title: Pasirinkite vietą
-        lines: ['Ekranas – prieš 1 eilę']
-        links:
-          - { id: front, text: '1 eilė, 5 vieta' }
-          - { id: middle, text: '6 eilė, 5 vieta' }
-      - id: order
-        address: cinema.example/uzsakymas
-        title: Jūsų bilietas
-        lines: ['Jūros paslaptis, šiandien, 18:30', '6 eilė, 5 vieta']
-        links:
-          - { id: change, text: Keisti vietą }
-          - { id: buy, text: Pirkti bilietą }
+        title: Jūros paslaptis, 18:30
+        hall:
+          front: Ekranas
+          rows:
+            - name: 1 eilė
+              seats: [{ id: r1s1, text: '1' }, { id: r1s2, text: '2' }, { text: '3' }]
+            - name: 6 eilė
+              seats: [{ text: '1' }, { id: r6s2, text: '2' }, { id: r6s3, text: '3' }]
+        ask: Ką spausti dabar?
+        answer: Pasirinkite vietą. Geriau matysite iš 6 eilės. Paspauskite geltoną 2 arba 3.
       - id: ticket
-        address: cinema.example/bilietas
-        title: Bilietas išsiųstas el. paštu
-        lines: ['Jūros paslaptis, šiandien, 18:30', '6 eilė, 5 vieta']
+        title: Jūsų bilietas
+        lines: ['Jūros paslaptis, šiandien, 18:30', 6 eilė]
   tasks:
     - do: tap
-      target: sea
+      target: shot
       show: films
-      ask: Norite pamatyti filmą „Jūros paslaptis“. Paspauskite jo pavadinimą.
-      wrong:
-        bear: Tai kitas filmas. Ieškokite „Jūros paslaptis“.
+      ask: Norite į kiną, bet neaišku, ką spausti. Parodykite ekraną DI. Paspauskite „Ekrano kopija“.
       feedback:
-        right: Atsidaro filmo seansai.
-        again: Filmų pavadinimai – puslapio viduryje, vienas po kitu.
-        hint: Tai pirmasis filmas sąraše.
+        right: Turite savo ekrano nuotrauką. Tikrame telefone ją padarysite šoniniais mygtukais.
+        again: Pirmiausia parodykite ekraną DI. Mygtukas – virš kino puslapio.
+        hint: Tai platus tamsus mygtukas viršuje, „Ekrano kopija“.
     - do: tap
-      target: evening
-      show: times
-      ask: Į kiną eisite vakare. Paspauskite vakaro seanso laiką.
-      wrong:
-        afternoon: Šis seansas – dieną. Ieškokite vėlesnio.
+      target: send
+      show: films-ask
+      ask: Kopija ir klausimas jau pokalbyje. Paspauskite **Siųsti**.
       feedback:
-        right: Atsidaro salės vietos.
-        again: Laikai – po žodžiais „Pasirinkite laiką“.
-        hint: Vakaro seansas prasideda 18:30.
+        right: DI pažiūrėjo į jūsų ekraną ir atsakė.
+        again: Mygtukas „Siųsti“ – po klausimu.
+        hint: Tai mygtukas su rodykle, „Siųsti“.
     - do: tap
-      target: middle
+      target: site
+      show: films-answer
+      ask: Perskaitykite, ką spausti. Tada paspauskite „Grįžti į kiną“.
+      feedback:
+        right: Vėl esate kino puslapyje.
+        again: Mygtukas – po DI atsakymu.
+        hint: Tai platus mygtukas apačioje, „Grįžti į kiną“.
+    - do: tap
+      target: sea-evening
+      show: films
+      ask: Paspauskite tai, ką pasakė DI.
+      wrong:
+        sea-day: Tai dienos seansas. DI pasakė 18:30.
+        bear: Tai kitas filmas. DI pasakė prie „Jūros paslapties“ spausti 18:30.
+        shot: Kopiją jau turite. Dabar paspauskite laiką, kurį pasakė DI.
+      feedback:
+        right: Atsidarė salės planas.
+        again: DI pasakė 18:30, prie „Jūros paslapties“.
+        hint: Tai antrasis geltonas mygtukas, 18:30.
+    - do: tap
+      target: shot
       show: seats
-      ask: Norite sėdėti toliau nuo ekrano. Paspauskite tokią vietą.
-      wrong:
-        front: 1 eilė – prie pat ekrano. Rinkitės didesnį eilės numerį.
+      ask: Naujas puslapis, ir vėl neaišku. Darykite tą patį – padarykite ekrano kopiją.
       feedback:
-        right: Vieta pasirinkta.
-        again: Vietos – po žodžiais apie ekraną. Kuo didesnis eilės numeris, tuo toliau.
-        hint: Tai vieta 6 eilėje.
+        right: Nauja kopija, nes ekranas jau kitas.
+        again: Pirmiausia parodykite DI šį naują ekraną. Mygtukas – viršuje.
+        hint: Tai platus tamsus mygtukas viršuje, „Ekrano kopija“.
     - do: tap
-      target: buy
-      show: order
-      ask: Patikrinkite filmą, laiką ir vietą. Viskas tinka? Pirkite bilietą.
-      wrong:
-        change: Šis mygtukas grąžina prie vietų. Vieta tinka, todėl pirkite.
+      target: send
+      show: seats-ask
+      ask: Nusiųskite ją DI.
       feedback:
-        right: Tikroje svetainėje dabar įrašytumėte el. paštą ir sumokėtumėte.
-        again: Mygtukai – po užsakymo eilutėmis.
-        hint: Tai antrasis mygtukas, „Pirkti bilietą“.
+        right: DI atsakė.
+        again: Mygtukas „Siųsti“ – po klausimu.
+        hint: Tai mygtukas su rodykle, „Siųsti“.
+    - do: tap
+      target: site
+      show: seats-answer
+      ask: Perskaitykite atsakymą ir grįžkite į kiną.
+      feedback:
+        right: Vėl matote salės planą.
+        again: Mygtukas – po DI atsakymu.
+        hint: Tai platus mygtukas apačioje, „Grįžti į kiną“.
+    - do: tap
+      target: [r6s2, r6s3]
+      show: seats
+      ask: Paspauskite vietą, kurią patarė DI.
+      wrong:
+        r1s1: Tai 1 eilė, prie pat ekrano. DI patarė 6 eilę.
+        r1s2: Tai 1 eilė, prie pat ekrano. DI patarė 6 eilę.
+        shot: Kopiją jau turite. Dabar paspauskite vietą, kurią patarė DI.
+      feedback:
+        right: Vieta jūsų.
+        again: DI patarė 6 eilę, 2 arba 3 vietą.
+        hint: Tai geltonos vietos apatinėje eilėje.
   done:
-    text: 'Filmas, laikas, vieta, bilietas – tokia visa eiga. Toliau tą patį darysite tikroje svetainėje.'
+    text: 'Kopija, klausimas, atsakymas, paspaudimas. Taip pereisite bet kurią svetainę.'
     show: ticket
 
 check:

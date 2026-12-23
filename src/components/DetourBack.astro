@@ -1,0 +1,27 @@
+---
+/**
+ * The way back from a detour (DetourKey.astro): "Back to your lesson" on every page of the lesson
+ * the learner was sent to (one line, so the step keeps its room), and at its end, as the main key,
+ * the step by its name: "Back to step 4: Buy a cinema ticket online". Hidden until
+ * src/scripts/detour.ts finds that this tab came from a step; the learner may go back at any
+ * moment, or stay and go on with the lessons.
+ */
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import { makeT } from '../lib/i18n';
+
+interface Props {
+  /** The lesson this page belongs to. */
+  lesson: string;
+  lang: string;
+  labelLang?: string;
+  /** The end of the lesson: the key to press next. */
+  main?: boolean;
+}
+const { lesson, lang, labelLang, main = false } = Astro.props;
+const t = makeT(lang);
+---
+<p class:list={['detour-back', { 'is-main': main }]} data-detour-back={lesson} lang={labelLang} hidden>
+  <a class:list={['button', main ? 'button-giant' : 'button-secondary button-small']} href="#">
+    <ArrowLeft class="icon icon-dir" /><span data-text={main ? t('player.detourBack', { n: '{n}', title: '{title}' }) : t('player.detourBackShort')}></span>
+  </a>
+</p>

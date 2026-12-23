@@ -1,0 +1,114 @@
+---
+/**
+ * Look-alike screen "ask-ai": a made-up cinema's site on a phone, and an AI chat beside it
+ * (src/lib/practice.ts › askAiPage), for the loop of lesson 26: take a screenshot, send it to AI
+ * with a question, read the answer, press what it named. No company's logo or name; the chat says
+ * that its answers were written in advance. Every word comes from practice.yaml.
+ *
+ * Everything to press is a big key (at least 48px): the times, the seats, the bar at the top that
+ * takes the screenshot (over the page, so the page stays in sight under it), the way back to the site. The screenshot in the chat is a small drawing of
+ * the very page (AskAiShot.astro), so the learner recognises what was sent.
+ */
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import Camera from '@lucide/astro/icons/camera';
+import Lock from '@lucide/astro/icons/lock';
+import SendHorizontal from '@lucide/astro/icons/send-horizontal';
+import AskAiShot from './AskAiShot.astro';
+import PhoneFrame from './PhoneFrame.astro';
+import PracticeIcon from './PracticeIcon.astro';
+import type { makeT } from '../../lib/i18n';
+import type { TryIt } from '../../lib/practice';
+
+interface Props {
+  tryIt: Extract<TryIt, { screen: 'ask-ai' }>;
+  t: ReturnType<typeof makeT>;
+  w: (text: string) => string;
+  labelLang?: string;
+}
+const { tryIt, t, w, labelLang } = Astro.props;
+const words = tryIt.words;
+---
+<PhoneFrame>
+  {
+    words.pages.map((page, i) => (
+      <>
+        <div class="try-state" data-try-state={page.id} hidden={i > 0}>
+          {page.ask && (
+            <button type="button" class="try-part try-shot-key" data-part="shot"><Camera class="icon" />{w(words.shot)}</button>
+          )}
+          <p class="try-site-address"><Lock class="icon" />{w(words.address)}</p>
+          <div class="try-site">
+            <p class="try-site-name"><PracticeIcon name="film" />{w(words.site)}</p>
+            <p class="try-site-title">{w(page.title)}</p>
+            {page.lines.map((line) => <p>{w(line)}</p>)}
+            {page.films.length > 0 && (
+              <ul class="try-films">
+                {page.films.map((film) => (
+                  <li class="try-film">
+                    <span class="try-poster" aria-hidden="true"><PracticeIcon name={film.icon} /></span>
+                    <div class="try-film-text">
+                      <p class="try-film-title">{w(film.title)}</p>
+                      {film.line && <p class="try-film-line">{w(film.line)}</p>}
+                      <div class="try-times">
+                        {film.times.map((x) => (
+                          <button type="button" class="try-part try-time" data-part={x.id}>{w(x.text)}</button>
+                        ))}
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {page.hall && (
+              <div class="try-hall">
+                <p class="try-hall-front">{w(page.hall.front)}</p>
+                {page.hall.rows.map((row) => (
+                  <div class="try-hall-row">
+                    <p class="try-hall-name">{w(row.name)}</p>
+                    <div class="try-seats">
+                      {row.seats.map((seat) =>
+                        seat.id ? (
+                          <button type="button" class="try-part try-seat" data-part={seat.id}>
+                            <span class="visually-hidden">{w(row.name)}: </span>{w(seat.text)}
+                          </button>
+                        ) : (
+                          <span class="try-seat is-taken" aria-hidden="true">{w(seat.text)}</span>
+                        ),
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {page.ask && (
+          <div class="try-state try-chat" data-try-state={`${page.id}-ask`} hidden>
+            <p class="try-ai-name"><PracticeIcon name="sparkles" />{w(words.chat)}</p>
+            <p class="try-ai-note">{w(words.note)}</p>
+            <div class="try-ai-box">
+              <AskAiShot page={page} />
+              <p>{w(page.ask)}</p>
+              <button type="button" class="try-part try-ai-send" data-part="send">
+                <span lang={labelLang}>{t('practice.parts.send')}</span><SendHorizontal class="icon icon-dir" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {page.answer && (
+          <div class="try-state try-chat" data-try-state={`${page.id}-answer`} hidden>
+            <p class="try-ai-name"><PracticeIcon name="sparkles" />{w(words.chat)}</p>
+            <p class="try-ai-note">{w(words.note)}</p>
+            <div class="try-bubble-row is-mine try-ai-sent">
+              <div class="try-bubble"><AskAiShot page={page} /><p>{w(page.ask ?? '')}</p></div>
+            </div>
+            <p class="try-ai-answer">{w(page.answer)}</p>
+            <button type="button" class="try-part try-shot-key" data-part="site"><ArrowLeft class="icon icon-dir" />{w(words.back)}</button>
+          </div>
+        )}
+      </>
+    ))
+  }
+</PhoneFrame>

@@ -8,6 +8,15 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **Practise the whole loop: screenshot, ask AI, press what it says.** New practice screen `ask-ai`
+  (a made-up ticket site with big keys, and a chat whose answers are written in advance and say so);
+  lesson 26 starts with it instead of a page of small links.
+- **Go and learn a skill, then come back to the same step.** A step can have `detour:`: a key to the
+  lesson that teaches what the step needs, and on that lesson's pages a key back to the very step.
+  One new `sessionStorage` key, `<siteId>:detour`. Forks: new texts, `player.detourBack`,
+  `player.detourBackShort` and `practice.screens.ask-ai` in `locales/`, and a changed sentence in your privacy page.
+- **`tabOf:` on a step** (it goes on in the tab an earlier step's key opened) and **`step <n> open`**
+  as a place for a country fact (docs/LESSONS.md).
 - **Lesson 26: buy a cinema ticket online, with AI beside you.** It opens with a practice at a
   made-up cinema (film, time, seat, ticket). Then the learner asks ChatGPT to help one step at a
   time, finds their own cinema's website and goes through film, seats, payment and the ticket in
