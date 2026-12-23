@@ -112,7 +112,7 @@ steps:
     image:
       src: media/shared/safety/scam-offer.svg
       alt: A fishing hook with coins on it as bait. Next to it a gift box and a red cross.
-  - title: A request to confirm that you did not expect
+  - title: An unexpected request to confirm
     kind: spot
     text: |
       An app on your phone asks for your PIN code, but you were not signing in or paying?

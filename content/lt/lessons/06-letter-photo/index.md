@@ -51,7 +51,7 @@ steps:
     text: |
       Padėkite lapą šviesioje vietoje. Telefoną laikykite tiesiai virš lapo.
 
-      Fotografuokite tik reikalingas eilutes – be savo vardo, adreso ir asmens kodo. Neryšku? Fotografuokite dar kartą.
+      Fotografuokite tekstą, be viršaus su vardu ir adresu. Neryšku? Fotografuokite dar kartą.
 
       Kompiuteryje? Toliau – telefone: atsidarykite ten „{{site.name}}“ taip pat, kaip čia, ir šią pamoką nuo pradžios.
     image:

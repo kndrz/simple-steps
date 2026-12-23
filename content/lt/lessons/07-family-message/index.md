@@ -88,7 +88,7 @@ steps:
     text: |
       Atidarykite pokalbį su tuo žmogumi. Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti**.
 
-      Kompiuteryje? Įklijuokite į pokalbį ar el. laišką jame: spustelėkite laukelį, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Nėra? Pamoką darykite telefone.
+      Kompiuteryje? Įklijuokite į pokalbį ar el. laišką jame: spustelėkite laukelį, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Nėra nei pokalbio, nei pašto? Pamoką darykite telefone.
 
       Pakeiskite, ką norite, savais žodžiais.
     image:

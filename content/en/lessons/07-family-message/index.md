@@ -90,7 +90,7 @@ steps:
     text: |
       Open your chat with that person. Hold a finger in the field and choose **Paste**.
 
-      On a computer? Paste it into a chat or an email there: click in the field, Ctrl and V (Mac: Cmd and V). None there? Do this lesson on your phone.
+      On a computer? Paste it into a chat or an email there: click in the field, Ctrl and V (Mac: Cmd and V). No chat or email there? Do this lesson on your phone.
 
       Change what you like into your own words.
     image:

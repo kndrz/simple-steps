@@ -47,7 +47,7 @@ steps:
     text: |
       Put the sheet on a table, in a bright place. Hold the phone straight above the sheet.
 
-      Photograph only the lines you need, without your name, address or ID number. Blurry? Take the photo again.
+      Photograph the text, not the top with your name and address. Blurry? Take the photo again.
 
       On a computer? Open {{site.name}} on your phone as you did here, then this lesson from step 1.
     image:
