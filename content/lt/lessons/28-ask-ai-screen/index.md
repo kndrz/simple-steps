@@ -22,7 +22,7 @@
 # - Praktika – pats šis puslapis: jo kopijoje matyti mygtukas „Padariau, toliau“ (4 žingsnis). „Išbandykite“
 #   ekrano nėra: mygtukų spaudimo ir tikro DI atsakymo ekrano kopija neparodo (practice.yaml).
 # - 2–5 žingsnių paveikslėliai – „ChatGPT“ piešiniai be žodžių (media/shared/chatgpt/), 1 žingsnio – įrenginių
-#   piešiniai (media/shared/basics/screenshot-*.svg).
+#   piešiniai (media/shared/basics/screenshot-*.svg). 2 ir 3 žingsniai turi telefono ir kompiuterio versiją.
 id: 28-ask-ai-screen
 status: published
 order: 28
@@ -130,6 +130,7 @@ steps:
     tip: Kaip susikurti nemokamą paskyrą, rodo pamoka „Pradėkite su „ChatGPT““.
   - title: Paklauskite, ką spausti
     kind: do
+    only: [android, iphone]
     text: |
       Teksto laukelyje parašykite, ką norite padaryti, ir paprašykite vesti po žingsnį (1):
 
@@ -139,6 +140,19 @@ steps:
     image:
       src: media/shared/chatgpt/phone-photo-question.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: paveikslėlis teksto laukelyje, po juo klausimas (1) ir apvalus siuntimo mygtukas su rodykle (2).'
+    tip: 'Tikram reikalui pirmą sakinį pakeiskite savo. Pavyzdžiui: „Noriu nusipirkti traukinio bilietą.“'
+  - title: Paklauskite, ką spausti
+    kind: do
+    only: [windows, mac]
+    text: |
+      Teksto laukelyje parašykite, ką norite padaryti, ir paprašykite vesti po žingsnį (1):
+
+      **Noriu pereiti prie kito šios pamokos žingsnio. Sakyk po vieną žingsnį: ką man spausti?**
+
+      Paspauskite mygtuką su rodykle (2) ir palaukite atsakymo.
+    image:
+      src: media/shared/chatgpt/photo-question.svg
+      alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
     tip: 'Tikram reikalui pirmą sakinį pakeiskite savo. Pavyzdžiui: „Noriu nusipirkti traukinio bilietą.“'
   - title: Paspauskite tai, ką įvardijo
     kind: do
