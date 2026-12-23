@@ -14,7 +14,7 @@ teaches: [this-website]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - An **Open …** button opens the website in a new tab, and the lesson stays open.
-  - 'To come back: press the tabs button, then this lesson's tab.'
+  - "To come back: press the tabs button, then this lesson's tab."
   - 'Stuck? Press **Stuck?** at the top: help for the step, a ready question for AI, and how to ask a person.'
   - The website remembers where you stopped. No account needed.
     - Leave halfway, and your stone is still marked when you return.

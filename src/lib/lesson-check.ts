@@ -893,7 +893,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     const numbers =
       drawing !== undefined ? drawingNumbers(drawing) : picture && !picture.endsWith('.svg') ? ctx.pictureNumbers?.(picture) : undefined;
     if (picture && numbers) checkNumbers(step, at, picture, numbers, add);
-    if (step.kind === 'read' && !step.image && !step.video && !step.only && !tryHere) {
+    if (step.kind === 'read' && !step.image && !step.video && !step.example && !step.compare && !step.only && !tryHere) {
       add('warning', 'step-media', at, 'no picture or video: beginners need to see where to press');
     }
     if (step.image) {
