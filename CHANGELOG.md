@@ -16,6 +16,13 @@ forks should read **Changed** and **Removed** before pulling).
   `try:` blocks (or delete them: the steps work without), then run `npm run i18n:status`.
   `lessons:check` now warns about a lesson without a Try it whose step one could take is done in
   another app (`away: true`), as these two were: practise it on a look-alike or say why none fits.
+- **Lesson 27: make the words on your phone bigger.** A first-steps lesson for Android and iPhone,
+  about three minutes: open Settings, find the text size (Android: the search in Settings, because
+  phone makers name the menus differently; iPhone: two lines), drag the slider, and back to the
+  left when it is too big. Try it on the settings look-alike first. New skill `text-size`, four
+  wordless drawings (`public/media/shared/basics/`). Forks: translate the lesson and the skill's
+  name (`content/<lang>/skills.yaml`); write the names in bold as your language's phones show them
+  (the sources are in the lesson's first lines).
 - **Try it, lessons 23 and 24: "sent" no longer says Ana got it.** The note under every practice
   says nothing leaves the page, so the reply now says "In a real chat, Ana would see your answer
   now" (a unit test reads every reply in en and lt).

@@ -105,6 +105,7 @@ export const UPSTREAM: Record<string, Tags> = {
   '23-type-text': { level: 'start', group: 'device', teaches: ['type-text'], platforms: everyDevice },
   '24-take-photo': { level: 'start', group: 'device', teaches: ['take-photo'], platforms: ['android', 'iphone'] },
   '25-copy-paste': { level: 'start', group: 'device', teaches: ['copy-paste'], platforms: everyDevice },
+  '27-bigger-text': { level: 'start', group: 'device', teaches: ['text-size'], platforms: ['android', 'iphone'] },
 };
 
 /** The old three levels → the new four (a fork's own lessons). */

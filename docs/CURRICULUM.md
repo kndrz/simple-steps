@@ -104,6 +104,7 @@ device**, before any lesson uses them, each with a practice screen first (decisi
 | 23 Type in a box | `type-text` | press the box, type, fix a swapped letter, send | the notes app: a short list, a word fixed |
 | 24 Take a photo and send it | `take-photo` | the camera key, the round button, keep it, send | the camera app, zoom in with two fingers, send from a chat |
 | 25 Copy and paste | `copy-paste` | hold a message, Copy, hold the box, Paste | a message into a note, then only a part of it |
+| 27 Make the words on your phone bigger | `text-size` | on `screen: settings`: the line about the screen, the text size, which way the slider goes | Settings on the learner's own phone: search (Android) or two lines (iPhone), then the slider |
 
 - **Where "Start here" begins.** Lesson 23's practice is the first thing a newcomer does: the big
   key on home opens its step 1 (`start.first` in `site.config.yaml`), a first right answer within a
@@ -123,6 +124,10 @@ device**, before any lesson uses them, each with a practice screen first (decisi
   first, as Android's [photo picker](https://developer.android.com/training/data-storage/shared/photo-picker)
   does). The words on the buttons are read from the systems' own translations (iOS 26 through
   applelocalization.com, Android's `frameworks/base` strings), not from help pages.
+- **A quick win of its own.** Lesson 27 (bigger words on the phone) is no step towards another
+  lesson: it is there because small letters stop people before anything else does, and three minutes
+  fix it. Phone makers name Android's menus differently, so its Android step teaches the search in
+  Settings; the iPhone step names the two lines.
 - **Linked from the AI lessons:** lessons 5, 7, 9, 10 and 12 use `type-text` or `copy-paste`,
   lessons 6 and 8 `take-photo`; their first page says "Good to know first" with a link to the basic
   ([the skills map](#the-skills-map)). Nothing is locked.
