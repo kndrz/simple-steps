@@ -60,7 +60,7 @@ try:
     - do: tap
       target: enter
       show: mine
-      ask: You are logging in to your bank. Its page shows the code 4827. What do you press on the phone?
+      ask: You are logging in. Your bank's page shows the code 4827. What do you press?
       wrong:
         cancel: You started this request yourself, and the code matches. There is no need to cancel it.
       feedback:
@@ -70,7 +70,7 @@ try:
     - do: tap
       target: cancel-stray
       show: stray
-      ask: In the evening you are reading the news. You are not logging in to your bank or paying anything. This request opened on your phone. What do you press?
+      ask: You are reading the news, not logging in or paying. This request opens on your phone. What do you press?
       wrong:
         enter-stray: You did not start this request. With your code, you would let somebody else into your bank.
       feedback:
@@ -80,7 +80,7 @@ try:
     - do: tap
       target: enter-pay
       show: pay
-      ask: On the bank's page you are paying 25.00 for water. What do you press on the phone?
+      ask: You are paying 25.00 for water on the bank's page. What do you press?
       wrong:
         cancel-pay: The payment is yours and the amount is the same. There is no need to cancel it.
       feedback:
