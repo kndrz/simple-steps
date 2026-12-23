@@ -106,7 +106,7 @@ steps:
     text: |
       Google may ask for an email address or a phone number you already have. Even if you have one, type nothing in the field: this way you get a new Gmail address.
 
-      Under the field, press the link **Don't have an email address or phone number?** Addresses offered at once? Press **I did it, next**.
+      Under the field, press the link **Don't have an email address or phone number?** Addresses offered at once? Press **Continue**.
     image:
       src: third-party/en/01-email/4.webp
       alt: Google's page that asks for an email address or phone number. An arrow points at the link “Don't have an email address or phone number?” under the field.
@@ -144,7 +144,7 @@ steps:
     kind: do
     away: notice
     text: |
-      Nothing asked? Press **I did it, next**. Type your phone number, press **Next**. Type the SMS code (1) in the field (2), press **Next**.
+      Nothing asked? Press **Continue**. Type your phone number, press **Next**. Type the SMS code (1) in the field (2), press **Next**.
 
       A QR code on a computer (3)? Point the phone's camera at it. QR code on this phone? Choose SMS, or use a computer. Asked to send an SMS? Send it.
     image:

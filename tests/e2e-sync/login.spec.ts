@@ -102,17 +102,7 @@ test('a second device: ticks and finished lessons travel, steps only seen stay, 
   expect(server.seenSteps).toEqual([]);
   expect(server.doneSteps).toEqual([first]);
 
-  // Taken away on A: B learns it on its next visit to the lessons list.
-  await tick(a, `${lesson0}${first}/`, false);
-  await expect.poll(async () => (await accountLessons(a))['00-how-to-use']?.doneSteps ?? []).toEqual([]);
-  await b.goto('lessons/');
-  await expect.poll(async () => (await deviceLessons(b))['00-how-to-use']?.doneSteps ?? []).toEqual([]);
-
-  // Ticked again on B, later: A gets it back, and keeps it after its own next sync.
-  await tick(b, `${lesson0}${first}/`);
-  await expect.poll(async () => (await accountLessons(b))['00-how-to-use']?.doneSteps).toEqual([first]);
-  await a.goto('lessons/');
-  await expect.poll(async () => (await deviceLessons(a))['00-how-to-use']?.doneSteps).toEqual([first]);
+  // No untick since the one Continue key (redesign 2026-12-23).
   await a.goto('progress/');
   await expect.poll(async () => (await deviceLessons(a))['00-how-to-use']?.doneSteps).toEqual([first]);
   expect((await deviceLessons(a))['00-how-to-use']?.seenSteps).toEqual([1, first]);
@@ -164,16 +154,6 @@ test('an end with every task skipped stays on the device; with every task ticked
   await expect.poll(async () => (await accountLessons(page))[skipped!.id]?.finishedAt).toBeTruthy();
   expect((await accountLessons(page))[skipped!.id]?.doneSteps).toEqual(skipped!.ticks);
 
-  // A task taken away: not finished any more, in the account too (the second 2026-12-21 recheck).
-  await tick(page, `lessons/${skipped!.id}/${skipped!.ticks[0]}/`, false);
-  await expect.poll(async () => (await accountLessons(page))[skipped!.id]?.finishedAt).toBeUndefined();
-  await page.goto(`lessons/${skipped!.id}/done/`);
-  await expect(page.locator('h1')).toHaveText(t('player.lessonEnd'));
-  // Ticked again: finished again, in both places.
-  await tick(page, `lessons/${skipped!.id}/${skipped!.ticks[0]}/`);
-  await page.goto(`lessons/${skipped!.id}/done/`);
-  await expect(page.locator('h1')).toHaveText(t('player.lessonDone'));
-  await expect.poll(async () => (await accountLessons(page))[skipped!.id]?.finishedAt).toBeTruthy();
   // The look back stayed on the device: in no request, not in the account.
   expect(sent.length).toBeGreaterThan(0);
   expect(sent.filter((body) => body.includes('lookBack'))).toEqual([]);

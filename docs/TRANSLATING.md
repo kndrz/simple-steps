@@ -112,8 +112,8 @@ as the windows say them in your language (rule `first-visit` names any it misses
 | `cookieWindows` | websites that show a stranger a window about cookies first, each with the key to press there after `=`, as the window says it in your language; a key pressed on the way to it in the same window follows after `+` | google.com = Reject all, gemini.google.com = Reject all + Read more … | google.com = Atmesti viską … |
 | `offWords` | what tells to switch something off or untick it | switch off, turn off, untick … | išjunk\*, nuimkite varnel\* … |
 | `phoneWords` | what names a phone, so a paragraph that gives a phone's own route reads as one (rule `mark-on`, `unmarked: device`; computer words and the device names count too) | phone, phones … | telefon\* |
-| `skipWords` | what sends the learner past a step, so a folded tip cannot hide that way on (rule `skip-in-tip`) | skip this step, go to the next step, go to step … | praleiskite, eikite prie kito žingsnio, eikite į … |
-| `lackWords` | what a task may need that many computers do not have, so the task says in sight what to do without it (rule `may-lack`) | microphone | mikrofon\* |
+| `skipWords` | what sends the learner past a step, so a folded tip cannot hide that way on (not checked since the 2026-12-23 pattern) | skip this step, go to the next step, go to step … | praleiskite, eikite prie kito žingsnio, eikite į … |
+| `lackWords` | what a task may need that many computers do not have, so the task says in sight what to do without it (not checked since the 2026-12-23 pattern) | microphone | mikrofon\* |
 
 Rule `touch` (an error in a published lesson): a step to do in a lesson for computers too that
 says something only a phone does ("hold a finger on the text") says in its text or warning (in
@@ -198,6 +198,7 @@ than the device's (`wayBack.tab.iphone`): it is on the first screen of the small
 | `open`, `wayBack`, `comeBack` | between the lesson and a website (above) |
 | `help`, `explain`, `print` | "Stuck?", "Explain it simply", the printed lesson |
 | `practice`, `check` | Try it and Check yourself |
+| `prompt`, `example`, `compare` | the box of words to copy for an AI app, the labels of a worked example (a chat, a received message, a phone call) and of the side-by-side cards |
 | `practicePage`, `lookBack` | The Practise page (`/practice/`) and the quick look back: "A 1-minute look back: {title}" (the lesson's name goes where `{title}` stands) and the way back from its questions |
 | `who`, `progress`, `card`, `restore`, `save` | who is learning, my progress, the progress card, and "Save my progress" (when the site has it) |
 | `email` | the Copy key next to an email address in a lesson |

@@ -112,7 +112,7 @@ steps:
     text: |
       Patikrinkite filmą, dieną ir laiką (1). Įrašykite savo el. paštą (2). Pasirinkite banką arba kortelę (3) ir sumokėkite.
 
-      Šiandien nepirksite? Paspauskite **Padariau, toliau**.
+      Šiandien nepirksite? Paspauskite **Toliau**.
     image:
       src: media/shared/tickets/pay.svg
       alt: 'Užsakymas telefone, dešinėje padidintas. 1 – filmas, diena ir laikas, 2 – laukelis su voku el. paštui, 3 – apmokėjimo būdai: du bankai ir kortelė.'
@@ -124,7 +124,7 @@ steps:
     text: |
       Atidarykite savo el. paštą. Bilietas – laiške iš kino teatro. Kine parodykite jį telefone.
 
-      Laiško nėra? Pažiūrėkite brukalo aplanke. Bilieto nepirkote? Paspauskite **Padariau, baigti**.
+      Laiško nėra? Pažiūrėkite brukalo aplanke. Bilieto nepirkote? Paspauskite **Baigti**.
     image:
       src: media/shared/tickets/ticket.svg
       alt: El. laiškas su bilietu telefone, dešinėje padidintas. Apibrėžtas kvadratinis bilieto kodas.

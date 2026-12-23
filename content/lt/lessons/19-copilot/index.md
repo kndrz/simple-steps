@@ -100,7 +100,7 @@ steps:
     kind: do
     away: notice
     text: |
-      Paspauskite prisijungimo mygtuką (**Sign in**), telefone – apvalų viršuje dešinėje. Nėra? Jūs prisijungę: spauskite **Padariau, toliau**.
+      Paspauskite prisijungimo mygtuką (**Sign in**), telefone – apvalų viršuje dešinėje. Nėra? Jūs prisijungę: spauskite **Toliau**.
 
       „Microsoft“ puslapyje **Prisijungti**: turite „Gmail“? Žemiau spauskite **Tęsti naudojant Google**. Nėra paskyros? **Susikurkite!** Kitaip įrašykite asmeninį el. paštą, **Tolyn**.
     image:
@@ -125,7 +125,7 @@ steps:
   - title: Kalbėkite užuot rašę
     kind: do
     text: |
-      Balsui reikia būti prisijungus. Teksto laukelio dešinėje paspauskite balso mygtuką: mikrofoną arba garso bangas. Naršyklė paklaus apie mikrofoną: leiskite. Mikrofono nėra? Spauskite **Padariau, toliau**.
+      Balsui reikia būti prisijungus. Teksto laukelio dešinėje paspauskite balso mygtuką: mikrofoną arba garso bangas. Naršyklė paklaus apie mikrofoną: leiskite. Mikrofono nėra? Spauskite **Toliau**.
 
       „Copilot“ pasisveikins. Kalbėkite, jis atsakys balsu. Norėdami baigti, paspauskite **X**.
     image:
@@ -137,7 +137,7 @@ steps:
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliuso ženklą (**+**) (1). Pasirinkite eilutę nuotraukai ar failui pridėti (2), tada nuotrauką. Įrenginyje nuotraukų nėra? Spauskite **Padariau, toliau**.
+      Paspauskite pliuso ženklą (**+**) (1). Pasirinkite eilutę nuotraukai ar failui pridėti (2), tada nuotrauką. Įrenginyje nuotraukų nėra? Spauskite **Toliau**.
 
       Parašykite klausimą ir paspauskite mygtuką su rodykle. Pavyzdžiui:
 

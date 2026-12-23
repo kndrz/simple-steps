@@ -1411,6 +1411,102 @@ main:has(> .player) {
   margin-top: var(--s-3);
 }
 
+/* The marked spots of a received message or ad: **bold** in got: */
+.example-got strong {
+  padding: 0 0.15em;
+  border-radius: var(--r-1);
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-weight: 700;
+}
+/* A phone call, line by line: the caller on the left, the learner on the right. */
+.example-call {
+  padding: var(--s-3);
+  border-radius: var(--r-2);
+  background: var(--card);
+}
+.example-call .example-me,
+.example-call .example-them {
+  margin: 0 0 var(--s-2);
+}
+.example-them {
+  margin-inline-end: 15%;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-2);
+  background: var(--sunken);
+}
+.example-who {
+  font-weight: 700;
+}
+.example-got + .example-chat,
+.example-got + .example-call {
+  margin-top: 0;
+}
+
+/* ---- Two or three things side by side (src/components/CompareCards.astro) ---- */
+.compare {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-5);
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-body);
+  line-height: 1.4;
+}
+.compare-item {
+  padding: var(--s-3);
+  border: 2px solid var(--line);
+  border-radius: var(--r-2);
+  background: var(--card);
+}
+.compare-item.is-good {
+  border-color: var(--done);
+  background: var(--done-soft);
+}
+.compare-text {
+  display: flex;
+  gap: 0.4em;
+  align-items: flex-start;
+  margin: 0 0 var(--s-1);
+  font-weight: 600;
+}
+.compare-text .icon {
+  flex: none;
+  margin-top: 0.15em;
+}
+.is-good .compare-text .icon {
+  color: var(--done);
+}
+.is-bad .compare-text .icon {
+  color: var(--warn-icon);
+}
+.compare-why {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* ---- A box to paste into (src/components/PracticeField.astro) ---- */
+.practice-field {
+  margin: var(--s-3) 0;
+}
+.practice-field label {
+  display: block;
+  margin-bottom: var(--s-1);
+  font-weight: 600;
+}
+.practice-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 5.5rem;
+  padding: var(--s-2) var(--s-3);
+  border: 2px solid var(--ink-soft);
+  border-radius: var(--r-2);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: max(16px, var(--t-body));
+}
+
 /* ---- "Stuck?": the way to ask an AI app ---- */
 .help-ai {
   margin: 0 0 var(--s-5);
@@ -1431,4 +1527,75 @@ main:has(> .player) {
 /* The Copy key and the Open key under it: one pair, close together, both on a phone's first screen. */
 .prompt + .open-site {
   margin-top: 0;
+}
+
+/* ---- The first screen of a phone holds the action (lesson pattern, 2026-12-23) ---- */
+@media (max-width: 61.99em) {
+  /* The lesson's name is the tab's and the cover's; on a step the count and the stones say where. */
+  .player-head .lesson-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .player-head .step-progress {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--s-3);
+  }
+  .player-head .step-progress .stones {
+    flex: 1 1 auto;
+    justify-content: flex-start;
+  }
+  .player-head .step-count {
+    flex: none;
+    margin: 0;
+  }
+  /* The words to copy: three lines in sight, the rest copied all the same (the key copies the whole). */
+  .prompt-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  /* The received message of an example: two lines; the answer is what the step shows. */
+  .example-got > p:not(.example-from) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .example {
+    padding: var(--s-2);
+  }
+  .example-got,
+  .example-chat {
+    padding: var(--s-2) var(--s-3);
+  }
+}
+.open-then {
+  margin: var(--s-2) 0 0;
+}
+.open-n {
+  flex: none;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.open-n-back {
+  float: inline-start;
+  margin: var(--s-1) 0.3em 0 0;
+}
+.help-step {
+  margin: 0 0 var(--s-5);
+}
+.help-step > h3,
+.help-or {
+  margin: 0 0 var(--s-2);
+  font-size: var(--t-read);
+}
+.help-shot-how {
+  color: var(--ink);
 }

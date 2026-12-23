@@ -8,7 +8,7 @@ Last updated: {{legal.lastUpdated}}
 
 - You can use every lesson **without an account**. We don't need your name, age or phone number.
 - No ads, no tracking, no analytics tools, no embeds from other companies (such as video players or web fonts).
-{{#if features.progressSync}}- If you choose to save your progress across devices, we keep only your **email address, the tasks you ticked "I did it" and the lessons you finished**. The steps you only opened stay on your device.
+{{#if features.progressSync}}- If you choose to save your progress across devices, we keep only your **email address, the tasks you did (you pressed "Continue") and the lessons you finished**. The steps you only opened stay on your device.
 {{else}}- Right now this website does not ask for your email address or any other personal data.
 {{/if}}- You can see or delete your data at any time.
 
@@ -37,7 +37,7 @@ Like every website, the server that sends you the pages, run by {{legal.hostingP
 
 ### 2. Progress on your device
 
-In your browser's local storage (*localStorage*), the website remembers the learners on this device (the name or picture you picked, for example "Mum") and, for each of them, which lesson steps were seen, which were ticked "I did it", and when a lesson was finished{{#if features.lookBack}}, and how many times its questions were opened for a quick look back (at most three) and when the last time was{{else}}, and, if this website offered a quick look back before, how many times a lesson's questions were opened for it and when the last time was{{/if}}. It also remembers that you closed the card "Doing it on this phone or computer?". While the page is open, it also notes that "Who is learning?" was already answered and whose progress this tab shows (*sessionStorage*, gone when you close the tab). This data **stays on your device and is never sent to us**. Anyone who uses the same device and browser can see it.
+In your browser's local storage (*localStorage*), the website remembers the learners on this device (the name or picture you picked, for example "Mum") and, for each of them, which lesson steps were seen, which were done (with "Continue"), and when a lesson was finished{{#if features.lookBack}}, and how many times its questions were opened for a quick look back (at most three) and when the last time was{{else}}, and, if this website offered a quick look back before, how many times a lesson's questions were opened for it and when the last time was{{/if}}. It also remembers that you closed the card "Doing it on this phone or computer?". While the page is open, it also notes that "Who is learning?" was already answered and whose progress this tab shows (*sessionStorage*, gone when you close the tab). This data **stays on your device and is never sent to us**. Anyone who uses the same device and browser can see it.
 
 - **Why:** so you can continue where you stopped. You ask for this by using the lessons.
 - **How to delete it:** on the "My progress" page, or clear this website's data in your browser settings.
@@ -47,7 +47,7 @@ In your browser's local storage (*localStorage*), the website remembers the lear
 If you choose "Save my progress", we process:
 
 - your **email address**, to send you a 6-digit login code;
-- the **tasks you ticked "I did it"** (lesson, step and when you ticked it) and the **lessons you finished** (lesson and date; a lesson is finished when every task in it is ticked, so just reaching its end is not sent), so your progress follows you to another device. If you take a tick away, we keep that it was taken away and when, so your other devices take it away too. The steps you only opened are never sent: they stay on each device;
+- the **tasks you did (with "Continue")** (lesson, step and when you ticked it) and the **lessons you finished** (lesson and date; a lesson is finished when every task in it is ticked, so just reaching its end is not sent), so your progress follows you to another device. If you take a tick away, we keep that it was taken away and when, so your other devices take it away too. The steps you only opened are never sent: they stay on each device;
 - when your account was made and last used, so we can delete accounts nobody uses;
 - the login codes we sent you, stored scrambled (as a hash), for at most two days, to stop abuse (for example too many codes or wrong tries for one address).
 

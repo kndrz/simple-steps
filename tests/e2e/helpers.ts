@@ -100,13 +100,14 @@ export function guideStepsToDo(): string[] {
 }
 
 /**
- * The guide lesson finished as a learner finishes it: every task ticked "I did it", then its end
+ * The guide lesson finished as a learner finishes it: every task left with its "Continue" key, then its end
  * page. Reaching the end alone is "Reached the end" (src/lib/progress/state.ts).
  */
 export async function finishGuide(page: Page) {
   for (const path of guideStepsToDo()) {
     await page.goto(path);
-    await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+    // One key ticks a task now, "Continue" (redesign 2026-12-23): it saves the tick, then goes on.
+    await Promise.all([page.waitForURL((u) => !u.pathname.endsWith(path)), page.locator('[data-did-it-next]').click()]);
   }
   await page.goto(`${guideUrl}done/`);
 }

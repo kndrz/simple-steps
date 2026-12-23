@@ -38,8 +38,7 @@ country:
 steps:
   - title: See how AI spots a scam
     kind: read
-    text: |
-      A strange message came. Press nothing in it. Show it to AI and ask whether it is a scam.
+    text: Here is what AI said about a strange message.
     example:
       app: ChatGPT
       got:
@@ -59,7 +58,8 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Copy the question, open ChatGPT, paste it and send it.
+      The answer is long. Its first sentence matters most.
+    then: There, hold your finger on the box, press **Paste**, then the arrow.
     prompt: |
       I got this message. Is it a scam?
       “Your parcel is waiting. Pay 1.99 today or it goes back: parcels.example”
@@ -68,21 +68,21 @@ steps:
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
     tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
-  - title: Check a message of your own
+  - title: Now, a message of yours
     kind: do
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Do the same with your own message: take a screenshot and send it to AI with this question. A call you just describe.
-
-      Nothing suspicious so far? Press **I did it, next**.
+      Find a strange or advertising message on your phone and take a screenshot of it.
     prompt: Is this a scam? What looks suspicious here, and what should I do?
+    then: There, press **+**, **Photos**, choose the screenshot, paste the question, then the arrow.
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: ChatGPT on a phone, chatgpt.com at the top. Your question at the top right, the answer under it. The answer is enlarged and ringed on the right.
-    tip: Never taken a screenshot? The lesson “Stuck on a screen? Show it to AI” shows how.
+    tip: Never taken a screenshot? The lesson “Stuck on a screen? Show it to AI” shows how. A suspicious call? Just describe it to AI in your own words.
   - title: Does it ask for money? Call them yourself
     kind: read
     text: |
-      AI is sometimes wrong. Before you pay, call the bank or the company. Take the number from your card or the official website, not from the message.
+      AI is sometimes wrong. Before you pay, call the bank or the company. Find the number on your card or on the official website, not in the message.
 
       Already paid or told someone a code? Call your bank right away.
     image:

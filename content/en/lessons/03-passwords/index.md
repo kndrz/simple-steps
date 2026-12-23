@@ -98,7 +98,7 @@ steps:
     text: |
       Gmail? Press **Open myaccount.google.com**, then **Sign in** if it is there.
 
-      Press **2-Step Verification** (1) and do what Google asks. Already on? Press **I did it, next**. Another email? Switch on its second lock in its security settings.
+      Press **2-Step Verification** (1) and do what Google asks. Already on? Press **Continue**. Another email? Switch on its second lock in its security settings.
     image:
       src: media/shared/safety/two-step-page.svg
       alt: 'A computer and a phone at myaccount.google.com, its security page: a menu on the left on the computer, tabs on the phone. On both, 1 marks the first line of the card about how you sign in.'
@@ -134,7 +134,7 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      Short, used elsewhere, or known to someone? Change it. Fine? Press **I did it, finish**.
+      Short, used elsewhere, or known to someone? Change it. Fine? Press **Finish**.
 
       Gmail: press **Open myaccount.google.com** and sign in with your old password. Type the new one twice, then **Change Password**.
 

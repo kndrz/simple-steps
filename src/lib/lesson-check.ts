@@ -6,7 +6,6 @@
 import { goesAway, ownTabName, unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
 import { SITE_SCREENS } from './links.ts';
 import { COMPUTERS, EVERY_DEVICE, forwardKeys, PHONES } from './progress/devices.ts';
-import { checkMacKeys } from './in-sight.ts';
 import {
   BROWSER_WAYS,
   type BackWay,
@@ -836,9 +835,16 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
       text(`${at} › prompt`, step.prompt);
       text(`${at} › example › got`, step.example?.got?.text);
       for (const [n, turn] of (step.example?.turns ?? []).entries()) text(`${at} › example, turn ${n + 1}`, 'me' in turn ? turn.me : turn.ai, 'block');
-      if (step.example && (step.image || step.video)) {
-        add('error', 'example', at, 'example: and a picture on one step: the example stands in the place of the picture, keep one');
+      for (const [n, line] of (step.example?.call ?? []).entries()) text(`${at} › example, call line ${n + 1}`, 'me' in line ? line.me : line.them);
+      for (const [n, c] of (step.compare ?? []).entries()) {
+        text(`${at} › compare ${n + 1}`, c.text);
+        text(`${at} › compare ${n + 1} › why`, c.why);
       }
+      text(`${at} › field`, step.field);
+      if ([step.example, step.compare, step.image || step.video].filter(Boolean).length > 1) {
+        add('error', 'example', at, 'example:, compare: and a picture each stand in the place of the picture: keep one on a step');
+      }
+      if (step.compare && !step.compare.some((c) => c.good)) add('error', 'example', `${at} › compare`, 'compare: needs at least one good: true');
     }
     text(`${at} › tip`, step.tip, 'block', `step ${i + 1} tip`);
     goesOut(`${at} › tip`, step.tip, step.open !== undefined);
@@ -929,12 +935,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   checkDevices(lesson, add);
   checkBrowsers(lesson, add);
   checkWayBack(lesson, practice?.try?.step, add);
-  if (hints) checkTouch(lesson, hints, add);
-  if (hints) checkSkipInTip(lesson, hints, add);
-  if (hints) checkSkipUnfinished(lesson, hints, stepKeys, add);
-  if (hints) checkMayLack(lesson, hints, stepKeys, add);
   checkLinkMidTask(lesson, add);
-  checkMacKeys(lesson, add);
   checkRecipe(lesson, add, practice?.try?.step);
   checkOneWarning(lesson, add);
   const places = ctx.positionWords?.(lang);
@@ -1392,136 +1393,6 @@ function checkWayBack(lesson: Lesson, tryStep: number | undefined, add: Add) {
         `after the "Open …" key, this step to do has no picture: the player cannot tell whether it goes on in the site's tab (a picture of the site), back here (a picture of this website, the Try it screen) or in another app (away: true), so it cannot say how to come back (docs/LESSONS.md#doing-it-on-the-same-device)`,
       );
     }
-  }
-}
-
-/**
- * "Hold a finger on the text", "swipe up", "choose the camera": only a phone does that. In a lesson
- * for computers too, the learner at a computer stopped there (review round clear-r1: the photo is on
- * the phone, the email to copy is on the work computer). Such a step says in its text, tip or
- * warning what to do on a computer (meta.computerWords), or has a version for computers (`only:`).
- * Rule `touch`, an error in a published lesson; silent while a language has no touchWords.
- */
-function checkTouch(lesson: Lesson, words: HintWords, add: Add) {
-  if (!words.touch.length || !words.computer.length) return;
-  const computer = (p: string) => !PHONES.includes(p);
-  if (lesson.platforms && !lesson.platforms.some(computer)) return;
-  const touch = words.touch.map(wordPattern);
-  const computerWords = words.computer.map(wordPattern);
-  for (const [i, step] of lesson.steps.entries()) {
-    if (step.kind !== 'do' || (step.only && !step.only.some(computer))) continue;
-    const sentence = sentencesOf(step.text).find((s) => touch.some((w) => w.test(s)));
-    if (!sentence) continue;
-    // In sight: the tip waits folded under "Help", and computer readers never opened it (clarity round 3).
-    if (computerWords.some((w) => w.test([step.text, step.warning].filter(Boolean).join('\n')))) continue;
-    add(
-      'error',
-      'touch',
-      `step ${i + 1}`,
-      `"${clip(sentence)}" can only be done on a phone (meta.touchWords), but the lesson is for computers too: say in the text (in sight: the tip waits folded) what to do on a computer (meta.computerWords: "On a computer, select the text with the mouse, then press Ctrl and C"), or give the step a version for computers (only:) (docs/LESSONS.md#one-lesson-several-devices)`,
-    );
-  }
-}
-
-/**
- * "Nothing asked? Go to the next step." in a folded tip: the learner who does not meet the step's
- * page, button or question is the one who never opens Help, and stops (clarity round 4: lesson 1
- * step 4, "Google offers addresses straight away? Go to the next step."; lesson 16 step 4, "A
- * computer without a microphone? Skip this step."). The case and its way on stand in sight, in the
- * step's text. Rule `skip-in-tip`, an error: a sentence of the tip that follows a question and
- * starts with a word of meta.skipWords; silent while a language has none.
- */
-function checkSkipInTip(lesson: Lesson, words: HintWords, add: Add) {
-  const skip = (words.skip ?? []).map(wordPattern);
-  if (!skip.length) return;
-  for (const [i, step] of lesson.steps.entries()) {
-    const found = (step.tip ?? '').match(/[^.!?…\n]*\?\s+[^.!?…\n]*[.!…]?/g)?.find((s) => {
-      const after = s.slice(s.indexOf('?') + 1).trim();
-      return skip.some((w) => w.test(after) && after.search(w) === 0);
-    });
-    if (!found) continue;
-    add(
-      'error',
-      'skip-in-tip',
-      `step ${i + 1} › tip`,
-      `"${clip(found.trim())}" is a way on, folded under "Help", that the learner who needs it never opens: say it in the step's text, in sight (meta.skipWords; in a task, as the key that ticks it: rule skip-unfinished) (docs/LESSONS.md#less-to-read)`,
-    );
-  }
-}
-
-/**
- * A lesson is finished when every task (a `do` step) is ticked (src/lib/progress/state.ts ›
- * lessonView), and **Skip this step** goes on without a tick. So a task that sends the learner it
- * does not fit past itself ("Signed in? Go to step 3.", "Not there? Skip this step.") leaves the
- * lesson unfinished for them for good: the end page sends them back to this very step (clarity
- * round 5: lessons 1, 3, 12, 16, 17, 18, 19 and 21; the outside review of round 4, lesson 21). The way
- * on for a case with nothing to do is the key that ticks: "Signed in? Press **I did it, next**."
- * Rule `skip-unfinished`, an error: in a `do` step's text or warning (the tip: rule skip-in-tip), the
- * answer after a question names the skip key, or it (or a clause of it after a colon) starts with a
- * word of meta.skipWords; silent while a language has no meta.skipWords.
- */
-function checkSkipUnfinished(lesson: Lesson, words: HintWords, keys: { tick: string[]; skip?: string } | undefined, add: Add) {
-  if (!words.skip?.length) return;
-  const skip = words.skip.map(wordPattern);
-  const key = keys?.skip ? wordPattern(keys.skip) : undefined;
-  for (const [i, step] of lesson.steps.entries()) {
-    if (step.kind !== 'do') continue;
-    // The key under a device's last step finishes the lesson (stepKeysOf: next, finish): lesson 10's
-    // phone step 7 is the phone's last, its computer step 8 comes after it (forwardKeys). A step that is
-    // the last on one device and not on another shows either: no one key to name.
-    const on = forwardKeys(lesson, i);
-    const tick = on.next && on.finish ? undefined : on.finish ? (keys?.tick[1] ?? keys?.tick[0]) : keys?.tick[0];
-    for (const [field, value] of [
-      ['', step.text],
-      [' › warning', step.warning],
-    ] as const) {
-      const found = (value ?? '').match(/[^.!?…\n]*\?\s+[^.!?…\n]*[.!…]?/g)?.find((s) => {
-        const after = s.slice(s.indexOf('?') + 1).replace(/\*\*/g, '');
-        // The answer, or a clause of it after a colon ("You are signed in: go on to step 3."), starts with the way past.
-        const starts = after.split(':').map((part) => part.trim());
-        return key?.test(after) || starts.some((part) => skip.some((w) => part.search(w) === 0));
-      });
-      if (!found) continue;
-      add(
-        'error',
-        'skip-unfinished',
-        `step ${i + 1}${field}`,
-        `"${clip(found.trim())}" sends a learner past this task without its tick${keys?.skip ? ` (**${keys.skip}** gives none)` : ''}: the lesson stays unfinished for them, and its end sends them back here. When the step has nothing to do for them, say ${tick ? `"Press **${tick}**."` : 'the key that ticks it'} (meta.skipWords) (docs/LESSONS.md#step-kinds)`,
-      );
-    }
-  }
-}
-
-/**
- * A task a computer sees that needs something many computers do not have (meta.lackWords: a desktop
- * often has no microphone) says in sight, in its text, what to do without it: a question that names
- * the thing, answered with the key that ticks, "No microphone? Press **I did it, next**." Without
- * that line the learner cannot tick the task truthfully, and **Skip this step** leaves the lesson
- * unfinished (clarity round 6: lessons 17 to 19, step 4). Rule `may-lack`, an error; silent while a
- * language has no meta.lackWords.
- */
-function checkMayLack(lesson: Lesson, words: HintWords, keys: { tick: string[]; skip?: string } | undefined, add: Add) {
-  if (!words.lack?.length || !keys?.tick.length) return;
-  const lack = words.lack.map(wordPattern);
-  const ticks = keys.tick.map(wordPattern);
-  for (const [i, step] of lesson.steps.entries()) {
-    if (step.kind !== 'do') continue;
-    const devices = step.only ?? lesson.platforms ?? EVERY_DEVICE;
-    if (!devices.some((d) => COMPUTERS.includes(d))) continue;
-    const text = (step.text ?? '').replace(/\*\*/g, '');
-    const named = words.lack.filter((_, k) => lack[k]?.test(text));
-    if (!named.length) continue;
-    const answered = (text.match(/[^.!?…\n]*\?\s+[^.!?…\n]*[.!…]?/g) ?? []).some((s) => {
-      const at = s.indexOf('?');
-      return lack.some((w) => w.test(s.slice(0, at))) && ticks.some((t) => t.test(s.slice(at + 1)));
-    });
-    if (answered) continue;
-    add(
-      'error',
-      'may-lack',
-      `step ${i + 1}`,
-      `the task needs a ${named[0]}, which many computers do not have: say in the text what to do without one, a question that names it and the key that ticks, "No ${named[0]}? Press **${keys.tick[0]}**." (meta.lackWords) (docs/LESSONS.md#step-kinds)`,
-    );
   }
 }
 

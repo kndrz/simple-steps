@@ -18,6 +18,7 @@
 import ExternalLink from '@lucide/astro/icons/external-link';
 import WayBack from './WayBack.astro';
 import { addressPieces } from '../lib/address-breaks';
+import { renderInline } from '../lib/content';
 import { cookieWindow, makeT } from '../lib/i18n';
 import { type BackFamily, type OpenLink, openLabel } from '../lib/open-link';
 
@@ -36,10 +37,12 @@ interface Props {
   said?: string;
   /** "2" when a Copy key stands before it on the step: the order to press them in. */
   order?: number;
+  /** What to do there, the third numbered line. */
+  then?: string;
   /** On a Try it step: plain until the practice is finished, then amber (src/scripts/try-it.ts). */
   afterPractice?: boolean;
 }
-const { open, lang, labelLang, family, usual, first = false, afterPractice = false, said = '', order } = Astro.props;
+const { open, lang, labelLang, family, usual, first = false, afterPractice = false, said = '', order, then } = Astro.props;
 const t = makeT(lang);
 /** The window about cookies this site shows a stranger first (locales/<lang>.json › meta.cookieWindows): which key to press there, said once, here, so no lesson has to. */
 const cookies = cookieWindow(lang, open.url);
@@ -50,10 +53,12 @@ const cookieKey = cookies && !said.toLocaleLowerCase().includes(`**${cookies.key
  */
 const [lead, ...rest] = openLabel(t('open.button'), '\u0000').split('\u0000');
 const pieces = addressPieces(open.address);
+/** Numbered with a Copy key before it (1 Copy, 2 Open): the site's name is shorter than its address and reads as a name ("Open ChatGPT"). */
+const named = order && open.name ? t('open.named', { name: open.name }) : undefined;
 ---
 <div class="open-site" lang={labelLang} data-open-site>
   <a
-    class:list={['button', 'button-open', { 'button-secondary': !first || afterPractice }]}
+    class:list={['button', 'button-open', { 'button-secondary': !first || afterPractice || order === 2 }]}
     href={open.url}
     target="_blank"
     rel="noopener"
@@ -61,9 +66,11 @@ const pieces = addressPieces(open.address);
     data-open
     data-after-practice={afterPractice ? '' : undefined}
   >
-    {order && <span>{order}.</span>}<span>{rest.length ? [lead, pieces.map((piece, i) => (i ? [<wbr />, piece] : piece)), rest.join(open.address)] : lead}</span>
+    {order && <span class="open-n">{order}.</span>}<span>{named ?? (rest.length ? [lead, pieces.map((piece, i) => (i ? [<wbr />, piece] : piece)), rest.join(open.address)] : lead)}</span>
     <ExternalLink class="icon" />
   </a>
   {cookieKey && <p class="open-cookies">{t('open.cookies')} <strong>{cookieKey}</strong>.</p>}
+  {then && <p class="open-then"><span class="open-n">3.</span> <Fragment set:html={renderInline(then, lang, 'then')} /></p>}
+  {then && <span class="open-n open-n-back">4.</span>}
   <WayBack kind="tab" lang={lang} family={family} usual={usual} lead={first ? undefined : t('open.opens')} id="open-back" class="open-back" />
 </div>

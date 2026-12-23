@@ -18,12 +18,12 @@
 #   in"; a copied image can be pasted (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq).
 #   A computer may ask to log in: step 2 says so. The words of the plus menu and the cookie window are those of
 #   lesson 6 (read live 2026-12-19, signed out).
-# - The practice is this very page: its picture shows the key "I did it, next" (step 4). There is no Try it
+# - The practice is this very page: its picture shows the key "Continue" (step 4). There is no Try it
 #   screen: no picture of a screen shows pressing real buttons or AI's real answer (practice.yaml).
 # - Steps 2 to 5 show drawings of ChatGPT without words (media/shared/chatgpt/), step 1 drawings of the
 #   devices (media/shared/basics/screenshot-*.svg). Steps 2 and 3 have a phone's and a computer's own version.
 # Translating: write the names in bold as your language's phones and chatgpt.com show them (the sources above
-# have them); the key "I did it, next" is player.didItNext of your locales file.
+# have them); the key "Continue" is player.didItNext of your locales file.
 id: 28-ask-ai-screen
 status: published
 translatedFrom: {lang: lt, source: "1494774dbe3f", practice: "06a06563d56f"}
@@ -159,7 +159,7 @@ steps:
   - title: Press what it names
     kind: do
     text: |
-      In the ChatGPT tab, read the answer. It should name one button. In this lesson that is **I did it, next**: come back to this lesson's tab and press it.
+      In the ChatGPT tab, read the answer. It should name one button. In this lesson that is **Continue**: come back to this lesson's tab and press it.
 
       AI named a button you cannot see? Write to it: **I cannot see that button.** Then send a new picture.
     image:

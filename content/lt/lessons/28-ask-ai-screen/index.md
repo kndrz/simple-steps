@@ -19,7 +19,7 @@
 #   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq). Kompiuteryje gali paprašyti
 #   prisijungti – tai sako 2 žingsnis. Pliuso meniu žodžiai ir slapukų langas – kaip 6 pamokoje (skaityta
 #   gyvai 2026-12-19, neprisijungus).
-# - Praktika – pats šis puslapis: jo kopijoje matyti mygtukas „Padariau, toliau“ (4 žingsnis). „Išbandykite“
+# - Praktika – pats šis puslapis: jo kopijoje matyti mygtukas „Toliau“ (4 žingsnis). „Išbandykite“
 #   ekrano nėra: mygtukų spaudimo ir tikro DI atsakymo ekrano kopija neparodo (practice.yaml).
 # - 2–5 žingsnių paveikslėliai – „ChatGPT“ piešiniai be žodžių (media/shared/chatgpt/), 1 žingsnio – įrenginių
 #   piešiniai (media/shared/basics/screenshot-*.svg). 2 ir 3 žingsniai turi telefono ir kompiuterio versiją.
@@ -157,7 +157,7 @@ steps:
   - title: Paspauskite tai, ką įvardijo
     kind: do
     text: |
-      „ChatGPT“ skirtuke perskaitykite atsakymą. Jis turėtų įvardyti vieną mygtuką. Šioje pamokoje tai **Padariau, toliau**: grįžkite į šios pamokos skirtuką ir jį paspauskite.
+      „ChatGPT“ skirtuke perskaitykite atsakymą. Jis turėtų įvardyti vieną mygtuką. Šioje pamokoje tai **Toliau**: grįžkite į šios pamokos skirtuką ir jį paspauskite.
 
       DI įvardijo mygtuką, kurio nematote? Parašykite jam: **Tokio mygtuko nematau.** Tada nusiųskite naują kopiją.
     image:

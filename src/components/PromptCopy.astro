@@ -17,15 +17,17 @@ interface Props {
   textLang?: string;
   /** "1" when another key follows it on the step: the order to press them in. */
   order?: number;
+  /** Starts with the learner's device ("I use an Android phone."), said by src/scripts/prompt-copy.ts. */
+  device?: boolean;
 }
-const { text, lang, labelLang, textLang, order } = Astro.props;
+const { text, lang, labelLang, textLang, order, device = false } = Astro.props;
 const t = makeT(lang);
 ---
 <div class="prompt" data-prompt>
-  <p class="prompt-text" data-prompt-text lang={textLang}>{text}</p>
+  <p class="prompt-text" data-prompt-text lang={textLang}>{device && <span data-device-words data-android={t('prompt.device.android')} data-iphone={t('prompt.device.iphone')} data-computer={t('prompt.device.computer')} />}{text}</p>
   <button
     type="button"
-    class="button button-secondary prompt-copy"
+    class:list={['button prompt-copy', { 'button-secondary': !order }]}
     lang={labelLang}
     data-prompt-copy
     data-copied={t('prompt.copied')}
@@ -33,7 +35,7 @@ const t = makeT(lang);
     data-failed={t('prompt.failed')}
     hidden
   >
-    <Copy class="icon prompt-icon-copy" /><Check class="icon prompt-icon-done" />{order && <span>{order}.</span>}<span data-prompt-label>{t('prompt.copy')}</span>
+    <Copy class="icon prompt-icon-copy" /><Check class="icon prompt-icon-done" />{order && <span class="open-n">{order}.</span>}<span data-prompt-label>{t('prompt.copy')}</span>
   </button>
   <p class="prompt-status" role="status" lang={labelLang} data-prompt-status></p>
 </div>

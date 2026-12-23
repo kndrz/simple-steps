@@ -42,13 +42,12 @@ country:
 steps:
   - title: Pažiūrėkite, kaip DI atpažįsta sukčius
     kind: read
-    text: |
-      Atėjo keista žinutė. Joje nieko nespauskite. Parodykite ją DI ir paklauskite, ar tai sukčiai.
+    text: Štai ką DI pasakė apie keistą žinutę.
     example:
       app: ChatGPT
       got:
         from: Siuntų tarnyba
-        text: 'Jūsų siuntinys laukia. Sumokėkite 1,99 € šiandien, kitaip jis grįš: siuntos-lt.example'
+        text: 'Jūsų siuntinys laukia. Sumokėkite 1,99 € šiandien, kitaip jis bus grąžintas: siuntos-lt.example'
       turns:
         - me: Gavau šią žinutę. Ar tai sukčiai?
         - ai: |
@@ -63,30 +62,31 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nukopijuokite klausimą, atidarykite „ChatGPT“, įklijuokite ir išsiųskite.
+      Atsakymas bus ilgas. Svarbiausia – pirmas sakinys.
+    then: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Gavau šią žinutę. Ar tai sukčiai?
-      „Jūsų siuntinys laukia. Sumokėkite 1,99 € šiandien, kitaip jis grįš: siuntos-lt.example“
+      „Jūsų siuntinys laukia. Sumokėkite 1,99 € šiandien, kitaip jis bus grąžintas: siuntos-lt.example“
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
-  - title: Patikrinkite savo žinutę
+  - title: Dabar – jūsų žinutė
     kind: do
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Tą patį padarykite su savo žinute: nufotografuokite ekraną ir nuotrauką nusiųskite DI su šiuo klausimu. Skambutį tiesiog aprašykite.
-
-      Nieko įtartino negavote? Spauskite **Padariau, toliau**.
+      Raskite telefone keistą ar reklaminę žinutę ir padarykite jos ekrano nuotrauką.
     prompt: Ar tai sukčiai? Kas čia įtartina ir ką man daryti?
+    then: Ten spauskite **+**, **Nuotraukos**, pasirinkite nuotrauką, įklijuokite klausimą, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
-    tip: Nemokate nufotografuoti ekrano? Parodo pamoka „Įstrigote ekrane? Parodykite jį DI“.
+    tip: Nemokate padaryti ekrano nuotraukos? Parodo pamoka „Įstrigote ekrane? Parodykite jį DI“. Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
   - title: Prašo pinigų? Paskambinkite patys
     kind: read
     text: |
-      DI kartais suklysta. Prieš mokėdami paskambinkite bankui ar įmonei. Numerį imkite iš savo kortelės arba oficialios svetainės, ne iš žinutės.
+      DI kartais suklysta. Prieš mokėdami paskambinkite bankui ar įmonei. Numerį raskite ant savo kortelės arba oficialioje svetainėje, ne žinutėje.
 
       Jau sumokėjote ar pasakėte kodą? Iškart skambinkite bankui.
     image:

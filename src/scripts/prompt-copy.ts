@@ -5,8 +5,11 @@
  * selected and a line says to copy them by hand; without JavaScript the key stays hidden.
  */
 import { copyText } from './email-copy';
+import { familyOf } from './open-link';
 
-export function initPromptCopy(root: ParentNode = document) {
+export function initPromptCopy(root: ParentNode = document, userAgent = navigator.userAgent) {
+  const family = familyOf(userAgent);
+  for (const words of root.querySelectorAll<HTMLElement>('[data-device-words]')) words.textContent = `${words.dataset[family] ?? ''} `;
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-prompt-copy]')) {
     const box = button.closest<HTMLElement>('[data-prompt]');
     const words = box?.querySelector<HTMLElement>('[data-prompt-text]');
@@ -18,6 +21,17 @@ export function initPromptCopy(root: ParentNode = document) {
       const copied = await copyText((words.textContent ?? '').trim(), words);
       box.dataset.state = copied ? 'copied' : 'failed';
       if (copied) label.textContent = button.dataset.copied ?? '';
+      // The amber walks on (docs/DESIGN.md, "The marker"): 1 Copy, then 2 Open, then Next.
+      if (!button.classList.contains('button-secondary')) {
+        button.classList.add('button-secondary');
+        const open = root.querySelector<HTMLElement>('.player-say [data-open]');
+        const next = root.querySelector<HTMLElement>('.player-nav [data-open-first]');
+        if (open) open.classList.remove('button-secondary');
+        else if (next) {
+          next.classList.remove('button-secondary');
+          delete next.dataset.openFirst;
+        }
+      }
       status.textContent = '';
       setTimeout(() => {
         status.textContent = (copied ? button.dataset.say : button.dataset.failed) ?? '';

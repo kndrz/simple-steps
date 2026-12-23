@@ -88,7 +88,7 @@ steps:
 
       In the field (2), write **What is this page about? Answer in five sentences.** Press the arrow (3).
 
-      No AI button, or it asks to sign in or agree? Press **I did it, next**.
+      No AI button, or it asks to sign in or agree? Press **Continue**.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'The browser with an article and the AI panel. 1: the star button at the top right, circled. 2: the field at the bottom of the panel, with a question. 3: the round arrow button next to it, circled.'
@@ -182,7 +182,7 @@ steps:
 
       In Chrome, press the three dots (1), then **Settings** (2). Open **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5).
 
-      Not there? Nothing to switch off: press **I did it, next**.
+      Not there? Nothing to switch off: press **Continue**.
     image:
       src: media/shared/browser/ai-off-chrome.svg
       alt: 'Browser settings. 1: the three dots at the top right. 2: the line with a cog in their menu. 3: the line with a star on the left. 4: a line with an arrow ›. 5: the third switch of its page, still on.'

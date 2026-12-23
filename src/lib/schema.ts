@@ -297,17 +297,32 @@ const openField = z
  * a picture. `got:` is a message the learner received (who it is from, what it says), shown first
  * and quoted; `turns:` are the question and the answer, `me` or `ai`, in turn.
  */
-export const exampleSchema = z.strictObject({
-  /** The name over the chat ("ChatGPT"). */
-  app: z.string().min(1).max(30),
-  got: z.strictObject({ from: z.string().min(1).max(40), text: z.string().min(1).max(220) }).optional(),
-  /** Markdown in the words, as in a step's text: **bold**, short lists. */
-  turns: z
-    .array(z.union([z.strictObject({ me: z.string().min(1).max(260) }), z.strictObject({ ai: z.string().min(1).max(420) })]))
-    .min(1)
-    .max(4)
-    .refine((turns) => turns.every((turn, i) => 'ai' in turn === (i % 2 === 1)), 'the turns start with me: and alternate me:, ai:'),
-});
+export const exampleSchema = z
+  .strictObject({
+    /** The name over the chat ("ChatGPT"); needed with turns:. */
+    app: z.string().min(1).max(30).optional(),
+    /**
+     * A message or an ad somebody received. **Bold** words in it are drawn marked: the two or three
+     * spots that give it away.
+     */
+    got: z.strictObject({ from: z.string().min(1).max(40), text: z.string().min(1).max(300) }).optional(),
+    /** Markdown in the words, as in a step's text: **bold**, short lists. */
+    turns: z
+      .array(z.union([z.strictObject({ me: z.string().min(1).max(260) }), z.strictObject({ ai: z.string().min(1).max(420) })]))
+      .min(1)
+      .max(4)
+      .refine((turns) => turns.every((turn, i) => 'ai' in turn === (i % 2 === 1)), 'the turns start with me: and alternate me:, ai:')
+      .optional(),
+    /** A phone call, line by line: them: (the caller) and me: (the learner), in any order. */
+    call: z
+      .array(z.union([z.strictObject({ them: z.string().min(1).max(200) }), z.strictObject({ me: z.string().min(1).max(200) })]))
+      .min(1)
+      .max(6)
+      .optional(),
+  })
+  .refine((e) => e.got || e.turns || e.call, 'an example needs got:, turns: or call:')
+  .refine((e) => !e.turns || e.app, 'turns: need app: (the AI app\'s name over the chat)');
+
 export type Example = z.infer<typeof exampleSchema>;
 
 export const stepSchema = z.object({
@@ -321,10 +336,29 @@ export const stepSchema = z.object({
   /** A worked example, drawn as a chat with real words, in the place of a picture. */
   example: exampleSchema.optional(),
   /**
+   * Two or three things side by side, each with its one-line reason, in the place of a picture:
+   * passwords, search results, requests. good: true marks the right one(s).
+   */
+  compare: z
+    .array(z.strictObject({ text: z.string().min(1).max(160), why: z.string().min(1).max(160), good: z.boolean() }))
+    .min(2)
+    .max(3)
+    .optional(),
+  /**
+   * A box on the page to type or paste into, nothing saved: practising paste on a real field.
+   * The words are its label ("Paste here").
+   */
+  field: z.string().min(1).max(60).optional(),
+  /**
    * Words the learner sends to an AI app: a card with a "Copy" key under the step's text
    * (src/components/PromptCopy.astro). Plain text, copied exactly as it is shown.
    */
   prompt: z.string().min(1).max(400).optional(),
+  /**
+   * What to do in the tab the step's "Open …" key opens, in one line ("Paste it into the box and
+   * send it."): shown as the third numbered line, after 1 Copy and 2 Open.
+   */
+  then: z.string().min(1).max(140).optional(),
   image: image.optional(),
   video: video.optional(),
   tip: z.string().optional(),

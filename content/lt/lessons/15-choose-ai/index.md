@@ -141,7 +141,7 @@ steps:
     text: |
       Paspauskite **Atidaryti copilot.com** ir užduokite tą patį klausimą. Juosta apie slapukus? Paspauskite atmetimo mygtuką (**Reject**).
 
-      Matote „Sign into Copilot“? Nieko ten nespauskite: pasilikite „ChatGPT“ ir spauskite **Padariau, baigti**. Kitaip pasilikite tą, kurios atsakymą supratote iš karto.
+      Matote „Sign into Copilot“? Nieko ten nespauskite: pasilikite „ChatGPT“ ir spauskite **Baigti**. Kitaip pasilikite tą, kurios atsakymą supratote iš karto.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: Viršuje apibrėžtas tas pats klausimas, nuo jo rodyklės veda į du telefonus. Kiekviename – kitoks atsakymas. Nė vienas nepažymėtas – renkatės jūs.

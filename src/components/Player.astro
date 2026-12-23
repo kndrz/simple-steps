@@ -13,14 +13,15 @@ import BookOpen from '@lucide/astro/icons/book-open';
 import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
 import Base from '../layouts/Base.astro';
 import ComeBack from './ComeBack.astro';
+import CompareCards from './CompareCards.astro';
 import ExampleChat from './ExampleChat.astro';
+import PracticeField from './PracticeField.astro';
 import ExplainSimply from './ExplainSimply.astro';
 import HelpPanel from './HelpPanel.astro';
 import Note from './Note.astro';
 import OpenKey from './OpenKey.astro';
 import PromptCopy from './PromptCopy.astro';
 import StepMedia from './StepMedia.astro';
-import StepExtra from './StepExtra.astro';
 import Stones from './Stones.astro';
 import TryIt from './TryIt.astro';
 import ReopenLink from './ReopenLink.astro';
@@ -99,7 +100,6 @@ const figureFirst = shown && !practice;
  */
 const tick = hasTick(step);
 const last = after === undefined && !hasCheck;
-const forward = after === undefined ? t(hasCheck ? 'player.toTest' : 'player.finish') : t('player.next');
 /**
  * "Do it for real, then come back" (src/lib/come-back.ts): on the first step of the learner's steps
  * that sends them to another website or app, a card says to keep the lesson open and links to the
@@ -176,7 +176,7 @@ const extra: ('tabs' | 'tip')[] = [
     </a>
   </header>
 
-  <div class:list={['player', { 'has-media': shown || example || practice, 'has-try': practice }]}>
+  <div class:list={['player', { 'has-media': shown || example || step.compare || practice, 'has-try': practice }]}>
     <!-- The first screen on a phone: title, what to act on, then the text starts (docs/DESIGN.md). -->
     <div class="player-top">
       <div class="player-head">
@@ -193,7 +193,7 @@ const extra: ('tabs' | 'tip')[] = [
         {comeBack && !practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} />}
         {/* Which tab, under the title: read before the learner goes to the site's tab (both ways in full: the "Help" fold). */}
         {
-          wayBack?.site !== undefined && (
+          wayBack?.site !== undefined && !step.prompt && (
             <WayBack kind="site" short site={wayBack.site} reopen={wayBack.url} lang={lang} labelLang={labelLang} family={family} usual={usual} />
           )
         }
@@ -226,7 +226,8 @@ const extra: ('tabs' | 'tip')[] = [
       }
       {step.prompt && <PromptCopy text={f(step.prompt)} lang={lang} labelLang={labelLang} textLang={lesson.lang} order={open ? 1 : undefined} />}
       {/* On a Try it step the key waits as a plain one until the practice is finished, then turns amber. */}
-      {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first afterPractice={Boolean(practice)} said={`${step.text} ${step.warning ?? ''}`} order={step.prompt && !practice ? 2 : undefined} />}
+      {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first afterPractice={Boolean(practice)} said={`${step.text} ${step.warning ?? ''}`} order={step.prompt && !practice ? 2 : undefined} then={step.then && f(step.then)} />}
+      {step.field && <PracticeField label={f(step.field)} textLang={lesson.lang} id={`field-${n}`} />}
       {/* The step's one careful line right after its words, read with them: on a laptop it is on the first screen (look round 4: after "Explain it simply" it stood under Back / Next). */}
       {
         step.warning && (
@@ -259,6 +260,13 @@ const extra: ('tabs' | 'tip')[] = [
         </div>
       )
     }
+    {
+      step.compare && !practice && (
+        <div class="player-media">
+          <CompareCards items={step.compare.map((c) => ({ ...c, text: f(c.text), why: f(c.why) }))} contentLang={lesson.lang} source={src} lang={lang} />
+        </div>
+      )
+    }
 
     <div class="player-body">
       {/* Another app (the email app, a texted code): the way back from it right after the step's words, in sight (look round 5, the outside review of clarity round 4: folded, a learner in the mail app had no way back on view). */}
@@ -282,43 +290,6 @@ const extra: ('tabs' | 'tip')[] = [
         )
       }
       {step.explain && <ExplainSimply explain={step.explain} lesson={lesson} lang={lang} />}
-      {/* Everything else the step says, under one key that names it ("Help: tabs and tip"), closed until opened. */}
-      {
-        extra.length > 0 && (
-          <StepExtra lang={lang} labelLang={labelLang} parts={extra}>
-            {/* Both ways between the tabs, for the steps that go on in the site's tab. */}
-            {wayBack?.site !== undefined && <WayBack kind="site" site={wayBack.site} lang={lang} labelLang={labelLang} family={family} usual={usual} />}
-            {/* The way back on this device, drawn: opens over the step, the lesson's address stays. */}
-            {wayBackHow && <WayBackHow lang={lang} labelLang={labelLang} family={family} pictures={wayBackHow} />}
-            {
-              step.tip &&
-                versionsOf('tip').map((v) =>
-                  v.way ? (
-                    <div {...wayAttrs(v.way)}>
-                      <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>
-                        <p set:html={renderInline(v.step.tip ?? '', lesson.lang, src)} />
-                      </Note>
-                    </div>
-                  ) : (
-                    <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>
-                      <p set:html={renderInline(step.tip ?? '', lesson.lang, src)} />
-                    </Note>
-                  ),
-                )
-            }
-          </StepExtra>
-        )
-      }
-      {
-        /* The step has one way to say done, the main key ("I did it, next"): it ticks. This plain
-           link goes on without the tick. */
-        tick && (
-          <p class="tick-next" lang={labelLang}>
-            <a href={next} data-plain-next aria-describedby="skip-hint">{t('player.skip')}</a>
-            <span id="skip-hint" hidden>{t('player.skipHint')}</span>
-          </p>
-        )
-      }
     </div>
 
     <!-- Back and Next side by side in a bar no taller than 80px on a phone. When the words do not fit,
@@ -328,20 +299,48 @@ const extra: ('tabs' | 'tip')[] = [
         <ArrowLeft class="icon icon-dir" /><span class="key-label">{t('player.back')}</span>
       </a>
       <a
-        class:list={['button', { 'button-secondary': open }]}
+        class:list={['button', { 'button-secondary': open || step.prompt }]}
         href={next}
         rel="next"
         data-did-it-next={tick ? '' : undefined}
-        data-open-first={open ? '' : undefined}
+        data-open-first={open || step.prompt ? '' : undefined}
         data-squeeze-arrow="2"
       >
-        <span>{tick ? (last ? t('player.didItFinish') : t('player.didItNext')) : forward}</span>
+        <span>{last ? t('player.finish') : t('player.next')}</span>
         <ArrowRight class="icon icon-dir" />
       </a>
     </nav>
   </div>
 
-  <HelpPanel lang={lang} printHref={here('print')} ask={t('help.askText', { lesson: f(lesson.data.title), step: f(step.title) })} />
+  {/* "Stuck?": this step's own help first (the tip, the way between the tabs), then ask AI, then a person. */}
+  <HelpPanel lang={lang} printHref={here('print')} ask={t('help.askText', { lesson: f(lesson.data.title), step: f(step.title) })} stepHelp={extra.length > 0} labelLang={labelLang}>
+  {
+    extra.length > 0 && (
+      <Fragment>
+        {/* Both ways between the tabs, for the steps that go on in the site's tab. */}
+        {wayBack?.site !== undefined && <WayBack kind="site" site={wayBack.site} lang={lang} labelLang={labelLang} family={family} usual={usual} />}
+        {/* The way back on this device, drawn: opens over the step, the lesson's address stays. */}
+        {wayBackHow && <WayBackHow lang={lang} labelLang={labelLang} family={family} pictures={wayBackHow} />}
+        {
+          step.tip &&
+            versionsOf('tip').map((v) =>
+              v.way ? (
+                <div {...wayAttrs(v.way)}>
+                  <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>
+                    <p set:html={renderInline(v.step.tip ?? '', lesson.lang, src)} />
+                  </Note>
+                </div>
+              ) : (
+                <Note kind="tip" label={t('player.tip')} labelLang={labelLang}>
+                  <p set:html={renderInline(step.tip ?? '', lesson.lang, src)} />
+                </Note>
+              ),
+            )
+        }
+      </Fragment>
+    )
+  }
+  </HelpPanel>
   {step.image && <ZoomDialog lang={lang} />}
 </Base>
 <script>

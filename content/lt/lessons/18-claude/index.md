@@ -87,7 +87,7 @@ steps:
     kind: do
     away: notice
     text: |
-      Vietoj šio puslapio – laukelis klausimui? Spauskite **Padariau, toliau**.
+      Vietoj šio puslapio – laukelis klausimui? Spauskite **Toliau**.
 
       Įrašykite el. paštą (1), paspauskite **Continue with email** (2). Atverkite el. paštą ir laiške paspauskite nuorodą. Nuoroda rodo kodą? Įrašykite jį „Claude“ skirtuke.
 
@@ -118,7 +118,7 @@ steps:
     text: |
       Lietuviškai balsu „Claude“ dar nekalba: kalbėkite angliškai. Laukelyje paspauskite mygtuką su garso bangomis ir kalbėkite. Baigti naršyklėje – **Stop**.
 
-      Pirmą kartą naršyklė arba telefonas paklaus apie mikrofoną: leiskite. Nekalbate angliškai ar nėra mikrofono? Spauskite **Padariau, toliau**.
+      Pirmą kartą naršyklė arba telefonas paklaus apie mikrofoną: leiskite. Nekalbate angliškai ar nėra mikrofono? Spauskite **Toliau**.
     image:
       src: media/shared/claude/voice.svg
       alt: „Claude“ puslapis. Teksto laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su garso bangomis.
@@ -128,7 +128,7 @@ steps:
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliuso ženklą (**+**) (1), tada failų pridėjimą (**Add files or photos**) (2). Pasirinkite nuotrauką. Įrenginyje nuotraukų nėra? Spauskite **Padariau, toliau**.
+      Paspauskite pliuso ženklą (**+**) (1), tada failų pridėjimą (**Add files or photos**) (2). Pasirinkite nuotrauką. Įrenginyje nuotraukų nėra? Spauskite **Toliau**.
 
       Parašykite klausimą ir paspauskite mygtuką su rodykle. Pavyzdžiui:
 

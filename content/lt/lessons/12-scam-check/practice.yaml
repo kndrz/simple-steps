@@ -18,11 +18,9 @@ check:
         why: Ne kiekviena žinutė – apgavystė. Ši nieko iš jūsų neprašo.
   - question: DI sako, kad laiškas „iš banko“ atrodo tikras. Laiške prašoma prisijungti per nuorodą. Ką darote?
     answers:
-      - text: Nuorodos nespaudžiu ir paskambinu bankui numeriu iš kortelės.
+      - text: Nuorodos nespaudžiu ir skambinu bankui kortelėje nurodytu numeriu.
         right: true
         why: DI gali suklysti. Bankas pasakys, ar laišką tikrai siuntė.
       - text: Spaudžiu nuorodą. DI sakė, kad laiškas tikras.
         why: DI nemato, kas iš tikrųjų išsiuntė laišką. Pasitikrinkite banke.
 
-# „Pabandykite patys“: tokia pati užduotis su kitu pavyzdžiu, be žingsnių.
-own: Susiraskite telefone vieną seną reklaminę žinutę ir paklauskite DI, ar ji tikra.

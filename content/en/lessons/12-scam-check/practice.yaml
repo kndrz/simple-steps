@@ -24,5 +24,3 @@ check:
       - text: I press the link. AI said the email is real.
         why: AI cannot see who really sent the email. Check with the bank.
 
-# "Try it on your own": the same kind of task with another example, without the steps.
-own: Find one old advertising message on your phone and ask AI whether it is real.

@@ -209,8 +209,8 @@ describe('rule open', () => {
     ]);
   });
 
-  it('the key on a step to do only, with its name in the text', () => {
-    expect(open(lesson({ open: 'https://gmail.com', text: 'Press the key.' }))[0]?.message).toContain('**Open gmail.com**');
+  it('the key on a step to do only; it stands under the words, so they need not name it', () => {
+    expect(open(lesson({ open: 'https://gmail.com', text: 'Press the key.' }))).toEqual([]);
     expect(
       open(lesson({ open: 'https://gmail.com', kind: 'read' }))
         .map((i) => i.message)
@@ -241,9 +241,8 @@ describe('rule open beyond the steps: every text a learner reads', () => {
     expect(open(lesson(plainStep, { ...keyed, short: [...keyed.short.slice(0, 2), 'Then press the address bar.'] }))).toEqual([]);
   });
 
-  it("the short version's key is named in it, and is a whole website", () => {
-    const found = open(lesson(plainStep, { open: 'https://chatgpt.com', short: ['An AI app.', 'Ask in plain words.', 'Delete chats.'] }));
-    expect(found.map((i) => i.message).join()).toContain('**Open chatgpt.com**');
+  it("the short version's key is a whole website (its words need not name it)", () => {
+    expect(open(lesson(plainStep, { open: 'https://chatgpt.com', short: ['An AI app.', 'Ask in plain words.', 'Delete chats.'] }))).toEqual([]);
     expect(() => lesson(plainStep, { open: 'chatgpt.com' })).toThrow(/https:\/\//);
   });
 

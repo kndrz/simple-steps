@@ -101,7 +101,7 @@ steps:
     text: |
       Ištrinkite DI žodžius prieš žinutę ir po jos („Štai…“). Pabaigoje parašykite savo vardą. Ar taip pasakytumėte patys?
 
-      Jei taip – siųskite. Dar nesiųsite? Spauskite **Padariau, baigti**.
+      Jei taip – siųskite. Dar nesiųsite? Spauskite **Baigti**.
     image:
       src: media/shared/phone/send.svg
       alt: 'Žinučių programėlė telefone, apačioje laukelyje – jūsų tekstas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas šalia laukelio.'

@@ -29,7 +29,6 @@ import BookOpen from '@lucide/astro/icons/book-open';
 import Check from '@lucide/astro/icons/check';
 import Clock from '@lucide/astro/icons/clock';
 import Footprints from '@lucide/astro/icons/footprints';
-import ListChecks from '@lucide/astro/icons/list-checks';
 import Printer from '@lucide/astro/icons/printer';
 import RotateCcw from '@lucide/astro/icons/rotate-ccw';
 import Base from '../layouts/Base.astro';
@@ -154,17 +153,6 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
           {t('progress.print')}
         </a>
       </p>
-      {
-        questions.length > 0 && (
-          <p class="check-link">
-            <a class="button button-secondary" href={localeHref(lang, 'lessons', lesson.slug, 'check')} data-check-link>
-              <ListChecks class="icon" />
-              {t('check.open')}
-            </a>
-            <span class="small">{t('check.count', { n: questions.length })}</span>
-          </p>
-        )
-      }
       <ul class="link-list">
         <li>
           <a class="icon-link" href={localeHref(lang, 'lessons')}><BookOpen class="icon" />{t('player.backToLessons')}</a>

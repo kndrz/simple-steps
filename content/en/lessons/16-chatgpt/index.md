@@ -103,7 +103,7 @@ steps:
     kind: do
     away: notice
     text: |
-      Signed in, or no account wanted? Press **I did it, next**.
+      Signed in, or no account wanted? Press **Continue**.
 
       Android, iPhone: press **Log in**, also for a new account. Computer: **Sign up for free** (1), or **Log in** if you have an account.
 
@@ -131,7 +131,7 @@ steps:
     text: |
       Press the microphone (1) and say your question. Then press the square (2), not the blue arrow: your words appear in the text field. Check them and send.
 
-      The first time, allow the use of the microphone. No microphone? Press **I did it, next**.
+      The first time, allow the use of the microphone. No microphone? Press **Continue**.
     image:
       src: media/shared/chatgpt/voice.svg
       alt: Two ChatGPT pages. Left, 1 marks the microphone in the text field. Right, a wavy line fills the field as you speak; 2 marks the round button with a square, not the blue arrow beside it.
@@ -143,7 +143,7 @@ steps:
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus (**+**) (1), then **Photos** (2). On an iPhone: **Photo Library** (3). On a computer: **Add photos** (4). Pick the photo. No photo on this device? Press **I did it, next**.
+      Press the plus (**+**) (1), then **Photos** (2). On an iPhone: **Photo Library** (3). On a computer: **Add photos** (4). Pick the photo. No photo on this device? Press **Continue**.
 
       Write your question and send it. For example:
 
@@ -167,9 +167,9 @@ steps:
   - title: Use a temporary chat for private matters
     kind: do
     text: |
-      No account? It is not there: press **I did it, next**.
+      No account? It is not there: press **Continue**.
 
-      On a phone, open the side menu: two lines at the top left. Press the pencil (1), then the dashed speech bubble (2). Not there? Press the text field, then the bubble. Still not there? Press **I did it, next**.
+      On a phone, open the side menu: two lines at the top left. Press the pencil (1), then the dashed speech bubble (2). Not there? Press the text field, then the bubble. Still not there? Press **Continue**.
 
       Ask when the screen says **Temporary chat**.
     image:
@@ -192,7 +192,7 @@ steps:
   - title: Delete chats you no longer need
     kind: do
     text: |
-      No account? Press **I did it, finish**. Phone: open the side menu (two lines, top left). Computer: point the mouse at the chat.
+      No account? Press **Finish**. Phone: open the side menu (two lines, top left). Computer: point the mouse at the chat.
 
       Press the three dots (1), **Delete** (2). No dots on a phone? Hold your finger on the chat's name. Then **Delete chat**: it cannot be undone.
     image:

@@ -91,7 +91,7 @@ steps:
     kind: do
     away: notice
     text: |
-      A chat box, not this page? Press **I did it, next**.
+      A chat box, not this page? Press **Continue**.
 
       Type your email (1), press **Continue with email** (2). Open your email and press the link in Claude's message. The link shows a code? Type it in the Claude tab.
 
@@ -122,7 +122,7 @@ steps:
     text: |
       In the text field, press the button with sound waves and speak. Claude answers aloud. To stop in the browser, press **Stop**.
 
-      The first time, your browser or phone asks to use the microphone. Allow it. No microphone? Press **I did it, next**.
+      The first time, your browser or phone asks to use the microphone. Allow it. No microphone? Press **Continue**.
     image:
       src: media/shared/claude/voice.svg
       alt: The Claude page. In the lower right corner of the text field, the button with sound waves is circled.
@@ -132,7 +132,7 @@ steps:
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus sign (**+**) (1), then **Add files or photos** (2). Pick the photo. No photo on this device? Press **I did it, next**.
+      Press the plus sign (**+**) (1), then **Add files or photos** (2). Pick the photo. No photo on this device? Press **Continue**.
 
       Write your question and press the button with the arrow. For example:
 

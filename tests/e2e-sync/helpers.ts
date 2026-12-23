@@ -88,11 +88,10 @@ export async function tasksOf(page: Page, lesson: string, count = 2): Promise<nu
   return found;
 }
 
-/** Tick (or take away) the "I did it" of a step, as a learner does. */
-export async function tick(page: Page, path: string, done = true) {
+/** Tick a step as a learner does: its "Continue" key saves the tick and goes on (redesign 2026-12-23: no untick). */
+export async function tick(page: Page, path: string) {
   await page.goto(path);
-  const box = page.getByRole('checkbox', { name: t('player.didIt') });
-  await box.setChecked(done);
+  await Promise.all([page.waitForURL((u) => !u.pathname.endsWith(path)), page.locator('[data-did-it-next]').click()]);
 }
 
 /**

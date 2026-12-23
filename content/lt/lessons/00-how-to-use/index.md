@@ -5,99 +5,19 @@ order: 0
 reviewed: 2026-12-20
 group: internet
 title: Kaip veikia ši svetainė
-summary: „Toliau“, „Atgal“, didesnis paveikslėlis ir ką daryti įstrigus. Po šios pamokos žinosite, kaip veikia visa svetainė.
-minutes: 5
+summary: Kaip grįžti į pamoką iš kitos svetainės ir kur rasti pagalbą įstrigus.
+minutes: 3
 recipe: app-tour
 level: start
 teaches: [this-website]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
-  - Viename ekrane – vienas žingsnis. **Toliau** veda pirmyn, **Atgal** – vienu žingsniu atgal.
-  - Paveikslėlis per mažas? Paspauskite jį – atsivers per visą ekraną.
-  - Įstrigote? Viršuje paspauskite **Įstrigote?** – galėsite nusiųsti žingsnį kam nors arba atsispausdinti pamoką.
+  - Mygtukas **Atidaryti …** atveria svetainę naujame skirtuke, o pamoka lieka atverta.
+  - 'Grįžti: paspauskite skirtukų mygtuką, tada šios pamokos skirtuką.'
+  - 'Įstrigote? Viršuje paspauskite **Įstrigote?**: ten – paaiškinimas, paruoštas klausimas DI ir kaip paprašyti žmogaus.'
   - Svetainė prisimena, kur sustojote. Paskyros nereikia.
-  - Čia nieko nesugadinsite. Spauskite drąsiai.
-explain:
-  image: media/shared/explain/stepping-stones.svg
-  alt: Žmogus stovi ant akmens upelyje. Du akmenys už jo pažymėti žaliomis varnelėmis. Akmuo po žmogumi – geltonas. Priekyje – dar vienas akmuo ir kitas krantas.
-  lines:
-    - Pamoka – tarsi akmenų takas per upelį.
-    - Po vieną akmenį. Pirmyn – kai būsite pasiruošę, atgal – bet kada.
-    - Niekas nematuoja laiko ir niekas nelaukia už nugaros.
     - Išeisite pusiaukelėje – grįžę rasite savo akmenį pažymėtą.
 steps:
-  - title: Viename ekrane – vienas žingsnis
-    kind: read
-    text: |
-      Kiekvienoje pamokoje yra keli trumpi žingsniai. Viename ekrane – vienas žingsnis. Viršuje matote žingsnio numerį ir skrituliukus (1), po jais – žingsnio pavadinimą (2). Apačioje – mygtukus, kuriais einate toliau ar atgal (3).
-
-      Eikite savo tempu. Čia niekas neskaičiuoja laiko.
-    image:
-      src: media/lt/00-how-to-use/1.webp
-      alt: 'Pamokos ekrano nuotrauka. Pažymėta: 1 – žingsnio numeris ir skrituliukai, 2 – žingsnio pavadinimas, 3 – mygtukai „Atgal“ ir „Toliau“ apačioje.'
-    tip: Šioje svetainėje nieko nesugadinsite. Bet kada galite grįžti atgal.
-  - title: Mygtukai „Toliau“ ir „Atgal“
-    kind: read
-    text: |
-      Ekrano apačioje visada yra du dideli mygtukai.
-
-      Paspauskite **Toliau**, kai norite eiti prie kito žingsnio. Paspauskite **Atgal**, jei norite dar kartą perskaityti ankstesnį žingsnį.
-    image:
-      src: media/lt/00-how-to-use/2.webp
-      alt: Pamokos ekrano nuotrauka. Rodyklė rodo į geltoną mygtuką „Toliau“ ekrano apačioje. Šalia jo apibrėžtas mygtukas „Atgal“.
-  - title: Pažymėkite „Padariau“
-    kind: do
-    text: |
-      Kai atliksite žingsnį, paspauskite langelį **Padariau**: jame atsiras varnelė. Pabandykite dabar: paspauskite langelį po šiuo tekstu.
-
-      Apačioje **Padariau, toliau** pažymi žingsnį ir veda toliau: užtenka jo vieno. **Praleisti šį žingsnį** veda toliau be varnelės.
-    image:
-      src: media/lt/00-how-to-use/3.webp
-      alt: Pamokos ekrano nuotrauka. Rodyklė rodo į langelį „Padariau“. Jis dar tuščias.
-      marked: [Padariau]
-    tip: Skrituliukai viršuje rodo kiekvieną žingsnį. Žalias su varnele – padaryta. Pilkas – praleista ar perskaityta. Tuščias – dar nematyta.
-  - title: Padidinkite paveikslėlį
-    kind: do
-    text: |
-      Jei paveikslėlis per mažas, paspauskite jį arba juostą **Padidinti paveikslėlį** po juo. Jis atsivers per visą ekraną.
-
-      Mygtukai **Didesnis** ir **Mažesnis** keičia jo dydį. Kai norėsite grįžti, paspauskite **Užverti paveikslėlį**.
-    image:
-      src: media/lt/00-how-to-use/4.webp
-      alt: Pamokos ekrano nuotrauka. Rodyklė rodo į juostą „Padidinti paveikslėlį“ po paveikslėliu.
-      marked: [Padidinti paveikslėlį]
-      unmarked: {Didesnis: later, Mažesnis: later, Užverti paveikslėlį: later}
-  - title: Kaip žiūrėti vaizdo įrašą
-    kind: do
-    text: |
-      Kai kuriuose žingsniuose yra trumpas vaizdo įrašas. Paspauskite mygtuką **Paleisti**.
-
-      Apačioje rodomi subtitrai. Jei norite pažiūrėti iš naujo, paspauskite rodyklę ratu – **Parodyti dar kartą**.
-    video:
-      mp4: media/lt/00-how-to-use/5.mp4
-      webm: media/lt/00-how-to-use/5.webm
-      captions: media/lt/00-how-to-use/5.vtt
-      poster: media/lt/00-how-to-use/5-poster.webp
-  - title: Jei įstrigote
-    kind: read
-    text: |
-      Ekrano viršuje yra mygtukas **Įstrigote?**
-
-      Paspaudę jį galėsite nusiųsti žingsnį žmogui, kuris gali padėti, arba atsispausdinti visą pamoką.
-    image:
-      src: media/lt/00-how-to-use/6.webp
-      alt: Pamokos ekrano nuotrauka. Rodyklė rodo į mygtuką „Įstrigote?“ ekrano viršuje, dešinėje.
-    tip: Klausti – normalu. Taip mokosi visi.
-  - title: Jūsų pažanga išsaugoma
-    kind: read
-    text: |
-      Šiame telefone ar kompiuteryje svetainė prisimena, kuriuos žingsnius jau matėte. Jums nieko nereikia daryti.
-
-      Kitą kartą pradžios puslapyje paspauskite **Tęsti nuo ten, kur sustojote**.
-    image:
-      src: media/lt/00-how-to-use/7.webp
-      alt: Pradžios puslapio nuotrauka. Rodyklė rodo į geltoną mygtuką „Tęsti nuo ten, kur sustojote“. Po juo parašyta, kurioje pamokoje ir žingsnyje sustojote.
-    tip: Kitame telefone ar kompiuteryje svetainė šių žingsnių nežinos.
   - title: Pereikite tarp pamokos ir svetainės
     kind: do
     only: [android]
@@ -167,5 +87,14 @@ steps:
       src: media/shared/how-to-use/new-tab-computer.svg
       alt: 'Du naršyklės langai. 1: svetainė naujame skirtuke, apibrėžtas pamokos skirtukas šalia jo. Rodyklė veda į antrą langą: vėl matoma pamoka. 2: apibrėžtas svetainės skirtukas šalia jos.'
     tip: Tokį mygtuką rasite daugelyje pamokų. Užduotį darote kitoje programoje, ne naršyklėje? Paspauskite naršyklės ženkliuką ekrano apačioje („Mac“ kompiuteryje – juostoje „Dock“).
+  - title: Įstrigote? Paspauskite „Įstrigote?“
+    kind: read
+    text: |
+      Ekrano viršuje visada yra mygtukas **Įstrigote?**
+
+      Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir kaip nusiųsti žingsnį žmogui. Pabandykite: paspauskite jį dabar.
+    image:
+      src: media/lt/00-how-to-use/6.webp
+      alt: Pamokos ekrano nuotrauka. Rodyklė rodo į mygtuką „Įstrigote?“ ekrano viršuje, dešinėje.
 ---
 Ši pamoka trumpa. Visos kitos pamokos veikia taip pat.
