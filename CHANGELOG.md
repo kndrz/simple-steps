@@ -36,6 +36,11 @@ forks should read **Changed** and **Removed** before pulling).
   **vertėjas** where the step searches **Google vertėjas**; it now types that), and one whose tasks
   press the parts in another order than the step's text names them. A web address stays exempt:
   the practice types **chatgpt.com**, the step's key says **Open chatgpt.com**.
+- **Try it skips no press of its step, the first and the last ones too.** `lessons:check` now
+  also fails a practice that leaves out a part its step's picture marks (`marked:`), wherever it
+  stands (lesson 17 without **Turn off**, lesson 10 without **Copy** passed before), and one with a
+  page of the screen that no task and not the end shows (the press that leads there is gone: lesson
+  19 without "press your name" passed before). Every practice already passes.
 - **Try it skips no press of its step.** `lessons:check` now also fails a practice that starts on a
   page its step presses its way into (lesson 19 started on the menu behind your name, the step says
   "Press your name, then **Settings**"), or leaves out a row the step names in bold between two
