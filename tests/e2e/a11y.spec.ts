@@ -78,6 +78,16 @@ const mainScreens = [
 ];
 
 async function axe(page: Page) {
+  // Let opening motion end first: a sheet still sliding up (`sheet-up`) can put its text over the
+  // dimmed page for an instant, and axe then reads a contrast nobody sees (a flaky help-sheet run).
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => Number.isFinite(Number(a.effect?.getComputedTiming().endTime)))
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  );
   const result = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
     .analyze();
