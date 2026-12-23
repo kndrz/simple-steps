@@ -176,12 +176,12 @@ steps:
     text: |
       On a computer, point the mouse at the chat, then press its three dots, **More** (1), then **Delete** (2).
 
-      On a phone, open the menu at the top left, then the chat. At the top, press the three dots (3), then **Delete** (4). Asked again? **Delete** once more.
+      On a phone, open the menu at the top left, then the chat. At the top, press the three dots (3), then **Delete** (4). Asked again? **Delete** once more. It cannot be undone.
     image:
       src: media/shared/gemini/delete.svg
       alt: 'Left, a computer: 1 is the three dots next to a chat in Gemini''s side panel, 2 the line with a bin in its menu. Right, a phone with a chat open: 3 is the three dots at the top, 4 the line with a bin.'
       marked: [More, Delete]
-    tip: 'In the phone app: press and hold the chat, then **Delete**. All chats at once: open **Gemini History**, press **Delete** above the list, then **All time**. A deleted chat cannot be brought back. Chats that people have already read are kept for up to three years, even after you delete them.'
+    tip: 'In the phone app: press and hold the chat, then **Delete**. All chats at once: open **Gemini History**, press **Delete** above the list, then **All time**. Chats that people have already read are kept for up to three years, even after you delete them.'
 ---
 Gemini is one of several AI apps. This lesson takes you from opening it to deleting your chats.
 

@@ -143,7 +143,7 @@ steps:
     text: |
       Telefone pirmiausia atverkite meniu viršuje kairėje. Šoninio meniu apačioje paspauskite savo vardą (1), tada nustatymus (**Settings**) (2) ir privatumą (**Privacy**) (3).
 
-      Išjunkite DI mokymo jungiklį (**Help improve our AI models**) (4).
+      Išjunkite DI mokymo jungiklį (**Help improve our AI models**) (4). Jau išjungtas? Palikite.
     image:
       src: media/shared/claude/settings.svg
       alt: „Claude“ nustatymai. 1 – jūsų vardas šoninio meniu apačioje. 2 – eilutė su krumpliaračiu mažame meniu. 3 – skyrius su skydo ženklu. 4 – pirmasis jungiklis, dar įjungtas, apibrėžtas.
@@ -176,13 +176,13 @@ steps:
     text: |
       Telefone pirmiausia atverkite šoninį meniu: mygtuką viršuje kairėje.
 
-      Šalia pokalbio paspauskite tris taškus (**⋮**) (1), tada ištrynimą (**Delete**) (2) ir dar kartą **Delete**. Kompiuteryje taškai atsiranda, kai pelė yra ant pokalbio.
+      Šalia pokalbio paspauskite tris taškus (**⋮**) (1), tada ištrynimą (**Delete**) (2) ir dar kartą **Delete**. Kompiuteryje taškai atsiranda, kai pelė yra ant pokalbio. Atkurti nebus galima.
     image:
       src: media/shared/claude/delete.svg
       alt: „Claude“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 – apibrėžti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.
       marked: [⋮, Delete]
     tip: |
-      „Claude“ programėlėje: „iPhone“ telefone paspauskite ir palaikykite pokalbį, tada **Delete**. „Android“ telefone atidarykite pokalbį, viršuje dešinėje paspauskite **⋮**, tada **Delete**. Ištrinto pokalbio susigrąžinti negalima. „Anthropic“ jį iš savo sistemų ištrina per 30 dienų.
+      „Claude“ programėlėje: „iPhone“ telefone paspauskite ir palaikykite pokalbį, tada **Delete**. „Android“ telefone atidarykite pokalbį, viršuje dešinėje paspauskite **⋮**, tada **Delete**. „Anthropic“ jį iš savo sistemų ištrina per 30 dienų.
 
       Keli iš karto, kompiuteryje: atsidarykite [claude.ai/recents](https://claude.ai/recents). Šalia pokalbio paspauskite **⋮**, tada **Select**, **Select all** ir **Delete**.
 ---
