@@ -3,6 +3,7 @@ names:
   this-website: Find your way around this website
   type-text: Type into a box and fix a mistake
   take-photo: Take a photo, check it and send it
+  text-size: Make the words on your phone bigger
   web-search: Search the internet and skip the ads
   buy-ticket: Buy a ticket online
   email-address: Have an email address of your own
@@ -19,6 +20,8 @@ names:
   ai-privacy-settings: Decide what an AI app keeps about you
   ai-second-opinion: Check a strange message with AI
   ai-photo: Show AI a photo and ask about it
+  screenshot: Take a picture of your screen
+  ask-ai-screen: Show AI your screen and ask what to press
   ai-explain: Ask AI to explain a text in plain words
   ai-draft: Write a message or a letter with AI
   ai-agent: Know what an AI agent is and when to let it act

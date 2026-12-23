@@ -22,6 +22,20 @@ forks should read **Changed** and **Removed** before pulling).
   `try:` blocks (or delete them: the steps work without), then run `npm run i18n:status`.
   `lessons:check` now warns about a lesson without a Try it whose step one could take is done in
   another app (`away: true`), as these two were: practise it on a look-alike or say why none fits.
+- **Lesson 27: make the words on your phone bigger.** A first-steps lesson for Android and iPhone,
+  about three minutes: open Settings, find the text size (Android: the search in Settings, because
+  phone makers name the menus differently; iPhone: two lines), drag the slider, and back to the
+  left when it is too big. Try it on the settings look-alike first. New skill `text-size`, four
+  wordless drawings (`public/media/shared/basics/`). Forks: translate the lesson and the skill's
+  name (`content/<lang>/skills.yaml`); write the names in bold as your language's phones show them
+  (the sources are in the lesson's first lines).
+- **Lesson 28: stuck on a screen? Show it to AI.** Take a picture of the screen (a step per
+  device: Android, iPhone, Windows, Mac), add it to a question on chatgpt.com, ask "Tell me one step
+  at a time: what do I press?", press the one button it names, and send a new picture when stuck
+  again. The learner practises on the lesson's own page. New skills `screenshot` and
+  `ask-ai-screen`, five wordless drawings (`shared/basics/screenshot-*.svg`,
+  `shared/chatgpt/paste-picture.svg`). Forks: translate the lesson and the two skill names, then
+  run `npm run i18n:status`.
 - **Try it, lessons 23 and 24: "sent" no longer says Ana got it.** The note under every practice
   says nothing leaves the page, so the reply now says "In a real chat, Ana would see your answer
   now" (a unit test reads every reply in en and lt).
@@ -1124,6 +1138,9 @@ forks should read **Changed** and **Removed** before pulling).
   migration `1766600000_twin_ticks` does the same for saved ticks. A unit test asks for such a row
   whenever a task gets another device's version after it. Forks that kept their own lessons 9-11,
   23 or 25 delete those rows (and the migration's lines) before their first deploy.
+- **`lessons:check` counts a how-to's steps as a learner walks them.** A lesson with steps per
+  device (`only:`) was told "more than 8 do steps: make it two lessons" for the steps of all its
+  devices together. The recipe hints now count the device with the most steps.
 - **A finished lesson stays finished after a look at another device's page.** Lesson 10 finished
   on a computer, then the phone's last task only opened: My progress and the card said 6 of 7.
   Without a device in the address, a device whose tasks are all ticked now wins the guess.

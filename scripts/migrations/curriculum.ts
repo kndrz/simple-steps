@@ -112,6 +112,15 @@ export const UPSTREAM: Record<string, Tags> = {
     teaches: ['buy-ticket'],
     uses: ['web-search', 'email-address', 'ask-ai'],
   },
+  '27-bigger-text': { level: 'start', group: 'device', teaches: ['text-size'], platforms: ['android', 'iphone'] },
+  '28-ask-ai-screen': {
+    level: 'confident',
+    group: 'ai',
+    'ai-stage': 'ask',
+    teaches: ['screenshot', 'ask-ai-screen'],
+    uses: ['ask-ai'],
+    platforms: ['android', 'iphone', 'windows', 'mac'],
+  },
 };
 
 /** The old three levels → the new four (a fork's own lessons). */

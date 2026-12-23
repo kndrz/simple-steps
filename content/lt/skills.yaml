@@ -3,6 +3,7 @@ names:
   this-website: Susigaudyti šioje svetainėje
   type-text: Rašyti laukelyje ir ištaisyti klaidą
   take-photo: Nufotografuoti, patikrinti ir nusiųsti nuotrauką
+  text-size: Pasididinti raides telefone
   web-search: Ieškoti internete ir praleisti reklamas
   buy-ticket: Nusipirkti bilietą internetu
   email-address: Turėti savo el. pašto adresą
@@ -19,6 +20,8 @@ names:
   ai-privacy-settings: Nuspręsti, ką DI programėlė apie jus saugo
   ai-second-opinion: Pasitikrinti įtartiną žinutę su DI
   ai-photo: Parodyti DI nuotrauką ir apie ją paklausti
+  screenshot: Padaryti ekrano kopiją
+  ask-ai-screen: Parodyti DI savo ekraną ir paklausti, ką spausti
   ai-explain: Paprašyti DI paaiškinti tekstą paprastais žodžiais
   ai-draft: Parašyti žinutę ar laišką su DI
   ai-agent: Žinoti, kas yra DI agentas ir kada leisti jam veikti

@@ -5,6 +5,7 @@ skills:
   - this-website
   - type-text
   - take-photo
+  - text-size
   - web-search
   - buy-ticket
   - email-address
@@ -21,6 +22,8 @@ skills:
   - ai-privacy-settings
   - ai-second-opinion
   - ai-photo
+  - screenshot
+  - ask-ai-screen
   - ai-explain
   - ai-draft
   - ai-agent

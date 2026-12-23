@@ -319,6 +319,12 @@ describe('lesson checks', () => {
       'warning recipe: recipe: how-to: most steps of a how-to are do steps: 3 of 7 here (is it recipe understand or stay-safe?)',
     ]);
     expect(hints('how-to', 'do do do do do do do do do')[0]).toContain('9 do steps: a how-to of more than 8 is two tasks');
+    // Steps per device (only:) count as a learner walks them: nine in the file, five on each device.
+    const perDevice = steps('do do do do do do do do do').map((s, i) => (i < 8 ? { ...s, only: [i % 2 ? 'iphone' : 'android'] } : s));
+    expect(hints('how-to', '', { steps: perDevice, platforms: ['android', 'iphone'] })).toEqual([]);
+    // The device with the most steps decides: nine on an iPhone are too many, whatever Android has.
+    const onePhone = steps('do do do do do do do do do do do do').map((s, i) => ({ ...s, only: [i < 9 ? 'iphone' : 'android'] }));
+    expect(hints('how-to', '', { steps: onePhone, platforms: ['android', 'iphone'] })[0]).toContain('9 do steps: a how-to of more than 8');
     expect(hints('stay-safe', 'do spot spot')[0]).toContain('first shows the danger');
     expect(hints('understand', 'read do do', { explain })[0]).toContain('most steps of an understand lesson are read steps: 1 of 3');
     expect(hints('understand', 'read read read')[0]).toContain('add explain:');

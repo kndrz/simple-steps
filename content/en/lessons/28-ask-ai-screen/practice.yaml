@@ -1,0 +1,37 @@
+# "Check yourself" for lesson 28 (docs/LESSONS.md, "Try it and Check yourself").
+# There is no Try it screen: the practice is the lesson's own page (step 1 is done here, away: none), and
+# no existing screen shows pressing real buttons or AI's real answer.
+# Translating: translate the words; keep the order of the answers, right: and the picture files.
+check:
+  - question: You are buying a ticket on a website and no longer know what to press. What do you send AI?
+    answers:
+      - text: A picture of this screen and the question what to press.
+        right: true
+        why: AI sees the same screen as you, so it can name the exact button.
+      - text: Only the question “How do I buy a ticket?”
+        why: Without seeing your screen, AI answers in general. With the picture it names the button.
+      - text: The name of the website and your password.
+        why: AI has no need for your password. A picture of the screen and a question are enough.
+  - question: AI tells you to press a button that is not on your screen. What do you do?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
+    answers:
+      - text: Write that you cannot see that button, and send a new picture of the screen.
+        right: true
+        why: AI gets it wrong now and then. The new picture shows it what is really on the screen.
+      - text: Press the other buttons one by one until one fits.
+        why: That can take you somewhere else. It is quicker to tell AI the button is missing and show the screen.
+      - text: Keep looking. If AI wrote it, the button must be there.
+        why: AI can name a button that is not there. Tell it so and send a new picture.
+  - question: The screen you are stuck on shows your bank card number. What do you do?
+    answers:
+      - text: Do not send this screen. Describe the question to AI in words.
+        right: true
+        why: AI has no need for your card number. It is enough to write what you see and what you want.
+      - text: Send a picture of the screen as always.
+        why: Your card number and your password stay with you. This time, describe the screen in words.
+      - text: Send AI the card number in a separate message.
+        why: AI has no need for your card number, in a picture or in a message.
+
+own: Next time a website or an app leaves you stuck, take a picture of that screen. Ask AI what to press.
