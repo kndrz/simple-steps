@@ -1,0 +1,37 @@
+# 28 pamokos „Pasitikrinkite“ (docs/LESSONS.md, „Try it and Check yourself“).
+# „Išbandykite“ ekrano nėra: praktika – pats pamokos puslapis (1 žingsnis daromas čia, away: none), o
+# mygtukų spaudimo ir tikro DI atsakymo joks esamas ekranas neparodo.
+# Verčiant: verskite žodžius; atsakymų tvarką, right: ir paveikslėlių failus palikite.
+check:
+  - question: Perkate bilietą svetainėje ir nebežinote, ką spausti toliau. Ką nusiunčiate DI?
+    answers:
+      - text: Šio ekrano kopiją ir klausimą, ką spausti.
+        right: true
+        why: DI mato tą patį ekraną kaip jūs, todėl gali įvardyti tikslų mygtuką.
+      - text: Tik klausimą „Kaip nusipirkti bilietą?“.
+        why: Nematydamas jūsų ekrano, DI atsako bendrai. Su ekrano kopija jis įvardija mygtuką.
+      - text: Svetainės pavadinimą ir savo slaptažodį.
+        why: Slaptažodžio DI nereikia. Jam užtenka ekrano kopijos ir klausimo.
+  - question: DI parašė paspausti mygtuką, kurio jūsų ekrane nėra. Ką darote?
+    image:
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
+    answers:
+      - text: Parašote, kad tokio mygtuko nematote, ir nusiunčiate naują ekrano kopiją.
+        right: true
+        why: DI kartais suklysta. Naujoje kopijoje jis mato, kas ekrane yra iš tikrųjų.
+      - text: Spaudžiate kitus mygtukus iš eilės, kol kuris nors tiks.
+        why: Taip galite nueiti ne ten. Greičiau pasakyti DI, kad mygtuko nėra, ir parodyti ekraną.
+      - text: Ieškote toliau. Jei DI taip parašė, mygtukas tikrai yra.
+        why: DI gali įvardyti mygtuką, kurio nėra. Pasakykite jam tai ir nusiųskite naują kopiją.
+  - question: Ekrane, kuriame įstrigote, matyti jūsų banko kortelės numeris. Ką darote?
+    answers:
+      - text: Šio ekrano nesiunčiate. Klausimą DI aprašote žodžiais.
+        right: true
+        why: Kortelės numerio DI nereikia. Užtenka parašyti, ką matote ir ko norite.
+      - text: Siunčiate ekrano kopiją kaip visada.
+        why: Kortelės numeris ir slaptažodis lieka pas jus. Šį kartą aprašykite ekraną žodžiais.
+      - text: Kortelės numerį DI nusiunčiate atskira žinute.
+        why: Kortelės numerio DI nereikia nei kopijoje, nei žinutėje.
+
+own: Kai kitą kartą įstrigsite svetainėje ar programėlėje, padarykite to ekrano kopiją. Paklauskite DI, ką spausti.

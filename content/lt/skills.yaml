@@ -19,6 +19,8 @@ names:
   ai-privacy-settings: Nuspręsti, ką DI programėlė apie jus saugo
   ai-second-opinion: Pasitikrinti įtartiną žinutę su DI
   ai-photo: Parodyti DI nuotrauką ir apie ją paklausti
+  screenshot: Padaryti ekrano kopiją
+  ask-ai-screen: Parodyti DI savo ekraną ir paklausti, ką spausti
   ai-explain: Paprašyti DI paaiškinti tekstą paprastais žodžiais
   ai-draft: Parašyti žinutę ar laišką su DI
   ai-agent: Žinoti, kas yra DI agentas ir kada leisti jam veikti

@@ -23,6 +23,13 @@ forks should read **Changed** and **Removed** before pulling).
   wordless drawings (`public/media/shared/basics/`). Forks: translate the lesson and the skill's
   name (`content/<lang>/skills.yaml`); write the names in bold as your language's phones show them
   (the sources are in the lesson's first lines).
+- **Lesson 28: stuck on a screen? Show it to AI.** Take a picture of the screen (a step per
+  device: Android, iPhone, Windows, Mac), add it to a question on chatgpt.com, ask "Tell me one step
+  at a time: what do I press?", press the one button it names, and send a new picture when stuck
+  again. The learner practises on the lesson's own page. New skills `screenshot` and
+  `ask-ai-screen`, five wordless drawings (`shared/basics/screenshot-*.svg`,
+  `shared/chatgpt/paste-picture.svg`). Forks: translate the lesson and the two skill names, then
+  run `npm run i18n:status`.
 - **Try it, lessons 23 and 24: "sent" no longer says Ana got it.** The note under every practice
   says nothing leaves the page, so the reply now says "In a real chat, Ana would see your answer
   now" (a unit test reads every reply in en and lt).
