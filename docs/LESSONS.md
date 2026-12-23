@@ -218,7 +218,7 @@ Every new or rewritten lesson follows one shape; lesson 12 is the model to copy.
      (passwords, search results, requests).
    One of `example:`, `compare:` or a picture per step.
 2. **Do** the same, with the Do block, the same on every Do step:
-   `prompt:` (box + **1. Copy**), `open:` (**2. Open „ChatGPT“**, named by `{name:}`), `then:` (3. what
+   `prompt:` (box + **1. Copy**), `open:` (**2. Open „ChatGPT“**, named by `{name:}`), `there:` (3. what
    to do there, in one line: "Hold a finger in the box, press **Paste**, then the arrow."), and the
    player adds 4. the way back and the cookie line. The step's text is at most one short line.
    For practising paste on the page itself, `field:` puts a real box to paste into.

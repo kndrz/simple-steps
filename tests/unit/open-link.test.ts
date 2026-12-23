@@ -242,7 +242,9 @@ describe('rule open beyond the steps: every text a learner reads', () => {
   });
 
   it("the short version's key is a whole website (its words need not name it)", () => {
-    expect(open(lesson(plainStep, { open: 'https://chatgpt.com', short: ['An AI app.', 'Ask in plain words.', 'Delete chats.'] }))).toEqual([]);
+    expect(open(lesson(plainStep, { open: 'https://chatgpt.com', short: ['An AI app.', 'Ask in plain words.', 'Delete chats.'] }))).toEqual(
+      [],
+    );
     expect(() => lesson(plainStep, { open: 'chatgpt.com' })).toThrow(/https:\/\//);
   });
 

@@ -90,7 +90,7 @@ const steps = list.flatMap((n) => {
           {step.image?.credit && <p class="figure-credit">{f(step.image.credit)}</p>}
           <div class="measure" set:html={renderMarkdown(step.text, lesson.lang, src)} />
           {step.prompt && <blockquote class="measure print-prompt" lang={lesson.lang}>{f(step.prompt)}</blockquote>}
-          {step.then && <p class="measure" set:html={renderInline(f(step.then), lesson.lang, src)} />}
+          {step.there && <p class="measure" set:html={renderInline(f(step.there), lesson.lang, src)} />}
           {step.explain && (
             <div class="explain-print">
               <ExplainBlock explain={step.explain} lesson={lesson} lang={lang} level={3} />

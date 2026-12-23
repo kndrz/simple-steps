@@ -5,18 +5,8 @@
  */
 import { goesAway, ownTabName, unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
 import { SITE_SCREENS } from './links.ts';
-import { COMPUTERS, EVERY_DEVICE, forwardKeys, PHONES } from './progress/devices.ts';
-import {
-  BROWSER_WAYS,
-  type BackWay,
-  type BrowserWay,
-  backFamily,
-  hostOf,
-  openLabel,
-  openLink,
-  openProblems,
-  stepForWay,
-} from './open-link.ts';
+import { forwardKeys, PHONES } from './progress/devices.ts';
+import { BROWSER_WAYS, type BackWay, type BrowserWay, backFamily, openLabel, openLink, openProblems, stepForWay } from './open-link.ts';
 import { aboutOtherApps, checkPicture, verdictMarks } from './picture-checks.ts';
 import { type Practice, type Task, taskStates, traps, variantTry } from './practice.ts';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
@@ -834,8 +824,10 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
     if (own) {
       text(`${at} › prompt`, step.prompt);
       text(`${at} › example › got`, step.example?.got?.text);
-      for (const [n, turn] of (step.example?.turns ?? []).entries()) text(`${at} › example, turn ${n + 1}`, 'me' in turn ? turn.me : turn.ai, 'block');
-      for (const [n, line] of (step.example?.call ?? []).entries()) text(`${at} › example, call line ${n + 1}`, 'me' in line ? line.me : line.them);
+      for (const [n, turn] of (step.example?.turns ?? []).entries())
+        text(`${at} › example, turn ${n + 1}`, 'me' in turn ? turn.me : turn.ai, 'block');
+      for (const [n, line] of (step.example?.call ?? []).entries())
+        text(`${at} › example, call line ${n + 1}`, 'me' in line ? line.me : line.them);
       for (const [n, c] of (step.compare ?? []).entries()) {
         text(`${at} › compare ${n + 1}`, c.text);
         text(`${at} › compare ${n + 1} › why`, c.why);
@@ -844,7 +836,8 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
       if ([step.example, step.compare, step.image || step.video].filter(Boolean).length > 1) {
         add('error', 'example', at, 'example:, compare: and a picture each stand in the place of the picture: keep one on a step');
       }
-      if (step.compare && !step.compare.some((c) => c.good)) add('error', 'example', `${at} › compare`, 'compare: needs at least one good: true');
+      if (step.compare && !step.compare.some((c) => c.good))
+        add('error', 'example', `${at} › compare`, 'compare: needs at least one good: true');
     }
     text(`${at} › tip`, step.tip, 'block', `step ${i + 1} tip`);
     goesOut(`${at} › tip`, step.tip, step.open !== undefined);
@@ -1142,7 +1135,7 @@ function checkKind(step: Step, s: { at: string; tryHere: boolean; drawing: strin
  * and the picture's numbers run 1, 2, 3 with none left out.
  */
 function checkNumbers(step: Step, at: string, src: string, numbers: number[], add: Add) {
-  const { pointed, listed } = numberRefs([step.text, step.tip, step.warning].filter(Boolean).join('\n'));
+  const { pointed, listed } = numberRefs([step.text, step.there, step.tip, step.warning].filter(Boolean).join('\n'));
   const say = (ns: number[]) => ns.map((n) => `(${n})`).join(', ');
   const unsaid = numbers.filter((n) => !pointed.includes(n) && !listed.includes(n));
   if (unsaid.length) {

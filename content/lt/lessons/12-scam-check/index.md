@@ -63,7 +63,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Pradžioje DI pasakys, ar tai sukčiai, ir kodėl.
-    then: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Gavau šią žinutę. Ar tai sukčiai?
       „Jūsų siuntinys laukia. Sumokėkite 1,99 € šiandien, kitaip jis bus grąžintas: siuntos-lt.example“
@@ -78,7 +78,7 @@ steps:
     text: |
       Raskite keistą žinutę ir padarykite jos ekrano nuotrauką. Kodų ir slaptažodžių nesiųskite.
     prompt: Ar tai sukčiai? Kas čia įtartina ir ką man daryti?
-    then: Ten spauskite **+**, **Nuotraukos**, pasirinkite nuotrauką, įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotrauką, įklijuokite klausimą, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'

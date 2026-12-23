@@ -284,7 +284,9 @@ export function initFit() {
   const player = document.querySelector<HTMLElement>('.player');
   // The Open key or the come-back card's keys under the title, moved to wait under the keys.
   const headWaits = () =>
-    blocks.some((block) => block.matches(':is(.player-head, .player-say) :is(.come-back-keys, [data-open])') && block.style.marginTop !== '');
+    blocks.some(
+      (block) => block.matches(':is(.player-head, .player-say) :is(.come-back-keys, [data-open])') && block.style.marginTop !== '',
+    );
   const fitAll = () => {
     fitPicture();
     clearLinks();

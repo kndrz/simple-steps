@@ -39,7 +39,6 @@ import { localeFiles } from '../../src/lib/i18n';
 import { practiceSchema } from '../../src/lib/practice';
 import { lessonSchema, type Lesson } from '../../src/lib/schema';
 import { splitFrontMatter } from '../../scripts/lib/lessons';
-import { stepKeysOf } from '../../src/lib/picture-checks';
 
 const files: Record<string, string> = {
   'media/en/01-x/1.webp': '',

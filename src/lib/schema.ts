@@ -321,7 +321,7 @@ export const exampleSchema = z
       .optional(),
   })
   .refine((e) => e.got || e.turns || e.call, 'an example needs got:, turns: or call:')
-  .refine((e) => !e.turns || e.app, 'turns: need app: (the AI app\'s name over the chat)');
+  .refine((e) => !e.turns || e.app, "turns: need app: (the AI app's name over the chat)");
 
 export type Example = z.infer<typeof exampleSchema>;
 
@@ -358,7 +358,7 @@ export const stepSchema = z.object({
    * What to do in the tab the step's "Open …" key opens, in one line ("Paste it into the box and
    * send it."): shown as the third numbered line, after 1 Copy and 2 Open.
    */
-  then: z.string().min(1).max(140).optional(),
+  there: z.string().min(1).max(140).optional(),
   image: image.optional(),
   video: video.optional(),
   tip: z.string().optional(),
