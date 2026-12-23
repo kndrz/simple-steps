@@ -135,7 +135,7 @@ steps:
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
-  - title: Paklauskite to paties „Copilot“ ir palyginkite
+  - title: Paklauskite „Copilot“ to paties ir palyginkite
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |

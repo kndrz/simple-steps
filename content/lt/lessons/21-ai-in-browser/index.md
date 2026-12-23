@@ -169,7 +169,7 @@ steps:
     text: |
       Naršyklėje „Edge“ viršuje dešinėje paspauskite tris taškus (1), tada nustatymus su krumpliaračiu (2). Atidarykite skyrių su **Copilot** (3). Jame pirmasis – konteksto užuominų jungiklis (4).
 
-      Jį išjungsite kitame žingsnyje.
+      Jį išjungsite kitame žingsnyje. Grįžti į pamoką: paspauskite jos skirtuką lango viršuje.
     image:
       src: media/shared/browser/ai-off-edge.svg
       alt: 'Naršyklės nustatymų puslapis. 1 – trys taškai viršuje dešinėje. 2 – jų meniu eilutė su krumpliaračiu. 3 – kairiojo meniu eilutė su kalbos debesėliu. 4 – pirmasis jungiklis dešinėje, dar įjungtas.'

@@ -2,7 +2,7 @@
 id: 03-passwords
 status: published
 unverified: "steps 5 and 7 follow Google's help pages (answers 185839 and 41078, read 2026-12-22), not a signed-in screen. Still to see, signed in: the 2-Step Verification line of the security page (the help page now says Turn on 2-Step Verification) and the Change Password button of the password page"
-translatedFrom: {lang: lt, source: "4b751d46a242", practice: "1abc194bb72c"}
+translatedFrom: {lang: lt, source: "8675145fdb33", practice: "7d1d8a8e8a5f"}
 order: 3
 group: safe
 reviewed: 2026-12-20
@@ -97,9 +97,9 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      Gmail? Press **Open myaccount.google.com**, then **Sign in** if it is there. Another email? Press **I did it, next**.
+      Gmail? Press **Open myaccount.google.com**, then **Sign in** if it is there. Another email? Switch it on in its settings, under security.
 
-      Press **2-Step Verification** (1) and do what Google asks. Forgot the password? Its window has a link to reset it.
+      Press **2-Step Verification** (1) and do what Google asks. Already on? Press **I did it, next**.
     image:
       src: media/shared/safety/two-step-page.svg
       alt: 'A computer and a phone at myaccount.google.com, its security page: a menu on the left on the computer, tabs on the phone. On both, 1 marks the first line of the card about how you sign in.'
@@ -115,7 +115,7 @@ steps:
     tip: |
       From then on, signing in from another phone or computer also needs a code from your phone. Start with your email, then your other important accounts.
 
-      You can switch 2-Step Verification off again on its page.
+      You can switch 2-Step Verification off again on its page. Forgot the password? The sign-in page has a link to reset it.
 
       Another email service? In its settings, in the part about security, it may be called “2-step verification” or “two-factor authentication”.
     warning: Only you type the code. Never tell it to anyone.
@@ -135,14 +135,15 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      Short, used elsewhere, or known to someone? Change it. Fine, or not Gmail? Press **I did it, finish**.
+      Short, used elsewhere, or known to someone? Change it. Fine? Press **I did it, finish**.
 
       Gmail: press **Open myaccount.google.com** and sign in with your old password. Type the new one twice, then **Change Password**.
+
+      Another email? Change it in its settings, under security.
     image:
       src: media/shared/safety/password-page.svg
       alt: 'A computer and a phone at myaccount.google.com, its password page: two fields for the new password, and under them the button, circled on both.'
       marked: [Change Password]
-    tip: To sign in, use your current password. Another email service? Change the password in its settings, in the part about security.
-    warning: Someone knows your bank password or code? Call your bank.
+    tip: To sign in, use your current password. Someone knows your bank password or code? Call your bank.
 ---
 After this lesson you will have two strong passwords and know where to keep them.

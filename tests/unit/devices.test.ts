@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodeProgress, encodeProgress } from '../../src/lib/progress/card';
 import {
+  COMPUTERS,
   deviceFor,
   deviceForNext,
   deviceSteps,
@@ -20,6 +21,7 @@ import {
   sharedStart,
   stepOn,
   parseVariants,
+  PHONES,
   variantsOf,
   viewFor,
   viewHref,
@@ -264,6 +266,12 @@ describe('a lesson for every device: it asks on its first step that differs', ()
     expect(forEveryDevice([...PLATFORMS])).toBe(true);
     expect(forEveryDevice(['android', 'iphone'])).toBe(false);
     expect(forEveryDevice(undefined)).toBe(false);
+  });
+
+  it('phones and computers split the list, each device once (lessons:check and the "Show me how" panel use them)', () => {
+    expect([...PHONES, ...COMPUTERS].sort()).toEqual([...EVERY_DEVICE].sort());
+    expect(PHONES.filter((d) => COMPUTERS.includes(d))).toEqual([]);
+    expect([...COMPUTERS]).toEqual(['windows', 'mac', 'chromebook']);
   });
 
   it('the steps every device has at the start play without a device; a lesson for some devices asks first', () => {

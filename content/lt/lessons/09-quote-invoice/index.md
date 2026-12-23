@@ -23,11 +23,12 @@ platforms: [android, iphone, windows, mac, chromebook]
 # Pictures of the AI app (steps 1, 2, 4, 5) are drawings of ChatGPT on a computer (public/media/shared/chatgpt/).
 # Real screenshots are an option: capture/manual/09-quote-invoice.md.
 short:
-  - 'Savais žodžiais parašykite DI, koks darbas: ką darysite, kokios medžiagos, kiek valandų, kokia kaina.'
+  - 'Žemiau paspauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**. Tada savais žodžiais parašykite DI, koks darbas: ką darysite, kokios medžiagos, kiek valandų, kokia kaina.'
   - 'Paprašykite: „Parašyk trumpą ir aiškų kainos pasiūlymą klientui.“'
   - Kiekvieną skaičių patikrinkite patys. DI nežino jūsų kainų ir gali suklysti sudėdamas.
   - Tekstą nukopijuokite į el. laišką ar žinutę ir siųskite savo vardu.
   - Sąskaitoje faktūroje yra privalomų dalykų. DI parašo žodžius, o ko joje būtinai reikia – klauskite buhalterio arba VMI.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/clean-copy.svg
   alt: Dirbtuvėse žmogus padėjo ant stalo lapelį su pakeverzotais užrašais. Pagalbininkas grąžina švarų lapą. Trys jo eilutės pažymėtos žalia varnele, viena – raudonu kryžiuku.

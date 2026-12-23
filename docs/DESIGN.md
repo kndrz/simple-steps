@@ -341,7 +341,9 @@ word next to them is the name.
   stops. The tabs always work. The learner reads
   a step here and does it on the site, so every step that goes on in the opened tab has one
   short line under its title, left-ruled, the first thing after it, with the site's name: "**Do this
-  step in the Google tab.** Tab gone? Open Google again" (`wayBack.site.short`). Both ways in full
+  step in the Google tab.** Tab gone? Open Google again" (`wayBack.site.short`). On a phone it says
+  the key to that tab too, in a few words: "Press ⧉ and choose it." (`wayBack.site.go.<device>`;
+  outside review of clarity round 6: only "Help" said it); a computer's tabs are in sight. Both ways in full
   wait in the step's "Help" fold: "**Switch to the Google tab:** press ⧉ and choose it. Come back
   the same way: choose this lesson." (on the Open key's own step "**Back to this lesson:** …"
   stays in sight under the key: 2026-12-17 real-user feedback). The

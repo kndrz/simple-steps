@@ -99,9 +99,9 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      „Gmail“? Spauskite **Atidaryti myaccount.google.com**, tada **Prisijunkite**, jei yra. Kitas paštas? Spauskite **Padariau, toliau**.
+      „Gmail“? Spauskite **Atidaryti myaccount.google.com**, tada **Prisijunkite**, jei yra. Kitas paštas? Įjunkite jo saugos nustatymuose.
 
-      Spauskite **Patvirtinimas dviem veiksmais** (1) ir vykdykite „Google“ nurodymus. Pamiršote slaptažodį? Jo lange yra nuoroda atkurti.
+      Spauskite **Patvirtinimas dviem veiksmais** (1) ir vykdykite „Google“ nurodymus. Jau įjungta? Spauskite **Padariau, toliau**.
     image:
       src: media/shared/safety/two-step-page.svg
       alt: 'Kompiuteris ir telefonas, juose myaccount.google.com saugos puslapis: kompiuteryje meniu kairėje, telefone viršuje skirtukai. Abiejuose 1 žymi apibrėžtą pirmąją kortelės apie prisijungimą eilutę.'
@@ -117,7 +117,7 @@ steps:
     tip: |
       Po to, jungiantis iš kito telefono ar kompiuterio, reikės ir kodo iš jūsų telefono. Pradėkite nuo el. pašto, paskui įjunkite ir kitoms svarbioms paskyroms.
 
-      Puslapyje „Patvirtinimas dviem veiksmais“ šį patvirtinimą galima ir išjungti.
+      Puslapyje „Patvirtinimas dviem veiksmais“ šį patvirtinimą galima ir išjungti. Pamiršote slaptažodį? Prisijungimo lange yra nuoroda jį atkurti.
 
       Kitas el. paštas? Jo nustatymuose, skyriuje apie saugą, tai gali vadintis „patvirtinimas dviem veiksmais“ arba „dviejų veiksnių autentifikavimas“.
     warning: Kodą įrašote tik patys – niekam jo nesakykite.
@@ -137,14 +137,15 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      Trumpas, kartojasi ar jį kas nors žino? Keiskite. Geras ar paštas ne „Gmail“? Spauskite **Padariau, baigti**.
+      Trumpas, naudojamas ir kitur ar jį kas nors žino? Keiskite. Geras? Spauskite **Padariau, baigti**.
 
       „Gmail“: spauskite **Atidaryti myaccount.google.com**, prisijunkite senu slaptažodžiu. Naują įveskite dukart, tada **Keisti slaptažodį**.
+
+      Kitas paštas? Keiskite jo nustatymuose, skyriuje apie saugą.
     image:
       src: media/shared/safety/password-page.svg
       alt: 'Kompiuteris ir telefonas, juose myaccount.google.com slaptažodžio puslapis: du laukeliai naujam slaptažodžiui, po jais abiejuose apibrėžtas mygtukas.'
       marked: [Keisti slaptažodį]
-    tip: Prisijungdami įveskite dabartinį slaptažodį. Kitas el. paštas? Slaptažodį pakeisite jo nustatymuose, skyriuje apie saugą.
-    warning: Banko slaptažodį ar kodą kas nors žino? Skambinkite bankui.
+    tip: Prisijungdami įveskite dabartinį slaptažodį. Banko slaptažodį ar kodą kas nors žino? Skambinkite bankui.
 ---
 Po šios pamokos turėsite du stiprius slaptažodžius ir žinosite, kur juos laikyti.

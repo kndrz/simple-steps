@@ -120,7 +120,7 @@ steps:
     text: |
       Prisijungę ar paskyros nenorite? Spauskite **Padariau, toliau**.
 
-      Paspauskite **Registruotis nemokamai** (1) arba, turint paskyrą, **Prisijungti**. Telefone – tik **Prisijungti**: tinka ir naujai paskyrai.
+      Telefone – **Prisijungti**: tinka ir naujai paskyrai. Kompiuteryje – **Registruotis nemokamai** (1) arba, turint paskyrą, **Prisijungti**.
 
       Lange (2) rinkitės „Google“ ar „Apple“ ar įrašykite el. paštą ir spauskite **Tęsti** (3). Įrašykite kodą iš laiško.
     image:
@@ -184,7 +184,7 @@ steps:
     text: |
       Be paskyros jo nėra: spauskite **Padariau, toliau**.
 
-      Telefone atverkite šoninį meniu: du brūkšniai viršuje kairėje. Paspauskite pieštuką (1), tada punktyrinį debesėlį (2). Nėra? Paspauskite teksto laukelį, tada debesėlį.
+      Telefone atverkite šoninį meniu: du brūkšniai kairėje. Paspauskite pieštuką (1), tada punktyrinį debesėlį (2). Nėra? Paspauskite teksto laukelį, tada debesėlį. Vis tiek nėra? Spauskite **Padariau, toliau**.
 
       Klauskite, kai parašyta **Laikinas pokalbis**.
     image:
@@ -209,7 +209,7 @@ steps:
     text: |
       Be paskyros spauskite **Padariau, baigti**. Telefone atverkite šoninį meniu (du brūkšniai kairėje). Kompiuteryje užveskite pelę ant pokalbio.
 
-      Trys taškai (1), **Ištrinti** (2). Taškų nėra? Laikykite pirštą ant pokalbio. Failus pasilikti? Nuimkite jų varnelę. Tada **Ištrinti pokalbį**: atkurti nebus galima.
+      Trys taškai (1), **Ištrinti** (2). Taškų nėra? Laikykite pirštą ant pokalbio. Tada **Ištrinti pokalbį**: atkurti nebus galima.
     image:
       src: media/shared/chatgpt/delete.svg
       alt: „ChatGPT“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 – apibrėžti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.

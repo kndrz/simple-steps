@@ -144,7 +144,7 @@ steps:
     text: |
       Nieko neprašo? Spauskite **Padariau, toliau**. Įveskite telefono numerį, spauskite **Kitas**. SMS kodą (1) įrašykite į laukelį (2), spauskite **Kitas**.
 
-      QR kodas kompiuteryje (3)? Nukreipkite į jį kamerą. Šiame telefone? Rinkitės SMS, o jo nėra – kompiuterį. Siūlo išsiųsti SMS? Išsiųskite.
+      QR kodas kompiuteryje (3)? Nukreipkite į jį kamerą. Jis telefone? Rinkitės SMS arba kurkite kompiuteriu. Siūlo išsiųsti SMS? Išsiųskite.
     image:
       src: media/shared/email/phone-code.svg
       alt: 'Du būdai. SMS žinutė su 6 skaitmenų kodu (1), tada puslapis su laukeliu kodui (2) ir apibrėžtu mygtuku. Šalia – QR kodas kompiuterio ekrane (3) ir į jį nukreipta telefono kamera.'

@@ -23,7 +23,7 @@
  * before them (migration 1766220000_ticks_not_visits dropped its old step rows). A LATER row for a
  * lesson learners can tick needs more in the same pull request: a server migration that renumbers
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
- * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps.
+ * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps.
  *
  * Pure: no storage, no clock.
  */
@@ -63,6 +63,11 @@ export const STEP_MOVES: readonly StepMove[] = [
   // comes after the old one, which keeps its number (outside review of clarity round 4, 11.1, 22.5).
   { id: '2026-12-clear-11', lesson: '11-explain-document', inserted: [2] },
   { id: '2026-12-clear-22', lesson: '22-find-a-recipe', inserted: [6] },
+  // Lessons 23 and 25: each task is written once for phones (the old step: it keeps its number and
+  // tick) and once for computers, right after it, with a computer's own picture (outside review of
+  // clarity round 6: a computer saw only phones).
+  { id: '2026-12-clear-23', lesson: '23-type-text', inserted: [5, 7, 9] },
+  { id: '2026-12-clear-25', lesson: '25-copy-paste', inserted: [3, 5, 7] },
 ];
 
 /** One step number after a move, or null when its step went out. */

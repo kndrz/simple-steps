@@ -55,7 +55,9 @@ jobs:
   browser:
     name: Browser tests ${{ matrix.part }} of 4
     runs-on: ubuntu-latest
-    timeout-minutes: 30 # a cap for a hung run; a slow runner takes about 15
+    # A cap for a hung run. Part 2 carries every desktop test but axe (the practice walks): about 25 min
+    # with 1151 tests, over 30 with 1368 as the lessons grew; the other parts take 3 to 17.
+    timeout-minutes: 45
     strategy:
       fail-fast: false # one run names every failing test
       matrix:

@@ -33,6 +33,12 @@ export interface DeviceLesson {
 /** Every device a lesson can name (src/lib/schema.ts › PLATFORMS; tests/unit/devices.test.ts keeps them equal). */
 export const EVERY_DEVICE = ['android', 'iphone', 'windows', 'mac', 'chromebook'] as const;
 
+/** The phones of EVERY_DEVICE: their browsers put the tabs and the address bar in places of their own. */
+export const PHONES: readonly string[] = ['android', 'iphone'];
+
+/** The computers: every other device of EVERY_DEVICE (a row of tabs at the top, a mouse, often no microphone). */
+export const COMPUTERS: readonly string[] = EVERY_DEVICE.filter((d) => !PHONES.includes(d));
+
 /** True when `platforms:` names every device: the lesson is for any device ("For: …" says nothing then). */
 export function forEveryDevice(platforms: readonly string[] | undefined): boolean {
   return EVERY_DEVICE.every((d) => platforms?.includes(d));

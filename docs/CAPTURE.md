@@ -188,6 +188,7 @@ A screen no script can reach gets a drawing too:
 | `shared/safety/`, `shared/how-to-use/` | Passwords, scams, calls; this website's own screen |
 | `shared/ai-basics/` | Lessons 13 to 15. Ideas about AI, not screens: how it picks the next word, what it is good and bad at, where your words go, what never to type; an agent at work (a pointer with a small four-point star means "AI does this by itself"), its stop key, its question before it acts; the four AI apps side by side, each with its name; an offer to pay, a setting switched off |
 | `shared/phone/` | A messaging app on a phone (lessons 7, 10 and 12): a message held and Copy in its menu (also a message from an unknown sender, the finger on its words, not on its link), Paste over the field, the send key. Drawn like `chatgpt/phone-*.svg` |
+| `shared/basics/` | The first basics (lessons 23 to 25): a phone's home screen, its keyboard, a note, the camera; and a computer's own (`computer-*.svg`): the Start button and its search box, Notepad's page with a typed list, the blinking line after a word and the Backspace key, text selected with the mouse, pasted text |
 
 Rules for a new drawing (unit tests check the words and the mark; the rest is for the reviewer):
 - **No words of ours.** `<text>` holds only numbers, a web address, or a name listed in

@@ -36,7 +36,7 @@
 # pages above exist in most languages (add ?hl=<code> to the address). This lesson has no country facts.
 id: 20-browser-extensions
 status: published
-translatedFrom: {lang: lt, source: "2dd2fc92b600", practice: "b0bdc83f71a2"}
+translatedFrom: {lang: lt, source: "8e383dbe2a5a", practice: "b0bdc83f71a2"}
 unverified: "Edge's words (Get, Allow, Add extension, Extensions, More actions, Remove from Microsoft Edge, Remove) come from Microsoft's help page (read 2026-12-22), not a real Edge screen; Chrome's words were read on the live store, Google's help pages and Chromium's string files"
 order: 20
 group: internet
@@ -152,7 +152,7 @@ steps:
       At the top right, press the button with a puzzle piece, **Extensions** (1). In the list, press the pin next to the extension's name (2). In Edge the sign may look different.
     image:
       src: media/shared/browser/extension-pin.svg
-      alt: The puzzle button at the top right, marked 1. In the list under it, the pin next to the first extension is circled and marked 2.
+      alt: The puzzle button at the top right, circled and marked 1. In the list under it, the pin next to the first extension is circled and marked 2.
       marked: [Extensions]
     tip: Now the extension has its own button next to the address bar. Press it when you need the extension. In Edge the sign next to the name may look different. It does the same.
   - title: Remove an extension

@@ -113,7 +113,7 @@ export function comeBackStep(steps: readonly AwayStep[], isHome = false): number
  *   Back on the site's first page closes its tab. That is why the line ends with "Tab gone? Open
  *   Google again" (`url`, the key's address): it opens the site in a new tab once more.
  * - `app`: the step sends the learner to another app (`away:`). After its text, once the step has
- *   said what to do there: "If you opened another app: swipe up …, then press the browser."
+ *   said what to do there: "If you opened another app: go to the home screen and press the browser."
  * A step with `away: notice` has both: it goes on in the site's tab, and a code arrives in a notice
  * of another app (a text message), to be read without opening it; if the app opened anyway, the
  * way back from it follows the text.
@@ -137,7 +137,8 @@ export interface StepWayBack {
  *   until the next "Open …" key. A Try it on a step that shows the site (decision 009) keeps it:
  *   the practice comes first, then that step is done in the site's tab (src/scripts/try-it.ts);
  * - a step with `away: true` is in another app: `app` only, wherever it stands (the site's part goes
- *   on after it); with `away: notice` it is in the site's tab with a notice of another app: `site`
+ *   on after it; on the key's own step too, whose way back stands under the key); with `away:
+ *   notice` it is in the site's tab with a notice of another app: `site`
  *   (inside the site's part) and `app`;
  * - a step whose text opens one of this website's own screens in a new tab (`tab:` link, lesson 2's
  *   [**My progress**](tab:progress)) starts that screen's part like a key, named by the link's
@@ -164,7 +165,9 @@ export function wayBackLines(steps: readonly AwayStep[], isHome = false): (StepW
       site = siteNameOf(s.open) ?? '';
       url = openedUrl(s.open);
       own = false;
-      return undefined;
+      // The key's own step may go through another app too (lesson 11 step 1 on a phone: copy from
+      // the document's app, paste in the site's tab): the app's way back after its text.
+      return s.away === true ? { app: true } : undefined;
     }
     const screen = s.kind === 'do' ? ownTabName(s.text) : undefined;
     if (screen !== undefined) {
