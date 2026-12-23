@@ -20,7 +20,7 @@ try:
       hold: true
       target: client
       show: chat
-      ask: Palaikykite pirštą ant kliento žinutės, kol atsiras meniu (kompiuteryje – spustelėkite).
+      ask: Palaikykite pirštą (ar spustelėkite) ant kliento žinutės.
       wrong:
         mine: Tai jūsų žinutė. Palaikykite pirštą ant kliento žinutės kairėje.
       feedback:
