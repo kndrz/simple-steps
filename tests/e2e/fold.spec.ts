@@ -11,7 +11,8 @@
  * made-up language whose words are 40% longer (what a German or Finnish fork brings).
  * A step that sends the learner away shows the come-back card under its title (src/lib/come-back.ts):
  * there the card is on the first screen, read before the step's text; once closed, the step's own
- * first screen is checked as on any other step. A step with the "Open gmail.com" key
+ * first screen is checked as on any other step. On a "Try it" step the card follows the practice
+ * (src/components/ComeBack.astro): the practice is walked as the learner first sees it, card open. A step with the "Open gmail.com" key
  * (src/components/OpenKey.astro) has the key and the first line of its way back on the first
  * screen, then the top of the picture; the text's first line follows when there is room (it says
  * the same as the key). A step that goes on in the opened tab has the first line of "Back to this
@@ -191,7 +192,12 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
   if (!m.keysWhole) wrong('the words of a key spill out of it');
   for (const k of m.inText) if (cut(k.box, keys)) wrong(`${k.name} cut in two at ${k.box!.top}-${k.box!.bottom}`);
   if (m.h1.top < 0 || m.h1.bottom > keys) wrong(`title at ${m.h1.top}-${m.h1.bottom}`);
-  if (m.card) {
+  if (m.card && (m.screen || m.task)) {
+    // A Try it step: the practice first, the card after it (look round 6: the card stood first and
+    // only the empty top of the practice showed). The task as on any Try it step (practiceWalk).
+    if (!m.screen || m.card.top < m.screen.bottom) wrong(`the come-back card starts at ${m.card.top}, before the end of the practice`);
+    if (!m.task || m.task.bottom > keys) wrong(`task line ends at ${m.task?.bottom}`);
+  } else if (m.card) {
     // The come-back card: under the title, its own title line above the keys. It takes the place of
     // the picture and the text on this screen; they are checked with the card closed.
     if (m.card.top < m.h1.bottom) wrong(`the come-back card starts at ${m.card.top}, above the end of the title`);
@@ -226,8 +232,8 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
  * lesson 3's right answer was). Before each press, what the task asks to press is whole above
  * Back / Next, inside the screen, and is what a finger on its middle hits: the part of the screen
  * (one of them, when any is right), our field and its Enter key, every answer of a question. The
- * first task as the step opens (with the come-back card: once "Got it" closed it), the next ones
- * where the site brought them. Each task is first answered wrong (a wrong answer of a question,
+ * first task as the step opens (with the come-back card open, as on the first visit: it waits
+ * after the practice), the next ones where the site brought them. Each task is first answered wrong (a wrong answer of a question,
  * wrong words typed, a part of the screen that is not the one): the answer to that is whole above
  * the keys and on top (review: it stood behind them, as if nothing happened). Then right. So each
  * task missed comes back once after the last one (src/lib/practice-run.ts), its variant's screen
@@ -239,7 +245,7 @@ async function practiceWalk(page: Page, path: string, card: boolean): Promise<st
     await document.fonts.ready;
     await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
   });
-  if (card) await page.locator('[data-come-back-close]').click();
+  if (card && !(await page.locator('[data-come-back]').isVisible())) return [`${path}: the come-back card does not show`];
   type Task = { do: 'tap' | 'type' | 'choose'; target: string[]; accept: string[] };
   const data = JSON.parse((await page.locator('[data-try-data]').textContent()) ?? '{}') as { tasks: Task[]; variants?: (Task | null)[] };
   const misses: string[] = [];
@@ -284,7 +290,7 @@ async function practiceWalk(page: Page, path: string, card: boolean): Promise<st
         .join('; ');
     }, task);
     const where = `${path}: task ${i + 1}${back ? ' coming back' : ''} (${task.do})`;
-    const after = card ? ' [after Got it]' : '';
+    const after = card ? ' [card open]' : '';
     if (miss) misses.push(`${where}: ${miss}${after}`);
     // A wrong try first: a wrong answer of the question, words that are not it, or a part of the
     // screen that is not the one (one on view and on top, where a finger finds it; none: no try).
@@ -339,8 +345,8 @@ async function practiceWalk(page: Page, path: string, card: boolean): Promise<st
 
 /**
  * Every step of a list on this phone. A step with the come-back card twice: as a learner sees it
- * first (the card on the first screen) and after "Got it" (the step's own first screen). A "Try
- * it" step is then done task by task (practiceWalk), from either.
+ * first (the card on the first screen; on a "Try it" step after the practice) and after "Got it"
+ * (the step's own first screen). A "Try it" step is then done task by task (practiceWalk), from either.
  */
 async function firstScreens(page: Page, paths: string[]): Promise<string[]> {
   const misses: string[] = [];

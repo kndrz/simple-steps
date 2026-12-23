@@ -3,10 +3,15 @@
  * learner to another website or app shows a card once, under its title, "Keep this lesson open", with a key that
  * opens the way back on the learner's device over the step (lesson 0's drawing, src/components/WayBackHow.astro):
  * the lesson's address stays. "Got it" closes it on this device for good; the lesson that teaches
- * the way back never shows it.
+ * the way back never shows it. On a "Try it" step the card follows the practice, before the step's
+ * words (src/components/ComeBack.astro): the practice never leaves the page, the real task does.
  */
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { agents, comeBackPages, guide, guideUrl, t } from './helpers';
+import { agents, builtPages, comeBackPages, guide, guideUrl, t } from './helpers';
+
+/** A built page's HTML, by its path. */
+const html = (path: string) => readFileSync(`dist/${path}index.html`, 'utf8');
 
 test('come-back card: once on the step that sends the learner away, closed for good with "Got it"', async ({ page }) => {
   const pages = comeBackPages();
@@ -30,8 +35,9 @@ test('come-back card: once on the step that sends the learner away, closed for g
   const box = (await card.boundingBox())!;
   expect(box.y).toBeGreaterThanOrEqual((await page.locator('.player-head h1').boundingBox())!.y);
   expect(box.y + box.height).toBeLessThanOrEqual((await page.locator('.step-text').boundingBox())!.y);
-  // One column (a phone): the picture comes after it. Wide screens have the picture beside it.
-  const media = await page.locator('.player-media').first().boundingBox();
+  // One column (a phone): the picture comes after it. Wide screens have the picture beside it. A
+  // Try it step has its practice first, the card after it (the next test).
+  const media = await page.locator('.player-media:not(.player-try)').first().boundingBox();
   if (media && media.x < box.x + box.width && box.x < media.x + media.width) expect(box.y + box.height).toBeLessThanOrEqual(media.y);
 
   const close = card.getByRole('button', { name: t('comeBack.close') });
@@ -39,7 +45,8 @@ test('come-back card: once on the step that sends the learner away, closed for g
   const before = await page.evaluate(() => window.scrollY);
   await close.click();
   await expect(card).toBeHidden();
-  // The focus goes to what followed the card (the picture's key), not down past the text.
+  // The focus goes to what followed the card (the picture's key; on a Try it step the step's
+  // words), not down past the text.
   const focused = page.locator(':focus');
   await expect(focused).toHaveCount(1);
   expect(await focused.evaluate((el) => !!el.closest('.player-media, .player-body, .player-nav'))).toBe(true);
@@ -50,6 +57,89 @@ test('come-back card: once on the step that sends the learner away, closed for g
   await expect(page.locator('[data-come-back]')).toBeHidden();
   await page.goto(second);
   await expect(page.locator('[data-come-back]')).toBeHidden();
+});
+
+/**
+ * Look round 6: the first time a phone opened a Try it step that sends the learner to another app
+ * (lessons 4, 6, 10 and 12: the Phone app, the camera, the messages), the card stood first and only
+ * the empty top of the practice showed above Back / Next. Now the practice comes first, as after
+ * "Start here", and the card goes with the real task: after the practice, before the step's words.
+ * The first visit, the card not closed, on phones from 320 to 412px in every language: the task and
+ * what it asks to press are whole above Back / Next; "Got it" leaves the practice where it is and
+ * gives the focus to the step's words.
+ */
+test('come-back card on a Try it step: the practice first, the card after it, at 320 to 412px without closing it', async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== 'phone', 'the sizes are set by the test');
+  const paths = builtPages().filter(
+    (p) => /lessons\/[^/]+\/\d+\/$/.test(p) && html(p).includes('data-come-back') && html(p).includes('data-try-data'),
+  );
+  test.skip(!paths.length, 'no Try it step sends the learner away');
+  test.setTimeout(60_000 + paths.length * 4 * 4_000);
+  const wrong: string[] = [];
+  for (const size of [
+    { width: 320, height: 568 },
+    { width: 360, height: 740 },
+    { width: 393, height: 727 },
+    { width: 412, height: 915 },
+  ]) {
+    await page.setViewportSize(size);
+    for (const path of paths) {
+      await page.goto(path);
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      });
+      const where = `/${path} at ${size.width} × ${size.height}`;
+      await expect(page.locator('[data-come-back]'), where).toBeVisible();
+      const miss = await page.evaluate(() => {
+        const box = (sel: string) => document.querySelector(sel)!.getBoundingClientRect();
+        const keys = Math.min(box('.player-nav').top, window.innerHeight);
+        const card = box('[data-come-back]');
+        const out: string[] = [];
+        if (window.scrollY !== 0) out.push(`opens scrolled to ${window.scrollY}`);
+        if (card.top < box('.player-try').bottom - 0.5)
+          out.push(`the card starts at ${Math.round(card.top)}, before the end of the practice`);
+        if (card.bottom > box('.step-text').top + 0.5) out.push("the card ends after the start of the step's words");
+        const ask = box('[data-try-ask]');
+        if (ask.top < 0 || ask.bottom > keys + 0.5)
+          out.push(`the task at ${Math.round(ask.top)}-${Math.round(ask.bottom)} (keys at ${Math.round(keys)})`);
+        type Task = { do: string; target: string | string[] };
+        const task = (JSON.parse(document.querySelector('[data-try-data]')!.textContent ?? '{}').tasks as Task[])[0]!;
+        const shown = (el: Element) =>
+          el.getClientRects().length > 0 && !el.closest('[hidden]') && el.checkVisibility({ opacityProperty: true });
+        const of = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].filter(shown);
+        const parts =
+          task.do === 'tap'
+            ? [task.target].flat().flatMap((id) => of(`[data-try-screen] [data-part="${CSS.escape(id)}"]`))
+            : task.do === 'type'
+              ? of('form[data-try-type] :is(input, button)')
+              : of('[data-try-options]:not([hidden]) [data-right]');
+        const whole = (el: HTMLElement) => {
+          const r = el.getBoundingClientRect();
+          const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return r.top >= -0.5 && r.bottom <= keys + 0.5 && !!hit && el.contains(hit);
+        };
+        if (!(task.do === 'type' ? parts.length > 0 && parts.every(whole) : parts.some(whole)))
+          out.push(`what the first task asks to press (${[task.target].flat().join(' or ')}) is not whole above Back / Next`);
+        return out.join('; ');
+      });
+      if (miss) wrong.push(`${where}: ${miss}`);
+    }
+  }
+  expect(wrong).toEqual([]);
+  // "Got it" there: the practice stays where it was, the focus goes to the step's words.
+  await page.goto(paths[0]!);
+  const top = await page.locator('[data-try-ask]').evaluate((el) => el.getBoundingClientRect().top);
+  const close = page.locator('[data-come-back-close]');
+  await close.scrollIntoViewIfNeeded();
+  const scrolled = await page.evaluate(() => window.scrollY);
+  await close.click();
+  await expect(page.locator('[data-come-back]')).toBeHidden();
+  await expect(page.locator('.player-body > .step-text')).toBeFocused();
+  expect(await page.evaluate(() => window.scrollY), 'the page does not jump down past the words').toBeLessThanOrEqual(scrolled + 1);
+  expect(await page.locator('[data-try-ask]').evaluate((el) => el.getBoundingClientRect().top + window.scrollY)).toBeCloseTo(top, 0);
 });
 
 test("come-back card: its key opens the way back over the step, drawn for the learner's device; the address stays", async ({
