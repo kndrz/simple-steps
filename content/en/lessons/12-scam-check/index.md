@@ -58,7 +58,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      The answer is long. Its first sentence matters most.
+      At the start, AI says if it is a scam, and why.
     then: There, hold your finger on the box, press **Paste**, then the arrow.
     prompt: |
       I got this message. Is it a scam?
@@ -72,12 +72,13 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Find a strange or advertising message on your phone and take a screenshot of it.
+      Find a strange message and take a screenshot of it. Do not send codes or passwords.
     prompt: Is this a scam? What looks suspicious here, and what should I do?
     then: There, press **+**, **Photos**, choose the screenshot, paste the question, then the arrow.
     image:
-      src: media/shared/chatgpt/phone-answer.svg
-      alt: ChatGPT on a phone, chatgpt.com at the top. Your question at the top right, the answer under it. The answer is enlarged and ringed on the right.
+      src: media/shared/chatgpt/phone-plus.svg
+      alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
+      marked: [+, Photos, Photo Library]
     tip: Never taken a screenshot? The lesson “Stuck on a screen? Show it to AI” shows how. A suspicious call? Just describe it to AI in your own words.
   - title: Does it ask for money? Call them yourself
     kind: read

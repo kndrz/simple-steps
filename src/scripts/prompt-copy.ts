@@ -17,12 +17,16 @@ export function initPromptCopy(root: ParentNode = document, userAgent = navigato
     const status = box?.querySelector<HTMLElement>('[data-prompt-status]');
     if (!box || !words || !label || !status) continue;
     button.hidden = false;
+    // Three lines in sight on a phone; pressing the words shows them all (and again folds them).
+    words.addEventListener('click', () => words.classList.toggle('is-open'));
     button.addEventListener('click', async () => {
       const copied = await copyText((words.textContent ?? '').trim(), words);
       box.dataset.state = copied ? 'copied' : 'failed';
       if (copied) label.textContent = button.dataset.copied ?? '';
-      // The amber walks on (docs/DESIGN.md, "The marker"): 1 Copy, then 2 Open, then Next.
-      if (!button.classList.contains('button-secondary')) {
+      // The amber walks on (docs/DESIGN.md, "The marker"): 1 Copy, then 2 Open, then Next. Only for the
+      // step's own words, and only once they are really copied: a failed copy keeps Copy amber, so
+      // nobody pastes what was in the clipboard before. "Stuck?"'s question leaves the step alone.
+      if (copied && button.closest('.player-say') && !button.classList.contains('button-secondary')) {
         button.classList.add('button-secondary');
         const open = root.querySelector<HTMLElement>('.player-say [data-open]');
         const next = root.querySelector<HTMLElement>('.player-nav [data-open-first]');

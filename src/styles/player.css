@@ -1561,12 +1561,8 @@ main:has(> .player) {
     -webkit-line-clamp: 3;
     overflow: hidden;
   }
-  /* The received message of an example: two lines; the answer is what the step shows. */
-  .example-got > p:not(.example-from) {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
+  .prompt-text.is-open {
+    display: block;
   }
   .example {
     padding: var(--s-2);

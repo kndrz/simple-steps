@@ -129,7 +129,7 @@ export function initFit() {
   const text = document.querySelector<HTMLElement>('.step-text');
   const media = document.querySelector<HTMLElement>('[data-fit-media]');
   // The Open key or the one way back under the title: read first, before the text (see above).
-  const openKey = document.querySelector('.player-head :is([data-open], [data-way-back])');
+  const openKey = document.querySelector(':is(.player-head, .player-say) :is([data-open], [data-way-back])');
   // What the keys must never cut in two, top to bottom (see above); a block moves whole. The
   // come-back card's keys too: on the first iPhone SE its text leaves them at the keys' edge. The
   // Open key and the way back under it each on its own (text twice as big on a laptop, look round
@@ -284,7 +284,7 @@ export function initFit() {
   const player = document.querySelector<HTMLElement>('.player');
   // The Open key or the come-back card's keys under the title, moved to wait under the keys.
   const headWaits = () =>
-    blocks.some((block) => block.matches('.player-head :is(.come-back-keys, [data-open])') && block.style.marginTop !== '');
+    blocks.some((block) => block.matches(':is(.player-head, .player-say) :is(.come-back-keys, [data-open])') && block.style.marginTop !== '');
   const fitAll = () => {
     fitPicture();
     clearLinks();

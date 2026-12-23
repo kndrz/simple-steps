@@ -146,8 +146,8 @@ async function measure(page: Page, path: string) {
         }))
         .filter((k) => k.box && k.box.height > 0),
       card: box(document.querySelector('[data-come-back]:not([hidden])')),
-      open: box(document.querySelector('.player-head [data-open]')),
-      openBack: firstLine(document.querySelector('.player-head .open-back')),
+      open: box(document.querySelector(':is(.player-head, .player-say) [data-open]')),
+      openBack: firstLine(document.querySelector(':is(.player-head, .player-say) .open-back')),
       // "Back to this lesson: …" under the title of a step that goes on in the opened tab or an app.
       line: firstLine(document.querySelector('.player-head > [data-way-back]:not([hidden])')),
       // The rows of words in "Work in the Google tab. Press ⋯ …" under the title (wayBack.site.short + go).

@@ -62,7 +62,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Atsakymas bus ilgas. Svarbiausia – pirmas sakinys.
+      Pradžioje DI pasakys, ar tai sukčiai, ir kodėl.
     then: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Gavau šią žinutę. Ar tai sukčiai?
@@ -76,12 +76,13 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Raskite telefone keistą ar reklaminę žinutę ir padarykite jos ekrano nuotrauką.
+      Raskite keistą žinutę ir padarykite jos ekrano nuotrauką. Kodų ir slaptažodžių nesiųskite.
     prompt: Ar tai sukčiai? Kas čia įtartina ir ką man daryti?
     then: Ten spauskite **+**, **Nuotraukos**, pasirinkite nuotrauką, įklijuokite klausimą, tada rodyklę.
     image:
-      src: media/shared/chatgpt/phone-answer.svg
-      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
+      src: media/shared/chatgpt/phone-plus.svg
+      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
+      marked: [+, Nuotraukos, Nuotraukų biblioteka]
     tip: Nemokate padaryti ekrano nuotraukos? Parodo pamoka „Įstrigote ekrane? Parodykite jį DI“. Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
   - title: Prašo pinigų? Paskambinkite patys
     kind: read
