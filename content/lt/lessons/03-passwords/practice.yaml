@@ -44,7 +44,7 @@ check:
   - question: El. paštui reikia naujo slaptažodžio. Sugalvojate Margis2020 – šuns vardą ir metus. Ar jis geras?
     image:
       src: media/shared/safety/password-page.svg
-      alt: Telefonas, jame myaccount.google.com slaptažodžio puslapis. Dešinėje padidinta – du laukeliai naujam slaptažodžiui, po jais apibrėžtas mygtukas.
+      alt: 'Kompiuteris ir telefonas, juose myaccount.google.com slaptažodžio puslapis: du laukeliai naujam slaptažodžiui, po jais abiejuose apibrėžtas mygtukas.'
     answers:
       - text: Ne. Geriau trys ar keturi nesusiję žodžiai iš eilės.
         right: true

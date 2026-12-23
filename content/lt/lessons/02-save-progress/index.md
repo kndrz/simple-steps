@@ -95,7 +95,7 @@ steps:
   - title: Įveskite kodą
     kind: do
     text: |
-      Grįžkite į skirtuką, kuriame prašėte kodo. Įrašykite 6 skaičius iš laiško į laukelį (1) **Kodas iš laiško (6 skaičiai)**.
+      Įrašykite 6 skaičius iš laiško į laukelį **Kodas iš laiško (6 skaičiai)** (1).
 
       Paspauskite **Tikrinti kodą**. Pamatysite užrašą „Atlikta. Jūsų pažanga išsaugota.“
     image:

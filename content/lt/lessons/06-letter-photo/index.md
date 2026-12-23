@@ -32,9 +32,11 @@ teaches: [ai-photo, ai-explain]
 uses: [take-photo, ask-ai]
 short:
   - Ryškiai nufotografuokite laišką.
-  - 'Nusiųskite nuotrauką DI ir paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?“'
+  - Žemiau paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Tada paspauskite pliuso ženklą ir pridėkite nuotrauką. Skaitote kompiuteryje, o nuotrauka telefone? Šią pamoką atsidarykite telefone.
+  - 'Paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti ir iki kada?“'
   - Klauskite tol, kol bus aišku. DI nuo klausimų nepavargsta.
   - Datas ir sumas pasitikrinkite pačiame lape. DI gali neteisingai perskaityti skaičių.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/plain-words.svg
   alt: Prie langelio žmogus paduoda ilgą laišką. Pagalbininkas grąžina trumpą geltoną raštelį su trimis aiškiomis eilutėmis.

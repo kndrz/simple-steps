@@ -18,7 +18,7 @@ export interface StartLesson {
   shortOnly: boolean;
   /** It opens with its Try it on step 1 (`practiceFirst: true`). */
   practiceFirst: boolean;
-  /** Its steps differ per device: its step 1 without a device asks "Which device do you have?" first. */
+  /** Its step 1 without a device asks "Which device do you have?" first (its steps differ per device from step 1 on). */
   perDevice: boolean;
   /** A switch it needs is off on this site (`needs:`): in no list or path. */
   switchedOff: boolean;

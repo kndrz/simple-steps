@@ -14,7 +14,7 @@
 # write them as your phone shows them. Use a first name that is common in your country.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: "0e3b95d9969c", practice: "549cd1b5d1c2"}
+translatedFrom: {lang: lt, source: "1988f6524901", practice: "549cd1b5d1c2"}
 order: 7
 group: talk
 reviewed: 2026-12-19
@@ -27,10 +27,12 @@ ai-stage: create
 teaches: [ai-draft]
 uses: [copy-paste, ask-ai]
 short:
+  - Press **Open chatgpt.com** below. A window about cookies? Press **Reject non-essential**.
   - Tell AI who the message is for and what you want to say, in your own words.
   - 'Ask: “Write a short, warm message.”'
   - 'Not your style? Say “shorter”, “less formal” or “funnier”.'
   - Change it in your own words before you send it. Write your name at the end.
+open: https://chatgpt.com
 explain:
   diagram: flow
   parts:
@@ -101,7 +103,7 @@ steps:
     text: |
       Delete AI's lines before and after the message (“Here is…”). Write your name at the end. Would you say it this way yourself?
 
-      If yes, send it.
+      If yes, send it. Not sending it today? Press **I did it, finish**.
     image:
       src: media/shared/phone/send.svg
       alt: 'A messaging app on a phone with your text in the field at the bottom. Enlarged on the right: the round send button next to the field is circled.'

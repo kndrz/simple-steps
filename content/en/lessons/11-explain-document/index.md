@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "ae84dedeeddc", practice: "61181ef9f78d"}
+translatedFrom: {lang: lt, source: "9df319529731", practice: "61181ef9f78d"}
 countryChecked: [step 7 tip]
 order: 11
 group: work
@@ -13,7 +13,7 @@ recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-explain]
-uses: [ask-ai, ai-photo]
+uses: [copy-paste, ask-ai, ai-photo]
 platforms: [android, iphone, windows, mac, chromebook]
 # Facts checked 2026-12-14:
 # - Photos are added with the "+" next to the message field: https://help.openai.com/en/articles/8555545-file-uploads-faq
@@ -30,11 +30,12 @@ platforms: [android, iphone, windows, mac, chromebook]
 # Real screenshots are an option: capture/manual/11-explain-document.md.
 # Translating: the tip of step 7 is a country fact (country: below): free legal advice.
 short:
-  - Take a photo of the document, or paste its text into AI.
+  - Press **Open chatgpt.com** below. Cookie window? **Reject non-essential**. Paste the document's text there, or add a photo of it with the plus sign.
   - 'Ask: “Explain this in simple words. What do I have to do, by when, and what does it cost me?”'
   - 'Then ask: “What should I watch out for before I sign?”'
   - Check amounts and dates in the document itself.
   - For a contract about a lot of money, AI does not replace a lawyer. Ask a lawyer before you sign.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/small-print.svg
   alt: A long page of small print stands between a person and a helper. The helper holds a magnifying glass over two lines. The person holds a pen and has not signed yet.
@@ -50,6 +51,7 @@ steps:
   - title: Show the document to ChatGPT
     kind: do
     only: [android, iphone]
+    away: true
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**. Cookie window? **Reject non-essential**.
@@ -66,20 +68,19 @@ steps:
       unmarked: {Copy: earlier, Use Photo: later}
     tip: |
       One photo for each page: press **+** and **Camera** again. Photograph from above, in good light. If your phone asks to use the camera, allow it. For free you can add only a few photos a day.
-
-      There is no need to send AI your passwords or card PINs.
   - title: Show the document to ChatGPT
     kind: do
     only: [windows, mac, chromebook]
+    away: true
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**. Cookie window? **Reject non-essential**.
 
-      Select the text with the mouse (1), Ctrl and C. Click in the field (2), Ctrl and V (Mac: Cmd, not Ctrl).
+      Select the text with the mouse (1), or all of it with Ctrl and A. Then Ctrl and C. Click in the field (2), Ctrl and V (Mac: Cmd, not Ctrl).
 
       Paper? On your phone, open this website, then this lesson.
 
-      Share only the lines you need, without names or account numbers.
+      Share only what you need.
     image:
       src: media/shared/chatgpt/copy-document.svg
       alt: 'Left, a document in a window on a computer: three of its lines selected in blue, the mouse pointer next to them (1). An arrow leads right, to chatgpt.com: the empty text field is circled (2).'
@@ -89,8 +90,6 @@ steps:
       A PDF? Open it and select its text the same way.
 
       Paper is for the phone. Open this website there the way you opened it here, then this lesson.
-
-      There is no need to send AI your passwords or card PINs.
   - title: Ask for an explanation
     kind: do
     text: |

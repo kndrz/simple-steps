@@ -24,10 +24,11 @@ platforms: [android, iphone, windows, mac, chromebook]
 # step 1 of a messaging app (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/10-client-reply.md.
 short:
-  - Nukopijuokite kliento žinutę ir įklijuokite ją į DI.
+  - Nukopijuokite kliento žinutę. Žemiau paspauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**. Įklijuokite žinutę ten.
   - 'Parašykite, ką norite atsakyti, kad ir visai paprastai: „Pasakyk, kad galiu atvažiuoti ketvirtadienį, ne anksčiau.“'
   - 'Paprašykite: „Parašyk mandagų, trumpą atsakymą.“ Per švelnu? Parašykite „griežčiau“.'
   - Prieš siųsdami perskaitykite. Atsakymas išeina jūsų vardu.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/interpreter.svg
   alt: Trys žmonės iš eilės. Pirmasis kalba dygliuotu kalbos burbulu. Pagalbininkas viduryje perduoda tą patį trečiajam lygiu burbulu su tvarkingomis eilutėmis.
@@ -113,7 +114,7 @@ steps:
     away: true
     only: [android, iphone]
     text: |
-      Žinutėje klientui palaikykite pirštą teksto laukelyje, tada **Įklijuoti**. Ištrinkite DI žodžius („Štai…“) ir įrašykite tai, kas [laužtiniuose skliaustuose]. Tada siųskite.
+      Žinutėje klientui palaikykite pirštą teksto laukelyje, tada **Įklijuoti**. Ištrinkite DI žodžius („Štai…“) ir užpildykite vietas [laužtiniuose skliaustuose]. Tada siųskite.
     image:
       src: media/shared/phone/paste.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas tuščiame teksto laukelyje apačioje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -124,7 +125,7 @@ steps:
     away: true
     only: [windows, mac, chromebook]
     text: |
-      Atsakymą nukopijavote dviem lapeliais (1). Žinutėje klientui spustelėkite teksto laukelį (2), tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Ištrinkite DI žodžius („Štai…“) ir įrašykite tai, kas [laužtiniuose skliaustuose]. Tada siųskite.
+      Atsakymą nukopijavote dviem lapeliais (1). Žinutėje klientui spustelėkite teksto laukelį (2), tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Ištrinkite DI žodžius („Štai…“) ir užpildykite vietas [laužtiniuose skliaustuose]. Tada siųskite.
     image:
       src: media/shared/chatgpt/copy-paste.svg
       alt: Kairėje – chatgpt.com. Po „ChatGPT“ atsakymu apibrėžti du lapeliai (1). Rodyklė veda į dešinę, į naują laišką mail.google.com. Jo teksto laukelis apibrėžtas (2).

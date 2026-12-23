@@ -48,14 +48,13 @@ function pick(items: HTMLElement[], device: BackFamily, way: BackWay): string {
  */
 export function showWayBack(root: ParentNode, family: BackFamily, way: BackWay = family) {
   for (const line of root.querySelectorAll<HTMLElement>('[data-way-back]')) {
-    // The short line under a step's title names the tab only: it has no device's words.
-    if (line.hasAttribute('data-short')) continue;
     const words = [...line.querySelectorAll<HTMLElement>(':scope > [data-for]')];
     const device = (line.dataset.family as BackFamily | undefined) ?? family;
     const shown = pick(words, device, way);
     for (const w of words) w.hidden = w.dataset.for !== shown;
-    // A line with nothing for this device stays out of sight.
-    line.hidden = !line.querySelector(':scope > [data-for]:not([hidden])');
+    // The short line under a step's title names the tab on every device (a phone's key to it only
+    // on a phone); any other line with nothing for this device stays out of sight.
+    if (!line.hasAttribute('data-short')) line.hidden = !line.querySelector(':scope > [data-for]:not([hidden])');
   }
   // A step written for a browser too (`browsers:`, src/components/Player.astro): its text, picture
   // and tip for the browser shown, the step's own (its device's usual browser) for any other.

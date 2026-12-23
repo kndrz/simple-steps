@@ -41,7 +41,9 @@ test('a newcomer meets no offer to save by email before the end page of a first 
   for (let steps = 0; !/\/done\/$/.test(page.url()); steps++) {
     expect(steps, 'more steps than a lesson has').toBeLessThan(40);
     seen.push(...(await offers(page)));
-    await page.locator('.player-nav a[rel="next"]').click();
+    // A step that differs by device asks for it first (lessons 23 and 25 from their first task): the first device it lists.
+    const asks = page.locator('[data-device-question] a');
+    await ((await asks.count()) ? asks.first() : page.locator('.player-nav a[rel="next"]')).click();
     await page.waitForLoadState('domcontentloaded');
   }
   expect(seen).toEqual([]);

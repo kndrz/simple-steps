@@ -200,14 +200,19 @@
       "iphoneOther": "paspauskite {icon} apačioje (telefoną laikant gulsčiai – viršuje) ir jį. Grįžkite taip pat – į šią pamoką.",
       "computer": "paspauskite jį lango viršuje. Grįžkite taip pat – paspauskite šios pamokos skirtuką.",
       "short": "Šį žingsnį darykite „{site}“ skirtuke.",
+      "go": {
+        "android": "Paspauskite {icon} ir pasirinkite jį.",
+        "iphone": "Paspauskite {icon} ir „Visi skirtukai“ ar du kvadratėlius, tada pasirinkite jį.",
+        "iphoneOther": "Paspauskite {icon} apačioje, tada pasirinkite jį."
+      },
       "reopen": "Skirtuko nebėra? Atidaryti „{site}“ dar kartą"
     },
     "app": {
       "label": "Jei atidarėte kitą programėlę:",
       "any": "vėl atidarykite naršyklę.",
-      "android": "perbraukite nuo apatinio krašto aukštyn, palaikykite, paspauskite naršyklę.",
-      "iphone": "perbraukite nuo apatinio krašto aukštyn, palaikykite, paspauskite „Safari“.",
-      "iphoneOther": "perbraukite nuo apatinio krašto aukštyn, palaikykite, paspauskite naršyklę.",
+      "android": "grįžkite į pradžios ekraną ir paspauskite naršyklę.",
+      "iphone": "grįžkite į pradžios ekraną ir paspauskite „Safari“.",
+      "iphoneOther": "grįžkite į pradžios ekraną ir paspauskite naršyklę.",
       "computer": "paspauskite naršyklę juostoje ekrano apačioje („Mac“ kompiuteryje – juostoje „Dock“)."
     },
     "icon": {

@@ -89,7 +89,7 @@ steps:
     text: |
       Vietoj šio puslapio – laukelis klausimui? Spauskite **Padariau, toliau**.
 
-      Įrašykite el. paštą (1), paspauskite **Continue with email** (2). Atverkite el. paštą ir laiške paspauskite nuorodą. Atvėrėte kitame įrenginyje? Ji parodys kodą: įrašykite čia.
+      Įrašykite el. paštą (1), paspauskite **Continue with email** (2). Atverkite el. paštą ir laiške paspauskite nuorodą. Nuoroda rodo kodą? Įrašykite jį „Claude“ skirtuke.
 
       Tada savo mobiliojo numerį, SMS kodą ir **Verify code**.
     image:

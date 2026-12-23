@@ -80,6 +80,8 @@ describe('which steps say how to switch to the site and back', () => {
   it('away: true is another app, anywhere: only the way back from an app; the site part goes on after it', () => {
     expect(wayBackLines([here({ away: true }), site()])).toEqual([{ app: true }, undefined]);
     expect(wayBackLines([open(), site(), site({ away: true }), site()])).toEqual([undefined, tab, { app: true }, tab]);
+    // The key's own step through another app (lesson 11 step 1 on a phone: copy in the document's app): its way back after the text.
+    expect(wayBackLines([open({ away: true }), site()])).toEqual([{ app: true }, tab]);
   });
 
   it('away: none is done on paper or by hand: no line, and the site part goes on after it', () => {
@@ -343,9 +345,13 @@ describe('the words of the way back', () => {
       }
       // The site's tab by its name, in the line's first words (the label).
       expect(at(t, 'wayBack.site.label')).toContain('{site}');
+      // A computer's tabs are in a row in sight: its short line names the tab only.
+      expect(at(t, 'wayBack.site.go.computer'), 'wayBack.site.go.computer').toBeUndefined();
       for (const f of ['android', 'iphone']) {
         expect(at(t, `wayBack.tab.${f}`), f).toContain('{icon}');
         expect(at(t, `wayBack.site.${f}`), f).toContain('{icon}');
+        // The short line under a later step's title says the phone's key to the site's tab too (outside review of clarity round 6).
+        expect(at(t, `wayBack.site.go.${f}`), `wayBack.site.go.${f}`).toContain('{icon}');
         expect(at(t, `wayBack.icon.${f}`), f).toBeTruthy();
         // The site's own app may open instead of the website (docs/USER-TESTING.md): how to come back from it.
         expect(at(t, `wayBack.how.${f}.app`), f).toBeTruthy();

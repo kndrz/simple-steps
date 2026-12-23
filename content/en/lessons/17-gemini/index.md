@@ -58,7 +58,7 @@ teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
 reviewed: 2026-12-20
 short:
-  - Gemini is an AI app from the company Google, free with a Google account. Press **Open gemini.google.com** below. A window about cookies? Press **Reject all** (no such key? First **Read more**).
+  - Gemini is an AI app from the company Google, free with a Google account. Press **Open gemini.google.com** below. A window about cookies? Press **Reject all** (no such button? First **Read more**).
   - Do you have Gmail or an Android phone? Then you already have a Google account.
   - Ask in plain words. Type, speak into the microphone or add a photo (the plus sign).
   - 'Switch off AI training on your chats: **Settings**, **Gemini History**, remove the tick from **Chat content including text & uploads**. Then press **Turn off**.'
@@ -77,7 +77,7 @@ steps:
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}
     text: |
-      Press **Open gemini.google.com**: Gemini opens in a new tab. A window about cookies? Press **Reject all**. No such key? First press **Read more**.
+      Press **Open gemini.google.com**: Gemini opens in a new tab. A window about cookies? Press **Reject all**. No such button? First press **Read more**.
     image:
       src: third-party/en/17-gemini/1.webp
       alt: 'A browser bar with the address gemini.google.com, circled. Under it is the Gemini page: a Sign in button at the top right and a text field for a question at the bottom.'
@@ -174,7 +174,7 @@ steps:
   - title: Delete chats you no longer need
     kind: do
     text: |
-      On a computer, press the three dots next to the chat, **More** (1), then **Delete** (2). The dots show when the mouse is on the chat.
+      On a computer, point the mouse at the chat, then press its three dots, **More** (1), then **Delete** (2).
 
       On a phone, open the menu at the top left, then the chat. At the top, press the three dots (3), then **Delete** (4). Asked again? **Delete** once more.
     image:

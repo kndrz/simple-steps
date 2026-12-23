@@ -92,8 +92,8 @@ Still open:
   then choose this lesson" (the square with a number, not ⋯ or All Tabs). Does the tester find
   that key at the bottom, the lesson's tab, and on step 2 the Google tab? **Help: tabs and tip** →
   **Show me how to switch tabs**: are its lines right for that browser (no drawing there)? Turn the
-  phone sideways: is the key at the top? From another app: does "swipe up from the bottom edge,
-  hold, then press the browser" work, and does ◀ with the browser's name show at the top left
+  phone sideways: is the key at the top? From another app: does "go to the home screen and press
+  the browser" bring back the last tab (also with three keys at the bottom), and does ◀ with the browser's name show at the top left
   when the site's own app opened? Note the browser and its version.
 - **Samsung Internet: where is the tabs button?** On a Samsung phone, in Samsung Internet: lesson
   1, **Open gmail.com**, then back to the lesson and **I did it, next**. Step 2 says "Switch to the

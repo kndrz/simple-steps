@@ -434,7 +434,11 @@ describe('the lessons of this project', () => {
     };
     expect(first('00-how-to-use')).toEqual([]);
     expect(first('02-save-progress')).toEqual(['email-address → 01-email']);
-    expect(first('11-explain-document')).toEqual(['ask-ai → 05-first-ai-question', 'ai-photo → 06-letter-photo']);
+    expect(first('11-explain-document')).toEqual([
+      'copy-paste → 25-copy-paste',
+      'ask-ai → 05-first-ai-question',
+      'ai-photo → 06-letter-photo',
+    ]);
     expect(first('21-ai-in-browser')).toEqual([
       'ask-ai → 05-first-ai-question',
       'ai-agent → 14-ai-agents',

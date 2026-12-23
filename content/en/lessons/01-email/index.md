@@ -36,7 +36,7 @@
 id: 01-email
 status: published
 unverified: steps 1 to 6 were read off Google's real sign-up pages (capture/01-email.ts, 2026-12-20); step 1's Add account comes from Google's help page, and the words of steps 7 and 8 (Next on the code page, Skip, I agree) and the same-phone check from Google's help, because a script cannot reach those pages (capture/manual/01-email.md, Words)
-translatedFrom: {lang: lt, source: "e0ebec3c4ff3", practice: "e7ead8db4c46"}
+translatedFrom: {lang: lt, source: "32343b221ed6", practice: "e7ead8db4c46"}
 order: 1
 reviewed: 2026-12-20
 group: talk
@@ -146,7 +146,7 @@ steps:
     text: |
       Nothing asked? Press **I did it, next**. Type your phone number, press **Next**. Type the SMS code (1) in the field (2), press **Next**.
 
-      A QR code on a computer (3)? Point the phone's camera at it. On this phone? Choose SMS, or use a computer. Asked to send an SMS? Send it.
+      A QR code on a computer (3)? Point the phone's camera at it. QR code on this phone? Choose SMS, or use a computer. Asked to send an SMS? Send it.
     image:
       src: media/shared/email/phone-code.svg
       alt: 'Two ways. A text message with a 6-digit code (1), then a page with the code field (2) and its button, circled. Beside them, a QR code on a computer screen (3) and a phone camera aimed at it.'

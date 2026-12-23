@@ -351,6 +351,8 @@ describe('lesson checks', () => {
     expect(warned(lessonWith('stay-safe', [look, away(2)]))[0]).toMatch(/^step 2: step 2 is done in another app/);
     // A how-to practises its first do step only: a later one in another app is not its to practise.
     expect(warned(lessonWith('how-to', [look, ...lesson().steps.slice(0, 1), away(3)]))).toEqual([]);
+    // A step with an Open key is done on that site; the other app is a side trip (lesson 11 step 1 on a phone).
+    expect(warned(lessonWith('how-to', [{ ...away(1), open: 'https://chatgpt.com', text: 'Press **Open chatgpt.com**.' }]))).toEqual([]);
     // With a Try it, a draft, or a step done on paper (away: none): nothing.
     const tryOn1 = practiceSchema.parse({
       try: {

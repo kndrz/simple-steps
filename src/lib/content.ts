@@ -26,7 +26,7 @@ import { backFamily, type BackFamily } from './open-link';
 import { localeHref } from './urls';
 import type { Practice } from './practice';
 import type { LessonFacts } from './progress/state';
-import { variantsOf } from './progress/devices';
+import { sharedStart, variantsOf } from './progress/devices';
 import { ticksOf, type AiStage, type Group, type Lesson, type Level } from './schema';
 
 interface Localized<T> {
@@ -317,7 +317,8 @@ export async function startLessonsFor(lang: string): Promise<(StartLesson & { lo
     slug: l.slug,
     shortOnly: Boolean(l.data.draft) || l.data.steps.length === 0,
     practiceFirst: l.data.practiceFirst === true,
-    perDevice: variantsOf(l.data) !== undefined,
+    // A lesson for every device plays its shared first steps without asking (lessons 0, 23 and 25): only one whose step 1 differs asks first.
+    perDevice: variantsOf(l.data) !== undefined && !sharedStart(variantsOf(l.data)).includes(1),
     switchedOff: isSwitchedOff(l),
     localized: l,
   }));

@@ -7,7 +7,7 @@
 # (nav.progress, progress.save, save.send, save.check ...). A unit test compares them.
 id: 02-save-progress
 status: published
-translatedFrom: {lang: lt, source: "2b47e57edf57", practice: "f8d5f33cbcb8"}
+translatedFrom: {lang: lt, source: "af17f07885a8", practice: "f8d5f33cbcb8"}
 order: 2
 group: internet
 title: How to continue on another phone or computer
@@ -97,7 +97,7 @@ steps:
   - title: Type the code
     kind: do
     text: |
-      Go back to the tab where you asked for the code. Type the 6 numbers from the message in the field (1), **The code from the email (6 numbers)**.
+      Type the 6 numbers from the message in the field **The code from the email (6 numbers)** (1).
 
       Press **Check the code**. You will see the words “Done. Your progress is saved.”
     image:

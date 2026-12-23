@@ -44,7 +44,7 @@ check:
   - question: Your email needs a new password. You think of Rex2020, your dog's name and a year. Is it a good one?
     image:
       src: media/shared/safety/password-page.svg
-      alt: A phone at myaccount.google.com, its password page. Enlarged on the right, two fields for the new password, and under them the button is circled.
+      alt: 'A computer and a phone at myaccount.google.com, its password page: two fields for the new password, and under them the button, circled on both.'
     answers:
       - text: No. Three or four unrelated words in a row are better.
         right: true

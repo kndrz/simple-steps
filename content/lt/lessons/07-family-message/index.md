@@ -25,10 +25,12 @@ ai-stage: create
 teaches: [ai-draft]
 uses: [copy-paste, ask-ai]
 short:
+  - Žemiau paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
   - Savais žodžiais pasakykite DI, kam skirta žinutė ir ką norite pasakyti.
   - 'Paprašykite: „Parašyk trumpą, šiltą žinutę.“'
   - Ne jūsų stilius? Parašykite „trumpiau“, „ne taip oficialiai“ arba „linksmiau“.
   - Prieš siųsdami pataisykite savais žodžiais. Pabaigoje parašykite savo vardą.
+open: https://chatgpt.com
 explain:
   diagram: flow
   parts:
@@ -99,7 +101,7 @@ steps:
     text: |
       Ištrinkite DI žodžius prieš žinutę ir po jos („Štai…“). Pabaigoje parašykite savo vardą. Ar taip pasakytumėte patys?
 
-      Jei taip – siųskite.
+      Jei taip – siųskite. Dar nesiųsite? Spauskite **Padariau, baigti**.
     image:
       src: media/shared/phone/send.svg
       alt: 'Žinučių programėlė telefone, apačioje laukelyje – jūsų tekstas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas šalia laukelio.'

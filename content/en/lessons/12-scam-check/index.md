@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "97f66604fc1d", practice: "edd38c7bc8b8"}
+translatedFrom: {lang: lt, source: "9617ca2ead8b", practice: "1f404e380aa3"}
 countryChecked: [short 4, step 7 tip]
 order: 12
 group: safe
@@ -25,9 +25,10 @@ uses: [copy-paste, ask-ai, spot-scam]
 # and Paste in bold as your phone shows them.
 short:
   - Do not press the link, do not call back and do not hurry. Scammers always rush you.
-  - 'Copy the message into AI, or describe the call, and ask: “Is this a scam? What are the warning signs?”'
+  - 'Copy the message. Press **Open chatgpt.com** below. Cookie window? **Reject non-essential**. Paste it there, or describe the call, and ask: “Is this a scam? What are the warning signs?”'
   - AI can be wrong. If it is about money, call the bank or the company yourself, on the number from their official website.
   - Never give codes or passwords to anyone. Not to a caller, and not to AI either.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/second-opinion.svg
   alt: A stranger in a cap waits outside a door and is seen through its window. Inside, a person with a question shows a note to a helper before opening.

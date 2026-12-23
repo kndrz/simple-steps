@@ -49,7 +49,7 @@
 # paragraph of the introduction to say so.
 id: 18-claude
 status: published
-translatedFrom: {lang: lt, source: "e7b68d44ce98", practice: "7e3565300566"}
+translatedFrom: {lang: lt, source: "3aaab1a0aee5", practice: "7e3565300566"}
 unverified: the sign-in page and its cookie window were read live, signed out (2026-12-20); everything after the login link (the phone number, Verify code) and every signed-in screen come from Anthropic's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 18
 group: ai
@@ -93,7 +93,7 @@ steps:
     text: |
       A chat box, not this page? Press **I did it, next**.
 
-      Type your email (1), press **Continue with email** (2). Open your email and press the link in Claude's message. Opened on another device? The link shows a code: type it here.
+      Type your email (1), press **Continue with email** (2). Open your email and press the link in Claude's message. The link shows a code? Type it in the Claude tab.
 
       Then your own mobile number, the SMS code, and **Verify code**.
     image:

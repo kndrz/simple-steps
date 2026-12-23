@@ -108,7 +108,8 @@ const comeBack = comeBackStep(learnerSteps, isHome) === position;
  * is pressed it is the amber key and "I did it, next" waits as a plain one (src/scripts/open-link.ts).
  *
  * Between the tabs (src/lib/come-back.ts › wayBackLines): every step that goes on in the tab the
- * key opened says under its title which tab ("Do this step in the Google tab."), read here before
+ * key opened says under its title which tab ("Do this step in the Google tab.", on a phone with its
+ * key: "Press ② and choose it."), read here before
  * the learner goes there. Back is never named as a way back: on a phone it closes the tab the key
  * opened (docs/LESSONS.md, "Doing it on the same device"), so that line ends with "Tab gone? Open
  * Google again", the key's address in a new tab. A step that involves another app says after its
@@ -183,7 +184,7 @@ const extra: ('tabs' | 'tip')[] = [
         {/* Which tab, under the title: read before the learner goes to the site's tab (both ways in full: the "Help" fold). */}
         {
           wayBack?.site !== undefined && (
-            <WayBack kind="site" short site={wayBack.site} reopen={wayBack.url} lang={lang} labelLang={labelLang} family={family} />
+            <WayBack kind="site" short site={wayBack.site} reopen={wayBack.url} lang={lang} labelLang={labelLang} family={family} usual={usual} />
           )
         }
       </div>

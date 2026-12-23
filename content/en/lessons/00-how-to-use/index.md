@@ -73,7 +73,7 @@ steps:
     text: |
       Some steps have a short video. Press the **Play** button.
 
-      Captions (subtitles) are shown at the bottom. To see it from the start, press the round arrow, **Show me again**.
+      Captions (subtitles) are shown at the bottom. To watch the video again, press the round arrow, **Show me again**.
     video:
       mp4: media/en/00-how-to-use/5.mp4
       webm: media/en/00-how-to-use/5.webm
