@@ -74,7 +74,7 @@ steps:
     only: [windows, mac, chromebook]
     away: true
     text: |
-      Atverkite „Užrašinę“: paspauskite pradžios mygtuką, įrašykite „Užrašinė“ arba „Notepad“, tada „Enter“. „Mac“ – „Cmd“ ir tarpas, „Notes“, „Enter“, tada „Cmd“ ir „N“. „Chromebook“ – el. pašte naujas laiškas. Spustelėkite baltą lapą.
+      Atverkite „Užrašinę“: paspauskite pradžios mygtuką, įrašykite „Užrašinė“ arba „Notepad“, tada „Enter“. „Mac“ – „Cmd“ ir tarpas, įrašykite „Notes“, „Enter“, tada „Cmd“ ir „N“. „Chromebook“ – el. pašte naujas laiškas. Spustelėkite baltą lapą.
 
       Laikykite „Ctrl“ ir paspauskite „V“ („Mac“ – „Cmd“ ir „V“): tekstas atsiras (1).
     image:

@@ -158,7 +158,7 @@ steps:
   - title: Remove an extension
     kind: do
     text: |
-      You added nothing? Press **I did it, next**.
+      You added nothing, or you keep it? Press **I did it, next**.
 
       Press the button with a puzzle piece again. Next to the extension you want to remove, press the three dots (1).
 
