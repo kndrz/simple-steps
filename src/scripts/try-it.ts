@@ -319,14 +319,17 @@ function setUp(root: HTMLElement) {
    * Nothing moves; unseen, they take no finger (practice.css), and Tab still reaches them. They are back
    * as soon as the page scrolls or a key of the practice gets the focus, or with the next task.
    * What the task asks to press is whole above the keys (fitTarget): nothing stands above the
-   * practice but the step's head (the come-back card waits after it, src/components/ComeBack.astro).
+   * practice but the step's head. The come-back card waits after it (src/components/ComeBack.astro):
+   * its keys too wait unseen while they stand under Back / Next (Try it round 4: at the end of the
+   * practice its **Got it** stood half under them).
    */
   function hideUnderKeys() {
     const nav = document.querySelector<HTMLElement>('.player-nav');
     if (!nav) return;
     const keys = nav.getBoundingClientRect();
+    const card = document.querySelector<HTMLElement>('.player-body > [data-come-back]:not([hidden])');
     // Only what stands under them: on a laptop they stand beside the screen (look round 4).
-    const under = parts().filter((part) => {
+    const under = [...parts(), ...(card?.querySelectorAll<HTMLElement>('button') ?? [])].filter((part) => {
       const r = part.getBoundingClientRect();
       return r.height > 0 && r.bottom > keys.top && r.top < keys.bottom && r.right > keys.left && r.left < keys.right;
     });
@@ -339,6 +342,7 @@ function setUp(root: HTMLElement) {
     };
     window.addEventListener('scroll', show, { passive: true, signal: back.signal });
     root.addEventListener('focusin', show, { signal: back.signal });
+    card?.addEventListener('focusin', show, { signal: back.signal });
   }
 
   /**
@@ -443,6 +447,15 @@ function setUp(root: HTMLElement) {
     if (!target || !room.phone) {
       reveal(ask!, ask!);
       return;
+    }
+    // A question whose answers do not fit under it (a later task, a long language): the step gives
+    // way as when it opened (fitTarget), the head first, then the smallest text. Once given, it
+    // stays for the rest of the practice: nothing grows back under the learner's eyes.
+    const player = root.closest<HTMLElement>('.player');
+    const tall = () => target.getBoundingClientRect().bottom - ask!.getBoundingClientRect().top > roomOnView().bottom - roomOnView().top;
+    if (player && current.do === 'choose' && oneColumn(root)) {
+      if (tall()) player.classList.add('is-tight');
+      if (tall()) player.classList.add('is-tighter');
     }
     // Room for both, as far as the screen's page may be scrolled: then the window scrolls the rest.
     const span = target.getBoundingClientRect().bottom - ask!.getBoundingClientRect().top;

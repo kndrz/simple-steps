@@ -761,7 +761,8 @@ account** and lesson 4's answers were under the keys; `src/scripts/try-it.ts`, a
   are not shown (nothing moves; unseen, they take no finger, but Tab still reaches them)
   until the page scrolls or the focus comes into the practice, so a finger meant for one never
   lands on Next. What the task asks to press always shows whole above them (the come-back card
-  waits after the practice, so nothing stands over it). **Show me a hint** under
+  waits after the practice, so nothing stands over it; its keys under the keys wait unseen too,
+  after every press). **Show me a hint** under
   answers placed above the screen moves down whole, just below the keys. The same after every
   press (look round 5: once a press grew the screen, a drawn row or **Show me a hint** stood half
   under the keys): the hint key's row moves down whole and the parts under the keys wait unseen
@@ -778,7 +779,10 @@ account** and lesson 4's answers were under the keys; `src/scripts/try-it.ts`, a
   question and its answers take the smallest text (20px), the answers as 56px keys (review: lesson
   3's answers on the first iPhone SE).
 - **Each next task**: the page scrolls as little as needed to show its words and what it asks to
-  press (our field with its **Enter** key, for typing), the target first when both do not fit.
+  press (our field with its **Enter** key, for typing), the target first when both do not fit. A
+  question whose answers do not fit under it gives way as the first task does (the head, then the
+  smallest text), and stays so to the end of the practice (Try it round 4: lesson 4's second
+  question at 320 × 568 lost its first line above the screen's top).
 - **A try that is not right** (a wrong answer, wrong words typed, another part of the screen): the
   page scrolls as little as needed to show the answer to it whole above the keys (and a phone's
   keyboard), with the answers, our field or the part pressed when both fit (review: at 360 × 740

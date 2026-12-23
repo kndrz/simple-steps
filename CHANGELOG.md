@@ -45,7 +45,14 @@ forks should read **Changed** and **Removed** before pulling).
   in the other app begins; "Got it" gives the focus to those words and leaves the practice where it
   is. On a laptop it stands in the words' column beside the practice, its keys under its words. The
   fold, come-back and look tests walk the first visit with the card open at 320 to 412 px. The card
-  is its own component, `src/components/ComeBack.astro`.
+  is its own component, `src/components/ComeBack.astro`. After a press in the practice, a key of
+  the card standing under Back / Next waits unseen until the page scrolls, as the practice's own
+  parts do.
+- **Try it on a phone: a later question that does not fit gives way too.** Only the first task
+  made the step's head and the question's text smaller when they did not fit; lesson 4's second
+  question (which number to save) lost its first line above the screen at 320 × 568 once the card
+  no longer pushed the practice down. Now each question does the same, and the step stays so to
+  the end of the practice.
 - **Try it, lesson 21 in Lithuanian: the first task names Nustatymai, as step 10 does.** It said
   "the settings with a gear"; English already said **Settings**. `lessons:check` now fails a task
   that presses a part its step names in bold without naming it in bold, word for word.

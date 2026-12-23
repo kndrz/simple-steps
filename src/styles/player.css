@@ -434,6 +434,12 @@ html.has-bottom-keys {
 }
 /* Keys of the usual 64px (outside review of look round 3: 56px on a laptop); 56px on a phone,
    below, like a small key, so the card leaves the picture its room on the first screen. */
+/* After a press in the practice above it, a key of the card standing under Back / Next waits
+   unseen until the page scrolls (src/scripts/try-it.ts › hideUnderKeys), as the practice's parts do. */
+.come-back-keys .button.is-out {
+  opacity: 0;
+  pointer-events: none;
+}
 .come-back-keys .button {
   flex: 1 1 auto;
   min-height: var(--target);
