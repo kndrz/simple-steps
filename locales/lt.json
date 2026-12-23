@@ -19,6 +19,7 @@
     "offWords": "išjunk*, nuimkite varnel*, atžymėk*",
     "phoneWords": "telefon*",
     "skipWords": "praleiskite, šį žingsnį praleiskite, eikite prie, eikite į, pereikite prie, tik perskaitykite, šį ir kitą žingsnį tik perskaitykite",
+    "lackWords": "mikrofon*",
     "textBudget": "240",
     "textBudgetStrict": "true"
   },

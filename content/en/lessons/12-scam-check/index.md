@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "309f7f6d3c3b", practice: "edd38c7bc8b8"}
+translatedFrom: {lang: lt, source: "97f66604fc1d", practice: "edd38c7bc8b8"}
 countryChecked: [short 4, step 7 tip]
 order: 12
 group: safe
@@ -84,11 +84,11 @@ steps:
   - title: Ask if it is a scam
     kind: do
     text: |
-      A call, or no message? First describe it: who wrote or called, what they wanted, how they scared you.
+      A call? Describe it: who called, what they wanted. No message? Write: **I got a text: pay for your parcel today.**
 
       Under the pasted text or your words, write: **Is this a scam? What are the warning signs? What should I do?**
 
-      On a computer, a new line: Shift and Enter. Then press the arrow next to the field.
+      On a computer, a new line: Shift and Enter. Then press the arrow.
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top, with the pasted text and the question in the text field. Enlarged on the right: the round send button with the arrow is circled.'
@@ -102,8 +102,7 @@ steps:
       src: media/shared/chatgpt/phone-answer.svg
       alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
   - title: When it is about money, check for yourself
-    kind: do
-    away: none
+    kind: read
     text: |
       AI cannot see who really sent the message. It can be wrong: it can say that a real message is a scam, or that a scam is real.
 

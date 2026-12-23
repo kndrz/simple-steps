@@ -68,7 +68,7 @@ check:
   - question: Your name is Renée Martin. You make up your own address in the circled field. Which one works?
     image:
       src: third-party/en/01-email/5.webp
-      alt: Google's page “Create an email address”. The field with a made-up address is circled, and an arrow points at it.
+      alt: Google's page “Create an email address”. The empty address field is circled, and an arrow points at it.
       credit: Gmail is a trademark of Google LLC.
     answers:
       - text: renee.martin

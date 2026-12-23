@@ -14,7 +14,7 @@
 # write them as your phone shows them. Use a first name that is common in your country.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: "436051408477", practice: "549cd1b5d1c2"}
+translatedFrom: {lang: lt, source: "0e3b95d9969c", practice: "549cd1b5d1c2"}
 order: 7
 group: talk
 reviewed: 2026-12-19
@@ -88,14 +88,13 @@ steps:
     text: |
       Open your chat with that person. Hold a finger in the field and choose **Paste**.
 
-      On a computer? Paste it into a chat or an email there. Click in the field, press Ctrl and V together (Mac: Cmd and V).
+      On a computer? Paste it into a chat or an email there: click in the field, Ctrl and V (Mac: Cmd and V). None there? Do this lesson on your phone.
 
       Change what you like into your own words.
     image:
       src: media/shared/phone/paste.svg
       alt: 'A messaging app on a phone. A finger is held in the empty text field at the bottom. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
       marked: [Paste]
-    tip: No chat and no email on this computer? Do this lesson on your phone.
   - title: Read it and send it
     kind: do
     away: true

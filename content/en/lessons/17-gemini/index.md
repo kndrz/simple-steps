@@ -45,7 +45,7 @@
 id: 17-gemini
 status: published
 unverified: "steps 6 to 8 need an account: their words and drawings follow Google's help pages (read 2026-12-20), not a signed-in screen. Still to see: the settings path and the tick's words, Temporary chat next to New chat, More at the top of an open chat on a phone, and what a work or school account shows instead"
-translatedFrom: {lang: lt, source: "50da28a8336d", practice: "48437d1aa1dc"}
+translatedFrom: {lang: lt, source: "76de03c33bdb", practice: "48437d1aa1dc"}
 order: 17
 group: ai
 title: Start with Gemini
@@ -58,7 +58,7 @@ teaches: [ai-account, ai-voice, ai-privacy-settings]
 uses: [email-address]
 reviewed: 2026-12-20
 short:
-  - Gemini is an AI app from the company Google, free with a Google account. Press **Open gemini.google.com** below. A window about cookies? Press **Reject all** (if it is not there, first **Read more**).
+  - Gemini is an AI app from the company Google, free with a Google account. Press **Open gemini.google.com** below. A window about cookies? Press **Reject all** (no such key? First **Read more**).
   - Do you have Gmail or an Android phone? Then you already have a Google account.
   - Ask in plain words. Type, speak into the microphone or add a photo (the plus sign).
   - 'Switch off AI training on your chats: **Settings**, **Gemini History**, remove the tick from **Chat content including text & uploads**. Then press **Turn off**.'
@@ -77,7 +77,7 @@ steps:
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}
     text: |
-      Press **Open gemini.google.com**: Gemini opens in a new tab. A window about cookies? Press **Reject all**. Not there? First press **Read more**.
+      Press **Open gemini.google.com**: Gemini opens in a new tab. A window about cookies? Press **Reject all**. No such key? First press **Read more**.
     image:
       src: third-party/en/17-gemini/1.webp
       alt: 'A browser bar with the address gemini.google.com, circled. Under it is the Gemini page: a Sign in button at the top right and a text field for a question at the bottom.'
@@ -113,7 +113,7 @@ steps:
     text: |
       Press the microphone in the text field and speak. Your words become text. Send them as usual.
 
-      The first time, your browser or phone asks to use the microphone. Allow it.
+      The first time, your browser or phone asks to use the microphone. Allow it. No microphone? Press **I did it, next**.
     image:
       src: third-party/en/17-gemini/4.webp
       alt: The Gemini page. An arrow points at the microphone at the right end of the text field, which is circled.
@@ -122,7 +122,7 @@ steps:
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus sign (**+**) (1), then **Upload files** (2). On a phone: **Photos** (2). Pick the photo.
+      Press the plus sign (**+**) (1), then **Upload files** (2). On a phone: **Photos** (2). Pick the photo. No photo on this device? Press **I did it, next**.
 
       Write your question and send it. For example:
 
@@ -176,7 +176,7 @@ steps:
     text: |
       On a computer, press the three dots next to the chat, **More** (1), then **Delete** (2). The dots show when the mouse is on the chat.
 
-      On a phone, open the menu at the top left, then the chat. At the top, press **More** (3), then **Delete** (4). Asked again? **Delete** once more.
+      On a phone, open the menu at the top left, then the chat. At the top, press the three dots (3), then **Delete** (4). Asked again? **Delete** once more.
     image:
       src: media/shared/gemini/delete.svg
       alt: 'Left, a computer: 1 is the three dots next to a chat in Gemini''s side panel, 2 the line with a bin in its menu. Right, a phone with a chat open: 3 is the three dots at the top, 4 the line with a bin.'

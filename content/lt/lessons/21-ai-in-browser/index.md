@@ -89,7 +89,7 @@ steps:
 
       Laukelyje (2) rašykite **Apie ką šis puslapis? Atsakyk 5 sakiniais.** Spauskite rodyklę (3).
 
-      DI mygtuko nėra ar prašo prisijungti? Spauskite **Padariau, toliau**.
+      DI mygtuko nėra, prašo prisijungti ar sutikti? Spauskite **Padariau, toliau**.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'Naršyklė su straipsniu ir DI skydeliu. 1 – apibrėžtas žvaigždutės mygtukas viršuje dešinėje. 2 – laukelis skydelio apačioje su klausimu. 3 – apibrėžtas apvalus mygtukas su rodykle.'

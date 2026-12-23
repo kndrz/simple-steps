@@ -48,7 +48,7 @@ try:
         again: The send key is the dark circle with an arrow, next to the box.
         hint: Press the dark circle to the right of the box.
   done:
-    text: You typed, fixed a mistake and sent it. Next, each part on its own, then for real on your own phone.
+    text: You typed, fixed a mistake and sent it. Next, each part on its own, then for real, on your phone or computer.
     show: sent
 
 check:

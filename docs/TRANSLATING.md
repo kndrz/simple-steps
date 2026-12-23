@@ -113,6 +113,7 @@ as the windows say them in your language (rule `first-visit` names any it misses
 | `offWords` | what tells to switch something off or untick it | switch off, turn off, untick … | išjunk\*, nuimkite varnel\* … |
 | `phoneWords` | what names a phone, so a paragraph that gives a phone's own route reads as one (rule `mark-on`, `unmarked: device`; computer words and the device names count too) | phone, phones … | telefon\* |
 | `skipWords` | what sends the learner past a step, so a folded tip cannot hide that way on (rule `skip-in-tip`) | skip this step, go to the next step, go to step … | praleiskite, eikite prie kito žingsnio, eikite į … |
+| `lackWords` | what a task may need that many computers do not have, so the task says in sight what to do without it (rule `may-lack`) | microphone | mikrofon\* |
 
 Rule `touch` (an error in a published lesson): a step to do in a lesson for computers too that
 says something only a phone does ("hold a finger on the text") says in its text or warning (in

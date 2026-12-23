@@ -1,7 +1,7 @@
 ---
 id: 09-quote-invoice
 status: published
-translatedFrom: {lang: lt, source: "61a9370c9c55", practice: "df21fa564264"}
+translatedFrom: {lang: lt, source: "ba494ceb9897", practice: "df21fa564264"}
 countryChecked: [short 5, step 8 tip]
 order: 9
 group: work
@@ -106,7 +106,7 @@ steps:
     text: |
       In your email or message, hold a finger in the text box, then **Paste**. Delete AI's lines around it, like “Here is…”.
 
-      Fill in the client's name and anything in [square brackets]. Then send it.
+      Fill in the client's name and anything in [square brackets]. Then send it. No client yet? Press **I did it, next**.
     image:
       src: media/shared/phone/paste.svg
       alt: 'A messaging app on a phone. A finger is held in the empty text field at the bottom. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
@@ -119,7 +119,7 @@ steps:
     text: |
       You copied it with the two sheets (1). In your email or message, click in the text box (2), then Ctrl and V (Mac: Cmd and V). Delete AI's lines around it, like “Here is…”.
 
-      Fill in the client's name and anything in [square brackets]. Then send it.
+      Fill in the client's name and anything in [square brackets]. Then send it. No client yet? Press **I did it, next**.
     image:
       src: media/shared/chatgpt/copy-paste.svg
       alt: Left, chatgpt.com. Under ChatGPT's answer the two sheets are ringed (1). An arrow leads right, to a new email at mail.google.com. Its text box is ringed (2).

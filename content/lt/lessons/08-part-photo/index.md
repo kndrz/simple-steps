@@ -30,11 +30,12 @@ uses: [take-photo, ask-ai]
 #   USE_PHOTO, read 2026-12-20 on applelocalization.com). ChatGPT's own words, page catalog lt.51d5826531.json read
 #   2026-12-20: composer.camera „Kamera“, composer.photos „Nuotraukos“, composer.addPhotos „Pridėti nuotraukų“.
 short:
-  - Telefone atsidarykite DI programėlę, pavyzdžiui, ChatGPT, ir paspauskite fotoaparato arba pliuso ženklą.
+  - Telefone žemiau paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Tada – pliuso ženklą ir kamerą.
   - Ryškiai nufotografuokite detalę, jos etiketę arba klaidos kodą ekranėlyje.
   - 'Paklauskite: „Kas tai? Kas dažniausiai genda ir ką tikrinti pirmiausia?“'
   - 'Parašykite, ką žinote: markę, modelį, metus. Atsakymas bus tikslesnis.'
   - DI gali klysti. Prieš užsakydami detalę, jos numerį pasitikrinkite kataloge, o dirbdami su dujomis ar elektra vadovaukitės gamintojo instrukcija.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/parts-counter.svg
   alt: Žmogus padėjo ant prekystalio nudilusį krumpliaratį ir klausia, kas tai. Pagalbininkas prie detalių lentynų rodo dvi panašias detales. Viena pažymėta žalia varnele, kita – raudonu kryžiuku.
@@ -63,9 +64,9 @@ steps:
     text: |
       Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
 
-      Šalia teksto laukelio paspauskite pliuso ženklą **+** (1), tada **Kamera** (2). „iPhone“ telefone – **Fotografuoti** (3). Jei telefonas paklaus, ar leisti naudotis kamera, leiskite.
+      Šalia teksto laukelio paspauskite pliuso ženklą **+** (1), tada **Kamera** (2). „iPhone“ telefone – **Fotografuoti** (3). Paklaus dėl kameros? Leiskite.
 
-      Kompiuteryje? Šią pamoką tęskite telefone.
+      Kompiuteryje? Telefone atverkite šią pamoką nuo pradžios.
     image:
       src: media/shared/chatgpt/phone-plus-camera.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – pirmoji meniu eilutė su fotoaparatu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – antroji jo meniu eilutė su fotoaparatu.'

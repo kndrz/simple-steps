@@ -141,7 +141,7 @@ check:
   - question: Papasakojote „Copilot“ apie savo kelio operaciją. Nenorite, kad jis tokius dalykus apie jus kauptų. Ką darote?
     image:
       src: media/shared/copilot/settings.svg
-      alt: „Copilot“ nustatymai. Skaičiumi 1 pažymėtas skyrius su žmogaus ženklu. Skaičiumi 2 – du dar įjungti jungikliai, apibrėžti kartu.
+      alt: '„Copilot“ nustatymai. 1 – skyrius su žmogaus ženklu. Jame keturi jungikliai, visi įjungti: 2 – pirmasis, 3 – paskutinis.'
     answers:
       - text: Nustatymuose išjungiu jo atmintį.
         right: true

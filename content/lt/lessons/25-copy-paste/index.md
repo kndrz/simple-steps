@@ -35,7 +35,7 @@ steps:
     text: |
       Išbandykite iš karto, žinučių programėlės kopijoje.
 
-      Kiti žingsniai – tas pats tikrai.
+      Kiti žingsniai – tas pats tikrai. Kompiuteryje užtenka paspausti pele.
   - title: Nukopijuokite žinutę
     kind: do
     away: true
@@ -54,7 +54,7 @@ steps:
     text: |
       Atverkite užrašų programėlę ir pradėkite naują užrašą (nėra – pokalbio laukelis, nesiųskite). Palaikykite jame pirštą ir atleiskite: atsiras burbulas. Pasirinkite **Įklijuoti**.
 
-      Kompiuteryje atverkite „Užrašinę“ („Mac“ – „Užrašai“, „Chromebook“ – naują el. laišką), spustelėkite, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).
+      Kompiuteryje atverkite „Užrašinę“ („Mac“ – naują užrašą, „Chromebook“ – naują el. laišką), spustelėkite, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).
     image:
       src: media/shared/basics/note-paste.svg
       alt: 'Naujas tuščias užrašas telefone. Pirštas laikomas užraše, virš jo – tamsus burbulas. Dešinėje padidinta: apibrėžta pirmoji burbulo dalis – įklijuoti.'
@@ -64,7 +64,7 @@ steps:
     kind: do
     away: true
     text: |
-      Užraše, pokalbyje ar laiške dukart bakstelėkite žodį. Patempkite du žymeklius (1) per žodžius, kurių reikia. Pasirinkite **Kopijuoti** (2).
+      Ten, kur įklijavote, dukart bakstelėkite žodį. Patempkite du žymeklius (1) per žodžius, kurių reikia. Pasirinkite **Kopijuoti** (2).
 
       Kompiuteryje pažymėkite tuos žodžius pele ir paspauskite „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
     image:

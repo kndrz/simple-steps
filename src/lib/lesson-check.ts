@@ -5,7 +5,7 @@
  */
 import { goesAway, ownTabName, unplacedSteps, wayBackLines, webAddresses } from './come-back.ts';
 import { SITE_SCREENS } from './links.ts';
-import { forwardKeys } from './progress/devices.ts';
+import { EVERY_DEVICE, forwardKeys } from './progress/devices.ts';
 import { checkMacKeys } from './in-sight.ts';
 import {
   BROWSER_WAYS,
@@ -203,10 +203,22 @@ export function positionWordsOf(meta: Record<string, unknown> | undefined): Posi
  * - `skip`: words that send the learner past a step, "skip this step", "go to the next step"
  *   (meta.skipWords): after a question in a folded tip ("Nothing asked? Go to the next step.") they
  *   hide the way on of a learner who does not meet the step (rule `skip-in-tip`).
+ * - `lack`: things a task may need that a computer often does not have, "microphone", "mikrofon*"
+ *   (meta.lackWords): a task a computer sees that names one says in sight what to do without it
+ *   (rule `may-lack`).
  * Same format as the other lists: comma-separated, small letters, a * ends a stem.
  */
 /** The keys of the optional lists in locales/<lang>.json › meta (HintWords): new-locale leaves them empty. */
-export const HINT_WORDS = ['touchWords', 'computerWords', 'hardWords', 'cookieWindows', 'offWords', 'phoneWords', 'skipWords'] as const;
+export const HINT_WORDS = [
+  'touchWords',
+  'computerWords',
+  'hardWords',
+  'cookieWindows',
+  'offWords',
+  'phoneWords',
+  'skipWords',
+  'lackWords',
+] as const;
 
 export interface HintWords {
   touch: string[];
@@ -217,6 +229,8 @@ export interface HintWords {
   phone?: string[];
   /** Words that send the learner past a step, "skip this step", "go to step" (meta.skipWords): rule skip-in-tip. */
   skip?: string[];
+  /** Things a computer often does not have, "microphone" (meta.lackWords): rule may-lack. */
+  lack?: string[];
 }
 
 export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWords {
@@ -237,6 +251,7 @@ export function hintWordsOf(meta: Record<string, unknown> | undefined): HintWord
       }),
     phone: list(meta?.phoneWords),
     skip: list(meta?.skipWords),
+    lack: list(meta?.lackWords),
   };
 }
 
@@ -919,6 +934,7 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   if (hints) checkTouch(lesson, hints, add);
   if (hints) checkSkipInTip(lesson, hints, add);
   if (hints) checkSkipUnfinished(lesson, hints, stepKeys, add);
+  if (hints) checkMayLack(lesson, hints, stepKeys, add);
   checkLinkMidTask(lesson, add);
   checkMacKeys(lesson, add);
   if (hints) checkFirstVisit(lesson, hints, add);
@@ -1481,6 +1497,42 @@ function checkSkipUnfinished(lesson: Lesson, words: HintWords, keys: { tick: str
         `"${clip(found.trim())}" sends a learner past this task without its tick${keys?.skip ? ` (**${keys.skip}** gives none)` : ''}: the lesson stays unfinished for them, and its end sends them back here. When the step has nothing to do for them, say ${tick ? `"Press **${tick}**."` : 'the key that ticks it'} (meta.skipWords) (docs/LESSONS.md#step-kinds)`,
       );
     }
+  }
+}
+
+/** The devices that are computers (src/lib/progress/devices.ts › EVERY_DEVICE). */
+const COMPUTERS: readonly string[] = ['windows', 'mac', 'chromebook'];
+
+/**
+ * A task a computer sees that needs something many computers do not have (meta.lackWords: a desktop
+ * often has no microphone) says in sight, in its text, what to do without it: a question that names
+ * the thing, answered with the key that ticks, "No microphone? Press **I did it, next**." Without
+ * that line the learner cannot tick the task truthfully, and **Skip this step** leaves the lesson
+ * unfinished (clarity round 6: lessons 17 to 19, step 4). Rule `may-lack`, an error; silent while a
+ * language has no meta.lackWords.
+ */
+function checkMayLack(lesson: Lesson, words: HintWords, keys: { tick: string[]; skip?: string } | undefined, add: Add) {
+  if (!words.lack?.length || !keys?.tick.length) return;
+  const lack = words.lack.map(wordPattern);
+  const ticks = keys.tick.map(wordPattern);
+  for (const [i, step] of lesson.steps.entries()) {
+    if (step.kind !== 'do') continue;
+    const devices = step.only ?? lesson.platforms ?? EVERY_DEVICE;
+    if (!devices.some((d) => COMPUTERS.includes(d))) continue;
+    const text = (step.text ?? '').replace(/\*\*/g, '');
+    const named = words.lack.filter((_, k) => lack[k]?.test(text));
+    if (!named.length) continue;
+    const answered = (text.match(/[^.!?…\n]*\?\s+[^.!?…\n]*[.!…]?/g) ?? []).some((s) => {
+      const at = s.indexOf('?');
+      return lack.some((w) => w.test(s.slice(0, at))) && ticks.some((t) => t.test(s.slice(at + 1)));
+    });
+    if (answered) continue;
+    add(
+      'error',
+      'may-lack',
+      `step ${i + 1}`,
+      `the task needs a ${named[0]}, which many computers do not have: say in the text what to do without one, a question that names it and the key that ticks, "No ${named[0]}? Press **${keys.tick[0]}**." (meta.lackWords) (docs/LESSONS.md#step-kinds)`,
+    );
   }
 }
 

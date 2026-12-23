@@ -36,7 +36,7 @@
 id: 01-email
 status: published
 unverified: steps 1 to 6 were read off Google's real sign-up pages (capture/01-email.ts, 2026-12-20); step 1's Add account comes from Google's help page, and the words of steps 7 and 8 (Next on the code page, Skip, I agree) and the same-phone check from Google's help, because a script cannot reach those pages (capture/manual/01-email.md, Words)
-translatedFrom: {lang: lt, source: "f9a33f48649e", practice: "96bd1f175226"}
+translatedFrom: {lang: lt, source: "e0ebec3c4ff3", practice: "e7ead8db4c46"}
 order: 1
 reviewed: 2026-12-20
 group: talk
@@ -146,7 +146,7 @@ steps:
     text: |
       Nothing asked? Press **I did it, next**. Type your phone number, press **Next**. Type the SMS code (1) in the field (2), press **Next**.
 
-      A QR code on a computer (3)? Point the phone's camera at it. A text to send? Send it. On this phone? Choose SMS. None? Use a computer.
+      A QR code on a computer (3)? Point the phone's camera at it. On this phone? Choose SMS, or use a computer. Asked to send an SMS? Send it.
     image:
       src: media/shared/email/phone-code.svg
       alt: 'Two ways. A text message with a 6-digit code (1), then a page with the code field (2) and its button, circled. Beside them, a QR code on a computer screen (3) and a phone camera aimed at it.'
@@ -175,4 +175,4 @@ steps:
 ---
 Have an Android phone? Then you most likely have a Gmail address already. To see it, open the Gmail app and press the round picture at the top right.
 
-It is easiest to read the lesson on one device and make the email address on another. Only have a phone? That works too: the lesson and Google will be in separate tabs.
+It is easiest on a computer, with your phone beside you. Only have a phone? That works too: the lesson and Google will be in separate tabs.

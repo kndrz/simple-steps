@@ -158,7 +158,7 @@ steps:
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |
-      Paspauskite pliusą (**+**) (1), tada **Nuotraukos** (2). „iPhone“ – **Nuotraukų biblioteka** (3). Kompiuteryje – **Pridėti nuotraukų** (4). Pasirinkite nuotrauką.
+      Paspauskite pliusą (**+**) (1), tada **Nuotraukos** (2). „iPhone“ – **Nuotraukų biblioteka** (3). Kompiuteryje – **Pridėti nuotraukų** (4). Pasirinkite nuotrauką. Įrenginyje nuotraukų nėra? Spauskite **Padariau, toliau**.
 
       Parašykite klausimą ir išsiųskite, pavyzdžiui:
 
@@ -207,9 +207,9 @@ steps:
   - title: Ištrinkite nebereikalingus pokalbius
     kind: do
     text: |
-      Be paskyros spauskite **Padariau, baigti**. Telefone atverkite šoninį meniu (du brūkšniai kairėje). Kompiuteryje – pelę ant pokalbio.
+      Be paskyros spauskite **Padariau, baigti**. Telefone atverkite šoninį meniu (du brūkšniai kairėje). Kompiuteryje užveskite pelę ant pokalbio.
 
-      Trys taškai (1), **Ištrinti** (2). Telefone taškų nėra? Laikykite pirštą ant pokalbio. Failus pasilikti? Nuimkite jų varnelę. Tada **Ištrinti pokalbį**: atkurti nebus galima.
+      Trys taškai (1), **Ištrinti** (2). Taškų nėra? Laikykite pirštą ant pokalbio. Failus pasilikti? Nuimkite jų varnelę. Tada **Ištrinti pokalbį**: atkurti nebus galima.
     image:
       src: media/shared/chatgpt/delete.svg
       alt: „ChatGPT“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 – apibrėžti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.

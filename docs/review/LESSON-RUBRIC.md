@@ -83,5 +83,10 @@ change: the way back on a phone), new rule `skip-in-tip`; [clear-r4.webp](clear-
 (2026-12-22) checked the outside review of round 4 the same way, then read again with a fifth
 reader, a checker: 25 MAJOR, 24 fixed (the other is the way back from another app, a layout
 change); most were a task that sent the learner past its tick, so the lesson could never be
-finished: new rule `skip-unfinished`; [clear-r5.webp](clear-r5.webp).
+finished: new rule `skip-unfinished`; [clear-r5.webp](clear-r5.webp). Round 6
+(2026-12-22) checked round 5's outside review (15 of 15 fixed), then read again with extra care for
+one learner on one device from the first step to the end: 23 MAJOR, 19 fixed (open: the tab to work
+in is named only in Help on a phone, and lessons 23 and 25 draw a phone for a computer); most were a
+task some learners cannot do (no microphone, no photo, no message to check): new rule `may-lack`;
+[clear-r6.webp](clear-r6.webp).
 

@@ -53,7 +53,7 @@ steps:
       2. Tarpas: ilgiausias klavišas.
       3. Klaida: rodyklė su kryželiu ištrina raidę prieš brūkšnelį.
 
-      Kompiuteryje: didžiajai raidei – „Shift“, klaidai – „Backspace“.
+      Kompiuteryje: laikykite „Shift“ ir paspauskite raidę, klaidai – „Backspace“.
     image:
       src: media/shared/basics/keyboard-keys.svg
       alt: 'Telefono klaviatūra, jos apačia padidinta. 1 – rodyklė aukštyn, 2 – ilgasis tarpo klavišas, 3 – rodyklė su kryželiu.'
@@ -62,7 +62,7 @@ steps:
     kind: do
     away: true
     text: |
-      Dabar tikrai. Telefone raskite užrašų programėlę – jos piktograma panaši į bloknotą. Paspauskite ją.
+      Dabar tikrai. Raskite užrašų programėlę – jos piktograma panaši į bloknotą. Paspauskite ją.
 
       Jos nėra? Atverkite bet kurį žinučių pokalbį. Paspauskite rašymo laukelį apačioje.
 
@@ -75,7 +75,7 @@ steps:
     kind: do
     away: true
     text: |
-      Užrašų programėlėje pradėkite naują užrašą: paspauskite pliuso ženklą **+** arba pieštuką (1). Pokalbyje ar laiške to nereikia: rašote jo laukelyje.
+      Užrašų programėlėje pradėkite naują užrašą: paspauskite pliuso ženklą **+** arba pieštuką (1). „Užrašinėje“, pokalbyje ar laiške to nereikia: rašykite iš karto.
 
       Parašykite trumpą sąrašą (2), pavyzdžiui: duona, pienas, obuoliai. Pokalbio ar laiško nesiųskite.
     image:

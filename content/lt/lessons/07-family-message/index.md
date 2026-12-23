@@ -86,14 +86,13 @@ steps:
     text: |
       Atidarykite pokalbį su tuo žmogumi. Palaikykite pirštą laukelyje ir pasirinkite **Įklijuoti**.
 
-      Kompiuteryje? Įklijuokite į pokalbį ar el. laišką jame: spustelėkite laukelį, tada „Ctrl“ ir „V“ kartu („Mac“ – „Cmd“ ir „V“).
+      Kompiuteryje? Įklijuokite į pokalbį ar el. laišką jame: spustelėkite laukelį, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Nėra? Pamoką darykite telefone.
 
       Pakeiskite, ką norite, savais žodžiais.
     image:
       src: media/shared/phone/paste.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas tuščiame teksto laukelyje apačioje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Kompiuteryje nėra nei pokalbių, nei el. pašto? Šią pamoką darykite telefone.
   - title: Perskaitykite ir išsiųskite
     kind: do
     away: true

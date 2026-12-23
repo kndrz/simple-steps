@@ -89,11 +89,11 @@ steps:
   - title: Paklauskite, ar tai sukčiai
     kind: do
     text: |
-      Skambutis ar žinutės nėra? Pirma aprašykite savais žodžiais: kas rašė ar skambino, ko prašė, kuo gąsdino.
+      Skambutis? Aprašykite: kas skambino, ko prašė. Žinutės nėra? Parašykite: **Gavau žinutę: sumokėkite už siuntinį šiandien.**
 
       Po įklijuotu tekstu ar aprašymu parašykite: **Ar tai sukčiai? Kokie įspėjamieji ženklai? Ką man daryti?**
 
-      Kompiuteryje nauja eilutė – „Shift“ ir „Enter“. Tada paspauskite rodyklę šalia laukelio.
+      Kompiuteryje nauja eilutė – „Shift“ ir „Enter“. Tada paspauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-send.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – įklijuotas tekstas ir klausimas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
@@ -107,8 +107,7 @@ steps:
       src: media/shared/chatgpt/phone-answer.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
   - title: Dėl pinigų pasitikrinkite patys
-    kind: do
-    away: none
+    kind: read
     text: |
       DI nemato, kas iš tikrųjų atsiuntė žinutę. Jis gali suklysti į abi puses: tikrą žinutę palaikyti apgavyste, o apgavystę – tikra.
 

@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "7f40541c520b", practice: "61181ef9f78d"}
+translatedFrom: {lang: lt, source: "ae84dedeeddc", practice: "61181ef9f78d"}
 countryChecked: [step 7 tip]
 order: 11
 group: work
@@ -54,11 +54,11 @@ steps:
     text: |
       Press **Open chatgpt.com**. Cookie window? **Reject non-essential**.
 
-      Text on a screen? Hold a finger on it, drag the markers over the lines, **Copy**. In the field, **Paste** (1).
+      Document on your phone? Open it, hold a finger on the text, drag the markers, **Copy**. In the field, **Paste** (1).
 
-      Paper? **+** (2), **Camera** (3); iPhone: **Take Photo** (4). Take the photo, then ✓ (iPhone: **Use Photo**).
+      Paper? **+** (2), then Android: **Camera** (3), iPhone: **Take Photo** (4). Take the photo, then ✓ (iPhone: **Use Photo**).
 
-      No names or account numbers.
+      Share only what you need.
     image:
       src: media/shared/chatgpt/phone-plus-camera-paste.svg
       alt: 'Three phones with ChatGPT. First: a finger held in the field, 1 the menu choice to paste. Android: 2 the plus sign, 3 the line with a camera. iPhone: 2 its plus sign, 4 its line with a camera.'
@@ -73,13 +73,13 @@ steps:
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Press **Open chatgpt.com**. A window about cookies? **Reject non-essential**.
+      Press **Open chatgpt.com**. Cookie window? **Reject non-essential**.
 
       Select the text with the mouse (1), Ctrl and C. Click in the field (2), Ctrl and V (Mac: Cmd, not Ctrl).
 
-      Paper? Open this lesson on your phone.
+      Paper? On your phone, open this website, then this lesson.
 
-      Share only the lines you need, without names, addresses or account numbers.
+      Share only the lines you need, without names or account numbers.
     image:
       src: media/shared/chatgpt/copy-document.svg
       alt: 'Left, a document in a window on a computer: three of its lines selected in blue, the mouse pointer next to them (1). An arrow leads right, to chatgpt.com: the empty text field is circled (2).'

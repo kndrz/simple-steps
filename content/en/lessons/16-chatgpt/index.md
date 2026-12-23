@@ -61,7 +61,7 @@
 # button does and keep the English name next to it.
 id: 16-chatgpt
 status: published
-translatedFrom: {lang: lt, source: "a0dba74db72c", practice: "23a9534d26c3"}
+translatedFrom: {lang: lt, source: "6f95df3209a5", practice: "23a9534d26c3"}
 unverified: the first page, the sign-up window, the photo menu and the settings were read live, signed out (2026-12-20); what the sign-up asks for, your name and the profile menu, the switch's name when signed in, the place of Temporary and the delete words come from OpenAI's help pages and its message catalog; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 16
 group: ai
@@ -143,7 +143,7 @@ steps:
   - title: Ask about a photo
     kind: do
     text: |
-      Press the plus (**+**) (1), then **Photos** (2). On an iPhone: **Photo Library** (3). On a computer: **Add photos** (4). Pick the photo.
+      Press the plus (**+**) (1), then **Photos** (2). On an iPhone: **Photo Library** (3). On a computer: **Add photos** (4). Pick the photo. No photo on this device? Press **I did it, next**.
 
       Write your question and send it. For example:
 

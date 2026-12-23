@@ -87,7 +87,7 @@ steps:
   - title: Pakeiskite toną
     kind: do
     text: |
-      Atsakymas ne toks, kokio norėjote? Pasakykite tai vienu žodžiu ar sakiniu (1):
+      Pabandykite kitą toną – vienu žodžiu ar sakiniu (1):
 
       **Griežčiau.**
 

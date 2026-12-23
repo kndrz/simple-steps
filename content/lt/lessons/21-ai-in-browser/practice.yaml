@@ -83,7 +83,7 @@ try:
       show: ai-page
       ask: Atidarykite **„Gemini“ narš. „Chrome“**.
       feedback:
-        right: Atsidaro „Gemini“ nustatymai. Juose – du jungikliai.
+        right: Atsidaro „Gemini“ nustatymai.
         again: Ieškokite eilutės su DI pavadinimu, **„Gemini“ narš. „Chrome“**.
         hint: Tai pirmoji eilutė.
     - do: tap
@@ -95,9 +95,9 @@ try:
       feedback:
         right: Išjungta. Atidarius „Gemini“, jūsų skirtukas nebesiunčiamas pats.
         again: Skirtuko bendrinimo jungiklis – žemiau.
-        hint: Paspauskite antrąją eilutę, apie skirtuko bendrinimą.
+        hint: Paspauskite eilutę apie skirtuko bendrinimą.
   done:
-    text: 'Pratime išjungta. Dabar tikrai, naršyklėje „Chrome“, kaip čia: paspauskite tris taškus, tada **Nustatymai**.'
+    text: 'Pratime išjungta. Dabar tikrai: naršyklėje „Chrome“ – kaip čia, „Edge“ – kaip 9 žingsnyje.'
 
 # „Pasitikrinkite“ (docs/LESSONS.md, „Try it and Check yourself“). Verčiant: atsakymų tvarka, right: ir
 # paveikslėliai lieka.

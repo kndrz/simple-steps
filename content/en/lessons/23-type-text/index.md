@@ -8,7 +8,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "354fd5c5ee55", practice: "495e2572599c"}
+translatedFrom: {lang: lt, source: "f0c5c22dcc94", practice: "13001865f404"}
 order: 23
 group: device
 title: Type in a box
@@ -55,7 +55,7 @@ steps:
       2. A space: the longest key.
       3. A mistake: the arrow with a cross deletes the letter before the line.
 
-      On a computer: Shift for a capital letter, Backspace for a mistake.
+      On a computer: hold Shift and press the letter for a capital; Backspace for a mistake.
     image:
       src: media/shared/basics/keyboard-keys.svg
       alt: 'A phone keyboard, its lower part enlarged. 1 is the arrow pointing up, 2 the long space key, 3 the arrow with a cross.'
@@ -64,7 +64,7 @@ steps:
     kind: do
     away: true
     text: |
-      Now for real. Find the notes app on your phone: its icon looks like a notepad. Press it.
+      Now for real. Find the notes app: its icon looks like a notepad. Press it.
 
       No notes app? Open any chat in your messages. Press the box at the bottom where you type.
 
@@ -77,7 +77,7 @@ steps:
     kind: do
     away: true
     text: |
-      In the notes app, start a new note: press the plus sign **+** or the pencil (1). In a chat or an email, skip this: you type in its box.
+      In the notes app, start a new note: press the plus sign **+** or the pencil (1). In Notepad, a chat or an email, skip this: just type.
 
       Type a short list (2), for example: bread, milk, apples. In a chat or an email, do not send it.
     image:

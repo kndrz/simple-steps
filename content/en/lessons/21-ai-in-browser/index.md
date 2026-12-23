@@ -32,7 +32,7 @@
 # see them on a screen, describe the line by its place instead of guessing its name.
 id: 21-ai-in-browser
 status: published
-translatedFrom: {lang: lt, source: "a1a763db5398", practice: "e3a697b956fd"}
+translatedFrom: {lang: lt, source: "980b9090ff69", practice: "4584ed4bd25f"}
 countryChecked: [step 1 tip, step 2 tip]
 order: 21
 group: safe
@@ -88,7 +88,7 @@ steps:
 
       In the field (2), write **What is this page about? Answer in five sentences.** Press the arrow (3).
 
-      No AI button, or it asks you to sign in? Press **I did it, next**.
+      No AI button, or it asks to sign in or agree? Press **I did it, next**.
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'The browser with an article and the AI panel. 1: the star button at the top right, circled. 2: the field at the bottom of the panel, with a question. 3: the round arrow button next to it, circled.'

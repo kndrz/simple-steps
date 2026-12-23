@@ -31,7 +31,7 @@
 # "Start with ..." are the titles of lessons 16 to 19.
 id: 15-choose-ai
 status: published
-translatedFrom: {lang: lt, source: "02db9ae4294b", practice: "60a48f408d7b"}
+translatedFrom: {lang: lt, source: "9a006fd51ff9", practice: "60a48f408d7b"}
 countryChecked: [step 4 tip]
 order: 15
 group: ai
@@ -48,7 +48,7 @@ short:
   - 'You do not want to compare? [Start with ChatGPT](lesson:16-chatgpt). It is the best known, and in many countries it works without an account.'
   - You have a Google account (an Android phone, Gmail)? Choose [Gemini](lesson:17-gemini). You sign in to Windows or Outlook? Choose [Copilot](lesson:19-copilot).
   - The free version is enough. Close every offer to pay.
-  - In any of them, switch off the settings that let the app learn from your chats.
+  - In any of them, switch off the settings that let the app learn from your chats and remember them.
 explain:
   image: media/shared/explain/four-counters.svg
   alt: 'A hall with four counters side by side. Behind each stands the same kind of helper, under a sign with a plain shape: a circle, a square, a triangle, a diamond. A person looks at them.'
@@ -129,23 +129,23 @@ steps:
     image:
       src: media/shared/ai-basics/training-off.svg
       alt: A list of settings in an AI app. The middle one, about learning from your chats, has its switch still on, and circled.
-  - title: Still not sure? Ask two of them
+  - title: Ask two of them
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Think of a real question of your own. Press **Open chatgpt.com**: its address, chatgpt.com, is marked in the picture. A window about cookies? Press **Reject non-essential**. Then ask your question.
+      Think of a real question of your own. Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**. Type your question in the field and press the arrow.
 
-      Remember the question: in the next step you ask a second app the same.
+      Remember the question: in the next step you ask a second app the same question.
     image:
-      src: media/shared/chatgpt/open.svg
-      alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.
+      src: media/shared/chatgpt/send.svg
+      alt: The ChatGPT page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
   - title: Ask Copilot the same, and compare
     kind: do
     open: {url: https://copilot.com, name: Copilot}
     text: |
       Press **Open copilot.com** and ask exactly the same question. A strip about cookies? Press **Reject**.
 
-      You see “Sign into Copilot”? Press nothing there: stay with ChatGPT. Otherwise choose the app whose answer you understood at once.
+      You see “Sign into Copilot”? Press nothing there: stay with ChatGPT and press **I did it, finish**. Otherwise choose the app whose answer you understood at once.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: The same question, ringed at the top, with arrows to two phones. Each shows a different answer. Neither one is marked. You choose.
