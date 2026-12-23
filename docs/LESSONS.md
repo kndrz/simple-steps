@@ -884,7 +884,9 @@ fix (`I am comign`).
   types that, not **vertėjas**), and the tasks press the parts in the order the step's text names
   them, skipping none: the screen does not start on a page the step presses its way into ("Press
   your name, then **Settings**" starts one page earlier, where your name is a row), and a row the
-  step names in bold between two presses is pressed too (`lessons:check`). Where the step gives the
+  step names in bold between two presses is pressed too; a part the step names in bold, the task
+  that presses it names in bold too, not described ("the settings with a gear" where the step says
+  **Nustatymai**) (`lessons:check`). Where the step gives the
   phone's word apart ("On a phone that line is called **History**"), the practice, on a phone-sized
   screen, uses the phone's word; its end text names both. The practice copies nothing for real: a
   **Copy** task says so ("This is only practice, so nothing was copied"), unless the practice pastes

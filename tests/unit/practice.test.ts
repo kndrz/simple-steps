@@ -672,6 +672,41 @@ describe('lesson checks of practice.yaml', () => {
     expect(errors(pressing('settings', 'location', 'improve'))).toEqual([]);
   });
 
+  it('a part its step names in bold is named in bold by the task that presses it (Lithuanian lesson 21 said "the settings with a gear")', () => {
+    const step = lesson(2, { recipe: 'app-tour' });
+    step.steps[0] = { ...step.steps[0]!, text: 'Press your name, then **Settings**. Switch off **Help improve**.' };
+    const rows = [
+      { id: 'name', name: 'Your name', icon: 'user' },
+      { id: 'settings', name: 'Settings', icon: 'settings' },
+      { id: 'improve', name: 'Help improve', switch: true },
+    ];
+    const asking = (...asks: [string, string][]) =>
+      parsed({
+        try: {
+          step: 1,
+          screen: 'settings',
+          words: { pages: [{ id: 'main', title: 'Menu', rows }] },
+          tasks: asks.map(([target, ask]) => ({ do: 'tap', target, ask, feedback: { right: 'Y', again: 'N', hint: 'H' } })),
+          done: { text: 'Now for real: press **Settings**.' },
+        },
+      });
+    const errors = (p: Practice) => issues(p, step).filter((i) => i.level === 'error');
+    expect(
+      errors(asking(['name', 'Press your name.'], ['settings', 'Press **Settings**.'], ['improve', 'Switch off **Help improve**.'])),
+    ).toEqual([]);
+    // The old Lithuanian lesson 21: the part described, not named as the step names it.
+    expect(
+      errors(
+        asking(['name', 'Press your name.'], ['settings', 'Press the settings with a gear.'], ['improve', 'Switch off **Help improve**.']),
+      ),
+    ).toMatchObject([
+      {
+        where: 'practice › try › task 2 › ask',
+        message: expect.stringMatching(/names \*\*Settings\*\* in bold, the task that presses it does not/),
+      },
+    ]);
+  });
+
   it('the practice skips no press its step names (lesson 19 started on the menu behind your name and never pressed it)', () => {
     const step = lesson(2, { recipe: 'app-tour' });
     step.steps[0] = { ...step.steps[0]!, text: 'Press your name, then **Settings** and **Privacy**. Switch off **Help improve**.' };

@@ -46,6 +46,9 @@ forks should read **Changed** and **Removed** before pulling).
   is. On a laptop it stands in the words' column beside the practice, its keys under its words. The
   fold, come-back and look tests walk the first visit with the card open at 320 to 412 px. The card
   is its own component, `src/components/ComeBack.astro`.
+- **Try it, lesson 21 in Lithuanian: the first task names Nustatymai, as step 10 does.** It said
+  "the settings with a gear"; English already said **Settings**. `lessons:check` now fails a task
+  that presses a part its step names in bold without naming it in bold, word for word.
 - **A Practise page and a quick look back (decision 010).** `/practice/` lists every lesson with a
   Try it or questions, level by level in the walking order: its name, "Try it" (the step that holds
   it) and "Check yourself". Static, in the sitemap, linked from the row on top of the lists and from

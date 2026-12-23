@@ -1982,12 +1982,31 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
     if (theirs) notWhole('practice › try › done', name, theirs);
     else if (!words.includes(name)) odd('practice › try › done', name);
   }
-  // The same order as the step: a part a task presses, found by its name in the step's text (not
-  // the tip: other cases, in their own order), comes after the parts the tasks before it pressed.
   const said = own
     .map((s) => (s.kind === 'do' ? s.text : ''))
     .join('\n')
     .toLowerCase();
+  // A part the step's text names in bold is named so in the task that presses it, word for word: the
+  // learner looks for that word on the real screen (Lithuanian lesson 21 asked for "the settings with
+  // a gear" where its step says **Nustatymai**). A name in plain words in the step may be said freely.
+  for (const { task, at, names } of asks) {
+    if (task.do !== 'tap') continue;
+    const bolds = new Set(boldNames([task.ask]).map((b) => b.toLowerCase()));
+    const named = [task.target]
+      .flat()
+      .map((id) => names.get(id))
+      .filter((name): name is string => Boolean(name) && said.includes(`**${name!.toLowerCase()}**`));
+    if (named.length && !named.some((name) => bolds.has(name.toLowerCase()))) {
+      add(
+        'error',
+        'practice',
+        at,
+        `step ${t.step} names **${named[0]}** in bold, the task that presses it does not: name it in bold, word for word (docs/LESSONS.md#try-it-and-check-yourself)`,
+      );
+    }
+  }
+  // The same order as the step: a part a task presses, found by its name in the step's text (not
+  // the tip: other cases, in their own order), comes after the parts the tasks before it pressed.
   const names = namesOf(t);
   let before: { at: number; name: string } | undefined;
   for (const [i, task] of t.tasks.entries()) {
