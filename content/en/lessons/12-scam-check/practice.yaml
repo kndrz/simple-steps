@@ -20,7 +20,7 @@ try:
       hold: true
       target: message
       show: chat
-      ask: Hold your finger on the text, not the link, until a menu appears.
+      ask: Hold your finger on the text, not the link, until a menu appears (on a computer, click it).
       wrong:
         link: 'That is the link: leave it. Hold your finger on the text above it.'
       feedback:

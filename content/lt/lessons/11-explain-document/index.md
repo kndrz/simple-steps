@@ -11,7 +11,7 @@ recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-explain]
-uses: [ask-ai, ai-photo]
+uses: [copy-paste, ask-ai, ai-photo]
 platforms: [android, iphone, windows, mac, chromebook]
 # Facts checked 2026-12-14:
 # - Photos are added with the "+" next to the message field: https://help.openai.com/lt-lt/articles/8400551-chatgpt-image-inputs-faq
@@ -58,7 +58,7 @@ steps:
 
       Popierius? **+** (2), **Kamera** (3), o „iPhone“ – **Fotografuoti** (4). Fotografuokite, tada ✓ („iPhone“ – **Naudoti nuotrauką**).
 
-      Siųskite tik tai, ko reikia.
+      Rodykite tik tai, ko reikia.
     image:
       src: media/shared/chatgpt/phone-plus-camera-paste.svg
       alt: 'Trys telefonai su „ChatGPT“. Pirmas: pirštas laukelyje, 1 – meniu punktas įklijuoti. „Android“: 2 – pliusas, 3 – eilutė su fotoaparatu. „iPhone“: 2 – pliusas, 4 – jo eilutė su fotoaparatu.'
@@ -66,20 +66,19 @@ steps:
       unmarked: {Kopijuoti: earlier, Naudoti nuotrauką: later}
     tip: |
       Kiekvienam puslapiui – atskira nuotrauka: vėl paspauskite **+** ir **Kamera**. Fotografuokite iš viršaus, šviesioje vietoje. Jei telefonas paklaus, ar leisti naudotis kamera, leiskite. Nemokamai per dieną galima įkelti tik kelias nuotraukas.
-
-      Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
   - title: Parodykite dokumentą „ChatGPT“
     kind: do
     only: [windows, mac, chromebook]
+    away: true
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Spauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**.
 
-      Pažymėkite tekstą pele (1), „Ctrl“ ir „C“. Spustelėkite laukelį (2), „Ctrl“ ir „V“ („Mac“ – „Cmd“, ne „Ctrl“).
+      Pažymėkite tekstą pele (1) arba visą – „Ctrl“ ir „A“. Tada „Ctrl“ ir „C“. Spustelėkite laukelį (2), „Ctrl“ ir „V“ („Mac“ – „Cmd“, ne „Ctrl“).
 
       Popierius? Telefone atsidarykite šią svetainę ir šią pamoką.
 
-      Siųskite tik reikalingas eilutes – be vardų, adresų, sąskaitų numerių.
+      Rodykite tik tai, ko reikia.
     image:
       src: media/shared/chatgpt/copy-document.svg
       alt: 'Kairėje – dokumentas kompiuterio lange, trys jo eilutės pažymėtos mėlynai, prie jų pelės žymeklis (1). Rodyklė veda į dešinę, į chatgpt.com: apibrėžtas tuščias teksto laukelis (2).'
@@ -89,8 +88,6 @@ steps:
       PDF failas? Atsidarykite jį ir pažymėkite tekstą taip pat.
 
       Popierių fotografuosite telefone. Atsidarykite ten šią svetainę taip pat, kaip čia, ir šią pamoką.
-
-      Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
   - title: Paprašykite paaiškinti
     kind: do
     text: |

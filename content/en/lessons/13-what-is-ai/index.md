@@ -129,8 +129,8 @@ steps:
 
       Read the answer slowly. What is right? What is missing? What is wrong?
     image:
-      src: media/shared/ai/chat-type.svg
-      alt: The AI app with several lines typed in the text field. The round button with the arrow at its end is circled.
+      src: media/shared/chatgpt/phone-send.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top, with a question typed in the text field. Enlarged on the right: the round send button with the arrow is circled.'
     tip: The topic can be your work, your town or your hobby. The answer shows how far to trust AI on things you do not know.
   - title: Where your words go
     kind: read

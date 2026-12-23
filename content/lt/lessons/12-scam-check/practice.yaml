@@ -20,7 +20,7 @@ try:
       hold: true
       target: message
       show: chat
-      ask: Palaikykite pirštą ant teksto, ne ant nuorodos, kol atsiras meniu.
+      ask: Palaikykite pirštą ant teksto, ne ant nuorodos, kol atsiras meniu (kompiuteryje – spustelėkite).
       wrong:
         link: Tai nuoroda – jos nelieskite. Palaikykite pirštą ant teksto virš jos.
       feedback:

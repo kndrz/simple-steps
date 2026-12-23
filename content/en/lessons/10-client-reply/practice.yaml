@@ -21,7 +21,7 @@ try:
       hold: true
       target: client
       show: chat
-      ask: Hold your finger on the client's message until a menu appears.
+      ask: Hold your finger on the client's message until a menu appears (on a computer, click it).
       wrong:
         mine: That is your own message. Hold your finger on the client's message, on the left.
       feedback:
