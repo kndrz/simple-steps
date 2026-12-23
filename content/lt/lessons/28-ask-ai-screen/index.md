@@ -143,7 +143,7 @@ steps:
   - title: Paspauskite tai, ką įvardijo
     kind: do
     text: |
-      Perskaitykite atsakymą. Jis turėtų įvardyti vieną mygtuką. Šioje pamokoje tai **Padariau, toliau**: grįžkite čia ir jį paspauskite.
+      „ChatGPT“ skirtuke perskaitykite atsakymą. Jis turėtų įvardyti vieną mygtuką. Šioje pamokoje tai **Padariau, toliau**: grįžkite į šios pamokos skirtuką ir jį paspauskite.
 
       DI įvardijo mygtuką, kurio nematote? Parašykite jam: **Tokio mygtuko nematau.** Tada nusiųskite naują kopiją.
     image:

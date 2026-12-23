@@ -145,7 +145,7 @@ steps:
   - title: Press what it names
     kind: do
     text: |
-      Read the answer. It should name one button. In this lesson that is **I did it, next**: come back here and press it.
+      In the ChatGPT tab, read the answer. It should name one button. In this lesson that is **I did it, next**: come back to this lesson's tab and press it.
 
       AI named a button you cannot see? Write to it: **I cannot see that button.** Then send a new picture.
     image:
