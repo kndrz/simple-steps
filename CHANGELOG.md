@@ -1149,6 +1149,15 @@ forks should read **Changed** and **Removed** before pulling).
   `start.lesson` and `start.where`.
 
 ### Fixed
+- **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
+  iPhone (the line about the screen, then the line about the size of the words; each answer names
+  the other phone's word), with line names checked in both systems, and the iPhone tip says to drag
+  the slider again after Larger Accessibility Sizes. Lesson 28: step 3 gets a computer's own
+  version and drawing (`media/shared/chatgpt/photo-question.svg`), step 4's text follows the tab
+  line above it, and Check yourself asks about sending a new picture instead of a third safety
+  line. Lesson 29 step 3's drawing shows the control code alone, as its text says. Step move
+  `2026-12-computer-28` and server migration `1766700000_computer_ask_28` keep lesson 28's ticks on
+  the right steps; forks that kept their own lesson 28 delete both before their first deploy.
 - **Lessons finished on a computer before it had its own steps stay finished there.** Lessons 9,
   10, 11, 23 and 25 gave a computer its own version of a task after the phone's; the old tick
   stayed on the phone's version, so a computer's pages said "Reached the end". New step moves
