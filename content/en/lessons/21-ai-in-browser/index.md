@@ -168,7 +168,7 @@ steps:
     text: |
       In Edge, press the three dots at the top right (1), then **Settings** (2). Open **Copilot and AI** (3). The switch is **Allow Copilot to read context clues on the web** (4).
 
-      You switch it off in the next step.
+      You switch it off in the next step. Back to this lesson: press its tab at the top of the window.
     image:
       src: media/shared/browser/ai-off-edge.svg
       alt: 'Browser settings. 1: the three dots at the top right. 2: the line with a cog in their menu. 3: the line with a speech bubble on the left. 4: the first switch, still on.'

@@ -155,7 +155,7 @@ steps:
       Viršuje dešinėje paspauskite mygtuką su dėlionės detale, **Plėtiniai** (1). Sąraše šalia plėtinio pavadinimo paspauskite smeigtuką (2). „Edge“ ženklas gali atrodyti kitaip.
     image:
       src: media/shared/browser/extension-pin.svg
-      alt: Mygtukas su dėlionės detale viršuje dešinėje pažymėtas skaičiumi 1. Po juo atsidariusiame sąraše smeigtukas šalia pirmojo plėtinio apibrėžtas ir pažymėtas skaičiumi 2.
+      alt: Mygtukas su dėlionės detale viršuje dešinėje apibrėžtas ir pažymėtas skaičiumi 1. Po juo atsidariusiame sąraše smeigtukas šalia pirmojo plėtinio apibrėžtas ir pažymėtas skaičiumi 2.
       marked: [Plėtiniai]
     tip: Dabar plėtinio mygtukas lieka šalia adreso eilutės. Spauskite jį, kai plėtinio prireiks. Naršyklėje „Edge“ ženklas šalia pavadinimo gali atrodyti kitaip, bet veikia taip pat.
   - title: Pašalinkite plėtinį

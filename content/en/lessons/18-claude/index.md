@@ -93,7 +93,7 @@ steps:
     text: |
       A chat box, not this page? Press **I did it, next**.
 
-      Type your email (1), press **Continue with email** (2). Open your email and press the link in Claude's message. Opened on another device? The link shows a code: type it here.
+      Type your email (1), press **Continue with email** (2). Open your email and press the link in Claude's message. The link shows a code? Type it in the Claude tab.
 
       Then your own mobile number, the SMS code, and **Verify code**.
     image:

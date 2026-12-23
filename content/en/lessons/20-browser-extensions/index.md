@@ -152,7 +152,7 @@ steps:
       At the top right, press the button with a puzzle piece, **Extensions** (1). In the list, press the pin next to the extension's name (2). In Edge the sign may look different.
     image:
       src: media/shared/browser/extension-pin.svg
-      alt: The puzzle button at the top right, marked 1. In the list under it, the pin next to the first extension is circled and marked 2.
+      alt: The puzzle button at the top right, circled and marked 1. In the list under it, the pin next to the first extension is circled and marked 2.
       marked: [Extensions]
     tip: Now the extension has its own button next to the address bar. Press it when you need the extension. In Edge the sign next to the name may look different. It does the same.
   - title: Remove an extension

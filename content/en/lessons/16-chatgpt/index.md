@@ -105,7 +105,7 @@ steps:
     text: |
       Signed in, or no account wanted? Press **I did it, next**.
 
-      Press **Sign up for free** (1), or **Log in** if you have an account. iPhone, Android: only **Log in**. It works for new accounts too.
+      Phone: press **Log in**. It works for new accounts too. Computer: **Sign up for free** (1), or **Log in** if you have an account.
 
       In the window (2), choose Google or Apple, or type your email address and press **Continue** (3). Type the code from the email.
     image:
@@ -169,7 +169,7 @@ steps:
     text: |
       No account? It is not there: press **I did it, next**.
 
-      On a phone, open the side menu: two lines at the top left. Press the pencil (1), then the dashed speech bubble (2). Not there? Press the text field, then the bubble.
+      On a phone, open the side menu: two lines at the top left. Press the pencil (1), then the dashed speech bubble (2). Not there? Press the text field, then the bubble. Still not there? Press **I did it, next**.
 
       Ask when the screen says **Temporary chat**.
     image:
@@ -194,7 +194,7 @@ steps:
     text: |
       No account? Press **I did it, finish**. Phone: open the side menu (two lines, top left). Computer: point the mouse at the chat.
 
-      Press the three dots (1), **Delete** (2). No dots on a phone? Hold your finger on the chat's name. Keep its files? Untick the box about files. Then **Delete chat**: it cannot be undone.
+      Press the three dots (1), **Delete** (2). No dots on a phone? Hold your finger on the chat's name. Then **Delete chat**: it cannot be undone.
     image:
       src: media/shared/chatgpt/delete.svg
       alt: The list of chats in the side menu of ChatGPT. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.
