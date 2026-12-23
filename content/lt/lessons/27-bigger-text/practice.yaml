@@ -1,7 +1,11 @@
 # „Išbandykite“ ir „Pasitikrinkite“ 27 pamokai (docs/LESSONS.md, „Try it“).
-# Verčiant: verskite žodžius, palikite id (id:, target:, show:, screen:, step:) ir icon:. Eilutės „Ekranas ir
-# šviesumas“ ir „Teksto dydis“ – tie patys žodžiai kaip „iPhone“ žingsnyje. Kitos eilutės tik panašios į tikras,
-# jų tikslių pavadinimų niekas netikrino. Slankiklio kopijoje nėra, todėl paskutinė užduotis – klausimas.
+# Praktika ta pati „Android“ telefonui ir „iPhone“: rasti eilutę apie ekraną, tada eilutę apie raidžių dydį. Žodžiai
+# – pačių sistemų, kur jie sutampa („Android“: packages/apps/Settings, values-lt/strings.xml; „iPhone“: iOS 26.7.1,
+# applelocalization.com): Wi-Fi, Pranešimai, Akumuliatorius ir Ekranas – „iPhone“ eilutės „Ekranas ir šviesumas“
+# pradžia, tada „iPhone“ Teksto dydis. Kiekvienos eilutės kito telefono žodį pasako atsakymas („Android“:
+# Šrifto dydis).
+# Verčiant: verskite žodžius, palikite id (id:, target:, show:, screen:, step:) ir icon:. Eilučių pavadinimus
+# imkite iš tų pačių šaltinių. Slankiklio kopijoje nėra (jo vietoje – eilutė Dydis), todėl paskutinė užduotis – klausimas.
 try:
   step: 1
   screen: settings
@@ -13,31 +17,21 @@ try:
           - id: wifi
             name: Wi-Fi
             icon: wifi
-          - id: sounds
-            name: Garsai
-            icon: volume-2
+          - id: notifications
+            name: Pranešimai
+            icon: bell
           - id: display
-            name: Ekranas ir šviesumas
+            name: Ekranas
             icon: sun
           - id: battery
-            name: Baterija
+            name: Akumuliatorius
             icon: battery
-          - id: wallpaper
-            name: Fono paveikslėlis
-            icon: image
       - id: display-page
-        title: Ekranas ir šviesumas
+        title: Ekranas
         rows:
-          - id: dark
-            name: Tamsus režimas
-            icon: moon
-            switch: false
           - id: text-size
             name: Teksto dydis
             icon: a-large-small
-          - id: lock
-            name: Ekrano užrakinimas
-            icon: lock
       - id: size-page
         title: Teksto dydis
         rows:
@@ -48,21 +42,19 @@ try:
     - do: tap
       target: display
       show: settings
-      ask: Raidės šiame telefone per mažos. Paspauskite **Ekranas ir šviesumas**.
+      ask: Raidės šiame telefone per mažos. Paspauskite eilutę apie ekraną – **Ekranas**.
       feedback:
-        right: Atsivėrė puslapis apie ekraną.
-        again: Ieškokite eilutės su saule – **Ekranas ir šviesumas**.
+        right: Atsivėrė puslapis apie ekraną. „iPhone“ telefone ši eilutė – **Ekranas ir šviesumas**.
+        again: Ieškokite eilutės su saule – **Ekranas**.
         hint: Tai trečioji eilutė, su saule.
     - do: tap
       target: text-size
       show: display-page
-      ask: Paspauskite **Teksto dydis**.
-      wrong:
-        dark: Ši eilutė ekraną padaro tamsų, o raidės lieka tokios pat. Paspauskite **Teksto dydis**.
+      ask: Paspauskite eilutę apie raidžių dydį – **Teksto dydis**.
       feedback:
-        right: Atsivėrė teksto dydis.
-        again: Ieškokite eilutės su dviem raidėmis – **Teksto dydis**.
-        hint: Tai antroji eilutė.
+        right: Atsivėrė raidžių dydis. „Android“ telefone ši eilutė – **Šrifto dydis**.
+        again: Ieškokite eilutės su dviem raidėmis A.
+        hint: Tai vienintelė eilutė šiame puslapyje, su dviem raidėmis A.
     - do: choose
       show: size-page
       ask: Tikrame telefone čia yra slankiklis. Į kurią pusę jį trauksite, kad raidės padidėtų?
@@ -75,7 +67,7 @@ try:
         again: Slankiklio kairėje raidės mažos, dešinėje – didelės.
         hint: Traukite link didelių raidžių, į dešinę.
   done:
-    text: 'Radote teksto dydį. Toliau – tikrai, jūsų telefone: atidarykite **Nustatymai**.'
+    text: 'Radote raidžių dydį. Toliau – tikrai, jūsų telefone: atidarykite **Nustatymai**.'
     show: size-page
 
 check:
