@@ -13,9 +13,16 @@ teaches: [this-website]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Mygtukas **Atidaryti …** atveria svetainę naujame skirtuke, o pamoka lieka atverta.
-  - 'Grįžti: paspauskite skirtukų mygtuką, tada šios pamokos skirtuką.'
-  - 'Įstrigote? Viršuje paspauskite **Įstrigote?**: ten – paaiškinimas, paruoštas klausimas DI ir kaip paprašyti žmogaus.'
+  - Norėdami grįžti, paspauskite skirtukų mygtuką, tada šios pamokos skirtuką.
+  - Įstrigote? Viršuje paspauskite **Įstrigote?** Ten – paaiškinimas, paruoštas klausimas DI ir kaip paprašyti žmogaus.
   - Svetainė prisimena, kur sustojote. Paskyros nereikia.
+explain:
+  image: media/shared/explain/stepping-stones.svg
+  alt: Žmogus stovi ant akmens upelyje. Du akmenys už jo pažymėti žaliomis varnelėmis. Akmuo po žmogumi – geltonas. Priekyje – dar vienas akmuo ir kitas krantas.
+  lines:
+    - Pamoka – tarsi akmenų takas per upelį.
+    - Po vieną akmenį. Pirmyn – kai būsite pasiruošę, atgal – bet kada.
+    - Niekas nematuoja laiko ir niekas nelaukia už nugaros.
     - Išeisite pusiaukelėje – grįžę rasite savo akmenį pažymėtą.
 steps:
   - title: Pereikite tarp pamokos ir svetainės
@@ -94,7 +101,7 @@ steps:
 
       Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir kaip nusiųsti žingsnį žmogui. Pabandykite: paspauskite jį dabar.
     image:
-      src: media/lt/00-how-to-use/6.webp
+      src: media/lt/00-how-to-use/4.webp
       alt: Pamokos ekrano nuotrauka. Rodyklė rodo į mygtuką „Įstrigote?“ ekrano viršuje, dešinėje.
 ---
 Ši pamoka trumpa. Visos kitos pamokos veikia taip pat.

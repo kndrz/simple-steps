@@ -14,9 +14,16 @@ teaches: [this-website]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - An **Open …** button opens the website in a new tab, and the lesson stays open.
-  - "To come back: press the tabs button, then this lesson's tab."
-  - 'Stuck? Press **Stuck?** at the top: help for the step, a ready question for AI, and how to ask a person.'
+  - To come back, press the tabs button, then the lesson tab.
+  - Stuck? Press **Stuck?** at the top. It has help for the step, a ready question for AI and a way to ask a person.
   - The website remembers where you stopped. No account needed.
+explain:
+  image: media/shared/explain/stepping-stones.svg
+  alt: A person stands on a stepping stone in a stream. The two stones behind have green ticks. The stone under the person is yellow. One more stone and the far bank are ahead.
+  lines:
+    - A lesson is a row of stepping stones across a stream.
+    - One stone at a time. Forward when ready, back whenever you like.
+    - Nobody is timing you, and nobody is waiting behind you.
     - Leave halfway, and your stone is still marked when you return.
 steps:
   - title: Switch between the lesson and the website
@@ -95,7 +102,7 @@ steps:
 
       It holds help for this step, a ready question for AI and a way to send the step to a person. Try it: press it now.
     image:
-      src: media/en/00-how-to-use/6.webp
+      src: media/en/00-how-to-use/4.webp
       alt: A screenshot of a lesson. An arrow points at the “Stuck?” button at the top right of the screen.
 ---
 This lesson is short. Every other lesson works the same way.

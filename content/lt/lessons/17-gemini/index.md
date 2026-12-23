@@ -119,7 +119,7 @@ steps:
       src: third-party/lt/17-gemini/4.webp
       alt: „Gemini“ puslapis. Rodyklė rodo į apibrėžtą mikrofoną teksto laukelio dešinėje.
       credit: Gemini yra Google LLC prekių ženklas.
-    tip: 'Telefono programėlėje „Gemini“ galima ir pokalbis balsu. Ekrano apačioje paspauskite **Live**, ir „Gemini“ atsakys balsu. Norėdami baigti, paspauskite **Baigti**. Svetainėje jo nėra, o kai kuriuose telefonuose jo dar gali nebūti.'
+    tip: 'Telefono programėlėje „Gemini“ galima ir pokalbis balsu. Ekrano apačioje paspauskite **Live**, ir „Gemini“ atsakys balsu. Svetainėje jo nėra, o kai kuriuose telefonuose jo dar gali nebūti.'
   - title: Paklauskite apie nuotrauką
     kind: do
     text: |

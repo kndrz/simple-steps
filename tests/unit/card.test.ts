@@ -74,7 +74,7 @@ describe('progress card QR payload', () => {
 
   it('survives URL encoding and rejects junk', () => {
     expect(decodeProgress(encodeURIComponent('v1~x=1-2!'))!.lessons.x?.seenSteps).toEqual([1, 2]);
-    expect(decodeProgress(encodeURIComponent('v2~0=1-2!'), ids)!.lessons['00-how-to-use']?.seenSteps).toEqual([1, 2]);
+    expect(decodeProgress(encodeURIComponent('v2~1=1-2!'), ids)!.lessons['01-email']?.seenSteps).toEqual([1, 2]);
     const junk = ['', 'v3~x=1', 'v1~X=1', 'v1~x=0', 'v1~x=3-1', 'v1~x=1-9999', 'v1~x', 'v1~x=a', 'v1~f=1-2-3'];
     const junk2 = ['v2~x=1', 'v2~0=0', 'v2~0=3-1', 'v2~0=1-9999', 'v2~0', 'v2~0=a', 'v2~12345=1', 'v2~f=a', 'v2~f=0-10000', 'v2~f=2-1'];
     for (const bad of [...junk, ...junk2]) expect(decodeProgress(bad, ids), bad).toBeNull();
