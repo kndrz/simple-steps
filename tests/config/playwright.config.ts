@@ -23,7 +23,8 @@ export default defineConfig({
   use: { baseURL: `http://127.0.0.1:${port}${config.basePath}` },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'phone', use: { ...devices['Pixel 7'] } },
+    // refit.spec.ts sets every window size itself: once is enough.
+    { name: 'phone', use: { ...devices['Pixel 7'] }, testIgnore: '**/refit.spec.ts' },
   ],
   webServer: {
     command: `npx astro preview --host 127.0.0.1 --port ${port} --ignore-lock`,
