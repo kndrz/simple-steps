@@ -1,7 +1,8 @@
-/** Everything a lesson step needs: progress (synced in the background when logged in), the stones, the "I did it" tick, the come-back card, the "Open gmail.com" key and the one way back ("Show me how" over the step), video keys, bigger picture, help, "Explain it simply", "Try it", the picture fitted to a phone's first screen. */
+/** Everything a lesson step needs: progress (synced in the background when logged in), the stones, the "I did it" tick, the way to a lesson the step needs and back, the come-back card, the "Open gmail.com" key and the one way back ("Show me how" over the step), video keys, bigger picture, help, "Explain it simply", "Try it", the picture fitted to a phone's first screen. */
 import { must } from '../lib/client/ui';
 import { onProgressChange, progressStore, syncInBackground } from '../lib/progress';
 import { initComeBack } from './come-back';
+import { initDetour } from './detour';
 import { initDidIt } from './did-it';
 import { initExplain, initWayBackHow } from './explain';
 import { initFit } from './fit';
@@ -25,6 +26,7 @@ if (main) {
   initDidIt(progressStore, lesson, step);
   syncInBackground(); // only when logged in with the optional backend; never blocks the lesson
 }
+initDetour();
 initComeBack();
 initOpenLink();
 initVideos();

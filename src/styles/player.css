@@ -1604,3 +1604,18 @@ main:has(> .player) {
 .help-shot-how {
   color: var(--ink);
 }
+/* ---- A detour (src/components/DetourKey.astro, DetourBack.astro): to a skill the step needs, and back ---- */
+.detour {
+  margin: var(--s-4) 0;
+}
+.detour .button,
+.detour-back .button {
+  justify-content: flex-start;
+  text-align: start;
+}
+.detour-back {
+  margin: 0 0 var(--s-3);
+}
+.detour-back[hidden] {
+  display: none;
+}

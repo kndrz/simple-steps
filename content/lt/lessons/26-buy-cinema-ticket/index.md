@@ -47,9 +47,9 @@ steps:
   - title: Pasipraktikuokite išgalvotame kine
     kind: do
     text: |
-      Nusipirkite bilietą išgalvotame kine. Čia nieko nemokate.
+      Nusipirkite bilietą išgalvotame kine. Neaišku, ką spausti? Klauskite DI. Čia nieko nemokate.
 
-      Toliau tą patį darysite tikroje svetainėje, o DI padės.
+      Toliau tą patį darysite tikroje svetainėje.
   - title: Visur klausia to paties
     kind: read
     text: |
@@ -96,7 +96,7 @@ steps:
     image:
       src: media/shared/tickets/film-time.svg
       alt: 'Kino svetainė telefone, dešinėje padidinta. 1 – diena dienų juostoje, 2 – filmo plakatas, 3 – seanso laikas 18:30.'
-    tip: Mokate padaryti ekrano nuotrauką? Nusiųskite ją DI ir paklauskite, ką spausti.
+    detour: {lesson: 28-ask-ai-screen, label: 'Kaip parodyti DI savo ekraną?'}
   - title: Išsirinkite vietas
     kind: do
     text: |

@@ -1,6 +1,6 @@
 import { z } from 'astro/zod';
 import { isLocaleCode, LOCALE_EXAMPLES } from './locale-code.ts';
-import { BROWSER_WAYS, openProblems } from './open-link.ts';
+import { BROWSER_WAYS, type OpenField, openLink, openProblems } from './open-link.ts';
 
 /** A file under public/, written without a leading slash, e.g. "media/lt/01-email/step-1.webp". */
 const publicPath = z.string().regex(/^(?!\/)(?!https?:)[\w./-]+$/, 'a path inside public/, no leading "/" and no web address');
@@ -406,6 +406,21 @@ export const stepSchema = z.object({
    */
   open: openField.optional(),
   /**
+   * A skill the step needs that some learners do not have yet (a screenshot): the short lesson
+   * that teaches it, and the words of the key that leads there ("New to screenshots? Learn it
+   * first"). That lesson then has a key back to this very step (src/scripts/detour.ts).
+   */
+  detour: z
+    .object({ lesson: z.string().regex(/^\d{2,4}-[a-z0-9-]+$/, 'a lesson id, like 31-screenshot'), label: z.string().min(1) })
+    .strict()
+    .optional(),
+  /**
+   * The step goes on in the tab an earlier step's "Open …" key opened, not in the last one opened:
+   * that step's number (lesson 26: the cinema's tab, after ChatGPT's was opened). The way-back
+   * lines name that tab from here on (src/lib/come-back.ts › wayBackLines).
+   */
+  tabOf: z.number().int().min(1).optional(),
+  /**
    * In the tab a `tab:` link opened (one of this website's own screens), an earlier key opened
    * another of the site's pages, so the tab shows another title from this step on: that title, as
    * the browser shows it ("Save my progress"). The way-back lines name the tab by it
@@ -455,19 +470,26 @@ export type LessonStatus = (typeof LESSON_STATUSES)[number];
 
 /**
  * A place of a lesson that may hold a fact of one country (docs/LESSONS.md, "Country facts"):
- * `title`, `summary`, `short 2` (a line of the short version), `step 4 tip`, `step 4 warning`.
+ * `title`, `summary`, `short 2` (a line of the short version), `step 4 tip`, `step 4 warning`,
+ * `step 2 open` (the site its "Open …" key opens).
  */
-export const COUNTRY_PLACE = /^(title|summary|short [1-5]|step [1-9]\d{0,2} (tip|warning))$/;
+export const COUNTRY_PLACE = /^(title|summary|short [1-5]|step [1-9]\d{0,2} (tip|warning|open))$/;
 
 /** The text at a country place of a lesson ("step 4 tip" → that step's tip), or undefined. */
 export function countryPlaceText(
-  lesson: { title: string; summary: string; short?: readonly string[]; steps: readonly { tip?: string; warning?: string }[] },
+  lesson: {
+    title: string;
+    summary: string;
+    short?: readonly string[];
+    steps: readonly { tip?: string; warning?: string; open?: unknown }[];
+  },
   place: string,
 ): string | undefined {
   if (place === 'title' || place === 'summary') return lesson[place];
   const short = place.match(/^short (\d+)$/);
   if (short) return lesson.short?.[Number(short[1]) - 1];
-  const step = place.match(/^step (\d+) (tip|warning)$/);
+  const step = place.match(/^step (\d+) (tip|warning|open)$/);
+  if (step?.[2] === 'open') return openLink(lesson.steps[Number(step[1]) - 1]?.open as OpenField | undefined)?.url;
   if (step) return lesson.steps[Number(step[1]) - 1]?.[step[2] as 'tip' | 'warning'];
   return undefined;
 }
@@ -613,7 +635,10 @@ export const lessonSchema = z
      * as its source has it, and any `{{country}}` (or "Adapt for your country") left in a published lesson.
      */
     country: z
-      .record(z.string().regex(COUNTRY_PLACE, 'a place: title, summary, short <n>, step <n> tip or step <n> warning'), z.string().min(1))
+      .record(
+        z.string().regex(COUNTRY_PLACE, 'a place: title, summary, short <n>, step <n> tip, step <n> warning or step <n> open'),
+        z.string().min(1),
+      )
       .optional(),
     /**
      * A translation (translatedFrom): the places its source lists under country: that the
@@ -621,7 +646,7 @@ export const lessonSchema = z
      * stops a published translation until every one is here; new-locale leaves it out of a copy.
      */
     countryChecked: z
-      .array(z.string().regex(COUNTRY_PLACE, 'a place: title, summary, short <n>, step <n> tip or step <n> warning'))
+      .array(z.string().regex(COUNTRY_PLACE, 'a place: title, summary, short <n>, step <n> tip, step <n> warning or step <n> open'))
       .optional(),
     steps: z.array(stepSchema).default([]),
   })

@@ -69,4 +69,4 @@ changes, the code stays on GitHub).
 
 ## Avoid in v1
 
-Comments/forum (DSA duties), AI chat box (AI Act Art 50 + new purpose), donations, newsletters, Google Analytics/Meta pixel, YouTube embeds, age or health data, logos as branding, editing third-party UIs in screenshots, data outside the EEA beyond the host's server logs (with the safeguard the privacy notice names).
+Comments/forum (DSA duties), AI chat box (a scripted example in a practice screen is fine: [005](decisions/DECISIONS.md#005-practice-screens); AI Act Art 50 + new purpose), donations, newsletters, Google Analytics/Meta pixel, YouTube embeds, age or health data, logos as branding, editing third-party UIs in screenshots, data outside the EEA beyond the host's server logs (with the safeguard the privacy notice names).

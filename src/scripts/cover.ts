@@ -10,6 +10,7 @@
 import { progressStore } from '../lib/progress';
 import { parseVariants, viewHref } from '../lib/progress/devices';
 import { lessonView, parseTicks } from '../lib/progress/state';
+import { initDetour } from './detour';
 import { initExplain } from './explain';
 import { initOpenLink } from './open-link';
 
@@ -35,5 +36,6 @@ if (cover) {
     if (here) here.hidden = false;
   }
 }
+initDetour();
 initExplain();
 initOpenLink();

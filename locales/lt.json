@@ -145,6 +145,8 @@
     "lessonDoneText": "Pažanga išsaugota šiame įrenginyje. Tęsti galėsite bet kada.",
     "canNow": "Dabar mokate:",
     "ownTitle": "Išbandykite patys",
+    "detourBackShort": "Grįžti į ankstesnę pamoką",
+    "detourBack": "Grįžti prie {n} žingsnio: {title}",
     "nextLesson": "Kita pamoka: {title}",
     "backToLessons": "Grįžti į pamokų sąrašą",
     "lessonStart": "Grįžti į pamokos pradžią",
@@ -307,7 +309,8 @@
       "app-store": "programėlių parduotuvė",
       "phone-home": "telefono pradžios ekranas",
       "settings": "nustatymai",
-      "messages": "žinučių programėlė"
+      "messages": "žinučių programėlė",
+      "ask-ai": "kino svetainė ir pokalbis su DI"
     },
     "parts": {
       "back": "Atgal",

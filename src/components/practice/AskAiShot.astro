@@ -1,0 +1,36 @@
+---
+/**
+ * The screenshot in the chat of the ask-ai screen: a small drawing, without words, of the page it
+ * was taken of (its films with their times, or the hall's seats, the free ones filled).
+ */
+import type { TryIt } from '../../lib/practice';
+
+interface Props {
+  page: Extract<TryIt, { screen: 'ask-ai' }>['words']['pages'][number];
+}
+const { page } = Astro.props;
+const rows = page.hall?.rows ?? [];
+---
+<svg class="try-shot" viewBox="0 0 60 84" aria-hidden="true" focusable="false">
+  <rect class="try-shot-page" x="1" y="1" width="58" height="82" rx="6"></rect>
+  <rect class="try-shot-line" x="8" y="9" width="30" height="5" rx="2"></rect>
+  {
+    page.films.map((film, i) => (
+      <>
+        <rect class="try-shot-poster" x="8" y={21 + i * 30} width="15" height="22" rx="2" />
+        <rect class="try-shot-line" x="28" y={23 + i * 30} width="22" height="4" rx="2" />
+        {film.times.map((_, j) => (
+          <rect class="try-shot-key" x={28 + j * 13} y={33 + i * 30} width="11" height="9" rx="2" />
+        ))}
+      </>
+    ))
+  }
+  {rows.length > 0 && <path class="try-shot-front" d="M14 24Q30 19 46 24"></path>}
+  {
+    rows.map((row, i) =>
+      row.seats.map((seat, j) => (
+        <rect class={seat.id ? 'try-shot-key' : 'try-shot-poster'} x={9 + j * 11} y={32 + i * 15} width="9" height="10" rx="2" />
+      )),
+    )
+  }
+</svg>
