@@ -87,7 +87,7 @@ steps:
       Vietoj jo – kvadratinis QR kodas? Programėle telefone nuskaitykite jį.
     image:
       src: media/shared/services/login-choose.svg
-      alt: Du banko puslapiai. Kairiajame – trys prisijungimo būdai; vidurinis, su telefonu, apibrėžtas ir pažymėtas 1. Dešiniajame apibrėžtas kodas 4827, pažymėtas 2, šalia jo – kvadratinis QR kodas.
+      alt: Du banko puslapiai. Kairiajame – trys prisijungimo būdai; vidurinis, su telefonu, apibrėžtas ir pažymėtas 1. Dešiniajame apibrėžtas kodas 4827, pažymėtas 2.
     tip: Lietuvoje šis būdas vadinasi „Smart-ID“. Bankas gali paprašyti naudotojo vardo ar asmens kodo. QR kodą nuskaitykite pačia „Smart-ID“ programėle – mygtukas yra jos pradžios ekrane.
   - title: Perskaitykite, ką rodo telefonas
     kind: do

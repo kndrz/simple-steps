@@ -10,8 +10,8 @@ check:
         why: DI mato tą patį ekraną kaip jūs, todėl gali įvardyti tikslų mygtuką.
       - text: Tik klausimą „Kaip nusipirkti bilietą?“.
         why: Nematydamas jūsų ekrano, DI atsako bendrai. Su ekrano kopija jis įvardija mygtuką.
-      - text: Svetainės pavadinimą ir savo slaptažodį.
-        why: Slaptažodžio DI nereikia. Jam užtenka ekrano kopijos ir klausimo.
+      - text: Tik svetainės adresą.
+        why: Iš adreso DI nemato, kur įstrigote. Ekrano kopija tai parodo.
   - question: DI parašė paspausti mygtuką, kurio jūsų ekrane nėra. Ką darote?
     image:
       src: media/shared/chatgpt/phone-answer.svg
@@ -24,14 +24,14 @@ check:
         why: Taip galite nueiti ne ten. Greičiau pasakyti DI, kad mygtuko nėra, ir parodyti ekraną.
       - text: Ieškote toliau. Jei DI taip parašė, mygtukas tikrai yra.
         why: DI gali įvardyti mygtuką, kurio nėra. Pasakykite jam tai ir nusiųskite naują kopiją.
-  - question: Ekrane, kuriame įstrigote, matyti jūsų banko kortelės numeris. Ką darote?
+  - question: Paspaudėte mygtuką, kurį įvardijo DI. Atsivėrė naujas puslapis, ir vėl nežinote, ką spausti. Ką darote?
     answers:
-      - text: Šio ekrano nesiunčiate. Klausimą DI aprašote žodžiais.
+      - text: Padarote naują šio ekrano kopiją. Nusiunčiate ją tame pačiame pokalbyje ir klausiate, ką spausti dabar.
         right: true
-        why: Kortelės numerio DI nereikia. Užtenka parašyti, ką matote ir ko norite.
-      - text: Siunčiate ekrano kopiją kaip visada.
-        why: Kortelės numeris ir slaptažodis lieka pas jus. Šį kartą aprašykite ekraną žodžiais.
-      - text: Kortelės numerį DI nusiunčiate atskira žinute.
-        why: Kortelės numerio DI nereikia nei kopijoje, nei žinutėje.
+        why: DI mato tik tas kopijas, kurias nusiunčiate. Naujoje matyti puslapis, kuriame esate dabar.
+      - text: Klausiate dar kartą be kopijos. DI svetainę jau žino.
+        why: DI matė tik seną puslapį. Jis nežino, kad ekranas pasikeitė.
+      - text: Pradedate iš naujo nuo svetainės pirmo puslapio.
+        why: Nereikia. Užtenka naujos puslapio, kuriame esate, kopijos.
 
 own: Kai kitą kartą įstrigsite svetainėje ar programėlėje, padarykite to ekrano kopiją. Paklauskite DI, ką spausti.

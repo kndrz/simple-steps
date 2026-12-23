@@ -303,8 +303,8 @@ describe('the table of step moves', () => {
 
   /**
    * A row that put in another device's version of a task right after the old one (the old step kept
-   * its number, so its tick stayed with one device's version) needs a later row that copies the
-   * tick (`copied`): the outside review of clarity round 7 found lessons 23 and 25 unfinished on a
+   * its number, so its tick stayed with one device's version) copies the tick (`copied`), in the
+   * same row or a later one: the outside review of clarity round 7 found lessons 23 and 25 unfinished on a
    * computer for learners who had finished them there.
    */
   it('a task’s version for other devices that came in after the old one gets the old tick too', () => {
@@ -316,7 +316,8 @@ describe('the table of step moves', () => {
       for (const p of row.inserted) {
         let step: number | null = p;
         let old: number | null = p - 1;
-        let copied = false;
+        // The row itself may copy it (numbers after its move), or a later one.
+        let copied = row.copied?.some(([from, to]) => from === old && to === step) ?? false;
         for (const m of later) {
           step = numberAfter(step, m);
           old = numberAfter(old, m);

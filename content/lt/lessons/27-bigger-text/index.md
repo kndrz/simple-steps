@@ -88,7 +88,7 @@ steps:
       src: media/shared/basics/text-size-slider.svg
       alt: 'Du telefonai. Kairėje raidės mažos, apibrėžtas slankiklio rutuliukas (1) tarp mažos ir didelės raidės A. Dešinėje rutuliukas nutemptas į dešinę, raidės didelės.'
     tip: |
-      „iPhone“ slankiklis jau gale, o raidės vis dar per mažos? Nustatymuose paspauskite **Prieinamumas**, **Ekranas ir teksto dydis**, **Padidintas tekstas** ir įjunkite **Didesni prieinamumo dydžiai**.
+      „iPhone“ slankiklis jau gale, o raidės vis dar per mažos? Nustatymuose paspauskite **Prieinamumas**, **Ekranas ir teksto dydis**, **Padidintas tekstas** ir įjunkite **Didesni prieinamumo dydžiai**. Tada tame puslapyje patraukite slankiklį į dešinę.
 
       Kelios programėlės raidžių dydį pasirenka pačios – jose jis nepasikeis.
 ---

@@ -1,7 +1,12 @@
 # "Try it" and "Check yourself" for lesson 27 (docs/LESSONS.md, "Try it").
-# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:) and icon:. The lines
-# Display & Brightness and Text Size use the same words as the iPhone step. The other lines look like real
-# ones, but nobody checked their exact labels. The copy has no slider, so the last task is a question.
+# The practice is the same for an Android phone and an iPhone: find the line about the screen, then the line about
+# the size of the words. Its words are the systems' own where both share them (Android: packages/apps/Settings,
+# values/strings.xml; iPhone: iOS 26.7.1, applelocalization.com): Wi-Fi, Notifications, Battery, and Display, the
+# start of the iPhone's Display & Brightness, then the iPhone's Text Size. The feedback names the other phone's
+# word for each line (Android: Font size).
+# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:) and icon:. Take the line
+# names from the same sources. The copy has no slider (the line Size stands in its place), so the last task is
+# a question.
 try:
   step: 1
   screen: settings
@@ -13,31 +18,21 @@ try:
           - id: wifi
             name: Wi-Fi
             icon: wifi
-          - id: sounds
-            name: Sounds
-            icon: volume-2
+          - id: notifications
+            name: Notifications
+            icon: bell
           - id: display
-            name: Display & Brightness
+            name: Display
             icon: sun
           - id: battery
             name: Battery
             icon: battery
-          - id: wallpaper
-            name: Wallpaper
-            icon: image
       - id: display-page
-        title: Display & Brightness
+        title: Display
         rows:
-          - id: dark
-            name: Dark mode
-            icon: moon
-            switch: false
           - id: text-size
             name: Text Size
             icon: a-large-small
-          - id: lock
-            name: Screen lock
-            icon: lock
       - id: size-page
         title: Text Size
         rows:
@@ -48,21 +43,19 @@ try:
     - do: tap
       target: display
       show: settings
-      ask: The words on this phone are too small. Press **Display & Brightness**.
+      ask: The words on this phone are too small. Press the line about the screen, **Display**.
       feedback:
-        right: The page about the screen opens.
-        again: Look for the line with a sun, **Display & Brightness**.
+        right: The page about the screen opens. On an iPhone this line is **Display & Brightness**.
+        again: Look for the line with a sun, **Display**.
         hint: It is the third line, with a sun.
     - do: tap
       target: text-size
       show: display-page
-      ask: Press **Text Size**.
-      wrong:
-        dark: This line makes the screen dark, and the words stay the same size. Press **Text Size**.
+      ask: Press the line about the size of the words, **Text Size**.
       feedback:
-        right: The text size opens.
-        again: Look for the line with two letters, **Text Size**.
-        hint: It is the second line.
+        right: The size of the words opens. On an Android phone this line is **Font size**.
+        again: Look for the line with two letters A.
+        hint: It is the only line on this page, with two letters A.
     - do: choose
       show: size-page
       ask: On a real phone, a slider stands here. Which way do you drag it to make the words bigger?
@@ -75,7 +68,7 @@ try:
         again: The slider goes from small letters on the left to big ones on the right.
         hint: Drag towards the big letters, to the right.
   done:
-    text: 'You found the text size. Next, for real on your own phone: open **Settings**.'
+    text: 'You found the size of the words. Next, for real on your own phone: open **Settings**.'
     show: size-page
 
 check:

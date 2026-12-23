@@ -21,12 +21,12 @@
 # - The practice is this very page: its picture shows the key "I did it, next" (step 4). There is no Try it
 #   screen: no picture of a screen shows pressing real buttons or AI's real answer (practice.yaml).
 # - Steps 2 to 5 show drawings of ChatGPT without words (media/shared/chatgpt/), step 1 drawings of the
-#   devices (media/shared/basics/screenshot-*.svg).
+#   devices (media/shared/basics/screenshot-*.svg). Steps 2 and 3 have a phone's and a computer's own version.
 # Translating: write the names in bold as your language's phones and chatgpt.com show them (the sources above
 # have them); the key "I did it, next" is player.didItNext of your locales file.
 id: 28-ask-ai-screen
 status: published
-translatedFrom: {lang: lt, source: "3f510ee91167", practice: "b8e1191398c3"}
+translatedFrom: {lang: lt, source: "1494774dbe3f", practice: "06a06563d56f"}
 order: 28
 group: ai
 reviewed: 2026-12-23
@@ -132,6 +132,7 @@ steps:
     tip: The lesson “Start with ChatGPT” shows how to create a free account.
   - title: Ask what to press
     kind: do
+    only: [android, iphone]
     text: |
       In the text field, write what you want to do and ask for one step at a time (1):
 
@@ -142,10 +143,23 @@ steps:
       src: media/shared/chatgpt/phone-photo-question.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: the picture in the text field, the question under it (1) and the round send button with the arrow (2).'
     tip: 'For a real task, change the first sentence to your own. For example: “I want to buy a train ticket.”'
+  - title: Ask what to press
+    kind: do
+    only: [windows, mac]
+    text: |
+      In the text field, write what you want to do and ask for one step at a time (1):
+
+      **I want to go to the next step of this lesson. Tell me one step at a time: what do I press?**
+
+      Press the button with the arrow (2) and wait for the answer.
+    image:
+      src: media/shared/chatgpt/photo-question.svg
+      alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text field: the pasted picture, the question under it (1) and, at the right end, the round send button with the arrow (2).'
+    tip: 'For a real task, change the first sentence to your own. For example: “I want to buy a train ticket.”'
   - title: Press what it names
     kind: do
     text: |
-      Read the answer. It should name one button. In this lesson that is **I did it, next**: come back here and press it.
+      In the ChatGPT tab, read the answer. It should name one button. In this lesson that is **I did it, next**: come back to this lesson's tab and press it.
 
       AI named a button you cannot see? Write to it: **I cannot see that button.** Then send a new picture.
     image:
