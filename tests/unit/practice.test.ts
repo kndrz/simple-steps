@@ -659,7 +659,12 @@ describe('lesson checks of practice.yaml', () => {
           step: 1,
           screen: 'settings',
           words: { pages: [{ id: 'main', title: 'Menu', rows }] },
-          tasks: targets.map((target) => ({ do: 'tap', target, ask: 'Press it.', feedback: { right: 'Y', again: 'N', hint: 'H' } })),
+          tasks: targets.map((target) => ({
+            do: 'tap',
+            target,
+            ask: `Press **${rows.find((r) => r.id === target)!.name}**.`,
+            feedback: { right: 'Y', again: 'N', hint: 'H' },
+          })),
           done: { text: 'Now for real: press **Settings**.' },
         },
       });
@@ -720,7 +725,7 @@ describe('lesson checks of practice.yaml', () => {
       ],
     };
     const privacyPage = { id: 'privacy-page', title: 'Privacy', rows: [{ id: 'improve', name: 'Help improve', switch: true }] };
-    type Page = { id: string; title: string; rows: { id: string }[] };
+    type Page = { id: string; title: string; rows: { id: string; name: string }[] };
     const pressing = (pages: Page[], ...targets: string[]) =>
       parsed({
         try: {
@@ -731,7 +736,8 @@ describe('lesson checks of practice.yaml', () => {
             do: 'tap',
             target,
             show: pages.find((p) => p.rows.some((r) => r.id === target))?.id,
-            ask: 'Press it.',
+            // The step says "your name" in plain words, the task too; the rest by their bold names.
+            ask: target === 'name' ? 'Press your name.' : `Press **${pages.flatMap((p) => p.rows).find((r) => r.id === target)!.name}**.`,
             feedback: { right: 'Y', again: 'N', hint: 'H' },
           })),
           done: { text: 'Now for real: press **Settings**.' },
