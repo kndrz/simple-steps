@@ -113,7 +113,7 @@ export function comeBackStep(steps: readonly AwayStep[], isHome = false): number
  *   Back on the site's first page closes its tab. That is why the line ends with "Tab gone? Open
  *   Google again" (`url`, the key's address): it opens the site in a new tab once more.
  * - `app`: the step sends the learner to another app (`away:`). After its text, once the step has
- *   said what to do there: "If you opened another app: swipe up …, then press the browser."
+ *   said what to do there: "If you opened another app: go to the home screen and press the browser."
  * A step with `away: notice` has both: it goes on in the site's tab, and a code arrives in a notice
  * of another app (a text message), to be read without opening it; if the app opened anyway, the
  * way back from it follows the text.

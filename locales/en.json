@@ -202,17 +202,17 @@
       "short": "Do this step in the {site} tab.",
       "go": {
         "android": "Press {icon} and choose it.",
-        "iphone": "Press {icon} and “All Tabs”, or two squares, then it.",
-        "iphoneOther": "Press {icon} at the bottom, then it."
+        "iphone": "Press {icon} and “All Tabs”, or two squares, then choose it.",
+        "iphoneOther": "Press {icon} at the bottom, then choose it."
       },
       "reopen": "Tab gone? Open {site} again"
     },
     "app": {
       "label": "If you opened another app:",
       "any": "open the browser again.",
-      "android": "swipe up from the bottom edge, hold, then press the browser.",
-      "iphone": "swipe up from the bottom edge, hold, then press Safari.",
-      "iphoneOther": "swipe up from the bottom edge, hold, then press the browser.",
+      "android": "go to the home screen and press the browser.",
+      "iphone": "go to the Home Screen and press Safari.",
+      "iphoneOther": "go to the Home Screen and press the browser.",
       "computer": "press the browser in the bar at the bottom of the screen (on a Mac, in the Dock)."
     },
     "icon": {
