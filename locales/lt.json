@@ -199,10 +199,10 @@
       "iphone": "paspauskite {icon} ar du kvadratėlius, „Visi skirtukai“, jei yra, ir jį (telefoną laikant gulsčiai – jo skirtuką viršuje). Grįžkite taip pat – į šią pamoką.",
       "iphoneOther": "paspauskite {icon} apačioje (telefoną laikant gulsčiai – viršuje) ir jį. Grįžkite taip pat – į šią pamoką.",
       "computer": "paspauskite jį lango viršuje. Grįžkite taip pat – paspauskite šios pamokos skirtuką.",
-      "short": "Šį žingsnį darykite „{site}“ skirtuke.",
+      "short": "Darykite „{site}“ skirtuke.",
       "go": {
         "android": "Paspauskite {icon} ir pasirinkite jį.",
-        "iphone": "Paspauskite {icon} ir „Visi skirtukai“ ar du kvadratėlius, tada pasirinkite jį.",
+        "iphone": "Spauskite {icon}, „Visi skirtukai“ ar du kvadratėlius.",
         "iphoneOther": "Paspauskite {icon} apačioje, tada pasirinkite jį."
       },
       "reopen": "Skirtuko nebėra? Atidaryti „{site}“ dar kartą"

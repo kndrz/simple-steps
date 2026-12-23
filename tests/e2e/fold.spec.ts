@@ -144,6 +144,17 @@ async function measure(page: Page, path: string) {
       openBack: firstLine(document.querySelector('.player-head .open-back')),
       // "Back to this lesson: …" under the title of a step that goes on in the opened tab or an app.
       line: firstLine(document.querySelector('.player-head > [data-way-back]:not([hidden])')),
+      // The rows of words in "Work in the Google tab. Press ⋯ …" under the title (wayBack.site.short + go).
+      tabRows: (() => {
+        const line = document.querySelector('.player-head > .way-back-short');
+        if (!line?.getClientRects().length) return 0;
+        const range = document.createRange();
+        range.selectNodeContents(line);
+        const rows: number[] = [];
+        for (const r of range.getClientRects())
+          if (r.width > 1 && !rows.some((b) => Math.abs(b - r.bottom) < r.height / 2)) rows.push(r.bottom);
+        return rows.length;
+      })(),
       cardTitle: firstLine(document.querySelector('[data-come-back]:not([hidden]) .come-back-title')),
       barOneRow: oneRow('.player-bar'),
       navOneRow: oneRow('.player-nav'),
@@ -211,6 +222,9 @@ async function firstScreen(page: Page, path: string): Promise<string[]> {
   } else if (m.line) {
     // "Back to this lesson: …" under the title, its first line above the keys; then the top of the picture.
     if (m.line.top < m.h1.bottom || m.line.bottom > keys) wrong(`the way back's first line at ${m.line.top}-${m.line.bottom}`);
+    // The tab line names the tab and the phone's key in three rows on the smallest phone, or it
+    // pushes the picture down (review of clarity round 7: four or five rows at 320px).
+    if (m.tabRows > 3 && page.viewportSize()?.width === 320) wrong(`the tab line under the title takes ${m.tabRows} rows (3 at most)`);
     if (m.picture && m.picture.top + 48 > keys) wrong(`picture starts at ${m.picture.top}`);
     if (cut(m.zoom, keys)) wrong(`zoom key cut in two at ${m.zoom!.top}-${m.zoom!.bottom}`);
   } else if (m.screen || m.task) {
