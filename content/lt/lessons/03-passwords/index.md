@@ -137,14 +137,15 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      Trumpas, kartojasi ar jį kas nors žino? Keiskite. Geras ar paštas ne „Gmail“? Spauskite **Padariau, baigti**.
+      Trumpas, kartojasi ar jį kas nors žino? Keiskite. Geras? Spauskite **Padariau, baigti**.
 
       „Gmail“: spauskite **Atidaryti myaccount.google.com**, prisijunkite senu slaptažodžiu. Naują įveskite dukart, tada **Keisti slaptažodį**.
+
+      Kitas paštas? Keiskite jo nustatymuose, skyriuje apie saugą.
     image:
       src: media/shared/safety/password-page.svg
       alt: 'Kompiuteris ir telefonas, juose myaccount.google.com slaptažodžio puslapis: du laukeliai naujam slaptažodžiui, po jais abiejuose apibrėžtas mygtukas.'
       marked: [Keisti slaptažodį]
-    tip: Prisijungdami įveskite dabartinį slaptažodį. Kitas el. paštas? Slaptažodį pakeisite jo nustatymuose, skyriuje apie saugą.
-    warning: Banko slaptažodį ar kodą kas nors žino? Skambinkite bankui.
+    tip: Prisijungdami įveskite dabartinį slaptažodį. Banko slaptažodį ar kodą kas nors žino? Skambinkite bankui.
 ---
 Po šios pamokos turėsite du stiprius slaptažodžius ir žinosite, kur juos laikyti.
