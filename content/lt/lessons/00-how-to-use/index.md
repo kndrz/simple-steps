@@ -126,8 +126,6 @@ steps:
 
       Grįžti čia: paspauskite **⋯** apačioje dešinėje (1), **Visi skirtukai** (2) ir šios pamokos skirtuką (3). Į svetainę – jos skirtuką (4).
 
-      Vietoj **⋯** du kvadratėliai? Paspauskite juos ir pamokos skirtuką.
-
       Pabandykite: paspauskite mygtuką ir grįžkite čia.
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg

@@ -127,8 +127,6 @@ steps:
 
       To come back, press **⋯** at the bottom right (1), **All Tabs** (2) and this lesson's tab (3). To go to the website, press its tab (4).
 
-      Two squares there instead of **⋯**? Press them, then this lesson's tab.
-
       Try it: press the button and come back here.
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
