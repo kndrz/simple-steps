@@ -174,6 +174,11 @@ test('open, two pages further in the new tab, back to the lesson: its next step 
     await expect(line, family).toBeVisible();
     const name = (await line.getAttribute('data-site'))!;
     await expect(line.locator('strong')).toHaveText(t('wayBack.site.short', { site: name }));
+    // On a phone it says the key to that tab too (outside review of clarity round 6: only "Help" said
+    // it); a computer's tabs stand in a row in sight, so its line names the tab only.
+    expect(await shownWays(page, '.player-head > h1 + [data-way-back="site"]'), family).toEqual(
+      family === 'computer' ? [] : [{ device: family, words: written(`wayBack.site.go.${family}`, family, name) }],
+    );
     // Above the picture and the text: read before the learner goes to the other tab.
     const box = (await line.boundingBox())!;
     expect(box.y + box.height, family).toBeLessThanOrEqual((await page.locator('.step-text').boundingBox())!.y + 1);

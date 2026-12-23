@@ -200,6 +200,11 @@
       "iphoneOther": "paspauskite {icon} apačioje (telefoną laikant gulsčiai – viršuje) ir jį. Grįžkite taip pat – į šią pamoką.",
       "computer": "paspauskite jį lango viršuje. Grįžkite taip pat – paspauskite šios pamokos skirtuką.",
       "short": "Šį žingsnį darykite „{site}“ skirtuke.",
+      "go": {
+        "android": "Paspauskite {icon} ir pasirinkite jį.",
+        "iphone": "Paspauskite {icon} ir „Visi skirtukai“ ar du kvadratėlius, tada jį.",
+        "iphoneOther": "Paspauskite {icon} apačioje, tada jį."
+      },
       "reopen": "Skirtuko nebėra? Atidaryti „{site}“ dar kartą"
     },
     "app": {

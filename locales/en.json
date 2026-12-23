@@ -200,6 +200,11 @@
       "iphoneOther": "press {icon} at the bottom (phone sideways: at the top) and choose it. Come back the same way: choose this lesson.",
       "computer": "press its tab at the top of the window. Come back the same way: press this lesson's tab.",
       "short": "Do this step in the {site} tab.",
+      "go": {
+        "android": "Press {icon} and choose it.",
+        "iphone": "Press {icon} and “All Tabs”, or two squares, then it.",
+        "iphoneOther": "Press {icon} at the bottom, then it."
+      },
       "reopen": "Tab gone? Open {site} again"
     },
     "app": {

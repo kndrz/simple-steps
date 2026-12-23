@@ -5,8 +5,10 @@
  * - `tab`, under the "Open …" key: the key takes the learner to the site; this says the way back,
  *   "Back to this lesson: press ② and choose this lesson."
  * - `site`, for every step that goes on in the tab the key opened (the learner reads it here, then
- *   works there): under the title one short line (`short`), "Do this step in the Google tab.", that
- *   ends with a link, "Tab gone? Open Google again" (`reopen`, the key's address, in a new tab,
+ *   works there): under the title one short line (`short`), "Do this step in the Google tab.", on a
+ *   phone with the key that gets there, "Press ② and choose it." (wayBack.site.go; a computer's tabs
+ *   are in sight: none; outside review of clarity round 6, lessons 1 and 16 named the way only in
+ *   "Help"), that ends with a link, "Tab gone? Open Google again" (`reopen`, the key's address, in a new tab,
  *   src/components/ReopenLink.astro): Back on the site's first page closes its tab on a phone, and
  *   these steps have no Open key of their own. On the shortest phones the link follows the step's
  *   text instead (Player.astro). Both ways in full, with the site's name, "Switch to the Google
@@ -46,23 +48,22 @@ interface Props {
   reopen?: string;
   /** Words before the way back, in the same line: "It opens in a new tab." under the Open key. */
   lead?: string;
-  /** For `site`: the short line under the title, which names the tab only (no device's words). */
+  /** For `site`: the short line under the title, which names the tab (and on a phone the key to it, wayBack.site.go). */
   short?: boolean;
   id?: string;
   class?: string;
 }
 const { kind, lang, site = '', labelLang, family, usual, reopen, lead, short = false, id, class: className } = Astro.props;
 const t = makeT(lang);
-/** The words of a way, when it has its own for this kind of line (a browser's may not: the device's stand). */
+/** The words of a way, when it has its own for this kind of line (a browser's may not: the device's stand; the short line has a phone's only). */
 const own = (f: 'any' | BackWay) => {
   try {
-    return t(`wayBack.${kind}.${f}`, { site });
+    return t(short ? `wayBack.site.go.${f}` : `wayBack.${kind}.${f}`, { site });
   } catch {
     return undefined;
   }
 };
-const ways = (family ? waysOf(family) : ['any' as const, ...BACK_FAMILIES.flatMap(waysOf)]).filter((f) => own(f) !== undefined);
-const shown: ('any' | BackWay)[] = short ? [] : ways;
+const shown = (family ? waysOf(family) : ['any' as const, ...BACK_FAMILIES.flatMap(waysOf)]).filter((f) => own(f) !== undefined);
 const words = (f: 'any' | BackWay) => {
   const [before = '', ...after] = own(f)!.split('{icon}');
   // The tabs key: Safari's ⋯ on an iPhone; a square with a number in every other phone browser.
