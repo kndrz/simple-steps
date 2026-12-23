@@ -21,6 +21,12 @@ forks should read **Changed** and **Removed** before pulling).
   New skill `confirm-on-phone`, five wordless drawings in `media/shared/services/`. Forks: translate
   the lesson and the skill's name, and rewrite its `country:` places for your country's app (its
   name, the names of its codes, the word on the key that cancels), read from the app maker's pages.
+- **Lesson 30: a known face in an ad promises easy money.** Three signs (a known face, a big sure
+  profit, "leave your number"), a video or a voice can be made by AI, the one move (leave no number,
+  close it), how to check, and what to do after paying: call the bank. It links to lesson 4 for fake
+  messages and calls. New skill `spot-fake-ad`, two wordless drawings
+  (`media/shared/safety/fake-*.svg`). Forks: translate the lesson and the skill's name, and name
+  your national financial supervisor's list of warnings in the tip of step 4.
 - **Try it on lessons 10 and 12: copy the message first.** Both start by copying a message on
   the phone, which the messages look-alike already draws (lesson 25), so they no longer wait for a
   mock AI chat. Lesson 10 (reply to a client), step 1: hold a finger on the client's message, then

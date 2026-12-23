@@ -10,6 +10,7 @@ names:
   login-code: Prisijungti su el. paštu atsiųstu kodu
   strong-password: Susikurti sunkiai atspėjamą slaptažodį
   spot-scam: Atpažinti sukčius
+  spot-fake-ad: Atpažinti reklamą, kurioje žinomas veidas žada lengvą pelną
   confirm-on-phone: Prisijungti ir patvirtinti programėle telefone
   copy-paste: Nukopijuoti tekstą ir įklijuoti jį kitur
   ask-ai: Užduoti klausimą DI

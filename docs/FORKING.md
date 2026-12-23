@@ -149,10 +149,10 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    [LEGAL-CHECKLIST.md](LEGAL-CHECKLIST.md), then set `status: published` on each.
 3. **Lessons:** translate one, `npm run lessons:check -- --lang es`, set `status: published`
    ([LESSONS.md](LESSONS.md)). Rewrite, don't just translate, the country-specific parts: every
-   place a lesson lists under **`country:`** (lessons 4, 9, 11, 12, 13, 15, 21, 26 and 29: whose
+   place a lesson lists under **`country:`** (lessons 4, 9, 11, 12, 13, 15, 21, 26, 29 and 30: whose
    name scammers use, where to report a scam, who answers questions about invoices, free legal
    advice, which sign-in codes never go into a chat, the cinema websites, the app people log in to
-   their bank with and its two codes, from what age each AI app may be used; the
+   their bank with and its two codes, the financial supervisor's list of warnings, from what age each AI app may be used; the
    English template says it in general words, and `lessons:check` stops a published translation
    that keeps them word for word, or does not list each under `countryChecked:` once rewritten), the
    examples in lessons 8 to 12 a tradesperson in your country would recognise, the button names
