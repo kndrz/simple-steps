@@ -46,7 +46,7 @@ explain:
     - You say what you see. Your friend says what to do next.
     - You choose the film, and you pay.
 steps:
-  - title: Practise at a made-up cinema
+  - title: Practise buying a ticket
     kind: do
     text: |
       Buy a ticket at a made-up cinema. You pay nothing here.
