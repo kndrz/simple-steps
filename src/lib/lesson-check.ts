@@ -1040,11 +1040,12 @@ function checkRecipe(lesson: Lesson, add: Add, tryStep?: number) {
   }
   if (lesson.draft || lesson.steps.length === 0) return;
   // No Try it, but the step one would stand on is done in another app: the learner does it there for
-  // the first time, with nothing to practise it on (the step a Try it may take, as above).
+  // the first time, with nothing to practise it on (the step a Try it may take, as above). A step
+  // with an Open key is done on that site; its other app is a side trip (lesson 11 step 1 on a phone).
   if (!tryStep) {
     const dos = lesson.steps.flatMap((s, i) => (s.kind === 'do' ? [i + 1] : []));
     const room = lesson.recipe && TASK_PER_STEP.includes(lesson.recipe) ? dos : dos.slice(0, 1);
-    const elsewhere = room.find((n) => lesson.steps[n - 1]!.away === true);
+    const elsewhere = room.find((n) => lesson.steps[n - 1]!.away === true && lesson.steps[n - 1]!.open === undefined);
     if (elsewhere) {
       add(
         'warning',

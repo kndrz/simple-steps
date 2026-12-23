@@ -80,6 +80,8 @@ describe('which steps say how to switch to the site and back', () => {
   it('away: true is another app, anywhere: only the way back from an app; the site part goes on after it', () => {
     expect(wayBackLines([here({ away: true }), site()])).toEqual([{ app: true }, undefined]);
     expect(wayBackLines([open(), site(), site({ away: true }), site()])).toEqual([undefined, tab, { app: true }, tab]);
+    // The key's own step through another app (lesson 11 step 1 on a phone: copy in the document's app): its way back after the text.
+    expect(wayBackLines([open({ away: true }), site()])).toEqual([{ app: true }, tab]);
   });
 
   it('away: none is done on paper or by hand: no line, and the site part goes on after it', () => {

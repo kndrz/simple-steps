@@ -1,7 +1,7 @@
 ---
 id: 11-explain-document
 status: published
-translatedFrom: {lang: lt, source: "ae84dedeeddc", practice: "61181ef9f78d"}
+translatedFrom: {lang: lt, source: "d24142a12a8f", practice: "61181ef9f78d"}
 countryChecked: [step 7 tip]
 order: 11
 group: work
@@ -50,6 +50,7 @@ steps:
   - title: Show the document to ChatGPT
     kind: do
     only: [android, iphone]
+    away: true
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**. Cookie window? **Reject non-essential**.

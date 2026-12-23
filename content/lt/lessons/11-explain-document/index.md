@@ -49,6 +49,7 @@ steps:
   - title: Parodykite dokumentą „ChatGPT“
     kind: do
     only: [android, iphone]
+    away: true
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Spauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**.
