@@ -1098,6 +1098,9 @@ forks should read **Changed** and **Removed** before pulling).
   `start.lesson` and `start.where`.
 
 ### Fixed
+- **`lessons:check` counts a how-to's steps as a learner walks them.** A lesson with steps per
+  device (`only:`) was told "more than 8 do steps: make it two lessons" for the steps of all its
+  devices together. The recipe hints now count the device with the most steps.
 - **A finished lesson stays finished after a look at another device's page.** Lesson 10 finished
   on a computer, then the phone's last task only opened: My progress and the card said 6 of 7.
   Without a device in the address, a device whose tasks are all ticked now wins the guess.

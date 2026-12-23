@@ -529,7 +529,7 @@ and practises that step, and the same step is then done for real. Steps for some
 
 | `recipe:` | For | Its steps | Hints when |
 |---|---|---|---|
-| `how-to` | One task from start to end: create an email address, find a recipe | why it helps (`read`), then 3 to 8 `do` steps; a Try it screen and "do it for real" when they help | fewer than 3 `do` steps, more than 8, or `do` steps are not most of them |
+| `how-to` | One task from start to end: create an email address, find a recipe | why it helps (`read`), then 3 to 8 `do` steps; a Try it screen and "do it for real" when they help | fewer than 3 `do` steps, more than 8, or `do` steps are not most of them (with steps per device, counted on the device with the most steps) |
 | `stay-safe` | A danger: scams, passwords, extensions | the danger (`read`), examples to recognise (`spot` ×3-5), what to do (`do`); a Try it on the `do` step it practises | the first step is a `do` step |
 | `understand` | An idea: what AI is, which AI to choose | its [Explain it simply](#explain-it-simply) comparison, `read` ×3-6, one `do` step that tests it | no `explain:`, or `read` steps are not most of them |
 | `app-tour` | The main places of one app: start with ChatGPT | open it, sign in, use it, its privacy settings (`do` each); a Try it on the `do` step it practises (the privacy switch), done for real on that step | fewer than 3 `do` steps |

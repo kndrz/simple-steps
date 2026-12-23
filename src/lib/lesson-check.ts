@@ -1055,8 +1055,13 @@ function checkRecipe(lesson: Lesson, add: Add, tryStep?: number) {
       );
     }
   }
+  // Counted as a learner walks the lesson: with steps per device (only:), the device with the most steps.
+  const walks = lesson.steps.some((s) => s.only)
+    ? (lesson.platforms ?? []).map((d) => lesson.steps.filter((s) => !s.only || s.only.includes(d)))
+    : [];
+  const walk = walks.reduce((most, w) => (w.length > most.length ? w : most), walks[0] ?? lesson.steps);
   const count: Record<StepKind, number> = { do: 0, read: 0, spot: 0 };
-  for (const step of lesson.steps) count[step.kind]++;
+  for (const step of walk) count[step.kind]++;
   if (count.do === 0 && lesson.recipe !== 'understand') {
     add(
       'warning',
@@ -1066,7 +1071,7 @@ function checkRecipe(lesson: Lesson, add: Add, tryStep?: number) {
     );
   }
   if (!lesson.recipe) return;
-  for (const problem of RECIPE_SHAPES[lesson.recipe](count, lesson.steps.length, lesson, tryStep)) {
+  for (const problem of RECIPE_SHAPES[lesson.recipe](count, walk.length, lesson, tryStep)) {
     if (problem) add('warning', 'recipe', 'lesson', `recipe: ${lesson.recipe}: ${problem}`);
   }
 }
