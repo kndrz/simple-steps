@@ -88,7 +88,7 @@ steps:
       src: media/shared/basics/text-size-slider.svg
       alt: 'Two phones. Left: small words, and the knob of the slider circled (1), between a small and a big letter A. Right: the knob dragged to the right, the words big.'
     tip: |
-      On an iPhone the slider is at its end and the words are still too small? In Settings, press **Accessibility**, **Display & Text Size**, **Larger Text** and switch on **Larger Accessibility Sizes**.
+      On an iPhone the slider is at its end and the words are still too small? In Settings, press **Accessibility**, **Display & Text Size**, **Larger Text** and switch on **Larger Accessibility Sizes**. Then drag the slider on that page to the right.
 
       A few apps choose the size of their words themselves. There it stays as it was.
 ---
