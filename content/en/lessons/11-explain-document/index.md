@@ -30,11 +30,12 @@ platforms: [android, iphone, windows, mac, chromebook]
 # Real screenshots are an option: capture/manual/11-explain-document.md.
 # Translating: the tip of step 7 is a country fact (country: below): free legal advice.
 short:
-  - Take a photo of the document, or paste its text into AI.
+  - Press **Open chatgpt.com** below. Cookie window? **Reject non-essential**. Paste the document's text there, or add a photo of it with the plus sign.
   - 'Ask: “Explain this in simple words. What do I have to do, by when, and what does it cost me?”'
   - 'Then ask: “What should I watch out for before I sign?”'
   - Check amounts and dates in the document itself.
   - For a contract about a lot of money, AI does not replace a lawyer. Ask a lawyer before you sign.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/small-print.svg
   alt: A long page of small print stands between a person and a helper. The helper holds a magnifying glass over two lines. The person holds a pen and has not signed yet.

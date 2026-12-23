@@ -29,11 +29,12 @@ platforms: [android, iphone, windows, mac, chromebook]
 # step 2 (computers) a document and chatgpt.com on a computer (public/media/shared/chatgpt/copy-document.svg).
 # Real screenshots are an option: capture/manual/11-explain-document.md.
 short:
-  - Nufotografuokite dokumentą arba įklijuokite jo tekstą į DI.
+  - Žemiau paspauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**. Įklijuokite ten dokumento tekstą arba pliuso ženklu pridėkite jo nuotrauką.
   - 'Paklauskite: „Paaiškink paprastais žodžiais. Ką turiu padaryti, iki kada ir kiek man tai kainuos?“'
   - 'Tada paklauskite: „Į ką atkreipti dėmesį prieš pasirašant?“'
   - Sumas ir datas pasitikrinkite pačiame dokumente.
   - Kai sutartyje – rimti pinigai, DI teisininko neatstoja. Prieš pasirašydami pasitarkite su teisininku.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/small-print.svg
   alt: Tarp žmogaus ir pagalbininko – ilgas lapas smulkaus teksto. Pagalbininkas laiko padidinamąjį stiklą virš dviejų eilučių. Žmogus laiko rašiklį ir dar nepasirašė.

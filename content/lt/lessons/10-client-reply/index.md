@@ -24,10 +24,11 @@ platforms: [android, iphone, windows, mac, chromebook]
 # step 1 of a messaging app (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/10-client-reply.md.
 short:
-  - Nukopijuokite kliento žinutę ir įklijuokite ją į DI.
+  - Nukopijuokite kliento žinutę. Žemiau paspauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**. Įklijuokite žinutę ten.
   - 'Parašykite, ką norite atsakyti, kad ir visai paprastai: „Pasakyk, kad galiu atvažiuoti ketvirtadienį, ne anksčiau.“'
   - 'Paprašykite: „Parašyk mandagų, trumpą atsakymą.“ Per švelnu? Parašykite „griežčiau“.'
   - Prieš siųsdami perskaitykite. Atsakymas išeina jūsų vardu.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/interpreter.svg
   alt: Trys žmonės iš eilės. Pirmasis kalba dygliuotu kalbos burbulu. Pagalbininkas viduryje perduoda tą patį trečiajam lygiu burbulu su tvarkingomis eilutėmis.

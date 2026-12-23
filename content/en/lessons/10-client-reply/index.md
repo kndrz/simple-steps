@@ -25,10 +25,11 @@ platforms: [android, iphone, windows, mac, chromebook]
 # step 1 of a messaging app (public/media/shared/phone/).
 # Real screenshots are an option: capture/manual/10-client-reply.md. Translating: write Copy and Paste in bold as your phone shows them.
 short:
-  - Copy the client's message and paste it into AI.
+  - Copy the client's message. Press **Open chatgpt.com** below. Cookie window? **Reject non-essential**. Paste the message there.
   - 'Say what you want to answer, in simple words: “Tell the client I can come on Thursday, not sooner.”'
   - 'Ask: “Write a polite, short reply.” Not strict enough? Say “stricter”.'
   - Read it before you send it. It is sent in your name.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/interpreter.svg
   alt: Three people in a row. The first speaks in a spiky speech bubble. The helper in the middle passes it on to the third in a smooth bubble with even lines.
