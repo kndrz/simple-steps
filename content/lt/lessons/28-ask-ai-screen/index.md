@@ -38,7 +38,7 @@ teaches: [screenshot, ask-ai-screen]
 uses: [ask-ai]
 platforms: [android, iphone, windows, mac]
 short:
-  - Įstrigote svetainėje ar programėlėje? Padarykite ekrano kopiją – ekrano nuotrauką.
+  - Įstrigote svetainėje ar programėlėje? Padarykite ekrano kopiją – ekrano kopiją.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Pridėkite kopiją prie klausimo.
   - 'Parašykite, ką norite padaryti, ir: „Sakyk po vieną žingsnį: ką man spausti?“'
   - Paspauskite tą vieną mygtuką. Vėl įstrigote? Siųskite naują ekrano kopiją.

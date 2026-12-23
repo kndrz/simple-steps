@@ -308,7 +308,16 @@ export const exampleSchema = z
     got: z.strictObject({ from: z.string().min(1).max(40), text: z.string().min(1).max(300) }).optional(),
     /** Markdown in the words, as in a step's text: **bold**, short lists. */
     turns: z
-      .array(z.union([z.strictObject({ me: z.string().min(1).max(260) }), z.strictObject({ ai: z.string().min(1).max(420) })]))
+      .array(
+        z.union([
+          z.strictObject({
+            me: z.string().min(1).max(260),
+            /** The learner's screenshot sent with the words: a small picture in their bubble. */
+            image: z.strictObject({ src: z.string().min(1), alt: z.string().min(1) }).optional(),
+          }),
+          z.strictObject({ ai: z.string().min(1).max(420) }),
+        ]),
+      )
       .min(1)
       .max(4)
       .refine((turns) => turns.every((turn, i) => 'ai' in turn === (i % 2 === 1)), 'the turns start with me: and alternate me:, ai:')

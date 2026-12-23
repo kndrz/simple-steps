@@ -109,9 +109,9 @@ export const STEP_MOVES: readonly StepMove[] = [
   // right after the phone's (which keeps its number, 7); the old tick goes to both (review of lane
   // ss-new-topics-a: a computer saw a phone).
   { id: '2026-12-computer-28', lesson: '28-ask-ai-screen', inserted: [8], copied: [[7, 8]] },
-  // The See, Do, Your own, Test pattern (2026-12-23): lesson 0 keeps only its tab round trip (old
-  // 8 to 10, now 1 to 3) and gets "Stuck?" as step 4; lesson 12 is a new lesson, every old step out.
-  { id: '2026-12-pattern-00', lesson: '00-how-to-use', removed: [1, 2, 3, 4, 5, 6, 7], inserted: [4] },
+  // One key, Continue (2026-12-23): lesson 0's step 3, the "I did it" box, becomes a step to read
+  // (the circles); lesson 12 is a new lesson in the See, Do, Your own, Test pattern, every old step out.
+  { id: '2026-12-pattern-00', lesson: '00-how-to-use', removed: [3], inserted: [3] },
   { id: '2026-12-pattern-12', lesson: '12-scam-check', removed: [1, 2, 3, 4, 5, 6, 7], inserted: [1, 2, 3, 4] },
 ];
 

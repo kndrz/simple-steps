@@ -1,11 +1,21 @@
 {
   "about": "The numbers on the marks of each screenshot, by its path under public/. Written by the capture tool (capture/lib/session.ts); a picture made by hand gets its line by hand. Not listed: no numbers.",
   "pictures": {
+    "media/en/00-how-to-use/1.webp": [
+      1,
+      2,
+      3
+    ],
     "media/en/02-save-progress/4.webp": [
       1
     ],
     "media/en/02-save-progress/6.webp": [
       1
+    ],
+    "media/lt/00-how-to-use/1.webp": [
+      1,
+      2,
+      3
     ],
     "media/lt/02-save-progress/4.webp": [
       1

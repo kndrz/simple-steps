@@ -9,6 +9,7 @@ import Phone from '@lucide/astro/icons/phone';
 import Sparkles from '@lucide/astro/icons/sparkles';
 import { renderInline, renderMarkdown } from '../lib/content';
 import { makeT } from '../lib/i18n';
+import { asset } from '../lib/urls';
 import type { Example } from '../lib/schema';
 
 interface Props {
@@ -53,6 +54,7 @@ const t = makeT(lang);
           'me' in turn ? (
             <div class="example-me">
               <span class="visually-hidden" lang={lang}>{t('example.me')}</span>
+              {turn.image && <img class="example-shot" src={asset(turn.image.src)} alt={turn.image.alt} loading="lazy" decoding="async" />}
               <Fragment set:html={renderMarkdown(turn.me, contentLang, source)} />
             </div>
           ) : (

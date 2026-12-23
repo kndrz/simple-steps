@@ -25,7 +25,7 @@ uses: [copy-paste, ask-ai, spot-scam]
 # Pictures of the AI app are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/).
 short:
   - Gavote keistą žinutę? Nieko joje nespauskite.
-  - 'Atidarykite „ChatGPT“, įklijuokite žinutę arba jos ekrano nuotrauką ir paklauskite: „Ar tai sukčiai?“'
+  - 'Atidarykite „ChatGPT“, įklijuokite žinutę arba jos ekrano kopiją ir paklauskite: „Ar tai sukčiai?“'
   - 'Prašo pinigų? Prieš mokėdami patys paskambinkite bankui ar įmonei.'
 open: https://chatgpt.com
 explain:
@@ -76,14 +76,14 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Raskite keistą žinutę ir padarykite jos ekrano nuotrauką. Kodų ir slaptažodžių nesiųskite.
+      Raskite keistą žinutę ir padarykite jos ekrano kopiją. Kodų ir slaptažodžių nesiųskite.
     prompt: Ar tai sukčiai? Kas čia įtartina ir ką man daryti?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite nuotrauką, įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite ekrano kopiją, įklijuokite klausimą, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
-    tip: Nemokate padaryti ekrano nuotraukos? Parodo pamoka „Įstrigote ekrane? Parodykite jį DI“. Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
+    tip: Nemokate padaryti ekrano kopijos? Parodo pamoka „Įstrigote ekrane? Parodykite jį DI“. Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
   - title: Prašo pinigų? Paskambinkite patys
     kind: read
     text: |

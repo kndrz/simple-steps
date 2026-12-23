@@ -289,7 +289,7 @@
     "shotOn": {
       "android": "Android: press the power and volume down buttons at the same time.",
       "iphone": "iPhone: press the side and volume up buttons at the same time.",
-      "computer": "On a computer: Windows, press Windows, Shift and S; Mac, press Cmd, Shift and 4."
+      "computer": "On a computer: Windows, press Windows, Shift and S; Mac, press Control, Shift, Cmd and 3."
     }
   },
   "explain": {

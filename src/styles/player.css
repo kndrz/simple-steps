@@ -1419,6 +1419,15 @@ main:has(> .player) {
   color: var(--warn-ink);
   font-weight: 700;
 }
+/* The learner's screenshot in their bubble. */
+.example-shot {
+  display: block;
+  max-width: 8rem;
+  max-height: 10rem;
+  margin: 0 0 var(--s-2) auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-1);
+}
 /* A phone call, line by line: the caller on the left, the learner on the right. */
 .example-call {
   padding: var(--s-3);
