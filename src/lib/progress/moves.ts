@@ -11,8 +11,12 @@
  * needs no row. A move is a removal plus an insertion: the moved step's tick is lost, nothing is
  * ticked wrongly. A step that becomes a task (its kind turns `do`) or stops being one is taken out
  * and put back in by its row (`removed: [n], inserted: [n]`): a tick made before on that number is
- * lost, and a card printed before it does not count it among the tasks done (card.ts › tasksThen). A fork that keeps its own version of such a lesson (without the change) deletes
- * the row before its first deploy.
+ * lost, and a card printed before it does not count it among the tasks done (card.ts › tasksThen).
+ * A task written once per device (`only:`) whose new version came in after the old one (the old
+ * step kept its number, so its tick stayed with ONE device's version) gets a row that copies the
+ * old tick and visit to the new version too (`copied`): a learner who finished the lesson on a
+ * computer before it had a computer's own step still finds it finished there. A fork that keeps its
+ * own version of such a lesson (without the change) deletes the row before its first deploy.
  *
  * Where it runs: the device store (local.ts) applies the rows a device has not applied yet when it
  * reads the storage (steps seen, ticks and the times of the ticks), and a device that starts today
@@ -23,7 +27,8 @@
  * before them (migration 1766220000_ticks_not_visits dropped its old step rows). A LATER row for a
  * lesson learners can tick needs more in the same pull request: a server migration that renumbers
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
- * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps.
+ * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps; the
+ * `copied` rows' 1766600000_twin_ticks (it adds the copied tick rows).
  *
  * Pure: no storage, no clock.
  */
@@ -37,6 +42,11 @@ export interface StepMove {
   removed?: readonly number[];
   /** Steps that came in, by their number AFTER this move, ascending. */
   inserted: readonly number[];
+  /**
+   * `[from, to]`, by numbers after this move: step `to` gets step `from`'s visit, tick and tick time
+   * (another device's version of the same task, see above). A tick or untick `to` already has stays.
+   */
+  copied?: readonly (readonly [number, number])[];
 }
 
 export const STEP_MOVES: readonly StepMove[] = [
@@ -68,6 +78,32 @@ export const STEP_MOVES: readonly StepMove[] = [
   // clarity round 6: a computer saw only phones).
   { id: '2026-12-clear-23', lesson: '23-type-text', inserted: [5, 7, 9] },
   { id: '2026-12-clear-25', lesson: '25-copy-paste', inserted: [3, 5, 7] },
+  // The rows above left a task's old tick on the phone's version only: a learner who had finished
+  // lesson 9, 10, 11, 23 or 25 on a computer found the computer's version of the task unticked. The
+  // tick (and visit) now goes to the computer's version too (outside review of clarity round 7).
+  { id: '2026-12-twins-09', lesson: '09-quote-invoice', inserted: [], copied: [[6, 7]] },
+  { id: '2026-12-twins-10', lesson: '10-client-reply', inserted: [], copied: [[7, 8]] },
+  { id: '2026-12-twins-11', lesson: '11-explain-document', inserted: [], copied: [[1, 2]] },
+  {
+    id: '2026-12-twins-23',
+    lesson: '23-type-text',
+    inserted: [],
+    copied: [
+      [4, 5],
+      [6, 7],
+      [8, 9],
+    ],
+  },
+  {
+    id: '2026-12-twins-25',
+    lesson: '25-copy-paste',
+    inserted: [],
+    copied: [
+      [2, 3],
+      [4, 5],
+      [6, 7],
+    ],
+  },
 ];
 
 /** One step number after a move, or null when its step went out. */
@@ -101,6 +137,25 @@ export function moveLesson(progress: LessonProgress, move: StepMove): LessonProg
     }
     next.tickedAt = times;
   }
+  return move.copied?.length ? copyTwins(next, move.copied) : next;
+}
+
+/** `progress` with each `[from, to]` of `pairs` copied: the visit, and the tick and its time unless `to` has its own. */
+function copyTwins(progress: LessonProgress, pairs: readonly (readonly [number, number])[]): LessonProgress {
+  const seen = new Set(progress.seenSteps);
+  const done = new Set(progress.doneSteps ?? []);
+  const times: Record<string, string> = { ...progress.tickedAt };
+  for (const [from, to] of pairs) {
+    if (seen.has(from)) seen.add(to);
+    if (done.has(to) || times[to] !== undefined) continue;
+    if (done.has(from)) done.add(to);
+    const at = times[from];
+    if (at !== undefined) times[to] = at;
+  }
+  const sorted = (s: Set<number>) => [...s].sort((a, b) => a - b);
+  const next: LessonProgress = { ...progress, seenSteps: sorted(seen) };
+  if (progress.doneSteps) next.doneSteps = sorted(done);
+  if (progress.tickedAt) next.tickedAt = times;
   return next;
 }
 

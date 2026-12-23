@@ -208,8 +208,9 @@ Every file and folder of `scripts/`, with the npm script that runs it. A unit te
     many rows it follows, `v4~m8~…`) and restoring it applies the rows that came after it, so a card
     printed today keeps meaning the same tasks; its "f=" list ticks only the tasks the lesson had then
     (`card.ts` › `tasksThen`), and a v3 card keeps what both of its possible histories agree on. A
-    step that becomes a task gets a row that takes it out and back in. The server doesn't know the
-    rows; see `moves.ts` for what such a row also needs there.
+    step that becomes a task gets a row that takes it out and back in; a task's new version for other
+    devices gets the old tick copied (`copied`). The server doesn't know the rows; see `moves.ts` for
+    what such a row also needs there.
 
 ## Addresses
 

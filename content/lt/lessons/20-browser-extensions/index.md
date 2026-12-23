@@ -161,7 +161,7 @@ steps:
   - title: Pašalinkite plėtinį
     kind: do
     text: |
-      Nieko neįdiegėte? Spauskite **Padariau, toliau**.
+      Nieko neįdiegėte ar paliekate jį? Spauskite **Padariau, toliau**.
 
       Vėl paspauskite mygtuką su dėlionės detale. Šalia plėtinio, kurį norite pašalinti, paspauskite tris taškus (1).
 

@@ -58,7 +58,7 @@ steps:
     text: |
       A call, or no message? Press **I did it, next**.
 
-      Message on another device? Open this lesson there. Phone: hold your finger on the text, not the link. In an email, drag the markers over the lines you need. Then **Copy**. Computer: select them with the mouse, Ctrl and C (Mac: Cmd and C).
+      Message on another device? Open this lesson there. Phone: hold your finger on the text, not the link. In an email, drag the markers over the lines you need. Then **Copy**. Computer: select the text with the mouse, Ctrl and C (Mac: Cmd and C).
     image:
       src: media/shared/phone/copy-message-link.svg
       alt: 'A message from an unknown sender, with a blue link. A finger is held on the words, not on the link. Enlarged on the right: in the menu that appeared, the line with two small sheets is circled.'

@@ -105,6 +105,13 @@ export const UPSTREAM: Record<string, Tags> = {
   '23-type-text': { level: 'start', group: 'device', teaches: ['type-text'], platforms: everyDevice },
   '24-take-photo': { level: 'start', group: 'device', teaches: ['take-photo'], platforms: ['android', 'iphone'] },
   '25-copy-paste': { level: 'start', group: 'device', teaches: ['copy-paste'], platforms: everyDevice },
+  '26-buy-cinema-ticket': {
+    level: 'confident',
+    group: 'life',
+    'ai-stage': 'ask',
+    teaches: ['buy-ticket'],
+    uses: ['web-search', 'email-address', 'ask-ai'],
+  },
   '27-bigger-text': { level: 'start', group: 'device', teaches: ['text-size'], platforms: ['android', 'iphone'] },
   '28-ask-ai-screen': {
     level: 'confident',

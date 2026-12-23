@@ -54,7 +54,7 @@
 # see the screen, say what the button does and keep the English name next to it.
 id: 19-copilot
 status: published
-translatedFrom: {lang: lt, source: "7ea77525ffe6", practice: "806b5ba93ba3"}
+translatedFrom: {lang: lt, source: "0b5e7d8a4493", practice: "806b5ba93ba3"}
 unverified: copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-20); what follows Next, the plus sign and its menu, and where your name, the settings and the new-chat pencil (step 7) sit come from Microsoft's help pages and the older app; nobody signed in to write this lesson (capture/manual/ai-providers.md)
 order: 19
 group: ai
@@ -178,7 +178,7 @@ steps:
     text: |
       Your chats are in the **Chats** list on the left. On a phone, first open the menu at the top left.
 
-      Next to the chat you want to remove, press the three dots, **More** (1), then **Delete** (2). On a computer, the dots show when the mouse is over the chat.
+      Next to the chat you want to remove, press the three dots (**More**) (1), then **Delete** (2). On a computer, the dots show when the mouse is over the chat. It cannot be undone.
     image:
       src: media/shared/copilot/delete.svg
       alt: The list of chats in the side menu of Copilot. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.

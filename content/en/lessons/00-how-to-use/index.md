@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "2601b0f8dc9e", practice: "834b28dfb606"}
+translatedFrom: {lang: lt, source: "20ebededad9b", practice: "834b28dfb606"}
 order: 0
 reviewed: 2026-12-20
 group: internet
@@ -126,8 +126,6 @@ steps:
       **Open wikipedia.org** opens the website in a new tab.
 
       To come back, press **⋯** at the bottom right (1), **All Tabs** (2) and this lesson's tab (3). To go to the website, press its tab (4).
-
-      Two squares there instead of **⋯**? Press them, then this lesson's tab.
 
       Try it: press the button and come back here.
     image:

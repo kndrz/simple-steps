@@ -131,7 +131,7 @@ check:
   - question: You want the browser's AI to stop reading your pages. What do you do?
     image:
       src: media/shared/browser/ai-panel.svg
-      alt: A browser window with an article. At the top right, a button with a speech bubble is circled and marked 1. On the right of the article there is a panel with a chat, marked 2.
+      alt: A browser window with an article. At the top right, a button with a coloured star is circled and marked 1. On the right of the article there is a panel with a chat, marked 2.
     answers:
       - text: Switch it off in the browser's settings.
         right: true

@@ -131,7 +131,7 @@ check:
   - question: Norite, kad naršyklės DI nebeskaitytų jūsų puslapių. Ką darote?
     image:
       src: media/shared/browser/ai-panel.svg
-      alt: Naršyklės langas su straipsniu. Viršuje dešinėje apibrėžtas ir skaičiumi 1 pažymėtas mygtukas su pokalbio debesėliu. Straipsnio dešinėje – skydelis su pokalbiu, pažymėtas skaičiumi 2.
+      alt: Naršyklės langas su straipsniu. Viršuje dešinėje apibrėžtas ir skaičiumi 1 pažymėtas mygtukas su spalvota žvaigždute. Straipsnio dešinėje – skydelis su pokalbiu, pažymėtas skaičiumi 2.
     answers:
       - text: Išjungiu jį naršyklės nustatymuose.
         right: true

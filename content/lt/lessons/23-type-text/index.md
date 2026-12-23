@@ -4,6 +4,7 @@
 # ilgiausias klavišas, trynimo klavišas – rodyklė su kryželiu (⌫), kaip „Android“ ir „iPhone“ klaviatūrose.
 # Kompiuteryje: „Shift“, tarpo klavišas, „Backspace“ (virš „Enter“). Užrašų programėlė (4 žingsnis):
 # „iPhone“ – „Užrašai“ (iOS 26, applelocalization.com, MobileNotes.app), „Android“ – „Keep“ arba „Samsung Notes“.
+# „Mac“ – „Notes“: „macOS“ 26 lietuviškai nebūna (applelocalization.com, Notes.app), tad rašome angliškai; „Cmd“ ir tarpas – paieška.
 # Visi paveikslėliai – piešiniai, bendri visoms kalboms (media/shared/basics/), be žodžių.
 id: 23-type-text
 status: published
@@ -78,7 +79,7 @@ steps:
     text: |
       Dabar tikrai. Paspauskite pradžios mygtuką ekrano apačioje (1). Įrašykite „Užrašinė“ arba „Notepad“ (2), tada paspauskite „Enter“.
 
-      „Mac“ – „Užrašuose“ pradėkite naują užrašą. „Chromebook“ – pradėkite naują el. laišką.
+      „Mac“ – paspauskite „Cmd“ ir tarpą, įrašykite „Notes“, tada „Enter“. „Cmd“ ir „N“ – naujas užrašas. „Chromebook“ – el. pašte pradėkite naują laišką.
     image:
       src: media/shared/basics/computer-start.svg
       alt: 'Kompiuterio ekranas. 1 – apibrėžtas pradžios mygtukas apačioje. Virš jo atvertas pradžios meniu; 2 – apibrėžtas jo paieškos laukelis viršuje.'

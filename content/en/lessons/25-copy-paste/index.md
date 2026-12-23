@@ -7,7 +7,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "10ba40a75a28", practice: "1a53c45ad725"}
+translatedFrom: {lang: lt, source: "172fb5a56627", practice: "1a53c45ad725"}
 order: 25
 group: device
 title: Copy and paste
@@ -75,7 +75,7 @@ steps:
     only: [windows, mac, chromebook]
     away: true
     text: |
-      Open Notepad: press Start, type Notepad, then Enter. Mac: start a new note in Notes; Chromebook: a new email. Click in the white page.
+      Open Notepad: press Start, type Notepad, then Enter. Mac: Cmd and space, type Notes, Enter, then Cmd and N. Chromebook: a new message in your email. Click in the white page.
 
       Hold Ctrl and press V (Mac: Cmd and V): the text appears (1).
     image:

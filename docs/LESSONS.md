@@ -1189,7 +1189,10 @@ lesson changes the numbers of the steps after it, so the same pull request adds 
 ticked the old step 3 sees the new step 3 ticked. Every language of a lesson keeps the same steps,
 so one row covers them all. With saving by email on (`features.progressSync`), the server keeps the
 ticks by number too: the same pull request adds a server migration that renumbers that lesson's
-rows (see the note at the top of `moves.ts`).
+rows (see the note at the top of `moves.ts`). A task that gets another device's own version right
+after it (`only:`) keeps its number, so its old tick stays on one device's version: the row also
+copies it to the new version (`copied: [[4, 5]]`), or a learner who finished the lesson on the
+other device finds it unfinished there. A unit test asks for that row.
 
 ## Keeping facts fresh
 

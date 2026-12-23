@@ -4,11 +4,13 @@
 # longest key, the delete key is an arrow with a cross (⌫), on Android and iPhone keyboards alike.
 # On a computer: Shift, the space bar, Backspace (above Enter). The notes app (step 4): Notes on an iPhone
 # (iOS 26, applelocalization.com, MobileNotes.app), Keep or Samsung Notes on Android.
-# Translating: use the name your language gives the iPhone's notes app (step 4 tip).
+# Translating: use the name your language gives the iPhone's notes app (step 4 tip). The Mac's (step 5) is
+# Notes: write the name macOS shows in your language (applelocalization.com, Notes.app), or Notes where macOS
+# has no such language. Cmd and space opens the Mac's search.
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "4620ae503581", practice: "74938fa99645"}
+translatedFrom: {lang: lt, source: "9b5be2a0f6af", practice: "74938fa99645"}
 order: 23
 group: device
 title: Type in a box
@@ -80,7 +82,7 @@ steps:
     text: |
       Now for real. Press the Start button at the bottom of the screen (1). Type Notepad (2), then press Enter.
 
-      Mac: start a new note in Notes. Chromebook: start a new email.
+      Mac: press Cmd and space, type Notes, then Enter. Cmd and N starts a new note. Chromebook: in your email, start a new message.
     image:
       src: media/shared/basics/computer-start.svg
       alt: 'A computer screen. 1: the Start button at the bottom, circled. Above it the Start menu is open; 2: its search box at the top, circled.'

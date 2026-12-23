@@ -177,12 +177,12 @@ steps:
     text: |
       Kompiuteryje užveskite pelę ant pokalbio ir paspauskite **Daugiau** (trys taškai) (1), tada **Ištrinti** (2).
 
-      Telefone atverkite meniu, tada pokalbį. Viršuje paspauskite tris taškus (3), **Ištrinti** (4). Klausia dar kartą? Vėl **Ištrinti**.
+      Telefone atverkite meniu, tada pokalbį. Viršuje paspauskite tris taškus (3), **Ištrinti** (4). Klausia dar kartą? Vėl **Ištrinti**. Atkurti nebus galima.
     image:
       src: media/shared/gemini/delete.svg
       alt: 'Kairėje kompiuteris: 1 – trys taškai šalia pokalbio „Gemini“ skydelyje, 2 – eilutė su šiukšliadėže. Dešinėje telefonas su atvertu pokalbiu: 3 – trys taškai viršuje, 4 – eilutė su šiukšliadėže.'
       marked: [Daugiau, Ištrinti]
-    tip: 'Telefono programėlėje: paspauskite ir palaikykite pokalbį, tada **Ištrinti**. Visi pokalbiai iš karto: atidarykite **„Gemini“ istorija**, virš sąrašo paspauskite **Ištrinti**, tada **Visas laikotarpis**. Ištrinto pokalbio susigrąžinti negalima. Žmonių jau perskaityti pokalbiai lieka saugomi iki trejų metų, net ir ištrynus.'
+    tip: 'Telefono programėlėje: paspauskite ir palaikykite pokalbį, tada **Ištrinti**. Visi pokalbiai iš karto: atidarykite **„Gemini“ istorija**, virš sąrašo paspauskite **Ištrinti**, tada **Visas laikotarpis**. Žmonių jau perskaityti pokalbiai lieka saugomi iki trejų metų, net ir ištrynus.'
 ---
 „Gemini“ – viena iš kelių DI programėlių. Ši pamoka veda nuo jos atidarymo iki pokalbių ištrynimo.
 

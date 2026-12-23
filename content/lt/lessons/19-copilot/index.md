@@ -180,7 +180,7 @@ steps:
     text: |
       Pokalbiai yra kairėje, sąraše (**Chats**). Telefone pirmiausia atidarykite meniu viršuje kairėje.
 
-      Šalia nereikalingo pokalbio paspauskite tris taškus (**More**) (1), tada ištrynimą (**Delete**) (2). Kompiuteryje taškai atsiranda užvedus pelę.
+      Šalia nereikalingo pokalbio paspauskite tris taškus (**More**) (1), tada ištrynimą (**Delete**) (2). Kompiuteryje taškai atsiranda užvedus pelę. Atkurti nebus galima.
     image:
       src: media/shared/copilot/delete.svg
       alt: „Copilot“ pokalbių sąrašas šoniniame meniu. Skaičiumi 1 – apibrėžti trys taškai šalia pokalbio. Skaičiumi 2 – apibrėžta eilutė su šiukšliadėže mažame meniu.

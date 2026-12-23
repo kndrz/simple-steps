@@ -61,7 +61,7 @@ check:
       src: media/shared/safety/scam-signs.svg
       alt: 'Three signs: 1, a clock (they hurry you); 2, a warning triangle (they scare or tempt you); 3, a card and a password (they ask for your details).'
     answers:
-      - text: Leave the link. Check in the delivery company's own app or website.
+      - text: Do not press the link. Check in the delivery company's own app or website.
         right: true
         why: It hurries you and asks you to press a link. Those are two of the three signs.
       - text: Press the link and pay. It is only 1.99.
