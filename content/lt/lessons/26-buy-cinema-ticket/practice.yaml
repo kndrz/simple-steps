@@ -1,0 +1,122 @@
+# „Išbandykite čia“ ir „Pasitikrinkite“ 26-ajai pamokai (docs/LESSONS.md, "Try it").
+# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Kinas, filmai ir
+# adresas (….example) išgalvoti; adresas lieka toks pats.
+try:
+  step: 1
+  screen: browser
+  words:
+    pages:
+      - id: films
+        address: cinema.example
+        title: Kinas „Žvaigždė“
+        lines: [Šiandien rodome]
+        links:
+          - { id: sea, text: Jūros paslaptis }
+          - { id: bear, text: Meškiukas ir medus }
+      - id: times
+        address: cinema.example/laikas
+        title: Jūros paslaptis
+        lines: [Pasirinkite laiką]
+        links:
+          - { id: afternoon, text: '15:00' }
+          - { id: evening, text: '18:30' }
+      - id: seats
+        address: cinema.example/vietos
+        title: Pasirinkite vietą
+        lines: ['Ekranas – prieš 1 eilę']
+        links:
+          - { id: front, text: '1 eilė, 5 vieta' }
+          - { id: middle, text: '6 eilė, 5 vieta' }
+      - id: order
+        address: cinema.example/uzsakymas
+        title: Jūsų bilietas
+        lines: ['Jūros paslaptis, šiandien, 18:30', '6 eilė, 5 vieta']
+        links:
+          - { id: change, text: Keisti vietą }
+          - { id: buy, text: Pirkti bilietą }
+      - id: ticket
+        address: cinema.example/bilietas
+        title: Bilietas išsiųstas el. paštu
+        lines: ['Jūros paslaptis, šiandien, 18:30', '6 eilė, 5 vieta']
+  tasks:
+    - do: tap
+      target: sea
+      show: films
+      ask: Norite pamatyti filmą „Jūros paslaptis“. Paspauskite jo pavadinimą.
+      wrong:
+        bear: Tai kitas filmas. Ieškokite „Jūros paslaptis“.
+      feedback:
+        right: Atsidaro filmo seansai.
+        again: Filmų pavadinimai – puslapio viduryje, vienas po kitu.
+        hint: Tai pirmasis filmas sąraše.
+    - do: tap
+      target: evening
+      show: times
+      ask: Į kiną eisite vakare. Paspauskite vakaro seanso laiką.
+      wrong:
+        afternoon: Šis seansas – dieną. Ieškokite vėlesnio.
+      feedback:
+        right: Atsidaro salės vietos.
+        again: Laikai – po žodžiais „Pasirinkite laiką“.
+        hint: Vakaro seansas prasideda 18:30.
+    - do: tap
+      target: middle
+      show: seats
+      ask: Norite sėdėti toliau nuo ekrano. Paspauskite tokią vietą.
+      wrong:
+        front: 1 eilė – prie pat ekrano. Rinkitės didesnį eilės numerį.
+      feedback:
+        right: Vieta pasirinkta.
+        again: Vietos – po žodžiais apie ekraną. Kuo didesnis eilės numeris, tuo toliau.
+        hint: Tai vieta 6 eilėje.
+    - do: tap
+      target: buy
+      show: order
+      ask: Patikrinkite filmą, laiką ir vietą. Viskas tinka? Pirkite bilietą.
+      wrong:
+        change: Šis mygtukas grąžina prie vietų. Vieta tinka, todėl pirkite.
+      feedback:
+        right: Tikroje svetainėje dabar įrašytumėte el. paštą ir sumokėtumėte.
+        again: Mygtukai – po užsakymo eilutėmis.
+        hint: Tai antrasis mygtukas, „Pirkti bilietą“.
+  done:
+    text: 'Filmas, laikas, vieta, bilietas – tokia visa eiga. Toliau tą patį darysite tikroje svetainėje.'
+    show: ticket
+
+check:
+  - question: Perkate kino bilietą ir nesuprantate, ką puslapyje spausti. Ką darote?
+    image:
+      src: media/shared/tickets/film-time.svg
+      alt: 'Kino svetainė telefone, dešinėje padidinta. 1 – diena, 2 – filmo plakatas, 3 – seanso laikas.'
+    answers:
+      - text: Parašau DI, ką matau ekrane, ir klausiu, ką spausti.
+        right: true
+        why: Kuo tiksliau parašote, ką matote, tuo tikslesnis patarimas.
+      - text: Uždarau puslapį. Matyt, man tai per sunku.
+        why: Kino svetainės tikrai būna painios. Užtenka paklausti apie vieną vietą.
+      - text: Klausiu DI „Kodėl neveikia?“ ir daugiau nieko nerašau.
+        why: DI jūsų ekrano nemato. Parašykite, kokius žodžius ir mygtukus matote.
+  - question: Mokate už bilietą internetu ir užstringate. Klausiate DI. Ko jam nerašote?
+    image:
+      src: media/shared/tickets/pay.svg
+      alt: 'Užsakymas telefone, dešinėje padidintas. 1 – filmas, diena ir laikas, 2 – laukelis el. paštui, 3 – apmokėjimo būdai.'
+    answers:
+      - text: Kortelės numerio ir banko kodų.
+        right: true
+        why: Kad patartų, DI jų nereikia. Juos rašote tik mokėdami.
+      - text: Kas parašyta ant mygtukų.
+        why: Tai parašyti verta. Pagal mygtukus DI ir pataria.
+      - text: Kokį filmą renkatės.
+        why: Filmą rašyti galima. Sau pasilikite kortelės numerį ir kodus.
+  - question: Už kino bilietą sumokėjote, o laiško su bilietu nematote. Ką darote pirmiausia?
+    answers:
+      - text: Pažiūriu brukalo aplanke.
+        right: true
+        why: Laiškas su bilietu kartais patenka ten. Nėra ir ten? Parašykite kino teatrui.
+      - text: Perku dar kartą.
+        why: Galite sumokėti dukart. Pirmiausia pažiūrėkite brukalo aplanke.
+      - text: Laukiu iki filmo pradžios.
+        why: Pažiūrėkite dabar, kol yra laiko parašyti kino teatrui.
+
+# „Pabandykite patys“ (docs/LESSONS.md, „Try it“): tokia pati užduotis su kitu pavyzdžiu, be žingsnių.
+own: Susiraskite koncertą ar spektaklį savo mieste ir nueikite iki vietų pasirinkimo. Pirkti nebūtina.

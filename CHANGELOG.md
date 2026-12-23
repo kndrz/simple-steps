@@ -8,6 +8,12 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Added
+- **Lesson 26: buy a cinema ticket online, with AI beside you.** It opens with a practice at a
+  made-up cinema (film, time, seat, ticket). Then the learner asks ChatGPT to help one step at a
+  time, finds their own cinema's website and goes through film, seats, payment and the ticket in
+  the email; where it is not clear, the step gives the question to ask AI. New skill `buy-ticket`,
+  five wordless drawings in `media/shared/tickets/`. Forks: translate the lesson and the skill's
+  name in `skills.yaml`, and name your country's cinema websites in the tip of step 4.
 - **Try it on lessons 10 and 12: copy the message first.** Both start by copying a message on
   the phone, which the messages look-alike already draws (lesson 25), so they no longer wait for a
   mock AI chat. Lesson 10 (reply to a client), step 1: hold a finger on the client's message, then
