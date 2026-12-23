@@ -83,8 +83,7 @@ steps:
       alt: On the left one key opens three padlocks, which is the wrong way. On the right every padlock has its own key.
     tip: The email password matters most. Through your email, someone can change the passwords of all your other accounts. Your bank uses no password to sign in? Then make the second one for another important account.
   - title: Write them in a notebook
-    kind: do
-    away: none
+    kind: read
     text: |
       Write your passwords by hand in a notebook. Next to each one, note which account it is for.
 
