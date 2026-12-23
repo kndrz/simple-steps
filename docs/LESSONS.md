@@ -159,6 +159,8 @@ steps:
   (lesson 2 step 4). Don't link to another lesson (`lesson:`) in the middle of a task: the link
   replaces the lesson's tab; name the lesson in words instead, “Create an email address” (rule
   `link-mid-task`: from the first step that sends the learner out to each device's last step).
+  Nothing is locked, so a step never leaves its "how" to another lesson ("open Notepad, as in the
+  lesson about typing"): say the presses in a few words ("press Start, type Notepad, then Enter").
 - **Placeholders** from the config: `{{site.name}}`, `{{operator.email}}` … ([TRANSLATING.md](TRANSLATING.md#placeholders)).
 - **Plain language:** one action per step, sentences under ~20 words, the button word in **bold**
   exactly as on screen ([TRANSLATING.md](TRANSLATING.md#writing-for-beginners-of-any-age)).
@@ -333,7 +335,7 @@ open with the Open button; addresses are practised in Try it.**
   version (a lesson marked `unverified:` shows nothing else on most sites). A lesson whose short
   version sends the learner to its main website has `open:` next to `short:`, the same field as a
   step's: the same key and way back stand under the short version, and a line of it names the key
-  in bold.
+  in bold. "Paste it into AI" counts: lessons 5 to 12 each open chatgpt.com from the short version.
 
   ```yaml
   short:

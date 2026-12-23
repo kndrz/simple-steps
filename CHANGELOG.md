@@ -190,6 +190,26 @@ forks should read **Changed** and **Removed** before pulling).
   drawn still on; lesson 19's sign-in picture re-captured through copilot.com's own key. Forks: add
   copilot.com's key to your `meta.cookieWindows` if your visitors see that strip, and run
   `npm run i18n:status -- --mark <lang>/<id>` once per translation to quote its stamp.
+- **Clarity round 7: the step says where to do it, and a computer has its own steps.** The four
+  MAJOR the outside review of round 6 left open are fixed. On a phone, the line under the title of a
+  step done in the tab an Open key opened now names the phone's key too ("Do this step in the Google
+  tab. Press [the square with a number] and choose it."), not only Help. Lessons 23 (typing) and 25
+  (copy and paste) have their own computer steps and drawings: Notepad from the Start button,
+  Backspace, selecting with the mouse, holding Ctrl and pressing C or V; the device question comes at
+  the first step that differs, and a lesson for every device whose step 1 is the same everywhere can
+  still be home's first try. Lesson 3 step 7 says where another email changes its password; lesson
+  25 step 1 says what a click replaces; lesson 8's short version works on a computer; lesson 11 on a
+  phone says how to get back to the browser from the document's app. Then five readers and a checker
+  read every lesson again on one device each: 4 MAJOR, all fixed (3.5 "already on?" ends with the
+  tick and another email switches it on in its settings; 7.5 "Not sending it today?" ticks; 25.5 says
+  how to open Notepad itself; lesson 8's short version tells a computer reader with the photo on the
+  phone to open the lesson there). "If you opened another app" now says "go to the home screen and
+  press the browser", which works with three keys at the bottom or a Home button too (the swipe did
+  not). The short versions of lessons 6, 7 and 9 have their own Open chatgpt.com key. `lessons:check`
+  takes its phones and computers from `devices.ts`. Learners' progress in lessons 23 and 25 moves
+  with the new steps (migration `1766500000_clear_computer_steps`). Forks: translate the new
+  `wayBack.site.go.*` words and the changed `wayBack.app.*` words, then run `npm run i18n:status`.
+  Board: `docs/review/clear-r7.webp`.
 - **Clarity round 6: who has nothing to do here still ticks.** The outside review of round 5 was
   checked on the built site (15 of 15 fixed), then five readers and a checker read every published
   lesson again: 23 MAJOR, 19 fixed. Most were a task some learners cannot do: a computer without a
