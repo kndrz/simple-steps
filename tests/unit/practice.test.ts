@@ -659,7 +659,12 @@ describe('lesson checks of practice.yaml', () => {
           step: 1,
           screen: 'settings',
           words: { pages: [{ id: 'main', title: 'Menu', rows }] },
-          tasks: targets.map((target) => ({ do: 'tap', target, ask: 'Press it.', feedback: { right: 'Y', again: 'N', hint: 'H' } })),
+          tasks: targets.map((target) => ({
+            do: 'tap',
+            target,
+            ask: `Press **${rows.find((r) => r.id === target)!.name}**.`,
+            feedback: { right: 'Y', again: 'N', hint: 'H' },
+          })),
           done: { text: 'Now for real: press **Settings**.' },
         },
       });
@@ -670,6 +675,41 @@ describe('lesson checks of practice.yaml', () => {
     ]);
     // A part only the tip names (another case, in its own order) is not counted.
     expect(errors(pressing('settings', 'location', 'improve'))).toEqual([]);
+  });
+
+  it('a part its step names in bold is named in bold by the task that presses it (Lithuanian lesson 21 said "the settings with a gear")', () => {
+    const step = lesson(2, { recipe: 'app-tour' });
+    step.steps[0] = { ...step.steps[0]!, text: 'Press your name, then **Settings**. Switch off **Help improve**.' };
+    const rows = [
+      { id: 'name', name: 'Your name', icon: 'user' },
+      { id: 'settings', name: 'Settings', icon: 'settings' },
+      { id: 'improve', name: 'Help improve', switch: true },
+    ];
+    const asking = (...asks: [string, string][]) =>
+      parsed({
+        try: {
+          step: 1,
+          screen: 'settings',
+          words: { pages: [{ id: 'main', title: 'Menu', rows }] },
+          tasks: asks.map(([target, ask]) => ({ do: 'tap', target, ask, feedback: { right: 'Y', again: 'N', hint: 'H' } })),
+          done: { text: 'Now for real: press **Settings**.' },
+        },
+      });
+    const errors = (p: Practice) => issues(p, step).filter((i) => i.level === 'error');
+    expect(
+      errors(asking(['name', 'Press your name.'], ['settings', 'Press **Settings**.'], ['improve', 'Switch off **Help improve**.'])),
+    ).toEqual([]);
+    // The old Lithuanian lesson 21: the part described, not named as the step names it.
+    expect(
+      errors(
+        asking(['name', 'Press your name.'], ['settings', 'Press the settings with a gear.'], ['improve', 'Switch off **Help improve**.']),
+      ),
+    ).toMatchObject([
+      {
+        where: 'practice › try › task 2 › ask',
+        message: expect.stringMatching(/names \*\*Settings\*\* in bold, the task that presses it does not/),
+      },
+    ]);
   });
 
   it('the practice skips no press its step names (lesson 19 started on the menu behind your name and never pressed it)', () => {
@@ -685,7 +725,7 @@ describe('lesson checks of practice.yaml', () => {
       ],
     };
     const privacyPage = { id: 'privacy-page', title: 'Privacy', rows: [{ id: 'improve', name: 'Help improve', switch: true }] };
-    type Page = { id: string; title: string; rows: { id: string }[] };
+    type Page = { id: string; title: string; rows: { id: string; name: string }[] };
     const pressing = (pages: Page[], ...targets: string[]) =>
       parsed({
         try: {
@@ -696,7 +736,8 @@ describe('lesson checks of practice.yaml', () => {
             do: 'tap',
             target,
             show: pages.find((p) => p.rows.some((r) => r.id === target))?.id,
-            ask: 'Press it.',
+            // The step says "your name" in plain words, the task too; the rest by their bold names.
+            ask: target === 'name' ? 'Press your name.' : `Press **${pages.flatMap((p) => p.rows).find((r) => r.id === target)!.name}**.`,
             feedback: { right: 'Y', again: 'N', hint: 'H' },
           })),
           done: { text: 'Now for real: press **Settings**.' },

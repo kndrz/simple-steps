@@ -1,0 +1,44 @@
+---
+/**
+ * The come-back card (src/lib/come-back.ts, src/scripts/come-back.ts): "Doing it on this phone or
+ * computer? Keep this lesson open", on the first step that sends the learner to another website or
+ * app. Hidden until the script shows it; "Got it" closes it on this device for good.
+ *
+ * Where it stands (src/components/Player.astro): under the step's title, before the picture and the
+ * text, so it is read before "type gmail.com in the address bar". On a "Try it" step it comes after
+ * the practice, right before the step's words: the practice never leaves the page, the real task
+ * does (look round 6: on a phone the card stood first, with only the empty top of the practice
+ * above Back / Next).
+ */
+import AppWindowPlus from '@lucide/astro/icons/app-window-plus';
+import { makeT } from '../lib/i18n';
+
+interface Props {
+  lang: string;
+  /** The site's language, set on the card when the lesson around it is in another one (not translated yet). */
+  labelLang?: string;
+  /** "How to come back here": the drawing of the way back is in the page (src/components/WayBackHow.astro). */
+  how: boolean;
+}
+const { lang, labelLang, how } = Astro.props;
+const t = makeT(lang);
+---
+<div class="come-back" role="note" aria-labelledby="come-back-title" lang={labelLang} data-come-back hidden>
+  <p class="come-back-title" id="come-back-title">
+    <AppWindowPlus class="icon" />
+    <span>{t('comeBack.title')}</span>
+  </p>
+  <p>{t('comeBack.text')}</p>
+  <p class="come-back-keys">
+    {
+      how && (
+        <button type="button" class="button button-secondary" data-come-back-how>
+          {t('comeBack.how')}
+        </button>
+      )
+    }
+    <button type="button" class="button button-secondary" data-come-back-close>
+      {t('comeBack.close')}
+    </button>
+  </p>
+</div>

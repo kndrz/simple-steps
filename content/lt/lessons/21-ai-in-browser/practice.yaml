@@ -63,7 +63,7 @@ try:
     - do: tap
       target: settings
       show: menu
-      ask: Paspauskite nustatymus su krumpliaračiu.
+      ask: Paspauskite **Nustatymai**.
       feedback:
         right: Atsidaro nustatymai.
         again: Ieškokite eilutės su krumpliaračiu, **Nustatymai**.

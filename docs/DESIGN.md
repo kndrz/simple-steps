@@ -393,10 +393,15 @@ word next to them is the name.
   it is read before the step sends the learner away (under the text it was two screens down). On a phone it takes the
   place of part of the picture: the picture shrinks as far as it may, and the card's title stands
   on the first screen at every phone size, in every language (`tests/e2e/fold.spec.ts`). Closed,
-  the picture takes its room back and the focus goes to it. Never in lesson 0; hidden without
+  the picture takes its room back and the focus goes to it. On a Try it step (lessons 4, 6, 10 and
+  12) the card follows the practice, right before the step's words: the practice never leaves the
+  page, the real task after it does (look round 6: on a phone the card stood first and only the
+  empty top of the practice showed above Back / Next). The practice comes first, as after "Start
+  here"; the card is read on the way to the real task (`src/components/ComeBack.astro`, fold and
+  come-back tests at 320 to 412px with the card open). Never in lesson 0; hidden without
   JavaScript (`tests/e2e/come-back.spec.ts`). Tight on every screen (round 3: 196 to 230px on a
-  laptop, 160px now beside a picture); where the step's head runs across the page (no picture, a
-  Try it step) on a laptop its keys stand right of its words, one band about 95px tall. Its keys are
+  laptop, 160px now beside a picture); where the step's head runs across the page (no picture) on a
+  laptop its keys stand right of its words, one band about 95px tall. Its keys are
   64px like any key on a laptop, 56px in the phone's one column (like a small key, so the picture
   keeps its room on the first screen).
 - "Stuck?" opens a sheet over the step: send this step to a helper (the device's own share sheet,
@@ -755,8 +760,9 @@ account** and lesson 4's answers were under the keys; `src/scripts/try-it.ts`, a
 - **Nothing half under the keys**: as the step opens, the parts of the screen under Back / Next
   are not shown (nothing moves; unseen, they take no finger, but Tab still reaches them)
   until the page scrolls or the focus comes into the practice, so a finger meant for one never
-  lands on Next. What the task asks to press always shows whole above them (only with the
-  come-back card open over it may it wait unseen, until **Got it**). **Show me a hint** under
+  lands on Next. What the task asks to press always shows whole above them (the come-back card
+  waits after the practice, so nothing stands over it; its keys under the keys wait unseen too,
+  after every press). **Show me a hint** under
   answers placed above the screen moves down whole, just below the keys. The same after every
   press (look round 5: once a press grew the screen, a drawn row or **Show me a hint** stood half
   under the keys): the hint key's row moves down whole and the parts under the keys wait unseen
@@ -773,7 +779,10 @@ account** and lesson 4's answers were under the keys; `src/scripts/try-it.ts`, a
   question and its answers take the smallest text (20px), the answers as 56px keys (review: lesson
   3's answers on the first iPhone SE).
 - **Each next task**: the page scrolls as little as needed to show its words and what it asks to
-  press (our field with its **Enter** key, for typing), the target first when both do not fit.
+  press (our field with its **Enter** key, for typing), the target first when both do not fit. A
+  question whose answers do not fit under it gives way as the first task does (the head, then the
+  smallest text), and stays so to the end of the practice (Try it round 4: lesson 4's second
+  question at 320 × 568 lost its first line above the screen's top).
 - **A try that is not right** (a wrong answer, wrong words typed, another part of the screen): the
   page scrolls as little as needed to show the answer to it whole above the keys (and a phone's
   keyboard), with the answers, our field or the part pressed when both fit (review: at 360 × 740

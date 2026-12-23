@@ -394,7 +394,8 @@ html.has-bottom-keys {
 /* ---- The come-back card: keep the lesson open, do it in a new tab (src/scripts/come-back.ts).
    A frame like a printed note, with its own keys; [hidden] until the script shows it. It stands
    under the step's title, before the picture: on a phone it takes the place of part of the
-   picture, so it is on the first screen (tests/e2e/fold.spec.ts). ---- */
+   picture, so it is on the first screen (tests/e2e/fold.spec.ts). On a Try it step it follows the
+   practice, before the step's words (src/components/ComeBack.astro). ---- */
 /* Tight on every screen (look round 3: 230px tall on a laptop, its text pushed the step's words
    under Back / Next): its title, its line and its two keys take as little room as they can; the
    keys share a row when their words fit. */
@@ -433,6 +434,12 @@ html.has-bottom-keys {
 }
 /* Keys of the usual 64px (outside review of look round 3: 56px on a laptop); 56px on a phone,
    below, like a small key, so the card leaves the picture its room on the first screen. */
+/* After a press in the practice above it, a key of the card standing under Back / Next waits
+   unseen until the page scrolls (src/scripts/try-it.ts › hideUnderKeys), as the practice's parts do. */
+.come-back-keys .button.is-out {
+  opacity: 0;
+  pointer-events: none;
+}
 .come-back-keys .button {
   flex: 1 1 auto;
   min-height: var(--target);
@@ -1304,18 +1311,19 @@ main:has(> .player) {
   .zoom-link img {
     max-height: calc(100vh - 14rem);
   }
-  /* A head across the page (no picture, or Try it): the come-back card's keys right of its words
-     (look round 3: two keys half the page wide each). */
-  .player:is(:not(.has-media), .has-try) .come-back {
+  /* A head across the page (no picture): the come-back card's keys right of its words (look round
+     3: two keys half the page wide each). On a Try it step the card is in the words' column, after
+     the practice (src/components/ComeBack.astro): its keys under its words, as on a phone. */
+  .player:not(.has-media) .come-back {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: var(--s-5);
     align-items: center;
   }
-  .player:is(:not(.has-media), .has-try) .come-back > p {
+  .player:not(.has-media) .come-back > p {
     grid-column: 1;
   }
-  .player:is(:not(.has-media), .has-try) .come-back > .come-back-keys {
+  .player:not(.has-media) .come-back > .come-back-keys {
     grid-column: 2;
     grid-row: 1 / span 2;
     margin: 0;

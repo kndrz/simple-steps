@@ -8,12 +8,12 @@
  * while "Step 4 of 5", the stones and Back/Next follow the device's own steps (`list`).
  */
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
-import AppWindowPlus from '@lucide/astro/icons/app-window-plus';
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import BookOpen from '@lucide/astro/icons/book-open';
 import Check from '@lucide/astro/icons/check';
 import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
 import Base from '../layouts/Base.astro';
+import ComeBack from './ComeBack.astro';
 import ExplainSimply from './ExplainSimply.astro';
 import HelpPanel from './HelpPanel.astro';
 import Note from './Note.astro';
@@ -93,8 +93,10 @@ const forward = after === undefined ? t('player.finish') : t('player.next');
  * "Do it for real, then come back" (src/lib/come-back.ts): on the first step of the learner's steps
  * that sends them to another website or app, a card says to keep the lesson open and links to the
  * step that shows how. It stands under the title, before the picture and the text, so it is read
- * before the step's first order. Shown by src/scripts/come-back.ts until the learner closes it,
- * never in the lesson that teaches the way back.
+ * before the step's first order; on a Try it step after the practice, before the step's words (the
+ * practice never leaves the page: look round 6, on a phone the card stood first and only the empty
+ * top of the practice showed above Back / Next). Shown by src/scripts/come-back.ts until the
+ * learner closes it, never in the lesson that teaches the way back.
  */
 const isHome = lesson.data.steps.some((s) => s.comeBack);
 const learnerSteps = list.map((k) => lesson.data.steps[k - 1]!);
@@ -175,28 +177,9 @@ const extra: ('tabs' | 'tip')[] = [
         <h1>{f(step.title)}</h1>
         {open && !practice && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first />}
         {/* Right under the title, before the picture and the text: read before the step says "type
-             gmail.com in the address bar", so nobody types it into this lesson's own address bar. */}
-        {
-          comeBack && (
-            <div class="come-back" role="note" aria-labelledby="come-back-title" lang={labelLang} data-come-back hidden>
-              <p class="come-back-title" id="come-back-title">
-                <AppWindowPlus class="icon" />
-                <span>{t('comeBack.title')}</span>
-              </p>
-              <p>{t('comeBack.text')}</p>
-              <p class="come-back-keys">
-                {wayBackHow && (
-                  <button type="button" class="button button-secondary" data-come-back-how>
-                    {t('comeBack.how')}
-                  </button>
-                )}
-                <button type="button" class="button button-secondary" data-come-back-close>
-                  {t('comeBack.close')}
-                </button>
-              </p>
-            </div>
-          )
-        }
+             gmail.com in the address bar", so nobody types it into this lesson's own address bar.
+             On a Try it step it waits after the practice, before the step's words (below). */}
+        {comeBack && !practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} />}
         {/* Which tab, under the title: read before the learner goes to the site's tab (both ways in full: the "Help" fold). */}
         {
           wayBack?.site !== undefined && (
@@ -230,6 +213,8 @@ const extra: ('tabs' | 'tip')[] = [
     </div>
 
     <div class="player-body">
+      {/* A Try it step: the practice first, it never leaves the page; the card goes with the real task, read before the step's words. */}
+      {comeBack && practice && <ComeBack lang={lang} labelLang={labelLang} how={Boolean(wayBackHow)} />}
       {
         versionsOf('text').length > 1 ? (
           <div class="step-text">

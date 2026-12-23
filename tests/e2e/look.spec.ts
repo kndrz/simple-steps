@@ -523,27 +523,41 @@ test('Try it with the drawn browser, 412 × 839: what the first task asks to pre
 
 /**
  * The come-back card on a laptop (look round 3; the outside review of round 2: 230px tall): tight,
- * and where the step's head runs across the page its keys stand right of its words, one band.
+ * and where the step's head runs across the page (no picture) its keys stand right of its words,
+ * one band. On a Try it step it stands in the words' column after the practice (Try it round 4):
+ * beside the practice, its keys under its words in one row.
  */
-test('laptop: the come-back card across the page is one short band, its keys right of its words, 64px tall', async ({ page }, info) => {
+test('laptop: the come-back card is tight, across the page one short band with its keys right of its words, 64px tall', async ({
+  page,
+}, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
-  const step = readdirSync('dist', { recursive: true, encoding: 'utf8' })
+  const steps = readdirSync('dist', { recursive: true, encoding: 'utf8' })
     .filter((file) => /^(?:[^/]+\/)?lessons\/[^/]+\/\d+\/index\.html$/.test(file))
-    .find((file) => {
-      const html = readFileSync(`dist/${file}`, 'utf8');
-      const player = /class="player((?: [^"]*)?)"/.exec(html)?.[1] ?? '';
-      return html.includes('data-come-back') && (!player.includes('has-media') || player.includes('has-try'));
-    });
-  test.skip(!step, 'no come-back card across the page');
+    .map((file) => ({ file, html: readFileSync(`dist/${file}`, 'utf8') }))
+    .filter(({ html }) => html.includes('data-come-back'));
+  const player = (html: string) => /class="player((?: [^"]*)?)"/.exec(html)?.[1] ?? '';
+  const step = steps.find(({ html }) => !player(html).includes('has-media')) ?? steps.find(({ html }) => player(html).includes('has-try'));
+  test.skip(!step, 'no come-back card across the page or on a Try it step');
   await page.setViewportSize(LAPTOP);
-  await page.goto(step!.replace(/index\.html$/, ''));
+  await page.goto(step!.file.replace(/index\.html$/, ''));
   const card = page.locator('[data-come-back]');
   await expect(card).toBeVisible();
   const words = await box(page, '[data-come-back] .come-back-title');
   const keys = await box(page, '[data-come-back] .come-back-keys');
   const { height } = await box(page, '[data-come-back]');
-  expect(keys.x, 'the keys right of the words').toBeGreaterThanOrEqual(words.x + words.width - 1);
-  expect(height, 'one short band (it was 196px)').toBeLessThan(130);
+  if (player(step!.html).includes('has-try')) {
+    const practice = await box(page, '.player-try');
+    expect(words.x, "in the words' column, beside the practice").toBeGreaterThanOrEqual(practice.x + practice.width - 1);
+    const rows = await card
+      .locator('.come-back-keys .button')
+      .evaluateAll((keys) => new Set(keys.map((k) => Math.round(k.getBoundingClientRect().top))).size);
+    expect(rows, 'its keys share one row').toBe(1);
+    expect(keys.y, 'its keys under its words').toBeGreaterThanOrEqual(words.y + words.height - 1);
+    expect(height, 'tight (it was 196px across the page)').toBeLessThan(200);
+  } else {
+    expect(keys.x, 'the keys right of the words').toBeGreaterThanOrEqual(words.x + words.width - 1);
+    expect(height, 'one short band (it was 196px)').toBeLessThan(130);
+  }
   // Its keys as tall as any key (outside review of look round 3: 56px here).
   for (const key of await card.locator('.come-back-keys .button').all())
     expect((await key.boundingBox())!.height, 'a key at least 64px tall').toBeGreaterThanOrEqual(63.5);
@@ -690,7 +704,9 @@ test('Try it: a key row of a drawn settings list is outlined, not filled', async
 
 /**
  * Try it on phones in every language (look round 4, the outside review of round 3): as the step
- * opens (the come-back card closed), what the first task asks to press is whole above Back / Next:
+ * opens for the first time (the come-back card open: it waits after the practice, Try it round 4;
+ * look round 6 found it first, with only the empty top of the practice above Back / Next), what
+ * the first task asks to press is whole above Back / Next:
  * the part of the screen (one of them), our field and its Enter key, or the right answer. Beside
  * the five phones of tests/e2e/fold.spec.ts, the sizes reviewers use.
  */
@@ -717,8 +733,6 @@ test('Try it on phones from 320 to 412px, every language: what the first task as
         await document.fonts.ready;
         await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
       });
-      const close = page.locator('[data-come-back-close]');
-      if (await close.isVisible()) await close.click();
       const miss = await page.evaluate(() => {
         type Task = { do: string; target: string | string[] };
         const task = (JSON.parse(document.querySelector('[data-try-data]')!.textContent ?? '{}').tasks as Task[])[0]!;

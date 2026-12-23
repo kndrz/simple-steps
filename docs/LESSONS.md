@@ -370,7 +370,8 @@ open with the Open button; addresses are practised in Try it.**
 - **Another app** (the email app, WhatsApp, the phone's camera, a texted code): `away: true` on the
   step. The player shows a card once, on the first step of a lesson that sends the learner out:
   "Keep this lesson open: do it in a new tab or in the app, then come back here"
-  ([DESIGN.md](DESIGN.md#screens)). A lesson whose first step out has `open:` gets no card: the key
+  ([DESIGN.md](DESIGN.md#screens)); on a Try it step it follows the practice, before the step's
+  words. A lesson whose first step out has `open:` gets no card: the key
   and its way back say it. A code sent by text message or shown in a notice is read in the notice
   at the top of the screen, without opening it ("On this phone, read the code in the notice at the
   top of the screen, without opening it"): the lesson stays in front. Such a step, done on the
@@ -883,7 +884,9 @@ fix (`I am comign`).
   types that, not **vertėjas**), and the tasks press the parts in the order the step's text names
   them, skipping none: the screen does not start on a page the step presses its way into ("Press
   your name, then **Settings**" starts one page earlier, where your name is a row), and a row the
-  step names in bold between two presses is pressed too (`lessons:check`). Where the step gives the
+  step names in bold between two presses is pressed too; a part the step names in bold, the task
+  that presses it names in bold too, not described ("the settings with a gear" where the step says
+  **Nustatymai**) (`lessons:check`). Where the step gives the
   phone's word apart ("On a phone that line is called **History**"), the practice, on a phone-sized
   screen, uses the phone's word; its end text names both. The practice copies nothing for real: a
   **Copy** task says so ("This is only practice, so nothing was copied"), unless the practice pastes

@@ -22,7 +22,7 @@ try:
     - do: tap
       target: camera
       show: home
-      ask: Atidarykite **Fotoaparatą**.
+      ask: Paspauskite **Fotoaparatas**.
       feedback:
         right: Fotoaparatas atsidaro.
         again: Ieškokite piktogramos su fotoaparatu.

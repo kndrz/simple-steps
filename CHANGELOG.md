@@ -37,9 +37,25 @@ forks should read **Changed** and **Removed** before pulling).
   lesson 17 practises the phone's **History**, and its end names the computer's **Gemini History**
   too; lesson 24's first step no longer says the next steps do the same (they use the camera app,
   then a chat).
-- **"Got it" on a Try it step leaves the focus on the practice's task.** It went to the first part
-  of the screen: on a small phone (lesson 10, 320 px) that part stood scrolled out of the cut chat,
-  so the chat scrolled to it and cut off the message to press.
+- **Try it first, then the come-back card (lessons 4, 6, 10 and 12).** On a Try it step that
+  sends the learner to another app (the Phone app, the camera, the messages), the card "Doing it on
+  this phone or computer? Keep this lesson open" stood under the title: on a phone's first visit
+  only the empty top of the practice showed above Back / Next. Now the practice comes first, as
+  after "Start here", and the card follows it, right before the step's words, where the real task
+  in the other app begins; "Got it" gives the focus to those words and leaves the practice where it
+  is. On a laptop it stands in the words' column beside the practice, its keys under its words. The
+  fold, come-back and look tests walk the first visit with the card open at 320 to 412 px. The card
+  is its own component, `src/components/ComeBack.astro`. After a press in the practice, a key of
+  the card standing under Back / Next waits unseen until the page scrolls, as the practice's own
+  parts do.
+- **Try it on a phone: a later question that does not fit gives way too.** Only the first task
+  made the step's head and the question's text smaller when they did not fit; lesson 4's second
+  question (which number to save) lost its first line above the screen at 320 × 568 once the card
+  no longer pushed the practice down. Now each question does the same, and the step stays so to
+  the end of the practice.
+- **Try it, lesson 21 in Lithuanian: the first task names Nustatymai, as step 10 does.** It said
+  "the settings with a gear"; English already said **Settings**. `lessons:check` now fails a task
+  that presses a part its step names in bold without naming it in bold, word for word.
 - **A Practise page and a quick look back (decision 010).** `/practice/` lists every lesson with a
   Try it or questions, level by level in the walking order: its name, "Try it" (the step that holds
   it) and "Check yourself". Static, in the sitemap, linked from the row on top of the lists and from

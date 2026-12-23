@@ -1,7 +1,8 @@
 /**
- * The come-back card (src/components/Player.astro, src/lib/come-back.ts): "Doing it on this phone
- * or computer? Keep this lesson open", under the step's title. It waits hidden in the page and
- * shows until the learner presses "Got it"; from then on this device never shows it again. Its
+ * The come-back card (src/components/ComeBack.astro, src/lib/come-back.ts): "Doing it on this phone
+ * or computer? Keep this lesson open", under the step's title (on a "Try it" step after the
+ * practice, before the step's words). It waits hidden in the page and shows until the learner
+ * presses "Got it"; from then on this device never shows it again. Its
  * "How to come back here" opens the drawing of the way back over the step, like "Not back here?
  * Show me how" under the text. Without JavaScript it stays hidden (lesson 0 teaches the same).
  */
@@ -11,12 +12,10 @@ import { clientSettings } from '../lib/progress';
 export const LAYOUT_CHANGED = 'player:layout';
 
 /**
- * What follows the card, in reading order: the first of these on the page takes the focus. On a
- * "Try it" step that is its task (it stands above the screen), not a part of the screen: a part
- * the screen's page has scrolled out of sight would scroll that page and cut off the one to press.
+ * What follows the card, in reading order: the first of these after it on the page takes the focus
+ * (the picture's key, a link of the step's text, the tick, Next).
  */
 const AFTER_CARD = [
-  '.player-try [data-try]:not([hidden]) [data-try-ask]',
   '.player-media a[href]',
   '.player-media button',
   '.player-media input',
@@ -71,9 +70,15 @@ export function initComeBack(root: ParentNode = document) {
     // The picture takes back the room the card had (src/scripts/fit.ts).
     document.dispatchEvent(new Event(LAYOUT_CHANGED));
     // The key that had the focus is gone: the focus moves on to what follows the card, the picture
-    // (or the practice screen, a link of the text, the tick). When its top is on the screen the page
-    // stays where it is, so it does not jump past the start of the text.
-    const next = root.querySelector<HTMLElement>(AFTER_CARD);
+    // (or a link of the text, the tick). When its top is on the screen the page stays where it is,
+    // so it does not jump past the start of the text. On a Try it step the step's words follow the
+    // card: they take the focus themselves, read from their start (nothing to press there).
+    const after = card.nextElementSibling;
+    const words = after instanceof HTMLElement && after.matches('.step-text') ? after : undefined;
+    words?.setAttribute('tabindex', '-1');
+    const next =
+      words ??
+      [...root.querySelectorAll<HTMLElement>(AFTER_CARD)].find((el) => card.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
     const top = next?.getBoundingClientRect().top ?? -1;
     next?.focus({ preventScroll: top >= 0 && top < window.innerHeight });
   });
