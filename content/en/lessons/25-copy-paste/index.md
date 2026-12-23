@@ -75,7 +75,7 @@ steps:
     only: [windows, mac, chromebook]
     away: true
     text: |
-      Open Notepad: press Start, type Notepad, then Enter. Mac: start a new note in Notes; Chromebook: a new email. Click in the white page.
+      Open Notepad: press Start, type Notepad, then Enter. Mac: Cmd and space, type Notes, Enter, then Cmd and N. Chromebook: a new email. Click in the white page.
 
       Hold Ctrl and press V (Mac: Cmd and V): the text appears (1).
     image:
