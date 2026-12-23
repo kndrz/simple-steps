@@ -117,12 +117,13 @@ export const UPSTREAM: Record<string, Tags> = {
     level: 'confident',
     group: 'ai',
     'ai-stage': 'ask',
-    teaches: ['screenshot', 'ask-ai-screen'],
-    uses: ['ask-ai'],
+    teaches: ['ask-ai-screen'],
+    uses: ['screenshot', 'ask-ai'],
     platforms: ['android', 'iphone', 'windows', 'mac'],
   },
   '29-confirm-on-phone': { level: 'everyday', group: 'services', teaches: ['confirm-on-phone'] },
   '30-fake-ads': { level: 'everyday', group: 'safe', teaches: ['spot-fake-ad'], uses: ['spot-scam'] },
+  '31-take-screenshot': { level: 'start', group: 'device', teaches: ['screenshot'], platforms: ['android', 'iphone', 'windows', 'mac'] },
 };
 
 /** The old three levels → the new four (a fork's own lessons). */

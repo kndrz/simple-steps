@@ -26,7 +26,7 @@
 # have them); the key "Continue" is player.didItNext of your locales file.
 id: 28-ask-ai-screen
 status: published
-translatedFrom: {lang: lt, source: "1494774dbe3f", practice: "06a06563d56f"}
+translatedFrom: {lang: lt, source: "32ef3d04b5ed", practice: "06a06563d56f"}
 order: 28
 group: ai
 reviewed: 2026-12-23
@@ -36,8 +36,8 @@ minutes: 8
 recipe: how-to
 level: confident
 ai-stage: ask
-teaches: [screenshot, ask-ai-screen]
-uses: [ask-ai]
+teaches: [ask-ai-screen]
+uses: [screenshot, ask-ai]
 platforms: [android, iphone, windows, mac]
 short:
   - Stuck on a website or in an app? Take a screenshot, a picture of the screen.

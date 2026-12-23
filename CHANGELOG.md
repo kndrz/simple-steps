@@ -13,6 +13,12 @@ forks should read **Changed** and **Removed** before pulling).
   itself and stands under the words.
 
 ### Added
+- **Lesson 31: take a screenshot** (level Start, all four devices). Two steps: take one of this
+  very page, then see it on the page: a new box, `proof: true`, shows the picture the learner picks
+  or pastes, read in the browser only, never sent. Lessons 26 and 28 send learners there by a detour;
+  lesson 28 now uses the skill instead of teaching it. On a detour, the last step's main key goes
+  straight back to the step the learner left ("Back to where you were"). Forks: new `player.proof.*`
+  and `player.detourDone` words in `locales/`.
 - **A new shape for lessons: see it done, do it, your own, a short test** (docs/LESSONS.md). A step
   may show a worked example drawn as a chat (`example:`) and words to send with a **Copy** key
   (`prompt:`), numbered with the Open key under them (1 Copy, 2 Open). What to do stands before the

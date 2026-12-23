@@ -1,0 +1,32 @@
+---
+/**
+ * "See your own screenshot" (`proof: true` on a step): the learner picks the screenshot they just
+ * took (a phone) or pastes it (a computer), and sees it on the page. The picture never leaves the
+ * page: it is read in the browser (FileReader, a data: URL), not sent or saved (docs/SECURITY-MODEL.md).
+ * Without JavaScript the box stays hidden (src/scripts/proof.ts shows it).
+ */
+import ImagePlus from '@lucide/astro/icons/image-plus';
+import PartyPopper from '@lucide/astro/icons/party-popper';
+import { makeT } from '../lib/i18n';
+
+interface Props {
+  lang: string;
+  labelLang?: string;
+  id: string;
+}
+const { lang, labelLang, id } = Astro.props;
+const t = makeT(lang);
+---
+<div class="proof" data-proof lang={labelLang} hidden>
+  <input class="proof-input" type="file" accept="image/*" id={id} data-proof-input />
+  <label class="button proof-pick" for={id} data-proof-pick data-again={t('player.proof.again')}>
+    <ImagePlus class="icon" /><span data-proof-label>{t('player.proof.pick')}</span>
+  </label>
+  <p class="proof-paste">{t('player.proof.paste')}</p>
+  <div class="proof-shown" data-proof-shown hidden>
+    <p class="proof-done" role="status"><PartyPopper class="icon" /><span>{t('player.proof.done')}</span></p>
+    <img class="proof-img" alt={t('player.proof.alt')} data-proof-img />
+  </div>
+  <p class="proof-wrong" role="alert" data-proof-wrong hidden>{t('player.proof.wrong')}</p>
+  <p class="proof-note">{t('player.proof.note')}</p>
+</div>

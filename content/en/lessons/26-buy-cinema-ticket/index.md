@@ -10,7 +10,7 @@
 # Translators: step 4's tip names the usual cinema websites of your country.
 id: 26-buy-cinema-ticket
 status: published
-translatedFrom: {lang: lt, source: "4eebe3715b47", practice: "9089d019d34b"}
+translatedFrom: {lang: lt, source: "9735c890021f", practice: "9089d019d34b"}
 order: 26
 group: life
 reviewed: 2026-12-23
@@ -98,7 +98,7 @@ steps:
     image:
       src: media/shared/tickets/film-time.svg
       alt: 'A cinema website on a phone, enlarged on the right. 1 is a day in the row of days, 2 a film poster, 3 the time 18:30.'
-    detour: {lesson: 28-ask-ai-screen, label: How do I show AI my screen?}
+    detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
   - title: Choose your seats
     kind: do
     text: |

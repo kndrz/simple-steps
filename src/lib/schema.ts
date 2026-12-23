@@ -350,6 +350,11 @@ export const stepSchema = z.object({
    */
   field: z.string().min(1).max(60).optional(),
   /**
+   * A box where the learner sees their own screenshot: picked from the phone's photos or pasted on a
+   * computer, shown on the page, never sent (src/components/ProofBox.astro).
+   */
+  proof: z.literal(true).optional(),
+  /**
    * Words the learner sends to an AI app: a card with a "Copy" key under the step's text
    * (src/components/PromptCopy.astro). Plain text, copied exactly as it is shown.
    */

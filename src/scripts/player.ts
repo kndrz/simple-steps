@@ -9,6 +9,7 @@ import { initFit } from './fit';
 import { initHelp } from './help';
 import { initOpenLink } from './open-link';
 import { initPromptCopy } from './prompt-copy';
+import { initProof } from './proof';
 import { paintStones } from './stones';
 import { initTryIt } from './try-it';
 import { initVideos } from './video';
@@ -27,6 +28,7 @@ if (main) {
   syncInBackground(); // only when logged in with the optional backend; never blocks the lesson
 }
 initDetour();
+initProof();
 initComeBack();
 initOpenLink();
 initVideos();
