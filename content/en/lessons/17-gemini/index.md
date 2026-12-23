@@ -45,7 +45,7 @@
 id: 17-gemini
 status: published
 unverified: "steps 6 to 8 need an account: their words and drawings follow Google's help pages (read 2026-12-20), not a signed-in screen. Still to see: the settings path and the tick's words, Temporary chat next to New chat, More at the top of an open chat on a phone, and what a work or school account shows instead"
-translatedFrom: {lang: lt, source: "76de03c33bdb", practice: "48437d1aa1dc"}
+translatedFrom: {lang: lt, source: "cd65194cd92c", practice: "48437d1aa1dc"}
 order: 17
 group: ai
 title: Start with Gemini
