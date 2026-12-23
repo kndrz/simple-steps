@@ -43,9 +43,9 @@ steps:
     kind: do
     away: true
     text: |
-      Message on another device? Open this lesson there. Hold a finger on the message. In an email, drag the markers over the lines you need, without names, addresses or account numbers. Then **Copy** or the two sheets.
+      Message on another device? Open this lesson there. Hold a finger on a client's message, or any other. In an email, drag the markers over what you need, without names, addresses or account numbers. Then **Copy** or two sheets.
 
-      On a computer: select the lines with the mouse, Ctrl and C (Mac: Cmd and C).
+      Computer: select it with the mouse, Ctrl and C (Mac: Cmd and C).
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'A messaging app on a phone. A finger is held on the client''s message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
@@ -115,7 +115,7 @@ steps:
     away: true
     only: [android, iphone]
     text: |
-      In your message to the client, hold a finger in the text box, then **Paste**. Delete AI's lines (“Here is…”) and fill in anything in [square brackets]. Then send it.
+      In your message to the client, hold a finger in the text box, then **Paste**. Delete AI's lines (“Here is…”) and fill in anything in [square brackets]. Then send it. Not sending it now? Press **I did it, finish**.
     image:
       src: media/shared/phone/paste.svg
       alt: 'A messaging app on a phone. A finger is held in the empty text field at the bottom. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
@@ -126,7 +126,7 @@ steps:
     away: true
     only: [windows, mac, chromebook]
     text: |
-      You copied it with the two sheets (1). In your message to the client, click in the text box (2), then Ctrl and V (Mac: Cmd and V). Delete AI's lines (“Here is…”) and fill in anything in [square brackets]. Then send it.
+      You copied it with the two sheets (1). In your message to the client, click in the text box (2), then Ctrl and V (Mac: Cmd and V). Delete AI's lines (“Here is…”) and fill in anything in [square brackets]. Then send it. Not sending it now? Press **I did it, finish**.
     image:
       src: media/shared/chatgpt/copy-paste.svg
       alt: Left, chatgpt.com. Under ChatGPT's answer the two sheets are ringed (1). An arrow leads right, to a new email at mail.google.com. Its text box is ringed (2).
