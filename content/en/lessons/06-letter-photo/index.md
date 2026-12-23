@@ -28,9 +28,11 @@ teaches: [ai-photo, ai-explain]
 uses: [take-photo, ask-ai]
 short:
   - Take a sharp photo of the letter.
-  - 'Send the photo to AI and ask: “Explain this in simple words. What do I have to do, and by when?”'
+  - Press **Open chatgpt.com** below. A window about cookies? Press **Reject non-essential**. Then press the plus sign and add the photo. Reading on a computer and the photo is on your phone? Open this lesson on the phone.
+  - 'Ask: “Explain this in simple words. What do I have to do, and by when?”'
   - Keep asking until it is clear. It never gets tired of questions.
   - Check dates and amounts on the paper itself. AI can misread a number.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/plain-words.svg
   alt: At a counter, a person hands over a long letter. A helper hands back a short yellow note with three clear lines.

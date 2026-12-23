@@ -24,11 +24,12 @@ platforms: [android, iphone, windows, mac, chromebook]
 # Real screenshots are an option: capture/manual/09-quote-invoice.md.
 # Translating: the example in step 1 has no currency; add yours. The tip of the last step is a country fact (country: below).
 short:
-  - 'Tell AI the job in your own words: what you will do, the materials, the hours, the price.'
+  - 'Press **Open chatgpt.com** below. Cookie window? **Reject non-essential**. Then tell AI the job in your own words: what you will do, the materials, the hours, the price.'
   - 'Ask: “Write a short, clear price quote for a client.”'
   - Check every number yourself. AI does not know your prices, and it can make mistakes in sums.
   - Copy the text into an email or a message and send it in your own name.
   - Invoices have rules in every country. AI writes the words; ask your accountant or the tax office what an invoice must contain.
+open: https://chatgpt.com
 explain:
   image: media/shared/explain/clean-copy.svg
   alt: In a workshop, a person has put a scrap of paper with scribbled notes on the bench. A helper hands back a clean page. Three of its lines have a green tick, one has a red cross.

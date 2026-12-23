@@ -31,7 +31,7 @@ uses: [take-photo, ask-ai]
 #   2026-12-20: composer.camera „Kamera“, composer.photos „Nuotraukos“, composer.addPhotos „Pridėti nuotraukų“.
 short:
   - Ryškiai nufotografuokite detalę, jos etiketę arba klaidos kodą ekranėlyje.
-  - Žemiau paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Tada paspauskite pliuso ženklą ir pridėkite nuotrauką.
+  - Žemiau paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Tada paspauskite pliuso ženklą ir pridėkite nuotrauką. Skaitote kompiuteryje, o nuotrauka telefone? Šią pamoką atsidarykite telefone.
   - 'Paklauskite: „Kas tai? Kas dažniausiai genda ir ką tikrinti pirmiausia?“'
   - 'Parašykite, ką žinote: markę, modelį, metus. Atsakymas bus tikslesnis.'
   - DI gali klysti. Prieš užsakydami detalę, jos numerį pasitikrinkite kataloge, o dirbdami su dujomis ar elektra vadovaukitės gamintojo instrukcija.
@@ -53,7 +53,7 @@ steps:
 
       Nuvalykite ją ir gerai apšvieskite. Klaidos kodą fotografuokite tiesiai iš priekio, kad ekranėlis neblizgėtų.
 
-      Skaitote kompiuteryje? Šią pamoką atsidarykite telefone ir darykite ten.
+      Kompiuteryje? Telefone atsidarykite „{{site.name}}“ taip pat, kaip čia, ir šią pamoką.
     image:
       src: media/shared/ai/sharp-photo.svg
       alt: Kairėje telefono ekrane – susiliejusi lentelės nuotrauka, taip nedarykite. Dešinėje – ryški nuotrauka, lentelė apšviesta ir visa telpa į kadrą.

@@ -29,7 +29,7 @@ uses: [take-photo, ask-ai]
 #   USE_PHOTO, read 2026-12-20 on applelocalization.com; other languages are listed there too).
 short:
   - Take a sharp photo of the part, its label or the error code on the display.
-  - Press **Open chatgpt.com** below. A window about cookies? Press **Reject non-essential**. Then press the plus sign and add the photo.
+  - Press **Open chatgpt.com** below. A window about cookies? Press **Reject non-essential**. Then press the plus sign and add the photo. Reading on a computer and the photo is on your phone? Open this lesson on the phone.
   - 'Ask: “What is this? What usually goes wrong with it, and what should I check first?”'
   - Add what you know, such as the brand, the model and the year. The answer gets more exact.
   - AI can be wrong. Check the part number in the catalogue before you order. For gas or electricity, follow the maker's manual.
@@ -51,7 +51,7 @@ steps:
 
       Clean it and put good light on it. Photograph an error code directly from the front, so that the display does not reflect the light.
 
-      Reading this on a computer? Open this lesson on your phone and do it there.
+      On a computer? Open {{site.name}} on your phone as you did here, then this lesson.
     image:
       src: media/shared/ai/sharp-photo.svg
       alt: On the left a phone shows a blurred photo of a label, which is the wrong way. On the right the photo is sharp, the label is lit and fits in the picture.
