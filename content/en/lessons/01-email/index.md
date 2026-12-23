@@ -146,7 +146,7 @@ steps:
     text: |
       Nothing asked? Press **I did it, next**. Type your phone number, press **Next**. Type the SMS code (1) in the field (2), press **Next**.
 
-      A QR code on a computer (3)? Point the phone's camera at it. On this phone? Choose SMS, or use a computer. Asked to send an SMS? Send it.
+      A QR code on a computer (3)? Point the phone's camera at it. QR code on this phone? Choose SMS, or use a computer. Asked to send an SMS? Send it.
     image:
       src: media/shared/email/phone-code.svg
       alt: 'Two ways. A text message with a 6-digit code (1), then a page with the code field (2) and its button, circled. Beside them, a QR code on a computer screen (3) and a phone camera aimed at it.'

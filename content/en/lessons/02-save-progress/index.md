@@ -97,7 +97,7 @@ steps:
   - title: Type the code
     kind: do
     text: |
-      Go back to the tab where you asked for the code. Type the 6 numbers from the message in the field (1), **The code from the email (6 numbers)**.
+      Type the 6 numbers from the message in the field **The code from the email (6 numbers)** (1).
 
       Press **Check the code**. You will see the words “Done. Your progress is saved.”
     image:
