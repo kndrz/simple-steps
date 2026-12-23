@@ -1,72 +1,32 @@
-# "Try it" and "Check yourself" for lesson 5 (docs/LESSONS.md, "Try it").
-# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The address
-# chatgpt.com stays as it is. Only the address bar and the app's name are shown: never a chat box.
-try:
-  step: 1
-  screen: browser
-  words:
-    pages:
-      - id: new-tab
-        title: New tab
-      - id: chatgpt
-        address: chatgpt.com
-        title: ChatGPT
-  tasks:
-    - do: tap
-      target: address
-      ask: Press the address bar in the picture below.
-      feedback:
-        right: The address bar is ready for typing.
-        again: The address bar is the long field at the very top, between the arrows and the dots.
-        hint: It is the long white field at the top. It is empty for now.
-    - do: type
-      target: address
-      ask: Type **chatgpt.com**, then press Enter.
-      accept: [chatgpt.com]
-      typos: false
-      feedback:
-        right: The ChatGPT page opens.
-        close: One letter is different. Check each letter. One wrong letter can open another website.
-        again: Type the address exactly as it is written, **chatgpt.com**, with a dot before **com**.
-        hint: c, h, a, t, g, p, t, then a dot, then c, o, m. No spaces.
-  done:
-    text: 'That is the way to any website. Now do it for real: press **Open chatgpt.com**.'
-    show: chatgpt
-
+# "Check yourself" for lesson 5 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# example to judge. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the questions are asked in the real ChatGPT (steps 2 to 4).
 check:
-  - question: The bar circled at the top is the address bar. What goes in it?
-    image:
-      src: media/shared/chatgpt/open.svg
-      alt: A browser window. The address bar at the top shows chatgpt.com and is circled. Under it is the ChatGPT page with a text field for a question.
+  - question: Which question will AI understand best?
     answers:
-      - text: The address, chatgpt.com.
+      - text: Dinner
+        why: From one word, AI cannot tell what you want. Write the whole question.
+      - text: What can I cook for four from potatoes, onions and eggs?
         right: true
-        why: The address bar takes you to a website.
-      - text: My question for the AI.
-        why: The question goes in the field on the page, once the page is open.
-  - question: The answer sounds very sure, and it is about your health. What do you do?
+        why: It is clear what you ask, for how many people and what you have. You would ask a person the same way.
+      - text: Help
+        why: AI does not know what to help with. Write what you need.
+  - question: The answer is long and confusing. What do you do?
     image:
-      src: media/shared/chatgpt/answer.svg
-      alt: The ChatGPT page. The question is at the top right and, under it, the answer. The answer is circled.
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
     answers:
-      - text: Check it with a doctor or another good source.
+      - text: In the same chat, I write “Explain it more simply”.
         right: true
-        why: AI is sometimes wrong and still sounds sure.
-      - text: Do what it says. It sounds sure.
-        why: Sounding sure is not the same as being right.
-  - question: Which of these do you keep to yourself?
-    image:
-      src: media/shared/chatgpt/send.svg
-      alt: The ChatGPT page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
+        why: AI remembers the chat. Ask, and it explains it another way.
+      - text: I close it. AI is not for me.
+        why: The first answer is not the last. Ask for a simpler one.
+      - text: I look for a special command.
+        why: There are no special commands. Write in plain words.
+  - question: You ask how many pills to take. AI answers very surely. What do you do?
     answers:
-      - text: Your bank card PIN.
+      - text: I check with the pharmacy.
         right: true
-        why: There is no need to send AI your passwords or card PINs.
-      - text: A question about limescale in a kettle.
-        why: Everyday questions are what it is for.
-      - text: A question with spelling mistakes.
-        why: Mistakes are fine. AI still understands.
-
-# "Try it on your own" (docs/LESSONS.md, "Try it"): the same kind of task with another example, done
-# without the steps. Shown on the end page and the printed lesson; no tick, nothing stored.
-own: Ask AI for a shopping list for a dinner for four. Then ask it to make the list shorter.
+        why: AI is sometimes wrong and still sounds sure. Ask a pharmacist or a doctor about medicines.
+      - text: I take as many as it says.
+        why: Sounding sure does not make an answer right.
