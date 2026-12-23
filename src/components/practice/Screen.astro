@@ -4,6 +4,7 @@
  * practice, and the screen of a task's variant that changes some of its words (`variant: words:`,
  * drawn apart and shown only while that variant is asked).
  */
+import AskAiScreen from './AskAiScreen.astro';
 import AppStoreScreen from './AppStoreScreen.astro';
 import BrowserScreen from './BrowserScreen.astro';
 import MessagesScreen from './MessagesScreen.astro';
@@ -27,3 +28,4 @@ const { tryIt, t, w, labelLang } = Astro.props;
 {tryIt.screen === 'phone-home' && <PhoneHomeScreen tryIt={tryIt} w={w} />}
 {tryIt.screen === 'settings' && <SettingsScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
 {tryIt.screen === 'messages' && <MessagesScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}
+{tryIt.screen === 'ask-ai' && <AskAiScreen tryIt={tryIt} t={t} w={w} labelLang={labelLang} />}

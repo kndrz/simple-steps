@@ -10,7 +10,7 @@
 # Translators: step 4's tip names the usual cinema websites of your country.
 id: 26-buy-cinema-ticket
 status: published
-translatedFrom: {lang: lt, source: "24693d8daa52", practice: "d68c51895e4e"}
+translatedFrom: {lang: lt, source: "4eebe3715b47", practice: "9089d019d34b"}
 order: 26
 group: life
 reviewed: 2026-12-23
@@ -49,9 +49,9 @@ steps:
   - title: Practise buying a ticket
     kind: do
     text: |
-      Buy a ticket at a made-up cinema. You pay nothing here.
+      Buy a ticket at a made-up cinema. Not sure what to press? Ask AI. You pay nothing here.
 
-      After that you do the same on a real website, and AI helps.
+      After that you do the same on a real website.
   - title: They all ask for the same things
     kind: read
     text: |
@@ -98,7 +98,7 @@ steps:
     image:
       src: media/shared/tickets/film-time.svg
       alt: 'A cinema website on a phone, enlarged on the right. 1 is a day in the row of days, 2 a film poster, 3 the time 18:30.'
-    tip: Can you take a screenshot? Send it to AI and ask what to press.
+    detour: {lesson: 28-ask-ai-screen, label: How do I show AI my screen?}
   - title: Choose your seats
     kind: do
     text: |

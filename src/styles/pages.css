@@ -1256,3 +1256,8 @@ main[data-state="end"] .done-badge {
     padding-inline: var(--s-4);
   }
 }
+
+/* The end of a lesson learnt on a detour (src/scripts/detour.ts): the way back first, nothing about tasks left. */
+.is-detour :is([data-done-left], .done-result .stones, .done-result .can-now) {
+  display: none;
+}

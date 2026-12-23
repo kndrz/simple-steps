@@ -74,6 +74,8 @@ export interface AwayStep {
   video?: { mp4?: string; webm?: string; poster?: string };
   /** The title the tab of one of this website's own screens shows from this step on (src/lib/schema.ts › inTab). */
   inTab?: string;
+  /** Goes on in the tab the key of this earlier step opened (its number in the lesson; src/lib/schema.ts › tabOf). */
+  tabOf?: number;
 }
 
 /** Is this picture or clip one of this website's own (a capture of it, or its own drawing)? */
@@ -136,6 +138,8 @@ export interface StepWayBack {
  *   none: a Try it screen), or in the browser's own settings (`away: browser`): no line from there
  *   until the next "Open …" key. A Try it on a step that shows the site (decision 009) keeps it:
  *   the practice comes first, then that step is done in the site's tab (src/scripts/try-it.ts);
+ * - a step with `tabOf: 2` goes on in the tab step 2's key opened, when a later key opened another
+ *   one since (lesson 26: the cinema's tab, then ChatGPT's); so do the steps after it;
  * - a step with `away: true` is in another app: `app` only, wherever it stands (the site's part goes
  *   on after it; on the key's own step too, whose way back stands under the key); with `away:
  *   notice` it is in the site's tab with a notice of another app: `site`
@@ -152,7 +156,7 @@ export interface StepWayBack {
  * lessons:check (rule `way-back`) reports a step after an "Open …" key the reading cannot place,
  * and a site whose name the learner never read.
  */
-export function wayBackLines(steps: readonly AwayStep[], isHome = false): (StepWayBack | undefined)[] {
+export function wayBackLines(steps: readonly AwayStep[], isHome = false, all: readonly AwayStep[] = steps): (StepWayBack | undefined)[] {
   let site: string | undefined;
   let url: string | undefined;
   /** In the tab of one of this website's own screens (a `tab:` link), not another site's. */
@@ -168,6 +172,12 @@ export function wayBackLines(steps: readonly AwayStep[], isHome = false): (StepW
       // The key's own step may go through another app too (lesson 11 step 1 on a phone: copy from
       // the document's app, paste in the site's tab): the app's way back after its text.
       return s.away === true ? { app: true } : undefined;
+    }
+    const earlier = s.tabOf === undefined ? undefined : all[s.tabOf - 1]?.open;
+    if (earlier !== undefined) {
+      site = siteNameOf(earlier) ?? '';
+      url = openedUrl(earlier);
+      own = false;
     }
     const screen = s.kind === 'do' ? ownTabName(s.text) : undefined;
     if (screen !== undefined) {

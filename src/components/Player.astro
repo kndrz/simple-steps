@@ -14,6 +14,8 @@ import Check from '@lucide/astro/icons/check';
 import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
 import Base from '../layouts/Base.astro';
 import ComeBack from './ComeBack.astro';
+import DetourBack from './DetourBack.astro';
+import DetourKey from './DetourKey.astro';
 import ExplainSimply from './ExplainSimply.astro';
 import HelpPanel from './HelpPanel.astro';
 import Note from './Note.astro';
@@ -130,7 +132,7 @@ const family = backFamily(device);
  * 5, the outside review: lessons 20 and 21 told a phone to press a tab at the top of the window).
  */
 const usual = family ?? (lesson.data.platforms?.length && lesson.data.platforms.every((p) => backFamily(p) === 'computer') ? 'computer' : undefined);
-const wayBack = wayBackLines(learnerSteps, isHome)[position - 1];
+const wayBack = wayBackLines(learnerSteps, isHome, lesson.data.steps)[position - 1];
 const wayBackHow = !isHome && (open || wayBack || comeBack) ? await wayBackPictures(lang) : undefined;
 /** The tab's name, so the lesson's tab is found in a list of tabs: "Simple Steps · 3/8 Create an email address". */
 const tabTitle = stepTabTitle(lang, { n: position, total }, f(lesson.data.title));
@@ -169,6 +171,8 @@ const extra: ('tabs' | 'tip')[] = [
     <!-- The first screen on a phone: title, what to act on, then the text starts (docs/DESIGN.md). -->
     <div class="player-top">
       <div class="player-head">
+        {/* Sent here from a step of another lesson to learn this first: the way back to that step (src/scripts/detour.ts). */}
+        <DetourBack lesson={lesson.slug} lang={lang} labelLang={labelLang} />
         <p class="lesson-name">{f(lesson.data.title)}</p>
         <!-- "Step 3 of 8" above the stones, so the stones keep one row (tests/e2e/fold.spec.ts). -->
         <div class="step-progress" lang={labelLang}>
@@ -227,6 +231,8 @@ const extra: ('tabs' | 'tip')[] = [
           <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
         )
       }
+      {/* The skill the step needs, for who does not have it yet: a short lesson, then back to this step. */}
+      {step.detour && <DetourKey detour={step.detour} from={lesson} position={position} title={step.title} lang={lang} />}
       {/* The step's one careful line right after its words, read with them: on a laptop it is on the first screen (look round 4: after "Explain it simply" it stood under Back / Next). */}
       {
         step.warning && (

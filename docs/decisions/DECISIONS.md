@@ -75,10 +75,14 @@ the lesson, two or three picture questions; each answer says right or not, and w
 **Why not the other options.** Pressable spots over real screenshots of other companies' apps, and
 a practice chat that looks like an AI app, were weighed and left out of v1:
 
-- **TODO (needs the maintainers' OK): a mock AI chat box.** [LEGAL-CHECKLIST.md](../LEGAL-CHECKLIST.md#avoid-in-v1)
+- **Settled on 2026-12-23: a scripted example of a chat, yes; a chat box, still no.** The owner asked for
+  practice of the whole loop (take a screenshot, give it to AI, ask what to press, press it), so the
+  screen `ask-ai` shows a chat whose question and answer are written in `practice.yaml`. Nobody types
+  into it, nothing is sent, no AI runs, it carries no company's name, and a line on it says the answer
+  was written in advance (`note:`, required). What was weighed before: [LEGAL-CHECKLIST.md](../LEGAL-CHECKLIST.md#avoid-in-v1)
   lists an AI chat box under "Avoid in v1": a chat that answers like an AI may have to say it is
-  not one (AI Act, Art. 50) and gives the site a new purpose. A scripted "practice chat" is close
-  enough to need that review first.
+  not one (AI Act, Art. 50) and gives the site a new purpose. That still holds for a chat that takes
+  the learner's own words.
 - **TODO (needs the maintainers' OK): pressable spots over third-party screenshots.** The same list
   avoids "editing third-party UIs in screenshots". The screenshots are shown under the quotation
   exception; making their buttons pressable turns a quote into an imitation of the app.
