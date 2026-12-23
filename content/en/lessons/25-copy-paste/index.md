@@ -7,7 +7,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/phone/, media/shared/basics/).
 id: 25-copy-paste
 status: published
-translatedFrom: {lang: lt, source: "b81b2bab4157", practice: "1a53c45ad725"}
+translatedFrom: {lang: lt, source: "62761fc8eaf6", practice: "1a53c45ad725"}
 order: 25
 group: device
 title: Copy and paste
@@ -36,7 +36,7 @@ steps:
     text: |
       Try it right away, on a copy of a messages app.
 
-      The next steps do the same for real. On a computer, a click is enough.
+      The next steps do the same for real. On a computer, click where it says to hold your finger.
   - title: Copy a message
     kind: do
     away: true

@@ -35,7 +35,7 @@ steps:
     text: |
       Išbandykite iš karto, žinučių programėlės kopijoje.
 
-      Kiti žingsniai – tas pats tikrai. Kompiuteryje užtenka paspausti pele.
+      Kiti žingsniai – tas pats tikrai. Kompiuteryje spustelėkite pele ten, kur liepiama palaikyti pirštą.
   - title: Nukopijuokite žinutę
     kind: do
     away: true
