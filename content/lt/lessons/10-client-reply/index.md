@@ -42,7 +42,7 @@ steps:
     kind: do
     away: true
     text: |
-      Žinutė kitame įrenginyje? Atsidarykite šią pamoką jame. Palaikykite ant žinutės pirštą. El. laiške patempkite žymeklius per reikalingas eilutes – be vardų, adresų ir sąskaitų numerių. Tada **Kopijuoti** arba du lapelius.
+      Žinutė kitame įrenginyje? Atsidarykite šią pamoką jame. Palaikykite pirštą ant kliento ar kitos žinutės. El. laiške patempkite žymeklius per reikalingas eilutes – be vardų, adresų ir sąskaitų numerių. Tada **Kopijuoti** arba du lapelius.
 
       Kompiuteryje: pažymėkite jas pele, „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
     image:
@@ -114,7 +114,7 @@ steps:
     away: true
     only: [android, iphone]
     text: |
-      Žinutėje klientui palaikykite pirštą teksto laukelyje, tada **Įklijuoti**. Ištrinkite DI žodžius („Štai…“) ir užpildykite vietas [laužtiniuose skliaustuose]. Tada siųskite.
+      Žinutėje klientui palaikykite pirštą teksto laukelyje, tada **Įklijuoti**. Ištrinkite DI žodžius („Štai…“) ir užpildykite vietas [laužtiniuose skliaustuose]. Tada siųskite. Dar nesiųsite? Spauskite **Padariau, baigti**.
     image:
       src: media/shared/phone/paste.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas tuščiame teksto laukelyje apačioje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -125,7 +125,7 @@ steps:
     away: true
     only: [windows, mac, chromebook]
     text: |
-      Atsakymą nukopijavote dviem lapeliais (1). Žinutėje klientui spustelėkite teksto laukelį (2), tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Ištrinkite DI žodžius („Štai…“) ir užpildykite vietas [laužtiniuose skliaustuose]. Tada siųskite.
+      Atsakymą nukopijavote dviem lapeliais (1). Žinutėje klientui spustelėkite teksto laukelį (2), tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Ištrinkite DI žodžius („Štai…“) ir užpildykite vietas [laužtiniuose skliaustuose]. Tada siųskite. Dar nesiųsite? Spauskite **Padariau, baigti**.
     image:
       src: media/shared/chatgpt/copy-paste.svg
       alt: Kairėje – chatgpt.com. Po „ChatGPT“ atsakymu apibrėžti du lapeliai (1). Rodyklė veda į dešinę, į naują laišką mail.google.com. Jo teksto laukelis apibrėžtas (2).

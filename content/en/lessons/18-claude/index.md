@@ -49,7 +49,7 @@
 # paragraph of the introduction to say so.
 id: 18-claude
 status: published
-translatedFrom: {lang: lt, source: "3aaab1a0aee5", practice: "7e3565300566"}
+translatedFrom: {lang: lt, source: "eed64e772cc3", practice: "7e3565300566"}
 unverified: the sign-in page and its cookie window were read live, signed out (2026-12-20); everything after the login link (the phone number, Verify code) and every signed-in screen come from Anthropic's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
 order: 18
 group: ai
@@ -95,7 +95,7 @@ steps:
 
       Type your email (1), press **Continue with email** (2). Open your email and press the link in Claude's message. The link shows a code? Type it in the Claude tab.
 
-      Then your own mobile number, the SMS code, and **Verify code**.
+      Then type your own mobile number and the SMS code, then press **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
       alt: The Claude sign-in page. 1 marks the field for an email address, 2 the dark button under it. The Google button above them is not marked.
@@ -147,7 +147,7 @@ steps:
     text: |
       On a phone, first open the menu at the top left. At the bottom of the side menu, press your name (1), then **Settings** (2), then **Privacy** (3).
 
-      Switch off **Help improve our AI models** (4).
+      Switch off **Help improve our AI models** (4). Already off? Leave it.
     image:
       src: media/shared/claude/settings.svg
       alt: The settings of Claude. 1 is your name at the bottom of the side menu. 2 is the line with a gear in the small menu. 3 is the section with a shield. 4 is the first switch, still on, circled.
@@ -180,13 +180,13 @@ steps:
     text: |
       On a phone, first open the side menu: the button at the top left.
 
-      Next to the chat, press the three dots (**⋮**) (1), then **Delete** (2), and **Delete** again. On a computer, the dots appear when you move the mouse over the chat.
+      Next to the chat, press the three dots (**⋮**) (1), then **Delete** (2), and **Delete** again. On a computer, the dots appear when you move the mouse over the chat. It cannot be undone.
     image:
       src: media/shared/claude/delete.svg
       alt: The list of chats in the side menu of Claude. The number 1 marks the three dots next to a chat; they are circled. The number 2 marks the line with a bin in the small menu; it is circled.
       marked: [⋮, Delete]
     tip: |
-      In the Claude app: on an iPhone, press and hold the chat, then **Delete**. On Android, open the chat, press **⋮** at the top right, then **Delete**. A deleted chat cannot be brought back. Anthropic erases it from its systems within 30 days.
+      In the Claude app: on an iPhone, press and hold the chat, then **Delete**. On Android, open the chat, press **⋮** at the top right, then **Delete**. Anthropic erases it from its systems within 30 days.
 
       Several at once, on a computer: open [claude.ai/recents](https://claude.ai/recents). Press **⋮** next to a chat, then **Select**, **Select all** and **Delete**.
 ---

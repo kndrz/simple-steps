@@ -14,7 +14,7 @@
 # write them as your phone shows them. Use a first name that is common in your country.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: "1988f6524901", practice: "549cd1b5d1c2"}
+translatedFrom: {lang: lt, source: "81c215862f63", practice: "549cd1b5d1c2"}
 order: 7
 group: talk
 reviewed: 2026-12-19
@@ -90,7 +90,7 @@ steps:
     text: |
       Open your chat with that person. Hold a finger in the field and choose **Paste**.
 
-      On a computer? Paste it into a chat or an email there: click in the field, Ctrl and V (Mac: Cmd and V). None there? Do this lesson on your phone.
+      On a computer? Paste it into a chat or an email there: click in the field, Ctrl and V (Mac: Cmd and V). No chat or email there? Do this lesson on your phone.
 
       Change what you like into your own words.
     image:

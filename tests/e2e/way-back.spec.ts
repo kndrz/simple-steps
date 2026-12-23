@@ -2,8 +2,8 @@
  * Between the lesson and the site (docs/LESSONS.md "Doing it on the same device", docs/DESIGN.md
  * "Lesson player"). The "Open …" key opens the website in a new tab; on a phone, Back on its first
  * page closes that tab, so Back is never a way back. Every step that goes on in that tab is read
- * here and done there, so its first line, under its title, names that tab: "Do this step in the
- * Google tab." It ends with "Tab gone? Open Google again": the key's address, in a new tab. Both
+ * here and done there, so its first line, under its title, names that tab: "Work in the Google
+ * tab." It ends with "Tab gone? Open Google again": the key's address, in a new tab. Both
  * ways by the tabs in full, with the site's name ("Switch to the Google tab: press ⧉ and choose it.
  * Come back the same way: choose this lesson."), wait in the step's "Help" fold after its text
  * (src/components/WayBack.astro, StepExtra.astro, src/lib/come-back.ts › wayBackLines). A step that
@@ -471,7 +471,7 @@ for (const size of [
   });
 }
 
-test('a Try it on a step that goes on in the opened tab: "Do this step in the … tab" follows the practice, with one "Tab gone?" link', async ({
+test('a Try it on a step that goes on in the opened tab: "Work in the … tab" follows the practice, with one "Tab gone?" link', async ({
   page,
 }, info) => {
   test.skip(info.project.name !== 'phone', 'phone sizes (one column: the text under the practice)');

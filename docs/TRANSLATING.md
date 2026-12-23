@@ -138,8 +138,8 @@ and does it on a website in another tab ([LESSONS.md](LESSONS.md#doing-it-on-the
 | `open.button` | the big key, "Open {address}" | `{address}`: the address on the key, gmail.com |
 | `open.opens`, `open.newTab` | "It opens in a new tab." under the short version's key; "(opens in a new tab)" after a link, for screen readers | |
 | `wayBack.tab.*` | under the Open key: one way, "Back to this lesson: …" (the key is the way there) | `{icon}` |
-| `wayBack.site.short` | first line under the title of each step done in the site's tab: which tab, "Do this step in the {site} tab." It ends with `wayBack.site.reopen`, a link: "Tab gone? Open {site} again" | `{site}` |
-| `wayBack.site.go.*` | on a phone, in that first line after "Do this step in the {site} tab.": the key to that tab in a few words, "Press {icon} and choose it." (none for a computer: its tabs are in sight) | `{icon}` |
+| `wayBack.site.short` | first line under the title of each step done in the site's tab: which tab, "Work in the {site} tab." It ends with `wayBack.site.reopen`, a link: "Tab gone? Open {site} again" | `{site}` |
+| `wayBack.site.go.*` | on a phone, in that first line after "Work in the {site} tab.": the key to that tab in a few words, "Press {icon} and choose it." (none for a computer: its tabs are in sight). With the short line it keeps to three rows on a 320px phone (`tests/e2e/fold.spec.ts`): shorten both if yours takes more | `{icon}` |
 | `wayBack.site.*` | in that step's "Help" fold: both ways, "Switch to the {site} tab: press {icon} and choose it. Come back the same way: choose this lesson." | `{site}`, `{icon}` |
 | `wayBack.app.*` | in the "Help" fold of a step that involves another app: "If you opened another app: …" | |
 | `wayBack.icon.<device>` | the name of the drawn tabs key, read by screen readers where `{icon}` stands | |

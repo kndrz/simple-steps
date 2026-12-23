@@ -85,8 +85,7 @@ steps:
       alt: Kairėje vienas raktas atrakina tris spynas – taip nedarykite. Dešinėje kiekviena spyna turi savo raktą.
     tip: Svarbiausias – el. pašto slaptažodis. Per el. paštą galima pakeisti visų kitų paskyrų slaptažodžius. Į banką prisijungiate be slaptažodžio? Tada antrą sugalvokite kitai svarbiai paskyrai.
   - title: Užsirašykite į sąsiuvinį
-    kind: do
-    away: none
+    kind: read
     text: |
       Užsirašykite slaptažodžius ranka į sąsiuvinį. Šalia pažymėkite, kuriai paskyrai kuris skirtas.
 
@@ -99,9 +98,9 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/security, name: Google}
     text: |
-      „Gmail“? Spauskite **Atidaryti myaccount.google.com**, tada **Prisijunkite**, jei yra. Kitas paštas? Įjunkite jo saugos nustatymuose.
+      „Gmail“? Spauskite **Atidaryti myaccount.google.com**, tada **Prisijunkite**, jei yra.
 
-      Spauskite **Patvirtinimas dviem veiksmais** (1) ir vykdykite „Google“ nurodymus. Jau įjungta? Spauskite **Padariau, toliau**.
+      Spauskite **Patvirtinimas dviem veiksmais** (1) ir vykdykite nurodymus. Jau įjungta? Spauskite **Padariau, toliau**. Kitas paštas? Antrą užraktą įjunkite jo saugos nustatymuose.
     image:
       src: media/shared/safety/two-step-page.svg
       alt: 'Kompiuteris ir telefonas, juose myaccount.google.com saugos puslapis: kompiuteryje meniu kairėje, telefone viršuje skirtukai. Abiejuose 1 žymi apibrėžtą pirmąją kortelės apie prisijungimą eilutę.'

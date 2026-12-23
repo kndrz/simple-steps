@@ -196,6 +196,19 @@ forks should read **Changed** and **Removed** before pulling).
   drawn still on; lesson 19's sign-in picture re-captured through copilot.com's own key. Forks: add
   copilot.com's key to your `meta.cookieWindows` if your visitors see that strip, and run
   `npm run i18n:status -- --mark <lang>/<id>` once per translation to quote its stamp.
+- **Clarity round 8: a shorter tab line, the Mac's way to Notes, and a notebook that is advice.**
+  Round 7's fixes were checked on the built site (7 of 7). On a phone, the line under the title of
+  a step done in another tab is shorter ("Work in the Google tab." plus the phone's key) and stays
+  within three lines at 320 px, so the picture starts higher (the fold test now checks it). Lessons
+  23 and 25 say how a Mac opens Notes (Cmd and space, type Notes, Enter) and where a Chromebook
+  starts a message. Lesson 3: step 5 says what another email switches on (its second lock), and
+  step 4 (write passwords in a notebook) is advice to read, not a task to tick. Then five readers
+  and a checker read every lesson on one device each: 2 MAJOR, both fixed (lesson 10 works with any
+  message and says what to press when the reply waits; lt 25 names Notepad in English too). Smaller
+  fixes: plainer words in lessons 4, 6, 7, 9, 11, 12 and 15; deleting a chat in lessons 17-19 says
+  once that it is for good; lesson 18 leaves the training switch alone when it is already off;
+  lesson 20 ticks the removal step for who keeps the extension. Forks: translate the changed
+  `wayBack.site.short` words, then run `npm run i18n:status`. Board: `docs/review/clear-r8.webp`.
 - **Clarity round 7: the step says where to do it, and a computer has its own steps.** The four
   MAJOR the outside review of round 6 left open are fixed. On a phone, the line under the title of a
   step done in the tab an Open key opened now names the phone's key too ("Do this step in the Google
@@ -1104,6 +1117,13 @@ forks should read **Changed** and **Removed** before pulling).
   `start.lesson` and `start.where`.
 
 ### Fixed
+- **Lessons finished on a computer before it had its own steps stay finished there.** Lessons 9,
+  10, 11, 23 and 25 gave a computer its own version of a task after the phone's; the old tick
+  stayed on the phone's version, so a computer's pages said "Reached the end". New step moves
+  (`2026-12-twins-*`, a row field `copied`) give the computer's version the same tick, and server
+  migration `1766600000_twin_ticks` does the same for saved ticks. A unit test asks for such a row
+  whenever a task gets another device's version after it. Forks that kept their own lessons 9-11,
+  23 or 25 delete those rows (and the migration's lines) before their first deploy.
 - **A finished lesson stays finished after a look at another device's page.** Lesson 10 finished
   on a computer, then the phone's last task only opened: My progress and the card said 6 of 7.
   Without a device in the address, a device whose tasks are all ticked now wins the guess.

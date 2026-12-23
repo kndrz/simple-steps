@@ -3,7 +3,7 @@
 # (7, 9, 10 ir 12 pamokos). Ne mokinio tekstas. „Kopijuoti“ ir „Įklijuoti“ – žodžiai, kuriuos lietuviškai rodo
 # ir „iOS“ 26 (UIKitCore.framework, applelocalization.com), ir „Android“ (frameworks/base, values-lt: copy, paste),
 # kai palaikote pirštą ant teksto. Kai kurios programėlės vietoj žodžio rodo du lapelius.
-# Kompiuteryje: pažymėti pele, „Ctrl“ ir „C“, „Ctrl“ ir „V“; „Mac“ – „Cmd“.
+# Kompiuteryje: pažymėti pele, „Ctrl“ ir „C“, „Ctrl“ ir „V“; „Mac“ – „Cmd“. „Mac“ programa „Notes“ – angliškai (žr. 23 pamoką).
 # Visi paveikslėliai – piešiniai, bendri visoms kalboms (media/shared/phone/, media/shared/basics/), be žodžių.
 id: 25-copy-paste
 status: published
@@ -74,7 +74,7 @@ steps:
     only: [windows, mac, chromebook]
     away: true
     text: |
-      Atverkite „Užrašinę“: paspauskite pradžios mygtuką, įrašykite „Užrašinė“, tada „Enter“. „Mac“ – naujas užrašas „Užrašuose“, „Chromebook“ – naujas el. laiškas. Spustelėkite baltą lapą.
+      Atverkite „Užrašinę“: paspauskite pradžios mygtuką, įrašykite „Užrašinė“ arba „Notepad“, tada „Enter“. „Mac“ – „Cmd“ ir tarpas, įrašykite „Notes“, „Enter“, tada „Cmd“ ir „N“. „Chromebook“ – el. pašte naujas laiškas. Spustelėkite baltą lapą.
 
       Laikykite „Ctrl“ ir paspauskite „V“ („Mac“ – „Cmd“ ir „V“): tekstas atsiras (1).
     image:

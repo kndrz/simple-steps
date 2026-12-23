@@ -14,7 +14,7 @@
 # report a scam (police, national cyber security centre) and the phone number.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "8e700269bd9f", practice: "acc2b8f4b8a6"}
+translatedFrom: {lang: lt, source: "c94e57f2771c", practice: "acc2b8f4b8a6"}
 order: 6
 group: life
 reviewed: 2026-12-19
@@ -47,7 +47,7 @@ steps:
     text: |
       Put the sheet on a table, in a bright place. Hold the phone straight above the sheet.
 
-      Photograph only the lines you need, without your name, address or ID number. Blurry? Take the photo again.
+      Photograph the text, not the top with your name and address. Blurry? Take the photo again.
 
       On a computer? Open {{site.name}} on your phone as you did here, then this lesson from step 1.
     image:

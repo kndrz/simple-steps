@@ -55,9 +55,9 @@ steps:
     text: |
       Spauskite **Atidaryti chatgpt.com**. Slapukų langas? **Atmesti nebūtinus**.
 
-      Dokumentas telefone? Atverkite, laikykite tekstą, tempkite žymeklius, **Kopijuoti**. Laukelyje – **Įklijuoti** (1).
+      Dokumentas telefone? Atverkite, laikykite pirštą ant teksto, tempkite žymeklius, **Kopijuoti**. Laukelyje – **Įklijuoti** (1).
 
-      Popierius? **+** (2), **Kamera** (3), o „iPhone“ – **Fotografuoti** (4). Fotografuokite, tada ✓ („iPhone“ – **Naudoti nuotrauką**).
+      Popierius? **+** (2), **Kamera** (3), o „iPhone“ – **Fotografuoti** (4). Tada ✓ („iPhone“ – **Naudoti nuotrauką**).
 
       Rodykite tik tai, ko reikia.
     image:
