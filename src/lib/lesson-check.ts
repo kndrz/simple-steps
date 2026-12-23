@@ -832,6 +832,8 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
       text(`${at} › example › got`, step.example?.got?.text);
       for (const [n, turn] of (step.example?.turns ?? []).entries())
         text(`${at} › example, turn ${n + 1}`, 'me' in turn ? turn.me : turn.ai, 'block');
+      for (const [n, turn] of (step.example?.turns ?? []).entries())
+        if ('me' in turn && turn.image) text(`${at} › example, turn ${n + 1} › alt`, turn.image.alt);
       for (const [n, line] of (step.example?.call ?? []).entries())
         text(`${at} › example, call line ${n + 1}`, 'me' in line ? line.me : line.them);
       for (const [n, c] of (step.compare ?? []).entries()) {

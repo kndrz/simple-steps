@@ -241,8 +241,8 @@ keys) go in "Stuck?", never in the step's text. The cookie window of a site in
 holds the step's tip first, then the same move: a screenshot, a ready question that names the
 lesson and the step (`help.askText`), the AI app of `site.config.yaml › askAi`.
 
-Words: **ekrano nuotrauka** (screenshot) everywhere, never "ekrano kopija" or "nufotografuokite
-ekraną"; name apps as people know them („Smart-ID“, not „programėlė telefone“).
+Words: **ekrano kopija** (screenshot) everywhere, never "ekrano nuotrauka" or "nufotografuokite
+ekraną" (Android says „Ekrano kopija“; lessons 26, 28 and 31 use it); one Mac shortcut, Control, Shift, Cmd and 3 (to the clipboard, ready to paste); name apps as people know them („Smart-ID“, not „programėlė telefone“).
 
 ### Simple first
 

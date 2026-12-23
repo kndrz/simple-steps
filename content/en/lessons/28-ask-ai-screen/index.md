@@ -26,7 +26,7 @@
 # have them); the key "Continue" is player.didItNext of your locales file.
 id: 28-ask-ai-screen
 status: published
-translatedFrom: {lang: lt, source: "32ef3d04b5ed", practice: "06a06563d56f"}
+translatedFrom: {lang: lt, source: "9970757bd07c", practice: "06a06563d56f"}
 order: 28
 group: ai
 reviewed: 2026-12-23
