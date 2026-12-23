@@ -992,7 +992,6 @@
   padding: 0.15rem 0.8rem;
   border-radius: var(--r-full);
   background: var(--sunken);
-  overflow-wrap: anywhere;
 }
 .try-site-address .icon {
   flex: none;
@@ -1004,7 +1003,14 @@
   border-radius: var(--r-2);
   background: var(--video-bg);
   color: var(--on-video);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+/* Whole words on the drawn site and chat: a word breaks only when it is wider than its line. */
+.try-screen-ask-ai :is(.try-site, .try-site-address, .try-part, .try-ai-box, .try-ai-answer, .try-ai-name) {
+  overflow-wrap: break-word;
+}
+.try-part.try-ai-send {
+  flex: none;
 }
 .try-site-name,
 .try-ai-name {
@@ -1086,14 +1092,15 @@
   margin: 0;
 }
 .try-hall .try-seats {
-  flex-wrap: nowrap;
+  /* One row of seats on one line on any phone; only with text twice as big do they wrap. */
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin: 0;
 }
 .try-seat {
   display: inline-grid;
   place-items: center;
-  flex: 1 1 0;
+  flex: 1 1 2.75rem;
   min-width: 2.75rem;
   max-width: 5rem;
   min-height: 3rem;
@@ -1166,4 +1173,19 @@
   fill: none;
   stroke: var(--on-video);
   stroke-width: 2.5;
+}
+.try-screen-ask-ai :is(.try-site-address, .try-site-name, .try-ai-name) > span {
+  min-width: 0;
+}
+/* Text twice as big on a phone (the drawn screen under 12rem): the words get the room the icons and margins had. */
+@container (max-width: 12rem) {
+  .try-screen-ask-ai :is(.try-site-address, .try-site-name) > .icon {
+    display: none;
+  }
+  .try-screen-ask-ai .try-site {
+    padding: var(--s-2) var(--s-1);
+  }
+  .try-screen-ask-ai .try-site-address {
+    padding-inline: 0.5rem;
+  }
 }

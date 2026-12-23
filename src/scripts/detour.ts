@@ -72,8 +72,9 @@ export function initDetour(root: ParentNode = document) {
   const from = read();
   // Back on the step, or gone on to anything but the lesson it was for: the detour is over, so no
   // key back turns up days later in this tab.
-  const here = root.querySelector('[data-detour-back]') as HTMLElement | null;
-  if (from && (from.to === location.pathname || (here && here.dataset.detourBack !== from.lesson))) {
+  const page = document.querySelector<HTMLElement>('[data-lesson], [data-cover], [data-finished]');
+  const here = page?.dataset.lesson ?? page?.dataset.cover ?? page?.dataset.finished;
+  if (from && (from.to === location.pathname || (here !== undefined && here !== from.lesson && !from.to.includes(`/${here}/`)))) {
     try {
       sessionStorage.removeItem(key());
     } catch {
@@ -91,6 +92,8 @@ export function initDetour(root: ParentNode = document) {
     line.hidden = false;
     // At the end the way back is the one thing to press next: the next lesson waits as a plain key.
     if (line.classList.contains('is-main')) {
+      link.classList.remove('button-secondary', 'button-small');
+      link.classList.add('button-giant');
       root.querySelector('[data-next-lesson]')?.classList.add('button-secondary');
       // What is left of this lesson does not matter on a detour: the way back stands alone on top.
       document.documentElement.classList.add('is-detour');

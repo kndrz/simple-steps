@@ -13,6 +13,7 @@ import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import Camera from '@lucide/astro/icons/camera';
 import Lock from '@lucide/astro/icons/lock';
 import SendHorizontal from '@lucide/astro/icons/send-horizontal';
+import { addressPieces } from '../../lib/address-breaks';
 import AskAiShot from './AskAiShot.astro';
 import PhoneFrame from './PhoneFrame.astro';
 import PracticeIcon from './PracticeIcon.astro';
@@ -27,6 +28,8 @@ interface Props {
 }
 const { tryIt, t, w, labelLang } = Astro.props;
 const words = tryIt.words;
+/** The address may wrap after a dot (as BrowserBar.astro's). */
+const pieces = addressPieces(w(words.address));
 ---
 <PhoneFrame>
   {
@@ -36,9 +39,9 @@ const words = tryIt.words;
           {page.ask && (
             <button type="button" class="try-part try-shot-key" data-part="shot"><Camera class="icon" />{w(words.shot)}</button>
           )}
-          <p class="try-site-address"><Lock class="icon" />{w(words.address)}</p>
+          <p class="try-site-address"><Lock class="icon" /><span>{pieces.map((piece, i) => (i ? [<wbr />, piece] : piece))}</span></p>
           <div class="try-site">
-            <p class="try-site-name"><PracticeIcon name="film" />{w(words.site)}</p>
+            <p class="try-site-name"><PracticeIcon name="film" /><span>{w(words.site)}</span></p>
             <p class="try-site-title">{w(page.title)}</p>
             {page.lines.map((line) => <p>{w(line)}</p>)}
             {page.films.length > 0 && (
@@ -85,7 +88,7 @@ const words = tryIt.words;
 
         {page.ask && (
           <div class="try-state try-chat" data-try-state={`${page.id}-ask`} hidden>
-            <p class="try-ai-name"><PracticeIcon name="sparkles" />{w(words.chat)}</p>
+            <p class="try-ai-name"><PracticeIcon name="sparkles" /><span>{w(words.chat)}</span></p>
             <p class="try-ai-note">{w(words.note)}</p>
             <div class="try-ai-box">
               <AskAiShot page={page} />
@@ -99,7 +102,7 @@ const words = tryIt.words;
 
         {page.answer && (
           <div class="try-state try-chat" data-try-state={`${page.id}-answer`} hidden>
-            <p class="try-ai-name"><PracticeIcon name="sparkles" />{w(words.chat)}</p>
+            <p class="try-ai-name"><PracticeIcon name="sparkles" /><span>{w(words.chat)}</span></p>
             <p class="try-ai-note">{w(words.note)}</p>
             <div class="try-bubble-row is-mine try-ai-sent">
               <div class="try-bubble"><AskAiShot page={page} /><p>{w(page.ask ?? '')}</p></div>
