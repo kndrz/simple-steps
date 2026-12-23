@@ -370,7 +370,8 @@ open with the Open button; addresses are practised in Try it.**
 - **Another app** (the email app, WhatsApp, the phone's camera, a texted code): `away: true` on the
   step. The player shows a card once, on the first step of a lesson that sends the learner out:
   "Keep this lesson open: do it in a new tab or in the app, then come back here"
-  ([DESIGN.md](DESIGN.md#screens)). A lesson whose first step out has `open:` gets no card: the key
+  ([DESIGN.md](DESIGN.md#screens)); on a Try it step it follows the practice, before the step's
+  words. A lesson whose first step out has `open:` gets no card: the key
   and its way back say it. A code sent by text message or shown in a notice is read in the notice
   at the top of the screen, without opening it ("On this phone, read the code in the notice at the
   top of the screen, without opening it"): the lesson stays in front. Such a step, done on the

@@ -37,9 +37,15 @@ forks should read **Changed** and **Removed** before pulling).
   lesson 17 practises the phone's **History**, and its end names the computer's **Gemini History**
   too; lesson 24's first step no longer says the next steps do the same (they use the camera app,
   then a chat).
-- **"Got it" on a Try it step leaves the focus on the practice's task.** It went to the first part
-  of the screen: on a small phone (lesson 10, 320 px) that part stood scrolled out of the cut chat,
-  so the chat scrolled to it and cut off the message to press.
+- **Try it first, then the come-back card (lessons 4, 6, 10 and 12).** On a Try it step that
+  sends the learner to another app (the Phone app, the camera, the messages), the card "Doing it on
+  this phone or computer? Keep this lesson open" stood under the title: on a phone's first visit
+  only the empty top of the practice showed above Back / Next. Now the practice comes first, as
+  after "Start here", and the card follows it, right before the step's words, where the real task
+  in the other app begins; "Got it" gives the focus to those words and leaves the practice where it
+  is. On a laptop it stands in the words' column beside the practice, its keys under its words. The
+  fold, come-back and look tests walk the first visit with the card open at 320 to 412 px. The card
+  is its own component, `src/components/ComeBack.astro`.
 - **A Practise page and a quick look back (decision 010).** `/practice/` lists every lesson with a
   Try it or questions, level by level in the walking order: its name, "Try it" (the step that holds
   it) and "Check yourself". Static, in the sitemap, linked from the row on top of the lists and from

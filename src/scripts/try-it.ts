@@ -318,8 +318,8 @@ function setUp(root: HTMLElement) {
    * none waits half under them, where a finger meant for it would press Next (axe, target-size).
    * Nothing moves; unseen, they take no finger (practice.css), and Tab still reaches them. They are back
    * as soon as the page scrolls or a key of the practice gets the focus, or with the next task.
-   * What the task asks to press is whole above the keys (fitTarget); only while the come-back card
-   * is open above it may it wait unseen too, until the card is closed and it fits.
+   * What the task asks to press is whole above the keys (fitTarget): nothing stands above the
+   * practice but the step's head (the come-back card waits after it, src/components/ComeBack.astro).
    */
   function hideUnderKeys() {
     const nav = document.querySelector<HTMLElement>('.player-nav');
