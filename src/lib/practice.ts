@@ -2,7 +2,7 @@
  * "Try it" and "Check yourself": content/<lang>/lessons/<id>/practice.yaml (docs/LESSONS.md).
  *
  *   try:    a look-alike screen of our own (a browser, a search page, an app store, a phone's home
- *           screen, its settings, a messages app) on one step of the lesson, with a few tasks the learner does on
+ *           screen, its settings, a messages app, a ticket site with an AI chat beside it) on one step of the lesson, with a few tasks the learner does on
  *           it: press a part of the screen (tap), type into our own field under it (type), or pick
  *           one of a few answers (choose). Every word on the screen and in the feedback is here,
  *           so a translator translates this file and nothing else.
@@ -37,6 +37,7 @@ export const PRACTICE_ICONS = [
   'cooking-pot',
   'database',
   'eye',
+  'film',
   'file-text',
   'flower-2',
   'globe',
@@ -53,7 +54,9 @@ export const PRACTICE_ICONS = [
   'moon',
   'newspaper',
   'palette',
+  'paw-print',
   'phone',
+  'sailboat',
   'search',
   'settings',
   'shield',
@@ -70,7 +73,7 @@ export const PRACTICE_ICONS = [
 const icon = z.enum(PRACTICE_ICONS);
 
 /** The look-alike screens, their parts a task can name and the states a task can show. */
-export const SCREENS = ['browser', 'search', 'app-store', 'phone-home', 'settings', 'messages'] as const;
+export const SCREENS = ['browser', 'search', 'app-store', 'phone-home', 'settings', 'messages', 'ask-ai'] as const;
 export type Screen = (typeof SCREENS)[number];
 
 /**
@@ -84,6 +87,7 @@ export const SCREEN_PARTS: Record<Screen, { parts: readonly string[]; fields: re
   'phone-home': { parts: [], fields: [] },
   settings: { parts: ['back'], fields: [] },
   messages: { parts: ['box', 'send', 'copy', 'paste', 'camera', 'shutter', 'use'], fields: ['box'] },
+  'ask-ai': { parts: ['shot', 'send', 'site'], fields: [] },
 };
 
 /** States with fixed names (the others are page ids written in `words:`). */
@@ -96,6 +100,8 @@ export const SCREEN_STATES: Record<Screen, readonly string[]> = {
   // messages: the states its words make possible (screenStates): menu needs `copy:`, paste and
   // pasted need `paste:`, camera, check and chosen need `photo:`.
   messages: ['chat', 'menu', 'paste', 'pasted', 'camera', 'check', 'chosen', 'sent'],
+  // ask-ai: each page; one with a question has two more, <id>-ask and <id>-answer (screenStates).
+  'ask-ai': [],
 };
 
 const page = z.object({ title: text.optional(), lines: words.default([]) });
@@ -268,6 +274,79 @@ const messagesWords = z.object({
   photo: z.object({ icon, name: text }).strict().optional(),
 });
 
+/**
+ * ask-ai: a made-up ticket site on a phone and an AI chat beside it, for the loop "take a
+ * screenshot, give it to AI, ask what to press, press it" (lesson 26). Each page of the site is a
+ * state: cards of films with their times as big keys, or the plan of a hall. A page with `ask:` has
+ * two more states: `<id>-ask` (the chat, the screenshot and the ready question in its box, the key
+ * `send`) and `<id>-answer` (the answer, the key `site` that goes back to the page). The key `shot`
+ * under a page takes the screenshot. The answers are written here, in advance, and the chat says so
+ * on the screen (`note:`): nothing is sent and no AI runs (docs/decisions/DECISIONS.md, 005).
+ */
+const askAiPage = z
+  .object({
+    id: slug,
+    title: text,
+    lines: words.default([]),
+    /** Cards of films (concerts, buses): a drawn poster, a name, a line, and the times to press. */
+    films: z
+      .array(
+        z
+          .object({
+            title: text,
+            line: text.optional(),
+            icon,
+            times: z
+              .array(z.object({ id: slug, text }).strict())
+              .min(1)
+              .max(3),
+          })
+          .strict(),
+      )
+      .max(3)
+      .default([]),
+    /** The plan of a hall: what stands in front ("Screen"), then the rows; a seat without an id is taken. */
+    hall: z
+      .object({
+        front: text,
+        rows: z
+          .array(
+            z
+              .object({
+                name: text,
+                seats: z
+                  .array(z.object({ id: slug.optional(), text }).strict())
+                  .min(2)
+                  .max(4),
+              })
+              .strict(),
+          )
+          .min(2)
+          .max(4),
+      })
+      .strict()
+      .optional(),
+    /** The learner's question that goes with the screenshot of this page, and the answer to it. */
+    ask: text.optional(),
+    answer: text.optional(),
+  })
+  .strict()
+  .refine((p) => Boolean(p.ask) === Boolean(p.answer), { message: 'ask: and answer: go together' });
+
+const askAiWords = z.object({
+  /** The site's name at the top of its pages: a made-up one. */
+  site: text,
+  /** The made-up address, e.g. cinema.example. */
+  address: text,
+  /** The key that takes the screenshot, and the one that goes back to the site. */
+  shot: text,
+  back: text,
+  /** The chat's name, and the line that says its answers were written in advance. */
+  chat: text,
+  note: text,
+  pages: z.array(askAiPage).min(1),
+});
+
 const feedback = z.object({
   /** After the right answer: what it did, in one or two sentences. */
   right: text,
@@ -370,6 +449,7 @@ const tryItShape = z.discriminatedUnion('screen', [
   z.object({ screen: z.literal('phone-home'), words: phoneHomeWords, ...tryCommon }),
   z.object({ screen: z.literal('settings'), words: settingsWords, ...tryCommon }),
   z.object({ screen: z.literal('messages'), words: messagesWords, ...tryCommon }),
+  z.object({ screen: z.literal('ask-ai'), words: askAiWords, ...tryCommon }),
 ]);
 export type TryIt = z.infer<typeof tryItShape>;
 
@@ -381,6 +461,7 @@ const SCREEN_WORDS = {
   'phone-home': phoneHomeWords,
   settings: settingsWords,
   messages: messagesWords,
+  'ask-ai': askAiWords,
 } as const satisfies Record<Screen, z.ZodObject>;
 
 export const tryItSchema = tryItShape.superRefine((t, ctx) => {
@@ -515,6 +596,12 @@ export function variantTry(t: TryIt, i: number): TryIt | undefined {
   return { ...t, words: own ? own.data : t.words, tasks: [asked] } as TryIt;
 }
 
+/** The parts of a page of the ask-ai screen: the times of its films and the free seats of its hall. */
+const askAiItems = (p: z.infer<typeof askAiPage>): string[] => [
+  ...p.films.flatMap((f) => f.times.map((x) => x.id)),
+  ...(p.hall?.rows.flatMap((row) => row.seats.flatMap((s) => (s.id ? [s.id] : []))) ?? []),
+];
+
 /** Ids written in `words:` that are parts a task can name: links, results, apps, settings rows. */
 export function screenItems(t: TryIt): string[] {
   switch (t.screen) {
@@ -529,6 +616,8 @@ export function screenItems(t: TryIt): string[] {
       return t.words.pages.flatMap((p) => p.rows.map((r) => r.id));
     case 'messages':
       return t.words.messages.map((m) => m.id);
+    case 'ask-ai':
+      return t.words.pages.flatMap(askAiItems);
   }
 }
 
@@ -569,6 +658,12 @@ export function partsInState(t: TryIt, state: string): string[] {
         chosen: ['send'],
       };
       return shown[state] ?? [];
+    }
+    case 'ask-ai': {
+      if (t.words.pages.some((p) => `${p.id}-ask` === state)) return ['send'];
+      if (t.words.pages.some((p) => `${p.id}-answer` === state)) return ['site'];
+      const now = t.words.pages.find((p) => p.id === state);
+      return now ? [...askAiItems(now), ...(now.ask ? ['shot'] : [])] : [];
     }
   }
 }
@@ -611,6 +706,7 @@ export function traps(t: TryIt, task: number): { id: string; why: 'ad' | 'look-a
 /** The states a task can show: the fixed ones, or the pages written in `words:`. The first is where the screen starts. */
 export function screenStates(t: TryIt): string[] {
   if (t.screen === 'browser' || t.screen === 'settings') return t.words.pages.map((p) => p.id);
+  if (t.screen === 'ask-ai') return t.words.pages.flatMap((p) => (p.ask ? [p.id, `${p.id}-ask`, `${p.id}-answer`] : [p.id]));
   if (t.screen === 'messages') {
     const w = t.words;
     const off = new Set([

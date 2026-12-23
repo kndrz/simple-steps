@@ -145,6 +145,8 @@
     "lessonDoneText": "Your progress is saved on this device. Carry on whenever you like.",
     "canNow": "You can now:",
     "ownTitle": "Try it on your own",
+    "detourBackShort": "Back to your lesson",
+    "detourBack": "Back to step {n}: {title}",
     "nextLesson": "Next lesson: {title}",
     "backToLessons": "Back to all lessons",
     "lessonStart": "Back to the start of the lesson",
@@ -307,7 +309,8 @@
       "app-store": "an app store",
       "phone-home": "a phone's home screen",
       "settings": "settings",
-      "messages": "a messages app"
+      "messages": "a messages app",
+      "ask-ai": "a cinema website and an AI chat"
     },
     "parts": {
       "back": "Back",

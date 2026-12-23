@@ -32,6 +32,7 @@ import Footprints from '@lucide/astro/icons/footprints';
 import Printer from '@lucide/astro/icons/printer';
 import RotateCcw from '@lucide/astro/icons/rotate-ccw';
 import Base from '../layouts/Base.astro';
+import DetourBack from './DetourBack.astro';
 import Stones from './Stones.astro';
 import PageData from './PageData.astro';
 import { fill, lessonFacts, practiceFor, renderInline, skillNamesFor, type LocalizedLesson } from '../lib/content';
@@ -111,6 +112,8 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
       }
     </div>
     <div class="done-next">
+      {/* Sent here from a step of another lesson to learn this: back to that step first (src/scripts/detour.ts). */}
+      <DetourBack lesson={lesson.slug} lang={lang} main />
       {
         next ? (
           <div class="done-next-lesson">
@@ -172,6 +175,7 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
   import { onProgressChange, progressStore, syncInBackground } from '../lib/progress';
   import { viewHref } from '../lib/progress/devices';
   import { type LessonFacts, lessonView, missedTask } from '../lib/progress/state';
+  import { initDetour } from '../scripts/detour';
   import { paintStones } from '../scripts/stones';
 
   const main = document.querySelector<HTMLElement>('main[data-finished]');
@@ -207,6 +211,7 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
       }
     };
     paint();
+    initDetour();
     // A tick in another tab, or the page shown again from the browser's memory.
     onProgressChange(paint);
     syncInBackground(paint);

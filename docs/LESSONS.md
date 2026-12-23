@@ -888,6 +888,7 @@ The screens, their parts (what a task may name besides the ids in `words:`) and 
 | `phone-home` | app ids | none | home, opened | time, apps (2 to 16, each with an icon) |
 | `settings` | back, row ids (a row with `switch:` or `tick:` flips when it is the right answer; `key: true` draws a row as a key, "Turn off") | none | the page ids | `pages:` id, title, rows (icon, value, a switch or a tick box; or `key: true` alone) |
 | `messages` | box, send, message ids; copy, paste (with their words); camera, shutter, use (with `photo:`) | box | chat, menu, paste, pasted, camera, check, chosen, sent | title, placeholder, messages (1 to 4: id, text, `mine:`), copy, paste, photo (icon, name) |
+| `ask-ai` | shot, send, site, ids of times and seats | none | each page id; for a page with `ask:` also `<id>-ask` and `<id>-answer` | site, address (….example), shot, back, chat, note (says the answer was written in advance), pages (id, title, lines, films: title, line, icon, times; hall: front, rows with seats, a seat without an id is taken; ask + answer) |
 
 Icons are names from `src/lib/practice.ts` (`PRACTICE_ICONS`): plain shapes, never an app's logo.
 A screen shows the state of the item pressed last (the recipe opened, the app installed).
@@ -998,8 +999,29 @@ fix (`I am comign`).
   lesson's key under "Try it on your own", and the printed lesson ends with it. No tick, no key,
   nothing stored. A lesson may have `own:` without `try:`; every language has it, or none does.
   Lessons 1, 4, 5 and 22 have one.
-- **Not in v1:** a mock AI chat box and pressable spots over other companies' screenshots
+- **Not in v1:** a chat box that takes the learner's own words, and pressable spots over other companies' screenshots
   ([decisions](decisions/DECISIONS.md)).
+
+### A skill the step needs
+
+Some learners can already take a screenshot, some cannot. A step that needs such a skill gives the
+second group a way out and back, without slowing down the first:
+
+```yaml
+detour: {lesson: 28-ask-ai-screen, label: How do I show AI my screen?}
+```
+
+- The step gets a second key with these words under its text. It opens that lesson, for the
+  learner's own device. On each of its pages a key leads back to the very step they left, and at
+  its end that key is the main one; going back is always up to them.
+- `label:` is the learner's own question, short. The skill's lesson is short too (a few steps).
+- Where they were is kept in this tab only (`sessionStorage`, [security model](SECURITY-MODEL.md)).
+- It may stand in the middle of a task, unlike a `lesson:` link (rule `link-mid-task`), because
+  the way back is exact. The same lesson in every language (rule `structure`).
+
+**Back in an earlier tab.** A step after two "Open …" keys goes on in the tab of the last one. When
+it is done in the first one's, say which step opened it, `tabOf: 2`: the way-back lines name that tab
+from there on.
 
 ### Country facts
 
@@ -1016,7 +1038,7 @@ country:
 ```
 
 - **Places:** `title`, `summary`, `short <n>` (a line of the short version), `step <n> tip`,
-  `step <n> warning`. A step's main text never holds a country fact. The schema refuses a place
+  `step <n> warning`, `step <n> open` (the site its "Open …" key opens, a cinema chain). A step's main text never holds a country fact. The schema refuses a place
   the lesson has no text in.
 - **The English lesson is the template** forks copy: its country places say the fact in general
   words that hold anywhere ("Report it to the police by phone or on the police website"), never

@@ -408,13 +408,19 @@ export function isNationalHost(host: string): boolean {
 
 /** The text at a country place of a lesson (as schema.ts countryPlaceText; no value import here, see the top). */
 export function placeText(
-  lesson: { title: string; summary: string; short?: readonly string[]; steps: readonly { tip?: string; warning?: string }[] },
+  lesson: {
+    title: string;
+    summary: string;
+    short?: readonly string[];
+    steps: readonly { tip?: string; warning?: string; open?: unknown }[];
+  },
   place: string,
 ): string | undefined {
   if (place === 'title' || place === 'summary') return lesson[place];
   const short = place.match(/^short (\d+)$/);
   if (short) return lesson.short?.[Number(short[1]) - 1];
-  const step = place.match(/^step (\d+) (tip|warning)$/);
+  const step = place.match(/^step (\d+) (tip|warning|open)$/);
+  if (step?.[2] === 'open') return openLink(lesson.steps[Number(step[1]) - 1]?.open as Step['open'])?.url;
   if (step) return lesson.steps[Number(step[1]) - 1]?.[step[2] as 'tip' | 'warning'];
   return undefined;
 }
@@ -868,6 +874,31 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
       );
     }
     checkOpen(step, { at, tryHere, words: ctx.openWords?.(lang), lang }, add);
+    // The key opens a site of one country (a cinema chain): a fork rewrites it, as a link to one.
+    const opened = openLink(step.open)?.url;
+    const openedHost = opened && URL.canParse(opened) ? new URL(opened).host : '';
+    if (openedHost && isNationalHost(openedHost) && !countryPlaces.has(`${at} open`)) {
+      add(
+        'error',
+        'country',
+        `${at} › open`,
+        `opens ${openedHost}, a site of one country: list "${at} open" under country: (docs/LESSONS.md#country-facts)`,
+      );
+    }
+    if (step.detour) {
+      text(`${at} › detour`, step.detour.label);
+      if (step.detour.lesson === lesson.id || !ctx.lessonExists(lang, step.detour.lesson)) {
+        add('error', 'link', `${at} › detour`, `there is no other lesson "${step.detour.lesson}" to learn it in`);
+      }
+    }
+    if (step.tabOf !== undefined && lesson.steps.slice(0, i)[step.tabOf - 1]?.open === undefined) {
+      add(
+        'error',
+        'way-back',
+        at,
+        `tabOf: ${step.tabOf} names no earlier step with an "Open …" key (docs/LESSONS.md#doing-it-on-the-same-device)`,
+      );
+    }
     const raster = step.image && !step.image.src.endsWith('.svg') ? step.image.src : step.video?.poster;
     checkPicture(
       {
@@ -1351,9 +1382,10 @@ function checkWayBack(lesson: Lesson, tryStep: number | undefined, add: Add) {
     const steps = numbers.map((n) => lesson.steps[n - 1]!);
     const tryAt = tryStep === undefined ? undefined : numbers.indexOf(tryStep) + 1 || undefined;
     let key: number | undefined;
-    const lines = wayBackLines(steps, isHome);
+    const lines = wayBackLines(steps, isHome, lesson.steps);
     steps.forEach((step, k) => {
       if (step.open !== undefined) key = numbers[k];
+      if (step.tabOf !== undefined) key = step.tabOf;
       const site = lines[k]?.site;
       if (site === undefined || key === undefined || named.has(key)) return;
       named.add(key);
@@ -1727,6 +1759,10 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
       if (screen.words.copy) names.set('copy', screen.words.copy);
       if (screen.words.paste) names.set('paste', screen.words.paste);
     }
+    if (screen.screen === 'ask-ai') {
+      for (const p of screen.words.pages) for (const x of p.films.flatMap((f) => f.times)) names.set(x.id, x.text);
+      names.set('shot', screen.words.shot).set('site', screen.words.back);
+    }
     return names;
   };
   /** The step's own names in bold, by their lower-case form. */
@@ -1875,7 +1911,7 @@ function checkSkippedPresses(
     );
   }
   // Every page of a screen of pages is on view for a task or at the end.
-  if (t.screen === 'settings' || t.screen === 'browser') {
+  if (t.screen === 'settings' || t.screen === 'browser' || t.screen === 'ask-ai') {
     const shown = new Set([...taskStates(t), t.done.show]);
     for (const page of t.words.pages) {
       if (shown.has(page.id)) continue;
@@ -1969,6 +2005,19 @@ function screenWords(t: NonNullable<Practice['try']>): [string, string | undefin
       out.push(['photo › name', t.words.photo?.name]);
       for (const m of t.words.messages) out.push([`${m.id} › text`, m.text]);
       break;
+    case 'ask-ai':
+      for (const key of ['site', 'address', 'shot', 'back', 'chat', 'note'] as const) out.push([key, t.words[key]]);
+      for (const p of t.words.pages) {
+        page(p.id, p);
+        for (const f of p.films) {
+          out.push([`${p.id} › film`, f.title], [`${p.id} › film › line`, f.line]);
+          for (const x of f.times) out.push([`${p.id} › ${x.id}`, x.text]);
+        }
+        out.push([`${p.id} › hall`, p.hall?.front]);
+        for (const row of p.hall?.rows ?? []) out.push([`${p.id} › row`, row.name]);
+        out.push([`${p.id} › ask`, p.ask], [`${p.id} › answer`, p.answer]);
+      }
+      break;
   }
   return out;
 }
@@ -2033,6 +2082,12 @@ function screenShape(t: NonNullable<Practice['try']>): string[] {
       return t.words.apps.map((a) => `${a.id}:${a.icon}${a.ad ? ':ad' : ''}`);
     case 'phone-home':
       return t.words.apps.map((a) => `${a.id}:${a.icon}`);
+    case 'ask-ai':
+      return t.words.pages.map((p) => {
+        const films = p.films.map((f) => `${f.icon}: ${f.times.map((x) => x.id).join(' ')}`);
+        const rows = p.hall?.rows.map((row) => row.seats.map((s) => s.id ?? 'taken').join(' ')) ?? [];
+        return `${p.id}(${[...films, ...rows].join('; ')})${p.ask ? ':ask' : ''}`;
+      });
   }
 }
 
@@ -2180,6 +2235,8 @@ export function stepShape(step: Step): { kind: string; media: string; notes: str
       step.open !== undefined ? 'open:' : '',
       step.comeBack ? 'comeBack: true' : '',
       step.control ? `control: ${step.control}` : '',
+      step.detour ? `detour: ${step.detour.lesson}` : '',
+      step.tabOf ? `tabOf: ${step.tabOf}` : '',
       step.browsers ? `browsers: ${Object.keys(step.browsers).join(', ')}` : '',
     ]
       .filter(Boolean)

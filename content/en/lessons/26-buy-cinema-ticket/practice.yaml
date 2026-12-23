@@ -1,86 +1,120 @@
 # "Try it" and "Check yourself" for lesson 26 (docs/LESSONS.md, "Try it").
-# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The cinema,
-# the films and the address (….example) are made up; the address stays as it is.
+# The practice is the whole way of the lesson: a screenshot, a question to AI, its answer, the press. Twice.
+# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:, icon:). The cinema, the
+# films and the address (….example) are made up; the address stays. The answers were written in advance (note:).
 try:
   step: 1
-  screen: browser
+  screen: ask-ai
   words:
+    site: Star Cinema
+    address: cinema.example
+    shot: Screenshot
+    back: Back to the cinema
+    chat: Chat with AI
+    note: An example. The answer was written in advance.
     pages:
       - id: films
-        address: cinema.example
-        title: Star Cinema
-        lines: [Showing today]
-        links:
-          - { id: sea, text: Secret of the Sea }
-          - { id: bear, text: The Bear and the Honey }
-      - id: times
-        address: cinema.example/time
-        title: Secret of the Sea
-        lines: [Choose a time]
-        links:
-          - { id: afternoon, text: '15:00' }
-          - { id: evening, text: '18:30' }
+        title: On today
+        films:
+          - title: Secret of the Sea
+            line: 2 h 5 min
+            icon: sailboat
+            times: [{ id: sea-day, text: '15:00' }, { id: sea-evening, text: '18:30' }]
+          - title: Bear and Honey
+            line: 1 h 20 min
+            icon: paw-print
+            times: [{ id: bear, text: '16:00' }]
+        ask: I want to see Secret of the Sea this evening. What do I press?
+        answer: Next to Secret of the Sea, press 18:30.
       - id: seats
-        address: cinema.example/seats
-        title: Choose a seat
-        lines: [The screen is in front of row 1]
-        links:
-          - { id: front, text: 'Row 1, seat 5' }
-          - { id: middle, text: 'Row 6, seat 5' }
-      - id: order
-        address: cinema.example/order
-        title: Your ticket
-        lines: ['Secret of the Sea, today, 18:30', 'Row 6, seat 5']
-        links:
-          - { id: change, text: Change the seat }
-          - { id: buy, text: Buy the ticket }
+        title: Secret of the Sea, 18:30
+        hall:
+          front: Screen
+          rows:
+            - name: Row 1
+              seats: [{ id: r1s1, text: '1' }, { id: r1s2, text: '2' }, { text: '3' }]
+            - name: Row 6
+              seats: [{ text: '1' }, { id: r6s2, text: '2' }, { id: r6s3, text: '3' }]
+        ask: What do I press now?
+        answer: You see better from row 6. In row 6, press the yellow 2 or 3.
       - id: ticket
-        address: cinema.example/ticket
-        title: Your ticket was sent by email
-        lines: ['Secret of the Sea, today, 18:30', 'Row 6, seat 5']
+        title: Your ticket
+        lines: ['Secret of the Sea, today, 18:30', Row 6]
   tasks:
     - do: tap
-      target: sea
+      target: shot
       show: films
-      ask: You want to see the film “Secret of the Sea”. Press its title.
-      wrong:
-        bear: That is another film. Look for “Secret of the Sea”.
+      ask: You want to go to the cinema, but what do you press? Show the screen to AI. Press “Screenshot”.
       feedback:
-        right: The times of the film open.
-        again: The film titles are in the middle of the page, one under the other.
-        hint: It is the first film in the list.
+        right: You have a picture of your screen. On a real phone you take it with the side buttons.
+        again: First show the screen to AI. The key is above the cinema's page.
+        hint: It is the wide dark key at the top, “Screenshot”.
     - do: tap
-      target: evening
-      show: times
-      ask: You are going in the evening. Press the evening time.
-      wrong:
-        afternoon: That one is in the afternoon. Look for a later one.
+      target: send
+      show: films-ask
+      ask: The picture and the question are in the chat. Press **Send**.
       feedback:
-        right: The seats of the hall open.
-        again: The times are under the words “Choose a time”.
-        hint: The evening film starts at 18:30.
+        right: That is how AI would answer, seeing your screen.
+        again: The key “Send” is under the question.
+        hint: It is the key with the arrow, “Send”.
     - do: tap
-      target: middle
+      target: site
+      show: films-answer
+      ask: Read what to press. Then press “Back to the cinema”.
+      feedback:
+        right: You are on the cinema's page again.
+        again: The key is under the answer.
+        hint: It is the wide key at the bottom, “Back to the cinema”.
+    - do: tap
+      target: sea-evening
+      show: films
+      ask: Press what AI said.
+      wrong:
+        sea-day: That one is in the afternoon. AI said 18:30.
+        bear: That is another film. AI said 18:30, next to Secret of the Sea.
+        shot: You have the picture already. Now press the time AI said.
+      feedback:
+        right: The plan of the hall opens.
+        again: AI said 18:30, next to Secret of the Sea.
+        hint: It is the second yellow key, 18:30.
+    - do: tap
+      target: shot
       show: seats
-      ask: You want to sit further from the screen. Press such a seat.
-      wrong:
-        front: Row 1 is right at the screen. Choose a higher row number.
+      ask: A new page, and it is not clear again. Do the same and take a screenshot.
       feedback:
-        right: The seat is chosen.
-        again: The seats are under the line about the screen. The higher the row number, the further away.
-        hint: It is the seat in row 6.
+        right: A new picture, because the screen has changed.
+        again: First show AI this new screen. The key is at the top.
+        hint: It is the wide dark key at the top, “Screenshot”.
     - do: tap
-      target: buy
-      show: order
-      ask: Check the film, the time and the seat. All fine? Buy the ticket.
-      wrong:
-        change: That key goes back to the seats. The seat is fine, so buy the ticket.
+      target: send
+      show: seats-ask
+      ask: Send it to AI.
       feedback:
-        right: On a real website you would now type your email address and pay.
-        again: The keys are under the lines of the order.
-        hint: It is the second key, “Buy the ticket”.
+        right: That is how AI would answer.
+        again: The key “Send” is under the question.
+        hint: It is the key with the arrow, “Send”.
+    - do: tap
+      target: site
+      show: seats-answer
+      ask: Read the answer and go back to the cinema.
+      feedback:
+        right: You see the plan of the hall again.
+        again: The key is under the answer.
+        hint: It is the wide key at the bottom, “Back to the cinema”.
+    - do: tap
+      target: [r6s2, r6s3]
+      show: seats
+      ask: Press a seat AI suggested.
+      wrong:
+        r1s1: That is row 1, right by the screen. AI suggested row 6.
+        r1s2: That is row 1, right by the screen. AI suggested row 6.
+        shot: You have the picture already. Now press a seat AI suggested.
+      feedback:
+        right: The seat is yours.
+        again: AI suggested row 6, seat 2 or 3.
+        hint: They are the yellow seats in the bottom row.
   done:
-    text: 'Film, time, seat, ticket: that is the whole order. Next you do the same on a real website.'
+    text: 'A picture, a question, the answer, the press. That is how you get through any website.'
     show: ticket
 
 check:
