@@ -290,6 +290,26 @@ const openField = z
     for (const message of openProblems(open)) ctx.addIssue({ code: 'custom', message });
   });
 
+/**
+ * `example:` on a step (src/components/ExampleChat.astro, docs/LESSONS.md "See, Do, Your own, Test"):
+ * the whole thing done once, with real words: what somebody asked an AI app and what it answered.
+ * Drawn as a chat in the page, so its words are text (translated, read aloud, found by search), never
+ * a picture. `got:` is a message the learner received (who it is from, what it says), shown first
+ * and quoted; `turns:` are the question and the answer, `me` or `ai`, in turn.
+ */
+export const exampleSchema = z.strictObject({
+  /** The name over the chat ("ChatGPT"). */
+  app: z.string().min(1).max(30),
+  got: z.strictObject({ from: z.string().min(1).max(40), text: z.string().min(1).max(220) }).optional(),
+  /** Markdown in the words, as in a step's text: **bold**, short lists. */
+  turns: z
+    .array(z.union([z.strictObject({ me: z.string().min(1).max(260) }), z.strictObject({ ai: z.string().min(1).max(420) })]))
+    .min(1)
+    .max(4)
+    .refine((turns) => turns.every((turn, i) => 'ai' in turn === (i % 2 === 1)), 'the turns start with me: and alternate me:, ai:'),
+});
+export type Example = z.infer<typeof exampleSchema>;
+
 export const stepSchema = z.object({
   title: z.string().min(1),
   /** do, read or spot: what the step asks of the learner (STEP_KINDS). The same in every language. */
@@ -298,6 +318,13 @@ export const stepSchema = z.object({
   }),
   /** Plain language. Blank line = new paragraph; **bold** for button names. */
   text: z.string().min(1),
+  /** A worked example, drawn as a chat with real words, in the place of a picture. */
+  example: exampleSchema.optional(),
+  /**
+   * Words the learner sends to an AI app: a card with a "Copy" key under the step's text
+   * (src/components/PromptCopy.astro). Plain text, copied exactly as it is shown.
+   */
+  prompt: z.string().min(1).max(400).optional(),
   image: image.optional(),
   video: video.optional(),
   tip: z.string().optional(),

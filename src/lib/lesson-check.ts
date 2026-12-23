@@ -810,16 +810,6 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   goesOut('introduction', body);
   if (lesson.open !== undefined) {
     for (const problem of openProblems(lesson.open)) add('error', 'open', 'short version', problem);
-    const link = openLink(lesson.open);
-    const key = link && openWords && openLabel(openWords.button, link.address);
-    if (key && !short.some((line) => line.includes(`**${key}**`))) {
-      add(
-        'error',
-        'open',
-        'short version',
-        `open: puts the key under the short version: a line names it as the learner sees it, in bold: **${key}** (locales/${lang}.json › open.button) (docs/LESSONS.md#doing-it-on-the-same-device)`,
-      );
-    }
   }
 
   const budget = ctx.textBudget?.(lang);
@@ -842,6 +832,14 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
       for (const [n, line] of (step.explain?.lines ?? []).entries()) goesOut(`${at} › explanation, line ${n + 1}`, line);
     }
     text(`${at} › text`, step.text, 'block');
+    if (own) {
+      text(`${at} › prompt`, step.prompt);
+      text(`${at} › example › got`, step.example?.got?.text);
+      for (const [n, turn] of (step.example?.turns ?? []).entries()) text(`${at} › example, turn ${n + 1}`, 'me' in turn ? turn.me : turn.ai, 'block');
+      if (step.example && (step.image || step.video)) {
+        add('error', 'example', at, 'example: and a picture on one step: the example stands in the place of the picture, keep one');
+      }
+    }
     text(`${at} › tip`, step.tip, 'block', `step ${i + 1} tip`);
     goesOut(`${at} › tip`, step.tip, step.open !== undefined);
     const words = wordCount(step.text);
@@ -937,7 +935,6 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
   if (hints) checkMayLack(lesson, hints, stepKeys, add);
   checkLinkMidTask(lesson, add);
   checkMacKeys(lesson, add);
-  if (hints) checkFirstVisit(lesson, hints, add);
   checkRecipe(lesson, add, practice?.try?.step);
   checkOneWarning(lesson, add);
   const places = ctx.positionWords?.(lang);
@@ -1181,7 +1178,8 @@ function checkNumbers(step: Step, at: string, src: string, numbers: number[], ad
  * A learner never leaves the lesson's tab (docs/LESSONS.md, "Doing it on the same device"): a real
  * website opens with the step's "Open …" key (`open:`) in a new tab, and typing an address is
  * practised on a Try it screen. So a step to do that names a web address, or tells the learner to
- * type into the address bar, has the key; and the key's step names it as the learner sees it.
+ * type into the address bar, has the key (it stands right under the step's words, so they need not
+ * repeat its label).
  */
 function checkOpen(
   step: Step,
@@ -1193,18 +1191,6 @@ function checkOpen(
     if (step.kind !== 'do')
       add('error', 'open', at, `open: on a ${step.kind} step: only a step to do sends the learner to a website (${help})`);
     for (const problem of openProblems(step.open)) add('error', 'open', at, problem);
-    const link = openLink(step.open);
-    if (link && words) {
-      const key = openLabel(words.button, link.address);
-      if (!step.text.includes(`**${key}**`)) {
-        add(
-          'error',
-          'open',
-          at,
-          `the text names the key as the learner sees it, in bold: **${key}** (locales/${lang}.json › open.button) (${help})`,
-        );
-      }
-    }
     if (tryHere) typingOutsidePractice(step, at, words, add);
     return;
   }
@@ -1567,49 +1553,6 @@ function checkLinkMidTask(lesson: Lesson, add: Add) {
         );
       }
     }
-  }
-}
-
-/**
- * A website that shows a stranger a window about cookies first (Google's „Prieš pereinant į
- * „Google““ / "Before you continue to Google", signed out in the EU) covers the page the lesson
- * talks about: the learner, sent there by the Open key, sees neither the search field nor the
- * button the step names (review round clear-r2, rubric point 11). So a step whose key opens such a
- * site names the window's key in bold in sight, in its text or warning (the tip is folded: the
- * readers of round 2 pressed the key before they ever saw it), and a lesson whose short
- * version has the key (`open:` on the lesson) says it in a line of the short version. The sites and
- * their keys: meta.cookieWindows ("google.com = Reject all"); rule `first-visit`, an error in a
- * published lesson; silent while a language lists none.
- */
-function checkFirstVisit(lesson: Lesson, words: HintWords, add: Add) {
-  if (!words.cookies.length) return;
-  const windowOf = (open: Step['open']) => {
-    const link = openLink(open);
-    if (!link || !URL.canParse(link.url)) return undefined;
-    const host = hostOf(link.url).toLowerCase();
-    return words.cookies.find((c) => c.host === host);
-  };
-  const names = (key: string, texts: (string | undefined)[]) =>
-    texts.some((t) => [...(t ?? '').matchAll(/\*\*(.+?)\*\*/g)].some((m) => sameKey(m[1] ?? '', key)));
-  const short = (lesson as { short?: string[] }).short ?? [];
-  const lessonWindow = windowOf(lesson.open);
-  if (lessonWindow && !names(lessonWindow.key, short)) {
-    add(
-      'error',
-      'first-visit',
-      'short version',
-      `the key under the short version opens ${lessonWindow.host}, which first shows a stranger a window about cookies: a line of the short version names the key to press there, in bold: **${lessonWindow.key}** (meta.cookieWindows) (docs/LESSONS.md#doing-it-on-the-same-device)`,
-    );
-  }
-  for (const [i, step] of lesson.steps.entries()) {
-    const found = windowOf(step.open);
-    if (!found || names(found.key, [step.text, step.warning])) continue;
-    add(
-      'error',
-      'first-visit',
-      `step ${i + 1}`,
-      `the key opens ${found.host}, which first shows a stranger a window about cookies over the page this step talks about: name the key to press there, in bold, in the step's text (in sight, not only in the folded tip): **${found.key}** (meta.cookieWindows) (docs/LESSONS.md#doing-it-on-the-same-device)`,
-    );
   }
 }
 

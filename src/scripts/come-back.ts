@@ -20,7 +20,8 @@ const AFTER_CARD = [
   '.player-media button',
   '.player-media input',
   '.player-body a[href]',
-  '[data-did-it] input',
+  '.player-say a[href]',
+  '.player-say button',
   '.player-nav [rel="next"]',
 ].join(', ');
 

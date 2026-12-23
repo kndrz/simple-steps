@@ -27,10 +27,9 @@ import { localeHref } from '../lib/urls';
 interface Props {
   lesson: LocalizedLesson;
   questions: Question[];
-  next: LocalizedLesson | null;
   lang: string;
 }
-const { lesson, questions, next, lang } = Astro.props;
+const { lesson, questions, lang } = Astro.props;
 const t = makeT(lang);
 const labelLang = lesson.fallback ? lang : undefined;
 const f = (s: string) => fill(s, lesson.lang, lesson.source);
@@ -87,15 +86,8 @@ const wayBack = lookBack
         ))
       }
     </ol>
-    {
-      next ? (
-        <a class="button button-giant" href={localeHref(lang, 'lessons', next.slug)}>
-          {t('player.nextLesson', { title: fill(next.data.title, next.lang, next.source) })}
-        </a>
-      ) : (
-        <p>{t('player.lastLesson')}</p>
-      )
-    }
+    {/* The test stands between the last step and the end page: one key on, on the learner's device (`#from=lesson&device=`). */}
+    <a class="button button-giant" href={localeHref(lang, 'lessons', lesson.slug, 'done')} data-check-finish>{t('check.finish')}</a>
     <ul class="link-list">
       {
         wayBack.map((w) => (
@@ -104,7 +96,6 @@ const wayBack = lookBack
           </li>
         ))
       }
-      <li><a href={localeHref(lang, 'lessons', lesson.slug, 'done')}>{t('check.back')}</a></li>
       <li><a href={localeHref(lang, 'lessons')}>{t('player.backToLessons')}</a></li>
     </ul>
   </div>
@@ -127,11 +118,17 @@ const wayBack = lookBack
   initZoom();
   // Opened from the quick look back: the way back to the page it was offered on (only the names
   // above), and the look back counts now that its questions are here.
-  const from = new URLSearchParams(location.hash.slice(1)).get('from');
+  const params = new URLSearchParams(location.hash.slice(1));
+  const from = params.get('from');
+  const device = params.get('device');
+  const finish = document.querySelector<HTMLAnchorElement>('[data-check-finish]');
+  if (finish && device && /^[a-z]+$/.test(device)) finish.href = finish.href.replace(/done\/$/, `${device}/done/`);
   let fromLookBack = false;
   for (const li of document.querySelectorAll<HTMLElement>('[data-look-back-way]')) {
     li.hidden = li.dataset.lookBackWay !== from;
     fromLookBack ||= !li.hidden;
   }
+  // From the quick look back the lesson was finished long ago: only the way back.
+  if (finish) finish.hidden = fromLookBack;
   if (fromLookBack) noteLookBack(document.querySelector('script[data-look-back-lessons]')?.textContent ?? undefined);
 </script>

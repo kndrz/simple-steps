@@ -18,7 +18,7 @@
 import ExternalLink from '@lucide/astro/icons/external-link';
 import WayBack from './WayBack.astro';
 import { addressPieces } from '../lib/address-breaks';
-import { makeT } from '../lib/i18n';
+import { cookieWindow, makeT } from '../lib/i18n';
 import { type BackFamily, type OpenLink, openLabel } from '../lib/open-link';
 
 interface Props {
@@ -32,11 +32,18 @@ interface Props {
   usual?: BackFamily;
   /** The amber key, the next thing to press (a step), or a plain one (the short version). */
   first?: boolean;
+  /** The words shown with the key: when they name the key of the site's cookie window themselves, the line about it stays out. */
+  said?: string;
+  /** "2" when a Copy key stands before it on the step: the order to press them in. */
+  order?: number;
   /** On a Try it step: plain until the practice is finished, then amber (src/scripts/try-it.ts). */
   afterPractice?: boolean;
 }
-const { open, lang, labelLang, family, usual, first = false, afterPractice = false } = Astro.props;
+const { open, lang, labelLang, family, usual, first = false, afterPractice = false, said = '', order } = Astro.props;
 const t = makeT(lang);
+/** The window about cookies this site shows a stranger first (locales/<lang>.json › meta.cookieWindows): which key to press there, said once, here, so no lesson has to. */
+const cookies = cookieWindow(lang, open.url);
+const cookieKey = cookies && !said.toLocaleLowerCase().includes(`**${cookies.key.toLocaleLowerCase()}**`) ? cookies.key : undefined;
 /**
  * The key's words, the address in pieces that may end a line after a dot or a slash (look round 4:
  * with the text twice as big on a small phone "chatgpt.co" and "m" stood on two lines).
@@ -54,8 +61,9 @@ const pieces = addressPieces(open.address);
     data-open
     data-after-practice={afterPractice ? '' : undefined}
   >
-    <span>{rest.length ? [lead, pieces.map((piece, i) => (i ? [<wbr />, piece] : piece)), rest.join(open.address)] : lead}</span>
+    {order && <span>{order}.</span>}<span>{rest.length ? [lead, pieces.map((piece, i) => (i ? [<wbr />, piece] : piece)), rest.join(open.address)] : lead}</span>
     <ExternalLink class="icon" />
   </a>
+  {cookieKey && <p class="open-cookies">{t('open.cookies')} <strong>{cookieKey}</strong>.</p>}
   <WayBack kind="tab" lang={lang} family={family} usual={usual} lead={first ? undefined : t('open.opens')} id="open-back" class="open-back" />
 </div>

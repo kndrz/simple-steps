@@ -126,7 +126,7 @@ function firstLineBottom(text: Element): number | null {
 
 export function initFit() {
   const nav = document.querySelector<HTMLElement>('.player-nav');
-  const text = document.querySelector<HTMLElement>('.player-body .step-text');
+  const text = document.querySelector<HTMLElement>('.step-text');
   const media = document.querySelector<HTMLElement>('[data-fit-media]');
   // The Open key or the one way back under the title: read first, before the text (see above).
   const openKey = document.querySelector('.player-head :is([data-open], [data-way-back])');
@@ -136,7 +136,7 @@ export function initFit() {
   // 3): the way back may wait under the keys while the Open key stays in sight.
   const blocks = [
     ...document.querySelectorAll<HTMLElement>(
-      '.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), .player-body > :not(.step-text), .player-try [data-try]:not([hidden]) > :not(template, script)',
+      '.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), :is(.player-say, .player-body) > :not(.step-text), .player-try [data-try]:not([hidden]) > :not(template, script)',
     ),
   ];
 

@@ -46,7 +46,7 @@
     "noAds": "Free. No ads, no tracking.",
     "topics": "What you can learn here",
     "continue": "Continue where you stopped",
-    "continueHint": "{title}. You stopped at step\u00a0{n} of\u00a0{total}.",
+    "continueHint": "{title}. You stopped at step {n} of {total}.",
     "nextLesson": "Start the next lesson",
     "moreSoon": "More step-by-step lessons are being written. The short versions are ready now.",
     "greeting": "Hello, {name}",
@@ -68,8 +68,8 @@
     "title": "Lessons",
     "intro": "Pick what you need. Every lesson starts with a short version: the main points in half a minute. The steps come after, if you want them.",
     "groups": "Groups of lessons",
-    "minutes": "About {n}\u00a0min.",
-    "steps": "Steps:\u00a0{n}",
+    "minutes": "About {n} min.",
+    "steps": "Steps: {n}",
     "short": "Short version",
     "shortHint": "The main points in half a minute.",
     "stepByStep": "Show me step by step",
@@ -78,7 +78,7 @@
     "draftNote": "The step-by-step version with pictures is still being written. The short version above has the main points.",
     "offNote": "This website has not switched this on, so there are no steps to follow here.",
     "start": "Start the lesson",
-    "continue": "Continue from step\u00a0{n}",
+    "continue": "Continue from step {n}",
     "done": "Done",
     "notTranslated": "This text is not translated yet. It is shown in another language.",
     "unverified": "Not yet checked on a real screen: a button on yours may have a different name.",
@@ -97,7 +97,7 @@
   "levels": {
     "title": "Lessons by level",
     "intro": "From the very first step to working with AI. Nothing is locked: start wherever suits you.",
-    "lessons": "Lessons:\u00a0{n}",
+    "lessons": "Lessons: {n}",
     "lessonsHere": "Lessons of this level",
     "before": "Level before: {level}",
     "after": "Next level: {level}",
@@ -107,7 +107,7 @@
   "where": {
     "title": "Where do I start?",
     "intro": "A few yes-or-no questions. Nothing is saved or sent.",
-    "count": "Question\u00a0{n} of\u00a0{total}",
+    "count": "Question {n} of {total}",
     "yes": "Yes",
     "no": "No, or not sure",
     "yesNext": "On to the next question",
@@ -116,11 +116,26 @@
     "skip": "Skip the questions: see all levels"
   },
   "platforms": {
-    "android": { "name": "Android", "long": "Android phone or tablet" },
-    "iphone": { "name": "iPhone", "long": "iPhone or iPad" },
-    "windows": { "name": "Windows", "long": "Windows computer" },
-    "mac": { "name": "Mac", "long": "Mac" },
-    "chromebook": { "name": "Chromebook", "long": "Chromebook" }
+    "android": {
+      "name": "Android",
+      "long": "Android phone or tablet"
+    },
+    "iphone": {
+      "name": "iPhone",
+      "long": "iPhone or iPad"
+    },
+    "windows": {
+      "name": "Windows",
+      "long": "Windows computer"
+    },
+    "mac": {
+      "name": "Mac",
+      "long": "Mac"
+    },
+    "chromebook": {
+      "name": "Chromebook",
+      "long": "Chromebook"
+    }
   },
   "devices": {
     "title": "Which device do you have?",
@@ -131,7 +146,7 @@
   },
   "player": {
     "tabTitle": "{site} · {n}/{total} {lesson}",
-    "stepOf": "Step\u00a0{n} of\u00a0{total}",
+    "stepOf": "Step {n} of {total}",
     "back": "Back",
     "next": "Next",
     "finish": "Finish",
@@ -170,7 +185,8 @@
       "tabs": "tabs",
       "app": "another app",
       "tip": "tip"
-    }
+    },
+    "toTest": "Check yourself"
   },
   "comeBack": {
     "title": "Doing it on this phone or computer?",
@@ -181,7 +197,8 @@
   "open": {
     "newTab": "(opens in a new tab)",
     "button": "Open {address}",
-    "opens": "It opens in a new tab."
+    "opens": "It opens in a new tab.",
+    "cookies": "A window about cookies? Press"
   },
   "wayBack": {
     "tab": {
@@ -266,15 +283,20 @@
   },
   "help": {
     "open": "Stuck?",
-    "title": "Stuck? It happens to everyone.",
-    "text": "Nothing here can break. Send this step to someone who can help, or print the whole lesson.",
+    "title": "Stuck? Ask AI",
     "share": "Send this step to someone",
     "shareHint": "A friend, a colleague or a family member gets a link and sees the same step as you.",
     "shareText": "Can you help me with this step?",
     "copied": "The link is copied. Paste it into a message to someone who can help.",
     "print": "Print this lesson",
     "printHint": "All the steps on paper, to keep next to you.",
-    "close": "Back to the step"
+    "close": "Back to the step",
+    "shot": "Take a picture of the screen where you got stuck (a screenshot).",
+    "shotHow": "How do I take a screenshot?",
+    "ask": "Copy this question.",
+    "openAi": "Open {name}. Paste the question, add the picture and send.",
+    "askText": "I am following a lesson, “{lesson}”, step “{step}”. The picture shows my screen. I do not know what to do next. Tell me one step at a time, in plain words.",
+    "person": "Or ask a person"
   },
   "explain": {
     "open": "Explain it simply",
@@ -309,8 +331,8 @@
       "ticked": "Ticked",
       "unticked": "Not ticked"
     },
-    "taskOf": "Task\u00a0{n} of\u00a0{total}",
-    "onceMore": "Once more:\u00a0{n} of\u00a0{total}",
+    "taskOf": "Task {n} of {total}",
+    "onceMore": "Once more: {n} of {total}",
     "comesBack": "This task comes back once, so it sticks.",
     "comesBackOther": "This task comes back once, with another example.",
     "typeHere": "Type here",
@@ -328,12 +350,12 @@
   "check": {
     "title": "Check yourself",
     "open": "Check yourself",
-    "count": "Questions:\u00a0{n}",
+    "count": "Questions: {n}",
     "intro": "A few questions about this lesson. Press an answer to see if it is right. Nothing is counted or saved.",
-    "questionOf": "Question\u00a0{n} of\u00a0{total}",
+    "questionOf": "Question {n} of {total}",
     "right": "Right.",
     "wrong": "Not this one.",
-    "back": "Back to the end of the lesson"
+    "finish": "Finish the lesson"
   },
   "practicePage": {
     "title": "Practise",
@@ -433,10 +455,10 @@
   "progress": {
     "title": "My progress",
     "intro": "Here you see how far you are. You can print it or take it to another device.",
-    "summary": "Lessons finished: {done} of\u00a0{total}.",
-    "stepsSeen": "Steps seen: {n} of\u00a0{total}",
+    "summary": "Lessons finished: {done} of {total}.",
+    "stepsSeen": "Steps seen: {n} of {total}",
     "started": "Started",
-    "ticked": "Tasks done: {n} of\u00a0{total}",
+    "ticked": "Tasks done: {n} of {total}",
     "reachedEnd": "Reached the end",
     "notStarted": "Not started yet",
     "done": "Finished",
@@ -551,5 +573,16 @@
     "notFound": "We could not find these words. Please check them on your card.",
     "noWords": "This website has no word codes. Use the square code on your card with a phone camera.",
     "toLessons": "Go to the lessons"
+  },
+  "prompt": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "say": "Copied.",
+    "failed": "Could not copy. Select the text and copy it yourself."
+  },
+  "example": {
+    "title": "Example",
+    "me": "You:",
+    "ai": "AI:"
   }
 }

@@ -1,0 +1,51 @@
+---
+/**
+ * A worked example (`example:` on a step): a message somebody received, what they asked an AI app
+ * and what it answered. Words in the page, drawn as a chat; nothing in it can be pressed, so it
+ * has no key's outline (docs/DESIGN.md, "Keys").
+ */
+import MessageSquare from '@lucide/astro/icons/message-square';
+import Sparkles from '@lucide/astro/icons/sparkles';
+import { renderInline, renderMarkdown } from '../lib/content';
+import { makeT } from '../lib/i18n';
+import type { Example } from '../lib/schema';
+
+interface Props {
+  example: Example;
+  /** The language the lesson's words are in. */
+  contentLang: string;
+  source: string;
+  lang: string;
+}
+const { example, contentLang, source, lang } = Astro.props;
+const t = makeT(lang);
+---
+<figure class="example" lang={contentLang}>
+  <figcaption class="example-label" lang={lang}>{t('example.title')}</figcaption>
+  {
+    example.got && (
+      <div class="example-got">
+        <p class="example-from"><MessageSquare class="icon" />{example.got.from}</p>
+        <p set:html={renderInline(example.got.text, contentLang, source)} />
+      </div>
+    )
+  }
+  <div class="example-chat">
+    <p class="example-from"><Sparkles class="icon" />{example.app}</p>
+    {
+      example.turns.map((turn) =>
+        'me' in turn ? (
+          <div class="example-me">
+            <span class="visually-hidden" lang={lang}>{t('example.me')}</span>
+            <Fragment set:html={renderMarkdown(turn.me, contentLang, source)} />
+          </div>
+        ) : (
+          <div class="example-ai">
+            <span class="visually-hidden" lang={lang}>{t('example.ai')}</span>
+            <Fragment set:html={renderMarkdown(turn.ai, contentLang, source)} />
+          </div>
+        ),
+      )
+    }
+  </div>
+</figure>

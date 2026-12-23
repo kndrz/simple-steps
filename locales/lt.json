@@ -46,7 +46,7 @@
     "noAds": "Nemokamai. Be reklamų ir sekimo.",
     "topics": "Ko čia išmoksite",
     "continue": "Tęsti nuo ten, kur sustojote",
-    "continueHint": "{title}. Sustojote ties {n}\u00a0žingsniu iš\u00a0{total}.",
+    "continueHint": "{title}. Sustojote ties {n} žingsniu iš {total}.",
     "nextLesson": "Pradėti kitą pamoką",
     "moreSoon": "Daugiau pamokų su žingsniais dar rašoma. Trumposios versijos jau paruoštos.",
     "greeting": "Sveiki, {name}",
@@ -68,8 +68,8 @@
     "title": "Pamokos",
     "intro": "Rinkitės, ko jums reikia. Kiekviena pamoka prasideda trumpąja versija – svarbiausia per pusę minutės. Žingsniai – po jos, jei norėsite.",
     "groups": "Pamokų grupės",
-    "minutes": "Apie {n}\u00a0min.",
-    "steps": "Žingsnių:\u00a0{n}",
+    "minutes": "Apie {n} min.",
+    "steps": "Žingsnių: {n}",
     "short": "Trumpoji versija",
     "shortHint": "Svarbiausia – per pusę minutės.",
     "stepByStep": "Parodyti žingsnis po žingsnio",
@@ -78,7 +78,7 @@
     "draftNote": "Pamoka su žingsniais ir paveikslėliais dar rašoma. Svarbiausia jau pasakyta trumpojoje versijoje aukščiau.",
     "offNote": "Šioje svetainėje tai neįjungta, todėl žingsnių čia nėra.",
     "start": "Pradėti pamoką",
-    "continue": "Tęsti nuo {n}\u00a0žingsnio",
+    "continue": "Tęsti nuo {n} žingsnio",
     "done": "Baigta",
     "notTranslated": "Šis tekstas dar neišverstas. Jis rodomas kita kalba.",
     "unverified": "Dar nepatikrinta tikrame ekrane: mygtukas jūsų ekrane gali vadintis kitaip.",
@@ -97,7 +97,7 @@
   "levels": {
     "title": "Pamokos pagal lygį",
     "intro": "Nuo paties pirmo žingsnio iki darbo su DI. Niekas neužrakinta – pradėkite ten, kur jums tinka.",
-    "lessons": "Pamokų:\u00a0{n}",
+    "lessons": "Pamokų: {n}",
     "lessonsHere": "Šio lygio pamokos",
     "before": "Ankstesnis lygis: {level}",
     "after": "Kitas lygis: {level}",
@@ -107,7 +107,7 @@
   "where": {
     "title": "Nuo ko pradėti?",
     "intro": "Keli klausimai, į kuriuos atsakoma „taip“ arba „ne“. Niekas neišsaugoma ir niekur nesiunčiama.",
-    "count": "{n}\u00a0klausimas iš\u00a0{total}",
+    "count": "{n} klausimas iš {total}",
     "yes": "Taip",
     "no": "Ne arba nežinau",
     "yesNext": "Toliau – kitas klausimas",
@@ -116,11 +116,26 @@
     "skip": "Praleisti klausimus: visi lygiai"
   },
   "platforms": {
-    "android": { "name": "„Android“", "long": "„Android“ telefonas ar planšetė" },
-    "iphone": { "name": "„iPhone“", "long": "„iPhone“ arba „iPad“" },
-    "windows": { "name": "„Windows“", "long": "„Windows“ kompiuteris" },
-    "mac": { "name": "„Mac“", "long": "„Mac“ kompiuteris" },
-    "chromebook": { "name": "„Chromebook“", "long": "„Chromebook“ kompiuteris" }
+    "android": {
+      "name": "„Android“",
+      "long": "„Android“ telefonas ar planšetė"
+    },
+    "iphone": {
+      "name": "„iPhone“",
+      "long": "„iPhone“ arba „iPad“"
+    },
+    "windows": {
+      "name": "„Windows“",
+      "long": "„Windows“ kompiuteris"
+    },
+    "mac": {
+      "name": "„Mac“",
+      "long": "„Mac“ kompiuteris"
+    },
+    "chromebook": {
+      "name": "„Chromebook“",
+      "long": "„Chromebook“ kompiuteris"
+    }
   },
   "devices": {
     "title": "Kokį įrenginį turite?",
@@ -131,7 +146,7 @@
   },
   "player": {
     "tabTitle": "{site} · {n}/{total} {lesson}",
-    "stepOf": "Žingsnis\u00a0{n} iš\u00a0{total}",
+    "stepOf": "Žingsnis {n} iš {total}",
     "back": "Atgal",
     "next": "Toliau",
     "finish": "Baigti",
@@ -170,7 +185,8 @@
       "tabs": "skirtukai",
       "app": "kita programėlė",
       "tip": "patarimas"
-    }
+    },
+    "toTest": "Pasitikrinkite"
   },
   "comeBack": {
     "title": "Darote tai šiame telefone ar kompiuteryje?",
@@ -181,7 +197,8 @@
   "open": {
     "newTab": "(atsivers naujame skirtuke)",
     "button": "Atidaryti {address}",
-    "opens": "Atsivers naujame skirtuke."
+    "opens": "Atsivers naujame skirtuke.",
+    "cookies": "Langas apie slapukus? Paspauskite"
   },
   "wayBack": {
     "tab": {
@@ -266,15 +283,20 @@
   },
   "help": {
     "open": "Įstrigote?",
-    "title": "Įstrigote? Pasitaiko visiems.",
-    "text": "Čia nieko nesugadinsite. Nusiųskite šį žingsnį žmogui, kuris gali padėti, arba atsispausdinkite visą pamoką.",
+    "title": "Įstrigote? Paklauskite DI",
     "share": "Nusiųsti šį žingsnį kam nors",
     "shareHint": "Draugas, kolega ar šeimos narys gaus nuorodą ir matys tą patį žingsnį kaip ir jūs.",
     "shareText": "Ar galite man padėti atlikti šį žingsnį?",
     "copied": "Nuoroda nukopijuota. Įklijuokite ją į žinutę žmogui, kuris gali padėti.",
     "print": "Atsispausdinti šią pamoką",
     "printHint": "Visi žingsniai popieriuje – pasidėkite šalia savęs.",
-    "close": "Grįžti prie žingsnio"
+    "close": "Grįžti prie žingsnio",
+    "shot": "Padarykite ekrano, kuriame įstrigote, nuotrauką.",
+    "shotHow": "Kaip padaryti ekrano nuotrauką?",
+    "ask": "Nukopijuokite šį klausimą.",
+    "openAi": "Atidarykite „{name}“. Įklijuokite klausimą, pridėkite nuotrauką ir išsiųskite.",
+    "askText": "Mokausi iš pamokos „{lesson}“, žingsnis „{step}“. Nuotraukoje – mano ekranas. Nesuprantu, ką daryti toliau. Sakyk po vieną žingsnį, paprastais žodžiais.",
+    "person": "Arba paprašykite žmogaus"
   },
   "explain": {
     "open": "Paaiškinti paprastai",
@@ -309,8 +331,8 @@
       "ticked": "Pažymėta",
       "unticked": "Nepažymėta"
     },
-    "taskOf": "Užduotis\u00a0{n} iš\u00a0{total}",
-    "onceMore": "Dar kartą:\u00a0{n} iš\u00a0{total}",
+    "taskOf": "Užduotis {n} iš {total}",
+    "onceMore": "Dar kartą: {n} iš {total}",
     "comesBack": "Ši užduotis grįžta vieną kartą, kad įsimintų.",
     "comesBackOther": "Ši užduotis grįžta vieną kartą, su kitu pavyzdžiu.",
     "typeHere": "Rašykite čia",
@@ -328,12 +350,12 @@
   "check": {
     "title": "Pasitikrinkite",
     "open": "Pasitikrinkite",
-    "count": "Klausimų:\u00a0{n}",
+    "count": "Klausimų: {n}",
     "intro": "Keli klausimai apie šią pamoką. Paspauskite atsakymą ir pamatysite, ar jis teisingas. Niekas neskaičiuojama ir neišsaugoma.",
-    "questionOf": "Klausimas\u00a0{n} iš\u00a0{total}",
+    "questionOf": "Klausimas {n} iš {total}",
     "right": "Teisingai.",
     "wrong": "Ne šis.",
-    "back": "Grįžti į pamokos pabaigą"
+    "finish": "Baigti pamoką"
   },
   "practicePage": {
     "title": "Praktika",
@@ -433,10 +455,10 @@
   "progress": {
     "title": "Mano pažanga",
     "intro": "Čia matote, kiek jau išmokote. Galite tai atsispausdinti arba tęsti kitame įrenginyje.",
-    "summary": "Baigta pamokų: {done} iš\u00a0{total}.",
-    "stepsSeen": "Peržiūrėta žingsnių: {n} iš\u00a0{total}",
+    "summary": "Baigta pamokų: {done} iš {total}.",
+    "stepsSeen": "Peržiūrėta žingsnių: {n} iš {total}",
     "started": "Pradėta",
-    "ticked": "Atlikta užduočių: {n} iš\u00a0{total}",
+    "ticked": "Atlikta užduočių: {n} iš {total}",
     "reachedEnd": "Pasiekta pabaiga",
     "notStarted": "Dar nepradėta",
     "done": "Baigta",
@@ -551,5 +573,16 @@
     "notFound": "Šių žodžių neradome. Patikrinkite juos kortelėje.",
     "noWords": "Ši svetainė neturi žodžių kodų. Naudokite kvadratinį kodą kortelėje su telefono kamera.",
     "toLessons": "Eiti į pamokas"
+  },
+  "prompt": {
+    "copy": "Kopijuoti",
+    "copied": "Nukopijuota",
+    "say": "Nukopijuota.",
+    "failed": "Nukopijuoti nepavyko. Pažymėkite tekstą ir nukopijuokite patys."
+  },
+  "example": {
+    "title": "Pavyzdys",
+    "me": "Jūs:",
+    "ai": "DI:"
   }
 }
