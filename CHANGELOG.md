@@ -14,6 +14,19 @@ forks should read **Changed** and **Removed** before pulling).
   the email; where it is not clear, the step gives the question to ask AI. New skill `buy-ticket`,
   five wordless drawings in `media/shared/tickets/`. Forks: translate the lesson and the skill's
   name in `skills.yaml`, and name your country's cinema websites in the tip of step 4.
+- **Lesson 29: log in to your bank and confirm on your phone.** The first lesson of the topic
+  Services and paperwork: the app on the phone has two codes, one logs in and one confirms a payment
+  or signs; start the login yourself, read who asks and compare the control code, and cancel a
+  request you did not start. A practice on the settings look-alike comes first (type, or cancel?).
+  New skill `confirm-on-phone`, five wordless drawings in `media/shared/services/`. Forks: translate
+  the lesson and the skill's name, and rewrite its `country:` places for your country's app (its
+  name, the names of its codes, the word on the key that cancels), read from the app maker's pages.
+- **Lesson 30: a known face in an ad promises easy money.** Three signs (a known face, a big sure
+  profit, "leave your number"), a video or a voice can be made by AI, the one move (leave no number,
+  close it), how to check, and what to do after paying: call the bank. It links to lesson 4 for fake
+  messages and calls. New skill `spot-fake-ad`, two wordless drawings
+  (`media/shared/safety/fake-*.svg`). Forks: translate the lesson and the skill's name, and name
+  your national financial supervisor's list of warnings in the tip of step 4.
 - **Try it on lessons 10 and 12: copy the message first.** Both start by copying a message on
   the phone, which the messages look-alike already draws (lesson 25), so they no longer wait for a
   mock AI chat. Lesson 10 (reply to a client), step 1: hold a finger on the client's message, then
@@ -1143,6 +1156,10 @@ forks should read **Changed** and **Removed** before pulling).
   migration `1766600000_twin_ticks` does the same for saved ticks. A unit test asks for such a row
   whenever a task gets another device's version after it. Forks that kept their own lessons 9-11,
   23 or 25 delete those rows (and the migration's lines) before their first deploy.
+- **Try it on the smallest phones: a cut practice screen no longer starts inside the row of a key.**
+  A phone too short for the whole drawn screen shows it from the part to press, with a dashed
+  line where it starts. When that part was a key of a settings list (`key: true`), the line ran
+  2px inside the key's own row. It now stops at the top of that row.
 - **`lessons:check` counts a how-to's steps as a learner walks them.** A lesson with steps per
   device (`only:`) was told "more than 8 do steps: make it two lessons" for the steps of all its
   devices together. The recipe hints now count the device with the most steps.

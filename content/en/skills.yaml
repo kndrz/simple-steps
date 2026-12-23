@@ -10,6 +10,8 @@ names:
   login-code: Log in with a code sent to your email
   strong-password: Make a password that is hard to guess
   spot-scam: Spot a scam
+  spot-fake-ad: Spot an ad where a known face promises easy money
+  confirm-on-phone: Log in and confirm with the app on your phone
   copy-paste: Copy a text and paste it somewhere else
   ask-ai: Ask AI a question
   ai-limits: Know where AI gets things wrong

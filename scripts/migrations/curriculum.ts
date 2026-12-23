@@ -121,6 +121,8 @@ export const UPSTREAM: Record<string, Tags> = {
     uses: ['ask-ai'],
     platforms: ['android', 'iphone', 'windows', 'mac'],
   },
+  '29-confirm-on-phone': { level: 'everyday', group: 'services', teaches: ['confirm-on-phone'] },
+  '30-fake-ads': { level: 'everyday', group: 'safe', teaches: ['spot-fake-ad'], uses: ['spot-scam'] },
 };
 
 /** The old three levels → the new four (a fork's own lessons). */
