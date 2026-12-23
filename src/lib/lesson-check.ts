@@ -19,7 +19,7 @@ import {
   stepForWay,
 } from './open-link.ts';
 import { aboutOtherApps, checkPicture, verdictMarks } from './picture-checks.ts';
-import { type Practice, type Task, traps, variantTry } from './practice.ts';
+import { type Practice, type Task, taskStates, traps, variantTry } from './practice.ts';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
 
 export type Level = 'error' | 'warning';
@@ -2032,29 +2032,60 @@ function checkPracticeLabels(t: NonNullable<Practice['try']>, lesson: Lesson, ad
     }
     before = found;
   }
-  checkSkippedPresses(t, { said, names, go }, add);
+  const step = steps[t.step - 1]!;
+  const marked = [...(step.image?.marked ?? []), ...(step.video?.marked ?? [])];
+  checkSkippedPresses(t, { said, names, go, marked }, add);
 }
 
 /**
- * The practice skips no press its step names. Two ways a press goes missing while the order still
+ * The practice skips no press its step names. Ways a press goes missing while the order still
  * holds: the screen starts on a page the step's own sentence presses its way into (lesson 19 began
  * on the menu behind your name, the step says "Press your name, then **Settings**"; "Open the
- * settings and press **Display**" opens that page, meta.goWords), or a row the
- * step names in bold between two presses is on the screen, but no task presses it.
+ * settings and press **Display**" opens that page, meta.goWords); a row the step names in bold
+ * between two presses is on the screen, but no task presses it; a part the step's picture marks
+ * (`marked:`) is on the screen, but no task presses it (the first or the last press, which no
+ * press after or before it gives away); a page of the screen no task and not the end shows (the
+ * press that leads there is gone, the page with it).
  */
 function checkSkippedPresses(
   t: NonNullable<Practice['try']>,
-  { said, names, go }: { said: string; names: Map<string, string>; go: string[] },
+  { said, names, go, marked }: { said: string; names: Map<string, string>; go: string[]; marked: string[] },
   add: Add,
 ) {
+  const pressedIds = new Set(t.tasks.flatMap((task) => (task.do === 'tap' ? [task.target].flat() : [])));
+  const pressedNames = new Set([...pressedIds].map((id) => names.get(id)?.toLowerCase()).filter(Boolean));
+  // The step's picture marks what the learner presses there: a marked part the screen has is pressed.
+  const rings = new Set(marked.map((m) => m.toLowerCase()));
+  const unpressed = new Set<string>();
+  for (const name of new Set(names.values())) {
+    if (pressedNames.has(name.toLowerCase()) || !rings.has(name.toLowerCase())) continue;
+    unpressed.add(name.toLowerCase());
+    add(
+      'error',
+      'practice',
+      'practice › try',
+      `step ${t.step}'s picture marks **${name}**, and the practice's screen has it, but no task presses it: the practice does every press of its step (docs/LESSONS.md#try-it-and-check-yourself)`,
+    );
+  }
+  // Every page of a screen of pages is on view for a task or at the end.
+  if (t.screen === 'settings' || t.screen === 'browser') {
+    const shown = new Set([...taskStates(t), t.done.show]);
+    for (const page of t.words.pages) {
+      if (shown.has(page.id)) continue;
+      add(
+        'error',
+        'practice',
+        `practice › try › words › ${page.id}`,
+        `no task and not the end shows the page "${page.title ?? page.id}": the press that leads there is missing, or the page is not needed (docs/LESSONS.md#try-it-and-check-yourself)`,
+      );
+    }
+  }
   /** Where `name` first stands in the step's text as whole words, or -1. */
   const at = (name: string) => {
     if (!/\p{L}/u.test(name)) return -1;
     const m = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(name.toLowerCase())}(?![\\p{L}\\p{N}])`, 'u').exec(said);
     return m ? m.index : -1;
   };
-  const pressedIds = new Set(t.tasks.flatMap((task) => (task.do === 'tap' ? [task.target].flat() : [])));
-  const pressedNames = new Set([...pressedIds].map((id) => names.get(id)?.toLowerCase()).filter(Boolean));
   const spots = [...pressedIds]
     .map((id) => names.get(id))
     .filter((name): name is string => Boolean(name))
@@ -2082,7 +2113,7 @@ function checkSkippedPresses(
   // A row on the screen the step names in bold between two presses, not pressed (a word of its prose,
   // "No account?", is no press).
   for (const name of new Set(names.values())) {
-    if (pressedNames.has(name.toLowerCase())) continue;
+    if (pressedNames.has(name.toLowerCase()) || unpressed.has(name.toLowerCase())) continue;
     const p = said.indexOf(`**${name.toLowerCase()}**`);
     if (p <= first.at || p >= last.at) continue;
     const next = spots.find((x) => x.at > p);

@@ -760,10 +760,31 @@ describe('lesson checks of practice.yaml', () => {
     };
     const fromMenu = [menu, { id: 'profile', title: 'Your name', rows: [settings] }, settingsPage, privacyPage];
     expect(errors(pressing(fromMenu, 'name', 'settings', 'privacy', 'improve'))).toEqual([]);
-    // A row the step presses in between, on the screen but never pressed: **Privacy** is skipped.
+    // A row the step presses in between, on the screen but never pressed: **Privacy** is skipped,
+    // and the page it is on with it.
     expect(errors(pressing(fromMenu, 'name', 'settings', 'improve'))).toMatchObject([
+      { where: 'practice › try › words › settings-page', message: expect.stringMatching(/shows the page "Settings"/) },
       { where: 'practice › try', message: expect.stringMatching(/presses \*\*Privacy\*\* before \*\*Help improve\*\*/) },
     ]);
+    // The first or the last press gone, the others still in order: no press before or after it gives
+    // it away. The first: the page it left is never on view.
+    expect(errors(pressing(fromMenu, 'settings', 'privacy', 'improve'))).toMatchObject([
+      { where: 'practice › try › words › menu', message: expect.stringMatching(/shows the page "Menu"/) },
+    ]);
+    // The last, a switch on a page that stays on view: the step's picture marks it (lesson 17 without
+    // **Turn off**, lesson 19 without its second switch).
+    const twoSwitches = { ...privacyPage, rows: [...privacyPage.rows, { id: 'location', name: 'Share location', switch: true }] };
+    const withLocation = [menu, { id: 'profile', title: 'Your name', rows: [settings] }, settingsPage, twoSwitches];
+    step.steps[0] = {
+      ...step.steps[0]!,
+      text: 'Press your name, then **Settings** and **Privacy**. Switch off **Help improve** and **Share location**.',
+      image: { src: 'media/shared/x.svg', alt: 'A menu.', marked: ['Settings', 'Privacy', 'Help improve', 'Share location'] },
+    };
+    expect(errors(pressing(withLocation, 'name', 'settings', 'privacy', 'improve', 'location'))).toEqual([]);
+    expect(errors(pressing(withLocation, 'name', 'settings', 'privacy', 'improve'))).toMatchObject([
+      { where: 'practice › try', message: expect.stringMatching(/picture marks \*\*Share location\*\*.*no task presses it/) },
+    ]);
+    step.steps[0] = { ...step.steps[0]!, image: undefined };
     // A row's name as a plain word of the step's text is no press ("Need help?").
     step.steps[0] = {
       ...step.steps[0]!,
