@@ -8,7 +8,8 @@
 import { describe, expect, it } from 'vitest';
 import { contentLangs, lessonIds, readLesson } from '../../scripts/lib/lessons';
 import { LocalProgressStore } from '../../src/lib/progress/local';
-import { applyMoves, moveLesson, STEP_MOVES } from '../../src/lib/progress/moves';
+import { applyMoves, moveLesson, STEP_MOVES, type StepMove } from '../../src/lib/progress/moves';
+import { lessonView } from '../../src/lib/progress/state';
 import type { KeyValueStorage, LessonProgress, ProgressData } from '../../src/lib/progress/types';
 
 class MemoryStorage implements KeyValueStorage {
@@ -58,9 +59,10 @@ describe('step moves on a device saved before them', () => {
   it('move seen and ticked steps along with their steps; a removed step takes its tick along', () => {
     const storage = oldDevice({ a: oldLessons() });
     const lessons = new LocalProgressStore('site', storage).get().lessons;
-    // Lessons 6 and 11 lose step 1: the later steps move one down.
+    // Lessons 6 and 11 lose step 1: the later steps move one down. Lesson 11's step 1 later gets a
+    // computer's version (2), which gets its tick too.
     expect(lessons['06-letter-photo']).toMatchObject({ seenSteps: [1, 2], doneSteps: [1] });
-    expect(lessons['11-explain-document']).toMatchObject({ seenSteps: [1], doneSteps: [1] });
+    expect(lessons['11-explain-document']).toMatchObject({ seenSteps: [1, 2], doneSteps: [1, 2] });
     // Lessons 10 and 12 got a step and lost it again: back on the numbers the device had.
     expect(lessons['10-client-reply']).toMatchObject({ seenSteps: [1, 2, 3, 4], doneSteps: [1, 2, 3] });
     expect(lessons['12-scam-check']).toMatchObject({ seenSteps: [1, 2, 3, 4], doneSteps: [3, 4] });
@@ -96,27 +98,61 @@ describe('step moves on a device saved before them', () => {
           '22-find-a-recipe': lesson([1, 5, 6, 7], [1, 7]),
         },
       },
-      STEP_MOVES.filter((m) => !m.id.startsWith('2026-12-clear')).map((m) => m.id),
+      STEP_MOVES.filter((m) => !m.id.startsWith('2026-12-clear') && !m.id.startsWith('2026-12-twins')).map((m) => m.id),
     );
     // (A device with every earlier row applied: the numbers main had before these rows.)
     const lessons = new LocalProgressStore('site', storage).get().lessons;
-    // 9: copy (5) is new, old 5 is the phone's paste (6), the computer's (7) is new, old 6 is 8.
-    expect(lessons['09-quote-invoice']).toMatchObject({ seenSteps: [1, 6, 8], doneSteps: [1, 6] });
-    expect(lessons['10-client-reply']).toMatchObject({ seenSteps: [1, 7], doneSteps: [1, 7] });
-    expect(lessons['11-explain-document']).toMatchObject({ seenSteps: [1, 3, 7], doneSteps: [1, 3] });
+    // 9: copy (5) is new, old 5 is the phone's paste (6), the computer's (7) is new and gets its
+    // visit and tick (2026-12-twins-09), old 6 is 8.
+    expect(lessons['09-quote-invoice']).toMatchObject({ seenSteps: [1, 6, 7, 8], doneSteps: [1, 6, 7] });
+    expect(lessons['10-client-reply']).toMatchObject({ seenSteps: [1, 7, 8], doneSteps: [1, 7, 8] });
+    expect(lessons['11-explain-document']).toMatchObject({ seenSteps: [1, 2, 3, 7], doneSteps: [1, 2, 3] });
     expect(lessons['22-find-a-recipe']).toMatchObject({ seenSteps: [1, 5, 7, 8], doneSteps: [1, 8] });
   });
 
-  it('lessons 23 and 25: a computer version after each task; the phone keeps the old numbers and ticks (outside review of clarity round 6)', () => {
+  it('lessons 23 and 25: a computer version after each task; the phone keeps the old numbers and ticks, the computer gets them too (outside review of clarity round 6 and 7)', () => {
     const storage = oldDevice(
       { a: { '23-type-text': lesson([1, 2, 3, 4, 5, 6], [1, 4, 5, 6]), '25-copy-paste': lesson([1, 2, 3, 4], [1, 2, 3, 4]) } },
-      STEP_MOVES.filter((m) => !['2026-12-clear-23', '2026-12-clear-25'].includes(m.id)).map((m) => m.id),
+      STEP_MOVES.filter((m) => !/^2026-12-(clear|twins)-2[35]$/.test(m.id)).map((m) => m.id),
     );
     const lessons = new LocalProgressStore('site', storage).get().lessons;
-    // 23: old 4, 5, 6 are the phone's 4, 6, 8; the computer's 5, 7, 9 are new.
-    expect(lessons['23-type-text']).toMatchObject({ seenSteps: [1, 2, 3, 4, 6, 8], doneSteps: [1, 4, 6, 8] });
+    // 23: old 4, 5, 6 are the phone's 4, 6, 8; the computer's 5, 7, 9 are new, with the same visits and ticks.
+    expect(lessons['23-type-text']).toMatchObject({ seenSteps: [1, 2, 3, 4, 5, 6, 7, 8, 9], doneSteps: [1, 4, 5, 6, 7, 8, 9] });
     // 25: old 2, 3, 4 are the phone's 2, 4, 6; the computer's 3, 5, 7 are new.
-    expect(lessons['25-copy-paste']).toMatchObject({ seenSteps: [1, 2, 4, 6], doneSteps: [1, 2, 4, 6] });
+    expect(lessons['25-copy-paste']).toMatchObject({ seenSteps: [1, 2, 3, 4, 5, 6, 7], doneSteps: [1, 2, 3, 4, 5, 6, 7] });
+  });
+
+  it('a lesson finished on a computer before the computer had its own steps is finished on the computer’s pages (clarity round 7, 23 and 25)', () => {
+    // Saved after round 7's rows: the old ticks sit on the phone's versions (4, 6, 8) only.
+    const finishedAt = '2026-12-10T10:00:00.000Z';
+    const storage = oldDevice(
+      { a: { '23-type-text': { ...lesson([1, 2, 3, 4, 6, 8], [1, 4, 6, 8]), finishedAt, tickedAt: { 1: at, 4: at, 6: at, 8: at } } } },
+      STEP_MOVES.filter((m) => !m.id.startsWith('2026-12-twins')).map((m) => m.id),
+    );
+    const twentyThree = new LocalProgressStore('site', storage).get().lessons['23-type-text'];
+    expect(twentyThree).toMatchObject({ doneSteps: [1, 4, 5, 6, 7, 8, 9], tickedAt: { 1: at, 4: at, 5: at, 6: at, 7: at, 8: at, 9: at } });
+    const phone = [1, 2, 3, 4, 6, 8];
+    const computer = [1, 2, 3, 5, 7, 9];
+    const facts = {
+      steps: { android: phone, iphone: phone, windows: computer, mac: computer, chromebook: computer },
+      ticks: [1, 4, 5, 6, 7, 8, 9],
+    };
+    for (const device of ['windows', 'android'])
+      expect(lessonView(twentyThree, facts, device).status, device).toEqual({ state: 'finished', ticked: 4, toDo: 4 });
+  });
+
+  it('a tick made on the computer’s own version after it came in stays as it is', () => {
+    const later = '2026-12-24T10:00:00.000Z';
+    // The phone's 4 ticked; the computer's 5 ticked and taken away again (its time, no tick).
+    const storage = oldDevice(
+      { a: { '23-type-text': { ...lesson([4, 5], [4]), tickedAt: { 4: at, 5: later } } } },
+      STEP_MOVES.filter((m) => !m.id.startsWith('2026-12-twins')).map((m) => m.id),
+    );
+    expect(new LocalProgressStore('site', storage).get().lessons['23-type-text']).toMatchObject({
+      seenSteps: [4, 5],
+      doneSteps: [4],
+      tickedAt: { 4: at, 5: later },
+    });
   });
 
   it('never move twice: a second read changes nothing', () => {
@@ -202,6 +238,25 @@ describe('moving numbers (pure)', () => {
     expect(moveLesson(lesson([1]), move([1])).tickedAt, 'no times stay no times').toBeUndefined();
   });
 
+  it('copies a step’s visit, tick and tick time to its twin, unless the twin has its own', () => {
+    const copy = (copied: [number, number][]): StepMove => ({ id: 'x', lesson: 'l', inserted: [], copied });
+    const later = '2026-12-02T10:00:00.000Z';
+    expect(moveLesson({ ...lesson([1, 2], [2]), tickedAt: { 2: at } }, copy([[2, 3]]))).toEqual({
+      ...lesson([1, 2, 3], [2, 3]),
+      tickedAt: { 2: at, 3: at },
+    });
+    // A tick taken away (a time, no tick) is copied as taken away; a twin with its own tick or time keeps it.
+    expect(moveLesson({ ...lesson([2], []), tickedAt: { 2: at } }, copy([[2, 3]]))).toEqual({
+      ...lesson([2, 3], []),
+      tickedAt: { 2: at, 3: at },
+    });
+    expect(moveLesson({ ...lesson([2, 3], [2]), tickedAt: { 2: at, 3: later } }, copy([[2, 3]])).doneSteps).toEqual([2]);
+    // Nothing on the step: nothing to copy; no ticks stay no ticks.
+    expect(moveLesson(lesson([1]), copy([[2, 3]]))).toEqual(lesson([1]));
+    // After the row's own inserts: numbers are today's.
+    expect(moveLesson(lesson([2], [2]), { id: 'x', lesson: 'l', inserted: [1], copied: [[3, 4]] })).toEqual(lesson([3, 4], [3, 4]));
+  });
+
   it('applies only the moves not applied yet, and only to their lesson', () => {
     const data = progress({
       '06-letter-photo': lesson([2]),
@@ -246,6 +301,36 @@ describe('the table of step moves', () => {
       }
   });
 
+  /**
+   * A row that put in another device's version of a task right after the old one (the old step kept
+   * its number, so its tick stayed with one device's version) needs a later row that copies the
+   * tick (`copied`): the outside review of clarity round 7 found lessons 23 and 25 unfinished on a
+   * computer for learners who had finished them there.
+   */
+  it('a task’s version for other devices that came in after the old one gets the old tick too', () => {
+    const steps = (id: string) => readLesson('en', id).data.steps as { kind?: string; only?: string[] }[];
+    const numberAfter = (n: number | null, m: StepMove) =>
+      n === null ? null : (moveLesson(lesson([n]), { ...m, copied: undefined }).seenSteps[0] ?? null);
+    for (const [i, row] of STEP_MOVES.entries()) {
+      const later = STEP_MOVES.slice(i + 1).filter((m) => m.lesson === row.lesson);
+      for (const p of row.inserted) {
+        let step: number | null = p;
+        let old: number | null = p - 1;
+        let copied = false;
+        for (const m of later) {
+          step = numberAfter(step, m);
+          old = numberAfter(old, m);
+          if (m.copied?.some(([a, b]) => a === old && b === step)) copied = true;
+        }
+        if (step === null || old === null || old < 1) continue;
+        const [before, after] = [steps(row.lesson)[old - 1], steps(row.lesson)[step - 1]];
+        const twins =
+          before?.kind === 'do' && after?.kind === 'do' && before.only && after.only && !after.only.some((d) => before.only?.includes(d));
+        if (twins) expect(copied, `${row.id}: step ${step} is step ${old}'s task on other devices, add a copied row`).toBe(true);
+      }
+    }
+  });
+
   it('every move names a lesson of every content language, and a step it has', () => {
     const langs = contentLangs();
     expect(langs).toContain('en');
@@ -255,6 +340,12 @@ describe('the table of step moves', () => {
         const steps = readLesson(lang, m.lesson).data.steps;
         const count = Array.isArray(steps) ? steps.length : 0;
         for (const p of m.inserted) expect(p, `${lang}/${m.lesson}: ${m.id} inserts step ${p} of ${count}`).toBeLessThanOrEqual(count);
+        for (const [from, to] of m.copied ?? []) {
+          expect(
+            from !== to && [from, to].every((n) => Number.isInteger(n) && n >= 1 && n <= count),
+            `${lang}/${m.lesson}: ${m.id} copies ${from} to ${to}`,
+          ).toBe(true);
+        }
       }
   });
 });
