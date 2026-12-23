@@ -95,7 +95,7 @@ steps:
 
       Type your email (1), press **Continue with email** (2). Open your email and press the link in Claude's message. The link shows a code? Type it in the Claude tab.
 
-      Then your own mobile number, the SMS code, and **Verify code**.
+      Then type your own mobile number and the SMS code, then press **Verify code**.
     image:
       src: media/shared/claude/sign-up.svg
       alt: The Claude sign-in page. 1 marks the field for an email address, 2 the dark button under it. The Google button above them is not marked.

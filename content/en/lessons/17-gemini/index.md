@@ -174,7 +174,7 @@ steps:
   - title: Delete chats you no longer need
     kind: do
     text: |
-      On a computer, point the mouse at the chat, then press its three dots, **More** (1), then **Delete** (2).
+      On a computer, point the mouse at the chat, then press its three dots (**More**) (1), then **Delete** (2).
 
       On a phone, open the menu at the top left, then the chat. At the top, press the three dots (3), then **Delete** (4). Asked again? **Delete** once more. It cannot be undone.
     image:
