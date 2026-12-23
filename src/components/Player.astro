@@ -232,7 +232,7 @@ const extra: ('tabs' | 'tip')[] = [
         )
       }
       {/* The skill the step needs, for who does not have it yet: a short lesson, then back to this step. */}
-      {step.detour && <DetourKey detour={step.detour} from={lesson} position={position} lang={lang} />}
+      {step.detour && <DetourKey detour={step.detour} from={lesson} position={position} title={step.title} lang={lang} />}
       {/* The step's one careful line right after its words, read with them: on a laptop it is on the first screen (look round 4: after "Explain it simply" it stood under Back / Next). */}
       {
         step.warning && (

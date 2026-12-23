@@ -36,7 +36,7 @@ try:
             - name: 6 eilė
               seats: [{ text: '1' }, { id: r6s2, text: '2' }, { id: r6s3, text: '3' }]
         ask: Ką spausti dabar?
-        answer: Pasirinkite vietą. Geriau matysite iš 6 eilės. Paspauskite geltoną 2 arba 3.
+        answer: Iš 6 eilės matysite geriau. 6 eilėje paspauskite geltoną 2 arba 3.
       - id: ticket
         title: Jūsų bilietas
         lines: ['Jūros paslaptis, šiandien, 18:30', 6 eilė]
@@ -54,7 +54,7 @@ try:
       show: films-ask
       ask: Kopija ir klausimas jau pokalbyje. Paspauskite **Siųsti**.
       feedback:
-        right: DI pažiūrėjo į jūsų ekraną ir atsakė.
+        right: Taip atsakytų DI, pamatęs jūsų ekraną.
         again: Mygtukas „Siųsti“ – po klausimu.
         hint: Tai mygtukas su rodykle, „Siųsti“.
     - do: tap
@@ -90,7 +90,7 @@ try:
       show: seats-ask
       ask: Nusiųskite ją DI.
       feedback:
-        right: DI atsakė.
+        right: Taip atsakytų DI.
         again: Mygtukas „Siųsti“ – po klausimu.
         hint: Tai mygtukas su rodykle, „Siųsti“.
     - do: tap

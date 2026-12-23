@@ -19,3 +19,12 @@ test('nobody who came by themselves sees a way back', async ({ page }) => {
   await page.goto('lessons/28-ask-ai-screen/android/1/');
   await expect(page.locator('[data-detour-back]')).toBeHidden();
 });
+
+test('a detour left for another lesson is forgotten', async ({ page }) => {
+  await page.goto(STEP);
+  await page.locator('[data-detour]').click();
+  await page.goto('lessons/01-email/');
+  expect(await page.evaluate(kept)).toEqual([]);
+  await page.goto('lessons/28-ask-ai-screen/android/1/');
+  await expect(page.locator('[data-detour-back]')).toBeHidden();
+});

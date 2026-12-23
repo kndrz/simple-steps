@@ -17,9 +17,11 @@ interface Props {
   /** The lesson the key stands in, and the step's place in it ("Step 4 of 9"). */
   from: LocalizedLesson;
   position: number;
+  /** The step's own title: the key back names it ("Back to step 2: Buy a ticket"). */
+  title: string;
   lang: string;
 }
-const { detour, from, position, lang } = Astro.props;
+const { detour, from, position, title, lang } = Astro.props;
 const target = (await lessonsFor(lang)).find((l) => l.slug === detour.lesson);
 const variants = target ? variantsOf(target.data) : undefined;
 const hrefs = Object.fromEntries(
@@ -34,7 +36,7 @@ const f = (s: string) => fill(s, from.lang, from.source);
         class="button button-secondary"
         href={localeHref(lang, 'lessons', detour.lesson)}
         data-detour={detour.lesson}
-        data-detour-title={f(from.data.title)}
+        data-detour-title={f(title)}
         data-detour-step={position}
         data-detour-hrefs={JSON.stringify(hrefs)}
       >

@@ -36,7 +36,7 @@ try:
             - name: Row 6
               seats: [{ text: '1' }, { id: r6s2, text: '2' }, { id: r6s3, text: '3' }]
         ask: What do I press now?
-        answer: Choose a seat. You see better from row 6. Press the yellow 2 or 3.
+        answer: You see better from row 6. In row 6, press the yellow 2 or 3.
       - id: ticket
         title: Your ticket
         lines: ['Secret of the Sea, today, 18:30', Row 6]
@@ -54,7 +54,7 @@ try:
       show: films-ask
       ask: The picture and the question are in the chat. Press **Send**.
       feedback:
-        right: AI looked at your screen and answered.
+        right: That is how AI would answer, seeing your screen.
         again: The key “Send” is under the question.
         hint: It is the key with the arrow, “Send”.
     - do: tap
@@ -90,7 +90,7 @@ try:
       show: seats-ask
       ask: Send it to AI.
       feedback:
-        right: AI answered.
+        right: That is how AI would answer.
         again: The key “Send” is under the question.
         hint: It is the key with the arrow, “Send”.
     - do: tap

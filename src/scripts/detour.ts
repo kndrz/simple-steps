@@ -70,8 +70,10 @@ export function initDetour(root: ParentNode = document) {
   }
 
   const from = read();
-  // Back on the step: the detour is over.
-  if (from?.to === location.pathname) {
+  // Back on the step, or gone on to anything but the lesson it was for: the detour is over, so no
+  // key back turns up days later in this tab.
+  const here = root.querySelector('[data-detour-back]') as HTMLElement | null;
+  if (from && (from.to === location.pathname || (here && here.dataset.detourBack !== from.lesson))) {
     try {
       sessionStorage.removeItem(key());
     } catch {
@@ -88,6 +90,10 @@ export function initDetour(root: ParentNode = document) {
     words.textContent = (words.dataset.text ?? '').replace('{n}', from.step).replace('{title}', () => from.title);
     line.hidden = false;
     // At the end the way back is the one thing to press next: the next lesson waits as a plain key.
-    if (line.classList.contains('is-main')) root.querySelector('[data-next-lesson]')?.classList.add('button-secondary');
+    if (line.classList.contains('is-main')) {
+      root.querySelector('[data-next-lesson]')?.classList.add('button-secondary');
+      // What is left of this lesson does not matter on a detour: the way back stands alone on top.
+      document.documentElement.classList.add('is-detour');
+    }
   }
 }
