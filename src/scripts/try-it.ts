@@ -262,7 +262,12 @@ function setUp(root: HTMLElement) {
       const part = target.getBoundingClientRect();
       const edge = box.getBoundingClientRect();
       const inner = edge.top + box.clientTop; // under its border
-      const by = betweenRows(box, inner, Math.ceil(Math.min(part.bottom - bottom, part.top - inner - AIR)), part, bottom);
+      // Never past the top of the row that holds the part: a key row (settings, `key: true`) has
+      // more air over its key than AIR, and the line ran 2px inside that row (lesson 29 at 320 × 568,
+      // the first lesson whose first task asks for such a key).
+      const rowTop = target.closest('li')?.getBoundingClientRect().top ?? part.top;
+      const most = Math.min(part.top - AIR, rowTop) - inner;
+      const by = betweenRows(box, inner, Math.ceil(Math.min(part.bottom - bottom, most)), part, bottom);
       if (by < 1) {
         box.classList.remove('is-cut');
         continue;

@@ -1151,6 +1151,10 @@ forks should read **Changed** and **Removed** before pulling).
   migration `1766600000_twin_ticks` does the same for saved ticks. A unit test asks for such a row
   whenever a task gets another device's version after it. Forks that kept their own lessons 9-11,
   23 or 25 delete those rows (and the migration's lines) before their first deploy.
+- **Try it on the smallest phones: a cut practice screen no longer starts inside the row of a key.**
+  A phone too short for the whole drawn screen shows it from the part to press, with a dashed
+  line where it starts. When that part was a key of a settings list (`key: true`), the line ran
+  2px inside the key's own row. It now stops at the top of that row.
 - **`lessons:check` counts a how-to's steps as a learner walks them.** A lesson with steps per
   device (`only:`) was told "more than 8 do steps: make it two lessons" for the steps of all its
   devices together. The recipe hints now count the device with the most steps.
