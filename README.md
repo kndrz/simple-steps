@@ -60,12 +60,12 @@ repository on every merge ([English version](https://irasmoku.lt/en/)). It is in
 and hidden from search engines. *Simple Steps* is the project; every country site picks its own
 name.
 
-Today: 31 lessons written in Lithuanian and English, from "how this site works", typing, taking a
-photo, copying text and bigger words on your phone to your first email address, passwords, scams,
+Today: 32 lessons written in Lithuanian and English, from "how this site works", typing, taking a
+photo, a screenshot, copying text and bigger words on your phone to your first email address, passwords, scams,
 fake ads with a known face, logging in to your bank with the app on your phone, finding a recipe,
 buying a cinema ticket, using AI for work, choosing an AI app and showing AI the screen you are
 stuck on.
-30 lessons are on the site, 31 where saving progress is switched on: lesson 2, saving your progress
+31 lessons are on the site, 32 where saving progress is switched on: lesson 2, saving your progress
 with an email code, appears only there (`features.emailCodeLogin` in `site.config.yaml`).
 
 ## Contribute (no code needed)

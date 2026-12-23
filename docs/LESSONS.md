@@ -221,7 +221,9 @@ Every new or rewritten lesson follows one shape; lesson 12 is the model to copy.
    `prompt:` (box + **1. Copy**), `open:` (**2. Open „ChatGPT“**, named by `{name:}`), `there:` (3. what
    to do there, in one line: "Hold a finger in the box, press **Paste**, then the arrow."), and the
    player adds 4. the way back and the cookie line. The step's text is at most one short line.
-   For practising paste on the page itself, `field:` puts a real box to paste into.
+   For practising paste on the page itself, `field:` puts a real box to paste into. `proof: true`
+   puts a box that shows the learner's own screenshot (picked from the phone's photos or pasted on a
+   computer): the proof that it worked, shown in the browser only, never sent (lesson 31).
 3. **Your own** case: one case, one short preparation line, then the Do block. No second or third
    case ("no message? call?"): the rest waits in **Stuck?**.
 4. **Test**: `check:` in practice.yaml, 2 or 3 questions that each give a new example to judge, never
@@ -1008,12 +1010,13 @@ Some learners can already take a screenshot, some cannot. A step that needs such
 second group a way out and back, without slowing down the first:
 
 ```yaml
-detour: {lesson: 28-ask-ai-screen, label: How do I show AI my screen?}
+detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
 ```
 
 - The step gets a second key with these words under its text. It opens that lesson, for the
   learner's own device. On each of its pages a key leads back to the very step they left, and at
-  its end that key is the main one; going back is always up to them.
+  its end that key is the main one; going back is always up to them. On a detour the last
+  step's main key itself goes back ("Back to where you were"): the questions wait for another day.
 - `label:` is the learner's own question, short. The skill's lesson is short too (a few steps).
 - Where they were is kept in this tab only (`sessionStorage`, [security model](SECURITY-MODEL.md)).
 - It may stand in the middle of a task, unlike a `lesson:` link (rule `link-mid-task`), because

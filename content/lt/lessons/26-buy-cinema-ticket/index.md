@@ -96,7 +96,7 @@ steps:
     image:
       src: media/shared/tickets/film-time.svg
       alt: 'Kino svetainė telefone, dešinėje padidinta. 1 – diena dienų juostoje, 2 – filmo plakatas, 3 – seanso laikas 18:30.'
-    detour: {lesson: 28-ask-ai-screen, label: 'Kaip parodyti DI savo ekraną?'}
+    detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
   - title: Išsirinkite vietas
     kind: do
     text: |

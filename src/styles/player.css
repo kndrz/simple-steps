@@ -1624,3 +1624,65 @@ main:has(> .player) {
 .detour-back[hidden] {
   display: none;
 }
+
+/* ---- See your own screenshot (src/components/ProofBox.astro) ---- */
+.proof {
+  margin: var(--s-3) 0;
+  padding: var(--s-3);
+  border: 0.125rem dashed var(--line-strong);
+  border-radius: var(--r-2);
+  background: var(--card);
+}
+.proof[hidden],
+.proof [hidden] {
+  display: none;
+}
+.proof-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.proof-pick {
+  width: 100%;
+}
+.proof-input:focus-visible + .proof-pick {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.proof-paste,
+.proof-note {
+  margin: var(--s-2) 0 0;
+  color: var(--ink-soft);
+}
+.proof-done {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: var(--s-3) 0 var(--s-2);
+  color: var(--done-ink);
+  font-weight: 700;
+}
+.proof-img {
+  display: block;
+  max-width: 100%;
+  max-height: 50vh;
+  margin-inline: auto;
+  border: 0.125rem solid var(--line-strong);
+  border-radius: var(--r-2);
+}
+.proof-wrong {
+  margin: var(--s-2) 0 0;
+  color: var(--warn-ink, var(--ink));
+  font-weight: 600;
+}
+.proof.is-shown .proof-paste {
+  display: none;
+}
+/* A phone has nothing to paste with: the key opens its photos. */
+@media (pointer: coarse) {
+  .proof-paste {
+    display: none;
+  }
+}
