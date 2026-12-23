@@ -16,6 +16,7 @@ recipe: how-to
 practiceFirst: true
 level: start
 teaches: [type-text]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Vieną kartą paspauskite laukelį. Jame ima mirksėti brūkšnelis – ten atsiras raidės. Telefonas atveria klaviatūrą.
   - Rašykite žodžius. Tarpas – ilgiausias klavišas.
@@ -60,39 +61,73 @@ steps:
     tip: Kompiuteryje rodyklė aukštyn vadinasi „Shift“. Laikykite ją nuspaudę ir paspauskite raidę. Trynimo klavišas – „Backspace“, virš „Enter“.
   - title: Atsidarykite užrašų programėlę
     kind: do
+    only: [android, iphone]
     away: true
     text: |
       Dabar tikrai. Raskite užrašų programėlę – jos piktograma panaši į bloknotą. Paspauskite ją.
 
       Jos nėra? Atverkite bet kurį žinučių pokalbį. Paspauskite rašymo laukelį apačioje.
-
-      Kompiuteryje: pradžios mygtukas, įrašykite „Užrašinė“, „Enter“. „Mac“ – „Užrašai“, „Chromebook“ – naujas el. laiškas.
     image:
       src: media/shared/basics/home-notes.svg
       alt: Telefono pradžios ekranas su programėlių piktogramomis. Apibrėžta užrašų programėlė, panaši į bloknotą.
     tip: „iPhone“ ji vadinasi „Užrašai“, „Android“ telefone – „Keep“ arba „Samsung Notes“.
-  - title: Parašykite trumpą sąrašą
+  - title: Atsidarykite „Užrašinę“
     kind: do
+    only: [windows, mac, chromebook]
     away: true
     text: |
-      Užrašų programėlėje pradėkite naują užrašą: paspauskite pliuso ženklą **+** arba pieštuką (1). „Užrašinėje“, pokalbyje ar laiške to nereikia: rašykite iš karto.
+      Dabar tikrai. Paspauskite pradžios mygtuką ekrano apačioje (1). Įrašykite „Užrašinė“ (2), tada paspauskite „Enter“.
 
-      Parašykite trumpą sąrašą (2), pavyzdžiui: duona, pienas, obuoliai. Pokalbio ar laiško nesiųskite.
+      „Mac“ – atverkite „Užrašus“. „Chromebook“ – pradėkite naują el. laišką.
+    image:
+      src: media/shared/basics/computer-start.svg
+      alt: 'Kompiuterio ekranas. 1 – apibrėžtas pradžios mygtukas apačioje. Virš jo atvertas pradžios meniu; 2 – apibrėžtas jo paieškos laukelis viršuje.'
+  - title: Parašykite trumpą sąrašą
+    kind: do
+    only: [android, iphone]
+    away: true
+    text: |
+      Užrašų programėlėje pradėkite naują užrašą: paspauskite pliuso ženklą **+** arba pieštuką (1). Pokalbyje to nereikia: rašykite iš karto.
+
+      Parašykite trumpą sąrašą (2), pavyzdžiui: duona, pienas, obuoliai. Pokalbio nesiųskite.
     image:
       src: media/shared/basics/note-type.svg
       alt: 'Du telefonai su užrašų programėle. 1 – apibrėžtas apvalus pliuso ženklas užrašų sąraše. 2 – naujas užrašas su trimis parašytomis eilutėmis, jos apibrėžtos.'
       marked: [+]
     tip: Parašyti užrašai išsisaugo patys.
+  - title: Parašykite trumpą sąrašą
+    kind: do
+    only: [windows, mac, chromebook]
+    away: true
+    text: |
+      Spustelėkite baltą lapą. Parašykite trumpą sąrašą (1), pavyzdžiui: duona, pienas, obuoliai. Nauja eilutė – „Enter“.
+
+      Rašote el. laiške? Jo nesiųskite.
+    image:
+      src: media/shared/basics/computer-type.svg
+      alt: '„Užrašinės“ langas kompiuteryje. 1 – apibrėžtos trys trumpos parašytos eilutės balto lapo viršuje.'
   - title: Ištaisykite žodį
     kind: do
+    only: [android, iphone]
     away: true
     text: |
       Paspauskite iškart už žodžio, kad brūkšnelis mirksėtų ten (1).
 
-      Spauskite rodyklę su kryželiu (2), kol žodis išnyks. Tada parašykite jį iš naujo. Kompiuteryje – „Backspace“.
+      Spauskite rodyklę su kryželiu (2), kol žodis išnyks. Tada parašykite jį iš naujo.
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'Užrašas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'
-    tip: Kompiuteryje trynimo klavišas – „Backspace“. Brūkšnelį į kitą vietą galima nukelti ir rodyklių klavišais.
+  - title: Ištaisykite žodį
+    kind: do
+    only: [windows, mac, chromebook]
+    away: true
+    text: |
+      Spustelėkite iškart už žodžio, kad brūkšnelis mirksėtų ten (1).
+
+      Spauskite „Backspace“ (2), kol žodis išnyks. Tada parašykite jį iš naujo. „Mac“ šis klavišas vadinasi „delete“.
+    image:
+      src: media/shared/basics/computer-fix.svg
+      alt: 'Kairėje – eilutės kompiuteryje, 1 – apibrėžtas mirksintis brūkšnelis už pabraukto žodžio. Dešinėje – klaviatūros kampas, 2 – apibrėžtas ilgas klavišas su rodykle į kairę.'
+    tip: Brūkšnelį į kitą vietą galima nukelti ir rodyklių klavišais.
 ---
 Ko išmokote čia, prireiks beveik kiekvienoje kitoje pamokoje: el. laiške, paieškoje ir rašant DI.

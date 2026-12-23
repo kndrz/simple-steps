@@ -107,6 +107,18 @@ describe('step moves on a device saved before them', () => {
     expect(lessons['22-find-a-recipe']).toMatchObject({ seenSteps: [1, 5, 7, 8], doneSteps: [1, 8] });
   });
 
+  it('lessons 23 and 25: a computer version after each task; the phone keeps the old numbers and ticks (outside review of clarity round 6)', () => {
+    const storage = oldDevice(
+      { a: { '23-type-text': lesson([1, 2, 3, 4, 5, 6], [1, 4, 5, 6]), '25-copy-paste': lesson([1, 2, 3, 4], [1, 2, 3, 4]) } },
+      STEP_MOVES.filter((m) => !['2026-12-clear-23', '2026-12-clear-25'].includes(m.id)).map((m) => m.id),
+    );
+    const lessons = new LocalProgressStore('site', storage).get().lessons;
+    // 23: old 4, 5, 6 are the phone's 4, 6, 8; the computer's 5, 7, 9 are new.
+    expect(lessons['23-type-text']).toMatchObject({ seenSteps: [1, 2, 3, 4, 6, 8], doneSteps: [1, 4, 6, 8] });
+    // 25: old 2, 3, 4 are the phone's 2, 4, 6; the computer's 3, 5, 7 are new.
+    expect(lessons['25-copy-paste']).toMatchObject({ seenSteps: [1, 2, 4, 6], doneSteps: [1, 2, 4, 6] });
+  });
+
   it('never move twice: a second read changes nothing', () => {
     const storage = oldDevice({ a: oldLessons() });
     new LocalProgressStore('site', storage).get();
