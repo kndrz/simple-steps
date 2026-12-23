@@ -26,7 +26,7 @@
 # have them); the key "I did it, next" is player.didItNext of your locales file.
 id: 28-ask-ai-screen
 status: published
-translatedFrom: {lang: lt, source: "3f510ee91167", practice: "b8e1191398c3"}
+translatedFrom: {lang: lt, source: "1494774dbe3f", practice: "06a06563d56f"}
 order: 28
 group: ai
 reviewed: 2026-12-23

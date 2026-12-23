@@ -13,7 +13,7 @@
 # Translating: write the names in bold as your language's phones show them (the two sources above have them).
 id: 27-bigger-text
 status: published
-translatedFrom: {lang: lt, source: "1217b3957dc1", practice: "9e750042a8b0"}
+translatedFrom: {lang: lt, source: "8d8cd3a70bb1", practice: "7ea799a7b8bc"}
 order: 27
 group: device
 reviewed: 2026-12-23
