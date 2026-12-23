@@ -747,7 +747,7 @@ describe('migrate curriculum', () => {
     writeFileSync(file('en', '00-how-to-use'), old(readFileSync(file('en', '00-how-to-use'), 'utf8')));
     writeFileSync(join(root, 'content/en/groups.yaml'), 'groups:\n  - id: start\n    title: First steps\n    summary: x\n');
     expect(migrateCurriculum(root).missingTracks).toEqual([
-      { lang: 'en', tracks: ['ai', 'device', 'internet', 'life', 'safe', 'talk', 'work'] },
+      { lang: 'en', tracks: ['ai', 'device', 'internet', 'life', 'safe', 'services', 'talk', 'work'] },
     ]);
   });
 });

@@ -40,7 +40,7 @@ tracks anyone, and anyone can copy it for their own country and language.
 | **Try it on your own** | Some lessons end with one more task of the same kind to do without the steps, on your own phone or computer ("Find the opening hours of a shop near you."). No tick, nothing kept. |
 | **Practise, and a quick look back** | One page holds every practice: each lesson's Try it and its questions, level by level. A day, a week and a month after you finish a lesson, one plain link offers its questions again, "A 1-minute look back", only while you are on the site anyway. No streak, no count, no reminders; the device notes when you opened one, nothing is sent ([switch it off](docs/FORKING.md)). |
 | **Explained simply** | One everyday comparison per lesson (a scam is a stranger at your door with a parcel you never ordered), as a wordless drawing or small diagram ([all of them](docs/screenshots/explain-all.png)). |
-| **Start where you are** | Four levels, from first touch to working with AI, and seven topics (one more, public services, is ready for its first lessons). "Where do I start?" suggests a level after a few yes/no questions. Nothing is locked ([curriculum](docs/CURRICULUM.md)). |
+| **Start where you are** | Four levels, from first touch to working with AI, and eight topics. "Where do I start?" suggests a level after a few yes/no questions. Nothing is locked ([curriculum](docs/CURRICULUM.md)). |
 | **The lesson stays open** | A step that sends you to a real website has a big key with its address, "Open gmail.com". The site opens in a new tab, and the lesson keeps its own. Every step done there starts by naming that tab, "Do this step in the Google tab.", with the way between the two tabs one press away: "Switch to the Google tab: press ⧉ and choose it. Come back the same way: choose this lesson." Back on a phone can close that tab, so the steps never send you there by Back, and the line ends with "Tab gone? Open Google again". You type an address only on the practice screens. |
 | **Steps for your device** | Where iPhone and Android differ, the lesson asks once and shows only your steps. The choice lives in the address; nothing is stored. |
 | **Good lessons by construction** | Every step says what it asks (*do*, *read* or *spot*), every lesson follows a proven shape, and each passes four layers of checks before it is published ([how](docs/LESSONS.md#the-four-layers)). |
@@ -60,11 +60,12 @@ repository on every merge ([English version](https://irasmoku.lt/en/)). It is in
 and hidden from search engines. *Simple Steps* is the project; every country site picks its own
 name.
 
-Today: 29 lessons written in Lithuanian and English, from "how this site works", typing, taking a
+Today: 30 lessons written in Lithuanian and English, from "how this site works", typing, taking a
 photo, copying text and bigger words on your phone to your first email address, passwords, scams,
-finding a recipe, buying a cinema ticket, using AI for work, choosing an AI app and showing AI the
-screen you are stuck on.
-28 lessons are on the site, 29 where saving progress is switched on: lesson 2, saving your progress
+logging in to your bank with the app on your phone, finding a recipe,
+buying a cinema ticket, using AI for work, choosing an AI app and showing AI the screen you are
+stuck on.
+29 lessons are on the site, 30 where saving progress is switched on: lesson 2, saving your progress
 with an email code, appears only there (`features.emailCodeLogin` in `site.config.yaml`).
 
 ## Contribute (no code needed)

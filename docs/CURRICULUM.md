@@ -89,6 +89,11 @@ Stay in touch, Get to know AI, Everyday life, Use AI for work, Services and pape
 topic with no lessons is not shown. Safety is not a last chapter: every level has its own lesson in
 Stay safe, and `lessons:check` gives a hint when one is missing.
 
+**Services and paperwork** starts with what stands before every bank and public service: logging in
+and confirming with an app on the phone (lesson 29, skill `confirm-on-phone`). Which app that is, and
+what its codes are called, is a fact of one country: the lesson keeps it in its `country:` places and
+the English template says it in general words ([LESSONS.md](LESSONS.md#country-facts)).
+
 <img src="screenshots/levels-phone-light.png" alt="The page Lessons by level on a phone: one sentence that nothing is locked, a link Where do I start?, then a card per level with its name, its everyday word, who it is for and the number of lessons." width="260">
 
 ## First steps on the device

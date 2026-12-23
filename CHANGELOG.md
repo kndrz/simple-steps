@@ -14,6 +14,13 @@ forks should read **Changed** and **Removed** before pulling).
   the email; where it is not clear, the step gives the question to ask AI. New skill `buy-ticket`,
   five wordless drawings in `media/shared/tickets/`. Forks: translate the lesson and the skill's
   name in `skills.yaml`, and name your country's cinema websites in the tip of step 4.
+- **Lesson 29: log in to your bank and confirm on your phone.** The first lesson of the topic
+  Services and paperwork: the app on the phone has two codes, one logs in and one confirms a payment
+  or signs; start the login yourself, read who asks and compare the control code, and cancel a
+  request you did not start. A practice on the settings look-alike comes first (type, or cancel?).
+  New skill `confirm-on-phone`, five wordless drawings in `media/shared/services/`. Forks: translate
+  the lesson and the skill's name, and rewrite its `country:` places for your country's app (its
+  name, the names of its codes, the word on the key that cancels), read from the app maker's pages.
 - **Try it on lessons 10 and 12: copy the message first.** Both start by copying a message on
   the phone, which the messages look-alike already draws (lesson 25), so they no longer wait for a
   mock AI chat. Lesson 10 (reply to a client), step 1: hold a finger on the client's message, then
