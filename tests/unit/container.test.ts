@@ -63,9 +63,13 @@ describe('dev/CI image', () => {
     expect(ci.jobs.rest.steps.some((s: Step) => s.run === 'scripts/in-container.sh npm run gate:rest')).toBe(true);
     // Every part of the browser tests has a job, and the check a pull request needs waits for all jobs.
     const { browser, gate } = ci.jobs;
-    const { part } = browser.strategy.matrix;
-    const run = browser.steps.find((s: Step) => s.run?.includes('npm run a11y'))?.run;
-    expect(run).toBe(`scripts/in-container.sh npm run a11y -- "--shard=$PART/${part.length}"`);
+    // refit.spec.ts has parts of its own, the others leave exactly that file out: no test falls between.
+    const { tests, part } = browser.strategy.matrix;
+    const step = browser.steps.find((s: Step) => s.run?.includes('npm run a11y'));
+    expect(step.run).toBe(`scripts/in-container.sh npm run a11y -- "$TESTS" 'refit\\.spec' "--shard=$PART/${part.length}"`);
+    expect(step.env.TESTS).toContain("matrix.tests == 'refit' && '--grep' || '--grep-invert'");
+    expect(tests).toEqual(['refit', 'others']);
+    expect(existsSync('tests/e2e/refit.spec.ts')).toBe(true);
     expect(part).toEqual(part.map((_: number, i: number) => i + 1));
     expect(gate.needs).toEqual(['rest', 'browser']);
     expect(gate.if).toBe('always()');

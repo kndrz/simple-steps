@@ -49,8 +49,7 @@ const cases = [
 for (const { path, width, height, big } of cases)
   test(`/${path} at ${width} × ${height}${big ? ', text twice as big' : ''}: a little taller or lower, nothing cut by Back / Next once it settles`, async ({
     page,
-  }, info) => {
-    test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  }) => {
     const wrong: string[] = [];
     for (const by of [-44, -28, -24, 24, 28, 44]) {
       await page.setViewportSize({ width, height });
@@ -187,8 +186,7 @@ const unseenTaps = (page: Page) =>
 for (const [width, height] of [...PHONES, ...LAPTOPS])
   test(`Try it at ${width} × ${height}, every one: the first task's target above Back / Next as it opens and 24 or 44px taller or lower`, async ({
     page,
-  }, info) => {
-    test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  }) => {
     test.skip(!tries.length, 'no Try it');
     test.setTimeout(60_000 + tries.length * 5 * 2_000);
     // The come-back card closed: what is under it is checked (the card has its own tests).
@@ -218,8 +216,7 @@ for (const [width, height] of [...PHONES, ...LAPTOPS])
 for (const [width, height] of PHONES)
   test(`Try it at ${width} × ${height}, every one done task by task: nothing of it cut in two by Back / Next after a press`, async ({
     page,
-  }, info) => {
-    test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  }) => {
     test.skip(!tries.length, 'no Try it');
     test.setTimeout(60_000 + tries.length * 8_000);
     await page.addInitScript((k) => localStorage.setItem(k, 'closed'), cardKey);
@@ -271,8 +268,7 @@ for (const [width, height] of PHONES)
 for (const [width, height] of [...PHONES, ...LAPTOPS])
   test(`Try it at ${width} × ${height}, every one: after a press, 24 or 44px lower and back, the next target above Back / Next`, async ({
     page,
-  }, info) => {
-    test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  }) => {
     test.skip(!tries.length, 'no Try it');
     test.setTimeout(60_000 + tries.length * 2 * 4_000);
     await page.addInitScript((k) => localStorage.setItem(k, 'closed'), cardKey);
@@ -326,8 +322,7 @@ for (const [width, height] of [...PHONES, ...LAPTOPS])
  * under them, and on a Try it step the task and what it asks to press are above them too
  * (src/scripts/try-it.ts places its screen in one column; it took the laptop for two columns).
  */
-test("text twice as big on a laptop: the Open key, the way back and Try it's first target above Back / Next", async ({ page }, info) => {
-  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+test("text twice as big on a laptop: the Open key, the way back and Try it's first target above Back / Next", async ({ page }) => {
   const all = steps.filter((p) => /data-open-site|data-try-data|data-way-back/.test(readFileSync(`dist/${p}index.html`, 'utf8')));
   test.setTimeout(60_000 + all.length * 2 * 3_000);
   const wrong: string[] = [];
