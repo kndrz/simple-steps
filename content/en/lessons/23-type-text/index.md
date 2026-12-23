@@ -66,7 +66,7 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      Now for real. Find the notes app: its icon looks like a notepad. Press it.
+      Now for real. Find the notes app: its icon looks like a notepad (Keep: a light bulb). Press it.
 
       No notes app? Open any chat in your messages. Press the box at the bottom where you type.
     image:
@@ -80,7 +80,7 @@ steps:
     text: |
       Now for real. Press the Start button at the bottom of the screen (1). Type Notepad (2), then press Enter.
 
-      Mac: open Notes. Chromebook: start a new email.
+      Mac: start a new note in Notes. Chromebook: start a new email.
     image:
       src: media/shared/basics/computer-start.svg
       alt: 'A computer screen. 1: the Start button at the bottom, circled. Above it the Start menu is open; 2: its search box at the top, circled.'
@@ -96,7 +96,7 @@ steps:
       src: media/shared/basics/note-type.svg
       alt: 'Two phones with a notes app. 1: the round plus sign in the list of notes, circled. 2: a new note with three typed lines, circled.'
       marked: [+]
-    tip: A note keeps itself; there is nothing to save.
+    tip: A note saves itself; there is nothing to press.
   - title: Type a short list
     kind: do
     only: [windows, mac, chromebook]
@@ -113,7 +113,7 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      Press right after a word, so the line blinks there (1).
+      In your list, press right after a word, so the line blinks there (1).
 
       Press the arrow with a cross (2) until the word is gone. Then type it again.
     image:
@@ -124,7 +124,7 @@ steps:
     only: [windows, mac, chromebook]
     away: true
     text: |
-      Click right after a word, so the line blinks there (1).
+      In your list, click right after a word, so the line blinks there (1).
 
       Press Backspace (2) until the word is gone. Then type it again. On a Mac, the key is called delete.
     image:

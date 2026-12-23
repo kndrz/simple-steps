@@ -20,7 +20,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Palaikykite pirštą ant žinutės, kol atsiras meniu. Pasirinkite **Kopijuoti**.
   - Palaikykite pirštą laukelyje, kur tekstas turi atsirasti. Pasirinkite **Įklijuoti**.
-  - Kompiuteryje pažymėkite tekstą pele ir paspauskite „Ctrl“ ir „C“, tada „Ctrl“ ir „V“. „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
+  - Kompiuteryje pažymėkite tekstą pele. Laikykite „Ctrl“ ir paspauskite „C“, tada laikykite „Ctrl“ ir paspauskite „V“. „Mac“ kompiuteryje vietoj „Ctrl“ – „Cmd“.
 explain:
   diagram: flow
   parts: [message-square, {show: files, look: amber}, sticky-note]
@@ -42,7 +42,7 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      Dabar tikrai, viską viename įrenginyje. Atidarykite žinutę, kurią jums kas nors atsiuntė. Palaikykite ant jos pirštą, kol atsiras meniu, ir pasirinkite **Kopijuoti** arba du lapelius.
+      Dabar tikrai, viską viename įrenginyje. Atidarykite žinutę, kurią jums kas nors atsiuntė. Palaikykite ant jos pirštą, kol atsiras meniu, ir pasirinkite **Kopijuoti** arba du lapelius (jie gali būti ekrano viršuje).
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'Žinučių programėlė telefone. Pirštas laikomas ant žinutės, po ja atsivėrė meniu. Dešinėje padidinta: apibrėžta eilutė su dviem lapeliais – kopijuoti.'
@@ -54,7 +54,7 @@ steps:
     text: |
       Dabar tikrai, viską viename kompiuteryje. Atidarykite el. laišką, kurį jums kas nors atsiuntė. Paspauskite ties pirmuoju jo teksto žodžiu, laikykite pelės mygtuką ir veskite iki paskutinio (1).
 
-      Tada paspauskite „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
+      Tada laikykite „Ctrl“ ir paspauskite „C“ („Mac“ – „Cmd“ ir „C“).
     image:
       src: media/shared/basics/computer-copy.svg
       alt: 'El. laiškas kompiuteryje. 1 – apibrėžtos trys mėlynai pažymėtos jo teksto eilutės, jų gale – pelės rodyklė.'
@@ -63,7 +63,7 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      Atverkite užrašų programėlę ir pradėkite naują užrašą (nėra – pokalbio laukelis, nesiųskite). Palaikykite jame pirštą ir atleiskite: atsiras burbulas. Pasirinkite **Įklijuoti**.
+      Atverkite užrašų programėlę ir pradėkite naują užrašą. Jos nėra? Tinka pokalbio laukelis, tik nesiųskite. Palaikykite jame pirštą ir atleiskite: atsiras burbulas. Pasirinkite **Įklijuoti**.
     image:
       src: media/shared/basics/note-paste.svg
       alt: 'Naujas tuščias užrašas telefone. Pirštas laikomas užraše, virš jo – tamsus burbulas. Dešinėje padidinta: apibrėžta pirmoji burbulo dalis – įklijuoti.'
@@ -74,9 +74,9 @@ steps:
     only: [windows, mac, chromebook]
     away: true
     text: |
-      Atverkite „Užrašinę“, kaip pamokoje apie rašymą („Mac“ – naują užrašą „Užrašuose“, „Chromebook“ – naują el. laišką). Spustelėkite jos baltą lapą.
+      Atverkite „Užrašinę“: paspauskite pradžios mygtuką, įrašykite „Užrašinė“, tada „Enter“. „Mac“ – naujas užrašas „Užrašuose“, „Chromebook“ – naujas el. laiškas. Spustelėkite baltą lapą.
 
-      Paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“): tekstas atsiras (1).
+      Laikykite „Ctrl“ ir paspauskite „V“ („Mac“ – „Cmd“ ir „V“): tekstas atsiras (1).
     image:
       src: media/shared/basics/computer-paste.svg
       alt: '„Užrašinės“ langas kompiuteryje. 1 – apibrėžtos trys įklijuotos eilutės balto lapo viršuje.'
@@ -96,7 +96,7 @@ steps:
     only: [windows, mac, chromebook]
     away: true
     text: |
-      Ten, kur įklijavote, taip pat pele pažymėkite kelis žodžius (1). Tada paspauskite „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).
+      Ten, kur įklijavote, taip pat pele pažymėkite kelis žodžius (1). Tada laikykite „Ctrl“ ir paspauskite „C“ („Mac“ – „Cmd“ ir „C“).
     image:
       src: media/shared/basics/computer-select.svg
       alt: 'Parašytos eilutės kompiuteryje. 1 – apibrėžti du mėlynai pažymėti antrosios eilutės žodžiai, jų gale – pelės rodyklė.'

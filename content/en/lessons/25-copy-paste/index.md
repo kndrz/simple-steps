@@ -21,7 +21,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Hold your finger on a message until a menu opens. Choose **Copy**.
   - Hold your finger in the box where the text should go. Choose **Paste**.
-  - On a computer, select the text with the mouse and press Ctrl and C, then Ctrl and V. On a Mac, press Cmd instead of Ctrl.
+  - On a computer, select the text with the mouse. Hold Ctrl and press C, then hold Ctrl and press V. On a Mac, press Cmd instead of Ctrl.
 explain:
   diagram: flow
   parts: [message-square, {show: files, look: amber}, sticky-note]
@@ -43,7 +43,7 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      Now for real, all on one device. Open a message someone sent you. Hold your finger on it until a menu opens, then choose **Copy**, or the two small sheets.
+      Now for real, all on one device. Open a message someone sent you. Hold your finger on it until a menu opens. Choose **Copy**, or the two small sheets (they may be at the top of the screen).
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'A messaging app on a phone. A finger is held on a message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
@@ -55,7 +55,7 @@ steps:
     text: |
       Now for real, all on one computer. Open an email someone sent you. Press at the first word of its text, hold the mouse button and move to the last word (1).
 
-      Then press Ctrl and C (Mac: Cmd and C).
+      Then hold Ctrl and press C (Mac: Cmd and C).
     image:
       src: media/shared/basics/computer-copy.svg
       alt: 'An email open on a computer. 1: three lines of its text selected in blue, the mouse pointer at their end, circled.'
@@ -64,7 +64,7 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      Open your notes app and start a new note (no notes app: a chat's box, but do not send). Hold your finger in it, then let go: a bubble appears. Choose **Paste**.
+      Open your notes app and start a new note. No notes app? Use the box of a chat, but do not send. Hold your finger in it, then let go: a bubble appears. Choose **Paste**.
     image:
       src: media/shared/basics/note-paste.svg
       alt: 'A new, empty note on a phone. A finger is held in the note, a dark bubble above it. Enlarged on the right: the first part of the bubble, to paste, is circled.'
@@ -75,9 +75,9 @@ steps:
     only: [windows, mac, chromebook]
     away: true
     text: |
-      Open Notepad, as in the lesson about typing (Mac: a new note in Notes; Chromebook: a new email). Click in its white page.
+      Open Notepad: press Start, type Notepad, then Enter. Mac: start a new note in Notes; Chromebook: a new email. Click in the white page.
 
-      Press Ctrl and V (Mac: Cmd and V): the text appears (1).
+      Hold Ctrl and press V (Mac: Cmd and V): the text appears (1).
     image:
       src: media/shared/basics/computer-paste.svg
       alt: 'A Notepad window on a computer. 1: three pasted lines at the top of its white page, circled.'
@@ -97,7 +97,7 @@ steps:
     only: [windows, mac, chromebook]
     away: true
     text: |
-      Where you pasted it, select a few words with the mouse, the same way (1). Then press Ctrl and C (Mac: Cmd and C).
+      Where you pasted it, select a few words with the mouse, the same way (1). Then hold Ctrl and press C (Mac: Cmd and C).
     image:
       src: media/shared/basics/computer-select.svg
       alt: 'Typed lines on a computer. 1: two words of the second line selected in blue, the mouse pointer at their end, circled.'

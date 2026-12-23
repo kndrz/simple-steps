@@ -64,7 +64,7 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      Dabar tikrai. Raskite užrašų programėlę – jos piktograma panaši į bloknotą. Paspauskite ją.
+      Dabar tikrai. Raskite užrašų programėlę – jos piktograma panaši į bloknotą („Keep“ – lemputė). Paspauskite ją.
 
       Jos nėra? Atverkite bet kurį žinučių pokalbį. Paspauskite rašymo laukelį apačioje.
     image:
@@ -76,9 +76,9 @@ steps:
     only: [windows, mac, chromebook]
     away: true
     text: |
-      Dabar tikrai. Paspauskite pradžios mygtuką ekrano apačioje (1). Įrašykite „Užrašinė“ (2), tada paspauskite „Enter“.
+      Dabar tikrai. Paspauskite pradžios mygtuką ekrano apačioje (1). Įrašykite „Užrašinė“ arba „Notepad“ (2), tada paspauskite „Enter“.
 
-      „Mac“ – atverkite „Užrašus“. „Chromebook“ – pradėkite naują el. laišką.
+      „Mac“ – „Užrašuose“ pradėkite naują užrašą. „Chromebook“ – pradėkite naują el. laišką.
     image:
       src: media/shared/basics/computer-start.svg
       alt: 'Kompiuterio ekranas. 1 – apibrėžtas pradžios mygtukas apačioje. Virš jo atvertas pradžios meniu; 2 – apibrėžtas jo paieškos laukelis viršuje.'
@@ -111,7 +111,7 @@ steps:
     only: [android, iphone]
     away: true
     text: |
-      Paspauskite iškart už žodžio, kad brūkšnelis mirksėtų ten (1).
+      Sąraše paspauskite iškart už žodžio, kad brūkšnelis mirksėtų ten (1).
 
       Spauskite rodyklę su kryželiu (2), kol žodis išnyks. Tada parašykite jį iš naujo.
     image:
@@ -122,7 +122,7 @@ steps:
     only: [windows, mac, chromebook]
     away: true
     text: |
-      Spustelėkite iškart už žodžio, kad brūkšnelis mirksėtų ten (1).
+      Sąraše spustelėkite iškart už žodžio, kad brūkšnelis mirksėtų ten (1).
 
       Spauskite „Backspace“ (2), kol žodis išnyks. Tada parašykite jį iš naujo. „Mac“ šis klavišas vadinasi „delete“.
     image:
