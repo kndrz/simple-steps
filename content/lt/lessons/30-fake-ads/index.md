@@ -67,7 +67,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      DI paaiškins, kas šioje reklamoje įtartina.
+      DI paaiškins, kas šioje reklamoje įtartina. Matėte panašią reklamą patys? Vėliau įklijuokite jos žodžius vietoj pavyzdžio.
     there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
     prompt: |
       Mačiau šią reklamą. Ar tai sukčiai? Kas čia įtartina?
@@ -85,7 +85,6 @@ steps:
       call:
         - them: Čia jūsų investicijų konsultantė. Pradžiai užtenka 250 €, padiktuokite kortelės numerį.
         - me: Ne, ačiū.
-    tip: Bankas kartais dar gali sustabdyti mokėjimą, todėl neatidėliokite. Tada praneškite policijai.
-    warning: 'Jau pervedėte pinigų? Tuoj pat skambinkite savo bankui: numeris ant kortelės.'
+    warning: 'Jau pervedėte pinigų? Tuoj pat skambinkite savo bankui (numeris ant kortelės): mokėjimą kartais dar galima sustabdyti.'
 ---
 Taip apgaunami ir atsargūs žmonės: reklama atrodo tikra, o veidas pažįstamas.
