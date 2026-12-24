@@ -66,7 +66,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Paspauskite savo tinklą (1) – tą patį pavadinimą, kaip lipduke. Spynelė prie jo reiškia, kad reikės slaptažodžio. Įrašykite jį (2) ir paspauskite **Prisijungti** (3).
+    text: Paspauskite savo tinklą (1) – tą patį pavadinimą kaip lipduke. Spynelė prie jo reiškia, kad reikės slaptažodžio. Įrašykite jį (2) ir paspauskite **Prisijungti** (3).
     image:
       src: media/shared/wifi/android-join.svg
       alt: 'Du telefonai. 1 – tinklų sąraše apibrėžtas pirmasis tinklas su spynos ženklu. 2 – atsivėrusiame lange apibrėžtas slaptažodžio laukelis. 3 – apibrėžtas tamsus mygtukas po juo.'
@@ -76,7 +76,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Paspauskite savo tinklą (1) – tą patį pavadinimą, kaip lipduke. Spynelė prie jo reiškia, kad reikės slaptažodžio. Įrašykite jį (2) ir paspauskite žodį viršuje dešinėje (3).
+    text: Paspauskite savo tinklą (1) – tą patį pavadinimą kaip lipduke. Spynelė prie jo reiškia, kad reikės slaptažodžio. Įrašykite jį (2) ir paspauskite žodį viršuje dešinėje (3).
     image:
       src: media/shared/wifi/iphone-join.svg
       alt: 'Du „iPhone“ ekranai. 1 – tinklų sąraše apibrėžtas pirmasis tinklas su spynos ženklu. 2 – apibrėžtas slaptažodžio laukelis. 3 – apibrėžtas žodis viršuje dešinėje.'

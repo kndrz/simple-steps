@@ -82,7 +82,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Įjunkite **Sinchronizuoti šį „iPhone“**. Planšetėje parašyta „Sinchronizuoti šį „iPad““. Jau įjungta? Kopijos jau daromos.
+    text: Įjunkite **Sinchronizuoti šį „iPhone“**. Planšetėje vietoj „iPhone“ parašyta „iPad“. Jau įjungta? Kopijos jau daromos.
     image:
       src: media/shared/backup/iphone-switch.svg
       alt: „iPhone“ nuotraukų nustatymų puslapis. Apibrėžtas jungiklis pirmojoje eilutėje, dar išjungtas. Dešinėje ta pati eilutė padidinta.
@@ -92,7 +92,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: 'Grįžkite į pagrindinį ekraną su nuotraukomis: spauskite rodyklę atgal. Paspauskite profilio nuotrauką ar raidę viršuje dešinėje (1). Prie debesėlio (2) parašyta, kad baigta, ar kiek dar liko? Abiem atvejais pavyko: kopija veikia.'
+    text: Rodykle atgal grįžkite į pagrindinį ekraną. Paspauskite profilio nuotrauką ar raidę (1). Prie debesėlio (2) parašyta, kad baigta, ar kiek liko? Kopija veikia.
     image:
       src: media/shared/backup/android-done.svg
       alt: 'Du telefonai su „Google“ nuotraukomis. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – atsivėrusiame lange apibrėžta eilutė su debesėliu ir varnele.'
