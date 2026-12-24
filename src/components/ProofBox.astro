@@ -18,15 +18,19 @@ const { lang, labelLang, id } = Astro.props;
 const t = makeT(lang);
 ---
 <div class="proof" data-proof lang={labelLang} hidden>
-  <input class="proof-input" type="file" accept="image/*" id={id} data-proof-input />
-  <label class="button proof-pick" for={id} data-proof-pick data-again={t('player.proof.again')}>
-    <ImagePlus class="icon" /><span data-proof-label>{t('player.proof.pick')}</span>
+  {/* The input is the control screen readers and the keyboard meet, named by the key's words; the
+       key drawn over it is for eyes and fingers only, so the name is not said twice. */}
+  <input class="proof-input" type="file" accept="image/*" id={id} aria-labelledby={`${id}-label`} data-proof-input />
+  <label class="button proof-pick" for={id} aria-hidden="true" data-proof-pick data-again={t('player.proof.again')}>
+    <ImagePlus class="icon" /><span id={`${id}-label`} data-proof-label>{t('player.proof.pick')}</span>
   </label>
   <p class="proof-paste">{t('player.proof.paste')}</p>
   <div class="proof-shown" data-proof-shown hidden>
-    <p class="proof-done" role="status"><PartyPopper class="icon" /><span>{t('player.proof.done')}</span></p>
+    <p class="proof-done"><PartyPopper class="icon" /><span>{t('player.proof.done')}</span></p>
     <img class="proof-img" alt={t('player.proof.alt')} data-proof-img />
   </div>
   <p class="proof-wrong" role="alert" data-proof-wrong hidden>{t('player.proof.wrong')}</p>
+  {/* Said when the picture shows: a live line that is always in the page (one that appears is not always heard). */}
+  <p class="visually-hidden" role="status" data-proof-status data-done={t('player.proof.done')}></p>
   <p class="proof-note">{t('player.proof.note')}</p>
 </div>

@@ -26,7 +26,11 @@
 #   žingsnis, perskaitomas iki galo prieš pradedant (prašymas laukia tik kelias minutes). 1 ir 2 žingsniai – read,
 #   ne spot: spot žingsniui reikia paveikslėlio (taisyklė kind), o kortelės ar pavyzdys ir paveikslėlis viename
 #   žingsnyje negali būti (taisyklė example). 3 žingsnio piešinys – code-first.svg (1 – PIN1 apskritimai,
-#   2 – „Atšaukti“), ne two-codes.svg: jo 2 (PIN2) šiame žingsnyje nevedamas, o įspėjimo „Atšaukti“ jame nėra.
+#   2 – „Atšaukti“), ne two-codes.svg: jo 2 (PIN2) šiame žingsnyje nevedamas, o „Atšaukti“ jame nepažymėtas.
+# - 2026-12-24, po peržiūros prieš sujungimą: 3 žingsnio įspėjimo nebėra, „Atšaukti“ – tekste, prieš PIN1 nebe po jo:
+#   „Sutampa – PIN1. Nesutampa ar nieko nepradėjote – Atšaukti“ (smart-id.com: „atšaukite užklausą“, žr. aukščiau).
+#   Tekstas sako įrašyti, ko prašo bankas; patarimas – kad naudotojo ID ar asmens kodą rašyti galima tik tikrame banko
+#   puslapyje ar programėlėje (bankų prisijungimo forma jų prašo prieš kodą: peržiūros radinys, ne skaityta čia).
 # - „Smart-ID“, PIN1 ir PIN2 – programėlės žodžiai, kuriuos žmonės žino. Jie yra ir žingsnių tekste, kortelėse bei
 #   pavyzdyje, kurių country: išvardyti negali; angliška pamoka (šablonas) ten rašo bendrais žodžiais.
 # Ekranas nupieštas pagal smart-id.com paveikslėlį: paslaugos pavadinimas viršuje, eilutė „ką tvirtinate“, kodo
@@ -65,7 +69,7 @@ country:
   summary: Smart-ID and its two codes
   short 1: Smart-ID and the names of its two codes, PIN1 and PIN2
   short 4: PIN2, the code that confirms a payment
-  step 3 tip: 'Smart-ID: three codes to choose from, a PIN locked after three wrong tries'
+  step 3 tip: 'Smart-ID: three codes to choose from, a PIN locked after three wrong tries; a bank login asks for a user ID or personal code'
 steps:
   - title: 'Pažiūrėkite: du prašymai'
     kind: read
@@ -90,14 +94,13 @@ steps:
     kind: do
     away: true
     text: |
-      Atverkite banko programėlę ar puslapį ir pasirinkite „Smart-ID“. Palyginkite kontrolinius kodus ir įveskite PIN1 (1).
+      Atverkite banko programėlę ar puslapį, pasirinkite „Smart-ID“ ir įrašykite, ko prašo bankas. Palyginkite kontrolinius kodus. Sutampa – įveskite PIN1 (1). Nesutampa ar nieko nepradėjote – spauskite **Atšaukti** (2).
 
       Prisijungiate tame pačiame telefone? „Smart-ID“ atsidarys pati: patikrinkite, kas prašo.
     image:
       src: media/shared/services/code-first.svg
       alt: Telefonas su kodo ekranu, jo apatinė dalis padidinta. Viršuje apibrėžti keturi apskritimai kodui, pažymėti 1. Apačioje kairėje apibrėžtas atšaukimo mygtukas, pažymėtas 2.
       marked: [Atšaukti]
-    tip: „Smart-ID“ kartais parodo tris kodus. Paspauskite tą, kurį matote banko puslapyje. Tris kartus neteisingai įvestas PIN laikinai užblokuojamas.
-    warning: Nieko nepradėjote, o telefonas prašo PIN? Spauskite **Atšaukti** (2).
+    tip: „Smart-ID“ kartais parodo tris kodus. Paspauskite tą, kurį matote banko puslapyje. Tris kartus neteisingai įvestas PIN laikinai užblokuojamas. Bankas prašo naudotojo ID ar asmens kodo? Juos rašyti galima, bet tik tikrame banko puslapyje ar programėlėje.
 ---
 Šiai pamokai reikia programėlės, kuria telefone patvirtinate prisijungimą. Dar jos neturite? Įsidiegti padės jūsų bankas.

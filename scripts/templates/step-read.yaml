@@ -1,8 +1,0 @@
-  - title: TODO __TITLE__
-    kind: read # an idea, a fact or advice for later: no tick; one idea, short (docs/LESSONS.md#step-kinds)
-    text: |
-      TODO One idea in two or three short paragraphs.
-    image:
-      # A drawing of the idea (docs/CAPTURE.md#drawings-without-words), e.g. __MEDIA____N__.webp
-      src: media/placeholder.svg
-      alt: TODO What the picture shows, in a short sentence.

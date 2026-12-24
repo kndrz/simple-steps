@@ -157,6 +157,7 @@ const lists = [
   import { $, confirmButton, downloadJson, fmt, must, pageData, say } from '../../lib/client/ui';
   import { exportMyData } from '../../lib/client/data';
   import { showLookBacks } from '../../scripts/look-back';
+  import { comeBackKey } from '../../scripts/come-back';
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const s = pageData<Record<string, any>>('page-strings');
@@ -239,9 +240,15 @@ const lists = [
     }
   });
 
-  // The learner's progress, word code and login key on this device (src/lib/progress › deleteProgress).
+  // The learner's progress, word code and login key on this device (src/lib/progress › deleteProgress),
+  // and "Got it" on the come-back card, so the lessons start as on a new device.
   confirmButton($('[data-confirm-root="device"]'), () => {
     const wasLoggedIn = deleteProgress();
+    try {
+      localStorage.removeItem(comeBackKey());
+    } catch {
+      /* storage switched off: nothing was kept */
+    }
     render();
     drawLookBacks(); // the deleted learner's look back goes with the rest
     if (wasLoggedIn) {

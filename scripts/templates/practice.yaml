@@ -1,18 +1,25 @@
-# "Check yourself" for this lesson (docs/LESSONS.md#try-it-and-check-yourself): 2 or 3 questions on
-# what the lesson teaches (teaches:), at least one a situation ("A message says … What do you do?").
-# 2 to 4 answers each; the wrong ones are mistakes a beginner really makes. Every answer says why.
+# The Test of the lesson (docs/LESSONS.md#see-do-your-own-test): 2 or 3 questions, each a new
+# example to judge, never "which button did the lesson name". 2 to 4 answers each; the wrong ones
+# are mistakes a beginner really makes. Every answer says why, in one line.
 # Write the right answer first if you like: the site mixes the order, the same in every language.
 # A picture (image: src, alt) helps; never one with a tick or a cross on an answer.
-# A Try it screen on a step goes in this file too (try:, same page of the docs).
+# No Try it (try:) and no task for the done page (own:): Do and Your own are steps of the lesson.
 check:
-  - question: TODO A situation from the lesson, e.g. "A message says your parcel waits and asks for your card. What do you do?"
+  - question: TODO A new example to judge, e.g. A text from a new number asks for money quickly. What is it?
     answers:
       - text: TODO The right answer, in the lesson's words
         right: true
         why: TODO Why it is right, in one line
       - text: TODO A mistake a beginner really makes
         why: TODO Why not, and what to do instead
-  - question: TODO A second question on the lesson's main point
+  - question: TODO An example that looks the same but is fine (or the other way round)
+    answers:
+      - text: TODO The right answer
+        right: true
+        why: TODO Why it is right
+      - text: TODO Another real mistake
+        why: TODO Why not
+  - question: TODO A third example, or delete this question if two say it all
     answers:
       - text: TODO The right answer
         right: true

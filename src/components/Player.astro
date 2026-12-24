@@ -35,7 +35,7 @@ import { comeBackStep, wayBackLines } from '../lib/come-back';
 import { BROWSER_WAYS, type BackWay, type BrowserWay, backFamily, openLink, stepForWay } from '../lib/open-link';
 import { fill, isDetourTarget, practiceFor, renderInline, renderMarkdown, type LocalizedLesson, wayBackPictures } from '../lib/content';
 import { makeT, stepTabTitle } from '../lib/i18n';
-import { hasTick } from '../lib/schema';
+import { hasTick, ticksOf } from '../lib/schema';
 import { localeHref } from '../lib/urls';
 
 interface Props {
@@ -174,7 +174,7 @@ const extra: ('tabs' | 'tip')[] = [
     {/* A laptop: the stones in the bar's empty middle, so the step's words get their row
          (player.css; the stones under "Step 3 of 8" stay for every other size). Decoration only. */}
     <div class="player-bar-stones" data-squeeze-skip>
-      <Stones total={total} current={position} steps={list} />
+      <Stones total={total} current={position} steps={list} ticks={ticksOf(lesson.data)} />
     </div>
     <a class="button button-secondary button-small" href="#help" data-help-open data-squeeze-label="2">
       <CircleQuestionMark class="icon" /><span class="key-label">{t('help.open')}</span>
@@ -191,7 +191,7 @@ const extra: ('tabs' | 'tip')[] = [
         <!-- "Step 3 of 8" above the stones, so the stones keep one row (tests/e2e/fold.spec.ts). -->
         <div class="step-progress" lang={labelLang}>
           <p class="step-count">{t('player.stepOf', { n: position, total })}</p>
-          <Stones total={total} current={position} steps={list} />
+          <Stones total={total} current={position} steps={list} ticks={ticksOf(lesson.data)} />
         </div>
         <h1>{f(step.title)}</h1>
         {/* Right under the title, before the picture and the text: read before the step says "type

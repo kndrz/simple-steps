@@ -14,9 +14,9 @@ check:
         why: 'Įprastas darbo skelbimas: pelno nežada, numerio neprašo.'
   - question: 'Draugė sako: „Bet juk ji pati kalba vaizdo įraše!“ Ką atsakote?'
     answers:
-      - text: Veidą ir balsą gali sukurti DI. Pažiūrėk jos pačios svetainėje.
+      - text: Veidą ir balsą gali sukurti DI. Pažiūrėk jos oficialioje paskyroje ar svetainėje.
         right: true
-        why: Sukčiai tokį įrašą sukuria iš tikrų įrašų. Pačios žmogaus svetainėje apie tai nebus nė žodžio.
+        why: Sukčiai tokį įrašą sukuria iš tikrų įrašų. Jos pačios paskyroje apie tai nebus nė žodžio.
       - text: Tada, matyt, tiesa.
         why: 'Šiandien veidas ir balsas nieko neįrodo: DI moka sukurti abu.'
       - text: Įnešk nedaug ir pažiūrėsi.
