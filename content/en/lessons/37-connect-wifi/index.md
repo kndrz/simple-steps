@@ -51,7 +51,7 @@ steps:
       alt: 'Two phones. 1: at the top of Settings, the search box with a magnifier, circled. 2: in the search results, the line with the Wi-Fi sign, circled.'
       marked: [magnifier, Wi-Fi]
       unmarked: {Settings: earlier}
-    tip: Wi-Fi is off? Switch on the switch at the top of the list.
+    tip: Wi-Fi is off? Turn on the switch at the top of the list.
   - title: Open the Wi-Fi list
     kind: do
     only: [iphone]
@@ -62,7 +62,7 @@ steps:
       alt: 'The iPhone''s Settings. 1: the line with the Wi-Fi sign, circled. On the right, the same line enlarged.'
       marked: [Wi-Fi]
       unmarked: {Settings: earlier}
-    tip: Wi-Fi is off? Switch on the switch at the top of the list.
+    tip: Wi-Fi is off? Turn on the switch at the top of the list.
   - title: Join the network
     kind: do
     only: [android]
@@ -77,7 +77,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Press your network (1), the same name as on the sticker. A lock next to it means it needs a password. Type it (2) and press the word at the top right (3).
+    text: Press your network (1), the same name as on the sticker. A lock next to it means it needs a password. Type it (2) and press Join at the top right (3).
     image:
       src: media/shared/wifi/iphone-join.svg
       alt: 'Two iPhone screens. 1: in the list of networks, the first network with a lock sign, circled. 2: the password box, circled. 3: the word at the top right, circled.'
