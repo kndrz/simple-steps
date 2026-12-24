@@ -234,7 +234,10 @@ Rules for a new drawing (unit tests check the words and the mark; the rest is fo
 - 1200 × 750, SVG, a few KB. Describe it in `alt:` in every language: name the app and the address.
 - **A phone screen is small.** Draw the whole phone, so the address at its top stays in sight, frame
   the part that matters and show it again beside the phone, enlarged, with the mark there
-  (`shared/chatgpt/phone-*.svg`). Two steps on two screens: two phones with an arrow between them,
+  (`shared/chatgpt/phone-*.svg`). One device per drawing: a step written per device (`only:`) gets its
+  own phone, numbered from 1 on that phone (`phone-plus-android.svg`, `phone-plus-iphone.svg`, and
+  `plus.svg` for a computer), never two phones whose numbers run on from one to the other. The
+  enlarged part keeps every ring whole inside its frame. Two steps on two screens: two phones with an arrow between them,
   numbered (`phone-camera.svg`).
 - When the app moves a button, redraw: a drawing of one app's screen goes stale like a screenshot
   does (`reviewed:` in the lesson, [LESSONS.md](LESSONS.md)).

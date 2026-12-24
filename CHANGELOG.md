@@ -8,6 +8,10 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- **"+ then Photos" drawn one device at a time**: `shared/chatgpt/phone-plus-android.svg` and
+  `phone-plus-iphone.svg`, each one phone numbered 1 and 2 with every mark whole in the enlarged part,
+  replace the picture of two phones with four numbers as lessons are written per device; the
+  computer's `plus.svg` shows its menu as it is (paper clip, web search, then greyed lines).
 - **Lessons 36 and 37, plainer words** after a beginner's walk: lesson 36 moves to level Everyday (it has no
   AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
