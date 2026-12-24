@@ -1185,7 +1185,8 @@ forks should read **Changed** and **Removed** before pulling).
   there is more. Lesson 0's tabs step says it in one line: the key opens the site in a new tab,
   the lesson stays open, try it and come back (how to come back moved into its tip).
   "Stuck?" has its key back to the step, **✕ Back to the step**, at the top of the sheet, pinned
-  there while it scrolls (it was at the end, three screens down on a phone).
+  there while it scrolls (it was at the end, three screens down on a phone). A detour key ("Not
+  sure how to take a screenshot?") stands right under the step's words, before Copy and Open.
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag

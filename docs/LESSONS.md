@@ -1013,7 +1013,8 @@ second group a way out and back, without slowing down the first:
 detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
 ```
 
-- The step gets a second key with these words under its text. It opens that lesson, for the
+- The step gets a second key with these words right under its text, before Copy and Open (live
+  review 2026-12-24: after the Open key it stood under Back / Next on a phone). It opens that lesson, for the
   learner's own device. On each of its pages a key leads back to the very step they left, and at
   its end that key is the main one; going back is always up to them. On a detour the last
   step's main key itself goes back ("Back to where you were"): the questions wait for another day.

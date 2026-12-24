@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { builtPages } from './helpers';
 
 /** A step can send the learner to learn a skill, and bring them back to that very step (src/scripts/detour.ts). */
 const STEP = 'lessons/26-buy-cinema-ticket/3/';
@@ -50,4 +52,40 @@ test('on a detour the last step goes straight back, after the learner sees their
 test('without a detour the last step leads on to the questions', async ({ page }) => {
   await page.goto('lessons/31-take-screenshot/android/5/');
   await expect(page.locator('.player-nav [rel="next"]')).toHaveAttribute('href', /31-take-screenshot\/check\//);
+});
+
+/**
+ * The detour key stands right under the step's words, before the Copy and Open keys (live review
+ * 2026-12-24, F7): after the Open key it stood under Back / Next at 360 × 640, and a learner who
+ * could not take a screenshot left for the site without seeing it. Every step with a detour, in
+ * every language; on the review's step it starts above Back / Next.
+ */
+test("the detour key stands right under the step's words, before the Copy and Open keys", async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'phone size');
+  await page.setViewportSize({ width: 360, height: 640 });
+  const steps = builtPages().filter(
+    (p) => /lessons\/[^/]+\/(?:[^/]+\/)?\d+\/$/.test(p) && readFileSync(`dist/${p}index.html`, 'utf8').includes('class="detour"'),
+  );
+  expect(steps).toContain(STEP);
+  test.setTimeout(30_000 + steps.length * 3_000);
+  const misses: string[] = [];
+  for (const path of steps) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    const found = await page.evaluate(() => {
+      const say = document.querySelector('.player-say')!;
+      const detour = say.querySelector<HTMLElement>(':scope > .detour');
+      if (!detour) return 'no detour key in the step’s words';
+      const before = detour.previousElementSibling;
+      if (!before?.matches('.step-text')) return `the detour key follows .${before?.classList[0] ?? 'nothing'}, not the step's words`;
+      const key = detour.querySelector('a, button')!.getBoundingClientRect();
+      const first = say.querySelector(':is([data-prompt-copy]:not([hidden]), [data-open])');
+      if (first && first.getBoundingClientRect().top < key.top) return 'the detour key stands under the Copy or Open key';
+      return { top: key.top, keys: document.querySelector('.player-nav')!.getBoundingClientRect().top };
+    });
+    if (typeof found === 'string') misses.push(`${path}: ${found}`);
+    else if (path === STEP && found.top > found.keys - 12)
+      misses.push(`${path}: the detour key starts at ${Math.round(found.top)}, under Back / Next at ${Math.round(found.keys)}`);
+  }
+  expect(misses).toEqual([]);
 });

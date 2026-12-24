@@ -231,13 +231,15 @@ const extra: ('tabs' | 'tip')[] = [
           <div class="step-text" set:html={renderMarkdown(step.text, lesson.lang, src)} />
         )
       }
+      {/* The skill the step needs, for who does not have it yet: a short lesson, then back to this
+           step. Right under the words, before Copy and Open (live review 2026-12-24, F7: after the
+           Open key it stood under Back / Next, and learners left for the site without it). */}
+      {step.detour && <DetourKey detour={step.detour} from={lesson} position={position} title={step.title} lang={lang} />}
       {step.prompt && <PromptCopy text={f(step.prompt)} lang={lang} labelLang={labelLang} textLang={lesson.lang} order={open ? 1 : undefined} />}
       {/* On a Try it step the key waits as a plain one until the practice is finished, then turns amber. */}
       {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first afterPractice={Boolean(practice)} said={`${step.text} ${step.warning ?? ''}`} order={step.prompt && !practice ? 2 : undefined} then={step.there && f(step.there)} />}
       {step.field && <PracticeField label={f(step.field)} textLang={lesson.lang} id={`field-${n}`} />}
       {step.proof && <ProofBox lang={lang} labelLang={labelLang} id={`proof-${n}`} />}
-      {/* The skill the step needs, for who does not have it yet: a short lesson, then back to this step. */}
-      {step.detour && <DetourKey detour={step.detour} from={lesson} position={position} title={step.title} lang={lang} />}
       {/* The step's one careful line right after its words, read with them: on a laptop it is on the first screen (look round 4: after "Explain it simply" it stood under Back / Next). */}
       {
         step.warning && (
