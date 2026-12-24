@@ -203,6 +203,17 @@ test('delete my progress on this device asks once, then deletes', async ({ page 
   expect(await deviceProgress(page)).toEqual({});
 });
 
+test('delete my progress also brings the come-back card back, so the lessons start as on a new device', async ({ page }) => {
+  await page.goto(`${lesson}1/`);
+  const key = `${config.siteId}:come-back:v1`;
+  await page.evaluate((k) => localStorage.setItem(k, 'closed'), key);
+  await page.goto(`progress/`);
+  await page.getByRole('button', { name: t('progress.deleteDevice') }).click();
+  await page.getByRole('button', { name: t('progress.deleteDeviceYes') }).click();
+  await expect(page.getByRole('status')).toHaveText(t('progress.deletedDevice'));
+  expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBeNull();
+});
+
 /**
  * Finding 1 of the 2026-12-20 review: a tab opened earlier kept a copy of the progress and wrote
  * it back. A tick there erased what a newer tab saved, and after "Delete my progress" in another

@@ -70,6 +70,8 @@ const named = order && open.name ? t('open.named', { name: open.name }) : undefi
   >
     {order && <span class="open-n">{order}.</span>}<span>{named ?? (rest.length ? [lead, pieces.map((piece, i) => (i ? [<wbr />, piece] : piece)), rest.join(open.address)] : lead)}</span>
     <ExternalLink class="icon" />
+    {/* On a step the way back under it does not say "new tab" (under the short version it starts with it): the key says so to screen readers. */}
+    {first && <span class="visually-hidden"> {t('open.newTab')}</span>}
   </a>
   {cookieKey && <p class="open-cookies">{cookieBefore}<strong>{cookieKey}</strong>{cookieAfter}</p>}
   {/* Numbered only after "1. Copy, 2. Open": a step with no words to copy has nothing to count from. */}
