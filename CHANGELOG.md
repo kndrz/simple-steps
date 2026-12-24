@@ -1203,6 +1203,8 @@ forks should read **Changed** and **Removed** before pulling).
   `start.lesson` and `start.where`.
 
 ### Fixed
+- The question before a printed card's progress is added ("Add the progress from this card? Nothing
+  is deleted.") is blue, not the red that means careful.
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag
