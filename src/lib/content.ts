@@ -99,7 +99,7 @@ function validatePublishedLessons(): Promise<void> {
       openWords: (lang) => openWordsOf(localeFiles[lang] as Parameters<typeof openWordsOf>[0]),
       textBudget: (lang) => textBudgetOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
       patternStrict: (lang) => patternStrictOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
-      // The optional word lists: rule first-visit is an error, and rule label skips a cookie window's key.
+      // The optional word lists: rule label skips a cookie window's key.
       hintWords: (lang) => hintWordsOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
       offWords: (lang) => offWordsOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
       playerKeys: (lang) => playerKeysOf(localeFiles[lang] as { player?: Record<string, unknown> } | undefined),

@@ -111,14 +111,14 @@ steps:
     text: |
       Raskite ekraną, kur įstrigote (arba kurio nesuprantate), ir padarykite jo kopiją. Pridėkite ją taip pat, kaip filtro kopiją.
 
-      Įklijavę klausimą, vietoj daugtaškio parašykite, ką norite padaryti.
-    prompt: Noriu … Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį.
+      Laukelyje pirmiausia parašykite, ką norite padaryti, pavyzdžiui: „Noriu nusipirkti traukinio bilietą.“ Tada įklijuokite klausimą.
+    prompt: Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį.
     there: Ten spauskite **+** (1), **Nuotraukos** (2) ir kopiją. Įklijuokite klausimą, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
       marked: [+, Nuotraukos]
-    tip: 'Pavyzdžiui: „Noriu nusipirkti traukinio bilietą.“ Mygtuko, kurį nurodė DI, nėra? Parašykite: **Tokio mygtuko nematau.**'
+    tip: 'Mygtuko, kurį nurodė DI, nėra? Parašykite: **Tokio mygtuko nematau.**'
   - title: Dabar – jūsų ekranas
     kind: do
     only: [iphone]
@@ -126,14 +126,14 @@ steps:
     text: |
       Raskite ekraną, kur įstrigote (arba kurio nesuprantate), ir padarykite jo kopiją. Pridėkite ją taip pat, kaip filtro kopiją.
 
-      Įklijavę klausimą, vietoj daugtaškio parašykite, ką norite padaryti.
-    prompt: Noriu … Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį.
+      Laukelyje pirmiausia parašykite, ką norite padaryti, pavyzdžiui: „Noriu nusipirkti traukinio bilietą.“ Tada įklijuokite klausimą.
+    prompt: Ekrano kopijoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį.
     there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), kopiją. Įklijuokite klausimą, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu pirmoji eilutė su paveikslėliu.'
       marked: [+, Nuotraukų biblioteka]
-    tip: 'Pavyzdžiui: „Noriu nusipirkti traukinio bilietą.“ Mygtuko, kurį nurodė DI, nėra? Parašykite: **Tokio mygtuko nematau.**'
+    tip: 'Mygtuko, kurį nurodė DI, nėra? Parašykite: **Tokio mygtuko nematau.**'
   - title: Dabar – jūsų ekranas
     kind: do
     only: [windows, mac]
