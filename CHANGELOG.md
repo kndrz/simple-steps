@@ -63,6 +63,9 @@ forks should read **Changed** and **Removed** before pulling).
   editions of sites, numbers and dates, one spelling, where a slot goes in a sentence.
 
 ### Fixed
+- Lessons 3 and 16: the last step said to press **Finish**, but questions follow it, so its key says
+  **Continue**; the text now names that key. The test of the keys' words knows that a lesson with
+  questions ends its last step with Continue.
 - On a laptop the words to copy fold to three lines, as on a phone, and Back / Next never cut a
   line of "3. There…" or the cookie line (lesson 11 at 1366×768).
 - A step written for computers only that shows your screenshot (`proof: true`) keeps the file key

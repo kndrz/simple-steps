@@ -136,7 +136,7 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      Trumpas, naudojamas ir kitur ar jį kas nors žino? Keiskite. Geras? Spauskite **Baigti**.
+      Trumpas, naudojamas ir kitur ar jį kas nors žino? Keiskite. Geras? Spauskite **Toliau**.
 
       „Gmail“: spauskite **Atidaryti myaccount.google.com**, prisijunkite senu slaptažodžiu. Naują įveskite dukart, tada **Keisti slaptažodį**.
 
