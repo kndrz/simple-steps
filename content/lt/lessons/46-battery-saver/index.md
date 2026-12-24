@@ -5,7 +5,7 @@
 #   priemonė“ (https://support.google.com/android/answer/7664692?hl=lt, skaityta 2026-12-24). Gamintojai kelią vadina
 #   skirtingai, todėl 2 žingsnis moko ieškoti (didinamasis stiklas nustatymuose, kaip 27 ir 37 pamokose). Jungiklio
 #   užrašas šaltinyje neperskaitytas, todėl 4 žingsnis sako „jungiklį viršuje“. „Samsung“ pavadinimas
-#   tiksliai neperskaitytas (ushl.samsung.com/lt: „…su energijos taupymo režimu“), todėl tip moko ieškoti „energijos taup“.
+#   tiksliai neperskaitytas (ushl.samsung.com/lt: „…su energijos taupymo režimu“), todėl 2 žingsnis moko ieškoti „energijos“.
 # - „iPhone“ („iOS 26“): Nustatymai › „Akumuliatorius“ › (iPhone 15 ir naujesni) „Energijos režimas“ › jungiklis
 #   (https://support.apple.com/101604; lietuviški žodžiai – https://support.apple.com/lt-lt/guide/iphone/iphcab9aecd1/26/ios/26:
 #   „Akumuliatorius“, „Energijos režimas“, „Energijos tausojimo režimas sumažina jūsų „iPhone“ naudojamos energijos
@@ -24,7 +24,7 @@ level: everyday
 teaches: [battery-saver]
 platforms: [android, iphone]
 short:
-  - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite didinamąjį stiklą ir parašykite „tausoj“. Atidarykite eilutę **Akumuliatoriaus tausojimo priemonė** ir įjunkite jungiklį.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite didinamąjį stiklą ir parašykite „tausojimo“. Atidarykite eilutę **Akumuliatoriaus tausojimo priemonė** ir įjunkite jungiklį.
   - „iPhone“ telefone atidarykite programėlę **Nustatymai**, tada eilutę **Akumuliatorius**. Įjunkite jungiklį **Energijos tausojimo režimas**.
   - Įkrovę telefoną, tą patį jungiklį galite išjungti.
 steps:
@@ -40,13 +40,15 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite programėlę **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „tausoj“ ir atidarykite eilutę **Akumuliatoriaus tausojimo priemonė** (2).
+      Atidarykite programėlę **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite „tausojimo“ ir atidarykite eilutę **Akumuliatoriaus tausojimo priemonė** (2).
+
+      „Samsung“ telefone parašykite „energijos“ ir atidarykite rastą eilutę apie energijos taupymą.
     image:
       src: media/shared/basics/battery-open-android.svg
       alt: 'Du „Android“ telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta pirmoji eilutė su akumuliatoriaus ženklu.'
       marked: [Akumuliatoriaus tausojimo priemonė]
       unmarked: {Nustatymai: earlier}
-    tip: „Samsung“ telefone parašykite „energijos taup“ ir atidarykite rastą eilutę.
+    tip: Nieko nerado? Parašykite tik „akumuliator“ ir ieškokite eilutės apie tausojimą.
   - title: Raskite tausojimo režimą
     kind: do
     only: [iphone]
@@ -63,7 +65,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Įjunkite jungiklį viršuje (1). Telefonas taupys energiją, kol jo neišjungsite.
+    text: Įjunkite jungiklį viršuje (1). Telefonas taupys energiją, kol šį jungiklį vėl išjungsite.
     image:
       src: media/shared/basics/battery-on-android.svg
       alt: 'Du „Android“ telefonai. 1 – puslapio viršuje apibrėžtas išjungtas jungiklis. Paskui jungiklis žalias, įjungtas.'
@@ -77,4 +79,4 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – apibrėžtas išjungtas jungiklis. Paskui jungiklis žalias, o akumuliatoriaus ženklas viršuje dešinėje – geltonas.'
       marked: [Energijos tausojimo režimas]
 ---
-Akumuliatorius dabar ištvers ilgiau. Įkrovę telefoną, tą patį jungiklį galite išjungti.
+Tausojimo režimas nieko neištrina. Įkrovę telefoną, jį išjungsite tuo pačiu jungikliu.

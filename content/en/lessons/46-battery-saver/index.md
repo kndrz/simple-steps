@@ -15,7 +15,7 @@ status: published
 order: 116
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "5815da9b76dd", practice: "ad2b33b056fb"}
+translatedFrom: {lang: lt, source: "be87f6eeba40", practice: "fafc2c6bc2ca"}
 title: Make your battery last longer
 summary: Your phone is running low and home is far away? Turn on power saving mode, and the battery lasts longer.
 minutes: 3
@@ -41,12 +41,14 @@ steps:
     away: true
     text: |
       Open **Settings** and press the magnifying glass (1). Type “saver” and open **Battery Saver** (2).
+
+      On a Samsung phone, type “power” and open the line about power saving.
     image:
       src: media/shared/basics/battery-open-android.svg
       alt: 'Two Android phones. 1: at the top of Settings, the search box with a magnifying glass is outlined. 2: in the results, the first line with a battery sign is outlined.'
       marked: [Battery Saver]
       unmarked: {Settings: earlier}
-    tip: On a Samsung phone, type “power saving” and open **Power saving**.
+    tip: Nothing found? Type just “battery” and look for the line about saving.
   - title: Find power saving mode
     kind: do
     only: [iphone]
@@ -63,7 +65,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Turn on the switch at the top (1). The phone saves power until you turn it off.
+    text: Turn on the switch at the top (1). The phone saves power until you turn this switch off again.
     image:
       src: media/shared/basics/battery-on-android.svg
       alt: 'Two Android phones. 1: at the top of the page, a switch that is off is outlined. Then the switch is green, on.'
@@ -77,4 +79,4 @@ steps:
       alt: 'Two iPhones. 1: a switch that is off is outlined. Then the switch is green, and the battery sign at the top right is yellow.'
       marked: [Low Power Mode]
 ---
-The battery now lasts longer. Once the phone is charged, you can turn the same switch off.
+Power saving mode deletes nothing. Once the phone is charged, you turn it off with the same switch.

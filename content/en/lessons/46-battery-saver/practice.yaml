@@ -17,7 +17,7 @@ check:
         why: Nothing is broken. That is how the phone saves power.
       - text: No, that is how the phone saves power.
         right: true
-        why: Once the phone is charged, you can turn the mode off.
+        why: Right, nothing is broken. Once the phone is charged, you can turn the mode off.
       - text: Yes, I must delete apps.
         why: No need to delete anything. It is power saving mode at work.
   - question: The phone is fully charged. What do you do about power saving mode?
