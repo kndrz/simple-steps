@@ -113,6 +113,6 @@ steps:
       unmarked: {Nuotraukos: earlier}
     tip: 'Kopijos įkeliamos, kai telefonas prijungtas prie „Wi-Fi“. Po kelių valandų pažiūrėkite: bus parašyta, kad baigta.'
 ---
-Telefone ištrinta nuotrauka dingsta ir iš atsarginės kopijos. Per klaidą ištrintą dar 30 dienų galima susigrąžinti: programėlėje **Nuotraukos** paspauskite **Kolekcijos**, tada „Android“ telefone – **Šiukšliadėžė**, „iPhone“ – **Neseniai ištrinta**.
+Telefone ištrinta nuotrauka dingsta ir iš atsarginės kopijos. Per klaidą ištrintą dar 30 dienų galima susigrąžinti. Programėlėje **Nuotraukos** paspauskite **Kolekcijos**, tada „Android“ telefone – **Šiukšliadėžė**, „iPhone“ – **Neseniai ištrinta**.
 
 Naujame telefone prisijunkite prie tos pačios „Google“ ar „Apple“ paskyros: nuotraukos atsiras pačios.
