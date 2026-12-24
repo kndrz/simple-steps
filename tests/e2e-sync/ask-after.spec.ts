@@ -1,7 +1,7 @@
 /**
  * Ask after, never before (decision 010; docs/DESIGN.md, "Home"). With "save my progress" on, a
  * newcomer meets no offer to save by email on the way to a first lesson's end page: not on home,
- * the start question, the lesson's first page or any of its steps, practice included. The offer
+ * the start question, the lesson's first page or any of its steps, practice and questions included. The offer
  * waits on My progress. (Without the backend there is no offer anywhere: nothing to test.)
  */
 import { expect, type Page, test } from '@playwright/test';
@@ -42,8 +42,10 @@ test('a newcomer meets no offer to save by email before the end page of a first 
     expect(steps, 'more steps than a lesson has').toBeLessThan(40);
     seen.push(...(await offers(page)));
     // A step that differs by device asks for it first (lessons 23 and 25 from their first task): the first device it lists.
+    // After the last step, the questions: their one key, "Finish the lesson", leads to the end page (2026-12-23).
     const asks = page.locator('[data-device-question] a');
-    await ((await asks.count()) ? asks.first() : page.locator('.player-nav a[rel="next"]')).click();
+    const finish = page.locator('[data-check-finish]');
+    await ((await asks.count()) ? asks.first() : (await finish.count()) ? finish : page.locator('.player-nav a[rel="next"]')).click();
     await page.waitForLoadState('domcontentloaded');
   }
   expect(seen).toEqual([]);

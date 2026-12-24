@@ -78,13 +78,11 @@ test('code login: device ticks go into the account, steps only seen do not; the 
 
 /**
  * Finding 14 of the 2026-12-20 review: sync kept the steps seen and dropped the ticks. Now a
- * second device gets the ticks and finished lessons (the same state everywhere, finding 7), the
- * steps seen stay on each device, and a tick taken away goes away on the other device too
- * (council 2026-12-20: the later change of each tick wins).
+ * second device gets the ticks and finished lessons (the same state everywhere, finding 7), and the
+ * steps seen stay on each device. Since the one Continue key (2026-12-23) a learner takes no tick
+ * away; the later change of each tick still wins (council 2026-12-20).
  */
-test('a second device: ticks and finished lessons travel, steps only seen stay, a tick taken away goes away there too', async ({
-  browser,
-}) => {
+test('a second device: ticks and finished lessons travel, steps only seen stay', async ({ browser }) => {
   const email = newEmail('merge');
   const a = await (await browser.newContext()).newPage();
   const b = await (await browser.newContext()).newPage();
@@ -102,10 +100,10 @@ test('a second device: ticks and finished lessons travel, steps only seen stay, 
   expect(server.seenSteps).toEqual([]);
   expect(server.doneSteps).toEqual([first]);
 
-  // No untick since the one Continue key (redesign 2026-12-23).
+  // No untick since the one Continue key (redesign 2026-12-23), which went on to the next step: seen too.
   await a.goto('progress/');
   await expect.poll(async () => (await deviceLessons(a))['00-how-to-use']?.doneSteps).toEqual([first]);
-  expect((await deviceLessons(a))['00-how-to-use']?.seenSteps).toEqual([1, first]);
+  expect((await deviceLessons(a))['00-how-to-use']?.seenSteps).toEqual([1, first, first + 1]);
 });
 
 /**
@@ -181,7 +179,8 @@ test('download my data includes the account; log out keeps the device progress',
   expect(await token(page)).toBeNull();
   // Logging out ends the login key on the server too (audit BE-8).
   expect((await fetch(`${backend}/api/ss/export`, { headers: { Authorization: old } })).status).toBe(401);
-  expect((await deviceLessons(page))['00-how-to-use']?.seenSteps).toEqual([1, task]);
+  // The steps seen: the first, the one ticked and the next one its Continue key went on to.
+  expect((await deviceLessons(page))['00-how-to-use']?.seenSteps).toEqual([1, task, task + 1]);
 });
 
 test('delete my account: asks once, then the server forgets the email at once', async ({ page }) => {

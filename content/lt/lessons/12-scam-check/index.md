@@ -25,7 +25,7 @@ uses: [copy-paste, ask-ai, spot-scam]
 # Pictures of the AI app are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/).
 short:
   - Gavote keistą žinutę? Nieko joje nespauskite.
-  - 'Atidarykite „ChatGPT“, įklijuokite žinutę arba jos ekrano kopiją ir paklauskite: „Ar tai sukčiai?“'
+  - 'Žemiau paspauskite **Atidaryti chatgpt.com**. Įklijuokite žinutę arba jos ekrano kopiją ir paklauskite: „Ar tai sukčiai?“'
   - 'Prašo pinigų? Prieš mokėdami patys paskambinkite bankui ar įmonei.'
 open: https://chatgpt.com
 explain:

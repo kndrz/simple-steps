@@ -333,10 +333,12 @@ function setUp(root: HTMLElement) {
     if (!nav) return;
     const keys = nav.getBoundingClientRect();
     const card = document.querySelector<HTMLElement>('.player-say > [data-come-back]:not([hidden])');
-    // Only what stands under them: on a laptop they stand beside the screen (look round 4).
+    // Only what stands under them: on a laptop they stand beside the screen (look round 4). Less than
+    // half a pixel over their edge is not under them (as keepInView measures): with the one-row head
+    // (2026-12-23) a window 44px lower left the next target 0.2px over it, hidden, not brought back.
     const under = [...parts(), ...(card?.querySelectorAll<HTMLElement>('button') ?? [])].filter((part) => {
       const r = part.getBoundingClientRect();
-      return r.height > 0 && r.bottom > keys.top && r.top < keys.bottom && r.right > keys.left && r.left < keys.right;
+      return r.height > 0 && r.bottom > keys.top + 0.5 && r.top < keys.bottom - 0.5 && r.right > keys.left && r.left < keys.right;
     });
     if (!under.length) return;
     for (const part of under) part.classList.add('is-out');

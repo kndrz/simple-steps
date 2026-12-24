@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "6b072ec8413e", practice: "220c76b97ffd"}
+translatedFrom: {lang: lt, source: "dcbbf5c830d2", practice: "220c76b97ffd"}
 countryChecked: [step 4 tip]
 order: 12
 group: safe
@@ -21,7 +21,7 @@ uses: [copy-paste, ask-ai, spot-scam]
 # Pictures of the AI app are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/).
 short:
   - Got a strange message? Press nothing in it.
-  - 'Open ChatGPT, paste the message or a screenshot of it and ask: “Is this a scam?”'
+  - 'Press **Open chatgpt.com** below. Paste the message or a screenshot of it and ask: “Is this a scam?”'
   - 'Does it ask for money? Call your bank or the company yourself before you pay.'
 open: https://chatgpt.com
 explain:
