@@ -36,6 +36,7 @@ import { BROWSER_WAYS, type BackWay, type BrowserWay, backFamily, openLink, step
 import { fill, isDetourTarget, practiceFor, renderInline, renderMarkdown, type LocalizedLesson, wayBackPictures } from '../lib/content';
 import { makeT, stepTabTitle } from '../lib/i18n';
 import { hasTick } from '../lib/schema';
+import { COMPUTERS } from '../lib/progress/devices';
 import { localeHref } from '../lib/urls';
 
 interface Props {
@@ -235,7 +236,7 @@ const extra: ('tabs' | 'tip')[] = [
       {/* On a Try it step the key waits as a plain one until the practice is finished, then turns amber. */}
       {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first afterPractice={Boolean(practice)} said={`${step.text} ${step.warning ?? ''}`} order={step.prompt && !practice ? 2 : undefined} then={step.there && f(step.there)} />}
       {step.field && <PracticeField label={f(step.field)} textLang={lesson.lang} id={`field-${n}`} />}
-      {step.proof && <ProofBox lang={lang} labelLang={labelLang} id={`proof-${n}`} />}
+      {step.proof && <ProofBox lang={lang} labelLang={labelLang} id={`proof-${n}`} computer={!!step.only?.length && step.only.every((d) => COMPUTERS.includes(d))} />}
       {/* The skill the step needs, for who does not have it yet: a short lesson, then back to this step. */}
       {step.detour && <DetourKey detour={step.detour} from={lesson} position={position} title={step.title} lang={lang} />}
       {/* The step's one careful line right after its words, read with them: on a laptop it is on the first screen (look round 4: after "Explain it simply" it stood under Back / Next). */}
