@@ -14,7 +14,7 @@
 # example.com is an example address.
 id: 44-scan-qr
 status: published
-translatedFrom: {lang: lt, source: "0db894f23814", practice: "98d3c30b0477"}
+translatedFrom: {lang: lt, source: "30674d4edaef", practice: "515f2908a9fe"}
 order: 120
 group: device
 reviewed: 2026-12-24
@@ -28,7 +28,7 @@ uses: [take-photo]
 platforms: [android, iphone]
 short:
   - A QR code is a square of dots. It opens a website, so you don't type the address.
-  - Open the Camera app and point it at the code. No need to take a photo.
+  - Open the **Camera** app and point it at the code. No need to take a photo.
   - A link with an address shows on the screen. Read it, and only then press it.
   - A code on a street machine or a sticker asks you to pay? Pay only in the official app.
 steps:
@@ -42,11 +42,13 @@ steps:
     kind: do
     away: true
     text: |
-      Find a QR code, for example on a package or a receipt. Open the Camera app and point the phone at the code so all of it shows on the screen (1). No need to take a photo.
+      Open the **Camera** app. Find a QR code, for example on a package or a receipt. Point the phone at it so all of it shows on the screen (1). No need to take a photo.
     image:
       src: media/shared/qr/qr-point.svg
+      marked: [code]
+      unmarked: {Camera: earlier}
       alt: 'A phone with the camera open. On the screen, a sheet with a QR code, ringed (1). On the right, the same sheet the phone points at.'
-    tip: Nothing shows? Hold the phone still, a little closer or further away. On an older Android phone, the Google Lens app reads the code.
+    tip: Nothing shows? Hold the phone still, a little closer or further away from it. On an older Android phone, the Google Lens app reads the code.
   - title: Read the address
     kind: do
     away: true

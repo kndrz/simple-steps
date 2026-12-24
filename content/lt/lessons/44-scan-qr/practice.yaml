@@ -4,7 +4,7 @@
 check:
   - question: Kavinės meniu – QR kodas. Ką darote su telefonu?
     answers:
-      - text: Atveriu kamerą ir nukreipiu ją į kodą.
+      - text: Atidarau kamerą ir nukreipiu ją į kodą.
         right: true
         why: Kamera kodą perskaito pati ir parodo nuorodą.
       - text: Nufotografuoju kodą ir nusiunčiu sau.
@@ -22,10 +22,10 @@ check:
         why: Kortelės duomenų niekada neveskite puslapyje iš nežinomo kodo.
   - question: Ant stovėjimo automato užklijuotas lipdukas su QR kodu ir užrašu „Mokėkite čia“. Ką darote?
     answers:
-      - text: Nuskenuoju ir sumoku per atsivėrusį puslapį.
+      - text: Nuskaitau ir sumoku per atsivėrusį puslapį.
         why: Tokius lipdukus klijuoja sukčiai. Puslapis gali pavogti kortelės duomenis.
       - text: Moku pačiame automate arba oficialioje stovėjimo programėlėje.
         right: true
         why: Taip mokate tikram savininkui, ne svetimam lipdukui.
-      - text: Nuskenuoju ir parodau kodą draugui.
+      - text: Nuskaitau ir parodau kodą draugui.
         why: Kodas lieka tas pats. Mokėkite automate ar oficialioje programėlėje.
