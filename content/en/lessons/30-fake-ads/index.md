@@ -70,7 +70,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      AI explains what looks suspicious in this ad.
+      AI explains what looks suspicious in this ad. Seen a similar ad yourself? Later, paste its words in place of the example.
     there: There, paste the text into the box, then press the arrow.
     prompt: |
       I saw this ad. Is it a scam? What looks suspicious here?
@@ -88,7 +88,6 @@ steps:
       call:
         - them: This is your investment consultant. 250 is enough to start, just read me your card number.
         - me: No, thank you.
-    tip: The bank can sometimes still stop the payment, so do not wait. Then tell the police.
-    warning: 'Already sent money? Call your bank at once: the number is on your card.'
+    warning: 'Already sent money? Call your bank at once (the number is on your card): it can sometimes still stop the payment.'
 ---
 Careful people are fooled this way too: the ad looks real, and the face is one you know.
