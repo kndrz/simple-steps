@@ -8,8 +8,9 @@ if (window.top !== window.self) document.documentElement.style.display = 'none';
 // closed on this device? player.css shows the card from the start unless it was, so it no longer
 // pushes the step down when src/scripts/come-back.ts shows it (a layout shift of 0.2 on a phone).
 try {
-  var root = document.documentElement;
-  // A computer, as src/scripts/open-link.ts › familyOf tells: a phone task's card stays hidden there.
+  const root = document.documentElement;
+  // A computer, as src/scripts/open-link.ts › familyOf tells: a phone task's card (data-phone-task,
+  // once lessons mark it) stays hidden there, as come-back.ts leaves it.
   if (!/Android/i.test(navigator.userAgent) && !/iPhone|iPod/.test(navigator.userAgent)) root.dataset.computer = '';
   if (localStorage.getItem(root.dataset.site + ':come-back:v1') === 'closed') root.dataset.comeBackClosed = '';
 } catch (_storageOff) {
