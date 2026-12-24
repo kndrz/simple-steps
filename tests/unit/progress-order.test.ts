@@ -176,7 +176,8 @@ describe('the one next lesson', () => {
       d: { seenSteps: [1], updatedAt: at(3) },
     };
     expect(nextLessonId(walk, restored, done('a'))).toBe('b');
-    const undated: Record<string, LessonProgress> = { a: { seenSteps: [1], finishedAt: at(3) }, c: { seenSteps: [1] } };
+    // Records saved before updatedAt existed.
+    const undated = { a: { seenSteps: [1], finishedAt: at(3) }, c: { seenSteps: [1] } } as unknown as Record<string, LessonProgress>;
     expect(nextLessonId(walk, undated, done('a'))).toBe('c');
   });
 
