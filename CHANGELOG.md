@@ -143,6 +143,16 @@ forks should read **Changed** and **Removed** before pulling).
   lesson 28 now uses the skill instead of teaching it. On a detour, the last step's main key goes
   straight back to the step the learner left ("Back to where you were"). Forks: new `player.proof.*`
   and `player.detourDone` words in `locales/`.
+- **Lesson 34: install an app** (level Everyday, topic Your device, Android and iPhone). The learner
+  finds a free app in the phone's own store, tells the real one by its name and its maker (an ad
+  often stands first), installs it and opens it, then gets an app of their own. Removing it again
+  is in the tip. New skill `install-app`, drawings in `public/media/shared/apps/`. Forks: the words
+  on the stores' keys come from the systems' own translations; the lesson's first lines name the sources.
+- **Lesson 35: make a video call** (level Everyday, topic Stay in touch, Android and iPhone), in
+  the messaging app the learner already has: write first (a ready question with a Copy key), press
+  the video camera sign, end with the red button. One numbered drawing shows the four signs of a
+  call; the apps name them differently, so the lesson teaches the sign, not the word. New skill
+  `video-call`, drawings in `public/media/shared/calls/`.
 - **A new shape for lessons: see it done, do it, your own, a short test** (docs/LESSONS.md). A step
   may show a worked example drawn as a chat (`example:`) and words to send with a **Copy** key
   (`prompt:`), numbered with the Open key under them (1 Copy, 2 Open). What to do stands before the
@@ -151,6 +161,16 @@ forks should read **Changed** and **Removed** before pulling).
   step, open the AI app (`site.config.yaml › askAi`; leave it out for none). Lesson 12 is the first
   in the new shape: 4 steps, 5 minutes. Forks: add `askAi` and the new `prompt`, `example`,
   `help.*` and `check.finish` words; nothing else is needed.
+- **Lesson 32: book a doctor's visit online** (level Confident, Android and iPhone). See
+  what a search for free times shows, search for real without signing in, read the list on a phone
+  (it is wider than the screen), and book when a visit is needed. The English template names no
+  country: its Open key leads to a search engine, and the booking website, the
+  referral and the sign-in are `country:` places. New skill `book-doctor`.
+- **Lesson 33: free up space on your phone** (level Everyday, Android and iPhone). See what takes
+  the space (on Android first on a copy of Settings), delete long videos first and unused apps
+  second; deleted videos usually stay in the trash for 30 days and can come back, and a step of its
+  own empties the trash when the room is needed now. No paid storage, no "cleaner" apps. New skill
+  `free-space`.
 - **Practise the whole loop: screenshot, ask AI, press what it says.** New practice screen `ask-ai`
   (a made-up ticket site with big keys, and a chat whose answers are written in advance and say so);
   lesson 26 starts with it instead of a page of small links.

@@ -1,0 +1,35 @@
+# "Check yourself" for lesson 32 (docs/LESSONS.md, "See, Do, Your own, Test"): every question gives a new
+# example to judge. Translating: translate the words, keep the order of the answers and right:.
+# No Try it screen: the learner searches on the real page, signed out (steps 2 and 3); it costs nothing and
+# books nothing.
+check:
+  - question: Today is 14 December. You look for an eye doctor in your area. These are the times. What do you do?
+    image:
+      src: media/shared/services/doctor-rows.svg
+      alt: 'A booking page on a phone, its list enlarged on the right. The lines show dates and times: the first is 01-14 08:20, the last 01-22 15:30.'
+    answers:
+      - text: I choose the area next to mine and search again.
+        right: true
+        why: Here you wait a month, and there it may be sooner. Searching costs nothing.
+      - text: I book a heart doctor, who is free sooner.
+        why: That is another kind of doctor, who will not check your eyes. Search in the next area instead.
+      - text: I do the same search again in the evening.
+        why: You will most likely see the same. Change the area, and there are more times.
+  - question: The line for a skin doctor says a referral is needed. You have none. What do you do?
+    answers:
+      - text: I book it anyway.
+        why: The line says this visit needs a referral. Get one first.
+      - text: I look for a line that needs no referral, or I get a referral first.
+        right: true
+        why: “Referral needed” means a doctor must send you to this visit.
+      - text: I close the page. It cannot be done online.
+        why: It can. The list also has visits that need no referral.
+  - question: You booked a visit, but you can no longer come that day. What do you do?
+    answers:
+      - text: Nothing. I just do not come.
+        why: The time stays taken, though someone else needs it. Cancelling takes a minute.
+      - text: I book another time and leave the old one.
+        why: You would hold two times. Cancel the old visit.
+      - text: I sign in and cancel the visit where the page lists it.
+        right: true
+        why: Someone else can take the time you gave back.
