@@ -4,7 +4,7 @@
  */
 import { loadConfig, type SiteConfig } from './config';
 import { siteContext } from './context';
-import { flatKeys, lookup as get, type Strings } from './strings';
+import { flatKeys, formatMessage, lookup as get, type Strings } from './strings';
 
 export { flatKeys };
 
@@ -14,14 +14,14 @@ export const localeFiles: Record<string, Strings> = Object.fromEntries(
   Object.entries(files).map(([path, data]) => [path.replace(/^.*\/(.+)\.json$/, '$1'), data]),
 );
 
-/** Look up a UI string: the page's language first, then the default language. */
+/** Look up a UI string: the page's language first, then the default language; fill its {slots} and plural forms (formatMessage). */
 export function makeT(lang: string, config: SiteConfig = loadConfig()) {
   return (key: string, vars: Record<string, string | number> = {}): string => {
     const raw = get(localeFiles[lang], key) ?? get(localeFiles[config.defaultLocale], key);
     if (raw === undefined) {
       throw new Error(`UI string "${key}" is missing in locales/${lang}.json and locales/${config.defaultLocale}.json`);
     }
-    return raw.replace(/\{(\w+)\}/g, (whole, name: string) => (name in vars ? String(vars[name]) : whole));
+    return formatMessage(lang, raw, vars);
   };
 }
 
