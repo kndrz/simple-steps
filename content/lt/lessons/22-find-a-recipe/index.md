@@ -13,8 +13,8 @@
 # - 2026-12-24, perrašyta („See, Do, Your own, Test“): 8 → 4 žingsniai. Be „Try it“ (jis vidurinį laukelį
 #   žymėjo kaip klaidą, o tikrame google.com rašoma būtent ten), be skaitymo žingsnių apie naršyklę, adreso
 #   eilutę ir ką rašyti, be „Edge“ ir „Bing“, be own:. Adresai ….example – išgalvoti.
-# Visi paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/search/): phone-search.svg
-# (laukelis viduryje ir paieškos klavišas), back-*.svg (kelias atgal kiekvienam įrenginiui, iš buvusio recipe.svg),
+# Visi paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/search/): search-both.svg
+# (laukelis viduryje ir paieškos klavišas: telefonas ir kompiuteris, nes 2 žingsnis bendras visiems įrenginiams), back-*.svg (kelias atgal kiekvienam įrenginiui, iš buvusio recipe.svg),
 # results-phone.svg (reklamos žyma ir rezultatas po ja).
 id: 22-find-a-recipe
 status: published
@@ -64,8 +64,8 @@ steps:
     prompt: obuolių pyragas be kiaušinių
     there: Ten įklijuokite į laukelį (1), spauskite paiešką (2) ir atverkite receptą be **Remiama**.
     image:
-      src: media/shared/search/phone-search.svg
-      alt: 'Paieškos puslapis telefone. 1 – apibrėžtas ilgas laukelis puslapio viduryje, jame įklijuoti žodžiai. 2 – apibrėžtas klavišas su didinamuoju stiklu klaviatūros apačioje dešinėje.'
+      src: media/shared/search/search-both.svg
+      alt: 'Telefonas ir kompiuterio naršyklė. Abiejuose 1 – apibrėžtas laukelis puslapio viduryje su įklijuotais žodžiais. 2 – telefone klavišas su didinamuoju stiklu, kompiuteryje – „Enter“.'
     tip: 'Įklijuoti telefone: palaikykite pirštą laukelyje ir spauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada „Enter“.'
   - title: Ne tas? Grįžkite ir atverkite kitą
     kind: do

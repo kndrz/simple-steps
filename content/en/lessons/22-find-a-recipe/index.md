@@ -15,8 +15,8 @@
 #   the browser, the address bar and what to type, no Edge and Bing, no own:. The ….example addresses are
 #   made up; so is the town Greenfield (step 4, practice.yaml): a fork may use a town of its own.
 # Translating: use the word the search page of your language puts on an ad (steps 2 and 4, practice.yaml).
-# Every picture is a drawing without words, shared by all languages (media/shared/search/): phone-search.svg
-# (the field in the middle and the search key), back-*.svg (each device's way back, cut from the old recipe.svg),
+# Every picture is a drawing without words, shared by all languages (media/shared/search/): search-both.svg
+# (the field in the middle and the search key: a phone and a computer, as step 2 is the same on every device), back-*.svg (each device's way back, cut from the old recipe.svg),
 # results-phone.svg (the ad's label and the result below it).
 id: 22-find-a-recipe
 translatedFrom: {lang: lt, source: "ea08510e4cd2", practice: "b662785e295e"}
@@ -67,8 +67,8 @@ steps:
     prompt: apple pie without eggs
     there: There, paste into the field (1), press search (2) and open a recipe without **Sponsored**.
     image:
-      src: media/shared/search/phone-search.svg
-      alt: 'A search page on a phone. 1: the long field in the middle of the page, circled, with the pasted words in it. 2: the key with a magnifying glass at the bottom right of the keyboard, circled.'
+      src: media/shared/search/search-both.svg
+      alt: 'A phone and a computer browser. On both, 1: the field in the middle of the page, circled, with the pasted words. 2: on the phone, the key with a magnifying glass; on the computer, Enter.'
     tip: 'Paste on a phone: hold your finger in the field and press **Paste**. On a computer: click the field, Ctrl and V (on a Mac, Cmd and V), then Enter.'
   - title: Not the one? Go back and open another
     kind: do
