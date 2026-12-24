@@ -8,6 +8,7 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- The "Open …" key never starts a line with the end of the address: "chatgpt.com" no longer reads "chatgpt." over "com" on a phone.
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
 - Lessons 12 and 26 read more plainly (beginner walk, round 8). Lesson 12: the sample step says what to do
   first, the own-message step says to skip it when there is no strange message, "call the bank, then the police"

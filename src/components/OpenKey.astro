@@ -49,10 +49,11 @@ const cookies = cookieWindow(lang, open.url);
 const cookieKey = cookies && !said.toLocaleLowerCase().includes(`**${cookies.key.toLocaleLowerCase()}**`) ? cookies.key : undefined;
 /**
  * The key's words, the address in pieces that may end a line after a dot or a slash (look round 4:
- * with the text twice as big on a small phone "chatgpt.co" and "m" stood on two lines).
+ * with the text twice as big on a small phone "chatgpt.co" and "m" stood on two lines), never before
+ * the host's last name (round 10: "chatgpt." over "com").
  */
 const [lead, ...rest] = openLabel(t('open.button'), '\u0000').split('\u0000');
-const pieces = addressPieces(open.address);
+const pieces = addressPieces(open.address, { keepEnd: true });
 /** Numbered with a Copy key before it (1 Copy, 2 Open): the site's name is shorter than its address and reads as a name ("Open ChatGPT"). */
 /** One sentence with the key's words in it ({key}), so a language puts them where it needs (bold, as written on the key). */
 /** With keys on the way to it ("Read more" first on a phone), a second sentence names them, each in bold. */
