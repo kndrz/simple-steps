@@ -1,36 +1,26 @@
-# „Pasitikrinkite“ 13 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
-# Verčiant: verskite žodžius; palikite atsakymų tvarką, right: ir paveikslėlių failus.
+# „Pasitikrinkite“ 13 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys iškart klausia tikro DI (2 žingsnis).
 check:
-  - question: DI jums pateikia jūsų banko telefono numerį. Ką darote?
-    image:
-      src: media/shared/ai/chat-answer.svg
-      alt: Viršuje dešinėje – klausimas, po juo – DI atsakymas. Atsakymas apibrėžtas.
+  - question: Kurį DI atsakymą būtinai pasitikrinsite?
     answers:
-      - text: Numerį imu iš banko kortelės arba oficialios banko svetainės.
+      - text: „Vakarienei tiktų bulviniai blynai.“
+        why: Klaida nieko nekainuoja. Blogiausiu atveju vakarienė bus kitokia.
+      - text: „Gerkite po dvi tabletes tris kartus per dieną.“
         right: true
-        why: DI gali telefono numerį išgalvoti. Išgalvotas atrodo taip pat tikroviškai kaip tikras.
-      - text: Skambinu. Atsakymas skamba užtikrintai.
-        why: Klaidingas atsakymas skamba lygiai taip pat užtikrintai kaip teisingas.
-      - text: Paklausiu DI „Ar tikrai?“ ir skambinu, jei atsako „taip“.
-        why: DI per greitai sutinka. Numerį geriau paimkite iš kortelės.
-  - question: Turite keturis darbus. Kurį iš jų DI atlieka gerai?
-    image:
-      src: media/shared/ai/chat-type.svg
-      alt: DI programėlė, teksto laukelyje parašytos kelios eilutės. Visas laukelis apibrėžtas.
+        why: Dozė turi būti tiksli. Pasitikrinkite vaistinėje ar pas gydytoją.
+      - text: „Sesei palinkėkite žydinčio sodo.“
+        why: Sveikinimą perskaitote ir pataisote patys. Tikrinti nėra ko.
+  - question: DI parašė jūsų banko telefono numerį. Ką darote?
     answers:
-      - text: Paprastais žodžiais paaiškina ilgą laišką.
+      - text: Numerį imu iš banko kortelės.
         right: true
-        why: Paaiškinti, sutrumpinti ir parašyti – tai, ką DI moka geriausiai.
-      - text: Pasako šiandienį parduotuvės darbo laiką jūsų mieste.
-        why: Tai, ko jis išmoko, gali būti kelių mėnesių senumo. Žiūrėkite pačios parduotuvės svetainėje.
-      - text: Pasako, kiek vaisto išgerti.
-        why: Dozė turi būti tiksli. Klauskite gydytojo ar vaistininko.
-      - text: Pasako, kada baigiasi jūsų telefono sutartis.
-        why: Jūsų sutarties jis nežino. Pažiūrėkite sutartyje arba paklauskite įmonės.
+        why: DI gali numerį išgalvoti. Išgalvotas atrodo taip pat tikroviškai kaip tikras.
+      - text: Skambinu. Numeris atrodo tikras.
+        why: Klaidingas atsakymas skamba taip pat užtikrintai kaip teisingas. Numerį paimkite iš kortelės.
+      - text: Paklausiu DI „Ar tikrai?“
+        why: DI dažnai tiesiog sutinka. Numerį paimkite iš kortelės.
   - question: Klausiate DI, kodėl nepavyko sumokėti kortele. Ko į klausimą nerašote?
-    image:
-      src: media/shared/ai-basics/stored.svg
-      alt: Telefonas su žinute. Rodyklė rodo į įmonės kompiuterius, kuriuose saugoma ta pati žinutė. Į ją žiūri akis.
     answers:
       - text: Kodo iš banko programėlės.
         right: true
