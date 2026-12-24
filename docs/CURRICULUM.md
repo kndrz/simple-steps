@@ -17,7 +17,7 @@ flowchart TB
     direction TB
     subgraph LV["Levels: how far along · levels.yaml · level:"]
       direction LR
-      L1["Start<br/>complete beginner"] --> L2["Everyday<br/>beginner, amateur"] --> L3["New to AI<br/>novice with AI"] --> L4["Advanced<br/>expert, then full prompter"]
+      L1["Start<br/>complete beginner"] --> L2["Everyday basics<br/>you know a little"] --> L3["Confident steps<br/>confident online, new to AI"] --> L4["Advanced<br/>AI as an everyday helper"]
     end
     subgraph AI["The AI ladder · ai-stage: · lessons that use AI"]
       direction LR
@@ -74,9 +74,9 @@ someone who already writes to clients.
 | Level (`level:`) | The everyday word for it | DigComp 3.0 |
 |---|---|---|
 | `start` | complete beginner | Basic |
-| `everyday` | beginner, amateur | Intermediate |
-| `confident` | novice with AI | Advanced |
-| `advanced` | expert, then full prompter | Highly advanced |
+| `everyday` | you know a little | Intermediate |
+| `confident` | confident online, new to AI | Advanced |
+| `advanced` | AI as an everyday helper | Highly advanced |
 
 The four levels follow the four proficiency levels of the EU's digital competence framework,
 DigComp 3.0. That is an orientation for readers and forks, not a certificate: the site does not
