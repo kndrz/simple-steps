@@ -1,11 +1,12 @@
 /**
  * Home, in the browser: greet a named learner, ask "Who is learning?" on a shared device,
- * and turn the giant key into "Continue where you stopped" once there is progress.
+ * and turn the giant key into "Continue where you stopped" or "Start the next lesson" once there is
+ * progress, by the one "next lesson" rule (src/lib/progress/state.ts › nextLessonId).
  */
 import { $, must, promoteHeading } from '../lib/client/ui';
 import { onProgressChange, progressStore } from '../lib/progress';
-import { type Variants, viewHref } from '../lib/progress/devices';
-import { lessonToContinue, lessonView } from '../lib/progress/state';
+import type { Variants } from '../lib/progress/devices';
+import { begun, continueHref, lessonView, nextLessonId, underWay } from '../lib/progress/state';
 import { nameOf, renderTiles, showPicture, wasAsked } from './learner';
 import { initLookBack } from './look-back';
 
@@ -17,6 +18,8 @@ interface LessonInfo {
   variants?: Variants;
   /** Its tasks: the steps with the tick (src/lib/progress/state.ts counts them). */
   ticks: number[];
+  /** Questions at the end (practice.yaml `check:`): "Continue" opens them once every step is done. */
+  check: boolean;
   /** Only the short version is written yet: there are no steps to start or to finish. */
   draft: boolean;
   url: string;
@@ -53,32 +56,38 @@ if (root) {
     const hint = $<HTMLElement>('[data-start-hint]', hero);
     const progress = store.get().lessons;
     // One definition of done (src/lib/progress/state.ts): a lesson with a task skipped is not finished.
-    const shown = lessons.map((l) => ({ ...l, ...lessonView(progress[l.id], { steps: l.variants ?? l.steps, ticks: l.ticks }) }));
-    const open = lessonToContinue(
-      shown.map((l) => ({ ...l, state: l.status.state })),
-      progress,
-    );
-    if (open) {
+    const shown = lessons.map((l) => ({
+      ...l,
+      ...lessonView(progress[l.id], { steps: l.variants ?? l.steps, ticks: l.ticks, check: l.check }),
+    }));
+    const walk = shown.filter((l) => !l.draft);
+    const byId = new Map(walk.map((l) => [l.id, l]));
+    // The one "next lesson" rule, the same as the lesson lists' marker and the end of a lesson.
+    const nextId = nextLessonId(walk, progress, (id) => byId.get(id)?.status.state === 'finished');
+    const next = nextId === undefined ? undefined : byId.get(nextId);
+    if (next && underWay(next.status.state)) {
       // Counted over the learner's device; not known from the steps seen: the lesson asks for it.
-      // Reached the end with a task skipped: it leads to that task.
-      start.textContent = start.dataset.continue ?? '';
-      start.href = viewHref(open.url, open.view);
-      hint.textContent = fillText(start.dataset.continueHint, { title: open.title, n: open.view.position, total: open.view.total });
+      // Every step done: its questions; reached the end with a task skipped: that task.
+      start.textContent = (next.status.state === 'questions' ? start.dataset.toCheck : start.dataset.continue) ?? '';
+      start.href = continueHref(next.url, next);
+      hint.textContent =
+        next.status.state === 'questions'
+          ? fillText(start.dataset.continueCheck, { title: next.title })
+          : fillText(start.dataset.continueHint, { title: next.title, n: next.view.position, total: next.view.total });
       return;
     }
-    if (!shown.some((l) => l.status.state === 'finished')) return; // nothing started: "Start here" stays
-    const next = shown.find((l) => !l.draft && l.status.state !== 'finished');
     if (next) {
       start.textContent = start.dataset.next ?? '';
       start.href = next.url;
       hint.textContent = next.title;
-    } else {
-      // Every lesson that has steps is finished: the big key opens the list (and its twin below goes).
-      start.textContent = start.dataset.all ?? '';
-      start.href = root.dataset.lessonsUrl ?? start.href;
-      hint.textContent = (lessons.some((l) => l.draft) ? start.dataset.moreHint : start.dataset.allHint) ?? '';
-      $<HTMLElement>('[data-all-row]', more).hidden = true;
+      return;
     }
+    if (!walk.some((l) => begun(progress[l.id]))) return; // nothing begun: "Start here" stays
+    // Every lesson that has steps is finished: the big key opens the list (and its twin below goes).
+    start.textContent = start.dataset.all ?? '';
+    start.href = root.dataset.lessonsUrl ?? start.href;
+    hint.textContent = (lessons.some((l) => l.draft) ? start.dataset.moreHint : start.dataset.allHint) ?? '';
+    $<HTMLElement>('[data-all-row]', more).hidden = true;
   };
 
   // Another tab moved on: the giant key follows (a deletion there reloads this page instead).
