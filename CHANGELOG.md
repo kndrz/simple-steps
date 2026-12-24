@@ -15,6 +15,8 @@ forks should read **Changed** and **Removed** before pulling).
   folder is called by its Gmail name.
   Forks: lesson 12's country places are now `step 7 warning` (the police number) and `step 7 tip`; the old
   `step 4 tip` pointed at another step. Update your `country:`/`countryChecked:` to match.
+- Lesson 28: Android and iPhone each see only their own menu line and drawing (steps 3 and 5 per phone).
+  Saved ticks follow the new steps (migration `1766801300_devices_28`).
 - **A lesson for phones only, read on a computer** (lesson 24, the camera): the line after a step that goes to
   another app now says to do it on the phone and keep the lesson open on the computer (new `wayBack.app.phoneOnly`),
   not to press the browser at the bottom of the computer's screen. Lithuanian says „programa“ and „piktograma“ on a
@@ -24,6 +26,10 @@ forks should read **Changed** and **Removed** before pulling).
 - The lines after an Open key are numbered only after a numbered key (lesson 28's computer steps began a list at 3).
 - In a lesson for phones only, read on a computer, a step's **Copy** key stays plain and Next takes the amber: the
   words are copied on the phone. The come-back card reads „Palikite šią pamoką atvertą, tada grįžkite čia.“
+- Home's lists of lessons show "Done" with a tick after a finished lesson, as the lists do. With
+  nothing begun, My progress no longer offers "Practise what you learned" or a card to print ("I
+  have a card" stays), and the card page shows no square code or Print key. On a phone the footer's
+  Copy key no longer sits glued under the email address.
 - **"Continue" after every step opens the questions.** A lesson whose steps are all done but whose
   questions page was left before "Finish the lesson" is "Steps done, the questions are left" on My
   progress, the card, the lists and its cover, and every "Continue" key opens its questions and says
@@ -74,6 +80,9 @@ forks should read **Changed** and **Removed** before pulling).
 - Lessons 12 and 26 ask which device you have. A computer gets its own steps and pictures (paste with Ctrl and V,
   and the screenshot is pasted before the question is typed, so it is not lost); Android and iPhone each see only
   their own menu. Lesson 12's own-message step links to the screenshot lesson. Saved ticks follow the new steps.
+- A detour ("Stuck?" › "How do I take a screenshot?", or a step's `detour:` key) keeps its way back
+  after the browser's Back and Forward; the key back, or carrying on in the lesson it left, ends it.
+  With text twice as big, the detour key's words go under its icon instead of breaking inside a word.
 - **Lessons 15 and 21, after a walk:** 15 step 2 names the next lesson without stacked quotes; 21 step 1 pairs each
   browser with its AI („Edge“ – „Copilot“, „Chrome“ – „Gemini“), and steps 9 and 10 say what to do when that browser
   isn't the one in use.
@@ -901,6 +910,12 @@ forks should read **Changed** and **Removed** before pulling).
   least 3 do steps" and "practise a step in another app first on a look-alike screen". Forks: add
   `"patternStrict": "false"` to `meta` in each `locales/<lang>.json` (`"true"` makes the hints
   errors).
+- **Wording, Lithuanian and English**: a native-editor pass over the site's own words (locales), skills,
+  legal pages, emails, the checks of lessons 00 and 02, and lessons 05, 06, 08, 11, 24 and 25: case
+  endings, calques of English, sentences without a verb, the same thing named the same way. "Stuck?"'s
+  prepared question starts "Darau pamoką „…“, esu žingsnyje „…“"; the progress card says "Dar
+  nepradėtos pamokos" and "Atliktos užduotys". English lesson 0 now opens wikipedia.org, as its steps
+  do. No facts, labels of other companies' screens or lesson structure changed.
 - **The come-back card is slim**: one line, "Keep this lesson open, then come back here.", and its
   two small keys side by side under it (about 140px on a 360px phone instead of the whole first
   screen, so the step's first order stays in sight). It no longer asks "Doing it on this phone or

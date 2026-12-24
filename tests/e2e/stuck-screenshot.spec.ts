@@ -104,4 +104,77 @@ test('with storage switched off the key still opens the lesson, which then ends 
   await page.goto(`lessons/${shot}/${device}/${LAST}/`);
   await expect(page.locator('[data-detour-back]')).toBeHidden();
   await expect(page.locator('.player-nav [rel="next"]')).toHaveAttribute('href', new RegExp(`${shot}/check/`));
+  // Nothing about the detour is left anywhere another site could read it (the tab's name).
+  expect(await page.evaluate(() => window.name)).toBe('');
+});
+
+test("the browser's Back to the step and Forward again: the key back is still there", async ({ page }, info) => {
+  const { device } = deviceOf(info.project.name);
+  await page.goto(STEP);
+  await (await shotKey(page, config.defaultLocale)).click();
+  await expect(page).toHaveURL(new RegExp(`/${shot}/`));
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`${STEP}$`));
+  await page.goForward();
+  await expect(page).toHaveURL(new RegExp(`/${shot}/`));
+  await expect(page.locator('[data-detour-back]').first()).toBeVisible();
+  await page.goto(`lessons/${shot}/${device}/${LAST}/`);
+  await expect(page.locator('.player-nav [rel="next"]')).toHaveAttribute('href', new RegExp(`${STEP}$`));
+});
+
+test('back on the step by the browser, then on in that lesson: the detour is over, and the screenshot lesson ends as usual', async ({
+  page,
+}, info) => {
+  const { device } = deviceOf(info.project.name);
+  await page.goto(STEP);
+  await (await shotKey(page, config.defaultLocale)).click();
+  await expect(page).toHaveURL(new RegExp(`/${shot}/`));
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`${STEP}$`));
+  await page.locator('.player-nav [rel="next"]').click();
+  // The next step of lesson 12, on its own or under the learner's device (android/4/).
+  await expect(page).toHaveURL(/12-scam-check\/(?:[a-z]+\/)?\d+\/$/);
+  await expect(page).not.toHaveURL(new RegExp(`${STEP}$`));
+  // That page's own script ends the detour: let it run before leaving.
+  await page.waitForLoadState('load');
+  await page.goto(`lessons/${shot}/${device}/${LAST}/`);
+  await expect(page.locator('[data-detour-back]')).toBeHidden();
+  await expect(page.locator('.player-nav [rel="next"]')).toHaveAttribute('href', new RegExp(`${shot}/check/`));
+});
+
+test('text twice as big at 320 and 360px: a word of a detour key that fits its line stays whole', async ({ page }, info) => {
+  test.skip(info.project.name === 'phone', 'the sizes are set here');
+  const broken: string[] = [];
+  // Lesson 26's own key on its step, and the "Stuck?" sheet's key on a step without one.
+  for (const [path, sheet] of [
+    ['lessons/26-buy-cinema-ticket/3/', false],
+    [STEP, true],
+  ] as const)
+    for (const width of [320, 360]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+      if (sheet) await openStuck(page);
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      const found = await page.evaluate(() => {
+        const out: string[] = [];
+        for (const key of document.querySelectorAll<HTMLElement>('.detour .button')) {
+          if (!key.checkVisibility()) continue;
+          const label = key.querySelector('span');
+          if (!label?.firstChild) continue;
+          const room = label.clientWidth;
+          for (const word of (label.textContent ?? '').matchAll(/\S+/g)) {
+            const range = document.createRange();
+            range.setStart(label.firstChild, word.index ?? 0);
+            range.setEnd(label.firstChild, (word.index ?? 0) + word[0].length);
+            const parts = [...range.getClientRects()].filter((r) => r.width > 0);
+            const width = parts.reduce((sum, r) => sum + r.width, 0);
+            if (new Set(parts.map((r) => Math.round(r.top))).size > 1 && width < room - 1) out.push(`"${word[0]}" broken in two`);
+          }
+        }
+        return out;
+      });
+      broken.push(...found.map((w) => `/${path} at ${width}px: ${w}`));
+    }
+  expect(broken).toEqual([]);
 });

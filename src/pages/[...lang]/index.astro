@@ -13,6 +13,7 @@ import ArrowRight from '@lucide/astro/icons/arrow-right';
 import BookOpen from '@lucide/astro/icons/book-open';
 import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
 import Check from '@lucide/astro/icons/check';
+import CircleCheck from '@lucide/astro/icons/circle-check';
 import Compass from '@lucide/astro/icons/compass';
 import Info from '@lucide/astro/icons/info';
 import Signpost from '@lucide/astro/icons/signpost';
@@ -152,9 +153,11 @@ const data = jsonForScript(
                 <ul class="link-list">
                   {level.lessons.map((l) => (
                     <li>
-                      <a href={localeHref(lang, 'lessons', l.slug)} lang={l.fallback ? l.lang : undefined} data-home-lesson>
+                      <a href={localeHref(lang, 'lessons', l.slug)} lang={l.fallback ? l.lang : undefined} data-home-lesson={l.slug}>
                         {fill(l.data.title, l.lang, l.source)}
                       </a>
+                      {/* Finished: the same tick and word as on its card in the lists (src/scripts/home.ts). */}
+                      <span class="home-done" data-home-done hidden lang={lang}><CircleCheck class="icon" />{t('lessons.done')}</span>
                     </li>
                   ))}
                 </ul>

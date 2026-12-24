@@ -8,7 +8,7 @@ check:
         right: true
         why: Mygtukas atveria svetainę naujame skirtuke, o pamoka lieka savo skirtuke.
       - text: Užsidarė. Pradedu iš naujo.
-        why: Niekas neužsidarė. Pamoka laukia savo skirtuke.
+        why: Niekas neužsidarė. Pamoka tebėra atverta savo skirtuke – jį rasite paspaudę skirtukų mygtuką.
       - text: Ją pakeitė kita svetainė.
         why: Kita svetainė atsivėrė šalia, naujame skirtuke. Pamoka liko.
   - question: Žingsnis neaiškus, ir jūs įstrigote. Ką darote?
@@ -16,19 +16,19 @@ check:
       src: media/shared/how-to-use/screen.svg
       alt: Pamokos ekrano piešinys. Abiejuose viršutiniuose kampuose – po mygtuką, žemiau skrituliukai, paveikslėlis ir tekstas. Apačioje – mygtukai „Atgal“ ir „Toliau“.
     answers:
-      - text: Viršuje paspaudžiu **Įstrigote?**
+      - text: Ekrano viršuje paspaudžiu mygtuką **Įstrigote?**
         right: true
-        why: Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir kaip nusiųsti žingsnį žmogui.
+        why: Ten rasite šio žingsnio paaiškinimą, paruoštą klausimą DI ir būdą nusiųsti žingsnį žmogui.
       - text: Uždarau svetainę. Turbūt kažkas sugedo.
         why: Čia nieko nesugadinsite. Pagalbą rasite viršuje, paspaudę **Įstrigote?**
-      - text: Laukiu. Pagalba po kurio laiko pasirodys pati.
+      - text: Laukiu. Po kurio laiko pagalba pasirodys pati.
         why: Čia niekas neiššoka savaime ir niekas neskaičiuoja laiko. Viršuje spauskite **Įstrigote?**
-  - question: Vakar sustojote pusiaukelėje. Šiandien tame pačiame telefone atsidarote svetainę. Kaip tęsiate?
+  - question: Vakar sustojote pusiaukelėje. Šiandien tame pačiame telefone ar kompiuteryje vėl atsidarote svetainę. Kaip tęsite pamoką?
     answers:
-      - text: Pradžios puslapyje paspaudžiu **Tęsti nuo ten, kur sustojote**.
+      - text: Pradžios puslapyje paspaudžiu mygtuką **Tęsti nuo ten, kur sustojote**.
         right: true
-        why: Šiame telefone svetainė prisimena, kuriuos žingsnius jau matėte. Jums nieko nereikia daryti.
+        why: Tame pačiame įrenginyje svetainė prisimena, kuriuos žingsnius jau matėte. Nieko papildomai daryti nereikia.
       - text: Pirmiausia susikuriu paskyrą.
-        why: Paskyros nereikia. Šiame telefone svetainė prisimena pati.
-      - text: Pradedu pamoką iš naujo. Svetainė pamiršo.
-        why: Nepamiršo. Šiame telefone ji prisimena, kuriuos žingsnius jau matėte.
+        why: Paskyros nereikia. Tame pačiame įrenginyje svetainė viską prisimena pati.
+      - text: Pradedu pamoką iš naujo. Svetainė viską pamiršo.
+        why: Nepamiršo. Tame pačiame įrenginyje ji prisimena, kuriuos žingsnius jau matėte.

@@ -16,10 +16,10 @@ names:
   login-code: Log in with a code sent to your email
   strong-password: Make a password that is hard to guess
   spot-scam: Spot a scam
-  spot-fake-ad: Spot an ad where a known face promises easy money
+  spot-fake-ad: Spot an ad where a famous face promises easy money
   check-shop: Check whether an online shop is real
   confirm-on-phone: Log in and confirm with the app on your phone
-  copy-paste: Copy a text and paste it somewhere else
+  copy-paste: Copy text and paste it somewhere else
   video-call: Make a video call
   ask-ai: Ask AI a question
   ai-limits: Know where AI gets things wrong
@@ -30,7 +30,7 @@ names:
   ai-privacy-settings: Decide what an AI app keeps about you
   ai-second-opinion: Check a strange message with AI
   ai-photo: Show AI a photo and ask about it
-  screenshot: Take a picture of your screen
+  screenshot: Take a screenshot
   ask-ai-screen: Show AI your screen and ask what to press
   ai-explain: Ask AI to explain a text in plain words
   ai-draft: Write a message or a letter with AI
