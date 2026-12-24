@@ -82,7 +82,7 @@ steps:
       You make your new address on the Gmail page.
     there: There, press **Create account** (1), **For my personal use**. Type your name and birthday, each time **Next**.
     image:
-      src: third-party/en/01-email/1.webp
+      src: third-party/en/01-email/3.webp
       alt: Google's sign-in page in a new tab, its address accounts.google.com at the top. An arrow points at the link “Create account”, marked 1.
       credit: Gmail is a trademark of Google LLC.
       marked: [Create account]
