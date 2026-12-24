@@ -49,7 +49,7 @@ steps:
   - title: The circles show where you are
     kind: read
     text: |
-      The circles at the top are the lesson's steps. The yellow one is the step you are on. The green ones are done. Grey: a step you skipped.
+      The circles at the top are the lesson's steps. The yellow one is the step you are on. The green ones are done.
 
       Done with a step? Press **Continue**. That marks it done.
   - title: Make the picture bigger
@@ -94,38 +94,38 @@ steps:
       src: media/en/00-how-to-use/7.webp
       alt: A screenshot of the home page. An arrow points at the yellow button “Continue where you stopped”. Under it, the lesson and step where you stopped.
     tip: On another phone or computer, the website does not know these steps.
-  - title: Switch between the lesson and the website
+  - title: From the lesson to another website and back
     kind: do
     only: [android]
     comeBack: true
     open: https://www.wikipedia.org
     text: |
-      The **Open wikipedia.org** button opens the website in a new tab, and this lesson stays open.
+      A tab is one open page. This lesson is in a tab of its own.
 
-      To come back, press the square with a number (1), then this lesson's tab (2). To go to the website, press its tab (3).
+      Press **Open wikipedia.org**: Wikipedia opens in a new tab.
 
-      Try it: press the button and come back here.
+      To come back, press the square at the top (1), then the tab with this website's icon (2). Wikipedia is next to it (3).
     image:
       src: media/shared/how-to-use/new-tab-android.svg
-      alt: 'Three Android phones. 1: the square with the number of tabs ringed. 2 and 3: the open tabs, the lesson''s and the website''s, each ringed. 4: the list of apps.'
+      alt: 'Three Android phones. 1: the tabs square at the top right ringed. 2: the lesson''s tab, with this website''s icon. 3: the other website''s tab, with a globe. 4: the list of apps.'
     tip: |
       Many lessons have a button like this. The tabs bring you back, even after you open many pages on the website. In Samsung Internet, the tabs button is at the bottom.
 
       Did an app open, not the browser? Swipe up from the bottom edge, hold, then press the browser (4). Three buttons along the bottom of the screen? The one with a square or three lines opens the list of apps.
-  - title: Switch between the lesson and the website
+  - title: From the lesson to another website and back
     kind: do
     only: [iphone]
     comeBack: true
     open: https://www.wikipedia.org
     text: |
-      **Open wikipedia.org** opens the website in a new tab.
+      A tab is one open page. This lesson is in a tab of its own.
 
-      To come back, press **⋯** at the bottom right (1), **All Tabs** (2) and this lesson's tab (3). To go to the website, press its tab (4).
+      Press **Open wikipedia.org**: Wikipedia opens in a new tab.
 
-      Try it: press the button and come back here.
+      To come back, press **⋯** (1), **All Tabs** (2) and the tab with this website's icon (3). Wikipedia is next to it (4).
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
-      alt: 'Three iPhones. 1: ⋯ at the bottom ringed, a menu above it. 2: the row with two squares ringed. 3 and 4: the open tabs, the lesson''s and the website''s, each ringed. 5: the list of apps.'
+      alt: 'Three iPhones. 1: ⋯ at the bottom ringed, a menu above it. 2: the row with two squares ringed. 3: the lesson''s tab, with this website''s icon. 4: the tab with a globe. 5: the list of apps.'
       marked: [⋯, All Tabs]
     tip: |
       Many lessons have a button like this. Phone on its side? The tabs are in a row at the top: press the one you need.
@@ -136,32 +136,32 @@ steps:
     browsers:
       iphoneOther:
         text: |
-          The **Open wikipedia.org** button opens the website in a new tab, and this lesson stays open.
+          A tab is one open page. This lesson is in a tab of its own.
 
-          To come back, press the square with a number at the bottom (1), then this lesson's tab (2). To go to the website, press its tab (3).
+          Press **Open wikipedia.org**: Wikipedia opens in a new tab.
 
-          Try it: press the button and come back here.
+          To come back, press the square at the bottom (1), then the tab with this website's icon (2). Wikipedia is next to it (3).
         image:
           src: media/shared/how-to-use/new-tab-iphone-other.svg
-          alt: 'Three iPhones. 1: the square with a number in the bar at the bottom ringed. 2 and 3: the open tabs, the lesson''s and the website''s, each ringed. 4: the list of apps.'
+          alt: 'Three iPhones. 1: the tabs square in the bar at the bottom ringed. 2: the lesson''s tab, with this website''s icon. 3: the tab with a globe. 4: the list of apps.'
         tip: |
           Many lessons have a button like this. Phone on its side? The square with a number is in the bar at the top.
 
           Did an app open, not your browser? Swipe up from the bottom edge, hold, then press your browser (4). A round button under the screen? Press it twice for the list of apps.
-  - title: Switch between the lesson and the website
+  - title: From the lesson to another website and back
     kind: do
     only: [windows, mac, chromebook]
     comeBack: true
     open: https://www.wikipedia.org
     text: |
-      The **Open wikipedia.org** button opens the website in a new tab, next to this lesson's tab at the top.
+      Tabs are the labels along the top of the window, each with its own page.
 
-      To come back, press this lesson's tab (1). To go to the website, press its tab (2).
+      Press **Open wikipedia.org**: Wikipedia opens in a new tab.
 
-      Try it: press the button and come back here.
+      To come back, press the tab with this website's icon (1). Wikipedia stays in its own tab (2).
     image:
       src: media/shared/how-to-use/new-tab-computer.svg
-      alt: 'Two browser windows. 1: a website in a new tab, the lesson''s tab next to it ringed. An arrow leads to the second window: the lesson again. 2: the website''s tab next to it ringed.'
+      alt: 'Two browser windows with two tabs. 1: another website open, the lesson''s tab with this website''s icon ringed. An arrow to the second window: the lesson again. 2: the tab with a globe ringed.'
     tip: Many lessons have a button like this. Doing the task in another program, not the browser? Press the browser's icon at the bottom of the screen.
 ---
 This lesson is short. Every other lesson works the same way.
