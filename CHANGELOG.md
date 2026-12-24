@@ -22,6 +22,12 @@ forks should read **Changed** and **Removed** before pulling).
 - The English lesson 0 test named lt.wikipedia.org; a unit test now stops another site language's
   edition in the template.
 
+### Changed
+- **Lessons 36 and 37, plainer words** after a beginner's walk: lesson 36 moves to level Everyday (it has no
+  AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
+  "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
+  in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
+
 ### Removed
 - The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).
   Rules `first-visit` and the Open key's name in the text: the Open key names the cookie window
@@ -35,6 +41,8 @@ forks should read **Changed** and **Removed** before pulling).
   your `askAi.lesson` to the lesson that teaches the screenshot.
 
 ### Added
+- Every page preloads the font files its own text needs, so on slow mobile data the text no
+  longer jumps when the font arrives (build step, no change to the look).
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
   backup works, find it (Google Photos or iCloud), switch it on, see that it worked; one calm line that a
   photo deleted on the phone also goes from the backup. **Lesson 37: connect to Wi-Fi** (level Everyday,
