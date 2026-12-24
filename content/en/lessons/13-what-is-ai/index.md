@@ -25,7 +25,7 @@
 #   dish everyone in your country cooks, with its real cooking time from a recipe, and a wrong time that sounds sure.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "a55c2abf30bf", practice: "b1ddc251b15e"}
+translatedFrom: {lang: lt, source: "2188506423f8", practice: "b1ddc251b15e"}
 order: 13
 group: ai
 title: How far you can trust AI
@@ -65,7 +65,7 @@ steps:
     text: |
       You know your town better than AI does. Are all five things right?
     prompt: 'What is my town known for? Name five things. My town:'
-    there: There, hold your finger on the box, press **Paste**, add the name of your town, then the arrow.
+    there: There, hold your finger on the box, press **Paste**, add your town, then the arrow.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'

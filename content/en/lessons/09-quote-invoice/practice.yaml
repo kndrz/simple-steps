@@ -19,3 +19,14 @@ check:
         why: AI does not know the name, so it leaves a gap in square brackets. Fill it in before you send it.
       - text: I send it. The client will understand.
         why: They will, but it looks careless. Write in the name first.
+      - text: I delete the whole greeting.
+        why: Without a greeting the letter feels cold. Write in the name instead.
+  - question: Which request gives a more exact quote?
+    answers:
+      - text: Write a quote for a bathroom repair.
+        why: AI does not know your price and dates, so it makes them up.
+      - text: 'Write a quote from these notes: bathroom tiles, 12 sq m, work 960, 4 days. Add nothing.'
+        right: true
+        why: The price and the dates are yours. AI only writes them up nicely.
+      - text: Write a nice, long quote.
+        why: Long is not the same as exact. Give AI your notes.

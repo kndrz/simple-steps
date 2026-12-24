@@ -21,3 +21,12 @@ check:
         why: Jonas would read AI's words to you as well. Keep only the message itself and add your name.
       - text: I send nothing.
         why: The message is good. Just delete AI's words and add your name.
+  - question: AI wrote a greeting for a friend, but it is too formal. What do you do?
+    answers:
+      - text: In the same chat I write “Simpler”.
+        right: true
+        why: AI remembers the chat and writes a simpler version at once.
+      - text: I write it all again myself.
+        why: No need. One word in the same chat is enough.
+      - text: I send it as it is.
+        why: Your friend will feel these are not your words. Ask for a simpler one.
