@@ -139,11 +139,11 @@ check:
         why: Kortelės numerio ir banko kodų DI niekada nerašykite.
   - question: Už kino bilietą sumokėjote, o laiško su bilietu nematote. Ką darote pirmiausia?
     answers:
-      - text: Pažiūriu brukalo aplanke.
+      - text: Pažiūriu aplanke „Šlamštas“.
         right: true
         why: Laiškas su bilietu kartais patenka ten. Nėra ir ten? Parašykite kino teatrui.
       - text: Perku dar kartą.
-        why: Galite sumokėti dukart. Pirmiausia pažiūrėkite brukalo aplanke.
+        why: Galite sumokėti dukart. Pirmiausia pažiūrėkite aplanke „Šlamštas“.
       - text: Laukiu iki filmo pradžios.
         why: Pažiūrėkite dabar, kol yra laiko parašyti kino teatrui.
 

@@ -1,8 +1,8 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "98347d17936e", practice: "220c76b97ffd"}
-countryChecked: [step 4 tip]
+translatedFrom: {lang: lt, source: "a1392f3d17b2", practice: "b4b3c0cc37fb"}
+countryChecked: [step 7 warning, step 7 tip]
 order: 12
 group: safe
 reviewed: 2026-12-23
@@ -29,19 +29,20 @@ short:
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/second-opinion.svg
-  alt: A stranger in a cap waits outside a door and is seen through its window. Inside, a person with a question shows a note to a helper before opening.
+  alt: A stranger in a cap waits outside a door and is seen through its window. Inside, a person with a question shows a note to a neighbour before opening.
   lines:
-    - A money story at the door? First show the note to a neighbour.
+    - Someone at the door asks for money with a sad story. Before you open, you ask a neighbour.
     - 'The neighbour knows the signs: hurry, a strange link, a request to pay.'
     - The neighbour cannot see who is really outside, and is sometimes wrong.
     - So when it is about money, you still call the bank yourself.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  step 4 tip: where to report a fake message or website, and the police
+  step 7 warning: the police
+  step 7 tip: where to report a fake message or website, and the police
 steps:
   - title: See how AI spots a scam
     kind: read
-    text: Here is what AI said about a strange message.
+    text: Someone pasted a strange message and asked AI. Here is what AI said.
     example:
       app: ChatGPT
       got:
@@ -62,7 +63,7 @@ steps:
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      At the start, AI says if it is a scam, and why.
+      First try it with the sample message. AI tells you if it is a scam, and why.
     there: There, hold your finger on the box, press **Paste**, then the arrow.
     prompt: |
       I got this message. Is it a scam?
@@ -71,13 +72,13 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
-    tip: No menu? Tap the box once, then hold your finger on it again.
+    tip: No menu? Tap the box once, then hold your finger on it again. The arrow on the right only shows up once there is text in the box.
   - title: Now ask it yourself
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      At the start, AI says if it is a scam, and why.
+      First try it with the sample message. AI tells you if it is a scam, and why.
     there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then the arrow.
     prompt: |
       I got this message. Is it a scam?
@@ -90,7 +91,9 @@ steps:
     only: [android]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Find a strange message and take a screenshot of it. Do not send codes or passwords.
+      Find a strange message and take a screenshot. Do not send codes or passwords.
+
+      No such message right now? Skip this step.
     prompt: Is this a scam? What looks suspicious here, and what should I do?
     there: There, press **+** (1), **Photos** (2) and the screenshot. Paste the question, then the arrow.
     image:
@@ -98,13 +101,15 @@ steps:
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
       marked: [+, Photos]
     detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
-    tip: Got no strange message right now? Skip this step and come back when you get one. A suspicious call? Just describe it to AI in your own words.
+    tip: A suspicious call? Just describe it to AI in your own words.
   - title: Now, a message of yours
     kind: do
     only: [iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Find a strange message and take a screenshot of it. Do not send codes or passwords.
+      Find a strange message and take a screenshot. Do not send codes or passwords.
+
+      No such message right now? Skip this step.
     prompt: Is this a scam? What looks suspicious here, and what should I do?
     there: There, press **+** (1), **Photo Library** (2), the screenshot. Paste the question, then the arrow.
     image:
@@ -112,28 +117,29 @@ steps:
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
       marked: [+, Photo Library]
     detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
-    tip: Got no strange message right now? Skip this step and come back when you get one. A suspicious call? Just describe it to AI in your own words.
+    tip: A suspicious call? Just describe it to AI in your own words.
   - title: Now, a message of yours
     kind: do
     only: [windows, mac, chromebook]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Find a strange email or message and take a screenshot of it. Do not send codes or passwords.
+      Find a strange email or message and take a screenshot. Do not send codes or passwords.
+
+      No such message right now? Skip this step.
     there: There, paste the screenshot, type **Is this a scam?** (1), then the arrow (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send key with an arrow (2).'
     detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
-    tip: Got no strange message right now? Skip this step and come back when you get one. On a Mac, press Cmd instead of Ctrl. Asked to sign in? A free account will do.
+    tip: On a Mac, press Cmd instead of Ctrl. Asked to sign in? A free account will do.
   - title: Does it ask for money? Call them yourself
     kind: read
     text: |
       AI is sometimes wrong. Before you pay, call the bank or the company. Find the number on your card or on the official website, not in the message.
-
-      Already paid or told someone a code? Call your bank right away.
+    warning: Already paid or told someone a code? Call your bank right away, then the police.
     image:
       src: media/shared/safety/call-back.svg
       alt: The back of a bank card with the bank's phone number ringed. An arrow points to a phone that dials that number.
-    tip: Report a fake message or website to your national cyber security centre, if your country has one. Lost money? Call the police or report it on the police website.
+    tip: Report a fake message or website to your national cyber security centre, if your country has one. Lost money? You can also report it on the police website.
 ---
 AI is a second opinion in a minute. The decision is still yours.

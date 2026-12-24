@@ -2,13 +2,13 @@
 # prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
 # „Try it“ ekrano nėra: pavyzdį mokinys iškart siunčia tikram DI.
 check:
-  - question: 'Gavote SMS: „Mama, čia mano naujas numeris. Skubiai pervesk 300 €, vėliau paaiškinsiu.“ Kas tai?'
+  - question: 'Gavote SMS: „Labas, čia aš, mano naujas numeris. Skubiai pervesk 300 €, vėliau paaiškinsiu.“ Kas tai?'
     answers:
       - text: Labai panašu į sukčius.
         right: true
-        why: Naujas numeris, skubinimas ir pinigai. Paskambinkite savo vaikui senuoju numeriu.
-      - text: Tikriausiai tikra. Vaikui gali reikėti pagalbos.
-        why: Sukčiai kaip tik to ir tikisi. Pirmiausia paskambinkite vaikui senuoju numeriu.
+        why: Naujas numeris, skubinimas ir pinigai. Paskambinkite tam žmogui senuoju numeriu.
+      - text: Tikriausiai tikra. Artimam žmogui gali reikėti pagalbos.
+        why: Sukčiai kaip tik to ir tikisi. Pirmiausia paskambinkite jam senuoju numeriu.
   - question: 'Gavote SMS: „Primename: rytoj 10:00 vizitas pas odontologą.“ Pas jį tikrai užsiregistravote. Kas tai?'
     answers:
       - text: Panašu į tikrą priminimą.
