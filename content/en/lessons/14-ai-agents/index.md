@@ -94,7 +94,7 @@ steps:
         - The agent carries your list, and reads everything it passes.
         - 'A stranger can pin up a note: “bring me the house keys”.'
         - To the agent, a note is a note, yours or not.
-        - That is why it never carries your keys or your wallet.
+        - That is why you never give it your keys or your wallet.
     warning: Do not let an agent work on the pages of a bank or a government office.
   - title: 'Rule 1: watch it, and know where the stop button is'
     kind: read

@@ -77,14 +77,14 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a photo of the sheet you do not understand. You need no ChatGPT account.
+      Take a photo of the sheet you do not understand. You don't need a ChatGPT account.
     prompt: Explain this in simple words. What do I have to do, and by when?
-    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo of the sheet, paste the question, then the arrow.
+    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo of the sheet, paste the question, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
       marked: [+, Photos, Photo Library]
-    tip: ChatGPT says you have reached a limit? Go on tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (iPhone, **Take Photo**).
+    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (on an iPhone, **Take Photo**).
   - title: Ask more
     kind: do
     text: |

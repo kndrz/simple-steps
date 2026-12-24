@@ -117,7 +117,7 @@ steps:
     comeBack: true
     open: https://lt.wikipedia.org
     text: |
-      **Atidaryti lt.wikipedia.org** atveria svetainę naujame skirtuke.
+      Mygtukas **Atidaryti lt.wikipedia.org** atveria svetainę naujame skirtuke.
 
       Norėdami grįžti, paspauskite **⋯** apačioje dešinėje (1), **Visi skirtukai** (2) ir šios pamokos skirtuką (3). Į svetainę pereisite paspaudę jos skirtuką (4).
 

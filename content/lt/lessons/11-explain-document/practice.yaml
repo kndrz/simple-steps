@@ -18,6 +18,6 @@ check:
     answers:
       - text: Vis tiek parodau sutartį teisininkui.
         right: true
-        why: Dėl paskolos ar būsto DI teisininko neatstoja. Jis padeda paruošti klausimus.
+        why: Dėl paskolos ar būsto DI teisininko neatstoja, tik padeda paruošti jam klausimus.
       - text: Pasirašau.
         why: DI gali praleisti svarbią eilutę. Dėl tokios sutarties pirma pasitarkite su teisininku.

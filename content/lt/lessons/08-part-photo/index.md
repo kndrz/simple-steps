@@ -5,7 +5,7 @@ order: 8
 group: work
 reviewed: 2026-12-24
 title: Sugedo? Parodykite DI nuotrauką
-summary: Klaidos kodas ekranėlyje ar nežinoma detalė? Nufotografuokite ir paklauskite DI, ką tai reiškia ir ką patikrinti pačiam.
+summary: Klaidos kodas ekranėlyje ar nežinoma detalė? Nufotografuokite ir paklauskite DI, ką tai reiškia ir ką galite patikrinti patys.
 minutes: 4
 recipe: how-to
 level: advanced

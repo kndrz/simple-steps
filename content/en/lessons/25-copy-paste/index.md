@@ -19,7 +19,7 @@ translatedFrom: {lang: lt, source: "0dace74a4a8c", practice: "9c84e185f6a3"}
 order: 25
 group: device
 title: Copy and paste
-summary: Pass on an address or a number without retyping a word. Hold a finger on the message, Copy, then Paste somewhere else.
+summary: Pass on an address or a number without retyping a word. Hold your finger on the message, press Copy, then press Paste somewhere else.
 minutes: 4
 recipe: how-to
 level: start
@@ -27,8 +27,8 @@ teaches: [copy-paste]
 platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Hold your finger on a message until a menu opens. Press **Copy**.
-  - Hold your finger in the box where the text should go. Press **Paste**.
-  - On a computer, select the text with the mouse, press Ctrl and C, then Ctrl and V. On a Mac, press Cmd instead of Ctrl.
+  - Hold your finger on the text box where the text should go. Press **Paste**.
+  - On a computer, select the text with the mouse and press Ctrl and C. Where it should go, press Ctrl and V. On a Mac, press Cmd instead of Ctrl.
 explain:
   diagram: flow
   parts: [message-square, {show: files, look: amber}, sticky-note]
@@ -62,7 +62,7 @@ steps:
     only: [android, iphone]
     away: none
     field: Paste here
-    text: Hold your finger in the box and press **Paste**. Did the message appear? You did it.
+    text: Hold your finger on the text box and press **Paste**. Did the message appear? You did it.
     image:
       src: media/shared/phone/paste.svg
       alt: 'A finger is held in an empty text box on a phone. Enlarged on the right: in the small dark menu above the finger, the first choice, to paste, is circled.'
@@ -97,4 +97,4 @@ steps:
       alt: 'An email open on a computer. 1: three lines of its text selected in blue, the mouse pointer at their end, circled.'
     tip: 'Copy: Ctrl and C. Paste: Ctrl and V (Mac: Cmd).'
 ---
-The AI lessons need this. There you copy a text into the AI app, and its answer back out.
+You will need this in the AI lessons. There you copy text into the AI app and copy its answer back out.

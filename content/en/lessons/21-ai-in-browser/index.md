@@ -92,7 +92,7 @@ steps:
     image:
       src: media/shared/browser/ai-ask.svg
       alt: 'The browser with an article and the AI panel. 1: the star button at the top right, circled. 2: the field at the bottom of the panel, with a question. 3: the round arrow button next to it, circled.'
-    tip: 'Some countries do not have the AI button yet. Copilot works only in an Edge signed in to a Microsoft account. Gemini works only in a Chrome signed in to Google. You need no account for the rest of this lesson. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it.'
+    tip: 'Some countries do not have the AI button yet. Copilot works only when Edge is signed in to a Microsoft account. Gemini works only when Chrome is signed in to Google. You need no account for the rest of this lesson. The first time, a window says what the AI will read and may ask you to agree. If you do not agree, close the panel. A banner asks for a donation? You do not have to give: close it.'
   - title: What it can see
     kind: read
     text: |
@@ -117,7 +117,7 @@ steps:
       src: media/shared/browser/ai-private.svg
       alt: Two browser windows, each with the AI panel open. On the left a bank page with a card and a password, marked with a red cross. On the right an article, marked with a green tick.
     tip: The cross at the top of the panel closes it.
-    warning: There is no need to type passwords, card numbers or PIN codes into the panel.
+    warning: Do not type passwords, card numbers or PIN codes into the panel.
   - title: 'AI that clicks for you: an agent'
     kind: read
     text: |

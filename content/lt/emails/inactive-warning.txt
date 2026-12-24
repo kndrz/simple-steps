@@ -4,7 +4,7 @@ Sveiki,
 
 šiuo el. pašto adresu išsaugojote savo pažangą svetainėje {{site.name}}, bet jau apie {MONTHS} mėn. nesate prisijungę.
 
-Kad apsaugotume jūsų privatumą, po {DAYS} dienų ištrinsime jūsų paskyrą: el. pašto adresą ir baigtų pamokų žingsnių sąrašą.
+Kad apsaugotume jūsų privatumą, po {DAYS} dienų ištrinsime jūsų paskyrą: el. pašto adresą ir baigtų žingsnių sąrašą.
 
 Norite paskyrą pasilikti? Užtenka vieną kartą prisijungti:
 {{site.home}}save/

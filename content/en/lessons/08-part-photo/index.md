@@ -38,7 +38,7 @@ uses: [take-photo, ask-ai]
 short:
   - Take a close photo of the error code on the display, or of the label with numbers.
   - Press **Open chatgpt.com** below. There, press **+**, **Photos** and choose the photo.
-  - 'Ask: “What is this and what does it mean? What can I check myself?” Add the maker.'
+  - 'Ask: “What is this and what does it mean? What can I check myself?” Add the brand.'
   - Before you order a part, compare its number with the number on the old one.
   - Do not repair gas or electrics yourself. Call a technician.
 open: https://chatgpt.com
@@ -46,7 +46,7 @@ explain:
   image: media/shared/explain/parts-counter.svg
   alt: A person has put a worn gear wheel on a shop counter and asks what it is. A helper in front of shelves full of parts shows two parts that look alike. One has a green tick, the other a red cross.
   lines:
-    - Like putting the part on the counter of a parts shop.
+    - It is like putting the part on the counter of a parts shop.
     - The clerk has seen thousands and usually knows yours at once.
     - Say the brand, model and year, and the answer gets sharper.
     - Look-alike parts still get mixed up. Compare the number before paying.
@@ -75,14 +75,14 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a close photo of the error code or the label. Add the maker to the question.
+      Take a close photo of the error code or the label. Add the brand to the question.
       Do not repair gas or electrics yourself. Call a technician.
     prompt: What is this and what does it mean? What can I check myself?
-    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo, paste the question, then the arrow.
+    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo, paste the question, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
       marked: [+, Photos, Photo Library]
-    tip: ChatGPT says you have reached a limit? Go on tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (iPhone, **Take Photo**).
+    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (on an iPhone, **Take Photo**).
 ---
 A photo says more than a description. AI looks at it and answers in plain words.

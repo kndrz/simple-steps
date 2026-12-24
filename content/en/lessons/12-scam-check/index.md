@@ -21,7 +21,7 @@ uses: [copy-paste, ask-ai, spot-scam]
 # Pictures of the AI app are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/).
 short:
   - Got a strange message? Do not press anything in it.
-  - 'Press **Open chatgpt.com** below. Paste the message or a screenshot of it and ask: “Is this a scam?”'
+  - 'Press **Open chatgpt.com** below. Paste the message, or add a screenshot of it, and ask: “Is this a scam?”'
   - 'Does it ask for money? Call your bank or the company yourself before you pay.'
 open: https://chatgpt.com
 explain:
@@ -58,7 +58,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      At the start, AI says if it is a scam, and why.
+      At the start of its answer, AI says if it is a scam, and why.
     there: There, hold your finger on the box, press **Paste**, then the arrow.
     prompt: |
       I got this message. Is it a scam?
@@ -74,7 +74,7 @@ steps:
     text: |
       Find a strange message and take a screenshot of it. Do not send codes or passwords.
     prompt: Is this a scam? What looks suspicious here, and what should I do?
-    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the screenshot, paste the question, then the arrow.
+    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the screenshot, paste the question, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'

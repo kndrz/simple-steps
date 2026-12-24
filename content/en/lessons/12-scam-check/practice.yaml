@@ -4,9 +4,9 @@
 check:
   - question: 'You get a text: “Mum, this is my new number. Please send 300 quickly, I will explain later.” What is it?'
     answers:
-      - text: Very much like a scam.
+      - text: It looks very much like a scam.
         right: true
-        why: A new number, hurry and money. Call your child on the old number.
+        why: A new number, a rush and money. Call your child on the old number.
       - text: Probably real. My child may need help.
         why: That is just what scammers hope for. First call your child on the old number.
   - question: 'You get a text: “Reminder: your dentist visit is tomorrow at 10:00.” You did book that visit. What is it?'

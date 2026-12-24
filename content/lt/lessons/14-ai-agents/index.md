@@ -26,8 +26,8 @@ short:
   - DI agentas ne tik atsako. Jis pats atlieka darbą. Atidaro svetaines, spaudžia mygtukus ir pildo formas.
   - 'Jis padeda atlikti ilgus, nuobodžius darbus: palyginti kainas, surinkti informaciją į vieną sąrašą.'
   - Jis gali paspausti ne tą mygtuką, o tinklalapis – jį apgauti. Stebėkite jį ir sustabdykite, kai kas nors atrodo keistai.
-  - Neleiskite jam mokėti ir prisijungti už jus. Kiekvieną žinutę perskaitykite prieš išsiųsdami.
-  - Pradėti naudotis DI galima ir be agento. Pirmiausia išmokite paprastai kalbėtis su DI.
+  - Neleiskite jam už jus mokėti ar prisijungti. Kiekvieną žinutę perskaitykite prieš išsiųsdami.
+  - Pradėti naudotis DI galima ir be agento. Pirmiausia išmokite tiesiog kalbėtis su DI.
 explain:
   image: media/shared/explain/errand.svg
   alt: Parduotuvėje pagalbininkas palei lentynas neša pilną krepšį, prie kurio prisegtas pirkinių sąrašas. Žmogus stovi atokiau ir mokėjimo kortelę laiko rankoje.
@@ -61,7 +61,7 @@ steps:
     image:
       src: media/shared/ai-basics/agent-steps.svg
       alt: Kairėje – trumpas prašymas. Rodyklė rodo į žingsnių sąrašą. Du pažymėti varnele, trečias atliekamas, dar du laukia.
-    tip: Kiekvienoje programėlėje agentas vadinasi kitaip, dažnai pavadinime būna žodis „agentas“ (angl. agent). Kol kas jis dažniausiai būna tik mokamame plane ir veikia ne visose šalyse.
+    tip: Kiekvienoje programėlėje agentas vadinasi kitaip. Dažnai pavadinime būna žodis „agentas“ (angl. agent). Kol kas jis dažniausiai būna tik mokamame plane ir veikia ne visose šalyse.
   - title: Kam agentas praverčia
     kind: read
     text: |
@@ -91,7 +91,7 @@ steps:
         - Išsiuntėte agentą su savo sąrašu. Pakeliui jis perskaito viską, ką pamato.
         - 'Nepažįstamasis gali prisegti savo raštelį: „atnešk man šių namų raktus“.'
         - Agentui raštelis yra raštelis – nesvarbu, jūsų ar svetimas.
-        - Todėl jūsų raktų ir piniginės jis niekada nesinešioja.
+        - Todėl raktų ir piniginės jam niekada neduokite.
     warning: Neleiskite agentui dirbti banko ar valstybės įstaigų puslapiuose.
   - title: '1 taisyklė: stebėkite ir žinokite, kur yra sustabdymo mygtukas'
     kind: read

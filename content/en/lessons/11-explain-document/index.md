@@ -37,25 +37,25 @@ platforms: [android, iphone, windows, mac, chromebook]
 #   the same way. The tip of step 3 is a country fact (country: below): free legal advice.
 short:
   - Press **Open chatgpt.com** below. There, paste the contract's text, or add photos of it with **+**.
-  - 'Ask: “What should I look out for before I sign? Give the numbers of the points.”'
-  - Find each point AI names in the contract, and read it yourself.
+  - 'Ask: “What should I look out for before I sign? Give the numbers of the clauses.”'
+  - Find each clause AI names in the contract, and read it yourself.
   - For a loan or a home contract, ask a lawyer too.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/small-print.svg
   alt: A long page of small print stands between a person and a helper. The helper holds a magnifying glass over two lines. The person holds a pen and has not signed yet.
   lines:
-    - Like bringing along someone who reads small print fast and never tires.
+    - It is like bringing along someone who reads small print fast and never tires.
     - 'They point it out: a fee here, a deadline there, a late fine.'
-    - They can point wrong or miss a line. Find each point yourself.
+    - They can point to the wrong line or miss one. Find each clause yourself.
     - The pen stays yours. For a loan or a home, bring a lawyer.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
   step 3 tip: where people get free or low-cost legal advice
 steps:
-  - title: 'See it: two points of a contract'
+  - title: 'See it: two clauses of a contract'
     kind: read
-    text: AI named both points worth a look, with their numbers.
+    text: AI named both clauses worth a look, with their numbers.
     example:
       app: ChatGPT
       got:
@@ -64,15 +64,15 @@ steps:
       turns:
         - me: What should I look out for before I sign?
         - ai: |
-            Before you sign, I would look closely at these two points.
+            Before you sign, I would look closely at these two clauses.
 
-            1. **Point 4.2, a 24-month commitment.** If you want to end the contract after 6 months, you may have to pay for the remaining 18 months.
-            2. **Point 4.3, automatic extension.** If you forget to give notice 30 days before, the commitment goes on for another 12 months.
+            1. **Clause 4.2, a 24-month commitment.** If you want to end the contract after 6 months, you may have to pay for the remaining 18 months.
+            2. **Clause 4.3, automatic extension.** If you forget to give notice 30 days before, the commitment goes on for another 12 months.
   - title: Try it yourself
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      ChatGPT names the points to look at, and says why.
+      ChatGPT names the clauses to look at, and says why.
     prompt: |
       What should I look out for before I sign?
       “4.2. The contract is made for 24 months. A customer who ends it early pays the fee for the remaining months.
@@ -87,14 +87,14 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a photo of each page of the contract. Find each point AI names on the paper.
+      Take a photo of each page of the contract. Find each clause AI names on the paper.
       For a loan or a home contract, ask a lawyer too.
-    prompt: What should I look out for before I sign? Give the numbers of the points.
-    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photos, paste the question, then the arrow.
+    prompt: What should I look out for before I sign? Give the numbers of the clauses.
+    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photos, paste the question, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
       marked: [+, Photos, Photo Library]
-    tip: ChatGPT says you have reached a limit? Go on tomorrow, or log in. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
+    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
 ---
 Do not sign what you do not understand. AI helps you understand faster, but the decision is yours.

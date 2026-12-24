@@ -11,11 +11,11 @@ check:
         why: The phone keeps one copy. Copying the number replaced the copy of the address.
       - text: Both the address and the number.
         why: The phone keeps only the last copy, the number.
-  - question: A friend sent you a Wi-Fi password of 20 characters. How do you type it in?
+  - question: A friend sent you a 20-character Wi-Fi password. How do you type it in?
     answers:
       - text: I copy it and paste it.
         right: true
-        why: That way not one character goes wrong.
+        why: That way you cannot get a single character wrong.
       - text: I retype it one character at a time.
         why: It is easy to make a mistake. Copy it and paste it.
       - text: I ask her for a shorter one.

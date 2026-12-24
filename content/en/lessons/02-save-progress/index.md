@@ -19,9 +19,9 @@ teaches: [login-code]
 uses: [email-address]
 needs: emailCodeLogin
 short:
-  - Your progress is already saved on this device, automatically. You need no account for that.
+  - Your progress is already saved on this device, automatically. You don't need an account for that.
   - "{{#if features.emailCodeLogin}}You only need to log in to continue on another phone or computer.{{else}}Logging in is not available on this website yet. For now, print a progress card: [**My progress**](tab:progress) › **Print my progress card**. With it, you can continue on another device.{{/if}}"
-  - "{{#if features.emailCodeLogin}}There is no password. You type your email address and get a 6-digit code by email.{{else}}For now, your progress is sent nowhere.{{/if}}"
+  - "{{#if features.emailCodeLogin}}There is no password. You type your email address and get a 6-digit code by email.{{else}}For now, your progress is not sent anywhere.{{/if}}"
 explain:
   image: media/shared/explain/same-bookmark.svg
   alt: Two open books on two stands. Both have the same yellow bookmark in the same place, joined by a dotted line. Between them, a person holds an envelope.
@@ -47,15 +47,15 @@ steps:
       src: media/en/02-save-progress/2.webp
       alt: This step of the lesson. An arrow points at the link “My progress” in its text.
       marked: [My progress]
-  - title: Choose saving with your email
+  - title: Choose to save with your email
     kind: do
     text: |
-      The page shows your lessons. Below them is the part **Continue on another device**.
+      The page shows your lessons. Below them is the section **Continue on another device**.
 
       There, press **Save my progress with my email**.
     image:
       src: media/en/02-save-progress/3.webp
-      alt: The part “Continue on another device” of the page “My progress”. An arrow points at the button “Save my progress with my email”.
+      alt: The section “Continue on another device” of the page “My progress”. An arrow points at the button “Save my progress with my email”.
       marked: [Save my progress with my email]
       unmarked: {Continue on another device: shown}
   - title: Type your email address
@@ -76,10 +76,10 @@ steps:
     text: |
       Open your email. Find the newest message from “{{site.name}}”. Not there? Look in the “Spam” folder.
 
-      The message has 6 numbers: that is your code. It works for a few minutes only, and only once.
+      The message has a 6-digit code. It works for a few minutes only, and only once.
     image:
       src: media/en/02-save-progress/5.webp
-      alt: An email from this website. The 6 big numbers in the middle of the message, the login code, are circled. At its end, the link for another phone or computer.
+      alt: An email from this website. The 6 big digits in the middle of the message, the login code, are circled. At its end, the link for another phone or computer.
     explain:
       diagram: flow
       parts:
@@ -97,12 +97,12 @@ steps:
   - title: Type the code
     kind: do
     text: |
-      Type the 6 numbers from the message in the field **The code from the email (6 numbers)** (1).
+      Type the code from the message in the field **The code from the email (6 numbers)** (1).
 
       Press **Check the code**. You will see the words “Done. Your progress is saved.”
     image:
       src: media/en/02-save-progress/6.webp
-      alt: The page “Type the code from the email”. 6 numbers are typed in the field. An arrow points at the button “Check the code”.
+      alt: The page “Type the code from the email”. A 6-digit code is typed in the field. An arrow points at the button “Check the code”.
       marked: [The code from the email (6 numbers), Check the code]
     tip: Still no email? Press **Send a new code**.
   - title: Continue on another device

@@ -151,7 +151,7 @@
     "videoFallback": "Your browser can't play this video. The picture and text above show the same step.",
     "lessonDone": "That's it. Lesson finished.",
     "lessonEnd": "You reached the end of the lesson.",
-    "lessonDoneText": "Your progress is saved on this device. Carry on whenever you like.",
+    "lessonDoneText": "Your progress is saved on this device. You can keep learning whenever you like.",
     "canNow": "You can now:",
     "ownTitle": "Try it on your own",
     "detourDone": "Back to step {n}",
@@ -169,7 +169,7 @@
     "didItNext": "Continue",
     "didItFinish": "Finish",
     "skip": "Skip this step",
-    "skipHint": "Moves on without ticking this step.",
+    "skipHint": "You go on to the next step without ticking this one.",
     "praise": "Good.",
     "zoom": "Make the picture bigger",
     "zoomWhole": "Show the whole picture",
@@ -274,7 +274,7 @@
       },
       "computer": {
         "1": "Press this lesson's tab at the top of the window (1).",
-        "2": "To the site: press its tab, next to the lesson's (2).",
+        "2": "To go to the site, press its tab next to the lesson's (2).",
         "3": "In another program? Press the browser in the bar at the bottom of the screen (on a Mac, in the Dock)."
       }
     }
@@ -301,7 +301,7 @@
     "shotOn": {
       "android": "Android: press the power and volume down buttons at the same time.",
       "iphone": "iPhone: press the side and volume up buttons at the same time.",
-      "computer": "On a computer, press these at the same time: on Windows, Windows, Shift and S; on a Mac, Control, Shift, Cmd and 3."
+      "computer": "On a computer, press these keys at the same time. Windows: the Windows key, Shift and S. Mac: Control, Shift, Cmd and 3."
     }
   },
   "explain": {
@@ -578,7 +578,7 @@
     "find": "Find my progress",
     "found": "Done. The progress from your card is on this device now.",
     "notFound": "We could not find these words. Please check them on your card.",
-    "noWords": "This website has no word codes. Use the square code on your card with a phone camera.",
+    "noWords": "This website has no word codes. Scan the square code on your card with a phone camera.",
     "toLessons": "Go to the lessons"
   },
   "prompt": {

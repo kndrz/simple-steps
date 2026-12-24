@@ -22,7 +22,7 @@ teaches: [take-photo]
 platforms: [android, iphone]
 short:
   - Padėkite lapą prie lango. Telefoną laikykite tiesiai virš jo ir paspauskite didelį apvalų mygtuką.
-  - Paspauskite mažą paveikslėlį šalia mygtuko ir praskleiskite ant nuotraukos du pirštus. Neįskaitoma? Fotografuokite dar kartą.
+  - Paspauskite mažą paveikslėlį šalia mygtuko ir išskėskite ant nuotraukos du pirštus. Neįskaitoma? Fotografuokite dar kartą.
   - Pokalbyje paspauskite paveikslėlio ženklą prie laukelio, pasirinkite nuotrauką ir ją išsiųskite.
 explain:
   diagram: flow
@@ -43,7 +43,7 @@ steps:
   - title: Nufotografuokite lapą
     kind: do
     away: true
-    text: Padėkite sąskaitą ar instrukciją prie lango. Telefoną laikykite tiesiai virš lapo, kad jis tilptų visas. Paspauskite didelį apvalų mygtuką.
+    text: Padėkite sąskaitą ar instrukciją prie lango. Telefoną laikykite tiesiai virš lapo, kad į kadrą tilptų visas lapas. Paspauskite didelį apvalų mygtuką.
     image:
       src: media/shared/basics/camera-shutter.svg
       alt: Kameros programėlė telefone, ekrane – gėlė vazone. Apibrėžtas didelis apvalus mygtukas apačioje.
@@ -51,7 +51,7 @@ steps:
   - title: Patikrinkite, ar įskaitoma
     kind: do
     away: true
-    text: Paspauskite mažą paveikslėlį šalia apvalaus mygtuko (1). Ant nuotraukos praskleiskite du pirštus (2) ir perskaitykite smulkiausią eilutę. Neįskaitoma? Fotografuokite dar kartą.
+    text: Paspauskite mažą paveikslėlį šalia apvalaus mygtuko (1). Ant nuotraukos išskėskite du pirštus (2) ir perskaitykite smulkiausią eilutę. Neįskaitoma? Fotografuokite dar kartą.
     image:
       src: media/shared/basics/photo-zoom.svg
       alt: 'Du telefonai. 1 – kameroje apibrėžtas mažas paveikslėlis šalia apvalaus mygtuko. 2 – atverta nuotrauka ir du pirštai, kurie skleidžiasi į šonus.'

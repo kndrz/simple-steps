@@ -6,10 +6,10 @@ Atnaujinta: {{legal.lastUpdated}}
 
 ## Trumpai
 
-- Visas pamokas galite naudoti **be paskyros**. Mums nereikia jūsų vardo, amžiaus ar telefono numerio.
+- Visomis pamokomis galite naudotis **be paskyros**. Mums nereikia jūsų vardo, amžiaus ar telefono numerio.
 - Nėra reklamos, sekimo, analitikos įrankių ir kitų bendrovių įskiepių (pvz., „YouTube“ ar „Google“ šriftų).
 {{#if features.progressSync}}- Jei patys norite išsaugoti pažangą keliuose įrenginiuose, saugome tik jūsų **el. pašto adresą, atliktas užduotis (pažymėtas paspaudus „Toliau“) ir baigtas pamokas**. Žingsniai, kuriuos tik atsidarėte, lieka jūsų įrenginyje.
-{{else}}- Šiuo metu svetainė neprašo jūsų el. pašto ir jokių kitų asmens duomenų.
+{{else}}- Šiuo metu svetainė neprašo jūsų el. pašto adreso ir jokių kitų asmens duomenų.
 {{/if}}- Savo duomenis galite bet kada peržiūrėti arba ištrinti.
 
 ## Kas tvarko jūsų duomenis
@@ -20,7 +20,7 @@ Atnaujinta: {{legal.lastUpdated}}
 - {{operator.name}}
 - Adresas: {{operator.address}}
 - El. paštas: [{{operator.email}}](mailto:{{operator.email}})
-{{#if operator.companyCode}}- Kodas: {{operator.companyCode}}
+{{#if operator.companyCode}}- Įmonės kodas: {{operator.companyCode}}
 {{/if}}
 Visais privatumo klausimais rašykite šiuo el. pašto adresu.
 {{/if}}
@@ -33,14 +33,14 @@ Kaip ir bet kurioje svetainėje, puslapius jums siunčiantis serveris (jį valdo
 
 - **Kodėl:** kad svetainė veiktų ir būtų apsaugota nuo atakų.
 - **Teisinis pagrindas:** teisėtas interesas užtikrinti svetainės saugumą (BDAR 6 straipsnio 1 dalies f punktas).
-- **Kiek laiko:** {{#if legal.hostingProvider.logRetentionDays}}ne ilgiau kaip {{legal.hostingProvider.logRetentionDays}} d.{{else}}{{#if legal.hostingProvider.logRetention}}{{legal.hostingProvider.logRetention}}{{#if legal.hostingProvider.privacyUrl}} (žr. [jos privatumo pranešimą]({{legal.hostingProvider.privacyUrl}})){{/if}}.{{else}}dar nenurodyta (tai bandomoji svetainė).{{/if}}{{/if}}
+- **Kiek laiko:** {{#if legal.hostingProvider.logRetentionDays}}ne ilgiau kaip {{legal.hostingProvider.logRetentionDays}} d.{{else}}{{#if legal.hostingProvider.logRetention}}{{legal.hostingProvider.logRetention}}{{#if legal.hostingProvider.privacyUrl}} (žr. [šios bendrovės privatumo pranešimą]({{legal.hostingProvider.privacyUrl}})){{/if}}.{{else}}dar nenurodyta (tai bandomoji svetainė).{{/if}}{{/if}}
 
 ### 2. Pažanga jūsų įrenginyje
 
-Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, angl. *localStorage*) įsimena, kas šiame įrenginyje mokosi (jūsų pasirinktą vardą ar paveikslėlį, pvz., „Mama“), ir kiekvienam iš jų – kuriuos pamokų žingsnius jau matė, kuriuos atliko (paspaudė „Toliau“) ir kada baigė pamoką{{#if features.lookBack}}, taip pat kiek kartų pamokos klausimai buvo atverti trumpam prisiminimui (ne daugiau kaip tris) ir kada paskutinį kartą{{else}}, o jei ši svetainė anksčiau siūlė trumpą prisiminimą, – ir kiek kartų pamokos klausimai buvo dėl jo atverti ir kada paskutinį kartą{{/if}}. Ji taip pat įsimena, kad uždarėte kortelę „Darote tai šiame telefone ar kompiuteryje?“. Kol puslapis atidarytas, ji dar pasižymi, kad į klausimą „Kas mokosi?“ jau atsakyta, kieno pažangą rodo šis skirtukas ir į kurį pamokos žingsnį grįžti, jei iš jo nuėjote pasimokyti kitos pamokos (angl. *sessionStorage*, dingsta uždarius skirtuką). Šie duomenys **lieka jūsų įrenginyje ir mums nesiunčiami**. Juos gali matyti visi, kurie naudojasi tuo pačiu įrenginiu ir naršykle.
+Svetainė jūsų kompiuterio ar telefono naršyklėje (vietinėje saugykloje, angl. *localStorage*) įsimena, kas šiame įrenginyje mokosi (jūsų pasirinktą vardą ar paveikslėlį, pvz., „Mama“), ir apie kiekvieną iš jų – kuriuos pamokų žingsnius jau matė, kuriuos atliko (paspaudė „Toliau“) ir kada baigė pamoką{{#if features.lookBack}}, taip pat kiek kartų pamokos klausimai buvo atverti trumpam prisiminimui (ne daugiau kaip tris) ir kada paskutinį kartą{{else}}, o jei ši svetainė anksčiau siūlė trumpą prisiminimą, – ir kiek kartų pamokos klausimai buvo dėl jo atverti ir kada paskutinį kartą{{/if}}. Ji taip pat įsimena, kad uždarėte kortelę „Darote tai šiame telefone ar kompiuteryje?“. Kol puslapis atidarytas, ji dar pasižymi, kad į klausimą „Kas mokosi?“ jau atsakyta, kieno pažangą rodo šis skirtukas ir į kurį pamokos žingsnį grįžti, jei iš jo nuėjote pasimokyti kitos pamokos (angl. *sessionStorage*, dingsta uždarius skirtuką). Šie duomenys **lieka jūsų įrenginyje ir mums nesiunčiami**. Juos gali matyti visi, kurie naudojasi tuo pačiu įrenginiu ir naršykle.
 
 - **Kodėl:** kad galėtumėte tęsti nuo ten, kur sustojote. To prašote patys, naudodamiesi pamokomis.
-- **Kaip ištrinti:** puslapyje „Mano pažanga“ arba naršyklės nustatymuose ištrynę šios svetainės duomenis.
+- **Kaip ištrinti:** puslapyje „Mano pažanga“ arba naršyklės nustatymuose, ištrynus šios svetainės duomenis.
 {{#if features.progressSync}}
 ### 3. Jei išsaugote pažangą (neprivaloma)
 

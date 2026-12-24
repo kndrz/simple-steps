@@ -4,10 +4,10 @@
 check:
   - question: Someone calls. They say they are from this website and need the 6-digit code from your email. What do you do?
     answers:
-      - text: Do not tell it. End the call.
+      - text: Don't give the code. End the call.
         right: true
         why: Whoever holds the code gets in as you. This website never asks for it.
-      - text: Read out the 6 numbers. The call is from the website.
+      - text: Read out the code. The call is from the website.
         why: Type the code only on this website, and never tell it to anyone.
       - text: Send it to them by email.
         why: By phone or by email, the code is for you only. Type it on this website yourself.

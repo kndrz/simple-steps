@@ -8,7 +8,7 @@ check:
         right: true
         why: Kopijoje matyti tas pats, ką matote jūs. Nieko nereikia aprašinėti.
       - text: Nufotografuoti ekraną kitu telefonu ar fotoaparatu.
-        why: Taip irgi galima, bet ilgiau, o nuotrauka būna neryški. Ekrano kopija aiški ir paprasta.
+        why: Taip irgi galima, bet ilgiau, o nuotrauka būna neryški. Ekrano kopija ryški ir padaroma akimirksniu.
       - text: Perrašyti viską, kas parašyta ekrane.
         why: Tai ilgai ir lengva suklysti. Ekrano kopija parodo viską iš karto.
   - question: Padarėte ekrano kopiją telefone. Kur ją rasite?

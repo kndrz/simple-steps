@@ -31,7 +31,7 @@ Stengiamės, kad pamokos būtų teisingos ir atnaujintos, bet programos keičias
 
 - Pamokų tekstus galite laisvai naudoti ir pritaikyti pagal [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.lt) licenciją, nurodę šaltinį.
 - Svetainės programinis kodas platinamas pagal MIT licenciją.
-- Kitų bendrovių programų ekrano kopijos ir prekių ženklai priklauso jų savininkams ir šioms licencijoms nepriklauso.
+- Kitų bendrovių programų ekrano kopijos ir prekių ženklai priklauso jų savininkams, ir šios licencijos joms netaikomos.
 
 ## Klausimai ir pranešimai
 

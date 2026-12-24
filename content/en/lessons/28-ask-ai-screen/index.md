@@ -31,7 +31,7 @@ order: 28
 group: ai
 reviewed: 2026-12-23
 title: Stuck on a screen? Show it to AI
-summary: Stuck on a website or in an app? Take a picture of the screen, show it to AI and ask what to press next. You practise on this very page.
+summary: Stuck on a website or in an app? Take a screenshot, show it to AI and ask what to press next. You practise on this very page.
 minutes: 8
 recipe: how-to
 level: confident
@@ -41,9 +41,9 @@ uses: [screenshot, ask-ai]
 platforms: [android, iphone, windows, mac]
 short:
   - Stuck on a website or in an app? Take a screenshot, a picture of the screen.
-  - Press **Open chatgpt.com** below. A window about cookies? Press **Reject non-essential**. Add the picture to your question.
+  - Press **Open chatgpt.com** below. A window about cookies? Press **Reject non-essential**. Add the screenshot to your question.
   - 'Write what you want to do, then: “Tell me one step at a time: what do I press?”'
-  - Press the one button it names. Stuck again? Send a new picture of the screen.
+  - Press the one button it names. Stuck again? Send a new screenshot.
   - Do not send a screen with a password or a card number.
 open: https://chatgpt.com
 explain:
@@ -55,76 +55,76 @@ explain:
     - They take a look and tell you what to press.
     - They see only what you show them. Now and then they get it wrong.
 steps:
-  - title: Take a picture of the screen
+  - title: Take a screenshot
     kind: do
     only: [android]
     away: none
     text: |
       Practise right here: this page is the screen you are stuck on.
 
-      Press the power button and the volume down button at the same time, then let go. The screen blinks: the picture is in your photos.
+      Press the power button and the volume down button at the same time, then let go. The screen blinks: the screenshot is saved in your photos.
     image:
       src: media/shared/basics/screenshot-android.svg
       alt: The top of an Android phone, seen from the front. Two buttons on its right edge are circled, the lower end of the long volume button and the short power button under it.
     tip: Nothing happens? Hold the power button for a few seconds, then press **Screenshot**.
-  - title: Take a picture of the screen
+  - title: Take a screenshot
     kind: do
     only: [iphone]
     away: none
     text: |
       Practise right here: this page is the screen you are stuck on.
 
-      Press the side button and the volume up button at the same time, and let go at once. The picture fills the screen? Press the tick at the top, then **Save to Photos**.
+      Press the side button and the volume up button at the same time, and let go at once. The screenshot fills the screen? Press the tick at the top, then **Save to Photos**.
     image:
       src: media/shared/basics/screenshot-iphone.svg
       alt: The top of an iPhone, seen from the front. Two buttons are circled, the volume up button on its left edge and the side button on its right edge.
       marked: [side button, volume up button]
       unmarked: {Save to Photos: later}
-    tip: A small picture in the corner of the screen saves itself. On an iPhone with a round Home button, press the Home button and the side button at the same time.
-  - title: Take a picture of the screen
+    tip: A small screenshot in the corner of the screen saves itself. On an iPhone with a round Home button, press the Home button and the side button at the same time.
+  - title: Take a screenshot
     kind: do
     only: [windows]
     away: none
     text: |
       Practise right here: this page is the screen you are stuck on.
 
-      Hold the Windows key and Shift, and press S (1). The screen goes darker. Hold the mouse button, drag across the page (2) and let go. The computer remembers the picture.
+      Hold the Windows key and Shift, and press S (1). The screen goes darker. Hold the mouse button, drag across the page (2) and let go. The computer remembers the screenshot.
     image:
       src: media/shared/basics/screenshot-windows.svg
       alt: 'A keyboard and a screen. 1: the keys S, Shift and the Windows key with four squares, circled. 2: on the darker screen, an area dragged with the mouse, the pointer at its corner circled.'
-  - title: Take a picture of the screen
+  - title: Take a screenshot
     kind: do
     only: [mac]
     away: none
     text: |
       Practise right here: this page is the screen you are stuck on.
 
-      Hold Control, Shift and Cmd, and press 3. Nothing changes on the screen, but the Mac remembers a picture of the whole screen. You paste it in the next step.
+      Hold Control, Shift and Cmd, and press 3. Nothing changes on the screen, but the Mac remembers a screenshot of the whole screen. You paste it in the next step.
     image:
       src: media/shared/basics/screenshot-mac.svg
       alt: A part of a Mac's keyboard. Four keys are circled, the number 3 at the top and Shift, Control and Cmd at the bottom.
-  - title: Add the picture to your question
+  - title: Add the screenshot to your question
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Press the plus sign (**+**) (1), then **Photos** (2). On an iPhone: **Photo Library** (3). Choose the picture you have just taken.
+      Press the plus sign (**+**) (1), then **Photos** (2). On an iPhone: **Photo Library** (3). Choose the screenshot you have just taken.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
       marked: [+, Photos, Photo Library]
     warning: Do not send a screen with a password or a card number.
     tip: In a phone's browser you can add a picture without an account.
-  - title: Add the picture to your question
+  - title: Add the screenshot to your question
     kind: do
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Press **Open chatgpt.com**. A window about cookies? Press **Reject non-essential**.
 
-      Click the text field. Hold Ctrl and press V (Mac: Cmd and V): the picture is in the field. Asked to log in? A free account will do.
+      Click the text field. Hold Ctrl and press V (Mac: Cmd and V): the screenshot appears in the field. Asked to log in? A free account will do.
     image:
       src: media/shared/chatgpt/paste-picture.svg
       alt: ChatGPT in a computer's browser, chatgpt.com at the top. A pasted picture and the cursor are in the text field. The field is circled.
@@ -159,22 +159,22 @@ steps:
   - title: Press the button AI names
     kind: do
     text: |
-      In the ChatGPT tab, read the answer. It should name one button. In this lesson that is **Continue**: come back to this lesson's tab and press it.
+      In the ChatGPT tab, read the answer. It should name one button. In this lesson that is **Continue**: go back to this lesson's tab and press that button.
 
-      AI named a button you cannot see? Tell it: **I cannot see that button.** Then send a new picture.
+      AI named a button you cannot see? Tell it: **I cannot see that button.** Then send a new screenshot.
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: ChatGPT on a phone, chatgpt.com at the top. Your question is at the top right and, under it, the answer. On the right the answer is enlarged and circled.
-  - title: Stuck again? Send a new picture
+  - title: Stuck again? Send a new screenshot
     kind: do
     text: |
-      The screen changed and you are stuck again? Take a new picture of the screen, as in step 1. Add it to the same chat and write: **What do I press now?**
+      The screen changed and you are stuck again? Take a new screenshot, as in step 1. Add it to the same chat and write: **What do I press now?**
 
       Go on like this, screen by screen, until you have done what you wanted.
     image:
       src: media/shared/chatgpt/phone-ask-more.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top: your picture and question, the answer and, at the bottom, the empty text field. On the right the field is enlarged and circled.'
-    tip: AI sees only what is in the picture. What you need is further down? Scroll the page and take one more picture.
+    tip: AI sees only what is in the screenshot. What you need is further down? Scroll the page and take one more screenshot.
 ---
 Any website or app works: buying a ticket, signing up for something, your phone's settings.
 

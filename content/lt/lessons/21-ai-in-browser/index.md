@@ -52,7 +52,7 @@ short:
   - 'Naršyklėse dabar yra įdiegtas DI: „Copilot“ naršyklėje „Edge“, „Gemini“ naršyklėje „Chrome“. Mygtukas viršuje dešinėje atidaro jį šalia puslapio.'
   - Kai ko nors paklausiate, jis perskaito jūsų atidarytą puslapį. Banko, sveikatos ir valstybės paslaugų puslapiuose jo neatidarykite.
   - Kai kurie DI gali ir spausti bei rašyti už jus. Tai vadinama agentu. Jis gali viską, ką naršyklėje galite jūs.
-  - 'Trys taisyklės agentui: niekada prie jūsų pinigų ar dokumentų, stebėkite jį dirbantį, slaptažodžius rašykite patys.'
+  - 'Trys taisyklės agentui: neprileiskite jo prie pinigų ar dokumentų, stebėkite jį dirbantį, slaptažodžius rašykite patys.'
   - Naudoti jo neprivalote. Agentą sustabdo mygtukas skydelyje, o DI išjungia jungiklis naršyklės nustatymuose.
 explain:
   image: media/shared/explain/at-your-desk.svg
@@ -132,7 +132,7 @@ steps:
   - title: Trys taisyklės agentui
     kind: read
     text: |
-      1. Niekada ten, kur jūsų pinigai ar dokumentai: bankas, valstybės paslaugos, sveikata, el. paštas. Prieš paleisdami agentą, tuos skirtukus uždarykite.
+      1. Neleiskite jo ten, kur jūsų pinigai ar dokumentai: bankas, valstybės paslaugos, sveikata, el. paštas. Prieš paleisdami agentą, tuos skirtukus uždarykite.
 
       2. Stebėkite, kol jis dirba.
 

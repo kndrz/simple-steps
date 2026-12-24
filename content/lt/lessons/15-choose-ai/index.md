@@ -64,7 +64,7 @@ steps:
 
       Kiekviena turi nemokamą versiją, atsako į parašytą ar pasakytą klausimą ir gali apžiūrėti nuotrauką.
 
-      Tad pasirinkite vieną. Pakeisti galėsite bet kada, prarasite tik senus pokalbius.
+      Tad pasirinkite vieną. Pakeisti galėsite bet kada – prarasite tik senus pokalbius.
     image:
       src: media/shared/ai-basics/choose-alike.svg
       alt: 'Keturi telefonai greta. Kiekviename – tokia pati DI programėlė, skiriasi tik pavadinimas viršuje: ChatGPT, Gemini, Claude, Copilot.'
@@ -141,7 +141,7 @@ steps:
     text: |
       Paspauskite **Atidaryti copilot.com** ir užduokite tą patį klausimą. Juosta apie slapukus? Paspauskite atmetimo mygtuką (**Reject**).
 
-      Matote „Sign into Copilot“? Nieko ten nespauskite: pasilikite „ChatGPT“ ir spauskite **Baigti**. Jei ne, rinkitės tą, kurios atsakymą supratote iš karto.
+      Matote „Sign into Copilot“? Nieko ten nespauskite: pasilikite „ChatGPT“ ir spauskite **Baigti**. Nematote? Rinkitės tą, kurios atsakymą supratote iš karto.
     image:
       src: media/shared/ai-basics/two-answers.svg
       alt: Viršuje apibrėžtas tas pats klausimas, nuo jo rodyklės veda į du telefonus. Kiekviename – kitoks atsakymas. Nė vienas nepažymėtas – renkatės jūs.

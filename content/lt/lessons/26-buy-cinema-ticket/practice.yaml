@@ -44,7 +44,7 @@ try:
       show: films
       ask: Norite į kiną, bet neaišku, ką spausti. Parodykite ekraną DI. Paspauskite „Ekrano kopija“.
       feedback:
-        right: Turite savo ekrano nuotrauką. Tikrame telefone ją padarysite šoniniais mygtukais.
+        right: Turite savo ekrano kopiją. Tikrame telefone ją padarysite šoniniais mygtukais.
         again: Pirmiausia parodykite ekraną DI. Mygtukas – virš kino puslapio.
         hint: Tai platus tamsus mygtukas viršuje, „Ekrano kopija“.
     - do: tap
@@ -78,7 +78,7 @@ try:
     - do: tap
       target: shot
       show: seats
-      ask: Naujas puslapis, ir vėl neaišku. Darykite tą patį – padarykite ekrano kopiją.
+      ask: Naujas puslapis – ir vėl neaišku. Darykite tą patį – padarykite ekrano kopiją.
       feedback:
         right: Nauja kopija, nes ekranas jau kitas.
         again: Pirmiausia parodykite DI šį naują ekraną. Mygtukas – viršuje.
@@ -122,7 +122,7 @@ check:
         right: true
         why: DI mato tą patį ekraną kaip jūs ir įvardija vieną mygtuką.
       - text: Spaudžiu visus mygtukus iš eilės.
-        why: Taip galite nueiti ne ten ar net sumokėti. Geriau paklausti DI su ekrano kopija.
+        why: Taip galite nueiti ne ten ar net sumokėti. Geriau nusiųsti DI ekrano kopiją ir paklausti.
       - text: Uždarau puslapį. Matyt, man tai per sunku.
         why: Svetainės būna painios visiems. Užtenka ekrano kopijos ir vieno klausimo.
   - question: Atsivėrė mokėjimo puslapis, jame matyti jūsų kortelės numeris. Nežinote, ką spausti. Ką darote?

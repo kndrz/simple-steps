@@ -78,7 +78,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ galima naudotis ir be paskyros. Atsakymas atsiras per kelias sekundes.
-    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
     prompt: Kaip pašalinti kalkes iš virdulio?
     image:
       src: media/shared/chatgpt/phone-paste.svg

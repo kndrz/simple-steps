@@ -24,7 +24,7 @@ platforms: [android, iphone]
 short:
   - Put the sheet by a window. Hold the phone straight above it and press the big round button.
   - Press the small picture next to the button and spread two fingers on the photo. Hard to read? Take it again.
-  - In a chat, press the photo sign by the box, choose the photo and send it.
+  - In a chat, press the photo sign by the text box, choose the photo and send it.
 explain:
   diagram: flow
   parts: [camera, {show: archive, look: amber}, send]
@@ -37,7 +37,7 @@ explain:
 steps:
   - title: Which photo can be read?
     kind: read
-    text: On the left, the photo is crooked and blurred. No person can read it, and no AI either. On the right, it is taken from straight above, in good light, with the whole label in it.
+    text: On the left, the photo is crooked and blurred. Neither a person nor AI can read it. On the right, it is taken from straight above, in good light, with the whole label in it.
     image:
       src: media/shared/ai/sharp-photo.svg
       alt: Two phones with a photo of the same label. On the left, with a red cross, it is crooked and blurred. On the right, with a green tick, it is straight, sharp and whole, with a sun beside it.
@@ -60,10 +60,10 @@ steps:
   - title: Send it to someone close
     kind: do
     away: true
-    text: Open a chat with someone close to you. Press the photo sign by the box (1), choose the photo (2) and send it.
+    text: Open a chat with someone close to you. Press the photo sign by the text box (1), choose the photo (2) and send it.
     image:
       src: media/shared/basics/photo-send.svg
       alt: 'Two phones. 1: in a messages app, the photo sign at the end of the box, circled. 2: in the list of photos, the first photo, circled.'
-    tip: No photo sign? Press the plus sign or the paperclip next to the box. You add a photo the same way in the AI lessons.
+    tip: No photo sign? Press the plus sign or the paperclip next to the text box. You add a photo the same way in the AI lessons.
 ---
 Your photos stay on your phone until you send them to someone.

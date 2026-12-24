@@ -87,14 +87,14 @@ steps:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
-    tip: 'Kompiuteryje pirma įklijuokite kopiją: spustelėkite laukelį ir paspauskite Ctrl ir V („Mac“ kompiuteryje – Cmd ir V). Tik tada kopijuokite klausimą.'
+    tip: 'Kompiuteryje pirma įklijuokite kopiją: spustelėkite laukelį ir paspauskite „Ctrl“ ir „V“ („Mac“ kompiuteryje – „Cmd“ ir „V“). Tik tada kopijuokite klausimą.'
   - title: Darykite, ką sako DI
     kind: do
     tabOf: 3
     text: |
       Kino skirtuke paspauskite tai, ką įvardijo DI. Pavyzdžiui, laisvą vietą (1), tada pirkimo mygtuką (2).
 
-      Atsivėrė naujas puslapis ir vėl neaišku? Nauja kopija, tas pats klausimas. Pirkti šiandien nebūtina.
+      Naujas puslapis ir vėl neaišku? Padarykite naują kopiją ir paklauskite to paties. Pirkti šiandien nebūtina.
     image:
       src: media/shared/tickets/seats.svg
       alt: 'Salės planas telefone, dešinėje padidintas. Viršuje – ekranas, po juo – vietų eilės, užimtos pilkos. 1 – dvi laisvos vietos greta, 2 – tamsus pirkimo mygtukas.'

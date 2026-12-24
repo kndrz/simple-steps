@@ -40,7 +40,7 @@ platforms: [android, iphone, windows, mac]
 short:
   - Įstrigote svetainėje ar programėlėje? Padarykite ekrano kopiją – ekrano nuotrauką.
   - Žemiau paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Pridėkite kopiją prie klausimo.
-  - 'Parašykite, ką norite padaryti, ir: „Sakyk po vieną žingsnį: ką man spausti?“'
+  - 'Parašykite, ką norite padaryti, ir pridurkite: „Sakyk po vieną žingsnį: ką man spausti?“'
   - Paspauskite tą vieną mygtuką. Vėl įstrigote? Siųskite naują ekrano kopiją.
   - Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.
 open: https://chatgpt.com
@@ -60,7 +60,7 @@ steps:
     text: |
       Pasipraktikuokite čia pat: šis puslapis – ekranas, kuriame įstrigote.
 
-      Vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus ir atleiskite. Ekranas mirkteli: kopija jau jūsų nuotraukose.
+      Vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus ir atleiskite. Ekranas mirkteli: kopija išsaugota tarp nuotraukų.
     image:
       src: media/shared/basics/screenshot-android.svg
       alt: „Android“ telefono viršus iš priekio. Dešiniajame krašte apibrėžti du mygtukai – ilgo garsumo mygtuko apatinis galas ir po juo trumpas maitinimo mygtukas.
@@ -86,7 +86,7 @@ steps:
     text: |
       Pasipraktikuokite čia pat: šis puslapis – ekranas, kuriame įstrigote.
 
-      Laikykite „Windows“ klavišą su Shift ir paspauskite S (1). Ekranas pritemsta. Laikydami pelės mygtuką, apveskite puslapį (2) ir atleiskite. Kopiją kompiuteris įsimena pats.
+      Laikydami nuspaustus „Windows“ ir Shift klavišus, paspauskite S (1). Ekranas pritemsta. Laikydami pelės mygtuką, apveskite puslapį (2) ir atleiskite. Kopiją kompiuteris įsimena pats.
     image:
       src: media/shared/basics/screenshot-windows.svg
       alt: 'Klaviatūra ir ekranas. 1 – apibrėžti klavišai S, Shift ir „Windows“ klavišas su keturiais langeliais. 2 – pritemusiame ekrane pele apvestas plotas, jo kampe apibrėžta rodyklė.'
@@ -157,7 +157,7 @@ steps:
   - title: Paspauskite tai, ką įvardijo DI
     kind: do
     text: |
-      „ChatGPT“ skirtuke perskaitykite atsakymą. Jis turėtų įvardyti vieną mygtuką. Šioje pamokoje tai **Toliau**: grįžkite į šios pamokos skirtuką ir jį paspauskite.
+      „ChatGPT“ skirtuke perskaitykite atsakymą. Jis turėtų įvardyti vieną mygtuką. Šioje pamokoje tai **Toliau**: grįžkite į šios pamokos skirtuką ir paspauskite šį mygtuką.
 
       DI įvardijo mygtuką, kurio nematote? Parašykite jam: **Tokio mygtuko nematau.** Tada nusiųskite naują kopiją.
     image:

@@ -25,7 +25,7 @@ uses: [copy-paste, ask-ai, spot-scam]
 # Pictures of the AI app are drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/).
 short:
   - Gavote keistą žinutę? Nieko joje nespauskite.
-  - 'Žemiau paspauskite **Atidaryti chatgpt.com**. Įklijuokite žinutę arba jos ekrano kopiją ir paklauskite: „Ar tai sukčiai?“'
+  - 'Žemiau paspauskite **Atidaryti chatgpt.com**. Įklijuokite žinutę arba pridėkite jos ekrano kopiją ir paklauskite: „Ar tai sukčiai?“'
   - 'Prašo pinigų? Prieš mokėdami patys paskambinkite bankui ar įmonei.'
 open: https://chatgpt.com
 explain:
@@ -63,7 +63,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Atsakymo pradžioje DI pasakys, ar tai sukčiai, ir kodėl taip mano.
-    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+    there: Ten palaikykite pirštą ant laukelio, spauskite **Įklijuoti**, tada rodyklę.
     prompt: |
       Gavau šią žinutę. Ar tai sukčiai?
       „Jūsų siuntinys laukia. Sumokėkite 1,99 € šiandien, kitaip jis bus grąžintas: siuntos-lt.example“

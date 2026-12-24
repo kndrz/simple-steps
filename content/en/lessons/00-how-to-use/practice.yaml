@@ -14,11 +14,11 @@ check:
   - question: A step is not clear, and you are stuck. What do you do?
     image:
       src: media/shared/how-to-use/screen.svg
-      alt: A drawing of a lesson screen. A button at each top corner, then the circles of the steps, a picture and text. At the bottom, the Back and Next buttons.
+      alt: A drawing of a lesson screen. A button at each top corner, then the circles of the steps, a picture and text. At the bottom, the Back and Continue buttons.
     answers:
       - text: Press **Stuck?** at the top.
         right: true
-        why: It gives help with this step, a ready question for AI and a way to send it to a person.
+        why: It offers help with this step, a ready AI question and a way to send the step to a person.
       - text: Close the website. Something must be broken.
         why: You can't break anything here. Press **Stuck?** at the top to get help.
       - text: Wait. Help pops up after a while.

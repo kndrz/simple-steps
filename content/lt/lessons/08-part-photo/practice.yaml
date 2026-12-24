@@ -23,7 +23,7 @@ check:
         why: DI gali klysti. Netinkama detalė kainuoja pinigus ir laiką.
       - text: Perku pigiausią panašią.
         why: Atrodyti taip pat – dar ne tikti. Vadovaukitės numeriu ant senosios detalės.
-  - question: DI siūlo pačiam atsukti dujinio katilo degiklį. Ką darote?
+  - question: DI siūlo patiems atsukti dujinio katilo degiklį. Ką darote?
     answers:
       - text: Kviečiu meistrą.
         right: true

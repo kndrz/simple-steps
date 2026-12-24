@@ -16,7 +16,7 @@ Siekiame atitikti [WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA lygio reikalavimu
 - Dideli mygtukai, kuriuos lengva paspausti ir pirštu.
 - Viename ekrane – vienas žingsnis. Nėra laiko apribojimų ir nieko, kas judėtų savaime.
 - Svetainę galima valdyti klaviatūra.
-- Vaizdo įrašuose yra subtitrai, ir jie įjungti iš karto.
+- Vaizdo įrašuose yra subtitrai, jie įjungti iš karto.
 - Prie paveikslėlių yra tekstiniai aprašymai.
 - Kiekvieną svetainės pakeitimą automatiškai tikriname prieinamumo įrankiu (axe).
 

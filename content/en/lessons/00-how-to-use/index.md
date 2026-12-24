@@ -35,7 +35,7 @@ steps:
       Go at your own speed. Nothing here has a timer.
     image:
       src: media/en/00-how-to-use/1.webp
-      alt: 'A screenshot of a lesson. Marked: 1, the step number and the circles; 2, the title of the step; 3, the “Back” and “Next” buttons at the bottom.'
+      alt: 'A screenshot of a lesson. Marked: 1, the step number and the circles; 2, the title of the step; 3, the “Back” and “Continue” buttons at the bottom.'
     tip: You can't break anything on this website. You can always go back.
   - title: The “Continue” and “Back” buttons
     kind: read
@@ -45,7 +45,7 @@ steps:
       Press **Continue** to go to the next step. Press **Back** to read the previous step again.
     image:
       src: media/en/00-how-to-use/2.webp
-      alt: A screenshot of a lesson. An arrow points at the yellow “Next” button at the bottom of the screen. The “Back” button next to it is circled too.
+      alt: A screenshot of a lesson. An arrow points at the yellow “Continue” button at the bottom of the screen. The “Back” button next to it is circled too.
   - title: The circles show where you are
     kind: read
     text: |
@@ -79,7 +79,7 @@ steps:
     text: |
       At the top of the screen there is a **Stuck?** button.
 
-      It gives help with this step, a ready question for AI and a way to send it to a person.
+      It offers help with this step, a ready AI question and a way to send the step to a person.
     image:
       src: media/en/00-how-to-use/6.webp
       alt: A screenshot of a lesson. An arrow points at the “Stuck?” button at the top right of the screen.
@@ -118,7 +118,7 @@ steps:
     comeBack: true
     open: https://www.wikipedia.org
     text: |
-      **Open wikipedia.org** opens the website in a new tab.
+      The **Open wikipedia.org** button opens the website in a new tab.
 
       To come back, press **⋯** at the bottom right (1), **All Tabs** (2) and this lesson's tab (3). To go to the website, press its tab (4).
 

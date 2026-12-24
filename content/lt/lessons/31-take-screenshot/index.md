@@ -30,9 +30,9 @@ platforms: [android, iphone, windows, mac]
 short:
   - „Android“ telefone vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus.
   - „iPhone“ telefone vienu metu paspauskite šoninį ir garsumo didinimo mygtukus.
-  - „Windows“ kompiuteryje laikykite „Windows“ klavišą su Shift ir paspauskite S, tada pele apveskite ekraną.
+  - „Windows“ kompiuteryje laikydami nuspaustus „Windows“ ir Shift klavišus, paspauskite S, tada pele apveskite ekraną.
   - „Mac“ kompiuteryje, laikydami Control, Shift ir Cmd, paspauskite 3.
-  - Telefone kopija atsiranda nuotraukose. Kompiuteryje ją įklijuokite paspaudę Ctrl ir V („Mac“ – Cmd ir V).
+  - Telefone kopija išsaugoma tarp nuotraukų. Kompiuteryje ją įklijuokite paspaudę Ctrl ir V („Mac“ – Cmd ir V).
 explain:
   diagram: flow
   parts: [smartphone, {show: camera, look: amber}, helper]
@@ -48,7 +48,7 @@ steps:
     text: |
       Pabandykite nufotografuoti šį puslapį.
 
-      Vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus ir atleiskite. Ekranas mirkteli: kopija jau jūsų nuotraukose.
+      Vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus ir atleiskite. Ekranas mirkteli: kopija išsaugota tarp nuotraukų.
     image:
       src: media/shared/basics/screenshot-android.svg
       alt: „Android“ telefono viršus iš priekio. Dešiniajame krašte apibrėžti du mygtukai – ilgo garsumo mygtuko apatinis galas ir po juo trumpas maitinimo mygtukas.
@@ -74,7 +74,7 @@ steps:
     text: |
       Pabandykite nufotografuoti šį puslapį.
 
-      Laikykite „Windows“ klavišą su Shift ir paspauskite S (1). Ekranas pritemsta. Laikydami pelės mygtuką, apveskite puslapį (2) ir atleiskite. Kopiją kompiuteris įsimena pats.
+      Laikydami nuspaustus „Windows“ ir Shift klavišus, paspauskite S (1). Ekranas pritemsta. Laikydami pelės mygtuką, apveskite puslapį (2) ir atleiskite. Kopiją kompiuteris įsimena pats.
     image:
       src: media/shared/basics/screenshot-windows.svg
       alt: 'Klaviatūra ir ekranas. 1 – apibrėžti klavišai S, Shift ir „Windows“ klavišas su keturiais langeliais. 2 – pritemusiame ekrane pele apvestas plotas, jo kampe apibrėžta rodyklė.'
