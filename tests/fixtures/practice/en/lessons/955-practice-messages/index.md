@@ -1,9 +1,9 @@
 ---
 # Test lesson for "Try it" on the messages screen (scripts/devices-e2e.mjs installs it into a
 # scratch copy of the site; it is never in content/, so never in a real build or a fork).
-id: 954-practice-messages
+id: 955-practice-messages
 status: published
-order: 954
+order: 955
 group: device
 title: Reply to Ana (test lesson)
 summary: On a copy of a messages app, type a reply, fix a mistake and send it.

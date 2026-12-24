@@ -27,7 +27,7 @@ const store = 'lessons/950-practice-store/1/';
 const home = 'lessons/951-practice-home/1/';
 const settings = 'lessons/952-practice-settings/1/';
 const browser = 'lessons/953-practice-browser/1/';
-const messages = 'lessons/954-practice-messages/1/';
+const messages = 'lessons/955-practice-messages/1/';
 const state = (page: Page, name: string) => page.locator(`[data-try-screen] [data-try-state="${name}"]`);
 
 test('app-store: search, results with an ad, installing, Open, the app opened', async ({ page }) => {
