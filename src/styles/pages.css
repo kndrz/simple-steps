@@ -635,6 +635,18 @@
 .lesson-card .lesson-state {
   margin-bottom: 0;
 }
+/* Home's lists: a finished lesson's tick and word after its title. */
+.home-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  margin-inline-start: 0.5em;
+  color: var(--done-ink);
+  font-weight: 750;
+}
+.home-done[hidden] {
+  display: none;
+}
 .lesson-state-done {
   color: var(--done-ink);
 }

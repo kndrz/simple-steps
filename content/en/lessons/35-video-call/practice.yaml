@@ -1,0 +1,36 @@
+# "Check yourself" for lesson 35 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# case and asks the learner to judge it. Translating: translate the words, keep the order of the answers
+# and right:.
+# There is no Try it screen: the learner calls a real person in a real app (steps 2 to 4), and step 1
+# shows beforehand what the call looks like.
+check:
+  - question: Your sister says, “I can hear you, but I cannot see you.” Which sign do you press?
+    image:
+      src: media/shared/calls/in-call.svg
+      alt: 'A video call on a phone. Enlarged on the right, the bottom row with four signs: 1 a video camera, 2 a microphone, 3 two arrows in a circle, 4 a red button with a handset.'
+    answers:
+      - text: The video camera (1).
+        right: true
+        why: The camera was off. Press its sign and your sister sees you again.
+      - text: The microphone (2).
+        why: The microphone is for sound, and your sister hears you. The picture is missing.
+      - text: The red button (4).
+        why: It ends the call. Switching the camera on is enough.
+  - question: During a call you want to show a friend your new kitchen, not your face. What do you do?
+    answers:
+      - text: I press the two arrows in a circle.
+        right: true
+        why: The camera turns round, and your friend sees what is in front of you.
+      - text: I turn the phone with its screen to the kitchen.
+        why: Then you no longer see the screen. Turning the camera with the sign is easier.
+      - text: I end the call and send a photo.
+        why: No need. You can show the kitchen at once, without ending the call.
+  - question: You video call your brother, but he does not answer. What next?
+    answers:
+      - text: I press the red button and write that I will call later.
+        right: true
+        why: He may be busy. He will see the message when he can.
+      - text: I call five more times in a row.
+        why: If your brother cannot answer now, he cannot in a minute either. Better to write.
+      - text: I delete the app and install another one.
+        why: The app works fine. Your brother just did not answer.

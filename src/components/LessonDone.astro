@@ -35,7 +35,7 @@ import Base from '../layouts/Base.astro';
 import DetourBack from './DetourBack.astro';
 import Stones from './Stones.astro';
 import PageData from './PageData.astro';
-import { fill, lessonFacts, practiceFor, renderInline, skillNamesFor, type LocalizedLesson } from '../lib/content';
+import { fill, lessonFacts, nextCardsFor, practiceFor, renderInline, skillNamesFor, stepsToSay, type LocalizedLesson } from '../lib/content';
 import { makeT } from '../lib/i18n';
 import { deviceForNext, variantsOf } from '../lib/progress/devices';
 import { ticksOf } from '../lib/schema';
@@ -55,9 +55,12 @@ const variants = variantsOf(lesson.data);
 const stoneSteps = device ? variants?.[device] : variants ? undefined : lesson.data.steps.map((_, i) => i + 1);
 const nextDevice = deviceForNext(next?.data, device);
 /** The next lesson's number of steps: on its device, or the same on every device, else not said (as on its card). */
-const nextVariants = next ? variantsOf(next.data) : undefined;
-const nextCounts = nextDevice && nextVariants?.[nextDevice] ? [nextVariants[nextDevice].length] : [...new Set(Object.values(nextVariants ?? {}).map((l) => l.length))];
-const nextSteps = !next ? undefined : nextVariants ? (nextCounts.length === 1 ? nextCounts[0] : undefined) : next.data.steps.length;
+const nextSteps = next ? stepsToSay(next, device) : undefined;
+/**
+ * The others with steps, for the one "next lesson" rule (src/lib/progress/state.ts › nextLessonId):
+ * the script offers the next one not finished yet, the same that home and the lists name.
+ */
+const cards = await nextCardsFor(lang, device);
 /** "Check yourself": a few questions on a page of their own, when practice.yaml has them. */
 const practice = await practiceFor(lesson);
 const questions = practice?.check ?? [];
@@ -115,31 +118,25 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
     <div class="done-next">
       {/* Sent here from a step of another lesson to learn this: back to that step first (src/scripts/detour.ts). */}
       <DetourBack lesson={lesson.slug} lang={lang} main />
-      {
-        next ? (
-          <div class="done-next-lesson">
-            <a class="button button-giant" href={localeHref(lang, 'lessons', next.slug, ...(nextDevice ? [nextDevice] : []))} data-next-lesson>
-              {t('player.nextLesson', { title: fill(next.data.title, next.lang, next.source) })}
-            </a>
-            {/* What it is about, so going on costs nothing to decide (the line of its card in the lists). */}
-            <p class="done-next-about" lang={next.fallback ? next.lang : undefined}>{fill(next.data.summary, next.lang, next.source)}</p>
-            <ul class="meta">
-              {
-                next.data.draft ? (
-                  <li><Clock class="icon" />{t('lessons.draft')}</li>
-                ) : (
-                  <>
-                    <li><Clock class="icon" />{t('lessons.minutes', { n: next.data.minutes })}</li>
-                    {nextSteps !== undefined && <li><Footprints class="icon" />{t('lessons.steps', { n: nextSteps })}</li>}
-                  </>
-                )
-              }
-            </ul>
-          </div>
-        ) : (
-          <p>{t('player.lastLesson')}</p>
-        )
-      }
+      <div class="done-next-lesson" data-next-box hidden={!next}>
+        <a
+          class="button button-giant"
+          href={next ? localeHref(lang, 'lessons', next.slug, ...(nextDevice ? [nextDevice] : [])) : localeHref(lang, 'lessons')}
+          data-next-lesson={next?.slug ?? ''}
+          data-text={t('player.nextLesson', { title: '{title}' })}
+        >
+          {next ? t('player.nextLesson', { title: fill(next.data.title, next.lang, next.source) }) : ''}
+        </a>
+        {/* What it is about, so going on costs nothing to decide (the line of its card in the lists). */}
+        <p class="done-next-about" lang={next?.fallback ? next.lang : undefined} data-next-about>{next ? fill(next.data.summary, next.lang, next.source) : ''}</p>
+        <ul class="meta">
+          <li><Clock class="icon" /><span data-next-minutes data-text={t('lessons.minutes', { n: '{n}' })}>{next ? t('lessons.minutes', { n: next.data.minutes }) : ''}</span></li>
+          <li data-next-steps-row hidden={nextSteps === undefined}>
+            <Footprints class="icon" /><span data-next-steps data-text={t('lessons.steps', { n: '{n}' })}>{nextSteps !== undefined ? t('lessons.steps', { n: nextSteps }) : ''}</span>
+          </li>
+        </ul>
+      </div>
+      <p data-next-none data-all={t('player.allDone')} hidden={!!next}>{t('player.lastLesson')}</p>
       {
         /* "Try it on your own": after the next lesson's key, which keeps its place on a phone's
            first screen (above it, the task pushed the key under the fold of a 390px phone). */
@@ -170,12 +167,15 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
     </div>
   </div>
   <PageData id="lesson-facts" data={lessonFacts(lesson)} />
+  <PageData id="next-cards" data={cards} />
 </Base>
 <script>
   import { $, fmt, must, pageData } from '../lib/client/ui';
   import { onProgressChange, progressStore, syncInBackground } from '../lib/progress';
+  import type { LessonProgress } from '../lib/progress/types';
   import { viewHref } from '../lib/progress/devices';
-  import { type LessonFacts, lessonView, missedTask } from '../lib/progress/state';
+  import type { NextCard } from '../lib/content';
+  import { type LessonFacts, lessonView, missedTask, nextLessonId } from '../lib/progress/state';
   import { initDetour } from '../scripts/detour';
   import { paintStones } from '../scripts/stones';
 
@@ -189,8 +189,46 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
     const left = $('[data-done-left]');
     const count = $('[data-done-count]');
     const go = $<HTMLAnchorElement>('[data-done-continue]');
+    const cards = pageData<NextCard[]>('next-cards');
+    /**
+     * The next lesson by the one rule (src/lib/progress/state.ts › nextLessonId), this one counted
+     * as done: the page names the next in the walking order; one the learner already finished gives
+     * way to the next one not finished, the same that home and the lists then name.
+     */
+    const offerNext = (lessons: Record<string, LessonProgress | undefined>) => {
+      const finished = (id: string) => {
+        const c = cards.find((x) => x.id === id);
+        return id === lesson || (!!c && lessonView(lessons[id], c).status.state === 'finished');
+      };
+      const id = nextLessonId(cards, lessons, finished, lesson);
+      const key = $<HTMLAnchorElement>('[data-next-lesson]');
+      if (id === key.dataset.nextLesson) return;
+      const card = cards.find((c) => c.id === id);
+      const box = $('[data-next-box]');
+      const none = $('[data-next-none]');
+      box.hidden = !card;
+      none.hidden = !!card;
+      if (!card) {
+        none.textContent = none.dataset.all ?? none.textContent;
+        return;
+      }
+      key.dataset.nextLesson = card.id;
+      key.href = card.href;
+      key.textContent = fmt(key.dataset.text ?? '', { title: card.title });
+      const about = $('[data-next-about]');
+      about.textContent = card.about;
+      if (card.lang) about.lang = card.lang;
+      else about.removeAttribute('lang');
+      const minutes = $('[data-next-minutes]');
+      minutes.textContent = fmt(minutes.dataset.text ?? '', { n: card.minutes });
+      const steps = $('[data-next-steps]');
+      $('[data-next-steps-row]').hidden = card.count === undefined;
+      steps.textContent = card.count === undefined ? '' : fmt(steps.dataset.text ?? '', { n: card.count });
+    };
     const paint = () => {
-      const p = progressStore().get().lessons[lesson];
+      const all = progressStore().get().lessons;
+      offerNext(all);
+      const p = all[lesson];
       paintStones(p);
       const { status, view } = lessonView(p, facts, main.dataset.device);
       const finished = status.state === 'finished';

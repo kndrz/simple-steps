@@ -1,9 +1,9 @@
 ---
 id: 04-scams
 status: published
-translatedFrom: {lang: lt, source: "f59f7ac36241", practice: "af08bc9f1382"}
+translatedFrom: {lang: lt, source: "4bcd0d777110", practice: "af08bc9f1382"}
 countryChecked: [short 5, step 4 tip]
-order: 4
+order: 33
 group: safe
 reviewed: 2026-12-24
 title: 'Scams: how to spot them'
