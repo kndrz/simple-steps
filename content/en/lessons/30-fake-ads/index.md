@@ -1,40 +1,52 @@
 ---
-# A stay-safe lesson: an ad in which a well-known person promises easy profit. Not learner text.
+# A stay-safe lesson: an ad in which a well-known person promises profit. Not learner text.
 # This is the general version every fork starts from: it names no country, no regulator and no person.
-# Facts checked 2026-12-23:
-# - How it works (an ad with a well-known person's photo and made-up endorsements, "low risk"; after you fill in
-#   a form somebody contacts you and urges you to invest more and more), and that AI makes fake videos, photos and
-#   audio with a known person's face and voice: the factsheet of the European supervisory authorities (EBA, ESMA,
-#   EIOPA) "Online financial frauds and scams in an AI world" (2026-01), read in the copy a national supervisor
-#   publishes: https://www.lb.lt/lt/kaip-galiu-apsisaugoti . The same sheet: find the company yourself, check the
-#   warnings of your national financial supervisor (an international list: https://www.iosco.org/i-scan/ ); if it
-#   happened to you, end all contact, tell your bank at once, report it to the police.
+# Facts checked 2026-12-24:
+# - How it works (an ad with a well-known person's photo and endorsements, often fake, "an investment chance with
+#   low risk"; whoever shows interest, by a link or a form, is contacted and urged to invest more and more), and
+#   that AI makes fake videos, photos and audio that copy someone's voice or face (a well-known person's, for
+#   example): the factsheet of the European supervisory authorities (EBA, EIOPA, ESMA) "Online financial frauds and
+#   scams in an AI world" (2025), read in the copy a national supervisor publishes:
+#   https://www.lb.lt/lt/kaip-galiu-apsisaugoti . The same sheet: tell your bank at once, report it to the police;
+#   beware of "recovery" scams that promise your money back for a fee (question 3 of the test).
 # - A bank can sometimes still stop a payment; scammers promise the money back if you send more:
 #   https://www.lb.lt/lt/pakliuvau-sukciams-ka-daryti (updated 2026-07-30).
-# Fake messages and calls are taught in lesson 4: this lesson does not repeat them and links there at the end.
-# The drawings show nobody recognisable, no real name and no brand (media/shared/safety/, search/).
-# Translating: the tip of step 4 is the place for your country (country: below). Name your national financial
-# supervisor and link to its list of warnings; check both on its own website.
+# - Step 2's prompt asked live 2026-12-24 on chatgpt.com, signed out, in the source language (lt), at 360 x 640
+#   (Chromium set up as a phone, not a real phone), word for word. ChatGPT said the ad has very many signs of a
+#   scam, named all five spots (the known face and AI videos, the unreal profit, "no risk", "9 places left", "leave
+#   your number") and advised not to leave a number. A cookie window came first, "We use cookies", buttons "Reject
+#   non-essential" / "Accept all" (the Open key names it).
+# - 2026-12-24, rewritten (See, Do, Your own, Test): 5 steps (spot, read, do with a Try it, read, read), now 3: read,
+#   do, read. Steps 1 and 3 are read, not spot: a spot step needs a picture (rule kind), and a picture and an
+#   example cannot share a step (rule example).
+# - 2026-12-24, after the pre-merge walk: the learner describes an ad of their own to AI in their own words (the words
+#   of a video ad often cannot be copied); step 2 draws pasting on a phone and on a computer side by side
+#   (media/shared/chatgpt/paste-devices.svg); the supervisor's list has a sentence of its own in the tip.
+# The ad, the people and the amounts are made up: no real name and no company. Fake messages and calls are lesson 4.
+# Translating: the tip of step 2 is the place for your country (country: below). Name your national financial
+# supervisor and link to its list of warnings; check both on its own website. The amounts are made up: add your
+# currency.
 id: 30-fake-ads
 status: published
-translatedFrom: {lang: lt, source: "d4b028816e64", practice: "3f60458938cc"}
-countryChecked: [step 4 tip]
+translatedFrom: {lang: lt, source: "7c5bef27c12a", practice: "0010e028a712"}
+countryChecked: [step 2 tip]
 order: 30
 group: safe
-reviewed: 2026-12-23
-title: A known face in an ad promises easy money
-summary: In an ad, a well-known person promises easy profit and asks for your phone number. How to spot such an ad and what to do.
-minutes: 6
+reviewed: 2026-12-24
+title: 'A fake ad: a known face promises profit'
+summary: In an ad, a well-known person promises profit with no risk and asks for your phone number. How to spot such an ad and what to do.
+minutes: 5
 recipe: stay-safe
 level: everyday
 teaches: [spot-fake-ad]
 uses: [spot-scam]
 short:
-  - An ad in which a well-known person promises a big, sure profit? That is how scammers work.
+  - An ad in which a well-known person promises a big profit with no risk? That is how scammers work.
   - A video or a voice proves nothing. AI can make them.
-  - Leave no phone number and no name. Close the ad.
-  - Want to check? Find the person's or the company's own website yourself.
-  - Already paid? Call your bank at once.
+  - 'Not sure? Press **Open chatgpt.com** below, describe the ad in your own words and ask: “Is this a scam?”'
+  - Leave no number. A “consultant” calls you? End the call.
+  - Already sent money? Call your bank at once.
+open: https://chatgpt.com
 explain:
   diagram: before-after
   before: [newspaper]
@@ -46,56 +58,42 @@ explain:
     - The person knows nothing about that flyer.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  step 4 tip: the national financial supervisor and its list of warnings
+  step 2 tip: the national financial supervisor and its list of warnings
 steps:
-  - title: Three signs of such an ad
-    kind: spot
+  - title: Look at this ad
+    kind: read
     text: |
-      Such an ad shows up on a social network or a news website. Three signs tell you what it is:
-
-      1. A known face: a TV host, a politician, a business owner.
-      2. A big, sure profit with no risk.
-      3. A field for your phone number: “Leave your number”.
-    image:
-      src: media/shared/safety/fake-ad.svg
-      alt: 'An ad on a phone, its parts enlarged. 1: a photo of a person, with a star. 2: a line that climbs, and coins. 3: a field for a phone number and a key under it.'
+      Three signs: a known face, profit with no risk, a request for your number. The person speaks in their own voice? AI can make both the face and the voice.
+    example:
+      got:
+        from: Ad
+        text: '**A well-known TV host**: “I put in 250 and took out 4,000 a month later.” **No risk at all!** 9 places left. **Leave your number**, a consultant will call you.'
     tip: The well-known person never saw this ad. Scammers took the photo without asking.
-  - title: The video can be fake too
-    kind: read
-    text: |
-      In the ad the well-known person speaks, in their own voice, and invites you to invest? That proves nothing.
-
-      AI makes a new recording out of real ones. The face and the voice are the same, the words are the scammers'. Often you cannot tell by looking.
-    image:
-      src: media/shared/safety/fake-video.svg
-      alt: 'Left: two photos of the same person. Arrows lead through a four-point star, the sign for AI, to a video on the right. In it the same person speaks; the face and the sound waves are circled.'
-  - title: 'Practise: leave no number'
+  - title: Ask AI
     kind: do
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Try it here, on a made-up page.
+      AI explains what looks suspicious in this ad. Seen a similar one? Describe it to AI in your own words and ask: “Is this a scam?”
+    there: There, paste the text into the box, then press the arrow.
+    prompt: |
+      I saw this ad. Is it a scam? What looks suspicious here?
+      A well-known TV host: “I put in 250 and took out 4,000 a month later.” No risk at all! 9 places left. Leave your number, a consultant will call you.
+    image:
+      src: media/shared/chatgpt/paste-devices.svg
+      alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
+      marked: [Paste, Ctrl, V]
+    tip: |
+      On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V).
 
-      When you see such an ad for real, do the same: type nothing and leave the page.
-  - title: Want to check? Search yourself
+      The ad leads to a website? Check whether it is on your country's financial supervisor's list of warnings about companies that offer investments without a licence.
+  - title: What if you left your number
     kind: read
     text: |
-      Do not press the links in the ad. Type the name of the person or the company into a search yourself.
-
-      Skip the ads (1) and open their own website (2). It will say nothing about a miracle profit.
-    image:
-      src: media/shared/search/results.svg
-      alt: A list of search results. The first result is an ad with a dark label, marked 1, with a red cross beside it. The second result is circled, with a green tick and the number 2 beside it.
-    tip: Your country's financial supervisor publishes a list of warnings.
-  - title: Already left your number, or paid?
-    kind: read
-    text: |
-      Left your number? A “consultant” will call. End the call.
-
-      Paid, or gave your card details? Call your bank at once. Its number is on your card.
-
-      Fake calls and messages are in the lesson [Spotting scams](lesson:04-scams).
-    image:
-      src: media/shared/safety/call-back.svg
-      alt: The back of a payment card, with the bank's phone number circled. An arrow points to a phone on which this number is being dialled. A green tick is beside it.
-    tip: The bank can sometimes still stop the payment, so do not wait. Then tell the police.
+      End the call. They call again? End it again.
+    example:
+      call:
+        - them: This is your investment consultant. 250 is enough to start, just read me your card number.
+        - me: No, thank you.
+    warning: 'Already sent money? Call your bank at once (the number is on your card): it can sometimes still stop the payment.'
 ---
 Careful people are fooled this way too: the ad looks real, and the face is one you know.

@@ -451,8 +451,8 @@ function lessonsCheckOutput() {
 const copied = lessonsCheckOutput();
 // "Rewrite … every place a lesson lists under country:": lessons:check stops a published copy...
 if (
-  !new RegExp(`${lang}/04-scams .*step 2 tip is word for word the one of en .*\\[country\\]`).test(copied) ||
-  !new RegExp(`${lang}/04-scams .*step 2 tip holds a fact of one country in en .*countryChecked.*\\[country\\]`).test(copied)
+  !new RegExp(`${lang}/04-scams .*step 4 tip is word for word the one of en .*\\[country\\]`).test(copied) ||
+  !new RegExp(`${lang}/04-scams .*step 4 tip holds a fact of one country in en .*countryChecked.*\\[country\\]`).test(copied)
 ) {
   fail(`lessons:check let a published copy of an English country fact through:\n${copied.slice(0, 2000)}`);
 }

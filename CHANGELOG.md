@@ -95,6 +95,12 @@ forks should read **Changed** and **Removed** before pulling).
   shape has no Try it, so it fired on every new lesson (36, 37 and the rewrites).
 
 ### Changed
+- **Lessons 4, 7, 9, 10, 13, 29 and 30: what a beginner's walk found before they went live.** The
+  paste steps (7, 9, 10, 13, 30) show a computer's way beside the phone's, in a new wordless drawing
+  `media/shared/chatgpt/paste-devices.svg` (the phone's paste menu, Ctrl and V on a keyboard).
+  Lesson 4's last step names both phones' keys and ends with the save key; lesson 29's careful line
+  ("codes differ, or you started nothing: Cancel") is in the step, before the code; lessons 9 and 10
+  end with the text pasted into a letter or chat to the client. Forks: translate those steps again.
 - Lessons 12 and 26 ask which device you have. A computer gets its own steps and pictures (paste with Ctrl and V,
   and the screenshot is pasted before the question is typed, so it is not lost); Android and iPhone each see only
   their own menu. Lesson 12's own-message step links to the screenshot lesson. Saved ticks follow the new steps.

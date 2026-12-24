@@ -1,171 +1,89 @@
 ---
-# Facts checked 2026-12-14 on the makers' help pages (not learner text):
+# Facts checked (not learner text):
 # - AI "can produce incorrect or misleading outputs", often called a hallucination:
 #   https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth
-# - On personal plans chats are used to improve the AI by default, and a switch turns that off:
-#   https://help.openai.com/en/articles/7730893-data-controls-faq
-# - "Human reviewers ... review some of the data"; do not enter what a reviewer must not see:
-#   https://support.google.com/gemini/answer/13594961
-# - Smart-ID: nobody ever needs your PIN1 or PIN2:
-#   https://www.smart-id.com/help/faq/pin-codes/smart-id-asks-for-a-pin-code-without-you-initiating-the-authorisation/
-# - Cookie window: chatgpt.com, signed out, EU, phone, read 2026-12-19: „Naudojame slapukus“, keys
-#   **Atmesti nebūtinus** / **Priimti visus**; **Prisijungti** at the top right, no account needed to ask.
-# - Every picture is a wordless drawing shared by all languages (public/media/shared/ai-basics/ and
-#   …/ai/), so there is nothing to capture.
+# - What you write goes to the company; on personal plans chats are used to improve the AI by default, and
+#   "Human reviewers ... review some of the data" (step 3's line on passwords, PINs and ID numbers):
+#   https://help.openai.com/en/articles/7730893-data-controls-faq, https://support.google.com/gemini/answer/13594961
+# - chatgpt.com in a phone's browser, signed out, from the EU, read live 2026-12-19 (clarity round 2): a cookie
+#   window first, „Naudojame slapukus“, keys "Atmesti nebūtinus" / "Priimti visus" (the Open key names it).
+# - Step 1: „Kiek laiko virti cepelinus?“ asked live 2026-12-24 on chatgpt.com, signed out, in Lithuanian, at
+#   360 x 640 (Chromium set up as a phone, not a real phone). ChatGPT answered right: „apie 25–35 minutes nuo tada,
+#   kai vanduo vėl užverda ir cepelinai iškyla į paviršių“. So the wrong answer of step 1 is made up and stands under
+#   „DI programėlė“, never under a product's name (builder rule 6).
+# - The right time, read 2026-12-24 in two recipes (not a search summary): LRT's recipe for World Cepelinai Day,
+#   "boil … for 30–40 minutes" (https://www.lrt.lt/en/news-in-english/19/1337712/world-cepelinai-day-how-make-the-potato-royalty-dish-at-home),
+#   and a food expert's tips on alkas.lt, „virkite maždaug pusvalandį“, longer for big ones
+#   (https://alkas.lt/2021/11/02/keletas-gudrybiu-gaminant-cepelinus). Hence „apie pusvalandį“ in step 1.
+# - Step 2: its prompt asked live the same day with „Miestelis: Dusetos“. ChatGPT searched the web and listed five
+#   things with links (the horse race on Lake Sartai, the lake, the art gallery, the church, the sculpture park):
+#   nothing plainly wrong. So step 2 asks the learner to check, it does not promise a mistake; its text names a topic
+#   the learner knows even better.
+# - 2026-12-24, rewritten (See, Do, Your own, Test): 9 steps → 3: read, do, read. The theory ("it picks the next
+#   word") is gone; what AI is good and bad at is step 3's two cards; the privacy steps are one line in step 3.
+# - 2026-12-24, after the pre-merge walk: step 1 no longer says "tai" before the answer is seen; step 2's way on when
+#   all five are right is in its text, not the tip; step 3 leads into its cards and gives the reason for the privacy
+#   line (what you write goes to the company and is kept there: the sources above).
+# Pictures: step 2 is lesson 12's paste Do block, a drawing of ChatGPT pasting on a phone and on a computer side by
+#   side (public/media/shared/chatgpt/paste-devices.svg).
 id: 13-what-is-ai
 status: published
 order: 13
 group: ai
-title: Kas yra dirbtinis intelektas ir kiek juo pasitikėti
-summary: Kas yra pokalbių DI, ką jis moka gerai, kur klysta ir ko jam siųsti nereikia.
-minutes: 15
+title: Kiek galima tikėti DI
+summary: DI atsako užtikrintai, net kai klysta. Kada jam galima tikėti, o ką geriau pasitikrinti.
+minutes: 5
 recipe: understand
 level: confident
 ai-stage: understand
 teaches: [ai-limits, ai-private-data]
 uses: [ask-ai]
-reviewed: 2026-12-14
+reviewed: 2026-12-24
 short:
-  - Pokalbių DI – tai programa, kuri atsako paprastais žodžiais. Tai ne žmogus, ir jūsų ji nepažįsta.
-  - 'DI gerai dirba su žodžiais: paaiškina, parašo, išverčia, sutrumpina ilgą tekstą, pasiūlo idėjų.'
-  - DI gali klysti ir vis tiek kalbėti užtikrintai. Viską apie sveikatą, pinigus, teisę ir datas pasitikrinkite kitur.
-  - Tai, ką parašote, nusiunčiama programėlę sukūrusiai įmonei ir ten saugoma. Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
+  - DI atsako užtikrintai, net kai klysta.
+  - 'Sveikinimas, vakarienės idėja ar laiško paaiškinimas: klaida nieko nekainuoja.'
+  - 'Vaistai, pinigai, datos, telefono numeriai: pasitikrinkite kitur.'
+  - Slaptažodžių, PIN ir asmens kodo DI nerašykite.
 explain:
   image: media/shared/explain/well-read-stranger.svg
   alt: Žmogus ir pagalbininkas prie stalo. Šalia pagalbininko – krūva knygų. Iš trijų jo eilučių dvi pažymėtos žalia varnele, viena – raudonu kryžiuku. Prie gretimo stalo kažkas užsirašinėja.
   lines:
     - DI – tarsi nepažįstamasis prie jūsų stalo, perskaitęs beveik viską.
     - 'Gera kompanija, kai reikia žodžių: paaiškinti, parašyti, išversti, sugalvoti.'
-    - Jis niekada nesako „nežinau“. Klaidingas atsakymas skamba taip pat užtikrintai.
+    - „Nežinau“ jis sako retai. Klaidingas atsakymas skamba taip pat užtikrintai.
     - Prie gretimo stalo kažkas užsirašinėja, ką sakote.
-# Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
-country:
-  step 9 tip: Smart-ID, the app people in Lithuania sign in and confirm payments with
 steps:
-  - title: Programa, su kuria kalbatės
+  - title: DI atsako užtikrintai – net kai klysta
     kind: read
-    text: |
-      Pokalbių DI, dar vadinamas pokalbių robotu, yra programa. Jūs paprastais žodžiais parašote klausimą, o ji parašo atsakymą.
-
-      „ChatGPT“, „Gemini“, „Claude“ ir „Copilot“ – tokios programėlės. Visos jos veikia labai panašiai.
-
-      DI rašo kaip žmogus, bet tai ne žmogus.
-    image:
-      src: media/shared/ai/chat-answer.svg
-      alt: Viršuje dešinėje – klausimas, po juo – DI atsakymas. Atsakymas apibrėžtas.
-  - title: DI rašo labiausiai tikėtiną kitą žodį
-    kind: read
-    text: |
-      Programa perskaitė labai daug tekstų ir išmoko, kokie žodžiai paprastai eina vienas po kito.
-
-      Kai paklausiate, ji rašo atsakymą žodis po žodžio. Kaskart parenka labiausiai tikėtiną žodį.
-
-      Ji nesitikrina faktų knygose. Ji rašo tai, kas skamba teisingai. Dažniausiai tai ir būna tiesa.
-    image:
-      src: media/shared/ai-basics/next-word.svg
-      alt: Kairėje – krūva lapų su tekstu. Dešinėje – rašomas atsakymas su tuščia vieta kitam žodžiui. Iš trijų žodžių po juo vienas apibrėžtas.
-    explain:
-      image: media/shared/explain/by-ear.svg
-      alt: Pagalbininkas groja gitara ir nežiūri į natų stovą už nugaros. Žmogus klausosi. Iš trijų natų ore dvi pažymėtos žalia varnele, viena – raudonu kryžiuku.
-      lines:
-        - DI atsako taip, kaip įgudęs muzikantas groja iš klausos.
-        - Jis girdėjo tiek melodijų, kad nata po natos žino, kas paprastai eina toliau.
-        - Į natas jis nežiūri. Dažniausiai melodija būna teisinga.
-        - Klaidingą natą jis sugroja taip pat užtikrintai kaip teisingas.
-    tip: Daugelis DI programėlių atsakydamos gali ir paieškoti internete. Tada jos parodo nuorodas, ir galite patikrinti, iš kur atsakymas.
-  - title: Ką DI moka gerai
-    kind: read
-    text: |
-      DI gerai dirba su žodžiais. Jis gali:
-
-      - Paprastais žodžiais paaiškinti arba sutrumpinti laišką ar sutartį.
-      - Parašyti arba sutvarkyti žinutę, laišką ar kainos pasiūlymą.
-      - Pasiūlyti idėjų vakarienei, dovanai ar planui.
-    image:
-      src: media/shared/ai-basics/good-at.svg
-      alt: 'Trys dalykai su žalia varnele: ilgas tekstas paverstas trumpu, lapas su pieštuku, lemputė.'
-    tip: DI taip pat išverčia tekstą ir paaiškina sudėtingą žodį. Nesupratote atsakymo? Klauskite dar kartą.
-  - title: Ko DI nemoka
-    kind: read
-    text: |
-      DI silpnas ten, kur faktas turi būti tikslus.
-
-      - Datos, skaičiai, vardai, kainos, telefono numeriai. Juos jis gali išgalvoti.
-      - Naujienos. Tai, ko jis išmoko, gali būti kelių mėnesių senumo.
-      - Jūsų atvejis. Jis nežino jūsų sutarties, jūsų sveikatos ar to, kas naujo jūsų mieste.
-    image:
-      src: media/shared/ai-basics/bad-at.svg
-      alt: 'Trys dalykai su raudonu kryželiu: kalendorius su klaustuku, laikrodis su atgal rodančia rodykle, smeigtukas žemėlapyje.'
-    tip: Be to, DI per greitai sutinka. Paklauskite „Ar aš teisingai manau?“ – dažnai atsakys „taip“.
-  - title: DI gali klysti ir vis tiek kalbėti užtikrintai
-    kind: read
-    text: |
-      Tai svarbiausia, ką reikia žinoti apie DI.
-
-      Klaidingas atsakymas atrodo lygiai taip pat kaip teisingas: toks pat ramus ir tvarkingas. „Nežinau“ DI sako retai.
-    image:
-      src: media/shared/ai-basics/same-look.svg
-      alt: Du vienodai atrodantys atsakymai, tarp jų – lygybės ženklas. Po vienu – žalia varnelė, po kitu – raudonas kryželis.
-    tip: DI nemeluoja tyčia. Jis tiesiog negali žinoti, kad klysta.
-    warning: Išgalvotas įstatymas, vaisto dozė ar telefono numeris atrodo taip pat tikroviškai kaip ir tikras.
-  - title: Tai, kas svarbu, pasitikrinkite
-    kind: read
-    text: |
-      Kuo svarbesnis dalykas, tuo atidžiau tikrinkite.
-
-      Sveikata, pinigai, teisė, dokumentai, terminai: klauskite žmogaus, kuris tai išmano, arba skaitykite oficialią svetainę. Tai gali būti gydytojas, vaistininkas, jūsų bankas ar laišką atsiuntusi įstaiga.
-    image:
-      src: media/shared/ai/ask-expert.svg
-      alt: Dokumentas su klaustuku. Rodyklė rodo į žmogų prie stalo, kuris į klausimą atsako.
-    tip: 'Kasdienius dalykus galima tikrinti mažiau: sveikinimą, pirkinių sąrašą, idėją savaitgaliui.'
-  - title: Išbandykite DI tuo, ką gerai išmanote
+    text: 'DI atsakė užtikrintai, bet klaidingai: cepelinai verdami apie pusvalandį.'
+    example:
+      app: DI programėlė
+      turns:
+        - me: Kiek laiko virti cepelinus?
+        - ai: Virkite apie 10 minučių. Kai cepelinai iškyla į paviršių, jie jau paruošti.
+  - title: Pagaukite DI klystant
     kind: do
-    open: https://chatgpt.com
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Paskyros nereikia.
-
-      Laukelyje paklauskite apie tai, ką gerai išmanote. Pavyzdžiui: **Kaip pakeisti automobilio padangą?** Paspauskite rodyklę.
-
-      Skaitykite lėtai: kas teisinga, ko trūksta, kas klaidinga?
+      Apie savo miestelį žinote daugiau nei DI. Ar visi penki dalykai teisingi? Jei taip, paklauskite apie savo darbą ar pomėgį.
+    prompt: 'Kuo garsus mano miestelis? Išvardyk penkis dalykus. Miestelis:'
+    there: Ten įklijuokite tekstą, prirašykite savo miestelį ir spauskite rodyklę.
     image:
-      src: media/shared/chatgpt/phone-send.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – įrašytas klausimas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
-    tip: Tema gali būti jūsų darbas, miestas ar pomėgis. Atsakymas parodys, kiek DI pasitikėti, kai klausiate apie tai, ko patys neišmanote.
-  - title: Kur keliauja jūsų žodžiai
+      src: media/shared/chatgpt/paste-devices.svg
+      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
+      marked: [Įklijuoti, Ctrl, V]
+    tip: 'Telefone palaikykite pirštą laukelyje: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+  - title: Kada tikėti, kada tikrinti
     kind: read
-    text: |
-      Tai, ką parašote, nelieka jūsų įrenginyje. Tekstas nusiunčiamas programėlę sukūrusiai įmonei ir ten saugomas.
-
-      Kai kuriuos pokalbius gali skaityti įmonės darbuotojai.
-    image:
-      src: media/shared/ai-basics/stored.svg
-      alt: Telefonas su žinute. Rodyklė rodo į įmonės kompiuterius, kuriuose saugoma ta pati žinutė. Į ją žiūri akis.
-    explain:
-      diagram: flow
-      parts:
-        - you
-        - {show: mail-open, look: amber}
-        - someone
-        - archive
-      alt: 'Iš kairės į dešinę: jūs, atviras geltonas laiškas, įmonės žmogus, kuris jį skaito, ir dėžė, kurioje jis lieka.'
-      lines:
-        - Tai, ką parašote, yra atviras laiškas, o ne užklijuotas.
-        - Jis nukeliauja į įmonę, ir ten dirbantys žmonės gali jį perskaityti.
-        - Paskui jis įdedamas į stalčių ir ten lieka.
-    tip: Daugelis programėlių iš jūsų pokalbių dar ir moko savo DI. Tai galima išjungti nustatymuose. Kaip, rodo kiekvienos programėlės pamoka, pavyzdžiui, apie „ChatGPT“.
-  - title: Ko DI siųsti nereikia
-    kind: read
-    text: |
-      Kad atsakytų, DI nereikia jūsų:
-
-      - Slaptažodžių, PIN kodų ir kodų iš banko ar programėlės.
-      - Banko kortelės numerio.
-      - Asmens kodo ar asmens dokumento nuotraukos.
-    image:
-      src: media/shared/ai-basics/never-type.svg
-      alt: 'Trys dalykai su raudonu kryželiu: raktas su slaptažodžiu, banko kortelė su jos kodu, asmens dokumentas su jo numeriu.'
-    tip: Lietuvoje tai visų pirma „Smart-ID“ PIN1 ir PIN2 kodai, kuriais prisijungiate ir patvirtinate mokėjimus.
+    text: 'Ne kiekviena klaida vienodai brangi. Ir dar: ką parašote DI, nukeliauja įmonei ir ten saugoma. Todėl slaptažodžių, PIN ir asmens kodo nerašykite.'
+    compare:
+      - text: Sveikinimas, vakarienės idėja, laiško paaiškinimas
+        why: Klaida nieko nekainuoja.
+        good: true
+      - text: Vaistai, pinigai, datos, telefono numeriai
+        why: 'Klaida kainuoja. Pasitikrinkite kitur: vaistinėje, banke, oficialioje svetainėje.'
+        good: false
 ---
-Pokalbių DI per kelias sekundes atsako beveik į bet kokį klausimą. Ši pamoka paprastais žodžiais paaiškina, kas tai yra, kada juo pasitikėti ir kada ne.
+DI per kelias sekundes atsako beveik į bet kokį klausimą. Dažniausiai teisingai, bet ne visada.
 
-Išbandyti reikės tik vieną dalyką – 7 žingsnyje. Visa kita – skaitymui.
+Klaidingas atsakymas skamba taip pat užtikrintai kaip teisingas. Todėl svarbius dalykus pasitikrinkite.
