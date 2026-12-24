@@ -1,8 +1,0 @@
-# The "Explain it simply" key: an idea lesson carries one everyday comparison (docs/LESSONS.md#explain-it-simply).
-explain:
-  diagram: flow # a diagram of the kit, or a wordless drawing: image: media/shared/explain/<name>.svg
-  parts: [you, helper]
-  alt: TODO What the picture shows, in a short sentence.
-  lines: # 2 to 4 short sentences: one everyday comparison, and what follows from it
-    - TODO The idea, compared with something from everyday life.
-    - TODO What follows from it.

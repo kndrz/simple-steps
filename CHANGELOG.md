@@ -741,6 +741,15 @@ forks should read **Changed** and **Removed** before pulling).
   `docs/review/duo-first-win-2026-12-20.webp`.
 
 ### Changed
+- **`npm run new-lesson` writes the new shape: See, Do, Your own, Test** (docs/LESSONS.md). Lesson
+  12's steps with a TODO in every line: an example chat, then the Do block (words to copy, the Open
+  key, what to do there) twice, and three questions to write; `--steps 4` or `5` adds actions
+  between Do and Your own. `--recipe` is gone: `recipe:` stays in the file, a label. `lessons:check`
+  has a new rule, `pattern` (hints): 3 to 5 steps, about 40 words and one case a step, 2 or 3
+  questions, no Try it but the `ask-ai` one, no `own:`, no `practiceFirst`. Gone: the hints "at
+  least 3 do steps" and "practise a step in another app first on a look-alike screen". Forks: add
+  `"patternStrict": "false"` to `meta` in each `locales/<lang>.json` (`"true"` makes the hints
+  errors).
 - **The checks on GitHub run side by side.** Eight jobs share the browser tests (four of them
   the longest file, `refit.spec.ts`) and one runs the rest (`npm run gate:rest`), so a pull request waits about 15 minutes, not 40. The same checks as
   `npm run gate`, and the same **Gate** check at the end. Forks: nothing to do.

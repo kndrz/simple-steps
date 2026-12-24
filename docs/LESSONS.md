@@ -74,18 +74,23 @@ A lesson moves to `status: published` when:
 ## 1. Start: `npm run new-lesson`
 
 ```bash
-npm run new-lesson -- --lang lt --slug send-a-photo --recipe how-to --title "Nusiųskite nuotrauką"
+npm run new-lesson -- --lang lt --slug send-a-photo --title "Nusiųskite nuotrauką"
 ```
 
-Without `--recipe` it asks which [recipe](#recipes) the lesson follows. Creates:
+It writes a lesson in [the pattern](#see-do-your-own-test), lesson 12's shape, with a TODO in every
+line to write:
 
 ```
-content/lt/lessons/13-send-a-photo/index.md   the lesson (status: draft, the recipe's steps with their kinds and TODO)
-public/media/lt/13-send-a-photo/              its pictures, clips, captions
+content/lt/lessons/13-send-a-photo/index.md       See (an example chat), Do and Your own (each with the Do block)
+content/lt/lessons/13-send-a-photo/practice.yaml  the Test: three questions (keep two or three), a why on every answer
+public/media/lt/13-send-a-photo/                  its pictures, clips, captions
 ```
 
-Each step starts with its kind and a TODO title that says what that step of the recipe is for (with
-an example from a real lesson). `--steps 7` adds steps of the recipe's own kind before its last one.
+A fresh lesson gets no `pattern` hint. The comments in the file say what each line is for and what
+can stand instead: a message, a call or `compare:` for the example; `field:` or `proof: true` on the
+page itself; `away: true` for another app. `--steps 4` or `5` adds one or two more actions in the
+same place between Do and Your own (lesson 5's "Write: Shorter"). `recipe:` starts as `how-to`, a
+label: change it in the file (`stay-safe` for a danger).
 
 The number is the next free one across every language: a lesson keeps the **same id in every
 language** (`13-send-a-photo`), only the text inside changes. From the hundredth lesson on the
@@ -541,8 +546,8 @@ drawings are the ones **Show me how** shows.
 
 ### Recipes
 
-A new lesson starts from a proven shape. `recipe:` in the front matter names it; `npm run
-new-lesson` asks for it and writes the first steps. `lessons:check` compares the lesson's steps
+A new lesson starts from a proven shape. `recipe:` in the front matter names it (`npm run
+new-lesson` writes `how-to`, a label to change). `lessons:check` compares the lesson's steps
 with its recipe and gives **hints** while the shapes are young (they come from the first 23
 lessons). One order is an error in a published lesson: nobody does a task for real before
 practising that task (decision [009](decisions/DECISIONS.md#009-a-try-it-on-the-step-it-practises)).
@@ -571,8 +576,7 @@ step 1, before any step to read; the steps to look at come after it, then "do it
 first page's key says "Try it right away". The order rule above still holds (the task is not done
 for real before the practice). `lessons:check` accepts the flag only with a `practice.yaml` whose
 `try:` is on step 1 (rule `practice`, an error), and every language has the same. **A new lesson
-for the first level** (`npm run new-lesson` puts it there) that can practise on a look-alike
-screen opens this way; `new-lesson` reminds of it.
+for the first level** that can practise on a look-alike screen opened this way.
 
 ### Explain it simply
 
@@ -804,7 +808,7 @@ every lesson asks two or three questions at the end ([decision 010](decisions/DE
 Both live in a file next to the lesson, `content/<lang>/lessons/<id>/practice.yaml` (a lesson
 may have `check:` without `try:`), with one optional task to do on your own after the lesson
 (`own:`); the lesson's own file does not change. `npm run new-lesson`
-writes the file with two questions to fill in.
+writes the file with three questions to fill in (two or three stay).
 
 <img src="screenshots/try-it-phone-light.png" alt="A phone with a look-alike search page under a step: results, the first one labelled as an ad; under the screen the answer after pressing the ad: Not there yet, this one is marked as paid for, pick a result below." width="260"> <img src="screenshots/try-it-check-phone-light.png" alt="A phone with Check yourself: a question with a drawing of search results, the right answer open with Right and why, and a wrong one." width="260">
 

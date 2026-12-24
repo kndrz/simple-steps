@@ -144,7 +144,7 @@ Codespaces use. Green here means green there. The first run builds the image. A 
 
 | Command | What it does |
 |---|---|
-| `npm run new-lesson -- --lang en --slug send-a-photo` | a new lesson as a draft, from a recipe ([LESSONS.md](docs/LESSONS.md)) |
+| `npm run new-lesson -- --lang en --slug send-a-photo` | a new lesson as a draft: See, Do, Your own, Test ([LESSONS.md](docs/LESSONS.md)) |
 | `npm run lessons:check` | the lesson rules: step kinds, pictures, links, levels, topics, devices, country facts, quotation marks |
 | `npm run i18n:status` | per language: what is missing, a draft or outdated (`--strict`: fails on a published translation without its source, a stamp that names no version of it, or an outdated one in the template language, English) |
 | `npm run capture -- --lang en --lesson <id>` | step pictures from the real pages ([CAPTURE.md](docs/CAPTURE.md)) |

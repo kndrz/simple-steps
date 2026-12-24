@@ -175,6 +175,8 @@ This is the real work, and it can go lesson by lesson; every merge goes live.
    - `skills.yaml`: the name of each skill in `content/skills.yaml`, starting with a verb. Add a
      skill for your own lessons to `content/skills.yaml` and name it in every language.
 
+   Start each lesson of your own with `npm run new-lesson`: it writes the lesson pattern, See, Do,
+   Your own, Test, in lesson 12's shape ([LESSONS.md](LESSONS.md#1-start-npm-run-new-lesson)).
    Your own lessons get a `level:`, `group:`, `teaches:` and `uses:` line
    ([LESSONS.md](LESSONS.md#levels-tracks-and-skills)).
 5. **Pictures:** make Spanish ones with `npm run capture -- --lang es` ([CAPTURE.md](CAPTURE.md));
