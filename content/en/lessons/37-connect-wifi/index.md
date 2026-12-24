@@ -13,10 +13,12 @@
 # - Both phones join a known network by themselves (the same pages).
 # Translating: take the words in your language from the same help pages (?hl=<code> for Google,
 # support.apple.com/<lang>-<country>/ for Apple).
+# Step 1: keep "SSID", "WLAN", "Password" and "Key" as stickers print them (usually in English); if your language
+# is not English, add that they are often written in English.
 # All pictures are wordless drawings shared by every language (media/shared/wifi/).
 id: 37-connect-wifi
 status: published
-translatedFrom: {lang: lt, source: "404087d69b11", practice: "22c89a51b87c"}
+translatedFrom: {lang: lt, source: "d534bc8e1815", practice: "5827a242a5c3"}
 order: 105
 group: device
 reviewed: 2026-12-24
@@ -29,14 +31,14 @@ teaches: [connect-wifi]
 platforms: [android, iphone]
 short:
   - At home, the network's name and password are often on a sticker on the router (the internet box). As a guest, ask your hosts.
-  - On an Android phone, open **Settings**, press the magnifier, type Wi-Fi and open the first line **Wi-Fi**.
+  - On an Android phone, open **Settings**, press the magnifier, type Wi-Fi and press the first line **Wi-Fi**.
   - On an iPhone, open **Settings** and press **Wi-Fi**.
   - Press the network's name and type the password.
-  - The Wi-Fi sign (curved lines) at the top of the screen? You are connected. Next time, the phone connects by itself.
+  - A Wi-Fi sign, a few curved lines, at the top of the screen? Then you are connected. Next time, the phone connects by itself.
 steps:
   - title: Find the name and password
     kind: read
-    text: Look on the router's sticker (the internet box). The name (1) is often marked SSID or WLAN, the password (2) Password or Key. As a guest, ask your hosts.
+    text: Look on the sticker on your router (the internet box). The name (1) is often marked “SSID” or “WLAN”, the password (2) “Password” or “Key”. As a guest, ask your hosts.
     image:
       src: media/shared/wifi/router-label.svg
       alt: 'A router with two aerials, and its sticker enlarged. 1: the line with the Wi-Fi sign, the network name. 2: the line with a key sign, the password.'
@@ -45,7 +47,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open **Settings** and press the magnifier (1). Type the word Wi-Fi and open the first line **Wi-Fi** (2).
+    text: Open **Settings** and press the magnifier (1). Type Wi-Fi and press the first line **Wi-Fi** (2).
     image:
       src: media/shared/wifi/android-open.svg
       alt: 'Two phones. 1: at the top of Settings, the search box with a magnifier, circled. 2: in the search results, the line with the Wi-Fi sign, circled.'
@@ -85,7 +87,7 @@ steps:
   - title: Look for the sign
     kind: do
     away: true
-    text: The Wi-Fi sign (curved lines) at the top of the screen? You are connected. Next time, the phone connects by itself.
+    text: A Wi-Fi sign, a few curved lines, at the top of the screen? Then you are connected. Next time, the phone connects by itself.
     image:
       src: media/shared/wifi/done.svg
       alt: A list of networks on a phone, a blue tick next to the first one. The Wi-Fi sign at the top of the screen is circled. On the right, it is enlarged.

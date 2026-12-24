@@ -3,7 +3,7 @@ check:
     answers:
       - text: I ask for the network's name and password, then choose the network in the list.
         right: true
-        why: Yes. Your hosts know both, or they are on the router's sticker.
+        why: Yes. Your hosts know them, and they are often printed on the router's sticker too.
       - text: I choose any network without a lock sign.
         why: That may be a neighbour's or a shop's network. Ask which one is your friend's.
       - text: I type the password into the web browser.
@@ -15,7 +15,7 @@ check:
       - text: I type it again and check the capital and small letters carefully.
         right: true
         why: That is where the mistake usually is. “A” and “a” are not the same in a password.
-      - text: I switch the phone off and on again, and wait.
+      - text: I switch the phone off and on again.
         why: A wrong password does not become right that way. Type it again.
   - question: Yesterday you joined your home Wi-Fi. Today you come home. What do you need to do?
     answers:

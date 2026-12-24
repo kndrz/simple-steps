@@ -10,7 +10,8 @@ forks should read **Changed** and **Removed** before pulling).
 ### Changed
 - Lessons 36 and 37 after a second beginner walk: lesson 36's last step says how to get back to the
   main screen and that "how many are left" also means the backup works; lesson 37 names the words
-  on the router's sticker and what the lock next to a network means.
+  on the router's sticker (kept as printed, a translator note says so) and what the lock next to a
+  network means. Lesson 36 says copies go up once the backup is on; translator notes name the apps.
 - **Lessons 36 and 37, plainer words** after a beginner's walk: lesson 36 moves to level Everyday (it has no
   AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words

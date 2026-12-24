@@ -12,12 +12,13 @@
 #   (https://support.apple.com/108782, https://support.apple.com/guide/icloud/mm7e90c1ba48). "When you delete photos
 #   and videos on one device, they're deleted everywhere"; Recently Deleted keeps them 30 days.
 # - The amount of free space and paid plans are left out on purpose.
-# Translating: take the words of Google Photos and of the iPhone in your language from the same help pages
+# Translating: name the Google Photos app as its label reads under the icon on a phone in your language (in
+# English: Photos, not "Google Photos"); keep the pinwheel tip. Take the words of Google Photos and of the iPhone in your language from the same help pages
 # (?hl=<code> for Google, support.apple.com/<lang>-<country>/ for Apple).
 # All pictures are wordless drawings shared by every language (media/shared/backup/).
 id: 36-photo-backup
 status: published
-translatedFrom: {lang: lt, source: "270a7c23ed60", practice: "fc375c5d4d2c"}
+translatedFrom: {lang: lt, source: "e62814fcf7bd", practice: "fc375c5d4d2c"}
 order: 255
 group: device
 reviewed: 2026-12-24
@@ -38,7 +39,7 @@ short:
 steps:
   - title: How a backup works
     kind: read
-    text: The phone sends copies of your photos to your account by itself. On a new phone, you see them again.
+    text: When the backup is on, the phone sends copies of your photos to your account by itself. On a new phone, you see them again.
     image:
       src: media/shared/backup/idea.svg
       alt: 'From left to right: a broken phone with photos, a cloud with photos, and a new phone with the same photos.'
