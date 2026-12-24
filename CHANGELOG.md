@@ -28,6 +28,9 @@ forks should read **Changed** and **Removed** before pulling).
   itself and stands under the words.
 
 ### Changed
+- **Lessons 15 and 21, after a walk:** 15 step 2 names the next lesson without stacked quotes; 21 step 1 pairs each
+  browser with its AI („Edge“ – „Copilot“, „Chrome“ – „Gemini“), and steps 9 and 10 say what to do when that browser
+  isn't the one in use.
 - **The English template names no other country's people, towns or dishes**: each language may list
   such words in `meta.countryWords` (Lithuanian does: first names, towns, dishes, shops, banks,
   national apps), and a unit test fails when an English lesson, page, email or UI string uses one
