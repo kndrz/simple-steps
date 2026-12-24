@@ -446,6 +446,83 @@ test('a language with 40% longer words (360x740): the same first screen, the key
   expect(await firstScreens(page, paths)).toEqual([]);
 });
 
+/**
+ * The Do block on the phones of the live review (2026-12-24, judged for a cheap Android): the first
+ * iPhone SE (with an iPhone's longer way back), 360 × 640 and 412 × 760, the screens that are left
+ * once a phone's own bars take their room.
+ */
+const DO_PHONES = [
+  { width: 320, height: 568, iphone: true },
+  { width: 360, height: 640 },
+  { width: 412, height: 760 },
+];
+/** Steps whose Do block has words to copy and an Open key with line 3 (`prompt:`, `open:`, `there:`); not a Try it step. */
+const copySteps = (l: string) =>
+  stepsOf(l).filter((p) => {
+    const page = readFileSync(html(p), 'utf8');
+    return (
+      /class="player-say"[\s\S]*data-prompt-copy[\s\S]*class="player-body"/.test(page) && page.includes('class="open-then"') && !hasTry(p)
+    );
+  });
+
+/**
+ * After Copy (live review 2026-12-24, F1): the learner follows the amber, Copy then Open, and must
+ * read line 3 (what to do there) and line 4 (the way back) before they leave. At 360 × 640 both
+ * stood under Back / Next on every Do step, so learners landed in ChatGPT with an empty box and no
+ * way back in mind. Once copied, the Open key (amber now), line 3 and the way back stand whole
+ * above Back / Next (src/scripts/fit.ts › showAboveKeys), on every Do step in every language.
+ */
+for (const { iphone, ...size } of DO_PHONES) {
+  test.describe(() => {
+    if (iphone) test.use({ userAgent: agents.iphone });
+    for (const l of locales) {
+      test(`phone ${size.width}x${size.height}, ${l}: after Copy, the Open key, line 3 and the way back stand whole above Back / Next`, async ({
+        page,
+      }, info) => {
+        test.skip(info.project.name !== 'phone', 'phone sizes');
+        const paths = copySteps(l);
+        test.skip(!paths.length, 'no step of this language has words to copy and an Open key');
+        test.setTimeout(timeFor(2 * paths.length));
+        // A clipboard that takes the words (the test machine's may refuse): the amber walks on, as for a learner.
+        await page.addInitScript(() =>
+          Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.resolve() } }),
+        );
+        // No smooth scrolling: where the step ends up, measured at once.
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.setViewportSize(size);
+        const misses: string[] = [];
+        for (const path of paths) {
+          await page.goto(path);
+          await page.evaluate(() => document.fonts.ready);
+          await page.locator('.player-say [data-prompt-copy]').click();
+          await expect(page.locator('.player-say [data-prompt]')).toHaveAttribute('data-state', 'copied');
+          await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+          const found = await page.evaluate(() => {
+            const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
+            const out: string[] = [];
+            const open = document.querySelector('.player-say [data-open]');
+            if (open?.classList.contains('button-secondary')) out.push('the Open key is not amber after Copy');
+            for (const [name, sel] of [
+              ['the Open key', '.player-say [data-open]'],
+              ['line 3 (.open-then)', '.player-say .open-then'],
+              ['the way back (.way-back)', '.player-say .open-site .way-back'],
+            ]) {
+              const el = document.querySelector(sel!);
+              const r = el?.getBoundingClientRect();
+              if (!r?.height) out.push(`${name} is not shown`);
+              else if (r.top < -0.5 || r.bottom > keys + 0.5)
+                out.push(`${name} at ${Math.round(r.top)}-${Math.round(r.bottom)} (keys at ${Math.round(keys)})`);
+            }
+            return out;
+          });
+          misses.push(...found.map((w) => `${path}: ${w}`));
+        }
+        expect(misses).toEqual([]);
+      });
+    }
+  });
+}
+
 test('home on every phone and in every language: the title and the main key ("Start here") on the first screen', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'phone sizes');
   test.setTimeout(timeFor(PHONES.length * locales.length));

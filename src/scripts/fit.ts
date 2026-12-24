@@ -112,6 +112,24 @@ function linesOf(block: Element): DOMRect[] {
   return lines;
 }
 
+/**
+ * Brings a block whole into sight above Back / Next (live review 2026-12-24, F1): after Copy, the
+ * Open key that turns amber, line 3 (what to do there) and line 4 (the way back), which stood under
+ * the keys at 360 × 640, so learners left for ChatGPT without reading them. Scrolls as little as
+ * that takes and never past the block's top: a block taller than the room starts at the top of the
+ * screen. Smooth, unless the learner asked for less motion.
+ */
+export function showAboveKeys(block: Element) {
+  const nav = document.querySelector<HTMLElement>('.player-nav');
+  const keys =
+    nav && getComputedStyle(nav).position === 'sticky' ? Math.min(nav.getBoundingClientRect().top, window.innerHeight) : window.innerHeight;
+  const box = block.getBoundingClientRect();
+  const by = Math.min(box.bottom + AIR - keys, box.top - AIR);
+  if (by < 1) return;
+  const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  window.scrollBy({ top: by, behavior: calm ? 'auto' : 'smooth' });
+}
+
 function firstLineBottom(text: Element): number | null {
   const walker = document.createTreeWalker(text, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {

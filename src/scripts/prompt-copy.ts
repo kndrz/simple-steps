@@ -5,6 +5,7 @@
  * selected and a line says to copy them by hand; without JavaScript the key stays hidden.
  */
 import { copyText } from './email-copy';
+import { showAboveKeys } from './fit';
 import { familyOf } from './open-link';
 
 export function initPromptCopy(root: ParentNode = document, userAgent = navigator.userAgent) {
@@ -26,12 +27,16 @@ export function initPromptCopy(root: ParentNode = document, userAgent = navigato
       // The amber walks on (docs/DESIGN.md, "The marker"): 1 Copy, then 2 Open, then Next. Only for the
       // step's own words, and only once they are really copied: a failed copy keeps Copy amber, so
       // nobody pastes what was in the clipboard before. "Stuck?"'s question leaves the step alone.
+      // The Open key turning amber comes into sight with line 3 and the way back under it (live
+      // review 2026-12-24, F1: they stood under Back / Next, and learners left without reading them).
       if (copied && button.closest('.player-say') && !button.classList.contains('button-secondary')) {
         button.classList.add('button-secondary');
         const open = root.querySelector<HTMLElement>('.player-say [data-open]');
         const next = root.querySelector<HTMLElement>('.player-nav [data-open-first]');
-        if (open) open.classList.remove('button-secondary');
-        else if (next) {
+        if (open) {
+          open.classList.remove('button-secondary');
+          showAboveKeys(open.closest('[data-open-site]') ?? open);
+        } else if (next) {
           next.classList.remove('button-secondary');
           delete next.dataset.openFirst;
         }

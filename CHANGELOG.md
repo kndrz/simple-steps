@@ -1177,6 +1177,9 @@ forks should read **Changed** and **Removed** before pulling).
   `start.lesson` and `start.where`.
 
 ### Fixed
+- **The lesson player after the live review of 2026-12-24.** After **Copy** the step scrolls so
+  the Open key, line 3 (what to do there) and line 4 (the way back) stand above Back / Next on a
+  phone: at 360 × 640 they were under them, and learners left without reading them.
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag
