@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 38 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys tikrina tikrą parduotuvę (3 ir 4 žingsniai).
+check:
+  - question: 'Parduotuvėje visos prekės 70 % pigesnės. Kontaktų nėra, tik laukelis žinutei. Mokėti galima tik pavedimu. Kas tai?'
+    answers:
+      - text: Labai panašu į netikrą parduotuvę.
+        right: true
+        why: Visi trys ženklai iš karto. Pirkite kitur.
+      - text: Puikus pasiūlymas, reikia skubėti.
+        why: Per gera kaina ir skubinimas – tai, ko tikisi sukčiai.
+      - text: Tikra, nes puslapis gražus.
+        why: Gražų puslapį sukurti lengva. Žiūrėkite kontaktus ir mokėjimą.
+  - question: 'Parduotuvė nurodo adresą ir telefoną, rašo, kaip grąžinti prekę. Kitose svetainėse atsiliepimai daugiausia geri, keli skundžiasi vėlavimu. Kas tai?'
+    answers:
+      - text: Netikra, nes yra skundų.
+        why: Keli skundai būna ir tikroms parduotuvėms. Žiūrėkite į visus ženklus kartu.
+      - text: Panašu į tikrą parduotuvę.
+        right: true
+        why: Yra kontaktai, grąžinimas ir atsiliepimų kitur. Taip atrodo įprasta parduotuvė.
+      - text: Nežinau, kol nenusipirksiu.
+        why: Visai nebūtina pirkti, kad sužinotumėte. Užtenka to, ką jau patikrinote.
+  - question: 'Pačios parduotuvės puslapyje – vien penkių žvaigždučių atsiliepimai. Paieškoje apie ją nerandate nieko. Ką darote?'
+    answers:
+      - text: Perku. Atsiliepimai puikūs.
+        why: Savo puslapyje parduotuvė gali parašyti ką nori. Žiūrėkite kitas svetaines.
+      - text: Paklausiu DI ir, jei abejoju, pirksiu kitur.
+        right: true
+        why: Nieko nerasti kitur – taip pat ženklas. Tą pačią prekę dažnai rasite kitoje parduotuvėje.
+      - text: Sumoku pavedimu, taip saugiau.
+        why: Pavedimą atgauti sunku. Jei galima, saugiau mokėti atsiimant prekę.

@@ -132,6 +132,15 @@ export const UPSTREAM: Record<string, Tags> = {
     platforms: ['android', 'iphone'],
   },
   '37-connect-wifi': { level: 'everyday', group: 'device', teaches: ['connect-wifi'], platforms: ['android', 'iphone'] },
+  '38-check-shop': {
+    level: 'confident',
+    group: 'safe',
+    'ai-stage': 'check',
+    teaches: ['check-shop'],
+    uses: ['web-search', 'screenshot', 'ask-ai'],
+    platforms: everyDevice,
+  },
+  '39-find-way': { level: 'everyday', group: 'life', teaches: ['find-way'], uses: ['type-text'], platforms: ['android', 'iphone'] },
 };
 
 /** The old three levels → the new four (a fork's own lessons). */

@@ -485,6 +485,10 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
     'a kind of step without an example',
   ).toEqual([]);
   expect(new Set(Object.values(steps)).size, 'each kind of step on a page of its own').toBe(Object.keys(steps).length);
+  // An example whose sender is one long word (a web address): it has to break inside the card.
+  const longSender = pages
+    .filter((p) => /^lessons\/[^/]+\/(?:[a-z]+\/)?\d+\/$/.test(p))
+    .find((p) => /class="example-from">(?:<svg[\s\S]*?<\/svg>)?[^<\s]{12,}<\/p>/.test(readFileSync(`dist/${p}index.html`, 'utf8')));
   const paths = [
     ...new Set([
       '',
@@ -500,6 +504,7 @@ test('text twice as big at 320 to 1280px, every kind of page: nothing cut off, n
       ...(learnFirst ? [learnFirst] : []),
       `${guideUrl}${guideStepWith('data-zoom')}/`,
       ...Object.values(steps).filter((p) => p !== undefined),
+      ...(longSender ? [longSender] : []),
       `${guideUrl}done/`,
       ...pages.filter((p) => /^lessons\/[^/]+\/check\/$/.test(p)).slice(0, 1),
       `${guideUrl}print/`,
