@@ -246,9 +246,10 @@ describe('fork rules', () => {
     expect(readFileSync('locales/en.json', 'utf8')).not.toMatch(lt);
   });
 
-  it('en lessons (the fork template) name no country in what learners read: no national site, no currency, no template note', () => {
+  it('en lessons (the fork template) name no country in what learners read: no national site, no other language edition, no currency, no template note', () => {
     // Comments may cite sources of any country; the learner's text may not (docs/LESSONS.md#country-facts).
     const HOST = /\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b/gi;
+    const editions = config.locales.filter((l) => l !== 'en');
     const MONEY = /[€£$¥₹₽]|\b(EUR|USD|GBP|CHF|PLN|SEK|NOK|DKK|CZK|HUF|RON|JPY|CNY|INR|AUD|CAD|BRL|MXN)\b/;
     const problems: string[] = [];
     for (const id of lessonIds('en')) {
@@ -256,7 +257,11 @@ describe('fork rules', () => {
       const practice = existsSync(practiceFile('en', id)) ? parse(readFileSync(practiceFile('en', id), 'utf8')) : {};
       const { id: _id, country: _places, translatedFrom: _from, unverified: _why, ...learner } = data;
       for (const text of [...strings(learner), ...strings(practice), body]) {
-        for (const host of text.match(HOST) ?? []) if (isNationalHost(host)) problems.push(`${id}: ${host}`);
+        for (const host of text.match(HOST) ?? []) {
+          if (isNationalHost(host)) problems.push(`${id}: ${host}`);
+          // A language edition of another site language (lt.wikipedia.org): the step opens www.wikipedia.org.
+          if (editions.includes(host.toLowerCase().split('.')[0] ?? '')) problems.push(`${id}: ${host}, a ${host.split('.')[0]} edition`);
+        }
         if (MONEY.test(text)) problems.push(`${id}: a currency in "${text.slice(0, 60)}"`);
         if (TEMPLATE_TEXT.test(text)) problems.push(`${id}: "Adapt for your country" in "${text.slice(0, 60)}"`);
       }
