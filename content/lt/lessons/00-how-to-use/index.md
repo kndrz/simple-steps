@@ -157,10 +157,10 @@ steps:
 
       Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
 
-      Grįžkite: paspauskite skirtuką su šios svetainės ženkliuku (1). Vikipedija – savo skirtuke (2).
+      Grįžkite: paspauskite skirtuką su šios svetainės piktograma (1). Vikipedija – savo skirtuke (2).
     image:
       src: media/shared/how-to-use/new-tab-computer.svg
-      alt: 'Du naršyklės langai su dviem skirtukais. 1: atverta kita svetainė, apibrėžtas pamokos skirtukas su svetainės ženkliuku. Rodyklė į antrą langą: vėl pamoka. 2: apibrėžtas skirtukas su gaubliu.'
-    tip: Tokį mygtuką rasite daugelyje pamokų. Užduotį darote kitoje programoje, ne naršyklėje? Paspauskite naršyklės ženkliuką ekrano apačioje.
+      alt: 'Du naršyklės langai su dviem skirtukais. 1: atverta kita svetainė, apibrėžtas pamokos skirtukas su svetainės piktograma. Rodyklė į antrą langą: vėl pamoka. 2: apibrėžtas skirtukas su gaubliu.'
+    tip: Tokį mygtuką rasite daugelyje pamokų. Užduotį darote kitoje programoje, ne naršyklėje? Paspauskite naršyklės piktogramą ekrano apačioje.
 ---
 Ši pamoka trumpa. Visos kitos pamokos veikia taip pat.

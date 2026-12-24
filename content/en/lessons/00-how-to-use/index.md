@@ -49,7 +49,7 @@ steps:
   - title: The circles show where you are
     kind: read
     text: |
-      The circles at the top are the lesson's steps. The yellow one is the step you are on. The green ones are done.
+      The circles at the top are the lesson's steps. The yellow one is the step you are on. The green ones are done. Grey: a step you skipped.
 
       Done with a step? Press **Continue**. That marks it done.
   - title: Make the picture bigger
