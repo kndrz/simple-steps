@@ -45,21 +45,21 @@ steps:
     kind: read
     text: Klaidą taisote vietoje. Pataisomas vienas žodis, visa kita lieka.
     compare:
-      - text: Atvažiuosim penktadeni apie šešias.
+      - text: Atvažiuosim penktadeni.
         why: Žodyje „penktadeni“ – klaida.
         good: false
-      - text: Atvažiuosim penktadienį apie šešias.
+      - text: Atvažiuosim penktadienį.
         why: Pataisytas vienas žodis, visa kita liko.
         good: true
   - title: Pataisykite vieną žodį
     kind: do
     away: none
-    prompt: Atvažiuosim penktadeni apie šešias.
+    prompt: Atvažiuosim penktadeni.
     field: Įklijuokite ir pataisykite čia
-    text: Įklijuokite sakinį žemiau. Paspauskite iškart už „penktadeni“ (1), ištrinkite jį (2) ir parašykite teisingai.
+    text: Už „penktadeni“ (1) trinkite (2), rašykite teisingai.
     image:
-      src: media/shared/basics/note-fix.svg
-      alt: 'Užrašas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'
+      src: media/shared/basics/fix-both.svg
+      alt: 'Kairėje telefonas, dešinėje kompiuteris. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – trynimo klavišas: telefone rodyklė su kryželiu, kompiuteryje „Backspace“.'
     tip: 'Telefone: įklijuoja palaikytas pirštas laukelyje ir **Įklijuoti**, trina rodyklė su kryželiu. Kompiuteryje: įklijuoja „Ctrl“ ir „V“, trina „Backspace“ („Mac“ – „Cmd“ ir „V“, „delete“).'
   - title: Parašykite atsakymą
     kind: do
@@ -68,8 +68,8 @@ steps:
     text: |
       Ana klausia: „Ar atvažiuosite šeštadienį?“ Parašykite jai atsakymą laukelyje žemiau.
     image:
-      src: media/shared/basics/type-box.svg
-      alt: Žinučių programėlė telefone. Laukelis po žinutėmis su mirksinčiu brūkšneliu apibrėžtas. Po juo atsivėrusi klaviatūra.
+      src: media/shared/basics/type-both.svg
+      alt: 'Kairėje telefono laukelis su mirksinčiu brūkšneliu ir klaviatūra po juo, dešinėje kompiuterio lange parašytos eilutės. Abu apibrėžti.'
     tip: Nerandate „š“? Palaikykite pirštą ant „s“. Klaviatūros nėra? Vieną kartą paspauskite laukelį. Kompiuterio lietuviškoje klaviatūroje „š“ ir kitos lietuviškos raidės yra skaičių eilutėje.
 ---
 Ištaisyti vieną žodį ir parašyti atsakymą prireiks kasdien: žinutėse, el. laiškuose ir rašant DI.

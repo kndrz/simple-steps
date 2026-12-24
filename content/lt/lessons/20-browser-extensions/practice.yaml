@@ -4,9 +4,6 @@
 # „Try it“ ekrano nėra: sąrašas atveriamas tikroje naršyklėje.
 check:
   - question: 'Sąraše du plėtiniai: „Google“ vertėjas (naudojate kasdien) ir „Super Kuponai Plus“ (neprisimenate, iš kur). Kurį šalinate?'
-    image:
-      src: media/shared/browser/extension-remove.svg
-      alt: Plėtinių sąrašas. Trys taškai šalia pirmojo plėtinio pažymėti skaičiumi 1. Atsidariusiame meniu eilutė su šiukšliadėže apibrėžta ir pažymėta skaičiumi 2.
     answers:
       - text: „Super Kuponai Plus“.
         right: true

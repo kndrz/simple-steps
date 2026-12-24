@@ -57,7 +57,7 @@ steps:
     image:
       src: media/shared/browser/extension.svg
       alt: Naršyklės langas. Puslapyje – didelė dėlionės detalė. Rodyklė nuo jos veda į mygtuką su dėlionės detale viršuje dešinėje, jis apibrėžtas.
-    tip: Dėlionės detalės nėra? Viršuje dešinėje spauskite tris taškus, tada **Plėtiniai** ir **Tvarkyti plėtinius**.
+    tip: Dėlionės detalės nėra? Viršuje dešinėje spauskite tris taškus, tada **Plėtiniai** ir **Tvarkyti plėtinius**. Naudojate „Edge“? Ten dėlionės detalė yra toje pačioje vietoje, o plėtinys šalinamas taip pat.
   - title: Pašalinkite, ko nepažįstate
     kind: do
     away: browser

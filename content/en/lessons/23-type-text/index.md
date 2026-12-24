@@ -43,21 +43,21 @@ steps:
     kind: read
     text: You fix a mistake where it is. One word is fixed, the rest stays.
     compare:
-      - text: We'll come on Fridya at about six.
+      - text: We'll come on Fridya.
         why: The word “Fridya” has a mistake.
         good: false
-      - text: We'll come on Friday at about six.
+      - text: We'll come on Friday.
         why: One word fixed, the rest stayed.
         good: true
   - title: Fix one word
     kind: do
     away: none
-    prompt: We'll come on Fridya at about six.
+    prompt: We'll come on Fridya.
     field: Paste and fix it here
-    text: Paste the sentence below. Press right after “Fridya” (1), delete it (2) and type it correctly.
+    text: After “Fridya” (1), delete (2), type it right.
     image:
-      src: media/shared/basics/note-fix.svg
-      alt: 'A note and the keyboard on a phone. 1: the blinking line right after an underlined word. 2: the arrow with a cross, circled.'
+      src: media/shared/basics/fix-both.svg
+      alt: 'A phone on the left, a computer on the right. 1: the blinking line right after an underlined word. 2: the delete key: the arrow with a cross on the phone, Backspace on the computer.'
     tip: 'On a phone: hold your finger in the box and press **Paste**; the arrow with a cross deletes. On a computer: Ctrl and V pastes, Backspace deletes (on a Mac: Cmd and V, delete).'
   - title: Write a reply
     kind: do
@@ -66,8 +66,8 @@ steps:
     text: |
       Ana asks: “Are you coming on Saturday?” Write her a reply in the box below.
     image:
-      src: media/shared/basics/type-box.svg
-      alt: A messages app on a phone. The box under the messages, with a blinking line in it, is circled. Under it, the keyboard is open.
+      src: media/shared/basics/type-both.svg
+      alt: 'Left, a box on a phone with a blinking line and the keyboard under it; right, lines typed in a window on a computer. Both circled.'
     tip: Can't find “é”? Hold your finger on “e”. No keyboard? Press the box once. On a computer keyboard, letters with marks depend on the keyboard's language.
 ---
 You will fix words and write replies every day: in messages, emails and questions to AI.

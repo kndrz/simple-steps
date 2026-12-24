@@ -4,9 +4,6 @@
 # No Try it screen: the list is opened in the real browser.
 check:
   - question: 'In the list: Google Translate (you use it daily) and “Super Coupons Plus” (you don’t know it). Which do you remove?'
-    image:
-      src: media/shared/browser/extension-remove.svg
-      alt: A list of extensions. The three dots next to the first extension are marked 1. In the menu that opened, the line with a bin is circled and marked 2.
     answers:
       - text: “Super Coupons Plus”.
         right: true

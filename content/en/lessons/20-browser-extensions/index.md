@@ -60,7 +60,7 @@ steps:
     image:
       src: media/shared/browser/extension.svg
       alt: A browser window. On the page, a big puzzle piece. An arrow leads from it to the puzzle-piece button at the top right, which is circled.
-    tip: No puzzle piece? At the top right, press the three dots, then **Extensions** and **Manage extensions**.
+    tip: No puzzle piece? At the top right, press the three dots, then **Extensions** and **Manage extensions**. Using Edge? Its puzzle piece is in the same place, and you remove an extension the same way.
   - title: Remove what you don’t know
     kind: do
     away: browser

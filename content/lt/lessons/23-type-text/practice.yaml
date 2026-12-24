@@ -20,12 +20,12 @@ check:
         why: Klaviatūra – ne programėlė. Ji atsiranda, kai paspaudžiate laukelį.
       - text: Išjungiu ir vėl įjungiu telefoną.
         why: Nereikia. Užtenka vieną kartą paspausti laukelį.
-  - question: Telefone rašote „Ačiū, iki rytojaus“, bet nerandate raidės „ū“. Ką darote?
+  - question: Rašote „Ačiū, iki rytojaus“, bet nerandate raidės „ū“. Ką darote?
     answers:
-      - text: Palaikau pirštą ant „u“ ir pasirenku „ū“.
+      - text: Telefone palaikau pirštą ant „u“, kompiuteryje ieškau skaičių eilutėje.
         right: true
-        why: Lietuviškos raidės slepiasi po panašiomis raidėmis. Palaikykite pirštą ir pasirinkite.
+        why: Raidė „ū“ yra visada – telefone po „u“, lietuviškoje kompiuterio klaviatūroje skaičių eilutėje.
       - text: Rašau „u“, vis tiek supras.
-        why: Supras, bet galite parašyti teisingai. Palaikykite pirštą ant „u“.
+        why: Supras, bet galite parašyti teisingai. Raidė „ū“ jūsų klaviatūroje yra.
       - text: Ieškau kitos klaviatūros programėlės.
-        why: Nereikia. Raidė „ū“ yra po „u“, palaikykite ant jos pirštą.
+        why: Nereikia. Telefone „ū“ yra po „u“, kompiuteryje – skaičių eilutėje.
