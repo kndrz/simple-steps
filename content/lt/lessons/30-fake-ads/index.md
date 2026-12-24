@@ -21,6 +21,9 @@
 # - 2026-12-24 perrašyta („See, Do, Your own, Test“): 5 žingsniai (spot, read, do su „Try it“, read, read) → 3:
 #   read, do, read. 1 ir 3 žingsniai – read, ne spot: spot žingsniui reikia paveikslėlio (taisyklė kind), o
 #   paveikslėlis ir pavyzdys viename žingsnyje negali būti (taisyklė example).
+# - 2026-12-24, po peržiūros prieš sujungimą: savo reklamą mokinys aprašo DI savais žodžiais (vaizdo reklamos žodžių
+#   nukopijuoti dažnai neįmanoma); 2 žingsnio piešinys rodo įklijavimą telefone ir kompiuteryje greta
+#   (media/shared/chatgpt/paste-devices.svg); Lietuvos banko sąrašas – atskiras patarimo sakinys.
 # Reklama, žmonės ir sumos išgalvoti: jokių tikrų vardų ar įmonių. Netikras žinutes ir skambučius moko 4 pamoka.
 id: 30-fake-ads
 status: published
@@ -37,7 +40,7 @@ uses: [spot-scam]
 short:
   - Reklamoje žinomas žmogus žada didelį pelną be rizikos? Taip dirba sukčiai.
   - Vaizdo įrašas ir balsas nieko neįrodo. Juos gali sukurti DI.
-  - 'Abejojate? Žemiau paspauskite **Atidaryti chatgpt.com**, įklijuokite reklamos žodžius ir paklauskite: „Ar tai sukčiai?“'
+  - 'Abejojate? Žemiau paspauskite **Atidaryti chatgpt.com**, savais žodžiais aprašykite reklamą ir paklauskite: „Ar tai sukčiai?“'
   - Numerio nepalikite. Paskambino „konsultantas“? Padėkite ragelį.
   - Jau pervedėte pinigų? Tuoj pat skambinkite savo bankui.
 open: https://chatgpt.com
@@ -67,16 +70,19 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      DI paaiškins, kas šioje reklamoje įtartina. Matėte panašią reklamą patys? Vėliau įklijuokite jos žodžius vietoj pavyzdžio.
+      DI paaiškins, kas šioje reklamoje įtartina. Matėte panašią? Aprašykite ją DI savais žodžiais ir paklauskite: „Ar tai sukčiai?“
     there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
     prompt: |
       Mačiau šią reklamą. Ar tai sukčiai? Kas čia įtartina?
       Žinomas laidų vedėjas: „Įnešiau 250 €, po mėnesio atsiėmiau 4000 €.“ Jokios rizikos! Liko 9 vietos. Palikite numerį, konsultantas paskambins.
     image:
-      src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
-      marked: [Įklijuoti]
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Lietuvos bankas skelbia svetaines, kurios siūlo nelegalias finansines paslaugas: [lb.lt/illegalwww](https://www.lb.lt/illegalwww).'
+      src: media/shared/chatgpt/paste-devices.svg
+      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
+      marked: [Įklijuoti, Ctrl, V]
+    tip: |
+      Telefone palaikykite pirštą laukelyje: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).
+
+      Reklama veda į svetainę? Patikrinkite, ar jos nėra Lietuvos banko nelegalių svetainių sąraše: [lb.lt/illegalwww](https://www.lb.lt/illegalwww).
   - title: Kas būtų, jei paliktumėte numerį
     kind: read
     text: |

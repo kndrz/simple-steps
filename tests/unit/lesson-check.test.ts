@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   bareForeignNames,
+  caseQuestions,
   checkAcrossLanguages,
   checkLesson as checkLessonOf,
   externalHosts,
@@ -16,6 +17,8 @@ import {
   localeMetaProblems,
   META_WORDS,
   openWordsOf,
+  PATTERN,
+  patternStrictOf,
   placedControls,
   positionWordsOf,
   quoteProblem,
@@ -236,6 +239,10 @@ describe('lesson checks', () => {
     expect(found({ kind: 'do', ...picture('media/shared/marked.svg') })).toEqual([]);
     expect(found({ kind: 'do', ...picture('media/en/01-x/1.webp') })).toEqual([]);
     expect(found({ kind: 'do', image: undefined })).toEqual(['error kind step 1']);
+    // A screenshot of the step's own example, taken on this page: the example is where to act.
+    const got = { example: { got: { from: 'A shop', text: 'Buy' } } };
+    expect(found({ kind: 'do', image: undefined, away: 'none', ...got })).toEqual([]);
+    expect(found({ kind: 'do', image: undefined, ...got })).toEqual(['error kind step 1']);
     expect(found({ kind: 'do', ...picture('media/shared/plain.svg') })).toEqual(['error kind step 1 › image']);
     // "Nothing to press" is a drawing for a step to read, not for one that asks to act.
     expect(found({ kind: 'do', ...picture('media/shared/idea.svg') })).toEqual(['error kind step 1 › image']);
@@ -249,9 +256,13 @@ describe('lesson checks', () => {
     // read: an idea needs no mark; without any picture it is a hint, as before.
     expect(found({ kind: 'read', ...picture('media/shared/idea.svg') })).toEqual([]);
     expect(found({ kind: 'read', image: undefined })).toEqual(['warning step-media step 1']);
-    // Text, tip and warning count together on a step to read.
-    expect(found({ kind: 'read', text: 'Short one. '.repeat(51) })).toEqual(['warning readability step 1', 'warning kind step 1']);
-    expect(found({ kind: 'do', text: 'Short one. '.repeat(51) })).toEqual(['warning readability step 1']);
+    // Text, tip and warning count together on a step to read. (102 words are over the pattern's 40 too.)
+    expect(found({ kind: 'read', text: 'Short one. '.repeat(51) })).toEqual([
+      'warning readability step 1',
+      'warning kind step 1',
+      'warning pattern step 1',
+    ]);
+    expect(found({ kind: 'do', text: 'Short one. '.repeat(51) })).toEqual(['warning readability step 1', 'warning pattern step 1']);
   });
 
   it('text budget: the letters a step shows in sight (text and warning, not the folded tip), a hint until meta.textBudgetStrict', () => {
@@ -310,10 +321,11 @@ describe('lesson checks', () => {
     expect(hints('understand', 'read read read do', { explain })).toEqual([]);
     expect(hints('understand', 'read read read', { explain })).toEqual([]);
     expect(hints('app-tour', 'do do do do')).toEqual([]);
+    // The lesson pattern, See (read), Do and Your own (do): two do steps are enough for any recipe.
+    expect(hints('how-to', 'read do do')).toEqual([]);
+    expect(hints('how-to', 'read read do do')).toEqual([]);
+    expect(hints('app-tour', 'read do do')).toEqual([]);
     // Off the shape: hints, never errors.
-    expect(hints('how-to', 'read read do do')).toEqual([
-      'warning recipe: recipe: how-to: a how-to walks through a task: at least 3 do steps (it has 2)',
-    ]);
     expect(hints('how-to', 'read read read read do do do')).toEqual([
       'warning recipe: recipe: how-to: most steps of a how-to are do steps: 3 of 7 here (is it recipe understand or stay-safe?)',
     ]);
@@ -327,7 +339,6 @@ describe('lesson checks', () => {
     expect(hints('stay-safe', 'do spot spot')[0]).toContain('first shows the danger');
     expect(hints('understand', 'read do do', { explain })[0]).toContain('most steps of an understand lesson are read steps: 1 of 3');
     expect(hints('understand', 'read read read')[0]).toContain('add explain:');
-    expect(hints('app-tour', 'read do do')[0]).toContain('at least 3 do steps (it has 2)');
     // No do step at all: a hint, except for an idea-only lesson.
     expect(hints('stay-safe', 'read spot spot')).toEqual([
       'warning kind: no do step: nothing for the learner to try on their phone, computer or paper. Add one (they act on the advice once), or, for an idea only, set recipe: understand',
@@ -339,38 +350,13 @@ describe('lesson checks', () => {
     expect(() => lesson({ recipe: 'tutorial' })).toThrow(/recipe: one of how-to, stay-safe, understand, app-tour/);
   });
 
-  it('a lesson without a Try it whose step one could take is done in another app: a warning (lessons 10 and 12 had none)', () => {
-    const away = (n: number) => ({ title: `Step ${n}`, kind: 'do', text: 'Press **Copy**.', away: true });
-    const look = { title: 'Look', kind: 'read', text: 'This is it.' };
-    const lessonWith = (recipe: string, steps: Record<string, unknown>[]) =>
-      lesson({ recipe, steps: [...steps, ...lesson().steps.slice(1)] });
-    const warned = (l: Lesson, practice?: ReturnType<typeof practiceSchema.parse>) =>
-      checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '', practice }, ctx)
-        .filter((i) => i.rule === 'practice' && /another app/.test(i.message))
-        .map((i) => `${i.where}: ${i.message}`);
-    // A how-to whose first do step is in another app (lesson 10's shape), and a stay-safe one whose
-    // second step is (lesson 12's): each gets the warning on that step.
-    expect(warned(lessonWith('how-to', [away(1)]))).toEqual([
-      "step 1: step 1 is done in another app (away: true) and the lesson has no Try it: practise it first on a look-alike screen (browser, search, app-store, phone-home, settings or messages), or say in practice.yaml's first lines why none fits (docs/LESSONS.md#try-it-and-check-yourself)",
-    ]);
-    expect(warned(lessonWith('stay-safe', [look, away(2)]))[0]).toMatch(/^step 2: step 2 is done in another app/);
-    // A how-to practises its first do step only: a later one in another app is not its to practise.
-    expect(warned(lessonWith('how-to', [look, ...lesson().steps.slice(0, 1), away(3)]))).toEqual([]);
-    // A step with an Open key is done on that site; the other app is a side trip (lesson 11 step 1 on a phone).
-    expect(warned(lessonWith('how-to', [{ ...away(1), open: 'https://chatgpt.com', text: 'Press **Open chatgpt.com**.' }]))).toEqual([]);
-    // With a Try it, a draft, or a step done on paper (away: none): nothing.
-    const tryOn1 = practiceSchema.parse({
-      try: {
-        step: 1,
-        screen: 'browser',
-        words: { pages: [{ id: 'home', title: 'Home' }] },
-        tasks: [{ do: 'tap', target: 'address', ask: 'Press the address bar.', feedback: { right: 'Yes.', again: 'No.', hint: 'There.' } }],
-        done: { text: 'Now do it for real.' },
-      },
-    });
-    expect(warned(lessonWith('how-to', [away(1)]), tryOn1)).toEqual([]);
-    expect(warned(lesson({ draft: true, steps: [away(1), ...lesson().steps.slice(1)] }))).toEqual([]);
-    expect(warned(lessonWith('how-to', [{ ...away(1), away: 'none' }]))).toEqual([]);
+  it('a step in another app with no Try it before it: no hint, the lesson pattern does it for real after See', () => {
+    const away = { title: 'Step 1', kind: 'do', text: 'Press **Copy**.', away: true };
+    for (const recipe of ['how-to', 'stay-safe', 'app-tour']) {
+      const l = lesson({ recipe, steps: [away, ...lesson().steps.slice(1)] });
+      const said = checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '' }, ctx).filter((i) => /look-alike/.test(i.message));
+      expect(said, recipe).toEqual([]);
+    }
   });
 
   it('accepts web, mail, phone, lesson:, lesson:<id>/<step>, page:, tab: and placeholder links', () => {
@@ -698,7 +684,7 @@ describe('lesson checks', () => {
       checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({ steps: steps(kinds), recipe }), body: '', practice: practice(at) }, ctx)
         .filter((i) => i.rule === 'recipe')
         .map((i) => `${i.level} ${i.where}`);
-    // Look (read, spot), practise, real: fine, and no "at least 3 do steps" hint.
+    // Look (read, spot), practise, real: fine.
     expect(found('read spot read do do', 4)).toEqual([]);
     expect(found('do do do', 1)).toEqual([]);
     // The task done for real before the practice: an error on each such step.
@@ -1412,6 +1398,177 @@ describe('lesson checks', () => {
 });
 
 /**
+ * Rule `pattern` (PATTERN, docs/LESSONS.md#see-do-your-own-test): See it done, Do the same, Your own
+ * case, a short Test. Hints while the lessons are rewritten in batches; meta.patternStrict makes them errors.
+ */
+describe('rule pattern: See, Do, Your own, Test', () => {
+  const pattern = (l: Lesson, practice?: LessonInput['practice'], strict?: boolean) =>
+    checkLessonOf({ lang: 'en', folder: l.id, lesson: l, body: '', practice }, { ...ctx, patternStrict: () => strict ?? false })
+      .filter((i) => i.rule === 'pattern')
+      .map((i) => `${i.level} ${i.where}: ${i.message.replace(/ \(docs\/LESSONS\.md#see-do-your-own-test\)$/, '')}`);
+  const read = (file: string) => (existsSync(file) ? readFileSync(file, 'utf8') : undefined);
+  /** A lesson and its practice.yaml as they are in content/. */
+  const live = (lang: string, id: string) => {
+    const folder = join('content', lang, 'lessons', id);
+    const { front = '' } = splitFrontMatter(readFileSync(join(folder, 'index.md'), 'utf8')) ?? {};
+    const practice = read(join(folder, 'practice.yaml'));
+    return { lesson: lessonSchema.parse(parseYaml(front)), practice: practice ? practiceSchema.parse(parseYaml(practice)) : undefined };
+  };
+
+  // The lessons the docs tell an author to copy: if one drifts off the pattern, this says so.
+  it.each(
+    ['12-scam-check', '25-copy-paste', '05-first-ai-question'].flatMap((id) =>
+      ['lt', 'en'].filter((lang) => existsSync(join('content', lang))).map((lang) => [`${lang}/${id}`, lang, id]),
+    ), // a fork's copy may have dropped a language (the fork test has no Lithuanian)
+  )('the model lesson %s follows it: no hint, even with meta.patternStrict', (_, lang, id) => {
+    const { lesson: l, practice } = live(lang!, id!);
+    expect(pattern(l, practice, true)).toEqual([]);
+  });
+
+  it('an old-recipe lesson is off it in every way it can tell: hints, errors once meta.patternStrict is "true"', () => {
+    // Try it first on a look-alike browser, seven steps, one step answering every case, a long one,
+    // a task on the done page and four questions: the shape the batches rewrite.
+    const step = (title: string, text: string) => ({ title, kind: 'do', text, image: { src: 'media/shared/marked.svg', alt: title } });
+    const old = lesson({
+      practiceFirst: true,
+      steps: [
+        step('Practise first', 'Press the address bar, type the address, then press Enter.'),
+        ...['Open the browser', 'Find the address bar', 'Type the address'].map((t) => step(t, 'Press it.')),
+        step('Sign in', 'No code came? Press **Send again**. On a computer? Press the link instead. Signed in? Go on.'),
+        step('Choose a name', `${'Write a name you like and keep it short. '.repeat(5)}Then press **Next**.`),
+        step('Done', 'Press **Finish**.'),
+      ],
+    });
+    const practice = practiceSchema.parse({
+      try: {
+        step: 1,
+        screen: 'browser',
+        words: { pages: [{ id: 'home', title: 'Home' }] },
+        tasks: [{ do: 'tap', target: 'address', ask: 'Press the address bar.', feedback: { right: 'Yes.', again: 'No.', hint: 'There.' } }],
+        done: { text: 'Now do it for real.' },
+      },
+      check: [...quiz.check!, ...quiz.check!],
+      own: 'Sign in on another device.',
+    });
+    const hints = pattern(old, practice);
+    expect(hints).toEqual([
+      'warning lesson: 7 steps as a learner walks them: the pattern has 3 to 5, one action each. Cut what the learner can do without, or make it two lessons',
+      'warning step 5: 3 questions open cases of their own ("No code came?", "On a computer?", "Signed in?"): one action a step. Write the main path; the rare cases go in the tip, which Stuck? shows',
+      'warning step 6: 48 words of instruction (text and there:): the pattern keeps about 40 a step. Say the one action; the picture shows the rest, a side remark goes in the tip',
+      'warning lesson: practiceFirst: true opens the lesson with a Try it: the pattern opens with See, the whole thing done once with real words (example: or compare:)',
+      'warning practice › try: a Try it on the look-alike browser screen: in the pattern the learner does it for real, with the Do block (prompt:, open:, there:), or on the page itself (field:, proof:). Only the ask-ai practice stays',
+      'warning practice › own: own: puts a task on the done page: in the pattern, Your own case is a step of the lesson, before the Test, and the done page has none',
+      'warning practice › check: 4 questions: the Test has 2 or 3, each a new example to judge',
+    ]);
+    // The switch turns each into an error; a draft lists them as reminders all the same (forStatus).
+    expect(pattern(old, practice, true).map((h) => h.split(' ')[0])).toEqual(hints.map(() => 'error'));
+    const strict = checkLessonOf({ lang: 'en', folder: '01-x', lesson: old, body: '', practice }, { ...ctx, patternStrict: () => true });
+    expect(forStatus(strict, 'draft').filter((i) => i.rule === 'pattern' && i.level === 'error')).toEqual([]);
+  });
+
+  it('counts the steps a learner walks: a step written once per device counts once', () => {
+    const step = (only?: string[]) => ({
+      title: 'Do it',
+      kind: 'do',
+      text: 'Press it.',
+      image: { src: 'media/shared/marked.svg', alt: 'x' },
+      ...(only ? { only } : {}),
+    });
+    const phones = { platforms: ['android', 'iphone'] };
+    // Six entries, four on each phone (lesson 25's shape): in the pattern.
+    expect(
+      pattern(lesson({ ...phones, steps: [step(), step(), step(['android']), step(['iphone']), step(['android']), step(['iphone'])] })),
+    ).toEqual([]);
+    // Two steps on each phone, six on an iPhone: each walk says what is off.
+    expect(pattern(lesson({ ...phones, steps: [step(), step()] }))).toEqual([
+      'warning lesson: 2 steps: the pattern has 3 to 5: See it done once, Do the same, Your own case',
+    ]);
+    expect(
+      pattern(lesson({ ...phones, steps: [step(), step(['android']), step(), ...Array.from({ length: 4 }, () => step(['iphone']))] })),
+    ).toEqual([
+      'warning lesson: 6 steps on iphone as a learner walks them: the pattern has 3 to 5, one action each. Cut what the learner can do without, or make it two lessons',
+    ]);
+    // A lesson whose steps are not written yet (draft: true) has nothing to hold.
+    expect(pattern(lesson({ draft: true, steps: [] }), practiceSchema.parse({ own: 'Try it.' }))).toEqual([]);
+  });
+
+  it('about 40 words of instruction a step: its text and there:, not the example, the copy box, the tip or the warning', () => {
+    const words = (n: number) => Array.from({ length: n }, () => 'word').join(' ');
+    const at = (patch: Record<string, unknown>) => pattern(lesson({}, patch)).filter((h) => h.includes('words of instruction'));
+    const open = { open: { url: 'https://chatgpt.com', name: 'ChatGPT' }, text: `${words(28)} **Open chatgpt.com**.` }; // 30 words
+    expect(at({ ...open, there: words(10) })).toEqual([]);
+    expect(at({ ...open, there: words(11) })[0]).toMatch(/^warning step 1: 41 words of instruction/);
+    expect(at({ ...open, there: words(10), tip: words(60), warning: words(30), prompt: words(60) })).toEqual([]);
+  });
+
+  it('one action a step: two questions that open cases are a hint; one, or questions in bold, quotes or a list, are not', () => {
+    expect(caseQuestions('No message? Wait a minute. On a computer? Press the link.')).toEqual(['No message?', 'On a computer?']);
+    expect(caseQuestions('Did it appear? Done.')).toEqual(['Did it appear?']);
+    expect(caseQuestions('Ask: **What can I cook from potatoes and eggs?** Then press the arrow.')).toEqual([]);
+    expect(caseQuestions('Paste “Is it a scam?” and send it. Lithuanian: „Ar tai sukčiai?“')).toEqual([]);
+    expect(
+      caseQuestions('Something unclear? Ask on. For example:\n\n- What does this word mean?\n- What happens if I do nothing?'),
+    ).toEqual(['Something unclear?']);
+    expect(pattern(lesson({}, { text: 'No message? Wait. On a computer? Press **Photos**.' }))[0]).toMatch(
+      /^warning step 1: 2 questions open cases/,
+    );
+    expect(pattern(lesson({}, { text: 'Did it work? Press **Photos**.' }))).toEqual([]);
+  });
+
+  it('a Try it only on the ask-ai screen (the AI loop on a made-up ticket site), never practiceFirst, never own:', () => {
+    const askAi = practiceSchema.parse({
+      ...quiz,
+      try: {
+        step: 2,
+        screen: 'ask-ai',
+        words: {
+          site: 'Star Cinema',
+          address: 'cinema.example',
+          shot: 'Screenshot',
+          back: 'Back to the cinema',
+          chat: 'Chat with AI',
+          note: 'An example.',
+          pages: [{ id: 'films', title: 'On today', ask: 'What do I press?', answer: 'Press 18:30.' }],
+        },
+        tasks: [
+          {
+            do: 'tap',
+            target: 'shot',
+            show: 'films',
+            ask: 'Press “Screenshot”.',
+            feedback: { right: 'Yes.', again: 'At the top.', hint: 'The wide key.' },
+          },
+        ],
+        done: { text: 'Now do it for real.' },
+      },
+    });
+    expect(pattern(lesson(), askAi)).toEqual([]);
+    expect(pattern(lesson(), practiceSchema.parse({ ...quiz, own: 'Ask about a film near you.' }))).toEqual([
+      'warning practice › own: own: puts a task on the done page: in the pattern, Your own case is a step of the lesson, before the Test, and the done page has none',
+    ]);
+    expect(pattern(lesson({ practiceFirst: true }))[0]).toMatch(/^warning lesson: practiceFirst: true opens the lesson with a Try it/);
+    expect(PATTERN.screens).toEqual(['ask-ai']);
+  });
+
+  it('meta.patternStrict: "true" or "false", nothing else; English and Lithuanian keep it off while the batches run', () => {
+    expect(patternStrictOf({ patternStrict: 'true' })).toBe(true);
+    expect(patternStrictOf({ patternStrict: 'false' })).toBe(false);
+    expect(patternStrictOf({})).toBe(false);
+    const meta = {
+      quotes: '“”',
+      letters: 'abcdefghijklmnopqrstuvwxyz',
+      ...Object.fromEntries(Object.keys(META_WORDS).map((k) => [k, 'one, two'])),
+    };
+    expect(localeMetaProblems({ ...meta, patternStrict: 'false' })).toEqual([]);
+    expect(localeMetaProblems({ ...meta, patternStrict: 'yes' })).toEqual([
+      'meta.patternStrict is "yes": "true" (a lesson off See, Do, Your own, Test is an error) or "false" (hints)',
+    ]);
+    for (const lang of ['en', 'lt'].filter((l) => localeFiles[l])) // a fork may have dropped one
+      expect((localeFiles[lang]?.meta as Record<string, unknown> | undefined)?.patternStrict, lang).toBe('false');
+  });
+});
+
+/**
  * npm run devices-e2e adds the test lessons of tests/fixtures/ to a copy of the site and builds it,
  * and the build stops on any error of a published lesson (src/lib/content.ts). The same checks here,
  * so a stricter rule shows on these lessons in the unit tests, not at the end of the gate.
@@ -1439,6 +1596,7 @@ describe('the test lessons of npm run devices-e2e', () => {
     // list (touchWords, cookieWindows …) showed on these lessons only at the end of the gate.
     openWords: (lang) => openWordsOf(localeFiles[lang] as Parameters<typeof openWordsOf>[0]),
     textBudget: (lang) => textBudgetOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
+    patternStrict: (lang) => patternStrictOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
     hintWords: (lang) => hintWordsOf(localeFiles[lang]?.meta as Record<string, unknown> | undefined),
   };
 

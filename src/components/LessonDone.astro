@@ -38,6 +38,7 @@ import PageData from './PageData.astro';
 import { fill, lessonFacts, practiceFor, renderInline, skillNamesFor, type LocalizedLesson } from '../lib/content';
 import { makeT } from '../lib/i18n';
 import { deviceForNext, variantsOf } from '../lib/progress/devices';
+import { ticksOf } from '../lib/schema';
 import { localeHref } from '../lib/urls';
 
 interface Props {
@@ -87,7 +88,7 @@ const canNow = lesson.data.teaches.flatMap((id) => (skills[id] ? [skills[id]] : 
       </svg>
       <p class="lesson-name" lang={lesson.lang}>{fill(lesson.data.title, lesson.lang, lesson.source)}</p>
       <h1 data-done-title data-done={t('player.lessonDone')} data-end={t('player.lessonEnd')}>{t('player.lessonEnd')}</h1>
-      {stoneSteps !== undefined && <Stones total={stoneSteps.length} steps={stoneSteps} />}
+      {stoneSteps !== undefined && <Stones total={stoneSteps.length} steps={stoneSteps} ticks={ticksOf(lesson.data)} />}
       {/* Not finished yet (src/lib/progress/state.ts): how many tasks are done, and the way back to the first one skipped. */}
       <div class="done-left" data-done-left hidden>
         <p class="done-count" data-done-count data-text={t('progress.ticked', { n: '{n}', total: '{total}' })}></p>

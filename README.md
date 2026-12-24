@@ -60,12 +60,12 @@ repository on every merge ([English version](https://irasmoku.lt/en/)). It is in
 and hidden from search engines. *Simple Steps* is the project; every country site picks its own
 name.
 
-Today: 34 lessons written in Lithuanian and English, from "how this site works", typing, taking a
+Today: 36 lessons written in Lithuanian and English, from "how this site works", typing, taking a
 photo, a screenshot, copying text, bigger words, Wi-Fi and a backup of your photos on your phone to your first email address, passwords, scams,
 fake ads with a known face, logging in to your bank with the app on your phone, finding a recipe,
-buying a cinema ticket, using AI for work, choosing an AI app and showing AI the screen you are
+buying a cinema ticket, checking an online shop before you buy, finding your way with the maps app, using AI for work, choosing an AI app and showing AI the screen you are
 stuck on.
-33 lessons are on the site, 34 where saving progress is switched on: lesson 2, saving your progress
+35 lessons are on the site, 36 where saving progress is switched on: lesson 2, saving your progress
 with an email code, appears only there (`features.emailCodeLogin` in `site.config.yaml`).
 
 ## Contribute (no code needed)
@@ -144,7 +144,7 @@ Codespaces use. Green here means green there. The first run builds the image. A 
 
 | Command | What it does |
 |---|---|
-| `npm run new-lesson -- --lang en --slug send-a-photo` | a new lesson as a draft, from a recipe ([LESSONS.md](docs/LESSONS.md)) |
+| `npm run new-lesson -- --lang en --slug send-a-photo` | a new lesson as a draft: See, Do, Your own, Test ([LESSONS.md](docs/LESSONS.md)) |
 | `npm run lessons:check` | the lesson rules: step kinds, pictures, links, levels, topics, devices, country facts, quotation marks |
 | `npm run i18n:status` | per language: what is missing, a draft or outdated (`--strict`: fails on a published translation without its source, a stamp that names no version of it, or an outdated one in the template language, English) |
 | `npm run capture -- --lang en --lesson <id>` | step pictures from the real pages ([CAPTURE.md](docs/CAPTURE.md)) |

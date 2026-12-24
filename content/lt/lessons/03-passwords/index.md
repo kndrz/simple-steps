@@ -69,12 +69,12 @@ steps:
     kind: do
     open: {url: https://myaccount.google.com/signinoptions/password, name: Google}
     text: |
-      Šis mygtukas – „Gmail“ paskyrai. Bankui sugalvokite kitą slaptažodį.
-    there: Ten prisijunkite, du kartus įrašykite naują slaptažodį ir spauskite **Keisti slaptažodį**.
+      Mygtukas žemiau atveria „Gmail“ slaptažodžio keitimą. Jei jūsų el. paštas kitas, slaptažodį pakeiskite jo nustatymuose.
+    there: Ten prisijunkite, du kartus įrašykite sugalvotą slaptažodį ir spauskite **Keisti slaptažodį**.
     image:
       src: media/shared/safety/password-page.svg
       alt: 'Kompiuteris ir telefonas, juose myaccount.google.com slaptažodžio puslapis: du laukeliai naujam slaptažodžiui, po jais abiejuose apibrėžtas mygtukas.'
       marked: [Keisti slaptažodį]
-    tip: Kitas el. paštas? Slaptažodį pakeiskite jo nustatymuose, skyriuje apie saugą. Banko slaptažodį ar kodą kas nors žino? Skambinkite bankui.
+    tip: Prisijungiate dar senu slaptažodžiu. Kito el. pašto nustatymuose slaptažodis būna skyriuje apie saugą. Banko slaptažodį ar kodą kas nors žino? Skambinkite bankui.
 ---
 Po šios pamokos turėsite stiprų el. pašto slaptažodį ir žinosite, kur jį laikyti.

@@ -4,7 +4,7 @@
  *   SYNC_SHOTS=docs/screenshots npm run sync-e2e -- tests/e2e-sync/shots.spec.ts
  */
 import { devices, expect, test, type Browser, type Page } from '@playwright/test';
-import { codeFor, newEmail, t, tickFirstTask } from './helpers';
+import { codeFor, config, newEmail, t, tickFirstTask } from './helpers';
 
 const out = process.env.SYNC_SHOTS;
 test.skip(!out, 'screenshots only on request (SYNC_SHOTS=<dir>)');
@@ -43,7 +43,7 @@ async function run(browser: Browser, device: keyof typeof variants) {
   await shoot(page, 'save-done', device);
   await page.goto(`save/`);
   await page.getByRole('button', { name: t('save.deleteAccount') }).click();
-  await expect(page.getByText(t('save.deleteAsk'))).toBeVisible();
+  await expect(page.getByText(t('save.deleteAsk', { months: config.legal.inactiveAccountMonths }))).toBeVisible();
   await shoot(page, 'save-account', device);
 
   await page.goto(`card/`);

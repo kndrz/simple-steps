@@ -48,9 +48,9 @@ steps:
   - title: Skrituliukai rodo, kur esate
     kind: read
     text: |
-      Viršuje esantys skrituliukai – tai pamokos žingsniai. Geltonas – žingsnis, kuriame esate. Žali – jau praeiti.
+      Viršuje esantys skrituliukai – tai pamokos žingsniai. Geltonas – žingsnis, kuriame esate. Žali – jau baigti. Pilkas – žingsnis, kurį praleidote.
 
-      Žingsnį atlikote? Spauskite **Toliau**. Taip svetainė jį pažymi.
+      Žingsnyje reikia ką nors padaryti? Padarę spauskite **Toliau** – skrituliukas taps žalias.
   - title: Padidinkite paveikslėlį
     kind: do
     text: |
@@ -161,6 +161,6 @@ steps:
     image:
       src: media/shared/how-to-use/new-tab-computer.svg
       alt: 'Du naršyklės langai. 1: svetainė naujame skirtuke, apibrėžtas pamokos skirtukas šalia jo. Rodyklė veda į antrą langą: vėl matoma pamoka. 2: apibrėžtas svetainės skirtukas šalia jos.'
-    tip: Tokį mygtuką rasite daugelyje pamokų. Užduotį darote kitoje programoje, ne naršyklėje? Paspauskite naršyklės ženkliuką ekrano apačioje („Mac“ kompiuteryje – juostoje „Dock“).
+    tip: Tokį mygtuką rasite daugelyje pamokų. Užduotį darote kitoje programoje, ne naršyklėje? Paspauskite naršyklės ženkliuką ekrano apačioje.
 ---
 Ši pamoka trumpa. Visos kitos pamokos veikia taip pat.

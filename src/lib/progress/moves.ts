@@ -29,7 +29,7 @@
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
  * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps; the
  * `copied` rows' 1766600000_twin_ticks (it adds the copied tick rows); lesson 28's row (both at once)
- * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; batch 3's 1766800300_rework_batch3; batch 4's 1766800400_rework_batch4; batch 5's 1766800500_rework_batch5; batch 6a's 1766800600_rework_batch6a.
+ * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; lesson 28's rework 1766800800_rework_28; lesson 21's walk row 1766801100_walk_21; batch 3's 1766800300_rework_batch3; batch 4's 1766800400_rework_batch4; batch 5's 1766800500_rework_batch5; batch 6a's 1766800600_rework_batch6a.
  *
  * Pure: no storage, no clock.
  */
@@ -123,6 +123,10 @@ export const STEP_MOVES: readonly StepMove[] = [
   { id: '2026-12-rework-06', lesson: '06-letter-photo', removed: [1, 2, 3, 4, 5], inserted: [1, 2, 3] },
   { id: '2026-12-rework-08', lesson: '08-part-photo', removed: [1, 2, 3, 4, 5], inserted: [1, 2] },
   { id: '2026-12-rework-11', lesson: '11-explain-document', removed: [1, 2, 3, 4, 5, 6, 7], inserted: [1, 2, 3] },
+  // Lesson 28 (2026-12-24) rewritten whole: see, take the screenshot, show it to AI (a phone's and a
+  // computer's own version), your own screen (the same).
+  { id: '2026-12-rework-28', lesson: '28-ask-ai-screen', removed: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], inserted: [1, 2, 3, 4, 5, 6] },
+  { id: '2026-12-walk-21', lesson: '21-ai-in-browser', removed: [9], inserted: [9] },
   // Batch 3 (2026-12-24): lessons 07, 13, 09 and 10 rewritten whole.
   { id: '2026-12-rework-07', lesson: '07-family-message', removed: [1, 2, 3, 4, 5], inserted: [1, 2, 3, 4] },
   { id: '2026-12-rework-13', lesson: '13-what-is-ai', removed: [1, 2, 3, 4, 5, 6, 7, 8, 9], inserted: [1, 2, 3] },

@@ -1,8 +1,8 @@
 ---
 id: 04-scams
 status: published
-translatedFrom: {lang: lt, source: "b534c4f65e3f", practice: "af08bc9f1382"}
-countryChecked: [step 4 tip]
+translatedFrom: {lang: lt, source: "f59f7ac36241", practice: "af08bc9f1382"}
+countryChecked: [short 5, step 4 tip]
 order: 4
 group: safe
 reviewed: 2026-12-24
@@ -21,6 +21,12 @@ teaches: [spot-scam]
 #   police, campaign of 2025-12-15, https://www.lb.lt/lt/naujienos/pradedama-kampanija-padek-rageli-raginama-nesuteikti-sukciams-progos
 # - Phone app words (read 2026-12-19 and 2026-12-22): iPhone keypad "Add Number", then "Create New Contact" (iOS
 #   CallsDialer ADD_NUMBER, ADD_TO_NEW); Android (AOSP Dialer, Google Phone) "Create new contact".
+# - The key that saves the new contact (read 2026-12-24): iPhone "Done" (Apple's iPhone User Guide, "Create a
+#   contact": https://support.apple.com/guide/iphone/iph3e0ca2db/ios); Android "Save" (Google Contacts help, "When
+#   you're done, tap Save": https://support.google.com/contacts/answer/1069522?co=GENIE.Platform%3DAndroid).
+# - 2026-12-24, after the pre-merge walk: step 4 names both phones' keys in its text, ends with the save key, and says
+#   to call the police too; where to report stays in the tip, and short line 5 names the police (in the source
+#   language with its number: a country place).
 # - 2026-12-24, rewritten (See, Do, Your own, Test): 8 steps (read, spot, spot, do, spot, spot, spot, read; a Try it
 #   on step 4), now 4: read, read, read, do. The three examples are words in the page: a message with its three
 #   signs marked, a call, a message from a "child". Steps 1 to 3 are read, not spot: a spot step needs a picture
@@ -28,14 +34,15 @@ teaches: [spot-scam]
 # Every message, sender and address is made up (….example). The drawing of step 4 has no words
 # (public/media/shared/safety/).
 # Translating: the tip of step 4 holds facts of one country (country: below): where to report a scam. Write the
-#   police number and website and the office for fake messages of your country, and list the sources here. The
-#   amounts in step 3 and in the questions are made up: add your currency.
+#   police number and website and the office for fake messages of your country, and list the sources here. Short
+#   line 5 may give the police number too (country: below). The amounts in step 3 and in the questions are made up:
+#   add your currency.
 short:
   - It hurries you, asks for your details or a code, sends a link? Those are the signs of a scam.
   - A call “from the bank” asks for a code? End the call. A real bank never asks for codes.
   - Your “child” writes from a new number and asks for money? Call them on the old number.
   - Take your bank's number from your card and save it in your phone.
-  - Already pressed a link or paid? Call your bank right away.
+  - Already pressed a link or paid? Call your bank right away, then the police.
 explain:
   image: media/shared/explain/stranger-at-door.svg
   alt: A person stands in their open doorway and holds a key. Outside, a stranger in a cap has brought a parcel and reaches out for the key. A red cross is between them.
@@ -46,6 +53,7 @@ explain:
     - Keep your key. Shut the door, then call the company yourself.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
+  short 5: 'calling the police: a country''s version adds their number'
   step 4 tip: 'where to report a scam: the police number and website, the office for fake messages and websites'
 steps:
   - title: Look at this message
@@ -79,15 +87,14 @@ steps:
     kind: do
     away: true
     text: |
-      Turn your bank card over. In the Phone app, type the number, press the new contact button (1) and save it as “My bank”.
+      In the Phone app, dial the number from your bank card. Press **Create new contact** (1) (iPhone: **Add Number**, then **Create New Contact**). Type the name “My bank” and press **Save** (iPhone: **Done**).
 
-      Already pressed a link or paid? Call this number right away.
+      Already pressed a link or paid? Call your bank and the police right away.
     image:
       src: media/shared/safety/save-number.svg
       alt: The back of a bank card with the bank's phone number circled. An arrow points to a phone with this number typed in. Under it, the new contact button (a person with a plus) is circled, marked 1.
-    tip: |
-      On an Android phone this button says **Create new contact**. On an iPhone: **Add Number**, then **Create New Contact**.
-
-      Report a scam to the police by phone or on the police website. Many countries also have an office that takes reports about fake messages and websites.
+      marked: [Create new contact]
+      unmarked: {Add Number: device, Save: later, Done: later}
+    tip: Report a scam to the police by phone or on the police website. Many countries also have an office that takes reports about fake messages and websites.
 ---
 Anybody can be tricked. This lesson shows three common scams and what to do then.

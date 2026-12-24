@@ -1,12 +1,13 @@
 /** Small DOM helpers for the progress, save, card and restore pages. */
+import { formatMessage } from '../strings';
 
 export function pageData<T>(id: string): T {
   return JSON.parse(document.getElementById(id)?.textContent || '{}') as T;
 }
 
-/** "{n} of {total}" → "2 of 5" */
-export function fmt(text: string, vars: Record<string, string | number> = {}): string {
-  return text.replace(/\{(\w+)\}/g, (whole, name: string) => (name in vars ? String(vars[name]) : whole));
+/** "{n} of {total}" → "2 of 5", and plural forms in the page's language (src/lib/strings.ts › formatMessage). */
+export function fmt(text: string, vars: Record<string, string | number> = {}, lang = document.documentElement.lang || 'en'): string {
+  return formatMessage(lang, text, vars);
 }
 
 /**

@@ -35,7 +35,7 @@ minutes: 5
 recipe: app-tour
 level: confident
 ai-stage: ask
-teaches: [ai-account, ai-voice, ai-privacy-settings]
+teaches: [ai-account]
 uses: [email-address]
 reviewed: 2026-12-24
 short:
@@ -71,25 +71,25 @@ steps:
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      Mygtukai angliški. Rašyti galite lietuviškai.
-    there: Ten spauskite **Continue with Google**, įrašykite numerį ir SMS kodą, tada **Verify code**.
+      Mygtukai angliški: tęsti su „Google“ (**Continue with Google**). Kodui gauti reikės mobiliojo telefono.
+    there: Ten spauskite **Continue with Google**, pasirinkite paskyrą, įrašykite numerį ir SMS kodą.
     image:
       src: media/shared/claude/sign-in.svg
       alt: Naršyklės langas, adreso eilutėje claude.ai. „Claude“ prisijungimo puslapyje apibrėžtas viršutinis mygtukas – „Google“ paskyrai. Po juo laukelis el. pašto adresui ir tamsus mygtukas.
       marked: [Continue with Google]
-    tip: '„Android“ telefone virš formos yra kortelė „Get the app“: jos nespauskite. Telefono numerio vėliau pakeisti negalima. Kodą skaitykite pranešime, žinutės neatidarę. Be „Google“: įrašykite el. paštą ir spauskite **Continue with email**.'
+    tip: 'Įrašę kodą, spauskite patvirtinti kodą (**Verify code**). „Android“ telefone virš formos yra kortelė „Get the app“: jos nespauskite. Telefono numerio vėliau pakeisti negalima. Kodą skaitykite pranešime, žinutės neatidarę. Be „Google“: įrašykite el. paštą ir spauskite **Continue with email**.'
   - title: Paklauskite patys
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      Paprašykite išversti.
-    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+      Paprašykite išversti. Jei laiškas prašo spausti nuorodą ar mokėti, pirma patikrinkite siuntą vežėjo svetainėje.
+    there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
     prompt: 'Išversk ir paaiškink paprastai: „Your parcel is held at customs. Please provide an invoice within 5 days.“'
     image:
       src: media/shared/claude/send.svg
       alt: „Claude“ puslapis, teksto laukelyje parašytas klausimas. Laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su rodykle.
       marked: [rodyklę]
-    tip: 'Įklijuoti kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Laiškas prašo spausti nuorodą ar mokėti? Pirma patikrinkite, ar jis tikrai iš vežėjo. Turite tikrą angliškai parašytą laišką? Įklijuokite jį vietoj šio.'
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Turite tikrą angliškai parašytą laišką? Įklijuokite jį vietoj šio.'
 ---
 Viskas, kas čia aprašyta, nemokama. „Anthropic“ turi ir mokamų planų – jų nereikia.
 

@@ -19,13 +19,16 @@
 # - 2026-12-24, rewritten (See, Do, Your own, Test): 5 steps (spot, read, do with a Try it, read, read), now 3: read,
 #   do, read. Steps 1 and 3 are read, not spot: a spot step needs a picture (rule kind), and a picture and an
 #   example cannot share a step (rule example).
+# - 2026-12-24, after the pre-merge walk: the learner describes an ad of their own to AI in their own words (the words
+#   of a video ad often cannot be copied); step 2 draws pasting on a phone and on a computer side by side
+#   (media/shared/chatgpt/paste-devices.svg); the supervisor's list has a sentence of its own in the tip.
 # The ad, the people and the amounts are made up: no real name and no company. Fake messages and calls are lesson 4.
 # Translating: the tip of step 2 is the place for your country (country: below). Name your national financial
 # supervisor and link to its list of warnings; check both on its own website. The amounts are made up: add your
 # currency.
 id: 30-fake-ads
 status: published
-translatedFrom: {lang: lt, source: "6592eb41aab1", practice: "f3df5ce91344"}
+translatedFrom: {lang: lt, source: "7c5bef27c12a", practice: "0010e028a712"}
 countryChecked: [step 2 tip]
 order: 30
 group: safe
@@ -40,7 +43,7 @@ uses: [spot-scam]
 short:
   - An ad in which a well-known person promises a big profit with no risk? That is how scammers work.
   - A video or a voice proves nothing. AI can make them.
-  - 'Not sure? Press **Open chatgpt.com** below, paste the words of the ad and ask: “Is this a scam?”'
+  - 'Not sure? Press **Open chatgpt.com** below, describe the ad in your own words and ask: “Is this a scam?”'
   - Leave no number. A “consultant” calls you? End the call.
   - Already sent money? Call your bank at once.
 open: https://chatgpt.com
@@ -70,16 +73,19 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      AI explains what looks suspicious in this ad. Seen a similar ad yourself? Later, paste its words in place of the example.
+      AI explains what looks suspicious in this ad. Seen a similar one? Describe it to AI in your own words and ask: “Is this a scam?”
     there: There, paste the text into the box, then press the arrow.
     prompt: |
       I saw this ad. Is it a scam? What looks suspicious here?
       A well-known TV host: “I put in 250 and took out 4,000 a month later.” No risk at all! 9 places left. Leave your number, a consultant will call you.
     image:
-      src: media/shared/chatgpt/phone-paste.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
-      marked: [Paste]
-    tip: "Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). Your country's financial supervisor publishes a list of warnings about companies that offer investments without a licence."
+      src: media/shared/chatgpt/paste-devices.svg
+      alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
+      marked: [Paste, Ctrl, V]
+    tip: |
+      On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V).
+
+      The ad leads to a website? Check whether it is on your country's financial supervisor's list of warnings about companies that offer investments without a licence.
   - title: What if you left your number
     kind: read
     text: |
