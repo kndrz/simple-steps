@@ -1,152 +1,22 @@
-# „Išbandykite čia“ 18-ajai pamokai (docs/LESSONS.md, "Try it"): 6 žingsnis, DI mokymo jungiklis.
-# Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:). Ekrano užrašai angliški,
-# kaip 6 žingsnyje (Settings, Privacy, Help improve our AI models): jūsų kalba juos rašykite taip, kaip
-# juos vadina jūsų pamoka. Jūsų vardas ir pokalbių pavadinimai – jūsų kalba. Kitos eilutės panašios į
-# tikras, bet tikslių jų užrašų niekas nepatikrino.
-try:
-  step: 6
-  screen: settings
-  words:
-    pages:
-      - id: menu
-        title: Menu
-        rows:
-          - id: new-chat
-            name: New chat
-            icon: message-circle
-          - id: chats
-            name: Chats
-            icon: search
-          - id: chat-potatoes
-            name: Ką pagaminti iš bulvių?
-          - id: chat-plant
-            name: Koks čia augalas?
-          - id: name
-            name: Jūsų vardas
-            icon: user
-      - id: profile
-        title: Jūsų vardas
-        rows:
-          - id: settings
-            name: Settings
-            icon: settings
-          - id: language
-            name: Language
-            icon: languages
-          - id: help
-            name: Get help
-            icon: book-open
-          - id: log-out
-            name: Log out
-            icon: log-out
-      - id: settings-page
-        title: Settings
-        rows:
-          - id: profile-row
-            name: Profile
-            icon: user
-          - id: account
-            name: Account
-            icon: lock
-          - id: privacy
-            name: Privacy
-            icon: shield
-          - id: capabilities
-            name: Capabilities
-            icon: sparkles
-      - id: privacy-page
-        title: Privacy
-        rows:
-          - id: improve
-            name: Help improve our AI models
-            switch: true
-          - id: location
-            name: Location metadata
-            switch: true
-          - id: export
-            name: Export data
-          - id: shared
-            name: Shared chats
-  tasks:
-    - do: tap
-      target: name
-      show: menu
-      ask: Paspauskite savo vardą.
-      wrong:
-        new-chat: Taip pradedamas naujas pokalbis. Nustatymai – po jūsų vardu, paskutinėje eilutėje.
-      feedback:
-        right: Atsidaro mažas meniu.
-        again: Jūsų vardas – paskutinė meniu eilutė, su žmogaus ženklu.
-        hint: Paspauskite paskutinę eilutę, **Jūsų vardas**.
-    - do: tap
-      target: settings
-      show: profile
-      ask: Paspauskite nustatymus (**Settings**).
-      wrong:
-        language: Čia keičiama programėlės kalba. Ieškokite eilutės su krumpliaračiu, **Settings**.
-      feedback:
-        right: Atsidaro nustatymai.
-        again: Ieškokite eilutės su krumpliaračiu, **Settings**.
-        hint: Tai pirmoji eilutė, su krumpliaračiu.
-    - do: tap
-      target: privacy
-      show: settings-page
-      ask: Paspauskite privatumą (**Privacy**).
-      wrong:
-        account: Čia – jūsų paskyra ir prisijungimas. Mokymo jungiklis – skiltyje su skydu, **Privacy**.
-      feedback:
-        right: Atsidaro privatumo nustatymai. Pirmoji eilutė – jungiklis.
-        again: Ieškokite eilutės su skydo ženklu, **Privacy**.
-        hint: Tai trečioji eilutė, su skydu.
-    - do: tap
-      target: improve
-      show: privacy-page
-      ask: Išjunkite DI mokymo jungiklį (**Help improve our AI models**).
-      wrong:
-        location: Šis jungiklis – apie tai, kur esate, ne apie mokymą. Ieškokite **Help improve our AI models**.
-      feedback:
-        right: Jungiklis išjungtas. Pokalbiai lieka, bet DI iš jų nebesimoko.
-        again: Mokymą išjungia jungiklis pirmojoje eilutėje.
-        hint: Paspauskite pirmąją eilutę, **Help improve our AI models**.
-  done:
-    text: 'Pratime mokymas išjungtas. Dabar tikrai, „Claude“ skirtuke: paspauskite savo vardą, nustatymus (**Settings**), privatumą (**Privacy**). Tada išjunkite **Help improve our AI models**.'
-
-# „Pasitikrinkite“ (docs/LESSONS.md, "Try it and Check yourself"): apie mintis, ne apie tikslius užrašus,
-# kurių prisijungus niekas nepatikrino. Verčiant: atsakymų tvarka, right: ir paveikslėliai lieka.
+# „Pasitikrinkite“ 18-ajai pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda
+# naują atvejį. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys iškart klausia tikro „Claude“.
 check:
-  - question: Registruojantis „Claude“ prašo mobiliojo telefono numerio. Kieno numerį įrašote?
-    image:
-      src: media/shared/claude/sign-up.svg
-      alt: „Claude“ prisijungimo puslapis. 1 žymi laukelį el. pašto adresui, 2 – tamsų mygtuką po juo. Mygtukas „Google“ paskyrai virš jų nepažymėtas.
+  - question: Mygtukas angliškas ir neaiškus. Ką darote?
+    answers:
+      - text: Lietuviškai paklausiu DI, ką jis reiškia.
+        right: true
+        why: DI išvers ir paaiškins. Mokėti anglų kalbos nereikia.
+      - text: Spaudžiu ir žiūriu, kas bus.
+        why: Galite ką nors netyčia įjungti ar užsisakyti. Pirma paklauskite DI.
+      - text: Uždarau, reikia mokėti angliškai.
+        why: Nereikia. DI išvers kiekvieną mygtuką.
+  - question: „Claude“ prašo telefono numerio kodui. Kieno numerį rašote?
     answers:
       - text: Savo.
         right: true
-        why: Į jį ateis SMS kodas. Vėliau numerio pakeisti negalima.
-      - text: Šeimos nario.
-        why: Numeris lieka su jūsų paskyra visam laikui. Įrašykite savo.
-      - text: Bet kokį. Tai tik forma.
-        why: Į tą numerį ateis kodas, o be jo registracijos nebaigsite.
-  - question: Kalbate su „Claude“ apibrėžtu mygtuku, bet jis jus vis girdi klaidingai. Ką darote?
-    image:
-      src: media/shared/claude/voice.svg
-      alt: „Claude“ puslapis. Teksto laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su garso bangomis.
-    answers:
-      - text: Klausimą parašau.
-        right: true
-        why: Lietuviškai balsu „Claude“ dar nekalba. Raštu jus supranta gerai.
-      - text: Pakartoju garsiau.
-        why: Garsiau kalbėti nepadeda. Geriau parašykite.
-      - text: 'Uždarau „Claude“: jis manęs nesupranta.'
-        why: Raštu jis jus supranta gerai. Parašykite klausimą.
-  - question: Norite „Claude“ paklausti asmeniško dalyko apie pinigus. Pokalbis neturi likti jūsų sąraše. Ką renkatės?
-    image:
-      src: media/shared/claude/send.svg
-      alt: „Claude“ puslapis, teksto laukelyje parašytas klausimas. Laukelio apatiniame dešiniajame kampe apibrėžtas mygtukas su rodykle.
-    answers:
-      - text: Inkognito pokalbį.
-        right: true
-        why: Jis neišsaugomas jūsų sąraše ir nenaudojamas DI mokyti. „Anthropic“ jį vis tiek laiko 30 dienų.
-      - text: Įprastą pokalbį su išjungtu DI mokymu.
-        why: Toks pokalbis vis tiek liktų sąraše. Inkognito pokalbis – ne.
-      - text: „Claude“ be prisijungimo.
-        why: „Claude“ veikia tik su paskyra. Rinkitės inkognito pokalbį.
+        why: Kodas ateis į jūsų telefoną, o numerio vėliau pakeisti negalima.
+      - text: Vaiko.
+        why: Kodas ateis vaikui, o paskyra liks susieta su jo numeriu. Rašykite savo.
+      - text: Bet kokį.
+        why: Kodas ateis į tą telefoną. Be jo paskyros nesukursite.
