@@ -24,7 +24,7 @@ check:
     answers:
       - text: Parašyk pasiūlymą vonios remontui.
         why: DI nežino jūsų kainos ir terminų, todėl juos sugalvos.
-      - text: 'Iš šių užrašų parašyk pasiūlymą: vonios plytelės, 12 m², 960 €, 4 dienos. Nieko nepridėk.'
+      - text: 'Iš šių užrašų parašyk pasiūlymą: vonios plytelės, 12 kv. m, darbas 960 €, 4 dienos. Nieko nepridėk.'
         right: true
         why: Kaina ir terminas – jūsų. DI tik gražiai juos surašo.
       - text: Parašyk gražų ir ilgą pasiūlymą.
