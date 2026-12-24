@@ -430,3 +430,18 @@ describe('keepShortHyphens', () => {
     expect(keepShortHyphens('[help](ab-cd)')).toBe('[help](ab-cd)');
   });
 });
+
+describe('keepWordsWhole (plain strings: titles, alt text)', () => {
+  it('keeps names in quotes and addresses whole at their hyphen, nothing else', async () => {
+    const { keepWordsWhole } = await import('../../src/lib/hyphens');
+    expect(keepWordsWhole('Prisijunkite prie banko su „Smart-ID“')).toBe('Prisijunkite prie banko su „Smart-\u2060ID“');
+    expect(keepWordsWhole('Sign in with "Smart-ID"')).toBe('Sign in with "Smart-\u2060ID"');
+    expect(keepWordsWhole('duomenis: mokesciai-lt.example“')).toBe('duomenis: mokesciai-\u2060lt.example“');
+    expect(keepWordsWhole('Wi-Fi')).toBe('Wi-\u2060Fi');
+    expect(keepWordsWhole('https://a-b.example/x-y')).toBe('https://a-b.example/x-y');
+    expect(keepWordsWhole('me@a-b.example')).toBe('me@a-b.example');
+    expect(keepWordsWhole('shop.example/sign-up')).toBe('shop.example/sign-up');
+    expect(keepWordsWhole('well-known words, a twenty-letter-long-name')).toBe('well-known words, a twenty-letter-long-name');
+    expect(keepWordsWhole('„Wi-Fi“')).toBe('„Wi-\u2060Fi“');
+  });
+});

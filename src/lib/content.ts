@@ -7,7 +7,7 @@
  * its short version (not its steps) in production; so does a lesson marked `unverified:` on a
  * site that does not allow it (shownAs in lesson-versions.ts).
  */
-import { keepShortHyphens } from './hyphens';
+import { keepShortHyphens, keepWordsWhole } from './hyphens';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { getCollection } from 'astro:content';
@@ -216,7 +216,7 @@ export async function levelsFor(lang: string): Promise<LocalizedLevels> {
 
 /** The words of a level or AI stage ("„Wi-Fi“" in a summary) keep short hyphens whole; the id stays as written. */
 function joinShortHyphens<T extends { id: string }>(entry: T): T {
-  const words = (v: unknown): unknown => (typeof v === 'string' ? keepShortHyphens(v) : Array.isArray(v) ? v.map(words) : v);
+  const words = (v: unknown): unknown => (typeof v === 'string' ? keepWordsWhole(v) : Array.isArray(v) ? v.map(words) : v);
   return Object.fromEntries(Object.entries(entry).map(([k, v]) => [k, k === 'id' ? v : words(v)])) as T;
 }
 
@@ -579,5 +579,5 @@ export function renderInline(text: string, lang: string, source: string): string
 
 /** Fill placeholders in a plain string (titles, alt text). */
 export function fill(text: string, lang: string, source: string): string {
-  return keepShortHyphens(renderTemplate(text, templateContext(lang), source));
+  return keepWordsWhole(renderTemplate(text, templateContext(lang), source));
 }
