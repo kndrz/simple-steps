@@ -16,6 +16,10 @@
 #   https://support.apple.com/108782: Settings, your name, iCloud, Photos, Sync this [device]).
 #   „When you delete photos and videos on one device, they're deleted everywhere“; „Recently Deleted“ – 30 dienų
 #   (https://support.apple.com/108782).
+# - Kur ištrintos: „Android“ – „Apačioje palieskite Kolekcijos“, „Šiukšliadėžė“, „Atkurti“; „Šiukšliadėžėje esančios
+#   nuotraukos … ištrinami po 30 dienų“ (https://support.google.com/photos/answer/9343482?hl=lt, skaityta 2026-12-24).
+#   „iPhone“ – „Kolekcijos“, „Papildomi aplankai“, „Neseniai ištrinta“, „Atkurti“; laikoma 30 dienų
+#   (https://support.apple.com/lt-lt/guide/iphone/iphb4defbde9/ios, skaityta 2026-12-24).
 # - Laisvos vietos kiekis ir mokami planai pamokoje sąmoningai neminimi.
 # - Programėlės „Google“ nuotraukos pavadinimas telefono ekrane lietuviškai – „Nuotraukos“ (piktograma – spalvotas
 #   malūnėlis), todėl pamoka ją taip ir vadina.
@@ -109,6 +113,6 @@ steps:
       unmarked: {Nuotraukos: earlier}
     tip: 'Kopijos įkeliamos, kai telefonas prijungtas prie „Wi-Fi“. Po kelių valandų pažiūrėkite: bus parašyta, kad baigta.'
 ---
-Telefone ištrinta nuotrauka dingsta ir iš atsarginės kopijos. Per klaidą ištrintą dar 30 dienų galima susigrąžinti.
+Telefone ištrinta nuotrauka dingsta ir iš atsarginės kopijos. Per klaidą ištrintą dar 30 dienų galima susigrąžinti: programėlėje **Nuotraukos** paspauskite **Kolekcijos**, tada „Android“ telefone – **Šiukšliadėžė**, „iPhone“ – **Neseniai ištrinta**.
 
 Naujame telefone prisijunkite prie tos pačios „Google“ ar „Apple“ paskyros: nuotraukos atsiras pačios.
