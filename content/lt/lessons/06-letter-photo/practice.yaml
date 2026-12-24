@@ -13,12 +13,12 @@ check:
         why: Pavėlavę mokėsite delspinigius. Galioja laiško data.
   - question: Nuotraukoje netilpo eilutė su suma. Ką darote?
     answers:
-      - text: Fotografuoju dar kartą, kad tilptų visa.
+      - text: Fotografuoju dar kartą, kad tilptų visas lapas.
         right: true
         why: DI perskaito tik tai, kas yra nuotraukoje. Suma dažnai būna pačioje apačioje.
       - text: Siunčiu. DI atspės.
         why: DI neperskaitys to, ko nėra nuotraukoje, o spėjimas – ne jūsų laiškas.
-  - question: DI paaiškino laišką. Bet nesuprantate žodžio „įsiskolinimas“. Ką darote?
+  - question: DI paaiškino laišką, bet nesuprantate žodžio „įsiskolinimas“. Ką darote?
     image:
       src: media/shared/chatgpt/phone-answer.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.

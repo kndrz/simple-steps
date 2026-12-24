@@ -22,7 +22,7 @@ check:
       - text: I order it at once.
         why: AI can be wrong. The wrong part costs money and time.
       - text: I buy the cheapest one that looks the same.
-        why: Looking the same is not fitting. Go by the number on the old part.
+        why: Looking the same does not mean it fits. Go by the number on the old part.
   - question: AI suggests you unscrew the burner of a gas boiler yourself. What do you do?
     answers:
       - text: I call a technician.

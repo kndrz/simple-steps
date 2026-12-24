@@ -898,6 +898,12 @@ forks should read **Changed** and **Removed** before pulling).
   least 3 do steps" and "practise a step in another app first on a look-alike screen". Forks: add
   `"patternStrict": "false"` to `meta` in each `locales/<lang>.json` (`"true"` makes the hints
   errors).
+- **Wording, Lithuanian and English**: a native-editor pass over the site's own words (locales), skills,
+  legal pages, emails, the checks of lessons 00 and 02, and lessons 05, 06, 08, 11, 24 and 25: case
+  endings, calques of English, sentences without a verb, the same thing named the same way. "Stuck?"'s
+  prepared question starts "Darau pamoką „…“, esu žingsnyje „…“"; the progress card says "Dar
+  nepradėtos pamokos" and "Atliktos užduotys". English lesson 0 now opens wikipedia.org, as its steps
+  do. No facts, labels of other companies' screens or lesson structure changed.
 - **The come-back card is slim**: one line, "Keep this lesson open, then come back here.", and its
   two small keys side by side under it (about 140px on a 360px phone instead of the whole first
   screen, so the step's first order stays in sight). It no longer asks "Doing it on this phone or
