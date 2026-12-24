@@ -43,7 +43,7 @@ import {
   type Issue,
 } from '../src/lib/lesson-check.ts';
 import type { z } from 'astro/zod';
-import { allSkillNames, allSkills, type CurriculumLesson, curriculumIssues, type Ladder } from '../src/lib/curriculum.ts';
+import { allSkillNames, allSkills, skillHomeIssues, type CurriculumLesson, curriculumIssues, type Ladder } from '../src/lib/curriculum.ts';
 import { offWordsOf, platformNamesOf, playerKeysOf, stepKeysOf } from '../src/lib/picture-checks.ts';
 import { pictureMarkCount, pictureNumbers } from '../src/lib/picture-numbers.ts';
 import { type Practice, practiceSchema } from '../src/lib/practice.ts';
@@ -196,6 +196,13 @@ function checkCurriculum(root: string, all: Loaded[], langs: string[]): FileIssu
     const tracks = from ? own.get(from)?.tracks : undefined;
     return from && tracks ? { tracks, from } : undefined;
   };
+
+  // One home for each skill a lesson brings, across the languages (src/lib/curriculum.ts › skillHomeIssues).
+  const homes = skillHomeIssues(all.flatMap((x) => (x.lesson ? [{ lang: x.lang, id: x.id, skills: x.lesson.skills }] : [])));
+  for (const h of homes)
+    all
+      .find((x) => x.lang === h.lang && x.id === h.id)
+      ?.issues.push({ rule: 'skill', level: 'error', where: 'skills', message: h.message });
 
   const seen = new Set<string>();
   for (const lang of langs) {

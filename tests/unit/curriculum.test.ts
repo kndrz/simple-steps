@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   allSkillNames,
   allSkills,
+  skillHomeIssues,
   baseOrder,
   type CurriculumInput,
   type CurriculumLesson,
@@ -411,6 +412,18 @@ describe('the lessons of this project', () => {
       }
     }
     expect(short(suggestedOrder(levels[0]?.id ?? '', lessons, levels))[0]).toBe('00');
+  });
+
+  it('a skill a lesson brings has one home, named in every language', () => {
+    const lessons = contentLangs().flatMap((lang) =>
+      lessonIds(lang).map((id) => ({ lang, id, skills: lessonSchema.parse(readLesson(lang, id).data).skills })),
+    );
+    expect(skillHomeIssues(lessons)).toEqual([]);
+    const a = { lang: 'lt', id: '38-x', skills: { 'check-shop': 'Patikrinti' } };
+    expect(skillHomeIssues([a, { lang: 'en', id: '38-x' }]).map((i) => `${i.lang} ${i.id}`)).toEqual(['en 38-x']);
+    expect(skillHomeIssues([a, { lang: 'en', id: '39-y', skills: { 'check-shop': 'Check' } }]).map((i) => i.message)).toEqual([
+      '"check-shop" is brought by 38-x too: keep it in one lesson',
+    ]);
   });
 
   it('the suggested orders are the same in every language', () => {

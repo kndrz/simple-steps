@@ -38,6 +38,44 @@ export function allSkills(shared: readonly string[], lessons: readonly Pick<Curr
   return out;
 }
 
+/**
+ * Across languages: a lesson brings the same new skills in every language it is in (a name
+ * missing in one language is an error, not a fallback), and no two lessons bring one skill, in any
+ * language. Returns one message per problem, on the lesson it belongs to.
+ */
+export function skillHomeIssues(
+  lessons: readonly { lang: string; id: string; skills?: Readonly<Record<string, string>> }[],
+): { lang: string; id: string; message: string }[] {
+  const out: { lang: string; id: string; message: string }[] = [];
+  const keys = (l: { skills?: Readonly<Record<string, string>> }) =>
+    Object.keys(l.skills ?? {})
+      .sort()
+      .join(', ');
+  const byId = new Map<string, (typeof lessons)[number][]>();
+  for (const l of lessons) byId.set(l.id, [...(byId.get(l.id) ?? []), l]);
+  for (const [id, versions] of byId) {
+    const all = [...new Set(versions.flatMap((v) => Object.keys(v.skills ?? {})))].sort().join(', ');
+    for (const v of versions) {
+      if (keys(v) !== all)
+        out.push({
+          lang: v.lang,
+          id,
+          message: `skills: brings ${keys(v) || 'nothing'} here, but ${all} in another language: name every new skill in every language`,
+        });
+    }
+  }
+  const home = new Map<string, string>();
+  for (const l of lessons) {
+    for (const skill of Object.keys(l.skills ?? {})) {
+      const other = home.get(skill);
+      if (other && other !== l.id)
+        out.push({ lang: l.lang, id: l.id, message: `"${skill}" is brought by ${other} too: keep it in one lesson` });
+      else home.set(skill, l.id);
+    }
+  }
+  return out;
+}
+
 /** The names of one language: its content/<lang>/skills.yaml, then the names its lessons give. */
 export function allSkillNames(
   shared: Readonly<Record<string, string>> | undefined,

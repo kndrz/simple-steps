@@ -9,11 +9,6 @@ forks should read **Changed** and **Removed** before pulling).
 
 ### Changed
 - The end of a lesson with nothing ticked says "Start from step n" (`lessons.startAt`), not "Continue from step n": there is nothing to continue yet.
-- **A new lesson registers itself.** Its new skill and that skill's name go in its own front matter
-  (`skills: {set-alarm: Set an alarm on the phone}`, docs/LESSONS.md), not in `content/skills.yaml` and
-  `content/<lang>/skills.yaml`. The README no longer counts the lessons, the curriculum test checks
-  the rules of the order instead of a list, and the upgrade tables in `scripts/migrations/` are frozen,
-  so a lesson pull request touches none of those shared files. Forks: nothing to do.
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
