@@ -1413,7 +1413,9 @@ describe('rule pattern: See, Do, Your own, Test', () => {
 
   // The lessons the docs tell an author to copy: if one drifts off the pattern, this says so.
   it.each(
-    ['12-scam-check', '25-copy-paste', '05-first-ai-question'].flatMap((id) => ['lt', 'en'].map((lang) => [`${lang}/${id}`, lang, id])),
+    ['12-scam-check', '25-copy-paste', '05-first-ai-question'].flatMap((id) =>
+      ['lt', 'en'].filter((lang) => existsSync(join('content', lang))).map((lang) => [`${lang}/${id}`, lang, id]),
+    ), // a fork's copy may have dropped a language (the fork test has no Lithuanian)
   )('the model lesson %s follows it: no hint, even with meta.patternStrict', (_, lang, id) => {
     const { lesson: l, practice } = live(lang!, id!);
     expect(pattern(l, practice, true)).toEqual([]);
@@ -1557,7 +1559,7 @@ describe('rule pattern: See, Do, Your own, Test', () => {
     expect(localeMetaProblems({ ...meta, patternStrict: 'yes' })).toEqual([
       'meta.patternStrict is "yes": "true" (a lesson off See, Do, Your own, Test is an error) or "false" (hints)',
     ]);
-    for (const lang of ['en', 'lt'])
+    for (const lang of ['en', 'lt'].filter((l) => localeFiles[l])) // a fork may have dropped one
       expect((localeFiles[lang]?.meta as Record<string, unknown> | undefined)?.patternStrict, lang).toBe('false');
   });
 });
