@@ -14,7 +14,7 @@
 # Every picture is a drawing without words, shared by all languages (media/shared/basics/).
 id: 23-type-text
 status: published
-translatedFrom: {lang: lt, source: "af3bf5ab5832", practice: "f3a634b5eb42"}
+translatedFrom: {lang: lt, source: "d19d6af97bce", practice: "f3a634b5eb42"}
 order: 23
 group: device
 reviewed: 2026-12-24
