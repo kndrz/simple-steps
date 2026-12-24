@@ -166,18 +166,20 @@ test('search: the address bar, the typed words, results with an ad; a wrong part
   await page.goto(search);
   await ready(page);
   const tasks = await tasksOf(page);
-  await expect(state(page, 'home')).toBeVisible();
+  // The variant (the ad elsewhere) has a screen of its own with the same states: the one on view counts.
+  const shown = (name: string) => page.locator(`[data-try-screen] [data-try-state="${name}"]:visible`);
+  await expect(shown('home')).toBeVisible();
   await part(page, 'search-box').click();
   expect(await feedbackText(page)).toBe(await says(page, 'wrong-0-search-box'));
   await doFirst(page, tasks, 2);
-  await expect(state(page, 'results')).toBeVisible();
-  await expect(state(page, 'results').locator('.try-ad')).toHaveCount(1);
+  await expect(shown('results')).toBeVisible();
+  await expect(shown('results').locator('.try-ad')).toHaveCount(1);
   await part(page, 'pots').click();
   expect(await feedbackText(page)).toBe(await says(page, 'wrong-2-pots'));
   await doRight(page, tasks[2]!);
   // Both tasks missed first come back once (the ad elsewhere the second time), then the end.
   expect(await doReturns(page)).toBe(2);
-  await expect(state(page, 'page')).toBeVisible();
+  await expect(shown('page')).toBeVisible();
 });
 
 for (const path of [store, home, settings, browser, search]) {
