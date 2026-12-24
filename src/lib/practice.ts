@@ -86,7 +86,7 @@ export const SCREEN_PARTS: Record<Screen, { parts: readonly string[]; fields: re
   'app-store': { parts: ['search-box', 'install', 'open'], fields: ['search-box'] },
   'phone-home': { parts: [], fields: [] },
   settings: { parts: ['back'], fields: [] },
-  messages: { parts: ['box', 'send', 'copy', 'paste', 'camera', 'shutter', 'use'], fields: ['box'] },
+  messages: { parts: ['box', 'send', 'copy', 'paste'], fields: ['box'] },
   'ask-ai': { parts: ['shot', 'send', 'site'], fields: [] },
 };
 
@@ -98,8 +98,8 @@ export const SCREEN_STATES: Record<Screen, readonly string[]> = {
   'phone-home': ['home', 'opened'],
   settings: [],
   // messages: the states its words make possible (screenStates): menu needs `copy:`, paste and
-  // pasted need `paste:`, camera, check and chosen need `photo:`.
-  messages: ['chat', 'menu', 'paste', 'pasted', 'camera', 'check', 'chosen', 'sent'],
+  // pasted need `paste:`.
+  messages: ['chat', 'menu', 'paste', 'pasted', 'sent'],
   // ask-ai: each page; one with a question has two more, <id>-ask and <id>-answer (screenStates).
   'ask-ai': [],
 };
@@ -241,11 +241,9 @@ const settingsWords = z.object({
 /**
  * messages: a chat in a messages app, the basics every later lesson needs (docs/CURRICULUM.md):
  * the box at the foot and its send key (type, fix a mistake, send), a message held down and its
- * menu (copy), the box held down (paste), and the camera key beside the box (take a photo, keep it,
- * send it). States: `chat`; `menu` (the message held, its first choice `copy`); `paste` (the bubble
- * over the box) and `pasted` (the copied message in the box); `camera` (the round key `shutter`),
- * `check` (the photo and its check mark `use`) and `chosen` (the photo over the box); `sent` (what
- * was typed, pasted or photographed, sent as the last message).
+ * menu (copy) and the box held down (paste). States: `chat`; `menu` (the message held, its first
+ * choice `copy`); `paste` (the bubble over the box) and `pasted` (the copied message in the box);
+ * `sent` (what was typed or pasted, sent as the last message).
  */
 const messagesWords = z.object({
   /** Who the chat is with, at the top: a made-up name. */
@@ -270,8 +268,6 @@ const messagesWords = z.object({
   copy: text.optional(),
   /** The bubble over the box held down ("Paste"): states `paste`, `pasted`. */
   paste: text.optional(),
-  /** What the camera sees and takes, drawn as an icon; `name` says what it is for a screen reader: states `camera`, `check`, `chosen`. */
-  photo: z.object({ icon, name: text }).strict().optional(),
 });
 
 /**
@@ -647,15 +643,12 @@ export function partsInState(t: TryIt, state: string): string[] {
     case 'settings':
       return ['back', ...(t.words.pages.find((p) => p.id === state)?.rows.map((r) => r.id) ?? [])];
     case 'messages': {
-      const chat = [...t.words.messages.map((m) => m.id), 'box', 'send', ...(t.words.photo ? ['camera'] : [])];
+      const chat = [...t.words.messages.map((m) => m.id), 'box', 'send'];
       const shown: Record<string, string[]> = {
         chat,
         menu: ['copy'],
         paste: ['paste'],
         pasted: ['box', 'send'],
-        camera: ['shutter'],
-        check: ['use'],
-        chosen: ['send'],
       };
       return shown[state] ?? [];
     }
@@ -712,7 +705,6 @@ export function screenStates(t: TryIt): string[] {
     const off = new Set([
       ...(w.copy ? [] : ['menu']),
       ...(w.paste ? [] : ['paste', 'pasted']),
-      ...(w.photo ? [] : ['camera', 'check', 'chosen']),
     ]);
     return SCREEN_STATES.messages.filter((s) => !off.has(s));
   }

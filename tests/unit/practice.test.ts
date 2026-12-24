@@ -410,19 +410,6 @@ describe('practice.yaml schema', () => {
     expect(screenStates(copied)).toEqual(['chat', 'menu', 'paste', 'pasted', 'sent']);
     expect(partsInState(copied, 'menu')).toEqual(['copy']);
     expect(practiceShape(practiceSchema.parse(chat({ copy: 'Copy', paste: 'Paste' }, copying)))).toContain('task 1: tap hi hold on chat');
-    // The camera needs its photo: the camera key, the round key, the check mark, send.
-    const photo = { photo: { icon: 'flower-2', name: 'A flower' } };
-    const shooting = [
-      { do: 'tap', target: 'camera', show: 'chat', ...task },
-      { do: 'tap', target: 'shutter', show: 'camera', ...task },
-      { do: 'tap', target: 'use', show: 'check', ...task },
-      { do: 'tap', target: 'send', show: 'chosen', ...task },
-    ];
-    expect(problems(chat(photo, shooting, { text: 'D', show: 'sent' }))).toEqual([]);
-    expect(ok(chat({}, shooting))).toBe(false); // no photo: no camera key, no camera
-    const shot = practiceSchema.parse(chat(photo, shooting)).try!;
-    expect(partsInState(shot, 'chat')).toEqual(['hi', 'me', 'box', 'send', 'camera']);
-    expect(partsInState(shot, 'check')).toEqual(['use']);
     // A message id is never the name of a part; the box takes typing, the send key does not.
     expect(ok(chat({ messages: [{ id: 'send', text: 'Hi' }] }, [{ do: 'tap', target: 'box', ...task }]))).toBe(false);
     expect(ok(chat({}, [{ do: 'type', target: 'send', accept: ['x'], ...task }]))).toBe(false);

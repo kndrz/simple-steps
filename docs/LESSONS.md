@@ -925,7 +925,7 @@ The screens, their parts (what a task may name besides the ids in `words:`) and 
 | `app-store` | search-box, open, app ids (their Install key; with `details: true` the app's whole row), install (the key on its page) | search-box | home, results, details (only with `details: true`: the app's page, maker under its name), installing, installed, opened | `details:`, store, placeholder, install, open, installing, apps (icon, maker, `ad:`) |
 | `phone-home` | app ids | none | home, opened | time, apps (2 to 16, each with an icon) |
 | `settings` | back, row ids (a row with `switch:` or `tick:` flips when it is the right answer; `key: true` draws a row as a key, "Turn off") | none | the page ids | `pages:` id, title, rows (icon, value, a switch or a tick box; or `key: true` alone) |
-| `messages` | box, send, message ids; copy, paste (with their words); camera, shutter, use (with `photo:`) | box | chat, menu, paste, pasted, camera, check, chosen, sent | title, placeholder, messages (1 to 4: id, text, `mine:`), copy, paste, photo (icon, name) |
+| `messages` | box, send, message ids; copy, paste (with their words) | box | chat, menu, paste, pasted, sent | title, placeholder, messages (1 to 4: id, text, `mine:`), copy, paste |
 | `ask-ai` | shot, send, site, ids of times and seats | none | each page id; for a page with `ask:` also `<id>-ask` and `<id>-answer` | site, address (….example), shot, back, chat, note (says the answer was written in advance), pages (id, title, lines, films: title, line, icon, times; hall: front, rows with seats, a seat without an id is taken; ask + answer) |
 
 Icons are names from `src/lib/practice.ts` (`PRACTICE_ICONS`): plain shapes, never an app's logo.
