@@ -11,10 +11,11 @@
 # The app screens are wordless drawings shared by every language (media/shared/maps/).
 id: 39-find-way
 status: published
-translatedFrom: {lang: lt, source: "86ccf8bc5701", practice: "f5daca678e48"}
+translatedFrom: {lang: lt, source: "d42f5a7f3e8d", practice: "47494d1410b2"}
 order: 155
 group: life
 reviewed: 2026-12-24
+unverified: "the button words and drawings follow Google's and Apple's help pages (read 2026-12-24), not a real screen. Still to see: the iPhone's start button by the route and how to end a route, Android's Directions, Start and Close, and the row of ways to travel"
 title: Find your way with your phone
 summary: Your phone shows the way on foot, by car or by bus. The maps app already on it is all you need.
 minutes: 5
@@ -26,13 +27,13 @@ platforms: [android, iphone]
 short:
   - Open the Maps app and type where you want to go in the search.
   - Press the directions button and choose car, bus or walking.
-  - Press **Start** or **Go** and follow the directions.
+  - Press the start button and follow the directions.
   - The first time, try it with a place you know.
 steps:
   - title: This is how your phone shows the way
     kind: read
     text: |
-      The blue dot (1) is you, the pin (2) is where you go. The green bar (3) says what to do now: “In 100 m, turn left”.
+      The blue dot (1) is you, the pin (2) is where you go. The bar at the top (3) says what to do now: “In 100 m, turn left”.
     image:
       src: media/shared/maps/route.svg
       alt: 'A map on a phone with a blue route line across it. 1: a blue dot at the start of the route. 2: a red pin at its end. 3: a green bar with a turn arrow.'
@@ -41,19 +42,19 @@ steps:
     only: [android]
     away: true
     text: |
-      Open Maps. In the search at the top, type a place you know.
+      Open Maps. In the search at the top, type a place you know and choose it in the list.
 
       Your phone asks about your location? Allow it, then it knows where you are.
     image:
       src: media/shared/maps/search-android.svg
       alt: 'A map on an Android phone. The search box at the top is circled.'
-    tip: Can't find the app? Look for Google Maps in the list of all apps.
+    tip: Can't find the app? Look for Maps in the list of all apps or in the Google folder.
   - title: Find the place
     kind: do
     only: [iphone]
     away: true
     text: |
-      Open Maps. In the search at the bottom, type a place you know.
+      Open Maps. In the search at the bottom, type a place you know and choose it in the list.
 
       Your phone asks about your location? Allow it, then it knows where you are.
     image:
@@ -76,7 +77,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Press the blue button with a car (1). At the top, choose how you travel (2).
+      Press the blue button with a car (1). On the card, above the routes, choose how you travel (2).
     image:
       src: media/shared/maps/directions-iphone.svg
       alt: 'Two iPhones. 1: on the place card, the blue button with a car is circled. 2: on the route card, the row with a car, a walking person, a bus and a bike is circled.'
@@ -86,7 +87,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Press **Start**. The green bar shows the first direction. You know the place: is it right?
+      Press **Start**. The bar at the top shows the first direction. You know the place: is it right?
     image:
       src: media/shared/maps/start-android.svg
       alt: 'A route on an Android phone. The blue button with an arrow at the bottom is circled.'
@@ -97,11 +98,10 @@ steps:
     only: [iphone]
     away: true
     text: |
-      By the route, press **Go**. The green bar shows the first direction. You know the place: is it right?
+      By the route, press the green button. The bar at the top shows the first direction. You know the place: is it right?
     image:
       src: media/shared/maps/start-iphone.svg
       alt: 'Routes on an iPhone. The green button with an arrow by the first route is circled.'
-      marked: [Go]
-    tip: Went the wrong way? The app finds a new way by itself.
+    tip: Want to stop? Tap the card at the bottom and end the route. Went the wrong way? The app finds a new way by itself.
 ---
 The same way you find a new place too: the doctor's, a friend's home or the station.

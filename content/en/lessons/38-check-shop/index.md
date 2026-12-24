@@ -6,12 +6,12 @@
 #   positive" reviews); pay on delivery where you can. Paying only by bank transfer to an unclear receiver is a sign.
 # - The 14-day return right is left out: not yet read on an official page.
 # - ChatGPT takes pictures on the free plan, in a phone's browser and without an account
-#   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq); step 4's Do block is lesson 12's step 3.
+#   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq); on phones step 4 is as lesson 12; on a computer the screenshot is pasted with Ctrl and V, because lesson 31's screenshot stays on the clipboard (Copy would replace it).
 # Translating: step 1's tip is the place for the body in your country that warns about fake shops (country: step 1 tip).
 # No real shop is named as good or bad. The drawings are shared and wordless (media/shared/shop/): a made-up shop.example.
 id: 38-check-shop
 status: published
-translatedFrom: {lang: lt, source: "fd0f59bb2b87", practice: "ea50bff7a781"}
+translatedFrom: {lang: lt, source: "848287dc38e0", practice: "ea50bff7a781"}
 countryChecked: [step 1 tip]
 order: 245
 group: safe
@@ -41,7 +41,7 @@ steps:
     text: |
       Most shops are real. A fake one gives itself away with three things:
 
-      1. A huge discount, too good to be true.
+      1. A huge discount: far cheaper than anywhere else.
       2. No address and no phone number, only a box for a message.
       3. You can pay only by bank transfer.
     image:
@@ -70,29 +70,41 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a screenshot of the shop's page.
-    only: [android, iphone]
-    prompt: I want to buy from this online shop. The picture shows its page. Does it look trustworthy? What else should I check before I pay?
-    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), then paste the question.
+      Go back to the shop's page and take a screenshot of it.
+    only: [android]
+    prompt: Is this shop real? What else should I check before I pay?
+    there: There, press **+** (1), **Photos** (2), the screenshot. Paste the question, then the arrow.
     image:
-      src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Two phones with ChatGPT. Left, Android: 1, the plus; 2, the second menu line, with a picture. Right, iPhone: 1, its plus; 3, its first menu line, with a picture.'
-      marked: [+, Photos, Photo Library]
+      src: media/shared/chatgpt/phone-plus-android.svg
+      alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
+      marked: [+, Photos]
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
     tip: Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
   - title: Ask AI
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a screenshot of the shop's page.
-    only: [windows, mac, chromebook]
-    prompt: I want to buy from this online shop. The picture shows its page. Does it look trustworthy? What else should I check before I pay?
-    there: There, click **+** (1), **Add photos** (2), choose the screenshot, then paste the question.
+      Go back to the shop's page and take a screenshot of it.
+    only: [iphone]
+    prompt: Is this shop real? What else should I check before I pay?
+    there: There, press **+** (1), **Photo Library** (2), the screenshot. Paste the question, then the arrow.
     image:
-      src: media/shared/chatgpt/plus.svg
-      alt: 'ChatGPT in a computer browser, chatgpt.com at the top. 1: the plus by the text box. 2: the first menu line, with a paper clip.'
-      marked: [+, Add photos]
+      src: media/shared/chatgpt/phone-plus-iphone.svg
+      alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
+      marked: [+, Photo Library]
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
-    tip: You find the screenshot in your pictures folder or on the desktop. Still not sure? The same item is often sold in another shop too.
+    tip: Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
+  - title: Ask AI
+    kind: do
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Go back to the shop's page and take a screenshot of it.
+    only: [windows, mac, chromebook]
+    there: There, click the box, Ctrl and V, type **Is this shop real?** (1), then the arrow (2).
+    image:
+      src: media/shared/chatgpt/photo-question.svg
+      alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text field: the pasted picture, the question under it (1) and, at the right end, the round send button with the arrow (2).'
+    detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
+    tip: On a Mac, press Cmd instead of Ctrl. Still not sure? The same item is often sold in another shop too.
 ---
 Two minutes of checking, and you buy with peace of mind.

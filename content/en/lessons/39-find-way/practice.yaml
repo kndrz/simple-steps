@@ -9,8 +9,8 @@ check:
         why: Then the app shows the way and the time on foot.
       - text: I go as it shows. The time is the same.
         why: By car the way and the time are different. On foot it may be shorter or longer.
-      - text: I close the app.
-        why: No need. Just choose the walking person.
+      - text: I look for another app for walking.
+        why: 'No need. The same app shows the walking way too: choose the walking person sign.'
   - question: 'Your phone asks: “Allow Maps to use your location?” What do you do?'
     answers:
       - text: I don't allow it. It will show the way anyway.
@@ -18,14 +18,14 @@ check:
       - text: I allow it while I use the app.
         right: true
         why: That way the phone knows where you are and guides you step by step.
-      - text: I switch off the phone.
-        why: It is a normal question, nothing bad. Allow it while you use the app.
-  - question: 'The green bar says: “In 200 m, turn right”. You turned the wrong way. What happens?'
+      - text: I press anything to make it go away.
+        why: Better read it. Choose “while I use the app”, then the phone knows where you are.
+  - question: 'The bar at the top says: “In 200 m, turn right”. You turned the wrong way. What happens?'
     answers:
       - text: The app finds a new way.
         right: true
         why: It sees where you are and changes the route by itself.
       - text: I must start all over again.
         why: No need. The app finds a new way by itself.
-      - text: The app switches off.
-        why: It doesn't. It sees where you are and keeps guiding you.
+      - text: I must go back to where I went wrong.
+        why: No need. The app finds a new way from where you are.

@@ -16,6 +16,7 @@ status: published
 order: 155
 group: life
 reviewed: 2026-12-24
+unverified: "Mygtukų žodžiai ir piešiniai paimti iš „Google“ ir „Apple“ pagalbos puslapių (skaityta 2026-12-24), ne iš tikro ekrano. Dar pamatyti: „iPhone“ maršruto pradžios mygtuką („Apple“ tekste – „Pradėti“, jo paveikslėlio aprašyme – „Pirmyn“) ir kaip baigti maršrutą, „Android“ mygtukus „Nuorodos“, „Pradėti“, „Uždaryti“ ir kelionės būdų eilutę"
 title: Raskite kelią su telefonu
 summary: Telefonas parodo kelią pėsčiomis, automobiliu ar autobusu. Užtenka žemėlapių programėlės, kuri jau yra telefone.
 minutes: 5
@@ -27,7 +28,7 @@ platforms: [android, iphone]
 short:
   - Atidarykite programėlę „Žemėlapiai“ ir paieškoje parašykite, kur norite nueiti.
   - Paspauskite maršruto mygtuką ir pasirinkite automobilį, autobusą ar ėjimą pėsčiomis.
-  - Paspauskite **Pradėti** ir sekite nurodymus.
+  - Paspauskite pradžios mygtuką ir sekite nurodymus.
   - Pirmą kartą išbandykite su vieta, kurią žinote.
 steps:
   - title: Taip telefonas rodo kelią
@@ -42,19 +43,19 @@ steps:
     only: [android]
     away: true
     text: |
-      Atidarykite programėlę „Žemėlapiai“. Paieškoje viršuje parašykite vietą, kurią žinote.
+      Atidarykite programėlę „Žemėlapiai“. Paieškoje viršuje parašykite vietą, kurią žinote, ir pasirinkite ją sąraše.
 
       Telefonas klausia apie vietą? Leiskite – tada jis žinos, kur esate.
     image:
       src: media/shared/maps/search-android.svg
       alt: 'Žemėlapis „Android“ telefone. Apibrėžtas paieškos laukelis viršuje.'
-    tip: Programėlės nerandate? Ieškokite visų programėlių sąraše „Google Žemėlapiai“.
+    tip: Programėlės nerandate? Ieškokite visų programėlių sąraše „Žemėlapiai“ arba aplanke „Google“.
   - title: Suraskite vietą
     kind: do
     only: [iphone]
     away: true
     text: |
-      Atidarykite programėlę „Žemėlapiai“. Paieškoje apačioje parašykite vietą, kurią žinote.
+      Atidarykite programėlę „Žemėlapiai“. Paieškoje apačioje parašykite vietą, kurią žinote, ir pasirinkite ją sąraše.
 
       Telefonas klausia apie vietą? Leiskite – tada jis žinos, kur esate.
     image:
@@ -71,17 +72,17 @@ steps:
       src: media/shared/maps/directions-android.svg
       alt: 'Du „Android“ telefonai. 1 – vietos kortelėje apibrėžtas mėlynas mygtukas su rodykle rombe. 2 – maršruto ekrane apibrėžta eilutė su automobiliu, autobusu, einančiu žmogumi ir dviračiu.'
       marked: [Nuorodos]
-    tip: Laikas ir atstumas rodomi apačioje. Pasirinkus kitaip, jie pasikeičia.
+    tip: Laikas ir atstumas rodomi apačioje. Pasirinkus kitą būdą, jie pasikeičia.
   - title: Pasirinkite, kaip keliausite
     kind: do
     only: [iphone]
     away: true
     text: |
-      Paspauskite mėlyną mygtuką su automobiliu (1). Viršuje pasirinkite, kaip keliausite (2).
+      Paspauskite mėlyną mygtuką su automobiliu (1). Kortelėje virš maršrutų pasirinkite, kaip keliausite (2).
     image:
       src: media/shared/maps/directions-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – vietos kortelėje apibrėžtas mėlynas mygtukas su automobiliu. 2 – maršruto kortelėje apibrėžta eilutė su automobiliu, einančiu žmogumi, autobusu ir dviračiu.'
-    tip: Laikas ir atstumas rodomi prie kiekvieno maršruto. Pasirinkus kitaip, jie pasikeičia.
+    tip: Laikas ir atstumas rodomi prie kiekvieno maršruto. Pasirinkus kitą būdą, jie pasikeičia.
   - title: Pradėkite ir patikrinkite
     kind: do
     only: [android]
@@ -98,11 +99,10 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Prie maršruto paspauskite **Pradėti**. Juostoje – pirmas nurodymas. Vietą žinote: ar jis teisingas?
+      Prie maršruto paspauskite žalią mygtuką. Juostoje – pirmas nurodymas. Vietą žinote: ar jis teisingas?
     image:
       src: media/shared/maps/start-iphone.svg
       alt: 'Maršrutai „iPhone“ telefone. Apibrėžtas žalias mygtukas su rodykle prie pirmo maršruto.'
-      marked: [Pradėti]
-    tip: Nuklydote? Programėlė pati randa naują kelią.
+    tip: Norite baigti? Apačioje paspauskite kortelę ir baigkite maršrutą. Nuklydote? Programėlė pati randa naują kelią.
 ---
 Taip pat rasite kelią į naują vietą: pas gydytoją, į svečius ar į stotį.

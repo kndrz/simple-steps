@@ -9,8 +9,8 @@ check:
         why: Tada programėlė parodo kelią ir laiką pėsčiomis.
       - text: Einu, kaip rodo. Laikas tas pats.
         why: Automobiliu kelias ir laikas kitokie. Pėsčiomis gali būti trumpiau arba ilgiau.
-      - text: Uždarau programėlę.
-        why: Nebūtina. Užtenka pasirinkti žmogeliuko ženklą.
+      - text: Ieškau kitos programėlės pėstiesiems.
+        why: Nereikia. Ta pati programėlė rodo ir kelią pėsčiomis – pasirinkite žmogeliuko ženklą.
   - question: 'Telefonas klausia: „Leisti „Žemėlapiams“ naudoti jūsų vietą?“ Ką darote?'
     answers:
       - text: Neleidžiu. Ir be to parodys.
@@ -18,8 +18,8 @@ check:
       - text: Leidžiu, kai naudoju programėlę.
         right: true
         why: Taip telefonas žino, kur esate, ir veda žingsnis po žingsnio.
-      - text: Išjungiu telefoną.
-        why: Tai įprastas klausimas, nieko blogo. Leiskite, kai naudojate programėlę.
+      - text: Spaudžiu bet ką, kad tik dingtų.
+        why: Geriau perskaityti. Pasirinkite „kai naudoju programėlę“ – tada telefonas žinos, kur esate.
   - question: 'Juostoje parašyta: „Po 200 m sukite į dešinę“. Pasukote ne ten. Kas bus?'
     answers:
       - text: Programėlė ras naują kelią.
@@ -27,5 +27,5 @@ check:
         why: Ji mato, kur esate, ir pati pakeičia maršrutą.
       - text: Reikia viską pradėti iš naujo.
         why: Nereikia. Programėlė pati randa naują kelią.
-      - text: Programėlė išsijungs.
-        why: Neišsijungs. Ji mato, kur esate, ir veda toliau.
+      - text: Reikia grįžti ten, kur suklydote.
+        why: Nereikia. Programėlė pati randa naują kelią nuo ten, kur esate.
