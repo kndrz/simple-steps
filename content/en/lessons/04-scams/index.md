@@ -3,7 +3,7 @@ id: 04-scams
 status: published
 translatedFrom: {lang: lt, source: "bdd5f6de33bd", practice: "8097e176c009"}
 countryChecked: [title, summary, short 3, short 5, step 2 tip, step 7 tip, step 8 tip]
-order: 4
+order: 33
 group: safe
 title: Spotting scams
 summary: Fake parcel messages, calls “from your bank” and “a relative in trouble”. How to spot them and what to do.
