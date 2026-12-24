@@ -363,7 +363,11 @@ word next to them is the name.
   involves another app says what to do first, then, after its words and in sight, "**If you opened
   another app:**" the app switcher, then the browser. Which steps get a line is found from the steps' data
   (`src/lib/come-back.ts`, [LESSONS.md](LESSONS.md#doing-it-on-the-same-device)). Under the Open
-  key the line is one way, "**Back to this lesson:** …". The site's line ends with a plain link
+  key the line is one way, "**Back to this lesson:** …", its number ("4.") in the line itself. The
+  words to copy above the keys show three lines and **Show all the text** on every screen; the Copy
+  key copies them all, and without JavaScript every line shows. On a step for computers only, the
+  screenshot box's key is a plain **Or choose a file** and the step's text says Ctrl and V; once the
+  picture shows, Next turns amber. The site's line ends with a plain link
   (the Open key's arrow out of a box), "Tab gone? Open Google again", running on after its words
   and 48px tall to press: the key's address again, in a new tab. On the shortest phones (568px) it
   follows the step's text instead, so the picture's marks stay 24px. On a Try it step (a later
