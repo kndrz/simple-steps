@@ -17,7 +17,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/backup/).
 id: 36-photo-backup
 status: published
-translatedFrom: {lang: lt, source: "28a999e6d6ac", practice: "b137bd723c89"}
+translatedFrom: {lang: lt, source: "48e5345f141a", practice: "1b2dc226fcb0"}
 order: 255
 group: device
 reviewed: 2026-12-24
@@ -25,12 +25,12 @@ title: Keep your photos if the phone breaks
 summary: The phone breaks or goes missing, and your photos stay. Check the backup, switch it on and see that it works.
 minutes: 5
 recipe: how-to
-level: everyday
+level: confident
 teaches: [photo-backup]
 uses: [email-address]
 platforms: [android, iphone]
 short:
-  - On an Android phone, open the **Photos** app, press your profile picture, **Photos settings**, **Backup** and switch it on.
+  - On an Android phone, open Google Photos, press your profile picture, **Photos settings**, **Backup** and switch it on.
   - On an iPhone, open **Settings**, press your name, **iCloud**, **Photos** and switch on **Sync this iPhone**.
   - The first time, the photos take a few hours to upload. Leave the phone on Wi-Fi and on the charger.
   - On a new phone, sign in to the same account, and the photos are there again.
@@ -46,13 +46,12 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Open the **Photos** app. Press your profile picture (1), **Photos settings** (2) and **Backup** (3).
+    text: Open Google Photos. Press your profile picture (1), **Photos settings** (2) and **Backup** (3).
     image:
       src: media/shared/backup/android-open.svg
       alt: 'Three phones with Google Photos. 1: the profile picture at the top right, circled. 2: in the window, the line with a gear, circled. 3: in the list, the line with a cloud, circled.'
       marked: [Photos settings, Backup]
-      unmarked: {Photos: earlier}
-    tip: Google's **Photos** app has a coloured pinwheel. You find it among all your apps. Asked to sign in? Use the Google account you use on the phone.
+    tip: You find the app among all your apps. Asked to sign in? Use the Google account you use on the phone.
   - title: Find the backup
     kind: do
     only: [iphone]
@@ -68,7 +67,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Switch on **Backup**. Already on? The copies are being made.
+    text: Switch on **Backup**. Already on? Good, the copies are being made.
     image:
       src: media/shared/backup/android-switch.svg
       alt: The backup page on a phone. The switch on the first line is circled, still off. On the right, the same line enlarged.
@@ -78,7 +77,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Switch on **Sync this iPhone**. Already on? The copies are being made.
+    text: Switch on **Sync this iPhone**. Already on? Good, the copies are being made.
     image:
       src: media/shared/backup/iphone-switch.svg
       alt: The iPhone's photo settings. The switch on the first line is circled, still off. On the right, the same line enlarged.
@@ -97,7 +96,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Open **Photos**, press **Collections** (1), then your profile picture at the top right (2). It says done under your name? It worked.
+    text: Open **Photos**, press **Collections** (1), then your picture (2). The status is under your name.
     image:
       src: media/shared/backup/iphone-done.svg
       alt: 'Two iPhone screens with photos. 1: at the bottom, the second tab, circled. 2: on the next screen, your picture at the top right, circled.'

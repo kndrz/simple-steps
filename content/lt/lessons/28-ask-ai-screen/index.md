@@ -1,36 +1,25 @@
 ---
 # DI pamoka: įstrigus bet kurioje svetainėje ar programėlėje – ekrano kopija ir klausimas DI. Ne mokinio tekstas.
 # Faktai patikrinti 2026-12-23:
-# - „Android“: „Press the Power and Volume down buttons at the same time“; nepavyko – palaikyti maitinimo mygtuką
-#   kelias sekundes ir paspausti „Screenshot“ (https://support.google.com/android/answer/9075928). Lietuviškas
-#   žodis „Ekrano kopija“ – sistemos: frameworks/base, values-lt/strings.xml, global_action_screenshot
-#   (android.googlesource.com, main).
-# - „iPhone“: šoninis ir garsumo didinimo mygtukai vienu metu, greitai atleisti; su pradžios mygtuku – pradžios ir
-#   šoninis (https://support.apple.com/102616, puslapio data 2026-10-15). „iOS 26“ kopiją rodo per visą ekraną:
-#   varnelė viršuje, tada „Save to Photos“ („iPhone“ naudotojo vadovas, „Take a screenshot“). Lietuviškai –
-#   „Išsaugoti programoje „Nuotraukos““ („iOS 26.7.1“, ScreenshotServicesService, applelocalization.com). Maža
-#   kopija ekrano kampe išsisaugo pati.
-# - „Windows“: „Windows logo key + Shift + S“ – pažymėta ekrano dalis patenka į iškarpinę, „Windows 10“ ir 11
-#   (https://support.microsoft.com/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec).
-# - „Mac“: „Shift-Command-3“ išsaugo failą; pridėjus „Control“, kopija patenka į iškarpinę
-#   (https://support.apple.com/102646, puslapio data 2026-09-14).
+# - Kaip padaryti ekrano kopiją, moko 31 pamoka (2 žingsnio detour:); jos faktai – ten.
 # - „ChatGPT“: paveikslėliai priimami ir nemokamame plane; „On mobile web, you can also attach photos before
 #   signing in“; paveikslėlį galima įklijuoti iš iškarpinės
-#   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq). Kompiuteryje gali paprašyti
-#   prisijungti – tai sako 2 žingsnis. Pliuso meniu žodžiai ir slapukų langas – kaip 6 pamokoje (skaityta
-#   gyvai 2026-12-19, neprisijungus).
-# - Praktika – pats šis puslapis: jo kopijoje matyti mygtukas „Toliau“ (4 žingsnis). „Išbandykite“
-#   ekrano nėra: mygtukų spaudimo ir tikro DI atsakymo ekrano kopija neparodo (practice.yaml).
-# - 2–5 žingsnių paveikslėliai – „ChatGPT“ piešiniai be žodžių (media/shared/chatgpt/), 1 žingsnio – įrenginių
-#   piešiniai (media/shared/basics/screenshot-*.svg). 2 ir 3 žingsniai turi telefono ir kompiuterio versiją.
+#   (https://help.openai.com/en/articles/8400551-chatgpt-image-inputs-faq). Pliuso meniu žodžiai ir slapukų
+#   langas – kaip 6 ir 12 pamokose (skaityta gyvai 2026-12-19, neprisijungus).
+# - Kompiuteryje kopija laikoma iškarpinėje: nukopijavus klausimą, ji dingtų. Todėl kompiuterio 3 ir 4 žingsniai
+#   neturi „Kopijuoti“: įklijuojama kopija, o trumpas klausimas parašomas.
+# - 1 žingsnio pavyzdys: parduotuvė išgalvota; DI atsakymas parašytas pagal tai, kaip „ChatGPT“ atsako į tokius
+#   klausimus (chatgpt.com iš šios aplinkos nepasiekiamas 2026-12-24), sutrumpintas.
+# - 3 ir 4 žingsnių paveikslėliai – „ChatGPT“ piešiniai be žodžių: telefonuose phone-plus.svg, kompiuteriuose
+#   photo-question.svg (media/shared/chatgpt/).
 id: 28-ask-ai-screen
 status: published
 order: 28
 group: ai
-reviewed: 2026-12-23
+reviewed: 2026-12-24
 title: Įstrigote ekrane? Parodykite jį DI
-summary: Įstrigote svetainėje ar programėlėje? Padarykite ekrano kopiją, duokite ją DI ir paklauskite, ką spausti toliau. Pasipraktikuosite šiame pačiame puslapyje.
-minutes: 8
+summary: Nežinote, ką spausti svetainėje ar programėlėje? Padarykite ekrano kopiją ir paklauskite DI. Jis pasakys, kurį mygtuką spausti.
+minutes: 5
 recipe: how-to
 level: confident
 ai-stage: ask
@@ -38,10 +27,10 @@ teaches: [ask-ai-screen]
 uses: [screenshot, ask-ai]
 platforms: [android, iphone, windows, mac]
 short:
-  - Įstrigote svetainėje ar programėlėje? Padarykite ekrano kopiją – ekrano kopiją.
-  - Žemiau paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Pridėkite kopiją prie klausimo.
-  - 'Parašykite, ką norite padaryti, ir: „Sakyk po vieną žingsnį: ką man spausti?“'
-  - Paspauskite tą vieną mygtuką. Vėl įstrigote? Siųskite naują ekrano kopiją.
+  - Įstrigote svetainėje ar programėlėje? Padarykite to ekrano kopiją.
+  - Žemiau paspauskite **Atidaryti chatgpt.com** ir pridėkite kopiją.
+  - 'Parašykite, ką norite padaryti, ir: „Ką spausti? Sakyk po vieną žingsnį.“'
+  - DI įvardijo mygtuką, kurio nėra? Parašykite jam tai ir nusiųskite naują kopiją.
   - Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.
 open: https://chatgpt.com
 explain:
@@ -53,129 +42,73 @@ explain:
     - Jis pažiūri ir pasako, ką spausti.
     - Jis mato tik tai, ką parodote. Kartais jis suklysta.
 steps:
-  - title: Padarykite ekrano kopiją
-    kind: do
-    only: [android]
-    away: none
-    text: |
-      Pasipraktikuokite čia pat: šis puslapis – ekranas, kuriame įstrigote.
+  - title: 'Pažiūrėkite: ekranas, klausimas, atsakymas'
+    kind: read
+    text: Štai ką DI atsakė, pamatęs ekrano kopiją.
+    example:
+      app: ChatGPT
+      got:
+        from: Parduotuvės puslapis
+        text: 'Vandens filtras, 14,90 €. **Prisijungti** · **Registruotis** · **Pirkti be registracijos**'
+      turns:
+        - me: Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.
+        - ai: |
+            Spauskite **Pirkti be registracijos**.
 
-      Vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus ir atleiskite. Ekranas mirkteli: kopija jau jūsų nuotraukose.
-    image:
-      src: media/shared/basics/screenshot-android.svg
-      alt: „Android“ telefono viršus iš priekio. Dešiniajame krašte apibrėžti du mygtukai – ilgo garsumo mygtuko apatinis galas ir po juo trumpas maitinimo mygtukas.
-    tip: Nieko neįvyko? Palaikykite maitinimo mygtuką kelias sekundes ir paspauskite **Ekrano kopija**.
-  - title: Padarykite ekrano kopiją
+            Paskyros nereikės. Atsivers langas pristatymo adresui. Kai jį pamatysite, atsiųskite naują ekrano kopiją – pasakysiu kitą žingsnį.
+  - title: Padarykite šio ekrano kopiją
     kind: do
-    only: [iphone]
     away: none
-    text: |
-      Pasipraktikuokite čia pat: šis puslapis – ekranas, kuriame įstrigote.
-
-      Vienu metu paspauskite šoninį ir garsumo didinimo mygtukus ir iškart atleiskite. Kopija užėmė visą ekraną? Viršuje paspauskite varnelę, tada **Išsaugoti programoje „Nuotraukos“**.
-    image:
-      src: media/shared/basics/screenshot-iphone.svg
-      alt: „iPhone“ viršus iš priekio. Apibrėžti du mygtukai – garsumo didinimo mygtukas kairiajame krašte ir šoninis mygtukas dešiniajame.
-      marked: [šoninį, garsumo didinimo]
-      unmarked: {Išsaugoti programoje „Nuotraukos“: later}
-    tip: Maža kopija ekrano kampe išsisaugo pati. „iPhone“ su apvaliu pradžios mygtuku – vienu metu paspauskite pradžios ir šoninį mygtukus.
-  - title: Padarykite ekrano kopiją
-    kind: do
-    only: [windows]
-    away: none
-    text: |
-      Pasipraktikuokite čia pat: šis puslapis – ekranas, kuriame įstrigote.
-
-      Laikykite „Windows“ klavišą ir Shift ir paspauskite S (1). Ekranas pritemsta. Laikydami pelės mygtuką, apveskite puslapį (2) ir atleiskite. Kopiją kompiuteris įsimena pats.
-    image:
-      src: media/shared/basics/screenshot-windows.svg
-      alt: 'Klaviatūra ir ekranas. 1 – apibrėžti klavišai S, Shift ir „Windows“ klavišas su keturiais langeliais. 2 – pritemusiame ekrane pele apvestas plotas, jo kampe apibrėžta rodyklė.'
-  - title: Padarykite ekrano kopiją
-    kind: do
-    only: [mac]
-    away: none
-    text: |
-      Pasipraktikuokite čia pat: šis puslapis – ekranas, kuriame įstrigote.
-
-      Laikykite Control, Shift ir Cmd ir paspauskite 3. Ekrane niekas nepasikeičia, bet „Mac“ įsimena viso ekrano kopiją. Ją įklijuosite kitame žingsnyje.
-    image:
-      src: media/shared/basics/screenshot-mac.svg
-      alt: „Mac“ klaviatūros dalis. Apibrėžti keturi klavišai – skaičius 3 viršuje ir Shift, Control bei Cmd apačioje.
-  - title: Pridėkite kopiją prie klausimo
+    text: Padarykite ekrano kopiją, kol matote šį parduotuvės puslapį.
+    example:
+      got:
+        from: Parduotuvės puslapis
+        text: 'Vandens filtras, 14,90 €. **Prisijungti** · **Registruotis** · **Pirkti be registracijos**'
+    detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
+    tip: Telefone kopija atsiranda nuotraukose. Kompiuteris ją įsimena, kol nukopijuosite ką nors kita.
+  - title: Parodykite ją DI
     kind: do
     only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
-
-      Paspauskite pliusą (**+**) (1), tada **Nuotraukos** (2). „iPhone“ telefone – **Nuotraukų biblioteka** (3). Pasirinkite ką tik padarytą kopiją.
+    text: Pridėkite ekrano kopiją ir nusiųskite klausimą. Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.
+    prompt: Noriu tik nusipirkti šį filtrą. Ką spausti? Sakyk po vieną žingsnį.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), įklijuokite klausimą.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
-    warning: Nesiųskite ekrano su slaptažodžiu ar kortelės numeriu.
-    tip: Telefono naršyklėje paveikslėlį galima pridėti ir be paskyros.
-  - title: Pridėkite kopiją prie klausimo
+  - title: Parodykite ją DI
     kind: do
     only: [windows, mac]
     open: {url: https://chatgpt.com, name: ChatGPT}
-    text: |
-      Paspauskite **Atidaryti chatgpt.com**. Langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
-
-      Spustelėkite teksto laukelį. Laikykite Ctrl ir paspauskite V („Mac“ – Cmd ir V): kopija jau laukelyje. Prašo prisijungti? Tinka nemokama paskyra.
-    image:
-      src: media/shared/chatgpt/paste-picture.svg
-      alt: „ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis ir žymeklis. Laukelis apibrėžtas.
-    warning: Nesiųskite ekrano su slaptažodžiu ar kortelės numeriu.
-    tip: Kaip susikurti nemokamą paskyrą, rodo pamoka „Pradėkite su „ChatGPT““.
-  - title: Paklauskite, ką spausti
-    kind: do
-    only: [android, iphone]
-    text: |
-      Teksto laukelyje parašykite, ką norite padaryti, ir paprašykite vesti po žingsnį (1):
-
-      **Noriu pereiti prie kito šios pamokos žingsnio. Sakyk po vieną žingsnį: ką man spausti?**
-
-      Paspauskite mygtuką su rodykle (2) ir palaukite atsakymo.
-    image:
-      src: media/shared/chatgpt/phone-photo-question.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: paveikslėlis teksto laukelyje, po juo klausimas (1) ir apvalus siuntimo mygtukas su rodykle (2).'
-    tip: 'Tikram reikalui pirmą sakinį pakeiskite savo. Pavyzdžiui: „Noriu nusipirkti traukinio bilietą.“'
-  - title: Paklauskite, ką spausti
-    kind: do
-    only: [windows, mac]
-    text: |
-      Teksto laukelyje parašykite, ką norite padaryti, ir paprašykite vesti po žingsnį (1):
-
-      **Noriu pereiti prie kito šios pamokos žingsnio. Sakyk po vieną žingsnį: ką man spausti?**
-
-      Paspauskite mygtuką su rodykle (2) ir palaukite atsakymo.
+    text: 'Įklijuokite ekrano kopiją ir paklauskite: „Ką spausti? Sakyk po vieną žingsnį.“ Ekrano su slaptažodžiu ar kortelės numeriu nesiųskite.'
+    there: Spustelėkite laukelį, Ctrl ir V („Mac“ – Cmd ir V), parašykite klausimą (1), rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
-    tip: 'Tikram reikalui pirmą sakinį pakeiskite savo. Pavyzdžiui: „Noriu nusipirkti traukinio bilietą.“'
-  - title: Paspauskite tai, ką įvardijo
+  - title: Dabar – jūsų ekranas
     kind: do
-    text: |
-      „ChatGPT“ skirtuke perskaitykite atsakymą. Jis turėtų įvardyti vieną mygtuką. Šioje pamokoje tai **Toliau**: grįžkite į šios pamokos skirtuką ir jį paspauskite.
-
-      DI įvardijo mygtuką, kurio nematote? Parašykite jam: **Tokio mygtuko nematau.** Tada nusiųskite naują kopiją.
+    only: [android, iphone]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: Raskite ekraną, kur įstrigote, ir padarykite jo kopiją.
+    prompt: Nuotraukoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), įklijuokite klausimą.
     image:
-      src: media/shared/chatgpt/phone-answer.svg
-      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
-  - title: Vėl įstrigote? Siųskite naują kopiją
+      src: media/shared/chatgpt/phone-plus.svg
+      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
+      marked: [+, Nuotraukos, Nuotraukų biblioteka]
+    tip: 'Mygtuko, kurį nurodė DI, nėra? Parašykite: **Tokio mygtuko nematau.** Kompiuteryje pirma įklijuokite kopiją, tik tada klausimą.'
+  - title: Dabar – jūsų ekranas
     kind: do
-    text: |
-      Ekranas pasikeitė ir vėl neaišku? Padarykite naują ekrano kopiją, kaip 1 žingsnyje. Pridėkite ją tame pačiame pokalbyje ir parašykite: **Ką spausti dabar?**
-
-      Taip eikite ekranas po ekrano, kol padarysite, ką norėjote.
+    only: [windows, mac]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: 'Raskite ekraną, kur įstrigote, padarykite jo kopiją ir paklauskite: „Ką spausti toliau? Sakyk po vieną žingsnį.“'
+    there: Spustelėkite laukelį, Ctrl ir V („Mac“ – Cmd ir V), parašykite klausimą (1), rodyklę (2).
     image:
-      src: media/shared/chatgpt/phone-ask-more.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų paveikslėlis ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'
-    tip: DI mato tik tai, kas yra kopijoje. Reikalinga vieta žemiau? Paslinkite puslapį ir padarykite dar vieną kopiją.
+      src: media/shared/chatgpt/photo-question.svg
+      alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
+    tip: 'Mygtuko, kurį nurodė DI, nėra? Parašykite: **Tokio mygtuko nematau.** Klausimą kopijuoti ir įklijuoti galima tik įklijavus ekrano kopiją: kitaip ji dings.'
 ---
-Tinka bet kuri svetainė ar programėlė: bilietų pardavimas, registracija, telefono nustatymai.
-
-Paveikslėliuose – „ChatGPT“, nupieštas be užrašų. Kitų DI programėlių mygtukai tie patys ir beveik tose pačiose vietose.
+Tinka bet kuri svetainė ar programėlė: bilietai, registracija, telefono nustatymai.
 
 DI parodo kelią. Ką spausti – sprendžiate jūs.
