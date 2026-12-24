@@ -51,7 +51,7 @@ steps:
     text: |
       Hold your finger on the message until a menu opens. Press **Copy**.
 
-      On a computer: select the message with the mouse, then press Ctrl and C (Mac: Cmd and C).
+      On a computer: click just before the first word, hold the mouse button down and drag to the end. The message turns blue. Then hold Ctrl and press C (Mac: Cmd).
     example:
       got:
         from: Ana
@@ -73,7 +73,7 @@ steps:
     only: [windows, mac, chromebook]
     away: none
     field: Paste here
-    text: 'Click in the box. Then press Ctrl and V (Mac: Cmd and V). Did the message appear (1)? You did it.'
+    text: 'Click in the box. Then hold Ctrl and press V (Mac: Cmd). Did the message appear (1)? You did it.'
     image:
       src: media/shared/basics/computer-paste.svg
       alt: 'A window on a computer. 1: three pasted lines at the top of its white page, circled.'
@@ -95,6 +95,6 @@ steps:
     image:
       src: media/shared/basics/computer-copy.svg
       alt: 'An email open on a computer. 1: three lines of its text selected in blue, the mouse pointer at their end, circled.'
-    tip: 'Copy: Ctrl and C. Paste: Ctrl and V (Mac: Cmd).'
+    tip: 'Select: click just before the first word, hold the mouse button down and drag to the end. Copy: hold Ctrl and press C. Paste: Ctrl and V (Mac: Cmd).'
 ---
 The AI lessons need this. There you copy a text into the AI app, and its answer back out.
