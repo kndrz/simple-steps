@@ -19,6 +19,9 @@ forks should read **Changed** and **Removed** before pulling).
   while on another keeps the first way back. Forks: `player.detourDone` now takes `{n}`, and point
   your `askAi.lesson` to the lesson that teaches the screenshot.
 
+### Fixed
+- Short words with a hyphen ("Wi-Fi", "e-mail") no longer break at the hyphen on a phone: an invisible word joiner keeps them whole in titles and text; Copy keys leave it out of the clipboard.
+
 ### Added
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
   backup works, find it (Google Photos or iCloud), switch it on, see that it worked; one calm line that a
