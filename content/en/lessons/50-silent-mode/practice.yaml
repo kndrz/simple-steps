@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 50 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# example and asks to judge it. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner silences their own phone (steps 2–3).
+check:
+  - question: You are going to the doctor's, but you are waiting for an important call. What do you do with your phone?
+    answers:
+      - text: I turn on vibrate.
+        right: true
+        why: The phone will not ring out loud, but you will feel that someone is calling.
+      - text: I switch the phone off.
+        why: Then you miss the important call. Vibrate is enough.
+      - text: I leave it ringing.
+        why: A ring in the doctor's room disturbs. Turn on vibrate.
+  - question: Your phone is silenced. Can people still call you?
+    answers:
+      - text: No, a silenced phone cannot be called.
+        why: It can. The phone just does not ring out loud.
+      - text: Yes, the call comes in, just without sound.
+        right: true
+        why: You see missed calls in the list.
+      - text: Only from saved numbers.
+        why: Silencing does not pick numbers. All calls come in, just without sound.
+  - question: After the play, you forgot to bring the sound back. What happens?
+    answers:
+      - text: The phone turns the sound back on by itself tomorrow.
+        why: It does not bring the sound back by itself. Do it yourself.
+      - text: Nothing, the sound comes back in an hour.
+        why: The sound does not come back by itself. Bring it back the same way.
+      - text: Until you bring the sound back, you do not hear calls.
+        right: true
+        why: Bring the sound back the same way you silenced it.
