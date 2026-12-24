@@ -75,6 +75,17 @@ forks should read **Changed** and **Removed** before pulling).
 - The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).
   Rules `first-visit` and the Open key's name in the text: the Open key names the cookie window
   itself and stands under the words.
+- The camera on the "messages" practice screen (`photo:` in a Try it's words, the parts `camera`,
+  `shutter` and `use`, the states `camera`, `check` and `chosen`): no lesson has used it since
+  lesson 24 moved to the new format. Forks: drop `practice.parts.camera`, `shutter` and `use` from
+  `locales/`.
+- Leftovers of the checker rules the new lesson shape dropped (`touch`, `skip-in-tip`, `may-lack`,
+  `mac-keys`): the word lists `meta.touchWords`, `meta.skipWords` and `meta.lackWords`, and
+  `src/lib/in-sight.ts`, which nothing called. Forks: drop the three lists from `locales/`.
+- Words of keys the step page no longer shows: `player.didIt`, `player.skip`, `player.skipHint`,
+  `player.praise` and `player.toTest`. Forks: drop them from `locales/`.
+- The `lessons:check` hint "done in another app and the lesson has no Try it": the new lesson
+  shape has no Try it, so it fired on every new lesson (36, 37 and the rewrites).
 
 ### Changed
 - Lessons 12 and 26 ask which device you have. A computer gets its own steps and pictures (paste with Ctrl and V,
