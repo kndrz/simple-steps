@@ -40,7 +40,7 @@
 # signs (a triangle, a letter A), not as logos.
 id: 34-install-app
 status: published
-translatedFrom: {lang: lt, source: "2ca017e1d0d4", practice: "8d49e872359d"}
+translatedFrom: {lang: lt, source: "737cc94be4f4", practice: "b28f52192a2e"}
 order: 125
 group: device
 reviewed: 2026-12-24
@@ -72,7 +72,7 @@ steps:
     text: You will look for Wikipedia, a free encyclopedia. The store will show several lines. You tell the real app by its name and its maker.
     compare:
       - text: '**Ad** · a word game'
-        why: An ad often stands first, though you did not look for it. On an Android phone its label is **Sponsored**.
+        why: An ad often stands first, though you did not look for it. On an Android phone its label is **Sponsored**, on an iPhone **Ad**.
         good: false
       - text: “Wikipidia” · made by an unknown company
         why: One letter of the name is different, and the maker is not the right one.
@@ -108,30 +108,27 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: |
-      Do you see several apps? Press the name “Wikipedia”. On its page, under the name, the maker must be Wikimedia Foundation (1). In the row under it, millions of downloads. All right? Press **Install** (2).
+    text: Press the name “Wikipedia”. On its page, under the name, the maker must be Wikimedia Foundation (1). If it is, press **Install** (2).
     image:
       src: media/shared/apps/page-android.svg
       alt: 'The page of an app in the store on an Android phone. Enlarged on the right: 1, under the name Wikipedia the maker, Wikimedia Foundation, is ringed. 2, the wide dark button is ringed.'
       marked: [Install]
-    tip: Do you see a price in place of **Install**? The app costs money. Wikipedia is free and has no ads.
+    tip: The page of the real app shows millions of downloads. Do you see a price in place of **Install**? The app costs money. Wikipedia is free and has no ads.
   - title: Check it and install it
     kind: do
     only: [iphone]
     away: true
-    text: |
-      In the list, press the name “Wikipedia”, not the ad above it. On its page, in the row with the stars, find the maker (1). Is the name cut off? Swipe the row to the left. It must be Wikimedia Foundation. All right? Press **Get** (2).
+    text: In the list, press the name “Wikipedia”, not the ad above it. In the row with the stars, find the maker (1). If it is Wikimedia Foundation, press **Get** (2).
     image:
       src: media/shared/apps/page-iphone.svg
       alt: 'The page of an app in the store on an iPhone. Enlarged on the right: 1, at the end of the row with the stars a person sign with the maker is ringed. 2, the dark button by the name is ringed.'
       marked: [Get]
-    tip: Do you see a price in place of **Get**? The app costs money. Wikipedia is free and has no ads.
+    tip: Is the maker's name cut off? Swipe the row with the stars to the left. Do you see a price in place of **Get**? The app costs money. Wikipedia is free and has no ads.
   - title: Open the app
     kind: do
     only: [android]
     away: true
-    text: |
-      Wait until the app is installed. Two buttons appear in place of one. Press the one on the right and the app opens.
+    text: Wait until the app is installed. Two buttons appear in place of one. Press the one on the right, not “Uninstall”, and the app opens.
     image:
       src: media/shared/apps/open-android.svg
       alt: 'The same page once the app is installed. Enlarged on the right: two buttons in place of one, and the one on the right, dark, is ringed.'
@@ -150,8 +147,7 @@ steps:
   - title: Now the app you need
     kind: do
     away: true
-    text: |
-      Which app do you need? Your bank, the weather, bus tickets? Search for its name. Skip the ad (1). Open the line with the exact name (2), check the maker and install it.
+    text: Search for an app you need, for example your bank, the weather or bus tickets. Skip the ad (1). Open the line with the exact name (2), check the maker and install it.
     image:
       src: media/shared/apps/results.svg
       alt: 'Search results in the store on a phone. Enlarged on the right: 1, a dark ad label in the first line. 2, the second line is ringed.'

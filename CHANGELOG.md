@@ -13,6 +13,8 @@ forks should read **Changed** and **Removed** before pulling).
 - Short names and addresses joined by a hyphen or a dot ("Smart-ID", "chatgpt.com" on the Open key) move to the next line whole instead of splitting.
 - A phone lesson read on a computer: "Do this on your phone" now also opens the steps of the phone paths (`/android/`, `/iphone/`, lessons 33 and 34) and the Open key's steps of lesson 32, and the phone's way back from another app stays off a computer's screen. Lesson 35 step 2 says to write the question on the phone, and a computer shows no Copy key there.
 - English lesson 32: the steps after the Google search name the booking page's tab (`inTab:` now works for another site's tab too), and "Tab gone?" still opens Google.
+- Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
+  (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
 - Lessons 12 and 26 read more plainly (beginner walk, round 8). Lesson 12: the sample step says what to do
   first, the own-message step says to skip it when there is no strange message, "call the bank, then the police"
@@ -221,14 +223,14 @@ forks should read **Changed** and **Removed** before pulling).
   `help.*` and `check.finish` words; nothing else is needed.
 - **Lesson 32: book a doctor's visit online** (level Confident, Android and iPhone). See
   what a search for free times shows, search for real without signing in, read the list on a phone
-  (it is wider than the screen), and book when a visit is needed. The English template names no
+  (it is wider than the screen), book when a visit is needed, and see how signing in goes. The English template names no
   country: its Open key leads to a search engine, and the booking website, the
   referral and the sign-in are `country:` places. New skill `book-doctor`.
 - **Lesson 33: free up space on your phone** (level Everyday, Android and iPhone). See what takes
-  the space (on Android first on a copy of Settings), delete long videos first and unused apps
-  second; deleted videos usually stay in the trash for 30 days and can come back, and a step of its
-  own empties the trash when the room is needed now. No paid storage, no "cleaner" apps. New skill
-  `free-space`.
+  the space, delete long videos first and unused apps second; deleted videos usually stay in the
+  trash for 30 days and can come back, and the last step empties it when the room is needed now. No
+  paid storage, no "cleaner" apps. Saved ticks of lessons 33 and 35 follow the new steps (migration
+  `1766801500_walk_33_35`). New skill `free-space`.
 - **Practise the whole loop: screenshot, ask AI, press what it says.** New practice screen `ask-ai`
   (a made-up ticket site with big keys, and a chat whose answers are written in advance and say so);
   lesson 26 starts with it instead of a page of small links.

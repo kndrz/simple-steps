@@ -5,8 +5,7 @@
 #   („iPhone“ – tik vaizdo kameros ženklas); per pokalbį – „Camera Flip (two curved arrows)“, „Camera Off (video
 #   camera with slash)“; „Video calls begin with the front camera enabled by default“; „To save data, make and
 #   answer calls when connected to Wi-Fi“ (https://faq.whatsapp.com/1862285217468140/, „Android“ ir „iPhone“
-#   versijos). Lietuviško vertimo puslapis neturi, todėl žodis „Call“ pamokoje nerašomas: 3 žingsnis sako
-#   „patvirtinkite skambutį“.
+#   versijos). Lietuviško vertimo puslapis neturi, todėl žodis „Call“ pamokoje nerašomas.
 # - „Messenger“: „From Chats, open a conversation with the person you want to video call. Tap Start video call“
 #   (viršuje dešinėje); „Calls made through the Messenger app … may use your data plan“
 #   (https://www.facebook.com/help/messenger-app/1414800065460231, „Android“ ir „iPhone“ versijos). Lietuviško
@@ -27,7 +26,7 @@
 # - Kameros ir mikrofono leidimo mygtukų žodžiai skiriasi pagal telefoną, todėl 3 žingsnis jų nevardija.
 # - Tikrame telefone šių žingsnių dar niekas nebandė: eiga – iš programėlių pagalbos puslapių.
 # Formatas („See, Do, Your own, Test“): 1 žingsnis – ką pamatysite (keturi ženklai, sunumeruoti), 2 ir 3 – tikras
-# skambutis, 4 – savas atvejis. Per skambutį pamokos skaityti neišeina, todėl ženklai parodomi prieš jį.
+# skambutis, 4 – kitam pokalbiui. Per skambutį pamokos skaityti neišeina, todėl ženklai parodomi prieš jį.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/calls/, media/shared/phone/).
 id: 35-video-call
 status: published
@@ -43,7 +42,7 @@ teaches: [video-call]
 uses: [copy-paste]
 platforms: [android, iphone]
 short:
-  - Pirma parašykite žmogui – „Ar galiu dabar paskambinti su vaizdu?“
+  - 'Pirma parašykite žmogui: „Ar galiu dabar paskambinti su vaizdu?“'
   - Pokalbio su juo viršuje spauskite vaizdo kameros ženklą ir palaukite, kol atsilieps.
   - Per pokalbį ekrane yra keturi ženklai – kamera, mikrofonas, dvi rodyklės ratu ir raudonas mygtukas.
   - Baigdami spauskite raudoną mygtuką.
@@ -63,7 +62,7 @@ steps:
 
       1. Kamera – išjungia ir įjungia jūsų vaizdą.
       2. Mikrofonas – išjungia ir įjungia jūsų garsą.
-      3. Dvi rodyklės ratu – apsuka kamerą.
+      3. Dvi rodyklės ratu – perjungia kamerą: žmogus mato tai, kas priešais jus.
       4. Raudonas mygtukas – baigia pokalbį.
     image:
       src: media/shared/calls/in-call.svg
@@ -84,19 +83,22 @@ steps:
     kind: do
     away: true
     text: |
-      Žmogus atsakė „taip“? To paties pokalbio viršuje spauskite vaizdo kameros ženklą (1). Ekrane atsirado klausimas? Leiskite naudoti kamerą ir mikrofoną, patvirtinkite skambutį. Palaukite, kol žmogus atsilieps. Pasikalbėję spauskite raudoną mygtuką (2).
+      Žmogus atsakė „taip“? To paties pokalbio viršuje spauskite vaizdo kameros ženklą (1).
+
+      Leiskite naudoti kamerą ir mikrofoną. Palaukite, kol žmogus atsilieps.
+
+      Pasikalbėję spauskite raudoną mygtuką (2).
     image:
       src: media/shared/calls/start-end.svg
       alt: 'Du telefonai. 1 – pokalbio viršuje, šalia žmogaus vardo, apibrėžtas vaizdo kameros ženklas. 2 – vaizdo skambučio apačioje apibrėžtas raudonas mygtukas su rageliu.'
     tip: Niekas neatsiliepia? Spauskite raudoną mygtuką ir pabandykite vėliau. Žmogus jūsų nemato? Spauskite kameros ženklą – kamera gali būti išjungta.
   - title: Parodykite, ką matote
-    kind: do
-    away: true
+    kind: read
     text: |
-      Kam dar norite paskambinti – šeimai, draugui, kolegai? Parašykite ir paskambinkite. Šį kartą parodykite, ką matote: per pokalbį spauskite dvi rodykles ratu. Žmogus matys tai, kas priešais jus. Paspauskite dar kartą – vėl matys jus.
+      Kitą kartą parodykite, kas priešais jus: gėlę, sodą, naują virtuvę. Per pokalbį spauskite dvi rodykles ratu. Paspauskite dar kartą – vėl matys jus.
     image:
       src: media/shared/calls/turn-camera.svg
       alt: 'Du telefonai su vaizdo skambučiu. Kairėje apibrėžtas ženklas su dviem rodyklėmis ratu, mažame langelyje – jūs. Dešinėje mažame langelyje – gėlė vazonėlyje: kamera apsukta.'
-    tip: Abu turite „iPhone“? Galite skambinti ir per „FaceTime“. Atverkite **FaceTime**, spauskite **Naujas skambutis**, pasirinkite žmogų ir spauskite **FaceTime**. Ten pokalbį baigia raudonas mygtukas su kryželiu.
+    tip: Abu turite „iPhone“? Galite skambinti ir per „FaceTime“. Ten pokalbį baigia raudonas mygtukas su kryželiu.
 ---
 Nieko naujo diegti nereikia: skambinsite iš programėlės, kuria jau rašote žinutes.

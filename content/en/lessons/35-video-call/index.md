@@ -5,7 +5,7 @@
 #   (on an iPhone the video camera sign alone); during a call "Camera Flip (two curved arrows)", "Camera Off
 #   (video camera with slash)"; "Video calls begin with the front camera enabled by default"; "To save data,
 #   make and answer calls when connected to Wi-Fi" (https://faq.whatsapp.com/1862285217468140/, the Android and
-#   the iPhone version). The word Call is not taught: step 3 says "confirm the call".
+#   the iPhone version). The word Call is not taught.
 #   Translating: read this page in your language and keep to the sign.
 # - Messenger: "From Chats, open a conversation with the person you want to video call. Tap Start video call"
 #   (top right); "Calls made through the Messenger app … may use your data plan"
@@ -27,11 +27,11 @@
 #   does not name them.
 # - Nobody has tried these steps on a real phone yet: the flow comes from the apps' help pages.
 # The format (See, Do, Your own, Test): step 1 shows what you will see (four signs, numbered), steps 2 and 3
-# are the real call, step 4 is your own case. Nobody can read a lesson during a call, so the signs come first.
+# are the real call, step 4 is for the next call. Nobody can read a lesson during a call, so the signs come first.
 # The pictures are drawings without words, shared by all languages (media/shared/calls/, media/shared/phone/).
 id: 35-video-call
 status: published
-translatedFrom: {lang: lt, source: "bd639e1464df", practice: "9651338017dc"}
+translatedFrom: {lang: lt, source: "0e79e1bb009a", practice: "7867e1910378"}
 order: 115
 group: talk
 reviewed: 2026-12-24
@@ -60,11 +60,11 @@ steps:
   - title: Four signs in a call
     kind: read
     text: |
-      When the person answers, you see them, and yourself in the corner. The screen has four signs:
+      You see the person, and yourself in the corner. The screen has four signs:
 
       1. The camera switches your picture off and on.
       2. The microphone switches your sound off and on.
-      3. Two arrows in a circle turn the camera round.
+      3. Two arrows in a circle show what is in front of you.
       4. The red button ends the call.
     image:
       src: media/shared/calls/in-call.svg
@@ -74,7 +74,7 @@ steps:
     kind: do
     away: true
     text: |
-      Open your chat with the person in the app you already write to them in, Messenger, WhatsApp or another. Write this question and send it. Reading on your phone? Copy the question, hold a finger in the box and press **Paste**.
+      Open your chat with the person in the app you already use to write to them (Messenger, WhatsApp or another). Write this question and send it. Reading on your phone? Copy the question, hold a finger in the box and press **Paste**.
     prompt: Can I video call you now?
     image:
       src: media/shared/phone/paste.svg
@@ -85,19 +85,22 @@ steps:
     kind: do
     away: true
     text: |
-      Did the person answer “yes”? At the top of the same chat, press the video camera sign (1). Does a question appear? Allow the camera and the microphone, and confirm the call. Wait until the person answers. When you have talked, press the red button (2).
+      They said “yes”? At the top of the same chat, press the video camera sign (1).
+
+      Allow the camera and the microphone. Wait until the person answers.
+
+      When you have talked, press the red button (2).
     image:
       src: media/shared/calls/start-end.svg
       alt: 'Two phones. 1, at the top of a chat, beside the name of the person, the video camera sign is ringed. 2, at the bottom of a video call, the red button with a handset is ringed.'
     tip: Nobody answers? Press the red button and try later. The person cannot see you? Press the camera sign. The camera may be off.
   - title: Show what you see
-    kind: do
-    away: true
+    kind: read
     text: |
-      Whom else do you want to call, family, a friend, a colleague? Write to them and call. This time show what you see. During the call, press the two arrows in a circle. The person sees what is in front of you. Press again and they see you.
+      Next time, show what is in front of you: a flower, the garden, a new kitchen. During the call, press the two arrows in a circle. Press again and they see you.
     image:
       src: media/shared/calls/turn-camera.svg
       alt: 'Two phones in a video call. On the left the sign with two arrows in a circle is ringed, and the small picture shows you. On the right the small picture shows a flower in a pot: the camera is turned.'
-    tip: Do you both have an iPhone? You can also call with FaceTime. Open **FaceTime**, press **New Call**, choose the person and press **FaceTime**. There a red button with a cross ends the call.
+    tip: Do you both have an iPhone? You can also call with FaceTime. There a red button with a cross ends the call.
 ---
 There is nothing new to install: you call from the app you already write messages in.
