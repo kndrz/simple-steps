@@ -765,6 +765,50 @@ test('Try it on phones from 320 to 412px, every language: what the first task as
 });
 
 /**
+ * The web font come late (a slow line; font-display: swap): the step first placed in the fallback
+ * font, then in its own (PR 43's CI, 2026-12-24: at 320 × 568 the bubble lesson 10 asks to press,
+ * hidden under Back / Next in the fallback font, stayed unseen above them once the font came).
+ * What the first task asks to press, a part of the screen, is shown whole above Back / Next all
+ * the same, as with the font at once. English steps on the first iPhone SE.
+ */
+test('Try it with a late web font at 320 × 568: what the first task asks to press is shown above Back / Next', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
+  const paths = tryItSteps().filter((p) => p.startsWith('en/') && /"do":"tap"/.test(readFileSync(`dist/${p}index.html`, 'utf8')));
+  test.setTimeout(60_000 + paths.length * 3_000);
+  await page.route('**/*.woff2', async (route) => {
+    await new Promise((done) => setTimeout(done, 300));
+    await route.continue();
+  });
+  await page.setViewportSize({ width: 320, height: 568 });
+  const wrong: string[] = [];
+  for (const path of paths) {
+    await page.goto(path);
+    await page.evaluate(async () => {
+      await new Promise((done) => setTimeout(done, 400));
+      await document.fonts.ready;
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    });
+    const miss = await page.evaluate(() => {
+      const task = JSON.parse(document.querySelector('[data-try-data]')!.textContent ?? '{}').tasks[0] as { do: string; target: string[] };
+      if (task.do !== 'tap') return '';
+      const keys = Math.min(document.querySelector('.player-nav')!.getBoundingClientRect().top, window.innerHeight);
+      const parts = task.target
+        .flatMap((id) => [...document.querySelectorAll<HTMLElement>(`[data-try-screen] [data-part="${CSS.escape(id)}"]`)])
+        .filter((el) => el.getClientRects().length > 0 && !el.closest('[hidden]'));
+      const ok = parts.some((el) => {
+        const r = el.getBoundingClientRect();
+        return el.checkVisibility({ opacityProperty: true }) && r.top >= -0.5 && r.bottom <= keys + 0.5;
+      });
+      return ok
+        ? ''
+        : `${task.target.join(' or ')}: ${parts.map((el) => `${Math.round(el.getBoundingClientRect().top)} ${el.className}`).join(', ') || 'nowhere'} (keys at ${Math.round(keys)})`;
+    });
+    if (miss) wrong.push(`/${path}: ${miss}`);
+  }
+  expect(wrong).toEqual([]);
+});
+
+/**
  * Text twice as big on a phone (look round 4): a drawn screen gives its words the room (a thin
  * frame, a row without its drawn icon, a switch under its name, src/styles/practice.css). A word
  * breaks inside only when it is long, wider than 60% of the screen: before, "Nauj|as pokal|bis".
