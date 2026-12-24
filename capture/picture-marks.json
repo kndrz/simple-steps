@@ -1,7 +1,7 @@
 {
   "about": "Marks on step pictures: x, y, width, height in pixels of the file. Written by scripts/picture-marks.mjs; fix by hand if a find is wrong.",
   "pictures": {
-    "2855ce8935f2238b": {
+    "95652dbeade2c134": {
       "file": "media/en/00-how-to-use/1.webp",
       "size": [1200,900],
       "marks": [
@@ -35,7 +35,7 @@
         [292,492,188,64]
       ]
     },
-    "eaa83a0d034126f8": {
+    "16958fde1e6dd60b": {
       "file": "media/en/00-how-to-use/6.webp",
       "size": [1200,900],
       "marks": [
@@ -112,7 +112,7 @@
         [432,724,188,64]
       ]
     },
-    "3a3467c51595dd19": {
+    "84a03dcc3ff2e5c3": {
       "file": "media/lt/00-how-to-use/1.webp",
       "size": [1200,900],
       "marks": [
@@ -146,7 +146,7 @@
         [292,492,188,64]
       ]
     },
-    "e4bc0510e1724d81": {
+    "d97b629405a5fb41": {
       "file": "media/lt/00-how-to-use/6.webp",
       "size": [1200,900],
       "marks": [
