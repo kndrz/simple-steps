@@ -3,8 +3,8 @@
 # Faktai patikrinti 2026-12-24:
 # - „Android“ („Google“ programėlė „Laikrodis“): „Palieskite Signalas“, „palieskite Pridėti“, nustatykite valandą ir
 #   minutes, „Palieskite Gerai“ (https://support.google.com/android/answer/2840926?hl=lt, skaityta 2026-12-24).
-#   „Pridėti“ ekrane – pliuso mygtukas, todėl tekstas sako **+**. „Samsung“ žodžiai netikrinti: 4 žingsnio tip
-#   sako, kur ieškoti išsaugojimo mygtuko.
+#   „Pridėti“ ekrane – pliuso mygtukas, todėl tekstas sako **+**. „Samsung“ laikrodis rodo ratukus ir „Išsaugoti“
+#   apačioje (peržiūra, vidutinis–aukštas patikimumas, „One UI“): 4 žingsnio tip.
 # - „iPhone“ („iOS 26“): „Open the Clock app, then tap the Alarms tab. Tap the Add button“ (pliusas), nustatykite
 #   laiką, „Tap the Done button (the checkmark icon)“ (https://support.apple.com/en-gb/118444). Lietuviškas skilties
 #   pavadinimas neperskaitytas, todėl 3 žingsnis sako „žadintuvo ženklą apačioje“, o 5 – „varnelę“.
@@ -25,11 +25,11 @@ short:
   - Atidarykite programėlę **Laikrodis**.
   - „Android“ telefone paspauskite **Signalas**, tada **+**. Nustatykite laiką ir paspauskite **Gerai**.
   - „iPhone“ telefone paspauskite žadintuvo ženklą apačioje, tada **+**. Nustatykite laiką ir paspauskite varnelę.
-  - Nustatytą laiką telefonas suskambės, net jei ekranas užrakintas.
+  - Nustatytu laiku telefonas suskambės, net jei ekranas užrakintas.
 steps:
   - title: Kam to reikia
     kind: read
-    text: Žadintuvas nebūna tik rytui. Jis primins išgerti vaistus, išeiti pas gydytoją ar pasiimti vaikus.
+    text: Žadintuvas – ne tik rytui. Jis primins išgerti vaistus, išeiti pas gydytoją ar pasiimti vaikus.
     example:
       call:
         - them: Vizitas pas gydytoją rytoj 10 valandą. Prašome nevėluoti.
@@ -68,7 +68,7 @@ steps:
       src: media/shared/basics/alarm-time-android.svg
       alt: 'Du „Android“ telefonai su laikrodžio langu. 1 – viršuje apibrėžti valandų ir minučių laukeliai. 2 – nustačius laiką, apačioje dešinėje apibrėžtas mygtukas.'
       marked: [Gerai]
-    tip: Mygtuko „Gerai“ nėra? Paspauskite tą, kuris išsaugo, dažnai ekrano apačioje.
+    tip: „Samsung“ telefone pirštu sukite valandas ir minutes, tada apačioje paspauskite **Išsaugoti**.
   - title: Nustatykite laiką
     kind: do
     only: [iphone]
@@ -79,4 +79,4 @@ steps:
       src: media/shared/basics/alarm-time-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apibrėžta paryškinta valandų ir minučių eilutė. 2 – viršuje dešinėje apibrėžta varnelė mėlyname apskritime.'
 ---
-Žadintuvas sąraše įjungtas. Nebereikia? Išjunkite jo jungiklį sąraše.
+Žadintuvas jau įjungtas sąraše. Nebereikia? Išjunkite jo jungiklį.
