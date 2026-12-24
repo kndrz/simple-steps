@@ -7,12 +7,6 @@ forks should read **Changed** and **Removed** before pulling).
 
 ## [Unreleased]
 
-### Changed
-- **Lessons 36 and 37, plainer words** after a beginner's walk: lesson 36 moves to level Everyday (it has no
-  AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
-  "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
-  in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
-
 ### Removed
 - The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).
   Rules `first-visit` and the Open key's name in the text: the Open key names the cookie window
@@ -26,6 +20,8 @@ forks should read **Changed** and **Removed** before pulling).
   your `askAi.lesson` to the lesson that teaches the screenshot.
 
 ### Added
+- Phones get an 800 px copy of each big step picture (made at build time, `public/` unchanged):
+  lesson 0's pictures drop from about 70 KB to about 30 KB each on a phone, and look the same.
 - Every page preloads the font files its own text needs, so on slow mobile data the text no
   longer jumps when the font arrives (build step, no change to the look).
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
@@ -1198,6 +1194,7 @@ forks should read **Changed** and **Removed** before pulling).
   `start.lesson` and `start.where`.
 
 ### Fixed
+- The screenshot in a worked example no longer loads late and pushes the words below it down.
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag

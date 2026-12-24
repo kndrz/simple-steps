@@ -54,7 +54,8 @@ const t = makeT(lang);
           'me' in turn ? (
             <div class="example-me">
               <span class="visually-hidden" lang={lang}>{t('example.me')}</span>
-              {turn.image && <img class="example-shot" src={asset(turn.image.src)} alt={turn.image.alt} loading="lazy" decoding="async" />}
+              {/* Not lazy: the picture sits in the first screen, and a late one pushes the words below it down. */}
+              {turn.image && <img class="example-shot" src={asset(turn.image.src)} alt={turn.image.alt} decoding="async" />}
               <Fragment set:html={renderMarkdown(turn.me, contentLang, source)} />
             </div>
           ) : (
