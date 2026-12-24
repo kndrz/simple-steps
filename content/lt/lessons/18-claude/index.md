@@ -69,7 +69,6 @@ steps:
             - Per 5 dienas pateikti jį muitinei arba siuntos vežėjui.
   - title: Prisijunkite prie „Claude“
     kind: do
-    away: notice
     open: {url: https://claude.ai, name: Claude}
     text: |
       Mygtukai angliški. Rašyti galite lietuviškai.

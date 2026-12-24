@@ -70,7 +70,6 @@ steps:
             - Within 5 days, send it to customs or to the delivery company.
   - title: Sign in to Claude
     kind: do
-    away: notice
     open: {url: https://claude.ai, name: Claude}
     text: |
       The buttons are in English. You can write in your own language.
