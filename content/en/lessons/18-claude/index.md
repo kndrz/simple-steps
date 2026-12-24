@@ -75,8 +75,9 @@ steps:
       The buttons are in English. You can write in your own language.
     there: There, press **Continue with Google**, type your number and the SMS code, then **Verify code**.
     image:
-      src: media/shared/claude/open.svg
-      alt: A browser window. The address bar at the top shows claude.ai and is circled. Under it is the Claude sign-in page, with a button for a Google account, a field for an email address and a dark button.
+      src: media/shared/claude/sign-in.svg
+      alt: A browser window with claude.ai in the address bar. On the Claude sign-in page, the top button, for a Google account, is circled. Under it are a field for an email address and a dark button.
+      marked: [Continue with Google]
     tip: 'On an Android phone, a card “Get the app” sits above the form: do not press it. The phone number cannot be changed later. Read the code in the notification, without opening the message. No Google account? Type your email and press **Continue with email**.'
   - title: Ask it yourself
     kind: do

@@ -74,8 +74,9 @@ steps:
       Mygtukai angliški. Rašyti galite lietuviškai.
     there: Ten spauskite **Continue with Google**, įrašykite numerį ir SMS kodą, tada **Verify code**.
     image:
-      src: media/shared/claude/open.svg
-      alt: Naršyklės langas. Viršuje apibrėžta adreso eilutė, joje parašyta claude.ai. Po ja – „Claude“ prisijungimo puslapis – mygtukas „Google“ paskyrai, laukelis el. pašto adresui ir tamsus mygtukas.
+      src: media/shared/claude/sign-in.svg
+      alt: Naršyklės langas, adreso eilutėje claude.ai. „Claude“ prisijungimo puslapyje apibrėžtas viršutinis mygtukas – „Google“ paskyrai. Po juo laukelis el. pašto adresui ir tamsus mygtukas.
+      marked: [Continue with Google]
     tip: '„Android“ telefone virš formos yra kortelė „Get the app“: jos nespauskite. Telefono numerio vėliau pakeisti negalima. Kodą skaitykite pranešime, žinutės neatidarę. Be „Google“: įrašykite el. paštą ir spauskite **Continue with email**.'
   - title: Paklauskite patys
     kind: do
