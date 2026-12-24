@@ -1,0 +1,31 @@
+# „Pasitikrinkite“ 42 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys numerį išsaugo savo telefone (2–5 žingsniai).
+check:
+  - question: Jums paskambino elektrikas. Po savaitės vėl jo prireiks. Kaip lengviausiai jį rasite?
+    answers:
+      - text: Išsaugau numerį su vardu dabar.
+        right: true
+        why: Po savaitės jį rasite pagal vardą per kelias sekundes.
+      - text: Ieškosiu skambučių sąraše.
+        why: Per savaitę jame atsiras daug kitų skambučių. Numerį sunku atskirti.
+      - text: Įsiminsiu numerį.
+        why: Devynių skaitmenų lengva neįsiminti. Išsaugokite jį telefone.
+  - question: Kokį vardą rašyti, kad greitai rastumėte?
+    answers:
+      - text: Pagal tai, kaip ieškosite, pavyzdžiui, „Elektrikas Tomas“.
+        right: true
+        why: Prisiminsite darbą ar vardą ir rasite.
+      - text: Tik raides, pavyzdžiui, „T“.
+        why: Po mėnesio sunku prisiminti, kas tai. Parašykite visą vardą.
+      - text: Nieko. Užtenka numerio.
+        why: Be vardo numeris – tik skaičiai. Vardas padeda jį rasti.
+  - question: 'Iš nežinomo numerio žinutė: „Mama, čia mano naujas numeris. Išsisaugok.“ Ką darote?'
+    answers:
+      - text: Iškart išsaugau.
+        why: Taip dažnai prasideda sukčiai. Pirma patikrinkite.
+      - text: Paskambinu vaikui senuoju numeriu ir paklausiu.
+        right: true
+        why: Taip sužinosite, ar žinutę tikrai parašė jis. Išsaugokite tik patikrinę.
+      - text: Atsakau ir paprašau paskambinti.
+        why: Sukčiai gali paskambinti. Skambinkite patys senuoju numeriu.

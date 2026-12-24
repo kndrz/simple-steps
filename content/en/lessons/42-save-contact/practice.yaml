@@ -1,0 +1,31 @@
+# "Check yourself" for lesson 42 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new
+# example and asks to judge it. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner saves a number on their own phone (steps 2–5).
+check:
+  - question: An electrician called you. In a week you will need them again. What is the easiest way to find them?
+    answers:
+      - text: I save the number with a name now.
+        right: true
+        why: In a week you find it by name in a few seconds.
+      - text: I will look in the calls list.
+        why: In a week many other calls land there. The number is hard to tell apart.
+      - text: I will remember the number.
+        why: A long string of digits is easy to forget. Save it on the phone.
+  - question: What name do you write so you find it fast?
+    answers:
+      - text: The way you will search, for example “Tom electrician”.
+        right: true
+        why: You remember the job or the name, and you find it.
+      - text: Just a letter, for example “T”.
+        why: A month later it is hard to remember who that is. Write the whole name.
+      - text: Nothing. The number is enough.
+        why: Without a name a number is just digits. The name helps you find it.
+  - question: 'A message from an unknown number: “Mum, this is my new number. Save it.” What do you do?'
+    answers:
+      - text: I save it at once.
+        why: Scams often start like this. Check first.
+      - text: I call my child on the old number and ask.
+        right: true
+        why: That way you know whether they really wrote it. Save it only after checking.
+      - text: I reply and ask them to call.
+        why: Scammers can call too. Call the old number yourself.
