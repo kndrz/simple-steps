@@ -69,7 +69,9 @@ describe('UI strings', () => {
     expect(formatMessage('en', times, {})).toBe(times);
     expect(formatMessage('pl', '{n, plural, one {# plik} other {# plików}}', { n: 3 })).toBe('3 plików');
     expect(makeT('en', fake('en'))('save.err.wrong', { left: 1 })).toBe('This code is not right. You can try 1 more time.');
-    expect(makeT('lt', fake('lt'))('save.err.wrong', { left: 2 })).toBe('Kodas neteisingas. Dar galite bandyti 2 kartus.');
+    // A fork may drop lt.json (npm run fork-test does).
+    if (localeFiles.lt)
+      expect(makeT('lt', fake('lt'))('save.err.wrong', { left: 2 })).toBe('Kodas neteisingas. Dar galite bandyti 2 kartus.');
     expect(messageArgs(times)).toEqual(['left', 'name']);
     expect(pluralFormsFor('lt')).toEqual(expect.arrayContaining(['one', 'few', 'other']));
     expect(pluralFormsFor('lt')).not.toContain('many'); // fractions only
