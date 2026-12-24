@@ -16,7 +16,7 @@ status: published
 order: 114
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "dd52828d01c8", practice: "ba6622c7bd05"}
+translatedFrom: {lang: lt, source: "9fee416f1c87", practice: "ba6622c7bd05"}
 title: Set an alarm on your phone
 summary: Your phone can remind you to get up, take your pills or leave on time. You set an alarm in a minute.
 minutes: 3
@@ -27,7 +27,7 @@ platforms: [android, iphone]
 short:
   - Open the **Clock** app.
   - On Android, press **Alarm**, then **+**. Set the time and press **OK**.
-  - On iPhone, press the alarm clock sign at the bottom, then **+**. Set the time and press the checkmark.
+  - On iPhone, press the alarm clock sign at the bottom, then **+**. Set the time and press the checkmark at the top right.
   - At the time you set, the phone rings, even when the screen is locked.
 steps:
   - title: Why it helps
@@ -42,7 +42,7 @@ steps:
     only: [android]
     away: true
     text: |
-      Open the **Clock** app. Press **Alarm** (1), then **+** (2).
+      Open the **Clock** app. Press **Alarm** (1), then **+** (2). On a Samsung phone, **+** is often at the top.
     image:
       src: media/shared/basics/alarm-add-android.svg
       alt: 'Two Android phones. 1: at the bottom, the alarm clock sign is outlined. 2: in the list of alarms, the key with a plus at the bottom is outlined.'
@@ -66,20 +66,23 @@ steps:
     only: [android]
     away: true
     text: |
-      Press the hours and set them, then the minutes (1). Press **OK** (2).
+      On the round clock, press the hour, then the minutes (1). Check AM or PM, then press **OK** (2). The alarm shows in the list with its switch on.
+
+      On a Samsung phone, turn the hours and minutes with your finger, then press “Save” at the bottom.
     image:
       src: media/shared/basics/alarm-time-android.svg
       alt: 'Two Android phones with a clock box. 1: at the top, the hour and minute boxes are outlined. 2: with the time set, the key at the bottom right is outlined.'
       marked: [OK]
-    tip: On a Samsung phone, turn the hours and minutes with your finger, then press **Save** at the bottom.
+    tip: Alarm not needed any more? Switch it off in the list.
   - title: Set the time
     kind: do
     only: [iphone]
     away: true
     text: |
-      Turn the hours and minutes with your finger (1). Then press the checkmark at the top right (2).
+      Turn the hours and minutes with your finger (1). Then press the checkmark at the top right (2); on an older iPhone, the word in that place. The alarm shows in the list with its switch on.
     image:
       src: media/shared/basics/alarm-time-iphone.svg
       alt: 'Two iPhones. 1: the highlighted row of hours and minutes is outlined. 2: at the top right, the checkmark in a blue circle is outlined.'
+    tip: Alarm not needed any more? Switch it off in the list.
 ---
-Your alarm is now on in the list. Not needed any more? Switch it off there.
+An alarm needs no internet: it rings without it.
