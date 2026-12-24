@@ -1,73 +1,32 @@
-# "Try it" and "Check yourself" for lesson 30 (docs/LESSONS.md, "Try it").
-# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The page, its address
-# (….example) and the people are made up; the address stays as it is. No real names, no real companies.
-try:
-  step: 3
-  screen: browser
-  words:
-    pages:
-      - id: ad
-        address: profit.example
-        title: A TV host tells how to earn money every month
-        lines: ['No risk. Only a few places left.', 'Leave your number and a consultant will call you.']
-        links:
-          - { id: form, text: Leave your number }
-          - { id: video, text: Watch the video }
-  tasks:
-    - do: tap
-      target: back
-      show: ad
-      ask: You pressed an ad and this page opened. Type nothing here. Go back out of the page.
-      wrong:
-        form: This is where a number is left. It is what the scammers want.
-        video: The video only talks you into staying. Leave the page.
-      feedback:
-        right: You left and gave nothing away. Closing the page's tab works too.
-        again: Do not press the links of the page. Look for the arrow that takes you back.
-        hint: The **Back** arrow is at the top, next to the address.
-    - do: choose
-      show: ad
-      ask: What do scammers want your phone number for?
-      options:
-        - text: To call me and talk me into sending money.
-          right: true
-        - text: To send me more information.
-        - text: For nothing. A number is not money yet.
-      feedback:
-        right: A “consultant” calls, and more than once. Without your number they cannot find you.
-        again: The number is for calling you. Then they talk you into sending money.
-        hint: The ad asks for a number. Think of who calls then.
-  done:
-    text: You left no number and you left the page. That is all it takes.
-    show: ad
-
-# "Check yourself". Translating: keep the order of the answers, right: and the picture file.
+# "Check yourself" for lesson 30 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example
+# to judge. Translating: translate the words, keep the order of the answers and right:.
+# No "Try it" screen: the learner sends the words of the ad straight to the real AI (step 2).
+# The ads, the people and the amounts are made up: no real names, no real companies.
 check:
-  - question: On a social network you see an ad. A well-known TV host tells how they earned thousands in a month. Under it is a field for your phone number. What do you do?
-    image:
-      src: media/shared/safety/fake-ad.svg
-      alt: 'An ad on a phone, its parts enlarged. 1: a photo of a person, with a star. 2: a line that climbs, and coins. 3: a field for a phone number and a key under it.'
+  - question: Which ad is suspicious?
     answers:
-      - text: I leave no number. I close the ad.
+      - text: “Winter tyres 20% off until Sunday.”
+        why: 'An ordinary sale: no famous face, no promise of profit.'
+      - text: '“A famous doctor: these drops cure your joints in a week. Leave your number.”'
         right: true
-        why: A known face, a sure profit and “leave your number” are all three signs. Without your number, nobody can call you.
-      - text: I leave my number, only to find out more.
-        why: Then a “consultant” calls and talks you into sending money. They call more than once.
-      - text: I share the ad with friends. It may be useful to them.
-        why: Then even more people would see the ad. Better tell your friends that it is a scam.
-  - question: The ad holds a video. A well-known person, in their own voice, invites you to invest. Does that prove the offer is real?
+        why: A famous face, a miracle and a request for your number are the signs of a fake ad.
+      - text: “A cafe in town is looking for a cook.”
+        why: 'An ordinary job ad: it promises no profit and asks for no number.'
+  - question: 'A friend says: “But she speaks in the video herself!” What do you answer?'
     answers:
-      - text: No. AI can make such a video.
+      - text: AI can make the face and the voice. Look on her own website.
         right: true
-        why: AI makes a new recording out of real ones, with the same face and voice. The person never said it.
-      - text: Yes. I can see the face and hear the voice.
-        why: AI can copy a face and a voice. Check on the person's or the company's own website.
-  - question: A week ago you left your number, and yesterday you sent money to the “consultant”. Now you see it is a scam. What do you do first?
+        why: Scammers make such a video out of real recordings. The person's own website says nothing about it.
+      - text: Then it must be true.
+        why: 'Today a face and a voice prove nothing: AI can make both.'
+      - text: Put in a little and see.
+        why: Even a little would go to the scammers, and then they would ask for more.
+  - question: 'The “consultant” says you get your profit once you send a fee of 500. What do you do?'
     answers:
-      - text: I call my bank.
+      - text: I send nothing and call my bank.
         right: true
-        why: The bank can sometimes still stop the payment. The sooner you call, the better.
-      - text: I send more. The “consultant” promises I will then get it all back.
-        why: That is how scammers take money a second time. End all contact with them and call your bank.
-      - text: I tell nobody. It is embarrassing.
-        why: It happens to careful people too. While you stay silent, the bank cannot stop anything.
+        why: There is no profit. Scammers ask for “one more payment” again and again.
+      - text: I send it. The profit is bigger anyway.
+        why: There is no profit. After this fee comes the next one.
+      - text: I bargain for a smaller fee.
+        why: Any fee would go to the scammers. Send nothing and call your bank.
