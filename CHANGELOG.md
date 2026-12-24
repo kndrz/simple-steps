@@ -17,6 +17,17 @@ forks should read **Changed** and **Removed** before pulling).
 - The lines after an Open key are numbered only after a numbered key (lesson 28's computer steps began a list at 3).
 - In a lesson for phones only, read on a computer, a step's **Copy** key stays plain and Next takes the amber: the
   words are copied on the phone. The come-back card reads „Palikite šią pamoką atvertą, tada grįžkite čia.“
+- **"Continue" after every step opens the questions.** A lesson whose steps are all done but whose
+  questions page was left before "Finish the lesson" is "Steps done, the questions are left" on My
+  progress, the card, the lists and its cover, and every "Continue" key opens its questions and says
+  "Answer the questions" (it said "Finished: 0" and led back to the last step). New keys: `home.continueCheck`, `lessons.toCheck`,
+  `progress.checkLeft`, `progress.checkCount`.
+- **One "next lesson" everywhere.** Home's giant key, "next for you" in the lists and the end of a
+  lesson follow one rule (`nextLessonId`): the lesson under way that was touched last, as My
+  progress continues it (a half-done lesson stays first after another one is finished, and after a
+  card restore), else the next one in the walking order not finished yet. Before, the end page, home and the list could
+  name three different lessons. The end of a lesson no longer offers a lesson without steps.
+  A finished lesson's own page says "Done", and its key says "Go through it again" (`lessons.again`).
 - **Clearer level names.** The third level was called "New to AI" (lt "DI naujokams") but also holds lessons with
   no AI, such as browser extensions, so it is now **Confident steps** (lt "Drąsesni žingsniai"). The second level,
   **Everyday** (lt "Kasdien", which read as an adverb), is now **Everyday basics** (lt "Kasdieniai reikalai"). The summaries follow.

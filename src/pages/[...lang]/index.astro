@@ -23,7 +23,7 @@ import LearnerPictures from '../../components/LearnerPictures.astro';
 import LookBack from '../../components/LookBack.astro';
 import WhoTiles from '../../components/WhoTiles.astro';
 import { loadConfig } from '../../lib/config';
-import { fill, groupsFor, lessonLevelsFor, lessonsFor, startLessonsFor, whereFor } from '../../lib/content';
+import { fill, groupsFor, hasCheck, lessonLevelsFor, lessonsFor, startLessonsFor, whereFor } from '../../lib/content';
 import { makeT } from '../../lib/i18n';
 import { localePaths } from '../../lib/paths';
 import { variantsOf } from '../../lib/progress/devices';
@@ -56,15 +56,16 @@ const startHref = tryFirst ? localeHref(lang, 'lessons', tryFirst.slug, 1) : que
 // when it is in another language (a lesson not translated yet).
 const [tryBefore, tryAfter] = t('home.tryHint', { title: '\u0000' }).split('\u0000');
 const data = jsonForScript(
-  lessons.map((l) => ({
+  await Promise.all(lessons.map(async (l) => ({
     id: l.slug,
     title: fill(l.data.title, l.lang, l.source),
     steps: l.data.steps.length,
     variants: variantsOf(l.data),
     ticks: ticksOf(l.data),
+    check: await hasCheck(l),
     draft: l.data.draft,
     url: localeHref(lang, 'lessons', l.slug),
-  })),
+  }))),
 );
 ---
 <Base lang={lang} title={config.siteName[lang] ?? config.siteName[config.defaultLocale] ?? ''} description={t('home.lead')}>
@@ -106,6 +107,8 @@ const data = jsonForScript(
           data-start
           data-continue={t('home.continue')}
           data-continue-hint={t('home.continueHint', { title: '{title}', n: '{n}', total: '{total}' })}
+          data-continue-check={t('home.continueCheck', { title: '{title}' })}
+          data-to-check={t('lessons.toCheck')}
           data-next={t('home.nextLesson')}
           data-all={t('home.allLessons')}
           data-all-hint={t('player.allDone')}
