@@ -997,8 +997,10 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
 }
 
 /**
- * What each recipe's steps look like (docs/LESSONS.md, "Recipes"), as hints: the shapes come from
- * 23 lessons, so they warn until more lessons show they hold. Each check returns what is off.
+ * What each recipe's steps look like (docs/LESSONS.md, "Recipes"), as hints. Each check returns what
+ * is off. The lesson pattern (rule `pattern`) took over the shape: See (a read step) and Do, Your own
+ * (two do steps) is a lesson of three, so the old counts ("at least 3 do steps" in a how-to and an
+ * app tour) went; what is left does not pull against it.
  */
 export const RECIPE_SHAPES: Record<Recipe, (count: Record<StepKind, number>, total: number, lesson: Lesson, tryStep?: number) => string[]> =
   {
@@ -1011,7 +1013,6 @@ export const RECIPE_SHAPES: Record<Recipe, (count: Record<StepKind, number>, tot
               : `after the Try it screen (step ${tryStep}) comes "do it for real": a do step after it`,
           ]
         : [
-            n.do < 3 ? `a how-to walks through a task: at least 3 do steps (it has ${n.do})` : '',
             n.do * 2 < total ? `most steps of a how-to are do steps: ${n.do} of ${total} here (is it recipe understand or stay-safe?)` : '',
             n.do > 8 ? `${n.do} do steps: a how-to of more than 8 is two tasks, so make it two lessons` : '',
           ],
@@ -1022,7 +1023,7 @@ export const RECIPE_SHAPES: Record<Recipe, (count: Record<StepKind, number>, tot
       lesson.explain ? '' : 'an understand lesson carries one everyday comparison: add explain: (docs/LESSONS.md#explain-it-simply)',
       n.read * 2 < total ? `most steps of an understand lesson are read steps: ${n.read} of ${total} here (is it a how-to?)` : '',
     ],
-    'app-tour': (n) => [n.do < 3 ? `an app tour opens the app and uses its main places: at least 3 do steps (it has ${n.do})` : ''],
+    'app-tour': () => [],
   };
 
 /**
@@ -1078,22 +1079,8 @@ function checkRecipe(lesson: Lesson, add: Add, tryStep?: number) {
     );
   }
   if (lesson.draft || lesson.steps.length === 0) return;
-  // No Try it, but the step one would stand on is done in another app: the learner does it there for
-  // the first time, with nothing to practise it on (the step a Try it may take, as above). A step
-  // with an Open key is done on that site; its other app is a side trip (lesson 11 step 1 on a phone).
-  if (!tryStep) {
-    const dos = lesson.steps.flatMap((s, i) => (s.kind === 'do' ? [i + 1] : []));
-    const room = lesson.recipe && TASK_PER_STEP.includes(lesson.recipe) ? dos : dos.slice(0, 1);
-    const elsewhere = room.find((n) => lesson.steps[n - 1]!.away === true && lesson.steps[n - 1]!.open === undefined);
-    if (elsewhere) {
-      add(
-        'warning',
-        'practice',
-        `step ${elsewhere}`,
-        `step ${elsewhere} is done in another app (away: true) and the lesson has no Try it: practise it first on a look-alike screen (browser, search, app-store, phone-home, settings or messages), or say in practice.yaml's first lines why none fits (docs/LESSONS.md#try-it-and-check-yourself)`,
-      );
-    }
-  }
+  // A step in another app without a Try it before it is no longer a hint: in the lesson pattern the
+  // learner does it for real after See has shown it done once (rule `pattern`).
   // Counted as a learner walks the lesson: with steps per device (only:), the device with the most steps.
   const walks = lesson.steps.some((s) => s.only)
     ? (lesson.platforms ?? []).map((d) => lesson.steps.filter((s) => !s.only || s.only.includes(d)))

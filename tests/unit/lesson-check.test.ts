@@ -317,10 +317,11 @@ describe('lesson checks', () => {
     expect(hints('understand', 'read read read do', { explain })).toEqual([]);
     expect(hints('understand', 'read read read', { explain })).toEqual([]);
     expect(hints('app-tour', 'do do do do')).toEqual([]);
+    // The lesson pattern, See (read), Do and Your own (do): two do steps are enough for any recipe.
+    expect(hints('how-to', 'read do do')).toEqual([]);
+    expect(hints('how-to', 'read read do do')).toEqual([]);
+    expect(hints('app-tour', 'read do do')).toEqual([]);
     // Off the shape: hints, never errors.
-    expect(hints('how-to', 'read read do do')).toEqual([
-      'warning recipe: recipe: how-to: a how-to walks through a task: at least 3 do steps (it has 2)',
-    ]);
     expect(hints('how-to', 'read read read read do do do')).toEqual([
       'warning recipe: recipe: how-to: most steps of a how-to are do steps: 3 of 7 here (is it recipe understand or stay-safe?)',
     ]);
@@ -334,7 +335,6 @@ describe('lesson checks', () => {
     expect(hints('stay-safe', 'do spot spot')[0]).toContain('first shows the danger');
     expect(hints('understand', 'read do do', { explain })[0]).toContain('most steps of an understand lesson are read steps: 1 of 3');
     expect(hints('understand', 'read read read')[0]).toContain('add explain:');
-    expect(hints('app-tour', 'read do do')[0]).toContain('at least 3 do steps (it has 2)');
     // No do step at all: a hint, except for an idea-only lesson.
     expect(hints('stay-safe', 'read spot spot')).toEqual([
       'warning kind: no do step: nothing for the learner to try on their phone, computer or paper. Add one (they act on the advice once), or, for an idea only, set recipe: understand',
@@ -346,38 +346,13 @@ describe('lesson checks', () => {
     expect(() => lesson({ recipe: 'tutorial' })).toThrow(/recipe: one of how-to, stay-safe, understand, app-tour/);
   });
 
-  it('a lesson without a Try it whose step one could take is done in another app: a warning (lessons 10 and 12 had none)', () => {
-    const away = (n: number) => ({ title: `Step ${n}`, kind: 'do', text: 'Press **Copy**.', away: true });
-    const look = { title: 'Look', kind: 'read', text: 'This is it.' };
-    const lessonWith = (recipe: string, steps: Record<string, unknown>[]) =>
-      lesson({ recipe, steps: [...steps, ...lesson().steps.slice(1)] });
-    const warned = (l: Lesson, practice?: ReturnType<typeof practiceSchema.parse>) =>
-      checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '', practice }, ctx)
-        .filter((i) => i.rule === 'practice' && /another app/.test(i.message))
-        .map((i) => `${i.where}: ${i.message}`);
-    // A how-to whose first do step is in another app (lesson 10's shape), and a stay-safe one whose
-    // second step is (lesson 12's): each gets the warning on that step.
-    expect(warned(lessonWith('how-to', [away(1)]))).toEqual([
-      "step 1: step 1 is done in another app (away: true) and the lesson has no Try it: practise it first on a look-alike screen (browser, search, app-store, phone-home, settings or messages), or say in practice.yaml's first lines why none fits (docs/LESSONS.md#try-it-and-check-yourself)",
-    ]);
-    expect(warned(lessonWith('stay-safe', [look, away(2)]))[0]).toMatch(/^step 2: step 2 is done in another app/);
-    // A how-to practises its first do step only: a later one in another app is not its to practise.
-    expect(warned(lessonWith('how-to', [look, ...lesson().steps.slice(0, 1), away(3)]))).toEqual([]);
-    // A step with an Open key is done on that site; the other app is a side trip (lesson 11 step 1 on a phone).
-    expect(warned(lessonWith('how-to', [{ ...away(1), open: 'https://chatgpt.com', text: 'Press **Open chatgpt.com**.' }]))).toEqual([]);
-    // With a Try it, a draft, or a step done on paper (away: none): nothing.
-    const tryOn1 = practiceSchema.parse({
-      try: {
-        step: 1,
-        screen: 'browser',
-        words: { pages: [{ id: 'home', title: 'Home' }] },
-        tasks: [{ do: 'tap', target: 'address', ask: 'Press the address bar.', feedback: { right: 'Yes.', again: 'No.', hint: 'There.' } }],
-        done: { text: 'Now do it for real.' },
-      },
-    });
-    expect(warned(lessonWith('how-to', [away(1)]), tryOn1)).toEqual([]);
-    expect(warned(lesson({ draft: true, steps: [away(1), ...lesson().steps.slice(1)] }))).toEqual([]);
-    expect(warned(lessonWith('how-to', [{ ...away(1), away: 'none' }]))).toEqual([]);
+  it('a step in another app with no Try it before it: no hint, the lesson pattern does it for real after See', () => {
+    const away = { title: 'Step 1', kind: 'do', text: 'Press **Copy**.', away: true };
+    for (const recipe of ['how-to', 'stay-safe', 'app-tour']) {
+      const l = lesson({ recipe, steps: [away, ...lesson().steps.slice(1)] });
+      const said = checkLesson({ lang: 'en', folder: '01-x', lesson: l, body: '' }, ctx).filter((i) => /look-alike/.test(i.message));
+      expect(said, recipe).toEqual([]);
+    }
   });
 
   it('accepts web, mail, phone, lesson:, lesson:<id>/<step>, page:, tab: and placeholder links', () => {
@@ -705,7 +680,7 @@ describe('lesson checks', () => {
       checkLesson({ lang: 'en', folder: '01-x', lesson: lesson({ steps: steps(kinds), recipe }), body: '', practice: practice(at) }, ctx)
         .filter((i) => i.rule === 'recipe')
         .map((i) => `${i.level} ${i.where}`);
-    // Look (read, spot), practise, real: fine, and no "at least 3 do steps" hint.
+    // Look (read, spot), practise, real: fine.
     expect(found('read spot read do do', 4)).toEqual([]);
     expect(found('do do do', 1)).toEqual([]);
     // The task done for real before the practice: an error on each such step.

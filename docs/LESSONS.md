@@ -206,7 +206,7 @@ steps:
   learner finds it, still on, with the ring on it. A drawing whose ringed switch is off fails
   ([CAPTURE.md](CAPTURE.md#drawings-without-words)).
 
-### See, Do, Your own, Test (the lesson pattern, 2026-12-23)
+### See, Do, Your own, Test
 
 Every new or rewritten lesson follows one shape; lesson 12 is the model to copy.
 
@@ -556,10 +556,10 @@ and practises that step, and the same step is then done for real. Steps for some
 
 | `recipe:` | For | Its steps | Hints when |
 |---|---|---|---|
-| `how-to` | One task from start to end: create an email address, find a recipe | why it helps (`read`), then 3 to 8 `do` steps; a Try it screen and "do it for real" when they help | fewer than 3 `do` steps, more than 8, or `do` steps are not most of them (with steps per device, counted on the device with the most steps) |
+| `how-to` | One task from start to end: create an email address, find a recipe | why it helps (`read`), then 3 to 8 `do` steps; a Try it screen and "do it for real" when they help | more than 8 `do` steps, or `do` steps are not most of them (with steps per device, counted on the device with the most steps) |
 | `stay-safe` | A danger: scams, passwords, extensions | the danger (`read`), examples to recognise (`spot` ×3-5), what to do (`do`); a Try it on the `do` step it practises | the first step is a `do` step |
 | `understand` | An idea: what AI is, which AI to choose | its [Explain it simply](#explain-it-simply) comparison, `read` ×3-6, one `do` step that tests it | no `explain:`, or `read` steps are not most of them |
-| `app-tour` | The main places of one app: start with ChatGPT | open it, sign in, use it, its privacy settings (`do` each); a Try it on the `do` step it practises (the privacy switch), done for real on that step | fewer than 3 `do` steps |
+| `app-tour` | The main places of one app: start with ChatGPT | open it, sign in, use it, its privacy settings (`do` each); a Try it on the `do` step it practises (the privacy switch), done for real on that step | none |
 
 Every lesson but an `understand` one needs at least one `do` step: something the learner tries on
 their own phone, computer or paper (hint). A lesson without `recipe:` gets a hint asking for one.
@@ -1145,7 +1145,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a "picture coming" card left by a capture run ([CAPTURE.md](CAPTURE.md)) | |
 | `{{country}}` (or "Adapt for your country") left anywhere; a link to a site of one country (a national domain, a government site) outside a place listed under `country:`; a translation that has not checked a `country:` place of its source (`countryChecked:`), or keeps it word for word ([country facts](#country-facts)) | |
 | a `TODO` left anywhere | |
-| a Check yourself answer without `why:`; an SVG question picture with a green tick or a red cross badge; a Try it item on view that is an ad or looks like the target with no `wrong:` words (rule `practice`, [Try it and Check yourself](#try-it-and-check-yourself)) | a lesson without Check yourself questions, with fewer or more than 2 to 3, or none with a picture; a lesson without a Try it whose step one could take (the first `do` step; any in an `app-tour` or `stay-safe`) is done in another app (`away: true`): practise it on a look-alike, or say why none fits in `practice.yaml`'s first lines |
+| a Check yourself answer without `why:`; an SVG question picture with a green tick or a red cross badge; a Try it item on view that is an ad or looks like the target with no `wrong:` words (rule `practice`, [Try it and Check yourself](#try-it-and-check-yourself)) | a lesson without Check yourself questions, or none with a picture |
 | | the lessons with `unverified:`: with their steps and a note where `site.config.yaml` allows them (`allowUnverified`), only their short version elsewhere |
 | a straight `"` or another language's quotation mark in what learners read, or a quote never closed (each language's marks: `meta.quotes` in `locales/<lang>.json`) | |
 | a `lesson:`/`page:` link to nothing, or a site-relative link | |
