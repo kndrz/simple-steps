@@ -12,7 +12,7 @@ forks should read **Changed** and **Removed** before pulling).
   no AI, such as browser extensions, so it is now **Confident steps** (lt "Drąsesni žingsniai"). The second level,
   **Everyday** (lt "Kasdien", which read as an adverb), is now **Everyday basics** (lt "Kasdieniai reikalai"). The summaries follow.
   The everyday word for each level loses its jargon: "amateur" and "full prompter" (lt „mėgėjas“, „užklausų meistras“)
-  become "You know a little", "Confident online, new to AI" and "AI as an everyday helper". The ids are unchanged, so
+  become "Your phone or computer is familiar", "Confident online, new to AI" and "AI as an everyday helper". The ids are unchanged, so
   forks only translate the new words.
 - **Lessons 36 and 37, plainer words** after a beginner's walk: lesson 36 moves to level Everyday (it has no
   AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops

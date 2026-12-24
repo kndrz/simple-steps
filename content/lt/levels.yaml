@@ -15,7 +15,7 @@ levels:
     title: Kasdieniai reikalai
     summary: El. paštas, slaptažodžiai, „Wi-Fi“, prisijungimas prie banko – tai, ko prireikia beveik kasdien.
     canAlready: Jau mokate atsidaryti svetainę ir parašyti kelis žodžius.
-    ladder: Jau šį tą mokate
+    ladder: Telefonas ar kompiuteris – jau pažįstami
     questions:
       - Ar mokate atsidaryti svetainę ir joje judėti – slinkti, paspausti nuorodą, grįžti atgal?
       - Ar mokate savo įrenginyje parašyti kelis žodžius, pavyzdžiui, vardą paieškos laukelyje?
@@ -23,7 +23,7 @@ levels:
     title: Drąsesni žingsniai
     summary: Pirmieji klausimai DI ir kiek juo pasitikėti, saugūs naršyklės plėtiniai ir pirkimas internetu.
     canAlready: Jau mokate perskaityti savo el. laiškus ir prisijungti svetainėje.
-    ladder: Drąsiai naršote, DI – dar naujiena
+    ladder: Naršote laisvai, DI – dar naujiena
     questions:
       - Ar turite el. pašto adresą ir mokate atsidaryti bei perskaityti laiškus?
       - Ar esate kur nors prisijungę su slaptažodžiu arba jums atsiųstu kodu?

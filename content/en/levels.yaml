@@ -15,7 +15,7 @@ levels:
     title: Everyday basics
     summary: 'Email, passwords, Wi-Fi, logging in to your bank: what most days ask for.'
     canAlready: You can already open a website and type a few words.
-    ladder: You know a little
+    ladder: Your phone or computer is familiar
     questions:
       - 'Can you open a website and move around it: scroll, press a link, go back?'
       - Can you type a few words on your device, for example a name into a search box?

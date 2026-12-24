@@ -17,7 +17,7 @@ flowchart TB
     direction TB
     subgraph LV["Levels: how far along · levels.yaml · level:"]
       direction LR
-      L1["Start<br/>complete beginner"] --> L2["Everyday basics<br/>you know a little"] --> L3["Confident steps<br/>confident online, new to AI"] --> L4["Advanced<br/>AI as an everyday helper"]
+      L1["Start<br/>complete beginner"] --> L2["Everyday basics<br/>your phone or computer is familiar"] --> L3["Confident steps<br/>confident online, new to AI"] --> L4["Advanced<br/>AI as an everyday helper"]
     end
     subgraph AI["The AI ladder · ai-stage: · lessons that use AI"]
       direction LR
@@ -74,7 +74,7 @@ someone who already writes to clients.
 | Level (`level:`) | The everyday word for it | DigComp 3.0 |
 |---|---|---|
 | `start` | complete beginner | Basic |
-| `everyday` | you know a little | Intermediate |
+| `everyday` | your phone or computer is familiar | Intermediate |
 | `confident` | confident online, new to AI | Advanced |
 | `advanced` | AI as an everyday helper | Highly advanced |
 
