@@ -549,6 +549,7 @@ main {
 .email-copy-button {
   gap: 0.4em;
   margin-inline-start: var(--s-1);
+  margin-top: var(--s-1); /* wrapped under the address on a phone: not glued to it */
   vertical-align: middle;
 }
 .email-done-icon,

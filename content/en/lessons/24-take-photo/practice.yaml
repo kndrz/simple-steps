@@ -5,7 +5,7 @@ check:
   - question: A technician asks for a photo of the boiler's label. Which one do you send?
     answers:
       - text: The whole boiler, from far away.
-        why: From far away the numbers on the label are too small. Take the label itself, up close.
+        why: From far away the numbers on the label are too small. Photograph the label itself, up close.
       - text: The label up close, every number sharp.
         right: true
         why: The technician can read the model and the number, and knows what to bring.

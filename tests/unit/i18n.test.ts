@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { deviceList, flatKeys, localeFiles, makeT } from '../../src/lib/i18n';
+import { cookieWindow, deviceList, flatKeys, localeFiles, makeT } from '../../src/lib/i18n';
 import type { SiteConfig } from '../../src/lib/config';
 import { HINT_WORDS } from '../../src/lib/lesson-check';
 import { formatMessage, messageArgs, pluralFormsFor, pluralParts } from '../../src/lib/strings';
@@ -126,6 +126,28 @@ describe('docs/TRANSLATING.md › "The site\'s own words"', () => {
   it('names every placeholder of the way between the tabs and the words that must line up', () => {
     for (const word of ['{address}', '{site}', '{icon}', 'wayBack.how', 'email.hint', 'email.copy', 'player.tabTitle', 'home.featured']) {
       expect(section, word).toContain(word);
+    }
+  });
+});
+
+describe('cookieWindow (meta.cookieWindows)', () => {
+  it('gives the key to press and the keys on the way to it, each as the window says it', () => {
+    const lists = (localeFiles.en as { meta: { cookieWindows: string } }).meta.cookieWindows;
+    expect(lists).toContain('gemini.google.com = Reject all + Read more');
+    expect(cookieWindow('en', 'https://gemini.google.com/app')).toEqual({
+      host: 'gemini.google.com',
+      key: 'Reject all',
+      via: ['Read more'],
+    });
+    expect(cookieWindow('en', 'https://www.google.com/')).toEqual({ host: 'google.com', key: 'Reject all', via: [] });
+    expect(cookieWindow('en', 'https://example.com/')).toBeUndefined();
+  });
+
+  it('every language says both keys in its sentence for a window with a key on the way', () => {
+    for (const lang of Object.keys(localeFiles)) {
+      const said = makeT(lang)('open.cookiesVia', { key: 'KEY', via: 'VIA' });
+      expect(said, lang).toContain('KEY');
+      expect(said, lang).toContain('VIA');
     }
   });
 });
