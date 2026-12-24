@@ -24,16 +24,16 @@
 #   https://learn.microsoft.com/copilot/privacy-and-protections and
 #   https://learn.microsoft.com/en-us/purview/ai-m365-copilot (via a search, 2026-12-24).
 # - Step 1's example: Copilot asks to sign in first, so the question was not asked in Copilot. The answer
-#   shown is the real answer of signed-out chatgpt.com (lt-LT, 2026-12-24) to the Lithuanian lesson's
-#   words, its four emojis left out, translated, shown under "AI app", not under Copilot's name. It added
-#   "well maintained" (Lithuanian „prižiūrėtas“), a word the question did not give (step 1 text). Not
-#   asked live in Copilot: check it there once somebody can.
+#   shown is the real answer of signed-out chatgpt.com (lt-LT, 2026-12-24) to the source language's words
+#   (lt), translated, its four emojis, currency and town left out (the template names no country), shown
+#   under "AI app", not under Copilot's name. It added "well maintained", a word the question did not give
+#   (step 1 text). Not asked live in Copilot: check it there once somebody can.
 # - Pictures: step 2 is Microsoft's real sign-in page, reached through copilot.com's own key
 #   (capture/19-copilot.ts, 2026-12-20). Step 3 is a drawing of Copilot's layout without its words
 #   (public/media/shared/copilot/send.svg): nobody signed in. A person may replace it with a real
 #   screenshot: capture/manual/ai-providers.md.
-# Translators: the ad sells a bike in a Lithuanian town; a fork may use its own town and money. Write
-# each bold button name as Microsoft's sign-in page shows it in your language.
+# Translating: the price has no currency and the ad no town; add yours. Write each bold button name as
+# Microsoft's sign-in page shows it in your language.
 translatedFrom: {lang: lt, source: "ef4baaab9cde", practice: "2bf4f4f984c2"}
 id: 19-copilot
 status: published
@@ -68,14 +68,13 @@ steps:
     example:
       app: AI app
       turns:
-        - me: 'Write an ad: selling a bike, used for 2 years, 120 euros, Šiauliai.'
+        - me: 'Write an ad: selling a bike, used for 2 years, price 120.'
         - ai: |
             **BIKE FOR SALE!**
 
             Selling a used bike. The bike has been used for 2 years, well maintained.
 
-            Price: 120 €
-            Place: Šiauliai
+            Price: 120
 
             If interested, send a private message!
   - title: Sign in to Copilot
@@ -96,12 +95,12 @@ steps:
     text: |
       What AI added by itself, keep only if it is true.
     there: There, hold your finger on the box, press **Paste**, then the arrow.
-    prompt: 'Write an ad: selling a bike, used for 2 years, 120 euros, Šiauliai.'
+    prompt: 'Write an ad: selling a bike, used for 2 years, price 120.'
     image:
       src: media/shared/copilot/send.svg
       alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
       marked: [arrow]
-    tip: 'Paste on a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). Selling something else? Change the item, the price and the town.'
+    tip: 'Paste on a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). Selling something else? Change the item and the price, and add your town.'
 ---
 Everything here is free. Microsoft also sells paid plans: you do not need one.
 
