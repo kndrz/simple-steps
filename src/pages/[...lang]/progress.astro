@@ -123,7 +123,7 @@ const lists = [
       <p data-other-device-text>{t('progress.otherDeviceText')}{emailLogin && ` ${t('progress.otherDeviceEmail')}`}</p>
       <p data-saved-as hidden class="status" data-kind="ok">{t('progress.savedAs')}</p>
       <div class="button-stack">
-        <a class="button button-secondary" href={localeHref(lang, 'card')}><Printer class="icon" />{t('progress.print')}</a>
+        <a class="button button-secondary" href={localeHref(lang, 'card')} data-print-link><Printer class="icon" />{t('progress.print')}</a>
         {
           emailLogin && (
             <a class="button button-secondary" href={localeHref(lang, 'save')} data-save-link data-account={t('progress.account')}>
@@ -234,6 +234,12 @@ const lists = [
       section.hidden = list.length === 0;
     }
     offerContinue(rows, progress.lessons);
+    // Nothing begun yet: nothing to practise again or to print; "I have a card" stays (a new device).
+    const begunAny = rows.some((r) => r.state !== 'new');
+    const practice = page.querySelector<HTMLElement>('[data-practice-link]');
+    if (practice) practice.closest('p')!.hidden = !begunAny;
+    $('[data-print-link]', page).hidden = !begunAny;
+    if (!page.querySelector('[data-save-link]')) $('[data-other-device-text]', page).hidden = !begunAny;
   }
   render();
   onProgressChange(render); // another tab ticked a step or finished a lesson

@@ -331,6 +331,8 @@ test('phone: the skip key under "Where do I start?" reads from the left, its arr
 test('phone: "Print this page" on the card reads from the left, as wide as the text', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   await page.setViewportSize(PHONE);
+  // A card with nothing begun shows no print key: open a step first.
+  await page.goto(`${guideUrl}2/`);
   await page.goto('card/');
   const key = page.locator('[data-print-row] .button');
   await expect(key).toBeVisible();

@@ -17,6 +17,10 @@ forks should read **Changed** and **Removed** before pulling).
 - The lines after an Open key are numbered only after a numbered key (lesson 28's computer steps began a list at 3).
 - In a lesson for phones only, read on a computer, a step's **Copy** key stays plain and Next takes the amber: the
   words are copied on the phone. The come-back card reads „Palikite šią pamoką atvertą, tada grįžkite čia.“
+- Home's lists of lessons show "Done" with a tick after a finished lesson, as the lists do. With
+  nothing begun, My progress no longer offers "Practise what you learned" or a card to print ("I
+  have a card" stays), and the card page shows no square code or Print key. On a phone the footer's
+  Copy key no longer sits glued under the email address.
 - **"Continue" after every step opens the questions.** A lesson whose steps are all done but whose
   questions page was left before "Finish the lesson" is "Steps done, the questions are left" on My
   progress, the card, the lists and its cover, and every "Continue" key opens its questions and says
