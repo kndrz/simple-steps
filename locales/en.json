@@ -81,6 +81,7 @@
     "start": "Start the lesson",
     "continue": "Continue from step\u00a0{n}",
     "toCheck": "Answer the questions",
+    "again": "Go through it again",
     "done": "Done",
     "notTranslated": "This text is not translated yet. It is shown in another language.",
     "unverified": "Not yet checked on a real screen: a button on yours may have a different name.",

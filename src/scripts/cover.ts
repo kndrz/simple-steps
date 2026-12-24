@@ -29,7 +29,12 @@ if (cover) {
   const go = cover.querySelector<HTMLAnchorElement>('[data-go]');
   // Under way: where they stopped; reached the end with a task skipped: that task.
   const goOn = status.state === 'end' || (status.state === 'started' && !view.allSeen && view.position > 1);
-  if (go && status.state === 'questions') {
+  if (go && status.state === 'finished') {
+    // Finished: said above the key, which goes through the steps again from the start.
+    const done = cover.querySelector<HTMLElement>('[data-cover-done]');
+    if (done) done.hidden = false;
+    go.textContent = go.dataset.again ?? go.textContent;
+  } else if (go && status.state === 'questions') {
     // Every step done, the questions left: they are what is still to do.
     go.href = continueHref(go.dataset.base ?? '', lv);
     go.textContent = go.dataset.toCheck ?? '';

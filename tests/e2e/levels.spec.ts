@@ -172,6 +172,10 @@ test('one "next lesson": the end page skips a lesson already finished, and home 
   await expect(page.locator('.button-giant')).toHaveAttribute('href', new RegExp(`/lessons/${after}/$`));
   await page.goto(`lessons/`);
   await expect(page.locator('.lesson-card.is-next')).toHaveAttribute('data-lesson-id', after!);
+  // A finished lesson's own page says so, and its key goes through it again.
+  await page.goto(`lessons/${neighbour}/`);
+  await expect(page.locator('[data-cover-done]')).toBeVisible();
+  await expect(page.locator('[data-go]')).toHaveText(t('lessons.again'));
 });
 
 test('every step done, the questions left: "Continue" opens the questions everywhere, and the lesson is not finished', async ({ page }) => {

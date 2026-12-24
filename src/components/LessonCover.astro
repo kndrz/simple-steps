@@ -19,6 +19,7 @@
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
+import CircleCheck from '@lucide/astro/icons/circle-check';
 import Clock from '@lucide/astro/icons/clock';
 import Footprints from '@lucide/astro/icons/footprints';
 import Hourglass from '@lucide/astro/icons/hourglass';
@@ -123,6 +124,8 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
       {
         !draft && !picker && (
           <>
+            {/* Finished (src/scripts/cover.ts): said, and the key goes through it again. */}
+            <p class="lesson-state lesson-state-done" data-cover-done hidden lang={lang}><CircleCheck class="icon" />{t('lessons.done')}</p>
             <a
               class="button button-giant"
               href={device ? localeHref(lang, 'lessons', lesson.slug, device, list[0] ?? 1) : localeHref(lang, 'lessons', lesson.slug, 1)}
@@ -130,7 +133,8 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
               data-go
               data-base={coverHref}
               data-continue={t('lessons.continue', { n: '{n}' })}
-              data-to-check={t('lessons.toCheck')}>{lesson.data.practiceFirst ? t('lessons.tryFirst') : t('lessons.stepByStep')}</a
+              data-to-check={t('lessons.toCheck')}
+              data-again={t('lessons.again')}>{lesson.data.practiceFirst ? t('lessons.tryFirst') : t('lessons.stepByStep')}</a
             >
             <ul class="meta" lang={labelLang}>
               <li><Clock class="icon" />{t('lessons.minutes', { n: lesson.data.minutes })}</li>

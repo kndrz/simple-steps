@@ -21,6 +21,7 @@ forks should read **Changed** and **Removed** before pulling).
   lesson follow one rule (`nextLessonId`): the lesson touched last while it is not finished, else
   the next one in the walking order not finished yet. Before, the end page, home and the list could
   name three different lessons. The end of a lesson no longer offers a lesson without steps.
+  A finished lesson's own page says "Done", and its key says "Go through it again" (`lessons.again`).
 - **Stones: a finished lesson is all green.** A step to read turns green with a tick once opened
   (reading it is all it asks); grey now means only a step to do that was seen but not done. Lesson 0
   step 3 says so, and its pictures and clip are taken again. `Stones` takes the lesson's steps to do
