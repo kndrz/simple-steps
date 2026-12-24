@@ -389,18 +389,18 @@ describe('the lessons of this project', () => {
     const order = Object.fromEntries(levels.map((l) => [l.id, short(suggestedOrder(l.id, lessons, levels))]));
     expect(order).toEqual({
       start: ['00', '04', '23', '24', '25', '27', '31'],
-      everyday: ['01', '02', '03', '22', '29', '30', '37'],
-      confident: ['05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28', '36'],
+      everyday: ['01', '02', '03', '22', '29', '30', '37', '39'],
+      confident: ['05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28', '38', '36'],
       advanced: ['06', '07', '08', '09', '10', '11', '14', '21'],
     });
   });
 
   it.each(contentLangs())('%s: the walking order of the site (the level path)', (lang) => {
     const { levels } = ladderOf(lang);
-    // start: 00, 04, 23, 24, 25, 27, 31 · everyday: 01, 02, 03, 22, 29, 30, 36, 37 · confident: 05, 12, 13, 15 … 20, 26, 28 · advanced: 06 … 11, 14, 21
+    // start: 00, 04, 23, 24, 25, 27, 31 · everyday: 01, 02, 03, 22, 29, 30, 37, 39 · confident: 05, 12, 13, 15 … 20, 26, 28, 38, 36 · advanced: 06 … 11, 14, 21
     const start = ['00', '04', '23', '24', '25', '27', '31'];
-    const everyday = ['01', '02', '03', '22', '29', '30', '37'];
-    const path = [...start, ...everyday, '05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28', '36'];
+    const everyday = ['01', '02', '03', '22', '29', '30', '37', '39'];
+    const path = [...start, ...everyday, '05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28', '38', '36'];
     expect(short(levelPath(lessonsOf(lang), levels))).toEqual([...path, '06', '07', '08', '09', '10', '11', '14', '21']);
   });
 
@@ -448,6 +448,12 @@ describe('the lessons of this project', () => {
     expect(first('37-connect-wifi')).toEqual([]);
     expect(first('29-confirm-on-phone')).toEqual([]);
     expect(first('30-fake-ads')).toEqual(['spot-scam → 04-scams']);
+    expect(first('38-check-shop')).toEqual([
+      'web-search → 22-find-a-recipe',
+      'screenshot → 31-take-screenshot',
+      'ask-ai → 05-first-ai-question',
+    ]);
+    expect(first('39-find-way')).toEqual(['type-text → 23-type-text']);
     expect(first('21-ai-in-browser')).toEqual([
       'ask-ai → 05-first-ai-question',
       'ai-agent → 14-ai-agents',
