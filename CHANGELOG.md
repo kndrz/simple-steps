@@ -30,9 +30,9 @@ forks should read **Changed** and **Removed** before pulling).
   needs it); send it to ChatGPT with the question; then a screen of your own. A 3-question test. A `do`
   step may act on its own `example:` when it says `away: none` (docs/LESSONS.md). Forks: translate the
   lesson again.
-- **Lesson 38: is this online shop real?** (level Confident, topic Stay safe). The three signs of a fake
-  shop on a made-up page, then the learner's own shop: its address, phone and returns at the bottom of the
-  page, reviews on other sites, and a ready question with a screenshot for AI. Four steps, five minutes.
+- **Lesson 38: is this online shop real?** (level Confident, topic Stay safe). What AI says about a made-up
+  shop's page (a huge discount, no address or phone, bank transfer only), the learner asks it the same, then
+  shows AI a screenshot of their own shop and looks for reviews on other sites. Four steps, five minutes.
   Forks: step 1's tip names the body in your country that warns about fake shops (`country:`).
 - **Lesson 39: find your way with your phone** (level Everyday, topic Everyday life, Android and iPhone).
   The maps app already on the phone: search a place you know, directions, how you travel, Start, the

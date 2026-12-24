@@ -38,41 +38,44 @@ open: https://chatgpt.com
 country:
   step 1 tip: who in Lithuania warns about fake online shops (the consumer authority)
 steps:
-  - title: Trys netikros parduotuvės ženklai
-    kind: spot
-    text: |
-      Dauguma parduotuvių tikros. Netikrą išduoda trys dalykai:
+  - title: Pažiūrėkite, kaip DI tikrina parduotuvę
+    kind: read
+    text: Štai ką DI pasakė apie išgalvotos parduotuvės puslapį.
+    example:
+      app: ChatGPT
+      got:
+        from: shop.example
+        text: 'Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.'
+      turns:
+        - me: Noriu pirkti šioje parduotuvėje. Ar ji patikima?
+        - ai: |
+            **Labai panašu į netikrą parduotuvę.**
 
-      1. Didžiulė nuolaida: kaina daug mažesnė nei kitur.
-      2. Nėra adreso ir telefono, tik laukelis žinutei.
-      3. Mokėti galima tik pavedimu.
-    image:
-      src: media/shared/shop/fake-shop.svg
-      alt: 'Išgalvota parduotuvė shop.example telefone, apačia padidinta. 1 – raudona nuolaida -80 % prie kainos. 2 – vietoj adreso ir telefono tik laukelis žinutei. 3 – vienintelis mokėjimo būdas: bankas.'
+            - Kaina daug mažesnė nei kitur.
+            - Nėra adreso ir telefono, tik laukelis žinutei.
+            - Mokėti galima tik pavedimu: tokių pinigų dažnai nebeatgausite.
+
+            Prieš pirkdami paieškokite atsiliepimų kitose svetainėse.
     tip: Lietuvoje Valstybinė vartotojų teisių apsaugos tarnyba aiškina, kaip atpažinti netikrą parduotuvę.
-  - title: Raskite adresą ir telefoną
-    kind: do
-    away: true
-    text: |
-      Atidarykite parduotuvę, kurią norite patikrinti, ir nuslinkite į apačią. Ar yra adresas, telefonas (1) ir kaip grąžinti prekę (2)?
-    image:
-      src: media/shared/shop/contacts.svg
-      alt: 'Parduotuvės puslapio apačia telefone, padidinta. 1 – adresas su smeigtuku, telefonas ir el. paštas. 2 – eilutė su grąžinimo rodykle.'
-    tip: Apačioje nieko nėra? Pažiūrėkite meniu ☰ arba puslapyje apie parduotuvę.
-  - title: Paieškokite atsiliepimų
-    kind: do
-    open: https://www.google.com
-    text: |
-      Paieškoje parašykite parduotuvės pavadinimą ir žodį „atsiliepimai“ (1). Skaitykite kitas svetaines (2).
-    image:
-      src: media/shared/shop/search-reviews.svg
-      alt: 'Paieška telefone, viršuje – google.com. 1 – paieškos laukelis su dviem žodžiais. 2 – pirmojo rezultato žvaigždutės.'
-    tip: 'Pačios parduotuvės puslapio atsiliepimai neverti pasitikėjimo: ten ji rašo, ką nori. Atsiliepimų niekur nėra? Ir tai ženklas.'
-  - title: Paklauskite DI
+  - title: Dabar paklauskite patys
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Grįžkite į parduotuvės puslapį ir padarykite jo ekrano kopiją.
+      Pradžioje DI pasakys, ar parduotuvė atrodo patikima, ir kodėl.
+    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+    prompt: |
+      Noriu pirkti šioje parduotuvėje. Ar ji patikima?
+      „Visoms prekėms −80 %! Kontaktai: tik laukelis žinutei. Mokėjimas: tik bankiniu pavedimu.“
+    image:
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      marked: [Įklijuoti]
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+  - title: Dabar – jūsų parduotuvė
+    kind: do
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Atidarykite parduotuvę, kurią norite patikrinti, ir padarykite jos puslapio ekrano kopiją.
     only: [android]
     prompt: Ar ši parduotuvė patikima? Ką dar patikrinti prieš mokant?
     there: Ten spauskite **+** (1), **Nuotraukos** (2), kopiją. Įklijuokite klausimą, tada rodyklę.
@@ -82,11 +85,11 @@ steps:
       marked: [+, Nuotraukos]
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
     tip: Abejojate ir po to? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje. Galima mokėti atsiimant prekę? Rinkitės tai.
-  - title: Paklauskite DI
+  - title: Dabar – jūsų parduotuvė
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Grįžkite į parduotuvės puslapį ir padarykite jo ekrano kopiją.
+      Atidarykite parduotuvę, kurią norite patikrinti, ir padarykite jos puslapio ekrano kopiją.
     only: [iphone]
     prompt: Ar ši parduotuvė patikima? Ką dar patikrinti prieš mokant?
     there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), kopiją. Įklijuokite klausimą, tada rodyklę.
@@ -96,11 +99,11 @@ steps:
       marked: [+, Nuotraukų biblioteka]
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
     tip: Abejojate ir po to? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje. Galima mokėti atsiimant prekę? Rinkitės tai.
-  - title: Paklauskite DI
+  - title: Dabar – jūsų parduotuvė
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Grįžkite į parduotuvės puslapį ir padarykite jo ekrano kopiją.
+      Atidarykite parduotuvę, kurią norite patikrinti, ir padarykite jos puslapio ekrano kopiją.
     only: [windows, mac, chromebook]
     there: Ten spustelėkite laukelį, Ctrl ir V, parašykite **Ar ji patikima?** (1), tada rodyklę (2).
     image:
@@ -108,5 +111,14 @@ steps:
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
     detour: {lesson: 31-take-screenshot, label: 'Nemokate padaryti ekrano kopijos?'}
     tip: „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd. Abejojate ir po to? Tą pačią prekę dažnai rasite ir kitoje parduotuvėje.
+  - title: Paieškokite atsiliepimų
+    kind: do
+    open: https://www.google.com
+    text: |
+      Paieškoje parašykite parduotuvės pavadinimą ir žodį „atsiliepimai“ (1). Skaitykite kitas svetaines (2).
+    image:
+      src: media/shared/shop/search-reviews.svg
+      alt: 'Paieška telefone, viršuje – google.com. 1 – paieškos laukelis su dviem žodžiais. 2 – pirmojo rezultato žvaigždutės.'
+    tip: 'Pačios parduotuvės puslapio atsiliepimai neverti pasitikėjimo: ten ji rašo, ką nori. Atsiliepimų niekur nėra? Ir tai ženklas.'
 ---
 Dvi minutės patikrinimo – ir perkate ramiai.

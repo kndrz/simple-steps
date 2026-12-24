@@ -11,7 +11,7 @@
 # No real shop is named as good or bad. The drawings are shared and wordless (media/shared/shop/): a made-up shop.example.
 id: 38-check-shop
 status: published
-translatedFrom: {lang: lt, source: "848287dc38e0", practice: "ea50bff7a781"}
+translatedFrom: {lang: lt, source: "ab60fa7fa708", practice: "ea50bff7a781"}
 countryChecked: [step 1 tip]
 order: 245
 group: safe
@@ -36,41 +36,44 @@ open: https://chatgpt.com
 country:
   step 1 tip: who in your country warns about fake online shops (the consumer authority)
 steps:
-  - title: Three signs of a fake shop
-    kind: spot
-    text: |
-      Most shops are real. A fake one gives itself away with three things:
+  - title: See how AI checks a shop
+    kind: read
+    text: This is what AI said about the page of a made-up shop.
+    example:
+      app: ChatGPT
+      got:
+        from: shop.example
+        text: 'Everything −80%! Contact: only a message box. Payment: bank transfer only.'
+      turns:
+        - me: I want to buy from this shop. Is it real?
+        - ai: |
+            **This looks very much like a fake shop.**
 
-      1. A huge discount: far cheaper than anywhere else.
-      2. No address and no phone number, only a box for a message.
-      3. You can pay only by bank transfer.
-    image:
-      src: media/shared/shop/fake-shop.svg
-      alt: 'A made-up shop, shop.example, on a phone, its lower part enlarged. 1: a red discount, -80%, by the price. 2: only a box for a message, no address or phone. 3: one way to pay: the bank.'
+            - The prices are far lower than anywhere else.
+            - No address and no phone number, only a message box.
+            - You can pay only by bank transfer: that money is often gone for good.
+
+            Before you buy, look for reviews on other sites.
     tip: Your country's consumer authority explains on its website how to spot a fake shop.
-  - title: Find the contacts
-    kind: do
-    away: true
-    text: |
-      Open the shop you want to check and scroll to the bottom. Is there an address, a phone number (1) and how to return items (2)?
-    image:
-      src: media/shared/shop/contacts.svg
-      alt: 'The bottom of a shop page on a phone, enlarged. 1: an address with a pin, a phone number and an email. 2: a line with a return arrow.'
-    tip: Nothing at the bottom? Look in the menu ☰ or on the page about the shop.
-  - title: Look for reviews
-    kind: do
-    open: https://www.google.com
-    text: |
-      Search for the shop's name and the word “reviews” (1). Read other sites (2).
-    image:
-      src: media/shared/shop/search-reviews.svg
-      alt: 'A search on a phone, google.com at the top. 1: the search box with two words. 2: the stars of the first result.'
-    tip: 'Reviews on the shop''s own page don''t count: it writes what it likes there. No reviews anywhere? That is a sign too.'
-  - title: Ask AI
+  - title: Now ask it yourself
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Go back to the shop's page and take a screenshot of it.
+      First, AI says whether the shop looks real, and why.
+    there: There, hold your finger on the box, press **Paste**, then the arrow.
+    prompt: |
+      I want to buy from this shop. Is it real?
+      “Everything −80%! Contact: only a message box. Payment: bank transfer only.”
+    image:
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
+      marked: [Paste]
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
+  - title: Now, a shop of yours
+    kind: do
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Open the shop you want to check and take a screenshot of its page.
     only: [android]
     prompt: Is this shop real? What else should I check before I pay?
     there: There, press **+** (1), **Photos** (2), the screenshot. Paste the question, then the arrow.
@@ -80,11 +83,11 @@ steps:
       marked: [+, Photos]
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
     tip: Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
-  - title: Ask AI
+  - title: Now, a shop of yours
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Go back to the shop's page and take a screenshot of it.
+      Open the shop you want to check and take a screenshot of its page.
     only: [iphone]
     prompt: Is this shop real? What else should I check before I pay?
     there: There, press **+** (1), **Photo Library** (2), the screenshot. Paste the question, then the arrow.
@@ -94,11 +97,11 @@ steps:
       marked: [+, Photo Library]
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
     tip: Still not sure? The same item is often sold in another shop too. Can you pay on delivery? Choose that.
-  - title: Ask AI
+  - title: Now, a shop of yours
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Go back to the shop's page and take a screenshot of it.
+      Open the shop you want to check and take a screenshot of its page.
     only: [windows, mac, chromebook]
     there: There, click the box, Ctrl and V, type **Is this shop real?** (1), then the arrow (2).
     image:
@@ -106,5 +109,14 @@ steps:
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text field: the pasted picture, the question under it (1) and, at the right end, the round send button with the arrow (2).'
     detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
     tip: On a Mac, press Cmd instead of Ctrl. Still not sure? The same item is often sold in another shop too.
+  - title: Look for reviews
+    kind: do
+    open: https://www.google.com
+    text: |
+      Search for the shop's name and the word “reviews” (1). Read other sites (2).
+    image:
+      src: media/shared/shop/search-reviews.svg
+      alt: 'A search on a phone, google.com at the top. 1: the search box with two words. 2: the stars of the first result.'
+    tip: 'Reviews on the shop''s own page don''t count: it writes what it likes there. No reviews anywhere? That is a sign too.'
 ---
 Two minutes of checking, and you buy with peace of mind.

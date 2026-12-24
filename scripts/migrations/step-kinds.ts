@@ -64,7 +64,7 @@ export const UPSTREAM: Record<string, { recipe: Recipe; kinds: string }> = {
   '31-take-screenshot': { recipe: 'how-to', kinds: 'do do do do do' },
   '36-photo-backup': { recipe: 'how-to', kinds: 'read do do do do do do' },
   '37-connect-wifi': { recipe: 'how-to', kinds: 'read do do do do do' },
-  '38-check-shop': { recipe: 'stay-safe', kinds: 'spot do do do do do' },
+  '38-check-shop': { recipe: 'stay-safe', kinds: 'read do do do do do' },
   '39-find-way': { recipe: 'how-to', kinds: 'read do do do do do do' },
 };
 
