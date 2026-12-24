@@ -161,6 +161,7 @@ export const UPSTREAM: Record<string, Tags> = {
     uses: ['take-photo', 'ask-ai'],
     platforms: ['android', 'iphone'],
   },
+  '43-block-number': { level: 'everyday', group: 'safe', teaches: ['block-number'], platforms: ['android', 'iphone'] },
 };
 
 /** The old three levels → the new four (a fork's own lessons). */

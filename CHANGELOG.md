@@ -53,6 +53,10 @@ forks should read **Changed** and **Removed** before pulling).
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
 ### Added
+- **Lesson 43: block an unwanted number** (level Everyday, topic Stay safe, Android and iPhone). From
+  the calls list: the call (Android) or ⓘ (iPhone), the block line, confirm. Four steps, three minutes, with
+  three check questions (the same caller from a new number, a neighbour blocked by mistake). New skill
+  `block-number`.
 - **Plural forms in UI strings**, for any language: `{n, plural, one {# person} other {# people}}`
   (the plural part of ICU MessageFormat), picked with `Intl.PluralRules` on the pages and in their
   scripts (`src/lib/strings.ts` › `formatMessage`). Five strings use it (`who.full`, `who.nameHint`,
