@@ -21,7 +21,7 @@ check:
         why: 'Su PIN2 patvirtinate tai, kas parašyta telefone: 250 €.'
       - text: Vedu PIN1.
         why: 'PIN1 skirtas prisijungti. Čia mokėjimas su neteisinga suma: atšaukite jį.'
-  - question: Prisijungiate prie draudimo bendrovės puslapio. Telefone – jos pavadinimas ir toks pat kodas kaip puslapyje. Ką darote?
+  - question: Prisijungiate prie draudimo bendrovės puslapio. Telefone – jos pavadinimas ir toks pat kontrolinis kodas kaip puslapyje. Ką darote?
     answers:
       - text: Vedu PIN1.
         right: true

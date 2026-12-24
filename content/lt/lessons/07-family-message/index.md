@@ -55,7 +55,7 @@ steps:
     example:
       app: ChatGPT
       turns:
-        - me: Parašyk trumpą, šiltą sveikinimą sesei Rasai 50-mečio proga. Ji mėgsta sodą.
+        - me: Parašyk trumpą, šiltą sveikinimą sesei Rasai 50 metų jubiliejaus proga. Ji mėgsta sodą.
         - ai: |
             Miela sese Rasa!
 
@@ -67,7 +67,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ parašys sveikinimą per kelias sekundes.
-    prompt: Parašyk trumpą, šiltą sveikinimą sesei Rasai 50-mečio proga. Ji mėgsta sodą.
+    prompt: Parašyk trumpą, šiltą sveikinimą sesei Rasai 50 metų jubiliejaus proga. Ji mėgsta sodą.
     there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
@@ -87,7 +87,7 @@ steps:
     kind: do
     away: true
     text: |
-      Po atsakymu spauskite du lapelius. Atverkite pokalbį su tuo žmogumi, įklijuokite, pridėkite savo vardą ir išsiųskite.
+      Po atsakymu spauskite du lapelius. Atverkite pokalbį su tuo žmogumi programėlėje, kuria rašote žinutes, pvz., „Messenger“. Įklijuokite, pridėkite vardą ir išsiųskite.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po atsakymu – eilė mažų ženklų. Apibrėžtas pirmasis, du lapeliai.'
