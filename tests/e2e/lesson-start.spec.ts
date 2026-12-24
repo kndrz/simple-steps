@@ -4,7 +4,7 @@
  * 390 x 844 phone in every language and starts on the first screen of a 360 x 640 one (a key's
  * height of it in sight, under a five-line title too), before the short version, which follows right under it with its
  * "Explain it simply" key: the answer and the comparison stay one press away. A lesson that asks
- * for the device first keeps the short version above the question (nobody has to choose to read it).
+ * for the device asks where the Start key stands, the short version right under the question.
  */
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
@@ -48,12 +48,20 @@ test('the Start key stands on the first screen of a phone, before the short vers
   expect(misses).toEqual([]);
 });
 
-test('a lesson that asks for the device keeps the short version above the question', async ({ page }) => {
-  const asks = builtPages().find((p) => /^lessons\/[^/]+\/$/.test(p) && html(p).includes('data-device-pick'));
-  test.skip(!asks, 'no lesson asks for the device on its first page');
-  await page.goto(asks!);
-  expect((await page.locator('.short').boundingBox())!.y).toBeLessThan((await page.locator('[data-device-pick]').boundingBox())!.y);
-  await expect(page.locator('[data-go]')).toHaveCount(0);
+test('a lesson that asks for the device asks on the first screen of a phone, before the short version', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'a phone size');
+  const asks = builtPages().filter((p) => /^(?:[a-z-]+\/)?lessons\/[^/]+\/$/.test(p) && html(p).includes('data-device-pick'));
+  test.skip(!asks.length, 'no lesson asks for the device on its first page');
+  await page.setViewportSize({ width: 360, height: 640 });
+  const misses: string[] = [];
+  for (const p of asks) {
+    await page.goto(p);
+    const first = (await page.locator('[data-device-pick] a').first().boundingBox())!;
+    if (first.y < 0 || first.y + KEY > 640) misses.push(`${p}: the first device at ${Math.round(first.y)}`);
+    if ((await page.locator('.short').boundingBox())!.y < first.y) misses.push(`${p}: the short version above the question`);
+    if (await page.locator('[data-go]').count()) misses.push(`${p}: a Start key besides the question`);
+  }
+  expect(misses).toEqual([]);
 });
 
 test('a lesson that opens with its Try it (practiceFirst) says so on its key, and the key opens the practice', async ({ page }) => {

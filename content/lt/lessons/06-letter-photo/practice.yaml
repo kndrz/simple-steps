@@ -4,20 +4,22 @@
 check:
   - question: DI rašo, kad sumokėti reikia iki sausio 25 d. Laiške – iki sausio 15 d. Kuria data vadovaujatės?
     answers:
-      - text: Laiško – sausio 15 d.
-        right: true
-        why: DI gali neteisingai perskaityti skaičių. Galioja tai, kas parašyta pačiame lape.
       - text: DI. Jis skaito tiksliau.
         why: DI skaito greitai ir gali supainioti skaičių. Vadovaukitės laišku.
       - text: Vėlesne. Taip ramiau.
         why: Pavėlavę mokėsite delspinigius. Galioja laiško data.
+      - text: Laiško – sausio 15 d.
+        right: true
+        why: DI gali neteisingai perskaityti skaičių. Galioja tai, kas parašyta pačiame lape.
   - question: Nuotraukoje netilpo eilutė su suma. Ką darote?
     answers:
+      - text: Siunčiu. DI atspės.
+        why: DI neperskaitys to, ko nėra nuotraukoje, o spėjimas – ne jūsų laiškas.
       - text: Fotografuoju dar kartą, kad tilptų visas lapas.
         right: true
         why: DI perskaito tik tai, kas yra nuotraukoje. Suma dažnai būna pačioje apačioje.
-      - text: Siunčiu. DI atspės.
-        why: DI neperskaitys to, ko nėra nuotraukoje, o spėjimas – ne jūsų laiškas.
+      - text: Apkarpau nuotrauką, kad lapas būtų didesnis.
+        why: Apkarpius eilutė su suma neatsiras. Nufotografuokite visą lapą dar kartą.
   - question: DI paaiškino laišką, bet nesuprantate žodžio „įsiskolinimas“. Ką darote?
     image:
       src: media/shared/chatgpt/phone-answer.svg

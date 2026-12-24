@@ -1,21 +1,30 @@
 check:
   - question: You want to show AI or someone close what you see on your phone or computer. What is quickest?
     answers:
+      - text: Take a photo of the screen with another phone or a camera.
+        why: That works too, but it takes longer and the photo is often blurry. A screenshot is clear and simple.
       - text: Take a screenshot and send it.
         right: true
         why: The screenshot shows what you see. There is nothing to describe.
-      - text: Take a photo of the screen with another phone or a camera.
-        why: That works too, but it takes longer and the photo is often blurry. A screenshot is clear and simple.
       - text: Copy out everything written on the screen.
         why: That takes a long time, and it is easy to make mistakes. A screenshot shows it all at once.
   - question: You took a screenshot on your phone. Where do you find it?
     answers:
+      - text: Nowhere, it is gone.
+        why: It is not gone. The phone saves it in your photos.
       - text: In your photos, with your other photos.
         right: true
         why: The phone saves it as a photo. The newest comes first.
-      - text: Nowhere, it is gone.
-        why: It is not gone. The phone saves it in your photos.
       - text: In your email.
         why: It is not sent by email on its own. It is saved in your photos.
+  - question: On your phone you pressed the two buttons, but the screen did not flash. What do you do?
+    answers:
+      - text: I decide my phone cannot do it.
+        why: Every phone can. Press both buttons again, at the same time.
+      - text: I take a photo of the screen with another phone.
+        why: You can, but the photo will be blurry. Try the buttons again.
+      - text: I press both buttons again, at the same time.
+        right: true
+        why: The buttons have to be pressed together. It often works on the second or third try.
 
 own: Next time you want to show something on your screen, take a screenshot.

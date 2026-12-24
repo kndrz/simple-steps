@@ -11,8 +11,8 @@
  * `open:` (its main website) has the "Open chatgpt.com" key there first.
  *
  * A lesson with steps per device (src/lib/progress/devices.ts): its first page asks "Which device
- * do you have?" under the short version (who came for the answer never has to choose), one plain
- * link per device; each device has a first
+ * do you have?" where the Start key stands, on a phone's first screen, one plain link per device,
+ * with the short version right under it (who came for the answer reads on); each device has a first
  * page of its own (`device`), with the giant key for that device's steps, "Steps for: iPhone" and
  * the way back to the question. A lesson for every device (lesson 0) does not ask here: its first
  * steps are the same everywhere, and the question comes on the first step that differs.
@@ -136,6 +136,21 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
           </>
         )
       }
+      {/* Steps per device: the question is the way in, so it stands where the Start key stands. */}
+      {
+        !draft && picker && (
+          <>
+            <section class="device-pick" aria-labelledby="device-pick-title" lang={labelLang} data-device-pick>
+              <h2 id="device-pick-title">{t('devices.title')}</h2>
+              <DevicePicker lang={lang} links={links} here />
+            </section>
+            <ul class="meta" lang={labelLang}>
+              <li><Clock class="icon" />{t('lessons.minutes', { n: lesson.data.minutes })}</li>
+              {stepCount !== undefined && <li><Footprints class="icon" />{t('lessons.steps', { n: stepCount })}</li>}
+            </ul>
+          </>
+        )
+      }
       <ShortVersion lesson={lesson} lang={lang} family={backFamily(device)}>{explain && <ExplainSimply explain={explain} lesson={lesson} lang={lang} />}</ShortVersion>
       {
         draft ? (
@@ -170,18 +185,6 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
           </>
         ) : (
           <>
-            {picker && (
-              <>
-                <section class="device-pick" aria-labelledby="device-pick-title" lang={labelLang} data-device-pick>
-                  <h2 id="device-pick-title">{t('devices.title')}</h2>
-                  <DevicePicker lang={lang} links={links} here />
-                </section>
-                <ul class="meta" lang={labelLang}>
-              <li><Clock class="icon" />{t('lessons.minutes', { n: lesson.data.minutes })}</li>
-              {stepCount !== undefined && <li><Footprints class="icon" />{t('lessons.steps', { n: stepCount })}</li>}
-            </ul>
-              </>
-            )}
             {intro && <div class="prose" set:html={intro} />}
             <LearnFirst entries={learnFirst} lang={lang} textLang={lesson.lang} />
           </>
