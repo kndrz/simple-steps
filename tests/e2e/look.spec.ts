@@ -8,7 +8,7 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
-import { builtPages, guideStepWith, guideUrl } from './helpers';
+import { builtPages, guideCover, guideStepWith, guideUrl } from './helpers';
 
 const LAPTOP = { width: 1280, height: 800 };
 const PHONE = { width: 360, height: 740 };
@@ -135,14 +135,14 @@ test('phone: the menu keeps to about 140px, and the giant key takes two lines at
   }
   await page.goto('');
   expect(await linesOf(page, '.button-giant'), 'home').toBeLessThanOrEqual(2);
-  await page.goto(guideUrl);
-  expect(await linesOf(page, '.cover .button-giant'), guideUrl).toBeLessThanOrEqual(2);
+  await page.goto(guideCover());
+  expect(await linesOf(page, '.cover .button-giant'), guideCover()).toBeLessThanOrEqual(2);
 });
 
 test("a lesson's first page on a laptop: the list of steps beside the short version, on the first screen", async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'the sizes are set by the test');
   await page.setViewportSize(LAPTOP);
-  await page.goto(guideUrl);
+  await page.goto(guideCover());
   const short = await box(page, '.short');
   const steps = await box(page, '.cover-steps');
   expect(steps.x, 'the steps stand right of the short version').toBeGreaterThanOrEqual(short.x + short.width);

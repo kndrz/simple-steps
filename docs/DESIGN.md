@@ -496,10 +496,11 @@ empty step.
 **One lesson, several devices** (a lesson whose steps differ a little per device, `only:` on a
 step; `docs/LESSONS.md`). The device is chosen by the address alone (`/lessons/<id>/iphone/`),
 never stored, so a shared link or a bookmark opens the same steps for anyone.
-- **The question, on the lesson's first page:** under the short version (where the giant key stood before Start came first), a heading "Which
-  device do you have?" and one plain link per device, stacked in one column, each a big card with
-  the device's full name ("iPhone or iPad"). Words only, no logos; no amber key, the learner picks.
-  The short version stays above it: someone who only came for the answer never has to choose.
+- **The question, on the lesson's first page:** where the Start key stands, on a phone's first screen
+  (the way in, as Start is elsewhere), a heading "Which device do you have?" and one plain link per
+  device, stacked in one column, each a big card with the device's full name ("iPhone or iPad").
+  Words only, no logos; no amber key, the learner picks. The short version follows right under it:
+  someone who only came for the answer reads on without choosing.
   The number of steps shows only when it is the same on every device; the list of steps waits for
   the device's page. With JavaScript, the device the learner used before (when their finished
   steps tell it) moves to the top and says "You were here last time"; nothing jumps on its own.

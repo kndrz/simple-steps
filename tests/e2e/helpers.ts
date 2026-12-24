@@ -55,6 +55,15 @@ export const guide = '00-how-to-use';
 export const guideUrl = `lessons/${guide}/`;
 
 /**
+ * The guide lesson's first page with the Start key: its own, or, when its steps differ per device
+ * and its first page asks for the device, the first device's (`lessons/<id>/<device>/`). Found in dist/.
+ */
+export function guideCover(): string {
+  const html = readFileSync(`dist/${guideUrl}index.html`, 'utf8');
+  return html.match(new RegExp(`data-device-pick[\\s\\S]*?href="[^"]*?(${guideUrl}[a-z]+/)"`))?.[1] ?? guideUrl;
+}
+
+/**
  * The built lesson steps that show the come-back card (src/lib/come-back.ts), by address: found in
  * dist/, so a fork's own lessons count. The first one, or null when no lesson sends the learner away.
  */

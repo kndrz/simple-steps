@@ -778,7 +778,7 @@ steps:
   so capture scripts, translations and the media name check work as before
   (`cap.lessonUrl(4, 'iphone')` opens step 4 on an iPhone, [CAPTURE.md](CAPTURE.md)).
 - **What the learner sees:** the lesson's first page asks "Which device do you have?" (one link per
-  device, after the short version). Then only that device's steps: the steps without `only:` and the
+  device, under the title, before the short version: the first thing to answer). Then only that device's steps: the steps without `only:` and the
   ones whose `only:` names it, counted from 1 ("Step 4 of 5" on an iPhone above). Lists, home and
   "My progress" count the same way. Nothing about the device is stored: it is in the address.
 - **The addresses:**
@@ -802,10 +802,13 @@ steps:
   `platforms:` (it says "For: …" under its title).
 - **A lesson for every device** (`platforms:` names all five) is about something else than the
   device; only a step or two differ. Lesson 0 is one: only its new-tab step has a version for
-  Android, one for an iPhone and one for computers. It asks later: the steps every device has at
-  the start play at `/lessons/<id>/<n>/` without a device (its first page starts them, it says no
-  "For: …"), and the question comes on the first step that differs. Then the learner goes on on
-  that device's addresses. For this, every device must have as many steps.
+  Android, one for an iPhone and one for computers. It asks on its first page too, under the title
+  and before the short version, like any lesson with steps per device: asked between two steps,
+  the question broke a task in two (lesson 25 copied on step 2 and asked before the paste). The
+  steps every device has at the start still play at `/lessons/<id>/<n>/` without a device, for a
+  link or "Start here" that leads there, and such a walk asks on the first step that differs. The
+  question there is a step of the lesson: the stones, Back and **Stuck?** as on any step. For this,
+  every device must have as many steps.
 - **One device, another browser** (`browsers:`): on a phone, a browser may have its own way where
   the step's own text describes the usual one: Chrome, Firefox and Edge on an iPhone have their
   tabs key at the bottom, not Safari's ⋯ and All Tabs. The step for that device then carries the
