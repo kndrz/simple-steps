@@ -702,10 +702,7 @@ export function screenStates(t: TryIt): string[] {
   if (t.screen === 'ask-ai') return t.words.pages.flatMap((p) => (p.ask ? [p.id, `${p.id}-ask`, `${p.id}-answer`] : [p.id]));
   if (t.screen === 'messages') {
     const w = t.words;
-    const off = new Set([
-      ...(w.copy ? [] : ['menu']),
-      ...(w.paste ? [] : ['paste', 'pasted']),
-    ]);
+    const off = new Set([...(w.copy ? [] : ['menu']), ...(w.paste ? [] : ['paste', 'pasted'])]);
     return SCREEN_STATES.messages.filter((s) => !off.has(s));
   }
   if (t.screen === 'app-store' && !t.words.details) return SCREEN_STATES[t.screen].filter((s) => s !== 'details');
