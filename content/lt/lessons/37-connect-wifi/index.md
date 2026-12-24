@@ -27,38 +27,37 @@ level: everyday
 teaches: [connect-wifi]
 platforms: [android, iphone]
 short:
-  - Namuose tinklo pavadinimas ir slaptažodis dažnai būna ant modemo (interneto dėžutės) lipduko. Svečiuose paklauskite šeimininkų.
-  - „Android“ telefone atidarykite **Nustatymai**, paspauskite didinamąjį stiklą, parašykite žodį Wi-Fi ir atidarykite eilutę **„Wi-Fi“**.
-  - „iPhone“ atidarykite **Nustatymai** ir paspauskite **„Wi-Fi“**.
+  - Namuose tinklo pavadinimas ir slaptažodis dažnai būna ant interneto dėžutės lipduko. Svečiuose paklauskite šeimininkų.
+  - „Android“ telefone atverkite **Nustatymai**, paspauskite didinamąjį stiklą, parašykite Wi-Fi ir atverkite eilutę **„Wi-Fi“**.
+  - „iPhone“ atverkite **Nustatymai** ir paspauskite **„Wi-Fi“**.
   - Paspauskite tinklo pavadinimą ir įrašykite slaptažodį.
-  - Ekrano kampe atsirado „Wi-Fi“ ženklas (lankeliai)? Prisijungėte. Kitą kartą telefonas prisijungs pats.
+  - Ekrano kampe atsirado vėduoklės ženklas? Prisijungėte. Kitą kartą telefonas prisijungs pats.
 steps:
   - title: Raskite pavadinimą ir slaptažodį
     kind: read
-    text: Jie dažnai būna ant modemo (interneto dėžutės) lipduko, prie „Wi-Fi“ ženklo (1) ir rakto (2). Svečiuose paklauskite šeimininkų.
+    text: Jie dažnai būna ant interneto dėžutės lipduko, prie vėduoklės (1) ir rakto (2). Svečiuose paklauskite šeimininkų.
     image:
       src: media/shared/wifi/router-label.svg
-      alt: 'Modemas su dviem antenomis ir jo lipdukas, padidintas. 1 – eilutė su „Wi-Fi“ ženklu, tinklo pavadinimas. 2 – eilutė su rakto ženklu, slaptažodis.'
-    tip: Lipduke jie dažnai užrašyti angliškai. Pavadinimas – „SSID“ arba „WLAN“, slaptažodis – „Password“ arba „Key“.
-  - title: Atidarykite „Wi-Fi“ sąrašą
+      alt: 'Interneto dėžutė su dviem antenomis ir jos lipdukas, padidintas. 1 – eilutė su vėduoklės ženklu, tinklo pavadinimas. 2 – eilutė su rakto ženklu, slaptažodis.'
+  - title: Atverkite „Wi-Fi“ sąrašą
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite žodį Wi-Fi ir atidarykite **„Wi-Fi“** (2).
+    text: Atverkite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite Wi-Fi ir atverkite **„Wi-Fi“** (2).
     image:
       src: media/shared/wifi/android-open.svg
-      alt: 'Du telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta eilutė su „Wi-Fi“ ženklu.'
+      alt: 'Du telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta eilutė su vėduoklės ženklu.'
       marked: [didinamąjį stiklą, „Wi-Fi“]
       unmarked: {Nustatymai: earlier}
     tip: '„Wi-Fi“ išjungtas? Įjunkite jungiklį sąrašo viršuje.'
-  - title: Atidarykite „Wi-Fi“ sąrašą
+  - title: Atverkite „Wi-Fi“ sąrašą
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite **„Wi-Fi“** (1).
+    text: Atverkite **Nustatymai** ir paspauskite **„Wi-Fi“** (1).
     image:
       src: media/shared/wifi/iphone-open.svg
-      alt: '„iPhone“ nustatymai. 1 – apibrėžta eilutė su „Wi-Fi“ ženklu. Dešinėje ta pati eilutė padidinta.'
+      alt: '„iPhone“ nustatymai. 1 – apibrėžta eilutė su vėduoklės ženklu. Dešinėje ta pati eilutė padidinta.'
       marked: [„Wi-Fi“]
       unmarked: {Nustatymai: earlier}
     tip: '„Wi-Fi“ išjungtas? Įjunkite jungiklį sąrašo viršuje.'
@@ -84,10 +83,10 @@ steps:
   - title: Pažiūrėkite į ženklą
     kind: do
     away: true
-    text: Ekrano kampe atsirado „Wi-Fi“ ženklas (lankeliai)? Prisijungėte. Kitą kartą telefonas prisijungs pats.
+    text: Ekrano kampe atsirado vėduoklės ženklas? Prisijungėte. Kitą kartą telefonas prisijungs pats.
     image:
       src: media/shared/wifi/done.svg
-      alt: Telefone tinklų sąrašas, prie pirmojo tinklo mėlyna varnelė. Ekrano kampe apibrėžtas „Wi-Fi“ ženklas. Dešinėje jis padidintas.
+      alt: Telefone tinklų sąrašas, prie pirmojo tinklo mėlyna varnelė. Ekrano kampe apibrėžtas vėduoklės ženklas. Dešinėje jis padidintas.
     tip: Ženklo nėra, o tinklų sąraše prie pavadinimo varnelė? Vadinasi, prisijungėte. Kai kuriuose telefonuose ženklas mažas.
 ---
 Pas draugus ar viešbutyje – tas pats: paprašykite tinklo pavadinimo ir slaptažodžio.

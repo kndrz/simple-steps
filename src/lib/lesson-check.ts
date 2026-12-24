@@ -1128,6 +1128,9 @@ function checkKind(step: Step, s: { at: string; tryHere: boolean; drawing: strin
   const act = step.kind === 'do';
   // A step with the box that shows the learner's own screenshot acts on this very page: the box is where.
   if (act && step.proof) return;
+  // A step that has the learner act on its own example, here on the page (a screenshot of it, lesson 28):
+  // the example is where.
+  if (act && step.example && step.away === 'none') return;
   if (!step.image && !step.video && !(act && s.tryHere)) {
     // A step for some devices only already gets its own error for this (rule devices).
     if (!step.only) {

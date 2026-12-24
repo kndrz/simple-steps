@@ -7,12 +7,6 @@ forks should read **Changed** and **Removed** before pulling).
 
 ## [Unreleased]
 
-### Changed
-- **Lessons 36 and 37, plainer words** after a beginner's walk: lesson 36 moves to level Everyday (it has no
-  AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
-  "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
-  in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
-
 ### Removed
 - The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).
   Rules `first-visit` and the Open key's name in the text: the Open key names the cookie window
@@ -37,6 +31,11 @@ forks should read **Changed** and **Removed** before pulling).
   your `askAi.lesson` to the lesson that teaches the screenshot.
 
 ### Added
+- **Lesson 28 in the new format: stuck on a screen, show it to AI.** Four steps, about 5 minutes: see a
+  shop page, the question and AI's answer; take a screenshot of that page (a detour to lesson 31 for who
+  needs it); send it to ChatGPT with the question; then a screen of your own. A 3-question test. A `do`
+  step may act on its own `example:` when it says `away: none` (docs/LESSONS.md). Forks: translate the
+  lesson again.
 - Every page preloads the font files its own text needs, so on slow mobile data the text no
   longer jumps when the font arrives (build step, no change to the look).
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
@@ -773,6 +772,11 @@ forks should read **Changed** and **Removed** before pulling).
   `docs/review/duo-first-win-2026-12-20.webp`.
 
 ### Changed
+- **The come-back card is slim**: one line, "Keep this lesson open, then come back here.", and its
+  two small keys side by side under it (about 140px on a 360px phone instead of the whole first
+  screen, so the step's first order stays in sight). It no longer asks "Doing it on this phone or
+  computer?", which named a computer in lessons for phones only. Forks: `comeBack.title` is gone,
+  `comeBack.text` is that one line, and your privacy page names the card by it.
 - **The checks on GitHub run side by side.** Eight jobs share the browser tests (four of them
   the longest file, `refit.spec.ts`) and one runs the rest (`npm run gate:rest`), so a pull request waits about 15 minutes, not 40. The same checks as
   `npm run gate`, and the same **Gate** check at the end. Forks: nothing to do.

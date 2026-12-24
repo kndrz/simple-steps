@@ -28,7 +28,7 @@ test('come-back card: once on the step that sends the learner away, closed for g
   await page.goto(first);
   const card = page.locator('[data-come-back]');
   await expect(card).toBeVisible();
-  await expect(card).toContainText(t('comeBack.title'));
+  await expect(card).toContainText(t('comeBack.text'));
   await expect(card.getByRole('button', { name: t('comeBack.how') })).toBeVisible();
   // Under the title, above the picture and the step text: read before "type gmail.com in the
   // address bar", so the address does not go into this lesson's own address bar.
