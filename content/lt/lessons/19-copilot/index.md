@@ -92,13 +92,13 @@ steps:
     open: {url: https://copilot.com, name: Copilot}
     text: |
       Paprašykite skelbimo.
-    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+    there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
     prompt: 'Parašyk skelbimą: parduodu dviratį, naudotas 2 metus, 120 eurų, Šiauliai.'
     image:
       src: media/shared/copilot/send.svg
       alt: „Copilot“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
       marked: [rodyklę]
-    tip: 'Įklijuoti kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Ką DI pridėjo nuo savęs, palikite tik tada, jei tai tiesa. Parduodate ką kita? Pakeiskite daiktą, kainą ir miestą.'
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Ką DI pridėjo nuo savęs, palikite tik tada, jei tai tiesa. Parduodate ką kita? Pakeiskite daiktą, kainą ir miestą.'
 ---
 Viskas, kas čia aprašyta, nemokama. „Microsoft“ turi ir mokamų planų – jų nereikia.
 
