@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "1b347e9047b3", practice: "9c6f7d1276fb"}
+translatedFrom: {lang: lt, source: "8ab003b172f2", practice: "9c6f7d1276fb"}
 order: 0
 reviewed: 2026-12-20
 group: internet
@@ -162,6 +162,6 @@ steps:
     image:
       src: media/shared/how-to-use/new-tab-computer.svg
       alt: 'Two browser windows. 1: a website in a new tab, the lesson''s tab next to it ringed. An arrow leads to the second window: the lesson again. 2: the website''s tab next to it ringed.'
-    tip: Many lessons have a button like this. Doing the task in another program, not the browser? Press the browser's icon at the bottom of the screen (on a Mac, in the Dock).
+    tip: Many lessons have a button like this. Doing the task in another program, not the browser? Press the browser's icon at the bottom of the screen.
 ---
 This lesson is short. Every other lesson works the same way.

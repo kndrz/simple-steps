@@ -13,6 +13,11 @@ forks should read **Changed** and **Removed** before pulling).
   itself and stands under the words.
 
 ### Changed
+- **The cookie window line under an Open key is one sentence** with the key's words in it:
+  `open.cookies` now takes `{key}` ("A window about cookies? Press {key}."), so each language puts
+  them where its word order needs. Forks: add `{key}` to your `open.cookies`.
+- The way back from another program on a computer no longer mixes Mac and Windows: "press the
+  browser's icon at the bottom of the screen" (the taskbar and the Dock both sit there).
 - **"Stuck?" → "How do I take a screenshot?" is now a detour** to lesson 31 (`askAi.lesson` in
   `site.config.yaml`, was lesson 28) in the same tab: its last key says "Back to step 3" and lands
   on the very step the learner left; opened on its own, lesson 31 ends as usual. A detour taken
@@ -20,6 +25,11 @@ forks should read **Changed** and **Removed** before pulling).
   your `askAi.lesson` to the lesson that teaches the screenshot.
 
 ### Added
+- **Lesson 28 in the new format: stuck on a screen, show it to AI.** Four steps, about 5 minutes: see a
+  shop page, the question and AI's answer; take a screenshot of that page (a detour to lesson 31 for who
+  needs it); send it to ChatGPT with the question; then a screen of your own. A 3-question test. A `do`
+  step may act on its own `example:` when it says `away: none` (docs/LESSONS.md). Forks: translate the
+  lesson again.
 - Every page preloads the font files its own text needs, so on slow mobile data the text no
   longer jumps when the font arrives (build step, no change to the look).
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
@@ -756,6 +766,11 @@ forks should read **Changed** and **Removed** before pulling).
   `docs/review/duo-first-win-2026-12-20.webp`.
 
 ### Changed
+- **The come-back card is slim**: one line, "Keep this lesson open, then come back here.", and its
+  two small keys side by side under it (about 140px on a 360px phone instead of the whole first
+  screen, so the step's first order stays in sight). It no longer asks "Doing it on this phone or
+  computer?", which named a computer in lessons for phones only. Forks: `comeBack.title` is gone,
+  `comeBack.text` is that one line, and your privacy page names the card by it.
 - **The checks on GitHub run side by side.** Eight jobs share the browser tests (four of them
   the longest file, `refit.spec.ts`) and one runs the rest (`npm run gate:rest`), so a pull request waits about 15 minutes, not 40. The same checks as
   `npm run gate`, and the same **Gate** check at the end. Forks: nothing to do.
@@ -1192,6 +1207,8 @@ forks should read **Changed** and **Removed** before pulling).
   `start.lesson` and `start.where`.
 
 ### Fixed
+- The question before a printed card's progress is added ("Add the progress from this card? Nothing
+  is deleted.") is blue, not the red that means careful.
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag

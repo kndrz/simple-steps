@@ -54,6 +54,8 @@ const cookieKey = cookies && !said.toLocaleLowerCase().includes(`**${cookies.key
 const [lead, ...rest] = openLabel(t('open.button'), '\u0000').split('\u0000');
 const pieces = addressPieces(open.address);
 /** Numbered with a Copy key before it (1 Copy, 2 Open): the site's name is shorter than its address and reads as a name ("Open ChatGPT"). */
+/** One sentence with the key's words in it ({key}), so a language puts them where it needs (bold, as written on the key). */
+const [cookieBefore = '', cookieAfter = ''] = t('open.cookies', { key: '\u0000' }).split('\u0000');
 const named = order && open.name ? t('open.named', { name: open.name }) : undefined;
 ---
 <div class="open-site" lang={labelLang} data-open-site>
@@ -69,7 +71,7 @@ const named = order && open.name ? t('open.named', { name: open.name }) : undefi
     {order && <span class="open-n">{order}.</span>}<span>{named ?? (rest.length ? [lead, pieces.map((piece, i) => (i ? [<wbr />, piece] : piece)), rest.join(open.address)] : lead)}</span>
     <ExternalLink class="icon" />
   </a>
-  {cookieKey && <p class="open-cookies">{t('open.cookies')} <strong>{cookieKey}</strong>.</p>}
+  {cookieKey && <p class="open-cookies">{cookieBefore}<strong>{cookieKey}</strong>{cookieAfter}</p>}
   {/* Numbered only after "1. Copy, 2. Open": a step with no words to copy has nothing to count from. */}
   {then && <p class="open-then">{order && <span class="open-n">3.</span>} <Fragment set:html={renderInline(then, lang, 'then')} /></p>}
   {then && order && <span class="open-n open-n-back">4.</span>}
