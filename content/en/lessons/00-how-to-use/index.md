@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "1b347e9047b3", practice: "9c6f7d1276fb"}
+translatedFrom: {lang: lt, source: "b72462f45687", practice: "9c6f7d1276fb"}
 order: 0
 reviewed: 2026-12-20
 group: internet
@@ -99,16 +99,13 @@ steps:
     only: [android]
     comeBack: true
     open: https://www.wikipedia.org
-    text: |
-      The **Open wikipedia.org** button opens the website in a new tab, and this lesson stays open.
-
-      To come back, press the square with a number (1), then this lesson's tab (2). To go to the website, press its tab (3).
-
-      Try it: press the button and come back here.
+    text: The button opens the website in a new tab. The lesson stays open. Try it and come back here.
     image:
       src: media/shared/how-to-use/new-tab-android.svg
       alt: 'Three Android phones. 1: the square with the number of tabs ringed. 2 and 3: the open tabs, the lesson''s and the website''s, each ringed. 4: the list of apps.'
     tip: |
+      To come back, press the square with a number (1), then this lesson's tab (2). To go to the website, press its tab (3).
+
       Many lessons have a button like this. The tabs bring you back, even after you open many pages on the website. In Samsung Internet, the tabs button is at the bottom.
 
       Did an app open, not the browser? Swipe up from the bottom edge, hold, then press the browser (4). Three buttons along the bottom of the screen? The one with a square or three lines opens the list of apps.
@@ -117,17 +114,14 @@ steps:
     only: [iphone]
     comeBack: true
     open: https://www.wikipedia.org
-    text: |
-      **Open wikipedia.org** opens the website in a new tab.
-
-      To come back, press **⋯** at the bottom right (1), **All Tabs** (2) and this lesson's tab (3). To go to the website, press its tab (4).
-
-      Try it: press the button and come back here.
+    text: The button opens the website in a new tab. The lesson stays open. Try it and come back here.
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
       alt: 'Three iPhones. 1: ⋯ at the bottom ringed, a menu above it. 2: the row with two squares ringed. 3 and 4: the open tabs, the lesson''s and the website''s, each ringed. 5: the list of apps.'
       marked: [⋯, All Tabs]
     tip: |
+      To come back, press **⋯** at the bottom right (1), **All Tabs** (2) and this lesson's tab (3). To go to the website, press its tab (4).
+
       Many lessons have a button like this. Phone on its side? The tabs are in a row at the top: press the one you need.
 
       Did an app open, not Safari? Swipe up from the bottom edge, hold, then press Safari (5). A round button under the screen? Press it twice for the list of apps.
@@ -135,16 +129,13 @@ steps:
     # with a number, is at the bottom ("Switch tabs" in Chrome: https://support.google.com/chrome/answer/2391819?co=GENIE.Platform%3DiOS).
     browsers:
       iphoneOther:
-        text: |
-          The **Open wikipedia.org** button opens the website in a new tab, and this lesson stays open.
-
-          To come back, press the square with a number at the bottom (1), then this lesson's tab (2). To go to the website, press its tab (3).
-
-          Try it: press the button and come back here.
+        text: The button opens the website in a new tab. The lesson stays open. Try it and come back here.
         image:
           src: media/shared/how-to-use/new-tab-iphone-other.svg
           alt: 'Three iPhones. 1: the square with a number in the bar at the bottom ringed. 2 and 3: the open tabs, the lesson''s and the website''s, each ringed. 4: the list of apps.'
         tip: |
+          To come back, press the square with a number at the bottom (1), then this lesson's tab (2). To go to the website, press its tab (3).
+
           Many lessons have a button like this. Phone on its side? The square with a number is in the bar at the top.
 
           Did an app open, not your browser? Swipe up from the bottom edge, hold, then press your browser (4). A round button under the screen? Press it twice for the list of apps.
@@ -153,15 +144,13 @@ steps:
     only: [windows, mac, chromebook]
     comeBack: true
     open: https://www.wikipedia.org
-    text: |
-      The **Open wikipedia.org** button opens the website in a new tab, next to this lesson's tab at the top.
-
-      To come back, press this lesson's tab (1). To go to the website, press its tab (2).
-
-      Try it: press the button and come back here.
+    text: The button opens the website in a new tab. The lesson stays open. Try it and come back here.
     image:
       src: media/shared/how-to-use/new-tab-computer.svg
       alt: 'Two browser windows. 1: a website in a new tab, the lesson''s tab next to it ringed. An arrow leads to the second window: the lesson again. 2: the website''s tab next to it ringed.'
-    tip: Many lessons have a button like this. Doing the task in another program, not the browser? Press the browser's icon at the bottom of the screen (on a Mac, in the Dock).
+    tip: |
+      The website's tab opens at the top, next to this lesson's tab. To come back, press this lesson's tab (1). To go to the website, press its tab (2).
+
+      Many lessons have a button like this. Doing the task in another program, not the browser? Press the browser's icon at the bottom of the screen (on a Mac, in the Dock).
 ---
 This lesson is short. Every other lesson works the same way.
