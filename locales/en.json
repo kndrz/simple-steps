@@ -154,7 +154,7 @@
     "lessonDoneText": "Your progress is saved on this device. Carry on whenever you like.",
     "canNow": "You can now:",
     "ownTitle": "Try it on your own",
-    "detourDone": "Back to where you were",
+    "detourDone": "Back to step {n}",
     "detourBackShort": "Back to your lesson",
     "detourBack": "Back to step {n}: {title}",
     "nextLesson": "Next lesson: {title}",
