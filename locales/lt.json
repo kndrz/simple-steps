@@ -137,6 +137,7 @@
   "player": {
     "proof": {
       "pick": "Pasirinkti ekrano kopiją",
+      "pickFile": "Arba pasirinkite failą",
       "again": "Pasirinkti kitą",
       "paste": "Kompiuteryje laikykite nuspaudę Ctrl ir paspauskite V („Mac“ kompiuteryje – Cmd ir V).",
       "done": "Štai jūsų ekrano kopija. Pavyko!",
