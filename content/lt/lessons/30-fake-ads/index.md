@@ -37,7 +37,7 @@ uses: [spot-scam]
 short:
   - Reklamoje žinomas žmogus žada didelį pelną be rizikos? Taip dirba sukčiai.
   - Vaizdo įrašas ir balsas nieko neįrodo. Juos gali sukurti DI.
-  - 'Abejojate? Atidarykite „ChatGPT“, įklijuokite reklamos žodžius ir paklauskite: „Ar tai sukčiai?“'
+  - 'Abejojate? Žemiau paspauskite **Atidaryti chatgpt.com**, įklijuokite reklamos žodžius ir paklauskite: „Ar tai sukčiai?“'
   - Numerio nepalikite. Paskambino „konsultantas“? Padėkite ragelį.
   - Jau pervedėte pinigų? Tuoj pat skambinkite savo bankui.
 open: https://chatgpt.com
