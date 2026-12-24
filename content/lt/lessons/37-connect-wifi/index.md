@@ -35,7 +35,7 @@ short:
 steps:
   - title: Raskite pavadinimą ir slaptažodį
     kind: read
-    text: Namuose jie dažnai būna ant interneto dėžutės lipduko. Ieškokite vėduoklės (1) ir rakto (2) ženklų. Svečiuose paklauskite šeimininkų.
+    text: Jie dažnai būna ant interneto dėžutės lipduko, prie vėduoklės (1) ir rakto (2). Svečiuose paklauskite šeimininkų.
     image:
       src: media/shared/wifi/router-label.svg
       alt: 'Interneto dėžutė su dviem antenomis ir jos lipdukas, padidintas. 1 – eilutė su vėduoklės ženklu, tinklo pavadinimas. 2 – eilutė su rakto ženklu, slaptažodis.'
@@ -43,7 +43,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atverkite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite Wi-Fi ir paspauskite eilutę **„Wi-Fi“** (2).
+    text: Atverkite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite Wi-Fi ir atverkite **„Wi-Fi“** (2).
     image:
       src: media/shared/wifi/android-open.svg
       alt: 'Du telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta eilutė su vėduoklės ženklu.'
@@ -65,7 +65,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Paspauskite savo tinklo pavadinimą (1). Įrašykite slaptažodį (2) ir paspauskite **Prisijungti** (3).
+    text: Paspauskite savo tinklą (1), įrašykite slaptažodį (2) ir paspauskite **Prisijungti** (3).
     image:
       src: media/shared/wifi/android-join.svg
       alt: 'Du telefonai. 1 – tinklų sąraše apibrėžtas pirmasis tinklas su spynos ženklu. 2 – atsivėrusiame lange apibrėžtas slaptažodžio laukelis. 3 – apibrėžtas tamsus mygtukas po juo.'
@@ -75,7 +75,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Paspauskite savo tinklo pavadinimą (1). Įrašykite slaptažodį (2) ir paspauskite žodį viršuje dešinėje (3).
+    text: Paspauskite savo tinklą (1), įrašykite slaptažodį (2) ir paspauskite žodį viršuje dešinėje (3).
     image:
       src: media/shared/wifi/iphone-join.svg
       alt: 'Du „iPhone“ ekranai. 1 – tinklų sąraše apibrėžtas pirmasis tinklas su spynos ženklu. 2 – apibrėžtas slaptažodžio laukelis. 3 – apibrėžtas žodis viršuje dešinėje.'

@@ -40,7 +40,7 @@ short:
 steps:
   - title: Kaip veikia atsarginė kopija
     kind: read
-    text: Telefonas pats siunčia nuotraukų kopijas į jūsų paskyrą. Telefonas sudužo ar dingo? Naujame prisijunkite prie tos pačios paskyros, ir nuotraukos vėl ten.
+    text: Telefonas pats siunčia nuotraukų kopijas į jūsų paskyrą. Naujame telefone jos vėl bus ten.
     image:
       src: media/shared/backup/idea.svg
       alt: 'Iš kairės į dešinę: sudužęs telefonas su nuotraukomis, debesis su nuotraukomis ir naujas telefonas su tomis pačiomis nuotraukomis.'
@@ -48,7 +48,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Atverkite „Google“ nuotraukos. Paspauskite profilio nuotrauką (1), **Nuotraukų nustatymai** (2), tada **Atsarginė kopija** (3).
+    text: Atverkite „Google“ nuotraukos. Paspauskite profilio nuotrauką (1), **Nuotraukų nustatymai** (2) ir **Atsarginė kopija** (3).
     image:
       src: media/shared/backup/android-open.svg
       alt: 'Trys telefonai su „Google“ nuotraukomis. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – lange apibrėžta eilutė su krumpliaračiu. 3 – sąraše apibrėžta eilutė su debesėliu.'
@@ -89,7 +89,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Grįžkite į nuotraukas ir paspauskite profilio nuotrauką (1). Prie debesėlio su varnele (2) parašyta, kad kopija baigta? Pavyko.
+    text: Paspauskite profilio nuotrauką (1). Prie debesėlio su varnele (2) parašyta, kad baigta? Pavyko.
     image:
       src: media/shared/backup/android-done.svg
       alt: 'Du telefonai su „Google“ nuotraukomis. 1 – apibrėžta profilio nuotrauka viršuje dešinėje. 2 – atsivėrusiame lange apibrėžta eilutė su debesėliu ir varnele.'
@@ -98,7 +98,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atverkite **Nuotraukos**, apačioje paspauskite **Kolekcijos** (1), tada savo nuotrauką viršuje dešinėje (2). Po vardu matysite, kaip sekasi sinchronizuoti.
+    text: Atverkite **Nuotraukos**, paspauskite **Kolekcijos** (1), tada savo nuotrauką (2). Po vardu matote būseną.
     image:
       src: media/shared/backup/iphone-done.svg
       alt: 'Du „iPhone“ ekranai su nuotraukomis. 1 – apačioje apibrėžtas antrasis skirtukas. 2 – kitame ekrane apibrėžta jūsų nuotrauka viršuje dešinėje.'
