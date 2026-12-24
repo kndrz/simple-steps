@@ -13,6 +13,7 @@
  * Ids (screens, parts, states, items) are the same in every language; words are translated.
  */
 import { z } from 'astro/zod';
+import { BROWSER_WAYS, type BrowserWay } from './open-link.ts';
 
 const slug = z.string().regex(/^[a-z0-9-]+$/, 'lowercase letters, numbers and "-" only');
 const text = z.string().min(1);
@@ -476,6 +477,12 @@ export const taskSchema = z.discriminatedUnion('do', [
 const tryCommon = {
   /** The step (its number in the lesson) whose page shows the screen. */
   step: z.number().int().min(1),
+  /**
+   * Only for the learner on this browser (a step with `browsers:`, lesson 0's iPhone step for
+   * Chrome, Firefox and Edge): its own Try it, shown like that version of the step's words. Left
+   * out on a step that has one: the Try it of the device's usual browser.
+   */
+  browser: z.enum(Object.keys(BROWSER_WAYS) as [BrowserWay, ...BrowserWay[]]).optional(),
   /** One or two lines above the screen (left out: the site's own line from locales/<lang>.json). */
   intro: text.optional(),
   tasks: z.array(taskSchema).min(1).max(8),
@@ -849,9 +856,9 @@ export const practiceSchema = z
   .strict()
   .refine((p) => p.try || p.check || p.own, 'practice.yaml has none of try:, check: or own:')
   .superRefine((p, ctx) => {
-    const steps = [p.try ?? []].flat().map((t) => t.step);
+    const steps = [p.try ?? []].flat().map((t) => `${t.step} ${t.browser ?? ''}`);
     if (new Set(steps).size < steps.length)
-      ctx.addIssue({ code: 'custom', path: ['try'], message: 'two Try its on one step: one screen per step' });
+      ctx.addIssue({ code: 'custom', path: ['try'], message: 'two Try its on one step: one screen per step (and browser)' });
   })
   .transform(({ try: tries, ...rest }) => {
     const all = [tries ?? []].flat();

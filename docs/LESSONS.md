@@ -935,7 +935,9 @@ The screens, their parts (what a task may name besides the ids in `words:`) and 
 
 A lesson with steps per device may give each device's own step a screen of its own: `try:` is
 then a list, one block per step (lesson 0 practises the way between tabs on a computer, on Android
-and on an iPhone). Each block is checked as one.
+and on an iPhone). Each block is checked as one. A step with versions for a browser (`browsers:`)
+may have one block per browser: `browser: iphoneOther` gives Chrome, Firefox and Edge on an iPhone
+their own (lesson 0: the square at the bottom, not Safari's ⋯), put in place of the step's own.
 
 Icons are names from `src/lib/practice.ts` (`PRACTICE_ICONS`): plain shapes, never an app's logo.
 A screen shows the state of the item pressed last (the recipe opened, the app installed).

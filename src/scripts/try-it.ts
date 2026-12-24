@@ -35,6 +35,7 @@ import { addressPieces } from '../lib/address-breaks';
 import { judge } from '../lib/practice-match';
 import { countNow, missTurn, passTurn, type Run, startRun, turnNow } from '../lib/practice-run';
 import { LAYOUT_CHANGED } from './come-back';
+import { wayOf } from './open-link';
 
 interface TaskData {
   do: 'tap' | 'type' | 'choose';
@@ -65,6 +66,14 @@ interface Scene {
 }
 
 export function initTryIt() {
+  // A step with a Try it of its own for this browser (practice.yaml `browser:`, lesson 0's iPhone
+  // step for Chrome, Firefox and Edge): it takes the place of the step's own, as the step's words do.
+  const way = wayOf(navigator.userAgent);
+  for (const tpl of document.querySelectorAll<HTMLTemplateElement>('template[data-try-way]')) {
+    const own = tpl.parentElement?.querySelector(':scope > [data-try]');
+    if (tpl.dataset.tryWay === way && own) own.replaceWith(tpl.content.cloneNode(true));
+    tpl.remove();
+  }
   for (const root of document.querySelectorAll<HTMLElement>('[data-try]')) setUp(root);
 }
 

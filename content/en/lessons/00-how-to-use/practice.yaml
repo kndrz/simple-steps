@@ -67,6 +67,35 @@ try:
           again: Look for the tab with this website's icon.
           hint: It is the first tab.
     done: { text: 'This way always brings you back. Now do it for real: press **Open wikipedia.org**, then come back here.', show: lesson }
+  # iPhone with Chrome, Firefox or Edge (9, browser: iphoneOther): the tabs square in the bar at the bottom.
+  - step: 9
+    browser: iphoneOther
+    screen: tabs
+    words:
+      form: square-bottom
+      tabs:
+        - { id: lesson, title: How this website works, lines: [Step 8 of 8] }
+        - { id: wiki, title: Wikipedia, address: wikipedia.org, lines: [The free encyclopedia] }
+    tasks:
+      - do: tap
+        target: tabs
+        show: wiki
+        ask: Wikipedia opened. Press the tabs square.
+        feedback:
+          right: You see every open tab.
+          again: The square is at the bottom, next to the address bar.
+          hint: It is the small square right of the address.
+      - do: tap
+        target: lesson
+        show: grid
+        ask: Press the tab with this website's icon.
+        wrong:
+          wiki: This one, with a globe, is Wikipedia. The lesson's tab has this website's icon.
+        feedback:
+          right: You are back in the lesson.
+          again: Look for the tab with this website's icon.
+          hint: It is the first tab.
+    done: { text: 'This way always brings you back. Now do it for real: press **Open wikipedia.org**, then come back here.', show: lesson }
   # A computer (10): the tabs along the top of the window.
   - step: 10
     screen: tabs

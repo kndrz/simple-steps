@@ -1104,6 +1104,39 @@
 }
 
 /* ---- tabs: a browser's tabs and the way between them (src/components/practice/TabsScreen.astro) ---- */
+/* The tabs key or ⋯ stays on the address's right on every phone, as the words say ("right of the
+   address", "bottom right"): one row, the address shrinks (it wraps after a dot, the <wbr> of
+   TabsScreen.astro). */
+.try-tab-page .try-bar {
+  flex-wrap: nowrap;
+}
+.try-tab-page .try-bar .try-field {
+  order: 0;
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* Text twice as big on a small phone: the address has a row of its own, the key under it on the right. */
+@container (max-width: 10rem) {
+  .try-tab-page .try-bar {
+    flex-wrap: wrap;
+  }
+  .try-tab-page .try-bar .try-field {
+    flex-basis: 100%;
+  }
+  .try-tab-page .try-bar .try-part {
+    margin-inline-start: auto;
+  }
+}
+/* Very big text: an icon goes above its name rather than break the name (look: no short word in two). */
+.try-part.try-tab,
+.try-part.try-menu-row,
+.try-tab-card-head,
+.try-tab-body .try-page-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em;
+}
 .try-tab-strip {
   display: flex;
   flex-wrap: wrap; /* very big text: the tabs take two rows rather than cut a name */

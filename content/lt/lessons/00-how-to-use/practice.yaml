@@ -67,6 +67,35 @@ try:
           again: Ieškokite skirtuko su šios svetainės piktograma.
           hint: Tai pirmasis skirtukas, su geltona piktograma.
     done: { text: 'Taip grįšite visada. Dabar tikrai: paspauskite **Atidaryti lt.wikipedia.org**, tada grįžkite čia.', show: lesson }
+  # iPhone with Chrome, Firefox or Edge (9, browser: iphoneOther): the tabs square in the bar at the bottom.
+  - step: 9
+    browser: iphoneOther
+    screen: tabs
+    words:
+      form: square-bottom
+      tabs:
+        - { id: lesson, title: Kaip veikia ši svetainė, lines: [Žingsnis 8 iš 8] }
+        - { id: wiki, title: Vikipedija, address: lt.wikipedia.org, lines: [Laisvoji enciklopedija] }
+    tasks:
+      - do: tap
+        target: tabs
+        show: wiki
+        ask: Atsivėrė Vikipedija. Paspauskite skirtukų kvadratėlį.
+        feedback:
+          right: Matote visus atvertus skirtukus.
+          again: Kvadratėlis – apačioje, šalia adreso eilutės.
+          hint: Tai mažas kvadratėlis dešinėje nuo adreso.
+      - do: tap
+        target: lesson
+        show: grid
+        ask: Paspauskite skirtuką su šios svetainės piktograma.
+        wrong:
+          wiki: Šis, su gaubliu, – Vikipedija. Pamokos skirtukas – su šios svetainės piktograma.
+        feedback:
+          right: Grįžote į pamoką.
+          again: Ieškokite skirtuko su šios svetainės piktograma.
+          hint: Tai pirmasis skirtukas, su geltona piktograma.
+    done: { text: 'Taip grįšite visada. Dabar tikrai: paspauskite **Atidaryti lt.wikipedia.org**, tada grįžkite čia.', show: lesson }
   # A computer (10): the tabs along the top of the window.
   - step: 10
     screen: tabs

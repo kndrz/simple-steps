@@ -140,7 +140,8 @@ forks should read **Changed** and **Removed** before pulling).
 - **Try it on a browser's tabs** (new screen `tabs`): lesson 0's tab step lets the learner press the
   tabs on a look-alike browser before doing it for real, in the form of their device (a computer's
   row of tabs, Android's square, Safari's ⋯ and All Tabs). `try:` in practice.yaml may now be a list,
-  one block per device's step. Forks: new `practice.parts.tabs` and `practice.screens.tabs` words.
+  one block per device's step. Forks: new `practice.parts.tabs` and `practice.screens.tabs` words. On an iPhone, Chrome, Firefox and Edge get their own (the square at the bottom):
+  a Try it may name its `browser:` like a step's `browsers:` version.
 - Lesson 0's tab drawings on phones show the site's icon and the globe twice as big; the come-back
   line names "the lesson's tab", and Safari's says where ⋯ is. Forks: FORKING.md says those drawings
   carry the logo. Lithuanian: the site's icon is „svetainės piktograma" everywhere. Step 3: grey circles are
