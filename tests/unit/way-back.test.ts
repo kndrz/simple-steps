@@ -259,7 +259,9 @@ describe('the real lessons', () => {
       );
       // Rewritten 2026-12-24: see, ask (a phone's, then a computer's), shorter, your own.
       const chat = { site: lines('05-first-ai-question')?.[3]?.site, url: lines('05-first-ai-question')?.[3]?.url };
-      expect(lines('05-first-ai-question') ?? []).toEqual(lines('05-first-ai-question') ? [undefined, undefined, undefined, chat, undefined] : []);
+      expect(lines('05-first-ai-question') ?? []).toEqual(
+        lines('05-first-ai-question') ? [undefined, undefined, undefined, chat, undefined] : [],
+      );
       // The names the learner sees on the tabs (a fork's copy may name them otherwise).
       if (lang === 'lt' || lang === 'en') {
         expect([google, chat]).toEqual(

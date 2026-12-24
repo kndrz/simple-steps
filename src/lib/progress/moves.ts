@@ -181,8 +181,24 @@ export const STEP_MOVES: readonly StepMove[] = [
   // paste, lesson 11's paste and own contract, lesson 31's "see your screenshot" for Windows and Mac.
   // Each comes right after the phone's version and gets its tick.
   { id: '2026-12-computer-05', lesson: '05-first-ai-question', inserted: [3], copied: [[2, 3]] },
-  { id: '2026-12-computer-11', lesson: '11-explain-document', inserted: [3, 5], copied: [[2, 3], [4, 5]] },
-  { id: '2026-12-computer-31', lesson: '31-take-screenshot', inserted: [6, 7], copied: [[5, 6], [5, 7]] },
+  {
+    id: '2026-12-computer-11',
+    lesson: '11-explain-document',
+    inserted: [3, 5],
+    copied: [
+      [2, 3],
+      [4, 5],
+    ],
+  },
+  {
+    id: '2026-12-computer-31',
+    lesson: '31-take-screenshot',
+    inserted: [6, 7],
+    copied: [
+      [5, 6],
+      [5, 7],
+    ],
+  },
 ];
 
 /** One step number after a move, or null when its step went out. */
