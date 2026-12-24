@@ -1,0 +1,120 @@
+---
+/**
+ * Look-alike screen "tabs": a browser with two or three tabs, each a page of its own (a state by
+ * the tab's id), and the way between them in the form the learner's device has (`form:`):
+ * - strip: the tabs in a row along the top of a computer's window, each a part;
+ * - square-top / square-bottom: a phone's square key (part `tabs`) at the top or in the bottom bar,
+ *   then the open tabs side by side (state `grid`), each a part;
+ * - menu: Safari's ⋯ key (part `menu`), its menu with the row `all-tabs` (state `menu`), then the grid.
+ * The first tab is this website: it carries the site's own icon (public/favicon.svg, a fork's own);
+ * the others carry a globe. Every word comes from practice.yaml.
+ */
+import Ellipsis from '@lucide/astro/icons/ellipsis';
+import Globe from '@lucide/astro/icons/globe';
+import Copy from '@lucide/astro/icons/copy';
+import PhoneFrame from './PhoneFrame.astro';
+import type { makeT } from '../../lib/i18n';
+import type { TryIt } from '../../lib/practice';
+import { asset } from '../../lib/urls';
+
+interface Props {
+  tryIt: Extract<TryIt, { screen: 'tabs' }>;
+  t: ReturnType<typeof makeT>;
+  w: (text: string) => string;
+  labelLang?: string;
+}
+const { tryIt, t, w, labelLang } = Astro.props;
+const { form, tabs, allTabs } = tryIt.words;
+const site = asset('favicon.svg');
+const phone = form !== 'strip';
+const Wrap = phone ? PhoneFrame : 'div';
+---
+<Wrap class:list={['try-tabs', `try-tabs-${form}`, { 'try-window': !phone }]}>
+  {
+    !phone && (
+      <div class="try-tab-strip">
+        {tabs.map((tab, i) => (
+          <button type="button" class="try-part try-tab" data-part={tab.id} data-tab={tab.id}>
+            {i === 0 ? <img class="try-tab-icon" src={site} alt="" /> : <Globe class="try-tab-icon icon" />}
+            <span class="try-tab-title">{w(tab.title)}</span>
+          </button>
+        ))}
+      </div>
+    )
+  }
+  {
+    tabs.map((tab, i) => (
+      <div class="try-state try-page try-tab-page" data-try-state={tab.id} hidden={i > 0}>
+        {phone && form === 'square-top' && (
+          <div class="try-bar">
+            <span class="try-field try-address">{w(tab.address)}</span>
+            <button type="button" class="try-part try-icon-key try-tabs-key" data-part="tabs" aria-label={t('practice.parts.tabs')} lang={labelLang}>
+              <span class="try-tabs-square" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+        {!phone && (
+          <div class="try-bar">
+            <span class="try-field try-address">{w(tab.address)}</span>
+          </div>
+        )}
+        <div class="try-tab-body">
+          <p class="try-page-title">
+            {i === 0 ? <img class="try-tab-icon" src={site} alt="" /> : <Globe class="try-tab-icon icon" />}
+            <span class="try-tab-title">{w(tab.title)}</span>
+          </p>
+          {tab.lines.map((line) => (
+            <p>{w(line)}</p>
+          ))}
+        </div>
+        {phone && form !== 'square-top' && (
+          <div class="try-bar try-bar-bottom">
+            <span class="try-field try-address">{w(tab.address)}</span>
+            {form === 'square-bottom' ? (
+              <button type="button" class="try-part try-icon-key try-tabs-key" data-part="tabs" aria-label={t('practice.parts.tabs')} lang={labelLang}>
+                <span class="try-tabs-square" aria-hidden="true" />
+              </button>
+            ) : (
+              <button type="button" class="try-part try-icon-key" data-part="menu" aria-label={t('practice.parts.menu')} lang={labelLang}>
+                <Ellipsis class="icon" />
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    ))
+  }
+  {
+    form === 'menu' && (
+      <div class="try-state try-tabs-menu" data-try-state="menu" hidden>
+        <button type="button" class="try-part try-menu-row" data-part="all-tabs">
+          <Copy class="icon" />
+          <span>{w(allTabs ?? '')}</span>
+        </button>
+      </div>
+    )
+  }
+  {
+    phone && (
+      <div class="try-state try-tabs-grid" data-try-state="grid" hidden>
+        <ul class="try-tab-cards">
+          {tabs.map((tab, i) => (
+            <li>
+              <button type="button" class="try-part try-tab-card" data-part={tab.id}>
+                <span class="try-tab-card-head">
+                  {i === 0 ? <img class="try-tab-icon" src={site} alt="" /> : <Globe class="try-tab-icon icon" />}
+                  <span class="try-tab-title">{w(tab.title)}</span>
+                </span>
+                <span class="try-tab-card-page" aria-hidden="true">
+                  {tab.lines.slice(0, 2).map((line) => (
+                    <span>{w(line)}</span>
+                  ))}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</Wrap>

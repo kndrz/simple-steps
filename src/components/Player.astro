@@ -37,6 +37,7 @@ import { fill, isDetourTarget, practiceFor, renderInline, renderMarkdown, type L
 import { makeT, stepTabTitle } from '../lib/i18n';
 import { hasTick, ticksOf } from '../lib/schema';
 import { COMPUTERS } from '../lib/progress/devices';
+import { triesOf } from '../lib/practice';
 import { localeHref } from '../lib/urls';
 
 interface Props {
@@ -74,8 +75,7 @@ const next =
       : here('done');
 const labelLang = lesson.fallback ? lang : undefined;
 /** "Try it" on this step (practice.yaml): a look-alike screen to practise on. */
-const tryIt = (await practiceFor(lesson))?.try;
-const practice = tryIt?.step === n ? tryIt : undefined;
+const practice = triesOf(await practiceFor(lesson)).find((t) => t.step === n);
 /**
  * What the learner acts on comes first, right under the title (docs/DESIGN.md, "Lesson player"): the
  * step's picture or clip, or on a "Try it" step the practice screen. Such a step's own picture, if

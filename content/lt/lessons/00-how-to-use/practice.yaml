@@ -1,6 +1,102 @@
 # „Pasitikrinkite“ 0-ajai pamokai (docs/LESSONS.md, "Try it and Check yourself").
 # Verčiant: verčiami žodžiai; atsakymų tvarka, right: ir paveikslėlio failas lieka. Paryškinti žodžiai –
 # šios svetainės mygtukai: rašykite juos taip, kaip jūsų pamokos žingsniai (iš locales/<lang>.json).
+try:
+  # Android (8): Chrome's square at the top, then the open tabs side by side.
+  - step: 8
+    screen: tabs
+    words:
+      form: square-top
+      tabs:
+        - { id: lesson, title: Kaip veikia ši svetainė, lines: [Žingsnis 8 iš 8] }
+        - { id: wiki, title: Vikipedija, address: lt.wikipedia.org, lines: [Laisvoji enciklopedija] }
+    tasks:
+      - do: tap
+        target: tabs
+        show: wiki
+        ask: Atsivėrė Vikipedija. Paspauskite skirtukų kvadratėlį.
+        feedback:
+          right: Matote visus atvertus skirtukus.
+          again: Kvadratėlis – viršuje, šalia adreso eilutės.
+          hint: Tai mažas kvadratėlis dešinėje nuo adreso.
+      - do: tap
+        target: lesson
+        show: grid
+        ask: Paspauskite skirtuką su šios svetainės ženkliuku.
+        wrong:
+          wiki: Šis, su gaubliu, – Vikipedija. Pamokos skirtukas – su šios svetainės ženkliuku.
+        feedback:
+          right: Grįžote į pamoką.
+          again: Ieškokite skirtuko su šios svetainės ženkliuku.
+          hint: Tai pirmasis skirtukas, su geltonu ženkliuku.
+    done: { text: 'Taip grįšite visada. Dabar tikrai: paspauskite **Atidaryti lt.wikipedia.org**, tada grįžkite čia.', show: lesson }
+  # iPhone (9): Safari's ⋯, All Tabs, then the open tabs side by side.
+  - step: 9
+    screen: tabs
+    words:
+      form: menu
+      allTabs: Visi skirtukai
+      tabs:
+        - { id: lesson, title: Kaip veikia ši svetainė, lines: [Žingsnis 8 iš 8] }
+        - { id: wiki, title: Vikipedija, address: lt.wikipedia.org, lines: [Laisvoji enciklopedija] }
+    tasks:
+      - do: tap
+        target: menu
+        show: wiki
+        ask: Atsivėrė Vikipedija. Paspauskite **⋯**.
+        feedback:
+          right: Atsivėrė meniu.
+          again: '**⋯** – apačioje dešinėje.'
+          hint: Tai trys taškai apatinės juostos dešinėje.
+      - do: tap
+        target: all-tabs
+        show: menu
+        ask: Paspauskite **Visi skirtukai**.
+        feedback:
+          right: Matote visus atvertus skirtukus.
+          again: Ieškokite eilutės **Visi skirtukai** meniu.
+          hint: Tai eilutė su dviem kvadratėliais.
+      - do: tap
+        target: lesson
+        show: grid
+        ask: Paspauskite skirtuką su šios svetainės ženkliuku.
+        wrong:
+          wiki: Šis, su gaubliu, – Vikipedija. Pamokos skirtukas – su šios svetainės ženkliuku.
+        feedback:
+          right: Grįžote į pamoką.
+          again: Ieškokite skirtuko su šios svetainės ženkliuku.
+          hint: Tai pirmasis skirtukas, su geltonu ženkliuku.
+    done: { text: 'Taip grįšite visada. Dabar tikrai: paspauskite **Atidaryti lt.wikipedia.org**, tada grįžkite čia.', show: lesson }
+  # A computer (10): the tabs along the top of the window.
+  - step: 10
+    screen: tabs
+    words:
+      form: strip
+      tabs:
+        - { id: lesson, title: Kaip veikia ši svetainė, lines: [Žingsnis 8 iš 8] }
+        - { id: wiki, title: Vikipedija, address: lt.wikipedia.org, lines: [Laisvoji enciklopedija] }
+    tasks:
+      - do: tap
+        target: lesson
+        show: wiki
+        ask: Atsivėrė Vikipedija. Grįžkite – paspauskite skirtuką su šios svetainės piktograma.
+        wrong:
+          wiki: Šis, su gaubliu, – Vikipedija, ji jau atverta. Pamokos skirtukas – su šios svetainės piktograma.
+        feedback:
+          right: Grįžote į pamoką.
+          again: Skirtukai – lango viršuje. Ieškokite šios svetainės piktogramos.
+          hint: Tai pirmasis skirtukas viršuje, su geltona piktograma.
+      - do: tap
+        target: wiki
+        show: lesson
+        ask: Dabar vėl atverkite Vikipediją – paspauskite jos skirtuką.
+        wrong:
+          lesson: Šis skirtukas – pamoka, ji jau atverta. Vikipedijos skirtukas – su gaubliu.
+        feedback:
+          right: Vėl Vikipedija. Taip pereisite tarp bet kurių skirtukų.
+          again: Vikipedijos skirtukas – su gaubliu.
+          hint: Tai antrasis skirtukas viršuje.
+    done: { text: 'Dabar tikrai: paspauskite **Atidaryti lt.wikipedia.org**, tada grįžkite čia savo skirtuku.', show: lesson }
 check:
   - question: Paspaudėte **Atidaryti lt.wikipedia.org** ir pamokos nebematote. Kur ji?
     answers:

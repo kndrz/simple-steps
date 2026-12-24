@@ -137,6 +137,10 @@ forks should read **Changed** and **Removed** before pulling).
   above and below.
 - Lesson 0 step 3: "Done with a step? Press Continue" for every step, its circle turns green; the
   progress card says to keep it somewhere safe.
+- **Try it on a browser's tabs** (new screen `tabs`): lesson 0's tab step lets the learner press the
+  tabs on a look-alike browser before doing it for real, in the form of their device (a computer's
+  row of tabs, Android's square, Safari's ⋯ and All Tabs). `try:` in practice.yaml may now be a list,
+  one block per device's step. Forks: new `practice.parts.tabs` and `practice.screens.tabs` words.
 - **Lesson 0, the tab step:** says what a tab is, and the drawings show which tab is which: this
   lesson's tab carries the site's own icon, the other website's a globe; the tabs square carries
   no number (it read as "2 1" beside marker 1). Check question 1 fits computers too.

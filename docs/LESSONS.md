@@ -860,7 +860,7 @@ before, so write the step text as if the screen were not there (and never "below
 ```yaml
 try:
   step: 6                       # the step whose page shows the screen
-  screen: search                # browser, search, app-store, phone-home, settings or messages
+  screen: search                # browser, search, app-store, phone-home, settings, messages, ask-ai or tabs
   words:                        # every word on the screen (the screen's own list, below)
     address: search.example     # made-up addresses: <something>.example
     placeholder: Search
@@ -931,6 +931,11 @@ The screens, their parts (what a task may name besides the ids in `words:`) and 
 | `settings` | back, row ids (a row with `switch:` or `tick:` flips when it is the right answer; `key: true` draws a row as a key, "Turn off") | none | the page ids | `pages:` id, title, rows (icon, value, a switch or a tick box; or `key: true` alone) |
 | `messages` | box, send, message ids; copy, paste (with their words) | box | chat, menu, paste, pasted, sent | title, placeholder, messages (1 to 4: id, text, `mine:`), copy, paste |
 | `ask-ai` | shot, send, site, ids of times and seats | none | each page id; for a page with `ask:` also `<id>-ask` and `<id>-answer` | site, address (….example), shot, back, chat, note (says the answer was written in advance), pages (id, title, lines, films: title, line, icon, times; hall: front, rows with seats, a seat without an id is taken; ask + answer) |
+| `tabs` | tab ids; tabs (the phone's square), menu (Safari's ⋯), all-tabs (its row) | none | each tab's id; grid (the open tabs side by side), menu (form `menu` only) | form (`strip`: a computer's row of tabs; `square-top`, `square-bottom`: a phone's square key; `menu`: Safari's ⋯ and **All Tabs**), allTabs (form menu), tabs (2 or 3: id, title, address, lines; the first carries the site's own icon, the others a globe) |
+
+A lesson with steps per device may give each device's own step a screen of its own: `try:` is
+then a list, one block per step (lesson 0 practises the way between tabs on a computer, on Android
+and on an iPhone). Each block is checked as one.
 
 Icons are names from `src/lib/practice.ts` (`PRACTICE_ICONS`): plain shapes, never an app's logo.
 A screen shows the state of the item pressed last (the recipe opened, the app installed).

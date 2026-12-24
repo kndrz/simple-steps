@@ -201,6 +201,8 @@ function setUp(root: HTMLElement) {
   function draw() {
     const current = now();
     for (const el of screen!.querySelectorAll<HTMLElement>('[data-try-state]')) el.hidden = el.dataset.tryState !== state;
+    // A computer's tabs (the tabs screen): the tab of the page on view looks open.
+    for (const tab of screen!.querySelectorAll<HTMLElement>('[data-tab]')) tab.classList.toggle('is-open', tab.dataset.tab === state);
     for (const el of screen!.querySelectorAll<HTMLElement>('[data-try-item]')) {
       const items = [...(el.parentElement?.querySelectorAll<HTMLElement>(':scope > [data-try-item]') ?? [])];
       const chosen = items.find((x) => x.dataset.tryItem === picked) ?? items[0];
