@@ -7,7 +7,7 @@
 # - Password advice (12 characters or more): https://support.google.com/accounts/answer/32040
 # - Read live 2026-12-24 (a phone-sized browser, 360 x 640, signed out; no account made): gmail.com opens
 #   accounts.google.com, tab title "Gmail", "Sign in" with the button "Create account". It opens a menu
-#   "For my personal use" / "For my child" / "For work or my business" (step 3). The Lithuanian pages, read
+#   "For my personal use" / "For my child" / "For work or my business" (step 3). The lt-LT pages, read
 #   the same day up to the password page, have the same order as the 2026-12-20 capture: name, birthday and
 #   gender, the page asking for an email address or phone number you have, with the link "Don't have an
 #   email address or phone number?" (step 4, its picture), "Create your own Gmail address", the password.
