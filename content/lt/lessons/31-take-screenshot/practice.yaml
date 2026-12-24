@@ -2,23 +2,32 @@
 # „Išbandykite“ ekrano nėra: praktika – pats pamokos puslapis (kopija daroma čia, 2 žingsnis ją parodo).
 # Verčiant: verskite žodžius; atsakymų tvarką ir right: palikite.
 check:
-  - question: Norite parodyti DI ar artimam žmogui, ką matote telefone. Kas greičiausia?
+  - question: Norite parodyti DI ar artimam žmogui, ką matote telefone ar kompiuteryje. Kas greičiausia?
     answers:
+      - text: Nufotografuoti ekraną kitu telefonu ar fotoaparatu.
+        why: Taip irgi galima, bet ilgiau, o nuotrauka būna neryški. Ekrano kopija ryški ir padaroma akimirksniu.
       - text: Padaryti ekrano kopiją ir ją nusiųsti.
         right: true
         why: Kopijoje matyti tas pats, ką matote jūs. Nieko nereikia aprašinėti.
-      - text: Nufotografuoti telefoną kitu telefonu.
-        why: Taip irgi galima, bet ilgiau, o nuotrauka būna neryški. Ekrano kopija aiški ir paprasta.
       - text: Perrašyti viską, kas parašyta ekrane.
         why: Tai ilgai ir lengva suklysti. Ekrano kopija parodo viską iš karto.
   - question: Padarėte ekrano kopiją telefone. Kur ją rasite?
     answers:
+      - text: Niekur, ji dingsta.
+        why: Nedingsta. Telefonas ją išsaugo nuotraukose.
       - text: Nuotraukose, tarp kitų nuotraukų.
         right: true
         why: Telefonas kopiją išsaugo kaip nuotrauką. Naujausia būna pirma.
-      - text: Niekur, ji dingsta.
-        why: Nedingsta. Telefonas ją išsaugo nuotraukose.
       - text: Laiškuose.
         why: Laiškais ji pati nesiunčiama. Ji laukia nuotraukose.
+  - question: Telefone paspaudėte du mygtukus, bet ekranas nemirktelėjo. Ką darote?
+    answers:
+      - text: Nusprendžiu, kad mano telefonas to nemoka.
+        why: Moka kiekvienas telefonas. Paspauskite abu mygtukus dar kartą, tuo pačiu metu.
+      - text: Fotografuoju ekraną kitu telefonu.
+        why: Galima, bet nuotrauka bus neryški. Pabandykite mygtukus dar kartą.
+      - text: Paspaudžiu abu mygtukus dar kartą, tuo pačiu metu.
+        right: true
+        why: Mygtukus reikia paspausti vienu metu. Dažnai pavyksta iš antro ar trečio karto.
 
 own: Kai kitą kartą norėsite ką nors parodyti ekrane, padarykite ekrano kopiją.
