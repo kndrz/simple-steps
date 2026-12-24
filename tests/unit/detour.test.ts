@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { wayBackLines } from '../../src/lib/come-back';
 import { practiceSchema, screenStates, partsInState } from '../../src/lib/practice';
-import { parseDetour, platformOf } from '../../src/scripts/detour';
+import { detoursOn, parseDetour, parseDetours, platformOf, pushDetour } from '../../src/scripts/detour';
 
 describe('a detour to a lesson and back', () => {
   const from = { lesson: '28-ask-ai-screen', to: '/lessons/26-buy-cinema-ticket/5/', step: '5', title: 'Buy a ticket' };
@@ -12,6 +12,27 @@ describe('a detour to a lesson and back', () => {
       expect(parseDetour(JSON.stringify({ ...from, to })), String(to)).toBeUndefined();
     }
     for (const text of [null, '', '{', '[]', 'null', JSON.stringify({ to: from.to })]) expect(parseDetour(text)).toBeUndefined();
+  });
+
+  it('keeps a detour taken on a detour, and never loses the first way back', () => {
+    const first = { lesson: '31-take-screenshot', to: '/lessons/12-ask-ai/3/', step: '3', title: 'Ask' };
+    const second = { lesson: '40-other', to: '/lessons/31-take-screenshot/android/2/', step: '2', title: 'See it' };
+    // What older pages kept (one detour) reads as a list of one; a list with a broken entry as none.
+    expect(parseDetours(JSON.stringify(first))).toEqual([first]);
+    expect(parseDetours(JSON.stringify([first, second]))).toEqual([first, second]);
+    expect(parseDetours(JSON.stringify([first, { ...second, to: '//evil.example/' }]))).toEqual([]);
+    expect(parseDetours('nonsense')).toEqual([]);
+    const both = pushDetour([first], second);
+    expect(both).toEqual([first, second]);
+    // Leaving the same step again starts over from there.
+    expect(pushDetour(both, { ...first, step: '3' })).toEqual([first]);
+    // In the second lesson both are kept; back on the step the second left, the first goes on.
+    expect(detoursOn(both, '/lessons/40-other/1/', '40-other')).toEqual(both);
+    expect(detoursOn(both, second.to, '31-take-screenshot')).toEqual([first]);
+    expect(detoursOn([first], '/lessons/31-take-screenshot/android/5/', '31-take-screenshot')).toEqual([first]);
+    expect(detoursOn([first], first.to, '12-ask-ai')).toEqual([]);
+    // Gone on to another lesson: every detour is over.
+    expect(detoursOn(both, '/lessons/01-email/', '01-email')).toEqual([]);
   });
 
   it('knows the device from the name the browser gives itself', () => {
