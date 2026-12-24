@@ -81,7 +81,7 @@ steps:
       Naują adresą sukursite „Gmail“ puslapyje.
     there: Ten spauskite **Sukurti paskyrą** (1), **Asmeniniais tikslais**. Įrašykite vardą ir gimimo datą, kaskart – **Kitas**.
     image:
-      src: third-party/lt/01-email/1.webp
+      src: third-party/lt/01-email/3.webp
       alt: „Google“ prisijungimo puslapis naujame skirtuke, viršuje jo adresas accounts.google.com. Rodyklė rodo į nuorodą „Sukurti paskyrą“, pažymėtą skaičiumi 1.
       credit: Gmail yra Google LLC prekių ženklas.
       marked: [Sukurti paskyrą]
