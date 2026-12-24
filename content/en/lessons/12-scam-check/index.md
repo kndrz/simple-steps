@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "0029e71b60cb", practice: "220c76b97ffd"}
+translatedFrom: {lang: lt, source: "9be11a720347", practice: "220c76b97ffd"}
 countryChecked: [step 4 tip]
 order: 12
 group: safe
