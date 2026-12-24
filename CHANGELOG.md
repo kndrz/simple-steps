@@ -141,6 +141,10 @@ forks should read **Changed** and **Removed** before pulling).
   your `askAi.lesson` to the lesson that teaches the screenshot.
 
 ### Added
+- **Lesson 40: words in another language? Take a photo and ask AI** (level Confident, topic Everyday
+  life, Android and iPhone). An example (a label from abroad, translated and explained), the learner asks
+  AI about that label, then shows it their own photo of a letter, label or menu with a ready question, then
+  asks more in the same chat. Four steps, five minutes. New skill `ai-translate`.
 - **The Do block by keyboard and screen reader.** Words to copy that fold to three lines on a phone
   unfold with a real **Show all the text** button; when copying fails, the words unfold, stay
   selected and a calm line says how to copy them by hand (a finger on a phone, Ctrl and C on a
