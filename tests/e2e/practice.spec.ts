@@ -4,7 +4,7 @@
  * nothing is stored, counted or sent, and without JavaScript the steps stay as they are.
  * The screens of the real lessons; tests/e2e-devices/practice.spec.ts covers the other screens.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { isAddress } from '../../src/lib/practice-match';
@@ -589,13 +589,20 @@ test.describe('"Check yourself"', () => {
     test.skip(!checks.length, 'no lesson of this site has questions');
   });
 
-  test('the end of the lesson offers it; each answer says right or not, and why; nothing is stored', async ({ page }) => {
+  test('the last step of the lesson leads to it; each answer says right or not, and why; nothing is stored', async ({ page }) => {
     const lesson = checks[0]!.replace(/check\/$/, '');
-    await page.goto(`${lesson}done/`);
-    const link = page.locator('[data-check-link]');
-    await expect(link).toBeVisible();
-    await expect(link).toHaveClass(/button-secondary/); // the amber key stays "Next lesson"
-    await link.click();
+    // The lesson's last step that every device shares, then on with its key as a learner goes (a step
+    // that differs by device asks for it first: the first device it lists), up to the questions.
+    const builtStep = (n: number) => `dist/${lesson}${n}/index.html`;
+    let last = 1;
+    while (existsSync(builtStep(last + 1)) && !readFileSync(builtStep(last + 1), 'utf8').includes('data-device-question')) last++;
+    await page.goto(`${lesson}${last}/`);
+    for (let i = 0; i < 20 && !new URL(page.url()).pathname.endsWith('/check/'); i++) {
+      const asks = page.locator('[data-device-question] a');
+      await ((await asks.count()) ? asks.first() : page.locator('.player-nav a[rel="next"]')).click();
+      await page.waitForLoadState();
+    }
+    await expect(page).toHaveURL(/\/check\/#from=lesson/);
     await expect(page.getByRole('heading', { level: 1, name: t('check.title') })).toBeVisible();
     const before = await storage(page);
 

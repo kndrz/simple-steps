@@ -2,15 +2,16 @@
  * "Open gmail.com" (src/components/OpenKey.astro, docs/LESSONS.md "Doing it on the same device"): a
  * learner never leaves the lesson's tab. Every step with `open:` has a key that opens the real
  * website in a new tab (target=_blank, rel=noopener, the step's own url), with its words from the
- * page language's UI string and the address. On every phone it stands on the first screen, with the
- * first line of the way back (fold.spec.ts measures every step on five phones; here the review's
- * phone, 360x740). Pressing it opens a new page and the lesson's page stays as it was. Nothing
- * leaves the test machine: the outside website is answered by a stand-in page.
+ * page language's UI string and the address; after a box of words to copy it is numbered, "2. Open
+ * „ChatGPT“" (1 Copy, 2 Open, docs/LESSONS.md "See, Do, Your own, Test"). It follows the step's
+ * words, and Back / Next never cut it in two (fold.spec.ts measures every step on five phones; here
+ * the review's phone, 360x740). Pressing it opens a new page and the lesson's page stays as it was.
+ * Nothing leaves the test machine: the outside website is answered by a stand-in page.
  */
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
-import { agents, builtPages, config, shownWays, standIn } from './helpers';
+import { agents, builtPages, config, openStuck, shownWays, standIn } from './helpers';
 
 const say = (l: string, key: string): string =>
   key.split('.').reduce((o: any, k) => o?.[k], JSON.parse(readFileSync(`locales/${l}.json`, 'utf8')));
@@ -23,6 +24,10 @@ interface OpenStep {
   lang: string;
   url: string;
   address: string;
+  /** The site's name (`open: {name:}`): the numbered key says it, "2. Open „ChatGPT“". */
+  name?: string;
+  /** 2 on a step with words to copy first (`prompt:`, not a Try it step): 1 Copy, 2 Open. */
+  order?: number;
 }
 
 /** Every built step page whose step has `open:`, with what the lesson says it opens. */
@@ -44,12 +49,14 @@ function openSteps(): OpenStep[] {
     if (!step?.open) continue;
     const url: string = typeof step.open === 'string' ? step.open : step.open.url;
     const address: string = (typeof step.open === 'string' ? undefined : step.open.label) ?? new URL(url).hostname.replace(/^www\./, '');
-    found.push({ path, lang, url, address });
+    const name: string | undefined = typeof step.open === 'string' ? undefined : step.open.name;
+    const practising = html.includes('data-try-data'); // a Try it step: its key is not numbered
+    found.push({ path, lang, url, address, name, order: step.prompt && !practising ? 2 : undefined });
   }
   return found;
 }
 
-test("every step with open: has its key: the step's url in a new tab, its words from the page language, on a phone's first screen", async ({
+test("every step with open: has its key: the step's url in a new tab, its words from the page language, after the step's words", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== 'phone', 'phone size');
@@ -73,16 +80,30 @@ test("every step with open: has its key: the step's url in a new tab, its words 
     if (attrs.href !== s.url) misses.push(`${s.path}: opens ${attrs.href}, the step says ${s.url}`);
     if (attrs.target !== '_blank') misses.push(`${s.path}: target=${attrs.target}`);
     if (!attrs.rel?.split(' ').includes('noopener')) misses.push(`${s.path}: rel=${attrs.rel}`);
-    const words = (await key.innerText()).trim();
-    const want = say(s.lang, 'open.button').replace('{address}', s.address);
-    if (words !== want) misses.push(`${s.path}: the key says "${words}", not "${want}"`);
-    // On the first screen (a Try it step practises first: there the key follows the step's text).
-    if (await page.locator('.player-head [data-open]').count()) {
-      const box = (await key.boundingBox())!;
-      const keys = (await page.locator('.player-nav').boundingBox())!.y;
-      if (box.y < 0 || box.y + box.height > keys)
-        misses.push(`${s.path}: the key at ${Math.round(box.y)}, Back / Next at ${Math.round(keys)}`);
-    }
+    // Its words, and its number after a box of words to copy ("2." before "Open „ChatGPT“").
+    const shown = await key.evaluate((a) => ({
+      n: a.querySelector(':scope > .open-n')?.textContent?.trim() ?? '',
+      words: [...a.querySelectorAll(':scope > span:not(.open-n)')]
+        .map((w) => w.textContent)
+        .join('')
+        .replace(/\s+/g, ' ')
+        .trim(),
+    }));
+    const want =
+      s.order && s.name ? say(s.lang, 'open.named').replace('{name}', s.name) : say(s.lang, 'open.button').replace('{address}', s.address);
+    if (shown.words !== want) misses.push(`${s.path}: the key says "${shown.words}", not "${want}"`);
+    if (shown.n !== (s.order ? `${s.order}.` : ''))
+      misses.push(`${s.path}: the key is numbered "${shown.n}", the step wants "${s.order ?? ''}"`);
+    // After the step's words (read, copy, open), never cut in two by Back / Next (on a short step it
+    // stands on the first screen: docs/LESSONS.md asks for one short line of text).
+    const box = (await key.boundingBox())!;
+    const words = (await page.locator('.step-text').boundingBox())!;
+    const keys = (await page.locator('.player-nav').boundingBox())!.y;
+    if (box.y < words.y) misses.push(`${s.path}: the key at ${Math.round(box.y)}, before the step's words at ${Math.round(words.y)}`);
+    if (box.y < keys - 0.5 && box.y + box.height > keys + 0.5)
+      misses.push(
+        `${s.path}: the key at ${Math.round(box.y)}-${Math.round(box.y + box.height)}, cut by Back / Next at ${Math.round(keys)}`,
+      );
   }
   expect(misses).toEqual([]);
 });
@@ -155,8 +176,8 @@ test("a Try it step practises first: its key follows the practice screen and the
   test.skip(!practising, 'no Try it step opens a website');
   await page.goto(practising!.path);
   await expect(page.locator('.player-head [data-open]')).toHaveCount(0);
-  const key = (await page.locator('.player-body [data-open]').boundingBox())!;
-  const text = (await page.locator('.player-body .step-text').boundingBox())!;
+  const key = (await page.locator('.player-say [data-open]').boundingBox())!;
+  const text = (await page.locator('.player-say .step-text').boundingBox())!;
   expect(key.y).toBeGreaterThanOrEqual(text.y + text.height - 1);
 });
 
@@ -229,12 +250,10 @@ test("an outside link in a lesson's text opens in a new tab, says so, and the le
   test.skip(!linked, 'no step links to another website');
   await standIn(context);
   await page.goto(linked!);
-  const link = page.locator('main a[href^="https://"]:not([data-open])').first();
-  // A link in a folded tip: open the fold first, as a learner does (a closed fold hides its words).
-  await link.evaluate((a) => {
-    const fold = a.closest('details');
-    if (fold) fold.open = true;
-  });
+  // In the step's words, or in its tip, which waits in "Stuck?" (not the keys: Open, the AI app's).
+  const link = page.locator(':is(main, [data-help]) a[href^="https://"]:not([data-open], .button)').first();
+  // A link in the tip: open "Stuck?" first, as a learner does.
+  if (await link.evaluate((a) => Boolean(a.closest('[data-help]')))) await openStuck(page);
   await expect(link).toHaveAttribute('target', '_blank');
   await expect(link).toHaveAttribute('rel', 'noopener');
   await expect(link.locator('.visually-hidden')).toHaveText(say(config.defaultLocale, 'open.newTab'));

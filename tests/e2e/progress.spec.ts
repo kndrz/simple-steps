@@ -3,7 +3,7 @@
  * Runs on any fork's build (texts come from the default locale's strings).
  */
 import { expect, test } from '@playwright/test';
-import { config, finishGuide, guideStepsToDo, root, t } from './helpers';
+import { config, finishGuide, goOnFrom, guideStepsToDo, root, t } from './helpers';
 
 const lesson = `lessons/00-how-to-use/`;
 const key = `${config.siteId}:progress:v1`;
@@ -20,11 +20,10 @@ test('My progress counts the ticked steps; a lesson is finished only when every 
   test.skip(toDo.length < 3, 'the guide lesson has fewer than three steps to do');
   const row = page.locator('[data-lesson-id="00-how-to-use"]');
   const lessons = async () => page.locator('[data-lesson-id]').count();
-  // Two ticked with the main key at the bottom ("I did it, next").
+  // Two ticked with the main key at the bottom, "Continue".
   for (const path of toDo.slice(0, 2)) {
     await page.goto(path);
-    await page.locator('.player-nav a[rel="next"]').click();
-    await expect(page).not.toHaveURL(new RegExp(`${path}$`));
+    await goOnFrom(page);
   }
   await page.goto(`progress/`);
   await expect(row).toHaveAttribute('data-state', 'started');
@@ -42,7 +41,7 @@ test('My progress counts the ticked steps; a lesson is finished only when every 
   // The rest ticked: finished.
   for (const path of toDo.slice(2)) {
     await page.goto(path);
-    await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+    await goOnFrom(page);
   }
   await page.goto(`progress/`);
   await expect(row).toHaveAttribute('data-state', 'done');
@@ -59,11 +58,11 @@ test('My progress counts the ticked steps; a lesson is finished only when every 
 test('a skipped task: no screen says finished, and Continue leads back to it', async ({ page }) => {
   const [skipped, ...rest] = stepsToDo();
   test.skip(!skipped || rest.length === 0, 'the guide lesson has fewer than two steps to do');
+  // Opened, then left without its "Continue" (Back, the Lessons key, a closed tab): no tick.
   await page.goto(skipped!);
-  await page.locator('[data-plain-next]').click(); // "Next" without the tick
   for (const path of rest) {
     await page.goto(path);
-    await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+    await goOnFrom(page);
   }
   await page.goto(`${lesson}done/`);
   // The end page too: the end reached, not finished, and the way back to the task skipped (recheck 2026-12-21).
@@ -89,9 +88,7 @@ test('a skipped task: no screen says finished, and Continue leads back to it', a
   await expect(card.locator('[data-done]')).toBeHidden();
   await card.locator('[data-go]').click();
   await expect(page).toHaveURL(new RegExp(`/${n}/$`));
-  const box = page.getByRole('checkbox', { name: t('player.didIt') });
-  await expect(box).not.toBeChecked();
-  await box.check(); // done now: finished everywhere
+  await goOnFrom(page); // its "Continue" ticks it: finished everywhere
   await page.goto('lessons/');
   await expect(card.locator('[data-done]')).toBeVisible();
 });
@@ -218,9 +215,9 @@ test('two tabs: a tick in the older tab keeps what the newer tab saved', async (
   const newer = await context.newPage();
   await newer.goto(`${lesson}${1}/`);
   await newer.goto(second!);
-  await newer.getByRole('checkbox', { name: t('player.didIt') }).check();
+  await goOnFrom(newer);
   await newer.goto(`${lesson}done/`);
-  await page.getByRole('checkbox', { name: t('player.didIt') }).check(); // in the older tab
+  await goOnFrom(page); // its "Continue", in the older tab
   const now = (await deviceProgress(page))['00-how-to-use'];
   expect(now.finishedAt).toBeTruthy();
   expect(now.seenSteps).toContain(1);
@@ -247,11 +244,13 @@ test('two tabs: after "Delete my progress" in one, the other shows the truth and
   await expect.poll(() => page.evaluate(() => 'notReloaded' in window).catch(() => true)).toBe(false);
   await page.waitForLoadState('load');
   expect(await deviceProgress(page)).toEqual({}); // loaded again by itself: it recorded nothing
-  await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+  await goOnFrom(page); // the step's "Continue": its tick, then the step it leads to
+  const opened = await page.locator('main[data-step]').getAttribute('data-step');
   const now = await deviceProgress(page);
   expect(Object.keys(now)).toEqual(['00-how-to-use']);
   expect(now['00-how-to-use'].finishedAt).toBeUndefined();
-  expect(now['00-how-to-use'].seenSteps).toEqual([]); // not even the step open now: the learner did not open it again
+  // Not even the step open then (the learner did not open it again): only the one the key opened.
+  expect(now['00-how-to-use'].seenSteps).toEqual(opened ? [Number(opened)] : []);
   expect(now['00-how-to-use'].doneSteps).toHaveLength(1); // only the tick made now
 });
 
@@ -324,10 +323,10 @@ test('two tabs: a learner added in another tab never takes over an open step; it
   await other.getByLabel(t('who.nameLabel')).fill('Ona');
   await other.getByRole('button', { name: t('who.save'), exact: true }).click();
   await expect(other).toHaveURL(new RegExp(`${root}$`));
-  // The old tab loads again by itself, then the learner ticks there.
+  // The old tab loads again by itself, then the learner ticks there with the step's "Continue".
   await expect.poll(() => page.evaluate(() => 'notReloaded' in window).catch(() => true)).toBe(false);
   await page.waitForLoadState('load');
-  await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+  await goOnFrom(page);
   type Saved = {
     activeProfileId: string;
     profiles: { id: string; label: string }[];
@@ -415,7 +414,7 @@ test('a card left open draws itself again after a tick in another tab, its squar
   await expect(line).toContainText(t('progress.ticked', { n: 0, total: toDo.length }));
   const before = (await card.locator('[data-card]').getAttribute('data-restore'))!;
   await page.goto(toDo[0]!);
-  await page.getByRole('checkbox', { name: t('player.didIt') }).check();
+  await goOnFrom(page);
   await expect(line).toContainText(t('progress.ticked', { n: 1, total: toDo.length }));
   await expect(card.locator('[data-card]')).not.toHaveAttribute('data-restore', before);
 });

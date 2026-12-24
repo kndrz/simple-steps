@@ -2,8 +2,9 @@
  * "Check yourself" on every lesson, in every language (decision 010): on a 360px phone each page
  * opens its answers by keyboard and by touch, every answer unfolds "Right." or "Not this one." with
  * its reason, nothing is cut off with the text twice as big, and it all works without JavaScript.
- * Every lesson with questions offers them on its end page. tests/e2e/practice.spec.ts covers the
- * first page's look (axe, 48px keys) and that nothing is stored.
+ * The questions stand between a lesson's last step and its end page (docs/LESSONS.md, "See, Do,
+ * Your own, Test"): the last step's key opens them, their one key, "Finish the lesson", ends it.
+ * tests/e2e/practice.spec.ts covers the first page's look (axe, 48px keys) and that nothing is stored.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, type Page, test } from '@playwright/test';
@@ -143,14 +144,73 @@ test.describe('without JavaScript', () => {
   });
 });
 
-test('the end page of every lesson with questions offers them', async ({ page }) => {
+/** The main key of a built step page ("Continue", "Finish"): where it leads, as written in the page. */
+const nextOf = (p: string) =>
+  readFileSync(`dist/${p}index.html`, 'utf8')
+    .match(/<a class="button[^"]*" href="([^"]*)" rel="next"/)?.[1]
+    ?.replace(/&amp;/g, '&');
+/** The built pages of the lesson of a check page whose address after lessons/<id>/ matches: its steps (of each device too), its end pages. */
+const lessonPages = (check: string, re: RegExp) => {
+  const base = check.replace(/check\/$/, '');
+  return builtPages().filter((p) => p.startsWith(base) && re.test(p.slice(base.length)));
+};
+
+test("every lesson with questions: its last step leads to them, on the learner's device, never straight to its end; the end page has no link to them", () => {
+  const misses: string[] = [];
+  for (const { path } of pages) {
+    const base = path.replace(/check\/$/, '');
+    const steps = lessonPages(path, /^(?:[a-z]+\/)?\d+\/$/).filter((p) => nextOf(p) !== undefined);
+    const toCheck = steps.filter((p) => nextOf(p)!.includes('/check/'));
+    if (!toCheck.length) misses.push(`${base}: no step leads to its questions`);
+    for (const p of steps) {
+      const next = nextOf(p)!;
+      if (/\/done\/$/.test(next)) misses.push(`${p}: its key leads straight to the end page, past the questions`);
+      // The device of the address goes with it: the questions' key ends the lesson on that device.
+      const device = p.slice(base.length).match(/^([a-z]+)\//)?.[1];
+      const want = `${config.basePath}${base}check/#from=lesson${device ? `&device=${device}` : ''}`;
+      if (next.includes('/check/') && next !== want) misses.push(`${p}: its key leads to ${next}, not ${want}`);
+    }
+    for (const done of lessonPages(path, /^(?:[a-z]+\/)?done\/$/)) {
+      if (/data-check-link|href="[^"]*\/check\/"/.test(readFileSync(`dist/${done}index.html`, 'utf8')))
+        misses.push(`${done}: links to the questions`);
+    }
+  }
+  expect(misses).toEqual([]);
+});
+
+test("the questions' one key, \"Finish the lesson\", leads to the end page (the device's own); no next lesson's key, no link back to the end", async ({
+  page,
+}) => {
   test.setTimeout(60_000 + pages.length * 4_000);
   await page.setViewportSize({ width: 360, height: 740 });
   for (const { path, lang } of pages) {
-    await page.goto(path.replace(/check\/$/, 'done/'));
-    const link = page.locator('[data-check-link]');
-    await expect(link, path).toBeVisible();
-    await expect(link, path).toContainText(tIn(lang, 'check.open'));
-    expect(new URL((await link.getAttribute('href')) ?? '', page.url()).pathname.endsWith(`/${path}`), path).toBe(true);
+    await page.goto(`${path}#from=lesson`);
+    const finish = page.getByRole('link', { name: tIn(lang, 'check.finish'), exact: true });
+    await expect(finish, path).toBeVisible();
+    expect(new URL((await finish.getAttribute('href')) ?? '', page.url()).pathname, path).toBe(
+      `${config.basePath}${path.replace(/check\/$/, 'done/')}`,
+    );
+    // The one amber key in sight (the next lesson's is gone; the closed picture viewer's Close waits
+    // hidden), and the one link to the end page.
+    await expect(page.locator('main .button:not(.button-secondary):visible'), path).toHaveCount(1);
+    await expect(page.locator('main a[href$="/done/"]'), path).toHaveCount(1);
+  }
+  // A lesson with steps per device: on to that device's end page.
+  const split = pages.find(({ path }) => lessonPages(path, /^[a-z]+\/done\/$/).length > 0);
+  if (split) {
+    const base = split.path.replace(/check\/$/, '');
+    const device = lessonPages(split.path, /^[a-z]+\/done\/$/)[0]!
+      .slice(base.length)
+      .split('/')[0];
+    await page.goto(`${split.path}#from=lesson&device=${device}`);
+    await page.getByRole('link', { name: tIn(split.lang, 'check.finish'), exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${base}${device}/done/$`));
+  }
+  // From the quick look back (the lesson was finished long ago): only the way back, no Finish.
+  if (config.features.lookBack) {
+    const { path, lang } = pages[0]!;
+    await page.goto(`${path}#from=home`);
+    await expect(page.getByRole('link', { name: tIn(lang, 'check.finish'), exact: true })).toBeHidden();
+    await expect(page.getByRole('link', { name: tIn(lang, 'lookBack.back.home') })).toBeVisible();
   }
 });

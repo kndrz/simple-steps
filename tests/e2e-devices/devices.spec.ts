@@ -7,10 +7,9 @@
 import { expect, test } from '@playwright/test';
 import { allowList, config, lesson, nextLesson, root, steps, storedProgress, t, visit } from './helpers';
 
-/** On without ticking: "Skip this step" on a step to do, the main key ("Next", "Finish") elsewhere. */
+/** On with the one main key ("Continue", "Finish"): on a step to do it ticks the step on the way. */
 async function goOn(page: import('@playwright/test').Page) {
-  const plain = page.locator('[data-plain-next]');
-  await ((await plain.count()) ? plain : page.locator('.player-nav a[rel="next"]')).click();
+  await page.locator('.player-nav a[rel="next"]').click();
 }
 const stepOf = (n: number, total: number) => t('player.stepOf', { n, total });
 const card = (page: import('@playwright/test').Page) => page.locator('[data-lesson-id="900-device-test"]');
@@ -196,7 +195,7 @@ test.describe('where to continue (with JavaScript)', () => {
     await page.goto('progress/');
     await expect(card(page).locator('[data-state-text]')).toHaveText(t('progress.reachedEnd'));
     await expect(card(page).locator('[data-count-text]')).toHaveText(t('progress.ticked', { n: 0, total: 4 }));
-    // Every step to do of the iPhone ticked ("I did it, next"): finished.
+    // Every step to do of the iPhone ticked (its "Continue" key): finished.
     for (const n of steps.iphone.slice(0, 4)) {
       await page.goto(`${lesson}iphone/${n}/`);
       await page.locator('.player-nav a[rel="next"]').click();

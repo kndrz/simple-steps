@@ -396,9 +396,12 @@ test('a step with the text twice as big on a laptop: one column, the top keys in
   const keys = page.locator('.player-bar > .button');
   const [first, last] = [(await keys.nth(0).boundingBox())!, (await keys.nth(1).boundingBox())!];
   expect(Math.abs(first.y - last.y), 'one row').toBeLessThan(2);
+  // In reading order, as on a phone: the step's words, the picture, then the rest of the step.
   const media = await box(page, '.player-media');
-  const text = await box(page, '.player-body');
-  expect(text.y, 'the words under the picture').toBeGreaterThanOrEqual(media.y + media.height - 1);
+  const words = await box(page, '.player-say');
+  expect(words.y + words.height, "the step's words above the picture").toBeLessThanOrEqual(media.y + 1);
+  const rest = await box(page, '.player-body');
+  expect(rest.y, 'the rest under the picture').toBeGreaterThanOrEqual(media.y + media.height - 1);
 });
 
 /** Step pages with Try it's drawn browser: each address of their address bars (as built). */
@@ -632,7 +635,7 @@ test("a laptop: a step's warning starts above Back / Next, its label whole", asy
         await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
       });
       const where = await page.evaluate(() => {
-        const label = document.querySelector('.player-body > .note-warning .note-label')!.getBoundingClientRect();
+        const label = document.querySelector(':is(.player-say, .player-body) > .note-warning .note-label')!.getBoundingClientRect();
         const keys = document.querySelector('.player-nav')!.getBoundingClientRect().top;
         return label.bottom <= keys + 0.5
           ? ''

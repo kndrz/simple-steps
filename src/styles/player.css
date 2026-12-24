@@ -1549,11 +1549,16 @@ main:has(> .player) {
     clip-path: inset(50%);
     white-space: nowrap;
   }
+  /* "Step 3 of 8" and the stones share a row (a row: the rule above stacks them in a column, and
+     centred there the stones shrank to two rows at 320px). Where they do not fit beside it (a long
+     lesson, the text twice as big) they go under it as a whole and keep one row (tests/e2e/look.spec.ts). */
   .player-head .step-progress {
     display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: flex-start;
-    gap: var(--s-3);
+    gap: var(--s-1) var(--s-3);
   }
   .player-head .step-progress .stones {
     flex: 1 1 auto;

@@ -133,10 +133,12 @@ export function initFit() {
   // What the keys must never cut in two, top to bottom (see above); a block moves whole. The
   // come-back card's keys too: on the first iPhone SE its text leaves them at the keys' edge. The
   // Open key and the way back under it each on its own (text twice as big on a laptop, look round
-  // 3): the way back may wait under the keys while the Open key stays in sight.
+  // 3): the way back may wait under the keys while the Open key stays in sight. The picture under
+  // the step's words (2026-12-23: the words come first) by its zoom key: at 768 × 1000 the keys ran
+  // through "Make the picture bigger".
   const blocks = [
     ...document.querySelectorAll<HTMLElement>(
-      '.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), :is(.player-say, .player-body) > :not(.step-text), .player-try [data-try]:not([hidden]) > :not(template, script)',
+      '.player-head :is(.come-back-keys, .open-site > [data-open], .way-back), :is(.player-say, .player-body) > :not(.step-text), [data-fit-media], .player-try [data-try]:not([hidden]) > :not(template, script)',
     ),
   ];
 
@@ -197,8 +199,13 @@ export function initFit() {
    */
   const cutBy = (block: HTMLElement) => {
     const edge = keysTop();
-    // The tick's row, or a block that is itself a key (the Open key), is measured whole.
-    const controls = block.matches(`[data-did-it], ${CONTROLS}`) ? [block] : [...block.querySelectorAll<HTMLElement>(CONTROLS)];
+    // The tick's row, or a block that is itself a key (the Open key), is measured whole. The picture
+    // by its zoom key (and a video's keys): the picture itself may run under the keys, its top in sight.
+    const controls = block.matches(`[data-did-it], ${CONTROLS}`)
+      ? [block]
+      : block.matches('[data-fit-media]')
+        ? [...block.querySelectorAll<HTMLElement>(`.zoom-hint, ${CONTROLS}`)].filter((control) => !control.matches('.zoom-link'))
+        : [...block.querySelectorAll<HTMLElement>(CONTROLS)];
     // Only what stands under the keys: on a laptop they stand under the words' column, and the
     // practice screen beside them is never under them (look round 4: Try it's phone moved down
     // for nothing, an empty band under its task).

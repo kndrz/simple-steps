@@ -344,9 +344,10 @@ test("text twice as big on a laptop: the Open key, the way back and Try it's fir
         const nav = document.querySelector('.player-nav')!.getBoundingClientRect();
         if (Math.abs(nav.bottom - window.innerHeight) > 2) return out; // the keys wait at the end
         const keys = nav.top;
-        const open = document.querySelector('.player-head [data-open]')?.getBoundingClientRect();
+        // The Open key after the step's words (a Try it step: after the practice, plain until it is done).
+        const open = document.querySelector('.player:not(.has-try) :is(.player-head, .player-say) [data-open]')?.getBoundingClientRect();
         if (open && open.bottom > keys + 0.5) out.push(`the Open key at ${Math.round(open.top)}-${Math.round(open.bottom)}`);
-        for (const line of document.querySelectorAll('.player-head .way-back')) {
+        for (const line of document.querySelectorAll(':is(.player-head, .player-say) .way-back')) {
           const range = document.createRange();
           range.selectNodeContents(line);
           const cut = [...range.getClientRects()].find((r) => r.height > 0 && r.top < keys - 0.5 && r.bottom > keys + 0.5);

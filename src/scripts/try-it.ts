@@ -87,23 +87,23 @@ function setUp(root: HTMLElement) {
    * When the practice is finished it moves under "Practice finished." (`[data-try-open]`), in sight
    * above Back / Next and with the focus: the done text says to press it. "Practise again" puts it back.
    * Until then it is a plain key (the practice comes first); finished, it is the amber one, unless
-   * the learner has pressed it already (src/scripts/open-link.ts swaps it with "I did it, next").
+   * the learner has pressed it already (src/scripts/open-link.ts swaps it with "Continue").
    */
-  const openSite = document.querySelector<HTMLElement>('.player-body [data-open-site]');
+  const openSite = document.querySelector<HTMLElement>('.player-say [data-open-site]');
   const openSpot = root.querySelector<HTMLElement>('[data-try-open]');
   /**
    * A Try it on a later step of an app tour or a stay-safe lesson (decision 009) goes on in the tab
    * an earlier key opened: "Do this step in the ChatGPT tab." stands under the title
    * (src/components/WayBack.astro). Read there, it sends the learner away before the practice; it
-   * belongs to the real task, so it moves to the top of the step's text, after the practice. It
-   * keeps its "Tab gone? Open … again", so the copy after the text for the shortest phones
-   * (`.reopen-after`, player.css) goes: one of the two, never both. Without JavaScript the practice
-   * is hidden and the line stays under the title.
+   * belongs to the real task, so it moves to the top of the step's words (`.player-say`), after the
+   * practice. It keeps its "Tab gone? Open … again", so the copy after the text for the shortest
+   * phones (`.reopen-after`, player.css) goes: one of the two, never both. Without JavaScript the
+   * practice is hidden and the line stays under the title.
    */
   const siteLine = document.querySelector<HTMLElement>('.player-head > [data-way-back="site"]');
-  const body = document.querySelector<HTMLElement>('.player-body');
-  if (siteLine && body) {
-    body.prepend(siteLine);
+  const stepWords = document.querySelector<HTMLElement>('.player-say');
+  if (siteLine && stepWords) {
+    stepWords.prepend(siteLine);
     document.querySelector('.player-body > .reopen-after')?.remove();
   }
   const openHome = document.createComment('open key');
@@ -332,7 +332,7 @@ function setUp(root: HTMLElement) {
     const nav = document.querySelector<HTMLElement>('.player-nav');
     if (!nav) return;
     const keys = nav.getBoundingClientRect();
-    const card = document.querySelector<HTMLElement>('.player-body > [data-come-back]:not([hidden])');
+    const card = document.querySelector<HTMLElement>('.player-say > [data-come-back]:not([hidden])');
     // Only what stands under them: on a laptop they stand beside the screen (look round 4).
     const under = [...parts(), ...(card?.querySelectorAll<HTMLElement>('button') ?? [])].filter((part) => {
       const r = part.getBoundingClientRect();
