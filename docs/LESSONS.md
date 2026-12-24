@@ -1,5 +1,9 @@
 # Lessons: from an idea to a live page
 
+Every lesson has one shape, **[See, Do, Your own, Test](#see-do-your-own-test)**: the learner sees
+it done once, does the same, then does it with something of their own, and answers 2 or 3
+questions. `npm run new-lesson` writes that shape for you.
+
 A lesson is one folder with one Markdown file. It moves through three states, and only the last
 one is on the public site.
 
@@ -39,15 +43,68 @@ And one line is for facts that go stale:
 | `unverified: the sign-up words come from a help page` | The words of the lesson are not yet read off the real screen (nobody could sign up, the buttons come from a help page). Its steps go live only where `site.config.yaml` has `allowUnverified:` set to the site's own url (or `true`); then its first page says "Not yet checked on a real screen". Elsewhere (a new site starts with `false`, and a config copied to another address counts as `false`) the site shows only its short version, and `lessons:check` lists it as a hint. Drop the line once somebody has checked every name in bold on the real screen. |
 | `reviewed: 2026-12-14` | The day somebody last checked the lesson against the real thing. For lessons about other companies' apps (their menus, free plans, age rules, privacy switches change every few months); leave it out elsewhere. Missing in such a lesson, or over 6 months old: `lessons:check` gives a hint ([Keeping facts fresh](#keeping-facts-fresh)). |
 
+## See, Do, Your own, Test
+
+Every new or rewritten lesson has this one shape. Lesson 12 is the model to copy (lessons 5 and 25
+too), and `npm run new-lesson` writes it for you ([start](#1-start-npm-run-new-lesson)).
+
+1. **See** it done once, with real words in the page, never a grey drawing:
+   - `example:` a chat (`got:` what was received, `turns:` with `me:` and `ai:`, and `app:`), a
+     message or ad alone (`got:` with its two or three give-away spots in **bold**: drawn marked),
+     or a phone call (`call:` lines of `them:` and `me:`);
+   - or `compare:` two or three things side by side, each with `why:` and `good:` true or false
+     (passwords, search results, requests).
+   One of `example:`, `compare:` or a picture per step.
+2. **Do** the same, with the Do block, the same on every Do step:
+   `prompt:` (box + **1. Copy**), `open:` (**2. Open „ChatGPT“**, named by `{name:}`), `there:` (3. what
+   to do there, in one line: "Hold a finger in the box, press **Paste**, then the arrow."), and the
+   player adds 4. the way back and the cookie line. The step's text is at most one short line.
+   For practising paste on the page itself, `field:` puts a real box to paste into. `proof: true`
+   puts a box that shows the learner's own screenshot (picked from the phone's photos or pasted on a
+   computer): the proof that it worked, shown in the browser only, never sent (lesson 31).
+3. **Your own** case: one case, one short preparation line, then the Do block. No second or third
+   case ("no message? call?"): the rest waits in **Stuck?**.
+4. **Test**: `check:` in practice.yaml, 2 or 3 questions that each give a new example to judge, never
+   "which button did the lesson name". Every answer has its why. The last step's key opens the test;
+   the test's one key, **Finish the lesson**, ends it. No `own:` on the done page.
+
+One key on every step: **Continue** (the last: **Finish**). The amber walks the Do block: Copy,
+then Open, then Continue. The first screen of a 360 x 640 phone shows the action: the text, the
+copy box and the Open key above the bottom bar.
+
+3 to 5 steps, about 5 minutes, about 40 words a step, one action a step. Words and pictures for
+the learner's own device only (`only:`). Rare cases (no message, another device, a computer's
+keys) go in "Stuck?", never in the step's text. The cookie window of a site in
+`meta.cookieWindows` is named by the Open key itself; the step need not. "Stuck?" on every step
+holds the step's tip first, then the same move: a screenshot, a ready question that names the
+lesson and the step (`help.askText`), the AI app of `site.config.yaml › askAi`.
+
+Words: **ekrano kopija** (screenshot) everywhere, never "ekrano nuotrauka" or "nufotografuokite
+ekraną" (Android says „Ekrano kopija“; lessons 26, 28 and 31 use it); one Mac shortcut, Control, Shift, Cmd and 3 (to the clipboard, ready to paste); name apps as people know them („Smart-ID“, not „programėlė telefone“).
+
+**What `lessons:check` holds a lesson to** (rule `pattern`, hints for now): 3 to 5 steps as a
+learner walks them (a step written once per device counts once); about 40 words of instruction a
+step (its text and `there:`; the example, the copy box, the tip and the warning do not count); at
+most one question in a step's text that opens a case of its own ("No message? …"); no
+`practiceFirst`; no Try it but the `ask-ai` practice (lesson 26); no `own:`; 2 or 3 questions in
+the Test. Where a language's `meta.patternStrict` is `"true"` they are errors
+([TRANSLATING.md](TRANSLATING.md#the-sites-own-words)); every language has `"false"` until the
+lessons being rewritten are in.
+
+**Old format, removed after the batches.** The recipes' step shapes, Try it first
+(`practiceFirst`), Try it screens other than `ask-ai`, and a task on the done page (`own:`) are how
+lessons were written before. The lessons still being rewritten (the batches) use them, so the
+sections about them stay below, marked. A new lesson uses none of them.
+
 ## The four layers
 
 A lesson is good by construction, not by everybody remembering every rule. Each step says what it
-asks of the learner ([its kind](#step-kinds)), each lesson follows a proven shape
-([its recipe](#recipes)), and four layers check it before it is published:
+asks of the learner ([its kind](#step-kinds)), each lesson follows one shape
+([See, Do, Your own, Test](#see-do-your-own-test)), and four layers check it before it is published:
 
 | Layer | Who | What it catches | In the gate? |
 |---|---|---|---|
-| **A. Machine rules** | `npm run lessons:check`, `npm run i18n:status -- --strict` | Kinds and what each demands (a `do` step's picture marks the spot), the recipe's shape, sentence length, alt text, the same structure in every language, stale facts; country facts left as the template's or copied, quotation marks of the language, screenshots copied from the source language, words not read off a real screen (`unverified:`), Try it targets not on view, steps that drifted between languages, drawings that label none of their controls, a real website not opened with the Open key (in a step, the short version, a tip or a page; a link passes), a translation without its source | yes (errors); hints are listed |
+| **A. Machine rules** | `npm run lessons:check`, `npm run i18n:status -- --strict` | Kinds and what each demands (a `do` step's picture marks the spot), the lesson pattern and the recipe's shape (hints), sentence length, alt text, the same structure in every language, stale facts; country facts left as the template's or copied, quotation marks of the language, screenshots copied from the source language, words not read off a real screen (`unverified:`), Try it targets not on view, steps that drifted between languages, drawings that label none of their controls, a real website not opened with the Open key (in a step, the short version, a tip or a page; a link passes), a translation without its source | yes (errors); hints are listed |
 | **B. A reader** | a maintainer, a native speaker, or an AI assistant with [the review prompt](../scripts/lesson-review-prompt.md) | Can a beginner tell from the picture and the words where to look and what to press? Every "press X" names X as the screen shows it. Plain words, adult tone, one idea per step ([the rubric](review/LESSON-RUBRIC.md)) | never: advice |
 | **C. The sheet** | `npm run lesson:sheet -- <id>` | Every page of the lesson on a phone, light and dark, with each step's kind and the first screen marked: one look shows a tick in the wrong place, a picture below the fold | no: attached to the pull request |
 | **D. Real people** | five beginners, now and then ([USER-TESTING.md](USER-TESTING.md)) | Where they really get stuck. Their notes become new rules in A or B, so a mistake is fixed for every lesson after it | no |
@@ -56,8 +113,9 @@ asks of the learner ([its kind](#step-kinds)), each lesson follows a proven shap
 
 A lesson moves to `status: published` when:
 
-- [ ] Every step has its kind, and the lesson its recipe; `npm run lessons:check -- --lesson <id>`
-  shows no errors, and each hint is fixed or explained in the pull request.
+- [ ] It follows [See, Do, Your own, Test](#see-do-your-own-test) and every step has its kind;
+  `npm run lessons:check -- --lesson <id>` shows no errors (and a new lesson no `pattern` hint),
+  and each hint is fixed or explained in the pull request.
 - [ ] Every `do` step's picture shows the real screen with the spot marked; every `spot` step's
   picture numbers its signs.
 - [ ] The sheet (`npm run lesson:sheet -- <id> --lang <code> --build`) is attached to the pull
@@ -111,7 +169,7 @@ reviewed: 2026-12-14       # optional: the day the facts were last checked (less
 title: Send a photo
 summary: You send a photo from your phone to someone else.
 minutes: 10
-recipe: how-to             # the shape of the lesson: how-to, stay-safe, understand or app-tour
+recipe: how-to             # a label: how-to, stay-safe, understand or app-tour (the shape is See, Do, Your own, Test)
 level: everyday            # how far along: an id from content/<lang>/levels.yaml
 ai-stage: ask              # optional, lessons that use AI: understand, ask, check, create or delegate
 teaches: [send-photo]      # skills a learner has afterwards (ids from content/skills.yaml)
@@ -210,44 +268,6 @@ steps:
   text switches something off (`meta.offWords`: "switch off", "untick", "išjunk*") shows the switch as the
   learner finds it, still on, with the ring on it. A drawing whose ringed switch is off fails
   ([CAPTURE.md](CAPTURE.md#drawings-without-words)).
-
-### See, Do, Your own, Test
-
-Every new or rewritten lesson follows one shape; lesson 12 is the model to copy.
-
-1. **See** it done once, with real words in the page, never a grey drawing:
-   - `example:` a chat (`got:` what was received, `turns:` with `me:` and `ai:`, and `app:`), a
-     message or ad alone (`got:` with its two or three give-away spots in **bold**: drawn marked),
-     or a phone call (`call:` lines of `them:` and `me:`);
-   - or `compare:` two or three things side by side, each with `why:` and `good:` true or false
-     (passwords, search results, requests).
-   One of `example:`, `compare:` or a picture per step.
-2. **Do** the same, with the Do block, the same on every Do step:
-   `prompt:` (box + **1. Copy**), `open:` (**2. Open „ChatGPT“**, named by `{name:}`), `there:` (3. what
-   to do there, in one line: "Hold a finger in the box, press **Paste**, then the arrow."), and the
-   player adds 4. the way back and the cookie line. The step's text is at most one short line.
-   For practising paste on the page itself, `field:` puts a real box to paste into. `proof: true`
-   puts a box that shows the learner's own screenshot (picked from the phone's photos or pasted on a
-   computer): the proof that it worked, shown in the browser only, never sent (lesson 31).
-3. **Your own** case: one case, one short preparation line, then the Do block. No second or third
-   case ("no message? call?"): the rest waits in **Stuck?**.
-4. **Test**: `check:` in practice.yaml, 2 or 3 questions that each give a new example to judge, never
-   "which button did the lesson name". Every answer has its why. The last step's key opens the test;
-   the test's one key, **Finish the lesson**, ends it. No `own:` on the done page.
-
-One key on every step: **Continue** (the last: **Finish**). The amber walks the Do block: Copy,
-then Open, then Continue. The first screen of a 360 x 640 phone shows the action: the text, the
-copy box and the Open key above the bottom bar.
-
-3 to 5 steps, about 5 minutes, about 40 words a step, one action a step. Words and pictures for
-the learner's own device only (`only:`). Rare cases (no message, another device, a computer's
-keys) go in "Stuck?", never in the step's text. The cookie window of a site in
-`meta.cookieWindows` is named by the Open key itself; the step need not. "Stuck?" on every step
-holds the step's tip first, then the same move: a screenshot, a ready question that names the
-lesson and the step (`help.askText`), the AI app of `site.config.yaml › askAi`.
-
-Words: **ekrano kopija** (screenshot) everywhere, never "ekrano nuotrauka" or "nufotografuokite
-ekraną" (Android says „Ekrano kopija“; lessons 26, 28 and 31 use it); one Mac shortcut, Control, Shift, Cmd and 3 (to the clipboard, ready to paste); name apps as people know them („Smart-ID“, not „programėlė telefone“).
 
 ### Simple first
 
@@ -546,6 +566,11 @@ drawings are the ones **Show me how** shows.
 
 ### Recipes
 
+> **Old format, removed after the batches.** `recipe:` stays as a label (`stay-safe` lets a lesson
+> carry more than one warning); the step shapes, Try it first and the order rule below are how the
+> lessons still being rewritten were written. A new lesson follows
+> [See, Do, Your own, Test](#see-do-your-own-test).
+
 A new lesson starts from a proven shape. `recipe:` in the front matter names it (`npm run
 new-lesson` writes `how-to`, a label to change). `lessons:check` compares the lesson's steps
 with its recipe and gives **hints** while the shapes are young (they come from the first 23
@@ -802,6 +827,11 @@ steps:
   ```
 
 ### Try it and Check yourself
+
+> **Old format, removed after the batches:** the Try it screens (`try:`) but `ask-ai` (lesson 26),
+> and the task on the done page (`own:`). A new lesson has neither: it does the thing for real in
+> its Do and Your own steps. **Check yourself** (`check:`) is the Test of
+> [the pattern](#see-do-your-own-test) and stays.
 
 A lesson can let the learner practise on a screen of our own before they do it for real, and
 every lesson asks two or three questions at the end ([decision 010](decisions/DECISIONS.md#010-the-teaching-loop-not-the-retention-game)).
@@ -1160,6 +1190,7 @@ npm run lessons:check -- --lesson 13-send-a-photo
 | a step without `kind:`, or with the old `confirm:` ([migrate](FORKING.md#upgrading-a-fork-from-before-step-kinds)) | a `read` step over 100 words with its tip and warning |
 | a `do` step without a picture or clip (or the Try it screen), or whose drawing marks nothing ([step kinds](#step-kinds)) | a lesson without a `do` step (except `recipe: understand`) |
 | a `spot` step without a picture, or whose drawing marks nothing | no `recipe:`, or steps that do not have its shape ([recipes](#recipes)) |
+| a lesson off See, Do, Your own, Test where `meta.patternStrict` is `"true"` (rule `pattern`) | a lesson off [See, Do, Your own, Test](#see-do-your-own-test) (rule `pattern`): fewer than 3 or more than 5 steps as a learner walks them; over about 40 words of instruction in a step (its text and `there:`); two or more questions in a step's text that open cases of their own; `practiceFirst`; a Try it other than `ask-ai`; `own:`; a Test of 1 or more than 3 questions |
 | a drawing on a `do` or `spot` step that labels none of the two or more controls its text names in bold: no word of them in it, no number the text points to (rule `label`: [number them](CAPTURE.md#drawings-without-words), "**Settings** (2)") | |
 | a web address in capital letters on a `do` step (the come-back card cannot read it); `away: true` on a step that is not `do`; a `do` step naming a text message, a notification or another app's code (`meta.appWords`) without `away: true` ([same device](#doing-it-on-the-same-device)) | |
 | a `do` step after an Open key whose place the data cannot tell: no picture of its own, no address, no `away: true` (rule `way-back`, [same device](#doing-it-on-the-same-device)) | |
