@@ -2,7 +2,7 @@
 # This is the general version every fork starts from: it names no cinema and no country. The source language's
 # lesson opens the website of the country's biggest cinema chain (forumcinemas.lt, read live on a phone on
 # 2026-12-23: a cookie window with Accept all / Choose / Reject, a city, a row of days, films with their times).
-# Translating: step 3's Open key is the place for your country's biggest cinema chain (country: below). Give it
+# Translating: step 3's Open key is the place for your country's biggest cinema chain (country: step 3 open). Give it
 # its own name (name:), say that name in step 3's text, and add its cookie window to meta.cookieWindows.
 # Step 1's chat is an example written in advance: what an AI app would answer (docs/DECISIONS.md 005).
 id: 26-buy-cinema-ticket
@@ -20,8 +20,6 @@ level: confident
 ai-stage: ask
 teaches: [buy-ticket]
 uses: [screenshot, ask-ai]
-country:
-  step 3 open: "the website of your country's biggest cinema chain: give it its own name (name:) and say it in the text"
 short:
   - Open a cinema's website. Not sure what to press? Take a screenshot.
   - 'Press **Open chatgpt.com**, add the screenshot and ask: “What do I press next? Tell me one step at a time.”'
