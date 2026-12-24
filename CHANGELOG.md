@@ -8,6 +8,8 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- **Lesson 36** says where a photo deleted by mistake waits 30 days (Android: Collections › Trash;
+  iPhone: Collections › Recently Deleted), and its Android phones are drawn as Android phones.
 - Lessons 36 and 37 after a second beginner walk: lesson 36's last step says how to get back to the
   main screen and that "how many are left" also means the backup works; lesson 37 names the words
   on the router's sticker (kept as printed, a translator note says so) and what the lock next to a
