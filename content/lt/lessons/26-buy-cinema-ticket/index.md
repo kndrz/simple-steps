@@ -87,7 +87,7 @@ steps:
     text: |
       Pridėkite ekrano kopiją ir nusiųskite šį klausimą.
     prompt: Noriu nusipirkti bilietą į kiną. Nuotraukoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
-    there: Ten spauskite **+** (1), **Nuotraukos** (2), pasirinkite kopiją. Įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukos** (2) ir kopiją. Įklijuokite klausimą, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: '„ChatGPT“ „Android“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu antroji eilutė su paveikslėliu.'
@@ -100,7 +100,7 @@ steps:
     text: |
       Pridėkite ekrano kopiją ir nusiųskite šį klausimą.
     prompt: Noriu nusipirkti bilietą į kiną. Nuotraukoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
-    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), pasirinkite kopiją. Įklijuokite klausimą, tada rodyklę.
+    there: Ten spauskite **+** (1), **Nuotraukų biblioteka** (2), kopiją. Įklijuokite klausimą, tada rodyklę.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: '„ChatGPT“ „iPhone“ telefone, apačioje – chatgpt.com. Dešinėje padidinta: 1 – pliusas teksto laukelio kairėje, 2 – virš jo atsivėrusio meniu pirmoji eilutė su paveikslėliu.'

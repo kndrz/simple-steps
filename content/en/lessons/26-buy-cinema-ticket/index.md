@@ -10,7 +10,7 @@
 id: 26-buy-cinema-ticket
 status: published
 countryChecked: [step 3 open]
-translatedFrom: {lang: lt, source: "4722eb64255a", practice: "7756bb6e64e3"}
+translatedFrom: {lang: lt, source: "9c7de6d303ca", practice: "7756bb6e64e3"}
 order: 26
 group: life
 reviewed: 2026-12-23
@@ -71,7 +71,7 @@ steps:
     image:
       src: media/shared/tickets/film-time.svg
       alt: 'A cinema website on a phone, enlarged on the right. 1 is a day in the row of days, 2 a film poster, 3 the time 18:30.'
-    detour: {lesson: 31-take-screenshot, label: Not sure how to take a screenshot?}
+    detour: {lesson: 31-take-screenshot, label: 'Not sure how to take a screenshot?'}
     tip: Any cinema works, the order is the same.
   - title: Ask AI what to press
     kind: do
@@ -80,7 +80,7 @@ steps:
     text: |
       Add the screenshot and send this question.
     prompt: I want to buy a cinema ticket. The picture is my screen. What do I press next? Tell me one step at a time, in plain words.
-    there: There press **+** (1), **Photos** (2), choose the screenshot. Paste the question, then the arrow.
+    there: There, press **+** (1), **Photos** (2) and the screenshot. Paste the question, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-android.svg
       alt: 'ChatGPT on an Android phone, chatgpt.com at the top. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the second line of the menu above it, a picture.'
@@ -93,7 +93,7 @@ steps:
     text: |
       Add the screenshot and send this question.
     prompt: I want to buy a cinema ticket. The picture is my screen. What do I press next? Tell me one step at a time, in plain words.
-    there: There press **+** (1), **Photo Library** (2), choose the screenshot. Paste the question, then the arrow.
+    there: There, press **+** (1), **Photo Library** (2), the screenshot. Paste the question, then the arrow.
     image:
       src: media/shared/chatgpt/phone-plus-iphone.svg
       alt: 'ChatGPT on an iPhone, chatgpt.com at the bottom. Enlarged on the right: 1 the plus sign at the left of the text box, 2 the first line of the menu above it, a picture.'
@@ -105,7 +105,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Your computer already holds the screenshot. Paste it and type: **What do I press next? Tell me one step at a time.**
-    there: There click the box, Ctrl and V, type the question (1), then the arrow (2).
+    there: There, click the box, Ctrl and V, type the question (1), then the arrow (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send key with an arrow (2).'
