@@ -1,7 +1,7 @@
 ---
 id: 31-take-screenshot
 status: published
-translatedFrom: {lang: lt, source: "283b4a951169", practice: "03ade3ac1b33"}
+translatedFrom: {lang: lt, source: "fc7bb71f3372", practice: "1b488dfd1c9d"}
 order: 31
 group: device
 reviewed: 2026-12-23
