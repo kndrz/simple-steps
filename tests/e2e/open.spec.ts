@@ -28,6 +28,8 @@ interface OpenStep {
   name?: string;
   /** 2 on a step with words to copy first (`prompt:`, not a Try it step): 1 Copy, 2 Open. */
   order?: number;
+  /** Line 3, what to do there (`there:`): one for every device, or each device's own. */
+  there?: string | Record<string, string>;
 }
 
 /** Every built step page whose step has `open:`, with what the lesson says it opens. */
@@ -51,7 +53,7 @@ function openSteps(): OpenStep[] {
     const address: string = (typeof step.open === 'string' ? undefined : step.open.label) ?? new URL(url).hostname.replace(/^www\./, '');
     const name: string | undefined = typeof step.open === 'string' ? undefined : step.open.name;
     const practising = html.includes('data-try-data'); // a Try it step: its key is not numbered
-    found.push({ path, lang, url, address, name, order: step.prompt && !practising ? 2 : undefined });
+    found.push({ path, lang, url, address, name, order: step.prompt && !practising ? 2 : undefined, there: step.there });
   }
   return found;
 }
@@ -176,6 +178,41 @@ test("the way back under the key follows the device: the address's device, else 
       .toEqual([{ device: 'android', words: written(l, 'wayBack.tab.android', 'android') }]);
     await context.close();
   }
+});
+
+/**
+ * Line 3 per device (`there:` with `android`, `iphone` and `computer`; live review 2026-12-24, F3): a
+ * laptop read "hold your finger in the box", a phone both phones' menus in one four-line sentence.
+ * Each device reads its own words only; without JavaScript Android's. On a 360px phone the line
+ * takes three lines at most (src/lib/schema.ts › THERE_MAX).
+ */
+test('line 3 per device: each device reads its own words, three lines at most on a 360px phone', async ({ browser }, info) => {
+  test.skip(info.project.name !== 'phone', 'the contexts below set their own browser and size: one run is enough');
+  const steps = openSteps().filter((s): s is OpenStep & { there: Record<string, string> } => typeof s.there === 'object');
+  test.skip(!steps.length, 'no step writes line 3 per device');
+  test.setTimeout(60_000 + (steps.length * Object.keys(agents).length + 1) * 4_000);
+  const words = (line: string) => line.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+  for (const [family, userAgent] of Object.entries(agents)) {
+    const context = await browser.newContext({ userAgent, viewport: { width: 360, height: 640 } });
+    const page = await context.newPage();
+    for (const step of steps) {
+      await page.goto(step.path);
+      const where = `${step.path} on ${family}`;
+      await expect
+        .poll(() => shownWays(page, '.open-then'), { message: where })
+        .toEqual([{ device: family, words: words(step.there[family]!) }]);
+      const lines = await page
+        .locator('.open-then')
+        .evaluate((p) => p.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(p).lineHeight));
+      expect(Math.round(lines), `${where}: lines of line 3`).toBeLessThanOrEqual(3);
+    }
+    await context.close();
+  }
+  const plain = await browser.newContext({ javaScriptEnabled: false });
+  const page = await plain.newPage();
+  await page.goto(steps[0]!.path);
+  await expect.poll(() => shownWays(page, '.open-then')).toEqual([{ device: 'android', words: words(steps[0]!.there.android!) }]);
+  await plain.close();
 });
 
 test("a Try it step practises first: its key follows the practice screen and the step's text", async ({ page }) => {

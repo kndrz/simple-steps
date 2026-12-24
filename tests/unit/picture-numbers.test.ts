@@ -91,3 +91,45 @@ describe('the lesson check', () => {
     ]);
   });
 });
+
+describe('line 3 per device and the numbers', () => {
+  it("each device's line 3 counts: a number one device's line says is said", () => {
+    const lesson = lessonSchema.parse({
+      id: '01-x',
+      order: 1,
+      group: 'start',
+      title: 'Add a picture',
+      summary: 'You add a picture.',
+      minutes: 5,
+      level: 'beginner',
+      short: ['Open the app.', 'Add the picture.', 'Press send.'],
+      steps: [
+        {
+          title: 'Add it',
+          kind: 'do',
+          text: 'Add the screenshot.',
+          prompt: 'What do I press?',
+          open: 'https://chatgpt.com',
+          there: {
+            android: 'There, press **+** (1) and **Photos** (2).',
+            iphone: 'There, press **+** (1).',
+            computer: 'There, press Ctrl and V.',
+          },
+          image: { src: 'media/shared/a.svg', alt: 'The app' },
+        },
+      ],
+    });
+    const ctx: CheckContext = {
+      exists: () => true,
+      read: () =>
+        `<svg xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="32" fill="#ffc53d" stroke="#21201c" stroke-width="5"/><text x="10" y="20">1</text><circle cx="10" cy="10" r="32" fill="#ffc53d" stroke="#21201c" stroke-width="5"/><text x="10" y="20">2</text></svg>`,
+      lessonExists: () => true,
+      pageExists: () => true,
+      pictureNumbers: () => [],
+    };
+    const numbers = checkLesson({ lang: 'en', folder: '01-x', lesson, body: '', practice: undefined }, ctx).filter(
+      (i) => i.rule === 'numbers',
+    );
+    expect(numbers).toEqual([]);
+  });
+});

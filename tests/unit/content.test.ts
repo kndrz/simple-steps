@@ -4,7 +4,16 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { parseConfig } from '../../src/lib/config';
 import { templateContext } from '../../src/lib/i18n';
-import { groupsSchema, lessonSchema, levelsSchema, pageSchema, skillNamesSchema, skillsSchema } from '../../src/lib/schema';
+import {
+  groupsSchema,
+  lessonSchema,
+  levelsSchema,
+  pageSchema,
+  skillNamesSchema,
+  skillsSchema,
+  THERE_MAX,
+  thereLines,
+} from '../../src/lib/schema';
 import { renderTemplate } from '../../src/lib/template';
 import { lessonFile, lessonIds, practiceFile } from '../../scripts/lib/lessons';
 import { foreignFirst, isNationalHost, TEMPLATE_TEXT } from '../../src/lib/lesson-check';
@@ -336,5 +345,46 @@ describe('progress card word lists', () => {
 
   it('the English list (fork template) has no accented letters', () => {
     for (const w of parseWords(readFileSync('content/en/words.txt', 'utf8'))) expect(w).toMatch(/^[a-z]+$/);
+  });
+});
+
+describe('line 3 under the Open key (there:)', () => {
+  // Live review 2026-12-24: a laptop read "hold your finger in the box", a phone both phones' menus in
+  // a 127-character line, four lines under Back / Next. One line for every device, or each device's
+  // own, as the way back under it, at most THERE_MAX characters as read.
+  const lessonWith = (there: unknown) =>
+    lessonSchema.safeParse({
+      id: '01-x',
+      order: 1,
+      group: 'start',
+      title: 'Ask it',
+      summary: 'You ask a question.',
+      minutes: 5,
+      level: 'beginner',
+      short: ['Open the app.', 'Paste the question.', 'Press send.'],
+      steps: [{ title: 'Ask it', kind: 'do', text: 'Ask it.', prompt: 'Is this a scam?', open: 'https://chatgpt.com', there }],
+    }).success;
+  const line = (n: number) => `There, press **Paste** ${'x'.repeat(n - 'There, press Paste '.length)}`;
+
+  it('one line for every device, as before (up to 140 characters)', () => {
+    expect(lessonWith('There, hold your finger on the box, press **Paste**, then the arrow.')).toBe(true);
+    expect(lessonWith('x'.repeat(141))).toBe(false);
+  });
+
+  it("or each device's own: android, iphone and computer, each at most THERE_MAX characters as read", () => {
+    expect(THERE_MAX).toBe(90);
+    expect(line(THERE_MAX).replace(/\*\*/g, '')).toHaveLength(THERE_MAX);
+    const own = {
+      android: line(THERE_MAX),
+      iphone: 'There, press **Paste**.',
+      computer: 'There, click the box, press Ctrl and V, then Enter.',
+    };
+    expect(lessonWith(own)).toBe(true);
+    expect(lessonWith({ ...own, android: line(THERE_MAX + 1) })).toBe(false);
+    expect(lessonWith({ android: own.android, iphone: own.iphone })).toBe(false);
+    expect(lessonWith({ ...own, windows: own.computer })).toBe(false);
+    expect(thereLines(own)).toEqual([own.android, own.iphone, own.computer]);
+    expect(thereLines('There.')).toEqual(['There.']);
+    expect(thereLines(undefined)).toEqual([]);
   });
 });

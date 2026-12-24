@@ -10,6 +10,7 @@ import { BROWSER_WAYS, type BackWay, type BrowserWay, backFamily, openLabel, ope
 import { aboutOtherApps, checkPicture, verdictMarks } from './picture-checks.ts';
 import { type Practice, type Task, taskStates, traps, variantTry } from './practice.ts';
 import type { Explain, Lesson, Recipe, Step, StepKind } from './schema';
+import { thereLines } from './schema.ts';
 
 export type Level = 'error' | 'warning';
 
@@ -1170,7 +1171,7 @@ function checkKind(step: Step, s: { at: string; tryHere: boolean; drawing: strin
  * and the picture's numbers run 1, 2, 3 with none left out.
  */
 function checkNumbers(step: Step, at: string, src: string, numbers: number[], add: Add) {
-  const { pointed, listed } = numberRefs([step.text, step.there, step.tip, step.warning].filter(Boolean).join('\n'));
+  const { pointed, listed } = numberRefs([step.text, ...thereLines(step.there), step.tip, step.warning].filter(Boolean).join('\n'));
   const say = (ns: number[]) => ns.map((n) => `(${n})`).join(', ');
   const unsaid = numbers.filter((n) => !pointed.includes(n) && !listed.includes(n));
   if (unsaid.length) {

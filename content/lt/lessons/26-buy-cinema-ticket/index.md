@@ -82,11 +82,14 @@ steps:
     text: |
       Pridėkite ekrano kopiją ir nusiųskite šį klausimą.
     prompt: Noriu nusipirkti bilietą į kiną. Nuotraukoje – mano ekranas. Ką spausti toliau? Sakyk po vieną žingsnį, paprastais žodžiais.
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite kopiją, įklijuokite klausimą, tada rodyklę.
+    there:
+      android: Ten spauskite **+** ir **Nuotraukos**, pasirinkite kopiją, įklijuokite klausimą, tada rodyklę.
+      iphone: Ten spauskite **+**, tada **Nuotraukų biblioteka** ir kopiją. Įklijuokite klausimą, tada rodyklę.
+      computer: Ten pirma įklijuokite kopiją (Ctrl ir V). Tada nukopijuokite klausimą, įklijuokite, Enter.
     image:
-      src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
-      marked: [+, Nuotraukos, Nuotraukų biblioteka]
+      src: media/shared/chatgpt/phone-plus-android.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Apačioje apibrėžtas pliusas, virš jo atsivėrusiame meniu – antroji eilutė su paveikslėliu.'
+      marked: [+, Nuotraukos]
     tip: 'Kompiuteryje pirma įklijuokite kopiją: spustelėkite laukelį, Ctrl ir V („Mac“ – Cmd ir V). Tik tada kopijuokite klausimą.'
   - title: Darykite, ką sako DI
     kind: do

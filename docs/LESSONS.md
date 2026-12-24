@@ -221,6 +221,10 @@ Every new or rewritten lesson follows one shape; lesson 12 is the model to copy.
    `prompt:` (box + **1. Copy**), `open:` (**2. Open „ChatGPT“**, named by `{name:}`), `there:` (3. what
    to do there, in one line: "Hold a finger in the box, press **Paste**, then the arrow."), and the
    player adds 4. the way back and the cookie line. The step's text is at most one short line.
+   Line 3 differs by device more often than not (a computer has no finger to hold, an iPhone's menu
+   is not Android's): write it per device, as the way back under it is,
+   `there: {android: …, iphone: …, computer: …}`, each at most 90 characters as read; each learner
+   reads their own device's (lessons 12 and 26). One line for every device only when it is the same.
    For practising paste on the page itself, `field:` puts a real box to paste into. `proof: true`
    puts a box that shows the learner's own screenshot (picked from the phone's photos or pasted on a
    computer): the proof that it worked, shown in the browser only, never sent (lesson 31).

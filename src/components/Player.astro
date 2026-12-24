@@ -137,6 +137,9 @@ const comeBack = comeBackStep(learnerSteps, isHome) === position;
  * warning stay in sight (docs/DESIGN.md, "Lesson player").
  */
 const open = openLink(step.open);
+/** Line 3 under the Open key, what to do there: one for every device, or each device's own (OpenKey.astro). */
+const there =
+  typeof step.there === 'string' ? f(step.there) : step.there && { android: f(step.there.android), iphone: f(step.there.iphone), computer: f(step.there.computer) };
 /** The device of the address: its ways only. */
 const family = backFamily(device);
 /**
@@ -237,7 +240,7 @@ const extra: ('tabs' | 'tip')[] = [
       {step.detour && <DetourKey detour={step.detour} from={lesson} position={position} title={step.title} lang={lang} />}
       {step.prompt && <PromptCopy text={f(step.prompt)} lang={lang} labelLang={labelLang} textLang={lesson.lang} order={open ? 1 : undefined} />}
       {/* On a Try it step the key waits as a plain one until the practice is finished, then turns amber. */}
-      {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first afterPractice={Boolean(practice)} said={`${step.text} ${step.warning ?? ''}`} order={step.prompt && !practice ? 2 : undefined} then={step.there && f(step.there)} />}
+      {open && <OpenKey open={open} lang={lang} labelLang={labelLang} family={family} usual={usual} first afterPractice={Boolean(practice)} said={`${step.text} ${step.warning ?? ''}`} order={step.prompt && !practice ? 2 : undefined} then={there} />}
       {step.field && <PracticeField label={f(step.field)} textLang={lesson.lang} id={`field-${n}`} />}
       {step.proof && <ProofBox lang={lang} labelLang={labelLang} id={`proof-${n}`} />}
       {/* The step's one careful line right after its words, read with them: on a laptop it is on the first screen (look round 4: after "Explain it simply" it stood under Back / Next). */}

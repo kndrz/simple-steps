@@ -76,11 +76,14 @@ steps:
     text: |
       Add the screenshot and send this question.
     prompt: I want to buy a cinema ticket. The picture is my screen. What do I press next? Tell me one step at a time, in plain words.
-    there: There press **+** (1), **Photos** (2) or **Photo Library** (3), choose the screenshot, paste the question, then the arrow.
+    there:
+      android: There, press **+** and **Photos**, choose the screenshot, paste the question, then the arrow.
+      iphone: There, press **+**, then **Photo Library** and the screenshot. Paste the question, then the arrow.
+      computer: There, paste the screenshot first (Ctrl and V). Then copy the question, paste it, Enter.
     image:
-      src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Two phones with ChatGPT. On the left, Android: 1 the plus, 2 the second line of its menu, with a picture. On the right, iPhone: 1 its plus, 3 the first line of its menu, with a picture.'
-      marked: [+, Photos, Photo Library]
+      src: media/shared/chatgpt/phone-plus-android.svg
+      alt: 'ChatGPT on a phone, chatgpt.com at the top. At the bottom the plus sign is ringed; in the menu open above it, the second line, with a picture, is ringed.'
+      marked: [+, Photos]
     tip: 'On a computer, paste the screenshot first: click the box, Ctrl and V (on a Mac, Cmd and V). Only then copy the question.'
   - title: Do what AI says
     kind: do

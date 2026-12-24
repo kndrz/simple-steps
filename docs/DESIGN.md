@@ -304,7 +304,9 @@ word next to them is the name.
   finished, and learners pressed Next past the task (live review 2026-12-24). A key that turns
   amber comes into sight: after **Copy** the step scrolls so the Open key, line 3 and line 4 stand
   above Back / Next (`fold.spec.ts` at 320 × 568, 360 × 640 and 412 × 760, also with the text 1.3
-  times bigger). Browser Back to a step shows its tick as
+  times bigger). Lines 3 and 4 say the learner's own device's way (`there:` per device, at most
+  three lines on a 360px phone: a laptop read "hold your finger in the box"; `open.spec.ts`).
+  Browser Back to a step shows its tick as
   saved (the page is read again when the browser shows it from its memory).
 - Picture: the whole picture is a key with the words "Make the picture bigger". It opens full
   screen with Smaller / Bigger / Close keys (no pinching needed) and scrolls with one finger.

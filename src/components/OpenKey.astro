@@ -20,7 +20,7 @@ import WayBack from './WayBack.astro';
 import { addressPieces } from '../lib/address-breaks';
 import { renderInline } from '../lib/content';
 import { cookieWindow, makeT } from '../lib/i18n';
-import { type BackFamily, type OpenLink, openLabel } from '../lib/open-link';
+import { BACK_FAMILIES, type BackFamily, type OpenLink, openLabel } from '../lib/open-link';
 
 interface Props {
   open: OpenLink;
@@ -37,8 +37,12 @@ interface Props {
   said?: string;
   /** "2" when a Copy key stands before it on the step: the order to press them in. */
   order?: number;
-  /** What to do there, the third numbered line. */
-  then?: string;
+  /**
+   * What to do there, the third numbered line: one for every device, or each device's own, shown
+   * like the way back under it (src/scripts/open-link.ts shows the reader's; the page's device on
+   * an address with one; without JavaScript, the device's or Android's).
+   */
+  then?: string | Record<BackFamily, string>;
   /** On a Try it step: plain until the practice is finished, then amber (src/scripts/try-it.ts). */
   afterPractice?: boolean;
 }
@@ -70,7 +74,18 @@ const named = order && open.name ? t('open.named', { name: open.name }) : undefi
     <ExternalLink class="icon" />
   </a>
   {cookieKey && <p class="open-cookies">{t('open.cookies')} <strong>{cookieKey}</strong>.</p>}
-  {then && <p class="open-then"><span class="open-n">3.</span> <Fragment set:html={renderInline(then, lang, 'then')} /></p>}
+  {
+    typeof then === 'string' ? (
+      <p class="open-then"><span class="open-n">3.</span> <Fragment set:html={renderInline(then, lang, 'then')} /></p>
+    ) : (
+      then && (
+        <p class="open-then" data-way-back data-family={family}>
+          <span class="open-n">3.</span>{' '}
+          {BACK_FAMILIES.map((d) => <span data-for={d} hidden={d !== (family ?? usual ?? 'android')} set:html={renderInline(then[d], lang, 'then')} />)}
+        </p>
+      )
+    )
+  }
   {then && <span class="open-n open-n-back">4.</span>}
   <WayBack kind="tab" lang={lang} family={family} usual={usual} lead={first ? undefined : t('open.opens')} id="open-back" class="open-back" />
 </div>

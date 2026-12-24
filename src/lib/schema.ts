@@ -281,6 +281,25 @@ export const hasTick = (step: { kind: StepKind }): boolean => step.kind === 'do'
 export const ticksOf = (lesson: { steps: readonly { kind: StepKind }[] }): number[] =>
   lesson.steps.flatMap((step, i) => (hasTick(step) ? [i + 1] : []));
 
+/**
+ * The most characters of line 3 (`there:`) for one device, as the learner reads them (no ** of
+ * bold): three lines on a 360px phone (live review 2026-12-24: 127 took four, under Back / Next).
+ */
+export const THERE_MAX = 90;
+/** Words as the learner reads them: without the ** of bold. */
+export const shownText = (text: string): string => text.replace(/\*\*/g, '');
+const thereLine = z
+  .string()
+  .min(1)
+  .refine(
+    (s) => shownText(s).length <= THERE_MAX,
+    `one device's line 3 holds at most ${THERE_MAX} characters as read (bold's ** not counted): three lines on a phone`,
+  );
+
+/** Every device's line 3 of a step: the one line for every device, or each device's own. */
+export const thereLines = (there: string | Record<string, string> | undefined): string[] =>
+  there === undefined ? [] : typeof there === 'string' ? [there] : Object.values(there);
+
 const KIND_HELP = 'docs/LESSONS.md#step-kinds';
 
 /** `open:` of a step or of the short version: a web address, or `{url, label, name}` (src/lib/open-link.ts). */
@@ -370,9 +389,12 @@ export const stepSchema = z.object({
   prompt: z.string().min(1).max(400).optional(),
   /**
    * What to do in the tab the step's "Open …" key opens, in one line ("Paste it into the box and
-   * send it."): shown as the third numbered line, after 1 Copy and 2 Open.
+   * send it."): shown as the third numbered line, after 1 Copy and 2 Open. One line for every
+   * device, or one per device, like the way back under it (`android`, `iphone`, `computer`, each at
+   * most THERE_MAX characters: live review 2026-12-24, a laptop read "hold your finger in the box"
+   * and a phone both phones' menus); the player shows the learner's (src/components/OpenKey.astro).
    */
-  there: z.string().min(1).max(140).optional(),
+  there: z.union([z.string().min(1).max(140), z.strictObject({ android: thereLine, iphone: thereLine, computer: thereLine })]).optional(),
   image: image.optional(),
   video: video.optional(),
   tip: z.string().optional(),

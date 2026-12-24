@@ -1191,6 +1191,11 @@ forks should read **Changed** and **Removed** before pulling).
   Lessons and "Stuck?", the stones, **Back** to the last step (on the learner's device) and
   "Press an answer." over the questions. Its key, **Finish the lesson**, turns amber only once
   every question has an answer opened: amber from the start, it let learners skip the test.
+  Line 3 under the Open key can differ by device, like the way back under it: `there:` takes
+  `android:`, `iphone:` and `computer:` (each at most 90 characters), and each learner reads their
+  own. Lessons 12 and 26 use it, with one phone in their picture of the **+** menu
+  (`media/shared/chatgpt/phone-plus-android.svg`): a laptop read "hold your finger in the box",
+  and a phone both phones' menus in one four-line sentence.
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag

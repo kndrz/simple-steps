@@ -63,7 +63,10 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Pradžioje DI pasakys, ar tai sukčiai, ir kodėl.
-    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+    there:
+      android: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+      iphone: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+      computer: Ten spustelėkite laukelį, paspauskite Ctrl ir V, tada Enter.
     prompt: |
       Gavau šią žinutę. Ar tai sukčiai?
       „Jūsų siuntinys laukia. Sumokėkite 1,99 € šiandien, kitaip jis bus grąžintas: siuntos-lt.example“
@@ -78,11 +81,14 @@ steps:
     text: |
       Raskite keistą žinutę ir padarykite jos ekrano kopiją. Kodų ir slaptažodžių nesiųskite.
     prompt: Ar tai sukčiai? Kas čia įtartina ir ką man daryti?
-    there: Ten spauskite **+** (1), **Nuotraukos** (2) ar **Nuotraukų biblioteka** (3), pasirinkite ekrano kopiją, įklijuokite klausimą, tada rodyklę.
+    there:
+      android: Ten spauskite **+** ir **Nuotraukos**, pasirinkite kopiją, įklijuokite klausimą, tada rodyklę.
+      iphone: Ten spauskite **+**, tada **Nuotraukų biblioteka** ir kopiją. Įklijuokite klausimą, tada rodyklę.
+      computer: Ten pirma įklijuokite kopiją (Ctrl ir V). Tada nukopijuokite klausimą, įklijuokite, Enter.
     image:
-      src: media/shared/chatgpt/phone-plus.svg
-      alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
-      marked: [+, Nuotraukos, Nuotraukų biblioteka]
+      src: media/shared/chatgpt/phone-plus-android.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Apačioje apibrėžtas pliusas, virš jo atsivėrusiame meniu – antroji eilutė su paveikslėliu.'
+      marked: [+, Nuotraukos]
     tip: Nemokate padaryti ekrano kopijos? Parodo pamoka „Įstrigote ekrane? Parodykite jį DI“. Įtartinas skambutis? Tiesiog jį aprašykite DI savais žodžiais.
   - title: Prašo pinigų? Paskambinkite patys
     kind: read

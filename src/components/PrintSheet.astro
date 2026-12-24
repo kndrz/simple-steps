@@ -15,7 +15,9 @@ import Note from './Note.astro';
 import ShortVersion from './ShortVersion.astro';
 import { fill, practiceFor, renderInline, renderMarkdown, type LocalizedLesson } from '../lib/content';
 import { imageSize } from '../lib/image-size';
-import { makeT } from '../lib/i18n';
+import { deviceList, makeT } from '../lib/i18n';
+import { BACK_FAMILIES, type BackFamily, backFamily } from '../lib/open-link';
+import { COMPUTERS } from '../lib/progress/devices';
 import { absolute, asset, localeHref } from '../lib/urls';
 
 interface Props {
@@ -34,6 +36,15 @@ const labelLang = lesson.fallback ? lang : undefined;
 const lessonHref = localeHref(lang, 'lessons', lesson.slug, ...(device ? [device] : []));
 /** "Try it on your own" (decision 010): the same kind of task with another example. */
 const own = (await practiceFor(lesson))?.own;
+/**
+ * A step's line 3 for each device (`there:` per device): every device's, after its name, or on the
+ * sheet of one device only its own.
+ */
+const family = backFamily(device);
+const thereOn = (there: Record<BackFamily, string>) =>
+  family
+    ? [{ device: undefined, text: there[family] }]
+    : BACK_FAMILIES.map((d) => ({ device: d === 'computer' ? deviceList(lang, COMPUTERS) : t(`platforms.${d}.name`), text: there[d] }));
 const steps = list.flatMap((n) => {
   const step = lesson.data.steps[n - 1];
   return step ? [step] : [];
@@ -90,7 +101,19 @@ const steps = list.flatMap((n) => {
           {step.image?.credit && <p class="figure-credit">{f(step.image.credit)}</p>}
           <div class="measure" set:html={renderMarkdown(step.text, lesson.lang, src)} />
           {step.prompt && <blockquote class="measure print-prompt" lang={lesson.lang}>{f(step.prompt)}</blockquote>}
-          {step.there && <p class="measure" set:html={renderInline(f(step.there), lesson.lang, src)} />}
+          {typeof step.there === 'string' && <p class="measure" set:html={renderInline(f(step.there), lesson.lang, src)} />}
+          {
+            typeof step.there === 'object' && (
+              <ul class="measure print-there">
+                {thereOn(step.there).map((line) => (
+                  <li>
+                    {line.device && <strong lang={labelLang}>{line.device}: </strong>}
+                    <span set:html={renderInline(f(line.text), lesson.lang, src)} />
+                  </li>
+                ))}
+              </ul>
+            )
+          }
           {step.explain && (
             <div class="explain-print">
               <ExplainBlock explain={step.explain} lesson={lesson} lang={lang} level={3} />
