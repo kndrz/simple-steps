@@ -51,7 +51,7 @@ steps:
     text: |
       Hold your finger on the message until a menu opens. Press **Copy**.
 
-      On a computer: click just before the first word, hold the mouse button down and drag to the end. The message turns blue. Then hold Ctrl and press C (Mac: Cmd).
+      On a computer: click before the first word, hold the mouse button and drag to the end. Then hold Ctrl and press C (Mac: Cmd).
     example:
       got:
         from: Ana

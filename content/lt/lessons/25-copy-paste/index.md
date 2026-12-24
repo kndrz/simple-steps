@@ -50,7 +50,7 @@ steps:
     text: |
       Palaikykite pirštą ant žinutės, kol atsiras meniu. Spauskite **Kopijuoti**.
 
-      Kompiuteryje: spustelėkite pele prieš pirmą žodį ir, laikydami mygtuką, patempkite iki galo. Žinutė pasidarys mėlyna. Tada laikykite „Ctrl“ ir paspauskite „C“ („Mac“ – „Cmd“).
+      Kompiuteryje: spustelėkite pele prieš pirmą žodį ir, laikydami mygtuką, patempkite iki galo. Tada laikykite „Ctrl“ ir paspauskite „C“ („Mac“ – „Cmd“).
     example:
       got:
         from: Ana
