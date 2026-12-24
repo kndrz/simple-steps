@@ -22,16 +22,20 @@
 #   (https://alkas.lt/2021/11/02/keletas-gudrybiu-gaminant-cepelinus). Hence "about half an hour" in step 1.
 # - Step 2: its prompt asked live the same day in the source language, with the town Dusetos. ChatGPT searched the
 #   web and listed five things with links: nothing plainly wrong. So step 2 asks the learner to check, it does not
-#   promise a mistake; its tip names a topic the learner knows even better.
+#   promise a mistake; its text names a topic the learner knows even better.
 # - 2026-12-24, rewritten (See, Do, Your own, Test): 9 steps, now 3: read, do, read. The theory ("it picks the next
 #   word") is gone; what AI is good and bad at is step 3's two cards; the privacy steps are one line in step 3.
-# Pictures: step 2 is lesson 12's paste Do block, a drawing of ChatGPT in a phone's browser (public/media/shared/chatgpt/).
+# - 2026-12-24, after the pre-merge walk: step 1 no longer says "it" before the answer is seen; step 2's way on when
+#   all five are right is in its text, not the tip; step 3 leads into its cards and gives the reason for the privacy
+#   line (what you write goes to the company and is kept there: the sources above).
+# Pictures: step 2 is lesson 12's paste Do block, a drawing of ChatGPT pasting on a phone and on a computer side by
+#   side (public/media/shared/chatgpt/paste-devices.svg).
 # Translating: potatoes are cooked everywhere, so every learner can judge the answer (the lt lesson uses its national
 #   dish, cepelinai). Or use a
 #   dish everyone in your country cooks, with its real cooking time from a recipe, and a wrong time that sounds sure.
 id: 13-what-is-ai
 status: published
-translatedFrom: {lang: lt, source: "7d1aec12c376", practice: "28a6e7848ea9"}
+translatedFrom: {lang: lt, source: "545db656bd57", practice: "a7c9698eb8cd"}
 order: 13
 group: ai
 title: How far you can trust AI
@@ -59,7 +63,7 @@ explain:
 steps:
   - title: AI sounds sure, even when it is wrong
     kind: read
-    text: It sounds sure, but it is not true. Potatoes in pieces need about 20 minutes.
+    text: 'AI answered as if it were sure, but it is wrong: potatoes in pieces need about 20 minutes.'
     example:
       app: AI app
       turns:
@@ -69,17 +73,17 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      You know your town better than AI does. Are all five things right?
+      You know your town better than AI does. Are all five things right? If so, ask about your work or a hobby.
     prompt: 'What is my town known for? Name five things. My town:'
     there: There, paste the text, add your town, then press the arrow.
     image:
-      src: media/shared/chatgpt/phone-paste.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
-      marked: [Paste]
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). All of it right? Ask about something you know even better: your work or a hobby.'
+      src: media/shared/chatgpt/paste-devices.svg
+      alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
+      marked: [Paste, Ctrl, V]
+    tip: 'On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V).'
   - title: When to trust it, when to check
     kind: read
-    text: Do not type passwords, PINs or your ID number into AI.
+    text: 'Not every mistake costs the same. Also: what you write to AI goes to the company and is kept there. So do not type passwords, PINs or your ID number.'
     compare:
       - text: A greeting, an idea for dinner, a letter explained
         why: A mistake costs nothing.

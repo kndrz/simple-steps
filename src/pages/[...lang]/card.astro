@@ -37,12 +37,14 @@ const words = config.features.progressSync;
     <button type="button" class="button" data-print><Printer class="icon" />{t('card.printButton')}</button>
   </p>
 
-  <article class="progress-card" data-card hidden aria-labelledby="card-title">
+  <!-- No aria-labelledby: the h1 and the card's own h2 already say its name (read three times before). -->
+  <article class="progress-card" data-card hidden>
     <header class="card-head">
       <p class="card-site">{siteName}</p>
       <h2 id="card-title">{t('card.title')}</h2>
       <p data-learner hidden></p>
       <p data-date></p>
+      <p class="card-purpose">{t('card.purpose')}</p>
     </header>
     <div class="card-grid">
       <section class="card-lessons">
@@ -170,6 +172,8 @@ const words = config.features.progressSync;
       }),
     );
     const any = rows.length > 0;
+    // No lessons: no empty list for a screen reader to announce ("list, 0 items") before the words.
+    list.hidden = !any;
     $('[data-empty]').hidden = any;
     const rest = $('[data-not-started]');
     rest.textContent = fmt(s.card.notStarted, { n: notStarted });

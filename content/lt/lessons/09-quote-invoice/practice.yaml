@@ -11,15 +11,15 @@ check:
         why: Yra dvi. Kaina kita, o valymo jūs nežadėjote.
       - text: Nė vienos – viskas sutampa.
         why: 690 – ne 960. Ir valymo užrašuose nebuvo.
-  - question: Tekste liko „Gerb. [kliento vardas]“. Ką darote?
+  - question: 'Užrašuose: „Plyteles perka klientas.“ DI tekste: „Kaina su plytelėmis – 960 €.“ Ką darote?'
     answers:
-      - text: Įrašau kliento vardą.
+      - text: 'Pataisau: plyteles perka klientas.'
         right: true
-        why: DI vardo nežino, todėl palieka vietą laužtiniuose skliaustuose. Užpildykite ją prieš siųsdami.
-      - text: Siunčiu. Klientas supras.
-        why: Supras, bet atrodys nerūpestingai. Pirma įrašykite vardą.
-      - text: Ištrinu visą kreipinį.
-        why: Be kreipinio laiškas atrodo šaltai. Geriau įrašykite vardą.
+        why: DI pakeitė sąlygą. Klientas manytų, kad plytelės įskaičiuotos į kainą.
+      - text: Siunčiu – suma juk ta pati.
+        why: Suma ta pati, bet klientas lauks ir plytelių. Pataisykite pagal užrašus.
+      - text: Viską rašau iš naujo pats.
+        why: Nereikia. Užtenka pataisyti vieną sakinį.
   - question: Kuris prašymas duos tikslesnį pasiūlymą?
     answers:
       - text: Parašyk kainos pasiūlymą mano klientui vonios remontui.

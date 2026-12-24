@@ -17,11 +17,15 @@
 #   (https://alkas.lt/2021/11/02/keletas-gudrybiu-gaminant-cepelinus). Hence „apie pusvalandį“ in step 1.
 # - Step 2: its prompt asked live the same day with „Miestelis: Dusetos“. ChatGPT searched the web and listed five
 #   things with links (the horse race on Lake Sartai, the lake, the art gallery, the church, the sculpture park):
-#   nothing plainly wrong. So step 2 asks the learner to check, it does not promise a mistake; its tip names a topic
+#   nothing plainly wrong. So step 2 asks the learner to check, it does not promise a mistake; its text names a topic
 #   the learner knows even better.
 # - 2026-12-24, rewritten (See, Do, Your own, Test): 9 steps → 3: read, do, read. The theory ("it picks the next
 #   word") is gone; what AI is good and bad at is step 3's two cards; the privacy steps are one line in step 3.
-# Pictures: step 2 is lesson 12's paste Do block, a drawing of ChatGPT in a phone's browser (public/media/shared/chatgpt/).
+# - 2026-12-24, after the pre-merge walk: step 1 no longer says "tai" before the answer is seen; step 2's way on when
+#   all five are right is in its text, not the tip; step 3 leads into its cards and gives the reason for the privacy
+#   line (what you write goes to the company and is kept there: the sources above).
+# Pictures: step 2 is lesson 12's paste Do block, a drawing of ChatGPT pasting on a phone and on a computer side by
+#   side (public/media/shared/chatgpt/paste-devices.svg).
 id: 13-what-is-ai
 status: published
 order: 13
@@ -51,7 +55,7 @@ explain:
 steps:
   - title: DI atsako užtikrintai – net kai klysta
     kind: read
-    text: Skamba užtikrintai, bet tai netiesa. Cepelinai verdami apie pusvalandį.
+    text: 'DI atsakė užtikrintai, bet klaidingai: cepelinai verdami apie pusvalandį.'
     example:
       app: DI programėlė
       turns:
@@ -61,17 +65,17 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Apie savo miestelį žinote daugiau nei DI. Ar visi penki dalykai teisingi?
+      Apie savo miestelį žinote daugiau nei DI. Ar visi penki dalykai teisingi? Jei taip, paklauskite apie savo darbą ar pomėgį.
     prompt: 'Kuo garsus mano miestelis? Išvardyk penkis dalykus. Miestelis:'
     there: Ten įklijuokite tekstą, prirašykite savo miestelį ir spauskite rodyklę.
     image:
-      src: media/shared/chatgpt/phone-paste.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
-      marked: [Įklijuoti]
-    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Viskas teisinga? Paklauskite apie tai, ką išmanote dar geriau: savo darbą ar pomėgį.'
+      src: media/shared/chatgpt/paste-devices.svg
+      alt: '„ChatGPT“ telefone ir kompiuteryje. Telefone pirštas laikomas laukelyje, meniu apibrėžtas pirmasis pasirinkimas – įklijuoti. Kompiuteryje rodyklė laukelyje, apibrėžti klavišai Ctrl ir V.'
+      marked: [Įklijuoti, Ctrl, V]
+    tip: 'Telefone palaikykite pirštą laukelyje: atsiras mažas meniu, jame paspauskite **Įklijuoti**. Kompiuteryje spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
   - title: Kada tikėti, kada tikrinti
     kind: read
-    text: Slaptažodžių, PIN ir asmens kodo DI nerašykite.
+    text: 'Ne kiekviena klaida vienodai brangi. Ir dar: ką parašote DI, nukeliauja įmonei ir ten saugoma. Todėl slaptažodžių, PIN ir asmens kodo nerašykite.'
     compare:
       - text: Sveikinimas, vakarienės idėja, laiško paaiškinimas
         why: Klaida nieko nekainuoja.

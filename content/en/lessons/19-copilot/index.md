@@ -34,7 +34,7 @@
 #   screenshot: capture/manual/ai-providers.md.
 # Translating: the price has no currency and the ad no town; add yours. Write each bold button name as
 # Microsoft's sign-in page shows it in your language.
-translatedFrom: {lang: lt, source: "de84a6cbe801", practice: "453fcc22fa3e"}
+translatedFrom: {lang: lt, source: "584bd16f28e1", practice: "453fcc22fa3e"}
 id: 19-copilot
 status: published
 unverified: "copilot.com's first page and Microsoft's sign-in page were read live, signed out (2026-12-24); what follows Continue with Google or Next, and the chat itself, come from Microsoft's help pages; nobody signed in to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
@@ -46,7 +46,7 @@ minutes: 5
 recipe: app-tour
 level: confident
 ai-stage: ask
-teaches: [ai-account, ai-voice, ai-privacy-settings]
+teaches: [ai-account]
 uses: [email-address]
 reviewed: 2026-12-24
 short:
@@ -95,13 +95,13 @@ steps:
     open: {url: https://copilot.com, name: Copilot}
     text: |
       Ask for an ad.
-    there: There, hold your finger on the box, press **Paste**, then the arrow.
+    there: There, paste the text into the box, then press the arrow.
     prompt: 'Write an ad: selling a bike, used for 2 years, price 120.'
     image:
       src: media/shared/copilot/send.svg
       alt: The Copilot page with a question typed in the text field. At the right end of the field, the round button with an arrow is circled.
       marked: [arrow]
-    tip: 'Paste on a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). What AI added by itself, keep only if it is true. Selling something else? Change the item and the price, and add your town.'
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). What AI added by itself, keep only if it is true. Selling something else? Change the item and the price, and add your town.'
 ---
 Everything here is free. Microsoft also sells paid plans: you do not need one.
 

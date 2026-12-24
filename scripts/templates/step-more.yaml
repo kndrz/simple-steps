@@ -1,0 +1,9 @@
+  # One more action in the same place, no Open key (lesson 5: "Write: Shorter" in the same chat).
+  - title: TODO The next action, e.g. Ask for a shorter answer
+    kind: do
+    text: TODO One action in the same place, the button named as the screen shows it.
+    image:
+      # The screen with the spot marked: a drawing from public/media/shared/ or a screenshot in
+      # public/__MEDIA__ (npm run capture), e.g. __MEDIA____N__.webp
+      src: media/placeholder.svg
+      alt: TODO What the picture shows and what is marked, in a short sentence.

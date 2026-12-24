@@ -1,37 +1,31 @@
-# 28 pamokos „Pasitikrinkite“ (docs/LESSONS.md, „Try it and Check yourself“).
-# „Išbandykite“ ekrano nėra: praktika – pats pamokos puslapis (1 žingsnis daromas čia, away: none), o
-# mygtukų spaudimo ir tikro DI atsakymo joks esamas ekranas neparodo.
-# Verčiant: verskite žodžius; atsakymų tvarką, right: ir paveikslėlių failus palikite.
+# 28 pamokos „Pasitikrinkite“ (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# atvejį ir prašo jį įvertinti. „Išbandykite“ ekrano nėra: pavyzdį mokinys iškart siunčia tikram DI.
+# Verčiant: verskite žodžius; atsakymų tvarką ir right: palikite.
 check:
-  - question: Perkate bilietą svetainėje ir nebežinote, ką spausti toliau. Ką nusiunčiate DI?
+  - question: Perkate bilietą ir nežinote, ką spausti. Ką siunčiate DI?
     answers:
-      - text: Šio ekrano kopiją ir klausimą, ką spausti.
+      - text: Ekrano kopiją ir klausimą.
         right: true
         why: DI mato tą patį ekraną kaip jūs, todėl gali įvardyti tikslų mygtuką.
       - text: Tik klausimą „Kaip nusipirkti bilietą?“.
         why: Nematydamas jūsų ekrano, DI atsako bendrai. Su ekrano kopija jis įvardija mygtuką.
       - text: Tik svetainės adresą.
         why: Iš adreso DI nemato, kur įstrigote. Ekrano kopija tai parodo.
-  - question: DI parašė paspausti mygtuką, kurio jūsų ekrane nėra. Ką darote?
-    image:
-      src: media/shared/chatgpt/phone-answer.svg
-      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
+  - question: DI liepia spausti „Tęsti“, bet tokio mygtuko nėra. Ką darote?
     answers:
-      - text: Parašote, kad tokio mygtuko nematote, ir nusiunčiate naują ekrano kopiją.
+      - text: Parašau, kad jo nematau, ir siunčiu naują ekrano kopiją.
         right: true
         why: DI kartais suklysta. Naujoje kopijoje jis mato, kas ekrane yra iš tikrųjų.
-      - text: Spaudžiate kitus mygtukus iš eilės, kol kuris nors tiks.
-        why: Taip galite nueiti ne ten. Greičiau pasakyti DI, kad mygtuko nėra, ir parodyti ekraną.
-      - text: Ieškote toliau. Jei DI taip parašė, mygtukas tikrai yra.
-        why: DI gali įvardyti mygtuką, kurio nėra. Pasakykite jam tai ir nusiųskite naują kopiją.
-  - question: Paspaudėte mygtuką, kurį įvardijo DI. Atsivėrė naujas puslapis, ir vėl nežinote, ką spausti. Ką darote?
+      - text: Spaudžiu kitus mygtukus iš eilės, kol kuris nors tiks.
+        why: Taip galite nueiti ne ten. Greičiau pasakyti DI, kad mygtuko nėra.
+      - text: Ieškau toliau. Jei DI taip parašė, mygtukas tikrai yra.
+        why: DI gali įvardyti mygtuką, kurio nėra. Pasakykite jam tai ir parodykite ekraną.
+  - question: Ekrane – jūsų kortelės numeris ir užrašas „Mokėjimas nepavyko“. Ką darote?
     answers:
-      - text: Padarote naują šio ekrano kopiją. Nusiunčiate ją tame pačiame pokalbyje ir klausiate, ką spausti dabar.
+      - text: Parašau tik tą užrašą, be numerio.
         right: true
-        why: DI mato tik tas kopijas, kurias nusiunčiate. Naujoje matyti puslapis, kuriame esate dabar.
-      - text: Klausiate dar kartą be kopijos. DI svetainę jau žino.
-        why: DI matė tik seną puslapį. Jis nežino, kad ekranas pasikeitė.
-      - text: Pradedate iš naujo nuo svetainės pirmo puslapio.
-        why: Nereikia. Užtenka naujos puslapio, kuriame esate, kopijos.
-
-own: Kai kitą kartą įstrigsite svetainėje ar programėlėje, padarykite to ekrano kopiją. Paklauskite DI, ką spausti.
+        why: DI užtenka užrašo žodžiais. Kortelės numerio jam nereikia.
+      - text: Siunčiu viso ekrano kopiją, kaip visada.
+        why: Kortelės numerio niekam siųsti nereikia. Parašykite užrašą žodžiais.
+      - text: Nieko neklausiu. Čia DI nepadės.
+        why: Padės. Parašykite užrašą ir paklauskite, ką daryti toliau.

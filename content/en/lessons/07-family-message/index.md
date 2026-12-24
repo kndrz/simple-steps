@@ -13,12 +13,16 @@
 #   thumbs up, thumbs down, share (step 4 and its tip).
 # - 2026-12-24, trimmed (See, Do, Your own, Test): 5 do steps, now 4 steps: read, do, do, do. Step 2 is lesson 12's
 #   paste Do block. Step 3 goes on in the same chat (no Open key), step 4 copies and sends.
-# Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
+# - 2026-12-24, after the pre-merge walk: step 1 says who Maria is first; step 2 draws pasting on a phone and on a
+#   computer side by side (paste-devices.svg), as lesson 16 does for the plus; step 4 also offers an email, which a
+#   computer has.
+# Pictures: drawings of ChatGPT in a phone's browser, and on step 2 beside a computer's (public/media/shared/chatgpt/),
+#   shared by every language.
 # Translating: translate ChatGPT's greeting in step 1 as it is, or ask step 2's prompt once in your language, signed
 #   out, and use that answer. Anna and Maria are made-up names: use names common in your language.
 id: 07-family-message
 status: published
-translatedFrom: {lang: lt, source: "a37eeca2434f", practice: "e9e117697d12"}
+translatedFrom: {lang: lt, source: "0e914863bb33", practice: "e9e117697d12"}
 order: 7
 group: talk
 reviewed: 2026-12-24
@@ -52,7 +56,7 @@ explain:
 steps:
   - title: 'See it: a greeting for a sister'
     kind: read
-    text: Before sending it, Maria will add “See you on Saturday!” and her name at the end.
+    text: Maria asked ChatGPT for a greeting for her sister. She said who it is for, the occasion and what her sister likes. Before sending it, she will add “See you on Saturday!” and her name at the end.
     example:
       app: ChatGPT
       turns:
@@ -71,14 +75,14 @@ steps:
     prompt: Write a short, warm greeting for my sister Anna's 50th birthday. She loves her garden.
     there: There, paste the text into the box, then press the arrow.
     image:
-      src: media/shared/chatgpt/phone-paste.svg
-      alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
-      marked: [Paste]
-    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
+      src: media/shared/chatgpt/paste-devices.svg
+      alt: 'ChatGPT on a phone and a computer. Phone: a finger held in the box, the first choice of the menu, paste, ringed. Computer: the pointer in the box, the keys Ctrl and V ringed.'
+      marked: [Paste, Ctrl, V]
+    tip: 'On a phone, hold your finger in the box: a small menu appears, press **Paste** there. On a computer, click the box, then Ctrl and V (on a Mac, Cmd and V).'
   - title: Now, a message of yours
     kind: do
     text: |
-      In the same chat, write (1) who the message is for, the occasion, and what that person likes. Then press the arrow (2).
+      In the same chat, in the box (1), write who it is for, the occasion, and what that person likes. Then press the arrow (2).
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: under the first answer, 1 marks a request typed in the box and not sent yet, 2 the round button with the arrow.'
@@ -88,11 +92,11 @@ steps:
     kind: do
     away: true
     text: |
-      Under the answer, press the two sheets. Open your chat with that person in the app you send messages with, such as Messenger. Paste, add your name and send.
+      Under the answer, press the two sheets. Then open an email or a chat with that person, such as Messenger. Paste, add your name and send.
     image:
       src: media/shared/chatgpt/phone-copy.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right: a row of small signs under the answer. The first one, two sheets, is ringed.'
-    tip: 'The frame around the answer may have two sheets at its top too: either works. To paste in the chat, hold your finger on the box and press **Paste**.'
+    tip: 'If the answer is in a frame, the frame has two sheets at its top too: either works. To paste on a phone, hold your finger in the message box and press **Paste**. On a computer, click the box, then Ctrl and V.'
 ---
 A greeting, a thank-you or a message of sympathy. AI writes the first version, and you add your own words.
 

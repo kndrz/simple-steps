@@ -22,11 +22,13 @@
 #   name. Not asked live in Claude: check it there once somebody can.
 # - Translating: the lt lesson asks AI to translate an English message and explain it; in English the
 #   example only asks to explain it. In your language, ask for a translation of the English message.
+#   Step 2's text gives Continue with Google's meaning in your language first, then the English key in
+#   bold (lt: „tęsti su „Google“ (**Continue with Google**)“); its tip does the same for Verify code.
 # - claude.ai answers a script with a check for robots, and nobody signed up: the pictures are drawings
 #   of Claude's own layout without its words (public/media/shared/claude/). Step 2's drawing (sign-in.svg)
 #   rings the key "Continue with Google". A person may replace
 #   them with real screenshots: capture/manual/ai-providers.md.
-translatedFrom: {lang: lt, source: "7b6ad4130e3a", practice: "42c49cb0d770"}
+translatedFrom: {lang: lt, source: "f4ce6cd7e648", practice: "42c49cb0d770"}
 id: 18-claude
 status: published
 unverified: "the sign-in page and its cookie window were read live, signed out (2026-12-24); everything after Continue with Google (the phone number, the SMS code, Verify code) comes from Anthropic's help pages; nobody signed up to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
@@ -38,7 +40,7 @@ minutes: 5
 recipe: app-tour
 level: confident
 ai-stage: ask
-teaches: [ai-account, ai-voice, ai-privacy-settings]
+teaches: [ai-account]
 uses: [email-address]
 reviewed: 2026-12-24
 short:
@@ -72,25 +74,25 @@ steps:
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      The buttons are in English. You can write in your own language.
-    there: There, press **Continue with Google**, add your number and the SMS code, then **Verify code**.
+      The buttons are in English. You need a mobile phone to get the code.
+    there: There, press **Continue with Google**, choose your account, add your number and the SMS code.
     image:
       src: media/shared/claude/sign-in.svg
       alt: A browser window with claude.ai in the address bar. On the Claude sign-in page, the top button, for a Google account, is circled. Under it are a field for an email address and a dark button.
       marked: [Continue with Google]
-    tip: 'On an Android phone, a card “Get the app” sits above the form: do not press it. The phone number cannot be changed later. Read the code in the notification, without opening the message. No Google account? Type your email and press **Continue with email**.'
+    tip: 'After typing the code, press **Verify code**. On an Android phone, a card “Get the app” sits above the form: do not press it. The phone number cannot be changed later. Read the code in the notification, without opening the message. No Google account? Type your email and press **Continue with email**.'
   - title: Ask it yourself
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      Ask for a translation.
-    there: There, hold your finger on the box, press **Paste**, then the arrow.
+      Ask it to explain the message. If the message asks you to press a link or pay, first check the parcel on the delivery company's website.
+    there: There, paste the text into the box, then press the arrow.
     prompt: 'Explain simply: “Your parcel is held at customs. Please provide an invoice within 5 days.”'
     image:
       src: media/shared/claude/send.svg
       alt: The Claude page with a question typed in the text field. In the lower right corner of the field, the button with an arrow is circled.
       marked: [arrow]
-    tip: 'Paste on a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). The message asks you to press a link or to pay? First check that it really is from the delivery company. Have a real message in a language you do not read? Paste it instead of this one.'
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V). Have a real message in a language you do not read? Paste it instead of this one.'
 ---
 Everything here is free. Anthropic also sells paid plans: you do not need one.
 

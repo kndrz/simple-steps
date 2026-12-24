@@ -129,7 +129,7 @@ test('after "Continue" on a step to do, its stone shows the tick, also on a page
   await expect(stone(n)).toHaveClass(/is-passed/);
 });
 
-test('stones: a tick only on a step to do left with "Continue"; one only seen, or a step to read, is a grey stone; one not seen is empty', async ({
+test('stones: green on a step to read once seen and on a step to do left with "Continue"; a step to do only seen is grey; one not seen is empty', async ({
   page,
 }) => {
   const n = guideStepWith('data-did-it-next');
@@ -148,7 +148,8 @@ test('stones: a tick only on a step to do left with "Continue"; one only seen, o
   await expect(stone(n)).toHaveClass(/is-passed/);
   await expect(stone(n)).not.toHaveClass(/is-done/);
   await expect(stone(n).locator('svg')).toBeHidden();
-  for (let k = 1; k < n; k++) await expect(stone(k), `step ${k} (read)`).toHaveClass(/is-passed/);
+  // The steps to read before it ask only to be read: seen, they are done.
+  for (let k = 1; k < n; k++) await expect(stone(k), `step ${k} (read)`).toHaveClass(/is-done/);
   // Left with its "Continue": now it has its tick.
   await page.goto(`${guideUrl}${n}/`);
   await mainKey(page).click();
@@ -282,6 +283,27 @@ test('video: captions on by default, nothing plays by itself, big Play and "Show
   await page.getByRole('button', { name: t('player.pause'), exact: true }).click();
   await expect(play).toBeVisible();
   expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+});
+
+test('video: a file that does not load hands over to the other; the note only when none plays', async ({ page }) => {
+  const step = guideStepWith('<video');
+  const video = page.locator('video');
+  const note = page.locator('[data-video-error]');
+  const play = page.getByRole('button', { name: t('player.play'), exact: true });
+  // The MP4 is missing: the WebM plays, and nothing says the video did not load.
+  await page.route('**/*.mp4', (route) => route.fulfill({ status: 404 }));
+  await page.goto(`${guideUrl}${step}/`);
+  await play.click();
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.currentSrc)).toMatch(/\.webm$/);
+  await expect(note).toBeHidden();
+  // Both are missing: the note shows, and the key says Play, not Pause.
+  await page.route('**/*.webm', (route) => route.fulfill({ status: 404 }));
+  await page.goto(`${guideUrl}${step}/`);
+  await play.click();
+  await expect(note).toBeVisible();
+  await expect(play).toBeVisible();
+  await expect(page.getByRole('button', { name: t('player.pause'), exact: true })).toHaveCount(0);
 });
 
 test.describe('without JavaScript', () => {

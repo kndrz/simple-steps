@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { practiceSchema } from '../../src/lib/practice';
-import { lessonSchema, RECIPES } from '../../src/lib/schema';
+import { lessonSchema } from '../../src/lib/schema';
 import {
   badStamps,
   i18nStatus,
@@ -18,7 +18,7 @@ import {
 import { checkAll, checkContent } from '../../scripts/lessons-check';
 import { lessonIds, readLesson, setFrontMatter, translatableText, wholeHistory } from '../../scripts/lib/lessons';
 import { migrateStamps } from '../../scripts/migrations/stamps';
-import { newLesson, nextNumber, RECIPE_STEPS, recipeSteps } from '../../scripts/new-lesson';
+import { newLesson, nextNumber, SCAFFOLD_STEPS, stepsProblem } from '../../scripts/new-lesson';
 import { direction, nativeName, newLocale, retargetMedia, setMetaString, WORD_FLAGS } from '../../scripts/new-locale';
 
 // The lessons and their media (several MB) are copied and committed once; each test gets a local
@@ -42,7 +42,8 @@ const strictIn = (cwd: string, ...args: string[]) => {
 
 beforeAll(() => {
   template = mkdtempSync(join(tmpdir(), 'lessons-template-'));
-  for (const p of ['content/en', 'content/skills.yaml', 'locales/en.json', 'public/media/en', 'public/media/placeholder.svg']) {
+  const media = ['public/media/en', 'public/media/placeholder.svg', 'public/media/shared/chatgpt'];
+  for (const p of ['content/en', 'content/skills.yaml', 'locales/en.json', ...media]) {
     cpSync(p, join(template, p), { recursive: true });
   }
   gitIn(template, 'init', '-q');
@@ -60,65 +61,80 @@ afterEach(() => rmSync(root, { recursive: true, force: true }));
 afterAll(() => rmSync(template, { recursive: true, force: true }));
 
 describe('new-lesson', () => {
-  it('scaffolds a draft with the next free number that passes the schema', () => {
+  it('scaffolds a draft in the lesson pattern, with the next free number, that passes the schema', () => {
     const before = nextNumber(root);
-    const { id, file, practice } = newLesson({ lang: 'en', slug: 'send-a-photo', recipe: 'how-to', title: 'Send a photo', steps: 5, root });
+    const { id, file, practice } = newLesson({ lang: 'en', slug: 'send-a-photo', title: 'Send a photo', root });
     expect(id).toBe(`${before}-send-a-photo`);
     const lesson = lessonSchema.parse(readLesson('en', id, root).data);
     expect(lesson).toMatchObject({ status: 'draft', title: 'Send a photo', group: 'internet', level: 'start', teaches: [], uses: [] });
-    expect(lesson.steps.map((s) => s.kind)).toEqual(['read', 'do', 'do', 'do', 'do']);
-    expect(lesson.recipe).toBe('how-to');
+    expect(lesson).toMatchObject({ recipe: 'how-to', minutes: 5 });
+    expect(lesson.practiceFirst).toBeUndefined();
+    // Lesson 12's shape: See (an example with real words), then Do and Your own, each with the Do block.
+    expect(lesson.steps.map((s) => s.kind)).toEqual(['read', 'do', 'do']);
+    expect(lesson.steps[0]?.example?.turns).toHaveLength(2);
+    expect(lesson.steps[1]?.prompt).toBeDefined();
+    for (const step of lesson.steps.slice(1)) {
+      expect(step).toMatchObject({ open: { url: 'https://chatgpt.com', name: 'ChatGPT' }, there: expect.any(String) });
+    }
     expect(existsSync(join(root, 'public/media/en', id))).toBe(true);
     expect(readFileSync(file, 'utf8')).toContain(`media/en/${id}/`);
-    // A "Check yourself" stub to write (decision 010): valid, two questions, a reason on every answer.
-    const questions = practiceSchema.parse(parse(readFileSync(practice, 'utf8'))).check ?? [];
-    expect(questions).toHaveLength(2);
-    expect(questions.flatMap((q) => q.answers).every((a) => a.why)).toBe(true);
-    // A draft full of TODOs is fine; the same lesson published is not.
+    // The Test (decision 010): three questions to write (two or three stay), a reason on every answer;
+    // no Try it and no task for the done page.
+    const test = practiceSchema.parse(parse(readFileSync(practice, 'utf8')));
+    expect(test.check).toHaveLength(3);
+    expect(test.check?.flatMap((q) => q.answers).every((a) => a.why)).toBe(true);
+    expect([test.try, test.own]).toEqual([undefined, undefined]);
+    // A draft full of TODOs is fine, and in the pattern from the start: no pattern or recipe hint,
+    // nothing missing, no picture whose marks or tab the checks doubt.
     const draft = checkAll(root, { lesson: id })[0]!;
     expect(draft.issues.filter((i) => i.level === 'error')).toEqual([]);
+    const shape = ['pattern', 'recipe', 'kind', 'media-missing', 'mark-on', 'way-back', 'first-visit', 'plain', 'quotes'];
+    expect(draft.issues.filter((i) => shape.includes(i.rule))).toEqual([]);
     expect(draft.issues.some((i) => i.rule === 'todo')).toBe(true);
+    // Every English line it fills in is a TODO too, so another language's lesson keeps none by mistake.
+    for (const step of lesson.steps.slice(1)) expect(step.there).toMatch(/^TODO /);
+    expect(lesson.steps.flatMap((s) => [s.image?.alt, s.tip]).filter((t) => t && !t.startsWith('TODO'))).toEqual([]);
+    // The same lesson published is not fine.
     writeFileSync(file, readFileSync(file, 'utf8').replace('status: draft', 'status: published'));
     expect(checkAll(root, { lesson: id })[0]?.issues.some((i) => i.level === 'error' && i.rule === 'todo')).toBe(true);
   });
 
   it('after lesson 99 the number gets a third digit, and the older ids stay as they are', () => {
-    newLesson({ lang: 'en', slug: 'last-of-two-digits', recipe: 'how-to', id: '99-last-of-two-digits', root });
+    newLesson({ lang: 'en', slug: 'last-of-two-digits', id: '99-last-of-two-digits', root });
     expect(nextNumber(root)).toBe('100');
-    const { id } = newLesson({ lang: 'en', slug: 'first-photo', recipe: 'how-to', root });
+    const { id } = newLesson({ lang: 'en', slug: 'first-photo', root });
     expect(id).toBe('100-first-photo');
     expect(lessonSchema.safeParse(readLesson('en', id, root).data).success).toBe(true);
     expect(nextNumber(root)).toBe('101');
     expect(lessonIds('en', root)).toContain('00-how-to-use');
     // The tools list lessons by number: 99 and 100 come last, not 100 between 10 and 11.
     expect(lessonIds('en', root).slice(-2)).toEqual(['99-last-of-two-digits', '100-first-photo']);
-    expect(() => newLesson({ lang: 'en', slug: 'x', recipe: 'how-to', id: '12345-x', root })).toThrow(/not a lesson id/);
+    expect(() => newLesson({ lang: 'en', slug: 'x', id: '12345-x', root })).toThrow(/not a lesson id/);
   });
 
-  it('each recipe scaffolds steps of its shape, with kinds and TODO placeholders', () => {
-    for (const recipe of RECIPES) {
-      const { id, file } = newLesson({ lang: 'en', slug: `shape-${recipe}`, recipe, root });
-      const text = readFileSync(file, 'utf8');
-      expect(text).toContain(`recipe: ${recipe} #`);
+  it('--steps 4 or 5: one or two more actions in the same place, between Do and Your own', () => {
+    expect(SCAFFOLD_STEPS).toBe(3);
+    for (const steps of [4, 5]) {
+      const { id } = newLesson({ lang: 'en', slug: `steps-${steps}`, steps, root });
       const lesson = lessonSchema.parse(readLesson('en', id, root).data);
-      expect(lesson.steps.map((s) => s.kind)).toEqual(RECIPE_STEPS[recipe].steps.map(([kind]) => kind));
-      // Its shape is the recipe's: the only hints left are about what is still to write.
+      const more = Array.from({ length: steps - SCAFFOLD_STEPS }, () => 'do');
+      expect(lesson.steps.map((s) => s.kind)).toEqual(['read', 'do', ...more, 'do']);
+      // In the tab the Do step opened (no Open key of their own); Your own opens it again.
+      expect(lesson.steps.map((s) => Boolean(s.open))).toEqual([false, true, ...more.map(() => false), true]);
       const issues = checkAll(root, { lesson: id })[0]?.issues ?? [];
       expect(
-        issues.filter((i) => i.rule === 'recipe' || (i.rule === 'kind' && i.where === 'lesson')),
-        recipe,
+        issues.filter((i) => i.level === 'error' || ['pattern', 'recipe', 'way-back'].includes(i.rule)),
+        `${steps} steps`,
       ).toEqual([]);
-      expect(issues.some((i) => i.rule === 'todo')).toBe(true);
     }
-    // More steps than the recipe has: the recipe's own kind, before its last step.
-    expect(recipeSteps('stay-safe', 7).map(([kind]) => kind)).toEqual(['read', 'spot', 'spot', 'spot', 'spot', 'spot', 'do']);
-    expect(recipeSteps('how-to', 2)).toHaveLength(4);
+    // Outside the pattern's 3 to 5: refused, with what fits.
+    expect(stepsProblem(undefined)).toBeUndefined();
+    for (const steps of [2, 6, 3.5]) expect(() => newLesson({ lang: 'en', slug: 'x', steps, root })).toThrow(/^--steps: 3 to 5/);
   });
 
   it('refuses bad slugs and existing lessons', () => {
-    expect(() => newLesson({ lang: 'en', slug: 'Bad Slug', recipe: 'how-to', root })).toThrow(/slug/);
-    expect(() => newLesson({ lang: 'en', slug: 'x', recipe: 'how-to', id: '00-how-to-use', root })).toThrow(/exists/);
-    expect(() => newLesson({ lang: 'en', slug: 'x', recipe: 'tutorial' as 'how-to', root })).toThrow(/--recipe: one of how-to/);
+    expect(() => newLesson({ lang: 'en', slug: 'Bad Slug', root })).toThrow(/slug/);
+    expect(() => newLesson({ lang: 'en', slug: 'x', id: '00-how-to-use', root })).toThrow(/exists/);
   });
 });
 
