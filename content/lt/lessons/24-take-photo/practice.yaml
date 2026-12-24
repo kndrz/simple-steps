@@ -1,74 +1,22 @@
-# „Išbandykite“ ir „Pasitikrinkite“ 24 pamokai (docs/LESSONS.md, „Try it“).
-# Verčiant: verskite žodžius, palikite id (id:, target:, show:, screen:, step:) ir icon:. Vardas „Ana“ išgalvotas.
-try:
-  step: 1
-  screen: messages
-  words:
-    title: Ana
-    placeholder: Žinutė
-    messages:
-      - id: ask
-        text: Ar jau pražydo gėlės? Atsiųskite nuotrauką!
-    photo:
-      icon: flower-2
-      name: Gėlė vazone
-  tasks:
-    - do: tap
-      target: camera
-      show: chat
-      ask: Paspauskite kameros ženklą šalia laukelio.
-      feedback:
-        right: Kamera atsivėrė.
-        again: Kameros ženklas yra šalia laukelio, prieš apvalią rodyklę.
-        hint: Paspauskite mažą kamerą tarp laukelio ir siuntimo rodyklės.
-    - do: tap
-      target: shutter
-      show: camera
-      ask: Nufotografuokite. Paspauskite didelį apvalų mygtuką.
-      feedback:
-        right: Nufotografuota. Telefonas klausia, ar nuotrauką palikti.
-        again: Didelis apvalus mygtukas yra po vaizdu, per vidurį.
-        hint: Paspauskite baltą apskritimą po gėle.
-    - do: tap
-      target: use
-      show: check
-      ask: Palikite nuotrauką. Paspauskite varnelę.
-      feedback:
-        right: Nuotrauka laukelyje, paruošta siųsti.
-        again: Varnelė – baltas apskritimas per vidurį. Kryželis nuotrauką išmestų.
-        hint: Paspauskite baltą apskritimą su varnele.
-    - do: tap
-      target: send
-      show: chosen
-      ask: Nusiųskite. Paspauskite apvalią rodyklę šalia nuotraukos.
-      feedback:
-        right: Išsiųsta. Tikrame pokalbyje Ana jau matytų jūsų nuotrauką.
-        again: Apvali rodyklė yra iškart šalia nuotraukos.
-        hint: Paspauskite tamsų apskritimą su rodykle.
-  done:
-    text: 'Nufotografavote ir nusiuntėte nuotrauką. Toliau – tikrai, jūsų telefone: pirma kamera, tada pokalbis.'
-    show: sent
-
+# „Pasitikrinkite“ 24 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys fotografuoja ir siunčia tikru telefonu (2–4 žingsniai).
 check:
-  - question: Ką daro apibrėžtas mygtukas?
-    image:
-      src: media/shared/basics/camera-shutter.svg
-      alt: Kameros programėlė telefone, ekrane – gėlė vazone. Apibrėžtas didelis apvalus mygtukas apačioje.
+  - question: Meistras prašo katilo lentelės nuotraukos. Kurią siunčiate?
     answers:
-      - text: Nufotografuoja.
+      - text: Visą katilą iš toli.
+        why: Iš toli lentelės skaičiai per maži. Fotografuokite pačią lentelę iš arti.
+      - text: Lentelę iš arti, visi skaičiai ryškūs.
         right: true
-        why: Paspauskite jį vieną kartą, telefoną laikydami ramiai.
-      - text: Atveria jau padarytas nuotraukas.
-        why: Tai daro mažas paveikslėlis šalia jo.
-      - text: Apsuka kamerą į jus.
-        why: Tai daro rodyklės ratu dešinėje.
-  - question: Kurią nuotrauką verta siųsti?
-    image:
-      src: media/shared/ai/blur-or-sharp.svg
-      alt: Du telefonai su lentelės nuotrauka. Kairėje nuotrauka susiliejusi. Dešinėje – ryški, lentelė apšviesta ir visa telpa į kadrą.
+        why: Meistras perskaitys modelį ir numerį ir žinos, ko atsivežti.
+      - text: Lentelę su blykstės atspindžiu ant skaičių.
+        why: Atspindys uždengia skaičius. Fotografuokite dar kartą, šiek tiek pakreipę telefoną.
+  - question: Ant sąskaitos sumos krito jūsų rankos šešėlis. Ką darote?
     answers:
-      - text: Dešiniąją – ryškią.
+      - text: Fotografuoju dar kartą, arčiau lango.
         right: true
-        why: Joje matyti kiekviena raidė ir skaičius.
-      - text: Kairiąją – neryškią.
-        why: Neryškios niekas neperskaitys. Nufotografuokite dar kartą, laikydami telefoną ramiai.
+        why: Šviesoje šešėlio neliks, ir suma bus įskaitoma.
+      - text: Siunčiu, gal įskaitys.
+        why: Šešėlyje skaičių lengva perskaityti neteisingai. Geriau nufotografuoti dar kartą.
+      - text: Pašviesinu ekraną.
+        why: Ekrano šviesumas nuotraukos nepataiso. Fotografuokite dar kartą, šviesesnėje vietoje.
