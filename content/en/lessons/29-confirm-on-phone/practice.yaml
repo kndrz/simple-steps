@@ -1,125 +1,33 @@
-# "Try it" and "Check yourself" for lesson 29 (docs/LESSONS.md, "Try it").
-# The screen is the copy of a phone's settings, used here to show a request: at the top what it is for (a login or a
-# payment), then who asks, the control code or the amount, and two keys. It is not a copy of a real app: a real app shows keys for the code, and here nobody types a code.
-# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:) and icon:. The codes 4827
-# and 7391 are made up; 4827 is the one in the drawings of steps 3 and 4.
-try:
-  step: 2
-  screen: settings
-  words:
-    pages:
-      - id: mine
-        title: Login
-        rows:
-          - id: who
-            name: Your bank
-            icon: landmark
-          - id: code
-            name: Code
-            icon: lock
-            value: '4827'
-          - id: enter
-            name: Type the first code
-            key: true
-          - id: cancel
-            name: Cancel
-            key: true
-      - id: stray
-        title: Login
-        rows:
-          - id: who-stray
-            name: Your bank
-            icon: landmark
-          - id: code-stray
-            name: Code
-            icon: lock
-            value: '7391'
-          - id: enter-stray
-            name: Type the first code
-            key: true
-          - id: cancel-stray
-            name: Cancel
-            key: true
-      - id: pay
-        title: Payment
-        rows:
-          - id: who-pay
-            name: Your bank
-            icon: landmark
-          - id: bill
-            name: Water
-            icon: file-text
-            value: '25.00'
-          - id: enter-pay
-            name: Type the second code
-            key: true
-          - id: cancel-pay
-            name: Cancel
-            key: true
-  tasks:
-    - do: tap
-      target: enter
-      show: mine
-      ask: You are logging in. Your bank's page shows the code 4827. What do you press?
-      wrong:
-        cancel: You started this request yourself, and the code matches. There is no need to cancel it.
-      feedback:
-        right: The request is yours. On a real phone you would type the first code now.
-        again: Compare the code. The bank's page says 4827, and so does the phone.
-        hint: The bank is yours and the code matches. Press the key for typing the code.
-    - do: tap
-      target: cancel-stray
-      show: stray
-      ask: You are reading the news, not logging in or paying. This request opens on your phone. What do you press?
-      wrong:
-        enter-stray: You did not start this request. With your code, you would let somebody else into your bank.
-      feedback:
-        right: The request is gone and nobody logged in. No code was needed.
-        again: The bank's name is real, but it is not you who is logging in. Look for the key that cancels the request.
-        hint: Press the lowest key, **Cancel**.
-    - do: tap
-      target: enter-pay
-      show: pay
-      ask: You are paying 25.00 for water on the bank's page. What do you press?
-      wrong:
-        cancel-pay: The payment is yours and the amount is the same. There is no need to cancel it.
-      feedback:
-        right: The second code confirms a payment. The first one only logs you in.
-        again: Read the request. The payment and the amount are the same as on the bank's page.
-        hint: Press the key for typing the second code.
-  done:
-    text: You can read a request. Now for real, log in to your bank.
-    show: pay
-
-# "Check yourself". Translating: keep the order of the answers, right: and the picture file.
+# "Check yourself" for lesson 29 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example
+# to judge. Translating: translate the words, keep the order of the answers and right:. "The first code" and "the
+# second code" stand for the two codes of your country's sign-in app: write them as the app names them.
+# No "Try it" screen: the learner does the real login in their own bank (step 3). The companies and the amounts are
+# made up; add your currency.
 check:
-  - question: You are at home and not logging in to your bank. The app opens on your phone and asks for the first code, to “log in to your bank”. What do you do?
+  - question: 'The “power company” calls: “We will pay back what you overpaid, just type your second code.” What do you do?'
     answers:
-      - text: I do not type the code. I cancel the request.
+      - text: 'I do not type it: the second code confirms a payment from my account.'
         right: true
-        why: You did not start the request, so somebody else is trying to log in. Once it is cancelled, nobody gets in.
-      - text: I type the code. It is my bank that asks.
-        why: You see the bank's name also when another person tries to log in to your bank. With your code they would get in.
-      - text: I type the second code. It is the safer one.
-        why: Type neither code for a request you did not start. The second code confirms payments.
-  - question: You are logging in to your bank on a computer. The bank's page shows the control code 4827, and so does the phone. What do you do?
-    image:
-      src: media/shared/services/request-read.svg
-      alt: 'Left: a bank page with the code 4827. Right: a phone. At its top, the sign and name of the bank, marked 1. Below, the same code 4827, marked 2.'
+        why: Getting money takes no code. With the second code you would confirm a payment to the scammers.
+      - text: I type it. They are paying money back, after all.
+        why: Paying money back takes no code of yours. The second code would confirm a payment from your account.
+      - text: I type the first code.
+        why: 'Type neither: with the first code the scammers would get into your bank.'
+  - question: You are paying 25.00 for water. The phone says 250.00. What do you do?
+    answers:
+      - text: I cancel and check the amount.
+        right: true
+        why: Before the second code, the amount must match. A different amount is a sign that something is wrong.
+      - text: I type the second code. The bank will fix it.
+        why: 'With the second code you confirm what the phone says: 250.00.'
+      - text: I type the first code.
+        why: 'The first code is for logging in. This is a payment with a wrong amount: cancel it.'
+  - question: You are logging in to an insurance company's page. The phone shows its name and the same code as the page. What do you do?
     answers:
       - text: I type the first code.
         right: true
-        why: You started it, the bank is yours, the code matches. The first code is the one that logs you in.
+        why: You started it, and the name and the code match. Logging in takes the first code.
+      - text: I cancel. This looks suspicious.
+        why: Everything matches, and you started it yourself. That is how it should be.
       - text: I type the second code.
-        why: The second code confirms a payment or signs a document. Logging in takes the first.
-      - text: I cancel. Two codes that are the same look strange.
-        why: The codes are meant to be the same. That is how you see the phone confirms your own login.
-  - question: You are paying a bill online. The phone asks for the second code. What do you do before you type it?
-    answers:
-      - text: I read what I am confirming.
-        right: true
-        why: The second code is like a signature. You read a paper before you sign it.
-      - text: Nothing. I type the code at once.
-        why: Reading takes a few seconds. Money confirmed with the second code leaves at once.
-      - text: I type the first code. I remember it better.
-        why: A payment takes the second code only. The first one only logs you in.
+        why: The second code is for payments and signatures. Logging in takes the first code.

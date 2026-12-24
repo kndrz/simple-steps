@@ -1,46 +1,54 @@
 ---
-# Temos „Paslaugos ir dokumentai“ pirma pamoka: prisijungimas prie banko ar valstybės paslaugos, patvirtinamas
-# programėle telefone. Ne mokinio tekstas.
-# Faktai patikrinti 2026-12-23, visi perskaityti smart-id.com puslapiuose:
-# - PIN1 – bent 4 skaitmenys, prisijungti prie e. paslaugų; PIN2 – bent 5 skaitmenys, pasirašyti dokumentus ar
-#   patvirtinti operacijas, pvz., banko pavedimus: https://www.smart-id.com/about-smart-id/ ir
-#   https://www.smart-id.com/lt/sauga/pin-kodai/ („PIN1 leidžia prisijungti …“, „PIN2 reikalingas norint patvirtinti
-#   operacijas – banko pavedimus, … pasirašyti dokumentus“).
-# - Prieš vedant PIN: „Make sure that the e-service name and verification code match in the notification and
-#   e-service“ (about-smart-id); „Visada patikrinkite paslaugos pavadinimą ir veiksmų aprašymą, rodomą Smart-ID
-#   programėlėje“ (https://www.smart-id.com/lt/pagalba/duk/smart-id-naujos-funkcijos/ar-kas-nors-gali-sukciauti-naudodamas-qr-koda/).
-#   Kodą svetainė vadina ir patvirtinimo, ir kontroliniu kodu („3 kontroliniai kodai“); kai kurios paslaugos prašo
-#   pasirinkti vieną iš trijų: https://www.smart-id.com/lt/pagalba/duk/smart-id-programeles-naudojimas/kodel-kartais-matau-viena-patvirtinimo-koda-o-kartais-tris/
-# - Prašymas, kurio nepradėjote: „jo neveskite, o spustelėkite „Atšaukti“ (apačioje kairėje)“, užklausos pačios
-#   pasibaigia po kelių minučių: https://www.smart-id.com/lt/pagalba/duk/pin-kodai/smart-id-praso-ivesti-pin-koda-neinicijavus-patvirtinimo-proceso/
-# - Tris kartus neteisingai įvestas PIN užblokuojamas, iš pradžių laikinai: https://www.smart-id.com/lt/sauga/pin-kodai/
-# - QR kodas („Smart-ID+“): kompiuterio ekrane rodomas QR kodas, jis nuskaitomas pačia „Smart-ID“ programėle
-#   (mygtukas jos pradžios ekrane), tada PIN1; tame pačiame telefone programėlė atsidaro pati; veikia tik ten, kur
-#   paslaugos teikėjas tai įjungė: https://www.smart-id.com/lt/ (skiltis „QR kodas“) ir
-#   https://www.smart-id.com/lt/pagalba/duk/smart-id-naujos-funkcijos/ (puslapiai apie QR kodą).
+# Temos „Paslaugos ir dokumentai“ pamoka: prisijungimas prie banko ir mokėjimas, patvirtinami „Smart-ID“.
+# Ne mokinio tekstas.
+# Faktai patikrinti 2026-12-24, perskaityti smart-id.com puslapiuose:
+# - PIN1 – prisijungti prie e. paslaugų ir internetinės bankininkystės; PIN2 – patvirtinti operacijas (banko
+#   pavedimus), pasirašyti dokumentus; jų „NIEKADA“ neprašo nei bankas, nei paslaugų teikėjai, nei valstybės
+#   įstaigos; tris kartus neteisingai įvestas PIN užblokuojamas, iš pradžių laikinai:
+#   https://www.smart-id.com/lt/sauga/pin-kodai/
+# - PIN1 – bent 4 skaitmenys, PIN2 – bent 5; „Make sure that the e-service name and verification code match in the
+#   notification and e-service and enter your PIN1 code“: https://www.smart-id.com/about-smart-id/
+# - „Visada patikrinkite paslaugos pavadinimą ir veiksmų aprašymą, rodomą Smart-ID programėlėje“, „Jei kažkas
+#   atrodo neįprasta arba nesuprantama, atšaukite užklausą“:
+#   https://www.smart-id.com/lt/pagalba/duk/smart-id-naujos-funkcijos/ar-kas-nors-gali-sukciauti-naudodamas-qr-koda/
+# - Prašymas, kurio nepradėjote: „Neveskite PIN kodo, jei nepateikėte užklausos!“, „spustelėkite „Atšaukti“
+#   (apačioje kairėje)“; užklausos pačios pasibaigia po kelių minučių:
+#   https://www.smart-id.com/lt/pagalba/duk/pin-kodai/smart-id-praso-ivesti-pin-koda-neinicijavus-patvirtinimo-proceso/
+# - Trys kodai – tik kai kuriose e. paslaugose: „„Smart-ID“ programėlėje reikės pasirinkti iš trijų skirtingų
+#   patvirtinimo kodų“, „pasirinkti tik vieną teisingą kodą paspaudus jį prieš įvedant reikiamą PIN kodą“. Todėl
+#   3 žingsnis sako „palyginkite kodus“, o trys kodai – jo patarime:
+#   https://www.smart-id.com/lt/pagalba/duk/smart-id-programeles-naudojimas/kodel-kartais-matau-viena-patvirtinimo-koda-o-kartais-tris/
 # - Kodėl ši pamoka: 2025 m. vasaros Lietuvos banko apklausoje 32 proc. gyventojų patarimo ėjo į banko skyrių,
 #   dažniausiai – dėl prisijungimo prie interneto ar mobiliosios bankininkystės:
 #   https://www.lb.lt/lt/naujienos/mokejimo-iprociu-apklausa-lietuvos-gyventojai-labiausiai-vertina-paslaugu-prieinamuma-isbando-skaitmenines-naujoves
-# Ekranas nupieštas pagal smart-id.com paveikslėlį (qr-step-3): paslaugos pavadinimas viršuje, eilutė „ką
-# tvirtinate“, kodo apskritimai, apvalūs klavišai, „Atšaukti“ apačioje kairėje. Banko mygtukų žodžių pamoka
-# nemini: kiekvienas bankas juos rašo savaip. Visi paveikslėliai – piešiniai be žodžių (media/shared/services/).
+# - 2026-12-24 perrašyta („See, Do, Your own, Test“): 6 žingsniai (read, do su „Try it“, do, do, do, read) → 3:
+#   read, read, do. Du prašymai – 1 žingsnio kortelės, PIN1 ir PIN2 – 2 žingsnis, tikras prisijungimas – vienas 3
+#   žingsnis, perskaitomas iki galo prieš pradedant (prašymas laukia tik kelias minutes). 1 ir 2 žingsniai – read,
+#   ne spot: spot žingsniui reikia paveikslėlio (taisyklė kind), o kortelės ar pavyzdys ir paveikslėlis viename
+#   žingsnyje negali būti (taisyklė example). 3 žingsnio piešinys – code-first.svg (1 – PIN1 apskritimai,
+#   2 – „Atšaukti“), ne two-codes.svg: jo 2 (PIN2) šiame žingsnyje nevedamas, o įspėjimo „Atšaukti“ jame nėra.
+# - „Smart-ID“, PIN1 ir PIN2 – programėlės žodžiai, kuriuos žmonės žino. Jie yra ir žingsnių tekste, kortelėse bei
+#   pavyzdyje, kurių country: išvardyti negali; angliška pamoka (šablonas) ten rašo bendrais žodžiais.
+# Ekranas nupieštas pagal smart-id.com paveikslėlį: paslaugos pavadinimas viršuje, eilutė „ką tvirtinate“, kodo
+# apskritimai, apvalūs klavišai, „Atšaukti“ apačioje kairėje. Banko mygtukų žodžių pamoka nemini: kiekvienas
+# bankas juos rašo savaip. Kodai 4827 ir 7391 išgalvoti. Piešinys be žodžių (media/shared/services/).
 id: 29-confirm-on-phone
 status: published
 order: 29
 group: services
-reviewed: 2026-12-23
-title: 'Prisijunkite prie banko: patvirtinkite telefonu'
-summary: Bankas ar valstybės paslauga prašo patvirtinti telefone. Kuris „Smart-ID“ kodas kam skirtas ir ką perskaityti prieš jį įvedant.
-minutes: 8
+reviewed: 2026-12-24
+title: 'Prisijunkite prie banko su „Smart-ID“'
+summary: Prisijungimą ar mokėjimą banke patvirtinate „Smart-ID“. Kada vesti PIN1, kada PIN2, o kada spausti „Atšaukti“.
+minutes: 5
 recipe: how-to
 level: everyday
 teaches: [confirm-on-phone]
 short:
-  - Programėlė telefone turi du kodus. „Smart-ID“ programėlėje tai PIN1 ir PIN2.
-  - Banko puslapyje ar programėlėje pasirinkite prisijungimą su programėle telefone. Pradėkite visada patys.
-  - Telefone perskaitykite, kas prašo ir ko. Kontrolinis kodas turi būti toks pat kaip banko puslapyje.
-  - Prisijungiate – veskite PIN1. Mokate ar pasirašote dokumentą – PIN2.
-  - Prašymas atėjo, nors patys nieko nepradėjote? Kodo neveskite, spauskite **Atšaukti**.
+  - '„Smart-ID“ turi du kodus: PIN1 – prisijungti, PIN2 – patvirtinti mokėjimą ar pasirašyti dokumentą.'
+  - Prisijungti visada pradėkite patys, banko programėlėje ar puslapyje.
+  - Prieš vesdami kodą palyginkite, ar kodas telefone toks pat kaip banko puslapyje.
+  - Prieš PIN2 perskaitykite, ką tvirtinate, ir sumą.
+  - Prašymas atėjo, nors nieko nepradėjote? Spauskite **Atšaukti**.
 explain:
   diagram: what-goes-where
   rows:
@@ -53,73 +61,41 @@ explain:
     - Ir raktą, ir parašą naudojate tik tada, kai patys ko nors norite.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
-  summary: the app Smart-ID
+  title: 'the app people log in to their bank with: Smart-ID'
+  summary: Smart-ID and its two codes
   short 1: Smart-ID and the names of its two codes, PIN1 and PIN2
-  short 4: PIN1 and PIN2
-  step 1 tip: 'Smart-ID: the names of the codes and how long each is'
-  step 3 tip: 'Smart-ID: what the bank may ask for, and where the app scans a QR code'
-  step 4 tip: 'Smart-ID: three codes to choose from, and a request after a QR code'
-  step 5 tip: 'Smart-ID: a code typed wrong three times, a request that ends by itself'
+  short 4: PIN2, the code that confirms a payment
+  step 3 tip: 'Smart-ID: three codes to choose from, a PIN locked after three wrong tries'
 steps:
-  - title: Du kodai – du darbai
+  - title: 'Pažiūrėkite: du prašymai'
     kind: read
     text: |
-      Programėlė telefone turi du kodus. Juos susigalvojote patys, kai ją įsidiegėte.
-
-      1. Pirmasis kodas – prisijungti.
-      2. Antrasis kodas – patvirtinti mokėjimą ar pasirašyti dokumentą.
-    image:
-      src: media/shared/services/two-codes.svg
-      alt: Du telefonai. Kairiajame – įėjimo ženklas su rodykle ir keturi apskritimai kodui, pažymėti 1. Dešiniajame – pasirašytas lapas, mokėjimo kortelė ir penki apskritimai, pažymėti 2.
-    tip: „Smart-ID“ programėlėje jie vadinasi PIN1 ir PIN2. PIN1 turi bent 4 skaitmenis, PIN2 – bent 5.
-  - title: 'Pasipraktikuokite: prašymas telefone'
-    kind: do
+      Prieš vesdami kodą, palyginkite: ar pradėjote patys, ar kodai sutampa?
+    compare:
+      - text: Paspaudėte „Prisijungti“. Banko puslapyje ir telefone – tas pats kodas 4827.
+        why: Pradėjote patys, kodai sutampa – vedate PIN1.
+        good: true
+      - text: Vakaras, žiūrite televizorių. Telefonas staiga parodo prašymą su kodu 7391.
+        why: Nieko nepradėjote – spauskite **Atšaukti**.
+        good: false
+  - title: PIN1 ar PIN2?
+    kind: read
     text: |
-      Išbandykite iš karto, prašymo kopijoje. Tikro kodo čia nereikia.
-
-      Toliau – tikras prisijungimas prie jūsų banko.
-  - title: Prisijungti pradėkite patys
-    kind: do
-    away: true
-    text: |
-      Dabar tikrai. Atsidarykite savo banko programėlę ar puslapį, kaip visada. Pasirinkite prisijungimą su programėle telefone (1). Puslapis parodo kontrolinį kodą (2).
-
-      Vietoj jo – kvadratinis QR kodas? Programėle telefone nuskaitykite jį.
-    image:
-      src: media/shared/services/login-choose.svg
-      alt: Du banko puslapiai. Kairiajame – trys prisijungimo būdai; vidurinis, su telefonu, apibrėžtas ir pažymėtas 1. Dešiniajame apibrėžtas kodas 4827, pažymėtas 2.
-    tip: Lietuvoje šis būdas vadinasi „Smart-ID“. Bankas gali paprašyti naudotojo vardo ar asmens kodo. QR kodą nuskaitykite pačia „Smart-ID“ programėle – mygtukas yra jos pradžios ekrane.
-  - title: Perskaitykite, ką rodo telefonas
+      PIN1 – įeinate. PIN2 – pasirašote mokėjimą ar dokumentą. Prieš PIN2 perskaitykite sumą.
+    example:
+      got:
+        from: Smart-ID
+        text: Jūsų bankas · Mokėjimas · **Už vandenį, 25 €**
+  - title: Prisijunkite prie savo banko
     kind: do
     away: true
     text: |
-      Telefone atsidaro programėlė su prašymu. Kodo dar neveskite. Pirmiausia perskaitykite:
-
-      1. Kas prašo. Tai jūsų bankas.
-      2. Kontrolinis kodas. Jis toks pat kaip banko puslapyje.
-    image:
-      src: media/shared/services/request-read.svg
-      alt: Kairėje – banko puslapis su kodu 4827. Dešinėje – telefonas. Jo viršuje apibrėžtas banko ženklas ir pavadinimas, pažymėti 1. Žemiau apibrėžtas toks pat kodas 4827, pažymėtas 2.
-    tip: „Smart-ID“ kartais parodo tris kodus – paspauskite tą, kurį matote banko puslapyje. Nuskaičius QR kodą, pakanka perskaityti paslaugos pavadinimą ir ko ji prašo.
-  - title: Įveskite pirmąjį kodą
-    kind: do
-    away: true
-    text: |
-      Viskas sutampa? Įveskite pirmąjį kodą (1). Banko puslapis atsidaro pats. Jūs prisijungėte.
+      Perskaitykite iki galo, tada darykite iš karto: atverkite banko programėlę ar puslapį, pasirinkite „Smart-ID“, palyginkite kodus ir įveskite PIN1 (1).
     image:
       src: media/shared/services/code-first.svg
       alt: Telefonas su kodo ekranu, jo apatinė dalis padidinta. Viršuje apibrėžti keturi apskritimai kodui, pažymėti 1. Apačioje kairėje apibrėžtas atšaukimo mygtukas, pažymėtas 2.
       marked: [Atšaukti]
-    tip: „Smart-ID“ kodą, tris kartus įvestą neteisingai, laikinai užblokuoja. Prašymas, kurio nei patvirtinote, nei atšaukėte, po kelių minučių dingsta pats.
-    warning: Prašymas atėjo, nors patys nieko nepradėjote? Kodo neveskite. Spauskite **Atšaukti** (2).
-  - title: Mokate? Tada – antrasis kodas
-    kind: read
-    text: |
-      Kai pervedate pinigus ar pasirašote dokumentą, telefonas paprašo antrojo kodo.
-
-      Pirmiausia perskaitykite, ką tvirtinate (1). Tai jūsų mokėjimas? Įveskite antrąjį kodą (2).
-    image:
-      src: media/shared/services/code-second.svg
-      alt: Telefonas su mokėjimo prašymu, jo viršutinė dalis padidinta. Apibrėžtos eilutės apie gavėją ir mokėjimą, pažymėtos 1. Žemiau apibrėžti penki apskritimai kodui, pažymėti 2.
+    tip: „Smart-ID“ kartais parodo tris kodus. Paspauskite tą, kurį matote banko puslapyje. Tris kartus neteisingai įvestas PIN laikinai užblokuojamas.
+    warning: Nieko nepradėjote, o telefonas prašo kodo? Spauskite **Atšaukti** (2).
 ---
-Šiai pamokai reikia programėlės, kuria telefone tvirtinate prisijungimą. Dar jos neturite? Įsidiegti padės jūsų bankas.
+Šiai pamokai reikia programėlės, kuria telefone patvirtinate prisijungimą. Dar jos neturite? Įsidiegti padės jūsų bankas.
