@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "ca406c38712f", practice: "5b61fd504e74"}
+translatedFrom: {lang: lt, source: "001d59da763d", practice: "46aa34c76926"}
 order: 0
 reviewed: 2026-12-20
 group: internet
@@ -51,7 +51,7 @@ steps:
     text: |
       The circles at the top are the lesson's steps. The yellow one is the step you are on. The green ones are done. Grey: a step you skipped.
 
-      Done with a step? Press **Continue**. That marks it done.
+      Done with a step? Press **Continue**: its circle turns green.
   - title: Make the picture bigger
     kind: do
     text: |

@@ -50,7 +50,7 @@ steps:
     text: |
       Viršuje esantys skrituliukai – tai pamokos žingsniai. Geltonas – žingsnis, kuriame esate. Žali – jau baigti. Pilkas – žingsnis, kurį praleidote.
 
-      Žingsnyje reikia ką nors padaryti? Padarę spauskite **Toliau** – skrituliukas taps žalias.
+      Žingsnį baigėte? Spauskite **Toliau** – skrituliukas taps žalias.
   - title: Padidinkite paveikslėlį
     kind: do
     text: |
