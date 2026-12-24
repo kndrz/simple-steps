@@ -56,6 +56,13 @@ forks should read **Changed** and **Removed** before pulling).
   editions of sites, numbers and dates, one spelling, where a slot goes in a sentence.
 
 ### Fixed
+- On a laptop the words to copy fold to three lines, as on a phone, and Back / Next never cut a
+  line of "3. There…" or the cookie line (lesson 11 at 1366×768).
+- A step written for computers only that shows your screenshot (`proof: true`) keeps the file key
+  plain, "Or choose a file", and drops the Ctrl and V line its text already says (new string
+  `player.proof.pickFile`; forks: translate it).
+- Lesson 25 says how to select with the mouse (click, hold, drag) and that Ctrl stays held while you
+  press C or V.
 - The English lesson 0 test named lt.wikipedia.org; a unit test now stops another site language's
   edition in the template.
 - A video that played still said "The video did not load": the note now shows only when no file
