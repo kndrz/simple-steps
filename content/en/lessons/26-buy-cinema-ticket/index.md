@@ -8,7 +8,7 @@
 id: 26-buy-cinema-ticket
 status: published
 countryChecked: [step 3 open]
-translatedFrom: {lang: lt, source: "110fb0edf4d9", practice: "b407ac2d51d9"}
+translatedFrom: {lang: lt, source: "0ef3ca0534d4", practice: "b407ac2d51d9"}
 order: 26
 group: life
 reviewed: 2026-12-23
@@ -48,7 +48,10 @@ steps:
     example:
       app: ChatGPT
       turns:
-        - me: '(a screenshot: films and their times) I want to buy a cinema ticket. What do I press next? Tell me one step at a time.'
+        - me: I want to buy a cinema ticket. What do I press next? Tell me one step at a time.
+          image:
+            src: media/shared/tickets/screenshot-films.svg
+            alt: 'A screenshot of a cinema website on a phone: a row of days, under it three films with posters and yellow times, the first with 15:00, 18:30 and 21:00.'
         - ai: |
             I see a list of films. Next to the film you want, press a time, for example **18:30**.
 
