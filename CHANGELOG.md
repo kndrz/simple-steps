@@ -17,6 +17,12 @@ forks should read **Changed** and **Removed** before pulling).
 - The lines after an Open key are numbered only after a numbered key (lesson 28's computer steps began a list at 3).
 - In a lesson for phones only, read on a computer, a step's **Copy** key stays plain and Next takes the amber: the
   words are copied on the phone. The come-back card reads „Palikite šią pamoką atvertą, tada grįžkite čia.“
+- **Clearer level names.** The third level was called "New to AI" (lt "DI naujokams") but also holds lessons with
+  no AI, such as browser extensions, so it is now **Confident steps** (lt "Drąsesni žingsniai"). The second level,
+  **Everyday** (lt "Kasdien", which read as an adverb), is now **Everyday basics** (lt "Kasdieniai reikalai"). The summaries follow.
+  The everyday word for each level loses its jargon: "amateur" and "full prompter" (lt „mėgėjas“, „užklausų meistras“)
+  become "Your phone or computer is familiar", "Confident online, new to AI" and "AI as an everyday helper". The ids are unchanged, so
+  forks only translate the new words.
 - **Lessons 36 and 37, plainer words** after a beginner's walk: lesson 36 moves to level Everyday (it has no
   AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
@@ -42,11 +48,25 @@ forks should read **Changed** and **Removed** before pulling).
   itself and stands under the words.
 
 ### Changed
+- **The English template names no other country's people, towns or dishes**: each language may list
+  such words in `meta.countryWords` (Lithuanian does: first names, towns, dishes, shops, banks,
+  national apps), and a unit test fails when an English lesson, page, email or UI string uses one
+  outside a comment, accents or not ("Jonas", "cepelinai", "Siauliai"). The letters check now takes
+  the alphabet (`meta.letters`) of each language the English lessons were translated from, instead
+  of a fixed Lithuanian list. The Lithuanian list also has greetings ("labas", "ačiū"), more names,
+  district towns, city districts and national services, and no entry that is an English word
+  without its accents ("plunge", "mantas", "maxima").
 - **The cookie window line under an Open key is one sentence** with the key's words in it:
   `open.cookies` now takes `{key}` ("A window about cookies? Press {key}."), so each language puts
   them where its word order needs. Forks: add `{key}` to your `open.cookies`.
 - The way back from another program on a computer no longer mixes Mac and Windows: "press the
   browser's icon at the bottom of the screen" (the taskbar and the Dock both sit there).
+- **Lessons 14, 15 and 21 after the first beginner walk-through.** 15: step 3 names the apps
+  without links (pressing one left the lesson half-way), step 8 says what to do when Copilot asks
+  for an account, steps 6 and 7 ask only what can be done there. 21: Edge's switch is turned off on
+  its own step 9 (it was found on 9 and turned off on 10), step 1 says a missing button is not the
+  learner's fault, the warnings say "never". 14: rule 2 no longer repeats rule 3. Plainer
+  Lithuanian in all three.
 - **"Stuck?" → "How do I take a screenshot?" is now a detour** to lesson 31 (`askAi.lesson` in
   `site.config.yaml`, was lesson 28) in the same tab: its last key says "Back to step 3" and lands
   on the very step the learner left; opened on its own, lesson 31 ends as usual. A detour taken
@@ -67,6 +87,13 @@ forks should read **Changed** and **Removed** before pulling).
   needs it); send it to ChatGPT with the question; then a screen of your own. A 3-question test. A `do`
   step may act on its own `example:` when it says `away: none` (docs/LESSONS.md). Forks: translate the
   lesson again.
+- **Lesson 38: is this online shop real?** (level Confident, topic Stay safe). What AI says about a made-up
+  shop's page (a huge discount, no address or phone, bank transfer only), the learner asks it the same, then
+  shows AI a screenshot of their own shop and looks for reviews on other sites. Four steps, five minutes.
+  Forks: step 1's tip names the body in your country that warns about fake shops (`country:`).
+- **Lesson 39: find your way with your phone** (level Everyday, topic Everyday life, Android and iPhone).
+  The maps app already on the phone: search a place you know, directions, how you travel, Start, the
+  first line. New wordless drawings in `public/media/shared/maps/` and `public/media/shared/shop/`.
 - Every page preloads the font files its own text needs, so on slow mobile data the text no
   longer jumps when the font arrives (build step, no change to the look).
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
@@ -803,6 +830,15 @@ forks should read **Changed** and **Removed** before pulling).
   `docs/review/duo-first-win-2026-12-20.webp`.
 
 ### Changed
+- **`npm run new-lesson` writes the new shape: See, Do, Your own, Test** (docs/LESSONS.md). Lesson
+  12's steps with a TODO in every line: an example chat, then the Do block (words to copy, the Open
+  key, what to do there) twice, and three questions to write; `--steps 4` or `5` adds actions
+  between Do and Your own. `--recipe` is gone: `recipe:` stays in the file, a label. `lessons:check`
+  has a new rule, `pattern` (hints): 3 to 5 steps, about 40 words and one case a step, 2 or 3
+  questions, no Try it but the `ask-ai` one, no `own:`, no `practiceFirst`. Gone: the hints "at
+  least 3 do steps" and "practise a step in another app first on a look-alike screen". Forks: add
+  `"patternStrict": "false"` to `meta` in each `locales/<lang>.json` (`"true"` makes the hints
+  errors).
 - **The come-back card is slim**: one line, "Keep this lesson open, then come back here.", and its
   two small keys side by side under it (about 140px on a 360px phone instead of the whole first
   screen, so the step's first order stays in sight). It no longer asks "Doing it on this phone or
@@ -1246,6 +1282,7 @@ forks should read **Changed** and **Removed** before pulling).
 ### Fixed
 - The question before a printed card's progress is added ("Add the progress from this card? Nothing
   is deleted.") is blue, not the red that means careful.
+- A compare list with a long web address no longer scrolls sideways when the text is twice as big.
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag

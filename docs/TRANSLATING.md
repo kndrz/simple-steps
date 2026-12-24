@@ -83,6 +83,7 @@ A word your language really shares with the English list ("sms") goes in `sameWo
 | `sameWords` | words of the lists above your language shares with English on purpose; may be empty | sms | sms |
 | `textBudget` | how many letters a step may show in sight (its text and warning; the tip is folded), a whole number as text; `new-locale` copies the template's | 220 | 240 |
 | `textBudgetStrict` | `"true"`: a step over `textBudget` is an error; `"false"`: a hint; `new-locale` sets `"false"` until you have set your own `textBudget` | true | true |
+| `patternStrict` | `"true"`: a lesson off [See, Do, Your own, Test](LESSONS.md#see-do-your-own-test) is an error (rule `pattern`); `"false"`: hints; `new-locale` copies the template's | false | false |
 
 The lists are comma-separated, in small letters. A word ending in `*` is a stem (`skirtuk*`:
 skirtukas, skirtuke, skirtukų), so one entry covers every ending your language adds; a word in
@@ -99,7 +100,7 @@ steps' text and warning letters and take the middle one ([LESSONS.md](LESSONS.md
 translate; once your published steps fit your own number, set it to `"true"` (English and
 Lithuanian did on 2026-12-19, after the second clarity round trimmed every step).
 
-**Seven more lists are optional.** `new-locale` leaves all but `cookieWindows` empty too, and an
+**Eight more lists are optional.** `new-locale` leaves all but `cookieWindows` empty too, and an
 empty list keeps its rule silent, so fill them when your lessons are written. It copies
 `cookieWindows`: the copied lessons name those keys until you translate them; then write the keys
 as the windows say them in your language (rule `first-visit` names any it misses):
@@ -114,6 +115,7 @@ as the windows say them in your language (rule `first-visit` names any it misses
 | `phoneWords` | what names a phone, so a paragraph that gives a phone's own route reads as one (rule `mark-on`, `unmarked: device`; computer words and the device names count too) | phone, phones … | telefon\* |
 | `skipWords` | what sends the learner past a step, so a folded tip cannot hide that way on (not checked since the 2026-12-23 pattern) | skip this step, go to the next step, go to step … | praleiskite, eikite prie kito žingsnio, eikite į … |
 | `lackWords` | what a task may need that many computers do not have, so the task says in sight what to do without it (not checked since the 2026-12-23 pattern) | microphone | mikrofon\* |
+| `countryWords` | words that place a text in your country: common first names, towns, dishes, shops, banks, national apps, a surname ending after a leading `*`. No lesson rule reads it: a unit test fails when the English template (content/en, locales/en.json) uses one outside a comment, so an English lesson translated from yours keeps none of them. Leave out a word whose letters without accents spell an English word (bitė = bite). | (stays empty: the template names no country) | jonas, cepelin\*, vilni\*, \*auskas … |
 
 Rule `touch` (an error in a published lesson): a step to do in a lesson for computers too that
 says something only a phone does ("hold a finger on the text") says in its text or warning (in

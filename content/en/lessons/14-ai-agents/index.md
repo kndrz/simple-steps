@@ -13,7 +13,7 @@
 # them; a station, a hotel and a drill may become other everyday things.
 id: 14-ai-agents
 status: published
-translatedFrom: {lang: lt, source: "5ecbc4ee2570", practice: "5451f33ab899"}
+translatedFrom: {lang: lt, source: "9f68459c4ca5", practice: "074ce4f5ef2b"}
 order: 14
 group: ai
 title: 'AI agents: AI that does tasks for you'
@@ -107,14 +107,13 @@ steps:
     image:
       src: media/shared/ai-basics/agent-stop.svg
       alt: An AI app where the agent works through a list of steps. An eye watches it. At the bottom right, the round button with a square is circled.
-  - title: 'Rule 2: you pay, you log in, you send'
+  - title: 'Rule 2: only you pay and log in'
     kind: read
     text: |
-      Three things stay in your hands:
+      These always stay in your hands:
 
       1. Type your card number and make the payment yourself.
       2. Type passwords and codes yourself.
-      3. Read every message or order before it goes out.
     image:
       src: media/shared/ai-basics/agent-you-type.svg
       alt: 'Two pictures of a page that asks for a password and a bank card. Left, with a red cross: the agent''s pointer types. Right, with a green tick: a person types.'
@@ -122,7 +121,7 @@ steps:
   - title: 'Rule 3: read before you allow'
     kind: read
     text: |
-      A careful agent asks before it does something that matters, for example: “Shall I send this form?”
+      A careful agent asks before it does something that matters, like sending a message or placing an order. For example: “Shall I send this form?”
 
       Read the whole question (1). Only then answer yes or no (2).
 

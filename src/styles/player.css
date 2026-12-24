@@ -1372,6 +1372,8 @@ main:has(> .player) {
   margin: 0 0 var(--s-1);
   color: var(--ink-soft);
   font-weight: 600;
+  /* A sender that is one web address (shop.example) breaks inside the card, text twice as big at 320px. */
+  overflow-wrap: anywhere;
 }
 /* A received message copies whole on a long press (lesson 25 copies it by hand). */
 .example-got > p:not(.example-from) {
@@ -1468,6 +1470,9 @@ main:has(> .player) {
   line-height: 1.4;
 }
 .compare-item {
+  /* A long web address must not widen the list past the screen (text twice as big at 320px). */
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: var(--s-3);
   border: 2px solid var(--line);
   border-radius: var(--r-2);

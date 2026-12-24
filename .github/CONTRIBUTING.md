@@ -24,8 +24,9 @@ Lessons and translations are written for an adult beginner of any age: nothing a
 A lesson is done when it passes the four layers of [docs/LESSONS.md](../docs/LESSONS.md#the-four-layers).
 In the pull request:
 
-- [ ] Every step has its `kind:` (do, read or spot) and the lesson its `recipe:`;
-  `npm run lessons:check -- --lesson <id>` has no errors (hints answered or explained).
+- [ ] The lesson follows [See, Do, Your own, Test](../docs/LESSONS.md#see-do-your-own-test) and every
+  step has its `kind:` (do, read or spot); `npm run lessons:check -- --lesson <id>` has no errors
+  (a new lesson: no `pattern` hint; other hints answered or explained).
 - [ ] The lesson sheet is attached: `npm run lesson:sheet -- <id> --lang <code> --build` writes
   `.cache/lesson-sheets/<code>-<id>.png`. On it: a tick only on `do` steps, the picture or the
   Try it screen above the red line on every step.
