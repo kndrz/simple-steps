@@ -10,7 +10,9 @@
 #   „Įjungti prieigos kodą“ (https://support.apple.com/lt-lt/guide/iphone/iph14a867ae/ios; angliškai – Face ID &
 #   Passcode, Turn Passcode On). Tas pats puslapis: pamiršus kodą telefoną tenka ištrinti per kompiuterį, todėl
 #   pamoka pataria kodą užsirašyti ir laikyti namuose.
-# - Kad kodas įvedamas du kartus, šaltiniai nesako: pamoka sako „pakartokite, kai paprašys“.
+# - Kodas įvedamas du kartus; „Pixel“ po kiekvieno karto prašo mygtuko apačioje (Toliau, Patvirtinti), tada klausia
+#   apie pranešimus užrakinimo ekrane. Gamintojų mygtukų vardai skiriasi, todėl tekstas sako „mygtuką apačioje“.
+#   „iPhone“ po kodo dažnai paprašo „Apple“ paskyros slaptažodžio.
 # Paveikslėliai – piešiniai be žodžių, bendri visoms kalboms (media/shared/lock/).
 id: 49-screen-lock
 status: published
@@ -26,7 +28,7 @@ teaches: [screen-lock]
 platforms: [android, iphone]
 short:
   - „Android“ telefone atidarykite **Nustatymai**, paieškoje parašykite „ekrano užraktas“ ir pasirinkite **PIN kodas**.
-  - „iPhone“ atidarykite **Nustatymai**, **Face ID ir prieigos kodas**, tada **Įjungti prieigos kodą**.
+  - „iPhone“ telefone atidarykite **Nustatymai**, **Face ID ir prieigos kodas**, tada **Įjungti prieigos kodą**.
   - Įrašykite 6 skaitmenis, kuriuos atsiminsite, ir pakartokite, kai paprašys.
   - Kodą užsirašykite ir laikykite namuose, ne prie telefono.
 steps:
@@ -59,7 +61,7 @@ steps:
     only: [android]
     away: true
     sensitive: true
-    text: Paspauskite **PIN kodas** (1). Įrašykite 6 skaitmenis (2) ir pakartokite, kai paprašys.
+    text: Paspauskite **PIN kodas** (1). Įrašykite 6 skaitmenis (2) ir paspauskite mygtuką apačioje. Pakartokite ir vėl paspauskite mygtuką apačioje. Paklaus apie pranešimus? Pasirinkite bet kurį.
     image:
       src: media/shared/lock/lock-pin-android.svg
       alt: 'Du telefonai. 1 – užrakto būdų sąraše apibrėžta eilutė su skaičiais 123. 2 – kitame ekrane apibrėžti šeši taškai virš skaičių mygtukų.'
@@ -82,7 +84,7 @@ steps:
     only: [iphone]
     away: true
     sensitive: true
-    text: Įrašykite 6 skaitmenis (1) ir pakartokite, kai paprašys.
+    text: Įrašykite 6 skaitmenis (1) ir pakartokite, kai paprašys. Paprašė „Apple“ paskyros slaptažodžio? Įrašykite jį – tai įprasta.
     image:
       src: media/shared/lock/lock-pin-iphone.svg
       alt: '„iPhone“ ekranas su apvaliais skaičių mygtukais. 1 – apibrėžti šeši apskritimai virš jų, du jau užpildyti.'

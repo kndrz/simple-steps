@@ -7,13 +7,13 @@ check:
       src: media/shared/lock/lock-pin-iphone.svg
       alt: 'Telefono ekranas su skaičių mygtukais ir šešiais apskritimais kodui virš jų.'
     answers:
-      - text: '123456'
-        why: Jį bandys pirmiausia. Rinkitės skaičius, kurių kitas neatspės.
-      - text: Šeši skaitmenys, kuriuos atsimenate tik jūs.
+      - text: '258025 – stulpelis per klaviatūros vidurį.'
+        why: Tokius raštus bandys tarp pirmųjų. Rinkitės skaičius, kurių kitas neatspės.
+      - text: Jūsų buto numeris ir gimimo diena.
+        why: Kaimynai ir draugai juos žino. Rinkitės skaičius, kurie nesusiję su jumis viešai.
+      - text: Skaičiai iš seno dalyko, kurio niekas nežino, pavyzdžiui, pirmojo dviračio kainos.
         right: true
         why: Taip. Lengva jums, sunku kitiems.
-      - text: Jūsų gimimo metai.
-        why: Juos sužinoti lengva. Rinkitės skaičius, kurie nesusiję su jumis viešai.
   - question: Kur geriausia laikyti užrašytą kodą?
     answers:
       - text: Ant lapelio telefono dėkle.
