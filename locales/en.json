@@ -195,7 +195,7 @@
     "newTab": "(opens in a new tab)",
     "button": "Open {address}",
     "opens": "It opens in a new tab.",
-    "cookies": "A window about cookies? Press",
+    "cookies": "A window about cookies? Press {key}.",
     "named": "Open {name}"
   },
   "wayBack": {
@@ -228,7 +228,7 @@
       "android": "go to the home screen and press the browser.",
       "iphone": "go to the Home Screen and press Safari.",
       "iphoneOther": "go to the Home Screen and press the browser.",
-      "computer": "press the browser in the bar at the bottom of the screen (on a Mac, in the Dock)."
+      "computer": "press the browser's icon at the bottom of the screen."
     },
     "icon": {
       "android": "the square with a number",
@@ -275,7 +275,7 @@
       "computer": {
         "1": "Press this lesson's tab at the top of the window (1).",
         "2": "To the site: press its tab, next to the lesson's (2).",
-        "3": "In another program? Press the browser in the bar at the bottom of the screen (on a Mac, in the Dock)."
+        "3": "In another program? Press the browser's icon at the bottom of the screen."
       }
     }
   },

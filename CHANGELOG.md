@@ -19,6 +19,11 @@ forks should read **Changed** and **Removed** before pulling).
   itself and stands under the words.
 
 ### Changed
+- **The cookie window line under an Open key is one sentence** with the key's words in it:
+  `open.cookies` now takes `{key}` ("A window about cookies? Press {key}."), so each language puts
+  them where its word order needs. Forks: add `{key}` to your `open.cookies`.
+- The way back from another program on a computer no longer mixes Mac and Windows: "press the
+  browser's icon at the bottom of the screen" (the taskbar and the Dock both sit there).
 - **"Stuck?" → "How do I take a screenshot?" is now a detour** to lesson 31 (`askAi.lesson` in
   `site.config.yaml`, was lesson 28) in the same tab: its last key says "Back to step 3" and lands
   on the very step the learner left; opened on its own, lesson 31 ends as usual. A detour taken
