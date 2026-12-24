@@ -56,7 +56,7 @@ steps:
     away: none
     prompt: Atvažiuosim penktadeni apie šešias.
     field: Įklijuokite ir pataisykite čia
-    text: Nukopijuokite sakinį ir įklijuokite žemiau. Bakstelėkite už žodžio „penktadeni“ (1), ištrinkite jį rodykle su kryželiu (2) ir parašykite teisingai.
+    text: Įklijuokite sakinį žemiau. Bakstelėkite už „penktadeni“ (1), ištrinkite rodykle su kryželiu (2), parašykite teisingai.
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'Užrašas ir klaviatūra telefone. 1 – mirksintis brūkšnelis iškart už pabraukto žodžio. 2 – apibrėžta rodyklė su kryželiu.'

@@ -54,7 +54,7 @@ steps:
     away: none
     prompt: We'll come on Fridya at about six.
     field: Paste and fix it here
-    text: Copy the sentence and paste it below. Tap right after “Fridya” (1), delete it with the arrow with a cross (2) and type it correctly.
+    text: Paste the sentence below. Tap right after “Fridya” (1), delete it with the arrow with a cross (2), type it correctly.
     image:
       src: media/shared/basics/note-fix.svg
       alt: 'A note and the keyboard on a phone. 1: the blinking line right after an underlined word. 2: the arrow with a cross, circled.'
