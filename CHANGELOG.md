@@ -7,6 +7,12 @@ forks should read **Changed** and **Removed** before pulling).
 
 ## [Unreleased]
 
+### Changed
+- **Lessons 36 and 37, plainer words** after a beginner's walk: lesson 36 moves to level Everyday (it has no
+  AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
+  "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
+  in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
+
 ### Removed
 - The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).
   Rules `first-visit` and the Open key's name in the text: the Open key names the cookie window
