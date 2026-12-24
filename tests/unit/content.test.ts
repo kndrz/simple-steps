@@ -314,6 +314,7 @@ describe('fork rules', () => {
     expect(countryWordsIn('A shop in Siauliai and one in Šiaulių street.', words)).toEqual(['šiauli*']);
     expect(countryWordsIn('From Petras Kazlauskas.', words)).toEqual(['*auskas']);
     expect(countryWordsIn('Open the Smart-ID app.', words)).toEqual(['smart-id']);
+    expect(countryWordsIn('A walk on the Kuršių\nnerija.', ['kuršių nerij*'])).toEqual(['kuršių nerij*']);
     // Whole words: a word that only holds the letters is not it.
     expect(countryWordsIn('Jonason, smart-identity, Kazlauskasai', words)).toEqual([]);
   });
