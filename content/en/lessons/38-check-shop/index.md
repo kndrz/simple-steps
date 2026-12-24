@@ -11,7 +11,7 @@
 # No real shop is named as good or bad. The drawing is shared and wordless (media/shared/shop/search-reviews.svg); steps 1 and 2 use a made-up shop.example.
 id: 38-check-shop
 status: published
-translatedFrom: {lang: lt, source: "d19d5a6176af", practice: "11760beb124b"}
+translatedFrom: {lang: lt, source: "07ddaa320bf4", practice: "8dbe5089ebb0"}
 countryChecked: [step 1 tip]
 order: 245
 group: safe
@@ -28,7 +28,7 @@ platforms: [android, iphone, windows, mac, chromebook]
 short:
   - Before you buy from a new shop, check it in two minutes.
   - At the bottom of the page there should be an address, a phone number and how to return an item.
-  - Search for the shop's name with the word “reviews”. Read other sites, not the shop's own.
+  - Search for the shop's name with the word “reviews”. Read the reviews on other sites, not on the shop's own page.
   - Not sure? Press **Open chatgpt.com** below and show AI a screenshot of the shop.
   - A huge discount, no contacts, bank transfer only? Buy somewhere else.
 open: https://chatgpt.com
@@ -38,14 +38,16 @@ country:
 steps:
   - title: See how AI checks a shop
     kind: read
-    text: 'An example: AI may answer something like this about a made-up shop''s page.'
+    text: 'An example: AI is shown the text of a made-up shop''s page. It may answer like this.'
     example:
       app: ChatGPT
       got:
         from: shop.example
         text: 'Everything −80%! Contact: only a message box. Payment: bank transfer only.'
       turns:
-        - me: I want to buy from this shop. Is it real?
+        - me: |
+            I want to buy from this shop. Is it real?
+            “Everything −80%! Contact: only a message box. Payment: bank transfer only.”
         - ai: |
             **This looks very much like a fake shop.**
 
@@ -87,7 +89,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Open the shop you want to check and take a screenshot of its page.
+      Check the shop's address at the bottom. Take a screenshot, come back.
 
       The screenshot is the newest picture. Once it's added, hold your finger in the box, paste the question and press the arrow.
     only: [android]
@@ -103,7 +105,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Open the shop you want to check and take a screenshot of its page.
+      Check the shop's address at the bottom. Take a screenshot, come back.
 
       The screenshot is the newest picture. Once it's added, hold your finger in the box, paste the question and press the arrow.
     only: [iphone]
@@ -119,7 +121,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Open the shop you want to check and take a screenshot of its page.
+      Open the shop in a new tab. An address and a phone number at the bottom? Take a screenshot and come back.
     only: [windows, mac, chromebook]
     there: There, click the box, Ctrl and V, type **Is this shop real?** (1), then the arrow (2).
     image:
@@ -131,7 +133,7 @@ steps:
     kind: do
     open: https://www.google.com
     text: |
-      Search for the shop's name and the word “reviews” (1). Read other sites (2).
+      Search for the shop's name and the word “reviews” (1). Read the reviews on other sites (2), not on the shop's own page.
     image:
       src: media/shared/shop/search-reviews.svg
       alt: 'A search on a phone, google.com at the top. 1: the search box with two words. 2: the stars of the first result.'
