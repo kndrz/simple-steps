@@ -9,12 +9,13 @@
 #   the Open key names it, meta.cookieWindows).
 # - Read live 2026-12-24 (a phone-sized browser, 360 x 640, lt-LT, signed out, from the EU): the sign-in key
 #   at the top right (step 2), the box with the plus, the microphone and the send key. A question works
-#   signed out from this address: step 1's example is Gemini's real answer that day to the Lithuanian
-#   question, shortened and translated. After the answer the page offers to sign in again.
-# - Planting time (step 1, test question 2), vle.lt: garlic is planted in spring (second half of April) and
-#   in autumn (early October): https://www.vle.lt/straipsnis/cesnakai/ (via a search, 2026-12-24). Gemini
-#   said mid to late October and end of March to mid April: close, not the same, so the test teaches to
-#   check a date that matters. Translating: a fork may ask about its own country and season.
+#   signed out from this address. After the answer the page offers to sign in again.
+# - Step 1's example: Gemini's real answer the same day (en-GB, signed out, phone size) to this English
+#   question, which names no country: shortened to the start of its first line and its two planting
+#   times (its sources, harvest times and tips left out). The lt lesson asks about its own country, and its dates are
+#   checked there. Test question 2 holds either way: October and March both come up.
+# - Translating: ask the question once in your language, signed out, and show that answer shortened; a
+#   fork may ask about its own country and season.
 # - Pictures: the real page of gemini.google.com before signing in, made by capture/17-gemini.ts in each
 #   language. Step 3's picture still shows the capture's older example question (potatoes, eggs and an
 #   onion) typed in the box: the ring is on the send key.
@@ -52,12 +53,12 @@ steps:
     example:
       app: Gemini
       turns:
-        - me: When should I plant garlic in Lithuania?
+        - me: When should I plant garlic?
         - ai: |
-            The time to plant garlic in Lithuania depends on which kind you choose to grow:
+            Garlic can be planted in either autumn or spring, depending on your climate.
 
-            - **Winter garlic** (planted in autumn): October, mostly from mid to late October. Plant it about 4–6 weeks before the lasting frosts.
-            - **Spring garlic** (planted in spring): usually from the end of March to mid April.
+            - **Autumn planting:** mid-October to mid-November, roughly 3 to 4 weeks before the ground freezes solid.
+            - **Spring planting:** early spring, as soon as the soil can be worked, usually late February to March or April.
   - title: Sign in to Gemini
     kind: do
     open: {url: https://gemini.google.com, name: Gemini}
@@ -76,7 +77,7 @@ steps:
     text: |
       Check an important date elsewhere too.
     there: There, hold your finger on the box, press **Paste**, then the arrow.
-    prompt: When should I plant garlic in Lithuania?
+    prompt: When should I plant garlic?
     image:
       src: third-party/en/17-gemini/3.webp
       alt: The Gemini page with a question typed in the field at the bottom. An arrow points at the round button with an arrow at the right end of the field, which is circled.
