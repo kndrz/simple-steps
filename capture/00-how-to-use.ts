@@ -79,9 +79,9 @@ export default async function capture(cap: Capture) {
     .locator('[data-start]')
     .filter({ hasText: cap.t('home.continue') })
     .waitFor();
-  // A close ring (pad 4), so it stays clear of the line under the key (owner, 2026-12-24: the
+  // A close ring (pad 2), so it stays clear of the line under the key (owner, 2026-12-24: the
   // ring touched it).
-  await cap.shot(page, '7', [{ target: page.locator('[data-start]'), arrow: 'right', pad: 4 }], {
+  await cap.shot(page, '7', [{ target: page.locator('[data-start]'), arrow: 'right', pad: 2 }], {
     scroll: { to: page.locator('[data-start-hint]'), block: 'end' },
   });
 

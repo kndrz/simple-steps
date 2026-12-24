@@ -19,11 +19,12 @@ forks should read **Changed** and **Removed** before pulling).
 - "Delete my progress on this device" also shows the come-back card again, so the device starts as
   new. The printed progress card says what it is for (forks: new `card.purpose` in `locales/`).
 - The help, explanation and "Show me how" sheets on a wider screen stand in the middle with room
-  above and below. Home's line under the giant key has a little more room.
+  above and below.
 
 ### Fixed
 - A video that played still said "The video did not load": the note now shows only when no file
   plays, after the other format was tried; Play and "Show me again" try once more after a failure.
+  The MP4 is offered first (every browser plays it).
 
 ### Removed
 - The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).

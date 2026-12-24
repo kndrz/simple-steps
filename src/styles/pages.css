@@ -76,7 +76,7 @@
   line-height: 1;
 }
 .home-start {
-  margin: var(--s-5) 0 var(--s-3);
+  margin: var(--s-5) 0 var(--s-2);
 }
 .home-start + .hint {
   margin: 0;
@@ -205,7 +205,7 @@
     line-height: 1.12;
   }
   .home-start {
-    margin: var(--s-4) 0 var(--s-3);
+    margin: var(--s-4) 0 var(--s-2);
   }
   [data-home-hero] .lead {
     order: 1;

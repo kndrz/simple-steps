@@ -47,7 +47,7 @@ export function initVideos() {
     });
 
     // The note "The video did not load" only when no file plays: a format the browser cannot read,
-    // or a file that breaks off, first hands over to the other format (webm, then mp4).
+    // or a file that breaks off, first hands over to the other format (mp4, then webm).
     const files = [...video.querySelectorAll('source')].map((s) => s.src);
     const broken = new Set<string>();
     const giveUp = () => {
