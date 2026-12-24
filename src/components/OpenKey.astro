@@ -75,6 +75,5 @@ const named = order && open.name ? t('open.named', { name: open.name }) : undefi
   </a>
   {cookieKey && <p class="open-cookies">{cookieBefore}<strong>{cookieKey}</strong>{cookieAfter}</p>}
   {then && <p class="open-then"><span class="open-n">3.</span> <Fragment set:html={renderInline(then, lang, 'then')} /></p>}
-  {then && <span class="open-n open-n-back">4.</span>}
-  <WayBack kind="tab" lang={lang} family={family} usual={usual} lead={first ? undefined : t('open.opens')} id="open-back" class="open-back" />
+  <WayBack kind="tab" lang={lang} family={family} usual={usual} lead={first ? undefined : t('open.opens')} n={then ? 4 : undefined} id="open-back" class="open-back" />
 </div>

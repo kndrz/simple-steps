@@ -50,10 +50,12 @@ interface Props {
   lead?: string;
   /** For `site`: the short line under the title, which names the tab (and on a phone the key to it, wayBack.site.go). */
   short?: boolean;
+  /** Its number in the Do block under the Open key ("4."), in the line itself: the two move as one (src/scripts/fit.ts). */
+  n?: number;
   id?: string;
   class?: string;
 }
-const { kind, lang, site = '', labelLang, family, usual, reopen, lead, short = false, id, class: className } = Astro.props;
+const { kind, lang, site = '', labelLang, family, usual, reopen, lead, short = false, n, id, class: className } = Astro.props;
 const t = makeT(lang);
 /** The words of a way, when it has its own for this kind of line (a browser's may not: the device's stand; the short line has a phone's only). */
 const own = (f: 'any' | BackWay) => {
@@ -82,6 +84,7 @@ const words = (f: 'any' | BackWay) => {
   data-family={family}
   data-short={short ? '' : undefined}
 >
+  {n !== undefined && <><span class="open-n">{n}.</span>{' '}</>}
   {lead && <span class="way-back-lead">{lead} </span>}
   <strong>{t(`wayBack.${kind}.${short ? 'short' : 'label'}`, { site })}</strong>{' '}
   {

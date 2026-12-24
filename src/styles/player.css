@@ -1604,10 +1604,6 @@ main:has(> .player) {
   font-weight: 750;
   white-space: nowrap;
 }
-.open-n-back {
-  float: inline-start;
-  margin: var(--s-1) 0.3em 0 0;
-}
 .help-step {
   margin: 0 0 var(--s-5);
 }

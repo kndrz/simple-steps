@@ -267,40 +267,46 @@ test("an outside link in a lesson's text opens in a new tab, says so, and the le
   expect(page.url()).toBe(lesson);
 });
 
-test('on a laptop the words to copy fold to three lines, and Back / Next never cut a line of line 3 or the cookie line', async ({
+test('on a laptop the words to copy fold to three lines, and Back / Next never cut a line of lines 3 and 4 or the cookie line', async ({
   page,
 }, info) => {
-  test.skip(info.project.name !== 'phone', 'one run is enough: the size is set here');
+  // As a laptop: its own words in the way back (line 4), which a phone's are not.
+  test.skip(info.project.name !== 'desktop', 'a laptop');
   const steps = openSteps().filter((s) => readFileSync(`dist/${s.path}index.html`, 'utf8').includes('class="open-then"'));
   test.skip(!steps.length, 'no step has line 3');
-  test.setTimeout(60_000 + steps.length * 3_000);
-  await page.setViewportSize({ width: 1366, height: 768 });
+  test.setTimeout(60_000 + steps.length * 6_000);
   const cut: string[] = [];
-  for (const s of steps) {
-    await page.goto(s.path);
-    await page.evaluate(() => document.fonts.ready);
-    // Fitted: no layout change for a moment (src/scripts/fit.ts runs again once the fonts are in).
-    await page.waitForTimeout(150);
-    const found = await page.evaluate(() => {
-      const edge = document.querySelector('.player-nav')?.getBoundingClientRect().top ?? innerHeight;
-      const words = document.querySelector<HTMLElement>('.player-say [data-prompt-text], .player-body [data-prompt-text]');
-      const lineHeight = words ? Number.parseFloat(getComputedStyle(words).lineHeight) : 0;
-      const folded = !words || words.clientHeight <= lineHeight * 3 + 1;
-      const lines: string[] = [];
-      for (const block of document.querySelectorAll('.open-then, .open-cookies')) {
-        const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
-        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-          if (!node.textContent?.trim()) continue;
-          const range = document.createRange();
-          range.selectNodeContents(node);
-          for (const r of range.getClientRects())
-            if (r.height > 0 && r.top < edge - 0.5 && r.bottom > edge + 0.5) lines.push(node.textContent.trim().slice(0, 30));
+  for (const [width, height] of [
+    [1366, 768],
+    [1280, 800],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    for (const s of steps) {
+      await page.goto(s.path);
+      await page.evaluate(() => document.fonts.ready);
+      // Fitted: no layout change for a moment (src/scripts/fit.ts runs again once the fonts are in).
+      await page.waitForTimeout(150);
+      const found = await page.evaluate(() => {
+        const edge = document.querySelector('.player-nav')?.getBoundingClientRect().top ?? innerHeight;
+        const words = document.querySelector<HTMLElement>('.player-say [data-prompt-text], .player-body [data-prompt-text]');
+        const lineHeight = words ? Number.parseFloat(getComputedStyle(words).lineHeight) : 0;
+        const folded = !words || words.clientHeight <= lineHeight * 3 + 1;
+        const lines: string[] = [];
+        for (const block of document.querySelectorAll('.open-site > :is(.open-then, .open-cookies, .open-back)')) {
+          const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            if (!node.textContent?.trim()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const r of range.getClientRects())
+              if (r.height > 0 && r.top < edge - 0.5 && r.bottom > edge + 0.5) lines.push(node.textContent.trim().slice(0, 30));
+          }
         }
-      }
-      return { folded, lines };
-    });
-    if (!found.folded) cut.push(`${s.path}: the words to copy show more than three lines`);
-    for (const line of found.lines) cut.push(`${s.path}: "${line}…" cut by Back / Next`);
+        return { folded, lines };
+      });
+      if (!found.folded) cut.push(`${s.path} ${width}x${height}: the words to copy show more than three lines`);
+      for (const line of found.lines) cut.push(`${s.path} ${width}x${height}: "${line}…" cut by Back / Next`);
+    }
   }
   expect(cut).toEqual([]);
 });
