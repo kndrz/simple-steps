@@ -20,6 +20,8 @@ forks should read **Changed** and **Removed** before pulling).
   your `askAi.lesson` to the lesson that teaches the screenshot.
 
 ### Added
+- Phones get an 800 px copy of each big step picture (made at build time, `public/` unchanged):
+  lesson 0's pictures drop from about 70 KB to about 30 KB each on a phone, and look the same.
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
   backup works, find it (Google Photos or iCloud), switch it on, see that it worked; one calm line that a
   photo deleted on the phone also goes from the backup. **Lesson 37: connect to Wi-Fi** (level Everyday,
@@ -1190,6 +1192,7 @@ forks should read **Changed** and **Removed** before pulling).
   `start.lesson` and `start.where`.
 
 ### Fixed
+- The screenshot in a worked example no longer loads late and pushes the words below it down.
 - **Lessons 27 to 29: small fixes after review.** Lesson 27's Try it is the same for Android and
   iPhone (the line about the screen, then the line about the size of the words; each answer names
   the other phone's word), with line names checked in both systems, and the iPhone tip says to drag

@@ -7,6 +7,7 @@ import { loadConfig } from './src/lib/config';
 import { publicBuildProblem } from './src/lib/context';
 import { isLocaleCode } from './src/lib/locale-code';
 import { unlinkedMedia } from './scripts/lib/scan.mjs';
+import { makeSmallCopies } from './scripts/lib/small-pictures.mjs';
 
 // Everything deployment-specific comes from site.config.yaml (or $SITE_CONFIG).
 const site = loadConfig();
@@ -51,6 +52,21 @@ const dropDisabledLocaleMedia: AstroIntegration = {
   },
 };
 
+/**
+ * Phones get an 800 px copy of each big step picture instead of the 1200 px file (Figure.astro
+ * names it in `srcset`; scripts/lib/small-pictures.mjs writes it). public/ stays as it is.
+ */
+const smallPictures: AstroIntegration = {
+  name: 'small-pictures',
+  hooks: {
+    'astro:build:done': async ({ dir, logger }) => {
+      const { made, resized } = await makeSmallCopies(fileURLToPath(dir), site.basePath);
+      if (made && !resized) logger.warn(`sharp is not installed: ${made} phone copies are full size`);
+      else if (made) logger.info(`${made} smaller picture copies for phones`);
+    },
+  },
+};
+
 /** Remove the folders left empty under `path` (not `path` itself). */
 function removeEmptyDirs(path: string): void {
   if (!existsSync(path)) return;
@@ -72,7 +88,7 @@ function localeDirs(path: string): string[] {
 }
 
 export default defineConfig({
-  integrations: [noFakeOperator, dropDisabledLocaleMedia],
+  integrations: [noFakeOperator, dropDisabledLocaleMedia, smallPictures],
   site: site.url,
   base: site.basePath,
   output: 'static',
