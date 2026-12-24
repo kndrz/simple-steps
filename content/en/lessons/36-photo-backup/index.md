@@ -18,7 +18,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/backup/).
 id: 36-photo-backup
 status: published
-translatedFrom: {lang: lt, source: "e62814fcf7bd", practice: "fc375c5d4d2c"}
+translatedFrom: {lang: lt, source: "cbade66d493d", practice: "fc375c5d4d2c"}
 order: 255
 group: device
 reviewed: 2026-12-24
@@ -79,7 +79,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Switch on **Sync this iPhone**. On an iPad it says “Sync this iPad”. Already on? The copies are being made.
+    text: Switch on **Sync this iPhone**. On an iPad it says iPad instead of iPhone. Already on? The copies are being made.
     image:
       src: media/shared/backup/iphone-switch.svg
       alt: The iPhone's photo settings. The switch on the first line is circled, still off. On the right, the same line enlarged.
@@ -89,7 +89,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: 'Go back to the main screen with your photos: press the back arrow. Press your profile picture or letter at the top right (1). Next to the cloud (2), it says done, or how many are left? Either way it worked: the backup is on.'
+    text: Go back to the main screen with the back arrow. Press your profile picture or letter (1). Next to the cloud (2), it says done, or how many are left? The backup works.
     image:
       src: media/shared/backup/android-done.svg
       alt: 'Two phones with Google Photos. 1: the profile picture at the top right, circled. 2: in the window that opens, the line with a cloud and a tick, circled.'
