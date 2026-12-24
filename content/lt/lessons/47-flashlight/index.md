@@ -51,6 +51,6 @@ steps:
     image:
       src: media/shared/basics/torch-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – apibrėžtas viršutinis dešinysis ekrano kampas ir rodyklė žemyn. 2 – skydelyje apibrėžtas apvalus mygtukas su žibintuvėlio ženklu.'
-    tip: „iPhone“ su apvaliu mygtuku apačioje? Braukite ne žemyn, o aukštyn nuo ekrano apačios.
+    tip: „iPhone“ su apvaliu mygtuku apačioje? Braukite aukštyn nuo ekrano apačios. Užrakintame ekrane žibintuvėlio ženklas yra apačioje kairėje: paspauskite jį ir palaikykite.
 ---
-Šviesa dega, kol ją išjungsite. Užrakintame „iPhone“ ekrane žibintuvėlio ženklas yra apačioje kairėje: paspauskite jį ir palaikykite.
+Šviesa dega, kol ją išjungsite, ir eikvoja akumuliatorių. Nebereikia? Išjunkite iš karto.
