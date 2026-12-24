@@ -1,38 +1,32 @@
-# „Pasitikrinkite“ 8 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
-# Verčiant: verskite žodžius; palikite atsakymų tvarką, right: ir paveikslėlių failus.
+# „Pasitikrinkite“ 8 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: mokinys savo daikto nuotrauką iškart siunčia tikram DI (2 žingsnis).
 check:
-  - question: Jūsų lentelės nuotrauka atrodo kaip ta, kairėje. Ką darote?
-    image:
-      src: media/shared/ai/blur-or-sharp.svg
-      alt: Du telefonai su lentelės nuotrauka. Kairėje nuotrauka susiliejusi. Dešinėje – ryški, lentelė apšviesta ir visa telpa į kadrą.
+  - question: Nuotraukoje lentelės numerio neįskaitote net jūs. Siųsti ją DI?
     answers:
-      - text: Apšviečiu lentelę ir fotografuoju dar kartą, kol raidės bus aiškios.
+      - text: Ne. Fotografuoju iš arčiau ir šviesiau.
         right: true
-        why: DI skaito lentelę. Jei jos neįskaitote jūs, neįskaitys ir DI.
-      - text: Siunčiu. DI kaip nors supras.
-        why: Jis gali spėti, o spėjimas gali būti ne ta detalė. Fotografuokite dar kartą.
-      - text: Padidinu nuotrauką ir siunčiu.
-        why: Padidinus neryškumas tik padidėja. Apšvieskite lentelę ir fotografuokite dar kartą.
-  - question: DI sako, kad tai gali būti viena iš kelių detalių. Kaip gauti tikslesnį atsakymą?
-    answers:
-      - text: Parašau, ką žinau, pavyzdžiui, markę, modelį ir metus.
-        right: true
-        why: 'Pavyzdžiui: **Skalbyklė, 2018 metų, ekranėlyje rodo E21.** Atsakymas bus tikslesnis.'
-      - text: Užduodu tą patį klausimą dar kartą.
-        why: Į tą patį klausimą gausite panašų atsakymą. Pridėkite markę, modelį ir metus.
-      - text: Vietoj lentelės nufotografuoju visą prietaisą.
-        why: Lentelė pasako daugiau nei pati detalė. Palikite lentelę ir pridėkite, ką žinote.
-      - text: Išsirenku detalę, kuri skamba labiausiai tikėtinai.
-        why: Netinkama detalė kainuoja pinigus. Pirma pridėkite markę, modelį ir metus.
+        why: Ko neįskaitote jūs, dažnai neįskaitys ir DI. Ryški nuotrauka – tikslesnis atsakymas.
+      - text: Taip. DI įskaitys.
+        why: DI gali spėti, o spėjimas gali būti ne ta detalė. Fotografuokite dar kartą.
+      - text: Taip, tik prieš tai padidinu.
+        why: Padidinus neryškumas tik padidėja. Fotografuokite iš arčiau ir šviesiau.
   - question: DI nurodė detalės numerį. Ką darote prieš užsakydami?
     image:
-      src: media/shared/chatgpt/phone-ask-more.svg
-      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com: jūsų nuotrauka ir klausimas, atsakymas, o apačioje – tuščias teksto laukelis. Dešinėje laukelis padidintas ir apibrėžtas.'
+      src: media/shared/chatgpt/phone-answer.svg
+      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų klausimas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
     answers:
-      - text: Numerį patikrinu kataloge arba paklausiu pardavėjo.
+      - text: Palyginu jį su numeriu ant senosios detalės.
         right: true
-        why: Panašios detalės dažnai supainiojamos. Prieš mokėdami palyginkite numerį.
-      - text: Užsakau iš karto. DI perskaitė lentelę.
-        why: DI gali klysti. Pirma patikrinkite numerį kataloge.
-      - text: Užsakau pigiausią, kuri atrodo taip pat.
-        why: Atrodyti taip pat – dar ne būti ta pačia. Vadovaukitės numeriu kataloge.
+        why: Panašios detalės dažnai supainiojamos. Numeris ant senosios detalės – tikras.
+      - text: Užsakau iš karto.
+        why: DI gali klysti. Netinkama detalė kainuoja pinigus ir laiką.
+      - text: Perku pigiausią panašią.
+        why: Atrodyti taip pat – dar ne tikti. Vadovaukitės numeriu ant senosios detalės.
+  - question: DI siūlo pačiam atsukti dujinio katilo degiklį. Ką darote?
+    answers:
+      - text: Kviečiu meistrą.
+        right: true
+        why: Dujų ir elektros patys netaisykite. Klaida čia gali būti pavojinga.
+      - text: Atsuku. Juk aiškiai parašyta.
+        why: DI gali klysti, o su dujomis klaida pavojinga. Kvieskite meistrą.
