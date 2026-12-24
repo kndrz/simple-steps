@@ -18,7 +18,7 @@ levels:
     ladder: Pradedantysis, mėgėjas
     questions:
       - Ar mokate atsidaryti svetainę ir ja naudotis – slinkti, paspausti nuorodą, grįžti atgal?
-      - Ar mokate įrenginyje parašyti kelis žodžius, pavyzdžiui, įrašyti vardą į paieškos laukelį?
+      - Ar mokate įrenginyje įrašyti kelis žodžius, pavyzdžiui, vardą į paieškos laukelį?
   - id: confident
     title: DI naujokams
     summary: Pirmieji klausimai DI, kurį DI pasirinkti ir kiek juo pasitikėti.
