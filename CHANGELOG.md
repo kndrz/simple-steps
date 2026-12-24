@@ -19,6 +19,20 @@ forks should read **Changed** and **Removed** before pulling).
   AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops
   "Good,"; lesson 37 calls the sign the Wi-Fi sign, names the router, and the sticker's English words
   in a tip. Lithuanian: "Atidarykite" in both, "įkeliamos" for uploading.
+### Added
+- **Plural forms in UI strings**, for any language: `{n, plural, one {# person} other {# people}}`
+  (the plural part of ICU MessageFormat), picked with `Intl.PluralRules` on the pages and in their
+  scripts (`src/lib/strings.ts` › `formatMessage`). Five strings use it (`who.full`, `who.nameHint`,
+  `save.deleteAsk`, `save.err.wrong`, `save.err.wait`), so English no longer says "1 more times"
+  and Lithuanian no longer abbreviates ("3 k."). A unit test holds every language to the template's
+  slots and to every form its language needs. Forks: write the forms of your language in those five
+  strings (docs/TRANSLATING.md, "Numbers and plural forms").
+- docs/TRANSLATING.md: how prompts speak to AI (informal, no gender), keyboard key names, language
+  editions of sites, numbers and dates, one spelling, where a slot goes in a sentence.
+
+### Fixed
+- The English lesson 0 test named lt.wikipedia.org; a unit test now stops another site language's
+  edition in the template.
 
 ### Removed
 - The "I did it" tick box on a step: its main key, "I did it, next", ticks (one way to say done).
