@@ -74,7 +74,7 @@ steps:
     text: |
       Jis žinomiausias, todėl aplinkiniai dažnai galės padėti. Be to, jį galima išbandyti be paskyros: atsidarote svetainę, parašote klausimą, perskaitote atsakymą.
 
-      Kiekvieną žingsnį parodys kita pamoka – „Pradėkite su „ChatGPT““.
+      Kiekvieną žingsnį parodys kita pamoka, apie „ChatGPT“. Ją pasiūlysime šios pamokos pabaigoje.
     image:
       src: media/shared/ai-basics/choose-one.svg
       alt: 'Keturi telefonai su DI programėlėmis greta: ChatGPT, Gemini, Claude, Copilot. Pirmasis, ChatGPT, apibrėžtas.'
