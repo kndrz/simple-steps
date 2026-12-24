@@ -24,12 +24,12 @@
 #   lines at the top left); what Google's account chooser shows. Nobody signed in.
 # - chatgpt.com answers a script with a check for robots, and nobody signed up: every picture is a
 #   drawing of ChatGPT's own layout without its words (public/media/shared/chatgpt/). Step 4 shows a
-#   chat going on in the box (phone-shorter.svg): no drawing shows the side menu's chat list. A person
+#   computer with the side menu's chat list and a phone's key with two lines (history.svg). A person
 #   may replace them with real screenshots: capture/manual/ai-providers.md.
 # Translators: write each bold button name as the app shows it in your language (the menus exist in
 # many languages: Settings > General > App language). Where you cannot see the screen, say what the
 # button does and keep the English name next to it.
-translatedFrom: {lang: lt, source: "eea21cb7cb88", practice: "daffb119e19d"}
+translatedFrom: {lang: lt, source: "7228833314a4", practice: "daffb119e19d"}
 id: 16-chatgpt
 status: published
 unverified: the first page, the sign-in window and the dictation keys were read live, signed out (2026-12-20 and 2026-12-24); signing in with Google and the side menu's list of chats (step 4) come from OpenAI's help pages; nobody signed up to write this lesson (capture/manual/ai-providers.md)
@@ -96,13 +96,13 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      You find this chat in the list tomorrow too. Try it now.
-    there: There, open the list on the left and your chat. Ask something new (1), then the arrow (2).
+      Tomorrow this chat is in the list. Try it now. On a phone, the two lines at the top left open the list (1).
+    there: There, choose the pie chat in the list on the left (2), write “And without eggs?” (3) and press the arrow (4).
     image:
-      src: media/shared/chatgpt/phone-shorter.svg
-      alt: ChatGPT on a phone, chatgpt.com at the top. Enlarged on the right, under the first answer, 1 marks a request typed in the box and not sent yet, 2 the round button with the arrow.
-      marked: [arrow]
-    tip: On a phone, the two lines at the top left open the list. On a computer, it is on the left at once. No need to repeat the question, AI remembers the chat.
+      src: media/shared/chatgpt/history.svg
+      alt: Left, a computer. 2 marks a chat in the list on the left, 3 a follow-up typed in the box, not sent, 4 the round button with the arrow. Right, a phone; 1 marks the two lines at the top left.
+      marked: [two lines, arrow]
+    tip: On a computer, the list is on the left at once. No need to repeat the question, AI remembers the chat.
 ---
 Everything here is free. ChatGPT also sells paid plans: you do not need one.
 

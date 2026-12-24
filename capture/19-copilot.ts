@@ -33,24 +33,20 @@ export default async function capture(cap: Capture) {
     await email.waitFor({ timeout: TIMEOUT });
     await page.waitForLoadState('load');
     await page.waitForTimeout(1000);
-    // The field for the email address (ring) and, under it, the link for making a new account (arrow).
-    const create = page.locator('#signup, a[href*="signup"], span[role="button"]').filter({ visible: true }).first();
-    // The other way in on the same page, Continue with Google, ringed too, so the phone's crop keeps
-    // it (outside review of clarity round 4: the crop cut it off while the text named it).
+    // Only the key the step names, Continue with Google, is marked (walk of PR 120: three marks
+    // beside a text that named one left the learner unsure which to follow; the email field and
+    // the link for a new account are for the tip). Scrolled so the page's heading is at the top
+    // and the key sits whole above the bottom edge.
     const google = page
       .getByRole('button', { name: /Google/ })
       .filter({ visible: true })
       .first();
-    await cap.shot(
-      page,
-      '2',
-      [
-        { target: email, pad: 10 },
-        { target: create, ring: false, arrow: 'right', pad: 0, fit: true },
-        ...((await google.count()) ? [{ target: google, pad: 6 }] : []),
-      ],
-      { thirdParty: microsoft, scroll: false },
-    );
+    await google.waitFor({ timeout: TIMEOUT });
+    const heading = page.getByRole('heading').filter({ visible: true }).first();
+    await cap.shot(page, '2', [{ target: google, arrow: 'left', pad: 6 }], {
+      thirdParty: microsoft,
+      scroll: (await heading.count()) ? { to: heading, block: 'start' } : 'center',
+    });
   } catch (err) {
     await cap.placeholder(
       '2',

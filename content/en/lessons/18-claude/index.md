@@ -28,7 +28,7 @@
 #   of Claude's own layout without its words (public/media/shared/claude/). Step 2's drawing (sign-in.svg)
 #   rings the key "Continue with Google". A person may replace
 #   them with real screenshots: capture/manual/ai-providers.md.
-translatedFrom: {lang: lt, source: "f4ce6cd7e648", practice: "42c49cb0d770"}
+translatedFrom: {lang: lt, source: "a2f857e04dc0", practice: "42c49cb0d770"}
 id: 18-claude
 status: published
 unverified: "the sign-in page and its cookie window were read live, signed out (2026-12-24); everything after Continue with Google (the phone number, the SMS code, Verify code) comes from Anthropic's help pages; nobody signed up to write this lesson, and step 1's answer is another AI app's (capture/manual/ai-providers.md)"
@@ -74,13 +74,13 @@ steps:
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      The buttons are in English. You need a mobile phone to get the code.
-    there: There, press **Continue with Google**, choose your account, add your number and the SMS code.
+      The buttons are in English. You need a mobile phone for the code. On a phone, do not press the card “Get the app”.
+    there: There, press **Continue with Google**, choose your account, add your number and the SMS code, then **Verify code**.
     image:
       src: media/shared/claude/sign-in.svg
       alt: A browser window with claude.ai in the address bar. On the Claude sign-in page, the top button, for a Google account, is circled. Under it are a field for an email address and a dark button.
       marked: [Continue with Google]
-    tip: 'After typing the code, press **Verify code**. On an Android phone, a card “Get the app” sits above the form: do not press it. The phone number cannot be changed later. Read the code in the notification, without opening the message. No Google account? Type your email and press **Continue with email**.'
+    tip: 'The phone number cannot be changed later. Read the code in the notification, without opening the message. No Google account? Type your email and press **Continue with email**.'
   - title: Ask it yourself
     kind: do
     open: {url: https://claude.ai, name: Claude}

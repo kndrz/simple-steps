@@ -71,13 +71,13 @@ steps:
     kind: do
     open: {url: https://claude.ai, name: Claude}
     text: |
-      Mygtukai angliški: tęsti su „Google“ (**Continue with Google**). Kodui gauti reikės mobiliojo telefono.
-    there: Ten spauskite **Continue with Google**, pasirinkite paskyrą, įrašykite numerį ir SMS kodą.
+      Mygtukai angliški: tęsti su „Google“ (**Continue with Google**). Kodui gauti reikės mobiliojo telefono. Telefone ten kortelės „Get the app“ nespauskite.
+    there: Ten spauskite **Continue with Google**, pasirinkite paskyrą, įrašykite numerį ir SMS kodą, tada patvirtinti kodą (**Verify code**).
     image:
       src: media/shared/claude/sign-in.svg
       alt: Naršyklės langas, adreso eilutėje claude.ai. „Claude“ prisijungimo puslapyje apibrėžtas viršutinis mygtukas – „Google“ paskyrai. Po juo laukelis el. pašto adresui ir tamsus mygtukas.
       marked: [Continue with Google]
-    tip: 'Įrašę kodą, spauskite patvirtinti kodą (**Verify code**). „Android“ telefone virš formos yra kortelė „Get the app“: jos nespauskite. Telefono numerio vėliau pakeisti negalima. Kodą skaitykite pranešime, žinutės neatidarę. Be „Google“: įrašykite el. paštą ir spauskite **Continue with email**.'
+    tip: 'Telefono numerio vėliau pakeisti negalima. Kodą skaitykite pranešime, žinutės neatidarę. Be „Google“: įrašykite el. paštą ir spauskite **Continue with email**.'
   - title: Paklauskite patys
     kind: do
     open: {url: https://claude.ai, name: Claude}

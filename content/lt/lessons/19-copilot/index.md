@@ -72,6 +72,7 @@ steps:
             Parduodu naudotą dviratį. Dviratis naudotas 2 metus, prižiūrėtas.
 
             Kaina – 120 €
+
             Vieta – Šiauliai
 
             Susidomėjus kreiptis asmenine žinute!
@@ -83,8 +84,8 @@ steps:
     there: Ten spauskite apvalų mygtuką viršuje dešinėje, tada **Tęsti naudojant Google**.
     image:
       src: third-party/lt/19-copilot/2.webp
-      alt: „Microsoft“ puslapis „Prisijungti“. Apibrėžtas laukelis el. pašto adresui, po juo rodyklė rodo į nuorodą „Susikurkite!“. Apačioje apibrėžtas mygtukas „Tęsti naudojant Google“.
-      marked: [Susikurkite!, Tęsti naudojant Google]
+      alt: „Microsoft“ puslapis „Prisijungti“ su laukeliu el. pašto adresui. Rodyklė rodo į apibrėžtą mygtuką „Tęsti naudojant Google“ apačioje.
+      marked: [Tęsti naudojant Google]
       credit: Microsoft yra „Microsoft“ įmonių grupės prekių ženklas.
     tip: 'Mygtuko „Download the app“ nespauskite: programėlės nereikia. „Google“ paskyros neturite? Įrašykite el. paštą ir spauskite **Tolyn**. Jokios paskyros nėra? Spauskite **Susikurkite!** ir sekite „Microsoft“ nurodymus – tai nemokama. Pokalbis atsivėrė iš karto? Klausti galite ir neprisijungę, tik niekas neišsaugoma.'
   - title: Paklauskite patys

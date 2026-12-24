@@ -26,6 +26,8 @@ type Strings = { [key: string]: string | Strings };
 export interface Step {
   title: string;
   text: string;
+  /** The words the learner copies and pastes (a step with a copy box). */
+  prompt?: string;
   image?: { src: string; alt: string; credit?: string };
 }
 
@@ -122,12 +124,14 @@ export class Capture {
   }
 
   /**
-   * The example the learner types on step n: the paragraph of the step text that is bold from start
-   * to end. So a picture shows the same words as the lesson, in the lesson's language.
+   * The example the learner types on step n: the step's copy box (`prompt:`), else the paragraph of
+   * the step text that is bold from start to end. So a picture shows the same words as the lesson,
+   * in the lesson's language.
    */
   example(n: number): string {
-    const line = exampleLine(this.step(n).text);
-    if (!line) throw new Error(`capture: step ${n} of ${this.lessonId} has no example line (a paragraph in **bold**)`);
+    const step = this.step(n);
+    const line = step.prompt?.replace(/\s+/g, ' ').trim() || exampleLine(step.text);
+    if (!line) throw new Error(`capture: step ${n} of ${this.lessonId} has no example line (prompt:, or a paragraph in **bold**)`);
     return line;
   }
 

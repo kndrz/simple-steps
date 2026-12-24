@@ -8,6 +8,7 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- Lessons 16 to 19 follow-ups (beginner walk of PR 120): lesson 16's last step names the pie chat, the follow-up to write and the phone's key with two lines, beside a new drawing of a computer and a phone; lesson 18's sign-up step names Verify code and the card "Get the app" not to press; lesson 19's sign-in picture marks only Continue with Google and keeps the key whole; lesson 17's picture shows the lesson's own garlic question (the capture now reads a step's copy box).
 - Lessons 12 and 26 read more plainly (beginner walk, round 8). Lesson 12: the sample step says what to do
   first, the own-message step says to skip it when there is no strange message, "call the bank, then the police"
   stands as a warning in the step, and the test's message is not only from a child. Lesson 26: step 3 asks for the
