@@ -224,13 +224,14 @@
       "reopen": "Skirtuko nebėra? Atidaryti „{site}“ dar kartą"
     },
     "app": {
-      "label": "Jei atidarėte kitą programą:",
+      "label": "Jei atidarėte kitą programėlę:",
+      "labelComputer": "Jei atidarėte kitą programą:",
       "any": "vėl atidarykite naršyklę.",
       "android": "grįžkite į pradžios ekraną ir paspauskite naršyklę.",
       "iphone": "grįžkite į pradžios ekraną ir paspauskite „Safari“.",
       "iphoneOther": "grįžkite į pradžios ekraną ir paspauskite naršyklę.",
       "computer": "ekrano apačioje paspauskite naršyklės piktogramą – tą, kuria atidarėte šią pamoką.",
-      "phoneOnly": "Tai darykite telefonu: šią pamoką palikite atvertą kompiuteryje ir paimkite telefoną."
+      "phoneOnly": "Tai darykite telefonu. Pamoką kompiuteryje palikite atvertą."
     },
     "icon": {
       "android": "kvadratėlį su skaičiumi",

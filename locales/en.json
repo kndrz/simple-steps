@@ -225,12 +225,13 @@
     },
     "app": {
       "label": "If you opened another app:",
+      "labelComputer": "If you opened another app:",
       "any": "open the browser again.",
       "android": "go to the home screen and press the browser.",
       "iphone": "go to the Home Screen and press Safari.",
       "iphoneOther": "go to the Home Screen and press the browser.",
-      "computer": "press the browser's icon at the bottom of the screen, the one you opened this lesson with.",
-      "phoneOnly": "Do this on your phone: leave this lesson open on the computer and pick up your phone."
+      "computer": "at the bottom of the screen, press the icon of the browser you opened this lesson in.",
+      "phoneOnly": "Do this on your phone. Leave this lesson open on the computer."
     },
     "icon": {
       "android": "the square with a number",

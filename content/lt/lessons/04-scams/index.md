@@ -97,6 +97,7 @@ steps:
   - title: Išsisaugokite tikrą banko numerį
     kind: do
     away: true
+    onPhone: true
     text: |
       Numerį imkite iš mokėjimo kortelės kitos pusės ar oficialios banko svetainės.
 

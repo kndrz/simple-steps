@@ -78,6 +78,7 @@ steps:
   - title: Save your bank's real number
     kind: do
     away: true
+    onPhone: true
     text: |
       Take the number from the back of your bank card or the bank's official website.
 

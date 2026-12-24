@@ -17,8 +17,11 @@
  * - `app`, after the text of a step that involves another app (`away:`): the step says what to do
  *   first, then "If you opened another app: go to the home screen and press the browser." In a
  *   lesson for phones only, read on a computer, the computer's words say to do the step on the phone
- *   instead (`phonesOnly`, wayBack.app.phoneOnly: walkthrough round 3, lesson 24 on Windows was sent
- *   to the taskbar); each device's words then carry their own label.
+ *   instead, before the step's text (`phonesOnly` with `phoneFirst`, wayBack.app.phoneOnly: walkthrough
+ *   round 3, lesson 24 on Windows was sent to the taskbar; round 7a, lesson 04 step 4, a phone task
+ *   in a lesson for every device, says `onPhone`), and no computer words stand after it. Each
+ *   device's words carry their own label: a phone's "app" may be another word than a computer's
+ *   "program" (lt „programėlė“ / „programa“).
  *
  * The words differ by device (locales › wayBack.<kind>.<device>), and on a phone by browser
  * (wayBack.<kind>.iphoneOther: Chrome, Firefox or Edge on an iPhone; src/lib/open-link.ts ›
@@ -51,18 +54,27 @@ interface Props {
   reopen?: string;
   /** Words before the way back, in the same line: "It opens in a new tab." under the Open key. */
   lead?: string;
-  /** For `app`: the lesson is for phones only, so a computer's reader does the step on the phone (wayBack.app.phoneOnly). */
+  /**
+   * For `app`: the step is done on a phone (a lesson for phones only, or the step's `onPhone`), so a
+   * computer's reader gets no way back from another program after the text: the line before the
+   * text (`phoneFirst`) tells them to pick up the phone (wayBack.app.phoneOnly).
+   */
   phonesOnly?: boolean;
+  /** For `app` with `phonesOnly`: the line before the step's text, on a computer only, "Do this on your phone." */
+  phoneFirst?: boolean;
+  /** Its number in a list of what to press (under the Open key: 1 Copy, 2 Open, 3 then, 4 this). */
+  number?: number;
   /** For `site`: the short line under the title, which names the tab (and on a phone the key to it, wayBack.site.go). */
   short?: boolean;
   id?: string;
   class?: string;
 }
-const { kind, lang, site = '', labelLang, family, usual, reopen, lead, short = false, phonesOnly = false, id, class: className } = Astro.props;
-/** The label goes into each device's words when the computer's differ in kind (a phones-only lesson). */
-const ownLabel = kind === 'app' && phonesOnly;
+const { kind, lang, site = '', labelLang, family, usual, reopen, lead, short = false, phonesOnly = false, phoneFirst = false, number, id, class: className } = Astro.props;
+/** Another app's way back: the label goes into each device's words, a phone's "app" is not a computer's "program" in every language (wayBack.app.labelComputer). */
+const ownLabel = kind === 'app';
 const t = makeT(lang);
 const label = t(`wayBack.${kind}.${short ? 'short' : 'label'}`, { site });
+const labelOf = (f: 'any' | BackWay) => (ownLabel && f !== 'any' && familyOfWay(f) === 'computer' ? t('wayBack.app.labelComputer') : label);
 /** The words of a way, when it has its own for this kind of line (a browser's may not: the device's stand; the short line has a phone's only). */
 const own = (f: 'any' | BackWay) => {
   try {
@@ -71,7 +83,11 @@ const own = (f: 'any' | BackWay) => {
     return undefined;
   }
 };
-const shown = (family ? waysOf(family) : ['any' as const, ...BACK_FAMILIES.flatMap(waysOf)]).filter((f) => own(f) !== undefined);
+const onComputer = (f: 'any' | BackWay) => f !== 'any' && familyOfWay(f) === 'computer';
+/** A step done on a phone: the computer's words stand before the text (`phoneFirst`, those only), none after it. */
+const shown = (family ? waysOf(family) : ['any' as const, ...BACK_FAMILIES.flatMap(waysOf)])
+  .filter((f) => own(f) !== undefined)
+  .filter((f) => !(kind === 'app' && phonesOnly) || (phoneFirst ? onComputer(f) : !onComputer(f)));
 const words = (f: 'any' | BackWay) => {
   const [before = '', ...after] = own(f)!.split('{icon}');
   // The tabs key: Safari's ⋯ on an iPhone; a square with a number in every other phone browser.
@@ -81,6 +97,7 @@ const words = (f: 'any' | BackWay) => {
   return { before, icon, after: after.join('') };
 };
 ---
+{shown.length > 0 && (
 <p
   class:list={['way-back', className, { 'way-back-short': short }]}
   id={id}
@@ -89,16 +106,17 @@ const words = (f: 'any' | BackWay) => {
   data-site={kind === 'site' ? site : undefined}
   data-family={family}
   data-short={short ? '' : undefined}
+  hidden={phoneFirst && !shown.includes(family ?? usual ?? 'any')}
 >
+  {number && <><span class="open-n">{number}.</span>{' '}</>}
   {lead && <span class="way-back-lead">{lead} </span>}
   {!ownLabel && <><strong>{label}</strong>{' '}</>}
   {
     shown.map((f) => {
-      const onPhone = ownLabel && f !== 'any' && familyOfWay(f) === 'computer';
-      const w = onPhone ? { before: t('wayBack.app.phoneOnly'), icon: undefined, after: '' } : words(f);
+      const w = phoneFirst ? { before: t('wayBack.app.phoneOnly'), icon: undefined, after: '' } : words(f);
       return (
         <span data-for={f} hidden={f !== (family ?? usual ?? 'any')}>
-          {ownLabel && !onPhone && <><strong>{label}</strong>{' '}</>}
+          {ownLabel && !phoneFirst && <><strong>{labelOf(f)}</strong>{' '}</>}
           {w.before}
           {w.icon && <TabsIcon family={w.icon} label={t(`wayBack.icon.${w.icon}`)} />}
           {w.after}
@@ -115,3 +133,4 @@ const words = (f: 'any' | BackWay) => {
     )
   }
 </p>
+)}
