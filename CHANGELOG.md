@@ -7,6 +7,21 @@ forks should read **Changed** and **Removed** before pulling).
 
 ## [Unreleased]
 
+### Added
+- **Plural forms in UI strings**, for any language: `{n, plural, one {# person} other {# people}}`
+  (the plural part of ICU MessageFormat), picked with `Intl.PluralRules` on the pages and in their
+  scripts (`src/lib/strings.ts` › `formatMessage`). Five strings use it (`who.full`, `who.nameHint`,
+  `save.deleteAsk`, `save.err.wrong`, `save.err.wait`), so English no longer says "1 more times"
+  and Lithuanian no longer abbreviates ("3 k."). A unit test holds every language to the template's
+  slots and to every form its language needs. Forks: write the forms of your language in those five
+  strings (docs/TRANSLATING.md, "Numbers and plural forms").
+- docs/TRANSLATING.md: how prompts speak to AI (informal, no gender), keyboard key names, language
+  editions of sites, numbers and dates, one spelling, where a slot goes in a sentence.
+
+### Fixed
+- The English lesson 0 test named lt.wikipedia.org; a unit test now stops another site language's
+  edition in the template.
+
 ### Changed
 - **Lessons 36 and 37, plainer words** after a beginner's walk: lesson 36 moves to level Everyday (it has no
   AI), names the app as the phone shows it (**Photos**), says where the iPhone's status is and drops

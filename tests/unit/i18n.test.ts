@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { deviceList, flatKeys, localeFiles, makeT } from '../../src/lib/i18n';
 import type { SiteConfig } from '../../src/lib/config';
 import { HINT_WORDS } from '../../src/lib/lesson-check';
+import { formatMessage, messageArgs, pluralFormsFor, pluralParts } from '../../src/lib/strings';
 
 const fake = (defaultLocale: string) => ({ defaultLocale }) as SiteConfig;
 
@@ -44,6 +45,58 @@ describe('UI strings', () => {
     for (const strings of Object.values(localeFiles)) {
       for (const id of ['android', 'iphone', 'windows', 'mac', 'chromebook']) {
         expect(flatKeys(strings)).toEqual(expect.arrayContaining([`platforms.${id}.name`, `platforms.${id}.long`]));
+      }
+    }
+  });
+
+  it('picks the plural form of the language (Intl.PluralRules), the same on the server and in the browser', () => {
+    const tries = '{left, plural, one {# kartą} few {# kartus} other {# kartų}}';
+    expect([1, 2, 9, 10, 11, 21, 22, 30].map((n) => formatMessage('lt', tries, { left: n }))).toEqual([
+      '1 kartą',
+      '2 kartus',
+      '9 kartus',
+      '10 kartų',
+      '11 kartų',
+      '21 kartą',
+      '22 kartus',
+      '30 kartų',
+    ]);
+    const times = 'Try {left, plural, =0 {no more} one {# more time} other {# more times}}, {name}.';
+    expect(formatMessage('en', times, { left: 1, name: 'Ana' })).toBe('Try 1 more time, Ana.');
+    expect(formatMessage('en', times, { left: 3, name: 'Ana' })).toBe('Try 3 more times, Ana.');
+    expect(formatMessage('en', times, { left: 0, name: 'Ana' })).toBe('Try no more, Ana.');
+    // A value not given leaves the slot as written; a language without the form falls back to other.
+    expect(formatMessage('en', times, {})).toBe(times);
+    expect(formatMessage('pl', '{n, plural, one {# plik} other {# plików}}', { n: 3 })).toBe('3 plików');
+    expect(makeT('en', fake('en'))('save.err.wrong', { left: 1 })).toBe('This code is not right. You can try 1 more time.');
+    expect(makeT('lt', fake('lt'))('save.err.wrong', { left: 2 })).toBe('Kodas neteisingas. Dar galite bandyti 2 kartus.');
+    expect(messageArgs(times)).toEqual(['left', 'name']);
+    expect(pluralFormsFor('lt')).toEqual(expect.arrayContaining(['one', 'few', 'other']));
+    expect(pluralFormsFor('lt')).not.toContain('many'); // fractions only
+    // ICU needs `other`; Polish and Russian put only fractions in it, so it is added, not scanned.
+    expect(pluralFormsFor('pl')).toEqual(expect.arrayContaining(['one', 'few', 'many', 'other']));
+    expect(pluralFormsFor('ru')).toContain('other');
+    expect(pluralFormsFor('en').sort()).toEqual(['one', 'other']);
+    // `#` is written as the language writes numbers.
+    expect(formatMessage('en', '{n, plural, one {# day} other {# days}}', { n: 1000 })).toBe('1,000 days');
+  });
+
+  it('every language uses the slots of en.json, and writes every plural form its language needs', () => {
+    const raw = (strings: Record<string, unknown>, key: string) =>
+      key.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], strings) as string;
+    for (const [lang, strings] of Object.entries(localeFiles)) {
+      const needed = pluralFormsFor(lang);
+      for (const key of flatKeys(strings)) {
+        if (key.startsWith('meta.')) continue;
+        const text = raw(strings, key);
+        const enText = raw(localeFiles.en!, key);
+        if (enText !== undefined) expect([...messageArgs(text)].sort(), `${lang}:${key}`).toEqual([...messageArgs(enText)].sort());
+        for (const part of pluralParts(text)) {
+          const missing = needed.filter((form) => !part.forms.includes(form));
+          expect(missing, `${lang}:${key} › {${part.name}, plural}: write the forms ${needed.join(', ')} (docs/TRANSLATING.md)`).toEqual(
+            [],
+          );
+        }
       }
     }
   });
