@@ -7,16 +7,16 @@ check:
       - text: Išsaugau numerį su vardu.
         right: true
         why: Po savaitės jį rasite pagal vardą per kelias sekundes.
-      - text: Nieko, ieškosiu skambučių sąraše.
+      - text: Nieko, po savaitės ieškosiu skambučių sąraše.
         why: Per savaitę jame atsiras daug kitų skambučių. Numerį sunku atskirti.
       - text: Įsimenu numerį.
         why: Devynis skaitmenis lengva pamiršti. Išsaugokite jį telefone.
   - question: Kokį vardą rašyti, kad greitai rastumėte?
     answers:
-      - text: Pagal tai, kaip ieškosite, pavyzdžiui, „Elektrikas Tomas“.
+      - text: Pavyzdžiui, „Elektrikas Tomas“.
         right: true
         why: Prisiminsite darbą ar vardą ir rasite.
-      - text: Tik vieną raidę, pavyzdžiui, „T“.
+      - text: Tik vieną raidę, pavyzdžiui, „T“, kad būtų trumpiau.
         why: Po mėnesio sunku prisiminti, kas tai. Parašykite visą vardą.
       - text: Nieko. Užtenka numerio.
         why: Be vardo numeris – tik skaičiai. Vardas padeda jį rasti.

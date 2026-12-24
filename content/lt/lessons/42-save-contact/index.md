@@ -27,10 +27,10 @@ teaches: [save-contact]
 uses: [type-text]
 platforms: [android, iphone]
 short:
-  - Atverkite programėlę „Telefonas“ ir skambučių sąrašą.
+  - Atidarykite programėlę **Telefonas** ir skambučių sąrašą.
   - „Android“ telefone paspauskite skambutį iš numerio be vardo, tada **Kurti naują kontaktą**.
-  - „iPhone“ paspauskite ⓘ šalia numerio be vardo, tada **Sukurti naują adresatą**.
-  - Įrašykite vardą ir spauskite **Išsaugoti** („iPhone“ – **Atlikta**).
+  - „iPhone“ telefone paspauskite ⓘ šalia numerio be vardo, tada **Sukurti naują adresatą**.
+  - Įrašykite vardą ir paspauskite **Išsaugoti** („iPhone“ – **Atlikta**).
 steps:
   - title: Kam to reikia
     kind: read
@@ -44,32 +44,34 @@ steps:
     only: [android]
     away: true
     text: |
-      Atverkite programėlę „Telefonas“ ir skambučių sąrašą. Paspauskite skambutį iš numerio be vardo (1), tada **Kurti naują kontaktą** (2).
+      Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite skambutį iš numerio be vardo (1), tada **Kurti naują kontaktą** (2).
 
       Tokio skambučio nėra? Grįžkite, kai paskambins nepažįstamas numeris.
     image:
       src: media/shared/basics/contact-new-android.svg
       alt: 'Du „Android“ telefonai. 1 – skambučių sąraše apibrėžtas viršutinis skambutis. 2 – po juo atsivėrusiame meniu apibrėžta eilutė su žmogumi ir pliusu.'
       marked: [Kurti naują kontaktą]
+      unmarked: {Telefonas: earlier}
     tip: Telefone kiti žodžiai? Ieškokite žmogaus su pliusu.
   - title: Raskite skambutį
     kind: do
     only: [iphone]
     away: true
     text: |
-      Atverkite programėlę „Telefonas“ ir skambučių sąrašą. Paspauskite ⓘ šalia numerio be vardo (1), ne patį numerį. Tada **Sukurti naują adresatą** (2).
+      Atidarykite programėlę **Telefonas** ir skambučių sąrašą. Paspauskite ⓘ šalia numerio be vardo (1). Tada **Sukurti naują adresatą** (2).
 
       Tokio skambučio nėra? Grįžkite, kai paskambins nepažįstamas numeris.
     image:
       src: media/shared/basics/contact-new-iphone.svg
       alt: 'Du „iPhone“ telefonai. 1 – skambučių sąraše apibrėžtas raidės i ženklas apskritime šalia viršutinio numerio. 2 – atsivėrusiame puslapyje apibrėžta pirmoji eilutė.'
       marked: [Sukurti naują adresatą]
+      unmarked: {Telefonas: earlier}
   - title: Įrašykite vardą
     kind: do
     only: [android]
     away: true
     text: |
-      Įrašykite vardą (1), pavyzdžiui, „Elektrikas Tomas“. Tada spauskite **Išsaugoti** (2). „Samsung“ telefone šis mygtukas – ekrano apačioje.
+      Įrašykite vardą (1), pavyzdžiui, „Elektrikas Tomas“. Tada paspauskite **Išsaugoti** (2). „Samsung“ telefone šis mygtukas – ekrano apačioje.
     image:
       src: media/shared/basics/contact-save-android.svg
       alt: 'Du „Android“ telefonai su nauju kontaktu. 1 – apibrėžtas pirmasis laukelis vardui. 2 – įrašius vardą, apibrėžtas mygtukas viršuje dešinėje.'
@@ -80,11 +82,11 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Įrašykite vardą (1), pavyzdžiui, „Elektrikas Tomas“. Tada spauskite **Atlikta** (2).
+      Įrašykite vardą (1), pavyzdžiui, „Elektrikas Tomas“. Tada paspauskite **Atlikta** (2).
     image:
       src: media/shared/basics/contact-save-iphone.svg
       alt: 'Du „iPhone“ telefonai su nauju adresatu. 1 – apibrėžtas pirmasis laukelis vardui. 2 – įrašius vardą, apibrėžtas žodis viršuje dešinėje.'
       marked: [Atlikta]
     tip: Rašykite taip, kaip ieškosite. Prirašykite, kuo žmogus dirba, ir rasite greičiau.
 ---
-Kitą kartą šis žmogus skambins jau su vardu. Numerį rasite ir skambučių sąraše, ir kontaktuose.
+Kai šis žmogus skambins kitą kartą, ekrane matysite jo vardą. Numerį rasite ir skambučių sąraše, ir kontaktuose.

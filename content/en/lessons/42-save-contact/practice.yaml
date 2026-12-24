@@ -6,17 +6,17 @@ check:
     answers:
       - text: I save the number with a name.
         right: true
-        why: In a week you find it by name in a few seconds.
-      - text: Nothing, I will look in the calls list.
+        why: In a week you find it by its name in seconds.
+      - text: Nothing, in a week I will look in the calls list.
         why: In a week many other calls land there. The number is hard to tell apart.
       - text: I memorise the number.
         why: A long string of digits is easy to forget. Save it on the phone.
   - question: What name do you write so you find it fast?
     answers:
-      - text: The way you will search, for example “Electrician Tom”.
+      - text: For example, “Electrician Tom”.
         right: true
         why: You remember the job or the name, and you find it.
-      - text: Just one letter, for example “T”.
+      - text: Just one letter, for example “T”, to keep it short.
         why: A month later it is hard to remember who that is. Write the whole name.
       - text: Nothing. The number is enough.
         why: Without a name a number is just digits. The name helps you find it.
