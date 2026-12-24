@@ -372,7 +372,7 @@ word next to them is the name.
   title it would send the learner to the other tab before practising. Without JavaScript the
   practice is hidden and the line stays under the title.
 - **"Show me how to switch tabs"**, a plain key in the "Help" fold of every step with the key or a
-  way-back line, and behind the come-back card's "How to come back here" (which opens the sheet
+  way-back line, and behind the come-back card's "Show me how" (which opens the sheet
   without opening the fold). It opens a sheet over the
   step, like "Explain it simply": lesson 0's drawing of both ways on the learner's device and its
   lines, numbered like the drawing, then Close. The lesson's address never changes, so nothing is
@@ -389,9 +389,11 @@ word next to them is the name.
 - **Come-back card**, for another app. Some steps send the learner to another app (the email app,
   WhatsApp, the camera), often on the phone they read the lesson on. On the first of the learner's
   steps that sends them out (found from the step's data, `src/lib/come-back.ts`; a lesson whose
-  first step out has the Open key gets none), a framed card right under the step's title says "Doing it on this phone
-  or computer? Keep this lesson open: do it in a new tab or in the app, then come back here.", with
-  "How to come back here" (it opens the "Show me how" sheet over the step), and "Got it". "Got it"
+  first step out has the Open key gets none), a slim framed card right under the step's title says, in one bold line, "Keep this
+  lesson open, then come back here.", with two small keys side by side under it: "Show me how" (it
+  opens the "Show me how" sheet over the step) and "Got it". About 140px on a 360px phone (polish
+  board 2026-12-24: with a question about the device, a second sentence and two keys a row each it
+  took the whole first screen, and the question named a computer in lessons for phones only). "Got it"
   closes it on this device for good (`<siteId>:come-back:v1`). Above the picture and the text, so
   it is read before the step sends the learner away (under the text it was two screens down). On a phone it takes the
   place of part of the picture: the picture shrinks as far as it may, and the card's title stands

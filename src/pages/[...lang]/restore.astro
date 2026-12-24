@@ -32,7 +32,7 @@ const tasks = Object.fromEntries((await lessonsFor(lang)).map((l) => [l.slug, ti
   <noscript><p class="note">{t('progress.needsJs')}</p></noscript>
 
   <div class="status" role="status" aria-live="polite" data-status hidden></div>
-  <section class="confirm-box measure" data-ask-qr hidden aria-labelledby="ask-qr-title">
+  <section class="confirm-box confirm-box-info measure" data-ask-qr hidden aria-labelledby="ask-qr-title">
     <h2 id="ask-qr-title">{t('restore.askQr')}</h2>
     <p data-ask-qr-text></p>
     <p class="form-actions">
