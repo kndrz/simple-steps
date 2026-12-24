@@ -1,0 +1,95 @@
+# "Check yourself" for lesson 33 (docs/LESSONS.md, "See, Do, Your own, Test"): every question gives a new
+# example to judge. Translating: translate the words, keep the order of the answers and right:.
+# Try it on step 2 (Android): open the storage in a copy of Settings and find what takes the most. The copy
+# has no search, so the line Storage stands in the list. The words are the system's own (packages/apps/Settings,
+# values/strings.xml): Settings, Storage, Videos, Apps, Trash; Wi-Fi, Notifications, Battery as in lesson 27.
+# The sizes are made up.
+# Translating: translate the words, keep the ids (id:, target:, show:, step:) and icon:.
+try:
+  step: 2
+  screen: settings
+  words:
+    pages:
+      - id: settings
+        title: Settings
+        rows:
+          - id: wifi
+            name: Wi-Fi
+            icon: wifi
+          - id: notifications
+            name: Notifications
+            icon: bell
+          - id: storage
+            name: Storage
+            icon: database
+          - id: battery
+            name: Battery
+            icon: battery
+      - id: storage-page
+        title: Storage
+        rows:
+          - id: videos
+            name: Videos
+            value: 14 GB
+          - id: apps
+            name: Apps
+            value: 9 GB
+          - id: trash
+            name: Trash
+            value: 2 GB
+  tasks:
+    - do: tap
+      target: storage
+      show: settings
+      ask: Your phone has no space left. Press **Storage**.
+      feedback:
+        right: The Storage page opens. On your own phone you find it with the search.
+        again: Look for the line with a cylinder sign, **Storage**.
+        hint: It is the third line.
+    - do: choose
+      show: storage-page
+      ask: What takes the most space?
+      options:
+        - text: Videos.
+          right: true
+        - text: Apps.
+        - text: Trash.
+      feedback:
+        right: '**Videos** take 14 GB. Start with them.'
+        again: Compare the numbers on the right. Which is the biggest?
+        hint: It is the first line, 14 GB.
+  done:
+    text: 'You found what takes the most. Now do it for real, on your own phone: open **Settings** and search for **Storage**.'
+    show: storage-page
+
+check:
+  - question: Your phone says it has almost no space left. The storage looks like this. Where do you start?
+    image:
+      src: media/shared/basics/storage-full.svg
+      alt: 'The storage of a phone, enlarged on the right. An almost full bar at the top. Under it, five lines with bars: the longest by a film strip, shorter ones by squares, a picture, a note and a trash can.'
+    answers:
+      - text: With the videos.
+        right: true
+        why: The longest bar is beside the film strip. Those are the videos, and they take the most space.
+      - text: With the photos.
+        why: The bar of the photos is shorter. Here the videos take the most space.
+      - text: With the music.
+        why: The bar of the music is short. Deleting it frees almost no space.
+  - question: Yesterday you deleted a birthday video, and today you need it. You have not emptied the trash. What do you do?
+    answers:
+      - text: Nothing can be done, it is gone.
+        why: It is not gone. You have not emptied the trash, so the video is still in it.
+      - text: I open the trash of deleted videos and get the video back.
+        right: true
+        why: Until the trash is emptied, yesterday's video is still there.
+      - text: I install an app that promises to restore files.
+        why: You do not need it. The video is still in your phone's trash.
+  - question: You still need more space. An ad offers an app that will “clean your phone”. What do you do?
+    answers:
+      - text: I install it. It will sort everything out.
+        why: You do not need it, and it takes space itself. The phone has its own tool, the storage in Settings.
+      - text: I open the storage in Settings and remove apps I do not open.
+        right: true
+        why: The storage shows what takes the space. You decide yourself what to delete.
+      - text: I buy a new phone.
+        why: Too early. A few long videos and unused apps free a lot of space.

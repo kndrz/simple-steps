@@ -94,6 +94,12 @@ and confirming with an app on the phone (lesson 29, skill `confirm-on-phone`). W
 what its codes are called, is a fact of one country: the lesson keeps it in its `country:` places and
 the English template says it in general words ([LESSONS.md](LESSONS.md#country-facts)).
 
+Booking a doctor's visit (lesson 32, skill `book-doctor`) is the first task that needs that login.
+Searching for a free time is open to everyone, so the learner does it for real; booking asks to sign
+in, and the lesson names the login lesson in words. The website that books visits, the sign-in
+and the word for a referral are facts of one country: the English template opens a search engine
+and speaks of "your clinic's page for booking a visit".
+
 <img src="screenshots/levels-phone-light.png" alt="The page Lessons by level on a phone: one sentence that nothing is locked, a link Where do I start?, then a card per level with its name, its everyday word, who it is for and the number of lessons." width="260">
 
 ## First steps on the device
@@ -134,6 +140,11 @@ device**, before any lesson uses them, each with a practice screen first (decisi
   lesson: it is there because small letters stop people before anything else does, and three minutes
   fix it. Phone makers name Android's menus differently, so its Android step teaches the search in
   Settings; the iPhone step names the two lines.
+- **Room on the phone.** Lesson 33 (skill `free-space`, level Everyday) is a quick win as well: a
+  full phone takes no new photo, update or app. It shows what takes the space, then removes the big
+  things, long videos first and unused apps second. Deleted videos stay in the trash for 30 days
+  and still take space there, so emptying the trash is a step of its own, for those who need the
+  room now. It sends nobody to paid cloud storage or to "cleaner" apps.
 - **Linked from the AI lessons:** lessons 5, 7, 9, 10 and 12 use `type-text` or `copy-paste`,
   lessons 6 and 8 `take-photo`; their first page says "Good to know first" with a link to the basic
   ([the skills map](#the-skills-map)). Nothing is locked.

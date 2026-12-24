@@ -1,0 +1,95 @@
+# „Pasitikrinkite“ 33 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Išbandykite“ – 2 žingsnyje („Android“): nustatymų kopijoje atverti saugyklą ir rasti, kas užima daugiausia.
+# Kopijoje paieškos nėra, todėl eilutė „Saugykla“ stovi sąraše. Žodžiai – pačios sistemos (packages/apps/Settings,
+# values-lt/strings.xml): „Nustatymai“, „Saugykla“, „Vaizdo įrašai“, „Programos“, „Šiukšliadėžė“; Wi-Fi,
+# Pranešimai, Akumuliatorius – kaip 27 pamokoje. Dydžiai išgalvoti.
+# Verčiant: verskite žodžius, palikite id (id:, target:, show:, step:) ir icon:.
+try:
+  step: 2
+  screen: settings
+  words:
+    pages:
+      - id: settings
+        title: Nustatymai
+        rows:
+          - id: wifi
+            name: Wi-Fi
+            icon: wifi
+          - id: notifications
+            name: Pranešimai
+            icon: bell
+          - id: storage
+            name: Saugykla
+            icon: database
+          - id: battery
+            name: Akumuliatorius
+            icon: battery
+      - id: storage-page
+        title: Saugykla
+        rows:
+          - id: videos
+            name: Vaizdo įrašai
+            value: 14 GB
+          - id: apps
+            name: Programos
+            value: 9 GB
+          - id: trash
+            name: Šiukšliadėžė
+            value: 2 GB
+  tasks:
+    - do: tap
+      target: storage
+      show: settings
+      ask: Telefone nebėra vietos. Paspauskite **Saugykla**.
+      feedback:
+        right: Atsivėrė saugyklos puslapis. Savo telefone jį rasite per paiešką.
+        again: Ieškokite eilutės su cilindro ženklu – **Saugykla**.
+        hint: Tai trečioji eilutė.
+    - do: choose
+      show: storage-page
+      ask: Kas užima daugiausia vietos?
+      options:
+        - text: Vaizdo įrašai.
+          right: true
+        - text: Programos.
+        - text: Šiukšliadėžė.
+      feedback:
+        right: '**Vaizdo įrašai** – 14 GB. Nuo jų ir pradėkite.'
+        again: Palyginkite skaičius dešinėje. Kuris didžiausias?
+        hint: Tai pirmoji eilutė, 14 GB.
+  done:
+    text: 'Radote, kas užima daugiausia. Toliau – tikrai, jūsų telefone: atverkite **Nustatymai** ir paieškoje parašykite **Saugykla**.'
+    show: storage-page
+
+check:
+  - question: Telefonas rašo, kad vietos beveik nebėra. Saugykla atrodo taip. Nuo ko pradedate?
+    image:
+      src: media/shared/basics/storage-full.svg
+      alt: 'Telefono saugykla, dešinėje padidinta. Viršuje beveik pilna juosta. Po ja penkios eilutės su brūkšniais: ilgiausias prie kino juostos, trumpesni prie kvadratėlių, paveikslėlio, natos ir šiukšliadėžės.'
+    answers:
+      - text: Nuo vaizdo įrašų.
+        right: true
+        why: Ilgiausias brūkšnys – prie kino juostos. Tai vaizdo įrašai, jie užima daugiausia vietos.
+      - text: Nuo nuotraukų.
+        why: Nuotraukų brūkšnys trumpesnis. Daugiausia vietos čia užima vaizdo įrašai.
+      - text: Nuo muzikos.
+        why: Muzikos brūkšnys trumpas. Ją ištrynę, vietos beveik neatlaisvinsite.
+  - question: Vakar ištrynėte gimtadienio vaizdo įrašą, o šiandien jo prireikė. Šiukšliadėžės netuštinote. Ką darote?
+    answers:
+      - text: Nieko nebepadarysi, jis dingo.
+        why: Nedingo. Šiukšliadėžės netuštinote, todėl įrašas dar joje.
+      - text: Atveriu ištrintų įrašų šiukšliadėžę ir įrašą susigrąžinu.
+        right: true
+        why: Kol šiukšliadėžė neištuštinta, vakarykštis įrašas ten ir guli.
+      - text: Diegiu programėlę, kuri žada atkurti failus.
+        why: Jos nereikia. Įrašas tebėra jūsų telefono šiukšliadėžėje.
+  - question: Vietos vis dar trūksta. Reklama siūlo programėlę, kuri „išvalys telefoną“. Ką darote?
+    answers:
+      - text: Įsidiegiu. Ji viską sutvarkys.
+        why: Jos nereikia, ji pati užima vietos. Telefonas turi savo įrankį – saugyklą nustatymuose.
+      - text: Nustatymuose atveriu saugyklą ir pašalinu programėles, kurių neatidarau.
+        right: true
+        why: Saugykla parodo, kas užima vietą. Ką trinti, nusprendžiate patys.
+      - text: Perku naują telefoną.
+        why: Per anksti. Keli ilgi vaizdo įrašai ir nenaudojamos programėlės atlaisvina daug vietos.

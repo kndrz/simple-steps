@@ -389,18 +389,18 @@ describe('the lessons of this project', () => {
     const order = Object.fromEntries(levels.map((l) => [l.id, short(suggestedOrder(l.id, lessons, levels))]));
     expect(order).toEqual({
       start: ['00', '04', '23', '24', '25', '27', '31'],
-      everyday: ['01', '02', '03', '22', '29', '30', '37', '36'],
-      confident: ['05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28'],
+      everyday: ['01', '02', '03', '22', '29', '30', '37', '33', '36'],
+      confident: ['05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28', '32'],
       advanced: ['06', '07', '08', '09', '10', '11', '14', '21'],
     });
   });
 
   it.each(contentLangs())('%s: the walking order of the site (the level path)', (lang) => {
     const { levels } = ladderOf(lang);
-    // start: 00, 04, 23, 24, 25, 27, 31 · everyday: 01, 02, 03, 22, 29, 30, 37 · confident: 05, 12, 13, 15 … 20, 26, 28, 36 · advanced: 06 … 11, 14, 21
+    // start: 00, 04, 23, 24, 25, 27, 31 · everyday: 01, 02, 03, 22, 29, 30, 37, 33, 36 · confident: 05, 12, 13, 15 … 20, 26, 28, 32 · advanced: 06 … 11, 14, 21
     const start = ['00', '04', '23', '24', '25', '27', '31'];
-    const everyday = ['01', '02', '03', '22', '29', '30', '37', '36'];
-    const path = [...start, ...everyday, '05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28'];
+    const everyday = ['01', '02', '03', '22', '29', '30', '37', '33', '36'];
+    const path = [...start, ...everyday, '05', '12', '13', '15', '16', '17', '18', '19', '20', '26', '28', '32'];
     expect(short(levelPath(lessonsOf(lang), levels))).toEqual([...path, '06', '07', '08', '09', '10', '11', '14', '21']);
   });
 
@@ -448,6 +448,8 @@ describe('the lessons of this project', () => {
     expect(first('37-connect-wifi')).toEqual([]);
     expect(first('29-confirm-on-phone')).toEqual([]);
     expect(first('30-fake-ads')).toEqual(['spot-scam → 04-scams']);
+    expect(first('32-book-doctor')).toEqual(['confirm-on-phone → 29-confirm-on-phone']);
+    expect(first('33-free-space')).toEqual([]);
     expect(first('21-ai-in-browser')).toEqual([
       'ask-ai → 05-first-ai-question',
       'ai-agent → 14-ai-agents',
