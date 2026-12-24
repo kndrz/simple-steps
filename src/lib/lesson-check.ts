@@ -858,8 +858,18 @@ export function checkLesson({ lang, folder, lesson, body, practice }: LessonInpu
         text(`${at} › compare ${n + 1} › why`, c.why);
       }
       text(`${at} › field`, step.field);
-      if ([step.example, step.compare, step.image || step.video].filter(Boolean).length > 1) {
-        add('error', 'example', at, 'example:, compare: and a picture each stand in the place of the picture: keep one on a step');
+      // A step for some devices only (`only:`) shows that device's screen in a picture of its own
+      // (rule devices), and may keep the example the step works on next to it: lesson 25 copies the
+      // message on the page, and the phone's way and the computer's way each have their picture.
+      const pictures = [step.example, step.compare, step.image || step.video].filter(Boolean).length;
+      const exampleAndScreen = step.only && step.example && (step.image || step.video) && !step.compare;
+      if (pictures > 1 && !exampleAndScreen) {
+        add(
+          'error',
+          'example',
+          at,
+          'example:, compare: and a picture each stand in the place of the picture: keep one on a step (a step with only: may keep example: next to its picture)',
+        );
       }
       if (step.compare && !step.compare.some((c) => c.good))
         add('error', 'example', `${at} › compare`, 'compare: needs at least one good: true');
