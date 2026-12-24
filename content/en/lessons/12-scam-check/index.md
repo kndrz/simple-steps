@@ -1,7 +1,7 @@
 ---
 id: 12-scam-check
 status: published
-translatedFrom: {lang: lt, source: "ae5274cad26b", practice: "220c76b97ffd"}
+translatedFrom: {lang: lt, source: "98347d17936e", practice: "220c76b97ffd"}
 countryChecked: [step 4 tip]
 order: 12
 group: safe
@@ -78,14 +78,13 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       At the start, AI says if it is a scam, and why.
-    there: There, click the box, press Ctrl and V, then the arrow.
+    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then the arrow.
     prompt: |
       I got this message. Is it a scam?
       “Your parcel is waiting. Pay 1.99 today or it goes back: parcels.example”
     image:
       src: media/shared/chatgpt/send.svg
       alt: ChatGPT in a computer's browser, chatgpt.com at the top. Pasted text in the text box; at its right end the round key with an arrow is ringed.
-    tip: On a Mac, press Cmd instead of Ctrl.
   - title: Now, a message of yours
     kind: do
     only: [android]
@@ -120,7 +119,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Find a strange email or message and take a screenshot of it. Do not send codes or passwords.
-    there: There, in the box, press Ctrl and V, type **Is this a scam?** (1), then the arrow (2).
+    there: There, paste the screenshot, type **Is this a scam?** (1), then the arrow (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send key with an arrow (2).'

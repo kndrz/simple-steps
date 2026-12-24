@@ -10,7 +10,7 @@
 id: 26-buy-cinema-ticket
 status: published
 countryChecked: [step 3 open]
-translatedFrom: {lang: lt, source: "37b0379038da", practice: "7756bb6e64e3"}
+translatedFrom: {lang: lt, source: "6ffa34c5dc7b", practice: "7756bb6e64e3"}
 order: 26
 group: life
 reviewed: 2026-12-23
@@ -105,7 +105,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Your computer already holds the screenshot. Paste it and type: **What do I press next? Tell me one step at a time.**
-    there: There, in the box, press Ctrl and V, type the question (1), then the arrow (2).
+    there: There, paste the screenshot, type the question (1), then the arrow (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: 'ChatGPT in a computer''s browser, chatgpt.com at the top. In the text box a pasted picture, under it the question (1), and at the right edge the round send key with an arrow (2).'

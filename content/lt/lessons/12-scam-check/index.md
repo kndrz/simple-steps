@@ -84,14 +84,13 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Pradžioje DI pasakys, ar tai sukčiai, ir kodėl.
-    there: Ten spustelėkite laukelį, paspauskite Ctrl ir V, tada rodyklę.
+    there: Ten spustelėkite laukelį, paspauskite Ctrl ir V („Mac“ – Cmd ir V), tada rodyklę.
     prompt: |
       Gavau šią žinutę. Ar tai sukčiai?
       „Jūsų siuntinys laukia. Sumokėkite 1,99 € šiandien, kitaip jis bus grąžintas: siuntos-lt.example“
     image:
       src: media/shared/chatgpt/send.svg
       alt: „ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas tekstas, dešiniajame jo krašte apibrėžtas apvalus mygtukas su rodykle.
-    tip: „Mac“ kompiuteryje vietoj Ctrl spauskite Cmd.
   - title: Dabar – jūsų žinutė
     kind: do
     only: [android]
@@ -126,7 +125,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Raskite keistą laišką ar žinutę ir padarykite jos ekrano kopiją. Kodų ir slaptažodžių nesiųskite.
-    there: Ten laukelyje paspauskite Ctrl ir V, parašykite **Ar tai sukčiai?** (1), tada rodyklę (2).
+    there: Ten įklijuokite kopiją, parašykite **Ar tai sukčiai?** (1), tada rodyklę (2).
     image:
       src: media/shared/chatgpt/photo-question.svg
       alt: '„ChatGPT“ kompiuterio naršyklėje, viršuje – chatgpt.com. Teksto laukelyje – įklijuotas paveikslėlis, po juo klausimas (1), o dešiniajame krašte – apvalus siuntimo mygtukas su rodykle (2).'
