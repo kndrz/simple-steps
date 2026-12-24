@@ -63,7 +63,7 @@ steps:
   - title: Koks adresas tinka?
     kind: read
     text: |
-      Slaptažodžiui tinka trys nesusiję žodžiai ir skaičius, irgi be lietuviškų raidžių.
+      Adresas – be lietuviškų raidžių ir tarpų. Slaptažodžiui tinka trys nesusiję žodžiai ir skaičius, irgi be lietuviškų raidžių.
     compare:
       - text: ona.pavyzdienė
         why: Lietuviškos raidės netinka.
