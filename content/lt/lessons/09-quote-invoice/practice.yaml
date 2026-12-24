@@ -1,35 +1,20 @@
-# „Pasitikrinkite“ 9 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
-# Verčiant: verskite žodžius; palikite atsakymų tvarką, right: ir paveikslėlių failus.
+# „Pasitikrinkite“ 9 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# „Try it“ ekrano nėra: pasiūlymą mokinys iškart rašo su tikru DI (2–3 žingsniai).
 check:
-  - question: Užrašuose – 960 eurų. DI parašytame pasiūlyme – 690 eurų. Ką darote?
-    image:
-      src: media/shared/chatgpt/answer.svg
-      alt: „ChatGPT“ puslapis. Viršuje dešinėje – jūsų užrašai, po jais – DI parašytas tekstas. Tekstas apibrėžtas.
+  - question: 'Užrašuose: 960 €, 4 dienos. DI tekste: „690 €, 4 dienos, valymas nemokamai.“ Kiek klaidų?'
     answers:
-      - text: 'Parašau, ką pataisyti, pavyzdžiui: „Kaina – 960 eurų.“'
+      - text: Dvi – kaina ir valymas, kurio nežadėjote.
         right: true
-        why: DI parašys naują tekstą. Prieš siųsdami dar kartą patikrinkite kiekvieną skaičių.
-      - text: Siunčiu. Jei kas negerai, klientas pasakys.
-        why: Klientas gali mielai sumokėti 690. Pataisykite prieš siųsdami.
-      - text: Palieku 690. DI gerai skaičiuoja.
-        why: DI gali suklysti sudėdamas, be to, jūsų kainų jis nežino. Galioja jūsų užrašai.
-      - text: Pataisysiu vėliau, sąskaitoje.
-        why: Pasiūlymas – jūsų žodis klientui. Skaičių pataisykite prieš siųsdami.
-  - question: Tekste parašyta [kliento vardas]. Ką darote prieš siųsdami?
+        why: 690 vietoj 960 – sukeisti skaitmenys. O valymo užrašuose nebuvo – jį pridėjo DI.
+      - text: Viena.
+        why: Yra dvi. Kaina kita, o valymo jūs nežadėjote.
+      - text: Nė vienos.
+        why: 690 – ne 960. Ir valymo užrašuose nebuvo.
+  - question: Tekste liko „Gerb. [kliento vardas]“. Ką darote?
     answers:
-      - text: Į tą vietą įrašau kliento vardą.
+      - text: Įrašau kliento vardą.
         right: true
-        why: DI vardo nežino, todėl palieka tarpą laužtiniuose skliaustuose. Užpildykite kiekvieną.
-      - text: Siunčiu. Klientas savo vardą žino.
-        why: Žino, bet tarpas skliaustuose atrodo nerūpestingai. Pirma įrašykite vardą.
-      - text: Paprašau DI surasti kliento vardą.
-        why: Jis negali jo žinoti. Vardą ir visa kita, kas [laužtiniuose skliaustuose], įrašykite patys.
-  - question: Klientas prašo sąskaitos. DI gali parašyti jos tekstą. Kas pasakys, kas joje privaloma?
-    answers:
-      - text: Buhalteris arba mokesčių inspekcija.
-        right: true
-        why: Sąskaitoje yra privalomų dalykų. Jie priklauso nuo to, kaip įforminta jūsų veikla.
-      - text: DI. Jis žino visas taisykles.
-        why: Žodžius jis parašo gerai, bet taisyklės priklauso nuo jūsų veiklos. Klauskite buhalterio arba mokesčių inspekcijos.
-      - text: Klientas, kuris jos prašo.
-        why: Klientas žino, ką užsakė, bet ne sąskaitų taisykles. Klauskite buhalterio arba mokesčių inspekcijos.
+        why: DI vardo nežino, todėl palieka vietą laužtiniuose skliaustuose. Užpildykite ją prieš siųsdami.
+      - text: Siunčiu. Klientas supras.
+        why: Supras, bet atrodys nerūpestingai. Pirma įrašykite vardą.
