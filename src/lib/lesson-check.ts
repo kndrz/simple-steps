@@ -520,7 +520,8 @@ const foldAccents = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').nor
  * on the list.
  */
 export function countryWordsIn(text: string, words: readonly string[]): string[] {
-  const folded = foldAccents(text);
+  // One space for any run of white space: a two-word entry may break over a line.
+  const folded = foldAccents(text).replace(/\s+/g, ' ');
   return words.filter((entry) => {
     const w = foldAccents(entry);
     const [head, tail] = [w.startsWith('*'), w.endsWith('*') && w.length > 1];
