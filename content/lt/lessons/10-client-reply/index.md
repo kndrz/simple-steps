@@ -59,7 +59,7 @@ steps:
     prompt: |
       Klientas parašė: „Šildymas vėl neveikia! Sumokėjau 200 eurų, ir už ką? Kad rytoj būtumėt!“
       Pasakyk, kad galiu atvažiuoti ketvirtadienį 10 val., už patikrą mokėti nereikės. Parašyk mandagų, trumpą atsakymą.
-    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+    there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
@@ -69,13 +69,13 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Nukopijuokite kliento žinutę. Pavardės ir adreso DI nereikia. Prieš siųsdami patikrinkite datas ir pažadus.
-    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, savais žodžiais prirašykite, ką atsakyti, tada rodyklę.
+      Nukopijuokite kliento žinutę be pavardės ir adreso. Prieš siųsdami patikrinkite pažadus.
+    there: Ten įklijuokite kliento žinutę, prirašykite, ką atsakyti, ir spauskite rodyklę.
     image:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: Per švelnu? Parašykite **Griežčiau**. Nukopijuoti žinutę – palaikykite pirštą ant jos ir spauskite **Kopijuoti**.
+    tip: 'Per švelnu? Parašykite **Griežčiau**. Nukopijuoti žinutę telefone: palaikykite pirštą ant jos ir spauskite **Kopijuoti**. Kompiuteryje: pažymėkite ją, tada „Ctrl“ ir „C“.'
 ---
 Ką atsakyti, nusprendžiate jūs. DI padeda tai pasakyti mandagiai ir trumpai.
 

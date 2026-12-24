@@ -37,7 +37,7 @@ uses: [spot-scam]
 short:
   - Reklamoje žinomas žmogus žada didelį pelną be rizikos? Taip dirba sukčiai.
   - Vaizdo įrašas ir balsas nieko neįrodo. Juos gali sukurti DI.
-  - 'Abejojate? Atidarykite „ChatGPT“, įklijuokite reklamos žodžius ir paklauskite: „Ar tai sukčiai?“'
+  - 'Abejojate? Žemiau paspauskite **Atidaryti chatgpt.com**, įklijuokite reklamos žodžius ir paklauskite: „Ar tai sukčiai?“'
   - Numerio nepalikite. Paskambino „konsultantas“? Padėkite ragelį.
   - Jau pervedėte pinigų? Tuoj pat skambinkite savo bankui.
 open: https://chatgpt.com
@@ -67,8 +67,8 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      DI paaiškins, kas šioje reklamoje įtartina.
-    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+      DI paaiškins, kas šioje reklamoje įtartina. Matėte panašią reklamą patys? Vėliau įklijuokite jos žodžius vietoj pavyzdžio.
+    there: Ten įklijuokite tekstą į laukelį ir spauskite rodyklę.
     prompt: |
       Mačiau šią reklamą. Ar tai sukčiai? Kas čia įtartina?
       Žinomas laidų vedėjas: „Įnešiau 250 €, po mėnesio atsiėmiau 4000 €.“ Jokios rizikos! Liko 9 vietos. Palikite numerį, konsultantas paskambins.
@@ -76,7 +76,7 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
-    tip: 'Lietuvos bankas skelbia svetaines, kurios siūlo nelegalias finansines paslaugas: [lb.lt/illegalwww](https://www.lb.lt/illegalwww).'
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“). Lietuvos bankas skelbia svetaines, kurios siūlo nelegalias finansines paslaugas: [lb.lt/illegalwww](https://www.lb.lt/illegalwww).'
   - title: Kas būtų, jei paliktumėte numerį
     kind: read
     text: |
@@ -85,7 +85,6 @@ steps:
       call:
         - them: Čia jūsų investicijų konsultantė. Pradžiai užtenka 250 €, padiktuokite kortelės numerį.
         - me: Ne, ačiū.
-    tip: Bankas kartais dar gali sustabdyti mokėjimą, todėl neatidėliokite. Tada praneškite policijai.
-    warning: 'Jau pervedėte pinigų? Tuoj pat skambinkite savo bankui: numeris ant kortelės.'
+    warning: 'Jau pervedėte pinigų? Tuoj pat skambinkite savo bankui (numeris ant kortelės): mokėjimą kartais dar galima sustabdyti.'
 ---
 Taip apgaunami ir atsargūs žmonės: reklama atrodo tikra, o veidas pažįstamas.

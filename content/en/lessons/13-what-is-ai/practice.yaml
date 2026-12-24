@@ -28,4 +28,4 @@ check:
       - text: The name of the shop.
         why: That is fine to write. It helps AI understand the question.
       - text: The amount I tried to pay.
-        why: That is fine too. Only codes, passwords and card numbers stay with you.
+        why: That is fine too. Only codes, passwords, PINs, ID numbers and card numbers stay with you.

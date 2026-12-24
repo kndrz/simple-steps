@@ -25,3 +25,12 @@ check:
         why: Ilgesnis nebūtinai teisingesnis. Pasitikrinkite ant pakuotės ar pas sodininką.
       - text: Metu monetą.
         why: Geriau pasitikrinti ant pakuotės ar pas sodininką. Tai užtruks minutę.
+  - question: „Gemini“ atsakymas per ilgas ir painus. Ką darote?
+    answers:
+      - text: 'Parašau: „Trumpiau ir paprasčiau.“'
+        right: true
+        why: DI perrašys trumpiau. Klausti galite kiek norite.
+      - text: Uždarau, DI ne man.
+        why: Užtenka paprašyti trumpiau. DI perrašys.
+      - text: Skaitau iki galo, nors nesuprantu.
+        why: Nereikia vargti. Parašykite „Trumpiau“, ir DI perrašys.

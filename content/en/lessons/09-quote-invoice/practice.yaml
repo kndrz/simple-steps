@@ -5,12 +5,12 @@
 check:
   - question: 'Your notes: 960, 4 days. AI''s text: “690, 4 days, cleaning free of charge.” How many mistakes?'
     answers:
-      - text: Two, the price and the cleaning you did not promise.
+      - text: Two, the price and the cleaning.
         right: true
         why: 690 instead of 960 has two digits swapped. And the cleaning was not in your notes; AI added it.
-      - text: One.
+      - text: One, only the price.
         why: There are two. The price is different, and you did not promise any cleaning.
-      - text: None.
+      - text: None, all of it matches my notes.
         why: 690 is not 960. And the cleaning was not in your notes.
   - question: The text still says “Dear [client's name]”. What do you do?
     answers:
@@ -19,3 +19,14 @@ check:
         why: AI does not know the name, so it leaves a gap in square brackets. Fill it in before you send it.
       - text: I send it. The client will understand.
         why: They will, but it looks careless. Write in the name first.
+      - text: I delete the whole greeting.
+        why: Without a greeting the letter feels cold. Write in the name instead.
+  - question: Which request gives a more exact quote?
+    answers:
+      - text: Write a price quote for my client's bathroom repair.
+        why: AI does not know your price and dates, so it makes them up.
+      - text: 'From my notes: tiles, 12 sq m, 960, 4 days. Add nothing.'
+        right: true
+        why: The price and the dates are yours. AI only writes them up nicely.
+      - text: Write a nice, long and very detailed quote.
+        why: Long is not the same as exact. Give AI your notes.

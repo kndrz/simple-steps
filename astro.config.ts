@@ -6,6 +6,7 @@ import type { AstroIntegration } from 'astro';
 import { loadConfig } from './src/lib/config';
 import { publicBuildProblem } from './src/lib/context';
 import { isLocaleCode } from './src/lib/locale-code';
+import { preloadFontsInBuild } from './scripts/lib/font-preload.mjs';
 import { unlinkedMedia } from './scripts/lib/scan.mjs';
 
 // Everything deployment-specific comes from site.config.yaml (or $SITE_CONFIG).
@@ -52,6 +53,18 @@ const dropDisabledLocaleMedia: AstroIntegration = {
 };
 
 /** Remove the folders left empty under `path` (not `path` itself). */
+/**
+ * Start each page's fonts together with its stylesheet instead of after it, so the text doesn't
+ * jump from a fallback font on slow mobile data (scripts/lib/font-preload.mjs). Only the font
+ * files the page's own characters need, so no data is wasted.
+ */
+const preloadFonts: AstroIntegration = {
+  name: 'preload-fonts',
+  hooks: {
+    'astro:build:done': ({ dir }) => preloadFontsInBuild(fileURLToPath(dir), site.basePath),
+  },
+};
+
 function removeEmptyDirs(path: string): void {
   if (!existsSync(path)) return;
   for (const d of readdirSync(path, { withFileTypes: true }).filter((e) => e.isDirectory())) {
@@ -72,7 +85,7 @@ function localeDirs(path: string): string[] {
 }
 
 export default defineConfig({
-  integrations: [noFakeOperator, dropDisabledLocaleMedia],
+  integrations: [noFakeOperator, dropDisabledLocaleMedia, preloadFonts],
   site: site.url,
   base: site.basePath,
   output: 'static',

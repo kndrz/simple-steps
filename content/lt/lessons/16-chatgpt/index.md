@@ -47,6 +47,7 @@ short:
   - Su nemokama paskyra pokalbiai išsaugomi, rytoj galite tęsti. Be paskyros rytoj pokalbio neberasite.
   - Prisijungti paprasčiausia su „Google“ paskyra – ta pačia, kaip „Gmail“.
   - Nenorite rašyti? Laukelyje spauskite mikrofoną ir pasakykite klausimą. Prieš siųsdami pataisykite neteisingą žodį.
+  - 'Išbandykite: žemiau paspauskite **Atidaryti chatgpt.com**.'
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/counter-first.svg
@@ -94,7 +95,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Taip pokalbį rasite ir rytoj.
-    there: Ten spauskite dvi linijas viršuje, kairėje, pasirinkite savo pokalbį, parašykite klausimą (1) ir spauskite rodyklę (2).
+    there: Ten spauskite dvi linijas kairėje ir pokalbį. Parašykite klausimą (1), tada rodyklę (2).
     image:
       src: media/shared/chatgpt/phone-shorter.svg
       alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta – po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą prašymą, 2 – apvalų mygtuką su rodykle.

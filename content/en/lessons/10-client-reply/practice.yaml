@@ -4,11 +4,13 @@
 check:
   - question: 'You told AI “I can come on Thursday”. The reply says: “I will come tomorrow and give you your money back.” What do you do?'
     answers:
-      - text: I fix it. I promised neither tomorrow nor money.
+      - text: I fix both promises.
         right: true
         why: The reply goes out in your name. AI added two promises you never made.
-      - text: I send it. It sounds polite.
+      - text: I send it, it sounds polite.
         why: Polite, but not true. The client will expect you tomorrow, and the money.
+      - text: I change “tomorrow” to Thursday.
+        why: The promise to pay the money back stays. Delete it too and write Thursday.
   - question: You pasted only the client's message and wrote “reply”. What can happen?
     answers:
       - text: AI makes up what to promise.
@@ -16,3 +18,14 @@ check:
         why: AI does not know what you can do. Always add what you want to answer.
       - text: Nothing. AI knows my schedule.
         why: AI does not know your schedule. Write yourself when you can come.
+      - text: AI will refuse to answer.
+        why: It will not. It answers, but makes up what to promise.
+  - question: A client writes angrily that you are late. What do you add under their message?
+    answers:
+      - text: 'Sorry, I will come at 3 pm.'
+        right: true
+        why: AI knows what to answer and writes it calmly.
+      - text: Answer this message for me.
+        why: AI does not know when you will come, so it makes up a time.
+      - text: Answer them just as angrily.
+        why: An angry answer only feeds the argument. Write what you offer.

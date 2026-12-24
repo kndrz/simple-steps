@@ -144,7 +144,7 @@ async function addLearners(page) {
   await page.locator('[data-who-manage] [data-edit]').first().click();
   await save('Ona', 'flower');
   await page.locator('[data-who-add]').click();
-  await save('Jonas', 'fishing');
+  await save('Tom', 'fishing');
   await page.waitForURL(base);
   await page.goto(`${base}who/`);
   await page.locator('[data-who-list] button').first().click(); // Ona is learning

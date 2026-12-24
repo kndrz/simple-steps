@@ -22,6 +22,8 @@ check:
         why: Neteisingas žodis keičia klausimą. Pataisę gausite tai, ko klausėte.
       - text: Siunčiu, supras.
         why: DI atsako į tai, kas parašyta. Gautumėte receptą su cukrumi.
+      - text: Siunčiu, pataisysiu vėliau.
+        why: Atsakymas jau bus su cukrumi. Pataisykite prieš siųsdami.
   - question: Klausėte „ChatGPT“ be paskyros. Ar rytoj rasite šį pokalbį?
     answers:
       - text: Ne, be paskyros jis neišsaugomas.
@@ -29,3 +31,5 @@ check:
         why: Pokalbiai išsaugomi tik prisijungus. Paskyra nemokama.
       - text: Taip, jis lieka telefone.
         why: Be paskyros pokalbis neišsaugomas niekur. Kitą kartą prisijunkite.
+      - text: Taip, jei neuždarysiu naršyklės.
+        why: Be paskyros pokalbis gali dingti bet kada. Su paskyra jis lieka.
