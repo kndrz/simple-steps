@@ -403,9 +403,9 @@ html.has-bottom-keys {
    under the step's title, before the picture: on a phone it takes the place of part of the
    picture, so it is on the first screen (tests/e2e/fold.spec.ts). On a Try it step it follows the
    practice, before the step's words (src/components/ComeBack.astro). ---- */
-/* Tight on every screen (look round 3: 230px tall on a laptop, its text pushed the step's words
-   under Back / Next): its title, its line and its two keys take as little room as they can; the
-   keys share a row when their words fit. */
+/* Slim on every screen (look round 3: 230px tall on a laptop; polish board 2026-12-24: the whole
+   first screen at 360 × 640, the step's first order under Back / Next): one short line in bold, and
+   under it two small keys side by side, as wide as their words. About 130px on a 360px phone. */
 .come-back {
   margin: 0 0 var(--s-4);
   padding: var(--s-2) var(--s-3);
@@ -448,9 +448,9 @@ html.has-bottom-keys {
   pointer-events: none;
 }
 .come-back-keys .button {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-height: var(--target);
-  padding: 0.2rem 0.7rem;
+  padding: 0.2rem 0.6rem;
   font-size: var(--t-body);
   line-height: 1.2;
 }
@@ -858,8 +858,9 @@ html.has-bottom-keys {
   .come-back {
     margin-bottom: var(--s-3);
   }
+  /* 48px, the smallest anything pressable may be: the card is a side note, the step's keys stay 64px. */
   .come-back-keys .button {
-    min-height: 2.8rem;
+    min-height: 2.4rem;
   }
   /* "Open gmail.com" and its way back, tight like the come-back card: the key's words on one line
      on a 360px phone, the way back in two. */
@@ -1276,7 +1277,7 @@ main:has(> .player) {
     min-width: 0.15rem;
   }
   /* The come-back card: its icon in the title's line and slim sides, so a word of the title fits
-     ("kompiuter|yje?" beside the icon). */
+     (a long word beside the icon). */
   .come-back {
     padding-inline: var(--s-2);
   }

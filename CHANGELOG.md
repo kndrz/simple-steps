@@ -762,6 +762,11 @@ forks should read **Changed** and **Removed** before pulling).
   `docs/review/duo-first-win-2026-12-20.webp`.
 
 ### Changed
+- **The come-back card is slim**: one line, "Keep this lesson open, then come back here.", and its
+  two small keys side by side under it (about 140px on a 360px phone instead of the whole first
+  screen, so the step's first order stays in sight). It no longer asks "Doing it on this phone or
+  computer?", which named a computer in lessons for phones only. Forks: `comeBack.title` is gone,
+  `comeBack.text` is that one line, and your privacy page names the card by it.
 - **The checks on GitHub run side by side.** Eight jobs share the browser tests (four of them
   the longest file, `refit.spec.ts`) and one runs the rest (`npm run gate:rest`), so a pull request waits about 15 minutes, not 40. The same checks as
   `npm run gate`, and the same **Gate** check at the end. Forks: nothing to do.
