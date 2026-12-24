@@ -29,6 +29,7 @@ level: confident
 ai-stage: ask
 teaches: [ask-ai]
 uses: [type-text]
+platforms: [android, iphone, windows, mac, chromebook]
 short:
   - AI (artificial intelligence) is a program you talk to in plain words.
   - Press **Open chatgpt.com** below. No account is needed.
@@ -75,6 +76,7 @@ steps:
             4. Boil clean water and pour it out.
   - title: Ask the same thing
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       You can use ChatGPT without an account. The answer comes in a few seconds.
@@ -84,6 +86,18 @@ steps:
       src: media/shared/chatgpt/phone-paste.svg
       alt: 'ChatGPT on a phone, chatgpt.com at the top. A finger held on the text box. Enlarged on the right: in the small dark menu above the finger, the first choice, paste, is ringed.'
       marked: [Paste]
+    tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
+  - title: Ask the same thing
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      You can use ChatGPT without an account. The answer comes in a few seconds.
+    there: There, click the box, press Ctrl and V (on a Mac, Cmd and V), then Enter.
+    prompt: How do I remove limescale from a kettle?
+    image:
+      src: media/shared/chatgpt/paste-picture.svg
+      alt: 'ChatGPT in a browser window, chatgpt.com at the top. The text box with the arrow on its right is circled.'
     tip: 'Paste on a phone: hold your finger on the box and press **Paste**. On a computer: click the box, then Ctrl and V (on a Mac, Cmd and V).'
   - title: 'Write: Shorter'
     kind: do

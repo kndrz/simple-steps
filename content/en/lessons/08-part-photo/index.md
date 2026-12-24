@@ -12,6 +12,7 @@ recipe: how-to
 level: advanced
 ai-stage: ask
 teaches: [ai-photo]
+platforms: [android, iphone]
 uses: [take-photo, ask-ai]
 # Facts checked 2026-12-14:
 # - Photos are added with the "+" next to the message field; free accounts have a daily limit on uploads:

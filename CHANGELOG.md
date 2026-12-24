@@ -20,6 +20,14 @@ forks should read **Changed** and **Removed** before pulling).
   your `askAi.lesson` to the lesson that teaches the screenshot.
 
 ### Added
+- A computer's own steps where a phone's did not fit: lesson 5's paste and lesson 11's paste and own
+  contract (click the box, Ctrl and V), lesson 31's "see your screenshot" for Windows and Mac (Ctrl or
+  Cmd and V, with the keys drawn). Lessons 6 and 8 (photograph a letter, a broken thing) are for phones.
+- Every check of lessons 5, 6, 8, 11, 24 and 31 has 3 questions of 3 answers, and the right answer
+  stands in a different place in each question (lessons 25 too).
+- A lesson with steps per device asks "Which device do you have?" where the Start key stands, on a
+  phone's first screen; the short version follows under it.
+- Lesson 24's pictures show a sheet of paper in the camera, the zoom and the photo list (not a flower).
 - **Lesson 36: keep your photos if the phone breaks** (level Confident, Android and iPhone): see how a
   backup works, find it (Google Photos or iCloud), switch it on, see that it worked; one calm line that a
   photo deleted on the phone also goes from the backup. **Lesson 37: connect to Wi-Fi** (level Everyday,

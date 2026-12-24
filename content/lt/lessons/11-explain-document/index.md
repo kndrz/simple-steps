@@ -68,6 +68,7 @@ steps:
             2. **4.3 punktas – automatinis pratęsimas.** Jei pamiršite pranešti prieš 30 dienų, įsipareigojimas pratęsiamas dar 12 mėnesių.
   - title: Pabandykite tą patį
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       „ChatGPT“ nurodys, į kuriuos punktus atkreipti dėmesį, ir paaiškins, kodėl.
@@ -81,8 +82,24 @@ steps:
       alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
       marked: [Įklijuoti]
     tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+  - title: Pabandykite tą patį
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      „ChatGPT“ nurodys, į kuriuos punktus atkreipti dėmesį, ir paaiškins, kodėl.
+    prompt: |
+      Į ką atkreipti dėmesį prieš pasirašant?
+      „4.2. Sutartis sudaroma 24 mėnesiams. Nutraukęs ją anksčiau, klientas sumoka likusių mėnesių mokestį.
+      4.3. Terminui pasibaigus, sutartis pratęsiama 12 mėnesių, jei klientas prieš 30 dienų raštu nepraneša kitaip.“
+    there: Ten spustelėkite laukelį, paspauskite „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“), tada „Enter“.
+    image:
+      src: media/shared/chatgpt/paste-picture.svg
+      alt: '„ChatGPT“ naršyklės lange, viršuje – chatgpt.com. Apibrėžtas teksto laukelis su rodykle dešinėje.'
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
   - title: Parodykite savo sutartį
     kind: do
+    only: [android, iphone]
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Nufotografuokite kiekvieną sutarties puslapį. DI paminėtus punktus susiraskite sutartyje.
@@ -93,6 +110,19 @@ steps:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Du telefonai su „ChatGPT“. Kairėje „Android“: 1 – pliusas, 2 – antroji meniu eilutė su paveikslėliu. Dešinėje „iPhone“: 1 – jo pliusas, 3 – pirmoji jo meniu eilutė su paveikslėliu.'
       marked: [+, Nuotraukos, Nuotraukų biblioteka]
+    tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
+  - title: Parodykite savo sutartį
+    kind: do
+    only: [windows, mac, chromebook]
+    open: {url: https://chatgpt.com, name: ChatGPT}
+    text: |
+      Sutartį gavote el. paštu ar kaip failą? Pridėkite ją. Popierinę nufotografuokite telefonu ir šį žingsnį darykite jame.
+      Dėl paskolos ar būsto sutarties pasitarkite ir su teisininku.
+    prompt: Į ką atkreipti dėmesį prieš pasirašant? Nurodyk punktų numerius.
+    there: Ten spauskite pliusą, pasirinkite sutarties failą, tada „Ctrl“ ir „V“ ir „Enter“.
+    image:
+      src: media/shared/chatgpt/paste-picture.svg
+      alt: '„ChatGPT“ naršyklės lange, viršuje – chatgpt.com. Apibrėžtas teksto laukelis: jame – pridėto failo paveikslėlis, apačioje kairėje – pliusas.'
     tip: „ChatGPT“ rašo, kad pasiekėte ribą? Tęskite rytoj arba prisijunkite. Lietuvoje savivaldybės teikia nemokamą pirminę teisinę pagalbą – vienos valandos konsultaciją.
 ---
 Pasirašyti to, ko nesuprantate, neverta. DI padeda suprasti greičiau, bet sprendžiate jūs.

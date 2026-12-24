@@ -29,7 +29,7 @@
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
  * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps; the
  * `copied` rows' 1766600000_twin_ticks (it adds the copied tick rows); lesson 28's row (both at once)
- * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2.
+ * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05; batch 2's 1766800200_rework_batch2; the computer steps of lessons 5, 11 and 31, 1766800500_computer_steps.
  *
  * Pure: no storage, no clock.
  */
@@ -123,6 +123,12 @@ export const STEP_MOVES: readonly StepMove[] = [
   { id: '2026-12-rework-06', lesson: '06-letter-photo', removed: [1, 2, 3, 4, 5], inserted: [1, 2, 3] },
   { id: '2026-12-rework-08', lesson: '08-part-photo', removed: [1, 2, 3, 4, 5], inserted: [1, 2] },
   { id: '2026-12-rework-11', lesson: '11-explain-document', removed: [1, 2, 3, 4, 5, 6, 7], inserted: [1, 2, 3] },
+  // A computer's own steps (beginner walk 2026-12-24: a computer learner got phone steps): lesson 5's
+  // paste, lesson 11's paste and own contract, lesson 31's "see your screenshot" for Windows and Mac.
+  // Each comes right after the phone's version and gets its tick.
+  { id: '2026-12-computer-05', lesson: '05-first-ai-question', inserted: [3], copied: [[2, 3]] },
+  { id: '2026-12-computer-11', lesson: '11-explain-document', inserted: [3, 5], copied: [[2, 3], [4, 5]] },
+  { id: '2026-12-computer-31', lesson: '31-take-screenshot', inserted: [6, 7], copied: [[5, 6], [5, 7]] },
 ];
 
 /** One step number after a move, or null when its step went out. */
