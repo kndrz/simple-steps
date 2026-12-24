@@ -12,7 +12,7 @@ import { resolve } from 'node:path';
 import { getCollection } from 'astro:content';
 import { loadConfig } from './config';
 import { localeFiles, makeT, templateContext } from './i18n';
-import { curriculumIssues, learnFirst, levelPath, type WhereQuestion, whereWalk } from './curriculum';
+import { allSkillNames, allSkills, curriculumIssues, learnFirst, levelPath, type WhereQuestion, whereWalk } from './curriculum';
 import {
   checkLesson,
   formatIssue,
@@ -210,7 +210,21 @@ export async function levelsFor(lang: string): Promise<LocalizedLevels> {
 
 /** The skills lessons teach and use (content/skills.yaml), as ids every language shares. Empty when a site has none. */
 export async function skillIds(): Promise<string[]> {
+  const shared = (await getCollection('skills')).flatMap((e) => e.data.skills);
+  const lessons = (await getCollection('lessons')).map((e) => ({ id: split(e.id).slug, skills: e.data.skills }));
+  return allSkills(shared, lessons);
+}
+
+/** content/skills.yaml alone, without the skills lessons bring. */
+async function sharedSkillIds(): Promise<string[]> {
   return (await getCollection('skills')).flatMap((e) => e.data.skills);
+}
+
+/** The names a language's own files give: content/<lang>/skills.yaml, then its lessons' `skills:`. */
+async function ownSkillNames(lang: string): Promise<Record<string, string>> {
+  const file = (await getCollection('skillNames')).find((e) => langOfEntry(e.id) === lang)?.data.names;
+  const lessons = (await getCollection('lessons')).filter((e) => langOfEntry(e.id) === lang).map((e) => e.data);
+  return allSkillNames(file, lessons);
 }
 
 export interface SkillName {
@@ -224,7 +238,9 @@ export interface SkillName {
  * else the default language's name, else another language's, else the id itself.
  */
 export async function skillNamesFor(lang: string): Promise<Record<string, SkillName>> {
-  const files = new Map((await getCollection('skillNames')).map((e) => [langOfEntry(e.id), e.data.names]));
+  const langs = [...new Set((await getCollection('lessons')).map((e) => langOfEntry(e.id)))];
+  for (const e of await getCollection('skillNames')) if (!langs.includes(langOfEntry(e.id))) langs.push(langOfEntry(e.id));
+  const files = new Map(await Promise.all(langs.map(async (l) => [l, await ownSkillNames(l)] as const)));
   const order = fallbackOrder(lang);
   const names: Record<string, SkillName> = {};
   for (const id of await skillIds()) {
@@ -251,7 +267,9 @@ function validateCurriculum(lang: string, lessons: LocalizedLesson[]): Promise<v
   const run = (async () => {
     const config = loadConfig();
     const [levels, groups, skills] = await Promise.all([levelsFor(lang), groupsFor(lang), skillIds()]);
-    const own = (await getCollection('skillNames')).find((e) => langOfEntry(e.id) === lang);
+    // A language without its own skills.yaml shows the default language's names, checked there.
+    const hasFile = (await getCollection('skillNames')).some((e) => langOfEntry(e.id) === lang);
+    const [own, shared] = await Promise.all([hasFile ? ownSkillNames(lang) : undefined, sharedSkillIds()]);
     const reference =
       lang === config.defaultLocale
         ? undefined
@@ -269,7 +287,8 @@ function validateCurriculum(lang: string, lessons: LocalizedLesson[]): Promise<v
       ladder: levels,
       tracks: groups.groups.map((g) => g.id),
       skills,
-      names: own?.data.names,
+      shared,
+      names: own,
       reference,
       files: { levels: levels.source, tracks: groups.source, names: `content/${lang}/skills.yaml` },
     });
