@@ -1,34 +1,23 @@
-# „Pasitikrinkite“ 7 pamokai (docs/LESSONS.md, „Try it and Check yourself“).
-# Verčiant: verskite žodžius; palikite atsakymų tvarką, right: ir paveikslėlių failus.
-# Rasa – vardas, kurį naudoja pamoka: rašykite pamokos vardą savo kalba.
+# „Pasitikrinkite“ 7 pamokai (docs/LESSONS.md, „See, Do, Your own, Test“): kiekvienas klausimas duoda naują
+# pavyzdį ir prašo jį įvertinti. Verčiant: verskite žodžius, palikite atsakymų tvarką ir right:.
+# Jonas – išgalvotas vardas: rašykite įprastą savo kalbos vardą.
+# „Try it“ ekrano nėra: žinutę mokinys iškart rašo su tikru DI (2–4 žingsniai).
 check:
-  - question: DI sveikinimas Rasai tiktų bet kam. Kaip padaryti jį asmeniškesnį?
+  - question: Kuris prašymas duos asmeniškesnę žinutę?
     answers:
-      - text: Papasakoju DI daugiau apie ją, pavyzdžiui, kad ji mėgsta sodą.
+      - text: Parašyk padėką.
+        why: DI nežino, kam ir už ką. Gausite žinutę, kuri tiktų bet kam.
+      - text: Parašyk trumpą padėką kaimynui Jonui, kuris padėjo sutvarkyti tvorą.
         right: true
-        why: Kuo daugiau pasakysite apie žmogų ir progą, tuo asmeniškesnė bus žinutė.
-      - text: Paprašau ilgesnio sveikinimo.
-        why: Ilgesnis – dar ne asmeniškesnis. Papasakokite DI ką nors apie Rasą.
-      - text: Siunčiu taip. Svarbiausia – dėmesys.
-        why: Rasa pajus, kad jis tiktų bet kam. Viena eilutė apie ją – ir sveikinimas jau jos.
-  - question: Naujas variantas skamba sausai, tarsi raštas iš įstaigos. Ką darote?
-    image:
-      src: media/shared/chatgpt/phone-answer.svg
-      alt: „ChatGPT“ telefone, viršuje – chatgpt.com. Viršuje dešinėje – jūsų prašymas, po juo – atsakymas. Dešinėje atsakymas padidintas ir apibrėžtas.
+        why: Aišku, kam ir už ką. Žinutė bus apie Joną ir jo pagalbą.
+      - text: Parašyk ilgai ir gražiai.
+        why: Ilgai – dar ne asmeniškai. Parašykite, kam žinutė ir kokia proga.
+  - question: 'DI parašė: „Štai jūsų žinutė: Mielas Jonai, ačiū už pagalbą! Jei norite, galiu parašyti linksmesnę.“ Ką siunčiate?'
     answers:
-      - text: Po juo parašau „Ne taip oficialiai.“
+      - text: Tik „Mielas Jonai, ačiū už pagalbą!“ ir savo vardą.
         right: true
-        why: DI parašys naują žinutę. Prašyti galite tiek kartų, kiek norite.
-      - text: Siunčiu Rasai. Ji supras, kad norėjau gero.
-        why: Žinutė jūsų, tad ir skambėti turi kaip jūs. Pirma paprašykite kito varianto.
-      - text: Pradedu naują pokalbį ir viską paaiškinu iš naujo.
-        why: Nereikia. Ką keisti, parašykite po žinute tame pačiame pokalbyje.
-  - question: 'Įklijavote žinutę. Ji prasideda žodžiais „Štai šiltas sveikinimas Rasai:“. Ką darote?'
-    answers:
-      - text: Ištrinu DI žodžius, o pabaigoje parašau savo vardą.
-        right: true
-        why: Rasa turi gauti jūsų žinutę, ne DI pastabas jums. Vardas pabaigoje padaro ją jūsų.
-      - text: Siunčiu taip, kaip yra. Rasa neprieštaraus.
-        why: Ji perskaitys, kad žinutę parašė DI. Ištrinkite DI žodžius prieš žinutę ir po jos.
-      - text: Paprašau DI nusiųsti ją Rasai.
-        why: Siunčiate jūs patys, iš savo pokalbio su ja. Paskutinis žodis – jūsų.
+        why: Žodžiai prieš žinutę ir po jos skirti jums, ne Jonui. Vardas pabaigoje parodo, kad žinutė nuo jūsų.
+      - text: Viską, kaip parašė DI.
+        why: Jonas perskaitys ir DI žodžius jums. Palikite tik pačią žinutę ir pridėkite savo vardą.
+      - text: Nieko nesiunčiu.
+        why: Žinutė gera. Užtenka ištrinti DI žodžius ir pridėti savo vardą.
