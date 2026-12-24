@@ -28,23 +28,23 @@ teaches: [connect-wifi]
 platforms: [android, iphone]
 short:
   - Namuose tinklo pavadinimas ir slaptažodis dažnai būna ant modemo (interneto dėžutės) lipduko. Svečiuose paklauskite šeimininkų.
-  - „Android“ telefone atidarykite **Nustatymai**, paspauskite didinamąjį stiklą, parašykite žodį Wi-Fi ir atidarykite eilutę **„Wi-Fi“**.
-  - „iPhone“ atidarykite **Nustatymai** ir paspauskite **„Wi-Fi“**.
+  - „Android“ telefone atidarykite programėlę **Nustatymai**, paspauskite didinamąjį stiklą, parašykite žodį Wi-Fi ir atidarykite pirmąją eilutę **„Wi-Fi“**.
+  - „iPhone“ atidarykite programėlę **Nustatymai** ir paspauskite **„Wi-Fi“**.
   - Paspauskite tinklo pavadinimą ir įrašykite slaptažodį.
-  - Ekrano kampe atsirado „Wi-Fi“ ženklas (lankeliai)? Prisijungėte. Kitą kartą telefonas prisijungs pats.
+  - Ekrano viršuje atsirado „Wi-Fi“ ženklas (lankeliai)? Prisijungėte. Kitą kartą telefonas prisijungs pats.
 steps:
   - title: Raskite pavadinimą ir slaptažodį
     kind: read
-    text: Jie dažnai būna ant modemo (interneto dėžutės) lipduko, prie „Wi-Fi“ ženklo (1) ir rakto (2). Svečiuose paklauskite šeimininkų.
+    text: Jų ieškokite ant modemo (interneto dėžutės) lipduko. Pavadinimas (1) dažnai pažymėtas „SSID“ arba „WLAN“, slaptažodis (2) – „Password“ arba „Key“. Svečiuose paklauskite šeimininkų.
     image:
       src: media/shared/wifi/router-label.svg
       alt: 'Modemas su dviem antenomis ir jo lipdukas, padidintas. 1 – eilutė su „Wi-Fi“ ženklu, tinklo pavadinimas. 2 – eilutė su rakto ženklu, slaptažodis.'
-    tip: Lipduke jie dažnai užrašyti angliškai. Pavadinimas – „SSID“ arba „WLAN“, slaptažodis – „Password“ arba „Key“.
+    tip: Lipduke vietoj žodžių gali būti ženklai – „Wi-Fi“ lankeliai prie pavadinimo ir raktas prie slaptažodžio.
   - title: Atidarykite „Wi-Fi“ sąrašą
     kind: do
     only: [android]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite žodį Wi-Fi ir atidarykite **„Wi-Fi“** (2).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite didinamąjį stiklą (1). Parašykite žodį Wi-Fi ir atidarykite pirmąją eilutę **„Wi-Fi“** (2).
     image:
       src: media/shared/wifi/android-open.svg
       alt: 'Du telefonai. 1 – nustatymų viršuje apibrėžtas paieškos laukelis su didinamuoju stiklu. 2 – paieškos rezultatuose apibrėžta eilutė su „Wi-Fi“ ženklu.'
@@ -55,7 +55,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Atidarykite **Nustatymai** ir paspauskite **„Wi-Fi“** (1).
+    text: Atidarykite programėlę **Nustatymai** ir paspauskite **„Wi-Fi“** (1).
     image:
       src: media/shared/wifi/iphone-open.svg
       alt: '„iPhone“ nustatymai. 1 – apibrėžta eilutė su „Wi-Fi“ ženklu. Dešinėje ta pati eilutė padidinta.'
@@ -66,7 +66,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Paspauskite savo tinklą (1), įrašykite slaptažodį (2) ir paspauskite **Prisijungti** (3).
+    text: Paspauskite savo tinklą (1) – tą patį pavadinimą, kaip lipduke. Spynelė prie jo reiškia, kad reikės slaptažodžio. Įrašykite jį (2) ir paspauskite **Prisijungti** (3).
     image:
       src: media/shared/wifi/android-join.svg
       alt: 'Du telefonai. 1 – tinklų sąraše apibrėžtas pirmasis tinklas su spynos ženklu. 2 – atsivėrusiame lange apibrėžtas slaptažodžio laukelis. 3 – apibrėžtas tamsus mygtukas po juo.'
@@ -76,7 +76,7 @@ steps:
     kind: do
     only: [iphone]
     away: true
-    text: Paspauskite savo tinklą (1), įrašykite slaptažodį (2) ir paspauskite žodį viršuje dešinėje (3).
+    text: Paspauskite savo tinklą (1) – tą patį pavadinimą, kaip lipduke. Spynelė prie jo reiškia, kad reikės slaptažodžio. Įrašykite jį (2) ir paspauskite žodį viršuje dešinėje (3).
     image:
       src: media/shared/wifi/iphone-join.svg
       alt: 'Du „iPhone“ ekranai. 1 – tinklų sąraše apibrėžtas pirmasis tinklas su spynos ženklu. 2 – apibrėžtas slaptažodžio laukelis. 3 – apibrėžtas žodis viršuje dešinėje.'
@@ -84,10 +84,10 @@ steps:
   - title: Pažiūrėkite į ženklą
     kind: do
     away: true
-    text: Ekrano kampe atsirado „Wi-Fi“ ženklas (lankeliai)? Prisijungėte. Kitą kartą telefonas prisijungs pats.
+    text: Ekrano viršuje atsirado „Wi-Fi“ ženklas (lankeliai)? Prisijungėte. Kitą kartą telefonas prisijungs pats.
     image:
       src: media/shared/wifi/done.svg
-      alt: Telefone tinklų sąrašas, prie pirmojo tinklo mėlyna varnelė. Ekrano kampe apibrėžtas „Wi-Fi“ ženklas. Dešinėje jis padidintas.
+      alt: Telefone tinklų sąrašas, prie pirmojo tinklo mėlyna varnelė. Ekrano viršuje apibrėžtas „Wi-Fi“ ženklas. Dešinėje jis padidintas.
     tip: Ženklo nėra, o tinklų sąraše prie pavadinimo varnelė? Vadinasi, prisijungėte. Kai kuriuose telefonuose ženklas mažas.
 ---
 Pas draugus ar viešbutyje – tas pats: paprašykite tinklo pavadinimo ir slaptažodžio.
