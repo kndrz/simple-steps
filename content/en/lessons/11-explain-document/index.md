@@ -7,7 +7,7 @@ order: 11
 group: work
 reviewed: 2026-12-24
 title: Before you sign a contract, ask AI
-summary: In a minute, AI shows which points of a contract to look at. Find each point in the contract itself.
+summary: In a minute, AI shows which parts of a contract to look at. Find each one in the contract itself.
 minutes: 5
 recipe: how-to
 level: advanced
@@ -88,6 +88,7 @@ steps:
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
       Take a photo of each page of the contract. Find each point AI names on the paper.
+      For a loan or a home contract, ask a lawyer too.
     prompt: What should I look out for before I sign? Give the numbers of the points.
     there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photos, paste the question, then the arrow.
     image:
@@ -95,6 +96,5 @@ steps:
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
       marked: [+, Photos, Photo Library]
     tip: ChatGPT says you have reached a limit? Go on tomorrow, or log in. Free or low-cost legal advice is often offered by your town or city council and by legal aid offices.
-    warning: For a loan or a home contract, ask a lawyer too.
 ---
 Do not sign what you do not understand. AI helps you understand faster, but the decision is yours.
