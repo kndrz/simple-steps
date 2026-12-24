@@ -37,7 +37,7 @@ uses: [take-photo, ask-ai]
 # Pictures: drawings of ChatGPT in a phone's browser (public/media/shared/chatgpt/), shared by every language.
 # Translating: translate ChatGPT's answer in step 1 as it is, or ask once in your language, signed out.
 short:
-  - Take a close photo of the error code on the display, or of the label with numbers.
+  - With your phone, take a close photo of the error code on the display, or of the label with numbers. Do the next steps on the phone too.
   - Press **Open chatgpt.com** below. There, press **+**, **Photos** and choose the photo.
   - 'Ask: “What is this and what does it mean? What can I check without a technician?” Add the brand.'
   - Before you order a part, compare its number with the number on the old one.
@@ -87,7 +87,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a close photo of the error code or the label. Do not repair gas or electrics yourself.
+      Do this step on your phone: take a close photo of the error code or the label, and open ChatGPT there. Do not repair gas or electrics yourself.
     prompt: What is this and what does it mean? What can I check without a technician?
     there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), then paste the question.
     image:

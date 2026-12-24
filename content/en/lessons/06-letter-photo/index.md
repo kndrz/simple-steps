@@ -37,7 +37,7 @@ teaches: [ai-photo, ai-explain]
 platforms: [android, iphone]
 uses: [take-photo, ask-ai]
 short:
-  - Take a photo of the sheet you do not understand.
+  - With your phone, take a photo of the sheet you do not understand. Do the next steps on the phone too.
   - Press **Open chatgpt.com** below. There, press **+**, **Photos** and choose the photo.
   - 'Ask: “Explain this in simple words. What do I have to do, and by when?”'
   - Ask about a word you do not know in the same chat.
@@ -78,7 +78,7 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a photo of the sheet you do not understand. You don't need a ChatGPT account.
+      Do this step on your phone: take a photo of the sheet you do not understand, and open ChatGPT there. You don't need an account.
     prompt: Explain this in simple words. What do I have to do, and by when?
     there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), then paste the question.
     image:
