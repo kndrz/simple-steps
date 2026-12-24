@@ -15,7 +15,7 @@
     "touchWords": "palaikykite pirštą, palaikyti pirštą, pirštu, perbrauk*, fotoaparat*, kamer*",
     "computerWords": "kompiuter*, pele, pelės, ctrl",
     "hardWords": "jungiatės = prisijungiate, jungiasi = prisijungia",
-    "cookieWindows": "chatgpt.com = Atmesti nebūtinus, google.com = Atmesti viską, gemini.google.com = Atmesti viską + Skaityti daugiau, chromewebstore.google.com = Atmesti viską, copilot.com = Reject, claude.ai = Reject",
+    "cookieWindows": "chatgpt.com = Atmesti nebūtinus, forumcinemas.lt = Atmesti, google.com = Atmesti viską, gemini.google.com = Atmesti viską + Skaityti daugiau, chromewebstore.google.com = Atmesti viską, copilot.com = Reject, claude.ai = Reject",
     "offWords": "išjunk*, nuimkite varnel*, atžymėk*",
     "phoneWords": "telefon*",
     "skipWords": "praleiskite, šį žingsnį praleiskite, eikite prie, eikite į, pereikite prie, tik perskaitykite, šį ir kitą žingsnį tik perskaitykite",
@@ -130,6 +130,15 @@
     "here": "Čia buvote praėjusį kartą"
   },
   "player": {
+    "proof": {
+      "pick": "Pasirinkti ekrano kopiją",
+      "again": "Pasirinkti kitą",
+      "paste": "Kompiuteryje laikykite Ctrl ir paspauskite V („Mac“ – Cmd ir V).",
+      "done": "Štai jūsų ekrano kopija. Pavyko!",
+      "alt": "Jūsų ekrano kopija",
+      "wrong": "Tai ne paveikslėlis. Pirmiausia padarykite ekrano kopiją, tada bandykite dar kartą.",
+      "note": "Kopija rodoma tik čia. Ji niekur nesiunčiama ir neišsaugoma."
+    },
     "tabTitle": "{site} · {n}/{total} {lesson}",
     "stepOf": "Žingsnis\u00a0{n} iš\u00a0{total}",
     "back": "Atgal",
@@ -145,6 +154,7 @@
     "lessonDoneText": "Pažanga išsaugota šiame įrenginyje. Tęsti galėsite bet kada.",
     "canNow": "Dabar mokate:",
     "ownTitle": "Išbandykite patys",
+    "detourDone": "Grįžti ten, kur sustojote",
     "detourBackShort": "Grįžti į ankstesnę pamoką",
     "detourBack": "Grįžti prie {n} žingsnio: {title}",
     "nextLesson": "Kita pamoka: {title}",

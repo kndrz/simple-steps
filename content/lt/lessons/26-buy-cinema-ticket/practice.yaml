@@ -3,7 +3,7 @@
 # Verčiant: verčiami žodžiai, id lieka (id:, target:, show:, screen:, step:, icon:). Kinas, filmai ir
 # adresas (….example) išgalvoti; adresas lieka toks pats. DI atsakymai parašyti iš anksto (note:).
 try:
-  step: 1
+  step: 2
   screen: ask-ai
   words:
     site: Kinas „Žvaigždė“
@@ -17,11 +17,9 @@ try:
         title: Šiandien rodome
         films:
           - title: Jūros paslaptis
-            line: 2 val. 5 min.
             icon: sailboat
             times: [{ id: sea-day, text: '15:00' }, { id: sea-evening, text: '18:30' }]
           - title: Meškiukas ir medus
-            line: 1 val. 20 min.
             icon: paw-print
             times: [{ id: bear, text: '16:00' }]
         ask: Noriu vakare pamatyti „Jūros paslaptį“. Ką spausti?
@@ -118,30 +116,27 @@ try:
     show: ticket
 
 check:
-  - question: Perkate kino bilietą ir nesuprantate, ką puslapyje spausti. Ką darote?
-    image:
-      src: media/shared/tickets/film-time.svg
-      alt: 'Kino svetainė telefone, dešinėje padidinta. 1 – diena, 2 – filmo plakatas, 3 – seanso laikas.'
+  - question: Perkate autobuso bilietą internetu ir nežinote, ką spausti toliau. Ką darote?
     answers:
-      - text: Parašau DI, ką matau ekrane, ir klausiu, ką spausti.
+      - text: Padarau ekrano kopiją, nusiunčiu ją DI ir klausiu, ką spausti.
         right: true
-        why: Kuo tiksliau parašote, ką matote, tuo tikslesnis patarimas.
+        why: DI mato tą patį ekraną kaip jūs ir įvardija vieną mygtuką.
+      - text: Spaudžiu visus mygtukus iš eilės.
+        why: Taip galite nueiti ne ten ar net sumokėti. Geriau paklausti DI su ekrano kopija.
       - text: Uždarau puslapį. Matyt, man tai per sunku.
-        why: Kino svetainės tikrai būna painios. Užtenka paklausti apie vieną vietą.
-      - text: Klausiu DI „Kodėl neveikia?“ ir daugiau nieko nerašau.
-        why: DI jūsų ekrano nemato. Parašykite, kokius žodžius ir mygtukus matote.
-  - question: Mokate už bilietą internetu ir užstringate. Klausiate DI. Ko jam nerašote?
+        why: Svetainės būna painios visiems. Užtenka ekrano kopijos ir vieno klausimo.
+  - question: Atsivėrė mokėjimo puslapis, jame matyti jūsų kortelės numeris. Nežinote, ką spausti. Ką darote?
     image:
       src: media/shared/tickets/pay.svg
       alt: 'Užsakymas telefone, dešinėje padidintas. 1 – filmas, diena ir laikas, 2 – laukelis el. paštui, 3 – apmokėjimo būdai.'
     answers:
-      - text: Kortelės numerio ir banko kodų.
+      - text: Klausiu DI žodžiais, be ekrano kopijos.
         right: true
-        why: Kad patartų, DI jų nereikia. Juos rašote tik mokėdami.
-      - text: Kas parašyta ant mygtukų.
-        why: Tai parašyti verta. Pagal mygtukus DI ir pataria.
-      - text: Kokį filmą renkatės.
-        why: Filmą rašyti galima. Sau pasilikite kortelės numerį ir kodus.
+        why: Kortelės numerio DI nereikia. Parašykite, kokius mygtukus matote.
+      - text: Siunčiu ekrano kopiją, kaip ir anksčiau.
+        why: Kopijoje matytųsi kortelės numeris. Čia klauskite žodžiais.
+      - text: Įrašau DI kortelės numerį, kad padėtų greičiau.
+        why: Kortelės numerio ir banko kodų DI niekada nerašykite.
   - question: Už kino bilietą sumokėjote, o laiško su bilietu nematote. Ką darote pirmiausia?
     answers:
       - text: Pažiūriu brukalo aplanke.

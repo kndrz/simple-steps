@@ -1,0 +1,87 @@
+---
+id: 31-take-screenshot
+status: published
+translatedFrom: {lang: lt, source: "283b4a951169", practice: "03ade3ac1b33"}
+order: 31
+group: device
+reviewed: 2026-12-23
+title: Take a screenshot
+summary: A screenshot is a picture of your screen. You can show it to AI or to someone close. You take one in a minute.
+minutes: 3
+recipe: how-to
+level: start
+teaches: [screenshot]
+platforms: [android, iphone, windows, mac]
+short:
+  - On an Android phone, press the power and volume down buttons at the same time.
+  - On an iPhone, press the side and volume up buttons at the same time.
+  - On a Windows computer, hold the Windows key and Shift and press S, then drag across the screen.
+  - On a Mac, hold Control, Shift and Cmd and press 3.
+  - On a phone the screenshot is in your photos. On a computer, paste it with Ctrl and V (on a Mac, Cmd and V).
+explain:
+  diagram: flow
+  parts: [smartphone, {show: camera, look: amber}, helper]
+  alt: 'From left to right: a phone, a yellow camera and a helper.'
+  lines:
+    - It is like taking a photo of your screen, without a camera.
+    - You can send it to AI or to someone close. They see what you see.
+steps:
+  - title: Take a screenshot
+    kind: do
+    only: [android]
+    away: none
+    text: |
+      Try it with this page.
+
+      Press the power button and the volume down button at the same time, then let go. The screen blinks: the screenshot is in your photos.
+    image:
+      src: media/shared/basics/screenshot-android.svg
+      alt: The top of an Android phone, seen from the front. Two buttons on its right edge are circled, the lower end of the long volume button and the short power button under it.
+    tip: Nothing happens? Hold the power button for a few seconds, then press **Screenshot**.
+  - title: Take a screenshot
+    kind: do
+    only: [iphone]
+    away: none
+    text: |
+      Try it with this page.
+
+      Press the side button and the volume up button at the same time, and let go at once. The screenshot fills the screen? Press the tick at the top, then **Save to Photos**.
+    image:
+      src: media/shared/basics/screenshot-iphone.svg
+      alt: The top of an iPhone, seen from the front. Two buttons are circled, the volume up button on its left edge and the side button on its right edge.
+      marked: [side button, volume up button]
+      unmarked: {Save to Photos: later}
+    tip: A small screenshot in the corner of the screen saves itself. On an iPhone with a round Home button, press the Home button and the side button at the same time.
+  - title: Take a screenshot
+    kind: do
+    only: [windows]
+    away: none
+    text: |
+      Try it with this page.
+
+      Hold the Windows key and Shift, and press S (1). The screen goes darker. Hold the mouse button, drag across the page (2) and let go. The computer keeps the screenshot.
+    image:
+      src: media/shared/basics/screenshot-windows.svg
+      alt: 'A keyboard and a screen. 1: the keys S, Shift and the Windows key with four squares, circled. 2: on the darker screen, an area dragged with the mouse, the pointer at its corner circled.'
+  - title: Take a screenshot
+    kind: do
+    only: [mac]
+    away: none
+    text: |
+      Try it with this page.
+
+      Hold Control, Shift and Cmd, and press 3. Nothing changes on the screen, but the Mac keeps a screenshot of the whole screen.
+    image:
+      src: media/shared/basics/screenshot-mac.svg
+      alt: Part of a Mac keyboard. Four keys are circled, the number 3 at the top and Shift, Control and Cmd at the bottom.
+  - title: See your screenshot
+    kind: do
+    away: none
+    proof: true
+    text: |
+      Press **Choose the screenshot**. On a phone your photos open: press the newest one, the screenshot you just took.
+
+      Do you see this page? It worked.
+    tip: 'An iPhone may ask where to take it from: choose the photo library. No screenshot? Go back and take it again.'
+---
+Screenshots on a phone stay in your photos, like any other photo. You can delete one you do not need.

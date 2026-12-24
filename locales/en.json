@@ -130,6 +130,15 @@
     "here": "You were here last time"
   },
   "player": {
+    "proof": {
+      "pick": "Choose the screenshot",
+      "again": "Choose another",
+      "paste": "On a computer, hold Ctrl and press V (on a Mac, Cmd and V).",
+      "done": "Here is your screenshot. It worked!",
+      "alt": "Your screenshot",
+      "wrong": "That is not a picture. Take a screenshot first, then try again.",
+      "note": "The picture is shown only here. It is not sent or saved anywhere."
+    },
     "tabTitle": "{site} · {n}/{total} {lesson}",
     "stepOf": "Step\u00a0{n} of\u00a0{total}",
     "back": "Back",
@@ -145,6 +154,7 @@
     "lessonDoneText": "Your progress is saved on this device. Carry on whenever you like.",
     "canNow": "You can now:",
     "ownTitle": "Try it on your own",
+    "detourDone": "Back to where you were",
     "detourBackShort": "Back to your lesson",
     "detourBack": "Back to step {n}: {title}",
     "nextLesson": "Next lesson: {title}",
