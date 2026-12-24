@@ -3,6 +3,11 @@
  * Words to send to an AI app, with a "Copy" key (`prompt:` on a step; the "Stuck?" sheet). The
  * learner copies them here, pastes them there: nothing to retype between two tabs. The words can be
  * read and selected without JavaScript (src/scripts/prompt-copy.ts shows the key).
+ *
+ * On a narrow screen the words show three lines (player.css); "Show all the text" under them unfolds
+ * the rest, a real button with aria-expanded, shown by the script only when lines are hidden. Without
+ * JavaScript nothing is folded, and a line in the key's place says to select and copy the words.
+ * Screen readers hear the key as "1. Copy the text" (it starts with its visible words, WCAG 2.5.3).
  */
 import Check from '@lucide/astro/icons/check';
 import Copy from '@lucide/astro/icons/copy';
@@ -21,12 +26,30 @@ interface Props {
   primary?: boolean;
   /** Starts with the learner's device ("I use an Android phone."), said by src/scripts/prompt-copy.ts. */
   device?: boolean;
+  /** Unique in the page: the step's box and the one in "Stuck?" stand on the same page. */
+  id?: string;
 }
-const { text, lang, labelLang, textLang, order, primary = false, device = false } = Astro.props;
+const { text, lang, labelLang, textLang, order, primary = false, device = false, id = 'prompt-step' } = Astro.props;
 const t = makeT(lang);
 ---
 <div class="prompt" data-prompt>
-  <p class="prompt-text" data-prompt-text lang={textLang}>{device && <span data-device-words data-android={t('prompt.device.android')} data-iphone={t('prompt.device.iphone')} data-computer={t('prompt.device.computer')} />}{text}</p>
+  <div class="prompt-words">
+  <p class="prompt-text" id={`${id}-text`} data-prompt-text lang={textLang}>{device && <span data-device-words data-android={t('prompt.device.android')} data-iphone={t('prompt.device.iphone')} data-computer={t('prompt.device.computer')} />}{text}</p>
+  <button
+    type="button"
+    class="prompt-more"
+    lang={labelLang}
+    aria-controls={`${id}-text`}
+    aria-expanded="false"
+    data-prompt-more
+    data-more={t('prompt.more')}
+    data-less={t('prompt.less')}
+    hidden
+  >
+    {t('prompt.more')}
+  </button>
+  </div>
+  <p class="prompt-nojs" lang={labelLang} data-prompt-nojs>{order && <span class="open-n">{order}.</span>} {t('prompt.noScript')}</p>
   <button
     type="button"
     class:list={['button prompt-copy', { 'button-secondary': !order && !primary }]}
@@ -35,9 +58,66 @@ const t = makeT(lang);
     data-copied={t('prompt.copied')}
     data-say={t('prompt.say')}
     data-failed={t('prompt.failed')}
+    data-failed-touch={t('prompt.failedTouch')}
     hidden
   >
-    <Copy class="icon prompt-icon-copy" /><Check class="icon prompt-icon-done" />{order && <span class="open-n">{order}.</span>}<span data-prompt-label>{t('prompt.copy')}</span>
+    <Copy class="icon prompt-icon-copy" /><Check class="icon prompt-icon-done" />{order && <span class="open-n">{order}.</span>}<span data-prompt-label>{t('prompt.copy')}</span><span class="visually-hidden" data-prompt-what> {t('prompt.copyWhat')}</span>
   </button>
   <p class="prompt-status" role="status" lang={labelLang} data-prompt-status></p>
 </div>
+<style>
+  /* Folded only once the script can unfold it: without JavaScript every line shows. */
+  .prompt:not([data-ready]) .prompt-text {
+    display: block;
+  }
+  .prompt[data-ready] .prompt-nojs {
+    display: none;
+  }
+  .prompt-nojs {
+    margin: 0;
+  }
+  /* A plain text key over the end of the third line, on the box's own colour: folded, the Do block
+     keeps its height (the Open key stays on a 360 x 640 phone's first screen). 48px tall to press;
+     pressing the words under it unfolds them too. Unfolded, it follows the words. */
+  .prompt-words {
+    position: relative;
+  }
+  .prompt-more {
+    position: absolute;
+    inset-inline-end: 0;
+    bottom: 0;
+    padding: 0 0 0 1.5em;
+    border: 0;
+    background: linear-gradient(to right, transparent, var(--card) 1.2em);
+    color: var(--link, var(--ink));
+    font: inherit;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+  }
+  /* The press area, 48px tall, around the key's one line: the focus ring hugs the words only. */
+  .prompt-more::before {
+    content: '';
+    position: absolute;
+    inset: calc((1.4em - 3rem) / 2 - 0.25rem) 0 calc((1.4em - 3rem) / 2 + 0.25rem); /* clear of Copy below */
+  }
+  .prompt-more[aria-expanded='true'] {
+    position: relative;
+    bottom: auto;
+    margin: calc(-1 * var(--s-1)) 0 var(--s-2);
+    padding: 0;
+    background: none;
+  }
+  /* Text twice as big: the key would wrap over the folded words, so it goes under them. */
+  @container (max-width: 12rem) {
+    .prompt-more {
+      position: static;
+      padding: 0;
+      background: none;
+    }
+  }
+  .prompt-more[hidden] {
+    display: none;
+  }
+</style>

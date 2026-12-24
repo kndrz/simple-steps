@@ -583,9 +583,14 @@
   },
   "prompt": {
     "copy": "Kopijuoti",
+    "copyWhat": "tekstą",
     "copied": "Nukopijuota",
     "say": "Nukopijuota.",
-    "failed": "Nukopijuoti nepavyko. Pažymėkite tekstą ir nukopijuokite patys.",
+    "more": "Rodyti visą tekstą",
+    "less": "Rodyti mažiau",
+    "noScript": "Pažymėkite tekstą ir nukopijuokite.",
+    "failed": "Nukopijuoti nepavyko. Tekstas pažymėtas: paspauskite „Ctrl“ ir „C“ („Mac“ – „Cmd“ ir „C“).",
+    "failedTouch": "Nukopijuoti nepavyko. Palaikykite pirštą ant teksto ir meniu pasirinkite „Kopijuoti“.",
     "device": {
       "android": "Naudoju „Android“ telefoną.",
       "iphone": "Naudoju „iPhone“.",

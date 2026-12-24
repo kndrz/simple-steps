@@ -83,7 +83,7 @@ test("every step with open: has its key: the step's url in a new tab, its words 
     // Its words, and its number after a box of words to copy ("2." before "Open „ChatGPT“").
     const shown = await key.evaluate((a) => ({
       n: a.querySelector(':scope > .open-n')?.textContent?.trim() ?? '',
-      words: [...a.querySelectorAll(':scope > span:not(.open-n)')]
+      words: [...a.querySelectorAll(':scope > span:not(.open-n, .visually-hidden)')]
         .map((w) => w.textContent)
         .join('')
         .replace(/\s+/g, ' ')

@@ -583,9 +583,14 @@
   },
   "prompt": {
     "copy": "Copy",
+    "copyWhat": "the text",
     "copied": "Copied",
     "say": "Copied.",
-    "failed": "Could not copy. Select the text and copy it yourself.",
+    "more": "Show all the text",
+    "less": "Show less",
+    "noScript": "Select the text and copy it.",
+    "failed": "Copying did not work. The text is selected: press Ctrl and C (on a Mac, Cmd and C).",
+    "failedTouch": "Copying did not work. Hold a finger on the text and choose Copy in the menu.",
     "device": {
       "android": "I use an Android phone.",
       "iphone": "I use an iPhone.",
