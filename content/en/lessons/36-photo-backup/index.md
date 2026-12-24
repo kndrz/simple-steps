@@ -109,6 +109,6 @@ steps:
       unmarked: {Photos: earlier}
     tip: 'The copies upload while the phone is on Wi-Fi. Look again in a few hours: it will say done.'
 ---
-A photo deleted on the phone also goes from the backup. One deleted by mistake can still be brought back for 30 days: in the **Photos** app, press **Collections**, then **Trash** on an Android phone or **Recently Deleted** on an iPhone.
+A photo deleted on the phone also goes from the backup. One deleted by mistake can still be brought back for 30 days. In the **Photos** app, press **Collections**, then **Trash** on an Android phone or **Recently Deleted** on an iPhone.
 
 On a new phone, sign in to the same Google or Apple account: the photos come back by themselves.
