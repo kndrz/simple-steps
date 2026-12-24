@@ -18,7 +18,7 @@ status: published
 order: 112
 group: safe
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "a7c2d7cc751e", practice: "ac7fb1c352fa"}
+translatedFrom: {lang: lt, source: "b4b02961057b", practice: "3f47fb325a25"}
 title: Block an unwanted number
 summary: The same unknown number keeps calling? Block it in a minute, and it can no longer get through.
 minutes: 3
@@ -29,7 +29,7 @@ platforms: [android, iphone]
 short:
   - Open the **Phone** app and its calls list.
   - On Android, press the call, then **Block / report spam**.
-  - On iPhone, press ⓘ next to the number, scroll down and press the red **Block Caller**.
+  - On iPhone, press ⓘ next to the number, or the number itself if there is no ⓘ. Scroll down and press the red **Block Caller**.
   - The phone asks once more. Confirm, and this number can no longer get through.
 steps:
   - title: When it helps
@@ -58,7 +58,7 @@ steps:
     only: [iphone]
     away: true
     text: |
-      Open the **Phone** app and its calls list. Press ⓘ next to that number (1). Scroll down and press the red **Block Caller** (2).
+      Open the **Phone** app and its calls list. Press ⓘ next to that number (1). No ⓘ? Press the number itself, not the blue phone. Scroll down and press the red **Block Caller** (2).
     image:
       src: media/shared/basics/block-find-iphone.svg
       alt: 'Two iPhones. 1: in the calls list, the letter i in a circle next to the top number is outlined. 2: at the bottom of the page that opened, a red line is outlined.'
@@ -90,4 +90,4 @@ steps:
       alt: 'Two iPhones. 1: in the box that came up at the bottom, the red line is outlined. Then, at the bottom of the page, that line is blue.'
       marked: [Block Contact]
 ---
-This number can no longer get through to you. Scammers sometimes call from another number: then hang up again and block that number the same way.
+Scammers sometimes call from another number. Then hang up and block that number the same way.
