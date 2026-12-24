@@ -33,7 +33,7 @@
 id: 21-ai-in-browser
 status: published
 translatedFrom: {lang: lt, source: "5bcbff4c4cdc", practice: "9900845f5c54"}
-countryChecked: [step 1 tip, step 2 tip]
+countryChecked: [short 1, step 1 tip, step 2 tip]
 order: 21
 group: safe
 reviewed: 2026-12-20
@@ -48,10 +48,10 @@ teaches: [browser-ai]
 uses: [ask-ai, ai-agent, browser-extension]
 platforms: [windows, mac, chromebook]
 short:
-  - 'Browsers now have AI built in: Copilot in Edge, Gemini in Chrome. A button at the top right opens it next to the page.'
+  - 'Browsers now have AI built in: Copilot in Edge, Gemini in Chrome (not offered in every country yet). A button at the top right opens it next to the page.'
   - When you ask it something, it reads the page you have open. Keep it closed on bank, health and government pages.
   - Some AI can also click and type for you. That is called an agent. It can do whatever you can do in the browser.
-  - 'Three rules for an agent: never near your money or documents, watch it work, type passwords yourself.'
+  - 'Three rules for an agent: keep it away from your money and documents, watch it while it works, type passwords yourself.'
   - You do not have to use any of it. A button in the panel stops the agent, and a switch in the browser settings turns the AI off.
 explain:
   image: media/shared/explain/at-your-desk.svg
@@ -63,6 +63,7 @@ explain:
     - Some fill in forms for you. Never near money, never unwatched.
 # Facts of one country: a fork rewrites these places (docs/LESSONS.md#country-facts).
 country:
+  short 1: where the built-in AI is not offered yet (here in general words)
   step 1 tip: which built-in AI is offered in the country today, with its source
   step 2 tip: where the built-in AI is not offered yet (here in general words)
 steps:
@@ -163,23 +164,22 @@ steps:
       src: media/shared/browser/hidden-text.svg
       alt: A web page with normal lines of text and, in a red dashed frame, faint lines that a person cannot see, with a warning sign. A red arrow goes from them to the AI, drawn with an eye and a mouse pointer.
     tip: The companies that make agents say that they cannot stop this completely.
-  - title: Where Edge's switch is
-    kind: read
+  - title: Switch it off in Edge
+    kind: do
+    away: browser
     text: |
-      In Edge, press the three dots at the top right (1), then **Settings** (2). Open **Copilot and AI** (3). The switch is **Allow Copilot to read context clues on the web** (4).
+      In Edge, press the three dots at the top right (1), then **Settings** (2). Open **Copilot and AI** (3). Switch off **Allow Copilot to read context clues on the web** (4).
 
-      You switch it off in the next step. Back to this lesson: press its tab at the top of the window.
+      No Edge? Press **Continue**.
     image:
       src: media/shared/browser/ai-off-edge.svg
       alt: 'Browser settings. 1: the three dots at the top right. 2: the line with a cog in their menu. 3: the line with a speech bubble on the left. 4: the first switch, still on.'
       marked: [three dots, Settings, Copilot and AI, Allow Copilot to read context clues on the web]
     tip: With the switch off, Copilot no longer reads your pages. These names change often. Look for a line with the word AI or Copilot in it.
-  - title: Switch it off
+  - title: Switch it off in Chrome
     kind: do
     away: browser
     text: |
-      In Edge, switch it off as step 9 shows.
-
       In Chrome, press the three dots (1), then **Settings** (2). Open **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5).
 
       Not there? Nothing to switch off: press **Continue**.
@@ -203,6 +203,6 @@ steps:
 ---
 Chrome, Edge and other browsers now come with AI. It can explain the page you are reading. Some of it can even click for you.
 
-This lesson shows what that AI sees, where it has no place and how to switch it off. Most of it is reading. Only steps 2 and 10 ask you to do something on a computer.
+This lesson shows what that AI sees, where it has no place and how to switch it off. Most of it is reading. Only steps 2, 9 and 10 ask you to do something on a computer.
 
 The pictures are simple drawings. The real screen has more words on it, but everything is in the same place.
