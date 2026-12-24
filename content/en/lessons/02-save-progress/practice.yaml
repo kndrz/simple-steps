@@ -4,10 +4,10 @@
 check:
   - question: Someone calls. They say they are from this website and need the 6-digit code from your email. What do you do?
     answers:
-      - text: Do not tell it. End the call.
+      - text: Don't give the code. End the call.
         right: true
         why: Whoever holds the code gets in as you. This website never asks for it.
-      - text: Read out the 6 numbers. The call is from the website.
+      - text: Read out the code. The call is from the website.
         why: Type the code only on this website, and never tell it to anyone.
       - text: Send it to them by email.
         why: By phone or by email, the code is for you only. Type it on this website yourself.
@@ -20,9 +20,9 @@ check:
         right: true
         why: The website finds your progress by your email address. Your finished lessons appear there too.
       - text: A new one, for the new phone.
-        why: A new address starts empty. Type the same one.
+        why: A new address starts with nothing saved. Type the same one.
       - text: Any address. The website knows me.
-        why: On a new phone it does not know you yet. Only the same address brings your lessons.
+        why: On a new phone it does not know you yet. Only the same address brings back your lessons.
   - question: You pressed **Send me the code**, but no email came. What do you do?
     answers:
       - text: Look in the “Spam” folder, or press **Send a new code**.

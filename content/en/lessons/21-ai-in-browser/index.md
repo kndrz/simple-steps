@@ -180,7 +180,7 @@ steps:
     kind: do
     away: browser
     text: |
-      In Chrome, press the three dots (1), then **Settings** (2). Open **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5). Back to this lesson: press its tab at the top of the window.
+      Press the three dots (1), then **Settings** (2). Open **AI innovations** (3), then **Gemini in Chrome** (4). Lower down, switch off **Share current tab by default** (5). Back to this lesson: press its tab at the top of the window.
 
       Not using Chrome, or no such lines? Press **Continue**.
     image:

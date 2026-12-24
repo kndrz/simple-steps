@@ -23,7 +23,7 @@
 # Translating: translate ChatGPT's answers in step 1 as they are, or ask once in your language, signed out.
 id: 06-letter-photo
 status: published
-translatedFrom: {lang: lt, source: "ec91c3e269c4", practice: "c845479e8286"}
+translatedFrom: {lang: lt, source: "1a6ff15d0b1a", practice: "c214ac89d5f0"}
 order: 6
 group: life
 reviewed: 2026-12-24
@@ -48,7 +48,7 @@ explain:
   lines:
     - It is like a counter clerk who reads official letters all day.
     - 'You get plain words back: what they want, how much, by when.'
-    - It reads fast and can misread a number. The paper itself counts.
+    - It reads fast and can misread a number. What the paper says counts.
 steps:
   - title: 'See it: a letter and an explanation'
     kind: read
@@ -77,14 +77,14 @@ steps:
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Take a photo of the sheet you do not understand. You need no ChatGPT account.
+      Take a photo of the sheet you do not understand. You don't need a ChatGPT account.
     prompt: Explain this in simple words. What do I have to do, and by when?
-    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo of the sheet, paste the question, then the arrow.
+    there: There, press **+** (1), **Photos** (2) or **Photo Library** (3), choose the photo of the sheet, paste the question, then press the arrow.
     image:
       src: media/shared/chatgpt/phone-plus.svg
       alt: 'Two phones with ChatGPT. Android, left: 1 the plus sign, 2 the second menu line, a picture. iPhone, right: 1 its plus sign, 3 the first line of its own menu, a picture.'
       marked: [+, Photos, Photo Library]
-    tip: ChatGPT says you have reached a limit? Go on tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (iPhone, **Take Photo**).
+    tip: ChatGPT says you have reached a limit? Try again tomorrow, or log in. No photo yet? Press **Camera** instead of **Photos** (on an iPhone, **Take Photo**).
   - title: Ask more
     kind: do
     text: |
@@ -95,6 +95,6 @@ steps:
     tip: No need to send the sheet again. AI remembers the chat. Answer too hard to follow? Write “Explain it more simply”.
     warning: Compare the date and the amount with the sheet. AI can be wrong.
 ---
-Any printed sheet works: a bill, an office's notice, a manual.
+Any printed sheet works: a bill, a notice from an office, a manual.
 
 AI explains what it says. What to do about it is your decision.
