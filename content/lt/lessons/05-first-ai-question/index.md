@@ -1,39 +1,40 @@
 ---
-# Facts checked 2026-12-14 (not learner text):
+# Facts checked (not learner text):
 # - ChatGPT works without an account "in supported countries, including Europe and the UK"; chats are
 #   not saved while logged out: https://help.openai.com/en/articles/9125172-how-can-i-use-chatgpt-without-an-account
-# - chatgpt.com answers a script with a check for robots (HTTP 403), so every picture is a drawing of
-#   ChatGPT's own layout without its words (public/media/shared/chatgpt/): the address, the name, the real
-#   places of the buttons. Real screenshots are an option: capture/manual/05-first-ai-question.md.
-# - ChatGPT's buttons are described by place and shape, not by name. Named in the tip of step 1, as
-#   chatgpt.com shows them logged out in Lithuanian (read off the page 2026-12-16): "Prisijungti" and
-#   "Registruotis nemokamai" at the top, the question field in the middle. On a phone only
-#   "Prisijungti" shows, at the top right (review round clear-r2, 2026-12-19).
-# - Cookie window: chatgpt.com, signed out, EU, phone, read 2026-12-19: „Naudojame slapukus“, keys
-#   **Atmesti nebūtinus** / **Priimti visus** (short version, step 1; rule first-visit). Read again live
-#   2026-12-20 (phone, LT): the same keys. Step 1's picture is this window (cookies.svg), not the address bar.
-# Translating: the step 4 tip says AI also understands text typed without Lithuanian letters.
-#   Name your own language's letters, or drop that sentence.
+# - Asked live 2026-12-23 on chatgpt.com, signed out, in Lithuanian, on a phone-sized screen (360x640,
+#   Chromium set up as a phone, not a real phone): „Kaip pašalinti kalkes iš virdulio?“, then „Trumpiau.“,
+#   then „Ką pagaminti vakarienei iš bulvių ir kiaušinių?“. All three in one chat, no sign-in wall.
+#   Step 1 shows the first two answers, shortened: the first went on with a second way (vinegar) and
+#   advice; emojis dropped. ChatGPT answers with „tu“: kept, that is how it talks.
+# - Read off the same page that day: a cookie window first, „Naudojame slapukus“, keys „Atmesti nebūtinus“ /
+#   „Priimti visus“ (the Open key names it); the box says „Klauskite „ChatGPT““; a microphone
+#   („Diktavimo pradžia“) shows while signed out (step 4 tip; dictation itself not tried); the send key
+#   is round, with an arrow; „Prisijungti“ at the top right; under the box „„ChatGPT“ yra DI ir gali klysti.“
+# - 2026-12-23, rewritten (See, Do, Your own, Test). A do step cannot carry an example (rule kind wants a
+#   picture, rule example refuses both), so the „Trumpiau“ turn of step 3 is shown in step 1.
+# Every picture is a drawing of ChatGPT in a phone's browser, without its words (public/media/shared/chatgpt/).
+# Translating: translate ChatGPT's answers in step 1 as they are, or ask the question once in your
+#   language, signed out, and use that answer, shortened.
 id: 05-first-ai-question
 status: published
 order: 5
 group: ai
-reviewed: 2026-12-19
+reviewed: 2026-12-23
 title: Pirmasis klausimas dirbtiniam intelektui
-summary: Kas yra dirbtinis intelektas (DI) ir kaip jo ko nors paklausti paprastais žodžiais. Jokių specialių komandų, jokio „teisingo“ būdo.
-minutes: 15
+summary: Užduokite pirmąjį klausimą „ChatGPT“ paprastais žodžiais. Paskyros nereikia.
+minutes: 5
 recipe: how-to
-practiceFirst: true
 level: confident
 ai-stage: ask
 teaches: [ask-ai]
 uses: [type-text]
 short:
-  - Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais, raštu arba balsu.
-  - Žemiau paspauskite **Atidaryti chatgpt.com** (paskyros nereikia). Pirmiausia atsivėrė langas apie slapukus? Paspauskite **Atmesti nebūtinus**.
-  - Parašykite klausimą taip, kaip klaustumėte žmogaus. Atsakymas per ilgas ar per sudėtingas? Parašykite „trumpiau“ arba „paaiškink paprastai“.
+  - Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais.
+  - Žemiau paspauskite **Atidaryti chatgpt.com**. Paskyros nereikia.
+  - Parašykite klausimą taip, kaip klaustumėte žmogaus, ir spauskite rodyklę.
+  - Atsakymas per ilgas? Parašykite **Trumpiau**.
   - DI kartais klysta, nors kalba užtikrintai. Svarbius dalykus pasitikrinkite.
-  - Slaptažodžių ir kortelės PIN kodų DI siųsti nereikia.
 open: https://chatgpt.com
 explain:
   image: media/shared/explain/ai-helper.svg
@@ -44,65 +45,64 @@ explain:
     - Atsako iš to, ką prisimena. Kartais suklysta, bet kalba vis tiek užtikrintai.
     - Todėl tai, kas svarbu, pasitikrinkite dar kitur.
 steps:
-  - title: Atidarykite „ChatGPT“
+  - title: 'Pažiūrėkite: klausimas ir atsakymas'
+    kind: read
+    text: Klauskite paprastais žodžiais, kaip žmogaus. Atsakymas per ilgas? Parašykite „Trumpiau“.
+    example:
+      app: ChatGPT
+      turns:
+        - me: Kaip pašalinti kalkes iš virdulio?
+        - ai: |
+            Kalkes iš virdulio lengvai pašalinsi naudodamas actą arba citrinos rūgštį. Štai du veiksmingi būdai:
+
+            **1. Su citrinos rūgštimi**
+
+            - Įpilk į virdulį apie 0,5–1 l vandens.
+            - Įberk 1–2 valgomuosius šaukštus citrinos rūgšties.
+            - Užvirink vandenį.
+            - Palik 15–20 minučių.
+            - Išpilk vandenį ir gerai išskalauk virdulį.
+            - Dar kartą užvirink švarų vandenį ir jį išpilk.
+
+            **2. Su actu** …
+        - me: Trumpiau.
+        - ai: |
+            Į virdulį įpilk 1 litrą vandens, įberk 1–2 šaukštus citrinos rūgšties.
+
+            1. Užvirink.
+            2. Palik 15–20 min.
+            3. Išpilk ir išskalauk.
+            4. Užvirink švarų vandenį ir išpilk.
+  - title: Paklauskite to paties
     kind: do
     open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Pirma užbaikite praktiką šiame ekrane. Tada paspauskite **Atidaryti chatgpt.com** – tikrasis „ChatGPT“ atsivers naujame skirtuke.
-
-      Langas apie slapukus? Paspauskite **Atmesti nebūtinus**. Paskyros nereikia.
+      „ChatGPT“ paskyros nereikia. Atsakymas atsiras per kelias sekundes.
+    there: Ten palaikykite pirštą laukelyje, spauskite **Įklijuoti**, tada rodyklę.
+    prompt: Kaip pašalinti kalkes iš virdulio?
     image:
-      src: media/shared/chatgpt/cookies.svg
-      alt: 'Kompiuterio naršyklė ir telefonas, abiejuose – chatgpt.com. Apačioje langas apie slapukus su dviem mygtukais: apibrėžtas šviesus „Atmesti nebūtinus“, šalia tamsus „Priimti visus“.'
-      marked: [Atmesti nebūtinus]
-    tip: '**Prisijungti** puslapio viršuje (kompiuteryje ir **Registruotis nemokamai**) skirti paskyrai. Jos nereikia: klausimą rašykite laukelyje per vidurį.'
-  - title: Parašykite klausimą
+      src: media/shared/chatgpt/phone-paste.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Pirštas laikomas teksto laukelyje. Dešinėje padidinta: mažame tamsiame meniu virš piršto apibrėžtas pirmasis pasirinkimas – įklijuoti.'
+      marked: [Įklijuoti]
+    tip: 'Įklijuoti telefone: palaikykite pirštą ant laukelio ir paspauskite **Įklijuoti**. Kompiuteryje: spustelėkite laukelį, tada „Ctrl“ ir „V“ („Mac“ – „Cmd“ ir „V“).'
+  - title: 'Parašykite: Trumpiau'
     kind: do
     text: |
-      Paspauskite teksto laukelį ekrano viduryje arba apačioje. Parašykite klausimą taip, kaip klaustumėte žmogaus. Pavyzdžiui:
-
-      **Kaip pašalinti kalkes iš virdulio?**
-
-      Paspauskite apvalų mygtuką su rodykle.
+      Tame pačiame pokalbyje parašykite **Trumpiau** (1) ir spauskite rodyklę (2). Atsiras trumpesnis atsakymas.
     image:
-      src: media/shared/chatgpt/send.svg
-      alt: „ChatGPT“ puslapis, teksto laukelyje parašytas klausimas. Laukelio dešinėje apibrėžtas apvalus mygtukas su rodykle.
-  - title: Perskaitykite atsakymą
+      src: media/shared/chatgpt/phone-shorter.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com. Dešinėje padidinta: po pirmuoju atsakymu 1 žymi laukelyje įrašytą, dar neišsiųstą trumpą prašymą, 2 – apvalų mygtuką su rodykle.'
+      marked: [Trumpiau, rodyklę]
+    tip: Per sudėtinga? Parašykite „Paaiškink paprasčiau“. Klausimo kartoti nereikia – DI prisimena pokalbį.
+  - title: Dabar – jūsų klausimas
     kind: do
+    open: {url: https://chatgpt.com, name: ChatGPT}
     text: |
-      Atsakymas atsiranda po kelių sekundžių, žodis po žodžio. Palaukite, kol tekstas sustos.
-
-      Ilgą atsakymą slinkite pirštu arba pelės ratuku.
+      Paklauskite to, kas jums šiandien rūpi. Pavyzdžiui: **Ką pagaminti vakarienei iš bulvių ir kiaušinių?**
+    there: Ten parašykite klausimą ir spauskite rodyklę.
     image:
-      src: media/shared/chatgpt/answer.svg
-      alt: „ChatGPT“ puslapis. Viršuje dešinėje – klausimas, po juo – atsakymas. Atsakymas apibrėžtas.
-    tip: Kai tai svarbu – sveikata, pinigai, dokumentai – atsakymą pasitikrinkite kitur.
-  - title: Paprašykite trumpiau arba paprasčiau
-    kind: do
-    text: |
-      DI prisimena, apie ką kalbate. Klausimo kartoti nereikia.
-
-      Tame pačiame laukelyje parašykite trumpą prašymą, pavyzdžiui, **Trumpiau** arba **Paaiškink paprastais žodžiais** (1). Vėl paspauskite mygtuką su rodykle (2). Po jūsų prašymu atsiras naujas, trumpesnis atsakymas.
-    image:
-      src: media/shared/chatgpt/shorter.svg
-      alt: „ChatGPT“ puslapis su ilgu atsakymu. Teksto laukelyje po juo 1 žymi įrašytą, dar neišsiųstą trumpą prašymą, 2 – apvalų mygtuką su rodykle.
-      marked: [Trumpiau, Paaiškink paprastais žodžiais, rodykle]
-    tip: Rašybos klaidos netrukdo. DI supras ir be lietuviškų raidžių.
-  - title: Užduokite savo klausimą
-    kind: do
-    text: |
-      Dabar paklauskite to, kas rūpi jums. Keli pavyzdžiai:
-
-      - Ką pagaminti vakarienei iš bulvių ir kiaušinių?
-      - Kaip mandagiai atsisakyti kvietimo?
-      - Paaiškink, kas yra palūkanos.
-    image:
-      src: media/shared/chatgpt/ask-more.svg
-      alt: '„ChatGPT“ puslapis: klausimas, atsakymas, o apačioje – tuščias teksto laukelis naujam klausimui. Laukelis apibrėžtas.'
-    tip: Neprisijungus pokalbiai neišsaugomi. Kitą kartą tiesiog pradėsite iš naujo.
+      src: media/shared/chatgpt/phone-send.svg
+      alt: '„ChatGPT“ telefone, viršuje – chatgpt.com, teksto laukelyje – parašytas klausimas. Dešinėje padidinta: apibrėžtas apvalus siuntimo mygtukas su rodykle.'
+    tip: Nepatogu rašyti? Laukelyje spauskite mikrofoną ir pasakykite klausimą.
 ---
 Dirbtinis intelektas (DI) – tai programa, su kuria kalbatės paprastais žodžiais. Ji atsako per kelias sekundes. Specialių komandų nėra.
-
-Paveikslėliai – „ChatGPT“ ekrano piešiniai be užrašų. Pažymėta vieta – ta, kurią reikia spausti.
-
-Šią pamoką patogu skaityti viename įrenginyje, o klausimą rašyti kitame. Turite tik vieną? Tinka ir jis: kiekviename žingsnyje parašyta, kaip pereiti tarp šios pamokos ir „ChatGPT“.

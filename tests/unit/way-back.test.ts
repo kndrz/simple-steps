@@ -257,8 +257,8 @@ describe('the real lessons', () => {
       expect(lines('01-email') ?? []).toEqual(
         lines('01-email') ? [undefined, ...Array(5).fill(google), { ...google, app: true }, google] : [],
       );
-      const chat = { site: lines('05-first-ai-question')?.[1]?.site, url: lines('05-first-ai-question')?.[1]?.url };
-      expect(lines('05-first-ai-question') ?? []).toEqual(lines('05-first-ai-question') ? [undefined, ...Array(4).fill(chat)] : []);
+      const chat = { site: lines('05-first-ai-question')?.[2]?.site, url: lines('05-first-ai-question')?.[2]?.url }; // rewritten 2026-12-24: see, ask, shorter, your own
+      expect(lines('05-first-ai-question') ?? []).toEqual(lines('05-first-ai-question') ? [undefined, undefined, chat, undefined] : []);
       // The names the learner sees on the tabs (a fork's copy may name them otherwise).
       if (lang === 'lt' || lang === 'en') {
         expect([google, chat]).toEqual(

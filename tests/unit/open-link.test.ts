@@ -202,7 +202,7 @@ describe('rule open', () => {
 
   it('the Try it step practises typing: the practice asks for it, never the step text (review clear-r2)', () => {
     // Lesson 5's practice: typing chatgpt.com into a look-alike browser, on step 1.
-    const practice = practiceSchema.parse(parse(readFileSync('content/en/lessons/05-first-ai-question/practice.yaml', 'utf8')));
+    const practice = practiceSchema.parse(parse(readFileSync('tests/fixtures/try-and-check.yaml', 'utf8')));
     expect(open(lesson({ text: 'First finish the practice on this screen.', image: undefined }), practice)).toEqual([]);
     expect(open(lesson({ text: 'Type **chatgpt.com** in the address bar above.', image: undefined }), practice)).toEqual([
       expect.objectContaining({ rule: 'open', where: 'step 1' }),
@@ -268,12 +268,12 @@ describe('rule open beyond the steps: every text a learner reads', () => {
   });
 
   it('Check yourself and the end of Try it are read too; the Try it screen itself is not', () => {
-    const practice = practiceSchema.parse(parse(readFileSync('content/en/lessons/05-first-ai-question/practice.yaml', 'utf8')));
+    const practice = practiceSchema.parse(parse(readFileSync('tests/fixtures/try-and-check.yaml', 'utf8')));
     const at = (p: typeof practice) =>
       open(lesson({ open: 'https://chatgpt.com', text: 'Press **Open chatgpt.com**.' }), p).map((i) => i.where);
     expect(at(practice)).toEqual([]);
     const [q] = practice.check ?? [];
-    if (!q) throw new Error('lesson 5 has Check yourself');
+    if (!q) throw new Error('the fixture has Check yourself');
     const wrong = { ...practice, check: [{ ...q, answers: q.answers.map((a, i) => (i ? a : { ...a, why: 'Then open chatgpt.com.' })) }] };
     expect(at(wrong)).toEqual(['practice › check › question 1 › why']);
     const done = {

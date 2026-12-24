@@ -1373,6 +1373,11 @@ main:has(> .player) {
   color: var(--ink-soft);
   font-weight: 600;
 }
+/* A received message copies whole on a long press (lesson 25 copies it by hand). */
+.example-got > p:not(.example-from) {
+  user-select: all;
+  -webkit-user-select: all;
+}
 .example-got {
   margin: 0 0 var(--s-3);
   padding: var(--s-3);

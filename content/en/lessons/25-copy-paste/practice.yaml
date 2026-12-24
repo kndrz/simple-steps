@@ -1,82 +1,34 @@
-# "Try it" and "Check yourself" for lesson 25 (docs/LESSONS.md, "Try it").
-# Translating: translate the words, keep the ids (id:, target:, show:, screen:, step:). The name Ana and the
-# address are made up. copy: and paste: are the words your language's phones show when you hold a finger on text.
-# hold: true asks a finger to stay on the part; a mouse click is enough.
-try:
-  step: 1
-  screen: messages
-  words:
-    title: Ana
-    placeholder: Message
-    messages:
-      - id: address
-        text: 'The new address of the clinic: 12 Linden Street, second floor.'
-      - id: thanks
-        mine: true
-        text: Thank you!
-    copy: Copy
-    paste: Paste
-  tasks:
-    - do: tap
-      hold: true
-      target: address
-      show: chat
-      ask: Hold your finger on Ana's message with the address until a menu opens.
-      wrong:
-        thanks: That is your own message. Hold your finger on Ana's message with the address.
-      feedback:
-        right: The message is selected, and a menu opened.
-        again: Ana's message with the address is the one on the left.
-        hint: Hold your finger on the message that starts with The new address.
-    - do: tap
-      target: copy
-      show: menu
-      ask: Press **Copy**.
-      feedback:
-        right: Copied. The phone keeps the text until you paste it.
-        again: Copy is in the menu under the message.
-        hint: Press the line with the word Copy and two small sheets.
-    - do: tap
-      hold: true
-      target: box
-      show: chat
-      ask: Hold your finger in the box under the messages until a bubble appears.
-      wrong:
-        address: That is the message you copied already. Now hold your finger in the box under the messages.
-      feedback:
-        right: A bubble with the word Paste appeared.
-        again: The box is the long white field under the messages.
-        hint: Hold your finger on the field with the grey word Message.
-    - do: tap
-      target: paste
-      show: paste
-      ask: Press **Paste**.
-      feedback:
-        right: The address is in the box. You can send it or change it first.
-        again: Paste is in the dark bubble over the box.
-        hint: Press the dark bubble with the word Paste.
-  done:
-    text: You copied a message and pasted it into the box. Next, the same for real.
-    show: pasted
-
+# "Check yourself" for lesson 25 (docs/LESSONS.md, "See, Do, Your own, Test"): each question gives a new example
+# to judge. Translating: translate the words, keep the order of the answers and right:. The name Ana is made up.
+# No "Try it" screen: the learner copies and pastes on the lesson's own page (steps 2 and 3).
 check:
-  - question: How do you open the menu with Copy on a phone?
+  - question: You copied an address, then a phone number. What appears when you paste?
+    answers:
+      - text: The number.
+        right: true
+        why: Paste puts in what you copied last.
+      - text: The address.
+        why: The phone keeps one copy. When you copied the number, the copy of the address was gone.
+      - text: Both the address and the number.
+        why: The phone keeps only the last copy, the number.
+  - question: A friend sent you a Wi-Fi password of 20 characters. How do you type it in?
+    answers:
+      - text: I copy it and paste it.
+        right: true
+        why: That way not one character goes wrong.
+      - text: I retype it one character at a time.
+        why: It is easy to make a mistake. Copy it and paste it.
+      - text: I ask her for a shorter one.
+        why: No need. You copy and paste a long password in a few seconds.
+  - question: You copied Ana's message. Will Ana see that?
     image:
       src: media/shared/phone/copy-message.svg
       alt: 'A messaging app on a phone. A finger is held on a message, and a menu appeared under it. Enlarged on the right: the line with two small sheets, to copy, is circled.'
     answers:
-      - text: Hold your finger on the text.
+      - text: No. Her message stays as it was.
         right: true
-        why: Hold it until the menu opens, about a second.
-      - text: Tap it once, quickly.
-        why: A short tap opens a link or does nothing. Hold your finger on it.
-  - question: You copied a message. What happened to the message itself?
-    image:
-      src: media/shared/basics/note-paste.svg
-      alt: 'A new, empty note on a phone. A finger is held in the note, a dark bubble above it. Enlarged on the right: the first part of the bubble, to paste, is circled.'
-    answers:
-      - text: It stayed where it was, and the phone has a copy.
-        right: true
-        why: You put the copy where you hold your finger and choose Paste.
-      - text: It is gone from the chat.
+        why: The copy stays on your phone. Nothing is sent to Ana, and she gets no notice.
+      - text: Yes, she gets a notice.
+        why: Copying sends nothing. Ana gets nothing.
+      - text: Yes, the message disappears from her chat.
         why: Copying takes nothing away. The message stays where it was.

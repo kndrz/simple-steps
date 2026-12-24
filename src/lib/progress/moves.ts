@@ -29,7 +29,7 @@
  * that lesson's step rows (server/pb_migrations), or a synced tick comes back on its old number.
  * The simple rows have theirs: 1766300000_simple_steps_out; lesson 21's row 1766400000_clear_ai_off_read, lessons 9, 10, 11 and 22's 1766400100_clear_device_steps, lessons 23 and 25's 1766500000_clear_computer_steps; the
  * `copied` rows' 1766600000_twin_ticks (it adds the copied tick rows); lesson 28's row (both at once)
- * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26.
+ * 1766700000_computer_ask_28; the pattern rows' 1766800000_pattern_00_12 and lesson 26's 1766800100_pattern_26; batch 1's 1766800150_rework_25_05.
  *
  * Pure: no storage, no clock.
  */
@@ -115,6 +115,9 @@ export const STEP_MOVES: readonly StepMove[] = [
   { id: '2026-12-pattern-12', lesson: '12-scam-check', removed: [1, 2, 3, 4, 5, 6, 7], inserted: [1, 2, 3, 4] },
   // Lesson 26 in the same pattern: see it, practise, the real site, ask AI, do what it says (every old step goes).
   { id: '2026-12-pattern-26', lesson: '26-buy-cinema-ticket', removed: [1, 2, 3, 4, 5, 6, 7, 8], inserted: [1, 2, 3, 4, 5] },
+  // Batch 1 of the rework (2026-12-24): lessons 25 and 05 rewritten whole, every old step out.
+  { id: '2026-12-rework-25', lesson: '25-copy-paste', removed: [1, 2, 3, 4, 5, 6, 7], inserted: [1, 2, 3, 4, 5, 6] },
+  { id: '2026-12-rework-05', lesson: '05-first-ai-question', removed: [1, 2, 3, 4, 5], inserted: [1, 2, 3, 4] },
 ];
 
 /** One step number after a move, or null when its step went out. */
