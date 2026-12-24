@@ -8,6 +8,10 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- "Which device do you have?" is asked once: the device a learner presses is kept on their device (one phone and one
+  computer), and the next lessons open its steps without asking. "Not your device? Choose another" asks again, and a
+  fold under the devices, "Not sure which one you have?", says how to tell (`devices.remember`, `devices.seems`,
+  `devices.howTo.*`). The privacy page names the new local value (decision 011).
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
 - A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.

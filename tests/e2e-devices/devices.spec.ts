@@ -1,8 +1,8 @@
 /**
  * One lesson, several devices (docs/LESSONS.md, "One lesson, several devices"), in the browser:
- * the device is chosen by the address only; every number a learner reads, every "Continue" and
- * "finished" follow the steps of their device, with and without JavaScript. Nothing about the
- * device is stored.
+ * the address names the device; every number a learner reads, every "Continue" and "finished"
+ * follow the steps of their device, with and without JavaScript. With JavaScript the device a
+ * learner presses is kept, and the next pages that would ask go straight to it (decision 011).
  */
 import { expect, test } from '@playwright/test';
 import { allowList, config, lesson, nextLesson, root, steps, storedProgress, t, visit } from './helpers';
@@ -28,7 +28,7 @@ for (const javaScriptEnabled of [true, false]) {
       await expect(page.locator('[data-devices]')).toHaveText(t('devices.stepsFor', { device: t('platforms.iphone.name') }));
       await expect(page.locator('.step-list li')).toHaveCount(5);
       // The way back to the question, and search engines are pointed to the lesson's own first page.
-      await expect(page.getByRole('link', { name: t('devices.other') })).toHaveAttribute('href', `${config.basePath}${lesson}`);
+      await expect(page.getByRole('link', { name: t('devices.other') })).toHaveAttribute('href', `${config.basePath}${lesson}#choose`);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${config.url}${config.basePath}${lesson}`);
       await page.getByRole('link', { name: t('lessons.stepByStep') }).click();
       await expect(page).toHaveURL(new RegExp(`${root}${lesson}iphone/1/$`));
@@ -240,7 +240,7 @@ test.describe('where to continue (with JavaScript)', () => {
     await expect(page.locator('[data-card-lessons] li[data-state="end"]')).toHaveCount(0);
   });
 
-  test('nothing about the device is stored: only the allow-listed keys, no cookie', async ({ page, context }) => {
+  test('nothing is stored but the allow-listed keys, no cookie; no device until the learner presses one', async ({ page, context }) => {
     await visit(page, 'iphone', [1, 2, 3, 4]);
     await page.goto(lesson);
     await page.goto(`${lesson}iphone/`);
@@ -256,8 +256,61 @@ test.describe('where to continue (with JavaScript)', () => {
     expect(stored.local.filter((k) => !allowed.local.includes(k))).toEqual([]);
     expect(stored.session.filter((k) => !allowed.session.includes(k))).toEqual([]);
     expect(await context.cookies()).toEqual([]);
-    // The record itself: step numbers and times, no device.
+    // The record itself: step numbers and times, no device; and no device kept, none was pressed.
     const raw = await page.evaluate(() => JSON.stringify({ ...localStorage }));
     expect(raw).not.toMatch(/iphone|android/i);
+  });
+});
+
+test.describe('asked once (decision 011)', () => {
+  const kept = (page: import('@playwright/test').Page) =>
+    page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? '{}'), `${config.siteId}:device:v1`);
+
+  test('the device pressed once opens straight away in the next lessons, on their pages and their step addresses', async ({ page }) => {
+    await page.goto(lesson);
+    const pick = page.getByRole('region', { name: t('devices.title') });
+    await expect(pick.getByText(t('devices.remember'))).toBeVisible();
+    await pick.getByRole('link', { name: t('platforms.iphone.long') }).click();
+    await expect(page).toHaveURL(new RegExp(`${root}${lesson}iphone/$`));
+    expect(Object.values(await kept(page))).toEqual([{ phone: 'iphone', last: 'phone' }]);
+    await page.goto(nextLesson);
+    await expect(page).toHaveURL(new RegExp(`${root}${nextLesson}iphone/$`));
+    await page.goto(lesson);
+    await expect(page).toHaveURL(new RegExp(`${root}${lesson}iphone/$`));
+    await page.goto(`${lesson}4/`);
+    await expect(page).toHaveURL(new RegExp(`${root}${lesson}iphone/4/$`));
+    await page.goto(`${lesson}print/`);
+    await expect(page).toHaveURL(new RegExp(`${root}${lesson}iphone/print/$`));
+  });
+
+  test('"Not your device? Choose another" asks again, and the new pick replaces the old one', async ({ page }) => {
+    await page.goto(lesson);
+    await page.getByRole('link', { name: t('platforms.iphone.long') }).click();
+    await page.getByRole('link', { name: t('devices.other') }).click();
+    await expect(page).toHaveURL(new RegExp(`${root}${lesson}#choose$`));
+    const pick = page.getByRole('region', { name: t('devices.title') });
+    await pick.getByRole('link', { name: t('platforms.android.long') }).click();
+    await expect(page).toHaveURL(new RegExp(`${root}${lesson}android/$`));
+    await page.goto(nextLesson);
+    await expect(page).toHaveURL(new RegExp(`${root}${nextLesson}android/$`));
+    expect(Object.values(await kept(page))).toEqual([{ phone: 'android', last: 'phone' }]);
+  });
+
+  test('"Not sure which one you have?" says how to tell, and which device the page seems to be read on', async ({ page }) => {
+    await page.goto(lesson);
+    const how = page.locator('[data-device-how]');
+    await how.locator('summary').click();
+    await expect(how).toContainText(t('devices.howTo.phones'));
+    await expect(how).not.toContainText(t('devices.howTo.computers'));
+  });
+
+  test('Back from the device page leads where the learner came from, not to the question', async ({ page }) => {
+    await page.goto(lesson);
+    await page.getByRole('link', { name: t('platforms.iphone.long') }).click();
+    await page.goto('lessons/');
+    await page.goto(nextLesson);
+    await expect(page).toHaveURL(new RegExp(`${root}${nextLesson}iphone/$`));
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${root}lessons/$`));
   });
 });

@@ -8,13 +8,14 @@ under the table) and how hard it is to undo. The maintainers can revisit any of 
 | 001 | 2026-12-13 | Login + where progress lives | **B**: lessons always open, progress on the device, optional "save progress" with a 6-digit email code (self-hosted, EU), printable progress card fallback. Stack: Astro static, `content/<lang>/`. | Structured review of options A-D, unanimous | Low: login can be made required later |
 | 002 | 2026-12-13 | Licenses | **A**: MIT (code), CC BY 4.0 (lessons). Third-party screenshots excluded, own NOTICE. | Structured review of options A-C, unanimous | High after outside contributions |
 | 003 | 2026-12-13 | Lithuanian name + address | **Ir aš moku** ("I can do it too") on `irasmoku.denaskinderis.lt`; the project name stays Simple Steps (forks pick their own local name). | Maintainer | Low |
-| 004 | 2026-12-15 | How lessons are placed and ordered; one lesson for several devices | **Levels and topics as two fields** (four levels, a separate AI ladder, eight topics, skills a lesson teaches and uses) and **one lesson for several devices** (the device in the address, never stored). [Below](#004-levels-topics-and-devices). | Review council of four independent reviewers, 4 of 4 in favour | Medium: two fields can be merged into one ladder by a script |
+| 004 | 2026-12-15 | How lessons are placed and ordered; one lesson for several devices | **Levels and topics as two fields** (four levels, a separate AI ladder, eight topics, skills a lesson teaches and uses) and **one lesson for several devices** (the device in the address; asked once since [011](#011-ask-the-device-once)). [Below](#004-levels-topics-and-devices). | Review council of four independent reviewers, 4 of 4 in favour | Medium: two fields can be merged into one ladder by a script |
 | 005 | 2026-12-15 | How a learner practises on a screen | **Our own look-alike screens** ("Try it": browser, search, app store, phone home screen, settings; every word from `practice.yaml`) and 2 to 3 picture questions ("Check yourself"), feedback only, nothing stored. [Below](#005-practice-screens). | Review council of four independent reviewers, 4 of 4 in favour | Low: a lesson can drop its `practice.yaml`; nothing is stored |
 | 006 | 2026-12-16 | How every future lesson is made good, not only fixed one by one | **Step kinds and recipes**: every step is `do`, `read` or `spot` and the tick follows the kind; every lesson names one of four recipes; four layers before publishing (machine rules in the gate, a phone sheet in the pull request, an advisory review rubric, tests with real beginners). [Below](#006-step-kinds-and-recipes). | Short review council of two independent reviewers, 2 of 2 in favour of option A | Low for recipes (warnings only); medium for kinds (a script can map them back to a tick switch) |
 | 007 | 2026-12-16 | The Lithuanian site's own address | **`irasmoku.lt`** replaces `irasmoku.denaskinderis.lt` (still GitHub Pages, still hidden from search engines until launch). | Maintainer | Low: point `url` and the Pages domain back |
 | 008 | 2026-12-18 | Too much to read; a hook of trying and a sense of getting somewhere | **C: less reading first, Try it first where it is cheap**: one action in sight per step, the rest in one "Help" fold; a budget in letters per language; the Start key first on a lesson's page; "You can now: …" at the end, from `teaches:`; `practiceFirst:` piloted on lessons 5 and 22. [Below](#008-less-reading-a-clear-win). | Review council of three independent reviewers, 3 of 3 for option C | Low: the fold, the order and the flag are markup and one front-matter line; the budget is a hint |
 | 009 | 2026-12-19 | Where a Try it may sit when a lesson's steps to do are separate tasks | **A Try it on the step it practises**: in a `how-to` (one task) it stays before every step to do; in an `app-tour` or a `stay-safe` lesson (each step to do a task of its own) it may sit on any step to do and practises that step. [Below](#009-a-try-it-on-the-step-it-practises). | Maintainer (the review council was not available; reversible) | Low: one condition in `lessons:check`; the practices can move or go |
 | 010 | 2026-12-20 | What to take from Duolingo, and what to leave | **The teaching loop, not the retention game**: Check yourself on every lesson, with answers in a mixed order and a reason on each; a missed practice task comes back once; one task "on your own" at a lesson's end; a first right answer within a minute of "Start here"; a Practise page with a quick look back after 1, 7 and 30 days. No streak, weekly count, points, lives, reminders or mascot. [Below](#010-the-teaching-loop-not-the-retention-game). | Maintainer, from two independent studies compared side by side (the review council was not available; reversible) | Low: each part is a page, a key in `practice.yaml` or one local field; the look back can be switched off without losing progress |
+| 011 | 2026-12-24 | Ask "Which device do you have?" on every lesson, or once | **Once**: the first lesson that needs it asks, the answer is kept on the device (one phone and one computer per learner) and later lessons open that device's steps; every lesson keeps "Not your device? Choose another". [Below](#011-ask-the-device-once). | Maintainer | Low: one local key; without it every lesson asks again |
 
 ## 004: levels, topics and devices
 
@@ -59,7 +60,7 @@ our own reasoning.
 
 **Still open:** practice tasks on real screens (look-alike screens instead: [005](#005-practice-screens)); a real photo or screenshot for every step; and
 "remember my device", which would need a new stored value and so is a separate decision for the
-maintainers.
+maintainers (decided in [011](#011-ask-the-device-once)).
 
 ## 005: practice screens
 
@@ -285,3 +286,34 @@ find the Practise page; whether the first practice is too easy for a visitor who
 **Undo.** Low. The mixed order is one function (`answerOrder` in `src/lib/practice.ts`); `own:`
 and `variant:` are optional keys; the Practise page is one page; the look back is one local field
 that can be ignored.
+
+## 011: ask the device once
+
+Decided on 2026-12-24 by the maintainer, closing what [004](#004-levels-topics-and-devices) left open.
+
+**The question.** Every lesson with steps per device asked "Which device do you have?" again. A
+learner with one phone answered the same question lesson after lesson; someone new does not yet
+know that the answer never changes, and each time it stood before the steps.
+
+**What was picked.** The first lesson that needs to know asks; the device pressed is kept on this
+device, for this learner, and a later lesson whose devices include it opens that device's steps at
+once (the page that asks is replaced, so Back still leads where the learner came from). A phone and
+a computer are kept apart, so someone with an Android phone and a Windows laptop is asked once for
+each; a lesson for both (lesson 0) takes the one of the kind the page is read on, else the last
+picked. Under the devices, one line says the answer is kept and can be changed on any lesson, and
+"Not sure which one you have?" unfolds how to tell them apart, with the device the page seems to be
+read on. "Not your device? Choose another" on each device's page asks again (`#choose`), and the new
+pick replaces the old one. How it works: `src/lib/progress/my-device.ts`, `src/scripts/my-device.ts`.
+
+**What stays.** The address still names the device, so a shared link or a bookmark opens the same
+steps for anyone, and without JavaScript each lesson asks as before. The stored value is one local
+key (`<siteId>:device:v1`, [SECURITY-MODEL.md](../SECURITY-MODEL.md)), written only when the learner
+presses a device; it is never synced, printed or under a word code, and it goes with the learner or
+their progress. The privacy notice and [ROPA.md](../ROPA.md) name it.
+
+**Left out.** Asking on home or before "Start here": the first thing a newcomer does stays a
+practice, not a question ([010](#010-the-teaching-loop-not-the-retention-game)). Picking from the
+browser alone: someone may read about their phone on a computer, so the browser's guess is only a
+hint and a tie-breaker.
+
+**Undo.** Low. Drop the script and the key: every lesson asks again, and nothing else reads it.

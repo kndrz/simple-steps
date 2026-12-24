@@ -387,6 +387,27 @@
 .device-pick {
   margin-bottom: var(--s-4);
 }
+/* "We'll remember this…" (only with JavaScript) and "Not sure which one you have?" under the devices. */
+.device-remember {
+  margin: calc(var(--s-3) * -1) 0 var(--s-3);
+}
+.device-how {
+  margin: 0 0 var(--s-5);
+}
+.device-how summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.device-seems {
+  font-weight: 600;
+}
 .device-pick h2 {
   margin: var(--s-5) 0 0;
 }

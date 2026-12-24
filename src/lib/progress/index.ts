@@ -4,6 +4,7 @@
  */
 import { CardCodeCache } from './card-cache';
 import { LocalProgressStore, progressKey } from './local';
+import { MyDeviceStore } from './my-device';
 import { syncPayload } from './merge';
 import { PocketBaseSync } from './pocketbase';
 import { SessionStore } from './session';
@@ -98,14 +99,20 @@ export function cardCodes(): CardCodeCache {
   return new CardCodeCache(clientSettings().siteId, safeLocalStorage());
 }
 
+/** The device each learner said they have (src/lib/progress/my-device.ts). */
+export function myDevices(): MyDeviceStore {
+  return new MyDeviceStore(clientSettings().siteId, safeLocalStorage());
+}
+
 const sessions = () => new SessionStore(clientSettings().siteId, safeLocalStorage());
 
 /**
- * What this device keeps about a learner besides their progress: their login key (sync) and their
- * last word code. Both go when the learner's progress or the learner is deleted: a login left
+ * What this device keeps about a learner besides their progress: the device they said they have,
+ * their login key (sync) and their last word code. All go when the learner's progress or the learner is deleted: a login left
  * behind would bring the deleted progress back with the next sync.
  */
 function forgetOnDevice(profileId: string) {
+  myDevices().forget(profileId);
   cardCodes().forget(profileId);
   const sync = syncAdapter();
   // Ends the login key on the server too, best effort (it reads the key before this returns).

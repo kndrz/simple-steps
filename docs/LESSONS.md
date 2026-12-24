@@ -781,7 +781,7 @@ steps:
 - **What the learner sees:** the lesson's first page asks "Which device do you have?" (one link per
   device, under the title, before the short version: the first thing to answer). Then only that device's steps: the steps without `only:` and the
   ones whose `only:` names it, counted from 1 ("Step 4 of 5" on an iPhone above). Lists, home and
-  "My progress" count the same way. Nothing about the device is stored: it is in the address.
+  "My progress" count the same way. The address names the device; the one a learner presses on "Which device do you have?" is also kept on their device, so later lessons do not ask again (decision 011).
 - **The addresses:**
 
   | Address | What it shows |

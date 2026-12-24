@@ -1,0 +1,115 @@
+/**
+ * "Which device do you have?" is asked once (docs/decisions/DECISIONS.md, 011). The first lesson
+ * with steps per device asks; the answer is kept on this device, per learner, and the next lessons
+ * open that device's steps without asking again. A phone and a computer are kept apart: someone
+ * with an Android phone and a Windows laptop is asked once for each. Every lesson keeps the way to
+ * change it ("Not your device? Choose another"), and a new pick replaces the old one.
+ *
+ * Kept in localStorage only (`<siteId>:device:v1`, docs/SECURITY-MODEL.md): never synced, printed
+ * or put under a word code. Deleting a learner or their progress forgets it (src/lib/progress/index.ts).
+ * The address still wins: a shared link to /lessons/<id>/iphone/ opens the iPhone steps for anyone.
+ *
+ * Pure but for the storage handed in: the browser script is src/scripts/my-device.ts.
+ */
+import { PHONES } from './devices';
+import type { KeyValueStorage } from './types';
+
+export type Kind = 'phone' | 'computer';
+
+/** What is kept for one learner: their phone, their computer, and which of the two was picked last. */
+export interface MyDevices {
+  phone?: string;
+  computer?: string;
+  last?: Kind;
+}
+
+export const kindOf = (device: string): Kind => (PHONES.includes(device) ? 'phone' : 'computer');
+
+/**
+ * The device this page is read on, as far as the browser tells it; undefined when it does not.
+ * Only a hint ("It looks like you're reading this on: …") and a tie-breaker between a learner's
+ * phone and computer: someone may read about their phone on a computer, so it never picks alone.
+ * An iPad asks for the desktop site and says "Macintosh": it has a touch screen, a Mac does not.
+ */
+export function browserDevice(userAgent: string, touchPoints = 0): string | undefined {
+  if (/iPhone|iPad|iPod/.test(userAgent)) return 'iphone';
+  if (/Android/.test(userAgent)) return 'android';
+  if (/CrOS/.test(userAgent)) return 'chromebook';
+  if (/Macintosh|Mac OS X/.test(userAgent)) return touchPoints > 1 ? 'iphone' : 'mac';
+  if (/Windows/.test(userAgent)) return 'windows';
+  return undefined;
+}
+
+/**
+ * Which of `choices` (the devices a lesson has steps for) the learner said they have, or undefined
+ * (then the lesson asks). When the lesson has steps for both their phone and their computer (a
+ * lesson for every device, lesson 0): the one of the kind this page is read on, else the last picked.
+ */
+export function remembered(mine: MyDevices, choices: readonly string[], reading?: string): string | undefined {
+  const fits = [mine.phone, mine.computer].filter((d): d is string => d !== undefined && choices.includes(d));
+  if (fits.length < 2) return fits[0];
+  const kind = reading ? kindOf(reading) : mine.last;
+  return fits.find((d) => kindOf(d) === kind) ?? fits[0];
+}
+
+/** The storage key (one per site, so two forks on one domain don't mix). */
+export const myDeviceKey = (siteId: string) => `${siteId}:device:v1`;
+
+const KNOWN = new Set(['android', 'iphone', 'windows', 'mac', 'chromebook']);
+
+/** The learners' devices on this browser, by learner id. */
+export class MyDeviceStore {
+  private readonly key: string;
+
+  constructor(
+    siteId: string,
+    private readonly storage: KeyValueStorage | null,
+  ) {
+    this.key = myDeviceKey(siteId);
+  }
+
+  private read(): Record<string, MyDevices> {
+    try {
+      const v = JSON.parse(this.storage?.getItem(this.key) || '{}');
+      return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    } catch {
+      return {};
+    }
+  }
+
+  private write(all: Record<string, MyDevices>) {
+    try {
+      if (Object.keys(all).length) this.storage?.setItem(this.key, JSON.stringify(all));
+      else this.storage?.removeItem(this.key);
+    } catch {
+      /* storage switched off: the lessons ask each time, as before */
+    }
+  }
+
+  get(profileId: string): MyDevices {
+    const mine = this.read()[profileId];
+    if (!mine || typeof mine !== 'object') return {};
+    // Only names this site knows, each in its own kind's place: an edited value is dropped.
+    const ok = (d: unknown, kind: Kind) => (typeof d === 'string' && KNOWN.has(d) && kindOf(d) === kind ? d : undefined);
+    const phone = ok(mine.phone, 'phone');
+    const computer = ok(mine.computer, 'computer');
+    const last = mine.last === 'phone' || mine.last === 'computer' ? mine.last : undefined;
+    return { ...(phone && { phone }), ...(computer && { computer }), ...(last && { last }) };
+  }
+
+  /** The learner picked `device`: it replaces the one of its kind. */
+  pick(profileId: string, device: string) {
+    if (!KNOWN.has(device)) return;
+    const all = this.read();
+    const kind = kindOf(device);
+    all[profileId] = { ...this.get(profileId), [kind]: device, last: kind };
+    this.write(all);
+  }
+
+  forget(profileId: string) {
+    const all = this.read();
+    if (!(profileId in all)) return;
+    delete all[profileId];
+    this.write(all);
+  }
+}
