@@ -42,7 +42,7 @@ steps:
     image:
       src: media/shared/basics/silent-android.svg
       alt: 'Du „Android“ telefonai. 1 – apibrėžtas mygtukas dešiniajame šone. 2 – garsumo juostos viršuje apibrėžtas varpelis. 3 – apibrėžti vibruojančio telefono ir perbraukto varpelio ženklai.'
-    tip: Varpelio virš juostos nėra? Laikykite nuspaudę garsumo mažinimo mygtuką, kol telefonas suvibruos.
+    tip: Juosta dingo, kol skaitėte? Paspauskite garsumo mygtuką dar kartą.
   - title: Nutildykite
     kind: do
     only: [iphone]
@@ -54,4 +54,4 @@ steps:
       alt: 'Du „iPhone“ telefonai. 1 – kairiajame šone apibrėžtas jungiklis su oranžine juostele. 2 – kitame telefone kairėje apibrėžtas viršutinis mygtukas. Abiejų ekrane – perbrauktas varpelis.'
     tip: Ekrane trumpai pasirodys perbrauktas varpelis. Taip žinosite, kad telefonas nutildytas.
 ---
-Nutildykite telefoną iš anksto, prieš susitikimą ar seansą, ne tada, kai jis jau skamba.
+Nutildykite telefoną iš anksto, prieš susitikimą ar spektaklį, ne tada, kai jis jau skamba.

@@ -15,7 +15,7 @@ status: published
 order: 118
 group: device
 reviewed: 2026-12-24
-translatedFrom: {lang: lt, source: "23ac3d1e1eb1", practice: "0f3a536881c1"}
+translatedFrom: {lang: lt, source: "1ef960541515", practice: "0f3a536881c1"}
 title: Silence your phone
 summary: At the doctor's, in a meeting or at the cinema, your phone should not ring. You silence it in a few seconds.
 minutes: 2
@@ -44,7 +44,7 @@ steps:
     image:
       src: media/shared/basics/silent-android.svg
       alt: 'Two Android phones. 1: the button on the right side is outlined. 2: at the top of the volume slider, the bell is outlined. 3: the vibrating phone and crossed-out bell signs are outlined.'
-    tip: No bell above the slider? Hold the volume down button until the phone vibrates.
+    tip: The slider disappeared while you were reading? Press the volume button again.
   - title: Silence it
     kind: do
     only: [iphone]
