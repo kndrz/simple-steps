@@ -17,5 +17,3 @@ check:
         why: It is not gone. The phone saves it in your photos.
       - text: In your email.
         why: It is not sent by email on its own. It waits in your photos.
-
-own: Next time you want to show something on your screen, take a screenshot.
