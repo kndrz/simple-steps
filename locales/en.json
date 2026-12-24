@@ -21,7 +21,8 @@
     "skipWords": "skip this step, skip, go to the next step, go on to the next step, go to step, go on to step, just read",
     "lackWords": "microphone",
     "textBudget": "220",
-    "textBudgetStrict": "true"
+    "textBudgetStrict": "true",
+    "patternStrict": "false"
   },
   "nav": {
     "skip": "Skip to the main part",

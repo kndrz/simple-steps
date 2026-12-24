@@ -21,7 +21,8 @@
     "skipWords": "praleiskite, šį žingsnį praleiskite, eikite prie, eikite į, pereikite prie, tik perskaitykite, šį ir kitą žingsnį tik perskaitykite",
     "lackWords": "mikrofon*",
     "textBudget": "240",
-    "textBudgetStrict": "true"
+    "textBudgetStrict": "true",
+    "patternStrict": "false"
   },
   "nav": {
     "skip": "Pereiti prie pagrindinės dalies",

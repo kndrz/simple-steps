@@ -836,10 +836,15 @@ describe('lesson checks of practice.yaml', () => {
     expect(found.some((i) => i.level === 'error' && /no links/.test(i.message))).toBe(true);
   });
 
-  it('two or three questions; fewer or more is a hint', () => {
-    const one = parsed(practice({ check: [practice().check[0]] }));
-    expect(issues(one).some((i) => i.level === 'warning' && i.where === 'practice › check')).toBe(true);
-    expect(issues(parsed(practice())).some((i) => i.where === 'practice › check')).toBe(false);
+  it('two or three questions, the Test of the lesson pattern; fewer or more is a hint (rule pattern)', () => {
+    const onCheck = (p: Practice) =>
+      checkLesson({ lang: 'en', folder: '01-x', lesson: lesson(), body: '', practice: p }, ctx).filter(
+        (i) => i.where === 'practice › check',
+      );
+    expect(onCheck(parsed(practice({ check: [practice().check[0]] })))).toMatchObject([
+      { level: 'warning', rule: 'pattern', message: expect.stringMatching(/^1 question: the Test has 2 or 3/) },
+    ]);
+    expect(onCheck(parsed(practice()))).toEqual([]);
   });
 
   it('every answer of a question says why, the right ones too (decision 010)', () => {
@@ -1006,7 +1011,7 @@ describe('lesson checks of practice.yaml', () => {
       checkLesson(
         { lang: 'en', folder: '01-x', lesson: lesson(), body: '', practice: parsed(practice({ own: text })) },
         { ...ctx, textBudget: () => (budget ? { letters: budget, strict: true } : undefined) },
-      ).filter((i) => i.where === 'practice › own');
+      ).filter((i) => i.where === 'practice › own' && i.rule !== 'pattern');
     expect(own('Find a recipe for a dish you like. Skip the ads.', 220)).toEqual([]);
     expect(own('Find [a recipe](https://example.com).')).toMatchObject([{ level: 'error', message: expect.stringMatching(/no links/) }]);
     expect(own('Find a recipe. Skip the ads. Then cook it. Then eat it.')).toMatchObject([

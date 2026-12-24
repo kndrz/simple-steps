@@ -83,6 +83,7 @@ A word your language really shares with the English list ("sms") goes in `sameWo
 | `sameWords` | words of the lists above your language shares with English on purpose; may be empty | sms | sms |
 | `textBudget` | how many letters a step may show in sight (its text and warning; the tip is folded), a whole number as text; `new-locale` copies the template's | 220 | 240 |
 | `textBudgetStrict` | `"true"`: a step over `textBudget` is an error; `"false"`: a hint; `new-locale` sets `"false"` until you have set your own `textBudget` | true | true |
+| `patternStrict` | `"true"`: a lesson off [See, Do, Your own, Test](LESSONS.md#see-do-your-own-test) is an error (rule `pattern`); `"false"`: hints; `new-locale` copies the template's | false | false |
 
 The lists are comma-separated, in small letters. A word ending in `*` is a stem (`skirtuk*`:
 skirtukas, skirtuke, skirtukų), so one entry covers every ending your language adds; a word in
