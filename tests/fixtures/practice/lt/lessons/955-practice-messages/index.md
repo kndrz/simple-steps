@@ -1,9 +1,9 @@
 ---
 # Bandomoji pamoka „Išbandykite čia“ žinučių ekranui (scripts/devices-e2e.mjs ją įdeda
 # į svetainės kopiją; content/ jos niekada nėra, tad nei tikroje svetainėje, nei kopijose).
-id: 954-practice-messages
+id: 955-practice-messages
 status: published
-order: 954
+order: 955
 group: device
 title: Atsakykite Anai (bandomoji pamoka)
 summary: Žinučių programėlės kopijoje parašykite atsakymą, ištaisykite klaidą ir nusiųskite.
