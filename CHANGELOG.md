@@ -8,6 +8,8 @@ forks should read **Changed** and **Removed** before pulling).
 ## [Unreleased]
 
 ### Changed
+- **"Stuck?" on a computer** gives screenshot keys that save a file (Windows and Print Screen; Shift, Cmd and 3 on a
+  Mac): the old ones kept the picture only on the clipboard, and copying the question next erased it.
 - **Clearer level names.** The third level was called "New to AI" (lt "DI naujokams") but also holds lessons with
   no AI, such as browser extensions, so it is now **Confident steps** (lt "Drąsesni žingsniai"). The second level,
   **Everyday** (lt "Kasdien", which read as an adverb), is now **Everyday basics** (lt "Kasdieniai reikalai"). The summaries follow.

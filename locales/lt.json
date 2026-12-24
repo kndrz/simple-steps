@@ -302,7 +302,7 @@
     "shotOn": {
       "android": "„Android“: vienu metu paspauskite maitinimo ir garsumo mažinimo mygtukus.",
       "iphone": "„iPhone“: vienu metu paspauskite šoninį ir garsumo didinimo mygtukus.",
-      "computer": "Kompiuteryje: „Windows“ – „Windows“, „Shift“ ir „S“; „Mac“ – „Control“, „Shift“, „Cmd“ ir „3“."
+      "computer": "Kompiuteryje: „Windows“ – „Windows“ ir „Print Screen“ (nuotrauka išsaugoma aplanke „Paveikslėliai“); „Mac“ – „Shift“, „Cmd“ ir „3“ (nuotrauka atsiras darbalaukyje)."
     }
   },
   "explain": {

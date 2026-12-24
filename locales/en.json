@@ -302,7 +302,7 @@
     "shotOn": {
       "android": "Android: press the power and volume down buttons at the same time.",
       "iphone": "iPhone: press the side and volume up buttons at the same time.",
-      "computer": "On a computer: Windows, press Windows, Shift and S; Mac, press Control, Shift, Cmd and 3."
+      "computer": "On a computer: Windows, press Windows and Print Screen (the picture is saved in the Pictures folder); Mac, press Shift, Cmd and 3 (the picture appears on the desktop)."
     }
   },
   "explain": {
