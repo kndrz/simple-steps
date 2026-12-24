@@ -10,6 +10,7 @@ forks should read **Changed** and **Removed** before pulling).
 ### Changed
 - Back on a step by a detour's key back, the step says once: "You are back. Now, in this step, use what you just learned."
   (`player.detourHome`). Back by the browser's own Back, or on a reload, it says nothing.
+- A step done on a phone, read on a computer (a phone-only lesson, or a step with `onPhone: true`: lesson 4, saving the bank's number) now opens with "Do this on your phone" instead of ending with the computer's way back; Lithuanian phones say „programėlę“ again, and the computer's way back reads more clearly in English.
 - Lessons 12 and 26 read more plainly (beginner walk, round 8). Lesson 12: the sample step says what to do
   first, the own-message step says to skip it when there is no strange message, "call the bank, then the police"
   stands as a warning in the step, and the test's message is not only from a child. Lesson 26: step 3 asks for the
@@ -936,6 +937,11 @@ forks should read **Changed** and **Removed** before pulling).
   `docs/review/duo-first-win-2026-12-20.webp`.
 
 ### Changed
+- **The device question comes first** on every lesson with steps per device, lessons 0 and 25 too:
+  under the title, before the short version. They asked it later, on the first step that differs,
+  which broke lesson 25's copy-then-paste in two. Asked on a step's address (an old link), the
+  question is a step of the lesson: its stones, Back and **Stuck?**. `lessons:check` lets a step
+  for some devices only (`only:`) keep its `example:` next to its own picture.
 - **`npm run new-lesson` writes the new shape: See, Do, Your own, Test** (docs/LESSONS.md). Lesson
   12's steps with a TODO in every line: an example chat, then the Do block (words to copy, the Open
   key, what to do there) twice, and three questions to write; `--steps 4` or `5` adds actions

@@ -87,6 +87,7 @@ steps:
   - title: Išsisaugokite tikrą banko numerį
     kind: do
     away: true
+    onPhone: true
     text: |
       Programėlėje „Telefonas“ surinkite numerį nuo banko kortelės. Spauskite **Kurti naują kontaktą** (1) („iPhone“ – **Įtraukti numerį**, tada **Sukurti naują adresatą**). Įrašykite vardą „Mano bankas“ ir spauskite **Išsaugoti** („iPhone“ – **Atlikta**).
 

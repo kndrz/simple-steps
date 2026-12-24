@@ -11,11 +11,11 @@
  * `open:` (its main website) has the "Open chatgpt.com" key there first.
  *
  * A lesson with steps per device (src/lib/progress/devices.ts): its first page asks "Which device
- * do you have?" under the short version (who came for the answer never has to choose), one plain
- * link per device; each device has a first
+ * do you have?" where the Start key stands, on a phone's first screen, one plain link per device,
+ * with the short version right under it (who came for the answer reads on); each device has a first
  * page of its own (`device`), with the giant key for that device's steps, "Steps for: iPhone" and
- * the way back to the question. A lesson for every device (lesson 0) does not ask here: its first
- * steps are the same everywhere, and the question comes on the first step that differs.
+ * the way back to the question. A lesson for every device (lesson 0) asks here as well, though its
+ * first steps are the same everywhere: asked between two steps, the question broke a task in two.
  */
 import ArrowRight from '@lucide/astro/icons/arrow-right';
 import ChartNoAxesColumnIncreasing from '@lucide/astro/icons/chart-no-axes-column-increasing';
@@ -34,7 +34,7 @@ import LearnFirst from './LearnFirst.astro';
 import ShortVersion from './ShortVersion.astro';
 import { fill, groupsFor, hasCheck, isSwitchedOff, learnFirstFor, levelsFor, renderMarkdown, type LocalizedLesson } from '../lib/content';
 import { makeT } from '../lib/i18n';
-import { sharedStart, variantsOf } from '../lib/progress/devices';
+import { variantsOf } from '../lib/progress/devices';
 import { backFamily } from '../lib/open-link';
 import { ticksOf } from '../lib/schema';
 import { localeHref } from '../lib/urls';
@@ -69,12 +69,12 @@ const learnFirst = await learnFirstFor(lang, lesson);
 // "Next lesson: <title>", with the title marked when it is in another language (fallback).
 const [before, after] = t('player.nextLesson', { title: '\u0000' }).split('\u0000');
 // Steps per device: the question on the lesson's own first page, the device's steps on its page.
-// A lesson for every device asks later, on its first step that differs (sharedStart): its first
-// page keeps the giant key and lists the steps as its first device has them.
+// A lesson for every device asks here too, though its first steps are the same everywhere: a
+// question between two steps (lesson 25: copy on step 2, paste on step 3) breaks the task in two.
+// Its shared steps still play without a device at /lessons/<id>/<n>/ for a link that goes there.
 const variants = variantsOf(lesson.data);
-const late = sharedStart(variants).length > 0;
-const picker = variants && !device && !late;
-const list = (device && variants?.[device]) || (late && Object.values(variants ?? {})[0]) || steps.map((_, i) => i + 1);
+const picker = variants && !device;
+const list = (device && variants?.[device]) || steps.map((_, i) => i + 1);
 const deviceHref = (d: string) => localeHref(lang, 'lessons', lesson.slug, d);
 const links = Object.keys(variants ?? {}).map((d) => ({ device: d, href: deviceHref(d) }));
 // On the question, the number of steps only when it is the same on every device.
@@ -119,7 +119,7 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
     <!-- Wide screens: the short version and the key left, the list of steps right (docs/DESIGN.md). -->
     <div class="cover-main column">
       {lesson.fallback && <p class="note" lang={lang}>{t('lessons.notTranslated')}</p>}
-      {(draft || picker) && <CoverFor lesson={lesson} lang={lang} labelLang={labelLang} device={device} coverHref={coverHref} />}
+      {draft && <CoverFor lesson={lesson} lang={lang} labelLang={labelLang} device={device} coverHref={coverHref} />}
       {/* Start first: the key to the steps, on a phone's first screen; the short version under it. */}
       {
         !draft && !picker && (
@@ -140,6 +140,23 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
               <li><Clock class="icon" />{t('lessons.minutes', { n: lesson.data.minutes })}</li>
               {stepCount !== undefined && <li><Footprints class="icon" />{t('lessons.steps', { n: stepCount })}</li>}
             </ul>
+            <CoverFor lesson={lesson} lang={lang} labelLang={labelLang} device={device} coverHref={coverHref} />
+          </>
+        )
+      }
+      {/* Steps per device: the question is the way in, so it stands where the Start key stands. */}
+      {
+        !draft && picker && (
+          <>
+            <section class="device-pick" aria-labelledby="device-pick-title" lang={labelLang} data-device-pick>
+              <h2 id="device-pick-title">{t('devices.title')}</h2>
+              <DevicePicker lang={lang} links={links} here />
+            </section>
+            <ul class="meta" lang={labelLang}>
+              <li><Clock class="icon" />{t('lessons.minutes', { n: lesson.data.minutes })}</li>
+              {stepCount !== undefined && <li><Footprints class="icon" />{t('lessons.steps', { n: stepCount })}</li>}
+            </ul>
+            {/* "For: …" and a note on the lesson after the question, as after the Start key: the way in first. */}
             <CoverFor lesson={lesson} lang={lang} labelLang={labelLang} device={device} coverHref={coverHref} />
           </>
         )
@@ -178,18 +195,6 @@ const stepCount = picker ? (counts.size === 1 ? [...counts][0] : undefined) : li
           </>
         ) : (
           <>
-            {picker && (
-              <>
-                <section class="device-pick" aria-labelledby="device-pick-title" lang={labelLang} data-device-pick>
-                  <h2 id="device-pick-title">{t('devices.title')}</h2>
-                  <DevicePicker lang={lang} links={links} here />
-                </section>
-                <ul class="meta" lang={labelLang}>
-              <li><Clock class="icon" />{t('lessons.minutes', { n: lesson.data.minutes })}</li>
-              {stepCount !== undefined && <li><Footprints class="icon" />{t('lessons.steps', { n: stepCount })}</li>}
-            </ul>
-              </>
-            )}
             {intro && <div class="prose" set:html={intro} />}
             <LearnFirst entries={learnFirst} lang={lang} textLang={lesson.lang} />
           </>
