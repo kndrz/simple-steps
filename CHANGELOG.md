@@ -74,8 +74,6 @@ forks should read **Changed** and **Removed** before pulling).
 - **Lesson 39: find your way with your phone** (level Everyday, topic Everyday life, Android and iPhone).
   The maps app already on the phone: search a place you know, directions, how you travel, Start, the
   first line. New wordless drawings in `public/media/shared/maps/` and `public/media/shared/shop/`.
-- Phones get an 800 px copy of each big step picture (made at build time, `public/` unchanged):
-  lesson 0's pictures drop from about 70 KB to about 30 KB each on a phone, and look the same.
 - Phones get 800 and 1000 px copies of each big step picture (made at build time, `public/`
   unchanged): on a phone, lesson 0's pictures drop from about 70 KB to about 30 to 45 KB each, and look the same.
 - Every page preloads the font files its own text needs, so on slow mobile data the text no
