@@ -141,6 +141,9 @@ forks should read **Changed** and **Removed** before pulling).
   tabs on a look-alike browser before doing it for real, in the form of their device (a computer's
   row of tabs, Android's square, Safari's ⋯ and All Tabs). `try:` in practice.yaml may now be a list,
   one block per device's step. Forks: new `practice.parts.tabs` and `practice.screens.tabs` words.
+- Lesson 0's tab drawings on phones show the site's icon and the globe twice as big; the come-back
+  line names "the lesson's tab", and Safari's says where ⋯ is. Forks: FORKING.md says those drawings
+  carry the logo.
 - **Lesson 0, the tab step:** says what a tab is, and the drawings show which tab is which: this
   lesson's tab carries the site's own icon, the other website's a globe; the tabs square carries
   no number (it read as "2 1" beside marker 1). Check question 1 fits computers too.

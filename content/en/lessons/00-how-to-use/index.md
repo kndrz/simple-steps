@@ -1,7 +1,7 @@
 ---
 id: 00-how-to-use
 status: published
-translatedFrom: {lang: lt, source: "001d59da763d", practice: "46aa34c76926"}
+translatedFrom: {lang: lt, source: "069400efd8a0", practice: "8bf02e7b73c7"}
 order: 0
 reviewed: 2026-12-20
 group: internet
@@ -104,7 +104,7 @@ steps:
 
       Press **Open wikipedia.org**: Wikipedia opens in a new tab.
 
-      To come back, press the square at the top (1), then the tab with this website's icon (2). Wikipedia is next to it (3).
+      To come back, press the square at the top (1), then the lesson's tab, with this website's icon (2). Wikipedia is next to it (3).
     image:
       src: media/shared/how-to-use/new-tab-android.svg
       alt: 'Three Android phones. 1: the tabs square at the top right ringed. 2: the lesson''s tab, with this website''s icon. 3: the other website''s tab, with a globe. 4: the list of apps.'
@@ -122,7 +122,7 @@ steps:
 
       Press **Open wikipedia.org**: Wikipedia opens in a new tab.
 
-      To come back, press **⋯** (1), **All Tabs** (2) and the tab with this website's icon (3). Wikipedia is next to it (4).
+      To come back, press **⋯** at the bottom right (1), **All Tabs** (2) and the lesson's tab, with this website's icon (3). Wikipedia is next to it (4).
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
       alt: 'Three iPhones. 1: ⋯ at the bottom ringed, a menu above it. 2: the row with two squares ringed. 3: the lesson''s tab, with this website''s icon. 4: the tab with a globe. 5: the list of apps.'
@@ -140,7 +140,7 @@ steps:
 
           Press **Open wikipedia.org**: Wikipedia opens in a new tab.
 
-          To come back, press the square at the bottom (1), then the tab with this website's icon (2). Wikipedia is next to it (3).
+          To come back, press the square at the bottom (1), then the lesson's tab, with this website's icon (2). Wikipedia is next to it (3).
         image:
           src: media/shared/how-to-use/new-tab-iphone-other.svg
           alt: 'Three iPhones. 1: the tabs square in the bar at the bottom ringed. 2: the lesson''s tab, with this website''s icon. 3: the tab with a globe. 4: the list of apps.'
@@ -158,7 +158,7 @@ steps:
 
       Press **Open wikipedia.org**: Wikipedia opens in a new tab.
 
-      To come back, press the tab with this website's icon (1). Wikipedia stays in its own tab (2).
+      To come back, press the lesson's tab, with this website's icon (1). Wikipedia stays in its own tab (2).
     image:
       src: media/shared/how-to-use/new-tab-computer.svg
       alt: 'Two browser windows with two tabs. 1: another website open, the lesson''s tab with this website''s icon ringed. An arrow to the second window: the lesson again. 2: the tab with a globe ringed.'

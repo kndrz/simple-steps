@@ -103,7 +103,7 @@ steps:
 
       Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
 
-      Grįžkite: paspauskite kvadratėlį viršuje (1), tada skirtuką su šios svetainės ženkliuku (2). Vikipedija – šalia (3).
+      Grįžkite: paspauskite kvadratėlį viršuje (1), tada pamokos skirtuką su šios svetainės ženkliuku (2). Vikipedija – šalia (3).
     image:
       src: media/shared/how-to-use/new-tab-android.svg
       alt: 'Trys „Android“ telefonai. 1: apibrėžtas skirtukų kvadratėlis viršuje dešinėje. 2: pamokos skirtukas su šios svetainės ženkliuku. 3: kitos svetainės skirtukas su gaubliu. 4: programėlių sąrašas.'
@@ -121,7 +121,7 @@ steps:
 
       Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
 
-      Grįžkite: paspauskite **⋯** (1), **Visi skirtukai** (2) ir skirtuką su šios svetainės ženkliuku (3). Vikipedija – šalia (4).
+      Grįžkite: paspauskite **⋯** apačioje dešinėje (1), **Visi skirtukai** (2) ir pamokos skirtuką su šios svetainės ženkliuku (3). Vikipedija – šalia (4).
     image:
       src: media/shared/how-to-use/new-tab-iphone.svg
       alt: 'Trys „iPhone“ telefonai. 1: apibrėžtas ⋯ apačioje, virš jo meniu. 2: eilutė su dviem kvadratėliais. 3: pamokos skirtukas su svetainės ženkliuku. 4: skirtukas su gaubliu. 5: programėlių sąrašas.'
@@ -139,7 +139,7 @@ steps:
 
           Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
 
-          Grįžkite: paspauskite kvadratėlį apačioje (1), tada skirtuką su šios svetainės ženkliuku (2). Vikipedija – šalia (3).
+          Grįžkite: paspauskite kvadratėlį apačioje (1), tada pamokos skirtuką su šios svetainės ženkliuku (2). Vikipedija – šalia (3).
         image:
           src: media/shared/how-to-use/new-tab-iphone-other.svg
           alt: 'Trys „iPhone“ telefonai. 1: apibrėžtas skirtukų kvadratėlis apatinėje juostoje. 2: pamokos skirtukas su šios svetainės ženkliuku. 3: kitos svetainės skirtukas su gaubliu. 4: programėlių sąrašas.'
@@ -157,7 +157,7 @@ steps:
 
       Paspauskite **Atidaryti lt.wikipedia.org** – Vikipedija atsivers naujame skirtuke.
 
-      Grįžkite: paspauskite skirtuką su šios svetainės piktograma (1). Vikipedija – savo skirtuke (2).
+      Grįžkite: paspauskite pamokos skirtuką su šios svetainės piktograma (1). Vikipedija – savo skirtuke (2).
     image:
       src: media/shared/how-to-use/new-tab-computer.svg
       alt: 'Du naršyklės langai su dviem skirtukais. 1: atverta kita svetainė, apibrėžtas pamokos skirtukas su svetainės piktograma. Rodyklė į antrą langą: vėl pamoka. 2: apibrėžtas skirtukas su gaubliu.'
