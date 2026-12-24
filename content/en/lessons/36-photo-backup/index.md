@@ -21,7 +21,7 @@
 # All pictures are wordless drawings shared by every language (media/shared/backup/).
 id: 36-photo-backup
 status: published
-translatedFrom: {lang: lt, source: "ce95ea43727a", practice: "fc375c5d4d2c"}
+translatedFrom: {lang: lt, source: "47c85f57d241", practice: "fc375c5d4d2c"}
 order: 255
 group: device
 reviewed: 2026-12-24
@@ -92,7 +92,7 @@ steps:
     kind: do
     only: [android]
     away: true
-    text: Go back to the main screen with the back arrow. Press your profile picture or letter (1). Next to the cloud (2), it says done, or how many are left? The backup works.
+    text: Go back to the app's first screen with the back arrow. Press your profile picture or letter (1). Next to the cloud (2), it says done, or how many are left? The backup works.
     image:
       src: media/shared/backup/android-done.svg
       alt: 'Two phones with Google Photos. 1: the profile picture at the top right, circled. 2: in the window that opens, the line with a cloud and a tick, circled.'
